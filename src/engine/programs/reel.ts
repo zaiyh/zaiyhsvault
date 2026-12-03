@@ -121,6 +121,22 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.scale.setScalar(a.item.scale ?? 1); g.position.set(0, -0.2, 0.45);
       item = new THREE.Group(); item.add(g); av.handAnchor("R").add(item);
     }
+    // riding a bike (added 2026-12-03, video 4): the bike follows the actor; the rider is lifted onto the saddle and the
+    // arms and legs are aimed at the grips and the cranks (worked out from the bike's own measurements)
+    let ride: { holder: THREE.Group; wheels: THREE.Object3D[]; crank: THREE.Object3D | null; lift: number; shift: number; th: number; arm: number; leg: number; r: number } | null = null;
+    if (a.ride) {
+      const bg = buildObject(a.ride.kind, { color: a.ride.color, wide: true }, index * 31 + 9);
+      const info = bg.userData.ride as { seat: [number, number]; grip: [number, number, number]; crank: [number, number]; r: number } | undefined;
+      if (!info) throw new Error(`shot ${spec.id}: ride.kind "${a.ride.kind}" is not a bike that can be ridden`);
+      const holder = new THREE.Group(); holder.add(bg); scene.add(holder);
+      const wheels: THREE.Object3D[] = []; bg.traverse((x) => { if (x.userData.wheel) wheels.push(x); });
+      const th = THREE.MathUtils.degToRad(a.ride.lean ?? 22), c = Math.cos(th), sn = Math.sin(th);
+      const lift = info.seat[0] - 2 * c, shift = 2 * sn - info.seat[1];
+      const toLean = (y: number, z: number) => [y * c + z * sn, -y * sn + z * c];   // root frame -> the leaning body's frame
+      const [gy, gz] = toLean(info.grip[0] - lift, info.grip[1] + shift), [ky, kz] = toLean(info.crank[0] - lift, info.crank[1] + shift);
+      const arm = THREE.MathUtils.radToDeg(Math.atan2(gz, 4 - gy)), leg = THREE.MathUtils.radToDeg(Math.atan2(kz, 2 - ky));
+      ride = { holder, wheels, crank: bg.userData.crankSpin ?? null, lift, shift, th: THREE.MathUtils.radToDeg(th), arm, leg, r: info.r };
+    }
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -147,7 +163,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
       (lantern as any).refresh = () => off.copy(ventNow());
     }
-    return { av, a, at, blob, path, lantern, umbrella, item };
+    return { av, a, at, blob, path, lantern, umbrella, item, ride };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -163,14 +179,23 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   });
   const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, ride }, ai) => {
       const [x, z, dist, heading] = at(local);
-      const y = a.lift?.length ? evalLift(a.lift, local) : 0;
+      const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
       // the ground shadow fades as the character rises
       blob.visible = y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
       const pose: Pose = {};
+      if (ride) {
+        const fx = Math.sin(heading), fz = Math.cos(heading);
+        ride.holder.position.set(x + fx * ride.shift, 0, z + fz * ride.shift); ride.holder.rotation.y = heading;
+        for (const w of ride.wheels) w.rotation.x = dist / w.userData.wheel;
+        const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
+        if (ride.crank) ride.crank.rotation.x = ph;
+        Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
+          "L.hipPitch": ride.leg + 13 * Math.sin(ph), "R.hipPitch": ride.leg - 13 * Math.sin(ph) });
+      }
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
         const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;

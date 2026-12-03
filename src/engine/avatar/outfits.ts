@@ -121,6 +121,8 @@ const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
     for (let y = 4; y < S; y += 10) for (let x = (y / 10) % 2 ? 5 : 0; x < S; x += 10) { g.fillStyle = DARK(0.07); g.fillRect(x, y, 3, 3); }
   }
   if (p.kind === "tracksuit") { const gd = g.createLinearGradient(0, 0, S, 0); gd.addColorStop(0, LIGHT(0.0)); gd.addColorStop(0.3, LIGHT(0.08)); gd.addColorStop(0.5, LIGHT(0)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // a nylon sheen
+  if (p.kind === "cardigan") knit(g, S, S, p.color);
+  if (p.kind === "windbreaker") { const gd = g.createLinearGradient(0, 0, S, S); gd.addColorStop(0, LIGHT(0.12)); gd.addColorStop(0.5, LIGHT(0)); gd.addColorStop(1, DARK(0.08)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // crisp nylon sheen
   if (p.kind === "bomber") { const gd = g.createLinearGradient(0, 0, S, S); gd.addColorStop(0, LIGHT(0.14)); gd.addColorStop(0.4, LIGHT(0)); gd.addColorStop(0.7, LIGHT(0.1)); gd.addColorStop(1, DARK(0.1)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // satin sheen
 };
 /** denim twill: fine diagonal lines and a faded middle */
@@ -361,6 +363,24 @@ export const torsoFront = (p: TorsoPrint, detail = true) =>
       for (const u of [0.12, 0.88]) { g.strokeStyle = DARK(0.4); g.lineWidth = 5; g.beginPath(); g.moveTo(u * S + (u < 0.5 ? 0.15 : -0.15) * S, 0.62 * S); g.lineTo(u * S + (u < 0.5 ? 0.15 : -0.15) * S, 0.82 * S); g.stroke(); }
       ribs(g, 0, 0.92 * S, S, 0.08 * S, shade(p.color, 0.8));
     }
+    if (p.kind === "cardigan") { // V-neck showing the shirt, a button band, two patch pockets with knit tops
+      g.fillStyle = p.inner; g.beginPath(); g.moveTo(0.3 * S, 0); g.lineTo(0.7 * S, 0); g.lineTo(0.5 * S, 0.42 * S); g.closePath(); g.fill();
+      g.strokeStyle = DARK(0.18); g.lineWidth = 3; g.beginPath(); g.moveTo(0.42 * S, 0); g.lineTo(0.5 * S, 0.1 * S); g.lineTo(0.58 * S, 0); g.stroke(); // shirt collar points
+      ribs(g, 0.455 * S, 0.42 * S, 0.09 * S, 0.5 * S, shade(p.color, 0.86));
+      for (const [a, b] of [[0.3, 0.5], [0.7, 0.5]]) { g.strokeStyle = shade(p.color, 0.8); g.lineWidth = 0.05 * S; g.beginPath(); g.moveTo(a * S, 0); g.lineTo(b * S, 0.43 * S); g.stroke(); } // ribbed V edges
+      for (const v of [0.5, 0.62, 0.74, 0.86]) button(g, 0.5 * S, v * S, 0.022 * S, p.buttons ?? "#6a4a30");
+      for (const u of [0.1, 0.66]) { g.fillStyle = shade(p.color, 0.93); g.fillRect(u * S, 0.6 * S, 0.24 * S, 0.22 * S); ribs(g, u * S, 0.6 * S, 0.24 * S, 0.04 * S, shade(p.color, 0.82)); stitch(g, [[u * S, 0.6 * S], [u * S, 0.82 * S], [(u + 0.24) * S, 0.82 * S], [(u + 0.24) * S, 0.6 * S]], DARK(0.3), 2, [4, 3]); }
+      ribs(g, 0, 0.9 * S, S, 0.1 * S, shade(p.color, 0.86));
+    }
+    if (p.kind === "windbreaker") { // half zip, chest band with piping, a zipped chest pocket
+      g.fillStyle = p.band; g.fillRect(0, 0.3 * S, S, 0.16 * S);
+      g.fillStyle = p.piping ?? "#e8e8e0"; for (const v of [0.29, 0.455]) g.fillRect(0, v * S, S, 0.012 * S);
+      zip(g, 0.5 * S, 0, 0.5 * S, "#e8e4dc");
+      g.fillStyle = DARK(0.25); g.fillRect(0.62 * S, 0.16 * S, 0.2 * S, 0.012 * S); g.fillStyle = "#d8d4cc"; g.fillRect(0.8 * S, 0.15 * S, 0.02 * S, 0.05 * S); // pocket zip and pull
+      for (const u of [0.15, 0.85]) { g.strokeStyle = DARK(0.22); g.lineWidth = 3; g.beginPath(); g.moveTo(u * S, 0.55 * S); g.quadraticCurveTo(u * S + (u < 0.5 ? 0.06 : -0.06) * S, 0.7 * S, u * S, 0.85 * S); g.stroke(); } // wind folds
+      g.fillStyle = shade(p.color, 0.8); g.fillRect(0, 0.93 * S, S, 0.07 * S); // elastic hem
+      stitch(g, [[0, 0.92 * S], [S, 0.92 * S]]);
+    }
     if (p.kind === "chef") {
       const bt = p.buttons ?? "#2a2a2e";
       // double-breasted: the right panel crosses over, two columns of buttons
@@ -395,6 +415,8 @@ export const torsoSide = (p: TorsoPrint, detail = true) =>
     if (p.kind === "jersey") { g.fillStyle = p.color2; g.fillRect(0.4 * 256, 0, 0.2 * 256, 256); } // side panel (a back stripe from behind)
     if (p.kind === "tunic") { g.fillStyle = p.belt ?? "#4a3020"; g.fillRect(0, 0.72 * 256, 256, 0.1 * 256); }
     if (p.kind === "tracksuit") ribs(g, 0, 0.92 * 256, 256, 0.08 * 256, shade(p.color, 0.8));
+    if (p.kind === "cardigan") ribs(g, 0, 0.9 * 256, 256, 0.1 * 256, shade(p.color, 0.86));
+    if (p.kind === "windbreaker") { g.fillStyle = p.band; g.fillRect(0, 0.3 * 256, 256, 0.16 * 256); g.fillStyle = p.piping ?? "#e8e8e0"; for (const v of [0.29, 0.455]) g.fillRect(0, v * 256, 256, 0.012 * 256); g.fillStyle = shade(p.color, 0.8); g.fillRect(0, 0.93 * 256, 256, 0.07 * 256); }
     if (p.kind === "waistcoat") { g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0, 256, 256); } // satin back
     if (detail) fabric(g, 256, 256, "ts" + p.kind + p.color, { folds: false });
   });
@@ -427,6 +449,11 @@ export const armSide = (o: Outfit, skin: string, outer = false) => {
       g.fillStyle = t.trim ?? shade(t.color, 0.6); g.fillRect(0, 256 * 0.86, 128, 256 * 0.14);
       if (outer) { g.fillStyle = shade(t.color, 0.85); g.fillRect(30, 40, 64, 46); zip(g, 62, 44, 84, "#d8d4cc"); stitch(g, [[30, 40], [94, 40], [94, 86], [30, 86], [30, 40]], DARK(0.4), 2, [4, 3]); } // sleeve pocket
     }
+    if (t.kind === "cardigan" && detail) {
+      g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); knit(g, 128, 256 * len, s.color); g.restore();
+      if (len >= 0.6) { g.fillStyle = t.patches ?? shade(s.color, 0.62); g.beginPath(); g.ellipse(64, 256 * 0.55, 30, 40, 0, 0, Math.PI * 2); g.fill(); stitch(g, [[34, 256 * 0.55], [64, 256 * 0.55 - 40], [94, 256 * 0.55], [64, 256 * 0.55 + 40], [34, 256 * 0.55]], DARK(0.35), 2, [3, 3]); } // elbow patch
+    }
+    if (t.kind === "windbreaker") { g.fillStyle = t.band; g.fillRect(0, 256 * 0.18, 128, 256 * 0.08); g.fillStyle = t.piping ?? "#e8e8e0"; g.fillRect(0, 256 * 0.175, 128, 3); g.fillRect(0, 256 * 0.26, 128, 3); if (len >= 0.95) { g.fillStyle = shade(s.color, 0.8); g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); } }
     if (t.kind === "tracksuit" && outer) { g.fillStyle = t.stripe; g.fillRect(40, 0, 14, 256 * 0.86); g.fillRect(74, 0, 14, 256 * 0.86); }
     if (t.kind === "jersey") { g.fillStyle = t.color2; g.fillRect(0, 256 * len - 26, 128, 12); }
     if (t.kind === "tunic" && len >= 0.95) { g.fillStyle = t.trim; g.fillRect(0, 256 * 0.86, 128, 256 * 0.06); }
@@ -435,7 +462,7 @@ export const armSide = (o: Outfit, skin: string, outer = false) => {
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
-    } else if (detail && len >= 0.95 && ["hoodie", "sweater", "jacket", "puffer", "tracksuit"].includes(t.kind)) ribs(g, 0, 256 * 0.86, 128, 256 * 0.09, shade(s.color, 0.88));
+    } else if (detail && len >= 0.95 && ["hoodie", "sweater", "jacket", "puffer", "tracksuit", "cardigan"].includes(t.kind)) ribs(g, 0, 256 * 0.86, 128, 256 * 0.09, shade(s.color, 0.88));
     else if (detail && len >= 0.95 && (t.kind === "suit" || t.kind === "blazer")) { g.fillStyle = t.shirt; g.fillRect(0, 256 * 0.86, 128, 256 * 0.05); }
     if (detail) {
       g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip();

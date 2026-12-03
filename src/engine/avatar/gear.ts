@@ -100,6 +100,16 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(1.4, 0.16, 1.1), m, [0, 3.95, 0]);
     put(g, new THREE.ConeGeometry(0.2, 0.42, 4), m, [0, 3.72, 0.56], [Math.PI, Math.PI / 4, 0]);
   }
+  if (t.kind === "cardigan") { // a thick shawl collar rolling from the neck down into the V
+    const m = M(darker(t.color, 0.9), 0.95);
+    for (const sx of [-1, 1]) put(g, B(0.3, 1.0, 0.14), m, [sx * 0.34, 3.66, 0.55], [0.12, 0, sx * -0.42]);
+    put(g, new THREE.TorusGeometry(0.5, 0.13, 6, 14, Math.PI), m, [0, 4.0, -0.02], [Math.PI / 2 + 0.1, 0, Math.PI]);
+  }
+  if (t.kind === "windbreaker") { // a stand-up collar, zip pull at the half zip
+    const m = M(t.color, 0.6);
+    put(g, B(1.3, 0.3, 0.08), m, [0, 4.1, 0.46]); for (const sx of [-1, 1]) put(g, B(0.08, 0.3, 0.9), m, [sx * 0.65, 4.1, 0.02]); put(g, B(1.3, 0.3, 0.08), m, [0, 4.1, -0.42]);
+    put(g, B(0.08, 0.2, 0.05), M("#e8e4dc", 0.3, 0.5), [0, 3.85, 0.53]);
+  }
   if (t.kind === "labCoat") { // lapels over the chest
     const m = M(darker(t.color, 0.94), 0.8);
     for (const sx of [-1, 1]) put(g, B(0.34, 0.9, 0.05), m, [sx * 0.42, 3.6, 0.53], [0, 0, sx * -0.38]);
@@ -169,6 +179,20 @@ export const buildHeadGear = (def: CharacterDef) => {
       put(g, new THREE.CylinderGeometry(0.17, 0.17, 0.14, 16), M("#3a3634", 0.5), [sx * 0.22, 1.02, 0.6], [Math.PI / 2 - 0.3, 0, 0]);
       put(g, new THREE.CylinderGeometry(0.13, 0.13, 0.15, 16), lens, [sx * 0.22, 1.03, 0.62], [Math.PI / 2 - 0.3, 0, 0]);
     }
+  }
+  if (gear.helmet) { // a vented cycling helmet: shell, stripe, vents, visor peak and a chin strap
+    const h = gear.helmet, m = M(h.color, 0.35, 0.1);
+    const shell = put(g, new THREE.SphereGeometry(0.8, 22, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), m, [0, 0.98, -0.02]);
+    shell.scale.set(1.02, 0.78, 1.14);
+    const rim = put(g, new THREE.CylinderGeometry(0.82, 0.82, 0.1, 22, 1, true), M(darker(h.color, 0.55), 0.6), [0, 0.97, -0.02]);
+    rim.scale.set(1.02, 1, 1.14); (rim.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    if (h.stripe) put(g, B(0.22, 0.06, 1.7), M(h.stripe, 0.4), [0, 1.6, -0.04], [0.06, 0, 0]);
+    const vent = M("#1a1a1e", 0.7);
+    for (const sx of [-1, 1]) for (const k of [-1, 0, 1]) put(g, B(0.1, 0.06, 0.5), vent, [sx * 0.36, 1.48 - Math.abs(k) * 0.08, k * 0.42], [0, 0, sx * -0.45]);
+    put(g, B(0.9, 0.05, 0.3), M(h.visor ?? darker(h.color, 0.4), 0.5), [0, 1.02, 0.92], [-0.18, 0, 0]);
+    const st = M("#1e1e22", 0.8);
+    for (const sx of [-1, 1]) put(g, B(0.06, 0.95, 0.08), st, [sx * 0.63, 0.5, 0.18], [0.2, 0, 0]);
+    put(g, B(0.3, 0.12, 0.1), st, [0, 0.03, 0.5]);
   }
   if (gear.headband) { // a band round the forehead, over the hair
     const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);
