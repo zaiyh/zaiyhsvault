@@ -270,5 +270,71 @@
   "seconds": 0.77,
   "what": "transition sound",
   "where": "transitions and cuts to a new place or time"
+ },
+ "bike_bell": {
+  "title": "bicycle-bell_04.wav",
+  "creator": "newagesoup",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/newagesoup/sounds/383593",
+  "source": "freesound",
+  "query": "bicycle bell ring",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 107 dB above the quiet parts, at 0.03 s"
+ },
+ "car_horn": {
+  "title": "Car_horn_mid.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/164626",
+  "source": "freesound",
+  "query": "car horn honk",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 97 dB above the quiet parts, at 0.84 s"
+ },
+ "city_traffic": {
+  "title": "busy city 05",
+  "creator": "rucisko",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/rucisko/sounds/462494",
+  "source": "freesound",
+  "query": "city street traffic ambience",
+  "kind": "layer",
+  "seconds": 30.0,
+  "check": "event stands 30 dB above the quiet parts, at 11.53 s"
+ },
+ "waves": {
+  "title": "waves_1.wav",
+  "creator": "haldigital97",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/haldigital97/sounds/241824",
+  "source": "freesound",
+  "query": "ocean waves beach",
+  "kind": "layer",
+  "seconds": 30.0,
+  "check": "event stands 26 dB above the quiet parts, at 95.08 s"
+ },
+ "forest_birds": {
+  "title": "sfx_amb_forest_spring_afternoon-01.wav",
+  "creator": "bajko",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/bajko/sounds/385280",
+  "source": "freesound",
+  "query": "forest birds ambience",
+  "kind": "layer",
+  "seconds": 30.0,
+  "check": "event stands 32 dB above the quiet parts, at 11.15 s"
+ },
+ "kids_laugh": {
+  "title": "Giggling.wav",
+  "creator": "mrbriandesign",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/mrbriandesign/sounds/86991",
+  "source": "freesound",
+  "query": "children laughing",
+  "kind": "oneshot",
+  "seconds": 4.0,
+  "check": "event stands 99 dB above the quiet parts, at 0.24 s"
  }
 }

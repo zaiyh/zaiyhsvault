@@ -1,0 +1,23 @@
+script check (world family): projects/bikes/script.txt
+  length at 188 words/min: 79 s
+  CHECK words                              248  (samples 370 to 435)
+  CHECK sentences                          43  (samples 49 to 68)
+  ok    median sentence                    6  (samples 5 to 7)
+  ok    longest sentence                   16  (samples 16 to 25)
+  ok    sentences of 4 words or fewer %    30  (samples 22 to 41)
+  ok    sentences starting And %           12  (samples 4 to 13)
+  ok    quoted lines                       4  (samples 0 to 9)
+structure
+  ok    opens 'In this world,'             In this world, your bike can ride you anywhere it has been b
+  ok    'You see,' in the first 8 %        at 8 %
+  ok    the turn at 34 to 43 %             at 45 %: Then came the class trip to the forest.
+  info  narrator first speaks of themself  not found   (samples 12 to 27 %)
+  ok    'Now ...' coda in the last lines   at 94 %: Now my bike knows 31 places.
+  ok    short, finished last line          2 words (samples 4 to 14): My driveway.
+  info  planted line repeated later       yes: a bike goes where it knows best
+  info  triple beats / sound words        - / -   (samples: 5 of 8 use one or both)
+  info  nickname                           yes
+uniqueness
+  ok    five-word runs shared with a sample 0  (1 house phrases allowed)
+  ok    names already used by the samples  none
+RESULT: 2 to look at: words, sentences

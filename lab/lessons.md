@@ -116,3 +116,20 @@ These override older defaults where they differ.
 - **Look:** read `lab/cine-kit.md` before writing story.json. Use the moody looks with practical lights (lamps, candles, windows, rims), dress every set (3+ pieces in frame), add a face key light on close-ups, `cine.dof` on close-ups and over-the-shoulder shots, `camera.handheld`, and one special shot per scene (low angle, tilt, binoculars). Colour journey: day, then golden hour, then blue night with warm lights.
 - **Wardrobe (standing goal):** every video adds at least one new garment or hairstyle to the engine. Main characters get detailed clothing (see the "Wardrobe" section of `lab/cine-kit.md`).
 - **Pacing (read `lab/pacing.md` at stage 2):** frame 1 is the most striking image; the first sentence states the world's rule and stakes within 3 s; a new beat every 5 to 8 s; hold the main payoff until the last 10 to 15%; end on a punch line and hard cut, with no outro. Script length: ask zaiyh (recommended 60 to 80 s, about 190 to 250 words) until they decide.
+
+From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.3):
+- **Camera 50: riding shots feel still.** A camera that tracks a rider at the same speed shows little frame change. Next time
+  let the rider pass the camera (start beside, end behind), add whip-ins between riders, and push in 20-25 % on parked shots.
+- **Detail 47: fog and plain sidewalks are smooth.** Keep fog density at or below 0.017 and mist at or below 0.3, and dress
+  street shots with parked bikes, cars, benches and walkers in the near band, not only on the far sidewalk.
+- **Arc 70: warmth barely rose (x1.03 vs x1.69).** The fog act is grey and cool and the ending is golden; move the rescue
+  under warm windows and street lamps, and grade the night warmer.
+- **lookOverrides replace whole top-level keys.** "lights" without "hemi", or "post" with only "exposure", crash the render.
+  Use `cine.exposure` / `cine.bloom` for small changes.
+- **Portrait framing:** at fov 48 the frame is only about dist/3 wide, so a two-shot of characters 7 studs apart needs
+  a camera 17+ studs back.
+- **Riders:** actor `ride` {kind, color, pedal, lean}; the spacing check counts the bike (1.4 behind, 4.3 ahead).
+
+## Built in (bikes)
+- Riding bikes (`ride`), helmet gear, cardigan and windbreaker torsos, a `map` object, clips noHands / handOver, and
+  12 background classmates with their own outfits and face cycles (projects/bikes/make_extras.py).

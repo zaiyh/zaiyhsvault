@@ -1,0 +1,9382 @@
+{
+ "audio": "audio/bikes.wav",
+ "names": [
+  "Grandpa",
+  "Jax",
+  "Loopy",
+  "Miss",
+  "Pell",
+  "Mom"
+ ],
+ "sfx": [
+  "Honk!",
+  "Splash.",
+  "Ding",
+  "ding."
+ ],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "01_hook",
+   "cue": 0,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      -9
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 4,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.5,
+        -9
+       ]
+      },
+      {
+       "f": 71,
+       "pos": [
+        -1.5,
+        3
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2000000000000002,
+       1.2,
+       11
+      ],
+      "target": [
+       -1,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.4040000000000001,
+       1.704,
+       9.38
+      ],
+      "target": [
+       -1,
+       4.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "cruiser",
+       "pos": [
+        4.5,
+        0,
+        -16
+       ],
+       "color": "#f2c42a",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          4.5,
+          -16
+         ]
+        },
+        {
+         "f": 71,
+         "pos": [
+          4.5,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 1,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bike_bell",
+     "at": 2,
+     "gain": -4
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "02_anywhere",
+   "cue": 8,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "k0",
+     "pos": [
+      -22,
+      3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 22,
+       "v": "thinking"
+      },
+      {
+       "f": 44,
+       "v": "proud"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -22,
+        3
+       ]
+      },
+      {
+       "f": 86,
+       "pos": [
+        14,
+        3
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a8ae8"
+     }
+    },
+    {
+     "character": "k3",
+     "pos": [
+      22,
+      9
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 29,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 52,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        22,
+        9
+       ]
+      },
+      {
+       "f": 81,
+       "pos": [
+        -10,
+        9
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#e84a6a"
+     }
+    },
+    {
+     "character": "bookworm",
+     "pos": [
+      -30,
+      15
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -30,
+        15
+       ]
+      },
+      {
+       "f": 86,
+       "pos": [
+        4,
+        15
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#c84a6a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       1,
+       6,
+       24
+      ],
+      "target": [
+       -8,
+       3.2,
+       7
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       1,
+       6,
+       24
+      ],
+      "target": [
+       -2,
+       3.2,
+       7
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.20000000000000007,
+       5.44,
+       20.6
+      ],
+      "target": [
+       -2,
+       3.2,
+       7
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "bmx",
+       "pos": [
+        26,
+        0,
+        -1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          26,
+          -1
+         ]
+        },
+        {
+         "f": 76,
+         "pos": [
+          -8,
+          -1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 2,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "03_block",
+   "cue": 13,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 16,
+       "v": "blank"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -6,
+        2
+       ]
+      },
+      {
+       "f": 58,
+       "pos": [
+        6,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -14,
+      8
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 37,
+       "v": "proud"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#f2c42a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      13,
+      9
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 44,
+       "v": "dotSmile"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#f2f2f2",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.01,
+       17,
+       3.5
+      ],
+      "target": [
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6074999999999999,
+       12.75,
+       3.375
+      ],
+      "target": [
+       0,
+       0,
+       3
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.15
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 15
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "04_grandpa",
+   "cue": 20,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -16,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 24,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -16,
+        1
+       ]
+      },
+      {
+       "f": 52,
+       "pos": [
+        -4,
+        1
+       ]
+      },
+      {
+       "f": 86,
+       "pos": [
+        -4,
+        1
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#5a9ac8",
+      "pedal": false
+     },
+     "clips": [
+      {
+       "clip": "noHands",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10.346153846153847,
+       4.2,
+       12.0
+      ],
+      "target": [
+       -13.346153846153847,
+       3.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.1884615384615387,
+       4.2,
+       10.35
+      ],
+      "target": [
+       -4.588461538461539,
+       3.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "table",
+       "pos": [
+        5.5,
+        0,
+        -1.2
+       ],
+       "color": "#8a5a3a",
+       "color2": "#e84a6a"
+      },
+      {
+       "kind": "donut",
+       "pos": [
+        3.4,
+        2.85,
+        -1.4
+       ]
+      },
+      {
+       "kind": "cake",
+       "pos": [
+        5.2,
+        2.85,
+        -1.2
+       ]
+      },
+      {
+       "kind": "cupcake",
+       "pos": [
+        6.8,
+        2.85,
+        -0.8
+       ]
+      },
+      {
+       "kind": "pancakes",
+       "pos": [
+        7.8,
+        2.85,
+        -1.6
+       ]
+      },
+      {
+       "kind": "milkshake",
+       "pos": [
+        4.3,
+        2.85,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 3,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "05_bakery",
+   "cue": 26,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -4,
+      1
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "word": 28,
+       "v": "grin"
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#5a9ac8",
+      "pedal": false
+     },
+     "clips": [
+      {
+       "clip": "noHands",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       4.6,
+       8
+      ],
+      "target": [
+       2.5,
+       3.6,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.7000000000000002,
+       4.5,
+       7.15
+      ],
+      "target": [
+       2.5,
+       3.6,
+       -0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "table",
+       "pos": [
+        5.5,
+        0,
+        -1.2
+       ],
+       "color": "#8a5a3a",
+       "color2": "#e84a6a"
+      },
+      {
+       "kind": "donut",
+       "pos": [
+        3.4,
+        2.85,
+        -1.4
+       ]
+      },
+      {
+       "kind": "cake",
+       "pos": [
+        5.2,
+        2.85,
+        -1.2
+       ]
+      },
+      {
+       "kind": "cupcake",
+       "pos": [
+        6.8,
+        2.85,
+        -0.8
+       ]
+      },
+      {
+       "kind": "pancakes",
+       "pos": [
+        7.8,
+        2.85,
+        -1.6
+       ]
+      },
+      {
+       "kind": "milkshake",
+       "pos": [
+        4.3,
+        2.85,
+        -0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 27
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      5,
+      3,
+      -1
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "06_library",
+   "cue": 31,
+   "set": "library",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "bookworm",
+     "pos": [
+      0,
+      -12
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 35,
+       "v": "starstruck"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -12
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        0,
+        1
+       ]
+      },
+      {
+       "f": 94,
+       "pos": [
+        0,
+        1
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#c84a6a"
+     }
+    },
+    {
+     "character": "k6",
+     "pos": [
+      -9,
+      5
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 27,
+       "v": "thinking"
+      },
+      {
+       "f": 51,
+       "v": "proud"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "sandwich"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    },
+    {
+     "character": "k9",
+     "pos": [
+      9.5,
+      5.5
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 25,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 50,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       3,
+       4.4,
+       13
+      ],
+      "target": [
+       6,
+       3.5,
+       -3
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       3,
+       4.4,
+       13
+      ],
+      "target": [
+       0,
+       3.5,
+       -3
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.65,
+       4.175000000000001,
+       9.0
+      ],
+      "target": [
+       0,
+       3.5,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_c",
+     "word": 36
+    }
+   ]
+  },
+  {
+   "id": "07_beach",
+   "cue": 38,
+   "set": "beach",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      -12,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "cheeky"
+      },
+      {
+       "word": 42,
+       "v": "smug"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -12,
+        2
+       ]
+      },
+      {
+       "f": 69,
+       "pos": [
+        2,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.007246376811594,
+       1.2,
+       12.0
+      ],
+      "target": [
+       -9.007246376811594,
+       4.2,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.468840579710145,
+       1.2,
+       10.5
+      ],
+      "target": [
+       0.8688405797101447,
+       4.2,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "iceCreamTruck",
+       "pos": [
+        14,
+        0,
+        -10
+       ],
+       "yaw": -70
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 5,
+     "area": [
+      -18,
+      -16,
+      -6,
+      -10
+     ],
+     "facing": 20,
+     "mood": "calm",
+     "seed": 4
+    },
+    {
+     "palette": "town",
+     "count": 5,
+     "area": [
+      8,
+      -18,
+      20,
+      -12
+     ],
+     "facing": -20,
+     "mood": "calm",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "08_city",
+   "cue": 46,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      12,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        12,
+        2
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        -4,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.969696969696969,
+       4.2,
+       13.0
+      ],
+      "target": [
+       8.969696969696969,
+       3.6,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.4303030303030306,
+       4.2,
+       11.35
+      ],
+      "target": [
+       -1.0303030303030303,
+       3.6,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "sportsCar",
+       "pos": [
+        40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          40,
+          -8
+         ]
+        },
+        {
+         "f": 40,
+         "pos": [
+          -40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "color": "#d8202a"
+      },
+      {
+       "kind": "police",
+       "pos": [
+        -16,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 6,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "09_mountain",
+   "cue": 49,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      0,
+      -4
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 51,
+       "v": "smug"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "pedal": false
+     },
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 9
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 13.7
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       5,
+       11
+      ],
+      "target": [
+       0,
+       15.5,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0,
+       7.1,
+       8.0
+      ],
+      "target": [
+       0,
+       15.5,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "size": [
+        16,
+        6,
+        14
+       ],
+       "pos": [
+        0,
+        3,
+        -4
+       ],
+       "color": "#7a7a80"
+      },
+      {
+       "shape": "box",
+       "size": [
+        11,
+        5,
+        10
+       ],
+       "pos": [
+        0.5,
+        8.5,
+        -4.5
+       ],
+       "color": "#8a8a90"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7,
+        2.2,
+        7
+       ],
+       "pos": [
+        0,
+        12.1,
+        -4
+       ],
+       "color": "#9a9aa2"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7.4,
+        0.6,
+        7.4
+       ],
+       "pos": [
+        0,
+        13.4,
+        -4
+       ],
+       "color": "#f2f4f8"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 52
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "10_weird",
+   "cue": 54,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 57,
+       "v": "thinking"
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#5a9ac8",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.8,
+       7.6
+      ],
+      "target": [
+       0,
+       4.85,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.30000000000000004,
+       4.805,
+       6.84
+      ],
+      "target": [
+       0,
+       4.85,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 59,
+     "lead": 1.84
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "11_dentist",
+   "cue": 59,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -10,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 63,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -10,
+        1
+       ]
+      },
+      {
+       "f": 77,
+       "pos": [
+        -2,
+        1
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#5a9ac8"
+     },
+     "talk": [
+      [
+       34,
+       53
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.75974025974026,
+       4.6,
+       11.0
+      ],
+      "target": [
+       -8.25974025974026,
+       4.0,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.5168831168831174,
+       4.6,
+       9.5
+      ],
+      "target": [
+       -2.5168831168831174,
+       4.0,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 7,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "12_again",
+   "cue": 65,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -4,
+      1
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 68,
+       "v": "deadpan"
+      }
+     ],
+     "ride": {
+      "kind": "cruiser",
+      "color": "#5a9ac8",
+      "pedal": false
+     },
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "word": 67
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -6,
+       4.6,
+       7
+      ],
+      "target": [
+       -5,
+       3.8,
+       -0.5
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       -6,
+       4.6,
+       7
+      ],
+      "target": [
+       0,
+       3.8,
+       -0.5
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.680000000000001,
+       4.504,
+       6.1
+      ],
+      "target": [
+       0,
+       3.8,
+       -0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "table",
+       "pos": [
+        5.5,
+        0,
+        -1.2
+       ],
+       "color": "#8a5a3a",
+       "color2": "#e84a6a"
+      },
+      {
+       "kind": "donut",
+       "pos": [
+        3.4,
+        2.85,
+        -1.4
+       ]
+      },
+      {
+       "kind": "cake",
+       "pos": [
+        5.2,
+        2.85,
+        -1.2
+       ]
+      },
+      {
+       "kind": "cupcake",
+       "pos": [
+        6.8,
+        2.85,
+        -0.8
+       ]
+      },
+      {
+       "kind": "pancakes",
+       "pos": [
+        7.8,
+        2.85,
+        -1.6
+       ]
+      },
+      {
+       "kind": "milkshake",
+       "pos": [
+        4.3,
+        2.85,
+        -0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 69
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "13_mom",
+   "cue": 71,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      3.5,
+      -1
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 75,
+       "v": "suspicious"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 74
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -5,
+      1
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "word": 77,
+       "v": "pout"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.4,
+       13
+      ],
+      "target": [
+       -0.5,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.66,
+       4.312,
+       10.14
+      ],
+      "target": [
+       -0.5,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 8,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 76
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "14_aroundblock",
+   "cue": 79,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      10,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 82,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        10,
+        2
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        -10,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    },
+    {
+     "character": "k5",
+     "pos": [
+      -16,
+      9
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 31,
+       "v": "smug"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#2a2a2e",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k10",
+     "pos": [
+      15,
+      10
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 40,
+       "v": "catSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       4.2,
+       14.0
+      ],
+      "target": [
+       5.0,
+       3.6,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -13.1,
+       4.2,
+       12.2
+      ],
+      "target": [
+       -11.5,
+       3.6,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 9,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "15_2000",
+   "cue": 85,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -26,
+      3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 28,
+       "v": "blank"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -26,
+        3
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        26,
+        3
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       3.95,
+       21.0
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 72,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "hatchback",
+       "pos": [
+        36,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          36,
+          -14
+         ]
+        },
+        {
+         "f": 72,
+         "pos": [
+          -36,
+          -14
+         ]
+        }
+       ],
+       "lights": false
+      },
+      {
+       "kind": "sedan",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#3a6ac8"
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": false
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 10
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "16_jax",
+   "cue": 89,
+   "set": "classroom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      1.5,
+      -6
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "cheeky"
+      },
+      {
+       "word": 91,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castForward",
+       "word": 90
+      }
+     ],
+     "talk": [
+      [
+       8,
+       29
+      ]
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3,
+      3
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "f": 14,
+       "v": "pout"
+      }
+     ]
+    },
+    {
+     "character": "k0",
+     "pos": [
+      -6,
+      -8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 22,
+       "v": "cheeky"
+      },
+      {
+       "f": 44,
+       "v": "wink"
+      }
+     ]
+    },
+    {
+     "character": "k3",
+     "pos": [
+      6,
+      -8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 29,
+       "v": "catSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.8,
+       5.4,
+       4.5
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.8699999999999997,
+       5.32,
+       3.45
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "kids_laugh",
+     "word": 92,
+     "gain": -10
+    },
+    {
+     "type": "pop_c",
+     "word": 92
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "17_everyone",
+   "cue": 93,
+   "set": "classroom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "word": 96,
+       "v": "holdingTears"
+      }
+     ],
+     "faceFx": [
+      {
+       "type": "gloom",
+       "f": 6
+      }
+     ]
+    },
+    {
+     "character": "k0",
+     "pos": [
+      -5.5,
+      -5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 22,
+       "v": "catSmile"
+      },
+      {
+       "f": 44,
+       "v": "smug"
+      }
+     ]
+    },
+    {
+     "character": "k3",
+     "pos": [
+      5.5,
+      -5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "f": 29,
+       "v": "squeeze"
+      }
+     ]
+    },
+    {
+     "character": "k6",
+     "pos": [
+      -3.3,
+      -10.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 27,
+       "v": "cheeky"
+      }
+     ]
+    },
+    {
+     "character": "k10",
+     "pos": [
+      3.3,
+      -10.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 40,
+       "v": "wink"
+      }
+     ]
+    },
+    {
+     "character": "k2",
+     "pos": [
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 33,
+       "v": "grin"
+      }
+     ]
+    },
+    {
+     "character": "jax",
+     "pos": [
+      -5.5,
+      -0.5
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 21,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5.5,
+       15
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       5.175,
+       11.0
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "kids_laugh",
+     "at": 0,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "18_always",
+   "cue": 98,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -3.0,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "milkshake",
+      "color": "#8a5a3a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      3.8,
+      0.5
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.4,
+       12.0
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.5600000000000002,
+       4.312,
+       9.25
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "19_quote",
+   "cue": 103,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -2.6,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 107,
+       "v": "wink"
+      },
+      {
+       "word": 109,
+       "v": "dotSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "milkshake",
+      "color": "#8a5a3a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ],
+     "talk": [
+      [
+       0,
+       54
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.3999999999999999,
+       4.8,
+       6.6
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.02400000000000002,
+       4.784,
+       5.992
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "20_trip",
+   "cue": 110,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      0,
+      -14
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 21,
+       "v": "laugh"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -14
+       ]
+      },
+      {
+       "f": 52,
+       "pos": [
+        0,
+        10
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a"
+     }
+    },
+    {
+     "character": "k0",
+     "pos": [
+      3.4,
+      -22.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 22,
+       "v": "thinking"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        3.4,
+        -22.5
+       ]
+      },
+      {
+       "f": 52,
+       "pos": [
+        3.4,
+        1.5
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a8ae8"
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      -3.4,
+      -31.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 33,
+       "v": "neutralTalk"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -3.4,
+        -31.0
+       ]
+      },
+      {
+       "f": 52,
+       "pos": [
+        -3.4,
+        -7.0
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#4ab86a"
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      3.4,
+      -39.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 21,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        3.4,
+        -39.5
+       ]
+      },
+      {
+       "f": 52,
+       "pos": [
+        3.4,
+        -15.5
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#f2f2f2"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       5,
+       3.2,
+       16
+      ],
+      "target": [
+       7,
+       3.5,
+       -4
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       5,
+       3.2,
+       16
+      ],
+      "target": [
+       0,
+       3.5,
+       -4
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.4,
+       3.2600000000000002,
+       12.0
+      ],
+      "target": [
+       0,
+       3.5,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "21_forest",
+   "cue": 116,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      -8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -8
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        0,
+        4
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    },
+    {
+     "character": "twin1",
+     "pos": [
+      -3.4,
+      -24
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 28,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -3.4,
+        -24
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        -3.4,
+        -10
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#7a4ac8"
+     }
+    },
+    {
+     "character": "twin2",
+     "pos": [
+      3.4,
+      -26
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        3.4,
+        -26
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        3.4,
+        -12
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#9a6ad8"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       1.4,
+       9.5
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.64,
+       1.8199999999999998,
+       7.925
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "22_fog",
+   "cue": 118,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      6
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "jax",
+     "pos": [
+      6.5,
+      6
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      -6.5,
+      -9
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 33,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#4ab86a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      6.5,
+      -9.5
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#f2f2f2",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5,
+       9,
+       24
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.4999999999999996,
+       7.92,
+       19.32
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "word": 129,
+     "lead": 7.15,
+     "gain": -6
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "23_yelled",
+   "cue": 122,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 124,
+       "v": "angryTalk"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a",
+      "pedal": false
+     },
+     "talk": [
+      [
+       9,
+       28
+      ]
+     ],
+     "talkStyle": "shout"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.8,
+       5.7
+      ],
+      "target": [
+       0,
+       4.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6800000000000002,
+       4.779999999999999,
+       4.93
+      ],
+      "target": [
+       0,
+       4.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "24_takeushome",
+   "cue": 125,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a",
+      "pedal": false
+     },
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 125
+      }
+     ],
+     "talk": [
+      [
+       0,
+       36
+      ]
+     ],
+     "talkStyle": "shout"
+    },
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      6
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "jax",
+     "pos": [
+      6.5,
+      6
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 28,
+       "v": "worried"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      -6.5,
+      -9
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "f": 33,
+       "v": "mouthSmall"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#4ab86a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      6.5,
+      -9.5
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 44,
+       "v": "worried"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#f2f2f2",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       1.3,
+       10
+      ],
+      "target": [
+       0,
+       5.5,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.7399999999999998,
+       2.224,
+       7.359999999999999
+      ],
+      "target": [
+       0,
+       5.5,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "25_herbike",
+   "cue": 129,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      0,
+      -2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 132,
+       "v": "scream"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -2
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        0,
+        -40
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a",
+      "lean": 26
+     }
+    },
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      6
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "jax",
+     "pos": [
+      6.5,
+      6
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       4.4,
+       13
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.24,
+       4.328,
+       11.44
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 4
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "26_honk",
+   "cue": 136,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "pell",
+     "pos": [
+      -8,
+      -11
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 136,
+       "v": "hollowShock"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        -11
+       ]
+      },
+      {
+       "f": 12,
+       "pos": [
+        0,
+        -11
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        0,
+        -11
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a7a5a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       4.4,
+       3
+      ],
+      "target": [
+       1,
+       3.4,
+       -11
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.5,
+       4.25,
+       0.8999999999999999
+      ],
+      "target": [
+       1,
+       3.4,
+       -11
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 2,
+      "f1": 12,
+      "ampDeg": [
+       0.8,
+       0.8
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "taxi",
+       "pos": [
+        24,
+        0,
+        -11
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          24,
+          -11
+         ]
+        },
+        {
+         "f": 14,
+         "pos": [
+          7.5,
+          -11
+         ]
+        }
+       ],
+       "lights": true
+      },
+      {
+       "kind": "van",
+       "pos": [
+        20,
+        0,
+        -6.6
+       ],
+       "yaw": -90,
+       "lights": true
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 10,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "at": 0
+    },
+    {
+     "type": "car_horn",
+     "at": 9,
+     "gain": -3
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "27_jaxbike",
+   "cue": 137,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      6.5,
+      6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 140,
+       "v": "scream"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        6.5,
+        6
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        30,
+        -40
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "lean": 28
+     }
+    },
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      6
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       0,
+       4.4,
+       14
+      ],
+      "target": [
+       8,
+       3.8,
+       2
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       0,
+       4.4,
+       14
+      ],
+      "target": [
+       3,
+       3.8,
+       2
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.06000000000000005,
+       4.268000000000001,
+       11.36
+      ],
+      "target": [
+       3,
+       3.8,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "28_splash",
+   "cue": 144,
+   "set": "beach",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      0,
+      -25
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 144,
+       "v": "crying"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitFloor",
+       "at": -1
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": -0.6
+      }
+     ],
+     "faceFx": [
+      {
+       "type": "stream",
+       "f": 8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       4.5,
+       -13
+      ],
+      "target": [
+       0,
+       3,
+       -25
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9499999999999997,
+       4.275,
+       -14.8
+      ],
+      "target": [
+       0,
+       3,
+       -25
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.9,
+       0.9
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "bmx",
+       "pos": [
+        4.2,
+        -0.4,
+        -24
+       ],
+       "yaw": 70,
+       "color": "#e8742a"
+      }
+     ]
+    },
+    {
+     "type": "steam",
+     "pos": [
+      0,
+      0.5,
+      -25
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 3,
+     "size": 4,
+     "period": 50,
+     "color": "#e8f2f8"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "at": 0
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "29_twins",
+   "cue": 145,
+   "set": "library",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "twin1",
+     "pos": [
+      -3.4,
+      -2
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "word": 149,
+       "v": "awkward"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#7a4ac8",
+      "pedal": false
+     }
+    },
+    {
+     "character": "twin2",
+     "pos": [
+      3.4,
+      -2
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 150,
+       "v": "sweatSmile"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#9a6ad8",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       2,
+       5,
+       17
+      ],
+      "target": [
+       -3,
+       3.8,
+       -2
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       2,
+       5,
+       17
+      ],
+      "target": [
+       0,
+       3.8,
+       -2
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.16,
+       4.736,
+       12.82
+      ],
+      "target": [
+       0,
+       3.8,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      0,
+      7.5,
+      1
+     ],
+     "color": "#ffb468",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      10,
+      12
+     ],
+     "target": [
+      0,
+      3.6,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 320,
+     "angle": 22,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "whoosh_short",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "30_closed",
+   "cue": 152,
+   "set": "library",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "twin1",
+     "pos": [
+      -3.4,
+      -2
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "f": 28,
+       "v": "pout"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#7a4ac8",
+      "pedal": false
+     },
+     "faceFx": [
+      {
+       "type": "gloom",
+       "f": 4
+      }
+     ]
+    },
+    {
+     "character": "twin2",
+     "pos": [
+      3.4,
+      -2
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "pout"
+      },
+      {
+       "f": 28,
+       "v": "gloomy"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#9a6ad8",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.8,
+       15
+      ],
+      "target": [
+       0,
+       4.0,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.175,
+       4.68,
+       12.45
+      ],
+      "target": [
+       0,
+       4.0,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      0,
+      7.5,
+      1
+     ],
+     "color": "#ffb468",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      10,
+      12
+     ],
+     "target": [
+      0,
+      3.6,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 320,
+     "angle": 22,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 153
+    }
+   ],
+   "cine": {
+    "exposure": 0.8
+   }
+  },
+  {
+   "id": "31_toomany",
+   "cue": 155,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 158,
+       "v": "thinking"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      -7,
+      9
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "f": 33,
+       "v": "suspicious"
+      },
+      {
+       "f": 62,
+       "v": "shocked"
+      }
+     ]
+    },
+    {
+     "character": "k5",
+     "pos": [
+      7,
+      9.5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "holdingTears"
+      },
+      {
+       "f": 31,
+       "v": "hollowShock"
+      },
+      {
+       "f": 61,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "k7",
+     "pos": [
+      -4,
+      15
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 42,
+       "v": "shocked"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       16,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       14.44,
+       18.88
+      ],
+      "target": [
+       0,
+       3,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "bike",
+       "pos": [
+        -2,
+        0,
+        -4
+       ],
+       "color": "#2a8ae8",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -2,
+          -4
+         ]
+        },
+        {
+         "f": 67,
+         "pos": [
+          -30,
+          -30
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "bmx",
+       "pos": [
+        2,
+        0,
+        -4
+       ],
+       "color": "#f2c42a",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          2,
+          -4
+         ]
+        },
+        {
+         "f": 67,
+         "pos": [
+          30,
+          -26
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "cruiser",
+       "pos": [
+        0,
+        0,
+        -6
+       ],
+       "color": "#7ad8c8",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          0,
+          -6
+         ]
+        },
+        {
+         "f": 67,
+         "pos": [
+          4,
+          -60
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "bike",
+       "pos": [
+        -4,
+        0,
+        -2
+       ],
+       "color": "#c84ac8",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -4,
+          -2
+         ]
+        },
+        {
+         "f": 67,
+         "pos": [
+          -34,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "bike",
+       "pos": [
+        4,
+        0,
+        -2
+       ],
+       "color": "#3a6a3a",
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          4,
+          -2
+         ]
+        },
+        {
+         "f": 67,
+         "pos": [
+          34,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 2
+    },
+    {
+     "type": "whoosh_short",
+     "at": 14
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "32_understood",
+   "cue": 161,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 163,
+       "v": "thinking"
+      },
+      {
+       "word": 164,
+       "v": "surprised"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.8,
+       4.8,
+       7.2
+      ],
+      "target": [
+       0,
+       4.6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.12,
+       4.779999999999999,
+       6.48
+      ],
+      "target": [
+       0,
+       4.6,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 164
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
+   }
+  },
+  {
+   "id": "33_knowsbest",
+   "cue": 165,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -2.6,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 169,
+       "v": "wink"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "milkshake",
+      "color": "#8a5a3a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.1,
+       4.8,
+       6.6
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.55,
+       4.779999999999999,
+       5.84
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 0,
+     "gain": -4
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    },
+    "saturation": 0.7
+   }
+  },
+  {
+   "id": "34_onlyone",
+   "cue": 172,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 175,
+       "v": "determined"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     },
+     "look": [
+      0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.7,
+       1.0,
+       8.0
+      ],
+      "target": [
+       0.5,
+       2.6,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.88,
+       1.1600000000000001,
+       7.35
+      ],
+      "target": [
+       0.5,
+       2.6,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "35_bike",
+   "cue": 178,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 181,
+       "v": "angryTalk"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     },
+     "talk": [
+      [
+       0,
+       16
+      ],
+      [
+       40,
+       48
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.8,
+       7.0
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       4.79,
+       6.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
+   }
+  },
+  {
+   "id": "36_dingding",
+   "cue": 182,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 183,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        0,
+        -14
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       1.0,
+       10
+      ],
+      "target": [
+       0,
+       3.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.65,
+       1.2,
+       9.2
+      ],
+      "target": [
+       0,
+       3.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bike_bell",
+     "at": 0
+    },
+    {
+     "type": "bike_bell",
+     "word": 183
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "37_throughfog",
+   "cue": 184,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      16
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "deadpan"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        16
+       ]
+      },
+      {
+       "f": 39,
+       "pos": [
+        0,
+        -40
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "lean": 28
+     }
+    },
+    {
+     "character": "k7",
+     "pos": [
+      -8,
+      6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 14,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "k11",
+     "pos": [
+      8,
+      -4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "holdingTears"
+      },
+      {
+       "f": 36,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.5,
+       3.8,
+       16.4
+      ],
+      "target": [
+       0.0,
+       3.6,
+       10.399999999999999
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.0,
+       3.8,
+       -36.58
+      ],
+      "target": [
+       0.0,
+       3.6,
+       -41.68
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "38_door",
+   "cue": 190,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -14,
+      -21
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 193,
+       "v": "starstruck"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14,
+        -21
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -2,
+        -21
+       ]
+      },
+      {
+       "f": 67,
+       "pos": [
+        -2,
+        -21
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       4.2,
+       -14
+      ],
+      "target": [
+       -2,
+       3.6,
+       -21
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.050000000000001,
+       4.11,
+       -15.05
+      ],
+      "target": [
+       -2,
+       3.6,
+       -21
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 193
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ],
+   "cine": {
+    "exposure": 0.85,
+    "bloom": 0.25
+   }
+  },
+  {
+   "id": "39_knewforest",
+   "cue": 195,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -2,
+      -21
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 199,
+       "v": "determined"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     },
+     "look": [
+      0.03,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       4.8,
+       -14.8
+      ],
+      "target": [
+       -2,
+       4.6,
+       -21
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.65,
+       4.779999999999999,
+       -15.42
+      ],
+      "target": [
+       -2,
+       4.6,
+       -21
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 199
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    },
+    "exposure": 0.85,
+    "bloom": 0.25
+   }
+  },
+  {
+   "id": "40_back1",
+   "cue": 201,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "deadpan"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 23,
+       "pos": [
+        0,
+        -20
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -4,
+       3.6,
+       10
+      ],
+      "target": [
+       -7,
+       3.5,
+       -6
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       -4,
+       3.6,
+       10
+      ],
+      "target": [
+       0,
+       3.5,
+       -6
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.1999999999999997,
+       3.5700000000000003,
+       5.2
+      ],
+      "target": [
+       0,
+       3.5,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "41_back2",
+   "cue": 205,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      -18
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 21,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -18
+       ]
+      },
+      {
+       "f": 29,
+       "pos": [
+        0,
+        10
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      0,
+      -26.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 21,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -26.5
+       ]
+      },
+      {
+       "f": 29,
+       "pos": [
+        0,
+        1.5
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#4ab86a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       5.5,
+       3.0,
+       10
+      ],
+      "target": [
+       6,
+       3.4,
+       -2
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       5.5,
+       3.0,
+       10
+      ],
+      "target": [
+       0,
+       3.4,
+       -2
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.0,
+       3.08,
+       7.6
+      ],
+      "target": [
+       0,
+       3.4,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bike_bell",
+     "at": 3,
+     "gain": -8
+    },
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "42_back3",
+   "cue": 207,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      -18
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 28,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -18
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        0,
+        10
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    },
+    {
+     "character": "twin1",
+     "pos": [
+      0,
+      -26.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 28,
+       "v": "laugh"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -26.5
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        0,
+        1.5
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#7a4ac8"
+     }
+    },
+    {
+     "character": "twin2",
+     "pos": [
+      0,
+      -35.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 28,
+       "v": "laugh"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -35.0
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        0,
+        -7.0
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#9a6ad8"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -5.5,
+       3.0,
+       10
+      ],
+      "target": [
+       -6,
+       3.4,
+       -4
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       -5.5,
+       3.0,
+       10
+      ],
+      "target": [
+       0,
+       3.4,
+       -4
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.8000000000000003,
+       3.08,
+       7.199999999999999
+      ],
+      "target": [
+       0,
+       3.4,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bike_bell",
+     "at": 3,
+     "gain": -8
+    },
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "43_thirty",
+   "cue": 209,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "k0",
+     "pos": [
+      -14,
+      -1
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 22,
+       "v": "proud"
+      },
+      {
+       "f": 44,
+       "v": "grin"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#2a8ae8",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -7.5,
+      -2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "inLove"
+      },
+      {
+       "f": 37,
+       "v": "starstruck"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#f2c42a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k2",
+     "pos": [
+      0,
+      -1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "crying"
+      },
+      {
+       "f": 33,
+       "v": "bigHappy"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#4ab86a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k3",
+     "pos": [
+      7.5,
+      -2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 29,
+       "v": "crying"
+      },
+      {
+       "f": 52,
+       "v": "inLove"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#e84a6a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      14,
+      -1
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 44,
+       "v": "grin"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#f2f2f2",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k5",
+     "pos": [
+      -11,
+      7
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 31,
+       "v": "happyArcs"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#2a2a2e",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k6",
+     "pos": [
+      -3.5,
+      7.5
+     ],
+     "yaw": 5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 27,
+       "v": "catSmile"
+      },
+      {
+       "f": 51,
+       "v": "starstruck"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#e8742a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k8",
+     "pos": [
+      3.5,
+      7.5
+     ],
+     "yaw": -5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 38,
+       "v": "dotSmile"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#c84ac8",
+      "pedal": false
+     }
+    },
+    {
+     "character": "k9",
+     "pos": [
+      11,
+      7
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 25,
+       "v": "proud"
+      },
+      {
+       "f": 50,
+       "v": "grin"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#8a5a3a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       12,
+       26
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.72,
+       10.02,
+       20.72
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 18,
+     "area": [
+      -26,
+      -22,
+      26,
+      -18
+     ],
+     "facing": 0,
+     "mood": "relief",
+     "seed": 13
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 6,
+     "gain": -10
+    },
+    {
+     "type": "pop_b",
+     "word": 212
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "44_dripping",
+   "cue": 215,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "sky": {
+     "top": "#8e98a6",
+     "horizon": "#c4cad2",
+     "gradientHeight": 0.5,
+     "haze": "#c8ccd2",
+     "hazeHeight": 0.2,
+     "cloudLight": "#d8dce2",
+     "cloudDark": "#9aa2ae",
+     "cloudCover": 0.95,
+     "cloudScale": 1.2,
+     "cloudSeed": 4
+    },
+    "fog": {
+     "color": "#a8b0bc",
+     "density": 0.017
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#d8dee8",
+      "ground": "#6a6e66",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#e8eef8",
+      "intensity": 1.8,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1.0,
+     "bloom": {
+      "strength": 0.2,
+      "radius": 0.6,
+      "threshold": 0.94
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 0.82,
+      "contrast": 1.02,
+      "lift": [
+       0.01,
+       0.015,
+       0.025
+      ],
+      "gain": [
+       0.97,
+       0.99,
+       1.03
+      ],
+      "gamma": 1,
+      "vignette": 0.3
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      0,
+      -10
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "embarrassed"
+      },
+      {
+       "word": 218,
+       "v": "awkward"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -10
+       ]
+      },
+      {
+       "f": 68,
+       "pos": [
+        0,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a"
+     },
+     "faceFx": [
+      {
+       "type": "sweat"
+      },
+      {
+       "type": "stream",
+       "f": 10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       4.6,
+       2.6470588235294112
+      ],
+      "target": [
+       0.0,
+       4.2,
+       -7.352941176470589
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.08,
+       4.6,
+       9.882352941176471
+      ],
+      "target": [
+       0.0,
+       4.2,
+       1.3823529411764701
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "mist",
+     "area": [
+      -30,
+      -60,
+      30,
+      14
+     ],
+     "layers": 4,
+     "height": 5,
+     "color": "#c8ccd4",
+     "opacity": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "word": 219
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "45_mom2",
+   "cue": 220,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      0,
+      -1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 223,
+       "v": "holdingTears"
+      },
+      {
+       "word": 225,
+       "v": "proud"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       4.4,
+       11
+      ],
+      "target": [
+       0,
+       4.1,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.16,
+       4.3340000000000005,
+       8.36
+      ],
+      "target": [
+       0,
+       4.1,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "relief",
+     "seed": 14,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "46_map",
+   "cue": 226,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      3.2,
+      -1.5
+     ],
+     "yaw": -55,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 229,
+       "v": "dotSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "map",
+      "scale": 1.3
+     },
+     "clips": [
+      {
+       "clip": "handOver",
+       "word": 226
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -4.8,
+      1.5
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "word": 229,
+       "v": "starstruck"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       5.0,
+       16
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.795,
+       4.85,
+       13.6
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffc070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 228
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ],
+   "cine": {
+    "exposure": 0.85,
+    "bloom": 0.25
+   }
+  },
+  {
+   "id": "47_31places",
+   "cue": 231,
+   "set": "beach",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -14,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 235,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14,
+        2
+       ]
+      },
+      {
+       "f": 82,
+       "pos": [
+        8,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -11.036585365853657,
+       4.2,
+       13.0
+      ],
+      "target": [
+       -9.036585365853657,
+       3.6,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.74268292682927,
+       4.2,
+       11.35
+      ],
+      "target": [
+       7.34268292682927,
+       3.6,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "iceCreamTruck",
+       "pos": [
+        16,
+        0,
+        -10
+       ],
+       "yaw": -70
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 5,
+     "area": [
+      -20,
+      -16,
+      -8,
+      -10
+     ],
+     "facing": 20,
+     "mood": "calm",
+     "seed": 15
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "money",
+     "word": 234,
+     "gain": -6
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "48_jaxarrives",
+   "cue": 237,
+   "set": "cityStreet",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "jax",
+     "pos": [
+      18,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 242,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        18,
+        2
+       ]
+      },
+      {
+       "f": 69,
+       "pos": [
+        5.8,
+        2
+       ]
+      },
+      {
+       "f": 85,
+       "pos": [
+        5.8,
+        2
+       ]
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a"
+     }
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3.4,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       5,
+       21
+      ],
+      "target": [
+       1.5,
+       3.8,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.9,
+       4.76,
+       17.2
+      ],
+      "target": [
+       1.5,
+       3.8,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 16,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bike_bell",
+     "word": 241,
+     "gain": -6
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "49_driveway",
+   "cue": 245,
+   "set": "cityStreet",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.4,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 246,
+       "v": "catSmile"
+      }
+     ],
+     "ride": {
+      "kind": "bike",
+      "color": "#d8343a",
+      "pedal": false
+     }
+    },
+    {
+     "character": "jax",
+     "pos": [
+      3.4,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 14,
+       "v": "catSmile"
+      }
+     ],
+     "ride": {
+      "kind": "bmx",
+      "color": "#e8742a",
+      "pedal": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       4.8,
+       19
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.94,
+       4.68,
+       16.45
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 246
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  }
+ ]
+}

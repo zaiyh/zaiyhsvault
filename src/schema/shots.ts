@@ -34,6 +34,10 @@ export const actorSpec = z.object({
   /** how the mouth moves while talking: normal (default) | shout | whisper | smile | nervous */
   talkStyle: z.enum(["normal", "shout", "whisper", "smile", "nervous"]).optional(),
   contactShadow: z.number().min(0).max(1).optional(),
+  /** riding a bicycle (added 2026-12-03, video 4): any bike kind from props/objects.ts (bike, bmx, cruiser). The rider sits on
+   *  the saddle with hands on the bars; the bike travels and turns with the actor's path and its wheels roll. Pedalling
+   *  follows the distance covered (pedal: false = coasting). lean: how far the rider leans over the bars (degrees, default 22) */
+  ride: z.object({ kind: z.string(), color: z.string().optional(), pedal: z.boolean().optional(), lean: z.number().optional() }).strict().optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear", "lantern", "umbrella", "item"]).optional(),
   /** with prop "item" (added 2026-12-03): any object kind from props/objects.ts held upright in the right hand (food mostly) */

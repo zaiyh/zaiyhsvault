@@ -118,3 +118,9 @@ clips.add("pullDown", {
 });
 /** bracing against the wind: lean forward, an arm up to shield the face */
 clips.add("braceWind", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 5, v: 14, ease: "smooth" }], "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 5, v: 110, ease: "smooth" }], "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 5, v: -20, ease: "smooth" }] } });
+
+// ---- added 2026-12-03 for "bikes": riding no-handed (the bike rides itself), and holding something out to someone
+/** riding with no hands: arms resting down by the sides, a little forward (layer it on a rider) */
+clips.add("noHands", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 50 }, { f: 6, v: 14, ease: "smooth" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 6, v: 8, ease: "smooth" }]) } });
+/** holding something out at chest height with the right hand (a map, a note) */
+clips.add("handOver", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 8, v: 75, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 8, v: -8, ease: "smooth" }] } });

@@ -54,6 +54,11 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("tracksuit"), color: hex, stripe: hex }).strict(),
   /** double-breasted chef's coat with a 3D neckerchief */
   z.object({ kind: z.literal("chef"), color: hex, buttons: hex.optional(), scarf: hex.optional() }).strict(),
+  // ---------------------------------------------------------------- added 2026-12-03 (video 4, bikes)
+  /** knitted cardigan over a shirt: V-neck, button band, two patch pockets, 3D shawl collar, elbow patches in `patches` */
+  z.object({ kind: z.literal("cardigan"), color: hex, inner: hex, buttons: hex.optional(), patches: hex.optional() }).strict(),
+  /** cycling windbreaker: half zip, a bold chest band in `band`, reflective piping, a 3D stand-up collar */
+  z.object({ kind: z.literal("windbreaker"), color: hex, band: hex, piping: hex.optional() }).strict(),
 ]);
 
 /** 3D accessories worn on the body (added 2026-12-03). All optional. */
@@ -83,6 +88,9 @@ const gear = z.object({
   headband: hex.optional(),
   /** a wristwatch on the left wrist */
   watch: hex.optional(),
+  // added 2026-12-03 (video 4, bikes)
+  /** a cycling helmet over the hair: vented shell, a stripe down the middle, visor peak and chin strap */
+  helmet: z.object({ color: hex, stripe: hex.optional(), visor: hex.optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */

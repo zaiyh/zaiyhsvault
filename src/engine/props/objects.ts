@@ -13,7 +13,7 @@ import { vfx } from "../vfx";
 import { rng } from "../core/rng";
 
 type V3 = [number, number, number];
-type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number };
+type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number; wide?: boolean };
 
 // ---------------------------------------------------------------- kit
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -230,7 +230,7 @@ const bikeWheel = (g: THREE.Group, r: number, pos: V3, tyre = "#1a1a1c", spokes 
   C(spin, 0.09, 0.09, 0.22, M("#5a5a60", 0.4, 0.6), [0, 0, 0], [0, 0, Math.PI / 2], 10);
   return spin;
 };
-type BikeSpec = { r: number; wb: number; color: string; seatH: number; barH: number; low?: boolean; basket?: boolean; train?: boolean; fat?: boolean };
+type BikeSpec = { r: number; wb: number; color: string; seatH: number; barH: number; low?: boolean; basket?: boolean; train?: boolean; fat?: boolean; bar?: number };
 const bike = (g: THREE.Group, s: BikeSpec, z0 = 0) => {
   const fm = M(s.color, 0.35, 0.4), metal = M("#9a9aa0", 0.3, 0.7), dark = M("#1a1a1c", 0.6);
   const rear: V3 = [0, s.r, z0 - s.wb / 2], front: V3 = [0, s.r, z0 + s.wb / 2];
@@ -244,10 +244,15 @@ const bike = (g: THREE.Group, s: BikeSpec, z0 = 0) => {
   tube(g, crank, rear, t * 0.8, fm); tube(g, [0, seatTop[1] - 0.25, seatTop[2]], rear, t * 0.8, fm);   // chain and seat stays
   tube(g, [0, head[1] + 0.25, head[2] - 0.05], front, t * 0.9, fm);       // fork
   tube(g, head, [0, s.barH, head[2] - 0.15], t, metal);                   // stem
-  tube(g, [-0.75, s.barH, head[2] - 0.2], [0.75, s.barH, head[2] - 0.2], 0.05, metal);
-  for (const sx of [-1, 1]) C(g, 0.07, 0.07, 0.4, dark, [sx * 0.85, s.barH, head[2] - 0.2], [0, 0, Math.PI / 2], 8);
+  const hb = s.bar ?? 0.75;   // half the handlebar width (wide = a rider's hands, 1.5 from the middle)
+  tube(g, [-hb, s.barH, head[2] - 0.2], [hb, s.barH, head[2] - 0.2], 0.05, metal);
+  for (const sx of [-1, 1]) C(g, 0.07, 0.07, 0.4, dark, [sx * (hb + 0.1), s.barH, head[2] - 0.2], [0, 0, Math.PI / 2], 8);
+  // where a rider goes (read by the reel's "ride"): saddle top, grips, crank and the bell
+  g.userData.ride = { seat: [s.seatH + 0.15, seatTop[2] - 0.05], grip: [s.barH, head[2] - 0.2, hb + 0.1], crank: [crank[1], crank[2]], r: s.r };
   B(g, [0.42, 0.14, 0.8], dark, [0, s.seatH + 0.08, seatTop[2] - 0.05]);  // saddle
-  C(g, 0.33, 0.33, 0.05, metal, crank, [0, 0, Math.PI / 2], 16); for (const sx of [-1, 1]) { B(g, [0.06, 0.06, 0.6], metal, [sx * 0.2, crank[1], crank[2]], [sx * 0.9, 0, 0]); B(g, [0.3, 0.06, 0.18], dark, [sx * 0.32, crank[1] + sx * 0.23, crank[2] + sx * 0.18]); }
+  C(g, 0.33, 0.33, 0.05, metal, crank, [0, 0, Math.PI / 2], 16);
+  const cr = new THREE.Group(); cr.position.set(...crank); g.add(cr); g.userData.crankSpin = cr;
+  for (const sx of [-1, 1]) { B(cr, [0.06, 0.06, 0.6], metal, [sx * 0.2, 0, 0], [sx * 0.9, 0, 0]); B(cr, [0.3, 0.06, 0.18], dark, [sx * 0.32, sx * 0.23, sx * 0.18]); }
   tube(g, [0.12, crank[1] + 0.33, crank[2]], [0.12, rear[1] + 0.12, rear[2]], 0.02, dark); tube(g, [0.12, crank[1] - 0.33, crank[2]], [0.12, rear[1] - 0.12, rear[2]], 0.02, dark);  // chain
   if (s.basket) { const bk = M("#b8884a", 0.9); B(g, [1.1, 0.7, 0.8], bk, [0, s.barH - 0.2, head[2] + 0.55]); for (let k = 0; k < 4; k++) B(g, [1.12, 0.04, 0.82], M("#8a6234", 0.9), [0, s.barH - 0.45 + k * 0.17, head[2] + 0.55]); }
   if (s.train) for (const sx of [-1, 1]) { tube(g, [sx * 0.1, s.r, rear[2]], [sx * 0.75, s.r * 0.6, rear[2] - 0.1], 0.04, metal); bikeWheel(g, s.r * 0.4, [sx * 0.8, s.r * 0.4, rear[2] - 0.1], "#f2f2f2", 6); }
@@ -256,10 +261,10 @@ const bike = (g: THREE.Group, s: BikeSpec, z0 = 0) => {
   C(g, 0.1, 0.1, 0.08, M("#c8c8cc", 0.2, 0.8), [0.45, s.barH + 0.08, head[2] - 0.2], [0, 0, 0], 10);
 };
 const BIKES: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
-  bike: (g, o) => bike(g, { r: 1.0, wb: 3.4, color: o.color ?? "#2a8ae8", seatH: 2.55, barH: 2.75 }),
-  bmx: (g, o) => bike(g, { r: 0.75, wb: 2.6, color: o.color ?? "#e8382a", seatH: 1.75, barH: 2.4, fat: true }),
-  cruiser: (g, o) => bike(g, { r: 1.0, wb: 3.6, color: o.color ?? "#7ad8c8", seatH: 2.5, barH: 2.9, low: true, basket: true }),
-  kidsBike: (g, o) => bike(g, { r: 0.6, wb: 2.0, color: o.color ?? "#f26ab8", seatH: 1.55, barH: 1.9, train: true, low: true }),
+  bike: (g, o) => bike(g, { r: 1.0, wb: 3.4, color: o.color ?? "#2a8ae8", seatH: 2.55, barH: 2.75, bar: o.wide ? 1.4 : undefined }),
+  bmx: (g, o) => bike(g, { r: 0.75, wb: 2.6, color: o.color ?? "#e8382a", seatH: 1.75, barH: 2.4, fat: true, bar: o.wide ? 1.4 : undefined }),
+  cruiser: (g, o) => bike(g, { r: 1.0, wb: 3.6, color: o.color ?? "#7ad8c8", seatH: 2.5, barH: 2.9, low: true, basket: true, bar: o.wide ? 1.4 : undefined }),
+  kidsBike: (g, o) => bike(g, { r: 0.6, wb: 2.0, color: o.color ?? "#f26ab8", seatH: 1.55, barH: 1.9, train: true, low: true, bar: o.wide ? 1.4 : undefined }),
   tandem: (g, o) => { bike(g, { r: 1.0, wb: 3.4, color: o.color ?? "#f2a82a", seatH: 2.55, barH: 2.75 }, 1.0); const fm = M(o.color ?? "#f2a82a", 0.35, 0.4);
     tube(g, [0, 0.85, -0.6], [0, 0.85, -2.6], 0.065, fm); tube(g, [0, 0.85, -2.6], [0, 2.55, -3.0], 0.065, fm); B(g, [0.42, 0.14, 0.8], M("#1a1a1c", 0.6), [0, 2.63, -3.05]);
     tube(g, [0, 2.3, -3.0], [0, 2.3, -1.0], 0.06, fm); tube(g, [-0.5, 2.6, -2.4], [0.5, 2.6, -2.4], 0.05, M("#9a9aa0", 0.3, 0.7)); tube(g, [0, 2.3, -2.4], [0, 2.6, -2.4], 0.05, M("#9a9aa0", 0.3, 0.7));
@@ -275,6 +280,20 @@ const BIKES: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> 
 
 // a plain table to serve food on (top at 2.8, 7 x 3.4): color = wood, color2 = a tablecloth
 const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  // a folded paper map held open (added 2026-12-03, video 4): green land, blue water, roads and a red route with a star
+  map: (g, o) => {
+    const t = canvasTex(256, 192, (c) => {
+      c.fillStyle = "#e8e2c8"; c.fillRect(0, 0, 256, 192); c.fillStyle = "#a8d098"; c.fillRect(0, 0, 150, 192); c.fillStyle = "#9cc8e8"; c.beginPath(); c.ellipse(220, 40, 60, 50, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#f2f2ea"; c.lineWidth = 7; for (const [a, b, d, e] of [[0, 60, 256, 80], [0, 140, 256, 120], [70, 0, 90, 192], [180, 0, 170, 192]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
+      c.strokeStyle = o.color ?? "#d8343a"; c.lineWidth = 4; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(40, 170); c.quadraticCurveTo(120, 100, 200, 60); c.stroke(); c.setLineDash([]);
+      c.fillStyle = o.color ?? "#d8343a"; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 5 : 12; c.lineTo(200 + Math.cos(a) * rr, 60 + Math.sin(a) * rr); } c.fill();
+      c.strokeStyle = "rgba(0,0,0,0.18)"; c.lineWidth = 2; for (const x of [85, 170]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 192); c.stroke(); }
+    });
+    const paper = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide });
+    // three panels folded like a zigzag, facing forward (+z)
+    for (let k = 0; k < 3; k++) { const pg = new THREE.PlaneGeometry(0.62, 1.1); const uv = pg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) + k) / 3);
+      add(g, new THREE.Mesh(pg, paper), [(k - 1) * 0.6, 0.55, k === 1 ? 0.05 : 0], [0, (k - 1) * -0.25, 0]); }
+  },
   table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
     if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
@@ -288,6 +307,7 @@ export function buildObject(kind: string, o: Opts = {}, seed = 1) {
   if (!make) throw new Error(`objects: unknown kind "${kind}". Known: ${Object.keys(ALL).join(", ")}`);
   const g = new THREE.Group();
   make(g, o, rng(seed * 31 + 7));
+  g.userData.kind = kind;
   g.traverse((x) => { if ((x as THREE.Mesh).isMesh) { x.castShadow = true; x.receiveShadow = true; } });
   return g;
 }
@@ -320,6 +340,7 @@ vfx.add("objects", (p, seed) => {
         place(pos, yaw);
         const sc = it.scale ?? 1;
         for (const w of wheels) w.rotation.x = dist / (w.userData.wheel * sc);
+        if (g.userData.crankSpin) g.userData.crankSpin.rotation.x = (dist / sc) * 0.55;
       });
     }
   });
