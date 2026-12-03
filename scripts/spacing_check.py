@@ -26,7 +26,7 @@ data = json.load(open(args[0], encoding="utf-8"))
 shots = data["shots"]["shots"] if isinstance(data["shots"], dict) else data["shots"]
 
 SIT = {"sit", "sitLap", "sitFloor"}
-FORWARD = {"reachForward", "presentPlate", "castForward", "handUpQuick", "pointUp", "sitLap"}
+FORWARD = {"reachForward", "presentPlate", "handOver", "castForward", "handUpQuick", "pointUp", "sitLap"}
 OUT = {"shrugOut": 2.7, "wave": 2.5, "armsUp": 2.3, "castUpBoth": 2.4, "cheerLoop": 2.3}
 WALK = {"walk": 1.3, "runLeaning": 1.6}
 
@@ -68,6 +68,8 @@ def footprint(actor, f):
     if on & FORWARD: z1 = max(z1, 2.2)
     for c in on:
         if c in WALK: z0, z1 = min(z0, -WALK[c]), max(z1, WALK[c])
+    if actor.get("ride"):   # a rider and their bike (2026-12-03): the bike reaches from behind the saddle to past the bars
+        z0, z1 = min(z0, -1.4), max(z1, 4.3)
     x, z = pos_at(actor, f)
     return rect(x, z, -half, half, z0, z1, yaw_at(actor, f)), (x, z), bool(on & SIT)
 

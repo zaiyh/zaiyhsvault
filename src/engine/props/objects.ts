@@ -280,6 +280,20 @@ const BIKES: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> 
 
 // a plain table to serve food on (top at 2.8, 7 x 3.4): color = wood, color2 = a tablecloth
 const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  // a folded paper map held open (added 2026-12-03, video 4): green land, blue water, roads and a red route with a star
+  map: (g, o) => {
+    const t = canvasTex(256, 192, (c) => {
+      c.fillStyle = "#e8e2c8"; c.fillRect(0, 0, 256, 192); c.fillStyle = "#a8d098"; c.fillRect(0, 0, 150, 192); c.fillStyle = "#9cc8e8"; c.beginPath(); c.ellipse(220, 40, 60, 50, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#f2f2ea"; c.lineWidth = 7; for (const [a, b, d, e] of [[0, 60, 256, 80], [0, 140, 256, 120], [70, 0, 90, 192], [180, 0, 170, 192]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
+      c.strokeStyle = o.color ?? "#d8343a"; c.lineWidth = 4; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(40, 170); c.quadraticCurveTo(120, 100, 200, 60); c.stroke(); c.setLineDash([]);
+      c.fillStyle = o.color ?? "#d8343a"; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 5 : 12; c.lineTo(200 + Math.cos(a) * rr, 60 + Math.sin(a) * rr); } c.fill();
+      c.strokeStyle = "rgba(0,0,0,0.18)"; c.lineWidth = 2; for (const x of [85, 170]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 192); c.stroke(); }
+    });
+    const paper = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide });
+    // three panels folded like a zigzag, facing forward (+z)
+    for (let k = 0; k < 3; k++) { const pg = new THREE.PlaneGeometry(0.62, 1.1); const uv = pg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) + k) / 3);
+      add(g, new THREE.Mesh(pg, paper), [(k - 1) * 0.6, 0.55, k === 1 ? 0.05 : 0], [0, (k - 1) * -0.25, 0]); }
+  },
   table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
     if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
