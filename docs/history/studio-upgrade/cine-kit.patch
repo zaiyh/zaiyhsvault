@@ -1,0 +1,2339 @@
+diff -ruN src.orig/engine/Engine.ts src/engine/Engine.ts
+--- src.orig/engine/Engine.ts	2026-12-03 17:14:18.562724156 +0000
++++ src/engine/Engine.ts	2026-12-03 17:15:13.304318608 +0000
+@@ -1,126 +1,127 @@
+-// The engine: owns one WebGLRenderer on a plain canvas and draws a frame as a pure function of the frame number.
+-// No React, no Remotion imports here.
+-//   Stage   = one scene + camera + optional post settings (one per shot).
+-//   Program = builds stages once and returns the per-frame update, which may switch the active stage.
+-// Frames may be fractional: motion blur renders several sub-frames per frame and the host averages them.
+-import * as THREE from "three";
+-import type { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+-import { Registry } from "./core/registry";
+-import { applyToneMapping, makePipeline, type PostParams } from "./post/pipeline";
+-
+-export type EngineInfo = { renderer: string; vendor: string; webgl2: boolean };
+-export type Stage = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; post?: PostParams };
+-export type ProgramResult = ((frame: number) => void) | { update: (frame: number) => void; samples?: (frame: number) => number };
+-export type Program = (engine: Engine, props: Record<string, unknown>) => ProgramResult;
+-export const programs = new Registry<Program>("program");
+-
+-export class Engine {
+-  readonly renderer: THREE.WebGLRenderer;
+-  readonly info: EngineInfo;
+-  /** the default stage; simple programs just fill these */
+-  readonly scene = new THREE.Scene();
+-  readonly camera: THREE.PerspectiveCamera;
+-  private stage: Stage;
+-  private composers = new Map<Stage, EffectComposer>();
+-  private update: (frame: number) => void;
+-  private sampleCount: (frame: number) => number;
+-
+-  /** `scale` = supersampling factor: the GL canvas is scale x the output size and the host downsamples it */
+-  constructor(canvas: HTMLCanvasElement, readonly width: number, readonly height: number, program: string, props: Record<string, unknown> = {}, readonly scale = 1) {
+-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+-    this.renderer.setPixelRatio(1);
+-    this.renderer.setSize(width * scale, height * scale, false);
+-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+-    this.renderer.shadowMap.enabled = true;
+-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+-    const gl = this.renderer.getContext();
+-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+-    this.info = {
+-      renderer: ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "unknown",
+-      vendor: ext ? String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)) : "unknown",
+-      webgl2: this.renderer.capabilities.isWebGL2,
+-    };
+-    this.camera = this.makeCamera();
+-    this.stage = { scene: this.scene, camera: this.camera };
+-    const r = programs.get(program)(this, props);
+-    this.update = typeof r === "function" ? r : r.update;
+-    this.sampleCount = typeof r === "function" || !r.samples ? () => 1 : r.samples;
+-  }
+-
+-  makeCamera(fov = 47) { // 47 deg: measured default of the reference
+-    return new THREE.PerspectiveCamera(fov, this.width / this.height, 0.3, 30000);
+-  }
+-
+-  /** post chain for the default stage */
+-  usePost(post: PostParams) {
+-    this.stage.post = post;
+-  }
+-
+-  /** make another stage the one that gets drawn (multi-shot programs call this from update) */
+-  setStage(stage: Stage) {
+-    this.stage = stage;
+-  }
+-
+-  /** how many sub-frames to average for this frame (1 = no motion blur) */
+-  samples(frame: number) {
+-    return Math.max(1, Math.round(this.sampleCount(frame)));
+-  }
+-
+-  /** Draw the scene at time `frame` (may be fractional). Must depend on nothing but `frame`. */
+-  renderFrame(frame: number) {
+-    this.update(frame);
+-    const s = this.stage;
+-    if (s.post) {
+-      let c = this.composers.get(s);
+-      if (!c) this.composers.set(s, (c = makePipeline(this.renderer, s.scene, s.camera, this.width * this.scale, this.height * this.scale, s.post)));
+-      applyToneMapping(this.renderer, s.post);
+-      c.render();
+-    } else {
+-      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+-      this.renderer.toneMappingExposure = 1;
+-      this.renderer.render(s.scene, s.camera);
+-    }
+-    this.renderer.getContext().finish();
+-  }
+-
+-  /** free a stage that will not be drawn again soon (long videos build one stage per shot; without this the GPU fills up) */
+-  release(stage: Stage) {
+-    const c = this.composers.get(stage);
+-    if (c) { c.dispose(); (c as any).renderTarget1?.dispose(); (c as any).renderTarget2?.dispose(); for (const pass of (c as any).passes ?? []) pass.dispose?.(); this.composers.delete(stage); }
+-    stage.scene.traverse((o: any) => {
+-      o.geometry?.dispose?.();
+-      for (const m of Array.isArray(o.material) ? o.material : o.material ? [o.material] : []) {
+-        for (const v of Object.values(m)) if (v && (v as any).isTexture) (v as any).dispose();
+-        for (const u of Object.values(m.uniforms ?? {})) if ((u as any)?.value?.isTexture) (u as any).value.dispose();
+-        m.dispose?.();
+-      }
+-      o.shadow?.dispose?.();
+-      o.dispose?.();
+-    });
+-  }
+-
+-  dispose() {
+-    this.composers.forEach((c) => c.dispose());
+-    this.renderer.dispose();
+-  }
+-}
+-
+-/** Plain daylight rig for the test sheets (real shots use look presets). */
+-export const dayRig = (scene: THREE.Scene, extent = 14) => {
+-  scene.background = new THREE.Color("#a9c0de");
+-  scene.add(new THREE.HemisphereLight("#cfdcf0", "#5a4a58", 1.0));
+-  const sun = new THREE.DirectionalLight("#fff4e0", 3.0);
+-  sun.position.set(9, 16, 12);
+-  sun.castShadow = true;
+-  sun.shadow.mapSize.set(4096, 4096);
+-  Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 80 });
+-  sun.shadow.bias = -0.0004;
+-  sun.shadow.normalBias = 0.02;
+-  scene.add(sun);
+-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: "#8f8a84", roughness: 0.95 }));
+-  ground.rotation.x = -Math.PI / 2;
+-  ground.receiveShadow = true;
+-  scene.add(ground);
+-  return sun;
+-};
++// The engine: owns one WebGLRenderer on a plain canvas and draws a frame as a pure function of the frame number.
++// No React, no Remotion imports here.
++//   Stage   = one scene + camera + optional post settings (one per shot).
++//   Program = builds stages once and returns the per-frame update, which may switch the active stage.
++// Frames may be fractional: motion blur renders several sub-frames per frame and the host averages them.
++import * as THREE from "three";
++import type { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
++import { Registry } from "./core/registry";
++import { applyToneMapping, makePipeline, type PostParams } from "./post/pipeline";
++
++export type EngineInfo = { renderer: string; vendor: string; webgl2: boolean };
++export type Stage = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; post?: PostParams };
++export type ProgramResult = ((frame: number) => void) | { update: (frame: number) => void; samples?: (frame: number) => number };
++export type Program = (engine: Engine, props: Record<string, unknown>) => ProgramResult;
++export const programs = new Registry<Program>("program");
++
++export class Engine {
++  readonly renderer: THREE.WebGLRenderer;
++  readonly info: EngineInfo;
++  /** the default stage; simple programs just fill these */
++  readonly scene = new THREE.Scene();
++  readonly camera: THREE.PerspectiveCamera;
++  private stage: Stage;
++  private composers = new Map<Stage, EffectComposer>();
++  private update: (frame: number) => void;
++  private sampleCount: (frame: number) => number;
++
++  /** `scale` = supersampling factor: the GL canvas is scale x the output size and the host downsamples it */
++  constructor(canvas: HTMLCanvasElement, readonly width: number, readonly height: number, program: string, props: Record<string, unknown> = {}, readonly scale = 1) {
++    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
++    this.renderer.setPixelRatio(1);
++    this.renderer.setSize(width * scale, height * scale, false);
++    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
++    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
++    this.renderer.shadowMap.enabled = true;
++    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
++    const gl = this.renderer.getContext();
++    const ext = gl.getExtension("WEBGL_debug_renderer_info");
++    this.info = {
++      renderer: ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "unknown",
++      vendor: ext ? String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)) : "unknown",
++      webgl2: this.renderer.capabilities.isWebGL2,
++    };
++    this.camera = this.makeCamera();
++    this.stage = { scene: this.scene, camera: this.camera };
++    const r = programs.get(program)(this, props);
++    this.update = typeof r === "function" ? r : r.update;
++    this.sampleCount = typeof r === "function" || !r.samples ? () => 1 : r.samples;
++  }
++
++  makeCamera(fov = 47) { // 47 deg: measured default of the reference
++    return new THREE.PerspectiveCamera(fov, this.width / this.height, 0.3, 30000);
++  }
++
++  /** post chain for the default stage */
++  usePost(post: PostParams) {
++    this.stage.post = post;
++  }
++
++  /** make another stage the one that gets drawn (multi-shot programs call this from update) */
++  setStage(stage: Stage) {
++    this.stage = stage;
++  }
++
++  /** how many sub-frames to average for this frame (1 = no motion blur) */
++  samples(frame: number) {
++    return Math.max(1, Math.round(this.sampleCount(frame)));
++  }
++
++  /** Draw the scene at time `frame` (may be fractional). Must depend on nothing but `frame`. */
++  renderFrame(frame: number) {
++    this.update(frame);
++    const s = this.stage;
++    if (s.post) {
++      let c = this.composers.get(s);
++      if (!c) this.composers.set(s, (c = makePipeline(this.renderer, s.scene, s.camera, this.width * this.scale, this.height * this.scale, s.post)));
++      applyToneMapping(this.renderer, s.post);
++      (c as any).__beforeRender?.();
++      c.render();
++    } else {
++      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
++      this.renderer.toneMappingExposure = 1;
++      this.renderer.render(s.scene, s.camera);
++    }
++    this.renderer.getContext().finish();
++  }
++
++  /** free a stage that will not be drawn again soon (long videos build one stage per shot; without this the GPU fills up) */
++  release(stage: Stage) {
++    const c = this.composers.get(stage);
++    if (c) { c.dispose(); (c as any).renderTarget1?.dispose(); (c as any).renderTarget2?.dispose(); for (const pass of (c as any).passes ?? []) pass.dispose?.(); this.composers.delete(stage); }
++    stage.scene.traverse((o: any) => {
++      o.geometry?.dispose?.();
++      for (const m of Array.isArray(o.material) ? o.material : o.material ? [o.material] : []) {
++        for (const v of Object.values(m)) if (v && (v as any).isTexture) (v as any).dispose();
++        for (const u of Object.values(m.uniforms ?? {})) if ((u as any)?.value?.isTexture) (u as any).value.dispose();
++        m.dispose?.();
++      }
++      o.shadow?.dispose?.();
++      o.dispose?.();
++    });
++  }
++
++  dispose() {
++    this.composers.forEach((c) => c.dispose());
++    this.renderer.dispose();
++  }
++}
++
++/** Plain daylight rig for the test sheets (real shots use look presets). */
++export const dayRig = (scene: THREE.Scene, extent = 14) => {
++  scene.background = new THREE.Color("#a9c0de");
++  scene.add(new THREE.HemisphereLight("#cfdcf0", "#5a4a58", 1.0));
++  const sun = new THREE.DirectionalLight("#fff4e0", 3.0);
++  sun.position.set(9, 16, 12);
++  sun.castShadow = true;
++  sun.shadow.mapSize.set(4096, 4096);
++  Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 80 });
++  sun.shadow.bias = -0.0004;
++  sun.shadow.normalBias = 0.02;
++  scene.add(sun);
++  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: "#8f8a84", roughness: 0.95 }));
++  ground.rotation.x = -Math.PI / 2;
++  ground.receiveShadow = true;
++  scene.add(ground);
++  return sun;
++};
+diff -ruN src.orig/engine/avatar/build.ts src/engine/avatar/build.ts
+--- src.orig/engine/avatar/build.ts	2026-12-03 17:14:18.562844105 +0000
++++ src/engine/avatar/build.ts	2026-12-03 17:36:30.020119822 +0000
+@@ -9,6 +9,7 @@
+ import { buildHair } from "./hair";
+ import { buildHeadJewelry, buildTorsoJewelry } from "./jewelry";
+ import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
++import { buildBodyGear, buildHeadGear, buildLegGear, buildSkirt, hoodUp } from "./gear";
+ 
+ const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
+ let HEAD: THREE.BufferGeometry | null = null;
+@@ -43,8 +44,9 @@
+     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
+ 
+     // torso material order: +x, -x, +y, -y, +z (front), -z
+-    const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
+-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
++    const detail = outfit.detail !== false;
++    const side = mat({ map: torsoSide(outfit.torso, detail) }), top = mat({ color: outfit.torso.color });
++    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso, detail) }), side]));
+     torso.position.y = 3;
+     this.lean.add(torso);
+ 
+@@ -63,15 +65,19 @@
+       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
+       leg.position.y = -1;
+       this.hip[s].add(leg);
++      this.hip[s].add(buildLegGear(def, s));
+       this.lean.add(this.hip[s]);
+     }
+ 
+     this.head.position.set(0, 3.96, 0);
+     this.headMat = mat({ roughness: 0.7 });
+     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
+-    this.head.add(buildHair(def.hair.style, def.hair.color));
++    if (!hoodUp(def)) this.head.add(buildHair(def.hair.style, def.hair.color));
+     this.head.add(buildHeadJewelry(def.jewelry, def.hair.style));
++    this.head.add(buildHeadGear(def));
+     this.lean.add(buildTorsoJewelry(def.jewelry));
++    this.lean.add(buildBodyGear(def));
++    this.lean.add(buildSkirt(def));
+     this.lean.add(this.head);
+     this.setExpression(expression);
+   }
+diff -ruN src.orig/engine/avatar/gear.ts src/engine/avatar/gear.ts
+--- src.orig/engine/avatar/gear.ts	1970-01-01 00:00:00.000000000 +0000
++++ src/engine/avatar/gear.ts	2026-12-03 17:36:24.151350847 +0000
+@@ -0,0 +1,166 @@
++// 3D clothing parts and accessories (added 2026-12-03 for more detailed characters): hoods, collars, 3D shoes,
++// cargo pockets, skirts, backpacks, satchels, scarves, belts, headphones, goggles, beards and glasses.
++// Spaces: "body" = the avatar's lean group (torso y 2..4, front face z 0.5), "head" = head space (chin y 0, top 1.2,
++// radius 0.6, eyes at y 0.67, x +-0.2), "leg" = a hip group (leg box y -2..0, front z 0.5).
++import * as THREE from "three";
++import type { CharacterDef } from "../../schema/cast";
++
++const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
++const darker = (hex: string, k = 0.8) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
++const put = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], r: [number, number, number] = [0, 0, 0]) => {
++  const o = new THREE.Mesh(geo, m);
++  o.position.set(...p); o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true;
++  g.add(o); return o;
++};
++const B = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
++/** a flat strap between two points in a plane at depth z (body space) */
++const strap = (g: THREE.Object3D, m: THREE.Material, a: [number, number], b: [number, number], w: number, z: number, t = 0.05) => {
++  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
++  put(g, B(w, len, t), m, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z], [0, 0, Math.atan2(-dx, dy)]);
++};
++
++export const hoodUp = (def: CharacterDef) => def.outfit.torso.kind === "hoodie" && def.outfit.torso.hood === "up";
++
++/** parts that sit on the torso */
++export const buildBodyGear = (def: CharacterDef) => {
++  const g = new THREE.Group(), t = def.outfit.torso, gear = def.gear ?? {};
++  if (t.kind === "hoodie" && (t.hood ?? "down") === "down") {
++    // the hood lies folded behind the neck: a thick rounded roll
++    const m = M(t.color, 0.85);
++    put(g, new THREE.TorusGeometry(0.55, 0.2, 8, 16, Math.PI), m, [0, 4.02, -0.12], [Math.PI / 2 + 0.15, 0, Math.PI]);
++    put(g, B(1.1, 0.7, 0.3), m, [0, 3.75, -0.62], [0.15, 0, 0]);
++  }
++  if (t.kind === "jacket" || t.kind === "puffer") {
++    // a standing collar around the neck
++    const m = M(t.kind === "jacket" ? t.trim ?? darker(t.color, 0.75) : t.color, 0.8);
++    put(g, B(1.5, 0.28, 0.12), m, [0, 4.1, -0.38]);
++    for (const sx of [-1, 1]) put(g, B(0.12, 0.28, 0.8), m, [sx * 0.72, 4.1, 0.02]);
++    if (t.kind === "jacket") for (const sx of [-1, 1]) put(g, B(0.42, 0.06, 0.32), m, [sx * 0.52, 4.03, 0.4], [0.5, 0, sx * -0.2]);
++  }
++  if (t.kind === "suit") for (const sx of [-1, 1]) put(g, B(0.3, 0.16, 0.5), M(t.shirt), [sx * 0.35, 4.03, 0.18], [0, 0, sx * 0.15]); // shirt collar points
++  if (gear.belt) {
++    put(g, B(2.04, 0.2, 1.04), M(gear.belt, 0.6), [0, 2.12, 0]);
++    put(g, B(0.34, 0.26, 0.06), M("#c8b070", 0.35, 0.6), [0, 2.12, 0.53]);
++    put(g, B(0.2, 0.12, 0.07), M(gear.belt, 0.6), [0, 2.12, 0.54]);
++  }
++  if (gear.scarf) {
++    const m = M(gear.scarf, 0.9);
++    put(g, B(1.7, 0.36, 1.08), m, [0, 4.02, 0]);
++    put(g, B(0.42, 1.0, 0.12), m, [0.42, 3.45, 0.56], [0, 0, 0.08]);
++    for (let i = 0; i < 4; i++) put(g, B(0.08, 0.14, 0.1), m, [0.27 + i * 0.1, 2.88, 0.56]); // fringe
++    // stripes on the hanging end
++    for (const y of [3.2, 3.4]) put(g, B(0.43, 0.06, 0.13), M(darker(gear.scarf, 0.6)), [0.42, y, 0.56], [0, 0, 0.08]);
++  }
++  if (gear.backpack) {
++    const m = M(gear.backpack, 0.8), d = M(darker(gear.backpack, 0.7), 0.8);
++    put(g, B(1.6, 1.7, 0.6), m, [0, 3.0, -0.82]);
++    put(g, B(1.3, 0.7, 0.25), d, [0, 2.55, -1.2]);                       // front pocket
++    put(g, B(0.5, 0.12, 0.08), d, [0, 3.9, -0.82]);                       // handle
++    for (const sx of [-1, 1]) {                                            // shoulder straps over the front
++      put(g, B(0.22, 0.12, 1.1), d, [sx * 0.55, 4.02, -0.05]);
++      strap(g, d, [sx * 0.55, 3.98], [sx * 0.62, 2.7], 0.22, 0.53);
++    }
++  }
++  if (gear.satchel) {
++    const m = M(gear.satchel, 0.75), d = M(darker(gear.satchel, 0.7), 0.75);
++    strap(g, d, [-0.8, 4.0], [0.75, 2.35], 0.18, 0.53);                   // across the chest
++    strap(g, d, [-0.8, 4.0], [0.75, 2.35], 0.18, -0.53);                  // and the back
++    put(g, B(0.18, 0.12, 1.08), d, [-0.8, 4.03, 0]);
++    put(g, B(0.85, 0.6, 0.28), m, [0.55, 2.3, 0.66]);
++    put(g, B(0.87, 0.3, 0.3), d, [0.55, 2.45, 0.67]);                     // flap
++    put(g, B(0.12, 0.12, 0.05), M("#c8b070", 0.35, 0.6), [0.55, 2.3, 0.83]);
++  }
++  return g;
++};
++
++/** parts on the head (hood up, headphones, goggles, beard, glasses) */
++export const buildHeadGear = (def: CharacterDef) => {
++  const g = new THREE.Group(), t = def.outfit.torso, gear = def.gear ?? {};
++  if (hoodUp(def) && t.kind === "hoodie") {
++    // a hood shell around the head, open at the face, with a thick rim
++    const m = M(t.color, 0.85);
++    const shell = new THREE.SphereGeometry(0.78, 20, 12, Math.PI * 0.72, Math.PI * 1.56, 0, Math.PI * 0.62);
++    const o = put(g, shell, m, [0, 0.62, -0.04], [0, 0, 0]);
++    o.scale.set(1, 1.05, 1.08);
++    (o.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
++    put(g, new THREE.TorusGeometry(0.66, 0.09, 6, 20, Math.PI * 1.2), M(darker(t.color, 0.85)), [0, 0.62, 0.4], [0, 0, -Math.PI * 0.1]);
++  }
++  if (gear.headphones) {
++    const m = M(gear.headphones, 0.45);
++    put(g, new THREE.TorusGeometry(0.7, 0.06, 6, 20, Math.PI), m, [0, 0.66, 0], [0, 0, 0]);
++    for (const sx of [-1, 1]) put(g, new THREE.CylinderGeometry(0.22, 0.22, 0.18, 14), m, [sx * 0.66, 0.6, 0], [0, 0, Math.PI / 2]);
++  }
++  if (gear.goggles) {
++    put(g, new THREE.CylinderGeometry(0.64, 0.64, 0.12, 24, 1, true), M("#2a2624", 0.6), [0, 1.0, 0]).material = new THREE.MeshStandardMaterial({ color: "#2a2624", roughness: 0.6, side: THREE.DoubleSide });
++    const lens = new THREE.MeshStandardMaterial({ color: gear.goggles, roughness: 0.1, metalness: 0.3, emissive: new THREE.Color(gear.goggles), emissiveIntensity: 0.15 });
++    for (const sx of [-1, 1]) {
++      put(g, new THREE.CylinderGeometry(0.17, 0.17, 0.14, 16), M("#3a3634", 0.5), [sx * 0.22, 1.02, 0.6], [Math.PI / 2 - 0.3, 0, 0]);
++      put(g, new THREE.CylinderGeometry(0.13, 0.13, 0.15, 16), lens, [sx * 0.22, 1.03, 0.62], [Math.PI / 2 - 0.3, 0, 0]);
++    }
++  }
++  if (gear.glasses) {
++    const m = M(gear.glasses, 0.4, 0.3);
++    for (const sx of [-1, 1]) put(g, new THREE.TorusGeometry(0.15, 0.025, 6, 18), m, [sx * 0.2, 0.67, 0.62]);
++    put(g, B(0.12, 0.03, 0.03), m, [0, 0.69, 0.63]);
++    for (const sx of [-1, 1]) put(g, B(0.03, 0.03, 0.62), m, [sx * 0.36, 0.69, 0.32]);
++  }
++  if (gear.beard) {
++    const m = new THREE.MeshStandardMaterial({ color: gear.beard.color, roughness: 0.9, flatShading: true });
++    const st = gear.beard.style;
++    if (st === "full") {
++      put(g, B(0.9, 0.36, 0.36), m, [0, 0.13, 0.44]);                     // chin block below the mouth
++      put(g, new THREE.ConeGeometry(0.32, 0.4, 4), m, [0, -0.08, 0.46], [Math.PI, Math.PI / 4, 0]);
++      for (const sx of [-1, 1]) put(g, B(0.2, 0.62, 0.9), m, [sx * 0.52, 0.36, 0.05]); // along the jaw to the ears
++      put(g, B(0.5, 0.09, 0.12), m, [0, 0.37, 0.6]);                       // moustache
++    } else if (st === "moustache") {
++      put(g, B(0.46, 0.09, 0.12), m, [0, 0.37, 0.6]);
++      for (const sx of [-1, 1]) put(g, B(0.14, 0.08, 0.1), m, [sx * 0.27, 0.33, 0.58], [0, 0, sx * 0.4]);
++    } else if (st === "goatee") {
++      put(g, B(0.3, 0.26, 0.2), m, [0, 0.1, 0.52]);
++      put(g, B(0.38, 0.08, 0.12), m, [0, 0.37, 0.6]);
++    } else {
++      // stubble: a speckled dark shell over the jaw
++      const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!;
++      for (let i = 0; i < 1500; i++) { x.fillStyle = gear.beard.color; x.globalAlpha = 0.5; x.fillRect((i * 53) % 128, (i * 97) % 128, 2, 2); }
++      const tx = new THREE.CanvasTexture(c);
++      put(g, new THREE.CylinderGeometry(0.61, 0.58, 0.36, 24, 1, true, -Math.PI * 0.45, Math.PI * 0.9), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 1 }), [0, 0.18, 0]);
++    }
++  }
++  return g;
++};
++
++/** parts on one leg: 3D shoes, cargo pockets */
++export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
++  const g = new THREE.Group(), legs = def.outfit.legs, sx = side === "L" ? 1 : -1;
++  const shoe = legs.shoes ?? "#0c0a0e", sole = legs.sole ?? "#f2efe8";
++  if (legs.shoeStyle === "sneaker") {
++    put(g, B(1.0, 0.36, 1.18), M(shoe, 0.7), [0, -1.8, 0.1]);
++    put(g, B(1.04, 0.13, 1.26), M(sole, 0.6), [0, -1.94, 0.11]);
++    put(g, B(1.02, 0.18, 0.2), M(sole, 0.6), [0, -1.86, 0.66]);           // toe cap
++    for (let i = 0; i < 3; i++) put(g, B(0.5, 0.04, 0.05), M(sole, 0.6), [0, -1.66 + i * 0.0, 0.25 + i * 0.13], [0.5, 0, 0]); // laces
++    put(g, B(0.04, 0.2, 0.55), M(sole, 0.6), [sx * 0.51, -1.78, 0.05], [0, 0, 0]);                                            // side stripe
++  } else if (legs.shoeStyle === "boot") {
++    put(g, B(1.06, 0.62, 1.16), M(shoe, 0.75), [0, -1.68, 0.06]);
++    put(g, B(1.1, 0.16, 1.24), M(darker(shoe, 0.5), 0.8), [0, -1.93, 0.08]);
++    put(g, B(1.08, 0.1, 1.18), M(darker(shoe, 0.7), 0.6), [0, -1.38, 0.06]); // cuff
++  }
++  if (legs.style === "cargo") {
++    const m = M(darker(legs.color, 0.88), 0.85);
++    put(g, B(0.1, 0.55, 0.6), m, [sx * 0.52, -0.95, 0]);
++    put(g, B(0.12, 0.16, 0.62), M(darker(legs.color, 0.75)), [sx * 0.53, -0.7, 0]);
++  }
++  return g;
++};
++
++/** a skirt flaring out from the waist (static: it hides the tops of the legs) */
++export const buildSkirt = (def: CharacterDef) => {
++  const g = new THREE.Group();
++  if (def.outfit.legs.style !== "skirt") return g;
++  const m = M(def.outfit.legs.color, 0.85);
++  const geo = new THREE.CylinderGeometry(0.8, 1.25, 1.2, 4, 1, true).rotateY(Math.PI / 4);
++  geo.scale(1.4, 1, 0.82);
++  const o = put(g, geo, m, [0, 1.48, 0]);
++  (o.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
++  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; put(g, B(0.04, 1.1, 0.04), M(darker(def.outfit.legs.color, 0.75)), [Math.sin(a) * 1.15, 1.45, Math.cos(a) * 0.82], [Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3]); } // pleats
++  return g;
++};
+diff -ruN src.orig/engine/avatar/hair.ts src/engine/avatar/hair.ts
+--- src.orig/engine/avatar/hair.ts	2026-12-03 17:14:18.562834378 +0000
++++ src/engine/avatar/hair.ts	2026-12-03 17:40:29.890722687 +0000
+@@ -1,82 +1,210 @@
+-// Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
+-import * as THREE from "three";
+-
+-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
+-
+-const cap = (r: number, h: number, seg = 9) => {
+-  // faceted dome covering the top of the head
+-  const g = new THREE.SphereGeometry(r, seg, 4, 0, Math.PI * 2, 0, Math.PI / 2);
+-  g.scale(1, h / r, 1);
+-  return g;
+-};
+-const add = (grp: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, p: [number, number, number], rot: [number, number, number] = [0, 0, 0], s: [number, number, number] = [1, 1, 1]) => {
+-  const m = new THREE.Mesh(geo, mat);
+-  m.position.set(...p); m.rotation.set(...rot); m.scale.set(...s);
+-  m.castShadow = true;
+-  grp.add(m);
+-  return m;
+-};
+-
+-export const buildHair = (style: HairStyle, color: string) => {
+-  const grp = new THREE.Group();
+-  if (style === "bald") return grp;
+-  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.75, flatShading: true });
+-  const R = 0.66;
+-  const spike = new THREE.ConeGeometry(0.16, 0.42, 4);
+-  const box = new THREE.BoxGeometry(1, 1, 1);
+-  switch (style) {
+-    case "sidePart": { // H01: smooth swept cap sitting low on the forehead, lower on one side, short pointed sideburns
+-      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.75 });
+-      // hairline: high over the forehead (tilted back), lower at the back; tilted sideways so one side sits lower
+-      const dome = new THREE.SphereGeometry(0.71, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
+-      add(grp, dome, smooth, [0, 0.8, -0.05], [-0.3, 0, -0.14], [1, 0.86, 1.03]);
+-      add(grp, new THREE.SphereGeometry(0.3, 10, 6), smooth, [0.22, 1.0, 0.34], [0, 0, -0.3], [1.25, 0.5, 1]); // the swept fringe bulge
+-      for (const sx of [-1, 1]) add(grp, spike, smooth, [sx * 0.59, 0.72, 0.1], [Math.PI, 0, 0], [0.3, 0.6, 0.8]);
+-      break;
+-    }
+-    case "bob": // H02: shoulder-length straight bob with a straight fringe
+-      add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
+-      add(grp, box, mat, [0, 0.42, -0.34], [0, 0, 0], [1.34, 1.05, 0.66]);
+-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.6, 0.45, 0], [0, 0, 0], [0.16, 1.0, 0.9]);
+-      add(grp, box, mat, [0, 0.98, 0.52], [0, 0, 0], [1.1, 0.2, 0.16]);
+-      break;
+-    case "long": // H03: long layered hair, one thick lock in front of the shoulder
+-      add(grp, cap(R + 0.04, 0.48), mat, [0, 0.9, 0]);
+-      add(grp, box, mat, [0, 0.1, -0.4], [0.08, 0, 0], [1.4, 1.9, 0.6]);
+-      add(grp, box, mat, [0.62, 0.0, 0.2], [0, 0, 0.08], [0.34, 1.8, 0.4]);
+-      add(grp, box, mat, [-0.62, 0.45, 0.05], [0, 0, 0], [0.18, 1.0, 0.8]);
+-      add(grp, spike, mat, [0.2, 0.98, 0.5], [1.75, 0, 0.9], [1.1, 1.1, 0.6]);
+-      break;
+-    case "ponytail": // H04
+-      add(grp, cap(R + 0.02, 0.46), mat, [0, 0.9, 0]);
+-      add(grp, box, mat, [0, 0.65, -0.3], [0, 0, 0], [1.3, 0.6, 0.7]);
+-      add(grp, box, mat, [0.5, -0.1, -0.2], [0, 0, 0.12], [0.36, 1.7, 0.36]);
+-      break;
+-    case "tufts": // H05
+-      add(grp, cap(R, 0.36), mat, [0, 0.92, 0]);
+-      for (let i = 0; i < 6; i++) add(grp, spike, mat, [Math.cos(i * 1.05) * 0.36, 1.2, Math.sin(i * 1.05) * 0.36], [Math.sin(i) * 0.5, 0, Math.cos(i * 2) * 0.5], [0.8, 0.7, 0.8]);
+-      break;
+-    case "bun": // H06
+-      add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
+-      add(grp, new THREE.IcosahedronGeometry(0.26, 0), mat, [0, 1.42, -0.1]);
+-      break;
+-    case "curly": // H07
+-      for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
+-      break;
+-    case "spikyTop": // H08
+-      add(grp, cap(R, 0.3), mat, [0, 0.92, 0]);
+-      for (let i = 0; i < 7; i++) add(grp, spike, mat, [Math.cos(i * 0.9) * 0.3, 1.32, Math.sin(i * 0.9) * 0.3], [0, i, 0], [0.9, 1.3, 0.9]);
+-      break;
+-    case "rainHat": // a domed hat with a wide brim, lower at the back
+-      mat.flatShading = false;
+-      add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
+-      add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
+-      break;
+-    case "beanie": // H11
+-      mat.flatShading = false;
+-      add(grp, cap(R + 0.03, 0.62, 20), mat, [0, 0.78, 0]);
+-      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.06, 0.2, 20), mat, [0, 0.82, 0]);
+-      break;
+-  }
+-  return grp;
+-};
++// Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
++import * as THREE from "three";
++
++import { HAIR_STYLES } from "../../schema/cast";
++export type HairStyle = (typeof HAIR_STYLES)[number];
++
++/** A chunky lock of hair: a flattened 4-sided spike whose root sits at `root` and which points along (pitch, yaw).
++ *  pitch 0 = straight up, 90 = horizontal toward +Z (forward) after yaw; yaw 0 = forward, 90 = to the character's left. */
++const LOCK = new THREE.ConeGeometry(1, 1, 4, 1).translate(0, 0.5, 0).rotateY(Math.PI / 4);
++const lock = (grp: THREE.Group, mat: THREE.Material, root: [number, number, number], pitch: number, yaw: number, len: number, w = 0.2, t = 0.55, twist = 0) => {
++  const piv = new THREE.Group();
++  piv.position.set(...root);
++  piv.rotation.set(0, (yaw * Math.PI) / 180, 0, "YXZ");
++  const inner = new THREE.Group();
++  inner.rotation.set((pitch * Math.PI) / 180, 0, (twist * Math.PI) / 180);
++  const m = new THREE.Mesh(LOCK, mat);
++  m.scale.set(w, len, w * t);
++  m.castShadow = true;
++  inner.add(m); piv.add(inner); grp.add(piv);
++  return piv;
++};
++/** a close-cropped, speckled shell hugging the head (buzz cut, shaved sides) */
++const shell = (grp: THREE.Group, color: string) => {
++  const c = document.createElement("canvas"); c.width = c.height = 128; const g2 = c.getContext("2d")!;
++  g2.fillStyle = color; g2.fillRect(0, 0, 128, 128);
++  for (let i = 0; i < 900; i++) { g2.fillStyle = `rgba(0,0,0,${0.15 + (i % 5) * 0.04})`; g2.fillRect((i * 37) % 128, (i * 91) % 128, 2, 2); }
++  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
++  // the head is a rounded cylinder (r 0.6, top at 1.2): a lathe just outside its upper part fits it exactly
++  const prof: [number, number][] = [[0.615, 0.84], [0.615, 0.92], [0.585, 1.065], [0.495, 1.175], [0.33, 1.215], [0, 1.215]];
++  const geo = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 32);
++  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, side: THREE.DoubleSide }));
++  m.castShadow = true;
++  grp.add(m);
++};
++/** deterministic jitter for hand-placed hair */
++const jit = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
++
++const cap = (r: number, h: number, seg = 9) => {
++  // faceted dome covering the top of the head
++  const g = new THREE.SphereGeometry(r, seg, 4, 0, Math.PI * 2, 0, Math.PI / 2);
++  g.scale(1, h / r, 1);
++  return g;
++};
++const add = (grp: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, p: [number, number, number], rot: [number, number, number] = [0, 0, 0], s: [number, number, number] = [1, 1, 1]) => {
++  const m = new THREE.Mesh(geo, mat);
++  m.position.set(...p); m.rotation.set(...rot); m.scale.set(...s);
++  m.castShadow = true;
++  grp.add(m);
++  return m;
++};
++
++export const buildHair = (style: HairStyle, color: string) => {
++  const grp = new THREE.Group();
++  if (style === "bald") return grp;
++  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.75, flatShading: true });
++  const R = 0.66;
++  const spike = new THREE.ConeGeometry(0.16, 0.42, 4);
++  const box = new THREE.BoxGeometry(1, 1, 1);
++  switch (style) {
++    case "sidePart": { // H01: smooth swept cap sitting low on the forehead, lower on one side, short pointed sideburns
++      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.75 });
++      // hairline: high over the forehead (tilted back), lower at the back; tilted sideways so one side sits lower
++      const dome = new THREE.SphereGeometry(0.71, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
++      add(grp, dome, smooth, [0, 0.8, -0.05], [-0.3, 0, -0.14], [1, 0.86, 1.03]);
++      add(grp, new THREE.SphereGeometry(0.3, 10, 6), smooth, [0.22, 1.0, 0.34], [0, 0, -0.3], [1.25, 0.5, 1]); // the swept fringe bulge
++      for (const sx of [-1, 1]) add(grp, spike, smooth, [sx * 0.59, 0.72, 0.1], [Math.PI, 0, 0], [0.3, 0.6, 0.8]);
++      break;
++    }
++    case "bob": // H02: shoulder-length straight bob with a straight fringe
++      add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
++      add(grp, box, mat, [0, 0.42, -0.34], [0, 0, 0], [1.34, 1.05, 0.66]);
++      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.6, 0.45, 0], [0, 0, 0], [0.16, 1.0, 0.9]);
++      add(grp, box, mat, [0, 0.98, 0.52], [0, 0, 0], [1.1, 0.2, 0.16]);
++      break;
++    case "long": // H03: long layered hair, one thick lock in front of the shoulder
++      add(grp, cap(R + 0.04, 0.48), mat, [0, 0.9, 0]);
++      add(grp, box, mat, [0, 0.1, -0.4], [0.08, 0, 0], [1.4, 1.9, 0.6]);
++      add(grp, box, mat, [0.62, 0.0, 0.2], [0, 0, 0.08], [0.34, 1.8, 0.4]);
++      add(grp, box, mat, [-0.62, 0.45, 0.05], [0, 0, 0], [0.18, 1.0, 0.8]);
++      add(grp, spike, mat, [0.2, 0.98, 0.5], [1.75, 0, 0.9], [1.1, 1.1, 0.6]);
++      break;
++    case "ponytail": // H04
++      add(grp, cap(R + 0.02, 0.46), mat, [0, 0.9, 0]);
++      add(grp, box, mat, [0, 0.65, -0.3], [0, 0, 0], [1.3, 0.6, 0.7]);
++      add(grp, box, mat, [0.5, -0.1, -0.2], [0, 0, 0.12], [0.36, 1.7, 0.36]);
++      break;
++    case "tufts": // H05
++      add(grp, cap(R, 0.36), mat, [0, 0.92, 0]);
++      for (let i = 0; i < 6; i++) add(grp, spike, mat, [Math.cos(i * 1.05) * 0.36, 1.2, Math.sin(i * 1.05) * 0.36], [Math.sin(i) * 0.5, 0, Math.cos(i * 2) * 0.5], [0.8, 0.7, 0.8]);
++      break;
++    case "bun": // H06
++      add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
++      add(grp, new THREE.IcosahedronGeometry(0.26, 0), mat, [0, 1.42, -0.1]);
++      break;
++    case "curly": // H07
++      for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
++      break;
++    case "spikyTop": // H08
++      add(grp, cap(R, 0.3), mat, [0, 0.92, 0]);
++      for (let i = 0; i < 7; i++) add(grp, spike, mat, [Math.cos(i * 0.9) * 0.3, 1.32, Math.sin(i * 0.9) * 0.3], [0, i, 0], [0.9, 1.3, 0.9]);
++      break;
++    case "rainHat": // a domed hat with a wide brim, lower at the back
++      mat.flatShading = false;
++      add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
++      add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
++      break;
++    // ------------------------------------------------ added 2026-12-03: chunky, layered styles
++    case "swoop": { // big layered hair with a side-swept fringe and locks flicking out at the sides and back
++      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.7, flatShading: true });
++      add(grp, cap(0.7, 0.55, 12), smooth, [0, 0.82, -0.04], [-0.12, 0, 0]);
++      // fringe: five locks swept to the character's right, hanging over the forehead (stop above the eyes)
++      for (let i = 0; i < 5; i++) lock(grp, smooth, [-0.34 + i * 0.17, 1.24, 0.34], 148 + jit(i, 1) * 10, -25 + i * 4, 0.46 + (i === 3 ? 0.1 : 0), 0.27, 0.5, 20);
++      // sides: locks down past the ears, flicking out
++      for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) lock(grp, smooth, [sx * 0.56, 1.02 - i * 0.08, 0.16 - i * 0.22], 160 - i * 8, sx * (95 + i * 15), 0.58 + i * 0.06, 0.27, 0.5, sx * 15);
++      // back: a fan of locks pointing down and out
++      for (let i = 0; i < 6; i++) lock(grp, smooth, [-0.45 + i * 0.18, 1.0 - Math.abs(i - 2.5) * 0.03, -0.45], 150 + jit(i, 2) * 14, 180 + (i - 2.5) * 14, 0.62 + jit(i, 3) * 0.1, 0.28, 0.5);
++      // crown volume
++      for (let i = 0; i < 5; i++) lock(grp, smooth, [-0.3 + i * 0.15, 1.3, -0.1 + jit(i, 4) * 0.2], 60 + jit(i, 5) * 20, i * 70, 0.4, 0.28, 0.5);
++      break;
++    }
++    case "messy": { // short, untidy locks pointing every way
++      add(grp, cap(R + 0.02, 0.42), mat, [0, 0.9, 0]);
++      for (let i = 0; i < 18; i++) {
++        const a = (i / 18) * Math.PI * 2 + jit(i, 1) * 0.4, ring = i % 3, r = 0.2 + ring * 0.17;
++        lock(grp, mat, [Math.sin(a) * r, 1.28 - ring * 0.1, Math.cos(a) * r], 35 + ring * 25 + jit(i, 2) * 25, (a * 180) / Math.PI, 0.3 + jit(i, 3) * 0.12, 0.18);
++      }
++      for (let i = 0; i < 4; i++) lock(grp, mat, [-0.25 + i * 0.17, 1.18, 0.4], 135 + jit(i, 4) * 15, jit(i, 5) * 30, 0.26, 0.16);
++      break;
++    }
++    case "mohawk": { // shaved sides, a crest of tall spikes from front to back
++      shell(grp, "#" + new THREE.Color(color).multiplyScalar(0.35).getHexString());
++      add(grp, box, mat, [0, 1.2, -0.04], [-0.1, 0, 0], [0.26, 0.2, 1.2]);
++      // a crest of flat fins, wide front-to-back and thin side-to-side, leaning back a little
++      for (let i = 0; i < 5; i++) {
++        const piv = lock(grp, mat, [0, 1.24 - Math.abs(i - 2) * 0.04, 0.42 - i * 0.22], 0, 90, 0.5 + (2 - Math.abs(i - 2)) * 0.12, 0.34, 0.28);
++        piv.rotation.x = -0.25 - i * 0.08;
++      }
++      break;
++    }
++    case "afro": { // big round volume made of faceted clumps
++      const big = new THREE.IcosahedronGeometry(1, 1);
++      add(grp, big, mat, [0, 1.12, -0.12], [0, 0, 0], [0.92, 0.78, 0.9]);
++      for (let i = 0; i < 14; i++) {
++        const a = (i / 14) * Math.PI * 2, y = 1.1 + jit(i, 1) * 0.5;
++        add(grp, new THREE.IcosahedronGeometry(0.28, 0), mat, [Math.sin(a) * 0.85, y, Math.cos(a) * 0.8 - 0.12]);
++      }
++      add(grp, box, mat, [0, 0.95, 0.5], [0, 0, 0], [1.1, 0.15, 0.18]);   // a clean hairline over the forehead
++      break;
++    }
++    case "twinTails": { // fringe and two long tails tied at the sides
++      add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.88, 0]);
++      for (let i = 0; i < 4; i++) lock(grp, mat, [-0.27 + i * 0.18, 1.2, 0.36], 155, jit(i, 1) * 12, 0.34, 0.2, 0.5);
++      for (const sx of [-1, 1]) {
++        add(grp, new THREE.CylinderGeometry(0.12, 0.12, 0.12, 10), new THREE.MeshStandardMaterial({ color: "#e84a6a", roughness: 0.5 }), [sx * 0.68, 1.0, -0.12], [0, 0, Math.PI / 2]);
++        for (let k = 0; k < 3; k++) lock(grp, mat, [sx * (0.78 + k * 0.03), 1.0 - k * 0.05, -0.12 + (k - 1) * 0.08], 170 - k * 6, sx * 100, 1.5 - k * 0.15, 0.24, 0.6);
++      }
++      break;
++    }
++    case "longWavy": { // long hair down the back in wavy locks
++      add(grp, cap(R + 0.04, 0.5, 12), mat, [0, 0.88, 0]);
++      add(grp, box, mat, [0, 0.98, 0.5], [0, 0, 0], [0.9, 0.16, 0.14]);
++      for (let i = 0; i < 7; i++) {
++        const x = -0.6 + i * 0.2, z = -0.35 - Math.abs(i - 3) * -0.04;
++        // each lock: three segments that zig-zag, so the hair waves
++        let y = 0.95;
++        for (let k = 0; k < 3; k++) { lock(grp, mat, [x + (k % 2 ? 0.06 : -0.04), y, z - k * 0.04], 180 + (k % 2 ? 12 : -12), 0, 0.62, 0.2, 0.6); y -= 0.58; }
++      }
++      for (const sx of [-1, 1]) for (let k = 0; k < 2; k++) lock(grp, mat, [sx * 0.6, 0.95 - k * 0.55, 0.1], 180 + (k % 2 ? 10 : -10), 0, 0.6, 0.2, 0.6);
++      break;
++    }
++    case "buzz": // very short: a thin, slightly speckled cap close to the head
++      shell(grp, color);
++      break;
++    case "slickBack": { // smooth, combed straight back with ridges
++      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.4 });
++      add(grp, new THREE.SphereGeometry(0.69, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), smooth, [0, 0.84, -0.06], [-0.22, 0, 0], [1, 0.8, 1.06]);
++      for (const x of [-0.25, 0, 0.25]) add(grp, new THREE.CylinderGeometry(0.05, 0.05, 1.0, 6), smooth, [x, 1.22, -0.08], [Math.PI / 2 - 0.25, 0, 0]);
++      add(grp, box, smooth, [0, 0.72, -0.55], [0.2, 0, 0], [1.1, 0.45, 0.3]);
++      break;
++    }
++    case "braids": { // two braids down the front of the shoulders
++      add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.88, 0]);
++      add(grp, box, mat, [0, 0.98, 0.5], [0, 0, 0], [0.9, 0.14, 0.12]);
++      for (const sx of [-1, 1]) {
++        for (let k = 0; k < 7; k++) add(grp, new THREE.IcosahedronGeometry(0.15, 0), mat, [sx * (0.62 + (k % 2 ? 0.04 : -0.02)), 0.75 - k * 0.2, 0.1 + k * 0.02]);
++        add(grp, new THREE.CylinderGeometry(0.08, 0.08, 0.08, 8), new THREE.MeshStandardMaterial({ color: "#f2c84a", roughness: 0.5 }), [sx * 0.62, -0.62, 0.24]);
++      }
++      break;
++    }
++    case "cap": case "capBack": { // baseball cap (colour = the cap), short hair showing at the sides and back
++      const back = style === "capBack" ? Math.PI : 0;
++      const capM = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
++      const hairM = new THREE.MeshStandardMaterial({ color: "#2e221a", roughness: 0.8, flatShading: true });
++      add(grp, cap(R + 0.04, 0.5, 20), capM, [0, 0.88, 0]);
++      add(grp, new THREE.CylinderGeometry(R + 0.05, R + 0.05, 0.12, 20), new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.8), roughness: 0.7 }), [0, 0.9, 0]);
++      const brim = new THREE.Group(); brim.rotation.y = back; grp.add(brim);
++      add(brim as THREE.Group, new THREE.CylinderGeometry(0.5, 0.5, 0.06, 20, 1, false, -Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.85), roughness: 0.7 }), [0, 0.92, 0.55], [0.12, 0, 0], [1.1, 1, 1]);
++      add(grp, new THREE.SphereGeometry(0.07, 8, 6), capM, [0, 1.38, 0]);
++      for (let i = 0; i < 5; i++) lock(grp, hairM, [-0.4 + i * 0.2, 0.92, -0.5], 165, 180 + (i - 2) * 12, 0.25, 0.16);
++      if (style === "capBack") for (let i = 0; i < 3; i++) lock(grp, hairM, [-0.18 + i * 0.18, 1.0, 0.5], 140, jit(i, 1) * 20, 0.22, 0.16);
++      break;
++    }
++    case "beanie": // H11
++      mat.flatShading = false;
++      add(grp, cap(R + 0.03, 0.62, 20), mat, [0, 0.78, 0]);
++      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.06, 0.2, 20), mat, [0, 0.82, 0]);
++      break;
++  }
++  return grp;
++};
+diff -ruN src.orig/engine/avatar/outfits.ts src/engine/avatar/outfits.ts
+--- src.orig/engine/avatar/outfits.ts	2026-12-03 17:14:18.562808544 +0000
++++ src/engine/avatar/outfits.ts	2026-12-03 17:34:43.092386232 +0000
+@@ -1,134 +1,300 @@
+-// Clothing is flat print on the boxes: canvas textures for the torso front, torso sides/back, sleeves and legs.
+-import * as THREE from "three";
+-import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
+-
+-export type TorsoPrint =
+-  | { kind: "plain"; color: string }
+-  | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
+-  | { kind: "stripes"; color: string; color2: string; bands?: number }
+-  | { kind: "plaid"; color: string; color2: string }
+-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+-
+-export type Outfit = {
+-  torso: TorsoPrint;
+-  sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
+-  legs: { color: string; length?: number; shoes?: string }; // length < 1 = shorts (rest is skin)
+-};
+-
+-const cache = new Map<string, THREE.Texture>();
+-const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
+-  let t = cache.get(key);
+-  if (!t) {
+-    const c = document.createElement("canvas");
+-    c.width = w; c.height = h;
+-    draw(c.getContext("2d")!);
+-    t = new THREE.CanvasTexture(c);
+-    t.colorSpace = THREE.SRGBColorSpace;
+-    t.anisotropy = 8;
+-    cache.set(key, t);
+-  }
+-  return t;
+-};
+-
+-const hem = (g: CanvasRenderingContext2D, S: number, trim: string, u0 = 0, u1 = 1) => {
+-  g.fillStyle = trim;
+-  g.fillRect(u0 * S, 0.935 * S, (u1 - u0) * S, 0.012 * S);
+-  g.fillRect(u0 * S, 0.968 * S, (u1 - u0) * S, 0.012 * S);
+-};
+-
+-const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
+-  g.fillStyle = p.color; g.fillRect(0, 0, S, S);
+-  if (p.kind === "stripes") {
+-    const n = p.bands ?? 7; g.fillStyle = p.color2;
+-    for (let i = 0; i < n; i++) g.fillRect(0, ((i * 2 + 1) / (n * 2)) * S, S, S / (n * 2));
+-  }
+-  if (p.kind === "plaid") {
+-    g.fillStyle = p.color2; g.globalAlpha = 0.55;
+-    for (let i = 0; i < 4; i++) { g.fillRect(((i * 2 + 1) / 8) * S, 0, S / 8, S); g.fillRect(0, ((i * 2 + 1) / 8) * S, S, S / 8); }
+-    g.globalAlpha = 1;
+-  }
+-};
+-
+-/** torso front (2x2 studs). Varsity layout measured on the reference hero (report B 1.6). */
+-export const torsoFront = (p: TorsoPrint) =>
+-  tex("tf" + JSON.stringify(p), 512, 512, (g) => {
+-    const S = 512;
+-    body(g, S, p);
+-    if (p.kind === "varsity") {
+-      const trim = p.trim ?? "#f2efec";
+-      g.fillStyle = p.strip; g.fillRect(0.38 * S, 0, 0.205 * S, S);
+-      g.fillStyle = trim;
+-      for (const v of [0.09, 0.27, 0.45, 0.62, 0.79, 0.96]) { g.beginPath(); g.arc(0.36 * S, v * S, 0.015 * S, 0, Math.PI * 2); g.fill(); }
+-      for (const [u, lean] of [[0.17, 1], [0.87, -1]] as const) {
+-        g.save(); g.translate(u * S, 0.72 * S); g.rotate((lean * 6 * Math.PI) / 180); g.fillRect(-0.01 * S, -0.15 * S, 0.02 * S, 0.3 * S); g.restore();
+-      }
+-      hem(g, S, trim, 0, 0.33); hem(g, S, trim, 0.64, 1);
+-    }
+-    if (p.kind === "coat") {
+-      const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
+-      g.fillStyle = light; g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.2 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();        // collar, two lapels
+-      g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.8 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();
+-      g.strokeStyle = dark; g.lineWidth = 0.014 * S; g.beginPath(); g.moveTo(0.2 * S, 0); g.lineTo(0.5 * S, 0.3 * S); g.lineTo(0.8 * S, 0); g.stroke();
+-      g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.5 * S, S); g.stroke();                                                                   // front seam
+-      g.fillStyle = p.trim; for (const v of [0.4, 0.52, 0.76, 0.88]) { g.beginPath(); g.arc(0.56 * S, v * S, 0.024 * S, 0, Math.PI * 2); g.fill(); } // buttons
+-      g.fillStyle = dark; g.fillRect(0, 0.6 * S, S, 0.085 * S);                                                                                       // belt
+-      g.fillStyle = p.trim; g.fillRect(0.44 * S, 0.59 * S, 0.12 * S, 0.105 * S); g.fillStyle = p.color; g.fillRect(0.465 * S, 0.615 * S, 0.07 * S, 0.055 * S);
+-      g.strokeStyle = dark; for (const u of [0.1, 0.68]) g.strokeRect(u * S, 0.76 * S, 0.22 * S, 0.16 * S);                                           // pockets
+-      g.fillStyle = light; for (const u of [0.1, 0.68]) g.fillRect(u * S, 0.76 * S, 0.22 * S, 0.045 * S);
+-    }
+-  });
+-
+-export const torsoSide = (p: TorsoPrint) =>
+-  tex("ts" + JSON.stringify(p), 256, 256, (g) => {
+-    body(g, 256, p);
+-    if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
+-    if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
+-  });
+-
+-/** one arm side face (1x2 studs, v = 0 at the shoulder) */
+-export const armSide = (o: Outfit, skin: string) => {
+-  const s = o.sleeves ?? { color: o.torso.color };
+-  return tex("as" + JSON.stringify(s) + skin, 128, 256, (g) => {
+-    const len = s.length ?? 1;
+-    g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
+-    g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
+-    if (s.cuff) {
+-      g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
+-      g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
+-    }
+-  });
+-};
+-
+-/** one leg side face (1x2 studs, v = 0 at the hip) */
+-export const legSide = (o: Outfit, skin: string) =>
+-  tex("ls" + JSON.stringify(o.legs) + skin, 128, 256, (g) => {
+-    const len = o.legs.length ?? 1;
+-    g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
+-    g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
+-    g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
+-  });
+-
+-/**
+- * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
+- * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
+- */
+-export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =>
+-  tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
+-    const spec = EXPRESSIONS[expression];
+-    if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
+-    g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
+-    // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin
+-    for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(70,30,22,${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
+-    const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, "rgba(60,25,18,0.34)"); top.addColorStop(1, "rgba(60,25,18,0)"); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);
+-    const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, "rgba(60,25,18,0)"); chin.addColorStop(1, "rgba(60,25,18,0.36)"); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
+-    const F = 512, face = document.createElement("canvas");
+-    face.width = face.height = F;
+-    drawFace(face.getContext("2d")!, F, spec, opts);
+-    // columns covering angles -80..80 degrees around the front
+-    for (let x = 0; x < 1024; x++) {
+-      const ang = (x / 1024 - 0.5) * Math.PI * 2;
+-      if (Math.abs(ang) > 1.4) continue;
+-      const sx = (0.5 + Math.sin(ang) / 2) * F;
+-      g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
+-    }
+-  });
++// Clothing is flat print on the boxes: canvas textures for the torso front, torso sides/back, sleeves and legs.
++import * as THREE from "three";
++import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
++
++import type { CharacterDef } from "../../schema/cast";
++export type TorsoPrint = CharacterDef["outfit"]["torso"];
++export type Outfit = CharacterDef["outfit"];
++
++const cache = new Map<string, THREE.Texture>();
++const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
++  let t = cache.get(key);
++  if (!t) {
++    const c = document.createElement("canvas");
++    c.width = w; c.height = h;
++    draw(c.getContext("2d")!);
++    t = new THREE.CanvasTexture(c);
++    t.colorSpace = THREE.SRGBColorSpace;
++    t.anisotropy = 8;
++    cache.set(key, t);
++  }
++  return t;
++};
++
++// ---------------------------------------------------------------- fabric detail (2026-12-03)
++// Every garment gets a weave grain, soft fold shading and stitched seams, so a shirt reads as cloth, not paint.
++let seedN = 1;
++const rnd = () => { seedN = (seedN * 16807) % 2147483647; return seedN / 2147483647; };
++const DARK = (a: number) => `rgba(0,0,0,${a})`, LIGHT = (a: number) => `rgba(255,255,255,${a})`;
++const fabric = (g: CanvasRenderingContext2D, w: number, h: number, key: string, o: { folds?: boolean; edges?: boolean } = {}) => {
++  seedN = 1 + [...key].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 100000, 7);
++  // weave grain: tiny dark and light specks
++  for (let i = 0; i < (w * h) / 60; i++) { g.fillStyle = rnd() < 0.5 ? DARK(0.05) : LIGHT(0.04); g.fillRect(rnd() * w, rnd() * h, 2, 2); }
++  if (o.folds !== false) for (let i = 0; i < 4; i++) {
++    // soft vertical folds: a dark and a light streak side by side
++    const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.4) * h, y = h - len - rnd() * 0.1 * h, fw = 0.05 * w;
++    const gd = g.createLinearGradient(x - fw, 0, x + fw, 0);
++    gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.07)); gd.addColorStop(0.55, LIGHT(0.05)); gd.addColorStop(1, LIGHT(0));
++    g.fillStyle = gd; g.fillRect(x - fw, y, fw * 2, len);
++  }
++  if (o.edges !== false) {
++    // ambient darkening toward the box edges so the faces have shape
++    for (const [x0, x1] of [[0, 0.1], [1, 0.9]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.12)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.1 * w, h); }
++  }
++};
++/** a dashed stitch line */
++const stitch = (g: CanvasRenderingContext2D, pts: [number, number][], color = "rgba(0,0,0,0.3)", width = 2, dash = [6, 5]) => {
++  g.save(); g.setLineDash(dash); g.strokeStyle = color; g.lineWidth = width; g.beginPath();
++  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore();
++};
++/** ribbed band (hems, cuffs, collars): vertical ribs */
++const ribs = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string) => {
++  g.fillStyle = color; g.fillRect(x, y, w, h);
++  for (let u = x; u < x + w; u += 6) { g.fillStyle = DARK(0.14); g.fillRect(u, y, 2, h); }
++  g.fillStyle = DARK(0.18); g.fillRect(x, y, w, 2);
++};
++const zip = (g: CanvasRenderingContext2D, x: number, y0: number, y1: number, metal = "#c8c4bc") => {
++  g.fillStyle = DARK(0.35); g.fillRect(x - 4, y0, 8, y1 - y0);
++  g.fillStyle = metal; for (let y = y0; y < y1; y += 7) { g.fillRect(x - 5, y, 4, 3); g.fillRect(x + 1, y + 3, 4, 3); }
++  g.fillRect(x - 6, y0 + 8, 12, 18); g.fillRect(x - 2, y0 + 26, 4, 12); // pull tab
++};
++const shade = (hex: string, k: number) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return "#" + c.getHexString(); };
++
++const hem = (g: CanvasRenderingContext2D, S: number, trim: string, u0 = 0, u1 = 1) => {
++  g.fillStyle = trim;
++  g.fillRect(u0 * S, 0.935 * S, (u1 - u0) * S, 0.012 * S);
++  g.fillRect(u0 * S, 0.968 * S, (u1 - u0) * S, 0.012 * S);
++};
++
++const knit = (g: CanvasRenderingContext2D, w: number, h: number, color: string) => {
++  // cable knit: columns of twisted ropes between purl channels
++  const col = 0.16 * w;
++  for (let x = 0; x < w; x += col) {
++    g.fillStyle = DARK(0.12); g.fillRect(x, 0, col * 0.18, h);
++    for (let y = 0; y < h; y += col * 0.7) {
++      g.strokeStyle = LIGHT(0.16); g.lineWidth = 3;
++      g.beginPath(); g.ellipse(x + col * 0.58, y + col * 0.35, col * 0.28, col * 0.32, 0.6, 0, Math.PI * 2); g.stroke();
++      g.strokeStyle = DARK(0.18); g.beginPath(); g.ellipse(x + col * 0.62, y + col * 0.38, col * 0.28, col * 0.32, 0.6, 0.2, Math.PI); g.stroke();
++    }
++  }
++};
++const quilt = (g: CanvasRenderingContext2D, w: number, h: number, bands = 5) => {
++  // puffer: each band bulges (light in the middle, dark seam lines)
++  for (let i = 0; i < bands; i++) {
++    const y = (i / bands) * h, bh = h / bands, gd = g.createLinearGradient(0, y, 0, y + bh);
++    gd.addColorStop(0, DARK(0.22)); gd.addColorStop(0.45, LIGHT(0.12)); gd.addColorStop(1, DARK(0.25));
++    g.fillStyle = gd; g.fillRect(0, y, w, bh);
++  }
++};
++const graphic = (g: CanvasRenderingContext2D, S: number, kind: string, color: string, n?: number) => {
++  g.save(); g.translate(0.5 * S, 0.47 * S); g.fillStyle = color; g.strokeStyle = color; g.lineWidth = 0.03 * S;
++  const r = 0.17 * S;
++  if (kind === "star") { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); }
++  if (kind === "heart") { g.beginPath(); g.moveTo(0, r * 0.9); g.bezierCurveTo(-r * 1.4, -r * 0.1, -r * 0.6, -r * 1.1, 0, -r * 0.4); g.bezierCurveTo(r * 0.6, -r * 1.1, r * 1.4, -r * 0.1, 0, r * 0.9); g.fill(); }
++  if (kind === "bolt") { g.beginPath(); for (const [x, y] of [[0.2, -1], [-0.45, 0.1], [0, 0.1], [-0.2, 1], [0.45, -0.15], [0, -0.15]]) g.lineTo(x * r, y * r); g.closePath(); g.fill(); }
++  if (kind === "planet") { g.beginPath(); g.arc(0, 0, r * 0.6, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(0, 0, r * 1.15, r * 0.32, -0.35, 0, Math.PI * 2); g.stroke(); }
++  if (kind === "wave") for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = -r; x <= r; x += 4) g.lineTo(x, (k - 1) * r * 0.5 + Math.sin((x / r) * Math.PI * 2) * r * 0.15); g.stroke(); }
++  if (kind === "number") { g.font = `bold ${Math.round(r * 1.9)}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n ?? 7), 0, 0); }
++  g.restore();
++  // printed ink is slightly worn
++  for (let i = 0; i < 160; i++) { g.fillStyle = "rgba(0,0,0,0.08)"; g.fillRect(0.3 * S + rnd() * 0.4 * S, 0.27 * S + rnd() * 0.4 * S, 2, 2); }
++};
++
++const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
++  g.fillStyle = p.color; g.fillRect(0, 0, S, S);
++  if (p.kind === "stripes") {
++    const n = p.bands ?? 7; g.fillStyle = p.color2;
++    for (let i = 0; i < n; i++) g.fillRect(0, ((i * 2 + 1) / (n * 2)) * S, S, S / (n * 2));
++  }
++  if (p.kind === "plaid") {
++    g.fillStyle = p.color2; g.globalAlpha = 0.55;
++    for (let i = 0; i < 4; i++) { g.fillRect(((i * 2 + 1) / 8) * S, 0, S / 8, S); g.fillRect(0, ((i * 2 + 1) / 8) * S, S, S / 8); }
++    g.globalAlpha = 1;
++  }
++  if (p.kind === "sweater") knit(g, S, S, p.color);
++  if (p.kind === "puffer") quilt(g, S, S);
++  if (p.kind === "overalls") { g.fillStyle = p.denim; g.fillRect(0, 0.55 * S, S, 0.45 * S); }
++};
++
++/** torso front (2x2 studs). Varsity layout measured on the reference hero (report B 1.6). */
++export const torsoFront = (p: TorsoPrint, detail = true) =>
++  tex("tf" + JSON.stringify(p) + detail, 512, 512, (g) => {
++    const S = 512;
++    body(g, S, p);
++    if (p.kind === "varsity") {
++      const trim = p.trim ?? "#f2efec";
++      g.fillStyle = p.strip; g.fillRect(0.38 * S, 0, 0.205 * S, S);
++      g.fillStyle = trim;
++      for (const v of [0.09, 0.27, 0.45, 0.62, 0.79, 0.96]) { g.beginPath(); g.arc(0.36 * S, v * S, 0.015 * S, 0, Math.PI * 2); g.fill(); }
++      for (const [u, lean] of [[0.17, 1], [0.87, -1]] as const) {
++        g.save(); g.translate(u * S, 0.72 * S); g.rotate((lean * 6 * Math.PI) / 180); g.fillRect(-0.01 * S, -0.15 * S, 0.02 * S, 0.3 * S); g.restore();
++      }
++      hem(g, S, trim, 0, 0.33); hem(g, S, trim, 0.64, 1);
++    }
++    if (p.kind === "coat") {
++      const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
++      g.fillStyle = light; g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.2 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();        // collar, two lapels
++      g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.8 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();
++      g.strokeStyle = dark; g.lineWidth = 0.014 * S; g.beginPath(); g.moveTo(0.2 * S, 0); g.lineTo(0.5 * S, 0.3 * S); g.lineTo(0.8 * S, 0); g.stroke();
++      g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.5 * S, S); g.stroke();                                                                   // front seam
++      g.fillStyle = p.trim; for (const v of [0.4, 0.52, 0.76, 0.88]) { g.beginPath(); g.arc(0.56 * S, v * S, 0.024 * S, 0, Math.PI * 2); g.fill(); } // buttons
++      g.fillStyle = dark; g.fillRect(0, 0.6 * S, S, 0.085 * S);                                                                                       // belt
++      g.fillStyle = p.trim; g.fillRect(0.44 * S, 0.59 * S, 0.12 * S, 0.105 * S); g.fillStyle = p.color; g.fillRect(0.465 * S, 0.615 * S, 0.07 * S, 0.055 * S);
++      g.strokeStyle = dark; for (const u of [0.1, 0.68]) g.strokeRect(u * S, 0.76 * S, 0.22 * S, 0.16 * S);                                           // pockets
++      g.fillStyle = light; for (const u of [0.1, 0.68]) g.fillRect(u * S, 0.76 * S, 0.22 * S, 0.045 * S);
++    }
++    if (p.kind === "hoodie") {
++      if (p.zip) { g.fillStyle = p.inner ?? "#e8e4dc"; g.beginPath(); g.moveTo(0.4 * S, 0); g.lineTo(0.6 * S, 0); g.lineTo(0.5 * S, 0.14 * S); g.closePath(); g.fill(); }
++      else { g.fillStyle = DARK(0.3); g.beginPath(); g.ellipse(0.5 * S, 0, 0.17 * S, 0.08 * S, 0, 0, Math.PI); g.fill(); }  // neck opening
++      const sc = p.strings ?? "#f2efe8";
++      for (const u of [0.43, 0.57]) { g.fillStyle = sc; g.fillRect(u * S - 4, 0.04 * S, 8, 0.26 * S); g.fillStyle = shade(sc, 0.7); g.fillRect(u * S - 6, 0.3 * S, 12, 0.04 * S); }
++      // kangaroo pocket: trapezoid with stitched edges and dark openings
++      const pk: [number, number][] = [[0.22 * S, 0.88 * S], [0.3 * S, 0.62 * S], [0.7 * S, 0.62 * S], [0.78 * S, 0.88 * S]];
++      g.fillStyle = shade(p.color, 0.92); g.beginPath(); pk.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
++      stitch(g, [...pk, pk[0]], "rgba(0,0,0,0.35)", 3);
++      g.strokeStyle = DARK(0.4); g.lineWidth = 5; for (const [a, b] of [[pk[0], pk[1]], [pk[3], pk[2]]]) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
++      if (p.zip) zip(g, 0.5 * S, 0.14 * S, 0.9 * S);
++      ribs(g, 0, 0.9 * S, S, 0.1 * S, shade(p.color, 0.9));
++    }
++    if (p.kind === "jacket") {
++      const trim = p.trim ?? shade(p.color, 0.75);
++      g.fillStyle = p.inner; g.fillRect(0.36 * S, 0, 0.28 * S, S);
++      g.fillStyle = DARK(0.25); g.fillRect(0.355 * S, 0, 10, S); g.fillRect(0.645 * S - 10, 0, 10, S);  // the jacket's edges cast onto the tee
++      zip(g, 0.34 * S, 0.05 * S, 0.92 * S); zip(g, 0.66 * S, 0.05 * S, 0.92 * S);
++      g.fillStyle = trim; g.fillRect(0.08 * S, 0.22 * S, 0.2 * S, 0.05 * S);                           // chest pocket flap
++      stitch(g, [[0.08 * S, 0.27 * S], [0.08 * S, 0.42 * S], [0.28 * S, 0.42 * S], [0.28 * S, 0.27 * S]]);
++      for (const u of [0.12, 0.88]) { g.strokeStyle = DARK(0.35); g.lineWidth = 5; g.beginPath(); g.moveTo(u * S, 0.6 * S); g.lineTo(u * S + (u < 0.5 ? 0.12 : -0.12) * S, 0.8 * S); g.stroke(); } // slash pockets
++      stitch(g, [[0.15 * S, 0], [0.18 * S, 0.5 * S]]); stitch(g, [[0.85 * S, 0], [0.82 * S, 0.5 * S]]);
++      ribs(g, 0, 0.92 * S, 0.34 * S, 0.08 * S, trim); ribs(g, 0.66 * S, 0.92 * S, 0.34 * S, 0.08 * S, trim);
++    }
++    if (p.kind === "suit") {
++      g.fillStyle = p.shirt; g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.67 * S, 0); g.lineTo(0.5 * S, 0.5 * S); g.closePath(); g.fill();
++      g.fillStyle = p.tie; g.beginPath(); g.moveTo(0.46 * S, 0.02 * S); g.lineTo(0.54 * S, 0.02 * S); g.lineTo(0.52 * S, 0.08 * S); g.lineTo(0.56 * S, 0.42 * S); g.lineTo(0.5 * S, 0.5 * S); g.lineTo(0.44 * S, 0.42 * S); g.lineTo(0.48 * S, 0.08 * S); g.closePath(); g.fill();
++      g.fillStyle = DARK(0.2); g.fillRect(0.47 * S, 0.02 * S, 0.06 * S, 0.06 * S);
++      const lap = shade(p.color, 0.8);
++      for (const sx of [-1, 1]) {   // lapels with a notch
++        g.fillStyle = lap; g.beginPath(); g.moveTo((0.5 - sx * 0.17) * S, 0); g.lineTo((0.5 - sx * 0.27) * S, 0.12 * S); g.lineTo((0.5 - sx * 0.22) * S, 0.16 * S); g.lineTo(0.5 * S, 0.5 * S); g.lineTo((0.5 - sx * 0.11) * S, 0.05 * S); g.closePath(); g.fill();
++      }
++      g.strokeStyle = DARK(0.4); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.5 * S); g.lineTo(0.5 * S, S); g.stroke();
++      g.fillStyle = shade(p.color, 0.6); for (const v of [0.6, 0.74]) { g.beginPath(); g.arc(0.53 * S, v * S, 0.018 * S, 0, Math.PI * 2); g.fill(); }
++      g.fillStyle = DARK(0.3); g.fillRect(0.08 * S, 0.72 * S, 0.24 * S, 0.03 * S); g.fillRect(0.68 * S, 0.72 * S, 0.24 * S, 0.03 * S); // flap pockets
++      g.fillRect(0.68 * S, 0.27 * S, 0.18 * S, 0.02 * S);                                                                                  // breast pocket
++      g.fillStyle = p.shirt; g.fillRect(0.7 * S, 0.24 * S, 0.06 * S, 0.03 * S);                                                          // pocket square
++    }
++    if (p.kind === "sweater") {
++      if (p.color2) { g.fillStyle = p.color2; g.fillRect(0, 0.18 * S, S, 0.12 * S); g.fillStyle = p.color; for (let x = 0; x < S; x += 0.08 * S) { g.beginPath(); g.moveTo(x, 0.24 * S); g.lineTo(x + 0.04 * S, 0.19 * S); g.lineTo(x + 0.08 * S, 0.24 * S); g.lineTo(x + 0.04 * S, 0.29 * S); g.closePath(); g.fill(); } }
++      ribs(g, 0.3 * S, 0, 0.4 * S, 0.06 * S, shade(p.color, 0.88));
++      ribs(g, 0, 0.88 * S, S, 0.12 * S, shade(p.color, 0.88));
++    }
++    if (p.kind === "tee") {
++      g.strokeStyle = shade(p.color, 0.75); g.lineWidth = 12; g.beginPath(); g.ellipse(0.5 * S, 0, 0.17 * S, 0.09 * S, 0, 0, Math.PI); g.stroke();
++      if ((p.print ?? "star") !== "none") graphic(g, S, p.print ?? "star", p.printColor ?? "#f2efe8", p.number);
++      stitch(g, [[0, 0.96 * S], [S, 0.96 * S]]);
++    }
++    if (p.kind === "overalls") {
++      g.fillStyle = p.denim; g.fillRect(0.22 * S, 0.22 * S, 0.56 * S, 0.4 * S);               // bib
++      stitch(g, [[0.25 * S, 0.25 * S], [0.75 * S, 0.25 * S], [0.75 * S, 0.62 * S]], "#d8902a", 3);
++      stitch(g, [[0.25 * S, 0.25 * S], [0.25 * S, 0.62 * S]], "#d8902a", 3);
++      g.strokeStyle = "#d8902a"; g.setLineDash([6, 5]); g.lineWidth = 3; g.strokeRect(0.36 * S, 0.33 * S, 0.28 * S, 0.18 * S); g.setLineDash([]);  // bib pocket
++      for (const u of [0.28, 0.72]) {
++        g.fillStyle = p.denim; g.fillRect(u * S - 0.06 * S, 0, 0.12 * S, 0.24 * S);              // straps
++        g.fillStyle = "#c8b070"; g.beginPath(); g.arc(u * S, 0.25 * S, 0.03 * S, 0, Math.PI * 2); g.fill(); // buttons
++      }
++      stitch(g, [[0.5 * S, 0.62 * S], [0.5 * S, S]], "#d8902a", 3);
++    }
++    if (p.kind === "puffer") {
++      zip(g, 0.5 * S, 0, S);
++      g.fillStyle = shade(p.trim ?? p.color, 0.85); g.fillRect(0.3 * S, 0, 0.4 * S, 0.1 * S);      // high collar
++      for (const u of [0.14, 0.86]) { g.strokeStyle = DARK(0.4); g.lineWidth = 5; g.beginPath(); g.moveTo(u * S, 0.66 * S); g.lineTo(u * S, 0.86 * S); g.stroke(); }
++    }
++    if (detail) {
++      fabric(g, S, S, "tf" + p.kind + p.color);
++      stitch(g, [[0.02 * S, 0], [0.02 * S, S]]); stitch(g, [[0.98 * S, 0], [0.98 * S, S]]); // side seams
++    }
++  });
++
++export const torsoSide = (p: TorsoPrint, detail = true) =>
++  tex("ts" + JSON.stringify(p) + detail, 256, 256, (g) => {
++    body(g, 256, p);
++    if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
++    if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
++    if (p.kind === "hoodie") ribs(g, 0, 0.9 * 256, 256, 0.1 * 256, shade(p.color, 0.9));
++    if (p.kind === "jacket") ribs(g, 0, 0.92 * 256, 256, 0.08 * 256, p.trim ?? shade(p.color, 0.75));
++    if (p.kind === "sweater") ribs(g, 0, 0.88 * 256, 256, 0.12 * 256, shade(p.color, 0.88));
++    if (p.kind === "overalls") { g.fillStyle = p.denim; g.fillRect(0.4 * 256, 0, 0.2 * 256, 0.55 * 256); }
++    if (detail) fabric(g, 256, 256, "ts" + p.kind + p.color, { folds: false });
++  });
++
++const SLEEVE_DEFAULT: Partial<Record<TorsoPrint["kind"], number>> = { tee: 0.32, overalls: 0.32 };
++/** one arm side face (1x2 studs, v = 0 at the shoulder) */
++export const armSide = (o: Outfit, skin: string) => {
++  const t = o.torso;
++  const base = t.kind === "overalls" ? t.color : t.color;
++  const s = { color: base, length: SLEEVE_DEFAULT[t.kind] ?? 1, ...o.sleeves };
++  const detail = o.detail !== false;
++  return tex("as" + JSON.stringify(s) + skin + t.kind + detail, 128, 256, (g) => {
++    const len = s.length ?? 1;
++    g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
++    g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
++    if (t.kind === "sweater" && detail) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); knit(g, 128, 256 * len, s.color); g.restore(); }
++    if (t.kind === "puffer" && detail) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); quilt(g, 128, 256 * len, 4); g.restore(); }
++    if (s.cuff) {
++      g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
++      g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
++    } else if (detail && len >= 0.95 && ["hoodie", "sweater", "jacket", "puffer"].includes(t.kind)) ribs(g, 0, 256 * 0.86, 128, 256 * 0.09, shade(s.color, 0.88));
++    else if (detail && len >= 0.95 && t.kind === "suit") { g.fillStyle = t.shirt; g.fillRect(0, 256 * 0.86, 128, 256 * 0.05); }
++    if (detail) {
++      g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip();
++      fabric(g, 128, 256 * len, "as" + s.color, { edges: true });
++      g.restore();
++      if (len < 0.95) { g.fillStyle = DARK(0.25); g.fillRect(0, 256 * len - 4, 128, 4); stitch(g, [[0, 256 * len - 10], [128, 256 * len - 10]]); } // short-sleeve hem
++    }
++  });
++};
++
++/** one leg side face (1x2 studs, v = 0 at the hip) */
++export const legSide = (o: Outfit, skin: string) =>
++  tex("ls" + JSON.stringify(o.legs) + skin + (o.detail !== false), 128, 256, (g) => {
++    const len = o.legs.length ?? 1, detail = o.detail !== false, style = o.legs.style ?? "plain";
++    g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
++    g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
++    if (detail) {
++      g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip();
++      if (style === "jeans") {
++        for (let y = -128; y < 256; y += 5) { g.strokeStyle = LIGHT(0.05); g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(128, y + 128); g.stroke(); }      // twill
++        const kn = g.createRadialGradient(64, 256 * 0.5, 4, 64, 256 * 0.5, 50); kn.addColorStop(0, LIGHT(0.2)); kn.addColorStop(1, LIGHT(0)); g.fillStyle = kn; g.fillRect(0, 60, 128, 140); // faded knee
++        stitch(g, [[10, 0], [10, 256]], "#d8902a", 2); stitch(g, [[118, 0], [118, 256]], "#d8902a", 2);
++        g.strokeStyle = "#d8902a"; g.setLineDash([5, 4]); g.lineWidth = 2; g.beginPath(); g.arc(128, 0, 50, Math.PI / 2, Math.PI); g.stroke(); g.setLineDash([]); // pocket curve
++      }
++      fabric(g, 128, 256 * len, "ls" + o.legs.color);
++      g.restore();
++      stitch(g, [[0, 6], [128, 6]]); // waistband
++    }
++    if ((o.legs.shoeStyle ?? "flat") === "flat") { g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); }
++    else { g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.93, 128, 256 * 0.07); }
++  });
++
++/**
++ * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
++ * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
++ */
++export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =>
++  tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
++    const spec = EXPRESSIONS[expression];
++    if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
++    g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
++    // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin
++    for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(70,30,22,${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
++    const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, "rgba(60,25,18,0.34)"); top.addColorStop(1, "rgba(60,25,18,0)"); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);
++    const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, "rgba(60,25,18,0)"); chin.addColorStop(1, "rgba(60,25,18,0.36)"); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
++    const F = 512, face = document.createElement("canvas");
++    face.width = face.height = F;
++    drawFace(face.getContext("2d")!, F, spec, opts);
++    // columns covering angles -80..80 degrees around the front
++    for (let x = 0; x < 1024; x++) {
++      const ang = (x / 1024 - 0.5) * Math.PI * 2;
++      if (Math.abs(ang) > 1.4) continue;
++      const sx = (0.5 + Math.sin(ang) / 2) * F;
++      g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
++    }
++  });
+diff -ruN src.orig/engine/camera/eval.ts src/engine/camera/eval.ts
+--- src.orig/engine/camera/eval.ts	2026-12-03 17:14:18.563029744 +0000
++++ src/engine/camera/eval.ts	2026-12-03 17:15:36.128283119 +0000
+@@ -9,7 +9,7 @@
+ export type CamKey = { f: number; pos: V3; target: V3; ease?: string };
+ /** alt = sign flips every frame (15 Hz, as measured); random = redrawn every frame from a hash */
+ export type Shake = { f0: number; f1: number; ampDeg: [number, number]; mode?: "alt" | "random"; decay?: number; bursts?: number };
+-export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number };
++export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number; handheld?: { ampDeg: number; speed?: number } };
+ 
+ const d2r = Math.PI / 180;
+ const va = new THREE.Vector3(), vb = new THREE.Vector3(), tgt = new THREE.Vector3();
+@@ -50,6 +50,14 @@
+     yaw += p[0] + (q[0] - p[0]) * frac;
+     pitch += p[1] + (q[1] - p[1]) * frac;
+   }
++  if (spec.handheld) {
++    // smooth sway: three incommensurate sines per axis, phases from the seed (a pure function of f)
++    const a = spec.handheld.ampDeg, w = (spec.handheld.speed ?? 1) * 0.045, ph = seed * 0.37;
++    yaw += a * (0.55 * Math.sin(f * w + ph) + 0.3 * Math.sin(f * w * 2.31 + ph * 2.1) + 0.15 * Math.sin(f * w * 4.7 + ph * 3.3));
++    pitch += a * 0.7 * (0.55 * Math.sin(f * w * 1.13 + ph * 1.7) + 0.3 * Math.sin(f * w * 2.77 + ph * 0.6) + 0.15 * Math.sin(f * w * 5.3 + ph));
++    const roll = a * 0.4 * Math.sin(f * w * 0.83 + ph * 2.9);
++    cam.rotateZ(roll * d2r);
++  }
+   if (yaw || pitch) { cam.rotateY(yaw * d2r); cam.rotateX(pitch * d2r); }
+   if (spec.roll) cam.rotateZ(spec.roll * d2r);
+   cam.updateMatrixWorld();
+diff -ruN src.orig/engine/looks/index.ts src/engine/looks/index.ts
+--- src.orig/engine/looks/index.ts	2026-12-03 17:14:18.562635026 +0000
++++ src/engine/looks/index.ts	2026-12-03 17:25:12.542904650 +0000
+@@ -81,3 +81,23 @@
+  *  cumulus (cloudCover 0.35, bright cloudLight), haze (fog 0.004, pale blue), a warm key with visible shadows, bloom 0.3.
+  *  Guess: not yet calibrated against a reference frame. */
+ looks.add("DAY_FAIR", {"sky": {"top": "#4f8fdc", "horizon": "#b9d4f0", "gradientHeight": 0.4, "haze": "#e2ecf7", "hazeHeight": 0.04, "cloudLight": "#ffffff", "cloudDark": "#b4c2d8", "cloudCover": 0.35, "cloudScale": 1.1, "cloudSeed": 5}, "fog": {"color": "#c9dbef", "density": 0.004}, "lights": {"hemi": {"sky": "#dbe6ff", "ground": "#9a8a76", "intensity": 1.05}, "key": {"color": "#fff0d6", "intensity": 3.0, "from": [-0.55, 0.7, 0.55], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.6, "threshold": 0.92}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.05, "contrast": 1.02, "lift": [0, 0, 0], "gain": [1.02, 1.0, 0.97], "gamma": 1, "vignette": 0}}});
++
++// ---------------------------------------------------------------- cinematic looks (2026-12-03)
++// Built after studying the user's example shorts: low ambient light so the PRACTICAL lights (shot "lights": lamps,
++// candles, windows, rims) make pools of light and shadow; haze so the background falls away; a filmic tone curve,
++// vignette and split toning. Use them with practicals: on their own they are deliberately dark.
++// Guesses tuned by eye on the lookdev stills, not calibrated against a reference frame.
++
++/** NIGHT_MOODY: blue moonlit night. Cool key from high behind, deep blue haze, teal shadows. Add warm practicals
++ *  (windows, lanterns, string lights) for the warm/cool contrast the examples use. */
++looks.add("NIGHT_MOODY", {"sky": {"top": "#070b18", "horizon": "#26344f", "gradientHeight": 0.45, "haze": "#2c3b58", "hazeHeight": 0.05, "cloudLight": "#3a4a68", "cloudDark": "#0c1222", "cloudCover": 0.3, "cloudScale": 1.2, "cloudSeed": 7}, "fog": {"color": "#1a2640", "density": 0.0055}, "lights": {"hemi": {"sky": "#3c5080", "ground": "#0c0e14", "intensity": 0.6}, "key": {"color": "#a8c0ff", "intensity": 1.5, "from": [-0.45, 0.75, 0.55], "shadow": true}}, "post": {"toneMapping": "aces", "exposure": 1.1, "bloom": {"strength": 0.5, "radius": 0.6, "threshold": 0.8}, "ao": {"radius": 1.5, "intensity": 1.2}, "grade": {"saturation": 1.1, "contrast": 1.12, "lift": [0.0, 0.01, 0.03], "gain": [0.98, 1.0, 1.06], "gamma": 1.0, "vignette": 0.55, "shadowTint": [0, 0.012, 0.035], "highlightTint": [0.03, 0.015, 0], "grain": 0.025}}});
++
++/** INTERIOR_CANDLE: a dark room lit by candles, fires and lamps. Very little ambient; the practicals do the work. */
++looks.add("INTERIOR_CANDLE", {"sky": {"top": "#1a120c", "horizon": "#2a1c12", "gradientHeight": 0.5, "haze": "#2a1c12", "hazeHeight": 0.03, "cloudLight": "#2a1c12", "cloudDark": "#1a120c", "cloudCover": 0.0, "cloudScale": 1, "cloudSeed": 1}, "fog": {"color": "#140e0c", "density": 0.009}, "lights": {"hemi": {"sky": "#4a5878", "ground": "#140e0a", "intensity": 0.32}, "key": {"color": "#ffcf9a", "intensity": 0.35, "from": [-0.6, 0.7, 0.4], "shadow": true}}, "post": {"toneMapping": "aces", "exposure": 1.0, "bloom": {"strength": 0.45, "radius": 0.55, "threshold": 0.85}, "ao": {"radius": 1.4, "intensity": 1.3}, "grade": {"saturation": 1.1, "contrast": 1.12, "lift": [0.0, 0.004, 0.012], "gain": [1.03, 1.0, 0.95], "gamma": 1.0, "vignette": 0.75, "shadowTint": [0.0, 0.01, 0.03], "highlightTint": [0.025, 0.01, 0], "grain": 0.025}}});
++
++/** GOLDEN_HOUR: low orange sun raking across the scene, long shadows, purple-blue fill, glowing haze. */
++looks.add("GOLDEN_HOUR", {"sky": {"top": "#4a5a9a", "horizon": "#ffa860", "gradientHeight": 0.55, "haze": "#ffc890", "hazeHeight": 0.06, "cloudLight": "#ffd0a0", "cloudDark": "#8a5a7a", "cloudCover": 0.35, "cloudScale": 1.3, "cloudSeed": 4}, "fog": {"color": "#e0a080", "density": 0.006}, "lights": {"hemi": {"sky": "#8a90c8", "ground": "#4a3028", "intensity": 0.8}, "key": {"color": "#ffb070", "intensity": 3.6, "from": [-0.85, 0.28, -0.35], "shadow": true}}, "post": {"toneMapping": "agx", "exposure": 1.2, "bloom": {"strength": 0.55, "radius": 0.8, "threshold": 0.8}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.18, "contrast": 1.08, "lift": [0.01, 0.0, 0.02], "gain": [1.06, 0.98, 0.9], "gamma": 1.0, "vignette": 0.4, "shadowTint": [0.01, 0.0, 0.03], "highlightTint": [0.04, 0.015, 0], "grain": 0.02}}});
++
++/** INTERIOR_SUNBEAM: a daytime room lit through its windows: bright shafts and pools on the floor, the rest in soft
++ *  warm shade. Add a "shaft" effect and a gobo spot light ("window" or "blinds") on the window. */
++looks.add("INTERIOR_SUNBEAM", {"sky": {"top": "#cfe0f8", "horizon": "#f2ead8", "gradientHeight": 0.5, "haze": "#f2ead8", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#e6ecf2", "cloudCover": 0.0, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#8a7a68", "density": 0.006}, "lights": {"hemi": {"sky": "#d8cfc4", "ground": "#4a3a2c", "intensity": 0.7}, "key": {"color": "#fff0dc", "intensity": 0.8, "from": [-0.8, 0.64, 0.25], "shadow": true}}, "post": {"toneMapping": "agx", "exposure": 1.25, "bloom": {"strength": 0.5, "radius": 0.7, "threshold": 0.8}, "ao": {"radius": 1.3, "intensity": 1.3}, "grade": {"saturation": 1.08, "contrast": 1.08, "lift": [0.01, 0.005, 0.0], "gain": [1.05, 1.0, 0.93], "gamma": 1.0, "vignette": 0.4, "shadowTint": [0, 0.006, 0.016], "highlightTint": [0.03, 0.015, 0], "grain": 0.02}}});
+diff -ruN src.orig/engine/looks/practicals.ts src/engine/looks/practicals.ts
+--- src.orig/engine/looks/practicals.ts	1970-01-01 00:00:00.000000000 +0000
++++ src/engine/looks/practicals.ts	2026-12-03 17:21:46.953519581 +0000
+@@ -0,0 +1,94 @@
++// Practical lights: the lamps, candles, windows and rim lights a shot places in its set (shot "lights").
++// The examples the user picked get their depth from these: a dark room with warm pools of light, a cool night with a
++// lit window, a figure outlined by a rim light. Everything is a pure function of the frame (flicker is hashed).
++import * as THREE from "three";
++import { hash01 } from "../core/rng";
++
++export type PracticalSpec = {
++  kind: "point" | "spot" | "rim";
++  pos?: [number, number, number]; target?: [number, number, number]; from?: [number, number, number];
++  color?: string; intensity?: number; distance?: number; angle?: number; penumbra?: number;
++  shadow?: boolean; flicker?: number; gobo?: "blinds" | "window" | "leaves";
++};
++
++/** projected patterns for spot lights (white = light passes) */
++const goboTexture = (kind: string, seed: number) => {
++  const c = document.createElement("canvas");
++  c.width = c.height = 256;
++  const g = c.getContext("2d")!;
++  g.fillStyle = "#000";
++  g.fillRect(0, 0, 256, 256);
++  g.fillStyle = "#fff";
++  if (kind === "blinds") {
++    for (let y = 18; y < 238; y += 22) g.fillRect(28, y, 200, 13);
++  } else if (kind === "window") {
++    const m = 10;
++    for (const [x, y] of [[40, 40], [130, 40], [40, 130], [130, 130]]) g.fillRect(x + m / 2, y + m / 2, 86 - m, 86 - m);
++  } else {
++    // dappled light through leaves: soft blobs
++    g.fillStyle = "#fff";
++    g.fillRect(0, 0, 256, 256);
++    g.fillStyle = "#000";
++    for (let i = 0; i < 70; i++) {
++      const x = hash01(i * 3 + 1, seed) * 256, y = hash01(i * 3 + 2, seed) * 256, r = 10 + hash01(i * 3 + 3, seed) * 26;
++      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
++    }
++    g.filter = "blur(6px)";
++    g.drawImage(c, 0, 0);
++  }
++  // soft round edge so the cone never shows a hard square
++  const grd = g.createRadialGradient(128, 128, 90, 128, 128, 128);
++  grd.addColorStop(0, "rgba(0,0,0,0)");
++  grd.addColorStop(1, "rgba(0,0,0,1)");
++  g.filter = "none";
++  g.fillStyle = grd;
++  g.fillRect(0, 0, 256, 256);
++  const t = new THREE.CanvasTexture(c);
++  t.colorSpace = THREE.SRGBColorSpace;
++  return t;
++};
++
++export const buildPracticals = (scene: THREE.Scene, specs: PracticalSpec[], seed: number) => {
++  const live: { light: THREE.Light; base: number; flicker: number; k: number }[] = [];
++  specs.forEach((p, k) => {
++    const color = new THREE.Color(p.color ?? "#ffb46a");
++    let light: THREE.Light;
++    if (p.kind === "point") {
++      const l = new THREE.PointLight(color, p.intensity ?? 30, p.distance ?? 0, 2);
++      l.position.set(...(p.pos ?? [0, 6, 0]));
++      if (p.shadow) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.002; l.shadow.radius = 6; }
++      light = l;
++    } else if (p.kind === "spot") {
++      const l = new THREE.SpotLight(color, p.intensity ?? 120, p.distance ?? 40, THREE.MathUtils.degToRad(p.angle ?? 25), p.penumbra ?? 0.5, 2);
++      l.position.set(...(p.pos ?? [0, 12, 0]));
++      l.target.position.set(...(p.target ?? [0, 0, 0]));
++      if (p.shadow || p.gobo) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0008; l.shadow.radius = 3; }
++      if (p.gobo) l.map = goboTexture(p.gobo, seed + k);
++      scene.add(l.target);
++      light = l;
++    } else {
++      // rim: a directional light from behind/above the subjects. No shadow, so it only adds an outline
++      const l = new THREE.DirectionalLight(color, p.intensity ?? 2.5);
++      const from = new THREE.Vector3(...(p.from ?? [0.3, 0.6, -1])).normalize();
++      const at = new THREE.Vector3(...(p.target ?? [0, 3, 0]));
++      l.position.copy(at).addScaledVector(from, 40);
++      l.target.position.copy(at);
++      scene.add(l.target);
++      light = l;
++    }
++    scene.add(light);
++    live.push({ light, base: light.intensity, flicker: p.flicker ?? 0, k });
++  });
++  return {
++    update: (f: number) => {
++      for (const l of live) if (l.flicker > 0) {
++        // two hashed noise rates blended smoothly between whole frames: a candle wobble, not a strobe
++        const n = Math.floor(f / 2), u = f / 2 - n;
++        const a = hash01(n * 7 + l.k, seed), b = hash01((n + 1) * 7 + l.k, seed);
++        const slow = Math.sin(f * 0.13 + l.k * 1.7) * 0.5 + 0.5;
++        const v = (a + (b - a) * u) * 0.6 + slow * 0.4;
++        l.light.intensity = l.base * (1 - l.flicker * 0.45 + l.flicker * 0.45 * 2 * v * 0.85);
++      }
++    },
++  };
++};
+diff -ruN src.orig/engine/post/pipeline.ts src/engine/post/pipeline.ts
+--- src.orig/engine/post/pipeline.ts	2026-12-03 17:14:18.562670444 +0000
++++ src/engine/post/pipeline.ts	2026-12-03 17:18:39.420984640 +0000
+@@ -1,144 +1,218 @@
+-// Post chain: scene (HDR, linear, MSAA x4) -> selective bloom -> tone map + sRGB -> display-space grade.
+-// No vignette, grain, chromatic aberration or depth of field: the reference has none.
+-import * as THREE from "three";
+-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+-import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+-import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+-export interface PostParams {
+-  /** "none" | "aces" | "agx" | "neutral" | "reinhard" */
+-  toneMapping: string;
+-  exposure: number;
+-  bloom: { strength: number; radius: number; threshold: number };
+-  /** ambient occlusion (contact darkening in creases and under feet). radius in studs; omit or intensity 0 = off */
+-  ao?: { radius: number; intensity: number };
+-  /** Display-space grade applied after tone mapping + sRGB encoding (like a video grade). */
+-  grade: {
+-    saturation: number;
+-    contrast: number;
+-    /** screen-blended into RGB (0..1 display units): lifts blacks / tints shadows */
+-    lift: [number, number, number];
+-    /** multiplies RGB: tints highlights */
+-    gain: [number, number, number];
+-    gamma: number;
+-    vignette: number;
+-  };
+-}
+-
+-const TONE: Record<string, THREE.ToneMapping> = {
+-  none: THREE.NoToneMapping,
+-  aces: THREE.ACESFilmicToneMapping,
+-  agx: THREE.AgXToneMapping,
+-  neutral: THREE.NeutralToneMapping,
+-  reinhard: THREE.ReinhardToneMapping,
+-};
+-
+-/** Final display-space grade: gain -> lift -> gamma -> contrast -> saturation -> vignette. */
+-const GradeShader = {
+-  uniforms: {
+-    tDiffuse: { value: null },
+-    uSaturation: { value: 1 },
+-    uContrast: { value: 1 },
+-    uLift: { value: new THREE.Vector3() },
+-    uGain: { value: new THREE.Vector3(1, 1, 1) },
+-    uGamma: { value: 1 },
+-    uVignette: { value: 0 },
+-  },
+-  vertexShader: /* glsl */ `
+-    varying vec2 vUv;
+-    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+-  fragmentShader: /* glsl */ `
+-    uniform sampler2D tDiffuse;
+-    uniform float uSaturation, uContrast, uGamma, uVignette;
+-    uniform vec3 uLift, uGain;
+-    varying vec2 vUv;
+-    void main() {
+-      vec3 c = texture2D(tDiffuse, vUv).rgb;
+-      c = c * uGain + uLift * (1.0 - c);
+-      c = pow(max(c, 0.0), vec3(1.0 / uGamma));
+-      c = (c - 0.5) * uContrast + 0.5;
+-      float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
+-      c = mix(vec3(y), c, uSaturation);
+-      vec2 d = vUv - 0.5;
+-      c *= 1.0 - uVignette * dot(d, d) * 2.0;
+-      gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+-    }`,
+-};
+-
+-/** tone mapping lives on the renderer, so it is re-applied whenever the active shot changes */
+-export function applyToneMapping(gl: THREE.WebGLRenderer, post: PostParams): void {
+-  gl.setPixelRatio(1);
+-  gl.outputColorSpace = THREE.SRGBColorSpace;
+-  gl.toneMapping = TONE[post.toneMapping] ?? THREE.NoToneMapping;
+-  gl.toneMappingExposure = post.exposure;
+-  gl.shadowMap.enabled = true;
+-  gl.shadowMap.type = THREE.PCFSoftShadowMap;
+-}
+-
+-/**
+- * Scene (HDR, linear, MSAA x4) -> bloom -> tone map + sRGB -> grade.
+- * Returns a composer; call composer.render() once per frame.
+- */
+-export function makePipeline(
+-  gl: THREE.WebGLRenderer,
+-  scene: THREE.Scene,
+-  camera: THREE.Camera,
+-  width: number,
+-  height: number,
+-  post: PostParams,
+-): EffectComposer {
+-  applyToneMapping(gl, post);
+-
+-  const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
+-  const composer = new EffectComposer(gl, target);
+-  composer.setPixelRatio(1);
+-  composer.setSize(width, height);
+-  composer.addPass(new RenderPass(scene, camera));
+-  if (post.ao && post.ao.intensity > 0) {
+-    // The pass builds its sampling-noise texture from Math.random, which differs in every render tab. Feed it a
+-    // seeded generator while it is constructed so every tab gets the same texture.
+-    const realRandom = Math.random;
+-    let s = 0x2f6e2b1;
+-    Math.random = () => {
+-      s = (s + 0x6d2b79f5) | 0;
+-      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+-    };
+-    const ao = new GTAOPass(scene, camera, width, height);
+-    Math.random = realRandom;
+-    // The pass re-renders the scene with a normal material. Sprites, transparent objects and anything that does not
+-    // write depth (sky dome, glows, mist) must sit that out, or they occlude like solid walls.
+-    const hidden: THREE.Object3D[] = [];
+-    const pass = ao as unknown as { _overrideVisibility: () => void; _restoreVisibility: () => void };
+-    pass._overrideVisibility = () => {
+-      scene.traverse((o) => {
+-        const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+-        const mats = m ? (Array.isArray(m) ? m : [m]) : [];
+-        const skip = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || mats.some((x) => x.transparent || !x.depthWrite);
+-        if (skip && o.visible) { o.visible = false; hidden.push(o); }
+-      });
+-    };
+-    pass._restoreVisibility = () => { hidden.forEach((o) => (o.visible = true)); hidden.length = 0; };
+-    ao.updateGtaoMaterial({ radius: post.ao.radius, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
+-    ao.blendIntensity = post.ao.intensity;
+-    composer.addPass(ao);
+-  }
+-  if (post.bloom.strength > 0) {
+-    composer.addPass(
+-      new UnrealBloomPass(new THREE.Vector2(width, height), post.bloom.strength, post.bloom.radius, post.bloom.threshold),
+-    );
+-  }
+-  composer.addPass(new OutputPass());
+-  const grade = new ShaderPass(GradeShader);
+-  grade.uniforms.uSaturation.value = post.grade.saturation;
+-  grade.uniforms.uContrast.value = post.grade.contrast;
+-  grade.uniforms.uLift.value.set(...post.grade.lift);
+-  grade.uniforms.uGain.value.set(...post.grade.gain);
+-  grade.uniforms.uGamma.value = post.grade.gamma;
+-  grade.uniforms.uVignette.value = post.grade.vignette;
+-  composer.addPass(grade);
+-  return composer;
+-}
++// Post chain: scene (HDR, linear, MSAA x4) -> selective bloom -> tone map + sRGB -> display-space grade.
++// Optional cinematic layer (added for the "moody" looks): depth of field, vignette, a lens mask (binoculars, scope,
++// peephole), film grain and split toning. All default to off, so the calibrated looks render exactly as before.
++import * as THREE from "three";
++import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
++import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
++import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
++import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
++import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
++import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
++import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
++export interface PostParams {
++  /** "none" | "aces" | "agx" | "neutral" | "reinhard" */
++  toneMapping: string;
++  exposure: number;
++  bloom: { strength: number; radius: number; threshold: number };
++  /** ambient occlusion (contact darkening in creases and under feet). radius in studs; omit or intensity 0 = off */
++  ao?: { radius: number; intensity: number };
++  /** Display-space grade applied after tone mapping + sRGB encoding (like a video grade). */
++  grade: {
++    saturation: number;
++    contrast: number;
++    /** screen-blended into RGB (0..1 display units): lifts blacks / tints shadows */
++    lift: [number, number, number];
++    /** multiplies RGB: tints highlights */
++    gain: [number, number, number];
++    gamma: number;
++    vignette: number;
++    /** split toning: tint added to the shadows / to the highlights (display units, e.g. [0, 0.02, 0.06] = teal shadows) */
++    shadowTint?: [number, number, number];
++    highlightTint?: [number, number, number];
++    /** film grain strength (0.02 to 0.05 reads as filmic; 0 = off). Seeded by the frame, so renders stay deterministic */
++    grain?: number;
++    /** lens mask: "binoculars" | "scope" | "peephole" | "none" */
++    mask?: string;
++  };
++  /** depth of field. `focus` = distance from the camera to the sharp plane (studs); the reel sets it every frame from
++   *  the shot's `dof.target`. aperture ~0.0008 (gentle) .. 0.003 (strong close-up blur); maxblur ~0.01 */
++  dof?: { focus: number; aperture: number; maxblur: number };
++  /** set by the program each frame: drives grain and the focus distance */
++  live?: { frame: number; focus?: number };
++}
++
++const TONE: Record<string, THREE.ToneMapping> = {
++  none: THREE.NoToneMapping,
++  aces: THREE.ACESFilmicToneMapping,
++  agx: THREE.AgXToneMapping,
++  neutral: THREE.NeutralToneMapping,
++  reinhard: THREE.ReinhardToneMapping,
++};
++
++/** Final display-space grade: gain -> lift -> gamma -> contrast -> saturation -> vignette. */
++const GradeShader = {
++  uniforms: {
++    tDiffuse: { value: null },
++    uSaturation: { value: 1 },
++    uContrast: { value: 1 },
++    uLift: { value: new THREE.Vector3() },
++    uGain: { value: new THREE.Vector3(1, 1, 1) },
++    uGamma: { value: 1 },
++    uVignette: { value: 0 },
++    uShadowTint: { value: new THREE.Vector3() },
++    uHighlightTint: { value: new THREE.Vector3() },
++    uGrain: { value: 0 },
++    uSeed: { value: 0 },
++    uMask: { value: 0 },
++    uAspect: { value: 9 / 16 },
++  },
++  vertexShader: /* glsl */ `
++    varying vec2 vUv;
++    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
++  fragmentShader: /* glsl */ `
++    uniform sampler2D tDiffuse;
++    uniform float uSaturation, uContrast, uGamma, uVignette, uGrain, uSeed, uMask, uAspect;
++    uniform vec3 uLift, uGain, uShadowTint, uHighlightTint;
++    varying vec2 vUv;
++    float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + uSeed * 0.6180339) * 43758.5453); }
++    void main() {
++      vec3 c = texture2D(tDiffuse, vUv).rgb;
++      c = c * uGain + uLift * (1.0 - c);
++      c = pow(max(c, 0.0), vec3(1.0 / uGamma));
++      c = (c - 0.5) * uContrast + 0.5;
++      float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
++      c = mix(vec3(y), c, uSaturation);
++      float yy = dot(c, vec3(0.2126, 0.7152, 0.0722));
++      c += uShadowTint * (1.0 - smoothstep(0.0, 0.55, yy)) + uHighlightTint * smoothstep(0.45, 1.0, yy);
++      vec2 d = vUv - 0.5;
++      c *= 1.0 - uVignette * dot(d, d) * 2.0;
++      if (uGrain > 0.0) c += (h(floor(vUv * vec2(720.0, 1280.0))) - 0.5) * uGrain;
++      // lens masks, measured in a frame with square units (x scaled by the aspect)
++      vec2 q = vec2(d.x * uAspect, d.y);
++      if (uMask > 0.5 && uMask < 1.5) {                        // binoculars: two overlapping circles
++        float r = 0.34 * uAspect + 0.02;
++        float m = min(length(q - vec2(-0.16 * uAspect, 0.0)), length(q - vec2(0.16 * uAspect, 0.0)));
++        c *= 1.0 - smoothstep(r - 0.015, r + 0.005, m);
++        c *= 1.0 - 0.35 * smoothstep(r * 0.6, r, m);
++      } else if (uMask > 1.5 && uMask < 2.5) {                 // scope: one circle with a thin cross
++        float r = 0.46 * uAspect, m = length(q);
++        c *= 1.0 - smoothstep(r - 0.01, r + 0.004, m);
++        c *= 1.0 - 0.3 * smoothstep(r * 0.65, r, m);
++        float line = (1.0 - smoothstep(0.0012, 0.0028, abs(q.x))) + (1.0 - smoothstep(0.0012, 0.0028, abs(q.y)));
++        c = mix(c, vec3(0.02), clamp(line, 0.0, 1.0) * step(m, r) * 0.85);
++      } else if (uMask > 2.5) {                                // peephole: small circle, strong fish-eye darkening
++        float r = 0.42 * uAspect, m = length(q);
++        c *= 1.0 - smoothstep(r - 0.03, r + 0.01, m);
++        c *= 1.0 - 0.6 * smoothstep(r * 0.4, r, m);
++      }
++      gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
++    }`,
++};
++
++/** tone mapping lives on the renderer, so it is re-applied whenever the active shot changes */
++export function applyToneMapping(gl: THREE.WebGLRenderer, post: PostParams): void {
++  gl.setPixelRatio(1);
++  gl.outputColorSpace = THREE.SRGBColorSpace;
++  gl.toneMapping = TONE[post.toneMapping] ?? THREE.NoToneMapping;
++  gl.toneMappingExposure = post.exposure;
++  gl.shadowMap.enabled = true;
++  gl.shadowMap.type = THREE.PCFSoftShadowMap;
++}
++
++/**
++ * Scene (HDR, linear, MSAA x4) -> bloom -> tone map + sRGB -> grade.
++ * Returns a composer; call composer.render() once per frame.
++ */
++export function makePipeline(
++  gl: THREE.WebGLRenderer,
++  scene: THREE.Scene,
++  camera: THREE.Camera,
++  width: number,
++  height: number,
++  post: PostParams,
++): EffectComposer {
++  applyToneMapping(gl, post);
++
++  const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
++  const composer = new EffectComposer(gl, target);
++  composer.setPixelRatio(1);
++  composer.setSize(width, height);
++  composer.addPass(new RenderPass(scene, camera));
++  if (post.ao && post.ao.intensity > 0) {
++    // The pass builds its sampling-noise texture from Math.random, which differs in every render tab. Feed it a
++    // seeded generator while it is constructed so every tab gets the same texture.
++    const realRandom = Math.random;
++    let s = 0x2f6e2b1;
++    Math.random = () => {
++      s = (s + 0x6d2b79f5) | 0;
++      let t = Math.imul(s ^ (s >>> 15), 1 | s);
++      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++    };
++    const ao = new GTAOPass(scene, camera, width, height);
++    Math.random = realRandom;
++    // The pass re-renders the scene with a normal material. Sprites, transparent objects and anything that does not
++    // write depth (sky dome, glows, mist) must sit that out, or they occlude like solid walls.
++    const hidden: THREE.Object3D[] = [];
++    const pass = ao as unknown as { _overrideVisibility: () => void; _restoreVisibility: () => void };
++    pass._overrideVisibility = () => {
++      scene.traverse((o) => {
++        const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
++        const mats = m ? (Array.isArray(m) ? m : [m]) : [];
++        const skip = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || mats.some((x) => x.transparent || !x.depthWrite);
++        if (skip && o.visible) { o.visible = false; hidden.push(o); }
++      });
++    };
++    pass._restoreVisibility = () => { hidden.forEach((o) => (o.visible = true)); hidden.length = 0; };
++    ao.updateGtaoMaterial({ radius: post.ao.radius, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
++    ao.blendIntensity = post.ao.intensity;
++    composer.addPass(ao);
++  }
++  if (post.dof && post.dof.aperture > 0) {
++    const bokeh = new BokehPass(scene, camera, { focus: post.dof.focus, aperture: post.dof.aperture, maxblur: post.dof.maxblur });
++    // the depth pre-pass draws every object with a solid depth material: hide sprites, particles, glows and mist so
++    // they do not read as solid walls (same rule as the AO pass)
++    const hidden: THREE.Object3D[] = [];
++    const baseRender = bokeh.render.bind(bokeh);
++    bokeh.render = (r, w, rd, dt, mask) => {
++      scene.traverse((o) => {
++        const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
++        const mats = m ? (Array.isArray(m) ? m : [m]) : [];
++        const skip = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || mats.some((x) => x.transparent || !x.depthWrite);
++        if (skip && o.visible) { o.visible = false; hidden.push(o); }
++      });
++      // depth pass only sees solid geometry; the bokeh composite then uses the full colour buffer
++      const origRender = r.render.bind(r);
++      let first = true;
++      r.render = (sc: THREE.Object3D, cam: THREE.Camera) => {
++        origRender(sc, cam);
++        if (first) { first = false; hidden.forEach((o) => (o.visible = true)); hidden.length = 0; }
++      };
++      if (post.live?.focus !== undefined) (bokeh.uniforms as any)["focus"].value = post.live.focus;
++      try { baseRender(r, w, rd, dt, mask); } finally { r.render = origRender; hidden.forEach((o) => (o.visible = true)); hidden.length = 0; }
++    };
++    composer.addPass(bokeh);
++  }
++  if (post.bloom.strength > 0) {
++    composer.addPass(
++      new UnrealBloomPass(new THREE.Vector2(width, height), post.bloom.strength, post.bloom.radius, post.bloom.threshold),
++    );
++  }
++  composer.addPass(new OutputPass());
++  const grade = new ShaderPass(GradeShader);
++  grade.uniforms.uSaturation.value = post.grade.saturation;
++  grade.uniforms.uContrast.value = post.grade.contrast;
++  grade.uniforms.uLift.value.set(...post.grade.lift);
++  grade.uniforms.uGain.value.set(...post.grade.gain);
++  grade.uniforms.uGamma.value = post.grade.gamma;
++  grade.uniforms.uVignette.value = post.grade.vignette;
++  grade.uniforms.uShadowTint.value.set(...(post.grade.shadowTint ?? [0, 0, 0]));
++  grade.uniforms.uHighlightTint.value.set(...(post.grade.highlightTint ?? [0, 0, 0]));
++  grade.uniforms.uGrain.value = post.grade.grain ?? 0;
++  grade.uniforms.uMask.value = ({ binoculars: 1, scope: 2, peephole: 3 } as Record<string, number>)[post.grade.mask ?? "none"] ?? 0;
++  grade.uniforms.uAspect.value = width / height;
++  composer.addPass(grade);
++  // per-frame values (grain seed) are read just before each render
++  (composer as any).__beforeRender = () => { grade.uniforms.uSeed.value = Math.floor(post.live?.frame ?? 0) % 997; };
++  return composer;
++}
+diff -ruN src.orig/engine/programs/reel.ts src/engine/programs/reel.ts
+--- src.orig/engine/programs/reel.ts	2026-12-03 17:14:18.562710591 +0000
++++ src/engine/programs/reel.ts	2026-12-03 17:15:52.898524352 +0000
+@@ -18,6 +18,9 @@
+ import type { Mouth } from "../avatar/faces";
+ import { buildLantern, HANG, lanternSmoke, VENT } from "../props/lantern";
+ import type { Vfx } from "../vfx";
++import "../vfx/cine";
++import { buildPracticals } from "../looks/practicals";
++import type { PostParams } from "../post/pipeline";
+ 
+ const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
+ const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
+@@ -33,6 +36,20 @@
+   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
+   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
++  // each shot gets its own copy of the post settings: the cine options and the live frame/focus are per shot
++  const cine = spec.cine ?? {};
++  const post: PostParams = JSON.parse(JSON.stringify(look.post));
++  post.grade = { ...post.grade };
++  if (cine.vignette !== undefined) post.grade.vignette = cine.vignette;
++  if (cine.grain !== undefined) post.grade.grain = cine.grain;
++  if (cine.mask !== undefined) post.grade.mask = cine.mask;
++  if (cine.contrast !== undefined) post.grade.contrast = cine.contrast;
++  if (cine.saturation !== undefined) post.grade.saturation = cine.saturation;
++  if (cine.exposure !== undefined) post.exposure = cine.exposure;
++  if (cine.bloom !== undefined) post.bloom = { ...post.bloom, strength: cine.bloom };
++  if (cine.dof) post.dof = { focus: 10, aperture: cine.dof.aperture ?? 0.0018, maxblur: cine.dof.maxblur ?? 0.012 };
++  post.live = { frame: 0 };
++  const practicals = buildPracticals(scene, spec.lights ?? [], index * 7919 + 13);
+   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+   const actors = spec.actors.map((a) => {
+     const def = CAST[a.character];
+@@ -149,6 +166,19 @@
+       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+     });
+     evalCamera(camera, spec.camera, local, seed);
++    post.live!.frame = start + local;
++    practicals.update(local);
++    if (cine.dof) {
++      const t = cine.dof.target;
++      if (typeof t === "number") {
++        const who = actors[t];
++        if (!who) throw new Error(`shot ${spec.id}: cine.dof.target ${t} is not an actor index`);
++        const [x, z] = who.at(local);
++        va.set(x, 4.3, z);                            // the head of a standing avatar (a seated one is close enough)
++      } else va.set(t[0], t[1], t[2]);
++      // the bokeh shader measures depth along the view axis, not the straight-line distance
++      post.live!.focus = Math.max(0.5, va.sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())));
++    }
+     for (const c of crowds) c.update(local);
+     for (const v of fx) {
+       if (v.follow >= 0 && actors[v.follow]) {
+@@ -159,7 +189,7 @@
+     }
+     for (const v of setFx) v.update(local, camera);
+   };
+-  return { stage: { scene, camera, post: look.post }, spec, start, update, seed };
++  return { stage: { scene, camera, post }, spec, start, update, seed };
+ };
+ 
+ programs.add("reel", (e, props) => {
+diff -ruN src.orig/engine/vfx/cine.ts src/engine/vfx/cine.ts
+--- src.orig/engine/vfx/cine.ts	1970-01-01 00:00:00.000000000 +0000
++++ src/engine/vfx/cine.ts	2026-12-03 17:18:32.906273156 +0000
+@@ -0,0 +1,435 @@
++// Cinematic detail kit (added after studying the user's example shorts, 2026-12-03):
++//   shaft        a visible beam of light (window, lamp, moon) with drifting dust
++//   motes        dust specks floating in the air, glinting where the light is
++//   mist         low layered haze that drifts over the ground and separates foreground from background
++//   stringLights a sagging wire of glowing bulbs (fairs, sheds, taverns, bedrooms)
++//   dress        set dressing: shelves filled with jars and books, crates, barrels, sacks, pots, candles, plants,
++//                posters, rugs, papers, firewood... one entry per piece, all built from blocks
++//   stains       grime, damp and soot patches on walls and floors (breaks up clean surfaces)
++// Like every effect, each one is a pure function of the frame and its seed.
++import * as THREE from "three";
++import { rng } from "../core/rng";
++import { softDiscTexture } from "../tex/textures";
++import { vfx } from "./index";
++
++type V3 = [number, number, number];
++const v3 = (p: unknown, d: V3): V3 => (Array.isArray(p) && p.length === 3 ? (p as V3) : d);
++
++// ---------------------------------------------------------------- shaft
++// A soft cone of light from `from` to `to`. Brightest near the source, fading along its length and at its edges
++// (it is a glow, not a solid). Pair it with a spot light (shot "lights") aimed the same way so the floor gets the pool.
++const SHAFT_VS = /* glsl */ `
++  varying float vAlong; varying vec3 vN; varying vec3 vView; varying vec3 vWorld;
++  void main() {
++    vAlong = uv.y;
++    vec4 w = modelMatrix * vec4(position, 1.0);
++    vWorld = w.xyz;
++    vN = normalize(mat3(modelMatrix) * normal);
++    vView = normalize(cameraPosition - w.xyz);
++    gl_Position = projectionMatrix * viewMatrix * w;
++  }`;
++const SHAFT_FS = /* glsl */ `
++  uniform vec3 uColor; uniform float uOpacity; uniform float uTime;
++  varying float vAlong; varying vec3 vN; varying vec3 vView; varying vec3 vWorld;
++  float h(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
++  float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
++    return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
++               mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
++  void main() {
++    float edge = pow(abs(dot(normalize(vN), vView)), 1.6);          // faces seen edge-on fade out: no hard silhouette
++    float along = smoothstep(0.0, 0.12, vAlong) * pow(vAlong, 0.8);  // uv.y = 1 at the source
++    float dust = 0.75 + 0.25 * n3(vWorld * 0.6 + vec3(0.0, -uTime * 0.01, uTime * 0.007));
++    gl_FragColor = vec4(uColor * uOpacity * edge * along * dust, 1.0);
++  }`;
++vfx.add("shaft", (p) => {
++  const from = new THREE.Vector3(...v3(p.from, [0, 10, -6])), to = new THREE.Vector3(...v3(p.to, [0, 0, 0]));
++  const len = from.distanceTo(to), r0 = p.radiusTop ?? 1.2, r1 = p.radius ?? 3.2;
++  // CylinderGeometry: +y end = radiusTop. uv.y runs 0 (bottom) .. 1 (top), so the source is at the top
++  const geo = new THREE.CylinderGeometry(r0, r1, len, 32, 1, true);
++  const mat = new THREE.ShaderMaterial({
++    uniforms: { uColor: { value: new THREE.Color(p.color ?? "#ffe2b0") }, uOpacity: { value: p.opacity ?? 0.35 }, uTime: { value: 0 } },
++    vertexShader: SHAFT_VS, fragmentShader: SHAFT_FS,
++    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
++  });
++  const m = new THREE.Mesh(geo, mat);
++  m.position.copy(from).add(to).multiplyScalar(0.5);
++  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), from.clone().sub(to).normalize());
++  m.renderOrder = 5;
++  return { object: m, update: (f) => { mat.uniforms.uTime.value = f; } };
++});
++
++// ---------------------------------------------------------------- motes
++let DISC: THREE.Texture | null = null;
++vfx.add("motes", (p, seed) => {
++  const area = (p.area ?? [-6, 0, -6, 6, 8, 6]) as number[]; // x0, y0, z0, x1, y1, z1
++  const n = Math.min(3000, p.count ?? 260);
++  const base = new Float32Array(n * 3), pos = new Float32Array(n * 3);
++  const r = rng(seed + 77);
++  for (let i = 0; i < n; i++) { base[i * 3] = r(); base[i * 3 + 1] = r(); base[i * 3 + 2] = r(); }
++  const geo = new THREE.BufferGeometry();
++  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
++  const mat = new THREE.PointsMaterial({
++    map: (DISC ??= softDiscTexture(64, 0.1)), color: new THREE.Color(p.color ?? "#fff0d0").multiplyScalar(p.glow ?? 1.4),
++    size: p.size ?? 0.09, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: p.opacity ?? 0.8,
++  });
++  const pts = new THREE.Points(geo, mat);
++  pts.frustumCulled = false;
++  const [x0, y0, z0, x1, y1, z1] = area;
++  const update = (f: number) => {
++    for (let i = 0; i < n; i++) {
++      const ph = base[i * 3] * 6.28;
++      // slow wander that wraps inside the box (endless, stateless)
++      const u = (base[i * 3] + Math.sin(f * 0.006 + ph) * 0.03 + f * 0.0004) % 1;
++      const v = (base[i * 3 + 1] + f * (0.0006 + base[i * 3 + 2] * 0.0006)) % 1;
++      const w = (base[i * 3 + 2] + Math.cos(f * 0.005 + ph) * 0.03 + 1) % 1;
++      pos[i * 3] = x0 + (x1 - x0) * u; pos[i * 3 + 1] = y0 + (y1 - y0) * v; pos[i * 3 + 2] = z0 + (z1 - z0) * w;
++    }
++    geo.attributes.position.needsUpdate = true;
++  };
++  update(0);
++  return { object: pts, update: (f) => update(f) };
++});
++
++// ---------------------------------------------------------------- mist
++const mistTex = (seed: number) => {
++  const S = 256, c = document.createElement("canvas");
++  c.width = c.height = S;
++  const g = c.getContext("2d")!, r = rng(seed);
++  g.clearRect(0, 0, S, S);
++  for (let i = 0; i < 90; i++) {
++    const x = r() * S, y = r() * S, rad = 20 + r() * 60, a = 0.05 + r() * 0.1;
++    for (const [dx, dy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) {
++      const grd = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad);
++      grd.addColorStop(0, `rgba(255,255,255,${a})`); grd.addColorStop(1, "rgba(255,255,255,0)");
++      g.fillStyle = grd; g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2);
++    }
++  }
++  const t = new THREE.CanvasTexture(c);
++  t.wrapS = t.wrapT = THREE.RepeatWrapping;
++  return t;
++};
++vfx.add("mist", (p, seed) => {
++  const area = (p.area ?? [-30, -30, 30, 30]) as number[]; // x0, z0, x1, z1
++  const layers = p.layers ?? 4, height = p.height ?? 2.2;
++  const g = new THREE.Group(), mats: THREE.MeshBasicMaterial[] = [];
++  const w = area[2] - area[0], d = area[3] - area[1];
++  for (let i = 0; i < layers; i++) {
++    const t = mistTex(seed + i * 13);
++    t.repeat.set(w / 18, d / 18);
++    const m = new THREE.MeshBasicMaterial({ map: t, color: p.color ?? "#b8c4d8", transparent: true, opacity: (p.opacity ?? 0.5) / Math.sqrt(layers), depthWrite: false, fog: true });
++    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m);
++    mesh.rotation.x = -Math.PI / 2;
++    mesh.position.set((area[0] + area[2]) / 2, 0.2 + (height * (i + 0.5)) / layers, (area[1] + area[3]) / 2);
++    mesh.renderOrder = 4;
++    g.add(mesh); mats.push(m);
++  }
++  return {
++    object: g,
++    update: (f) => mats.forEach((m, i) => { m.map!.offset.set(f * 0.0007 * (i % 2 ? 1 : -0.7) * (p.speed ?? 1), f * 0.0004 * (p.speed ?? 1)); }),
++  };
++});
++
++// ---------------------------------------------------------------- stringLights
++vfx.add("stringLights", (p, seed) => {
++  const pts = (p.points ?? [[-8, 8, 0], [8, 8, 0]]) as V3[];
++  const sag = p.sag ?? 0.8, spacing = p.spacing ?? 1.1, glow = p.glow ?? 3;
++  const colors = (p.colors ?? [p.color ?? "#ffcf7a"]) as string[];
++  const g = new THREE.Group();
++  const wire = new THREE.MeshStandardMaterial({ color: "#1c1a18", roughness: 0.8 });
++  const bulbMats = colors.map((c) => new THREE.MeshStandardMaterial({ color: c, emissive: new THREE.Color(c), emissiveIntensity: glow, roughness: 0.4 }));
++  const bulbGeo = new THREE.SphereGeometry(p.bulb ?? 0.13, 10, 8);
++  let k = 0;
++  for (let s = 1; s < pts.length; s++) {
++    const a = new THREE.Vector3(...pts[s - 1]), b = new THREE.Vector3(...pts[s]);
++    const len = a.distanceTo(b), n = Math.max(2, Math.round(len / spacing));
++    const at = (u: number) => a.clone().lerp(b, u).add(new THREE.Vector3(0, -sag * 4 * u * (1 - u) * (len / 10), 0));
++    let prev = at(0);
++    for (let i = 1; i <= n; i++) {
++      const cur = at(i / n), mid = prev.clone().add(cur).multiplyScalar(0.5), dl = prev.distanceTo(cur);
++      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, dl, 4), wire);
++      seg.position.copy(mid);
++      seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cur.clone().sub(prev).normalize());
++      g.add(seg);
++      const bulb = new THREE.Mesh(bulbGeo, bulbMats[(k++) % bulbMats.length]);
++      bulb.position.copy(cur).add(new THREE.Vector3(0, -0.16, 0));
++      g.add(bulb);
++      prev = cur;
++    }
++  }
++  // a few real lights along the string so it lights its surroundings (cheap: no shadows)
++  const lights = p.lights ?? 2;
++  for (let i = 0; i < lights; i++) {
++    const s = Math.min(pts.length - 1, 1 + Math.floor(((i + 0.5) / lights) * (pts.length - 1)));
++    const a = new THREE.Vector3(...pts[s - 1]), b = new THREE.Vector3(...pts[s]);
++    const l = new THREE.PointLight(colors[0], p.lightIntensity ?? 12, p.lightDistance ?? 12, 1.6);
++    l.position.copy(a.lerp(b, 0.5)).add(new THREE.Vector3(0, -0.6, 0));
++    g.add(l);
++  }
++  const mats = bulbMats;
++  return {
++    object: g,
++    update: (f) => { if (p.twinkle) mats.forEach((m, i) => (m.emissiveIntensity = glow * (0.75 + 0.25 * Math.sin(f * 0.2 + i * 2.1 + seed)))); },
++  };
++});
++
++// ---------------------------------------------------------------- stains
++const stainTex = (seed: number, drip: boolean) => {
++  const S = 256, c = document.createElement("canvas");
++  c.width = c.height = S;
++  const g = c.getContext("2d")!, r = rng(seed);
++  for (let i = 0; i < 40; i++) {
++    const x = S * (0.2 + r() * 0.6), y = drip ? S * (0.05 + r() * 0.35) : S * (0.2 + r() * 0.6), rad = 14 + r() * 50;
++    const grd = g.createRadialGradient(x, y, 0, x, y, rad);
++    grd.addColorStop(0, `rgba(255,255,255,${0.12 + r() * 0.2})`); grd.addColorStop(1, "rgba(255,255,255,0)");
++    g.fillStyle = grd; g.fillRect(0, 0, S, S);
++  }
++  if (drip) for (let i = 0; i < 14; i++) {
++    const x = S * (0.15 + r() * 0.7), y0 = S * (0.1 + r() * 0.3), len = S * (0.25 + r() * 0.5), wd = 2 + r() * 5;
++    const grd = g.createLinearGradient(0, y0, 0, y0 + len);
++    grd.addColorStop(0, "rgba(255,255,255,0.35)"); grd.addColorStop(1, "rgba(255,255,255,0)");
++    g.fillStyle = grd; g.fillRect(x, y0, wd, len);
++  }
++  // fade the borders so the patch has no edge
++  g.globalCompositeOperation = "destination-in";
++  const e = g.createRadialGradient(S / 2, S / 2, S * 0.25, S / 2, S / 2, S * 0.5);
++  e.addColorStop(0, "rgba(0,0,0,1)"); e.addColorStop(1, "rgba(0,0,0,0)");
++  g.fillStyle = e; g.fillRect(0, 0, S, S);
++  return new THREE.CanvasTexture(c);
++};
++vfx.add("stains", (p, seed) => {
++  // items: [{ pos, face: "x+"|"x-"|"z+"|"z-"|"y", size: [w, h], color, opacity, drip }]
++  const g = new THREE.Group();
++  ((p.items ?? []) as any[]).forEach((it, i) => {
++    const size = (it.size ?? [4, 3]) as [number, number];
++    const m = new THREE.MeshStandardMaterial({
++      color: it.color ?? "#2a2018", alphaMap: stainTex(seed + i * 31, it.drip ?? it.face !== "y"), transparent: true,
++      opacity: it.opacity ?? 0.8, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
++    });
++    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), m);
++    mesh.position.set(...v3(it.pos, [0, 2, 0]));
++    const face = it.face ?? "z+";
++    if (face === "y") mesh.rotation.x = -Math.PI / 2;
++    else if (face === "z-") mesh.rotation.y = Math.PI;
++    else if (face === "x+") mesh.rotation.y = Math.PI / 2;
++    else if (face === "x-") mesh.rotation.y = -Math.PI / 2;
++    mesh.receiveShadow = true;
++    mesh.renderOrder = 2;
++    g.add(mesh);
++  });
++  return { object: g, update: () => {} };
++});
++
++// ---------------------------------------------------------------- dress (set dressing)
++const matCache = new Map<string, THREE.MeshStandardMaterial>();
++const mat = (color: string, o: { glow?: number; rough?: number; metal?: number } = {}) => {
++  const key = `${color}|${o.glow ?? 0}|${o.rough ?? 0.85}|${o.metal ?? 0}`;
++  let m = matCache.get(key);
++  if (!m) {
++    m = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? 0.85, metalness: o.metal ?? 0, emissive: o.glow ? new THREE.Color(color) : new THREE.Color(0), emissiveIntensity: o.glow ?? 0 });
++    matCache.set(key, m);
++  }
++  return m;
++};
++const jitter = (hex: string, r: () => number, amt = 0.08) => {
++  const c = new THREE.Color(hex), hsl = { h: 0, s: 0, l: 0 };
++  c.getHSL(hsl);
++  c.setHSL(hsl.h + (r() - 0.5) * amt * 0.3, Math.min(1, Math.max(0, hsl.s + (r() - 0.5) * amt)), Math.min(1, Math.max(0, hsl.l + (r() - 0.5) * amt)));
++  return "#" + c.getHexString();
++};
++type Add = (g: THREE.Group, r: () => number, it: any) => void;
++const box = (g: THREE.Object3D, pos: V3, size: V3, m: THREE.Material, rotY = 0, rotZ = 0) => {
++  const b = new THREE.Mesh(new THREE.BoxGeometry(...size), m);
++  b.position.set(...pos); b.rotation.y = rotY; b.rotation.z = rotZ;
++  b.castShadow = b.receiveShadow = true; g.add(b); return b;
++};
++const cyl = (g: THREE.Object3D, pos: V3, r0: number, h: number, m: THREE.Material, r1 = r0, seg = 14) => {
++  const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m);
++  c.position.set(...pos); c.castShadow = c.receiveShadow = true; g.add(c); return c;
++};
++const JAR = ["#7a9a6a", "#a8643a", "#d8c8a0", "#5a6e8a", "#8a3a2a", "#c89a3a", "#e0dcd0", "#4a5a3a"];
++const BOOK = ["#7a2a24", "#2a4a6a", "#3a5a32", "#8a6a2a", "#5a3a5a", "#2a2a2a", "#a8885a", "#6a2a3a"];
++
++/** small things on a shelf board or table top: jars, bottles, books, pots, boxes */
++const fillTop = (g: THREE.Group, r: () => number, x0: number, x1: number, y: number, z: number, depth: number, density = 1) => {
++  let x = x0 + 0.1 + r() * 0.3;
++  while (x < x1 - 0.3) {
++    const k = r();
++    if (r() > 0.85 * density) { x += 0.4 + r() * 0.6; continue; }          // gaps make it read as used, not stocked
++    if (k < 0.3) {                                                          // jar with a lid
++      const rad = 0.16 + r() * 0.14, h = 0.4 + r() * 0.5;
++      cyl(g, [x + rad, y + h / 2, z], rad, h, mat(jitter(JAR[Math.floor(r() * JAR.length)], r), { rough: 0.35 }));
++      cyl(g, [x + rad, y + h + 0.05, z], rad * 0.85, 0.1, mat("#5a4632"));
++      x += rad * 2 + 0.08;
++    } else if (k < 0.55) {                                                  // a run of books, the last may lean
++      const n = 2 + Math.floor(r() * 6);
++      for (let i = 0; i < n && x < x1 - 0.2; i++) {
++        const w = 0.12 + r() * 0.12, h = 0.6 + r() * 0.45, lean = i === n - 1 && r() < 0.4 ? 0.35 : 0;
++        box(g, [x + w / 2 + lean * 0.3, y + h / 2 - lean * 0.05, z], [w, h, Math.min(depth * 0.8, 0.7)], mat(jitter(BOOK[Math.floor(r() * BOOK.length)], r)), 0, -lean);
++        x += w + 0.01;
++      }
++      x += 0.1;
++    } else if (k < 0.72) {                                                  // bottle
++      const rad = 0.1 + r() * 0.06, h = 0.5 + r() * 0.3, c = jitter(["#3a5a2a", "#5a2a1a", "#2a3a4a", "#8a7a3a"][Math.floor(r() * 4)], r);
++      cyl(g, [x + rad, y + h / 2, z], rad, h, mat(c, { rough: 0.2 }));
++      cyl(g, [x + rad, y + h + 0.12, z], rad * 0.4, 0.24, mat(c, { rough: 0.2 }));
++      x += rad * 2 + 0.08;
++    } else if (k < 0.87) {                                                  // clay pot
++      const rad = 0.22 + r() * 0.16, h = 0.35 + r() * 0.3;
++      cyl(g, [x + rad, y + h / 2, z], rad * 0.8, h, mat(jitter("#a8643a", r, 0.15)), rad);
++      x += rad * 2 + 0.08;
++    } else {                                                                // small box / tin
++      const w = 0.35 + r() * 0.4, h = 0.25 + r() * 0.3;
++      box(g, [x + w / 2, y + h / 2, z], [w, h, Math.min(depth * 0.8, 0.5)], mat(jitter(["#8a6a4a", "#5a6a7a", "#9a8a6a"][Math.floor(r() * 3)], r)), (r() - 0.5) * 0.3);
++      x += w + 0.08;
++    }
++  }
++};
++
++const KIT: Record<string, Add> = {
++  /** shelf unit: { w, h, d, boards, wood, density } — filled with jars, books, bottles, pots */
++  shelf: (g, r, it) => {
++    const w = it.w ?? 4, h = it.h ?? 6, d = it.d ?? 0.9, n = it.boards ?? 4, wood = mat(it.wood ?? "#6a4a30"), dark = mat(it.dark ?? "#4a3220");
++    for (const sx of [-1, 1]) box(g, [sx * (w / 2 - 0.08), h / 2, 0], [0.16, h, d], dark);
++    box(g, [0, h / 2, -d / 2 + 0.04], [w, h, 0.08], mat(it.back ?? "#3a2a1c"));
++    for (let i = 0; i < n; i++) {
++      const y = 0.25 + (i * (h - 0.4)) / (n - 0.5);
++      box(g, [0, y, 0], [w - 0.2, 0.12, d], wood);
++      if (i < n) fillTop(g, r, -w / 2 + 0.2, w / 2 - 0.2, y + 0.06, 0.05, d, it.density ?? 1);
++    }
++  },
++  /** table or counter top with clutter: { w, h, d, wood } */
++  counter: (g, r, it) => {
++    const w = it.w ?? 5, h = it.h ?? 2.6, d = it.d ?? 1.8;
++    box(g, [0, h - 0.1, 0], [w, 0.2, d], mat(it.wood ?? "#7a5638"));
++    box(g, [0, (h - 0.2) / 2, 0], [w - 0.2, h - 0.2, d - 0.3], mat(it.dark ?? "#5a3e28"));
++    fillTop(g, r, -w / 2 + 0.2, w / 2 - 0.2, h, -d * 0.15, d * 0.6, it.density ?? 0.8);
++  },
++  crate: (g, r, it) => {
++    const s = it.size ?? 1.6, c = jitter(it.color ?? "#9a7448", r);
++    const body = mat(c), slat = mat(jitter("#6a4a2a", r));
++    box(g, [0, s / 2, 0], [s, s, s], body, (r() - 0.5) * 0.2);
++    for (const y of [0.15, s - 0.15]) box(g, [0, y, 0], [s + 0.06, 0.14, s + 0.06], slat);
++    box(g, [0, s / 2, s / 2 + 0.03], [0.14, s, 0.06], slat, 0, 0.78);
++  },
++  /** a stack of crates: { n } */
++  crates: (g, r, it) => {
++    const n = it.n ?? 3;
++    for (let i = 0; i < n; i++) {
++      const s = 1.3 + r() * 0.5, sub = new THREE.Group();
++      KIT.crate(sub, r, { size: s, color: it.color });
++      sub.position.set(i < 2 ? (i - 0.5) * 1.8 : (r() - 0.5) * 0.6, i < 2 ? 0 : 1.6, (r() - 0.5) * 0.4);
++      sub.rotation.y = (r() - 0.5) * 0.4;
++      g.add(sub);
++    }
++  },
++  barrel: (g, r, it) => {
++    const h = it.h ?? 2.2, rad = it.r ?? 0.85;
++    cyl(g, [0, h / 2, 0], rad * 0.88, h, mat(jitter(it.color ?? "#7a5232", r)), rad * 0.88, 16);
++    cyl(g, [0, h / 2, 0], rad, h * 0.5, mat(jitter(it.color ?? "#7a5232", r)), rad, 16);
++    for (const y of [0.25, h / 2 - 0.4, h / 2 + 0.4, h - 0.25]) cyl(g, [0, y, 0], rad * (y === 0.25 || y > h - 0.3 ? 0.9 : 1.01), 0.1, mat("#2e2a26", { metal: 0.5, rough: 0.5 }), undefined, 16);
++  },
++  sack: (g, r, it) => {
++    const s = it.size ?? 1, c = mat(jitter(it.color ?? "#c8b088", r));
++    box(g, [0, 0.55 * s, 0], [1.2 * s, 1.1 * s, 0.9 * s], c, (r() - 0.5) * 0.5, (r() - 0.5) * 0.15);
++    box(g, [0, 1.2 * s, 0], [0.6 * s, 0.3 * s, 0.5 * s], c);
++  },
++  /** cooking pot / cauldron: { r } */
++  pot: (g, r, it) => {
++    const rad = it.r ?? 0.7;
++    cyl(g, [0, rad * 0.7, 0], rad, rad * 1.3, mat(it.color ?? "#3a3634", { metal: 0.4, rough: 0.5 }), rad * 0.8, 16);
++    cyl(g, [0, rad * 1.36, 0], rad * 1.05, 0.08, mat(it.color ?? "#3a3634", { metal: 0.4, rough: 0.5 }), undefined, 16);
++  },
++  /** cluster of candles with glowing flames: { n, glow } — add a flickering point light in "lights" for the real glow */
++  candles: (g, r, it) => {
++    const n = it.n ?? 4;
++    for (let i = 0; i < n; i++) {
++      const h = 0.4 + r() * 0.8, x = (r() - 0.5) * 0.9, z = (r() - 0.5) * 0.6;
++      cyl(g, [x, h / 2, z], 0.11, h, mat("#efe4cc"));
++      cyl(g, [x, h + 0.13, z], 0.05, 0.2, mat("#ffc070", { glow: it.glow ?? 4 }), 0.08);
++    }
++  },
++  /** potted plant made of leaf blocks */
++  plant: (g, r, it) => {
++    const s = it.size ?? 1;
++    cyl(g, [0, 0.4 * s, 0], 0.45 * s, 0.8 * s, mat(jitter("#a8643a", r)), 0.35 * s);
++    for (let i = 0; i < 9; i++) {
++      const a = r() * 6.28, up = 0.9 + r() * 1.1;
++      box(g, [Math.cos(a) * 0.35 * s, (0.8 + up * 0.5) * s, Math.sin(a) * 0.35 * s], [0.5 * s, 0.1 * s, 0.28 * s], mat(jitter(it.color ?? "#3f7a3a", r, 0.2)), a, 0.6 + r() * 0.5);
++    }
++  },
++  /** flat poster/painting on a wall: { w, h, color, frame } (faces +Z; use yaw to turn it) */
++  poster: (g, r, it) => {
++    const w = it.w ?? 1.6, h = it.h ?? 2.2;
++    if (it.frame !== false) box(g, [0, 0, 0.04], [w + 0.2, h + 0.2, 0.08], mat(it.frameColor ?? "#3a2a1c"));
++    box(g, [0, 0, 0.09], [w, h, 0.04], mat(jitter(it.color ?? "#d8c8a0", r)));
++    // a few blocks of "print" so it reads as an image, not a blank card
++    for (let i = 0; i < 3; i++) box(g, [(r() - 0.5) * w * 0.5, (0.3 - i * 0.3) * h, 0.12], [w * (0.3 + r() * 0.4), h * 0.12, 0.02], mat(jitter(BOOK[Math.floor(r() * BOOK.length)], r)));
++  },
++  /** rug on the floor: { w, d, color, border } */
++  rug: (g, r, it) => {
++    const w = it.w ?? 6, d = it.d ?? 4;
++    box(g, [0, 0.03, 0], [w, 0.05, d], mat(it.border ?? "#c8a060"));
++    box(g, [0, 0.06, 0], [w - 0.6, 0.03, d - 0.6], mat(it.color ?? "#8a2a24"));
++    box(g, [0, 0.08, 0], [w * 0.35, 0.02, d * 0.35], mat(it.border ?? "#c8a060"), 0.785);
++  },
++  /** loose papers / leaves / straw on the floor: { area: [w, d], n, color } */
++  scatter: (g, r, it) => {
++    const [w, d] = it.area ?? [6, 4], n = it.n ?? 24;
++    for (let i = 0; i < n; i++) box(g, [(r() - 0.5) * w, 0.03 + i * 0.002, (r() - 0.5) * d], [0.3 + r() * 0.4, 0.02, 0.4 + r() * 0.3], mat(jitter(it.color ?? "#e8e0cc", r, 0.1)), r() * 6.28);
++  },
++  /** stacked firewood: { n } */
++  firewood: (g, r, it) => {
++    const n = it.n ?? 12;
++    for (let i = 0; i < n; i++) {
++      const row = Math.floor(i / 5), col = i % 5;
++      const c = cyl(g, [(col - 2) * 0.42 + (row % 2) * 0.2, 0.2 + row * 0.36, 0], 0.18 + r() * 0.04, 2 + r() * 0.4, mat(jitter("#6a4a2e", r, 0.15)), undefined, 7);
++      c.rotation.x = Math.PI / 2;
++    }
++  },
++  /** wall lamp / sconce with a glowing shade (pair with a point light in "lights"): { color } */
++  sconce: (g, r, it) => {
++    box(g, [0, 0, 0.1], [0.3, 0.6, 0.2], mat("#2a2624", { metal: 0.5, rough: 0.5 }));
++    box(g, [0, 0, 0.4], [0.12, 0.12, 0.5], mat("#2a2624", { metal: 0.5, rough: 0.5 }));
++    cyl(g, [0, 0.3, 0.65], 0.22, 0.5, mat(it.color ?? "#ffd08a", { glow: it.glow ?? 3 }), 0.3);
++  },
++  /** hanging pendant lamp (pair with a point light): { drop, color } */
++  pendant: (g, r, it) => {
++    const drop = it.drop ?? 3;
++    box(g, [0, -drop / 2, 0], [0.06, drop, 0.06], mat("#1c1a18"));
++    cyl(g, [0, -drop - 0.25, 0], 0.25, 0.5, mat("#2a2624", { metal: 0.4 }), 0.8);
++    cyl(g, [0, -drop - 0.45, 0], 0.18, 0.12, mat(it.color ?? "#ffe0a0", { glow: it.glow ?? 5 }));
++  },
++  /** cables or pipes running along a wall: { length, n, color } (runs along x) */
++  pipes: (g, r, it) => {
++    const L = it.length ?? 10, n = it.n ?? 3;
++    for (let i = 0; i < n; i++) {
++      const c = cyl(g, [0, i * 0.35, 0], 0.08 + r() * 0.08, L, mat(jitter(it.color ?? "#4a4642", r), { metal: 0.3, rough: 0.6 }), undefined, 8);
++      c.rotation.z = Math.PI / 2;
++      for (let x = -L / 2 + 1; x < L / 2; x += 2.5) box(g, [x, i * 0.35, -0.08], [0.12, 0.3, 0.12], mat("#2a2826"));
++    }
++  },
++  /** bench: { w } */
++  bench: (g, r, it) => {
++    const w = it.w ?? 4, wood = mat(jitter(it.color ?? "#7a5638", r));
++    box(g, [0, 1.3, 0], [w, 0.2, 1.0], wood);
++    for (const sx of [-1, 1]) box(g, [sx * (w / 2 - 0.3), 0.6, 0], [0.25, 1.2, 0.9], wood);
++  },
++};
++
++vfx.add("dress", (p, seed) => {
++  matCache.clear(); // a shot's materials are freed when the shot is released: never share them across shots
++  const g = new THREE.Group();
++  ((p.items ?? []) as any[]).forEach((it, i) => {
++    const add = KIT[it.kind];
++    if (!add) throw new Error(`dress: unknown kind "${it.kind}". Known: ${Object.keys(KIT).join(", ")}`);
++    const sub = new THREE.Group(), r = rng(seed * 13 + i * 977 + (it.seed ?? 0));
++    add(sub, r, it);
++    sub.position.set(...v3(it.pos, [0, 0, 0]));
++    sub.rotation.y = THREE.MathUtils.degToRad(it.yaw ?? 0);
++    sub.scale.setScalar(it.scale ?? 1);
++    g.add(sub);
++  });
++  return { object: g, update: () => {} };
++});
++
++export const DRESS_KINDS = Object.keys(KIT);
+diff -ruN src.orig/schema/cast.ts src/schema/cast.ts
+--- src.orig/schema/cast.ts	2026-12-03 17:14:18.562570195 +0000
++++ src/schema/cast.ts	2026-12-03 17:32:45.326976546 +0000
+@@ -2,7 +2,9 @@
+ import { z } from "zod";
+ 
+ const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
+-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat"] as const;
++export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat",
++  // added 2026-12-03: chunkier, more detailed styles built from many locks
++  "swoop", "messy", "mohawk", "afro", "twinTails", "longWavy", "buzz", "slickBack", "braids", "cap", "capBack"] as const;
+ 
+ const torso = z.discriminatedUnion("kind", [
+   z.object({ kind: z.literal("plain"), color: hex }).strict(),
+@@ -10,8 +12,41 @@
+   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
+   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
+   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
++  // added 2026-12-03 (detailed clothing)
++  /** hoodie: kangaroo pocket, drawstrings, ribbed hem; a 3D hood lies behind the neck (hood: "up" covers the hair) */
++  z.object({ kind: z.literal("hoodie"), color: hex, strings: hex.optional(), zip: z.boolean().optional(), inner: hex.optional(), hood: z.enum(["down", "up", "none"]).optional() }).strict(),
++  /** open zip jacket over a tee: 3D collar, zips, chest pocket; inner = the tee */
++  z.object({ kind: z.literal("jacket"), color: hex, inner: hex, trim: hex.optional() }).strict(),
++  /** suit jacket with lapels over a shirt and tie */
++  z.object({ kind: z.literal("suit"), color: hex, shirt: hex, tie: hex }).strict(),
++  /** knitted sweater: cable-knit columns, ribbed collar, hem and cuffs */
++  z.object({ kind: z.literal("sweater"), color: hex, color2: hex.optional() }).strict(),
++  /** t-shirt with a printed graphic */
++  z.object({ kind: z.literal("tee"), color: hex, print: z.enum(["star", "heart", "bolt", "number", "planet", "wave", "none"]).optional(), printColor: hex.optional(), number: z.number().int().min(0).max(99).optional() }).strict(),
++  /** denim overalls (bib and straps) over a tee */
++  z.object({ kind: z.literal("overalls"), color: hex, denim: hex }).strict(),
++  /** puffer / padded jacket: horizontal quilted bands, high collar */
++  z.object({ kind: z.literal("puffer"), color: hex, trim: hex.optional() }).strict(),
+ ]);
+ 
++/** 3D accessories worn on the body (added 2026-12-03). All optional. */
++const gear = z.object({
++  backpack: hex.optional(),
++  /** bag on a strap across the chest, hanging at the left hip */
++  satchel: hex.optional(),
++  scarf: hex.optional(),
++  /** headphones over the ears (on the head) */
++  headphones: hex.optional(),
++  /** goggles pushed up on the forehead */
++  goggles: hex.optional(),
++  /** a belt with a buckle at the waist */
++  belt: hex.optional(),
++  /** facial hair in 3D: full beard, stubble or a moustache */
++  beard: z.object({ style: z.enum(["full", "stubble", "moustache", "goatee"]), color: hex }).strict().optional(),
++  /** round glasses frames in 3D (in front of the drawn eyes) */
++  glasses: hex.optional(),
++}).strict();
++
+ /** jewelry (added for "kings-taster"): gold and gems that sit on the head and torso. All parts optional. */
+ const jewelry = z.object({
+   /** a crown on top of the head: band colour and gem colour */
+@@ -34,8 +69,16 @@
+   outfit: z.object({
+     torso,
+     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
+-    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
++    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(),
++      /** "plain" (default), "jeans" (stitching, pockets, faded knees), "cargo" (3D side pockets), "skirt" (flared 3D skirt) */
++      style: z.enum(["plain", "jeans", "cargo", "skirt"]).optional(),
++      /** "flat" (painted, default), "sneaker" (3D with a white sole and toe cap), "boot" (3D, chunky) */
++      shoeStyle: z.enum(["flat", "sneaker", "boot"]).optional(),
++      sole: hex.optional() }).strict(),
++    /** fabric detail on every garment: weave grain, fold shading, seams. Default true */
++    detail: z.boolean().optional(),
+   }).strict(),
++  gear: gear.optional(),
+   jewelry: jewelry.optional(),
+ }).strict();
+ 
+diff -ruN src.orig/schema/shots.ts src/schema/shots.ts
+--- src.orig/schema/shots.ts	2026-12-03 17:14:18.562583261 +0000
++++ src/schema/shots.ts	2026-12-03 17:15:36.128084676 +0000
+@@ -48,7 +48,35 @@
+   setParams: z.record(z.unknown()).optional(),
+   look: z.string(),
+   actors: z.array(actorSpec),
+-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
++  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
++    /** slow, smooth hand-held drift (degrees of sway, speed 1 = a gentle breath; 0.3 to 0.8 deg reads as filmed by hand) */
++    handheld: z.object({ ampDeg: z.number(), speed: z.number().optional() }).strict().optional() }).strict(),
++  /** practical lights placed in the set: lamps, candles, windows, rim lights. Moody looks rely on them for contrast */
++  lights: z.array(z.object({
++    /** point = bulb / candle / lantern glow; spot = a cone (window shaft, ceiling lamp, stage light); rim = a light from
++     *  behind the subjects that outlines them against a dark background (direction it comes FROM, no shadow) */
++    kind: z.enum(["point", "spot", "rim"]),
++    pos: v3.optional(), target: v3.optional(), from: v3.optional(),
++    color: z.string().optional(), intensity: z.number().optional(),
++    /** point/spot reach in studs (0 = infinite) */
++    distance: z.number().optional(),
++    /** spot cone half-angle in degrees, softness 0..1 */
++    angle: z.number().optional(), penumbra: z.number().optional(),
++    shadow: z.boolean().optional(),
++    /** 0..1: candle/fire flicker of the intensity */
++    flicker: z.number().optional(),
++    /** spot only: a projected pattern - "blinds" (venetian-blind stripes), "window" (four panes), "leaves" (dappled) */
++    gobo: z.enum(["blinds", "window", "leaves"]).optional(),
++  }).strict()).optional(),
++  /** cinematic finish for this shot (all optional; merged over the look's post settings) */
++  cine: z.object({
++    /** depth of field: keep `target` sharp (a point, or the index of an actor whose head is used) and blur the rest */
++    dof: z.object({ target: z.union([v3, z.number().int()]), aperture: z.number().optional(), maxblur: z.number().optional() }).strict().optional(),
++    vignette: z.number().optional(), grain: z.number().optional(),
++    mask: z.enum(["binoculars", "scope", "peephole", "none"]).optional(),
++    contrast: z.number().optional(), saturation: z.number().optional(), exposure: z.number().optional(),
++    bloom: z.number().optional(),
++  }).strict().optional(),
+   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
+   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),
+   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */

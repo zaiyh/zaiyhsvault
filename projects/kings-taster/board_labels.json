@@ -1,0 +1,482 @@
+[
+ {
+  "n": 1,
+  "id": "01_class",
+  "t": 0,
+  "dur": 1.23,
+  "line": "I fell asleep in history class",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 2,
+  "id": "02_woke",
+  "t": 1.23,
+  "dur": 0.9,
+  "line": "and woke up in",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 30 %"
+ },
+ {
+  "n": 3,
+  "id": "03_castle",
+  "t": 2.13,
+  "dur": 2.67,
+  "line": "a castle kitchen in the year 1300.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 4,
+  "id": "04_pushed",
+  "t": 4.8,
+  "dur": 2.17,
+  "line": "A guard pushed me toward a long table of food,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 5,
+  "id": "05_ranaway",
+  "t": 6.97,
+  "dur": 2.8,
+  "line": "because the king's taster had just run away.",
+  "look": "DAY_SUN",
+  "set": "fireCourtyard",
+  "camera": "wide, whip-in, push-in 16 %"
+ },
+ {
+  "n": 6,
+  "id": "06_pickiest",
+  "t": 9.77,
+  "dur": 1.5,
+  "line": "Now, I'm the pickiest eater",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 7,
+  "id": "07_school",
+  "t": 11.27,
+  "dur": 1.47,
+  "line": "in my whole school.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 8,
+  "id": "08_sniffed",
+  "t": 12.73,
+  "dur": 1.83,
+  "line": "So naturally, I sniffed the soup",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 9,
+  "id": "09_nothanks",
+  "t": 14.57,
+  "dur": 1.7,
+  "line": "and said, \"No thanks.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 24 %"
+ },
+ {
+  "n": 10,
+  "id": "10_tipped",
+  "t": 16.27,
+  "dur": 1.27,
+  "line": "The cook tipped it out the window,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 11,
+  "id": "11_somehow",
+  "t": 17.53,
+  "dur": 1.4,
+  "line": "and somehow it",
+  "look": "DAY_SUN",
+  "set": "fireCourtyard",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 12,
+  "id": "12_landed",
+  "t": 18.93,
+  "dur": 2.1,
+  "line": "landed on a spy in the bushes.",
+  "look": "DAY_SUN",
+  "set": "fireCourtyard",
+  "camera": "close-up, push-in 9 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_poison",
+  "t": 21.03,
+  "dur": 1.3,
+  "line": "\"Poison!\" the spy yelled,",
+  "look": "DAY_SUN",
+  "set": "fireCourtyard",
+  "camera": "close-up, whip-in, push-in 29 %"
+ },
+ {
+  "n": 14,
+  "id": "14_ranoff",
+  "t": 22.33,
+  "dur": 1.37,
+  "line": "and ran off.",
+  "look": "DAY_SUN",
+  "set": "fireCourtyard",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 15,
+  "id": "15_pie",
+  "t": 23.7,
+  "dur": 1.6,
+  "line": "Then came the pie.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 16,
+  "id": "16_picked",
+  "t": 25.3,
+  "dur": 1.67,
+  "line": "I picked out every mushroom and",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 17,
+  "id": "17_lined",
+  "t": 26.97,
+  "dur": 1.07,
+  "line": "lined them up on the table.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 18,
+  "id": "18_doctor",
+  "t": 28.03,
+  "dur": 1.8,
+  "line": "The king's doctor gasped,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 41 %"
+ },
+ {
+  "n": 19,
+  "id": "19_deadly",
+  "t": 29.83,
+  "dur": 2.47,
+  "line": "because those were the deadly kind.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %, shake"
+ },
+ {
+  "n": 20,
+  "id": "20_chicken",
+  "t": 32.3,
+  "dur": 1.23,
+  "line": "Next came the roast chicken,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, whip-in, push-in 42 %"
+ },
+ {
+  "n": 21,
+  "id": "21_refused",
+  "t": 33.53,
+  "dur": 1.73,
+  "line": "and I refused it immediately,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 22,
+  "id": "22_skin",
+  "t": 35.27,
+  "dur": 1.9,
+  "line": "because it had skin.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 23,
+  "id": "23_cut",
+  "t": 37.17,
+  "dur": 1.2,
+  "line": "The guards cut it open and",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 24,
+  "id": "24_knife",
+  "t": 38.37,
+  "dur": 2.17,
+  "line": "found a tiny knife inside.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 25,
+  "id": "25_staring",
+  "t": 40.53,
+  "dur": 1.83,
+  "line": "Suddenly the whole room was",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, whip-in, push-in 23 %"
+ },
+ {
+  "n": 26,
+  "id": "26_atme",
+  "t": 42.37,
+  "dur": 1.17,
+  "line": "staring at me.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 27,
+  "id": "27_cheese",
+  "t": 43.53,
+  "dur": 0.9,
+  "line": "I wouldn't eat the cheese,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 28,
+  "id": "28_feet",
+  "t": 44.43,
+  "dur": 2.2,
+  "line": "because it smelled like feet.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 29,
+  "id": "29_oldcheese",
+  "t": 46.63,
+  "dur": 1.57,
+  "line": "It was just old cheese.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 30,
+  "id": "30_stood",
+  "t": 48.2,
+  "dur": 1.37,
+  "line": "But the king stood up,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 31,
+  "id": "31_cup",
+  "t": 49.57,
+  "dur": 1.77,
+  "line": "raised his cup, and shouted,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 32,
+  "id": "32_fears",
+  "t": 51.33,
+  "dur": 0.9,
+  "line": "\"This child fears",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 33,
+  "id": "33_plate",
+  "t": 52.23,
+  "dur": 1.63,
+  "line": "nothing on a plate!\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 34,
+  "id": "34_morning",
+  "t": 53.87,
+  "dur": 0.8,
+  "line": "The next morning,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, whip-in, push-in 19 %"
+ },
+ {
+  "n": 35,
+  "id": "35_velvet",
+  "t": 54.67,
+  "dur": 1.37,
+  "line": "they gave me a velvet hat",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 36,
+  "id": "36_chair",
+  "t": 56.03,
+  "dur": 2.67,
+  "line": "and my own chair beside the throne.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 37,
+  "id": "37_cart",
+  "t": 58.7,
+  "dur": 1.93,
+  "line": "Then the dessert cart rolled in,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 38,
+  "id": "38_raisins",
+  "t": 60.63,
+  "dur": 1.87,
+  "line": "covered in raisins.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 39,
+  "id": "39_hate",
+  "t": 62.5,
+  "dur": 1.73,
+  "line": "I hate raisins.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 40,
+  "id": "40_flick",
+  "t": 64.23,
+  "dur": 1.27,
+  "line": "So I flicked one away,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 41,
+  "id": "41_bounced",
+  "t": 65.5,
+  "dur": 1.43,
+  "line": "and it bounced right into",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, whip-in, push-in 20 %"
+ },
+ {
+  "n": 42,
+  "id": "42_mouth",
+  "t": 66.93,
+  "dur": 1.77,
+  "line": "the mouth of the king's nephew.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 43,
+  "id": "43_turned",
+  "t": 68.7,
+  "dur": 1.03,
+  "line": "He turned bright",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 44,
+  "id": "44_green",
+  "t": 69.73,
+  "dur": 1,
+  "line": "green.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 22 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_dragged",
+  "t": 70.73,
+  "dur": 1.27,
+  "line": "The guards dragged him off,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 46,
+  "id": "46_patted",
+  "t": 72,
+  "dur": 1.67,
+  "line": "and the king patted my head.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 47,
+  "id": "47_plainpasta",
+  "t": 73.67,
+  "dur": 3.43,
+  "line": "And that's how a kid who only eats plain pasta",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 48,
+  "id": "48_became",
+  "t": 77.1,
+  "dur": 3.4,
+  "line": "accidentally became the king's...",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 25 %"
+ }
+]

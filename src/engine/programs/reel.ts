@@ -1,0 +1,266 @@
+// The reel program: renders a list of shots (shots.json) back to back. Each shot gets its own stage (scene, camera,
+// post chain), built the first time one of its frames is requested. Everything is a pure function of the frame.
+import * as THREE from "three";
+import cast from "../../../data/cast.json";
+import { castFile } from "../../schema/cast";
+import { shotsFile, type ShotSpec } from "../../schema/shots";
+import { evalClip, clips, type Pose } from "../anim/clips";
+import { Avatar } from "../avatar/build";
+import { EXPRESSIONS } from "../avatar/faces";
+import { cameraSpeed, evalCamera } from "../camera/eval";
+import { evalStep } from "../core/ease";
+import { programs, type Engine, type Stage } from "../Engine";
+import { applyLook, contactShadow, looks } from "../looks";
+import { sets } from "../sets";
+import { buildCrowd } from "../avatar/crowd";
+import { vfx } from "../vfx";
+import { hash01 } from "../core/rng";
+import type { Mouth } from "../avatar/faces";
+import { buildLantern, HANG, lanternSmoke, VENT } from "../props/lantern";
+import { buildUmbrella } from "../props/umbrella";
+
+/** a number, or keys [{ f, v }] interpolated linearly (held before the first and after the last key) */
+const numOrKeys = (v: number | { f: number; v: number }[] | undefined, f: number, dflt: number) => {
+  if (v === undefined) return dflt;
+  if (typeof v === "number") return v;
+  if (!v.length) return dflt;
+  if (f <= v[0].f) return v[0].v;
+  for (let i = 1; i < v.length; i++) if (f <= v[i].f) { const p = v[i - 1], q = v[i], t = (f - p.f) / Math.max(1e-6, q.f - p.f); return p.v + (q.v - p.v) * t; }
+  return v[v.length - 1].v;
+};
+const evalLift = (keys: { f: number; y: number }[], f: number) => numOrKeys(keys.map((k) => ({ f: k.f, v: k.y })), f, 0);
+import type { Vfx } from "../vfx";
+import "../vfx/cine";
+import "../vfx/weather";
+import { buildPracticals } from "../looks/practicals";
+import type { PostParams } from "../post/pipeline";
+
+const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
+const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
+
+const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
+const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
+
+type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
+
+const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
+  const scene = new THREE.Scene();
+  const camera = e.makeCamera(spec.camera.fov ?? 47);
+  const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
+  applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
+  // each shot gets its own copy of the post settings: the cine options and the live frame/focus are per shot
+  const cine = spec.cine ?? {};
+  const post: PostParams = JSON.parse(JSON.stringify(look.post));
+  post.grade = { ...post.grade };
+  if (cine.vignette !== undefined) post.grade.vignette = cine.vignette;
+  if (cine.grain !== undefined) post.grade.grain = cine.grain;
+  if (cine.mask !== undefined) post.grade.mask = cine.mask;
+  if (cine.contrast !== undefined) post.grade.contrast = cine.contrast;
+  if (cine.saturation !== undefined) post.grade.saturation = cine.saturation;
+  if (cine.exposure !== undefined) post.exposure = cine.exposure;
+  if (cine.bloom !== undefined) post.bloom = { ...post.bloom, strength: cine.bloom };
+  if (cine.dof) post.dof = { focus: 10, aperture: cine.dof.aperture ?? 0.0018, maxblur: cine.dof.maxblur ?? 0.012 };
+  post.live = { frame: 0 };
+  const practicals = buildPracticals(scene, spec.lights ?? [], index * 7919 + 13);
+  const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  const actors = spec.actors.map((a) => {
+    const def = CAST[a.character];
+    if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
+    for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
+    for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
+    const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
+    av.root.position.set(a.pos[0], 0, a.pos[1]);
+    av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
+    scene.add(av.root);
+    if (a.prop === "spear") {
+      // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
+      const hand = av.handAnchor("R"), g = new THREE.Group();
+      const wood = new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.8 });
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 9, 8), wood);
+      pole.position.y = 2.5;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.9, 6), new THREE.MeshStandardMaterial({ color: "#2a2422", roughness: 0.5 }));
+      tip.position.y = 7.45;
+      const flag = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.2, 0.05), new THREE.MeshStandardMaterial({ color: a.propColor ?? "#c8201c", roughness: 0.8 }));
+      flag.position.set(-0.38, 5.4, 0); // small narrow flag below the tip, as on f01779
+      g.add(pole, tip, flag);
+      g.position.set(-0.05, 0, 0.66); // measured on f01779: the pole stands 1.55 studs from the body centre, in front of the arm
+      g.traverse((o) => { o.castShadow = true; });
+      hand.add(g);
+    }
+    // a lantern hanging from the right hand: it swings with the arm but stays upright; a smoke lantern trails smoke
+    let lantern: { object: THREE.Object3D; fx: Vfx[]; smoke: ReturnType<typeof lanternSmoke> | null } | null = null;
+    if (a.prop === "lantern") {
+      const kind = a.lantern?.flame ?? "gold", l = buildLantern(kind, index * 31 + spec.actors.indexOf(a) * 7, { light: a.lantern?.light ?? 2.5 });
+      l.object.position.y = -HANG + 0.1;
+      const pivot = new THREE.Group();
+      pivot.add(l.object);
+      av.handAnchor("R").add(pivot);
+      // the trail drifts away from the body on the lantern's side (the right hand is at the character's -x), so it
+      // does not cut through the torso
+      const yaw = THREE.MathUtils.degToRad(a.yaw ?? 0);
+      const smoke = kind === "smoke" ? lanternSmoke(a.lantern?.smoke, index * 31 + 5, { wind: [-Math.cos(yaw) * 0.55, Math.sin(yaw) * 0.55] }) : null;
+      if (smoke) scene.add(smoke.object);
+      lantern = { object: pivot, fx: l.fx, smoke };
+    }
+    // an umbrella held in the right hand: the shaft stays upright (or leans with the wind) whatever the arm does
+    let umbrella: { pivot: THREE.Group; u: ReturnType<typeof buildUmbrella> } | null = null;
+    if (a.prop === "umbrella") {
+      const o = a.umbrella ?? { size: 2.2, color: a.propColor ?? "#2a3a6a" };
+      const u = buildUmbrella({ size: o.size, color: o.color, color2: o.color2, trim: o.trim, shaft: o.shaft });
+      const pivot = new THREE.Group();
+      u.object.position.y = -0.15;          // the hand closes around the top of the handle
+      pivot.add(u.object);
+      av.handAnchor("R").add(pivot);
+      umbrella = { pivot, u };
+    }
+    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    blob.position.set(a.pos[0], 0.02, a.pos[1]);
+    scene.add(blob);
+    // where the actor is at local frame f, and how far they have travelled by then
+    const path = a.path && a.path.length > 1 ? a.path : null;
+    const at = (f: number): [number, number, number, number] => {   // x, z, distance so far, heading (radians)
+      if (!path) return [a.pos[0], a.pos[1], 0, THREE.MathUtils.degToRad(a.yaw ?? 0)];
+      let dist = 0, x = path[0].pos[0], z = path[0].pos[1], head = THREE.MathUtils.degToRad(a.yaw ?? 0);
+      for (let i = 1; i < path.length; i++) {
+        const p = path[i - 1], q = path[i], dx = q.pos[0] - p.pos[0], dz = q.pos[1] - p.pos[1], len = Math.hypot(dx, dz);
+        const u = q.f === p.f ? 1 : Math.min(1, Math.max(0, (f - p.f) / (q.f - p.f)));
+        if (len > 0.001 && (u > 0 || i === 1)) head = Math.atan2(dx, dz);
+        x = p.pos[0] + dx * u; z = p.pos[1] + dz * u; dist += len * u;
+        if (u < 1) break;
+      }
+      return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
+    };
+    if (lantern?.smoke) {
+      // the vent's position at frame f: where the carrier is at f, plus the vent's current offset from the carrier
+      // (guess: uses the pose of the frame being drawn, so a fast arm swing does not bend the trail)
+      const vent = new THREE.Vector3(), rootPos = new THREE.Vector3();
+      const ventNow = () => { av.root.updateMatrixWorld(true); lantern!.object.children[0].localToWorld(vent.set(0, VENT, 0)); av.root.getWorldPosition(rootPos); return vent.sub(rootPos); };
+      const off = new THREE.Vector3();
+      lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
+      (lantern as any).refresh = () => off.copy(ventNow());
+    }
+    return { av, a, at, blob, path, lantern, umbrella };
+  });
+  const seed = index * 7919 + 13;
+  const fx = (spec.vfx ?? []).map((v, k) => {
+    const built = vfx.get(v.type)(v as Record<string, any>, seed + k * 101);
+    scene.add(built.object);
+    const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
+    return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
+  });
+  const crowds = (spec.crowds ?? []).map((c, k) => {
+    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k });
+    scene.add(built.object);
+    return built;
+  });
+  const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+  const update = (local: number) => {
+    actors.forEach(({ av, a, at, blob, path }, ai) => {
+      const [x, z, dist, heading] = at(local);
+      const y = a.lift?.length ? evalLift(a.lift, local) : 0;
+      av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
+      // the ground shadow fades as the character rises
+      blob.visible = y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      const pose: Pose = {};
+      for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
+        // a walker's steps follow the ground: the loop advances with the distance covered, not with time
+        const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
+        Object.assign(pose, evalClip(c.clip, t));
+      }
+      const k = Math.ceil(local);                                   // faces change on whole frames
+      const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
+      const mouth = word ? TALK[(Math.floor((k - word[0]) / 3) + (word[1] - word[0] > 9 ? 0 : 1)) % TALK.length] : undefined;
+      if (word && k - word[0] < 3) pose.headPitch = (pose.headPitch ?? 0) + 4;   // a small nod on each word
+      const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
+      const blink = a.blink !== false && ((k + off) % period) < 3;
+      av.setPose(pose);
+      const l = actors[ai].lantern;
+      if (l) {
+        // keep the lantern upright whatever the arm does
+        av.root.updateMatrixWorld(true);
+        l.object.parent!.getWorldQuaternion(qa);
+        l.object.quaternion.copy(qa.invert()).multiply(qb.setFromAxisAngle(Y, heading + Math.sin(local * 0.11 + ai) * 0.15));
+        l.object.rotation.z += Math.sin(local * 0.09 + ai * 2) * 0.06; // a gentle swing
+        // a raised arm: hang the lantern in front of the arm instead of through it
+        l.object.getWorldPosition(va);
+        const raised = Math.min(1, Math.max(0, (va.y - 2.2) / 3));
+        l.object.children[0].position.set(0, -HANG + 0.1, 0.9 * raised);
+        (l as any).refresh?.();
+        for (const v of l.fx) v.update(local, camera);
+        l.smoke?.update(local, camera);
+      }
+      const um = actors[ai].umbrella;
+      if (um) {
+        av.root.updateMatrixWorld(true);
+        um.pivot.parent!.getWorldQuaternion(qa);
+        const lean = THREE.MathUtils.degToRad(numOrKeys(a.umbrella?.lean, local, 0));
+        um.pivot.quaternion.copy(qa.invert()).multiply(qb.setFromAxisAngle(Y, heading)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), lean));
+        um.u.setOpen(numOrKeys(a.umbrella?.open, local, 1));
+        um.u.setFlip(numOrKeys(a.umbrella?.flip, local, 0));
+      }
+      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+    });
+    evalCamera(camera, spec.camera, local, seed);
+    post.live!.frame = start + local;
+    practicals.update(local);
+    if (cine.dof) {
+      const t = cine.dof.target;
+      if (typeof t === "number") {
+        const who = actors[t];
+        if (!who) throw new Error(`shot ${spec.id}: cine.dof.target ${t} is not an actor index`);
+        const [x, z] = who.at(local);
+        va.set(x, 4.3, z);                            // the head of a standing avatar (a seated one is close enough)
+      } else va.set(t[0], t[1], t[2]);
+      // the bokeh shader measures depth along the view axis, not the straight-line distance
+      post.live!.focus = Math.max(0.5, va.sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())));
+    }
+    for (const c of crowds) c.update(local);
+    for (const v of fx) {
+      if (v.follow >= 0 && actors[v.follow]) {
+        const who = actors[v.follow], [x, z] = who.at(local - v.lag);
+        v.object.position.set(x - who.a.pos[0], 0, z - who.a.pos[1]);
+      }
+      v.update(local, camera);
+    }
+    for (const v of setFx) v.update(local, camera);
+  };
+  return { stage: { scene, camera, post }, spec, start, update, seed };
+};
+
+programs.add("reel", (e, props) => {
+  const file = shotsFile.parse(props);
+  const CAST = castFile.parse(file.cast ?? cast); // a video brings its own characters; data/cast.json is only the fallback
+  const starts: number[] = [];
+  let total = 0;
+  for (const s of file.shots) { starts.push(total); total += s.frames; }
+  const built = new Map<number, Built>();
+  // a time t in (n-1, n] belongs to whole frame n, so sub-frame samples never cross a cut
+  const at = (t: number) => {
+    const n = Math.min(total - 1, Math.max(0, Math.ceil(t)));
+    let i = starts.length - 1;
+    while (i > 0 && starts[i] > n) i--;
+    let b = built.get(i);
+    if (!b) {
+      // keep at most two shots alive (the one being drawn and its neighbour); a 100-shot video would otherwise exhaust the GPU
+      for (const [k, old] of built) if (built.size >= 2 && k !== i) { e.release(old.stage); built.delete(k); }
+      built.set(i, (b = buildShot(e, file.shots[i], starts[i], i, CAST)));
+    }
+    return b;
+  };
+  return {
+    update: (t) => {
+      const b = at(t);
+      b.update(t - b.start + (b.spec.startAt ?? 0));
+      e.setStage(b.stage);
+    },
+    samples: (frame) => {
+      const b = at(frame), mb = b.spec.motionBlur ?? "auto", local = frame - b.start + (b.spec.startAt ?? 0);
+      if (mb === "off") return 1;
+      if (Array.isArray(mb)) return mb.some(([a, z]) => local >= a && local <= z) ? SAMPLES : 1;
+      const sp = cameraSpeed(b.stage.camera, b.spec.camera, local, b.seed);
+      return sp.deg > BLUR_DEG || sp.move > BLUR_MOVE ? SAMPLES : 1;
+    },
+  };
+});

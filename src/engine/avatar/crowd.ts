@@ -1,0 +1,296 @@
+// Instanced crowds: hundreds of simplified avatars (two legs, torso, two arms, head with a drawn face, hair cap) in a
+// few draw calls. Members stand, cheer, walk or run; walkers really travel across the ground and wrap around inside
+// the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
+// Everything is a function of (frame, seed).
+import * as THREE from "three";
+import { hash01, rng } from "../core/rng";
+import { headGeometry } from "./build";
+import { headTexture } from "./outfits";
+
+export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
+  fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
+  // the lantern town: shirts in the three flame colours (bakers red, fishers blue, guards gold) and plain work clothes
+  town: { shirts: ["#b8322a", "#2f6fb8", "#e0a826", "#efe6d6", "#6a8a4a", "#8a5a3a", "#c8463a", "#3a86c8"], legs: ["#2b2726", "#4a3a2a", "#3a4a5a", "#6a5a48"], flag: "#e0a826" },
+  water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
+};
+const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
+const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
+/** the faces a crowd wears, by mood */
+export const MOODS: Record<string, string[]> = {
+  // wider sets (2026-12-03, zaiyh: "most background characters have the same expressions at the same time"):
+  // every member now picks its own faces from these, changes them on its own clock and looks its own way
+  calm: ["happyArcs", "neutralTalk", "dotSmile", "blank", "bigHappy", "smug", "mouthSmall", "eyesClosedTalk", "deadpan"],
+  worried: ["worried", "blank", "nervous", "neutralTalk", "mouthSmall", "hollowShock", "deadpan"],
+  panic: ["scream", "worried", "hollowShock", "nervous", "blank", "grittedAngry", "mouthSmall"],
+  cheer: ["bigHappy", "laugh", "happyArcs", "dotSmile", "smug", "eyesClosedTalk"],
+  stunned: ["blank", "hollowShock", "worried", "mouthSmall", "deadpan", "nervous"],
+};
+
+// ---- shirt detail. Patterns are drawn in light grey on near-white, so each member's instance colour tints them:
+// one texture serves every shirt colour. Styles: tee, button shirt, stripes, plaid, waistcoat, belted tunic.
+const SHIRT_STYLES = 6;
+const shirtTex = new Map<string, THREE.Texture>();
+const shirtCanvas = (key: string, draw: (g: CanvasRenderingContext2D, S: number) => void) => {
+  let t = shirtTex.get(key);
+  if (t) return t;
+  const S = 256, c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!, r = rng(key.length * 97 + key.charCodeAt(0));
+  g.fillStyle = "#eeeeee"; g.fillRect(0, 0, S, S);
+  // woven cloth: faint speckle and thread lines so no shirt reads as flat paint
+  for (let i = 0; i < 1400; i++) { const v = 200 + Math.floor(r() * 55); g.fillStyle = `rgba(${v},${v},${v},0.35)`; g.fillRect(r() * S, r() * S, 2, 2); }
+  g.fillStyle = "rgba(0,0,0,0.04)"; for (let y = 0; y < S; y += 4) g.fillRect(0, y, S, 1);
+  draw(g, S);
+  t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  shirtTex.set(key, t);
+  return t;
+};
+const shade = (a: number) => `rgba(0,0,0,${a})`, glint = (a: number) => `rgba(255,255,255,${a})`;
+const hemLine = (g: CanvasRenderingContext2D, S: number) => { g.fillStyle = shade(0.22); g.fillRect(0, S * 0.93, S, S * 0.025); };
+const stripesOn = (g: CanvasRenderingContext2D, S: number) => { g.fillStyle = shade(0.3); for (let i = 0; i < 6; i++) g.fillRect(0, (i / 6) * S + S * 0.04, S, S / 14); };
+const plaidOn = (g: CanvasRenderingContext2D, S: number) => {
+  g.fillStyle = shade(0.26); for (let i = 0; i < 4; i++) { g.fillRect((i / 4) * S + S * 0.06, 0, S / 9, S); g.fillRect(0, (i / 4) * S + S * 0.06, S, S / 9); }
+  g.fillStyle = glint(0.35); for (let i = 0; i < 4; i++) { g.fillRect((i / 4) * S + S * 0.2, 0, S / 60, S); g.fillRect(0, (i / 4) * S + S * 0.2, S, S / 60); }
+};
+const buttons = (g: CanvasRenderingContext2D, S: number, x: number, ys: number[]) => {
+  for (const y of ys) { g.fillStyle = shade(0.45); g.beginPath(); g.arc(x * S, y * S, S * 0.022, 0, Math.PI * 2); g.fill();
+    g.fillStyle = glint(0.5); g.beginPath(); g.arc(x * S - 1, y * S - 1, S * 0.008, 0, Math.PI * 2); g.fill(); }
+};
+const collar = (g: CanvasRenderingContext2D, S: number) => { // two pointed collar flaps, lighter, with a shadow under them
+  g.fillStyle = shade(0.25);
+  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(0.5 * S, 0.16 * S); g.lineTo((0.5 + sx * 0.2) * S, 0); g.lineTo((0.5 + sx * 0.26) * S, 0.02 * S); g.lineTo((0.5 + sx * 0.12) * S, 0.2 * S); g.closePath(); g.fill(); }
+  g.fillStyle = glint(0.75);
+  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(0.5 * S, 0.14 * S); g.lineTo((0.5 + sx * 0.2) * S, 0); g.lineTo((0.5 + sx * 0.04) * S, 0); g.closePath(); g.fill(); }
+};
+const crewNeck = (g: CanvasRenderingContext2D, S: number) => {
+  // a ribbed neck band hugging the top edge (a thin arc read as a smile, so this is a filled band)
+  g.fillStyle = shade(0.3); g.beginPath(); g.ellipse(0.5 * S, 0, 0.2 * S, 0.075 * S, 0, 0, Math.PI); g.fill();
+  g.fillStyle = shade(0.5); g.beginPath(); g.ellipse(0.5 * S, 0, 0.15 * S, 0.045 * S, 0, 0, Math.PI); g.fill();
+};
+const pocket = (g: CanvasRenderingContext2D, S: number, x: number, y: number) => {
+  g.strokeStyle = shade(0.3); g.lineWidth = S * 0.012; g.strokeRect(x * S, y * S, 0.17 * S, 0.15 * S);
+  g.fillStyle = shade(0.12); g.fillRect(x * S, y * S, 0.17 * S, 0.035 * S);
+};
+const shirtFront = (style: number) => shirtCanvas("front" + style, (g, S) => {
+  if (style === 2) stripesOn(g, S);
+  if (style === 3) plaidOn(g, S);
+  if (style === 0) { crewNeck(g, S); g.fillStyle = shade(0.07); g.fillRect(0.3 * S, 0.35 * S, 0.06 * S, 0.5 * S); g.fillRect(0.66 * S, 0.4 * S, 0.05 * S, 0.45 * S); } // soft folds
+  if (style === 1 || style === 3) { collar(g, S); g.fillStyle = shade(0.2); g.fillRect(0.49 * S, 0.16 * S, 0.02 * S, 0.84 * S); buttons(g, S, 0.535, [0.3, 0.48, 0.66, 0.84]); pocket(g, S, 0.18, 0.3); }
+  if (style === 2) crewNeck(g, S);
+  if (style === 4) { // waistcoat: darker front panels over the shirt, V opening, buttons, a watch-pocket
+    collar(g, S);
+    g.fillStyle = shade(0.42);
+    for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.04) * S, 0.42 * S); g.lineTo((0.5 + sx * 0.3) * S, 0.0); g.lineTo((0.5 + sx * 0.5) * S, 0); g.lineTo((0.5 + sx * 0.5) * S, S); g.lineTo((0.5 + sx * 0.04) * S, S); g.closePath(); g.fill(); }
+    buttons(g, S, 0.56, [0.52, 0.66, 0.8]); g.fillStyle = shade(0.3); g.fillRect(0.16 * S, 0.55 * S, 0.14 * S, 0.02 * S); g.fillRect(0.7 * S, 0.55 * S, 0.14 * S, 0.02 * S);
+  }
+  if (style === 5) { // belted tunic with a laced neck
+    g.fillStyle = shade(0.3); g.beginPath(); g.moveTo(0.4 * S, 0); g.lineTo(0.5 * S, 0.28 * S); g.lineTo(0.6 * S, 0); g.closePath(); g.fill();
+    g.strokeStyle = glint(0.7); g.lineWidth = S * 0.01; for (const y of [0.06, 0.13, 0.2]) { g.beginPath(); g.moveTo(0.44 * S, y * S); g.lineTo(0.56 * S, (y + 0.05) * S); g.moveTo(0.56 * S, y * S); g.lineTo(0.44 * S, (y + 0.05) * S); g.stroke(); }
+    g.fillStyle = "rgba(40,28,20,0.85)"; g.fillRect(0, 0.62 * S, S, 0.1 * S);
+    g.fillStyle = "rgba(200,170,90,0.95)"; g.fillRect(0.44 * S, 0.6 * S, 0.12 * S, 0.14 * S); g.fillStyle = "rgba(40,28,20,0.9)"; g.fillRect(0.47 * S, 0.63 * S, 0.06 * S, 0.08 * S);
+  }
+  hemLine(g, S);
+});
+const shirtSide = (style: number) => shirtCanvas("side" + style, (g, S) => {
+  if (style === 2) stripesOn(g, S);
+  if (style === 3) plaidOn(g, S);
+  if (style === 5) { g.fillStyle = "rgba(40,28,20,0.85)"; g.fillRect(0, 0.62 * S, S, 0.1 * S); }
+  if (style === 4) { g.fillStyle = shade(0.42); g.fillRect(0, 0, S, S); }
+  g.fillStyle = shade(0.12); g.fillRect(0.48 * S, 0, 0.03 * S, S); // side seam
+  hemLine(g, S);
+});
+const shirtTop = () => shirtCanvas("top", (g, S) => { g.fillStyle = shade(0.25); g.beginPath(); g.ellipse(0.5 * S, 0.5 * S, 0.22 * S, 0.3 * S, 0, 0, Math.PI * 2); g.fill(); });
+/** sleeves: a darker cuff band and a seam line; the hand end (bottom face) stays plain */
+const sleeveTex = () => shirtCanvas("sleeve", (g, S) => {
+  g.fillStyle = shade(0.25); g.fillRect(0, 0.86 * S, S, 0.06 * S);
+  g.fillStyle = shade(0.1); g.fillRect(0.48 * S, 0, 0.03 * S, 0.86 * S);
+  g.fillStyle = glint(0.25); g.fillRect(0, 0.84 * S, S, 0.015 * S);
+});
+
+export type CrowdSpec = {
+  palette: "fire" | "water" | "town";
+  count: number;
+  /** ground rectangle [x0, z0, x1, z1] */
+  area: [number, number, number, number];
+  /** degrees; 0 faces +Z */
+  facing?: number;
+  /** fraction that cheer (arms-up loop), and fraction carrying spears */
+  cheer?: number;
+  spears?: number;
+  seed?: number;
+  /** which faces the members wear (default calm; cheer > 0.4 defaults to cheer) */
+  mood?: string;
+  /** fraction that walk (0..1); they travel along walkDir (degrees, default = facing), half of them the other way if bothWays */
+  walk?: number;
+  walkDir?: number;
+  bothWays?: boolean;
+  /** studs per frame (walk 0.2, run 0.42) and running pose */
+  speed?: number;
+  run?: boolean;
+};
+
+export const buildCrowd = (spec: CrowdSpec) => {
+  const n = spec.count, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
+  const g = new THREE.Group();
+  const m = (roughness = 0.85) => new THREE.MeshStandardMaterial({ roughness });
+  const mk = (geo: THREE.BufferGeometry, count = n) => {
+    const im = new THREE.InstancedMesh(geo, m(), count);
+    im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
+    g.add(im);
+    return im;
+  };
+  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
+  const legL = mk(leg()), legR = mk(leg());
+  // one torso mesh per shirt style (each with its own printed pattern); members are dealt into them below
+  const torsos = Array.from({ length: SHIRT_STYLES }, (_, st) => {
+    const front = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtFront(st) }), side = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtSide(st) });
+    const top = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtTop() });
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 1), [side, side, top, top, front, side], n);
+    im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.count = 0;
+    g.add(im);
+    return im;
+  });
+  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
+  { const sl = new THREE.MeshStandardMaterial({ roughness: 0.85, map: sleeveTex() }), plain = new THREE.MeshStandardMaterial({ roughness: 0.85 });
+    for (const a of [armL, armR]) (a as THREE.Mesh).material = [sl, sl, plain, plain, sl, sl]; }
+  const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
+  const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
+  const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
+  const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
+  const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
+  // Placement: nobody may overlap anybody else, arms included (a raised arm must not go through a neighbour's head).
+  // Each member claims a footprint rectangle in its own frame: 4 studs wide (torso + both arms), 1.36 deep. A walker
+  // claims its whole lane (it travels the length of the area and back), so one walker per lane; walkers that find no
+  // free lane stand instead. Members that do not fit after many tries are left out (and a warning says how many).
+  type Rect = { cx: number; cz: number; hx: number; hz: number; yaw: number };
+  const axes = (q: Rect) => [[Math.cos(q.yaw), -Math.sin(q.yaw)], [Math.sin(q.yaw), Math.cos(q.yaw)]];
+  const overlap = (a: Rect, b: Rect) => {
+    const dx = b.cx - a.cx, dz = b.cz - a.cz, A = axes(a), B = axes(b);
+    for (const [ux, uz] of [...A, ...B]) {
+      const proj = (q: Rect, Q: number[][]) => q.hx * Math.abs(Q[0][0] * ux + Q[0][1] * uz) + q.hz * Math.abs(Q[1][0] * ux + Q[1][1] * uz);
+      if (Math.abs(dx * ux + dz * uz) >= proj(a, A) + proj(b, B)) return false;
+    }
+    return true;
+  };
+  const taken: Rect[] = [];
+  const fits = (q: Rect) => !taken.some((t) => overlap(q, t));
+  const placed: any[] = [];
+  let dropped = 0;
+  for (let i = 0; i < n; i++) {
+    let walking = r() < (spec.walk ?? 0);
+    const back = !!spec.bothWays && r() < 0.5, travel = walkYaw + (back ? Math.PI : 0);
+    const yaw = baseYaw + (r() - 0.5) * 0.5, cheerRoll = r(), spear = r() < (spec.spears ?? 0), phase = r() * 12, rate = 0.8 + r() * 0.45;
+    const skin = Math.floor(r() * SKINS.length), face = Math.floor(r() * faces.length);
+    let x = 0, z = 0, ok = false;
+    const alongX = Math.abs(Math.sin(travel)) > Math.abs(Math.cos(travel));
+    if (walking) {
+      for (let t = 0; t < 40 && !ok; t++) {
+        x = x0 + r() * W; z = z0 + r() * D;
+        const lane: Rect = alongX ? { cx: x0 + W / 2, cz: z, hx: W / 2 + 1.2, hz: 2.05, yaw: 0 } : { cx: x, cz: z0 + D / 2, hx: 2.05, hz: D / 2 + 1.2, yaw: 0 };
+        if (fits(lane)) { taken.push(lane); ok = true; }
+      }
+      if (!ok) walking = false;
+    }
+    if (!ok) {
+      const hx = spear ? 2.4 : 2.0;
+      for (let t = 0; t < 80 && !ok; t++) {
+        x = x0 + r() * W; z = z0 + r() * D;
+        const q: Rect = { cx: x, cz: z, hx, hz: 0.68, yaw };
+        if (fits(q)) { taken.push(q); ok = true; }
+      }
+    }
+    if (!ok) { dropped++; continue; }
+    placed.push({
+      x, z, yaw, walking, travel, cheer: !walking && cheerRoll < (spec.cheer ?? 0.15), spear, phase, rate, i: placed.length,
+      skin, face, slot: 0, style: Math.floor(hash01(i * 7 + 3, seed) * SHIRT_STYLES), tslot: 0,
+    });
+  }
+  if (dropped) console.warn(`[crowd] ${dropped} of ${n} members did not fit in area [${spec.area.join(", ")}] without touching a neighbour; ${placed.length} placed. Use a bigger area or a smaller count.`);
+  const who = placed as { x: number; z: number; yaw: number; walking: boolean; travel: number; cheer: boolean; spear: boolean; phase: number; rate: number; i: number; skin: number; face: number; slot: number; style: number; tslot: number }[];
+  for (const im of [legL, legR, armL, armR, hair]) im.count = who.length;
+  const c = new THREE.Color();
+  who.forEach((w, i) => {
+    const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
+    const tm = torsos[w.style];
+    w.tslot = tm.count++;
+    tm.setColorAt(w.tslot, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
+    legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
+    hair.setColorAt(i, c.set(HAIRS[Math.floor(r() * HAIRS.length)]));
+  });
+  // heads: one mesh per member (shared geometry, textures cached by skin + face), so that every member has its own
+  // expression sequence, blink timing and gaze; nobody changes face in step with a neighbour
+  const HG = headGeometry();
+  const LOOKS: [number, number][] = [[0, 0], [-0.035, 0], [0.035, 0], [0, 0.02]];
+  const heads = who.map((w) => {
+    const h = (k: number) => hash01(w.i * 31 + k, seed);
+    const seq = [w.face, Math.floor(h(1) * faces.length), Math.floor(h(2) * faces.length)];   // three faces, in turn
+    const hold = 50 + Math.floor(h(3) * 70);                                                    // 1.7 to 4 s each
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[w.skin], faces[w.face]) });
+    const m = new THREE.Mesh(HG, mat); m.castShadow = true; m.frustumCulled = false; g.add(m);
+    return { m, mat, seq, hold, off: Math.floor(h(4) * hold), bp: 75 + Math.floor(h(5) * 50), bo: Math.floor(h(6) * 120),
+             look: LOOKS[Math.floor(h(7) * LOOKS.length)], lookHold: 40 + Math.floor(h(8) * 60) };
+  });
+  // spears: pole + square flag, standing beside the carrier
+  const carriers = who.filter((w) => w.spear && !w.walking);
+  if (carriers.length) {
+    const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 8.5, 6).translate(0, 4.25, 0), new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.8 }), carriers.length);
+    const flags = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.9, 0.05).translate(0.7, 7.7, 0), new THREE.MeshStandardMaterial({ color: pal.flag, roughness: 0.8 }), carriers.length);
+    const tips = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.8, 5).translate(0, 8.9, 0), new THREE.MeshStandardMaterial({ color: "#2a2422", roughness: 0.5 }), carriers.length);
+    const M = new THREE.Matrix4();
+    carriers.forEach((w, k) => {
+      M.makeRotationY(w.yaw).setPosition(w.x + Math.cos(w.yaw) * 1.6, 0, w.z - Math.sin(w.yaw) * 1.6);
+      poles.setMatrixAt(k, M); flags.setMatrixAt(k, M); tips.setMatrixAt(k, M);
+    });
+    for (const im of [poles, flags, tips]) { im.castShadow = true; im.frustumCulled = false; g.add(im); }
+  }
+
+  const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
+  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
+    local.makeTranslation(x, y, z);
+    if (rx) local.multiply(rot.makeRotationX(rx));
+    im.setMatrixAt(i, out.multiplyMatrices(base, local));
+  };
+  const wrap = (v: number, lo: number, span: number) => lo + ((((v - lo) % span) + span) % span);
+  const update = (f: number) => {
+    for (const w of who) {
+      let up = 0, upR = 0, bob = 0, swing = 0, x = w.x, z = w.z, yaw = w.yaw;
+      if (w.walking) {
+        const dist = speed * w.rate * f + w.phase * 3;
+        // walk to the end of the rectangle, turn round, walk back (no popping from one end to the other)
+        const alongX = Math.abs(Math.sin(w.travel)) > Math.abs(Math.cos(w.travel)), L = alongX ? W : D, sign = (alongX ? Math.sin(w.travel) : Math.cos(w.travel)) >= 0 ? 1 : -1;
+        const s0 = alongX ? w.x - x0 : w.z - z0, u = wrap(s0 + sign * dist, 0, 2 * L), fwd = u < L, s = fwd ? u : 2 * L - u;
+        if (alongX) x = x0 + s; else z = z0 + s;
+        yaw = alongX ? (fwd ? Math.PI / 2 : -Math.PI / 2) : fwd ? 0 : Math.PI;
+        const ph = (dist / stride) * Math.PI * 2;
+        swing = Math.sin(ph) * (spec.run ? 0.96 : 0.61); bob = 0.08 * Math.abs(Math.sin(ph));
+        up = spec.run ? -0.7 : -swing * 0.85; upR = spec.run ? -0.7 : swing * 0.85;
+      } else if (w.cheer) {
+        const t = ((f * w.rate + w.phase) / 12) * Math.PI * 2;
+        up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
+        bob = 0.15 * Math.abs(Math.sin(t));
+      } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
+      base.makeRotationY(yaw).setPosition(x, bob, z);
+      if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
+      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
+      put(torsos[w.style], w.tslot, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
+      put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
+      const hd = heads[who.indexOf(w)];
+      local.makeTranslation(0, 3.96, 0); hd.m.matrixAutoUpdate = false; hd.m.matrix.multiplyMatrices(base, local);
+    }
+    for (const im of [legL, legR, ...torsos, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
+    const k = Math.ceil(f);
+    heads.forEach((hd, j) => {
+      const face = faces[hd.seq[Math.floor((k + hd.off) / hd.hold) % hd.seq.length]];
+      const blink = ((k + hd.bo) % hd.bp) < 3;
+      // the eyes drift between a few directions on their own clock
+      const lk = Math.floor((k + hd.off * 2) / hd.lookHold) % 2 ? hd.look : ([0, 0] as [number, number]);
+      const opts = blink || lk[0] || lk[1] ? { blink: blink || undefined, look: lk[0] || lk[1] ? lk : undefined } : undefined;
+      const map = headTexture(SKINS[who[j].skin], face, opts);
+      if (hd.mat.map !== map) { hd.mat.map = map; hd.mat.needsUpdate = true; }
+    });
+  };
+  update(0);
+  return { object: g, update };
+};

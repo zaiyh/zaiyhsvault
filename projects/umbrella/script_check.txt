@@ -1,0 +1,23 @@
+script check (world family): projects/umbrella/script.txt
+  length at 188 words/min: 76 s
+  CHECK words                              238  (samples 370 to 435)
+  CHECK sentences                          39  (samples 49 to 68)
+  ok    median sentence                    5  (samples 5 to 7)
+  ok    longest sentence                   19  (samples 16 to 25)
+  ok    sentences of 4 words or fewer %    28  (samples 22 to 41)
+  ok    sentences starting And %           5  (samples 4 to 13)
+  ok    quoted lines                       1  (samples 0 to 9)
+structure
+  ok    opens 'In this world,'             In this world, an umbrella picks you on your tenth birthday,
+  ok    'You see,' in the first 8 %        at 8 %
+  ok    the turn at 34 to 43 %             at 44 %: Then came the Great Wind.
+  info  narrator first speaks of themself  not found   (samples 12 to 27 %)
+  ok    'Now ...' coda in the last lines   at 91 %: Now nobody calls me Teacup.
+  ok    short, finished last line          7 words (samples 4 to 14): My umbrella still only covers my nose.
+  info  planted line repeated later       yes: the wind only takes what it can catch
+  info  triple beats / sound words        ['down'] / -   (samples: 5 of 8 use one or both)
+  info  nickname                           yes
+uniqueness
+  ok    five-word runs shared with a sample 0  (3 house phrases allowed)
+  ok    names already used by the samples  none
+RESULT: 2 to look at: words, sentences

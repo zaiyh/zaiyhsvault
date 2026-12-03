@@ -1,0 +1,263 @@
+{
+ "taster": {
+  "skin": "#e8b994",
+  "hair": {
+   "style": "curly",
+   "color": "#d6dbe3"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#5b3a80",
+    "trim": "#ff8a2a"
+   },
+   "sleeves": {
+    "color": "#5b3a80",
+    "cuff": "#ff8a2a"
+   },
+   "legs": {
+    "color": "#2a2630",
+    "shoes": "#f2f0ee"
+   }
+  }
+ },
+ "tasterHat": {
+  "skin": "#e8b994",
+  "hair": {
+   "style": "beanie",
+   "color": "#a3203f"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#5b3a80",
+    "trim": "#ff8a2a"
+   },
+   "sleeves": {
+    "color": "#5b3a80",
+    "cuff": "#ff8a2a"
+   },
+   "legs": {
+    "color": "#2a2630",
+    "shoes": "#f2f0ee"
+   }
+  },
+  "jewelry": {
+   "hatBand": {
+    "color": "#e8b830",
+    "gem": "#9a5ad8"
+   },
+   "medal": {
+    "color": "#e8b830",
+    "ribbon": "#ff8a2a"
+   }
+  }
+ },
+ "king": {
+  "skin": "#d9a27a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#6a4c38"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2348a8",
+    "trim": "#e8b830"
+   },
+   "sleeves": {
+    "color": "#2348a8",
+    "cuff": "#f4f0e6"
+   },
+   "legs": {
+    "color": "#f4f0e6",
+    "shoes": "#5a3a1c"
+   }
+  },
+  "jewelry": {
+   "crown": {
+    "color": "#e8b830",
+    "gem": "#c8203a",
+    "points": 5
+   },
+   "necklace": {
+    "color": "#e8b830",
+    "pendant": "#2a6ad8",
+    "heavy": true
+   }
+  }
+ },
+ "nephew": {
+  "skin": "#f0c9a4",
+  "hair": {
+   "style": "sidePart",
+   "color": "#8a4a1c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#1f7a6e",
+    "strip": "#f2e6c8",
+    "trim": "#c9a040"
+   },
+   "sleeves": {
+    "color": "#1f7a6e"
+   },
+   "legs": {
+    "color": "#2e3a3a",
+    "shoes": "#1a1a1a"
+   }
+  },
+  "jewelry": {
+   "necklace": {
+    "color": "#d4a62a",
+    "pendant": "#2fae4a"
+   },
+   "brooch": "#2fae4a",
+   "earrings": "#d4a62a"
+  }
+ },
+ "nephewGreen": {
+  "skin": "#7cc46a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#8a4a1c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#1f7a6e",
+    "strip": "#f2e6c8",
+    "trim": "#c9a040"
+   },
+   "sleeves": {
+    "color": "#1f7a6e"
+   },
+   "legs": {
+    "color": "#2e3a3a",
+    "shoes": "#1a1a1a"
+   }
+  },
+  "jewelry": {
+   "necklace": {
+    "color": "#d4a62a",
+    "pendant": "#2fae4a"
+   },
+   "brooch": "#2fae4a",
+   "earrings": "#d4a62a"
+  }
+ },
+ "cook": {
+  "skin": "#c98e68",
+  "hair": {
+   "style": "beanie",
+   "color": "#f4f2ee"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f4f2ee",
+    "color2": "#c23a2c",
+    "bands": 3
+   },
+   "sleeves": {
+    "color": "#f4f2ee",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#5a4a3c",
+    "shoes": "#2a2220"
+   }
+  }
+ },
+ "doctor": {
+  "skin": "#f0d0b0",
+  "hair": {
+   "style": "bald",
+   "color": "#cfc8bc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#1e1c22",
+    "trim": "#e8e4dc"
+   },
+   "sleeves": {
+    "color": "#1e1c22"
+   },
+   "legs": {
+    "color": "#1e1c22",
+    "shoes": "#0e0e10"
+   }
+  },
+  "jewelry": {
+   "necklace": {
+    "color": "#c8ccd2",
+    "pendant": "#2a9a9a"
+   }
+  }
+ },
+ "spy": {
+  "skin": "#a8704e",
+  "hair": {
+   "style": "rainHat",
+   "color": "#2c3a24"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plaid",
+    "color": "#3c5a2c",
+    "color2": "#22321a"
+   },
+   "sleeves": {
+    "color": "#3c5a2c"
+   },
+   "legs": {
+    "color": "#2a2a1e",
+    "shoes": "#141410"
+   }
+  }
+ },
+ "guard": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "beanie",
+   "color": "#8e949c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#8a2030",
+    "trim": "#c8ccd2"
+   },
+   "sleeves": {
+    "color": "#8e949c"
+   },
+   "legs": {
+    "color": "#3a3436",
+    "shoes": "#141212"
+   }
+  }
+ },
+ "guard2": {
+  "skin": "#e2b48e",
+  "hair": {
+   "style": "beanie",
+   "color": "#8e949c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#8a2030",
+    "trim": "#c8ccd2"
+   },
+   "sleeves": {
+    "color": "#8e949c"
+   },
+   "legs": {
+    "color": "#3a3436",
+    "shoes": "#141212"
+   }
+  }
+ }
+}
