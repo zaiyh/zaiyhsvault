@@ -270,7 +270,15 @@ export const buildCrowd = (spec: CrowdSpec) => {
         const t = ((f * w.rate + w.phase) / 12) * Math.PI * 2;
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
         bob = 0.15 * Math.abs(Math.sin(t));
-      } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
+      } else {
+        // standing life (added 2026-12-03, video 5): each person shifts their weight, turns a little to look around and now
+        // and then talks with one hand, on their own clock
+        const t = (f * w.rate) / 30 + w.phase * 7, h = hash01(w.i * 7 + 3, seed);
+        yaw += Math.sin(t * (0.35 + h * 0.3) + h * 6) * 0.22;
+        bob = 0.03 * Math.sin(t * 1.9 + h * 4);
+        const g = Math.max(0, Math.sin(t * (0.5 + h * 0.4) + h * 9)) ** 3 * (0.6 + h * 0.6);
+        up = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h < 0.5 ? g : 0); upR = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h >= 0.5 ? g : 0);
+      }
       base.makeRotationY(yaw).setPosition(x, bob, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);

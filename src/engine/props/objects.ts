@@ -13,7 +13,7 @@ import { vfx } from "../vfx";
 import { rng } from "../core/rng";
 
 type V3 = [number, number, number];
-type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number; wide?: boolean };
+type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number; wide?: boolean; len?: number };
 
 // ---------------------------------------------------------------- kit
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -188,6 +188,7 @@ const car = (g: THREE.Group, s: CarSpec, o: Opts) => {
   return { top: y0 + s.body + s.cabH, cab: s.cab };
 };
 const CARS: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  kidCar: (g, o) => kidCar(g, o, "round"), kidRacer: (g, o) => kidCar(g, o, "racer"), kidTruck: (g, o) => kidCar(g, o, "truck"),
   sedan: (g, o) => { car(g, { len: 11, wid: 4.6, body: 1.5, ride: 0.6, cab: [-2.6, 2.0, 0.5], cabH: 1.6, wheel: 1.0, color: o.color ?? "#3a6ac8" }, o); },
   hatchback: (g, o) => { car(g, { len: 9, wid: 4.4, body: 1.5, ride: 0.6, cab: [-3.7, 1.6, 0.5], cabH: 1.7, wheel: 0.95, color: o.color ?? "#e8a82a" }, o); },
   sportsCar: (g, o) => { const c = o.color ?? "#d8202a"; car(g, { len: 11, wid: 4.8, body: 1.1, ride: 0.4, cab: [-2.2, 1.2, 0.8], cabH: 1.15, wheel: 0.95, color: c }, o);
@@ -219,6 +220,52 @@ const CARS: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> =
     const side = canvasTex(256, 128, (c) => { c.fillStyle = "#f6b2c8"; c.fillRect(0, 0, 256, 128); c.fillStyle = "#3a2a2a"; c.fillRect(30, 30, 130, 60); c.fillStyle = "#fff"; c.font = "bold 22px sans-serif"; c.fillText("ICE CREAM", 150, 118); for (let i = 0; i < 8; i++) { c.fillStyle = ["#5ac8e8", "#f2f2f2"][i % 2]; c.fillRect(i * 32, 0, 32, 14); } });
     for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), new THREE.MeshStandardMaterial({ map: side, roughness: 0.6 })); m.position.set(sx * 2.52, 3.3, -1.2); m.rotation.y = sx * Math.PI / 2; g.add(m); }
     const cone = new THREE.Group(); g.add(cone); cone.position.set(0, 5.6, -1.5); FOOD.iceCream(cone, { color: "#f6c2d8", color2: "#7a4a2e" }, () => 0.5); cone.scale.setScalar(2.6); },
+};
+
+
+// ---------------------------------------------------------------- toy cars a kid drives (added 2026-12-03, video 5)
+// An open-top toy car, sized for a seated avatar at scale 1: one seat, a steering wheel, a little windscreen, a trunk
+// lid behind the seat that cargo can be piled on. color2 = stripes and seat. len stretches the hood and trunk (9 = normal;
+// 20 = "as long as a bus"). Read by the reel's actor "drive": userData.drive = seat top/z, wheel height/z.
+const kidCar = (g: THREE.Group, o: Opts, style: "round" | "racer" | "truck") => {
+  const col = o.color ?? "#e84a3a", c2 = o.color2 ?? "#f2f2ee", body = M(col, 0.32, 0.25), trim = M("#2a2a2e", 0.5), chrome = M("#d8d8dc", 0.2, 0.8);
+  const L = o.len ?? 9, hw = style === "truck" ? 2.5 : 2.3, sz = -0.6;        // sz = seat centre
+  const front = sz + 1.8 + (L - 9) * 0.45 + 2.6, back = sz - 1.4 - (L - 9) * 0.55 - 1.6;
+  const ride = style === "truck" ? 0.85 : 0.6, sideTop = style === "racer" ? 2.0 : 2.35;
+  // floor pan and the low sides around the cockpit
+  B(g, [hw * 2, 0.5, front - back], body, [0, ride + 0.25, (front + back) / 2]);
+  for (const sx of [-1, 1]) B(g, [0.35, sideTop - ride - 0.5, 3.4], body, [sx * (hw - 0.175), (sideTop + ride + 0.5) / 2, sz + 0.2]);
+  // hood (in front of the cockpit) and trunk (behind the seat), each a solid block with a rounded nose
+  const hoodH = style === "racer" ? 1.55 : style === "truck" ? 2.6 : 2.1, trunkH = style === "truck" ? 1.9 : 2.0;
+  const hz0 = sz + 1.8, hl = front - hz0; B(g, [hw * 2, hoodH - ride, hl], body, [0, (hoodH + ride) / 2, hz0 + hl / 2]);
+  const tz1 = sz - 1.4, tl = tz1 - back; B(g, [hw * 2, trunkH - ride, tl], body, [0, (trunkH + ride) / 2, back + tl / 2]);
+  if (style === "round") for (const z of [front, back]) C(g, (hoodH - ride) / 2, (hoodH - ride) / 2, hw * 2, body, [0, (hoodH + ride) / 2 - 0.02, z], [0, 0, Math.PI / 2], 16);
+  if (style === "truck") { for (const sx of [-1, 1]) B(g, [0.2, 0.8, tl], body, [sx * (hw - 0.1), trunkH + 0.4, back + tl / 2]); B(g, [hw * 2, 0.8, 0.2], body, [0, trunkH + 0.4, back + 0.1]); }
+  if (style === "racer") { B(g, [hw * 2 + 0.4, 0.15, 1.0], trim, [0, trunkH + 0.9, back + 0.6]); for (const sx of [-1, 1]) B(g, [0.15, 0.9, 0.5], trim, [sx * 1.4, trunkH + 0.45, back + 0.6]);
+    const n = canvasTex(64, 64, (c) => { c.fillStyle = "#f2f2ee"; c.beginPath(); c.arc(32, 32, 28, 0, Math.PI * 2); c.fill(); c.fillStyle = "#1a1a1a"; c.font = "bold 36px sans-serif"; c.textAlign = "center"; c.fillText("7", 32, 45); });
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshStandardMaterial({ map: n, transparent: true })); m.position.set(sx * (hw + 0.01), ride + 0.9, hz0 + 1.2); m.rotation.y = sx * Math.PI / 2; g.add(m); } }
+  // stripes down the hood and trunk
+  for (const dx of [-0.45, 0.45]) { B(g, [0.4, 0.02, hl - 0.2], M(c2, 0.4), [dx, hoodH + 0.01, hz0 + hl / 2]); B(g, [0.4, 0.02, tl - 0.2], M(c2, 0.4), [dx, trunkH + 0.01, back + tl / 2]); }
+  // seat with a backrest, dashboard, steering column and wheel, a small framed windscreen
+  B(g, [2.4, 0.5, 1.6], M(c2, 0.8), [0, ride + 0.75, sz]); B(g, [2.4, 1.9, 0.4], M(c2, 0.8), [0, ride + 1.5, sz - 0.95]);
+  B(g, [hw * 2 - 0.4, 0.5, 0.5], trim, [0, hoodH - 0.15, hz0 + 0.15]);
+  const wy = hoodH + 0.25, wz = hz0 - 0.35;
+  tube(g, [0, hoodH - 0.2, hz0 + 0.1], [0, wy, wz], 0.07, trim);
+  add(g, new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.07, 6, 18), trim), [0, wy, wz], [-1.0, 0, 0]);
+  const glass = new THREE.MeshStandardMaterial({ color: "#bfe0f2", roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.35 });
+  B(g, [hw * 2 - 0.6, 0.9, 0.06], glass, [0, hoodH + 0.55, hz0 + 0.45], [-0.25, 0, 0]); for (const sx of [-1, 1]) tube(g, [sx * (hw - 0.3), hoodH, hz0 + 0.35], [sx * (hw - 0.3), hoodH + 1.0, hz0 + 0.6], 0.06, chrome);
+  // lights, bumpers, grille, mirrors, wheels with arches
+  const lit = o.lights ? 2.4 : 0.15;
+  for (const sx of [-1, 1]) { C(g, 0.32, 0.32, 0.12, M("#fff6d8", 0.2, 0, lit), [sx * (hw - 0.6), (hoodH + ride) / 2 + 0.15, front + (style === "round" ? (hoodH - ride) / 2 : 0) + 0.04], [Math.PI / 2, 0, 0], 14);
+    B(g, [0.5, 0.3, 0.08], M("#e82a2a", 0.3, 0, o.lights ? 2 : 0.25), [sx * (hw - 0.5), (trunkH + ride) / 2 + 0.2, back - (style === "round" ? (hoodH - ride) / 2 : 0) - 0.04]);
+    B(g, [0.25, 0.2, 0.3], body, [sx * (hw + 0.1), hoodH + 0.1, hz0 + 0.2]); }
+  const fb = front + (style === "round" ? (hoodH - ride) / 2 : 0), bb = back - (style === "round" ? (hoodH - ride) / 2 : 0);
+  B(g, [hw * 2 + 0.2, 0.35, 0.3], chrome, [0, ride + 0.2, fb + 0.1]); B(g, [hw * 2 + 0.2, 0.35, 0.3], chrome, [0, ride + 0.2, bb - 0.1]);
+  B(g, [1.4, 0.5, 0.05], trim, [0, (hoodH + ride) / 2, fb + 0.03]);
+  const wr = style === "truck" ? 1.05 : 0.85, wz2 = [front - 1.4, back + 1.4];
+  for (const z of wz2) for (const sx of [-1, 1]) { wheel(g, wr, 0.7, [sx * (hw + 0.05), wr, z]); B(g, [0.6, 0.2, wr * 2.3], M(shade(col, 0.7), 0.5), [sx * (hw + 0.05), wr * 2 + 0.05, z]); }
+  if (o.lights) { const l = new THREE.SpotLight("#fff2d0", 40, 24, 0.5, 0.6, 1.4); l.position.set(0, ride + 1, fb + 0.3); l.target.position.set(0, 0, fb + 10); g.add(l, l.target); }
+  g.userData.drive = { seat: [ride + 1.0, sz], wheel: [wy, wz], trunk: [trunkH, back + tl / 2, tl], hood: [hoodH, hz0 + hl / 2, hl], width: hw * 2 };
 };
 
 // ---------------------------------------------------------------- bicycles (face +z; 1 stud ~ 35 cm, wheels 2 studs across)
@@ -280,6 +327,25 @@ const BIKES: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> 
 
 // a plain table to serve food on (top at 2.8, 7 x 3.4): color = wood, color2 = a tablecloth
 const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  // cargo to pile on a car (added 2026-12-03, video 5): a sofa, a floor lamp, a stack of pizza boxes, a suitcase,
+  // a tied bundle of shopping bags, a boxed TV and a potted plant. Base at y 0, front +z.
+  sofa: (g, o) => { const c = M(o.color ?? "#c86a4a", 0.9), c2 = M(shade(o.color ?? "#c86a4a", 0.8), 0.9);
+    B(g, [5, 0.9, 2.2], c, [0, 0.75, 0]); B(g, [5, 1.6, 0.6], c, [0, 1.6, -0.8]); for (const sx of [-1, 1]) B(g, [0.6, 1.3, 2.2], c2, [sx * 2.5, 1.0, 0]);
+    for (const sx of [-1, 1]) B(g, [2.3, 0.35, 1.7], c2, [sx * 1.2, 1.37, 0.15]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.25, 0.3, 0.25], M("#3a2a1e"), [sx * 2.3, 0.15, sz * 0.9]); },
+  floorLamp: (g, o) => { C(g, 0.5, 0.55, 0.15, M("#2a2a2e", 0.4, 0.5), [0, 0.08, 0]); C(g, 0.06, 0.06, 4, M("#2a2a2e", 0.4, 0.5), [0, 2.1, 0]);
+    const sh = C(g, 0.45, 0.85, 1.0, M(o.color ?? "#f2e2b0", 0.8, 0, o.lights ? 1.2 : 0.1), [0, 4.3, 0], [0, 0, 0], 14); (sh.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; },
+  pizzaBoxes: (g, o, r) => { for (let k = 0; k < 5; k++) { const b = B(g, [1.8, 0.22, 1.8], M(k % 2 ? "#e8d8b8" : "#dccaa4", 0.9), [(r() - 0.5) * 0.25, 0.12 + k * 0.23, (r() - 0.5) * 0.25], [0, (r() - 0.5) * 0.3, 0]); void b;
+      B(g, [0.6, 0.01, 0.6], M(o.color ?? "#d8382a", 0.6), [0, 0.24 + k * 0.23, 0]); } },
+  suitcase: (g, o) => { const c = M(o.color ?? "#3a6ac8", 0.4, 0.2); B(g, [2.0, 1.4, 0.8], c, [0, 0.75, 0]); for (const x of [-0.6, 0, 0.6]) B(g, [0.06, 1.42, 0.82], M(shade(o.color ?? "#3a6ac8", 0.75), 0.4), [x, 0.75, 0]);
+    tube(g, [-0.3, 1.45, 0], [-0.3, 1.75, 0], 0.05, M("#2a2a2e")); tube(g, [0.3, 1.45, 0], [0.3, 1.75, 0], 0.05, M("#2a2a2e")); tube(g, [-0.3, 1.75, 0], [0.3, 1.75, 0], 0.05, M("#2a2a2e")); },
+  bags: (g, o, r) => { const cols = [o.color ?? "#e84a6a", "#f2c83a", "#4ab8e8", "#f2f2ee", "#8ad84a"];
+    for (let k = 0; k < 5; k++) { const x = (k - 2) * 0.55, h = 1.0 + r() * 0.5; B(g, [0.9, h, 0.5], M(cols[k], 0.8), [x, h / 2, (k % 2) * 0.35 - 0.15], [0, (r() - 0.5) * 0.4, 0]);
+      add(g, new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 5, 12, Math.PI), M("#2a2a2e")), [x, h, (k % 2) * 0.35 - 0.15]); } },
+  tvBox: (g, o) => { B(g, [3, 2.0, 0.7], M("#c8a878", 0.9), [0, 1.0, 0]); const t = canvasTex(128, 96, (c) => { c.fillStyle = "#c8a878"; c.fillRect(0, 0, 128, 96); c.fillStyle = "#1a1a1e"; c.fillRect(14, 14, 100, 60); c.fillStyle = o.color ?? "#5ab8e8"; c.fillRect(20, 20, 88, 48); c.fillStyle = "#1a1a1e"; c.font = "bold 14px sans-serif"; c.fillText("BIG TV", 40, 90); });
+    for (const z of [0.36, -0.36]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3, 2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 })); m.position.set(0, 1.0, z); m.rotation.y = z < 0 ? Math.PI : 0; g.add(m); } },
+  plant: (g, o, r) => { C(g, 0.55, 0.42, 0.9, M(o.color2 ?? "#c8643a", 0.8), [0, 0.45, 0]); for (let k = 0; k < 9; k++) { const a = k * 0.7, h = 1.2 + r() * 1.2; const lf = B(g, [0.25, h, 0.08], M(o.color ?? "#3a9a3a", 0.7), [Math.cos(a) * 0.2, 0.9 + h / 2, Math.sin(a) * 0.2], [Math.sin(a) * 0.4, a, Math.cos(a) * 0.4]); void lf; } },
+  boxes: (g, o, r) => { for (const [x, y, z, w] of [[0, 0, 0, 1.6], [0.1, 1.6, 0.05, 1.3], [1.4, 0, 0.2, 1.1]] as const) { B(g, [w, w, w], M(shade(o.color ?? "#c8a070", 0.9 + r() * 0.2), 0.9), [x, y + w / 2, z], [0, (r() - 0.5) * 0.3, 0]); B(g, [w + 0.02, 0.12, 0.25], M("#d8c8a0", 0.6), [x, y + w, z]); } },
+
   // a folded paper map held open (added 2026-12-03, video 4): green land, blue water, roads and a red route with a star
   map: (g, o) => {
     const t = canvasTex(256, 192, (c) => {
@@ -299,7 +365,7 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
 };
 
-export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES) };
+export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES), things: Object.keys(FURNITURE) };
 const ALL = { ...FOOD, ...CARS, ...BIKES, ...FURNITURE };
 
 export function buildObject(kind: string, o: Opts = {}, seed = 1) {
@@ -313,14 +379,32 @@ export function buildObject(kind: string, o: Opts = {}, seed = 1) {
 }
 
 type Key = { f: number; pos: number[]; yaw?: number };
+/** linear between scale keys, held before the first and after the last */
+export const scaleAt = (k: { f: number; v: number }[], f: number) => { if (f <= k[0].f) return k[0].v; for (let i = 1; i < k.length; i++) if (f <= k[i].f) { const u = (f - k[i - 1].f) / (k[i].f - k[i - 1].f || 1); const e = u * u * (3 - 2 * u); return k[i - 1].v + (k[i].v - k[i - 1].v) * e; } return k[k.length - 1].v; };
+/** pile cargo on a car (or anything): [{ kind, pos: [x, y, z] in the car's own units (y = 0 on the ground), yaw, scale, color }].
+ *  On a toy car, pos y "trunk" / "hood" puts it on the trunk lid or the hood */
+export const addCargo = (g: THREE.Group, cargo: any[] | undefined, seed: number) => {
+  const d = g.userData.drive as { trunk: number[]; hood: number[] } | undefined;
+  (cargo ?? []).forEach((c, k) => {
+    const o = buildObject(c.kind, { color: c.color, color2: c.color2, lights: c.lights }, seed + k * 7);
+    const p = c.pos ?? [0, 0, 0]; let y = p[1], z = p[2];
+    if (c.on === "trunk" && d) { y = d.trunk[0] + (p[1] ?? 0); z = d.trunk[1] + (p[2] ?? 0); }
+    if (c.on === "hood" && d) { y = d.hood[0] + (p[1] ?? 0); z = d.hood[1] + (p[2] ?? 0); }
+    o.position.set(p[0] ?? 0, y, z); o.rotation.set(THREE.MathUtils.degToRad(c.tilt ?? 0), THREE.MathUtils.degToRad(c.yaw ?? 0), THREE.MathUtils.degToRad(c.roll ?? 0)); o.scale.setScalar(c.scale ?? 1);
+    g.add(o);
+  });
+};
 vfx.add("objects", (p, seed) => {
   mats.clear(); // a shot's materials are freed with the shot
   const root = new THREE.Group();
   const movers: ((f: number) => void)[] = [];
   ((p.items ?? []) as any[]).forEach((it, i) => {
-    const g = buildObject(it.kind, { color: it.color, color2: it.color2, lights: it.lights, plate: it.plate }, seed * 13 + i * 977 + (it.seed ?? 0));
+    const g = buildObject(it.kind, { color: it.color, color2: it.color2, lights: it.lights, plate: it.plate, len: it.len }, seed * 13 + i * 977 + (it.seed ?? 0));
+    addCargo(g, it.cargo, seed * 17 + i * 31);
     const holder = new THREE.Group(); holder.add(g); root.add(holder);
     holder.scale.setScalar(it.scale ?? 1);
+    const grow = it.grow as { f: number; v: number }[] | undefined;   // scale keys (added 2026-12-03, video 5): a car that grows
+    if (grow?.length) movers.push((f) => holder.scale.setScalar(scaleAt(grow, f)));
     const P = (v: number[]): V3 => (v.length === 2 ? [v[0], 0, v[1]] : [v[0], v[1], v[2]]);
     const place = (pos: V3, yawRad: number) => { holder.position.set(...pos); holder.rotation.y = yawRad; };
     const yaw0 = THREE.MathUtils.degToRad(it.yaw ?? 0);
@@ -338,7 +422,7 @@ vfx.add("objects", (p, seed) => {
           if (u < 1) break;
         }
         place(pos, yaw);
-        const sc = it.scale ?? 1;
+        const sc = grow?.length ? scaleAt(grow, f) : it.scale ?? 1;
         for (const w of wheels) w.rotation.x = dist / (w.userData.wheel * sc);
         if (g.userData.crankSpin) g.userData.crankSpin.rotation.x = (dist / sc) * 0.55;
       });

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { makeRng, type Rng } from "../tex/pocRng";
 
-export type ModernParams = { night?: boolean; seed?: number; wall?: string; floor?: string; accent?: string };
+export type ModernParams = { night?: boolean; seed?: number; wall?: string; floor?: string; accent?: string; market?: boolean };
 
 // ---------------------------------------------------------------- small kit
 const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
@@ -358,7 +358,7 @@ export const buildCityStreet = (scene: THREE.Scene, p: ModernParams) => {
     x0 += w + 0.5;
     box(g, w, h, 8, i % 2 ? texM(brick(c, "#4a3a32", s + i), 0.9) : M(c, 0.85), 0, 0, -4);
     box(g, w + 0.4, 0.8, 8.4, M(shade(c, 0.7), 0.7), 0, h, -4);                                                                 // cornice
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.55, 5.6), night ? glow("#ffd890", 0.9) : new THREE.MeshStandardMaterial({ color: "#9ac0d8", roughness: 0.05, metalness: 0.4 }));
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.55, 5.6), night ? glow("#ffd890", 0.55) : new THREE.MeshStandardMaterial({ color: "#9ac0d8", roughness: 0.05, metalness: 0.4 }));
     win.position.set(-w * 0.15, 4.4, 0.03); g.add(win);
     box(g, w * 0.55 + 0.4, 0.3, 0.3, M("#2a2a2e"), -w * 0.15, 1.4, 0.1); box(g, 0.25, 5.6, 0.25, M("#2a2a2e"), -w * 0.15, 1.6, 0.1);
     box(g, 3, 7, 0.3, M(shade(c, 0.55), 0.6), w * 0.32, 0, 0.1); cyl(g, 0.15, 0.15, 0.3, M("#c8b070", 0.3, 0.7), w * 0.32 + 1, 3.4, 0.3);   // door
@@ -386,6 +386,80 @@ export const buildCityStreet = (scene: THREE.Scene, p: ModernParams) => {
   box(car, 9, 2, 4, cc, 0, 0.7, 0); box(car, 5, 2, 3.8, cc, -0.5, 2.7, 0); for (const sx of [-1, 1]) { const g2 = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.6), M("#9ac0d8", 0.05, 0.5)); g2.position.set(-0.5, 3.6, sx * 1.92); g2.rotation.y = sx < 0 ? Math.PI : 0; car.add(g2); }
   for (const a of [-3, 3]) for (const b of [-2, 2]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.6, 14), M("#1a1a1e", 0.8)); w.rotation.x = Math.PI / 2; w.position.set(a, 0.6, b); w.castShadow = true; car.add(w); }
   car.position.y = -0.3;
+  if (p.market) nightMarket(scene, night, r);
+};
+
+// market stalls and string lights along the far sidewalk and the near kerb (cityStreet "market": true; added 2026-12-03, video 5)
+const nightMarket = (scene: THREE.Scene, night: boolean, r: Rng) => {
+  const TOPS = ["#e84a4a", "#3a8ae8", "#f2c83a", "#4ab86a", "#e87ab8", "#f2843a"];
+  const goods = ["#f2d04a", "#e84a3a", "#7ad84a", "#f2f2ee", "#8a5ae8", "#f29a3a"];
+  const stall = (x: number, z: number, i: number) => {
+    const g = group(scene, x, z); const top = TOPS[i % TOPS.length], wood = M("#8a5a3a", 0.8);
+    box(g, 7, 2.4, 3, wood, 0, 0, 0); box(g, 7.2, 0.2, 3.2, M("#6a4228", 0.8), 0, 2.4, 0);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.25, 6.2, 0.25, wood, sx * 3.4, 0, sz * 1.4);
+    const aw = new THREE.Mesh(BOX(7.8, 0.25, 4.2), new THREE.MeshStandardMaterial({ map: canvas(128, 16, (gg) => { for (let k = 0; k < 8; k++) { gg.fillStyle = k % 2 ? "#f2f2ee" : top; gg.fillRect(k * 16, 0, 16, 16); } }), roughness: 0.8 }));
+    aw.position.set(0, 6.6, 0.3); aw.rotation.x = 0.25; aw.castShadow = true; g.add(aw);
+    for (let k = 0; k < 9; k++) { const c = goods[(k + i) % goods.length]; const o = new THREE.Mesh(k % 3 ? BOX(0.6, 0.5, 0.6) : new THREE.SphereGeometry(0.35, 8, 6), M(c, 0.6)); o.position.set(-2.8 + (k % 5) * 1.3 + r() * 0.2, 2.85 + Math.floor(k / 5) * 0.4, -0.6 + (k % 2) * 0.9); o.castShadow = true; g.add(o); }
+    // a hanging lamp under the awning
+    const lb = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8), night ? glow("#ffd890", 2.2) : M("#f2e8c8", 0.4)); lb.position.set(0, 5.6, 0.6); g.add(lb);
+    if (night) { const l = new THREE.PointLight("#ffc880", 16, 14, 1.6); l.position.set(0, 5.2, 1.6); g.add(l); }
+  };
+  [-40, -31, -22, -13, 13, 22, 31, 40].forEach((x, i) => stall(x, -21.5, i));
+  // strings of bulbs swinging across the road between poles
+  const bulbM = glow("#ffd890", night ? 2.4 : 0.4), bulbC = ["#ffd890", "#ff9a6a", "#fff0c8", "#9ad8ff"];
+  // poles on both sidewalks; bulbs sag between neighbouring poles along the street and zigzag across it
+  const poles: [number, number][] = []; for (const x of [-48, -32, -16, 0, 16, 32, 48]) { poles.push([x, -20]); poles.push([x + 8, -2]); }
+  for (const [x, z] of poles) cyl(scene, 0.15, 0.15, 12, M("#2a2a30", 0.4, 0.5), x, z === -2 ? 0 : -0.3, z, 6);
+  const run = (a: [number, number], b: [number, number], n: number, sag: number, off: number) => { for (let k = 1; k < n; k++) { const u = k / n, y = 11.6 - Math.sin(u * Math.PI) * sag;
+    const bb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), night ? glow(bulbC[(k + off) % 4], 2.4) : bulbM); bb.position.set(a[0] + (b[0] - a[0]) * u, y, a[1] + (b[1] - a[1]) * u); scene.add(bb); } };
+  for (let i = 0; i + 2 < poles.length; i += 2) { run(poles[i], poles[i + 2], 14, 1.8, i); run(poles[i + 1], poles[i + 3] ?? poles[i + 1], 14, 1.8, i + 1); run(poles[i + 1], poles[i + 2], 16, 2.4, i + 2); }
+};
+
+// A long road bridge over a river at the edge of town (added 2026-12-03, video 5). The deck runs along X; actors and cars
+// use the deck around the origin (z -12..7, y 0). Near rail at z 9 (low, so the camera can look over it), far rail at
+// z -15, suspension towers at x -48 and 48, lamp posts on both rails, the river 30 below and a city skyline across it.
+export const buildBridge = (scene: THREE.Scene, p: ModernParams) => {
+  const night = !!p.night, s = p.seed ?? 29, r = makeRng(s);
+  const asphalt = ground("#3a3a40", "#2e2e34", s); asphalt.repeat.set(30, 3);
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(260, 20), texM(asphalt, 0.9)); deck.rotation.x = -Math.PI / 2; deck.position.set(0, 0, -3); deck.receiveShadow = true; scene.add(deck);
+  for (let x = -126; x < 126; x += 8) box(scene, 4, 0.02, 0.4, M("#f2e8a0", 0.6), x, 0.01, -3);                                 // centre dashes
+  for (const z of [-12.6, 6.6]) box(scene, 260, 0.02, 0.3, M("#f2f2ee", 0.6), 0, 0.01, z);                                         // edge lines
+  const walk = texM(tiles("#a8a49c", "#9c988e", 8), 0.85); (walk.map as THREE.Texture).repeat.set(60, 1);
+  for (const [z, w] of [[8.2, 2.6], [-14.2, 2.6]] as const) { box(scene, 260, 0.35, w, walk, 0, 0, z); }                          // sidewalks
+  // the deck's side beams (seen from below/aside) and the steel rails
+  const steel = M(p.accent ?? "#4a6a8a", 0.45, 0.5), dark = M("#2a2e36", 0.6, 0.3);
+  for (const z of [9.6, -15.6]) { box(scene, 260, 2.6, 0.8, dark, 0, -2.6, z);
+    box(scene, 260, 0.25, 0.25, steel, 0, 2.4, z); box(scene, 260, 0.2, 0.2, steel, 0, 1.3, z);
+    for (let x = -128; x <= 128; x += 2.5) box(scene, 0.2, 2.4, 0.2, steel, x, 0.35, z); }
+  // suspension towers with cross beams, and cables swooping between them and down to the deck
+  for (const tx of [-48, 48]) { for (const z of [10.6, -16.6]) box(scene, 2.2, 46, 2.2, steel, tx, -4, z);
+    for (const y of [16, 34]) box(scene, 2, 1.6, 27.2, steel, tx, y, -3);
+    for (let k = 0; k < 4; k++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), night ? glow("#ff4a3a", 2.5) : M("#d83a2a", 0.4)); l.position.set(tx, 42.4, 10.6 - k * 9); scene.add(l); } }
+  const cableM = M("#5a6a7a", 0.4, 0.6);
+  const cab = (a: THREE.Vector3, b: THREE.Vector3, rr = 0.18) => { const d = b.clone().sub(a), L = d.length(); const o = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, L, 6), cableM); o.position.copy(a).add(b).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); scene.add(o); };
+  for (const z of [10.6, -16.6]) {
+    const curve = (x: number) => 15 + 27 * ((x / 48) ** 2);
+    for (let x = -48; x < 48; x += 4) cab(new THREE.Vector3(x, curve(x), z), new THREE.Vector3(x + 4, curve(x + 4), z), 0.3);
+    for (let x = -44; x <= 44; x += 4) cab(new THREE.Vector3(x, 2.4, z), new THREE.Vector3(x, curve(x), z), 0.06);
+    for (const sx of [-1, 1]) cab(new THREE.Vector3(sx * 48, 42, z), new THREE.Vector3(sx * 110, 2.4, z), 0.3);
+  }
+  // lamp posts on both rails; warm pools of light at night
+  for (let x = -66; x <= 66; x += 16.5) for (const [z, dz] of [[8.9, -1], [-15, 1]] as const) {
+    const lp = group(scene, x, z); cyl(lp, 0.22, 0.28, 10, M("#2a2a30", 0.4, 0.5), 0, 0, 0); box(lp, 0.25, 0.25, 2.2, M("#2a2a30", 0.4, 0.5), 0, 9.8, dz * 0.9);
+    box(lp, 0.9, 0.45, 1.1, night ? glow("#ffe0a8", 2.2) : M("#e8e8e0", 0.4), 0, 9.4, dz * 1.9);
+    if (night && Math.abs(x) < 40) { const l = new THREE.PointLight("#ffcf90", 46, 26, 1.5); l.position.set(x, 9, z + dz * 1.9); scene.add(l); } }
+  // the river far below, with streaks of reflected light, and the far shore's skyline
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(800, 600), new THREE.MeshStandardMaterial({ color: night ? "#0e1e36" : "#3a6a8a", roughness: 0.15, metalness: 0.3 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, -30, -200); scene.add(water);
+  for (let i = 0; i < 90; i++) { const st = new THREE.Mesh(new THREE.PlaneGeometry(1.5 + r() * 5, 0.25), night ? glow(["#ffd890", "#ff9a6a", "#9ad8ff"][i % 3], 0.8) : M("#a8c8e0", 0.2)); st.rotation.x = -Math.PI / 2; st.position.set((r() - 0.5) * 260, -29.9, -30 - r() * 120); scene.add(st); }
+  const SKY = ["#2a3a5a", "#3a3a4a", "#4a3a3a", "#2a4a4a", "#3a2e4a"];
+  for (let i = 0; i < 34; i++) {
+    const w = 8 + r() * 10, h = 22 + r() * 50, x = -180 + i * 11 + r() * 3, z = -170 - r() * 30;
+    const tw = canvas(64, 128, (g) => { g.fillStyle = night ? SKY[i % 5] : ["#a8b4c4", "#c4b8a8", "#b4c4c0"][i % 3]; g.fillRect(0, 0, 64, 128); for (let yy = 4; yy < 124; yy += 8) for (let xx = 4; xx < 60; xx += 10) { g.fillStyle = night ? (r() < 0.45 ? ["#ffd890", "#fff0c8", "#ffb870"][Math.floor(r() * 3)] : "#1a2030") : "#6a8aa8"; g.fillRect(xx, yy, 6, 5); } });
+    box(scene, w, h, 8, new THREE.MeshStandardMaterial({ map: tw, emissive: new THREE.Color(night ? "#ffffff" : "#000000"), emissiveMap: tw, emissiveIntensity: night ? 0.55 : 0, roughness: 0.8 }), x, -30, z);
+  }
+  // a big moon or sun behind the skyline
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(9, 32), glow(night ? "#f6eed0" : "#fff6d8", night ? 1.4 : 1.0)); disc.position.set(60, 60, -260); scene.add(disc);
 };
 
 export const buildPark = (scene: THREE.Scene, p: ModernParams) => {
@@ -422,5 +496,5 @@ export const buildPark = (scene: THREE.Scene, p: ModernParams) => {
 /** register the eight sets; each takes ModernParams through setParams */
 export const MODERN_SETS: Record<string, (scene: THREE.Scene, p: ModernParams) => void> = {
   classroom: buildClassroom, bedroom: buildBedroom, livingRoom: buildLivingRoom, library: buildLibrary,
-  forestPath: buildForestPath, beach: buildBeach, cityStreet: buildCityStreet, park: buildPark,
+  forestPath: buildForestPath, beach: buildBeach, cityStreet: buildCityStreet, park: buildPark, bridge: buildBridge,
 };

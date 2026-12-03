@@ -8,7 +8,9 @@ export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun
   // added 2026-12-03 (umbrella): two buns on top; a middle part with curtain bangs
   "spaceBuns", "curtains",
   // added 2026-12-03 (style pack 2): 13 more, for men and women
-  "pixie", "wolfCut", "locs", "manBun", "quiff", "cornrows", "sideBraid", "halfUp", "bigCurls", "crownBraid", "flatTop", "sleekLong", "afroPuffs"] as const;
+  "pixie", "wolfCut", "locs", "manBun", "quiff", "cornrows", "sideBraid", "halfUp", "bigCurls", "crownBraid", "flatTop", "sleekLong", "afroPuffs",
+  // added 2026-12-03 (video 5): short spiky top with long layers down the back; a high ponytail with a scrunchie and a swoop fringe
+  "mullet", "highPony"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -59,6 +61,10 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("cardigan"), color: hex, inner: hex, buttons: hex.optional(), patches: hex.optional() }).strict(),
   /** cycling windbreaker: half zip, a bold chest band in `band`, reflective piping, a 3D stand-up collar */
   z.object({ kind: z.literal("windbreaker"), color: hex, band: hex, piping: hex.optional() }).strict(),
+  // ---------------------------------------------------------------- added 2026-12-03 (video 5, cars)
+  /** racing jacket: two racing stripes over the shoulders in `stripe`, contrast shoulder yoke in `color2`, an offset zip,
+   *  a chequered-flag chest patch and a sponsor-style badge, sleeve stripes, a 3D ribbed band collar */
+  z.object({ kind: z.literal("racerJacket"), color: hex, color2: hex, stripe: hex, badge: hex.optional() }).strict(),
 ]);
 
 /** 3D accessories worn on the body (added 2026-12-03). All optional. */
@@ -91,6 +97,10 @@ const gear = z.object({
   // added 2026-12-03 (video 4, bikes)
   /** a cycling helmet over the hair: vented shell, a stripe down the middle, visor peak and chin strap */
   helmet: z.object({ color: hex, stripe: hex.optional(), visor: hex.optional() }).strict().optional(),
+  /** a doctor's stethoscope round the neck (added 2026-12-03, video 5): tubing colour */
+  stethoscope: hex.optional(),
+  /** a ceremonial sash over the right shoulder with a gold rosette (added 2026-12-03, video 5) */
+  sash: z.object({ color: hex, rosette: hex.optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
