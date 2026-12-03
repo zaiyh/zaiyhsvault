@@ -35,7 +35,9 @@ export const actorSpec = z.object({
   talkStyle: z.enum(["normal", "shout", "whisper", "smile", "nervous"]).optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "lantern", "umbrella"]).optional(),
+  prop: z.enum(["spear", "lantern", "umbrella", "item"]).optional(),
+  /** with prop "item" (added 2026-12-03): any object kind from props/objects.ts held upright in the right hand (food mostly) */
+  item: z.object({ kind: z.string(), scale: z.number().optional(), color: z.string().optional(), color2: z.string().optional() }).strict().optional(),
   propColor: z.string().optional(),
   /** with prop "lantern": which flame it carries, and for a smoke lantern how much smoke (0..1, or keys [{ f, v }]:
    *  0.3 = the thin trail that follows its owner, 1 = opened all the way). It hangs from the right hand and stays upright */

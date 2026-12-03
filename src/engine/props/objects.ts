@@ -1,0 +1,327 @@
+// Object pack (2026-12-03, for new projects): food, cars and bicycles in the blocky style.
+//   Place them in a shot with the "objects" effect:
+//     "vfx": [{ "type": "objects", "items": [{ "kind": "taxi", "pos": [8, 0, -10], "yaw": -90 }, { "kind": "burger", "pos": [1, 2.8, 0] }] }]
+//   item fields: kind, pos [x, y, z] (y = height of the base: 0 on the ground, about 2.8 on a table), yaw (degrees), scale,
+//     color / color2 (main and second colour where a kind uses them), lights (cars: headlights and tail lights on),
+//     plate (food: served on a plate), keys [{ f, pos: [x, z] or [x, y, z], yaw? }] to move it (cars and bikes roll their
+//     wheels by the distance travelled and turn to face the way they go unless a yaw is given).
+//   Food can also be held: actor "prop": "item", "item": { "kind": "iceCream" } (it stays upright in the right hand).
+// Sizes are set against the avatar (5 studs tall): a sedan is about 11 long and 4.4 tall, a bike wheel 2 across;
+// food is toy-sized (about 2.5x real) so it reads on camera.
+import * as THREE from "three";
+import { vfx } from "../vfx";
+import { rng } from "../core/rng";
+
+type V3 = [number, number, number];
+type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number };
+
+// ---------------------------------------------------------------- kit
+const mats = new Map<string, THREE.MeshStandardMaterial>();
+const M = (color: string, rough = 0.7, metal = 0, glow = 0) => {
+  const k = `${color}|${rough}|${metal}|${glow}`; let m = mats.get(k);
+  if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, emissive: glow ? new THREE.Color(color) : new THREE.Color(0), emissiveIntensity: glow }); mats.set(k, m); }
+  return m;
+};
+const add = <T extends THREE.Mesh>(g: THREE.Object3D, o: T, pos: V3, rot: V3 = [0, 0, 0]) => { o.position.set(...pos); o.rotation.set(...rot); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+/** box by centre */
+const B = (g: THREE.Object3D, size: V3, m: THREE.Material, pos: V3, rot: V3 = [0, 0, 0]) => add(g, new THREE.Mesh(new THREE.BoxGeometry(...size), m), pos, rot);
+const C = (g: THREE.Object3D, r0: number, r1: number, h: number, m: THREE.Material, pos: V3, rot: V3 = [0, 0, 0], seg = 16) => add(g, new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m), pos, rot);
+const S = (g: THREE.Object3D, r: number, m: THREE.Material, pos: V3, scale: V3 = [1, 1, 1], seg = 14) => { const o = add(g, new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.max(6, seg >> 1)), m), pos); o.scale.set(...scale); return o; };
+const tube = (g: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Material) => {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va), L = d.length();
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 8), m);
+  o.position.copy(va).add(vb).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); o.castShadow = true; g.add(o); return o;
+};
+const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const shade = (hex: string, k: number) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+const plate = (g: THREE.Object3D, r = 0.85) => { C(g, r, r * 0.8, 0.08, M("#f4f2ec", 0.35), [0, 0.04, 0], [0, 0, 0], 24); C(g, r * 0.7, r * 0.7, 0.01, M("#e6e2d8", 0.4), [0, 0.085, 0], [0, 0, 0], 24); return 0.09; };
+
+// ---------------------------------------------------------------- food (base at y 0, front +z)
+const FOOD: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  burger: (g) => {
+    const bun = M("#d8923a", 0.6);
+    C(g, 0.42, 0.44, 0.14, bun, [0, 0.07, 0]);
+    C(g, 0.46, 0.46, 0.13, M("#5a3220", 0.9), [0, 0.2, 0]);                                         // patty
+    B(g, [0.86, 0.03, 0.86], M("#f2c23a", 0.5), [0, 0.28, 0], [0, 0.6, 0]);                          // cheese
+    C(g, 0.5, 0.5, 0.04, M("#5aa83a", 0.7), [0, 0.32, 0], [0, 0, 0], 10);                             // lettuce
+    C(g, 0.38, 0.38, 0.05, M("#d8382a", 0.5), [0, 0.36, 0]);                                         // tomato
+    const top = S(g, 0.44, bun, [0, 0.39, 0], [1, 0.62, 1]); (top.geometry as THREE.SphereGeometry).dispose(); top.geometry = new THREE.SphereGeometry(0.44, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, rr = 0.1 + (i % 3) * 0.09; S(g, 0.025, M("#f6ecd0"), [Math.cos(a) * rr, 0.39 + 0.27 * Math.sqrt(1 - (rr / 0.44) ** 2) * 0.98, Math.sin(a) * rr], [1.6, 0.6, 1], 6); }
+  },
+  fries: (g, o, r) => {
+    const box = o.color ?? "#d8282a";
+    B(g, [0.5, 0.5, 0.32], M(box, 0.6), [0, 0.25, 0]);
+    B(g, [0.18, 0.18, 0.01], M("#f2c23a", 0.5), [0, 0.28, 0.165]);
+    for (let i = 0; i < 16; i++) B(g, [0.06, 0.45 + r() * 0.2, 0.06], M("#f2c860", 0.6), [(r() - 0.5) * 0.38, 0.5 + r() * 0.1, (r() - 0.5) * 0.2], [(r() - 0.5) * 0.4, 0, (r() - 0.5) * 0.5]);
+  },
+  hotdog: (g) => {
+    B(g, [0.3, 0.14, 0.95], M("#d8a050", 0.6), [0, 0.07, 0]); for (const sx of [-1, 1]) B(g, [0.1, 0.16, 0.95], M("#d8a050", 0.6), [sx * 0.13, 0.17, 0]);
+    C(g, 0.08, 0.08, 1.12, M("#b8482a", 0.5), [0, 0.2, 0], [Math.PI / 2, 0, 0], 10);
+    for (let i = 0; i < 6; i++) B(g, [0.05, 0.03, 0.12], M("#f2c23a", 0.4), [(i % 2 ? 0.03 : -0.03), 0.29, -0.4 + i * 0.16], [0, i % 2 ? 0.6 : -0.6, 0]);
+  },
+  pizza: (g, o, r) => {
+    const tex = canvasTex(256, 256, (c) => { c.fillStyle = "#e8a848"; c.beginPath(); c.arc(128, 128, 126, 0, Math.PI * 2); c.fill(); c.fillStyle = "#c8382a"; c.beginPath(); c.arc(128, 128, 108, 0, Math.PI * 2); c.fill(); c.fillStyle = "#f2d880"; c.beginPath(); c.arc(128, 128, 100, 0, Math.PI * 2); c.fill();
+      for (let i = 0; i < 22; i++) { const a = r() * 6.3, d = r() * 85; c.fillStyle = "#a82a22"; c.beginPath(); c.arc(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 11, 0, Math.PI * 2); c.fill(); }
+      for (let i = 0; i < 14; i++) { const a = r() * 6.3, d = r() * 85; c.fillStyle = "#3a7a2a"; c.fillRect(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 8, 5); }
+      c.strokeStyle = "rgba(90,40,10,0.45)"; c.lineWidth = 2; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(128 + Math.cos(k * Math.PI / 4) * 126, 128 + Math.sin(k * Math.PI / 4) * 126); c.lineTo(128 - Math.cos(k * Math.PI / 4) * 126, 128 - Math.sin(k * Math.PI / 4) * 126); c.stroke(); } });
+    const y = o.plate === false ? 0 : (C(g, 0.95, 0.95, 0.04, M("#8a6a42", 0.8), [0, 0.02, 0], [0, 0, 0], 28), 0.04);
+    // a whole pizza with one slice taken out
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.08, 32, 1, false, Math.PI / 4, Math.PI * 1.75), [M("#d89a48", 0.7), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65 }), M("#d89a48")]);
+    add(g, disc, [0, y + 0.04, 0]);
+    for (let k = 0; k <= 28; k++) { const th = Math.PI / 4 + (k / 28) * Math.PI * 1.75; S(g, 0.08, M("#d8923a", 0.7), [Math.sin(th) * 0.82, y + 0.09, Math.cos(th) * 0.82], [1.3, 0.8, 1.3], 8); }
+  },
+  pizzaSlice: (g, o, r) => {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(-0.32, 0.75); sh.quadraticCurveTo(0, 0.85, 0.32, 0.75); sh.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false });
+    add(g, new THREE.Mesh(geo, M("#f2d070", 0.6)), [0, 0.06, 0.4], [-Math.PI / 2, 0, 0]);
+    C(g, 0.06, 0.06, 0.66, M("#d8923a", 0.7), [0, 0.09, -0.4], [0, 0, Math.PI / 2], 8);
+    for (let i = 0; i < 4; i++) C(g, 0.07, 0.07, 0.02, M("#a82a22", 0.6), [(r() - 0.5) * 0.25, 0.13, 0.15 - i * 0.14]);
+  },
+  donut: (g, o) => {
+    add(g, new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.13, 12, 24), M("#d8964a", 0.7)), [0, 0.13, 0], [Math.PI / 2, 0, 0]);
+    const ic = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.135, 12, 24, Math.PI * 2), M(o.color ?? "#f29ac0", 0.4)); add(g, ic, [0, 0.17, 0], [Math.PI / 2, 0, 0]); ic.scale.set(1, 1, 0.55);
+    const sp = ["#f2f2f2", "#3a8ae8", "#f2d23a", "#5ac85a", "#e84a4a"]; for (let i = 0; i < 16; i++) { const a = i * 0.39; B(g, [0.06, 0.02, 0.02], M(sp[i % 5], 0.5), [Math.cos(a) * (0.22 + (i % 3) * 0.05), 0.27, Math.sin(a) * (0.22 + (i % 3) * 0.05)], [0, a * 3, 0]); }
+  },
+  cake: (g, o) => {
+    const y0 = o.plate === false ? 0 : plate(g, 1.0);
+    const sp = M(o.color ?? "#f6e6ee", 0.6), fill = M(o.color2 ?? "#e8587a", 0.5);
+    C(g, 0.72, 0.72, 0.34, sp, [0, y0 + 0.17, 0], [0, 0, 0], 28); C(g, 0.73, 0.73, 0.06, fill, [0, y0 + 0.37, 0], [0, 0, 0], 28); C(g, 0.72, 0.72, 0.34, sp, [0, y0 + 0.57, 0], [0, 0, 0], 28);
+    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; S(g, 0.08, M("#fbf6f2", 0.6), [Math.cos(a) * 0.62, y0 + 0.76, Math.sin(a) * 0.62], [1, 0.8, 1], 8); S(g, 0.06, fill, [Math.cos(a) * 0.73, y0 + 0.62, Math.sin(a) * 0.73], [1, 1.6, 1], 6); }
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.3; C(g, 0.035, 0.035, 0.32, M(["#3a8ae8", "#f2d23a", "#5ac85a", "#e84a4a", "#a86ae8"][i], 0.5), [Math.cos(a) * 0.32, y0 + 0.9, Math.sin(a) * 0.32], [0, 0, 0], 8); S(g, 0.05, M("#ffb84a", 0.5, 0, 2.2), [Math.cos(a) * 0.32, y0 + 1.1, Math.sin(a) * 0.32], [0.8, 1.4, 0.8], 8); }
+    S(g, 0.14, M("#d8202a", 0.3), [0, y0 + 0.86, 0]);
+  },
+  cupcake: (g, o) => {
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.34, 16), M(o.color2 ?? "#5aa8e8", 0.6)); add(g, cup, [0, 0.17, 0]);
+    for (let k = 0; k < 3; k++) S(g, 0.32 - k * 0.09, M(o.color ?? "#f6c2d8", 0.5), [0, 0.42 + k * 0.15, 0], [1, 0.6, 1]);
+    S(g, 0.08, M("#d8202a", 0.3), [0, 0.86, 0]);
+  },
+  iceCream: (g, o) => {
+    const cone = canvasTex(64, 64, (c) => { c.fillStyle = "#d8a050"; c.fillRect(0, 0, 64, 64); c.strokeStyle = "#a8743a"; c.lineWidth = 3; for (let k = -64; k < 128; k += 12) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k + 64, 64); c.moveTo(k + 64, 0); c.lineTo(k, 64); c.stroke(); } });
+    add(g, new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.62, 16), new THREE.MeshStandardMaterial({ map: cone, roughness: 0.7 })), [0, 0.31, 0], [Math.PI, 0, 0]);
+    S(g, 0.22, M(o.color ?? "#f6c2d8", 0.5), [0, 0.68, 0]); S(g, 0.19, M(o.color2 ?? "#7a4a2e", 0.5), [0, 0.96, 0]);
+    S(g, 0.06, M("#d8202a", 0.3), [0, 1.17, 0]);
+  },
+  taco: (g, o, r) => {
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.7, 20, 1, true, Math.PI * 0.5, Math.PI), new THREE.MeshStandardMaterial({ color: "#e8b848", roughness: 0.7, side: THREE.DoubleSide }));
+    add(g, sh, [0, 0.36, 0], [0, 0, Math.PI / 2]);
+    for (let i = 0; i < 10; i++) B(g, [0.12, 0.06, 0.12], M(["#5aa83a", "#d8382a", "#f2c23a", "#6a3a22"][i % 4], 0.7), [(r() - 0.5) * 0.5, 0.56 + r() * 0.1, (r() - 0.5) * 0.18], [r(), r(), r()]);
+  },
+  sushi: (g, o) => {
+    B(g, [1.3, 0.06, 0.6], M("#2a2a2e", 0.4), [0, 0.03, 0]);
+    for (let i = 0; i < 3; i++) { const x = -0.42 + i * 0.42; C(g, 0.15, 0.15, 0.2, M("#1a2a1a", 0.6), [x, 0.16, 0.1], [0, 0, 0], 14); C(g, 0.12, 0.12, 0.01, M("#f4f2ec", 0.6), [x, 0.26, 0.1]); C(g, 0.06, 0.06, 0.012, M(["#f27a4a", "#e84a5a", "#f2d23a"][i], 0.5), [x, 0.267, 0.1]); }
+    for (let i = 0; i < 2; i++) { const x = -0.2 + i * 0.42; B(g, [0.34, 0.12, 0.16], M("#f4f2ec", 0.7), [x, 0.12, -0.17]); B(g, [0.38, 0.06, 0.18], M(i ? "#f27a4a" : "#e8687a", 0.4), [x, 0.21, -0.17]); }
+    B(g, [0.04, 0.04, 0.9], M("#c8a070", 0.6), [0.58, 0.1, 0], [0, 0.1, 0]); B(g, [0.04, 0.04, 0.9], M("#c8a070", 0.6), [0.64, 0.1, 0], [0, 0.14, 0]);
+  },
+  noodles: (g, o, r) => {
+    const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: o.color ?? "#d8382a", roughness: 0.4, side: THREE.DoubleSide })); add(g, bowl, [0, 0.5, 0]);
+    C(g, 0.47, 0.47, 0.03, M("#c8844a", 0.4), [0, 0.42, 0], [0, 0, 0], 24);
+    for (let i = 0; i < 10; i++) add(g, new THREE.Mesh(new THREE.TorusGeometry(0.1 + r() * 0.12, 0.022, 6, 14), M("#f2dc90", 0.6)), [(r() - 0.5) * 0.4, 0.45, (r() - 0.5) * 0.4], [Math.PI / 2 + (r() - 0.5) * 0.4, 0, r()]);
+    C(g, 0.11, 0.11, 0.03, M("#f4f2ec", 0.5), [0.15, 0.47, 0.1]); C(g, 0.05, 0.05, 0.032, M("#f2a83a", 0.5), [0.15, 0.48, 0.1]);   // egg
+    for (let i = 0; i < 4; i++) B(g, [0.06, 0.02, 0.06], M("#5ac85a", 0.6), [-0.2 + r() * 0.1, 0.47, -0.1 + i * 0.06]);
+    tube(g, [0.12, 0.35, -0.05], [0.55, 1.05, -0.25], 0.022, M("#c8a070", 0.6)); tube(g, [0.18, 0.35, -0.02], [0.62, 1.02, -0.18], 0.022, M("#c8a070", 0.6));
+  },
+  pancakes: (g, o) => {
+    const y0 = o.plate === false ? 0 : plate(g, 0.8);
+    for (let k = 0; k < 5; k++) C(g, 0.55 - (k % 2) * 0.02, 0.56, 0.1, M(k % 2 ? "#d8964a" : "#e2a85a", 0.6), [0, y0 + 0.05 + k * 0.1, 0], [0, k, 0], 24);
+    const syrup = M("#8a3a10", 0.15); C(g, 0.5, 0.5, 0.03, syrup, [0, y0 + 0.51, 0], [0, 0, 0], 24); for (let i = 0; i < 6; i++) { const a = i * 1.05; C(g, 0.05, 0.04, 0.22 + (i % 2) * 0.12, syrup, [Math.cos(a) * 0.54, y0 + 0.42 - (i % 2) * 0.06, Math.sin(a) * 0.54]); }
+    B(g, [0.2, 0.1, 0.2], M("#f6e08a", 0.4), [0, y0 + 0.58, 0], [0, 0.4, 0]);
+  },
+  sandwich: (g, o) => {
+    const half = (sx: number) => { const h = new THREE.Group(); g.add(h); h.position.x = sx * 0.3; h.rotation.y = sx * 0.2;
+      for (const [y, c, t] of [[0.05, "#e8c48a", 0.08], [0.12, "#5aa83a", 0.04], [0.16, "#e88a8a", 0.05], [0.21, "#f2c23a", 0.04], [0.27, "#e8c48a", 0.08]] as const) { const sh = new THREE.Shape(); sh.moveTo(-0.28, -0.28); sh.lineTo(0.28, -0.28); sh.lineTo(-0.28, 0.28); sh.lineTo(-0.28, -0.28); const geo = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false }); add(h, new THREE.Mesh(geo, M(c, 0.7)), [0, y, 0], [-Math.PI / 2, 0, sx > 0 ? Math.PI : 0]); } };
+    half(-1); half(1);
+  },
+  watermelon: (g) => {
+    const sh = new THREE.Shape(); sh.absarc(0, 0, 0.55, 0, Math.PI, false); sh.lineTo(0.55, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 18 }); add(g, new THREE.Mesh(geo, M("#3a8a3a", 0.6)), [0, 0, -0.08]);
+    const sh2 = new THREE.Shape(); sh2.absarc(0, 0, 0.47, 0, Math.PI, false); sh2.lineTo(0.47, 0);
+    add(g, new THREE.Mesh(new THREE.ExtrudeGeometry(sh2, { depth: 0.18, bevelEnabled: false, curveSegments: 18 }), M("#f2f2d0", 0.6)), [0, 0, -0.09]);
+    const sh3 = new THREE.Shape(); sh3.absarc(0, 0, 0.42, 0, Math.PI, false); sh3.lineTo(0.42, 0);
+    add(g, new THREE.Mesh(new THREE.ExtrudeGeometry(sh3, { depth: 0.2, bevelEnabled: false, curveSegments: 18 }), M("#e8384a", 0.5)), [0, 0, -0.1]);
+    for (let i = 0; i < 7; i++) { const a = 0.3 + i * 0.4, d = 0.22 + (i % 2) * 0.08; S(g, 0.025, M("#1a1a1a", 0.3), [Math.cos(a) * d, Math.sin(a) * d, 0.105], [0.7, 1.2, 0.4], 6); }
+  },
+  milkshake: (g, o) => {
+    const glass = new THREE.MeshStandardMaterial({ color: "#e8f2f8", roughness: 0.05, transparent: true, opacity: 0.45 });
+    C(g, 0.26, 0.18, 0.8, glass, [0, 0.4, 0]); C(g, 0.245, 0.17, 0.7, M(o.color ?? "#f6b2c8", 0.5), [0, 0.38, 0]);
+    for (let k = 0; k < 3; k++) S(g, 0.24 - k * 0.07, M("#fbf8f2", 0.5), [0, 0.82 + k * 0.1, 0], [1, 0.55, 1]);
+    S(g, 0.06, M("#d8202a", 0.3), [0, 1.08, 0]); tube(g, [0.06, 0.5, 0], [0.18, 1.35, -0.06], 0.03, M("#e84a4a", 0.5));
+  },
+  apple: (g, o) => { S(g, 0.26, M(o.color ?? "#d8282a", 0.35), [0, 0.25, 0], [1, 0.92, 1], 16); C(g, 0.02, 0.02, 0.14, M("#5a3a22"), [0, 0.53, 0]); B(g, [0.12, 0.02, 0.07], M("#4a9a3a"), [0.07, 0.56, 0], [0, 0, 0.4]); },
+};
+
+// ---------------------------------------------------------------- cars (face +z, wheels flagged for rolling)
+type CarSpec = { len: number; wid: number; body: number; ride: number; cab: [number, number, number]; cabH: number; wheel: number; color: string; roof?: string };
+const wheel = (g: THREE.Group, r: number, w: number, pos: V3, hub = "#c8c8cc") => {
+  const spin = new THREE.Group(); spin.position.set(...pos); spin.userData.wheel = r; g.add(spin);
+  C(spin, r, r, w, M("#1a1a1c", 0.85), [0, 0, 0], [0, 0, Math.PI / 2], 18);
+  for (const sx of [-1, 1]) { C(spin, r * 0.55, r * 0.55, 0.04, M(hub, 0.3, 0.6), [sx * (w / 2 + 0.01), 0, 0], [0, 0, Math.PI / 2], 14); for (let k = 0; k < 5; k++) B(spin, [0.05, r * 0.9, 0.12], M(shade(hub, 0.7), 0.4, 0.5), [sx * (w / 2 + 0.03), 0, 0], [(k / 5) * Math.PI * 2, 0, 0]); }
+  return spin;
+};
+const glassM = () => M("#2a3a4a", 0.08, 0.6);
+const car = (g: THREE.Group, s: CarSpec, o: Opts) => {
+  const body = M(s.color, 0.35, 0.25), trim = M("#2a2a2e", 0.5), chrome = M("#c8c8cc", 0.25, 0.8);
+  const y0 = s.ride, hw = s.wid / 2;
+  B(g, [s.wid, s.body, s.len], body, [0, y0 + s.body / 2, 0]);                                         // lower body
+  // cabin: [rear z, front z, roof inset]
+  const [cz0, cz1, inset] = s.cab, cl = cz1 - cz0, cy = y0 + s.body + s.cabH / 2;
+  B(g, [s.wid - inset, s.cabH, cl], M(s.roof ?? s.color, 0.35, 0.25), [0, cy, (cz0 + cz1) / 2]);
+  // windows: windscreen, rear, sides (split by a pillar)
+  B(g, [s.wid - inset - 0.3, s.cabH * 0.72, 0.04], glassM(), [0, cy + 0.05, cz1 + 0.01]); B(g, [s.wid - inset - 0.3, s.cabH * 0.68, 0.04], glassM(), [0, cy + 0.05, cz0 - 0.01]);
+  for (const sx of [-1, 1]) { const x = sx * ((s.wid - inset) / 2 + 0.01); B(g, [0.04, s.cabH * 0.68, cl - 0.5], glassM(), [x, cy + 0.05, (cz0 + cz1) / 2]); B(g, [0.06, s.cabH * 0.7, 0.18], M(s.roof ?? s.color, 0.35, 0.25), [x, cy + 0.05, (cz0 + cz1) / 2 + cl * 0.05]); }
+  // doors and handles, side trim
+  for (const sx of [-1, 1]) { const x = sx * (hw + 0.01); B(g, [0.03, s.body * 0.85, 0.04], trim, [x, y0 + s.body * 0.55, (cz0 + cz1) / 2 + cl * 0.05]); B(g, [0.03, s.body * 0.85, 0.04], trim, [x, y0 + s.body * 0.55, cz1 - 0.1]);
+    for (const z of [cz1 - 0.6, (cz0 + cz1) / 2 - cl * 0.15]) B(g, [0.06, 0.08, 0.36], chrome, [x + sx * 0.02, y0 + s.body * 0.8, z]);
+    B(g, [0.04, 0.12, s.len - 1.2], trim, [x, y0 + 0.25, 0]);
+    B(g, [0.3, 0.22, 0.3], M(s.color, 0.35, 0.25), [sx * (hw + 0.15), y0 + s.body + 0.15, cz1 - 0.25]); }   // mirrors
+  // front: grille, headlights, bumper, plate; back: tail lights, bumper, plate
+  const fz = s.len / 2, lit = o.lights ? 2.4 : 0;
+  B(g, [s.wid * 0.45, s.body * 0.35, 0.05], trim, [0, y0 + s.body * 0.5, fz + 0.02]);
+  for (let k = 0; k < 3; k++) B(g, [s.wid * 0.43, 0.04, 0.06], chrome, [0, y0 + s.body * (0.4 + k * 0.1), fz + 0.04]);
+  for (const sx of [-1, 1]) { B(g, [0.7, 0.32, 0.06], M("#fff6d8", 0.2, 0, lit || 0.15), [sx * (hw - 0.55), y0 + s.body * 0.62, fz + 0.02]); B(g, [0.55, 0.26, 0.06], M("#e82a2a", 0.3, 0, o.lights ? 2.0 : 0.25), [sx * (hw - 0.45), y0 + s.body * 0.62, -fz - 0.02]); }
+  for (const z of [fz + 0.12, -fz - 0.12]) B(g, [s.wid + 0.1, 0.32, 0.24], trim, [0, y0 + 0.2, z]);
+  for (const z of [fz + 0.25, -fz - 0.25]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.28), M("#f2f0e4", 0.5)); pl.position.set(0, y0 + 0.45, z); pl.rotation.y = z < 0 ? Math.PI : 0; g.add(pl); }
+  // wheels in arches
+  const wz = s.len / 2 - s.wheel - 0.6;
+  // wheels stand a little proud of the body sides, as on a toy car, under a dark wheel-arch lip
+  for (const sz of [-1, 1]) { for (const sx of [-1, 1]) { wheel(g, s.wheel, 0.6, [sx * (hw + 0.02), s.wheel, sz * wz]); B(g, [0.5, 0.16, s.wheel * 2.4], M("#1a1a1c", 0.7), [sx * (hw + 0.05), s.wheel * 2 + 0.1, sz * wz]); } }
+  if (o.lights) { const l = new THREE.SpotLight("#fff2d0", 60, 30, 0.5, 0.6, 1.4); l.position.set(0, y0 + s.body * 0.6, fz + 0.3); l.target.position.set(0, 0, fz + 12); g.add(l, l.target); }
+  return { top: y0 + s.body + s.cabH, cab: s.cab };
+};
+const CARS: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  sedan: (g, o) => { car(g, { len: 11, wid: 4.6, body: 1.5, ride: 0.6, cab: [-2.6, 2.0, 0.5], cabH: 1.6, wheel: 1.0, color: o.color ?? "#3a6ac8" }, o); },
+  hatchback: (g, o) => { car(g, { len: 9, wid: 4.4, body: 1.5, ride: 0.6, cab: [-3.7, 1.6, 0.5], cabH: 1.7, wheel: 0.95, color: o.color ?? "#e8a82a" }, o); },
+  sportsCar: (g, o) => { const c = o.color ?? "#d8202a"; car(g, { len: 11, wid: 4.8, body: 1.1, ride: 0.4, cab: [-2.2, 1.2, 0.8], cabH: 1.15, wheel: 0.95, color: c }, o);
+    B(g, [4.4, 0.12, 0.8], M("#1a1a1c", 0.4), [0, 2.55, -5.0]); for (const sx of [-1, 1]) B(g, [0.15, 0.95, 0.4], M("#1a1a1c", 0.4), [sx * 1.6, 2.0, -5.0]);   // spoiler
+    for (const sx of [-1, 1]) B(g, [0.5, 0.04, 6], M(o.color2 ?? "#f2f2f2", 0.4), [sx * 0.6, 1.51, 1.2]); },
+  pickup: (g, o) => { const col = o.color ?? "#2a7a5a"; car(g, { len: 12.5, wid: 4.8, body: 1.8, ride: 0.9, cab: [-0.6, 2.8, 0.4], cabH: 1.8, wheel: 1.15, color: col }, o);
+    const bm = M(col, 0.35, 0.25); for (const sx of [-1, 1]) B(g, [0.2, 0.9, 5.4], bm, [sx * 2.3, 3.15, -3.4]); B(g, [4.8, 0.9, 0.2], bm, [0, 3.15, -6.15]); B(g, [4.4, 0.1, 5.4], M("#2a2a2e"), [0, 2.71, -3.4]); },
+  suv: (g, o) => { car(g, { len: 12, wid: 5, body: 1.9, ride: 0.9, cab: [-5.2, 2.6, 0.3], cabH: 1.9, wheel: 1.15, color: o.color ?? "#4a4a52" }, o);
+    for (const sx of [-1, 1]) B(g, [0.15, 0.15, 7.2], M("#c8c8cc", 0.3, 0.7), [sx * 2.0, 4.78, -1.3]); },
+  taxi: (g, o) => { const t = car(g, { len: 11, wid: 4.6, body: 1.5, ride: 0.6, cab: [-2.6, 2.0, 0.5], cabH: 1.6, wheel: 1.0, color: o.color ?? "#f2c418" }, o);
+    const sign = canvasTex(128, 32, (c) => { c.fillStyle = "#fff8e0"; c.fillRect(0, 0, 128, 32); c.fillStyle = "#1a1a1a"; c.font = "bold 24px sans-serif"; c.textAlign = "center"; c.fillText("TAXI", 64, 25); });
+    B(g, [1.6, 0.45, 0.6], new THREE.MeshStandardMaterial({ map: sign, emissive: new THREE.Color("#fff"), emissiveMap: sign, emissiveIntensity: o.lights ? 1.2 : 0.2 }), [0, t.top + 0.22, -0.3]);
+    for (const sx of [-1, 1]) { const ck = canvasTex(256, 16, (c) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? "#1a1a1a" : "#f2f2f2"; c.fillRect(i * 16, 0, 16, 8); c.fillStyle = i % 2 ? "#f2f2f2" : "#1a1a1a"; c.fillRect(i * 16, 8, 16, 8); } }); const m = new THREE.Mesh(new THREE.PlaneGeometry(8, 0.3), new THREE.MeshStandardMaterial({ map: ck })); m.position.set(sx * 2.32, 1.55, 0); m.rotation.y = sx * Math.PI / 2; g.add(m); } },
+  police: (g, o, r) => { const t = car(g, { len: 11, wid: 4.6, body: 1.5, ride: 0.6, cab: [-2.6, 2.0, 0.5], cabH: 1.6, wheel: 1.0, color: o.color ?? "#f2f2f2", roof: "#f2f2f2" }, o);
+    for (const sx of [-1, 1]) B(g, [0.04, 1.2, 4.6], M(o.color2 ?? "#1a2a5a", 0.35, 0.25), [sx * 2.32, 1.35, 1.0]);
+    const on = o.lights ? 3 : 0.3; B(g, [3, 0.25, 0.6], M("#2a2a2e"), [0, t.top + 0.12, -0.4]); B(g, [1.3, 0.35, 0.55], M("#e8202a", 0.3, 0, on), [-0.75, t.top + 0.35, -0.4]); B(g, [1.3, 0.35, 0.55], M("#2a5ae8", 0.3, 0, on), [0.75, t.top + 0.35, -0.4]); void r; },
+  van: (g, o) => { const col = o.color ?? "#f2f2f2"; car(g, { len: 12, wid: 5, body: 2.2, ride: 0.8, cab: [-5.8, 3.4, 0.2], cabH: 2.6, wheel: 1.1, color: col }, o);
+    for (const sx of [-1, 1]) B(g, [0.04, 0.4, 9], M(o.color2 ?? "#2a6ac8", 0.4), [sx * 2.52, 2.4, -1]); },
+  schoolBus: (g, o) => { const col = o.color ?? "#f2b818", bm = M(col, 0.4, 0.2), trim = M("#1a1a1c", 0.6);
+    B(g, [5.2, 4.6, 20], bm, [0, 3.3, -1.5]); B(g, [5.0, 2.2, 3.2], bm, [0, 2.1, 10.1]);   // body + hood
+    for (const sx of [-1, 1]) { for (let k = 0; k < 7; k++) B(g, [0.05, 1.5, 2.2], glassM(), [sx * 2.61, 4.4, 6.5 - k * 2.6]); for (const y of [2.3, 3.4]) B(g, [0.06, 0.18, 20], trim, [sx * 2.61, y, -1.5]); }
+    B(g, [4.6, 1.8, 0.05], glassM(), [0, 4.6, 8.76]); B(g, [5.2, 0.3, 0.3], trim, [0, 1.05, 11.8]); B(g, [5.2, 0.3, 0.3], trim, [0, 1.05, -11.6]);
+    const sign = canvasTex(256, 40, (c) => { c.fillStyle = col; c.fillRect(0, 0, 256, 40); c.fillStyle = "#1a1a1a"; c.font = "bold 30px sans-serif"; c.textAlign = "center"; c.fillText("SCHOOL BUS", 128, 32); });
+    const sm = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.6), new THREE.MeshStandardMaterial({ map: sign })); sm.position.set(0, 5.9, 8.77); g.add(sm);
+    for (const sx of [-1, 1]) { B(g, [0.6, 0.6, 0.06], M("#fff6d8", 0.2, 0, o.lights ? 2.4 : 0.15), [sx * 1.9, 2.2, 11.72]); B(g, [0.5, 0.5, 0.06], M("#e82a2a", 0.3, 0, o.lights ? 2 : 0.25), [sx * 2.0, 2.4, -11.52]); B(g, [0.5, 0.5, 0.06], M("#e8382a", 0.3, 0, o.lights ? 1.4 : 0.3), [sx * 1.6, 5.5, 8.78]); }
+    B(g, [0.08, 0.9, 0.9], M("#d8202a", 0.4), [-2.7, 3.2, 7.3]);   // stop arm
+    for (const z of [7.6, -7]) for (const sx of [-1, 1]) wheel(g, 1.2, 0.7, [sx * 2.65, 1.2, z]); },
+  iceCreamTruck: (g, o) => { const col = o.color ?? "#f2f2f2"; car(g, { len: 13, wid: 5, body: 2.0, ride: 0.8, cab: [-6.3, 3.8, 0.2], cabH: 3.0, wheel: 1.1, color: col }, o);
+    const side = canvasTex(256, 128, (c) => { c.fillStyle = "#f6b2c8"; c.fillRect(0, 0, 256, 128); c.fillStyle = "#3a2a2a"; c.fillRect(30, 30, 130, 60); c.fillStyle = "#fff"; c.font = "bold 22px sans-serif"; c.fillText("ICE CREAM", 150, 118); for (let i = 0; i < 8; i++) { c.fillStyle = ["#5ac8e8", "#f2f2f2"][i % 2]; c.fillRect(i * 32, 0, 32, 14); } });
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), new THREE.MeshStandardMaterial({ map: side, roughness: 0.6 })); m.position.set(sx * 2.52, 3.3, -1.2); m.rotation.y = sx * Math.PI / 2; g.add(m); }
+    const cone = new THREE.Group(); g.add(cone); cone.position.set(0, 5.6, -1.5); FOOD.iceCream(cone, { color: "#f6c2d8", color2: "#7a4a2e" }, () => 0.5); cone.scale.setScalar(2.6); },
+};
+
+// ---------------------------------------------------------------- bicycles (face +z; 1 stud ~ 35 cm, wheels 2 studs across)
+const bikeWheel = (g: THREE.Group, r: number, pos: V3, tyre = "#1a1a1c", spokes = 12, rim = "#c8c8cc") => {
+  const spin = new THREE.Group(); spin.position.set(...pos); spin.userData.wheel = r; g.add(spin);
+  add(spin, new THREE.Mesh(new THREE.TorusGeometry(r - 0.06, 0.08, 8, 28), M(tyre, 0.85)), [0, 0, 0], [0, Math.PI / 2, 0]);
+  add(spin, new THREE.Mesh(new THREE.TorusGeometry(r - 0.15, 0.03, 6, 28), M(rim, 0.3, 0.7)), [0, 0, 0], [0, Math.PI / 2, 0]);
+  for (let k = 0; k < spokes; k++) { const a = (k / spokes) * Math.PI * 2; tube(spin, [0, 0, 0], [0, Math.sin(a) * (r - 0.15), Math.cos(a) * (r - 0.15)], 0.012, M(rim, 0.3, 0.7)); }
+  C(spin, 0.09, 0.09, 0.22, M("#5a5a60", 0.4, 0.6), [0, 0, 0], [0, 0, Math.PI / 2], 10);
+  return spin;
+};
+type BikeSpec = { r: number; wb: number; color: string; seatH: number; barH: number; low?: boolean; basket?: boolean; train?: boolean; fat?: boolean };
+const bike = (g: THREE.Group, s: BikeSpec, z0 = 0) => {
+  const fm = M(s.color, 0.35, 0.4), metal = M("#9a9aa0", 0.3, 0.7), dark = M("#1a1a1c", 0.6);
+  const rear: V3 = [0, s.r, z0 - s.wb / 2], front: V3 = [0, s.r, z0 + s.wb / 2];
+  bikeWheel(g, s.r, rear, "#1a1a1c", s.fat ? 0 : 12); bikeWheel(g, s.r, front, "#1a1a1c", s.fat ? 0 : 12);
+  if (s.fat) for (const w of [rear, front]) { for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; tube(g, w, [0, w[1] + Math.sin(a) * (s.r - 0.15), w[2] + Math.cos(a) * (s.r - 0.15)], 0.05, M(s.color, 0.35, 0.4)); } }
+  const crank: V3 = [0, s.r * 0.85, z0 - s.wb * 0.05], seatTop: V3 = [0, s.seatH, z0 - s.wb * 0.2], head: V3 = [0, s.barH - 0.35, z0 + s.wb * 0.36];
+  const t = s.fat ? 0.09 : 0.065;
+  tube(g, crank, seatTop, t, fm);                                        // seat tube
+  tube(g, s.low ? [0, s.r * 0.95, crank[2] + 0.2] : seatTop.map((v, i) => (i === 1 ? v - 0.25 : v)) as V3, head, t, fm);   // top tube (dropped on a step-through)
+  tube(g, crank, [0, head[1] - 0.25, head[2]], t, fm);                    // down tube
+  tube(g, crank, rear, t * 0.8, fm); tube(g, [0, seatTop[1] - 0.25, seatTop[2]], rear, t * 0.8, fm);   // chain and seat stays
+  tube(g, [0, head[1] + 0.25, head[2] - 0.05], front, t * 0.9, fm);       // fork
+  tube(g, head, [0, s.barH, head[2] - 0.15], t, metal);                   // stem
+  tube(g, [-0.75, s.barH, head[2] - 0.2], [0.75, s.barH, head[2] - 0.2], 0.05, metal);
+  for (const sx of [-1, 1]) C(g, 0.07, 0.07, 0.4, dark, [sx * 0.85, s.barH, head[2] - 0.2], [0, 0, Math.PI / 2], 8);
+  B(g, [0.42, 0.14, 0.8], dark, [0, s.seatH + 0.08, seatTop[2] - 0.05]);  // saddle
+  C(g, 0.33, 0.33, 0.05, metal, crank, [0, 0, Math.PI / 2], 16); for (const sx of [-1, 1]) { B(g, [0.06, 0.06, 0.6], metal, [sx * 0.2, crank[1], crank[2]], [sx * 0.9, 0, 0]); B(g, [0.3, 0.06, 0.18], dark, [sx * 0.32, crank[1] + sx * 0.23, crank[2] + sx * 0.18]); }
+  tube(g, [0.12, crank[1] + 0.33, crank[2]], [0.12, rear[1] + 0.12, rear[2]], 0.02, dark); tube(g, [0.12, crank[1] - 0.33, crank[2]], [0.12, rear[1] - 0.12, rear[2]], 0.02, dark);  // chain
+  if (s.basket) { const bk = M("#b8884a", 0.9); B(g, [1.1, 0.7, 0.8], bk, [0, s.barH - 0.2, head[2] + 0.55]); for (let k = 0; k < 4; k++) B(g, [1.12, 0.04, 0.82], M("#8a6234", 0.9), [0, s.barH - 0.45 + k * 0.17, head[2] + 0.55]); }
+  if (s.train) for (const sx of [-1, 1]) { tube(g, [sx * 0.1, s.r, rear[2]], [sx * 0.75, s.r * 0.6, rear[2] - 0.1], 0.04, metal); bikeWheel(g, s.r * 0.4, [sx * 0.8, s.r * 0.4, rear[2] - 0.1], "#f2f2f2", 6); }
+  // reflector and bell
+  B(g, [0.25, 0.18, 0.05], M("#e82a2a", 0.3, 0, 0.3), [0, seatTop[1] - 0.15, seatTop[2] - 0.25]);
+  C(g, 0.1, 0.1, 0.08, M("#c8c8cc", 0.2, 0.8), [0.45, s.barH + 0.08, head[2] - 0.2], [0, 0, 0], 10);
+};
+const BIKES: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  bike: (g, o) => bike(g, { r: 1.0, wb: 3.4, color: o.color ?? "#2a8ae8", seatH: 2.55, barH: 2.75 }),
+  bmx: (g, o) => bike(g, { r: 0.75, wb: 2.6, color: o.color ?? "#e8382a", seatH: 1.75, barH: 2.4, fat: true }),
+  cruiser: (g, o) => bike(g, { r: 1.0, wb: 3.6, color: o.color ?? "#7ad8c8", seatH: 2.5, barH: 2.9, low: true, basket: true }),
+  kidsBike: (g, o) => bike(g, { r: 0.6, wb: 2.0, color: o.color ?? "#f26ab8", seatH: 1.55, barH: 1.9, train: true, low: true }),
+  tandem: (g, o) => { bike(g, { r: 1.0, wb: 3.4, color: o.color ?? "#f2a82a", seatH: 2.55, barH: 2.75 }, 1.0); const fm = M(o.color ?? "#f2a82a", 0.35, 0.4);
+    tube(g, [0, 0.85, -0.6], [0, 0.85, -2.6], 0.065, fm); tube(g, [0, 0.85, -2.6], [0, 2.55, -3.0], 0.065, fm); B(g, [0.42, 0.14, 0.8], M("#1a1a1c", 0.6), [0, 2.63, -3.05]);
+    tube(g, [0, 2.3, -3.0], [0, 2.3, -1.0], 0.06, fm); tube(g, [-0.5, 2.6, -2.4], [0.5, 2.6, -2.4], 0.05, M("#9a9aa0", 0.3, 0.7)); tube(g, [0, 2.3, -2.4], [0, 2.6, -2.4], 0.05, M("#9a9aa0", 0.3, 0.7));
+    bikeWheel(g, 1.0, [0, 1.0, -3.9]); tube(g, [0, 0.85, -2.6], [0, 1.0, -3.9], 0.05, fm); tube(g, [0, 2.3, -3.0], [0, 1.0, -3.9], 0.05, fm);
+    C(g, 0.33, 0.33, 0.05, M("#9a9aa0", 0.3, 0.7), [0, 0.85, -2.6], [0, 0, Math.PI / 2], 16); },
+  tricycle: (g, o) => { const fm = M(o.color ?? "#e8382a", 0.35, 0.4), metal = M("#9a9aa0", 0.3, 0.7);
+    bikeWheel(g, 0.75, [0, 0.75, 1.0], "#1a1a1c", 10); for (const sx of [-1, 1]) bikeWheel(g, 0.45, [sx * 0.9, 0.45, -0.9], "#1a1a1c", 8);
+    tube(g, [-0.9, 0.45, -0.9], [0.9, 0.45, -0.9], 0.07, metal); tube(g, [0, 0.45, -0.9], [0, 1.6, 0.75], 0.08, fm); tube(g, [0, 1.6, 0.75], [0, 0.75, 1.0], 0.07, fm);
+    tube(g, [0, 1.6, 0.75], [0, 2.0, 0.6], 0.06, metal); tube(g, [-0.6, 2.0, 0.6], [0.6, 2.0, 0.6], 0.05, metal); for (const sx of [-1, 1]) C(g, 0.07, 0.07, 0.3, M("#f2f2f2"), [sx * 0.68, 2.0, 0.6], [0, 0, Math.PI / 2], 8);
+    B(g, [0.6, 0.16, 0.7], M("#1a1a1c", 0.6), [0, 1.25, -0.35]); B(g, [1.4, 0.1, 0.7], fm, [0, 0.62, -1.35]);
+    for (const sx of [-1, 1]) B(g, [0.25, 0.06, 0.15], M("#1a1a1c"), [sx * 0.3, 0.75 + sx * 0.1, 1.0]); },
+};
+
+// a plain table to serve food on (top at 2.8, 7 x 3.4): color = wood, color2 = a tablecloth
+const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> = {
+  table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
+    if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
+      B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
+};
+
+export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES) };
+const ALL = { ...FOOD, ...CARS, ...BIKES, ...FURNITURE };
+
+export function buildObject(kind: string, o: Opts = {}, seed = 1) {
+  const make = ALL[kind];
+  if (!make) throw new Error(`objects: unknown kind "${kind}". Known: ${Object.keys(ALL).join(", ")}`);
+  const g = new THREE.Group();
+  make(g, o, rng(seed * 31 + 7));
+  g.traverse((x) => { if ((x as THREE.Mesh).isMesh) { x.castShadow = true; x.receiveShadow = true; } });
+  return g;
+}
+
+type Key = { f: number; pos: number[]; yaw?: number };
+vfx.add("objects", (p, seed) => {
+  mats.clear(); // a shot's materials are freed with the shot
+  const root = new THREE.Group();
+  const movers: ((f: number) => void)[] = [];
+  ((p.items ?? []) as any[]).forEach((it, i) => {
+    const g = buildObject(it.kind, { color: it.color, color2: it.color2, lights: it.lights, plate: it.plate }, seed * 13 + i * 977 + (it.seed ?? 0));
+    const holder = new THREE.Group(); holder.add(g); root.add(holder);
+    holder.scale.setScalar(it.scale ?? 1);
+    const P = (v: number[]): V3 => (v.length === 2 ? [v[0], 0, v[1]] : [v[0], v[1], v[2]]);
+    const place = (pos: V3, yawRad: number) => { holder.position.set(...pos); holder.rotation.y = yawRad; };
+    const yaw0 = THREE.MathUtils.degToRad(it.yaw ?? 0);
+    place(P(it.pos ?? [0, 0, 0]), yaw0);
+    const keys = (it.keys ?? []) as Key[];
+    if (keys.length > 1) {
+      const wheels: THREE.Object3D[] = []; g.traverse((x) => { if (x.userData.wheel) wheels.push(x); });
+      movers.push((f) => {
+        let dist = 0, pos = P(keys[0].pos), yaw = keys[0].yaw !== undefined ? THREE.MathUtils.degToRad(keys[0].yaw) : yaw0;
+        for (let k = 1; k < keys.length; k++) {
+          const a = keys[k - 1], b = keys[k], pa = P(a.pos), pb = P(b.pos), u = b.f === a.f ? 1 : Math.min(1, Math.max(0, (f - a.f) / (b.f - a.f)));
+          const dx = pb[0] - pa[0], dz = pb[2] - pa[2], len = Math.hypot(dx, dz);
+          if (u > 0 || k === 1) yaw = b.yaw !== undefined ? THREE.MathUtils.degToRad((a.yaw ?? b.yaw) + (b.yaw - (a.yaw ?? b.yaw)) * u) : len > 0.001 ? Math.atan2(dx, dz) : yaw;
+          pos = [pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u, pa[2] + dz * u]; dist += len * u;
+          if (u < 1) break;
+        }
+        place(pos, yaw);
+        const sc = it.scale ?? 1;
+        for (const w of wheels) w.rotation.x = dist / (w.userData.wheel * sc);
+      });
+    }
+  });
+  return { object: root, update: (f: number) => { for (const m of movers) m(f); } };
+});
