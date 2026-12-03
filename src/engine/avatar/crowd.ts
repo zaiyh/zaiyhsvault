@@ -19,11 +19,11 @@ const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a",
 export const MOODS: Record<string, string[]> = {
   // wider sets (2026-12-03, zaiyh: "most background characters have the same expressions at the same time"):
   // every member now picks its own faces from these, changes them on its own clock and looks its own way
-  calm: ["happyArcs", "neutralTalk", "dotSmile", "blank", "bigHappy", "smug", "mouthSmall", "eyesClosedTalk", "deadpan"],
-  worried: ["worried", "blank", "nervous", "neutralTalk", "mouthSmall", "hollowShock", "deadpan"],
-  panic: ["scream", "worried", "hollowShock", "nervous", "blank", "grittedAngry", "mouthSmall"],
-  cheer: ["bigHappy", "laugh", "happyArcs", "dotSmile", "smug", "eyesClosedTalk"],
-  stunned: ["blank", "hollowShock", "worried", "mouthSmall", "deadpan", "nervous"],
+  calm: ["happyArcs", "neutralTalk", "dotSmile", "blank", "bigHappy", "smug", "mouthSmall", "eyesClosedTalk", "deadpan", "grin", "catSmile", "thinking", "suspicious", "sleepy", "proud"],
+  worried: ["worried", "blank", "nervous", "neutralTalk", "mouthSmall", "hollowShock", "deadpan", "awkward", "holdingTears", "suspicious", "surprised"],
+  panic: ["scream", "worried", "hollowShock", "nervous", "blank", "grittedAngry", "mouthSmall", "shocked", "crying", "squeeze"],
+  cheer: ["bigHappy", "laugh", "happyArcs", "dotSmile", "smug", "eyesClosedTalk", "grin", "starstruck", "wink", "proud", "catSmile"],
+  stunned: ["blank", "hollowShock", "worried", "mouthSmall", "deadpan", "nervous", "shocked", "surprised", "dizzy"],
 };
 
 // ---- shirt detail. Patterns are drawn in light grey on near-white, so each member's instance colour tints them:

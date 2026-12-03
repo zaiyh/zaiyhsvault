@@ -49,6 +49,41 @@ const add = (grp: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, p
   return m;
 };
 
+
+// ---------------------------------------------------------------- helpers for style pack 2 (2026-12-03)
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const UP = new THREE.Vector3(0, 1, 0);
+/** a round rope (loc, cornrow) from a to b */
+const rope = (grp: THREE.Group, mat: THREE.Material, a: THREE.Vector3, b: THREE.Vector3, r: number, sides = 6) => {
+  const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, d.length(), sides), mat);
+  m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(UP, d.normalize()); m.castShadow = true; grp.add(m); return m;
+};
+/** a plaited braid along a polyline: overlapping lumps that alternate left and right */
+const braid = (grp: THREE.Group, mat: THREE.Material, pts: THREE.Vector3[], r: number, step = 0.13) => {
+  const curve = new THREE.CatmullRomCurve3(pts), n = Math.max(3, Math.round(curve.getLength() / step));
+  for (let k = 0; k <= n; k++) {
+    const p = curve.getPoint(k / n), tg = curve.getTangent(k / n), side = new THREE.Vector3().crossVectors(tg, V(0, 0, 1)).normalize();
+    if (side.lengthSq() < 0.01) side.set(1, 0, 0);
+    const lump = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (1 - (k / n) * 0.3), 0), mat);
+    lump.position.copy(p).addScaledVector(side, (k % 2 ? 1 : -1) * r * 0.35); lump.scale.set(1, 0.8, 0.8); lump.castShadow = true; grp.add(lump);
+  }
+};
+/** a point on the scalp: angle around (0 = front, 90 = character's left), height on the head; pushed out by `out` */
+const scalp = (deg: number, y: number, out = 0.04) => {
+  const r = (y <= 0.92 ? 0.6 : Math.sqrt(Math.max(0, 0.6 * 0.6 - ((y - 0.92) / 0.28) ** 2 * 0.36))) + out;
+  return V(Math.sin((deg * Math.PI) / 180) * r, y, Math.cos((deg * Math.PI) / 180) * r);
+};
+/** a speckled hair material for tight textures (fades, flat tops, puffs) */
+const speckled = (color: string, rough = 0.95) => {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g2 = c.getContext("2d")!;
+  g2.fillStyle = color; g2.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 1400; i++) { g2.fillStyle = i % 3 ? `rgba(0,0,0,${0.12 + (i % 5) * 0.04})` : "rgba(255,255,255,0.08)"; g2.fillRect((i * 37) % 128, (i * 91) % 128, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+  return new THREE.MeshStandardMaterial({ map: t, roughness: rough, flatShading: true });
+};
+const tieM = (color = "#f2efe8") => new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+const darkOf = (color: string, k = 0.35) => "#" + new THREE.Color(color).multiplyScalar(k).getHexString();
+
 export const buildHair = (style: HairStyle, color: string) => {
   const grp = new THREE.Group();
   if (style === "bald") return grp;
@@ -220,6 +255,142 @@ export const buildHair = (style: HairStyle, color: string) => {
         for (let k = 0; k < 2; k++) lock(grp, mat, [sx * 0.62, 1.0 - k * 0.2, 0.15 - k * 0.2], 178, sx * 6, 0.45, 0.2, 0.55);  // side layers over the ears
       }
       for (let i = 0; i < 5; i++) lock(grp, mat, [-0.44 + i * 0.22, 1.0, -0.5], 182 + jit(i, 5) * 10, 180, 0.55, 0.24, 0.55);   // back layers to the nape
+      break;
+    }
+    // ------------------------------------------------ style pack 2 (2026-12-03). Hair that falls below the shoulders goes
+    // in front of the chest (z > 0.62) or down the back (z < -0.58) so that it never cuts through the torso.
+    case "pixie": { // W: a short cropped cut, a soft fringe swept to one side, tapered at the nape
+      add(grp, cap(R + 0.02, 0.44, 12), mat, [0, 0.88, -0.02]);
+      for (let i = 0; i < 6; i++) lock(grp, mat, [-0.36 + i * 0.13, 1.16 - i * 0.01, 0.36], 128 + i * 3, -40 + jit(i, 1) * 8, 0.34 - i * 0.02, 0.24, 0.45, 15);
+      for (let i = 0; i < 7; i++) lock(grp, mat, [-0.36 + i * 0.12, 0.92, -0.5], 168 + jit(i, 2) * 8, 180 + (i - 3) * 10, 0.24, 0.2, 0.45);
+      for (const sx of [-1, 1]) { lock(grp, mat, [sx * 0.6, 0.98, 0.12], 172, sx * 80, 0.28, 0.2, 0.45); lock(grp, mat, [sx * 0.6, 0.98, -0.18], 170, sx * 100, 0.26, 0.2, 0.45); }
+      for (let i = 0; i < 6; i++) lock(grp, mat, [-0.25 + i * 0.1, 1.26, -0.05 + jit(i, 3) * 0.2], 70 + jit(i, 4) * 20, 150 + i * 12, 0.26, 0.22, 0.45);
+      break;
+    }
+    case "wolfCut": { // unisex: a choppy, shaggy crown, a short curtain fringe, long layers at the nape
+      add(grp, cap(R + 0.04, 0.5, 12), mat, [0, 0.88, 0]);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * 360 + jit(i, 1) * 20; lock(grp, mat, [Math.sin((a * Math.PI) / 180) * 0.3, 1.3, Math.cos((a * Math.PI) / 180) * 0.3 - 0.05], 55 + jit(i, 2) * 30, a, 0.34 + jit(i, 3) * 0.1, 0.22, 0.5); }
+      for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) lock(grp, mat, [sx * (0.08 + i * 0.15), 1.16, 0.42 - i * 0.04], 158 - i * 4, sx * (20 + i * 15), 0.3, 0.22, 0.5, sx * -12);
+      for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) lock(grp, mat, [sx * 0.64, 0.98 - k * 0.16, 0.18 - k * 0.22], 172 - k * 6, sx * (70 + k * 25), 0.42, 0.22, 0.5, sx * 20);
+      for (let i = 0; i < 7; i++) lock(grp, mat, [-0.45 + i * 0.15, 0.85 - Math.abs(i - 3) * 0.03, -0.52], 176 + jit(i, 5) * 10, 180 + (i - 3) * 12, 0.75 + jit(i, 6) * 0.15, 0.24, 0.5);
+      break;
+    }
+    case "locs": { // M/W: shoulder-length locs all round (not over the face), gathered loosely, with a few gold cuffs
+      add(grp, cap(R + 0.03, 0.48, 14), mat, [0, 0.88, 0]);
+      const cuff = new THREE.MeshStandardMaterial({ color: "#d8b048", roughness: 0.3, metalness: 0.6 });
+      for (let i = 0; i < 20; i++) {
+        const a = -150 + (i / 19) * 300; if (Math.abs(a) < 48) continue;  // leave the face open
+        const top = scalp(a, 1.02, 0.06), back = Math.abs(a) > 100;
+        const mid = V(top.x * 1.12, 0.45, back ? top.z - 0.05 : top.z * 1.1);
+        const end = V(mid.x * 1.02, back ? -0.35 : 0.12, back ? Math.min(mid.z, -0.62) : mid.z);
+        rope(grp, mat, top, mid, 0.075); rope(grp, mat, mid, end, 0.07);
+        if (i % 5 === 2) { const c = rope(grp, cuff, mid.clone().lerp(end, 0.45), mid.clone().lerp(end, 0.6), 0.09, 8); c.castShadow = false; }
+      }
+      for (let i = 0; i < 5; i++) { const a = -40 + i * 20; rope(grp, mat, scalp(a, 1.0, 0.05), scalp(a * 1.4 + (a >= 0 ? 60 : -60), 1.22, 0.02), 0.075); } // front locs swept back over the top
+      break;
+    }
+    case "manBun": { // M: shaved sides, the top combed back into a bun at the crown
+      shell(grp, darkOf(color, 0.4));
+      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.55, flatShading: true });
+      add(grp, new THREE.SphereGeometry(0.62, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.45), smooth, [0, 0.96, -0.02], [-0.15, 0, 0], [0.78, 0.6, 1.02]);
+      for (const x of [-0.18, 0, 0.18]) add(grp, new THREE.CylinderGeometry(0.045, 0.045, 0.9, 6), smooth, [x, 1.26, 0.0], [Math.PI / 2 - 0.35, 0, 0]);
+      const bun = add(grp, new THREE.IcosahedronGeometry(0.26, 1), smooth, [0, 1.28, -0.42]); bun.scale.set(1, 0.85, 0.9);
+      add(grp, new THREE.CylinderGeometry(0.15, 0.17, 0.08, 10), tieM("#1a1a1a"), [0, 1.2, -0.34], [0.9, 0, 0]);
+      break;
+    }
+    case "quiff": { // M: short sides and a tall front swept up and back
+      shell(grp, darkOf(color, 0.55));
+      add(grp, cap(R - 0.02, 0.4, 12), mat, [0, 0.94, -0.06], [-0.1, 0, 0], [0.82, 1, 1]);
+      for (let i = 0; i < 5; i++) lock(grp, mat, [-0.26 + i * 0.13, 1.1, 0.32], 22 + jit(i, 1) * 10, jit(i, 2) * 20, 0.55 - Math.abs(i - 2) * 0.06, 0.3, 0.5, 0);
+      for (let i = 0; i < 4; i++) lock(grp, mat, [-0.2 + i * 0.13, 1.42, 0.25], 120, 180 + jit(i, 3) * 10, 0.5, 0.28, 0.5);   // rolling back over the top
+      for (let i = 0; i < 5; i++) lock(grp, mat, [-0.24 + i * 0.12, 1.3, -0.15], 125, 180, 0.4, 0.26, 0.5);
+      break;
+    }
+    case "cornrows": { // M/W: tight braided rows from the hairline over the head to the nape
+      shell(grp, darkOf(color, 0.6));
+      const rowM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(1.6).getHexString() === "000000" ? "#2a1a12" : "#" + new THREE.Color(color).lerp(new THREE.Color("#5a3a28"), 0.35).getHexString(), roughness: 0.45, flatShading: true });
+      for (let r = -3; r <= 3; r++) {
+        const x = r * 0.15, pts: THREE.Vector3[] = [];
+        for (let k = 0; k <= 12; k++) {
+          const ph = 0.62 + (k / 12) * 2.0, y = 0.62 + Math.sin(ph) * 0.6, rz = Math.sqrt(Math.max(0, 0.66 * 0.66 - x * x * 1.1));
+          pts.push(V(x * (1 - 0.15 * Math.sin(ph)), Math.min(y, 1.24), Math.cos(ph) * rz));
+        }
+        for (let k = 0; k < pts.length - 1; k++) { const l = rope(grp, rowM, pts[k], pts[k + 1], 0.068, 5); l.scale.x = 1.3; }
+      }
+      break;
+    }
+    case "sideBraid": { // W: long hair swept to one side into a thick braid lying over the front of the left shoulder
+      add(grp, cap(R + 0.04, 0.5, 12), mat, [0, 0.88, 0], [0, 0, 0.1]);
+      for (let i = 0; i < 5; i++) lock(grp, mat, [-0.36 + i * 0.16, 1.18, 0.38], 140 + i * 3, 60 - jit(i, 1) * 10, 0.4, 0.24, 0.5, 10);   // fringe swept to her left
+      for (let i = 0; i < 7; i++) lock(grp, mat, [-0.5 + i * 0.16, 0.95, -0.5 + Math.abs(i - 3) * 0.03], 160 + i * 2, 180 - 35 - i * 4, 0.75 - i * 0.04, 0.26, 0.5, 15); // swept round to the braid
+      braid(grp, mat, [V(0.55, 0.62, -0.25), V(0.72, 0.25, 0.25), V(0.66, -0.25, 0.72), V(0.6, -1.0, 0.74)], 0.2);
+      add(grp, new THREE.CylinderGeometry(0.1, 0.1, 0.1, 10), tieM("#e84a6a"), [0.6, -1.05, 0.74]);
+      for (let k = 0; k < 3; k++) lock(grp, mat, [0.6, -1.1, 0.74], 180 + (k - 1) * 15, 90, 0.3, 0.14, 0.6);                             // the tuft
+      lock(grp, mat, [-0.58, 0.95, 0.2], 176, -10, 0.55, 0.2, 0.5);                                                                     // a wisp by the right cheek
+      break;
+    }
+    case "halfUp": { // W: long straight hair down the back, the top half tied into a small bun, face-framing pieces
+      add(grp, cap(R + 0.04, 0.5, 12), mat, [0, 0.88, 0]);
+      add(grp, box, mat, [0, 0.98, 0.5], [0, 0, 0], [0.8, 0.14, 0.12]);
+      for (let i = 0; i < 7; i++) lock(grp, mat, [-0.5 + i * 0.167, 0.95, -0.56], 180 + jit(i, 1) * 6, 180, 1.12 + jit(i, 2) * 0.12, 0.26, 0.5);
+      add(grp, box, mat, [0, 0.4, -0.6], [0.02, 0, 0], [1.3, 1.1, 0.12]);
+      for (const sx of [-1, 1]) lock(grp, mat, [sx * 0.62, 1.0, 0.25], 180, 0, 0.75, 0.2, 0.5, sx * 6);                                  // face-framing pieces
+      const bun = add(grp, new THREE.IcosahedronGeometry(0.22, 1), mat, [0, 1.22, -0.5]); bun.scale.set(1, 0.85, 0.85);
+      add(grp, new THREE.CylinderGeometry(0.13, 0.15, 0.07, 10), tieM("#f2efe8"), [0, 1.15, -0.42], [1.0, 0, 0]);
+      break;
+    }
+    case "bigCurls": { // W: a big cloud of long spiral curls past the shoulders
+      add(grp, cap(R + 0.06, 0.5, 12), mat, [0, 0.88, 0]);
+      const curl = new THREE.IcosahedronGeometry(0.17, 0);
+      for (let i = 0; i < 18; i++) { const a = -160 + (i / 17) * 320; if (Math.abs(a) < 40) continue; const p = scalp(a, 1.05 + jit(i, 1) * 0.15, 0.14); add(grp, new THREE.IcosahedronGeometry(0.22, 0), mat, [p.x, p.y, p.z]); }
+      for (let i = 0; i < 8; i++) add(grp, new THREE.IcosahedronGeometry(0.2, 0), mat, [-0.4 + i * 0.115, 1.3 + jit(i, 2) * 0.06, 0.1 - Math.abs(i - 3.5) * 0.05]);
+      for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) add(grp, curl, mat, [sx * (0.74 + jit(k, 3) * 0.06), 0.85 - k * 0.2, 0.0 - k * 0.12]);     // down the sides to the shoulders
+      for (let c = 0; c < 7; c++) for (let k = 0; k < 6; k++) add(grp, curl, mat, [-0.6 + c * 0.2 + (k % 2) * 0.08, 0.95 - k * 0.24, -0.62 - (k % 2) * 0.06]);  // down the back
+      break;
+    }
+    case "crownBraid": { // W: a braid wrapped round the head like a crown, soft wisps at the temples
+      add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.88, 0]);
+      const pts: THREE.Vector3[] = [];
+      for (let k = 0; k <= 24; k++) { const a = (k / 24) * Math.PI * 2; pts.push(V(Math.sin(a) * 0.62, 1.04 + Math.cos(a) * 0.05 + (Math.cos(a) > 0 ? 0.04 : -0.06), Math.cos(a) * 0.62)); }
+      braid(grp, mat, pts, 0.15, 0.1);
+      for (const sx of [-1, 1]) lock(grp, mat, [sx * 0.58, 0.98, 0.32], 176, sx * 10, 0.42, 0.13, 0.5, sx * 10);
+      add(grp, new THREE.SphereGeometry(0.06, 8, 6), tieM("#f2e08a"), [0.45, 1.12, 0.45]);                                              // a little flower pin
+      break;
+    }
+    case "flatTop": { // M: a high-top fade: tall, square-topped, faded short at the sides
+      shell(grp, darkOf(color, 0.6));
+      const sp = speckled(color);
+      add(grp, new THREE.CylinderGeometry(0.6, 0.62, 0.46, 20), sp, [0, 1.24, -0.03], [0, 0, 0], [1, 1, 0.96]);
+      add(grp, new THREE.CylinderGeometry(0.54, 0.6, 0.08, 20), sp, [0, 1.5, -0.03], [0, 0, 0], [1, 1, 0.96]);
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; add(grp, new THREE.IcosahedronGeometry(0.1, 0), sp, [Math.sin(a) * 0.55, 1.5, Math.cos(a) * 0.53 - 0.03]); } // soft, textured top edge
+      add(grp, box, sp, [0, 1.04, 0.52], [0, 0, 0], [0.95, 0.12, 0.1]);                                                               // a sharp line-up at the front
+      break;
+    }
+    case "sleekLong": { // W: glossy, very long straight hair with a middle part, down the back and over both shoulders
+      const gloss = new THREE.MeshStandardMaterial({ color, roughness: 0.3, flatShading: false });
+      add(grp, new THREE.SphereGeometry(0.67, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), gloss, [0, 0.86, 0], [0, 0, 0], [1, 0.75, 1.02]);
+      add(grp, box, darkOf(color, 0.4) ? new THREE.MeshStandardMaterial({ color: darkOf(color, 0.5) }) : gloss, [0, 1.28, 0.2], [0, 0, 0], [0.025, 0.02, 0.5]); // the part
+      add(grp, box, gloss, [0, 0.0, -0.63], [0.02, 0, 0], [1.34, 2.1, 0.14]);                                                        // down the back
+      const groove = new THREE.MeshStandardMaterial({ color: darkOf(color, 0.55), roughness: 0.4 });
+      for (let i = 0; i < 6; i++) add(grp, box, groove, [-0.5 + i * 0.2, 0.05, -0.705], [0.02, 0, 0], [0.025, 1.9, 0.02]);            // strands
+      for (let i = 0; i < 7; i++) lock(grp, gloss, [-0.6 + i * 0.2, -1.0, -0.63], 180, 180, 0.2 + (i % 2) * 0.08, 0.2, 0.5);          // tapered ends
+      for (const sx of [-1, 1]) {
+        add(grp, box, gloss, [sx * 0.64, 0.68, 0.06], [0, 0, 0], [0.12, 0.62, 0.9]);                                                  // over the ears
+        add(grp, box, gloss, [sx * 0.55, -0.55, 0.66], [0.04, 0, 0], [0.34, 1.3, 0.12]);                                                // in front of the shoulders
+        add(grp, box, gloss, [sx * 0.6, 0.2, 0.5], [0.85, 0, 0], [0.3, 0.12, 0.62]);                                                    // over the shoulder edge
+      }
+      break;
+    }
+    case "afroPuffs": { // W: a centre part and two big fluffy puffs at the sides of the head
+      const sp = speckled(color, 1);
+      add(grp, cap(R + 0.03, 0.44, 14), sp, [0, 0.88, 0]);
+      add(grp, box, new THREE.MeshStandardMaterial({ color: darkOf(color, 0.5) }), [0, 1.3, 0.1], [0, 0, 0], [0.03, 0.02, 0.6]);
+      for (const sx of [-1, 1]) {
+        const puff = add(grp, new THREE.IcosahedronGeometry(0.48, 1), sp, [sx * 0.72, 1.22, -0.08]); puff.scale.set(1, 0.95, 0.95);
+        for (let k = 0; k < 6; k++) add(grp, new THREE.IcosahedronGeometry(0.16, 0), sp, [sx * (0.72 + Math.cos(k) * 0.4), 1.22 + Math.sin(k * 1.3) * 0.36, -0.08 + Math.sin(k) * 0.3]);
+        add(grp, new THREE.CylinderGeometry(0.22, 0.26, 0.1, 12), tieM("#e8c84a"), [sx * 0.44, 1.12, -0.06], [0, 0, sx * 0.9]);
+      }
+      add(grp, box, sp, [0, 0.98, 0.52], [0, 0, 0], [0.95, 0.1, 0.1]);
       break;
     }
     case "beanie": // H11

@@ -8,8 +8,8 @@ import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
 import { buildHeadJewelry, buildTorsoJewelry } from "./jewelry";
-import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
-import { buildBodyGear, buildHeadGear, buildLegGear, buildSkirt, hoodUp } from "./gear";
+import { armSide, headTexture, legSide, sleeveBase, torsoFront, torsoSide } from "./outfits";
+import { buildArmGear, buildBodyGear, buildHeadGear, buildLegGear, buildSkirt, hoodUp } from "./gear";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -50,19 +50,22 @@ export class Avatar {
     torso.position.y = 3;
     this.lean.add(torso);
 
-    const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
+    const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? sleeveBase(outfit.torso) }), hand = mat({ color: skin });
     const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    // the outer face of each limb can differ (track stripes, a sleeve pocket)
+    const armOut = mat({ map: armSide(outfit, skin, true) }), legOut = mat({ map: legSide(outfit, skin, true) });
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
       this.shoulder[s].position.set(sx * 1, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
-      const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
+      const arm = shadow(new THREE.Mesh(LIMB, [sx > 0 ? armOut : armM, sx > 0 ? armM : armOut, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
       this.shoulder[s].add(arm);
+      const ag = buildArmGear(def, s); ag.position.set(sx * 0.5, -1, 0); this.shoulder[s].add(ag);
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
-      const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
+      const leg = shadow(new THREE.Mesh(LEG, [sx > 0 ? legOut : legM, sx > 0 ? legM : legOut, legTop, sole, legM, legM]));
       leg.position.y = -1;
       this.hip[s].add(leg);
       this.hip[s].add(buildLegGear(def, s));
@@ -92,7 +95,8 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts);
+    // the character's own face features (lashes, freckles, iris...) go with every drawing
+    this.headMat.map = headTexture(this.def.skin, name, this.def.face ? { ...opts, feat: this.def.face } : opts);
     this.headMat.needsUpdate = true;
   }
 

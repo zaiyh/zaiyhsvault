@@ -28,6 +28,11 @@ export const actorSpec = z.object({
   look: z.tuple([z.number(), z.number()]).optional(),
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
+  /** face animations (added 2026-12-03): overlays tears | stream | sweat | blush | gloom | vein | sparkles, and
+   *  eyeRoll | glance | lookAround | shiver | wink | chatter | sleepy; from local frame f (default 0) to `to` (default: the end) */
+  faceFx: z.array(z.object({ type: z.enum(["tears", "stream", "sweat", "blush", "gloom", "vein", "sparkles", "eyeRoll", "glance", "lookAround", "shiver", "wink", "chatter", "sleepy"]), f: z.number().optional(), to: z.number().optional() }).strict()).optional(),
+  /** how the mouth moves while talking: normal (default) | shout | whisper | smile | nervous */
+  talkStyle: z.enum(["normal", "shout", "whisper", "smile", "nervous"]).optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear", "lantern", "umbrella"]).optional(),

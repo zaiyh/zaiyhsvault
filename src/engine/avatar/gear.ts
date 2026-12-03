@@ -77,6 +77,71 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(0.87, 0.3, 0.3), d, [0.55, 2.45, 0.67]);                     // flap
     put(g, B(0.12, 0.12, 0.05), M("#c8b070", 0.35, 0.6), [0.55, 2.3, 0.83]);
   }
+  // ---------------------------------------------------------------- outfit pack 2 (2026-12-03)
+  if (t.kind === "bomber") { // a thick ribbed collar ring
+    const ring = put(g, new THREE.TorusGeometry(0.68, 0.11, 8, 20), M(t.trim ?? darker(t.color, 0.6), 0.9), [0, 4.02, -0.02], [Math.PI / 2, 0, 0]);
+    ring.scale.set(1, 0.74, 1);
+  }
+  if (t.kind === "denim" || t.kind === "tracksuit") { // standing collar (fleece on the denim jacket)
+    const m = M(t.kind === "denim" ? t.collar ?? "#efe4d0" : t.color, t.kind === "denim" ? 1 : 0.7);
+    put(g, B(1.5, 0.3, 0.14), m, [0, 4.12, -0.38]);
+    for (const sx of [-1, 1]) put(g, B(0.14, 0.3, 0.8), m, [sx * 0.72, 4.12, 0.02]);
+    if (t.kind === "denim") for (const sx of [-1, 1]) put(g, B(0.46, 0.08, 0.4), m, [sx * 0.5, 4.04, 0.38], [0.45, 0, sx * -0.25]);
+  }
+  if (t.kind === "blazer" || t.kind === "waistcoat" || t.kind === "labCoat") for (const sx of [-1, 1]) put(g, B(0.3, 0.16, 0.5), M(t.kind === "labCoat" ? t.inner : t.shirt), [sx * 0.35, 4.03, 0.18], [0, 0, sx * 0.15]);
+  if (t.kind === "waistcoat") { // 3D bow tie
+    const m = M(t.bow, 0.6);
+    for (const sx of [-1, 1]) put(g, new THREE.ConeGeometry(0.16, 0.3, 4), m, [sx * 0.15, 3.9, 0.56], [0, 0, sx * Math.PI / 2]);
+    put(g, B(0.1, 0.12, 0.1), m, [0, 3.9, 0.58]);
+  }
+  if (t.kind === "chef") { // neckerchief knotted at the front over a standing band
+    const m = M(t.scarf ?? "#c83a2a", 0.85);
+    put(g, B(1.6, 0.22, 1.08), M(t.color, 0.8), [0, 4.06, 0]);
+    put(g, B(1.4, 0.16, 1.1), m, [0, 3.95, 0]);
+    put(g, new THREE.ConeGeometry(0.2, 0.42, 4), m, [0, 3.72, 0.56], [Math.PI, Math.PI / 4, 0]);
+  }
+  if (t.kind === "labCoat") { // lapels over the chest
+    const m = M(darker(t.color, 0.94), 0.8);
+    for (const sx of [-1, 1]) put(g, B(0.34, 0.9, 0.05), m, [sx * 0.42, 3.6, 0.53], [0, 0, sx * -0.38]);
+  }
+  if (gear.cape) {
+    const c = gear.cape, m = M(c.color, 0.85), lin = M(c.lining ?? darker(c.color, 0.6), 0.85);
+    const back = new THREE.Group(); back.position.set(0, 4.08, -0.58); back.rotation.x = 0.07; g.add(back);
+    put(back, B(2.35, 3.3, 0.07), m, [0, -1.65, -0.04]);                 // cape, hanging from the shoulders
+    put(back, B(2.25, 3.2, 0.03), lin, [0, -1.62, 0.02]);                // lining on the inside
+    for (let i = 0; i < 4; i++) put(back, B(0.05, 3.0, 0.05), M(darker(c.color, 0.75)), [-0.84 + i * 0.56, -1.7, -0.09]); // folds
+    put(g, B(2.3, 0.14, 0.62), m, [0, 4.07, -0.28]);                     // mantle over the shoulders
+    const cl = M(c.clasp ?? "#d8b84a", 0.3, 0.7);
+    for (const sx of [-1, 1]) put(g, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 12), cl, [sx * 0.62, 3.96, 0.53], [Math.PI / 2, 0, 0]);
+    put(g, B(1.1, 0.04, 0.04), cl, [0, 3.93, 0.55]);
+  }
+  if (gear.apron) {
+    const m = M(gear.apron, 0.9), d = M(darker(gear.apron, 0.8), 0.9);
+    put(g, B(1.5, 2.6, 0.05), m, [0, 2.55, 0.54]);                       // bib down over the thighs
+    put(g, B(2.06, 0.12, 1.06), d, [0, 2.75, 0]);                        // waist tie
+    for (const sx of [-1, 1]) strap(g, d, [sx * 0.7, 3.85], [sx * 0.45, 4.05], 0.12, 0.3);
+    put(g, B(0.9, 0.42, 0.04), d, [0, 2.2, 0.58]);                       // front pocket
+    put(g, B(0.04, 0.42, 0.05), m, [0, 2.2, 0.6]);
+  }
+  if (gear.lanyard) {
+    const m = M(gear.lanyard, 0.8);
+    strap(g, m, [-0.42, 4.0], [0, 3.05], 0.09, 0.53); strap(g, m, [0.42, 4.0], [0, 3.05], 0.09, 0.53);
+    put(g, B(0.46, 0.6, 0.03), M("#f2f2ee", 0.6), [0, 2.76, 0.56]);
+    put(g, B(0.46, 0.14, 0.035), m, [0, 2.99, 0.565]);
+    put(g, B(0.18, 0.2, 0.035), M("#9aa4b4", 0.6), [-0.1, 2.72, 0.567]);  // photo
+    for (const y of [2.76, 2.68]) put(g, B(0.14, 0.025, 0.035), M("#6a6a6a"), [0.12, y, 0.567]);
+  }
+  return g;
+};
+
+/** parts on one arm (arm space: box centre, y -1..1, front +z) */
+export const buildArmGear = (def: CharacterDef, side: "L" | "R") => {
+  const g = new THREE.Group(), gear = def.gear ?? {};
+  if (gear.watch && side === "L") {
+    put(g, B(1.05, 0.18, 1.05), M("#2a2a2e", 0.6), [0, -0.62, 0]);
+    put(g, new THREE.CylinderGeometry(0.2, 0.2, 0.08, 16), M(gear.watch, 0.25, 0.7), [0.53, -0.62, 0], [0, 0, Math.PI / 2]);
+    put(g, new THREE.CylinderGeometry(0.15, 0.15, 0.085, 16), M("#f2f0e8", 0.3), [0.54, -0.62, 0], [0, 0, Math.PI / 2]);
+  }
   return g;
 };
 
@@ -104,6 +169,10 @@ export const buildHeadGear = (def: CharacterDef) => {
       put(g, new THREE.CylinderGeometry(0.17, 0.17, 0.14, 16), M("#3a3634", 0.5), [sx * 0.22, 1.02, 0.6], [Math.PI / 2 - 0.3, 0, 0]);
       put(g, new THREE.CylinderGeometry(0.13, 0.13, 0.15, 16), lens, [sx * 0.22, 1.03, 0.62], [Math.PI / 2 - 0.3, 0, 0]);
     }
+  }
+  if (gear.headband) { // a band round the forehead, over the hair
+    const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);
+    (hb.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
   }
   if (gear.glasses) {
     const m = M(gear.glasses, 0.4, 0.3);
@@ -160,7 +229,30 @@ export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, B(1.14, 0.14, 1.32), d, [0, -1.95, 0.12]);                             // sole
     put(g, B(0.3, 0.3, 0.06), d, [0, -0.86, -0.56]);                              // pull tab at the back
     put(g, B(0.04, 0.5, 0.5), M(darker(shoe, 1.25), 0.2), [sx * 0.55, -1.5, 0.15]); // side shine
-  } else if (legs.style === "cargo") {
+  } else if (legs.shoeStyle === "hightop") {
+    put(g, B(1.04, 0.78, 1.18), M(shoe, 0.7), [0, -1.6, 0.08]);
+    put(g, B(1.08, 0.14, 1.26), M(sole, 0.6), [0, -1.94, 0.1]);
+    put(g, B(1.06, 0.2, 0.22), M(sole, 0.6), [0, -1.84, 0.62]);              // toe cap
+    put(g, B(1.08, 0.12, 1.1), M(darker(shoe, 0.7), 0.8), [0, -1.22, 0.02]); // padded ankle collar
+    for (let i = 0; i < 5; i++) put(g, B(0.5, 0.04, 0.05), M(sole, 0.6), [0, -1.32 - i * 0.1, 0.62 - i * 0.0], [0, 0, 0]); // laces up the front
+    put(g, new THREE.CylinderGeometry(0.17, 0.17, 0.04, 14), M(sole, 0.5), [sx * 0.53, -1.45, -0.1], [0, 0, Math.PI / 2]); // ankle patch
+  } else if (legs.shoeStyle === "sandal") {
+    const m = M(shoe, 0.7);
+    put(g, B(1.06, 0.12, 1.24), M(darker(shoe, 0.75), 0.8), [0, -1.95, 0.1]);
+    for (const z of [0.15, 0.45]) put(g, B(1.06, 0.07, 0.14), m, [0, -1.86, z]);
+    put(g, B(1.04, 0.07, 1.04), m, [0, -1.72, 0]);
+  } else if (legs.shoeStyle === "loafer") {
+    const m = M(shoe, 0.35);
+    put(g, B(1.02, 0.3, 1.2), m, [0, -1.82, 0.1]);
+    put(g, B(1.06, 0.1, 1.26), M(darker(shoe, 0.5), 0.7), [0, -1.95, 0.11]);
+    put(g, B(1.04, 0.06, 0.24), M(darker(shoe, 0.7), 0.4), [0, -1.67, 0.3]);  // saddle strap
+    put(g, B(0.26, 0.065, 0.06), M("#1a1410"), [0, -1.67, 0.3]);               // its slot
+  } else if (legs.shoeStyle === "clog") {
+    put(g, B(1.06, 0.42, 1.2), M(shoe, 0.6), [0, -1.72, 0.1]);
+    put(g, B(1.1, 0.2, 1.28), M("#b8844a", 0.7), [0, -1.92, 0.12]);
+    put(g, B(1.08, 0.2, 0.3), M(shoe, 0.6), [0, -1.78, 0.62]);
+  }
+  if (legs.style === "cargo") {
     const m = M(darker(legs.color, 0.88), 0.85);
     put(g, B(0.1, 0.55, 0.6), m, [sx * 0.52, -0.95, 0]);
     put(g, B(0.12, 0.16, 0.62), M(darker(legs.color, 0.75)), [sx * 0.53, -0.7, 0]);
@@ -168,10 +260,60 @@ export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
   return g;
 };
 
-/** a skirt flaring out from the waist (static: it hides the tops of the legs) */
+
+/** cloth for 3D skirts: base colour, optional print, soft vertical folds (or crisp pleats) and a stitched hem */
+const skirtCloth = (color: string, opts: { print?: string; color2?: string; pleats?: number; stripe?: string } = {}) => {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 256; const x = c.getContext("2d")!;
+  x.fillStyle = color; x.fillRect(0, 0, 512, 256);
+  const c2 = opts.color2 ?? "#f2efe8";
+  if (opts.print === "dots") { x.fillStyle = c2; for (let y = 10; y < 256; y += 32) for (let u = (y / 32) % 2 ? 16 : 0; u < 512; u += 32) { x.beginPath(); x.arc(u, y, 5, 0, Math.PI * 2); x.fill(); } }
+  if (opts.print === "gingham") { x.globalAlpha = 0.45; x.fillStyle = c2; for (let i = 0; i < 32; i++) { x.fillRect(i * 32, 0, 16, 256); } for (let i = 0; i < 16; i++) x.fillRect(0, i * 32, 512, 16); x.globalAlpha = 1; }
+  if (opts.print === "flowers") for (let y = 18; y < 256; y += 44) for (let u = (y / 44) % 2 ? 22 : 0; u < 512; u += 44) {
+    x.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; x.beginPath(); x.arc(u + Math.cos(a) * 6, y + Math.sin(a) * 6, 4.5, 0, Math.PI * 2); x.fill(); }
+    x.fillStyle = "#f2c83a"; x.beginPath(); x.arc(u, y, 3.5, 0, Math.PI * 2); x.fill();
+  }
+  const n = opts.pleats ?? 12;
+  for (let i = 0; i < n; i++) { // a fold: dark on one side, light on the other
+    const u = (i / n) * 512, w = 512 / n, gd = x.createLinearGradient(u, 0, u + w, 0);
+    if (opts.pleats) { gd.addColorStop(0, "rgba(255,255,255,0.12)"); gd.addColorStop(0.85, "rgba(0,0,0,0.05)"); gd.addColorStop(1, "rgba(0,0,0,0.35)"); }
+    else { gd.addColorStop(0, "rgba(0,0,0,0)"); gd.addColorStop(0.5, "rgba(0,0,0,0.16)"); gd.addColorStop(0.75, "rgba(255,255,255,0.1)"); gd.addColorStop(1, "rgba(0,0,0,0)"); }
+    x.fillStyle = gd; x.fillRect(u, 0, w, 256);
+  }
+  if (opts.stripe) { x.fillStyle = opts.stripe; x.fillRect(0, 200, 512, 8); x.fillRect(0, 60, 512, 5); }
+  x.save(); x.setLineDash([6, 5]); x.strokeStyle = "rgba(0,0,0,0.3)"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 244); x.lineTo(512, 244); x.stroke(); x.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide });
+};
+/** a skirt flaring out from the waist (static: it hides the tops of the legs). Also the long skirt of a dress, a pleated
+ *  school skirt, a tunic's flaps and a lab coat's tails (added 2026-12-03). */
 export const buildSkirt = (def: CharacterDef) => {
-  const g = new THREE.Group();
-  if (def.outfit.legs.style !== "skirt") return g;
+  const g = new THREE.Group(), t = def.outfit.torso;
+  if (t.kind === "dress") {
+    const geo = new THREE.CylinderGeometry(1.1, 1.65, 1.6, 16, 1, true); geo.scale(1, 1, 0.62);
+    put(g, geo, skirtCloth(t.color, { print: t.pattern, color2: t.color2, pleats: undefined }), [0, 1.3, 0]);
+    const hem = new THREE.CylinderGeometry(1.66, 1.68, 0.14, 16, 1, true); hem.scale(1, 1, 0.62);
+    (put(g, hem, M(t.sash ?? darker(t.color, 0.7), 0.85), [0, 0.55, 0]).material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    return g;
+  }
+  if (t.kind === "tunic") { // flaps over the hips with a trimmed hem
+    const m = M(t.color, 0.85), tr = M(t.trim, 0.8);
+    for (const z of [0.54, -0.54]) { put(g, B(2.04, 0.75, 0.06), m, [0, 1.66, z]); put(g, B(2.06, 0.1, 0.07), tr, [0, 1.32, z]); }
+    for (const sx of [-1, 1]) { put(g, B(0.06, 0.75, 1.1), m, [sx * 1.03, 1.66, 0]); put(g, B(0.07, 0.1, 1.12), tr, [sx * 1.04, 1.32, 0]); }
+  }
+  if (t.kind === "labCoat") { // the coat's tails to above the knee, open at the front
+    const m = M(t.color, 0.8);
+    put(g, B(2.06, 1.15, 0.06), m, [0, 1.45, -0.54]);
+    for (const sx of [-1, 1]) { put(g, B(0.62, 1.15, 0.06), m, [sx * 0.72, 1.45, 0.54]); put(g, B(0.06, 1.15, 1.1), m, [sx * 1.04, 1.45, 0]); }
+    put(g, B(0.08, 1.15, 0.07), M(darker(t.color, 0.85)), [0, 1.45, -0.56]);  // back vent
+  }
+  const legs = def.outfit.legs;
+  if (legs.style === "pleated") { // a short pleated skirt (school uniform): 16 crisp pleats
+    const geo = new THREE.CylinderGeometry(1.08, 1.4, 0.95, 16, 1, true); geo.scale(1, 1, 0.6);
+    put(g, geo, skirtCloth(legs.color, { pleats: 16, stripe: legs.stripe }), [0, 1.6, 0]);
+    put(g, B(2.04, 0.14, 1.04), M(legs.color, 0.85), [0, 2.06, 0]);                         // waistband
+    return g;
+  }
+  if (legs.style !== "skirt") return g;
   const m = M(def.outfit.legs.color, 0.85);
   const geo = new THREE.CylinderGeometry(0.8, 1.25, 1.2, 4, 1, true).rotateY(Math.PI / 4);
   geo.scale(1.4, 1, 0.82);
