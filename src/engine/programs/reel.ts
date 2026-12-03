@@ -18,6 +18,7 @@ import { hash01 } from "../core/rng";
 import { ANIMATED_EYES, evalFaceFx, TALK_STYLES, type FaceOpts } from "../avatar/faces";
 import { buildLantern, HANG, lanternSmoke, VENT } from "../props/lantern";
 import { buildUmbrella } from "../props/umbrella";
+import { buildObject } from "../props/objects";
 
 /** a number, or keys [{ f, v }] interpolated linearly (held before the first and after the last key) */
 const numOrKeys = (v: number | { f: number; v: number }[] | undefined, f: number, dflt: number) => {
@@ -113,6 +114,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       av.handAnchor("R").add(pivot);
       umbrella = { pivot, u };
     }
+    // an object (food, a toy) held upright in the right hand, just in front of the fist
+    let item: THREE.Group | null = null;
+    if (a.prop === "item" && a.item) {
+      const g = buildObject(a.item.kind, { color: a.item.color, color2: a.item.color2, plate: false }, index * 31 + 3);
+      g.scale.setScalar(a.item.scale ?? 1); g.position.set(0, -0.2, 0.45);
+      item = new THREE.Group(); item.add(g); av.handAnchor("R").add(item);
+    }
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -139,7 +147,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
       (lantern as any).refresh = () => off.copy(ventNow());
     }
-    return { av, a, at, blob, path, lantern, umbrella };
+    return { av, a, at, blob, path, lantern, umbrella, item };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -200,6 +208,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         um.u.setOpen(numOrKeys(a.umbrella?.open, local, 1));
         um.u.setFlip(numOrKeys(a.umbrella?.flip, local, 0));
       }
+      const it = actors[ai].item;
+      if (it) { av.root.updateMatrixWorld(true); it.parent!.getWorldQuaternion(qa); it.quaternion.copy(qa.invert()).multiply(qb.setFromAxisAngle(Y, heading)); }
       const exprName = a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", spec = EXPRESSIONS[exprName];
       const o: FaceOpts = { ...evalFaceFx(a.faceFx ?? [], k) };
       if (mouth) o.mouth = mouth;
