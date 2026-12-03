@@ -15,7 +15,7 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
-import type { Mouth } from "../avatar/faces";
+import { ANIMATED_EYES, evalFaceFx, TALK_STYLES, type FaceOpts } from "../avatar/faces";
 import { buildLantern, HANG, lanternSmoke, VENT } from "../props/lantern";
 import { buildUmbrella } from "../props/umbrella";
 
@@ -36,7 +36,6 @@ import { buildPracticals } from "../looks/practicals";
 import type { PostParams } from "../post/pipeline";
 
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
-const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
@@ -171,6 +170,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
+      const TALK = TALK_STYLES[a.talkStyle ?? "normal"];                // mouth shapes cycled while a word is spoken, 3 frames each
       const mouth = word ? TALK[(Math.floor((k - word[0]) / 3) + (word[1] - word[0] > 9 ? 0 : 1)) % TALK.length] : undefined;
       if (word && k - word[0] < 3) pose.headPitch = (pose.headPitch ?? 0) + 4;   // a small nod on each word
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
@@ -200,7 +200,14 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         um.u.setOpen(numOrKeys(a.umbrella?.open, local, 1));
         um.u.setFlip(numOrKeys(a.umbrella?.flip, local, 0));
       }
-      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+      const exprName = a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", spec = EXPRESSIONS[exprName];
+      const o: FaceOpts = { ...evalFaceFx(a.faceFx ?? [], k) };
+      if (mouth) o.mouth = mouth;
+      if (blink && !o.eyes && !o.wink) o.blink = true;
+      if (a.look && !o.look) o.look = a.look;
+      // overlays and special eyes (stars, hearts, spirals, teary) move on an 8-step loop, 3 frames a step
+      if (o.fx?.length || spec.fx?.length || ANIMATED_EYES.includes(spec.eyes)) o.phase = Math.floor((k + ai * 5) / 3) % 8;
+      av.setExpression(exprName, Object.keys(o).length ? o : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);
     post.live!.frame = start + local;

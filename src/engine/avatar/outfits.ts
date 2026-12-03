@@ -114,6 +114,34 @@ const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
   if (p.kind === "sweater") knit(g, S, S, p.color);
   if (p.kind === "puffer") quilt(g, S, S);
   if (p.kind === "overalls") { g.fillStyle = p.denim; g.fillRect(0, 0.55 * S, S, 0.45 * S); }
+  // ---- outfit pack 2 (2026-12-03)
+  if (p.kind === "denim") twill(g, S, S);
+  if (p.kind === "dress") pattern(g, S, S, p.pattern ?? "plain", p.color2 ?? "#f2efe8");
+  if (p.kind === "jersey") { // mesh dots and side panels
+    for (let y = 4; y < S; y += 10) for (let x = (y / 10) % 2 ? 5 : 0; x < S; x += 10) { g.fillStyle = DARK(0.07); g.fillRect(x, y, 3, 3); }
+  }
+  if (p.kind === "tracksuit") { const gd = g.createLinearGradient(0, 0, S, 0); gd.addColorStop(0, LIGHT(0.0)); gd.addColorStop(0.3, LIGHT(0.08)); gd.addColorStop(0.5, LIGHT(0)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // a nylon sheen
+  if (p.kind === "bomber") { const gd = g.createLinearGradient(0, 0, S, S); gd.addColorStop(0, LIGHT(0.14)); gd.addColorStop(0.4, LIGHT(0)); gd.addColorStop(0.7, LIGHT(0.1)); gd.addColorStop(1, DARK(0.1)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // satin sheen
+};
+/** denim twill: fine diagonal lines and a faded middle */
+const twill = (g: CanvasRenderingContext2D, w: number, h: number) => {
+  for (let y = -w; y < h; y += 4) { g.strokeStyle = LIGHT(0.06); g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w); g.stroke(); }
+  const fade = g.createRadialGradient(w / 2, h * 0.55, 4, w / 2, h * 0.55, w * 0.5); fade.addColorStop(0, LIGHT(0.12)); fade.addColorStop(1, LIGHT(0)); g.fillStyle = fade; g.fillRect(0, 0, w, h);
+};
+/** printed fabric patterns */
+const pattern = (g: CanvasRenderingContext2D, w: number, h: number, kind: string, c2: string) => {
+  if (kind === "dots") { g.fillStyle = c2; for (let y = 0; y < h + 20; y += 0.1 * w) for (let x = ((y / (0.1 * w)) % 2) * 0.05 * w; x < w; x += 0.1 * w) { g.beginPath(); g.arc(x, y, 0.016 * w, 0, Math.PI * 2); g.fill(); } }
+  if (kind === "gingham") { g.globalAlpha = 0.45; g.fillStyle = c2; for (let i = 0; i < 12; i++) { g.fillRect((i / 6) * w, 0, w / 12, h); g.fillRect(0, (i / 6) * h, w, h / 12); } g.globalAlpha = 1; }
+  if (kind === "flowers") for (let y = 0.06 * h; y < h; y += 0.16 * h) for (let x = ((y / (0.16 * h)) % 2) * 0.08 * w + 0.04 * w; x < w; x += 0.16 * w) {
+    g.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(a) * 0.022 * w, y + Math.sin(a) * 0.022 * w, 0.016 * w, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = "#f2c83a"; g.beginPath(); g.arc(x, y, 0.012 * w, 0, Math.PI * 2); g.fill();
+  }
+};
+const button = (g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) => {
+  g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  g.fillStyle = DARK(0.35); g.beginPath(); g.arc(x, y + r * 0.2, r * 0.9, 0, Math.PI); g.fill();
+  g.fillStyle = color; g.beginPath(); g.arc(x, y - r * 0.08, r * 0.8, 0, Math.PI * 2); g.fill();
+  g.fillStyle = DARK(0.5); for (const [dx, dy] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) g.fillRect(x + dx * r - 1, y + dy * r - 1, 2, 2);
 };
 
 /** torso front (2x2 studs). Varsity layout measured on the reference hero (report B 1.6). */
@@ -230,6 +258,117 @@ export const torsoFront = (p: TorsoPrint, detail = true) =>
       g.fillStyle = shade(p.trim ?? p.color, 0.85); g.fillRect(0.3 * S, 0, 0.4 * S, 0.1 * S);      // high collar
       for (const u of [0.14, 0.86]) { g.strokeStyle = DARK(0.4); g.lineWidth = 5; g.beginPath(); g.moveTo(u * S, 0.66 * S); g.lineTo(u * S, 0.86 * S); g.stroke(); }
     }
+    if (p.kind === "bomber") {
+      const tr = p.trim ?? shade(p.color, 0.6);
+      g.fillStyle = p.inner ?? "#1a1a1e"; g.beginPath(); g.moveTo(0.38 * S, 0); g.lineTo(0.62 * S, 0); g.lineTo(0.5 * S, 0.12 * S); g.closePath(); g.fill();
+      zip(g, 0.5 * S, 0.1 * S, 0.88 * S, "#d8d4cc");
+      for (const u of [0.12, 0.88]) { g.strokeStyle = DARK(0.4); g.lineWidth = 6; g.beginPath(); g.moveTo(u * S, 0.55 * S); g.lineTo(u * S + (u < 0.5 ? 0.1 : -0.1) * S, 0.75 * S); g.stroke(); g.strokeStyle = LIGHT(0.15); g.lineWidth = 2; g.stroke(); } // welt pockets
+      // round chest patch with a stitched edge and a simple emblem
+      const pc = p.patch ?? "#e8c84a"; g.fillStyle = pc; g.beginPath(); g.arc(0.25 * S, 0.27 * S, 0.075 * S, 0, Math.PI * 2); g.fill();
+      stitch(g, Array.from({ length: 25 }, (_, i) => [0.25 * S + Math.cos(i / 24 * Math.PI * 2) * 0.065 * S, 0.27 * S + Math.sin(i / 24 * Math.PI * 2) * 0.065 * S] as [number, number]), DARK(0.4), 2, [4, 3]);
+      g.fillStyle = shade(pc, 0.55); g.beginPath(); for (const [x, y] of [[0, -0.04], [0.035, 0.03], [-0.035, 0.03]]) g.lineTo((0.25 + x) * S, (0.27 + y) * S); g.closePath(); g.fill();
+      ribs(g, 0, 0.88 * S, S, 0.12 * S, tr);
+      for (let y = 0.9 * S; y < S; y += 16) { g.fillStyle = shade(tr, 1.35); g.fillRect(0, y + 6, S, 3); } // striped rib
+    }
+    if (p.kind === "denim") {
+      const st = "#d8902a", col = p.collar ?? "#efe4d0";
+      g.fillStyle = p.inner ?? "#e8e4dc"; g.beginPath(); g.moveTo(0.36 * S, 0); g.lineTo(0.64 * S, 0); g.lineTo(0.5 * S, 0.2 * S); g.closePath(); g.fill();
+      g.fillStyle = shade(col, 0.9); for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.14) * S, 0); g.lineTo((0.5 + sx * 0.03) * S, 0.2 * S); g.lineTo((0.5 + sx * 0.24) * S, 0.02 * S); g.closePath(); g.fill(); }
+      stitch(g, [[0, 0.3 * S], [0.35 * S, 0.34 * S], [0.5 * S, 0.24 * S]], st, 3); stitch(g, [[S, 0.3 * S], [0.65 * S, 0.34 * S], [0.5 * S, 0.24 * S]], st, 3); // yoke
+      stitch(g, [[0.5 * S, 0.22 * S], [0.5 * S, S]], st, 3); stitch(g, [[0.53 * S, 0.22 * S], [0.53 * S, S]], st, 3);
+      for (const u of [0.15, 0.65]) { // flap pockets with a button
+        g.strokeStyle = DARK(0.3); g.lineWidth = 3; g.strokeRect(u * S, 0.36 * S, 0.2 * S, 0.17 * S);
+        g.fillStyle = shade(p.color, 0.85); g.beginPath(); g.moveTo(u * S, 0.36 * S); g.lineTo((u + 0.2) * S, 0.36 * S); g.lineTo((u + 0.2) * S, 0.42 * S); g.lineTo((u + 0.1) * S, 0.45 * S); g.lineTo(u * S, 0.42 * S); g.closePath(); g.fill();
+        stitch(g, [[u * S + 4, 0.37 * S], [u * S + 4, 0.53 * S - 4], [(u + 0.2) * S - 4, 0.53 * S - 4], [(u + 0.2) * S - 4, 0.37 * S]], st, 2);
+        button(g, (u + 0.1) * S, 0.43 * S, 0.02 * S, "#b8783a");
+      }
+      for (const v of [0.3, 0.5, 0.7, 0.86]) button(g, 0.555 * S, v * S, 0.018 * S, "#b8783a");
+      g.fillStyle = shade(p.color, 0.85); g.fillRect(0, 0.88 * S, S, 0.12 * S); stitch(g, [[0, 0.9 * S], [S, 0.9 * S]], st, 3); stitch(g, [[0, 0.98 * S], [S, 0.98 * S]], st, 3); // waistband
+      for (const u of [0.08, 0.88]) button(g, u * S, 0.94 * S, 0.015 * S, "#b8783a");
+    }
+    if (p.kind === "dress") {
+      const sash = p.sash ?? shade(p.color, 0.7);
+      g.fillStyle = DARK(0.2); g.beginPath(); g.ellipse(0.5 * S, 0, 0.2 * S, 0.12 * S, 0, 0, Math.PI); g.fill();                         // scoop neck shadow
+      g.strokeStyle = shade(p.color, 0.7); g.lineWidth = 8; g.beginPath(); g.ellipse(0.5 * S, 0, 0.2 * S, 0.12 * S, 0, 0, Math.PI); g.stroke();
+      for (const u of [0.35, 0.65]) stitch(g, [[u * S, 0.15 * S], [(u + (u < 0.5 ? 0.04 : -0.04)) * S, 0.78 * S]], DARK(0.25), 2);       // darts
+      g.fillStyle = sash; g.fillRect(0, 0.8 * S, S, 0.12 * S);                                                                           // sash
+      g.fillStyle = shade(sash, 0.8); g.beginPath(); g.ellipse(0.38 * S, 0.86 * S, 0.06 * S, 0.045 * S, -0.3, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(0.62 * S, 0.86 * S, 0.06 * S, 0.045 * S, 0.3, 0, Math.PI * 2); g.fill();
+      g.fillStyle = sash; g.fillRect(0.47 * S, 0.82 * S, 0.06 * S, 0.08 * S);                                                            // bow knot
+      g.fillStyle = shade(p.color, 0.95); g.fillRect(0, 0.92 * S, S, 0.08 * S);
+    }
+    if (p.kind === "blazer") {
+      const tr = p.trim ?? "#e8c84a";
+      g.fillStyle = p.shirt; g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.67 * S, 0); g.lineTo(0.5 * S, 0.46 * S); g.closePath(); g.fill();
+      // striped tie
+      g.save(); g.beginPath(); g.moveTo(0.46 * S, 0.02 * S); g.lineTo(0.54 * S, 0.02 * S); g.lineTo(0.52 * S, 0.08 * S); g.lineTo(0.56 * S, 0.4 * S); g.lineTo(0.5 * S, 0.46 * S); g.lineTo(0.44 * S, 0.4 * S); g.lineTo(0.48 * S, 0.08 * S); g.closePath(); g.fillStyle = p.tie; g.fill(); g.clip();
+      g.fillStyle = p.tie2 ?? "#e8c84a"; for (let y = -0.1; y < 0.5; y += 0.07) { g.beginPath(); g.moveTo(0.4 * S, y * S); g.lineTo(0.6 * S, (y - 0.08) * S); g.lineTo(0.6 * S, (y - 0.06) * S); g.lineTo(0.4 * S, (y + 0.02) * S); g.closePath(); g.fill(); } g.restore();
+      const lap = shade(p.color, 0.85);
+      for (const sx of [-1, 1]) { g.fillStyle = lap; g.beginPath(); g.moveTo((0.5 - sx * 0.17) * S, 0); g.lineTo((0.5 - sx * 0.27) * S, 0.12 * S); g.lineTo((0.5 - sx * 0.22) * S, 0.16 * S); g.lineTo(0.5 * S, 0.5 * S); g.lineTo((0.5 - sx * 0.11) * S, 0.05 * S); g.closePath(); g.fill();
+        g.strokeStyle = tr; g.lineWidth = 4; g.stroke(); }                                                                                // piped lapels
+      g.strokeStyle = tr; g.lineWidth = 4; g.beginPath(); g.moveTo(0.5 * S, 0.5 * S); g.lineTo(0.5 * S, S); g.stroke();
+      for (const v of [0.58, 0.72]) button(g, 0.54 * S, v * S, 0.02 * S, tr);
+      g.fillStyle = shade(p.color, 0.8); g.fillRect(0.66 * S, 0.26 * S, 0.22 * S, 0.22 * S); g.strokeStyle = tr; g.lineWidth = 3; g.strokeRect(0.66 * S, 0.26 * S, 0.22 * S, 0.22 * S); // breast pocket
+      // crest: a shield with a star
+      const cr = p.crest ?? "#c83a2a"; g.fillStyle = tr; g.beginPath(); g.moveTo(0.7 * S, 0.29 * S); g.lineTo(0.84 * S, 0.29 * S); g.lineTo(0.84 * S, 0.37 * S); g.quadraticCurveTo(0.84 * S, 0.44 * S, 0.77 * S, 0.46 * S); g.quadraticCurveTo(0.7 * S, 0.44 * S, 0.7 * S, 0.37 * S); g.closePath(); g.fill();
+      g.fillStyle = cr; g.beginPath(); g.moveTo(0.715 * S, 0.30 * S); g.lineTo(0.825 * S, 0.30 * S); g.lineTo(0.825 * S, 0.37 * S); g.quadraticCurveTo(0.825 * S, 0.43 * S, 0.77 * S, 0.445 * S); g.quadraticCurveTo(0.715 * S, 0.43 * S, 0.715 * S, 0.37 * S); g.closePath(); g.fill();
+      g.fillStyle = tr; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 0.012 : 0.028; g.lineTo((0.77 + Math.cos(a) * rr) * S, (0.37 + Math.sin(a) * rr) * S); } g.fill();
+      for (const u of [0.08, 0.68]) { g.fillStyle = DARK(0.3); g.fillRect(u * S, 0.74 * S, 0.24 * S, 0.03 * S); g.fillStyle = tr; g.fillRect(u * S, 0.735 * S, 0.24 * S, 4); }
+    }
+    if (p.kind === "jersey") {
+      g.fillStyle = p.color2; g.fillRect(0, 0, 0.12 * S, S); g.fillRect(0.88 * S, 0, 0.12 * S, S);                                       // side panels
+      g.fillStyle = p.color2; g.beginPath(); g.moveTo(0.36 * S, 0); g.lineTo(0.64 * S, 0); g.lineTo(0.5 * S, 0.2 * S); g.closePath(); g.fill(); // V-neck trim
+      g.fillStyle = DARK(0.45); g.beginPath(); g.moveTo(0.4 * S, 0); g.lineTo(0.6 * S, 0); g.lineTo(0.5 * S, 0.14 * S); g.closePath(); g.fill();
+      const n = String(p.number ?? 10);
+      g.font = `bold ${Math.round(0.42 * S)}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 14; g.strokeStyle = p.color2; g.strokeText(n, 0.5 * S, 0.58 * S); g.fillStyle = "#f8f6f0"; g.fillText(n, 0.5 * S, 0.58 * S);
+      stitch(g, [[0.12 * S, 0], [0.12 * S, S]], DARK(0.3)); stitch(g, [[0.88 * S, 0], [0.88 * S, S]], DARK(0.3));
+    }
+    if (p.kind === "labCoat") {
+      g.fillStyle = p.inner; g.beginPath(); g.moveTo(0.34 * S, 0); g.lineTo(0.66 * S, 0); g.lineTo(0.5 * S, 0.42 * S); g.closePath(); g.fill();
+      const lap = shade(p.color, 0.9);
+      for (const sx of [-1, 1]) { g.fillStyle = lap; g.beginPath(); g.moveTo((0.5 - sx * 0.17) * S, 0); g.lineTo((0.5 - sx * 0.3) * S, 0.14 * S); g.lineTo((0.5 - sx * 0.24) * S, 0.18 * S); g.lineTo(0.5 * S, 0.46 * S); g.lineTo((0.5 - sx * 0.1) * S, 0.04 * S); g.closePath(); g.fill(); g.strokeStyle = DARK(0.18); g.lineWidth = 3; g.stroke(); }
+      g.strokeStyle = DARK(0.25); g.lineWidth = 4; g.beginPath(); g.moveTo(0.5 * S, 0.46 * S); g.lineTo(0.5 * S, S); g.stroke();
+      for (const v of [0.55, 0.7, 0.85]) button(g, 0.54 * S, v * S, 0.016 * S, "#e8e8e8");
+      g.fillStyle = DARK(0.12); g.fillRect(0.66 * S, 0.3 * S, 0.22 * S, 0.2 * S); stitch(g, [[0.66 * S, 0.3 * S], [0.88 * S, 0.3 * S]], DARK(0.3));  // chest pocket with pens
+      for (const [u, c] of [[0.7, "#2a4ac8"], [0.75, "#c82a2a"], [0.8, "#1a1a1a"]] as const) { g.fillStyle = c; g.fillRect(u * S, 0.24 * S, 0.025 * S, 0.1 * S); g.fillStyle = "#c8c8c8"; g.fillRect(u * S, 0.24 * S, 0.025 * S, 0.02 * S); }
+      for (const u of [0.08, 0.66]) { g.fillStyle = DARK(0.1); g.fillRect(u * S, 0.7 * S, 0.25 * S, 0.24 * S); stitch(g, [[u * S, 0.7 * S], [(u + 0.25) * S, 0.7 * S]], DARK(0.3)); }
+    }
+    if (p.kind === "tunic") {
+      const tr = p.trim, belt = p.belt ?? "#4a3020";
+      g.fillStyle = DARK(0.35); g.beginPath(); g.moveTo(0.42 * S, 0); g.lineTo(0.58 * S, 0); g.lineTo(0.5 * S, 0.24 * S); g.closePath(); g.fill(); // laced slit
+      g.strokeStyle = "#d8c8a0"; g.lineWidth = 4; for (let k = 0; k < 3; k++) { const y = (0.04 + k * 0.06) * S, w = (0.07 - k * 0.018) * S; g.beginPath(); g.moveTo(0.5 * S - w, y); g.lineTo(0.5 * S + w, y + 0.05 * S); g.moveTo(0.5 * S + w, y); g.lineTo(0.5 * S - w, y + 0.05 * S); g.stroke(); }
+      g.fillStyle = tr; g.fillRect(0.3 * S, 0, 0.4 * S, 0.035 * S);                                                                        // neck trim
+      for (let x = 0.3; x < 0.7; x += 0.05) { g.fillStyle = shade(tr, 0.7); g.fillRect(x * S, 0.01 * S, 0.02 * S, 0.015 * S); }
+      g.fillStyle = belt; g.fillRect(0, 0.72 * S, S, 0.1 * S);                                                                             // wide belt
+      g.fillStyle = "#c8b070"; g.fillRect(0.44 * S, 0.715 * S, 0.12 * S, 0.11 * S); g.fillStyle = belt; g.fillRect(0.47 * S, 0.74 * S, 0.06 * S, 0.06 * S);
+      g.fillStyle = shade(belt, 1.2); g.fillRect(0.12 * S, 0.8 * S, 0.16 * S, 0.14 * S); g.fillStyle = shade(belt, 0.8); g.fillRect(0.12 * S, 0.8 * S, 0.16 * S, 0.05 * S); // pouch
+      stitch(g, [[0, 0.9 * S], [S, 0.9 * S]], tr, 4, [10, 6]);
+    }
+    if (p.kind === "waistcoat") {
+      g.fillStyle = p.shirt; g.beginPath(); g.moveTo(0.28 * S, 0); g.lineTo(0.72 * S, 0); g.lineTo(0.5 * S, 0.42 * S); g.closePath(); g.fill();
+      stitch(g, [[0.5 * S, 0.05 * S], [0.5 * S, 0.4 * S]], DARK(0.2), 2);
+      g.fillStyle = shade(p.color, 0.8); for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.22) * S, 0); g.lineTo(0.5 * S, 0.42 * S); g.lineTo((0.5 + sx * 0.05) * S, 0.44 * S); g.lineTo((0.5 + sx * 0.25) * S, 0.04 * S); g.closePath(); g.fill(); }
+      for (const v of [0.5, 0.62, 0.74, 0.86]) button(g, 0.5 * S, v * S, 0.018 * S, "#c8b070");
+      g.strokeStyle = DARK(0.3); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.42 * S); g.lineTo(0.5 * S, 0.92 * S); g.lineTo(0.42 * S, S); g.moveTo(0.5 * S, 0.92 * S); g.lineTo(0.58 * S, S); g.stroke(); // pointed front
+      for (const u of [0.12, 0.66]) { g.fillStyle = DARK(0.3); g.fillRect(u * S, 0.62 * S, 0.2 * S, 0.025 * S); }
+      // pocket-watch chain in a swag from a button to the pocket
+      g.strokeStyle = p.chain ?? "#e0c060"; g.lineWidth = 4; g.setLineDash([5, 3]); g.beginPath(); g.moveTo(0.5 * S, 0.62 * S); g.quadraticCurveTo(0.6 * S, 0.74 * S, 0.7 * S, 0.62 * S); g.stroke(); g.setLineDash([]);
+    }
+    if (p.kind === "tracksuit") {
+      g.fillStyle = shade(p.color, 0.85); g.fillRect(0.32 * S, 0, 0.36 * S, 0.1 * S);
+      zip(g, 0.5 * S, 0, 0.92 * S, "#e8e4dc");
+      for (const u of [0.18, 0.82]) { g.fillStyle = p.stripe; g.fillRect(u * S - 0.06 * S, 0, 0.035 * S, 0.88 * S); g.fillRect(u * S + 0.02 * S, 0, 0.035 * S, 0.88 * S); }
+      for (const u of [0.12, 0.88]) { g.strokeStyle = DARK(0.4); g.lineWidth = 5; g.beginPath(); g.moveTo(u * S + (u < 0.5 ? 0.15 : -0.15) * S, 0.62 * S); g.lineTo(u * S + (u < 0.5 ? 0.15 : -0.15) * S, 0.82 * S); g.stroke(); }
+      ribs(g, 0, 0.92 * S, S, 0.08 * S, shade(p.color, 0.8));
+    }
+    if (p.kind === "chef") {
+      const bt = p.buttons ?? "#2a2a2e";
+      // double-breasted: the right panel crosses over, two columns of buttons
+      g.fillStyle = DARK(0.06); g.beginPath(); g.moveTo(0.3 * S, 0); g.lineTo(0.72 * S, 0.06 * S); g.lineTo(0.72 * S, S); g.lineTo(0.3 * S, S); g.closePath(); g.fill();
+      g.strokeStyle = DARK(0.22); g.lineWidth = 3; g.beginPath(); g.moveTo(0.3 * S, 0.04 * S); g.quadraticCurveTo(0.28 * S, 0.12 * S, 0.3 * S, 0.2 * S); g.lineTo(0.3 * S, S); g.stroke();
+      for (const v of [0.3, 0.48, 0.66, 0.84]) for (const u of [0.38, 0.64]) button(g, u * S, v * S, 0.022 * S, bt);
+      g.fillStyle = DARK(0.1); g.fillRect(0.1 * S, 0.2 * S, 0.12 * S, 0.14 * S); for (const [u, c] of [[0.13, "#c8c8c8"], [0.17, "#2a4ac8"]] as const) { g.fillStyle = c; g.fillRect(u * S, 0.15 * S, 0.02 * S, 0.08 * S); } // sleeve-pen pocket
+    }
     if (detail) {
       fabric(g, S, S, "tf" + p.kind + p.color);
       stitch(g, [[0.02 * S, 0], [0.02 * S, S]]); stitch(g, [[0.98 * S, 0], [0.98 * S, S]]); // side seams
@@ -250,17 +389,27 @@ export const torsoSide = (p: TorsoPrint, detail = true) =>
       g.fillStyle = gd; g.fillRect(0.3 * 256, 0, 0.2 * 256, 256);
       g.fillStyle = p.trim ?? shade(p.color, 0.72); g.fillRect(0, 0.95 * 256, 256, 0.05 * 256);
     }
+    if (p.kind === "bomber") ribs(g, 0, 0.88 * 256, 256, 0.12 * 256, p.trim ?? shade(p.color, 0.6));
+    if (p.kind === "denim") { g.fillStyle = shade(p.color, 0.85); g.fillRect(0, 0.88 * 256, 256, 0.12 * 256); stitch(g, [[0, 0.3 * 256], [256, 0.3 * 256]], "#d8902a", 2); }
+    if (p.kind === "dress") { g.fillStyle = p.sash ?? shade(p.color, 0.7); g.fillRect(0, 0.8 * 256, 256, 0.12 * 256); }
+    if (p.kind === "jersey") { g.fillStyle = p.color2; g.fillRect(0.4 * 256, 0, 0.2 * 256, 256); } // side panel (a back stripe from behind)
+    if (p.kind === "tunic") { g.fillStyle = p.belt ?? "#4a3020"; g.fillRect(0, 0.72 * 256, 256, 0.1 * 256); }
+    if (p.kind === "tracksuit") ribs(g, 0, 0.92 * 256, 256, 0.08 * 256, shade(p.color, 0.8));
+    if (p.kind === "waistcoat") { g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0, 256, 256); } // satin back
     if (detail) fabric(g, 256, 256, "ts" + p.kind + p.color, { folds: false });
   });
 
-const SLEEVE_DEFAULT: Partial<Record<TorsoPrint["kind"], number>> = { tee: 0.32, overalls: 0.32 };
+/** the colour of the sleeves when the cast does not say (a waistcoat shows the shirt's sleeves) */
+export const sleeveBase = (t: TorsoPrint) => (t.kind === "waistcoat" ? t.shirt : t.kind === "overalls" ? t.color : t.color);
+
+const SLEEVE_DEFAULT: Partial<Record<TorsoPrint["kind"], number>> = { tee: 0.32, overalls: 0.32, jersey: 0.36, dress: 0.2 };
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */
-export const armSide = (o: Outfit, skin: string) => {
+export const armSide = (o: Outfit, skin: string, outer = false) => {
   const t = o.torso;
-  const base = t.kind === "overalls" ? t.color : t.color;
+  const base = sleeveBase(t);
   const s = { color: base, length: SLEEVE_DEFAULT[t.kind] ?? 1, ...o.sleeves };
   const detail = o.detail !== false;
-  return tex("as" + JSON.stringify(s) + skin + t.kind + detail, 128, 256, (g) => {
+  return tex("as" + JSON.stringify(s) + skin + JSON.stringify(t) + detail + outer, 128, 256, (g) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
@@ -271,11 +420,23 @@ export const armSide = (o: Outfit, skin: string) => {
       if (len >= 0.95 && !s.cuff) { g.fillStyle = t.trim ?? shade(s.color, 0.72); g.fillRect(0, 256 * 0.88, 128, 256 * 0.08); }
     }
     if (t.kind === "puffer" && detail) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); quilt(g, 128, 256 * len, 4); g.restore(); }
+    // ---- outfit pack 2
+    if (t.kind === "denim" && detail) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); twill(g, 128, 256 * len); g.restore(); stitch(g, [[64, 0], [64, 256 * len]], "#d8902a", 2); }
+    if (t.kind === "dress") { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); pattern(g, 128, 256, t.pattern ?? "plain", t.color2 ?? "#f2efe8"); g.restore(); }
+    if (t.kind === "bomber") {
+      g.fillStyle = t.trim ?? shade(t.color, 0.6); g.fillRect(0, 256 * 0.86, 128, 256 * 0.14);
+      if (outer) { g.fillStyle = shade(t.color, 0.85); g.fillRect(30, 40, 64, 46); zip(g, 62, 44, 84, "#d8d4cc"); stitch(g, [[30, 40], [94, 40], [94, 86], [30, 86], [30, 40]], DARK(0.4), 2, [4, 3]); } // sleeve pocket
+    }
+    if (t.kind === "tracksuit" && outer) { g.fillStyle = t.stripe; g.fillRect(40, 0, 14, 256 * 0.86); g.fillRect(74, 0, 14, 256 * 0.86); }
+    if (t.kind === "jersey") { g.fillStyle = t.color2; g.fillRect(0, 256 * len - 26, 128, 12); }
+    if (t.kind === "tunic" && len >= 0.95) { g.fillStyle = t.trim; g.fillRect(0, 256 * 0.86, 128, 256 * 0.06); }
+    if (t.kind === "waistcoat" && detail && len >= 0.95) { g.fillStyle = DARK(0.12); for (let y = 256 * 0.55; y < 256 * 0.62; y += 6) g.fillRect(0, y, 128, 3); }  // rolled-up crease
+    if (t.kind === "labCoat" && len >= 0.95) { g.fillStyle = DARK(0.08); g.fillRect(0, 256 * 0.86, 128, 256 * 0.1); stitch(g, [[0, 256 * 0.86], [128, 256 * 0.86]]); }
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
-    } else if (detail && len >= 0.95 && ["hoodie", "sweater", "jacket", "puffer"].includes(t.kind)) ribs(g, 0, 256 * 0.86, 128, 256 * 0.09, shade(s.color, 0.88));
-    else if (detail && len >= 0.95 && t.kind === "suit") { g.fillStyle = t.shirt; g.fillRect(0, 256 * 0.86, 128, 256 * 0.05); }
+    } else if (detail && len >= 0.95 && ["hoodie", "sweater", "jacket", "puffer", "tracksuit"].includes(t.kind)) ribs(g, 0, 256 * 0.86, 128, 256 * 0.09, shade(s.color, 0.88));
+    else if (detail && len >= 0.95 && (t.kind === "suit" || t.kind === "blazer")) { g.fillStyle = t.shirt; g.fillRect(0, 256 * 0.86, 128, 256 * 0.05); }
     if (detail) {
       g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip();
       fabric(g, 128, 256 * len, "as" + s.color, { edges: true });
@@ -286,9 +447,10 @@ export const armSide = (o: Outfit, skin: string) => {
 };
 
 /** one leg side face (1x2 studs, v = 0 at the hip) */
-export const legSide = (o: Outfit, skin: string) =>
-  tex("ls" + JSON.stringify(o.legs) + skin + (o.detail !== false), 128, 256, (g) => {
-    const len = o.legs.length ?? 1, detail = o.detail !== false, style = o.legs.style ?? "plain";
+export const legSide = (o: Outfit, skin: string, outer = false) =>
+  tex("ls" + JSON.stringify(o.legs) + skin + (o.detail !== false) + outer, 128, 256, (g) => {
+    const style = o.legs.style ?? "plain", detail = o.detail !== false;
+    const len = o.legs.length ?? (style === "shorts" ? 0.42 : style === "pleated" ? 0.05 : 1);
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
     if (detail) {
@@ -299,11 +461,22 @@ export const legSide = (o: Outfit, skin: string) =>
         stitch(g, [[10, 0], [10, 256]], "#d8902a", 2); stitch(g, [[118, 0], [118, 256]], "#d8902a", 2);
         g.strokeStyle = "#d8902a"; g.setLineDash([5, 4]); g.lineWidth = 2; g.beginPath(); g.arc(128, 0, 50, Math.PI / 2, Math.PI); g.stroke(); g.setLineDash([]); // pocket curve
       }
+      if (style === "check") { g.fillStyle = o.legs.stripe ?? "#1a1a1e"; for (let y = 0; y < 256; y += 16) for (let x = (y / 16) % 2 ? 8 : 0; x < 128; x += 16) g.fillRect(x, y, 8, 8); }  // chef's check
+      if (style === "shorts") { const gd = g.createLinearGradient(0, 0, 0, 256 * len); gd.addColorStop(0, DARK(0)); gd.addColorStop(1, DARK(0.15)); g.fillStyle = gd; g.fillRect(0, 0, 128, 256 * len); }
       fabric(g, 128, 256 * len, "ls" + o.legs.color);
       g.restore();
+      if (style === "shorts") { g.fillStyle = shade(o.legs.color, 0.75); g.fillRect(0, 256 * len - 10, 128, 10); }
       stitch(g, [[0, 6], [128, 6]]); // waistband
     }
-    if ((o.legs.shoeStyle ?? "flat") === "flat") { g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); }
+    if (style === "track" && outer) { g.fillStyle = o.legs.stripe ?? "#f2efe8"; g.fillRect(40, 0, 14, 256 * len); g.fillRect(74, 0, 14, 256 * len); }
+    if (style === "track") { g.fillStyle = shade(o.legs.color, 0.8); g.fillRect(0, 256 * 0.84, 128, 256 * 0.06); } // cuffed ankle
+    if (o.legs.socks) { // knee socks with a striped top
+      g.fillStyle = o.legs.socks; g.fillRect(0, 256 * 0.48, 128, 256 * 0.47);
+      g.fillStyle = shade(o.legs.socks, 0.75); g.fillRect(0, 256 * 0.48, 128, 8); g.fillRect(0, 256 * 0.48 + 14, 128, 6);
+      for (let x = 0; x < 128; x += 8) { g.fillStyle = DARK(0.08); g.fillRect(x, 256 * 0.48, 3, 256 * 0.47); }
+    }
+    if (o.legs.shoeStyle === "sandal") { g.fillStyle = o.legs.shoes ?? "#8a5a3a"; g.fillRect(0, 256 * 0.86, 128, 10); g.fillRect(0, 256 * 0.95, 128, 256 * 0.05); }
+    else if ((o.legs.shoeStyle ?? "flat") === "flat") { g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); }
     else { g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.93, 128, 256 * 0.07); }
   });
 

@@ -6,7 +6,9 @@ export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun
   // added 2026-12-03: chunkier, more detailed styles built from many locks
   "swoop", "messy", "mohawk", "afro", "twinTails", "longWavy", "buzz", "slickBack", "braids", "cap", "capBack",
   // added 2026-12-03 (umbrella): two buns on top; a middle part with curtain bangs
-  "spaceBuns", "curtains"] as const;
+  "spaceBuns", "curtains",
+  // added 2026-12-03 (style pack 2): 13 more, for men and women
+  "pixie", "wolfCut", "locs", "manBun", "quiff", "cornrows", "sideBraid", "halfUp", "bigCurls", "crownBraid", "flatTop", "sleekLong", "afroPuffs"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -31,6 +33,27 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("puffer"), color: hex, trim: hex.optional() }).strict(),
   /** glossy raincoat (added 2026-12-03): toggle fastenings, big flap pockets, a wide collar and a hood lying behind the neck */
   z.object({ kind: z.literal("raincoat"), color: hex, trim: hex.optional(), toggles: hex.optional() }).strict(),
+  // ---------------------------------------------------------------- outfit pack 2 (2026-12-03)
+  /** satin bomber jacket: ribbed collar, cuffs and hem in `trim`, zip, sleeve pocket, round patch on the chest */
+  z.object({ kind: z.literal("bomber"), color: hex, trim: hex.optional(), patch: hex.optional(), inner: hex.optional() }).strict(),
+  /** denim trucker jacket: yoke seams, two buttoned flap pockets, copper stitching, a 3D fleece collar in `collar` */
+  z.object({ kind: z.literal("denim"), color: hex, collar: hex.optional(), inner: hex.optional() }).strict(),
+  /** a dress: fitted bodice with a sash, a long flared 3D skirt to the shins; pattern dots / flowers / gingham / plain */
+  z.object({ kind: z.literal("dress"), color: hex, color2: hex.optional(), sash: hex.optional(), pattern: z.enum(["plain", "dots", "flowers", "gingham"]).optional() }).strict(),
+  /** school blazer with piping, a crest on the breast pocket, shirt and striped tie */
+  z.object({ kind: z.literal("blazer"), color: hex, shirt: hex, tie: hex, tie2: hex.optional(), crest: hex.optional(), trim: hex.optional() }).strict(),
+  /** sports jersey: V-neck, side panels and a big number */
+  z.object({ kind: z.literal("jersey"), color: hex, color2: hex, number: z.number().int().min(0).max(99).optional() }).strict(),
+  /** long lab coat (3D tails to the knees), shirt underneath, pens in the pocket, ID badge */
+  z.object({ kind: z.literal("labCoat"), color: hex, inner: hex, badge: hex.optional() }).strict(),
+  /** adventurer's tunic: laced neck, wide belt with pouch, trimmed 3D skirt flaps over the hips */
+  z.object({ kind: z.literal("tunic"), color: hex, trim: hex, belt: hex.optional() }).strict(),
+  /** waistcoat over a shirt with a bow tie and a pocket-watch chain (sleeves = the shirt) */
+  z.object({ kind: z.literal("waistcoat"), color: hex, shirt: hex, bow: hex, chain: hex.optional() }).strict(),
+  /** track jacket: zip, high collar, two stripes down each sleeve */
+  z.object({ kind: z.literal("tracksuit"), color: hex, stripe: hex }).strict(),
+  /** double-breasted chef's coat with a 3D neckerchief */
+  z.object({ kind: z.literal("chef"), color: hex, buttons: hex.optional(), scarf: hex.optional() }).strict(),
 ]);
 
 /** 3D accessories worn on the body (added 2026-12-03). All optional. */
@@ -49,6 +72,35 @@ const gear = z.object({
   beard: z.object({ style: z.enum(["full", "stubble", "moustache", "goatee"]), color: hex }).strict().optional(),
   /** round glasses frames in 3D (in front of the drawn eyes) */
   glasses: hex.optional(),
+  // added 2026-12-03 (outfit pack 2)
+  /** a cape hanging from the shoulders to the knees, clasped at the neck; lining = inside colour */
+  cape: z.object({ color: hex, lining: hex.optional(), clasp: hex.optional() }).strict().optional(),
+  /** an apron over the front, tied at the waist, with a pocket */
+  apron: hex.optional(),
+  /** an ID card on a lanyard */
+  lanyard: hex.optional(),
+  /** a sweatband / hairband around the head */
+  headband: hex.optional(),
+  /** a wristwatch on the left wrist */
+  watch: hex.optional(),
+}).strict();
+
+/** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
+const face = z.object({
+  /** eyelashes on open and closed eyes */
+  lashes: z.boolean().optional(),
+  /** freckles across the nose and cheeks, in this colour */
+  freckles: hex.optional(),
+  /** coloured irises */
+  iris: hex.optional(),
+  /** resting eyebrows, shown when an expression has none of its own */
+  brows: z.enum(["none", "soft", "thick", "bushy"]).optional(),
+  /** nose drawing: curve (default), dot, button, none */
+  nose: z.enum(["curve", "dot", "button", "none"]).optional(),
+  /** a beauty mark under the right of the mouth */
+  mole: z.boolean().optional(),
+  /** false = no soft blush on the cheeks */
+  blush: z.boolean().optional(),
 }).strict();
 
 /** jewelry (added for "kings-taster"): gold and gems that sit on the head and torso. All parts optional. */
@@ -75,15 +127,20 @@ export const characterDef = z.object({
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
     legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(),
       /** "plain" (default), "jeans" (stitching, pockets, faded knees), "cargo" (3D side pockets), "skirt" (flared 3D skirt) */
-      style: z.enum(["plain", "jeans", "cargo", "skirt"]).optional(),
+      style: z.enum(["plain", "jeans", "cargo", "skirt", "track", "pleated", "check", "shorts"]).optional(),
+      /** stripe colour for "track" legs; check colour for "check" */
+      stripe: hex.optional(),
+      /** knee socks (show between shorts/skirts and shoes) */
+      socks: hex.optional(),
       /** "flat" (painted, default), "sneaker" (3D with a white sole and toe cap), "boot" (3D, chunky), "wellies" (glossy rain boots to mid-shin) */
-      shoeStyle: z.enum(["flat", "sneaker", "boot", "wellies"]).optional(),
+      shoeStyle: z.enum(["flat", "sneaker", "boot", "wellies", "hightop", "sandal", "loafer", "clog"]).optional(),
       sole: hex.optional() }).strict(),
     /** fabric detail on every garment: weave grain, fold shading, seams. Default true */
     detail: z.boolean().optional(),
   }).strict(),
   gear: gear.optional(),
   jewelry: jewelry.optional(),
+  face: face.optional(),
 }).strict();
 
 export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), characterDef);
