@@ -1,0 +1,10 @@
+[
+ {"name": "bike_bell", "query": "bicycle bell ring", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.2},
+ {"name": "car_horn", "query": "car horn honk", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.2},
+ {"name": "city_traffic", "query": "city street traffic ambience", "kind": "layer", "min": 10, "max": 600, "keep": 30},
+ {"name": "waves", "query": "ocean waves beach", "kind": "layer", "min": 10, "max": 600, "keep": 30},
+ {"name": "forest_birds", "query": "forest birds ambience", "kind": "layer", "min": 10, "max": 600, "keep": 30},
+ {"name": "bike_ride", "query": "bicycle freewheel ticking", "kind": "oneshot", "min": 1, "max": 30, "keep": 4},
+ {"name": "kids_laugh", "query": "children laughing", "kind": "oneshot", "min": 1, "max": 30, "keep": 4},
+ {"name": "fog_wind", "query": "wind ambience soft", "kind": "layer", "min": 10, "max": 600, "keep": 30}
+]

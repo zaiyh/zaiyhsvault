@@ -229,8 +229,15 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
-     "at": 2
+     "type": "bike_bell",
+     "at": 2,
+     "gain": -4
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -544,6 +551,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -760,6 +773,12 @@
     {
      "type": "pop_soft_in",
      "word": 15
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -1012,6 +1031,14 @@
      "walkDir": 90,
      "bothWays": true
     }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
    ]
   },
   {
@@ -1152,6 +1179,12 @@
     {
      "type": "pop_b",
      "word": 27
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ],
    "cine": {
@@ -1463,6 +1496,12 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
     }
    ]
   },
@@ -1687,6 +1726,14 @@
      "walkDir": 90,
      "bothWays": true
     }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
    ]
   },
   {
@@ -1839,6 +1886,12 @@
     {
      "type": "pop_soft",
      "word": 52
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
     }
    ]
   },
@@ -1996,6 +2049,12 @@
      "type": "riser",
      "word": 59,
      "lead": 1.84
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ],
    "cine": {
@@ -2191,6 +2250,14 @@
      "walkDir": 90,
      "bothWays": true
     }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
    ]
   },
   {
@@ -2353,6 +2420,12 @@
     {
      "type": "pop_soft_in",
      "word": 69
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -2551,6 +2624,12 @@
     {
      "type": "pop_b",
      "word": 76
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -2775,6 +2854,14 @@
      "walkDir": 90,
      "bothWays": true
     }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
    ]
   },
   {
@@ -2946,6 +3033,12 @@
     {
      "type": "whoosh_quick",
      "at": 10
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
     }
    ]
   },
@@ -3080,6 +3173,11 @@
     }
    },
    "sfx": [
+    {
+     "type": "kids_laugh",
+     "word": 92,
+     "gain": -10
+    },
     {
      "type": "pop_c",
      "word": 92
@@ -3272,9 +3370,9 @@
    },
    "sfx": [
     {
-     "type": "crowd_cheer",
+     "type": "kids_laugh",
      "at": 0,
-     "gain": -12
+     "gain": -8
     }
    ]
   },
@@ -3768,6 +3866,12 @@
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
     }
    ]
   },
@@ -3929,7 +4033,15 @@
     "handheld": {
      "ampDeg": 0.3
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
   },
   {
    "id": "22_fog",
@@ -4173,6 +4285,12 @@
      "word": 129,
      "lead": 7.15,
      "gain": -6
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -4325,6 +4443,14 @@
      "height": 5,
      "color": "#c8ccd4",
      "opacity": 0.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ],
    "cine": {
@@ -4582,6 +4708,14 @@
      "color": "#c8ccd4",
      "opacity": 0.3
     }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
    ]
   },
   {
@@ -4793,6 +4927,12 @@
     {
      "type": "whoosh_air",
      "at": 4
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -5000,8 +5140,19 @@
    ],
    "sfx": [
     {
-     "type": "transition",
+     "type": "car_horn",
      "at": 0
+    },
+    {
+     "type": "car_horn",
+     "at": 9,
+     "gain": -3
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -5205,6 +5356,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -5352,6 +5509,12 @@
     {
      "type": "splash",
      "at": 0
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
     }
    ]
   },
@@ -5982,6 +6145,12 @@
     {
      "type": "whoosh_short",
      "at": 14
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -6137,6 +6306,12 @@
     {
      "type": "pop_soft",
      "word": 164
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ],
    "cine": {
@@ -6423,6 +6598,14 @@
      "color": "#c8ccd4",
      "opacity": 0.24
     }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
+    }
    ]
   },
   {
@@ -6577,6 +6760,14 @@
      "height": 5,
      "color": "#c8ccd4",
      "opacity": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ],
    "cine": {
@@ -6758,12 +6949,18 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
+     "type": "bike_bell",
      "at": 0
     },
     {
-     "type": "bell_pop",
+     "type": "bike_bell",
      "word": 183
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -6966,6 +7163,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -7107,6 +7310,12 @@
     {
      "type": "pop_b",
      "word": 193
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ],
    "cine": {
@@ -7231,6 +7440,12 @@
     {
      "type": "pop_soft_in",
      "word": 199
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ],
    "cine": {
@@ -7418,6 +7633,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -7632,13 +7853,19 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
+     "type": "bike_bell",
      "at": 3,
-     "gain": -6
+     "gain": -8
     },
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -7890,13 +8117,19 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
+     "type": "bike_bell",
      "at": 3,
-     "gain": -6
+     "gain": -8
     },
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -8233,6 +8466,12 @@
     {
      "type": "pop_b",
      "word": 212
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -8407,6 +8646,12 @@
     {
      "type": "drip",
      "word": 219
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -22
     }
    ]
   },
@@ -8534,6 +8779,14 @@
      "walk": 0.6,
      "walkDir": 90,
      "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -8679,6 +8932,12 @@
     {
      "type": "pop_c",
      "word": 228
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ],
    "cine": {
@@ -8824,6 +9083,12 @@
      "type": "money",
      "word": 234,
      "gain": -6
+    },
+    {
+     "type": "waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
     }
    ]
   },
@@ -8975,9 +9240,15 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
+     "type": "bike_bell",
      "word": 241,
-     "gain": -4
+     "gain": -6
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -9092,6 +9363,12 @@
     {
      "type": "pop_soft",
      "word": 246
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ],
    "cine": {

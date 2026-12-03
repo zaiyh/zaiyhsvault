@@ -139,6 +139,8 @@ def STREET_CARS(f1=90, night=False):
     return OBJ(CAR("taxi", -40, 40, -8, f1, lights=night), CAR("hatchback", 36, -36, -14, f1, lights=night), PARK_CAR("sedan", -18, -6.5, 90, "#3a6ac8", night), PARK_CAR("van", 20, -6.6, -90, None, night))
 
 # ---------------------------------------------------------------- the shot writer
+AMBIENCE = {"street": ("city_traffic", -16), "streetG": ("city_traffic", -18), "streetN": ("city_traffic", -20), "beach": ("waves", -12), "beachG": ("waves", -12),
+            "forest": ("forest_birds", -10), "fog": ("forest_birds", -22)}
 POPS = ["pop_soft_in", "pop_b", "pop_c", "pop_soft"]; WHOOSH = ["whoosh_air", "whoosh_short"]
 _k = {"pop": 0, "whoosh": 0}
 def nxt(kind):
@@ -155,6 +157,8 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     sx = list(sfx)
     if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
     if pop is not None: sx.append({"type": nxt("pop"), "word": pop})
+    amb = AMBIENCE.get(scene)                          # the world's sound under every shot of a place
+    if amb: sx.append({"type": amb[0], "at": 0, "dur": "shot", "gain": amb[1]})
     if sx: s["sfx"] = sx
     s.update(over)
     if touch: TOUCH[s["id"]] = touch
@@ -170,7 +174,7 @@ NEXT = [0, 8, 13, 20, 26, 31, 38, 46, 49, 54, 59, 65, 71, 79, 85, 89, 93, 98, 10
 d = D(0)   # hook: a riderless bike rolls past the narrator, both coming at the camera
 S("hook", 0, "street", [RIDE("me", -1.5, -9, -1.5, 3, d + 10, face="happyArcs", faces=[(4, "grin")])],
   low(-1, 2, side=2.2, dist=9, h=1.2, ty=4.0, push=0.18), vfx=[OBJ({"kind": "cruiser", "pos": [4.5, 0, -16], "color": "#f2c42a", "keys": [{"f": 0, "pos": [4.5, -16]}, {"f": d + 10, "pos": [4.5, 6]}]}), STREET_CARS()],
-  crowds=FAR_WALKERS(1), sfx=[{"type": "bell_pop", "at": 2}])
+  crowds=FAR_WALKERS(1), sfx=[{"type": "bike_bell", "at": 2, "gain": -4}])
 d = D(8)   # everywhere: kids and grown-ups riding both ways, one bike with no rider at all
 S("anywhere", 8, "street", [RIDE("k0", -22, 3, 14, 3, d + 30, bg=(0, "calm", d)), RIDE("k3", 22, 9, -10, 9, d + 25, bg=(3, "calm", d)), RIDE("bookworm", -30, 15, 4, 15, d + 30, face="dotSmile")],
   wide(-2, 7, side=3, dist=17, h=6, ty=3.2, push=0.2, whip=-6), vfx=[OBJ({"kind": "bmx", "pos": [26, 0, -1], "keys": [{"f": 0, "pos": [26, -1]}, {"f": d + 20, "pos": [-8, -1]}]}), STREET_CARS()], crowds=FAR_WALKERS(2))
@@ -217,10 +221,10 @@ S("2000", 85, "street", [RIDE("me", -26, 3, 26, 3, d, face="deadpan")], wide(0, 
 d = D(89)  # classroom: Jax points
 CLASS_BG = lambda mood, d, xs=((-5.5, -4), (5.5, -4), (-4.5, 2.5), (5, 3)), ks=(0, 3, 6, 10): [A(f"k{k}", x, z, 0, bg=(k, mood, d)) for (x, z), k in zip(xs, ks)]
 S("jax", 89, "class", [A("jax", 1.5, -6, -15, "cheeky", faces=[(91, "laugh")], clips=[("castForward", 90)], talk=[[L(89, 90), L(89, 92) + 6]]), A("me", -3, 3, 160, "gloomy")] + CLASS_BG("laugh", d, ((-6, -8), (6, -8)), (0, 3)),
-  cam([0.5, 4.6, -6], [-2.8, 5.4, 4.5], push=0.1, fov=44), cine={"dof": {"target": 0, "aperture": 0.0022}}, pop=92)
+  cam([0.5, 4.6, -6], [-2.8, 5.4, 4.5], push=0.1, fov=44), cine={"dof": {"target": 0, "aperture": 0.0022}}, pop=92, sfx=[{"type": "kids_laugh", "word": 92, "gain": -10}])
 d = D(93)
 S("everyone", 93, "class", [A("me", 0, 4, 0, "gloomy", faces=[(96, "holdingTears")], faceFx=[{"type": "gloom", "f": 6}])] + CLASS_BG("laugh", d, ((-5.5, -5), (5.5, -5), (-3.3, -10.5), (3.3, -10.5), (0, -6)), (0, 3, 6, 10, 2)) + [A("jax", -5.5, -0.5, 20, "laugh")],
-  med(0, -1, side=0, dist=16, h=5.5, ty=4.2, push=0.25), crowds=[], sfx=[{"type": "crowd_cheer", "at": 0, "gain": -12}])
+  med(0, -1, side=0, dist=16, h=5.5, ty=4.2, push=0.25), crowds=[], sfx=[{"type": "kids_laugh", "at": 0, "gain": -8}])
 LIV = lambda: [A("grandpa", -3.0, -1, 30, "dotSmile", item={"kind": "milkshake", "color": "#8a5a3a"}, clips=[("presentPlate", -1)]), A("me", 3.8, 0.5, -40, "happyArcs")]
 S("always", 98, "living", LIV(), med(0.4, -0.5, side=-2, dist=12.5, ty=4.0), sfx=[{"type": "transition", "at": 0}])
 S("quote", 103, "living", [A("grandpa", -2.6, -1, 30, "eyesClosedTalk", faces=[(107, "wink"), (109, "dotSmile")], item={"kind": "milkshake", "color": "#8a5a3a"}, clips=[("presentPlate", -1)], talk=[[0, L(103, 109) + 10]])],
@@ -246,7 +250,7 @@ S("herbike", 129, "fog", [RIDE("pell", 0, -2, 0, -40, d, face="hollowShock", fac
 d = D(136)  # Honk! Miss Pell rides out into city traffic at dusk
 S("honk", 136, "streetN", [RIDE("pell", -8, -11, 0, -11, 12, hold=d + 20, face="scream", faces=[(136, "hollowShock")])],
   cam([1, 3.4, -11], [7, 4.4, 3], push=0.15, fov=52, shake=IMPACT(2, 0.8)), vfx=[OBJ(CAR("taxi", 24, 7.5, -11, 14, lights=True), PARK_CAR("van", 20, -6.6, -90, None, True))],
-  crowds=FAR_WALKERS(10, "worried"), sfx=[{"type": "transition", "at": 0}])
+  crowds=FAR_WALKERS(10, "worried"), sfx=[{"type": "car_horn", "at": 0}, {"type": "car_horn", "at": 9, "gain": -3}])
 d = D(137)
 S("jaxbike", 137, "fog", [RIDE("jax", 6.5, 6, 30, -40, d, face="hollowShock", faces=[(140, "scream")], ride={"lean": 28})] + [STOPPED("worried", d)[1]],
   med(3, 2, side=-3, dist=12, ty=3.8, whip=5), vfx=[MIST(0.3)])
@@ -274,7 +278,7 @@ S("knowsbest", 165, "living", [A("grandpa", -2.6, -1, 30, "eyesClosedTalk", face
 S("onlyone", 172, "fog", [PARKED("me", 0, 0, 0, face="thinking", faces=[(175, "determined")], look=[0, 0.04])], low(0.5, 1.5, side=2.2, dist=6.5, h=1.0, ty=2.6, push=0.1), vfx=[MIST(0.24)])
 S("bike", 178, "fog", [PARKED("me", 0, 0, 0, face="determined", faces=[(181, "angryTalk")], talk=[[0, L(178, 179)], [L(178, 181), L(178, 181) + 8]])], close(0, 0, side=1.0, dist=7.0, push=0.25, ty=4.7), vfx=[MIST(0.3)], cine={"dof": {"target": 0, "aperture": 0.0026}})
 S("dingding", 182, "fog", [RIDE("me", 0, 0, 0, -14, D(182) + 6, face="determined", faces=[(183, "grin")])], low(0, 2, side=-2.5, dist=8, h=1.0, ty=3.0, push=0.15, shake=IMPACT(0, 0.4)),
-  vfx=[MIST(0.24)], sfx=[{"type": "bell_pop", "at": 0}, {"type": "bell_pop", "word": 183}])
+  vfx=[MIST(0.24)], sfx=[{"type": "bike_bell", "at": 0}, {"type": "bike_bell", "word": 183}])
 d = D(184)  # through the fog, fast, the camera racing alongside
 TF = RIDE("me", 0, 16, 0, -40, d, face="determined", ride={"lean": 28})
 S("throughfog", 184, "fog", [TF] + [A(f"k{k}", x, z, 0, bg=(k, "worried", d)) for k, x, z in ((7, -8, 6), (11, 8, -4))],
@@ -286,8 +290,8 @@ S("knewforest", 195, "streetN", [PARKED("me", -2, -21, 90, face="thinking", face
   cine={"dof": {"target": 0, "aperture": 0.0024}, "exposure": 0.85, "bloom": 0.25}, pop=199)
 S("back1", 201, "fog", [RIDE("me", 0, 0, 0, -20, D(201) + 4, face="determined")], cam([0, 3.5, -6], [-4, 3.6, 10], push=0.3, whip=-7), vfx=[MIST(0.3)])
 FOLLOW = lambda who, d, mood="relief", z0=-18, z1=10: [RIDE("me", 0, z0, 0, z1, d + 6, face="grin")] + [RIDE(w, 0, z0 - 8.5 * (n + 1), 0, z1 - 8.5 * (n + 1), d + 6, **({"bg": (int(w[1:]), mood, d)} if w.startswith("k") else {"face": "bigHappy"})) for n, w in enumerate(who)]
-S("back2", 205, "fog", FOLLOW(["k2"], D(205)), cam([0, 3.4, -2], [5.5, 3.0, 10], push=0.2, whip=6), vfx=[MIST(0.26)], sfx=[{"type": "bell_pop", "at": 3, "gain": -6}])
-S("back3", 207, "fog", FOLLOW(["twin1", "twin2"], D(207)), cam([0, 3.4, -4], [-5.5, 3.0, 10], push=0.2, whip=-6), vfx=[MIST(0.26)], sfx=[{"type": "bell_pop", "at": 3, "gain": -6}])
+S("back2", 205, "fog", FOLLOW(["k2"], D(205)), cam([0, 3.4, -2], [5.5, 3.0, 10], push=0.2, whip=6), vfx=[MIST(0.26)], sfx=[{"type": "bike_bell", "at": 3, "gain": -8}])
+S("back3", 207, "fog", FOLLOW(["twin1", "twin2"], D(207)), cam([0, 3.4, -4], [-5.5, 3.0, 10], push=0.2, whip=-6), vfx=[MIST(0.26)], sfx=[{"type": "bike_bell", "at": 3, "gain": -8}])
 d = D(209)  # thirty kids: the whole class home on the night street, every face different
 HOMEKIDS = [PARKED(f"k{k}", x, z, yaw, bg=(k, "relief", d)) for k, x, z, yaw in ((0, -14, -1, 20), (1, -7.5, -2, 10), (2, 0, -1.5, 0), (3, 7.5, -2, -10), (4, 14, -1, -20),
                                                                              (5, -11, 7, 15), (6, -3.5, 7.5, 5), (8, 3.5, 7.5, -5), (9, 11, 7, -15))]
@@ -305,7 +309,7 @@ S("31places", 231, "beachG", [M31], TRK(M31, D(231), side=-2, dist=11),
   vfx=[OBJ({"kind": "iceCreamTruck", "pos": [16, 0, -10], "yaw": -70})], crowds=[crowd([-20, -16, -8, -10], 5, 20, "calm", 15)], sfx=[{"type": "transition", "at": 0}, {"type": "money", "word": 234, "gain": -6}])
 d = D(237)
 S("jaxarrives", 237, "streetG", [RIDE("jax", 18, 2, 5.8, 2, d - 6, hold=d + 10, face="awkward", faces=[(242, "grin")]), PARKED("me", -3.4, 2, 0, face="dotSmile")],
-  med(1.5, 2, side=2.5, dist=19, ty=3.8, h=5, push=0.2, fov=50), crowds=FAR_WALKERS(16), sfx=[{"type": "bell_pop", "word": 241, "gain": -4}])
+  med(1.5, 2, side=2.5, dist=19, ty=3.8, h=5, push=0.2, fov=50), crowds=FAR_WALKERS(16), sfx=[{"type": "bike_bell", "word": 241, "gain": -6}])
 S("driveway", 245, "streetG", [PARKED("me", -3.4, 2, 0, face="smug", faces=[(246, "catSmile")]), PARKED("jax", 3.4, 2, 0, face="grin")],
   med(0, 2, side=0.4, dist=17, ty=4.0, h=4.8, push=0.15, fov=48), cine={"dof": {"target": 0, "aperture": 0.0016}}, pop=246)
 
