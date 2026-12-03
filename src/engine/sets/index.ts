@@ -52,3 +52,7 @@ sets.add("volcano", (scene, p, seed) => {
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
 sets.add("fairSquare", (scene, p) => fairSquare(scene, p as Partial<FairSquareParams>)); // fixed seed: the same square in every shot
+
+// Background pack 2026-12-03 (new projects only): classroom, bedroom, livingRoom, library, forestPath, beach, cityStreet, park.
+import { MODERN_SETS, type ModernParams } from "./modern";
+for (const [name, build] of Object.entries(MODERN_SETS)) sets.add(name, (scene, p, seed) => build(scene, { seed, ...(p as ModernParams) }));
