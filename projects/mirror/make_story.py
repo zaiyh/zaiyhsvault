@@ -1,4 +1,4 @@
-"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
+﻿"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
 usage (studio folder): python3 projects/mirror/make_story.py && npx tsx scripts/build-video.ts projects/mirror
 then the clipping check: npx tsx scripts/collide_check.ts projects/mirror/final.json --allow projects/mirror/touch_ok.json
 
@@ -33,7 +33,7 @@ K = lambda *pairs: [{"f": f, "v": v} for f, v in pairs]
 # ---------------------------------------------------------------- actors
 def A(ch, x, z, yaw=0, face="neutralTalk", faces=(), clips=(), **kw):
     a = {"character": ch, "pos": [x, z], **({} if yaw is None else {"yaw": yaw}), "faces": [{"f": 0, "v": face}] + [({"word": w, "v": v} if w >= 0 else {"f": -w, "v": v}) for w, v in faces]}
-    if clips: a["clips"] = [({"clip": c, "word": w} if w >= 0 else {"clip": c, "at": w}) for c, w in clips]
+    if clips: a["clips"] = [{"clip": c, "at": w} for c, w in clips]      # clip start is a local frame (was read as a word index when >= 0)
     a.update(kw); return a
 def SH(ch, x, z, yaw=0, face="neutralTalk", **kw):
     """a living shadow, standing"""
@@ -141,7 +141,8 @@ S("hall", 40, "hall", [DEX(11.4, -10.2, 200, "determined")], cam([9.5, 5, -13.5]
 S("toaster", 42, "kitchen", [],
   cam([5.2, 3.2, -3.6], [9, 4.6, 6], push=0.06, fov=40), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
   "sheet": {"color": "#c84a4a", "onAt": L(42, 44)}})], pop=44)
-S("forty", 45, "gran", [A("grandma", 12.6, -0.4, 140, "deadpan", look=[0.02, 0])], cam([13.4, 4.8, -1], [13.4, 6, -9], push=0.12, fov=50),
+GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)        # sees Grandma and her mirror together
+S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
 S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("holdTiny", 0)], faces=[(56, "smug")])],
   med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[PROPS({"shape": "box", "pos": [-3, 1.3, -2.2], "size": [4.4, 2.6, 2.6], "color": "#8a6a4a"}),
@@ -153,9 +154,9 @@ S("followed", 59, "street", [DEX(-2, 1.5, 90, "worried", path=[{"u": 0, "pos": [
 BUS = OBJ({"kind": "schoolBus", "pos": [3, 0, -9.7], "yaw": 90})
 S("bus", 63, "street", [DEX(-3, -1.5, 90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -1.5]}, {"u": 1, "pos": [3, -1.5]}], clips=[("walk", -100)]),
                         REFL(0, face="happyArcs", clips=[("wave", 0)])],
-  cam([1, 4.8, -7.2], [-1, 5.4, 7], push=0.1, fov=40), vfx=[BUS, MIRRORS({"pos": [1.5, 5.6, -7.0], "size": [9, 2.0], "kind": "window", "tint": "#8a96a6"})], pop=69)
+  cam([1, 5.0, -7.2], [-5, 5.5, 6], push=0.1, fov=44), vfx=[BUS, MIRRORS({"pos": [1.5, 4.6, -7.0], "size": [9, 3.0], "kind": "window", "tint": "#8a96a6"})], pop=69)
 S("puddle", 70, "street", [DEX(0, 1.2, 0, "worried", inMirror=False, look=[0, 0.05]), REFL(0, face="determined", clips=[("pointSide", 0)])],
-  cam([0.2, 2.6, 2.0], [0.4, 4.6, 10], push=0.05, fov=46), vfx=[MIRRORS({"pos": [0.2, 0.06, 3.8], "size": [4.4, 3.4], "rotX": -90, "kind": "puddle"})], pop=75)
+  cam([0.2, 1.2, 5.5], [0.4, 3.0, 13.5], push=0.05, fov=56), vfx=[MIRRORS({"pos": [0.2, 0.06, 7], "size": [5, 4], "rotX": -90, "kind": "puddle"})], pop=75)
 S("home", 76, "street", [DEX(0, 2, -60, "worried", look=[-0.04, 0])], wide(-6, -6, side=8, dist=20, h=6, ty=5, push=0.15), sfx=[{"type": "whoosh_quick", "word": 76}])
 LENS = lambda x: {"pos": [x, 4.57, -5.6], "size": [0.34, 0.26], "kind": "lens", "frame": "#c83a5a"}
 S("glasses", 78, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.2, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
@@ -183,8 +184,8 @@ S("caught", 126, "hall", [DEX(-0.8, -3.8, 180, "happyArcs", clips=[("diveCatch",
 # ================================================================ 5. the reveal and Grandma (130-165)
 S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],
   cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
-S("sheetoff", 139, "gran", [A("grandma", 12.6, -0.4, 140, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
-  cam([13.4, 4.8, -1], [13.4, 6, -9], push=0.12, fov=50), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
+S("sheetoff", 139, "gran", [A("grandma", 12.6, -0.4, 115, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
+  GRAN_CAM(0.1), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
 S("smiling", 148, "gran", [A("grandma", 11, -1.5, 90, "deadpan", inMirror=False, faces=[(156, "bigHappy")]), REFL(0, ch="grandma", face="deadpan", faces=[(151, "bigHappy")])],
   cam([14.8, 5.6, -3], [6, 5.8, -7.5], push=0.08, fov=40), vfx=[MIRRORS(GRAN_MIRROR(), backdrop=GRAN_BACK)], pop=152)
 S("sowasshe", 153, "gran", [A("grandma", 11, -1.5, -30, "deadpan", faces=[(156, "bigHappy")])], close(11, -1.5, side=1, dist=7.2, h=5.4, ty=5.0, push=0.05), pop=157)
