@@ -141,44 +141,44 @@
    ],
    "sfx": [
     {
-     "type": "riser_hook",
+     "type": "warrior_risers/riser_05",
      "at": 0,
      "gain": 6
     },
     {
-     "type": "riser_whoosh",
+     "type": "warrior_risers/riser_04",
      "word": 59,
-     "lead": 1.0,
+     "lead": 2.09,
      "gain": 6
     },
     {
-     "type": "riser_hit",
+     "type": "warrior_risers/riser_02",
      "word": 86,
-     "lead": 0.8,
-     "gain": 7
-    },
-    {
-     "type": "riser_tone",
-     "word": 104,
-     "lead": 1.8,
+     "lead": 0.73,
      "gain": 6
     },
     {
-     "type": "riser_hit",
-     "word": 118,
-     "lead": 0.8,
-     "gain": 7
+     "type": "warrior_risers/riser_10",
+     "word": 104,
+     "lead": 2.0,
+     "gain": 6
     },
     {
-     "type": "riser_whoosh",
+     "type": "warrior_risers/riser_15",
+     "word": 118,
+     "lead": 0.61,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_11",
      "word": 130,
-     "lead": 1.0,
+     "lead": 0.83,
      "gain": 5
     },
     {
-     "type": "riser_soft",
+     "type": "warrior_risers/riser_13",
      "word": 159,
-     "lead": 1.6,
+     "lead": 2.67,
      "gain": 4
     },
     {
@@ -625,10 +625,10 @@
    ],
    "sfx": [
     {
-     "type": "riser_fear",
+     "type": "warrior_risers/riser_03",
      "at": 23,
-     "lead": 5.14,
-     "gain": 5
+     "lead": 4.79,
+     "gain": 4.5
     },
     {
      "type": "whoosh_air",
@@ -2463,10 +2463,10 @@
    },
    "sfx": [
     {
-     "type": "riser",
+     "type": "warrior_risers/riser_09",
      "word": 98,
-     "lead": 1.2,
-     "gain": 5
+     "lead": 1.37,
+     "gain": 6
     },
     {
      "type": "pop_c",
