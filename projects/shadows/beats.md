@@ -6,17 +6,17 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 0.00 | 1.03 | In this town, | oldTown | NIGHT_MOODY | dex [worried → nervous]; dex [shocked → hollowShock] (cower, peek) | 8 town crowd, streetLamps | medium, push-in 5 % | — |
 | 2 | 1.03 | 2.03 | your shadow keeps you safe at night. | oldTown | NIGHT_MOODY | odell [dotSmile → happyArcs] (walk); odell [happyArcs → dotSmile]; coach [bigHappy → laugh] (walk); coach [happyArcs → dotSmile] | 8 town crowd, streetLamps | wide, push-in 15 % | — |
-| 3 | 3.07 | 1.67 | If it ever lets go of your feet, | oldTown | NIGHT_MOODY | hollis [smug → happyArcs]; hollis [neutralTalk → smug] | streetLamps | medium, push-in 10 % | — |
+| 3 | 3.07 | 1.67 | If it ever lets go of your feet, | oldTown | NIGHT_MOODY | hollis [smug → happyArcs]; hollis [neutralTalk → smug] | streetLamps | medium, push-in 11 % | — |
 | 4 | 4.73 | 1.77 | the Dark takes you. | oldTown | NIGHT_MOODY | — | streetLamps, theDark | very wide, push-in 4 % | riser_fear |
 | 5 | 6.50 | 2.07 | My shadow is scared of the dark. | oldTown | NIGHT_MOODY | dex [deadpan → blank]; dex [shocked → hollowShock] (cower) | streetLamps | medium, push-in 19 % | — |
 | 6 | 8.57 | 1.67 | I'm Dex. I'm eleven. | oldTown | NIGHT_MOODY | dex [neutralTalk → smug]; dex [worried → nervous] (peek) | streetLamps | close-up, push-in 6 % | — |
-| 7 | 10.23 | 2.33 | And my shadow hides behind my heels. | oldTown | NIGHT_MOODY | dex [deadpan → blank]; dex [shocked → hollowShock] | streetLamps | close-up | — |
+| 7 | 10.23 | 2.33 | And my shadow hides behind my heels. | oldTown | NIGHT_MOODY | dex [deadpan → blank]; dex [shocked → hollowShock] | streetLamps | medium, push-in 4 % | — |
 | 8 | 12.57 | 2.20 | Hollis's shadow is twelve feet tall and | oldTown | NIGHT_MOODY | hollis [smug → proud]; hollis [smug → happyArcs] | streetLamps | medium, push-in 12 % | — |
 | 9 | 14.77 | 1.13 | knows karate. | oldTown | NIGHT_MOODY | hollis [angryTalk → angryFrown] (karateKick) | streetLamps | wide, push-in 10 %, shake | — |
 | 10 | 15.90 | 2.13 | Mine once ran from a moth. | oldTown | NIGHT_MOODY | dex [deadpan → blank]; dex [scream → hollowShock] (runLeaning) | streetLamps, props | medium, push-in 18 % | — |
 | 11 | 18.03 | 1.87 | Every night at 7:52, | oldTown | GOLDEN_HOUR | — | streetLamps | very wide, push-in 10 % | clock_tick |
 | 12 | 19.90 | 1.13 | the street lamps come on, | oldTown | NIGHT_MOODY | odell [dotSmile → happyArcs]; coach [bigHappy → laugh] | 8 town crowd, streetLamps | wide, push-in 18 % | — |
-| 13 | 21.03 | 2.80 | because a shadow needs light to hold on. | oldTown | NIGHT_MOODY | dex [smug → happyArcs]; dex [happyArcs → dotSmile] | streetLamps | medium, push-in 10 % | — |
+| 13 | 21.03 | 2.80 | because a shadow needs light to hold on. | oldTown | NIGHT_MOODY | dex [smug → happyArcs]; dex [happyArcs → dotSmile] | streetLamps | medium, push-in 11 % | — |
 | 14 | 23.83 | 2.23 | Mrs. Odell's shadow walks her dog. | oldTown | NIGHT_MOODY | odell [dotSmile → happyArcs] (wave); odell [happyArcs → dotSmile] (walk); biscuit [happyArcs → dotSmile] (walk, wag) | streetLamps | medium, push-in 22 % | — |
 | 15 | 26.07 | 2.93 | Then, on Monday, the lamp on Bell Street went out. | oldTown | NIGHT_MOODY | — | streetLamps | medium, push-in 5 % | transition |
 | 16 | 29.00 | 3.87 | In the morning, Mrs. Odell's dog had no shadow. | oldTown | DAY_FAIR | odell [worried → shocked]; biscuit [neutralTalk → worried] | 8 town crowd | medium, push-in 21 % | transition |
@@ -46,7 +46,7 @@
 | 40 | 82.03 | 1.93 | Hollis's shadow threw a kick at it. | oldTown | NIGHT_MOODY | hollis [angryTalk → angryFrown] (karateKick); hollis [shocked → hollowShock] | theDark | wide, push-in 10 %, shake | — |
 | 41 | 83.97 | 0.70 | Gone. | oldTown | NIGHT_MOODY | hollis [hollowShock → shocked] | — | close-up, push-in 4 %, shake | hit |
 | 42 | 84.67 | 1.47 | Hollis grabbed my arm. | oldTown | NIGHT_MOODY | hollis [scream → hollowShock] (reachForward); dex [shocked → hollowShock]; dex [shocked → hollowShock] (cower) | — | medium, push-in 20 % | — |
-| 43 | 86.13 | 0.90 | "Don't let go of yours." | oldTown | NIGHT_MOODY | hollis [scream → hollowShock] | — | close-up, push-in 4 %, shake | — |
+| 43 | 86.13 | 0.90 | "Don't let go of yours." | oldTown | NIGHT_MOODY | hollis [scream → hollowShock] | — | medium, push-in 4 %, shake | — |
 | 44 | 87.03 | 2.93 | The Dark rolled right up to our porch. | oldTown | NIGHT_MOODY | dex [shocked → hollowShock]; dad [determined → angryFrown] | theDark | wide, push-in 13 %, shake | transition |
 | 45 | 89.97 | 1.50 | Dad stepped in front of me. | oldTown | NIGHT_MOODY | dex [shocked → hollowShock]; dad [determined → angryFrown] (walk) | theDark | medium, push-in 6 % | — |
 | 46 | 91.47 | 1.97 | No shadow. In the dark. | oldTown | NIGHT_MOODY | dad [determined → angryFrown]; dex [worried → nervous] | theDark | medium, push-in 7 % | — |

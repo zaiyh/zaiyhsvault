@@ -121,7 +121,7 @@ S("everyone", 3, "street", [A("odell", -7, 3, 70, "dotSmile", path=[{"u": 0, "po
                             SH("coach", 0, 0, None, "happyArcs", follow={"actor": 2, "offset": [-1.4, -3.4], "lag": 4, "mimic": True})],
   wide(0, 2, side=2, dist=24, h=6, ty=4.0, push=0.15), vfx=[LAMPS()], crowds=FAR_WALKERS(2), pop=5)
 S("letgo", 10, "street", [A("hollis", 2, 3, 20, "smug"), FLAT("hollis", 0, "neutralTalk", stretch=2.2, dir_=200)],
-  low(2, 1, side=3, dist=9, h=1.4, ty=3.0, push=0.12), vfx=[LAMPS()])
+  low(2, 1, side=4, dist=14, h=2.0, ty=3.6, push=0.12), vfx=[LAMPS()])
 S("darkeyes", 18, "street", [], cam([4, 14, -150], [2, 4.5, 8], push=0.04, fov=24, hh=0.2), vfx=[LAMPS(), DARK(pos=(4, -150), eyes=30, h=26)],
   sfx=[{"type": "riser_fear", "word": 18}])
 S("scared", 22, "street", [A("dex", 0, 2, -10, "deadpan", look=[0.03, 0]), FOLLOW("dex", 0, "shocked", off=(2.2, -4.6), clips=[("cower", -10)], look=[0.0, 0.0])],
@@ -129,11 +129,11 @@ S("scared", 22, "street", [A("dex", 0, 2, -10, "deadpan", look=[0.03, 0]), FOLLO
 S("dex", 29, "street", [A("dex", 0, 2, 8, "neutralTalk", faces=[(31, "smug")]), FOLLOW("dex", 0, "worried", clips=[("peek", -4)])],
   close(0, 2, side=0.8, dist=7.6, push=0.06), vfx=[LAMPS()], lights=[FACE(0, 2), RIM], talk=[29, 32])
 S("heels", 33, "street", [A("dex", 0, 2, 0, "deadpan"), FLAT("dex", 0, "shocked", stretch=0.75, dir_=180)],
-  cam([0, 0.6, 0.6], [2.6, 1.6, 6.5], push=0.06, fov=40), vfx=[LAMPS()], pop=39)
+  cam([0, 1.4, 0.6], [3.4, 2.6, 9.5], push=0.06, fov=44), vfx=[LAMPS()], pop=39)
 S("hollis", 40, "street", [A("hollis", -2, 4, 15, "smug", faces=[(45, "proud")]), SH("hollis", 2.6, -0.6, -10, "smug", scale=2.4)],
   low(0, 2, side=1.5, dist=12, h=1.6, ty=8.5, push=0.12), vfx=[LAMPS(xs=(-26, -13, 13, 26))], lights=[FACE(-2, 4), RIM], pop=43)
-S("karate", 47, "street", [SH("hollis", -2, -0.5, 90, "angryTalk", scale=2.4, clips=[("karateKick", L(47, 48))])],
-  cam([1, 6, 0], [1, 5.0, 26], push=0.1, fov=42, shake=IMPACT(L(47, 48) + 4, 0.5)), vfx=[LAMPS(xs=(-26, -13, 13, 26))], sfx=[{"type": "whoosh_quick", "word": 48}])
+S("karate", 47, "street", [SH("hollis", -2, -0.5, 90, "angryTalk", sil={"color": "#2a3858"}, scale=2.4, clips=[("karateKick", L(47, 48))])],
+  cam([0, 7, 0], [2, 2.2, 24], push=0.1, fov=50, shake=IMPACT(L(47, 48) + 4, 0.5)), vfx=[LAMPS(xs=(-26, -13, 13, 26))], sfx=[{"type": "whoosh_quick", "word": 48}])
 S("moth", 49, "street", [A("dex", -3, 2, 15, "deadpan", faces=[(53, "blank")]), SH("dex", 1, 0, 90, "scream", path=[{"word": 51, "pos": [1, 0]}, {"u": 1, "pos": [6.5, 0.5]}], clips=[("runLeaning", -100)])],
   med(0, 1, side=1, dist=13, push=0.18), vfx=[LAMPS(), {"type": "props", "items": [{"size": [0.35, 0.12, 0.25], "pos": [0.6, 5.6, -2.0], "color": "#f2ead8", "glow": 0.6}]}], pop=54)
 S("clock", 55, "dusk", [], cam([-16, 24, -48], [-6, 8, 4], push=0.1, fov=26), vfx=[LAMPS(on={x: L(55, 59) + i * 4 for i, x in enumerate((-26, -13, 0, 13, 26))}, intensity=30)],
@@ -141,7 +141,7 @@ S("clock", 55, "dusk", [], cam([-16, 24, -48], [-6, 8, 4], push=0.1, fov=26), vf
 S("lampson", 59, "street", [A("odell", -6, 2, 30, "dotSmile"), A("coach", 4, 3, -20, "bigHappy")],
   wide(0, -2, side=-4, dist=26, h=6.5, ty=4.0, push=0.18), vfx=[LAMPS(on={x: i * 3 for i, x in enumerate((-26, -13, 0, 13, 26))})], crowds=FAR_WALKERS(3), pop=62)
 S("holdon", 64, "street", [A("dex", 0, 2, 0, "smug"), FLAT("dex", 0, "happyArcs", stretch=1.8, dir_=190)],
-  cam([0, 0.2, -0.5], [3, 7.5, 7], push=0.12, fov=44), vfx=[LAMPS()], pop=70)
+  cam([0, 1.0, -0.5], [4, 9.5, 11], push=0.12, fov=44), vfx=[LAMPS()], pop=70)
 S("dogwalk", 72, "street", [A("odell", -5, 3, 20, "dotSmile", clips=[("wave", L(72, 75))]),
                             SH("odell", -1, 1.5, 90, "happyArcs", path=[{"u": 0, "pos": [-1, 1.5]}, {"u": 1, "pos": [5, 1.5]}], clips=[("walk", -100)]),
                             A("biscuit", 1.2, 4.8, 90, "happyArcs", path=[{"u": 0, "pos": [1.2, 4.8]}, {"u": 1, "pos": [7.2, 4.8]}], clips=[("walk", -100), ("wag", 0)])],
@@ -163,8 +163,8 @@ S("donuts", 122, "dusk", [A("coach", 0, 2, 10, "eyesClosedTalk", faces=[(124, "b
   close(0, 2, side=-1, dist=7.6, push=0.06), pop=124)
 S("notice", 126, "dusk", [A("coach", -3, 2, 20, "laugh", prop="item", item={"kind": "donut"}, clips=[("presentPlate", -20)]), SH("coach", 2.5, 0.5, 90, "happyArcs", clips=[("pushUp", 0)])],
   med(-0.5, 1.5, side=2, dist=13, push=0.2))
-S("hollisdid", 131, "street", [SH("hollis", 0, 0, 160, "suspicious", scale=2.4, look=[0.02, -0.02])],
-  cam([0, 10.5, 0], [-2, 9.5, 9], push=0.05, fov=40), vfx=[LAMPS(xs=(-26, 26))], pop=133)
+S("hollisdid", 131, "street", [SH("hollis", 0, 0, 160, "suspicious", sil={"color": "#2a3858"}, scale=2.4, look=[0.02, -0.02])],
+  cam([0, 9.6, 0], [-2.5, 6.8, 11], push=0.05, fov=44), vfx=[LAMPS(xs=(-26, -13, 13, 26))], pop=133)
 S("chase", 134, "street", [SH("hollis", 0, -6, 180, "angryTalk", scale=2.4, path=[{"u": 0, "pos": [0, -6]}, {"u": 1, "pos": [0, -16]}], clips=[("runLeaning", -100)])],
   wide(0, -12, side=3, dist=36, h=9, ty=9, push=0.1), vfx=[LAMPS(xs=(-26, 26))], sfx=[{"type": "whoosh_air", "word": 135}])
 S("cameback", 140, "street", [SH("hollis", 0, -14, 0, "gloomy", scale=2.4, sil={"blackEye": "L"}, path=[{"u": 0, "pos": [0, -14]}, {"u": 1, "pos": [0, -6]}], clips=[("walk", -100)])],
@@ -184,13 +184,13 @@ S("hat", 180, "porch", [A("dad", 2.6, 0.4, 35, "deadpan", look=[-0.02, -0.02])],
   close(2.6, 0.4, side=1.2, dist=6.6, h=5.0, ty=4.8, push=0.05), lights=[PORCH_LAMP(), FACE(2.6, 0.4, 4.8, 90), RIM])
 S("watching", 192, "porch", [A("dad", 0, 0.4, 180, "deadpan")],
   cam([0, 8, 120], [-1.5, 5.6, -3.5], push=0.04, fov=40), lights=[PORCH_LAMP(), RIM], vfx=[DARK(pos=(0, 160), dir_=180, eyes=10, h=24)])
-S("window", 195, "kitchen", [A("dex", -11.0, -2.4, 270, "neutralTalk", silhouette={}, clips=[("sit", -10), ("watchStill", -10)], look=[-0.02, -0.04])],
+S("window", 195, "kitchen", [A("dex", -11.0, -2.4, 270, "neutralTalk", silhouette={"color": "#2a3858"}, clips=[("sit", -10), ("watchStill", -10)], look=[-0.02, -0.04])],
   med(-11, -2.4, side=6, dist=10, h=4.6, ty=4.0, push=0.15, fov=44), touch=[["dex", "set"]],
   lights=[{"kind": "spot", "pos": [-20, 9, -5.5], "target": [-10, 1, -2.4], "color": "#6a8ad8", "intensity": 900, "angle": 14, "penumbra": 0.8, "gobo": "window"},
-          {"kind": "point", "pos": [4, 6, 2], "color": "#ffb070", "intensity": 14}], sfx=[{"type": "transition", "at": 0}])
-S("stare", 203, "kitchen", [A("dex", -11.0, -2.4, 270, "neutralTalk", silhouette={}, clips=[("sit", -10), ("watchStill", -10)], look=[-0.03, -0.04])],
+          {"kind": "point", "pos": [4, 6, 2], "color": "#ffb070", "intensity": 60}], sfx=[{"type": "transition", "at": 0}])
+S("stare", 203, "kitchen", [A("dex", -11.0, -2.4, 270, "neutralTalk", silhouette={"color": "#2a3858"}, clips=[("sit", -10), ("watchStill", -10)], look=[-0.03, -0.04])],
   close(-11, -2.4, side=4.5, dist=4.5, h=5.0, ty=4.4, push=0.04, fov=40), touch=[["dex", "set"]],
-  lights=[{"kind": "spot", "pos": [-20, 9, -5.5], "target": [-10, 1, -2.4], "color": "#6a8ad8", "intensity": 900, "angle": 14, "penumbra": 0.8, "gobo": "window"}])
+  lights=[{"kind": "spot", "pos": [-20, 9, -5.5], "target": [-10, 1, -2.4], "color": "#6a8ad8", "intensity": 900, "angle": 14, "penumbra": 0.8, "gobo": "window"}, {"kind": "point", "pos": [4, 6, 2], "color": "#ffb070", "intensity": 60}])
 
 # ================================================================ 4. Thursday: the Dark (211-272)
 ALL_OUT = L(211, 218)
@@ -215,8 +215,8 @@ S("kick", 256, "dark", [SH("hollis", -6, 2, 90, "angryTalk", scale=2.4, sil={"bl
   cam([2, 7, -4], [-2, 5.5, 24], push=0.1, fov=46, shake=IMPACT(L(256, 260) + 4, 0.6)), vfx=[DARK(pos=(10, -18), eyes=14, w=30, h=26)], lights=[FACE(-12, 5), RIM], sfx=[{"type": "whoosh_quick", "word": 260}])
 S("gone", 263, "dark", [A("hollis", 0, 2, 20, "hollowShock")], close(0, 2, side=-1, dist=7.4, push=0.05, shake=IMPACT(0, 0.5)), lights=[FACE(0, 2), RIM], sound="hit")
 S("grab", 264, "dark", [A("hollis", -2.3, 2, 70, "scream", clips=[("reachForward", L(264, 265))]), A("dex", 2.3, 2, -70, "shocked"), FOLLOW("dex", 1, "shocked", off=(2.2, -4.6), clips=[("cower", -10)])],
-  med(0, 2, side=1, dist=12, push=0.2), lights=[FACE(0, 2), RIM], touch=[["hollis#0", "dex#1"]], pop=265)
-S("dontlet", 268, "dark", [A("hollis", 0, 2, 15, "scream", talkStyle="shout")], close(0, 2, side=1, dist=7.2, push=0.05, shake=IMPACT(0, 0.3)), lights=[FACE(0, 2), RIM], talk=[268, 272])
+  med(0, 2, side=1, dist=15, h=5.0, ty=4.6, push=0.2), lights=[FACE(0, 2), RIM], touch=[["hollis#0", "dex#1"]], pop=265)
+S("dontlet", 268, "dark", [A("hollis", 0, 2, 15, "scream", talkStyle="shout")], close(0, 2, side=1, dist=8.4, h=5.6, ty=5.2, push=0.05, shake=IMPACT(0, 0.3)), lights=[FACE(0, 2), RIM], talk=[268, 272])
 
 # ================================================================ 5. the porch (273-355)
 PD = (0, 30)    # where the Dark stands in front of the porch (it faces the house: dir 180)
@@ -237,17 +237,17 @@ S("letgo", 316, "porch", [A("dex", -2.6, -1.5, 180, "determined"), SH("dex", -2.
   cam([-2.6, 3, 0], [-9, 4.2, 4], push=0.08, fov=42), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP(), RIM], touch=[["dex#0", "dex#1"]], sfx=[{"type": "pop_soft", "word": 317}])
 S("ran", 319, "porch", [SH("dex", -2.0, 1.2, 180, "determined", path=[{"u": 0, "pos": [-2.0, 1.2]}, {"u": 1, "pos": [-1.5, 22]}], clips=[("runLeaning", -100)])],
   cam([-2, 4, 14], [-2, 5.5, -4.0], push=0.04, fov=46), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP()], touch=[["dex", "theDark"], ["dex", "set"]], sfx=[{"type": "whoosh_air", "word": 321}])
-S("shouted", 326, "porch", [A("dad", -1.0, 1.0, 200, "scream", talkStyle="shout")], close(-1.0, 1.0, side=1.5, dist=-7.2, push=0.05, shake=IMPACT(0, 0.3)), lights=[PORCH_LAMP(), FACE(-1.0, 1.0)], talk=[326, 329])
+S("shouted", 326, "porch", [A("dad", -1.0, 1.0, 10, "scream", talkStyle="shout")], close(-1.0, 1.0, side=1.5, dist=7.2, push=0.05, shake=IMPACT(0, 0.3)), lights=[PORCH_LAMP(), FACE(-1.0, 1.0)], talk=[326, 329])
 S("leaned", 330, "porch", [A("dad", -1.0, 1.0, 180, "determined")],
   cam([-1.6, 12, 14], [-3, 2.0, -4.5], push=0.05, fov=55), vfx=[DARK(pos=(0, 22), dir_=180, lean=K((0, 0), (L(330, 333) + 10, 0.8)), eyes=12)], lights=[PORCH_LAMP()])
 S("stopped", 336, "porch", [], cam([0, 14, 18], [-1, 5, 3], push=0.03, fov=36, hh=0.1), vfx=[DARK(pos=(0, 22), dir_=180, lean=0.8, eyes=30)], lights=[PORCH_LAMP()], sfx=[{"type": "pop_soft_in", "word": 337}])
 OUT = [{"u": 0, "pos": [0, 14]}, {"u": 1, "pos": [0, 8]}]
-S("walkedout", 338, "porch", [SH("dex", 0.4, 14, 180, "neutralTalk", path=[{"u": 0, "pos": [2.2, 15]}, {"u": 1, "pos": [2.2, 9]}], clips=[("walk", -100), ("holdHandR", -10)]),
-                              SH("dad", -2.2, 15, 180, "neutralTalk", path=[{"u": 0, "pos": [-2.2, 15]}, {"u": 1, "pos": [-2.2, 9]}], clips=[("walk", -100), ("holdHandL", -10)])],
+S("walkedout", 338, "porch", [SH("dex", 0.4, 14, 180, "neutralTalk", sil={"color": "#2a3858"}, path=[{"u": 0, "pos": [2.2, 15]}, {"u": 1, "pos": [2.2, 9]}], clips=[("walk", -100), ("holdHandR", -10)]),
+                              SH("dad", -2.2, 15, 180, "neutralTalk", sil={"color": "#2a3858"}, path=[{"u": 0, "pos": [-2.2, 15]}, {"u": 1, "pos": [-2.2, 9]}], clips=[("walk", -100), ("holdHandL", -10)])],
   cam([0, 5, 12], [-1, 4.4, -3.5], push=0.06, fov=36), vfx=[DARK(pos=(0, 24), dir_=180, lean=0.5, eyes=14)], lights=[PORCH_LAMP()], touch=[["dex", "dad"]])
-S("myshadow", 342, "porch", [SH("dex", 2.2, 8, 180, "happyArcs", clips=[("holdHandR", -10)])], close(2.2, 8, side=0.5, dist=-7.0, push=0.05), vfx=[DARK(pos=(0, 24), dir_=180, lean=0.5, eyes=10)], lights=[PORCH_LAMP()])
-S("hands", 344, "porch", [SH("dex", 2.2, 9, 180, "happyArcs", path=[{"u": 0, "pos": [2.2, 9]}, {"u": 1, "pos": [2.2, 5]}], clips=[("walk", -100), ("holdHandR", -10)]),
-                          SH("dad", -2.2, 9, 180, "happyArcs", path=[{"u": 0, "pos": [-2.2, 9]}, {"u": 1, "pos": [-2.2, 5]}], clips=[("walk", -100), ("holdHandL", -10)])],
+S("myshadow", 342, "porch", [SH("dex", 2.2, 8, 180, "happyArcs", sil={"color": "#2a3858"}, clips=[("holdHandR", -10)])], close(2.2, 8, side=0.5, dist=-7.0, push=0.05), vfx=[DARK(pos=(0, 24), dir_=180, lean=0.5, eyes=10)], lights=[PORCH_LAMP()])
+S("hands", 344, "porch", [SH("dex", 2.2, 9, 180, "happyArcs", sil={"color": "#2a3858"}, path=[{"u": 0, "pos": [2.2, 9]}, {"u": 1, "pos": [2.2, 5]}], clips=[("walk", -100), ("holdHandR", -10)]),
+                          SH("dad", -2.2, 9, 180, "happyArcs", sil={"color": "#2a3858"}, path=[{"u": 0, "pos": [-2.2, 9]}, {"u": 1, "pos": [-2.2, 5]}], clips=[("walk", -100), ("holdHandL", -10)])],
   cam([0, 3.6, 6], [0.5, 4.0, -6.0], push=0.12, fov=44), vfx=[DARK(pos=(0, 24), dir_=180, lean=0.5, eyes=10)], lights=[PORCH_LAMP()], touch=[["dex", "dad"]], pop=348)
 S("brim", 352, "porch", [SH("dad", -2.2, 5, 180, "happyArcs", clips=[("holdHandL", -10)])], close(-2.2, 5, side=-1.2, dist=-6.6, h=5.4, ty=5.2, push=0.04), lights=[PORCH_LAMP()], pop=354)
 
