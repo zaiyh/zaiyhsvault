@@ -125,7 +125,8 @@ def REFL(owner, ch="dex", face="neutralTalk", clips=(), lag=AHEAD, faces=()):
 def LIFT(*pairs): return [{"f": f, "y": y} for f, y in pairs]
 
 # ================================================================ 1. the rule (0-30)
-S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "shocked", inMirror=False), REFL(0, face="happyArcs", clips=[("wave", 0)])],
+# the rule, shown the normal way: Dex waves first, his reflection copies him a second later ("copies you one second late")
+S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False, clips=[("wave", L(0, 2))]), REFL(0, face="happyArcs", lag=30)],
   cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
 S("cover", 10, "hall", [DEX(11.4, -10.2, 200, "determined", clips=[("reachForward", -2)])],
   cam([9, 4.8, -13], [3, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
@@ -136,8 +137,8 @@ S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, fa
 S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[0.02, 0])], close(-4, -5, side=1.2, dist=7.6, h=5.2, ty=4.8, push=0.05), talk=[27, 31])
 
 # ================================================================ 2. covering everything (31-58)
-S("everymirror", 31, "bath", [DEX(4, -4, 90, "determined", path=[{"u": 0, "pos": [3, -5]}, {"u": 1, "pos": [11.5, -2]}], clips=[("walk", -100)])],
-  wide(8, -3, side=-4, dist=17, h=7, ty=5, push=0.12), vfx=[MIRRORS(BATH_MIRROR(sheet={"color": "#9ac8e8", "onAt": L(31, 38)}), backdrop=BATH_BACK)], pop=38)
+S("everymirror", 31, "bath", [DEX(4, -4, 90, "determined", path=[{"f": 0, "pos": [3, -5]}, {"f": 32, "pos": [12.76, -1.55]}], clips=[("walk", -100), ("reachForward", L(31, 38) - 6)])],     # brisk: there in about a second (2.25 strides, so he stops with his feet together), then reaches as the sheet drops
+  wide(10.5, -3, side=-4, dist=17, h=7, ty=5, push=0.12), vfx=[MIRRORS(BATH_MIRROR(sheet={"color": "#9ac8e8", "onAt": L(31, 38)}), backdrop=BATH_BACK)], pop=38)
 S("hall", 40, "hall", [DEX(11.4, -10.2, 200, "determined")], cam([9.5, 5, -13.5], [4, 5.6, -2], push=0.1, fov=42),
   vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8a84a", "onAt": 4}), backdrop=HALL_BACK)], pop=41)
 S("toaster", 42, "kitchen", [],

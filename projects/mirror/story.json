@@ -36,11 +36,17 @@
      "faces": [
       {
        "f": 0,
-       "v": "shocked"
+       "v": "happyArcs"
       },
       {
        "f": 14,
-       "v": "hollowShock"
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 11
       }
      ],
      "inMirror": false
@@ -57,16 +63,10 @@
        "v": "happyArcs"
       }
      ],
-     "clips": [
-      {
-       "clip": "wave",
-       "at": 0
-      }
-     ],
      "mirrorOnly": true,
      "follow": {
       "actor": 0,
-      "lag": -30,
+      "lag": 30,
       "mimic": true
      }
     }
@@ -669,21 +669,25 @@
       {
        "clip": "walk",
        "at": -100
+      },
+      {
+       "clip": "reachForward",
+       "at": 63
       }
      ],
      "path": [
       {
-       "u": 0,
+       "f": 0,
        "pos": [
         3,
         -5
        ]
       },
       {
-       "u": 1,
+       "f": 32,
        "pos": [
-        11.5,
-        -2
+        12.76,
+        -1.55
        ]
       }
      ]
@@ -695,12 +699,12 @@
      {
       "u": 0,
       "pos": [
-       4,
+       6.5,
        7,
        14
       ],
       "target": [
-       8,
+       10.5,
        5,
        -3
       ]
@@ -708,12 +712,12 @@
      {
       "u": 1,
       "pos": [
-       5.08,
+       7.58,
        6.76,
        11.96
       ],
       "target": [
-       8,
+       10.5,
        5,
        -3
       ],
