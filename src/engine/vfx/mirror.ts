@@ -6,7 +6,7 @@
 // items: [{ pos: [x, y, z] (centre), size: [w, h], rotY (deg; 0 = the glass faces +Z), rotX (deg; -90 = a puddle facing up),
 //   kind: "wall" (framed, default) | "puddle" (no frame, dark water tint) | "window" (thin dark frame, blue-grey tint) | "lens",
 //   frame: colour, tint: colour (the glass multiplies the reflection by it), sheet: { color, offAt?: frame } (a cloth
-//   hanging over the glass; offAt: it is pulled down and off) }]
+//   hanging over the glass; offAt: it is pulled down and off; onAt: it is thrown on) }]
 // backdrops: [{ pos, size: [w, h], rotY (default 180 = facing -Z), color }] walls only the mirrors see (open sets)
 import * as THREE from "three";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
@@ -23,7 +23,7 @@ const TINT: Record<string, string> = { wall: "#c8ccd2", puddle: "#6a7484", windo
 
 export const buildMirrors = (p: any) => {
   const g = new THREE.Group();
-  const sheets: { mesh: THREE.Mesh; offAt?: number; y0: number; h: number }[] = [];
+  const sheets: { mesh: THREE.Mesh; offAt?: number; onAt?: number; y0: number; h: number }[] = [];
   for (const it of (p.items ?? []) as any[]) {
     const kind = it.kind ?? "wall", [w, h] = it.size ?? [3, 4];
     const holder = new THREE.Group();
@@ -47,7 +47,7 @@ export const buildMirrors = (p: any) => {
       // a cloth draped over the glass, a little bigger than the frame, hanging slightly forward
       const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.9, h + 0.9, 0.08), new THREE.MeshStandardMaterial({ color: it.sheet.color ?? "#e8e2d4", roughness: 1 }));
       m.position.set(0, -0.15, 0.2); m.castShadow = m.receiveShadow = true; holder.add(m);
-      sheets.push({ mesh: m, offAt: it.sheet.offAt, y0: -0.15, h });
+      sheets.push({ mesh: m, offAt: it.sheet.offAt, onAt: it.sheet.onAt, y0: -0.15, h });
     }
     g.add(holder);
   }
@@ -64,6 +64,12 @@ export const buildMirrors = (p: any) => {
     object: g,
     update: (f: number) => {
       for (const s of sheets) {
+        if (s.onAt !== undefined && s.offAt === undefined) {
+          // thrown over the glass: drops in from above over 6 frames
+          const u = Math.min(1, Math.max(0, (f - s.onAt) / 6)), e = 1 - (1 - u) * (1 - u);
+          s.mesh.visible = f >= s.onAt; s.mesh.position.y = s.y0 + (1 - e) * (s.h * 0.8); s.mesh.position.z = 0.2 + (1 - e) * 0.6;
+          continue;
+        }
         if (s.offAt === undefined) continue;
         // pulled down and away over 10 frames
         const u = Math.min(1, Math.max(0, (f - s.offAt) / 10)), e = u * u * (3 - 2 * u);

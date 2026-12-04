@@ -1,0 +1,198 @@
+"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
+usage (studio folder): python3 projects/mirror/make_story.py && npx tsx scripts/build-video.ts projects/mirror
+then the clipping check: npx tsx scripts/collide_check.ts projects/mirror/final.json --allow projects/mirror/touch_ok.json
+
+Places: the hall (livingRoom set with a wall mirror and the stairs), the bathroom (bedroom set with a mirror), the
+kitchen (toaster, Grandma's soup), the street on the way to school (oldTown, day: the bus window, the puddle), the
+lunch room (classroom set), Grandma's room at night. Reflections are real mirrors (vfx "mirrors"); a reflection that
+moves first is a mirrorOnly copy of its owner following 30 frames ahead (lag -30), the owner is inMirror: false.
+"""
+import json, os, math
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WT = json.load(open(os.path.join(HERE, "words.json"), encoding="utf-8"))["words"]
+fr = lambda i: round(WT[i]["t"] * 30)
+L = lambda i, j: fr(j) - fr(i)      # local frame of word j in a shot starting at word i
+shots = []
+TOUCH = {}
+AHEAD = -30                          # one second ahead
+
+SCENES = {
+    "hall":    dict(set="livingRoom", setParams={"wall": "#d8e0c8", "accent": "#8a5a4a"}, look="DAY_FAIR", shadow={"focus": [4, 0, -6], "extent": 22}),
+    "bath":    dict(set="bedroom", setParams={"wall": "#cfe6e4", "floor": "#e8e8e2"}, look="DAY_FAIR", shadow={"focus": [0, 0, -6], "extent": 20}),
+    "kitchen": dict(set="kitchen", look="DAY_FAIR", shadow={"focus": [0, 3, -2], "extent": 20}),
+    "street":  dict(set="oldTown", setParams={"night": False, "wet": 0.6}, look="DAY_FAIR", shadow={"focus": [0, 0, 0], "extent": 30}),
+    "lunch":   dict(set="classroom", setParams={"wall": "#f0e2c8", "accent": "#d88a4a"}, look="DAY_FAIR", shadow={"focus": [0, 0, -4], "extent": 24}),
+    "gran":    dict(set="bedroom", setParams={"night": False, "wall": "#d8c8e0", "floor": "#8a6a5a", "accent": "#c8a0b8"}, look="GOLDEN_HOUR", shadow={"focus": [0, 0, -6], "extent": 20}),
+}
+PAIR = {"neutralTalk": "smug", "bigHappy": "laugh", "laugh": "bigHappy", "worried": "nervous", "nervous": "worried", "deadpan": "blank", "blank": "deadpan", "smug": "happyArcs",
+        "happyArcs": "dotSmile", "dotSmile": "happyArcs", "shocked": "hollowShock", "hollowShock": "shocked", "determined": "angryFrown", "scream": "hollowShock",
+        "proud": "smug", "thinking": "deadpan", "sweatSmile": "nervous", "surprised": "shocked", "gloomy": "worried"}
+K = lambda *pairs: [{"f": f, "v": v} for f, v in pairs]
+
+# ---------------------------------------------------------------- actors
+def A(ch, x, z, yaw=0, face="neutralTalk", faces=(), clips=(), **kw):
+    a = {"character": ch, "pos": [x, z], **({} if yaw is None else {"yaw": yaw}), "faces": [{"f": 0, "v": face}] + [({"word": w, "v": v} if w >= 0 else {"f": -w, "v": v}) for w, v in faces]}
+    if clips: a["clips"] = [({"clip": c, "word": w} if w >= 0 else {"clip": c, "at": w}) for c, w in clips]
+    a.update(kw); return a
+def SH(ch, x, z, yaw=0, face="neutralTalk", **kw):
+    """a living shadow, standing"""
+    sil = kw.pop("sil", {})
+    return A(ch, x, z, yaw, face, silhouette=sil, **kw)
+def FOLLOW(ch, owner, face="neutralTalk", off=(1.8, -3.4), lag=3, **kw):
+    """a standing shadow that stays a step behind its owner (actor index), copying their gestures"""
+    return SH(ch, 0, 0, None, face, follow={"actor": owner, "offset": list(off), "lag": lag, "mimic": kw.pop("mimic", False)}, **kw)
+def FLAT(ch, owner, face="neutralTalk", stretch=1.7, dir_=None, **kw):
+    sil = {"flat": True, "stretch": stretch, **({"flatDir": dir_} if dir_ is not None else {}), **kw.pop("sil", {})}
+    return A(ch, 0, 0, None, face, silhouette=sil, follow={"actor": owner, "offset": [0, -0.2]}, **kw)
+PAIR = {"neutralTalk": "smug", "bigHappy": "laugh", "laugh": "bigHappy", "worried": "nervous", "nervous": "worried", "deadpan": "blank", "blank": "deadpan", "smug": "happyArcs",
+        "happyArcs": "dotSmile", "dotSmile": "happyArcs", "angryTalk": "angryFrown", "angryFrown": "angryTalk", "shocked": "hollowShock", "hollowShock": "shocked",
+        "determined": "angryFrown", "scream": "hollowShock", "proud": "smug", "thinking": "deadpan", "sweatSmile": "nervous", "surprised": "shocked", "gloomy": "worried"}
+
+# ---------------------------------------------------------------- camera
+def cam(target, frm, push=0.2, whip=None, shake=None, fov=47, rise=0, roll=None, hh=0.3, to=None):
+    t = list(target); p0 = list(frm)
+    near = math.dist(p0, t) < 9.5
+    p1 = list(to) if to else [p0[i] + (t[i] - p0[i]) * (min(push, 0.08) if near else push) for i in range(3)]; p1[1] += rise
+    if not to: p1[0] += 0.6 * (1 if p0[0] >= t[0] else -1) * (-1 if len(shots) % 2 else 1)
+    keys = [{"f": -1, "pos": p0, "target": [t[0] + whip, t[1], t[2]]}, {"f": 4, "pos": p0, "target": t, "ease": "easeOutCubic"}] if whip else [{"u": 0, "pos": p0, "target": t}]
+    keys.append({"u": 1, "pos": p1, "target": t, "ease": "linear"})
+    c = {"fov": fov, "keys": keys}
+    if shake: c["shake"] = shake
+    if roll: c["roll"] = roll
+    if hh: c["handheld"] = {"ampDeg": hh}
+    return c
+def med(x, z, side=3.0, dist=12.0, h=4.4, ty=4.0, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
+def close(x, z, side=1.4, dist=7.8, h=4.8, ty=4.6, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
+def wide(x, z, side=6, dist=30, h=8, ty=5, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
+def low(x, z, side=2.5, dist=10, h=1.2, ty=6.5, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
+IMPACT = lambda f=0, a=0.6: [{"f0": f, "f1": f + 10, "ampDeg": [a, a], "mode": "alt", "decay": 0.75}]
+RUMBLE = lambda f=0, n=60, a=0.35: [{"f0": f, "f1": f + n, "ampDeg": [0.05, a], "mode": "alt", "bursts": 2}]
+
+def crowd(area, n, facing=0, seed=1, **kw): return {"palette": "town", "count": n, "area": list(area), "facing": facing, "seed": seed, **kw}
+
+# ---------------------------------------------------------------- the shot writer
+POPS = ["pop_soft_in", "pop_b", "pop_c", "pop_soft"]; WHOOSH = ["whoosh_air", "whoosh_short"]
+_k = {"pop": 0, "whoosh": 0}
+def nxt(kind):
+    lst = POPS if kind == "pop" else WHOOSH; v = lst[_k[kind] % len(lst)]; _k[kind] += 1; return v
+
+def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=(), touch=None, lights=None, **over):
+    for a in actors:                                   # faces must be alive: a second expression on anyone left on one
+        if a.get("mirrorOnly"): continue
+        if len(a["faces"]) == 1 and a["faces"][0]["v"] in PAIR: a["faces"].append({"f": 14 + 7 * (len(shots) % 3), "v": PAIR[a["faces"][0]["v"]]})
+    if talk and actors: actors[0]["talk"] = list(talk) if talk is not True else True
+    s = {"id": f"{len(shots) + 1:02d}_{id}", "cue": cue, **json.loads(json.dumps(SCENES[scene])), "actors": actors, "camera": camera}
+    if lights is not None: s["lights"] = lights
+    if vfx: s["vfx"] = list(vfx)
+    if crowds: s["crowds"] = list(crowds)
+    sx = list(sfx)
+    if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
+    if pop is not None: sx.append({"type": nxt("pop"), "word": pop})
+    if sx: s["sfx"] = sx
+    if "cine" in over: s["cine"] = {**s.get("cine", {}), **over.pop("cine")}
+    s.update(over)
+    if touch: TOUCH[s["id"]] = touch
+    shots.append(s)
+    return s
+
+# ---------------------------------------------------------------- props and mirrors
+def MIRRORS(*items, backdrop=None):
+    v = {"type": "mirrors", "items": list(items)}
+    if backdrop: v["backdrops"] = [backdrop]
+    return v
+def PROPS(*items): return {"type": "props", "items": list(items)}
+def OBJ(*items): return {"type": "objects", "items": list(items)}
+HALL_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#d8e0c8"}     # the room's missing front wall, seen only in mirrors
+BATH_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#cfe6e4"}
+GRAN_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#d8c8e0"}
+HALL_MIRROR = lambda **kw: {"pos": [6, 5.2, -13.7], "size": [4, 6], **kw}
+BATH_MIRROR = lambda **kw: {"pos": [14.8, 6.0, -3], "rotY": -90, "size": [3.6, 4.6], "frame": "#e8e8e2", **kw}
+GRAN_MIRROR = lambda **kw: {"pos": [14.8, 5.6, -3], "rotY": -90, "size": [3.6, 5.6], "frame": "#8a6a3a", **kw}
+HALL_WINDOW = {"pos": [6, 5.4, -13.7], "size": [4.6, 5.0], "kind": "window", "tint": "#9aa4b0"}
+STAIRS = PROPS(*[{"shape": "box", "pos": [13.5, 0.45 * (k + 1), -2 - 1.4 * k], "size": [4, 0.9 * (k + 1), 1.4], "color": "#8a5a3a"} for k in range(6)],
+               {"shape": "box", "pos": [11.35, 3.6, -5.5], "size": [0.2, 0.2, 8.4], "color": "#6a4228", "rotX": -33})
+TOASTER = [{"shape": "box", "pos": [6, 1.4, -4], "size": [7, 2.8, 2.6], "color": "#e8e2d4"},
+           {"shape": "box", "pos": [6, 3.4, -4.2], "size": [1.8, 1.2, 1.2], "color": "#c8ccd4"}]
+F = lambda v: [{"f": 0, "v": v}]
+def DEX(x, z, yaw=0, face="neutralTalk", **kw): return A("dex", x, z, yaw, face, **kw)
+def REFL(owner, ch="dex", face="neutralTalk", clips=(), lag=AHEAD, faces=()):
+    """the owner's reflection, seen only in mirrors, moving `lag` frames ahead (copies the owner's moves and steps)"""
+    r = A(ch, 0, 0, None, face, faces=faces, clips=clips, mirrorOnly=True, follow={"actor": owner, "lag": lag, "mimic": True})
+    return r
+def LIFT(*pairs): return [{"f": f, "y": y} for f, y in pairs]
+
+# ================================================================ 1. the rule (0-30)
+S("rule", 0, "hall", [DEX(4.6, -8.5, 180, "shocked", inMirror=False), REFL(0, face="happyArcs", clips=[("wave", 0)])],
+  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
+S("cover", 10, "hall", [DEX(8.6, -11, 200, "determined", clips=[("reachForward", -2)])],
+  cam([5.5, 4.8, -13], [0, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
+S("getsout", 17, "hall", [DEX(4.6, -8.5, 180, "worried", inMirror=False), REFL(0, face="angryFrown", clips=[("reachForward", 0)])],
+  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=34, shake=IMPACT(L(17, 20), 0.35)), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}])
+S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
+  cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25)
+S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[0.02, 0])], close(-4, -5, side=1.2, dist=7.6, h=5.2, ty=4.8, push=0.05), talk=[27, 31])
+
+# ================================================================ 2. covering everything (31-58)
+S("everymirror", 31, "bath", [DEX(4, -4, 90, "determined", path=[{"u": 0, "pos": [3, -5]}, {"u": 1, "pos": [11.5, -2]}], clips=[("walk", -100)])],
+  wide(8, -3, side=-4, dist=17, h=7, ty=5, push=0.12), vfx=[MIRRORS(BATH_MIRROR(sheet={"color": "#9ac8e8", "onAt": L(31, 38)}), backdrop=BATH_BACK)], pop=38)
+S("hall", 40, "hall", [DEX(8.6, -10.5, 200, "determined")], cam([6, 5, -13.5], [1, 5.6, -2], push=0.1, fov=42),
+  vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8a84a", "onAt": 4}), backdrop=HALL_BACK)], pop=41)
+S("toaster", 42, "kitchen", [DEX(0.6, -1.0, 110, "smug", clips=[("reachForward", L(42, 44) - 4)])],
+  cam([5.2, 3.2, -3.6], [7, 4.4, 4], push=0.06, fov=42), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
+  "sheet": {"color": "#c84a4a", "onAt": L(42, 44)}})], pop=44)
+S("forty", 45, "gran", [A("grandma", 13, -5.8, 40, "deadpan", look=[0.02, 0])], cam([14, 5, -4.5], [6, 5.6, 3], push=0.15, fov=50),
+  vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
+S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("holdTiny", 0)], faces=[(56, "smug")])],
+  med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[PROPS({"shape": "box", "pos": [-3, 1.3, -2.2], "size": [4.4, 2.6, 2.6], "color": "#8a6a4a"}),
+  OBJ({"kind": "noodles", "pos": [-3, 2.6, -2.2]})], pop=58)
+
+# ================================================================ 3. it follows me (59-87)
+S("followed", 59, "street", [DEX(-2, 1.5, 90, "worried", path=[{"u": 0, "pos": [-4, 1.5]}, {"u": 1, "pos": [1, 1.5]}], clips=[("walk", -100)], look=[-0.03, 0])],
+  med(-1.5, 1.5, side=4, dist=11, push=0.15), pop=62)
+BUS = OBJ({"kind": "schoolBus", "pos": [3, 0, -9.7], "yaw": 90})
+S("bus", 63, "street", [DEX(-3, -1.5, 90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -1.5]}, {"u": 1, "pos": [3, -1.5]}], clips=[("walk", -100)]),
+                        REFL(0, face="happyArcs", clips=[("wave", 0)])],
+  cam([1, 4.8, -7.2], [-1, 5.4, 7], push=0.1, fov=40), vfx=[BUS, MIRRORS({"pos": [1.5, 5.6, -7.0], "size": [9, 2.0], "kind": "window", "tint": "#8a96a6"})], pop=69)
+S("puddle", 70, "street", [DEX(0, 1.2, 0, "worried", inMirror=False, look=[0, 0.05]), REFL(0, face="determined", clips=[("pointSide", 0)])],
+  cam([0.2, 1.6, 2.8], [0.6, 6.2, 9.5], push=0.05, fov=46), vfx=[MIRRORS({"pos": [0.2, 0.06, 3.8], "size": [4.4, 3.4], "rotX": -90, "kind": "puddle"})], pop=75)
+S("home", 76, "street", [DEX(0, 2, -60, "worried", look=[-0.04, 0])], wide(-6, -6, side=8, dist=20, h=6, ty=5, push=0.15), sfx=[{"type": "whoosh_quick", "word": 76}])
+LENS = lambda x: {"pos": [x, 4.72, -5.66], "size": [0.6, 0.46], "kind": "lens", "frame": "#c83a5a"}
+S("glasses", 78, "lunch", [A("lunchlady", 0, -6.2, 0, "neutralTalk"), DEX(0, -1.6, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
+  cam([0, 4.7, -5.7], [0.25, 4.85, -3.2], push=0.04, fov=34, hh=0.15), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"}),
+  MIRRORS(LENS(-0.3), LENS(0.3))], pop=85, touch=[["lunchlady", "mirrors"]])
+S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 2]}, {"u": 1, "pos": [8, 2]}], clips=[("runLeaning", -100)])],
+  cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14), sfx=[{"type": "whoosh_air", "at": 0}])
+
+# ================================================================ 4. Bea and the dive (88-129)
+S("bea", 88, "hall", [A("bea", 4, -1.5, 80, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [4, -1.5]}, {"u": 1, "pos": [8.4, -2.2]}], clips=[("crawl", -100)])],
+  cam([9, 1.6, -3], [3, 3.4, 6], push=0.15, fov=44), vfx=[STAIRS], pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
+S("window", 99, "hall", [DEX(-7, 0, -90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [4.6, -7.5]}], clips=[("runLeaning", -100)])],
+  cam([3, 5, -12], [9, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
+S("dove", 104, "hall", [DEX(4.6, -8.5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=0, clips=[("diveCatch", L(104, 106) - 4)])],
+  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
+S("rule2", 111, "hall", [DEX(4.6, -8.5, 20, "nervous", look=[0.04, 0], faces=[(116, "determined")])], close(4.6, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05),
+  sfx=[{"type": "click", "word": 117}])
+BEA_FALL = A("bea", 12.8, -4.8, 200, "shocked", scale=0.5, lift=LIFT((0, 2.7), (L(118, 124) + 2, 2.7), (L(118, 124) + 12, 1.4)),
+             path=[{"f": L(118, 124) + 2, "pos": [12.8, -4.8]}, {"f": L(118, 124) + 12, "pos": [9.2, -2.0]}], clips=[("armsUp", L(118, 124))])
+S("dive", 118, "hall", [DEX(4, -2, 90, "determined", path=[{"u": 0, "pos": [4, -2]}, {"f": 22, "pos": [5.6, -2]}], clips=[("diveCatch", 0)]), BEA_FALL],
+  cam([8, 2.6, -2.6], [7, 4.2, 9.5], push=0.08, fov=46), vfx=[STAIRS], touch=[["dex", "bea"], ["bea", "props"]], sfx=[{"type": "whoosh_air", "at": 0}, {"type": "hit", "word": 126}])
+S("caught", 126, "hall", [DEX(5.6, -2, 90, "happyArcs", clips=[("diveCatch", -30)]), A("bea", 9.2, -2.0, 200, "laugh", scale=0.5, lift=LIFT((0, 1.4)))],
+  close(8, -2, side=0.5, dist=6.5, h=3.2, ty=2.0, push=0.05), vfx=[STAIRS], touch=[["dex", "bea"]], pop=129)
+
+# ================================================================ 5. the reveal and Grandma (130-165)
+S("ahead", 130, "hall", [DEX(4.6, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],
+  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
+S("sheetoff", 139, "gran", [A("grandma", 13, -5.6, 45, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
+  cam([14, 5, -4.5], [6, 5.6, 3], push=0.15, fov=50), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
+S("smiling", 148, "gran", [A("grandma", 11, -1.5, 90, "deadpan", inMirror=False, faces=[(156, "bigHappy")]), REFL(0, ch="grandma", face="deadpan", faces=[(151, "bigHappy")])],
+  cam([14.8, 5.6, -3], [6, 5.8, -7.5], push=0.08, fov=40), vfx=[MIRRORS(GRAN_MIRROR(), backdrop=GRAN_BACK)], pop=152)
+S("sowasshe", 153, "gran", [A("grandma", 11, -1.5, -30, "deadpan", faces=[(156, "bigHappy")])], close(11, -1.5, side=1, dist=7.2, h=5.4, ty=5.0, push=0.05), pop=157)
+S("waveback", 159, "hall", [DEX(4.6, -8.5, 180, "neutralTalk", inMirror=False, faces=[(164, "happyArcs")], clips=[("wave", L(159, 164))]), REFL(0, face="happyArcs", clips=[("wave", L(159, 162) + 30)])],
+  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=164)
+
+# ---------------------------------------------------------------- write
+story = {"audio": "audio/mirror.wav", "names": ["Dex", "Bea", "Grandma"], "sfx": [], "endHoldFrames": 24, "shots": shots}
+json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), indent=1)
+json.dump(TOUCH, open(os.path.join(HERE, "touch_ok.json"), "w"), indent=1)
+print(f"wrote story.json: {len(shots)} shots; touching allowed in {len(TOUCH)}")

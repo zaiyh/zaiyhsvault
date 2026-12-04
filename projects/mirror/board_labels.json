@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 3.93,
+  "line": "In this town, your reflection copies you one second late.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 2,
+  "id": "02_cover",
+  "t": 3.93,
+  "dur": 2.27,
+  "line": "If it's ever early, cover the mirror.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 3,
+  "id": "03_getsout",
+  "t": 6.2,
+  "dur": 2.07,
+  "line": "Fast. Before it gets out.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 6 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_wavedfirst",
+  "t": 8.27,
+  "dur": 2.43,
+  "line": "This morning, mine waved first.",
+  "look": "DAY_FAIR",
+  "set": "bedroom",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 5,
+  "id": "05_dex",
+  "t": 10.7,
+  "dur": 1.77,
+  "line": "I'm Dex. I'm eleven.",
+  "look": "DAY_FAIR",
+  "set": "bedroom",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 6,
+  "id": "06_everymirror",
+  "t": 12.47,
+  "dur": 3.2,
+  "line": "I covered every mirror in the house. The bathroom.",
+  "look": "DAY_FAIR",
+  "set": "bedroom",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 7,
+  "id": "07_hall",
+  "t": 15.67,
+  "dur": 0.77,
+  "line": "The hall.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 8,
+  "id": "08_toaster",
+  "t": 16.43,
+  "dur": 1.2,
+  "line": "Even the toaster.",
+  "look": "DAY_FAIR",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 9,
+  "id": "09_forty",
+  "t": 17.63,
+  "dur": 2.77,
+  "line": "Grandma's mirrors have been covered for forty years.",
+  "look": "GOLDEN_HOUR",
+  "set": "bedroom",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 10,
+  "id": "10_soup",
+  "t": 20.4,
+  "dur": 1.77,
+  "line": "She eats soup with a fork.",
+  "look": "DAY_FAIR",
+  "set": "kitchen",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 11,
+  "id": "11_followed",
+  "t": 22.17,
+  "dur": 1.7,
+  "line": "But mine followed me.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 12,
+  "id": "12_bus",
+  "t": 23.87,
+  "dur": 2.07,
+  "line": "In the bus window, it was waving.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 13,
+  "id": "13_puddle",
+  "t": 25.93,
+  "dur": 1.47,
+  "line": "In a puddle, it was pointing.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 14,
+  "id": "14_home",
+  "t": 27.4,
+  "dur": 1.03,
+  "line": "Toward home.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 15,
+  "id": "15_glasses",
+  "t": 28.43,
+  "dur": 3.2,
+  "line": "In the lunch lady's glasses, it was crying.",
+  "look": "DAY_FAIR",
+  "set": "classroom",
+  "camera": "close-up"
+ },
+ {
+  "n": 16,
+  "id": "16_ran",
+  "t": 31.63,
+  "dur": 1,
+  "line": "I ran.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, whip-in, push-in 28 %"
+ },
+ {
+  "n": 17,
+  "id": "17_bea",
+  "t": 32.63,
+  "dur": 3.53,
+  "line": "At home, my baby sister Bea was crawling toward the stairs.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 18,
+  "id": "18_window",
+  "t": 36.17,
+  "dur": 1.57,
+  "line": "I passed the hall window.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 19,
+  "id": "19_dove",
+  "t": 37.73,
+  "dur": 3.6,
+  "line": "My reflection dove. Arms out. At nothing.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 20,
+  "id": "20_rule2",
+  "t": 41.33,
+  "dur": 2.93,
+  "line": "Every rule said look away. I didn't.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 21,
+  "id": "21_dive",
+  "t": 44.27,
+  "dur": 2.97,
+  "line": "I dove too. One second later, Bea slipped.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 22,
+  "id": "22_caught",
+  "t": 47.23,
+  "dur": 1.93,
+  "line": "Right into my arms.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 23,
+  "id": "23_ahead",
+  "t": 49.17,
+  "dur": 3.3,
+  "line": "It was never early. It was one second ahead.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 24,
+  "id": "24_sheetoff",
+  "t": 52.47,
+  "dur": 2.8,
+  "line": "That night, Grandma pulled the sheet off her mirror.",
+  "look": "GOLDEN_HOUR",
+  "set": "bedroom",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 25,
+  "id": "25_smiling",
+  "t": 55.27,
+  "dur": 1.87,
+  "line": "Her reflection was already smiling.",
+  "look": "GOLDEN_HOUR",
+  "set": "bedroom",
+  "camera": "medium"
+ },
+ {
+  "n": 26,
+  "id": "26_sowasshe",
+  "t": 57.13,
+  "dur": 2.8,
+  "line": "One second later, so was she.",
+  "look": "GOLDEN_HOUR",
+  "set": "bedroom",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 27,
+  "id": "27_waveback",
+  "t": 59.93,
+  "dur": 3.43,
+  "line": "If yours ever waves first… wave back.",
+  "look": "DAY_FAIR",
+  "set": "livingRoom",
+  "camera": "medium, push-in 8 %"
+ }
+]
