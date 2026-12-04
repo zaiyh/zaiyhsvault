@@ -15,7 +15,7 @@ From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this templ
   50.8 s and 27 to 33 shots; zaiyh: "a lot more attractive and easier to watch".
 - **Hook riser loud enough to notice** (Warrior riser at gain 10 on frame 0) with a small shake on its peak
   (`IMPACT(peak_frame, 0.3)`), then risers on every hype moment.
-- **No open sky or bare walls behind anyone.** Rooms are built without a front wall: any camera looking toward +z needs
+- **No open sky or bare walls behind anyone indoors** (sky is fine in outdoor scenes, zaiyh). Rooms are built without a front wall: any camera looking toward +z needs
   a dressed wall (striped paper, skirting, framed pictures; see HALL_FRONT in projects/mirror/make_story.py), and
   mirrors and windows show it too. Check one still per shot for bare backgrounds before rendering.
 - **Characters on stairs:** drive `lift` from the step under their leading hand or foot (bea_climb in mirror), and tilt
