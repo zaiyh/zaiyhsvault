@@ -104,6 +104,9 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     sx = list(sfx)
     if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
     if pop is not None: sx.append({"type": nxt("pop"), "word": pop})
+    # world sound by rule: crickets under every night exterior, low wind wherever the Dark is on screen
+    if scene in ("street", "porch", "dark"): sx.append({"type": "crickets_night", "at": 0, "dur": "shot", "gain": -16})
+    if any(v.get("type") == "theDark" for v in vfx): sx.append({"type": "wind_low", "at": 0, "dur": "shot", "gain": -9})
     if sx: s["sfx"] = sx
     if "cine" in over: s["cine"] = {**s.get("cine", {}), **over.pop("cine")}
     s.update(over)
@@ -153,7 +156,7 @@ S("monday", 78, "street", [], cam([0, 6.8, LAMP_Z + 1.3], [3.5, 5.0, 6], push=0.
 S("morning", 88, "day", [A("odell", -2.5, 2, 30, "worried", faces=[(95, "shocked")]), A("biscuit", 2.0, 3.5, -60, "neutralTalk", castShadow=False, look=[0, 0.04], faces=[(94, "worried")])],
   med(0, 2.5, side=2, dist=13, push=0.2), crowds=FAR_WALKERS(4), sfx=[{"type": "transition", "at": 0}], pop=95)
 S("barking", 97, "day", [A("biscuit", 0, 2, -40, "angryTalk", castShadow=False, clips=[("bark", 0)], look=[0, 0.05])],
-  low(0, 2, side=2, dist=6, h=0.8, ty=1.8, push=0.06, fov=44), sfx=[{"type": "pop_b", "word": 99}])
+  low(0, 2, side=2, dist=6, h=0.8, ty=1.8, push=0.06, fov=44), sfx=[{"type": "pop_b", "word": 99}] + [{"type": "dog_bark", "at": f} for f in (2, 16, 30, 44)])
 S("tuesday", 105, "dusk", [], wide(0, -4, side=0, dist=34, h=6, ty=5.5, push=0.12), vfx=[LAMPS(out={-13: L(105, 107) + 2, 0: L(105, 108) + 2, 13: L(105, 109) + 2}, intensity=30)],
   sfx=[{"type": "transition", "at": 0}, {"type": "click", "word": 107}, {"type": "click", "word": 108}, {"type": "click", "word": 109}])
 S("pushups", 111, "dusk", [A("coach", -5, 3, 25, "bigHappy", prop="item", item={"kind": "donut"}, clips=[("presentPlate", -20)]),
@@ -286,7 +289,7 @@ S("climbed", 433, "porch", [A("dad", 0, 0.4, 0, "shocked", faces=[(437, "happyAr
                                scale=K((L(433, 436) + 4, 1), (L(433, 437) + 6, 0.02)))],
   med(0.5, 0.8, side=2, dist=13, push=0.2), lights=[PORCH_LAMP(), FACE(0, 0.4), RIM], touch=[["dad", "dad"]], pop=437)
 S("stepout", 440, "porch", [A("dad", 0, 0.4, 0, "happyArcs", path=[{"word": 449, "pos": [0, 0.4]}, {"u": 1, "pos": [0, 8.5]}], clips=[("walk", -100)]), FLAT("dad", 0, "happyArcs", stretch=1.6, dir_=180)],
-  wide(0, 3, side=4, dist=22, h=5, ty=4, push=0.15), lights=[PORCH_LAMP(), RIM])
+  wide(0, 3, side=4, dist=22, h=5, ty=4, push=0.15), lights=[PORCH_LAMP(), RIM], sfx=[{"type": "screen_door", "word": 449, "gain": -4}])
 S("hug", 456, "porch", [A("dad", -1.1, 1.2, 90, "happyArcs", clips=[("hug", L(456, 458))]), A("dex", 1.1, 1.2, -90, "happyArcs", clips=[("hug", L(456, 458))])],
   close(0, 1.2, side=0.5, dist=8.4, h=4.8, ty=4.4, push=0.05), lights=[PORCH_LAMP(), FACE(0, 1.2), RIM], touch=[["dad", "dex"]], sfx=[{"type": "pop_soft", "word": 462}])
 S("twoshadows", 464, "porch", [A("dad", -4.6, 0.0, 15, "dotSmile"), A("dex", 4.6, 0.0, -15, "happyArcs"),
