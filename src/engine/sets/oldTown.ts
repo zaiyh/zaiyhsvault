@@ -359,7 +359,9 @@ const churchAt = (p: THREE.Object3D, x: number, z: number, night: boolean, seed:
 /** the hill the Dark comes down: rolling terrain with a forest, a meadow, a winding path and a pond at its foot */
 const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
   const r = makeRng(seed), N = night ? 0.32 : 1;
-  const tint = (hex: string) => { const c = new THREE.Color(hex).multiplyScalar(N); if (night) c.b += 0.03; return c; };
+  // the hill ignores the scene fog (it washed the forest out to a pale grey); a little haze is mixed in by hand instead
+  const HAZE = new THREE.Color("#b8cce4");
+  const tint = (hex: string) => { const c = new THREE.Color(hex).multiplyScalar(N); if (night) c.b += 0.03; else c.lerp(HAZE, 0.14); return c; };
   const POND: [number, number] = [-22, -116];
   // height field: the main hill, a lower shoulder to the left, soft ripples, flattened round the pond
   const H = (x: number, z: number) => {
@@ -376,7 +378,7 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
   const W = 300, D = 150, gx = 120, gz = 60;
   const geo = new THREE.PlaneGeometry(W, D, gx, gz); geo.rotateX(-Math.PI / 2);
   const pos = geo.getAttribute("position"), cols = new Float32Array(pos.count * 3);
-  const grass = tint("#6a9a4a"), dark = tint("#3e6e34"), dry = tint("#9aa85a"), dirt = tint("#9a7a52"), c = new THREE.Color();
+  const grass = tint("#6aa84a"), dark = tint("#2e6a2e"), dry = tint("#a8b45a"), dirt = tint("#a8804e"), c = new THREE.Color();
   for (let k = 0; k < pos.count; k++) {
     const x = pos.getX(k), z = pos.getZ(k) - 165, h = H(x, z);
     pos.setY(k, h); pos.setZ(k, z);
@@ -386,12 +388,12 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
     cols.set([c.r, c.g, c.b], k * 3);
   }
   geo.setAttribute("color", new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
-  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true })); land.receiveShadow = true; p.add(land);
+  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, fog: false })); land.receiveShadow = true; p.add(land);
   // trees, instanced: pines (two cones on a trunk), round trees (a lumpy ball), poplars (a tall narrow box)
   const trunks: THREE.Matrix4[] = [], cones: [THREE.Matrix4, THREE.Color][] = [], balls: [THREE.Matrix4, THREE.Color][] = [], tall: [THREE.Matrix4, THREE.Color][] = [];
   const m4 = (x: number, y: number, z: number, sx: number, sy: number, sz: number, ry = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sx, sy, sz));
-  const greens = ["#2e5a2a", "#3a6a2e", "#466e32", "#2a4e30", "#4e7a36"].map(tint), autumn = ["#b8762a", "#a8522a", "#c8a23a"].map(tint);
-  for (let i = 0; i < 1400 && trunks.length < 700; i++) {
+  const greens = ["#2a6a2a", "#3a7a2e", "#4a8a34", "#25583a", "#5a8e36", "#1f4f2c"].map(tint), autumn = ["#d07a22", "#c0482a", "#e0b02a"].map(tint);
+  for (let i = 0; i < 2600 && trunks.length < 1100; i++) {
     const x = (r() - 0.5) * W * 0.95, z = -100 - r() * 135, h = H(x, z);
     const forest = h > 8 || Math.abs(x + 72) < 30 || Math.abs(x - 78) < 22;
     if (!forest && r() < 0.85) continue;                              // the lower slopes are meadow with scattered trees
@@ -403,14 +405,14 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
     else tall.push([m4(x, h + 5 * s, z, 1.6 * s, 7 * s, 1.6 * s, ry), greens[Math.floor(r() * greens.length)]]);
   }
   const inst = (g: THREE.BufferGeometry, items: [THREE.Matrix4, THREE.Color][] | THREE.Matrix4[], color?: string) => {
-    const mesh = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: color ? tint(color) : "#ffffff", roughness: 0.95, flatShading: true }), items.length);
+    const mesh = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: color ? tint(color) : "#ffffff", roughness: 0.95, flatShading: true, fog: false }), items.length);
     items.forEach((it, k) => { if (Array.isArray(it)) { mesh.setMatrixAt(k, it[0]); mesh.setColorAt(k, it[1]); } else mesh.setMatrixAt(k, it); });
     mesh.castShadow = true; mesh.receiveShadow = true; p.add(mesh);
   };
   inst(new THREE.CylinderGeometry(0.5, 0.6, 1, 6), trunks, "#5a3e28");
   inst(new THREE.ConeGeometry(1, 1, 7), cones);
   inst(new THREE.IcosahedronGeometry(1, 1), balls);
-  inst(new THREE.BoxGeometry(1, 1, 1), tall);
+  inst(new THREE.IcosahedronGeometry(1, 1), tall);   // poplars: tall narrow ovals
   // the pond: still water, a ring of stones, reeds, lily pads and a little wooden jetty
   const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshStandardMaterial({ color: night ? "#0c1624" : "#3a7aa8", roughness: 0.04, metalness: 0.35 }));
   pond.rotation.x = -Math.PI / 2; pond.scale.set(15, 9, 1); pond.position.set(POND[0], -0.9, POND[1]); p.add(pond);
@@ -436,15 +438,45 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
   for (let x = -60; x < 40; x += 3.2) { const z = -100 - Math.sin(x * 0.05) * 3, h = H(x, z); if (Math.hypot((x - POND[0]) / 1.5, z - POND[1]) < 17) continue; box(p, 0.25, 1.6, 0.25, wood, x, h - 0.2, z); box(p, 3.2, 0.18, 0.12, wood, x + 1.6, h + 0.8, z); box(p, 3.2, 0.18, 0.12, wood, x + 1.6, h + 0.25, z); }
 };
 const smooth01 = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
+/** the ground between the house row and the hill: back gardens, lanes, hedges, sheds and garden trees */
+const backTown = (p: THREE.Object3D, night: boolean, seed: number) => {
+  const r = makeRng(seed), S = 1024, { c, g } = mk(S, S);
+  g.fillStyle = night ? "#1c2a1e" : "#6a9a4a"; g.fillRect(0, 0, S, S);
+  // garden plots in rows, each a slightly different green, some with a vegetable bed or a paved patio
+  for (let y = 0; y < S; y += 64) for (let x = 0; x < S; x += 48 + Math.floor(r() * 40)) {
+    const w = 44 + r() * 30;
+    g.fillStyle = night ? jitter("#22341f", r, 0.15) : jitter("#6aa04a", r, 0.12); g.fillRect(x + 2, y + 6, w, 52);
+    if (r() < 0.3) { g.fillStyle = night ? "#2a2018" : "#7a5a3a"; for (let k = 0; k < 4; k++) g.fillRect(x + 6, y + 12 + k * 10, w - 12, 5); }
+    else if (r() < 0.3) { g.fillStyle = night ? "#3a3a3c" : "#b8b0a0"; g.fillRect(x + 4, y + 8, w * 0.5, 20); }
+    g.fillStyle = night ? "#12201a" : "#3e6e30"; g.fillRect(x, y + 4, 3, 56);                       // hedge lines between plots
+  }
+  g.fillStyle = night ? "#3a3836" : "#a89c88"; for (let y = 0; y < S; y += 64) g.fillRect(0, y, S, 5);   // lanes
+  speck(g, S, S, r, 6000, 0.05);
+  const t = tex(c, [6, 2]);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 80), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -25 - 40); ground.receiveShadow = true; p.add(ground);
+  // sheds and garden trees in the gaps
+  const wood = M(night ? "#2a2420" : "#8a6a4a", 0.9), roofM = M(night ? "#1e2224" : "#4a5058", 0.8);
+  for (let i = 0; i < 22; i++) { const sh = group(p, -130 + r() * 260, -38 - r() * 50, r() * 6); box(sh, 3, 2.4, 2.4, wood, 0, 0, 0); box(sh, 3.4, 0.25, 2.8, roofM, 0, 2.4, 0); }
+  const trunkM = M("#5a3e28", 0.9), leaf = ["#3a7a2e", "#4a8a34", "#2e6a2e", "#5a8e36"].map((h) => M(night ? shade(h, 0.32) : h, 0.95));
+  for (let i = 0; i < 90; i++) {
+    const x = -140 + r() * 280, z = -34 - r() * 60, s = 0.8 + r() * 0.8;
+    cyl(p, 0.3 * s, 0.4 * s, 2.6 * s, trunkM, x, 0, z, 6);
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * s, 1), leaf[i % 4]); b.position.set(x, 4.2 * s, z); b.scale.y = 0.9; b.castShadow = true; p.add(b);
+  }
+};
 const rooftops = (p: THREE.Object3D, night: boolean, seed: number) => {
   const r = makeRng(seed);
+  // like the hill, these skip the scene fog and get a little haze mixed in, so the background reads crisp but distant
+  const fm = (hex: string) => { const c = new THREE.Color(hex); if (night) c.multiplyScalar(0.35); else c.lerp(new THREE.Color("#b8cce4"), 0.2); return new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, fog: false }); };
   for (let i = 0; i < 26; i++) {
     const w = 8 + r() * 8, h = 10 + r() * 10, x = -110 + i * 9 + r() * 4, z = -58 - r() * 30, g = group(p, x, z);
-    box(g, w, h, 8, M(["#8a7a6a", "#7a6a64", "#9a8a72", "#6a6a72"][i % 4], 0.95), 0, 0, 0);
+    const wallC = ["#c8a888", "#a8705a", "#d8c8a0", "#8a9aa8", "#b8846a"][i % 5];
+    box(g, w, h, 8, fm(wallC), 0, 0, 0);
     const sh = new THREE.Shape(); sh.moveTo(-4.4, 0); sh.lineTo(4.4, 0); sh.lineTo(0, 3 + r() * 2); sh.closePath();
-    const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: w + 0.4, bevelEnabled: false }), M(["#6a3a2e", "#4a4a52", "#5a3a30"][i % 3], 0.9)); roof.rotation.y = Math.PI / 2; roof.position.set(-w / 2 - 0.2, h, 0); g.add(roof);
+    const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: w + 0.4, bevelEnabled: false }), fm(["#8a3a2a", "#4a5058", "#6a3a2e"][i % 3])); roof.rotation.y = Math.PI / 2; roof.position.set(-w / 2 - 0.2, h, 0); g.add(roof);
     for (let k = 0; k < 6; k++) { const wnd = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.4), night && r() < 0.45 ? new THREE.MeshBasicMaterial({ color: "#ffc070" }) : M("#2a3040", 0.3)); wnd.position.set(-w / 2 + 1.5 + (k % 3) * (w - 3) / 2, 3 + Math.floor(k / 3) * 4.5, 4.02); g.add(wnd); }
-    if (r() < 0.6) box(g, 1.2, 3, 1.2, M("#7a4a3a", 0.9), (r() - 0.5) * w * 0.6, h + 1, -1);
+    if (r() < 0.6) box(g, 1.2, 3, 1.2, fm("#8a4a3a"), (r() - 0.5) * w * 0.6, h + 1, -1);
   }
 };
 /** overhead wires sagging between poles along the far side and across the street */
@@ -595,6 +627,7 @@ export const buildOldTown = (scene: THREE.Scene, p: OldTownParams) => {
   busStop(root, 22, -1.6, night);
   dressing(root, night, r);
   wires(root, night);
+  backTown(root, night, s + 8);
   rooftops(root, night, s + 7);
   if (p.church !== false) churchAt(root, -16, -48, night, s + 9);
   if (p.hill !== false) hillAt(root, night, s + 11);
