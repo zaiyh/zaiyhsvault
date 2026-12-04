@@ -124,12 +124,71 @@ def oof_kid():
     e = np.minimum(1, t / 0.012) * np.exp(-((t - 0.06) / 0.13) ** 2)
     return mono_out((v / (np.abs(v).max() + 1e-9) + breath) * e)
 
+def glide(t, pts):
+    """piecewise-linear track through (time, value) points"""
+    ts, vs = zip(*pts); return np.interp(t, ts, vs)
+
+def formant_voice(t, f0, F, amps, breath=0.08, jitter=0.012):
+    """a voiced sound: a glottal pulse train with a little jitter, through three moving formants (resonators run per
+    block so the formants can glide), plus some breath noise"""
+    f0 = f0 * (1 + jitter * np.convolve(rng.standard_normal(len(t)), np.ones(400) / 400, "same") * 8)
+    ph = np.cumsum(f0) / SR; src = np.diff(np.floor(ph), prepend=0) * 1.0                  # one click per period
+    src = np.convolve(src, np.exp(-np.arange(80) / 12), "same")                            # soften the clicks
+    src += breath * rng.standard_normal(len(t))
+    out = np.zeros(len(t)); blk = 480
+    for b in range(0, len(t), blk):
+        seg = src[max(0, b - 960): b + blk]
+        y = np.zeros(len(seg))
+        for (Fk, Ak) in zip(F, amps):
+            fk = float(Fk[min(b, len(t) - 1)]); bw = 60 + fk * 0.06
+            rr = np.exp(-np.pi * bw / SR); th = 2 * np.pi * fk / SR
+            a1, a2 = -2 * rr * np.cos(th), rr * rr
+            yk = np.zeros(len(seg))
+            for i in range(2, len(seg)): yk[i] = seg[i] - a1 * yk[i - 1] - a2 * yk[i - 2]
+            y += Ak * yk / (np.abs(yk).max() + 1e-9)
+        out[b: b + blk] = y[-min(blk, len(t) - b):]
+    return out
+
+def yeah_kid():
+    """a happy child's 'yeah!': y-glide into a bright open vowel, pitch jumping up then falling"""
+    L = 0.62; t = np.arange(int(L * SR)) / SR
+    f0 = glide(t, [(0, 330), (0.1, 420), (0.22, 470), (0.45, 380), (L, 300)])
+    F1 = glide(t, [(0, 320), (0.09, 560), (0.25, 760), (L, 700)]); F2 = glide(t, [(0, 2500), (0.09, 2100), (0.25, 1500), (L, 1350)]); F3 = glide(t, [(0, 3300), (L, 2900)])
+    v = formant_voice(t, f0, [F1, F2, F3], [1.0, 0.6, 0.25])
+    e = np.minimum(1, t / 0.03) * np.clip((L - t) / 0.18, 0, 1)
+    return mono_out(band(v * e, 120, 6000))
+
+def whisper_hi():
+    """a breathy whispered 'hi' from inside the glass: an h breath into an 'ai' glide made of shaped noise, with an echo"""
+    L = 0.7; t = np.arange(int(L * SR)) / SR
+    noise = rng.standard_normal(len(t))
+    F1 = glide(t, [(0, 700), (0.12, 760), (0.3, 420), (L, 380)]); F2 = glide(t, [(0, 1200), (0.12, 1300), (0.3, 2200), (L, 2300)])
+    out = np.zeros(len(t)); blk = 960
+    for b in range(0, len(t), blk):
+        seg = noise[b: b + blk]
+        for Fk, Ak in ((F1, 1.0), (F2, 0.7)):
+            fk = float(Fk[b]); out[b: b + len(seg)] += Ak * band(seg, fk * 0.8, fk * 1.2)
+    h = band(noise, 800, 6000) * np.exp(-((t - 0.05) / 0.06) ** 2) * 0.6
+    e = np.clip(t / 0.06, 0, 1) * np.clip((0.45 - t) / 0.2, 0, 1)
+    y = out * e + h
+    y = y + 0.45 * np.roll(y, int(0.09 * SR)) + 0.2 * np.roll(y, int(0.19 * SR))           # echo, as if behind the glass
+    return mono_out(band(y, 300, 7000), 0.6)
+
+def glass_shimmer():
+    """a bright glassy shimmer: bell partials ringing out with a sparkle of noise"""
+    L = 1.0; t = np.arange(int(L * SR)) / SR; y = np.zeros(len(t))
+    for f, d, a in [(1568, 2.5, 1), (2093, 3, 0.7), (2637, 3.5, 0.6), (3136, 4.5, 0.5), (4186, 5, 0.35)]:
+        y += a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-t * d) * (1 + 0.3 * np.sin(2 * np.pi * 6 * t))
+    y += band(rng.standard_normal(len(t)), 5000, 12000) * np.exp(-t * 6) * 0.3
+    return mono_out(y * np.minimum(1, t / 0.01), 0.7)
+
 def save(path, st):
     pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
-MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid}
+MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid,
+          "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer}
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)
     for name in sys.argv[1:] or MAKERS:

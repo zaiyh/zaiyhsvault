@@ -130,10 +130,25 @@ S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False, clips=[("
   cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
 S("cover", 10, "hall", [DEX(11.4, -10.2, 200, "determined", clips=[("reachForward", -2)])],
   cam([9, 4.8, -13], [3, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
-S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False), REFL(0, face="angryFrown", clips=[("reachForward", 0)])],
-  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=34, shake=IMPACT(L(17, 20), 0.35)), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}])
+# it gets out: the angry reflection rushes up to the glass, then a real double bursts out of the mirror into the room
+# (it was hidden until then; the reflection is hidden from the same frame, so the mirror is left empty) and Dex jumps.
+GX = L(17, 18)
+S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False, faces=[(-GX, "scream")], clips=[("armsUp", GX + 1)],
+                              lift=LIFT((0, 0), (GX, 0), (GX + 4, 0.8), (GX + 7, 0.85), (GX + 11, 0)), path=[{"f": GX, "pos": [8.1, -8.5]}, {"f": GX + 11, "pos": [7.6, -7.8]}]),
+                          A("dex", 8.1, -8.5, 180, "angryFrown", mirrorOnly=True, clips=[("reachForward", 0)], scale=K((0, 1), (GX - 1, 1), (GX, 0.01)),
+                            path=[{"f": 0, "pos": [8.1, -8.5]}, {"f": GX - 8, "pos": [8.3, -9.0]}, {"f": GX, "pos": [9.0, -12.9]}]),
+                          A("dex", 9.4, -13.3, 0, "angryFrown", inMirror=False, clips=[("reachForward", GX - 2)], scale=K((0, 0.01), (GX - 1, 0.01), (GX, 1)),
+                            lift=LIFT((0, 0), (GX, 0.4), (GX + 3, 0.9), (GX + 7, 0)), path=[{"f": GX, "pos": [9.4, -13.3]}, {"f": GX + 7, "pos": [10.3, -11.2]}])],
+  # over Dex's shoulder into the mirror, then a hard cut at the burst to a view from the right that sees Dex jump back on the left and the double lunge out on the right
+  {"fov": 50, "handheld": {"ampDeg": 0.3}, "shake": IMPACT(GX, 0.5), "keys": [
+      {"f": 0, "pos": [12.2, 5.6, -2.5], "target": [9.5, 5.2, -13.7]}, {"f": GX - 1, "pos": [12.0, 5.55, -3.4], "target": [9.5, 5.2, -13.7], "ease": "linear"},
+      {"f": GX, "pos": [14.6, 6.2, -2.6], "target": [8.9, 4.3, -10.4]}, {"u": 1, "pos": [14.9, 6.3, -2.1], "target": [8.9, 4.3, -10.4], "ease": "linear"}]},
+  vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)],
+  touch=[["dex", "mirrors"]],
+  sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}, {"type": "whoosh_air", "at": GX - 2}, {"type": "glass_shimmer", "at": GX, "gain": -4}])
 S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
-  cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25)
+  cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25,
+  sfx=[{"type": "whisper_hi", "at": L(22, 25) - 2, "gain": -9}])     # a whispered "hi" from the glass (placeholder until a recording)
 S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[0.02, 0])], close(-4, -5, side=1.2, dist=7.6, h=5.2, ty=4.8, push=0.05), talk=[27, 31])
 
 # ================================================================ 2. covering everything (31-58)
@@ -148,8 +163,8 @@ GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)    
 S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
 S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("handOver", 0)], faces=[(56, "smug")], prop="item", item={"kind": "fork", "scale": 1.6})],     # soup, with a fork
-  med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[PROPS({"shape": "box", "pos": [-3, 1.3, -2.2], "size": [4.4, 2.6, 2.6], "color": "#8a6a4a"}),
-  OBJ({"kind": "soup", "pos": [-3, 2.6, -2.2], "scale": 1.3})], pop=58)
+  med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[OBJ({"kind": "kitchenTable", "pos": [-3, 0, -2.2]}),
+  OBJ({"kind": "soup", "pos": [-3, 2.64, -2.2], "scale": 1.3})], pop=58)
 
 # ================================================================ 3. it follows me (59-87)
 S("followed", 59, "street", [DEX(-2, 1.5, 90, "worried", path=[{"u": 0, "pos": [-4, 1.5]}, {"u": 1, "pos": [1, 1.5]}], clips=[("walk", -100)], look=[-0.03, 0])],
@@ -194,8 +209,9 @@ S("dive", 118, "hall", [DEX(-0.8, -2.2, 180, "determined", path=[{"u": 0, "pos":
   cam([-0.8, 2.6, -7.2], [10, 5, -1], push=0.08, fov=52, shake=IMPACT(FL, 0.4)), touch=[["dex", "bea"], ["bea", "set"]],
   sfx=[{"type": "whoosh_air", "at": 0}, {"type": "slip_squeak", "at": FS}, {"type": "whoosh_quick", "at": FS + 4}, {"type": "hit", "at": FL, "gain": -4},
        {"type": "soft_thud", "at": FL}, {"type": "oof_kid", "at": FL + 1, "gain": -3}])
-S("caught", 126, "hall", [DEX(-0.8, -3.8, 180, "happyArcs", clips=[("diveCatch", -30)]), A("bea", -0.8, -7.4, 110, "laugh", scale=0.5, lift=LIFT((0, 1.4)), pitch=K((0, -30), (8, 0)), clips=[("sit", -10)])],     # sits up from the fall, laughing
-  cam([-0.8, 2.4, -6.6], [9, 5.2, -1], push=0.05, fov=44), touch=[["dex", "bea"]], pop=129)
+S("caught", 126, "hall", [DEX(-0.8, -3.8, 180, "bigHappy", faces=[(-18, "happyArcs")], clips=[("diveCatch", -30)]), A("bea", -0.8, -7.4, 110, "laugh", scale=0.5, lift=LIFT((0, 1.4)), pitch=K((0, -30), (8, 0)), clips=[("sit", -10)])],     # sits up from the fall, laughing
+  cam([-0.8, 2.4, -6.6], [9, 5.2, -1], push=0.05, fov=44), touch=[["dex", "bea"]], pop=129,
+  sfx=[{"type": "yeah_kid", "at": 2, "gain": -2}])     # Dex: "Yeah!" (placeholder until a recording)
 
 # ================================================================ 5. the reveal and Grandma (130-165)
 S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],

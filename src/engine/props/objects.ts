@@ -309,6 +309,33 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     for (let k = 0; k < 3; k++) { const pg = new THREE.PlaneGeometry(0.62, 1.1); const uv = pg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) + k) / 3);
       add(g, new THREE.Mesh(pg, paper), [(k - 1) * 0.6, 0.55, k === 1 ? 0.05 : 0], [0, (k - 1) * -0.25, 0]); }
   },
+  /** Grandma's kitchen table (added 2026-12-04, "mirror"): top at 2.6, 4.6 x 3.0, plank top with a rounded overhang, an
+   *  apron, four turned legs, a checked tablecloth runner, a placemat in the middle (for a bowl), salt and pepper, a
+   *  teapot, a little vase of flowers and a folded napkin. color = wood, color2 = the checks */
+  kitchenTable: (g, o, r) => {
+    const wood = M(o.color ?? "#a8703e", 0.55), dark = M(shade(o.color ?? "#a8703e", 0.75), 0.55), top = 2.6;
+    const planks = canvasTex(256, 128, (c) => { c.fillStyle = o.color ?? "#a8703e"; c.fillRect(0, 0, 256, 128); for (let i = 0; i < 5; i++) { c.fillStyle = `rgba(${i % 2 ? "255,255,255,0.06" : "0,0,0,0.06"})`; c.fillRect(0, i * 25.6, 256, 25.6); c.fillStyle = "rgba(0,0,0,0.3)"; c.fillRect(0, i * 25.6, 256, 2); }
+      c.strokeStyle = "rgba(60,30,10,0.18)"; for (let i = 0; i < 30; i++) { const y = r() * 128; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(90, y + r() * 6 - 3, 170, y + r() * 6 - 3, 256, y); c.stroke(); } });
+    B(g, [4.6, 0.22, 3.0], [dark, dark, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.5 }), dark, wood, wood] as unknown as THREE.Material, [0, top - 0.11, 0]);
+    for (const sz of [-1, 1]) C(g, 0.11, 0.11, 4.6, wood, [0, top - 0.11, sz * 1.5], [0, 0, Math.PI / 2], 10);       // rounded long edges
+    for (const sx of [-1, 1]) C(g, 0.11, 0.11, 3.0, wood, [sx * 2.3, top - 0.11, 0], [Math.PI / 2, 0, 0], 10);
+    for (const sz of [-1, 1]) B(g, [3.9, 0.45, 0.12], dark, [0, top - 0.45, sz * 1.2]); for (const sx of [-1, 1]) B(g, [0.12, 0.45, 2.3], dark, [sx * 1.95, top - 0.45, 0]);   // apron
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {                                                  // turned legs
+      const x = sx * 1.9, z = sz * 1.15;
+      B(g, [0.34, 0.5, 0.34], wood, [x, top - 0.47, z]);
+      C(g, 0.15, 0.12, 0.7, wood, [x, 1.6, z]); S(g, 0.2, dark, [x, 1.2, z], [1, 0.55, 1], 12); C(g, 0.12, 0.16, 0.8, wood, [x, 0.7, z]); S(g, 0.17, dark, [x, 0.22, z], [1, 0.6, 1], 12); C(g, 0.13, 0.1, 0.18, dark, [x, 0.09, z]);
+    }
+    const checks = canvasTex(128, 64, (c) => { c.fillStyle = "#fbf8f2"; c.fillRect(0, 0, 128, 64); c.fillStyle = o.color2 ?? "#c84a4a"; c.globalAlpha = 0.75; for (let i = 0; i < 16; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); c.globalAlpha = 1; c.fillStyle = o.color2 ?? "#c84a4a"; c.fillRect(0, 0, 128, 3); c.fillRect(0, 61, 128, 3); });
+    B(g, [4.9, 0.03, 1.5], new THREE.MeshStandardMaterial({ map: checks, roughness: 0.9 }), [0, top + 0.015, 0]);                       // runner, hanging over the ends
+    for (const sx of [-1, 1]) B(g, [0.03, 0.5, 1.5], new THREE.MeshStandardMaterial({ map: checks, roughness: 0.9 }), [sx * 2.44, top - 0.24, 0]);
+    C(g, 0.75, 0.75, 0.02, M("#e8d8a8", 0.8), [0, top + 0.04, 0], [0, 0, 0], 24);                                                          // woven placemat
+    for (const [x, c0] of [[-1.75, "#f4f2ec"], [-1.45, "#3a3a3e"]] as const) { C(g, 0.1, 0.12, 0.3, M(c0, 0.3), [x, top + 0.18, 0.75]); S(g, 0.1, M("#c8ccd4", 0.2, 0.7), [x, top + 0.34, 0.75], [1, 0.6, 1], 10); }   // salt, pepper
+    S(g, 0.38, M("#5a8ab8", 0.3), [1.5, top + 0.36, -0.6], [1, 0.85, 1], 16); C(g, 0.12, 0.16, 0.1, M("#5a8ab8", 0.3), [1.5, top + 0.72, -0.6]); S(g, 0.07, M("#f4f2ec", 0.3), [1.5, top + 0.8, -0.6]);   // teapot
+    tube(g, [1.2, top + 0.3, -0.6], [0.95, top + 0.55, -0.6], 0.06, M("#5a8ab8", 0.3));
+    add(g, new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.04, 6, 14, Math.PI), M("#5a8ab8", 0.3)), [1.88, top + 0.4, -0.6], [0, 0, Math.PI / 2]);
+    C(g, 0.12, 0.16, 0.42, M("#e8f0f4", 0.1), [1.6, top + 0.21, 0.65]); for (let k = 0; k < 5; k++) { tube(g, [1.6, top + 0.4, 0.65], [1.6 + (r() - 0.5) * 0.4, top + 0.85, 0.65 + (r() - 0.5) * 0.3], 0.02, M("#3a8a3a")); S(g, 0.09, M(["#f2d84a", "#e86a8a", "#f8f4ec"][k % 3], 0.7), [1.6 + (r() - 0.5) * 0.45, top + 0.88 + r() * 0.1, 0.65 + (r() - 0.5) * 0.3], [1, 1, 1], 8); }   // vase
+    B(g, [0.5, 0.05, 0.5], M("#f2d8e0", 0.9), [-0.95, top + 0.05, 0.55], [0, 0.3, 0]); B(g, [0.5, 0.04, 0.25], M("#e8c8d4", 0.9), [-0.95, top + 0.09, 0.5], [0, 0.3, 0]);   // napkin
+  },
   table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
     if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
