@@ -4,12 +4,13 @@
 // narrow two- and three-storey houses (plaster or brick, framed windows, sills, shutters, flower boxes, drainpipes,
 // tiled roofs, chimneys), a bakery and a bus stop. Behind: the church tower, rooftops, and the hill.
 // Params: night, seed, porch (the actors stand on Dex's porch instead: a house front right behind them, porch roof,
-// steps, rail and lamp), hill (default true), church (default true), wet (0..1 puddles, default 0.5).
+// steps, rail and lamp), hill (default true), church (default true), wet (0..1 puddles, default 0.5),
+// clouds (number of fluffy cumulus clouds over the rooftops in daylight, default 6; none at night).
 // Street lamps are not part of the set: place them with the "streetLamps" effect so the story can switch them off.
 import * as THREE from "three";
 import { makeRng, type Rng } from "../tex/pocRng";
 
-export type OldTownParams = { night?: boolean; seed?: number; porch?: boolean; hill?: boolean; church?: boolean; wet?: number };
+export type OldTownParams = { night?: boolean; seed?: number; porch?: boolean; hill?: boolean; church?: boolean; wet?: number; clouds?: number };
 
 // ---------------------------------------------------------------- kit
 const geo = new Map<string, THREE.BoxGeometry>();
@@ -283,33 +284,36 @@ type House = { w: number; storeys: number; wall: "plaster" | "brick"; color: str
 const house = (p: THREE.Object3D, x: number, z: number, h: House, night: boolean, seed: number, num: number) => {
   const r = makeRng(seed), g = group(p, x, z), sh = 5.2, H = h.storeys * sh + 1.2, D = 10;
   const wall = h.wall === "brick" ? brickMat(h.color, seed) : plasterMat(h.color, seed);
-  wbox(g, h.w, H, D, wall, 0, 0, -D / 2);
-  wbox(g, h.w + 0.2, 1.3, 0.35, M("#6e6a62", 0.95), 0, 0, 0.1);                                  // stone plinth
-  for (let s = 1; s < h.storeys; s++) box(g, h.w + 0.3, 0.32, 0.35, M(shade(h.color, 0.82), 0.85), 0, s * sh + 0.6, 0.1);  // string course
-  box(g, h.w + 0.5, 0.55, 0.9, M(shade(h.color, 0.75), 0.8), 0, H - 0.2, 0.3);                    // cornice
+  // the wall face sits 0.45 behind the front line, so glass, doors and frames are set into it, not hidden behind it
+  const F = -0.45;
+  wbox(g, h.w, H, D, wall, 0, 0, -D / 2 + F);
+  wbox(g, h.w + 0.2, 1.3, 0.6, M("#6e6a62", 0.95), 0, 0, -0.2);                                  // stone plinth
+  for (let s = 1; s < h.storeys; s++) box(g, h.w + 0.3, 0.32, 0.5, M(shade(h.color, 0.82), 0.85), 0, s * sh + 0.6, -0.25);  // string course
+  box(g, h.w + 0.5, 0.55, 0.9, M(shade(h.color, 0.75), 0.8), 0, H - 0.2, 0);                    // cornice
   // grime rising from the pavement
   const grime = mk(8, 64), gg = grime.g.createLinearGradient(0, 64, 0, 0); gg.addColorStop(0, "rgba(20,16,12,0.55)"); gg.addColorStop(1, "rgba(20,16,12,0)");
   grime.g.fillStyle = gg; grime.g.fillRect(0, 0, 8, 64);
   const gm = new THREE.Mesh(new THREE.PlaneGeometry(h.w, 3.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(grime.c), transparent: true, depthWrite: false }));
-  gm.position.set(0, 3.0, 0.03); g.add(gm);
+  gm.position.set(0, 3.0, F + 0.02); g.add(gm);
   // ground storey: a shop front, or a door and a window
   const lit = () => night && r() < 0.55;
   if (h.shop) {
     const sw = h.w - 3.4;
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(sw, 3.6), glass(night, night, 0)); pane.position.set(-1.2, 3.1, -0.3); g.add(pane);
-    box(g, sw + 0.4, 0.3, 0.6, M(h.shop.color, 0.6), -1.2, 1.1, 0.1); box(g, sw + 0.4, 0.3, 0.5, M(h.shop.color, 0.6), -1.2, 4.9, 0.1);
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(sw, 3.6), glass(night, night, 0)); pane.position.set(-1.2, 3.1, -0.4); g.add(pane);
+    box(g, sw + 0.4, 0.3, 0.6, M(h.shop.color, 0.6), -1.2, 1.1, 0.1);
     for (let k = 0; k <= 3; k++) box(g, 0.2, 3.8, 0.3, M(h.shop.color, 0.6), -1.2 - sw / 2 + (k * sw) / 3, 1.2, 0.05);
     // shelves of loaves seen through the glass
-    for (let k = 0; k < 10; k++) { const loaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.5, 3, 6), M(["#c8843a", "#a8642a", "#e0a858"][k % 3], 0.7)); loaf.rotation.z = Math.PI / 2; loaf.position.set(-1.2 - sw / 2 + 0.8 + (k % 5) * (sw - 1.6) / 4, 2.0 + Math.floor(k / 5) * 1.2, -0.6); g.add(loaf); }
+    for (let k = 0; k < 10; k++) { const loaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.5, 3, 6), M(["#c8843a", "#a8642a", "#e0a858"][k % 3], 0.7)); loaf.rotation.z = Math.PI / 2; loaf.position.set(-1.2 - sw / 2 + 0.8 + (k % 5) * (sw - 1.6) / 4, 2.0 + Math.floor(k / 5) * 1.2, -0.3); g.add(loaf); }
     box(g, 2.3, 4.8, 0.15, M(h.shop.color, 0.5), h.w / 2 - 1.4, 0.4, -0.25);
     // awning and fascia board
     const aw = mk(128, 16); for (let k = 0; k < 8; k++) { aw.g.fillStyle = k % 2 ? "#f2efe8" : h.shop.color; aw.g.fillRect(k * 16, 0, 16, 16); }
-    const awn = new THREE.Mesh(BOX(sw + 1, 0.15, 2.6), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(aw.c), roughness: 0.85 })); awn.position.set(-1.2, 5.9, 1.2); awn.rotation.x = 0.38; awn.castShadow = true; g.add(awn);
-    const fb = mk(512, 80); fb.g.fillStyle = "#1e2420"; fb.g.fillRect(0, 0, 512, 80); fb.g.fillStyle = "#e8c870"; fb.g.font = "bold 54px serif"; fb.g.textAlign = "center"; fb.g.fillText(h.shop.name, 256, 60);
-    fb.g.strokeStyle = "#e8c870"; fb.g.lineWidth = 3; fb.g.strokeRect(6, 6, 500, 68);
+    const awn = new THREE.Mesh(BOX(sw + 1, 0.15, 2.6), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(aw.c), roughness: 0.85 })); awn.position.set(-1.2, 4.35, 1.35); awn.rotation.x = 0.34; awn.castShadow = true; g.add(awn);
+    const fb = mk(1024, 80); fb.g.fillStyle = "#1e2420"; fb.g.fillRect(0, 0, 1024, 80); fb.g.fillStyle = "#e8c870"; fb.g.font = "bold 66px serif"; fb.g.textAlign = "center"; fb.g.fillText(h.shop.name.split("").join(" "), 512, 64);
+    fb.g.strokeStyle = "#e8c870"; fb.g.lineWidth = 3; fb.g.strokeRect(6, 6, 1012, 68);
     const fbT = new THREE.CanvasTexture(fb.c); fbT.colorSpace = THREE.SRGBColorSpace;
-    const fbm = new THREE.Mesh(new THREE.PlaneGeometry(h.w - 1, 1.3), new THREE.MeshStandardMaterial({ map: fbT, roughness: 0.5, emissive: new THREE.Color(night ? "#ffffff" : "#000000"), emissiveMap: fbT, emissiveIntensity: night ? 0.5 : 0 }));
-    fbm.position.set(0, 6.9, 0.45); g.add(fbm);
+    const fbm = new THREE.Mesh(new THREE.PlaneGeometry(sw + 0.4, (sw + 0.4) * 80 / 1024), new THREE.MeshStandardMaterial({ map: fbT, roughness: 0.5, emissive: new THREE.Color(night ? "#ffffff" : "#000000"), emissiveMap: fbT, emissiveIntensity: night ? 0.5 : 0 }));
+    // the fascia sits between the shop window and the first-floor string course, above the awning, clear of the door
+    fbm.position.set(-1.2, 5.3, 0.38); g.add(fbm);
     // a hanging sign on a bracket: a loaf on a board
     const br = group(g, h.w / 2 - 0.4, 0.4); box(br, 0.12, 0.12, 2, M("#1c1c20", 0.5, 0.5), 0, 8.4, 0.9);
     const hs = mk(128, 128); hs.g.fillStyle = "#1e2420"; hs.g.fillRect(0, 0, 128, 128); hs.g.fillStyle = "#e8b060"; hs.g.beginPath(); hs.g.ellipse(64, 70, 44, 26, 0, 0, Math.PI * 2); hs.g.fill(); hs.g.strokeStyle = "#8a5a2a"; hs.g.lineWidth = 5; for (const xx of [44, 64, 84]) { hs.g.beginPath(); hs.g.moveTo(xx - 6, 56); hs.g.lineTo(xx + 6, 80); hs.g.stroke(); }
@@ -327,9 +331,9 @@ const house = (p: THREE.Object3D, x: number, z: number, h: House, night: boolean
   }
   // drainpipe down one side, with a hopper head and brackets
   const px = (r() < 0.5 ? -1 : 1) * (h.w / 2 - 0.3), pm = M("#2e3034", 0.45, 0.5);
-  cyl(g, 0.14, 0.14, H, pm, px, 0, 0.3, 8); box(g, 0.5, 0.5, 0.5, pm, px, H - 0.9, 0.35);
-  for (let y = 1.5; y < H; y += 2.6) box(g, 0.36, 0.1, 0.36, pm, px, y, 0.3);
-  roofAt(g, h.w, D, H, 2.6 + r() * 1.6, h.roof, seed + 5, r);
+  cyl(g, 0.14, 0.14, H, pm, px, 0, -0.2, 8); box(g, 0.5, 0.5, 0.5, pm, px, H - 0.9, -0.15);
+  for (let y = 1.5; y < H; y += 2.6) box(g, 0.36, 0.1, 0.36, pm, px, y, -0.25);
+  roofAt(group(g, 0, -D / 2 + F), h.w, D, H, 2.6 + r() * 1.6, h.roof, seed + 5, r);
   return H;
 };
 
@@ -387,6 +391,23 @@ const wires = (p: THREE.Object3D, night: boolean) => {
   span(new THREE.Vector3(43, 17.4, -20.5), new THREE.Vector3(30, 12, -24.5), 1);
 };
 
+/** a few fluffy cumulus clouds high over the rooftops (daylight only): lumpy clusters, white on top, grey underneath */
+const cloudsAt = (p: THREE.Object3D, n: number, seed: number) => {
+  const r = makeRng(seed);
+  const top = new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: new THREE.Color("#dfe8f4"), emissiveIntensity: 0.55, fog: false });
+  const under = new THREE.MeshLambertMaterial({ color: "#c8d2e2", emissive: new THREE.Color("#a8b6cc"), emissiveIntensity: 0.45, fog: false });
+  const ball = new THREE.IcosahedronGeometry(1, 2);
+  for (let i = 0; i < n; i++) {
+    const g = group(p, -150 + (i + r() * 0.6) * (300 / n), -150 - r() * 70), y = 62 + r() * 30, len = 16 + r() * 18;
+    const puffs = 7 + Math.floor(r() * 6);
+    for (let k = 0; k < puffs; k++) {
+      const t = k / (puffs - 1), x = (t - 0.5) * len, hump = Math.sin(t * Math.PI), rad = 3.5 + hump * (4 + r() * 3);
+      const m = new THREE.Mesh(ball, top); m.position.set(x + (r() - 0.5) * 2, y + hump * 3 + r() * 1.5, (r() - 0.5) * 4); m.scale.set(rad, rad * 0.8, rad * 0.8); g.add(m);
+    }
+    const base = new THREE.Mesh(ball, under); base.position.set(0, y - 1.5, 0); base.scale.set(len * 0.62, 2.6, 5); g.add(base);   // flat grey underside
+  }
+};
+
 // ---------------------------------------------------------------- street furniture
 const busStop = (p: THREE.Object3D, x: number, z: number, night: boolean) => {
   const g = group(p, x, z), steel = M("#3a4048", 0.4, 0.6), pane = new THREE.MeshStandardMaterial({ color: "#a8c0d0", roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.35 });
@@ -432,7 +453,7 @@ const dressing = (p: THREE.Object3D, night: boolean, r: Rng) => {
 const porch = (p: THREE.Object3D, night: boolean, seed: number) => {
   const r = makeRng(seed), g = group(p, 0, -5);
   const wall = new THREE.MeshStandardMaterial({ map: tex(boardsCanvas("#7a9ab0", seed), [3, 2]), roughness: 0.85 });
-  wbox(g, 30, 14, 10, wall, 0, 0, -5);
+  wbox(g, 30, 14, 10, wall, 0, 0, -5.45);
   const deck = new THREE.MeshStandardMaterial({ map: tex(boardsCanvas("#8a6a4a", seed + 1), [4, 1.2]), roughness: 0.8 });
   wbox(g, 18, 0.6, 7, deck, 0, -0.6, 3.5);                                                    // deck (the actors stand on it at y 0)
   for (const [x, z] of [[-8.6, 6.6], [8.6, 6.6]]) box(g, 0.5, 7.6, 0.5, M("#ece6da", 0.7), x, 0, z);
@@ -506,4 +527,5 @@ export const buildOldTown = (scene: THREE.Scene, p: OldTownParams) => {
   rooftops(root, night, s + 7);
   if (p.church !== false) churchAt(root, -16, -48, night, s + 9);
   if (p.hill !== false) hillAt(root, night, s + 11);
+  if (!night) cloudsAt(root, p.clouds ?? 6, s + 13);
 };
