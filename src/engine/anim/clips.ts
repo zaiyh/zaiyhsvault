@@ -162,3 +162,27 @@ clips.add("braceWind", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 5, v: 14, e
 clips.add("noHands", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 50 }, { f: 6, v: 14, ease: "smooth" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 6, v: 8, ease: "smooth" }]) } });
 /** holding something out at chest height with the right hand (a map, a note) */
 clips.add("handOver", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 8, v: 75, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 8, v: -8, ease: "smooth" }] } });
+
+// ---- added 2026-12-04 for "mirror"
+/** a baby crawling on hands and toes: the body tipped nearly flat, arms planted under the shoulders and stepping in turn,
+ *  legs trailing and pushing. Loop; drive it with a path (the stride follows the distance). */
+clips.add("crawl", { loop: true, period: 24, tracks: {
+  bodyPitch: [{ f: 0, v: 78 }], bodyLift: [{ f: 0, v: 1.6 }, { f: 6, v: 1.68, ease: "sine" }, { f: 12, v: 1.6, ease: "sine" }, { f: 18, v: 1.68, ease: "sine" }, { f: 24, v: 1.6, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 64 }, { f: 12, v: 92, ease: "sine" }, { f: 24, v: 64, ease: "sine" }],
+  "R.shoulderPitch": [{ f: 0, v: 92 }, { f: 12, v: 64, ease: "sine" }, { f: 24, v: 92, ease: "sine" }],
+  "L.hipPitch": [{ f: 0, v: 62 }, { f: 12, v: 82, ease: "sine" }, { f: 24, v: 62, ease: "sine" }],
+  "R.hipPitch": [{ f: 0, v: 82 }, { f: 12, v: 62, ease: "sine" }, { f: 24, v: 82, ease: "sine" }],
+  headPitch: [{ f: 0, v: -55 }],
+} });
+/** diving forward with both arms out (to catch something): the body tips forward and lifts off the ground, arms reach */
+clips.add("diveCatch", { tracks: {
+  bodyPitch: [{ f: 0, v: 0 }, { f: 8, v: 62, ease: "easeOutCubic" }, { f: 16, v: 84, ease: "sine" }],
+  bodyLift: [{ f: 0, v: 0 }, { f: 8, v: 1.6, ease: "easeOutCubic" }, { f: 16, v: 0.9, ease: "sine" }],
+  ...both("shoulderPitch", [{ f: 0, v: 20 }, { f: 6, v: 160, ease: "easeOutCubic" }]),
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 6, v: 10, ease: "easeOutCubic" }]),
+  headPitch: [{ f: 0, v: 0 }, { f: 8, v: -40, ease: "sine" }],
+} });
+/** pointing hard to one side with the right arm, held (a reflection pointing toward home) */
+clips.add("pointSide", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 6, v: 25, ease: "easeOutCubic" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 80, ease: "easeOutCubic" }], headYaw: [{ f: 0, v: 0 }, { f: 6, v: -25, ease: "sine" }] } });
+/** crying: hands up to the face, shoulders shaking */
+clips.add("cry", { loop: true, period: 16, tracks: { ...both("shoulderPitch", [{ f: 0, v: 128 }, { f: 8, v: 136, ease: "sine" }, { f: 16, v: 128, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: -14 }]), headPitch: [{ f: 0, v: 14 }, { f: 8, v: 18, ease: "sine" }, { f: 16, v: 14, ease: "sine" }] } });

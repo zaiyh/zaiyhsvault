@@ -36,6 +36,9 @@ export const actorSpec = z.object({
   contactShadow: z.number().min(0).max(1).optional(),
   /** false = this actor casts no shadow at all (and has no contact blob): the dog that lost its shadow. Added 2026-12-04 */
   castShadow: z.boolean().optional(),
+  /** mirrors ("mirror"): false = this actor does not show in mirrors; mirrorOnly = seen only in mirrors (a reflection) */
+  inMirror: z.boolean().optional(),
+  mirrorOnly: z.boolean().optional(),
   /** riding a bicycle (added 2026-12-03, video 4): any bike kind from props/objects.ts (bike, bmx, cruiser). The rider sits on
    *  the saddle with hands on the bars; the bike travels and turns with the actor's path and its wheels roll. Pedalling
    *  follows the distance covered (pedal: false = coasting). lean: how far the rider leans over the bars (degrees, default 22) */
@@ -75,7 +78,9 @@ export const actorSpec = z.object({
   /** stay attached to another actor (added 2026-12-04): its position `lag` frames ago plus `offset` [right, forward] in
    *  that actor's frame, facing the way it faces unless yaw is given. mimic: copy its gestures too (a shadow copying its
    *  owner), with this actor's own clips layered on top. Ignored while this actor has a path */
-  follow: z.object({ actor: z.number().int().min(0), offset: z.tuple([z.number(), z.number()]).optional(), lag: z.number().optional(), mimic: z.boolean().optional() }).strict().optional(),
+  follow: z.object({ actor: z.number().int().min(0), offset: z.tuple([z.number(), z.number()]).optional(), lag: z.number().optional(), mimic: z.boolean().optional(),
+    /** a reflection: mirrored across the plane x = at or z = at (offset then added in world x, z); lag < 0 = ahead of its owner */
+    mirror: z.object({ axis: z.enum(["x", "z"]), at: z.number() }).strict().optional() }).strict().optional(),
   /** height of the feet above the ground in studs (keys, linear between them): flying, dangling, falling. Added 2026-12-03 */
   lift: z.array(z.object({ f: z.number(), y: z.number() }).strict()).optional(),
   /** size of the whole character (keys allowed): 1 = normal, 2.4 = a shadow twelve feet tall. Added 2026-12-04 */

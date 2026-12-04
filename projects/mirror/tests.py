@@ -16,7 +16,7 @@ def dex_and_reflection(pos, yaw, rclips, dface="neutralTalk", rface="happyArcs",
   return [{"character": "dex", "pos": pos, "yaw": yaw, "blink": False, "inMirror": False, "faces": F(dface), "clips": [{"clip": c, "at": 0} for c in dclips]},
           {"character": "dex", "pos": pos, "blink": False, "mirrorOnly": True, "faces": F(rface), "follow": {"actor": 0, "lag": -30, "mimic": True},
            "clips": [{"clip": c, "at": 0} for c in rclips]}]
-HALL = {"type": "mirrors", "items": [{"pos": [6, 5.2, -13.7], "size": [4, 6]}]}
+HALL = {"type": "mirrors", "items": [{"pos": [6, 5.2, -13.7], "size": [4, 6]}], "backdrops": [{"pos": [0, 7.5, 12], "size": [40, 15], "color": "#e8d8c0"}]}
 shots = [
   # 1 hall mirror: Dex looks in, his reflection is already waving
   shot("wave_first", dex_and_reflection([6, -6], 180, ["wave"], dface="shocked"), [9.5, 6.2, 3], [6, 5, -12], start=12, vfx=[HALL]),
@@ -29,7 +29,7 @@ shots = [
   shot("puddle", dex_and_reflection([0, 2], 0, ["pointSide"], dface="worried", rface="determined"), [1.5, 5.5, 8.5], [0, 0, 1.5], fov=46, set_="oldTown", start=12,
        vfx=[{"type": "mirrors", "items": [{"pos": [0.6, 0.06, 4.2], "size": [5, 3.4], "rotX": -90, "kind": "puddle"}]}], setParams={"night": False, "wet": 0.3}),
   # 5 the lunch lady's glasses: a big lens close-up with the crying reflection
-  shot("crying", dex_and_reflection([0, 2], 0, ["cry"], dface="worried", rface="sad"), [0.4, 4.6, 6.2], [0, 4.4, 0], fov=38, set_="oldTown", start=12,
+  shot("crying", dex_and_reflection([0, 2], 0, ["cry"], dface="worried", rface="sobbing"), [0.4, 4.6, 6.2], [0, 4.4, 0], fov=38, set_="oldTown", start=12,
        vfx=[{"type": "mirrors", "items": [{"pos": [0, 4.6, 4.4], "size": [1.6, 1.2], "rotY": 180, "kind": "lens"}]}], setParams={"night": False}),
   # 6 Bea crawling, three lifts to check hands and toes on the floor
   shot("bea", [{"character": "bea", "pos": [-2, 0], "yaw": 90, "scale": 0.5, "faces": F("happyArcs"), "blink": False, "clips": [{"clip": "crawl", "at": 0}]},

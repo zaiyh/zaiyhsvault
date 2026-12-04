@@ -94,7 +94,7 @@ programs.add("collide", (e, props) => {
     // the set and the static effects (lamp posts, prop blocks), once
     const statics: Body[] = [];
     for (const r of P.setRoots) collect(r, () => "set", statics);
-    P.fx.forEach((f, k) => { if (f.type === "streetLamps" || f.type === "props") collect(f.object, () => `${f.type}`, statics); });
+    P.fx.forEach((f, k) => { if (f.type === "streetLamps" || f.type === "props" || f.type === "mirrors") collect(f.object, () => `${f.type}`, statics); });
     const near = grid(statics);
     const problems = new Map<string, { pair: string; frames: number[]; detail: string }>();
     const note = (x: Body, y: Body, f: number) => {
@@ -112,6 +112,7 @@ programs.add("collide", (e, props) => {
       const movers: Body[] = [];
       P.actors.forEach((x, i) => {
         if (x.a.silhouette?.flat) return;                            // a cast shadow lies on the ground; it may cross anything
+        if (x.a.mirrorOnly) return;                                   // a reflection exists only inside the glass
         for (const r of [x.root, ...x.extra]) collect(r, () => label(i), movers, false);
       });
       P.fx.forEach((fx) => {

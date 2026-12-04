@@ -152,7 +152,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const arm = THREE.MathUtils.radToDeg(Math.atan2(gz, 4 - gy)), leg = THREE.MathUtils.radToDeg(Math.atan2(kz, 2 - ky));
       ride = { holder, wheels, crank: bg.userData.crankSpin ?? null, lift, shift, th: THREE.MathUtils.radToDeg(th), arm, leg, r: info.r };
     }
-    const blob = contactShadow(dogSize ? 2.6 * dogSize : 3.4, a.silhouette || a.castShadow === false ? 0 : a.contactShadow ?? 0.7);
+    const blob = contactShadow(dogSize ? 2.6 * dogSize : 3.4, a.silhouette || a.castShadow === false || a.mirrorOnly ? 0 : a.contactShadow ?? 0.7);
     if (a.silhouette) blob.visible = false;
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -163,6 +163,13 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
         const lead = actors[a.follow.actor];
         if (!lead || lead.a === a) throw new Error(`shot ${spec.id}: follow.actor ${a.follow.actor} is not another actor`);
         const [lx, lz, ld, lh] = lead.at(f - (a.follow.lag ?? 0)), [ox, oz] = a.follow.offset ?? [0, 0];
+        // a reflection (added 2026-12-04, "mirror"): the lead seen in a mirror plane (x = at or z = at). A negative lag
+        // puts the reflection ahead of its owner. The body is drawn mirrored (scale x -1), so left and right swap as in a mirror.
+        const m = a.follow.mirror;
+        if (m) {
+          const yaw = a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : null;
+          return m.axis === "z" ? [lx + ox, 2 * m.at - lz + oz, ld, yaw ?? Math.PI - lh] : [2 * m.at - lx + ox, lz + oz, ld, yaw ?? -lh];
+        }
         const c = Math.cos(lh), sn = Math.sin(lh);
         return [lx + ox * c + oz * sn, lz - ox * sn + oz * c, ld, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : lh];
       }
@@ -219,6 +226,15 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     }
     return pose;
   };
+  // mirrors (added 2026-12-04, "mirror"): layer 1 = seen by the camera but not in mirrors (the owner of a reflection
+  // that misbehaves), layer 2 = seen only in mirrors (that reflection). Shadow-casting lights also see layer 1.
+  camera.layers.enable(1);
+  scene.traverse((o) => { const l = o as THREE.Light & { shadow?: THREE.LightShadow }; if (l.isLight && l.shadow) l.shadow.camera.layers.enable(1); });
+  actors.forEach(({ av, a, ride }) => {
+    const layer = a.mirrorOnly ? 2 : a.inMirror === false ? 1 : 0;
+    if (!layer) return;
+    for (const r of [av.root, ...(ride ? [ride.holder] : [])]) r.traverse((o) => o.layers.set(layer));
+  });
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path, ride }, ai) => {
       const [x, z, dist, heading] = at(local);
@@ -233,6 +249,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       av.root.rotation.order = "YXZ";
       av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
       av.root.scale.setScalar(numOrKeys(a.scale, local, 1));
+      if (a.follow?.mirror) av.root.scale.x *= -1;
       if (a.silhouette?.flat) {
         // lie on the ground: feet at the actor's spot, body along flatDir, face up, pressed thin
         const dir = a.silhouette.flatDir !== undefined ? THREE.MathUtils.degToRad(a.silhouette.flatDir) : heading + Math.PI;
@@ -242,7 +259,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
         av.root.position.y = 0.04;
       }
       // the ground shadow fades as the character rises
-      blob.visible = !a.silhouette && a.castShadow !== false && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      blob.visible = !a.silhouette && !a.mirrorOnly && a.castShadow !== false && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
       let pose: Pose = clipPose(ai, local);
       if (a.follow?.mimic && !path) pose = { ...clipPose(a.follow.actor, local - (a.follow.lag ?? 0)), ...pose };
       // whole-body channels (added 2026-12-04, "shadows"): tip the body over at the feet (push-ups, lying down) and raise it
