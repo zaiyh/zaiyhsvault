@@ -61,6 +61,17 @@ export const actorSpec = z.object({
     flip: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
     lean: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
   }).strict().optional(),
+  /** a living shadow (added 2026-12-04, "shadows"): drawn as a flat, unlit silhouette of this character with two pale
+   *  eyes that act out the expression (wide = scared, arcs = happy...). flat: lie on the ground like a cast shadow,
+   *  along flatDir (degrees, default: behind the actor), stretch = length multiplier (default 1.6) */
+  silhouette: z.object({
+    color: z.string().optional(), opacity: z.number().min(0).max(1).optional(), eyes: z.boolean().optional(), eyeColor: z.string().optional(),
+    flat: z.boolean().optional(), flatDir: z.number().optional(), stretch: z.number().positive().optional(),
+  }).strict().optional(),
+  /** stay attached to another actor (added 2026-12-04): its position `lag` frames ago plus `offset` [right, forward] in
+   *  that actor's frame, facing the way it faces unless yaw is given. mimic: copy its gestures too (a shadow copying its
+   *  owner), with this actor's own clips layered on top. Ignored while this actor has a path */
+  follow: z.object({ actor: z.number().int().min(0), offset: z.tuple([z.number(), z.number()]).optional(), lag: z.number().optional(), mimic: z.boolean().optional() }).strict().optional(),
   /** height of the feet above the ground in studs (keys, linear between them): flying, dangling, falling. Added 2026-12-03 */
   lift: z.array(z.object({ f: z.number(), y: z.number() }).strict()).optional(),
   /** roll around the character's own facing axis in degrees, pivoting at the feet (180 = upside down: add lift). Keys allowed */

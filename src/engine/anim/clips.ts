@@ -70,6 +70,18 @@ clips.add("standUp", { tracks: { ...both("hipPitch", [{ f: 0, v: 90 }, { f: 4, v
 clips.add("patHead", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 140, ease: "snap" }, { f: 9, v: 133, ease: "sine" }, { f: 14, v: 140, ease: "sine" }, { f: 19, v: 133, ease: "sine" }, { f: 24, v: 140, ease: "sine" }] } });
 clips.add("sitFloor", { tracks: { ...SIT, rootY: [{ f: 0, v: 0 }, { f: 3, v: -1.5, ease: "snap" }], ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 20, ease: "snap" }]) } });
 
+// added 2026-12-04 (shadows): a scared shadow and the moments it acts out
+/** hunched and small, arms up around the head, peeking down */
+clips.add("cower", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 150, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: -12, ease: "snap" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: 22, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 3, v: 14, ease: "snap" }], rootY: [{ f: 0, v: 0 }, { f: 3, v: -0.35, ease: "snap" }] } });
+/** leans out to one side and looks past (behind someone, or around a corner) */
+clips.add("peek", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 12, ease: "settle" }], headRoll: [{ f: 0, v: 0 }, { f: 4, v: 18, ease: "settle" }], headYaw: [{ f: 0, v: 0 }, { f: 4, v: 20, ease: "settle" }], "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 55, ease: "settle" }] } });
+/** both arms straight out ahead and leaning into it: pulling toward something */
+clips.add("tugForward", { loop: true, period: 16, tracks: { ...both("shoulderPitch", [{ f: 0, v: 88 }, { f: 8, v: 96, ease: "sine" }, { f: 16, v: 88, ease: "sine" }]), torsoPitch: [{ f: 0, v: 18 }, { f: 8, v: 24, ease: "sine" }, { f: 16, v: 18, ease: "sine" }], "L.hipPitch": [{ f: 0, v: -14 }], "R.hipPitch": [{ f: 0, v: 18 }] } });
+/** a tight hug: both arms forward and wrapped in, head tipped down */
+clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 78, ease: "settle" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: -28, ease: "settle" }]), headPitch: [{ f: 0, v: 0 }, { f: 4, v: 12, ease: "settle" }] } });
+/** a slow head shake, no and no again */
+clips.add("headShake", { loop: true, period: 20, tracks: { headYaw: [{ f: 0, v: 0 }, { f: 5, v: 22, ease: "sine" }, { f: 15, v: -22, ease: "sine" }, { f: 20, v: 0, ease: "sine" }] } });
+
 /** pose of a clip at local frame f (frames since the clip started). Pure and seekable. */
 export const evalClip = (id: string, f: number): Pose => {
   const c = clips.get(id);

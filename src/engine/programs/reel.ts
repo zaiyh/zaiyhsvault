@@ -33,6 +33,7 @@ const evalLift = (keys: { f: number; y: number }[], f: number) => numOrKeys(keys
 import type { Vfx } from "../vfx";
 import "../vfx/cine";
 import "../vfx/weather";
+import "../vfx/shadows";
 import { buildPracticals } from "../looks/practicals";
 import type { PostParams } from "../post/pipeline";
 
@@ -73,6 +74,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
+    if (a.silhouette) av.makeSilhouette(a.silhouette);
     if (a.prop === "spear") {
       // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
       const hand = av.handAnchor("R"), g = new THREE.Group();
@@ -137,12 +139,20 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const arm = THREE.MathUtils.radToDeg(Math.atan2(gz, 4 - gy)), leg = THREE.MathUtils.radToDeg(Math.atan2(kz, 2 - ky));
       ride = { holder, wheels, crank: bg.userData.crankSpin ?? null, lift, shift, th: THREE.MathUtils.radToDeg(th), arm, leg, r: info.r };
     }
-    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const blob = contactShadow(3.4, a.silhouette ? 0 : a.contactShadow ?? 0.7);
+    if (a.silhouette) blob.visible = false;
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
     const path = a.path && a.path.length > 1 ? a.path : null;
     const at = (f: number): [number, number, number, number] => {   // x, z, distance so far, heading (radians)
+      if (!path && a.follow) {
+        const lead = actors[a.follow.actor];
+        if (!lead || lead.a === a) throw new Error(`shot ${spec.id}: follow.actor ${a.follow.actor} is not another actor`);
+        const [lx, lz, ld, lh] = lead.at(f - (a.follow.lag ?? 0)), [ox, oz] = a.follow.offset ?? [0, 0];
+        const c = Math.cos(lh), sn = Math.sin(lh);
+        return [lx + ox * c + oz * sn, lz - ox * sn + oz * c, ld, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : lh];
+      }
       if (!path) return [a.pos[0], a.pos[1], 0, THREE.MathUtils.degToRad(a.yaw ?? 0)];
       let dist = 0, x = path[0].pos[0], z = path[0].pos[1], head = THREE.MathUtils.degToRad(a.yaw ?? 0);
       for (let i = 1; i < path.length; i++) {
@@ -178,29 +188,46 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+  // the gestures of actor ai at local frame f: riding pose, then its clips layered in start order
+  const clipPose = (ai: number, local: number): Pose => {
+    const { a, at, path, ride } = actors[ai];
+    const [, , dist] = at(local);
+    const pose: Pose = {};
+    if (ride) {
+      const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
+      Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
+        "L.hipPitch": ride.leg + 13 * Math.sin(ph), "R.hipPitch": ride.leg - 13 * Math.sin(ph) });
+    }
+    for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
+      // a walker's steps follow the ground: the loop advances with the distance covered, not with time
+      const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
+      Object.assign(pose, evalClip(c.clip, t));
+    }
+    return pose;
+  };
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path, ride }, ai) => {
       const [x, z, dist, heading] = at(local);
       const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
-      av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
-      // the ground shadow fades as the character rises
-      blob.visible = y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
-      const pose: Pose = {};
       if (ride) {
         const fx = Math.sin(heading), fz = Math.cos(heading);
         ride.holder.position.set(x + fx * ride.shift, 0, z + fz * ride.shift); ride.holder.rotation.y = heading;
         for (const w of ride.wheels) w.rotation.x = dist / w.userData.wheel;
-        const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
-        if (ride.crank) ride.crank.rotation.x = ph;
-        Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
-          "L.hipPitch": ride.leg + 13 * Math.sin(ph), "R.hipPitch": ride.leg - 13 * Math.sin(ph) });
+        if (ride.crank) ride.crank.rotation.x = a.ride!.pedal === false ? 0 : dist * 0.55;
       }
-      for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
-        // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-        const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
-        Object.assign(pose, evalClip(c.clip, t));
+      av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
+      if (a.silhouette?.flat) {
+        // lie on the ground: feet at the actor's spot, body along flatDir, face up, pressed thin
+        const dir = a.silhouette.flatDir !== undefined ? THREE.MathUtils.degToRad(a.silhouette.flatDir) : heading + Math.PI;
+        av.root.rotation.set(-Math.PI / 2, dir + Math.PI, 0, "YXZ");
+        av.root.scale.set(1, a.silhouette.stretch ?? 1.6, 0.04);
+        av.root.position.y = 0.04;
       }
+      // the ground shadow fades as the character rises
+      blob.visible = !a.silhouette && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      let pose: Pose = clipPose(ai, local);
+      if (a.follow?.mimic && !path) pose = { ...clipPose(a.follow.actor, local - (a.follow.lag ?? 0)), ...pose };
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
       const TALK = TALK_STYLES[a.talkStyle ?? "normal"];                // mouth shapes cycled while a word is spoken, 3 frames each

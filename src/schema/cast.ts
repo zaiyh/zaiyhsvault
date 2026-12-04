@@ -8,7 +8,9 @@ export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun
   // added 2026-12-03 (umbrella): two buns on top; a middle part with curtain bangs
   "spaceBuns", "curtains",
   // added 2026-12-03 (style pack 2): 13 more, for men and women
-  "pixie", "wolfCut", "locs", "manBun", "quiff", "cornrows", "sideBraid", "halfUp", "bigCurls", "crownBraid", "flatTop", "sleekLong", "afroPuffs"] as const;
+  "pixie", "wolfCut", "locs", "manBun", "quiff", "cornrows", "sideBraid", "halfUp", "bigCurls", "crownBraid", "flatTop", "sleekLong", "afroPuffs",
+  // added 2026-12-04 (shadows): a felt hat with a brim bent down on one side (colour = the hat)
+  "bentBrimHat"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),

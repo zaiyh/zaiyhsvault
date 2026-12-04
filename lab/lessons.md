@@ -130,6 +130,18 @@ From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.
   a camera 17+ studs back.
 - **Riders:** actor `ride` {kind, color, pedal, lean}; the spacing check counts the bike (1.4 behind, 4.3 ahead).
 
+## Built in (shadows, 2026-12-04)
+- **Living shadows:** actor `silhouette` {color, opacity, eyes, eyeColor, flat, flatDir, stretch} draws any cast member as an
+  unlit black silhouette (same hair, hat and gear) with pale eyes that follow the expression (wide when scared, arcs when
+  happy). `flat: true` lays it on the ground behind its owner like a cast shadow.
+- **Following:** actor `follow` {actor, offset [right, forward], lag, mimic} keeps one actor attached to another; `mimic`
+  copies the leader's gestures with a lag (a shadow copying its owner). A `path` overrides it (the shadow walks off).
+- **Effects:** `streetLamps` (lamps [{pos, yaw, height, onAt, outAt}] with a real light and a stutter when they go out) and
+  `theDark` (a boiling wall of black blocks: advance, lean, apart keys; eyes = pale eye pairs inside; runners = small
+  shadow people pouring out when it comes apart). Test stills: projects/shadows/tests.py.
+- **Wardrobe:** hair style `bentBrimHat` (felt hat, front-left brim bent down). Clips: cower, peek, tugForward, hug, headShake.
+- Silhouettes cast no shadow and have no contact blob. Determinism checked (concurrency 1 vs 4 identical).
+
 ## Built in (bikes)
 - Riding bikes (`ride`), helmet gear, cardigan and windbreaker torsos, a `map` object, clips noHands / handOver, and
   12 background classmates with their own outfits and face cycles (projects/bikes/make_extras.py).

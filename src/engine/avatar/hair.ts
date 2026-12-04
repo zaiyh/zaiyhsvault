@@ -235,6 +235,21 @@ export const buildHair = (style: HairStyle, color: string) => {
       if (style === "capBack") for (let i = 0; i < 3; i++) lock(grp, hairM, [-0.18 + i * 0.18, 1.0, 0.5], 140, jit(i, 1) * 20, 0.22, 0.16);
       break;
     }
+    case "bentBrimHat": { // added 2026-12-04 (shadows): a felt hat, round brim bent down at the front left, short hair below
+      const hatM = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+      const band = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.45), roughness: 0.7 });
+      const hairM = new THREE.MeshStandardMaterial({ color: "#2e221a", roughness: 0.8, flatShading: true });
+      for (let i = 0; i < 5; i++) lock(grp, hairM, [-0.4 + i * 0.2, 0.86, -0.5], 165, 180 + (i - 2) * 12, 0.25, 0.16);
+      add(grp, new THREE.CylinderGeometry(R * 0.86, R + 0.04, 0.62, 20), hatM, [0, 1.22, 0]);            // crown
+      add(grp, new THREE.BoxGeometry(0.5, 0.08, 0.9), band, [0, 1.52, 0]);                                  // the pinch on top
+      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.06, 0.12, 20), band, [0, 0.98, 0]);              // band
+      // the brim in two halves: the back is flat, the front left half droops (the bend that gives it away)
+      const brimM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.9), roughness: 0.85 });
+      add(grp, new THREE.CylinderGeometry(R + 0.5, R + 0.5, 0.06, 24, 1, false, Math.PI * 0.5, Math.PI), brimM, [0, 0.93, 0]);
+      const bent = new THREE.Group(); bent.position.set(0, 0.93, 0); bent.rotation.set(0.32, 0, -0.18); grp.add(bent);
+      add(bent, new THREE.CylinderGeometry(R + 0.5, R + 0.5, 0.06, 24, 1, false, -Math.PI * 0.5, Math.PI), brimM, [0, 0, 0]);
+      break;
+    }
     case "spaceBuns": { // added 2026-12-03: two round buns high on the head, a choppy fringe, wisps at the temples
       add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.88, 0]);
       for (let i = 0; i < 5; i++) lock(grp, mat, [-0.34 + i * 0.17, 1.18, 0.38], 150 + jit(i, 2) * 14, jit(i, 3) * 14, 0.32, 0.19, 0.5);
