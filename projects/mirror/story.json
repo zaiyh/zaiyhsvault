@@ -1330,6 +1330,12 @@
     {
      "type": "pop_c",
      "word": 62
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -1491,6 +1497,12 @@
     {
      "type": "pop_soft",
      "word": 69
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -1620,6 +1632,12 @@
     {
      "type": "pop_soft_in",
      "word": 75
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -1703,6 +1721,12 @@
     {
      "type": "whoosh_quick",
      "word": 76
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
@@ -1878,6 +1902,12 @@
     {
      "type": "pop_b",
      "word": 85
+    },
+    {
+     "type": "kids_laugh",
+     "at": 0,
+     "dur": "shot",
+     "gain": -24
     }
    ]
   },
@@ -1997,6 +2027,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ]
   },
