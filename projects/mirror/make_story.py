@@ -147,9 +147,9 @@ S("toaster", 42, "kitchen", [],
 GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)        # sees Grandma and her mirror together
 S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
-S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("holdTiny", 0)], faces=[(56, "smug")])],
+S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("handOver", 0)], faces=[(56, "smug")], prop="item", item={"kind": "fork", "scale": 1.6})],     # soup, with a fork
   med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[PROPS({"shape": "box", "pos": [-3, 1.3, -2.2], "size": [4.4, 2.6, 2.6], "color": "#8a6a4a"}),
-  OBJ({"kind": "noodles", "pos": [-3, 2.6, -2.2]})], pop=58)
+  OBJ({"kind": "soup", "pos": [-3, 2.6, -2.2], "scale": 1.3})], pop=58)
 
 # ================================================================ 3. it follows me (59-87)
 S("followed", 59, "street", [DEX(-2, 1.5, 90, "worried", path=[{"u": 0, "pos": [-4, 1.5]}, {"u": 1, "pos": [1, 1.5]}], clips=[("walk", -100)], look=[-0.03, 0])],

@@ -1149,10 +1149,15 @@
      ],
      "clips": [
       {
-       "clip": "holdTiny",
+       "clip": "handOver",
        "at": 0
       }
-     ]
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "fork",
+      "scale": 1.6
+     }
     }
    ],
    "camera": {
@@ -1214,12 +1219,13 @@
      "type": "objects",
      "items": [
       {
-       "kind": "noodles",
+       "kind": "soup",
        "pos": [
         -3,
         2.6,
         -2.2
-       ]
+       ],
+       "scale": 1.3
       }
      ]
     }

@@ -1,4 +1,4 @@
-// Object pack (2026-12-03, for new projects): food, cars and bicycles in the blocky style.
+﻿// Object pack (2026-12-03, for new projects): food, cars and bicycles in the blocky style.
 //   Place them in a shot with the "objects" effect:
 //     "vfx": [{ "type": "objects", "items": [{ "kind": "taxi", "pos": [8, 0, -10], "yaw": -90 }, { "kind": "burger", "pos": [1, 2.8, 0] }] }]
 //   item fields: kind, pos [x, y, z] (y = height of the base: 0 on the ground, about 2.8 on a table), yaw (degrees), scale,
@@ -119,6 +119,21 @@ const FOOD: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> =
     C(g, 0.11, 0.11, 0.03, M("#f4f2ec", 0.5), [0.15, 0.47, 0.1]); C(g, 0.05, 0.05, 0.032, M("#f2a83a", 0.5), [0.15, 0.48, 0.1]);   // egg
     for (let i = 0; i < 4; i++) B(g, [0.06, 0.02, 0.06], M("#5ac85a", 0.6), [-0.2 + r() * 0.1, 0.47, -0.1 + i * 0.06]);
     tube(g, [0.12, 0.35, -0.05], [0.55, 1.05, -0.25], 0.022, M("#c8a070", 0.6)); tube(g, [0.18, 0.35, -0.02], [0.62, 1.02, -0.18], 0.022, M("#c8a070", 0.6));
+  },
+  /** a bowl of soup, no chopsticks: broth with carrot bits and greens (added 2026-12-04, "mirror") */
+  soup: (g, o, r) => {
+    const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: o.color ?? "#f4f2ec", roughness: 0.4, side: THREE.DoubleSide })); add(g, bowl, [0, 0.5, 0]);
+    add(g, new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 8, 32), M(o.color2 ?? "#3a6ab8", 0.4)), [0, 0.5, 0], [Math.PI / 2, 0, 0]);   // painted rim
+    C(g, 0.46, 0.46, 0.03, M("#e8b05a", 0.25), [0, 0.43, 0], [0, 0, 0], 24);                                           // broth
+    for (let i = 0; i < 8; i++) B(g, [0.07, 0.03, 0.07], M(i % 2 ? "#f27a2a" : "#5ac85a", 0.6), [(r() - 0.5) * 0.6, 0.455, (r() - 0.5) * 0.6], [0, r() * 3, 0]);
+  },
+  /** a dinner fork standing upright (base at y 0, prongs up), for holding as an item */
+  fork: (g) => {
+    const s = M("#d8dce4", 0.25, 0.85);
+    B(g, [0.09, 0.9, 0.05], s, [0, 0.45, 0]);                                       // handle
+    B(g, [0.06, 0.18, 0.04], s, [0, 0.98, 0]);                                      // neck
+    B(g, [0.3, 0.08, 0.05], s, [0, 1.1, 0]);                                        // head
+    for (let k = 0; k < 4; k++) B(g, [0.045, 0.34, 0.04], s, [-0.12 + k * 0.08, 1.3, 0]);   // prongs
   },
   pancakes: (g, o) => {
     const y0 = o.plate === false ? 0 : plate(g, 0.8);
