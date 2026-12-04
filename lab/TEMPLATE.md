@@ -36,3 +36,22 @@ is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car dr
   missing front wall that cameras and mirrors can see). Sky is fine outdoors.
 - Characters face the way they move.
 - One still per shot checked for dark, empty or bare frames before rendering; render on zaiyh's PC; give an ETA.
+
+## Build and deliver (the exact steps used for Cars v2, studio folder)
+1. Voice: keep the raw ElevenLabs file in `projects/<name>/vo_in/`; convert it to `audio/narration_v1.wav` (mono
+   48 kHz); `python scripts/align.py projects/<name>/audio/narration_v1.wav projects/<name>/script.txt projects/<name>/words_v1.json`;
+   then `python scripts/speed_up_voice.py projects/<name>/audio/narration_v1.wav projects/<name>/words_v1.json
+   projects/<name>/audio/narration.wav projects/<name>/words.json 1.12 0.18` (it calls `ffmpeg`: put the imageio_ffmpeg
+   binary on PATH as ffmpeg.exe). Cars: 93.0 s -> 71.3 s, 206 wpm, 49 shots at 1.47 s.
+2. Sounds go in one block after the shots (see "re-cut" at the end of projects/cars/make_story.py): drop the old
+   synthesized risers (riser, riser_fear, riser_burst), `add_sfx("hook", ...)` with the Warrior risers by word,
+   `IMPACT(41, 0.3)` on the hook, `yeah_kid` gain -2/-3, `whisper_hi` gain 7 duck 9, `punch(shot, word, a, pop)` about
+   five times.
+3. `python projects/<name>/make_story.py && npx tsx scripts/build-video.ts projects/<name>`, then
+   `npx tsx scripts/collide_check.ts projects/<name>/final.json --allow projects/<name>/touch_ok.json`.
+4. `python scripts/mix_audio.py projects/<name>/audio/narration.wav projects/<name>/words.json public/audio/<name>.wav
+   --sounds projects/<name>/sounds.json --sfx-dir sfx`.
+5. `npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/final.json --gl=angle --crf=16
+   --concurrency=2` (about 1-1.5 min on zaiyh's PC), mux the wav in (aac 192k) as `out/<name>_vN.mp4`, phone copy
+   720 wide at crf 24 pushed as `renders/<name>_vN.mp4` on `renders/shadows-draft1` and sent to zaiyh straight away.
+   Keep every earlier render.
