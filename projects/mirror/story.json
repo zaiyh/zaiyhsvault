@@ -734,8 +734,9 @@
    "sfx": [
     {
      "type": "whisper_hi",
-     "at": 30,
-     "gain": -9
+     "at": 53,
+     "gain": 7,
+     "duck": 9
     },
     {
      "type": "pop_b",

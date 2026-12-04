@@ -148,7 +148,7 @@ S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False, faces=[
   sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}, {"type": "whoosh_air", "at": GX - 2}, {"type": "glass_shimmer", "at": GX, "gain": -4}])
 S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
   cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25,
-  sfx=[{"type": "whisper_hi", "at": L(22, 25) - 2, "gain": -9}])     # a whispered "hi" from the glass (placeholder until a recording)
+  sfx=[{"type": "whisper_hi", "at": L(22, 26) + 11, "gain": 7, "duck": 9}])     # a whispered "hi" from the glass (placeholder until a recording)
 S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[0.02, 0])], close(-4, -5, side=1.2, dist=7.6, h=5.2, ty=4.8, push=0.05), talk=[27, 31])
 
 # ================================================================ 2. covering everything (31-58)
