@@ -388,7 +388,17 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
     cols.set([c.r, c.g, c.b], k * 3);
   }
   geo.setAttribute("color", new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
-  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, fog: false })); land.receiveShadow = true; p.add(land);
+  // a grass texture under the vertex colours: pale blades and specks that the colours tint (one tile = 5 studs)
+  const gt = mk(512, 512), gr = makeRng(seed + 1);
+  gt.g.fillStyle = "#d8d8d8"; gt.g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) {
+    const x = gr() * 512, y = gr() * 512, v = 150 + gr() * 105 | 0;
+    gt.g.strokeStyle = `rgb(${v},${Math.min(255, v + 12)},${v - 20})`; gt.g.lineWidth = 1 + gr() * 1.5;
+    gt.g.beginPath(); gt.g.moveTo(x, y); gt.g.lineTo(x + (gr() - 0.5) * 5, y - 5 - gr() * 9); gt.g.stroke();
+  }
+  for (let i = 0; i < 260; i++) blot(gt.g, gr() * 512, gr() * 512, 10 + gr() * 26, 8 + gr() * 18, `rgba(60,70,40,${0.08 + gr() * 0.1})`);
+  const landMat = new THREE.MeshStandardMaterial({ map: tex(gt.c, [W / 5, D / 5]), vertexColors: true, roughness: 1, flatShading: true, fog: false });
+  const land = new THREE.Mesh(geo, landMat); land.receiveShadow = true; p.add(land);
   // trees, instanced: pines (two cones on a trunk), round trees (a lumpy ball), poplars (a tall narrow box)
   const trunks: THREE.Matrix4[] = [], cones: [THREE.Matrix4, THREE.Color][] = [], balls: [THREE.Matrix4, THREE.Color][] = [], tall: [THREE.Matrix4, THREE.Color][] = [];
   const m4 = (x: number, y: number, z: number, sx: number, sy: number, sz: number, ry = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sx, sy, sz));
@@ -413,6 +423,38 @@ const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
   inst(new THREE.ConeGeometry(1, 1, 7), cones);
   inst(new THREE.IcosahedronGeometry(1, 1), balls);
   inst(new THREE.IcosahedronGeometry(1, 1), tall);   // poplars: tall narrow ovals
+  // ground cover: grass tufts everywhere, ferns and bushes under the trees, wildflowers in the meadow, a few rocks
+  const tuft = (() => {                                       // five thin blades fanned out, merged into one mesh
+    const parts: THREE.BufferGeometry[] = [];
+    for (let k = 0; k < 5; k++) { const b = new THREE.ConeGeometry(0.09, 1, 3); b.translate(0, 0.5, 0); b.rotateZ((k - 2) * 0.28); b.rotateY(k * 1.3); parts.push(b); }
+    const g = new THREE.BufferGeometry(), pos: number[] = [];
+    for (const q of parts) { const n = q.toNonIndexed().getAttribute("position"); for (let i = 0; i < n.count; i++) pos.push(n.getX(i), n.getY(i), n.getZ(i)); }
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+  })();
+  const tufts: [THREE.Matrix4, THREE.Color][] = [], ferns: [THREE.Matrix4, THREE.Color][] = [], bushes: [THREE.Matrix4, THREE.Color][] = [], blooms: [THREE.Matrix4, THREE.Color][] = [], stems: THREE.Matrix4[] = [], rocks: [THREE.Matrix4, THREE.Color][] = [];
+  const grassC = ["#5a9a3a", "#6aaa42", "#4a8a34", "#7ab04a", "#8ab454"].map(tint), fernC = ["#2e6a2a", "#3a7a30", "#24582a"].map(tint);
+  const flowerC = ["#f2f2ee", "#f2d04a", "#e84a6a", "#9a6ae8", "#f2903a", "#5a9ae8"].map(tint), rockC = ["#8a8880", "#7a786e", "#9a968a"].map(tint);
+  for (let i = 0; i < 9000; i++) {
+    const x = (r() - 0.5) * W * 0.95, z = -96 - r() * 140, h = H(x, z);
+    if (onPath(x, z) || Math.hypot((x - POND[0]) / 1.5, z - POND[1]) < 16) continue;
+    const forest = h > 8 || Math.abs(x + 72) < 30 || Math.abs(x - 78) < 22, ry = r() * 6, s = 0.6 + r() * 0.9;
+    const u = r();
+    if (u < 0.62) tufts.push([m4(x, h - 0.1, z, s * 1.3, s * (forest ? 1.1 : 1.6), s * 1.3, ry), grassC[Math.floor(r() * grassC.length)]]);
+    else if (forest && u < 0.8) ferns.push([m4(x, h - 0.1, z, s * 2.2, s * 1.3, s * 2.2, ry), fernC[Math.floor(r() * fernC.length)]]);
+    else if (u < 0.88) bushes.push([m4(x, h + 0.4 * s, z, s * 1.4, s * 1.0, s * 1.4, ry), grassC[Math.floor(r() * 3)]]);
+    else if (!forest || r() < 0.25) {
+      // wildflowers come in little patches of one colour
+      const col = flowerC[Math.floor(r() * flowerC.length)];
+      for (let k = 0; k < 6; k++) { const fx = x + (r() - 0.5) * 2.4, fz = z + (r() - 0.5) * 2.4, fh = H(fx, fz) + 0.7 + r() * 0.5;
+        stems.push(m4(fx, fh - 0.45, fz, 0.06, 0.9, 0.06)); blooms.push([m4(fx, fh, fz, 0.22, 0.16, 0.22, r() * 6), col]); }
+    } else if (u > 0.985) rocks.push([m4(x, h, z, s * 1.6, s * 0.9, s * 1.3, ry), rockC[Math.floor(r() * 3)]]);
+  }
+  inst(tuft, tufts);
+  inst(new THREE.ConeGeometry(1, 1, 6, 1, true), ferns);
+  inst(new THREE.IcosahedronGeometry(1, 1), bushes);
+  inst(new THREE.CylinderGeometry(1, 1, 1, 4), stems, "#4a7a34");
+  inst(new THREE.IcosahedronGeometry(1, 0), blooms);
+  inst(new THREE.DodecahedronGeometry(1, 0), rocks);
   // the pond: still water, a ring of stones, reeds, lily pads and a little wooden jetty
   const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshStandardMaterial({ color: night ? "#0c1624" : "#3a7aa8", roughness: 0.04, metalness: 0.35 }));
   pond.rotation.x = -Math.PI / 2; pond.scale.set(15, 9, 1); pond.position.set(POND[0], -0.9, POND[1]); p.add(pond);
