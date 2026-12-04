@@ -45,3 +45,23 @@ shots = [
 ]
 json.dump({"shots": {"fps": 30, "width": 720, "height": 960, "shots": shots, "cast": cast}, "captions": []}, open(os.path.join(HERE, "tests.json"), "w"))
 print(len(shots), "shots")
+
+# --- round 2 (2026-12-04): the new oldTown set and hat close-ups
+dad = lambda **kw: {"character": "dad", "pos": [0, 0], "blink": False, "faces": [{"f": 0, "v": "neutralTalk"}], **kw}
+OT = {"night": True}
+shots2 = [
+  shot("hat_front", [dad(yaw=0)], [0, 4.7, 6], [0, 4.4, 0], fov=34, set_="oldTown", lights=[WARM]),
+  shot("hat_34", [dad(yaw=35)], [0, 5.2, 6], [0, 4.4, 0], fov=34, set_="oldTown", lights=[WARM]),
+  shot("hat_side", [dad(yaw=90)], [0, 4.6, 6], [0, 4.4, 0], fov=34, set_="oldTown", lights=[WARM]),
+  shot("town_night", [dex(faces=[{"f": 0, "v": "worried"}]), shadow(follow={"actor": 0, "offset": [0.9, -2.2]}, clips=[{"clip": "cower", "at": 0}], faces=[{"f": 0, "v": "shocked"}])],
+       [6, 4.5, 16], [0, 6, -10], fov=50, set_="oldTown",
+       vfx=[LAMP({"pos": [-6, -3], "yaw": 180}, {"pos": [16, -3], "yaw": 180}, {"pos": [-30, -3], "yaw": 180}, {"pos": [20, -19.5], "yaw": 0})], lights=[]),
+  shot("town_day", [dex(faces=[{"f": 0, "v": "neutralTalk"}])], [10, 6, 18], [0, 6, -12], fov=50, set_="oldTown", look="DAY_FAIR", lights=[]),
+  shot("porch_night", [dad(yaw=10, pos=[1.5, 1]), dex(pos=[-2, 2], faces=[{"f": 0, "v": "worried"}])], [2, 5, 15], [0, 5, -2], fov=48, set_="oldTown",
+       lights=[{"kind": "point", "pos": [2.6, 7.5, 1.4], "color": "#ffc890", "intensity": 40, "distance": 18}]),
+]
+for s_ in shots2:
+  if s_["set"] == "oldTown":
+    s_["setParams"] = {"night": s_["look"] != "DAY_FAIR", **({"porch": True} if s_["id"].startswith("porch") else {})}
+json.dump({"shots": {"fps": 30, "width": 720, "height": 960, "shots": shots2, "cast": cast}, "captions": []}, open(os.path.join(HERE, "tests2.json"), "w"))
+print(len(shots2), "round-2 shots")

@@ -235,19 +235,23 @@ export const buildHair = (style: HairStyle, color: string) => {
       if (style === "capBack") for (let i = 0; i < 3; i++) lock(grp, hairM, [-0.18 + i * 0.18, 1.0, 0.5], 140, jit(i, 1) * 20, 0.22, 0.16);
       break;
     }
-    case "bentBrimHat": { // added 2026-12-04 (shadows): a felt hat, round brim bent down at the front left, short hair below
+    case "bentBrimHat": { // added 2026-12-04 (shadows): a felt hat sitting on the brow, its brim bent down at the front
+      // The hat is built around the head, never through it: the head is radius 0.6 up to y 0.92, then rounds to 0.32 at
+      // y 1.2. The crown is wider than the head at its base, the brim is a ring starting outside the head, and the front
+      // half tilts down about the side-to-side axis, which keeps its inner edge outside the face.
       const hatM = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
       const band = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.45), roughness: 0.7 });
+      const brimM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.9), roughness: 0.85, side: THREE.DoubleSide });
       const hairM = new THREE.MeshStandardMaterial({ color: "#2e221a", roughness: 0.8, flatShading: true });
-      for (let i = 0; i < 5; i++) lock(grp, hairM, [-0.4 + i * 0.2, 0.86, -0.5], 165, 180 + (i - 2) * 12, 0.25, 0.16);
-      add(grp, new THREE.CylinderGeometry(R * 0.86, R + 0.04, 0.62, 20), hatM, [0, 1.22, 0]);            // crown
-      add(grp, new THREE.BoxGeometry(0.5, 0.08, 0.9), band, [0, 1.52, 0]);                                  // the pinch on top
-      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.06, 0.12, 20), band, [0, 0.98, 0]);              // band
-      // the brim in two halves: the back is flat, the front left half droops (the bend that gives it away)
-      const brimM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.9), roughness: 0.85 });
-      add(grp, new THREE.CylinderGeometry(R + 0.5, R + 0.5, 0.06, 24, 1, false, Math.PI * 0.5, Math.PI), brimM, [0, 0.93, 0]);
-      const bent = new THREE.Group(); bent.position.set(0, 0.93, 0); bent.rotation.set(0.32, 0, -0.18); grp.add(bent);
-      add(bent, new THREE.CylinderGeometry(R + 0.5, R + 0.5, 0.06, 24, 1, false, -Math.PI * 0.5, Math.PI), brimM, [0, 0, 0]);
+      for (let i = 0; i < 5; i++) lock(grp, hairM, [-0.4 + i * 0.2, 0.86, -0.52], 165, 180 + (i - 2) * 12, 0.25, 0.16);   // hair at the nape
+      const Y = 0.98;                                                                                          // brow line
+      add(grp, new THREE.CylinderGeometry(0.6, 0.68, 0.66, 24), hatM, [0, Y + 0.33, 0]);                      // crown
+      add(grp, new THREE.BoxGeometry(0.42, 0.1, 0.95), band, [0, Y + 0.64, 0]);                                // the pinch on top
+      add(grp, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24), band, [0, Y + 0.09, 0]);                     // band
+      const ring = (a0: number) => new THREE.LatheGeometry([new THREE.Vector2(0.66, 0), new THREE.Vector2(1.12, 0), new THREE.Vector2(1.12, 0.05), new THREE.Vector2(0.66, 0.05)], 16, a0, Math.PI);
+      add(grp, ring(Math.PI * 0.5), brimM, [0, Y, 0]);                                                        // back half, flat
+      const bent = new THREE.Group(); bent.position.set(0, Y, 0); bent.rotation.set(0.22, 0, 0); grp.add(bent);
+      add(bent, ring(-Math.PI * 0.5), brimM, [0, 0, 0]);                                                      // front half, drooping
       break;
     }
     case "spaceBuns": { // added 2026-12-03: two round buns high on the head, a choppy fringe, wisps at the temples

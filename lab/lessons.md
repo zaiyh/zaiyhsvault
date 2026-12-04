@@ -140,6 +140,12 @@ From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.
   `theDark` (a boiling wall of black blocks: advance, lean, apart keys; eyes = pale eye pairs inside; runners = small
   shadow people pouring out when it comes apart). Test stills: projects/shadows/tests.py.
 - **Wardrobe:** hair style `bentBrimHat` (felt hat, front-left brim bent down). Clips: cower, peek, tugForward, hug, headShake.
+- **Set `oldTown`** (setParams night, porch, wet, hill, church): worn paving slabs with cracks, moss and leaves, kerb
+  stones, gutter and drains, cobbles with puddles that catch the lamps, nine detailed house types (framed windows,
+  sills, lintels, shutters, flower boxes, drainpipes, tiled roofs, chimneys, aerials), a bakery, a bus stop, wires,
+  rooftops, the church tower and the hill. `porch: true` stages Dex's porch instead. Street lamps come from `streetLamps`.
+- **Hats must be built around the head:** the head is radius 0.6 to y 0.92 and rounds to 0.32 at y 1.2. Start a brim
+  outside radius 0.62 and tilt it about the side-to-side axis (the first bent-brim hat cut into the face; zaiyh).
 - Silhouettes cast no shadow and have no contact blob. Determinism checked (concurrency 1 vs 4 identical).
 
 ## Built in (bikes)
