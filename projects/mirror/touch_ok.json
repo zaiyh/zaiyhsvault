@@ -1,0 +1,46 @@
+{
+ "03_getsout": [
+  [
+   "dex",
+   "mirrors"
+  ],
+  [
+   "dex",
+   "set"
+  ]
+ ],
+ "13_bus": [
+  [
+   "mirrors",
+   "schoolBus"
+  ]
+ ],
+ "17_glasses": [
+  [
+   "lunchlady2",
+   "mirrors"
+  ]
+ ],
+ "20_bea": [
+  [
+   "bea",
+   "set"
+  ]
+ ],
+ "26_dive": [
+  [
+   "dex",
+   "bea"
+  ],
+  [
+   "bea",
+   "set"
+  ]
+ ],
+ "27_caught": [
+  [
+   "dex",
+   "bea"
+  ]
+ ]
+}

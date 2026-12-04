@@ -78,7 +78,7 @@ const shots = story.shots.map((s: any, i: number) => {
     if (!SOUNDS.includes(x.type) && !fs.existsSync(path.join("sfx", `${x.type}.wav`))) throw new Error(`shot ${s.id}: sound "${x.type}" is not built in and sfx/${x.type}.wav does not exist (run scripts/sfx_fetch.py)`);
     const f0 = Math.max(0, x.word !== undefined ? local(x.word) : (x.at ?? 0));
     const dur = x.dur === "shot" ? (frames - f0) / FPS : x.dur;
-    sounds.push({ t: Math.max(0, (start + f0) / FPS - (x.lead ?? 0)), type: x.type, ...(dur ? { dur } : {}), ...(x.gain ? { gain: x.gain } : {}) });
+    sounds.push({ t: Math.max(0, (start + f0) / FPS - (x.lead ?? 0)), type: x.type, ...(dur ? { dur } : {}), ...(x.gain ? { gain: x.gain } : {}), ...(x.duck ? { duck: x.duck } : {}) });
   }
   delete rest.sfx;
   return {

@@ -110,6 +110,12 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(1.3, 0.3, 0.08), m, [0, 4.1, 0.46]); for (const sx of [-1, 1]) put(g, B(0.08, 0.3, 0.9), m, [sx * 0.65, 4.1, 0.02]); put(g, B(1.3, 0.3, 0.08), m, [0, 4.1, -0.42]);
     put(g, B(0.08, 0.2, 0.05), M("#e8e4dc", 0.3, 0.5), [0, 3.85, 0.53]);
   }
+  if (t.kind === "racerJacket") { // a ribbed band collar, open at the zip, with a snap tab
+    const m = M(t.color2, 0.7);
+    put(g, B(0.55, 0.26, 0.08), m, [-0.37, 4.1, 0.46]); put(g, B(0.38, 0.26, 0.08), m, [0.47, 4.1, 0.46]);
+    for (const sx of [-1, 1]) put(g, B(0.08, 0.26, 0.9), m, [sx * 0.65, 4.1, 0.02]); put(g, B(1.3, 0.26, 0.08), m, [0, 4.1, -0.42]);
+    put(g, B(0.22, 0.12, 0.05), M(t.stripe, 0.5), [0.2, 4.0, 0.52]); put(g, new THREE.CylinderGeometry(0.05, 0.05, 0.04, 10), M("#d8d4cc", 0.3, 0.7), [0.27, 4.0, 0.56], [Math.PI / 2, 0, 0]);
+  }
   if (t.kind === "labCoat") { // lapels over the chest
     const m = M(darker(t.color, 0.94), 0.8);
     for (const sx of [-1, 1]) put(g, B(0.34, 0.9, 0.05), m, [sx * 0.42, 3.6, 0.53], [0, 0, sx * -0.38]);
@@ -132,6 +138,20 @@ export const buildBodyGear = (def: CharacterDef) => {
     for (const sx of [-1, 1]) strap(g, d, [sx * 0.7, 3.85], [sx * 0.45, 4.05], 0.12, 0.3);
     put(g, B(0.9, 0.42, 0.04), d, [0, 2.2, 0.58]);                       // front pocket
     put(g, B(0.04, 0.42, 0.05), m, [0, 2.2, 0.6]);
+  }
+  if (gear.stethoscope) { // tubing round the back of the neck, both ends down the chest, a silver chest piece
+    const m = M(gear.stethoscope, 0.5), metal = M("#d8d8dc", 0.2, 0.8);
+    put(g, new THREE.TorusGeometry(0.62, 0.06, 6, 18, Math.PI), m, [0, 4.02, -0.02], [Math.PI / 2, 0, Math.PI]);
+    strap(g, m, [-0.6, 4.0], [-0.35, 3.1], 0.09, 0.56); strap(g, m, [0.6, 4.0], [0.2, 2.75], 0.09, 0.56);
+    put(g, new THREE.CylinderGeometry(0.17, 0.17, 0.08, 14), metal, [0.2, 2.68, 0.6], [Math.PI / 2, 0, 0]);
+    for (const x of [-0.35, -0.22]) put(g, new THREE.SphereGeometry(0.06, 8, 6), metal, [x, 3.08, 0.6]);
+  }
+  if (gear.sash) { // a broad band from the right shoulder to the left hip, with a rosette
+    const m = M(gear.sash.color, 0.6);
+    put(g, B(0.5, 2.6, 0.06), m, [0.05, 2.95, 0.55], [0, 0, -0.62]); put(g, B(0.5, 2.6, 0.06), m, [0.05, 2.95, -0.55], [0, 0, 0.62]);
+    const ro = M(gear.sash.rosette ?? "#e8c04a", 0.35, 0.5);
+    put(g, new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12), ro, [-0.38, 3.55, 0.6], [Math.PI / 2, 0, 0]); put(g, new THREE.CylinderGeometry(0.14, 0.14, 0.07, 10), m, [-0.38, 3.55, 0.63], [Math.PI / 2, 0, 0]);
+    for (const sx of [-1, 1]) put(g, B(0.12, 0.45, 0.04), ro, [-0.38 + sx * 0.1, 3.2, 0.6], [0, 0, sx * 0.25]);
   }
   if (gear.lanyard) {
     const m = M(gear.lanyard, 0.8);

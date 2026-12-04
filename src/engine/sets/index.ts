@@ -11,6 +11,7 @@ import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams }
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { fairSquare, type FairSquareParams } from "./fairSquare";
+import { buildOldTown, type OldTownParams } from "./oldTown";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -56,3 +57,6 @@ sets.add("fairSquare", (scene, p) => fairSquare(scene, p as Partial<FairSquarePa
 // Background pack 2026-12-03 (new projects only): classroom, bedroom, livingRoom, library, forestPath, beach, cityStreet, park.
 import { MODERN_SETS, type ModernParams } from "./modern";
 for (const [name, build] of Object.entries(MODERN_SETS)) sets.add(name, (scene, p, seed) => build(scene, { seed, ...(p as ModernParams) }));
+
+// added 2026-12-04 (shadows): a densely dressed small-town street (see oldTown.ts); setParams { night, porch, wet, hill, church }
+sets.add("oldTown", (scene, p, seed) => buildOldTown(scene, { seed: 31, ...(p as OldTownParams) }));

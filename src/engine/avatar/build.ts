@@ -9,6 +9,7 @@ import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
 import { buildHeadJewelry, buildTorsoJewelry } from "./jewelry";
 import { armSide, headTexture, legSide, sleeveBase, torsoFront, torsoSide } from "./outfits";
+import { applySilhouette, shadowEyes, shadowHeadTexture, type SilhouetteOpts } from "./silhouette";
 import { buildArmGear, buildBodyGear, buildHeadGear, buildLegGear, buildSkirt, hoodUp } from "./gear";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
@@ -36,7 +37,10 @@ export class Avatar {
   private shoulder: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat: THREE.MeshStandardMaterial;
+  private headMesh!: THREE.Mesh;
   private expression = "";
+  /** set by makeSilhouette: the avatar is drawn as a living shadow */
+  private sil: { o: SilhouetteOpts; mat: THREE.MeshBasicMaterial } | null = null;
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
@@ -74,7 +78,8 @@ export class Avatar {
 
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.7 });
-    this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
+    this.headMesh = shadow(new THREE.Mesh(headGeometry(), this.headMat));
+    this.head.add(this.headMesh);
     if (!hoodUp(def)) this.head.add(buildHair(def.hair.style, def.hair.color));
     this.head.add(buildHeadJewelry(def.jewelry, def.hair.style));
     this.head.add(buildHeadGear(def));
@@ -90,11 +95,24 @@ export class Avatar {
     for (const c of this.lean.children) c.visible = c === this.head;
   }
 
+  /** draw this avatar as a living shadow (silhouette.ts): flat dark body, eyes only. Call once, after building */
+  makeSilhouette(o: SilhouetteOpts) {
+    this.sil = { o, mat: applySilhouette(this.root, this.headMesh, o) };
+    this.expression = "";
+    return this;
+  }
+
   /** swap the whole face decal (instant, as in the reference) */
   setExpression(name: string, opts?: FaceOpts) {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
+    if (this.sil) {
+      const { o, mat } = this.sil;
+      mat.map = shadowHeadTexture(o.color ?? "#0a0b12", o.eyeColor ?? "#f3efe2", shadowEyes(name, opts), opts?.look ?? [0, 0], o.eyes !== false, o.blackEye);
+      mat.needsUpdate = true;
+      return;
+    }
     // the character's own face features (lashes, freckles, iris...) go with every drawing
     this.headMat.map = headTexture(this.def.skin, name, this.def.face ? { ...opts, feat: this.def.face } : opts);
     this.headMat.needsUpdate = true;
@@ -109,6 +127,7 @@ export class Avatar {
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
+      this.shoulder[s].scale.y = p[`${s}.armLen`] ?? 1;
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.lean.rotation.x = v("torsoPitch") * d2r;

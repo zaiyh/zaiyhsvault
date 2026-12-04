@@ -34,10 +34,26 @@ export const actorSpec = z.object({
   /** how the mouth moves while talking: normal (default) | shout | whisper | smile | nervous */
   talkStyle: z.enum(["normal", "shout", "whisper", "smile", "nervous"]).optional(),
   contactShadow: z.number().min(0).max(1).optional(),
+  /** false = this actor casts no shadow at all (and has no contact blob): the dog that lost its shadow. Added 2026-12-04 */
+  castShadow: z.boolean().optional(),
+  /** mirrors ("mirror"): false = this actor does not show in mirrors; mirrorOnly = seen only in mirrors (a reflection) */
+  inMirror: z.boolean().optional(),
+  mirrorOnly: z.boolean().optional(),
   /** riding a bicycle (added 2026-12-03, video 4): any bike kind from props/objects.ts (bike, bmx, cruiser). The rider sits on
    *  the saddle with hands on the bars; the bike travels and turns with the actor's path and its wheels roll. Pedalling
    *  follows the distance covered (pedal: false = coasting). lean: how far the rider leans over the bars (degrees, default 22) */
   ride: z.object({ kind: z.string(), color: z.string().optional(), pedal: z.boolean().optional(), lean: z.number().optional() }).strict().optional(),
+  /** driving a toy car (added 2026-12-03, video 5): kind kidCar | kidRacer | kidTruck from props/objects.ts. The driver sits in
+   *  the seat with both hands on the steering wheel; the car travels and turns with the actor's path and its wheels roll.
+   *  scale: the car's size against the driver (1 = fits, 0.45 = a shoebox car; keys [{ f, v }] make it grow on screen).
+   *  len stretches it (9 normal, 20 bus-long). legs: hip angle in degrees (90 = straight ahead, 150 = knees up by the ears).
+   *  cargo: things piled on it [{ kind, on: "trunk" | "hood", pos: [x, y, z], yaw, tilt, roll, scale, color }] */
+  drive: z.object({ kind: z.string(), color: z.string().optional(), color2: z.string().optional(), len: z.number().optional(), lights: z.boolean().optional(),
+    scale: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(), legs: z.number().optional(),
+    cargo: z.array(z.record(z.string(), z.any())).optional(), bounce: z.number().optional() }).strict().optional(),
+  /** fluid motion (added 2026-12-03, video 5): frames of pose smoothing (default 3, 0 = snap) and idle breathing/sway (default on) */
+  smooth: z.number().int().min(0).max(8).optional(),
+  idle: z.boolean().optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear", "lantern", "umbrella", "item"]).optional(),
   /** with prop "item" (added 2026-12-03): any object kind from props/objects.ts held upright in the right hand (food mostly) */
@@ -61,8 +77,28 @@ export const actorSpec = z.object({
     flip: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
     lean: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
   }).strict().optional(),
+  /** a living shadow (added 2026-12-04, "shadows"): drawn as a flat, unlit silhouette of this character with two pale
+   *  eyes that act out the expression (wide = scared, arcs = happy...). flat: lie on the ground like a cast shadow,
+   *  along flatDir (degrees, default: behind the actor), stretch = length multiplier (default 1.6) */
+  silhouette: z.object({
+    color: z.string().optional(), opacity: z.number().min(0).max(1).optional(), eyes: z.boolean().optional(), eyeColor: z.string().optional(),
+    flat: z.boolean().optional(), flatDir: z.number().optional(), stretch: z.number().positive().optional(),
+    /** a black eye (bruise ring, eye half shut) on the character's left or right eye */
+    blackEye: z.enum(["L", "R"]).optional(),
+  }).strict().optional(),
+  /** stay attached to another actor (added 2026-12-04): its position `lag` frames ago plus `offset` [right, forward] in
+   *  that actor's frame, facing the way it faces unless yaw is given. mimic: copy its gestures too (a shadow copying its
+   *  owner), with this actor's own clips layered on top. Ignored while this actor has a path */
+  follow: z.object({ actor: z.number().int().min(0), offset: z.tuple([z.number(), z.number()]).optional(), lag: z.number().optional(), mimic: z.boolean().optional(),
+    /** a reflection: mirrored across the plane x = at or z = at (offset then added in world x, z); lag < 0 = ahead of its owner */
+    mirror: z.object({ axis: z.enum(["x", "z"]), at: z.number() }).strict().optional() }).strict().optional(),
   /** height of the feet above the ground in studs (keys, linear between them): flying, dangling, falling. Added 2026-12-03 */
   lift: z.array(z.object({ f: z.number(), y: z.number() }).strict()).optional(),
+  /** size of the whole character (keys allowed): 1 = normal, 2.4 = a shadow twelve feet tall. Added 2026-12-04 */
+  scale: z.union([z.number().positive(), z.array(z.object({ f: z.number(), v: z.number().positive() }).strict())]).optional(),
+  /** tip the whole body forward (+) or back (-) at the feet, in degrees (keys allowed), on top of a clip's bodyPitch
+   *  (clips pushUp, lieBack and proneLie set it themselves). Added 2026-12-04 */
+  pitch: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
   /** roll around the character's own facing axis in degrees, pivoting at the feet (180 = upside down: add lift). Keys allowed */
   roll: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
 }).strict();
@@ -97,7 +133,9 @@ export const shotSpec = z.object({
   /** cinematic finish for this shot (all optional; merged over the look's post settings) */
   cine: z.object({
     /** depth of field: keep `target` sharp (a point, or the index of an actor whose head is used) and blur the rest */
-    dof: z.object({ target: z.union([v3, z.number().int()]), aperture: z.number().optional(), maxblur: z.number().optional() }).strict().optional(),
+    dof: z.object({ target: z.union([v3, z.number().int()]), aperture: z.number().optional(), maxblur: z.number().optional(),
+      /** rack focus (added 2026-12-03, video 5): from local frame f the focus pulls to another target over 8 frames */
+      pulls: z.array(z.object({ f: z.number(), target: z.union([v3, z.number().int()]) }).strict()).optional() }).strict().optional(),
     vignette: z.number().optional(), grain: z.number().optional(),
     mask: z.enum(["binoculars", "scope", "peephole", "none"]).optional(),
     contrast: z.number().optional(), saturation: z.number().optional(), exposure: z.number().optional(),

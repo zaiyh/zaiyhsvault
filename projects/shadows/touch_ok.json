@@ -1,0 +1,102 @@
+{
+ "31_window": [
+  [
+   "dex",
+   "set"
+  ]
+ ],
+ "32_stare": [
+  [
+   "dex",
+   "set"
+  ]
+ ],
+ "35_church": [
+  [
+   "theDark",
+   "set"
+  ]
+ ],
+ "38_swallowpush": [
+  [
+   "coach",
+   "theDark"
+  ]
+ ],
+ "42_grab": [
+  [
+   "hollis#0",
+   "dex#1"
+  ]
+ ],
+ "48_pulling": [
+  [
+   "dex#0",
+   "dex#1"
+  ]
+ ],
+ "51_letgo": [
+  [
+   "dex#0",
+   "dex#1"
+  ]
+ ],
+ "52_ran": [
+  [
+   "dex",
+   "theDark"
+  ],
+  [
+   "dex",
+   "set"
+  ]
+ ],
+ "56_walkedout": [
+  [
+   "dex",
+   "dad"
+  ]
+ ],
+ "58_hands": [
+  [
+   "dex",
+   "dad"
+  ]
+ ],
+ "60_apart": [
+  [
+   "dex",
+   "dad"
+  ]
+ ],
+ "61_running": [
+  [
+   "theDark",
+   "set"
+  ]
+ ],
+ "62_dogjump": [
+  [
+   "biscuit",
+   "biscuit"
+  ]
+ ],
+ "70_climbed": [
+  [
+   "dad",
+   "dad"
+  ]
+ ],
+ "72_hug": [
+  [
+   "dad",
+   "dex"
+  ]
+ ],
+ "73_twoshadows": [
+  [
+   "dad#2",
+   "dex#3"
+  ]
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "dex": {
+  "skin": "#c8946a",
+  "hair": {
+   "style": "messy",
+   "color": "#3a2418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#2f6fb0",
+    "strings": "#f2efe8",
+    "hood": "down"
+   },
+   "sleeves": {
+    "color": "#2f6fb0"
+   },
+   "legs": {
+    "color": "#3a3f4a",
+    "style": "jeans",
+    "shoes": "#f2efe8",
+    "shoeStyle": "sneaker",
+    "sole": "#e8c040"
+   }
+  },
+  "face": {
+   "freckles": "#8a5a3a",
+   "brows": "soft"
+  }
+ },
+ "grandma": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "crownBraid",
+   "color": "#e2e0dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "cardigan",
+    "color": "#3f7a5a",
+    "inner": "#f2e8d0",
+    "buttons": "#d8b860",
+    "patches": "#2f5a42"
+   },
+   "sleeves": {
+    "color": "#3f7a5a"
+   },
+   "legs": {
+    "color": "#6a4a5a",
+    "style": "skirt",
+    "shoes": "#3a2a22",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "glasses": "#8a6a4a"
+  },
+  "face": {
+   "lashes": true
+  }
+ },
+ "bea": {
+  "skin": "#d8a27a",
+  "hair": {
+   "style": "afroPuffs",
+   "color": "#2a1a12"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "tee",
+    "color": "#f2a8c0",
+    "print": "star",
+    "printColor": "#ffffff"
+   },
+   "sleeves": {
+    "color": "#f2a8c0"
+   },
+   "legs": {
+    "color": "#f2a8c0",
+    "shoes": "#f2efe8"
+   }
+  },
+  "face": {
+   "lashes": true
+  }
+ },
+ "lunchlady": {
+  "skin": "#a86a48",
+  "hair": {
+   "style": "bun",
+   "color": "#2a1a14"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#f2efe8",
+    "color2": "#e8a83a",
+    "sash": "#e8a83a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#f2efe8"
+   },
+   "legs": {
+    "color": "#3a4a6a",
+    "shoes": "#f2efe8"
+   }
+  },
+  "gear": {
+   "glasses": "#c83a5a"
+  },
+  "face": {
+   "brows": "thick"
+  }
+ },
+ "lunchlady2": {
+  "skin": "#a86a48",
+  "hair": {
+   "style": "bun",
+   "color": "#2a1a14"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#f2efe8",
+    "color2": "#e8a83a",
+    "sash": "#e8a83a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#f2efe8"
+   },
+   "legs": {
+    "color": "#3a4a6a",
+    "shoes": "#f2efe8"
+   }
+  },
+  "face": {
+   "brows": "thick"
+  }
+ }
+}

@@ -235,6 +235,25 @@ export const buildHair = (style: HairStyle, color: string) => {
       if (style === "capBack") for (let i = 0; i < 3; i++) lock(grp, hairM, [-0.18 + i * 0.18, 1.0, 0.5], 140, jit(i, 1) * 20, 0.22, 0.16);
       break;
     }
+    case "bentBrimHat": { // added 2026-12-04 (shadows): a felt hat sitting on the brow, its brim bent down at the front
+      // The hat is built around the head, never through it: the head is radius 0.6 up to y 0.92, then rounds to 0.32 at
+      // y 1.2. The crown is wider than the head at its base, the brim is a ring starting outside the head, and the front
+      // half tilts down about the side-to-side axis, which keeps its inner edge outside the face.
+      const hatM = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+      const band = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.45), roughness: 0.7 });
+      const brimM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.9), roughness: 0.85, side: THREE.DoubleSide });
+      const hairM = new THREE.MeshStandardMaterial({ color: "#2e221a", roughness: 0.8, flatShading: true });
+      for (let i = 0; i < 5; i++) lock(grp, hairM, [-0.4 + i * 0.2, 0.86, -0.52], 165, 180 + (i - 2) * 12, 0.25, 0.16);   // hair at the nape
+      const Y = 0.98;                                                                                          // brow line
+      add(grp, new THREE.CylinderGeometry(0.6, 0.68, 0.66, 24), hatM, [0, Y + 0.33, 0]);                      // crown
+      add(grp, new THREE.BoxGeometry(0.42, 0.1, 0.95), band, [0, Y + 0.64, 0]);                                // the pinch on top
+      add(grp, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24), band, [0, Y + 0.09, 0]);                     // band
+      const ring = (a0: number) => new THREE.LatheGeometry([new THREE.Vector2(0.66, 0), new THREE.Vector2(1.12, 0), new THREE.Vector2(1.12, 0.05), new THREE.Vector2(0.66, 0.05)], 16, a0, Math.PI);
+      add(grp, ring(Math.PI * 0.5), brimM, [0, Y, 0]);                                                        // back half, flat
+      const bent = new THREE.Group(); bent.position.set(0, Y, 0); bent.rotation.set(0.22, 0, 0); grp.add(bent);
+      add(bent, ring(-Math.PI * 0.5), brimM, [0, 0, 0]);                                                      // front half, drooping
+      break;
+    }
     case "spaceBuns": { // added 2026-12-03: two round buns high on the head, a choppy fringe, wisps at the temples
       add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.88, 0]);
       for (let i = 0; i < 5; i++) lock(grp, mat, [-0.34 + i * 0.17, 1.18, 0.38], 150 + jit(i, 2) * 14, jit(i, 3) * 14, 0.32, 0.19, 0.5);
@@ -287,6 +306,24 @@ export const buildHair = (style: HairStyle, color: string) => {
         if (i % 5 === 2) { const c = rope(grp, cuff, mid.clone().lerp(end, 0.45), mid.clone().lerp(end, 0.6), 0.09, 8); c.castShadow = false; }
       }
       for (let i = 0; i < 5; i++) { const a = -40 + i * 20; rope(grp, mat, scalp(a, 1.0, 0.05), scalp(a * 1.4 + (a >= 0 ? 60 : -60), 1.22, 0.02), 0.075); } // front locs swept back over the top
+      break;
+    }
+    // ------------------------------------------------ added 2026-12-03 (video 5)
+    case "mullet": { // unisex: short spiky top and sides, a flicked fringe, long straight layers falling down the back of the neck
+      add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.9, 0]);
+      for (let i = 0; i < 9; i++) { const a = -60 + i * 15; lock(grp, mat, [Math.sin((a * Math.PI) / 180) * 0.32, 1.28, Math.cos((a * Math.PI) / 180) * 0.32], 40 + jit(i, 1) * 25, a + 180, 0.32 + jit(i, 2) * 0.08, 0.22, 0.5); }
+      for (let i = 0; i < 5; i++) lock(grp, mat, [-0.3 + i * 0.15, 1.18, 0.44], 150 + jit(i, 3) * 8, (i - 2) * 12, 0.28, 0.22, 0.5, 10);
+      for (const sx of [-1, 1]) lock(grp, mat, [sx * 0.63, 1.0, 0.05], 175, sx * 85, 0.3, 0.2, 0.45);
+      for (let i = 0; i < 8; i++) lock(grp, mat, [-0.5 + i * 0.143, 0.9, -0.6], 178 + jit(i, 4) * 6, 180 + (i - 3.5) * 6, 1.25 + jit(i, 5) * 0.2, 0.24, 0.5);
+      break;
+    }
+    case "highPony": { // W: hair pulled up into a high ponytail with a scrunchie, a soft swooped fringe, the tail swinging down the back
+      add(grp, cap(R + 0.03, 0.46, 14), mat, [0, 0.9, 0]);
+      for (let i = 0; i < 6; i++) lock(grp, mat, [-0.4 + i * 0.13, 1.18 - i * 0.015, 0.4], 135 + i * 4, -35 + jit(i, 1) * 8, 0.42 - i * 0.03, 0.24, 0.5, 15);
+      const top = V(0, 1.42, -0.32);
+      add(grp, new THREE.TorusGeometry(0.17, 0.08, 6, 14), tieM("#e84a8a"), [top.x, top.y, top.z], [Math.PI / 2 - 0.5, 0, 0]);
+      rope(grp, mat, top, V(0, 1.2, -0.72), 0.17, 8); rope(grp, mat, V(0, 1.2, -0.72), V(0, 0.55, -0.82), 0.15, 8); rope(grp, mat, V(0, 0.55, -0.82), V(0, 0.1, -0.74), 0.1, 8);
+      for (let i = 0; i < 4; i++) lock(grp, mat, [(i - 1.5) * 0.08, 0.3, -0.8], 180 + jit(i, 2) * 10, 180, 0.35, 0.14, 0.5);
       break;
     }
     case "manBun": { // M: shaved sides, the top combed back into a bun at the crown

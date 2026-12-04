@@ -313,6 +313,33 @@ S("jaxarrives", 237, "streetG", [RIDE("jax", 18, 2, 5.8, 2, d - 6, hold=d + 10, 
 S("driveway", 245, "streetG", [PARKED("me", -3.4, 2, 0, face="smug", faces=[(246, "catSmile")]), PARKED("jax", 3.4, 2, 0, face="grin")],
   med(0, 2, side=0.4, dist=17, ty=4.0, h=4.8, push=0.15, fov=48), cine={"dof": {"target": 0, "aperture": 0.0016}}, pop=246)
 
+# ---------------------------------------------------------------- re-cut (2026-12-04, zaiyh): the Mirror template
+# Faster read (scripts/speed_up_voice.py, words.json re-timed), Warrior SFX risers on the hook and every hype moment
+# (lead = the clip's loudest point from sfx/warrior_risers/peaks.json, so the peak lands on the cue word), a louder hook
+# riser with a small shake, kid "hi" and "yeah!" reactions, and small pop-out punches (shake + pop) on big reveals.
+SHOT = {sh["id"].split("_", 1)[1]: sh for sh in shots}
+def add_sfx(name, *items): SHOT[name].setdefault("sfx", []).extend(items)
+def punch(name, word, a=0.35, sound="pop_b"):
+    sh = SHOT[name]; f = L(sh["cue"], word)
+    sh["camera"].setdefault("shake", []).extend(IMPACT(f, a)); add_sfx(name, {"type": sound, "word": word})
+for sh in shots:                                       # the old synthesized risers make way for the Warrior ones
+    if "sfx" in sh: sh["sfx"] = [x for x in sh["sfx"] if x["type"] not in ("riser", "riser_fear")]
+WR = "warrior_risers/"
+add_sfx("hook", {"type": WR + "riser_05", "at": 0, "gain": 10},                       # the hook: peaks 1.4 s in
+        {"type": WR + "riser_04", "word": 54, "lead": 2.09, "gain": 6},               # "But here's the weird part."
+        {"type": WR + "riser_10", "word": 118, "lead": 2.0, "gain": 6},               # "The fog rolled in."
+        {"type": WR + "riser_02", "word": 125, "lead": 0.73, "gain": 6},              # "Bikes, take us home!"
+        {"type": WR + "riser_11", "word": 164, "lead": 0.83, "gain": 5},              # "That's when I understood."
+        {"type": WR + "riser_08", "word": 181, "lead": 1.74, "gain": 6},              # "Home."
+        {"type": WR + "riser_15", "word": 182, "lead": 0.61, "gain": 6},              # "Ding ding." - the hype peak
+        {"type": WR + "riser_13", "word": 209, "lead": 2.67, "gain": 5},              # "Thirty kids"
+        {"type": WR + "riser_09", "word": 246, "lead": 1.37, "gain": 4})              # "My driveway." - softer ending
+SHOT["hook"]["camera"].setdefault("shake", []).extend(IMPACT(41, 0.3))                 # small shake on the hook riser's peak
+add_sfx("dingding", {"type": "yeah_kid", "word": 183, "gain": -2})                     # Loopy: "Yeah!"
+add_sfx("31places", {"type": "yeah_kid", "word": 235, "gain": -3})
+add_sfx("jaxarrives", {"type": "whisper_hi", "word": 239, "gain": 7, "duck": 9})       # Jax, sheepish: "hi"
+punch("mountain", 53); punch("door", 193, 0.3, "pop_c"); punch("map", 230, 0.3, "pop_soft_in"); punch("31places", 235, 0.35, "pop_c")
+
 # ---------------------------------------------------------------- write
 assert CUES == NEXT, [c for c in CUES if c not in NEXT] + [c for c in NEXT if c not in CUES]
 story = {"audio": "audio/bikes.wav", "names": ["Grandpa", "Jax", "Loopy", "Miss", "Pell", "Mom"], "sfx": ["Honk!", "Splash.", "Ding", "ding."], "endHoldFrames": 32, "shots": shots}

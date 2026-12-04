@@ -1,0 +1,752 @@
+[
+ {
+  "n": 1,
+  "id": "01_hook",
+  "t": 0,
+  "dur": 1.03,
+  "line": "In this town,",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 2,
+  "id": "02_everyone",
+  "t": 1.03,
+  "dur": 2.03,
+  "line": "your shadow keeps you safe at night.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 3,
+  "id": "03_letgo",
+  "t": 3.07,
+  "dur": 1.67,
+  "line": "If it ever lets go of your feet,",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 4,
+  "id": "04_darkeyes",
+  "t": 4.73,
+  "dur": 1.77,
+  "line": "the Dark takes you.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "very wide, push-in 4 %"
+ },
+ {
+  "n": 5,
+  "id": "05_scared",
+  "t": 6.5,
+  "dur": 2.07,
+  "line": "My shadow is scared of the dark.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 6,
+  "id": "06_dex",
+  "t": 8.57,
+  "dur": 1.67,
+  "line": "I'm Dex. I'm eleven.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 7,
+  "id": "07_heels",
+  "t": 10.23,
+  "dur": 2.33,
+  "line": "And my shadow hides behind my heels.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 8,
+  "id": "08_hollis",
+  "t": 12.57,
+  "dur": 2.2,
+  "line": "Hollis's shadow is twelve feet tall and",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 9,
+  "id": "09_karate",
+  "t": 14.77,
+  "dur": 1.13,
+  "line": "knows karate.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_moth",
+  "t": 15.9,
+  "dur": 2.13,
+  "line": "Mine once ran from a moth.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 11,
+  "id": "11_clock",
+  "t": 18.03,
+  "dur": 1.87,
+  "line": "Every night at 7:52,",
+  "look": "GOLDEN_HOUR",
+  "set": "oldTown",
+  "camera": "very wide, push-in 10 %"
+ },
+ {
+  "n": 12,
+  "id": "12_lampson",
+  "t": 19.9,
+  "dur": 1.13,
+  "line": "the street lamps come on,",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 13,
+  "id": "13_holdon",
+  "t": 21.03,
+  "dur": 2.8,
+  "line": "because a shadow needs light to hold on.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 14,
+  "id": "14_dogwalk",
+  "t": 23.83,
+  "dur": 2.23,
+  "line": "Mrs. Odell's shadow walks her dog.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 15,
+  "id": "15_monday",
+  "t": 26.07,
+  "dur": 2.93,
+  "line": "Then, on Monday, the lamp on Bell Street went out.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 16,
+  "id": "16_morning",
+  "t": 29,
+  "dur": 3.87,
+  "line": "In the morning, Mrs. Odell's dog had no shadow.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 17,
+  "id": "17_barking",
+  "t": 32.87,
+  "dur": 2.27,
+  "line": "He's been barking at the ground ever since.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 18,
+  "id": "18_tuesday",
+  "t": 35.13,
+  "dur": 2.5,
+  "line": "On Tuesday, three lamps went out.",
+  "look": "GOLDEN_HOUR",
+  "set": "oldTown",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 19,
+  "id": "19_pushups",
+  "t": 37.63,
+  "dur": 2.93,
+  "line": "Coach Brann's shadow was doing his two hundred push-ups for him,",
+  "look": "GOLDEN_HOUR",
+  "set": "oldTown",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 20,
+  "id": "20_donuts",
+  "t": 40.57,
+  "dur": 1.4,
+  "line": "while he ate donuts.",
+  "look": "GOLDEN_HOUR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 21,
+  "id": "21_notice",
+  "t": 41.97,
+  "dur": 1.5,
+  "line": "It didn't notice a thing.",
+  "look": "GOLDEN_HOUR",
+  "set": "oldTown",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 22,
+  "id": "22_hollisdid",
+  "t": 43.47,
+  "dur": 1.43,
+  "line": "Hollis's shadow did.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 23,
+  "id": "23_chase",
+  "t": 44.9,
+  "dur": 1.33,
+  "line": "It chased something up the hill,",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 24,
+  "id": "24_cameback",
+  "t": 46.23,
+  "dur": 2,
+  "line": "and came back with a black eye.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 25,
+  "id": "25_blackeye",
+  "t": 48.23,
+  "dur": 2.5,
+  "line": "On a shadow, that's very hard to see.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 26,
+  "id": "26_porch",
+  "t": 50.73,
+  "dur": 3.17,
+  "line": "That night, Dad stood under the porch lamp until midnight.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 27,
+  "id": "27_noshadow",
+  "t": 53.9,
+  "dur": 1.47,
+  "line": "Dad doesn't have a shadow.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 28,
+  "id": "28_storm",
+  "t": 55.37,
+  "dur": 2.3,
+  "line": "He lost it in a thunderstorm before I was born.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 18 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "29_hat",
+  "t": 57.67,
+  "dur": 3.27,
+  "line": "He just stood there in his old hat with the bent brim,",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 30,
+  "id": "30_watching",
+  "t": 60.93,
+  "dur": 1.07,
+  "line": "watching the hill.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "very wide, push-in 4 %"
+ },
+ {
+  "n": 31,
+  "id": "31_window",
+  "t": 62,
+  "dur": 2.73,
+  "line": "On Wednesday, my shadow sat up all night,",
+  "look": "INTERIOR_CANDLE",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 32,
+  "id": "32_stare",
+  "t": 64.73,
+  "dur": 2.27,
+  "line": "staring out the window at the same hill.",
+  "look": "INTERIOR_CANDLE",
+  "set": "kitchen",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 33,
+  "id": "33_thursday",
+  "t": 67,
+  "dur": 3.2,
+  "line": "On Thursday, every lamp in town went out at once.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 34,
+  "id": "34_hill",
+  "t": 70.2,
+  "dur": 2.1,
+  "line": "And the Dark came down the hill.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "very wide, push-in 6 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_church",
+  "t": 72.3,
+  "dur": 1.83,
+  "line": "It was taller than the church.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 8 %, shake"
+ },
+ {
+  "n": 36,
+  "id": "36_bakery",
+  "t": 74.13,
+  "dur": 1.83,
+  "line": "It swallowed the bakery sign.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 11 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_busstop",
+  "t": 75.97,
+  "dur": 1.3,
+  "line": "Then the bus stop.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 38,
+  "id": "38_swallowpush",
+  "t": 77.27,
+  "dur": 2.37,
+  "line": "Then Coach Brann's shadow, mid push-up.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 39,
+  "id": "39_lay",
+  "t": 79.63,
+  "dur": 2.4,
+  "line": "Coach just lay there, holding a donut.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 40,
+  "id": "40_kick",
+  "t": 82.03,
+  "dur": 1.93,
+  "line": "Hollis's shadow threw a kick at it.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 41,
+  "id": "41_gone",
+  "t": 83.97,
+  "dur": 0.7,
+  "line": "Gone.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_grab",
+  "t": 84.67,
+  "dur": 1.47,
+  "line": "Hollis grabbed my arm.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 43,
+  "id": "43_dontlet",
+  "t": 86.13,
+  "dur": 0.9,
+  "line": "\"Don't let go of yours.\"",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 4 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_rolledup",
+  "t": 87.03,
+  "dur": 2.93,
+  "line": "The Dark rolled right up to our porch.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 13 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_stepped",
+  "t": 89.97,
+  "dur": 1.5,
+  "line": "Dad stepped in front of me.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 46,
+  "id": "46_noshadow2",
+  "t": 91.47,
+  "dur": 1.97,
+  "line": "No shadow. In the dark.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 47,
+  "id": "47_holdonto",
+  "t": 93.43,
+  "dur": 1.2,
+  "line": "\"Hold on to it, Dex.\"",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 48,
+  "id": "48_pulling",
+  "t": 94.63,
+  "dur": 1.7,
+  "line": "But my shadow was pulling.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 49,
+  "id": "49_toward",
+  "t": 96.33,
+  "dur": 2.33,
+  "line": "Not away from the Dark. Toward it.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 50,
+  "id": "50_rule",
+  "t": 98.67,
+  "dur": 2.5,
+  "line": "Every rule I knew said hold on.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 51,
+  "id": "51_letgo",
+  "t": 101.17,
+  "dur": 0.97,
+  "line": "I let go.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 52,
+  "id": "52_ran",
+  "t": 102.13,
+  "dur": 2.5,
+  "line": "My shadow ran straight into the Dark.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 4 %"
+ },
+ {
+  "n": 53,
+  "id": "53_shouted",
+  "t": 104.63,
+  "dur": 1.57,
+  "line": "Dad shouted my name.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 3 %, shake"
+ },
+ {
+  "n": 54,
+  "id": "54_leaned",
+  "t": 106.2,
+  "dur": 1.5,
+  "line": "The Dark leaned down over him.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 55,
+  "id": "55_stopped",
+  "t": 107.7,
+  "dur": 1.33,
+  "line": "And stopped.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide"
+ },
+ {
+  "n": 56,
+  "id": "56_walkedout",
+  "t": 109.03,
+  "dur": 2.1,
+  "line": "Then something walked out.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 57,
+  "id": "57_myshadow",
+  "t": 111.13,
+  "dur": 0.7,
+  "line": "My shadow.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 58,
+  "id": "58_hands",
+  "t": 111.83,
+  "dur": 2.47,
+  "line": "Holding hands with a shadow in a hat.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 59,
+  "id": "59_brim",
+  "t": 114.3,
+  "dur": 1.27,
+  "line": "With a bent brim.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 60,
+  "id": "60_apart",
+  "t": 115.57,
+  "dur": 2.57,
+  "line": "Behind them, the Dark came apart.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 61,
+  "id": "61_running",
+  "t": 118.13,
+  "dur": 2.13,
+  "line": "Hundreds of shadows, running home.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 62,
+  "id": "62_dogjump",
+  "t": 120.27,
+  "dur": 2.8,
+  "line": "A dog shadow jumped onto Mrs. Odell's dog.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 63,
+  "id": "63_pushback",
+  "t": 123.07,
+  "dur": 2.57,
+  "line": "Coach's shadow went straight back to push-ups.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 64,
+  "id": "64_lasteye",
+  "t": 125.63,
+  "dur": 3.37,
+  "line": "Hollis's shadow came out last, still with the black eye.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 65,
+  "id": "65_never",
+  "t": 129,
+  "dur": 2.27,
+  "line": "The Dark was never hunting anyone.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 66,
+  "id": "66_findway",
+  "t": 131.27,
+  "dur": 4.27,
+  "line": "It was every shadow that ever let go, trying to find its way back.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 67,
+  "id": "67_neverscared",
+  "t": 135.53,
+  "dur": 2.27,
+  "line": "And mine was never scared of the dark.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 68,
+  "id": "68_hiding",
+  "t": 137.8,
+  "dur": 2.83,
+  "line": "All those nights, it wasn't hiding behind me.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 69,
+  "id": "69_pastme",
+  "t": 140.63,
+  "dur": 1.67,
+  "line": "It was looking past me.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 70,
+  "id": "70_climbed",
+  "t": 142.3,
+  "dur": 1.93,
+  "line": "Dad's shadow climbed back onto his feet.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 71,
+  "id": "71_stepout",
+  "t": 144.23,
+  "dur": 4.57,
+  "line": "And for the first time in my whole life, Dad stepped out from under the lamp.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 14 %"
+ },
+ {
+  "n": 72,
+  "id": "72_hug",
+  "t": 148.8,
+  "dur": 2.53,
+  "line": "He just held on to me, really tight.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 73,
+  "id": "73_twoshadows",
+  "t": 151.33,
+  "dur": 5.47,
+  "line": "Now, at 7:52, there are two shadows on our porch, holding hands.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 74,
+  "id": "74_stillsays",
+  "t": 156.8,
+  "dur": 2.7,
+  "line": "Dad still says he lost his in a thunderstorm.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 75,
+  "id": "75_shakes",
+  "t": 159.5,
+  "dur": 3.8,
+  "line": "Every time he says it, his shadow shakes its head.",
+  "look": "NIGHT_MOODY",
+  "set": "oldTown",
+  "camera": "close-up, push-in 4 %"
+ }
+]

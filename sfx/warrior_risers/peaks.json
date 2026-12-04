@@ -1,0 +1,77 @@
+{
+ "riser_01": {
+  "dur": 0.66,
+  "peak_s": 0.56,
+  "peak_db": -13.4
+ },
+ "riser_02": {
+  "dur": 2.23,
+  "peak_s": 0.73,
+  "peak_db": -5.9
+ },
+ "riser_03": {
+  "dur": 4.97,
+  "peak_s": 4.79,
+  "peak_db": -1.9
+ },
+ "riser_04": {
+  "dur": 2.37,
+  "peak_s": 2.09,
+  "peak_db": -9.9
+ },
+ "riser_05": {
+  "dur": 2.05,
+  "peak_s": 1.37,
+  "peak_db": -6.3
+ },
+ "riser_06": {
+  "dur": 3.76,
+  "peak_s": 3.62,
+  "peak_db": -12.8
+ },
+ "riser_07": {
+  "dur": 5.9,
+  "peak_s": 5.6,
+  "peak_db": -10.7
+ },
+ "riser_08": {
+  "dur": 2.25,
+  "peak_s": 1.74,
+  "peak_db": -9.0
+ },
+ "riser_09": {
+  "dur": 1.8,
+  "peak_s": 1.37,
+  "peak_db": -9.9
+ },
+ "riser_10": {
+  "dur": 2.54,
+  "peak_s": 2.0,
+  "peak_db": -11.0
+ },
+ "riser_11": {
+  "dur": 1.04,
+  "peak_s": 0.83,
+  "peak_db": -8.0
+ },
+ "riser_12": {
+  "dur": 3.0,
+  "peak_s": 2.07,
+  "peak_db": -11.1
+ },
+ "riser_13": {
+  "dur": 4.14,
+  "peak_s": 2.67,
+  "peak_db": -12.9
+ },
+ "riser_14": {
+  "dur": 4.09,
+  "peak_s": 1.66,
+  "peak_db": -8.8
+ },
+ "riser_15": {
+  "dur": 4.27,
+  "peak_s": 0.61,
+  "peak_db": -8.8
+ }
+}

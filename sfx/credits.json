@@ -336,5 +336,66 @@
   "kind": "oneshot",
   "seconds": 4.0,
   "check": "event stands 99 dB above the quiet parts, at 0.24 s"
+ },
+ "thud_pile": {
+  "title": "Heavy Metal Thud on Ground",
+  "creator": "7of9Designs",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/7of9Designs/sounds/640204",
+  "source": "freesound",
+  "query": "heavy thud drop",
+  "kind": "oneshot",
+  "seconds": 0.58,
+  "check": "event stands 87 dB above the quiet parts, at 0.18 s"
+ },
+ "car_pass": {
+  "title": "Fast Car Passing by",
+  "creator": "danlucaz",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/danlucaz/sounds/517738",
+  "source": "freesound",
+  "query": "car pass by fast",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 50 dB above the quiet parts, at 2.56 s"
+ },
+ "engine_idle": {
+  "title": "120621 Car engine idle variations, 'turn it off', Blyth.wav",
+  "creator": "TRP",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/TRP/sounds/616598",
+  "source": "freesound",
+  "query": "car engine idle",
+  "kind": "layer",
+  "seconds": 20.0,
+  "check": "event stands 19 dB above the quiet parts, at 0.14 s"
+ },
+ "night_market": {
+  "title": "Walking through the noisy food commercial street",
+  "creator": "lastraindrop",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/lastraindrop/sounds/720507",
+  "source": "freesound",
+  "query": "night market crowd ambience",
+  "kind": "layer",
+  "seconds": 30.0,
+  "check": "event stands 25 dB above the quiet parts, at 373.72 s"
+ },
+ "crunch": {
+  "title": "Crushed Can.wav",
+  "creator": "husky70",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/husky70/sounds/157300",
+  "source": "freesound",
+  "query": "metal crunch",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 81 dB above the quiet parts, at 0.70 s"
+ },
+ "warrior_risers": {
+  "source": "Warrior SFX, 'Top 15 Riser Sound Effect For Editing (2026)', https://youtu.be/nw5AytS8W5o",
+  "permission": "Channel owner replied 'Yes Man! But Use Each One For Under 6 Seconds So The Copyright Risk Becomes Lower!' to 'are these sounds free to use?' (YouTube comment, ~May 2026; screenshot from zaiyh 2026-12-04). Informal permission, not a formal license.",
+  "rule": "use each clip for under 6 seconds",
+  "files": "sfx/warrior_risers/riser_01..15.wav, cut from zaiyh's screen recording 2026-12-04"
  }
 }

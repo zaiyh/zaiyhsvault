@@ -7,6 +7,22 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
+
+From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
+- **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
+  narration.wav words.json out.wav out_words.json 1.12 0.18` on every voice-over (pauses capped at 0.18 s, longer
+  after key short lines, read 1.12x with pitch kept; it re-times words.json so nothing needs re-aligning). Split any
+  two-sentence shot into two angles (a reaction close-up, an over-the-shoulder, a tighter push). Mirror went 63 s to
+  50.8 s and 27 to 33 shots; zaiyh: "a lot more attractive and easier to watch".
+- **Hook riser loud enough to notice** (Warrior riser at gain 10 on frame 0) with a small shake on its peak
+  (`IMPACT(peak_frame, 0.3)`), then risers on every hype moment.
+- **No open sky or bare walls behind anyone indoors** (sky is fine in outdoor scenes, zaiyh). Rooms are built without a front wall: any camera looking toward +z needs
+  a dressed wall (striped paper, skirting, framed pictures; see HALL_FRONT in projects/mirror/make_story.py), and
+  mirrors and windows show it too. Check one still per shot for bare backgrounds before rendering.
+- **Characters on stairs:** drive `lift` from the step under their leading hand or foot (bea_climb in mirror), and tilt
+  the body along the slope; do not allow actor<>set touching for a climb, or the clipping check misses legs in the steps.
+
 From "umbrella" (2026-12-03, final 77.3: measured 80.4, visual 70 by Claude's own review, no fresh-eyes reviewer):
 - **Low reverse close-ups put a dark body blob across the top of the frame** ("pulled", "harder": the hanging guard
   between camera and sky). For a close-up under hanging or tall characters, keep other bodies out of the top third
@@ -130,6 +146,44 @@ From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.
   a camera 17+ studs back.
 - **Riders:** actor `ride` {kind, color, pedal, lean}; the spacing check counts the bike (1.4 behind, 4.3 ahead).
 
+## Built in (shadows, 2026-12-04)
+- **Living shadows:** actor `silhouette` {color, opacity, eyes, eyeColor, flat, flatDir, stretch} draws any cast member as an
+  unlit black silhouette (same hair, hat and gear) with pale eyes that follow the expression (wide when scared, arcs when
+  happy). `flat: true` lays it on the ground behind its owner like a cast shadow.
+- **Following:** actor `follow` {actor, offset [right, forward], lag, mimic} keeps one actor attached to another; `mimic`
+  copies the leader's gestures with a lag (a shadow copying its owner). A `path` overrides it (the shadow walks off).
+- **Effects:** `streetLamps` (lamps [{pos, yaw, height, onAt, outAt}] with a real light and a stutter when they go out) and
+  `theDark` (a boiling wall of black blocks: advance, lean, apart keys; eyes = pale eye pairs inside; runners = small
+  shadow people pouring out when it comes apart). Test stills: projects/shadows/tests.py.
+- **Wardrobe:** hair style `bentBrimHat` (felt hat, front-left brim bent down). Clips: cower, peek, tugForward, hug, headShake.
+- **Set `oldTown`** (setParams night, porch, wet, hill, church): worn paving slabs with cracks, moss and leaves, kerb
+  stones, gutter and drains, cobbles with puddles that catch the lamps, nine detailed house types (framed windows,
+  sills, lintels, shutters, flower boxes, drainpipes, tiled roofs, chimneys, aerials), a bakery, a bus stop, wires,
+  rooftops, the church tower and the hill. `porch: true` stages Dex's porch instead. Street lamps come from `streetLamps`.
+- **Hats must be built around the head:** the head is radius 0.6 to y 0.92 and rounds to 0.32 at y 1.2. Start a brim
+  outside radius 0.62 and tilt it about the side-to-side axis (the first bent-brim hat cut into the face; zaiyh).
+- Silhouettes cast no shadow and have no contact blob. Determinism checked (concurrency 1 vs 4 identical).
+
 ## Built in (bikes)
 - Riding bikes (`ride`), helmet gear, cardigan and windbreaker torsos, a `map` object, clips noHands / handOver, and
   12 background classmates with their own outfits and face cycles (projects/bikes/make_extras.py).
+
+From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
+- **Wins:** arc 92 (was 70) from a warm-graded night (NIGHT_WARM lights) and golden-hour ending; camera 60 (was 50) from
+  pass-by shots, arcs and rack focus; pacing 88, narration 96, sound 99.
+- **Detail still 37.** Toy cars and night skies are big flat surfaces. Next time: patterned/relief materials on car
+  bodies (decals, panel lines), textured road and deck, and crowds or props in the near band of every night shot.
+- **Scaled-up cars fill the frame.** A kidCar at scale 2.5+ is truck sized: its wheels blocked whole shots. Keep
+  background jams at scale <= 2.2 and set back (bridge: z <= -5), and look at a top view (camera [0, 60, 20]) when
+  a frame is unreadable.
+- **Bridge set:** near-rail lamp posts now skip |x| < 20 (one stood right in front of centre-staged actors), and the
+  story's S() keeps bridge cameras inside the near rail (z <= 9.2).
+- **Storyboard:** render the whole board after the last make_story edit; stale frames from an older storyboard.json
+  sent the first review the wrong way.
+- **Cloud renders:** start them with a harness-tracked background job, not nohup; the idle container is reclaimed.
+
+## Built in (cars)
+- Drivable toy cars (actor `drive` with kidCar / kidRacer / kidTruck, grow keys, cargo on trunk or hood), furniture
+  cargo (sofa, floorLamp, pizzaBoxes, suitcase, bags, tvBox, plant, boxes), the `bridge` set and night market street,
+  racerJacket, mullet and highPony hair, stethoscope and sash gear, `leaves` vfx, pose smoothing, idle breathing,
+  crowd sway and gestures, and rack-focus DOF pulls.

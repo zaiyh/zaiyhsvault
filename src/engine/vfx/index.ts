@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
+import { buildMirrors } from "./mirror";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
 export type VfxBuilder = (params: Record<string, any>, seed: number) => Vfx;
@@ -431,6 +432,9 @@ vfx.add("cloud", (p, seed) => {
     },
   };
 });
+
+// ---------------------------------------------------------------- mirrors (see mirror.ts)
+vfx.add("mirrors", (p) => buildMirrors(p));
 
 // ---------------------------------------------------------------- props (simple matte primitives)
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]

@@ -433,3 +433,35 @@ vfx.add("dress", (p, seed) => {
 });
 
 export const DRESS_KINDS = Object.keys(KIT);
+
+// ---------------------------------------------------------------- leaves (added 2026-12-03, video 5)
+// Leaves, petals or paper scraps drifting down and tumbling through a box, endlessly (stateless: position from the frame).
+// { area: [x0, y0, z0, x1, y1, z1], count, colors: [..], size, wind: [x, z] studs per second, kind: "leaf" | "petal" | "paper" }
+vfx.add("leaves", (p, seed) => {
+  const area = (p.area ?? [-12, 0, -10, 12, 12, 8]) as number[];
+  const n = Math.min(600, p.count ?? 70), size = p.size ?? 0.35, wind = (p.wind ?? [0.6, 0.2]) as number[];
+  const cols = ((p.colors as string[] | undefined) ?? (p.kind === "petal" ? ["#f2b8c8", "#f8d8e0", "#f2f2ee"] : p.kind === "paper" ? ["#f2f0e8", "#e8e2d0", "#d8e8f2"] : ["#d8742a", "#e8a83a", "#c84a2a", "#a8b83a"])).map((c) => new THREE.Color(c));
+  const geo = p.kind === "paper" ? new THREE.PlaneGeometry(size * 1.4, size) : new THREE.CircleGeometry(size * 0.6, 5);
+  if (p.kind !== "paper") geo.scale(0.6, 1.1, 1);
+  const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.8 });
+  const mesh = new THREE.InstancedMesh(geo, mat, n); mesh.frustumCulled = false; mesh.castShadow = false;
+  const r = rng(seed + 311), base = Array.from({ length: n }, () => [r(), r(), r(), r(), 0.6 + r() * 0.8]);
+  base.forEach((b, i) => mesh.setColorAt(i, cols[i % cols.length]));
+  const [x0, y0, z0, x1, y1, z1] = area, m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  const wrap = (t: number) => ((t % 1) + 1) % 1;
+  const update = (f: number) => {
+    const t = f / 30;
+    base.forEach(([a, b, c, d, sp], i) => {
+      const fall = t * 0.09 * sp;                                   // fraction of the box height per second
+      const u = wrap(a + (t * wind[0]) / (x1 - x0) + Math.sin(t * 1.3 * sp + d * 9) * 0.01);
+      const w = wrap(c + (t * wind[1]) / (z1 - z0) + Math.cos(t * 1.1 * sp + d * 7) * 0.01);
+      const h = wrap(b - fall);
+      v.set(x0 + (x1 - x0) * u + Math.sin(t * 2 * sp + d * 6) * 0.4, y0 + (y1 - y0) * h, z0 + (z1 - z0) * w);
+      e.set(t * 2.6 * sp + d * 6, t * 1.7 + a * 6, Math.sin(t * 3 * sp + c * 6) * 0.9); q.setFromEuler(e);
+      mesh.setMatrixAt(i, m.compose(v, q, one));
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  };
+  update(0);
+  return { object: mesh, update };
+});
