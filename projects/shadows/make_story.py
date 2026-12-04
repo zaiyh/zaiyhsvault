@@ -33,7 +33,7 @@ def LAMPS(xs=(-26, -13, 0, 13, 26), out=None, on=None, **kw):
     """street lamps on the near kerb (arms reach over the sidewalk). out/on: {x: frame}"""
     out, on = out or {}, on or {}
     return {"type": "streetLamps", "lamps": [{"pos": [x, LAMP_Z], "yaw": 0, **({"outAt": out[x]} if x in out else {}), **({"onAt": on[x]} if x in on else {})} for x in xs], **kw}
-PORCH_LAMP = lambda out=None: {"kind": "point", "pos": [2.6, 5.0, -1.8], "color": "#ffc070", "intensity": 0 if out == 0 else 46, "distance": 22}
+PORCH_LAMP = lambda out=None: {"kind": "point", "pos": [2.6, 6.2, -1.8], "color": "#ffc070", "intensity": 0 if out == 0 else 46, "distance": 22}
 FACE = lambda x, z, y=4.6, i=140: {"kind": "spot", "pos": [x + 2, y + 5, z + 9], "target": [x, y, z], "color": "#ffd8b0", "intensity": i, "angle": 16, "penumbra": 0.8}
 RIM = {"kind": "rim", "from": [0.3, 0.5, -1], "target": [0, 4, 0], "color": "#9ab8ff", "intensity": 1.4}
 
@@ -224,21 +224,21 @@ S("dontlet", 268, "dark", [A("hollis", 0, 2, 15, "scream", talkStyle="shout")], 
 # ================================================================ 5. the porch (273-355)
 PD = (0, 30)    # where the Dark stands in front of the porch (it faces the house: dir 180)
 S("rolledup", 273, "porch", [A("dex", -2.6, 0, 0, "shocked"), A("dad", 2.6, 0.4, 0, "determined")],
-  wide(0, 4, side=-14, dist=26, h=7, ty=6, push=0.12, shake=RUMBLE(0, 60)), vfx=[DARK(pos=(0, 44), dir_=180, adv=K((0, 0), (L(273, 280), 12)), eyes=20, w=40, h=30)],
+  wide(0, 4, side=-10, dist=15, h=6, ty=5, push=0.12, shake=RUMBLE(0, 60)), vfx=[DARK(pos=(0, 44), dir_=180, adv=K((0, 0), (L(273, 280), 12)), eyes=20, w=40, h=30)],
   lights=[PORCH_LAMP(), RIM], sfx=[{"type": "transition", "at": 0}])
-S("stepped", 281, "porch", [A("dex", -2.6, -1.5, 180, "shocked"), A("dad", 2.0, 0.0, 180, "determined", path=[{"word": 282, "pos": [2.0, 0.0]}, {"u": 1, "pos": [-1.0, 1.0]}], clips=[("walk", -100)])],
+S("stepped", 281, "porch", [A("dex", -2.6, -1.5, 180, "shocked"), A("dad", 1.0, 0.8, 180, "determined", path=[{"word": 282, "pos": [1.0, 0.8]}, {"u": 1, "pos": [-1.0, 1.0]}], clips=[("walk", -100)])],
   cam([0, 4, 0], [9, 4.5, -4], push=0.12, fov=46), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP(), RIM])
 S("noshadow2", 287, "porch", [A("dad", -1.0, 1.0, 180, "determined"), A("dex", -2.6, -1.5, 180, "worried")],
   low(-1.0, 1.0, side=-1.5, dist=-8, h=1.0, ty=6, push=0.06), vfx=[DARK(pos=PD, dir_=180, eyes=22)], lights=[PORCH_LAMP()], pop=289)
 S("holdonto", 292, "porch", [A("dad", -1.0, 1.0, 0, "determined", look=[-0.02, 0])], close(-1.0, 1.0, side=-1.2, dist=7.0, push=0.05), lights=[PORCH_LAMP(), FACE(-1.0, 1.0), RIM], talk=[292, 296])
-S("pulling", 297, "porch", [A("dex", -2.6, -1.5, 180, "worried", clips=[("braceWind", -4)]), SH("dex", -2.0, 1.2, 180, "determined", clips=[("tugForward", -4)])],
+S("pulling", 297, "porch", [A("dex", -2.6, -1.5, 180, "worried", clips=[("braceWind", -4)]), SH("dex", -2.0, 1.2, 0, "determined", clips=[("tugForward", -4)])],
   med(-2.6, 0, side=7, dist=4, h=4.2, ty=3.8, push=0.15), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP(), RIM], touch=[["dex#0", "dex#1"]])
-S("toward", 302, "porch", [SH("dex", -2.0, 1.2, 180, "determined", clips=[("tugForward", -4)])],
+S("toward", 302, "porch", [SH("dex", -2.0, 1.2, 0, "determined", clips=[("tugForward", -4)])],
   cam([-2.0, 4.5, 1.2], [-4.5, 4.6, 6], push=0.04, fov=40), vfx=[DARK(pos=PD, dir_=180, eyes=26)], lights=[PORCH_LAMP()], pop=307)
 S("rule", 309, "porch", [A("dex", -2.6, -1.5, 30, "worried", faces=[(314, "thinking")])], close(-2.6, -1.5, side=1, dist=7.2, push=0.05), lights=[PORCH_LAMP(), FACE(-2.6, -1.5), RIM])
-S("letgo", 316, "porch", [A("dex", -2.6, -1.5, 180, "determined"), SH("dex", -2.0, 1.2, 180, "happyArcs", clips=[("tugForward", -4)])],
+S("letgo", 316, "porch", [A("dex", -2.6, -1.5, 180, "determined"), SH("dex", -2.0, 1.2, 0, "happyArcs", clips=[("tugForward", -4)])],
   cam([-2.6, 3, 0], [-9, 4.2, 4], push=0.08, fov=42), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP(), RIM], touch=[["dex#0", "dex#1"]], sfx=[{"type": "pop_soft", "word": 317}])
-S("ran", 319, "porch", [SH("dex", -2.0, 1.2, 180, "determined", path=[{"u": 0, "pos": [-2.0, 1.2]}, {"u": 1, "pos": [-1.5, 22]}], clips=[("runLeaning", -100)])],
+S("ran", 319, "porch", [SH("dex", -2.0, 1.2, 0, "determined", path=[{"u": 0, "pos": [-2.0, 1.2]}, {"u": 1, "pos": [-1.5, 22]}], clips=[("runLeaning", -100)])],
   cam([-2, 4, 14], [-2, 5.5, -4.0], push=0.04, fov=46), vfx=[DARK(pos=PD, dir_=180, eyes=16)], lights=[PORCH_LAMP()], touch=[["dex", "theDark"], ["dex", "set"]], sfx=[{"type": "whoosh_air", "word": 321}])
 S("shouted", 326, "porch", [A("dad", -1.0, 1.0, 10, "scream", talkStyle="shout")], close(-1.0, 1.0, side=1.5, dist=7.2, push=0.05, shake=IMPACT(0, 0.3)), lights=[PORCH_LAMP(), FACE(-1.0, 1.0)], talk=[326, 329])
 S("leaned", 330, "porch", [A("dad", -1.0, 1.0, 180, "determined")],
