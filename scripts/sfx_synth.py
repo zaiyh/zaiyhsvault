@@ -1,0 +1,106 @@
+"""Makes world sounds the pack does not have, from scratch (numpy only, nothing downloaded).
+usage (studio folder): .venv\\Scripts\\python scripts/sfx_synth.py [name ...]     writes sfx/<name>.wav, 30 s loops at 48 kHz stereo
+
+  city_traffic  street bed: low engine rumble, cars passing left/right on a damp road, a far horn now and then
+  lunch_room    school lunch room bed: room tone, many far voices babbling, kids' giggles, trays and cutlery
+"""
+import sys, os, wave
+import numpy as np
+
+SR = 48000; DUR = 30.0; N = int(SR * DUR)
+rng = np.random.default_rng(7)
+
+def band(x, lo, hi):
+    """band-pass by FFT mask with soft edges"""
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    m = np.clip((f - lo * 0.8) / (lo * 0.4 + 1e-9), 0, 1) * np.clip((hi * 1.25 - f) / (hi * 0.5), 0, 1)
+    return np.fft.irfft(X * m, len(x))
+def env(n, a, r):
+    e = np.ones(n); a = min(a, n); r = min(r, n - a)
+    e[:a] = np.linspace(0, 1, a); e[n - r:] = np.linspace(1, 0, r) if r else e[n - r:]; return e
+def loopable(st, xf=SR):
+    """crossfade the tail into the head so the bed loops without a click"""
+    st[:xf] = st[:xf] * np.linspace(0, 1, xf)[:, None] + st[-xf:] * np.linspace(1, 0, xf)[:, None]
+    return st[:-xf]
+def norm(st, peak=0.7): return st * (peak / (np.abs(st).max() + 1e-9))
+def add(st, y, at, pan):
+    """pan -1 left .. 1 right, equal power"""
+    a = int(at * SR); y = y[: max(0, len(st) - a)]
+    l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+    st[a:a + len(y), 0] += y * l; st[a:a + len(y), 1] += y * r
+
+def city_traffic():
+    n = N + SR; st = np.zeros((n, 2))
+    rumble = band(rng.standard_normal(n), 25, 180); rumble /= np.abs(rumble).max()
+    st += 0.35 * rumble[:, None] * np.array([1, 0.92])
+    t = 0.0
+    while t < DUR + 1:
+        L = rng.uniform(2.6, 4.2); m = int(L * SR); tt = np.linspace(-1, 1, m)
+        swell = np.exp(-(tt * 2.2) ** 2)                                       # loudest as it passes
+        engine = band(rng.standard_normal(m), 60, 420) * (1 + 0.3 * np.sin(2 * np.pi * rng.uniform(28, 45) * np.linspace(0, L, m)))
+        tyres = band(rng.standard_normal(m), 900, 5000) * 0.55                 # damp road hiss
+        car = (engine / (np.abs(engine).max() + 1e-9) + tyres / (np.abs(tyres).max() + 1e-9) * 0.5) * swell * rng.uniform(0.35, 0.8)
+        d = rng.choice([-1, 1]); pan_t = np.clip(tt * d * 0.9, -1, 1)
+        a = int(t * SR); seg = car[: max(0, n - a)]; p = pan_t[: len(seg)]
+        st[a:a + len(seg), 0] += seg * np.cos((p + 1) * np.pi / 4); st[a:a + len(seg), 1] += seg * np.sin((p + 1) * np.pi / 4)
+        t += rng.uniform(1.4, 3.6)
+    for at in rng.uniform(2, DUR - 2, 3):                                       # far horns
+        L = rng.uniform(0.25, 0.6); tt = np.arange(int(L * SR)) / SR; f0 = rng.uniform(330, 420)
+        h = sum(np.sin(2 * np.pi * f0 * k * tt) / k for k in range(1, 6)) + 0.6 * sum(np.sin(2 * np.pi * f0 * 1.26 * k * tt) / k for k in range(1, 5))
+        h = band(h * env(len(tt), 600, 2400), 250, 2500) * 0.12
+        add(st, h, at, rng.uniform(-0.7, 0.7))
+    return norm(loopable(st), 0.6)
+
+def voice(L, f0, kid):
+    """one far voice: a glottal buzz through moving vowel formants, in syllables"""
+    m = int(L * SR); t = np.arange(m) / SR
+    contour = f0 * (1 + 0.12 * np.sin(2 * np.pi * rng.uniform(0.6, 1.6) * t + rng.uniform(0, 6)) + 0.05 * rng.standard_normal() )
+    ph = np.cumsum(contour) / SR; buzz = ((ph % 1) < 0.35).astype(float) - 0.35
+    out = np.zeros(m); seg = int(SR * 0.16)
+    F = [(730, 1090), (270, 2290), (530, 1840), (300, 870), (660, 1700)]
+    for s in range(0, m, seg):
+        f1, f2 = F[rng.integers(len(F))]; k = 1.25 if kid else 1.0
+        b = buzz[s:s + seg]; e = env(len(b), 400, 1400)
+        out[s:s + len(b)] = (band(b, f1 * k * 0.8, f1 * k * 1.2) + 0.6 * band(b, f2 * k * 0.85, f2 * k * 1.15)) * e * (rng.random() > 0.18)
+    return out * env(m, 2000, 4000)
+
+def giggle(f0):
+    """a short run of 'ha-ha-ha' bursts, rising then falling"""
+    k = rng.integers(3, 6); out = []
+    for i in range(k):
+        L = 0.09; t = np.arange(int(L * SR)) / SR; f = f0 * (1 + 0.15 * np.sin(np.pi * i / k))
+        burst = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.25 * rng.standard_normal(len(t))
+        burst = band(burst, 400, 3800) * np.hanning(len(t))
+        out += [burst, np.zeros(int(0.06 * SR))]
+    return np.concatenate(out)
+
+def clink():
+    """a fork on a tray: a few inharmonic metal partials ringing out"""
+    L = 0.5; t = np.arange(int(L * SR)) / SR; f = rng.uniform(1800, 3200)
+    return sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, d in [(1, 14), (2.76, 22), (5.4, 35)]) * 0.3
+
+def lunch_room():
+    n = N + SR; st = np.zeros((n, 2))
+    room = band(rng.standard_normal(n), 80, 900); st += 0.12 * (room / np.abs(room).max())[:, None]
+    for _ in range(46):                                                          # the babble
+        L = rng.uniform(1.5, 4.5); kid = rng.random() < 0.8
+        v = voice(L, rng.uniform(220, 330) if kid else rng.uniform(110, 180), kid)
+        add(st, v / (np.abs(v).max() + 1e-9) * rng.uniform(0.08, 0.2), rng.uniform(0, DUR), rng.uniform(-0.9, 0.9))
+    for _ in range(9):                                                           # giggles
+        g = giggle(rng.uniform(280, 420)); add(st, g / (np.abs(g).max() + 1e-9) * rng.uniform(0.12, 0.22), rng.uniform(0, DUR - 1), rng.uniform(-0.8, 0.8))
+    for _ in range(14):                                                          # trays and cutlery
+        add(st, clink() * rng.uniform(0.15, 0.35), rng.uniform(0, DUR - 1), rng.uniform(-0.9, 0.9))
+    st = band(st[:, 0], 60, 7000)[:, None] * np.array([1, 0]) + band(st[:, 1], 60, 7000)[:, None] * np.array([0, 1])
+    return norm(loopable(st), 0.6)
+
+def save(path, st):
+    pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room}
+if __name__ == "__main__":
+    os.makedirs("sfx", exist_ok=True)
+    for name in sys.argv[1:] or MAKERS:
+        st = MAKERS[name](); save(os.path.join("sfx", f"{name}.wav"), st)
+        print(f"wrote sfx/{name}.wav: {len(st) / SR:.1f} s")

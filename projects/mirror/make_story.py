@@ -89,6 +89,8 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     sx = list(sfx)
     if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
     if pop is not None: sx.append({"type": nxt("pop"), "word": pop})
+    if scene == "street": sx.append({"type": "city_traffic", "at": 0, "dur": "shot", "gain": -20})     # made by scripts/sfx_synth.py
+    if scene == "lunch": sx.append({"type": "lunch_room", "at": 0, "dur": "shot", "gain": -22})
     if sx: s["sfx"] = sx
     if "cine" in over: s["cine"] = {**s.get("cine", {}), **over.pop("cine")}
     s.update(over)
@@ -163,7 +165,7 @@ S("glasses", 78, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.
   cam([0, 4.6, -5.7], [0.2, 4.8, -2.0], push=0.04, fov=44, hh=0.15), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"}),
   MIRRORS(LENS(-0.25), LENS(0.25))], pop=85, touch=[["lunchlady2", "mirrors"]])
 S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 2]}, {"u": 1, "pos": [8, 2]}], clips=[("runLeaning", -100)])],
-  cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14), sfx=[{"type": "whoosh_air", "at": 0}])
+  cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14))     # the whip adds its own whoosh
 
 # ================================================================ 4. Bea and the dive (88-129)
 S("bea", 88, "hall", [A("bea", 4, -4, None, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [4, -4]}, {"u": 1, "pos": [0.2, -7.6]}], clips=[("crawl", -100)])],
