@@ -85,6 +85,7 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     s = {"id": f"{len(shots) + 1:02d}_{id}", "cue": cue, **json.loads(json.dumps(SCENES[scene])), "actors": actors, "camera": camera}
     if lights is not None: s["lights"] = lights
     if vfx: s["vfx"] = list(vfx)
+    if scene == "hall" and id != "athome" and HALL_FRONT not in s.get("vfx", []): s["vfx"] = s.get("vfx", []) + [HALL_FRONT]     # draft 14: dressed front wall
     if crowds: s["crowds"] = list(crowds)
     sx = list(sfx)
     if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
@@ -112,6 +113,21 @@ HALL_MIRROR = lambda **kw: {"pos": [9.5, 5.2, -13.7], "size": [4, 6], **kw}
 BATH_MIRROR = lambda **kw: {"pos": [14.8, 6.0, -3], "rotY": -90, "size": [3.6, 4.6], "frame": "#e8e8e2", **kw}
 GRAN_MIRROR = lambda **kw: {"pos": [14.8, 5.6, -3], "rotY": -90, "size": [3.6, 5.6], "frame": "#8a6a3a", **kw}
 HALL_WINDOW = {"pos": [9.5, 4.3, -13.7], "size": [4.6, 5.6], "kind": "window", "tint": "#9aa4b0"}
+# draft 14 (zaiyh: "pay more attention to the decals in the background"): the hall's front wall, dressed like the back one
+# (striped paper, skirting, three framed pictures). Seen behind Dex when the camera looks toward +z, and in every mirror
+# and window in the hall (it sits in front of HALL_BACK, which is then hidden). Not used where the camera stands beyond it.
+def _picture(x, y, w, h, frame, art):
+    z = 11.5
+    items = [{"shape": "box", "pos": [x, y, z], "size": [w, h, 0.16], "color": frame}]
+    for (ax, ay, aw, ah, c) in art: items.append({"shape": "box", "pos": [x + ax * w, y + ay * h, z - 0.12], "size": [aw * w, ah * h, 0.06], "color": c})
+    return items
+_WALL = [{"shape": "box", "pos": [0, 7.5, 11.75], "size": [40, 15, 0.2], "color": "#eef0dc"}]
+_WALL += [{"shape": "box", "pos": [x, 7.5, 11.62], "size": [1.1, 15, 0.04], "color": "#f0dcc0"} for x in range(-16, 18, 2)]
+_WALL += [{"shape": "box", "pos": [0, 0.4, 11.55], "size": [40, 0.8, 0.2], "color": "#f2ece0"}]
+_ART = (_picture(9.5, 8.6, 3.6, 2.6, "#6a4228", [(0, 0.08, 0.86, 0.6, "#9cc4e0"), (0, -0.3, 0.86, 0.22, "#5a9a4a"), (0.22, 0.2, 0.16, 0.2, "#f2d24a")])
+        + _picture(4.2, 7.2, 1.8, 2.4, "#8a5a4a", [(0, 0, 0.8, 0.84, "#e8c8a0"), (0, -0.05, 0.4, 0.4, "#c86a4a")])
+        + _picture(14.2, 7.4, 2.2, 1.8, "#3a3a44", [(0, 0, 0.84, 0.8, "#d8a0b8"), (-0.15, -0.1, 0.3, 0.4, "#7a5aa0"), (0.18, 0.05, 0.3, 0.5, "#4a7aa0")]))
+HALL_FRONT = PROPS(*_WALL, *_ART)
 STAIRS = PROPS(*[{"shape": "box", "pos": [10, 0.45 * (k + 1), -2 - 1.4 * k], "size": [4, 0.9 * (k + 1), 1.4], "color": "#8a5a3a"} for k in range(6)],
                {"shape": "box", "pos": [7.85, 3.6, -5.5], "size": [0.2, 0.2, 8.4], "color": "#6a4228", "rotX": -33})
 TOASTER = [{"shape": "box", "pos": [6, 1.4, -4], "size": [7, 2.8, 2.6], "color": "#e8e2d4"},
@@ -128,7 +144,7 @@ def LIFT(*pairs): return [{"f": f, "y": y} for f, y in pairs]
 # lead = the clip's loudest point (peaks.json), so the peak lands on the cue word. They live on shot 1 because it starts
 # at frame 0, so "word" here is the global word. (The synthesized riser_* from scripts/sfx_synth.py are the fallback.)
 WR = "warrior_risers/"
-RISERS = [{"type": WR + "riser_05", "at": 0, "gain": 6},                             # the hook: starts on frame 0, peaks 1.4 s in
+RISERS = [{"type": WR + "riser_05", "at": 0, "gain": 10},                            # the hook: starts on frame 0, peaks 1.4 s in (draft 14: louder, zaiyh)
           {"type": WR + "riser_04", "word": 59, "lead": 2.09, "gain": 6},            # "But mine followed me." - things change
           {"type": WR + "riser_02", "word": 86, "lead": 0.73, "gain": 6},            # "I ran." - punchy, peaks early
           {"type": WR + "riser_10", "word": 104, "lead": 2.0, "gain": 6},            # "My reflection dove." - big change
@@ -139,7 +155,7 @@ RISERS = [{"type": WR + "riser_05", "at": 0, "gain": 6},                        
 # ================================================================ 1. the rule (0-30)
 # the rule, shown the normal way: Dex waves first, his reflection copies him a second later ("copies you one second late")
 S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False, clips=[("wave", L(0, 2))]), REFL(0, face="happyArcs", lag=30)],
-  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7, sfx=RISERS)
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40, shake=IMPACT(42, 0.3)), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7, sfx=RISERS)     # small shake on the hook riser's peak (draft 14)
 S("cover", 10, "hall", [DEX(11.4, -10.2, 200, "determined", clips=[("reachForward", -2)])],
   cam([9, 4.8, -13], [3, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
 # it gets out: the angry reflection rushes up to the glass, then a real double bursts out of the mirror into the room
@@ -204,16 +220,32 @@ S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 
 # ================================================================ 4. Bea and the dive (88-129)
 S("athome", 88, "hall", [DEX(-9, 2, None, "determined", path=[{"u": 0, "pos": [-9, 2]}, {"u": 1, "pos": [-4, -1]}], clips=[("runLeaning", -100)])],   # faster cut (draft 13)
   cam([-5, 4.0, -1], [-15.5, 6.2, 13], push=0.12, fov=50))
+BEA_PATH = [(0, 6.07, -7.12), (41, 4.4, -9.6), (53, 2.6, -11.0), (69, 1.5, -11.2)]
+def bea_climb(reach=0.55, n=69):
+    """lift keys that keep Bea on top of the set's stairs (draft 14 fix: she sank into the steps): step k (top 0.75 k)
+    spans x 3-k .. 4-k; she rises onto each step as her hands (reach ahead of her centre) get to its riser"""
+    def x_at(f):
+        for (f0, x0, _), (f1, x1, _) in zip(BEA_PATH, BEA_PATH[1:]):
+            if f <= f1: return x0 + (x1 - x0) * (f - f0) / (f1 - f0)
+        return BEA_PATH[-1][1]
+    def h(x): return 0.0 if x >= 3 else 0.75 * min(10, math.floor(3 - x) + 1)
+    raw = [max(h(x_at(f) - reach), h(x_at(f) + 0.3)) for f in range(n + 1)]
+    keys, last = [], None
+    for f in range(n + 1):
+        y = max(raw[max(0, f - 1):f + 4]) + 0.02        # up a step 3 frames before the hands reach it, never below
+        if y != last: keys.append((f, y)); last = y
+    if keys[-1][0] != n: keys.append((n, last))
+    return LIFT(*keys)
 S("bea", 90, "hall", [A("bea", 6.07, -7.12, None, "happyArcs", scale=0.5, clips=[("crawl", -100)],     # crawls to the stairs and up the first two steps
-       path=[{"f": 0, "pos": [6.07, -7.12]}, {"f": 41, "pos": [4.4, -9.6]}, {"f": 53, "pos": [2.6, -11.0]}, {"f": 69, "pos": [1.5, -11.2]}],
-       lift=LIFT((0, 0), (41, 0), (49, 0.75), (59, 0.75), (65, 1.5)))],
+       path=[{"f": f, "pos": [x, z]} for f, x, z in BEA_PATH], lift=bea_climb())],
   cam([-1.5, 3.4, -11], [10.5, 4.4, 2.5], push=0.12, fov=56), pop=93, touch=[["bea", "set"]], sfx=[{"type": WR + "riser_09", "word": 98, "lead": 1.37, "gain": 6}])
 S("window", 99, "hall", [DEX(-3, -7.5, None, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
   cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],
   cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("armsout", 107, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False, faces=[(109, "hollowShock")])],      # faster cut (draft 13): his face
-  cam([8.1, 4.7, -5], [9.2, 4.9, -11.6], push=0.06, fov=44), pop=110)
+  cam([8.1, 4.7, -5], [9.2, 4.9, -11.6], push=0.06, fov=44), pop=110,
+  vfx=[HALL_FRONT])
 S("rule2", 111, "hall", [DEX(8.1, -8.5, 20, "nervous", look=[0.04, 0])], close(8.1, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05))
 S("didnt", 116, "hall", [DEX(8.1, -8.5, 20, "determined")], close(8.1, -8.5, side=0.5, dist=5.4, h=5.0, ty=4.8, push=0.1),      # faster cut (draft 13)
   sfx=[{"type": "click", "word": 117}])
