@@ -99,7 +99,19 @@
     ],
     "handheld": {
      "ampDeg": 0.3
-    }
+    },
+    "shake": [
+     {
+      "f0": 41,
+      "f1": 51,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "vfx": [
     {
@@ -238,6 +250,59 @@
      "at": 0,
      "dur": "shot",
      "gain": -16
+    },
+    {
+     "type": "warrior_risers/riser_05",
+     "at": 0,
+     "gain": 10
+    },
+    {
+     "type": "warrior_risers/riser_04",
+     "word": 54,
+     "lead": 2.09,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_10",
+     "word": 118,
+     "lead": 2.0,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_02",
+     "word": 125,
+     "lead": 0.73,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_11",
+     "word": 164,
+     "lead": 0.83,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_08",
+     "word": 181,
+     "lead": 1.74,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_15",
+     "word": 182,
+     "lead": 0.61,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_13",
+     "word": 209,
+     "lead": 2.67,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_09",
+     "word": 246,
+     "lead": 1.37,
+     "gain": 4
     }
    ]
   },
@@ -1817,7 +1882,19 @@
     ],
     "handheld": {
      "ampDeg": 0.3
-    }
+    },
+    "shake": [
+     {
+      "f0": 17,
+      "f1": 27,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "vfx": [
     {
@@ -1892,6 +1969,10 @@
      "at": 0,
      "dur": "shot",
      "gain": -10
+    },
+    {
+     "type": "pop_b",
+     "word": 53
     }
    ]
   },
@@ -2045,11 +2126,6 @@
     }
    ],
    "sfx": [
-    {
-     "type": "riser",
-     "word": 59,
-     "lead": 1.84
-    },
     {
      "type": "city_traffic",
      "at": 0,
@@ -4280,12 +4356,6 @@
     }
    ],
    "sfx": [
-    {
-     "type": "riser_fear",
-     "word": 129,
-     "lead": 7.15,
-     "gain": -6
-    },
     {
      "type": "forest_birds",
      "at": 0,
@@ -6961,6 +7031,11 @@
      "at": 0,
      "dur": "shot",
      "gain": -22
+    },
+    {
+     "type": "yeah_kid",
+     "word": 183,
+     "gain": -2
     }
    ]
   },
@@ -7259,7 +7334,19 @@
     ],
     "handheld": {
      "ampDeg": 0.3
-    }
+    },
+    "shake": [
+     {
+      "f0": 18,
+      "f1": 28,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "lights": [
     {
@@ -7316,6 +7403,10 @@
      "at": 0,
      "dur": "shot",
      "gain": -20
+    },
+    {
+     "type": "pop_c",
+     "word": 193
     }
    ],
    "cine": {
@@ -8885,7 +8976,19 @@
     ],
     "handheld": {
      "ampDeg": 0.3
-    }
+    },
+    "shake": [
+     {
+      "f0": 18,
+      "f1": 28,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "lights": [
     {
@@ -8938,6 +9041,10 @@
      "at": 0,
      "dur": "shot",
      "gain": -20
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 230
     }
    ],
    "cine": {
@@ -9041,7 +9148,19 @@
     ],
     "handheld": {
      "ampDeg": 0.3
-    }
+    },
+    "shake": [
+     {
+      "f0": 26,
+      "f1": 36,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "vfx": [
     {
@@ -9089,6 +9208,15 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "yeah_kid",
+     "word": 235,
+     "gain": -3
+    },
+    {
+     "type": "pop_c",
+     "word": 235
     }
    ]
   },
@@ -9249,6 +9377,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -18
+    },
+    {
+     "type": "whisper_hi",
+     "word": 239,
+     "gain": 7,
+     "duck": 9
     }
    ]
   },
