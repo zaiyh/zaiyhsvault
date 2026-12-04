@@ -26,6 +26,16 @@ clips.add("pointUp", {
     "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: 20, ease: "snap" }, { f: 18, v: 20 }, { f: 20, v: 0, ease: "snap" }],
   },
 });
+/** slipping off something (added 2026-12-04, "mirror"): arms windmill out of step, legs kick up and forward as the
+ *  feet go out, then the arms reach out for the catch. Pair it with the actor's pitch/lift keys for the fall itself. */
+clips.add("slipFall", { tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 150, ease: "backOut" }, { f: 6, v: 70, ease: "sine" }, { f: 9, v: 165, ease: "sine" }, { f: 12, v: 80, ease: "sine" }, { f: 16, v: 120, ease: "sine" }],
+  "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 80, ease: "backOut" }, { f: 6, v: 160, ease: "sine" }, { f: 9, v: 70, ease: "sine" }, { f: 12, v: 155, ease: "sine" }, { f: 16, v: 120, ease: "sine" }],
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: 35, ease: "snap" }, { f: 16, v: 25, ease: "sine" }]),
+  "L.hipPitch": [{ f: 0, v: 0 }, { f: 3, v: 55, ease: "backOut" }, { f: 9, v: 35, ease: "sine" }, { f: 16, v: 70, ease: "sine" }],
+  "R.hipPitch": [{ f: 0, v: 0 }, { f: 3, v: 30, ease: "backOut" }, { f: 9, v: 60, ease: "sine" }, { f: 16, v: 70, ease: "sine" }],
+  headPitch: [{ f: 0, v: 0 }, { f: 3, v: -14, ease: "snap" }, { f: 16, v: 6, ease: "sine" }],
+} });
 clips.add("armsUp", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 2, v: 160, ease: "backOut" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: 20, ease: "snap" }]) } });
 clips.add("castForward", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 7, v: 95, ease: "snap" }, { f: 9, v: 90 }], torsoPitch: [{ f: 0, v: 0 }, { f: 9, v: 0 }, { f: 11, v: -10, ease: "snap" }] } });
 clips.add("castUpBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 150, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 25, ease: "snap" }]) } });

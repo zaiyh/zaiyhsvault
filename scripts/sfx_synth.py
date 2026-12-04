@@ -93,12 +93,43 @@ def lunch_room():
     st = band(st[:, 0], 60, 7000)[:, None] * np.array([1, 0]) + band(st[:, 1], 60, 7000)[:, None] * np.array([0, 1])
     return norm(loopable(st), 0.6)
 
+def mono_out(y, peak=0.8):
+    y = y / (np.abs(y).max() + 1e-9) * peak; return np.stack([y, y], 1)
+
+def slip_squeak():
+    """a sock skidding on a sofa cushion: a short rubbery squeak that slides up in pitch, with a scuff under it"""
+    L = 0.32; t = np.arange(int(L * SR)) / SR
+    f = 700 + 1100 * (t / L) ** 0.7 + 40 * np.sin(2 * np.pi * 38 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)
+    e = np.minimum(1, t / 0.015) * np.exp(-((t - 0.12) / 0.16) ** 2)
+    scuff = band(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t / 0.08) * 0.4
+    return mono_out(tone * e + scuff / (np.abs(scuff).max() + 1e-9) * 0.35)
+
+def soft_thud():
+    """landing on someone: a soft low body thump with a cushiony puff, no crack"""
+    L = 0.45; t = np.arange(int(L * SR)) / SR
+    f = 95 * np.exp(-t / 0.12) + 45
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.09)
+    puff = band(rng.standard_normal(len(t)), 120, 900) * np.exp(-t / 0.05)
+    return mono_out(body + 0.5 * puff / (np.abs(puff).max() + 1e-9), 0.85)
+
+def oof_kid():
+    """a cartoony little 'oof': a child's voiced 'oo' that drops in pitch, through o/u formants"""
+    L = 0.3; t = np.arange(int(L * SR)) / SR
+    f0 = 420 - 160 * (t / L)
+    ph = np.cumsum(f0) / SR; buzz = ((ph % 1) < 0.4).astype(float) - 0.4
+    v = band(buzz, 330, 520) + 0.7 * band(buzz, 750, 1100) + 0.15 * band(buzz, 2400, 3200)
+    breath = band(rng.standard_normal(len(t)), 500, 3000) * 0.08
+    e = np.minimum(1, t / 0.012) * np.exp(-((t - 0.06) / 0.13) ** 2)
+    return mono_out((v / (np.abs(v).max() + 1e-9) + breath) * e)
+
 def save(path, st):
     pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
-MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room}
+MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid}
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)
     for name in sys.argv[1:] or MAKERS:

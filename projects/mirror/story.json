@@ -14,7 +14,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -151,7 +152,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -266,7 +268,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -779,7 +782,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2104,7 +2108,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2119,8 +2124,8 @@
     {
      "character": "bea",
      "pos": [
-      4,
-      -4
+      7.5,
+      -5
      ],
      "faces": [
       {
@@ -2141,49 +2146,85 @@
      "scale": 0.5,
      "path": [
       {
-       "u": 0,
+       "f": 0,
        "pos": [
-        4,
-        -4
+        7.5,
+        -5
        ]
       },
       {
-       "u": 1,
+       "f": 76,
        "pos": [
-        0.2,
-        -7.6
+        4.4,
+        -9.6
        ]
+      },
+      {
+       "f": 88,
+       "pos": [
+        2.6,
+        -11.0
+       ]
+      },
+      {
+       "f": 104,
+       "pos": [
+        1.5,
+        -11.2
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 0
+      },
+      {
+       "f": 76,
+       "y": 0
+      },
+      {
+       "f": 84,
+       "y": 0.75
+      },
+      {
+       "f": 94,
+       "y": 0.75
+      },
+      {
+       "f": 100,
+       "y": 1.5
       }
      ]
     }
    ],
    "camera": {
-    "fov": 46,
+    "fov": 56,
     "keys": [
      {
       "u": 0,
       "pos": [
-       6,
-       3.4,
-       1
+       10.5,
+       4.4,
+       2.5
       ],
       "target": [
-       0,
-       1.6,
-       -7.5
+       -1.5,
+       3.4,
+       -11
       ]
      },
      {
       "u": 1,
       "pos": [
-       5.699999999999999,
-       3.13,
-       -0.2749999999999999
+       9.66,
+       4.28,
+       0.8800000000000001
       ],
       "target": [
-       0,
-       1.6,
-       -7.5
+       -1.5,
+       3.4,
+       -11
       ],
       "ease": "linear"
      }
@@ -2210,7 +2251,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2339,7 +2381,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2478,7 +2521,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2561,7 +2605,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2616,8 +2661,8 @@
     {
      "character": "bea",
      "pos": [
-      -0.8,
-      -11.4
+      -0.6,
+      -11.2
      ],
      "yaw": 0,
      "faces": [
@@ -2626,41 +2671,152 @@
        "v": "shocked"
       },
       {
-       "f": 28,
-       "v": "hollowShock"
+       "f": 62,
+       "v": "worried"
+      },
+      {
+       "f": 72,
+       "v": "scream"
       }
      ],
      "clips": [
       {
        "clip": "armsUp",
-       "at": 71
+       "at": 62
+      },
+      {
+       "clip": "slipFall",
+       "at": 72
       }
      ],
      "scale": 0.5,
+     "roll": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 62,
+       "v": 0
+      },
+      {
+       "f": 64,
+       "v": -9
+      },
+      {
+       "f": 67,
+       "v": 8
+      },
+      {
+       "f": 70,
+       "v": -6
+      },
+      {
+       "f": 72,
+       "v": 0
+      }
+     ],
+     "pitch": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 62,
+       "v": 0
+      },
+      {
+       "f": 65,
+       "v": 10
+      },
+      {
+       "f": 68,
+       "v": -8
+      },
+      {
+       "f": 72,
+       "v": 0
+      },
+      {
+       "f": 75,
+       "v": -40
+      },
+      {
+       "f": 80,
+       "v": -75
+      },
+      {
+       "f": 85,
+       "v": -55
+      },
+      {
+       "f": 88,
+       "v": -35
+      },
+      {
+       "f": 91,
+       "v": -45
+      }
+     ],
      "lift": [
       {
        "f": 0,
-       "y": 2.8
+       "y": 3.0
       },
       {
-       "f": 73,
+       "f": 72,
+       "y": 3.0
+      },
+      {
+       "f": 75,
+       "y": 3.45
+      },
+      {
+       "f": 77,
+       "y": 3.5
+      },
+      {
+       "f": 79,
+       "y": 3.25
+      },
+      {
+       "f": 81,
        "y": 2.8
       },
       {
        "f": 83,
+       "y": 2.1
+      },
+      {
+       "f": 85,
+       "y": 1.4
+      },
+      {
+       "f": 87,
+       "y": 1.75
+      },
+      {
+       "f": 89,
        "y": 1.4
       }
      ],
      "path": [
       {
-       "f": 73,
+       "f": 72,
        "pos": [
-        -0.8,
-        -11.4
+        -0.6,
+        -11.2
        ]
       },
       {
-       "f": 83,
+       "f": 76,
+       "pos": [
+        -0.65,
+        -10.3
+       ]
+      },
+      {
+       "f": 85,
        "pos": [
         -0.8,
         -7.4
@@ -2700,6 +2856,18 @@
       "ease": "linear"
      }
     ],
+    "shake": [
+     {
+      "f0": 85,
+      "f1": 95,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
     "handheld": {
      "ampDeg": 0.3
     }
@@ -2710,8 +2878,26 @@
      "at": 0
     },
     {
+     "type": "slip_squeak",
+     "at": 72
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 76
+    },
+    {
      "type": "hit",
-     "word": 126
+     "at": 85,
+     "gain": -4
+    },
+    {
+     "type": "soft_thud",
+     "at": 85
+    },
+    {
+     "type": "oof_kid",
+     "at": 86,
+     "gain": -3
     }
    ]
   },
@@ -2721,7 +2907,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -2774,11 +2961,27 @@
        "v": "bigHappy"
       }
      ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": -10
+      }
+     ],
      "scale": 0.5,
      "lift": [
       {
        "f": 0,
        "y": 1.4
+      }
+     ],
+     "pitch": [
+      {
+       "f": 0,
+       "v": -30
+      },
+      {
+       "f": 8,
+       "v": 0
       }
      ]
     }
@@ -2831,7 +3034,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
@@ -3310,7 +3514,8 @@
    "set": "livingRoom",
    "setParams": {
     "wall": "#d8e0c8",
-    "accent": "#8a5a4a"
+    "accent": "#8a5a4a",
+    "stairs": true
    },
    "look": "DAY_FAIR",
    "shadow": {
