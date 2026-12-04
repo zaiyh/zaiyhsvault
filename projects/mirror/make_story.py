@@ -20,8 +20,11 @@ AHEAD = -30                          # one second ahead
 SCENES = {
     "hall":    dict(set="livingRoom", setParams={"wall": "#d8e0c8", "accent": "#8a5a4a", "stairs": True}, look="DAY_FAIR", shadow={"focus": [4, 0, -6], "extent": 22}),
     "bath":    dict(set="bedroom", setParams={"wall": "#cfe6e4", "floor": "#e8e8e2"}, look="DAY_FAIR", shadow={"focus": [0, 0, -6], "extent": 20}),
-    "kitchen": dict(set="kitchen", look="DAY_FAIR", shadow={"focus": [0, 3, -2], "extent": 20}),
-    "street":  dict(set="oldTown", setParams={"night": False, "wet": 0.6}, look="DAY_FAIR", shadow={"focus": [0, 0, 0], "extent": 30}),
+    "kitchen": dict(set="kitchen", look="DAY_FAIR", setParams={"wall": "#e8d8c0", "wallDark": "#d0bca0", "mortar": "#c8b49a", "tile": "#e8e4dc", "tileDark": "#c8c2b6",
+                    "stone": "#b89a7a", "stoneDark": "#8a6a4a", "floorStyle": "planks"},
+                    shadow={"focus": [0, 3, -2], "extent": 20}),     # draft 15: a warm home kitchen, not grey brick
+    "street":  dict(set="oldTown", setParams={"night": False, "wet": 0.6}, look="DAY_FAIR", shadow={"focus": [0, 0, 0], "extent": 30},
+                    lookOverrides={"fog": {"color": "#d8e2ee", "density": 0.006}}),
     "lunch":   dict(set="classroom", setParams={"wall": "#f0e2c8", "accent": "#d88a4a"}, look="DAY_FAIR", shadow={"focus": [0, 0, -4], "extent": 24}),
     "gran":    dict(set="grandmaRoom", setParams={"wall": "#d8c8e0", "floor": "#8a6a5a", "accent": "#c8a0b8"}, look="GOLDEN_HOUR", shadow={"focus": [0, 0, -6], "extent": 20}),
 }
@@ -85,6 +88,10 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     s = {"id": f"{len(shots) + 1:02d}_{id}", "cue": cue, **json.loads(json.dumps(SCENES[scene])), "actors": actors, "camera": camera}
     if lights is not None: s["lights"] = lights
     if vfx: s["vfx"] = list(vfx)
+    if scene == "street" and not crowds and id != "puddle": s["crowds"] = [TOWN(len(shots))]     # draft 15: townspeople behind Dex
+    k0 = camera["keys"][0]
+    if actors and "pos" in k0 and math.dist(k0["pos"], k0["target"]) < 10.5 and "cine" not in over:   # draft 15: soft background on close shots
+        s["cine"] = {"dof": {"target": 0, "aperture": 0.002}}
     if scene == "hall" and id != "athome" and HALL_FRONT not in s.get("vfx", []): s["vfx"] = s.get("vfx", []) + [HALL_FRONT]     # draft 14: dressed front wall
     if crowds: s["crowds"] = list(crowds)
     sx = list(sfx)
@@ -187,6 +194,21 @@ S("hall", 40, "hall", [DEX(11.4, -10.2, 200, "determined")], cam([9.5, 5, -13.5]
 S("toaster", 42, "kitchen", [],
   cam([5.2, 3.2, -3.6], [9, 4.6, 6], push=0.06, fov=40), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
   "sheet": {"color": "#c84a4a", "onAt": L(42, 44)}})], pop=44)
+# ---------------------------------------------------------------- draft 15: the cinematic finish Shadows and the cars video have
+# (zaiyh: Mirror looked lower quality). Rooms were lit with DAY_FAIR, an outdoor preset with flat fill and no practicals.
+# Now: INTERIOR_SUNBEAM (warm grade, vignette, grain, haze), a sun shaft through a window gobo, a warm lamp, and a rim light
+# so the characters separate from the walls; Grandma's room keeps its golden hour with a lamp and rim added.
+def ROOM_LIGHTS(sun_from, lamp, rim="#ffe8c8", sun=650):
+    return [{"kind": "spot", "pos": sun_from, "target": [2, 0, -4], "color": "#ffe6c0", "intensity": sun, "angle": 16, "penumbra": 0.8, "gobo": "window", "shadow": True},
+            {"kind": "point", "pos": lamp, "color": "#ffb878", "intensity": 30, "distance": 22},
+            {"kind": "rim", "from": [0.4, 0.6, -1], "target": [0, 4, 0], "color": rim, "intensity": 1.2}]
+for _sc, _sun, _lamp in (("hall", [-16, 13, 8], [-3, 7, -8]), ("bath", [-14, 12, 6], [-6, 7, -6]), ("kitchen", [-14, 12, 8], [8, 7, -4]),
+                        ("lunch", [-16, 12, 6], [6, 8, -6])):
+    SCENES[_sc].update(look="INTERIOR_SUNBEAM", lights=ROOM_LIGHTS(_sun, _lamp))
+SCENES["gran"]["lights"] = [{"kind": "point", "pos": [4, 6.5, -6], "color": "#ffb070", "intensity": 34, "distance": 22, "flicker": 0.04},
+                            {"kind": "rim", "from": [0.5, 0.5, -1], "target": [0, 4, 0], "color": "#ffc890", "intensity": 1.3}]
+SCENES["gran"]["lookOverrides"] = {"fog": {"color": "#c88a70", "density": 0.007}}
+TOWN = lambda seed: crowd([-14, -20.4, 10, -19.0], 8, facing=90, seed=seed, mood="calm", walk=0.5, walkDir=90, bothWays=True)
 GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)        # sees Grandma and her mirror together
 S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])

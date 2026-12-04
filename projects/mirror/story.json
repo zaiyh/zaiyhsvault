@@ -2060,6 +2060,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "whisper_hi",
@@ -2151,6 +2157,12 @@
     ],
     "handheld": {
      "ampDeg": 0.3
+    }
+   },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
     }
    }
   },
@@ -2843,6 +2855,16 @@
    "cue": 42,
    "set": "kitchen",
    "look": "DAY_FAIR",
+   "setParams": {
+    "wall": "#e8d8c0",
+    "wallDark": "#d0bca0",
+    "mortar": "#c8b49a",
+    "tile": "#e8e4dc",
+    "tileDark": "#c8c2b6",
+    "stone": "#b89a7a",
+    "stoneDark": "#8a6a4a",
+    "floorStyle": "planks"
+   },
    "shadow": {
     "focus": [
      0,
@@ -2969,6 +2991,41 @@
     ],
     "extent": 20
    },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6.5,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "distance": 22,
+     "flicker": 0.04
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.5,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffc890",
+     "intensity": 1.3
+    }
+   ],
+   "lookOverrides": {
+    "fog": {
+     "color": "#c88a70",
+     "density": 0.007
+    }
+   },
    "actors": [
     {
      "character": "grandma",
@@ -3064,7 +3121,13 @@
       }
      ]
     }
-   ]
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
   },
   {
    "id": "10_fortyyears",
@@ -3083,6 +3146,41 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6.5,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "distance": 22,
+     "flicker": 0.04
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.5,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffc890",
+     "intensity": 1.3
+    }
+   ],
+   "lookOverrides": {
+    "fog": {
+     "color": "#c88a70",
+     "density": 0.007
+    }
    },
    "actors": [
     {
@@ -3180,6 +3278,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_b",
@@ -3191,7 +3295,17 @@
    "id": "11_soup",
    "cue": 53,
    "set": "kitchen",
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
+   "setParams": {
+    "wall": "#e8d8c0",
+    "wallDark": "#d0bca0",
+    "mortar": "#c8b49a",
+    "tile": "#e8e4dc",
+    "tileDark": "#c8c2b6",
+    "stone": "#b89a7a",
+    "stoneDark": "#8a6a4a",
+    "floorStyle": "planks"
+   },
    "shadow": {
     "focus": [
      0,
@@ -3200,6 +3314,53 @@
     ],
     "extent": 20
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14,
+      12,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      7,
+      -4
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "grandma",
@@ -3295,6 +3456,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_c",
@@ -3318,6 +3485,12 @@
      0
     ],
     "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
    },
    "actors": [
     {
@@ -3400,6 +3573,24 @@
      "ampDeg": 0.3
     }
    },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      10,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 11,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
    "sfx": [
     {
      "type": "pop_soft",
@@ -3429,6 +3620,12 @@
      0
     ],
     "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
    },
    "actors": [
     {
@@ -3624,6 +3821,24 @@
      ]
     }
    ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      10,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 12,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -3653,6 +3868,12 @@
      0
     ],
     "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
    },
    "actors": [
     {
@@ -3759,6 +3980,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_b",
@@ -3788,6 +4015,12 @@
      0
     ],
     "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
    },
    "actors": [
     {
@@ -3848,6 +4081,24 @@
      "ampDeg": 0.3
     }
    },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      10,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 14,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
    "sfx": [
     {
      "type": "whoosh_quick",
@@ -3869,7 +4120,7 @@
     "wall": "#f0e2c8",
     "accent": "#d88a4a"
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      0,
@@ -3878,6 +4129,53 @@
     ],
     "extent": 24
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      12,
+      6
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      6,
+      8,
+      -6
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "lunchlady2",
@@ -3989,7 +4287,7 @@
     "wall": "#f0e2c8",
     "accent": "#d88a4a"
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      0,
@@ -3998,6 +4296,53 @@
     ],
     "extent": 24
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      12,
+      6
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      6,
+      8,
+      -6
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "lunchlady2",
@@ -4149,6 +4494,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_c",
@@ -4178,6 +4529,12 @@
      0
     ],
     "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.006
+    }
    },
    "actors": [
     {
@@ -4270,6 +4627,24 @@
      "ampDeg": 0.3
     }
    },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      10,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 17,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
    "sfx": [
     {
      "type": "whoosh_air",
@@ -4292,7 +4667,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -4301,6 +4676,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -4387,7 +4809,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -4396,6 +4818,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "bea",
@@ -4958,7 +5427,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -4967,6 +5436,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -5513,7 +6029,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -5522,6 +6038,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -6072,7 +6635,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -6081,6 +6644,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -6564,6 +7174,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -6580,7 +7196,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -6589,6 +7205,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -6646,6 +7309,12 @@
     ],
     "handheld": {
      "ampDeg": 0.3
+    }
+   },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
     }
    },
    "vfx": [
@@ -7085,7 +7754,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -7094,6 +7763,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -7147,6 +7863,12 @@
     ],
     "handheld": {
      "ampDeg": 0.3
+    }
+   },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
     }
    },
    "vfx": [
@@ -7592,7 +8314,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -7601,6 +8323,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -8321,7 +9090,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -8330,6 +9099,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -8880,7 +9696,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -8889,6 +9705,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -9433,7 +10296,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -9442,6 +10305,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
@@ -9980,6 +10890,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_c",
@@ -10004,6 +10920,41 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6.5,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "distance": 22,
+     "flicker": 0.04
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.5,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffc890",
+     "intensity": 1.3
+    }
+   ],
+   "lookOverrides": {
+    "fog": {
+     "color": "#c88a70",
+     "density": 0.007
+    }
    },
    "actors": [
     {
@@ -10104,6 +11055,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_soft",
@@ -10128,6 +11085,41 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6.5,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "distance": 22,
+     "flicker": 0.04
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.5,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffc890",
+     "intensity": 1.3
+    }
+   ],
+   "lookOverrides": {
+    "fog": {
+     "color": "#c88a70",
+     "density": 0.007
+    }
    },
    "actors": [
     {
@@ -10242,6 +11234,12 @@
      ]
     }
    ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -10266,6 +11264,41 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6.5,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "distance": 22,
+     "flicker": 0.04
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.5,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffc890",
+     "intensity": 1.3
+    }
+   ],
+   "lookOverrides": {
+    "fog": {
+     "color": "#c88a70",
+     "density": 0.007
+    }
    },
    "actors": [
     {
@@ -10322,6 +11355,12 @@
      "ampDeg": 0.3
     }
    },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   },
    "sfx": [
     {
      "type": "pop_b",
@@ -10338,7 +11377,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -10347,6 +11386,53 @@
     ],
     "extent": 22
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
    "actors": [
     {
      "character": "dex",
