@@ -7,9 +7,7 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
-**Template (2026-12-04, zaiyh: "This right here will be our new template"): read `lab/template.md` first and build
-every short from it.** It is Cars v2 (zaiyh's favourite) and Mirror draft 16: pace, Warrior risers with the hook
-shake, kid hi/yeah, pop-out punches, dressed interior walls, interior lighting, the render and delivery steps.
+**Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
 - **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
