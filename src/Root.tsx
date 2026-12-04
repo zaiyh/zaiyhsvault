@@ -14,6 +14,8 @@ const SHEETS: [string, string, number, number, number][] = [
   ["CastSheet", "sheet.cast", 30, 1280, 720],
   ["FaceSheet", "sheet.faces", 1, 1280, 960],
   ["ClipSheet", "sheet.clips", 40, 1280, 720],
+  // the clipping check: builds every shot and prints what passes through what (scripts/collide_check.ts runs it)
+  ["Collide", "collide", 1, 64, 64],
 ];
 
 export const Root: React.FC = () => (

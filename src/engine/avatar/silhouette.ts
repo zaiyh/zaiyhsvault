@@ -19,6 +19,9 @@ export type SilhouetteOpts = {
   flatDir?: number;
   /** with flat: length multiplier (a low lamp stretches a shadow), default 1.6 */
   stretch?: number;
+  /** a black eye on the character's left ("L") or right ("R") eye: a swollen bruise ring, the eye half shut.
+   *  On a shadow it is very hard to see, which is the joke (added for "shadows") */
+  blackEye?: "L" | "R";
 };
 
 type EyeShape = "open" | "wide" | "arcs" | "line" | "half" | "angry" | "sad" | "tear";
@@ -43,8 +46,8 @@ export const shadowEyes = (expression: string, o?: FaceOpts): EyeShape => {
 const cache = new Map<string, THREE.CanvasTexture>();
 
 /** head texture for a shadow: the body colour all round, two eyes at the front (same layout as faces.ts heads) */
-export const shadowHeadTexture = (color: string, eyeColor: string, shape: EyeShape, look: [number, number] = [0, 0], showEyes = true) => {
-  const key = [color, eyeColor, shape, look[0].toFixed(3), look[1].toFixed(3), showEyes].join("|");
+export const shadowHeadTexture = (color: string, eyeColor: string, shape: EyeShape, look: [number, number] = [0, 0], showEyes = true, blackEye?: "L" | "R") => {
+  const key = [color, eyeColor, shape, look[0].toFixed(3), look[1].toFixed(3), showEyes, blackEye ?? ""].join("|");
   let t = cache.get(key);
   if (t) return t;
   const F = 512, face = document.createElement("canvas");
@@ -55,6 +58,15 @@ export const shadowHeadTexture = (color: string, eyeColor: string, shape: EyeSha
     const dx = look[0] * F * 1.6, dy = look[1] * F * 1.6;
     for (const side of [-1, 1]) {
       const cx = F / 2 + side * F * 0.15 + dx, cy = F * 0.47 + dy;
+      // the character's left eye is on the viewer's right (+x on the canvas)
+      const bruised = blackEye !== undefined && (blackEye === "L" ? side === 1 : side === -1);
+      if (bruised) {
+        // a swollen ring just a shade off the body colour: there, but hard to see
+        const ring = new THREE.Color(color).lerp(new THREE.Color("#3a1f4a"), 0.55).getStyle();
+        g.fillStyle = ring; g.beginPath(); g.ellipse(F / 2 + side * F * 0.15, F * 0.47, F * 0.12, F * 0.13, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = color; g.beginPath(); g.ellipse(F / 2 + side * F * 0.15, F * 0.47, F * 0.085, F * 0.095, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = ring; g.beginPath(); g.ellipse(F / 2 + side * F * 0.15 + F * 0.03, F * 0.52, F * 0.05, F * 0.035, 0.4, 0, Math.PI * 2); g.fill();
+      }
       g.fillStyle = eyeColor; g.strokeStyle = eyeColor; g.lineCap = "round";
       const ell = (rx: number, ry: number) => { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
       if (shape === "open" || shape === "tear" || shape === "angry" || shape === "sad") ell(F * 0.055, F * 0.08);
@@ -74,6 +86,7 @@ export const shadowHeadTexture = (color: string, eyeColor: string, shape: EyeSha
         g.lineTo(cx + side * inner * F * 0.09, cy - F * 0.1);
         g.closePath(); g.fill();
       }
+      if (bruised && shape !== "line" && shape !== "arcs") { g.fillStyle = color; g.fillRect(cx - F * 0.1, cy - F * 0.11, F * 0.2, F * 0.085); }
       if (shape === "tear") { g.fillStyle = eyeColor; g.beginPath(); g.ellipse(cx + side * F * 0.02, cy + F * 0.12, F * 0.014, F * 0.024, 0, 0, Math.PI * 2); g.fill(); }
     }
   }

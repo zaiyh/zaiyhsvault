@@ -153,6 +153,18 @@ export const characterDef = z.object({
   face: face.optional(),
 }).strict();
 
-export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), characterDef);
+/** a dog (added 2026-12-04, "shadows"): fur colour, a second colour for ears, chest, snout and paws, a collar, floppy or
+ *  pricked ears, and a size (1 = a medium dog about 2.7 studs tall at the ears, beside a 5-stud person) */
+export const dogDef = z.object({
+  species: z.literal("dog"),
+  fur: hex, fur2: hex.optional(), collar: hex.optional(),
+  ears: z.enum(["flop", "perk"]).optional(),
+  size: z.number().min(0.4).max(2.5).optional(),
+}).strict();
+
+export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef]));
 export type CharacterDef = z.infer<typeof characterDef>;
+export type DogDef = z.infer<typeof dogDef>;
+export type FigureDef = CharacterDef | DogDef;
+export const isDog = (d: FigureDef): d is DogDef => (d as DogDef).species === "dog";
 export type CastFile = z.infer<typeof castFile>;

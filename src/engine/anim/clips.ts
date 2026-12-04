@@ -82,6 +82,32 @@ clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v
 /** a slow head shake, no and no again */
 clips.add("headShake", { loop: true, period: 20, tracks: { headYaw: [{ f: 0, v: 0 }, { f: 5, v: 22, ease: "sine" }, { f: 15, v: -22, ease: "sine" }, { f: 20, v: 0, ease: "sine" }] } });
 
+// ---- added 2026-12-04 for "shadows". bodyPitch / bodyLift tip and raise the whole body at the feet (programs/reel.ts);
+// L./R.armLen shortens an arm (1 = full length), which stands in for a bent elbow on a rigid block arm.
+/** push-ups, looping: hands planted under the shoulders, toes on the ground, the body dips and rises (arms shorten
+ *  like bending elbows). Numbers solved so the hands and toes stay on the ground: top pitch 67.4, bottom 75 */
+clips.add("pushUp", { loop: true, period: 36, tracks: (() => {
+  const k = (top: number, bot: number) => [{ f: 0, v: top }, { f: 18, v: bot, ease: "sine" }, { f: 36, v: top, ease: "sine" }];
+  return { bodyPitch: k(67.4, 75), bodyLift: k(0.462, 0.483), ...both("shoulderPitch", k(67.4, 75)), ...both("armLen", k(1, 0.76)), headPitch: k(-28, -22) };
+})() });
+/** lying on the back on the ground, one arm holding something up over the face (a donut) */
+clips.add("lieBack", { tracks: { bodyPitch: [{ f: 0, v: -90 }], bodyLift: [{ f: 0, v: 0.62 }], "R.shoulderPitch": [{ f: 0, v: 40 }], "R.shoulderRoll": [{ f: 0, v: -14 }], "L.shoulderRoll": [{ f: 0, v: 3 }], headPitch: [{ f: 0, v: -6 }] } });
+/** a high front kick that snaps out and holds: guard up, leaning back */
+clips.add("karateKick", { tracks: { "R.hipPitch": [{ f: 0, v: 0 }, { f: 4, v: 100, ease: "snap" }, { f: 14, v: 96 }], "L.hipPitch": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "snap" }],
+  torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 14, ease: "snap" }], "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 80, ease: "snap" }], "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -20, ease: "snap" }],
+  "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 30, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 30, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: 8, ease: "snap" }] } });
+/** holding hands with someone standing to the left (holdHandL) or right (holdHandR): that arm reaches down and out */
+// two people 4.4 studs apart (centre to centre) with these clips: the hands meet side by side without crossing
+clips.add("holdHandL", { tracks: { "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "settle" }], "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 9, ease: "settle" }] } });
+clips.add("holdHandR", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "settle" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 9, ease: "settle" }] } });
+/** sitting very still, hands on the knees, head up: keeping watch (layer over sit) */
+clips.add("watchStill", { tracks: { headPitch: [{ f: 0, v: -6 }], ...both("shoulderPitch", [{ f: 0, v: 62 }]) } });
+
+/** dogs: a happy tail wag (loop), and a bark (jaw snaps open twice, head jerks up); "tail" and "jaw" only move dogs */
+clips.add("wag", { loop: true, period: 8, tracks: { tail: [{ f: 0, v: -32 }, { f: 4, v: 32, ease: "sine" }, { f: 8, v: -32, ease: "sine" }] } });
+clips.add("bark", { loop: true, period: 14, tracks: { jaw: [{ f: 0, v: 0 }, { f: 2, v: 1, ease: "snap" }, { f: 5, v: 0.1 }, { f: 7, v: 1, ease: "snap" }, { f: 10, v: 0 }],
+  headPitch: [{ f: 0, v: 0 }, { f: 2, v: -12, ease: "snap" }, { f: 5, v: -2 }, { f: 7, v: -12, ease: "snap" }, { f: 12, v: 0 }] } });
+
 /** pose of a clip at local frame f (frames since the clip started). Pure and seekable. */
 export const evalClip = (id: string, f: number): Pose => {
   const c = clips.get(id);

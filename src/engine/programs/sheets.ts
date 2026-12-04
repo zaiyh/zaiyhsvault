@@ -6,7 +6,7 @@ import * as THREE from "three";
 import defaultCast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { clips, evalClip } from "../anim/clips";
-import { Avatar } from "../avatar/build";
+import { makeFigure, type Figure } from "../avatar/figure";
 import { EXPRESSIONS } from "../avatar/faces";
 import { dayRig, programs, type Engine } from "../Engine";
 
@@ -24,10 +24,10 @@ const grid = (e: Engine, n: number, perRow: number, dx: number, dz: number, plac
 programs.add("sheet.cast", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast);
-  const avatars: Avatar[] = [];
+  const avatars: Figure[] = [];
   grid(e, ids.length, 5, 6.0, 6.5, // 6 studs apart: a comfortable gap even while turning (user rule)
     (i, x, z) => {
-    const a = new Avatar(cast[ids[i]], "neutralTalk");
+    const a = makeFigure(cast[ids[i]], "neutralTalk");
     a.root.position.set(x, 0, z);
     e.scene.add(a.root);
     avatars.push(a);
@@ -40,7 +40,7 @@ programs.add("sheet.faces", (e, props) => {
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], names = Object.keys(EXPRESSIONS);
   // heads only, close enough to read every drawing; order matches Object.keys(EXPRESSIONS): left to right, top to bottom
   names.forEach((n, i) => {
-    const a = new Avatar(def, n);
+    const a = makeFigure(def, n);
     a.showOnlyHead();
     a.root.position.set(((i % 6) - 2.5) * 1.9, -Math.floor(i / 6) * 1.9, 0);
     e.scene.add(a.root);
@@ -56,9 +56,9 @@ programs.add("sheet.faces", (e, props) => {
 programs.add("sheet.clips", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], ids = clips.ids().filter((c) => c !== "rest");
-  const avatars: { a: Avatar; clip: string }[] = [];
+  const avatars: { a: Figure; clip: string }[] = [];
   grid(e, ids.length, 4, 7.0, 7.5, (i, x, z) => {
-    const a = new Avatar(def, "neutralTalk");
+    const a = makeFigure(def, "neutralTalk");
     a.root.position.set(x, 0, z);
     a.root.rotation.y = 0.35;
     e.scene.add(a.root);

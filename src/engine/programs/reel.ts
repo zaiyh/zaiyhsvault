@@ -5,7 +5,8 @@ import cast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
-import { Avatar } from "../avatar/build";
+import { makeFigure } from "../avatar/figure";
+import { isDog } from "../../schema/cast";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -42,9 +43,16 @@ const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
-type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
+/** what a shot is made of, for checks that need to tell the set, the actors and the effects apart (programs/collide.ts) */
+export type ShotParts = {
+  setRoots: THREE.Object3D[];
+  actors: { root: THREE.Object3D; extra: THREE.Object3D[]; a: ShotSpec["actors"][number] }[];
+  fx: { type: string; object: THREE.Object3D }[];
+  crowds: THREE.Object3D[];
+};
+export type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number; parts: ShotParts };
 
-const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
+export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
   const scene = new THREE.Scene();
   const camera = e.makeCamera(spec.camera.fov ?? 47);
   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
@@ -64,13 +72,18 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   if (cine.dof) post.dof = { focus: 10, aperture: cine.dof.aperture ?? 0.0018, maxblur: cine.dof.maxblur ?? 0.012 };
   post.live = { frame: 0 };
   const practicals = buildPracticals(scene, spec.lights ?? [], index * 7919 + 13);
+  const beforeSet = new Set(scene.children);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  const setRoots = scene.children.filter((c) => !beforeSet.has(c));
   const actors = spec.actors.map((a) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
-    const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
+    const av = makeFigure(def, a.faces?.[0]?.v ?? "neutralTalk");
+    const dogSize = isDog(def) ? def.size ?? 1 : 0;
+    // an actor with no shadow at all (the dog that lost its shadow)
+    if (a.castShadow === false) av.root.traverse((m) => { m.castShadow = false; });
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
@@ -139,7 +152,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const arm = THREE.MathUtils.radToDeg(Math.atan2(gz, 4 - gy)), leg = THREE.MathUtils.radToDeg(Math.atan2(kz, 2 - ky));
       ride = { holder, wheels, crank: bg.userData.crankSpin ?? null, lift, shift, th: THREE.MathUtils.radToDeg(th), arm, leg, r: info.r };
     }
-    const blob = contactShadow(3.4, a.silhouette ? 0 : a.contactShadow ?? 0.7);
+    const blob = contactShadow(dogSize ? 2.6 * dogSize : 3.4, a.silhouette || a.castShadow === false ? 0 : a.contactShadow ?? 0.7);
     if (a.silhouette) blob.visible = false;
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -173,7 +186,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
       (lantern as any).refresh = () => off.copy(ventNow());
     }
-    return { av, a, at, blob, path, lantern, umbrella, item, ride };
+    return { av, a, at, blob, path, lantern, umbrella, item, ride, dogSize };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -190,7 +203,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   // the gestures of actor ai at local frame f: riding pose, then its clips layered in start order
   const clipPose = (ai: number, local: number): Pose => {
-    const { a, at, path, ride } = actors[ai];
+    const { a, at, path, ride, dogSize } = actors[ai];
     const [, , dist] = at(local);
     const pose: Pose = {};
     if (ride) {
@@ -200,7 +213,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     }
     for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
       // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-      const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
+      const stride = STRIDE[c.clip] ? STRIDE[c.clip] * (dogSize ? 0.5 * dogSize : 1) : 0;   // a dog's legs are half as long
+      const t = path && stride ? (dist / stride) * (clips.get(c.clip).period ?? 20) : local - c.at;
       Object.assign(pose, evalClip(c.clip, t));
     }
     return pose;
@@ -216,18 +230,27 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         for (const w of ride.wheels) w.rotation.x = dist / w.userData.wheel;
         if (ride.crank) ride.crank.rotation.x = a.ride!.pedal === false ? 0 : dist * 0.55;
       }
+      av.root.rotation.order = "YXZ";
       av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
+      av.root.scale.setScalar(numOrKeys(a.scale, local, 1));
       if (a.silhouette?.flat) {
         // lie on the ground: feet at the actor's spot, body along flatDir, face up, pressed thin
         const dir = a.silhouette.flatDir !== undefined ? THREE.MathUtils.degToRad(a.silhouette.flatDir) : heading + Math.PI;
         av.root.rotation.set(-Math.PI / 2, dir + Math.PI, 0, "YXZ");
-        av.root.scale.set(1, a.silhouette.stretch ?? 1.6, 0.04);
+        const sc = numOrKeys(a.scale, local, 1);
+        av.root.scale.set(sc, sc * (a.silhouette.stretch ?? 1.6), 0.04);
         av.root.position.y = 0.04;
       }
       // the ground shadow fades as the character rises
-      blob.visible = !a.silhouette && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      blob.visible = !a.silhouette && a.castShadow !== false && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
       let pose: Pose = clipPose(ai, local);
       if (a.follow?.mimic && !path) pose = { ...clipPose(a.follow.actor, local - (a.follow.lag ?? 0)), ...pose };
+      // whole-body channels (added 2026-12-04, "shadows"): tip the body over at the feet (push-ups, lying down) and raise it
+      if (!a.silhouette?.flat) {
+        const sc = av.root.scale.x;
+        av.root.rotation.x = THREE.MathUtils.degToRad((pose.bodyPitch ?? 0) + numOrKeys(a.pitch, local, 0));
+        av.root.position.y += (pose.bodyLift ?? 0) * sc;
+      }
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
       const TALK = TALK_STYLES[a.talkStyle ?? "normal"];                // mouth shapes cycled while a word is spoken, 3 frames each
@@ -295,7 +318,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     }
     for (const v of setFx) v.update(local, camera);
   };
-  return { stage: { scene, camera, post }, spec, start, update, seed };
+  const parts: ShotParts = {
+    setRoots,
+    actors: actors.map((x) => ({ root: x.av.root, extra: x.ride ? [x.ride.holder] : [], a: x.a })),
+    fx: fx.map((v, k) => ({ type: spec.vfx![k].type, object: v.object })),
+    crowds: crowds.map((c) => c.object),
+  };
+  return { stage: { scene, camera, post }, spec, start, update, seed, parts };
 };
 
 programs.add("reel", (e, props) => {
