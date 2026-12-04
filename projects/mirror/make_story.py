@@ -158,7 +158,7 @@ BUS = OBJ({"kind": "schoolBus", "pos": [3, 0, -9.7], "yaw": 90})
 BUS_WINDOWS = [{"pos": [x, 4.4, -7.05], "size": [2.2, 1.5], "kind": "window", "frame": "#1a1a1c", "tint": "#9aa6b6"} for x in (4.3, 1.7, -0.9, -3.5, -6.1)]
 S("bus", 63, "street", [DEX(-3, -1.5, 90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -1.5]}, {"u": 1, "pos": [3, -1.5]}], clips=[("walk", -100)]),
                         REFL(0, face="happyArcs", clips=[("wave", 0)])],
-  cam([0, 4.2, -7.2], [-5.5, 4.3, 6], push=0.1, fov=46), vfx=[BUS, MIRRORS(*BUS_WINDOWS)], pop=69)
+  cam([0, 4.2, -7.2], [-5.5, 4.3, 6], push=0.1, fov=46), vfx=[BUS, MIRRORS(*BUS_WINDOWS)], pop=69, touch=[["mirrors", "schoolBus"]])     # the panes sit on the bus glass on purpose
 S("puddle", 70, "street", [DEX(0, 1.2, 0, "worried", inMirror=False, look=[0, 0.05]), REFL(0, face="determined", clips=[("pointSide", 0)])],
   cam([0.2, 1.2, 5.5], [0.4, 3.0, 13.5], push=0.05, fov=56), vfx=[MIRRORS({"pos": [0.2, 0.06, 7], "size": [5, 4], "rotX": -90, "kind": "puddle"})], pop=75)
 S("home", 76, "street", [DEX(0, 2, -60, "worried", look=[-0.04, 0])], wide(-6, -6, side=8, dist=20, h=6, ty=5, push=0.15), sfx=[{"type": "whoosh_quick", "word": 76}])
