@@ -35,7 +35,7 @@ export const buildMirrors = (p: any) => {
     });
     holder.add(glass);
     if (kind === "wall" || kind === "window" || kind === "lens") {
-      const fw = kind === "wall" ? 0.28 : kind === "lens" ? 0.12 : 0.18;
+      const fw = kind === "wall" ? 0.28 : kind === "lens" ? 0.05 : 0.18;
       const fm = new THREE.MeshStandardMaterial({ color: it.frame ?? (kind === "wall" ? "#7a5232" : "#2a2e34"), roughness: 0.6 });
       for (const [bw, bh, x, y] of [[w + fw * 2, fw, 0, h / 2 + fw / 2], [w + fw * 2, fw, 0, -h / 2 - fw / 2], [fw, h, -w / 2 - fw / 2, 0], [fw, h, w / 2 + fw / 2, 0]] as number[][]) {
         const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, fw), fm); b.position.set(x, y, 0.02); b.castShadow = b.receiveShadow = true; holder.add(b);

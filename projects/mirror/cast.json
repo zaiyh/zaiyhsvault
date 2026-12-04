@@ -112,5 +112,31 @@
   "face": {
    "brows": "thick"
   }
+ },
+ "lunchlady2": {
+  "skin": "#a86a48",
+  "hair": {
+   "style": "bun",
+   "color": "#2a1a14"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#f2efe8",
+    "color2": "#e8a83a",
+    "sash": "#e8a83a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#f2efe8"
+   },
+   "legs": {
+    "color": "#3a4a6a",
+    "shoes": "#f2efe8"
+   }
+  },
+  "face": {
+   "brows": "thick"
+  }
  }
 }

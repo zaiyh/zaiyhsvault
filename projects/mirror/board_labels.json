@@ -7,7 +7,7 @@
   "line": "In this town, your reflection copies you one second late.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 8 %"
+  "camera": "medium, push-in 9 %"
  },
  {
   "n": 2,
@@ -27,7 +27,7 @@
   "line": "Fast. Before it gets out.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 6 %, shake"
+  "camera": "medium, push-in 7 %, shake"
  },
  {
   "n": 4,
@@ -77,7 +77,7 @@
   "line": "Even the toaster.",
   "look": "DAY_FAIR",
   "set": "kitchen",
-  "camera": "close-up, push-in 7 %"
+  "camera": "medium, push-in 8 %"
  },
  {
   "n": 9,
@@ -87,7 +87,7 @@
   "line": "Grandma's mirrors have been covered for forty years.",
   "look": "GOLDEN_HOUR",
   "set": "bedroom",
-  "camera": "medium, push-in 11 %"
+  "camera": "close-up, push-in 8 %"
  },
  {
   "n": 10,
@@ -127,7 +127,7 @@
   "line": "In a puddle, it was pointing.",
   "look": "DAY_FAIR",
   "set": "oldTown",
-  "camera": "close-up, push-in 4 %"
+  "camera": "close-up, push-in 5 %"
  },
  {
   "n": 14,
@@ -187,7 +187,7 @@
   "line": "My reflection dove. Arms out. At nothing.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 6 %"
+  "camera": "medium, push-in 7 %"
  },
  {
   "n": 20,
@@ -227,7 +227,7 @@
   "line": "It was never early. It was one second ahead.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 6 %"
+  "camera": "medium, push-in 7 %"
  },
  {
   "n": 24,
@@ -237,7 +237,7 @@
   "line": "That night, Grandma pulled the sheet off her mirror.",
   "look": "GOLDEN_HOUR",
   "set": "bedroom",
-  "camera": "medium, push-in 19 %"
+  "camera": "close-up, push-in 8 %"
  },
  {
   "n": 25,
@@ -267,6 +267,6 @@
   "line": "If yours ever waves first… wave back.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 8 %"
+  "camera": "medium, push-in 9 %"
  }
 ]

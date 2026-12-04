@@ -106,12 +106,12 @@ def OBJ(*items): return {"type": "objects", "items": list(items)}
 HALL_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#d8e0c8"}     # the room's missing front wall, seen only in mirrors
 BATH_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#cfe6e4"}
 GRAN_BACK = {"pos": [0, 7.5, 12], "size": [40, 15], "color": "#d8c8e0"}
-HALL_MIRROR = lambda **kw: {"pos": [6, 5.2, -13.7], "size": [4, 6], **kw}
+HALL_MIRROR = lambda **kw: {"pos": [9.5, 5.2, -13.7], "size": [4, 6], **kw}
 BATH_MIRROR = lambda **kw: {"pos": [14.8, 6.0, -3], "rotY": -90, "size": [3.6, 4.6], "frame": "#e8e8e2", **kw}
 GRAN_MIRROR = lambda **kw: {"pos": [14.8, 5.6, -3], "rotY": -90, "size": [3.6, 5.6], "frame": "#8a6a3a", **kw}
-HALL_WINDOW = {"pos": [6, 5.4, -13.7], "size": [4.6, 5.0], "kind": "window", "tint": "#9aa4b0"}
-STAIRS = PROPS(*[{"shape": "box", "pos": [13.5, 0.45 * (k + 1), -2 - 1.4 * k], "size": [4, 0.9 * (k + 1), 1.4], "color": "#8a5a3a"} for k in range(6)],
-               {"shape": "box", "pos": [11.35, 3.6, -5.5], "size": [0.2, 0.2, 8.4], "color": "#6a4228", "rotX": -33})
+HALL_WINDOW = {"pos": [9.5, 4.3, -13.7], "size": [4.6, 5.6], "kind": "window", "tint": "#9aa4b0"}
+STAIRS = PROPS(*[{"shape": "box", "pos": [10, 0.45 * (k + 1), -2 - 1.4 * k], "size": [4, 0.9 * (k + 1), 1.4], "color": "#8a5a3a"} for k in range(6)],
+               {"shape": "box", "pos": [7.85, 3.6, -5.5], "size": [0.2, 0.2, 8.4], "color": "#6a4228", "rotX": -33})
 TOASTER = [{"shape": "box", "pos": [6, 1.4, -4], "size": [7, 2.8, 2.6], "color": "#e8e2d4"},
            {"shape": "box", "pos": [6, 3.4, -4.2], "size": [1.8, 1.2, 1.2], "color": "#c8ccd4"}]
 F = lambda v: [{"f": 0, "v": v}]
@@ -123,12 +123,12 @@ def REFL(owner, ch="dex", face="neutralTalk", clips=(), lag=AHEAD, faces=()):
 def LIFT(*pairs): return [{"f": f, "y": y} for f, y in pairs]
 
 # ================================================================ 1. the rule (0-30)
-S("rule", 0, "hall", [DEX(4.6, -8.5, 180, "shocked", inMirror=False), REFL(0, face="happyArcs", clips=[("wave", 0)])],
-  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
-S("cover", 10, "hall", [DEX(8.6, -11, 200, "determined", clips=[("reachForward", -2)])],
-  cam([5.5, 4.8, -13], [0, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
-S("getsout", 17, "hall", [DEX(4.6, -8.5, 180, "worried", inMirror=False), REFL(0, face="angryFrown", clips=[("reachForward", 0)])],
-  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=34, shake=IMPACT(L(17, 20), 0.35)), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}])
+S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "shocked", inMirror=False), REFL(0, face="happyArcs", clips=[("wave", 0)])],
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
+S("cover", 10, "hall", [DEX(11.4, -10.2, 200, "determined", clips=[("reachForward", -2)])],
+  cam([9, 4.8, -13], [3, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
+S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False), REFL(0, face="angryFrown", clips=[("reachForward", 0)])],
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=34, shake=IMPACT(L(17, 20), 0.35)), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}])
 S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
   cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25)
 S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[0.02, 0])], close(-4, -5, side=1.2, dist=7.6, h=5.2, ty=4.8, push=0.05), talk=[27, 31])
@@ -136,12 +136,12 @@ S("dex", 27, "bath", [DEX(-4, -5, 20, "nervous", faces=[(29, "deadpan")], look=[
 # ================================================================ 2. covering everything (31-58)
 S("everymirror", 31, "bath", [DEX(4, -4, 90, "determined", path=[{"u": 0, "pos": [3, -5]}, {"u": 1, "pos": [11.5, -2]}], clips=[("walk", -100)])],
   wide(8, -3, side=-4, dist=17, h=7, ty=5, push=0.12), vfx=[MIRRORS(BATH_MIRROR(sheet={"color": "#9ac8e8", "onAt": L(31, 38)}), backdrop=BATH_BACK)], pop=38)
-S("hall", 40, "hall", [DEX(8.6, -10.5, 200, "determined")], cam([6, 5, -13.5], [1, 5.6, -2], push=0.1, fov=42),
+S("hall", 40, "hall", [DEX(11.4, -10.2, 200, "determined")], cam([9.5, 5, -13.5], [4, 5.6, -2], push=0.1, fov=42),
   vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8a84a", "onAt": 4}), backdrop=HALL_BACK)], pop=41)
-S("toaster", 42, "kitchen", [DEX(0.6, -1.0, 110, "smug", clips=[("reachForward", L(42, 44) - 4)])],
-  cam([5.2, 3.2, -3.6], [7, 4.4, 4], push=0.06, fov=42), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
+S("toaster", 42, "kitchen", [],
+  cam([5.2, 3.2, -3.6], [9, 4.6, 6], push=0.06, fov=40), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
   "sheet": {"color": "#c84a4a", "onAt": L(42, 44)}})], pop=44)
-S("forty", 45, "gran", [A("grandma", 13, -5.8, 40, "deadpan", look=[0.02, 0])], cam([14, 5, -4.5], [6, 5.6, 3], push=0.15, fov=50),
+S("forty", 45, "gran", [A("grandma", 12.6, -0.4, 140, "deadpan", look=[0.02, 0])], cam([13.4, 4.8, -1], [13.4, 6, -9], push=0.12, fov=50),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
 S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("holdTiny", 0)], faces=[(56, "smug")])],
   med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[PROPS({"shape": "box", "pos": [-3, 1.3, -2.2], "size": [4.4, 2.6, 2.6], "color": "#8a6a4a"}),
@@ -155,41 +155,41 @@ S("bus", 63, "street", [DEX(-3, -1.5, 90, "worried", inMirror=False, path=[{"u":
                         REFL(0, face="happyArcs", clips=[("wave", 0)])],
   cam([1, 4.8, -7.2], [-1, 5.4, 7], push=0.1, fov=40), vfx=[BUS, MIRRORS({"pos": [1.5, 5.6, -7.0], "size": [9, 2.0], "kind": "window", "tint": "#8a96a6"})], pop=69)
 S("puddle", 70, "street", [DEX(0, 1.2, 0, "worried", inMirror=False, look=[0, 0.05]), REFL(0, face="determined", clips=[("pointSide", 0)])],
-  cam([0.2, 1.6, 2.8], [0.6, 6.2, 9.5], push=0.05, fov=46), vfx=[MIRRORS({"pos": [0.2, 0.06, 3.8], "size": [4.4, 3.4], "rotX": -90, "kind": "puddle"})], pop=75)
+  cam([0.2, 2.6, 2.0], [0.4, 4.6, 10], push=0.05, fov=46), vfx=[MIRRORS({"pos": [0.2, 0.06, 3.8], "size": [4.4, 3.4], "rotX": -90, "kind": "puddle"})], pop=75)
 S("home", 76, "street", [DEX(0, 2, -60, "worried", look=[-0.04, 0])], wide(-6, -6, side=8, dist=20, h=6, ty=5, push=0.15), sfx=[{"type": "whoosh_quick", "word": 76}])
-LENS = lambda x: {"pos": [x, 4.72, -5.66], "size": [0.6, 0.46], "kind": "lens", "frame": "#c83a5a"}
-S("glasses", 78, "lunch", [A("lunchlady", 0, -6.2, 0, "neutralTalk"), DEX(0, -1.6, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
-  cam([0, 4.7, -5.7], [0.25, 4.85, -3.2], push=0.04, fov=34, hh=0.15), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"}),
-  MIRRORS(LENS(-0.3), LENS(0.3))], pop=85, touch=[["lunchlady", "mirrors"]])
+LENS = lambda x: {"pos": [x, 4.57, -5.6], "size": [0.34, 0.26], "kind": "lens", "frame": "#c83a5a"}
+S("glasses", 78, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.2, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
+  cam([0, 4.6, -5.7], [0.2, 4.8, -2.0], push=0.04, fov=44, hh=0.15), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"}),
+  MIRRORS(LENS(-0.25), LENS(0.25))], pop=85, touch=[["lunchlady2", "mirrors"]])
 S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 2]}, {"u": 1, "pos": [8, 2]}], clips=[("runLeaning", -100)])],
   cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14), sfx=[{"type": "whoosh_air", "at": 0}])
 
 # ================================================================ 4. Bea and the dive (88-129)
-S("bea", 88, "hall", [A("bea", 4, -1.5, 80, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [4, -1.5]}, {"u": 1, "pos": [8.4, -2.2]}], clips=[("crawl", -100)])],
-  cam([9, 1.6, -3], [3, 3.4, 6], push=0.15, fov=44), vfx=[STAIRS], pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
-S("window", 99, "hall", [DEX(-7, 0, -90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [4.6, -7.5]}], clips=[("runLeaning", -100)])],
-  cam([3, 5, -12], [9, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
-S("dove", 104, "hall", [DEX(4.6, -8.5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=0, clips=[("diveCatch", L(104, 106) - 4)])],
-  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
-S("rule2", 111, "hall", [DEX(4.6, -8.5, 20, "nervous", look=[0.04, 0], faces=[(116, "determined")])], close(4.6, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05),
+S("bea", 88, "hall", [A("bea", 0.5, -1.5, 80, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [0.5, -1.5]}, {"u": 1, "pos": [4.9, -2.2]}], clips=[("crawl", -100)])],
+  cam([5.5, 1.6, -3], [-0.5, 3.4, 6], push=0.15, fov=44), vfx=[STAIRS], pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
+S("window", 99, "hall", [DEX(-7, 0, -90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
+  cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
+S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],
+  cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
+S("rule2", 111, "hall", [DEX(8.1, -8.5, 20, "nervous", look=[0.04, 0], faces=[(116, "determined")])], close(8.1, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05),
   sfx=[{"type": "click", "word": 117}])
-BEA_FALL = A("bea", 12.8, -4.8, 200, "shocked", scale=0.5, lift=LIFT((0, 2.7), (L(118, 124) + 2, 2.7), (L(118, 124) + 12, 1.4)),
-             path=[{"f": L(118, 124) + 2, "pos": [12.8, -4.8]}, {"f": L(118, 124) + 12, "pos": [9.2, -2.0]}], clips=[("armsUp", L(118, 124))])
-S("dive", 118, "hall", [DEX(4, -2, 90, "determined", path=[{"u": 0, "pos": [4, -2]}, {"f": 22, "pos": [5.6, -2]}], clips=[("diveCatch", 0)]), BEA_FALL],
-  cam([8, 2.6, -2.6], [7, 4.2, 9.5], push=0.08, fov=46), vfx=[STAIRS], touch=[["dex", "bea"], ["bea", "props"]], sfx=[{"type": "whoosh_air", "at": 0}, {"type": "hit", "word": 126}])
-S("caught", 126, "hall", [DEX(5.6, -2, 90, "happyArcs", clips=[("diveCatch", -30)]), A("bea", 9.2, -2.0, 200, "laugh", scale=0.5, lift=LIFT((0, 1.4)))],
-  close(8, -2, side=0.5, dist=6.5, h=3.2, ty=2.0, push=0.05), vfx=[STAIRS], touch=[["dex", "bea"]], pop=129)
+BEA_FALL = A("bea", 9.3, -4.8, 200, "shocked", scale=0.5, lift=LIFT((0, 2.7), (L(118, 124) + 2, 2.7), (L(118, 124) + 12, 1.4)),
+             path=[{"f": L(118, 124) + 2, "pos": [9.3, -4.8]}, {"f": L(118, 124) + 12, "pos": [5.7, -2.0]}], clips=[("armsUp", L(118, 124))])
+S("dive", 118, "hall", [DEX(0.5, -2, 90, "determined", path=[{"u": 0, "pos": [0.5, -2]}, {"f": 22, "pos": [2.1, -2]}], clips=[("diveCatch", 0)]), BEA_FALL],
+  cam([4.5, 2.6, -2.6], [3.5, 4.2, 9.5], push=0.08, fov=46), vfx=[STAIRS], touch=[["dex", "bea"], ["bea", "props"]], sfx=[{"type": "whoosh_air", "at": 0}, {"type": "hit", "word": 126}])
+S("caught", 126, "hall", [DEX(2.1, -2, 90, "happyArcs", clips=[("diveCatch", -30)]), A("bea", 5.7, -2.0, 200, "laugh", scale=0.5, lift=LIFT((0, 1.4)))],
+  close(4.5, -2, side=0.5, dist=6.5, h=3.2, ty=2.0, push=0.05), vfx=[STAIRS], touch=[["dex", "bea"]], pop=129)
 
 # ================================================================ 5. the reveal and Grandma (130-165)
-S("ahead", 130, "hall", [DEX(4.6, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],
-  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
-S("sheetoff", 139, "gran", [A("grandma", 13, -5.6, 45, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
-  cam([14, 5, -4.5], [6, 5.6, 3], push=0.15, fov=50), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
+S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
+S("sheetoff", 139, "gran", [A("grandma", 12.6, -0.4, 140, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
+  cam([13.4, 4.8, -1], [13.4, 6, -9], push=0.12, fov=50), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
 S("smiling", 148, "gran", [A("grandma", 11, -1.5, 90, "deadpan", inMirror=False, faces=[(156, "bigHappy")]), REFL(0, ch="grandma", face="deadpan", faces=[(151, "bigHappy")])],
   cam([14.8, 5.6, -3], [6, 5.8, -7.5], push=0.08, fov=40), vfx=[MIRRORS(GRAN_MIRROR(), backdrop=GRAN_BACK)], pop=152)
 S("sowasshe", 153, "gran", [A("grandma", 11, -1.5, -30, "deadpan", faces=[(156, "bigHappy")])], close(11, -1.5, side=1, dist=7.2, h=5.4, ty=5.0, push=0.05), pop=157)
-S("waveback", 159, "hall", [DEX(4.6, -8.5, 180, "neutralTalk", inMirror=False, faces=[(164, "happyArcs")], clips=[("wave", L(159, 164))]), REFL(0, face="happyArcs", clips=[("wave", L(159, 162) + 30)])],
-  cam([6, 5.2, -13.7], [10, 5.6, -3], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=164)
+S("waveback", 159, "hall", [DEX(8.1, -8.5, 180, "neutralTalk", inMirror=False, faces=[(164, "happyArcs")], clips=[("wave", L(159, 164))]), REFL(0, face="happyArcs", clips=[("wave", L(159, 162) + 30)])],
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=164)
 
 # ---------------------------------------------------------------- write
 story = {"audio": "audio/mirror.wav", "names": ["Dex", "Bea", "Grandma"], "sfx": [], "endHoldFrames": 24, "shots": shots}
