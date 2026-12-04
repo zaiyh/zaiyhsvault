@@ -133,3 +133,23 @@ From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.
 ## Built in (bikes)
 - Riding bikes (`ride`), helmet gear, cardigan and windbreaker torsos, a `map` object, clips noHands / handOver, and
   12 background classmates with their own outfits and face cycles (projects/bikes/make_extras.py).
+
+From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
+- **Wins:** arc 92 (was 70) from a warm-graded night (NIGHT_WARM lights) and golden-hour ending; camera 60 (was 50) from
+  pass-by shots, arcs and rack focus; pacing 88, narration 96, sound 99.
+- **Detail still 37.** Toy cars and night skies are big flat surfaces. Next time: patterned/relief materials on car
+  bodies (decals, panel lines), textured road and deck, and crowds or props in the near band of every night shot.
+- **Scaled-up cars fill the frame.** A kidCar at scale 2.5+ is truck sized: its wheels blocked whole shots. Keep
+  background jams at scale <= 2.2 and set back (bridge: z <= -5), and look at a top view (camera [0, 60, 20]) when
+  a frame is unreadable.
+- **Bridge set:** near-rail lamp posts now skip |x| < 20 (one stood right in front of centre-staged actors), and the
+  story's S() keeps bridge cameras inside the near rail (z <= 9.2).
+- **Storyboard:** render the whole board after the last make_story edit; stale frames from an older storyboard.json
+  sent the first review the wrong way.
+- **Cloud renders:** start them with a harness-tracked background job, not nohup; the idle container is reclaimed.
+
+## Built in (cars)
+- Drivable toy cars (actor `drive` with kidCar / kidRacer / kidTruck, grow keys, cargo on trunk or hood), furniture
+  cargo (sofa, floorLamp, pizzaBoxes, suitcase, bags, tvBox, plant, boxes), the `bridge` set and night market street,
+  racerJacket, mullet and highPony hair, stethoscope and sash gear, `leaves` vfx, pose smoothing, idle breathing,
+  crowd sway and gestures, and rack-focus DOF pulls.

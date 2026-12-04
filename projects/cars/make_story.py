@@ -162,7 +162,7 @@ MARKET_CARS = lambda: OBJ(PARK_CAR("kidTruck", -15, -8, 90, "#3a7ac8", True, sca
                           CAR("kidRacer", -50, 40, -14, 110, "#c84ac8", True, scale=1.3, cargo=[{"kind": "bags", "on": "trunk"}]))
 
 # ---------------------------------------------------------------- the shot writer
-AMBIENCE = {"street": ("city_traffic", -16), "streetG": ("city_traffic", -18), "market": ("city_traffic", -22), "bridgeN": ("city_traffic", -20), "bridgeD": ("city_traffic", -18),
+AMBIENCE = {"street": ("city_traffic", -16), "streetG": ("city_traffic", -18), "market": ("night_market", -16), "bridgeN": ("engine_idle", -18), "bridgeD": ("city_traffic", -18),
             "bridgeG": ("city_traffic", -20), "park": ("forest_birds", -14)}
 POPS = ["pop_soft_in", "pop_b", "pop_c", "pop_soft"]; WHOOSH = ["whoosh_air", "whoosh_short"]
 _k = {"pop": 0, "whoosh": 0}
@@ -208,7 +208,7 @@ d = D(16)  # every kid gets a toy car at five: little kids in tiny cars buzzing 
 KIDS5 = [DRIVE(f"k{k}", x0, z0, x1, z1, d + 10, bg=(k, "calm", d), drive={"scale": 0.55, "legs": 95}) for k, x0, z0, x1, z1 in ((0, -12, 2, 2, 4), (4, 10, -4, -4, -2), (7, -6, -22, 3, -11))]
 S("age5", 16, "park", KIDS5, wide(-1, 0, side=4, dist=18, h=6, ty=2.5, push=0.22, whip=-6), vfx=[PETALS()], crowds=[crowd([-24, -32, 24, -27], 12, 0, "calm", 3, walk=0.5, walkDir=90, bothWays=True)])
 R = DRIVE("k3", -34, 1, 26, 1, D(27) + 4, face="grin", drive={"scale": 0.8})
-S("racers", 27, "park", [R], PASSBY(R, D(27), 3.5, 7.5), vfx=[PETALS()], sfx=[{"type": "whoosh_quick", "at": int(D(27) * 0.45)}], cine=DOF(0, 0.0009))
+S("racers", 27, "park", [R], PASSBY(R, D(27), 3.5, 7.5), vfx=[PETALS()], sfx=[{"type": "car_pass", "at": int(D(27) * 0.2), "gain": -6}], cine=DOF(0, 0.0009))
 d = D(32)
 S("trucks", 32, "park", [PARKED("k5", 0, 0, 20, face="laugh", faces=[(34, "angryTalk")], drive={"scale": 0.85}, talk=[[L(32, 34), d]], talkStyle="shout"),
                          A("k9", 7, -4, -40, bg=(9, "laugh", d)), A("k10", -7, -5, 35, bg=(10, "laugh", d))],
@@ -239,7 +239,7 @@ S("beep", 76, "street", [PARKED("me", 0, 0, 0, face="grin", faces=[(77, "catSmil
   vfx=[STREET_TRAFFIC()], sfx=[{"type": "car_horn", "word": 76, "gain": -4}, {"type": "car_horn", "word": 77, "gain": -6}], cine=DOF(0, 0.0016))
 d = D(78)  # Dex's car is as long as a bus: it slides past the camera for ages
 DX = DRIVE("dex", -46, 2, 24, 2, d + 6, face="smug", faces=[(83, "cheeky")])
-S("dexcar", 78, "street", [DX], PASSBY(DX, d, 4, 9.5, h=2.6, ty=2.8), vfx=[STREET_TRAFFIC(), LEAVES()], crowds=FAR_WALKERS(8), sfx=[{"type": "whoosh_air", "at": int(d * 0.4)}])
+S("dexcar", 78, "street", [DX], PASSBY(DX, d, 4, 9.5, h=2.6, ty=2.8), vfx=[STREET_TRAFFIC(), LEAVES()], crowds=FAR_WALKERS(8), sfx=[{"type": "car_pass", "at": int(d * 0.2), "gain": -4}])
 d = D(86)
 S("calls", 86, "street", [PARKED("dex", 3, -1, -90, face="cheeky", faces=[(88, "laugh")], clips=[("castForward", 87)], talk=[[0, L(86, 89) + 8]]),
                           PARKED("me", -6, 3.5, 70, face="pout", faces=[(89, "gloomy")])],
@@ -331,7 +331,7 @@ S("wheels", 197, "bridgeN", [BW], TRK(BW, d, side=-2.5, dist=9.5, h=4.2, ty=3.6,
   vfx=[OBJ(PARK_CAR("kidTruck", -5, -9, 90, "#3a7ac8", True, scale=2.4), PARK_CAR("kidTruck", 10, -9, 90, "#f2b818", True, scale=2.4), PARK_CAR("kidCar", 24, -4, 90, "#4ab8c8", True, scale=1.6)), EMBERS_WARM()], sfx=[{"type": "whoosh_short", "at": 6}])
 d = D(200)  # Zoom! Past the camera
 ZM = DRIVE("me", -34, 1, 26, 1, d + 4, face="grin", drive={"lights": True})
-S("zoom", 200, "bridgeN", [ZM], PASSBY(ZM, d, 3.5, 6.5, h=2.0, ty=2.0), vfx=[JAM(), EMBERS_WARM()], sfx=[{"type": "whoosh_air", "at": int(d * 0.4)}], cine=DOF(0, 0.0009))
+S("zoom", 200, "bridgeN", [ZM], PASSBY(ZM, d, 3.5, 6.5, h=2.0, ty=2.0), vfx=[JAM(), EMBERS_WARM()], sfx=[{"type": "car_pass", "at": int(d * 0.1), "gain": -4}], cine=DOF(0, 0.0009))
 d = D(201)  # the doctor rides back sitting on my trunk (on the car, not on me: the script needs her on it)
 P1 = [(0, -16, 2), (d + 6, 8, 2)]
 S("roof", 201, "bridgeN", [A("me", 0, 0, None, drive={"lights": True}, face="grin", faces=[(205, "catSmile")], path=P1),
