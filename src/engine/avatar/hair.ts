@@ -308,6 +308,24 @@ export const buildHair = (style: HairStyle, color: string) => {
       for (let i = 0; i < 5; i++) { const a = -40 + i * 20; rope(grp, mat, scalp(a, 1.0, 0.05), scalp(a * 1.4 + (a >= 0 ? 60 : -60), 1.22, 0.02), 0.075); } // front locs swept back over the top
       break;
     }
+    // ------------------------------------------------ added 2026-12-03 (video 5)
+    case "mullet": { // unisex: short spiky top and sides, a flicked fringe, long straight layers falling down the back of the neck
+      add(grp, cap(R + 0.03, 0.46, 12), mat, [0, 0.9, 0]);
+      for (let i = 0; i < 9; i++) { const a = -60 + i * 15; lock(grp, mat, [Math.sin((a * Math.PI) / 180) * 0.32, 1.28, Math.cos((a * Math.PI) / 180) * 0.32], 40 + jit(i, 1) * 25, a + 180, 0.32 + jit(i, 2) * 0.08, 0.22, 0.5); }
+      for (let i = 0; i < 5; i++) lock(grp, mat, [-0.3 + i * 0.15, 1.18, 0.44], 150 + jit(i, 3) * 8, (i - 2) * 12, 0.28, 0.22, 0.5, 10);
+      for (const sx of [-1, 1]) lock(grp, mat, [sx * 0.63, 1.0, 0.05], 175, sx * 85, 0.3, 0.2, 0.45);
+      for (let i = 0; i < 8; i++) lock(grp, mat, [-0.5 + i * 0.143, 0.9, -0.6], 178 + jit(i, 4) * 6, 180 + (i - 3.5) * 6, 1.25 + jit(i, 5) * 0.2, 0.24, 0.5);
+      break;
+    }
+    case "highPony": { // W: hair pulled up into a high ponytail with a scrunchie, a soft swooped fringe, the tail swinging down the back
+      add(grp, cap(R + 0.03, 0.46, 14), mat, [0, 0.9, 0]);
+      for (let i = 0; i < 6; i++) lock(grp, mat, [-0.4 + i * 0.13, 1.18 - i * 0.015, 0.4], 135 + i * 4, -35 + jit(i, 1) * 8, 0.42 - i * 0.03, 0.24, 0.5, 15);
+      const top = V(0, 1.42, -0.32);
+      add(grp, new THREE.TorusGeometry(0.17, 0.08, 6, 14), tieM("#e84a8a"), [top.x, top.y, top.z], [Math.PI / 2 - 0.5, 0, 0]);
+      rope(grp, mat, top, V(0, 1.2, -0.72), 0.17, 8); rope(grp, mat, V(0, 1.2, -0.72), V(0, 0.55, -0.82), 0.15, 8); rope(grp, mat, V(0, 0.55, -0.82), V(0, 0.1, -0.74), 0.1, 8);
+      for (let i = 0; i < 4; i++) lock(grp, mat, [(i - 1.5) * 0.08, 0.3, -0.8], 180 + jit(i, 2) * 10, 180, 0.35, 0.14, 0.5);
+      break;
+    }
     case "manBun": { // M: shaved sides, the top combed back into a bun at the crown
       shell(grp, darkOf(color, 0.4));
       const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.55, flatShading: true });

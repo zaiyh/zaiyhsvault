@@ -1,0 +1,7 @@
+[
+ {"name": "crunch", "query": "car crash crunch metal", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.2},
+ {"name": "thud_pile", "query": "heavy thud drop", "kind": "oneshot", "min": 0.1, "max": 4, "keep": 0.8},
+ {"name": "car_pass", "query": "car pass by fast", "kind": "oneshot", "min": 1, "max": 10, "keep": 2.5},
+ {"name": "engine_idle", "query": "car engine idle", "kind": "layer", "min": 5, "max": 600, "keep": 20},
+ {"name": "night_market", "query": "night market crowd ambience", "kind": "layer", "min": 10, "max": 600, "keep": 30}
+]

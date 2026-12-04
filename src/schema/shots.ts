@@ -43,6 +43,17 @@ export const actorSpec = z.object({
    *  the saddle with hands on the bars; the bike travels and turns with the actor's path and its wheels roll. Pedalling
    *  follows the distance covered (pedal: false = coasting). lean: how far the rider leans over the bars (degrees, default 22) */
   ride: z.object({ kind: z.string(), color: z.string().optional(), pedal: z.boolean().optional(), lean: z.number().optional() }).strict().optional(),
+  /** driving a toy car (added 2026-12-03, video 5): kind kidCar | kidRacer | kidTruck from props/objects.ts. The driver sits in
+   *  the seat with both hands on the steering wheel; the car travels and turns with the actor's path and its wheels roll.
+   *  scale: the car's size against the driver (1 = fits, 0.45 = a shoebox car; keys [{ f, v }] make it grow on screen).
+   *  len stretches it (9 normal, 20 bus-long). legs: hip angle in degrees (90 = straight ahead, 150 = knees up by the ears).
+   *  cargo: things piled on it [{ kind, on: "trunk" | "hood", pos: [x, y, z], yaw, tilt, roll, scale, color }] */
+  drive: z.object({ kind: z.string(), color: z.string().optional(), color2: z.string().optional(), len: z.number().optional(), lights: z.boolean().optional(),
+    scale: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(), legs: z.number().optional(),
+    cargo: z.array(z.record(z.string(), z.any())).optional(), bounce: z.number().optional() }).strict().optional(),
+  /** fluid motion (added 2026-12-03, video 5): frames of pose smoothing (default 3, 0 = snap) and idle breathing/sway (default on) */
+  smooth: z.number().int().min(0).max(8).optional(),
+  idle: z.boolean().optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear", "lantern", "umbrella", "item"]).optional(),
   /** with prop "item" (added 2026-12-03): any object kind from props/objects.ts held upright in the right hand (food mostly) */
@@ -122,7 +133,9 @@ export const shotSpec = z.object({
   /** cinematic finish for this shot (all optional; merged over the look's post settings) */
   cine: z.object({
     /** depth of field: keep `target` sharp (a point, or the index of an actor whose head is used) and blur the rest */
-    dof: z.object({ target: z.union([v3, z.number().int()]), aperture: z.number().optional(), maxblur: z.number().optional() }).strict().optional(),
+    dof: z.object({ target: z.union([v3, z.number().int()]), aperture: z.number().optional(), maxblur: z.number().optional(),
+      /** rack focus (added 2026-12-03, video 5): from local frame f the focus pulls to another target over 8 frames */
+      pulls: z.array(z.object({ f: z.number(), target: z.union([v3, z.number().int()]) }).strict()).optional() }).strict().optional(),
     vignette: z.number().optional(), grain: z.number().optional(),
     mask: z.enum(["binoculars", "scope", "peephole", "none"]).optional(),
     contrast: z.number().optional(), saturation: z.number().optional(), exposure: z.number().optional(),

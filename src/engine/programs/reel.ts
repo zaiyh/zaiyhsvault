@@ -19,7 +19,7 @@ import { hash01 } from "../core/rng";
 import { ANIMATED_EYES, evalFaceFx, TALK_STYLES, type FaceOpts } from "../avatar/faces";
 import { buildLantern, HANG, lanternSmoke, VENT } from "../props/lantern";
 import { buildUmbrella } from "../props/umbrella";
-import { buildObject } from "../props/objects";
+import { buildObject, addCargo, scaleAt } from "../props/objects";
 
 /** a number, or keys [{ f, v }] interpolated linearly (held before the first and after the last key) */
 const numOrKeys = (v: number | { f: number; v: number }[] | undefined, f: number, dflt: number) => {
@@ -152,6 +152,17 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const arm = THREE.MathUtils.radToDeg(Math.atan2(gz, 4 - gy)), leg = THREE.MathUtils.radToDeg(Math.atan2(kz, 2 - ky));
       ride = { holder, wheels, crank: bg.userData.crankSpin ?? null, lift, shift, th: THREE.MathUtils.radToDeg(th), arm, leg, r: info.r };
     }
+    // driving a toy car (added 2026-12-03, video 5): the car follows the actor; the driver sits in the seat, hands on the wheel
+    let drive: { holder: THREE.Group; wheels: THREE.Object3D[]; info: { seat: number[]; wheel: number[] } } | null = null;
+    if (a.drive) {
+      const cg = buildObject(a.drive.kind, { color: a.drive.color, color2: a.drive.color2, lights: a.drive.lights, len: a.drive.len }, index * 31 + 11);
+      const info = cg.userData.drive as { seat: number[]; wheel: number[] } | undefined;
+      if (!info) throw new Error(`shot ${spec.id}: drive.kind "${a.drive.kind}" is not a car that can be driven (kidCar, kidRacer, kidTruck)`);
+      addCargo(cg, a.drive.cargo as any[], index * 31 + 13);
+      const holder = new THREE.Group(); holder.add(cg); scene.add(holder);
+      const wheels: THREE.Object3D[] = []; cg.traverse((x) => { if (x.userData.wheel) wheels.push(x); });
+      drive = { holder, wheels, info };
+    }
     const blob = contactShadow(dogSize ? 2.6 * dogSize : 3.4, a.silhouette || a.castShadow === false || a.mirrorOnly ? 0 : a.contactShadow ?? 0.7);
     if (a.silhouette) blob.visible = false;
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
@@ -193,7 +204,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
       (lantern as any).refresh = () => off.copy(ventNow());
     }
-    return { av, a, at, blob, path, lantern, umbrella, item, ride, dogSize };
+    return { av, a, at, blob, path, lantern, umbrella, item, ride, dogSize, drive };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -210,9 +221,17 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
   const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   // the gestures of actor ai at local frame f: riding pose, then its clips layered in start order
   const clipPose = (ai: number, local: number): Pose => {
-    const { a, at, path, ride, dogSize } = actors[ai];
+    const { a, at, path, ride, dogSize, drive } = actors[ai];
     const [, , dist] = at(local);
     const pose: Pose = {};
+    if (drive) {
+      const s2 = typeof a.drive!.scale === "number" ? a.drive!.scale : a.drive!.scale?.length ? scaleAt(a.drive!.scale, local) : 1;
+      // hands on the wheel: aim the arms from the shoulders (4 above the root) at the wheel rim
+      const wy = drive.info.wheel[0] * s2 - (drive.info.seat[0] * s2 - 1.5), wz = (drive.info.wheel[1] - drive.info.seat[1]) * s2 + 0.35;
+      const arm = Math.min(150, Math.max(10, THREE.MathUtils.radToDeg(Math.atan2(wz, 4 - wy))));
+      const legs = a.drive!.legs ?? 90;
+      Object.assign(pose, { "L.hipPitch": legs, "R.hipPitch": legs, "L.shoulderPitch": arm, "R.shoulderPitch": arm, "L.shoulderRoll": 8, "R.shoulderRoll": 8 });
+    }
     if (ride) {
       const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
       Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
@@ -236,10 +255,18 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     for (const r of [av.root, ...(ride ? [ride.holder] : [])]) r.traverse((o) => o.layers.set(layer));
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, ride }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, ride, drive }, ai) => {
       const [x, z, dist, heading] = at(local);
-      const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0);
+      const dsc = drive ? (typeof a.drive!.scale === "number" ? a.drive!.scale : a.drive!.scale?.length ? scaleAt(a.drive!.scale, local) : 1) : 1;
+      const bump = drive ? Math.abs(Math.sin(dist * 0.9)) * (a.drive!.bounce ?? 0.08) * dsc : 0;
+      const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      // place the car / bike for this frame
+      if (drive) {
+        const fx = Math.sin(heading), fz = Math.cos(heading), sz = drive.info.seat[1] * dsc;
+        drive.holder.position.set(x - fx * sz, bump * 0.5 + (a.lift?.length ? evalLift(a.lift, local) : 0), z - fz * sz); drive.holder.rotation.y = heading; drive.holder.scale.setScalar(dsc);
+        for (const w of drive.wheels) w.rotation.x = dist / (w.userData.wheel * dsc);
+      }
       if (ride) {
         const fx = Math.sin(heading), fz = Math.cos(heading);
         ride.holder.position.set(x + fx * ride.shift, 0, z + fz * ride.shift); ride.holder.rotation.y = heading;
@@ -259,9 +286,34 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
         av.root.position.y = 0.04;
       }
       // the ground shadow fades as the character rises
-      blob.visible = !a.silhouette && !a.mirrorOnly && a.castShadow !== false && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
-      let pose: Pose = clipPose(ai, local);
-      if (a.follow?.mimic && !path) pose = { ...clipPose(a.follow.actor, local - (a.follow.lag ?? 0)), ...pose };
+      blob.visible = !a.silhouette && !a.mirrorOnly && a.castShadow !== false && !drive && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      const poseAt = (l: number): Pose => {
+        let p: Pose = clipPose(ai, l);
+        if (a.follow?.mimic && !path) p = { ...clipPose(a.follow.actor, l - (a.follow.lag ?? 0)), ...p };
+        return p;
+      };
+      // fluid motion (added 2026-12-03, video 5): the pose is a short weighted average of the last few frames, so gestures
+      // ease in and settle instead of snapping. smooth = frames looked back (default 3, 0 = off)
+      const SM = a.smooth ?? 3;
+      let pose: Pose = poseAt(local);
+      if (SM > 0) {
+        const acc: Record<string, number> = {}; let wsum = 0;
+        for (let q = 0; q <= SM; q++) {
+          const w = SM + 1 - q, pq = q === 0 ? pose : poseAt(local - q); wsum += w;
+          for (const key of new Set([...Object.keys(acc), ...Object.keys(pq)])) acc[key] = (acc[key] ?? 0) + w * ((pq as Record<string, number>)[key] ?? 0);
+        }
+        pose = {}; for (const key of Object.keys(acc)) (pose as Record<string, number>)[key] = acc[key] / wsum;
+      }
+      // idle life (added 2026-12-03, video 5): slow breathing, a little sway of the shoulders and head, on each actor's own timing
+      if (a.idle !== false && !a.silhouette?.flat) {
+        const ph = hash01(ai * 41 + 7, seed) * 6.28, sp = 0.055 + hash01(ai * 13 + 5, seed) * 0.025, br = Math.sin(local * sp + ph);
+        const P = pose as Record<string, number>;
+        P.torsoPitch = (P.torsoPitch ?? 0) + br * 1.4;
+        P.headPitch = (P.headPitch ?? 0) - br * 1.1 + Math.sin(local * sp * 0.53 + ph * 2) * 1.2;
+        P.headYaw = (P.headYaw ?? 0) + Math.sin(local * sp * 0.37 + ph) * 3.0;
+        P.headRoll = (P.headRoll ?? 0) + Math.sin(local * sp * 0.61 + ph * 3) * 1.5;
+        for (const side of ["L", "R"]) P[`${side}.shoulderRoll`] = (P[`${side}.shoulderRoll`] ?? 0) + 2 + br * 1.5;
+      }
       // whole-body channels (added 2026-12-04, "shadows"): tip the body over at the feet (push-ups, lying down) and raise it
       if (!a.silhouette?.flat) {
         const sc = av.root.scale.x;
@@ -315,15 +367,22 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     post.live!.frame = start + local;
     practicals.update(local);
     if (cine.dof) {
-      const t = cine.dof.target;
-      if (typeof t === "number") {
-        const who = actors[t];
-        if (!who) throw new Error(`shot ${spec.id}: cine.dof.target ${t} is not an actor index`);
-        const [x, z] = who.at(local);
-        va.set(x, 4.3, z);                            // the head of a standing avatar (a seated one is close enough)
-      } else va.set(t[0], t[1], t[2]);
-      // the bokeh shader measures depth along the view axis, not the straight-line distance
-      post.live!.focus = Math.max(0.5, va.sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())));
+      // the focus point of a target (an actor index = that actor's head, or a point) at a frame
+      const depthOf = (t: number | number[], l: number) => {
+        if (typeof t === "number") {
+          const who = actors[t];
+          if (!who) throw new Error(`shot ${spec.id}: cine.dof.target ${t} is not an actor index`);
+          const [x, z] = who.at(l);
+          va.set(x, 4.3, z);                            // the head of a standing avatar (a seated one is close enough)
+        } else va.set(t[0], t[1], t[2]);
+        // the bokeh shader measures depth along the view axis, not the straight-line distance
+        return Math.max(0.5, va.sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())));
+      };
+      // rack focus (added 2026-12-03, video 5): "pulls": [{ f, target }] moves the focus to another target over 8 frames
+      const pulls = (cine.dof as { pulls?: { f: number; target: number | number[] }[] }).pulls ?? [];
+      let d = depthOf(cine.dof.target as number | number[], local);
+      for (const pl of pulls) if (local >= pl.f) { const u = Math.min(1, (local - pl.f) / 8), e = u * u * (3 - 2 * u); d = d + (depthOf(pl.target, local) - d) * e; }
+      post.live!.focus = d;
     }
     for (const c of crowds) c.update(local);
     for (const v of fx) {

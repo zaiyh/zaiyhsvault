@@ -1,0 +1,12620 @@
+{
+ "audio": "audio/cars.wav",
+ "names": [
+  "Grandma",
+  "Dex",
+  "Shoebox",
+  "Dad"
+ ],
+ "sfx": [
+  "Honk!",
+  "Crunch.",
+  "Zoom!",
+  "Beep",
+  "beep."
+ ],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "01_hook",
+   "cue": 0,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1,
+      -12
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 4,
+       "v": "deadpan"
+      },
+      {
+       "word": 12,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1,
+        -12
+       ]
+      },
+      {
+       "f": 84,
+       "pos": [
+        -1,
+        1.5
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       1.0,
+       10.5
+      ],
+      "target": [
+       -1,
+       2.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.912,
+       1.192,
+       9.48
+      ],
+      "target": [
+       -1,
+       2.6,
+       2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        8,
+        0,
+        -18
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          7,
+          -24
+         ]
+        },
+        {
+         "f": 84,
+         "pos": [
+          7,
+          4
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -9,
+        0,
+        -3
+       ],
+       "yaw": 10,
+       "lights": false,
+       "color": "#3a8ae8",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 1,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "word": 15,
+     "gain": -10
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "02_shoebox",
+   "cue": 9,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 12,
+       "v": "pout"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2000000000000002,
+       3.6,
+       7.0
+      ],
+      "target": [
+       0.4,
+       3.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.08306345818710159,
+       3.528,
+       6.3109123927102395
+      ],
+      "target": [
+       0.4,
+       3.0,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "boxes",
+       "pos": [
+        3.8,
+        0,
+        -1.5
+       ],
+       "yaw": 20,
+       "color": "#c8a070"
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 2,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 15
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "03_age5",
+   "cue": 16,
+   "set": "park",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "k0",
+     "pos": [
+      -12,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 22,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 44,
+       "v": "dotSmile"
+      },
+      {
+       "f": 66,
+       "v": "neutralTalk"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -12,
+        2
+       ]
+      },
+      {
+       "f": 96,
+       "pos": [
+        2,
+        4
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#2a8ae8",
+      "color2": "#f2f2ee",
+      "scale": 0.55,
+      "legs": 95
+     }
+    },
+    {
+     "character": "k4",
+     "pos": [
+      10,
+      -4
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 44,
+       "v": "dotSmile"
+      },
+      {
+       "f": 80,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        10,
+        -4
+       ]
+      },
+      {
+       "f": 96,
+       "pos": [
+        -4,
+        -2
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidTruck",
+      "color": "#f2f2f2",
+      "color2": "#f2f2ee",
+      "scale": 0.55,
+      "legs": 95
+     }
+    },
+    {
+     "character": "k7",
+     "pos": [
+      -6,
+      -22
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 42,
+       "v": "catSmile"
+      },
+      {
+       "f": 79,
+       "v": "proud"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -6,
+        -22
+       ]
+      },
+      {
+       "f": 96,
+       "pos": [
+        3,
+        -11
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidTruck",
+      "color": "#7ad8c8",
+      "color2": "#f2f2ee",
+      "scale": 0.55,
+      "legs": 95
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       3,
+       6,
+       18
+      ],
+      "target": [
+       -7,
+       2.5,
+       0
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       3,
+       6,
+       18
+      ],
+      "target": [
+       -1,
+       2.5,
+       0
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.92,
+       5.23,
+       14.04
+      ],
+      "target": [
+       -1,
+       2.5,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "leaves",
+     "kind": "petal",
+     "area": [
+      -16,
+      0,
+      -14,
+      16,
+      12,
+      10
+     ],
+     "count": 45
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 12,
+     "area": [
+      -24,
+      -32,
+      24,
+      -27
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 3,
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "04_racers",
+   "cue": 27,
+   "set": "park",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "k3",
+     "pos": [
+      -34,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 14,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -34,
+        1
+       ]
+      },
+      {
+       "f": 55,
+       "pos": [
+        26,
+        1
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#e84a6a",
+      "color2": "#f2f2ee",
+      "scale": 0.8
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       2.2,
+       7.5
+      ],
+      "target": [
+       -34,
+       2.2,
+       1
+      ]
+     },
+     {
+      "u": 0.55,
+      "pos": [
+       3.1,
+       2.3000000000000003,
+       7.5
+      ],
+      "target": [
+       -3.3999999999999986,
+       2.2,
+       1.0
+      ],
+      "ease": "easeInOutSine"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.7,
+       2.6,
+       7.5
+      ],
+      "target": [
+       31.65090909090909,
+       2.2,
+       1.0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "vfx": [
+    {
+     "type": "leaves",
+     "kind": "petal",
+     "area": [
+      -16,
+      0,
+      -14,
+      16,
+      12,
+      10
+     ],
+     "count": 45
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_pass",
+     "at": 10,
+     "gain": -6
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0009
+    }
+   }
+  },
+  {
+   "id": "05_trucks",
+   "cue": 32,
+   "set": "park",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "k5",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 34,
+       "v": "angryTalk"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#2a2a2e",
+      "color2": "#f2f2ee",
+      "scale": 0.85
+     },
+     "talk": [
+      [
+       15,
+       45
+      ]
+     ],
+     "talkStyle": "shout"
+    },
+    {
+     "character": "k9",
+     "pos": [
+      7,
+      -4
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 25,
+       "v": "catSmile"
+      }
+     ]
+    },
+    {
+     "character": "k10",
+     "pos": [
+      -7,
+      -5
+     ],
+     "yaw": 35,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 40,
+       "v": "wink"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       3.4,
+       12
+      ],
+      "target": [
+       0,
+       3.2,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.234918811771332,
+       3.356,
+       8.668948186354864
+      ],
+      "target": [
+       0,
+       3.2,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "leaves",
+     "kind": "petal",
+     "area": [
+      -16,
+      0,
+      -14,
+      16,
+      12,
+      10
+     ],
+     "count": 45
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "word": 34,
+     "gain": -6
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "06_ten",
+   "cue": 36,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "k6",
+     "pos": [
+      -36,
+      2.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 27,
+       "v": "thinking"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -36,
+        2.5
+       ]
+      },
+      {
+       "f": 71,
+       "pos": [
+        8,
+        2.5
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#e8742a",
+      "color2": "#f2f2ee",
+      "scale": 1.0
+     }
+    },
+    {
+     "character": "k8",
+     "pos": [
+      -50,
+      9.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 38,
+       "v": "neutralTalk"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -50,
+        9.5
+       ]
+      },
+      {
+       "f": 71,
+       "pos": [
+        -6,
+        9.5
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#c84ac8",
+      "color2": "#f2f2ee",
+      "scale": 1.0
+     }
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -42,
+      16.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 37,
+       "v": "proud"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -42,
+        16.5
+       ]
+      },
+      {
+       "f": 71,
+       "pos": [
+        2,
+        16.5
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidTruck",
+      "color": "#f2c42a",
+      "color2": "#f2f2ee",
+      "scale": 1.0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7,
+       6.5,
+       28
+      ],
+      "target": [
+       -2,
+       3,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.2,
+       5.8,
+       23.6
+      ],
+      "target": [
+       -2,
+       3,
+       6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 3,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 41
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "07_rule",
+   "cue": 42,
+   "set": "bridge",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       14,
+       14,
+       37
+      ],
+      "target": [
+       0,
+       4,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       16.516075450666914,
+       12.5,
+       29.012954435788615
+      ],
+      "target": [
+       0,
+       4,
+       -3
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -70,
+        0,
+        -7
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -70,
+          -7
+         ]
+        },
+        {
+         "f": 68,
+         "pos": [
+          50,
+          -7
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.5,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        60,
+        0,
+        1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          60,
+          1
+         ]
+        },
+        {
+         "f": 68,
+         "pos": [
+          -60,
+          1
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -90,
+        0,
+        1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -90,
+          1
+         ]
+        },
+        {
+         "f": 68,
+         "pos": [
+          30,
+          1
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "08_never",
+   "cue": 47,
+   "set": "bridge",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "mayor",
+     "pos": [
+      0,
+      1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 48,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 47
+      }
+     ],
+     "talk": [
+      [
+       12,
+       48
+      ]
+     ],
+     "talkStyle": "shout"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       1.6,
+       9.1
+      ],
+      "target": [
+       0,
+       5.0,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.96,
+       2.008,
+       8.187999999999999
+      ],
+      "target": [
+       0,
+       5.0,
+       1.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        40,
+        0,
+        -4.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          40,
+          -4.5
+         ]
+        },
+        {
+         "f": 54,
+         "pos": [
+          -40,
+          -4.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 50
+    },
+    {
+     "type": "pop_c",
+     "word": 50
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "09_weird",
+   "cue": 51,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 54,
+       "v": "thinking"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.8,
+       7.4
+      ],
+      "target": [
+       0,
+       4.85,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7000000000000002,
+       4.805,
+       6.66
+      ],
+      "target": [
+       0,
+       4.85,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 4,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 56,
+     "lead": 1.84,
+     "gain": -4
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "10_dad",
+   "cue": 56,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -14,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "word": 61,
+       "v": "starstruck"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14,
+        1
+       ]
+      },
+      {
+       "f": 86,
+       "pos": [
+        4,
+        1
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidTruck",
+      "color": "#3a7ac8",
+      "color2": "#f2f2ee",
+      "scale": [
+       {
+        "f": 0,
+        "v": 1.0
+       },
+       {
+        "f": 72,
+        "v": 1.9
+       }
+      ],
+      "cargo": [
+       {
+        "kind": "bags",
+        "on": "trunk",
+        "scale": 0.8
+       },
+       {
+        "kind": "tvBox",
+        "on": "hood",
+        "scale": 0.7
+       }
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.709302325581394,
+       5.5,
+       18.0
+      ],
+      "target": [
+       -9.709302325581394,
+       4.4,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.650000000000002,
+       5.5,
+       15.45
+      ],
+      "target": [
+       4.450000000000002,
+       4.4,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 5,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "loading_soft",
+     "at": 6,
+     "gain": -6
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "11_eleven",
+   "cue": 65,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.4,
+      0
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       3.8,
+       11
+      ],
+      "target": [
+       0.5,
+       3.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3764944857854542,
+       3.7119999999999997,
+       8.797934211390682
+      ],
+      "target": [
+       0.5,
+       3.4,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -1.4,
+        0,
+        0.3
+       ],
+       "yaw": 30,
+       "scale": 0.45,
+       "color": "#e8403a",
+       "color2": "#f2f2ee"
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 6,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 66
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "12_knees",
+   "cue": 67,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -12,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 71,
+       "v": "awkward"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -12,
+        1
+       ]
+      },
+      {
+       "f": 70,
+       "pos": [
+        6,
+        1
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 122
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10.385714285714286,
+       3.0,
+       9.5
+      ],
+      "target": [
+       -7.885714285714286,
+       2.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.6914285714285695,
+       3.0,
+       8.225
+      ],
+      "target": [
+       5.6914285714285695,
+       2.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 7,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "13_beep",
+   "cue": 76,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "word": 77,
+       "v": "catSmile"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       1.2,
+       7.5
+      ],
+      "target": [
+       0,
+       2.8,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.328,
+       1.392,
+       6.72
+      ],
+      "target": [
+       0,
+       2.8,
+       1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 2,
+      "f1": 12,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "word": 76,
+     "gain": -4
+    },
+    {
+     "type": "car_horn",
+     "word": 77,
+     "gain": -6
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "14_dexcar",
+   "cue": 78,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -46,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 83,
+       "v": "cheeky"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -46,
+        2
+       ]
+      },
+      {
+       "f": 66,
+       "pos": [
+        24,
+        2
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#7ad83a",
+      "color2": "#1a1a1a",
+      "len": 20,
+      "scale": 1.15
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       2.6,
+       9.5
+      ],
+      "target": [
+       -46,
+       2.8,
+       2
+      ]
+     },
+     {
+      "u": 0.55,
+      "pos": [
+       3.6,
+       2.7,
+       9.5
+      ],
+      "target": [
+       -11.0,
+       2.8,
+       2.0
+      ],
+      "ease": "easeInOutSine"
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.2,
+       3.0,
+       9.5
+      ],
+      "target": [
+       29.090909090909086,
+       2.8,
+       2.0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 8,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_pass",
+     "at": 12,
+     "gain": -4
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "15_calls",
+   "cue": 86,
+   "set": "cityStreet",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      3,
+      -1
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "cheeky"
+      },
+      {
+       "word": 88,
+       "v": "laugh"
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#7ad83a",
+      "color2": "#1a1a1a",
+      "len": 20,
+      "scale": 1.15
+     },
+     "clips": [
+      {
+       "clip": "castForward",
+       "word": 87
+      }
+     ],
+     "talk": [
+      [
+       0,
+       24
+      ]
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -6,
+      3.5
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "pout"
+      },
+      {
+       "word": 89,
+       "v": "gloomy"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.5,
+       4.6,
+       17
+      ],
+      "target": [
+       -1.5,
+       3.6,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.080346980873658,
+       4.38,
+       13.684210554141352
+      ],
+      "target": [
+       -1.5,
+       3.6,
+       1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 9,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 89
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.001,
+     "pulls": [
+      {
+       "f": 16,
+       "target": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "16_everyone",
+   "cue": 90,
+   "set": "park",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8e2ee",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      2.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "word": 92,
+       "v": "holdingTears"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100
+     },
+     "faceFx": [
+      {
+       "type": "gloom",
+       "f": 6
+      }
+     ]
+    },
+    {
+     "character": "k0",
+     "pos": [
+      -10,
+      -3
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 22,
+       "v": "cheeky"
+      },
+      {
+       "f": 44,
+       "v": "wink"
+      }
+     ]
+    },
+    {
+     "character": "k2",
+     "pos": [
+      -5,
+      -6.5
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 33,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5,
+      -6.5
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 31,
+       "v": "grin"
+      }
+     ]
+    },
+    {
+     "character": "k8",
+     "pos": [
+      10,
+      -3
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "cheeky"
+      },
+      {
+       "f": 38,
+       "v": "eyesClosedTalk"
+      }
+     ]
+    },
+    {
+     "character": "k11",
+     "pos": [
+      0,
+      -10
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 36,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6.5,
+       15
+      ],
+      "target": [
+       0,
+       3.6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.8,
+       5.775,
+       11.25
+      ],
+      "target": [
+       0,
+       3.6,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "leaves",
+     "kind": "petal",
+     "area": [
+      -16,
+      0,
+      -14,
+      16,
+      12,
+      10
+     ],
+     "count": 45
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kids_laugh",
+     "at": 0,
+     "gain": -8
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0009
+    }
+   }
+  },
+  {
+   "id": "17_always",
+   "cue": 95,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -3.0,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "suitcase",
+      "scale": 0.45,
+      "color": "#a83a5a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      3.8,
+      0.5
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.4,
+       12.0
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5567696375535263,
+       4.312,
+       9.37276674902944
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -0.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -10,
+      1,
+      -10,
+      10,
+      10,
+      8
+     ],
+     "count": 140,
+     "color": "#ffe8c0",
+     "size": 0.08
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "18_quote",
+   "cue": 100,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -2.6,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 103,
+       "v": "wink"
+      },
+      {
+       "word": 104,
+       "v": "dotSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "suitcase",
+      "scale": 0.45,
+      "color": "#a83a5a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ],
+     "talk": [
+      [
+       0,
+       41
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.3999999999999999,
+       4.8,
+       6.6
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.376,
+       4.784,
+       5.992
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -10,
+      1,
+      -10,
+      10,
+      10,
+      8
+     ],
+     "count": 140,
+     "color": "#ffe8c0",
+     "size": 0.08
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "19_market",
+   "cue": 105,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "k6",
+     "pos": [
+      -30,
+      3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 27,
+       "v": "mouthSmall"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -30,
+        3
+       ]
+      },
+      {
+       "f": 80,
+       "pos": [
+        30,
+        3
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#e8742a",
+      "color2": "#f2f2ee",
+      "scale": 1.2,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -6,
+       9,
+       20
+      ],
+      "target": [
+       8,
+       5,
+       -6
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -6,
+       9,
+       20
+      ],
+      "target": [
+       0,
+       5,
+       -6
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.6,
+       8.2,
+       14.8
+      ],
+      "target": [
+       0,
+       5,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -15,
+        0,
+        -8
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 1.6,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk",
+         "scale": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        14,
+        0,
+        -8.5
+       ],
+       "yaw": -90,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.4,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.2,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -50,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -50,
+          -14
+         ]
+        },
+        {
+         "f": 110,
+         "pos": [
+          40,
+          -14
+         ]
+        }
+       ],
+       "lights": true,
+       "scale": 1.3,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ],
+       "color": "#c84ac8"
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -20,
+      26,
+      -16
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 10,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    },
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -30,
+      -6,
+      30,
+      -3
+     ],
+     "facing": 0,
+     "mood": "laugh",
+     "seed": 11,
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "gain": -16
+    },
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "20_filled",
+   "cue": 110,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -3,
+      1
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 21,
+       "v": "catSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "tvBox",
+      "scale": 0.45
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    },
+    {
+     "character": "k2",
+     "pos": [
+      5,
+      -1
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 33,
+       "v": "grin"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "bags",
+      "scale": 0.5
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       4.4,
+       13
+      ],
+      "target": [
+       0.5,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0436576205058932,
+       4.268000000000001,
+       10.392287351284406
+      ],
+      "target": [
+       0.5,
+       3.8,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -15,
+        0,
+        -8
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 1.6,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk",
+         "scale": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        14,
+        0,
+        -8.5
+       ],
+       "yaw": -90,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.4,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.2,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -50,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -50,
+          -14
+         ]
+        },
+        {
+         "f": 110,
+         "pos": [
+          40,
+          -14
+         ]
+        }
+       ],
+       "lights": true,
+       "scale": 1.3,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ],
+       "color": "#c84ac8"
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -9,
+      26,
+      -5
+     ],
+     "facing": 0,
+     "mood": "laugh",
+     "seed": 12,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "21_pizza",
+   "cue": 114,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      4.0,
+      3.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 28,
+       "v": "catSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       6.0,
+       13.5
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7464368548690068,
+       5.736,
+       12.192058812444781
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 17,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        0,
+        0,
+        -1
+       ],
+       "yaw": 70,
+       "scale": 1.5,
+       "color": "#3a7ac8",
+       "lights": true,
+       "cargo": []
+      },
+      {
+       "kind": "pizzaBoxes",
+       "pos": [
+        -0.6,
+        0,
+        -1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -0.6,
+          9,
+          -1.6
+         ]
+        },
+        {
+         "f": 7,
+         "pos": [
+          -0.6,
+          3.0,
+          -1.6
+         ]
+        }
+       ],
+       "scale": 1.3
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -14,
+      26,
+      -10
+     ],
+     "facing": 0,
+     "mood": "laugh",
+     "seed": 127,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud_pile",
+     "at": 7,
+     "gain": -8
+    },
+    {
+     "type": "pop_b",
+     "word": 114
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      3.6,
+      -1
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "22_lamps",
+   "cue": 115,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      4.0,
+      3.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 14,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       6.0,
+       13.5
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7464368548690068,
+       5.736,
+       12.192058812444781
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 17,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        0,
+        0,
+        -1
+       ],
+       "yaw": 70,
+       "scale": 1.5,
+       "color": "#3a7ac8",
+       "lights": true,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "pos": [
+          0.8,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "floorLamp",
+       "pos": [
+        -0.6,
+        0,
+        -1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -0.6,
+          9,
+          -1.6
+         ]
+        },
+        {
+         "f": 7,
+         "pos": [
+          -0.6,
+          3.0,
+          -1.6
+         ]
+        }
+       ],
+       "scale": 1.3
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -14,
+      26,
+      -10
+     ],
+     "facing": 0,
+     "mood": "laugh",
+     "seed": 128,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud_pile",
+     "at": 7,
+     "gain": -8
+    },
+    {
+     "type": "pop_c",
+     "word": 115
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      3.6,
+      -1
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "23_sofa",
+   "cue": 116,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      4.0,
+      3.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 21,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       6.0,
+       13.5
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7464368548690068,
+       5.736,
+       12.192058812444781
+      ],
+      "target": [
+       1.6,
+       3.8,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 17,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        0,
+        0,
+        -1
+       ],
+       "yaw": 70,
+       "scale": 1.5,
+       "color": "#3a7ac8",
+       "lights": true,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "pos": [
+          1.4,
+          0,
+          0.6
+         ]
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.6
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "sofa",
+       "pos": [
+        -0.6,
+        0,
+        -1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -0.6,
+          9,
+          -1.6
+         ]
+        },
+        {
+         "f": 7,
+         "pos": [
+          -0.6,
+          3.0,
+          -1.6
+         ]
+        }
+       ],
+       "scale": 1.15
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -14,
+      26,
+      -10
+     ],
+     "facing": 0,
+     "mood": "laugh",
+     "seed": 129,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud_pile",
+     "at": 7,
+     "gain": -8
+    },
+    {
+     "type": "pop_soft",
+     "word": 116
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      3.6,
+      -1
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "24_grew",
+   "cue": 119,
+   "set": "cityStreet",
+   "setParams": {
+    "night": true,
+    "market": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "word": 121,
+       "v": "shocked"
+      }
+     ],
+     "look": [
+      0,
+      -0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       1.2,
+       15
+      ],
+      "target": [
+       0,
+       5.5,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0,
+       2.83,
+       14.1
+      ],
+      "target": [
+       0,
+       5.5,
+       6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -8,
+      9,
+      -1
+     ],
+     "color": "#ffc070",
+     "intensity": 40,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      9,
+      9,
+      -2
+     ],
+     "color": "#ffb070",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -9,
+        0,
+        -4
+       ],
+       "yaw": 80,
+       "color": "#3a7ac8",
+       "lights": true,
+       "grow": [
+        {
+         "f": 0,
+         "v": 1.4
+        },
+        {
+         "f": 49,
+         "v": 2.8
+        }
+       ],
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        9,
+        0,
+        -3
+       ],
+       "yaw": -100,
+       "color": "#e84a6a",
+       "lights": true,
+       "grow": [
+        {
+         "f": 0,
+         "v": 1.2
+        },
+        {
+         "f": 49,
+         "v": 2.6
+        }
+       ],
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 14,
+     "area": [
+      -26,
+      -14,
+      26,
+      -10
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 20,
+     "walk": 0.3,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "loading_anim",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "25_jam",
+   "cue": 124,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8,
+       16,
+       28
+      ],
+      "target": [
+       -2,
+       3,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2400521089142527,
+       13.66,
+       22.749893184387517
+      ],
+      "target": [
+       -2,
+       3,
+       -6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "car_horn",
+     "at": 18,
+     "gain": -12
+    },
+    {
+     "type": "car_horn",
+     "at": 40,
+     "gain": -14
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "26_fever",
+   "cue": 132,
+   "set": "bedroom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "sis",
+     "pos": [
+      0.5,
+      -6
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sleepy"
+      },
+      {
+       "word": 138,
+       "v": "holdingTears"
+      }
+     ],
+     "faceFx": [
+      {
+       "type": "sweat"
+      },
+      {
+       "type": "blush"
+      }
+     ],
+     "idle": true
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -5,
+      -3
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 21,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       4.4,
+       7
+      ],
+      "target": [
+       -1,
+       4.0,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.8474784122230623,
+       4.312,
+       4.051799085923396
+      ],
+      "target": [
+       -1,
+       4.0,
+       -5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -4.6,
+      4,
+      -12
+     ],
+     "color": "#ffb468",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      5
+     ],
+     "target": [
+      0,
+      4.4,
+      -4
+     ],
+     "color": "#ffe2c0",
+     "intensity": 110,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -10,
+      1,
+      -10,
+      10,
+      10,
+      8
+     ],
+     "count": 140,
+     "color": "#ffd8b0",
+     "size": 0.08
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "27_doctor",
+   "cue": 139,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "doctor",
+     "pos": [
+      0,
+      1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 144,
+       "v": "nervous"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "suitcase",
+      "scale": 0.4,
+      "color": "#e8e8e8"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.4,
+       9.1
+      ],
+      "target": [
+       0,
+       4.2,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0052180443904277,
+       4.376,
+       8.468420243012893
+      ],
+      "target": [
+       0,
+       4.2,
+       1.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "28_honked",
+   "cue": 146,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 147,
+       "v": "fuming"
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#7ad83a",
+      "color2": "#1a1a1a",
+      "len": 20,
+      "scale": 1.15,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       4.4,
+       8
+      ],
+      "target": [
+       0.5,
+       3.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.95,
+       4.300000000000001,
+       7.2
+      ],
+      "target": [
+       0.5,
+       3.4,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "word": 147,
+     "gain": -4
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "29_honk",
+   "cue": 148,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#7ad83a",
+      "color2": "#1a1a1a",
+      "len": 20,
+      "scale": 1.15,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       1.4,
+       7
+      ],
+      "target": [
+       2.5,
+       3.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.18,
+       1.5919999999999999,
+       6.16
+      ],
+      "target": [
+       2.5,
+       3.0,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.9,
+       0.9
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_horn",
+     "at": 0
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "30_nothing",
+   "cue": 149,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6,
+       24
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.8,
+       5.88,
+       22.2
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.15
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "31_pushed",
+   "cue": 150,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "busdriver",
+     "pos": [
+      -2.2,
+      3.6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "fuming"
+      },
+      {
+       "word": 152,
+       "v": "angryTalk"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.2,
+        3.6
+       ]
+      },
+      {
+       "f": 41,
+       "pos": [
+        -2.2,
+        3.1
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 150
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5,
+       4.4,
+       9
+      ],
+      "target": [
+       -2,
+       3.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.428931281385216,
+       4.224,
+       8.325169381508095
+      ],
+      "target": [
+       -2,
+       3.6,
+       2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -2.2,
+        0,
+        -1.2
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "32_crunch",
+   "cue": 154,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       7.5,
+       9.2
+      ],
+      "target": [
+       3,
+       2.2,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.25,
+       6.705,
+       7.369999999999999
+      ],
+      "target": [
+       3,
+       2.2,
+       -3
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       1.0,
+       1.0
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -3.5,
+        0,
+        -3
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.6
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        9.5,
+        0,
+        -3.2
+       ],
+       "yaw": -90,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 1.6
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "at": 0
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "33_mayor",
+   "cue": 155,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "mayor",
+     "pos": [
+      0,
+      1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 158,
+       "v": "fuming"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 157
+      }
+     ],
+     "talk": [
+      [
+       10,
+       67
+      ]
+     ],
+     "talkStyle": "shout"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       1.6,
+       9.1
+      ],
+      "target": [
+       0,
+       5.0,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.12,
+       2.008,
+       8.187999999999999
+      ],
+      "target": [
+       0,
+       5.0,
+       1.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "34_bumped",
+   "cue": 161,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       9,
+       20
+      ],
+      "target": [
+       0,
+       3,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.6000000000000005,
+       8.4,
+       17.4
+      ],
+      "target": [
+       0,
+       3,
+       -6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 8,
+      "f1": 18,
+      "ampDeg": [
+       0.7,
+       0.7
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -10,
+        0,
+        -5
+       ],
+       "yaw": 90,
+       "color": "#3a7ac8",
+       "scale": 2.6,
+       "lights": true,
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -10,
+          -5
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 8,
+         "pos": [
+          -11.4,
+          -5
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 12,
+         "pos": [
+          -11.0,
+          -5
+         ],
+         "yaw": 90
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        10,
+        0,
+        -4
+       ],
+       "yaw": 90,
+       "color": "#7ad83a",
+       "scale": 2.2,
+       "lights": true,
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          10,
+          -4
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 8,
+         "pos": [
+          8.6,
+          -4
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 12,
+         "pos": [
+          9.0,
+          -4
+         ],
+         "yaw": 90
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        0,
+        0,
+        -11
+       ],
+       "yaw": 90,
+       "color": "#e84a6a",
+       "scale": 2.8,
+       "lights": true,
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          0,
+          -11
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 8,
+         "pos": [
+          -1.4,
+          -11
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 12,
+         "pos": [
+          -1.0,
+          -11
+         ],
+         "yaw": 90
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        22,
+        0,
+        -10
+       ],
+       "yaw": 90,
+       "color": "#f2b818",
+       "scale": 3.0,
+       "lights": true,
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          22,
+          -10
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 8,
+         "pos": [
+          20.6,
+          -10
+         ],
+         "yaw": 90
+        },
+        {
+         "f": 12,
+         "pos": [
+          21.0,
+          -10
+         ],
+         "yaw": 90
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "at": 8,
+     "gain": -4
+    },
+    {
+     "type": "crowd_panic",
+     "at": 6,
+     "gain": -14
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "35_understood",
+   "cue": 163,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 164,
+       "v": "thinking"
+      },
+      {
+       "word": 166,
+       "v": "surprised"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.8,
+       3.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.2,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.504,
+       3.376,
+       8.335999999999999
+      ],
+      "target": [
+       0,
+       3.2,
+       2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 166
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "36_knowsbest",
+   "cue": 167,
+   "set": "livingRoom",
+   "setParams": {
+    "night": true
+   },
+   "look": "INTERIOR_CANDLE",
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -2.6,
+      -1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 170,
+       "v": "wink"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "suitcase",
+      "scale": 0.45,
+      "color": "#a83a5a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.1,
+       4.8,
+       6.6
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.1499999999999995,
+       4.779999999999999,
+       5.84
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      6.5,
+      -6
+     ],
+     "color": "#ffb468",
+     "intensity": 34,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      7.5,
+      7.5,
+      -9
+     ],
+     "color": "#ffb468",
+     "intensity": 26,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      7
+     ],
+     "target": [
+      0,
+      4.4,
+      -2
+     ],
+     "color": "#ffe2c0",
+     "intensity": 120,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -10,
+      1,
+      -10,
+      10,
+      10,
+      8
+     ],
+     "count": 140,
+     "color": "#ffe8c0",
+     "size": 0.08
+    }
+   ],
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 0,
+     "gain": -4
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    },
+    "saturation": 0.7
+   }
+  },
+  {
+   "id": "37_dontgrow",
+   "cue": 172,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       3.0,
+       8
+      ],
+      "target": [
+       -10,
+       6,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.306095066070167,
+       3.6,
+       6.639375685108236
+      ],
+      "target": [
+       -10,
+       6,
+       -5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "38_carry",
+   "cue": 177,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       7.0,
+       0
+      ],
+      "target": [
+       -1,
+       5.5,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       8.625,
+       -2.5
+      ],
+      "target": [
+       -1,
+       5.5,
+       -10
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 182
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -1,
+      6,
+      -10
+     ],
+     "aperture": 0.0014
+    }
+   }
+  },
+  {
+   "id": "39_onlyme",
+   "cue": 183,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 186,
+       "v": "determined"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       1.0,
+       9
+      ],
+      "target": [
+       0.5,
+       2.8,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.06,
+       1.216,
+       8.16
+      ],
+      "target": [
+       0.5,
+       2.8,
+       2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "word": 189,
+     "lead": 2.31,
+     "gain": -4
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "40_under",
+   "cue": 189,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -8,
+      7
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "deadpan"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        7
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        -8,
+        -14
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       0.9,
+       9.2
+      ],
+      "target": [
+       -6,
+       2.2,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.1,
+       1.03,
+       9.1
+      ],
+      "target": [
+       -6,
+       2.2,
+       1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -8,
+        0,
+        -3
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 5.6
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 4
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "41_oversofa",
+   "cue": 194,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -9,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 21,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -9,
+        2
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        9,
+        2
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     },
+     "lift": [
+      {
+       "f": 0,
+       "y": 0
+      },
+      {
+       "f": 11,
+       "y": 2.2
+      },
+      {
+       "f": 17,
+       "y": 2.2
+      },
+      {
+       "f": 24,
+       "y": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.045454545454545,
+       3.2,
+       9.2
+      ],
+      "target": [
+       -5.045454545454545,
+       3.0,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.204545454545454,
+       3.2,
+       9.2
+      ],
+      "target": [
+       8.004545454545454,
+       3.0,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "sofa",
+       "pos": [
+        0,
+        0,
+        2
+       ],
+       "yaw": 90,
+       "scale": 1.3,
+       "color": "#c86a4a"
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 11
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "42_wheels",
+   "cue": 197,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -14,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 199,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14,
+        1
+       ]
+      },
+      {
+       "f": 11,
+       "pos": [
+        -6,
+        3
+       ]
+      },
+      {
+       "f": 23,
+       "pos": [
+        2,
+        0
+       ]
+      },
+      {
+       "f": 39,
+       "pos": [
+        10,
+        2
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -12.1,
+       4.2,
+       9.2
+      ],
+      "target": [
+       -9.6,
+       3.6,
+       1.1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.32,
+       4.2,
+       9.2
+      ],
+      "target": [
+       9.32,
+       3.6,
+       1.53
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.6
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -5,
+        0,
+        -9
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.4
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        10,
+        0,
+        -9
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.4
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        24,
+        0,
+        -4
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 1.6
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 6
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "43_zoom",
+   "cue": 200,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -34,
+      1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "f": 14,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -34,
+        1
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        26,
+        1
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       2.0,
+       6.5
+      ],
+      "target": [
+       -34,
+       2.0,
+       1
+      ]
+     },
+     {
+      "u": 0.55,
+      "pos": [
+       3.1,
+       2.1,
+       6.5
+      ],
+      "target": [
+       -5.1249999999999964,
+       2.0,
+       1.0
+      ],
+      "ease": "easeInOutSine"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.7,
+       2.4,
+       6.5
+      ],
+      "target": [
+       27.95,
+       2.0,
+       1.0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "car_pass",
+     "at": 2,
+     "gain": -4
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0009
+    }
+   }
+  },
+  {
+   "id": "44_roof",
+   "cue": 201,
+   "set": "bridge",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a88",
+      "ground": "#3a2418",
+      "intensity": 0.75
+     },
+     "key": {
+      "color": "#ffd0a0",
+      "intensity": 1.3,
+      "from": [
+       -0.45,
+       0.7,
+       0.55
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -16,
+      2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "word": 205,
+       "v": "catSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -16,
+        2
+       ]
+      },
+      {
+       "f": 58,
+       "pos": [
+        8,
+        2
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100,
+      "lights": true
+     }
+    },
+    {
+     "character": "doctor",
+     "pos": [
+      -17.7,
+      2
+     ],
+     "yaw": 270,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "word": 206,
+       "v": "awkward"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -17.7,
+        2
+       ]
+      },
+      {
+       "f": 58,
+       "pos": [
+        6.3,
+        2
+       ]
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "suitcase",
+      "scale": 0.4,
+      "color": "#e8e8e8"
+     },
+     "clips": [
+      {
+       "clip": "sit",
+       "at": -1
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": -0.55
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8.120689655172413,
+       3.2,
+       9.2
+      ],
+      "target": [
+       -10.620689655172413,
+       2.6,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.131034482758622,
+       3.2,
+       9.2
+      ],
+      "target": [
+       7.131034482758621,
+       2.6,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      8,
+      3
+     ],
+     "color": "#ffc070",
+     "intensity": 36,
+     "flicker": 0.08
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      8,
+      -6
+     ],
+     "color": "#ffb070",
+     "intensity": 30,
+     "flicker": 0.08
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      8.5,
+      9
+     ],
+     "target": [
+      0,
+      4.4,
+      0
+     ],
+     "color": "#ffd6a8",
+     "intensity": 130,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidTruck",
+       "pos": [
+        -13,
+        0,
+        -11.5
+       ],
+       "yaw": 90,
+       "lights": true,
+       "color": "#3a7ac8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "sofa",
+         "on": "trunk"
+        },
+        {
+         "kind": "floorLamp",
+         "on": "trunk",
+         "pos": [
+          1.6,
+          0,
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        9,
+        0,
+        -5.8
+       ],
+       "yaw": -80,
+       "lights": true,
+       "color": "#7ad83a",
+       "scale": 1.6,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -8,
+        0,
+        -5.5
+       ],
+       "yaw": 100,
+       "lights": true,
+       "color": "#e84a6a",
+       "scale": 1.8,
+       "cargo": [
+        {
+         "kind": "pizzaBoxes",
+         "on": "trunk",
+         "scale": 1.4
+        },
+        {
+         "kind": "bags",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        2,
+        0,
+        -11.8
+       ],
+       "yaw": 95,
+       "lights": true,
+       "color": "#4ab8c8",
+       "scale": 2.0,
+       "cargo": [
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        17,
+        0,
+        -11.5
+       ],
+       "yaw": -95,
+       "lights": true,
+       "color": "#f2b818",
+       "scale": 2.2,
+       "len": 14,
+       "cargo": [
+        {
+         "kind": "boxes",
+         "on": "trunk"
+        },
+        {
+         "kind": "plant",
+         "on": "hood"
+        }
+       ]
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -25,
+        0,
+        -6
+       ],
+       "yaw": 80,
+       "lights": true,
+       "color": "#c84ac8",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "suitcase",
+         "on": "trunk"
+        }
+       ]
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        26,
+        0,
+        -6
+       ],
+       "yaw": -85,
+       "lights": true,
+       "color": "#e8742a",
+       "scale": 1.7,
+       "cargo": [
+        {
+         "kind": "bags",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "motes",
+     "area": [
+      -14,
+      1,
+      -12,
+      14,
+      12,
+      10
+     ],
+     "count": 170,
+     "color": "#ffc888",
+     "size": 0.11
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 207
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "45_fine",
+   "cue": 208,
+   "set": "bedroom",
+   "look": "INTERIOR_SUNBEAM",
+   "actors": [
+    {
+     "character": "sis",
+     "pos": [
+      0.5,
+      -6
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 213,
+       "v": "starstruck"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -5.2,
+      -3
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "crying"
+      },
+      {
+       "word": 212,
+       "v": "bigHappy"
+      }
+     ],
+     "faceFx": [
+      {
+       "type": "tears"
+      }
+     ]
+    },
+    {
+     "character": "doctor",
+     "pos": [
+      6,
+      -3
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.3,
+       4.4,
+       9.5
+      ],
+      "target": [
+       0.3,
+       4.0,
+       -4.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.05993800542383476,
+       4.312,
+       6.524991820053723
+      ],
+      "target": [
+       0.3,
+       4.0,
+       -4.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -10,
+      1,
+      -10,
+      10,
+      10,
+      8
+     ],
+     "count": 140,
+     "color": "#fff0d0",
+     "size": 0.08
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "46_giveaway",
+   "cue": 214,
+   "set": "cityStreet",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      1.5,
+      1
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 220,
+       "v": "grin"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "pizzaBoxes",
+      "scale": 0.4
+     },
+     "clips": [
+      {
+       "clip": "handOver",
+       "word": 216
+      },
+      {
+       "clip": "handOver",
+       "word": 220
+      }
+     ]
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -4.5,
+      3
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 44,
+       "v": "grin"
+      },
+      {
+       "f": 80,
+       "v": "inLove"
+      }
+     ]
+    },
+    {
+     "character": "k9",
+     "pos": [
+      -2,
+      6.5
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 25,
+       "v": "proud"
+      },
+      {
+       "f": 50,
+       "v": "grin"
+      },
+      {
+       "f": 75,
+       "v": "dotSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "plant",
+      "scale": 0.4
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       4.4,
+       16
+      ],
+      "target": [
+       0,
+       3.8,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.14370139685067906,
+       4.268000000000001,
+       12.930840285099082
+      ],
+      "target": [
+       0,
+       3.8,
+       1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidRacer",
+       "pos": [
+        7.5,
+        0,
+        -2
+       ],
+       "yaw": -90,
+       "color": "#7ad83a",
+       "color2": "#1a1a1a",
+       "len": 20,
+       "grow": [
+        {
+         "f": 0,
+         "v": 1.15
+        },
+        {
+         "f": 90,
+         "v": 0.6
+        }
+       ],
+       "cargo": [
+        {
+         "kind": "tvBox",
+         "on": "trunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "relief",
+     "seed": 14,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "money",
+     "word": 220,
+     "gain": -8
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "47_light",
+   "cue": 223,
+   "set": "cityStreet",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "k0",
+     "pos": [
+      -30,
+      3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 22,
+       "v": "crying"
+      },
+      {
+       "f": 44,
+       "v": "inLove"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -30,
+        3
+       ]
+      },
+      {
+       "f": 75,
+       "pos": [
+        10,
+        3
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#2a8ae8",
+      "color2": "#f2f2ee",
+      "scale": 0.7,
+      "cargo": [
+       {
+        "kind": "bags",
+        "on": "trunk",
+        "scale": 0.4
+       }
+      ]
+     }
+    },
+    {
+     "character": "k6",
+     "pos": [
+      30,
+      8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 27,
+       "v": "proud"
+      },
+      {
+       "f": 51,
+       "v": "grin"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        30,
+        8
+       ]
+      },
+      {
+       "f": 75,
+       "pos": [
+        -10,
+        8
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#e8742a",
+      "color2": "#f2f2ee",
+      "scale": 0.7,
+      "cargo": [
+       {
+        "kind": "bags",
+        "on": "trunk",
+        "scale": 0.4
+       }
+      ]
+     }
+    },
+    {
+     "character": "k11",
+     "pos": [
+      -40,
+      13
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "catSmile"
+      },
+      {
+       "f": 36,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -40,
+        13
+       ]
+      },
+      {
+       "f": 75,
+       "pos": [
+        4,
+        13
+       ]
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#3a6a3a",
+      "color2": "#f2f2ee",
+      "scale": 0.7,
+      "cargo": [
+       {
+        "kind": "bags",
+        "on": "trunk",
+        "scale": 0.4
+       }
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4,
+       7,
+       30
+      ],
+      "target": [
+       0,
+       3,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.1755235704395282,
+       6.2,
+       25.42931147352734
+      ],
+      "target": [
+       0,
+       3,
+       6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "relief",
+     "seed": 15,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "48_clearer",
+   "cue": 229,
+   "set": "bridge",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -14,
+       12,
+       37
+      ],
+      "target": [
+       0,
+       4,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -16.516075450666914,
+       10.8,
+       29.012954435788615
+      ],
+      "target": [
+       0,
+       4,
+       -3
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -60,
+        0,
+        -7
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -7
+         ]
+        },
+        {
+         "f": 76,
+         "pos": [
+          60,
+          -7
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 0.8,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        60,
+        0,
+        1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          60,
+          1
+         ]
+        },
+        {
+         "f": 76,
+         "pos": [
+          -60,
+          1
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 0.7,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -80,
+        0,
+        1
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -80,
+          1
+         ]
+        },
+        {
+         "f": 76,
+         "pos": [
+          40,
+          1
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 0.7,
+       "color": "#4ab86a"
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "kind": "petal",
+     "area": [
+      -16,
+      0,
+      -14,
+      16,
+      12,
+      10
+     ],
+     "count": 45
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "49_faster",
+   "cue": 235,
+   "set": "cityStreet",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      3.6,
+      1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 241,
+       "v": "cheeky"
+      }
+     ],
+     "drive": {
+      "kind": "kidRacer",
+      "color": "#7ad83a",
+      "color2": "#1a1a1a",
+      "len": 9,
+      "scale": 0.45,
+      "legs": 100
+     },
+     "talk": [
+      [
+       0,
+       67
+      ]
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3.6,
+      1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 242,
+       "v": "deadpan"
+      }
+     ],
+     "drive": {
+      "kind": "kidCar",
+      "color": "#e8403a",
+      "color2": "#f2f2ee",
+      "scale": 0.45,
+      "legs": 100
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       3.6,
+       16
+      ],
+      "target": [
+       0,
+       3.0,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1400000000000001,
+       3.5100000000000002,
+       13.75
+      ],
+      "target": [
+       0,
+       3.0,
+       1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "kidCar",
+       "pos": [
+        -40,
+        0,
+        -8
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -40,
+          -8
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          40,
+          -8
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.3,
+       "color": "#3a8ae8"
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        38,
+        0,
+        -14
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          38,
+          -14
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          -38,
+          -14
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.6,
+       "color": "#e8742a"
+      },
+      {
+       "kind": "kidRacer",
+       "pos": [
+        -60,
+        0,
+        -15.5
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -60,
+          -15.5
+         ]
+        },
+        {
+         "f": 90,
+         "pos": [
+          30,
+          -15.5
+         ]
+        }
+       ],
+       "lights": false,
+       "scale": 1.1,
+       "color": "#c84ac8"
+      },
+      {
+       "kind": "kidCar",
+       "pos": [
+        -18,
+        0,
+        -6.5
+       ],
+       "yaw": 90,
+       "lights": false,
+       "color": "#4ab86a",
+       "scale": 1.2
+      },
+      {
+       "kind": "kidTruck",
+       "pos": [
+        21,
+        0,
+        -6.8
+       ],
+       "yaw": -90,
+       "lights": false,
+       "color": "#f2c42a",
+       "scale": 1.4
+      }
+     ]
+    },
+    {
+     "type": "leaves",
+     "area": [
+      -18,
+      0,
+      -16,
+      18,
+      14,
+      12
+     ],
+     "count": 55
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 16,
+     "area": [
+      -34,
+      -26,
+      34,
+      -21.5
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 16,
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 243
+    },
+    {
+     "type": "city_traffic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0008
+    }
+   }
+  }
+ ]
+}
