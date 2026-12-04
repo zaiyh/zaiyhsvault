@@ -3,27 +3,31 @@
   [
    "dex",
    "mirrors"
+  ],
+  [
+   "dex",
+   "set"
   ]
  ],
- "12_bus": [
+ "13_bus": [
   [
    "mirrors",
    "schoolBus"
   ]
  ],
- "15_glasses": [
+ "17_glasses": [
   [
    "lunchlady2",
    "mirrors"
   ]
  ],
- "17_bea": [
+ "20_bea": [
   [
    "bea",
    "set"
   ]
  ],
- "21_dive": [
+ "26_dive": [
   [
    "dex",
    "bea"
@@ -33,7 +37,7 @@
    "set"
   ]
  ],
- "22_caught": [
+ "27_caught": [
   [
    "dex",
    "bea"

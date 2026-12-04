@@ -1,4 +1,4 @@
-"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
+"""Writes story.json for "mirror" (v2 script; draft 13 = the faster read, ~50 s, 33 shots). One line per shot, with the word it starts on.
 usage (studio folder): python3 projects/mirror/make_story.py && npx tsx scripts/build-video.ts projects/mirror
 then the clipping check: npx tsx scripts/collide_check.ts projects/mirror/final.json --allow projects/mirror/touch_ok.json
 
@@ -156,7 +156,7 @@ S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False, faces=[
       {"f": 0, "pos": [12.2, 5.6, -2.5], "target": [9.5, 5.2, -13.7]}, {"f": GX - 1, "pos": [12.0, 5.55, -3.4], "target": [9.5, 5.2, -13.7], "ease": "linear"},
       {"f": GX, "pos": [14.6, 6.2, -2.6], "target": [8.9, 4.3, -10.4]}, {"u": 1, "pos": [14.9, 6.3, -2.1], "target": [8.9, 4.3, -10.4], "ease": "linear"}]},
   vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)],
-  touch=[["dex", "mirrors"]],
+  touch=[["dex", "mirrors"], ["dex", "set"]],     # the double bursts out of the mirror on the wall (the plot)
   sfx=[{"type": WR + "riser_03", "at": GX, "lead": 4.79, "gain": 4.5}, {"type": "whoosh_air", "at": GX - 2}, {"type": "glass_shimmer", "at": GX, "gain": -4}])
 S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
   cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25,
@@ -174,6 +174,8 @@ S("toaster", 42, "kitchen", [],
 GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)        # sees Grandma and her mirror together
 S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])
+S("fortyyears", 50, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], cam([12.6, 4.7, -0.5], [7.4, 5.0, 4.6], push=0.06, fov=44),          # faster cut (draft 13): Grandma's deadpan face
+  vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)], pop=51)
 S("soup", 53, "kitchen", [A("grandma", -3, -4.6, 0, "dotSmile", clips=[("handOver", 0)], faces=[(56, "smug")], prop="item", item={"kind": "fork", "scale": 1.6})],     # soup, with a fork
   med(-3, -3, side=1.5, dist=10, h=5.0, ty=3.8, push=0.15), vfx=[OBJ({"kind": "kitchenTable", "pos": [-3, 0, -2.2]}),
   OBJ({"kind": "soup", "pos": [-3, 2.64, -2.2], "scale": 1.3})], pop=58)
@@ -191,22 +193,29 @@ S("puddle", 70, "street", [DEX(0, 1.2, 0, "worried", inMirror=False, look=[0, 0.
   cam([0.2, 1.2, 5.5], [0.4, 3.0, 13.5], push=0.05, fov=56), vfx=[MIRRORS({"pos": [0.2, 0.06, 7], "size": [5, 4], "rotX": -90, "kind": "puddle"})], pop=75)
 S("home", 76, "street", [DEX(0, 2, -60, "worried", look=[-0.04, 0])], wide(-6, -6, side=8, dist=20, h=6, ty=5, push=0.15), sfx=[{"type": "whoosh_quick", "word": 76}])
 LENS = lambda x: {"pos": [x, 4.57, -5.6], "size": [0.34, 0.26], "kind": "lens", "frame": "#c83a5a"}
-S("glasses", 78, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.2, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
+S("lunchline", 78, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.2, 180, "worried")],      # faster cut (draft 13): the lunch line from the side
+  cam([0, 4.4, -6.2], [2.2, 5.6, 6.5], push=0.12, fov=46), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"})])
+S("glasses", 82, "lunch", [A("lunchlady2", 0, -6.2, 0, "neutralTalk"), DEX(0, 0.2, 180, "worried", inMirror=False), REFL(1, face="sobbing", clips=[("cry", 0)])],
   cam([0, 4.6, -5.7], [0.2, 4.8, -2.0], push=0.04, fov=44, hh=0.15), vfx=[PROPS({"shape": "box", "pos": [0, 1.6, -4.2], "size": [9, 3.2, 1.6], "color": "#b8bcc4"}),
   MIRRORS(LENS(-0.25), LENS(0.25))], pop=85, touch=[["lunchlady2", "mirrors"]])
 S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 2]}, {"u": 1, "pos": [8, 2]}], clips=[("runLeaning", -100)])],
   cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14))     # the whip adds its own whoosh
 
 # ================================================================ 4. Bea and the dive (88-129)
-S("bea", 88, "hall", [A("bea", 7.5, -5, None, "happyArcs", scale=0.5, clips=[("crawl", -100)],     # crawls to the stairs and up the first two steps
-       path=[{"f": 0, "pos": [7.5, -5]}, {"f": 76, "pos": [4.4, -9.6]}, {"f": 88, "pos": [2.6, -11.0]}, {"f": 104, "pos": [1.5, -11.2]}],
-       lift=LIFT((0, 0), (76, 0), (84, 0.75), (94, 0.75), (100, 1.5)))],
+S("athome", 88, "hall", [DEX(-9, 2, None, "determined", path=[{"u": 0, "pos": [-9, 2]}, {"u": 1, "pos": [-4, -1]}], clips=[("runLeaning", -100)])],   # faster cut (draft 13)
+  cam([-5, 4.0, -1], [-15.5, 6.2, 13], push=0.12, fov=50))
+S("bea", 90, "hall", [A("bea", 6.07, -7.12, None, "happyArcs", scale=0.5, clips=[("crawl", -100)],     # crawls to the stairs and up the first two steps
+       path=[{"f": 0, "pos": [6.07, -7.12]}, {"f": 41, "pos": [4.4, -9.6]}, {"f": 53, "pos": [2.6, -11.0]}, {"f": 69, "pos": [1.5, -11.2]}],
+       lift=LIFT((0, 0), (41, 0), (49, 0.75), (59, 0.75), (65, 1.5)))],
   cam([-1.5, 3.4, -11], [10.5, 4.4, 2.5], push=0.12, fov=56), pop=93, touch=[["bea", "set"]], sfx=[{"type": WR + "riser_09", "word": 98, "lead": 1.37, "gain": 6}])
 S("window", 99, "hall", [DEX(-3, -7.5, None, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
   cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],
-  cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
-S("rule2", 111, "hall", [DEX(8.1, -8.5, 20, "nervous", look=[0.04, 0], faces=[(116, "determined")])], close(8.1, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05),
+  cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
+S("armsout", 107, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False, faces=[(109, "hollowShock")])],      # faster cut (draft 13): his face
+  cam([8.1, 4.7, -5], [9.2, 4.9, -11.6], push=0.06, fov=44), pop=110)
+S("rule2", 111, "hall", [DEX(8.1, -8.5, 20, "nervous", look=[0.04, 0])], close(8.1, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05))
+S("didnt", 116, "hall", [DEX(8.1, -8.5, 20, "determined")], close(8.1, -8.5, side=0.5, dist=5.4, h=5.0, ty=4.8, push=0.1),      # faster cut (draft 13)
   sfx=[{"type": "click", "word": 117}])
 # Bea's slip (draft 8): she teeters on the sofa back, her feet shoot out, she tips over backwards on a short arc that
 # speeds up as it falls (lift keys trace gravity), lands on Dex with a little bounce and settles. FS = the slip frame.
@@ -226,8 +235,10 @@ S("caught", 126, "hall", [DEX(-0.8, -3.8, 180, "bigHappy", faces=[(-18, "happyAr
   sfx=[{"type": "yeah_kid", "at": 2, "gain": -2}])     # Dex: "Yeah!" (placeholder until a recording)
 
 # ================================================================ 5. the reveal and Grandma (130-165)
-S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],
-  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
+S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud")],
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.08, fov=40), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
+S("ahead2", 134, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(136, "happyArcs")])],      # faster cut (draft 13)
+  cam([9.5, 5.0, -13.7], [11.2, 5.3, -4.5], push=0.1, fov=34), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=138)
 S("sheetoff", 139, "gran", [A("grandma", 12.6, -0.4, 115, "deadpan", clips=[("pullDown", L(139, 142) - 4)])],
   GRAN_CAM(0.1), vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a", "offAt": L(139, 143)}), backdrop=GRAN_BACK)], pop=147)
 S("smiling", 148, "gran", [A("grandma", 11, -1.5, 90, "deadpan", inMirror=False, faces=[(156, "bigHappy")]), REFL(0, ch="grandma", face="deadpan", faces=[(151, "bigHappy")])],
