@@ -356,15 +356,86 @@ const churchAt = (p: THREE.Object3D, x: number, z: number, night: boolean, seed:
   // the nave behind
   wbox(g, 10, 12, 20, stone, 0, 0, -14); roofAt(group(g, 0, -14, Math.PI / 2), 20, 10, 12, 5, "#4a5258", seed + 3, makeRng(seed));
 };
+/** the hill the Dark comes down: rolling terrain with a forest, a meadow, a winding path and a pond at its foot */
 const hillAt = (p: THREE.Object3D, night: boolean, seed: number) => {
-  const r = makeRng(seed), col = night ? "#1a2a22" : "#5a8a4a";
-  const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(col, 1));
-  hill.scale.set(110, 34, 40); hill.position.set(10, -4, -170); p.add(hill);
-  for (let i = 0; i < 60; i++) {
-    const a = (r() - 0.5) * 2.6, x = 10 + Math.sin(a) * 100 * (0.3 + r() * 0.65), yTop = 34 * Math.sqrt(Math.max(0, 1 - ((x - 10) / 110) ** 2)) - 4;
-    const t = new THREE.Mesh(new THREE.ConeGeometry(2 + r() * 2, 6 + r() * 5, 5), M(night ? "#0e1a14" : "#3a6a32", 1)); t.position.set(x, yTop + 2, -150 + (r() - 0.5) * 10); p.add(t);
+  const r = makeRng(seed), N = night ? 0.32 : 1;
+  const tint = (hex: string) => { const c = new THREE.Color(hex).multiplyScalar(N); if (night) c.b += 0.03; return c; };
+  const POND: [number, number] = [-22, -116];
+  // height field: the main hill, a lower shoulder to the left, soft ripples, flattened round the pond
+  const H = (x: number, z: number) => {
+    const g = (cx: number, cz: number, sx: number, sz: number, h: number) => h * Math.exp(-(((x - cx) / sx) ** 2 + ((z - cz) / sz) ** 2));
+    let h = g(10, -178, 62, 34, 38) + g(-72, -165, 40, 26, 22) + g(78, -160, 36, 24, 16) - 3;
+    h += Math.sin(x * 0.09 + z * 0.05) * 0.9 + Math.sin(x * 0.033 - z * 0.11) * 1.3;
+    const dp = Math.hypot((x - POND[0]) / 1.5, z - POND[1]);
+    if (dp < 16) h = h * smooth01(dp / 16) - 1.2 * (1 - smooth01(dp / 16));
+    return h;
+  };
+  // the path: from the end of town up the hill in S-bends
+  const pathX = (z: number) => 14 + Math.sin((z + 100) * 0.06) * 12 + (z + 100) * -0.08;
+  const onPath = (x: number, z: number) => z < -96 && z > -190 && Math.abs(x - pathX(z)) < 2.2;
+  const W = 300, D = 150, gx = 120, gz = 60;
+  const geo = new THREE.PlaneGeometry(W, D, gx, gz); geo.rotateX(-Math.PI / 2);
+  const pos = geo.getAttribute("position"), cols = new Float32Array(pos.count * 3);
+  const grass = tint("#6a9a4a"), dark = tint("#3e6e34"), dry = tint("#9aa85a"), dirt = tint("#9a7a52"), c = new THREE.Color();
+  for (let k = 0; k < pos.count; k++) {
+    const x = pos.getX(k), z = pos.getZ(k) - 165, h = H(x, z);
+    pos.setY(k, h); pos.setZ(k, z);
+    const forest = h > 10 || Math.abs(x + 72) < 30;
+    c.copy(forest ? dark : grass).lerp(dry, Math.max(0, Math.sin(x * 0.07) * Math.sin(z * 0.09)) * 0.5);
+    if (onPath(x, z)) c.copy(dirt);
+    cols.set([c.r, c.g, c.b], k * 3);
   }
+  geo.setAttribute("color", new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true })); land.receiveShadow = true; p.add(land);
+  // trees, instanced: pines (two cones on a trunk), round trees (a lumpy ball), poplars (a tall narrow box)
+  const trunks: THREE.Matrix4[] = [], cones: [THREE.Matrix4, THREE.Color][] = [], balls: [THREE.Matrix4, THREE.Color][] = [], tall: [THREE.Matrix4, THREE.Color][] = [];
+  const m4 = (x: number, y: number, z: number, sx: number, sy: number, sz: number, ry = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sx, sy, sz));
+  const greens = ["#2e5a2a", "#3a6a2e", "#466e32", "#2a4e30", "#4e7a36"].map(tint), autumn = ["#b8762a", "#a8522a", "#c8a23a"].map(tint);
+  for (let i = 0; i < 1400 && trunks.length < 700; i++) {
+    const x = (r() - 0.5) * W * 0.95, z = -100 - r() * 135, h = H(x, z);
+    const forest = h > 8 || Math.abs(x + 72) < 30 || Math.abs(x - 78) < 22;
+    if (!forest && r() < 0.85) continue;                              // the lower slopes are meadow with scattered trees
+    if (onPath(x, z) || Math.hypot((x - POND[0]) / 1.5, z - POND[1]) < 19) continue;
+    const kind = r(), s = 0.8 + r() * 0.7, ry = r() * 6;
+    trunks.push(m4(x, h + 1.2 * s, z, 0.5 * s, 2.4 * s, 0.5 * s, ry));
+    if (kind < 0.55) { const col = greens[Math.floor(r() * greens.length)]; cones.push([m4(x, h + 4.2 * s, z, 3 * s, 5 * s, 3 * s, ry), col]); cones.push([m4(x, h + 6.8 * s, z, 2.1 * s, 4 * s, 2.1 * s, ry), col]); }
+    else if (kind < 0.88) balls.push([m4(x, h + 4.6 * s, z, 3.2 * s, 2.9 * s, 3.2 * s, ry), r() < 0.12 ? autumn[Math.floor(r() * 3)] : greens[Math.floor(r() * greens.length)]]);
+    else tall.push([m4(x, h + 5 * s, z, 1.6 * s, 7 * s, 1.6 * s, ry), greens[Math.floor(r() * greens.length)]]);
+  }
+  const inst = (g: THREE.BufferGeometry, items: [THREE.Matrix4, THREE.Color][] | THREE.Matrix4[], color?: string) => {
+    const mesh = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: color ? tint(color) : "#ffffff", roughness: 0.95, flatShading: true }), items.length);
+    items.forEach((it, k) => { if (Array.isArray(it)) { mesh.setMatrixAt(k, it[0]); mesh.setColorAt(k, it[1]); } else mesh.setMatrixAt(k, it); });
+    mesh.castShadow = true; mesh.receiveShadow = true; p.add(mesh);
+  };
+  inst(new THREE.CylinderGeometry(0.5, 0.6, 1, 6), trunks, "#5a3e28");
+  inst(new THREE.ConeGeometry(1, 1, 7), cones);
+  inst(new THREE.IcosahedronGeometry(1, 1), balls);
+  inst(new THREE.BoxGeometry(1, 1, 1), tall);
+  // the pond: still water, a ring of stones, reeds, lily pads and a little wooden jetty
+  const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshStandardMaterial({ color: night ? "#0c1624" : "#3a7aa8", roughness: 0.04, metalness: 0.35 }));
+  pond.rotation.x = -Math.PI / 2; pond.scale.set(15, 9, 1); pond.position.set(POND[0], -0.9, POND[1]); p.add(pond);
+  for (let i = 0; i < 34; i++) {
+    const a = (i / 34) * Math.PI * 2 + r() * 0.1, rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.7 + r() * 0.9, 0), M(night ? "#3a3c40" : "#9a988e", 0.9));
+    rk.position.set(POND[0] + Math.cos(a) * 15.6, -0.6, POND[1] + Math.sin(a) * 9.6); rk.scale.y = 0.55; rk.rotation.y = r() * 6; rk.castShadow = true; p.add(rk);
+  }
+  const reedM = M(night ? "#1e2a1a" : "#5a7a3a", 0.9), headM = M(night ? "#2a1e14" : "#6a4a2a", 0.9);
+  for (let i = 0; i < 70; i++) {
+    const a = Math.PI * (0.65 + r() * 0.9), rr = 0.82 + r() * 0.2, x = POND[0] + Math.cos(a) * 15 * rr, z = POND[1] + Math.sin(a) * 9 * rr;
+    const reed = new THREE.Mesh(BOX(0.12, 2.4 + r() * 1.4, 0.12), reedM); reed.position.set(x, 0.4, z); reed.rotation.z = (r() - 0.5) * 0.25; p.add(reed);
+    if (r() < 0.4) { const hd = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.5, 2, 6), headM); hd.position.set(x, 1.8, z); p.add(hd); }
+  }
+  for (let i = 0; i < 12; i++) {
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.7 + r() * 0.5, 12, 0.3, Math.PI * 1.85), M(night ? "#18301c" : "#4a8a3a", 0.7));
+    pad.rotation.x = -Math.PI / 2; pad.rotation.z = r() * 6; pad.position.set(POND[0] + (r() - 0.2) * 18, -0.85, POND[1] + (r() - 0.5) * 10); p.add(pad);
+    if (r() < 0.3) { const fl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), M("#f2c8d8", 0.6)); fl.position.set(pad.position.x, -0.65, pad.position.z); p.add(fl); }
+  }
+  const jetty = group(p, POND[0] + 9, POND[1] + 5, -0.5), wood = M(night ? "#3a2c20" : "#8a6a48", 0.85);
+  for (let k = 0; k < 7; k++) box(jetty, 2.6, 0.18, 0.55, wood, 0, -0.35, -k * 0.62);
+  for (const [a, b] of [[-1.2, 0], [1.2, 0], [-1.2, -3.7], [1.2, -3.7]]) cyl(jetty, 0.14, 0.14, 1.8, wood, a, -1.6, b, 6);
+  // a fence along the edge of the meadow
+  for (let x = -60; x < 40; x += 3.2) { const z = -100 - Math.sin(x * 0.05) * 3, h = H(x, z); if (Math.hypot((x - POND[0]) / 1.5, z - POND[1]) < 17) continue; box(p, 0.25, 1.6, 0.25, wood, x, h - 0.2, z); box(p, 3.2, 0.18, 0.12, wood, x + 1.6, h + 0.8, z); box(p, 3.2, 0.18, 0.12, wood, x + 1.6, h + 0.25, z); }
 };
+const smooth01 = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
 const rooftops = (p: THREE.Object3D, night: boolean, seed: number) => {
   const r = makeRng(seed);
   for (let i = 0; i < 26; i++) {

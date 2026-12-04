@@ -26,6 +26,8 @@ shots = [
   shot("07_church_low", [-10, 2, 8], [-16, 30, -48], "NIGHT_MOODY", fov=55, night=True, vfx=[lamps()]),
   shot("08_porch_night", [3, 5, 22], [0, 5, -4], "NIGHT_MOODY", fov=50, night=True, params={"porch": True},
        lights=[{"kind": "point", "pos": [2.6, 7.4, -1.8], "color": "#ffc890", "intensity": 35, "distance": 20, "shadow": True}]),
+  shot("10_hill_pond_day", [-4, 34, -78], [-22, 0, -122], "DAY_FAIR", fov=58),
+  shot("11_hill_forest_day", [20, 9, -88], [10, 18, -170], "DAY_FAIR", fov=58),
   shot("09_porch_day", [-6, 5, 22], [0, 5, -4], "DAY_FAIR", fov=50, params={"porch": True}),
 ]
 json.dump({"shots": {"fps": 30, "width": 720, "height": 960, "shots": shots, "cast": cast}, "captions": []}, open(os.path.join(HERE, "landscapes.json"), "w"))
