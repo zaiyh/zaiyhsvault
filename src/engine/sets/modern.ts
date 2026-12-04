@@ -419,8 +419,91 @@ export const buildPark = (scene: THREE.Scene, p: ModernParams) => {
   fenceRun(scene, -40, 40, -48);
 };
 
-/** register the eight sets; each takes ModernParams through setParams */
+/** Grandma's bedroom: same shell as the bedroom (back wall at -14, side walls at +-15), dressed old-fashioned.
+ *  The right wall (x 9..15, z -7..2) is kept clear for a wall mirror and the actor standing at it. */
+export const buildGrandmaRoom = (scene: THREE.Scene, p: ModernParams) => {
+  const night = !!p.night, s = p.seed ?? 29, W = 30, D = 14, H = 15, r = makeRng(s);
+  const wallC = p.wall ?? "#d8c8e0", accent = p.accent ?? "#c8a0b8", wood = "#5a3420", woodL = "#7a4a2a";
+  const paper = canvas(256, 256, (g) => {                                     // small flower sprigs on the wallpaper
+    g.fillStyle = wallC; g.fillRect(0, 0, 256, 256);
+    for (let y = 16; y < 256; y += 42) for (let x = (y / 42) % 2 ? 26 : 4; x < 256; x += 44) {
+      g.fillStyle = shade(wallC, 0.82); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(a) * 4, y + Math.sin(a) * 4, 3, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = shade(accent, 0.9); g.beginPath(); g.arc(x, y, 2.5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(90,120,80,0.45)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x + 6, y + 16); g.stroke();
+    }
+    speck(g, 256, 256, r, 500, 0.03);
+  }, [3, 2]);
+  room(scene, W, D, H, texM(planks(p.floor ?? "#8a6a5a", s), 0.7), texM(paper, 0.9), "#f2ead8", night);
+  box(scene, W, 4, 0.25, M(shade(accent, 0.75), 0.8), 0, 0, -D + 0.12);                     // wainscot and chair rail
+  box(scene, W, 0.25, 0.4, M("#f2ead8", 0.6), 0, 4, -D + 0.2);
+  for (const sx of [-1, 1]) { box(scene, 0.25, 4, D + 40, M(shade(accent, 0.75), 0.8), sx * (W / 2 - 0.12), 0, -D / 2 + 20); box(scene, 0.4, 0.25, D + 40, M("#f2ead8", 0.6), sx * (W / 2 - 0.2), 4, -D / 2 + 20); }
+  // window with lace curtains, back wall left of centre
+  const w = windowUnit(scene, 5, 5.5, night, "#f2ead8", "#f8f4ec"); w.position.set(-2, 5.6, -D + 0.05);
+  box(scene, 5.6, 0.12, 0.2, M("#f8f4ec", 0.95), -2, 10.9, -D + 0.4);
+  // big wooden bed, back left: tall carved headboard, footboard, patchwork quilt, pillows, a crocheted throw
+  const bed = group(scene, -10, -D + 5.4);
+  box(bed, 6.6, 1.6, 9.4, M(wood, 0.6), 0, 0.4, 0);
+  box(bed, 6.8, 6.4, 0.6, M(wood, 0.6), 0, 0, -4.9); box(bed, 5.6, 1.0, 0.7, M(woodL, 0.6), 0, 6.4, -4.9);
+  for (const sx of [-1, 1]) { cyl(bed, 0.35, 0.35, 7.2, M(wood, 0.6), sx * 3.3, 0, -4.9, 10); cyl(bed, 0.32, 0.32, 3.6, M(wood, 0.6), sx * 3.3, 0, 4.7, 10); const k = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 8), M(woodL, 0.5)); k.position.set(sx * 3.3, 7.4, -4.9); bed.add(k); }
+  box(bed, 6.8, 3.2, 0.5, M(wood, 0.6), 0, 0, 4.7);
+  box(bed, 6.2, 1, 9, M("#f6f2ea", 0.9), 0, 2.0, 0);
+  const quilt = canvas(192, 192, (g) => { const cols = ["#c86a6a", "#e8c88a", "#8aa8c8", "#a8c88a", "#c8a0b8", "#f2ead8", "#d88a5a"]; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(i * 32, j * 32, 32, 32); g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(i * 32 + 10, j * 32 + 10, 12, 12); } g.strokeStyle = "rgba(0,0,0,0.25)"; g.setLineDash([4, 3]); for (let i = 0; i <= 6; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, 192); g.moveTo(0, i * 32); g.lineTo(192, i * 32); g.stroke(); } });
+  box(bed, 6.6, 0.5, 6.8, texM(quilt, 0.95), 0, 2.9, 1.2); box(bed, 6.6, 1.6, 0.4, texM(quilt, 0.95), 0, 1.4, 4.5);
+  for (const x of [-1.5, 1.5]) box(bed, 2.6, 0.8, 1.6, M("#fbf8f2", 0.95), x, 3.0, -3.4);
+  box(bed, 6.7, 0.3, 1.6, M(accent, 0.95), 0, 3.4, 3.4);
+  // nightstand with a fringed lamp, a glass of water and her reading glasses' case
+  const ns = group(scene, -4.9, -D + 1.6);
+  box(ns, 2.4, 2.6, 2.0, M(woodL, 0.6), 0, 0, 0); box(ns, 2.0, 0.08, 0.1, M("#c8a03a", 0.3, 0.7), 0, 1.8, 1.02);
+  cyl(ns, 0.35, 0.5, 1.2, M("#e8d8c0", 0.4), -0.3, 2.6, 0, 10); lamp(scene, ns, -0.3, 3.8, 0, night, "#f2c8a8", 20);
+  for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; box(ns, 0.08, 0.3, 0.08, M("#c86a6a"), -0.3 + Math.cos(a) * 0.8, 3.55, Math.sin(a) * 0.8); }
+  cyl(ns, 0.18, 0.18, 0.5, new THREE.MeshStandardMaterial({ color: "#cfe6f2", roughness: 0.1, transparent: true, opacity: 0.6 }), 0.6, 2.6, 0.3);
+  // tall grandfather clock in the back right corner
+  const ck = group(scene, 12.6, -D + 1.1);
+  box(ck, 2, 9, 1.6, M(wood, 0.5), 0, 0, 0); box(ck, 2.4, 0.6, 1.9, M(woodL, 0.5), 0, 9, 0); box(ck, 1.4, 0.6, 1.2, M(woodL, 0.5), 0, 9.6, 0);
+  const face = canvas(64, 64, (g) => { g.fillStyle = "#f6eed8"; g.beginPath(); g.arc(32, 32, 30, 0, Math.PI * 2); g.fill(); g.fillStyle = "#2a1a12"; for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; g.fillRect(32 + Math.cos(a) * 24 - 2, 32 + Math.sin(a) * 24 - 2, 4, 4); } g.strokeStyle = "#2a1a12"; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 32); g.lineTo(32, 14); g.moveTo(32, 32); g.lineTo(44, 38); g.stroke(); });
+  const cf = new THREE.Mesh(new THREE.CircleGeometry(0.8, 24), texM(face, 0.5)); cf.position.set(0, 7.6, 0.82); ck.add(cf);
+  box(ck, 1.2, 4, 0.1, new THREE.MeshStandardMaterial({ color: "#3a2418", roughness: 0.2 }), 0, 1.6, 0.8);
+  cyl(ck, 0.3, 0.3, 0.06, M("#c8a03a", 0.3, 0.8), 0, 2.4, 0.86, 16); box(ck, 0.06, 2.2, 0.06, M("#c8a03a", 0.3, 0.8), 0, 2.6, 0.86);
+  // chest of drawers on the back wall with photos in frames, a vase of flowers and a lace runner
+  const dr = group(scene, 6.4, -D + 1.3);
+  box(dr, 6, 4.2, 2.2, M(woodL, 0.6), 0, 0, 0); box(dr, 6.3, 0.25, 2.4, M(wood, 0.6), 0, 4.2, 0);
+  for (const y of [0.6, 1.8, 3.0]) { box(dr, 5.6, 1.0, 0.1, M(shade(woodL, 1.1), 0.6), 0, y, 1.1); for (const sx of [-1, 1]) box(dr, 0.5, 0.18, 0.15, M("#c8a03a", 0.3, 0.7), sx * 1.6, y + 0.42, 1.18); }
+  box(dr, 4.4, 0.04, 1.8, M("#fbf8f2", 0.95), 0, 4.45, 0);
+  for (const [x, ww, hh] of [[-2.1, 1.0, 1.3], [-0.8, 1.3, 1.0], [2.4, 0.9, 1.2]] as const) { const ph = group(dr, x, -0.2, (r() - 0.5) * 0.4); box(ph, ww + 0.2, hh + 0.2, 0.12, M("#c8a03a", 0.4, 0.6), 0, 4.5, 0); const pic = canvas(48, 64, (g) => { g.fillStyle = ["#d8c8a8", "#c8d8e0", "#e0d0c0"][Math.floor(r() * 3)]; g.fillRect(0, 0, 48, 64); g.fillStyle = "#8a6a4a"; g.beginPath(); g.arc(24, 26, 10, 0, Math.PI * 2); g.fill(); g.fillRect(12, 38, 24, 26); }); const pm = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), texM(pic)); pm.position.set(0, 4.6 + hh / 2, 0.07); ph.add(pm); }
+  cyl(dr, 0.35, 0.5, 1.1, M("#5a8ab8", 0.3), 1.0, 4.45, 0.1, 12);
+  for (let k = 0; k < 7; k++) { const fl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), M(["#e86a8a", "#f2d84a", "#f8f4ec"][k % 3], 0.7)); fl.position.set(1.0 + (r() - 0.5) * 0.9, 5.9 + r() * 0.6, 0.1 + (r() - 0.5) * 0.6); fl.castShadow = true; dr.add(fl); }
+  frame(scene, 6.4, 7.2, -D + 0.1, 4.2, 3, s + 1);                                    // pictures on the walls
+  frame(scene, -10, 9.2, -D + 0.1, 2.4, 1.8, s + 2); frame(scene, -6.6, 8.6, -D + 0.1, 1.4, 1.8, s + 3);
+  // a wing armchair at the front left, with a side table (teacup, book) and a knitting basket
+  const ac = group(scene, -10.5, -1.5, 0.6), cc = M(accent, 0.95), cd = M(shade(accent, 0.8), 0.95);
+  box(ac, 3.6, 1.6, 3.2, cc, 0, 0.6, 0); box(ac, 3.6, 4.4, 0.8, cd, 0, 0.6, -1.4); for (const sx of [-1, 1]) { box(ac, 0.7, 2.6, 3.0, cd, sx * 1.8, 0.6, -0.1); box(ac, 0.5, 2.0, 1.4, cd, sx * 1.6, 3.2, -1.0); }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(ac, 0.3, 0.6, 0.3, M(wood), sx * 1.5, 0, sz * 1.3);
+  box(ac, 3.0, 0.4, 2.4, M(shade(accent, 1.1), 0.95), 0, 2.2, 0.2);
+  const st = group(scene, -6.8, -3.4); cyl(st, 1.1, 1.1, 0.15, M(woodL, 0.6), 0, 2.6, 0, 20); cyl(st, 0.15, 0.25, 2.6, M(wood, 0.6), 0, 0, 0, 10); cyl(st, 0.7, 0.8, 0.12, M(wood, 0.6), 0, 0, 0, 16);
+  cyl(st, 0.3, 0.22, 0.35, M("#fbf8f2", 0.4), 0.3, 2.75, 0.2, 12); cyl(st, 0.5, 0.5, 0.05, M("#fbf8f2", 0.4), 0.3, 2.75, 0.2, 16); box(st, 0.9, 0.25, 1.2, M("#6a2a2a", 0.8), -0.4, 2.75, -0.2, 0.3);
+  const bk = group(scene, -7.6, 0.6); cyl(bk, 0.9, 0.75, 1.0, M("#b8884a", 0.95), 0, 0, 0, 14);
+  for (const [x, z, c] of [[-0.3, 0, "#c84a4a"], [0.35, 0.2, "#4a7ac8"], [0, -0.35, "#e8c84a"]] as const) { const y = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), M(c, 0.95)); y.position.set(x, 1.2, z); y.castShadow = true; bk.add(y); }
+  for (const sx of [-1, 1]) { const n = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6), M("#c8c8d0", 0.3, 0.8)); n.position.set(sx * 0.15, 1.6, 0); n.rotation.z = sx * 0.4; bk.add(n); }
+  // a standing lamp with a fringed shade behind the chair
+  const fl = group(scene, -13, -5); cyl(fl, 0.6, 0.7, 0.2, M(wood, 0.5), 0, 0, 0); cyl(fl, 0.08, 0.08, 6.6, M("#c8a03a", 0.3, 0.7), 0, 0.2, 0); lamp(scene, fl, 0, 6.6, 0, night, "#f2c8a8", 22);
+  for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; box(fl, 0.08, 0.35, 0.08, M("#c86a6a"), Math.cos(a) * 0.8, 6.3, Math.sin(a) * 0.8); }
+  // oval braided rug in the middle
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(5, 32), texM(canvas(128, 128, (g) => { for (let rr = 64, k = 0; rr > 0; rr -= 6, k++) { g.fillStyle = ["#a84a4a", "#d8b88a", "#6a8a6a", "#c8a0b8"][k % 4]; g.beginPath(); g.arc(64, 64, rr, 0, Math.PI * 2); g.fill(); } }), 0.95));
+  rug.rotation.x = -Math.PI / 2; rug.scale.set(1.4, 1, 1); rug.position.set(-1, 0.03, -4); rug.receiveShadow = true; scene.add(rug);
+  // a closed front wall at z = FZ (her room has four walls), with the door and a picture on its inner face
+  const FZ = 8;
+  const fw = box(scene, W, H, 0.6, texM(paper, 0.9), 0, 0, FZ + 0.3); fw.castShadow = false;
+  box(scene, W, 4, 0.25, M(shade(accent, 0.75), 0.8), 0, 0, FZ - 0.12); box(scene, W, 0.25, 0.4, M("#f2ead8", 0.6), 0, 4, FZ - 0.2);
+  const door = group(scene, -6, FZ - 0.1, Math.PI);
+  box(door, 4.2, 8.6, 0.3, M("#f2ead8", 0.6), 0, 0, 0); box(door, 3.4, 8.0, 0.3, M(woodL, 0.6), 0, 0, 0.12);
+  for (const y of [1.0, 4.6]) box(door, 2.6, 2.8, 0.1, M(shade(woodL, 1.12), 0.6), 0, y, 0.3);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), M("#c8a03a", 0.3, 0.8)); knob.position.set(1.2, 4.0, 0.4); door.add(knob);
+  frame(scene, 4, 7.4, FZ - 0.1, 3, 2.2, s + 5, Math.PI);
+  if (night) { const l = new THREE.PointLight("#ffd0a0", 30, 30, 1.5); l.position.set(-4, 8, -6); scene.add(l); }
+};
+
+/** register the sets; each takes ModernParams through setParams */
 export const MODERN_SETS: Record<string, (scene: THREE.Scene, p: ModernParams) => void> = {
   classroom: buildClassroom, bedroom: buildBedroom, livingRoom: buildLivingRoom, library: buildLibrary,
-  forestPath: buildForestPath, beach: buildBeach, cityStreet: buildCityStreet, park: buildPark,
+  forestPath: buildForestPath, beach: buildBeach, cityStreet: buildCityStreet, park: buildPark, grandmaRoom: buildGrandmaRoom,
 };

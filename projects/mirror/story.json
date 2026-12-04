@@ -1000,9 +1000,8 @@
   {
    "id": "09_forty",
    "cue": 45,
-   "set": "bedroom",
+   "set": "grandmaRoom",
    "setParams": {
-    "night": false,
     "wall": "#d8c8e0",
     "floor": "#8a6a5a",
     "accent": "#c8a0b8"
@@ -2159,10 +2158,9 @@
     {
      "character": "dex",
      "pos": [
-      -7,
-      0
+      -3,
+      -7.5
      ],
-     "yaw": -90,
      "faces": [
       {
        "f": 0,
@@ -2900,9 +2898,8 @@
   {
    "id": "24_sheetoff",
    "cue": 139,
-   "set": "bedroom",
+   "set": "grandmaRoom",
    "setParams": {
-    "night": false,
     "wall": "#d8c8e0",
     "floor": "#8a6a5a",
     "accent": "#c8a0b8"
@@ -3025,9 +3022,8 @@
   {
    "id": "25_smiling",
    "cue": 148,
-   "set": "bedroom",
+   "set": "grandmaRoom",
    "setParams": {
-    "night": false,
     "wall": "#d8c8e0",
     "floor": "#8a6a5a",
     "accent": "#c8a0b8"
@@ -3164,9 +3160,8 @@
   {
    "id": "26_sowasshe",
    "cue": 153,
-   "set": "bedroom",
+   "set": "grandmaRoom",
    "setParams": {
-    "night": false,
     "wall": "#d8c8e0",
     "floor": "#8a6a5a",
     "accent": "#c8a0b8"

@@ -23,7 +23,7 @@ SCENES = {
     "kitchen": dict(set="kitchen", look="DAY_FAIR", shadow={"focus": [0, 3, -2], "extent": 20}),
     "street":  dict(set="oldTown", setParams={"night": False, "wet": 0.6}, look="DAY_FAIR", shadow={"focus": [0, 0, 0], "extent": 30}),
     "lunch":   dict(set="classroom", setParams={"wall": "#f0e2c8", "accent": "#d88a4a"}, look="DAY_FAIR", shadow={"focus": [0, 0, -4], "extent": 24}),
-    "gran":    dict(set="bedroom", setParams={"night": False, "wall": "#d8c8e0", "floor": "#8a6a5a", "accent": "#c8a0b8"}, look="GOLDEN_HOUR", shadow={"focus": [0, 0, -6], "extent": 20}),
+    "gran":    dict(set="grandmaRoom", setParams={"wall": "#d8c8e0", "floor": "#8a6a5a", "accent": "#c8a0b8"}, look="GOLDEN_HOUR", shadow={"focus": [0, 0, -6], "extent": 20}),
 }
 PAIR = {"neutralTalk": "smug", "bigHappy": "laugh", "laugh": "bigHappy", "worried": "nervous", "nervous": "worried", "deadpan": "blank", "blank": "deadpan", "smug": "happyArcs",
         "happyArcs": "dotSmile", "dotSmile": "happyArcs", "shocked": "hollowShock", "hollowShock": "shocked", "determined": "angryFrown", "scream": "hollowShock",
@@ -170,7 +170,7 @@ S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 
 # ================================================================ 4. Bea and the dive (88-129)
 S("bea", 88, "hall", [A("bea", 4, -4, None, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [4, -4]}, {"u": 1, "pos": [0.2, -7.6]}], clips=[("crawl", -100)])],
   cam([0, 1.6, -7.5], [6, 3.4, 1], push=0.15, fov=46), pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
-S("window", 99, "hall", [DEX(-7, 0, -90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
+S("window", 99, "hall", [DEX(-3, -7.5, None, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
   cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],
   cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
