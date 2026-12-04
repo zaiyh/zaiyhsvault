@@ -1,0 +1,11460 @@
+{
+ "audio": "audio/shadows.wav",
+ "names": [
+  "Dex",
+  "Hollis",
+  "Odell",
+  "Coach",
+  "Brann",
+  "Bell",
+  "Street",
+  "Dark",
+  "Mrs.",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday"
+ ],
+ "sfx": [],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "01_hook",
+   "cue": 0,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 4,
+       "v": "nervous"
+      }
+     ],
+     "look": [
+      0.02,
+      0
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      },
+      {
+       "clip": "peek",
+       "word": 6
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 0,
+      "offset": [
+       2.2,
+       -4.6
+      ],
+      "lag": 3,
+      "mimic": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.3,
+       4.6,
+       10.399999999999999
+      ],
+      "target": [
+       0.3,
+       4.2,
+       1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.8399999999999999,
+       4.576,
+       9.847999999999999
+      ],
+      "target": [
+       0.3,
+       4.2,
+       1.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 1,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "02_everyone",
+   "cue": 3,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "odell",
+     "pos": [
+      -7,
+      3
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -7,
+        3
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "character": "odell",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 0,
+      "offset": [
+       1.4,
+       -3.4
+      ],
+      "lag": 4,
+      "mimic": true
+     }
+    },
+    {
+     "character": "coach",
+     "pos": [
+      8,
+      3.6
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 21,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        8,
+        3.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        4.5,
+        3.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "coach",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 2,
+      "offset": [
+       -1.4,
+       -3.4
+      ],
+      "lag": 4,
+      "mimic": true
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       6,
+       26
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1,
+       5.7,
+       22.4
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 2,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 5
+    }
+   ]
+  },
+  {
+   "id": "03_letgo",
+   "cue": 10,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      2,
+      3
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 28,
+       "v": "smug"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 2.2,
+      "flatDir": 200
+     },
+     "follow": {
+      "actor": 0,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5,
+       1.4,
+       10
+      ],
+      "target": [
+       2,
+       3.0,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.239999999999999,
+       1.5919999999999999,
+       8.92
+      ],
+      "target": [
+       2,
+       3.0,
+       1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04_darkeyes",
+   "cue": 18,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [],
+   "camera": {
+    "fov": 24,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       4.5,
+       8
+      ],
+      "target": [
+       4,
+       14,
+       -150
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.68,
+       4.88,
+       1.6799999999999997
+      ],
+      "target": [
+       4,
+       14,
+       -150
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.2
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    },
+    {
+     "type": "theDark",
+     "pos": [
+      4,
+      -150
+     ],
+     "dir": 0,
+     "width": 40,
+     "height": 26,
+     "depth": 16,
+     "eyes": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "word": 18
+    }
+   ]
+  },
+  {
+   "id": "05_scared",
+   "cue": 22,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ],
+     "look": [
+      0.03,
+      0
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 0,
+      "offset": [
+       2.2,
+       -4.6
+      ],
+      "lag": 3,
+      "mimic": false
+     },
+     "look": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       4.0,
+       0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6,
+       4.32,
+       9.3
+      ],
+      "target": [
+       0,
+       4.0,
+       0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 27
+    }
+   ]
+  },
+  {
+   "id": "06_dex",
+   "cue": 29,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 31,
+       "v": "smug"
+      }
+     ],
+     "talk": [
+      29,
+      32
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "peek",
+       "at": -4
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 0,
+      "offset": [
+       1.8,
+       -3.4
+      ],
+      "lag": 3,
+      "mimic": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.8,
+       9.6
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.15200000000000002,
+       4.788,
+       9.144
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "07_heels",
+   "cue": 33,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 14,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 0.75,
+      "flatDir": 180
+     },
+     "follow": {
+      "actor": 0,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       1.6,
+       6.5
+      ],
+      "target": [
+       0,
+       0.6,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.044,
+       1.54,
+       6.146
+      ],
+      "target": [
+       0,
+       0.6,
+       0.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 39
+    }
+   ]
+  },
+  {
+   "id": "08_hollis",
+   "cue": 40,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      -2,
+      4
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 45,
+       "v": "proud"
+      }
+     ]
+    },
+    {
+     "character": "hollis",
+     "pos": [
+      2.6,
+      -0.6
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "silhouette": {},
+     "scale": 2.4
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       1.6,
+       14
+      ],
+      "target": [
+       0,
+       8.5,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7200000000000001,
+       2.428,
+       12.56
+      ],
+      "target": [
+       0,
+       8.5,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0,
+      9.6,
+      13
+     ],
+     "target": [
+      -2,
+      4.6,
+      4
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 43
+    }
+   ]
+  },
+  {
+   "id": "09_karate",
+   "cue": 47,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      -2,
+      -0.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "karateKick",
+       "word": 6
+      }
+     ],
+     "silhouette": {},
+     "scale": 2.4
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       5.0,
+       26
+      ],
+      "target": [
+       1,
+       6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       5.1,
+       23.4
+      ],
+      "target": [
+       1,
+       6,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 10,
+      "f1": 20,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 48
+    }
+   ]
+  },
+  {
+   "id": "10_moth",
+   "cue": 49,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -3,
+      2
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 53,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      1,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "word": 51,
+       "pos": [
+        1,
+        0
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        6.5,
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       4.4,
+       14
+      ],
+      "target": [
+       0,
+       4.0,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.22000000000000008,
+       4.328,
+       11.66
+      ],
+      "target": [
+       0,
+       4.0,
+       1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "size": [
+        0.35,
+        0.12,
+        0.25
+       ],
+       "pos": [
+        0.6,
+        5.6,
+        -2.0
+       ],
+       "color": "#f2ead8",
+       "glow": 0.6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 54
+    }
+   ]
+  },
+  {
+   "id": "11_clock",
+   "cue": 55,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.4,
+    "clouds": 4
+   },
+   "look": "GOLDEN_HOUR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 26,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       8,
+       4
+      ],
+      "target": [
+       -16,
+       24,
+       -48
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.4,
+       9.6,
+       -1.2000000000000002
+      ],
+      "target": [
+       -16,
+       24,
+       -48
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 56
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 60
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 64
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 68
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 72
+      }
+     ],
+     "intensity": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "12_lampson",
+   "cue": 59,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "odell",
+     "pos": [
+      -6,
+      2
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "coach",
+     "pos": [
+      4,
+      3
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 28,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4,
+       6.5,
+       24
+      ],
+      "target": [
+       0,
+       4.0,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.68,
+       6.05,
+       19.32
+      ],
+      "target": [
+       0,
+       4.0,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 3
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 6
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 9
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 12
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 3,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 62
+    }
+   ]
+  },
+  {
+   "id": "13_holdon",
+   "cue": 64,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 14,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 1.8,
+      "flatDir": 190
+     },
+     "follow": {
+      "actor": 0,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       7.5,
+       7
+      ],
+      "target": [
+       0,
+       0.2,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.24,
+       6.624,
+       6.1
+      ],
+      "target": [
+       0,
+       0.2,
+       -0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 70
+    }
+   ]
+  },
+  {
+   "id": "14_dogwalk",
+   "cue": 72,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "odell",
+     "pos": [
+      -5,
+      3
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 30
+      }
+     ]
+    },
+    {
+     "character": "odell",
+     "pos": [
+      -1,
+      1.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -1,
+        1.5
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        5,
+        1.5
+       ]
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      1.2,
+      4.8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      },
+      {
+       "clip": "wag",
+       "word": 0
+      }
+     ],
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        1.2,
+        4.8
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        7.2,
+        4.8
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.4,
+       17.5
+      ],
+      "target": [
+       1,
+       4.0,
+       2.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.82,
+       4.312,
+       14.2
+      ],
+      "target": [
+       1,
+       4.0,
+       2.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -3,
+      9.6,
+      12
+     ],
+     "target": [
+      -5,
+      4.6,
+      3
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 77
+    }
+   ]
+  },
+  {
+   "id": "15_monday",
+   "cue": 78,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       5.0,
+       6
+      ],
+      "target": [
+       0,
+       6.8,
+       -2.0999999999999996
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.82,
+       5.144,
+       5.352
+      ],
+      "target": [
+       0,
+       6.8,
+       -2.0999999999999996
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 76
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 86
+    },
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "16_morning",
+   "cue": 88,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.2
+   },
+   "look": "DAY_FAIR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "odell",
+     "pos": [
+      -2.5,
+      2
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 95,
+       "v": "shocked"
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      2.0,
+      3.5
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 94,
+       "v": "worried"
+      }
+     ],
+     "castShadow": false,
+     "look": [
+      0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       4.4,
+       15.5
+      ],
+      "target": [
+       0,
+       4.0,
+       2.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0,
+       4.32,
+       12.9
+      ],
+      "target": [
+       0,
+       4.0,
+       2.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 4,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 95
+    }
+   ]
+  },
+  {
+   "id": "17_barking",
+   "cue": 97,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.2
+   },
+   "look": "DAY_FAIR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "f": 21,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bark",
+       "word": 0
+      }
+     ],
+     "castShadow": false,
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       0.8,
+       8
+      ],
+      "target": [
+       0,
+       1.8,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.48,
+       0.8600000000000001,
+       7.64
+      ],
+      "target": [
+       0,
+       1.8,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 99
+    }
+   ]
+  },
+  {
+   "id": "18_tuesday",
+   "cue": 105,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.4,
+    "clouds": 4
+   },
+   "look": "GOLDEN_HOUR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6,
+       30
+      ],
+      "target": [
+       0,
+       5.5,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.6,
+       5.94,
+       25.92
+      ],
+      "target": [
+       0,
+       5.5,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 33
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 42
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 53
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ],
+     "intensity": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "click",
+     "word": 107
+    },
+    {
+     "type": "click",
+     "word": 108
+    },
+    {
+     "type": "click",
+     "word": 109
+    }
+   ]
+  },
+  {
+   "id": "19_pushups",
+   "cue": 111,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.4,
+    "clouds": 4
+   },
+   "look": "GOLDEN_HOUR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      -5,
+      3
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 14,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -20
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    },
+    {
+     "character": "coach",
+     "pos": [
+      0.5,
+      1.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pushUp",
+       "word": 0
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       3.6,
+       16
+      ],
+      "target": [
+       0,
+       2.4,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       3.384,
+       13.39
+      ],
+      "target": [
+       0,
+       2.4,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 119
+    }
+   ]
+  },
+  {
+   "id": "20_donuts",
+   "cue": 122,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.4,
+    "clouds": 4
+   },
+   "look": "GOLDEN_HOUR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 124,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -20
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       4.8,
+       9.6
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.33999999999999997,
+       4.788,
+       9.144
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 124
+    }
+   ]
+  },
+  {
+   "id": "21_notice",
+   "cue": 126,
+   "set": "oldTown",
+   "setParams": {
+    "night": false,
+    "wet": 0.4,
+    "clouds": 4
+   },
+   "look": "GOLDEN_HOUR",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#a8a8d8",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.4,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      -3,
+      2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 28,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -20
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    },
+    {
+     "character": "coach",
+     "pos": [
+      2.5,
+      0.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pushUp",
+       "word": 0
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       14.5
+      ],
+      "target": [
+       -0.5,
+       4.0,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7000000000000002,
+       4.32,
+       11.9
+      ],
+      "target": [
+       -0.5,
+       4.0,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   }
+  },
+  {
+   "id": "22_hollisdid",
+   "cue": 131,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      }
+     ],
+     "silhouette": {},
+     "scale": 2.4,
+     "look": [
+      0.02,
+      -0.02
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       9.5,
+       9
+      ],
+      "target": [
+       0,
+       10.5,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.2999999999999998,
+       9.55,
+       8.55
+      ],
+      "target": [
+       0,
+       10.5,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 133
+    }
+   ]
+  },
+  {
+   "id": "23_chase",
+   "cue": 134,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "f": 21,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "scale": 2.4,
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        0,
+        -6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        0,
+        -16
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       9,
+       24
+      ],
+      "target": [
+       0,
+       9,
+       -12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.3000000000000003,
+       9.0,
+       20.4
+      ],
+      "target": [
+       0,
+       9,
+       -12
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 135
+    }
+   ]
+  },
+  {
+   "id": "24_cameback",
+   "cue": 140,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      -14
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "f": 28,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {
+      "blackEye": "L"
+     },
+     "scale": 2.4,
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        0,
+        -14
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        0,
+        -6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       8,
+       26
+      ],
+      "target": [
+       0,
+       8,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.1,
+       8.0,
+       22.6
+      ],
+      "target": [
+       0,
+       8,
+       -8
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 145
+    }
+   ]
+  },
+  {
+   "id": "25_blackeye",
+   "cue": 147,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "gloomy"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "silhouette": {
+      "blackEye": "L"
+     },
+     "scale": 2.4
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       11.0,
+       7.5
+      ],
+      "target": [
+       0,
+       10.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       10.988,
+       7.2
+      ],
+      "target": [
+       0,
+       10.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.2
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 152
+    }
+   ]
+  },
+  {
+   "id": "26_porch",
+   "cue": 155,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.6,
+      0.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ],
+     "look": [
+      0,
+      -0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       5,
+       21
+      ],
+      "target": [
+       1,
+       4.5,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.9500000000000001,
+       4.925,
+       17.7
+      ],
+      "target": [
+       1,
+       4.5,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "27_noshadow",
+   "cue": 165,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.6,
+      0.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 28,
+       "v": "blank"
+      }
+     ],
+     "castShadow": false
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      0.6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 1.2,
+      "flatDir": 200
+     },
+     "follow": {
+      "actor": 1,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       2.2,
+       10
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.05,
+       2.06,
+       9.0
+      ],
+      "target": [
+       0,
+       0.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 168
+    }
+   ]
+  },
+  {
+   "id": "28_storm",
+   "cue": 170,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 175,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      1.5,
+      -1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "word": 173,
+       "pos": [
+        1.5,
+        -1
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        3,
+        -14
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       4.4,
+       14
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.54,
+       4.328,
+       11.48
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 25,
+      "f1": 35,
+      "ampDeg": [
+       0.8,
+       0.8
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    }
+   ],
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 1400,
+     "opacity": 0.3,
+     "width": 0.022
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": 175
+    },
+    {
+     "type": "rain_heavy",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    }
+   ],
+   "cine": {
+    "saturation": 0.6,
+    "contrast": 1.2
+   }
+  },
+  {
+   "id": "29_hat",
+   "cue": 180,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.6,
+      0.4
+     ],
+     "yaw": 35,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ],
+     "look": [
+      -0.02,
+      -0.02
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.8,
+       5.0,
+       7.0
+      ],
+      "target": [
+       2.6,
+       4.8,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.34,
+       4.99,
+       6.67
+      ],
+      "target": [
+       2.6,
+       4.8,
+       0.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      4.6,
+      9.8,
+      9.4
+     ],
+     "target": [
+      2.6,
+      4.8,
+      0.4
+     ],
+     "color": "#ffd8b0",
+     "intensity": 90,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "30_watching",
+   "cue": 192,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      0.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 28,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       5.6,
+       -3.5
+      ],
+      "target": [
+       0,
+       8,
+       120
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.84,
+       5.696,
+       1.4400000000000004
+      ],
+      "target": [
+       0,
+       8,
+       120
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      160
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 24,
+     "depth": 16,
+     "eyes": 10
+    }
+   ]
+  },
+  {
+   "id": "31_window",
+   "cue": 195,
+   "set": "kitchen",
+   "setParams": {
+    "chairs": [
+     {
+      "x": -11.5,
+      "z": -2.4,
+      "yaw": 270
+     }
+    ],
+    "table": null,
+    "window": {
+     "z": -5.5,
+     "width": 5,
+     "y0": 6.0,
+     "y1": 9.8,
+     "glow": 0.25,
+     "sky": "#16223c"
+    }
+   },
+   "look": "INTERIOR_CANDLE",
+   "shadow": {
+    "focus": [
+     -8,
+     3,
+     -4
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -11.0,
+      -2.4
+     ],
+     "yaw": 270,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 14,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": -10
+      },
+      {
+       "clip": "watchStill",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "look": [
+      -0.02,
+      -0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5,
+       4.6,
+       7.6
+      ],
+      "target": [
+       -11,
+       4.0,
+       -2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.300000000000001,
+       4.51,
+       6.1
+      ],
+      "target": [
+       -11,
+       4.0,
+       -2.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -20,
+      9,
+      -5.5
+     ],
+     "target": [
+      -10,
+      1,
+      -2.4
+     ],
+     "color": "#6a8ad8",
+     "intensity": 900,
+     "angle": 14,
+     "penumbra": 0.8,
+     "gobo": "window"
+    },
+    {
+     "kind": "point",
+     "pos": [
+      4,
+      6,
+      2
+     ],
+     "color": "#ffb070",
+     "intensity": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "32_stare",
+   "cue": 203,
+   "set": "kitchen",
+   "setParams": {
+    "chairs": [
+     {
+      "x": -11.5,
+      "z": -2.4,
+      "yaw": 270
+     }
+    ],
+    "table": null,
+    "window": {
+     "z": -5.5,
+     "width": 5,
+     "y0": 6.0,
+     "y1": 9.8,
+     "glow": 0.25,
+     "sky": "#16223c"
+    }
+   },
+   "look": "INTERIOR_CANDLE",
+   "shadow": {
+    "focus": [
+     -8,
+     3,
+     -4
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -11.0,
+      -2.4
+     ],
+     "yaw": 270,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 21,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": -10
+      },
+      {
+       "clip": "watchStill",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "look": [
+      -0.03,
+      -0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.5,
+       5.0,
+       2.1
+      ],
+      "target": [
+       -11,
+       4.4,
+       -2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.279999999999999,
+       4.976,
+       1.9200000000000002
+      ],
+      "target": [
+       -11,
+       4.4,
+       -2.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -20,
+      9,
+      -5.5
+     ],
+     "target": [
+      -10,
+      1,
+      -2.4
+     ],
+     "color": "#6a8ad8",
+     "intensity": 900,
+     "angle": 14,
+     "penumbra": 0.8,
+     "gobo": "window"
+    }
+   ]
+  },
+  {
+   "id": "33_thursday",
+   "cue": 211,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       7,
+       30
+      ],
+      "target": [
+       0,
+       6.5,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       6.94,
+       25.68
+      ],
+      "target": [
+       0,
+       6.5,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 68
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 68
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 68
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 68
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0,
+       "outAt": 68
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 5,
+     "mood": "worried",
+     "walk": 0.2,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "click",
+     "word": 218
+    }
+   ]
+  },
+  {
+   "id": "34_hill",
+   "cue": 221,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6,
+       8
+      ],
+      "target": [
+       4,
+       30,
+       -150
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.84,
+       7.4399999999999995,
+       -1.4800000000000004
+      ],
+      "target": [
+       4,
+       30,
+       -150
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 10,
+      "f1": 60,
+      "ampDeg": [
+       0.05,
+       0.35
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      4,
+      -170
+     ],
+     "dir": 0,
+     "width": 56,
+     "height": 46,
+     "depth": 16,
+     "eyes": 36,
+     "advance": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 63,
+       "v": 40
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "35_church",
+   "cue": 228,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10,
+       2,
+       -14
+      ],
+      "target": [
+       -16,
+       24,
+       -48
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.88,
+       3.76,
+       -16.72
+      ],
+      "target": [
+       -16,
+       24,
+       -48
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 50,
+      "ampDeg": [
+       0.05,
+       0.3
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      -14,
+      -72
+     ],
+     "dir": 0,
+     "width": 48,
+     "height": 44,
+     "depth": 16,
+     "eyes": 30
+    }
+   ]
+  },
+  {
+   "id": "36_bakery",
+   "cue": 234,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -12,
+       4.5,
+       -6
+      ],
+      "target": [
+       -17,
+       5.5,
+       -25
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -13.1,
+       4.6,
+       -7.9
+      ],
+      "target": [
+       -17,
+       5.5,
+       -25
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.05,
+       0.3
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      -17,
+      -40
+     ],
+     "dir": 0,
+     "width": 34,
+     "height": 28,
+     "depth": 16,
+     "eyes": 16,
+     "advance": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 41,
+       "v": 16
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 235
+    }
+   ]
+  },
+  {
+   "id": "37_busstop",
+   "cue": 239,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       16,
+       3.5,
+       12
+      ],
+      "target": [
+       22,
+       3.5,
+       -1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       16.0,
+       3.5,
+       10.64
+      ],
+      "target": [
+       22,
+       3.5,
+       -1.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      22,
+      -26
+     ],
+     "dir": 0,
+     "width": 30,
+     "height": 26,
+     "depth": 16,
+     "eyes": 12,
+     "advance": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 28,
+       "v": 24
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "word": 241
+    }
+   ]
+  },
+  {
+   "id": "38_swallowpush",
+   "cue": 243,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      1.5,
+      1.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 21,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pushUp",
+       "word": 0
+      }
+     ],
+     "silhouette": {},
+     "scale": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 51,
+       "v": 1
+      },
+      {
+       "f": 56,
+       "v": 0.02
+      }
+     ]
+    },
+    {
+     "character": "coach",
+     "pos": [
+      -6,
+      3
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lieBack",
+       "at": -10
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.5,
+       17
+      ],
+      "target": [
+       0,
+       2.5,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.6,
+       4.26,
+       15.14
+      ],
+      "target": [
+       0,
+       2.5,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4,
+      6.2,
+      12
+     ],
+     "target": [
+      -6,
+      1.2,
+      3
+     ],
+     "color": "#ffd8b0",
+     "intensity": 60,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      4,
+      -22
+     ],
+     "dir": 0,
+     "width": 28,
+     "height": 22,
+     "depth": 16,
+     "eyes": 10,
+     "advance": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 52,
+       "v": 16
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "39_lay",
+   "cue": 249,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      2.5,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 252,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lieBack",
+       "at": -10
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       7.5,
+       7
+      ],
+      "target": [
+       0.5,
+       0.6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.86,
+       6.948,
+       6.4399999999999995
+      ],
+      "target": [
+       0.5,
+       0.6,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2.5,
+      5.8,
+      9
+     ],
+     "target": [
+      0.5,
+      0.8,
+      0
+     ],
+     "color": "#ffd8b0",
+     "intensity": 70,
+     "angle": 16,
+     "penumbra": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 254
+    }
+   ]
+  },
+  {
+   "id": "40_kick",
+   "cue": 256,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      -6,
+      2
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "f": 14,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "karateKick",
+       "word": 34
+      }
+     ],
+     "silhouette": {
+      "blackEye": "L"
+     },
+     "scale": 2.4
+    },
+    {
+     "character": "hollis",
+     "pos": [
+      -12,
+      5
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       5.5,
+       24
+      ],
+      "target": [
+       2,
+       7,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0,
+       5.65,
+       21.2
+      ],
+      "target": [
+       2,
+       7,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 38,
+      "f1": 48,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -10,
+      9.6,
+      14
+     ],
+     "target": [
+      -12,
+      4.6,
+      5
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      10,
+      -18
+     ],
+     "dir": 0,
+     "width": 30,
+     "height": 26,
+     "depth": 16,
+     "eyes": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 260
+    }
+   ]
+  },
+  {
+   "id": "41_gone",
+   "cue": 263,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 21,
+       "v": "shocked"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       4.8,
+       9.4
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5499999999999998,
+       4.79,
+       9.030000000000001
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sound": "hit"
+  },
+  {
+   "id": "42_grab",
+   "cue": 264,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      -2.3,
+      2
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 12
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      2.3,
+      2
+     ],
+     "yaw": -70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 1,
+      "offset": [
+       2.2,
+       -4.6
+      ],
+      "lag": 3,
+      "mimic": false
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       4.4,
+       14
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.20000000000000007,
+       4.32,
+       11.6
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 265
+    }
+   ]
+  },
+  {
+   "id": "43_dontlet",
+   "cue": 268,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      268,
+      272
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       4.8,
+       9.2
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5499999999999998,
+       4.79,
+       8.84
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      11
+     ],
+     "target": [
+      0,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "44_rolledup",
+   "cue": 273,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      2.6,
+      0.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 21,
+       "v": "angryFrown"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -14,
+       7,
+       30
+      ],
+      "target": [
+       0,
+       6,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -11.72,
+       6.88,
+       26.88
+      ],
+      "target": [
+       0,
+       6,
+       4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.05,
+       0.35
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      44
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 30,
+     "depth": 16,
+     "eyes": 20,
+     "advance": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 61,
+       "v": 12
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "45_stepped",
+   "cue": 281,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      2.0,
+      0.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "path": [
+      {
+       "word": 282,
+       "pos": [
+        2.0,
+        0.0
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -1.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9,
+       4.5,
+       -4
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.52,
+       4.44,
+       -3.52
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 16
+    }
+   ]
+  },
+  {
+   "id": "46_noshadow2",
+   "cue": 287,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.0,
+      1.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "angryFrown"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       1.0,
+       -7.0
+      ],
+      "target": [
+       -1.0,
+       6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.81,
+       1.3,
+       -6.52
+      ],
+      "target": [
+       -1.0,
+       6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 22
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 289
+    }
+   ]
+  },
+  {
+   "id": "47_holdonto",
+   "cue": 292,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.0,
+      1.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 21,
+       "v": "angryFrown"
+      }
+     ],
+     "look": [
+      -0.02,
+      0
+     ],
+     "talk": [
+      292,
+      296
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.2,
+       4.8,
+       8.0
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.74,
+       4.79,
+       7.65
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      1.0,
+      9.6,
+      10.0
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      1.0
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "48_pulling",
+   "cue": 297,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "at": -4
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -2.0,
+      1.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tugForward",
+       "at": -4
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.4,
+       4.2,
+       4
+      ],
+      "target": [
+       -2.6,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.24,
+       4.168,
+       3.68
+      ],
+      "target": [
+       -2.6,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 16
+    }
+   ]
+  },
+  {
+   "id": "49_toward",
+   "cue": 302,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.0,
+      1.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tugForward",
+       "at": -4
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.5,
+       4.6,
+       6
+      ],
+      "target": [
+       -2.0,
+       4.5,
+       1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.0,
+       4.596,
+       5.808
+      ],
+      "target": [
+       -2.0,
+       4.5,
+       1.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 307
+    }
+   ]
+  },
+  {
+   "id": "50_rule",
+   "cue": 309,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.5
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 314,
+       "v": "thinking"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.8,
+       5.7
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.25,
+       4.79,
+       5.34
+      ],
+      "target": [
+       -2.6,
+       4.6,
+       -1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      -0.6000000000000001,
+      9.6,
+      7.5
+     ],
+     "target": [
+      -2.6,
+      4.6,
+      -1.5
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "51_letgo",
+   "cue": 316,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      -2.0,
+      1.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tugForward",
+       "at": -4
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9,
+       4.2,
+       4
+      ],
+      "target": [
+       -2.6,
+       3,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.088,
+       4.104,
+       3.68
+      ],
+      "target": [
+       -2.6,
+       3,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 16
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 317
+    }
+   ]
+  },
+  {
+   "id": "52_ran",
+   "cue": 319,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.0,
+      1.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 14,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -2.0,
+        1.2
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -1.5,
+        22
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       5.5,
+       -4.0
+      ],
+      "target": [
+       -2,
+       4,
+       14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6,
+       5.44,
+       -3.2800000000000002
+      ],
+      "target": [
+       -2,
+       4,
+       14
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      30
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 16
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 321
+    }
+   ]
+  },
+  {
+   "id": "53_shouted",
+   "cue": 326,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.0,
+      1.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      326,
+      329
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.8,
+       -6.2
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.025,
+       4.79,
+       -5.84
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      1.0,
+      9.6,
+      10.0
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      1.0
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    }
+   ]
+  },
+  {
+   "id": "54_leaned",
+   "cue": 330,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.0,
+      1.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       2.0,
+       -4.5
+      ],
+      "target": [
+       -1.6,
+       12,
+       14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.33,
+       2.5,
+       -3.575
+      ],
+      "target": [
+       -1.6,
+       12,
+       14
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      22
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 12,
+     "lean": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 30,
+       "v": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "55_stopped",
+   "cue": 336,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       5,
+       3
+      ],
+      "target": [
+       0,
+       14,
+       18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5699999999999998,
+       5.27,
+       3.45
+      ],
+      "target": [
+       0,
+       14,
+       18
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.1
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      22
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 30,
+     "lean": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 337
+    }
+   ]
+  },
+  {
+   "id": "56_walkedout",
+   "cue": 338,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0.4,
+      14
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 21,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      },
+      {
+       "clip": "holdHandR",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        2.2,
+        15
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        2.2,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.2,
+      15
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 21,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      },
+      {
+       "clip": "holdHandL",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -2.2,
+        15
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -2.2,
+        9
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       4.4,
+       -3.5
+      ],
+      "target": [
+       0,
+       5,
+       12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.33999999999999997,
+       4.436,
+       -2.5700000000000003
+      ],
+      "target": [
+       0,
+       5,
+       12
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      24
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 14,
+     "lean": 0.5
+    }
+   ]
+  },
+  {
+   "id": "57_myshadow",
+   "cue": 342,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      2.2,
+      8
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandR",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.7,
+       4.8,
+       1.0
+      ],
+      "target": [
+       2.2,
+       4.6,
+       8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.2750000000000004,
+       4.79,
+       1.35
+      ],
+      "target": [
+       2.2,
+       4.6,
+       8
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      24
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 10,
+     "lean": 0.5
+    }
+   ]
+  },
+  {
+   "id": "58_hands",
+   "cue": 344,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      2.2,
+      9
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      },
+      {
+       "clip": "holdHandR",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        2.2,
+        9
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        2.2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.2,
+      9
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      },
+      {
+       "clip": "holdHandL",
+       "at": -10
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -2.2,
+        9
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -2.2,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.0,
+       -6.0
+      ],
+      "target": [
+       0,
+       3.6,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.15999999999999998,
+       3.952,
+       -4.5600000000000005
+      ],
+      "target": [
+       0,
+       3.6,
+       6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      24
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 10,
+     "lean": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 348
+    }
+   ]
+  },
+  {
+   "id": "59_brim",
+   "cue": 352,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -2.2,
+      5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandL",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4000000000000004,
+       5.4,
+       -1.5999999999999996
+      ],
+      "target": [
+       -2.2,
+       5.2,
+       5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.9520000000000004,
+       5.392,
+       -1.3359999999999996
+      ],
+      "target": [
+       -2.2,
+       5.2,
+       5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 354
+    }
+   ]
+  },
+  {
+   "id": "60_apart",
+   "cue": 356,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      2.2,
+      5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandR",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.2,
+      5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandL",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.0,
+       -5.0
+      ],
+      "target": [
+       0,
+       8,
+       18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.13999999999999996,
+       4.32,
+       -3.16
+      ],
+      "target": [
+       0,
+       8,
+       18
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      26
+     ],
+     "dir": 180,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 24,
+     "apart": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 57,
+       "v": 0
+      },
+      {
+       "f": 113,
+       "v": 0.9
+      }
+     ],
+     "runners": 80,
+     "runRange": 50
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 360,
+     "lead": 1.0
+    }
+   ]
+  },
+  {
+   "id": "61_running",
+   "cue": 362,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "wet": 0.7
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#101826",
+     "density": 0.005
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "cine": {
+    "exposure": 1.0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       9,
+       24
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3,
+       8.25,
+       19.5
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "theDark",
+     "pos": [
+      0,
+      -20
+     ],
+     "dir": 0,
+     "width": 40,
+     "height": 34,
+     "depth": 16,
+     "eyes": 24,
+     "apart": [
+      {
+       "f": 0,
+       "v": 0.35
+      },
+      {
+       "f": 70,
+       "v": 1.0
+      }
+     ],
+     "runners": 140,
+     "runRange": 60
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 6,
+     "mood": "stunned",
+     "walk": 0,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ]
+  },
+  {
+   "id": "62_dogjump",
+   "cue": 367,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      2,
+      2
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 372,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wag",
+       "word": 31
+      }
+     ]
+    },
+    {
+     "character": "odell",
+     "pos": [
+      -3.5,
+      1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 372,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      7,
+      1.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        7,
+        1.5
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        2.6,
+        2
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 22,
+       "y": 0
+      },
+      {
+       "f": 28,
+       "y": 1.6
+      },
+      {
+       "f": 34,
+       "y": 0
+      }
+     ],
+     "scale": [
+      {
+       "f": 33,
+       "v": 1
+      },
+      {
+       "f": 36,
+       "v": 0.02
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       4.4,
+       14
+      ],
+      "target": [
+       1,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2000000000000002,
+       4.32,
+       11.6
+      ],
+      "target": [
+       1,
+       4.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      9.6,
+      11
+     ],
+     "target": [
+      1,
+      4.6,
+      2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 371
+    }
+   ]
+  },
+  {
+   "id": "63_pushback",
+   "cue": 375,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "coach",
+     "pos": [
+      0.5,
+      1.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pushUp",
+       "word": 0
+      }
+     ],
+     "silhouette": {}
+    },
+    {
+     "character": "coach",
+     "pos": [
+      -6,
+      3
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 28,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lieBack",
+       "at": -10
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "donut"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.0,
+       15
+      ],
+      "target": [
+       -1,
+       2.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.43999999999999995,
+       3.68,
+       12.92
+      ],
+      "target": [
+       -1,
+       2.0,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4,
+      6.2,
+      12
+     ],
+     "target": [
+      -6,
+      1.2,
+      3
+     ],
+     "color": "#ffd8b0",
+     "intensity": 60,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 379
+    }
+   ]
+  },
+  {
+   "id": "64_lasteye",
+   "cue": 382,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "hollis",
+     "pos": [
+      2.5,
+      -4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 14,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {
+      "blackEye": "L"
+     },
+     "scale": 2.4,
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        2.5,
+        -6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        2.5,
+        -2
+       ]
+      }
+     ]
+    },
+    {
+     "character": "hollis",
+     "pos": [
+      -3.5,
+      3
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 14,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       1.6,
+       15
+      ],
+      "target": [
+       0,
+       7.5,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1600000000000001,
+       2.308,
+       13.2
+      ],
+      "target": [
+       0,
+       7.5,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -1.5,
+      9.6,
+      12
+     ],
+     "target": [
+      -3.5,
+      4.6,
+      3
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 388
+    }
+   ]
+  },
+  {
+   "id": "65_never",
+   "cue": 392,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       8,
+       28
+      ],
+      "target": [
+       0,
+       6,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.15,
+       7.7,
+       22.9
+      ],
+      "target": [
+       0,
+       6,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 8
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 11
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 14
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 17
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0,
+       "onAt": 20
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 8,
+     "area": [
+      -14,
+      -20.4,
+      6,
+      -19.0
+     ],
+     "facing": 90,
+     "seed": 7,
+     "mood": "calm",
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "66_findway",
+   "cue": 398,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "odell",
+     "pos": [
+      -7.5,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -7.5,
+        -12
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -7.5,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "character": "coach",
+     "pos": [
+      8.5,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        8.5,
+        -13
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        8.5,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -3,
+      -8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        -3,
+        -9
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -3,
+        -2
+       ]
+      }
+     ]
+    },
+    {
+     "character": "hollis",
+     "pos": [
+      4,
+      -9
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        4,
+        -13
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        4,
+        -5
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       6,
+       23
+      ],
+      "target": [
+       0,
+       4.5,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1,
+       5.775,
+       19.1
+      ],
+      "target": [
+       0,
+       4.5,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 408
+    }
+   ]
+  },
+  {
+   "id": "67_neverscared",
+   "cue": 412,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      -2.6,
+      -1.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 14,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      1.8,
+      -1.6
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 14,
+       "v": "smug"
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       4.4,
+       10.8
+      ],
+      "target": [
+       -0.4,
+       4.0,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0,
+       4.32,
+       8.4
+      ],
+      "target": [
+       -0.4,
+       4.0,
+       -1.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      -0.6000000000000001,
+      9.6,
+      8
+     ],
+     "target": [
+      -2.6,
+      4.6,
+      -1
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "68_hiding",
+   "cue": 420,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 0.75,
+      "flatDir": 180
+     },
+     "follow": {
+      "actor": 0,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       1.6,
+       6.5
+      ],
+      "target": [
+       0,
+       0.6,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.8439999999999999,
+       1.54,
+       6.146
+      ],
+      "target": [
+       0,
+       0.6,
+       0.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "saturation": 0.7
+   }
+  },
+  {
+   "id": "69_pastme",
+   "cue": 428,
+   "set": "oldTown",
+   "setParams": {
+    "night": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 28,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "f": 28,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "peek",
+       "at": -4
+      }
+     ],
+     "silhouette": {},
+     "follow": {
+      "actor": 0,
+      "offset": [
+       1.8,
+       -3.4
+      ],
+      "lag": 3,
+      "mimic": false
+     },
+     "look": [
+      0.03,
+      -0.02
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       5.0,
+       -7.5
+      ],
+      "target": [
+       1,
+       4.8,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.096,
+       4.992,
+       -7.224
+      ],
+      "target": [
+       1,
+       4.8,
+       -0.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "vfx": [
+    {
+     "type": "streetLamps",
+     "lamps": [
+      {
+       "pos": [
+        -26,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        -13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        0,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        13,
+        -3.4
+       ],
+       "yaw": 0
+      },
+      {
+       "pos": [
+        26,
+        -3.4
+       ],
+       "yaw": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 430
+    }
+   ]
+  },
+  {
+   "id": "70_climbed",
+   "cue": 433,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      0.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 437,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      1.4,
+      7
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "silhouette": {},
+     "path": [
+      {
+       "u": 0,
+       "pos": [
+        1.4,
+        7
+       ]
+      },
+      {
+       "word": 436,
+       "pos": [
+        1.0,
+        1.3
+       ]
+      }
+     ],
+     "scale": [
+      {
+       "f": 31,
+       "v": 1
+      },
+      {
+       "f": 42,
+       "v": 0.02
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       4.4,
+       13.8
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       4.32,
+       11.200000000000001
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0.8
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      9.4
+     ],
+     "target": [
+      0,
+      4.6,
+      0.4
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 437
+    }
+   ]
+  },
+  {
+   "id": "71_stepout",
+   "cue": 440,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      0.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "path": [
+      {
+       "word": 449,
+       "pos": [
+        0,
+        0.4
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        0,
+        8.5
+       ]
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ],
+     "silhouette": {
+      "flat": true,
+      "stretch": 1.6,
+      "flatDir": 180
+     },
+     "follow": {
+      "actor": 0,
+      "offset": [
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       5,
+       25
+      ],
+      "target": [
+       0,
+       4,
+       3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.0,
+       4.85,
+       21.7
+      ],
+      "target": [
+       0,
+       4,
+       3
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "72_hug",
+   "cue": 456,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.1,
+      1.2
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "word": 10
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      1.1,
+      1.2
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "word": 10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.8,
+       9.6
+      ],
+      "target": [
+       0,
+       4.4,
+       1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.125,
+       4.78,
+       9.18
+      ],
+      "target": [
+       0,
+       4.4,
+       1.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      2,
+      9.6,
+      10.2
+     ],
+     "target": [
+      0,
+      4.6,
+      1.2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 462
+    }
+   ]
+  },
+  {
+   "id": "73_twoshadows",
+   "cue": 464,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -4.6,
+      0.0
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 14,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      4.6,
+      0.0
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.2,
+      -1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandL",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    },
+    {
+     "character": "dex",
+     "pos": [
+      2.2,
+      -1.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdHandR",
+       "at": -10
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5,
+       19.5
+      ],
+      "target": [
+       0,
+       4.2,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       4.872,
+       16.3
+      ],
+      "target": [
+       0,
+       4.2,
+       -0.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 470
+    }
+   ]
+  },
+  {
+   "id": "74_stillsays",
+   "cue": 476,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.2,
+      0.2
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "talkStyle": "smile",
+     "talk": [
+      476,
+      484
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      4.4,
+      -0.6
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5,
+       4.4,
+       11
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.25,
+       4.34,
+       9.35
+      ],
+      "target": [
+       0.5,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    },
+    {
+     "kind": "spot",
+     "pos": [
+      0.8,
+      9.6,
+      9.2
+     ],
+     "target": [
+      -1.2,
+      4.6,
+      0.2
+     ],
+     "color": "#ffd8b0",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.8
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.3,
+      0.5,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#9ab8ff",
+     "intensity": 1.4
+    }
+   ]
+  },
+  {
+   "id": "75_shakes",
+   "cue": 485,
+   "set": "oldTown",
+   "setParams": {
+    "night": true,
+    "porch": true
+   },
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2640",
+     "density": 0.0045
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 22
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 28,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headShake",
+       "word": 46
+      }
+     ],
+     "silhouette": {}
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       5.2,
+       5.8
+      ],
+      "target": [
+       0,
+       4.8,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.075,
+       5.18,
+       5.45
+      ],
+      "target": [
+       0,
+       4.8,
+       -1.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.3
+    }
+   },
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      2.6,
+      5.0,
+      -1.8
+     ],
+     "color": "#ffc070",
+     "intensity": 46,
+     "distance": 22
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 492
+    }
+   ]
+  }
+ ]
+}
