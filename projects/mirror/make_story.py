@@ -159,6 +159,27 @@ RISERS = [{"type": WR + "riser_05", "at": 0, "gain": 10},                       
           {"type": WR + "riser_11", "word": 130, "lead": 0.83, "gain": 5},           # "It was never early." - the reveal (short, so it clears the catch)
           {"type": WR + "riser_13", "word": 159, "lead": 2.67, "gain": 4}]           # "If yours ever waves first..." - softer ending
 
+# ---------------------------------------------------------------- draft 15: the cinematic finish Shadows and the cars video have
+# (zaiyh: Mirror looked lower quality). Rooms were lit with DAY_FAIR, an outdoor preset with flat fill and no practicals.
+# Now: INTERIOR_SUNBEAM (warm grade, vignette, grain, haze), a sun shaft through a window gobo, a warm lamp, and a rim light
+# so the characters separate from the walls; Grandma's room keeps its golden hour with a lamp and rim added.
+# INTERIOR_SUNBEAM's finish, brighter and with less vignette (draft 16: the lunch room and the close-ups were a third black).
+# lookOverrides replace whole keys, so this is the full post block.
+SUNBEAM_POST = {"toneMapping": "agx", "exposure": 1.4, "bloom": {"strength": 0.5, "radius": 0.7, "threshold": 0.8}, "ao": {"radius": 1.3, "intensity": 1.1},
+                "grade": {"saturation": 1.08, "contrast": 1.06, "lift": [0.015, 0.01, 0.005], "gain": [1.05, 1.0, 0.93], "gamma": 1.0, "vignette": 0.22,
+                          "shadowTint": [0, 0.006, 0.016], "highlightTint": [0.03, 0.015, 0], "grain": 0.02}}
+def ROOM_LIGHTS(sun_from, lamp, rim="#ffe8c8", sun=650):
+    return [{"kind": "spot", "pos": sun_from, "target": [2, 0, -4], "color": "#ffe6c0", "intensity": sun, "angle": 16, "penumbra": 0.8, "gobo": "window", "shadow": True},
+            {"kind": "point", "pos": lamp, "color": "#ffb878", "intensity": 30, "distance": 22},
+            {"kind": "rim", "from": [0.4, 0.6, -1], "target": [0, 4, 0], "color": rim, "intensity": 1.2}]
+for _sc, _sun, _lamp in (("hall", [-16, 13, 8], [-3, 7, -8]), ("bath", [-14, 12, 6], [-6, 7, -6]), ("kitchen", [-14, 12, 8], [8, 7, -4]),
+                        ("lunch", [-16, 12, 6], [6, 8, -6])):
+    SCENES[_sc].update(look="INTERIOR_SUNBEAM", lights=ROOM_LIGHTS(_sun, _lamp),
+                       lookOverrides={"post": SUNBEAM_POST})     # draft 16: less vignette, brighter (lunch room and close-ups were too dark)
+SCENES["gran"]["lights"] = [{"kind": "point", "pos": [4, 6.5, -6], "color": "#ffb070", "intensity": 34, "distance": 22, "flicker": 0.04},
+                            {"kind": "rim", "from": [0.5, 0.5, -1], "target": [0, 4, 0], "color": "#ffc890", "intensity": 1.3}]
+SCENES["gran"]["lookOverrides"] = {"fog": {"color": "#c88a70", "density": 0.007}}
+TOWN = lambda seed: crowd([-14, -20.4, 10, -19.0], 8, facing=90, seed=seed, mood="calm", walk=0.5, walkDir=90, bothWays=True)
 # ================================================================ 1. the rule (0-30)
 # the rule, shown the normal way: Dex waves first, his reflection copies him a second later ("copies you one second late")
 S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False, clips=[("wave", L(0, 2))]), REFL(0, face="happyArcs", lag=30)],
@@ -194,21 +215,6 @@ S("hall", 40, "hall", [DEX(11.4, -10.2, 200, "determined")], cam([9.5, 5, -13.5]
 S("toaster", 42, "kitchen", [],
   cam([5.2, 3.2, -3.6], [9, 4.6, 6], push=0.06, fov=40), vfx=[PROPS(*TOASTER), MIRRORS({"pos": [6, 3.4, -3.58], "size": [1.6, 1.0], "kind": "lens", "frame": "#9aa0a8",
   "sheet": {"color": "#c84a4a", "onAt": L(42, 44)}})], pop=44)
-# ---------------------------------------------------------------- draft 15: the cinematic finish Shadows and the cars video have
-# (zaiyh: Mirror looked lower quality). Rooms were lit with DAY_FAIR, an outdoor preset with flat fill and no practicals.
-# Now: INTERIOR_SUNBEAM (warm grade, vignette, grain, haze), a sun shaft through a window gobo, a warm lamp, and a rim light
-# so the characters separate from the walls; Grandma's room keeps its golden hour with a lamp and rim added.
-def ROOM_LIGHTS(sun_from, lamp, rim="#ffe8c8", sun=650):
-    return [{"kind": "spot", "pos": sun_from, "target": [2, 0, -4], "color": "#ffe6c0", "intensity": sun, "angle": 16, "penumbra": 0.8, "gobo": "window", "shadow": True},
-            {"kind": "point", "pos": lamp, "color": "#ffb878", "intensity": 30, "distance": 22},
-            {"kind": "rim", "from": [0.4, 0.6, -1], "target": [0, 4, 0], "color": rim, "intensity": 1.2}]
-for _sc, _sun, _lamp in (("hall", [-16, 13, 8], [-3, 7, -8]), ("bath", [-14, 12, 6], [-6, 7, -6]), ("kitchen", [-14, 12, 8], [8, 7, -4]),
-                        ("lunch", [-16, 12, 6], [6, 8, -6])):
-    SCENES[_sc].update(look="INTERIOR_SUNBEAM", lights=ROOM_LIGHTS(_sun, _lamp))
-SCENES["gran"]["lights"] = [{"kind": "point", "pos": [4, 6.5, -6], "color": "#ffb070", "intensity": 34, "distance": 22, "flicker": 0.04},
-                            {"kind": "rim", "from": [0.5, 0.5, -1], "target": [0, 4, 0], "color": "#ffc890", "intensity": 1.3}]
-SCENES["gran"]["lookOverrides"] = {"fog": {"color": "#c88a70", "density": 0.007}}
-TOWN = lambda seed: crowd([-14, -20.4, 10, -19.0], 8, facing=90, seed=seed, mood="calm", walk=0.5, walkDir=90, bothWays=True)
 GRAN_CAM = lambda push: cam([13.2, 5.0, -2], [5, 6.4, 4], push=push, fov=46)        # sees Grandma and her mirror together
 S("forty", 45, "gran", [A("grandma", 12.6, -0.5, -50, "deadpan", look=[0.02, 0])], GRAN_CAM(0.12),
   vfx=[MIRRORS(GRAN_MIRROR(sheet={"color": "#d8c89a"}), backdrop=GRAN_BACK)])

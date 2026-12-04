@@ -17,7 +17,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -25,6 +25,95 @@
      -6
     ],
     "extent": 22
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -633,7 +722,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -641,6 +730,95 @@
      -6
     ],
     "extent": 22
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -1174,7 +1352,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -1182,6 +1360,95 @@
      -6
     ],
     "extent": 22
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -1936,7 +2203,7 @@
     "wall": "#cfe6e4",
     "floor": "#e8e8e2"
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      0,
@@ -1944,6 +2211,95 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14,
+      12,
+      6
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      7,
+      -6
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -2087,7 +2443,7 @@
     "wall": "#cfe6e4",
     "floor": "#e8e8e2"
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      0,
@@ -2095,6 +2451,95 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14,
+      12,
+      6
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      7,
+      -6
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -2174,7 +2619,7 @@
     "wall": "#cfe6e4",
     "floor": "#e8e8e2"
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      0,
@@ -2182,6 +2627,95 @@
      -6
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14,
+      12,
+      6
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -6,
+      7,
+      -6
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -2318,7 +2852,7 @@
     "accent": "#8a5a4a",
     "stairs": true
    },
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "shadow": {
     "focus": [
      4,
@@ -2326,6 +2860,95 @@
      -6
     ],
     "extent": 22
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16,
+      13,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      -3,
+      7,
+      -8
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [
     {
@@ -2854,7 +3477,7 @@
    "id": "08_toaster",
    "cue": 42,
    "set": "kitchen",
-   "look": "DAY_FAIR",
+   "look": "INTERIOR_SUNBEAM",
    "setParams": {
     "wall": "#e8d8c0",
     "wallDark": "#d0bca0",
@@ -2872,6 +3495,95 @@
      -2
     ],
     "extent": 20
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14,
+      12,
+      8
+     ],
+     "target": [
+      2,
+      0,
+      -4
+     ],
+     "color": "#ffe6c0",
+     "intensity": 650,
+     "angle": 16,
+     "penumbra": 0.8,
+     "gobo": "window",
+     "shadow": true
+    },
+    {
+     "kind": "point",
+     "pos": [
+      8,
+      7,
+      -4
+     ],
+     "color": "#ffb878",
+     "intensity": 30,
+     "distance": 22
+    },
+    {
+     "kind": "rim",
+     "from": [
+      0.4,
+      0.6,
+      -1
+     ],
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "color": "#ffe8c8",
+     "intensity": 1.2
+    }
+   ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
    },
    "actors": [],
    "camera": {
@@ -3361,6 +4073,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "grandma",
@@ -4176,6 +4930,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "lunchlady2",
@@ -4343,6 +5139,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "lunchlady2",
@@ -4723,6 +5561,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -4865,6 +5745,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "bea",
@@ -5483,6 +6405,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -6085,6 +7049,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -6691,6 +7697,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -7252,6 +8300,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -7810,6 +8900,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -8370,6 +9502,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -9146,6 +10320,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -9752,6 +10968,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -10352,6 +11610,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
@@ -11433,6 +12733,48 @@
      "intensity": 1.2
     }
    ],
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "agx",
+     "exposure": 1.4,
+     "bloom": {
+      "strength": 0.5,
+      "radius": 0.7,
+      "threshold": 0.8
+     },
+     "ao": {
+      "radius": 1.3,
+      "intensity": 1.1
+     },
+     "grade": {
+      "saturation": 1.08,
+      "contrast": 1.06,
+      "lift": [
+       0.015,
+       0.01,
+       0.005
+      ],
+      "gain": [
+       1.05,
+       1.0,
+       0.93
+      ],
+      "gamma": 1.0,
+      "vignette": 0.22,
+      "shadowTint": [
+       0,
+       0.006,
+       0.016
+      ],
+      "highlightTint": [
+       0.03,
+       0.015,
+       0
+      ],
+      "grain": 0.02
+     }
+    }
+   },
    "actors": [
     {
      "character": "dex",
