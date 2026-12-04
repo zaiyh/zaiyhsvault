@@ -7,6 +7,8 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
+
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
 - **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
   narration.wav words.json out.wav out_words.json 1.12 0.18` on every voice-over (pauses capped at 0.18 s, longer
