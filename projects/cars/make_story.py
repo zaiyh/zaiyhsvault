@@ -390,6 +390,18 @@ add_sfx("fine", {"type": "yeah_kid", "word": 213, "gain": -3})                  
 add_sfx("giveaway", {"type": "whisper_hi", "word": 215, "gain": 7, "duck": 9})         # Dex, sheepish: "hi"
 punch("shoebox", 15, 0.3, "pop_c"); punch("dexcar", 85); punch("sofa", 118, 0.3, "pop_c")
 punch("zoom", 200, 0.4, "pop_c"); punch("fine", 213, 0.3, "pop_soft_in")
+# template rule: no bare walls behind anyone indoors. Dex's sister's bedroom showed a plain grey-blue wall behind her:
+# warm wallpaper and three framed pictures on the back wall either side of the window (the posters stay on the right).
+def _pic(x, y, w, h, frame, art, z=-13.86):
+    items = [{"shape": "box", "pos": [x, y, z], "size": [w, h, 0.16], "color": frame}]
+    for (ax, ay, aw, ah, c) in art: items.append({"shape": "box", "pos": [x + ax * w, y + ay * h, z + 0.12], "size": [aw * w, ah * h, 0.06], "color": c})
+    return items
+BED_ART = {"type": "props", "items": _pic(-6.2, 9.2, 3.0, 2.2, "#6a4228", [(0, 0.08, 0.86, 0.6, "#9cc4e0"), (0, -0.3, 0.86, 0.22, "#5a9a4a"), (0.22, 0.2, 0.16, 0.2, "#f2d24a")])
+                                     + _pic(-10.4, 9.6, 1.8, 2.4, "#8a5a4a", [(0, 0, 0.8, 0.84, "#e8c8a0"), (0, -0.05, 0.4, 0.4, "#c86a4a")])
+                                     + _pic(5.0, 8.8, 2.0, 1.6, "#3a3a44", [(0, 0, 0.84, 0.8, "#d8a0b8"), (-0.15, -0.1, 0.3, 0.4, "#7a5aa0"), (0.18, 0.05, 0.3, 0.5, "#4a7aa0")])}
+for name in ("fever", "fine"):
+    SHOT[name]["setParams"] = {**SHOT[name].get("setParams", {}), "wall": "#f2d8c4", "accent": "#e8a8b8"}
+    SHOT[name].setdefault("vfx", []).append(BED_ART)
 
 # ---------------------------------------------------------------- write
 assert CUES == NEXT, ([c for c in CUES if c not in NEXT], [c for c in NEXT if c not in CUES])
