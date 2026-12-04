@@ -7,6 +7,20 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
+- **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
+  narration.wav words.json out.wav out_words.json 1.12 0.18` on every voice-over (pauses capped at 0.18 s, longer
+  after key short lines, read 1.12x with pitch kept; it re-times words.json so nothing needs re-aligning). Split any
+  two-sentence shot into two angles (a reaction close-up, an over-the-shoulder, a tighter push). Mirror went 63 s to
+  50.8 s and 27 to 33 shots; zaiyh: "a lot more attractive and easier to watch".
+- **Hook riser loud enough to notice** (Warrior riser at gain 10 on frame 0) with a small shake on its peak
+  (`IMPACT(peak_frame, 0.3)`), then risers on every hype moment.
+- **No open sky or bare walls behind anyone.** Rooms are built without a front wall: any camera looking toward +z needs
+  a dressed wall (striped paper, skirting, framed pictures; see HALL_FRONT in projects/mirror/make_story.py), and
+  mirrors and windows show it too. Check one still per shot for bare backgrounds before rendering.
+- **Characters on stairs:** drive `lift` from the step under their leading hand or foot (bea_climb in mirror), and tilt
+  the body along the slope; do not allow actor<>set touching for a climb, or the clipping check misses legs in the steps.
+
 From "umbrella" (2026-12-03, final 77.3: measured 80.4, visual 70 by Claude's own review, no fresh-eyes reviewer):
 - **Low reverse close-ups put a dark body blob across the top of the frame** ("pulled", "harder": the hanging guard
   between camera and sky). For a close-up under hanging or tall characters, keep other bodies out of the top third
