@@ -89,8 +89,6 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), pop=None, talk=
     sx = list(sfx)
     if any(k.get("f") == -1 for k in camera["keys"]): sx.append({"type": nxt("whoosh"), "at": 0})
     if pop is not None: sx.append({"type": nxt("pop"), "word": pop})
-    if scene == "street": sx.append({"type": "city_traffic", "at": 0, "dur": "shot", "gain": -20})
-    if scene == "lunch": sx.append({"type": "kids_laugh", "at": 0, "dur": "shot", "gain": -24})
     if sx: s["sfx"] = sx
     if "cine" in over: s["cine"] = {**s.get("cine", {}), **over.pop("cine")}
     s.update(over)
