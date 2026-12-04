@@ -444,7 +444,9 @@ export const buildBridge = (scene: THREE.Scene, p: ModernParams) => {
     for (const sx of [-1, 1]) cab(new THREE.Vector3(sx * 48, 42, z), new THREE.Vector3(sx * 110, 2.4, z), 0.3);
   }
   // lamp posts on both rails; warm pools of light at night
+  // near-rail posts skip the middle of the deck, so nothing stands between the camera and the action
   for (let x = -66; x <= 66; x += 16.5) for (const [z, dz] of [[8.9, -1], [-15, 1]] as const) {
+    if (z > 0 && Math.abs(x) < 20) { if (night) { const l = new THREE.PointLight("#ffcf90", 40, 26, 1.5); l.position.set(x, 9, z - 1.9); scene.add(l); } continue; }
     const lp = group(scene, x, z); cyl(lp, 0.22, 0.28, 10, M("#2a2a30", 0.4, 0.5), 0, 0, 0); box(lp, 0.25, 0.25, 2.2, M("#2a2a30", 0.4, 0.5), 0, 9.8, dz * 0.9);
     box(lp, 0.9, 0.45, 1.1, night ? glow("#ffe0a8", 2.2) : M("#e8e8e0", 0.4), 0, 9.4, dz * 1.9);
     if (night && Math.abs(x) < 40) { const l = new THREE.PointLight("#ffcf90", 46, 26, 1.5); l.position.set(x, 9, z + dz * 1.9); scene.add(l); } }

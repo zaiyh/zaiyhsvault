@@ -202,7 +202,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       // place the car / bike for this frame
       if (drive) {
         const fx = Math.sin(heading), fz = Math.cos(heading), sz = drive.info.seat[1] * dsc;
-        drive.holder.position.set(x - fx * sz, bump * 0.5, z - fz * sz); drive.holder.rotation.y = heading; drive.holder.scale.setScalar(dsc);
+        drive.holder.position.set(x - fx * sz, bump * 0.5 + (a.lift?.length ? evalLift(a.lift, local) : 0), z - fz * sz); drive.holder.rotation.y = heading; drive.holder.scale.setScalar(dsc);
         for (const w of drive.wheels) w.rotation.x = dist / (w.userData.wheel * dsc);
       }
       if (ride) {
