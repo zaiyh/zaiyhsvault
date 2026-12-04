@@ -20,12 +20,12 @@
 | 14 | 27.40 | 1.03 | Toward home. | oldTown | DAY_FAIR | dex [worried → nervous] | — | wide, push-in 16 % | whoosh_quick |
 | 15 | 28.43 | 3.20 | In the lunch lady's glasses, it was crying. | classroom | DAY_FAIR | lunchlady2 [neutralTalk → smug]; dex [worried → nervous]; dex [sobbing] (cry) | props, mirrors | close-up | — |
 | 16 | 31.63 | 1.00 | I ran. | oldTown | DAY_FAIR | dex [determined → angryFrown] (runLeaning) | — | medium, whip-in, push-in 28 % | whoosh_air, whoosh_air |
-| 17 | 32.63 | 3.53 | At home, my baby sister Bea was crawling toward the stairs. | livingRoom | DAY_FAIR | bea [happyArcs → dotSmile] (crawl) | props | medium, push-in 12 % | — |
+| 17 | 32.63 | 3.53 | At home, my baby sister Bea was crawling toward the stairs. | livingRoom | DAY_FAIR | bea [happyArcs → dotSmile] (crawl) | — | medium, push-in 12 % | — |
 | 18 | 36.17 | 1.57 | I passed the hall window. | livingRoom | DAY_FAIR | dex [worried → nervous] (runLeaning) | mirrors | medium, push-in 10 % | — |
 | 19 | 37.73 | 3.60 | My reflection dove. Arms out. At nothing. | livingRoom | DAY_FAIR | dex [shocked → hollowShock]; dex [determined] (diveCatch) | mirrors | medium, push-in 7 % | — |
 | 20 | 41.33 | 2.93 | Every rule said look away. I didn't. | livingRoom | DAY_FAIR | dex [nervous → determined] | — | close-up, push-in 6 % | — |
-| 21 | 44.27 | 2.97 | I dove too. One second later, Bea slipped. | livingRoom | DAY_FAIR | dex [determined → angryFrown] (diveCatch); bea [shocked → hollowShock] (armsUp) | props | medium, push-in 7 % | whoosh_air |
-| 22 | 47.23 | 1.93 | Right into my arms. | livingRoom | DAY_FAIR | dex [happyArcs → dotSmile] (diveCatch); bea [laugh → bigHappy] | props | close-up, push-in 5 % | hit |
+| 21 | 44.27 | 2.97 | I dove too. One second later, Bea slipped. | livingRoom | DAY_FAIR | dex [determined → angryFrown] (diveCatch); bea [shocked → hollowShock] (armsUp) | — | medium, push-in 4 % | whoosh_air |
+| 22 | 47.23 | 1.93 | Right into my arms. | livingRoom | DAY_FAIR | dex [happyArcs → dotSmile] (diveCatch); bea [laugh → bigHappy] | — | medium, push-in 9 % | hit |
 | 23 | 49.17 | 3.30 | It was never early. It was one second ahead. | livingRoom | DAY_FAIR | dex [happyArcs → dotSmile]; dex [proud → happyArcs] | mirrors | medium, push-in 7 % | — |
 | 24 | 52.47 | 2.80 | That night, Grandma pulled the sheet off her mirror. | bedroom | GOLDEN_HOUR | grandma [deadpan → blank] (pullDown) | mirrors | close-up, push-in 8 % | — |
 | 25 | 55.27 | 1.87 | Her reflection was already smiling. | bedroom | GOLDEN_HOUR | grandma [deadpan → bigHappy]; grandma [deadpan → bigHappy] | mirrors | medium | — |

@@ -165,20 +165,20 @@ S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 
   cam([2, 4, 2], [-2, 4.6, 14], push=0.1, fov=50, whip=-14), sfx=[{"type": "whoosh_air", "at": 0}])
 
 # ================================================================ 4. Bea and the dive (88-129)
-S("bea", 88, "hall", [A("bea", 0.5, -1.5, 80, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [0.5, -1.5]}, {"u": 1, "pos": [4.9, -2.2]}], clips=[("crawl", -100)])],
-  cam([5.5, 1.6, -3], [-0.5, 3.4, 6], push=0.15, fov=44), vfx=[STAIRS], pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
+S("bea", 88, "hall", [A("bea", 4, -4, None, "happyArcs", scale=0.5, path=[{"u": 0, "pos": [4, -4]}, {"u": 1, "pos": [0.2, -7.6]}], clips=[("crawl", -100)])],
+  cam([0, 1.6, -7.5], [6, 3.4, 1], push=0.15, fov=46), pop=93, sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
 S("window", 99, "hall", [DEX(-7, 0, -90, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
   cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],
   cam([9.5, 3.8, -13.7], [12.8, 5.2, 0], push=0.08, fov=48), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)], pop=110)
 S("rule2", 111, "hall", [DEX(8.1, -8.5, 20, "nervous", look=[0.04, 0], faces=[(116, "determined")])], close(8.1, -8.5, side=-1, dist=7, h=5.2, ty=4.8, push=0.05),
   sfx=[{"type": "click", "word": 117}])
-BEA_FALL = A("bea", 9.3, -4.8, 200, "shocked", scale=0.5, lift=LIFT((0, 2.7), (L(118, 124) + 2, 2.7), (L(118, 124) + 12, 1.4)),
-             path=[{"f": L(118, 124) + 2, "pos": [9.3, -4.8]}, {"f": L(118, 124) + 12, "pos": [5.7, -2.0]}], clips=[("armsUp", L(118, 124))])
-S("dive", 118, "hall", [DEX(0.5, -2, 90, "determined", path=[{"u": 0, "pos": [0.5, -2]}, {"f": 22, "pos": [2.1, -2]}], clips=[("diveCatch", 0)]), BEA_FALL],
-  cam([4.5, 2.6, -2.6], [3.5, 4.2, 9.5], push=0.08, fov=46), vfx=[STAIRS], touch=[["dex", "bea"], ["bea", "props"]], sfx=[{"type": "whoosh_air", "at": 0}, {"type": "hit", "word": 126}])
-S("caught", 126, "hall", [DEX(2.1, -2, 90, "happyArcs", clips=[("diveCatch", -30)]), A("bea", 5.7, -2.0, 200, "laugh", scale=0.5, lift=LIFT((0, 1.4)))],
-  close(4.5, -2, side=0.5, dist=6.5, h=3.2, ty=2.0, push=0.05), vfx=[STAIRS], touch=[["dex", "bea"]], pop=129)
+BEA_FALL = A("bea", -0.8, -11.4, 0, "shocked", scale=0.5, lift=LIFT((0, 2.8), (L(118, 124) + 2, 2.8), (L(118, 124) + 12, 1.4)),
+             path=[{"f": L(118, 124) + 2, "pos": [-0.8, -11.4]}, {"f": L(118, 124) + 12, "pos": [-0.8, -7.4]}], clips=[("armsUp", L(118, 124))])
+S("dive", 118, "hall", [DEX(-0.8, -2.2, 180, "determined", path=[{"u": 0, "pos": [-0.8, -2.2]}, {"f": 22, "pos": [-0.8, -3.8]}], clips=[("diveCatch", 0)]), BEA_FALL],
+  cam([-0.8, 2.6, -7.2], [10, 5, -1], push=0.08, fov=52), touch=[["dex", "bea"], ["bea", "set"]], sfx=[{"type": "whoosh_air", "at": 0}, {"type": "hit", "word": 126}])
+S("caught", 126, "hall", [DEX(-0.8, -3.8, 180, "happyArcs", clips=[("diveCatch", -30)]), A("bea", -0.8, -7.4, 110, "laugh", scale=0.5, lift=LIFT((0, 1.4)))],
+  cam([-0.8, 2.4, -6.6], [9, 5.2, -1], push=0.05, fov=44), touch=[["dex", "bea"]], pop=129)
 
 # ================================================================ 5. the reveal and Grandma (130-165)
 S("ahead", 130, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False), REFL(0, face="proud", faces=[(134, "happyArcs")])],

@@ -207,7 +207,7 @@
   "line": "I dove too. One second later, Bea slipped.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "medium, push-in 7 %"
+  "camera": "medium, push-in 4 %"
  },
  {
   "n": 22,
@@ -217,7 +217,7 @@
   "line": "Right into my arms.",
   "look": "DAY_FAIR",
   "set": "livingRoom",
-  "camera": "close-up, push-in 5 %"
+  "camera": "medium, push-in 9 %"
  },
  {
   "n": 23,
