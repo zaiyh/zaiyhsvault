@@ -141,6 +141,47 @@
    ],
    "sfx": [
     {
+     "type": "riser_hook",
+     "at": 0,
+     "gain": 6
+    },
+    {
+     "type": "riser_whoosh",
+     "word": 59,
+     "lead": 1.0,
+     "gain": 6
+    },
+    {
+     "type": "riser_hit",
+     "word": 86,
+     "lead": 0.8,
+     "gain": 7
+    },
+    {
+     "type": "riser_tone",
+     "word": 104,
+     "lead": 1.8,
+     "gain": 6
+    },
+    {
+     "type": "riser_hit",
+     "word": 118,
+     "lead": 0.8,
+     "gain": 7
+    },
+    {
+     "type": "riser_whoosh",
+     "word": 130,
+     "lead": 1.0,
+     "gain": 5
+    },
+    {
+     "type": "riser_soft",
+     "word": 159,
+     "lead": 1.6,
+     "gain": 4
+    },
+    {
      "type": "pop_soft_in",
      "word": 7
     }
@@ -585,8 +626,9 @@
    "sfx": [
     {
      "type": "riser_fear",
-     "word": 21,
-     "lead": 1.0
+     "at": 23,
+     "lead": 5.14,
+     "gain": 5
     },
     {
      "type": "whoosh_air",
@@ -2423,7 +2465,8 @@
     {
      "type": "riser",
      "word": 98,
-     "lead": 1.2
+     "lead": 1.2,
+     "gain": 5
     },
     {
      "type": "pop_c",

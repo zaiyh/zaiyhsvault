@@ -77,6 +77,9 @@ if a.sounds:
         else:
             c = clip(s["type"]); w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
+        if s.get("duck"):                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
+            d = len(w); r = min(d // 2, int(0.08 * SR)); dip = np.full(d, 10 ** (-abs(s["duck"]) / 20), np.float32)
+            dip[:r] = np.linspace(1, dip[0], r); dip[-r:] = np.linspace(dip[0], 1, r); bed[i0:i0 + d] *= dip
 fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed instead of pulling the whole mix down
 mix = voice + bed + fx
 over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level

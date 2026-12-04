@@ -1,4 +1,4 @@
-﻿"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
+"""Writes story.json for "mirror" (v2 script, about a minute). One line per shot, with the word it starts on.
 usage (studio folder): python3 projects/mirror/make_story.py && npx tsx scripts/build-video.ts projects/mirror
 then the clipping check: npx tsx scripts/collide_check.ts projects/mirror/final.json --allow projects/mirror/touch_ok.json
 
@@ -124,10 +124,20 @@ def REFL(owner, ch="dex", face="neutralTalk", clips=(), lag=AHEAD, faces=()):
     return r
 def LIFT(*pairs): return [{"f": f, "y": y} for f, y in pairs]
 
+# risers on the big moments (synthesized in scripts/sfx_synth.py). Each ENDS on its cue word: lead = the riser's length
+# (riser_hit's boom lands 0.8 s in). They live on shot 1 because it starts at frame 0, so "word" here is the global word.
+RISERS = [{"type": "riser_hook", "at": 0, "gain": 6},                                # the hook: swells up from the first frame
+          {"type": "riser_whoosh", "word": 59, "lead": 1.0, "gain": 6},              # "But mine followed me." - things change
+          {"type": "riser_hit", "word": 86, "lead": 0.8, "gain": 7},                 # "I ran." - hype
+          {"type": "riser_tone", "word": 104, "lead": 1.8, "gain": 6},               # "My reflection dove." - big change
+          {"type": "riser_hit", "word": 118, "lead": 0.8, "gain": 7},                # "I dove too." - the hype peak
+          {"type": "riser_whoosh", "word": 130, "lead": 1.0, "gain": 5},             # "It was never early." - the reveal
+          {"type": "riser_soft", "word": 159, "lead": 1.6, "gain": 4}]               # "If yours ever waves first..." - softer ending
+
 # ================================================================ 1. the rule (0-30)
 # the rule, shown the normal way: Dex waves first, his reflection copies him a second later ("copies you one second late")
 S("rule", 0, "hall", [DEX(8.1, -8.5, 180, "happyArcs", inMirror=False, clips=[("wave", L(0, 2))]), REFL(0, face="happyArcs", lag=30)],
-  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7)
+  cam([9.5, 5.2, -13.7], [12.8, 5.6, 0], push=0.1, fov=40), vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)], pop=7, sfx=RISERS)
 S("cover", 10, "hall", [DEX(11.4, -10.2, 200, "determined", clips=[("reachForward", -2)])],
   cam([9, 4.8, -13], [3, 5.2, -2], push=0.12, fov=44), vfx=[MIRRORS(HALL_MIRROR(sheet={"color": "#e8e2d4", "onAt": L(10, 14)}), backdrop=HALL_BACK)])
 # it gets out: the angry reflection rushes up to the glass, then a real double bursts out of the mirror into the room
@@ -145,7 +155,7 @@ S("getsout", 17, "hall", [DEX(8.1, -8.5, 180, "worried", inMirror=False, faces=[
       {"f": GX, "pos": [14.6, 6.2, -2.6], "target": [8.9, 4.3, -10.4]}, {"u": 1, "pos": [14.9, 6.3, -2.1], "target": [8.9, 4.3, -10.4], "ease": "linear"}]},
   vfx=[MIRRORS(HALL_MIRROR(), backdrop=HALL_BACK)],
   touch=[["dex", "mirrors"]],
-  sfx=[{"type": "riser_fear", "word": 21, "lead": 1.0}, {"type": "whoosh_air", "at": GX - 2}, {"type": "glass_shimmer", "at": GX, "gain": -4}])
+  sfx=[{"type": "riser_fear", "at": GX, "lead": 5.14, "gain": 5}, {"type": "whoosh_air", "at": GX - 2}, {"type": "glass_shimmer", "at": GX, "gain": -4}])
 S("wavedfirst", 22, "bath", [DEX(11, -1.5, 90, "neutralTalk", inMirror=False, faces=[(25, "shocked")]), REFL(0, face="happyArcs", clips=[("wave", L(22, 25) - 4)])],
   cam([14.8, 6.0, -3], [6, 6.2, -7.5], push=0.12, fov=40), vfx=[MIRRORS(BATH_MIRROR(), backdrop=BATH_BACK)], pop=25,
   sfx=[{"type": "whisper_hi", "at": L(22, 26) + 11, "gain": 7, "duck": 9}])     # a whispered "hi" from the glass (placeholder until a recording)
@@ -189,7 +199,7 @@ S("ran", 86, "street", [DEX(-6, 2, 90, "determined", path=[{"u": 0, "pos": [-6, 
 S("bea", 88, "hall", [A("bea", 7.5, -5, None, "happyArcs", scale=0.5, clips=[("crawl", -100)],     # crawls to the stairs and up the first two steps
        path=[{"f": 0, "pos": [7.5, -5]}, {"f": 76, "pos": [4.4, -9.6]}, {"f": 88, "pos": [2.6, -11.0]}, {"f": 104, "pos": [1.5, -11.2]}],
        lift=LIFT((0, 0), (76, 0), (84, 0.75), (94, 0.75), (100, 1.5)))],
-  cam([-1.5, 3.4, -11], [10.5, 4.4, 2.5], push=0.12, fov=56), pop=93, touch=[["bea", "set"]], sfx=[{"type": "riser", "word": 98, "lead": 1.2}])
+  cam([-1.5, 3.4, -11], [10.5, 4.4, 2.5], push=0.12, fov=56), pop=93, touch=[["bea", "set"]], sfx=[{"type": "riser", "word": 98, "lead": 1.2, "gain": 5}])
 S("window", 99, "hall", [DEX(-3, -7.5, None, "worried", inMirror=False, path=[{"u": 0, "pos": [-3, -7.5]}, {"u": 1, "pos": [8.1, -7.5]}], clips=[("runLeaning", -100)])],
   cam([6.5, 5, -12], [12.5, 5.6, 1], push=0.08, fov=50), vfx=[MIRRORS(HALL_WINDOW, backdrop=HALL_BACK)])
 S("dove", 104, "hall", [DEX(8.1, -5, 180, "shocked", inMirror=False), REFL(0, face="determined", lag=-1, clips=[("diveCatch", L(104, 106) - 4)])],

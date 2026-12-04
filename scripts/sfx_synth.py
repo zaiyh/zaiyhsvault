@@ -182,15 +182,56 @@ def glass_shimmer():
     y += band(rng.standard_normal(len(t)), 5000, 12000) * np.exp(-t * 6) * 0.3
     return mono_out(y * np.minimum(1, t / 0.01), 0.7)
 
+def _swell(t, L, k=3.0):
+    """rises slowly then fast, peaking right at the end (the cue), then a 40 ms release so it doesn't click"""
+    up = (t / L) ** k; rel = np.clip((L + 0.04 - t) / 0.04, 0, 1); return np.where(t <= L, up, rel)
+def _sweep_noise(t, L, lo, hi):
+    """noise whose band slides from lo to hi Hz over L seconds, run in blocks"""
+    noise = rng.standard_normal(len(t)); out = np.zeros(len(t)); blk = 1200
+    for b in range(0, len(t), blk):
+        c = min(1.0, t[b] / L); fc = lo * (hi / lo) ** c
+        out[b: b + blk] = band(noise[max(0, b - blk): b + blk], fc * 0.6, fc * 1.6)[-len(noise[b: b + blk]):]
+    return out
+def riser_whoosh(L=1.0):
+    """a quick rising whoosh: air sweeping up and getting louder, cut off right on the beat"""
+    t = np.arange(int((L + 0.05) * SR)) / SR
+    return mono_out(_sweep_noise(t, L, 250, 7000) * _swell(t, L, 2.5), 0.8)
+def riser_hook(): return riser_whoosh(0.8)
+def riser_tone():
+    """a tension riser: two tones a fifth apart climbing two octaves, with an air swell and a faster flutter near the top"""
+    L = 1.8; t = np.arange(int((L + 0.05) * SR)) / SR
+    f = 110 * 4 ** np.clip(t / L, 0, 1) ** 1.4
+    ph = 2 * np.pi * np.cumsum(f) / SR; trem = 1 + 0.35 * np.sin(2 * np.pi * np.cumsum(4 + 14 * np.clip(t / L, 0, 1)) / SR)
+    tone = (np.sin(ph) + 0.6 * np.sin(1.5 * ph) + 0.25 * np.sin(2 * ph)) * trem
+    air = _sweep_noise(t, L, 400, 9000)
+    return mono_out((tone / 2 + air / (np.abs(air).max() + 1e-9) * 0.9) * _swell(t, L, 2.2), 0.8)
+def riser_hit():
+    """a short reverse-cymbal swell slamming into a deep boom (the boom lands 0.8 s in)"""
+    L = 0.8; t = np.arange(int(1.6 * SR)) / SR
+    cym = band(rng.standard_normal(len(t)), 3000, 12000) * np.where(t <= L, (t / L) ** 3, 0)
+    tb = np.clip(t - L, 0, None); fb = 40 + 70 * np.exp(-tb / 0.06)
+    boom = np.sin(2 * np.pi * np.cumsum(fb) / SR) * np.exp(-tb / 0.35) * (t >= L)
+    punch = band(rng.standard_normal(len(t)), 60, 600) * np.exp(-tb / 0.04) * (t >= L) * 0.6
+    return mono_out(cym * 0.7 + boom + punch, 0.85)
+def riser_soft():
+    """a soft, warm riser for the ending: a glassy shimmer swelling up gently"""
+    L = 1.6; t = np.arange(int((L + 0.05) * SR)) / SR; y = np.zeros(len(t))
+    for f, a in [(523, 1), (659, 0.7), (784, 0.6), (1047, 0.4)]:
+        y += a * np.sin(2 * np.pi * f * (1 + 0.12 * (t / L)) * t + rng.uniform(0, 6)) * (1 + 0.4 * np.sin(2 * np.pi * (3 + 8 * t / L) * t))
+    y += band(rng.standard_normal(len(t)), 4000, 11000) * 0.3
+    return mono_out(y * _swell(t, L, 2.0), 0.6)
+
 def save(path, st):
     pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
 MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid,
-          "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer}
+          "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer,
+          "riser_whoosh": riser_whoosh, "riser_hook": riser_hook, "riser_tone": riser_tone, "riser_hit": riser_hit, "riser_soft": riser_soft}
+# yeah_kid and whisper_hi in sfx/ are now real CC0 recordings (see sfx/credits.json); name them explicitly to remake the synthesized ones
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)
-    for name in sys.argv[1:] or MAKERS:
+    for name in sys.argv[1:] or [m for m in MAKERS if m not in ("yeah_kid", "whisper_hi")]:
         st = MAKERS[name](); save(os.path.join("sfx", f"{name}.wav"), st)
         print(f"wrote sfx/{name}.wav: {len(st) / SR:.1f} s")
