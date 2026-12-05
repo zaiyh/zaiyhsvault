@@ -397,5 +397,60 @@
   "permission": "Channel owner replied 'Yes Man! But Use Each One For Under 6 Seconds So The Copyright Risk Becomes Lower!' to 'are these sounds free to use?' (YouTube comment, ~May 2026; screenshot from zaiyh 2026-12-04). Informal permission, not a formal license.",
   "rule": "use each clip for under 6 seconds",
   "files": "sfx/warrior_risers/riser_01..15.wav, cut from zaiyh's screen recording 2026-12-04"
+ },
+ "alarm_ring": {
+  "title": "uncle.mp3",
+  "creator": "Ozzie321",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Ozzie321/sounds/238075",
+  "source": "freesound",
+  "query": "phone alarm ringtone",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 111 dB above the quiet parts, at 0.07 s"
+ },
+ "horse_whinny": {
+  "title": "Horse",
+  "creator": "poodaddy69",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/poodaddy69/sounds/521246",
+  "source": "freesound",
+  "query": "horse neigh whinny",
+  "kind": "oneshot",
+  "seconds": 1.87,
+  "check": "event stands 37 dB above the quiet parts, at 0.42 s"
+ },
+ "horse_gallop": {
+  "title": "G38-02-Horse gallops In Out.wav",
+  "creator": "craigsmith",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/craigsmith/sounds/437097",
+  "source": "freesound",
+  "query": "horse gallop",
+  "kind": "loop",
+  "seconds": 15.85,
+  "check": "loudness spread 4.7 dB"
+ },
+ "desert_wind": {
+  "title": "desertwind1FINAL.wav",
+  "creator": "slugzilla",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/slugzilla/sounds/112296",
+  "source": "freesound",
+  "query": "desert wind",
+  "kind": "loop",
+  "seconds": 13.32,
+  "check": "loudness spread 2.1 dB"
+ },
+ "ricochet": {
+  "title": "Whizzby",
+  "creator": "Daleonfire",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Daleonfire/sounds/505238",
+  "source": "freesound",
+  "query": "bullet ricochet",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 110 dB above the quiet parts, at 0.59 s"
  }
 }
