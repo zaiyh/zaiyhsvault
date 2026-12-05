@@ -396,7 +396,10 @@ export const torsoFront = (p: TorsoPrint, detail = true) =>
     if (p.kind === "frockCoat") { // open coat over a waistcoat: braided edges, two rows of brass buttons, a jabot at the neck
       const br = p.buttons ?? "#d8b048";
       g.fillStyle = p.inner; g.fillRect(0.3 * S, 0, 0.4 * S, S);                                                    // waistcoat (or bare chest)
-      if (p.bare) { g.strokeStyle = shade(p.inner, 0.82); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.12 * S); g.lineTo(0.5 * S, 0.7 * S); g.moveTo(0.34 * S, 0.3 * S); g.quadraticCurveTo(0.42 * S, 0.36 * S, 0.5 * S, 0.3 * S); g.quadraticCurveTo(0.58 * S, 0.36 * S, 0.66 * S, 0.3 * S); for (const v of [0.46, 0.56]) { g.moveTo(0.42 * S, v * S); g.lineTo(0.58 * S, v * S); } g.stroke(); }
+      if (p.bare) { g.strokeStyle = shade(p.inner, 0.82); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.12 * S); g.lineTo(0.5 * S, 0.7 * S); g.moveTo(0.34 * S, 0.3 * S); g.quadraticCurveTo(0.42 * S, 0.36 * S, 0.5 * S, 0.3 * S); g.quadraticCurveTo(0.58 * S, 0.36 * S, 0.66 * S, 0.3 * S); for (const v of [0.46, 0.56]) { g.moveTo(0.42 * S, v * S); g.lineTo(0.58 * S, v * S); } g.stroke(); 
+        if (p.scar) { for (const w of [16, 9]) { g.strokeStyle = w > 10 ? shade(p.inner, 0.62) : shade(p.inner, 1.12); g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(0.36 * S, 0.2 * S); g.lineTo(0.64 * S, 0.52 * S); g.moveTo(0.64 * S, 0.2 * S); g.lineTo(0.36 * S, 0.52 * S); g.stroke(); }
+          g.strokeStyle = shade(p.inner, 0.55); g.lineWidth = 3; for (let k = 0; k < 7; k++) { const t = 0.1 + k * 0.13; for (const dir of [1, -1]) { const x = (0.5 + dir * (t - 0.5) * 0.28 * 2) * S, y = (0.2 + t * 0.32) * S; g.beginPath(); g.moveTo(x - 7, y + 7 * dir); g.lineTo(x + 7, y - 7 * dir); g.stroke(); } } } // stitch marks
+      }
       else {
       g.fillStyle = shade(p.inner, 0.8); for (let y = 0; y < S; y += 10) g.fillRect(0.3 * S, y, 0.4 * S, 2);        // brocade grain
       for (let k = 0; k < 9; k++) { const y = (0.08 + k * 0.1) * S; g.fillStyle = shade(p.inner, 1.25); g.beginPath(); g.arc(0.4 * S, y, 0.02 * S, 0, Math.PI * 2); g.arc(0.6 * S, y + 0.05 * S, 0.02 * S, 0, Math.PI * 2); g.fill(); }

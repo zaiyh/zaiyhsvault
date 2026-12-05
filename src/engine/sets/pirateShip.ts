@@ -315,7 +315,7 @@ const buildShip = (style: Style, seed: number, opts: { detail: boolean; flagArt:
       // footropes under the yard
       for (const sz of [-1, 1]) ropes.push(ropeGeo(new THREE.Vector3(m.x + 0.8, y - 0.8, sz * 0.6), new THREE.Vector3(m.x + 0.8, y - 0.6, sz * w * 0.48), 0.035));
       // the sail hangs from this yard down to the next one below (or toward the deck for the course)
-      const below = yi === 0 ? m.y + 2.5 : m.y + m.yards[yi - 1] + 0.4, sh = y - below - 0.2, sw0 = w * 0.96, sw1 = (yi === 0 ? w * 1.0 : m.w[yi - 1] * 0.95);
+      const below = yi === 0 ? m.y + (mi === 2 ? 5.5 : 6.5) : m.y + m.yards[yi - 1] + 0.4, sh = y - below - 0.2, sw0 = w * 0.96, sw1 = (yi === 0 ? w * 1.0 : m.w[yi - 1] * 0.95);
       const sg = new THREE.PlaneGeometry(1, 1, 12, 10), pos = sg.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) { const u = pos.getX(i), v = pos.getY(i) + 0.5; const wv = sw0 + (sw1 - sw0) * (1 - v); pos.setXYZ(i, u * wv, -(1 - v) * sh, Math.sin((u + 0.5) * Math.PI) * Math.sin(v * Math.PI * 0.9 + 0.15) * Math.min(3, sw0 * 0.12)); }
       sg.computeVertexNormals();
@@ -470,23 +470,22 @@ const buildSea = (p: PirateShipParams["sea"] = {}) => {
 
 // ---------------------------------------------------------------- splashes
 const buildSplash = (s: { f: number; x: number; z: number; size?: number }) => {
-  const k = s.size ?? 1, g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#f4fbfc", roughness: 0.6, transparent: true, opacity: 0.95 });
+  // a burst of white water: many soft blobs thrown up in a tall plume (closed form in time), a foam ring spreading out
+  const k = s.size ?? 1, g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#f4fbfc", roughness: 0.5, transparent: true, opacity: 0.9, depthWrite: false });
   const r = makeRng(Math.round(s.x * 31 + s.z * 17 + s.f));
-  const drops = Array.from({ length: 26 }, () => ({ a: r() * Math.PI * 2, out: 0.3 + r() * 1.4, up: 5 + r() * 9, sz: 0.25 + r() * 0.45 }));
-  const meshes = drops.map((d) => { const o = new THREE.Mesh(new THREE.SphereGeometry(d.sz * k, 8, 6), m); g.add(o); return o; });
-  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.6 * k, 1.6 * k, 1, 14, 1, true), m); g.add(column);
-  const ringM = new THREE.Mesh(new THREE.RingGeometry(0.5, 1, 24), new THREE.MeshStandardMaterial({ color: "#f4fbfc", transparent: true, opacity: 0.8, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; g.add(ringM);
+  const drops = Array.from({ length: 70 }, (_, i) => ({ a: r() * Math.PI * 2, out: (i < 40 ? 0.15 + r() * 0.5 : 0.6 + r() * 1.6), up: (i < 40 ? 9 + r() * 8 : 4 + r() * 6), sz: (i < 40 ? 0.5 + r() * 0.6 : 0.15 + r() * 0.35), lag: r() * 0.25 }));
+  const meshes = drops.map((d) => { const o = new THREE.Mesh(new THREE.IcosahedronGeometry(d.sz * k, 1), m); g.add(o); return o; });
+  const ringM = new THREE.Mesh(new THREE.RingGeometry(0.6, 1, 32), new THREE.MeshStandardMaterial({ color: "#f4fbfc", transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.05; g.add(ringM);
   g.position.set(s.x, SEA_Y, s.z);
   return {
     object: g,
     update: (f: number) => {
-      const t = (f - s.f) / FPS; g.visible = t >= 0 && t < 2.6;
+      const t = (f - s.f) / FPS; g.visible = t >= 0 && t < 3;
       if (!g.visible) return;
-      const hgt = Math.max(0.01, 10 * k * Math.sin(Math.min(1, t / 1.3) * Math.PI));
-      column.scale.set(1 + t * 0.4, hgt, 1 + t * 0.4); column.position.y = hgt / 2;
-      drops.forEach((d, i) => { const o = meshes[i], x = Math.cos(d.a) * d.out * k * (1 + t * 2), y = d.up * k * t - 9.8 * t * t * 0.9, z = Math.sin(d.a) * d.out * k * (1 + t * 2); o.position.set(x, Math.max(0, y), z); o.visible = y > -0.2; });
-      const rr = 1 + t * 5 * k; ringM.scale.set(rr, rr, 1); (ringM.material as THREE.MeshStandardMaterial).opacity = Math.max(0, 0.8 - t * 0.35);
-      m.opacity = Math.max(0, 0.95 - Math.max(0, t - 1.4) * 0.8);
+      drops.forEach((d, i) => { const o = meshes[i], tt = Math.max(0, t - d.lag), x = Math.cos(d.a) * d.out * k * (1 + tt * 1.5), y = d.up * k * tt - 9.8 * tt * tt * 0.8, z = Math.sin(d.a) * d.out * k * (1 + tt * 1.5);
+        o.position.set(x, Math.max(0, y), z); o.visible = tt > 0 && y > -0.1; o.scale.setScalar(1 + tt * 0.8); });
+      const rr = 1 + t * 4 * k; ringM.scale.set(rr, rr, 1); (ringM.material as THREE.MeshStandardMaterial).opacity = Math.max(0, 0.8 - t * 0.3);
+      m.opacity = Math.max(0, 0.9 - Math.max(0, t - 1.2) * 0.6);
     },
   };
 };

@@ -72,8 +72,9 @@ programs.add("sheet.clips", (e, props) => {
 programs.add("sheet.portrait", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast), dx = 4.6, avatars: Figure[] = [];
+  const faces = (props.faces ?? {}) as Record<string, string>; // a resting face per character (default neutralTalk)
   ids.forEach((id, i) => {
-    const a = makeFigure(cast[id], "neutralTalk");
+    const a = makeFigure(cast[id], faces[id] ?? "neutralTalk");
     a.root.position.set((i - (ids.length - 1) / 2) * dx, 0, 0);
     e.scene.add(a.root); avatars.push(a);
   });

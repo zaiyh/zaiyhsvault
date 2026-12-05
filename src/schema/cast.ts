@@ -71,7 +71,8 @@ const torso = z.discriminatedUnion("kind", [
   /** 1700s frock coat worn open over a waistcoat (inner) and a lace jabot: braided edges in `trim`, two rows of brass
    *  buttons, big 3D turned-back cuffs (`cuffs`), lapels and tails to the knee with pocket flaps. Captains and officers */
   z.object({ kind: z.literal("frockCoat"), color: hex, trim: hex, inner: hex, buttons: hex.optional(), cuffs: hex.optional(),
-    /** worn open on a bare chest: inner = the skin, no waistcoat or jabot */ bare: z.boolean().optional() }).strict(),
+    /** worn open on a bare chest: inner = the skin, no waistcoat or jabot */ bare: z.boolean().optional(),
+    /** a big X-shaped scar across the bare chest */ scar: z.boolean().optional() }).strict(),
   /** a loose sailor's shirt with a laced V-neck and billowing folds; vest = an open vest over it; sash = a cloth sash
    *  tied at the left hip with hanging ends */
   z.object({ kind: z.literal("pirateShirt"), color: hex, vest: hex.optional(), sash: hex.optional() }).strict(),

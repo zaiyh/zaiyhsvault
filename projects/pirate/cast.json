@@ -383,13 +383,15 @@
    "swords": {
     "color": "#1a1a22",
     "hilt": "#b82a2a"
-   }
+   },
+   "eyepatch": "#121214"
   },
   "jewelry": {
    "earrings": "#d8b048"
   },
   "face": {
-   "brows": "thick"
+   "brows": "thick",
+   "blush": false
   }
  }
 }
