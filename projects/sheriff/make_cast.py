@@ -17,7 +17,7 @@ cast = {
                     "beard": {"style": "moustache", "color": "#1a1210"}},
            "face": {"brows": "bushy", "iris": "#2a1a10", "nose": "curve"}},
   # the old sheriff: tan waistcoat, string tie, grey moustache, tin star
-  "sheriff": {"skin": "#d8a07a", "hair": {"style": "buzz", "color": "#c8c8c8"},
+  "sheriff": {"skin": "#d8a07a", "hair": {"style": "bald", "color": "#c8c8c8"},
               "outfit": {"torso": {"kind": "waistcoat", "color": "#a87a48", "shirt": "#9ab8d8", "bow": "#2a2a2e", "chain": "#d8b048"}, "sleeves": {"color": "#9ab8d8"},
                          "legs": L("#3a3e4a", "plain", "#5a3a22", "boot")},
               "gear": {"cowboyHat": {"color": "#c8a878", "band": "#5a3a22"}, "holster": {"color": "#6a4a2a", "gun": "#3a2418"},
@@ -48,8 +48,28 @@ cast = {
              "outfit": {"torso": {"kind": "waistcoat", "color": "#5a3a7a", "shirt": "#f2e8c8", "bow": "#1a1a1a"}, "sleeves": {"color": "#f2efe8"},
                         "legs": L("#2a2a30", "plain", "#1a1a1a", "loafer")},
              "gear": {"beard": {"style": "moustache", "color": "#1a1210"}}, "face": {"brows": "thick"}},
+  # background townsfolk (2026-12-05, zaiyh: "background characters that fit the setting")
+  "preacher": {"skin": "#e0b08a", "hair": {"style": "sidePart", "color": "#8a8a8e"},
+               "outfit": {"torso": {"kind": "coat", "color": "#22222a", "trim": "#f2efe8"}, "sleeves": {"color": "#22222a"}, "legs": L("#22222a", "plain", "#1a1a1a", "loafer")},
+               "gear": {"bowler": "#1a1a20", "glasses": "#c8a040"}, "face": {"brows": "soft", "nose": "curve"}},
+  "banker": {"skin": "#f0d2b4", "hair": {"style": "slickBack", "color": "#3a2418"},
+             "outfit": {"torso": {"kind": "suit", "color": "#4a4a5a", "shirt": "#f2efe8", "tie": "#6a2a4a"}, "sleeves": {"color": "#4a4a5a"}, "legs": L("#4a4a5a", "check", "#1a1a1a", "loafer", stripe="#3a3a48")},
+             "gear": {"bowler": "#5a4a3a", "beard": {"style": "moustache", "color": "#3a2418"}}, "jewelry": {"necklace": {"color": "#d8b048"}}, "face": {"brows": "thick"}},
+  "prospector": {"skin": "#c88a5e", "hair": {"style": "messy", "color": "#d8d8d8"},
+                 "outfit": {"torso": {"kind": "overalls", "color": "#c8a878", "denim": "#5a6a7a"}, "sleeves": {"color": "#c8a878", "length": 0.6}, "legs": L("#5a6a7a", "plain", "#4a3424", "boot")},
+                 "gear": {"cowboyHat": {"color": "#8a6a4a", "brim": 0.95}, "beard": {"style": "full", "color": "#e0e0e0"}}, "face": {"brows": "bushy", "nose": "button"}},
+  "townswoman": {"skin": "#d7a07c", "hair": {"style": "bun", "color": "#3a2418"},
+                 "outfit": {"torso": {"kind": "dress", "color": "#b85a6a", "color2": "#f2e8d8", "pattern": "dots"}, "sleeves": {"color": "#b85a6a"}, "legs": L("#b85a6a", "skirt", "#3a2418", "boot")},
+                 "gear": {"bonnet": {"color": "#f2e8d8", "ribbon": "#b85a6a"}}, "face": {"lashes": True, "brows": "soft"}},
+  "farmkid": {"skin": "#e8c6a2", "hair": {"style": "messy", "color": "#d8a84a"},
+              "outfit": {"torso": {"kind": "overalls", "color": "#e8dcc8", "denim": "#4a6a8a"}, "sleeves": {"color": "#e8dcc8"}, "legs": L("#4a6a8a", "plain", "#5a3a22", "boot")},
+              "gear": {"cowboyHat": {"color": "#e0c890", "band": "#8a3a2a", "brim": 0.9}}, "face": {"freckles": "#c88a5a", "brows": "soft"}},
+  "cowboy": {"skin": "#8a5a3a", "hair": {"style": "buzz", "color": "#1a1210"},
+             "outfit": {"torso": {"kind": "denim", "color": "#7a5a3a", "collar": "#e8dcc8", "inner": "#6a8a9a"}, "sleeves": {"color": "#7a5a3a"}, "legs": L("#3a4a5a", "jeans", "#5a3a22", "boot")},
+             "gear": {"cowboyHat": {"color": "#e8dcc0", "band": "#3a2418"}, "scarf": "#2a5a8a", "belt": "#3a2418"}, "face": {"brows": "thick"}},
 }
 json.dump(cast, open(os.path.join(HERE, "cast.json"), "w"), indent=1)
-for name, keys in (("sheet_main", ["me", "bart", "sheriff", "horse"]), ("sheet_support", ["gang1", "gang2", "gang3", "shopkeep", "barber"])):
+for name, keys in (("sheet_main", ["me", "bart", "sheriff", "horse"]), ("sheet_support", ["gang1", "gang2", "gang3", "shopkeep", "barber"]),
+                   ("sheet_town", ["preacher", "banker", "prospector", "townswoman", "farmkid", "cowboy"])):
     json.dump({"program": "sheet.cast", "props": {"cast": {k: cast[k] for k in keys}}}, open(os.path.join(HERE, name + ".json"), "w"))
 print(len(cast), "characters")

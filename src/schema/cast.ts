@@ -106,6 +106,10 @@ const gear = z.object({
   // added 2026-12-05 ("sheriff")
   /** a cowboy hat over the hair: dented crown, brim curled up at the sides, a band */
   cowboyHat: z.object({ color: hex, band: hex.optional(), brim: z.number().min(0.8).max(1.6).optional() }).strict().optional(),
+  /** a round bowler hat (banker, preacher) */
+  bowler: hex.optional(),
+  /** a prairie bonnet framing the face, tied under the chin with a ribbon */
+  bonnet: z.object({ color: hex, ribbon: hex.optional() }).strict().optional(),
   /** a low gun belt with a holster on the right hip (both = one on each hip); gun = grip colour */
   holster: z.object({ color: hex, gun: hex.optional(), both: z.boolean().optional() }).strict().optional(),
 }).strict();

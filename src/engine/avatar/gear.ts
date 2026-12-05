@@ -224,15 +224,35 @@ export const buildHeadGear = (def: CharacterDef) => {
     for (const sx of [-1, 1]) put(g, B(0.06, 0.95, 0.08), st, [sx * 0.63, 0.5, 0.18], [0.2, 0, 0]);
     put(g, B(0.3, 0.12, 0.1), st, [0, 0.03, 0.5]);
   }
-  if (gear.cowboyHat) { // dented crown, wide brim curled up at the sides, band
-    const h = gear.cowboyHat, m = M(h.color, 0.85), k = h.brim ?? 1, y0 = 1.18;
-    const brim = put(g, new THREE.CylinderGeometry(1.15 * k, 1.18 * k, 0.08, 28), m, [0, y0, 0.05]);
-    brim.scale.set(1, 1, 1.12);
-    for (const sx of [-1, 1]) put(g, B(0.42 * k, 0.07, 1.9 * k), m, [sx * 1.0 * k, y0 + 0.14, 0.05], [0, 0, sx * 0.55]); // curled sides
-    const crown = put(g, new THREE.CylinderGeometry(0.56, 0.66, 0.85, 20), m, [0, y0 + 0.46, -0.02]);
-    crown.scale.set(1, 1, 1.12);
-    put(g, B(0.14, 0.04, 0.9), M(darker(h.color, 0.6), 0.9), [0, y0 + 0.875, -0.02]); // the dent along the top
-    if (h.band) { const b = put(g, new THREE.CylinderGeometry(0.67, 0.67, 0.16, 20, 1, true), M(h.band, 0.6), [0, y0 + 0.14, -0.02]); b.scale.set(1, 1, 1.12); (b.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; }
+  if (gear.cowboyHat) { // sits low on the head: brim at the brow line, a squared crown that encloses the head top, a dent
+    const h = gear.cowboyHat, m = M(h.color, 0.85), k = h.brim ?? 1, y0 = 1.02;
+    const brim = put(g, new THREE.CylinderGeometry(1.2 * k, 1.24 * k, 0.09, 28), m, [0, y0, 0.04]);
+    brim.scale.set(1, 1, 1.08);
+    for (const sx of [-1, 1]) put(g, B(0.4 * k, 0.08, 1.85 * k), m, [sx * 1.05 * k, y0 + 0.13, 0.04], [0, 0, sx * 0.5]); // sides curled up
+    put(g, B(0.9 * k, 0.08, 0.36 * k), m, [0, y0 - 0.03, 1.22 * k], [0.12, 0, 0]);                                    // front dips a little
+    // crown: a square frustum (4-sided cylinder turned 45 degrees), wider than the head box so its corners stay inside
+    const crown = put(g, new THREE.CylinderGeometry(0.66, 0.98, 0.72, 4), m, [0, y0 + 0.38, -0.02], [0, Math.PI / 4, 0]);
+    crown.scale.set(1, 1, 1.06);
+    put(g, B(0.13, 0.05, 0.72), M(darker(h.color, 0.6), 0.9), [0, y0 + 0.74, -0.02]); // the dent along the top
+    if (h.band) { const b = put(g, new THREE.CylinderGeometry(0.95, 1.0, 0.16, 4), M(h.band, 0.6), [0, y0 + 0.12, -0.02], [0, Math.PI / 4, 0]); b.scale.set(1, 1, 1.06); }
+  }
+  if (gear.bowler) { // a round crown with a narrow rolled brim and a ribbon band
+    const m = M(gear.bowler, 0.55), y0 = 1.02;
+    const brim = put(g, new THREE.CylinderGeometry(0.98, 1.0, 0.08, 28), m, [0, y0, 0.02]); brim.scale.set(1, 1, 1.08);
+    for (const sx of [-1, 1]) put(g, B(0.18, 0.08, 1.6), m, [sx * 0.92, y0 + 0.06, 0.02], [0, 0, sx * 0.6]);
+    const crown = put(g, new THREE.SphereGeometry(0.86, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), m, [0, y0, 0]); crown.scale.set(1, 0.86, 1.06);
+    const band = put(g, new THREE.CylinderGeometry(0.87, 0.87, 0.14, 24, 1, true), M(darker(gear.bowler, 0.5), 0.6), [0, y0 + 0.1, 0]); band.scale.set(1, 1, 1.06);
+    (band.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  }
+  if (gear.bonnet) { // a cloth bonnet: a shell over the back and top of the head, a stiff brim round the face, a bow
+    const b = gear.bonnet, m = M(b.color, 0.9);
+    const shell = put(g, new THREE.SphereGeometry(0.82, 20, 12, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72), m, [0, 0.66, -0.02]);
+    shell.scale.set(1, 1.08, 1.1); (shell.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    const rim = put(g, new THREE.TorusGeometry(0.8, 0.14, 6, 22, Math.PI * 1.25), m, [0, 0.62, 0.42], [0, 0, -Math.PI * 0.125]);
+    rim.scale.set(1.08, 1.12, 1);
+    put(g, B(0.08, 0.12, 0.08), m, [0, 0.02, 0.6]);
+    const rb = M(b.ribbon ?? darker(b.color, 0.6), 0.7);
+    for (const sx of [-1, 1]) { put(g, B(0.22, 0.14, 0.06), rb, [sx * 0.13, 0.0, 0.62], [0, 0, sx * 0.3]); put(g, B(0.06, 0.32, 0.05), rb, [sx * 0.07, -0.18, 0.62], [0, 0, sx * 0.15]); }
   }
   if (gear.headband) { // a band round the forehead, over the hair
     const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);

@@ -345,20 +345,73 @@ const desert = (p: THREE.Object3D, night: boolean, r: Rng, withMesas: boolean) =
     const m = new THREE.Mesh(new THREE.ConeGeometry(70 + r() * 50, 35 + r() * 40, 9), range); m.position.set(Math.cos(a) * rad, 10, Math.sin(a) * rad); m.rotation.y = r() * 3; m.scale.z = 0.5; p.add(m);
   }
 };
-/** a whitewashed church with a bell tower, closing one end of the street */
+/** a whitewashed frontier church closing one end of the street: a long nave with a true gable roof, a front gable wall
+ *  with a round window, a square bell tower rising from the front with a louvred belfry and an eight-sided steeple,
+ *  arched side windows, front steps and a picket fence. Local +z is the front (it faces the street). */
 const church = (p: THREE.Object3D, x: number, z: number, night: boolean) => {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.PI / 2; p.add(g);
-  const wall = planks("#e8e0d0", 501, true, [3, 3]), roof = M("#5a3a2a", 0.9);
-  box(g, 12, 9, 18, wall, 0, 0, -6);
-  const gable = new THREE.Mesh(new THREE.CylinderGeometry(0, 8.6, 5, 4, 1), roof); gable.rotation.y = Math.PI / 4; gable.scale.set(1, 1, 1.5); gable.position.set(0, 11.5, -6); g.add(gable);
-  box(g, 4.4, 16, 4.4, wall, 0, 0, 3.4);
-  box(g, 5, 0.4, 5, M("#e8e0d0"), 0, 16, 3.4);
-  box(g, 3.8, 3.2, 3.8, wall, 0, 16.4, 3.4);
-  box(g, 2, 2.2, 3.9, M("#1a1410"), 0, 16.8, 3.4); box(g, 3.9, 2.2, 2, M("#1a1410"), 0, 16.8, 3.4); // belfry openings
-  const steeple = new THREE.Mesh(new THREE.ConeGeometry(2.9, 7, 4), roof); steeple.rotation.y = Math.PI / 4; steeple.position.set(0, 23.1, 3.4); g.add(steeple);
-  box(g, 0.2, 1.8, 0.2, M("#d8b048", 0.4, 0.6), 0, 26.6, 3.4); box(g, 1.0, 0.2, 0.2, M("#d8b048", 0.4, 0.6), 0, 27.6, 3.4);
-  box(g, 2.6, 5, 0.3, planks("#6a3a22", 502, true, [0.6, 1]), 0, 0, 5.62);
-  for (const sx of [-1, 1]) box(g, 1.4, 3.2, 0.2, new THREE.MeshStandardMaterial({ color: night ? "#ffcf7a" : "#3a5a8a", emissive: new THREE.Color(night ? "#ffb050" : "#000000"), emissiveIntensity: night ? 1 : 0 }), sx * 4, 4, 3.05);
+  const white = planks("#ece6d8", 501, false, [3, 2.5]), trim = M("#f6f2ea", 0.8), roof = M("#4a3a34", 0.9), dark = M("#2a2420", 0.9);
+  const glow = (on: boolean) => new THREE.MeshStandardMaterial({ color: on ? "#ffcf7a" : "#2e3e5a", roughness: 0.2, emissive: new THREE.Color(on ? "#ffb050" : "#000000"), emissiveIntensity: on ? 1 : 0 });
+  const W = 11, L = 20, H = 8.5, R = 4.5; // nave width, length, wall height, roof rise
+  // nave walls, front at z 0, back at -L
+  box(g, W, H, L, white, 0, 0, -L / 2);
+  // gable ends (front and back) as triangles, and a pitched roof of two slabs with overhangs
+  const tri = new THREE.Shape(); tri.moveTo(-W / 2, 0); tri.lineTo(W / 2, 0); tri.lineTo(0, R); tri.closePath();
+  for (const zz of [0, -L]) { const gm = new THREE.Mesh(new THREE.ShapeGeometry(tri), white); gm.position.set(0, H, zz + (zz ? -0.01 : 0.01)); if (zz) gm.rotation.y = Math.PI; g.add(gm); }
+  const slope = Math.hypot(W / 2 + 0.8, R + 0.5), ang = Math.atan2(R + 0.5, W / 2 + 0.8);
+  for (const sx of [-1, 1]) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(slope, 0.35, L + 1.6), roof); slab.castShadow = slab.receiveShadow = true;
+    slab.position.set(sx * (W / 2 + 0.8) / 2, H - 0.5 + (R + 0.5) / 2, -L / 2); slab.rotation.z = -sx * ang; g.add(slab);
+  }
+  box(g, 0.5, 0.4, L + 1.6, roof, 0, H + R - 0.05, -L / 2); // ridge cap
+  // trim: corner boards, a band under the eaves, raking boards up the front gable
+  for (const sx of [-1, 1]) for (const zz of [0.05, -L - 0.05]) box(g, 0.4, H, 0.4, trim, sx * (W / 2), 0, zz);
+  box(g, W + 0.4, 0.35, 0.3, trim, 0, H - 0.35, 0.12);
+  for (const sx of [-1, 1]) { const rk = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(W / 2, R) + 0.6, 0.35, 0.3), trim); rk.position.set(sx * W / 4, H + R / 2, 0.15); rk.rotation.z = -sx * Math.atan2(R, W / 2); g.add(rk); }
+  // round window high in the front gable
+  const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.12, 20), glow(night)); rose.rotation.x = Math.PI / 2; rose.position.set(0, H + 1.4, 0.08); g.add(rose);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 6, 20), trim); rim.position.set(0, H + 1.4, 0.14); g.add(rim);
+  for (let i = 0; i < 4; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.8, 0.06), trim); sp.rotation.z = (i / 4) * Math.PI; sp.position.set(0, H + 1.4, 0.16); g.add(sp); }
+  // arched side windows: a tall pane with a half-disc on top
+  const arch = (xx: number, zz: number) => {
+    const sx = Math.sign(xx), gw = new THREE.Group(); gw.position.set(xx + sx * 0.06, 2.4, zz); gw.rotation.y = sx * Math.PI / 2; g.add(gw);
+    box(gw, 1.6, 3.2, 0.12, trim, 0, -0.1, 0); box(gw, 1.3, 2.9, 0.14, glow(night), 0, 0, 0.02);
+    const top = new THREE.Mesh(new THREE.CircleGeometry(0.65, 12, 0, Math.PI), glow(night)); top.position.set(0, 2.9, 0.1); gw.add(top);
+    const tt = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.1, 5, 12, Math.PI), trim); tt.position.set(0, 2.9, 0.1); gw.add(tt);
+    box(gw, 0.08, 2.9, 0.16, trim, 0, 0, 0.04);
+  };
+  for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) arch(sx * W / 2, -5 - i * 5);
+  // bell tower: rises from the front of the nave, a little proud of the front wall
+  const T = 4.2, TX = 0, TZ = 0.8, base = H + R + 0.2;
+  box(g, T, base, T, white, TX, 0, TZ - T / 2 + 0.6);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.3, base, 0.3, trim, TX + sx * T / 2, 0, TZ - T / 2 + 0.6 + sz * T / 2);
+  // double front door with a pointed transom, steps below
+  box(g, 2.8, 4.6, 0.2, trim, TX, 0.9, TZ + 0.62);
+  for (const sx of [-1, 1]) box(g, 1.15, 4.2, 0.12, planks("#7a3a22", 502, true, [0.4, 1]), TX + sx * 0.6, 0.9, TZ + 0.72);
+  const tr = new THREE.Shape(); tr.moveTo(-1.4, 0); tr.lineTo(1.4, 0); tr.lineTo(0, 1.2); tr.closePath();
+  const trm = new THREE.Mesh(new THREE.ShapeGeometry(tr), trim); trm.position.set(TX, 5.5, TZ + 0.74); g.add(trm);
+  for (let i = 0; i < 3; i++) box(g, 4.4 - i * 0.6, 0.3, 1.0, M("#b8ac98", 0.95), TX, i * 0.3, TZ + 1.1 + (2 - i) * 0.5 - 0.5);
+  // a tall window over the door on the tower front
+  box(g, 1.2, 2.4, 0.12, trim, TX, 7.2, TZ + 0.62); box(g, 0.9, 2.1, 0.14, glow(night), TX, 7.35, TZ + 0.66);
+  // belfry: an open stage with corner posts, louvres on each face and a cornice; a bell hanging inside
+  const by = base;
+  box(g, T + 0.6, 0.35, T + 0.6, trim, TX, by, TZ - T / 2 + 0.6);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.45, 3.2, 0.45, white, TX + sx * (T / 2 - 0.25), by + 0.35, TZ - T / 2 + 0.6 + sz * (T / 2 - 0.25));
+  for (let k = 0; k < 4; k++) {
+    const f = new THREE.Group(); f.position.set(TX, by + 0.35, TZ - T / 2 + 0.6); f.rotation.y = (k * Math.PI) / 2; g.add(f);
+    for (let i = 0; i < 6; i++) { const l = box(f, T - 1.0, 0.1, 0.35, M("#d8d0c0", 0.9), 0, 0.4 + i * 0.45, T / 2 - 0.25); l.rotation.x = 0.5; }
+  }
+  const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.75, 1.0, 14, 1, true), M("#b88a3a", 0.35, 0.8)); (bell.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; bell.position.set(TX, by + 2.4, TZ - T / 2 + 0.6); g.add(bell);
+  box(g, T + 0.8, 0.4, T + 0.8, trim, TX, by + 3.55, TZ - T / 2 + 0.6);
+  // steeple: eight-sided spire, a ball and a cross
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(T * 0.62, 8.5, 8), roof); spire.castShadow = true; spire.position.set(TX, by + 3.95 + 4.25, TZ - T / 2 + 0.6); g.add(spire);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), M("#d8b048", 0.35, 0.7)); ball.position.set(TX, by + 12.55, TZ - T / 2 + 0.6); g.add(ball);
+  box(g, 0.18, 1.8, 0.18, M("#d8b048", 0.35, 0.7), TX, by + 12.6, TZ - T / 2 + 0.6); box(g, 1.0, 0.18, 0.18, M("#d8b048", 0.35, 0.7), TX, by + 13.75, TZ - T / 2 + 0.6);
+  // picket fence along the front with a gap for the path
+  const pick = M("#efe9dc", 0.85);
+  for (let xx = -9; xx <= 9; xx += 0.55) if (Math.abs(xx) > 1.6) { box(g, 0.14, 1.3, 0.1, pick, xx, 0, 6); }
+  for (const sx of [-1, 1]) box(g, 7.4, 0.12, 0.08, pick, sx * 5.3, 0.9, 6.05);
+  void dark;
 };
 /** a corral with a rail fence and a stable (horses tied inside), closing the other end of the street */
 const corral = (p: THREE.Object3D, x: number, z: number, r: Rng) => {
