@@ -156,6 +156,15 @@ export const pirateHead = (def: CharacterDef, g: THREE.Group) => {
     const top = put(g, new THREE.SphereGeometry(0.7, 26, 10, 0, Math.PI * 2, 0, Math.PI / 2), weave, [0, y0 + 0.44, 0]); top.scale.set(1, 0.45, 1);
     const band = put(g, new THREE.CylinderGeometry(0.735, 0.735, 0.2, 26, 1, true), M(h.band ?? "#c8202a", 0.7), [0, y0 + 0.15, 0]);
     (band.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    // shaggy hair poking out under the brim all round: spiky tufts at the sides and back, a ragged fringe at the front
+    const hm = new THREE.MeshStandardMaterial({ color: def.hair.color, roughness: 0.85, flatShading: true });
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2; if (Math.abs(Math.sin(a / 2)) < 0.2) continue; // leave the face clear
+      const len = 0.55 + ((k * 37) % 5) * 0.07;
+      put(g, new THREE.ConeGeometry(0.22, len, 4), hm, [Math.sin(a) * 0.66, y0 - 0.2, Math.cos(a) * 0.66], [Math.PI - Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5]);
+    }
+    const cap = put(g, new THREE.CylinderGeometry(0.64, 0.64, 0.2, 24, 1, true), hm, [0, y0 - 0.08, 0]); (cap.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    for (const [x, len] of [[-0.38, 0.42], [-0.13, 0.5], [0.13, 0.4], [0.38, 0.46]] as const) put(g, new THREE.ConeGeometry(0.16, len, 4), hm, [x, y0 - 0.14, 0.61], [Math.PI - 0.25, 0, x * 0.4]); // fringe
   }
   if (gear.bicorne) { // two half-moon flaps standing up, worn side to side, gold edging and a cockade on the left
     const h = gear.bicorne, m = M(h.color, 0.8), tr = M(h.trim ?? GOLD, 0.45, 0.4), y0 = 1.0;
