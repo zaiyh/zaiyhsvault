@@ -137,7 +137,7 @@
   "line": "I threw up on his boots.",
   "look": "DAY_FAIR",
   "set": "pirateShip",
-  "camera": "close-up, push-in 8 %"
+  "camera": "close-up, push-in 4 %"
  },
  {
   "n": 15,
@@ -157,7 +157,7 @@
   "line": "I grabbed the big wheel to stay standing.",
   "look": "DAY_SUN",
   "set": "pirateShip",
-  "camera": "close-up, push-in 22 %"
+  "camera": "close-up, push-in 13 %"
  },
  {
   "n": 17,
@@ -167,7 +167,7 @@
   "line": "It spun,",
   "look": "DAY_SUN",
   "set": "pirateShip",
-  "camera": "close-up"
+  "camera": "close-up, push-in 7 %"
  },
  {
   "n": 18,
@@ -297,7 +297,7 @@
   "line": "Somehow it got bigger than me.",
   "look": "DAY_SUN",
   "set": "pirateShip",
-  "camera": "close-up, push-in 21 %"
+  "camera": "close-up, push-in 24 %"
  },
  {
   "n": 31,

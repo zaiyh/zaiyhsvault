@@ -518,5 +518,99 @@
    "brows": "soft",
    "iris": "#5a3a22"
   }
+ },
+ "navy1": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "buzz",
+   "color": "#1a1410"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "frockCoat",
+    "color": "#2a3a7a",
+    "trim": "#f2efe8",
+    "inner": "#f2efe8"
+   },
+   "sleeves": {
+    "color": "#2a3a7a"
+   },
+   "legs": {
+    "color": "#f2efe8",
+    "style": "plain",
+    "shoes": "#121214",
+    "shoeStyle": "boot"
+   }
+  },
+  "gear": {
+   "bicorne": {
+    "color": "#16161e",
+    "trim": "#f2efe8"
+   }
+  },
+  "face": {
+   "brows": "thick"
+  }
+ },
+ "navy2": {
+  "skin": "#f0c8a8",
+  "hair": {
+   "style": "slickBack",
+   "color": "#c89a5a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "frockCoat",
+    "color": "#2a3a7a",
+    "trim": "#f2efe8",
+    "inner": "#f2efe8"
+   },
+   "sleeves": {
+    "color": "#2a3a7a"
+   },
+   "legs": {
+    "color": "#f2efe8",
+    "style": "plain",
+    "shoes": "#121214",
+    "shoeStyle": "boot"
+   }
+  },
+  "gear": {},
+  "face": {
+   "brows": "soft"
+  }
+ },
+ "navy3": {
+  "skin": "#c89070",
+  "hair": {
+   "style": "buzz",
+   "color": "#3a2414"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "frockCoat",
+    "color": "#24326a",
+    "trim": "#d8b048",
+    "inner": "#f2efe8"
+   },
+   "sleeves": {
+    "color": "#24326a"
+   },
+   "legs": {
+    "color": "#f2efe8",
+    "style": "plain",
+    "shoes": "#121214",
+    "shoeStyle": "boot"
+   }
+  },
+  "gear": {
+   "bicorne": {
+    "color": "#16161e",
+    "trim": "#f2efe8"
+   }
+  },
+  "face": {
+   "brows": "bushy"
+  }
  }
 }
