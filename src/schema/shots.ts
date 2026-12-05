@@ -92,6 +92,10 @@ export const actorSpec = z.object({
   follow: z.object({ actor: z.number().int().min(0), offset: z.tuple([z.number(), z.number()]).optional(), lag: z.number().optional(), mimic: z.boolean().optional(),
     /** a reflection: mirrored across the plane x = at or z = at (offset then added in world x, z); lag < 0 = ahead of its owner */
     mirror: z.object({ axis: z.enum(["x", "z"]), at: z.number() }).strict().optional() }).strict().optional(),
+  /** riding a horse (added 2026-12-05, "knights"): sit in the saddle of the horse actor with this index and go where it
+   *  goes, facing the way it faces; the rider bobs with its gait. seat: forward offset of the hips from the horse's middle
+   *  (studs at size 1, default 0.1); legs: hip angle (default 38 = legs down and a little forward). lift adds on top. */
+  mount: z.object({ actor: z.number().int().min(0), seat: z.number().optional(), legs: z.number().optional() }).strict().optional(),
   /** height of the feet above the ground in studs (keys, linear between them): flying, dangling, falling. Added 2026-12-03 */
   lift: z.array(z.object({ f: z.number(), y: z.number() }).strict()).optional(),
   /** size of the whole character (keys allowed): 1 = normal, 2.4 = a shadow twelve feet tall. Added 2026-12-04 */
@@ -147,7 +151,7 @@ export const shotSpec = z.object({
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
-    palette: z.enum(["fire", "water", "town", "west"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    palette: z.enum(["fire", "water", "town", "west", "medieval"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
     /** raise the whole crowd (studs): 0.6 stands them on the westTown boardwalks */ lift: z.number().optional(),

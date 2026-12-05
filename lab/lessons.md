@@ -194,6 +194,21 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (knights, stage 5, 2026-12-05)
+- **Set `tournament`** (`src/engine/sets/tournament.ts`, setParams pen, snacks, flowers, mudSplash): the lists along X, stands with
+  three tiers and the royal box at -Z (dais top y 3.2, thrones at x +-2.5, z -20.5, seat top 1.5 above the dais), flower beds,
+  south rail with standing crowd, snack table (-27, 9.5), pig pen beyond the west fence (x -44), tents, banners, castle, hills.
+  Crowd palette `medieval`. Stand crowds stand on the tiers: z -16.2 - 3.2t, lift 0.6 + 1.6t, inside each stand's x range.
+- **Riding:** actor `mount` {actor, seat, legs} sits a rider in a horse actor's saddle and goes where it goes (bobbing with its
+  gait). `spacing_check.py` knows riders and animal bodies.
+- **Objects** poolNoodle, poolNoodleBent, lance, trumpet, swimBag, snackTable; **effect** `burst` (mud splash, sneeze puff);
+  **clips** graze, sneeze, skidStop (animals; headPitch + = head down on horses too), swingOver, couch.
+- **Shared generator helpers** live in `scripts/story_kit.py` (Kit: A, S, cam, close_on, ots, punch, write). New projects import it.
+- **Facing:** yaw 0 faces +Z, where most cameras sit. Storyboard v1 had Theo's back to camera in 15 shots from a 180 mix-up:
+  give a character facing the camera a yaw near 0, and check the sheet for backs before showing it.
+- **Renaming storyboard frames:** use `$((10#$n))` in the printf; `printf %03d 08` fails and overwrote frame 0 with frame 8.
+- **Cloud storyboard speed:** about 7 s a frame here (48 frames in about 6 min); a full render is better on zaiyh's PC.
+
 ## Built in (knights, stage 4, 2026-12-05)
 - **Plate armour and knight's helm** (`src/engine/avatar/knightGear.ts`): gear `armour` {color, trim, legs, oversize, surcoat
   {color, color2, pattern}} and `knightHelmet` {color, visor open/closed/none, plume, plume2, trim, oversize}; the helm hides

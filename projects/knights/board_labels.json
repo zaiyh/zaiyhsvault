@@ -1,0 +1,482 @@
+[
+ {
+  "n": 1,
+  "id": "01_hook",
+  "t": 0,
+  "dur": 1.63,
+  "line": "I woke up at a knights' tournament in",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, push-in 36 %"
+ },
+ {
+  "n": 2,
+  "id": "02_1350",
+  "t": 1.63,
+  "dur": 0.97,
+  "line": "1350,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "very wide, push-in 16 %"
+ },
+ {
+  "n": 3,
+  "id": "03_armour",
+  "t": 2.6,
+  "dur": 1.87,
+  "line": "wearing armour three sizes too big",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 4,
+  "id": "04_noodle",
+  "t": 4.47,
+  "dur": 1.6,
+  "line": "and holding a pool noodle.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 5,
+  "id": "05_grabbed",
+  "t": 6.07,
+  "dur": 1.23,
+  "line": "A herald grabbed my arm",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 6,
+  "id": "06_bag",
+  "t": 7.3,
+  "dur": 1.97,
+  "line": "and read my name off my swimming bag.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 7,
+  "id": "07_swimbag",
+  "t": 9.27,
+  "dur": 1.8,
+  "line": "\"Sir Theo of Swimbag!\"",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, pull-back x1.2"
+ },
+ {
+  "n": 8,
+  "id": "08_cheered",
+  "t": 11.07,
+  "dur": 1.67,
+  "line": "The whole crowd cheered.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 9,
+  "id": "09_farend",
+  "t": 12.73,
+  "dur": 1.07,
+  "line": "At the far end of the field",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "wide, push-in 4 %"
+ },
+ {
+  "n": 10,
+  "id": "10_bruno",
+  "t": 13.8,
+  "dur": 2,
+  "line": "sat Sir Bruno the Unbeaten,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, whip-in"
+ },
+ {
+  "n": 11,
+  "id": "11_bus",
+  "t": 15.8,
+  "dur": 1.8,
+  "line": "on a horse the size of a bus.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "12_pony",
+  "t": 17.6,
+  "dur": 2.03,
+  "line": "My horse was a pony called Biscuit,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, whip-in, push-in 13 %"
+ },
+ {
+  "n": 13,
+  "id": "13_flowers",
+  "t": 19.63,
+  "dur": 2.13,
+  "line": "and Biscuit was eating the king's flowers.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up"
+ },
+ {
+  "n": 14,
+  "id": "14_naturally",
+  "t": 21.77,
+  "dur": 1.2,
+  "line": "So, naturally,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 15,
+  "id": "15_explain",
+  "t": 22.97,
+  "dur": 1.9,
+  "line": "I tried to explain there had been a mistake.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 16,
+  "id": "16_slammed",
+  "t": 24.87,
+  "dur": 1.03,
+  "line": "Somehow, my helmet",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 17,
+  "id": "17_shut",
+  "t": 25.9,
+  "dur": 0.97,
+  "line": "slammed shut,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_mmmf",
+  "t": 26.87,
+  "dur": 1.73,
+  "line": "and all anyone heard was \"Mmmf!\"",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 19,
+  "id": "19_accepts",
+  "t": 28.6,
+  "dur": 0.77,
+  "line": "\"He accepts!\"",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, whip-in, push-in 19 %"
+ },
+ {
+  "n": 20,
+  "id": "20_trumpet",
+  "t": 29.37,
+  "dur": 1.3,
+  "line": "Suddenly, a trumpet blew,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, push-in 46 %"
+ },
+ {
+  "n": 21,
+  "id": "21_charged",
+  "t": 30.67,
+  "dur": 1.37,
+  "line": "and Bruno charged.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "wide, push-in 22 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_didnt",
+  "t": 32.03,
+  "dur": 1.2,
+  "line": "Biscuit didn't.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 23,
+  "id": "23_backwards",
+  "t": 33.23,
+  "dur": 1.47,
+  "line": "Biscuit walked backwards,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 24,
+  "id": "24_snacktable",
+  "t": 34.7,
+  "dur": 2.17,
+  "line": "very slowly, toward the snack table.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 25,
+  "id": "25_closer",
+  "t": 36.87,
+  "dur": 1.43,
+  "line": "Bruno thundered closer,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "wide, shake"
+ },
+ {
+  "n": 26,
+  "id": "26_shuteyes",
+  "t": 38.3,
+  "dur": 0.97,
+  "line": "so I shut my eyes",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 27,
+  "id": "27_swung",
+  "t": 39.27,
+  "dur": 2.17,
+  "line": "and swung my noodle as hard as I could.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, push-in 27 %"
+ },
+ {
+  "n": 28,
+  "id": "28_bent",
+  "t": 41.43,
+  "dur": 0.8,
+  "line": "It bent in half",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 29,
+  "id": "29_boinked",
+  "t": 42.23,
+  "dur": 1.83,
+  "line": "and boinked his horse right on the nose.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 30,
+  "id": "30_stopped",
+  "t": 44.07,
+  "dur": 1.47,
+  "line": "The horse stopped dead",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 18 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_sneezed",
+  "t": 45.53,
+  "dur": 1.2,
+  "line": "and sneezed.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium"
+ },
+ {
+  "n": 32,
+  "id": "32_keptgoing",
+  "t": 46.73,
+  "dur": 1.13,
+  "line": "Bruno kept going.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 33,
+  "id": "33_overhead",
+  "t": 47.87,
+  "dur": 1.23,
+  "line": "He flew over my head,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium"
+ },
+ {
+  "n": 34,
+  "id": "34_fence",
+  "t": 49.1,
+  "dur": 0.8,
+  "line": "over the fence,",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, whip-in, push-in 31 %"
+ },
+ {
+  "n": 35,
+  "id": "35_pigpen",
+  "t": 49.9,
+  "dur": 1.5,
+  "line": "and straight into the pig pen.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 36,
+  "id": "36_splat",
+  "t": 51.4,
+  "dur": 0.7,
+  "line": "Splat.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_silence",
+  "t": 52.1,
+  "dur": 0.63,
+  "line": "Silence.",
+  "look": "DAY_FAIR",
+  "set": "tournament",
+  "camera": "very wide, push-in 5 %"
+ },
+ {
+  "n": 38,
+  "id": "38_stoodup",
+  "t": 52.73,
+  "dur": 2.1,
+  "line": "Then the king slowly stood up.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 39,
+  "id": "39_softsword",
+  "t": 54.83,
+  "dur": 2.77,
+  "line": "\"He fights with a soft sword so nobody gets hurt.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 40,
+  "id": "40_gentle",
+  "t": 57.6,
+  "dur": 1.2,
+  "line": "What a gentle knight!\"",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "medium, whip-in, push-in 15 %"
+ },
+ {
+  "n": 41,
+  "id": "41_bathroom",
+  "t": 58.8,
+  "dur": 2.43,
+  "line": "I tried to tell him I was only looking for the bathroom.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 42,
+  "id": "42_lifting",
+  "t": 61.23,
+  "dur": 2.3,
+  "line": "The crowd was too busy lifting me and Biscuit",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 43,
+  "id": "43_shoulders",
+  "t": 63.53,
+  "dur": 0.83,
+  "line": "onto their shoulders.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "wide, whip-in, push-in 14 %"
+ },
+ {
+  "n": 44,
+  "id": "44_lance",
+  "t": 64.37,
+  "dur": 2.33,
+  "line": "Then the king handed me a real lance.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 45,
+  "id": "45_only",
+  "t": 66.7,
+  "dur": 1.17,
+  "line": "That was only the",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, pull-back x1.3"
+ },
+ {
+  "n": 46,
+  "id": "46_practice",
+  "t": 67.87,
+  "dur": 0.8,
+  "line": "practice round.",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "medium, whip-in, shake"
+ },
+ {
+  "n": 47,
+  "id": "47_thatshow",
+  "t": 68.67,
+  "dur": 2.23,
+  "line": "And that's how a kid on his way to swimming lessons",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 48,
+  "id": "48_entered",
+  "t": 70.9,
+  "dur": 2.53,
+  "line": "accidentally entered a...",
+  "look": "GOLDEN_HOUR",
+  "set": "tournament",
+  "camera": "close-up, whip-in, push-in 36 %"
+ }
+]

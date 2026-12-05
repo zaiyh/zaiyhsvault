@@ -1,331 +1,1562 @@
 {
- "audio": "audio/example.wav",
+ "audio": "audio/knights.wav",
  "names": [
-  "Nana"
+  "Theo",
+  "Bruno",
+  "Biscuit"
  ],
- "sfx": [],
+ "endHoldFrames": 32,
  "shots": [
   {
-   "id": "1_lamps",
+   "id": "01_hook",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
-   "shadow": {
-    "focus": [
-     -2,
-     0,
-     -8
-    ],
-    "extent": 40
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "theo",
      "pos": [
-      -3.5,
-      -2
+      -3.0,
+      -9.9
      ],
-     "yaw": 25,
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 5,
+       "v": "shocked"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
      "clips": [
       {
        "clip": "handUpQuick",
-       "word": 3
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 3,
-       "v": "bigHappy"
+       "word": 2
       }
      ]
     }
    ],
    "camera": {
-    "fov": 47,
+    "fov": 50,
     "keys": [
      {
-      "u": 0,
+      "f": -1,
       "pos": [
-       1.5,
-       4.2,
-       11
+       -0.3258684760342948,
+       4.8,
+       -3.783708591594671
       ],
       "target": [
-       -3.2,
-       3.8,
-       -2
+       -8.0,
+       4.7,
+       -9.9
       ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -0.3258684760342948,
+       4.8,
+       -3.783708591594671
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       -9.9
+      ],
+      "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       1.2,
-       4.2,
-       9.6
+       0.15323574108982063,
+       4.788,
+       -4.51766356060331
       ],
       "target": [
-       -3.2,
-       3.8,
-       -2
+       -3.0,
+       4.7,
+       -9.9
       ],
       "ease": "linear"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 1,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 8,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 15,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 22,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 2,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 9,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 16,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 23,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 3,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 10,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 17,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 24,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
    }
   },
   {
-   "id": "2_every_one",
-   "cue": 6,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "id": "02_1350",
+   "cue": 8,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       26,
+       30,
+       46
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       21.3,
+       26.1,
+       38.2
+      ],
+      "target": [
+       0,
+       4,
+       -6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.2
+    }
+   },
    "shadow": {
     "focus": [
-     -4,
      0,
-     -30
+     0,
+     -6
     ],
-    "extent": 70
+    "extent": 40
    },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 11,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 18,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 25,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 32,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 12,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 19,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 26,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 33,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 13,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 20,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 27,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 34,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      14.6,
+      35,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 13,
+     "cheer": 0.7
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      17.2,
+      35,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 8
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      4,
+      -6
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "03_armour",
+   "cue": 9,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "theo",
      "pos": [
-      -3.5,
-      -2
+      -3.0,
+      -9.9
      ],
-     "yaw": 160,
+     "yaw": 5,
      "faces": [
       {
        "f": 0,
-       "v": "happyArcs"
+       "v": "awkward"
+      },
+      {
+       "word": 12,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 14,
+       "v": "nervous"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 11
       }
      ]
     }
    ],
    "camera": {
-    "fov": 47,
+    "fov": 46,
     "keys": [
      {
       "u": 0,
       "pos": [
-       0,
-       4,
-       8
+       -1.5,
+       2.6,
+       1.5999999999999996
       ],
       "target": [
-       -5,
-       3.5,
-       -20
+       -3.0,
+       3.0,
+       -9.9
       ]
-     },
-     {
-      "u": 0.5,
-      "pos": [
-       6,
-       12,
-       26
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "easeOutQuad"
      },
      {
       "u": 1,
       "pos": [
-       6.3,
-       12.3,
-       27
+       -1.0,
+       3.88,
+       -0.7000000000000006
       ],
       "target": [
-       -6,
-       3,
-       -40
+       -3.0,
+       3.0,
+       -9.9
       ],
-      "ease": "linear"
+      "ease": "easeInOutSine"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "sound": "hit"
-  },
-  {
-   "id": "3_nana",
-   "cue": 9,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
    "shadow": {
     "focus": [
-     -4,
-     3,
-     -3
+     -3.0,
+     0,
+     -9.9
     ],
-    "extent": 26
+    "extent": 40
    },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 21,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 28,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 35,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 42,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 22,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 29,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 36,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 43,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 23,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 30,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 37,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 44,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "04_noodle",
+   "cue": 15,
+   "set": "tournament",
+   "look": "DAY_FAIR",
    "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "nana",
+     "character": "theo",
      "pos": [
-      -4,
-      -3
+      -3.0,
+      -9.9
      ],
-     "yaw": 40,
-     "clips": [
-      {
-       "clip": "pointUp",
-       "word": 11
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 14,
-       "v": "angryTalk"
-      }
-     ]
-    },
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -5.8
-     ],
-     "yaw": -70,
+     "yaw": 10,
      "faces": [
       {
        "f": 0,
        "v": "blank"
+      },
+      {
+       "word": 18,
+       "v": "mouthSmall"
       }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": 0
+      }
+     ],
+     "look": [
+      0.03,
+      -0.04
      ]
     }
    ],
    "camera": {
-    "fov": 40,
+    "fov": 44,
     "keys": [
      {
       "u": 0,
       "pos": [
-       9.6,
-       4.5,
-       2.6
+       0.3999999999999999,
+       4.2,
+       -3.9000000000000004
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       -2.4,
+       5.2,
+       -9.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       8.4,
-       4.5,
-       2.1
+       -0.7360000000000001,
+       4.32,
+       -4.5120000000000005
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       -2.4,
+       5.2,
+       -9.0
       ],
-      "ease": "linear"
+      "ease": "easeInOutSine"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "setParams": {
-    "chairs": []
+   "shadow": {
+    "focus": [
+     -2.4,
+     0,
+     -9.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 18
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -2.4,
+      5.2,
+      -9.0
+     ],
+     "aperture": 0.0026
+    }
    }
   },
   {
-   "id": "4_joking",
-   "cue": 16,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
-   "shadow": {
-    "focus": [
-     -3.5,
-     3,
-     -5.8
-    ],
-    "extent": 26
-   },
+   "id": "05_grabbed",
+   "cue": 20,
+   "set": "tournament",
+   "look": "DAY_FAIR",
    "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "theo",
      "pos": [
-      -3.5,
-      -5.8
+      -3.0,
+      -9.9
      ],
-     "yaw": 60,
+     "yaw": -50,
      "faces": [
       {
        "f": 0,
-       "v": "smug"
+       "v": "shocked"
       },
       {
-       "word": 20,
-       "v": "laugh"
+       "word": 23,
+       "v": "worried"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    },
+    {
+     "character": "herald",
+     "pos": [
+      -14.5,
+      -9.2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 22,
+       "v": "determined"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14.5,
+        -9.2
+       ]
+      },
+      {
+       "f": 16,
+       "pos": [
+        -6.6,
+        -9.0
+       ]
+      },
+      {
+       "f": 37,
+       "pos": [
+        -6.6,
+        -9.0
+       ]
       }
      ],
      "clips": [
       {
-       "clip": "shrugOut",
-       "word": 20
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "reachForward",
+       "word": 22
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.4,
+       5.4,
+       2.6
+      ],
+      "target": [
+       -4.6,
+       4.4,
+       -7.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.24,
+       5.2,
+       0.6000000000000001
+      ],
+      "target": [
+       -4.6,
+       4.4,
+       -7.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -4.6,
+     0,
+     -7.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 31,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 38,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 45,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 52,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 32,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 39,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 46,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 53,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 33,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 40,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 47,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 54,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 22
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "06_bag",
+   "cue": 25,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 29,
+       "v": "nervous"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    },
+    {
+     "character": "herald",
+     "pos": [
+      -6.6,
+      -9.0
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 28,
+       "v": "thinking"
+      },
+      {
+       "word": 31,
+       "v": "proud"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ],
+     "look": [
+      0.03,
+      0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -11.089162839787628,
+       5.6,
+       -6.949881200067041
+      ],
+      "target": [
+       -3.4,
+       4.0,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.366463299013112,
+       5.4079999999999995,
+       -7.303895456058996
+      ],
+      "target": [
+       -3.4,
+       4.0,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.4,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 31
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -3.6,
+      3.4,
+      -9.9
+     ],
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "07_swimbag",
+   "cue": 33,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "herald",
+     "pos": [
+      -8.6,
+      -9.0
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 35,
+       "v": "proud"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "trumpet"
+     },
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 33
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      [
+       0,
+       54
+      ]
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": -55,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "f": 14,
+       "v": "awkward"
       }
      ]
     }
@@ -336,85 +1567,1961 @@
      {
       "f": -1,
       "pos": [
-       3.0,
-       4.2,
-       -1.6
+       -3.687564434701786,
+       4.4,
+       -14.708587988004847
       ],
       "target": [
-       -3.5,
-       4,
-       -12
+       -4.6,
+       5.0,
+       -9.0
       ]
      },
      {
-      "f": 4,
+      "f": 5,
       "pos": [
-       3.0,
-       4.2,
-       -1.7
+       -3.687564434701786,
+       4.4,
+       -14.708587988004847
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -8.6,
+       5.0,
+       -9.0
       ],
       "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       2.3,
-       4.2,
-       -2.1
+       -3.4770567025375723,
+       4.472,
+       -14.023557429444265
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -8.6,
+       5.0,
+       -9.0
       ],
       "ease": "linear"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "setParams": {
-    "chairs": []
-   }
-  },
-  {
-   "id": "5_went_out",
-   "cue": 21,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
    "shadow": {
     "focus": [
-     -2,
+     -8.6,
      0,
-     -8
+     -9.0
     ],
     "extent": 40
    },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -6.1,
+      8.0,
+      -1.0
+     ],
+     "target": [
+      -8.6,
+      4.6,
+      -9.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 41,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 48,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 55,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 62,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 42,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 49,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 56,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 63,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 43,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 50,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 57,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 64,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 36
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "08_cheered",
+   "cue": 37,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "theo",
      "pos": [
-      -3.5,
-      -2
+      -3.0,
+      -9.9
      ],
-     "yaw": 25,
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "word": 39,
+       "v": "awkward"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       5.0,
+       -5.5
+      ],
+      "target": [
+       -12,
+       4.5,
+       -19
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.0,
+       4.9,
+       -8.2
+      ],
+      "target": [
+       -12,
+       4.5,
+       -19
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     -19
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 51,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 58,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 65,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 72,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 52,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 59,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 66,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 73,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 53,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 60,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 67,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 74,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 40
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -12,
+      4,
+      -19
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "09_farend",
+   "cue": 41,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      31.0,
+      1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "f": 28,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "watchStill",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "bruno",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 45,
+       "v": "stern"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 22,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       6.5,
+       4.0
+      ],
+      "target": [
+       31.0,
+       7,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.58,
+       6.53,
+       3.82
+      ],
+      "target": [
+       31.0,
+       7,
+       1.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.25
+    }
+   },
+   "shadow": {
+    "focus": [
+     31.0,
+     0,
+     1.0
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 61,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 68,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 75,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 82,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 62,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 69,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 76,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 83,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 63,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 70,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 77,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 84,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 47
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      31.0,
+      7,
+      1.0
+     ],
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "10_bruno",
+   "cue": 48,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      31.0,
+      1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "f": 14,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "watchStill",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "bruno",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 51,
+       "v": "grin"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 50
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       22.0,
+       2.0,
+       5.5
+      ],
+      "target": [
+       27.0,
+       8.6,
+       1.0
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       22.0,
+       2.0,
+       5.5
+      ],
+      "target": [
+       31.0,
+       8.6,
+       1.0
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       24.060000000000002,
+       2.924,
+       4.87
+      ],
+      "target": [
+       31.0,
+       8.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     31.0,
+     0,
+     1.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      33.5,
+      15.265,
+      9.0
+     ],
+     "target": [
+      31.0,
+      11.865,
+      1.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 85,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 92,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 86,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 93,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 87,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 94,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 52
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      31.0,
+      8.6,
+      1.0
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "11_bus",
+   "cue": 53,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      27.0,
+      1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "f": 21,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "watchStill",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "bruno",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "theo",
+     "pos": [
+      17.0,
+      4.5
+     ],
+     "yaw": 110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 57,
+       "v": "shocked"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.0,
+       1.2,
+       10.0
+      ],
+      "target": [
+       25.0,
+       6.0,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       11.079999999999998,
+       2.664,
+       8.56
+      ],
+      "target": [
+       25.0,
+       6.0,
+       2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "shake": [
+     {
+      "f0": 35,
+      "f1": 45,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     25.0,
+     0,
+     2.0
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 95,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 102,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 96,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 103,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 97,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 104,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 60
+    },
+    {
+     "type": "pop_c",
+     "word": 60
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "12_pony",
+   "cue": 61,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -9.5,
+      -10.3
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 65,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "graze",
+       "word": 64
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      -5.7,
+      -9.8
+     ],
+     "yaw": -80,
      "faces": [
       {
        "f": 0,
        "v": "worried"
       },
       {
-       "word": 24,
-       "v": "nervous"
+       "word": 66,
+       "v": "awkward"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -15.5,
+       4.2,
+       -0.8000000000000007
+      ],
+      "target": [
+       -10.9,
+       3.0,
+       -10.700000000000001
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -15.5,
+       4.2,
+       -0.8000000000000007
+      ],
+      "target": [
+       -7.9,
+       3.0,
+       -10.700000000000001
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -13.18,
+       3.96,
+       -2.780000000000001
+      ],
+      "target": [
+       -7.9,
+       3.0,
+       -10.700000000000001
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.9,
+     0,
+     -10.700000000000001
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 91,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 98,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 105,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 112,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 92,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 99,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 106,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 113,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 93,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 100,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 107,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 114,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_c",
+     "word": 67
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -9.5,
+      2.6,
+      -10.3
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "13_flowers",
+   "cue": 68,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -9.5,
+      -10.3
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "graze",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.9,
+       2.6,
+       -14.700000000000001
+      ],
+      "target": [
+       -9.7,
+       1.8,
+       -11.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.556,
+       2.504,
+       -14.364
+      ],
+      "target": [
+       -9.7,
+       1.8,
+       -11.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -9.7,
+     0,
+     -11.9
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 101,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 108,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 115,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 122,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 102,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 109,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 116,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 123,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 103,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 110,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 117,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 124,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 73
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -9.1,
+      1.6,
+      -12.100000000000001
+     ],
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "14_naturally",
+   "cue": 75,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 76,
+       "v": "awkward"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 76
       }
      ]
     }
@@ -425,95 +3532,325 @@
      {
       "u": 0,
       "pos": [
-       2.5,
-       5,
-       13
+       0.5217721482227708,
+       4.9,
+       -3.732575826489444
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       -3.0,
+       4.7,
+       -9.9
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.2,
-       5,
-       12
+       -0.7008405095639616,
+       4.876,
+       -4.472666727310711
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       -3.0,
+       4.7,
+       -9.9
       ],
-      "ease": "linear"
+      "ease": "easeInOutSine"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "sound": "hit"
-  },
-  {
-   "id": "6_thank_you",
-   "cue": 26,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
    "shadow": {
     "focus": [
-     -2,
+     -3.0,
      0,
-     -8
+     -9.9
     ],
     "extent": 40
    },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 111,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 118,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 125,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 132,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 112,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 119,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 126,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 133,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 113,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 120,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 127,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 134,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 76
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "15_explain",
+   "cue": 77,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "theo",
      "pos": [
-      -3.5,
-      -2
+      -3.0,
+      -9.9
      ],
-     "yaw": 20,
+     "yaw": 177.49001106192068,
      "faces": [
       {
        "f": 0,
        "v": "nervous"
       },
       {
-       "word": 31,
-       "v": "hollowShock"
+       "word": 80,
+       "v": "awkward"
+      },
+      {
+       "word": 84,
+       "v": "sweatSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 79
+      }
+     ],
+     "talk": [
+      [
+       5,
+       52
+      ]
+     ]
+    },
+    {
+     "character": "king",
+     "pos": [
+      -2.52,
+      -20.85
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 82,
+       "v": "stern"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
       }
      ],
      "clips": [
       {
-       "clip": "shrugOut",
-       "word": 31
+       "clip": "sit",
+       "at": 0
       }
      ]
-    }
-   ],
-   "vfx": [
-    {
-     "type": "embers",
-     "count": 200,
-     "box": [
-      40,
-      20,
-      40
-     ],
-     "centre": [
-      -3,
-      9,
-      -14
-     ],
-     "size": 0.16,
-     "gain": 1.2
     }
    ],
    "camera": {
@@ -522,42 +3859,8459 @@
      {
       "u": 0,
       "pos": [
-       -2.4,
-       4.3,
-       5.2
+       -4.4476508884732535,
+       6.0,
+       -6.560193582690368
       ],
       "target": [
-       -3.5,
-       4.3,
-       -2
+       -2.52,
+       6.6,
+       -20.85
       ]
      },
      {
       "u": 1,
       "pos": [
-       -2.6,
-       4.3,
-       3.6
+       -4.823567693009138,
+       6.132,
+       -9.703950994498488
       ],
       "target": [
-       -3.5,
-       4.3,
+       -2.52,
+       6.6,
+       -20.85
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.52,
+     0,
+     -20.85
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 121,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 128,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 135,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 142,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 122,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 129,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 136,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 143,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 123,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 130,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 137,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 144,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -2.52,
+      6.6,
+      -20.85
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "16_slammed",
+   "cue": 86,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 87,
+       "v": "shocked"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "headShake",
+       "word": 87
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.1355350960552655,
+       5.2,
+       -3.933110473457855
+      ],
+      "target": [
+       -3.0,
+       5.3,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.1219815864497393,
+       5.21,
+       -4.529799426112069
+      ],
+      "target": [
+       -3.0,
+       5.3,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 89
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
+   }
+  },
+  {
+   "id": "17_shut",
+   "cue": 89,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "theoshut",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 21,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6336471038603073,
+       5.4,
+       -4.454535854198408
+      ],
+      "target": [
+       -3.0,
+       5.4,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.9702823934742766,
+       5.4,
+       -4.999082268778567
+      ],
+      "target": [
+       -3.0,
+       5.4,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 89
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0028
+    }
+   }
+  },
+  {
+   "id": "18_mmmf",
+   "cue": 91,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "theoshut",
+     "pos": [
+      -3.0,
+      -9.9
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 95,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 94
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      [
+       39,
+       52
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.769270509343696,
+       5.0,
+       -2.832697551247614
+      ],
+      "target": [
+       -3.0,
+       5.0,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.5969580482224526,
+       5.0,
+       -3.6807738450979
+      ],
+      "target": [
+       -3.0,
+       5.0,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 131,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 138,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 145,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 152,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 132,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 139,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 146,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 153,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 133,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 140,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 147,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 154,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "19_accepts",
+   "cue": 97,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "king",
+     "pos": [
+      -2.52,
+      -18.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 98,
+       "v": "laugh"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointSide",
+       "word": 97
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      [
+       0,
+       23
+      ]
+     ]
+    },
+    {
+     "character": "herald",
+     "pos": [
+      -5.6,
+      -10.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 14,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 98
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -4.02,
+       7.6000000000000005,
+       -11.850000000000001
+      ],
+      "target": [
+       0.48,
+       8.0,
+       -20.85
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -4.02,
+       7.6000000000000005,
+       -11.850000000000001
+      ],
+      "target": [
+       -2.52,
+       8.0,
+       -20.85
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.64,
+       7.648000000000001,
+       -12.930000000000001
+      ],
+      "target": [
+       -2.52,
+       8.0,
+       -20.85
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.52,
+     0,
+     -20.85
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.020000000000000018,
+      11.2,
+      -12.850000000000001
+     ],
+     "target": [
+      -2.52,
+      7.8,
+      -20.85
+     ],
+     "color": "#ffe6c8",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 141,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 148,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 155,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 162,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 142,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 149,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 156,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 163,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 143,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 150,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 157,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 164,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft",
+     "word": 98
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "20_trumpet",
+   "cue": 99,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "trumpeter",
+     "pos": [
+      -14.0,
+      -9.4
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 101,
+       "v": "squeeze"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "trumpet",
+      "color": "#2a4aa8"
+     },
+     "clips": [
+      {
+       "clip": "castForward",
+       "word": 100
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -8.35142006751576,
+       5.4,
+       -5.001870312696963
+      ],
+      "target": [
+       -18.0,
+       5.4,
+       -9.4
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -8.35142006751576,
+       5.4,
+       -5.001870312696963
+      ],
+      "target": [
+       -14.0,
+       5.4,
+       -9.4
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.829249659413868,
+       5.4,
+       -5.529645875173327
+      ],
+      "target": [
+       -14.0,
+       5.4,
+       -9.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -14.0,
+     0,
+     -9.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -11.5,
+      8.0,
+      -1.4000000000000004
+     ],
+     "target": [
+      -14.0,
+      4.6,
+      -9.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 151,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 158,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 165,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 172,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 152,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 159,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 166,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 173,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 153,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 160,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 167,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 174,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 101
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "21_charged",
+   "cue": 103,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      31.0,
+      1.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "f": 28,
+       "v": "angryTalk"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        31.0,
+        1.0
+       ]
+      },
+      {
+       "f": 41,
+       "pos": [
+        27.0275,
+        1.2974999999999999
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 105,
+       "v": "grittedAngry"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.0,
+       3.0,
+       8.0
+      ],
+      "target": [
+       29.0,
+       6.5,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10.2,
+       3.875,
+       6.25
+      ],
+      "target": [
+       29.0,
+       6.5,
+       1.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 20,
+      "f1": 30,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     29.0,
+     0,
+     1.0
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 175,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 182,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 176,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 183,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 177,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 184,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0008
+    }
+   }
+  },
+  {
+   "id": "22_didnt",
+   "cue": 106,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -20.0,
+      2.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 107,
+       "v": "deadpan"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 107,
+       "v": "hollowShock"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "tugForward",
+       "word": 106
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -12.45218152745383,
+       4.6,
+       -2.819615242270661
+      ],
+      "target": [
+       -19.6,
+       4.8,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -14.10991974415937,
+       4.624,
+       -2.2412614131981816
+      ],
+      "target": [
+       -19.6,
+       4.8,
+       2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -19.6,
+     0,
+     2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -17.5,
+      9.379,
+      10.0
+     ],
+     "target": [
+      -20.0,
+      5.978999999999999,
+      2.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 171,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 178,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 172,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 179,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 173,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 180,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 107
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "23_backwards",
+   "cue": 108,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -20.0,
+      2.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -20.0,
+        2.0
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        -20.99047619047619,
+        3.371428571428571
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 110,
+       "v": "nervous"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "tugForward",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10,
+       3.6,
+       14
+      ],
+      "target": [
+       -21.0,
+       3.0,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.85,
+       3.5100000000000002,
+       12.35
+      ],
+      "target": [
+       -21.0,
+       3.0,
+       3.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -21.0,
+     0,
+     3.0
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 16,
+     "area": [
+      -34,
+      14.6,
+      -6,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 181
+    },
+    {
+     "palette": "medieval",
+     "count": 16,
+     "area": [
+      -34,
+      17.2,
+      -6,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 182
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "24_snacktable",
+   "cue": 111,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -20.99047619047619,
+      3.371428571428571
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 115,
+       "v": "starstruck"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -20.99047619047619,
+        3.371428571428571
+       ]
+      },
+      {
+       "f": 65,
+       "pos": [
+        -22.6,
+        5.6
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 113,
+       "v": "shocked"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "look": [
+      -0.04,
+      0.01
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "piewife",
+     "pos": [
+      -33.0,
+      10.4
+     ],
+     "yaw": 120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "word": 115,
+       "v": "surprised"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -16,
+       6.5,
+       19
+      ],
+      "target": [
+       -24.5,
+       3.6,
+       7.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -18.330000000000002,
+       5.978,
+       16.84
+      ],
+      "target": [
+       -24.5,
+       3.6,
+       7.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -24.5,
+     0,
+     7.0
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 10,
+     "area": [
+      -34,
+      14.6,
+      -14,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 191
+    },
+    {
+     "palette": "medieval",
+     "count": 10,
+     "area": [
+      -34,
+      17.2,
+      -14,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 192
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 115
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -25,
+      3,
+      8
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "25_closer",
+   "cue": 117,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      10.57,
+      2.5300000000000002
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 14,
+       "v": "fuming"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        10.57,
+        2.5300000000000002
+       ]
+      },
+      {
+       "f": 43,
+       "pos": [
+        5.6895000000000024,
+        2.8955
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 14,
+       "v": "fuming"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -16.4,
+       1.0,
+       7.9
+      ],
+      "target": [
+       8.3,
+       5.5,
+       2.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -15.718,
+       1.27,
+       7.588
+      ],
+      "target": [
+       8.3,
+       5.5,
+       2.7
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 14,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     8.3,
+     0,
+     2.7
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 201,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 208,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 215,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 222,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 202,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 209,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 216,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 223,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 203,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 210,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 217,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 224,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "26_shuteyes",
+   "cue": 120,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 122,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 124,
+       "v": "squeeze"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "headShake",
+       "word": 123
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -15.893135606330294,
+       7.4,
+       10.052860878685236
+      ],
+      "target": [
+       -22.6,
+       6.0,
+       5.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -17.363822045697265,
+       7.260000000000001,
+       9.607574790816711
+      ],
+      "target": [
+       -22.6,
+       6.0,
+       5.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -22.6,
+     0,
+     5.6
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -20.1,
+      9.379,
+      13.6
+     ],
+     "target": [
+      -22.6,
+      5.978999999999999,
+      5.6
+     ],
+     "color": "#ffe6c8",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 124
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "27_swung",
+   "cue": 125,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 28,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 130,
+       "v": "grittedAngry"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodle",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "swingOver",
+       "word": 126
+      }
+     ],
+     "talkStyle": "shout",
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "thunder",
+     "pos": [
+      2.3979999999999997,
+      3.1420000000000003
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 28,
+       "v": "fuming"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        2.3979999999999997,
+        3.1420000000000003
+       ]
+      },
+      {
+       "f": 65,
+       "pos": [
+        -4.979500000000002,
+        3.6945
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 28,
+       "v": "fuming"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 2
+     }
+    }
+   ],
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -20.1,
+       5.0,
+       12.2
+      ],
+      "target": [
+       -14.100000000000001,
+       5.5,
+       5.1
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -20.1,
+       5.0,
+       12.2
+      ],
+      "target": [
+       -18.1,
+       5.5,
+       5.1
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -20.660000000000004,
+       5.06,
+       11.347999999999999
+      ],
+      "target": [
+       -18.1,
+       5.5,
+       5.1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -18.1,
+     0,
+     5.1
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 16,
+     "area": [
+      -34,
+      14.6,
+      4,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "worried",
+     "seed": 211
+    },
+    {
+     "palette": "medieval",
+     "count": 16,
+     "area": [
+      -34,
+      17.2,
+      4,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "worried",
+     "seed": 212
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -22.6,
+      5,
+      5.6
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "28_bent",
+   "cue": 134,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 135,
+       "v": "hollowShock"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "castForward",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "thunder",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 14,
+       "v": "fuming"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 2
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -17.1,
+       7.5,
+       11.6
+      ],
+      "target": [
+       -20.0,
+       6.2,
+       5.1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -18.19,
+       7.37,
+       10.95
+      ],
+      "target": [
+       -20.0,
+       6.2,
+       5.1
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -20.0,
+     0,
+     5.1
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 135
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -20.200000000000003,
+      6,
+      5.6
+     ],
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "29_boinked",
+   "cue": 138,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 141,
+       "v": "dizzy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "skidStop",
+       "word": 8
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 21,
+       "v": "fuming"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 21,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 21,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "castForward",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 2
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -17.3,
+       7.0,
+       13.5
+      ],
+      "target": [
+       -18.8,
+       7.6,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -16.65,
+       7.06,
+       12.65
+      ],
+      "target": [
+       -18.8,
+       7.6,
+       5.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 8,
+      "f1": 18,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     },
+     {
+      "f0": 8,
+      "f1": 18,
+      "ampDeg": [
+       0.45,
+       0.45
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -18.8,
+     0,
+     5.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -16.3,
+      11.0,
+      13.0
+     ],
+     "target": [
+      -18.8,
+      7.6,
+      5.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 139
+    },
+    {
+     "type": "pop_b",
+     "word": 139
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -18.8,
+      7.4,
+      5.0
+     ],
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "30_stopped",
+   "cue": 146,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 149,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "skidStop",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "surprised"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 28,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 28,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "mount": {
+      "actor": 2
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10.4,
+       1.4,
+       18.4
+      ],
+      "target": [
+       -15.4,
+       5.0,
+       4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -12.000000000000002,
+       1.976,
+       16.16
+      ],
+      "target": [
+       -15.4,
+       5.0,
+       4.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 22,
+      "f1": 32,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -15.4,
+     0,
+     4.4
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -34,
+      14.6,
+      0,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 221
+    },
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -34,
+      17.2,
+      0,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 222
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 148
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "31_sneezed",
+   "cue": 150,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 151,
+       "v": "dizzy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sneeze",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "surprised"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -25.312967857847664,
+       8.0,
+       5.655555136911182
+      ],
+      "target": [
+       -17.2,
+       7.6,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -25.3016710720629,
+       7.96,
+       5.589999623220064
+      ],
+      "target": [
+       -17.2,
+       7.6,
+       5.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -17.2,
+     0,
+     5.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "burst",
+     "pos": [
+      -19.400000000000002,
+      6.6,
+      5.0
+     ],
+     "at": 10,
+     "count": 22,
+     "speed": 0.35,
+     "dir": [
+      -1,
+      -0.2,
+      0
+     ],
+     "spread": 0.6,
+     "gravity": 0,
+     "drag": 0.12,
+     "size": 0.45,
+     "color": "#f4f8ff",
+     "color2": "#d8f0c8",
+     "shape": "puff",
+     "life": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 151
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "32_keptgoing",
+   "cue": 152,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "f": 21,
+       "v": "disgust"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "skidStop",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 154,
+       "v": "hollowShock"
+      }
+     ],
+     "path": [
+      {
+       "f": 6,
+       "pos": [
+        -14.4,
+        4.4
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -22.1,
+        3.9999999999999996
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 6,
+       "y": 7.265000000000001
+      },
+      {
+       "f": 20,
+       "y": 12.0
+      },
+      {
+       "f": 79,
+       "y": 13.0
+      },
+      {
+       "f": 140,
+       "y": 5.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 7
+      }
+     ],
+     "roll": [
+      {
+       "f": 6,
+       "v": 0
+      },
+      {
+       "f": 18,
+       "v": 90
+      },
+      {
+       "f": 79,
+       "v": 150
+      },
+      {
+       "f": 140,
+       "v": 180
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "f": 21,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "mount": {
+      "actor": 2
+     }
+    }
+   ],
+   "camera": {
+    "fov": 60,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.4,
+       5.0,
+       12.4
+      ],
+      "target": [
+       -17.4,
+       7.5,
+       4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -11.16,
+       5.3,
+       11.440000000000001
+      ],
+      "target": [
+       -17.4,
+       7.5,
+       4.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -17.4,
+     0,
+     4.4
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -34,
+      14.6,
+      0,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 231
+    },
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -34,
+      17.2,
+      0,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 232
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0008
+    }
+   }
+  },
+  {
+   "id": "33_overhead",
+   "cue": 155,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 28,
+       "v": "scream"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 158,
+       "v": "hollowShock"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "look": [
+      0.0,
+      -0.05
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "brunoshut",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14.4,
+        4.4
+       ]
+      },
+      {
+       "f": 0,
+       "pos": [
+        -22.1,
+        3.9999999999999996
+       ]
+      },
+      {
+       "f": 45,
+       "pos": [
+        -36,
+        2.4
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": -28,
+       "y": 7.265000000000001
+      },
+      {
+       "f": -14,
+       "y": 12.0
+      },
+      {
+       "f": 45,
+       "y": 13.0
+      },
+      {
+       "f": 106,
+       "y": 5.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": -28,
+       "v": 0
+      },
+      {
+       "f": -16,
+       "v": 90
+      },
+      {
+       "f": 45,
+       "v": 150
+      },
+      {
+       "f": 106,
+       "v": 180
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 64,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -17.6,
+       2.0,
+       12.1
+      ],
+      "target": [
+       -23.6,
+       9.5,
+       4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -17.16,
+       2.45,
+       11.65
+      ],
+      "target": [
+       -23.6,
+       9.5,
+       4.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -23.6,
+     0,
+     4.6
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 158
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "34_fence",
+   "cue": 160,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "brunoshut",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 14,
+       "v": "hollowShock"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14.4,
+        4.4
+       ]
+      },
+      {
+       "f": 0,
+       "pos": [
+        -22.1,
+        3.9999999999999996
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        -36,
+        2.4
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": -65,
+       "y": 7.265000000000001
+      },
+      {
+       "f": -51,
+       "y": 12.0
+      },
+      {
+       "f": 8,
+       "y": 13.0
+      },
+      {
+       "f": 69,
+       "y": 5.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": -65,
+       "v": 0
+      },
+      {
+       "f": -53,
+       "v": 90
+      },
+      {
+       "f": 8,
+       "v": 150
+      },
+      {
+       "f": 69,
+       "v": 180
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -27,
+       3.0,
+       11.5
+      ],
+      "target": [
+       -41,
+       9,
+       2.4
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -27,
+       3.0,
+       11.5
+      ],
+      "target": [
+       -36,
+       9,
+       2.4
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -28.7,
+       3.6,
+       10.59
+      ],
+      "target": [
+       -36,
+       9,
+       2.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -36,
+     0,
+     2.4
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 12,
+     "area": [
+      -36,
+      14.6,
+      -10,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 241
+    },
+    {
+     "palette": "medieval",
+     "count": 12,
+     "area": [
+      -36,
+      17.2,
+      -10,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 242
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0008
+    }
+   }
+  },
+  {
+   "id": "35_pigpen",
+   "cue": 163,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "brunoshut",
+     "pos": [
+      -14.4,
+      4.4
+     ],
+     "yaw": -96,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14.4,
+        4.4
+       ]
+      },
+      {
+       "f": 0,
+       "pos": [
+        -22.1,
+        3.9999999999999996
+       ]
+      },
+      {
+       "f": 0,
+       "pos": [
+        -36,
+        2.4
+       ]
+      },
+      {
+       "f": 45,
+       "pos": [
+        -43.0,
+        0.0
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": -89,
+       "y": 7.265000000000001
+      },
+      {
+       "f": -75,
+       "y": 12.0
+      },
+      {
+       "f": -16,
+       "y": 13.0
+      },
+      {
+       "f": 45,
+       "y": 5.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": -89,
+       "v": 0
+      },
+      {
+       "f": -77,
+       "v": 90
+      },
+      {
+       "f": -16,
+       "v": 150
+      },
+      {
+       "f": 45,
+       "v": 180
+      }
+     ]
+    },
+    {
+     "character": "pig",
+     "pos": [
+      -47.2,
+      3.6
+     ],
+     "yaw": 120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 167,
+       "v": "shocked"
+      }
+     ]
+    },
+    {
+     "character": "pigspot",
+     "pos": [
+      -40.6,
+      -4.6
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 166,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "piglet",
+     "pos": [
+      -41.0,
+      4.6
+     ],
+     "yaw": -120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 21,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -36,
+       5.5,
+       11
+      ],
+      "target": [
+       -44,
+       2.5,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -36.400000000000006,
+       5.05,
+       9.35
+      ],
+      "target": [
+       -44,
+       2.5,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -44,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 166
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -44,
+      2,
+      0
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "36_splat",
+   "cue": 169,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "brunomud",
+     "pos": [
+      -43.0,
+      0.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "word": 170,
+       "v": "disgust"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lieBack",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "pig",
+     "pos": [
+      -47.2,
+      3.6
+     ],
+     "yaw": 120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "pigspot",
+     "pos": [
+      -40.6,
+      -4.6
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 28,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "piglet",
+     "pos": [
+      -41.0,
+      4.6
+     ],
+     "yaw": -120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -37.0,
+       4.5,
+       7.0
+      ],
+      "target": [
+       -43.0,
+       1.2,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -38.519999999999996,
+       4.104,
+       6.16
+      ],
+      "target": [
+       -43.0,
+       1.2,
+       0.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "setParams": {
+    "mudSplash": 1
+   },
+   "shadow": {
+    "focus": [
+     -43.0,
+     0,
+     0.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "burst",
+     "pos": [
+      -43.0,
+      0.6,
+      0.0
+     ],
+     "at": 0,
+     "count": 40,
+     "speed": 0.55,
+     "spread": 0.9,
+     "size": 0.45,
+     "color": "#4a3018",
+     "color2": "#6a4a2e",
+     "life": 26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 169
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0014
+    }
+   }
+  },
+  {
+   "id": "37_silence",
+   "cue": 170,
+   "set": "tournament",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e4f0",
+     "density": 0.0055
+    }
+   },
+   "actors": [
+    {
+     "character": "biscuit",
+     "pos": [
+      -22.6,
+      5.6
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "mount": {
+      "actor": 0
+     }
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12,
+       13,
+       24
+      ],
+      "target": [
+       -10,
+       5,
+       -14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       11.48,
+       12.52,
+       21.72
+      ],
+      "target": [
+       -10,
+       5,
+       -14
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -10,
+     0,
+     -14
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 251,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 258,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 265,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 272,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 252,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 259,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 266,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 273,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 253,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 260,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 267,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 274,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      14.6,
+      35,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 253
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      17.2,
+      35,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "stunned",
+     "seed": 254
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -10,
+      5,
+      -14
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "38_stoodup",
+   "cue": 171,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "king",
+     "pos": [
+      -2.52,
+      -18.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 175,
+       "v": "surprised"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "standUp",
+       "word": 41
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.02,
+       6.6,
+       -11.350000000000001
+      ],
+      "target": [
+       -2.52,
+       8.4,
+       -20.85
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.0300000000000002,
+       6.851999999999999,
+       -12.680000000000001
+      ],
+      "target": [
+       -2.52,
+       8.4,
+       -20.85
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.52,
+     0,
+     -20.85
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.020000000000000018,
+      11.2,
+      -12.850000000000001
+     ],
+     "target": [
+      -2.52,
+      7.8,
+      -20.85
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 261,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 268,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 275,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 282,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 262,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 269,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 276,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 283,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 263,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 270,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 277,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 284,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "39_softsword",
+   "cue": 177,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "king",
+     "pos": [
+      -2.52,
+      -18.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "word": 181,
+       "v": "bigHappy"
+      },
+      {
+       "word": 185,
+       "v": "proud"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castUpBoth",
+       "word": 3
+      }
+     ],
+     "talk": [
+      [
+       0,
+       83
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.007594724110734807,
+       8.0,
+       -12.924644177663216
+      ],
+      "target": [
+       -2.52,
+       8.100000000000001,
+       -20.85
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5042833572174468,
+       8.012,
+       -13.87568687634363
+      ],
+      "target": [
+       -2.52,
+       8.100000000000001,
+       -20.85
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.52,
+     0,
+     -20.85
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.020000000000000018,
+      11.2,
+      -12.850000000000001
+     ],
+     "target": [
+      -2.52,
+      7.8,
+      -20.85
+     ],
+     "color": "#ffe6c8",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 271,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 278,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 285,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 292,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 272,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 279,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 286,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 293,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 273,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 280,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 287,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 294,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 181
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "40_gentle",
+   "cue": 187,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "king",
+     "pos": [
+      -2.52,
+      -18.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 189,
+       "v": "bigHappy"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 187
+      }
+     ],
+     "talkStyle": "shout",
+     "talk": [
+      [
+       0,
+       36
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -10.52,
+       2.0,
+       -7.850000000000001
+      ],
+      "target": [
+       -6.52,
+       9.2,
+       -20.85
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -10.52,
+       2.0,
+       -7.850000000000001
+      ],
+      "target": [
+       -2.52,
+       9.2,
+       -20.85
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.12,
+       3.44,
+       -10.450000000000001
+      ],
+      "target": [
+       -2.52,
+       9.2,
+       -20.85
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.52,
+     0,
+     -20.85
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 281,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 288,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 295,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 302,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 282,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 289,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 296,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 303,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 283,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 290,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 297,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 304,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 190
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "41_bathroom",
+   "cue": 191,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -2.5,
+      -9.9
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "embarrassed"
+      },
+      {
+       "word": 196,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 200,
+       "v": "awkward"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 193
+      }
+     ],
+     "talk": [
+      [
+       5,
+       67
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.730729490656304,
+       4.9,
+       -2.832697551247614
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.503041951777548,
+       4.876,
+       -3.6807738450979
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.5,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.0,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -2.5,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffd8b0",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -20,
+      14.6,
+      16,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 291
+    },
+    {
+     "palette": "medieval",
+     "count": 14,
+     "area": [
+      -20,
+      17.2,
+      16,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "calm",
+     "seed": 292
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 202
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "42_lifting",
+   "cue": 203,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "farmer",
+     "pos": [
+      -6.0,
+      -3.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 49,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "squire",
+     "pos": [
+      -6.0,
+      -0.3999999999999999
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "f": 35,
+       "v": "laugh"
+      },
+      {
+       "f": 57,
+       "v": "grin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      -6.0,
+      -2.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 208,
+       "v": "laugh"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "lift": [
+      {
+       "f": 0,
+       "y": 0
+      },
+      {
+       "f": 12,
+       "y": 4.6
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 31
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       4.0,
+       9.0
+      ],
+      "target": [
+       -6.0,
+       6.0,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.16,
+       5.36,
+       7.02
+      ],
+      "target": [
+       -6.0,
+       6.0,
+       -2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -6.0,
+     0,
+     -2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -3.5,
+      12.6,
+      6.0
+     ],
+     "target": [
+      -6.0,
+      9.2,
+      -2.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      14.6,
+      35,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 301,
+     "cheer": 0.7
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      17.2,
+      35,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 302
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 208
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "43_shoulders",
+   "cue": 212,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "farmer",
+     "pos": [
+      -6.0,
+      -3.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 49,
+       "v": "proud"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "squire",
+     "pos": [
+      -6.0,
+      -0.3999999999999999
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 35,
+       "v": "happyArcs"
+      },
+      {
+       "f": 57,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "herald",
+     "pos": [
+      3.6,
+      -4.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 52,
+       "v": "starstruck"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "trumpeter",
+     "pos": [
+      3.6,
+      -0.19999999999999973
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 34,
+       "v": "proud"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      -6.0,
+      -2.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 14,
+       "v": "bigHappy"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "poolNoodleBent",
+      "color": "#2ad84a"
+     },
+     "lift": [
+      {
+       "f": 0,
+       "y": 4.6
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      3.6,
+      -2.4
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 4.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -2,
+       12,
+       20
+      ],
+      "target": [
+       3,
+       6.5,
        -2
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -2,
+       12,
+       20
+      ],
+      "target": [
+       -1,
+       6.5,
+       -2
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6799999999999997,
+       11.34,
+       17.36
+      ],
+      "target": [
+       -1,
+       6.5,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -2
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 311,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 318,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 325,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 332,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 312,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 319,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 326,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 333,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 313,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 320,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 327,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 334,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      14.6,
+      35,
+      15.2
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 313,
+     "cheer": 0.7
+    },
+    {
+     "palette": "medieval",
+     "count": 26,
+     "area": [
+      -35,
+      17.2,
+      35,
+      17.8
+     ],
+     "facing": 180,
+     "mood": "cheer",
+     "seed": 314
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_soft",
+     "word": 214
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -1,
+      6,
+      -2
+     ],
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "44_lance",
+   "cue": 215,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "king",
+     "pos": [
+      -0.4,
+      -14.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 218,
+       "v": "bigHappy"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handOver",
+       "word": 25
+      }
+     ]
+    },
+    {
+     "character": "theo",
+     "pos": [
+      -2.5,
+      -9.9
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 221,
+       "v": "hollowShock"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#6a2490",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "word": 34
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.940653257053915,
+       5.4,
+       -7.5076765104125
+      ],
+      "target": [
+       -0.4,
+       6.6,
+       -14.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.595774866207446,
+       5.5440000000000005,
+       -8.334755329163
+      ],
+      "target": [
+       -0.4,
+       6.6,
+       -14.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -0.4,
+     0,
+     -14.4
+    ],
+    "extent": 40
+   },
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 321,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 328,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 335,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 342,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 322,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 329,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 336,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 343,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 323,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 330,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 337,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 344,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 222
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -0.4,
+      7.6,
+      -13.4
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "45_only",
+   "cue": 223,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -2.5,
+      -9.9
+     ],
+     "yaw": -25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 225,
+       "v": "worried"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#6a2490",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -7.367681311317386,
+       5.0,
+       -4.66686722398032
+      ],
+      "target": [
+       -6.5,
+       4.7,
+       -9.9
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -7.367681311317386,
+       5.0,
+       -4.66686722398032
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.5835595539593,
+       4.964,
+       -5.294843157102682
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.5,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.0,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -2.5,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffd8b0",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 331,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 338,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 345,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 352,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 332,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 339,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 346,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 353,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 333,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 340,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 347,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 354,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 225
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "46_practice",
+   "cue": 227,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "thunder",
+     "pos": [
+      30.0,
+      1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 14,
+       "v": "fuming"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "watchStill",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "brunomud",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "fuming"
+      },
+      {
+       "word": 228,
+       "v": "grittedAngry"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#b8202a",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "couch",
+       "at": 0
+      }
+     ],
+     "mount": {
+      "actor": 0
+     }
+    },
+    {
+     "character": "squire",
+     "pos": [
+      23.0,
+      -3.0
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 228,
+       "v": "grin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointSide",
+       "word": 227
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       12.0,
+       4.0,
+       6.0
+      ],
+      "target": [
+       26.0,
+       7.0,
+       1.0
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       12.0,
+       4.0,
+       6.0
+      ],
+      "target": [
+       30.0,
+       7.0,
+       1.0
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       15.68,
+       4.48,
+       5.2
+      ],
+      "target": [
+       30.0,
+       7.0,
+       1.0
       ],
       "ease": "linear"
      }
     ],
     "shake": [
      {
-      "f0": 55,
-      "f1": 80,
+      "f0": 9,
+      "f1": 19,
       "ampDeg": [
-       0.25,
+       0.35,
        0.35
       ],
-      "mode": "random"
+      "mode": "alt",
+      "decay": 0.75
+     },
+     {
+      "f0": 9,
+      "f1": 19,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     30.0,
+     0,
+     1.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      32.5,
+      15.265,
+      9.0
+     ],
+     "target": [
+      30.0,
+      11.865,
+      1.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 140,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "sign",
+       "pos": [
+        22.0,
+        0,
+        -10.0
+       ],
+       "yaw": -20,
+       "text": "ROUND 1",
+       "len": 6
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 355,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 362,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 356,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 363,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 357,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 364,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_c",
+     "word": 228
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 228
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "47_thatshow",
+   "cue": 229,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -2.5,
+      -9.9
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 233,
+       "v": "awkward"
+      },
+      {
+       "word": 238,
+       "v": "nervous"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#6a2490",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "biscuit",
+     "pos": [
+      3.5,
+      -10.200000000000001
+     ],
+     "yaw": 260,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 236,
+       "v": "smug"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.0,
+       4.4,
+       2.0999999999999996
+      ],
+      "target": [
+       -0.8999999999999999,
+       4.0,
+       -9.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2199999999999998,
+       4.32,
+       -0.3000000000000007
+      ],
+      "target": [
+       -0.8999999999999999,
+       4.0,
+       -9.9
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -0.8999999999999999,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.0,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -2.5,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffd8b0",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 351,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 358,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 365,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 372,
+     "lift": 0.6
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 352,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 359,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 366,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 373,
+     "lift": 2.2
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 353,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 360,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 367,
+     "lift": 3.8000000000000003
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "seed": 374,
+     "lift": 3.8000000000000003
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "48_entered",
+   "cue": 240,
+   "set": "tournament",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.005
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.32,
+       0.58
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "theo",
+     "pos": [
+      -2.5,
+      -9.9
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 241,
+       "v": "shocked"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "lance",
+      "color": "#6a2490",
+      "color2": "#f2e8d8"
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -6.3332425155125875,
+       5.0,
+       -4.094291445717696
+      ],
+      "target": [
+       0.5,
+       4.7,
+       -9.9
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -6.3332425155125875,
+       5.0,
+       -4.094291445717696
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.073253413651077,
+       4.964,
+       -4.790976472231573
+      ],
+      "target": [
+       -2.5,
+       4.7,
+       -9.9
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2.5,
+     0,
+     -9.9
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.0,
+      8.0,
+      -1.9000000000000004
+     ],
+     "target": [
+      -2.5,
+      4.6,
+      -9.9
+     ],
+     "color": "#ffd8b0",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -16.4,
+      -21,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 361,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -16.4,
+      -10.5,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 368,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -16.4,
+      22,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 375,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -16.4,
+      33,
+      -16.0
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 382,
+     "lift": 0.6,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -19.599999999999998,
+      -21,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 362,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -19.599999999999998,
+      -10.5,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 369,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -19.599999999999998,
+      22,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 376,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -19.599999999999998,
+      33,
+      -19.2
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 383,
+     "lift": 2.2,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -33,
+      -22.799999999999997,
+      -21,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 363,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      -18,
+      -22.799999999999997,
+      -10.5,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 370,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      14,
+      -22.799999999999997,
+      22,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 377,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    },
+    {
+     "palette": "medieval",
+     "count": 6,
+     "area": [
+      25,
+      -22.799999999999997,
+      33,
+      -22.4
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "seed": 384,
+     "lift": 3.8000000000000003,
+     "cheer": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft",
+     "word": 241
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
    }
   }
  ]

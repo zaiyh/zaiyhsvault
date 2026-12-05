@@ -171,6 +171,12 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     // where the actor is at local frame f, and how far they have travelled by then
     const path = a.path && a.path.length > 1 ? a.path : null;
     const at = (f: number): [number, number, number, number] => {   // x, z, distance so far, heading (radians)
+      if (!path && a.mount) {
+        const h = actors[a.mount.actor];
+        if (!h || !h.horseSize) throw new Error(`shot ${spec.id}: mount.actor ${a.mount.actor} is not a horse`);
+        const [hx, hz, hd, hh] = h.at(f), oz = (a.mount.seat ?? 0.1) * h.horseSize;
+        return [hx + oz * Math.sin(hh), hz + oz * Math.cos(hh), hd, hh];
+      }
       if (!path && a.follow) {
         const lead = actors[a.follow.actor];
         if (!lead || lead.a === a) throw new Error(`shot ${spec.id}: follow.actor ${a.follow.actor} is not another actor`);
@@ -233,6 +239,10 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const legs = a.drive!.legs ?? 90;
       Object.assign(pose, { "L.hipPitch": legs, "R.hipPitch": legs, "L.shoulderPitch": arm, "R.shoulderPitch": arm, "L.shoulderRoll": 8, "R.shoulderRoll": 8 });
     }
+    if (a.mount) {
+      const lg = a.mount.legs ?? 38;
+      Object.assign(pose, { "L.hipPitch": lg, "R.hipPitch": lg, torsoPitch: 4, "L.shoulderPitch": 30, "R.shoulderPitch": 30 });
+    }
     if (ride) {
       const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
       Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
@@ -268,7 +278,10 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const [x, z, dist, heading] = at(local);
       const dsc = drive ? (typeof a.drive!.scale === "number" ? a.drive!.scale : a.drive!.scale?.length ? scaleAt(a.drive!.scale, local) : 1) : 1;
       const bump = drive ? Math.abs(Math.sin(dist * 0.9)) * (a.drive!.bounce ?? 0.08) * dsc : 0;
-      const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
+      const mh = a.mount ? actors[a.mount.actor] : null;
+      // the saddle top is 5.45 above the hooves at size 1, the hips 2 above the rider's feet; ride the horse's gait bob
+      const mountY = mh ? 5.45 * mh.horseSize - 2 + ((clipPose(a.mount!.actor, local).rootY as number) ?? 0) * mh.horseSize : 0;
+      const y = mountY + (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       // place the car / bike for this frame
       if (drive) {
@@ -295,7 +308,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
         av.root.position.y = 0.04;
       }
       // the ground shadow fades as the character rises
-      blob.visible = !a.silhouette && !a.mirrorOnly && a.castShadow !== false && !drive && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      blob.visible = !a.mount && !a.silhouette && !a.mirrorOnly && a.castShadow !== false && !drive && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
       const poseAt = (l: number): Pose => {
         let p: Pose = clipPose(ai, l);
         if (a.follow?.mimic && !path) p = { ...clipPose(a.follow.actor, l - (a.follow.lag ?? 0)), ...p };

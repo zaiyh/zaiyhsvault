@@ -668,3 +668,36 @@ vfx.add("bees", (p, seed) => {
     },
   };
 });
+
+// ---------------------------------------------------------------- burst (added 2026-12-05, "knights")
+// A one-off spray of blobs thrown from pos at frame `at`: a mud splash (brown, gravity 1) or a sneeze (pale, gravity 0,
+// drag high). Fields: pos [x, y, z], at (local frame), count (24), speed (studs a frame, 0.45), dir [x, y, z] (bias of the
+// throw, default up), spread (0..1, 0.7), gravity (0.025 a frame^2 at 1), drag (0..1 a frame, 0.02), size (0.35),
+// color, color2 (a second colour for some blobs), life (frames, 40), shape "blob" | "puff" (puff grows and fades).
+vfx.add("burst", (p, seed) => {
+  const n = p.count ?? 24, at = p.at ?? 0, life = p.life ?? 40, pos: [number, number, number] = p.pos ?? [0, 1, 0], puff = p.shape === "puff";
+  const r = rng(seed), g = new THREE.Group(), dir = new THREE.Vector3(...((p.dir ?? [0, 1, 0]) as [number, number, number])).normalize();
+  const mats = [p.color ?? "#5a3a1e", p.color2 ?? p.color ?? "#5a3a1e"].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: puff ? 1 : 0.3, transparent: puff, opacity: 1 }));
+  const geo = puff ? new THREE.IcosahedronGeometry(1, 1) : new THREE.IcosahedronGeometry(1, 0);
+  const bits = Array.from({ length: n }, (_, i) => {
+    const v = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(2 * (p.spread ?? 0.7)).add(dir).normalize().multiplyScalar((p.speed ?? 0.45) * (0.5 + r()));
+    const m = new THREE.Mesh(geo, mats[i % 3 === 0 ? 1 : 0].clone()); m.castShadow = !puff; m.visible = false; g.add(m);
+    return { m, v, s: (p.size ?? 0.35) * (0.5 + r()), rot: new THREE.Vector3(r(), r(), r()).multiplyScalar(0.3) };
+  });
+  const grav = 0.025 * (p.gravity ?? 1), drag = p.drag ?? 0.02;
+  return { object: g, update: (f: number) => {
+    const t = f - at;
+    for (const b of bits) {
+      if (t < 0 || t > life) { b.m.visible = false; continue; }
+      // closed form with drag: x = v (1 - k^t) / (1 - k), gravity added plainly
+      const k = 1 - drag, s = drag > 0 ? (1 - Math.pow(k, t)) / drag : t;
+      let y = pos[1] + b.v.y * s - 0.5 * grav * t * t;
+      const ground = y < 0.08; if (ground) y = 0.08;
+      b.m.position.set(pos[0] + b.v.x * s, y, pos[2] + b.v.z * s);
+      const u = t / life;
+      if (puff) { b.m.scale.setScalar(b.s * (0.6 + 1.8 * u)); (b.m.material as THREE.MeshStandardMaterial).opacity = Math.max(0, 0.85 * (1 - u * u)); }
+      else { b.m.scale.set(b.s * (ground ? 1.6 : 1), b.s * (ground ? 0.25 : 1), b.s * (ground ? 1.6 : 1)); b.m.rotation.set(b.rot.x * t, b.rot.y * t, b.rot.z * t); }
+      b.m.visible = true;
+    }
+  } };
+});
