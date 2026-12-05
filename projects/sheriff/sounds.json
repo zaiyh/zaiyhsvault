@@ -213,11 +213,6 @@
   "type": "pop_soft_in"
  },
  {
-  "t": 51.9,
-  "type": "yeah_kid",
-  "gain": -3
- },
- {
   "t": 53.43,
   "type": "warrior_risers/riser_12",
   "gain": 5
@@ -226,17 +221,6 @@
   "t": 55,
   "type": "crowd_cheer",
   "gain": -10
- },
- {
-  "t": 55.5,
-  "type": "yeah_kid",
-  "gain": -2
- },
- {
-  "t": 56.1,
-  "type": "whisper_hi",
-  "gain": 7,
-  "duck": 9
  },
  {
   "t": 58.03333333333333,
