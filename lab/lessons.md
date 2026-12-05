@@ -7,6 +7,10 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Keep usage low without lowering quality** (zaiyh, 2026-12-05): follow "Keeping usage low" in `skills/blocky-3d-story-video/SKILL.md`: a new chat after the script and after the cast are approved, a generator script for every story with shared helpers, storyboard sheet first and only flagged frames opened (stills at half size), long command output to `out/logs/`, Graphify for engine questions. Never skip a gate or a check to save usage.
+
+**Save every change in the vault and in Graphify** (zaiyh, 2026-12-05): any change to a script, rule, lesson or note is committed and pushed to zaiyh/zaiyhsvault and saved with Graphify `remember` before the work is called done.
+
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
