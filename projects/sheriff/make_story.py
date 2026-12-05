@@ -367,7 +367,6 @@ add_sfx("twelve", {"type": "whisper_hi", "word": 203, "gain": 7, "duck": 9})  # 
 # zaiyh's Western track (2026-12-05, theirs and free to use): 6 s over the face-off, Bart at the end of the street
 add_sfx("end", {"type": "west_faceoff", "at": 0, "dur": 6.0, "gain": 8, "duck": 12})
 # Wild West world sounds (sfx_wanted.json)
-add_sfx("boots", {"type": "spurs_jingle", "at": 2, "gain": -4})
 add_sfx("alarm", {"type": "alarm_ring", "at": 0, "gain": -3}); add_sfx("wentoff", {"type": "alarm_ring", "at": 0, "gain": -6}); add_sfx("ringtone", {"type": "alarm_ring", "at": 0, "gain": -8})
 add_sfx("hit", {"type": "ricochet", "word": 127, "gain": -6})
 add_sfx("bolted", {"type": "horse_whinny", "at": 0, "gain": -2}, {"type": "horse_gallop", "at": 4, "dur": "shot", "gain": 6})
