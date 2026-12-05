@@ -242,7 +242,15 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       // a walker's steps follow the ground: the loop advances with the distance covered, not with time
       const stride = STRIDE[c.clip] ? STRIDE[c.clip] * (dogSize ? 0.5 * dogSize : horseSize ? 1.6 * horseSize : 1) : 0;   // a dog's legs are half as long
       const t = path && stride ? (dist / stride) * (clips.get(c.clip).period ?? 20) : local - c.at;
-      Object.assign(pose, evalClip(c.clip, t));
+      const cp = evalClip(c.clip, t);
+      // 2026-12-05 ("pirate"): the walk cycle fades in and out with the walker's speed (averaged over 7 frames), so a
+      // walker eases into the first step and settles out of the last instead of freezing mid-stride
+      if (c.clip === "walk" && path) {
+        const speed = (at(local + 3)[2] - at(local - 3)[2]) / 6, amp = Math.min(1, Math.max(0, speed / 0.09));
+        const k = amp * amp * (3 - 2 * amp);
+        for (const key of Object.keys(cp)) cp[key] = key.endsWith("shoulderRoll") ? cp[key] : cp[key] * k;
+      }
+      Object.assign(pose, cp);
     }
     return pose;
   };

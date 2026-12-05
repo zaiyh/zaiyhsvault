@@ -50,13 +50,30 @@ clips.add("cheerLoop", {
     rootY: [{ f: 0, v: 0 }, { f: 3, v: 0.15, ease: "sine" }, { f: 6, v: 0, ease: "sine" }, { f: 9, v: 0.15, ease: "sine" }, { f: 12, v: 0, ease: "sine" }],
   },
 });
+// 2026-12-05 ("pirate", zaiyh: "a more fluid, better looking walk that flows with the scene"). A relaxed, natural gait:
+// legs swing with a quick passing and a soft settle at each contact, the arms swing opposite and trail a frame behind
+// the legs (overlapping action), the body dips at each contact and rises through the passing pose (two bobs a stride),
+// the torso leans a touch into the walk, the head steadies against the bob and sways gently from foot to foot.
+// The reel also fades the whole cycle in and out with the walker's speed, so starts and stops ease instead of popping.
+/** keys every 1.25 frames over a 20-frame loop, sampled from a function of the phase (0..1) */
+const cyc = (fn: (ph: number) => number) => Array.from({ length: 17 }, (_, k) => ({ f: k * 1.25, v: fn(k / 16), ...(k ? { ease: "sine" } : {}) }));
+const TAU = Math.PI * 2;
+/** leg swing: quick through the passing pose, easing out toward each contact */
+const leg = (ph: number) => 30 * Math.cos(TAU * ph) * (1 - 0.18 * Math.sin(TAU * ph) ** 2);
 clips.add("walk", {
   loop: true, period: 20,
   tracks: {
-    "L.shoulderPitch": [{ f: 0, v: -30 }, { f: 10, v: 30, ease: "sine" }, { f: 20, v: -30, ease: "sine" }],
-    "R.shoulderPitch": [{ f: 0, v: 30 }, { f: 10, v: -30, ease: "sine" }, { f: 20, v: 30, ease: "sine" }],
-    "L.hipPitch": [{ f: 0, v: 35 }, { f: 10, v: -35, ease: "sine" }, { f: 20, v: 35, ease: "sine" }],
-    "R.hipPitch": [{ f: 0, v: -35 }, { f: 10, v: 35, ease: "sine" }, { f: 20, v: -35, ease: "sine" }],
+    "L.hipPitch": cyc((p) => leg(p)),
+    "R.hipPitch": cyc((p) => leg(p + 0.5)),
+    // arms opposite the legs and a little behind them (overlapping action); a touch more swing back than forward
+    "L.shoulderPitch": cyc((p) => { const a = -21 * Math.cos(TAU * (p - 0.06)); return a < 0 ? a * 1.15 : a; }),
+    "R.shoulderPitch": cyc((p) => { const a = 21 * Math.cos(TAU * (p - 0.06)); return a < 0 ? a * 1.15 : a; }),
+    ...both("shoulderRoll", [{ f: 0, v: 4 }]),
+    // the body dips at each contact and rises through each passing pose: two bobs a stride
+    rootY: cyc((p) => 0.065 * (1 - Math.cos(TAU * 2 * p))),
+    torsoPitch: cyc((p) => 3 + Math.cos(TAU * 2 * p)),
+    headPitch: cyc((p) => -1.2 * (1 - Math.cos(TAU * 2 * p))),
+    headRoll: cyc((p) => 2.2 * Math.cos(TAU * p)),
   },
 });
 // 2026-12-05 ("sheriff", zaiyh): quicker and more fluid. Same pose (lean, arms swept back), but now the arms pump a little
