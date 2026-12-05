@@ -25,7 +25,8 @@ programs.add("sheet.cast", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast);
   const avatars: Figure[] = [];
-  grid(e, ids.length, 5, 6.0, 6.5, // 6 studs apart: a comfortable gap even while turning (user rule)
+  const gap = Number(props.spacing ?? 6.0); // props.spacing (added 2026-12-05, knights): a wider gap for big horses
+  grid(e, ids.length, 5, gap, 6.5, // 6 studs apart: a comfortable gap even while turning (user rule)
     (i, x, z) => {
     const a = makeFigure(cast[ids[i]], "neutralTalk");
     a.root.position.set(x, 0, z);

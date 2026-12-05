@@ -193,3 +193,13 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (knights, stage 4, 2026-12-05)
+- **Plate armour and knight's helm** (`src/engine/avatar/knightGear.ts`): gear `armour` {color, trim, legs, oversize, surcoat
+  {color, color2, pattern}} and `knightHelmet` {color, visor open/closed/none, plume, plume2, trim, oversize}; the helm hides
+  the hair, its window keeps eyes and mouth visible. `heraldCap`. Satchel over armour is drawn outside the plates.
+- **Horses:** `caparison` {color, color2, pattern, chanfron} and `pony: true` (tubby belly, thick mane). **Species `pig`**
+  (`pig.ts`: skin, spots, mud, size). Sheet option `spacing` (sheet.cast) for big horses; render horses at `--frame=7` (side).
+- **Cloud sessions:** Remotion cannot download its browser here (remotion.media is blocked). Add
+  `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
+  to every still/render, and render stills one at a time (four in parallel hung for 10 minutes).

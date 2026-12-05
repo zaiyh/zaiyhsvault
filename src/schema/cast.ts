@@ -146,6 +146,20 @@ const gear = z.object({
   swords: z.object({ color: hex, hilt: hex.optional() }).strict().optional(),
   /** a wide cloth sash wound round the waist, knotted at the right hip with a long hanging end */
   waistSash: hex.optional(),
+  // added 2026-12-05 ("knights")
+  /** a suit of plate armour (knightGear.ts): breastplate and backplate, gorget, tassets, pauldrons, couters, vambraces and
+   *  gauntlets, cuisses, poleyns and greaves. trim = brass edging. legs: false = no leg armour (the hero's bare legs).
+   *  oversize: true = three sizes too big (huge pauldrons and gauntlets, the breastplate sagging to the thighs, dented).
+   *  surcoat = a cloth tabard over it with a heraldic pattern in color2 */
+  armour: z.object({ color: hex, trim: hex.optional(), legs: z.boolean().optional(), oversize: z.boolean().optional(),
+    surcoat: z.object({ color: hex, color2: hex.optional(), pattern: z.enum(["plain", "quarters", "chevron", "cross", "bend", "pale"]).optional() }).strict().optional(),
+  }).strict().optional(),
+  /** a knight's helm over the whole head: open face with a hinged visor (open: raised; closed: down, with an eye slit and
+   *  breathing holes), a comb on top and an optional plume. oversize: three sizes too big, sitting low and crooked */
+  knightHelmet: z.object({ color: hex, visor: z.enum(["open", "closed", "none"]).optional(), plume: hex.optional(), plume2: hex.optional(),
+    trim: hex.optional(), oversize: z.boolean().optional() }).strict().optional(),
+  /** a herald's flat velvet cap with a feather (color = cap, feather) */
+  heraldCap: z.object({ color: hex, feather: hex.optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
@@ -228,15 +242,31 @@ export const horseDef = z.object({
   coat: hex, mane: hex.optional(), muzzle: hex.optional(), blaze: hex.optional(), socks: hex.optional(),
   bridle: hex.optional(), saddle: z.object({ color: hex, blanket: hex.optional() }).strict().optional(),
   size: z.number().min(0.4).max(2).optional(),
+  /** a tournament caparison (added 2026-12-05, "knights"): a cloth drape over the body to the knees with a heraldic
+   *  pattern, a neck cover and a steel face plate (chanfron, in `chanfron`) */
+  caparison: z.object({ color: hex, color2: hex.optional(), pattern: z.enum(["plain", "quarters", "chevron", "cross", "bend", "pale"]).optional(),
+    chanfron: hex.optional() }).strict().optional(),
+  /** a round tubby pony body (shorter legs, fatter barrel, a shaggy mane and fringe) */
+  pony: z.boolean().optional(),
 }).strict();
 
-export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef]));
+/** a pig (added 2026-12-05, "knights"): pink or spotted, a flat snout, floppy ears, a curly tail; mud = muddy legs and
+ *  splashes in that colour; size 1 = about 2.4 studs tall, 3 long */
+export const pigDef = z.object({
+  species: z.literal("pig"),
+  skin: hex, spots: hex.optional(), mud: hex.optional(),
+  size: z.number().min(0.4).max(2.5).optional(),
+}).strict();
+
+export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef, pigDef]));
 export type CharacterDef = z.infer<typeof characterDef>;
 export type DogDef = z.infer<typeof dogDef>;
 export type HorseDef = z.infer<typeof horseDef>;
-export type FigureDef = CharacterDef | DogDef | HorseDef;
+export type PigDef = z.infer<typeof pigDef>;
+export type FigureDef = CharacterDef | DogDef | HorseDef | PigDef;
 export const isDog = (d: FigureDef): d is DogDef => (d as DogDef).species === "dog";
 export const isHorse = (d: FigureDef): d is HorseDef => (d as HorseDef).species === "horse";
 /** an animal (dog or horse): no clothes, hair or human face */
-export const isAnimal = (d: FigureDef): d is DogDef | HorseDef => isDog(d) || isHorse(d);
+export const isPig = (d: FigureDef): d is PigDef => (d as PigDef).species === "pig";
+export const isAnimal = (d: FigureDef): d is DogDef | HorseDef | PigDef => isDog(d) || isHorse(d) || isPig(d);
 export type CastFile = z.infer<typeof castFile>;

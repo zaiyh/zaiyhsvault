@@ -6,7 +6,7 @@ import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { makeFigure } from "../avatar/figure";
-import { isDog, isHorse } from "../../schema/cast";
+import { isDog, isHorse, isPig } from "../../schema/cast";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -81,7 +81,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = makeFigure(def, a.faces?.[0]?.v ?? "neutralTalk");
-    const dogSize = isDog(def) ? def.size ?? 1 : 0;
+    const dogSize = isDog(def) ? def.size ?? 1 : isPig(def) ? (def.size ?? 1) * 1.1 : 0; // a pig walks and shadows like a big dog
     const horseSize = isHorse(def) ? def.size ?? 1 : 0;
     // an actor with no shadow at all (the dog that lost its shadow)
     if (a.castShadow === false) av.root.traverse((m) => { m.castShadow = false; });

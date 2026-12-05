@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
 import { pirateArm, pirateBody, pirateHead, pirateLeg, pirateSkirt } from "./pirateGear";
+import { knightArm, knightBody, knightHead, knightLeg } from "./knightGear";
 
 const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const darker = (hex: string, k = 0.8) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
@@ -79,7 +80,7 @@ export const buildBodyGear = (def: CharacterDef) => {
       strap(g, d, [sx * 0.55, 3.98], [sx * 0.62, 2.7], 0.22, 0.53);
     }
   }
-  if (gear.satchel) {
+  if (gear.satchel && !gear.armour) { // over armour: knightGear.ts draws it outside the plates
     const m = M(gear.satchel, 0.75), d = M(darker(gear.satchel, 0.7), 0.75);
     strap(g, d, [-0.8, 4.0], [0.75, 2.35], 0.18, 0.53);                   // across the chest
     strap(g, d, [-0.8, 4.0], [0.75, 2.35], 0.18, -0.53);                  // and the back
@@ -173,6 +174,7 @@ export const buildBodyGear = (def: CharacterDef) => {
     for (const y of [2.76, 2.68]) put(g, B(0.14, 0.025, 0.035), M("#6a6a6a"), [0.12, y, 0.567]);
   }
   pirateBody(def, g);
+  knightBody(def, g);
   return g;
 };
 
@@ -185,6 +187,7 @@ export const buildArmGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, new THREE.CylinderGeometry(0.15, 0.15, 0.085, 16), M("#f2f0e8", 0.3), [0.54, -0.62, 0], [0, 0, Math.PI / 2]);
   }
   pirateArm(def, side, g);
+  knightArm(def, side, g);
   return g;
 };
 
@@ -290,6 +293,7 @@ export const buildHeadGear = (def: CharacterDef) => {
     }
   }
   pirateHead(def, g);
+  knightHead(def, g);
   return g;
 };
 
@@ -346,6 +350,7 @@ export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, B(0.12, 0.16, 0.62), M(darker(legs.color, 0.75)), [sx * 0.53, -0.7, 0]);
   }
   pirateLeg(def, g);
+  knightLeg(def, g);
   return g;
 };
 
