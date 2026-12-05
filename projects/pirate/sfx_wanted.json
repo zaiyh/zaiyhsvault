@@ -35,7 +35,12 @@
   "kind": "oneshot",
   "min": 0.5,
   "max": 15,
-  "keep": 2.5
+  "keep": 2.5,
+  "avoid": [
+   "sci-fi",
+   "laser",
+   "scifi"
+  ]
  },
  {
   "name": "water_splash",
@@ -55,7 +60,7 @@
  },
  {
   "name": "sea_rush",
-  "query": "boat moving fast water rush",
+  "query": "boat wake water",
   "kind": "loop",
   "min": 3,
   "max": 200,
@@ -66,7 +71,7 @@
  },
  {
   "name": "wheel_spin",
-  "query": "wooden ratchet spin",
+  "query": "ratchet",
   "kind": "oneshot",
   "min": 0.4,
   "max": 10,
@@ -82,7 +87,7 @@
  },
  {
   "name": "vomit",
-  "query": "cartoon vomit",
+  "query": "vomit",
   "kind": "oneshot",
   "min": 0.3,
   "max": 8,
@@ -90,7 +95,7 @@
  },
  {
   "name": "telescope_clang",
-  "query": "metal object drop wood",
+  "query": "metal pipe drop",
   "kind": "oneshot",
   "min": 0.2,
   "max": 6,

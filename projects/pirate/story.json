@@ -255,6 +255,18 @@
      "word": 203,
      "lead": 5.6,
      "gain": 6
+    },
+    {
+     "type": "ship_creak",
+     "at": 0,
+     "dur": "shot",
+     "gain": 0
+    },
+    {
+     "type": "seagulls",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ],
    "cine": {
@@ -337,6 +349,18 @@
     {
      "type": "pop_soft_in",
      "word": 8
+    },
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    },
+    {
+     "type": "seagulls",
+     "at": 0,
+     "dur": "shot",
+     "gain": -2
     }
    ],
    "cine": {
@@ -832,7 +856,15 @@
      ],
      "aperture": 0.001
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "ship_creak",
+     "at": 0,
+     "dur": "shot",
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "06_stomach",
@@ -947,6 +979,12 @@
     {
      "type": "pop_soft",
      "word": 27
+    },
+    {
+     "type": "ship_creak",
+     "at": 0,
+     "dur": "shot",
+     "gain": 0
     }
    ],
    "cine": {
@@ -1075,7 +1113,15 @@
      ],
      "aperture": 0.0006
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    }
+   ]
   },
   {
    "id": "08_hatches",
@@ -1166,6 +1212,11 @@
     {
      "type": "pop_soft_in",
      "word": 40
+    },
+    {
+     "type": "cannon_fire",
+     "word": 41,
+     "gain": -2
     }
    ],
    "cine": {
@@ -1380,7 +1431,15 @@
      ],
      "aperture": 0.0012
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    }
+   ]
   },
   {
    "id": "10_gristle",
@@ -1505,6 +1564,12 @@
     {
      "type": "pop_b",
      "word": 52
+    },
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
     },
     {
      "type": "pop_c",
@@ -2332,7 +2397,15 @@
      "target": 0,
      "aperture": 0.0018
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "ship_creak",
+     "at": 0,
+     "dur": "shot",
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "17_spun",
@@ -2748,6 +2821,16 @@
     {
      "type": "pop_c",
      "word": 92
+    },
+    {
+     "type": "cannon_fire",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "water_splash",
+     "word": 92,
+     "gain": 2
     }
    ],
    "cine": {
@@ -3218,7 +3301,15 @@
      "target": 0,
      "aperture": 0.0016
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "ship_creak",
+     "at": 0,
+     "dur": "shot",
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "23_saildrop",
@@ -3328,6 +3419,11 @@
     {
      "type": "pop_b",
      "word": 117
+    },
+    {
+     "type": "sail_flap",
+     "word": 117,
+     "gain": 2
     }
    ],
    "cine": {
@@ -3428,7 +3524,14 @@
      ],
      "aperture": 0.0004
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sail_flap",
+     "at": 0,
+     "gain": -2
+    }
+   ]
   },
   {
    "id": "25_shot",
@@ -3980,6 +4083,11 @@
     {
      "type": "pop_soft",
      "word": 136
+    },
+    {
+     "type": "balloon_inflate",
+     "word": 133,
+     "gain": 0
     }
    ],
    "cine": {
@@ -4150,6 +4258,11 @@
     {
      "type": "pop_soft_in",
      "word": 139
+    },
+    {
+     "type": "balloon_inflate",
+     "at": 0,
+     "gain": 2
     }
    ],
    "cine": {
@@ -4327,6 +4440,11 @@
     {
      "type": "pop_b",
      "word": 143
+    },
+    {
+     "type": "balloon_inflate",
+     "at": 0,
+     "gain": 2
     }
    ],
    "cine": {
@@ -5674,7 +5792,15 @@
      ],
      "aperture": 0.0008
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    }
+   ]
   },
   {
    "id": "39_slowly",
@@ -6444,6 +6570,12 @@
     {
      "type": "pop_b",
      "word": 204
+    },
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
     }
    ],
    "cine": {
@@ -7004,7 +7136,15 @@
      ],
      "aperture": 0.001
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sea_waves",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    }
+   ]
   },
   {
    "id": "47_painting",
