@@ -188,6 +188,24 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   racerJacket, mullet and highPony hair, stethoscope and sash gear, `leaves` vfx, pose smoothing, idle breathing,
   crowd sway and gestures, and rack-focus DOF pulls.
 
+## Lessons (sheriff, 2026-12-05)
+- **Facing:** yaw 0 faces +z; a yaw of 150-170 turns the narrator's back to a camera on the +z side. Close-ups use
+  close_on(x, z, facing) so the camera sits on the side the face points; hand-props get a camera off the right hand.
+- **Boardwalk crowds (westTown):** a thin lane (z -11.15..-11.05 / 11.05..11.15) with walk ~0.2. Wider areas put hat
+  brims into awning posts and walls; every crowd walker reserves a whole lane, so few can walk on a boardwalk.
+- **A stain that must move with a character** goes on the character (jewelry.splat), not as a world `stains` vfx.
+- **Cloud storyboards:** render with --concurrency=1 (higher gives tiled, broken frames); run 1-tab processes side by
+  side instead, never two bundling at the same moment.
+- **Sounds the cloud can't fetch** (Openverse blocked): run sfx_fetch.py on zaiyh's PC by Remote Control and push.
+- zaiyh wants voices as fast as possible (1.12x even above 210 wpm) and a Western cue of at most 6 s on the face-off.
+
+## Built in (sheriff)
+- Horse species (rideable by lift + sit), the `westTown` set (two rows of false fronts, boardwalks, church, corral,
+  water tower, mesas, rolling tumbleweeds), WEST_DAY look, gear cowboyHat / holster / bowler / bonnet, jewelry star and
+  splat, crowd palette "west" (hats, vests, kerchiefs, skirts and bonnets), objects phone / deadPhone / juiceBox /
+  barrel / barrelLid / sign / paintPot with spin, tilt and lay, and a quicker, more fluid runLeaning (period 10, arms
+  pumping behind the back, body bob; stride 5.0).
+
 ## Pirate (2026-12-05)
 - On a ship deck, keep cameras inside the bulwarks (|z| <= 4.2) and off the masts; outside them the shrouds and ratlines fill the frame. make_story.py `keep_on_deck` does this.
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
