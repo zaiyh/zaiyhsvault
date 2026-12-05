@@ -9,7 +9,7 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 **Keep usage low without lowering quality** (zaiyh, 2026-12-05): follow "Keeping usage low" in `skills/blocky-3d-story-video/SKILL.md`: a new chat after the script and after the cast are approved, a generator script for every story with shared helpers, storyboard sheet first and only flagged frames opened (stills at half size), long command output to `out/logs/`, Graphify for engine questions. Never skip a gate or a check to save usage.
 
-**Save every change in the vault and in Graphify** (zaiyh, 2026-12-05): any change to a script, rule, lesson or note is committed and pushed to zaiyh/zaiyhsvault and saved with Graphify `remember` before the work is called done.
+**The vault is the studio's home, not the computer** (zaiyh, 2026-12-05): commit and push every script, rule, lesson, note and project text file to zaiyh/zaiyhsvault when a stage is approved or a change is made; upload audio, MP4s and sheets to a GitHub release on the vault (one per video, tag `video-<name>`); save every decision and rule in Graphify with `remember`. See "Where work is saved" in the skill.
 
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 

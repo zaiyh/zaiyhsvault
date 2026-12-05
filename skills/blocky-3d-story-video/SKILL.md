@@ -26,8 +26,12 @@ The user asked for every video to use less Claude usage without lowering quality
 - **Quality review.** The fresh-eyes reviewer starts from the sheet and the measured scores and opens single frames only where those point.
 - Never skip a gate, `script_check.py`, `voice_check.py`, the storyboard comparison or the quality review to save usage.
 
-## Saving changes
-Any change the user makes or approves to a script, a rule, a lesson or a note (in this skill, in `lab/`, or in a project) is saved in two places before the work is called done: committed and pushed to the vault repository (zaiyh/zaiyhsvault), and saved as a note in Graphify with `remember` for that repository.
+## Where work is saved
+The vault repository (zaiyh/zaiyhsvault) is the studio's home, not the user's computer. Nothing the work produces is left only on the computer.
+- **Text files** (scripts, `words.json`, `cast.json`, story generators, `story.json`, beat tables, reports, lessons, rules, notes) are committed and pushed to the vault when the user approves a stage or makes or approves a change, and always before the work is called done.
+- **Media too big for git** (voice-over and mixed audio, finished MP4s, storyboard and cast sheets) stay out of git, as `.gitignore` already does, and are uploaded as assets of a GitHub release on the vault, one release per video, tagged `video-<name>`. Write each asset's link into the project's report.
+- **Graphify:** every decision, rule, lesson or approved change is also saved as a note with `remember` for the vault repository.
+- Stages that only need files (titles, script, characters, beats, story generator) can be worked on in a clone of the vault in the cloud workspace, without the user's computer. The computer is only used for what must run there (recording, and rendering when the cloud workspace cannot render); push the results of each such step to the vault right after it.
 
 ## The pipeline
 Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.** Do not run ahead: each later stage depends on what was approved. If the user changes something after a gate, redo the stages after it.
