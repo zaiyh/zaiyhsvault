@@ -35,7 +35,7 @@ SCENES = {
 FACEKEY = lambda x, z, i=110, c="#ffe6c8", y=0: {"kind": "spot", "pos": [x + 2.5, 8.0 + y, z + 8], "target": [x, 4.6 + y, z], "color": c, "intensity": i, "angle": 16, "penumbra": 0.7}
 
 # ---------------------------------------------------------------- people
-ME, GR, HELM = (-3.0, 1.4), (-7.4, -1.2), (-17.0, 0.0)
+ME, GR, HELM = (-3.0, 1.4), (-7.4, -1.2), (-15.1, 1.45)
 YAW = lambda a, b: math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))
 ME_YAW, GR_YAW = YAW(ME, GR), YAW(GR, ME)
 CREW = {"crew1": (1.8, -3.6), "crew2": (2.4, 3.8), "crew3": (-1.8, -4.4), "deckhand": (4.0, 2.0), "swordsman": (0.9, 4.3), "cook": (-10.6, 3.4)}
@@ -114,6 +114,11 @@ SPRAY = lambda: {"type": "motes", "area": [-20, 0.5, -10, 20, 9, 9], "count": 90
 
 # ---------------------------------------------------------------- ships and props
 NAVY = lambda x=30, z=-75, ry=15, **k: {"style": "navy", "x": x, "z": z, "ry": ry, "scale": 1.15, **k}
+MARINES = lambda mood="calm", d=60: [A("navy1", -1.5, -3.2, 10, bg=(mood, d)), A("navy2", 2.8, -2.6, -20, bg=(mood, d)), A("navy3", 6.0, 3.0, 200, bg=(mood, d)), A("sailor", -9.5, 3.0, 120, bg=(mood, d))]
+def on_ship(ship, x, z):
+    """world position of a spot on another ship's deck (ships are built at the origin, then scaled and turned by ry)"""
+    r = math.radians(ship["ry"]); k = ship.get("scale", 1)
+    return [ship["x"] + k * (x * math.cos(r) + z * math.sin(r)), ship["z"] + k * (-x * math.sin(r) + z * math.cos(r))]
 FLAMINGO = lambda pos, grow=None, scale=1, yaw=0: {"kind": "flamingo", "pos": list(pos), "yaw": yaw, "scale": scale, **({"grow": grow} if grow else {})}
 GIANT = (8, 0, 36)            # the giant flamingo, floating off the starboard side (sea at y -3.6)
 
@@ -164,9 +169,11 @@ S("stomach", 25, "sea", [me("dizzy", [(27, "disgust")], yaw=-150, clips=[("cower
   lights=[FACEKEY(*ME)], cine=DOF(0, 0.0024), pop=27)
 
 # ================================================================ 2. the warship, the captain (31-72)
-S("across", 31, "battle", [me("worried", x=-1.0, z=-4.4, yaw=200)], cam([30, 4, -75], [1.2, 6.2, -1.2], push=0.1, fov=34), setParams={"ships": [NAVY(30, -75, 15)]},
+WS = NAVY(30, -75, 15)
+ACROSS_CREW = [A(c, *pt, YAW(pt, (0, 0)), bg=("calm", 60), scale=1.15) for c, pt in (("navy1", on_ship(WS, -4, -2.5)), ("navy3", on_ship(WS, 3, -2.8)), ("navy2", on_ship(WS, 8, -1.5)))]
+S("across", 31, "battle", [me("worried", x=-1.0, z=-4.4, yaw=200)] + ACROSS_CREW, cam([30, 4, -75], [1.2, 6.2, -1.2], push=0.1, fov=34), setParams={"ships": [NAVY(30, -75, 15)]},
   cine=DOF([30, 4, -75], 0.0006))
-S("hatches", 37, "battle", [], cam([0, 3, 0], [-30, 2.0, 30], to=[-36, 1.6, 22], fov=40, sway=0.6),
+S("hatches", 37, "battle", [A(c, x, 3.6, 170 + 15 * k, bg=("calm", 70)) for k, (c, x) in enumerate((("navy1", -6.0), ("navy2", 0.9), ("navy3", 5.2), ("sailor", 10.0)))], cam([0, 3, 0], [-30, 2.0, 30], to=[-36, 1.6, 22], fov=40, sway=0.6),
   setParams={"hero": {"style": "navy"}}, cine=DOF([-3, 2, 6], 0.0006), pop=40)
 S("staring", 44, "sea", crew("worried", D(44), look=GR) + [gr("smug")], cam([0.5, 3.8, 0.4], [-11.5, 8.8, 3.4], push=0.16, fov=50),
   cine=DOF([-3, 4.5, 0], 0.0012))
@@ -179,20 +186,20 @@ S("explain", 63, "sea", [me("sweatSmile", [(66, "awkward")], clips=[("shrugOut",
   lights=[FACEKEY(*ME)], cine=DOF([ME[0], EYE, ME[1]], 0.0018))
 BOOTS = (GR[0] + 1.0, GR[1] + 0.8)
 PUD = {"kind": "puddle", "pos": [BOOTS[0], 0.02, BOOTS[1]], "grow": [{"f": 0, "v": 0.01}, {"f": L(67, 69), "v": 0.01}, {"f": L(67, 69) + 6, "v": 1.0}]}
-S("threwup", 67, "sea", [me("disgust", [(68, "dizzy")], x=GR[0] + 1.9, z=GR[1] + 1.6, yaw=GR_YAW, clips=[("cower", 68)]), gr("angryFrown", [(70, "hollowShock")])],
-  cam([BOOTS[0] + 0.2, 1.0, BOOTS[1]], [-1.4, 2.2, -2.9], push=0.1, rise=1.8, fov=52), vfx=[OBJ(PUD)], cine=DOF([BOOTS[0], 0.6, BOOTS[1]], 0.002),
+S("threwup", 67, "sea", [me("disgust", [(68, "dizzy")], x=GR[0] + 1.9, z=GR[1] + 1.6, yaw=GR_YAW + 180), gr("angryFrown", [(70, "hollowShock")])],
+  close_on(GR[0] + 1.9, GR[1] + 1.6, GR_YAW + 180 - 50, dist=6.2, side=0.3, h=4.8, ty=4.4, fov=52), vfx=[OBJ(PUD)], cine=DOF([BOOTS[0], 0.6, BOOTS[1]], 0.002),
   sfx=[{"type": "pop_b", "word": 69}])
 S("naturally", 73, "sea", [gr("fuming", [(74, "disgust")], x=GR[0], z=GR[1], yaw=GR_YAW)], close_on(GR[0], GR[1], GR_YAW, dist=6.8, side=-1.4),
   vfx=[OBJ({**PUD, "grow": None})], lights=[FACEKEY(*GR, 130)], cine=DOF(0, 0.0022))
 
 # ================================================================ 3. the wheel, the cannonball (75-106)
 d = D(75)
-S("wheel", 75, "battle", [me("nervous", [(79, "determined")], x=HELM[0], z=HELM[1], yaw=90, deck=3, clips=[("reachForward", 76)])],
-  cam([HELM[0] + 0.6, 3 + 4.3, 0], [HELM[0] + 6.8, 3 + 5.6, 3.0], push=0.12, fov=46), setParams={"ships": [NAVY(40, -70, 25)]},
+S("wheel", 75, "battle", [me("nervous", [(79, "determined")], x=HELM[0], z=HELM[1], yaw=180, deck=3, clips=[("reachForward", 76)])],
+  close_on(*HELM, 180, dist=5.6, side=1.0, y=3, ty=4.6, h=5.0), setParams={"ships": [NAVY(40, -70, 25)]},
   lights=[FACEKEY(HELM[0], HELM[1], 120, y=3)], cine=DOF(0, 0.0018))
 d = D(83)
-S("spun", 83, "battle", [me("hollowShock", [(84, "scream")], x=HELM[0], z=HELM[1], yaw=90, deck=3, clips=[("hangOn", 83)])],
-  cam([HELM[0] + 1.6, 3 + 2.9, 0], [HELM[0] + 4.8, 3 + 3.6, -2.6], push=0.1, fov=44, sway=4, swayP=36), setParams={"wheel": [{"f": 0, "a": 0}, {"f": d, "a": 720}]},
+S("spun", 83, "battle", [me("hollowShock", [(84, "scream")], x=HELM[0], z=HELM[1], yaw=180, deck=3, clips=[("hangOn", 83)])],
+  close_on(*HELM, 180, dist=5.0, side=-1.4, y=3, ty=4.0, h=4.6, fov=50, sway=4, swayP=36), setParams={"wheel": [{"f": 0, "a": 0}, {"f": d, "a": 720}]},
   lights=[FACEKEY(HELM[0], HELM[1], 120, y=3)], cine=DOF([HELM[0] + 1.6, 5.8, 0], 0.002), pop=84)
 d = D(85)   # the ship swings: camera high, arcing fast round the ship (the sea turns under it)
 S("swung", 85, "battle", [], cam([0, 4, 0], [-40, 26, 40], fov=48, push=0.05, arc=-40, sway=3, swayP=60), setParams={"ships": [NAVY(45, -80, 30)], "sea": {"speed": 4, "chop": 1.4}},
@@ -204,7 +211,7 @@ S("splash", 89, "battle", [A("crew1", -1.0, -4.4, 200, "hollowShock", [(93, "scr
   sfx=[{"type": "pop_c", "word": 92}], cine=DOF([-6, 3, -24], 0.0007))
 SHOTS_SPLASH = shots[-1]; SHOTS_SPLASH["camera"]["shake"] = IMPACT(L(89, 92), 0.5)
 S("gasped", 97, "battle", crew("stunned", D(97), only=["crew1", "crew2", "crew3", "cook"]) + [A("deckhand", *CREW["deckhand"], YAW(CREW["deckhand"], ME), "hollowShock", [(99, "shocked")])],
-  close_on(*CREW["crew2"], YAW(CREW["crew2"], ME), dist=6.6, side=-1.8, ty=4.5), cine=DOF(0, 0.0016), pop=99)
+  close_on(*CREW["crew3"], YAW(CREW["crew3"], ME), dist=6.4, side=1.4, ty=4.6), cine=DOF(0, 0.0016), pop=99)
 S("steered", 100, "battle", [A("deckhand", *CREW["deckhand"], YAW(CREW["deckhand"], HELM), "bigHappy", [(103, "laugh")], clips=[("armsUp", 101)])],
   close_on(*CREW["deckhand"], YAW(CREW["deckhand"], HELM), dist=7.0, side=1.0), talk=True, lights=[FACEKEY(*CREW["deckhand"], 120)], cine=DOF(0, 0.0022), pop=106)
 
@@ -235,9 +242,9 @@ S("harder", 137, "battle", [me("squeeze", [(139, "fuming")], v="menofloat", x=ME
   close_on(*MEB, -20, dist=5.6, side=0.4), vfx=[FL(1.2, 1.8, d)], lights=[FACEKEY(*MEB)], cine=DOF(0, 0.0022), pop=139)
 d = D(140)
 MEB2 = (-1.2, 2.6)
-S("biggerme", 140, "battle", [me("hollowShock", [(143, "starstruck")], v="menofloat", x=MEB2[0], z=MEB2[1], yaw=YAW(MEB2, BLOW))]
-  + [A(c, x, z, YAW((x, z), BLOW), bg=("stunned", d)) for c, (x, z) in (("crew2", (2.4, 3.8)), ("swordsman", (0.9, -3.4)))],
-  cam([BLOW[0], 5.0, BLOW[1]], [3.4, 2.0, 3.0], push=0.1, fov=56, rise=1.4), vfx=[FL(1.8, 2.6, d)], cine=DOF([BLOW[0], 4, BLOW[1]], 0.001), pop=143)
+S("biggerme", 140, "battle", [me("hollowShock", [(143, "starstruck")], v="menofloat", x=MEB2[0], z=MEB2[1], yaw=90)]
+  + [A(c, x, z, YAW((x, z), BLOW), bg=("stunned", d)) for c, (x, z) in (("crew3", (-1.8, -4.4)), ("swordsman", (0.9, -3.4)))],
+  close_on(*MEB2, 90, dist=6.0, side=-1.0, h=3.2, ty=5.0, fov=56), vfx=[OBJ(FLAMINGO((BLOW[0], 0, BLOW[1]), [{"f": 0, "v": 1.8}, {"f": d, "v": 2.6}], yaw=-90))], cine=DOF([BLOW[0], 4, BLOW[1]], 0.001), pop=143)
 d = D(146)
 S("biggersail", 146, "battle", [], cam([6, 20, 20], [-22, 7, -62], push=0.1, fov=52, sway=0), setParams={"sea": {"speed": 6}},
   vfx=[OBJ(FLAMINGO(GIANT, [{"f": 0, "v": 7}, {"f": d, "v": 15}], yaw=180))], cine=DOF([4, 22, 14], 0.0003), pop=147)
@@ -247,7 +254,7 @@ ADM = (-4.0, -2.0)
 NAVYDECK = {"hero": {"style": "navy"}, "ships": [{"style": "pirate", "x": 40, "z": 120, "ry": 200}]}
 GIANT_FAR = FLAMINGO((46, 0, 150), scale=15, yaw=0)
 S("navycapt", 151, "battle", [A("admiral", *ADM, 5, "suspicious", [(154, "thinking")], item={"kind": "telescope", "scale": 1.2}, clips=[("holdTiny", -1)]),
-                              A("sailor", -8.5, -0.6, 15, "surprised", [(153, "blank")])],
+                              A("sailor", -8.5, -0.6, 15, "surprised", [(153, "blank")])] + MARINES("calm", 45)[:3],
   close_on(*ADM, 5, dist=7.6, side=-1.6, push=0.12), setParams=NAVYDECK, vfx=[OBJ(GIANT_FAR)],
   lights=[FACEKEY(ADM[0], ADM[1] - 12)], cine=DOF(0, 0.0018))
 S("telescope", 155, "battle", [A("admiral", *ADM, 15, "suspicious", [(158, "surprised")], item={"kind": "telescope", "scale": 1.2}, clips=[("holdTiny", -1)])],
@@ -256,11 +263,21 @@ d = D(160)
 TEL = {"kind": "telescope", "scale": 1.2, "pos": [ADM[0] + 0.6, 3.2, ADM[1] + 0.8], "keys": [{"f": 0, "pos": [ADM[0] + 0.6, 3.2, ADM[1] + 0.8]}, {"f": 9, "pos": [ADM[0] + 0.9, 0.12, ADM[1] + 1.3], "yaw": 50}]}
 S("dropped", 160, "battle", [A("admiral", *ADM, 15, "hollowShock", [(161, "shocked")])], close_on(*ADM, 15, dist=6.0, side=-0.8, h=3.6, ty=3.4, rise=1.2),
   setParams=NAVYDECK, vfx=[OBJ(TEL)], cine=DOF(0, 0.0018), sfx=[{"type": "pop_b", "at": 9}])
-S("monster", 162, "battle", [A("admiral", *ADM, 195, "scream", [(164, "hollowShock")], clips=[("castUpBoth", 162)]), A("sailor", -8.5, -0.6, 160, "scream", clips=[("cower", 163)])],
+S("monster", 162, "battle", [A("admiral", *ADM, 195, "scream", [(164, "hollowShock")], clips=[("castUpBoth", 162)]), A("sailor", -8.5, -0.6, 160, "scream", clips=[("cower", 163)])] + [dict(m, faces=[{"f": 0, "v": "hollowShock"}, {"f": 9, "v": "scream"}]) for m in MARINES()[:3]],
   close_on(ADM[0], ADM[1], 195, dist=6.4, side=1.0), setParams=NAVYDECK, talk=True, lights=[FACEKEY(ADM[0], ADM[1] + 12)], cine=DOF(0, 0.0024), pop=163)
 d = D(166)
+def FLEE(d):
+    """the warship swings away and sails off bow first: each key's heading points along the way it moves"""
+    out, x, z, ry = [], 20.0, -50.0, 15.0
+    for k in range(9):
+        f = round(d * k / 8); t = k / 8
+        out.append({"f": f, "x": round(x, 2), "z": round(z, 2), "ry": round(ry, 1)})
+        ry = 15 + 60 * min(1, t * 2.2)                    # turns hard to port first, then holds the new course
+        sp = 1.2 + 6.5 * t                                 # and picks up speed
+        x += math.cos(math.radians(ry)) * sp; z -= math.sin(math.radians(ry)) * sp
+    return out
 S("fled", 166, "battle", [], cam([20, 10, -40], [-30, 16, 8], push=0.08, fov=46, sway=1),
-  setParams={"ships": [NAVY(20, -50, 15, keys=[{"f": 0, "x": 20, "z": -50, "ry": 15}, {"f": d, "x": 70, "z": -110, "ry": 140}])], "sea": {"speed": 2}},
+  setParams={"ships": [NAVY(20, -50, 15, keys=FLEE(d))], "sea": {"speed": 2}},
   vfx=[OBJ(FLAMINGO(GIANT, scale=15, yaw=200))], cine=DOF([20, 10, -40], 0.0004), pop=168)
 S("flagwater", 171, "battle", [], cam([0, -3.5, -18], [7.0, 1.6, -29.0], push=0.12, fov=48, sway=1),
   vfx=[OBJ({"kind": "floatingFlag", "pos": [0, -3.55, -18], "yaw": 20})], cine=DOF([0, -3.5, -18], 0.002), pop=174)
@@ -296,17 +313,17 @@ S("painting", 224, "gold", [A("cook", 3.0, 2.2, -30, "wink", [(227, "catSmile")]
 
 # ---- night: six more ships
 d = D(231)
-S("night", 231, "night", [me("blank", [(233, "worried")], v="mehat", x=6.0, z=-4.4, yaw=200)], cam([6.0, 5.2, -4.4], [8.6, 5.2, 2.4], push=0.12, fov=46),
-  setParams={"sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 90, "#a8c0ff")], cine=DOF(0, 0.0022),
+S("night", 231, "night", [me("blank", [(233, "worried")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 40, dist=7.0, side=-1.0, ty=5.0, h=5.6),
+  setParams={"sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 200, "#a8c0ff")], cine=DOF(0, 0.0022),
   sfx=[{"type": "transition", "at": 0}])
 d = D(237)
 SIX = [NAVY(-60 + k * 24, -120 - (k % 2) * 25, 10 + k * 4, keys=[{"f": 0, "x": -60 + k * 24, "z": -130 - (k % 2) * 25, "ry": 10 + k * 4}, {"f": d, "x": -60 + k * 24, "z": -112 - (k % 2) * 25, "ry": 10 + k * 4}]) for k in range(6)]
 S("sixships", 237, "night", [], cam([0, 8, -120], [8, 9, 8], push=0.06, fov=48, sway=1.2), setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"},
   cine=DOF([0, 8, -120], 0.0004), pop=238)
-S("thatshow", 241, "night", [me("worried", [(244, "awkward")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.0, side=1.0, ty=5.4),
-  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 110, "#a8c0ff")], cine=DOF(0, 0.0022), pop=249)
-S("became", 250, "night", [me("determined", [(251, "smug")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.4, side=0.4, ty=5.4, push=0.16),
-  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 130, "#a8c0ff")], cine=DOF(0, 0.0026))
+S("thatshow", 241, "night", [me("worried", [(244, "awkward")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.0, side=1.0, ty=5.0, h=5.2),
+  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 220, "#a8c0ff")], cine=DOF(0, 0.0022), pop=249)
+S("became", 250, "night", [me("determined", [(251, "smug")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.4, side=0.4, ty=5.0, h=5.2, push=0.16),
+  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 240, "#a8c0ff")], cine=DOF(0, 0.0026))
 
 # ---------------------------------------------------------------- the template's sound pass (TEMPLATE.md "Sound")
 SHOT = {sh["id"].split("_", 1)[1]: sh for sh in shots}
@@ -343,14 +360,14 @@ WANTED = [
  {"name": "sea_waves", "query": "ocean waves boat", "kind": "loop", "min": 8, "max": 300, "avoid": ["music"]},
  {"name": "ship_creak", "query": "wooden ship creaking", "kind": "loop", "min": 4, "max": 300, "avoid": ["music"]},
  {"name": "seagulls", "query": "seagulls", "kind": "loop", "min": 4, "max": 200, "avoid": ["music"]},
- {"name": "cannon_fire", "query": "cannon fire", "kind": "oneshot", "min": 0.5, "max": 15, "keep": 2.5},
+ {"name": "cannon_fire", "query": "cannon fire", "kind": "oneshot", "min": 0.5, "max": 15, "keep": 2.5, "avoid": ["sci-fi", "laser", "scifi"]},
  {"name": "water_splash", "query": "big water splash", "kind": "oneshot", "min": 0.4, "max": 10, "keep": 2.0},
  {"name": "sail_flap", "query": "sail flapping wind", "kind": "oneshot", "min": 0.5, "max": 30, "keep": 2.0},
- {"name": "sea_rush", "query": "boat moving fast water rush", "kind": "loop", "min": 3, "max": 200, "avoid": ["music", "engine"]},
- {"name": "wheel_spin", "query": "wooden ratchet spin", "kind": "oneshot", "min": 0.4, "max": 10, "keep": 1.5},
+ {"name": "sea_rush", "query": "boat wake water", "kind": "loop", "min": 3, "max": 200, "avoid": ["music", "engine"]},
+ {"name": "wheel_spin", "query": "ratchet", "kind": "oneshot", "min": 0.4, "max": 10, "keep": 1.5},
  {"name": "balloon_inflate", "query": "balloon inflating", "kind": "oneshot", "min": 0.5, "max": 15, "keep": 1.4},
- {"name": "vomit", "query": "cartoon vomit", "kind": "oneshot", "min": 0.3, "max": 8, "keep": 1.2},
- {"name": "telescope_clang", "query": "metal object drop wood", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.0},
+ {"name": "vomit", "query": "vomit", "kind": "oneshot", "min": 0.3, "max": 8, "keep": 1.2},
+ {"name": "telescope_clang", "query": "metal pipe drop", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.0},
 ]
 json.dump(WANTED, open(os.path.join(HERE, "sfx_wanted.json"), "w"), indent=1)
 
