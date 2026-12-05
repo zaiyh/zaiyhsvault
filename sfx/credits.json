@@ -452,5 +452,82 @@
   "kind": "oneshot",
   "seconds": 1.2,
   "check": "event stands 110 dB above the quiet parts, at 0.59 s"
+ },
+ "sea_waves": {
+  "title": "Harbor Ambience 2",
+  "creator": "cliftonmcarlson",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/cliftonmcarlson/sounds/254130",
+  "source": "freesound",
+  "query": "ocean waves boat",
+  "kind": "loop",
+  "seconds": 17.99,
+  "check": "loudness spread 1.0 dB"
+ },
+ "ship_creak": {
+  "title": "Creaking Wooden Floor",
+  "creator": "DBlover",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DBlover/sounds/478667",
+  "source": "freesound",
+  "query": "wooden ship creaking",
+  "kind": "loop",
+  "seconds": 14.74,
+  "check": "loudness spread 2.1 dB"
+ },
+ "seagulls": {
+  "title": "Seagulls",
+  "creator": "NachtmahrTV",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NachtmahrTV/sounds/553235",
+  "source": "freesound",
+  "query": "seagulls",
+  "kind": "loop",
+  "seconds": 11.42,
+  "check": "loudness spread 2.0 dB"
+ },
+ "cannon_fire": {
+  "title": "sci-fi cannon firing, dull style, laser, low pitch, slight reverberation, high-pitched whoosh sound after firing, 3 seconds",
+  "creator": "optimizerai",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/optimizerai/sounds/733317",
+  "source": "freesound",
+  "query": "cannon fire",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 69 dB above the quiet parts, at 0.08 s"
+ },
+ "water_splash": {
+  "title": "WATRSpls_Big Ice Piece Drop On Water In The Woods_Jaku5.wav",
+  "creator": "jakubp.jp",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jakubp.jp/sounds/560886",
+  "source": "freesound",
+  "query": "big water splash",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 104 dB above the quiet parts, at 1.06 s"
+ },
+ "sail_flap": {
+  "title": "RAH_Flapping_Fabric_1.flac",
+  "creator": "narfnarfsillywilly",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/narfnarfsillywilly/sounds/57278",
+  "source": "freesound",
+  "query": "sail flapping wind",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 51 dB above the quiet parts, at 10.17 s"
+ },
+ "balloon_inflate": {
+  "title": "Balloon-Inflate-01.wav",
+  "creator": "Gniffelbaf",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Gniffelbaf/sounds/82130",
+  "source": "freesound",
+  "query": "balloon inflating",
+  "kind": "oneshot",
+  "seconds": 1.4,
+  "check": "event stands 69 dB above the quiet parts, at 0.21 s"
  }
 }
