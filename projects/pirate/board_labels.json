@@ -197,7 +197,7 @@
   "line": "The crew gasped.",
   "look": "DAY_SUN",
   "set": "pirateShip",
-  "camera": "close-up, push-in 18 %"
+  "camera": "close-up, push-in 11 %"
  },
  {
   "n": 21,
@@ -297,7 +297,7 @@
   "line": "Somehow it got bigger than me.",
   "look": "DAY_SUN",
   "set": "pirateShip",
-  "camera": "medium, push-in 20 %"
+  "camera": "close-up, push-in 21 %"
  },
  {
   "n": 31,
@@ -477,7 +477,7 @@
   "line": "That night, the navy came back",
   "look": "NIGHT_MOODY",
   "set": "pirateShip",
-  "camera": "close-up, push-in 15 %"
+  "camera": "close-up, push-in 17 %"
  },
  {
   "n": 49,

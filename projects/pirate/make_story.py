@@ -204,7 +204,7 @@ S("splash", 89, "battle", [A("crew1", -1.0, -4.4, 200, "hollowShock", [(93, "scr
   sfx=[{"type": "pop_c", "word": 92}], cine=DOF([-6, 3, -24], 0.0007))
 SHOTS_SPLASH = shots[-1]; SHOTS_SPLASH["camera"]["shake"] = IMPACT(L(89, 92), 0.5)
 S("gasped", 97, "battle", crew("stunned", D(97), only=["crew1", "crew2", "crew3", "cook"]) + [A("deckhand", *CREW["deckhand"], YAW(CREW["deckhand"], ME), "hollowShock", [(99, "shocked")])],
-  close_on(*CREW["crew2"], YAW(CREW["crew2"], ME), dist=6.6, side=-1.8, ty=4.5), cine=DOF(0, 0.0016), pop=99)
+  close_on(*CREW["crew3"], YAW(CREW["crew3"], ME), dist=6.4, side=1.4, ty=4.6), cine=DOF(0, 0.0016), pop=99)
 S("steered", 100, "battle", [A("deckhand", *CREW["deckhand"], YAW(CREW["deckhand"], HELM), "bigHappy", [(103, "laugh")], clips=[("armsUp", 101)])],
   close_on(*CREW["deckhand"], YAW(CREW["deckhand"], HELM), dist=7.0, side=1.0), talk=True, lights=[FACEKEY(*CREW["deckhand"], 120)], cine=DOF(0, 0.0022), pop=106)
 
@@ -237,7 +237,7 @@ d = D(140)
 MEB2 = (-1.2, 2.6)
 S("biggerme", 140, "battle", [me("hollowShock", [(143, "starstruck")], v="menofloat", x=MEB2[0], z=MEB2[1], yaw=YAW(MEB2, BLOW))]
   + [A(c, x, z, YAW((x, z), BLOW), bg=("stunned", d)) for c, (x, z) in (("crew2", (2.4, 3.8)), ("swordsman", (0.9, -3.4)))],
-  cam([BLOW[0], 5.0, BLOW[1]], [3.4, 2.0, 3.0], push=0.1, fov=56, rise=1.4), vfx=[FL(1.8, 2.6, d)], cine=DOF([BLOW[0], 4, BLOW[1]], 0.001), pop=143)
+  cam([-2.6, 4.2, 0.6], [1.6, 3.4, 4.2], push=0.1, fov=56, rise=1.0), vfx=[FL(1.8, 2.6, d)], cine=DOF([BLOW[0], 4, BLOW[1]], 0.001), pop=143)
 d = D(146)
 S("biggersail", 146, "battle", [], cam([6, 20, 20], [-22, 7, -62], push=0.1, fov=52, sway=0), setParams={"sea": {"speed": 6}},
   vfx=[OBJ(FLAMINGO(GIANT, [{"f": 0, "v": 7}, {"f": d, "v": 15}], yaw=180))], cine=DOF([4, 22, 14], 0.0003), pop=147)
@@ -296,17 +296,17 @@ S("painting", 224, "gold", [A("cook", 3.0, 2.2, -30, "wink", [(227, "catSmile")]
 
 # ---- night: six more ships
 d = D(231)
-S("night", 231, "night", [me("blank", [(233, "worried")], v="mehat", x=6.0, z=-4.4, yaw=200)], cam([6.0, 5.2, -4.4], [8.6, 5.2, 2.4], push=0.12, fov=46),
-  setParams={"sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 90, "#a8c0ff")], cine=DOF(0, 0.0022),
+S("night", 231, "night", [me("blank", [(233, "worried")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 40, dist=7.0, side=-1.0, ty=5.0, h=5.6),
+  setParams={"sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 200, "#a8c0ff")], cine=DOF(0, 0.0022),
   sfx=[{"type": "transition", "at": 0}])
 d = D(237)
 SIX = [NAVY(-60 + k * 24, -120 - (k % 2) * 25, 10 + k * 4, keys=[{"f": 0, "x": -60 + k * 24, "z": -130 - (k % 2) * 25, "ry": 10 + k * 4}, {"f": d, "x": -60 + k * 24, "z": -112 - (k % 2) * 25, "ry": 10 + k * 4}]) for k in range(6)]
 S("sixships", 237, "night", [], cam([0, 8, -120], [8, 9, 8], push=0.06, fov=48, sway=1.2), setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"},
   cine=DOF([0, 8, -120], 0.0004), pop=238)
-S("thatshow", 241, "night", [me("worried", [(244, "awkward")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.0, side=1.0, ty=5.4),
-  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 110, "#a8c0ff")], cine=DOF(0, 0.0022), pop=249)
-S("became", 250, "night", [me("determined", [(251, "smug")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.4, side=0.4, ty=5.4, push=0.16),
-  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 130, "#a8c0ff")], cine=DOF(0, 0.0026))
+S("thatshow", 241, "night", [me("worried", [(244, "awkward")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.0, side=1.0, ty=5.0, h=5.2),
+  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 220, "#a8c0ff")], cine=DOF(0, 0.0022), pop=249)
+S("became", 250, "night", [me("determined", [(251, "smug")], v="mehat", x=6.0, z=-4.4, yaw=20)], close_on(6.0, -4.4, 20, dist=7.4, side=0.4, ty=5.0, h=5.2, push=0.16),
+  setParams={"ships": SIX, "sea": {"speed": 1, "color": "#0e2236"}, "flagArt": "flamingo"}, lights=[FACEKEY(6.0, -4.4, 240, "#a8c0ff")], cine=DOF(0, 0.0026))
 
 # ---------------------------------------------------------------- the template's sound pass (TEMPLATE.md "Sound")
 SHOT = {sh["id"].split("_", 1)[1]: sh for sh in shots}

@@ -23,7 +23,7 @@
 | 17 | 23.63 | 1.10 | It spun, | pirateShip | DAY_SUN | me [hollowShock → scream] (hangOn) | — | close-up | — |
 | 18 | 24.73 | 1.33 | the ship swung sideways, | pirateShip | DAY_SUN | — | — | very wide, push-in 5 % | — |
 | 19 | 26.07 | 2.17 | and a cannonball splashed right where we'd been. | pirateShip | DAY_SUN | crew1 [hollowShock → scream]; me [shocked → surprised] | — | wide, push-in 13 %, shake | — |
-| 20 | 28.23 | 1.17 | The crew gasped. | pirateShip | DAY_SUN | crew1 [deadpan → blank]; crew2 [blank → worried]; crew3 [hollowShock → scream]; cook [deadpan → blank]; deckhand [hollowShock → shocked] | — | close-up, push-in 18 % | — |
+| 20 | 28.23 | 1.17 | The crew gasped. | pirateShip | DAY_SUN | crew1 [deadpan → blank]; crew2 [blank → worried]; crew3 [hollowShock → scream]; cook [deadpan → blank]; deckhand [hollowShock → shocked] | — | close-up, push-in 11 % | — |
 | 21 | 29.40 | 1.53 | "He steered us out of the fire!" | pirateShip | DAY_SUN | deckhand [bigHappy → laugh] (armsUp) | — | close-up | — |
 | 22 | 30.93 | 1.93 | Then I accidentally leaned on a rope, | pirateShip | DAY_SUN | me [awkward → sweatSmile] (walk, braceWind) | — | medium, push-in 17 % | — |
 | 23 | 32.87 | 0.93 | and our sail dropped | pirateShip | DAY_SUN | me [shocked → surprised] | — | wide, push-in 3 % | — |
@@ -33,7 +33,7 @@
 | 27 | 37.03 | 0.73 | I panicked and | pirateShip | DAY_SUN | me [scream → hollowShock] (castUpBoth) | — | close-up | — |
 | 28 | 37.77 | 1.57 | started blowing up my flamingo, | pirateShip | DAY_SUN | menofloat [squeeze → determined] (reachForward) | objects | close-up, push-in 18 % | — |
 | 29 | 39.33 | 1.10 | harder and harder. | pirateShip | DAY_SUN | menofloat [squeeze → fuming] (reachForward) | objects | close-up, push-in 4 % | — |
-| 30 | 40.43 | 1.63 | Somehow it got bigger than me. | pirateShip | DAY_SUN | menofloat [hollowShock → starstruck]; crew2 [blank → mouthSmall]; swordsman [shocked → deadpan] | objects | medium, push-in 20 % | — |
+| 30 | 40.43 | 1.63 | Somehow it got bigger than me. | pirateShip | DAY_SUN | menofloat [hollowShock → starstruck]; crew2 [blank → mouthSmall]; swordsman [shocked → deadpan] | objects | close-up, push-in 21 % | — |
 | 31 | 42.07 | 1.37 | Then bigger than the sail. | pirateShip | DAY_SUN | — | objects | very wide, push-in 10 %, shake | — |
 | 32 | 43.43 | 1.30 | Suddenly the navy captain | pirateShip | DAY_SUN | admiral [suspicious → thinking] (holdTiny); sailor [surprised → blank] | objects | close-up | — |
 | 33 | 44.73 | 1.33 | looked through his telescope and | pirateShip | DAY_SUN | admiral [suspicious → surprised] (holdTiny) | — | close-up, push-in 9 % | — |
@@ -51,7 +51,7 @@
 | 45 | 60.90 | 1.37 | get seasick in the bathtub. | pirateShip | GOLDEN_HOUR | mehat [dizzy → disgust]; gristlebare [laugh → bigHappy] | — | close-up | — |
 | 46 | 62.27 | 1.73 | Nobody listened, because they were already | pirateShip | GOLDEN_HOUR | crew1 [starstruck → catSmile] (cheerLoop); crew2 [starstruck → happyArcs] (cheerLoop); crew3 [starstruck → grin] (cheerLoop); deckhand [starstruck → catSmile] (cheerLoop); swordsman [starstruck → happyArcs] (cheerLoop); cook [starstruck → catSmile] (cheerLoop); mehat [worried → nervous] | — | medium, push-in 18 % | — |
 | 47 | 64.00 | 1.97 | painting a pink flamingo on the flag. | pirateShip | GOLDEN_HOUR | cook [wink → catSmile] (pointUp); crew3 [bigHappy → laugh] | — | medium, push-in 6 % | — |
-| 48 | 65.97 | 1.47 | That night, the navy came back | pirateShip | NIGHT_MOODY | mehat [blank → worried] | — | close-up, push-in 15 % | transition, pirate_theme |
+| 48 | 65.97 | 1.47 | That night, the navy came back | pirateShip | NIGHT_MOODY | mehat [blank → worried] | — | close-up, push-in 17 % | transition, pirate_theme |
 | 49 | 67.43 | 1.20 | with six more ships, | pirateShip | NIGHT_MOODY | — | — | very wide, push-in 3 % | — |
 | 50 | 68.63 | 2.23 | and that's how a kid who can't even swim | pirateShip | NIGHT_MOODY | mehat [worried → awkward] | — | close-up, push-in 17 % | — |
 | 51 | 70.87 | 2.03 | became the... | pirateShip | NIGHT_MOODY | mehat [determined → smug] | — | close-up, push-in 7 % | — |
