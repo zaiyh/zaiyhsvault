@@ -191,12 +191,6 @@
      "gain": 10
     },
     {
-     "type": "warrior_risers/riser_04",
-     "word": 35,
-     "lead": 2.09,
-     "gain": 6
-    },
-    {
      "type": "warrior_risers/riser_10",
      "word": 117,
      "lead": 2.0,
@@ -388,6 +382,12 @@
     {
      "type": "pop_soft_in",
      "word": 9
+    },
+    {
+     "type": "desert_wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
     }
    ],
    "cine": {
@@ -1194,7 +1194,16 @@
      "target": 0,
      "aperture": 0.0007
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "west_faceoff",
+     "at": 0,
+     "dur": 6.0,
+     "gain": 8,
+     "duck": 12
+    }
+   ]
   },
   {
    "id": "08_boots",
@@ -1329,6 +1338,11 @@
     {
      "type": "pop_soft_in",
      "word": 35
+    },
+    {
+     "type": "spurs_jingle",
+     "at": 2,
+     "gain": -4
     },
     {
      "type": "pop_b",
@@ -1569,7 +1583,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "desert_wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    }
+   ]
   },
   {
    "id": "11_shouldbe",
@@ -2878,7 +2900,14 @@
      ],
      "aperture": 0.0026
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "alarm_ring",
+     "at": 0,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "20_wentoff",
@@ -3020,6 +3049,11 @@
     }
    },
    "sfx": [
+    {
+     "type": "alarm_ring",
+     "at": 0,
+     "gain": -6
+    },
     {
      "type": "pop_c",
      "word": 86
@@ -3454,7 +3488,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "alarm_ring",
+     "at": 0,
+     "gain": -8
+    }
+   ]
   },
   {
    "id": "22_froze",
@@ -4786,6 +4827,11 @@
      "type": "splash",
      "word": 127,
      "gain": -6
+    },
+    {
+     "type": "ricochet",
+     "word": 127,
+     "gain": -6
     }
    ],
    "cine": {
@@ -5765,7 +5811,20 @@
      "target": 0,
      "aperture": 0.0012
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "horse_whinny",
+     "at": 0,
+     "gain": -2
+    },
+    {
+     "type": "horse_gallop",
+     "at": 4,
+     "dur": "shot",
+     "gain": 6
+    }
+   ]
   },
   {
    "id": "37_gang",
@@ -5980,7 +6039,15 @@
      "target": 0,
      "aperture": 0.0008
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "horse_gallop",
+     "at": 0,
+     "dur": 1.0,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "38_silence",
@@ -6068,6 +6135,12 @@
      "type": "clock_tick",
      "at": 0,
      "gain": -6
+    },
+    {
+     "type": "desert_wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
     }
    ]
   },
@@ -7728,7 +7801,14 @@
      "target": 0,
      "aperture": 0.0016
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "horse_whinny",
+     "word": 212,
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "49_nobody",
@@ -8341,6 +8421,12 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "desert_wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
     }
    ],
    "cine": {
@@ -8686,7 +8772,15 @@
      "target": 0,
      "aperture": 0.0008
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "horse_gallop",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    }
+   ]
   },
   {
    "id": "54_thatshow",

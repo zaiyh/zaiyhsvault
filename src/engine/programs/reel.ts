@@ -38,7 +38,7 @@ import "../vfx/shadows";
 import { buildPracticals } from "../looks/practicals";
 import type { PostParams } from "../post/pipeline";
 
-const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
+const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 5.0 }; // studs covered by one loop of the clip
 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred

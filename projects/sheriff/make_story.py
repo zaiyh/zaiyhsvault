@@ -359,17 +359,32 @@ def punch(name, word, a=0.35, sound="pop_b"):
 PEAK = json.load(open(os.path.join(HERE, "..", "..", "sfx", "warrior_risers", "peaks.json")))
 WR = lambda n, word, gain=6: {"type": f"warrior_risers/riser_{n:02d}", "word": word, "lead": PEAK[f"riser_{n:02d}"]["peak_s"], "gain": gain}
 add_sfx("hook", {"type": "warrior_risers/riser_05", "at": 0, "gain": 10},   # hook riser, peak 1.37 s in
-        WR(4, 35), WR(10, 117), WR(2, 121, 5), WR(11, 133), WR(8, 148, 5), WR(14, 159), WR(6, 175, 5), WR(13, 184), WR(12, 201, 5), WR(7, 234), WR(9, 244, 4))
+        WR(10, 117), WR(2, 121, 5), WR(11, 133), WR(8, 148, 5), WR(14, 159), WR(6, 175, 5), WR(13, 184), WR(12, 201, 5), WR(7, 234), WR(9, 244, 4))
 SHOT["hook"]["camera"].setdefault("shake", []).extend(IMPACT(41, 0.3))      # a small shake on the hook riser's peak
 add_sfx("yours", {"type": "yeah_kid", "word": 201, "gain": -2})               # the town cheers: "Yeah!"
 add_sfx("star", {"type": "yeah_kid", "word": 186, "gain": -3})
 add_sfx("twelve", {"type": "whisper_hi", "word": 203, "gain": 7, "duck": 9})  # sheepish
+# zaiyh's Western track (2026-12-05, theirs and free to use): 6 s over the face-off, Bart at the end of the street
+add_sfx("end", {"type": "west_faceoff", "at": 0, "dur": 6.0, "gain": 8, "duck": 12})
+# Wild West world sounds (sfx_wanted.json)
+add_sfx("boots", {"type": "spurs_jingle", "at": 2, "gain": -4})
+add_sfx("alarm", {"type": "alarm_ring", "at": 0, "gain": -3}); add_sfx("wentoff", {"type": "alarm_ring", "at": 0, "gain": -6}); add_sfx("ringtone", {"type": "alarm_ring", "at": 0, "gain": -8})
+add_sfx("hit", {"type": "ricochet", "word": 127, "gain": -6})
+add_sfx("bolted", {"type": "horse_whinny", "at": 0, "gain": -2}, {"type": "horse_gallop", "at": 4, "dur": "shot", "gain": 6})
+add_sfx("gang", {"type": "horse_gallop", "at": 0, "dur": 1.0, "gain": 0})
+add_sfx("sneeze", {"type": "horse_whinny", "word": 212, "gain": -6})
+add_sfx("outlaws", {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": 4})
+for n in ("1881", "somehow", "silence", "morning"): add_sfx(n, {"type": "desert_wind", "at": 0, "dur": "shot", "gain": 4})
 punch("pressed", 24, 0.3, "pop_c"); punch("boots", 35); punch("wentoff", 86, 0.35, "pop_c"); punch("burst", 133, 0.4, "pop_c"); punch("star", 184, 0.3, "pop_soft_in")
 # world sounds the library lacks (to fetch at stage 6, with zaiyh's OK): an alarm ringtone, a horse whinny and gallop, desert wind
-WANTED = {"alarm_ring": {"query": "phone alarm ringtone beeping", "where": "alarm, wentoff, ringtone"},
-          "horse_whinny": {"query": "horse neigh whinny", "where": "bolted, sneeze"},
-          "horse_gallop": {"query": "horse gallop dirt", "where": "bolted, outlaws"},
-          "desert_wind": {"query": "desert wind ambience", "where": "every street shot, under the voice"}}
+WANTED = [
+ {"name": "alarm_ring", "query": "phone alarm ringtone", "kind": "oneshot", "min": 0.5, "max": 20, "keep": 2.5},           # alarm, wentoff, ringtone
+ {"name": "horse_whinny", "query": "horse neigh whinny", "kind": "oneshot", "min": 0.5, "max": 15, "keep": 2.0},           # bolted, sneeze
+ {"name": "horse_gallop", "query": "horse gallop", "kind": "loop", "min": 3, "max": 120, "avoid": ["music"]},              # bolted, outlaws
+ {"name": "desert_wind", "query": "desert wind", "kind": "loop", "min": 8, "max": 300, "avoid": ["music", "rain"]},        # under the street shots
+ {"name": "spurs_jingle", "query": "spurs jingle walking", "kind": "oneshot", "min": 0.3, "max": 15, "keep": 1.5},         # Big Boots Bart walks
+ {"name": "ricochet", "query": "bullet ricochet", "kind": "oneshot", "min": 0.2, "max": 8, "keep": 1.2},                    # the juice box hit
+]
 json.dump(WANTED, open(os.path.join(HERE, "sfx_wanted.json"), "w"), indent=1)
 
 # ---------------------------------------------------------------- write
