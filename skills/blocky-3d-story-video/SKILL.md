@@ -32,6 +32,8 @@ The vault repository (zaiyh/zaiyhsvault) is the studio's home, not the user's co
 - **Media too big for git** (voice-over and mixed audio, finished MP4s, storyboard and cast sheets) stay out of git, as `.gitignore` already does, and are uploaded as assets of a GitHub release on the vault, one release per video, tagged `video-<name>`. Write each asset's link into the project's report.
 - **Graphify:** every decision, rule, lesson or approved change is also saved as a note with `remember` for the vault repository.
 - Stages that only need files (titles, script, characters, beats, story generator) can be worked on in a clone of the vault in the cloud workspace, without the user's computer. The computer is only used for what must run there (recording, and rendering when the cloud workspace cannot render); push the results of each such step to the vault right after it.
+- **Rendering:** try the render in the cloud workspace first. If it is too slow, render on the user's computer.
+- **Sounds live in the vault, not on the computer.** New sound effects and music are fetched, split and mixed in the cloud workspace, committed to the vault's `sfx/` folder (or a release asset if a file is over 50 MB), and each new sound gets a Graphify note with its name, what it is and where to use it. Graphify holds the notes, not the audio files. When rendering on the computer, it only needs the one mixed track (`public/audio/<name>.wav`), not the library; tell the user they can delete it after the render.
 
 ## The pipeline
 Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.** Do not run ahead: each later stage depends on what was approved. If the user changes something after a gate, redo the stages after it.
