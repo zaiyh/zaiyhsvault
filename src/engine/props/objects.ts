@@ -448,6 +448,48 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
   table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
     if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
+  // ---- added 2026-12-05 ("pirate")
+  /** an inflatable flamingo swim ring lying on the ground or deck (diameter ~3.4 at scale 1): glossy ring, S-neck, head
+   *  and beak, a valve; grows smoothly with "grow" keys (scale 1 = worn size, 12 = taller than the sail) */
+  flamingo: (g, o) => {
+    const pink = M(o.color ?? "#f58ab8", 0.3), hi = M("#ffffff", 0.25);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.42, 16, 36), pink); ring.rotation.x = Math.PI / 2; ring.scale.set(1, 1, 0.9); add(g, ring, [0, 0.42, 0], [Math.PI / 2, 0, 0]);
+    const sh = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.08, 6, 36, Math.PI * 0.6), hi); add(g, sh, [0, 0.72, 0], [Math.PI / 2, 0, Math.PI * 0.2]);
+    for (let k = 0; k < 22; k++) { const u = k / 21; S(g, 0.32 - u * 0.05, pink, [0, 0.5 + u * 2.7, 1.3 + Math.sin(u * Math.PI * 1.1) * 0.45 - u * 0.35]); }
+    const hy = 3.3, hz = 0.95; S(g, 0.46, pink, [0, hy, hz + 0.1], [0.9, 0.95, 1.2]);
+    C(g, 0.16, 0.08, 0.5, M("#f2efe8", 0.35), [0, hy - 0.05, hz + 0.6], [Math.PI / 2 + 0.5, 0, 0]);
+    C(g, 0.08, 0.02, 0.26, M("#141214", 0.35), [0, hy - 0.22, hz + 0.78], [Math.PI / 2 + 1.0, 0, 0]);
+    for (const sx of [-1, 1]) { S(g, 0.1, M("#ffffff", 0.3), [sx * 0.26, hy + 0.22, hz + 0.3]); S(g, 0.05, M("#111111", 0.3), [sx * 0.3, hy + 0.23, hz + 0.37]); }
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), pink); add(g, c, [-0.25 + k * 0.25, 0.75, -1.65], [-0.9, 0, (k - 1) * 0.3]); }
+    C(g, 0.07, 0.07, 0.14, M(shade(o.color ?? "#f58ab8", 0.6), 0.4), [1.45, 0.45, -0.6], [0, 0, Math.PI / 2]);
+  },
+  /** a brass spyglass (length ~1.6), pointing along +z */
+  telescope: (g) => {
+    const brass = M("#c8a040", 0.25, 0.75), lea = M("#4a2e1a", 0.8);
+    C(g, 0.11, 0.11, 0.7, lea, [0, 0, -0.25], [Math.PI / 2, 0, 0]); C(g, 0.13, 0.13, 0.08, brass, [0, 0, 0.12], [Math.PI / 2, 0, 0]);
+    C(g, 0.1, 0.1, 0.5, brass, [0, 0, 0.35], [Math.PI / 2, 0, 0]); C(g, 0.085, 0.085, 0.4, brass, [0, 0, 0.75], [Math.PI / 2, 0, 0]);
+    C(g, 0.14, 0.12, 0.12, brass, [0, 0, 0.96], [Math.PI / 2, 0, 0]); C(g, 0.12, 0.12, 0.08, M("#9ad8f2", 0.05, 0.3), [0, 0, 1.0], [Math.PI / 2, 0, 0]);
+  },
+  /** a lost flag floating flat on the sea (the navy's), with a broken pole */
+  floatingFlag: (g, o) => {
+    const t = canvasTex(256, 160, (c) => { c.fillStyle = "#1e2a6a"; c.fillRect(0, 0, 256, 160); c.strokeStyle = "#e8c050"; c.lineWidth = 9; c.beginPath(); c.moveTo(128, 35); c.lineTo(128, 125); c.stroke(); c.beginPath(); c.arc(128, 80, 42, 0.25 * Math.PI, 0.75 * Math.PI); c.stroke(); c.beginPath(); c.moveTo(103, 52); c.lineTo(153, 52); c.stroke(); c.fillStyle = "#f2efe8"; c.fillRect(0, 0, 256, 9); c.fillRect(0, 151, 256, 9); });
+    const geo = new THREE.PlaneGeometry(5, 3.2, 10, 6), pos = geo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 1.7) * 0.12 + Math.cos(pos.getY(i) * 2.1) * 0.08);
+    geo.computeVertexNormals();
+    add(g, new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide })), [0, 0.05, 0], [-Math.PI / 2, 0, 0.2]);
+    C(g, 0.08, 0.08, 3.4, M("#8a6038", 0.8), [-2.8, 0.08, -0.4], [0, 0, Math.PI / 2 - 0.1]);
+  },
+  /** a three-cornered hat on its own (to be held or handed over) */
+  tricornHat: (g, o) => {
+    const m = M(o.color ?? "#16141a", 0.85), tr = M(o.color2 ?? "#d8b048", 0.45, 0.4);
+    C(g, 0.66, 0.72, 0.62, m, [0, 0.31, 0]); C(g, 1.62, 1.62, 0.07, m, [0, 0.02, 0.12], [0, 0, 0], 3);
+    for (const a of [Math.PI, Math.PI / 3, -Math.PI / 3]) { const w = new THREE.Group(); w.position.set(Math.sin(a) * 0.8, 0, 0.12 + Math.cos(a) * 0.8); w.rotation.y = a; g.add(w); const l = new THREE.Group(); l.rotation.x = 0.3; w.add(l); B(l, [2.6, 0.52, 0.08], m, [0, 0.26, 0]); B(l, [2.6, 0.07, 0.12], tr, [0, 0.52, 0]); }
+  },
+  /** a sick puddle (cartoon green splat with drops) */
+  puddle: (g, o) => {
+    const m = M(o.color ?? "#8ac83a", 0.15);
+    for (const [x, z, r] of [[0, 0, 0.8], [0.6, 0.3, 0.45], [-0.5, 0.4, 0.4], [0.2, -0.6, 0.35], [-0.7, -0.3, 0.3], [1.1, -0.2, 0.18], [-1.1, 0.6, 0.15]] as const) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 18), m); d.scale.set(1, 1, 0.8); add(g, d, [x, 0.03, z]); }
+  },
 };
 
 export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES), things: Object.keys(FURNITURE) };

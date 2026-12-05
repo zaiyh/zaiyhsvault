@@ -393,5 +393,130 @@
    "brows": "thick",
    "blush": false
   }
+ },
+ "gristlebare": {
+  "skin": "#d09a72",
+  "hair": {
+   "style": "long",
+   "color": "#7a7a80"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "frockCoat",
+    "color": "#7a1a24",
+    "trim": "#d8b048",
+    "inner": "#e2cfa4",
+    "cuffs": "#4a0e16"
+   },
+   "sleeves": {
+    "color": "#7a1a24"
+   },
+   "legs": {
+    "color": "#3a2a22",
+    "style": "plain",
+    "shoes": "#1e1410",
+    "shoeStyle": "boot"
+   }
+  },
+  "gear": {
+   "beard": {
+    "style": "full",
+    "color": "#8a8a90"
+   },
+   "eyepatch": "#121214",
+   "parrot": {
+    "color": "#d8302a",
+    "wing": "#2a6ad8",
+    "tail": "#2a6ad8"
+   },
+   "hook": true,
+   "belt": "#3a2418"
+  },
+  "jewelry": {
+   "earrings": "#d8b048"
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve"
+  }
+ },
+ "mehat": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "curly",
+   "color": "#6a3a1e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "tee",
+    "color": "#f2c83a",
+    "print": "wave",
+    "printColor": "#2a8ad8"
+   },
+   "sleeves": {
+    "color": "#f2c83a"
+   },
+   "legs": {
+    "color": "#2a8ad8",
+    "style": "shorts",
+    "shoes": "#3ab89a",
+    "shoeStyle": "sandal"
+   }
+  },
+  "gear": {
+   "swimGoggles": {
+    "color": "#e84a8a",
+    "lens": "#8ad8f2"
+   },
+   "floatRing": {
+    "color": "#f58ab8"
+   },
+   "tricorn": {
+    "color": "#16141a",
+    "trim": "#d8b048",
+    "skull": true,
+    "feather": "#f2efe8"
+   }
+  },
+  "face": {
+   "freckles": "#c07a50",
+   "brows": "soft",
+   "iris": "#5a3a22"
+  }
+ },
+ "menofloat": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "curly",
+   "color": "#6a3a1e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "tee",
+    "color": "#f2c83a",
+    "print": "wave",
+    "printColor": "#2a8ad8"
+   },
+   "sleeves": {
+    "color": "#f2c83a"
+   },
+   "legs": {
+    "color": "#2a8ad8",
+    "style": "shorts",
+    "shoes": "#3ab89a",
+    "shoeStyle": "sandal"
+   }
+  },
+  "gear": {
+   "swimGoggles": {
+    "color": "#e84a8a",
+    "lens": "#8ad8f2"
+   }
+  },
+  "face": {
+   "freckles": "#c07a50",
+   "brows": "soft",
+   "iris": "#5a3a22"
+  }
  }
 }

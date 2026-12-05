@@ -9,7 +9,7 @@ export type V3 = [number, number, number];
 export type CamKey = { f: number; pos: V3; target: V3; ease?: string };
 /** alt = sign flips every frame (15 Hz, as measured); random = redrawn every frame from a hash */
 export type Shake = { f0: number; f1: number; ampDeg: [number, number]; mode?: "alt" | "random"; decay?: number; bursts?: number };
-export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number; handheld?: { ampDeg: number; speed?: number } };
+export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number; sway?: { ampDeg: number; period?: number; phase?: number }; handheld?: { ampDeg: number; speed?: number } };
 
 const d2r = Math.PI / 180;
 const va = new THREE.Vector3(), vb = new THREE.Vector3(), tgt = new THREE.Vector3();
@@ -60,6 +60,8 @@ export const evalCamera = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: nu
   }
   if (yaw || pitch) { cam.rotateY(yaw * d2r); cam.rotateX(pitch * d2r); }
   if (spec.roll) cam.rotateZ(spec.roll * d2r);
+  // sway: a ship's slow roll (the horizon tips left and right), period in frames
+  if (spec.sway) cam.rotateZ(spec.sway.ampDeg * Math.sin((2 * Math.PI * f) / (spec.sway.period ?? 120) + (spec.sway.phase ?? 0)) * d2r);
   cam.updateMatrixWorld();
 };
 
