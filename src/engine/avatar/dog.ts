@@ -16,7 +16,7 @@ type EyeShape = ReturnType<typeof shadowEyes>;
 
 /** the dog's face plate: fur, two eyes with a shine, brows for angry and sad. Also used for its shadow (eyes pale) */
 const faceCache = new Map<string, THREE.CanvasTexture>();
-const dogFace = (fur: string, eye: string, shape: EyeShape, look: [number, number], shadow: boolean) => {
+export const dogFace = (fur: string, eye: string, shape: EyeShape, look: [number, number], shadow: boolean) => {
   const key = [fur, eye, shape, look.join(","), shadow].join("|");
   let t = faceCache.get(key);
   if (t) return t;

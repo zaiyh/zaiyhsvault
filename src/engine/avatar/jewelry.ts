@@ -57,6 +57,13 @@ export const buildTorsoJewelry = (j: J | undefined) => {
     strap(g, r, [-0.35, 4.0], [-0.05, 3.45], 0.14, z); strap(g, r, [0.35, 4.0], [0.05, 3.45], 0.14, z);
     g.add(mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 24), metal(j.medal.color), 0, 3.28, z + 0.03, Math.PI / 2));
   }
+  if (j.star) { // a tin star with a ball on each point
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.12 : 0.3; i ? sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    const m = new THREE.MeshStandardMaterial({ color: j.star, roughness: 0.3, metalness: 0.65 });
+    g.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 }), m, 0.58, 3.5, z));
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + Math.PI / 2; g.add(mesh(new THREE.SphereGeometry(0.045, 8, 6), m, 0.58 + Math.cos(a) * 0.31, 3.5 + Math.sin(a) * 0.31, z + 0.04)); }
+  }
   if (j.brooch) {
     g.add(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 6), metal("#d4a62a"), 0.58, 3.55, z, Math.PI / 2));
     g.add(mesh(new THREE.OctahedronGeometry(0.09), gemM(j.brooch), 0.58, 3.55, z + 0.05));

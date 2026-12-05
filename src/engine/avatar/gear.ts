@@ -50,6 +50,16 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(0.34, 0.26, 0.06), M("#c8b070", 0.35, 0.6), [0, 2.12, 0.53]);
     put(g, B(0.2, 0.12, 0.07), M(gear.belt, 0.6), [0, 2.12, 0.54]);
   }
+  if (gear.holster) { // a gun belt slung low on the hips, a holster with the grip showing on one or both sides
+    const h = gear.holster, m = M(h.color, 0.65), gun = M(h.gun ?? "#5a3a22", 0.5), steel = M("#4a4a50", 0.35, 0.7);
+    put(g, B(2.08, 0.22, 1.08), m, [0, 1.95, 0], [0, 0, 0.06]);
+    for (let i = 0; i < 7; i++) put(g, B(0.08, 0.14, 0.06), M("#c8a040", 0.4, 0.6), [-0.75 + i * 0.25, 1.95 + i * 0.015, 0.56]); // bullet loops
+    for (const sx of h.both ? [-1, 1] : [-1]) {
+      put(g, B(0.3, 0.95, 0.55), m, [sx * 1.16, 1.42, 0.1]);
+      put(g, B(0.2, 0.18, 0.3), steel, [sx * 1.16, 1.98, 0.22]);           // cylinder and hammer
+      put(g, B(0.2, 0.5, 0.26), gun, [sx * 1.18, 2.12, 0.05], [-0.35, 0, 0]); // grip
+    }
+  }
   if (gear.scarf) {
     const m = M(gear.scarf, 0.9);
     put(g, B(1.7, 0.36, 1.08), m, [0, 4.02, 0]);
@@ -213,6 +223,16 @@ export const buildHeadGear = (def: CharacterDef) => {
     const st = M("#1e1e22", 0.8);
     for (const sx of [-1, 1]) put(g, B(0.06, 0.95, 0.08), st, [sx * 0.63, 0.5, 0.18], [0.2, 0, 0]);
     put(g, B(0.3, 0.12, 0.1), st, [0, 0.03, 0.5]);
+  }
+  if (gear.cowboyHat) { // dented crown, wide brim curled up at the sides, band
+    const h = gear.cowboyHat, m = M(h.color, 0.85), k = h.brim ?? 1, y0 = 1.18;
+    const brim = put(g, new THREE.CylinderGeometry(1.15 * k, 1.18 * k, 0.08, 28), m, [0, y0, 0.05]);
+    brim.scale.set(1, 1, 1.12);
+    for (const sx of [-1, 1]) put(g, B(0.42 * k, 0.07, 1.9 * k), m, [sx * 1.0 * k, y0 + 0.14, 0.05], [0, 0, sx * 0.55]); // curled sides
+    const crown = put(g, new THREE.CylinderGeometry(0.56, 0.66, 0.85, 20), m, [0, y0 + 0.46, -0.02]);
+    crown.scale.set(1, 1, 1.12);
+    put(g, B(0.14, 0.04, 0.9), M(darker(h.color, 0.6), 0.9), [0, y0 + 0.875, -0.02]); // the dent along the top
+    if (h.band) { const b = put(g, new THREE.CylinderGeometry(0.67, 0.67, 0.16, 20, 1, true), M(h.band, 0.6), [0, y0 + 0.14, -0.02]); b.scale.set(1, 1, 1.12); (b.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; }
   }
   if (gear.headband) { // a band round the forehead, over the hair
     const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);
