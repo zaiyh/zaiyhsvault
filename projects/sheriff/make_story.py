@@ -328,8 +328,8 @@ S("nobody", 215, "gold", [A(c, x, -6.0 + (i % 2) * 1.6, 0, bg=(i + 20, "cheer", 
   cam([1, 4.4, -6], [1.5, 4.6, 4.5], push=0.1, fov=52), crowds=[crowd([-30, -11.15, 30, -11.05], 16, 0, "cheer", 43, cheer=0.8, lift=0.6)], cine=DOF(0, 0.0012))
 d = D(217)  # they're already painting my name: a sign leaning on the jail front, the prospector with a brush
 SIGN = {"kind": "sign", "len": 5.4, "pos": [-1.5, 0.6, -12.55], "text": "SHERIFF: THE KID", "color": "#e8dcc0", "color2": "#2a1a10"}
-S("painting", 217, "gold", [A("prospector", -4.0, -10.8, 35, "proud", [(221, "grin")], board=True, clips=[("castForward", 220)], item={"kind": "paintPot", "scale": 0.8})],
-  cam([-1.6, 3.2, -12], [-1.4, 4.0, -3.2], push=0.14, fov=50), vfx=[OBJ(SIGN)], cine=DOF(0, 0.0016), lights=[FACEKEY(-4.0, -10.8, 120)])
+S("painting", 217, "gold", [A("prospector", 0.4, -10.8, -15, "proud", [(221, "grin")], board=True, clips=[("pointSide", 219)], item={"kind": "paintPot", "scale": 0.8})],
+  cam([-1.2, 3.0, -11.6], [-1.6, 4.2, -1.0], push=0.12, fov=48), vfx=[OBJ(SIGN)], cine=DOF(0, 0.0016), lights=[FACEKEY(0.4, -10.8, 120)])
 S("myname", 221, "gold", [], cam([-1.5, 1.6, -12.5], [-1.0, 2.4, -5.4], push=0.1, fov=50), vfx=[OBJ(SIGN)], cine=DOF([-1.5, 1.5, -12.5], 0.0018), pop=222)
 d = D(227)  # the next morning: cool light, the street empty, me with my star and a dead phone, a tumbleweed
 S("morning", 227, "morning", [me("blank", star=True, x=0.5, z=1.2, yaw=70)], cam([0.5, 4, 1.2], [14, 7, 6], push=0.2, fov=48), setParams=WEEDS((-2, -6, 0.22, 1.2)),
