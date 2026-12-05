@@ -67,6 +67,15 @@ const torso = z.discriminatedUnion("kind", [
   /** racing jacket: two racing stripes over the shoulders in `stripe`, contrast shoulder yoke in `color2`, an offset zip,
    *  a chequered-flag chest patch and a sponsor-style badge, sleeve stripes, a 3D ribbed band collar */
   z.object({ kind: z.literal("racerJacket"), color: hex, color2: hex, stripe: hex, badge: hex.optional() }).strict(),
+  // ---------------------------------------------------------------- added 2026-12-05 ("pirate")
+  /** 1700s frock coat worn open over a waistcoat (inner) and a lace jabot: braided edges in `trim`, two rows of brass
+   *  buttons, big 3D turned-back cuffs (`cuffs`), lapels and tails to the knee with pocket flaps. Captains and officers */
+  z.object({ kind: z.literal("frockCoat"), color: hex, trim: hex, inner: hex, buttons: hex.optional(), cuffs: hex.optional(),
+    /** worn open on a bare chest: inner = the skin, no waistcoat or jabot */ bare: z.boolean().optional(),
+    /** a big X-shaped scar across the bare chest */ scar: z.boolean().optional() }).strict(),
+  /** a loose sailor's shirt with a laced V-neck and billowing folds; vest = an open vest over it; sash = a cloth sash
+   *  tied at the left hip with hanging ends */
+  z.object({ kind: z.literal("pirateShirt"), color: hex, vest: hex.optional(), sash: hex.optional() }).strict(),
 ]);
 
 /** 3D accessories worn on the body (added 2026-12-03). All optional. */
@@ -103,6 +112,40 @@ const gear = z.object({
   stethoscope: hex.optional(),
   /** a ceremonial sash over the right shoulder with a gold rosette (added 2026-12-03, video 5) */
   sash: z.object({ color: hex, rosette: hex.optional() }).strict().optional(),
+  // added 2026-12-05 ("sheriff")
+  /** a cowboy hat over the hair: dented crown, brim curled up at the sides, a band */
+  cowboyHat: z.object({ color: hex, band: hex.optional(), brim: z.number().min(0.8).max(1.6).optional() }).strict().optional(),
+  /** a round bowler hat (banker, preacher) */
+  bowler: hex.optional(),
+  /** a prairie bonnet framing the face, tied under the chin with a ribbon */
+  bonnet: z.object({ color: hex, ribbon: hex.optional() }).strict().optional(),
+  /** a low gun belt with a holster on the right hip (both = one on each hip); gun = grip colour */
+  holster: z.object({ color: hex, gun: hex.optional(), both: z.boolean().optional() }).strict().optional(),
+  // added 2026-12-05 ("pirate")
+  /** a three-cornered hat, point to the front: upturned walls, braid along the edges, an optional skull badge and feather */
+  tricorn: z.object({ color: hex, trim: hex.optional(), skull: z.boolean().optional(), feather: hex.optional() }).strict().optional(),
+  /** a wide-brimmed woven straw hat with a ribbon band */
+  strawHat: z.object({ color: hex, band: hex.optional() }).strict().optional(),
+  /** a navy officer's bicorne worn side to side: two half-moon flaps, gold edging and a cockade */
+  bicorne: z.object({ color: hex, trim: hex.optional(), cockade: hex.optional() }).strict().optional(),
+  /** a head scarf tied at the back with two hanging ends; dots = a polka-dot print */
+  bandana: z.object({ color: hex, dots: hex.optional() }).strict().optional(),
+  /** a patch over the left eye on a strap across the forehead */
+  eyepatch: hex.optional(),
+  /** swimming goggles worn over the eyes (see-through lenses, so the eyes still read) */
+  swimGoggles: z.object({ color: hex, lens: hex.optional() }).strict().optional(),
+  /** an inflatable flamingo swim ring round the hips, its neck and head rising at the front */
+  floatRing: z.object({ color: hex, beak: hex.optional() }).strict().optional(),
+  /** a parrot perched on the left shoulder */
+  parrot: z.object({ color: hex, wing: hex.optional(), tail: hex.optional() }).strict().optional(),
+  /** an iron hook in place of the left hand, with a leather cuff */
+  hook: z.boolean().optional(),
+  /** gold shoulder boards with a hanging fringe (navy officers) */
+  epaulettes: hex.optional(),
+  /** two sheathed swords through the belt at the left hip (sheath colour, hilt colour) */
+  swords: z.object({ color: hex, hilt: hex.optional() }).strict().optional(),
+  /** a wide cloth sash wound round the waist, knotted at the right hip with a long hanging end */
+  waistSash: hex.optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
@@ -137,6 +180,10 @@ const jewelry = z.object({
   earrings: hex.optional(),
   /** a band around a cap or hat (worn over the hair) */
   hatBand: z.object({ color: hex, gem: hex.optional() }).strict().optional(),
+  /** a five-point sheriff's star pinned on the left of the chest (added 2026-12-05, "sheriff") */
+  star: hex.optional(),
+  /** juice splattered over the chest, with drips (added 2026-12-05, "sheriff": Bart "shot" with grape juice) */
+  splat: hex.optional(),
 }).strict();
 
 export const characterDef = z.object({
@@ -154,6 +201,8 @@ export const characterDef = z.object({
       socks: hex.optional(),
       /** "flat" (painted, default), "sneaker" (3D with a white sole and toe cap), "boot" (3D, chunky), "wellies" (glossy rain boots to mid-shin) */
       shoeStyle: z.enum(["flat", "sneaker", "boot", "wellies", "hightop", "sandal", "loafer", "clog"]).optional(),
+      /** a fluffy fur band round the hem of shorts (added 2026-12-05, "pirate") */
+      fur: hex.optional(),
       sole: hex.optional() }).strict(),
     /** fabric detail on every garment: weave grain, fold shading, seams. Default true */
     detail: z.boolean().optional(),
@@ -172,9 +221,22 @@ export const dogDef = z.object({
   size: z.number().min(0.4).max(2.5).optional(),
 }).strict();
 
-export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef]));
+/** a horse (added 2026-12-05, "sheriff"): coat, mane/tail colour, muzzle colour, a white blaze and socks, tack, size
+ *  (1 = about 7.6 studs to the ears, beside a 5.3-stud person) */
+export const horseDef = z.object({
+  species: z.literal("horse"),
+  coat: hex, mane: hex.optional(), muzzle: hex.optional(), blaze: hex.optional(), socks: hex.optional(),
+  bridle: hex.optional(), saddle: z.object({ color: hex, blanket: hex.optional() }).strict().optional(),
+  size: z.number().min(0.4).max(2).optional(),
+}).strict();
+
+export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef]));
 export type CharacterDef = z.infer<typeof characterDef>;
 export type DogDef = z.infer<typeof dogDef>;
-export type FigureDef = CharacterDef | DogDef;
+export type HorseDef = z.infer<typeof horseDef>;
+export type FigureDef = CharacterDef | DogDef | HorseDef;
 export const isDog = (d: FigureDef): d is DogDef => (d as DogDef).species === "dog";
+export const isHorse = (d: FigureDef): d is HorseDef => (d as HorseDef).species === "horse";
+/** an animal (dog or horse): no clothes, hair or human face */
+export const isAnimal = (d: FigureDef): d is DogDef | HorseDef => isDog(d) || isHorse(d);
 export type CastFile = z.infer<typeof castFile>;

@@ -12,6 +12,7 @@ const SAMPLE = {
 const SHEETS: [string, string, number, number, number][] = [
   // id, program, frames, width, height
   ["CastSheet", "sheet.cast", 30, 1280, 720],
+  ["CastPortrait", "sheet.portrait", 30, 1600, 900],
   ["FaceSheet", "sheet.faces", 1, 1280, 960],
   ["ClipSheet", "sheet.clips", 40, 1280, 720],
   // the clipping check: builds every shot and prints what passes through what (scripts/collide_check.ts runs it)

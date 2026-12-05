@@ -8,6 +8,8 @@ Private backup of the blocky story studio: a code-only pipeline (Three.js + Remo
 - `projects/<video>/` each video's script, cast, beats, `make_story.py` and story; `refs/` holds cast sheets, storyboards and test stills.
 - `lab/` review rules (`lessons.md`), `pacing.md`, `cine-kit.md`, score reports.
 - `sfx/` sound effect library (see `sfx/credits.json`).
+- `skills/` copies of the Claude skills the studio is made with (backed up here).
+- `docs/animations.md` every body animation clip, with what changed and when.
 - `docs/history/` notes, patches and preview sheets from the engine-pieces and studio-upgrade rounds.
 
 ## Not stored here

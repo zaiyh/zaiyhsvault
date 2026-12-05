@@ -4,6 +4,7 @@
 // radius 0.6, eyes at y 0.67, x +-0.2), "leg" = a hip group (leg box y -2..0, front z 0.5).
 import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
+import { pirateArm, pirateBody, pirateHead, pirateLeg, pirateSkirt } from "./pirateGear";
 
 const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const darker = (hex: string, k = 0.8) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
@@ -49,6 +50,16 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(2.04, 0.2, 1.04), M(gear.belt, 0.6), [0, 2.12, 0]);
     put(g, B(0.34, 0.26, 0.06), M("#c8b070", 0.35, 0.6), [0, 2.12, 0.53]);
     put(g, B(0.2, 0.12, 0.07), M(gear.belt, 0.6), [0, 2.12, 0.54]);
+  }
+  if (gear.holster) { // a gun belt slung low on the hips, a holster with the grip showing on one or both sides
+    const h = gear.holster, m = M(h.color, 0.65), gun = M(h.gun ?? "#5a3a22", 0.5), steel = M("#4a4a50", 0.35, 0.7);
+    put(g, B(2.08, 0.22, 1.08), m, [0, 1.95, 0], [0, 0, 0.06]);
+    for (let i = 0; i < 7; i++) put(g, B(0.08, 0.14, 0.06), M("#c8a040", 0.4, 0.6), [-0.75 + i * 0.25, 1.95 + i * 0.015, 0.56]); // bullet loops
+    for (const sx of h.both ? [-1, 1] : [-1]) {
+      put(g, B(0.3, 0.95, 0.55), m, [sx * 1.16, 1.42, 0.1]);
+      put(g, B(0.2, 0.18, 0.3), steel, [sx * 1.16, 1.98, 0.22]);           // cylinder and hammer
+      put(g, B(0.2, 0.5, 0.26), gun, [sx * 1.18, 2.12, 0.05], [-0.35, 0, 0]); // grip
+    }
   }
   if (gear.scarf) {
     const m = M(gear.scarf, 0.9);
@@ -161,6 +172,7 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(0.18, 0.2, 0.035), M("#9aa4b4", 0.6), [-0.1, 2.72, 0.567]);  // photo
     for (const y of [2.76, 2.68]) put(g, B(0.14, 0.025, 0.035), M("#6a6a6a"), [0.12, y, 0.567]);
   }
+  pirateBody(def, g);
   return g;
 };
 
@@ -172,6 +184,7 @@ export const buildArmGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, new THREE.CylinderGeometry(0.2, 0.2, 0.08, 16), M(gear.watch, 0.25, 0.7), [0.53, -0.62, 0], [0, 0, Math.PI / 2]);
     put(g, new THREE.CylinderGeometry(0.15, 0.15, 0.085, 16), M("#f2f0e8", 0.3), [0.54, -0.62, 0], [0, 0, Math.PI / 2]);
   }
+  pirateArm(def, side, g);
   return g;
 };
 
@@ -214,6 +227,36 @@ export const buildHeadGear = (def: CharacterDef) => {
     for (const sx of [-1, 1]) put(g, B(0.06, 0.95, 0.08), st, [sx * 0.63, 0.5, 0.18], [0.2, 0, 0]);
     put(g, B(0.3, 0.12, 0.1), st, [0, 0.03, 0.5]);
   }
+  if (gear.cowboyHat) { // sits low on the head: brim at the brow line, a squared crown that encloses the head top, a dent
+    const h = gear.cowboyHat, m = M(h.color, 0.85), k = h.brim ?? 1, y0 = 1.02;
+    const brim = put(g, new THREE.CylinderGeometry(1.2 * k, 1.24 * k, 0.09, 28), m, [0, y0, 0.04]);
+    brim.scale.set(1, 1, 1.08);
+    for (const sx of [-1, 1]) put(g, B(0.4 * k, 0.08, 1.85 * k), m, [sx * 1.05 * k, y0 + 0.13, 0.04], [0, 0, sx * 0.5]); // sides curled up
+    put(g, B(0.9 * k, 0.08, 0.36 * k), m, [0, y0 - 0.03, 1.22 * k], [0.12, 0, 0]);                                    // front dips a little
+    // crown: a square frustum (4-sided cylinder turned 45 degrees), wider than the head box so its corners stay inside
+    const crown = put(g, new THREE.CylinderGeometry(0.66, 0.98, 0.72, 4), m, [0, y0 + 0.38, -0.02], [0, Math.PI / 4, 0]);
+    crown.scale.set(1, 1, 1.06);
+    put(g, B(0.13, 0.05, 0.72), M(darker(h.color, 0.6), 0.9), [0, y0 + 0.74, -0.02]); // the dent along the top
+    if (h.band) { const b = put(g, new THREE.CylinderGeometry(0.95, 1.0, 0.16, 4), M(h.band, 0.6), [0, y0 + 0.12, -0.02], [0, Math.PI / 4, 0]); b.scale.set(1, 1, 1.06); }
+  }
+  if (gear.bowler) { // a round crown with a narrow rolled brim and a ribbon band
+    const m = M(gear.bowler, 0.55), y0 = 1.02;
+    const brim = put(g, new THREE.CylinderGeometry(0.98, 1.0, 0.08, 28), m, [0, y0, 0.02]); brim.scale.set(1, 1, 1.08);
+    for (const sx of [-1, 1]) put(g, B(0.18, 0.08, 1.6), m, [sx * 0.92, y0 + 0.06, 0.02], [0, 0, sx * 0.6]);
+    const crown = put(g, new THREE.SphereGeometry(0.86, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), m, [0, y0, 0]); crown.scale.set(1, 0.86, 1.06);
+    const band = put(g, new THREE.CylinderGeometry(0.87, 0.87, 0.14, 24, 1, true), M(darker(gear.bowler, 0.5), 0.6), [0, y0 + 0.1, 0]); band.scale.set(1, 1, 1.06);
+    (band.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  }
+  if (gear.bonnet) { // a cloth bonnet: a shell over the back and top of the head, a stiff brim round the face, a bow
+    const b = gear.bonnet, m = M(b.color, 0.9);
+    const shell = put(g, new THREE.SphereGeometry(0.82, 20, 12, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72), m, [0, 0.66, -0.02]);
+    shell.scale.set(1, 1.08, 1.1); (shell.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    const rim = put(g, new THREE.TorusGeometry(0.8, 0.14, 6, 22, Math.PI * 1.25), m, [0, 0.62, 0.42], [0, 0, -Math.PI * 0.125]);
+    rim.scale.set(1.08, 1.12, 1);
+    put(g, B(0.08, 0.12, 0.08), m, [0, 0.02, 0.6]);
+    const rb = M(b.ribbon ?? darker(b.color, 0.6), 0.7);
+    for (const sx of [-1, 1]) { put(g, B(0.22, 0.14, 0.06), rb, [sx * 0.13, 0.0, 0.62], [0, 0, sx * 0.3]); put(g, B(0.06, 0.32, 0.05), rb, [sx * 0.07, -0.18, 0.62], [0, 0, sx * 0.15]); }
+  }
   if (gear.headband) { // a band round the forehead, over the hair
     const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);
     (hb.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
@@ -246,6 +289,7 @@ export const buildHeadGear = (def: CharacterDef) => {
       put(g, new THREE.CylinderGeometry(0.61, 0.58, 0.36, 24, 1, true, -Math.PI * 0.45, Math.PI * 0.9), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 1 }), [0, 0.18, 0]);
     }
   }
+  pirateHead(def, g);
   return g;
 };
 
@@ -301,6 +345,7 @@ export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, B(0.1, 0.55, 0.6), m, [sx * 0.52, -0.95, 0]);
     put(g, B(0.12, 0.16, 0.62), M(darker(legs.color, 0.75)), [sx * 0.53, -0.7, 0]);
   }
+  pirateLeg(def, g);
   return g;
 };
 
@@ -332,6 +377,7 @@ const skirtCloth = (color: string, opts: { print?: string; color2?: string; plea
  *  school skirt, a tunic's flaps and a lab coat's tails (added 2026-12-03). */
 export const buildSkirt = (def: CharacterDef) => {
   const g = new THREE.Group(), t = def.outfit.torso;
+  pirateSkirt(def, g);
   if (t.kind === "dress") {
     const geo = new THREE.CylinderGeometry(1.1, 1.65, 1.6, 16, 1, true); geo.scale(1, 1, 0.62);
     put(g, geo, skirtCloth(t.color, { print: t.pattern, color2: t.color2, pleats: undefined }), [0, 1.3, 0]);

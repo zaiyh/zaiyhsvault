@@ -80,7 +80,23 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.7 });
     this.headMesh = shadow(new THREE.Mesh(headGeometry(), this.headMat));
     this.head.add(this.headMesh);
-    if (!hoodUp(def)) this.head.add(buildHair(def.hair.style, def.hair.color));
+    if (!hoodUp(def)) {
+      const hair = buildHair(def.hair.style, def.hair.color);
+      // under a cowboy hat: drop every lock that sits wholly above the brim (the hat covers it), and press the rest
+      // down so nothing pokes through the crown or floats between the head and the brim (added 2026-12-05, sheriff)
+      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat) {
+        hair.updateMatrixWorld(true);
+        const drop: THREE.Object3D[] = [];
+        hair.traverse((o) => {
+          if (!(o as THREE.Mesh).isMesh) return;
+          const bb = new THREE.Box3().setFromObject(o);
+          if (bb.min.y > 1.02) drop.push(o);
+          else if (bb.max.y > 1.08) { o.scale.y *= Math.max(0.2, (1.08 - bb.min.y) / (bb.max.y - bb.min.y)); o.position.y -= (bb.max.y - 1.08) * 0.5; }
+        });
+        for (const o of drop) o.parent?.remove(o);
+      }
+      this.head.add(hair);
+    }
     this.head.add(buildHeadJewelry(def.jewelry, def.hair.style));
     this.head.add(buildHeadGear(def));
     this.lean.add(buildTorsoJewelry(def.jewelry));

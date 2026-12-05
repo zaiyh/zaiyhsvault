@@ -1,0 +1,7986 @@
+{
+ "audio": "audio/pirate.wav",
+ "names": [
+  "Gristle"
+ ],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "01_hook",
+   "cue": 0,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 4,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -11.689369175439191,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "f": 36,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 104.74356283647074,
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      },
+      {
+       "f": 14,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -7.439230484541326,
+       4.6,
+       -3.8889727457341827
+      ],
+      "target": [
+       -8.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -7.439230484541326,
+       4.6,
+       -3.8889727457341827
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.706522826396367,
+       4.612,
+       -3.254296016246081
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 0.0
+    },
+    "shake": [
+     {
+      "f0": 41,
+      "f1": 51,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      -20,
+      0.5,
+      -10,
+      20,
+      9,
+      9
+     ],
+     "count": 90,
+     "color": "#f2fbff",
+     "size": 0.06
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "warrior_risers/riser_05",
+     "at": 0,
+     "gain": 10
+    },
+    {
+     "type": "warrior_risers/riser_10",
+     "word": 84,
+     "lead": 2.0,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_02",
+     "word": 117,
+     "lead": 0.73,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_11",
+     "word": 123,
+     "lead": 0.83,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_08",
+     "word": 143,
+     "lead": 1.74,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_14",
+     "word": 147,
+     "lead": 1.66,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_06",
+     "word": 163,
+     "lead": 3.62,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_13",
+     "word": 168,
+     "lead": 2.67,
+     "gain": 6
+    },
+    {
+     "type": "warrior_risers/riser_12",
+     "word": 189,
+     "lead": 2.07,
+     "gain": 5
+    },
+    {
+     "type": "warrior_risers/riser_07",
+     "word": 203,
+     "lead": 5.6,
+     "gain": 6
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "02_1715",
+   "cue": 7,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -58,
+       30,
+       70
+      ],
+      "target": [
+       2,
+       10,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -47.6,
+       26.8,
+       58.8
+      ],
+      "target": [
+       2,
+       10,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 80,
+      "z": -150,
+      "ry": 20,
+      "scale": 1.15
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     2,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 8
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      2,
+      10,
+      0
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "03_goggles",
+   "cue": 9,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 12,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.735470927917606,
+       5.0,
+       -3.7766010858977337
+      ],
+      "target": [
+       -3.0,
+       5.0,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.207214416567493,
+       5.0,
+       -3.155408955590006
+      ],
+      "target": [
+       -3.0,
+       5.0,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 2.6
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 13
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0028
+    }
+   }
+  },
+  {
+   "id": "04_float",
+   "cue": 14,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -140,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 17,
+       "v": "sweatSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 15
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.219238736937567,
+       2.2,
+       -3.992263157024203
+      ],
+      "target": [
+       -3.0,
+       2.8,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.032930088505059,
+       3.8720000000000003,
+       -3.3451915781812986
+      ],
+      "target": [
+       -3.0,
+       2.8,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 3.9000000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 17
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "05_tipped",
+   "cue": 19,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -140,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 23,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 20
+      }
+     ]
+    },
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": -43.830860672092584,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 44,
+       "v": "suspicious"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": -113.96248897457819,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 40,
+       "v": "surprised"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -11.689369175439191,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 36,
+       "v": "surprised"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": -94.89909245378777,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 48,
+       "v": "suspicious"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "swordsman",
+     "pos": [
+      0.9,
+      4.3
+     ],
+     "yaw": -126.63411387596742,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "f": 35,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 104.74356283647074,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 45,
+       "v": "awkward"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "braceWind",
+       "word": 21
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -11.5,
+       9.5,
+       4.2
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.575000000000001,
+       8.525,
+       4.2
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 7,
+     "period": 40,
+     "phase": 5.2
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5,
+     "chop": 1.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      -3.0,
+      3.5,
+      1.4
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "06_stomach",
+   "cue": 25,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "word": 27,
+       "v": "disgust"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "word": 28
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.166025403784437,
+       4.9,
+       -3.8157676649772956
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.866102355330305,
+       4.876,
+       -3.18987554518002
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 4,
+     "period": 50,
+     "phase": 6.5
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 27
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "07_across",
+   "cue": 31,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -4.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 14,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2020815280171306,
+       6.2,
+       -1.2020815280171306
+      ],
+      "target": [
+       30,
+       4,
+       -75
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.2800000000000002,
+       5.98,
+       -4.2
+      ],
+      "target": [
+       30,
+       4,
+       -75
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 7.800000000000001
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 30,
+      "z": -75,
+      "ry": 15,
+      "scale": 1.15
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     30,
+     0,
+     -75
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      30,
+      4,
+      -75
+     ],
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "08_hatches",
+   "cue": 37,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -30,
+       2.0,
+       30
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -36,
+       1.6,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 0.6,
+     "period": 150,
+     "phase": 9.1
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "hero": {
+     "style": "navy"
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 40
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -3,
+      2,
+      6
+     ],
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "09_staring",
+   "cue": 44,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": -75.37912601136834,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "f": 44,
+       "v": "shocked"
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": -117.03086025984298,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "f": 40,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -60.25511870305778,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "f": 36,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": -105.67952412241927,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "f": 28,
+       "v": "thinking"
+      }
+     ]
+    },
+    {
+     "character": "swordsman",
+     "pos": [
+      0.9,
+      4.3
+     ],
+     "yaw": -123.53046966713309,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 35,
+       "v": "awkward"
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 145.1755108430432,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "f": 45,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -11.5,
+       8.8,
+       3.4
+      ],
+      "target": [
+       0.5,
+       3.8,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.38,
+       8.0,
+       2.92
+      ],
+      "target": [
+       0.5,
+       3.8,
+       0.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 10.4
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     0.5,
+     0,
+     0.4
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      -3,
+      4.5,
+      0
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "10_gristle",
+   "cue": 51,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 53,
+       "v": "grittedAngry"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.83782217350893,
+       3.4,
+       3.166025403784439
+      ],
+      "target": [
+       -7.4,
+       5.2,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.3052835126878586,
+       3.616,
+       2.6421023553303065
+      ],
+      "target": [
+       -7.4,
+       5.2,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 11.700000000000001
+    },
+    "shake": [
+     {
+      "f0": 22,
+      "f1": 32,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 53
+    },
+    {
+     "type": "pop_b",
+     "word": 52
+    },
+    {
+     "type": "pop_c",
+     "word": 53
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "11_staringme",
+   "cue": 54,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 57,
+       "v": "angryFrown"
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.1294414523343503,
+       5.6,
+       4.131485075879964
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0819084780542283,
+       5.4559999999999995,
+       3.4917068667743685
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 13.0
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "12_whoareyou",
+   "cue": 60,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 62,
+       "v": "fuming"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointSide",
+       "word": 60
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.381340907301739,
+       4.9,
+       1.194941069396187
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.9035799984255304,
+       4.876,
+       0.9075481410686446
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 14.3
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "13_explain",
+   "cue": 63,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 66,
+       "v": "awkward"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 64
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "f": 14,
+       "v": "angryTalk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.192301605394675,
+       4.9,
+       -4.179355738810224
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.609225412747314,
+       4.876,
+       -3.509833050152997
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 15.600000000000001
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "14_threwup",
+   "cue": 67,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -5.5,
+      0.40000000000000013
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "disgust"
+      },
+      {
+       "word": 68,
+       "v": "dizzy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "word": 68
+      }
+     ]
+    },
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 70,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.4,
+       2.2,
+       -2.9
+      ],
+      "target": [
+       -6.2,
+       1.0,
+       -0.3999999999999999
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6799999999999997,
+       3.88,
+       -2.65
+      ],
+      "target": [
+       -6.2,
+       1.0,
+       -0.3999999999999999
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 16.900000000000002
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -6.2,
+     0,
+     -0.3999999999999999
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "puddle",
+       "pos": [
+        -6.4,
+        0.02,
+        -0.3999999999999999
+       ],
+       "grow": [
+        {
+         "f": 0,
+         "v": 0.01
+        },
+        {
+         "f": 10,
+         "v": 0.01
+        },
+        {
+         "f": 16,
+         "v": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 69
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -6.4,
+      0.6,
+      -0.3999999999999999
+     ],
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "15_naturally",
+   "cue": 73,
+   "set": "pirateShip",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe2ee",
+     "density": 0.0032
+    }
+   },
+   "actors": [
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "fuming"
+      },
+      {
+       "word": 74,
+       "v": "disgust"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.2579206451199516,
+       4.9,
+       3.4646564619611997
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.0749701677055574,
+       4.876,
+       2.904897686525856
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 18.2
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "puddle",
+       "pos": [
+        -6.4,
+        0.02,
+        -0.3999999999999999
+       ],
+       "grow": null
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "16_wheel",
+   "cue": 75,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -17.0,
+      0.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 79,
+       "v": "determined"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 76
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10.2,
+       8.6,
+       3.0
+      ],
+      "target": [
+       -16.4,
+       7.3,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -11.744,
+       8.443999999999999,
+       2.64
+      ],
+      "target": [
+       -16.4,
+       7.3,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 19.5
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 40,
+      "z": -70,
+      "ry": 25,
+      "scale": 1.15
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -16.4,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14.5,
+      11.0,
+      8.0
+     ],
+     "target": [
+      -17.0,
+      7.6,
+      0.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "17_spun",
+   "cue": 83,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -17.0,
+      0.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 84,
+       "v": "scream"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hangOn",
+       "word": 83
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -12.2,
+       6.6,
+       -2.6
+      ],
+      "target": [
+       -15.4,
+       5.9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -11.719999999999999,
+       6.529999999999999,
+       -2.34
+      ],
+      "target": [
+       -15.4,
+       5.9,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 4,
+     "period": 36,
+     "phase": 20.8
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "wheel": [
+     {
+      "f": 0,
+      "a": 0
+     },
+     {
+      "f": 33,
+      "a": 720
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -15.4,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -14.5,
+      11.0,
+      8.0
+     ],
+     "target": [
+      -17.0,
+      7.6,
+      0.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 84
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -15.4,
+      5.8,
+      0
+     ],
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "18_swung",
+   "cue": 85,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -40,
+       26,
+       40
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -53.53561800660965,
+       24.9,
+       4.683759670432675
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 3,
+     "period": 60,
+     "phase": 22.1
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 4,
+     "chop": 1.4
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 45,
+      "z": -80,
+      "ry": 30,
+      "scale": 1.15
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "aperture": 0.0005
+    }
+   }
+  },
+  {
+   "id": "19_splash",
+   "cue": 89,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "crew1",
+     "pos": [
+      -1.0,
+      -4.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 93,
+       "v": "scream"
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -5.0,
+      -3.8
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 14,
+       "v": "surprised"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       6.4,
+       1.8
+      ],
+      "target": [
+       -6,
+       3,
+       -24
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.54,
+       5.924,
+       -1.8120000000000005
+      ],
+      "target": [
+       -6,
+       3,
+       -24
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 23.400000000000002
+    },
+    "shake": [
+     {
+      "f0": 20,
+      "f1": 30,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 25,
+      "z": -78,
+      "ry": 20,
+      "scale": 1.15
+     }
+    ],
+    "splashes": [
+     {
+      "f": 18,
+      "x": -6,
+      "z": -24,
+      "size": 1.5
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -6,
+     0,
+     -24
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 92
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -6,
+      3,
+      -24
+     ],
+     "aperture": 0.0007
+    }
+   }
+  },
+  {
+   "id": "20_gasped",
+   "cue": 97,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": -43.830860672092584,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": -113.96248897457819,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -11.689369175439191,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 21,
+       "v": "scream"
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 104.74356283647074,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": -94.89909245378777,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 99,
+       "v": "shocked"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.9001069819974905,
+       4.9,
+       -0.5253746634692185
+      ],
+      "target": [
+       2.4,
+       4.5,
+       3.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6999841130103372,
+       4.852,
+       -0.0073495246415325914
+      ],
+      "target": [
+       2.4,
+       4.5,
+       3.8
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 24.7
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.4,
+     0,
+     3.8
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 99
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "21_steered",
+   "cue": 100,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": -95.44033203100551,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 103,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 101
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.063277400785661,
+       4.9,
+       2.331831824197983
+      ],
+      "target": [
+       4.0,
+       4.7,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.015684112691382,
+       4.876,
+       2.292012005294225
+      ],
+      "target": [
+       4.0,
+       4.7,
+       2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 26.0
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     4.0,
+     0,
+     2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      6.5,
+      8.0,
+      10.0
+     ],
+     "target": [
+      4.0,
+      4.6,
+      2.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 106
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "22_leaned",
+   "cue": 107,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -2.4,
+      -3.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 110,
+       "v": "sweatSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.4,
+        -3.0
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        1.6,
+        -4.4
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "braceWind",
+       "word": 110
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.0,
+       5.2,
+       3.6
+      ],
+      "target": [
+       0.0,
+       3.6,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.36,
+       5.008,
+       2.736
+      ],
+      "target": [
+       0.0,
+       3.6,
+       -3.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 27.3
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     0.0,
+     0,
+     -3.6
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "23_saildrop",
+   "cue": 114,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.6,
+      -4.4
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 21,
+       "v": "surprised"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 56,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8,
+       2.5,
+       4.2
+      ],
+      "target": [
+       2,
+       18,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.200000000000001,
+       3.4299999999999997,
+       4.2
+      ],
+      "target": [
+       2,
+       18,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.5,
+     "period": 150,
+     "phase": 28.6
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "sails": {
+     "drop": 15
+    }
+   },
+   "shadow": {
+    "focus": [
+     2,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 117
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      2,
+      16,
+      0
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "24_wind",
+   "cue": 118,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       60,
+       14,
+       55
+      ],
+      "target": [
+       0,
+       16,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       53.2,
+       14.2,
+       49.5
+      ],
+      "target": [
+       0,
+       16,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 8,
+     "chop": 1.2
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      16,
+      0
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "25_shot",
+   "cue": 122,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       42,
+       -2.2,
+       10
+      ],
+      "target": [
+       20,
+       3,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       38,
+       -2.0,
+       9
+      ],
+      "target": [
+       20,
+       3,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 2,
+     "period": 50,
+     "phase": 31.200000000000003
+    },
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.25,
+       0.25
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 16,
+     "chop": 1.3
+    }
+   },
+   "shadow": {
+    "focus": [
+     20,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "motes",
+     "area": [
+      20,
+      -3,
+      -8,
+      50,
+      3,
+      12
+     ],
+     "count": 150,
+     "color": "#f2fbff",
+     "size": 0.08
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      20,
+      3,
+      0
+     ],
+     "aperture": 0.0006
+    }
+   }
+  },
+  {
+   "id": "26_straightat",
+   "cue": 125,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      17.5,
+      0.8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 127,
+       "v": "scream"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 2.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       13.0,
+       7.6,
+       -1.6
+      ],
+      "target": [
+       90,
+       6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       21.5,
+       7.4399999999999995,
+       -1.44
+      ],
+      "target": [
+       90,
+       6,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 2,
+     "period": 150,
+     "phase": 32.5
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 12
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 95,
+      "z": -6,
+      "ry": 80,
+      "scale": 1.15
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     90,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      90,
+      6,
+      0
+     ],
+     "aperture": 0.0005
+    }
+   }
+  },
+  {
+   "id": "27_panicked",
+   "cue": 129,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      17.5,
+      0.8
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 130,
+       "v": "hollowShock"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 2.4
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castUpBoth",
+       "word": 130
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       14.371378461929812,
+       7.300000000000001,
+       -4.2
+      ],
+      "target": [
+       17.5,
+       7.1,
+       0.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       13.946813046498233,
+       7.276000000000001,
+       -4.191371114139649
+      ],
+      "target": [
+       17.5,
+       7.1,
+       0.8
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 3,
+     "period": 150,
+     "phase": 33.800000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     17.5,
+     0,
+     0.8
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      20.0,
+      10.4,
+      8.8
+     ],
+     "target": [
+      17.5,
+      7.0,
+      0.8
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 130
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "28_blowing",
+   "cue": 132,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "menofloat",
+     "pos": [
+      -1.9,
+      -1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 135,
+       "v": "determined"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 133
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.2,
+       5.0,
+       3.8
+      ],
+      "target": [
+       -3.2,
+       3.6,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.04,
+       4.832,
+       3.2239999999999998
+      ],
+      "target": [
+       -3.2,
+       3.6,
+       -1.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 35.1
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.2,
+     0,
+     -1.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.6000000000000001,
+      8.0,
+      7.0
+     ],
+     "target": [
+      -1.9,
+      4.6,
+      -1.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        -5.6,
+        0,
+        -1.0
+       ],
+       "yaw": 90,
+       "scale": 1,
+       "grow": [
+        {
+         "f": 0,
+         "v": 0.6
+        },
+        {
+         "f": 48,
+         "v": 1.2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 136
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -1.9,
+      4.6,
+      -1.0
+     ],
+     "aperture": 0.0016
+    }
+   }
+  },
+  {
+   "id": "29_harder",
+   "cue": 137,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "menofloat",
+     "pos": [
+      -1.9,
+      -1.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 139,
+       "v": "fuming"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4394357543093816,
+       4.9,
+       4.2
+      ],
+      "target": [
+       -1.9,
+       4.7,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.054703463792256,
+       4.876,
+       3.751196325683592
+      ],
+      "target": [
+       -1.9,
+       4.7,
+       -1.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 36.4
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.9,
+     0,
+     -1.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0.6000000000000001,
+      8.0,
+      7.0
+     ],
+     "target": [
+      -1.9,
+      4.6,
+      -1.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        -5.6,
+        0,
+        -1.0
+       ],
+       "yaw": 90,
+       "scale": 1,
+       "grow": [
+        {
+         "f": 0,
+         "v": 1.2
+        },
+        {
+         "f": 33,
+         "v": 1.8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 139
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "30_biggerme",
+   "cue": 140,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "menofloat",
+     "pos": [
+      -1.2,
+      2.6
+     ],
+     "yaw": -129.28940686250036,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 143,
+       "v": "starstruck"
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": -120.96375653207352,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 40,
+       "v": "mouthSmall"
+      }
+     ]
+    },
+    {
+     "character": "swordsman",
+     "pos": [
+      0.9,
+      -3.4
+     ],
+     "yaw": -69.7343025290525,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 35,
+       "v": "deadpan"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 56,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       2.0,
+       3.0
+      ],
+      "target": [
+       -5.6,
+       5.0,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7,
+       3.6999999999999997,
+       2.6
+      ],
+      "target": [
+       -5.6,
+       5.0,
+       -1.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 37.7
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -5.6,
+     0,
+     -1.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        -5.6,
+        0,
+        -1.0
+       ],
+       "yaw": 90,
+       "scale": 1,
+       "grow": [
+        {
+         "f": 0,
+         "v": 1.8
+        },
+        {
+         "f": 49,
+         "v": 2.6
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 143
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -5.6,
+      4,
+      -1.0
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "31_biggersail",
+   "cue": 146,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -22,
+       7,
+       -62
+      ],
+      "target": [
+       6,
+       20,
+       20
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -20.0,
+       8.3,
+       -53.8
+      ],
+      "target": [
+       6,
+       20,
+       20
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "shake": [
+     {
+      "f0": 27,
+      "f1": 37,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 6
+    }
+   },
+   "shadow": {
+    "focus": [
+     6,
+     0,
+     20
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        8,
+        0,
+        36
+       ],
+       "yaw": 180,
+       "scale": 1,
+       "grow": [
+        {
+         "f": 0,
+         "v": 7
+        },
+        {
+         "f": 41,
+         "v": 15
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 147
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 150
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      4,
+      22,
+      14
+     ],
+     "aperture": 0.0003
+    }
+   }
+  },
+  {
+   "id": "32_navycapt",
+   "cue": 151,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "admiral",
+     "pos": [
+      -4.0,
+      -2.0
+     ],
+     "yaw": 5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 154,
+       "v": "thinking"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "telescope",
+      "scale": 1.2
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "sailor",
+     "pos": [
+      -8.5,
+      -0.6
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "word": 153,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.931527872064591,
+       4.9,
+       4.2
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.01974452741684,
+       4.876,
+       4.2
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 40.300000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "hero": {
+     "style": "navy"
+    },
+    "ships": [
+     {
+      "style": "pirate",
+      "x": 40,
+      "z": 120,
+      "ry": 200
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4.0,
+     0,
+     -2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -1.5,
+      8.0,
+      -6.0
+     ],
+     "target": [
+      -4.0,
+      4.6,
+      -14.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        46,
+        0,
+        150
+       ],
+       "yaw": 0,
+       "scale": 15
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "33_telescope",
+   "cue": 155,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "admiral",
+     "pos": [
+      -4.0,
+      -2.0
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 158,
+       "v": "surprised"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "telescope",
+      "scale": 1.2
+     },
+     "clips": [
+      {
+       "clip": "holdTiny",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.1680625813956262,
+       4.9,
+       4.19579535907424
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.467895071628151,
+       4.876,
+       3.452299915985331
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 41.6
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "hero": {
+     "style": "navy"
+    },
+    "ships": [
+     {
+      "style": "pirate",
+      "x": 40,
+      "z": 120,
+      "ry": 200
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4.0,
+     0,
+     -2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -1.5,
+      8.0,
+      6.0
+     ],
+     "target": [
+      -4.0,
+      4.6,
+      -2.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 158
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "34_dropped",
+   "cue": 160,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "admiral",
+     "pos": [
+      -4.0,
+      -2.0
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 161,
+       "v": "shocked"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2198263904161304,
+       3.6,
+       4.002610193816427
+      ],
+      "target": [
+       -4.0,
+       3.4,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.113447223566195,
+       4.776,
+       3.2822969705584555
+      ],
+      "target": [
+       -4.0,
+       3.4,
+       -2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 42.9
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "hero": {
+     "style": "navy"
+    },
+    "ships": [
+     {
+      "style": "pirate",
+      "x": 40,
+      "z": 120,
+      "ry": 200
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4.0,
+     0,
+     -2.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "telescope",
+       "scale": 1.2,
+       "pos": [
+        -3.4,
+        3.2,
+        -1.2
+       ],
+       "keys": [
+        {
+         "f": 0,
+         "pos": [
+          -3.4,
+          3.2,
+          -1.2
+         ]
+        },
+        {
+         "f": 9,
+         "pos": [
+          -3.1,
+          0.12,
+          -0.7
+         ],
+         "yaw": 50
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 9
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "35_monster",
+   "cue": 162,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "admiral",
+     "pos": [
+      -4.0,
+      -2.0
+     ],
+     "yaw": 195,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 164,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castUpBoth",
+       "word": 162
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "sailor",
+     "pos": [
+      -8.5,
+      -0.6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "f": 21,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "word": 163
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.622367714945201,
+       4.9,
+       -4.2
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.107683589151777,
+       4.876,
+       -4.2
+      ],
+      "target": [
+       -4.0,
+       4.7,
+       -2.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 44.2
+    },
+    "shake": [
+     {
+      "f0": 8,
+      "f1": 18,
+      "ampDeg": [
+       0.45,
+       0.45
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "hero": {
+     "style": "navy"
+    },
+    "ships": [
+     {
+      "style": "pirate",
+      "x": 40,
+      "z": 120,
+      "ry": 200
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4.0,
+     0,
+     -2.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -1.5,
+      8.0,
+      18.0
+     ],
+     "target": [
+      -4.0,
+      4.6,
+      10.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 163
+    },
+    {
+     "type": "pop_c",
+     "word": 163
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "36_fled",
+   "cue": 166,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -30,
+       16,
+       8
+      ],
+      "target": [
+       20,
+       10,
+       -40
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -25.2,
+       15.52,
+       4.16
+      ],
+      "target": [
+       20,
+       10,
+       -40
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1,
+     "period": 150,
+     "phase": 45.5
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 2
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": 20,
+      "z": -50,
+      "ry": 15,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 20,
+        "z": -50,
+        "ry": 15
+       },
+       {
+        "f": 49,
+        "x": 70,
+        "z": -110,
+        "ry": 140
+       }
+      ]
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     20,
+     0,
+     -40
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        8,
+        0,
+        36
+       ],
+       "yaw": 200,
+       "scale": 15
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 168
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      20,
+      10,
+      -40
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "37_flagwater",
+   "cue": 171,
+   "set": "pirateShip",
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d8d2c8",
+     "density": 0.004
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c8d8f0",
+      "ground": "#6a5a48",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffe0b8",
+      "intensity": 3.2,
+      "from": [
+       0.6,
+       0.42,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.0,
+       1.6,
+       -29.0
+      ],
+      "target": [
+       0,
+       -3.5,
+       -18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.96,
+       0.9880000000000001,
+       -27.68
+      ],
+      "target": [
+       0,
+       -3.5,
+       -18
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1,
+     "period": 150,
+     "phase": 46.800000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -18
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "floatingFlag",
+       "pos": [
+        0,
+        -3.55,
+        -18
+       ],
+       "yaw": 20
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 174
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      -3.5,
+      -18
+     ],
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "38_silence",
+   "cue": 179,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": -75.37912601136834,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": -117.03086025984298,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -60.25511870305778,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 21,
+       "v": "scream"
+      }
+     ]
+    },
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": -105.67952412241927,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "swordsman",
+     "pos": [
+      0.9,
+      4.3
+     ],
+     "yaw": -123.53046966713309,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 21,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 145.1755108430432,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "f": 21,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       13.5,
+       13.5
+      ],
+      "target": [
+       -4,
+       3.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.04,
+       12.692,
+       12.42
+      ],
+      "target": [
+       -4,
+       3.4,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.15
+    },
+    "sway": {
+     "ampDeg": 0.6,
+     "period": 150,
+     "phase": 48.1
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        -14,
+        0,
+        -15
+       ],
+       "yaw": 60,
+       "scale": 3
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -4,
+      4,
+      0
+     ],
+     "aperture": 0.0008
+    }
+   }
+  },
+  {
+   "id": "39_slowly",
+   "cue": 181,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "gristle",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 183,
+       "v": "thinking"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5709848371978845,
+       4.9,
+       2.8150482633994898
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.1573060502220534,
+       4.884,
+       2.4938444023275306
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 49.4
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffd0a0",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
+   }
+  },
+  {
+   "id": "40_tookoff",
+   "cue": 184,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "gristlebare",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 186,
+       "v": "dotSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "tricornHat",
+      "scale": 0.55
+     },
+     "clips": [
+      {
+       "clip": "handOver",
+       "word": 185
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "surprised"
+      },
+      {
+       "f": 14,
+       "v": "shocked"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.1998808955518854,
+       5.6,
+       3.8575539078117735
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.7438951880856592,
+       5.4559999999999995,
+       3.2506474388743607
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 50.7
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffd0a0",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 187
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "41_onmyhead",
+   "cue": 189,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "word": 192,
+       "v": "proud"
+      }
+     ]
+    },
+    {
+     "character": "gristlebare",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 21,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.222150817548918,
+       4.9,
+       -0.6505704581104614
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.275492719443049,
+       4.876,
+       -0.4045020031372061
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 52.0
+    },
+    "shake": [
+     {
+      "f0": 19,
+      "f1": 29,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffd0a0",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 191
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 193
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "42_forty",
+   "cue": 194,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "gristlebare",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sternTalk"
+      },
+      {
+       "word": 197,
+       "v": "proud"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0309293977837377,
+       4.9,
+       1.3517339149349106
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.510997501559803,
+       4.876,
+       0.9350977899715018
+      ],
+      "target": [
+       -7.4,
+       4.7,
+       -1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 53.300000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -7.4,
+     0,
+     -1.2
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4.9,
+      8.0,
+      6.8
+     ],
+     "target": [
+      -7.4,
+      4.6,
+      -1.2
+     ],
+     "color": "#ffd0a0",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "43_never",
+   "cue": 198,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "gristlebare",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grin"
+      },
+      {
+       "word": 203,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "mehat",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "f": 14,
+       "v": "dotSmile"
+      }
+     ]
+    },
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": -43.830860672092584,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 44,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": -11.689369175439191,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 36,
+       "v": "proud"
+      },
+      {
+       "f": 61,
+       "v": "catSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.5,
+       5.4,
+       4.2
+      ],
+      "target": [
+       -5.0,
+       4.2,
+       0.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.24,
+       5.256,
+       4.2
+      ],
+      "target": [
+       -5.0,
+       4.2,
+       0.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 54.6
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -5.0,
+     0,
+     0.2
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "flamingo",
+       "pos": [
+        -14,
+        0,
+        -15
+       ],
+       "yaw": 60,
+       "scale": 3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 204
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -5,
+      4.5,
+      0
+     ],
+     "aperture": 0.0012
+    }
+   }
+  },
+  {
+   "id": "44_seasick",
+   "cue": 207,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 211,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 214,
+       "v": "dizzy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 208
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.67140801981585,
+       4.9,
+       1.1712752021822563
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.070839057437947,
+       4.876,
+       1.1987221779203856
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 55.9
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffd0a0",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0024
+    }
+   }
+  },
+  {
+   "id": "45_bathtub",
+   "cue": 213,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -120.57922687248902,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "word": 216,
+       "v": "disgust"
+      }
+     ]
+    },
+    {
+     "character": "gristlebare",
+     "pos": [
+      -7.4,
+      -1.2
+     ],
+     "yaw": 59.42077312751099,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 28,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.427207485909298,
+       4.9,
+       1.2951003666760594
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.455942587600182,
+       4.876,
+       1.3076883226749323
+      ],
+      "target": [
+       -3.0,
+       4.7,
+       1.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 3,
+     "period": 60,
+     "phase": 57.2
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.0,
+     0,
+     1.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -0.5,
+      8.0,
+      9.4
+     ],
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "color": "#ffd0a0",
+     "intensity": 120,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 217
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      -3.0,
+      4.6,
+      1.4
+     ],
+     "aperture": 0.0018
+    }
+   }
+  },
+  {
+   "id": "46_nobody",
+   "cue": 218,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "crew1",
+     "pos": [
+      1.8,
+      -3.6
+     ],
+     "yaw": 59.03624346792648,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 44,
+       "v": "catSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 219
+      }
+     ]
+    },
+    {
+     "character": "crew2",
+     "pos": [
+      2.4,
+      3.8
+     ],
+     "yaw": 122.34744349944204,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 40,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 220
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      -1.8,
+      -4.4
+     ],
+     "yaw": 53.74616226255521,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 36,
+       "v": "grin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 221
+      }
+     ]
+    },
+    {
+     "character": "deckhand",
+     "pos": [
+      4.0,
+      2.0
+     ],
+     "yaw": 108.43494882292202,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 48,
+       "v": "catSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 222
+      }
+     ]
+    },
+    {
+     "character": "swordsman",
+     "pos": [
+      0.9,
+      4.3
+     ],
+     "yaw": 125.62790729142091,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 35,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 223
+      }
+     ]
+    },
+    {
+     "character": "cook",
+     "pos": [
+      -10.6,
+      3.4
+     ],
+     "yaw": 119.5387822595581,
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "f": 45,
+       "v": "catSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 224
+      }
+     ]
+    },
+    {
+     "character": "mehat",
+     "pos": [
+      -3.0,
+      1.4
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 220,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       14,
+       7.8,
+       4.2
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       11.239999999999998,
+       7.268,
+       4.2
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 58.5
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      4,
+      0
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "47_painting",
+   "cue": 224,
+   "set": "pirateShip",
+   "look": "GOLDEN_HOUR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#f0c8a0",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8b8e0",
+      "ground": "#6a4a38",
+      "intensity": 1.1
+     },
+     "key": {
+      "color": "#ffb878",
+      "intensity": 3.2,
+      "from": [
+       -0.75,
+       0.3,
+       0.6
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "cook",
+     "pos": [
+      3.0,
+      2.2
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "wink"
+      },
+      {
+       "word": 227,
+       "v": "catSmile"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "paintPot",
+      "scale": 0.8
+     },
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 225
+      }
+     ]
+    },
+    {
+     "character": "crew3",
+     "pos": [
+      4.6,
+      -0.2
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "f": 21,
+       "v": "laugh"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "paintPot",
+      "scale": 0.8
+     }
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.5,
+       39.5,
+       8.5
+      ],
+      "target": [
+       0,
+       43,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.55,
+       39.85,
+       7.65
+      ],
+      "target": [
+       0,
+       43,
+       0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.5,
+     "period": 150,
+     "phase": 59.800000000000004
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1.5
+    },
+    "flagArt": "flamingo"
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 226
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      1.5,
+      43,
+      0
+     ],
+     "aperture": 0.001
+    }
+   }
+  },
+  {
+   "id": "48_night",
+   "cue": 231,
+   "set": "pirateShip",
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2440",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      6.0,
+      -4.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 233,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.6,
+       5.2,
+       2.4
+      ],
+      "target": [
+       6.0,
+       5.2,
+       -4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.488,
+       5.2,
+       1.5839999999999999
+      ],
+      "target": [
+       6.0,
+       5.2,
+       -4.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 61.1
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1,
+     "color": "#0e2236"
+    },
+    "flagArt": "flamingo"
+   },
+   "shadow": {
+    "focus": [
+     6.0,
+     0,
+     -4.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      8.5,
+      8.0,
+      3.5999999999999996
+     ],
+     "target": [
+      6.0,
+      4.6,
+      -4.4
+     ],
+     "color": "#a8c0ff",
+     "intensity": 90,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "pirate_theme",
+     "at": 0,
+     "dur": 6.9,
+     "gain": 6,
+     "duck": 10
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "49_sixships",
+   "cue": 237,
+   "set": "pirateShip",
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2440",
+     "density": 0.006
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8,
+       9,
+       4.2
+      ],
+      "target": [
+       0,
+       8,
+       -120
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.32,
+       8.94,
+       0.3200000000000003
+      ],
+      "target": [
+       0,
+       8,
+       -120
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 62.400000000000006
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1,
+     "color": "#0e2236"
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": -60,
+      "z": -120,
+      "ry": 10,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -60,
+        "z": -130,
+        "ry": 10
+       },
+       {
+        "f": 36,
+        "x": -60,
+        "z": -112,
+        "ry": 10
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -36,
+      "z": -145,
+      "ry": 14,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -36,
+        "z": -155,
+        "ry": 14
+       },
+       {
+        "f": 36,
+        "x": -36,
+        "z": -137,
+        "ry": 14
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -12,
+      "z": -120,
+      "ry": 18,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -12,
+        "z": -130,
+        "ry": 18
+       },
+       {
+        "f": 36,
+        "x": -12,
+        "z": -112,
+        "ry": 18
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 12,
+      "z": -145,
+      "ry": 22,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 12,
+        "z": -155,
+        "ry": 22
+       },
+       {
+        "f": 36,
+        "x": 12,
+        "z": -137,
+        "ry": 22
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 36,
+      "z": -120,
+      "ry": 26,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 36,
+        "z": -130,
+        "ry": 26
+       },
+       {
+        "f": 36,
+        "x": 36,
+        "z": -112,
+        "ry": 26
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 60,
+      "z": -145,
+      "ry": 30,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 60,
+        "z": -155,
+        "ry": 30
+       },
+       {
+        "f": 36,
+        "x": 60,
+        "z": -137,
+        "ry": 30
+       }
+      ]
+     }
+    ],
+    "flagArt": "flamingo"
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -120
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 238
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      8,
+      -120
+     ],
+     "aperture": 0.0004
+    }
+   }
+  },
+  {
+   "id": "50_thatshow",
+   "cue": 241,
+   "set": "pirateShip",
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2440",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      6.0,
+      -4.4
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 244,
+       "v": "awkward"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.33383362406559,
+       4.9,
+       1.8358282021756895
+      ],
+      "target": [
+       6.0,
+       5.4,
+       -4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.13377358917772,
+       4.96,
+       1.0875288179146068
+      ],
+      "target": [
+       6.0,
+       5.4,
+       -4.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 63.7
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1,
+     "color": "#0e2236"
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": -60,
+      "z": -120,
+      "ry": 10,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -60,
+        "z": -130,
+        "ry": 10
+       },
+       {
+        "f": 36,
+        "x": -60,
+        "z": -112,
+        "ry": 10
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -36,
+      "z": -145,
+      "ry": 14,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -36,
+        "z": -155,
+        "ry": 14
+       },
+       {
+        "f": 36,
+        "x": -36,
+        "z": -137,
+        "ry": 14
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -12,
+      "z": -120,
+      "ry": 18,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -12,
+        "z": -130,
+        "ry": 18
+       },
+       {
+        "f": 36,
+        "x": -12,
+        "z": -112,
+        "ry": 18
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 12,
+      "z": -145,
+      "ry": 22,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 12,
+        "z": -155,
+        "ry": 22
+       },
+       {
+        "f": 36,
+        "x": 12,
+        "z": -137,
+        "ry": 22
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 36,
+      "z": -120,
+      "ry": 26,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 36,
+        "z": -130,
+        "ry": 26
+       },
+       {
+        "f": 36,
+        "x": 36,
+        "z": -112,
+        "ry": 26
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 60,
+      "z": -145,
+      "ry": 30,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 60,
+        "z": -155,
+        "ry": 30
+       },
+       {
+        "f": 36,
+        "x": 60,
+        "z": -137,
+        "ry": 30
+       }
+      ]
+     }
+    ],
+    "flagArt": "flamingo"
+   },
+   "shadow": {
+    "focus": [
+     6.0,
+     0,
+     -4.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      8.5,
+      8.0,
+      3.5999999999999996
+     ],
+     "target": [
+      6.0,
+      4.6,
+      -4.4
+     ],
+     "color": "#a8c0ff",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 249
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0022
+    }
+   }
+  },
+  {
+   "id": "51_became",
+   "cue": 250,
+   "set": "pirateShip",
+   "look": "NIGHT_MOODY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a2440",
+     "density": 0.006
+    }
+   },
+   "actors": [
+    {
+     "character": "mehat",
+     "pos": [
+      6.0,
+      -4.4
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 251,
+       "v": "smug"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.906826108924312,
+       4.9,
+       2.416917336485455
+      ],
+      "target": [
+       6.0,
+       5.4,
+       -4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.358006975853396,
+       4.96,
+       1.5988872561072003
+      ],
+      "target": [
+       6.0,
+       5.4,
+       -4.4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    },
+    "sway": {
+     "ampDeg": 1.2,
+     "period": 150,
+     "phase": 65.0
+    }
+   },
+   "setParams": {
+    "sea": {
+     "speed": 1,
+     "color": "#0e2236"
+    },
+    "ships": [
+     {
+      "style": "navy",
+      "x": -60,
+      "z": -120,
+      "ry": 10,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -60,
+        "z": -130,
+        "ry": 10
+       },
+       {
+        "f": 36,
+        "x": -60,
+        "z": -112,
+        "ry": 10
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -36,
+      "z": -145,
+      "ry": 14,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -36,
+        "z": -155,
+        "ry": 14
+       },
+       {
+        "f": 36,
+        "x": -36,
+        "z": -137,
+        "ry": 14
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": -12,
+      "z": -120,
+      "ry": 18,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": -12,
+        "z": -130,
+        "ry": 18
+       },
+       {
+        "f": 36,
+        "x": -12,
+        "z": -112,
+        "ry": 18
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 12,
+      "z": -145,
+      "ry": 22,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 12,
+        "z": -155,
+        "ry": 22
+       },
+       {
+        "f": 36,
+        "x": 12,
+        "z": -137,
+        "ry": 22
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 36,
+      "z": -120,
+      "ry": 26,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 36,
+        "z": -130,
+        "ry": 26
+       },
+       {
+        "f": 36,
+        "x": 36,
+        "z": -112,
+        "ry": 26
+       }
+      ]
+     },
+     {
+      "style": "navy",
+      "x": 60,
+      "z": -145,
+      "ry": 30,
+      "scale": 1.15,
+      "keys": [
+       {
+        "f": 0,
+        "x": 60,
+        "z": -155,
+        "ry": 30
+       },
+       {
+        "f": 36,
+        "x": 60,
+        "z": -137,
+        "ry": 30
+       }
+      ]
+     }
+    ],
+    "flagArt": "flamingo"
+   },
+   "shadow": {
+    "focus": [
+     6.0,
+     0,
+     -4.4
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      8.5,
+      8.0,
+      3.5999999999999996
+     ],
+     "target": [
+      6.0,
+      4.6,
+      -4.4
+     ],
+     "color": "#a8c0ff",
+     "intensity": 130,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.0026
+    }
+   }
+  }
+ ]
+}

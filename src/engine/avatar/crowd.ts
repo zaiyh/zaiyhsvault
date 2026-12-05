@@ -11,9 +11,13 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
   // the lantern town: shirts in the three flame colours (bakers red, fishers blue, guards gold) and plain work clothes
   town: { shirts: ["#b8322a", "#2f6fb8", "#e0a826", "#efe6d6", "#6a8a4a", "#8a5a3a", "#c8463a", "#3a86c8"], legs: ["#2b2726", "#4a3a2a", "#3a4a5a", "#6a5a48"], flag: "#e0a826" },
+  // the Wild West town (sheriff): linen, denim, brick, olive and tan work clothes; most wear hats (see HATS below)
+  west: { shirts: ["#c8b89a", "#8a3a2a", "#4a6a8a", "#e8dcc8", "#6a7a4a", "#a8783a", "#5a4a6a", "#b8584a", "#7a8a9a"], legs: ["#4a3a2a", "#3a3a42", "#6a5a48", "#2a2622", "#5a6a7a"], flag: "#b8282a" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
+/** hat colours for the "west" crowd: felt browns, sand, black and cream */
+const HATS = ["#7a5a3a", "#c8a878", "#2e2828", "#a8784a", "#5a4a3a", "#e8dcc0", "#8a6a4a"];
 const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
 /** the faces a crowd wears, by mood */
 export const MOODS: Record<string, string[]> = {
@@ -110,7 +114,8 @@ const sleeveTex = () => shirtCanvas("sleeve", (g, S) => {
 });
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "town";
+  palette: "fire" | "water" | "town" | "west";
+  lift?: number;
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];
@@ -210,6 +215,51 @@ export const buildCrowd = (spec: CrowdSpec) => {
   if (dropped) console.warn(`[crowd] ${dropped} of ${n} members did not fit in area [${spec.area.join(", ")}] without touching a neighbour; ${placed.length} placed. Use a bigger area or a smaller count.`);
   const who = placed as { x: number; z: number; yaw: number; walking: boolean; travel: number; cheer: boolean; spear: boolean; phase: number; rate: number; i: number; skin: number; face: number; slot: number; style: number; tslot: number }[];
   for (const im of [legL, legR, armL, armR, hair]) im.count = who.length;
+  // hats for the west crowd: about 3 in 4 wear a cowboy hat (brim + squared crown); the rest show their hair
+  const hatted = who.map((w) => spec.palette === "west" && hash01(w.i * 13 + 5, seed) < 0.75);
+  const brimG = new THREE.CylinderGeometry(1.2, 1.24, 0.09, 20).scale(1, 1, 1.08), crownG = new THREE.CylinderGeometry(0.66, 0.98, 0.72, 4).rotateY(Math.PI / 4).translate(0, 0.38, 0);
+  const hatBrim = spec.palette === "west" ? mk(brimG) : null, hatCrown = spec.palette === "west" ? mk(crownG) : null;
+  if (hatBrim && hatCrown) { hatBrim.count = hatCrown.count = who.length; who.forEach((w, i) => { const hc = HATS[Math.floor(hash01(w.i * 17 + 1, seed) * HATS.length)]; hatBrim.setColorAt(i, new THREE.Color(hc)); hatCrown.setColorAt(i, new THREE.Color(hc).multiplyScalar(0.92)); }); }
+  const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+  // Western detail (2026-12-05, zaiyh: the church crowd needs more detail): boots, a belt with a buckle, a vest over the
+  // shirt, a neckerchief, a moustache, a hat band; about 3 in 10 are women in a long skirt and a bonnet instead of a hat.
+  const west = spec.palette === "west";
+  const H = (w: { i: number }, k: number) => hash01(w.i * 29 + k, seed);
+  const woman = who.map((w) => west && H(w, 1) < 0.3);
+  const vest = who.map((w, i) => west && !woman[i] && H(w, 2) < 0.45), kerchief = who.map((w, i) => west && H(w, 3) < 0.35);
+  const tache = who.map((w, i) => west && !woman[i] && H(w, 4) < 0.4);
+  if (west) for (let i = 0; i < who.length; i++) if (woman[i]) hatted[i] = false;
+  const bonnetOn = who.map((w, i) => woman[i] && H(w, 5) < 0.8);
+  const wm = (geo: THREE.BufferGeometry, roughness = 0.85) => { const im = west ? mk(geo) : null; if (im) { (im.material as THREE.MeshStandardMaterial).roughness = roughness; im.count = who.length; } return im; };
+  const bootG = () => new THREE.BoxGeometry(1.06, 0.62, 1.18).translate(0, -1.69, 0.07);
+  const bootL = wm(bootG(), 0.7), bootR = wm(bootG(), 0.7);
+  const beltM = wm(new THREE.BoxGeometry(2.06, 0.22, 1.06)), buckle = wm(new THREE.BoxGeometry(0.34, 0.24, 0.06), 0.35);
+  const vestL = wm(new THREE.BoxGeometry(0.62, 1.72, 0.06)), vestR = wm(new THREE.BoxGeometry(0.62, 1.72, 0.06)), vestBack = wm(new THREE.BoxGeometry(2.02, 1.72, 0.06));
+  const kerch = wm(new THREE.ConeGeometry(0.42, 0.5, 3).rotateX(Math.PI).rotateY(Math.PI / 6).scale(1, 1, 0.25));
+  const kerchBand = wm(new THREE.BoxGeometry(1.5, 0.2, 1.06));
+  const tacheM = wm(new THREE.BoxGeometry(0.5, 0.1, 0.12), 0.95);
+  const hatBand = wm(new THREE.CylinderGeometry(1.0, 1.02, 0.16, 4).rotateY(Math.PI / 4).scale(1, 1, 1.06), 0.6);
+  const skirt = wm(new THREE.CylinderGeometry(1.02, 1.18, 1.9, 14, 1, true).translate(0, -0.95, 0), 0.9);
+  if (skirt) (skirt.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  const bonShell = wm(new THREE.SphereGeometry(0.82, 16, 10, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72).scale(1, 1.08, 1.1), 0.9);
+  if (bonShell) (bonShell.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  const bonRim = wm(new THREE.TorusGeometry(0.8, 0.14, 6, 18, Math.PI * 1.25).rotateZ(-Math.PI * 0.125).scale(1.08, 1.12, 1), 0.9);
+  if (west) {
+    const BOOTS = ["#3a2418", "#5a3a22", "#1e1a18", "#6a4a2e"], BELTS = ["#2a1a10", "#3a2a1e", "#4a3424"], VESTS = ["#3a2a22", "#5a4a3a", "#2a2a34", "#6a5038", "#4a3a5a", "#7a6a5a"];
+    const KER = ["#b8282a", "#2a4a8a", "#c88a2a", "#3a6a4a"], SKIRTS = ["#6a4a6a", "#4a5a7a", "#7a4a3a", "#5a6a4a", "#8a6a5a"], BON = ["#f2e8d8", "#e8d8b8", "#d8c8e0", "#c8d8e8"];
+    const pick = (a: string[], w: { i: number }, k: number) => a[Math.floor(H(w, k) * a.length)];
+    const col = new THREE.Color();
+    who.forEach((w, i) => {
+      const boot = pick(BOOTS, w, 11); bootL!.setColorAt(i, col.set(boot)); bootR!.setColorAt(i, col.set(boot));
+      beltM!.setColorAt(i, col.set(pick(BELTS, w, 12))); buckle!.setColorAt(i, col.set("#c8a850"));
+      const v = pick(VESTS, w, 13); vestL!.setColorAt(i, col.set(v)); vestR!.setColorAt(i, col.set(v)); vestBack!.setColorAt(i, col.set(v));
+      const kc = pick(KER, w, 14); kerch!.setColorAt(i, col.set(kc)); kerchBand!.setColorAt(i, col.set(kc));
+      tacheM!.setColorAt(i, col.set(HAIRS[Math.floor(H(w, 15) * 3)]));
+      hatBand!.setColorAt(i, col.set(pick(BELTS, w, 16)));
+      skirt!.setColorAt(i, col.set(pick(SKIRTS, w, 17)));
+      const bc = pick(BON, w, 18); bonShell!.setColorAt(i, col.set(bc)); bonRim!.setColorAt(i, col.set(bc));
+    });
+  }
   const c = new THREE.Color();
   who.forEach((w, i) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
@@ -279,15 +329,33 @@ export const buildCrowd = (spec: CrowdSpec) => {
         const g = Math.max(0, Math.sin(t * (0.5 + h * 0.4) + h * 9)) ** 3 * (0.6 + h * 0.6);
         up = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h < 0.5 ? g : 0); upR = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h >= 0.5 ? g : 0);
       }
-      base.makeRotationY(yaw).setPosition(x, bob, z);
+      base.makeRotationY(yaw).setPosition(x, bob + (spec.lift ?? 0), z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
-      put(torsos[w.style], w.tslot, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
+      put(torsos[w.style], w.tslot, 0, 3, 0);
+      if (hatted[w.i]) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 4.72, 0); // the hat covers the hair cap
+      if (hatBrim && hatCrown) {
+        if (hatted[w.i]) { put(hatBrim, w.i, 0, 3.96 + 0.94, 0.04); put(hatCrown, w.i, 0, 3.96 + 0.94, -0.02); } // brim at the brow, crown over the head top
+        else { hatBrim.setMatrixAt(w.i, ZERO); hatCrown.setMatrixAt(w.i, ZERO); }
+      }
+      if (west) {
+        const on = (im: THREE.InstancedMesh | null, cond: boolean, x: number, y: number, z: number, rx = 0) => { if (!im) return; if (cond) put(im, w.i, x, y, z, rx); else im.setMatrixAt(w.i, ZERO); };
+        const wmn = woman[w.i];
+        on(bootL, !wmn, 0.5, 2, 0, -swing); on(bootR, !wmn, -0.5, 2, 0, swing);
+        on(beltM, !wmn, 0, 2.12, 0); on(buckle, !wmn, 0, 2.12, 0.54);
+        on(vestL, vest[w.i], 0.68, 3.0, 0.53); on(vestR, vest[w.i], -0.68, 3.0, 0.53); on(vestBack, vest[w.i], 0, 3.0, -0.53);
+        on(kerch, kerchief[w.i], 0, 3.85, 0.55); on(kerchBand, kerchief[w.i], 0, 3.98, 0);
+        on(tacheM, tache[w.i], 0, 3.96 + 0.37, 0.6);
+        on(hatBand, hatted[w.i], 0, 3.96 + 1.06, -0.02);
+        on(skirt, wmn, 0, 2.05, 0);
+        on(bonShell, bonnetOn[w.i], 0, 3.96 + 0.66, -0.02); on(bonRim, bonnetOn[w.i], 0, 3.96 + 0.62, 0.42);
+      }
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const hd = heads[who.indexOf(w)];
       local.makeTranslation(0, 3.96, 0); hd.m.matrixAutoUpdate = false; hd.m.matrix.multiplyMatrices(base, local);
     }
-    for (const im of [legL, legR, ...torsos, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [legL, legR, ...torsos, armL, armR, hair, ...(hatBrim && hatCrown ? [hatBrim, hatCrown] : [])]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [bootL, bootR, beltM, buckle, vestL, vestR, vestBack, kerch, kerchBand, tacheM, hatBand, skirt, bonShell, bonRim]) if (im) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     heads.forEach((hd, j) => {
       const face = faces[hd.seq[Math.floor((k + hd.off) / hd.hold) % hd.seq.length]];
