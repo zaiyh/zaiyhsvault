@@ -4,7 +4,8 @@
 //   item fields: kind, pos [x, y, z] (y = height of the base: 0 on the ground, about 2.8 on a table), yaw (degrees), scale,
 //     color / color2 (main and second colour where a kind uses them), lights (cars: headlights and tail lights on),
 //     plate (food: served on a plate), keys [{ f, pos: [x, z] or [x, y, z], yaw? }] to move it (cars and bikes roll their
-//     wheels by the distance travelled and turn to face the way they go unless a yaw is given).
+//     wheels by the distance travelled and turn to face the way they go unless a yaw is given), spin (degrees a frame
+//     of tumbling about x), tilt (degrees about z), lay (lie flat, face up), text (for "sign").
 //   Food can also be held: actor "prop": "item", "item": { "kind": "iceCream" } (it stays upright in the right hand).
 // Sizes are set against the avatar (5 studs tall): a sedan is about 11 long and 4.4 tall, a bike wheel 2 across;
 // food is toy-sized (about 2.5x real) so it reads on camera.
@@ -13,7 +14,7 @@ import { vfx } from "../vfx";
 import { rng } from "../core/rng";
 
 type V3 = [number, number, number];
-type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number; wide?: boolean; len?: number };
+type Opts = { color?: string; color2?: string; lights?: boolean; plate?: boolean; seed?: number; wide?: boolean; len?: number; text?: string };
 
 // ---------------------------------------------------------------- kit
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -24,7 +25,7 @@ const M = (color: string, rough = 0.7, metal = 0, glow = 0) => {
 };
 const add = <T extends THREE.Mesh>(g: THREE.Object3D, o: T, pos: V3, rot: V3 = [0, 0, 0]) => { o.position.set(...pos); o.rotation.set(...rot); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
 /** box by centre */
-const B = (g: THREE.Object3D, size: V3, m: THREE.Material, pos: V3, rot: V3 = [0, 0, 0]) => add(g, new THREE.Mesh(new THREE.BoxGeometry(...size), m), pos, rot);
+const B = (g: THREE.Object3D, size: V3, m: THREE.Material | THREE.Material[], pos: V3, rot: V3 = [0, 0, 0]) => add(g, new THREE.Mesh(new THREE.BoxGeometry(...size), m), pos, rot);
 const C = (g: THREE.Object3D, r0: number, r1: number, h: number, m: THREE.Material, pos: V3, rot: V3 = [0, 0, 0], seg = 16) => add(g, new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m), pos, rot);
 const S = (g: THREE.Object3D, r: number, m: THREE.Material, pos: V3, scale: V3 = [1, 1, 1], seg = 14) => { const o = add(g, new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.max(6, seg >> 1)), m), pos); o.scale.set(...scale); return o; };
 const tube = (g: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Material) => {
@@ -402,6 +403,48 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     C(g, 0.12, 0.16, 0.42, M("#e8f0f4", 0.1), [1.6, top + 0.21, 0.65]); for (let k = 0; k < 5; k++) { tube(g, [1.6, top + 0.4, 0.65], [1.6 + (r() - 0.5) * 0.4, top + 0.85, 0.65 + (r() - 0.5) * 0.3], 0.02, M("#3a8a3a")); S(g, 0.09, M(["#f2d84a", "#e86a8a", "#f8f4ec"][k % 3], 0.7), [1.6 + (r() - 0.5) * 0.45, top + 0.88 + r() * 0.1, 0.65 + (r() - 0.5) * 0.3], [1, 1, 1], 8); }   // vase
     B(g, [0.5, 0.05, 0.5], M("#f2d8e0", 0.9), [-0.95, top + 0.05, 0.55], [0, 0.3, 0]); B(g, [0.5, 0.04, 0.25], M("#e8c8d4", 0.9), [-0.95, top + 0.09, 0.5], [0, 0.3, 0]);   // napkin
   },
+  // ---- Wild West pack (added 2026-12-05, "sheriff"); toy scale like the food
+  /** a smartphone, screen lit (color = case, color2 = screen glow); stands on its edge, screen to +z */
+  phone: (g, o) => {
+    B(g, [0.62, 1.2, 0.1], M(o.color ?? "#1e1e24", 0.35, 0.3), [0, 0.6, 0]);
+    const scr = canvasTex(64, 128, (c) => { const gr = c.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, o.color2 ?? "#5ac8f0"); gr.addColorStop(1, "#8a5ae8"); c.fillStyle = gr; c.fillRect(0, 0, 64, 128);
+      c.fillStyle = "#ffffff"; c.font = "bold 22px sans-serif"; c.textAlign = "center"; c.fillText("7:00", 32, 44); c.beginPath(); c.arc(32, 86, 14, 0, Math.PI * 2); c.fill(); c.fillStyle = "#e84a4a"; c.beginPath(); c.arc(32, 86, 9, 0, Math.PI * 2); c.fill(); });
+    const sm = new THREE.MeshStandardMaterial({ map: scr, emissive: new THREE.Color("#ffffff"), emissiveMap: scr, emissiveIntensity: 0.9, roughness: 0.2 });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(0.54, 1.08), sm), [0, 0.6, 0.052]);
+  },
+  /** the same phone with a dead, black screen (and a tiny empty battery) */
+  deadPhone: (g, o) => {
+    B(g, [0.62, 1.2, 0.1], M(o.color ?? "#1e1e24", 0.35, 0.3), [0, 0.6, 0]);
+    B(g, [0.54, 1.08, 0.01], M("#060608", 0.08, 0.2), [0, 0.6, 0.052]);
+    B(g, [0.16, 0.08, 0.012], M("#c83a3a", 0.5), [0, 0.6, 0.058]); B(g, [0.03, 0.04, 0.012], M("#c83a3a", 0.5), [0.095, 0.6, 0.058]);
+  },
+  /** a grape juice box with a straw */
+  juiceBox: (g, o) => {
+    const lab = canvasTex(64, 96, (c) => { c.fillStyle = o.color ?? "#7a3ac8"; c.fillRect(0, 0, 64, 96); c.fillStyle = "#f2f0ea"; c.fillRect(6, 30, 52, 34);
+      c.fillStyle = "#5a2a9a"; for (const [x, y] of [[24, 42], [34, 42], [44, 42], [29, 52], [39, 52], [34, 61]]) { c.beginPath(); c.arc(x - 2, y - 4, 5, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = "#4a9a3a"; c.fillRect(30, 30, 4, 6); });
+    const lm = new THREE.MeshStandardMaterial({ map: lab, roughness: 0.6 }), side = M(o.color ?? "#7a3ac8", 0.6);
+    B(g, [0.62, 0.95, 0.42], [side, side, M("#e8e4dc", 0.6), side, lm, lm], [0, 0.48, 0]);
+    const straw = C(g, 0.035, 0.035, 0.6, M("#f2f2f2", 0.4), [0.16, 1.15, 0.05]); straw.rotation.z = -0.25;
+  },
+  /** a wooden barrel; color2 = hoops. Its lid is a separate kind (barrelLid) so it can lift */
+  barrel: (g, o) => {
+    const wood = M(o.color ?? "#8a5a32", 0.85), hoop = M(o.color2 ?? "#3a3432", 0.5, 0.5);
+    C(g, 1.25, 1.25, 3.2, wood, [0, 1.6, 0], [0, 0, 0], 18); C(g, 1.38, 1.38, 1.4, wood, [0, 1.6, 0], [0, 0, 0], 18);
+    for (const y of [0.35, 1.05, 2.15, 2.85]) C(g, y > 0.6 && y < 2.6 ? 1.41 : 1.28, y > 0.6 && y < 2.6 ? 1.41 : 1.28, 0.14, hoop, [0, y, 0], [0, 0, 0], 18);
+    C(g, 1.12, 1.12, 0.06, M("#1a120c", 0.9), [0, 3.17, 0], [0, 0, 0], 18); // dark inside, seen when the lid is off
+    for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; B(g, [0.04, 3.1, 0.06], M(shade(o.color ?? "#8a5a32", 0.6), 0.9), [Math.sin(a) * 1.3, 1.6, Math.cos(a) * 1.3], [0, a, 0]); } // stave lines
+  },
+  barrelLid: (g, o) => { C(g, 1.22, 1.22, 0.16, M(o.color ?? "#7a4a2a", 0.85), [0, 0.08, 0], [0, 0, 0], 18); B(g, [0.24, 0.12, 0.5], M("#3a3432", 0.5, 0.5), [0, 0.2, 0]); },
+  /** a plank sign with painted text (text); color = board, color2 = paint */
+  sign: (g, o) => {
+    const w = o.len ?? 6, t = canvasTex(512, 128, (c) => { c.fillStyle = o.color ?? "#c8a878"; c.fillRect(0, 0, 512, 128); c.strokeStyle = "rgba(0,0,0,0.25)"; for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(0, i * 43); c.lineTo(512, i * 43); c.stroke(); }
+      c.fillStyle = o.color2 ?? "#2a1a10"; c.textAlign = "center"; c.textBaseline = "middle"; let sz = 84; c.font = `bold ${sz}px Georgia, serif`; const tx = o.text ?? "SHERIFF";
+      while (c.measureText(tx).width > 470) { sz -= 4; c.font = `bold ${sz}px Georgia, serif`; } c.fillText(tx, 256, 68); });
+    B(g, [w, w / 4, 0.14], [M(o.color ?? "#c8a878"), M(o.color ?? "#c8a878"), M(o.color ?? "#c8a878"), M(o.color ?? "#c8a878"), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }), M(o.color ?? "#c8a878")], [0, w / 8, 0]);
+  },
+  /** a paint pot with a brush */
+  paintPot: (g, o) => { C(g, 0.35, 0.32, 0.5, M("#8a8a90", 0.4, 0.5), [0, 0.25, 0]); C(g, 0.3, 0.3, 0.02, M(o.color ?? "#2a1a10", 0.3), [0, 0.5, 0]); B(g, [0.08, 0.9, 0.08], M("#a8784a"), [0.12, 0.8, 0], [0, 0, -0.3]); },
   table: (g, o) => { const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.4], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.55, 0.3], wood, [sx * 3.2, 1.28, sz * 1.4]);
     if (o.color2) { const cl = canvasTex(64, 64, (c) => { c.fillStyle = "#f6f2ea"; c.fillRect(0, 0, 64, 64); c.fillStyle = o.color2!; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) c.fillRect(i * 8, j * 8, 8, 8); }); cl.wrapS = cl.wrapT = THREE.RepeatWrapping; cl.repeat.set(3, 1.5);
       B(g, [7.3, 0.04, 3.7], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.82, 0]); for (const sz of [-1, 1]) B(g, [7.3, 0.7, 0.04], new THREE.MeshStandardMaterial({ map: cl, roughness: 0.9 }), [0, 2.48, sz * 1.85]); } },
@@ -410,7 +453,7 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
 export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES), things: Object.keys(FURNITURE) };
 const ALL = { ...FOOD, ...CARS, ...BIKES, ...FURNITURE };
 
-export function buildObject(kind: string, o: Opts = {}, seed = 1) {
+export function buildObject(kind: string, o: Opts = {}, seed = 1): THREE.Group {
   const make = ALL[kind];
   if (!make) throw new Error(`objects: unknown kind "${kind}". Known: ${Object.keys(ALL).join(", ")}`);
   const g = new THREE.Group();
@@ -441,7 +484,10 @@ vfx.add("objects", (p, seed) => {
   const root = new THREE.Group();
   const movers: ((f: number) => void)[] = [];
   ((p.items ?? []) as any[]).forEach((it, i) => {
-    const g = buildObject(it.kind, { color: it.color, color2: it.color2, lights: it.lights, plate: it.plate, len: it.len }, seed * 13 + i * 977 + (it.seed ?? 0));
+    const g = buildObject(it.kind, { color: it.color, color2: it.color2, lights: it.lights, plate: it.plate, len: it.len, text: it.text }, seed * 13 + i * 977 + (it.seed ?? 0));
+    if (it.spin) movers.push((f) => { g.rotation.x = THREE.MathUtils.degToRad(it.spin * f); }); // tumbling (degrees a frame), e.g. a thrown juice box
+    if (it.tilt !== undefined) g.rotation.z = THREE.MathUtils.degToRad(it.tilt);
+    if (it.lay) g.rotation.x = -Math.PI / 2; // lying flat on its back (a phone face up on the ground)
     addCargo(g, it.cargo, seed * 17 + i * 31);
     const holder = new THREE.Group(); holder.add(g); root.add(holder);
     holder.scale.setScalar(it.scale ?? 1);

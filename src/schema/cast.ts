@@ -148,6 +148,8 @@ const jewelry = z.object({
   hatBand: z.object({ color: hex, gem: hex.optional() }).strict().optional(),
   /** a five-point sheriff's star pinned on the left of the chest (added 2026-12-05, "sheriff") */
   star: hex.optional(),
+  /** juice splattered over the chest, with drips (added 2026-12-05, "sheriff": Bart "shot" with grape juice) */
+  splat: hex.optional(),
 }).strict();
 
 export const characterDef = z.object({

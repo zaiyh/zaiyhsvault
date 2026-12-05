@@ -1,0 +1,562 @@
+[
+ {
+  "n": 1,
+  "id": "01_hook",
+  "t": 0,
+  "dur": 1.67,
+  "line": "I woke up in a Wild West town",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, whip-in, push-in 34 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_1881",
+  "t": 1.67,
+  "dur": 1.2,
+  "line": "in 1881,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "very wide, push-in 19 %"
+ },
+ {
+  "n": 3,
+  "id": "03_phone",
+  "t": 2.87,
+  "dur": 1.27,
+  "line": "holding nothing but my phone",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 4,
+  "id": "04_juice",
+  "t": 4.13,
+  "dur": 1.17,
+  "line": "and a juice box.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 5,
+  "id": "05_windows",
+  "t": 5.3,
+  "dur": 1,
+  "line": "Every window had a",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 6,
+  "id": "06_pressed",
+  "t": 6.3,
+  "dur": 1.33,
+  "line": "face pressed against it.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 13 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_end",
+  "t": 7.63,
+  "dur": 1.13,
+  "line": "At the end of the street stood",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "wide, push-in 27 %"
+ },
+ {
+  "n": 8,
+  "id": "08_boots",
+  "t": 8.77,
+  "dur": 1.1,
+  "line": "Big Boots Bart,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 16 %, shake"
+ },
+ {
+  "n": 9,
+  "id": "09_meanest",
+  "t": 9.87,
+  "dur": 1.53,
+  "line": "the meanest outlaw in Texas.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 10,
+  "id": "10_somehow",
+  "t": 11.4,
+  "dur": 1.47,
+  "line": "And somehow, I was standing",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 11,
+  "id": "11_shouldbe",
+  "t": 12.87,
+  "dur": 1.9,
+  "line": "exactly where the sheriff should be.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 12,
+  "id": "12_realsheriff",
+  "t": 14.77,
+  "dur": 1,
+  "line": "The real sheriff was",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, whip-in"
+ },
+ {
+  "n": 13,
+  "id": "13_barrel",
+  "t": 15.77,
+  "dur": 0.9,
+  "line": "hiding in a barrel.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 14,
+  "id": "14_naturally",
+  "t": 16.67,
+  "dur": 0.8,
+  "line": "So, naturally,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 15,
+  "id": "15_tiptoe",
+  "t": 17.47,
+  "dur": 1.53,
+  "line": "I tried to tiptoe away.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 16,
+  "id": "16_tripped",
+  "t": 19,
+  "dur": 1.27,
+  "line": "I tripped on my shoelace,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 15 %, shake"
+ },
+ {
+  "n": 17,
+  "id": "17_slid",
+  "t": 20.27,
+  "dur": 1.33,
+  "line": "my phone slid across the dirt",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, pan/whip"
+ },
+ {
+  "n": 18,
+  "id": "18_hisboots",
+  "t": 21.6,
+  "dur": 0.8,
+  "line": "to his boots,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 19,
+  "id": "19_alarm",
+  "t": 22.4,
+  "dur": 0.73,
+  "line": "and then my",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 20,
+  "id": "20_wentoff",
+  "t": 23.13,
+  "dur": 0.77,
+  "line": "alarm went off.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 21 %, shake"
+ },
+ {
+  "n": 21,
+  "id": "21_ringtone",
+  "t": 23.9,
+  "dur": 2,
+  "line": "Bart had never heard a ringtone,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 22,
+  "id": "22_froze",
+  "t": 25.9,
+  "dur": 0.77,
+  "line": "so he froze.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tarnation",
+  "t": 26.67,
+  "dur": 1.57,
+  "line": "\"What in tarnation is that?\"",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 24,
+  "id": "24_panicked",
+  "t": 28.23,
+  "dur": 0.7,
+  "line": "I panicked.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, whip-in, push-in 51 %"
+ },
+ {
+  "n": 25,
+  "id": "25_robotbird",
+  "t": 28.93,
+  "dur": 1.07,
+  "line": "\"That's my robot bird.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 26,
+  "id": "26_sleep",
+  "t": 30,
+  "dur": 1.07,
+  "line": "It knows where you sleep.\"",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 27,
+  "id": "27_pistol",
+  "t": 31.07,
+  "dur": 1.23,
+  "line": "He reached for his pistol,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 28,
+  "id": "28_immediately",
+  "t": 32.3,
+  "dur": 0.7,
+  "line": "so I immediately",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 29,
+  "id": "29_threw",
+  "t": 33,
+  "dur": 1.37,
+  "line": "threw my juice box.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 68 %"
+ },
+ {
+  "n": 30,
+  "id": "30_hit",
+  "t": 34.37,
+  "dur": 1.4,
+  "line": "It accidentally hit him in the chest",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 17 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_burst",
+  "t": 35.77,
+  "dur": 2.13,
+  "line": "and burst purple all over his shirt.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 32,
+  "id": "32_lookeddown",
+  "t": 37.9,
+  "dur": 0.73,
+  "line": "Bart looked down",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 33,
+  "id": "33_screamed",
+  "t": 38.63,
+  "dur": 0.9,
+  "line": "and screamed.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_grape",
+  "t": 39.53,
+  "dur": 1.37,
+  "line": "\"He shot me with grape!\"",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 35,
+  "id": "35_trough",
+  "t": 40.9,
+  "dur": 1.9,
+  "line": "He fell backwards into the horse trough.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, pull-back x1.2, rising, shake"
+ },
+ {
+  "n": 36,
+  "id": "36_bolted",
+  "t": 42.8,
+  "dur": 1.4,
+  "line": "Suddenly his horse bolted,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 37,
+  "id": "37_gang",
+  "t": 44.2,
+  "dur": 2.07,
+  "line": "and his whole gang chased it out of town.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, pull-back x1.4"
+ },
+ {
+  "n": 38,
+  "id": "38_silence",
+  "t": 46.27,
+  "dur": 0.83,
+  "line": "Silence.",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 39,
+  "id": "39_then",
+  "t": 47.1,
+  "dur": 0.97,
+  "line": "Then the barrel",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 40,
+  "id": "40_creaked",
+  "t": 48.07,
+  "dur": 1.47,
+  "line": "slowly creaked open.",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 41,
+  "id": "41_climbed",
+  "t": 49.53,
+  "dur": 1.17,
+  "line": "The old sheriff climbed out",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 42,
+  "id": "42_pinned",
+  "t": 50.7,
+  "dur": 0.67,
+  "line": "and pinned his",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 43,
+  "id": "43_star",
+  "t": 51.37,
+  "dur": 1.07,
+  "line": "star on my hoodie.",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_kid",
+  "t": 52.43,
+  "dur": 1.33,
+  "line": "\"Kid, you beat Bart with a",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 45,
+  "id": "45_birddrink",
+  "t": 53.77,
+  "dur": 1.07,
+  "line": "bird and a drink.",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 46,
+  "id": "46_yours",
+  "t": 54.83,
+  "dur": 1.13,
+  "line": "This town is yours.\"",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 47,
+  "id": "47_twelve",
+  "t": 55.97,
+  "dur": 1.23,
+  "line": "I tried to tell him I'm twelve,",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 48,
+  "id": "48_sneeze",
+  "t": 57.2,
+  "dur": 1.73,
+  "line": "and that horses make me sneeze.",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "medium, push-in 10 %, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_nobody",
+  "t": 58.93,
+  "dur": 0.63,
+  "line": "Nobody listened,",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 50,
+  "id": "50_painting",
+  "t": 59.57,
+  "dur": 1.03,
+  "line": "because they were already",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 51,
+  "id": "51_myname",
+  "t": 60.6,
+  "dur": 1.43,
+  "line": "painting my name on the jail.",
+  "look": "GOLDEN_HOUR",
+  "set": "westTown",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 52,
+  "id": "52_morning",
+  "t": 62.03,
+  "dur": 0.57,
+  "line": "The next morning,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 53,
+  "id": "53_outlaws",
+  "t": 62.6,
+  "dur": 1.77,
+  "line": "three more outlaws rode in,",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 54,
+  "id": "54_thatshow",
+  "t": 64.37,
+  "dur": 0.6,
+  "line": "and that's how a",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 55,
+  "id": "55_deadphone",
+  "t": 64.97,
+  "dur": 1.1,
+  "line": "kid with a dead phone",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up"
+ },
+ {
+  "n": 56,
+  "id": "56_became",
+  "t": 66.07,
+  "dur": 1.8,
+  "line": "became the...",
+  "look": "WEST_DAY",
+  "set": "westTown",
+  "camera": "close-up, push-in 13 %"
+ }
+]

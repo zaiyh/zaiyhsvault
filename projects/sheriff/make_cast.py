@@ -68,6 +68,12 @@ cast = {
              "outfit": {"torso": {"kind": "denim", "color": "#7a5a3a", "collar": "#e8dcc8", "inner": "#6a8a9a"}, "sleeves": {"color": "#7a5a3a"}, "legs": L("#3a4a5a", "jeans", "#5a3a22", "boot")},
              "gear": {"cowboyHat": {"color": "#e8dcc0", "band": "#3a2418"}, "scarf": "#2a5a8a", "belt": "#3a2418"}, "face": {"brows": "thick"}},
 }
+import copy
+cast["mestar"] = copy.deepcopy(cast["me"]); cast["mestar"].setdefault("jewelry", {})["star"] = "#e8c040"   # after the sheriff pins his star on the hoodie
+cast["bartgrape"] = copy.deepcopy(cast["bart"]); cast["bartgrape"].setdefault("jewelry", {})["splat"] = "#6a1a8a"   # after the juice box bursts on him
+for k, coat, mane in (("gang1h", "#8a5a32", "#3a2214"), ("gang2h", "#c8b8a0", "#6a5a4a"), ("gang3h", "#4a3a30", "#1a1410")):   # the outlaws' horses
+    cast[k] = copy.deepcopy(cast["horse"]); cast[k].update({"coat": coat, "mane": mane, "muzzle": coat, "blaze": None, "socks": None})
+    cast[k] = {a: b for a, b in cast[k].items() if b is not None}
 json.dump(cast, open(os.path.join(HERE, "cast.json"), "w"), indent=1)
 for name, keys in (("sheet_main", ["me", "bart", "sheriff", "horse"]), ("sheet_support", ["gang1", "gang2", "gang3", "shopkeep", "barber"]),
                    ("sheet_town", ["preacher", "banker", "prospector", "townswoman", "farmkid", "cowboy"])):

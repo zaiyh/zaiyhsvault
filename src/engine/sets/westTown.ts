@@ -177,7 +177,7 @@ const building = (p: THREE.Object3D, b: Bld, night: boolean, seed: number) => {
   }
   if (b.name === "BARBER") { // a striped pole
     const c2 = mk(64, 256); for (let i = -8; i < 16; i++) { c2.g.fillStyle = i % 2 ? "#c82a22" : "#f2f0ea"; c2.g.beginPath(); c2.g.moveTo(0, i * 24); c2.g.lineTo(64, i * 24 + 40); c2.g.lineTo(64, i * 24 + 64); c2.g.lineTo(0, i * 24 + 24); c2.g.fill(); }
-    cyl(g, 0.22, 0.22, 2.6, new THREE.MeshStandardMaterial({ map: tex(c2.c), roughness: 0.4 }), b.w / 2 - 0.8, 1.2, 0.6);
+    cyl(g, 0.22, 0.22, 2.6, new THREE.MeshStandardMaterial({ map: tex(c2.c), roughness: 0.4 }), b.w / 2 - 0.8, 1.2, 0.18);
   }
   if (b.name === "SHERIFF") { // a tin star painted on the front
     const st = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.38 : 0.9; i ? st.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : st.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
@@ -201,8 +201,8 @@ const boardwalk = (p: THREE.Object3D, x0: number, x1: number, depth: number, see
   for (let x = x0 + 1.5; x <= x1 - 1; x += 6) {
     cyl(p, 0.18, 0.2, 6.8, M("#6a5038", 0.9), x, 0.6, depth - 0.3, 8);
     if (r() < 0.4) { // a lantern hanging from the post
-      box(p, 0.7, 0.08, 0.08, iron, x, 6.2, depth - 0.3 - 0.35, Math.PI / 2);
-      box(p, 0.36, 0.5, 0.36, lamp, x, 5.6, depth - 0.65); box(p, 0.42, 0.08, 0.42, iron, x, 6.1, depth - 0.65);
+      box(p, 0.7, 0.08, 0.08, iron, x, 6.2, depth - 0.3 + 0.35, Math.PI / 2); // hangs out over the street, clear of hats on the boardwalk
+      box(p, 0.36, 0.5, 0.36, lamp, x, 5.6, depth + 0.05); box(p, 0.42, 0.08, 0.42, iron, x, 6.1, depth + 0.05);
     } else if (r() < 0.45) { // a small shingle sign hanging under the awning, edge-on to the street
       const t = SH[k++ % SH.length];
       const sg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 2.4), [M("#3a2a1e"), M("#3a2a1e"), M("#3a2a1e"), M("#3a2a1e"), signMat(t, "#e8dcc0", "#3a1a10", 2.4, 0.9), signMat(t, "#e8dcc0", "#3a1a10", 2.4, 0.9)]);
@@ -478,8 +478,8 @@ export const buildWestTown = (scene: THREE.Scene, p: WestTownParams) => {
   if (p.nearRow !== false) row(13, true, [ROW[5], ROW[7], ROW[1], ROW[8], ROW[0], ROW[6], ROW[2]], s * 5);
   // street dressing (keep the actors' area, x -8..8 and z -8..8, clear)
   const d = (x: number, z: number) => Math.abs(x) > 9 || Math.abs(z) > 8.5;
-  for (const [x, z] of [[-14, -8.6], [-12.4, -8.4], [11, -8.5], [20, -8.4], [-22, 8.6], [15, 8.5], [16.6, 8.7]] as const) if (d(x, z)) barrel(root, x, z, r, r() * 3);
-  for (const [x, z, sz] of [[-17, -8.6, 1.6], [-18.2, -8.2, 1.1], [24, 8.6, 1.5], [9.6, 8.7, 1.2]] as const) crate(root, x, z, sz, r() * 0.5, Math.floor(r() * 99));
+  for (const [x, z] of [[-14, -7.9], [-12.4, -7.8], [11, -7.9], [20, -7.8], [-22, 7.9], [15, 7.9], [16.6, 8.0]] as const) if (d(x, z)) barrel(root, x, z, r, r() * 3);
+  for (const [x, z, sz] of [[-17, -8.0, 1.6], [-18.2, -7.7, 1.1], [24, 8.0, 1.5], [9.6, 8.0, 1.2]] as const) crate(root, x, z, sz, r() * 0.5, Math.floor(r() * 99));
   for (const [x, z] of [[-6, -8.2], [26, -8.2], [-28, 8.2], [4, 8.2]] as const) hitchRail(root, x, z, 4);
   if (p.trough !== false) trough(root, 6, -7.4);
   wagonWheel(root, 13.5, -8.8, 0.1);

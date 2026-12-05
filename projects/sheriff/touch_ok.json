@@ -1,0 +1,52 @@
+{
+ "13_barrel": [
+  [
+   "sheriff",
+   "barrel"
+  ]
+ ],
+ "30_hit": [
+  [
+   "bart",
+   "juiceBox"
+  ]
+ ],
+ "35_trough": [
+  [
+   "bart",
+   "set"
+  ]
+ ],
+ "40_creaked": [
+  [
+   "sheriff",
+   "barrel"
+  ]
+ ],
+ "41_climbed": [
+  [
+   "sheriff",
+   "barrel"
+  ]
+ ],
+ "42_pinned": [
+  [
+   "sheriff",
+   "me"
+  ]
+ ],
+ "53_outlaws": [
+  [
+   "gang1",
+   "gang1h"
+  ],
+  [
+   "gang2",
+   "gang2h"
+  ],
+  [
+   "gang3",
+   "gang3h"
+  ]
+ ]
+}

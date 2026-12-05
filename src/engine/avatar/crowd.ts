@@ -239,7 +239,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const kerchBand = wm(new THREE.BoxGeometry(1.5, 0.2, 1.06));
   const tacheM = wm(new THREE.BoxGeometry(0.5, 0.1, 0.12), 0.95);
   const hatBand = wm(new THREE.CylinderGeometry(1.0, 1.02, 0.16, 4).rotateY(Math.PI / 4).scale(1, 1, 1.06), 0.6);
-  const skirt = wm(new THREE.CylinderGeometry(1.08, 1.45, 1.9, 14, 1, true).translate(0, -0.95, 0), 0.9);
+  const skirt = wm(new THREE.CylinderGeometry(1.02, 1.18, 1.9, 14, 1, true).translate(0, -0.95, 0), 0.9);
   if (skirt) (skirt.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
   const bonShell = wm(new THREE.SphereGeometry(0.82, 16, 10, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72).scale(1, 1.08, 1.1), 0.9);
   if (bonShell) (bonShell.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;

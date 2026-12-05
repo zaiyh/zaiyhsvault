@@ -1,0 +1,18 @@
+{
+ "alarm_ring": {
+  "query": "phone alarm ringtone beeping",
+  "where": "alarm, wentoff, ringtone"
+ },
+ "horse_whinny": {
+  "query": "horse neigh whinny",
+  "where": "bolted, sneeze"
+ },
+ "horse_gallop": {
+  "query": "horse gallop dirt",
+  "where": "bolted, outlaws"
+ },
+ "desert_wind": {
+  "query": "desert wind ambience",
+  "where": "every street shot, under the voice"
+ }
+}
