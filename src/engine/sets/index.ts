@@ -63,4 +63,4 @@ sets.add("oldTown", (scene, p, seed) => buildOldTown(scene, { seed: 31, ...(p as
 
 // added 2026-12-05 (sheriff): a Wild West main street (see westTown.ts); setParams { night, nearRow, mesas, trough, clouds }
 import { buildWestTown, type WestTownParams } from "./westTown";
-sets.add("westTown", (scene, p, seed) => buildWestTown(scene, { seed: 41, ...(p as WestTownParams) }));
+sets.add("westTown", (scene, p) => buildWestTown(scene, { seed: 41, ...(p as WestTownParams) }));

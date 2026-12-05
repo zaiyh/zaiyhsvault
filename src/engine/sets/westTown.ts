@@ -4,12 +4,16 @@
 // row facing +Z, the near row facing -Z, so both reverse angles show a dressed street. Buildings carry painted signs
 // (SALOON, JAIL, SHERIFF, BANK ...). Dressing: hitching rails, barrels, crates, wagon wheels, a water trough, cacti,
 // a water tower and windmill, and red mesas in the distance on every side.
-// Params: night (lit windows, no clouds), seed, nearRow (default true: the row of buildings at +Z), mesas (default true),
+// Params: night (lit windows, no clouds), seed, tumbleweeds (rolling, see RollingWeed), nearRow (default true: the row of buildings at +Z), mesas (default true),
 // trough (default true: the water trough by the jail at x 6, z -7.4), clouds (default 5).
 import * as THREE from "three";
 import { makeRng, type Rng } from "../tex/pocRng";
+import { Horse } from "../avatar/horse";
+import type { Vfx } from "../vfx";
 
-export type WestTownParams = { night?: boolean; seed?: number; nearRow?: boolean; mesas?: boolean; trough?: boolean; clouds?: number };
+export type WestTownParams = { night?: boolean; seed?: number; nearRow?: boolean; mesas?: boolean; trough?: boolean; clouds?: number;
+  /** tumbleweeds rolling down the street in this shot (default: two, one each side of the street); [] for none */
+  tumbleweeds?: RollingWeed[] };
 
 const M = (color: string, rough = 0.85, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const shade = (hex: string, k: number) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
@@ -143,6 +147,34 @@ const building = (p: THREE.Object3D, b: Bld, night: boolean, seed: number) => {
     else box(g, doorW, 4.4, 0.12, dm, 0, 0, 0.08);
     cyl(g, 0.09, 0.09, 0.1, M("#c8a040", 0.3, 0.7), doorW / 2 - 0.35, 2.1, 0.2, 8);
   }
+  // on the roof behind the false front: a stovepipe or a brick chimney
+  if (r() < 0.7) { cyl(g, 0.22, 0.22, 2.4, M("#2a2a2e", 0.5, 0.5), (r() - 0.5) * b.w * 0.6, bodyH, -4 - r() * 5, 8); cyl(g, 0.34, 0.34, 0.3, M("#2a2a2e", 0.5, 0.5), 0, 0, 0).visible = false; }
+  else box(g, 1.0, 2.2, 1.0, M("#8a4a3a", 0.95), (r() - 0.5) * b.w * 0.6, bodyH, -6);
+  // a balcony with a railing on two-storey buildings (saloon, hotel, bank)
+  if (b.storeys === 2) {
+    const wood = M(shade(b.trim, 0.85), 0.85);
+    box(g, b.w - 0.6, 0.25, 2.2, planks("#7a5a3e", seed + 9, false, [b.w / 4, 0.6]), 0, 6.75, 1.1);
+    box(g, b.w - 0.6, 0.15, 0.15, wood, 0, 7.95, 2.15);
+    for (let x = -b.w / 2 + 0.6; x <= b.w / 2 - 0.5; x += 0.55) box(g, 0.08, 1.1, 0.08, wood, x, 7.0, 2.15);
+  }
+  // wanted posters and notices pasted beside the door
+  const poster = (x: number, y: number, rot: number, kind: number) => {
+    const P = mk(128, 180); P.g.fillStyle = kind ? "#e8dcb8" : "#efe4c4"; P.g.fillRect(0, 0, 128, 180);
+    P.g.fillStyle = "#2a1a10"; P.g.textAlign = "center"; P.g.font = "bold 26px Georgia, serif"; P.g.fillText(kind ? "NOTICE" : "WANTED", 64, 30);
+    if (!kind) { P.g.fillStyle = "#6a5a48"; P.g.fillRect(30, 44, 68, 70); P.g.fillStyle = "#2a1a10"; P.g.fillRect(44, 60, 40, 40); P.g.font = "bold 20px Georgia, serif"; P.g.fillText("$500", 64, 146); }
+    else for (let i = 0; i < 8; i++) P.g.fillRect(16, 50 + i * 14, 96 - (i % 3) * 14, 4);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.26), new THREE.MeshStandardMaterial({ map: tex(P.c), roughness: 0.9 }));
+    m.position.set(x, y, 0.12); m.rotation.z = rot; g.add(m);
+  };
+  if (r() < 0.8) poster(doorW / 2 + 0.9, 2.6, (r() - 0.5) * 0.15, 0);
+  if (r() < 0.5) poster(doorW / 2 + 1.95, 2.4, (r() - 0.5) * 0.15, 1);
+  if (b.name === "BANK" || b.name === "HOTEL") { // a flag on a pole above the false front
+    cyl(g, 0.06, 0.06, 4, M("#d8d4c8", 0.5, 0.3), b.w / 2 - 0.6, b.h, -0.2, 6);
+    const F = mk(96, 64); for (let i = 0; i < 7; i++) { F.g.fillStyle = i % 2 ? "#f2efe8" : "#b8282a"; F.g.fillRect(0, i * 9.2, 96, 9.2); } F.g.fillStyle = "#2a3a7a"; F.g.fillRect(0, 0, 42, 37);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.4, 6, 1), new THREE.MeshStandardMaterial({ map: tex(F.c), roughness: 0.9, side: THREE.DoubleSide }));
+    const pos = fl.geometry.attributes.position; for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 2.2) * 0.15);
+    fl.position.set(b.w / 2 - 0.6 - 1.1, b.h + 3.2, -0.2); g.add(fl);
+  }
   if (b.name === "BARBER") { // a striped pole
     const c2 = mk(64, 256); for (let i = -8; i < 16; i++) { c2.g.fillStyle = i % 2 ? "#c82a22" : "#f2f0ea"; c2.g.beginPath(); c2.g.moveTo(0, i * 24); c2.g.lineTo(64, i * 24 + 40); c2.g.lineTo(64, i * 24 + 64); c2.g.lineTo(0, i * 24 + 24); c2.g.fill(); }
     cyl(g, 0.22, 0.22, 2.6, new THREE.MeshStandardMaterial({ map: tex(c2.c), roughness: 0.4 }), b.w / 2 - 0.8, 1.2, 0.6);
@@ -162,7 +194,22 @@ const boardwalk = (p: THREE.Object3D, x0: number, x1: number, depth: number, see
   box(p, w, 0.5, 0.25, M("#4a3828", 0.9), cx, 0.05, depth - 0.05); // fascia board (shadowed)
   const awning = planks("#6a5038", seed + 2, false, [w / 4, 1]);
   const a = box(p, w, 0.2, depth + 0.6, awning, cx, 7.2, depth / 2 + 0.1); a.rotation.x = 0.1;
-  for (let x = x0 + 1.5; x <= x1 - 1; x += 6) cyl(p, 0.18, 0.2, 6.8, M("#6a5038", 0.9), x, 0.6, depth - 0.3, 8);
+  const lamp = new THREE.MeshStandardMaterial({ color: "#ffd890", emissive: new THREE.Color("#ffb050"), emissiveIntensity: 0.6, roughness: 0.3 });
+  const iron = M("#2a2622", 0.5, 0.5), r = makeRng(seed + 3);
+  const SH = ["ROOMS", "BATHS 25c", "FEED", "GUNS", "DRY GOODS", "ASSAY", "DENTIST", "LAND OFFICE"];
+  let k = 0;
+  for (let x = x0 + 1.5; x <= x1 - 1; x += 6) {
+    cyl(p, 0.18, 0.2, 6.8, M("#6a5038", 0.9), x, 0.6, depth - 0.3, 8);
+    if (r() < 0.4) { // a lantern hanging from the post
+      box(p, 0.7, 0.08, 0.08, iron, x, 6.2, depth - 0.3 - 0.35, Math.PI / 2);
+      box(p, 0.36, 0.5, 0.36, lamp, x, 5.6, depth - 0.65); box(p, 0.42, 0.08, 0.42, iron, x, 6.1, depth - 0.65);
+    } else if (r() < 0.45) { // a small shingle sign hanging under the awning, edge-on to the street
+      const t = SH[k++ % SH.length];
+      const sg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 2.4), [M("#3a2a1e"), M("#3a2a1e"), M("#3a2a1e"), M("#3a2a1e"), signMat(t, "#e8dcc0", "#3a1a10", 2.4, 0.9), signMat(t, "#e8dcc0", "#3a1a10", 2.4, 0.9)]);
+      sg.rotation.y = Math.PI / 2; sg.position.set(x + 1.6, 5.6, depth - 0.4); sg.castShadow = true; p.add(sg);
+      for (const sx of [-1, 1]) box(p, 0.04, 0.6, 0.04, iron, x + 1.6 + sx * 1.0, 6.05, depth - 0.4);
+    }
+  }
 };
 
 // ---------------------------------------------------------------- dressing
@@ -210,8 +257,24 @@ const cactus = (p: THREE.Object3D, x: number, z: number, s: number, r: Rng) => {
 };
 const tumbleweed = (p: THREE.Object3D, x: number, z: number, r: Rng) => {
   const g = new THREE.Group(); g.position.set(x, 0.7, z); p.add(g);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 0), M("#8a7048", 1)); core.castShadow = true; g.add(core);
   const m = M("#a08458", 1);
-  for (let i = 0; i < 26; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.55 + r() * 0.2, 0.025, 4, 12), m); t.rotation.set(r() * 3, r() * 3, r() * 3); g.add(t); }
+  for (let i = 0; i < 26; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.55 + r() * 0.2, 0.025, 4, 12), m); t.rotation.set(r() * 3, r() * 3, r() * 3); t.castShadow = true; g.add(t); }
+  return g;
+};
+/** a tumbleweed that rolls down the street on the wind: along X at `speed` studs a frame, hopping now and then.
+ *  Lanes default to the edges of the street (z -7.6 and +7.4) so they pass behind and in front of the actors, not through them. */
+export type RollingWeed = { z: number; x0: number; speed?: number; size?: number };
+const rolling = (p: THREE.Object3D, w: RollingWeed, r: Rng): Vfx => {
+  const g = tumbleweed(p, w.x0, w.z, r), s = w.size ?? 1, v = w.speed ?? 0.14, ph = r() * 10;
+  g.scale.setScalar(s);
+  return { object: g, update: (f) => {
+    const x = w.x0 + v * f;
+    const hop = Math.abs(Math.sin((f + ph * 10) * 0.09)) * 0.9 * s * (0.6 + 0.4 * Math.sin(f * 0.031 + ph));
+    g.position.set(x, 0.7 * s + hop, w.z + Math.sin(f * 0.05 + ph) * 0.3);
+    g.rotation.z = -x / (0.7 * s); // rolls as it travels
+    g.rotation.y = ph;
+  } };
 };
 const waterTower = (p: THREE.Object3D, x: number, z: number) => {
   const m = M("#6a5038", 0.9);
@@ -228,27 +291,113 @@ const windmill = (p: THREE.Object3D, x: number, z: number) => {
   box(p, 0.2, 0.2, 3, m, x, 16.4, z - 1.2);
   box(p, 0.06, 1.8, 2.4, M("#b8b4a8", 0.6, 0.3), x, 15.6, z - 2.8);
 };
-/** red mesas and buttes on the horizon: stacked boxes with stripes of rock */
-const mesas = (p: THREE.Object3D, night: boolean, r: Rng) => {
+/** the desert all round: scrub, rocks and low dunes near town, red mesas with talus slopes in the middle distance,
+ *  and a blue mountain range on the horizon */
+const rockTex = (r: Rng, night: boolean) => {
   const S = 512, { c, g } = mk(S, S);
-  const bands = ["#b85a3a", "#c87048", "#a84a32", "#d08458", "#9a4a30"];
-  for (let y = 0; y < S; y += 24 + Math.floor(r() * 30)) { g.fillStyle = bands[Math.floor(r() * bands.length)]; g.fillRect(0, y, S, 60); }
-  for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(60,20,10,${0.1 + r() * 0.2})`; g.fillRect(r() * S, r() * S, 2, 10 + r() * 50); }
-  const rock = new THREE.MeshStandardMaterial({ map: tex(c, [3, 1]), roughness: 1, color: night ? "#6a6a90" : "#ffffff" });
-  const ring = [
-    ...Array.from({ length: 9 }, (_, i) => [-180 + i * 45 + r() * 20, -150 - r() * 60] as const),
-    ...Array.from({ length: 9 }, (_, i) => [-180 + i * 45 + r() * 20, 150 + r() * 60] as const),
-    ...Array.from({ length: 4 }, (_, i) => [-230 - r() * 30, -120 + i * 80] as const),
-    ...Array.from({ length: 4 }, (_, i) => [230 + r() * 30, -120 + i * 80] as const),
-  ];
-  for (const [x, z] of ring) {
-    const w = 30 + r() * 50, h = 18 + r() * 30, d = 20 + r() * 25;
-    box(p, w, h, d, rock, x, -1, z, r() * 0.6);
-    box(p, w * 0.7, h * 0.25, d * 0.7, rock, x + (r() - 0.5) * 6, h - 1, z, r() * 0.6);
-    if (r() < 0.4) box(p, w * 0.25, h * 0.8, d * 0.3, rock, x + w * 0.6, -1, z + (r() - 0.5) * 10); // a butte
+  const bands = ["#b8583a", "#c86c44", "#a4462e", "#d4865a", "#984230", "#c27850"];
+  let y = 0; while (y < S) {
+    const h = 10 + Math.floor(r() * 46); g.fillStyle = bands[Math.floor(r() * bands.length)];
+    g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= S; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + y) * 5 + (r() - 0.5) * 4);
+    for (let x = S; x >= 0; x -= 32) g.lineTo(x, y + h + Math.sin(x * 0.02 + y + h) * 5); g.closePath(); g.fill(); y += h;
   }
-  const desert = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), M(night ? "#5a5060" : "#c8a070", 1));
-  desert.rotation.x = -Math.PI / 2; desert.position.y = -0.05; desert.receiveShadow = true; p.add(desert);
+  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(50,18,8,${0.08 + r() * 0.2})`; g.fillRect(r() * S, r() * S, 2 + r() * 3, 20 + r() * 90); } // vertical erosion streaks
+  for (let i = 0; i < 200; i++) { g.fillStyle = `rgba(255,220,180,${0.05 + r() * 0.1})`; g.fillRect(r() * S, r() * S, 3, 10 + r() * 40); }
+  return new THREE.MeshStandardMaterial({ map: tex(c, [2, 1]), roughness: 1, color: night ? "#6a6a90" : "#ffffff", flatShading: true });
+};
+const mesa = (p: THREE.Object3D, x: number, z: number, w: number, h: number, d: number, rock: THREE.Material, scree: THREE.Material, r: Rng) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = r() * Math.PI; p.add(g);
+  // a cliff: a slightly tapered block, a cap rock, then a scree slope round the base
+  const cliff = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.48, w * 0.55, h, 7, 1), rock); cliff.position.y = h * 0.62; cliff.scale.z = d / w; g.add(cliff);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.5, w * 0.48, h * 0.12, 7, 1), rock); cap.position.y = h * 1.17; cap.scale.z = d / w; g.add(cap);
+  const talus = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.56, w * 0.85, h * 0.4, 9, 1), scree); talus.position.y = h * 0.2; talus.scale.z = d / w; g.add(talus);
+  if (r() < 0.5) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.07, w * 0.12, h * 1.1, 6), rock); sp.position.set(w * 0.75, h * 0.55, 0); g.add(sp); } // a spire
+};
+const desert = (p: THREE.Object3D, night: boolean, r: Rng, withMesas: boolean) => {
+  const S = 1024, { c, g } = mk(S, S);
+  g.fillStyle = "#c89a68"; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 160; i++) { const x = r() * S, y = r() * S, rad = 40 + r() * 160, gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, r() < 0.5 ? "rgba(150,90,50,0.25)" : "rgba(230,200,150,0.25)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  speck(g, S, S, r, 20000, 0.1);
+  const sand = new THREE.MeshStandardMaterial({ map: tex(c, [12, 12]), roughness: 1, color: night ? "#7a7090" : "#ffffff" });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), sand); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; ground.receiveShadow = true; p.add(ground);
+  // low dunes and rises beyond the buildings
+  const dune = M(night ? "#5a5068" : "#c8955e", 1);
+  for (let i = 0; i < 40; i++) {
+    const a = r() * Math.PI * 2, rad = 60 + r() * 70, x = Math.cos(a) * rad * 1.4, z = Math.sin(a) * rad;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(10 + r() * 14, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), dune); m.scale.y = 0.18 + r() * 0.15; m.position.set(x, -0.5, z); m.receiveShadow = true; p.add(m);
+  }
+  // sagebrush and rocks scattered around town
+  const brush = [M("#7a8a4a", 1), M("#8a8a5a", 1), M("#6a7a44", 1)], stone = M("#8a6a52", 0.95);
+  for (let i = 0; i < 160; i++) {
+    const x = (r() - 0.5) * 300, z = (r() < 0.5 ? -1 : 1) * (28 + r() * 90);
+    if (r() < 0.7) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8 + r() * 1.0, 0), brush[i % 3]); b.position.set(x, 0.4, z); b.scale.y = 0.6; b.castShadow = true; p.add(b); }
+    else { const s2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + r() * 1.6, 0), stone); s2.position.set(x, 0.3, z); s2.rotation.set(r(), r(), r()); s2.castShadow = true; p.add(s2); }
+  }
+  if (!withMesas) return;
+  const rock = rockTex(r, night), scree = M(night ? "#5a4a5a" : "#b06a44", 1);
+  // middle distance: a ring of mesas, nearer down the street ends so both ends of the street have a backdrop
+  const spots: [number, number][] = [[-190, -30], [-210, 50], [-170, 120], [190, -40], [180, 60], [210, 140], [-80, -190], [20, -215], [110, -195], [-60, 200], [60, 215], [150, 180], [-150, -150], [160, -150]];
+  for (const [x, z] of spots) mesa(p, x + (r() - 0.5) * 20, z + (r() - 0.5) * 20, 55 + r() * 45, 16 + r() * 16, 30 + r() * 25, rock, scree, r);
+  // the far range: big pale-blue peaks (the fog does the rest)
+  const range = M(night ? "#3a3a5a" : "#8a8ab8", 1);
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2 + r() * 0.1, rad = 330 + r() * 40;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(70 + r() * 50, 35 + r() * 40, 9), range); m.position.set(Math.cos(a) * rad, 10, Math.sin(a) * rad); m.rotation.y = r() * 3; m.scale.z = 0.5; p.add(m);
+  }
+};
+/** a whitewashed church with a bell tower, closing one end of the street */
+const church = (p: THREE.Object3D, x: number, z: number, night: boolean) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.PI / 2; p.add(g);
+  const wall = planks("#e8e0d0", 501, true, [3, 3]), roof = M("#5a3a2a", 0.9);
+  box(g, 12, 9, 18, wall, 0, 0, -6);
+  const gable = new THREE.Mesh(new THREE.CylinderGeometry(0, 8.6, 5, 4, 1), roof); gable.rotation.y = Math.PI / 4; gable.scale.set(1, 1, 1.5); gable.position.set(0, 11.5, -6); g.add(gable);
+  box(g, 4.4, 16, 4.4, wall, 0, 0, 3.4);
+  box(g, 5, 0.4, 5, M("#e8e0d0"), 0, 16, 3.4);
+  box(g, 3.8, 3.2, 3.8, wall, 0, 16.4, 3.4);
+  box(g, 2, 2.2, 3.9, M("#1a1410"), 0, 16.8, 3.4); box(g, 3.9, 2.2, 2, M("#1a1410"), 0, 16.8, 3.4); // belfry openings
+  const steeple = new THREE.Mesh(new THREE.ConeGeometry(2.9, 7, 4), roof); steeple.rotation.y = Math.PI / 4; steeple.position.set(0, 23.1, 3.4); g.add(steeple);
+  box(g, 0.2, 1.8, 0.2, M("#d8b048", 0.4, 0.6), 0, 26.6, 3.4); box(g, 1.0, 0.2, 0.2, M("#d8b048", 0.4, 0.6), 0, 27.6, 3.4);
+  box(g, 2.6, 5, 0.3, planks("#6a3a22", 502, true, [0.6, 1]), 0, 0, 5.62);
+  for (const sx of [-1, 1]) box(g, 1.4, 3.2, 0.2, new THREE.MeshStandardMaterial({ color: night ? "#ffcf7a" : "#3a5a8a", emissive: new THREE.Color(night ? "#ffb050" : "#000000"), emissiveIntensity: night ? 1 : 0 }), sx * 4, 4, 3.05);
+};
+/** a corral with a rail fence and a stable (horses tied inside), closing the other end of the street */
+const corral = (p: THREE.Object3D, x: number, z: number, r: Rng) => {
+  const rail = M("#7a5a3e", 0.9);
+  const W = 22, D = 16;
+  for (let i = 0; i <= W; i += 2.75) for (const zz of [-D / 2, D / 2]) cyl(p, 0.18, 0.2, 3.2, rail, x - W / 2 + i, 0, z + zz, 6);
+  for (let i = 0; i <= D; i += 2.66) for (const xx of [-W / 2, W / 2]) cyl(p, 0.18, 0.2, 3.2, rail, x + xx, 0, z - D / 2 + i, 6);
+  for (const y of [1.2, 2.5]) {
+    for (const zz of [-D / 2, D / 2]) box(p, W, 0.2, 0.15, rail, x, y, z + zz);
+    for (const xx of [-W / 2, W / 2]) box(p, 0.15, 0.2, D, rail, x + xx, y, z);
+  }
+  // the stable: a red barn behind the corral
+  const barn = planks("#8a3a2a", 601, true, [3, 2]);
+  box(p, 16, 8, 12, barn, x + W / 2 + 9, 0, z - 2);
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0, 9.5, 5, 4, 1), M("#4a3a32", 0.9)); roof.rotation.y = Math.PI / 4; roof.scale.set(1.15, 1, 0.85); roof.position.set(x + W / 2 + 9, 10.5, z - 2); p.add(roof);
+  box(p, 0.3, 5.6, 5, M("#f2efe8"), x + W / 2 + 0.85, 0, z - 2);
+  // horses in the corral
+  const coats = ["#8a5a32", "#c8a070", "#5a3a22", "#d8d0c0"];
+  for (let i = 0; i < 3; i++) {
+    const h = new Horse({ species: "horse", coat: coats[i], blaze: r() < 0.5 ? "#f2efe8" : undefined, socks: r() < 0.4 ? "#f2efe8" : undefined });
+    h.root.position.set(x - 6 + i * 6, 0, z + (r() - 0.5) * 6); h.root.rotation.y = r() * Math.PI * 2; h.root.traverse((o) => { o.castShadow = true; }); p.add(h.root);
+  }
+  // a hay pile and a covered wagon by the gate
+  const hay = M("#d8b85a", 1);
+  for (let i = 0; i < 4; i++) box(p, 2.2, 1.2, 1.4, hay, x - W / 2 - 3, i < 3 ? 0 : 1.2, z - 4 + (i % 3) * 1.5);
+};
+const coveredWagon = (p: THREE.Object3D, x: number, z: number, ry: number) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  box(g, 3.2, 1.4, 8, planks("#7a5a3a", 701, false, [1, 2]), 0, 1.6, 0);
+  for (let i = 0; i < 4; i++) { const hoop = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 1.9, 16, 1, true, -Math.PI / 2, Math.PI), M("#efe8d6", 0.95)); hoop.rotation.z = Math.PI / 2; hoop.rotation.y = 0; hoop.position.set(0, 3.0, -3 + i * 2); (hoop.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; hoop.rotation.set(0, 0, 0); hoop.rotateX(Math.PI / 2); hoop.rotateY(Math.PI / 2); g.add(hoop); }
+  for (const zz of [-2.8, 2.8]) for (const sx of [-1, 1]) wagonWheel(g, sx * 1.75, zz, Math.PI / 2 + 0.0);
+  box(g, 0.2, 0.2, 4, M("#5a3a22"), 0, 1.0, 6);
+};
+/** telegraph poles along the road out of town */
+const telegraph = (p: THREE.Object3D, from: number, to: number, z: number) => {
+  const m = M("#6a5040", 0.9), wire = M("#1a1a1a", 0.6);
+  const xs: number[] = []; for (let x = from; x <= to; x += 22) xs.push(x);
+  for (const x of xs) { cyl(p, 0.2, 0.25, 11, m, x, 0, z, 6); box(p, 2.4, 0.2, 0.2, m, x, 10, z); }
+  for (let i = 0; i < xs.length - 1; i++) for (const dx of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 22, 3), wire); w.rotation.z = Math.PI / 2; w.position.set(xs[i] + 11, 10.1, z + dx * 0); w.position.z = z; w.position.y = 10.25; p.add(w); }
 };
 const clouds = (p: THREE.Object3D, n: number, r: Rng) => {
   const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: new THREE.Color("#fff4e8"), emissiveIntensity: 0.25 });
@@ -282,11 +431,25 @@ export const buildWestTown = (scene: THREE.Scene, p: WestTownParams) => {
   if (p.trough !== false) trough(root, 6, -7.4);
   wagonWheel(root, 13.5, -8.8, 0.1);
   wagonWheel(root, -9.5, 8.9, Math.PI);
-  for (const [x, z] of [[-38, -5], [34, 4], [-50, 3]] as const) tumbleweed(root, x, z, r);
+  for (const [x, z] of [[-38, -8.4], [34, 8.4], [-50, 8.6]] as const) tumbleweed(root, x, z, r);
   // the street ends open to the desert on both sides: cacti, a water tower and a windmill
-  for (const [x, z, sc] of [[-68, -6, 1.2], [-74, 7, 0.9], [70, -3, 1.1], [80, 9, 1.3], [-90, 15, 1.0], [95, -14, 1.2]] as const) cactus(root, x, z, sc, r);
+  for (const [x, z, sc] of [[-62, -14, 1.2], [-60, 16, 0.9], [62, 14, 1.1], [100, 9, 1.3], [-90, 15, 1.0], [95, -24, 1.2], [-110, -30, 1.4], [40, 40, 1.1], [-30, -45, 1.2], [20, 48, 0.9]] as const) cactus(root, x, z, sc, r);
   waterTower(root, 44, -30);
   windmill(root, -52, -34);
-  if (p.mesas !== false) mesas(root, night, r);
+  // sheds and outhouses behind both rows, so gaps between the fronts show more town, not empty desert
+  for (let i = 0; i < 14; i++) {
+    const side = i % 2 ? 1 : -1, x = -45 + (i / 14) * 90 + r() * 4, z = side * (30 + r() * 8), w = 5 + r() * 5, h = 4 + r() * 4;
+    box(root, w, h, 5 + r() * 4, planks(["#7a5a3e", "#8a6a48", "#6a4a30"][i % 3], 300 + i, true, [w / 4, h / 4]), x, 0, z, r() * 0.3);
+    const rf = box(root, w + 0.6, 0.3, 6 + r() * 3, M("#4a3a2e", 0.9), x, h, z, r() * 0.3); rf.rotation.x = side * 0.15;
+  }
+  // both ends of the street are closed with something to look at: the church west, the corral and barn east
+  church(root, -72, 0, night);
+  corral(root, 74, -2, r);
+  coveredWagon(root, 58, 12, 0.3);
+  telegraph(root, -200, -80, 20);
+  telegraph(root, 90, 220, -20);
+  desert(root, night, r, p.mesas !== false);
   if (!night) clouds(root, p.clouds ?? 5, r);
+  const weeds = p.tumbleweeds ?? [{ z: -7.6, x0: -16, speed: 0.15, size: 1.3 }, { z: 7.4, x0: -30, speed: 0.12, size: 1.1 }];
+  return weeds.map((w) => rolling(root, w, makeRng(s + Math.round(w.x0 * 7 + w.z * 13))));
 };
