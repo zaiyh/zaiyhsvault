@@ -112,6 +112,7 @@ export const shotSpec = z.object({
   actors: z.array(actorSpec),
   camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
     /** slow, smooth hand-held drift (degrees of sway, speed 1 = a gentle breath; 0.3 to 0.8 deg reads as filmed by hand) */
+    sway: z.object({ ampDeg: z.number(), period: z.number().optional(), phase: z.number().optional() }).strict().optional(),
     handheld: z.object({ ampDeg: z.number(), speed: z.number().optional() }).strict().optional() }).strict(),
   /** practical lights placed in the set: lamps, candles, windows, rim lights. Moody looks rely on them for contrast */
   lights: z.array(z.object({

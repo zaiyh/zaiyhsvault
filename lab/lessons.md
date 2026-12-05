@@ -205,3 +205,9 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   splat, crowd palette "west" (hats, vests, kerchiefs, skirts and bonnets), objects phone / deadPhone / juiceBox /
   barrel / barrelLid / sign / paintPot with spin, tilt and lay, and a quicker, more fluid runLeaning (period 10, arms
   pumping behind the back, body bob; stride 5.0).
+
+## Pirate (2026-12-05)
+- On a ship deck, keep cameras inside the bulwarks (|z| <= 4.2) and off the masts; outside them the shrouds and ratlines fill the frame. make_story.py `keep_on_deck` does this.
+- The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
+- Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
+- Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.

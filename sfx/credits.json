@@ -452,5 +452,126 @@
   "kind": "oneshot",
   "seconds": 1.2,
   "check": "event stands 110 dB above the quiet parts, at 0.59 s"
+ },
+ "sea_waves": {
+  "title": "Harbor Ambience 2",
+  "creator": "cliftonmcarlson",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/cliftonmcarlson/sounds/254130",
+  "source": "freesound",
+  "query": "ocean waves boat",
+  "kind": "loop",
+  "seconds": 17.99,
+  "check": "loudness spread 1.0 dB"
+ },
+ "ship_creak": {
+  "title": "Creaking Wooden Floor",
+  "creator": "DBlover",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DBlover/sounds/478667",
+  "source": "freesound",
+  "query": "wooden ship creaking",
+  "kind": "loop",
+  "seconds": 14.74,
+  "check": "loudness spread 2.1 dB"
+ },
+ "seagulls": {
+  "title": "Seagulls",
+  "creator": "NachtmahrTV",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NachtmahrTV/sounds/553235",
+  "source": "freesound",
+  "query": "seagulls",
+  "kind": "loop",
+  "seconds": 11.42,
+  "check": "loudness spread 2.0 dB"
+ },
+ "cannon_fire": {
+  "title": "Cannon1.wav",
+  "creator": "Isaac200000",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Isaac200000/sounds/184650",
+  "source": "freesound",
+  "query": "cannon fire",
+  "kind": "oneshot",
+  "seconds": 1.47,
+  "check": "event stands 35 dB above the quiet parts, at 0.00 s"
+ },
+ "water_splash": {
+  "title": "WATRSpls_Big Ice Piece Drop On Water In The Woods_Jaku5.wav",
+  "creator": "jakubp.jp",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jakubp.jp/sounds/560886",
+  "source": "freesound",
+  "query": "big water splash",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 104 dB above the quiet parts, at 1.06 s"
+ },
+ "sail_flap": {
+  "title": "RAH_Flapping_Fabric_1.flac",
+  "creator": "narfnarfsillywilly",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/narfnarfsillywilly/sounds/57278",
+  "source": "freesound",
+  "query": "sail flapping wind",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 51 dB above the quiet parts, at 10.17 s"
+ },
+ "balloon_inflate": {
+  "title": "Balloon-Inflate-01.wav",
+  "creator": "Gniffelbaf",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Gniffelbaf/sounds/82130",
+  "source": "freesound",
+  "query": "balloon inflating",
+  "kind": "oneshot",
+  "seconds": 1.4,
+  "check": "event stands 69 dB above the quiet parts, at 0.21 s"
+ },
+ "sea_rush": {
+  "title": "back of ferry boat.wav",
+  "creator": "mrmayo",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/mrmayo/sounds/74916",
+  "source": "freesound",
+  "query": "boat wake water",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.1 dB"
+ },
+ "wheel_spin": {
+  "title": "Ratchet Wrench Avg Speed Multiple",
+  "creator": "Rudmer_Rotteveel",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591524",
+  "source": "freesound",
+  "query": "ratchet",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 57 dB above the quiet parts, at 2.36 s"
+ },
+ "vomit": {
+  "title": "Gagging / Vomit / Throwing up",
+  "creator": "Breviceps",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Breviceps/sounds/446001",
+  "source": "freesound",
+  "query": "vomit",
+  "kind": "oneshot",
+  "seconds": 0.58,
+  "check": "event stands 54 dB above the quiet parts, at 1.38 s"
+ },
+ "telescope_clang": {
+  "title": "ANI Big Pipe Hit",
+  "creator": "ani_music",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ani_music/sounds/244983",
+  "source": "freesound",
+  "query": "metal pipe drop",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 61 dB above the quiet parts, at 0.00 s"
  }
 }

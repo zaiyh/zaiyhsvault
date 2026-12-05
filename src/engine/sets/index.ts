@@ -64,3 +64,7 @@ sets.add("oldTown", (scene, p, seed) => buildOldTown(scene, { seed: 31, ...(p as
 // added 2026-12-05 (sheriff): a Wild West main street (see westTown.ts); setParams { night, nearRow, mesas, trough, clouds }
 import { buildWestTown, type WestTownParams } from "./westTown";
 sets.add("westTown", (scene, p) => buildWestTown(scene, { seed: 41, ...(p as WestTownParams) }));
+
+// added 2026-12-05 (pirate): a three-masted ship on an open, moving sea (see pirateShip.ts); setParams { hero, ships, sails, wheel, sea, flag, flagArt, splashes }
+import { buildPirateShip, type PirateShipParams } from "./pirateShip";
+sets.add("pirateShip", (scene, p) => buildPirateShip(scene, { seed: 61, ...(p as PirateShipParams) }));

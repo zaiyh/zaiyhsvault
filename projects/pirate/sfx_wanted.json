@@ -1,0 +1,104 @@
+[
+ {
+  "name": "sea_waves",
+  "query": "ocean waves boat",
+  "kind": "loop",
+  "min": 8,
+  "max": 300,
+  "avoid": [
+   "music"
+  ]
+ },
+ {
+  "name": "ship_creak",
+  "query": "wooden ship creaking",
+  "kind": "loop",
+  "min": 4,
+  "max": 300,
+  "avoid": [
+   "music"
+  ]
+ },
+ {
+  "name": "seagulls",
+  "query": "seagulls",
+  "kind": "loop",
+  "min": 4,
+  "max": 200,
+  "avoid": [
+   "music"
+  ]
+ },
+ {
+  "name": "cannon_fire",
+  "query": "cannon fire",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 2.5,
+  "avoid": [
+   "sci-fi",
+   "laser",
+   "scifi"
+  ]
+ },
+ {
+  "name": "water_splash",
+  "query": "big water splash",
+  "kind": "oneshot",
+  "min": 0.4,
+  "max": 10,
+  "keep": 2.0
+ },
+ {
+  "name": "sail_flap",
+  "query": "sail flapping wind",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 30,
+  "keep": 2.0
+ },
+ {
+  "name": "sea_rush",
+  "query": "boat wake water",
+  "kind": "loop",
+  "min": 3,
+  "max": 200,
+  "avoid": [
+   "music",
+   "engine"
+  ]
+ },
+ {
+  "name": "wheel_spin",
+  "query": "ratchet",
+  "kind": "oneshot",
+  "min": 0.4,
+  "max": 10,
+  "keep": 1.5
+ },
+ {
+  "name": "balloon_inflate",
+  "query": "balloon inflating",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 1.4
+ },
+ {
+  "name": "vomit",
+  "query": "vomit",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 8,
+  "keep": 1.2
+ },
+ {
+  "name": "telescope_clang",
+  "query": "metal pipe drop",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 6,
+  "keep": 1.0
+ }
+]

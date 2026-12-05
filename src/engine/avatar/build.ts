@@ -84,7 +84,7 @@ export class Avatar {
       const hair = buildHair(def.hair.style, def.hair.color);
       // under a cowboy hat: drop every lock that sits wholly above the brim (the hat covers it), and press the rest
       // down so nothing pokes through the crown or floats between the head and the brim (added 2026-12-05, sheriff)
-      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet) {
+      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat) {
         hair.updateMatrixWorld(true);
         const drop: THREE.Object3D[] = [];
         hair.traverse((o) => {

@@ -73,6 +73,9 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   squeeze: { eyes: "squint", brows: "angry", mouth: "grit" },
   proud: { eyes: "lines", brows: "raised", mouth: "grin" },
   awkward: { eyes: "open", brows: "sad", mouth: "lopsided", fx: ["sweat"], look: [-0.03, 0] },
+  // added 2026-12-05 ("pirate"): a hard, unsmiling resting face (the swordsman)
+  stern: { eyes: "halfLid", brows: "flat", mouth: "dash" },
+  sternTalk: { eyes: "halfLid", brows: "flat", mouth: "smallD" },
 };
 
 const INK = "#0b0b0b", TEAR = "#8fd0ff", TEAR_D = "#4aa4e8", PINK = "#e88aa0";

@@ -1,0 +1,512 @@
+[
+ {
+  "n": 1,
+  "id": "01_hook",
+  "t": 0,
+  "dur": 1.37,
+  "line": "I woke up on a pirate ship",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, whip-in, pull-back x1.2, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_1715",
+  "t": 1.37,
+  "dur": 1.37,
+  "line": "in 1715,",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 17 %"
+ },
+ {
+  "n": 3,
+  "id": "03_goggles",
+  "t": 2.73,
+  "dur": 1.3,
+  "line": "still wearing my swimming goggles",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 4,
+  "id": "04_float",
+  "t": 4.03,
+  "dur": 1.53,
+  "line": "and a pink flamingo float.",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 5,
+  "id": "05_tipped",
+  "t": 5.57,
+  "dur": 1.77,
+  "line": "The deck tipped left, then right,",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 6,
+  "id": "06_stomach",
+  "t": 7.33,
+  "dur": 1.43,
+  "line": "and my stomach went with it.",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 7,
+  "id": "07_across",
+  "t": 8.77,
+  "dur": 1.77,
+  "line": "Across the water, a navy warship",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 4 %"
+ },
+ {
+  "n": 8,
+  "id": "08_hatches",
+  "t": 10.53,
+  "dur": 2.23,
+  "line": "was opening every cannon hatch at once.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide"
+ },
+ {
+  "n": 9,
+  "id": "09_staring",
+  "t": 12.77,
+  "dur": 1.6,
+  "line": "The pirates were all staring at their",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 10,
+  "id": "10_gristle",
+  "t": 14.37,
+  "dur": 1.3,
+  "line": "captain, Old Gristle.",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 20 %, shake"
+ },
+ {
+  "n": 11,
+  "id": "11_staringme",
+  "t": 15.67,
+  "dur": 1.8,
+  "line": "Old Gristle was staring at me.",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 12,
+  "id": "12_whoareyou",
+  "t": 17.47,
+  "dur": 0.83,
+  "line": "\"Who are you?\"",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 13,
+  "id": "13_explain",
+  "t": 18.3,
+  "dur": 1.13,
+  "line": "Before I could explain,",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 14,
+  "id": "14_threwup",
+  "t": 19.43,
+  "dur": 1.37,
+  "line": "I threw up on his boots.",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 15,
+  "id": "15_naturally",
+  "t": 20.8,
+  "dur": 1.2,
+  "line": "So, naturally,",
+  "look": "DAY_FAIR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 16,
+  "id": "16_wheel",
+  "t": 22,
+  "dur": 1.63,
+  "line": "I grabbed the big wheel to stay standing.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 17,
+  "id": "17_spun",
+  "t": 23.63,
+  "dur": 1.1,
+  "line": "It spun,",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 18,
+  "id": "18_swung",
+  "t": 24.73,
+  "dur": 1.33,
+  "line": "the ship swung sideways,",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 5 %"
+ },
+ {
+  "n": 19,
+  "id": "19_splash",
+  "t": 26.07,
+  "dur": 2.17,
+  "line": "and a cannonball splashed right where we'd been.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "wide, push-in 13 %, shake"
+ },
+ {
+  "n": 20,
+  "id": "20_gasped",
+  "t": 28.23,
+  "dur": 1.17,
+  "line": "The crew gasped.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 21,
+  "id": "21_steered",
+  "t": 29.4,
+  "dur": 1.53,
+  "line": "\"He steered us out of the fire!\"",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 22,
+  "id": "22_leaned",
+  "t": 30.93,
+  "dur": 1.93,
+  "line": "Then I accidentally leaned on a rope,",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 23,
+  "id": "23_saildrop",
+  "t": 32.87,
+  "dur": 0.93,
+  "line": "and our sail dropped",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "wide, push-in 3 %"
+ },
+ {
+  "n": 24,
+  "id": "24_wind",
+  "t": 33.8,
+  "dur": 1,
+  "line": "and caught the wind.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 11 %"
+ },
+ {
+  "n": 25,
+  "id": "25_shot",
+  "t": 34.8,
+  "dur": 1.07,
+  "line": "We shot forward,",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "wide, push-in 16 %, shake"
+ },
+ {
+  "n": 26,
+  "id": "26_straightat",
+  "t": 35.87,
+  "dur": 1.17,
+  "line": "straight at the warship.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 11 %"
+ },
+ {
+  "n": 27,
+  "id": "27_panicked",
+  "t": 37.03,
+  "dur": 0.73,
+  "line": "I panicked and",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 28,
+  "id": "28_blowing",
+  "t": 37.77,
+  "dur": 1.57,
+  "line": "started blowing up my flamingo,",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 29,
+  "id": "29_harder",
+  "t": 39.33,
+  "dur": 1.1,
+  "line": "harder and harder.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 30,
+  "id": "30_biggerme",
+  "t": 40.43,
+  "dur": 1.63,
+  "line": "Somehow it got bigger than me.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 31,
+  "id": "31_biggersail",
+  "t": 42.07,
+  "dur": 1.37,
+  "line": "Then bigger than the sail.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 10 %, shake"
+ },
+ {
+  "n": 32,
+  "id": "32_navycapt",
+  "t": 43.43,
+  "dur": 1.3,
+  "line": "Suddenly the navy captain",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 33,
+  "id": "33_telescope",
+  "t": 44.73,
+  "dur": 1.33,
+  "line": "looked through his telescope and",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 34,
+  "id": "34_dropped",
+  "t": 46.07,
+  "dur": 0.7,
+  "line": "dropped it.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 35,
+  "id": "35_monster",
+  "t": 46.77,
+  "dur": 1.77,
+  "line": "\"Sea monster! Turn around!\"",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 36,
+  "id": "36_fled",
+  "t": 48.53,
+  "dur": 1.63,
+  "line": "The warship fled so fast",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 9 %"
+ },
+ {
+  "n": 37,
+  "id": "37_flagwater",
+  "t": 50.17,
+  "dur": 1.83,
+  "line": "it left its flag floating in the water.",
+  "look": "DAY_SUN",
+  "set": "pirateShip",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 38,
+  "id": "38_silence",
+  "t": 52,
+  "dur": 1.03,
+  "line": "Silence. Then",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 39,
+  "id": "39_slowly",
+  "t": 53.03,
+  "dur": 1.07,
+  "line": "Old Gristle slowly",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 40,
+  "id": "40_tookoff",
+  "t": 54.1,
+  "dur": 1.07,
+  "line": "took off his hat and",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 41,
+  "id": "41_onmyhead",
+  "t": 55.17,
+  "dur": 1.03,
+  "line": "put it on my head.",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_forty",
+  "t": 56.2,
+  "dur": 1.3,
+  "line": "\"Forty years at sea,",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 43,
+  "id": "43_never",
+  "t": 57.5,
+  "dur": 2.47,
+  "line": "and I've never seen a flamingo win a battle.\"",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 44,
+  "id": "44_seasick",
+  "t": 59.97,
+  "dur": 0.93,
+  "line": "I tried to tell them I",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 45,
+  "id": "45_bathtub",
+  "t": 60.9,
+  "dur": 1.37,
+  "line": "get seasick in the bathtub.",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "close-up"
+ },
+ {
+  "n": 46,
+  "id": "46_nobody",
+  "t": 62.27,
+  "dur": 1.73,
+  "line": "Nobody listened, because they were already",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 47,
+  "id": "47_painting",
+  "t": 64,
+  "dur": 1.97,
+  "line": "painting a pink flamingo on the flag.",
+  "look": "GOLDEN_HOUR",
+  "set": "pirateShip",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 48,
+  "id": "48_night",
+  "t": 65.97,
+  "dur": 1.47,
+  "line": "That night, the navy came back",
+  "look": "NIGHT_MOODY",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 49,
+  "id": "49_sixships",
+  "t": 67.43,
+  "dur": 1.2,
+  "line": "with six more ships,",
+  "look": "NIGHT_MOODY",
+  "set": "pirateShip",
+  "camera": "very wide, push-in 3 %"
+ },
+ {
+  "n": 50,
+  "id": "50_thatshow",
+  "t": 68.63,
+  "dur": 2.23,
+  "line": "and that's how a kid who can't even swim",
+  "look": "NIGHT_MOODY",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 51,
+  "id": "51_became",
+  "t": 70.87,
+  "dur": 2.03,
+  "line": "became the...",
+  "look": "NIGHT_MOODY",
+  "set": "pirateShip",
+  "camera": "close-up, push-in 7 %"
+ }
+]
