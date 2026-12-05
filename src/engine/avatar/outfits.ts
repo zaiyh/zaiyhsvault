@@ -393,6 +393,44 @@ export const torsoFront = (p: TorsoPrint, detail = true) =>
       g.fillStyle = p.badge ?? "#f2c83a"; g.beginPath(); g.arc(0.12 * S, 0.42 * S, 0.06 * S, 0, Math.PI * 2); g.fill(); g.fillStyle = DARK(0.3); g.beginPath(); g.arc(0.12 * S, 0.42 * S, 0.03 * S, 0, Math.PI * 2); g.fill();
       g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0.9 * S, S, 0.1 * S); g.fillStyle = DARK(0.15); for (let x = 0; x < S; x += 8) g.fillRect(x, 0.9 * S, 3, 0.1 * S);
     }
+    if (p.kind === "frockCoat") { // open coat over a waistcoat: braided edges, two rows of brass buttons, a jabot at the neck
+      const br = p.buttons ?? "#d8b048";
+      g.fillStyle = p.inner; g.fillRect(0.3 * S, 0, 0.4 * S, S);                                                    // waistcoat (or bare chest)
+      if (p.bare) { g.strokeStyle = shade(p.inner, 0.82); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.12 * S); g.lineTo(0.5 * S, 0.7 * S); g.moveTo(0.34 * S, 0.3 * S); g.quadraticCurveTo(0.42 * S, 0.36 * S, 0.5 * S, 0.3 * S); g.quadraticCurveTo(0.58 * S, 0.36 * S, 0.66 * S, 0.3 * S); for (const v of [0.46, 0.56]) { g.moveTo(0.42 * S, v * S); g.lineTo(0.58 * S, v * S); } g.stroke(); }
+      else {
+      g.fillStyle = shade(p.inner, 0.8); for (let y = 0; y < S; y += 10) g.fillRect(0.3 * S, y, 0.4 * S, 2);        // brocade grain
+      for (let k = 0; k < 9; k++) { const y = (0.08 + k * 0.1) * S; g.fillStyle = shade(p.inner, 1.25); g.beginPath(); g.arc(0.4 * S, y, 0.02 * S, 0, Math.PI * 2); g.arc(0.6 * S, y + 0.05 * S, 0.02 * S, 0, Math.PI * 2); g.fill(); }
+      for (const v of [0.34, 0.46, 0.58, 0.7]) button(g, 0.5 * S, v * S, 0.016 * S, br);                              // waistcoat buttons
+      g.strokeStyle = DARK(0.3); g.lineWidth = 3; g.beginPath(); g.moveTo(0.5 * S, 0.28 * S); g.lineTo(0.5 * S, 0.8 * S); g.lineTo(0.42 * S, 0.88 * S); g.moveTo(0.5 * S, 0.8 * S); g.lineTo(0.58 * S, 0.88 * S); g.stroke();
+      g.fillStyle = "#f2eee4"; g.beginPath(); g.moveTo(0.4 * S, 0); g.lineTo(0.6 * S, 0); g.lineTo(0.5 * S, 0.3 * S); g.closePath(); g.fill(); // jabot
+      g.strokeStyle = "rgba(120,110,100,0.5)"; g.lineWidth = 2; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo((0.5 - 0.1 + k * 0.012) * S, k * 0.05 * S); g.lineTo((0.5 + 0.1 - k * 0.012) * S, k * 0.05 * S); g.stroke(); }
+      }
+      for (const sx of [-1, 1]) {
+        const e = (0.5 + sx * 0.2) * S;
+        g.fillStyle = p.trim; g.fillRect(e - (sx > 0 ? 0 : 0.045 * S), 0, 0.045 * S, S);                             // braided front edge
+        g.fillStyle = DARK(0.25); for (let y = 0; y < S; y += 12) g.fillRect(e - (sx > 0 ? 0 : 0.045 * S), y, 0.045 * S, 3);
+        for (const v of [0.4, 0.52, 0.64, 0.76]) button(g, e + sx * 0.08 * S, v * S, 0.022 * S, br);                  // coat buttons
+        for (const v of [0.4, 0.52, 0.64, 0.76]) { g.fillStyle = p.trim; g.fillRect(Math.min(e + sx * 0.02 * S, e + sx * 0.08 * S), v * S - 3, 0.06 * S, 6); } // frogging to each button
+        const u = (0.5 + sx * 0.36) * S; g.fillStyle = DARK(0.22); g.fillRect(u - 0.1 * S, 0.84 * S, 0.2 * S, 0.06 * S);   // pocket flap
+        g.fillStyle = p.trim; g.fillRect(u - 0.1 * S, 0.895 * S, 0.2 * S, 0.012 * S);
+      }
+      hem(g, S, p.trim);
+    }
+    if (p.kind === "pirateShirt") { // loose shirt: laced V-neck, billowing folds, optional open vest and a sash at the waist
+      g.fillStyle = shade(p.color, 0.55); g.beginPath(); g.moveTo(0.38 * S, 0); g.lineTo(0.62 * S, 0); g.lineTo(0.5 * S, 0.34 * S); g.closePath(); g.fill(); // the open V
+      g.strokeStyle = "#5a3a22"; g.lineWidth = 4; for (let k = 0; k < 4; k++) { const y = (0.05 + k * 0.065) * S, w = (0.1 - k * 0.02) * S; g.beginPath(); g.moveTo(0.5 * S - w, y); g.lineTo(0.5 * S + w, y + 0.05 * S); g.moveTo(0.5 * S + w, y); g.lineTo(0.5 * S - w, y + 0.05 * S); g.stroke(); }
+      for (let k = 0; k < 7; k++) { const u = (0.08 + k * 0.14) * S, gd = g.createLinearGradient(u - 30, 0, u + 30, 0); gd.addColorStop(0, DARK(0)); gd.addColorStop(0.5, DARK(0.13)); gd.addColorStop(0.7, LIGHT(0.12)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(u - 30, 0.3 * S, 60, 0.7 * S); }
+      if (p.vest) for (const sx of [-1, 1]) {
+        g.fillStyle = p.vest; g.beginPath(); g.moveTo((0.5 + sx * 0.5) * S, 0); g.lineTo((0.5 + sx * 0.2) * S, 0); g.lineTo((0.5 + sx * 0.16) * S, S); g.lineTo((0.5 + sx * 0.5) * S, S); g.closePath(); g.fill();
+        g.strokeStyle = shade(p.vest, 0.6); g.lineWidth = 5; g.beginPath(); g.moveTo((0.5 + sx * 0.2) * S, 0); g.lineTo((0.5 + sx * 0.16) * S, S); g.stroke();
+        stitch(g, [[(0.5 + sx * 0.23) * S, 0], [(0.5 + sx * 0.19) * S, S]], "rgba(255,240,200,0.35)", 2);
+      }
+      if (p.sash) {
+        g.fillStyle = p.sash; g.fillRect(0, 0.74 * S, S, 0.13 * S);
+        g.fillStyle = DARK(0.18); for (const v of [0.77, 0.81]) g.fillRect(0, v * S, S, 3);
+        g.fillStyle = shade(p.sash, 0.8); g.beginPath(); g.ellipse(0.82 * S, 0.8 * S, 0.06 * S, 0.075 * S, 0, 0, Math.PI * 2); g.fill(); // knot
+      }
+    }
     if (p.kind === "chef") {
       const bt = p.buttons ?? "#2a2a2e";
       // double-breasted: the right panel crosses over, two columns of buttons
@@ -431,6 +469,8 @@ export const torsoSide = (p: TorsoPrint, detail = true) =>
     if (p.kind === "windbreaker") { g.fillStyle = p.band; g.fillRect(0, 0.3 * 256, 256, 0.16 * 256); g.fillStyle = p.piping ?? "#e8e8e0"; for (const v of [0.29, 0.455]) g.fillRect(0, v * 256, 256, 0.012 * 256); g.fillStyle = shade(p.color, 0.8); g.fillRect(0, 0.93 * 256, 256, 0.07 * 256); }
     if (p.kind === "waistcoat") { g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0, 256, 256); } // satin back
     if (p.kind === "racerJacket") { g.fillStyle = p.color2; g.fillRect(0, 0, 256, 0.2 * 256); g.fillStyle = p.stripe; g.fillRect(0.42 * 256, 0, 0.16 * 256, 256); g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
+    if (p.kind === "frockCoat") { g.fillStyle = p.trim; g.fillRect(0, 0.93 * 256, 256, 0.07 * 256); g.fillStyle = DARK(0.2); g.fillRect(0.45 * 256, 0.3 * 256, 0.1 * 256, 0.7 * 256); } // side seam and hem braid
+    if (p.kind === "pirateShirt") { if (p.vest) { g.fillStyle = p.vest; g.fillRect(0, 0, 256, 256); } if (p.sash) { g.fillStyle = p.sash; g.fillRect(0, 0.74 * 256, 256, 0.13 * 256); } }
     if (detail) fabric(g, 256, 256, "ts" + p.kind + p.color, { folds: false });
   });
 
@@ -468,6 +508,8 @@ export const armSide = (o: Outfit, skin: string, outer = false) => {
     }
     if (t.kind === "windbreaker") { g.fillStyle = t.band; g.fillRect(0, 256 * 0.18, 128, 256 * 0.08); g.fillStyle = t.piping ?? "#e8e8e0"; g.fillRect(0, 256 * 0.175, 128, 3); g.fillRect(0, 256 * 0.26, 128, 3); if (len >= 0.95) { g.fillStyle = shade(s.color, 0.8); g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); } }
     if (t.kind === "racerJacket") { g.fillStyle = t.color2; g.fillRect(0, 0, 128, 256 * 0.2); if (outer) { g.fillStyle = t.stripe; g.fillRect(52, 0, 24, 256 * len); } if (len >= 0.95) { g.fillStyle = shade(t.color, 0.7); g.fillRect(0, 256 * 0.9, 128, 256 * 0.1); } }
+    if (t.kind === "frockCoat") { g.fillStyle = DARK(0.12); for (let k = 0; k < 4; k++) g.fillRect(0, 256 * (0.2 + k * 0.14), 128, 3); }   // creases (the cuff is 3D)
+    if (t.kind === "pirateShirt" && detail) { for (let k = 0; k < 3; k++) { const u = 20 + k * 44, gd = g.createLinearGradient(u - 18, 0, u + 18, 0); gd.addColorStop(0, DARK(0)); gd.addColorStop(0.5, DARK(0.16)); gd.addColorStop(1, LIGHT(0.1)); g.fillStyle = gd; g.fillRect(u - 18, 0, 36, 256 * len); } g.fillStyle = shade(s.color, 0.82); g.fillRect(0, 256 * 0.84, 128, 256 * 0.06); } // billowing sleeve gathered at the wrist
     if (t.kind === "tracksuit" && outer) { g.fillStyle = t.stripe; g.fillRect(40, 0, 14, 256 * 0.86); g.fillRect(74, 0, 14, 256 * 0.86); }
     if (t.kind === "jersey") { g.fillStyle = t.color2; g.fillRect(0, 256 * len - 26, 128, 12); }
     if (t.kind === "tunic" && len >= 0.95) { g.fillStyle = t.trim; g.fillRect(0, 256 * 0.86, 128, 256 * 0.06); }

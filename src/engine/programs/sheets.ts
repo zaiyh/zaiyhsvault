@@ -66,3 +66,20 @@ programs.add("sheet.clips", (e, props) => {
   });
   return (frame) => avatars.forEach(({ a, clip }) => a.setPose(evalClip(clip, frame)));
 });
+
+// added 2026-12-05 ("pirate"): the cast at eye level, close enough to read hats, faces and clothing detail.
+// Frame f turns everyone by props.turn degrees per frame (default 0: frame 0 is the front, use --frame to pick).
+programs.add("sheet.portrait", (e, props) => {
+  dayRig(e.scene, 30);
+  const cast = castOf(props), ids = Object.keys(cast), dx = 4.6, avatars: Figure[] = [];
+  ids.forEach((id, i) => {
+    const a = makeFigure(cast[id], "neutralTalk");
+    a.root.position.set((i - (ids.length - 1) / 2) * dx, 0, 0);
+    e.scene.add(a.root); avatars.push(a);
+  });
+  e.camera.fov = 30; e.camera.updateProjectionMatrix();
+  const w = ids.length * dx, dist = Math.max(w / (2 * Math.tan((30 * Math.PI) / 360) * (e.width / e.height)), 13);
+  e.camera.position.set(0, 4.2, dist); e.camera.lookAt(0, 3.0, 0);
+  const turn = Number(props.turn ?? 0);
+  return (frame) => avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * turn)));
+});

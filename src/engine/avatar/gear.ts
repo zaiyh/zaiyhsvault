@@ -4,6 +4,7 @@
 // radius 0.6, eyes at y 0.67, x +-0.2), "leg" = a hip group (leg box y -2..0, front z 0.5).
 import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
+import { pirateArm, pirateBody, pirateHead, pirateLeg, pirateSkirt } from "./pirateGear";
 
 const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const darker = (hex: string, k = 0.8) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
@@ -171,6 +172,7 @@ export const buildBodyGear = (def: CharacterDef) => {
     put(g, B(0.18, 0.2, 0.035), M("#9aa4b4", 0.6), [-0.1, 2.72, 0.567]);  // photo
     for (const y of [2.76, 2.68]) put(g, B(0.14, 0.025, 0.035), M("#6a6a6a"), [0.12, y, 0.567]);
   }
+  pirateBody(def, g);
   return g;
 };
 
@@ -182,6 +184,7 @@ export const buildArmGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, new THREE.CylinderGeometry(0.2, 0.2, 0.08, 16), M(gear.watch, 0.25, 0.7), [0.53, -0.62, 0], [0, 0, Math.PI / 2]);
     put(g, new THREE.CylinderGeometry(0.15, 0.15, 0.085, 16), M("#f2f0e8", 0.3), [0.54, -0.62, 0], [0, 0, Math.PI / 2]);
   }
+  pirateArm(def, side, g);
   return g;
 };
 
@@ -286,6 +289,7 @@ export const buildHeadGear = (def: CharacterDef) => {
       put(g, new THREE.CylinderGeometry(0.61, 0.58, 0.36, 24, 1, true, -Math.PI * 0.45, Math.PI * 0.9), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 1 }), [0, 0.18, 0]);
     }
   }
+  pirateHead(def, g);
   return g;
 };
 
@@ -341,6 +345,7 @@ export const buildLegGear = (def: CharacterDef, side: "L" | "R") => {
     put(g, B(0.1, 0.55, 0.6), m, [sx * 0.52, -0.95, 0]);
     put(g, B(0.12, 0.16, 0.62), M(darker(legs.color, 0.75)), [sx * 0.53, -0.7, 0]);
   }
+  pirateLeg(def, g);
   return g;
 };
 
@@ -372,6 +377,7 @@ const skirtCloth = (color: string, opts: { print?: string; color2?: string; plea
  *  school skirt, a tunic's flaps and a lab coat's tails (added 2026-12-03). */
 export const buildSkirt = (def: CharacterDef) => {
   const g = new THREE.Group(), t = def.outfit.torso;
+  pirateSkirt(def, g);
   if (t.kind === "dress") {
     const geo = new THREE.CylinderGeometry(1.1, 1.65, 1.6, 16, 1, true); geo.scale(1, 1, 0.62);
     put(g, geo, skirtCloth(t.color, { print: t.pattern, color2: t.color2, pleats: undefined }), [0, 1.3, 0]);
