@@ -12,7 +12,10 @@ export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun
   // added 2026-12-04 (shadows): a felt hat with a brim bent down on one side (colour = the hat)
   "bentBrimHat",
   // added 2026-12-03 (video 5): short spiky top with long layers down the back; a high ponytail with a scrunchie and a swoop fringe
-  "mullet", "highPony"] as const;
+  "mullet", "highPony",
+  // added 2026-12-05 (hair pack 3, smooth layered strands, src/engine/avatar/hair2.ts): girls, then boys
+  "wavyLayers", "sideSwept", "curlyBun", "crimpLong", "softBob", "bangsLong",
+  "twists", "animeMessy", "wolfMullet", "spikyAnime", "slickSoft", "middleWavy", "emoFringe"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),

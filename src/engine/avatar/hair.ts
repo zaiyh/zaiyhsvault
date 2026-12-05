@@ -2,6 +2,7 @@
 import * as THREE from "three";
 
 import { HAIR_STYLES } from "../../schema/cast";
+import { buildHair3, HAIR3_STYLES, type Hair3Style } from "./hair2";
 export type HairStyle = (typeof HAIR_STYLES)[number];
 
 /** A chunky lock of hair: a flattened 4-sided spike whose root sits at `root` and which points along (pitch, yaw).
@@ -87,6 +88,7 @@ const darkOf = (color: string, k = 0.35) => "#" + new THREE.Color(color).multipl
 export const buildHair = (style: HairStyle, color: string) => {
   const grp = new THREE.Group();
   if (style === "bald") return grp;
+  if ((HAIR3_STYLES as readonly string[]).includes(style)) return buildHair3(style as Hair3Style, color);
   const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.75, flatShading: true });
   const R = 0.66;
   const spike = new THREE.ConeGeometry(0.16, 0.42, 4);
