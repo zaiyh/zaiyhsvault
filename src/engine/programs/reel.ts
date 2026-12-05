@@ -6,7 +6,7 @@ import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { makeFigure } from "../avatar/figure";
-import { isDog } from "../../schema/cast";
+import { isDog, isHorse } from "../../schema/cast";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -38,7 +38,7 @@ import "../vfx/shadows";
 import { buildPracticals } from "../looks/practicals";
 import type { PostParams } from "../post/pipeline";
 
-const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
+const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 5.0 }; // studs covered by one loop of the clip
 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
@@ -82,6 +82,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = makeFigure(def, a.faces?.[0]?.v ?? "neutralTalk");
     const dogSize = isDog(def) ? def.size ?? 1 : 0;
+    const horseSize = isHorse(def) ? def.size ?? 1 : 0;
     // an actor with no shadow at all (the dog that lost its shadow)
     if (a.castShadow === false) av.root.traverse((m) => { m.castShadow = false; });
     av.root.position.set(a.pos[0], 0, a.pos[1]);
@@ -163,7 +164,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const wheels: THREE.Object3D[] = []; cg.traverse((x) => { if (x.userData.wheel) wheels.push(x); });
       drive = { holder, wheels, info };
     }
-    const blob = contactShadow(dogSize ? 2.6 * dogSize : 3.4, a.silhouette || a.castShadow === false || a.mirrorOnly ? 0 : a.contactShadow ?? 0.7);
+    const blob = contactShadow(dogSize ? 2.6 * dogSize : horseSize ? 5.2 * horseSize : 3.4, a.silhouette || a.castShadow === false || a.mirrorOnly ? 0 : a.contactShadow ?? 0.7);
     if (a.silhouette) blob.visible = false;
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -204,7 +205,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       lantern.smoke.setOrigin((f, out) => { const [x, z] = at(f); return out.set(x, 0, z).add(off); });
       (lantern as any).refresh = () => off.copy(ventNow());
     }
-    return { av, a, at, blob, path, lantern, umbrella, item, ride, dogSize, drive };
+    return { av, a, at, blob, path, lantern, umbrella, item, ride, dogSize, horseSize, drive };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -221,7 +222,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
   const va = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   // the gestures of actor ai at local frame f: riding pose, then its clips layered in start order
   const clipPose = (ai: number, local: number): Pose => {
-    const { a, at, path, ride, dogSize, drive } = actors[ai];
+    const { a, at, path, ride, dogSize, horseSize, drive } = actors[ai];
     const [, , dist] = at(local);
     const pose: Pose = {};
     if (drive) {
@@ -239,7 +240,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     }
     for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
       // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-      const stride = STRIDE[c.clip] ? STRIDE[c.clip] * (dogSize ? 0.5 * dogSize : 1) : 0;   // a dog's legs are half as long
+      const stride = STRIDE[c.clip] ? STRIDE[c.clip] * (dogSize ? 0.5 * dogSize : horseSize ? 1.6 * horseSize : 1) : 0;   // a dog's legs are half as long
       const t = path && stride ? (dist / stride) * (clips.get(c.clip).period ?? 20) : local - c.at;
       Object.assign(pose, evalClip(c.clip, t));
     }

@@ -103,6 +103,15 @@ const gear = z.object({
   stethoscope: hex.optional(),
   /** a ceremonial sash over the right shoulder with a gold rosette (added 2026-12-03, video 5) */
   sash: z.object({ color: hex, rosette: hex.optional() }).strict().optional(),
+  // added 2026-12-05 ("sheriff")
+  /** a cowboy hat over the hair: dented crown, brim curled up at the sides, a band */
+  cowboyHat: z.object({ color: hex, band: hex.optional(), brim: z.number().min(0.8).max(1.6).optional() }).strict().optional(),
+  /** a round bowler hat (banker, preacher) */
+  bowler: hex.optional(),
+  /** a prairie bonnet framing the face, tied under the chin with a ribbon */
+  bonnet: z.object({ color: hex, ribbon: hex.optional() }).strict().optional(),
+  /** a low gun belt with a holster on the right hip (both = one on each hip); gun = grip colour */
+  holster: z.object({ color: hex, gun: hex.optional(), both: z.boolean().optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
@@ -137,6 +146,10 @@ const jewelry = z.object({
   earrings: hex.optional(),
   /** a band around a cap or hat (worn over the hair) */
   hatBand: z.object({ color: hex, gem: hex.optional() }).strict().optional(),
+  /** a five-point sheriff's star pinned on the left of the chest (added 2026-12-05, "sheriff") */
+  star: hex.optional(),
+  /** juice splattered over the chest, with drips (added 2026-12-05, "sheriff": Bart "shot" with grape juice) */
+  splat: hex.optional(),
 }).strict();
 
 export const characterDef = z.object({
@@ -172,9 +185,22 @@ export const dogDef = z.object({
   size: z.number().min(0.4).max(2.5).optional(),
 }).strict();
 
-export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef]));
+/** a horse (added 2026-12-05, "sheriff"): coat, mane/tail colour, muzzle colour, a white blaze and socks, tack, size
+ *  (1 = about 7.6 studs to the ears, beside a 5.3-stud person) */
+export const horseDef = z.object({
+  species: z.literal("horse"),
+  coat: hex, mane: hex.optional(), muzzle: hex.optional(), blaze: hex.optional(), socks: hex.optional(),
+  bridle: hex.optional(), saddle: z.object({ color: hex, blanket: hex.optional() }).strict().optional(),
+  size: z.number().min(0.4).max(2).optional(),
+}).strict();
+
+export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef]));
 export type CharacterDef = z.infer<typeof characterDef>;
 export type DogDef = z.infer<typeof dogDef>;
-export type FigureDef = CharacterDef | DogDef;
+export type HorseDef = z.infer<typeof horseDef>;
+export type FigureDef = CharacterDef | DogDef | HorseDef;
 export const isDog = (d: FigureDef): d is DogDef => (d as DogDef).species === "dog";
+export const isHorse = (d: FigureDef): d is HorseDef => (d as HorseDef).species === "horse";
+/** an animal (dog or horse): no clothes, hair or human face */
+export const isAnimal = (d: FigureDef): d is DogDef | HorseDef => isDog(d) || isHorse(d);
 export type CastFile = z.infer<typeof castFile>;

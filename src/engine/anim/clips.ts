@@ -59,12 +59,19 @@ clips.add("walk", {
     "R.hipPitch": [{ f: 0, v: -35 }, { f: 10, v: 35, ease: "sine" }, { f: 20, v: -35, ease: "sine" }],
   },
 });
+// 2026-12-05 ("sheriff", zaiyh): quicker and more fluid. Same pose (lean, arms swept back), but now the arms pump a little
+// behind the back against the legs, the body bobs twice a stride, the head steadies against the bob, and the cadence is faster.
 clips.add("runLeaning", {
-  loop: true, period: 14,
+  loop: true, period: 10,
   tracks: {
-    torsoPitch: [{ f: 0, v: 28 }], ...both("shoulderPitch", [{ f: 0, v: -40 }]), headPitch: [{ f: 0, v: -25 }],
-    "L.hipPitch": [{ f: 0, v: 55 }, { f: 7, v: -55, ease: "sine" }, { f: 14, v: 55, ease: "sine" }],
-    "R.hipPitch": [{ f: 0, v: -55 }, { f: 7, v: 55, ease: "sine" }, { f: 14, v: -55, ease: "sine" }],
+    torsoPitch: [{ f: 0, v: 26 }, { f: 2.5, v: 31, ease: "sine" }, { f: 5, v: 26, ease: "sine" }, { f: 7.5, v: 31, ease: "sine" }, { f: 10, v: 26, ease: "sine" }],
+    headPitch: [{ f: 0, v: -22 }, { f: 2.5, v: -27, ease: "sine" }, { f: 5, v: -22, ease: "sine" }, { f: 7.5, v: -27, ease: "sine" }, { f: 10, v: -22, ease: "sine" }],
+    rootY: [{ f: 0, v: 0.04 }, { f: 2.5, v: 0.26, ease: "sine" }, { f: 5, v: 0.04, ease: "sine" }, { f: 7.5, v: 0.26, ease: "sine" }, { f: 10, v: 0.04, ease: "sine" }],
+    "L.shoulderPitch": [{ f: 0, v: -36 }, { f: 5, v: -54, ease: "sine" }, { f: 10, v: -36, ease: "sine" }],
+    "R.shoulderPitch": [{ f: 0, v: -54 }, { f: 5, v: -36, ease: "sine" }, { f: 10, v: -54, ease: "sine" }],
+    ...both("shoulderRoll", [{ f: 0, v: 8 }, { f: 2.5, v: 13, ease: "sine" }, { f: 5, v: 8, ease: "sine" }, { f: 7.5, v: 13, ease: "sine" }, { f: 10, v: 8, ease: "sine" }]),
+    "L.hipPitch": [{ f: 0, v: 60 }, { f: 5, v: -58, ease: "sine" }, { f: 10, v: 60, ease: "sine" }],
+    "R.hipPitch": [{ f: 0, v: -58 }, { f: 5, v: 60, ease: "sine" }, { f: 10, v: -58, ease: "sine" }],
   },
 });
 

@@ -1,0 +1,55 @@
+[
+ {
+  "name": "alarm_ring",
+  "query": "phone alarm ringtone",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 20,
+  "keep": 2.5
+ },
+ {
+  "name": "horse_whinny",
+  "query": "horse neigh whinny",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 2.0
+ },
+ {
+  "name": "horse_gallop",
+  "query": "horse gallop",
+  "kind": "loop",
+  "min": 3,
+  "max": 120,
+  "avoid": [
+   "music"
+  ]
+ },
+ {
+  "name": "desert_wind",
+  "query": "desert wind",
+  "kind": "loop",
+  "min": 8,
+  "max": 300,
+  "avoid": [
+   "music",
+   "rain"
+  ]
+ },
+ {
+  "name": "spurs_jingle",
+  "query": "spurs jingle walking",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 15,
+  "keep": 1.5
+ },
+ {
+  "name": "ricochet",
+  "query": "bullet ricochet",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 8,
+  "keep": 1.2
+ }
+]

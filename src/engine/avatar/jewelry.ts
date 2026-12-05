@@ -57,6 +57,21 @@ export const buildTorsoJewelry = (j: J | undefined) => {
     strap(g, r, [-0.35, 4.0], [-0.05, 3.45], 0.14, z); strap(g, r, [0.35, 4.0], [0.05, 3.45], 0.14, z);
     g.add(mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 24), metal(j.medal.color), 0, 3.28, z + 0.03, Math.PI / 2));
   }
+  if (j.star) { // a tin star with a ball on each point
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.12 : 0.3; i ? sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    const m = new THREE.MeshStandardMaterial({ color: j.star, roughness: 0.3, metalness: 0.65 });
+    g.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 }), m, 0.58, 3.5, z));
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + Math.PI / 2; g.add(mesh(new THREE.SphereGeometry(0.045, 8, 6), m, 0.58 + Math.cos(a) * 0.31, 3.5 + Math.sin(a) * 0.31, z + 0.04)); }
+  }
+  if (j.splat) { // flat blobs and drips over the chest front, so the stain moves with the body
+    const m = new THREE.MeshStandardMaterial({ color: j.splat, roughness: 0.35, metalness: 0.05 }), m2 = new THREE.MeshStandardMaterial({ color: new THREE.Color(j.splat).multiplyScalar(1.35), roughness: 0.3 });
+    const blobs: [number, number, number, THREE.Material][] = [[-0.1, 3.3, 0.5, m], [0.32, 3.62, 0.34, m], [-0.45, 3.0, 0.3, m], [0.25, 2.95, 0.26, m2], [-0.2, 3.72, 0.22, m2], [0.55, 3.2, 0.18, m], [-0.62, 3.45, 0.16, m2]];
+    blobs.forEach(([x, y, r, mm], i) => g.add(mesh(new THREE.CylinderGeometry(r, r * 0.92, 0.03, 12 + (i % 3) * 2), mm, x, y, z + 0.015 + i * 0.002, Math.PI / 2)));
+    for (const [x, y0, len] of [[-0.3, 2.95, 0.7], [0.05, 3.0, 0.95], [0.3, 2.8, 0.55], [-0.55, 2.85, 0.5]] as const) { // drips running down
+      g.add(mesh(new THREE.BoxGeometry(0.07, len, 0.025), m, x, y0 - len / 2, z + 0.02)); g.add(mesh(new THREE.SphereGeometry(0.06, 8, 6), m, x, y0 - len, z + 0.02));
+    }
+  }
   if (j.brooch) {
     g.add(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 6), metal("#d4a62a"), 0.58, 3.55, z, Math.PI / 2));
     g.add(mesh(new THREE.OctahedronGeometry(0.09), gemM(j.brooch), 0.58, 3.55, z + 0.05));
