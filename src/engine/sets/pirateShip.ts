@@ -151,7 +151,7 @@ const deckGeometry = (h: Hull, x0: number, x1: number, y: number, inset = 0.25) 
   const s = new THREE.Shape(), n = 40;
   for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; const z = Math.max(0.05, h.halfBeam(x) - inset); i ? s.lineTo(x, z) : s.moveTo(x, z); }
   for (let i = n; i >= 0; i--) { const x = x0 + ((x1 - x0) * i) / n; s.lineTo(x, -Math.max(0.05, h.halfBeam(x) - inset)); }
-  const g = new THREE.ShapeGeometry(s); g.rotateX(Math.PI / 2); g.translate(0, y, 0);
+  const g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2); g.translate(0, y, 0); // face up
   const uv = g.attributes.uv as THREE.BufferAttribute, p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 4, p.getZ(i) / 4);
   return g;
@@ -448,8 +448,8 @@ const buildSea = (p: PirateShipParams["sea"] = {}) => {
         vec3 col = mix(uDeep, uShallow, clamp(vCrest * 0.35 + 0.35, 0.0, 1.0) * 0.6);
         col = mix(col, uSky, 0.15 + fres * 0.7);
         // crest foam and drifting streaks
-        float foam = smoothstep(0.55, 1.05, vCrest / max(0.3, uChop) + fbm(q * 0.35 + uT * 0.2) * 0.6 - 0.2);
-        float streak = smoothstep(0.62, 0.8, fbm(q * vec2(0.18, 0.5) + vec2(uT * 0.05, 0.0))) * 0.45;
+        float foam = smoothstep(0.9, 1.35, vCrest / max(0.3, uChop) + fbm(q * 0.35 + uT * 0.2) * 0.5 - 0.15) * smoothstep(0.35, 0.7, fbm(q * 1.4 - uT * 0.3));
+        float streak = smoothstep(0.66, 0.8, fbm(q * vec2(0.18, 0.5) + vec2(uT * 0.05, 0.0))) * 0.3;
         col = mix(col, uFoam, clamp(foam * 0.85 + streak * fbm(q * 2.0), 0.0, 1.0));
         // sun glints
         vec3 H = normalize(uSun + V);
@@ -471,9 +471,9 @@ const buildSea = (p: PirateShipParams["sea"] = {}) => {
 // ---------------------------------------------------------------- splashes
 const buildSplash = (s: { f: number; x: number; z: number; size?: number }) => {
   // a burst of white water: many soft blobs thrown up in a tall plume (closed form in time), a foam ring spreading out
-  const k = s.size ?? 1, g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#f4fbfc", roughness: 0.5, transparent: true, opacity: 0.9, depthWrite: false });
+  const k = s.size ?? 1, g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#f4fbfc", roughness: 0.4, transparent: true, opacity: 0.8, depthWrite: false, emissive: new THREE.Color("#4a5a66") });
   const r = makeRng(Math.round(s.x * 31 + s.z * 17 + s.f));
-  const drops = Array.from({ length: 70 }, (_, i) => ({ a: r() * Math.PI * 2, out: (i < 40 ? 0.15 + r() * 0.5 : 0.6 + r() * 1.6), up: (i < 40 ? 9 + r() * 8 : 4 + r() * 6), sz: (i < 40 ? 0.5 + r() * 0.6 : 0.15 + r() * 0.35), lag: r() * 0.25 }));
+  const drops = Array.from({ length: 110 }, (_, i) => ({ a: r() * Math.PI * 2, out: (i < 60 ? 0.15 + r() * 0.5 : 0.6 + r() * 1.6), up: (i < 60 ? 9 + r() * 8 : 4 + r() * 6), sz: (i < 60 ? 0.28 + r() * 0.3 : 0.08 + r() * 0.18), lag: r() * 0.25 }));
   const meshes = drops.map((d) => { const o = new THREE.Mesh(new THREE.IcosahedronGeometry(d.sz * k, 1), m); g.add(o); return o; });
   const ringM = new THREE.Mesh(new THREE.RingGeometry(0.6, 1, 32), new THREE.MeshStandardMaterial({ color: "#f4fbfc", transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.05; g.add(ringM);
   g.position.set(s.x, SEA_Y, s.z);
