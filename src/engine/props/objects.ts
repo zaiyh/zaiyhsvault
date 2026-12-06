@@ -485,6 +485,47 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     C(g, 0.66, 0.72, 0.62, m, [0, 0.31, 0]); C(g, 1.62, 1.62, 0.07, m, [0, 0.02, 0.12], [0, 0, 0], 3);
     for (const a of [Math.PI, Math.PI / 3, -Math.PI / 3]) { const w = new THREE.Group(); w.position.set(Math.sin(a) * 0.8, 0, 0.12 + Math.cos(a) * 0.8); w.rotation.y = a; g.add(w); const l = new THREE.Group(); l.rotation.x = 0.3; w.add(l); B(l, [2.6, 0.52, 0.08], m, [0, 0.26, 0]); B(l, [2.6, 0.07, 0.12], tr, [0, 0.52, 0]); }
   },
+  // ---- knights (added 2026-12-05). Held kinds point along +y from the grip at the origin.
+  /** a foam pool noodle (color), 6.5 long */
+  poolNoodle: (g, o) => { const m = M(o.color ?? "#2ad84a", 0.55); C(g, 0.24, 0.24, 6.5, m, [0, 2.4, 0], [0, 0, 0], 12); C(g, 0.1, 0.1, 6.52, M("#1a1a1a", 0.9), [0, 2.4, 0], [0, 0, 0], 8); },
+  /** the same noodle bent in half: the top half flops over and hangs down */
+  poolNoodleBent: (g, o) => { const m = M(o.color ?? "#2ad84a", 0.55);
+    C(g, 0.24, 0.24, 3.1, m, [0, 0.7, 0], [0, 0, 0], 12); S(g, 0.3, m, [0, 2.3, 0.15], [1, 1, 1], 10);
+    tube(g, [0, 2.3, 0.25], [0, -0.4, 0.7], 0.24, m); },
+  /** a jousting lance: striped shaft (color, color2), a flared hand guard; 12 long */
+  lance: (g, o) => {
+    const t = canvasTex(64, 256, (c) => { c.fillStyle = o.color2 ?? "#f2e8d8"; c.fillRect(0, 0, 64, 256); c.strokeStyle = o.color ?? "#2a4aa8"; c.lineWidth = 18;
+      for (let y = -64; y < 320; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(64, y + 40); c.stroke(); } });
+    t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 4);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.26, 11, 12), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); add(g, sh, [0, 5.2, 0]);
+    C(g, 0.18, 0.75, 1.0, M("#c8ccd2", 0.3, 0.8), [0, 0.2, 0], [0, 0, 0], 14); C(g, 0.14, 0.14, 1.4, M("#3a2418", 0.8), [0, -0.9, 0], [0, 0, 0], 8);
+    C(g, 0.07, 0.07, 0.3, M("#c8ccd2", 0.3, 0.8), [0, 10.8, 0], [0, 0, 0], 8);
+  },
+  /** a herald's long trumpet with a hanging banner (color = banner, color2 = its charge) */
+  trumpet: (g, o) => { const brass = M("#e8b838", 0.25, 0.85);
+    C(g, 0.07, 0.07, 3.6, brass, [0, 1.6, 0], [0, 0, 0], 10); C(g, 0.08, 0.55, 0.9, brass, [0, 3.8, 0], [0, 0, 0], 16); C(g, 0.12, 0.09, 0.25, brass, [0, -0.25, 0], [0, 0, 0], 10);
+    const bt = canvasTex(64, 96, (c) => { c.fillStyle = o.color ?? "#2a4aa8"; c.fillRect(0, 0, 64, 80); c.beginPath(); c.moveTo(0, 80); c.lineTo(16, 96); c.lineTo(32, 80); c.lineTo(48, 96); c.lineTo(64, 80); c.fill();
+      c.fillStyle = o.color2 ?? "#e0b030"; c.fillRect(0, 0, 64, 6); c.beginPath(); c.arc(32, 40, 14, 0, 7); c.fill(); });
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.35), new THREE.MeshStandardMaterial({ map: bt, side: THREE.DoubleSide, roughness: 0.9 })); add(g, b, [0, 1.9, 0.12], [0, Math.PI / 2, 0]); },
+  /** a drawstring swimming bag with a name on it (text, color) */
+  swimBag: (g, o) => { const m = M(o.color ?? "#16b8c6", 0.7);
+    B(g, [1.3, 1.6, 0.35], m, [0, -0.9, 0]); B(g, [1.35, 0.15, 0.4], M("#f2f2ee", 0.6), [0, -0.12, 0]);
+    const t = canvasTex(128, 64, (c) => { c.fillStyle = "#f2f2ee"; c.fillRect(0, 0, 128, 64); c.fillStyle = "#1a3a8a"; c.font = "bold 34px sans-serif"; c.textAlign = "center"; c.fillText(o.text ?? "THEO", 64, 44); });
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.5), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 })); add(g, l, [0, -0.95, 0.18]);
+    tube(g, [-0.55, -0.1, 0], [0, 0.5, 0], 0.03, M("#f2f2ee")); tube(g, [0.55, -0.1, 0], [0, 0.5, 0], 0.03, M("#f2f2ee")); },
+  /** a fair snack table (top at 2.8): pies, loaves, apples, a roast chicken and jugs on a checked cloth */
+  snackTable: (g, o, r) => {
+    const wood = M(o.color ?? "#8a5a3a", 0.6); B(g, [7, 0.25, 3.2], wood, [0, 2.68, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(g, [0.3, 2.6, 0.3], wood, [sx * 3.2, 1.3, sz * 1.3]);
+    const cloth = canvasTex(128, 64, (c) => { for (let x = 0; x < 8; x++) for (let y = 0; y < 4; y++) { c.fillStyle = (x + y) % 2 ? "#f2f2ee" : "#d83a3a"; c.fillRect(x * 16, y * 16, 16, 16); } });
+    const cm = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.05, 3.4), new THREE.MeshStandardMaterial({ map: cloth, roughness: 0.9 })); add(g, cm, [0, 2.83, 0]);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.9, 0.04), new THREE.MeshStandardMaterial({ map: cloth, roughness: 0.9 })); add(g, fr, [0, 2.4, 1.72]);
+    const crust = M("#d89a4a", 0.7), crustD = M("#b0702a", 0.7);
+    for (const [x, z] of [[-2.6, -0.5], [-1.2, 0.6], [2.4, 0.5]] as const) { C(g, 0.75, 0.6, 0.35, crust, [x, 3.03, z], [0, 0, 0], 18); C(g, 0.62, 0.62, 0.06, crustD, [x, 3.22, z], [0, 0, 0], 18); for (let k = 0; k < 4; k++) B(g, [1.1, 0.04, 0.08], crust, [x, 3.26, z], [0, k * 0.8, 0]); }
+    for (const [x, z] of [[0.2, -0.7], [0.9, -0.4]] as const) S(g, 0.45, M("#c8843a", 0.7), [x, 3.15, z], [1.6, 0.8, 0.9], 12);
+    for (let k = 0; k < 7; k++) S(g, 0.22, M(k % 3 ? "#d8282a" : "#8ac83a", 0.35), [-0.4 + (r() - 0.5) * 1.2, 3.07, 0.9 + (r() - 0.5) * 0.6], [1, 0.9, 1], 10);
+    S(g, 0.6, M("#c8783a", 0.5), [1.4, 3.3, 0.5], [1.2, 0.85, 1], 14); for (const sx of [-1, 1]) C(g, 0.12, 0.08, 0.6, M("#c8783a", 0.5), [1.4 + sx * 0.5, 3.4, 1.0], [0.8, 0, 0], 8);
+    for (const x of [-3.0, 3.1]) { C(g, 0.35, 0.3, 0.9, M("#a86a3a", 0.6), [x, 3.3, -1.0], [0, 0, 0], 12); }
+  },
   /** a sick puddle (cartoon green splat with drops) */
   puddle: (g, o) => {
     const m = M(o.color ?? "#8ac83a", 0.15);

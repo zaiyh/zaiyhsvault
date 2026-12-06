@@ -24,6 +24,7 @@ if "--allow" in args:
     i = args.index("--allow"); ALLOW = json.load(open(args[i + 1], encoding="utf-8")); del args[i:i + 2]
 data = json.load(open(args[0], encoding="utf-8"))
 shots = data["shots"]["shots"] if isinstance(data["shots"], dict) else data["shots"]
+CAST = data["shots"].get("cast", {}) if isinstance(data["shots"], dict) else {}
 
 SIT = {"sit", "sitLap", "sitFloor"}
 FORWARD = {"reachForward", "presentPlate", "handOver", "castForward", "handUpQuick", "pointUp", "sitLap"}
@@ -60,7 +61,16 @@ def rect(cx, cz, x0, x1, z0, z1, yaw):
     a = math.radians(yaw); c, s = math.cos(a), math.sin(a)
     return [(cx + x * c + z * s, cz - x * s + z * c) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
 
+CUR = []   # the actors of the shot being checked (a rider takes its horse's place: "mount", 2026-12-05 knights)
 def footprint(actor, f):
+    if actor.get("mount"):   # a rider sits on its horse: the horse's footprint covers both; this one is a point-sized seat
+        h = CUR[actor["mount"]["actor"]]; x, z = pos_at(h, f)
+        return rect(x, z, -0.01, 0.01, -0.01, 0.01, yaw_at(h, f)), (x, z), False
+    d = CAST.get(actor["character"], {})
+    if d.get("species") in ("horse", "pig", "dog"):   # animals: a long body, about 1 x 5.4 studs a size for a horse
+        sz = d.get("size", 1); hw, hl = (0.95 * sz, 2.8 * sz) if d["species"] == "horse" else (0.7 * sz, 1.4 * sz)
+        x, z = pos_at(actor, f)
+        return rect(x, z, -hw, hw, -hl, hl, yaw_at(actor, f)), (x, z), False
     on = active_clips(actor, f)
     half = max([2.0] + [OUT[c] for c in on if c in OUT])
     z0, z1 = -0.5, 0.5
@@ -119,7 +129,7 @@ def prop_polys(shot, f=0):
 
 fails = warns = 0
 for si, shot in enumerate(shots):
-    actors = shot.get("actors", [])
+    actors = shot.get("actors", []); CUR[:] = actors
     n = shot["frames"]; frames = sorted(set(list(range(0, n, 10)) + [n - 1]))
     worst = {}
     for f in frames:
@@ -127,6 +137,15 @@ for si, shot in enumerate(shots):
         fps = [footprint(a, f) for a in actors]
         for i in range(len(actors)):
             for j in range(i + 1, len(actors)):
+                mi, mj = actors[i].get("mount", {}).get("actor"), actors[j].get("mount", {}).get("actor")
+                if mi == j or mj == i or (mi is not None and mi == mj): continue   # a rider and its own horse
+                if mi is not None: d = dist(fps[mi][0], fps[j][0]) if mi != j else 9
+                elif mj is not None: d = dist(fps[i][0], fps[mj][0])
+                else: d = None
+                if d is not None:
+                    k = ("person", i, j)
+                    if k not in worst or d < worst[k][0]: worst[k] = (d, f)
+                    continue
                 d = dist(fps[i][0], fps[j][0]); k = ("person", i, j)
                 if k not in worst or d < worst[k][0]: worst[k] = (d, f)
             for pi, (poly, c, top, seat_of) in enumerate(props):

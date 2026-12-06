@@ -6,7 +6,7 @@ import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { makeFigure } from "../avatar/figure";
-import { isDog, isHorse } from "../../schema/cast";
+import { isDog, isHorse, isPig } from "../../schema/cast";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -81,7 +81,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = makeFigure(def, a.faces?.[0]?.v ?? "neutralTalk");
-    const dogSize = isDog(def) ? def.size ?? 1 : 0;
+    const dogSize = isDog(def) ? def.size ?? 1 : isPig(def) ? (def.size ?? 1) * 1.1 : 0; // a pig walks and shadows like a big dog
     const horseSize = isHorse(def) ? def.size ?? 1 : 0;
     // an actor with no shadow at all (the dog that lost its shadow)
     if (a.castShadow === false) av.root.traverse((m) => { m.castShadow = false; });
@@ -171,6 +171,12 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
     // where the actor is at local frame f, and how far they have travelled by then
     const path = a.path && a.path.length > 1 ? a.path : null;
     const at = (f: number): [number, number, number, number] => {   // x, z, distance so far, heading (radians)
+      if (!path && a.mount) {
+        const h = actors[a.mount.actor];
+        if (!h || !h.horseSize) throw new Error(`shot ${spec.id}: mount.actor ${a.mount.actor} is not a horse`);
+        const [hx, hz, hd, hh] = h.at(f), oz = (a.mount.seat ?? -0.3) * h.horseSize;   // behind the withers, clear of the neck
+        return [hx + oz * Math.sin(hh), hz + oz * Math.cos(hh), hd, hh];
+      }
       if (!path && a.follow) {
         const lead = actors[a.follow.actor];
         if (!lead || lead.a === a) throw new Error(`shot ${spec.id}: follow.actor ${a.follow.actor} is not another actor`);
@@ -233,6 +239,14 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const legs = a.drive!.legs ?? 90;
       Object.assign(pose, { "L.hipPitch": legs, "R.hipPitch": legs, "L.shoulderPitch": arm, "R.shoulderPitch": arm, "L.shoulderRoll": 8, "R.shoulderRoll": 8 });
     }
+    if (a.mount) {
+      // astride: thighs forward a little and spread over the horse's sides, hands forward on the reins
+      // legs hang down the horse's sides: spread just enough that the feet clear its flank (or its cloth cover)
+      const hd = CAST[actors[a.mount.actor].a.character] as any;
+      const half = (hd?.caparison ? 0.9 : hd?.pony ? 0.95 : 0.8) * (actors[a.mount.actor].horseSize || 1);
+      const lg = a.mount.legs ?? 18, sp = a.mount.spread ?? THREE.MathUtils.radToDeg(Math.asin(Math.min(0.85, (half + 0.1) / 2)));
+      Object.assign(pose, { "L.hipPitch": lg, "R.hipPitch": lg, "L.hipRoll": sp, "R.hipRoll": sp, torsoPitch: 4, "L.shoulderPitch": 35, "R.shoulderPitch": 35 });
+    }
     if (ride) {
       const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
       Object.assign(pose, { torsoPitch: ride.th, headPitch: -ride.th * 0.85, "L.shoulderPitch": ride.arm, "R.shoulderPitch": ride.arm,
@@ -268,7 +282,10 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const [x, z, dist, heading] = at(local);
       const dsc = drive ? (typeof a.drive!.scale === "number" ? a.drive!.scale : a.drive!.scale?.length ? scaleAt(a.drive!.scale, local) : 1) : 1;
       const bump = drive ? Math.abs(Math.sin(dist * 0.9)) * (a.drive!.bounce ?? 0.08) * dsc : 0;
-      const y = (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
+      const mh = a.mount ? actors[a.mount.actor] : null;
+      // the saddle top is 5.45 above the hooves at size 1, the hips 2 above the rider's feet; ride the horse's gait bob
+      const mountY = mh ? 5.3 * mh.horseSize - 2 + ((clipPose(a.mount!.actor, local).rootY as number) ?? 0) * mh.horseSize : 0;
+      const y = mountY + (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       // place the car / bike for this frame
       if (drive) {
@@ -284,7 +301,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       }
       av.root.rotation.order = "YXZ";
       av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
-      av.root.scale.setScalar(numOrKeys(a.scale, local, 1));
+      av.root.scale.setScalar(numOrKeys(a.scale, local, 1) * (actors[ai].horseSize || 1));   // a horse keeps its cast size (2026-12-05: it was reset to 1)
       if (a.follow?.mirror) av.root.scale.x *= -1;
       if (a.silhouette?.flat) {
         // lie on the ground: feet at the actor's spot, body along flatDir, face up, pressed thin
@@ -295,7 +312,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
         av.root.position.y = 0.04;
       }
       // the ground shadow fades as the character rises
-      blob.visible = !a.silhouette && !a.mirrorOnly && a.castShadow !== false && !drive && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
+      blob.visible = !a.mount && !a.silhouette && !a.mirrorOnly && a.castShadow !== false && !drive && y < 6; blob.scale.setScalar(1 / (1 + Math.max(0, y) * 0.12));
       const poseAt = (l: number): Pose => {
         let p: Pose = clipPose(ai, l);
         if (a.follow?.mimic && !path) p = { ...clipPose(a.follow.actor, l - (a.follow.lag ?? 0)), ...p };

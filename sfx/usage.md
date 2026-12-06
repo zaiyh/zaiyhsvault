@@ -25,6 +25,9 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `riser_burst` | 2.31 s | soft riser that starts slow and then bursts | a build that ends in an impact or a big reveal |
 | `pop_c` | 0.23 s | pop | appearances; alternate with the other pops |
 | `transition` | 0.77 s | transition sound | transitions and cuts to a new place or time |
+| `no_wait` | 4.6 s | "No no no no, wait wait wait" meme (Punisher clip via @MemeBankYT, sent by zaiyh 2026-12-05) | zaiyh: when the hero is handed something he really does not want (a real fight, a challenge); start it on the moment he sees it, a few dB under the voice, with a scared face |
+| `falling` | 4.9 s | falling whistle ending in a landing thud at 4.35 s (TikTok "Falling sound effect", sent by zaiyh 2026-12-05) | zaiyh: someone flying up and falling into something; give it `lead: 4.35` on the landing word so the thud lands on it |
+| `fahhh` | 2.1 s | the "Fahhh" meme reaction (from @HighQualitySFX on YouTube, sent by zaiyh 2026-12-05) | zaiyh: when something goes wrong for the hero or the villain, an "oh shoot" moment (a plan fails, something big pops up). Two or three a video, spread out, a few dB under the voice. Always pair it with a scared, shocked face (hollowShock or scream) on whoever it happens to, swapping on the same word |
 
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.

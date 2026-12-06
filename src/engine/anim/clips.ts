@@ -220,3 +220,44 @@ clips.add("diveCatch", { tracks: {
 clips.add("pointSide", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 6, v: 25, ease: "easeOutCubic" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 80, ease: "easeOutCubic" }], headYaw: [{ f: 0, v: 0 }, { f: 6, v: -25, ease: "sine" }] } });
 /** crying: hands up to the face, shoulders shaking */
 clips.add("cry", { loop: true, period: 16, tracks: { ...both("shoulderPitch", [{ f: 0, v: 128 }, { f: 8, v: 136, ease: "sine" }, { f: 16, v: 128, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: -14 }]), headPitch: [{ f: 0, v: 14 }, { f: 8, v: 18, ease: "sine" }, { f: 16, v: 14, ease: "sine" }] } });
+
+// ---- knights (2026-12-05): animal clips for the horses (also fine on dogs and pigs)
+/** grazing: head down to the ground, chewing (jaw) and a slow bob; loops */
+clips.add("graze", { loop: true, period: 24, tracks: {
+  headPitch: [{ f: 0, v: 70 }, { f: 12, v: 78, ease: "sine" }, { f: 24, v: 70, ease: "sine" }],
+  jaw: [{ f: 0, v: 0 }, { f: 4, v: 0.8, ease: "sine" }, { f: 8, v: 0 }, { f: 12, v: 0.8, ease: "sine" }, { f: 16, v: 0 }, { f: 20, v: 0.8, ease: "sine" }, { f: 24, v: 0 }],
+  tail: [{ f: 0, v: -20 }, { f: 12, v: 25, ease: "sine" }, { f: 24, v: -20, ease: "sine" }] } });
+/** a big sneeze: head pulls up (ah... ah...), then snaps down with the mouth open (CHOO) at frame 14, and settles */
+clips.add("sneeze", { tracks: {
+  headPitch: [{ f: 0, v: 0 }, { f: 6, v: -28, ease: "sine" }, { f: 12, v: -34, ease: "sine" }, { f: 14, v: 30, ease: "snap" }, { f: 24, v: 8, ease: "sine" }],
+  jaw: [{ f: 0, v: 0 }, { f: 10, v: 0.6 }, { f: 13, v: 0.2 }, { f: 14, v: 1, ease: "snap" }, { f: 22, v: 0 }],
+  rootY: [{ f: 0, v: 0 }, { f: 14, v: -0.25, ease: "snap" }, { f: 24, v: 0, ease: "sine" }] } });
+/** a hard stop: front legs braced forward, rump dropped, head thrown up (the horse "stopped dead") */
+clips.add("skidStop", { tracks: {
+  ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 45, ease: "snap" }]), ...both("hipPitch", [{ f: 0, v: 0 }, { f: 3, v: -35, ease: "snap" }]),
+  headPitch: [{ f: 0, v: 0 }, { f: 3, v: -30, ease: "snap" }, { f: 14, v: -12, ease: "sine" }], rootY: [{ f: 0, v: 0 }, { f: 3, v: -0.6, ease: "snap" }] } });
+/** a two-handed overhead swing (the noodle): wind up behind the head, then down and across in 6 frames */
+clips.add("swingOver", { tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 6, v: 175, ease: "sine" }, { f: 10, v: 180 }, { f: 16, v: 70, ease: "snap" }, { f: 24, v: 80, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 20 }, { f: 6, v: 160, ease: "sine" }, { f: 10, v: 165 }, { f: 16, v: 60, ease: "snap" }, { f: 24, v: 70, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 0 }, { f: 8, v: -10, ease: "sine" }, { f: 16, v: 16, ease: "snap" }, { f: 24, v: 10, ease: "sine" }] } });
+/** couching a lance: right arm forward and down, so a held lance points ahead */
+clips.add("couch", { tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 6, v: 80, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 8 }], torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 12 }] } });
+
+// ---- knights noodle swing v2 (zaiyh: "more fluid, make it last the frame ... an actual swing, not just holding")
+/** a big two-handed swing that fills about 2 s: slow wind-up behind the head (0-20), a nervous hold at the top (20-28),
+ *  a smooth arc down and across (28-44), then follow-through low (44-60) */
+clips.add("noodleSwing", { tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 25 }, { f: 20, v: 185, ease: "sine" }, { f: 24, v: 180 }, { f: 28, v: 188 }, { f: 44, v: 55, ease: "sine" }, { f: 60, v: 70, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 25 }, { f: 20, v: 170, ease: "sine" }, { f: 24, v: 166 }, { f: 28, v: 172 }, { f: 44, v: 45, ease: "sine" }, { f: 60, v: 60, ease: "sine" }],
+  "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 20, v: -10, ease: "sine" }, { f: 44, v: 18, ease: "sine" }, { f: 60, v: 10, ease: "sine" }],
+  "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 20, v: 10, ease: "sine" }, { f: 44, v: -6, ease: "sine" }, { f: 60, v: -2, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 2 }, { f: 20, v: -12, ease: "sine" }, { f: 28, v: -14 }, { f: 44, v: 18, ease: "sine" }, { f: 60, v: 12, ease: "sine" }],
+  headYaw: [{ f: 0, v: 0 }, { f: 20, v: -8, ease: "sine" }, { f: 44, v: 12, ease: "sine" }, { f: 60, v: 8, ease: "sine" }] } });
+/** the follow-through as the noodle folds: arms keep sweeping down and across, a small wobble at the end */
+clips.add("noodleFollow", { tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 80 }, { f: 10, v: 50, ease: "sine" }, { f: 16, v: 58, ease: "sine" }, { f: 24, v: 52, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 70 }, { f: 10, v: 42, ease: "sine" }, { f: 16, v: 50, ease: "sine" }, { f: 24, v: 44, ease: "sine" }],
+  "R.shoulderRoll": [{ f: 0, v: 14 }, { f: 12, v: 24, ease: "sine" }, { f: 24, v: 20 }],
+  torsoPitch: [{ f: 0, v: 14 }, { f: 10, v: 20, ease: "sine" }, { f: 24, v: 16, ease: "sine" }],
+  headYaw: [{ f: 0, v: 8 }, { f: 12, v: 14, ease: "sine" }, { f: 24, v: 12, ease: "sine" }] } });

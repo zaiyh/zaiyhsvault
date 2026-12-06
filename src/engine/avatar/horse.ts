@@ -10,6 +10,7 @@ import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { applySilhouette, shadowEyes, type SilhouetteOpts } from "./silhouette";
 import { dogFace } from "./dog";
+import { caparison } from "./knightGear";
 
 const d2r = Math.PI / 180;
 const mat = (color: string, rough = 0.85) => new THREE.MeshStandardMaterial({ color, roughness: rough });
@@ -87,6 +88,12 @@ export class Horse {
       B(this.body, 1.2, 0.35, 1.4, mat(def.saddle.color, 0.6), 0, 5.3, 0.1);
       B(this.body, 0.4, 0.5, 0.3, mat(def.saddle.color, 0.6), 0, 5.55, 0.75); // horn
       for (const sx of [-1, 1]) B(this.body, 0.08, 1.4, 0.35, mat(def.saddle.color, 0.6), sx * 0.86, 4.5, 0.1); // stirrup straps
+    }
+    if (def.caparison) caparison(def.caparison, this.body, this.head, this.neck);
+    if (def.pony) { // a tubby pony: a rounder belly, a shaggy fringe over the eyes' top and a thick mane
+      B(this.body, 1.85, 1.2, 3.3, coat, 0, 3.75, 0);
+      B(this.head, 0.9, 0.3, 0.4, mane, 0, 0.92, 0.7);
+      B(this.neck, 0.55, 2.8, 0.5, mane, 0, 1.3, -0.62);
     }
     // tail: pivot at the top of the rump, hanging down and back; "tail" swishes it
     this.tail.position.set(0, 4.85, -2.42);

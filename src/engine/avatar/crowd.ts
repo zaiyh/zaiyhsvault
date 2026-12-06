@@ -13,6 +13,8 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   town: { shirts: ["#b8322a", "#2f6fb8", "#e0a826", "#efe6d6", "#6a8a4a", "#8a5a3a", "#c8463a", "#3a86c8"], legs: ["#2b2726", "#4a3a2a", "#3a4a5a", "#6a5a48"], flag: "#e0a826" },
   // the Wild West town (sheriff): linen, denim, brick, olive and tan work clothes; most wear hats (see HATS below)
   west: { shirts: ["#c8b89a", "#8a3a2a", "#4a6a8a", "#e8dcc8", "#6a7a4a", "#a8783a", "#5a4a6a", "#b8584a", "#7a8a9a"], legs: ["#4a3a2a", "#3a3a42", "#6a5a48", "#2a2622", "#5a6a7a"], flag: "#b8282a" },
+  // the tournament crowd (knights): dyed tunics and dresses in heraldic colours and undyed linen
+  medieval: { shirts: ["#2a4aa8", "#b8202a", "#e0b030", "#2f8a5a", "#e8dcc0", "#7a2a9a", "#a8503a", "#6a7a3a", "#c8b89a", "#1c6a8a"], legs: ["#4a3a2a", "#3a3a42", "#6a5a48", "#5a2a2a", "#2a3a2a"], flag: "#2a4aa8" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
@@ -114,7 +116,7 @@ const sleeveTex = () => shirtCanvas("sleeve", (g, S) => {
 });
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "town" | "west";
+  palette: "fire" | "water" | "town" | "west" | "medieval";
   lift?: number;
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */

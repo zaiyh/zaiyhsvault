@@ -68,3 +68,7 @@ sets.add("westTown", (scene, p) => buildWestTown(scene, { seed: 41, ...(p as Wes
 // added 2026-12-05 (pirate): a three-masted ship on an open, moving sea (see pirateShip.ts); setParams { hero, ships, sails, wheel, sea, flag, flagArt, splashes }
 import { buildPirateShip, type PirateShipParams } from "./pirateShip";
 sets.add("pirateShip", (scene, p) => buildPirateShip(scene, { seed: 61, ...(p as PirateShipParams) }));
+
+// added 2026-12-05 (knights): a medieval jousting field (see tournament.ts); setParams { pen, snacks, flowers, mudSplash }
+import { buildTournament, type TournamentParams } from "./tournament";
+sets.add("tournament", (scene, p) => buildTournament(scene, { seed: 71, ...(p as TournamentParams) }));

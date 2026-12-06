@@ -7,6 +7,21 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7).
+FINAL = v2, approved by zaiyh ("I love it. Looks great."); render in renders/knights_v2.mp4 (phone copy, crf 22, 15 MB):
+- **Big horses still swallow the frame.** Bruno is back on Thunder, but in about 10 Thunder shots (charged, boinked,
+  stopped dead, sneezed, kept going) the caparison fills 60-70 % of the frame and Bruno is small or cut off at the
+  top. Frame riders from 3/4 above the saddle (camera y at the rider's chest, 1.5x farther back) so the cloth stays in
+  the bottom third.
+- **Props over faces:** in "real lance" a beige block covers the king's lower face. Check the last frame of every
+  hand-held-prop shot.
+- **Detail 34 / camera 59** stay the weak measured categories (edge 5.5 % vs 13.6 %; flat cloth and sky fill the frame).
+- **A Downloads mix can go stale.** knights.wav in Downloads predated the commit that changed sounds.json; rebuild the
+  mix whenever sounds.json is newer than the wav.
+- **Windows setup:** ffmpeg is not on PATH and Remotion's bundled ffmpeg cannot write raw PCM (speed_up_voice fails);
+  `pip install -r requirements.txt` and put imageio-ffmpeg's binary on PATH as ffmpeg.exe. Run spacing_check with
+  `--allow projects/<name>/touch_ok.json`.
+
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
@@ -193,3 +208,40 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (knights, stage 5, 2026-12-05)
+- **Set `tournament`** (`src/engine/sets/tournament.ts`, setParams pen, snacks, flowers, mudSplash): the lists along X, stands with
+  three tiers and the royal box at -Z (dais top y 3.2, thrones at x +-2.5, z -20.5, seat top 1.5 above the dais), flower beds,
+  south rail with standing crowd, snack table (-27, 9.5), pig pen beyond the west fence (x -44), tents, banners, castle, hills.
+  Crowd palette `medieval`. Stand crowds stand on the tiers: z -16.2 - 3.2t, lift 0.6 + 1.6t, inside each stand's x range.
+- **Riding:** actor `mount` {actor, seat, legs} sits a rider in a horse actor's saddle and goes where it goes (bobbing with its
+  gait). `spacing_check.py` knows riders and animal bodies.
+- **Objects** poolNoodle, poolNoodleBent, lance, trumpet, swimBag, snackTable; **effect** `burst` (mud splash, sneeze puff);
+  **clips** graze, sneeze, skidStop (animals; headPitch + = head down on horses too), swingOver, couch.
+- **Shared generator helpers** live in `scripts/story_kit.py` (Kit: A, S, cam, close_on, ots, punch, write). New projects import it.
+- **Facing:** yaw 0 faces +Z, where most cameras sit. Storyboard v1 had Theo's back to camera in 15 shots from a 180 mix-up:
+  give a character facing the camera a yaw near 0, and check the sheet for backs before showing it.
+- **Renaming storyboard frames:** use `$((10#$n))` in the printf; `printf %03d 08` fails and overwrote frame 0 with frame 8.
+- **Horses keep their cast size** (zaiyh, knights storyboard: "standing on top of them", "inside the horse"): reel.ts reset every
+  actor's scale to 1, so Thunder (size 1.7) was drawn normal-sized under a rider placed for a big horse, and Biscuit (0.62) full-sized
+  over a rider placed for a pony. Fixed in reel.ts. Riders sit with hips in the saddle (5.3 x size), thighs 18 deg forward and legs
+  spread just past the horse's flank or cloth cover (zaiyh's reference: upright, legs down the sides). Check riders from the side.
+- **Energy (zaiyh, knights review):** the hook's rapid zoom + shake + pop punches are right; after the hook every shot gets a
+  snap zoom but NO shake and no extra pop, and only the big moments shake (slam, charge, impact, splat, reveal). Fewer pops overall.
+- **Action clips must fill the shot** (zaiyh: "an actual swing, not just holding"): wind-up, hold, smooth arc, follow-through
+  over the whole shot (noodleSwing, noodleFollow), and a flight is one smooth sampled arc, never a few straight segments.
+- **After any engine change that resizes things, re-check every shot that frames them** (knights: horses at true size put
+  the old Thunder cameras on his cloth, so Bruno vanished in 6 shots of the first render). Avoid head-on views of a caparisoned horse.
+- **zaiyh's meme sounds** live in sfx/ with rules in sfx/usage.md: fahhh (oh-shoot moment, with a scared face), no_wait
+  (handed something he does not want), falling (lead 4.35 so the thud lands on the landing word).
+- **Cloud storyboard speed:** about 7 s a frame here (48 frames in about 6 min); a full render is better on zaiyh's PC.
+
+## Built in (knights, stage 4, 2026-12-05)
+- **Plate armour and knight's helm** (`src/engine/avatar/knightGear.ts`): gear `armour` {color, trim, legs, oversize, surcoat
+  {color, color2, pattern}} and `knightHelmet` {color, visor open/closed/none, plume, plume2, trim, oversize}; the helm hides
+  the hair, its window keeps eyes and mouth visible. `heraldCap`. Satchel over armour is drawn outside the plates.
+- **Horses:** `caparison` {color, color2, pattern, chanfron} and `pony: true` (tubby belly, thick mane). **Species `pig`**
+  (`pig.ts`: skin, spots, mud, size). Sheet option `spacing` (sheet.cast) for big horses; render horses at `--frame=7` (side).
+- **Cloud sessions:** Remotion cannot download its browser here (remotion.media is blocked). Add
+  `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
+  to every still/render, and render stills one at a time (four in parallel hung for 10 minutes).

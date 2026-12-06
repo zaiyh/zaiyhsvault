@@ -80,11 +80,11 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.7 });
     this.headMesh = shadow(new THREE.Mesh(headGeometry(), this.headMat));
     this.head.add(this.headMesh);
-    if (!hoodUp(def)) {
+    if (!hoodUp(def) && !def.gear?.knightHelmet) { // a knight's helm covers all the hair
       const hair = buildHair(def.hair.style, def.hair.color);
       // under a cowboy hat: drop every lock that sits wholly above the brim (the hat covers it), and press the rest
       // down so nothing pokes through the crown or floats between the head and the brim (added 2026-12-05, sheriff)
-      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat) {
+      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat || def.gear?.heraldCap) {
         hair.updateMatrixWorld(true);
         const drop: THREE.Object3D[] = [];
         hair.traverse((o) => {
@@ -142,7 +142,7 @@ export class Avatar {
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
-      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
+      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, sx * v(`${s}.hipRoll`) * d2r, "ZXY"); // hipRoll + = leg out to the side (straddling a horse)
       this.shoulder[s].scale.y = p[`${s}.armLen`] ?? 1;
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
