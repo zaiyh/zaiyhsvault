@@ -4,8 +4,11 @@ Every new short starts from this. Reference videos: Cars v2 (`renders/cars_v2.mp
 and Mirror draft 16 (`renders/mirror_draft16.mp4`), both on branch `renders/shadows-draft1`. The engine that made them
 is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car driving, fluid motion and idle life).
 
-**Updated 2026-12-06 (zaiyh: "keep that template, I like it a lot better"): Final Circle v3 is the template now.**
-`out/final-circle_shorts_v3.mp4`, commit e40ae85, generator `projects/final-circle/make_story.py`. Every short is
+**Updated 2026-12-06 (zaiyh): Final Circle v6 is the template now** (replaces v3).
+`out/final-circle_shorts_v6.mp4`, commit 8f8ada4, generator `projects/final-circle/make_story.py`. On top of v3 it has:
+frame 0 already moving (v5), a 0.8 s cold open on the video's best shot before the first word (`coldOpen` in
+`k.write`, mix with `--lead 0.8`), captions in phrases of up to 3 words / 14 letters, and every two-shot checked at
+9:16 (versus line-up facing camera). Every short is
 1080x1920 (9:16) full screen, and its first 4 s follow the hook rules at the top of `lab/lessons.md`: frame 0 a lit face
 already in motion (snap zoom from frame 0, the character mid-action; vidIQ flagged Final Circle's static opening),
 the hook line's payoff word on the biggest image, both rivals' faces at once in a versus line-up, snap + shake + pop

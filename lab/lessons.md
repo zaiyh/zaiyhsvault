@@ -7,6 +7,9 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Final Circle v6 is the template** (zaiyh, 2026-12-06; was v3): `out/final-circle_shorts_v6.mp4`, commit 8f8ada4. See
+`lab/TEMPLATE.md`.
+
 **Every video is 1080x1920 (9:16), full screen** (zaiyh, 2026-12-06: "this looks way better, I want every single one done
 exactly like this"). `build-video.ts` now defaults to 1080x1920 with supersample `scale` 1.5 in final.json; storyboards render
 at half size (540x960, same framing). The camera's fov is vertical, so 9:16 shows the same height as the old 3:4 and 25 %
