@@ -573,5 +573,32 @@
   "kind": "oneshot",
   "seconds": 1.0,
   "check": "event stands 61 dB above the quiet parts, at 0.00 s"
+ },
+ "build_place": {
+  "title": "wooden thunk + clack, synthesised in the studio (final-circle)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 0.38,
+  "what": "wooden thunk with a clack as the piece locks (a build being placed)",
+  "where": "on the frame any build (wall, ramp, floor) appears; keep it quiet: gain -8 so it sits well under the voice"
+ },
+ "snore": {
+  "title": "Funny snoring (YouTube, @hStudioSoundEffects), first snore only",
+  "creator": "supplied by the user",
+  "licence": "sent by zaiyh 2026-12-05",
+  "kind": "oneshot",
+  "seconds": 1.1,
+  "what": "a funny snore",
+  "where": "zaiyh: the kid asleep at his computer at the very start; a quick one"
+ },
+ "yay": {
+  "title": "Yayyy - Sound Effect (YouTube, @Buur_SFX)",
+  "creator": "supplied by the user",
+  "licence": "sent by zaiyh 2026-12-05",
+  "kind": "oneshot",
+  "seconds": 3.98,
+  "what": "the \"Yayyy\" sound effect",
+  "where": "zaiyh: the moment the hero wins and starts celebrating (final-circle: the fireworks)"
  }
 }

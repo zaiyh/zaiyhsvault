@@ -21,7 +21,7 @@ const strap = (g: THREE.Object3D, m: THREE.Material, a: [number, number], b: [nu
   put(g, B(w, len, t), m, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z], [0, 0, Math.atan2(-dx, dy)]);
 };
 
-export const hoodUp = (def: CharacterDef) => def.outfit.torso.kind === "hoodie" && def.outfit.torso.hood === "up";
+export const hoodUp = (def: CharacterDef) => (def.outfit.torso.kind === "hoodie" || def.outfit.torso.kind === "skeleton") && def.outfit.torso.hood === "up";
 
 /** parts that sit on the torso */
 export const buildBodyGear = (def: CharacterDef) => {
@@ -194,7 +194,7 @@ export const buildArmGear = (def: CharacterDef, side: "L" | "R") => {
 /** parts on the head (hood up, headphones, goggles, beard, glasses) */
 export const buildHeadGear = (def: CharacterDef) => {
   const g = new THREE.Group(), t = def.outfit.torso, gear = def.gear ?? {};
-  if (hoodUp(def) && t.kind === "hoodie") {
+  if (hoodUp(def)) {
     // a hood shell around the head, open at the face, with a thick rim
     const m = M(t.color, 0.85);
     const shell = new THREE.SphereGeometry(0.78, 20, 12, Math.PI * 0.72, Math.PI * 1.56, 0, Math.PI * 0.62);

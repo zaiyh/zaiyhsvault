@@ -31,8 +31,10 @@ FACEKEY = lambda x, z, i=110, c="#ffe6c8", y=0: {"kind": "spot", "pos": [x + 2.5
 
 
 class Kit:
-    def __init__(self, here, scenes, cues, rest=None, clamp=None, end_hold=32):
+    def __init__(self, here, scenes, cues, rest=None, clamp=None, end_hold=32, near_push=0.12):
         self.here, self.scenes, self.cues, self.rest = here, scenes, list(cues), rest or {}
+        self.near_push = near_push   # push-in cap for close cameras (final-circle used 0.2: 0.12 left 24 % of frames nearly still)
+        self.SNAPPED, self._pi = set(), 0
         self.WT = json.load(open(os.path.join(here, "words.json"), encoding="utf-8"))["words"]
         self.shots, self.TOUCH, self.CUES, self.SHOT = [], {}, [], {}
         self.clamp = clamp or (lambda p: p)
@@ -72,7 +74,7 @@ class Kit:
     def cam(self, target, frm, push=0.22, whip=None, shake=None, fov=47, rise=0, hh=0.35, to=None, arc=0, keys=None):
         t = list(target); p0 = list(frm)
         near = math.dist(p0, t) < 9.5
-        p1 = list(to) if to else [p0[i] + (t[i] - p0[i]) * (min(push, 0.12) if near else push) for i in range(3)]; p1[1] += rise
+        p1 = list(to) if to else [p0[i] + (t[i] - p0[i]) * (min(push, self.near_push) if near else push) for i in range(3)]; p1[1] += rise
         if arc:
             dx, dz = p1[0] - t[0], p1[2] - t[2]; c, s = math.cos(math.radians(arc)), math.sin(math.radians(arc))
             p1 = [t[0] + dx * c + dz * s, p1[1], t[2] - dx * s + dz * c]
@@ -123,6 +125,48 @@ class Kit:
     def punch(self, name, word, a=0.35, sound="pop_b"):
         sh = self.SHOT[name]; f = self.L(sh["cue"], word)
         sh["camera"].setdefault("shake", []).extend(IMPACT(f, a)); self.add_sfx(name, {"type": sound, "word": word})
+
+    # ---- energy pass (from knights, 2026-12-05): a 4-frame snap zoom on a word, with an optional shake and pop
+    def _keys_f(self, sh):
+        d = self.D(sh["cue"])
+        return [dict(k_, f=(k_["f"] if "f" in k_ else round(k_["u"] * d))) for k_ in sh["camera"]["keys"]], d
+
+    @staticmethod
+    def _pos_at(keys, f):
+        ks = [k_ for k_ in keys if k_["f"] >= 0] or keys
+        if f <= ks[0]["f"]: return ks[0]["pos"]
+        for a_, b_ in zip(ks, ks[1:]):
+            if a_["f"] <= f <= b_["f"]:
+                u = (f - a_["f"]) / max(1, b_["f"] - a_["f"]); return [a_["pos"][i] + (b_["pos"][i] - a_["pos"][i]) * u for i in range(3)]
+        return ks[-1]["pos"]
+
+    def snap(self, name, word, amt=None, a=0.4, sound="pop", frames=4):
+        sh = self.SHOT[name]; keys, d = self._keys_f(sh); f = max(0, self.L(sh["cue"], word))
+        if f >= d - 3: return
+        t = keys[-1]["target"]; p = self._pos_at(keys, f); pe = keys[-1]["pos"]
+        amt = amt if amt is not None else (0.13 if math.dist(p, t) < 9.5 else 0.24)
+        cl = lambda q: [q[i] + (t[i] - q[i]) * amt for i in range(3)]
+        pre = [k_ for k_ in keys if k_["f"] < f]
+        sh["camera"]["keys"] = pre + [{"f": f, "pos": p, "target": t}, {"f": f + frames, "pos": cl(p), "target": t, "ease": "easeOutCubic"},
+                                      {"f": d, "pos": cl(pe), "target": t, "ease": "easeOutSine"}]
+        self.SNAPPED.add(name)
+        if a: sh["camera"].setdefault("shake", []).extend(IMPACT(f, a))
+        if sound:
+            snd = ["pop_c", "pop_soft_in", "pop_b", "bell_pop", "pop_soft"][self._pi % 5] if sound == "pop" else sound; self._pi += 1
+            self.add_sfx(name, {"type": snd, "word": word})
+
+    def strongest(self, sh):
+        """the longest word in the back two thirds of a shot: usually the one the line leans on"""
+        i0 = sh["cue"]; j = self.cues.index(i0); i1 = self.cues[j + 1] if j + 1 < len(self.cues) else len(self.WT)
+        ws = list(range(i0 + max(1, (i1 - i0) // 3), i1)) or [i0]
+        return max(ws, key=lambda i: len(self.WT[i]["w"].strip(".,!?\"'")))
+
+    def energy(self, skip=(), hh=0.5):
+        """one snap zoom on every shot's strongest word (no shake or pop) and handheld at least hh"""
+        for sh in self.shots:
+            name = sh["id"].split("_", 1)[1]
+            if name not in skip and name not in self.SNAPPED: self.snap(name, self.strongest(sh), a=0, sound=None)
+            if name not in skip: sh["camera"]["handheld"] = {"ampDeg": max(hh, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 
     def write(self, audio, names):
         assert self.CUES == self.cues, ([c for c in self.CUES if c not in self.cues], [c for c in self.cues if c not in self.CUES])

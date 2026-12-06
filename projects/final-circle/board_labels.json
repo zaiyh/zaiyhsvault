@@ -1,0 +1,452 @@
+[
+ {
+  "n": 1,
+  "id": "01_asleep",
+  "t": 0,
+  "dur": 1,
+  "line": "I fell asleep gaming",
+  "look": "INTERIOR_CANDLE",
+  "set": "bedroom",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 2,
+  "id": "02_woke",
+  "t": 1,
+  "dur": 0.83,
+  "line": "and woke up",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 50 %, shake"
+ },
+ {
+  "n": 3,
+  "id": "03_aerial",
+  "t": 1.83,
+  "dur": 1.1,
+  "line": "in the final circle.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "very wide, push-in 28 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_twoleft",
+  "t": 2.93,
+  "dur": 0.93,
+  "line": "Two players left.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 44 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_me",
+  "t": 3.87,
+  "dur": 0.63,
+  "line": "Me, and a",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 6,
+  "id": "06_blaze",
+  "t": 4.5,
+  "dur": 0.8,
+  "line": "guy called Blaze",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 43 %"
+ },
+ {
+  "n": 7,
+  "id": "07_gold",
+  "t": 5.3,
+  "dur": 2.57,
+  "line": "with a gold skin and 900 wins.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 19 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_storm",
+  "t": 7.87,
+  "dur": 1.3,
+  "line": "The storm was closing in,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "wide, push-in 36 %"
+ },
+ {
+  "n": 9,
+  "id": "09_purple",
+  "t": 9.17,
+  "dur": 1.07,
+  "line": "purple and loud.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 19 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_hide",
+  "t": 10.23,
+  "dur": 2.43,
+  "line": "So, naturally, I tried to hide behind a tree,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 38 %"
+ },
+ {
+  "n": 11,
+  "id": "11_bush",
+  "t": 12.67,
+  "dur": 0.93,
+  "line": "but it was a bush,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 12,
+  "id": "12_ontop",
+  "t": 13.6,
+  "dur": 1.87,
+  "line": "and I was standing on top of it.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 44 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_saw",
+  "t": 15.47,
+  "dur": 1.37,
+  "line": "Blaze saw me immediately.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 38 %"
+ },
+ {
+  "n": 14,
+  "id": "14_panicked",
+  "t": 16.83,
+  "dur": 0.53,
+  "line": "I panicked",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 48 %, shake"
+ },
+ {
+  "n": 15,
+  "id": "15_buttons",
+  "t": 17.37,
+  "dur": 1.63,
+  "line": "and pressed every button at once.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 16,
+  "id": "16_noshoot",
+  "t": 19,
+  "dur": 0.77,
+  "line": "I didn't shoot.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 17,
+  "id": "17_built",
+  "t": 19.77,
+  "dur": 0.83,
+  "line": "I built a ramp,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 32 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_wrongway",
+  "t": 20.6,
+  "dur": 1.17,
+  "line": "facing the wrong way,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 19,
+  "id": "19_intostorm",
+  "t": 21.77,
+  "dur": 1.17,
+  "line": "straight into the storm.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 39 %"
+ },
+ {
+  "n": 20,
+  "id": "20_stopped",
+  "t": 22.93,
+  "dur": 0.73,
+  "line": "Blaze stopped.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 45 %"
+ },
+ {
+  "n": 21,
+  "id": "21_baiting",
+  "t": 23.67,
+  "dur": 1.67,
+  "line": "\"He's baiting me,\" he whispered.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 22,
+  "id": "22_loot",
+  "t": 25.33,
+  "dur": 2,
+  "line": "Then I opened my loot and accidentally",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 23,
+  "id": "23_threw",
+  "t": 27.33,
+  "dur": 1.67,
+  "line": "threw away my only weapon.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 24,
+  "id": "24_mindgames",
+  "t": 29,
+  "dur": 2.2,
+  "line": "\"Classic mind games,\" said Blaze.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 25,
+  "id": "25_potion",
+  "t": 31.2,
+  "dur": 1.27,
+  "line": "I tried to drink a shield potion,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 26,
+  "id": "26_dance",
+  "t": 32.47,
+  "dur": 1.57,
+  "line": "and did a dance instead.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 27,
+  "id": "27_baddance",
+  "t": 34.03,
+  "dur": 1.43,
+  "line": "A really bad dance,",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 28,
+  "id": "28_chicken",
+  "t": 35.47,
+  "dur": 1.6,
+  "line": "with my arms flapping like a chicken.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 34 %"
+ },
+ {
+  "n": 29,
+  "id": "29_stared",
+  "t": 37.07,
+  "dur": 2.03,
+  "line": "Blaze stared at me for a long time.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 30,
+  "id": "30_nobody",
+  "t": 39.1,
+  "dur": 1.87,
+  "line": "\"Nobody dances in the final circle,\"",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 41 %"
+ },
+ {
+  "n": 31,
+  "id": "31_secret",
+  "t": 40.97,
+  "dur": 1.77,
+  "line": "he said, \"unless they know a secret.\"",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 32,
+  "id": "32_copied",
+  "t": 42.73,
+  "dur": 1.23,
+  "line": "So he copied me.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 41 %"
+ },
+ {
+  "n": 33,
+  "id": "33_bothdance",
+  "t": 43.97,
+  "dur": 0.93,
+  "line": "The chicken dance.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 37 %"
+ },
+ {
+  "n": 34,
+  "id": "34_blazebush",
+  "t": 44.9,
+  "dur": 1.17,
+  "line": "He even stood on a bush.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 45 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_decided",
+  "t": 46.07,
+  "dur": 2,
+  "line": "Then, somehow, he decided",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 36,
+  "id": "36_theramp",
+  "t": 48.07,
+  "dur": 1.87,
+  "line": "the wrong-way ramp was the secret.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 11 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_ran",
+  "t": 49.93,
+  "dur": 1.6,
+  "line": "He ran up it at full speed.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, pull-back x1.6, pan/whip, rising"
+ },
+ {
+  "n": 38,
+  "id": "38_straight",
+  "t": 51.53,
+  "dur": 1.37,
+  "line": "Straight into the storm.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 34 %"
+ },
+ {
+  "n": 39,
+  "id": "39_zap",
+  "t": 52.9,
+  "dur": 0.43,
+  "line": "Zap. His",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "medium, push-in 11 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_health",
+  "t": 53.33,
+  "dur": 2.2,
+  "line": "health went down, down, down.",
+  "look": "DAY_FAIR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 41,
+  "id": "41_victory",
+  "t": 55.53,
+  "dur": 1.4,
+  "line": "Then the screen said Victory,",
+  "look": "GOLDEN_HOUR",
+  "set": "forestPath",
+  "camera": "close-up, whip-in, push-in 29 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_fireworks",
+  "t": 56.93,
+  "dur": 2.17,
+  "line": "and fireworks went off over my head.",
+  "look": "GOLDEN_HOUR",
+  "set": "forestPath",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 43,
+  "id": "43_lobby",
+  "t": 59.1,
+  "dur": 1.83,
+  "line": "Now half the lobby flaps like a chicken",
+  "look": "GOLDEN_HOUR",
+  "set": "forestPath",
+  "camera": "medium, whip-in, push-in 47 %"
+ },
+ {
+  "n": 44,
+  "id": "44_everymatch",
+  "t": 60.93,
+  "dur": 1.43,
+  "line": "at the start of every match,",
+  "look": "GOLDEN_HOUR",
+  "set": "forestPath",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 45,
+  "id": "45_won",
+  "t": 62.37,
+  "dur": 3.37,
+  "line": "and that's how I won the final circle by...",
+  "look": "GOLDEN_HOUR",
+  "set": "forestPath",
+  "camera": "close-up, push-in 22 %"
+ }
+]

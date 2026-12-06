@@ -1,0 +1,42 @@
+{
+ "01_asleep": [
+  [
+   "kid",
+   "set"
+  ]
+ ],
+ "12_ontop": [
+  [
+   "me",
+   "props"
+  ]
+ ],
+ "13_saw": [
+  [
+   "me",
+   "props"
+  ]
+ ],
+ "34_blazebush": [
+  [
+   "blaze",
+   "props"
+  ]
+ ],
+ "37_ran": [
+  [
+   "blaze",
+   "props"
+  ]
+ ],
+ "38_straight": [
+  [
+   "blaze",
+   "set"
+  ],
+  [
+   "blaze",
+   "props"
+  ]
+ ]
+}

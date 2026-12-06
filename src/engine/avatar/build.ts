@@ -27,7 +27,7 @@ const LIMB = new THREE.BoxGeometry(1, 2, 1);
 const LEG = new THREE.BoxGeometry(0.975, 2, 1); // the two legs touch; a hairline gap reads as the seam
 const TORSO = new THREE.BoxGeometry(2, 2, 1);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
-const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
+const baseMat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
 const d2r = Math.PI / 180;
 
 export class Avatar {
@@ -49,6 +49,8 @@ export class Avatar {
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const detail = outfit.detail !== false;
+    // gloss (final-circle, the gold player): a shinier skin and outfit with a little metal in it
+    const gl = def.gloss ?? 0, mat = (o: THREE.MeshStandardMaterialParameters) => baseMat({ ...o, ...(gl ? { roughness: ROUGH - 0.55 * gl, metalness: 0.35 * gl } : {}) });
     const side = mat({ map: torsoSide(outfit.torso, detail) }), top = mat({ color: outfit.torso.color });
     const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso, detail) }), side]));
     torso.position.y = 3;

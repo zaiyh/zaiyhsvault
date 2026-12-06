@@ -7,6 +7,25 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "final-circle" (2026-12-05, final 53.7: measured 54.0, visual 53 by Claude's own review; report lab/reports/final-circle.md):
+- **Always do the energy pass:** it is in story_kit now: `Kit(..., near_push=0.2)`, `k.snap(shot, word, a=shake)` on the
+  hook's beats, then `k.energy(skip={...})` (one snap per shot + handheld 0.5). Final-circle v1 skipped it: camera 24;
+  v2 with it: 38. Skip shots where a push drops a face low (fireworks under the sky).
+- **Open-field sets are too plain** (forestPath: edge density 3 % vs 13.6 %). Dress the ground with rocks, crates, fences
+  and loot inside the playing area, or use a textured set.
+- **Colour arc:** end warmer and darker than the start (win and coda in GOLDEN_HOUR with the umbrella key fix).
+- **No runs of same-angle close-ups:** alternate close-up, OTS and two-shot for a character speaking over several shots.
+
+From "final-circle" set-up (2026-12-05, zaiyh):
+- **Storm zone = vfx `zone`** {centre [x,z], radius, height, next (white ring radius), shrinkTo/shrinkFrom/shrinkUntil,
+  opacity 0.45, color}. Keep it plain and see-through: no streaks, rain or thunder in it (zaiyh: "just a zone around it").
+- **What the zone has swallowed stays bare:** no crowds, props or effects outside the circle; only the set behind the wall.
+- **No clunky animation; falls and flights are FAST** (zaiyh: "I'd rather it be faster than slower, it's funnier"). A body
+  in the air covers its arc in about 12-20 frames, never a slow float; gestures reach their pose in 2-4 frames and hold.
+- **The hook gets into the action fast** (zaiyh): any "before" scene (the kid at his computer) lasts about a second, then
+  a whip-in straight into the game. final-circle: bedroom 1.0 s, in the circle from 1.0 s.
+- **Builds (wall, ramp, floor) get `build_place`** on the frame they appear, `gain` -8. It is synthesised (no ripped game audio).
+
 From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7).
 FINAL = v2, approved by zaiyh ("I love it. Looks great."); render in renders/knights_v2.mp4 (phone copy, crf 22, 15 MB):
 - **Big horses still swallow the frame.** Bruno is back on Thunder, but in about 10 Thunder shots (charged, boinked,
@@ -208,6 +227,15 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (final-circle, stage 4, 2026-12-05)
+- **Skins looked plain** (zaiyh: "add more detail to the skins"): `fabric()` in outfits.ts now has coarser grain, deeper
+  folds and `shadeForm` (light top, dark bottom, dark edges) on every garment; bare arms and legs get it too (arms 1.6x,
+  with an elbow crease). Applies to every video from now on.
+- **Wardrobe:** torso `skeleton` {color, bone, hood up/none} (ribs, sternum, spine, pelvis, arm bones), legs style `bones`
+  (stripe = bone colour), face `skull` (sockets, nose hole, stitched jaw; open eyes become dark holes, give `iris` a pale
+  colour for the pupils), character `gloss` 0..1 (shinier, slightly metallic skin and outfit: the gold player).
+- Copyrighted game skins given as references (Fortnite) are turned into our own generic take, never copied.
 
 ## Built in (knights, stage 5, 2026-12-05)
 - **Set `tournament`** (`src/engine/sets/tournament.ts`, setParams pen, snacks, flowers, mudSplash): the lists along X, stands with

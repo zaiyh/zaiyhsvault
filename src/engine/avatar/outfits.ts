@@ -29,18 +29,21 @@ const DARK = (a: number) => `rgba(0,0,0,${a})`, LIGHT = (a: number) => `rgba(255
 const fabric = (g: CanvasRenderingContext2D, w: number, h: number, key: string, o: { folds?: boolean; edges?: boolean } = {}) => {
   seedN = 1 + [...key].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 100000, 7);
   // weave grain: tiny dark and light specks
-  for (let i = 0; i < (w * h) / 60; i++) { g.fillStyle = rnd() < 0.5 ? DARK(0.05) : LIGHT(0.04); g.fillRect(rnd() * w, rnd() * h, 2, 2); }
-  if (o.folds !== false) for (let i = 0; i < 4; i++) {
-    // soft vertical folds: a dark and a light streak side by side
-    const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.4) * h, y = h - len - rnd() * 0.1 * h, fw = 0.05 * w;
+  for (let i = 0; i < (w * h) / 40; i++) { g.fillStyle = rnd() < 0.5 ? DARK(0.08) : LIGHT(0.06); g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  if (o.folds !== false) for (let i = 0; i < 6; i++) {
+    // soft vertical folds: a dark and a light streak side by side (stronger since final-circle: "skins look plain", zaiyh)
+    const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.45) * h, y = h - len - rnd() * 0.1 * h, fw = 0.06 * w;
     const gd = g.createLinearGradient(x - fw, 0, x + fw, 0);
-    gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.07)); gd.addColorStop(0.55, LIGHT(0.05)); gd.addColorStop(1, LIGHT(0));
+    gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.13)); gd.addColorStop(0.55, LIGHT(0.09)); gd.addColorStop(1, LIGHT(0));
     g.fillStyle = gd; g.fillRect(x - fw, y, fw * 2, len);
   }
-  if (o.edges !== false) {
-    // ambient darkening toward the box edges so the faces have shape
-    for (const [x0, x1] of [[0, 0.1], [1, 0.9]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.12)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.1 * w, h); }
-  }
+  shadeForm(g, w, h, o.edges !== false);
+};
+/** form shading over a whole box face: lit from above (light top, darker bottom), and optionally darker toward the side edges */
+const shadeForm = (g: CanvasRenderingContext2D, w: number, h: number, edges = true, k = 1) => {
+  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, LIGHT(0.1 * k)); v.addColorStop(0.35, LIGHT(0)); v.addColorStop(1, DARK(0.16 * k));
+  g.fillStyle = v; g.fillRect(0, 0, w, h);
+  if (edges) for (const [x0, x1] of [[0, 0.14], [1, 0.86]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.22 * k)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.14 * w, h); }
 };
 /** a dashed stitch line */
 const stitch = (g: CanvasRenderingContext2D, pts: [number, number][], color = "rgba(0,0,0,0.3)", width = 2, dash = [6, 5]) => {
@@ -124,6 +127,14 @@ const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
   if (p.kind === "cardigan") knit(g, S, S, p.color);
   if (p.kind === "windbreaker") { const gd = g.createLinearGradient(0, 0, S, S); gd.addColorStop(0, LIGHT(0.12)); gd.addColorStop(0.5, LIGHT(0)); gd.addColorStop(1, DARK(0.08)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // crisp nylon sheen
   if (p.kind === "bomber") { const gd = g.createLinearGradient(0, 0, S, S); gd.addColorStop(0, LIGHT(0.14)); gd.addColorStop(0.4, LIGHT(0)); gd.addColorStop(0.7, LIGHT(0.1)); gd.addColorStop(1, DARK(0.1)); g.fillStyle = gd; g.fillRect(0, 0, S, S); } // satin sheen
+};
+/** one long bone down a limb face (w x h, length len of h): shaft with knobbed ends, split at the joint */
+const limbBones = (g: CanvasRenderingContext2D, w: number, h: number, c: string) => {
+  g.fillStyle = c;
+  for (const [a, b] of [[0.04, 0.46], [0.54, 0.95]]) {
+    g.fillRect(w * 0.4, h * a, w * 0.2, h * (b - a));
+    for (const v of [a, b]) for (const sx of [-1, 1]) { g.beginPath(); g.arc(w * (0.5 + sx * 0.11), h * v, w * 0.13, 0, Math.PI * 2); g.fill(); }
+  }
 };
 /** denim twill: fine diagonal lines and a faded middle */
 const twill = (g: CanvasRenderingContext2D, w: number, h: number) => {
@@ -442,6 +453,15 @@ export const torsoFront = (p: TorsoPrint, detail = true) =>
       for (const v of [0.3, 0.48, 0.66, 0.84]) for (const u of [0.38, 0.64]) button(g, u * S, v * S, 0.022 * S, bt);
       g.fillStyle = DARK(0.1); g.fillRect(0.1 * S, 0.2 * S, 0.12 * S, 0.14 * S); for (const [u, c] of [[0.13, "#c8c8c8"], [0.17, "#2a4ac8"]] as const) { g.fillStyle = c; g.fillRect(u * S, 0.15 * S, 0.02 * S, 0.08 * S); } // sleeve-pen pocket
     }
+    if (p.kind === "skeleton") { // collarbones, sternum, four pairs of ribs, lumbar spine, pelvis
+      g.fillStyle = p.bone; g.strokeStyle = p.bone; g.lineCap = "round";
+      g.lineWidth = 0.05 * S; g.beginPath(); g.moveTo(0.1 * S, 0.06 * S); g.quadraticCurveTo(0.3 * S, 0.12 * S, 0.47 * S, 0.08 * S); g.moveTo(0.9 * S, 0.06 * S); g.quadraticCurveTo(0.7 * S, 0.12 * S, 0.53 * S, 0.08 * S); g.stroke();
+      g.fillRect(0.46 * S, 0.1 * S, 0.08 * S, 0.3 * S);
+      g.lineWidth = 0.042 * S;
+      for (let k = 0; k < 4; k++) { const y = 0.16 + k * 0.075, wd = 0.36 - k * 0.025; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(0.5 * S + sx * 0.06 * S, y * S); g.quadraticCurveTo(0.5 * S + sx * wd * S, (y - 0.02) * S, 0.5 * S + sx * (wd - 0.04) * S, (y + 0.07) * S); g.stroke(); } }
+      for (let k = 0; k < 3; k++) g.fillRect(0.45 * S, (0.5 + k * 0.07) * S, 0.1 * S, 0.05 * S);
+      g.beginPath(); g.moveTo(0.22 * S, 0.74 * S); g.quadraticCurveTo(0.5 * S, 0.68 * S, 0.78 * S, 0.74 * S); g.lineTo(0.62 * S, 0.96 * S); g.lineTo(0.5 * S, 0.86 * S); g.lineTo(0.38 * S, 0.96 * S); g.closePath(); g.fill();
+    }
     if (detail) {
       fabric(g, S, S, "tf" + p.kind + p.color);
       stitch(g, [[0.02 * S, 0], [0.02 * S, S]]); stitch(g, [[0.98 * S, 0], [0.98 * S, S]]); // side seams
@@ -474,6 +494,7 @@ export const torsoSide = (p: TorsoPrint, detail = true) =>
     if (p.kind === "racerJacket") { g.fillStyle = p.color2; g.fillRect(0, 0, 256, 0.2 * 256); g.fillStyle = p.stripe; g.fillRect(0.42 * 256, 0, 0.16 * 256, 256); g.fillStyle = shade(p.color, 0.7); g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
     if (p.kind === "frockCoat") { g.fillStyle = p.trim; g.fillRect(0, 0.93 * 256, 256, 0.07 * 256); g.fillStyle = DARK(0.2); g.fillRect(0.45 * 256, 0.3 * 256, 0.1 * 256, 0.7 * 256); } // side seam and hem braid
     if (p.kind === "pirateShirt") { if (p.vest) { g.fillStyle = p.vest; g.fillRect(0, 0, 256, 256); } if (p.sash) { g.fillStyle = p.sash; g.fillRect(0, 0.74 * 256, 256, 0.13 * 256); } }
+    if (p.kind === "skeleton") { g.fillStyle = p.bone; for (let k = 0; k < 9; k++) g.fillRect(0.44 * 256, (0.04 + k * 0.105) * 256, 0.12 * 256, 0.07 * 256); } // spine (seen from behind)
     if (detail) fabric(g, 256, 256, "ts" + p.kind + p.color, { folds: false });
   });
 
@@ -490,6 +511,7 @@ export const armSide = (o: Outfit, skin: string, outer = false) => {
   return tex("as" + JSON.stringify(s) + skin + JSON.stringify(t) + detail + outer, 128, 256, (g) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
+    if (detail) { shadeForm(g, 128, 256, true, 1.6); g.fillStyle = DARK(0.12); g.fillRect(0, 256 * 0.5, 128, 3); } // bare arms get form and an elbow crease
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
     if (t.kind === "sweater" && detail) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); knit(g, 128, 256 * len, s.color); g.restore(); }
     if (t.kind === "raincoat") {
@@ -517,6 +539,7 @@ export const armSide = (o: Outfit, skin: string, outer = false) => {
     if (t.kind === "jersey") { g.fillStyle = t.color2; g.fillRect(0, 256 * len - 26, 128, 12); }
     if (t.kind === "tunic" && len >= 0.95) { g.fillStyle = t.trim; g.fillRect(0, 256 * 0.86, 128, 256 * 0.06); }
     if (t.kind === "waistcoat" && detail && len >= 0.95) { g.fillStyle = DARK(0.12); for (let y = 256 * 0.55; y < 256 * 0.62; y += 6) g.fillRect(0, y, 128, 3); }  // rolled-up crease
+    if (t.kind === "skeleton") limbBones(g, 128, 256 * len, t.bone);
     if (t.kind === "labCoat" && len >= 0.95) { g.fillStyle = DARK(0.08); g.fillRect(0, 256 * 0.86, 128, 256 * 0.1); stitch(g, [[0, 256 * 0.86], [128, 256 * 0.86]]); }
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
@@ -538,6 +561,7 @@ export const legSide = (o: Outfit, skin: string, outer = false) =>
     const style = o.legs.style ?? "plain", detail = o.detail !== false;
     const len = o.legs.length ?? (style === "shorts" ? 0.42 : style === "pleated" ? 0.05 : 1);
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
+    if (detail) shadeForm(g, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
     if (detail) {
       g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip();
@@ -555,6 +579,7 @@ export const legSide = (o: Outfit, skin: string, outer = false) =>
       stitch(g, [[0, 6], [128, 6]]); // waistband
     }
     if (style === "track" && outer) { g.fillStyle = o.legs.stripe ?? "#f2efe8"; g.fillRect(40, 0, 14, 256 * len); g.fillRect(74, 0, 14, 256 * len); }
+    if (style === "bones") limbBones(g, 128, 256 * 0.88, o.legs.stripe ?? "#ece6d6");
     if (style === "track") { g.fillStyle = shade(o.legs.color, 0.8); g.fillRect(0, 256 * 0.84, 128, 256 * 0.06); } // cuffed ankle
     if (o.legs.socks) { // knee socks with a striped top
       g.fillStyle = o.legs.socks; g.fillRect(0, 256 * 0.48, 128, 256 * 0.47);

@@ -76,6 +76,10 @@ const torso = z.discriminatedUnion("kind", [
   /** a loose sailor's shirt with a laced V-neck and billowing folds; vest = an open vest over it; sash = a cloth sash
    *  tied at the left hip with hanging ends */
   z.object({ kind: z.literal("pirateShirt"), color: hex, vest: hex.optional(), sash: hex.optional() }).strict(),
+  // ---------------------------------------------------------------- added 2026-12-05 ("final-circle")
+  /** a skeleton bodysuit: ribcage, sternum, collarbones, spine and pelvis printed in `bone`, arm bones down the sleeves
+   *  (pair with legs style "bones"); hood "up" = a hood of the suit over the head (covers the hair) */
+  z.object({ kind: z.literal("skeleton"), color: hex, bone: hex, hood: z.enum(["up", "none"]).optional() }).strict(),
 ]);
 
 /** 3D accessories worn on the body (added 2026-12-03). All optional. */
@@ -178,6 +182,8 @@ const face = z.object({
   mole: z.boolean().optional(),
   /** false = no soft blush on the cheeks */
   blush: z.boolean().optional(),
+  /** a painted skull face (added 2026-12-05, "final-circle"): dark eye sockets, a nose hole and a stitched jaw line in this colour */
+  skull: hex.optional(),
 }).strict();
 
 /** jewelry (added for "kings-taster"): gold and gems that sit on the head and torso. All parts optional. */
@@ -208,8 +214,8 @@ export const characterDef = z.object({
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
     legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(),
       /** "plain" (default), "jeans" (stitching, pockets, faded knees), "cargo" (3D side pockets), "skirt" (flared 3D skirt) */
-      style: z.enum(["plain", "jeans", "cargo", "skirt", "track", "pleated", "check", "shorts"]).optional(),
-      /** stripe colour for "track" legs; check colour for "check" */
+      style: z.enum(["plain", "jeans", "cargo", "skirt", "track", "pleated", "check", "shorts", "bones"]).optional(),
+      /** stripe colour for "track" legs; check colour for "check"; bone colour for "bones" (thigh and shin bones) */
       stripe: hex.optional(),
       /** knee socks (show between shorts/skirts and shoes) */
       socks: hex.optional(),
@@ -224,6 +230,8 @@ export const characterDef = z.object({
   gear: gear.optional(),
   jewelry: jewelry.optional(),
   face: face.optional(),
+  /** 0..1: a shinier skin and outfit with some metal in it (added 2026-12-05, "final-circle": the gold player). Default 0 = matte */
+  gloss: z.number().min(0).max(1).optional(),
 }).strict();
 
 /** a dog (added 2026-12-04, "shadows"): fur colour, a second colour for ears, chest, snout and paws, a collar, floppy or
