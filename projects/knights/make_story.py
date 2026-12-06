@@ -142,7 +142,7 @@ S("charged", 103, "day", [thunder(0, 0, None, "angryFrown", path=seg(charge, 103
                           rider("brunoshut", 0, "angryFrown", [(105, "grittedAngry")], item=LANCE(), clips=[("couch", -1)])],
   cam([charge(fr(103))[0] - 2, 6.5, 1.0], [charge(fr(103))[0] - 26, 3.0, 8.0], push=0.25, fov=40, shake=IMPACT(L(103, 105), 0.35)), crowds=STANDS("cheer", 161, west=False), touch=["thunder", "brunoshut"],
   cine=DOF(0, 0.0008))
-S("didnt", 106, "day", [biscuit(*J, 90, "blank", [(107, "deadpan")]), rider("theo", 0, "shocked", [(107, "hollowShock")], item=NOODLE, clips=[("tugForward", 106)])],
+S("didnt", 106, "day", [biscuit(*J, 90, "blank", [(107, "deadpan")]), rider("theo", 0, "hollowShock", [(107, "scream")], item=NOODLE, clips=[("tugForward", 106)])],
   close_on(J[0] + 0.4, J[1], 120, dist=8.6, side=0.6, h=4.6, ty=4.8, push=0.12), lights=[FACEKEY(J[0], J[1], 120, y=SADDLE(0.62))], touch=["biscuit", "theo"],
   crowds=STANDS("worried", 171, east=False), cine=DOF(0, 0.002), pop=107)
 S("backwards", 108, "day", [biscuit(0, 0, 90, "smug", path=seg(backing, 108), clips=[("walk", -1)], keepyaw=True),
@@ -190,7 +190,7 @@ def fly(cue):
     path = [(max(0, f - g0), x, z) for f, x, z, y in FLY if f - g0 <= d + 30]
     lift = [(f - g0, y) for f, x, z, y in FLY]
     return dict(path=path, lift=lift, roll=[{"f": f - g0, "v": v} for f, v in ((F0, 0), (F0 + 12, 90), (fr(160) + 8, 150), (F1, 180))])
-S("keptgoing", 152, "day", [thunder(*STOP, -96, "dizzy", clips=[("skidStop", -1)]), A("brunoshut", STOP[0], STOP[1], -96, "shocked", [(154, "hollowShock")], clips=[("armsUp", L(152, 153))], keepyaw=True, **fly(152)),
+S("keptgoing", 152, "day", [thunder(*STOP, -96, "dizzy", clips=[("skidStop", -1)]), A("brunoshut", STOP[0], STOP[1], -96, "shocked", [(153, "scream"), (154, "hollowShock")], clips=[("armsUp", L(152, 153))], keepyaw=True, **fly(152)),
                             biscuit(*BACK, 90, "blank"), rider("theo", 2, "squeeze", item=BENT)],
   cam([STOP[0] - 3, 7.5, STOP[1]], [STOP[0] + 5, 5.0, 12.4], push=0.12, fov=60), touch=[["thunder", "brunoshut"], ["biscuit", "theo"], ["brunoshut", "biscuit"], ["brunoshut", "theo"]], crowds=RAIL("stunned", 231, -34, 0, 14), cine=DOF(0, 0.0008))
 S("overhead", 155, "day", [biscuit(*BACK, 90, "hollowShock"), rider("theo", 0, "shocked", [(158, "hollowShock")], item=BENT, look=[0.0, -0.05]),
@@ -239,7 +239,7 @@ KF = (-0.4, -13.4)   # the king at the front edge of the royal box, above Theo
 S("lance", 215, "gold", [king("proud", [(218, "bigHappy")], sit=False, clips=[("handOver", L(215, 218))]).__or__({"pos": [KF[0], KF[1] - 1.0], "yaw": 0}),
                          theo("blank", [(221, "hollowShock")], x=TE[0], z=TE[1], yaw=0, item=LANCE("#6a2490"), clips=[("holdTiny", L(215, 219))])],
   ots(TE, (KF[0], KF[1] - 1.0), dist=3.2, h=5.4, ty=6.6, side=1.2), crowds=STANDS("cheer", 321), talk=[], cine=DOF([KF[0], 7.6, KF[1]], 0.0012), pop=222)
-S("only", 223, "gold", [theo("shocked", [(225, "worried")], x=TE[0], z=TE[1], yaw=-25, item=LANCE("#6a2490"), clips=[("holdTiny", -1)])],
+S("only", 223, "gold", [theo("shocked", [(224, "hollowShock"), (226, "scream")], x=TE[0], z=TE[1], yaw=-25, item=LANCE("#6a2490"), clips=[("holdTiny", -1)])],
   close_on(*TE, -25, dist=6.8, side=-2.2, h=5.0, push=0.12, whip=-4), lights=[FACEKEY(*TE, 130, c="#ffd8b0")], crowds=STANDS("calm", 331), cine=DOF(0, 0.0024), pop=225)
 EAST = (30.0, 1.0)
 S("practice", 227, "gold", [thunder(*EAST, -90, "grittedAngry", clips=[("watchStill", -1)]), rider("brunomud", 0, "fuming", [(228, "grittedAngry")], item=LANCE(), clips=[("couch", -1)]),
@@ -252,6 +252,82 @@ S("thatshow", 229, "gold", [theo("sweatSmile", [(233, "awkward"), (238, "nervous
   cam([TE[0] + 1.6, 4.0, TE[1]], [TE[0] + 4.5, 4.4, TE[1] + 12], push=0.2, fov=44), lights=[FACEKEY(*TE, 120, c="#ffd8b0")], crowds=STANDS("calm", 351), cine=DOF(0, 0.0016))
 S("entered", 240, "gold", [theo("hollowShock", [(241, "shocked")], x=TE[0], z=TE[1], yaw=-15, item=LANCE("#6a2490"), clips=[("holdTiny", -1)])],
   close_on(*TE, -15, dist=6.6, side=-2.2, h=5.0, push=0.12, whip=3), lights=[FACEKEY(*TE, 130, c="#ffd8b0")], crowds=STANDS("cheer", 361), cine=DOF(0, 0.0026), pop=241)
+
+# ---------------------------------------------------------------- energy pass (zaiyh, 2026-12-05: "more zooms, shakes and pops,
+# especially the first 2-3 seconds"). snap(): a 4-frame zoom-in on a word with a shake and a pop; every shot gets one.
+POPS2 = ["pop_c", "pop_soft_in", "pop_b", "bell_pop", "pop_soft"]; _pi = [0]
+def _keys_f(sh):
+    d = sh["frames"] if "frames" in sh else D(sh["cue"])
+    return [dict(k_, f=(k_["f"] if "f" in k_ else round(k_["u"] * d))) for k_ in sh["camera"]["keys"]], d
+def _pos_at(keys, f):
+    ks = [k_ for k_ in keys if k_["f"] >= 0] or keys
+    if f <= ks[0]["f"]: return ks[0]["pos"]
+    for a_, b_ in zip(ks, ks[1:]):
+        if a_["f"] <= f <= b_["f"]:
+            u = (f - a_["f"]) / max(1, b_["f"] - a_["f"]); return [a_["pos"][i] + (b_["pos"][i] - a_["pos"][i]) * u for i in range(3)]
+    return ks[-1]["pos"]
+SNAPPED = set()
+def snap(name, word, amt=None, a=0.4, sound="pop", frames=4):
+    sh = k.SHOT[name]; keys, d = _keys_f(sh); f = max(0, L(sh["cue"], word))
+    if f >= d - 3: return
+    t = keys[-1]["target"]; p = _pos_at(keys, f); pe = keys[-1]["pos"]
+    near = math.dist(p, t) < 9.5; amt = amt if amt is not None else (0.13 if near else 0.24)
+    cl = lambda q: [q[i] + (t[i] - q[i]) * amt for i in range(3)]
+    if name in SNAPPED:   # a second snap: push on from where the first one left the camera
+        pre = [k_ for k_ in keys if k_["f"] < f]; post_end = keys[-1]
+        new = pre + [{"f": f, "pos": p, "target": t}, {"f": f + frames, "pos": cl(p), "target": t, "ease": "easeOutCubic"}, {"f": d, "pos": cl(post_end["pos"]), "target": t}]
+    else:
+        pre = [k_ for k_ in keys if k_["f"] < f]
+        new = pre + [{"f": f, "pos": p, "target": t}, {"f": f + frames, "pos": cl(p), "target": t, "ease": "easeOutCubic"}, {"f": d, "pos": cl(pe), "target": t, "ease": "easeOutSine"}]
+    sh["camera"]["keys"] = new; SNAPPED.add(name)
+    sh["camera"].setdefault("shake", []).extend(IMPACT(f, a))
+    if sound:
+        snd = POPS2[_pi[0] % len(POPS2)] if sound == "pop" else sound; _pi[0] += 1
+        k.add_sfx(name, {"type": snd, "word": word})
+def strongest(sh):
+    """the longest word in the back two thirds of a shot: usually the one the line leans on"""
+    i0 = sh["cue"]; i1 = CUES[CUES.index(i0) + 1] if CUES.index(i0) + 1 < len(CUES) else len(k.WT)
+    ws = list(range(i0 + max(1, (i1 - i0) // 3), i1)) or [i0]
+    return max(ws, key=lambda i: len(k.WT[i]["w"].strip(".,!?\"'")))
+
+# the hook: rapid punches through the first three seconds
+snap("hook", 1, a=0.55); snap("hook", 5, a=0.5, sound="pop_b")
+k.SHOT["hook"]["camera"].setdefault("shake", []).extend(IMPACT(0, 0.6))
+snap("1350", 8, amt=0.18, a=0.45, sound="transition")
+snap("armour", 12, a=0.45); snap("armour", 14, a=0.5, sound="pop_c")
+snap("noodle", 19, a=0.4, sound="bell_pop")
+# every other shot: one snap on its strongest word (skipping shots that already punch or are wide establishing holds)
+SKIP = {"hook", "1350", "armour", "noodle", "silence", "1350"}
+for sh in list(k.shots):
+    name = sh["id"].split("_", 1)[1]
+    if name in SKIP or name in SNAPPED: continue
+    snap(name, strongest(sh), a=0.38)
+
+# more sounds (user pack + story world): word-timed, kept under the voice
+X = k.add_sfx
+X("noodle", {"type": "whoosh_quick", "word": 16})
+X("grabbed", {"type": "whoosh_quick", "word": 22}); X("bag", {"type": "click", "word": 29})
+X("swimbag", {"type": "riser_burst", "word": 33, "lead": 2.31, "gain": -3}, {"type": "crowd_cheer", "word": 35, "dur": 3.4, "gain": -6})
+X("cheered", {"type": "crowd_cheer", "word": 37, "dur": 1.6, "gain": -3})
+X("bruno", {"type": "telescope_clang", "word": 50, "gain": -6}); X("bus", {"type": "horse_whinny", "word": 58, "gain": -5})
+X("pony", {"type": "bell_pop", "word": 65}); X("flowers", {"type": "crunch", "word": 71, "gain": -3}, {"type": "crunch", "word": 73, "gain": -3})
+X("naturally", {"type": "click", "word": 76})
+X("slammed", {"type": "whoosh_quick", "word": 88}); X("shut", {"type": "telescope_clang", "at": 0, "gain": -1})
+X("accepts", {"type": "crowd_cheer", "word": 98, "dur": 1.2, "gain": -4})
+X("charged", {"type": "riser_burst", "word": 105, "lead": 2.31, "gain": -3}, {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": -4})
+X("didnt", {"type": "fahhh", "word": 106, "gain": -4});   # zaiyh's meme sound: the plan fails (Biscuit doesn't move) X("backwards", {"type": "clock_tick", "at": 0, "dur": "shot", "gain": -5})
+X("snacktable", {"type": "clock_tick", "at": 0, "dur": "shot", "gain": -5})
+X("closer", {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": -1}, {"type": "riser", "word": 139, "lead": 1.84, "gain": -4})
+X("swung", {"type": "whoosh_air", "word": 127}, {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": -3})
+X("bent", {"type": "whoosh_quick", "word": 135}); X("boinked", {"type": "bell_pop", "word": 140})
+X("stopped", {"type": "whoosh_short", "word": 147}); X("sneezed", {"type": "horse_whinny", "word": 151, "gain": -2})
+X("keptgoing", {"type": "whoosh_air", "word": 153}, {"type": "fahhh", "word": 153, "gain": -4});   # Bruno's "oh shoot" X("overhead", {"type": "whoosh_short", "at": 0})
+X("pigpen", {"type": "whoosh_quick", "word": 165}); X("splat", {"type": "splash", "at": 0, "gain": -2}, {"type": "thud_pile", "at": 0, "gain": -3})
+X("silence", {"type": "camera_shutter", "at": 0})
+X("stoodup", {"type": "transition", "at": 0, "gain": -4}); X("gentle", {"type": "crowd_cheer", "word": 189, "dur": 2.0, "gain": -3})
+X("lifting", {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -5}); X("shoulders", {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -4})
+X("lance", {"type": "money", "word": 221, "gain": -4}); X("practice", {"type": "telescope_clang", "word": 228, "gain": -4}); X("only", {"type": "fahhh", "word": 224, "gain": -3})   # Theo's "oh shoot": it was only the practice round
+X("entered", {"type": "riser", "word": 242, "lead": 1.84, "gain": -4})
 
 # ---------------------------------------------------------------- the template's punches (sounds proper come at stage 6)
 k.punch("bus", 60, 0.3, "pop_c"); k.punch("boinked", 139, 0.45, "pop_b"); k.punch("practice", 228, 0.35, "pop_soft_in")
