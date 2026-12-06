@@ -13,6 +13,8 @@ From "final-circle" set-up (2026-12-05, zaiyh):
 - **What the zone has swallowed stays bare:** no crowds, props or effects outside the circle; only the set behind the wall.
 - **No clunky animation; falls and flights are FAST** (zaiyh: "I'd rather it be faster than slower, it's funnier"). A body
   in the air covers its arc in about 12-20 frames, never a slow float; gestures reach their pose in 2-4 frames and hold.
+- **The hook gets into the action fast** (zaiyh): any "before" scene (the kid at his computer) lasts about a second, then
+  a whip-in straight into the game. final-circle: bedroom 1.0 s, in the circle from 1.0 s.
 - **Builds (wall, ramp, floor) get `build_place`** on the frame they appear, `gain` -8. It is synthesised (no ripped game audio).
 
 From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7).
