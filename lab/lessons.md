@@ -20,6 +20,12 @@ frame before any render:
   ones). Final Circle's sleeping kid with a slow 18 % push read as still. In the first shot: `k.snap(<first>, 0, amt=0.15,
   a=0.3, sound="pop")` so a snap zoom starts on frame 0, handheld 0.5, and the character already mid-gesture or reacting
   on frame 0 (no sleeping or idle pose). Check frames 0 and 4 differ visibly.
+- **Frame 0 is a visual event, not setup** (vidIQ, 2026-12-06, "four changes for the next Short", zaiyh passed it on):
+  open on the story's tension in picture before a word is spoken (the shadow detaching, the noodle hitting armour, the
+  mirror cracking). Open cold on the best or most striking shot of the video in the first second; the setup comes after.
+  For a dozing or quiet opener, cut to the event within 1 s.
+- **End within 5-8 s of the payoff, or loop back to frame 1** (same vidIQ note): no long tail after the punchline; where
+  it fits, make the last frame lead back into the first so the Short loops.
 - **Frame 0 is a clear, lit face**, never a dark room, a back or a half-cropped head. Check frame 0 itself: a push can start
   inside an object (the bedroom monitor sits between a front camera and the seated kid; shoot 3/4 from beside it).
 - **The line's payoff word gets the biggest image:** "final circle" = his shocked face filling the frame with the storm

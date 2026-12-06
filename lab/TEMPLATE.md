@@ -10,6 +10,8 @@ is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car dr
 already in motion (snap zoom from frame 0, the character mid-action; vidIQ flagged Final Circle's static opening),
 the hook line's payoff word on the biggest image, both rivals' faces at once in a versus line-up, snap + shake + pop
 on the key words. Where this file disagrees, those win.
+vidIQ, 2026-12-06: frame 1 is a visual event (the story's tension in picture, the video's best shot, before any
+narration), and the video ends within 5-8 s of the payoff or loops back to frame 1.
 
 ## Pace
 - Voice at about 200-210 words a minute: run `scripts/speed_up_voice.py <narration.wav> <words.json> <out.wav>
