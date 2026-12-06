@@ -7,6 +7,14 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "final-circle" (2026-12-05, final 53.7: measured 54.0, visual 53 by Claude's own review; report lab/reports/final-circle.md):
+- **Always do the energy pass** (snap zooms + small shakes, as knights): final-circle skipped it and camera fell to 24
+  (24 % nearly still frames). Close-ups need a real creep: raise story_kit's close-up push cap 12 % -> ~20 %, `hh` 0.5+.
+- **Open-field sets are too plain** (forestPath: edge density 3 % vs 13.6 %). Dress the ground with rocks, crates, fences
+  and loot inside the playing area, or use a textured set.
+- **Colour arc:** end warmer and darker than the start (win and coda in GOLDEN_HOUR with the umbrella key fix).
+- **No runs of same-angle close-ups:** alternate close-up, OTS and two-shot for a character speaking over several shots.
+
 From "final-circle" set-up (2026-12-05, zaiyh):
 - **Storm zone = vfx `zone`** {centre [x,z], radius, height, next (white ring radius), shrinkTo/shrinkFrom/shrinkUntil,
   opacity 0.45, color}. Keep it plain and see-through: no streaks, rain or thunder in it (zaiyh: "just a zone around it").
