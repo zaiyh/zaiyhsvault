@@ -31,6 +31,13 @@ silent hold 1.04 s.
 | 9 | Captions and faces | 7 | captions sit on torsos, faces clear; expressions change on the words |
 | 10 | Overall | 5 | same characters and edit rhythm, but flatter and calmer than the series |
 
+## v2 (improvement pass, same day): final 59.3 = measured 59.8 x 0.7 + visual 58 x 0.3
+Energy pass (story_kit `snap`/`energy`, close-up push cap 0.2, handheld 0.5), circle dressed with rocks, crates, loot
+and leftover wooden builds, GOLDEN_HOUR for the win and the lobby. Camera 24 -> 38, arc 35 -> 57, captions 79 -> 90,
+colour 56 -> 58; detail stayed 6-8 (the dressing only shows in wide shots; close-ups dominate). Visual: movement 5,
+staging 5, lighting 7 (others as v1). Music: zaiyh's "Fallen Down but more comforting" cover, full track from the
+start, 7 dB under the voice, muxed onto the v2 render (`out/final-circle_v2.mp4`).
+
 ## What to change next time
 1. **Energy pass on every shot** (knights did it, this one did not): snap zooms and small shakes; close-ups need a
    real creep (raise story_kit's 12 % close-up push cap to about 20 %) and `hh` 0.5+. Camera 24 -> knights' 59.

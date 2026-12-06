@@ -14,13 +14,18 @@ from story_kit import Kit, YAW, IMPACT, DOF, FACEKEY
 
 # ---------------------------------------------------------------- looks
 HAZE = {"fog": {"color": "#d6e0f0", "density": 0.005}}
+# the win and the lobby end warm (lab/lessons: colour arc); the umbrella key fix so faces are lit from the front
+GOLD = {"fog": {"color": "#f0c8a0", "density": 0.005}, "lights": {"hemi": {"sky": "#b8b8e0", "ground": "#6a4a38", "intensity": 1.15},
+        "key": {"color": "#ffb878", "intensity": 3.2, "from": [-0.75, 0.32, 0.58], "shadow": True}}}
 SCENES = {"room": dict(set="bedroom", look="INTERIOR_CANDLE", setParams={"night": True}),
           "circle": dict(set="forestPath", look="DAY_FAIR", lookOverrides=HAZE),
-          "lobby": dict(set="forestPath", look="DAY_FAIR", lookOverrides=HAZE)}
+          "lobby": dict(set="forestPath", look="DAY_FAIR", lookOverrides=HAZE),
+          "circlegold": dict(set="forestPath", look="GOLDEN_HOUR", lookOverrides=GOLD),
+          "lobbygold": dict(set="forestPath", look="GOLDEN_HOUR", lookOverrides=GOLD)}
 CUES = [0, 4, 7, 11, 14, 17, 20, 27, 32, 35, 44, 49, 57, 61, 63, 69, 72, 76, 80, 84, 86, 91, 98, 103, 108, 115, 120, 124,
         131, 139, 145, 152, 156, 159, 165, 169, 175, 182, 186, 188, 193, 198, 205, 213, 219]
 REST = {"kid": "eyesClosedTalk", "me": "nervous", "blaze": "smug", "lobbyA": "happyArcs", "lobbyB": "grin", "lobbyC": "catSmile"}
-k = Kit(HERE, SCENES, CUES, REST)
+k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
 
 # ---------------------------------------------------------------- places
@@ -47,8 +52,43 @@ def ramp_items(appear=None):
     return [{"shape": "box", "pos": [RX, RH / 2, mz], "size": [3.4, 0.3, ln], "rotX": ang, "color": "#b98a52", **ap},
             *[{"shape": "box", "pos": [RX + s * 1.75, RH / 2 + 0.35, mz], "size": [0.22, 0.6, ln], "rotX": ang, "color": "#8a6438", **ap2} for s in (-1, 1)],
             *[{"shape": "box", "pos": [RX + s * 1.5, RH / 2 - 0.2, R1 + 0.6], "size": [0.3, RH, 0.3], "color": "#8a6438", **ap2} for s in (-1, 1)]]
+# set dressing inside the circle (lab/lessons: open-field sets are too plain): rocks, crates, a loot chest, leftover
+# wooden builds from earlier fights, grass tufts. Kept inside the zone (zaiyh: what it swallowed stays bare), out of every
+# actor's spot and path, and low enough that the cameras (y 3.5+) see over them.
+import random
+KEEP = [(ME, 3.2), (BUSH, 3.0), (B0, 3.2), (BUSH2, 3.0), ((4.0, -8.5), 2.6), ((0.3, -19.5), 2.6)]
+def _clear(x, z):
+    if math.hypot(x - ZC[0], z - ZC[1]) > ZR - 2.5: return False
+    if abs(x - RX) < 3.0 and z < -6: return False                     # Blaze's run, the ramp and his flight
+    return all(math.hypot(x - a[0], z - a[1]) > r for a, r in KEEP)
+def _dress():
+    rnd = random.Random(11); out = []
+    def rock(x, z, s):
+        out.append({"shape": "box", "pos": [x, 0.35 * s, z], "size": [1.3 * s, 0.8 * s, 1.1 * s], "color": rnd.choice(["#8a8a86", "#7a7c80", "#9a968e"]), "rotY": rnd.uniform(0, 90), "rotX": rnd.uniform(-8, 8)})
+    def crate(x, z, n=1):
+        for i in range(n):
+            ry = rnd.uniform(0, 30)
+            out.append({"shape": "box", "pos": [x, 0.65 + 1.3 * i, z], "size": [1.3, 1.3, 1.3], "color": "#a8743e", "rotY": ry})
+            out.append({"shape": "box", "pos": [x, 0.65 + 1.3 * i, z], "size": [1.36, 0.22, 1.36], "color": "#6a4424", "rotY": ry})
+    def wall(x, z, ry):
+        out.append({"shape": "box", "pos": [x, 1.6, z], "size": [3.4, 3.2, 0.22], "color": "#b98a52", "rotY": ry})
+        for dy in (-1.4, 0, 1.4): out.append({"shape": "box", "pos": [x, 1.6 + dy, z], "size": [3.5, 0.2, 0.3], "color": "#8a6438", "rotY": ry})
+    for x, z, ry in [(9.0, -29.0, 70), (-9.0, -31.0, -60), (9.5, -14.0, 15)]: wall(x, z, ry)
+    for x, z, n in [(6.8, -23.0, 2), (-8.0, -24.5, 1), (5.0, -35.0, 1), (-6.5, -6.5, 1)]: crate(x, z, n)
+    out += [{"shape": "box", "pos": [-6.2, 0.5, -11.5], "size": [1.6, 1.0, 1.0], "color": "#e8b830", "glow": 0.25, "rotY": 20},
+            {"shape": "box", "pos": [-6.2, 1.05, -11.5], "size": [1.7, 0.18, 1.1], "color": "#5a3a8a", "rotY": 20}]  # loot chest
+    for x, z, s in [(6.0, -17.5, 1.0), (5.8, -27.5, 1.3), (-7.2, -27.0, 1.1), (7.5, -33.5, 0.9), (-6.8, -35.5, 1.2), (3.8, -38.5, 0.8), (-3.8, -8.5, 0.7), (7.0, -6.0, 1.0), (-8.5, -14.0, 0.9)]:
+        if _clear(x, z): rock(x, z, s)
+    n = 0
+    while n < 60:                                                     # grass tufts
+        x, z = rnd.uniform(-14, 14), rnd.uniform(-40, 1)
+        if not _clear(x, z): continue
+        h = rnd.uniform(0.3, 0.6); out.append({"shape": "box", "pos": [x, h / 2, z], "size": [0.22, h, 0.22], "color": rnd.choice(["#4a9a3a", "#3a8a34", "#5aa83a"]), "rotY": rnd.uniform(0, 90)}); n += 1
+    return out
+DRESS = _dress()
+
 def world(ramp=True, ramp_appear=None, bush2=True, shrink=None, extra=()):
-    items = bush_items(*BUSH) + (bush_items(*BUSH2) if bush2 else []) + (ramp_items(ramp_appear) if ramp else [])
+    items = bush_items(*BUSH) + (bush_items(*BUSH2) if bush2 else []) + (ramp_items(ramp_appear) if ramp else []) + DRESS
     return [ZONE(shrink), {"type": "props", "items": items}, *extra]
 
 # ---------------------------------------------------------------- people
@@ -164,17 +204,24 @@ S("health", 188, "circle", [A("blaze", RX, WALL_Z, 0, "dizzy", [(190, "hollowSho
   sfx=[{"type": "pop_b", "word": 190}, {"type": "pop_c", "word": 191}, {"type": "pop_soft", "word": 192}])
 
 # ================================================================ 7. victory and the lobby (193-227)
-S("victory", 193, "circle", [me("shocked", [(197, "starstruck")], yaw=0)], close_on(*ME, 0, push=0.12, whip=5), vfx=world(), lights=[FACEKEY(*ME)], pop=197)
+S("victory", 193, "circlegold", [me("shocked", [(197, "starstruck")], yaw=0)], close_on(*ME, 0, push=0.12, whip=5), vfx=world(), lights=[FACEKEY(*ME)], pop=197)
 FW = [{"type": "burst", "pos": [ME[0] + dx, 16 + dy, ME[1] + dz], "at": a, "count": 28, "size": 0.32, "color": c, "color2": "#ffffff", "speed": 0.55, "spread": 1,
        "gravity": 0.25, "drag": 0.05, "life": 30} for dx, dy, dz, a, c in [(-5, 0, -4, 4, "#ff5a8a"), (4, 3, -6, 12, "#ffd23a"), (0, 6, -9, 20, "#5ad0ff"), (-3, 2, -7, 28, "#9aff6a")]]
-S("fireworks", 198, "circle", [me("bigHappy", [(203, "laugh")], yaw=0, clips=[("armsUp", 199)])], cam([ME[0], 9, ME[1] - 4], [ME[0] + 2, 1.6, ME[1] + 9], push=0.2, fov=58),
+S("fireworks", 198, "circlegold", [me("bigHappy", [(203, "laugh")], yaw=0, clips=[("armsUp", 199)])], cam([ME[0], 9, ME[1] - 4], [ME[0] + 2, 1.6, ME[1] + 9], push=0.2, fov=58),
   vfx=world(extra=FW), sfx=[{"type": "crowd_cheer", "word": 199, "gain": -10}])
 LOBBY = [("lobbyA", -2.6, -7.5, 20, True), ("lobbyB", 3.2, -17.5, 0, False), ("lobbyC", 2.6, -10.5, -15, True), ("blaze", -2.4, -14.5, 10, True), ("me", 0.0, -3.5, 0, False)]
 def lobby(faces=True):
     return [A(c, x, z, y, "laugh" if dance else "blank", [(209, "bigHappy" if dance else "shocked")] if faces else (), clips=CHICKEN if dance else [("shrugOut", -1)]) for c, x, z, y, dance in LOBBY]
-S("lobby", 205, "lobby", lobby(), cam([0, 4, -9], [3, 6, 7], push=0.25, fov=52, whip=-5), crowds=[], pop=209)
-S("everymatch", 213, "lobby", [a for a in lobby(False) if a["character"] != "me"], cam([0, 4, -11], [6, 7, 5], push=0.2, fov=50))
-S("won", 219, "lobby", [me("wink", [(223, "bigHappy"), (226, "smug")], x=0.0, z=-3.5, yaw=0)], close_on(0.0, -3.5, 0, push=0.12), lights=[FACEKEY(0.0, -3.5)], pop=223)
+S("lobby", 205, "lobbygold", lobby(), cam([0, 4, -9], [3, 6, 7], push=0.25, fov=52, whip=-5), crowds=[], pop=209)
+S("everymatch", 213, "lobbygold", [a for a in lobby(False) if a["character"] != "me"], cam([0, 4, -11], [6, 7, 5], push=0.2, fov=50))
+S("won", 219, "lobbygold", [me("wink", [(223, "bigHappy"), (226, "smug")], x=0.0, z=-3.5, yaw=0)], close_on(0.0, -3.5, 0, push=0.12), lights=[FACEKEY(0.0, -3.5)], pop=223)
+
+# ================================================================ energy pass (lab/lessons, final-circle review: camera 24)
+# the hook punches hard through its first seconds; every other shot gets one snap zoom on its strongest word
+k.snap("woke", 5, a=0.55, sound=None); k.snap("aerial", 9, amt=0.18, a=0.4, sound=None); k.snap("twoleft", 12, a=0.4, sound=None)
+k.snap("gold", 25, a=0.4, sound=None); k.snap("panicked", 62, a=0.45, sound=None); k.snap("built", 75, a=0.35, sound=None)
+k.snap("theramp", 171, a=0, sound=None); k.snap("victory", 197, a=0, sound=None)
+k.energy(skip={"asleep", "ran", "straight", "fireworks"})   # fireworks: a push drops his face to the frame bottom
 
 # ================================================================ sound pass (stage 6, sfx/usage.md and lab/TEMPLATE.md)
 # Warrior risers on the hook and each hype moment, each file once, lead = its loudest point (peaks.json) so the peak lands
