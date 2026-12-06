@@ -7,7 +7,8 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
-From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7):
+From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7).
+FINAL = v2, approved by zaiyh ("I love it. Looks great."); render in renders/knights_v2.mp4 (phone copy, crf 22, 15 MB):
 - **Big horses still swallow the frame.** Bruno is back on Thunder, but in about 10 Thunder shots (charged, boinked,
   stopped dead, sneezed, kept going) the caparison fills 60-70 % of the frame and Bruno is small or cut off at the
   top. Frame riders from 3/4 above the saddle (camera y at the rider's chest, 1.5x farther back) so the cloth stays in
