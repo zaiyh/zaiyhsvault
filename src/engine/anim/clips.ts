@@ -243,3 +243,21 @@ clips.add("swingOver", { tracks: {
   torsoPitch: [{ f: 0, v: 0 }, { f: 8, v: -10, ease: "sine" }, { f: 16, v: 16, ease: "snap" }, { f: 24, v: 10, ease: "sine" }] } });
 /** couching a lance: right arm forward and down, so a held lance points ahead */
 clips.add("couch", { tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 6, v: 80, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 8 }], torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 12 }] } });
+
+// ---- knights noodle swing v2 (zaiyh: "more fluid, make it last the frame ... an actual swing, not just holding")
+/** a big two-handed swing that fills about 2 s: slow wind-up behind the head (0-20), a nervous hold at the top (20-28),
+ *  a smooth arc down and across (28-44), then follow-through low (44-60) */
+clips.add("noodleSwing", { tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 25 }, { f: 20, v: 185, ease: "sine" }, { f: 24, v: 180 }, { f: 28, v: 188 }, { f: 44, v: 55, ease: "sine" }, { f: 60, v: 70, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 25 }, { f: 20, v: 170, ease: "sine" }, { f: 24, v: 166 }, { f: 28, v: 172 }, { f: 44, v: 45, ease: "sine" }, { f: 60, v: 60, ease: "sine" }],
+  "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 20, v: -10, ease: "sine" }, { f: 44, v: 18, ease: "sine" }, { f: 60, v: 10, ease: "sine" }],
+  "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 20, v: 10, ease: "sine" }, { f: 44, v: -6, ease: "sine" }, { f: 60, v: -2, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 2 }, { f: 20, v: -12, ease: "sine" }, { f: 28, v: -14 }, { f: 44, v: 18, ease: "sine" }, { f: 60, v: 12, ease: "sine" }],
+  headYaw: [{ f: 0, v: 0 }, { f: 20, v: -8, ease: "sine" }, { f: 44, v: 12, ease: "sine" }, { f: 60, v: 8, ease: "sine" }] } });
+/** the follow-through as the noodle folds: arms keep sweeping down and across, a small wobble at the end */
+clips.add("noodleFollow", { tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 80 }, { f: 10, v: 50, ease: "sine" }, { f: 16, v: 58, ease: "sine" }, { f: 24, v: 52, ease: "sine" }],
+  "L.shoulderPitch": [{ f: 0, v: 70 }, { f: 10, v: 42, ease: "sine" }, { f: 16, v: 50, ease: "sine" }, { f: 24, v: 44, ease: "sine" }],
+  "R.shoulderRoll": [{ f: 0, v: 14 }, { f: 12, v: 24, ease: "sine" }, { f: 24, v: 20 }],
+  torsoPitch: [{ f: 0, v: 14 }, { f: 10, v: 20, ease: "sine" }, { f: 24, v: 16, ease: "sine" }],
+  headYaw: [{ f: 0, v: 8 }, { f: 12, v: 14, ease: "sine" }, { f: 24, v: 12, ease: "sine" }] } });

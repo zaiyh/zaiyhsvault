@@ -92,7 +92,7 @@ S("grabbed", 20, "day", [theo("shocked", [(23, "worried")], yaw=-50, item=NOODLE
   cam([-4.6, 4.4, -7.4], [-1.4, 5.4, 2.6], push=0.2, fov=46), crowds=STANDS("calm", 31), lights=[FACEKEY(*T0)], touch=["theo", "herald"], pop=22)
 S("bag", 25, "day", [theo("awkward", [(29, "nervous")], yaw=-60, item=NOODLE),
                      A("herald", HER[0], HER[1], 70, "suspicious", [(28, "thinking"), (31, "proud")], clips=[("reachForward", -1)], look=[0.03, 0.03])],
-  ots((HER[0] - 0.2, HER[1] - 0.4), (T0[0] - 0.4, T0[1]), dist=4.6, h=5.6, ty=4.0, side=-1.8), lights=[FACEKEY(*T0)], cine=DOF([T0[0] - 0.6, 3.4, T0[1]], 0.0022), pop=31,
+  ots((HER[0] - 0.2, HER[1] - 0.4), (T0[0] - 0.4, T0[1]), dist=6.8, h=6.0, ty=4.4, side=-3.0), lights=[FACEKEY(*T0)], cine=DOF([T0[0] - 0.6, 3.4, T0[1]], 0.0022), pop=31,
   touch=["theo", "herald"])
 HER2 = (-8.6, -9.0)
 S("swimbag", 33, "day", [A("herald", HER2[0], HER2[1], 150, "bigHappy", [(35, "proud")], item={"kind": "trumpet"}, clips=[("armsUp", 33)], talkStyle="shout"),
@@ -103,14 +103,14 @@ S("cheered", 37, "day", [theo("surprised", [(39, "awkward")], yaw=0, item=NOODLE
 
 # ================================================================ 2. Bruno, Thunder, Biscuit (12-22)
 BR0 = (31.0, 1.0)
-S("farend", 41, "day", [thunder(*BR0, -90, "angryFrown", clips=[("watchStill", -1)]), rider("bruno", 0, "smug", [(45, "stern")], item=LANCE())],
-  cam([BR0[0], 7, BR0[1]], [-6, 6.5, 4.0], push=0.06, fov=22, hh=0.25), crowds=STANDS("calm", 61), touch=["thunder", "bruno"], cine=DOF([BR0[0], 7, BR0[1]], 0.0006), pop=47)
-S("bruno", 48, "day", [thunder(*BR0, -90, "angryFrown", clips=[("watchStill", -1)]), rider("bruno", 0, "smug", [(51, "grin")], item=LANCE(), clips=[("armsUp", 50)])],
-  cam([BR0[0], 8.6, BR0[1]], [BR0[0] - 9, 2.0, BR0[1] + 4.5], push=0.14, fov=42, whip=-4), crowds=STANDS("cheer", 71, west=False), touch=["thunder", "bruno"],
+S("farend", 41, "day", [thunder(*BR0, -90, "angryFrown"), rider("bruno", 0, "smug", [(45, "stern")], item=LANCE())],
+  cam([BR0[0], 10.5, BR0[1]], [BR0[0] - 30, 9.0, 12.2], push=0.06, fov=26, hh=0.25), crowds=STANDS("calm", 61), touch=["thunder", "bruno"], cine=DOF([BR0[0], 7, BR0[1]], 0.0006), pop=47)
+S("bruno", 48, "day", [thunder(*BR0, -90, "angryFrown"), rider("bruno", 0, "smug", [(51, "grin")], item=LANCE(), clips=[("armsUp", 50)])],
+  cam([BR0[0], 11.2, BR0[1]], [BR0[0] - 9, 4.0, 12.2], push=0.14, fov=46, whip=-4), crowds=STANDS("cheer", 71, west=False), touch=["thunder", "bruno"],
   lights=[FACEKEY(BR0[0], BR0[1], 140, y=SADDLE(1.7))], cine=DOF([BR0[0], 8.6, BR0[1]], 0.0012), pop=52)
-S("bus", 53, "day", [thunder(BR0[0] - 4, BR0[1], -90, "angryFrown", clips=[("watchStill", -1)]), rider("bruno", 0, "smug", item=LANCE()),
+S("bus", 53, "day", [thunder(BR0[0] - 4, BR0[1], -90, "angryFrown"), rider("bruno", 0, "smug", item=LANCE()),
                      theo("hollowShock", [(57, "shocked")], x=BR0[0] - 14, z=BR0[1] + 3.5, yaw=-70 + 180, item=NOODLE)],
-  cam([BR0[0] - 6, 6.0, BR0[1] + 1], [BR0[0] - 22, 1.2, BR0[1] + 9], push=0.18, fov=46, rise=0.6), crowds=STANDS("calm", 81, west=False), touch=["thunder", "bruno"], pop=60)
+  cam([BR0[0] - 6, 8.5, BR0[1] + 1], [BR0[0] - 24, 2.4, BR0[1] + 11], push=0.18, fov=52, rise=0.6), crowds=STANDS("calm", 81, west=False), touch=["thunder", "bruno"], pop=60)
 S("pony", 61, "day", [biscuit(*BED, 160, "happyArcs", [(65, "neutralTalk")], clips=[("graze", 64)]), theo("worried", [(66, "awkward")], x=BED[0] + 3.8, z=BED[1] + 0.5, yaw=-80, item=NOODLE)],
   cam([BED[0] + 1.6, 3.0, BED[1] - 0.4], [BED[0] - 6.0, 4.2, BED[1] + 9.5], push=0.2, fov=46, whip=-3), crowds=STANDS("calm", 91), cine=DOF([BED[0], 2.6, BED[1]], 0.0018), pop=67, touch=["biscuit", "set"])
 S("flowers", 68, "day", [biscuit(*BED, 175, "happyArcs", clips=[("graze", -1)])],
@@ -140,7 +140,7 @@ S("trumpet", 99, "day", [A("trumpeter", *TR, 40, "determined", [(101, "squeeze")
 d = D(103)
 S("charged", 103, "day", [thunder(0, 0, None, "angryFrown", path=seg(charge, 103), clips=[("runLeaning", -1)]),
                           rider("brunoshut", 0, "angryFrown", [(105, "grittedAngry")], item=LANCE(), clips=[("couch", -1)])],
-  cam([charge(fr(103))[0] - 2, 6.5, 1.0], [charge(fr(103))[0] - 26, 3.0, 8.0], push=0.25, fov=40, shake=IMPACT(L(103, 105), 0.35)), crowds=STANDS("cheer", 161, west=False), touch=["thunder", "brunoshut"],
+  cam([charge(fr(103))[0] - 2, 9.5, 1.0], [charge(fr(103))[0] - 26, 6.0, 12.2], push=0.25, fov=42, shake=IMPACT(L(103, 105), 0.35)), crowds=STANDS("cheer", 161, west=False), touch=["thunder", "brunoshut"],
   cine=DOF(0, 0.0008))
 S("didnt", 106, "day", [biscuit(*J, 90, "blank", [(107, "deadpan")]), rider("theo", 0, "hollowShock", [(107, "scream")], item=NOODLE, clips=[("tugForward", 106)])],
   close_on(J[0] + 0.4, J[1], 120, dist=8.6, side=0.6, h=4.6, ty=4.8, push=0.12), lights=[FACEKEY(J[0], J[1], 120, y=SADDLE(0.62))], touch=["biscuit", "theo"],
@@ -153,43 +153,53 @@ S("snacktable", 111, "day", [biscuit(0, 0, 90, "happyArcs", [(115, "starstruck")
   cam([-24.5, 3.6, 7.0], [-16, 6.5, 19], push=0.18, fov=44), touch=["biscuit", "theo"], crowds=RAIL("calm", 191, -34, -14, 10), cine=DOF([-25, 3, 8], 0.0012), pop=115)
 S("closer", 117, "day", [thunder(0, 0, None, "grittedAngry", path=seg(charge, 117), clips=[("runLeaning", -1)]),
                          rider("brunoshut", 0, "grittedAngry", item=LANCE(), clips=[("couch", -1)])],
-  cam([charge(fr(117) + 20)[0], 5.5, charge(fr(117) + 20)[1]], [STOP[0] - 2, 1.0, STOP[1] + 3.5], push=0.06, fov=36, shake=IMPACT(4, 0.3), hh=0.6), crowds=STANDS("worried", 201), touch=["thunder", "brunoshut"],
+  cam([charge(fr(117) + 20)[0], 9.5, charge(fr(117) + 20)[1]], [STOP[0] - 8, 2.0, 12.2], push=0.06, fov=44, shake=IMPACT(4, 0.3), hh=0.6), crowds=STANDS("worried", 201), touch=["thunder", "brunoshut"],
   cine=DOF(0, 0.0006))
 S("shuteyes", 120, "day", [biscuit(*BACK, 90, "nervous"), rider("theo", 0, "squeeze", [(122, "eyesClosedTalk"), (124, "squeeze")], item=NOODLE, clips=[("headShake", 123)])],
   close_on(BACK[0], BACK[1], 50, dist=8.0, side=0.9, h=7.4, ty=6.0, push=0.1), lights=[FACEKEY(BACK[0], BACK[1], 130, y=SADDLE(0.62))],
   touch=["biscuit", "theo"], cine=DOF(0, 0.0024), pop=124)
-S("swung", 125, "day", [biscuit(*BACK, 90, "worried"), rider("theo", 0, "squeeze", [(130, "grittedAngry")], item=NOODLE, clips=[("swingOver", 126)], talkStyle="shout"),
+S("swung", 125, "day", [biscuit(*BACK, 90, "worried"), rider("theo", 0, "squeeze", [(130, "grittedAngry")], item=NOODLE, clips=[("noodleSwing", -1)], talkStyle="shout"),
                         thunder(0, 0, None, "grittedAngry", path=seg(charge, 125), clips=[("runLeaning", -1)]), rider("brunoshut", 2, "grittedAngry", item=LANCE(), clips=[("couch", -1)])],
-  cam([BACK[0] + 4.5, 5.5, BACK[1] - 0.5], [BACK[0] + 2.5, 5.0, 12.2], push=0.12, fov=58, whip=4), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
+  cam([BACK[0] + 2.5, 6.5, BACK[1] - 0.5], [BACK[0] - 2.0, 6.0, 12.2], push=0.1, fov=62, whip=4), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
   crowds=RAIL("worried", 211, -34, 4, 16), cine=DOF([BACK[0], 5, BACK[1]], 0.001))
 
 # ================================================================ 5. boink, sneeze, flight, splat (41-52)
 NOSE = (STOP[0] - 4.4, STOP[1] + 0.6)   # Thunder's nose at the stop (size 1.7)
-S("bent", 134, "day", [biscuit(*BACK, 90, "worried"), rider("theo", 0, "shocked", [(135, "hollowShock")], item=BENT, clips=[("castForward", -1)]),
+S("bent", 134, "day", [biscuit(*BACK, 90, "worried"), rider("theo", 0, "shocked", [(135, "hollowShock")], item=BENT, clips=[("noodleFollow", -1)]),
                        thunder(*STOP, -96, "shocked"), rider("brunoshut", 2, "grittedAngry", item=LANCE(), clips=[("couch", -1)])],
   cam([BACK[0] + 2.6, 6.2, BACK[1] - 0.5], [BACK[0] + 5.5, 7.5, BACK[1] + 6.0], push=0.1, fov=44), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
   cine=DOF([BACK[0] + 2.4, 6, BACK[1]], 0.0022), pop=135)
 S("boinked", 138, "day", [thunder(*STOP, -96, "shocked", [(141, "dizzy")], clips=[("skidStop", L(138, 139))]), rider("brunoshut", 0, "grittedAngry", item=LANCE(), clips=[("couch", -1)]),
                           biscuit(*BACK, 90, "worried"), rider("theo", 2, "squeeze", item=BENT, clips=[("castForward", -1)])],
-  cam([NOSE[0], 7.6, NOSE[1]], [NOSE[0] + 1.5, 7.0, NOSE[1] + 8.5], push=0.1, fov=46, shake=IMPACT(L(138, 139), 0.5)), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
+  cam([NOSE[0], 9.6, NOSE[1]], [NOSE[0] + 2.5, 9.0, NOSE[1] + 10.0], push=0.1, fov=48, shake=IMPACT(L(138, 139), 0.5)), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
   lights=[FACEKEY(NOSE[0], NOSE[1], 120, y=3)], cine=DOF([NOSE[0], 7.4, NOSE[1]], 0.002), pop=139)
 S("stopped", 146, "day", [thunder(*STOP, -96, "shocked", [(149, "hollowShock")], clips=[("skidStop", -1)]), rider("brunoshut", 0, "shocked", item=LANCE(), clips=[("couch", -1)]),
                           biscuit(*BACK, 90, "blank"), rider("theo", 2, "squeeze", item=BENT)],
-  cam([STOP[0] - 1, 5.0, STOP[1]], [STOP[0] + 4, 1.4, STOP[1] + 14], push=0.16, fov=44, shake=IMPACT(L(146, 148), 0.4)), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
+  cam([STOP[0] - 1, 8.0, STOP[1]], [STOP[0] + 4, 3.0, 12.2], push=0.16, fov=54, shake=IMPACT(L(146, 148), 0.4)), touch=[["biscuit", "theo"], ["thunder", "brunoshut"]],
   crowds=RAIL("stunned", 221, -34, 0, 14), cine=DOF(0, 0.001), pop=148)
 S("sneezed", 150, "day", [thunder(*STOP, -96, "squeeze", [(151, "dizzy")], clips=[("sneeze", L(150, 151) - 14)]), rider("brunoshut", 0, "shocked", item=LANCE())],
-  close_on(NOSE[0] + 1.6, NOSE[1], -96, dist=8.0, side=1.5, h=8.0, ty=7.6, push=0.1), touch=["thunder", "brunoshut"],
+  close_on(NOSE[0] + 1.6, NOSE[1], -96, dist=10.0, side=1.5, h=10.6, ty=9.8, push=0.1), touch=["thunder", "brunoshut"],
   vfx=[{"type": "burst", "pos": [NOSE[0] - 0.6, 6.6, NOSE[1]], "at": L(150, 151), "count": 22, "speed": 0.35, "dir": [-1, -0.2, 0], "spread": 0.6, "gravity": 0, "drag": 0.12,
         "size": 0.45, "color": "#f4f8ff", "color2": "#d8f0c8", "shape": "puff", "life": 30}], cine=DOF(0, 0.0018), pop=151)
 # Bruno leaves the saddle and flies on (global): saddle -> over Theo's head -> over the west fence -> the pen
 F0 = fr(152) + 6; F1 = fr(169)
-# roll pivots at the feet: at 180 he hangs head-down below them, so the lift keys carry his height (he lands head-first)
-FLY = [(F0, STOP[0], STOP[1], SADDLE(1.7)), (F0 + 14, BACK[0] + 0.5, BACK[1] - 1.6, 12.0), (fr(160) + 8, -36, 2.4, 13.0), (F1, PEN[0] + 1, PEN[1], 5.3)]
+# zaiyh: "more fluid when he falls into the pig pen": one smooth ballistic arc sampled every 2 frames, not straight segments.
+# Horizontal speed is constant, height is a parabola (apex about 13 over the lists), the tumble eases 0 -> 180 deg.
+# Roll pivots at the feet: at 180 he hangs head-down below them, so he lands head-first with his feet at 5.3.
+F0 = fr(152) + 6; F1 = fr(169)
+Y0, Y1, HUMP = SADDLE(1.7), 5.3, 7.4
+def fly_at(g):
+    u = min(1, max(0, (g - F0) / (F1 - F0)))
+    x = STOP[0] + (PEN[0] + 1 - STOP[0]) * u; z = STOP[1] + (PEN[1] - STOP[1]) * u
+    y = Y0 * (1 - u) + Y1 * u + 4 * HUMP * u * (1 - u)
+    roll = 180 * (u * u * (3 - 2 * u))
+    return x, z, y, roll
 def fly(cue):
     g0, d = fr(cue), D(cue)
-    path = [(max(0, f - g0), x, z) for f, x, z, y in FLY if f - g0 <= d + 30]
-    lift = [(f - g0, y) for f, x, z, y in FLY]
-    return dict(path=path, lift=lift, roll=[{"f": f - g0, "v": v} for f, v in ((F0, 0), (F0 + 12, 90), (fr(160) + 8, 150), (F1, 180))])
+    fs = sorted(set([max(F0, g0)] + list(range(max(F0, g0), min(F1, g0 + d) + 1, 2)) + [min(F1, g0 + d)]))
+    if g0 + d < F0: fs = [F0]
+    pts = [(f - g0,) + fly_at(f) for f in fs]
+    return dict(path=[(f, x, z) for f, x, z, y, r in pts], lift=[(f, y) for f, x, z, y, r in pts], roll=[{"f": f, "v": r} for f, x, z, y, r in pts])
 S("keptgoing", 152, "day", [thunder(*STOP, -96, "dizzy", clips=[("skidStop", -1)]), A("brunoshut", STOP[0], STOP[1], -96, "shocked", [(153, "scream"), (154, "hollowShock")], clips=[("armsUp", L(152, 153))], keepyaw=True, **fly(152)),
                             biscuit(*BACK, 90, "blank"), rider("theo", 2, "squeeze", item=BENT)],
   cam([STOP[0] - 3, 7.5, STOP[1]], [STOP[0] + 5, 5.0, 12.4], push=0.12, fov=60), touch=[["thunder", "brunoshut"], ["biscuit", "theo"], ["brunoshut", "biscuit"], ["brunoshut", "theo"]], crowds=RAIL("stunned", 231, -34, 0, 14), cine=DOF(0, 0.0008))
@@ -216,7 +226,7 @@ S("softsword", 177, "gold", [king("starstruck", [(181, "bigHappy"), (185, "proud
   close_on(KING[0], KING[1], 8, dist=8.2, side=1.4, h=4.8 + RY, ty=4.9 + RY, push=0.12), crowds=STANDS("calm", 271), talk=[(0, L(177, 187))],
   lights=[FACEKEY(*KING, 140, y=RY)], cine=DOF(0, 0.0018), pop=181)
 S("gentle", 187, "gold", [king("laugh", [(189, "bigHappy")], sit=False, clips=[("armsUp", 187)], talkStyle="shout")],
-  cam([KING[0], 6 + RY, KING[1]], [KING[0] - 8, 2.0, KING[1] + 13], push=0.2, fov=48, whip=-4), crowds=STANDS("cheer", 281), talk=[(0, L(187, 191))], pop=190)
+  close_on(KING[0], -18.2, 0, dist=10.0, side=2.4, h=5.0 + RY, ty=5.0 + RY, push=0.12, whip=-4), crowds=STANDS("cheer", 281), talk=[(0, L(187, 191))], pop=190)
 TE = (-2.5, -9.9)   # Theo in front of the royal box for the ending
 S("bathroom", 191, "gold", [theo("embarrassed", [(196, "sweatSmile"), (200, "awkward")], x=TE[0], z=TE[1], yaw=-10, item=BENT, clips=[("shrugOut", 193)])],
   close_on(*TE, -10, dist=7.0, side=1.0, push=0.12), lights=[FACEKEY(*TE, 120, c="#ffd8b0")], crowds=RAIL("calm", 291, -20, 16, 14), talk=[(L(191, 192), L(191, 203) - 6)], cine=DOF(0, 0.0022), pop=202)
@@ -242,9 +252,9 @@ S("lance", 215, "gold", [king("proud", [(218, "bigHappy")], sit=False, clips=[("
 S("only", 223, "gold", [theo("shocked", [(224, "hollowShock"), (226, "scream")], x=TE[0], z=TE[1], yaw=-25, item=LANCE("#6a2490"), clips=[("holdTiny", -1)])],
   close_on(*TE, -25, dist=6.8, side=-2.2, h=5.0, push=0.12, whip=-4), lights=[FACEKEY(*TE, 130, c="#ffd8b0")], crowds=STANDS("calm", 331), cine=DOF(0, 0.0024), pop=225)
 EAST = (30.0, 1.0)
-S("practice", 227, "gold", [thunder(*EAST, -90, "grittedAngry", clips=[("watchStill", -1)]), rider("brunomud", 0, "fuming", [(228, "grittedAngry")], item=LANCE(), clips=[("couch", -1)]),
+S("practice", 227, "gold", [thunder(*EAST, -90, "grittedAngry"), rider("brunomud", 0, "fuming", [(228, "grittedAngry")], item=LANCE(), clips=[("couch", -1)]),
                             A("squire", EAST[0] - 7, EAST[1] - 4.0, -60, "smug", [(228, "grin")], clips=[("pointSide", 227)])],
-  cam([EAST[0], 7.0, EAST[1]], [EAST[0] - 18, 4.0, EAST[1] + 5], push=0.16, fov=40, whip=-4, shake=IMPACT(L(227, 228), 0.35)), crowds=STANDS("cheer", 341, west=False), touch=["thunder", "brunomud"],
+  cam([EAST[0], 10.5, EAST[1]], [EAST[0] - 13, 5.0, 12.2], push=0.16, fov=48, whip=-4, shake=IMPACT(L(227, 228), 0.35)), crowds=STANDS("cheer", 341, west=False), touch=["thunder", "brunomud"],
   vfx=[{"type": "objects", "items": [{"kind": "sign", "pos": [EAST[0] - 8, 0, -10.0], "yaw": -20, "text": "ROUND 1", "len": 6}]}],
   lights=[FACEKEY(EAST[0], EAST[1], 140, y=SADDLE(1.7))], cine=DOF(0, 0.001), pop=228)
 S("thatshow", 229, "gold", [theo("sweatSmile", [(233, "awkward"), (238, "nervous")], x=TE[0], z=TE[1], yaw=-20, item=LANCE("#6a2490"), clips=[("holdTiny", -1)]),
@@ -280,7 +290,7 @@ def snap(name, word, amt=None, a=0.4, sound="pop", frames=4):
         pre = [k_ for k_ in keys if k_["f"] < f]
         new = pre + [{"f": f, "pos": p, "target": t}, {"f": f + frames, "pos": cl(p), "target": t, "ease": "easeOutCubic"}, {"f": d, "pos": cl(pe), "target": t, "ease": "easeOutSine"}]
     sh["camera"]["keys"] = new; SNAPPED.add(name)
-    sh["camera"].setdefault("shake", []).extend(IMPACT(f, a))
+    if a: sh["camera"].setdefault("shake", []).extend(IMPACT(f, a))
     if sound:
         snd = POPS2[_pi[0] % len(POPS2)] if sound == "pop" else sound; _pi[0] += 1
         k.add_sfx(name, {"type": snd, "word": word})
@@ -301,7 +311,7 @@ SKIP = {"hook", "1350", "armour", "noodle", "silence", "1350"}
 for sh in list(k.shots):
     name = sh["id"].split("_", 1)[1]
     if name in SKIP or name in SNAPPED: continue
-    snap(name, strongest(sh), a=0.38)
+    snap(name, strongest(sh), a=0, sound=None)   # zaiyh: zoom yes, but fewer shakes and pops after the hook
 
 # more sounds (user pack + story world): word-timed, kept under the voice
 X = k.add_sfx
@@ -321,16 +331,16 @@ X("closer", {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": -1}, {"type
 X("swung", {"type": "whoosh_air", "word": 127}, {"type": "horse_gallop", "at": 0, "dur": "shot", "gain": -3})
 X("bent", {"type": "whoosh_quick", "word": 135}); X("boinked", {"type": "bell_pop", "word": 140})
 X("stopped", {"type": "whoosh_short", "word": 147}); X("sneezed", {"type": "horse_whinny", "word": 151, "gain": -2})
-X("keptgoing", {"type": "whoosh_air", "word": 153}, {"type": "fahhh", "word": 153, "gain": -4});   # Bruno's "oh shoot" X("overhead", {"type": "whoosh_short", "at": 0})
-X("pigpen", {"type": "whoosh_quick", "word": 165}); X("splat", {"type": "splash", "at": 0, "gain": -2}, {"type": "thud_pile", "at": 0, "gain": -3})
+X("keptgoing", {"type": "fahhh", "word": 153, "gain": -6});   # Bruno's "oh shoot" 
+X("splat", {"type": "falling", "word": 169, "lead": 4.35, "gain": -2}, {"type": "splash", "at": 0, "gain": -3})   # zaiyh's falling whistle: starts as Bruno leaves the saddle, its thud lands on "Splat"
 X("silence", {"type": "camera_shutter", "at": 0})
 X("stoodup", {"type": "transition", "at": 0, "gain": -4}); X("gentle", {"type": "crowd_cheer", "word": 189, "dur": 2.0, "gain": -3})
 X("lifting", {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -5}); X("shoulders", {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -4})
-X("lance", {"type": "money", "word": 221, "gain": -4}); X("practice", {"type": "telescope_clang", "word": 228, "gain": -4}); X("only", {"type": "fahhh", "word": 224, "gain": -3})   # Theo's "oh shoot": it was only the practice round
+X("lance", {"type": "no_wait", "word": 222, "gain": -5}); X("practice", {"type": "telescope_clang", "word": 228, "gain": -7})   # zaiyh's pick: Theo gets the real lance, "no no no, wait wait wait" (replaces the Fahhh there)
 X("entered", {"type": "riser", "word": 242, "lead": 1.84, "gain": -4})
 
 # ---------------------------------------------------------------- the template's punches (sounds proper come at stage 6)
-k.punch("bus", 60, 0.3, "pop_c"); k.punch("boinked", 139, 0.45, "pop_b"); k.punch("practice", 228, 0.35, "pop_soft_in")
+k.add_sfx("bus", {"type": "pop_c", "word": 60}); k.punch("boinked", 139, 0.45, "pop_b"); k.punch("practice", 228, 0.35, "pop_soft_in")
 for n in ("only", "thatshow", "entered"): k.TOUCH.setdefault(k.SHOT[n]["id"], []).append(["theo", "set"])   # the lance tip near the canopy's box (clear in the frames)
 for n in ("explain", "stoodup"): k.TOUCH.setdefault(k.SHOT[n]["id"], []).append(["king", "set"])   # sitting on the throne
 k.write(audio="audio/knights.wav", names=["Theo", "Bruno", "Biscuit"])

@@ -211,6 +211,14 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   actor's scale to 1, so Thunder (size 1.7) was drawn normal-sized under a rider placed for a big horse, and Biscuit (0.62) full-sized
   over a rider placed for a pony. Fixed in reel.ts. Riders sit with hips in the saddle (5.3 x size), thighs 18 deg forward and legs
   spread just past the horse's flank or cloth cover (zaiyh's reference: upright, legs down the sides). Check riders from the side.
+- **Energy (zaiyh, knights review):** the hook's rapid zoom + shake + pop punches are right; after the hook every shot gets a
+  snap zoom but NO shake and no extra pop, and only the big moments shake (slam, charge, impact, splat, reveal). Fewer pops overall.
+- **Action clips must fill the shot** (zaiyh: "an actual swing, not just holding"): wind-up, hold, smooth arc, follow-through
+  over the whole shot (noodleSwing, noodleFollow), and a flight is one smooth sampled arc, never a few straight segments.
+- **After any engine change that resizes things, re-check every shot that frames them** (knights: horses at true size put
+  the old Thunder cameras on his cloth, so Bruno vanished in 6 shots of the first render). Avoid head-on views of a caparisoned horse.
+- **zaiyh's meme sounds** live in sfx/ with rules in sfx/usage.md: fahhh (oh-shoot moment, with a scared face), no_wait
+  (handed something he does not want), falling (lead 4.35 so the thud lands on the landing word).
 - **Cloud storyboard speed:** about 7 s a frame here (48 frames in about 6 min); a full render is better on zaiyh's PC.
 
 ## Built in (knights, stage 4, 2026-12-05)
