@@ -16,6 +16,10 @@ render, identical to a native 1080x1920 render (checked frame 600 side by side).
 
 **The hook is for retention** (zaiyh, 2026-12-06, final-circle v3: "that looks a lot better"). Check the first 4 s frame by
 frame before any render:
+- **Frame 0 is already moving** (vidIQ on final-circle v4: "the opening shot is static", zaiyh: do this for the next
+  ones). Final Circle's sleeping kid with a slow 18 % push read as still. In the first shot: `k.snap(<first>, 0, amt=0.15,
+  a=0.3, sound="pop")` so a snap zoom starts on frame 0, handheld 0.5, and the character already mid-gesture or reacting
+  on frame 0 (no sleeping or idle pose). Check frames 0 and 4 differ visibly.
 - **Frame 0 is a clear, lit face**, never a dark room, a back or a half-cropped head. Check frame 0 itself: a push can start
   inside an object (the bedroom monitor sits between a front camera and the seated kid; shoot 3/4 from beside it).
 - **The line's payoff word gets the biggest image:** "final circle" = his shocked face filling the frame with the storm

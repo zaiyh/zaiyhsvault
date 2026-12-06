@@ -6,7 +6,8 @@ is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car dr
 
 **Updated 2026-12-06 (zaiyh: "keep that template, I like it a lot better"): Final Circle v3 is the template now.**
 `out/final-circle_shorts_v3.mp4`, commit e40ae85, generator `projects/final-circle/make_story.py`. Every short is
-1080x1920 (9:16) full screen, and its first 4 s follow the hook rules at the top of `lab/lessons.md`: frame 0 a lit face,
+1080x1920 (9:16) full screen, and its first 4 s follow the hook rules at the top of `lab/lessons.md`: frame 0 a lit face
+already in motion (snap zoom from frame 0, the character mid-action; vidIQ flagged Final Circle's static opening),
 the hook line's payoff word on the biggest image, both rivals' faces at once in a versus line-up, snap + shake + pop
 on the key words. Where this file disagrees, those win.
 
