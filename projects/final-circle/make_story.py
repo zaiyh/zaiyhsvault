@@ -184,8 +184,10 @@ S("nobody", 139, "circle", [blaze("sternTalk", [(143, "stern")], clips=[("pointS
 S("secret", 145, "circle", [blaze("suspicious", [(151, "smug")], look=[0.05, 0])], close_on(*B0, YB, push=0.12, dist=6.2, side=-1.2), vfx=world(), lights=[FACEKEY(*B0)], talk=True, pop=151)
 S("copied", 152, "circle", [blaze("determined", [(155, "proud")], clips=[("chickenDance", L(152, 154))]), me("shocked", [(155, "hollowShock")], yaw=YM)],
   ots(ME, B0, dist=3.6), vfx=world(), pop=154)
-S("bothdance", 156, "circle", [me("awkward", yaw=YM, clips=CHICKEN), blaze("proud", [(158, "starstruck")], clips=CHICKEN)],
-  cam([1.8, 4.2, -16], [-8.5, 5.0, -8.5], push=0.22, fov=50), vfx=world())
+# both dancers side by side to camera, as the versus line-up: the old 2-shot lost both of them out of the 9:16 frame
+# (it is also the cold open, see k.write)
+S("bothdance", 156, "circle", [me("awkward", x=VS[0][0], z=VS[0][1] + 4.5, yaw=0, clips=CHICKEN), blaze("proud", [(158, "starstruck")], VS[1][0], VS[1][1] + 4.5, yaw=-8, clips=CHICKEN)],
+  cam([0.6, 3.7, -22.1], [0.9, 5.2, -4.5], push=0.06, fov=62), vfx=world(), lights=[FACEKEY(0.6, -22.1)])   # in front of the ramp, built by now; wide so both faces fit 9:16
 S("blazebush", 159, "circle", [blaze("determined", [(162, "proud")], x=BUSH2[0], z=BUSH2[1], lift=BUSH_TOP, clips=CHICKEN)],
   cam([BUSH2[0], 4.6, BUSH2[1]], [BUSH2[0] - 3.5, 4.2, BUSH2[1] - 10], push=0.25, fov=48), vfx=world(), touch=["blaze", "props"], pop=164)
 S("decided", 165, "circle", [blaze("thinking", [(168, "suspicious")], yaw=YAW(B0, (RX, R0)), look=[-0.06, 0])], close_on(*B0, YAW(B0, (RX, R0)), push=0.12, dist=6.6), vfx=world(), lights=[FACEKEY(*B0)])
@@ -264,4 +266,7 @@ k.SHOT["asleep"]["vfx"] = [{"type": "props", "items": _pic(-12.0, 6.4, 2.6, 2.0,
                                                       + _pic(-7.6, 7.2, 1.8, 2.4, "#6a4228", [(0, 0.05, 0.8, 0.8, "#9cc4e0"), (0, -0.3, 0.8, 0.2, "#5a9a4a")])
                                                       + _pic(-9.8, 4.6, 1.4, 1.1, "#e8742a", [(0, 0, 0.8, 0.76, "#2a2c34")])}]
 
-k.write(audio="audio/final-circle.wav", names=["Blaze"])
+# vidIQ (2026-12-06): frame 1 is a visual event before a word is spoken: 0.8 s of the chicken-dance face-off first
+# (intriguing, and it does not give away the win); mix with --lead 0.8
+k.write(audio="audio/final-circle.wav", names=["Blaze"],
+        coldOpen={"from": "bothdance", "at": 14, "frames": 24, "sfx": [{"type": "pop", "at": 0}]})

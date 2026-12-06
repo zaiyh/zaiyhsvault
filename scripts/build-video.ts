@@ -28,10 +28,14 @@ if (!dir) { console.error("usage: npx tsx scripts/build-video.ts projects/<name>
 const story = JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"));
 const { words, speech_end } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number }[] };
 const FPS = 30, HOLD = story.endHoldFrames ?? 32; // 1.08 s of silent picture, as on the reference
+// cold open (vidIQ, 2026-12-06: "frame one is a visual event, before a word is spoken"):
+//   "coldOpen": { "from": "<shot id>", "at": local frame of that shot, "frames": n, "sfx": [{ type, at, gain }] }
+//   shows n frames of a later shot first; the voice and everything after start n frames late (mix with --lead n/30).
+const CO = story.coldOpen, LEAD: number = CO?.frames ?? 0;
 const SOUNDS = ["hit", "whoosh"];
 const checkWord = (i: number) => { if (!Number.isInteger(i) || i < 0 || i >= words.length) throw new Error(`word index ${i} out of range (0..${words.length - 1})`); };
-const frameOf = (i: number) => { checkWord(i); return Math.round(words[i].t * FPS); };
-const total = Math.round(speech_end * FPS) + HOLD;
+const frameOf = (i: number) => { checkWord(i); return Math.round(words[i].t * FPS) + LEAD; };
+const total = Math.round(speech_end * FPS) + HOLD + LEAD;
 
 const names: string[] = story.names ?? [], caps: string[] = story.sfx ?? [];
 const captionText = (spoken: string) => {
@@ -42,8 +46,21 @@ const captionText = (spoken: string) => {
   if (low === "i" || low.startsWith("i'")) return "I" + low.slice(1);
   return low;
 };
-const captions = words.map((w, i) => ({ w: captionText(w.w), f: frameOf(i) })).filter((c) => c.w);
-if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start
+// captions in short phrases (vidIQ, 2026-12-06: "2-4 word phrases instead of one word at a time"): up to 3 words and
+// 14 letters, broken after punctuation and at pauses over 0.25 s; a phrase shows whole from its first word's frame
+const captions: { w: string; f: number }[] = [];
+let phrase: string[] = [], phraseF = 0;
+words.forEach((w, i) => {
+  const c = captionText(w.w);
+  if (!c) return;
+  if (!phrase.length) phraseF = frameOf(i);
+  phrase.push(c);
+  const next = words[i + 1], text = phrase.join(" ");
+  const glue = /^(a|an|the|and|to|in|of|on|at|my|his|her|with|into|up|i)$/i.test(c) && phrase.length < 4; // never end on "the", "a"...
+  const brk = !next || /[.,!?;:…"]$/.test(w.w) || next.t - w.end > 0.25 || (!glue && phrase.length >= 3) || (text + " " + captionText(next.w)).length > 14; // 14 letters fill 1080 px
+  if (brk) { captions.push({ w: text, f: phraseF }); phrase = []; }
+});
+if (captions.length && captions[0].f > LEAD) captions[0].f = Math.min(captions[0].f, LEAD + 2); // nothing blank at the start (a cold open stays clean)
 
 // caption-only sound words sit in the pause after a spoken word
 const sounds: { t: number; type: string; dur?: number; gain?: number }[] = [];
@@ -51,7 +68,7 @@ const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: numb
   checkWord(s.afterWord);
   const next = s.afterWord + 1 < words.length ? words[s.afterWord + 1].t : speech_end, gap = next - words[s.afterWord].end;
   if (gap < 0.5) console.warn(`soundWords[${k}] "${s.text}": the pause after word ${s.afterWord} is only ${gap.toFixed(2)} s; the reference left about 1 s. Ask the narrator for a longer pause there.`);
-  const t = words[s.afterWord].end + Math.min(0.15, Math.max(0, gap * 0.25)), f = Math.round(t * FPS);
+  const t = words[s.afterWord].end + Math.min(0.15, Math.max(0, gap * 0.25)), f = Math.round(t * FPS) + LEAD;
   captions.push({ w: s.text.toUpperCase(), f });
   if (s.sound) { if (!SOUNDS.includes(s.sound)) throw new Error(`soundWords[${k}]: unknown sound "${s.sound}". Known: ${SOUNDS.join(", ")}`); sounds.push({ t: f / FPS, type: s.sound }); }
   return f;
@@ -59,7 +76,7 @@ const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: numb
 captions.sort((a, b) => a.f - b.f);
 
 const starts: number[] = story.shots.map((s: { id: string; cue?: number; cueSound?: number }, i: number) => {
-  if (i === 0) return 0;
+  if (i === 0) return LEAD;
   if (s.cueSound !== undefined) { if (soundFrames[s.cueSound] === undefined) throw new Error(`shot ${s.id}: cueSound ${s.cueSound} is not in soundWords`); return soundFrames[s.cueSound]; }
   if (s.cue === undefined) throw new Error(`shot ${s.id}: needs "cue" (a word index) or "cueSound"`);
   return frameOf(s.cue);
@@ -91,7 +108,7 @@ const shots = story.shots.map((s: any, i: number) => {
         const w0 = Array.isArray(talk) ? talk[0] : 0, w1 = Array.isArray(talk) ? talk[1] : words.length - 1;
         talkOut = [];
         for (let w = Math.max(0, w0); w <= Math.min(words.length - 1, w1); w++) {
-          const f0 = frameOf(w) - start, f1 = Math.round(words[w].end * FPS) - start;
+          const f0 = frameOf(w) - start, f1 = Math.round(words[w].end * FPS) + LEAD - start;
           if (f1 > 0 && f0 < frames) talkOut.push([Math.max(0, f0), Math.min(frames, Math.max(f0 + 3, f1))]);
         }
       }
@@ -106,6 +123,22 @@ const shots = story.shots.map((s: any, i: number) => {
     camera: { ...s.camera, keys: s.camera.keys.map((k: any) => { const { u, ...r } = k; return u !== undefined ? { ...r, f: Math.round(u * (frames - 1)) } : k; }) },
   };
 });
+if (CO) {
+  const src = shots.find((s: any) => s.id === CO.from || s.id.replace(/^\d+_/, "") === CO.from);
+  if (!src) throw new Error(`coldOpen.from: no shot "${CO.from}"`);
+  const at = CO.at ?? 0, sh = (f: number) => f - at;   // the copy's frame 0 is the source shot's frame `at`
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = "00_coldopen_" + src.id; copy.frames = LEAD;
+  copy.camera.keys = copy.camera.keys.map((k: any) => ({ ...k, f: sh(k.f) }));
+  for (const a of copy.actors) {
+    a.clips = a.clips?.map((c: any) => ({ ...c, at: sh(c.at) }));
+    a.faces = a.faces?.map((f: any) => ({ ...f, f: sh(f.f) }));
+    a.path = a.path?.map((k: any) => ({ ...k, f: sh(k.f) }));
+    a.talk = a.talk?.map(([x, y]: number[]) => [sh(x), sh(y)]).filter(([, y]: number[]) => y > 0);
+  }
+  shots.unshift(copy);
+  for (const x of CO.sfx ?? []) sounds.push({ t: (x.at ?? 0) / FPS, type: x.type, ...(x.gain ? { gain: x.gain } : {}), ...(x.duck ? { duck: x.duck } : {}) });
+}
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 // 1080x1920 (9:16) full-screen Shorts by default (zaiyh, 2026-12-06, after final-circle); supersample 1.5 as approved

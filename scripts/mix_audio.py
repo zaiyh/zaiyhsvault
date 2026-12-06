@@ -16,15 +16,16 @@ SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open before the voice (story coldOpen frames / 30)")
 a = ap.parse_args()
 
 def load(path):
     raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
 
-end = json.load(open(a.words, encoding="utf-8"))["speech_end"]
+end = json.load(open(a.words, encoding="utf-8"))["speech_end"] + a.lead
 n = int(end * SR)
-voice = load(a.narration)[:n]; voice = np.pad(voice, (0, n - len(voice)))
+voice = np.pad(load(a.narration), (int(round(a.lead * SR)), 0))[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:
     bed = np.resize(load(a.music), n)
 else:

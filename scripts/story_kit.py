@@ -168,9 +168,9 @@ class Kit:
             if name not in skip and name not in self.SNAPPED: self.snap(name, self.strongest(sh), a=0, sound=None)
             if name not in skip: sh["camera"]["handheld"] = {"ampDeg": max(hh, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 
-    def write(self, audio, names):
+    def write(self, audio, names, **extra):   # extra: story keys such as coldOpen (see build-video.ts)
         assert self.CUES == self.cues, ([c for c in self.CUES if c not in self.cues], [c for c in self.cues if c not in self.CUES])
-        story = {"audio": audio, "names": names, "endHoldFrames": self.end_hold, "shots": self.shots}
+        story = {"audio": audio, "names": names, "endHoldFrames": self.end_hold, "shots": self.shots, **extra}
         json.dump(story, open(os.path.join(self.here, "story.json"), "w"), indent=1)
         json.dump(self.TOUCH, open(os.path.join(self.here, "touch_ok.json"), "w"), indent=1)
         print(len(self.shots), "shots, mean", round(self.WT[-1]["end"] / len(self.shots), 2), "s")

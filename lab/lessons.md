@@ -24,6 +24,14 @@ frame before any render:
   open on the story's tension in picture before a word is spoken (the shadow detaching, the noodle hitting armour, the
   mirror cracking). Open cold on the best or most striking shot of the video in the first second; the setup comes after.
   For a dozing or quiet opener, cut to the event within 1 s.
+  How: `k.write(..., coldOpen={"from": "<shot>", "at": <local frame>, "frames": 24, "sfx": [{"type": "pop", "at": 0}]})`
+  shows 0.8 s of that shot before the first word; mix with `--lead 0.8` (frames / 30). Final Circle v6 opens on the
+  chicken-dance face-off: intriguing, and it does not give away the win.
+- **Captions are short phrases** (vidIQ): build-video groups words into phrases of up to 3 words and 14 letters (wider
+  runs off a 1080 px frame), breaking after punctuation and pauses and never ending on "the", "a", "and"...
+- **Check every two-shot at 9:16**: Final Circle's "bothdance" 2-shot (characters 10 studs apart, side-on) showed only
+  trees after the 9:16 switch and went out like that in v4/v5. Put both people side by side facing the camera
+  (fov about 60, 17 studs back) and look at a still of every shot with two people in it.
 - **End within 5-8 s of the payoff, or loop back to frame 1** (same vidIQ note): no long tail after the punchline; where
   it fits, make the last frame lead back into the first so the Short loops.
 - **Frame 0 is a clear, lit face**, never a dark room, a back or a half-cropped head. Check frame 0 itself: a push can start
