@@ -485,6 +485,12 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     C(g, 0.66, 0.72, 0.62, m, [0, 0.31, 0]); C(g, 1.62, 1.62, 0.07, m, [0, 0.02, 0.12], [0, 0, 0], 3);
     for (const a of [Math.PI, Math.PI / 3, -Math.PI / 3]) { const w = new THREE.Group(); w.position.set(Math.sin(a) * 0.8, 0, 0.12 + Math.cos(a) * 0.8); w.rotation.y = a; g.add(w); const l = new THREE.Group(); l.rotation.x = 0.3; w.add(l); B(l, [2.6, 0.52, 0.08], m, [0, 0.26, 0]); B(l, [2.6, 0.07, 0.12], tr, [0, 0.52, 0]); }
   },
+  // ---- final-circle (added 2026-12-05): a generic chunky toy blaster (barrel along +y from the grip) and a shield potion (upright)
+  blaster: (g, o) => { const body = M(o.color ?? "#e8742a", 0.45), dark = M(o.color2 ?? "#2a2c34", 0.6);
+    B(g, [0.5, 1.5, 0.62], body, [0, 0.75, 0.1]); C(g, 0.16, 0.16, 0.9, dark, [0, 1.9, 0.18], [0, 0, 0], 12);
+    B(g, [0.38, 0.5, 0.6], dark, [0, 0.35, -0.38]); B(g, [0.52, 0.4, 0.3], M("#3ac8c0", 0.4), [0, 1.1, 0.48]); },
+  potion: (g, o) => { const glass = M(o.color ?? "#3a8ef0", 0.15, 0.1, 0.35);
+    S(g, 0.42, glass, [0, 0.45, 0], [1, 1.1, 1], 18); C(g, 0.13, 0.15, 0.32, glass, [0, 0.98, 0]); C(g, 0.16, 0.14, 0.16, M("#b07a48", 0.8), [0, 1.2, 0]); },
   // ---- knights (added 2026-12-05). Held kinds point along +y from the grip at the origin.
   /** a foam pool noodle (color), 6.5 long */
   poolNoodle: (g, o) => { const m = M(o.color ?? "#2ad84a", 0.55); C(g, 0.24, 0.24, 6.5, m, [0, 2.4, 0], [0, 0, 0], 12); C(g, 0.1, 0.1, 6.52, M("#1a1a1a", 0.9), [0, 2.4, 0], [0, 0, 0], 8); },

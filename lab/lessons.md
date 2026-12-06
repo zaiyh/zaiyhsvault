@@ -11,6 +11,8 @@ From "final-circle" set-up (2026-12-05, zaiyh):
 - **Storm zone = vfx `zone`** {centre [x,z], radius, height, next (white ring radius), shrinkTo/shrinkFrom/shrinkUntil,
   opacity 0.45, color}. Keep it plain and see-through: no streaks, rain or thunder in it (zaiyh: "just a zone around it").
 - **What the zone has swallowed stays bare:** no crowds, props or effects outside the circle; only the set behind the wall.
+- **No clunky animation; falls and flights are FAST** (zaiyh: "I'd rather it be faster than slower, it's funnier"). A body
+  in the air covers its arc in about 12-20 frames, never a slow float; gestures reach their pose in 2-4 frames and hold.
 - **Builds (wall, ramp, floor) get `build_place`** on the frame they appear, `gain` -8. It is synthesised (no ripped game audio).
 
 From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7).

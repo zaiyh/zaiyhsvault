@@ -138,7 +138,17 @@ clips.add("holdHandR", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v
 clips.add("watchStill", { tracks: { headPitch: [{ f: 0, v: -6 }], ...both("shoulderPitch", [{ f: 0, v: 62 }]) } });
 
 /** dogs: a happy tail wag (loop), and a bark (jaw snaps open twice, head jerks up); "tail" and "jaw" only move dogs */
-clips.add("wag", { loop: true, period: 8, tracks: { tail: [{ f: 0, v: -32 }, { f: 4, v: 32, ease: "sine" }, { f: 8, v: -32, ease: "sine" }] } });
+// final-circle (2026-12-05): the bad chicken dance. Arms flap out from the sides, head pecks, a little bounce.
+clips.add("chickenDance", {
+  loop: true, period: 10,
+  tracks: {
+    ...both("shoulderPitch", [{ f: 0, v: 25 }]),
+    ...both("shoulderRoll", [{ f: 0, v: 12 }, { f: 2.5, v: 75, ease: "snap" }, { f: 5, v: 12, ease: "snap" }, { f: 7.5, v: 75, ease: "snap" }, { f: 10, v: 12, ease: "snap" }]),
+    headPitch: [{ f: 0, v: 0 }, { f: 5, v: 14, ease: "snap" }, { f: 7, v: 0, ease: "settle" }],
+    rootY: [{ f: 0, v: 0 }, { f: 2.5, v: 0.18, ease: "sine" }, { f: 5, v: 0, ease: "sine" }, { f: 7.5, v: 0.18, ease: "sine" }, { f: 10, v: 0, ease: "sine" }],
+  },
+});
+clips.add("wag",{ loop: true, period: 8, tracks: { tail: [{ f: 0, v: -32 }, { f: 4, v: 32, ease: "sine" }, { f: 8, v: -32, ease: "sine" }] } });
 clips.add("bark", { loop: true, period: 14, tracks: { jaw: [{ f: 0, v: 0 }, { f: 2, v: 1, ease: "snap" }, { f: 5, v: 0.1 }, { f: 7, v: 1, ease: "snap" }, { f: 10, v: 0 }],
   headPitch: [{ f: 0, v: 0 }, { f: 2, v: -12, ease: "snap" }, { f: 5, v: -2 }, { f: 7, v: -12, ease: "snap" }, { f: 12, v: 0 }] } });
 
