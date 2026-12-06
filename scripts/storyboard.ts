@@ -59,5 +59,5 @@ const md = [
 ].join("\n");
 fs.writeFileSync(path.join(dir, "beats.md"), md);
 fs.writeFileSync(path.join(dir, "board_labels.json"), JSON.stringify(labels, null, 1));
-fs.writeFileSync(path.join(dir, "storyboard.json"), JSON.stringify({ shots: { ...fin.shots, shots: boardShots }, captions: boardCaps }));
+fs.writeFileSync(path.join(dir, "storyboard.json"), JSON.stringify({ shots: { ...fin.shots, width: Math.round(fin.shots.width / 2), height: Math.round(fin.shots.height / 2), shots: boardShots }, captions: boardCaps })); // half size, same framing: boards render fast
 console.log(`${shots.length} storyboard frames -> ${path.join(dir, "storyboard.json")}; beat table -> ${path.join(dir, "beats.md")}`);

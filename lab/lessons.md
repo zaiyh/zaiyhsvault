@@ -7,6 +7,13 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Every video is 1080x1920 (9:16), full screen** (zaiyh, 2026-12-06: "this looks way better, I want every single one done
+exactly like this"). `build-video.ts` now defaults to 1080x1920 with supersample `scale` 1.5 in final.json; storyboards render
+at half size (540x960, same framing). The camera's fov is vertical, so 9:16 shows the same height as the old 3:4 and 25 %
+less width: stage two-shots a third farther back and keep people within the middle of the frame. Upload `out/<name>.mp4`
+as is; the old 720x960 renders were 3:4 with bars on phones. Final Circle's Shorts file was a centre crop of a 1440x1920
+render, identical to a native 1080x1920 render (checked frame 600 side by side).
+
 From "final-circle" (2026-12-05, final 53.7: measured 54.0, visual 53 by Claude's own review; report lab/reports/final-circle.md):
 - **Always do the energy pass:** it is in story_kit now: `Kit(..., near_push=0.2)`, `k.snap(shot, word, a=shake)` on the
   hook's beats, then `k.energy(skip={...})` (one snap per shot + handheld 0.5). Final-circle v1 skipped it: camera 24;
@@ -176,8 +183,8 @@ From "bikes" (2026-12-03, final 72.4: measured 73.4, visual 70; umbrella was 77.
   under warm windows and street lamps, and grade the night warmer.
 - **lookOverrides replace whole top-level keys.** "lights" without "hemi", or "post" with only "exposure", crash the render.
   Use `cine.exposure` / `cine.bloom` for small changes.
-- **Portrait framing:** at fov 48 the frame is only about dist/3 wide, so a two-shot of characters 7 studs apart needs
-  a camera 17+ studs back.
+- **Portrait framing:** at fov 48 the frame is only about dist/3 wide (3:4; at 9:16 about dist/4), so a two-shot of
+  characters 7 studs apart needs a camera 17+ studs back (about 23 at 9:16).
 - **Riders:** actor `ride` {kind, color, pedal, lean}; the spacing check counts the bike (1.4 behind, 4.3 ahead).
 
 ## Built in (shadows, 2026-12-04)
