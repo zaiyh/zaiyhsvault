@@ -174,7 +174,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       if (!path && a.mount) {
         const h = actors[a.mount.actor];
         if (!h || !h.horseSize) throw new Error(`shot ${spec.id}: mount.actor ${a.mount.actor} is not a horse`);
-        const [hx, hz, hd, hh] = h.at(f), oz = (a.mount.seat ?? 0.1) * h.horseSize;
+        const [hx, hz, hd, hh] = h.at(f), oz = (a.mount.seat ?? -0.3) * h.horseSize;   // behind the withers, clear of the neck
         return [hx + oz * Math.sin(hh), hz + oz * Math.cos(hh), hd, hh];
       }
       if (!path && a.follow) {
@@ -240,8 +240,12 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       Object.assign(pose, { "L.hipPitch": legs, "R.hipPitch": legs, "L.shoulderPitch": arm, "R.shoulderPitch": arm, "L.shoulderRoll": 8, "R.shoulderRoll": 8 });
     }
     if (a.mount) {
-      const lg = a.mount.legs ?? 38;
-      Object.assign(pose, { "L.hipPitch": lg, "R.hipPitch": lg, torsoPitch: 4, "L.shoulderPitch": 30, "R.shoulderPitch": 30 });
+      // astride: thighs forward a little and spread over the horse's sides, hands forward on the reins
+      // legs hang down the horse's sides: spread just enough that the feet clear its flank (or its cloth cover)
+      const hd = CAST[actors[a.mount.actor].a.character] as any;
+      const half = (hd?.caparison ? 0.9 : hd?.pony ? 0.95 : 0.8) * (actors[a.mount.actor].horseSize || 1);
+      const lg = a.mount.legs ?? 18, sp = a.mount.spread ?? THREE.MathUtils.radToDeg(Math.asin(Math.min(0.85, (half + 0.1) / 2)));
+      Object.assign(pose, { "L.hipPitch": lg, "R.hipPitch": lg, "L.hipRoll": sp, "R.hipRoll": sp, torsoPitch: 4, "L.shoulderPitch": 35, "R.shoulderPitch": 35 });
     }
     if (ride) {
       const ph = a.ride!.pedal === false ? 0 : dist * 0.55;
@@ -280,7 +284,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       const bump = drive ? Math.abs(Math.sin(dist * 0.9)) * (a.drive!.bounce ?? 0.08) * dsc : 0;
       const mh = a.mount ? actors[a.mount.actor] : null;
       // the saddle top is 5.45 above the hooves at size 1, the hips 2 above the rider's feet; ride the horse's gait bob
-      const mountY = mh ? 5.45 * mh.horseSize - 2 + ((clipPose(a.mount!.actor, local).rootY as number) ?? 0) * mh.horseSize : 0;
+      const mountY = mh ? 5.3 * mh.horseSize - 2 + ((clipPose(a.mount!.actor, local).rootY as number) ?? 0) * mh.horseSize : 0;
       const y = mountY + (a.lift?.length ? evalLift(a.lift, local) : 0) + (ride ? ride.lift : 0) + (drive ? drive.info.seat[0] * dsc - 1.5 + bump : 0);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       // place the car / bike for this frame
@@ -297,7 +301,7 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       }
       av.root.rotation.order = "YXZ";
       av.root.rotation.z = THREE.MathUtils.degToRad(numOrKeys(a.roll, local, 0));
-      av.root.scale.setScalar(numOrKeys(a.scale, local, 1));
+      av.root.scale.setScalar(numOrKeys(a.scale, local, 1) * (actors[ai].horseSize || 1));   // a horse keeps its cast size (2026-12-05: it was reset to 1)
       if (a.follow?.mirror) av.root.scale.x *= -1;
       if (a.silhouette?.flat) {
         // lie on the ground: feet at the actor's spot, body along flatDir, face up, pressed thin

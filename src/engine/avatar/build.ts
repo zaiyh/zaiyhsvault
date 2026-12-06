@@ -142,7 +142,7 @@ export class Avatar {
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
-      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
+      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, sx * v(`${s}.hipRoll`) * d2r, "ZXY"); // hipRoll + = leg out to the side (straddling a horse)
       this.shoulder[s].scale.y = p[`${s}.armLen`] ?? 1;
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");

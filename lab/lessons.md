@@ -207,6 +207,10 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Facing:** yaw 0 faces +Z, where most cameras sit. Storyboard v1 had Theo's back to camera in 15 shots from a 180 mix-up:
   give a character facing the camera a yaw near 0, and check the sheet for backs before showing it.
 - **Renaming storyboard frames:** use `$((10#$n))` in the printf; `printf %03d 08` fails and overwrote frame 0 with frame 8.
+- **Horses keep their cast size** (zaiyh, knights storyboard: "standing on top of them", "inside the horse"): reel.ts reset every
+  actor's scale to 1, so Thunder (size 1.7) was drawn normal-sized under a rider placed for a big horse, and Biscuit (0.62) full-sized
+  over a rider placed for a pony. Fixed in reel.ts. Riders sit with hips in the saddle (5.3 x size), thighs 18 deg forward and legs
+  spread just past the horse's flank or cloth cover (zaiyh's reference: upright, legs down the sides). Check riders from the side.
 - **Cloud storyboard speed:** about 7 s a frame here (48 frames in about 6 min); a full render is better on zaiyh's PC.
 
 ## Built in (knights, stage 4, 2026-12-05)

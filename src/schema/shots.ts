@@ -94,8 +94,8 @@ export const actorSpec = z.object({
     mirror: z.object({ axis: z.enum(["x", "z"]), at: z.number() }).strict().optional() }).strict().optional(),
   /** riding a horse (added 2026-12-05, "knights"): sit in the saddle of the horse actor with this index and go where it
    *  goes, facing the way it faces; the rider bobs with its gait. seat: forward offset of the hips from the horse's middle
-   *  (studs at size 1, default 0.1); legs: hip angle (default 38 = legs down and a little forward). lift adds on top. */
-  mount: z.object({ actor: z.number().int().min(0), seat: z.number().optional(), legs: z.number().optional() }).strict().optional(),
+   *  (studs at size 1, default -0.3, behind the withers); legs: hip angle forward (default 22); spread: legs out over the horse's sides (degrees, default 32). lift adds on top. */
+  mount: z.object({ actor: z.number().int().min(0), seat: z.number().optional(), legs: z.number().optional(), spread: z.number().optional() }).strict().optional(),
   /** height of the feet above the ground in studs (keys, linear between them): flying, dangling, falling. Added 2026-12-03 */
   lift: z.array(z.object({ f: z.number(), y: z.number() }).strict()).optional(),
   /** size of the whole character (keys allowed): 1 = normal, 2.4 = a shadow twelve feet tall. Added 2026-12-04 */
