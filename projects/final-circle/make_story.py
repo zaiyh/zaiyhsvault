@@ -19,7 +19,7 @@ SCENES = {"room": dict(set="bedroom", look="INTERIOR_CANDLE", setParams={"night"
           "lobby": dict(set="forestPath", look="DAY_FAIR", lookOverrides=HAZE)}
 CUES = [0, 4, 7, 11, 14, 17, 20, 27, 32, 35, 44, 49, 57, 61, 63, 69, 72, 76, 80, 84, 86, 91, 98, 103, 108, 115, 120, 124,
         131, 139, 145, 152, 156, 159, 165, 169, 175, 182, 186, 188, 193, 198, 205, 213, 219]
-REST = {"me": "nervous", "blaze": "smug", "lobbyA": "happyArcs", "lobbyB": "grin", "lobbyC": "catSmile"}
+REST = {"kid": "eyesClosedTalk", "me": "nervous", "blaze": "smug", "lobbyA": "happyArcs", "lobbyB": "grin", "lobbyC": "catSmile"}
 k = Kit(HERE, SCENES, CUES, REST)
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
 
@@ -77,9 +77,9 @@ def blaze_move(cue):
     return dict(path=[(f, x, z) for f, x, z, y, r in pts], lift=[(f, y) for f, x, z, y, r in pts], roll=[{"f": f, "v": r} for f, x, z, y, r in pts])
 
 # ================================================================ 1. the hook (0-13)
-S("asleep", 0, "room", [A("me", *SEAT, 180, "eyesClosedTalk", clips=[("sit", -1)], look=[0, -0.06])],
-  cam([SEAT[0], 3.8, SEAT[1] - 0.4], [SEAT[0] - 5.5, 4.4, SEAT[1] - 1.8], push=0.15, fov=46),
-  lights=[{"kind": "point", "pos": [9.5, 4.2, -11.5], "color": "#6ab0f0", "intensity": 40, "distance": 14}], touch=["me", "set"])
+S("asleep", 0, "room", [A("kid", *SEAT, 180, "eyesClosedTalk", clips=[("sit", -1)], look=[0, -0.06])],
+  cam([SEAT[0] + 0.3, 3.6, SEAT[1] - 1.4], [SEAT[0] - 8.0, 5.0, SEAT[1] - 0.5], push=0.15, fov=46),
+  lights=[{"kind": "point", "pos": [9.5, 4.2, -11.5], "color": "#6ab0f0", "intensity": 14, "distance": 12}], touch=["kid", "set"])
 S("woke", 4, "circle", [me("hollowShock", [(6, "shocked")], yaw=150, clips=[("handUpQuick", 5)])],
   close_on(*ME, 150, push=0.12, whip=-6), vfx=world(ramp=False), lights=[FACEKEY(*ME)])
 S("aerial", 7, "circle", [me("shocked", yaw=150), blaze("smug")], cam([0, 0, -18], [0, 150, -2], push=0.12, fov=50, hh=0.15),

@@ -4,7 +4,7 @@
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0.00 | 1.00 | I fell asleep gaming | bedroom | INTERIOR_CANDLE | me [eyesClosedTalk → squeeze] (sit) | — | close-up | — |
+| 1 | 0.00 | 1.00 | I fell asleep gaming | bedroom | INTERIOR_CANDLE | kid [eyesClosedTalk → squeeze] (sit) | — | medium | — |
 | 2 | 1.00 | 0.83 | and woke up | forestPath | DAY_FAIR | me [hollowShock → shocked] (handUpQuick) | zone, props | close-up, whip-in, push-in 42 % | whoosh_air |
 | 3 | 1.83 | 1.10 | in the final circle. | forestPath | DAY_FAIR | me [shocked → surprised]; blaze [smug → happyArcs] | zone, props | very wide, push-in 12 % | — |
 | 4 | 2.93 | 0.93 | Two players left. | forestPath | DAY_FAIR | me [worried → nervous]; blaze [smug → grin] | zone, props | medium, push-in 27 % | — |
