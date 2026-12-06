@@ -1,5 +1,5 @@
 {
- "audio": "audio/narration.wav",
+ "audio": "audio/final-circle.wav",
  "names": [
   "Blaze"
  ],
@@ -104,7 +104,133 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "warrior_risers/riser_05",
+     "at": 0,
+     "gain": 10
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        14.84,
+        6.4,
+        -12.0
+       ],
+       "size": [
+        0.16,
+        2.0,
+        2.6
+       ],
+       "color": "#3a3a44"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.72,
+        6.4,
+        -12.0
+       ],
+       "size": [
+        0.06,
+        1.6,
+        2.184
+       ],
+       "color": "#6a4ad0"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.72,
+        6.2,
+        -11.48
+       ],
+       "size": [
+        0.06,
+        0.8,
+        0.65
+       ],
+       "color": "#ece6d6"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.84,
+        7.2,
+        -7.6
+       ],
+       "size": [
+        0.16,
+        2.4,
+        1.8
+       ],
+       "color": "#6a4228"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.72,
+        7.32,
+        -7.6
+       ],
+       "size": [
+        0.06,
+        1.92,
+        1.4400000000000002
+       ],
+       "color": "#9cc4e0"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.72,
+        6.48,
+        -7.6
+       ],
+       "size": [
+        0.06,
+        0.48,
+        1.4400000000000002
+       ],
+       "color": "#5a9a4a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.84,
+        4.6,
+        -9.8
+       ],
+       "size": [
+        0.16,
+        1.1,
+        1.4
+       ],
+       "color": "#e8742a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        14.72,
+        4.6,
+        -9.8
+       ],
+       "size": [
+        0.06,
+        0.8360000000000001,
+        1.1199999999999999
+       ],
+       "color": "#2a2c34"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "02_woke",
@@ -190,7 +316,19 @@
     ],
     "handheld": {
      "ampDeg": 0.35
-    }
+    },
+    "shake": [
+     {
+      "f0": 11,
+      "f1": 21,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "shadow": {
     "focus": [
@@ -1217,6 +1355,11 @@
     {
      "type": "pop_soft",
      "word": 25
+    },
+    {
+     "type": "money",
+     "word": 25,
+     "gain": -6
     }
    ],
    "cine": {
@@ -1399,7 +1542,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "warrior_risers/riser_04",
+     "word": 28,
+     "lead": 2.09,
+     "gain": 5
+    },
+    {
+     "type": "desert_wind",
+     "word": 27,
+     "dur": 2.6,
+     "gain": -12
+    }
+   ]
   },
   {
    "id": "09_purple",
@@ -2008,7 +2165,19 @@
     ],
     "handheld": {
      "ampDeg": 0.35
-    }
+    },
+    "shake": [
+     {
+      "f0": 22,
+      "f1": 32,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "shadow": {
     "focus": [
@@ -2115,7 +2284,13 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 52
+    }
+   ]
   },
   {
    "id": "13_saw",
@@ -2664,7 +2839,34 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "word": 64,
+     "gain": -4
+    },
+    {
+     "type": "pop_soft",
+     "word": 65,
+     "gain": -4
+    },
+    {
+     "type": "click",
+     "word": 66,
+     "gain": -4
+    },
+    {
+     "type": "pop_c",
+     "word": 67,
+     "gain": -4
+    },
+    {
+     "type": "click",
+     "word": 68,
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "16_noshoot",
@@ -3075,6 +3277,12 @@
      "type": "build_place",
      "word": 75,
      "gain": -8
+    },
+    {
+     "type": "warrior_risers/riser_11",
+     "word": 75,
+     "lead": 0.83,
+     "gain": 4
     }
    ],
    "cine": {
@@ -4611,6 +4819,11 @@
     {
      "type": "whoosh_quick",
      "word": 98
+    },
+    {
+     "type": "fahhh",
+     "word": 102,
+     "gain": -4
     }
    ],
    "cine": {
@@ -5365,6 +5578,12 @@
     {
      "type": "pop_c",
      "word": 118
+    },
+    {
+     "type": "warrior_risers/riser_02",
+     "word": 118,
+     "lead": 0.73,
+     "gain": 5
     }
    ],
    "cine": {
@@ -6109,7 +6328,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "word": 132,
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "30_nobody",
@@ -6868,6 +7094,12 @@
     {
      "type": "pop_b",
      "word": 154
+    },
+    {
+     "type": "warrior_risers/riser_09",
+     "word": 154,
+     "lead": 1.37,
+     "gain": 4
     }
    ],
    "cine": {
@@ -7210,7 +7442,19 @@
     ],
     "handheld": {
      "ampDeg": 0.35
-    }
+    },
+    "shake": [
+     {
+      "f0": 13,
+      "f1": 23,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "shadow": {
     "focus": [
@@ -7370,6 +7614,10 @@
     {
      "type": "pop_c",
      "word": 164
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 161
     }
    ],
    "cine": {
@@ -7688,7 +7936,19 @@
     ],
     "handheld": {
      "ampDeg": 0.35
-    }
+    },
+    "shake": [
+     {
+      "f0": 19,
+      "f1": 29,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "shadow": {
     "focus": [
@@ -7852,6 +8112,10 @@
     {
      "type": "pop_soft",
      "word": 174
+    },
+    {
+     "type": "pop_b",
+     "word": 171
     }
    ]
   },
@@ -9429,6 +9693,12 @@
      "type": "thunder",
      "word": 186,
      "gain": -6
+    },
+    {
+     "type": "warrior_risers/riser_15",
+     "word": 186,
+     "lead": 0.61,
+     "gain": 6
     }
    ],
    "cine": {
@@ -9738,6 +10008,11 @@
     {
      "type": "pop_soft",
      "word": 192
+    },
+    {
+     "type": "fahhh",
+     "word": 190,
+     "gain": -4
     }
    ],
    "cine": {
@@ -9825,7 +10100,19 @@
     ],
     "handheld": {
      "ampDeg": 0.35
-    }
+    },
+    "shake": [
+     {
+      "f0": 31,
+      "f1": 41,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
    },
    "shadow": {
     "focus": [
@@ -10008,6 +10295,12 @@
     {
      "type": "pop_soft_in",
      "word": 197
+    },
+    {
+     "type": "warrior_risers/riser_08",
+     "word": 197,
+     "lead": 1.74,
+     "gain": 6
     }
    ],
    "cine": {
@@ -10320,6 +10613,26 @@
      "type": "crowd_cheer",
      "word": 199,
      "gain": -10
+    },
+    {
+     "type": "pop_b",
+     "at": 4,
+     "gain": -3
+    },
+    {
+     "type": "bell_pop",
+     "at": 12,
+     "gain": -3
+    },
+    {
+     "type": "pop_c",
+     "at": 20,
+     "gain": -3
+    },
+    {
+     "type": "pop_soft_in",
+     "at": 28,
+     "gain": -3
     }
    ],
    "cine": {
@@ -10527,6 +10840,16 @@
     {
      "type": "pop_b",
      "word": 209
+    },
+    {
+     "type": "transition",
+     "at": 0,
+     "gain": -2
+    },
+    {
+     "type": "kids_laugh",
+     "word": 209,
+     "gain": -10
     }
    ],
    "cine": {
@@ -10796,6 +11119,12 @@
     {
      "type": "pop_c",
      "word": 223
+    },
+    {
+     "type": "warrior_risers/riser_13",
+     "word": 223,
+     "lead": 2.67,
+     "gain": 4
     }
    ],
    "cine": {

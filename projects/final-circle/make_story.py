@@ -176,4 +176,37 @@ S("lobby", 205, "lobby", lobby(), cam([0, 4, -9], [3, 6, 7], push=0.25, fov=52, 
 S("everymatch", 213, "lobby", [a for a in lobby(False) if a["character"] != "me"], cam([0, 4, -11], [6, 7, 5], push=0.2, fov=50))
 S("won", 219, "lobby", [me("wink", [(223, "bigHappy"), (226, "smug")], x=0.0, z=-3.5, yaw=0)], close_on(0.0, -3.5, 0, push=0.12), lights=[FACEKEY(0.0, -3.5)], pop=223)
 
-k.write(audio="audio/narration.wav", names=["Blaze"])
+# ================================================================ sound pass (stage 6, sfx/usage.md and lab/TEMPLATE.md)
+# Warrior risers on the hook and each hype moment, each file once, lead = its loudest point (peaks.json) so the peak lands
+# on the cue word; fahhh twice with a scared face on the same word; pops, clicks and whooshes for the edit's punctuation.
+add_sfx, punch = k.add_sfx, k.punch
+WR = "warrior_risers/"
+add_sfx("asleep", {"type": WR + "riser_05", "at": 0, "gain": 10})                     # the hook: peaks 1.37 s in, in "woke"
+k.SHOT["woke"]["camera"].setdefault("shake", []).extend(IMPACT(41 - fr(4), 0.3))      # small shake on the hook riser's peak
+add_sfx("storm", {"type": WR + "riser_04", "word": 28, "lead": 2.09, "gain": 5},      # "The storm"
+        {"type": "desert_wind", "word": 27, "dur": 2.6, "gain": -12})
+add_sfx("built", {"type": WR + "riser_11", "word": 75, "lead": 0.83, "gain": 4})      # the wrong-way ramp
+add_sfx("dance", {"type": WR + "riser_02", "word": 118, "lead": 0.73, "gain": 5})     # "did a dance instead"
+add_sfx("copied", {"type": WR + "riser_09", "word": 154, "lead": 1.37, "gain": 4})    # "So he copied me."
+add_sfx("zap", {"type": WR + "riser_15", "word": 186, "lead": 0.61, "gain": 6})       # "Zap." - the hype peak
+add_sfx("victory", {"type": WR + "riser_08", "word": 197, "lead": 1.74, "gain": 6})   # "Victory"
+add_sfx("won", {"type": WR + "riser_13", "word": 223, "lead": 2.67, "gain": 4})       # "...how I won" - softer ending
+add_sfx("gold", {"type": "money", "word": 25, "gain": -6})                            # 900 wins
+add_sfx("buttons", *[{"type": t, "word": w, "gain": -4} for t, w in [("click", 64), ("pop_soft", 65), ("click", 66), ("pop_c", 67), ("click", 68)]])
+add_sfx("threw", {"type": "fahhh", "word": 102, "gain": -4})                          # face: scream on "weapon"
+add_sfx("health", {"type": "fahhh", "word": 190, "gain": -4})                         # face: hollowShock on "down"
+add_sfx("stared", {"type": "clock_tick", "word": 132, "gain": -6})                    # "for a long time"
+add_sfx("fireworks", *[{"type": t, "at": a, "gain": -3} for t, a in [("pop_b", 4), ("bell_pop", 12), ("pop_c", 20), ("pop_soft_in", 28)]])
+add_sfx("lobby", {"type": "transition", "at": 0, "gain": -2}, {"type": "kids_laugh", "word": 209, "gain": -10})
+punch("ontop", 52, 0.3, "pop_c"); punch("theramp", 171, 0.35, "pop_b"); punch("blazebush", 161, 0.3, "pop_soft_in")
+k.SHOT["victory"]["camera"].setdefault("shake", []).extend(IMPACT(L(193, 197), 0.4))  # punch on "Victory" (its pop is already there)
+# template rule: no bare walls behind anyone indoors. The hook looks at the bedroom's right wall (x 15): three framed pictures.
+def _pic(z, y, w, h, frame, art, x=14.84):
+    items = [{"shape": "box", "pos": [x, y, z], "size": [0.16, h, w], "color": frame}]
+    for (az, ay, aw, ah, c) in art: items.append({"shape": "box", "pos": [x - 0.12, y + ay * h, z + az * w], "size": [0.06, ah * h, aw * w], "color": c})
+    return items
+k.SHOT["asleep"]["vfx"] = [{"type": "props", "items": _pic(-12.0, 6.4, 2.6, 2.0, "#3a3a44", [(0, 0, 0.84, 0.8, "#6a4ad0"), (0.2, -0.1, 0.25, 0.4, "#ece6d6")])
+                                                      + _pic(-7.6, 7.2, 1.8, 2.4, "#6a4228", [(0, 0.05, 0.8, 0.8, "#9cc4e0"), (0, -0.3, 0.8, 0.2, "#5a9a4a")])
+                                                      + _pic(-9.8, 4.6, 1.4, 1.1, "#e8742a", [(0, 0, 0.8, 0.76, "#2a2c34")])}]
+
+k.write(audio="audio/final-circle.wav", names=["Blaze"])
