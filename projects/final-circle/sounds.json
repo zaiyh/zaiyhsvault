@@ -1,6 +1,10 @@
 [
  {
   "t": 0,
+  "type": "pop_c"
+ },
+ {
+  "t": 0,
   "type": "warrior_risers/riser_05",
   "gain": 10
  },
@@ -12,7 +16,7 @@
  },
  {
   "t": 0.36666666666666664,
-  "type": "pop_c"
+  "type": "pop_soft_in"
  },
  {
   "t": 1,

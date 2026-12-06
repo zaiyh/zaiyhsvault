@@ -115,6 +115,8 @@ clips.add("tugForward", { loop: true, period: 16, tracks: { ...both("shoulderPit
 clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 78, ease: "settle" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: -28, ease: "settle" }]), headPitch: [{ f: 0, v: 0 }, { f: 4, v: 12, ease: "settle" }] } });
 /** a slow head shake, no and no again */
 clips.add("headShake", { loop: true, period: 20, tracks: { headYaw: [{ f: 0, v: 0 }, { f: 5, v: 22, ease: "sine" }, { f: 15, v: -22, ease: "sine" }, { f: 20, v: 0, ease: "sine" }] } });
+/** dozing at a desk (final-circle, vidIQ "frame 0 must move"): the head droops, then jerks back up; already mid-droop on f0 */
+clips.add("dozeNod", { loop: true, period: 22, tracks: { headPitch: [{ f: 0, v: 10 }, { f: 9, v: 24, ease: "sine" }, { f: 12, v: 2, ease: "snap" }, { f: 22, v: 10, ease: "sine" }], headRoll: [{ f: 0, v: 4 }, { f: 9, v: 9, ease: "sine" }, { f: 12, v: 0, ease: "snap" }, { f: 22, v: 4, ease: "sine" }] } });
 
 // ---- added 2026-12-04 for "shadows". bodyPitch / bodyLift tip and raise the whole body at the feet (programs/reel.ts);
 // L./R.armLen shortens an arm (1 = full length), which stands in for a bent elbow on a rigid block arm.

@@ -118,7 +118,7 @@ def blaze_move(cue):
 
 # ================================================================ 1. the hook (0-13)
 # hook v3 (zaiyh, retention): frame 0 = the kid's face front-on in the monitor glow, centred for 9:16
-S("asleep", 0, "room", [A("kid", *SEAT, 180, "eyesClosedTalk", clips=[("sit", -1)], look=[0, -0.06])],
+S("asleep", 0, "room", [A("kid", *SEAT, 180, "eyesClosedTalk", clips=[("sit", -1), ("dozeNod", -1)], look=[0, -0.06])],   # vidIQ: moving on frame 0
   cam([SEAT[0], 3.7, SEAT[1]], [SEAT[0] - 5.5, 4.8, SEAT[1] - 3.2], push=0.18, fov=46),
   lights=[{"kind": "point", "pos": [9.5, 4.2, -11.5], "color": "#6ab0f0", "intensity": 18, "distance": 12}], touch=["kid", "set"])
 S("woke", 4, "circle", [me("hollowShock", [(6, "shocked")], yaw=150, clips=[("handUpQuick", 5)])],
@@ -223,7 +223,9 @@ S("won", 219, "lobbygold", [me("wink", [(223, "bigHappy"), (226, "smug")], x=0.0
 
 # ================================================================ energy pass (lab/lessons, final-circle review: camera 24)
 # the hook punches hard through its first seconds; every other shot gets one snap zoom on its strongest word
+k.snap("asleep", 0, amt=0.15, a=0.3, sound="pop")   # vidIQ: "start with more movement": snap zoom from frame 0
 k.snap("asleep", 2, a=0.3, sound="pop")    # hook v3: snap + shake + pop on "asleep"
+k.SHOT["asleep"]["camera"]["handheld"] = {"ampDeg": 0.5}
 k.snap("woke", 5, a=0.55, sound=None); k.snap("aerial", 9, amt=0.18, a=0.4, sound=None); k.snap("twoleft", 13, amt=0.05, a=0.45, sound="pop_b")
 k.snap("gold", 25, a=0.4, sound=None); k.snap("panicked", 62, a=0.45, sound=None); k.snap("built", 75, a=0.35, sound=None)
 k.snap("theramp", 171, a=0, sound=None); k.snap("victory", 197, a=0, sound=None)
