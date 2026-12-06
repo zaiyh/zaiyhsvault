@@ -600,5 +600,14 @@
   "seconds": 3.98,
   "what": "the \"Yayyy\" sound effect",
   "where": "zaiyh: the moment the hero wins and starts celebrating (final-circle: the fireworks)"
+ },
+ "coconut_fall": {
+  "title": "clip 2 of pack_1206",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.42,
+  "what": "a hollow thud like a coconut falling (zaiyh, goofy meme sounds pack, 2026-12-06)",
+  "where": "something thrown or dropped landing, for a comic beat; Final Circle: right after the skeleton throws his weapon away"
  }
 }

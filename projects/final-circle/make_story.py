@@ -169,7 +169,7 @@ S("loot", 91, "circle", [me("bigHappy", [(97, "grin")], yaw=YM, item=BLASTER, cl
 S("threw", 98, "circle", [me("hollowShock", [(102, "scream")], yaw=YM, clips=[("castForward", -1)])],
   cam([ME[0], 4, ME[1]], [ME[0] - 6, 4.5, ME[1] + 6], push=0.25, fov=50),
   vfx=world(extra=[{"type": "burst", "pos": [ME[0] + 0.8, 4.6, ME[1] + 0.6], "at": 2, "count": 1, "size": 0.55, "color": "#e8742a", "dir": [0.5, 1.2, 1], "spread": 0, "speed": 0.9, "gravity": 1.4, "drag": 0, "life": 40}]),
-  sfx=[{"type": "whoosh_quick", "word": 98}])
+  sfx=[{"type": "whoosh_quick", "word": 98}, {"type": "coconut_fall", "at": 14, "gain": 8, "duck": 6}])   # zaiyh: the thud right after the throw
 S("mindgames", 103, "circle", [blaze("thinking", [(105, "smug")], clips=[("pointUp", 104)])], close_on(*B0, YB, push=0.12, dist=6.6), vfx=world(), lights=[FACEKEY(*B0)], talk=True)
 S("potion", 108, "circle", [me("determined", [(113, "grin")], yaw=YM, item=POTION, clips=[("handUpQuick", 111)])], close_on(*ME, YM, push=0.12), vfx=world(), lights=[FACEKEY(*ME)], pop=113)
 S("dance", 115, "circle", [me("awkward", [(118, "sweatSmile")], yaw=YM, clips=[("chickenDance", L(115, 116))])],

@@ -25,12 +25,10 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `riser_burst` | 2.31 s | soft riser that starts slow and then bursts | a build that ends in an impact or a big reveal |
 | `pop_c` | 0.23 s | pop | appearances; alternate with the other pops |
 | `transition` | 0.77 s | transition sound | transitions and cuts to a new place or time |
-| `no_wait` | 4.6 s | "No no no no, wait wait wait" meme (Punisher clip via @MemeBankYT, sent by zaiyh 2026-12-05) | zaiyh: when the hero is handed something he really does not want (a real fight, a challenge); start it on the moment he sees it, a few dB under the voice, with a scared face |
-| `falling` | 4.9 s | falling whistle ending in a landing thud at 4.35 s (TikTok "Falling sound effect", sent by zaiyh 2026-12-05) | zaiyh: someone flying up and falling into something; give it `lead: 4.35` on the landing word so the thud lands on it |
-| `fahhh` | 2.1 s | the "Fahhh" meme reaction (from @HighQualitySFX on YouTube, sent by zaiyh 2026-12-05) | zaiyh: when something goes wrong for the hero or the villain, an "oh shoot" moment (a plan fails, something big pops up). Two or three a video, spread out, a few dB under the voice. Always pair it with a scared, shocked face (hollowShock or scream) on whoever it happens to, swapping on the same word |
-| `snore` | 1.1 s | a funny snore, the first one of "Funny snoring" (YouTube, @hStudioSoundEffects, sent by zaiyh 2026-12-05) | zaiyh: someone asleep, e.g. the kid at his computer at the very start; keep it quick |
-| `yay` | 3.98 s | the "Yayyy" sound effect (YouTube, @Buur_SFX, sent by zaiyh 2026-12-05) | zaiyh: the moment the hero wins and starts celebrating; timed to his celebration |
-| `build_place` | 0.38 s | wooden thunk with a clack as the piece locks (synthesised in the studio, 2026-12-05) | zaiyh: on the frame any build (wall, ramp, floor) appears; not too loud: `gain` -8, well under the voice |
+| `build_place` | 0.38 s | wooden thunk with a clack as the piece locks (a build being placed) | on the frame any build (wall, ramp, floor) appears; keep it quiet: gain -8 so it sits well under the voice |
+| `snore` | 1.1 s | a funny snore | zaiyh: the kid asleep at his computer at the very start; a quick one |
+| `yay` | 3.98 s | the "Yayyy" sound effect | zaiyh: the moment the hero wins and starts celebrating (final-circle: the fireworks) |
+| `coconut_fall` | 0.42 s | a hollow thud like a coconut falling (zaiyh, goofy meme sounds pack, 2026-12-06) | something thrown or dropped landing, for a comic beat; Final Circle: right after the skeleton throws his weapon away |
 
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.
@@ -53,3 +51,31 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+| `bike_bell` | 1.2 s | single event | bicycle-bell_04.wav |
+| `car_horn` | 1.2 s | single event | Car_horn_mid.wav |
+| `city_traffic` | 30.0 s | single event | busy city 05 |
+| `waves` | 30.0 s | single event | waves_1.wav |
+| `forest_birds` | 30.0 s | single event | sfx_amb_forest_spring_afternoon-01.wav |
+| `kids_laugh` | 4.0 s | single event | Giggling.wav |
+| `thud_pile` | 0.58 s | single event | Heavy Metal Thud on Ground |
+| `car_pass` | 2.5 s | single event | Fast Car Passing by |
+| `engine_idle` | 20.0 s | single event | 120621 Car engine idle variations, 'turn it off', Blyth.wav |
+| `night_market` | 30.0 s | single event | Walking through the noisy food commercial street |
+| `crunch` | 1.2 s | single event | Crushed Can.wav |
+| `warrior_risers` |  s | single event |  |
+| `alarm_ring` | 2.5 s | single event | uncle.mp3 |
+| `horse_whinny` | 1.87 s | single event | Horse |
+| `horse_gallop` | 15.85 s | background layer (give it `dur`) | G38-02-Horse gallops In Out.wav |
+| `desert_wind` | 13.32 s | background layer (give it `dur`) | desertwind1FINAL.wav |
+| `ricochet` | 1.2 s | single event | Whizzby |
+| `sea_waves` | 17.99 s | background layer (give it `dur`) | Harbor Ambience 2 |
+| `ship_creak` | 14.74 s | background layer (give it `dur`) | Creaking Wooden Floor |
+| `seagulls` | 11.42 s | background layer (give it `dur`) | Seagulls |
+| `cannon_fire` | 1.47 s | single event | Cannon1.wav |
+| `water_splash` | 2.0 s | single event | WATRSpls_Big Ice Piece Drop On Water In The Woods_Jaku5.wav |
+| `sail_flap` | 2.0 s | single event | RAH_Flapping_Fabric_1.flac |
+| `balloon_inflate` | 1.4 s | single event | Balloon-Inflate-01.wav |
+| `sea_rush` | 30.0 s | background layer (give it `dur`) | back of ferry boat.wav |
+| `wheel_spin` | 1.5 s | single event | Ratchet Wrench Avg Speed Multiple |
+| `vomit` | 0.58 s | single event | Gagging / Vomit / Throwing up |
+| `telescope_clang` | 1.0 s | single event | ANI Big Pipe Hit |

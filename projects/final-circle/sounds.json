@@ -130,6 +130,12 @@
   "type": "whoosh_quick"
  },
  {
+  "t": 27.8,
+  "type": "coconut_fall",
+  "gain": 8,
+  "duck": 6
+ },
+ {
   "t": 28.466666666666665,
   "type": "fahhh",
   "gain": -4

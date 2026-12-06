@@ -36080,6 +36080,12 @@
      "word": 98
     },
     {
+     "type": "coconut_fall",
+     "at": 14,
+     "gain": 8,
+     "duck": 6
+    },
+    {
      "type": "fahhh",
      "word": 102,
      "gain": -4
