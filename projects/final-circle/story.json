@@ -1,331 +1,144 @@
 {
- "audio": "audio/example.wav",
+ "audio": "audio/narration.wav",
  "names": [
-  "Nana"
+  "Blaze"
  ],
- "sfx": [],
+ "endHoldFrames": 32,
  "shots": [
   {
-   "id": "1_lamps",
+   "id": "01_asleep",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "set": "bedroom",
+   "look": "INTERIOR_CANDLE",
+   "setParams": {
+    "night": true
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      9.5,
+      -9.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "f": 14,
+       "v": "squeeze"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "look": [
+      0,
+      -0.06
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       4.4,
+       -11.100000000000001
+      ],
+      "target": [
+       9.5,
+       3.8,
+       -9.700000000000001
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.8600000000000003,
+       4.328,
+       -10.932000000000002
+      ],
+      "target": [
+       9.5,
+       3.8,
+       -9.700000000000001
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
    "shadow": {
     "focus": [
-     -2,
+     9.5,
      0,
-     -8
+     -9.700000000000001
     ],
     "extent": 40
    },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
+   "lights": [
+    {
+     "kind": "point",
+     "pos": [
+      9.5,
+      4.2,
+      -11.5
+     ],
+     "color": "#6ab0f0",
+     "intensity": 40,
+     "distance": 14
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "02_woke",
+   "cue": 4,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -1.0,
+      -21.5
      ],
-     "yaw": 25,
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 6,
+       "v": "shocked"
+      }
+     ],
      "clips": [
       {
        "clip": "handUpQuick",
-       "word": 3
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 3,
-       "v": "bigHappy"
-      }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       1.5,
-       4.2,
-       11
-      ],
-      "target": [
-       -3.2,
-       3.8,
-       -2
-      ]
-     },
-     {
-      "u": 1,
-      "pos": [
-       1.2,
-       4.2,
-       9.6
-      ],
-      "target": [
-       -3.2,
-       3.8,
-       -2
-      ],
-      "ease": "linear"
-     }
-    ]
-   }
-  },
-  {
-   "id": "2_every_one",
-   "cue": 6,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
-   "shadow": {
-    "focus": [
-     -4,
-     0,
-     -30
-    ],
-    "extent": 70
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
-   },
-   "actors": [
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -2
-     ],
-     "yaw": 160,
-     "faces": [
-      {
-       "f": 0,
-       "v": "happyArcs"
-      }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       0,
-       4,
-       8
-      ],
-      "target": [
-       -5,
-       3.5,
-       -20
-      ]
-     },
-     {
-      "u": 0.5,
-      "pos": [
-       6,
-       12,
-       26
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "easeOutQuad"
-     },
-     {
-      "u": 1,
-      "pos": [
-       6.3,
-       12.3,
-       27
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "sound": "hit"
-  },
-  {
-   "id": "3_nana",
-   "cue": 9,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
-   "shadow": {
-    "focus": [
-     -4,
-     3,
-     -3
-    ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
-   },
-   "actors": [
-    {
-     "character": "nana",
-     "pos": [
-      -4,
-      -3
-     ],
-     "yaw": 40,
-     "clips": [
-      {
-       "clip": "pointUp",
-       "word": 11
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 14,
-       "v": "angryTalk"
-      }
-     ]
-    },
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -5.8
-     ],
-     "yaw": -70,
-     "faces": [
-      {
-       "f": 0,
-       "v": "blank"
-      }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 40,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       9.6,
-       4.5,
-       2.6
-      ],
-      "target": [
-       -3,
-       4.0,
-       -3.4
-      ]
-     },
-     {
-      "u": 1,
-      "pos": [
-       8.4,
-       4.5,
-       2.1
-      ],
-      "target": [
-       -3,
-       4.0,
-       -3.4
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "setParams": {
-    "chairs": []
-   }
-  },
-  {
-   "id": "4_joking",
-   "cue": 16,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
-   "shadow": {
-    "focus": [
-     -3.5,
-     3,
-     -5.8
-    ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
-   },
-   "actors": [
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -5.8
-     ],
-     "yaw": 60,
-     "faces": [
-      {
-       "f": 0,
-       "v": "smug"
-      },
-      {
-       "word": 20,
-       "v": "laugh"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 20
+       "word": 5
       }
      ]
     }
@@ -336,85 +149,555 @@
      {
       "f": -1,
       "pos": [
-       3.0,
-       4.2,
-       -1.6
+       1.7607695154586729,
+       4.9,
+       -28.681793068761735
       ],
       "target": [
-       -3.5,
-       4,
-       -12
+       -7.0,
+       4.7,
+       -21.5
       ]
      },
      {
-      "f": 4,
+      "f": 5,
       "pos": [
-       3.0,
-       4.2,
-       -1.7
+       1.7607695154586729,
+       4.9,
+       -28.681793068761735
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -1.0,
+       4.7,
+       -21.5
       ],
       "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       2.3,
-       4.2,
-       -2.1
+       0.6294771736036322,
+       4.876,
+       -27.819977900510327
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -1.0,
+       4.7,
+       -21.5
       ],
       "ease": "linear"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "setParams": {
-    "chairs": []
-   }
-  },
-  {
-   "id": "5_went_out",
-   "cue": 21,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
    "shadow": {
     "focus": [
-     -2,
+     -1.0,
      0,
-     -8
+     -21.5
     ],
     "extent": 40
    },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "03_aerial",
+   "cue": 7,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -1.0,
+      -21.5
      ],
-     "yaw": 25,
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "f": 28,
+       "v": "surprised"
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "f": 28,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       150,
+       -2
+      ],
+      "target": [
+       0,
+       0,
+       -18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8,
+       132.0,
+       -3.92
+      ],
+      "target": [
+       0,
+       0,
+       -18
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.15
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -18
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 9
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": [
+      0,
+      0,
+      -18
+     ],
+     "aperture": 0.0002
+    }
+   }
+  },
+  {
+   "id": "04_twoleft",
+   "cue": 11,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
      "faces": [
       {
        "f": 0,
        "v": "worried"
       },
       {
-       "word": 24,
+       "f": 14,
        "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 13,
+       "v": "grin"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       6.5,
+       -32
+      ],
+      "target": [
+       1.5,
+       3.5,
+       -16
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.325,
+       5.75,
+       -28.0
+      ],
+      "target": [
+       1.5,
+       3.5,
+       -16
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     1.5,
+     0,
+     -16
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 12
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "05_me",
+   "cue": 14,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 35.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "f": 21,
+       "v": "sweatSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 14
       }
      ]
     }
@@ -425,95 +708,728 @@
      {
       "u": 0,
       "pos": [
-       2.5,
-       5,
-       13
+       4.4327983688444315,
+       4.9,
+       -16.05163309940664
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       -1.0,
+       4.7,
+       -21.5
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.2,
-       5,
-       12
+       4.5808625645831,
+       4.876,
+       -16.705437127477843
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       -1.0,
+       4.7,
+       -21.5
       ],
-      "ease": "linear"
+      "ease": "easeInOutSine"
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
    },
-   "sound": "hit"
-  },
-  {
-   "id": "6_thank_you",
-   "cue": 26,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
    "shadow": {
     "focus": [
-     -2,
+     -1.0,
      0,
-     -8
+     -21.5
     ],
     "extent": 40
    },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "06_blaze",
+   "cue": 17,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
     }
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "blaze",
      "pos": [
-      -3.5,
-      -2
+      2.0,
+      -11.0
      ],
-     "yaw": 20,
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 19,
+       "v": "proud"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -0.5,
+       2.2,
+       -18.0
+      ],
+      "target": [
+       7.0,
+       4.8,
+       -11.0
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -0.5,
+       2.2,
+       -18.0
+      ],
+      "target": [
+       2.0,
+       4.8,
+       -11.0
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.55,
+       2.46,
+       -17.3
+      ],
+      "target": [
+       2.0,
+       4.8,
+       -11.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_c",
+     "word": 19
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "07_gold",
+   "cue": 20,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 25,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 24
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0219324068711597,
+       4.9,
+       -17.20869749048074
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.4593005180466205,
+       4.876,
+       -16.463653791623052
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#fff2c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 25
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "08_storm",
+   "cue": 27,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "f": 21,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "f": 21,
+       "v": "thinking"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.5,
+       4.0,
+       -5
+      ],
+      "target": [
+       0,
+       5,
+       -40
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.7250000000000005,
+       4.15,
+       -10.25
+      ],
+      "target": [
+       0,
+       5,
+       -40
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.4
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -40
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 28.0,
+     "height": 60,
+     "next": 11,
+     "shrinkTo": 24.0,
+     "shrinkFrom": 0,
+     "shrinkUntil": 39
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "09_purple",
+   "cue": 32,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 200,
      "faces": [
       {
        "f": 0,
        "v": "nervous"
       },
       {
-       "word": 31,
-       "v": "hollowShock"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 31
+       "word": 34,
+       "v": "scream"
       }
      ]
-    }
-   ],
-   "vfx": [
-    {
-     "type": "embers",
-     "count": 200,
-     "box": [
-      40,
-      20,
-      40
-     ],
-     "centre": [
-      -3,
-      9,
-      -14
-     ],
-     "size": 0.16,
-     "gain": 1.2
     }
    ],
    "camera": {
@@ -522,42 +1438,9371 @@
      {
       "u": 0,
       "pos": [
-       -2.4,
-       4.3,
-       5.2
+       -4.726984234218172,
+       4.9,
+       -28.2312397459821
       ],
       "target": [
-       -3.5,
-       4.3,
-       -2
+       -1.0,
+       4.7,
+       -21.5
       ]
      },
      {
       "u": 1,
       "pos": [
-       -2.6,
-       4.3,
-       3.6
+       -5.079746126111991,
+       4.876,
+       -27.42349097646425
       ],
       "target": [
-       -3.5,
-       4.3,
-       -2
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 16,
+      "f1": 26,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "10_hide",
+   "cue": 35,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.5,
+      -19.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 40,
+       "v": "sweatSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        2.5,
+        -19.5
+       ]
+      },
+      {
+       "f": 51,
+       "pos": [
+        -1.8999999999999995,
+        -19.6
+       ]
+      },
+      {
+       "f": 73,
+       "pos": [
+        -1.8999999999999995,
+        -19.6
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4000000000000004,
+       5.5,
+       -8.600000000000001
+      ],
+      "target": [
+       -3.5999999999999996,
+       3.5,
+       -19.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5500000000000005,
+       5.2,
+       -10.250000000000002
+      ],
+      "target": [
+       -3.5999999999999996,
+       3.5,
+       -19.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.5999999999999996,
+     0,
+     -19.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "11_bush",
+   "cue": 44,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -3.1999999999999997,
+      -19.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 48,
+       "v": "blank"
+      }
+     ],
+     "look": [
+      -0.1,
+      -0.06
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -11.1,
+       4.2,
+       -17.1
+      ],
+      "target": [
+       -1.8999999999999995,
+       3.6,
+       -19.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.796000000000001,
+       4.128,
+       -17.400000000000002
+      ],
+      "target": [
+       -1.8999999999999995,
+       3.6,
+       -19.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.8999999999999995,
+     0,
+     -19.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 48
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "12_ontop",
+   "cue": 49,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -5.6,
+      -19.6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 54,
+       "v": "awkward"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 2.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 52
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.5999999999999996,
+       4.5,
+       -8.600000000000001
+      ],
+      "target": [
+       -5.6,
+       4.5,
+       -19.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.8999999999999995,
+       4.5,
+       -11.350000000000001
+      ],
+      "target": [
+       -5.6,
+       4.5,
+       -19.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -5.6,
+     0,
+     -19.6
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -3.0999999999999996,
+      10.3,
+      -11.600000000000001
+     ],
+     "target": [
+      -5.6,
+      6.8999999999999995,
+      -19.6
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "13_saw",
+   "cue": 57,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -138.53229458389092,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 60,
+       "v": "smug"
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -5.6,
+      -19.6
+     ],
+     "yaw": 41.467705416109105,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 14,
+       "v": "scream"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 2.3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0699722290358693,
+       6.6,
+       -7.675070011399937
+      ],
+      "target": [
+       -5.6,
+       5.4,
+       -19.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9625783386479783,
+       6.335999999999999,
+       -10.298554608891951
+      ],
+      "target": [
+       -5.6,
+       5.4,
+       -19.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -5.6,
+     0,
+     -19.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 60
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "14_panicked",
+   "cue": 61,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 62,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       2.2417093091890603,
+       4.9,
+       -14.522083351406598
+      ],
+      "target": [
+       -6.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       2.2417093091890603,
+       4.9,
+       -14.522083351406598
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0527041920863731,
+       4.876,
+       -15.359433349237806
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
       ],
       "ease": "linear"
      }
     ],
     "shake": [
      {
-      "f0": 55,
-      "f1": 80,
+      "f0": 4,
+      "f1": 14,
       "ampDeg": [
-       0.25,
+       0.35,
        0.35
       ],
-      "mode": "random"
+      "mode": "alt",
+      "decay": 0.75
      }
-    ]
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "15_buttons",
+   "cue": 63,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 66,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 64
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.0,
+       4.4,
+       -14.0
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.319999999999999,
+       4.376,
+       -14.9
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "16_noshoot",
+   "cue": 69,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 71,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "word": 69
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2417093091890623,
+       4.9,
+       -17.9779166485934
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.05270419208637489,
+       4.876,
+       -17.140566650762192
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "17_built",
+   "cue": 72,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 75,
+       "v": "surprised"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.5,
+       4.5,
+       -18.5
+      ],
+      "target": [
+       -1.0,
+       2.5,
+       -27
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.175,
+       4.2,
+       -19.775
+      ],
+      "target": [
+       -1.0,
+       2.5,
+       -27
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -27
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52",
+       "appear": 12
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438",
+       "appear": 14
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438",
+       "appear": 14
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438",
+       "appear": 14
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438",
+       "appear": 14
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "build_place",
+     "word": 75,
+     "gain": -8
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "18_wrongway",
+   "cue": 76,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 78,
+       "v": "awkward"
+      }
+     ],
+     "look": [
+      0.08,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.7269842342181723,
+       4.9,
+       -14.7687602540179
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.4797461261119917,
+       4.876,
+       -15.576509023535753
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "19_intostorm",
+   "cue": 80,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       8,
+       -13
+      ],
+      "target": [
+       -1.0,
+       2,
+       -34
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.8,
+       6.8,
+       -17.2
+      ],
+      "target": [
+       -1.0,
+       2,
+       -34
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -34
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 83
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "20_stopped",
+   "cue": 84,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      4.0,
+      -8.5
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 85,
+       "v": "suspicious"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        4.0,
+        -8.5
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        2.0,
+        -11.0
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        2.0,
+        -11.0
+       ]
+      }
+     ],
+     "clips": [
+      {
+       "clip": "skidStop",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -2.0,
+       4.6,
+       -19.0
+      ],
+      "target": [
+       7.0,
+       4.2,
+       -11.0
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -2.0,
+       4.6,
+       -19.0
+      ],
+      "target": [
+       2.0,
+       4.2,
+       -11.0
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.72,
+       4.552,
+       -18.04
+      ],
+      "target": [
+       2.0,
+       4.2,
+       -11.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_soft",
+     "word": 85
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "21_baiting",
+   "cue": 86,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 89,
+       "v": "thinking"
+      }
+     ],
+     "look": [
+      -0.05,
+      0
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9120439557122084,
+       4.9,
+       -16.824087911424414
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.3625986810267434,
+       4.876,
+       -16.125197362053484
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "22_loot",
+   "cue": 91,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 97,
+       "v": "grin"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "blaster"
+     },
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "word": 93
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2417093091890603,
+       4.9,
+       -14.522083351406598
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0527041920863731,
+       4.876,
+       -15.359433349237806
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 95
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "23_threw",
+   "cue": 98,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 102,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castForward",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.0,
+       4.5,
+       -15.5
+      ],
+      "target": [
+       -1.0,
+       4,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.08,
+       4.44,
+       -16.22
+      ],
+      "target": [
+       -1.0,
+       4,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    },
+    {
+     "type": "burst",
+     "pos": [
+      -0.19999999999999996,
+      4.6,
+      -20.9
+     ],
+     "at": 2,
+     "count": 1,
+     "size": 0.55,
+     "color": "#e8742a",
+     "dir": [
+      0.5,
+      1.2,
+      1
+     ],
+     "spread": 0,
+     "speed": 0.9,
+     "gravity": 1.4,
+     "drag": 0,
+     "life": 40
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 98
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "24_mindgames",
+   "cue": 103,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 105,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 104
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9669881812916841,
+       4.9,
+       -17.016392700952576
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.189050400463318,
+       4.876,
+       -16.294425576838268
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "25_potion",
+   "cue": 108,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 113,
+       "v": "grin"
+      }
+     ],
+     "prop": "item",
+     "item": {
+      "kind": "potion"
+     },
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 111
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2417093091890603,
+       4.9,
+       -14.522083351406598
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.6527041920863734,
+       4.876,
+       -15.359433349237806
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 113
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "26_dance",
+   "cue": 115,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "word": 118,
+       "v": "sweatSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "word": 11
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.2,
+       -10.5
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.325,
+       4.05,
+       -13.25
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 118
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "27_baddance",
+   "cue": 120,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "squeeze"
+      },
+      {
+       "word": 122,
+       "v": "awkward"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.35440534944116187,
+       4.9,
+       -13.780336306083678
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3681232924917776,
+       4.876,
+       -14.706695949353636
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "28_chicken",
+   "cue": 124,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sweatSmile"
+      },
+      {
+       "word": 130,
+       "v": "embarrassed"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       1.4,
+       -15.0
+      ],
+      "target": [
+       -1.0,
+       4.5,
+       -21.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.28,
+       1.7719999999999998,
+       -15.78
+      ],
+      "target": [
+       -1.0,
+       4.5,
+       -21.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 130
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "29_stared",
+   "cue": 131,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 137,
+       "v": "suspicious"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.131820858030111,
+       4.9,
+       -17.59330706953707
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5560023550664976,
+       4.876,
+       -16.80211022119262
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.15
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "30_nobody",
+   "cue": 139,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "sternTalk"
+      },
+      {
+       "word": 143,
+       "v": "stern"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointSide",
+       "word": 140
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "f": 28,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5329740825744576,
+       5.6,
+       -24.961486211506962
+      ],
+      "target": [
+       2.0,
+       4.4,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8242802155919232,
+       5.335999999999999,
+       -21.88995924497543
+      ],
+      "target": [
+       2.0,
+       4.4,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "31_secret",
+   "cue": 145,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "suspicious"
+      },
+      {
+       "word": 151,
+       "v": "smug"
+      }
+     ],
+     "look": [
+      0.05,
+      0
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4505577442052426,
+       4.9,
+       -17.29111382884996
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7164908149006135,
+       4.876,
+       -16.536180169387965
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 151
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "32_copied",
+   "cue": 152,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 155,
+       "v": "proud"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "word": 17
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 155,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.6428625337334088,
+       5.6,
+       -25.34609579056329
+      ],
+      "target": [
+       2.0,
+       4.4,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7385672236879411,
+       5.335999999999999,
+       -22.189954716639367
+      ],
+      "target": [
+       2.0,
+       4.4,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 154
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "33_bothdance",
+   "cue": 156,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 15.945395900922854,
+     "faces": [
+      {
+       "f": 0,
+       "v": "awkward"
+      },
+      {
+       "f": 28,
+       "v": "sweatSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "proud"
+      },
+      {
+       "word": 158,
+       "v": "starstruck"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8.5,
+       5.0,
+       -8.5
+      ],
+      "target": [
+       1.8,
+       4.2,
+       -16
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.034,
+       4.824,
+       -10.15
+      ],
+      "target": [
+       1.8,
+       4.2,
+       -16
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     1.8,
+     0,
+     -16
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "34_blazebush",
+   "cue": 159,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      -0.5,
+      -15.5
+     ],
+     "yaw": -164.05460409907712,
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 162,
+       "v": "proud"
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 2.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       4.2,
+       -25.5
+      ],
+      "target": [
+       -0.5,
+       4.6,
+       -15.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.325,
+       4.3,
+       -23.0
+      ],
+      "target": [
+       -0.5,
+       4.6,
+       -15.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -0.5,
+     0,
+     -15.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 164
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "35_decided",
+   "cue": 165,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      2.0,
+      -11.0
+     ],
+     "yaw": -167.0053832080835,
+     "faces": [
+      {
+       "f": 0,
+       "v": "thinking"
+      },
+      {
+       "word": 168,
+       "v": "suspicious"
+      }
+     ],
+     "look": [
+      -0.06,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.6533421790453497,
+       4.9,
+       -17.16115048354598
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.1349411175599078,
+       4.876,
+       -16.421812425520464
+      ],
+      "target": [
+       2.0,
+       4.7,
+       -11.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     2.0,
+     0,
+     -11.0
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      4.5,
+      8.0,
+      -3.0
+     ],
+     "target": [
+      2.0,
+      4.6,
+      -11.0
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "36_theramp",
+   "cue": 169,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -7.5,
+       3.0,
+       -21
+      ],
+      "target": [
+       -6.0,
+       2.2,
+       -27.5
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       -7.5,
+       3.0,
+       -21
+      ],
+      "target": [
+       -1.0,
+       2.2,
+       -27.5
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.92,
+       2.904,
+       -21.78
+      ],
+      "target": [
+       -1.0,
+       2.2,
+       -27.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -27.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_soft",
+     "word": 174
+    }
+   ]
+  },
+  {
+   "id": "37_ran",
+   "cue": 175,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      -1.0,
+      -17.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "determined"
+      },
+      {
+       "word": 180,
+       "v": "starstruck"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.0,
+        -17.0
+       ]
+      },
+      {
+       "f": 2,
+       "pos": [
+        -1.0,
+        -17.0
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        -1.0,
+        -18.076923076923077
+       ]
+      },
+      {
+       "f": 6,
+       "pos": [
+        -1.0,
+        -19.153846153846153
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        -1.0,
+        -20.23076923076923
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        -1.0,
+        -21.307692307692307
+       ]
+      },
+      {
+       "f": 12,
+       "pos": [
+        -1.0,
+        -22.384615384615387
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        -1.0,
+        -23.46153846153846
+       ]
+      },
+      {
+       "f": 16,
+       "pos": [
+        -1.0,
+        -24.36842105263158
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -1.0,
+        -25.105263157894736
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -1.0,
+        -25.842105263157894
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        -1.0,
+        -26.57894736842105
+       ]
+      },
+      {
+       "f": 24,
+       "pos": [
+        -1.0,
+        -27.31578947368421
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        -1.0,
+        -28.05263157894737
+       ]
+      },
+      {
+       "f": 28,
+       "pos": [
+        -1.0,
+        -28.789473684210527
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -1.0,
+        -29.526315789473685
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        -1.0,
+        -30.263157894736842
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        -1.0,
+        -31.0
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        -1.0,
+        -33.09230769230769
+       ]
+      },
+      {
+       "f": 38,
+       "pos": [
+        -1.0,
+        -35.184615384615384
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        -1.0,
+        -37.276923076923076
+       ]
+      },
+      {
+       "f": 42,
+       "pos": [
+        -1.0,
+        -39.36923076923077
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        -1.0,
+        -41.46153846153847
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        -1.0,
+        -43.55384615384615
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 0.0
+      },
+      {
+       "f": 2,
+       "y": 0.0
+      },
+      {
+       "f": 4,
+       "y": 0.0
+      },
+      {
+       "f": 6,
+       "y": 0.0
+      },
+      {
+       "f": 8,
+       "y": 0.0
+      },
+      {
+       "f": 10,
+       "y": 0.0
+      },
+      {
+       "f": 12,
+       "y": 0.0
+      },
+      {
+       "f": 14,
+       "y": 0.0
+      },
+      {
+       "f": 16,
+       "y": 0.21052631578947367
+      },
+      {
+       "f": 18,
+       "y": 0.631578947368421
+      },
+      {
+       "f": 20,
+       "y": 1.0526315789473684
+      },
+      {
+       "f": 22,
+       "y": 1.4736842105263157
+      },
+      {
+       "f": 24,
+       "y": 1.894736842105263
+      },
+      {
+       "f": 26,
+       "y": 2.3157894736842106
+      },
+      {
+       "f": 28,
+       "y": 2.736842105263158
+      },
+      {
+       "f": 30,
+       "y": 3.1578947368421053
+      },
+      {
+       "f": 32,
+       "y": 3.5789473684210527
+      },
+      {
+       "f": 34,
+       "y": 4.0
+      },
+      {
+       "f": 36,
+       "y": 5.319526627218934
+      },
+      {
+       "f": 38,
+       "y": 6.355029585798817
+      },
+      {
+       "f": 40,
+       "y": 7.106508875739644
+      },
+      {
+       "f": 42,
+       "y": 7.573964497041421
+      },
+      {
+       "f": 44,
+       "y": 7.757396449704142
+      },
+      {
+       "f": 46,
+       "y": 7.65680473372781
+      },
+      {
+       "f": 48,
+       "y": 7.5
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": 0,
+       "v": 0.0
+      },
+      {
+       "f": 2,
+       "v": 0.0
+      },
+      {
+       "f": 4,
+       "v": 0.0
+      },
+      {
+       "f": 6,
+       "v": 0.0
+      },
+      {
+       "f": 8,
+       "v": 0.0
+      },
+      {
+       "f": 10,
+       "v": 0.0
+      },
+      {
+       "f": 12,
+       "v": 0.0
+      },
+      {
+       "f": 14,
+       "v": 0.0
+      },
+      {
+       "f": 16,
+       "v": 0.0
+      },
+      {
+       "f": 18,
+       "v": 0.0
+      },
+      {
+       "f": 20,
+       "v": 0.0
+      },
+      {
+       "f": 22,
+       "v": 0.0
+      },
+      {
+       "f": 24,
+       "v": 0.0
+      },
+      {
+       "f": 26,
+       "v": 0.0
+      },
+      {
+       "f": 28,
+       "v": 0.0
+      },
+      {
+       "f": 30,
+       "v": 0.0
+      },
+      {
+       "f": 32,
+       "v": 0.0
+      },
+      {
+       "f": 34,
+       "v": 0.0
+      },
+      {
+       "f": 36,
+       "v": 6.153846153846154
+      },
+      {
+       "f": 38,
+       "v": 12.307692307692308
+      },
+      {
+       "f": 40,
+       "v": 18.461538461538463
+      },
+      {
+       "f": 42,
+       "v": 24.615384615384617
+      },
+      {
+       "f": 44,
+       "v": 30.76923076923077
+      },
+      {
+       "f": 46,
+       "v": 36.92307692307693
+      },
+      {
+       "f": 48,
+       "v": 40.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2000000000000002,
+       5.0,
+       -9.5
+      ],
+      "target": [
+       -1.0,
+       3.2,
+       -18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       8.5,
+       -17.5
+      ],
+      "target": [
+       -1.0,
+       6.5,
+       -31
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.5
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -31
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "38_straight",
+   "cue": 182,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      -1.0,
+      -44.6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "starstruck"
+      },
+      {
+       "word": 184,
+       "v": "scream"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 2,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 6,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 12,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 16,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 24,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 28,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 38,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 41,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 7.5
+      },
+      {
+       "f": 2,
+       "y": 7.5
+      },
+      {
+       "f": 4,
+       "y": 7.5
+      },
+      {
+       "f": 6,
+       "y": 7.5
+      },
+      {
+       "f": 8,
+       "y": 7.5
+      },
+      {
+       "f": 10,
+       "y": 7.5
+      },
+      {
+       "f": 12,
+       "y": 7.5
+      },
+      {
+       "f": 14,
+       "y": 7.5
+      },
+      {
+       "f": 16,
+       "y": 7.5
+      },
+      {
+       "f": 18,
+       "y": 7.5
+      },
+      {
+       "f": 20,
+       "y": 7.5
+      },
+      {
+       "f": 22,
+       "y": 7.5
+      },
+      {
+       "f": 24,
+       "y": 7.5
+      },
+      {
+       "f": 26,
+       "y": 7.5
+      },
+      {
+       "f": 28,
+       "y": 7.5
+      },
+      {
+       "f": 30,
+       "y": 7.5
+      },
+      {
+       "f": 32,
+       "y": 7.5
+      },
+      {
+       "f": 34,
+       "y": 7.5
+      },
+      {
+       "f": 36,
+       "y": 7.5
+      },
+      {
+       "f": 38,
+       "y": 7.5
+      },
+      {
+       "f": 40,
+       "y": 7.5
+      },
+      {
+       "f": 41,
+       "y": 7.5
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": 0,
+       "v": 40.0
+      },
+      {
+       "f": 2,
+       "v": 40.0
+      },
+      {
+       "f": 4,
+       "v": 40.0
+      },
+      {
+       "f": 6,
+       "v": 40.0
+      },
+      {
+       "f": 8,
+       "v": 40.0
+      },
+      {
+       "f": 10,
+       "v": 40.0
+      },
+      {
+       "f": 12,
+       "v": 40.0
+      },
+      {
+       "f": 14,
+       "v": 40.0
+      },
+      {
+       "f": 16,
+       "v": 40.0
+      },
+      {
+       "f": 18,
+       "v": 40.0
+      },
+      {
+       "f": 20,
+       "v": 40.0
+      },
+      {
+       "f": 22,
+       "v": 40.0
+      },
+      {
+       "f": 24,
+       "v": 40.0
+      },
+      {
+       "f": 26,
+       "v": 40.0
+      },
+      {
+       "f": 28,
+       "v": 40.0
+      },
+      {
+       "f": 30,
+       "v": 40.0
+      },
+      {
+       "f": 32,
+       "v": 40.0
+      },
+      {
+       "f": 34,
+       "v": 40.0
+      },
+      {
+       "f": 36,
+       "v": 40.0
+      },
+      {
+       "f": 38,
+       "v": 40.0
+      },
+      {
+       "f": 40,
+       "v": 40.0
+      },
+      {
+       "f": 41,
+       "v": 40.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 56,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.0,
+       5.0,
+       -27
+      ],
+      "target": [
+       -1.0,
+       6.5,
+       -38
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.0,
+       6.5,
+       -33
+      ],
+      "target": [
+       -1.0,
+       6.5,
+       -38
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -38
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "39_zap",
+   "cue": 186,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      -1.0,
+      -44.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 28,
+       "v": "scream"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 2,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 6,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 12,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      },
+      {
+       "f": 13,
+       "pos": [
+        -1.0,
+        -44.6
+       ]
+      }
+     ],
+     "lift": [
+      {
+       "f": 0,
+       "y": 7.5
+      },
+      {
+       "f": 2,
+       "y": 7.199999999999999
+      },
+      {
+       "f": 4,
+       "y": 6.3
+      },
+      {
+       "f": 6,
+       "y": 4.8
+      },
+      {
+       "f": 8,
+       "y": 2.6999999999999993
+      },
+      {
+       "f": 10,
+       "y": 0.0
+      },
+      {
+       "f": 12,
+       "y": 0.0
+      },
+      {
+       "f": 13,
+       "y": 0.0
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 0
+      }
+     ],
+     "roll": [
+      {
+       "f": 0,
+       "v": 40.0
+      },
+      {
+       "f": 2,
+       "v": 32.0
+      },
+      {
+       "f": 4,
+       "v": 24.0
+      },
+      {
+       "f": 6,
+       "v": 16.0
+      },
+      {
+       "f": 8,
+       "v": 7.999999999999998
+      },
+      {
+       "f": 10,
+       "v": 0.0
+      },
+      {
+       "f": 12,
+       "v": 0.0
+      },
+      {
+       "f": 13,
+       "v": 0.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.0,
+       6,
+       -35.6
+      ],
+      "target": [
+       -1.0,
+       5.5,
+       -44.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.8999999999999995,
+       5.925,
+       -36.95
+      ],
+      "target": [
+       -1.0,
+       5.5,
+       -44.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.8,
+       0.8
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -44.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    },
+    {
+     "type": "burst",
+     "pos": [
+      -1.0,
+      7,
+      -44.6
+     ],
+     "at": 0,
+     "count": 40,
+     "size": 0.3,
+     "color": "#c8a0ff",
+     "color2": "#ffffff",
+     "speed": 0.7,
+     "spread": 1,
+     "gravity": 0,
+     "drag": 0.12,
+     "life": 18
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": 186,
+     "gain": -6
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "40_health",
+   "cue": 188,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "blaze",
+     "pos": [
+      -1.0,
+      -44.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      },
+      {
+       "word": 190,
+       "v": "hollowShock"
+      },
+      {
+       "word": 192,
+       "v": "dizzy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       5.6,
+       -36.1
+      ],
+      "target": [
+       -1.0,
+       5.2,
+       -44.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.21599999999999997,
+       5.552,
+       -37.120000000000005
+      ],
+      "target": [
+       -1.0,
+       5.2,
+       -44.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -44.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        7.4,
+        -44.6
+       ],
+       "size": [
+        2.6,
+        0.36,
+        0.12
+       ],
+       "color": "#1e1e24"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        7.4,
+        -44.52
+       ],
+       "size": [
+        2.46,
+        0.26,
+        0.12
+       ],
+       "color": "#3ad84a",
+       "glow": 0.4,
+       "scaleX": [
+        {
+         "f": 0,
+         "v": 1
+        },
+        {
+         "f": 15,
+         "v": 1
+        },
+        {
+         "f": 19,
+         "v": 0.66
+        },
+        {
+         "f": 36,
+         "v": 0.66
+        },
+        {
+         "f": 40,
+         "v": 0.33
+        },
+        {
+         "f": 52,
+         "v": 0.33
+        },
+        {
+         "f": 56,
+         "v": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 190
+    },
+    {
+     "type": "pop_c",
+     "word": 191
+    },
+    {
+     "type": "pop_soft",
+     "word": 192
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "41_victory",
+   "cue": 193,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "shocked"
+      },
+      {
+       "word": 197,
+       "v": "starstruck"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       0.19999999999999996,
+       4.9,
+       -13.9
+      ],
+      "target": [
+       4.0,
+       4.7,
+       -21.5
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       0.19999999999999996,
+       4.9,
+       -13.9
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.856,
+       4.876,
+       -14.812000000000001
+      ],
+      "target": [
+       -1.0,
+       4.7,
+       -21.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -21.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      1.5,
+      8.0,
+      -13.5
+     ],
+     "target": [
+      -1.0,
+      4.6,
+      -21.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_soft_in",
+     "word": 197
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "42_fireworks",
+   "cue": 198,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.0,
+      -21.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 203,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 199
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       1.6,
+       -12.5
+      ],
+      "target": [
+       -1.0,
+       9,
+       -25.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.20000000000000007,
+       3.08,
+       -15.1
+      ],
+      "target": [
+       -1.0,
+       9,
+       -25.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -25.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "zone",
+     "centre": [
+      0.0,
+      -20.0
+     ],
+     "radius": 24.0,
+     "height": 60,
+     "next": 11
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.8,
+        -19.6
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.3999999999999995,
+        1.9,
+        -19.6
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        0.8,
+        -15.5
+       ],
+       "size": [
+        2.6,
+        1.6,
+        2.2
+       ],
+       "color": "#3a7a34"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9,
+        -15.5
+       ],
+       "size": [
+        1.8,
+        0.8,
+        1.6
+       ],
+       "color": "#4a8c3c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -1.0,
+        2.0,
+        -27.5
+       ],
+       "size": [
+        3.4,
+        0.3,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#b98a52"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.75,
+        2.35,
+        -27.5
+       ],
+       "size": [
+        0.22,
+        0.6,
+        8.06225774829855
+       ],
+       "rotX": 29.74488129694222,
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -2.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        1.8,
+        -30.4
+       ],
+       "size": [
+        0.3,
+        4.0,
+        0.3
+       ],
+       "color": "#8a6438"
+      }
+     ]
+    },
+    {
+     "type": "burst",
+     "pos": [
+      -6.0,
+      16,
+      -25.5
+     ],
+     "at": 4,
+     "count": 28,
+     "size": 0.32,
+     "color": "#ff5a8a",
+     "color2": "#ffffff",
+     "speed": 0.55,
+     "spread": 1,
+     "gravity": 0.25,
+     "drag": 0.05,
+     "life": 30
+    },
+    {
+     "type": "burst",
+     "pos": [
+      3.0,
+      19,
+      -27.5
+     ],
+     "at": 12,
+     "count": 28,
+     "size": 0.32,
+     "color": "#ffd23a",
+     "color2": "#ffffff",
+     "speed": 0.55,
+     "spread": 1,
+     "gravity": 0.25,
+     "drag": 0.05,
+     "life": 30
+    },
+    {
+     "type": "burst",
+     "pos": [
+      -1.0,
+      22,
+      -30.5
+     ],
+     "at": 20,
+     "count": 28,
+     "size": 0.32,
+     "color": "#5ad0ff",
+     "color2": "#ffffff",
+     "speed": 0.55,
+     "spread": 1,
+     "gravity": 0.25,
+     "drag": 0.05,
+     "life": 30
+    },
+    {
+     "type": "burst",
+     "pos": [
+      -4.0,
+      18,
+      -28.5
+     ],
+     "at": 28,
+     "count": 28,
+     "size": 0.32,
+     "color": "#9aff6a",
+     "color2": "#ffffff",
+     "speed": 0.55,
+     "spread": 1,
+     "gravity": 0.25,
+     "drag": 0.05,
+     "life": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 199,
+     "gain": -10
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "43_lobby",
+   "cue": 205,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "lobbyA",
+     "pos": [
+      -2.6,
+      -7.5
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 209,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lobbyB",
+     "pos": [
+      3.2,
+      -17.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 209,
+       "v": "shocked"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lobbyC",
+     "pos": [
+      2.6,
+      -10.5
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 209,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      -2.4,
+      -14.5
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 209,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      0.0,
+      -3.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 209,
+       "v": "shocked"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       3,
+       6,
+       7
+      ],
+      "target": [
+       -5,
+       4,
+       -9
+      ]
+     },
+     {
+      "f": 5,
+      "pos": [
+       3,
+       6,
+       7
+      ],
+      "target": [
+       0,
+       4,
+       -9
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.05,
+       5.5,
+       3.0
+      ],
+      "target": [
+       0,
+       4,
+       -9
+      ],
+      "ease": "linear"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -9
+    ],
+    "extent": 40
+   },
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 209
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "44_everymatch",
+   "cue": 213,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "lobbyA",
+     "pos": [
+      -2.6,
+      -7.5
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 21,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lobbyB",
+     "pos": [
+      3.2,
+      -17.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 21,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lobbyC",
+     "pos": [
+      2.6,
+      -10.5
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 21,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "blaze",
+     "pos": [
+      -2.4,
+      -14.5
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "f": 21,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "chickenDance",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       7,
+       5
+      ],
+      "target": [
+       0,
+       4,
+       -11
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.0,
+       6.4,
+       1.7999999999999998
+      ],
+      "target": [
+       0,
+       4,
+       -11
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -11
+    ],
+    "extent": 40
+   },
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
+   }
+  },
+  {
+   "id": "45_won",
+   "cue": 219,
+   "set": "forestPath",
+   "look": "DAY_FAIR",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d6e0f0",
+     "density": 0.005
+    }
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.0,
+      -3.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "wink"
+      },
+      {
+       "word": 223,
+       "v": "bigHappy"
+      },
+      {
+       "word": 226,
+       "v": "smug"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.9,
+       4.1
+      ],
+      "target": [
+       0.0,
+       4.7,
+       -3.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.856,
+       4.876,
+       3.1879999999999997
+      ],
+      "target": [
+       0.0,
+       4.7,
+       -3.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ],
+    "handheld": {
+     "ampDeg": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     0.0,
+     0,
+     -3.5
+    ],
+    "extent": 40
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      2.5,
+      8.0,
+      4.5
+     ],
+     "target": [
+      0.0,
+      4.6,
+      -3.5
+     ],
+     "color": "#ffe6c8",
+     "intensity": 110,
+     "angle": 16,
+     "penumbra": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 223
+    }
+   ],
+   "cine": {
+    "dof": {
+     "target": 0,
+     "aperture": 0.002
+    }
    }
   }
  ]
