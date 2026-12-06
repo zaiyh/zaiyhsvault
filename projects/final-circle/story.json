@@ -110,6 +110,12 @@
      "type": "warrior_risers/riser_05",
      "at": 0,
      "gain": 10
+    },
+    {
+     "type": "snore",
+     "at": 0,
+     "gain": 2,
+     "duck": 6
     }
    ],
    "vfx": [

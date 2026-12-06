@@ -228,7 +228,7 @@ k.energy(skip={"asleep", "ran", "straight", "fireworks"})   # fireworks: a push 
 # on the cue word; fahhh twice with a scared face on the same word; pops, clicks and whooshes for the edit's punctuation.
 add_sfx, punch = k.add_sfx, k.punch
 WR = "warrior_risers/"
-add_sfx("asleep", {"type": WR + "riser_05", "at": 0, "gain": 10})                     # the hook: peaks 1.37 s in, in "woke"
+add_sfx("asleep", {"type": WR + "riser_05", "at": 0, "gain": 10}, {"type": "snore", "at": 0, "gain": 2, "duck": 6})   # zaiyh: a quick snore while he sleeps                     # the hook: peaks 1.37 s in, in "woke"
 k.SHOT["woke"]["camera"].setdefault("shake", []).extend(IMPACT(41 - fr(4), 0.3))      # small shake on the hook riser's peak
 add_sfx("storm", {"type": WR + "riser_04", "word": 28, "lead": 2.09, "gain": 5},      # "The storm"
         {"type": "desert_wind", "word": 27, "dur": 2.6, "gain": -12})

@@ -5,6 +5,12 @@
   "gain": 10
  },
  {
+  "t": 0,
+  "type": "snore",
+  "gain": 2,
+  "duck": 6
+ },
+ {
   "t": 1,
   "type": "whoosh_air"
  },
