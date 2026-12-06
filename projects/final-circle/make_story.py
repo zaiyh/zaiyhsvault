@@ -208,7 +208,7 @@ S("victory", 193, "circlegold", [me("shocked", [(197, "starstruck")], yaw=0)], c
 FW = [{"type": "burst", "pos": [ME[0] + dx, 16 + dy, ME[1] + dz], "at": a, "count": 28, "size": 0.32, "color": c, "color2": "#ffffff", "speed": 0.55, "spread": 1,
        "gravity": 0.25, "drag": 0.05, "life": 30} for dx, dy, dz, a, c in [(-5, 0, -4, 4, "#ff5a8a"), (4, 3, -6, 12, "#ffd23a"), (0, 6, -9, 20, "#5ad0ff"), (-3, 2, -7, 28, "#9aff6a")]]
 S("fireworks", 198, "circlegold", [me("bigHappy", [(203, "laugh")], yaw=0, clips=[("armsUp", 199)])], cam([ME[0], 9, ME[1] - 4], [ME[0] + 2, 1.6, ME[1] + 9], push=0.2, fov=58),
-  vfx=world(extra=FW), sfx=[{"type": "crowd_cheer", "word": 199, "gain": -10}])
+  vfx=world(extra=FW), sfx=[{"type": "yay", "word": 199, "gain": -4}])   # zaiyh: "yayyy" as his arms go up for the win
 LOBBY = [("lobbyA", -2.6, -7.5, 20, True), ("lobbyB", 3.2, -17.5, 0, False), ("lobbyC", 2.6, -10.5, -15, True), ("blaze", -2.4, -14.5, 10, True), ("me", 0.0, -3.5, 0, False)]
 def lobby(faces=True):
     return [A(c, x, z, y, "laugh" if dance else "blank", [(209, "bigHappy" if dance else "shocked")] if faces else (), clips=CHICKEN if dance else [("shrugOut", -1)]) for c, x, z, y, dance in LOBBY]

@@ -68669,9 +68669,9 @@
    ],
    "sfx": [
     {
-     "type": "crowd_cheer",
+     "type": "yay",
      "word": 199,
-     "gain": -10
+     "gain": -4
     },
     {
      "type": "pop_b",

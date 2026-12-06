@@ -29,6 +29,7 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `falling` | 4.9 s | falling whistle ending in a landing thud at 4.35 s (TikTok "Falling sound effect", sent by zaiyh 2026-12-05) | zaiyh: someone flying up and falling into something; give it `lead: 4.35` on the landing word so the thud lands on it |
 | `fahhh` | 2.1 s | the "Fahhh" meme reaction (from @HighQualitySFX on YouTube, sent by zaiyh 2026-12-05) | zaiyh: when something goes wrong for the hero or the villain, an "oh shoot" moment (a plan fails, something big pops up). Two or three a video, spread out, a few dB under the voice. Always pair it with a scared, shocked face (hollowShock or scream) on whoever it happens to, swapping on the same word |
 | `snore` | 1.1 s | a funny snore, the first one of "Funny snoring" (YouTube, @hStudioSoundEffects, sent by zaiyh 2026-12-05) | zaiyh: someone asleep, e.g. the kid at his computer at the very start; keep it quick |
+| `yay` | 3.98 s | the "Yayyy" sound effect (YouTube, @Buur_SFX, sent by zaiyh 2026-12-05) | zaiyh: the moment the hero wins and starts celebrating; timed to his celebration |
 | `build_place` | 0.38 s | wooden thunk with a clack as the piece locks (synthesised in the studio, 2026-12-05) | zaiyh: on the frame any build (wall, ramp, floor) appears; not too loud: `gain` -8, well under the voice |
 
 How to place them:
