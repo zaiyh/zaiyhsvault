@@ -15,7 +15,7 @@ export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number
 /** what makes one character's face differ from another's (cast.json "face"); all optional */
 export type FaceFeatures = {
   lashes?: boolean; freckles?: string; iris?: string; brows?: "none" | "soft" | "thick" | "bushy";
-  nose?: "curve" | "dot" | "button" | "none"; mole?: boolean; blush?: boolean;
+  nose?: "curve" | "dot" | "button" | "none"; mole?: boolean; blush?: boolean; skull?: string;
 };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look, animation phase (0..7),
  *  extra overlays, one-eye wink, forced eyes or mouth (face animations) */
@@ -113,6 +113,14 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     g.globalAlpha = 1;
   }
   if (feat.mole) { g.fillStyle = "#3a2018"; g.beginPath(); g.arc(P(0.66), P(0.76), P(0.011), 0, Math.PI * 2); g.fill(); }
+  if (feat.skull) { // painted skull: sockets under the eyes (eyes still draw, blink and look), a nose hole, a stitched jaw
+    g.fillStyle = feat.skull;
+    for (const cx of [0.33, 0.67]) { g.beginPath(); g.ellipse(P(cx), P(0.45), P(0.18), P(0.165), 0, 0, Math.PI * 2); g.fill(); }
+    g.beginPath(); g.moveTo(P(0.5), P(0.585)); g.lineTo(P(0.465), P(0.655)); g.lineTo(P(0.535), P(0.655)); g.closePath(); g.fill();
+    g.strokeStyle = feat.skull; g.lineWidth = 0.014 * S;
+    g.beginPath(); g.moveTo(P(0.3), P(0.875)); g.quadraticCurveTo(P(0.5), P(0.9), P(0.7), P(0.875)); g.stroke();
+    for (let i = 0; i <= 6; i++) { const x = 0.33 + i * 0.057; g.beginPath(); g.moveTo(P(x), P(0.85)); g.lineTo(P(x), P(0.92)); g.stroke(); }
+  }
 
   // gloom: dark vertical lines and a shadow over the forehead (under everything else)
   if (fx.includes("gloom")) {
@@ -126,6 +134,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
   const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
+  const SCLERA = feat.skull ? "#25222b" : "#fff"; // a skull's open eyes are dark holes with pale pupils (iris)
   const [lx, ly] = spec.look ?? [0, 0];
   const line = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(P(x), P(y)) : g.moveTo(P(x), P(y)))); g.stroke(); };
   /** pupil, with a coloured iris when the character has one */
@@ -153,15 +162,15 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     if (opts.wink && i === 1) eyes = "arcs";
     switch (eyes) {
       case "open":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
         pupil(cx + lx, ey + ly, 0.046); lashes(cx, side, false);
         break;
       case "wide":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er * 1.15), 0, Math.PI * 2); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx * 0.6), P(ey + ly * 0.6), P(0.02), 0, Math.PI * 2); g.fill(); lashes(cx, side, false, er * 1.15);
+        g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er * 1.15), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = feat.skull ? feat.iris ?? "#fff" : INK; g.beginPath(); g.arc(P(cx + lx * 0.6), P(ey + ly * 0.6), P(0.02), 0, Math.PI * 2); g.fill(); lashes(cx, side, false, er * 1.15);
         break;
       case "teary": {
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
         const wob = Math.sin(t * Math.PI * 2) * 0.004;
         g.fillStyle = feat.iris ?? "#1a1a24"; g.beginPath(); g.arc(P(cx + lx), P(ey + ly + 0.01), P(0.078), 0, Math.PI * 2); g.fill();
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.03 + wob), P(ey + ly - 0.02), P(0.026), 0, Math.PI * 2); g.fill();
@@ -176,7 +185,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
       case "halfLid":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
+        g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
         if (feat.iris) { g.fillStyle = feat.iris; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.04), P(0.06), 0, Math.PI); g.fill(); }
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.04), P(feat.iris ? 0.03 : 0.042), 0, Math.PI * 2); g.fill();
         if (feat.lashes) { g.lineWidth = lw * 0.75; line([[cx + side * er, ey + 0.005], [cx + side * (er + 0.04), ey - 0.02]]); g.lineWidth = lw; }
@@ -184,7 +193,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       case "sleepy": {
         // heavy drooping lids: only the lower part of the eye shows, the lid line sags toward the outside
         g.save(); g.beginPath(); g.rect(P(cx - er - 0.02), P(ey + 0.035), P(er * 2 + 0.04), P(er)); g.clip();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.075), P(0.04), 0, Math.PI * 2); g.fill(); g.restore();
         line([[cx - side * 0.12, ey + 0.03], [cx + side * 0.13, ey + 0.05]]);
         lashes(cx, side, true);

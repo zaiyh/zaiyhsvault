@@ -209,6 +209,15 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (final-circle, stage 4, 2026-12-05)
+- **Skins looked plain** (zaiyh: "add more detail to the skins"): `fabric()` in outfits.ts now has coarser grain, deeper
+  folds and `shadeForm` (light top, dark bottom, dark edges) on every garment; bare arms and legs get it too (arms 1.6x,
+  with an elbow crease). Applies to every video from now on.
+- **Wardrobe:** torso `skeleton` {color, bone, hood up/none} (ribs, sternum, spine, pelvis, arm bones), legs style `bones`
+  (stripe = bone colour), face `skull` (sockets, nose hole, stitched jaw; open eyes become dark holes, give `iris` a pale
+  colour for the pupils), character `gloss` 0..1 (shinier, slightly metallic skin and outfit: the gold player).
+- Copyrighted game skins given as references (Fortnite) are turned into our own generic take, never copied.
+
 ## Built in (knights, stage 5, 2026-12-05)
 - **Set `tournament`** (`src/engine/sets/tournament.ts`, setParams pen, snacks, flowers, mudSplash): the lists along X, stands with
   three tiers and the royal box at -Z (dais top y 3.2, thrones at x +-2.5, z -20.5, seat top 1.5 above the dais), flower beds,
