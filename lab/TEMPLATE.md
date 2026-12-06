@@ -4,6 +4,12 @@ Every new short starts from this. Reference videos: Cars v2 (`renders/cars_v2.mp
 and Mirror draft 16 (`renders/mirror_draft16.mp4`), both on branch `renders/shadows-draft1`. The engine that made them
 is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car driving, fluid motion and idle life).
 
+**Updated 2026-12-06 (zaiyh: "keep that template, I like it a lot better"): Final Circle v3 is the template now.**
+`out/final-circle_shorts_v3.mp4`, commit e40ae85, generator `projects/final-circle/make_story.py`. Every short is
+1080x1920 (9:16) full screen, and its first 4 s follow the hook rules at the top of `lab/lessons.md`: frame 0 a lit face,
+the hook line's payoff word on the biggest image, both rivals' faces at once in a versus line-up, snap + shake + pop
+on the key words. Where this file disagrees, those win.
+
 ## Pace
 - Voice at about 200-210 words a minute: run `scripts/speed_up_voice.py <narration.wav> <words.json> <out.wav>
   <out_words.json> 1.12 0.18` on every raw ElevenLabs read (pauses capped at 0.18 s, a beat kept after key short
