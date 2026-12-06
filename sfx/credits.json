@@ -609,5 +609,23 @@
   "seconds": 0.42,
   "what": "a hollow thud like a coconut falling (zaiyh, goofy meme sounds pack, 2026-12-06)",
   "where": "something thrown or dropped landing, for a comic beat; Final Circle: right after the skeleton throws his weapon away"
+ },
+ "funny_fart": {
+  "title": "clip 1 of pack_1206",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.22,
+  "what": "a short funny fart (zaiyh, goofy meme sounds pack, 2026-12-06)",
+  "where": "comic beats: a fail, an awkward pause, an embarrassing moment. Low one-shot: use gain about +8 with duck 6 to be heard on phones"
+ },
+ "even_funnier_fart": {
+  "title": "clip 3 of pack_1206",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.63,
+  "what": "a longer, even funnier fart (zaiyh, goofy meme sounds pack, 2026-12-06)",
+  "where": "the biggest comic fail or punchline. Use gain about +8 with duck 6 to be heard on phones"
  }
 }

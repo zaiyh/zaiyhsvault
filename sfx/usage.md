@@ -29,6 +29,8 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `snore` | 1.1 s | a funny snore | zaiyh: the kid asleep at his computer at the very start; a quick one |
 | `yay` | 3.98 s | the "Yayyy" sound effect | zaiyh: the moment the hero wins and starts celebrating (final-circle: the fireworks) |
 | `coconut_fall` | 0.42 s | a hollow thud like a coconut falling (zaiyh, goofy meme sounds pack, 2026-12-06) | something thrown or dropped landing, for a comic beat; Final Circle: right after the skeleton throws his weapon away |
+| `funny_fart` | 0.22 s | a short funny fart (zaiyh, goofy meme sounds pack, 2026-12-06) | comic beats: a fail, an awkward pause, an embarrassing moment. Low one-shot: use gain about +8 with duck 6 to be heard on phones |
+| `even_funnier_fart` | 0.63 s | a longer, even funnier fart (zaiyh, goofy meme sounds pack, 2026-12-06) | the biggest comic fail or punchline. Use gain about +8 with duck 6 to be heard on phones |
 
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.
