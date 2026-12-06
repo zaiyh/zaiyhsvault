@@ -433,6 +433,36 @@ vfx.add("cloud", (p, seed) => {
   };
 });
 
+// ---------------------------------------------------------------- zone (battle-royale storm wall, after the user's reference)
+// Kept plain on purpose (the user: "just a zone around it"): a see-through violet cylinder, a lid over everything outside it
+// (so a top-down shot shows the safe circle cut out of the storm) and a thin white ring on the ground for the next circle.
+// centre [x, z], radius, height, next (white ring radius, 0 = none), shrinkTo (radius) between shrinkFrom and shrinkUntil (local frames), opacity, color.
+vfx.add("zone", (p) => {
+  const [cx, cz] = p.centre ?? [0, 0], R = p.radius ?? 40, H = p.height ?? 60;
+  const mat = new THREE.MeshBasicMaterial({ color: p.color ?? "#5a3cf0", transparent: true, opacity: p.opacity ?? 0.45, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  const g = new THREE.Group(), storm = new THREE.Group();
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 160, 1, true), mat);
+  wall.position.y = H / 2;
+  const lid = new THREE.Mesh(new THREE.RingGeometry(R, R * 40, 160, 1), mat);
+  lid.rotation.x = -Math.PI / 2; lid.position.y = H;
+  storm.add(wall, lid);
+  g.add(storm);
+  if (p.next) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(p.next - 0.18, p.next + 0.18, 192), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.9, fog: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.06;
+    g.add(ring);
+  }
+  g.position.set(cx, 0, cz);
+  const r1 = p.shrinkTo ?? R, f0 = p.shrinkFrom ?? 0, f1 = p.shrinkUntil ?? f0 + 1;
+  return {
+    object: g,
+    update: (f) => {
+      const t = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0))), k = (R + (r1 - R) * t * t * (3 - 2 * t)) / R;
+      storm.scale.set(k, 1, k);
+    },
+  };
+});
+
 // ---------------------------------------------------------------- mirrors (see mirror.ts)
 vfx.add("mirrors", (p) => buildMirrors(p));
 

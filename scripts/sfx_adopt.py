@@ -21,8 +21,8 @@ for p in picks:
     print(f"  {p['name']:16s} {len(a) / sr:5.2f} s  <- clip {p['n']}")
 json.dump(credits, open(cred_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
-rows_user = [f"| `{k}` | {v['seconds']} s | {v['what']} | {v['where']} |" for k, v in credits.items() if v.get("creator") == "supplied by the user"]
-rows_lib = [f"| `{k}` | {v.get('seconds', '')} s | {'background layer (give it `dur`)' if v.get('kind') == 'loop' else 'single event'} | {v.get('title', '')} |" for k, v in credits.items() if v.get("creator") != "supplied by the user"]
+rows_user = [f"| `{k}` | {v['seconds']} s | {v['what']} | {v['where']} |" for k, v in credits.items() if v.get("where")]  # the user's pack, plus studio-made sounds the user gave a rule for
+rows_lib = [f"| `{k}` | {v.get('seconds', '')} s | {'background layer (give it `dur`)' if v.get('kind') == 'loop' else 'single event'} | {v.get('title', '')} |" for k, v in credits.items() if not v.get("where")]
 open(os.path.join(out, "usage.md"), "w", encoding="utf-8").write(
 "# Sound library: what each sound is for\n\n"
 "Read this before placing sounds. The first table is the user's own pack with the user's own instructions; follow them.\n"

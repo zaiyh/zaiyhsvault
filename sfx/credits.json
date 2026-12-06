@@ -573,5 +573,14 @@
   "kind": "oneshot",
   "seconds": 1.0,
   "check": "event stands 61 dB above the quiet parts, at 0.00 s"
+ },
+ "build_place": {
+  "title": "wooden thunk + clack, synthesised in the studio (final-circle)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 0.38,
+  "what": "wooden thunk with a clack as the piece locks (a build being placed)",
+  "where": "on the frame any build (wall, ramp, floor) appears; keep it quiet: gain -8 so it sits well under the voice"
  }
 }
