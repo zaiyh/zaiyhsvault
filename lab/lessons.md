@@ -14,6 +14,17 @@ less width: stage two-shots a third farther back and keep people within the midd
 as is; the old 720x960 renders were 3:4 with bars on phones. Final Circle's Shorts file was a centre crop of a 1440x1920
 render, identical to a native 1080x1920 render (checked frame 600 side by side).
 
+**The hook is for retention** (zaiyh, 2026-12-06, final-circle v3: "that looks a lot better"). Check the first 4 s frame by
+frame before any render:
+- **Frame 0 is a clear, lit face**, never a dark room, a back or a half-cropped head. Check frame 0 itself: a push can start
+  inside an object (the bedroom monitor sits between a front camera and the seated kid; shoot 3/4 from beside it).
+- **The line's payoff word gets the biggest image:** "final circle" = his shocked face filling the frame with the storm
+  behind, not a top-down map.
+- **"Two players" = both faces at once.** In 9:16 a side two-shot does not fit; use a versus line-up facing camera,
+  5.6 studs apart, camera about 17 back, push 0.1 and a small snap (amt 0.05) so neither face crops.
+- Snap + shake + pop on the hook's key words ("asleep", "left"). Re-run mix_audio.py after adding sounds: the mix is
+  pre-baked, and the music is `C:\Users\isaia\Downloads\roblox short soundtrack\undertale-fallen_down_but_more_comforting.wav`.
+
 From "final-circle" (2026-12-05, final 53.7: measured 54.0, visual 53 by Claude's own review; report lab/reports/final-circle.md):
 - **Always do the energy pass:** it is in story_kit now: `Kit(..., near_push=0.2)`, `k.snap(shot, word, a=shake)` on the
   hook's beats, then `k.energy(skip={...})` (one snap per shot + handheld 0.5). Final-circle v1 skipped it: camera 24;

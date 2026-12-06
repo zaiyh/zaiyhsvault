@@ -117,15 +117,20 @@ def blaze_move(cue):
     return dict(path=[(f, x, z) for f, x, z, y, r in pts], lift=[(f, y) for f, x, z, y, r in pts], roll=[{"f": f, "v": r} for f, x, z, y, r in pts])
 
 # ================================================================ 1. the hook (0-13)
+# hook v3 (zaiyh, retention): frame 0 = the kid's face front-on in the monitor glow, centred for 9:16
 S("asleep", 0, "room", [A("kid", *SEAT, 180, "eyesClosedTalk", clips=[("sit", -1)], look=[0, -0.06])],
-  cam([SEAT[0] + 0.3, 3.6, SEAT[1] - 1.4], [SEAT[0] - 8.0, 5.0, SEAT[1] - 0.5], push=0.15, fov=46),
-  lights=[{"kind": "point", "pos": [9.5, 4.2, -11.5], "color": "#6ab0f0", "intensity": 14, "distance": 12}], touch=["kid", "set"])
+  cam([SEAT[0], 3.7, SEAT[1]], [SEAT[0] - 5.5, 4.8, SEAT[1] - 3.2], push=0.18, fov=46),
+  lights=[{"kind": "point", "pos": [9.5, 4.2, -11.5], "color": "#6ab0f0", "intensity": 18, "distance": 12}], touch=["kid", "set"])
 S("woke", 4, "circle", [me("hollowShock", [(6, "shocked")], yaw=150, clips=[("handUpQuick", 5)])],
   close_on(*ME, 150, push=0.12, whip=-6), vfx=world(ramp=False), lights=[FACEKEY(*ME)])
-S("aerial", 7, "circle", [me("shocked", yaw=150), blaze("smug")], cam([0, 0, -18], [0, 150, -2], push=0.12, fov=50, hh=0.15),
-  vfx=world(ramp=False), pop=9, cine=DOF([0, 0, -18], 0.0002))
-S("twoleft", 11, "circle", [me("worried", yaw=YM), blaze("smug", [(13, "grin")])],
-  cam([1.5, 3.5, -16], [-6, 6.5, -32], push=0.25, fov=50), vfx=world(ramp=False), pop=12)
+# "in the final circle": looking down on him from in front, he looks up in shock, the storm wall closing behind him
+S("aerial", 7, "circle", [me("shocked", [(9, "hollowShock")], yaw=YM, look=[0, -0.1])],
+  cam([ME[0], 3.2, ME[1] - 3], [ME[0] + 1.2, 8.5, ME[1] + 8.5], push=0.22, fov=50, hh=0.3),
+  vfx=world(ramp=False, shrink=D(7)), pop=9, lights=[FACEKEY(*ME)])
+# "Two players left": a versus line-up, both facing camera with the storm behind (a cutaway: the hook only)
+VS = ((-2.2, -26.0), (3.4, -25.0))   # 5.6 apart: a comfortable gap (lab/lessons)
+S("twoleft", 11, "circle", [me("worried", [(13, "nervous")], *VS[0], yaw=0), blaze("smug", [(13, "grin")], *VS[1], yaw=-8)],
+  cam([0.6, 3.9, -26.6], [0.9, 4.7, -9.0], push=0.1, fov=48), vfx=world(ramp=False, bush2=False), pop=12, lights=[FACEKEY(0.6, -26.6)])
 S("me", 14, "circle", [me("awkward", yaw=YM + 20, clips=[("wave", 14)])], close_on(*ME, YM + 20, push=0.12), vfx=world(ramp=False), lights=[FACEKEY(*ME)])
 S("blaze", 17, "circle", [blaze("smug", [(19, "proud")])], cam([B0[0], 4.8, B0[1]], [B0[0] - 2.5, 2.2, B0[1] - 7], push=0.1, fov=48, whip=5),
   vfx=world(ramp=False), lights=[FACEKEY(*B0)], pop=19)
@@ -218,7 +223,8 @@ S("won", 219, "lobbygold", [me("wink", [(223, "bigHappy"), (226, "smug")], x=0.0
 
 # ================================================================ energy pass (lab/lessons, final-circle review: camera 24)
 # the hook punches hard through its first seconds; every other shot gets one snap zoom on its strongest word
-k.snap("woke", 5, a=0.55, sound=None); k.snap("aerial", 9, amt=0.18, a=0.4, sound=None); k.snap("twoleft", 12, a=0.4, sound=None)
+k.snap("asleep", 2, a=0.3, sound="pop")    # hook v3: snap + shake + pop on "asleep"
+k.snap("woke", 5, a=0.55, sound=None); k.snap("aerial", 9, amt=0.18, a=0.4, sound=None); k.snap("twoleft", 13, amt=0.05, a=0.45, sound="pop_b")
 k.snap("gold", 25, a=0.4, sound=None); k.snap("panicked", 62, a=0.45, sound=None); k.snap("built", 75, a=0.35, sound=None)
 k.snap("theramp", 171, a=0, sound=None); k.snap("victory", 197, a=0, sound=None)
 k.energy(skip={"asleep", "ran", "straight", "fireworks"})   # fireworks: a push drops his face to the frame bottom
