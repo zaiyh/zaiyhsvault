@@ -143,7 +143,9 @@ export class Avatar {
       const sx = s === "L" ? 1 : -1;
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
-      this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
+      // armZ (mocap clips, 2026-12-06): the raw sideways angle, used instead of roll so arms passing pitch 90 don't flip
+      const z = p[`${s}.armZ`] !== undefined ? p[`${s}.armZ`] * d2r : sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1);
+      this.shoulder[s].rotation.set(-pitch * d2r, 0, z);
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, sx * v(`${s}.hipRoll`) * d2r, "ZXY"); // hipRoll + = leg out to the side (straddling a horse)
       this.shoulder[s].scale.y = p[`${s}.armLen`] ?? 1;
     }

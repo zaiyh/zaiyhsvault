@@ -4,6 +4,7 @@
 // Timings measured on the reference (reconstruction report D, section 8); rig-space angles are estimates.
 import { evalTrack, Key } from "../core/ease";
 import { Registry } from "../core/registry";
+import samba from "../../../data/mocap/samba.json";
 
 export type Pose = Record<string, number>;
 export type Clip = { loop?: boolean; period?: number; tracks: Record<string, Key[]> };
@@ -271,3 +272,6 @@ clips.add("noodleFollow", { tracks: {
   "R.shoulderRoll": [{ f: 0, v: 14 }, { f: 12, v: 24, ease: "sine" }, { f: 24, v: 20 }],
   torsoPitch: [{ f: 0, v: 14 }, { f: 10, v: 20, ease: "sine" }, { f: 24, v: 16, ease: "sine" }],
   headYaw: [{ f: 0, v: 8 }, { f: 12, v: 14, ease: "sine" }, { f: 24, v: 12, ease: "sine" }] } });
+
+// ---- mocap clips (2026-12-06): retargeted from Mixamo by scripts/mocap_retarget.py, keys on every frame
+clips.add("samba", { tracks: samba.tracks as unknown as Record<string, Key[]> });

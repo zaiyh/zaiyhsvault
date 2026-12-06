@@ -65,6 +65,7 @@ Poses snap into place in 2 to 4 frames and then hold. Start one on a word.
 | `shrugOut` | both arms out to the sides with a small overshoot, then held |
 | `handUpQuick` | right arm snaps up and forward |
 | `pointUp` | right arm up high for about 15 frames, then down |
+| `samba` | mocap: a 5 s samba, hips swaying, arms swinging, bouncing (plays once; see docs/animations.md, Mocap clips) |
 | `armsUp` | both arms up, held (panic, cheering) |
 | `wave` | right arm up and waving for two cycles, then down |
 | `reachForward` | right arm held forward and down |
