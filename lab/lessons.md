@@ -7,6 +7,20 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "knights v2" (2026-12-05, final 68.5: measured 73.0, visual 58 by Claude's review; v1 was 66.7):
+- **Big horses still swallow the frame.** Bruno is back on Thunder, but in about 10 Thunder shots (charged, boinked,
+  stopped dead, sneezed, kept going) the caparison fills 60-70 % of the frame and Bruno is small or cut off at the
+  top. Frame riders from 3/4 above the saddle (camera y at the rider's chest, 1.5x farther back) so the cloth stays in
+  the bottom third.
+- **Props over faces:** in "real lance" a beige block covers the king's lower face. Check the last frame of every
+  hand-held-prop shot.
+- **Detail 34 / camera 59** stay the weak measured categories (edge 5.5 % vs 13.6 %; flat cloth and sky fill the frame).
+- **A Downloads mix can go stale.** knights.wav in Downloads predated the commit that changed sounds.json; rebuild the
+  mix whenever sounds.json is newer than the wav.
+- **Windows setup:** ffmpeg is not on PATH and Remotion's bundled ffmpeg cannot write raw PCM (speed_up_voice fails);
+  `pip install -r requirements.txt` and put imageio-ffmpeg's binary on PATH as ffmpeg.exe. Run spacing_check with
+  `--allow projects/<name>/touch_ok.json`.
+
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
