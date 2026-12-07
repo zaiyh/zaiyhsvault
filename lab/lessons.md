@@ -52,8 +52,8 @@ From "pig-pet" storyboard (zaiyh, 2026-12-06):
   on purpose (the slice, one tier) with the character in front. Pig close-ups: `pig_close` dist 6.8 (4.4 filled the frame).
 - **Bursts of crumbs or frosting:** size 0.13-0.16 and a tinted colour; size 0.32 white read as grey rocks.
 
-**Final Circle v6 is the template** (zaiyh, 2026-12-06; was v3): `out/final-circle_shorts_v6.mp4`, commit 8f8ada4. See
-`lab/TEMPLATE.md`.
+**pig-pet v7 is the template, the blueprint for every short going forward** (zaiyh, 2026-12-06; replaces Final Circle
+v6): `out/pig-pet_v7.mp4`, generator `projects/pig-pet/make_story.py` at fb2e43c. See `lab/TEMPLATE.md`.
 
 **Every video is 1080x1920 (9:16), full screen** (zaiyh, 2026-12-06: "this looks way better, I want every single one done
 exactly like this"). `build-video.ts` now defaults to 1080x1920 with supersample `scale` 1.5 in final.json; storyboards render

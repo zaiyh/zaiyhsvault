@@ -4,10 +4,27 @@ Every new short starts from this. Reference videos: Cars v2 (`renders/cars_v2.mp
 and Mirror draft 16 (`renders/mirror_draft16.mp4`), both on branch `renders/shadows-draft1`. The engine that made them
 is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car driving, fluid motion and idle life).
 
+**Updated 2026-12-06 (zaiyh): pig-pet v7 is the template now, the blueprint for every short going forward** (replaces
+Final Circle v6). `out/pig-pet_v7.mp4`, phone copy `renders/pig-pet_v7.mp4` on `renders/shadows-draft1` (276bff4),
+generator `projects/pig-pet/make_story.py` at commit fb2e43c; start a new project's generator from it. What it adds:
+- **Frame 0 is an event with the voice already running**: no cold open; the hook line's image on frame 0 (the cake
+  bulging and shaking as the pet bursts out), POP_OUT burst, snap zoom and `IMPACT(0, 0.3)`.
+- **Every spoken line is a close-up on the speaker** (`close_on`, `talk=True`), and surprises cut to a close-up of the
+  reacting face; no shot holds over about 2.2 s (split long lines into a wide and a reaction close-up).
+- **Close-ups never have another actor on the camera's line** and never sit in shade without a `FACEKEY`.
+- **Detailed hero props** (`birthdayCake` in objects.ts), story props placed clear of the set's own furniture, and
+  anything tied to a prop vanishes with it.
+- **Sound**: 160 sounds: Warrior risers on the hype words, the user's pack for the edit, fetched story-world sounds on
+  every on-screen action (yips, oinks, chomps, howls, siren, hose), and a music bed zaiyh picks, 7 dB under the voice
+  (pig-pet: `undertale-fallen_down_but_more_comforting.wav`). No `--lead`.
+- **The ending lands on the payoff** (never cut away from the punchline to loop).
+- Quality review of v3: 72.8 (report `lab/reports/pig-pet.md`); v7 added the outside review's fixes.
+Everything below still holds where pig-pet did not change it.
+
 **Updated 2026-12-06, pig-pet (zaiyh): no silent cold open any more** (swipe retention dropped): the voice starts on
 frame 0 over the hook line in picture, and every spoken line is a close-up on the speaker. See the top of `lab/lessons.md`.
 
-**Updated 2026-12-06 (zaiyh): Final Circle v6 is the template now** (replaces v3).
+**Earlier, 2026-12-06 (zaiyh): Final Circle v6 was the template** (replaced v3; now replaced by pig-pet v7 above).
 `out/final-circle_shorts_v6.mp4`, commit 8f8ada4, generator `projects/final-circle/make_story.py`. On top of v3 it has:
 frame 0 already moving (v5), a 0.8 s cold open on the video's best shot before the first word (`coldOpen` in
 `k.write`, mix with `--lead 0.8`), captions in phrases of up to 3 words / 14 letters, and every two-shot checked at
