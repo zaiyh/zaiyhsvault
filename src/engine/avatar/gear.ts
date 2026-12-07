@@ -250,6 +250,19 @@ export const buildHeadGear = (def: CharacterDef) => {
     const band = put(g, new THREE.CylinderGeometry(0.87, 0.87, 0.14, 24, 1, true), M(darker(gear.bowler, 0.5), 0.6), [0, y0 + 0.1, 0]); band.scale.set(1, 1, 1.06);
     (band.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
   }
+  if (gear.bandHat) { // marching-band shako: tall flat-topped crown, shiny black peak, gold plate and cords, a plume, chin strap
+    const b = gear.bandHat, m = M(b.color, 0.7), gold = M(b.trim ?? "#d8a838", 0.35, 0.6), y0 = 1.1, H = 0.9;
+    const crown = put(g, new THREE.CylinderGeometry(0.8, 0.72, H, 24), m, [0, y0 + H / 2, -0.02]); crown.scale.set(1, 1, 1.06);
+    put(g, new THREE.CylinderGeometry(0.81, 0.81, 0.06, 24), gold, [0, y0 + H, -0.02]);               // gold top rim
+    put(g, new THREE.CylinderGeometry(0.75, 0.75, 0.1, 24, 1, true), gold, [0, y0 + 0.08, -0.02]);    // gold band at the base
+    const peak = put(g, B(1.2, 0.06, 0.5), M(b.peak ?? "#16161a", 0.25), [0, y0 + 0.02, 0.8], [-0.12, 0, 0]);   // tipped up so the brows stay visible   // starts outside the head (r 0.62)
+    peak.castShadow = true;
+    put(g, B(0.42, 0.46, 0.06), gold, [0, y0 + 0.5, 0.8]);                                                // front plate
+    for (const sx of [-1, 1]) put(g, B(0.7, 0.04, 0.04), gold, [sx * 0.2, y0 + 0.3, 0.79], [0, 0, sx * 0.35]); // cords
+    put(g, new THREE.CylinderGeometry(0.05, 0.05, 0.4, 8), gold, [0, y0 + H + 0.2, 0.3]);                 // plume holder
+    const pl = put(g, new THREE.SphereGeometry(0.24, 12, 10), M(b.plume ?? "#f4f2ee", 0.95), [0, y0 + H + 0.55, 0.3]); pl.scale.set(0.8, 1.7, 0.8);
+    for (const sx of [-1, 1]) put(g, B(0.04, 1.05, 0.04), M("#16161a", 0.4), [sx * 0.62, 0.45, 0.22], [0.12, 0, sx * 0.06]);
+  }
   if (gear.partyHat) { // a striped paper cone on top of the hair, a pompom, a thin elastic under the chin
     const p = gear.partyHat, hat = new THREE.Group(), n = 5, H = 1.15, R = 0.46;
     hat.position.set(0, 1.3, 0); hat.rotation.z = -(p.tilt ?? 0.18); g.add(hat);

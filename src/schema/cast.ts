@@ -166,6 +166,7 @@ const gear = z.object({
   heraldCap: z.object({ color: hex, feather: hex.optional() }).strict().optional(),
   /** a cone party hat on top of the hair (added 2026-12-06, "pig-pet"): stripe bands, a pompom, an elastic under the chin;
    *  tilt = sideways lean in radians (default 0.18) */
+  bandHat: z.object({ color: hex, trim: hex.optional(), plume: hex.optional(), peak: hex.optional() }).strict().optional(),
   partyHat: z.object({ color: hex, stripe: hex.optional(), pompom: hex.optional(), tilt: z.number().min(-0.6).max(0.6).optional() }).strict().optional(),
 }).strict();
 
