@@ -7,6 +7,17 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From an outside review of pig-pet v7 (ChatGPT, given by zaiyh, 2026-12-07: overall 76; hook 6, retention 7, audio 7
+provisional, scenes 8, story 7.5, captions 8, editing 7.5, ending 7; full notes in lab/reports/pig-pet_v7_chatgpt.md):
+- **Show the hero's odd thing in the first 2-3 s.** Waffles first appears at 13.5 s (shot 11), so the premise (great pets
+  for everyone, a pig for me) lands late. Flash the pig inside the first 3 s, and write the contrast into the first line.
+- **Give the hero's first appearance its own sound** (a signature sting on the pig reveal), plus small impacts on surprises.
+- **Watch the mix peaks.** v7 peaks at 0 dBFS (mean about -11.5): limit the final mix to about -1 dBFS.
+- **Aim for 50-60 s.** 80 s holds the story but sags; cut shots that repeat a place or a framing, and put a new question
+  every 5-8 s ("Grandma had one rule.").
+- **Key-word captions** (its idea, not yet asked): PIG / WOLVES / RULE in a colour, slightly larger as spoken. Captions
+  are zaiyh's template choice: ask first.
+
 From an outside review of pig-pet v5 (ChatGPT, given by zaiyh, 2026-12-06: overall 76; retention 72, audio 75
 provisional because it could not hear the track, visuals 84, pacing 74, story 75). It agrees with the measured score:
 - **Frame 0 must already show the surprise.** v5 hides the puppy until frame 3, so frame 0 is a cake and a kid. Keep a
