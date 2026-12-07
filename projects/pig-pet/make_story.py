@@ -420,7 +420,7 @@ add_sfx("firetruck", {"type": "siren", "at": 0, "gain": -6}, {"type": "hose_spra
 add_sfx("wet", {"type": "hose_spray", "at": 0, "dur": 0.9, "gain": -12}, {"type": "drip", "word": 164, "gain": -4})
 add_sfx("andstill", *YIP(166, 167, g=-8))
 add_sfx("understood", {"type": WR + "riser_08", "word": 171, "lead": 1.74, "gain": 6})                              # the idea
-add_sfx("eatit", {"type": "pig_oink", "word": 180, "gain": 14, "duck": 8}, {"type": "pig_oink", "at": 28, "gain": 14, "duck": 8})   # the clip is a spike then a soft grunt: +14 so the grunt reads, and no riser over it (zaiyh: inaudible at -2)   # "oink oink" on the zoom into Waffles (zaiyh, v4 ~53 s)
+add_sfx("eatit", {"type": WR + "riser_11", "word": 180, "lead": 0.83, "gain": 4}, {"type": "pig_oink", "word": 180, "gain": -2}, {"type": "pig_oink", "at": 28, "gain": -2})   # "oink oink" on the zoom into Waffles (zaiyh, v4 ~53 s)
 add_sfx("looked", {"type": "pig_oink", "word": 190, "gain": -8})
 add_sfx("nodded", {"type": "click", "word": 194, "gain": -4})
 add_sfx("chomp1", {"type": WR + "riser_02", "word": 195, "lead": 0.73, "gain": 6}, {"type": "chomp", "word": 195, "gain": 2})   # the hype peak
