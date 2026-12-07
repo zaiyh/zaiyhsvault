@@ -20,7 +20,8 @@ ElevenLabs "Adam - Radio Announcer" (pvc s50 sim75 v4), raw 139.3 s at 150 wpm -
 (used). "Bird Legs" (twice, ~0:43-0:47) was interpolated by the aligner. voice_check's noise WARN after the speed-up is
 an artefact of the short pauses (pig-pet's approved voice shows the same; raw take -70.8 dBFS).
 
-## Cast (stage 4 draft, 2026-12-07)
+## Cast (stage 4, approved by zaiyh 2026-12-07, after the hair, clothing and Grandma fixes)
+Next: build the engine pieces listed below, then stage 5 (beats and storyboard).
 me (hero, narrator, "Bird Legs", a girl): pink tee + denim overalls, pink socks, Flossie's colour; dark brown
 twin tails (zaiyh picked them over the first draft's curly auburn hair, 2026-12-07). bram: orange jersey 9,
 navy shorts, brown quiff (zaiyh: the spiky top "doesn't look good"; "messy" is used too much). grandma: green floral dress, apron, crown braid, red glasses (kitchen). mayor: cream suit, blue sash
