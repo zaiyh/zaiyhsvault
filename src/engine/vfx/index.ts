@@ -468,7 +468,7 @@ vfx.add("mirrors", (p) => buildMirrors(p));
 
 // ---------------------------------------------------------------- props (simple matte primitives)
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow,
-//   appear (local frame it pops in, overshooting: builds), scaleX (number or keys [{f, v}]: a health bar draining towards its left end; unrotated items only) }]
+//   appear (local frame it pops in, overshooting: builds), vanish (local frame it shrinks away in 3 frames: a bite), scaleX (number or keys [{f, v}]: a health bar draining towards its left end; unrotated items only) }]
 vfx.add("props", (p) => {
   const g = new THREE.Group(), live: { m: THREE.Mesh; it: any; x: number; w: number }[] = [];
   for (const it of (p.items ?? []) as any[]) {
@@ -480,14 +480,15 @@ vfx.add("props", (p) => {
     m.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
     m.castShadow = m.receiveShadow = true;
     g.add(m);
-    if (it.appear !== undefined || it.scaleX !== undefined) live.push({ m, it, x: m.position.x, w: s[0] });
+    if (it.appear !== undefined || it.scaleX !== undefined || it.vanish !== undefined) live.push({ m, it, x: m.position.x, w: s[0] });
   }
   return {
     object: g,
     update: (f) => {
       for (const { m, it, x, w } of live) {
         const a = it.appear === undefined ? 1 : Math.min(1, Math.max(0, (f - it.appear) / 4));
-        const pop = a <= 0 ? 0 : a < 1 ? a * 1.15 : 1; // grows 0 -> 1.15 over 4 frames, then snaps to 1
+        const v = it.vanish === undefined ? 0 : Math.min(1, Math.max(0, (f - it.vanish) / 3)); // vanish: a bite, gone in 3 frames
+        const pop = (a <= 0 ? 0 : a < 1 ? a * 1.15 : 1) * (1 - v); // grows 0 -> 1.15 over 4 frames, then snaps to 1
         const sx = keyNum(it.scaleX, f, 1);
         m.visible = pop > 0 && sx > 0.001;
         m.scale.set(Math.max(1e-4, pop * sx), Math.max(1e-4, pop), Math.max(1e-4, pop));

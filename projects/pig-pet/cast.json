@@ -468,5 +468,52 @@
   "collar": "#e8407a",
   "ears": "flop",
   "size": 0.4
+ },
+ "mayorfrost": {
+  "skin": "#c08a62",
+  "hair": {
+   "style": "slickBack",
+   "color": "#b8b4ae"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "chef",
+    "color": "#f4f2ee",
+    "buttons": "#d8a838",
+    "scarf": "#b8202a"
+   },
+   "sleeves": {
+    "color": "#f4f2ee"
+   },
+   "legs": {
+    "color": "#2a2a40",
+    "style": "check",
+    "stripe": "#4a4a66",
+    "shoes": "#1c1a1e",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "beard": {
+    "style": "moustache",
+    "color": "#b8b4ae"
+   }
+  },
+  "jewelry": {
+   "necklace": {
+    "color": "#d8a838",
+    "pendant": "#b8202a",
+    "heavy": true
+   },
+   "splat": "#fbeef0"
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve",
+   "eyeSize": 0.8,
+   "eyeGap": 0.04,
+   "mouthWidth": 1.3,
+   "mouthY": -0.01
+  }
  }
 }

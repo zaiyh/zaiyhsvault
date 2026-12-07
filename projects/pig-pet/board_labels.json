@@ -1,0 +1,602 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 0.83,
+  "line": "In this world,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 27 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_cake",
+  "t": 0.83,
+  "dur": 1.3,
+  "line": "every tenth birthday cake",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 3,
+  "id": "03_petinside",
+  "t": 2.13,
+  "dur": 1.1,
+  "line": "has a pet inside.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "bedroom",
+  "camera": "close-up, push-in 29 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_brave",
+  "t": 3.23,
+  "dur": 1.73,
+  "line": "You see, brave kids get wolves.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, whip-in, push-in 21 %"
+ },
+ {
+  "n": 5,
+  "id": "05_fast",
+  "t": 4.97,
+  "dur": 1.37,
+  "line": "Fast kids get horses.",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "medium, pull-back x1.3"
+ },
+ {
+  "n": 6,
+  "id": "06_rich",
+  "t": 6.33,
+  "dur": 1.8,
+  "line": "Rich kids get ponies with bows.",
+  "look": "DAY_FAIR",
+  "set": "cityStreet",
+  "camera": "medium, whip-in, push-in 22 %"
+ },
+ {
+  "n": 7,
+  "id": "07_onerule",
+  "t": 8.13,
+  "dur": 1.5,
+  "line": "And there's only one rule.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, whip-in, push-in 44 %"
+ },
+ {
+  "n": 8,
+  "id": "08_dontpick",
+  "t": 9.63,
+  "dur": 0.97,
+  "line": "You don't pick the pet,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 41 %"
+ },
+ {
+  "n": 9,
+  "id": "09_cakedoes",
+  "t": 10.6,
+  "dur": 0.93,
+  "line": "the cake does.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 28 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_grannever",
+  "t": 11.53,
+  "dur": 1.97,
+  "line": "Grandma never says what came out of hers.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, whip-in, push-in 38 %"
+ },
+ {
+  "n": 11,
+  "id": "11_mine",
+  "t": 13.5,
+  "dur": 1.57,
+  "line": "Mine was a small pink pig",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 29 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "12_waffles",
+  "t": 15.07,
+  "dur": 0.87,
+  "line": "called Waffles.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "livingRoom",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 13,
+  "id": "13_socks",
+  "t": 15.93,
+  "dur": 0.93,
+  "line": "He eats socks,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "bedroom",
+  "camera": "close-up, push-in 29 %"
+ },
+ {
+  "n": 14,
+  "id": "14_homework",
+  "t": 16.87,
+  "dur": 1.07,
+  "line": "homework, and once,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "bedroom",
+  "camera": "close-up, push-in 41 %"
+ },
+ {
+  "n": 15,
+  "id": "15_bench",
+  "t": 17.93,
+  "dur": 0.93,
+  "line": "a whole bench.",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "close-up, whip-in, push-in 31 %"
+ },
+ {
+  "n": 16,
+  "id": "16_rorywolf",
+  "t": 18.87,
+  "dur": 1.17,
+  "line": "Rory got a wolf,",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, whip-in, push-in 21 %"
+ },
+ {
+  "n": 17,
+  "id": "17_calls",
+  "t": 20.03,
+  "dur": 1.2,
+  "line": "and he calls me Bacon.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 18,
+  "id": "18_everyone",
+  "t": 21.23,
+  "dur": 1.37,
+  "line": "Now everyone calls me Bacon.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 19,
+  "id": "19_granalways",
+  "t": 22.6,
+  "dur": 2.27,
+  "line": "Grandma always says one thing.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, whip-in, push-in 35 %"
+ },
+ {
+  "n": 20,
+  "id": "20_knows",
+  "t": 24.87,
+  "dur": 1.7,
+  "line": "\"The cake knows what you'll need.\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 21,
+  "id": "21_town300",
+  "t": 26.57,
+  "dur": 2.4,
+  "line": "Then came the town's 300th birthday.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "very wide, whip-in, push-in 26 %"
+ },
+ {
+  "n": 22,
+  "id": "22_mayor",
+  "t": 28.97,
+  "dur": 0.93,
+  "line": "The mayor baked a cake",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tall",
+  "t": 29.9,
+  "dur": 1.53,
+  "line": "as tall as the church.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 24,
+  "id": "24_cut",
+  "t": 31.43,
+  "dur": 1.2,
+  "line": "He cut the first slice,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 25,
+  "id": "25_puppyout",
+  "t": 32.63,
+  "dur": 1.2,
+  "line": "and a puppy jumped out.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 26,
+  "id": "26_ten",
+  "t": 33.83,
+  "dur": 0.63,
+  "line": "Then ten.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 41 %, shake"
+ },
+ {
+  "n": 27,
+  "id": "27_hundred",
+  "t": 34.47,
+  "dur": 1.13,
+  "line": "Then a hundred.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, whip-in, push-in 42 %, shake"
+ },
+ {
+  "n": 28,
+  "id": "28_dogsponies",
+  "t": 35.6,
+  "dur": 1.9,
+  "line": "Dogs, ponies and more dogs,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 29,
+  "id": "29_streets",
+  "t": 37.5,
+  "dur": 1.97,
+  "line": "filling the square and the streets.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "wide, whip-in, push-in 27 %"
+ },
+ {
+  "n": 30,
+  "id": "30_rorystuck",
+  "t": 39.47,
+  "dur": 2.17,
+  "line": "Rory was stuck under forty puppies.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 31,
+  "id": "31_howled",
+  "t": 41.63,
+  "dur": 1.57,
+  "line": "The wolves howled at the cake,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, whip-in, push-in 20 %"
+ },
+ {
+  "n": 32,
+  "id": "32_keptgoing",
+  "t": 43.2,
+  "dur": 1.1,
+  "line": "but it kept going.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 33,
+  "id": "33_kicked",
+  "t": 44.3,
+  "dur": 1.1,
+  "line": "The horses kicked it,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 12 %, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_stillgoing",
+  "t": 45.4,
+  "dur": 0.77,
+  "line": "and it kept going.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 32 %"
+ },
+ {
+  "n": 35,
+  "id": "35_firetruck",
+  "t": 46.17,
+  "dur": 1.77,
+  "line": "The fire truck sprayed it.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, whip-in"
+ },
+ {
+  "n": 36,
+  "id": "36_wet",
+  "t": 47.93,
+  "dur": 0.9,
+  "line": "Now it was wet,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 33 %"
+ },
+ {
+  "n": 37,
+  "id": "37_andstill",
+  "t": 48.83,
+  "dur": 1.07,
+  "line": "and still going.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 38,
+  "id": "38_understood",
+  "t": 49.9,
+  "dur": 1.2,
+  "line": "That's when I understood.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 38 %"
+ },
+ {
+  "n": 39,
+  "id": "39_cantfight",
+  "t": 51.1,
+  "dur": 1.13,
+  "line": "You can't fight a cake,",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 40,
+  "id": "40_eatit",
+  "t": 52.23,
+  "dur": 1.13,
+  "line": "you have to eat it.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 41,
+  "id": "41_granknows",
+  "t": 53.37,
+  "dur": 1.57,
+  "line": "The cake knows what you'll need.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, whip-in, push-in 35 %"
+ },
+ {
+  "n": 42,
+  "id": "42_looked",
+  "t": 54.93,
+  "dur": 0.97,
+  "line": "Waffles looked at me,",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 43,
+  "id": "43_nodded",
+  "t": 55.9,
+  "dur": 0.77,
+  "line": "and I nodded.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 44,
+  "id": "44_chomp1",
+  "t": 56.67,
+  "dur": 0.4,
+  "line": "Chomp.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_upside",
+  "t": 57.07,
+  "dur": 0.77,
+  "line": "Up the side.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, rising"
+ },
+ {
+  "n": 46,
+  "id": "46_chomp2",
+  "t": 57.83,
+  "dur": 0.43,
+  "line": "Chomp.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 47,
+  "id": "47_through",
+  "t": 58.27,
+  "dur": 0.77,
+  "line": "Through the middle.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up"
+ },
+ {
+  "n": 48,
+  "id": "48_chomps",
+  "t": 59.03,
+  "dur": 1.4,
+  "line": "Chomp, chomp, chomp.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %, pan/whip, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_gone",
+  "t": 60.43,
+  "dur": 1.77,
+  "line": "Nine minutes later, it was gone.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, whip-in, push-in 47 %"
+ },
+ {
+  "n": 50,
+  "id": "50_stood",
+  "t": 62.2,
+  "dur": 1.5,
+  "line": "The whole town stood there,",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 51,
+  "id": "51_frosting",
+  "t": 63.7,
+  "dur": 1.07,
+  "line": "covered in frosting.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 35 %"
+ },
+ {
+  "n": 52,
+  "id": "52_burped",
+  "t": 64.77,
+  "dur": 0.93,
+  "line": "Waffles burped,",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 53,
+  "id": "53_lastpuppy",
+  "t": 65.7,
+  "dur": 1.7,
+  "line": "and one last puppy popped out.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 34 %"
+ },
+ {
+  "n": 54,
+  "id": "54_pulled",
+  "t": 67.4,
+  "dur": 1.63,
+  "line": "I pulled Rory out from under the pile.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 55,
+  "id": "55_nobacon",
+  "t": 69.03,
+  "dur": 1.37,
+  "line": "He didn't say Bacon.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 56,
+  "id": "56_thanks",
+  "t": 70.4,
+  "dur": 1.13,
+  "line": "He said thanks.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 40 %"
+ },
+ {
+  "n": 57,
+  "id": "57_photo",
+  "t": 71.53,
+  "dur": 2.57,
+  "line": "That night, Grandma showed me an old photo of her,",
+  "look": "INTERIOR_CANDLE",
+  "set": "grandmaRoom",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 58,
+  "id": "58_oldphoto",
+  "t": 74.1,
+  "dur": 1.57,
+  "line": "a giant cake, and a pig.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 59,
+  "id": "59_newbench",
+  "t": 75.67,
+  "dur": 2.7,
+  "line": "Now the town gives Waffles a new bench every birthday.",
+  "look": "GOLDEN_HOUR",
+  "set": "park",
+  "camera": "medium, whip-in, push-in 22 %"
+ },
+ {
+  "n": 60,
+  "id": "60_eatsthat",
+  "t": 78.37,
+  "dur": 1.97,
+  "line": "He eats that too.",
+  "look": "GOLDEN_HOUR",
+  "set": "park",
+  "camera": "close-up, push-in 41 %"
+ }
+]

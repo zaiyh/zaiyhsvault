@@ -7,6 +7,23 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "pig-pet" storyboard (zaiyh, 2026-12-06):
+- **Swipe retention: no silent cold open** (zaiyh: swipe retention dropped; "start the sound from the beginning"). This
+  replaces the coldOpen rule below: the voice starts on frame 0, and frame 0 IS the hook line in picture (pig-pet: a
+  puppy already leaping out of a birthday cake, the kid's shocked face beside it, frosting flying, caption up). Nothing
+  ordinary before 3 s; a 1 s flash of the big event in the first 3 s teases it without giving the ending away. Keep the
+  script's first words (zaiyh kept "In this world"). Do not pass `coldOpen` to `k.write` and mix without `--lead`.
+- **Dialogue = close-up on the speaker** (zaiyh: "when dialogue is going on, there need to be more close-ups to their
+  face"). Any shot where a character says or is quoted saying a line: `close_on` the speaker with `talk=True`, not an
+  OTS or a two-shot. Reactions to a line ("everyone calls me Bacon") are a close-up on the one reacting, crowd blurred.
+- **9:16 eats two-shots after the snap zoom.** `k.energy` snaps 24 % closer on far shots on top of the push; in 9:16
+  that pushed the second person out of every two-shot and wide (storyboard v2: stood, thanks, old photo). Put two-shots
+  and wides in `k.energy(skip=...)`, and stage pairs in line with the camera (in 9:16 the frame is only ~15 degrees
+  either side at fov 52).
+- **Big props fill a 9:16 frame:** a 15-stud cake needs the camera 25+ studs back to fit; closer, frame one part of it
+  on purpose (the slice, one tier) with the character in front. Pig close-ups: `pig_close` dist 6.8 (4.4 filled the frame).
+- **Bursts of crumbs or frosting:** size 0.13-0.16 and a tinted colour; size 0.32 white read as grey rocks.
+
 **Final Circle v6 is the template** (zaiyh, 2026-12-06; was v3): `out/final-circle_shorts_v6.mp4`, commit 8f8ada4. See
 `lab/TEMPLATE.md`.
 
@@ -266,6 +283,11 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (pig-pet, stage 5, 2026-12-06)
+- **Props `vanish`**: a props item shrinks away in 3 frames from local frame `vanish` (bites). The pig-pet giant cake is
+  tiers of 12 frosting blocks around a sponge core, so a bite = blocks vanishing (projects/pig-pet/make_story.py `cake()`).
+- **Park swing set** stood across the path (zaiyh, frame 6); moved to world x -9 in modern.ts. Changes every park video.
 
 ## Built in (pig-pet, stage 4, 2026-12-06)
 - **Nobody shares a face** (zaiyh: "everyone should not be having the same exact face"). Cast `face` now takes eyeSize,

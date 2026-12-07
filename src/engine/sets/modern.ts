@@ -532,7 +532,7 @@ export const buildPark = (scene: THREE.Scene, p: ModernParams) => {
   box(sl, 2.8, 0.3, 2.8, yel, 0, 5.4, 0); box(sl, 2.8, 2, 0.15, red, 0, 5.7, -1.4);
   const ramp = new THREE.Mesh(BOX(2, 0.25, 7.8), red); ramp.position.set(0, 2.9, 5); ramp.rotation.x = 0.78; ramp.castShadow = true; sl.add(ramp);
   for (let k = 0; k < 6; k++) box(sl, 2.2, 0.2, 0.3, yel, 0, 0.9 * k, -2.4 - k * 0.0);
-  const sw = group(pg, 9, 1, -0.2), sm = M("#2a5a8a", 0.4, 0.4);
+  const sw = group(pg, 4, 1, -0.2), sm = M("#2a5a8a", 0.4, 0.4); // x 4 = world -9: at 9 it stood across the path (zaiyh, pig-pet storyboard)
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new THREE.Mesh(BOX(0.3, 8.4, 0.3), sm); leg.position.set(sx * 4.2, 4, sz * 1.2); leg.rotation.x = -sz * 0.28; leg.castShadow = true; sw.add(leg); }
   box(sw, 8.8, 0.35, 0.35, sm, 0, 8, 0);
   for (const x of [-2, 2]) { for (const dx of [-0.6, 0.6]) box(sw, 0.05, 6.2, 0.05, M("#9a9a9a", 0.4, 0.6), x + dx, 1.8, 0); box(sw, 1.6, 0.2, 0.7, x < 0 ? red : yel, x, 1.6, 0); }

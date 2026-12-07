@@ -4,6 +4,9 @@ Every new short starts from this. Reference videos: Cars v2 (`renders/cars_v2.mp
 and Mirror draft 16 (`renders/mirror_draft16.mp4`), both on branch `renders/shadows-draft1`. The engine that made them
 is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car driving, fluid motion and idle life).
 
+**Updated 2026-12-06, pig-pet (zaiyh): no silent cold open any more** (swipe retention dropped): the voice starts on
+frame 0 over the hook line in picture, and every spoken line is a close-up on the speaker. See the top of `lab/lessons.md`.
+
 **Updated 2026-12-06 (zaiyh): Final Circle v6 is the template now** (replaces v3).
 `out/final-circle_shorts_v6.mp4`, commit 8f8ada4, generator `projects/final-circle/make_story.py`. On top of v3 it has:
 frame 0 already moving (v5), a 0.8 s cold open on the video's best shot before the first word (`coldOpen` in
