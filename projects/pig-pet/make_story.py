@@ -161,7 +161,7 @@ def bench(x, z, eaten=None, bow=False, cue=None):
 # swipe retention (zaiyh, 2026-12-06): no silent cold open; the voice starts on frame 0 and frame 0 IS the hook line in picture:
 # a puppy already bursting out of a birthday cake at the camera, frosting flying, the birthday kid's shocked face behind it
 S("world", 0, "party", [A("kidparty", 1.1, -8.6, -8, "hollowShock", [(1, "starstruck"), (2, "bigHappy")], clips=[("armsUp", -1)]),
-                        A("puppy4", -0.7, -5.2, 10, "bigHappy", clips=[("wag", -1), ("bark", -1)], lift=[(0, 2.6), (3, 3.9), (9, 3.1)]),
+                        A("puppy4", -0.7, -5.2, 10, "bigHappy", clips=[("wag", -1), ("bark", -1)], lift=[(0, -2.4), (3, 3.9), (9, 3.1)]),   # hidden under the table until he bursts out (zaiyh)
                         A("kid", -6.4, -9.4, 15, bg=("worried", 60)), A("bravekid", 7.4, -9.2, -15, bg=("cheer", 60))],
   cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52), vfx=[TABLE(), PARTYCAKE(-0.7, -5.2), BALLOONS, POP_OUT(0, 0, z=-5.2, x=-0.7)], lights=ROOM() + [FACEKEY(0.4, -7.5)],
   touch=["puppy4", "props"])
@@ -171,7 +171,7 @@ S("cake", 3, "square", [*pup_run(14, 3, -30, 3, reach=(6, 20), seed=13, spread=9
 # "has a pet inside": another house, another kid, another pet
 d = D(7)
 S("petinside", 7, "bed", [A("fastkid", 0, -5.6, 0, "surprised", [(10, "bigHappy")], clips=[("shrugOut", 9)]),
-                          A("puppy3", 0, -2.0, 0, "bigHappy", clips=[("wag", -1), ("bark", 9)], lift=[(0, 0.8), (L(7, 9), 0.8), (L(7, 9) + 4, 4.0), (L(7, 9) + 8, 3.1)])],
+                          A("puppy3", 0, -2.0, 0, "bigHappy", clips=[("wag", -1), ("bark", 9)], lift=[(0, -2.4), (L(7, 9), -2.4), (L(7, 9) + 4, 4.0), (L(7, 9) + 8, 3.1)])],
   cam([0, 4.0, -3], [2.0, 4.6, 6.5], push=0.2, fov=46), vfx=[TABLE(0, -2), PARTYCAKE(0, -2), POP_OUT(7, 9, z=-2)], lights=ROOM() + [FACEKEY(0, -3.5)], touch=["puppy3", "props"])
 S("brave", 11, "street", [A("bravekid", -1.6, 0, 15, "determined", [(16, "proud")], clips=[("pointUp", 15)]), A("bravewolf", 3.8, 0.4, -10, "smug", clips=[("bark", 16)])],
   cam([1.1, 3.4, 0.2], [2.5, 4.4, 16.0], push=0.15, fov=48, whip=-5), lights=[FACEKEY(0.4, 0)], pop=16)
@@ -420,7 +420,7 @@ add_sfx("firetruck", {"type": "siren", "at": 0, "gain": -6}, {"type": "hose_spra
 add_sfx("wet", {"type": "hose_spray", "at": 0, "dur": 0.9, "gain": -12}, {"type": "drip", "word": 164, "gain": -4})
 add_sfx("andstill", *YIP(166, 167, g=-8))
 add_sfx("understood", {"type": WR + "riser_08", "word": 171, "lead": 1.74, "gain": 6})                              # the idea
-add_sfx("eatit", {"type": WR + "riser_11", "word": 180, "lead": 0.83, "gain": 4}, {"type": "pig_oink", "word": 180, "gain": -8})
+add_sfx("eatit", {"type": WR + "riser_11", "word": 180, "lead": 0.83, "gain": 4}, {"type": "pig_oink", "word": 180, "gain": -2}, {"type": "pig_oink", "at": 28, "gain": -2})   # "oink oink" on the zoom into Waffles (zaiyh, v4 ~53 s)
 add_sfx("looked", {"type": "pig_oink", "word": 190, "gain": -8})
 add_sfx("nodded", {"type": "click", "word": 194, "gain": -4})
 add_sfx("chomp1", {"type": WR + "riser_02", "word": 195, "lead": 0.73, "gain": 6}, {"type": "chomp", "word": 195, "gain": 2})   # the hype peak
