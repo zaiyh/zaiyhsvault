@@ -93,6 +93,9 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   betrayed: { eyes: "wide", brows: "angry", mouth: "gasp" },
   jealous: { eyes: "halfLid", brows: "angry", mouth: "pout", fx: ["gloom"], look: [0.04, 0] },
   confused: { eyes: "open", brows: "skeptic", mouth: "wavy", look: [-0.03, -0.03] },
+  // added 2026-12-07 ("gnomes"): sound asleep (a small snoring mouth) and a huge yawn
+  asleep: { eyes: "lines", mouth: "o" },
+  yawn: { eyes: "squint", brows: "raised", mouth: "gasp" },
 };
 
 const INK = "#0b0b0b", TEAR = "#8fd0ff", TEAR_D = "#4aa4e8", PINK = "#e88aa0";

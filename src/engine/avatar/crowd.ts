@@ -17,8 +17,15 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   // the tournament crowd (knights): dyed tunics and dresses in heraldic colours and undyed linen
   medieval: { shirts: ["#2a4aa8", "#b8202a", "#e0b030", "#2f8a5a", "#e8dcc0", "#7a2a9a", "#a8503a", "#6a7a3a", "#c8b89a", "#1c6a8a"], legs: ["#4a3a2a", "#3a3a42", "#6a5a48", "#5a2a2a", "#2a3a2a"], flag: "#2a4aa8" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
+  // garden gnomes (2026-12-07): glazed tunics; every member gets a pointed hat and a white beard and is bald (see GNOME below).
+  // Kept clear of the named gnomes' exact pairs (red hat/blue tunic, blue hat/green tunic, orange hat/purple tunic).
+  gnome: { shirts: ["#2a5ad8", "#3a9a4a", "#8a2a8a", "#d8a020", "#c8302a", "#2a8a8a", "#6a4ab8", "#5a8a2a"], legs: ["#3a8a3a", "#6a4a2a", "#2a2a5a", "#4a2a16", "#8a5a2a"], flag: "#d8261e" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
+/** gnome colours: rosy glazed skins, hats (red most often), beards */
+const GNOME_SKINS = ["#f2c6a4", "#e8b48e", "#f0c09a", "#e8a888", "#f6d0b0"];
+const GNOME_HATS = ["#d8261e", "#d8261e", "#c8201a", "#2a4ab8", "#3a8a3a", "#f28a1a", "#8a2a8a", "#e83a5a"];
+const GNOME_BEARDS = ["#f6f4f0", "#f2efe8", "#e8e4dc", "#d8d4cc", "#f8f8f4"];
 /** hat colours for the "west" crowd: felt browns, sand, black and cream */
 const HATS = ["#7a5a3a", "#c8a878", "#2e2828", "#a8784a", "#5a4a3a", "#e8dcc0", "#8a6a4a"];
 const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
@@ -31,6 +38,10 @@ export const MOODS: Record<string, string[]> = {
   panic: ["scream", "worried", "hollowShock", "nervous", "blank", "grittedAngry", "mouthSmall", "shocked", "crying", "squeeze"],
   cheer: ["bigHappy", "laugh", "happyArcs", "dotSmile", "smug", "eyesClosedTalk", "grin", "starstruck", "wink", "proud", "catSmile"],
   stunned: ["blank", "hollowShock", "worried", "mouthSmall", "deadpan", "nervous", "shocked", "surprised", "dizzy"],
+  // gnomes (2026-12-07): brows hide under the hat brim, so these carry the feeling on the mouth
+  asleep: ["asleep", "sleepy", "eyesClosedTalk", "asleep"],
+  angry: ["grittedAngry", "angryFrown", "fuming", "angryTalk", "squeeze", "determined", "mischief"],
+  yawn: ["yawn", "sleepy", "asleep", "yawn", "eyesClosedTalk"],
 };
 
 // ---- shirt detail. Patterns are drawn in light grey on near-white, so each member's instance colour tints them:
@@ -117,8 +128,10 @@ const sleeveTex = () => shirtCanvas("sleeve", (g, S) => {
 });
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "town" | "west" | "medieval";
+  palette: "fire" | "water" | "town" | "west" | "medieval" | "gnome";
   lift?: number;
+  /** size of every member (1 = a person; gnomes 0.45). Footprints, speed and stride shrink with it */
+  scale?: number;
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];
@@ -167,7 +180,8 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
-  const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
+  const SC = spec.scale ?? 1, gnome = spec.palette === "gnome", SKIN = gnome ? GNOME_SKINS : SKINS;
+  const speed = (spec.speed ?? (spec.run ? 0.42 : 0.2)) * (spec.speed ? 1 : SC), stride = (spec.run ? 6.5 : 4.6) * SC;
   // Placement: nobody may overlap anybody else, arms included (a raised arm must not go through a neighbour's head).
   // Each member claims a footprint rectangle in its own frame: 4 studs wide (torso + both arms), 1.36 deep. A walker
   // claims its whole lane (it travels the length of the area and back), so one walker per lane; walkers that find no
@@ -190,22 +204,22 @@ export const buildCrowd = (spec: CrowdSpec) => {
     let walking = r() < (spec.walk ?? 0);
     const back = !!spec.bothWays && r() < 0.5, travel = walkYaw + (back ? Math.PI : 0);
     const yaw = baseYaw + (r() - 0.5) * 0.5, cheerRoll = r(), spear = r() < (spec.spears ?? 0), phase = r() * 12, rate = 0.8 + r() * 0.45;
-    const skin = Math.floor(r() * SKINS.length), face = Math.floor(r() * faces.length);
+    const skin = Math.floor(r() * (gnome ? GNOME_SKINS : SKINS).length), face = Math.floor(r() * faces.length);
     let x = 0, z = 0, ok = false;
     const alongX = Math.abs(Math.sin(travel)) > Math.abs(Math.cos(travel));
     if (walking) {
       for (let t = 0; t < 40 && !ok; t++) {
         x = x0 + r() * W; z = z0 + r() * D;
-        const lane: Rect = alongX ? { cx: x0 + W / 2, cz: z, hx: W / 2 + 1.2, hz: 2.05, yaw: 0 } : { cx: x, cz: z0 + D / 2, hx: 2.05, hz: D / 2 + 1.2, yaw: 0 };
+        const lane: Rect = alongX ? { cx: x0 + W / 2, cz: z, hx: W / 2 + 1.2 * SC, hz: 2.05 * SC, yaw: 0 } : { cx: x, cz: z0 + D / 2, hx: 2.05 * SC, hz: D / 2 + 1.2 * SC, yaw: 0 };
         if (fits(lane)) { taken.push(lane); ok = true; }
       }
       if (!ok) walking = false;
     }
     if (!ok) {
-      const hx = spear ? 2.4 : 2.0;
+      const hx = (spear ? 2.4 : 2.0) * SC;
       for (let t = 0; t < 80 && !ok; t++) {
         x = x0 + r() * W; z = z0 + r() * D;
-        const q: Rect = { cx: x, cz: z, hx, hz: 0.68, yaw };
+        const q: Rect = { cx: x, cz: z, hx, hz: 0.68 * SC, yaw };
         if (fits(q)) { taken.push(q); ok = true; }
       }
     }
@@ -263,6 +277,19 @@ export const buildCrowd = (spec: CrowdSpec) => {
       const bc = pick(BON, w, 18); bonShell!.setColorAt(i, col.set(bc)); bonRim!.setColorAt(i, col.set(bc));
     });
   }
+  // gnomes: a pointed hat with a band (a few flop over at the tip), a white beard below the mouth, bald; glazed (shiny)
+  const gm = (geo: THREE.BufferGeometry) => { const im = gnome ? mk(geo) : null; if (im) { (im.material as THREE.MeshStandardMaterial).roughness = 0.35; im.count = who.length; } return im; };
+  const gHat = gm(new THREE.ConeGeometry(0.82, 2.0, 16).translate(0, 1.0, 0)), gBand = gm(new THREE.CylinderGeometry(0.84, 0.86, 0.22, 16));
+  const gBeard = gm(new THREE.BoxGeometry(1.12, 0.86, 0.32)), gTip = gm(new THREE.ConeGeometry(0.56, 0.8, 4).rotateX(Math.PI).rotateY(Math.PI / 4).scale(1, 1, 0.5));
+  const gNose = gm(new THREE.SphereGeometry(0.2, 10, 8));
+  if (gnome) {
+    const col = new THREE.Color(), pick = (a: string[], w: { i: number }, k: number) => a[Math.floor(H(w, k) * a.length)];
+    who.forEach((w, i) => { const hc = pick(GNOME_HATS, w, 21), bc = pick(GNOME_BEARDS, w, 22);
+      gHat!.setColorAt(i, col.set(hc)); gBand!.setColorAt(i, col.set(hc).multiplyScalar(0.7)); gBeard!.setColorAt(i, col.set(bc)); gTip!.setColorAt(i, col.set(bc));
+      gNose!.setColorAt(i, col.set(GNOME_SKINS[w.skin]).multiplyScalar(0.92)); });
+    for (const t of torsos) (t.material as THREE.MeshStandardMaterial[]).forEach((m) => { m.roughness = 0.4; });
+    for (const im of [legL, legR, armL, armR]) { const ms = Array.isArray(im.material) ? im.material : [im.material]; for (const m of ms) (m as THREE.MeshStandardMaterial).roughness = 0.4; }
+  }
   const c = new THREE.Color();
   who.forEach((w, i) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
@@ -284,7 +311,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const feat = FEATS[Math.floor(h(9) * FEATS.length)];
     const seq = [w.face, Math.floor(h(1) * faces.length), Math.floor(h(2) * faces.length)];   // three faces, in turn
     const hold = 50 + Math.floor(h(3) * 70);                                                    // 1.7 to 4 s each
-    const mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[w.skin], faces[w.face], { feat }) });
+    const mat = new THREE.MeshStandardMaterial({ roughness: gnome ? 0.35 : 0.7, map: headTexture(SKIN[w.skin], faces[w.face], { feat }) });
     const m = new THREE.Mesh(HG, mat); m.castShadow = true; m.frustumCulled = false; g.add(m);
     return { m, mat, feat, seq, hold, off: Math.floor(h(4) * hold), bp: 75 + Math.floor(h(5) * 50), bo: Math.floor(h(6) * 120),
              look: LOOKS[Math.floor(h(7) * LOOKS.length)], lookHold: 40 + Math.floor(h(8) * 60) };
@@ -336,11 +363,17 @@ export const buildCrowd = (spec: CrowdSpec) => {
         const g = Math.max(0, Math.sin(t * (0.5 + h * 0.4) + h * 9)) ** 3 * (0.6 + h * 0.6);
         up = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h < 0.5 ? g : 0); upR = (hash01(w.i, seed) < 0.25 ? 0.1 : 0) + (h >= 0.5 ? g : 0);
       }
-      base.makeRotationY(yaw).setPosition(x, bob + (spec.lift ?? 0), z);
+      base.makeRotationY(yaw).setPosition(x, bob * SC + (spec.lift ?? 0), z);
+      if (SC !== 1) base.multiply(tilt.makeScale(SC, SC, SC));
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
       put(torsos[w.style], w.tslot, 0, 3, 0);
-      if (hatted[w.i]) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 4.72, 0); // the hat covers the hair cap
+      if (hatted[w.i] || gnome) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 4.72, 0); // the hat covers the hair cap
+      if (gnome) { // hat brim at the brow (the brows hide under it), beard under the mouth; a few hats flop forward
+        const flop = H(w, 23) < 0.3 ? 0.35 : (H(w, 24) - 0.5) * 0.16;
+        put(gHat!, w.i, 0, 4.92, -0.05, -flop); put(gBand!, w.i, 0, 4.95, -0.05);
+        put(gBeard!, w.i, 0, 3.52, 0.55); put(gTip!, w.i, 0, 2.86, 0.6); put(gNose!, w.i, 0, 4.4, 0.66);
+      }
       if (hatBrim && hatCrown) {
         if (hatted[w.i]) { put(hatBrim, w.i, 0, 3.96 + 0.94, 0.04); put(hatCrown, w.i, 0, 3.96 + 0.94, -0.02); } // brim at the brow, crown over the head top
         else { hatBrim.setMatrixAt(w.i, ZERO); hatCrown.setMatrixAt(w.i, ZERO); }
@@ -362,6 +395,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       local.makeTranslation(0, 3.96, 0); hd.m.matrixAutoUpdate = false; hd.m.matrix.multiplyMatrices(base, local);
     }
     for (const im of [legL, legR, ...torsos, armL, armR, hair, ...(hatBrim && hatCrown ? [hatBrim, hatCrown] : [])]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [gHat, gBand, gBeard, gTip, gNose]) if (im) im.instanceMatrix.needsUpdate = true;
     for (const im of [bootL, bootR, beltM, buckle, vestL, vestR, vestBack, kerch, kerchBand, tacheM, hatBand, skirt, bonShell, bonRim]) if (im) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     heads.forEach((hd, j) => {
@@ -370,7 +404,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       // the eyes drift between a few directions on their own clock
       const lk = Math.floor((k + hd.off * 2) / hd.lookHold) % 2 ? hd.look : ([0, 0] as [number, number]);
       const opts = { blink: blink || undefined, look: lk[0] || lk[1] ? lk : undefined, feat: hd.feat };
-      const map = headTexture(SKINS[who[j].skin], face, opts);
+      const map = headTexture(SKIN[who[j].skin], face, opts);
       if (hd.mat.map !== map) { hd.mat.map = map; hd.mat.needsUpdate = true; }
     });
   };

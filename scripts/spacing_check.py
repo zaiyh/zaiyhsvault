@@ -80,8 +80,8 @@ def footprint(actor, f):
         if c in WALK: z0, z1 = min(z0, -WALK[c]), max(z1, WALK[c])
     if actor.get("ride"):   # a rider and their bike (2026-12-03): the bike reaches from behind the saddle to past the bars
         z0, z1 = min(z0, -1.4), max(z1, 4.3)
-    x, z = pos_at(actor, f)
-    return rect(x, z, -half, half, z0, z1, yaw_at(actor, f)), (x, z), bool(on & SIT)
+    x, z = pos_at(actor, f); k = actor.get("scale", 1)   # a scaled actor (gnomes 0.45, 2026-12-07) has a scaled footprint
+    return rect(x, z, -half * k, half * k, z0 * k, z1 * k, yaw_at(actor, f)), (x, z), bool(on & SIT)
 
 def axes(poly):
     for i in range(len(poly)):

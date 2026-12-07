@@ -273,6 +273,53 @@ clips.add("swingOver", { tracks: {
 /** couching a lance: right arm forward and down, so a held lance points ahead */
 clips.add("couch", { tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 6, v: 80, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 8 }], torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 12 }] } });
 
+// ---- gnomes (2026-12-07)
+/** standing on one leg like a flamingo: the right leg lifted back and out, arms out for balance, a slow small sway */
+const ONE_LEG = { "R.hipPitch": [{ f: 0, v: -50 }], "R.hipRoll": [{ f: 0, v: 32 }] };   // constant: a looped clip restarts every period
+/** lifting the leg into the one-leg pose (play once, then oneLeg from frame 6) */
+clips.add("liftLeg", { tracks: { "R.hipPitch": [{ f: 0, v: 0 }, { f: 6, v: -50, ease: "easeOutCubic" }], "R.hipRoll": [{ f: 0, v: 0 }, { f: 6, v: 32, ease: "easeOutCubic" }],
+  "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 72, ease: "easeOutCubic" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 80, ease: "easeOutCubic" }], torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 6 }] } });
+clips.add("oneLeg", { loop: true, period: 48, tracks: { ...ONE_LEG,
+  "L.shoulderRoll": [{ f: 0, v: 72 }, { f: 24, v: 80, ease: "sine" }, { f: 48, v: 72, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 80 }, { f: 24, v: 72, ease: "sine" }, { f: 48, v: 80, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 6 }, { f: 24, v: 9, ease: "sine" }, { f: 48, v: 6, ease: "sine" }] } });
+/** one leg, and the standing leg shakes (tired): fast jitter in the hip and the body, arms twitch */
+clips.add("oneLegShake", { loop: true, period: 4, tracks: { "R.hipPitch": [{ f: 0, v: -48 }], "R.hipRoll": [{ f: 0, v: 30 }],
+  "L.hipPitch": [{ f: 0, v: -3 }, { f: 1, v: 4 }, { f: 2, v: -4 }, { f: 3, v: 3 }, { f: 4, v: -3 }], rootY: [{ f: 0, v: 0 }, { f: 1, v: -0.05 }, { f: 2, v: 0.02 }, { f: 3, v: -0.06 }, { f: 4, v: 0 }],
+  "L.shoulderRoll": [{ f: 0, v: 78 }, { f: 2, v: 86 }, { f: 4, v: 78 }], "R.shoulderRoll": [{ f: 0, v: 84 }, { f: 2, v: 74 }, { f: 4, v: 84 }], torsoPitch: [{ f: 0, v: 8 }, { f: 2, v: 11 }, { f: 4, v: 8 }] } });
+/** a big wobble on one leg: arms windmill, the body pitches (add the actor's roll keys for the side-to-side lean) */
+clips.add("wobble", { loop: true, period: 16, tracks: { "R.hipPitch": [{ f: 0, v: -50 }, { f: 8, v: -70, ease: "sine" }, { f: 16, v: -50, ease: "sine" }], "R.hipRoll": [{ f: 0, v: 10 }, { f: 8, v: 26, ease: "sine" }, { f: 16, v: 10, ease: "sine" }],
+  "L.shoulderRoll": [{ f: 0, v: 50 }, { f: 8, v: 120, ease: "sine" }, { f: 16, v: 50, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 120 }, { f: 8, v: 50, ease: "sine" }, { f: 16, v: 120, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 14 }, { f: 8, v: -6, ease: "sine" }, { f: 16, v: 14, ease: "sine" }], headRoll: [{ f: 0, v: -8 }, { f: 8, v: 8, ease: "sine" }, { f: 16, v: -8, ease: "sine" }] } });
+/** blowing an air horn (hold an airHorn item): the right hand snaps up in front of the face, a recoil on the blast */
+clips.add("blowHorn", { tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 3, v: 112, ease: "snap" }, { f: 6, v: 104 }, { f: 9, v: 110, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: -24, ease: "snap" }],
+  "R.armLen": [{ f: 0, v: 1 }, { f: 3, v: 0.8 }], torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: -8, ease: "snap" }, { f: 6, v: -14 }, { f: 14, v: -9, ease: "sine" }],
+  "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 40, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: -10, ease: "snap" }] } });
+/** an overhand throw with the right arm: wind back, whip over at frame 7, follow through */
+clips.add("throwOver", { tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 4, v: 190, ease: "sine" }, { f: 7, v: 60, ease: "snap" }, { f: 14, v: 40, ease: "sine" }],
+  torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: -12, ease: "sine" }, { f: 7, v: 16, ease: "snap" }, { f: 14, v: 6, ease: "sine" }], "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 60, ease: "sine" }, { f: 9, v: 20 }] } });
+/** holding a hose with both hands, aimed forward, a little side to side */
+clips.add("sprayHose", { loop: true, period: 30, tracks: { "R.shoulderPitch": [{ f: 0, v: 72 }, { f: 15, v: 80, ease: "sine" }, { f: 30, v: 72, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: -12 }],
+  "L.shoulderPitch": [{ f: 0, v: 66 }, { f: 15, v: 74, ease: "sine" }, { f: 30, v: 66, ease: "sine" }], "L.shoulderRoll": [{ f: 0, v: -30 }], "L.armLen": [{ f: 0, v: 0.85 }], torsoPitch: [{ f: 0, v: 6 }] } });
+/** singing a lullaby: arms open, swaying, head rocking */
+clips.add("singArms", { loop: true, period: 36, tracks: { ...both("shoulderPitch", [{ f: 0, v: 38 }, { f: 18, v: 52, ease: "sine" }, { f: 36, v: 38, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: 48 }]),
+  headRoll: [{ f: 0, v: -10 }, { f: 18, v: 10, ease: "sine" }, { f: 36, v: -10, ease: "sine" }], torsoPitch: [{ f: 0, v: -4 }] } });
+/** a sword (gnomeSword item) raised straight up, dramatically */
+clips.add("swordRaise", { tracks: { "R.shoulderPitch": [{ f: 0, v: 10 }, { f: 4, v: 178, ease: "snap" }, { f: 7, v: 170, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -6 }],
+  torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: -12, ease: "snap" }], "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 5, v: 35, ease: "snap" }] } });
+/** digging with a shovel (shovel item): both arms push down and lift, the body bends */
+clips.add("dig", { loop: true, period: 18, tracks: { ...both("shoulderPitch", [{ f: 0, v: 30 }, { f: 6, v: 62, ease: "snap" }, { f: 18, v: 30, ease: "sine" }]),
+  "L.shoulderRoll": [{ f: 0, v: -20 }], torsoPitch: [{ f: 0, v: 8 }, { f: 6, v: 28, ease: "snap" }, { f: 18, v: 8, ease: "sine" }] } });
+/** climbing up onto something (pair with lift keys): arms reach up, pull down, one knee comes up */
+clips.add("climbUp", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 20 }, { f: 4, v: 150, ease: "sine" }, { f: 12, v: 40, ease: "sine" }, { f: 18, v: 10, ease: "sine" }]),
+  "R.hipPitch": [{ f: 0, v: 0 }, { f: 6, v: 75, ease: "sine" }, { f: 14, v: 10, ease: "sine" }, { f: 18, v: 0 }], torsoPitch: [{ f: 0, v: 0 }, { f: 8, v: 22, ease: "sine" }, { f: 18, v: 0, ease: "sine" }] } });
+/** slow head turns (the gnomes turning to look): about 0.8 s to 70 degrees */
+clips.add("turnHeadLeft", { tracks: { headYaw: [{ f: 0, v: 0 }, { f: 26, v: 70, ease: "sine" }] } });
+clips.add("turnHeadRight", { tracks: { headYaw: [{ f: 0, v: 0 }, { f: 26, v: -70, ease: "sine" }] } });
+/** a big yawn and stretch: arms up and out, back arched, then down by frame 40 */
+clips.add("yawnStretch", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 10, v: 165, ease: "sine" }, { f: 30, v: 160 }, { f: 40, v: 10, ease: "sine" }]),
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 10, v: 25, ease: "sine" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 10, v: -10, ease: "sine" }, { f: 40, v: 0, ease: "sine" }],
+  headPitch: [{ f: 0, v: 0 }, { f: 10, v: -18, ease: "sine" }, { f: 40, v: 0, ease: "sine" }] } });
+
 // ---- knights noodle swing v2 (zaiyh: "more fluid, make it last the frame ... an actual swing, not just holding")
 /** a big two-handed swing that fills about 2 s: slow wind-up behind the head (0-20), a nervous hold at the top (20-28),
  *  a smooth arc down and across (28-44), then follow-through low (44-60) */

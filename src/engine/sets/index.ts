@@ -69,6 +69,12 @@ sets.add("westTown", (scene, p) => buildWestTown(scene, { seed: 41, ...(p as Wes
 import { buildPirateShip, type PirateShipParams } from "./pirateShip";
 sets.add("pirateShip", (scene, p) => buildPirateShip(scene, { seed: 61, ...(p as PirateShipParams) }));
 
+// added 2026-12-07 (gnomes): a curving lane of cottage gardens with a gnome in each, and the summer fair on a village green
+// (see gnomeTown.ts); gardenLane setParams { gnomes, noGnome, night }, summerFair setParams { tomatoes }
+import { buildGardenLane, buildSummerFair, type GardenLaneParams, type SummerFairParams } from "./gnomeTown";
+sets.add("gardenLane", (scene, p) => buildGardenLane(scene, p as GardenLaneParams));
+sets.add("summerFair", (scene, p) => buildSummerFair(scene, p as SummerFairParams));
+
 // added 2026-12-05 (knights): a medieval jousting field (see tournament.ts); setParams { pen, snacks, flowers, mudSplash }
 import { buildTournament, type TournamentParams } from "./tournament";
 sets.add("tournament", (scene, p) => buildTournament(scene, { seed: 71, ...(p as TournamentParams) }));

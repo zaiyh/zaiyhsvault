@@ -714,6 +714,35 @@ vfx.add("bees", (p, seed) => {
   };
 });
 
+// ---------------------------------------------------------------- spray (added 2026-12-07, "gnomes": the garden hose)
+// A steady arcing stream of water drops from `from` along `dir` between local frames `start` and `end` (default: the whole
+// shot). Fields: from, dir, speed (studs a frame, 0.9), rate (drops a frame, 8), spread (0.06), gravity (1 = 0.03 a frame^2),
+// size (0.16), color, life (frames, 26), sweep (degrees a frame the aim turns about y: a hose waved around). Drops that
+// reach the ground flatten into a splash. Everything is a function of (frame, seed).
+vfx.add("spray", (p, seed) => {
+  const from = new THREE.Vector3(...((p.from ?? [0, 3, 0]) as [number, number, number])), d0 = new THREE.Vector3(...((p.dir ?? [0, 0.3, 1]) as [number, number, number])).normalize();
+  const speed = p.speed ?? 0.9, rate = p.rate ?? 16, life = p.life ?? 26, start = p.start ?? -1000, end = p.end ?? Infinity, grav = 0.03 * (p.gravity ?? 1), spread = p.spread ?? 0.06;
+  const N = Math.ceil(rate * life), size = p.size ?? 0.09;
+  const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: p.color ?? "#bfe6ff", roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8, emissive: "#6ab8f0", emissiveIntensity: 0.25 }), N);
+  im.frustumCulled = false;
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), pos = new THREE.Vector3(), v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  return { object: im, update: (f: number) => {
+    let n = 0;
+    const first = Math.ceil((f - life) * rate);
+    for (let e = first; e <= Math.floor(f * rate) && n < N; e++) {
+      const t0 = e / rate, age = f - t0;
+      if (t0 < start || t0 > end || age < 0) continue;
+      const h = (k: number) => hash01(e * 7 + k, seed) - 0.5;
+      v.copy(d0).applyAxisAngle(Y, THREE.MathUtils.degToRad((p.sweep ?? 0) * t0)).add(new THREE.Vector3(h(1), h(2), h(3)).multiplyScalar(spread * 2)).normalize().multiplyScalar(speed * (0.92 + h(4) * 0.16));
+      pos.set(from.x + v.x * age, from.y + v.y * age - 0.5 * grav * age * age, from.z + v.z * age);
+      const ground = pos.y < 0.06, k = size * (0.7 + h(5) * 0.6) * (1 + age / life * 0.6);
+      if (ground) { pos.y = 0.04; s.set(k * 2.2, k * 0.25, k * 2.2); } else s.set(k, k * 1.4, k);
+      M.compose(pos, q, s); im.setMatrixAt(n++, M);
+    }
+    im.count = n; im.instanceMatrix.needsUpdate = true;
+  } };
+});
+
 // ---------------------------------------------------------------- burst (added 2026-12-05, "knights")
 // A one-off spray of blobs thrown from pos at frame `at`: a mud splash (brown, gravity 1) or a sneeze (pale, gravity 0,
 // drag high). Fields: pos [x, y, z], at (local frame), count (24), speed (studs a frame, 0.45), dir [x, y, z] (bias of the

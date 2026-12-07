@@ -582,6 +582,96 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     S(g, 0.6, M("#c8783a", 0.5), [1.4, 3.3, 0.5], [1.2, 0.85, 1], 14); for (const sx of [-1, 1]) C(g, 0.12, 0.08, 0.6, M("#c8783a", 0.5), [1.4 + sx * 0.5, 3.4, 1.0], [0.8, 0, 0], 8);
     for (const x of [-3.0, 3.1]) { C(g, 0.35, 0.3, 0.9, M("#a86a3a", 0.6), [x, 3.3, -1.0], [0, 0, 0], 12); }
   },
+  // ---- added 2026-12-07 ("gnomes")
+  /** Flossie: a glossy pink plastic lawn flamingo on one leg (about 4.4 tall, front +z) with a steel stake into the lawn.
+   *  text "broken": the leg is gone below a jagged stub (pair it with "flamingoLeg" standing where the leg was, so the two
+   *  read as one bird until they part); text "glued": a white bandage and a glue drip round the knee (the new leg) */
+  lawnFlamingo: (g, o) => {
+    const col = o.color ?? "#f2559a", pink = M(col, 0.22, 0.05), deep = M(shade(col, 0.72), 0.3), leg = M("#e8789a", 0.3), ink = M("#141214", 0.3);
+    const broken = o.text === "broken";
+    S(g, 0.95, pink, [0, 2.75, -0.05], [0.82, 0.7, 1.25], 20);                                  // body
+    S(g, 0.6, pink, [0, 2.95, -1.05], [0.6, 0.45, 0.9], 14);                                   // tail end, raised
+    for (const sx of [-1, 1]) { const w = S(g, 0.62, deep, [sx * 0.62, 2.85, -0.25], [0.25, 0.55, 1.1], 14); w.rotation.x = 0.25; } // folded wings
+    for (let k = 0; k < 4; k++) B(g, [0.04, 0.04, 0.55], M(shade(col, 0.55), 0.3), [0.72, 2.95 - k * 0.12, -0.35 - k * 0.12], [0, 0.08, 0]);   // moulded feather lines
+    for (let k = 0; k < 18; k++) { const u = k / 17; S(g, 0.22 - u * 0.05, pink, [0, 3.15 + u * 1.15, 0.75 + Math.sin(u * Math.PI * 1.15) * 0.45 - u * 0.5], [1, 1, 1], 10); } // S-neck
+    const hy = 4.4, hz = 0.32; S(g, 0.34, pink, [0, hy, hz], [0.85, 0.9, 1.15], 16);
+    const beak = new THREE.Group(); beak.position.set(0, hy - 0.04, hz + 0.25); beak.rotation.x = 0.55; g.add(beak);
+    C(beak, 0.13, 0.08, 0.38, M("#f6f0e4", 0.3), [0, 0, 0.18], [Math.PI / 2, 0, 0], 10); C(beak, 0.08, 0.02, 0.3, ink, [0, -0.04, 0.48], [Math.PI / 2 + 0.6, 0, 0], 10);
+    for (const sx of [-1, 1]) { S(g, 0.085, M("#ffffff", 0.2), [sx * 0.22, hy + 0.1, hz + 0.16]); S(g, 0.045, ink, [sx * 0.25, hy + 0.11, hz + 0.21]); }
+    S(g, 0.06, M("#ffffff", 0.1), [0.12, 3.1, 0.62]);                                           // a highlight glint on the plastic
+    // the tucked leg: thigh forward-down, shin folded back under the belly
+    C(g, 0.07, 0.07, 0.8, leg, [0.18, 1.95, 0.2], [0.9, 0, 0], 8); C(g, 0.06, 0.06, 0.75, leg, [0.18, 1.9, -0.15], [-0.4, 0, 0], 8);
+    if (broken) {   // a jagged stub of leg under the body
+      C(g, 0.08, 0.08, 0.45, leg, [-0.12, 1.85, 0], [0, 0, 0], 8);
+      for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 4), leg); add(g, c, [-0.12 + (k - 1) * 0.05, 1.57, (k % 2) * 0.04], [Math.PI, 0, (k - 1) * 0.4]); }
+      return;
+    }
+    FURNITURE.flamingoLeg(g, o, () => 0.5);
+    if (o.text === "glued") {
+      C(g, 0.13, 0.13, 0.28, M("#f6f4ee", 0.85), [-0.12, 1.25, 0], [0, 0, 0.08], 10);          // bandage
+      for (const y of [1.17, 1.33]) C(g, 0.135, 0.135, 0.025, M("#d8d4c8", 0.9), [-0.12, y, 0], [0, 0, 0.08], 10);
+      S(g, 0.06, M("#fbfbf4", 0.1), [-0.02, 1.05, 0.06], [1, 1.8, 1]);                            // a glue drip
+    }
+  },
+  /** Flossie's standing leg on its own (knee at 1.1, foot plate and stake), the part that snaps off */
+  flamingoLeg: (g, o) => {
+    const leg = M("#e8789a", 0.3), steel = M("#9aa0a8", 0.35, 0.7);
+    C(g, 0.08, 0.075, 1.0, leg, [-0.12, 1.55, 0], [0, 0, 0], 8); S(g, 0.11, leg, [-0.12, 1.08, 0]); C(g, 0.075, 0.07, 1.0, leg, [-0.12, 0.58, 0.02], [0.04, 0, 0], 8);
+    B(g, [0.34, 0.06, 0.5], leg, [-0.12, 0.08, 0.12]); C(g, 0.03, 0.03, 0.5, steel, [-0.12, -0.2, 0], [0, 0, 0], 6);
+  },
+  /** a red air horn: canister with a white trumpet on top pointing +z (hold it with "blowHorn") */
+  airHorn: (g) => {
+    const red = M("#d8261e", 0.3, 0.2), white = M("#f4f2ee", 0.3);
+    C(g, 0.26, 0.26, 0.85, red, [0, 0.3, 0], [0, 0, 0], 16); C(g, 0.27, 0.27, 0.06, M("#f4f2ee", 0.4), [0, 0.55, 0], [0, 0, 0], 16);
+    B(g, [0.3, 0.16, 0.2], M("#1a1a1c", 0.5), [0, 0.8, 0]); C(g, 0.08, 0.08, 0.3, M("#1a1a1c", 0.5), [0, 0.82, 0.2], [Math.PI / 2, 0, 0], 10);
+    C(g, 0.09, 0.32, 0.75, white, [0, 0.85, 0.7], [Math.PI / 2, 0, 0], 18); C(g, 0.33, 0.33, 0.04, M("#c8c4bc", 0.4), [0, 0.85, 1.07], [Math.PI / 2, 0, 0], 18);
+    const lab = canvasTex(128, 64, (c) => { c.fillStyle = "#d8261e"; c.fillRect(0, 0, 128, 64); c.fillStyle = "#f4f2ee"; c.font = "bold 26px sans-serif"; c.textAlign = "center"; c.fillText("LOUD!", 64, 42); });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.22), new THREE.MeshStandardMaterial({ map: lab, roughness: 0.4 })), [0, 0.3, 0.265]);
+  },
+  /** a garden hose nozzle (pistol grip, nozzle +z) with the green hose hanging down behind */
+  hoseNozzle: (g) => {
+    const yel = M("#f2c418", 0.4), grn = M("#2a9a3a", 0.5);
+    B(g, [0.18, 0.6, 0.22], M("#2a2a2e", 0.5), [0, -0.1, 0]); C(g, 0.12, 0.09, 0.75, yel, [0, 0.25, 0.32], [Math.PI / 2, 0, 0], 12);
+    C(g, 0.1, 0.1, 0.12, M("#c8c4bc", 0.3, 0.6), [0, 0.25, 0.72], [Math.PI / 2, 0, 0], 12);
+    tube(g, [0, -0.35, 0], [0, -1.6, -0.6], 0.1, grn); tube(g, [0, -1.6, -0.6], [0, -3.6, -1.6], 0.1, grn);
+  },
+  /** a hose reel cart with the green hose coiled on it */
+  hoseReel: (g) => {
+    const grn = M("#2a9a3a", 0.5), frame = M("#f2c418", 0.5);
+    for (const sx of [-1, 1]) { B(g, [0.12, 2.2, 0.12], frame, [sx * 0.9, 1.1, 0]); const w = C(g, 0.35, 0.35, 0.18, M("#1a1a1c", 0.7), [sx * 1.0, 0.35, 0.3], [0, 0, Math.PI / 2], 14); w.userData.wheel = 0.35; }
+    for (let k = 0; k < 6; k++) add(g, new THREE.Mesh(new THREE.TorusGeometry(0.75 + (k % 2) * 0.05, 0.1, 8, 28), grn), [-0.6 + k * 0.24, 1.25, 0], [0, Math.PI / 2, 0]);
+    B(g, [1.9, 0.1, 0.1], frame, [0, 2.2, 0]);
+  },
+  /** a gnome's shovel: grip at the hand (y 0), blade at the bottom (y -3.4) */
+  shovel: (g) => {
+    const wood = M("#a8784a", 0.7), steel = M("#9aa0a8", 0.35, 0.7);
+    B(g, [0.5, 0.08, 0.08], wood, [0, 0.35, 0]); for (const sx of [-1, 1]) B(g, [0.08, 0.35, 0.08], wood, [sx * 0.22, 0.2, 0]);
+    C(g, 0.06, 0.06, 2.9, wood, [0, -1.3, 0], [0, 0, 0], 8); C(g, 0.08, 0.08, 0.25, steel, [0, -2.8, 0], [0, 0, 0], 8);
+    B(g, [0.7, 0.75, 0.06], steel, [0, -3.25, 0.03], [0.12, 0, 0]);
+  },
+  /** a gnome's sword: grip at the hand (y 0), blade pointing up */
+  gnomeSword: (g) => {
+    const steel = M("#d8dce2", 0.2, 0.85), gold = M("#e0b030", 0.3, 0.7);
+    B(g, [0.12, 0.45, 0.12], M("#4a2a16", 0.7), [0, 0.05, 0]); S(g, 0.09, gold, [0, -0.22, 0]);
+    B(g, [0.75, 0.1, 0.14], gold, [0, 0.33, 0]);
+    B(g, [0.2, 2.5, 0.05], steel, [0, 1.65, 0]); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.35, 4), steel); add(g, tip, [0, 3.07, 0], [0, Math.PI / 4, 0]); tip.scale.set(1, 1, 0.35);
+    B(g, [0.04, 2.3, 0.06], M("#a8acb4", 0.3, 0.8), [0, 1.6, 0]);
+  },
+  /** a ripe tomato (about 0.6 across) */
+  tomato: (g) => { S(g, 0.3, M("#d8261e", 0.3), [0, 0.27, 0], [1, 0.85, 1], 14); for (let k = 0; k < 5; k++) B(g, [0.06, 0.02, 0.2], M("#3a8a2a", 0.6), [Math.sin(k * 1.26) * 0.08, 0.51, Math.cos(k * 1.26) * 0.08], [0, k * 1.26, 0]); },
+  /** a wooden crate heaped with tomatoes (the fair's tomato stall) */
+  tomatoCrate: (g, o, r) => {
+    const wood = M("#b8884a", 0.8); for (const y of [0.15, 0.55]) for (const sz of [-1, 1]) B(g, [2.0, 0.3, 0.08], wood, [0, y, sz * 0.7]);
+    for (const y of [0.15, 0.55]) for (const sx of [-1, 1]) B(g, [0.08, 0.3, 1.4], wood, [sx * 1.0, y, 0]); B(g, [2.0, 0.06, 1.4], wood, [0, 0.03, 0]);
+    for (let k = 0; k < 16; k++) S(g, 0.28, M(k % 7 ? "#d8261e" : "#e8501e", 0.3), [-0.75 + (k % 6) * 0.3 + (r() - 0.5) * 0.08, 0.75 + Math.floor(k / 6) * 0.12, -0.4 + ((k * 5) % 4) * 0.27], [1, 0.85, 1], 12);
+  },
+  /** a fruit pie (crust, lattice top); color = filling */
+  pie: (g, o) => {
+    const crust = M("#d89a4a", 0.7), fill = M(o.color ?? "#8a1a3a", 0.5);
+    C(g, 0.62, 0.5, 0.3, crust, [0, 0.15, 0], [0, 0, 0], 20); C(g, 0.55, 0.55, 0.04, fill, [0, 0.3, 0], [0, 0, 0], 20);
+    for (let k = -2; k <= 2; k++) { B(g, [1.05 - Math.abs(k) * 0.2, 0.05, 0.09], crust, [0, 0.33, k * 0.2]); B(g, [0.09, 0.05, 1.05 - Math.abs(k) * 0.2], crust, [k * 0.2, 0.35, 0]); }
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.07, 6, 24), crust); add(g, rim, [0, 0.31, 0], [Math.PI / 2, 0, 0]);
+  },
   /** a sick puddle (cartoon green splat with drops) */
   puddle: (g, o) => {
     const m = M(o.color ?? "#8ac83a", 0.15);
@@ -627,6 +717,9 @@ vfx.add("objects", (p, seed) => {
     if (it.spin) movers.push((f) => { g.rotation.x = THREE.MathUtils.degToRad(it.spin * f); }); // tumbling (degrees a frame), e.g. a thrown juice box
     if (it.tilt !== undefined) g.rotation.z = THREE.MathUtils.degToRad(it.tilt);
     if (it.lay) g.rotation.x = -Math.PI / 2; // lying flat on its back (a phone face up on the ground)
+    // tipping over about the base (added 2026-12-07, gnomes: Flossie falls): tiltKeys / pitchKeys [{ f, v }] degrees about z / x
+    const tk = it.tiltKeys as { f: number; v: number }[] | undefined, pk = it.pitchKeys as { f: number; v: number }[] | undefined;
+    if (tk?.length || pk?.length) movers.push((f) => { if (tk?.length) g.rotation.z = THREE.MathUtils.degToRad(scaleAt(tk, f)); if (pk?.length) g.rotation.x = THREE.MathUtils.degToRad(scaleAt(pk, f)); });
     addCargo(g, it.cargo, seed * 17 + i * 31);
     const holder = new THREE.Group(); holder.add(g); root.add(holder);
     holder.scale.setScalar(it.scale ?? 1);
