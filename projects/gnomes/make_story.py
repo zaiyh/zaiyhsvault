@@ -119,7 +119,7 @@ S("flossie0", 17, "lane", LANE_G(), cam([F[0], 3.9, F[1]], [F[0] - 1.6, 4.4, F[1
 # "And one day,": flash forward: the gnome army pouring across the fair
 S("army0", 19, "fair", [], cam([0, 1.5, 10], [-6, 3.4, 26], push=0.25, fov=54, shake=IMPACT(4, 0.35)), crowds=ARMY("angry", run=True), pop=20)
 # "that flamingo was all that stood": Flossie from low, heroic, the sky behind
-S("stood", 22, "lane", LANE_G(), cam([F[0], 3.6, F[1]], [F[0] + 1.2, 1.2, F[1] + 6.0], push=0.15, fov=50), vfx=[FLOSSIE()])
+S("stood", 22, "lane", LANE_G(), cam([F[0], 3.6, F[1]], [F[0] + 1.6, 1.6, F[1] + 7.0], push=0.15, fov=50), vfx=[FLOSSIE()])
 # "between our town and": high over the green, the army filling it
 S("between", 28, "fair", [], cam([0, 0, 0], [0, 34, 36], push=0.12, fov=55, rise=-4), crowds=ARMY("angry", run=True, seed=9))
 # "a hundred angry gnomes.": the angriest faces, Bram's gnome raising his sword
@@ -265,7 +265,7 @@ S("lazy2", 247, "nightw", LANE_G("stern"), GC(*OG, YAW(OG, F), dist=4.4, side=1.
   vfx=[FLOSSIE()], lights=[COOL(*OG, y=-2.4)])
 # "They sleep because somebody": back in daylight, the street asleep and Flossie in the middle of it
 S("watchnight", 250, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] - 6, 8, F[1] + 20], push=0.12, fov=50, hh=0.2), vfx=[FLOSSIE()])
-S("watching", 253, "lane", LANE_G(), cam([F[0], 4.0, F[1]], [F[0] + 1.8, 2.0, F[1] + 6.6], push=0.1, fov=42, hh=0.2), vfx=[FLOSSIE()])
+S("watching", 253, "lane", LANE_G(), cam([F[0], 3.4, F[1]], [F[0] + 1.8, 3.6, F[1] + 6.6], push=0.1, fov=42, hh=0.2), vfx=[FLOSSIE()])
 S("wasright", 257, "kit", [A("grandma", *GR, -10, "touched", [(259, "wink")])], close_on(*GR, -10, push=0.1, side=-1.2), vfx=[PIES], lights=[FACEKEY(*GR, c="#ffd8a8")])
 S("hasto", 260, "fairt", [A("me", *ME_F, -170, "worried", [(263, "determined")], look=[0, 0.2])], close_on(*ME_F, -170, push=0.15, side=1.2), lights=[FACEKEY(ME_F[0], ME_F[1] - 14)])
 

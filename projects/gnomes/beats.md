@@ -10,7 +10,7 @@
 | 4 | 3.40 | 0.67 | Mine has a | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | medium, push-in 20 % | — |
 | 5 | 4.07 | 1.20 | plastic flamingo. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 28 % | bell_pop |
 | 6 | 5.27 | 0.80 | And one day, | summerFair | DAY_FAIR | — | 48 gnome crowd, 26 gnome crowd, 26 gnome crowd, 14 gnome crowd | medium, push-in 26 %, shake | — |
-| 7 | 6.07 | 1.67 | that flamingo was all that stood | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 23 % | — |
+| 7 | 6.07 | 1.67 | that flamingo was all that stood | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 24 % | — |
 | 8 | 7.73 | 1.37 | between our town and | summerFair | DAY_FAIR | — | 48 gnome crowd, 26 gnome crowd, 26 gnome crowd, 14 gnome crowd | very wide, push-in 17 % | — |
 | 9 | 9.10 | 1.87 | a hundred angry gnomes. | summerFair | DAY_FAIR | bramgnome [grittedAngry → fuming] (swordRaise) | 24 gnome crowd | close-up, push-in 27 %, shake | — |
 | 10 | 10.97 | 1.93 | You see, gnomes sleep all day. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 45 % | — |
@@ -62,7 +62,7 @@
 | 56 | 74.33 | 1.27 | Gnomes don't sleep all day | gardenLane | NIGHT_MOODY | parksgnome [asleep → stern]; ozagnome [asleep → stern]; bramgnome [asleep → stern] | objects | close-up, push-in 24 % | — |
 | 57 | 75.60 | 1.03 | because they're lazy. | gardenLane | NIGHT_MOODY | parksgnome [stern → sternTalk]; ozagnome [stern → sternTalk]; bramgnome [stern → sternTalk] | objects | close-up | — |
 | 58 | 76.63 | 0.93 | They sleep because | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | wide, push-in 13 % | — |
-| 59 | 77.57 | 1.70 | somebody is standing watch. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 7 % | — |
+| 59 | 77.57 | 1.70 | somebody is standing watch. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 6 % | — |
 | 60 | 79.27 | 1.03 | Grandma was right. | kitchen | INTERIOR_SUNBEAM | grandma [touched → wink] | objects | close-up, push-in 13 % | — |
 | 61 | 80.30 | 1.70 | Somebody has to stand watch. | summerFair | DAY_FAIR | me [worried → determined] | — | close-up, push-in 23 % | — |
 | 62 | 82.00 | 1.50 | I climbed onto the fountain. | summerFair | DAY_FAIR | me [determined → stern] (climbUp) | 29 gnome crowd, 16 gnome crowd, 16 gnome crowd, 8 gnome crowd, objects | medium, push-in 16 % | — |

@@ -1,4 +1,4 @@
-// Two sets for "gnomes" (2026-12-07), kept for later videos:
+﻿// Two sets for "gnomes" (2026-12-07), kept for later videos:
 //
 // gardenLane: a curving lane of cottages with front lawns, low picket fences, flower beds and stone garden paths, and a
 //   garden gnome ornament in every garden, all of them turned to face one spot: the hero's garden (Flossie's spot, FLOSSIE
@@ -156,6 +156,25 @@ const hedge = (p: THREE.Object3D, x: number, z: number, len: number, ry: number)
   const g = grp(p, x, z, ry); box(g, len, 1.8, 1.2, M("#3a7a32", 0.95), 0, 0, 0);
   for (let i = 0; i < len / 0.8; i++) S(g, 0.45, M(i % 2 ? "#4a8a3a" : "#357030", 0.95), -len / 2 + 0.4 + i * 0.8, 1.75, 0);
 };
+/** 3D lawn detail (2026-12-07, gnomes storyboard detail 40/100: flat lawns read as plain green): grass tufts, clover
+ *  and daisies scattered over [x0,x1] x [z0,z1] at `per` per square stud, except where skip(x, z) */
+const lawnDetail = (scene: THREE.Object3D, x0: number, x1: number, z0: number, z1: number, per: number, base: string, r: () => number, skip: (x: number, z: number) => boolean) => {
+  const n = Math.floor((x1 - x0) * (z1 - z0) * per), Mx = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), c = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
+  const blade = new THREE.ConeGeometry(0.09, 0.55, 3); blade.translate(0, 0.27, 0);
+  const tuft = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ roughness: 0.9 }), n * 3);
+  const dots = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.11, 0), new THREE.MeshStandardMaterial({ roughness: 0.7 }), n);
+  let k = 0, d = 0;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (skip(x, z)) continue;
+    const tone = 0.7 + r() * 0.6;
+    for (let b = 0; b < 3; b++) {   // a tuft: three blades leaning out
+      Q.setFromAxisAngle(V.set(r() - 0.5, 0, r() - 0.5).normalize(), 0.15 + r() * 0.35).multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * 6.3));
+      const s = 0.7 + r() * 0.8; Mx.compose(V.set(x + (r() - 0.5) * 0.3, 0, z + (r() - 0.5) * 0.3), Q, Sc.set(s, s, s)); tuft.setMatrixAt(k, Mx); tuft.setColorAt(k++, c.set(base).multiplyScalar(tone * (0.85 + b * 0.12)));
+    }
+    if (r() < 0.35) { const col = r() < 0.55 ? "#f6f4ee" : r() < 0.6 ? "#f2d23a" : "#c890e0"; Mx.makeTranslation(x + 0.2, 0.1 + r() * 0.15, z - 0.1); dots.setMatrixAt(d, Mx); dots.setColorAt(d++, c.set(col)); }
+  }
+  tuft.count = k; dots.count = d; tuft.receiveShadow = dots.receiveShadow = true; scene.add(tuft, dots);
+};
 
 // ---------------------------------------------------------------- garden lane
 export type GardenLaneParams = { seed?: number; gnomes?: "asleep" | "awake" | "none"; noGnome?: (number | string)[]; night?: boolean };
@@ -163,6 +182,7 @@ export const buildGardenLane = (scene: THREE.Scene, p: GardenLaneParams) => {
   mats.clear();
   const r = rng(p.seed ?? 53), night = !!p.night, eyes = p.gnomes === "awake" ? "awake" : "asleep";
   bigGround(scene, new THREE.MeshStandardMaterial({ map: grassTex("#5a9a3a", 7, 120), roughness: 0.95 }));
+  lawnDetail(scene, -75, 75, -32, 45, 2.2, "#5a9a3a", rng((p.seed ?? 53) + 1), (x, z) => Math.abs(z - laneZ(x)) < 7.6 || Math.abs(((x + 8.5) % 17 + 17) % 17 - 8.5 - 0.25) < 1.3);   // not on the road or the stone garden paths
   // the lane: a bent strip with kerbs and pavements
   const strip = (w: number, y: number, m: THREE.Material, off = 0) => {
     const geo = new THREE.PlaneGeometry(240, w, 120, 1); geo.rotateX(-Math.PI / 2);
@@ -249,6 +269,7 @@ export const buildSummerFair = (scene: THREE.Scene, p: SummerFairParams) => {
   mats.clear();
   const r = rng(p.seed ?? 61);
   bigGround(scene, new THREE.MeshStandardMaterial({ map: grassTex("#62a83e", 9, 110), roughness: 0.95 }));
+  lawnDetail(scene, -48, 48, -48, 48, 2.2, "#62a83e", rng((p.seed ?? 61) + 1), (x, z) => Math.hypot(x, z) < 13.2 || Math.abs(x) < 2.7 || Math.abs(z) < 2.7);
   // gravel: a ring round the fountain and four paths out to the edges
   const gm = (rep: [number, number]) => new THREE.MeshStandardMaterial({ map: gravelTex("#d8c8a0", 13, rep), roughness: 0.95 });
   const ring = new THREE.Mesh(new THREE.RingGeometry(5.8, 13, 48), gm([6, 6])); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; ring.receiveShadow = true; scene.add(ring);

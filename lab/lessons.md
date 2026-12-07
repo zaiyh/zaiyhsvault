@@ -364,6 +364,15 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (gnomes, stage 5, 2026-12-07)
+- **Lawns need 3D detail** (storyboard detail 40 -> 47): a grass texture blurs to flat green at camera distance. New sets
+  call `lawnDetail` (gnomeTown.ts: instanced grass tufts, clover, daisies; skip roads, gravel and stone paths). Glossy
+  props (gnomes, Flossie) and night close-ups are the plainest frames: give close-ups a house or fence behind, not sky.
+- **Scaled actors:** spacing_check.py scales footprints by actor `scale` (gnomes 0.45 were all "overlapping").
+- **zaiyh's beat sheet** (projects/gnomes/notes.md): match cut prop -> hero; a wobble before a fall; total silence (no
+  snaps, no sound) after the turning point; a callback shot reuses the original's framing; a signature sound returns
+  very quietly in the callback, otherwise only at intro and pay-off.
+
 ## Built in (gnomes, stage 4, 2026-12-07)
 - **Clothing detail and shading, third pass** (zaiyh: "looks way better"): clothing textures draw at 2x (outfits.ts `tex`,
   not the head), every garment gets woven threads and compression wrinkles (elbows, knees, cuffs, hems, waist, under the
