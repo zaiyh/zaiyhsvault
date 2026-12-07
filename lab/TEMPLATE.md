@@ -12,6 +12,8 @@ the length is decided per video (no forced 50-60 s cut). Check every point at th
   terms: "In this town, brave kids get wolves... but I got THIS. A tiny pink pig!"). Frame 0 stays an event (template rules below).
 - The hero's odd thing gets a signature sound on every reveal (pig-pet v8: `pig_oink` 0 + `bell_pop` -4).
 - Someone who has never seen the channel must want the next 5 s: no setup before the premise.
+- Four-beat opening (pig-pet v8 review): premise 0-2 s, contrast 2-4 s, the hero's odd thing by 3-4 s, a true curiosity
+  line at 6-8 s; the first story development by 8-10 s. The coda pays off the opening and adds nothing new.
 **Retention (goal 9/10)**
 - Story shape: setup (what everyone else gets) -> problem (what the hero got, what they want, what stops them) -> a
   surprise around the middle -> higher stakes -> payoff that answers the opening's question and stays about the hero's thing.

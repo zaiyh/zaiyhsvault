@@ -7,6 +7,14 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From an outside review of pig-pet v8 (ChatGPT, given by zaiyh, 2026-12-07; lab/reports/pig-pet_v8_chatgpt.md):
+- **Opening in four beats:** premise 0-2 s, contrast 2-4 s, the hero's odd thing by 3-4 s (in words and on screen),
+  then a curiosity line at 6-8 s that is true to the story ("And one day, that tiny sneeze had to stop a storm.").
+  This outranks the samples' "You see," in the first 8 % (script_check flags it; ignore that CHECK). pig-pet: 15 s.
+- **First major story development by 8-10 s;** the intro after it stays short.
+- **Middle (35-50 s): cut any shot that adds no information or laugh;** comedy beats get one shot each, never stretched.
+- **The last 10 s pay off the opening;** no new material in the coda (pig-pet's grandma photo read as a new story).
+
 - **Swing between a good and a bad feeling at least every 6 s** (zaiyh, 2026-12-07, from a retention study). Built into
   `story_kit.py` (`swing()`, run by `k.write`; 12 new faces in faces.ts, see `lab/TEMPLATE.md`). Evidence: pig-pet v8
   is almost all good faces, with stretches of 9.6, 9.7, 21.7 and 13.4 s without a flip. On spiky or fringe hair the
