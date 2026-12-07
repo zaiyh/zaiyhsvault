@@ -4,6 +4,75 @@
   "type": "pop_c"
  },
  {
+  "t": 0,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 1.0733333333333335,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 3.0066666666666664,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 3.1666666666666665,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 4.380000000000001,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
+  "t": 5.9,
+  "type": "wind_gust",
+  "gain": -16
+ },
+ {
+  "t": 8.1,
+  "type": "crowd_panic",
+  "dur": 3.3,
+  "gain": -19
+ },
+ {
+  "t": 8.1,
+  "type": "hail",
+  "dur": 3.3,
+  "gain": -11
+ },
+ {
+  "t": 11.646666666666667,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
+  "t": 12.746666666666668,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
+  "t": 15.033333333333333,
+  "type": "forest_birds",
+  "dur": 5.67,
+  "gain": -18
+ },
+ {
+  "t": 15.64,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 15.8,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 16.4,
+  "type": "crowd_cheer",
+  "gain": -8
+ },
+ {
   "t": 17.433333333333334,
   "type": "whoosh_air"
  },
@@ -25,12 +94,22 @@
   "type": "whoosh_short"
  },
  {
+  "t": 22.44,
+  "type": "sneeze_big"
+ },
+ {
   "t": 24.266666666666666,
   "type": "whoosh_air"
  },
  {
   "t": 24.833333333333332,
   "type": "pop_c"
+ },
+ {
+  "t": 25.466666666666665,
+  "type": "rain_heavy",
+  "dur": 3.6,
+  "gain": -12
  },
  {
   "t": 27.733333333333334,
@@ -59,8 +138,69 @@
   "type": "whoosh_air"
  },
  {
+  "t": 32.8,
+  "type": "night_market",
+  "dur": 9.23,
+  "gain": -17
+ },
+ {
   "t": 35.7,
   "type": "pop_b"
+ },
+ {
+  "t": 39.90666666666667,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 39.940000000000005,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 39.973333333333336,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 40.57333333333334,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 40.60666666666667,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 42.03333333333333,
+  "type": "crowd_panic",
+  "dur": 50.63,
+  "gain": -19
+ },
+ {
+  "t": 42.03333333333333,
+  "type": "hail",
+  "dur": 50.63,
+  "gain": -11
+ },
+ {
+  "t": 44.13333333333333,
+  "type": "thunder",
+  "gain": -2
+ },
+ {
+  "t": 46.06666666666667,
+  "type": "sail_flap",
+  "gain": -6
+ },
+ {
+  "t": 47.940000000000005,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 48.26666666666667,
+  "type": "wind_gust",
+  "gain": -4
+ },
+ {
+  "t": 48.40666666666667,
+  "type": "sneeze_big"
  },
  {
   "t": 51.166666666666664,
@@ -69,6 +209,54 @@
  {
   "t": 51.733333333333334,
   "type": "whoosh_air"
+ },
+ {
+  "t": 54.10666666666667,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 54.266666666666666,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 54.60666666666667,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 54.766666666666666,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 56.03333333333333,
+  "type": "crowd_cheer",
+  "gain": -6
+ },
+ {
+  "t": 57.4,
+  "type": "thunder",
+  "gain": -2
+ },
+ {
+  "t": 58.86666666666667,
+  "type": "brass_band",
+  "dur": 0.9,
+  "gain": -8
+ },
+ {
+  "t": 59.67333333333334,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 62.169999999999995,
+  "type": "metal_clatter",
+  "gain": -6
+ },
+ {
+  "t": 62.57,
+  "type": "metal_clatter",
+  "gain": -9
  },
  {
   "t": 65.56666666666666,
@@ -87,6 +275,29 @@
   "type": "pop_b"
  },
  {
+  "t": 71.04,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 71.14,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 71.2,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 71.3,
+  "type": "thunder",
+  "gain": -3
+ },
+ {
+  "t": 72.44666666666667,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
   "t": 73.5,
   "type": "pop_c"
  },
@@ -103,8 +314,18 @@
   "type": "whoosh_quick"
  },
  {
+  "t": 77.18,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
   "t": 78.5,
   "type": "pop_soft_in"
+ },
+ {
+  "t": 79.44666666666667,
+  "type": "sneeze_tiny",
+  "gain": -3
  },
  {
   "t": 80.9,
@@ -119,6 +340,11 @@
   "type": "pop_soft"
  },
  {
+  "t": 88.44666666666667,
+  "type": "sneeze_tiny",
+  "gain": -3
+ },
+ {
   "t": 90.13333333333334,
   "type": "pop_soft_in"
  },
@@ -130,6 +356,14 @@
  {
   "t": 98.83333333333333,
   "type": "pop_b"
+ },
+ {
+  "t": 99.27333333333334,
+  "type": "sneeze_big"
+ },
+ {
+  "t": 100.80666666666667,
+  "type": "sneeze_big"
  },
  {
   "t": 101.8,

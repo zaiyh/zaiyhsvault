@@ -81,3 +81,10 @@ How to place them:
 | `wheel_spin` | 1.5 s | single event | Ratchet Wrench Avg Speed Multiple |
 | `vomit` | 0.58 s | single event | Gagging / Vomit / Throwing up |
 | `telescope_clang` | 1.0 s | single event | ANI Big Pipe Hit |
+| `sneeze_big` | 1.5 s | single event (peak at 0.16 s: lead 0.16) | Man Sneezing Sneeze |
+| `sneeze_small` | 1.0 s | single event | Man Sneezing Sneeze 2 |
+| `sneeze_tiny` | 0.69 s | single event (sneeze_small pitched up x1.45, -3 dB; a kid's tiny achoo) | made from sneeze_small |
+| `wind_gust` | 2.5 s | single event (swells to its peak at 1.37 s) | Strong Wind Sound Scape |
+| `hail` | 23.6 s | background layer (give it `dur`) | Rain and hail fall on ground - Close Up |
+| `brass_band` | 5.7 s | background layer (give it `dur`) | army-band-1 |
+| `metal_clatter` | 1.2 s | single event (peak at 0.63 s) | Metal Clatter 2.wav |

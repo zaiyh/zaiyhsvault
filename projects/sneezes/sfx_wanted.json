@@ -1,0 +1,10 @@
+[
+ {"name": "sneeze_small", "query": "sneeze", "kind": "oneshot", "min": 0.2, "max": 3, "keep": 1.0, "avoid": ["cough", "music"]},
+ {"name": "sneeze_big", "query": "sneezing", "kind": "oneshot", "min": 0.3, "max": 4, "keep": 1.5, "avoid": ["cough", "music"]},
+ {"name": "wind_gust", "query": "wind gust strong", "kind": "oneshot", "min": 1, "max": 20, "keep": 2.5, "avoid": ["music"]},
+ {"name": "hail", "query": "hail storm falling", "kind": "loop", "min": 3, "max": 60, "keep": 20, "avoid": ["music"]},
+ {"name": "brass_band", "query": "brass band marching", "kind": "loop", "min": 3, "max": 60, "keep": 10},
+ {"name": "fair_crowd", "query": "crowd ambience outdoor", "kind": "loop", "min": 5, "max": 120, "keep": 20, "avoid": ["music"]},
+ {"name": "metal_clatter", "query": "metal clatter", "kind": "oneshot", "min": 0.3, "max": 4, "keep": 1.2}
+]
+

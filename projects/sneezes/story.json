@@ -216,6 +216,12 @@
     {
      "type": "pop_c",
      "word": 0
+    },
+    {
+     "type": "sneeze_big",
+     "at": 4,
+     "lead": 0.16,
+     "gain": 0
     }
    ]
   },
@@ -411,7 +417,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 10,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "03_thunder",
@@ -862,7 +876,20 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 28,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 28,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "04_butme",
@@ -1085,7 +1112,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_tiny",
+     "at": 14,
+     "lead": 0.02,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "05_breeze",
@@ -1251,7 +1286,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "wind_gust",
+     "at": 0,
+     "gain": -16
+    }
+   ]
   },
   {
    "id": "06_hamster",
@@ -2593,7 +2635,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "crowd_panic",
+     "at": 0,
+     "dur": 3.3,
+     "gain": -19
+    },
+    {
+     "type": "hail",
+     "at": 0,
+     "dur": 3.3,
+     "gain": -11
+    }
+   ]
   },
   {
    "id": "08_stopstorm",
@@ -3491,7 +3547,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_tiny",
+     "at": 8,
+     "lead": 0.02,
+     "gain": -3
+    },
+    {
+     "type": "sneeze_tiny",
+     "at": 41,
+     "lead": 0.02,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "10_tiny",
@@ -4143,7 +4213,26 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 23,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 23,
+     "gain": -3
+    },
+    {
+     "type": "forest_birds",
+     "at": 0,
+     "dur": 5.67,
+     "gain": -18
+    }
+   ]
   },
   {
    "id": "12_claps",
@@ -4278,7 +4367,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "gain": -8
+    }
+   ]
   },
   {
    "id": "13_callsme",
@@ -5027,7 +5123,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 15,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "17_weird",
@@ -5547,7 +5651,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "at": 0,
+     "dur": 3.6,
+     "gain": -12
+    }
+   ]
   },
   {
    "id": "19_patch",
@@ -10617,6 +10729,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "night_market",
+     "at": 0,
+     "dur": 9.23,
+     "gain": -17
     }
    ],
    "cine": {
@@ -24073,7 +24191,27 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 6,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "sneeze_big",
+     "at": 8,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "sneeze_big",
+     "at": 7,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "30_atonce",
@@ -24651,7 +24789,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 0,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "sneeze_big",
+     "at": 1,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "31_blackcloud",
@@ -25393,6 +25545,20 @@
      "facing": 0,
      "mood": "worried",
      "seed": 15
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_panic",
+     "at": 0,
+     "dur": 50.63,
+     "gain": -19
+    },
+    {
+     "type": "hail",
+     "at": 0,
+     "dur": 50.63,
+     "gain": -11
     }
    ]
   },
@@ -27220,7 +27386,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0,
+     "gain": -2
+    }
+   ]
   },
   {
    "id": "34_hail",
@@ -28797,7 +28970,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sail_flap",
+     "at": 4,
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "36_jettwind",
@@ -29347,7 +29527,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 14,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "37_giantwind",
@@ -30028,7 +30216,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 0,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "wind_gust",
+     "at": 0,
+     "lead": 0.3,
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "38_worked",
@@ -31866,7 +32068,20 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 14,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 14,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "41_thunderback",
@@ -32777,7 +32992,20 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 0,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 0,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "42_cheered",
@@ -33325,7 +33553,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "43_louder",
@@ -34747,7 +34982,14 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "thunder",
+     "at": 0,
+     "gain": -2
+    }
+   ]
   },
   {
    "id": "44_band",
@@ -35492,7 +35734,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "brass_band",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
   },
   {
    "id": "45_bandsneeze",
@@ -36452,7 +36702,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 2,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "46_raining",
@@ -37658,7 +37916,21 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "metal_clatter",
+     "at": 4,
+     "lead": 0.63,
+     "gain": -6
+    },
+    {
+     "type": "metal_clatter",
+     "at": 16,
+     "lead": 0.63,
+     "gain": -9
+    }
+   ]
   },
   {
    "id": "48_middle",
@@ -42871,7 +43143,31 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 6,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 6,
+     "gain": -3
+    },
+    {
+     "type": "sneeze_big",
+     "at": 9,
+     "lead": 0.16,
+     "gain": 0
+    },
+    {
+     "type": "thunder",
+     "at": 9,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "55_takeitback",
@@ -43612,6 +43908,12 @@
     {
      "type": "pop_c",
      "word": 214
+    },
+    {
+     "type": "sneeze_tiny",
+     "at": 0,
+     "lead": 0.02,
+     "gain": -3
     }
    ],
    "cine": {
@@ -45528,7 +45830,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_tiny",
+     "at": 8,
+     "lead": 0.02,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "59_hole",
@@ -46899,7 +47209,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_tiny",
+     "at": 2,
+     "lead": 0.02,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "61_bigger",
@@ -52187,7 +52505,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_tiny",
+     "at": 2,
+     "lead": 0.02,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "68_choo2",
@@ -55983,7 +56309,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 8,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "77_likes",
@@ -56309,7 +56643,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "sneeze_big",
+     "at": 6,
+     "lead": 0.16,
+     "gain": 0
+    }
+   ]
   },
   {
    "id": "78_stillcalls",

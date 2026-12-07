@@ -704,5 +704,71 @@
   "kind": "loop",
   "seconds": 12.78,
   "check": "loudness spread 2.0 dB"
+ },
+ "wind_gust": {
+  "title": "Strong Wind Sound Scape",
+  "creator": "rentless",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/rentless/sounds/567887",
+  "source": "freesound",
+  "query": "wind gust strong",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 12 dB above the quiet parts, at 0.04 s"
+ },
+ "hail": {
+  "title": "Rain and hail fall on ground - Close Up",
+  "creator": "khenshom",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/khenshom/sounds/503280",
+  "source": "freesound",
+  "query": "hail storm falling",
+  "kind": "loop",
+  "seconds": 23.57,
+  "check": "loudness spread 0.6 dB"
+ },
+ "brass_band": {
+  "title": "244429__milton__army-band-1_mono.wav",
+  "creator": "brote",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/brote/sounds/255782",
+  "source": "freesound",
+  "query": "brass band marching",
+  "kind": "loop",
+  "seconds": 5.68,
+  "check": "loudness spread 1.1 dB"
+ },
+ "sneeze_small": {
+  "title": "Man Sneezing Sneeze 2",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383786",
+  "source": "freesound",
+  "query": "sneeze",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 96 dB above the quiet parts, at 1.51 s"
+ },
+ "sneeze_big": {
+  "title": "Man Sneezing Sneeze",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383785",
+  "source": "freesound",
+  "query": "sneezing",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 105 dB above the quiet parts, at 1.02 s"
+ },
+ "metal_clatter": {
+  "title": "Metal Clatter 2.wav",
+  "creator": "jawbutch",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jawbutch/sounds/344420",
+  "source": "freesound",
+  "query": "metal clatter",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 52 dB above the quiet parts, at 0.25 s"
  }
 }

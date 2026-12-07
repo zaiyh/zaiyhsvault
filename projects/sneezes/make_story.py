@@ -10,7 +10,7 @@ for "a hole in the cloud", reappears for "closed it". A low layer (y 28) for gro
 tower ledge (y 30). Behind the high layer a glowing pale-blue disc is the clear sky the hole shows.
 New for this video (engine): objects kite, pepperShaker, bandTrumpet, tissue; clips sneezeKid, playTrumpet, shakeItem.
 """
-import os, sys, math, random
+import os, sys, math, random, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 from story_kit import Kit, YAW, IMPACT, DOF, FACEKEY
@@ -421,5 +421,39 @@ k.snap("thunderhit", 133, a=0, sound=None); k.snap("dry", 193, a=0.3, sound=None
 k.energy(skip={"weather", "tiny", "claps", "wherever", "patch", "fair", "sun", "kites", "town", "blackcloud", "rolled", "kitesrip", "giantwind", "worked", "spinning",
                "thunderback", "cheered", "louder", "band", "bandsneeze", "raining", "middle", "bluepatch", "bigmake", "ranup", "hole", "bigger", "closed", "jettstairs",
                "choo1", "choo2", "choo3", "forty2", "sunout", "stood", "handed", "anyweather", "carries", "oneday", "stopstorm", "lightning"})
+
+# ---- sound pass (stage 6): story-world sounds by rule from what is on screen; the pack's pops and whooshes are placed above
+THUNDERY = {"thunder", "lightning", "mayorsneeze", "thunderback", "bigmake"}
+for s in k.shots:
+    seen = set()
+    for a in s["actors"]:
+        for c in a.get("clips", []):
+            if c["clip"] != "sneezeKid": continue
+            f = c["at"] + 14   # sneezeKid's CHOO frame
+            if c["clip"] != "sneezeKid" or f < 0 or f >= k.D(s["cue"]) or f in seen: continue
+            seen.add(f); tiny = a["character"] == "tissue"
+            s.setdefault("sfx", []).append({"type": "sneeze_tiny" if tiny else "sneeze_big", "at": f, "lead": 0.02 if tiny else 0.16, "gain": -3 if tiny else 0})
+            if s["id"].split("_", 1)[1] in THUNDERY: s["sfx"].append({"type": "thunder", "at": f, "gain": -3})
+
+def layer(pred, snd, gain):   # one looped bed over each run of consecutive shots that match
+    run = None
+    for s in k.shots + [None]:
+        if s is not None and pred(s):
+            run = run or [s, 0]; run[1] += k.D(s["cue"])
+        elif run:
+            run[0].setdefault("sfx", []).append({"type": snd, "at": 0, "dur": round(run[1] / 30, 2), "gain": gain}); run = None
+rains = lambda s: [v for v in s.get("vfx", []) if v.get("type") == "rain"]
+STORMY = lambda s: s["set"] == "fairSquare" and s["look"] == "RAIN_OVERCAST"
+layer(lambda s: rains(s) and not STORMY(s), "rain_heavy", -12)
+layer(lambda s: s["set"] == "fairSquare" and s["look"] == "DAY_FAIR", "night_market", -17)
+layer(lambda s: s["set"] == "park", "forest_birds", -18)
+layer(STORMY, "crowd_panic", -19)
+layer(STORMY, "hail", -11)
+for name, items in {"thunderhit": [{"type": "thunder", "at": 0, "gain": -2}], "louder": [{"type": "thunder", "at": 0, "gain": -2}],
+                    "giantwind": [{"type": "wind_gust", "at": 0, "lead": 0.3, "gain": -4}], "breeze": [{"type": "wind_gust", "at": 0, "gain": -16}],
+                    "claps": [{"type": "crowd_cheer", "at": 0, "gain": -8}], "cheered": [{"type": "crowd_cheer", "at": 0, "gain": -6}],
+                    "band": [{"type": "brass_band", "at": 0, "dur": "shot", "gain": -8}], "kitesrip": [{"type": "sail_flap", "at": 4, "gain": -6}],
+                    "trumpets": [{"type": "metal_clatter", "at": 4, "lead": 0.63, "gain": -6}, {"type": "metal_clatter", "at": 16, "lead": 0.63, "gain": -9}]}.items():
+    k.add_sfx(name, *items)
 
 k.write(audio="audio/sneezes.wav", names=["Tissue", "Jett", "Grandpa"])   # no cold open: the voice starts on frame 0 (zaiyh)
