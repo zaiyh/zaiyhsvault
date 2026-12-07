@@ -13,10 +13,13 @@ provisional, scenes 8, story 7.5, captions 8, editing 7.5, ending 7; full notes 
   for everyone, a pig for me) lands late. Flash the pig inside the first 3 s, and write the contrast into the first line.
 - **Give the hero's first appearance its own sound** (a signature sting on the pig reveal), plus small impacts on surprises.
 - **Watch the mix peaks.** v7 peaks at 0 dBFS (mean about -11.5): limit the final mix to about -1 dBFS.
-- **Aim for 50-60 s.** 80 s holds the story but sags; cut shots that repeat a place or a framing, and put a new question
-  every 5-8 s ("Grandma had one rule.").
-- **Key-word captions** (its idea, not yet asked): PIG / WOLVES / RULE in a colour, slightly larger as spoken. Captions
-  are zaiyh's template choice: ask first.
+- **Length is decided per video, not forced to 50-60 s** (zaiyh, 2026-12-07). Keep it tight anyway: cut shots that
+  repeat a place or a framing, and put a new question every 5-8 s ("Grandma had one rule.").
+- **Key-word captions: approved for the next video** (zaiyh, 2026-12-07: "do everything they said"). The story's key
+  words (pig-pet's would be PIG / WOLVES / RULE) in a colour, slightly larger as spoken.
+
+**Next video: apply the whole v7 review, focus on the opening and retention** (zaiyh, 2026-12-07; checklist in
+`lab/TEMPLATE.md` "Opening and retention"). pig-pet itself stays as v8; no new script for it.
 
 From an outside review of pig-pet v5 (ChatGPT, given by zaiyh, 2026-12-06: overall 76; retention 72, audio 75
 provisional because it could not hear the track, visuals 84, pacing 74, story 75). It agrees with the measured score:

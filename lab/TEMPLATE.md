@@ -4,6 +4,27 @@ Every new short starts from this. Reference videos: Cars v2 (`renders/cars_v2.mp
 and Mirror draft 16 (`renders/mirror_draft16.mp4`), both on branch `renders/shadows-draft1`. The engine that made them
 is on `claude/cars-recut` (Mirror's mirrors/shadows/stairs plus video 5's car driving, fluid motion and idle life).
 
+## Opening and retention (zaiyh, 2026-12-07: the focus of the next video)
+From ChatGPT's review of pig-pet v7 (hook 6, retention 7; `lab/reports/pig-pet_v7_chatgpt.md`). zaiyh: do all of it;
+the length is decided per video (no forced 50-60 s cut). Check every point at the script stage and again on the storyboard.
+**Opening (goal 9/10)**
+- The first line states the premise as a contrast, and the hero's odd thing is on screen by 2-3 s (shape of it, pig-pet
+  terms: "In this town, brave kids get wolves... but I got THIS. A tiny pink pig!"). Frame 0 stays an event (template rules below).
+- The hero's odd thing gets a signature sound on every reveal (pig-pet v8: `pig_oink` 0 + `bell_pop` -4).
+- Someone who has never seen the channel must want the next 5 s: no setup before the premise.
+**Retention (goal 9/10)**
+- Story shape: setup (what everyone else gets) -> problem (what the hero got, what they want, what stops them) -> a
+  surprise around the middle -> higher stakes -> payoff that answers the opening's question and stays about the hero's thing.
+- An open question every 5-8 s in the script ("But there was one problem...", "Grandma had one rule.").
+- A visual change every 2-4 s (cut, snap zoom, reaction close-up, reveal); fast cuts in the action, a slightly longer
+  hold where the viewer must understand something.
+- No repeated shots: each place, framing and prop (the cake) appears again only if it moves the story.
+- Bigger surprises: a reacting face in close-up with a snap zoom and an impact sound; wides to open a place, tight on the moment.
+- The ending connects back to the opening.
+**Captions and sound**
+- Key words in a colour and slightly larger as spoken (approved); keep captions in sync, off faces, no awkward breaks.
+- Narration always on top; small impacts on surprises; no long stretch without a sound change; peaks at -1 dBFS (mix_audio.py does it).
+
 **Updated 2026-12-06 (zaiyh): pig-pet v7 is the template now, the blueprint for every short going forward** (replaces
 Final Circle v6). `out/pig-pet_v7.mp4`, phone copy `renders/pig-pet_v7.mp4` on `renders/shadows-draft1` (276bff4),
 generator `projects/pig-pet/make_story.py` at commit fb2e43c; start a new project's generator from it. What it adds:
