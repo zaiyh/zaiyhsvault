@@ -173,8 +173,12 @@ const pattern = (g: CanvasRenderingContext2D, w: number, h: number, kind: string
   if (kind === "dots") { g.fillStyle = c2; for (let y = 0; y < h + 20; y += 0.1 * w) for (let x = ((y / (0.1 * w)) % 2) * 0.05 * w; x < w; x += 0.1 * w) { g.beginPath(); g.arc(x, y, 0.016 * w, 0, Math.PI * 2); g.fill(); } }
   if (kind === "gingham") { g.globalAlpha = 0.45; g.fillStyle = c2; for (let i = 0; i < 12; i++) { g.fillRect((i / 6) * w, 0, w / 12, h); g.fillRect(0, (i / 6) * h, w, h / 12); } g.globalAlpha = 1; }
   if (kind === "flowers") for (let y = 0.06 * h; y < h; y += 0.16 * h) for (let x = ((y / (0.16 * h)) % 2) * 0.08 * w + 0.04 * w; x < w; x += 0.16 * w) {
-    g.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(a) * 0.022 * w, y + Math.sin(a) * 0.022 * w, 0.016 * w, 0, Math.PI * 2); g.fill(); }
-    g.fillStyle = "#f2c83a"; g.beginPath(); g.arc(x, y, 0.012 * w, 0, Math.PI * 2); g.fill();
+    // 2026-12-07 (gnomes): petals with gaps, a contrasting centre and two leaves (the yellow centre on yellow petals read as blobs)
+    const r = 0.024 * w, spin = (x * 7 + y * 3) % 6;
+    g.fillStyle = DARK(0.3); for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * r * 1.5, y + r * 1.3, r * 0.75, r * 0.3, s * 0.6, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2 + spin; g.beginPath(); g.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.72, r * 0.42, a, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = shade(c2, 0.5); g.beginPath(); g.arc(x, y, r * 0.45, 0, Math.PI * 2); g.fill();
+    g.fillStyle = LIGHT(0.5); g.beginPath(); g.arc(x - r * 0.12, y - r * 0.12, r * 0.15, 0, Math.PI * 2); g.fill();
   }
 };
 const button = (g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) => {

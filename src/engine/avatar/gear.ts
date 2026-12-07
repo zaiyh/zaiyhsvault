@@ -21,7 +21,31 @@ const strap = (g: THREE.Object3D, m: THREE.Material, a: [number, number], b: [nu
   put(g, B(w, len, t), m, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z], [0, 0, Math.atan2(-dx, dy)]);
 };
 
-export const hoodUp = (def: CharacterDef) => (def.outfit.torso.kind === "hoodie" || def.outfit.torso.kind === "skeleton") && def.outfit.torso.hood === "up";
+/** apron cloth (1.5 x 2.6 studs): linen weave, piped and stitched edges, soft folds, gathered at the waist, shaded down */
+const apronTexCache = new Map<string, THREE.Texture>();
+const apronTex = (color: string) => {
+  let t = apronTexCache.get(color);
+  if (t) return t;
+  const W = 300, H = 520, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d")!, edge = darker(color, 0.68);
+  x.fillStyle = color; x.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 3) { x.fillStyle = "rgba(0,0,0,0.04)"; x.fillRect(0, y, W, 1); }
+  for (let u = 0; u < W; u += 3) { x.fillStyle = "rgba(255,255,255,0.03)"; x.fillRect(u, 0, 1, H); }
+  for (const [u, a] of [[0.22, 0.14], [0.5, 0.1], [0.76, 0.14]] as const) { // folds falling from the waist (u, strength)
+    const gd = x.createLinearGradient(u * W - 22, 0, u * W + 22, 0);
+    gd.addColorStop(0, "rgba(0,0,0,0)"); gd.addColorStop(0.45, `rgba(0,0,0,${a})`); gd.addColorStop(0.55, `rgba(255,255,255,${a * 0.7})`); gd.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = gd; x.fillRect(u * W - 22, 0.4 * H, 44, 0.6 * H);
+  }
+  for (let u = 8; u < W; u += 14) { x.fillStyle = "rgba(0,0,0,0.12)"; x.fillRect(u, 0.38 * H, 3, 0.05 * H); } // gathers at the waist
+  x.fillStyle = edge; x.fillRect(0, 0, W, 8); x.fillRect(0, 0, 8, H); x.fillRect(W - 8, 0, 8, H); x.fillRect(0, H - 14, W, 14); // piping
+  x.save(); x.setLineDash([7, 5]); x.strokeStyle = edge; x.lineWidth = 2; x.strokeRect(16, 16, W - 32, H - 40); x.restore();
+  const v = x.createLinearGradient(0, 0, 0, H); v.addColorStop(0, "rgba(255,255,255,0.08)"); v.addColorStop(0.35, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.26)");
+  x.fillStyle = v; x.fillRect(0, 0, W, H);
+  t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; apronTexCache.set(color, t);
+  return t;
+};
+
+export const hoodUp =(def: CharacterDef) => (def.outfit.torso.kind === "hoodie" || def.outfit.torso.kind === "skeleton") && def.outfit.torso.hood === "up";
 
 /** parts that sit on the torso */
 export const buildBodyGear = (def: CharacterDef) => {
@@ -143,10 +167,16 @@ export const buildBodyGear = (def: CharacterDef) => {
     for (const sx of [-1, 1]) put(g, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 12), cl, [sx * 0.62, 3.96, 0.53], [Math.PI / 2, 0, 0]);
     put(g, B(1.1, 0.04, 0.04), cl, [0, 3.93, 0.55]);
   }
-  if (gear.apron) {
-    const m = M(gear.apron, 0.9), d = M(darker(gear.apron, 0.8), 0.9);
+  if (gear.apron) { // 2026-12-07 (gnomes, zaiyh: Grandma's apron was a flat white panel): printed cloth, frilled hem, bow
+    const tx = apronTex(gear.apron), m = new THREE.MeshStandardMaterial({ map: tx, bumpMap: tx, bumpScale: 3, roughness: 0.9 });
+    const d = M(darker(gear.apron, 0.8), 0.9), trim = M(darker(gear.apron, 0.68), 0.85);
     put(g, B(1.5, 2.6, 0.05), m, [0, 2.55, 0.54]);                       // bib down over the thighs
+    for (let i = 0; i < 8; i++) put(g, B(0.2, 0.14, 0.07), i % 2 ? d : trim, [-0.66 + i * 0.19, 1.2, 0.56], [0, 0, (i % 2 ? 1 : -1) * 0.12]); // frill
     put(g, B(2.06, 0.12, 1.06), d, [0, 2.75, 0]);                        // waist tie
+    for (const sx of [-1, 1]) { // a bow at the back, ends hanging
+      put(g, B(0.34, 0.22, 0.1), d, [sx * 0.2, 2.78, -0.58], [0, 0, sx * 0.35]);
+      put(g, B(0.1, 0.5, 0.05), d, [sx * 0.12, 2.48, -0.56], [0, 0, sx * 0.15]);
+    }
     for (const sx of [-1, 1]) strap(g, d, [sx * 0.7, 3.85], [sx * 0.45, 4.05], 0.12, 0.3);
     put(g, B(0.9, 0.42, 0.04), d, [0, 2.2, 0.58]);                       // front pocket
     put(g, B(0.04, 0.42, 0.05), m, [0, 2.2, 0.6]);
@@ -403,9 +433,15 @@ const skirtCloth = (color: string, opts: { print?: string; color2?: string; plea
   const c2 = opts.color2 ?? "#f2efe8";
   if (opts.print === "dots") { x.fillStyle = c2; for (let y = 10; y < 256; y += 32) for (let u = (y / 32) % 2 ? 16 : 0; u < 512; u += 32) { x.beginPath(); x.arc(u, y, 5, 0, Math.PI * 2); x.fill(); } }
   if (opts.print === "gingham") { x.globalAlpha = 0.45; x.fillStyle = c2; for (let i = 0; i < 32; i++) { x.fillRect(i * 32, 0, 16, 256); } for (let i = 0; i < 16; i++) x.fillRect(0, i * 32, 512, 16); x.globalAlpha = 1; }
-  if (opts.print === "flowers") for (let y = 18; y < 256; y += 44) for (let u = (y / 44) % 2 ? 22 : 0; u < 512; u += 44) {
-    x.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; x.beginPath(); x.arc(u + Math.cos(a) * 6, y + Math.sin(a) * 6, 4.5, 0, Math.PI * 2); x.fill(); }
-    x.fillStyle = "#f2c83a"; x.beginPath(); x.arc(u, y, 3.5, 0, Math.PI * 2); x.fill();
+  // the skirt stretches this texture about 2.6x sideways round the hem, so flowers are drawn squeezed by SQ and packed closer
+  // (2026-12-07, gnomes: they read as wide yellow blobs); petals with gaps, a contrasting centre, two leaves
+  const SQ = 0.38;
+  if (opts.print === "flowers") for (let y = 18; y < 256; y += 44) for (let u = (y / 44) % 2 ? 9 : 0; u < 512; u += 18) {
+    x.save(); x.translate(u, y); x.scale(SQ, 1);
+    x.fillStyle = "rgba(0,0,0,0.3)"; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(s * 13, 11, 7, 2.8, s * 0.6, 0, Math.PI * 2); x.fill(); }
+    x.fillStyle = c2; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2 + (u + y) % 6; x.beginPath(); x.ellipse(Math.cos(a) * 8, Math.sin(a) * 8, 6, 3.6, a, 0, Math.PI * 2); x.fill(); }
+    x.fillStyle = darker(c2, 0.5); x.beginPath(); x.arc(0, 0, 3.8, 0, Math.PI * 2); x.fill();
+    x.restore();
   }
   const n = opts.pleats ?? 12;
   for (let i = 0; i < n; i++) { // a fold: dark on one side, light on the other
