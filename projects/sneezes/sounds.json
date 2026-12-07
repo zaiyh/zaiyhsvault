@@ -5,15 +5,18 @@
  },
  {
   "t": 0,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 1.0733333333333335,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 3.0066666666666664,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 3.1666666666666665,
@@ -60,7 +63,8 @@
  },
  {
   "t": 15.64,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 15.8,
@@ -95,7 +99,8 @@
  },
  {
   "t": 22.44,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 24.266666666666666,
@@ -149,23 +154,28 @@
  },
  {
   "t": 39.90666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 39.940000000000005,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 39.973333333333336,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 40.57333333333334,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 40.60666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 42.03333333333333,
@@ -191,7 +201,8 @@
  },
  {
   "t": 47.940000000000005,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 48.26666666666667,
@@ -200,7 +211,8 @@
  },
  {
   "t": 48.40666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 51.166666666666664,
@@ -212,7 +224,8 @@
  },
  {
   "t": 54.10666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 54.266666666666666,
@@ -221,7 +234,8 @@
  },
  {
   "t": 54.60666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 54.766666666666666,
@@ -246,7 +260,8 @@
  },
  {
   "t": 59.67333333333334,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 62.169999999999995,
@@ -276,11 +291,13 @@
  },
  {
   "t": 71.04,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 71.14,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 71.2,
@@ -359,11 +376,13 @@
  },
  {
   "t": 99.27333333333334,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 100.80666666666667,
-  "type": "sneeze_big"
+  "type": "sneeze_big",
+  "gain": -8
  },
  {
   "t": 101.8,

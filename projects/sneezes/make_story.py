@@ -432,7 +432,7 @@ for s in k.shots:
             f = c["at"] + 14   # sneezeKid's CHOO frame
             if c["clip"] != "sneezeKid" or f < 0 or f >= k.D(s["cue"]) or f in seen: continue
             seen.add(f); tiny = a["character"] == "tissue"
-            s.setdefault("sfx", []).append({"type": "sneeze_tiny" if tiny else "sneeze_big", "at": f, "lead": 0.02 if tiny else 0.16, "gain": -3 if tiny else 0})
+            s.setdefault("sfx", []).append({"type": "sneeze_tiny" if tiny else "sneeze_big", "at": f, "lead": 0.02 if tiny else 0.16, "gain": -3 if tiny else -8})   # zaiyh: the others' sneezes were too loud and got annoying
             if s["id"].split("_", 1)[1] in THUNDERY: s["sfx"].append({"type": "thunder", "at": f, "gain": -3})
 
 def layer(pred, snd, gain):   # one looped bed over each run of consecutive shots that match
