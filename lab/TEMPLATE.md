@@ -16,6 +16,11 @@ the length is decided per video (no forced 50-60 s cut). Check every point at th
 - Story shape: setup (what everyone else gets) -> problem (what the hero got, what they want, what stops them) -> a
   surprise around the middle -> higher stakes -> payoff that answers the opening's question and stays about the hero's thing.
 - An open question every 5-8 s in the script ("But there was one problem...", "Grandma had one rule.").
+- **Good/bad swing** (zaiyh, 2026-12-07, from a retention study): the feeling flips between good and bad at least every
+  6 s. Plan it in the script (a win, then a catch; a loss, then a glimmer) and show it on faces. `k.write` prints a
+  `feelings:` row (+ good, - bad, . neutral) and a CHECK for each stretch over 6 s; fix every CHECK before the storyboard.
+  New faces for it: good excited, relieved, hopeful, touched, triumphant, mischief; bad terrified, panicked, heartbroken,
+  betrayed, jealous, confused (`GOOD`/`BAD` in `scripts/story_kit.py`).
 - A visual change every 2-4 s (cut, snap zoom, reaction close-up, reveal); fast cuts in the action, a slightly longer
   hold where the viewer must understand something.
 - No repeated shots: each place, framing and prop (the cake) appears again only if it moves the story.

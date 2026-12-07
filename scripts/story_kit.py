@@ -19,7 +19,16 @@ PAIR = {"neutralTalk": "smug", "bigHappy": "laugh", "laugh": "bigHappy", "worrie
         "thinking": "suspicious", "suspicious": "thinking", "determined": "deadpan", "surprised": "shocked", "shocked": "surprised", "awkward": "sweatSmile",
         "sweatSmile": "awkward", "hollowShock": "scream", "scream": "hollowShock", "starstruck": "bigHappy", "mouthSmall": "blank", "angryTalk": "angryFrown",
         "angryFrown": "angryTalk", "fuming": "angryTalk", "dizzy": "disgust", "disgust": "dizzy", "wink": "smug", "stern": "sternTalk", "sternTalk": "stern",
-        "embarrassed": "sweatSmile", "grittedAngry": "fuming", "eyesClosedTalk": "squeeze", "squeeze": "eyesClosedTalk", "pout": "gloomy", "gloomy": "pout"}
+        "embarrassed": "sweatSmile", "grittedAngry": "fuming", "eyesClosedTalk": "squeeze", "squeeze": "eyesClosedTalk", "pout": "gloomy", "gloomy": "pout",
+        "excited": "starstruck", "relieved": "happyArcs", "hopeful": "dotSmile", "touched": "relieved", "triumphant": "proud", "mischief": "smug",
+        "terrified": "panicked", "panicked": "terrified", "heartbroken": "holdingTears", "betrayed": "angryFrown", "jealous": "pout", "confused": "thinking"}
+# Viewer-side feeling of each face, for the retention swing (zaiyh, 2026-12-07: a good and a bad feeling every few seconds).
+# Faces in neither set are neutral and do not count.
+GOOD = {"laugh", "bigHappy", "happyArcs", "dotSmile", "starstruck", "inLove", "wink", "cheeky", "grin", "catSmile", "proud", "smug",
+        "excited", "relieved", "hopeful", "touched", "triumphant", "mischief"}
+BAD = {"angryTalk", "angryFrown", "hollowShock", "worried", "disgust", "scream", "nervous", "grittedAngry", "crying", "sobbing", "holdingTears",
+       "pout", "gloomy", "fuming", "awkward", "embarrassed", "shocked", "dizzy", "squeeze", "terrified", "panicked", "heartbroken", "betrayed",
+       "jealous", "confused"}
 MOODS = {"calm": ["happyArcs", "dotSmile", "grin", "neutralTalk", "catSmile", "thinking", "smug", "proud"],
          "worried": ["worried", "nervous", "shocked", "surprised", "awkward", "sweatSmile", "suspicious", "hollowShock"],
          "stunned": ["blank", "hollowShock", "mouthSmall", "shocked", "surprised", "deadpan"],
@@ -168,8 +177,30 @@ class Kit:
             if name not in skip and name not in self.SNAPPED: self.snap(name, self.strongest(sh), a=0, sound=None)
             if name not in skip: sh["camera"]["handheld"] = {"ampDeg": max(hh, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 
+    @staticmethod
+    def feeling(sh):
+        """+1 good, -1 bad, 0 neutral: the faces of the shot's named actors, counted (crowds left out)"""
+        n = sum((f["v"] in GOOD) - (f["v"] in BAD) for a in sh["actors"] for f in a.get("faces", []))
+        return (n > 0) - (n < 0)
+
+    def swing(self, max_gap=6.0):
+        """retention check: print the shots' feelings and a CHECK for every stretch longer than max_gap s without a flip"""
+        last, since, row, out = 0, 0.0, [], []
+        for sh in self.shots:
+            v, t = self.feeling(sh), self.fr(sh["cue"]) / 30
+            row.append("+" if v > 0 else "-" if v < 0 else ".")
+            if v and v != last:
+                if last and t - since > max_gap: out.append(f"CHECK no good/bad flip for {t - since:.1f} s before {sh['id']}")
+                last, since = v, t
+        end = self.WT[-1]["end"]
+        if last and end - since > max_gap: out.append(f"CHECK no good/bad flip for {end - since:.1f} s at the end")
+        if not last: out.append("CHECK no shot has a good or bad face")
+        print("feelings:", "".join(row)); print("\n".join(out) or f"swing OK (a flip at least every {max_gap:g} s)")
+        return out
+
     def write(self, audio, names, **extra):   # extra: story keys such as coldOpen (see build-video.ts)
         assert self.CUES == self.cues, ([c for c in self.CUES if c not in self.cues], [c for c in self.cues if c not in self.CUES])
+        self.swing()
         story = {"audio": audio, "names": names, "endHoldFrames": self.end_hold, "shots": self.shots, **extra}
         json.dump(story, open(os.path.join(self.here, "story.json"), "w"), indent=1)
         json.dump(self.TOUCH, open(os.path.join(self.here, "touch_ok.json"), "w"), indent=1)

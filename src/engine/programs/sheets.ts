@@ -49,7 +49,7 @@ programs.add("sheet.faces", (e, props) => {
   const rows = Math.ceil(names.length / 6), cy = 4.55 - ((rows - 1) * 1.9) / 2;
   e.camera.fov = 30;
   e.camera.updateProjectionMatrix();
-  e.camera.position.set(0, cy, 17.5);
+  e.camera.position.set(0, cy, Math.max(17.5, (rows * 1.9 + 1.2) / (2 * Math.tan((15 * Math.PI) / 180)))); // back off so every row fits
   e.camera.lookAt(0, cy, 0);
   return () => {};
 });

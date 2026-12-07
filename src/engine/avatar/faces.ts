@@ -79,6 +79,20 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   // added 2026-12-05 ("pirate"): a hard, unsmiling resting face (the swordsman)
   stern: { eyes: "halfLid", brows: "flat", mouth: "dash" },
   sternTalk: { eyes: "halfLid", brows: "flat", mouth: "smallD" },
+  // added 2026-12-07 (retention: swing between good and bad feelings every few seconds, zaiyh). Good:
+  excited: { eyes: "wide", brows: "raised", mouth: "bigD", fx: ["sparkles"] },
+  relieved: { eyes: "closedWavy", brows: "worried", mouth: "smileU", fx: ["sweat"] },
+  hopeful: { eyes: "open", brows: "worried", mouth: "smileU", look: [0, -0.04] },
+  touched: { eyes: "teary", brows: "worried", mouth: "smileU", fx: ["blush"] },
+  triumphant: { eyes: "arcs", brows: "raised", mouth: "grin", fx: ["sparkles"] },
+  mischief: { eyes: "halfLid", brows: "angry", mouth: "grin" },
+  // bad:
+  terrified: { eyes: "wide", brows: "worried", mouth: "scream", fx: ["sweat"] },
+  panicked: { eyes: "wide", brows: "worried", mouth: "zigzag", fx: ["sweat"] },
+  heartbroken: { eyes: "teary", brows: "sad", mouth: "frown", fx: ["tears"] },
+  betrayed: { eyes: "wide", brows: "angry", mouth: "gasp" },
+  jealous: { eyes: "halfLid", brows: "angry", mouth: "pout", fx: ["gloom"], look: [0.04, 0] },
+  confused: { eyes: "open", brows: "skeptic", mouth: "wavy", look: [-0.03, -0.03] },
 };
 
 const INK = "#0b0b0b", TEAR = "#8fd0ff", TEAR_D = "#4aa4e8", PINK = "#e88aa0";

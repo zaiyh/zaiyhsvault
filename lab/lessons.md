@@ -7,6 +7,11 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+- **Swing between a good and a bad feeling at least every 6 s** (zaiyh, 2026-12-07, from a retention study). Built into
+  `story_kit.py` (`swing()`, run by `k.write`; 12 new faces in faces.ts, see `lab/TEMPLATE.md`). Evidence: pig-pet v8
+  is almost all good faces, with stretches of 9.6, 9.7, 21.7 and 13.4 s without a flip. On spiky or fringe hair the
+  brows hide under the hairline, so pick swing faces whose mouth or overlay carries the feeling there.
+
 From an outside review of pig-pet v7 (ChatGPT, given by zaiyh, 2026-12-07: overall 76; hook 6, retention 7, audio 7
 provisional, scenes 8, story 7.5, captions 8, editing 7.5, ending 7; full notes in lab/reports/pig-pet_v7_chatgpt.md):
 - **Show the hero's odd thing in the first 2-3 s.** Waffles first appears at 13.5 s (shot 11), so the premise (great pets
