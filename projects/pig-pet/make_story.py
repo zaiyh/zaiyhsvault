@@ -41,7 +41,7 @@ SCENES = {"party": dict(set="livingRoom", **IN), "gran": dict(set="grandmaRoom",
           "parkgold": dict(set="park", look="GOLDEN_HOUR", lookOverrides=GOLD)}
 CUES = [0, 3, 7, 11, 17, 21, 27, 32, 37, 40, 48, 54, 56, 59, 62, 65, 69, 74, 79, 84, 90, 93, 96, 101, 106, 111, 116, 118, 121, 126, 132,
         138, 144, 148, 152, 156, 161, 165, 168, 172, 177, 182, 188, 192, 195, 196, 199, 200, 203, 206, 212, 217, 220, 222, 228, 236, 240,
-        243, 248, 253, 259, 263, 269, 272]
+        243, 248, 253, 259, 263, 269]
 REST = {"kid": "neutralTalk", "kidparty": "bigHappy", "kidfrost": "sweatSmile", "grandma": "dotSmile", "rory": "smug", "roryfrost": "awkward",
         "mayor": "proud", "waffles": "happyArcs", "wafflesfrost": "bigHappy"}
 k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
@@ -374,18 +374,15 @@ S("newbench", 259, "parkgold", [A("mayor", NB[0] + 4.8, NB[1] + 3.0, -40, "proud
   cam([NB[0], 3.0, NB[1]], [NB[0] - 1, 5.5, NB[1] + 15.5], push=0.2, fov=50, whip=-5), vfx=[bench(*NB, bow=True)],
   crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}])
 # v6: the 2.7 s shot split; "Waffles a new bench" on Waffles' face lighting up
-S("newbench2", 263, "parkgold", [A("waffles", NB[0] - 3.6, NB[1] + 2.6, 50, "starstruck", [(266, "bigHappy")], clips=[("wag", -1)])],
-  pig_close(NB[0] - 3.6, NB[1] + 2.6, 50), crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
+WB = (NB[0], NB[1] + 3.0); WBY = YAW(NB, WB)   # Waffles in front of the bench, facing away from it, so it stands behind him; camera clear of the lamp post (5.2, -8)
+S("newbench2", 263, "parkgold", [A("waffles", *WB, WBY, "starstruck", [(266, "bigHappy")], clips=[("wag", -1)])],
+  pig_close(*WB, WBY), vfx=[bench(*NB, bow=True)], lights=[FACEKEY(*WB, y=-2)], crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
 d = D(269)
 S("eatsthat", 269, "parkgold", [A("waffles", NB[0] - 0.6, NB[1] + 1.4, 0, "bigHappy", [(271, "happyArcs"), (272, "catSmile")], clips=[("bark", -1)])],
   cam([NB[0] - 0.6, 1.5, NB[1] + 1.4], [NB[0] - 1.0, 3.6, NB[1] + 9.0], push=0.2, fov=48),
   vfx=[bench(*NB, bow=True, eaten={0: G(270), 1: G(270, 6), 2: G(271), 3: G(271, 6), 4: G(272), 5: G(272, 5), 6: G(272, 9), 7: G(272, 12), 8: G(272, 15)}, cue=269),
-       crumbs(269, 270, (NB[0] - 0.6, 1.9, NB[1]), col="#9a6a3a")], pop=271, touch=["waffles", "props"])   # eats that too
-# v6 loop ending: "too." on the opening's party cake, already bulging, so the end runs straight into frame 0 (outside review)
-LOOPWOB = [{"f": 0, "v": 1.5}] + [{"f": f, "v": v} for i in range(6) for f, v in ((8 + 7 * i, 1.5), (10 + 7 * i, 1.6 + 0.02 * i), (12 + 7 * i, 1.48))]
-S("loop", 272, "party", [A("kidparty", 1.1, -8.6, -8, "worried", [(272, "hollowShock")], look=[-0.1, -0.1])],
-  cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52), vfx=[TABLE(), PARTYCAKE(-0.7, -5.2, grow=LOOPWOB), BALLOONS],
-  lights=ROOM() + [FACEKEY(0.4, -7.5)], sfx=[{"type": "transition", "at": 0, "gain": -4}])
+       crumbs(269, 270, (NB[0] - 0.6, 1.9, NB[1]), col="#9a6a3a"), crumbs(269, 272, (NB[0], 2.5, NB[1]), col="#9a6a3a")], pop=272, touch=["waffles", "props"])   # eats that too
+# (v6 tried cutting "too." to the opening cake as a loop: it hid the punchline, zaiyh: "didn't look good")
 
 # ================================================================ energy pass (lab/lessons) and hook punches
 k.snap("world", 0, amt=0.15, a=0.3, sound="pop")      # frame 0 already moving
@@ -453,6 +450,6 @@ add_sfx("pulled", {"type": "whoosh_quick", "word": 229, "gain": -4}, {"type": "t
 add_sfx("thanks", {"type": "bell_pop", "word": 242, "gain": -6})
 add_sfx("newbench", {"type": "crowd_cheer", "at": 0, "dur": 2.6, "gain": -12})
 add_sfx("newbench2", {"type": WR + "riser_13", "word": 266, "lead": 2.67, "gain": 4}, {"type": "yay", "word": 265, "gain": -6})
-add_sfx("eatsthat", *[{"type": "chomp", "word": w, "gain": 0} for w in (270, 271)], {"type": "crunch", "word": 271, "gain": -8})
+add_sfx("eatsthat", *[{"type": "chomp", "word": w, "gain": 0} for w in (270, 271, 272)], {"type": "crunch", "word": 272, "gain": -8})
 
 k.write(audio="audio/pig-pet.wav", names=["Waffles", "Rory", "Grandma"])   # no cold open: the voice starts on frame 0 (zaiyh)

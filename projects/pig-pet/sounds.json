@@ -737,20 +737,19 @@
  },
  {
   "t": 78.7,
-  "type": "pop_soft_in"
- },
- {
-  "t": 78.7,
   "type": "chomp"
  },
  {
-  "t": 78.7,
-  "type": "crunch",
-  "gain": -8
+  "t": 78.9,
+  "type": "pop_soft_in"
  },
  {
   "t": 78.9,
-  "type": "transition",
-  "gain": -4
+  "type": "chomp"
+ },
+ {
+  "t": 78.9,
+  "type": "crunch",
+  "gain": -8
  }
 ]
