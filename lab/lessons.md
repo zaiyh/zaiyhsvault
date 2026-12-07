@@ -7,6 +7,17 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From sneezes (2026-12-07, final 72.3; lab/reports/sneezes.md):
+- **Supporting characters' one-shot sounds at about -8 dB** (zaiyh: the others' sneezes at 0 dB "got annoying"); only
+  the hero's signature sound sits near the voice. A sound repeated 10+ times in a video starts at -8.
+- **Glowing sky effects stay saturated:** the blue patch (PATCH / SKYHOLE in sneezes/make_story.py) blew out to a white
+  disk under bloom; keep sky blue below the bloom threshold (glow <= 0.6) and put a key light on the face under it.
+- **No near-black frames:** "closed it" and "a hole in the" read as dark blobs; a reveal in the sky needs the subject
+  (tower, sky hole) lit and framed, not the cloud's underside filling the frame.
+- **Weather beds in close-ups wash faces grey** ("wherever I go", "I was dry"): add FACEKEY and lower the haze there.
+- **More wides and more push:** measured camera motion 4.8 vs 9.6 and detail 7.7 % vs 13.6 %; swap 4-5 mediums for
+  wides of a full set and raise the default push in close_on from 0.1-0.12 to about 0.2.
+
 From an outside review of pig-pet v8 (ChatGPT, given by zaiyh, 2026-12-07; lab/reports/pig-pet_v8_chatgpt.md):
 - **Opening in four beats:** premise 0-2 s, contrast 2-4 s, the hero's odd thing by 3-4 s (in words and on screen),
   then a curiosity line at 6-8 s that is true to the story ("And one day, that tiny sneeze had to stop a storm.").
