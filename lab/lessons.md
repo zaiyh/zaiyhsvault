@@ -7,6 +7,21 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "pig-pet" finished video (score 72.8, 2026-12-06; report lab/reports/pig-pet.md):
+- **Close-ups along a facing line hit the other actor.** `pig_close`/`close_on` put the camera in front of the subject
+  along its yaw; when that yaw is `YAW(subject, other)` the other actor stands between camera and face (pig-pet "eatit":
+  0.5 s of the kid's hoodie filling the frame). Drop the other actor from the close-up, or offset the camera with `side`.
+  Check one still at 15 % of every close-up that faces another actor.
+- **Check set furniture against story props.** The park set has lamp posts at x +-5.2, z -8 and -28 and a bench at (7.5,
+  -3); the story's new bench at (5, -8) had a post through it (zaiyh). spacing_check sees actors, not set pieces: read
+  the set's builder in `src/engine/sets/` before placing a big prop.
+- **Detail is the weakest measure (50; edges 6.7 % vs 13.6 %).** Clean close-ups on plain blocks dilute it: put a
+  textured wall, bunting, a crowd or props behind every close-up, and keep a busy wide every few shots.
+- **Camera motion (67; change 3.1 vs 9.6 a frame).** The push-in alone is too gentle at 9:16: try `push` 0.3 and a
+  whip on every scene change.
+- **Captions change 1.7 times a second vs 4.6** with the 3-word phrases of the template. That is zaiyh's template choice;
+  it costs about 2 points. Do not change it without asking.
+
 From "pig-pet" storyboard (zaiyh, 2026-12-06):
 - **Swipe retention: no silent cold open** (zaiyh: swipe retention dropped; "start the sound from the beginning"). This
   replaces the coldOpen rule below: the voice starts on frame 0, and frame 0 IS the hook line in picture (pig-pet: a
@@ -283,6 +298,11 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (pig-pet, finished video, 2026-12-06)
+- **`birthdayCake` object** (src/engine/props/objects.ts; zaiyh wanted Waffles' cake more detailed): two tiers, drips,
+  piped borders, sprinkles, ribbon, strawberries, ten candles, a gold "10". Use it for any hero birthday cake; `cake`
+  stays the plain small one. Hide a pet bigger than the cake below the tabletop (lift -2.4) until it bursts out.
 
 ## Built in (pig-pet, stage 5, 2026-12-06)
 - **Props `vanish`**: a props item shrinks away in 3 frames from local frame `vanish` (bites). The pig-pet giant cake is
