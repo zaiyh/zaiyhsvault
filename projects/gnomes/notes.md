@@ -13,3 +13,14 @@ For the storyboard and edit:
   hold a beat, then the reveal line. Do not rush it.
 - Bram: a clear close-up looking at Flossie, then at the hero, before he climbs.
 - Last shot: both on one leg beside Flossie (new leg), Bram wobbles and nearly falls, hard cut.
+
+## Locations (zaiyh, 2026-12-07)
+- **New set: garden lane** (engine work, kept for later videos): curved street of cottages with front lawns, low fences,
+  flower beds and garden paths; a gnome in every garden; Flossie's garden in the middle, every gnome facing it.
+  Carries the hook, gnome intros, the "faces our flamingo" reveal, both air-horn wake-ups and Flossie's fall.
+- **Grandma: the kitchen** (not grandmaRoom, which was in three videos).
+- **The fair: fairSquare heavily restyled, it must not look like pig-pet / sneezes / lanterns** (zaiyh: "hefty
+  changes ... I really don't want everything to be exactly the same for every video"). Plan: no gate tower or town wall
+  (a village green and bandstand / mayor's stage close the back), grass and gravel paths instead of cobbles, a big
+  tiered fountain in the centre (the hero's stand), new house style and colours, new stalls (pie stall, tomato stall,
+  lemonade), hay bales, picnic tables, a summer colour scheme for bunting and string lights unlike the lantern/kite fairs.

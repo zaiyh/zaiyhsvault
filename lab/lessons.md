@@ -7,6 +7,12 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Originality: no location looks the same video after video** (zaiyh, 2026-12-07, gnomes: "I really don't want
+everything to be exactly the same for every video. It gets rid of originality."). Before stage 4, list each set's past
+uses (grep `"set"` in projects/*/story.json). A set already used in 2+ videos gets hefty changes (different backdrop,
+ground, centrepiece, house style, dressing and colours), not a re-dress; a short scene moves to a less-used set
+(gnomes: Grandma in the kitchen, not grandmaRoom). Each video adds or majorly restyles at least one location.
+
 From sneezes v3 (2026-12-07, kept by zaiyh as the final):
 - **The hero's odd thing goes in the first sentence, true to the story** ("When I sneeze, the weather changes. Mine's a
   breeze the size of a hamster."); the stakes by ~8 s; the world rule after the hook, not before it. Outside reviews'
