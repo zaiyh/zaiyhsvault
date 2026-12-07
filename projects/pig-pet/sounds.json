@@ -10,8 +10,12 @@
  },
  {
   "t": 0,
-  "type": "puppy_yip",
-  "gain": -2
+  "type": "pig_oink"
+ },
+ {
+  "t": 0,
+  "type": "bell_pop",
+  "gain": -4
  },
  {
   "t": 0.06666666666666667,
@@ -115,7 +119,11 @@
  },
  {
   "t": 14.7,
-  "type": "pig_oink",
+  "type": "pig_oink"
+ },
+ {
+  "t": 14.7,
+  "type": "bell_pop",
   "gain": -4
  },
  {
