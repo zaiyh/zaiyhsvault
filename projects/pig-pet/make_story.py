@@ -360,14 +360,14 @@ S("photo", 243, "night", [A("grandma", 0, -6, 20, "dotSmile", [(250, "smug")], c
 S("oldphoto", 253, "photo", [A("grandmayoung", -1.6, -15.0, 10, "bigHappy", [(258, "laugh")], clips=[("armsUp", -1)]), A("waffles", 3.4, -15.4, -20, "bigHappy", lift=0, clips=[("wag", -1)])],
   cam([0.9, 3.4, -15.2], [1.0, 4.6, -2.0], push=0.08, fov=56, hh=0.15), vfx=[cake(90)] + flames(90), touch=["waffles", "props"],
   sfx=[{"type": "camera_shutter", "at": 0}])
-NB = (5.0, -8.0)
+NB = (10.5, -12.0)   # off the path, clear of the park's lamp post (5.2, -8), its bench (7.5, -3) and flower bed: at (5, -8) the post stood inside the bench (zaiyh, v1)
 S("newbench", 259, "parkgold", [A("mayor", NB[0] + 4.8, NB[1] + 3.0, -40, "proud", [(265, "bigHappy")], clips=[("presentPlate", 262)]),
                                 A("waffles", NB[0] - 3.6, NB[1] + 2.6, 50, "starstruck", [(266, "bigHappy")], clips=[("wag", -1)]), A("kid", NB[0] - 7.0, NB[1] + 1.2, 60, bg=("cheer", 60))],
   cam([NB[0], 3.0, NB[1]], [NB[0] - 1, 5.5, NB[1] + 15.5], push=0.2, fov=50, whip=-5), vfx=[bench(*NB, bow=True)],
-  crowds=[{"palette": "town", "count": 10, "area": [-6, -16, 16, -13], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
+  crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
 d = D(269)
 S("eatsthat", 269, "parkgold", [A("waffles", NB[0] - 0.6, NB[1] + 1.4, 0, "bigHappy", [(271, "happyArcs"), (272, "catSmile")], clips=[("bark", -1)])],
-  cam([NB[0] - 0.6, 1.5, NB[1] + 1.4], [NB[0] - 5.0, 3.6, NB[1] + 11.0], push=0.2, fov=48),
+  cam([NB[0] - 0.6, 1.5, NB[1] + 1.4], [NB[0] - 1.0, 3.6, NB[1] + 9.0], push=0.2, fov=48),
   vfx=[bench(*NB, bow=True, eaten={0: G(270), 1: G(270, 6), 2: G(271), 3: G(271, 6), 4: G(272), 5: G(272, 5), 6: G(272, 9), 7: G(272, 12), 8: G(272, 15)}, cue=269),
        crumbs(269, 270, (NB[0] - 0.6, 1.9, NB[1]), col="#9a6a3a"), crumbs(269, 272, (NB[0], 2.5, NB[1]), col="#9a6a3a")], pop=272, touch=["waffles", "props"])   # eats that too
 
