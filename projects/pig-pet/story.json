@@ -61051,20 +61051,16 @@
      "word": 180
     },
     {
-     "type": "warrior_risers/riser_11",
-     "word": 180,
-     "lead": 0.83,
-     "gain": 4
-    },
-    {
      "type": "pig_oink",
      "word": 180,
-     "gain": -2
+     "gain": 14,
+     "duck": 8
     },
     {
      "type": "pig_oink",
      "at": 28,
-     "gain": -2
+     "gain": 14,
+     "duck": 8
     }
    ],
    "cine": {
