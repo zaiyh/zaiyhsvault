@@ -13,8 +13,11 @@ provisional because it could not hear the track, visuals 84, pacing 74, story 75
   hidden pet hidden, but make the cake already bulge, shake or crack on frame 0 so the first frame is an event.
 - **Cut long holds.** Shots over 2.2 s (pig-pet: photo 2.6, "every birthday" 2.7, town's birthday 2.4) get split into
   two angles or end as soon as their line is said.
-- **The ending loops to frame 0.** The last shot should rhyme with the opening (pig-pet: end on a new cake with
-  something stirring inside) so viewers rewatch.
+- **The ending loops to frame 0, but never over the punchline.** pig-pet v6 cut the last word ("too") to the opening
+  cake and hid the joke (zaiyh: "didn't look good"); v7, the final, ends on the payoff. Write the loop into the script
+  (a last line that leads into the first), or loop only after the payoff has played.
+- **Props tied to something vanish with it** (pig-pet: the bench's bow floated after the bench was eaten).
+- **Never stage a close-up in a tree's shade** without a FACEKEY: Waffles read dark purple (v6).
 - **Make reactions bigger** on surprises: a close-up of the reacting face with a snap zoom, not a held medium shot.
 
 From "pig-pet" finished video (score 72.8, 2026-12-06; report lab/reports/pig-pet.md):
