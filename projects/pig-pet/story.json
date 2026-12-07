@@ -58742,30 +58742,6 @@
        "v": "starstruck"
       }
      ]
-    },
-    {
-     "character": "kid",
-     "pos": [
-      -3.0,
-      3.0
-     ],
-     "yaw": 70.70995378081126,
-     "faces": [
-      {
-       "f": 0,
-       "v": "determined"
-      },
-      {
-       "f": 14,
-       "v": "deadpan"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "pointSide",
-       "word": 180
-      }
-     ]
     }
    ],
    "camera": {

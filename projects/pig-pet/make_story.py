@@ -287,7 +287,7 @@ S("understood", 168, "squaregold", [A("kid", *KID, 180, "thinking", [(171, "surp
   vfx=[cake(168)], lights=[FACEKEY(*KID)], pop=171)
 S("cantfight", 172, "squaregold", [A("kid", *KID, YAW(KID, PIG), "sternTalk", [(176, "determined")], clips=[("pointSide", 174)]), A("waffles", *PIG, YAW(PIG, KID), "happyArcs")],
   close_on(*KID, YAW(KID, PIG), push=0.2, side=1.2), vfx=[cake(172)], lights=[FACEKEY(*KID)], talk=True)
-S("eatit", 177, "squaregold", [A("waffles", *PIG, YAW(PIG, KID), "surprised", [(180, "starstruck")]), A("kid", *KID, YAW(KID, PIG), "determined", clips=[("pointSide", 180)])],
+S("eatit", 177, "squaregold", [A("waffles", *PIG, YAW(PIG, KID), "surprised", [(180, "starstruck")])],   # no kid: he stood between pig_close's camera and the pig (QA v3)
   pig_close(*PIG, YAW(PIG, KID)), vfx=[cake(177)], lights=[FACEKEY(*PIG, y=-3)], pop=180)
 S("granknows", 182, "gran", [A("grandma", 0, -6, 0, "wink", [(186, "dotSmile")], faceFx=[{"type": "sparkles"}])], close_on(0, -6, 0, push=0.2, whip=5),
   lights=ROOM() + [FACEKEY(0, -6, c="#fff2c8")], talk=True, sfx=[{"type": "transition", "at": 0, "gain": -4}])
