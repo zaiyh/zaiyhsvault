@@ -140,7 +140,7 @@ KID = (-3.0, 3.0); PIG = (1.0, 4.4); MAYOR = (0.0, -19.5)
 TABLE = lambda x=0.0, z=-5.0: {"type": "props", "items": [{"shape": "box", "pos": [x, 1.15, z], "size": [6.4, 0.3, 3.4], "color": "#e8e0d4"},
         {"shape": "box", "pos": [x, 1.27, z + 1.71], "size": [6.4, 0.5, 0.06], "color": "#e8407a"},
         *[{"shape": "box", "pos": [x + sx * 2.9, 0.5, z + sz * 1.4], "size": [0.3, 1.0, 0.3], "color": "#6a4228"} for sx in (-1, 1) for sz in (-1, 1)]]}
-PARTYCAKE = lambda x=0.0, z=-5.0, grow=None: {"type": "objects", "items": [{"kind": "cake", "pos": [x, 1.3, z], "scale": 1.5, **({"grow": grow} if grow else {})}]}
+PARTYCAKE = lambda x=0.0, z=-5.0, grow=None: {"type": "objects", "items": [{"kind": "birthdayCake", "pos": [x, 1.3, z], "scale": 1.5, **({"grow": grow} if grow else {})}]}
 BALLOONS = {"type": "props", "items": [it for x, z, c in ((-8, -11, "#e84a4a"), (-6.5, -11.5, "#3a8ae8"), (7, -11, "#f2d23a"), (8.5, -10.5, "#5ac85a"))
             for it in ({"shape": "cyl", "pos": [x, 7.5, z], "size": [0.9, 1.6, 0.9], "color": c, "glow": 0.1}, {"shape": "box", "pos": [x, 5.0, z], "size": [0.05, 3.6, 0.05], "color": "#f4f2ee"})]}
 POP_OUT = lambda cue, word, col="#f6a8c0", z=-5, x=0: {"type": "burst", "pos": [x, 3.0, z], "at": max(0, L(cue, word)), "count": 44, "size": 0.13, "color": col, "color2": "#ffffff",
@@ -193,7 +193,7 @@ S("grannever", 40, "gran", [A("grandma", 0, -6, 0, "dotSmile", [(42, "wink"), (4
 
 # ================================================================ 2. Waffles, Rory, "Bacon" (48-89)
 S("mine", 48, "party", [A("kidparty", 0, -8.6, 0, "surprised", [(52, "starstruck")]),
-                        A("waffles", 0, -5.0, 0, "bigHappy", clips=[("wag", -1)], lift=[(0, 0.6), (L(48, 52), 0.6), (L(48, 52) + 4, 3.9), (L(48, 52) + 8, 3.1)])],
+                        A("waffles", 0, -5.0, 0, "bigHappy", clips=[("wag", -1)], lift=[(0, -2.4), (L(48, 52), -2.4), (L(48, 52) + 4, 3.9), (L(48, 52) + 8, 3.1)])],
   cam([0, 3.8, -6.5], [-2.0, 4.6, 3.5], push=0.2, fov=46), vfx=[TABLE(), PARTYCAKE(), BALLOONS, POP_OUT(48, 52, "#f6c6d4")], lights=ROOM() + [FACEKEY(0, -6.5)],
   touch=["waffles", "props"])
 S("waffles", 54, "party", [A("wafflesfrost", 0, -5.0, 0, "happyArcs", [(55, "bigHappy")], clips=[("wag", -1)], lift=3.1)],

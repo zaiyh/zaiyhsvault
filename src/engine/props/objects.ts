@@ -91,6 +91,32 @@ const FOOD: Record<string, (g: THREE.Group, o: Opts, r: () => number) => void> =
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.3; C(g, 0.035, 0.035, 0.32, M(["#3a8ae8", "#f2d23a", "#5ac85a", "#e84a4a", "#a86ae8"][i], 0.5), [Math.cos(a) * 0.32, y0 + 0.9, Math.sin(a) * 0.32], [0, 0, 0], 8); S(g, 0.05, M("#ffb84a", 0.5, 0, 2.2), [Math.cos(a) * 0.32, y0 + 1.1, Math.sin(a) * 0.32], [0.8, 1.4, 0.8], 8); }
     S(g, 0.14, M("#d8202a", 0.3), [0, y0 + 0.86, 0]);
   },
+  // a fancier two-tier birthday cake (pig-pet): drips, piped borders, sprinkles, a ribbon, strawberries, ten candles, a "10" topper
+  birthdayCake: (g, o) => {
+    const y0 = o.plate === false ? 0 : plate(g, 1.05), r = rng(o.seed ?? 7);
+    const pink = M(o.color ?? "#f6a8c0", 0.55), cream = M(o.color2 ?? "#fbf3e6", 0.5), white = M("#fffaf4", 0.45), drip = M("#e8587a", 0.35), rib = M("#7ac8e8", 0.4);
+    const sp = ["#3a8ae8", "#f2d23a", "#5ac85a", "#e84a4a", "#a86ae8", "#fffaf4"].map((c) => M(c, 0.5));
+    const t1 = 0.6, r1 = 0.82, t2 = 0.48, r2 = 0.54, y1 = y0 + t1, y2 = y1 + t2;
+    C(g, r1, r1, t1, pink, [0, y0 + t1 / 2, 0], [0, 0, 0], 32); C(g, r1 + 0.01, r1 + 0.01, 0.1, rib, [0, y0 + 0.2, 0], [0, 0, 0], 32);
+    C(g, r2, r2, t2, cream, [0, y1 + t2 / 2, 0], [0, 0, 0], 32);
+    C(g, r1 + 0.005, r1 + 0.005, 0.05, white, [0, y1 - 0.02, 0], [0, 0, 0], 32); C(g, r2 + 0.005, r2 + 0.005, 0.05, drip, [0, y2 - 0.02, 0], [0, 0, 0], 32);
+    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, l = 0.12 + ((i * 7) % 5) * 0.035; S(g, 0.06, white, [Math.cos(a) * (r1 + 0.01), y1 - 0.04 - l / 2, Math.sin(a) * (r1 + 0.01)], [1, l / 0.12 + 0.6, 0.7], 8); }
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + 0.1, l = 0.1 + ((i * 5) % 4) * 0.035; S(g, 0.05, drip, [Math.cos(a) * (r2 + 0.01), y2 - 0.04 - l / 2, Math.sin(a) * (r2 + 0.01)], [1, l / 0.1 + 0.6, 0.7], 8); }
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; S(g, 0.065, white, [Math.cos(a) * (r1 + 0.02), y0 + 0.05, Math.sin(a) * (r1 + 0.02)], [1, 0.8, 1], 8); }   // base pearls
+    for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; S(g, 0.07, white, [Math.cos(a) * (r1 - 0.12), y1 + 0.05, Math.sin(a) * (r1 - 0.12)], [1, 1.1, 1], 8); }   // rosettes, bottom tier top
+    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; S(g, 0.06, pink, [Math.cos(a) * (r2 - 0.08), y2 + 0.04, Math.sin(a) * (r2 - 0.08)], [1, 1.1, 1], 8); }   // rosettes, top tier
+    for (let i = 0; i < 60; i++) { const a = r() * Math.PI * 2, top = i < 24, rr = top ? r() * (r2 - 0.15) : r1 + 0.005, y = top ? y2 + 0.005 : y0 + 0.3 + r() * (t1 - 0.4);   // sprinkles: top and bottom tier side
+      B(g, [0.07, 0.022, 0.022], sp[i % sp.length], [Math.cos(a) * rr, y, Math.sin(a) * rr], top ? [0, r() * 3, 0] : [0, -a, r() * 3]); }
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.5; const sx = Math.cos(a) * (r1 - 0.17), sz = Math.sin(a) * (r1 - 0.17);   // strawberries on the bottom tier's ledge
+      S(g, 0.09, M("#d8202a", 0.3), [sx, y1 + 0.1, sz], [1, 1.25, 1], 10); C(g, 0.07, 0.02, 0.04, M("#3a9a3a", 0.6), [sx, y1 + 0.21, sz], [0, 0, 0], 6); }
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.2, cx = Math.cos(a) * (r2 - 0.2), cz = Math.sin(a) * (r2 - 0.2);   // ten striped candles
+      C(g, 0.03, 0.03, 0.3, sp[i % 5], [cx, y2 + 0.15, cz], [0, 0, 0], 8); C(g, 0.032, 0.032, 0.05, white, [cx, y2 + 0.12, cz], [0, 0, 0], 8); C(g, 0.032, 0.032, 0.05, white, [cx, y2 + 0.24, cz], [0, 0, 0], 8);
+      S(g, 0.045, M("#ffb84a", 0.5, 0, 2.4), [cx, y2 + 0.36, cz], [0.8, 1.5, 0.8], 8); }
+    const gold = M("#f2c43a", 0.25, 0.6, 0.2), ty = y2 + 0.42;   // "10" topper on a pick
+    C(g, 0.015, 0.015, 0.3, white, [0, y2 + 0.14, 0], [0, 0, 0], 6);
+    B(g, [0.07, 0.34, 0.05], gold, [-0.13, ty, 0]); B(g, [0.07, 0.06, 0.05], gold, [-0.16, ty + 0.14, 0], [0, 0, 0.6]);
+    const zero = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 20), gold); add(g, zero, [0.1, ty, 0]); zero.scale.set(0.8, 1.35, 1);
+  },
   cupcake: (g, o) => {
     const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.34, 16), M(o.color2 ?? "#5aa8e8", 0.6)); add(g, cup, [0, 0.17, 0]);
     for (let k = 0; k < 3; k++) S(g, 0.32 - k * 0.09, M(o.color ?? "#f6c2d8", 0.5), [0, 0.42 + k * 0.15, 0], [1, 0.6, 1]);
