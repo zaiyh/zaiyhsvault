@@ -14,6 +14,24 @@ For the storyboard and edit:
 - Bram: a clear close-up looking at Flossie, then at the hero, before he climbs.
 - Last shot: both on one leg beside Flossie (new leg), Bram wobbles and nearly falls, hard cut.
 
+## Voice-over (stage 3, approved by zaiyh 2026-12-07)
+ElevenLabs "Adam - Radio Announcer" (pvc s50 sim75 v4), raw 139.3 s at 150 wpm -> speed_up_voice 1.12 / 0.18 ->
+108.3 s at 193 wpm, median pause 0.19 s. audio/narration_v1.wav + words_v1.json (raw), audio/narration.wav + words.json
+(used). "Bird Legs" (twice, ~0:43-0:47) was interpolated by the aligner. voice_check's noise WARN after the speed-up is
+an artefact of the short pauses (pig-pet's approved voice shows the same; raw take -70.8 dBFS).
+
+## Cast (stage 4 draft, 2026-12-07)
+me (hero, narrator, "Bird Legs"): pink tee + denim overalls, pink socks, Flossie's colour. bram: orange jersey 9,
+navy shorts. grandma: green floral dress, apron, crown braid, red glasses (kitchen). mayor: cream suit, blue sash
+(mayortomato = splattered). bramdad: blue plaid, cap, stubble (hose). dog: small cream dog, blue collar.
+Gnomes are small glazed people (actor `scale` ~0.45, gloss 0.45, bald, new gear `gnomeHat` + beard style `gnome`
+that keeps the mouth visible; brows hide under the brim, so gnome feelings ride on the mouth):
+parksgnome red hat / blue tunic (lantern), ozagnome blue floppy hat / green tunic (shovel), bramgnome orange hat with
+a navy brim / purple tunic (sword, matches Bram).
+Engine work before the storyboard: Flossie (pink plastic flamingo with a leg that snaps off and is glued back), a gnome
+crowd palette for ~100 gnomes, air horn, garden hose with a water jet, shovel and sword props, thrown tomatoes and
+splats, the garden lane set and the fairSquare restyle (see Locations).
+
 ## Locations (zaiyh, 2026-12-07)
 - **New set: garden lane** (engine work, kept for later videos): curved street of cottages with front lawns, low fences,
   flower beds and garden paths; a gnome in every garden; Flossie's garden in the middle, every gnome facing it.

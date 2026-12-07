@@ -273,6 +273,19 @@ export const buildHeadGear = (def: CharacterDef) => {
     put(hat, new THREE.SphereGeometry(0.17, 12, 8), M(p.pompom ?? p.stripe ?? "#f4f2ee", 0.95), [0, H + 0.06, 0]);
     for (const sx of [-1, 1]) put(g, B(0.03, 1.3, 0.03), M("#e8e4dc", 0.8), [sx * 0.6, 0.45, 0.2], [0.1, 0, sx * 0.08]);
   }
+  if (gear.gnomeHat) { // a felt cone pulled down to the brows (starts outside the head's r 0.6), the top half flopping forward
+    const p = gear.gnomeHat, m = M(p.color, 0.6), n = 5, H = 1.9 * (p.height ?? 1), R = 0.7, h = H / n;
+    let seg: THREE.Object3D = new THREE.Group(); seg.position.set(0, 0.98, -0.02); g.add(seg);
+    for (let i = 0; i < n; i++) {
+      const r0 = R * (1 - i / n), r1 = Math.max(R * (1 - (i + 1) / n), 0.03);
+      put(seg, new THREE.CylinderGeometry(r1, r0, h, 20), m, [0, h / 2, 0]);
+      const bend = i >= 2 && i < n - 1;
+      if (bend) put(seg, new THREE.SphereGeometry(r1 * 0.97, 14, 8), m, [0, h, 0]); // hides the gap at each bend
+      const next = new THREE.Group(); next.position.set(0, h, 0); next.rotation.x = bend ? (p.flop ?? 0.3) : 0;
+      seg.add(next); seg = next;
+    }
+    put(g, new THREE.TorusGeometry(0.69, 0.08, 8, 28), M(p.brim ?? darker(p.color, 0.78), 0.65), [0, 1.0, -0.02], [Math.PI / 2, 0, 0]);
+  }
   if (gear.bonnet) { // a cloth bonnet: a shell over the back and top of the head, a stiff brim round the face, a bow
     const b = gear.bonnet, m = M(b.color, 0.9);
     const shell = put(g, new THREE.SphereGeometry(0.82, 20, 12, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72), m, [0, 0.66, -0.02]);
@@ -301,6 +314,11 @@ export const buildHeadGear = (def: CharacterDef) => {
       put(g, new THREE.ConeGeometry(0.32, 0.4, 4), m, [0, -0.08, 0.46], [Math.PI, Math.PI / 4, 0]);
       for (const sx of [-1, 1]) put(g, B(0.2, 0.62, 0.9), m, [sx * 0.52, 0.36, 0.05]); // along the jaw to the ears
       put(g, B(0.5, 0.09, 0.12), m, [0, 0.37, 0.6]);                       // moustache
+    } else if (st === "gnome") { // the mouth (y ~0.18) stays visible: beard below the chin and along the jaw, moustache wings above it
+      for (const sx of [-1, 1]) put(g, B(0.18, 0.5, 0.7), m, [sx * 0.55, 0.22, 0.15]);
+      put(g, B(1.0, 0.3, 0.5), m, [0, -0.1, 0.38]);
+      put(g, new THREE.ConeGeometry(0.5, 1.0, 4), m, [0, -0.72, 0.46], [Math.PI, Math.PI / 4, 0]);
+      for (const sx of [-1, 1]) put(g, B(0.26, 0.08, 0.1), m, [sx * 0.15, 0.34, 0.61], [0, 0, sx * 0.25]);
     } else if (st === "moustache") {
       put(g, B(0.46, 0.09, 0.12), m, [0, 0.37, 0.6]);
       for (const sx of [-1, 1]) put(g, B(0.14, 0.08, 0.1), m, [sx * 0.27, 0.33, 0.58], [0, 0, sx * 0.4]);

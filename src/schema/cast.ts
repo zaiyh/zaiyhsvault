@@ -95,7 +95,9 @@ const gear = z.object({
   /** a belt with a buckle at the waist */
   belt: hex.optional(),
   /** facial hair in 3D: full beard, stubble or a moustache */
-  beard: z.object({ style: z.enum(["full", "stubble", "moustache", "goatee"]), color: hex }).strict().optional(),
+  beard: z.object({ style: z.enum(["full", "stubble", "moustache", "goatee",
+    /** a garden gnome's beard (2026-12-07): hangs from the jaw to a point on the chest, mouth left clear for expressions */
+    "gnome"]), color: hex }).strict().optional(),
   /** round glasses frames in 3D (in front of the drawn eyes) */
   glasses: hex.optional(),
   // added 2026-12-03 (outfit pack 2)
@@ -168,6 +170,9 @@ const gear = z.object({
    *  tilt = sideways lean in radians (default 0.18) */
   bandHat: z.object({ color: hex, trim: hex.optional(), plume: hex.optional(), peak: hex.optional() }).strict().optional(),
   partyHat: z.object({ color: hex, stripe: hex.optional(), pompom: hex.optional(), tilt: z.number().min(-0.6).max(0.6).optional() }).strict().optional(),
+  /** a tall felt garden-gnome hat (added 2026-12-07, "gnomes"): a cone pulled down to the brows with a rolled brim, its tip
+   *  flopping forward by `flop` radians per upper segment (default 0.3); height 1 = about 1.9 studs. Wear with hair "bald" */
+  gnomeHat: z.object({ color: hex, brim: hex.optional(), flop: z.number().min(-0.2).max(0.8).optional(), height: z.number().min(0.6).max(1.6).optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
