@@ -380,4 +380,62 @@ k.snap("chomp2", 199, a=0.6, sound=None); k.snap("gone", 211, a=0, sound=None)
 k.energy(skip={"tall", "fast", "upside", "chomps", "through", "brave", "rich", "rorywolf", "howled", "kicked", "firetruck", "stood",
                "oldphoto", "photo", "newbench", "puppyout", "andstill", "cake", "town300", "dogsponies", "streets", "hundred", "everyone", "calls"})
 
+# ================================================================ sound pass (stage 6: sfx/usage.md, lab/TEMPLATE.md)
+# Warrior risers peak on the cue word (lead = peak_s from warrior_risers/peaks.json), each file once; story sounds fetched
+# for this video: puppy_yip, wolf_howl, pig_oink, chomp, burp, siren, hose_spray (sfx/credits.json)
+add_sfx, punch = k.add_sfx, k.punch
+WR = "warrior_risers/"
+YIP = lambda *ws, g=-6: [{"type": "puppy_yip", "word": w, "gain": g} for w in ws]
+YIPAT = lambda *fs, g=-8: [{"type": "puppy_yip", "at": f, "gain": g} for f in fs]
+add_sfx("world", {"type": WR + "riser_10", "at": 0, "gain": 10}, *YIPAT(0, g=-2), {"type": "kids_laugh", "at": 2, "gain": -12})   # hook riser peaks 2.0 s in ("birthday cake")
+k.SHOT["cake"]["camera"].setdefault("shake", []).extend(IMPACT(60 - fr(3), 0.3))                                       # small shake on the riser's peak
+add_sfx("cake", {"type": "crowd_panic", "word": 3, "dur": 1.3, "gain": -14}, *YIPAT(6, 18))
+add_sfx("petinside", *YIP(9, g=-3))
+add_sfx("brave", {"type": "wolf_howl", "word": 16, "gain": -10})
+add_sfx("fast", {"type": "horse_gallop", "at": 0, "dur": 1.4, "gain": -8}, {"type": "horse_whinny", "word": 20, "gain": -8})
+add_sfx("rich", {"type": "money", "word": 26, "gain": -8})
+add_sfx("mine", {"type": WR + "riser_09", "word": 52, "lead": 1.37, "gain": 5}, {"type": "pig_oink", "word": 53, "gain": -4})
+add_sfx("waffles", {"type": "pig_oink", "word": 55, "gain": -6})
+add_sfx("socks", {"type": "chomp", "word": 58, "gain": -2})
+add_sfx("homework", {"type": "chomp", "word": 59, "gain": -2}, {"type": "fahhh", "word": 60, "gain": -4})          # kid screams on "homework"
+add_sfx("bench", {"type": "chomp", "word": 64, "gain": -2}, {"type": "crunch", "word": 64, "gain": -8})
+add_sfx("rorywolf", {"type": "wolf_howl", "word": 68, "gain": -12})
+add_sfx("calls", {"type": "pig_oink", "word": 73, "gain": -8})                                                         # "Bacon"
+add_sfx("everyone", {"type": "kids_laugh", "word": 75, "gain": -8}, {"type": "funny_fart", "word": 78, "gain": 4, "duck": 6})
+add_sfx("knows", {"type": "bell_pop", "word": 86, "gain": -4})
+add_sfx("town300", {"type": "transition", "at": 0, "gain": -2}, {"type": WR + "riser_04", "word": 95, "lead": 2.09, "gain": 5},
+        {"type": "crowd_cheer", "word": 92, "dur": 2.3, "gain": -10})
+add_sfx("cut", {"type": "whoosh_quick", "word": 107, "gain": -4})
+add_sfx("puppyout", *YIP(113, g=-2))
+add_sfx("ten", *YIP(116, 117))
+add_sfx("hundred", {"type": WR + "riser_15", "word": 120, "lead": 0.61, "gain": 6}, *YIPAT(4, 11, 19, 26), {"type": "crowd_panic", "word": 119, "dur": 1.2, "gain": -8})
+add_sfx("dogsponies", {"type": "horse_whinny", "word": 122, "gain": -8}, *YIP(121, 125), {"type": "crowd_panic", "at": 0, "dur": 1.9, "gain": -12})
+add_sfx("streets", *YIPAT(3, 14, 27, 40, 52))
+add_sfx("rorystuck", {"type": "thud_pile", "at": 0, "gain": -6}, {"type": "fahhh", "word": 134, "gain": -4}, *YIPAT(20, 44))   # scream face on "stuck"
+add_sfx("howled", {"type": "wolf_howl", "word": 140, "gain": -2})
+add_sfx("keptgoing", *YIP(146, 147, g=-8))
+add_sfx("kicked", {"type": "horse_gallop", "at": 0, "dur": 0.9, "gain": -6}, {"type": "thud_pile", "word": 150, "gain": -2}, {"type": "horse_whinny", "word": 151, "gain": -8})
+add_sfx("stillgoing", *YIP(154, 155, g=-8))
+add_sfx("firetruck", {"type": "siren", "at": 0, "gain": -6}, {"type": "hose_spray", "word": 159, "dur": 2.4, "gain": -6})
+add_sfx("wet", {"type": "hose_spray", "at": 0, "dur": 0.9, "gain": -12}, {"type": "drip", "word": 164, "gain": -4})
+add_sfx("andstill", *YIP(166, 167, g=-8))
+add_sfx("understood", {"type": WR + "riser_08", "word": 171, "lead": 1.74, "gain": 6})                              # the idea
+add_sfx("eatit", {"type": WR + "riser_11", "word": 180, "lead": 0.83, "gain": 4}, {"type": "pig_oink", "word": 180, "gain": -8})
+add_sfx("looked", {"type": "pig_oink", "word": 190, "gain": -8})
+add_sfx("nodded", {"type": "click", "word": 194, "gain": -4})
+add_sfx("chomp1", {"type": WR + "riser_02", "word": 195, "lead": 0.73, "gain": 6}, {"type": "chomp", "word": 195, "gain": 2})   # the hype peak
+add_sfx("upside", {"type": "whoosh_quick", "word": 196, "gain": -4})
+add_sfx("chomp2", {"type": "chomp", "word": 199, "gain": 2})
+add_sfx("through", {"type": "crunch", "word": 200, "gain": -6}, {"type": "chomp", "word": 202, "gain": 0})
+add_sfx("chomps", *[{"type": "chomp", "word": w, "gain": 2} for w in (203, 204, 205)])
+add_sfx("gone", {"type": "clock_tick", "word": 206, "gain": -6}, {"type": "bell_pop", "word": 211, "gain": -4})
+add_sfx("stood", {"type": "drip", "at": 6, "gain": -8}, {"type": "drip", "at": 22, "gain": -10})
+add_sfx("frosting", {"type": "drip", "word": 219, "gain": -4})
+add_sfx("burped", {"type": "burp", "word": 221, "gain": 2, "duck": 6})
+add_sfx("lastpuppy", *YIP(226, g=-2))
+add_sfx("pulled", {"type": "whoosh_quick", "word": 229, "gain": -4}, {"type": "thud_pile", "word": 233, "gain": -10})
+add_sfx("thanks", {"type": "bell_pop", "word": 242, "gain": -6})
+add_sfx("newbench", {"type": WR + "riser_13", "word": 266, "lead": 2.67, "gain": 4}, {"type": "yay", "word": 265, "gain": -6}, {"type": "crowd_cheer", "at": 0, "dur": 2.6, "gain": -12})
+add_sfx("eatsthat", *[{"type": "chomp", "word": w, "gain": 0} for w in (270, 271, 272)], {"type": "crunch", "word": 272, "gain": -8})
+
 k.write(audio="audio/pig-pet.wav", names=["Waffles", "Rory", "Grandma"])   # no cold open: the voice starts on frame 0 (zaiyh)

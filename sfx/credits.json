@@ -627,5 +627,82 @@
   "seconds": 0.63,
   "what": "a longer, even funnier fart (zaiyh, goofy meme sounds pack, 2026-12-06)",
   "where": "the biggest comic fail or punchline. Use gain about +8 with duck 6 to be heard on phones"
+ },
+ "puppy_yip": {
+  "title": "Chihuahua Puppy Bark",
+  "creator": "AustinXYZ",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/AustinXYZ/sounds/350591",
+  "source": "freesound",
+  "query": "chihuahua puppy bark",
+  "kind": "oneshot",
+  "seconds": 0.64,
+  "check": "event stands 51 dB above the quiet parts, at 0.00 s"
+ },
+ "wolf_howl": {
+  "title": "wolf-howling-sound-effect.mp3",
+  "creator": "cactustt",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/cactustt/sounds/490256",
+  "source": "freesound",
+  "query": "wolf howl",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 57 dB above the quiet parts, at 0.20 s"
+ },
+ "pig_oink": {
+  "title": "Pig - Grunt and Squeal 4 - 96kHz.wav",
+  "creator": "JarredGibb",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/JarredGibb/sounds/233177",
+  "source": "freesound",
+  "query": "pig oink",
+  "kind": "oneshot",
+  "seconds": 1.01,
+  "check": "event stands 39 dB above the quiet parts, at 0.18 s"
+ },
+ "chomp": {
+  "title": "Bite (Apple)",
+  "creator": "wadaltmon",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/wadaltmon/sounds/275015",
+  "source": "freesound",
+  "query": "eating bite crunch apple",
+  "kind": "oneshot",
+  "seconds": 0.57,
+  "check": "event stands 48 dB above the quiet parts, at 0.31 s"
+ },
+ "burp": {
+  "title": "The Best Burp Sample On The Internet",
+  "creator": "scooterfort",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/scooterfort/sounds/570266",
+  "source": "freesound",
+  "query": "burp",
+  "kind": "oneshot",
+  "seconds": 0.9,
+  "check": "event stands 77 dB above the quiet parts, at 0.06 s"
+ },
+ "siren": {
+  "title": "Fire Truck (Siren)",
+  "creator": "Latranz",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Latranz/sounds/520194",
+  "source": "freesound",
+  "query": "fire truck siren",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 30 dB above the quiet parts, at 0.23 s"
+ },
+ "hose_spray": {
+  "title": "Garden Hose Spraying",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383713",
+  "source": "freesound",
+  "query": "garden hose spray",
+  "kind": "loop",
+  "seconds": 12.78,
+  "check": "loudness spread 2.0 dB"
  }
 }
