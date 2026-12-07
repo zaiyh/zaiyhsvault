@@ -14,3 +14,5 @@ __pycache__/
 *.mov
 *.mp3
 projects/*/audio/
+
+sfx/_candidates/

@@ -1,0 +1,44 @@
+{
+ "source": "093f00b2-ScreenRecording_12-06-2026_14-34-16_1.mp4",
+ "clips": [
+  {
+   "n": 1,
+   "file": "001.wav",
+   "at": 1.69,
+   "seconds": 0.22,
+   "attack_s": 0.1,
+   "brightness_hz": 3212,
+   "strongest_hz": 3186,
+   "low_share": 0.0,
+   "noisiness": 0.0,
+   "peak_db": -3.5,
+   "guess": "very short, quick start, mid-range"
+  },
+  {
+   "n": 2,
+   "file": "002.wav",
+   "at": 2.49,
+   "seconds": 0.42,
+   "attack_s": 0.03,
+   "brightness_hz": 318,
+   "strongest_hz": 327,
+   "low_share": 0.0,
+   "noisiness": 0.0,
+   "peak_db": -2.0,
+   "guess": "short, quick start, low / boomy"
+  },
+  {
+   "n": 3,
+   "file": "003.wav",
+   "at": 3.26,
+   "seconds": 0.63,
+   "attack_s": 0.05,
+   "brightness_hz": 872,
+   "strongest_hz": 833,
+   "low_share": 0.05,
+   "noisiness": 0.0,
+   "peak_db": -0.7,
+   "guess": "short, quick start, mid-range"
+  }
+ ]
+}
