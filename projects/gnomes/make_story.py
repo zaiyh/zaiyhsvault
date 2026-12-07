@@ -40,7 +40,7 @@ SCENES = {"lane": dict(set="gardenLane", look="DAY_FAIR", lookOverrides=HAZE, se
           "fairt": dict(set="summerFair", look="DAY_FAIR", lookOverrides=FAIRDAY, setParams={"tomatoes": 0.6}),
           "fairg": dict(set="summerFair", look="GOLDEN_HOUR", lookOverrides=GOLD, setParams={"tomatoes": 1.0})}
 CUES = [0, 5, 9, 14, 17, 19, 22, 28, 32, 36, 42, 44, 49, 57, 64, 69, 74, 78, 82, 87, 92, 95, 99, 104, 108, 116, 121, 125, 127, 132,
-        137, 142, 148, 150, 153, 158, 161, 164, 169, 175, 178, 180, 186, 190, 197, 201, 205, 209, 215, 216, 219, 224, 227, 231, 235, 238,
+        137, 142, 148, 150, 153, 158, 161, 164, 169, 175, 178, 180, 186, 190, 197, 201, 205, 209, 215, 219, 224, 227, 231, 235, 238,
         242, 247, 250, 253, 257, 260, 265, 270, 274, 277, 279, 285, 289, 294, 303, 304, 305, 306, 309, 313, 319, 322, 328, 332, 337, 345]
 REST = {"me": "dotSmile", "bram": "smug", "grandma": "dotSmile", "mayor": "proud", "mayortomato": "blank", "bramdad": "neutralTalk",
         "parksgnome": "asleep", "ozagnome": "asleep", "bramgnome": "asleep"}
@@ -73,9 +73,9 @@ def FALL(c):
     """the snap: from local frame c the body tips over to the left and the leg falls the other way"""
     x, z = F
     return [{"type": "objects", "items": [
-        {"kind": "lawnFlamingo", "text": "broken", "pos": [x, 0, z], "yaw": 0, "scale": FS, "tiltKeys": [{"f": c, "v": 0}, {"f": c + 2, "v": 8}, {"f": c + 9, "v": 92}, {"f": c + 11, "v": 86}, {"f": c + 13, "v": 92}],
-         "keys": [{"f": 0, "pos": [x, 0, z], "yaw": 0}, {"f": c + 4, "pos": [x, 0, z], "yaw": 0}, {"f": c + 9, "pos": [x, 0.86, z], "yaw": 0}]},
-        {"kind": "flamingoLeg", "pos": [x, 0, z], "yaw": 0, "scale": FS, "tiltKeys": [{"f": c + 2, "v": 0}, {"f": c + 12, "v": -86}]}]},
+        {"kind": "lawnFlamingo", "text": "broken", "pos": [x, 0, z], "yaw": 0, "scale": FS, "tiltKeys": [{"f": 0, "v": -5}, {"f": c, "v": 0}, {"f": c + 3, "v": 8}, {"f": c + 14, "v": 92}, {"f": c + 16, "v": 86}, {"f": c + 19, "v": 92}],
+         "keys": [{"f": 0, "pos": [x, 0, z], "yaw": 0}, {"f": c + 6, "pos": [x, 0, z], "yaw": 0}, {"f": c + 14, "pos": [x, 0.86, z], "yaw": 0}]},
+        {"kind": "flamingoLeg", "pos": [x, 0, z], "yaw": 0, "scale": FS, "tiltKeys": [{"f": c + 3, "v": 0}, {"f": c + 17, "v": -86}]}]},
         {"type": "burst", "pos": [x - 0.1, 2.1, z + 0.2], "at": c, "count": 14, "speed": 0.3, "spread": 0.8, "size": 0.12, "color": "#e8789a", "color2": "#f4f2ee", "life": 26}]
 HOLE = {"type": "props", "items": [{"shape": "cyl", "pos": [F[0] - 0.14, 0.03, F[1]], "size": [0.9, 0.04, 0.9], "color": "#3a2414"}]}   # the empty spot
 GN = lambda n, area, mood="angry", facing=0, seed=1, **kw: {"palette": "gnome", "scale": 0.45, "count": n, "area": list(area), "facing": facing, "mood": mood, "seed": seed, **kw}
@@ -156,14 +156,15 @@ S("weird", 82, "lane", [A("me", *ME_G, -15, "mischief", [(85, "suspicious")])] +
 # "Every gnome on our street": along the row, every gnome turned the same way
 S("row", 87, "lane", LANE_G(), cam([-14, 1.0, 2], [-32, 9, 20], to=[-26, 8, 20], fov=44), vfx=[FLOSSIE()])
 # "faces our flamingo.": over the Ozas' gnome's shoulder to Flossie
-S("faces", 92, "lane", [A("me", *BR_G, YAW(BR_G, OG), "suspicious", [(94, "nervous")])] + LANE_G(), cam([F[0], 3.0, F[1]], [OG[0] + 1.4, 2.4, OG[1] + 2.2], push=0.25, fov=40), vfx=[FLOSSIE()], sfx=SIG, pop=94)
+S("faces", 92, "lane", [A("me", *BR_G, YAW(BR_G, OG), "suspicious", [(94, "nervous")])] + LANE_G(), cam([F[0], 3.0, F[1]], [OG[0] + 1.4, 2.4, OG[1] + 2.2], push=0.25, fov=40), vfx=[FLOSSIE()], pop=94)
 # "Her name is Flossie.": Flossie close
 S("name", 95, "lane", LANE_G(), cam([F[0], 4.0, F[1]], [F[0] + 1.4, 4.4, F[1] + 6.4], push=0.15, fov=44, whip=4), vfx=[FLOSSIE()])
 # "She stands on one leg,": side on, her one leg
-S("oneleg", 99, "lane", LANE_G(), cam([F[0], 2.4, F[1]], [F[0] + 10.5, 2.8, F[1] + 3.4], push=0.15, fov=46), vfx=[FLOSSIE()])
+S("oneleg", 99, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] + 6.0, 3.8, F[1] + 9.0], push=0.15, fov=46), vfx=[FLOSSIE()])
 # "and so do I.": the hero lifts a leg beside her
+# match cut (zaiyh's beat sheet): the same side-on framing as Flossie's one-leg shot, now on me
 S("sodoi", 104, "lane", [A("me", *ME_G, -10, "proud", [(107, "triumphant")], clips=[("liftLeg", 105), ("oneLeg", 106)])] + LANE_G(),
-  cam([3.9, 3.4, -5], [4.4, 4.6, 6.5], push=0.15, fov=50), vfx=[FLOSSIE()], lights=[FACEKEY(*ME_G)], pop=107)
+  cam([ME_G[0], 2.8, ME_G[1]], [ME_G[0] + 6.0, 4.0, ME_G[1] + 9.0], push=0.15, fov=46), vfx=[FLOSSIE()], lights=[FACEKEY(*ME_G)], pop=107)
 # "I can do it for a whole hour.": proud close-up, still on one leg
 S("hour", 108, "lane", [A("me", *ME_G, -10, "proud", [(114, "triumphant")], clips=[("oneLeg", -1)])] + LANE_G(), close_on(*ME_G, -10, push=0.2, side=1.4), vfx=[FLOSSIE()], lights=[FACEKEY(*ME_G)])
 # "Bram calls me Bird Legs.": Bram at the fence, laughing and pointing (dialogue: close on the speaker)
@@ -232,18 +233,17 @@ S("again", 190, "fairt", [A("bram", *B_F, -20, "mischief", [(192, "squeeze")], p
   close_on(*B_F, -20, push=0.1, side=1.6, dist=8.6, shake=IMPACT(L(190, 192) + 2, 0.8)), lights=[FACEKEY(*B_F)], crowds=[GN(14, (-15, 3, -8, 9), "angry", 60, 12)],
   vfx=[{"type": "burst", "pos": [B_F[0] - 0.4, 5.0, B_F[1] + 1.6], "at": L(190, 192) + 2, "count": 10, "speed": 0.25, "dir": [-1, 0.3, 0.2], "spread": 0.5, "gravity": 0, "drag": 0.1,
         "size": 0.2, "color": "#f4f8ff", "shape": "puff", "life": 26}])
-S("thistime", 197, "lanew", LANE_G("grittedAngry"), cam([-14, 2.0, 0], [-6, 2.6, 6], push=0.25, fov=50, shake=IMPACT(0, 0.5)), vfx=[FLOSSIE()])
+S("thistime", 197, "lanew", LANE_G("asleep", [(200, "grittedAngry")]), cam([-14, 2.0, 0], [-6, 2.6, 6], push=0.25, fov=50, shake=IMPACT(0, 0.5)), vfx=[FLOSSIE()])
 S("intown", 201, "lanew", LANE_G("grittedAngry"), cam([0, 1, 10], [26, 22, 40], push=0.15, fov=56), vfx=[FLOSSIE()], crowds=LANE_ARMY())
 S("hundred", 205, "fairt", [], cam([0, 0, 2], [0, 40, 30], push=0.15, fov=56, rise=-3), crowds=ARMY("angry", run=True, seed=14, n=1.2))
 
 # ================================================================ 6. Flossie falls (63-68.7 s)
 d = D(209)
-S("ran", 209, "lanew", [GA("bramgnome", 0, 0, None, "grittedAngry", gear=False, clips=[("runLeaning", -1)], path=[(0, 0.0, 4.0), (d, F[0] - 1.4, F[1] + 1.6)])] + LANE_G()[:2],
-  cam([F[0], 2.0, F[1] + 1], [F[0] - 3, 3.4, F[1] + 11], push=0.18, fov=48), vfx=[FLOSSIE()])
-S("crack", 215, "lanew", [GA("bramgnome", F[0] - 1.4, F[1] + 1.6, 120, "shocked", gear=False, clips=[("cower", 3)])] + LANE_G()[:2],
-  cam([F[0] - 0.5, 2.6, F[1]], [F[0] + 0.6, 3.4, F[1] + 7.5], push=0.08, fov=48, shake=IMPACT(2, 0.9)), vfx=FALL(2), touch=["bramgnome", "objects"])
-S("fell", 216, "lanew", [GA("bramgnome", F[0] + 1.6, F[1] + 1.6, YAW((F[0] + 1.6, F[1] + 1.6), (F[0] - 2.4, F[1])), "hollowShock")] + LANE_G()[:2], cam([F[0] - 1.6, 0.9, F[1]], [F[0] - 1.0, 2.8, F[1] + 9.0], push=0.15, fov=48),
-  vfx=[LYING(F[0] - 2.4, F[1] + 0.3)])
+S("ran", 209, "lanew", [GA("bramgnome", 0, 0, None, "grittedAngry", gear=False, clips=[("runLeaning", -1)], path=[(0, 0.0, 4.0), (d, F[0] + 1.2, F[1] + 1.6)])] + LANE_G()[:2],
+  cam([F[0], 2.0, F[1] + 1], [F[0] - 3, 3.4, F[1] + 11], push=0.18, fov=48),
+  vfx=[FLOSSIE(tiltKeys=[{"f": d - 9, "v": 0}, {"f": d - 6, "v": -7}, {"f": d - 3, "v": 6}, {"f": d, "v": -5}])])   # bumped: she wobbles before the crack
+S("crack", 215, "lanew", [GA("bramgnome", F[0] + 1.2, F[1] + 1.6, -140, "shocked", gear=False, clips=[("cower", 3)])] + LANE_G()[:2],
+  cam([F[0] - 1.4, 2.2, F[1]], [F[0] - 0.6, 3.6, F[1] + 10.0], push=0.08, fov=50, shake=IMPACT(2, 0.9)), vfx=FALL(2), touch=["bramgnome", "objects"])
 S("snapped", 219, "lanew", LANE_G()[:2], cam([F[0] - 1.2, 0.4, F[1] + 1.2], [F[0] + 2.6, 1.3, F[1] + 5.0], push=0.12, fov=44), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], cine=DOF(0, 0.004))
 
 # ================================================================ 7. the silence and the realisation (68.7-82 s): no snaps, slow pushes
@@ -256,17 +256,17 @@ S("turned", 231, "fairt", [GA(ch, *p, 0, "blank", [(233, "surprised")], gear=Fal
 S("emptyspot", 235, "lanew", LANE_G("blank"), cam([F[0] - 1.2, 0.8, F[1]], [F[0] + 0.6, 3.8, F[1] + 10.5], push=0.12, fov=46, hh=0.2), vfx=[LYING(F[0] - 2.4, F[1] + 0.3), HOLE])
 S("understood", 238, "fairt", [A("me", *ME_F, -10, "hollowShock", [(241, "holdingTears")])], close_on(*ME_F, -10, push=0.1, hh=0.2), lights=[FACEKEY(*ME_F)],
   crowds=[GN(18, (-9, 13.5, 4, 16.5), "stunned", 180, 17)], cine=DOF(0, 0.004))
-S("lazy", 242, "lane", [GA("ozagnome", *OG, YAW(OG, F), "asleep", clips=[("dozeNod", -1)])] + [LANE_G()[0], LANE_G()[2]], GC(*OG, YAW(OG, F), dist=4.6, side=1.2, hh=0.2),
-  vfx=[FLOSSIE()], lights=[FACEKEY(*OG, i=60, y=-2.4)])
-S("lazy2", 247, "lane", [GA("parksgnome", *PG, YAW(PG, F), "asleep", clips=[("dozeNod", -1)])] + LANE_G()[1:], GC(*PG, YAW(PG, F), dist=4.0, side=-1.2, hh=0.2),
-  vfx=[FLOSSIE()], lights=[FACEKEY(*PG, i=60, y=-2.4)])
-# "They sleep because somebody": midnight callback, Flossie standing watch over the sleeping street
-S("watchnight", 250, "night", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] - 6, 8, F[1] + 20], push=0.12, fov=50, hh=0.2), vfx=[FLOSSIE()],
-  lights=[{"kind": "spot", "pos": [F[0] - 3, 14, F[1] + 6], "target": [F[0], 2.5, F[1]], "color": "#c8d8ff", "intensity": 160, "angle": 22, "penumbra": 0.8}])
-S("watching", 253, "night", LANE_G(), cam([F[0], 4.0, F[1]], [F[0] + 1.8, 3.2, F[1] + 6.6], push=0.1, fov=42, hh=0.2), vfx=[FLOSSIE()],
-  lights=[{"kind": "spot", "pos": [F[0] - 3, 14, F[1] + 6], "target": [F[0], 3.5, F[1]], "color": "#c8d8ff", "intensity": 160, "angle": 18, "penumbra": 0.8}, COOL(*F)])
-S("wasright", 257, "kit", [A("grandma", *GR, -10, "touched", [(259, "wink")])], close_on(*GR, -10, push=0.1, side=-1.2), vfx=[PIES], lights=[FACEKEY(*GR, c="#ffd8a8")],
-  sfx=[{"type": "transition", "at": 0, "gain": -6}])
+# "Gnomes don't sleep all day": the midnight callback (zaiyh's beat sheet): the gnomes awake and on guard, Flossie in front of them,
+# her signature sound back very quietly (zaiyh's idea: ties the reveal to her introduction)
+S("lazy", 242, "nightw", LANE_G("asleep", [(243, "stern")]), GC(*PG, YAW(PG, F), dist=4.6, side=0.8, push=0.1, hh=0.2),   # same framing as "that guards it at night"
+  vfx=[FLOSSIE()], lights=[COOL(*PG, y=-2.4)], sfx=[{"type": "bell_pop", "word": 244, "gain": -16}])
+# "because they're lazy.": the Parks' gnome on night duty, lantern up (callback to its introduction)
+S("lazy2", 247, "nightw", LANE_G("stern"), GC(*OG, YAW(OG, F), dist=4.4, side=1.0, hh=0.2),
+  vfx=[FLOSSIE()], lights=[COOL(*OG, y=-2.4)])
+# "They sleep because somebody": back in daylight, the street asleep and Flossie in the middle of it
+S("watchnight", 250, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] - 6, 8, F[1] + 20], push=0.12, fov=50, hh=0.2), vfx=[FLOSSIE()])
+S("watching", 253, "lane", LANE_G(), cam([F[0], 4.0, F[1]], [F[0] + 1.8, 2.0, F[1] + 6.6], push=0.1, fov=42, hh=0.2), vfx=[FLOSSIE()])
+S("wasright", 257, "kit", [A("grandma", *GR, -10, "touched", [(259, "wink")])], close_on(*GR, -10, push=0.1, side=-1.2), vfx=[PIES], lights=[FACEKEY(*GR, c="#ffd8a8")])
 S("hasto", 260, "fairt", [A("me", *ME_F, -170, "worried", [(263, "determined")], look=[0, 0.2])], close_on(*ME_F, -170, push=0.15, side=1.2), lights=[FACEKEY(ME_F[0], ME_F[1] - 14)])
 
 # ================================================================ 8. standing watch (82-100 s)
@@ -320,12 +320,13 @@ S("wobbliest", 345, "lanewarm", [A("bram", *BR_G, 10, "panicked", [(348, "terrif
 
 # ================================================================ energy pass (lab/lessons) and hook punches
 k.snap("street", 0, amt=0.15, a=0.3, sound="pop")         # frame 0 already moving
+k.snap("agnome", 6, amt=0.22, a=0.3, sound="pop")         # beat sheet: snap zoom toward the sleeping gnome
 k.snap("angry", 34, a=0.5, sound=None); k.snap("onerule", 72, amt=0.2, a=0.3, sound=None); k.snap("sword", 68, a=0.5, sound=None)
 k.snap("eyes", 160, amt=0.2, a=0.4, sound=None); k.snap("hundred", 206, a=0.3, sound=None)
 k.punch("birdlegs", 119, 0.3); k.punch("intown", 202, 0.35)
 # no snap on wides, two-shots, tracking shots or anything in the silence (it must not be rushed: notes.md)
-k.energy(skip={"street", "between", "row", "midnight", "everyone", "fair", "pies", "dog", "threw", "hose", "tookhose", "intown", "hundred", "army0", "ran", "crack",
+k.energy(skip={"street", "between", "row", "midnight", "everyone", "fair", "pies", "dog", "threw", "hose", "tookhose", "intown", "hundred", "army0", "ran", "crack", "standwatch",
                "quiet", "stopped", "turned", "emptyspot", "understood", "lazy", "lazy2", "watchnight", "watching", "wasright", "climbed", "climbs", "wobble1", "wobble2",
-               "wobble3", "hourlater", "snoring", "fairstood", "everyday", "twoofus", "wobbliest", "mine", "daytime", "sodoi", "lifted", "ten", "fell", "snapped"})
+               "wobble3", "hourlater", "snoring", "fairstood", "everyday", "twoofus", "wobbliest", "mine", "daytime", "sodoi", "lifted", "ten", "snapped", "standwatch"})
 
 k.write(audio="audio/gnomes.wav", names=["Flossie", "Bram", "Grandma", "Bird Legs"])

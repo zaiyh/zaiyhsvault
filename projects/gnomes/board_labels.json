@@ -17,7 +17,7 @@
   "line": "has a garden gnome",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 47 %"
+  "camera": "close-up, push-in 53 %, shake"
  },
  {
   "n": 3,
@@ -227,7 +227,7 @@
   "line": "She stands on one leg,",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 32 %"
  },
  {
   "n": 24,
@@ -237,7 +237,7 @@
   "line": "and so do I.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "medium, push-in 15 %"
+  "camera": "medium, push-in 19 %"
  },
  {
   "n": 25,
@@ -297,7 +297,7 @@
   "line": "\"Somebody has to stand watch.\"",
   "look": "INTERIOR_SUNBEAM",
   "set": "kitchen",
-  "camera": "close-up, push-in 23 %"
+  "camera": "close-up, push-in 12 %"
  },
  {
   "n": 31,
@@ -483,35 +483,25 @@
   "n": 49,
   "id": "49_crack",
   "t": 64.97,
-  "dur": 0.6,
-  "line": "Crack!",
+  "dur": 1.87,
+  "line": "Crack! Flossie fell over.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 6 %, shake"
+  "camera": "medium, push-in 7 %, shake"
  },
  {
   "n": 50,
-  "id": "50_fell",
-  "t": 65.57,
-  "dur": 1.27,
-  "line": "Flossie fell over.",
-  "look": "DAY_FAIR",
-  "set": "gardenLane",
-  "camera": "close-up, push-in 15 %"
- },
- {
-  "n": 51,
-  "id": "51_snapped",
+  "id": "50_snapped",
   "t": 66.83,
   "dur": 1.87,
   "line": "Her leg snapped clean off.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up"
+  "camera": "close-up, push-in 22 %"
  },
  {
-  "n": 52,
-  "id": "52_quiet",
+  "n": 51,
+  "id": "51_quiet",
   "t": 68.7,
   "dur": 1.2,
   "line": "Everything went quiet.",
@@ -520,178 +510,178 @@
   "camera": "wide, push-in 8 %"
  },
  {
-  "n": 53,
-  "id": "53_stopped",
+  "n": 52,
+  "id": "52_stopped",
   "t": 69.9,
   "dur": 1.47,
   "line": "Every gnome stopped and",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 7 %"
+  "camera": "close-up, push-in 8 %"
  },
  {
-  "n": 54,
-  "id": "54_turned",
+  "n": 53,
+  "id": "53_turned",
   "t": 71.37,
   "dur": 0.8,
   "line": "turned to look at",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 8 %"
+  "camera": "close-up"
  },
  {
-  "n": 55,
-  "id": "55_emptyspot",
+  "n": 54,
+  "id": "54_emptyspot",
   "t": 72.17,
   "dur": 0.87,
   "line": "the empty spot.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "medium, push-in 11 %"
+  "camera": "medium, push-in 13 %"
  },
  {
-  "n": 56,
-  "id": "56_understood",
+  "n": 55,
+  "id": "55_understood",
   "t": 73.03,
   "dur": 1.3,
   "line": "That's when I understood.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 10 %"
+  "camera": "close-up, push-in 9 %"
  },
  {
-  "n": 57,
-  "id": "57_lazy",
+  "n": 56,
+  "id": "56_lazy",
   "t": 74.33,
   "dur": 1.27,
   "line": "Gnomes don't sleep all day",
-  "look": "DAY_FAIR",
+  "look": "NIGHT_MOODY",
   "set": "gardenLane",
-  "camera": "close-up, push-in 4 %"
+  "camera": "close-up, push-in 24 %"
  },
  {
-  "n": 58,
-  "id": "58_lazy2",
+  "n": 57,
+  "id": "57_lazy2",
   "t": 75.6,
   "dur": 1.03,
   "line": "because they're lazy.",
-  "look": "DAY_FAIR",
+  "look": "NIGHT_MOODY",
   "set": "gardenLane",
-  "camera": "close-up, push-in 39 %"
+  "camera": "close-up"
  },
  {
-  "n": 59,
-  "id": "59_watchnight",
+  "n": 58,
+  "id": "58_watchnight",
   "t": 76.63,
   "dur": 0.93,
   "line": "They sleep because",
-  "look": "NIGHT_MOODY",
+  "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "wide, push-in 11 %"
+  "camera": "wide, push-in 13 %"
  },
  {
-  "n": 60,
-  "id": "60_watching",
+  "n": 59,
+  "id": "59_watching",
   "t": 77.57,
   "dur": 1.7,
   "line": "somebody is standing watch.",
-  "look": "NIGHT_MOODY",
+  "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 12 %"
+  "camera": "close-up, push-in 7 %"
  },
  {
-  "n": 61,
-  "id": "61_wasright",
+  "n": 60,
+  "id": "60_wasright",
   "t": 79.27,
   "dur": 1.03,
   "line": "Grandma was right.",
   "look": "INTERIOR_SUNBEAM",
   "set": "kitchen",
-  "camera": "close-up, push-in 6 %"
+  "camera": "close-up, push-in 13 %"
  },
  {
-  "n": 62,
-  "id": "62_hasto",
+  "n": 61,
+  "id": "61_hasto",
   "t": 80.3,
   "dur": 1.7,
   "line": "Somebody has to stand watch.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 28 %"
+  "camera": "close-up, push-in 23 %"
  },
  {
-  "n": 63,
-  "id": "63_climbed",
+  "n": 62,
+  "id": "62_climbed",
   "t": 82,
   "dur": 1.5,
   "line": "I climbed onto the fountain.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "medium, push-in 13 %"
+  "camera": "medium, push-in 16 %"
  },
  {
-  "n": 64,
-  "id": "64_lifted",
+  "n": 63,
+  "id": "63_lifted",
   "t": 83.5,
   "dur": 1.17,
   "line": "I lifted one leg.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "medium, push-in 16 %"
+  "camera": "medium, push-in 14 %"
  },
  {
-  "n": 65,
-  "id": "65_yawned",
+  "n": 64,
+  "id": "64_yawned",
   "t": 84.67,
   "dur": 1.3,
   "line": "One gnome yawned.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 26 %"
+  "camera": "close-up, push-in 31 %"
  },
  {
-  "n": 66,
-  "id": "66_ten",
+  "n": 65,
+  "id": "65_ten",
   "t": 85.97,
   "dur": 0.83,
   "line": "Then ten.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 15 %"
+  "camera": "close-up, push-in 13 %"
  },
  {
-  "n": 67,
-  "id": "67_shake",
+  "n": 66,
+  "id": "66_shake",
   "t": 86.8,
   "dur": 1.63,
   "line": "Then my leg started to shake.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 20 %, shake"
+  "camera": "close-up, push-in 26 %, shake"
  },
  {
-  "n": 68,
-  "id": "68_lookflossie",
+  "n": 67,
+  "id": "67_lookflossie",
   "t": 88.43,
   "dur": 1.3,
   "line": "Bram looked at Flossie.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 32 %"
+  "camera": "close-up, push-in 19 %"
  },
  {
-  "n": 69,
-  "id": "69_lookme",
+  "n": 68,
+  "id": "68_lookme",
   "t": 89.73,
   "dur": 0.93,
   "line": "Then he looked at me.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 18 %"
+  "camera": "close-up, push-in 33 %"
  },
  {
-  "n": 70,
-  "id": "70_climbs",
+  "n": 69,
+  "id": "69_climbs",
   "t": 90.67,
   "dur": 1.93,
   "line": "He climbed up next to me and lifted his.",
@@ -700,8 +690,8 @@
   "camera": "medium, push-in 12 %"
  },
  {
-  "n": 71,
-  "id": "71_wobble1",
+  "n": 70,
+  "id": "70_wobble1",
   "t": 92.6,
   "dur": 0.77,
   "line": "Wobble.",
@@ -710,18 +700,18 @@
   "camera": "medium, push-in 15 %"
  },
  {
-  "n": 72,
-  "id": "72_wobble2",
+  "n": 71,
+  "id": "71_wobble2",
   "t": 93.37,
   "dur": 0.57,
   "line": "Wobble.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "medium, push-in 12 %"
+  "camera": "medium, push-in 11 %"
  },
  {
-  "n": 73,
-  "id": "73_wobble3",
+  "n": 72,
+  "id": "72_wobble3",
   "t": 93.93,
   "dur": 0.67,
   "line": "Wobble.",
@@ -730,28 +720,28 @@
   "camera": "medium, push-in 12 %, shake"
  },
  {
-  "n": 74,
-  "id": "74_hourlater",
+  "n": 73,
+  "id": "73_hourlater",
   "t": 94.6,
   "dur": 1.17,
   "line": "One hour later,",
   "look": "GOLDEN_HOUR",
   "set": "summerFair",
-  "camera": "wide, push-in 12 %"
+  "camera": "wide, push-in 11 %"
  },
  {
-  "n": 75,
-  "id": "75_snoring",
+  "n": 74,
+  "id": "74_snoring",
   "t": 95.77,
   "dur": 1.53,
   "line": "every gnome was snoring.",
   "look": "GOLDEN_HOUR",
   "set": "summerFair",
-  "camera": "close-up, push-in 9 %"
+  "camera": "close-up, push-in 12 %"
  },
  {
-  "n": 76,
-  "id": "76_fairstood",
+  "n": 75,
+  "id": "75_fairstood",
   "t": 97.3,
   "dur": 1.8,
   "line": "The whole fair just stood there,",
@@ -760,8 +750,8 @@
   "camera": "medium, push-in 12 %"
  },
  {
-  "n": 77,
-  "id": "77_covered",
+  "n": 76,
+  "id": "76_covered",
   "t": 99.1,
   "dur": 1.13,
   "line": "covered in tomato.",
@@ -770,28 +760,28 @@
   "camera": "close-up, push-in 23 %"
  },
  {
-  "n": 78,
-  "id": "78_newleg",
+  "n": 77,
+  "id": "77_newleg",
   "t": 100.23,
   "dur": 1.8,
   "line": "Now Flossie has a new leg.",
   "look": "GOLDEN_HOUR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 32 %"
+  "camera": "close-up, push-in 28 %"
  },
  {
-  "n": 79,
-  "id": "79_glued",
+  "n": 78,
+  "id": "78_glued",
   "t": 102.03,
   "dur": 1.2,
   "line": "Bram glued it on.",
   "look": "GOLDEN_HOUR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 26 %"
+  "camera": "close-up, push-in 34 %"
  },
  {
-  "n": 80,
-  "id": "80_everyday",
+  "n": 79,
+  "id": "79_everyday",
   "t": 103.23,
   "dur": 1.33,
   "line": "And every day at noon,",
@@ -800,8 +790,8 @@
   "camera": "wide, push-in 15 %"
  },
  {
-  "n": 81,
-  "id": "81_twoofus",
+  "n": 80,
+  "id": "80_twoofus",
   "t": 104.57,
   "dur": 2.17,
   "line": "two of us stand watch on one leg.",
@@ -810,13 +800,13 @@
   "camera": "medium, push-in 15 %"
  },
  {
-  "n": 82,
-  "id": "82_wobbliest",
+  "n": 81,
+  "id": "81_wobbliest",
   "t": 106.73,
   "dur": 2.63,
   "line": "Bram's still the wobbliest.",
   "look": "GOLDEN_HOUR",
   "set": "gardenLane",
-  "camera": "medium, push-in 12 %, shake"
+  "camera": "medium, push-in 11 %, shake"
  }
 ]

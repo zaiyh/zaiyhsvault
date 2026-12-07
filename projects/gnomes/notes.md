@@ -44,3 +44,25 @@ splats, the garden lane set and the fairSquare restyle (see Locations).
   (a village green and bandstand / mayor's stage close the back), grass and gravel paths instead of cobbles, a big
   tiered fountain in the centre (the hero's stand), new house style and colours, new stalls (pie stall, tomato stall,
   lemonade), hay bales, picnic tables, a summer colour scheme for bunting and string lights unlike the lantern/kite fairs.
+
+## Stage 5: zaiyh's final beat sheet (2026-12-07), applied
+Target 108 s; match every shot to the narration. Pace: fast for the opening, gnome intros and fair chaos; controlled for
+Flossie's intro and Grandma's warning; very slow for the fall and the revelation; escalating comedy for the one-leg
+sequence; quick and funny for the final wobble. No added scenes, no story or dialogue changes.
+- Hook: high over the street, snap zoom to a sleeping gnome, midnight flash as its eyes open, Flossie alone on one leg
+  with her signature sound, flash-forward of the angry army at the fair (do not reveal the twist).
+- Rules: lantern / shovel / sword gnomes in quick shots; sharp snap on "only one rule"; serious sleeping-gnome close-up.
+- Flossie on one leg, then a **match cut** to the hero doing the same; Bram's "Bird Legs"; the street picks it up;
+  Grandma, camera slower on "Somebody has to stand watch."
+- Fair: Bram's new air horn, blown at noon, quick cuts of eyes / pies / dog / tomatoes / hose; the second horn must
+  clearly wake every gnome in town; the army reveal from a wide overhead shot.
+- Fall: a gnome bumps Flossie, she **wobbles, then falls**; "Crack!" with a sharp snap; the broken leg visible.
+- Revelation: **all music and sound effects out**, no snap zooms or quick cuts; heads turn slowly to the empty spot;
+  slow move to the hero; a **midnight callback showing the gnomes awake and on guard**; Grandma on "Grandma was right";
+  emotional music returns gently after.
+- **Flossie's signature sound: at her introduction, then very quietly in the midnight callback (zaiyh's idea, ties
+  the reveal to the start), then for the new leg. Not elsewhere.**
+- Sacrifice: climb, leg up, one gnome yawns then ten then more, leg shakes; Bram looks at Flossie, at the hero, a
+  pause, then climbs; each "Wobble" bigger and funnier; golden hour, every gnome snoring, mayor in tomatoes.
+- Ending: Flossie with her new leg, Bram proud beside her with the hero, both on one leg; Bram's wobble is the last
+  joke; cut right after it.
