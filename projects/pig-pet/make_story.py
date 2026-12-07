@@ -155,6 +155,8 @@ def bench(x, z, eaten=None, bow=False, cue=None):
     items = [{"shape": "box", "pos": list(p), "size": list(s), "color": c, **({"vanish": eaten[i] - g0} if eaten and i in eaten else {})} for i, (p, s, c) in enumerate(parts)]
     if bow: items += [{"shape": "box", "pos": [x, 2.9, z - 0.7], "size": [0.35, 1.6, 0.3], "color": "#d8202a"}, {"shape": "box", "pos": [x - 0.55, 3.5, z - 0.6], "size": [0.9, 0.6, 0.3], "color": "#d8202a", "rotZ": 25},
                       {"shape": "box", "pos": [x + 0.55, 3.5, z - 0.6], "size": [0.9, 0.6, 0.3], "color": "#d8202a", "rotZ": -25}]
+    if bow and eaten and 4 in eaten:   # the bow goes with the top back slat it is tied to (it floated in the air after, v7)
+        for it in items[-3:]: it["vanish"] = eaten[4] - g0
     return {"type": "props", "items": items}
 
 # ================================================================ 1. the world's rule (0-47)
