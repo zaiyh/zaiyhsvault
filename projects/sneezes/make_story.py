@@ -43,13 +43,12 @@ SCENES = {"street": dict(set="oldTown", look="DAY_FAIR", lookOverrides=HAZE), "g
           "park": dict(set="park", look="DAY_FAIR", lookOverrides=HAZE), "bed": dict(set="bedroom", **IN), "gran": dict(set="grandmaRoom", **IN),
           "fair": dict(set="fairSquare", look="DAY_FAIR", lookOverrides=FAIRDAY, setParams=KF), "storm": dict(set="fairSquare", look="RAIN_OVERCAST", lookOverrides=STORM, setParams=KF),
           "gold": dict(set="fairSquare", look="GOLDEN_HOUR", lookOverrides=GOLD, setParams=KF)}
-CUES = [0, 3, 7, 11, 14, 17, 21, 27,
-        32, 38, 43, 46, 49, 53, 58, 63, 70, 75, 78, 85, 88, 93, 95,
-        97, 103, 107, 111, 116, 120, 123, 126, 129, 133, 134, 135,
-        140, 143, 147, 152, 157, 160, 164, 167, 171, 174, 177, 182,
-        184, 191, 194, 199, 203, 205, 207, 211,
-        216, 221, 227, 228, 233, 234, 237, 240, 244, 251, 255, 262, 263, 264,
-        265, 268, 272, 277, 280, 284, 288, 293, 296, 301]
+CUES = [0, 3, 6, 10, 14, 20, 25, 30, 33, 37, 41, 47, 52, 55, 58, 62,
+        67, 72, 79, 84, 87, 94, 97, 102, 104, 106, 112, 116, 120, 125, 129, 132,
+        135, 138, 142, 143, 144, 149, 152, 156, 161, 166, 169, 173, 176, 180, 183, 186,
+        191, 193, 200, 203, 208, 212, 214, 216, 220, 225, 230, 236, 237, 242, 243, 246,
+        249, 253, 260, 264, 271, 272, 273, 274, 277, 281, 286, 289, 293, 297, 302, 305,
+        310]
 REST = {"tissue": "neutralTalk", "jett": "smug", "grandpa": "dotSmile", "mayor": "proud", "bandkid": "happyArcs"}
 k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
@@ -174,251 +173,260 @@ PARKCROWD = lambda mood="cheer", seed=9: [{"palette": "town", "count": 14, "area
                                           {"palette": "town", "count": 8, "area": [-12, -23, 12, -20], "facing": 0, "mood": mood, "seed": seed + 1}]
 COOL = lambda x, z, y=0: FACEKEY(x, z, i=90, c="#dfe8ff", y=y)
 
-# ================================================================ 1. the hook (0-11.4 s)
-# frame 0 is the hook line in picture (lessons): a kid mid-sneeze, a rain cloud already popping over his head, voice from frame 0
-S("world", 0, "street", [AF("mayor", 0, 0, 0, "squeeze", ff=[(6, "hollowShock"), (16, "awkward")], sn=[4])],   # v2: the band hat's peak hid the face
+# ================================================================ 1. the hook (v3, 2026-12-07: the ability by 2 s, the tiny breeze by 5 s, the storm stakes by ~9 s)
+# "When I sneeze," frame 0 is Tissue's ACHOO in close-up (lessons: an event on frame 0, voice running, snap zoom)
+S("achoo0", 0, "street", [AF("tissue", 0, 0, 0, "squeeze", ff=[(12, "blank"), (24, "sweatSmile")], sn=[4])],
+  close_on(0, 0, 0, push=0.15), vfx=TINY(0, 0, 0, 4), lights=[FACEKEY(0, 0)], crowds=TOWN_ST("calm", 0.3))
+# "the weather changes.": his weather, a cloud the size of a fist pops over his head
+S("changes", 3, "street", [AF("tissue", 0, 0, 0, "hopeful", ff=[(18, "blank")], look=[0.1, 0.35])],
+  close_on(0, 0, 0, dist=9.0, side=1.6, push=0.14, ty=3.8, h=4.6), vfx=[CLOUD(0.9, 5.8, 0.9, size=0.6, dark=0, rain=0, appear=3)],
+  lights=[FACEKEY(0, 0)], crowds=TOWN_ST("calm", 0.3))
+# "Mine's a breeze the"
+S("breeze", 6, "street", [AF("tissue", 0, 0, 0, "deadpan", ff=[(14, "sweatSmile")], look=[0.1, 0.05])],
+  close_on(0, 0, 0, dist=6.2, side=-1.6, push=0.1), vfx=[CLOUD(1.1, 4.9, 1.2, size=0.55, dark=0, rain=0),
+  {"type": "wind", "dir": [1, 0], "speed": 0.15, "box": [3, 1, 2], "centre": [1.3, 4.8, 1.2], "streaks": 6, "leaves": 1, "streakLength": 0.8}], lights=[FACEKEY(0, 0)])
+# "size of a hamster.": Jett laughs at it
+S("hamster", 10, "street", [AF("jett", 1.4, -3.0, -15, "laugh", [(13, "smug")], clips=[("pointSide", 11)])],
+  close_on(1.4, -3.0, -15, push=0.2), lights=[FACEKEY(1.4, -3.0)], talk=True, crowds=[{"palette": "town", "count": 10, "area": [-9, -11, 9, -8], "facing": 0, "mood": "cheer", "seed": 7, "cheer": 0.5}])
+# the stakes: "And one day, that tiny sneeze" a flash of the big storm over the fair
+S("oneday", 14, "storm", [AF("mayor", 2.0, 3.0, 10, "terrified", [(19, "panicked")], clips=[("cower", 17)])],
+  cam([0, 9, -12], [3.0, 3.6, 16], push=0.18, fov=56, shake=IMPACT(12, 0.4)), vfx=TILES("low") + kites(rip_at=6) + [HAIL(0, -2), BOLT([-6, 27, -24], [-4, 0, -20], 10, seed=5)],
+  crowds=FAIRCROWD("worried"), lights=[COOL(2.0, 3.0)])
+# "had to stop a storm"
+S("stopstorm", 20, "storm", [AF("tissue", *TL, 0, "determined", [(22, "hopeful")], look=[0, 0.2], lift=LEDGE_Y)],
+  cam([TL[0], LEDGE_Y + 5.6, TL[1]], [TL[0] + 1.6, LEDGE_Y + 2.6, TL[1] + 7.6], push=0.12, fov=52),
+  vfx=[LEDGE] + TILES("high") + [HAIL(0, -32, w=20, d=6, y=LEDGE_Y + 8, h=24, n=900)], lights=[COOL(*TL, y=LEDGE_Y)])
+# "that covered the whole town.": high wide, the black cloud over the whole square, a bolt
+S("wholetown", 25, "storm", [], cam([0, 24, 34], [0, 6, -20], push=0.1, fov=62, hh=0.4),
+  vfx=TILES("low") + kites(rip_at=4) + [HAIL(0, 6, w=44, d=24, y=14, h=30), BOLT([8, 30, -30], [5, 0, -14], 8, seed=9)], crowds=FAIRCROWD("worried", seed=21))
+# "In this world," the world rule now comes after the hook: the mayor's sneeze pops a rain cloud
+S("world", 30, "street", [AF("mayor", 0, 0, 0, "squeeze", ff=[(6, "hollowShock"), (16, "awkward")], sn=[4])],
   cam([0, 5.0, 0], [1.4, 4.8, 12.0], push=0.15, fov=52), vfx=[PUFF(0, 0, 0, 4, 0.9), CLOUD(0.6, 9.0, -0.4, size=3.0, dark=0.55, appear=4, pour=10)],
   lights=[FACEKEY(0, 0)], crowds=TOWN_ST("cheer"))
-# "sneezes make the weather": a wide of the street, one sneeze a gust of leaves, another a rain cloud
-d = D(3)
-S("weather", 3, "street", [AF("bandkid", -3.4, -1.0, 20, "squeeze", ff=[(14, "surprised")], sn=[10]), AF("mayor", 3.6, 0.6, -20, "awkward", ff=[(20, "pout")])],   # his cloud from shot 1 still raining
+# "everyone's sneeze makes weather.": a wide of the street, one sneeze a gust of leaves, another a rain cloud
+S("weather", 33, "street", [AF("bandkid", -3.4, -1.0, 20, "squeeze", ff=[(14, "surprised")], sn=[10]), AF("mayor", 3.6, 0.6, -20, "awkward", ff=[(20, "pout")])],
   cam([0, 4.2, -0.5], [0.5, 6.2, 19.0], push=0.12, fov=52),
   vfx=[PUFF(-3.4, -1.0, 20, 10, 0.8), {"type": "wind", "dir": [1, 0.2], "speed": 1.2, "box": [30, 6, 10], "centre": [2, 3, 0], "streaks": 50, "leaves": 40},
        CLOUD(3.6, 7.6, 0.6, size=3.2, dark=0.6, pour=0)], crowds=TOWN_ST("cheer"))
 # "Big kids sneeze thunder.": Jett from low, a black cloud and a bolt
-S("thunder", 7, "street", [AF("jett", 0, -2.0, 0, "smug", [(10, "triumphant")], sn=[choo(7, 10)])],
-  cam([0, 6.4, -2.0], [1.0, 2.8, 11.5], push=0.12, fov=56, shake=IMPACT(choo(7, 10) + 2, 0.6)),
-  vfx=[PUFF(0, -2.0, 0, choo(7, 10), 1.4), CLOUD(1.5, 15, -9, size=11, dark=0.85, appear=choo(7, 9), rain=0), BOLT([3, 13, -9], [6, 0, -12], choo(7, 10) + 2, seed=3)],
+S("thunder", 37, "street", [AF("jett", 0, -2.0, 0, "smug", [(40, "triumphant")], sn=[choo(37, 40)])],
+  cam([0, 6.4, -2.0], [1.0, 2.8, 11.5], push=0.12, fov=56, shake=IMPACT(choo(37, 40) + 2, 0.6)),
+  vfx=[PUFF(0, -2.0, 0, choo(37, 40), 1.4), CLOUD(1.5, 15, -9, size=11, dark=0.85, appear=choo(37, 39), rain=0), BOLT([3, 13, -9], [6, 0, -12], choo(37, 40) + 2, seed=3)],
   lights=[FACEKEY(0, -2.0)])
-# "But me? Achoo.": Tissue's tiny sneeze, close (the signature sound goes here at stage 6)
-S("butme", 11, "street", [AF("tissue", 0, 0, 0, "nervous", [(13, "squeeze")], ff=[(26, "blank"), (40, "embarrassed")], sn=[14])],
-  close_on(0, 0, 0, push=0.12), vfx=TINY(0, 0, 0, 14), lights=[FACEKEY(0, 0)], crowds=TOWN_ST("calm", 0.3))
-S("breeze", 14, "street", [AF("tissue", 0, 0, 0, "deadpan", ff=[(14, "sweatSmile")], look=[0.1, 0.05])],
-  close_on(0, 0, 0, dist=6.2, side=-1.6, push=0.1), vfx=[CLOUD(1.1, 4.9, 1.2, size=0.55, dark=0, rain=0),
-  {"type": "wind", "dir": [1, 0], "speed": 0.15, "box": [3, 1, 2], "centre": [1.3, 4.8, 1.2], "streaks": 6, "leaves": 1, "streakLength": 0.8}], lights=[FACEKEY(0, 0)])
-S("hamster", 17, "street", [AF("jett", 1.4, -3.0, -15, "laugh", [(20, "smug")], clips=[("pointSide", 18)])],
-  close_on(1.4, -3.0, -15, push=0.2), lights=[FACEKEY(1.4, -3.0)], talk=True, crowds=[{"palette": "town", "count": 10, "area": [-9, -11, 9, -8], "facing": 0, "mood": "cheer", "seed": 7, "cheer": 0.5}])
-# the curiosity line: a flash of the big storm over the fair (teases it, gives away nothing)
-S("oneday", 21, "storm", [AF("mayor", 2.0, 3.0, 10, "terrified", [(26, "panicked")], clips=[("cower", 24)])],
-  cam([0, 9, -12], [3.0, 3.6, 16], push=0.18, fov=56, shake=IMPACT(12, 0.4)), vfx=TILES("low") + kites(rip_at=6) + [HAIL(0, -2), BOLT([-6, 27, -24], [-4, 0, -20], 10, seed=5)],
-  crowds=FAIRCROWD("worried"), lights=[COOL(2.0, 3.0)])
-S("stopstorm", 27, "storm", [AF("tissue", *TL, 0, "determined", [(29, "hopeful")], look=[0, 0.2], lift=LEDGE_Y)],
-  cam([TL[0], LEDGE_Y + 5.6, TL[1]], [TL[0] + 1.6, LEDGE_Y + 2.6, TL[1] + 7.6], push=0.12, fov=52),
-  vfx=[LEDGE] + TILES("high") + [HAIL(0, -32, w=20, d=6, y=LEDGE_Y + 8, h=24, n=900)], lights=[COOL(*TL, y=LEDGE_Y)])
 
 # ================================================================ 2. Tissue, Jett, the rule, the blue patch (11.4-32.8 s)
-S("forty", 32, "bed", [AF("tissue", 0, -5.6, 0, "sweatSmile", [(37, "awkward")], sn=[choo(32, 33), choo(32, 36)])],
-  cam([0, 4.4, -5.6], [1.6, 5.0, 4.0], push=0.2, fov=48), vfx=TINY(0, -5.6, 0, choo(32, 33)) + TINY(0.2, -5.6, 10, choo(32, 36)), lights=[FACEKEY(0, -5.6)])
-d = D(38)
-S("tiny", 38, "street", [AF("tissue", 0, 0, None, "deadpan", [(42, "gloomy")], clips=[("walk", -1)], path=[(0, 0, -8), (d, 0, -2)])],
+S("forty", 41, "bed", [AF("tissue", 0, -5.6, 0, "sweatSmile", [(46, "awkward")], sn=[choo(32, 33), choo(32, 36)])],
+  cam([0, 4.4, -5.6], [1.6, 5.0, 4.0], push=0.2, fov=48), vfx=TINY(0, -5.6, 0, choo(41, 42)) + TINY(0.2, -5.6, 10, choo(41, 45)), lights=[FACEKEY(0, -5.6)])
+d = D(47)
+S("tiny", 47, "street", [AF("tissue", 0, 0, None, "deadpan", [(51, "gloomy")], clips=[("walk", -1)], path=[(0, 0, -8), (d, 0, -2)])],
   cam([0, 4.4, -6], [1.2, 5.0, 4.0], to=[1.2, 5.0, 7.0], fov=50),
   vfx=[{**PUFF(0, -8, 0, f, 0.25), "follow": 0} for f in (6, 22, 40)], crowds=TOWN_ST("calm"))   # puffs placed at the walk's start: follow adds the distance walked
-S("lightning", 43, "park", [AF("jett", 0, -6, 0, "squeeze", [(45, "triumphant")], sn=[choo(43, 45)])],
-  cam([0, 6.0, -6], [1.2, 2.8, 5.5], push=0.1, fov=58, shake=IMPACT(choo(43, 45) + 2, 0.5)),
-  vfx=[PUFF(0, -6, 0, choo(43, 45), 1.3), CLOUD(2, 17, -16, size=10, dark=0.85, rain=0, appear=choo(43, 45) + 1), BOLT([0.3, 5.0, -5.2], [2.0, 15, -15], choo(43, 45) + 1, seed=7, w=0.28)],
+S("lightning", 52, "park", [AF("jett", 0, -6, 0, "squeeze", [(54, "triumphant")], sn=[choo(43, 45)])],
+  cam([0, 6.0, -6], [1.2, 2.8, 5.5], push=0.1, fov=58, shake=IMPACT(choo(52, 54) + 2, 0.5)),
+  vfx=[PUFF(0, -6, 0, choo(52, 54), 1.3), CLOUD(2, 17, -16, size=10, dark=0.85, rain=0, appear=choo(52, 54) + 1), BOLT([0.3, 5.0, -5.2], [2.0, 15, -15], choo(52, 54) + 1, seed=7, w=0.28)],
   lights=[FACEKEY(0, -6)], crowds=PARKCROWD("stunned"), touch=["jett", "props"])   # the bolt leaves his sneeze
-S("claps", 46, "park", [AF("jett", 0, -6, 0, "proud", [(48, "bigHappy")], clips=[("armsUp", 47)])],
+S("claps", 55, "park", [AF("jett", 0, -6, 0, "proud", [(57, "bigHappy")], clips=[("armsUp", 56)])],
   cam([0, 4.0, -9], [0.5, 6.5, 9.0], push=0.15, fov=52), crowds=PARKCROWD("cheer"), lights=[FACEKEY(0, -6)])
-S("callsme", 49, "park", [AF("jett", 0, -6, 15, "smug", [(52, "laugh")], clips=[("pointSide", 51)])], close_on(0, -6, 15, push=0.2, whip=5),
-  lights=[FACEKEY(0, -6)], talk=True, crowds=PARKCROWD("cheer"), pop=52)
-S("everyone", 53, "park", [AF("tissue", 0, 0, 0, "embarrassed", [(57, "gloomy")], faceFx=[{"type": "blush"}])], close_on(0, 0, 0, push=0.2, side=1.2),
-  lights=[FACEKEY(0, 0)], cine=DOF(0, 0.004), crowds=[{"palette": "town", "count": 14, "area": [-10, -8, 10, -5], "facing": 0, "mood": "cheer", "seed": 11, "cheer": 0.6}], pop=57)
-S("onerule", 58, "gran", [AF("grandpa", 0, -6, 0, "dotSmile", [(61, "wink")], clips=[("pointUp", 61)])], close_on(0, -6, 0, push=0.2, whip=-5),
+S("callsme", 58, "park", [AF("jett", 0, -6, 15, "smug", [(61, "laugh")], clips=[("pointSide", 60)])], close_on(0, -6, 15, push=0.2, whip=5),
+  lights=[FACEKEY(0, -6)], talk=True, crowds=PARKCROWD("cheer"), pop=61)
+S("everyone", 62, "park", [AF("tissue", 0, 0, 0, "embarrassed", [(66, "gloomy")], faceFx=[{"type": "blush"}])], close_on(0, 0, 0, push=0.2, side=1.2),
+  lights=[FACEKEY(0, 0)], cine=DOF(0, 0.004), crowds=[{"palette": "town", "count": 14, "area": [-10, -8, 10, -5], "facing": 0, "mood": "cheer", "seed": 11, "cheer": 0.6}], pop=66)
+S("onerule", 67, "gran", [AF("grandpa", 0, -6, 0, "dotSmile", [(70, "wink")], clips=[("pointUp", 70)])], close_on(0, -6, 0, push=0.2, whip=-5),
   lights=[FACEKEY(0, -6)], talk=True, sfx=[{"type": "transition", "at": 0, "gain": -4}])
-S("takeback", 63, "street", [AF("mayor", 0.5, -1.0, 10, "squeeze", [(66, "shocked"), (68, "fuming")], sn=[choo(63, 65)], clips=[("wave", 67)])],
-  cam([0.5, 4.8, -1.0], [1.8, 6.0, 11.0], push=0.2, fov=50), vfx=[PUFF(0.5, -1.0, 10, choo(63, 65), 0.9), CLOUD(0.5, 7.8, -1.0, size=3.4, dark=0.7, appear=choo(63, 65) + 1, pour=L(63, 67))],
+S("takeback", 72, "street", [AF("mayor", 0.5, -1.0, 10, "squeeze", [(75, "shocked"), (77, "fuming")], sn=[choo(63, 65)], clips=[("wave", 76)])],
+  cam([0.5, 4.8, -1.0], [1.8, 6.0, 11.0], push=0.2, fov=50), vfx=[PUFF(0.5, -1.0, 10, choo(72, 74), 0.9), CLOUD(0.5, 7.8, -1.0, size=3.4, dark=0.7, appear=choo(72, 74) + 1, pour=L(72, 76))],
   lights=[FACEKEY(0.5, -1.0)], crowds=TOWN_ST("cheer"))
-S("weird", 70, "street", [AF("tissue", 0, 0, 0, "smug", [(73, "mischief")], look=[0, 0.12])], close_on(0, 0, 0, push=0.2, side=-1.2, whip=5),
-  lights=[FACEKEY(0, 0)], pop=73)
-d = D(75)
-S("wherever", 75, "grey", [AF("tissue", 0, 0, None, "worried", [(77, "nervous")], clips=[("walk", -1)], path=[(0, 0, -6), (d, 0, 0)])],
+S("weird", 79, "street", [AF("tissue", 0, 0, 0, "smug", [(82, "mischief")], look=[0, 0.12])], close_on(0, 0, 0, push=0.2, side=-1.2, whip=5),
+  lights=[FACEKEY(0, 0)], pop=82)
+d = D(84)
+S("wherever", 84, "grey", [AF("tissue", 0, 0, None, "worried", [(86, "nervous")], clips=[("walk", -1)], path=[(0, 0, -6), (d, 0, 0)])],
   cam([0, 5.0, -4], [1.4, 6.0, 7.0], to=[1.4, 6.0, 10.0], fov=52), vfx=PATCH(0, -6) + [RAIN(-5.5, -3, w=7, d=14), RAIN(5.5, -3, w=7, d=14)],
   crowds=TOWN_ST("worried", 0.4, 15), lights=[FACEKEY(0, -3)])
-S("patch", 78, "grey", [AF("tissue", 0, 0, 0, "happyArcs", [(83, "bigHappy")], look=[0, 0.25])],
-  cam([0, 10.4, -0.6], [1.6, 3.2, 4.2], push=0.1, fov=58, hh=0.4), vfx=PATCH(0, 0) + [RAIN(-5.5, 0, w=7, d=12), RAIN(5.5, 0, w=7, d=12), RAIN(0, -9, w=12, d=6)], pop=84)
-S("abovehead", 85, "grey", [AF("tissue", 0, 0, 0, "bigHappy", [(87, "catSmile")])], close_on(0, 0, 0, push=0.2, side=1.4),
+S("patch", 87, "grey", [AF("tissue", 0, 0, 0, "happyArcs", [(92, "bigHappy")], look=[0, 0.25])],
+  cam([0, 10.4, -0.6], [1.6, 3.2, 4.2], push=0.1, fov=58, hh=0.4), vfx=PATCH(0, 0) + [RAIN(-5.5, 0, w=7, d=12), RAIN(5.5, 0, w=7, d=12), RAIN(0, -9, w=12, d=6)], pop=93)
+S("abovehead", 94, "grey", [AF("tissue", 0, 0, 0, "bigHappy", [(96, "catSmile")])], close_on(0, 0, 0, push=0.2, side=1.4),
   vfx=PATCH(0, 0) + [RAIN(0, -6, w=16, d=4)], lights=[FACEKEY(0, 0, c="#fff2cc")])
-S("grandpa", 88, "gran", [AF("grandpa", 0, -6, 0, "happyArcs", [(90, "wink")], prop="item", item=PEPPER)], close_on(0, -6, 0, push=0.2, side=-1.2, whip=-5),
+S("grandpa", 97, "gran", [AF("grandpa", 0, -6, 0, "happyArcs", [(99, "wink")], prop="item", item=PEPPER)], close_on(0, -6, 0, push=0.2, side=-1.2, whip=-5),
   lights=[FACEKEY(0, -6)], talk=True, sfx=[{"type": "transition", "at": 0, "gain": -4}])
-S("smallsneeze", 93, "gran", [AF("grandpa", 0, -6, 0, "wink", [(94, "dotSmile")], prop="item", item=PEPPER, clips=[("presentPlate", 93)], faceFx=[{"type": "sparkles"}])],
-  close_on(0, -6, 0, push=0.2, side=1.2), lights=[FACEKEY(0, -6, c="#fff2c8")], talk=True, pop=94)
-S("doubt", 95, "gran", [AF("tissue", 2.4, -1.8, YAW((2.4, -1.8), (0, -6)), "confused", [(96, "thinking")], look=[0, 0.08])],   # Tissue doesn't buy it yet
+S("smallsneeze", 102, "gran", [AF("grandpa", 0, -6, 0, "wink", [(103, "dotSmile")], prop="item", item=PEPPER, clips=[("presentPlate", 102)], faceFx=[{"type": "sparkles"}])],
+  close_on(0, -6, 0, push=0.2, side=1.2), lights=[FACEKEY(0, -6, c="#fff2c8")], talk=True, pop=103)
+S("doubt", 104, "gran", [AF("tissue", 2.4, -1.8, YAW((2.4, -1.8), (0, -6)), "confused", [(105, "thinking")], look=[0, 0.08])],   # Tissue doesn't buy it yet
   close_on(2.4, -1.8, YAW((2.4, -1.8), (0, -6)), push=0.2), lights=[FACEKEY(2.4, -1.8)])
 
 # ================================================================ 3. the Spring Kite Fair, the pollen, the storm (32.8-47.6 s)
 TS, GP = (-2.9, 3.0), (2.9, 3.4)
-S("fair", 97, "fair", [AF("tissue", *TS, 160, "bigHappy"), AF("grandpa", *GP, 170, "happyArcs")],
+S("fair", 106, "fair", [AF("tissue", *TS, 160, "bigHappy"), AF("grandpa", *GP, 170, "happyArcs")],
   cam([0, 9, -16], [3, 13, 30], push=0.22, fov=56, whip=-6), vfx=kites() + BEDS, crowds=FAIRCROWD("cheer", walk=0.3), sfx=[{"type": "transition", "at": 0, "gain": -2}])
-S("sun", 103, "fair", [AF("tissue", *TS, 10, "bigHappy", [(106, "excited")]), AF("grandpa", *GP, -10, "happyArcs", prop="item", item=PEPPER)],
+S("sun", 112, "fair", [AF("tissue", *TS, 10, "bigHappy", [(115, "excited")]), AF("grandpa", *GP, -10, "happyArcs", prop="item", item=PEPPER)],
   cam([0, 4.4, 3.2], [0, 5.0, 20.5], push=0.1, fov=52), vfx=kites() + BEDS, crowds=FAIRCROWD("cheer"), lights=[FACEKEY(-0.3, 3.2)])
-S("kites", 107, "fair", [], cam([0, 0, 0], [1, 1, 1], fov=56, hh=0.4, keys=[{"u": 0, "pos": [2, 3.5, 14], "target": [-2, 5, -10]}, {"u": 1, "pos": [2, 4.5, 12], "target": [-2, 20, -20], "ease": "easeInOutSine"}]),
-  vfx=kites() + BEDS, crowds=FAIRCROWD("cheer"), pop=108)
-S("flowers", 111, "fair", [AF("tissue", -4.5, 0.4, 0, "dotSmile", [(113, "happyArcs")], look=[0, -0.12])],
+S("kites", 116, "fair", [], cam([0, 0, 0], [1, 1, 1], fov=56, hh=0.4, keys=[{"u": 0, "pos": [2, 3.5, 14], "target": [-2, 5, -10]}, {"u": 1, "pos": [2, 4.5, 12], "target": [-2, 20, -20], "ease": "easeInOutSine"}]),
+  vfx=kites() + BEDS, crowds=FAIRCROWD("cheer"), pop=117)
+S("flowers", 120, "fair", [AF("tissue", -4.5, 0.4, 0, "dotSmile", [(122, "happyArcs")], look=[0, -0.12])],
   cam([-4.5, 3.4, 1.0], [-3.8, 2.6, 9.5], push=0.18, fov=50), vfx=BEDS + [FLOWERBED(-4.5, 3.2), POLLEN(200, (-8, 0.8, -1, -1, 5, 5))], lights=[FACEKEY(-4.5, 0.4)], crowds=FAIRCROWD("calm"))
-S("pollen", 116, "fair", [AF("jett", 0, 0, 0, "blank", [(118, "squeeze")])],
+S("pollen", 125, "fair", [AF("jett", 0, 0, 0, "blank", [(127, "squeeze")])],
   close_on(0, 0, 0, push=0.2, side=1.2), vfx=[POLLENWIND, POLLEN(500, (-6, 2, -3, 6, 8, 4))] + kites(), lights=[FACEKEY(0, 0)], crowds=FAIRCROWD("worried"))
-S("town", 120, "fair", [AF("jett", -5.8, 0, 20, "squeeze", ff=[(10, "shocked")], sn=[6]), AF("mayor", 0, -3, 0, "squeeze", ff=[(12, "hollowShock")], sn=[8]),
+S("town", 129, "fair", [AF("jett", -5.8, 0, 20, "squeeze", ff=[(10, "shocked")], sn=[6]), AF("mayor", 0, -3, 0, "squeeze", ff=[(12, "hollowShock")], sn=[8]),
                        AF("bandkid", 5.8, 0.5, -20, "squeeze", ff=[(11, "shocked")], sn=[7])],
   cam([0, 5, -3], [0.5, 9.0, 22.0], push=0.12, fov=54, shake=IMPACT(8, 0.5)),
   vfx=[PUFF(-5.8, 0, 20, 6), PUFF(0, -3, 0, 8), PUFF(5.8, 0.5, -20, 7)] + [CLOUD(x, 9 + (i % 3), z, size=3, dark=0.8, rain=0, appear=8 + i * 2) for i, (x, z) in
        enumerate([(-10, -6), (9, -10), (-4, -16), (6, 2), (-12, 6), (12, -18), (0, -22)])] + kites() + [POLLENWIND], crowds=FAIRCROWD("worried"))
-S("atonce", 123, "fair", [AF("jett", -5.6, 0, 10, "squeeze", ff=[(6, "shocked")], sn=[0]), AF("mayor", 0, -0.6, 0, "squeeze", ff=[(6, "scream")], sn=[1]),
+S("atonce", 132, "fair", [AF("jett", -5.6, 0, 10, "squeeze", ff=[(6, "shocked")], sn=[0]), AF("mayor", 0, -0.6, 0, "squeeze", ff=[(6, "scream")], sn=[1]),
                          AF("bandkid", 5.6, 0, -10, "squeeze", ff=[(6, "hollowShock")], sn=[0])],
   cam([0, 4.6, -0.3], [0, 5.4, 24.0], push=0.12, fov=54, shake=IMPACT(1, 0.6)), vfx=[PUFF(-5.6, 0, 10, 0, 1.3), PUFF(0, -0.6, 0, 1, 1.3), PUFF(5.6, 0, -10, 0, 1.3)] + kites(),
   crowds=FAIRCROWD("worried"), lights=[FACEKEY(0, -0.3)])
-S("blackcloud", 126, "storm", [], cam([0, 22, -30], [4, 3.0, 20], push=0.1, fov=60, hh=0.5), vfx=TILES("low", appear=ROLL) + kites(), crowds=FAIRCROWD("worried", seed=13))
-S("rolled", 129, "storm", [AF("grandpa", *GP, -10, "thinking", [(132, "smug")], look=[0, 0.25], prop="item", item=PEPPER)],   # Grandpa alone, calm, knowing (the plant)
+S("blackcloud", 135, "storm", [], cam([0, 22, -30], [4, 3.0, 20], push=0.1, fov=60, hh=0.5), vfx=TILES("low", appear=ROLL) + kites(), crowds=FAIRCROWD("worried", seed=13))
+S("rolled", 138, "storm", [AF("grandpa", *GP, -10, "thinking", [(141, "smug")], look=[0, 0.25], prop="item", item=PEPPER)],   # Grandpa alone, calm, knowing (the plant)
   cam([GP[0], 5.8, GP[1]], [GP[0] - 1.2, 3.6, GP[1] + 10.5], push=0.12, fov=56), vfx=TILES("low") + kites(), crowds=FAIRCROWD("worried"), lights=[COOL(*GP)])
-S("thunderhit", 133, "storm", [AF("mayor", 4.5, 1.0, -20, "shocked", ff=[(6, "terrified")])],   # v1: his raised arms filled the lens
+S("thunderhit", 142, "storm", [AF("mayor", 4.5, 1.0, -20, "shocked", ff=[(6, "terrified")])],   # v1: his raised arms filled the lens
   cam([-1, 6, -10], [7.5, 4.6, 16], push=0.12, fov=56, shake=IMPACT(4, 0.9)), vfx=TILES("low") + kites() + [BOLT([-7, 27, -14], [-6, 0, -12], 4, seed=9, w=0.45),
   {"type": "burst", "pos": [-6, 0.5, -12], "at": 5, "count": 30, "size": 0.25, "color": "#9e8e78", "color2": "#ffe8a0", "speed": 0.5, "spread": 1, "gravity": 1.2, "drag": 0.03, "life": 26}],
   crowds=FAIRCROWD("worried"), lights=[COOL(4.5, 1.0)])
-S("hail", 134, "storm", [AF("mayor", 0, 0, 0, "terrified", ff=[(8, "panicked")], clips=[("cower", -1)])], close_on(0, 0, 0, push=0.12), vfx=[HAIL(0, -1, w=12, d=8, y=10, h=18)] + TILES("low"),
+S("hail", 143, "storm", [AF("mayor", 0, 0, 0, "terrified", ff=[(8, "panicked")], clips=[("cower", -1)])], close_on(0, 0, 0, push=0.12), vfx=[HAIL(0, -1, w=12, d=8, y=10, h=18)] + TILES("low"),
   lights=[COOL(0, 0)], crowds=FAIRCROWD("worried"))
-S("kitesrip", 135, "storm", [AF("bandkid", 0, 0, 15, "panicked", [(139, "heartbroken")], clips=[("armsUp", 137)], look=[0, 0.3])],   # v3 showed his back
+S("kitesrip", 144, "storm", [AF("bandkid", 0, 0, 15, "panicked", [(148, "heartbroken")], clips=[("armsUp", 146)], look=[0, 0.3])],   # v3 showed his back
   cam([0, 7.5, -6], [-1.0, 3.4, 11], push=0.12, fov=56), vfx=TILES("low") + kites(rip_at=4) + [HAIL(0, -4, w=20, d=10)], crowds=FAIRCROWD("worried"), lights=[COOL(0, 0)])
 
 # ================================================================ 4. bigger sneezes, worse storm (47.6-63.7 s)
 JS = (-1.0, 2.0)
-S("jettwind", 140, "storm", [AF("jett", *JS, 0, "cheeky", [(141, "mischief")], ff=[(11, "squeeze")], sn=[14])], close_on(*JS, 0, push=0.1, side=1.2, dist=8.8, ty=3.9, h=4.6), vfx=TILES("low") + [HAIL(0, -2, w=14, d=6)],
+S("jettwind", 149, "storm", [AF("jett", *JS, 0, "cheeky", [(150, "mischief")], ff=[(11, "squeeze")], sn=[14])], close_on(*JS, 0, push=0.1, side=1.2, dist=8.8, ty=3.9, h=4.6), vfx=TILES("low") + [HAIL(0, -2, w=14, d=6)],
   lights=[COOL(*JS)])
-S("giantwind", 143, "storm", [AF("jett", *JS, 180, "grittedAngry", sn=[0])],
+S("giantwind", 152, "storm", [AF("jett", *JS, 180, "grittedAngry", sn=[0])],
   cam([JS[0], 14, JS[1] - 20], [JS[0] + 1.8, 4.2, JS[1] + 7.0], push=0.1, fov=58, shake=IMPACT(2, 0.5)),
   vfx=TILES("low") + [PUFF(*JS, 180, 0, 1.8), {"type": "wind", "dir": [0, -1], "speed": 2.6, "box": [10, 12, 40], "centre": [JS[0], 9, JS[1] - 18], "streaks": 220, "leaves": 30, "streakLength": 9,
        "color": "#eef4ff", "leafColors": ["#f4f8ff", "#dcecf8"], "opacity": 0.55}, HAIL(0, -6, w=16, d=10)], crowds=FAIRCROWD("worried"))
-S("worked", 147, "storm", [AF("jett", *JS, 0, "surprised", [(151, "triumphant")], clips=[("armsUp", 151)])],
+S("worked", 156, "storm", [AF("jett", *JS, 0, "surprised", [(160, "triumphant")], clips=[("armsUp", 160)])],
   cam([JS[0], 6, JS[1] - 2], [JS[0] + 1.2, 6.0, JS[1] + 15], push=0.15, fov=54),
-  vfx=TILES("low", vanish={(0, -20): 6, (-20, -20): 9, (0, 0): 12}) + [SUNSHAFT((0, 26, -8), (JS[0], 0, JS[1]), r=4.5, op=0.35)], crowds=FAIRCROWD("cheer"), lights=[FACEKEY(*JS)], pop=151)
-S("spinning", 152, "storm", [AF("jett", 3.0, 4.0, 160, "shocked", ff=[(20, "terrified")], look=[0, 0.3])], cam([0, 26, -20], [12, 6, 6], arc=70, fov=60, hh=0.6),
+  vfx=TILES("low", vanish={(0, -20): 6, (-20, -20): 9, (0, 0): 12}) + [SUNSHAFT((0, 26, -8), (JS[0], 0, JS[1]), r=4.5, op=0.35)], crowds=FAIRCROWD("cheer"), lights=[FACEKEY(*JS)], pop=160)
+S("spinning", 161, "storm", [AF("jett", 3.0, 4.0, 160, "shocked", ff=[(20, "terrified")], look=[0, 0.3])], cam([0, 26, -20], [12, 6, 6], arc=70, fov=60, hh=0.6),
   vfx=TILES("low", back={(0, -20): 2, (-20, -20): 4, (0, 0): 6}) + [{"type": "wind", "dir": [1, 1], "speed": 2.2, "box": [40, 14, 40], "centre": [0, 12, -20], "streaks": 160, "leaves": 60,
        "color": "#c8d0de", "opacity": 0.4}, HAIL(4, -4, w=24, d=16)], crowds=FAIRCROWD("worried", seed=17), sfx=[{"type": "whoosh_air", "at": 0}])
 MY = (0.0, -10.0)
-S("mayorsneeze", 157, "storm", [AF("mayor", *MY, 0, "determined", [(159, "squeeze")], sn=[14])],
+S("mayorsneeze", 166, "storm", [AF("mayor", *MY, 0, "determined", [(168, "squeeze")], sn=[14])],
   cam([MY[0], 5.4, MY[1]], [MY[0] + 1.0, 2.6, MY[1] + 9.0], push=0.12, fov=54), vfx=TILES("low") + [HAIL(0, -6, w=14, d=8)], lights=[COOL(*MY)])
-S("thunderback", 160, "storm", [AF("mayor", *MY, 180, "grittedAngry", ff=[(14, "triumphant")], sn=[0])],
+S("thunderback", 169, "storm", [AF("mayor", *MY, 180, "grittedAngry", ff=[(14, "triumphant")], sn=[0])],
   cam([MY[0], 12, MY[1] - 14], [MY[0] - 2.5, 4.0, MY[1] + 8.0], push=0.1, fov=58, shake=IMPACT(3, 0.6)),
   vfx=TILES("low") + [PUFF(*MY, 180, 0, 1.6), BOLT([MY[0], 5, MY[1] - 1.2], [MY[0] + 3, 27, MY[1] - 16], 2, seed=11), HAIL(0, -8, w=18, d=10)], crowds=FAIRCROWD("worried"))
-S("cheered", 164, "storm", [AF("mayor", *MY, 0, "triumphant", [(166, "bigHappy")], clips=[("armsUp", 165)])],
+S("cheered", 173, "storm", [AF("mayor", *MY, 0, "triumphant", [(175, "bigHappy")], clips=[("armsUp", 174)])],
   cam([MY[0], 5, MY[1]], [MY[0] + 1.5, 6.0, MY[1] + 13.0], push=0.15, fov=52), vfx=TILES("low") + [HAIL(0, -4, w=14, d=8)],
   crowds=[{"palette": "town", "count": 10, "area": [-14, -14, -6, -6], "facing": 60, "mood": "cheer", "seed": 21, "cheer": 0.7}, {"palette": "town", "count": 10, "area": [6, -14, 14, -6], "facing": -60, "mood": "cheer", "seed": 22, "cheer": 0.7}], lights=[COOL(*MY)])   # v3: a crowd in front hid him
-S("louder", 167, "storm", [AF("mayor", *MY, 0, "bigHappy", [(169, "shocked"), (170, "terrified")], look=[0, 0.25])],
-  cam([0, 14, -20], [2.0, 3.0, 8.0], push=0.12, fov=60, shake=IMPACT(L(167, 170), 0.8)),
-  vfx=TILES("low") + [BOLT([-12, 27, -24], [-10, 0, -22], 4, seed=12), BOLT([10, 27, -30], [9, 0, -26], L(167, 169), seed=13), BOLT([-2, 27, -34], [2, 0, -28], L(167, 170) + 2, seed=14, w=0.5),
+S("louder", 176, "storm", [AF("mayor", *MY, 0, "bigHappy", [(178, "shocked"), (179, "terrified")], look=[0, 0.25])],
+  cam([0, 14, -20], [2.0, 3.0, 8.0], push=0.12, fov=60, shake=IMPACT(L(176, 179), 0.8)),
+  vfx=TILES("low") + [BOLT([-12, 27, -24], [-10, 0, -22], 4, seed=12), BOLT([10, 27, -30], [9, 0, -26], L(176, 178), seed=13), BOLT([-2, 27, -34], [2, 0, -28], L(176, 179) + 2, seed=14, w=0.5),
        HAIL(0, -10, w=26, d=14)], crowds=FAIRCROWD("worried"), lights=[COOL(*MY)])
 BAND = [(-5.6, -5.0, 10), (-2.9, 0.0, 6), (2.9, 0.0, -6), (5.6, -5.0, -10)]   # two in front, two behind (5.6 apart)
-S("band", 171, "storm", [AF("bandkid", x, z, y, "proud", ff=[(6, "bigHappy"), (14 + i * 3, "squeeze")], prop="item", item=TRUMPET, clips=[("playTrumpet", -1)]) for i, (x, z, y) in enumerate(BAND)],
+S("band", 180, "storm", [AF("bandkid", x, z, y, "proud", ff=[(6, "bigHappy"), (14 + i * 3, "squeeze")], prop="item", item=TRUMPET, clips=[("playTrumpet", -1)]) for i, (x, z, y) in enumerate(BAND)],
   cam([0, 4.8, -2.0], [0.5, 5.8, 19.5], push=0.12, fov=54), vfx=TILES("low") + [HAIL(0, -4, w=16, d=8)], crowds=FAIRCROWD("worried"), lights=[COOL(0, -1.5)])
-S("bandsneeze", 174, "storm", [AF("bandkid", x, z, y, "squeeze", ff=[(4, "shocked")], sn=[2]) for x, z, y in BAND],
+S("bandsneeze", 183, "storm", [AF("bandkid", x, z, y, "squeeze", ff=[(4, "shocked")], sn=[2]) for x, z, y in BAND],
   cam([0, 6.5, -2.0], [0.5, 5.0, 20.0], push=0.1, fov=56, shake=IMPACT(2, 0.5)),
   vfx=TILES("low") + [PUFF(x, z, y, 2) for x, z, y in BAND] + [{"type": "objects", "items": [{"kind": "bandTrumpet", "scale": 1.3, "spin": 31 + i * 5,
        "keys": [{"f": 0, "pos": [x, -6, z]}, {"f": 1, "pos": [x, -6, z]}, {"f": 2, "pos": [x + 0.3, 4.6, z + 0.6]}, {"f": 26, "pos": [x * 1.5, 30, z - 8]}]} for i, (x, z, y) in enumerate(BAND)]}],
   crowds=FAIRCROWD("worried"), lights=[COOL(0, -1.5)])
-S("raining", 177, "storm", [AF("jett", -3.2, 2.0, 15, "panicked", clips=[("cower", -1)]), AF("bandkid", 3.2, 1.0, -15, "terrified", clips=[("cower", -1)])],
+S("raining", 186, "storm", [AF("jett", -3.2, 2.0, 15, "panicked", clips=[("cower", -1)]), AF("bandkid", 3.2, 1.0, -15, "terrified", clips=[("cower", -1)])],
   cam([0, 6, -4], [0.5, 8.5, 18.0], push=0.15, fov=56), vfx=TILES("low") + [falling_trumpets(0, 10), HAIL(0, -2, w=24, d=14)], crowds=FAIRCROWD("worried"))
-S("trumpets", 182, "storm", [AF("mayor", 0, 0, 0, "hollowShock", ff=[(14, "dizzy")])],
+S("trumpets", 191, "storm", [AF("mayor", 0, 0, 0, "hollowShock", ff=[(14, "dizzy")])],
   close_on(0, 0, 0, push=0.12, dist=8.4), vfx=[{"type": "objects", "items": [{"kind": "bandTrumpet", "scale": 1.6, "spin": 25, "keys": [{"f": 0, "pos": [1.6, 14, -0.5]}, {"f": 10, "pos": [1.6, 0.4, -0.5]}]}]},
   HAIL(0, -2, w=12, d=6, y=10, h=18)], lights=[COOL(0, 0)])
 
 # ================================================================ 5. dry in the middle of it (63.7-74.1 s)
 TM = (-2.0, 4.0)
 DRY = lambda x, z: [HAIL(x - 7.0, z - 2, w=10, d=14), HAIL(x + 7.0, z - 2, w=10, d=14), HAIL(x, z - 11, w=6, d=6)]   # hail all round, none on him
-S("middle", 184, "storm", [AF("tissue", *TM, 0, "surprised", [(190, "starstruck")], look=[0, 0.2])],
+S("middle", 193, "storm", [AF("tissue", *TM, 0, "surprised", [(199, "starstruck")], look=[0, 0.2])],
   cam([TM[0], 2, TM[1] - 4], [TM[0] + 6, 26, TM[1] + 20], push=0.15, fov=56, hh=0.5), vfx=TILES("low") + PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + [falling_trumpets(0, 6, seed=8)] + [LANDED],
   crowds=FAIRCROWD("worried"))
-S("dry", 191, "storm", [AF("tissue", *TM, 0, "surprised", [(193, "confused")])], close_on(*TM, 0, push=0.2, side=1.2),
-  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=193)
-S("lookedup", 194, "storm", [AF("tissue", *TM, 0, "surprised", [(197, "hopeful")], look=[0, 0.3])], cam([TM[0], 5.6, TM[1]], [TM[0] + 2.2, 2.6, TM[1] + 6.4], push=0.12, fov=54),
+S("dry", 200, "storm", [AF("tissue", *TM, 0, "surprised", [(202, "confused")])], close_on(*TM, 0, push=0.2, side=1.2),
+  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=202)
+S("lookedup", 203, "storm", [AF("tissue", *TM, 0, "surprised", [(206, "hopeful")], look=[0, 0.3])], cam([TM[0], 5.6, TM[1]], [TM[0] + 2.2, 2.6, TM[1] + 6.4], push=0.12, fov=54),
   vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")])
-S("bluepatch", 199, "storm", [], cam([TM[0], 13, TM[1] - 1.5], [TM[0] + 2.5, 3.0, TM[1] + 3.5], push=0.15, fov=58, hh=0.4),
-  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), pop=202)
-S("grandpaline", 203, "storm", [AF("grandpa", 3.0, 6.0, -10, "wink", [(204, "dotSmile")], prop="item", item=PEPPER, faceFx=[{"type": "sparkles"}])], close_on(3.0, 6.0, -10, push=0.2, whip=5),
+S("bluepatch", 208, "storm", [], cam([TM[0], 13, TM[1] - 1.5], [TM[0] + 2.5, 3.0, TM[1] + 3.5], push=0.15, fov=58, hh=0.4),
+  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), pop=211)
+S("grandpaline", 212, "storm", [AF("grandpa", 3.0, 6.0, -10, "wink", [(213, "dotSmile")], prop="item", item=PEPPER, faceFx=[{"type": "sparkles"}])], close_on(3.0, 6.0, -10, push=0.2, whip=5),
   vfx=[HAIL(3, 0, w=12, d=6)] + TILES("low"), lights=[FACEKEY(3.0, 6.0, c="#fff2c8")], talk=True)
-S("clearsky", 205, "storm", [AF("tissue", *TM, 0, "surprised", [(206, "excited")])], close_on(*TM, 0, push=0.2, side=-1.2),
-  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=206)
-S("bigmake", 207, "storm", [AF("jett", -5.0, -6.0, 20, "squeeze", ff=[(10, "grittedAngry")], sn=[6]), AF("mayor", 5.0, -7.0, -20, "squeeze", ff=[(12, "grittedAngry")], sn=[9])],
+S("clearsky", 214, "storm", [AF("tissue", *TM, 0, "surprised", [(215, "excited")])], close_on(*TM, 0, push=0.2, side=-1.2),
+  vfx=PATCH(*TM, h=12, r=2.4, follow=False) + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=215)
+S("bigmake", 216, "storm", [AF("jett", -5.0, -6.0, 20, "squeeze", ff=[(10, "grittedAngry")], sn=[6]), AF("mayor", 5.0, -7.0, -20, "squeeze", ff=[(12, "grittedAngry")], sn=[9])],
   cam([0, 9, -10], [0.5, 6.0, 15], push=0.15, fov=56, shake=IMPACT(12, 0.5)), vfx=TILES("low") + [PUFF(-5, -6, 20, 6), PUFF(5, -7, -20, 9), BOLT([0, 27, -26], [1, 0, -20], 11, seed=15),
   HAIL(0, -4, w=24, d=14)], crowds=FAIRCROWD("worried"))
-S("takeitback", 211, "storm", [AF("tissue", *TM, 0, "determined", [(214, "excited")], sn=[choo(211, 211)])], close_on(*TM, 0, push=0.12, side=1.2, dist=8.6),
-  vfx=TINY(*TM, 0, choo(211, 211)) + PATCH(*TM, h=12, r=2.4, follow=False) + [{"type": "props", "items": [{"shape": "cyl", "pos": [TM[0], 12.1, TM[1]], "size": [4.2, 0.06, 4.2], "color": "#b8e0ff", "glow": 1.0,
-       "appear": choo(211, 211) + 3}]}] + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=214)
+S("takeitback", 220, "storm", [AF("tissue", *TM, 0, "determined", [(223, "excited")], sn=[choo(211, 211)])], close_on(*TM, 0, push=0.12, side=1.2, dist=8.6),
+  vfx=TINY(*TM, 0, choo(220, 220)) + PATCH(*TM, h=12, r=2.4, follow=False) + [{"type": "props", "items": [{"shape": "cyl", "pos": [TM[0], 12.1, TM[1]], "size": [4.2, 0.06, 4.2], "color": "#b8e0ff", "glow": 1.0,
+       "appear": choo(220, 220) + 3}]}] + DRY(*TM) + TILES("low"), lights=[FACEKEY(*TM, c="#fff2cc")], pop=223)
 
 # ================================================================ 6. the pepper, the tower, the hole (74.1-91 s)
-S("pepper", 216, "storm", [AF("grandpa", 1.4, 4.4, -20, "determined", [(219, "wink")], prop="item", item=PEPPER, clips=[("presentPlate", 217)])],
-  close_on(1.4, 4.4, -20, push=0.2, side=1.2, whip=-5), vfx=[HAIL(1, -2, w=12, d=6)] + TILES("low"), lights=[FACEKEY(1.4, 4.4, c="#fff2c8")], talk=True, pop=220)
-d = D(221)
-S("ranup", 221, "storm", [AF("tissue", 0, 0, None, "nervous", ff=[(20, "terrified")], clips=[("runLeaning", -1)], prop="item", item=PEPPER, path=[(0, -2.5, -18), (d, -0.6, -34)])],
+S("pepper", 225, "storm", [AF("grandpa", 1.4, 4.4, -20, "determined", [(228, "wink")], prop="item", item=PEPPER, clips=[("presentPlate", 226)])],
+  close_on(1.4, 4.4, -20, push=0.2, side=1.2, whip=-5), vfx=[HAIL(1, -2, w=12, d=6)] + TILES("low"), lights=[FACEKEY(1.4, 4.4, c="#fff2c8")], talk=True, pop=229)
+d = D(230)
+S("ranup", 230, "storm", [AF("tissue", 0, 0, None, "nervous", ff=[(20, "terrified")], clips=[("runLeaning", -1)], prop="item", item=PEPPER, path=[(0, -2.5, -18), (d, -0.6, -34)])],
   cam([-1.5, 4.5, -26], [3.0, 5.0, -10], to=[1.5, 5.5, -18], fov=54, hh=0.6), vfx=TILES("low") + PATCH(-2.5, -18, h=11, r=2.0) + [HAIL(0, -30, w=20, d=10)],
   sfx=[{"type": "whoosh_quick", "at": 2}])
-S("achoo1", 227, "storm", [AF("tissue", *TL, 0, "squeeze", ff=[(16, "hopeful")], prop="item", item=PEPPER, clips=[("shakeItem", -1)], sn=[8], lift=LEDGE_Y)],
+S("achoo1", 236, "storm", [AF("tissue", *TL, 0, "squeeze", ff=[(16, "hopeful")], prop="item", item=PEPPER, clips=[("shakeItem", -1)], sn=[8], lift=LEDGE_Y)],
   close_on(*TL, 0, y=LEDGE_Y, push=0.12), vfx=[LEDGE, PUFF(*TL, 0, 8, 0.5, y=LEDGE_Y)] + TILES("high") + [HAIL(0, -31, w=16, d=4, y=LEDGE_Y + 8, h=24, n=700)],
   lights=[COOL(*TL, y=LEDGE_Y)])
 UP = lambda: cam([0, 54, -16], [TL[0] + 2.0, LEDGE_Y + 2.2, TL[1] + 4.5], push=0.08, fov=62, hh=0.4)   # up and out over the square (v1 looked into the tower roof)
-S("hole", 228, "storm", [AF("tissue", *TL, 0, "hopeful", [(229, "excited")], look=[0, 0.3], lift=LEDGE_Y)], UP(),
-  vfx=[LEDGE, SKYHOLE] + TILES("high", vanish={(0, -20): 3}), pop=229)
-S("achoo2", 233, "storm", [AF("tissue", *TL, 20, "squeeze", ff=[(10, "excited")], prop="item", item=PEPPER, sn=[2], lift=LEDGE_Y)],
+S("hole", 237, "storm", [AF("tissue", *TL, 0, "hopeful", [(238, "excited")], look=[0, 0.3], lift=LEDGE_Y)], UP(),
+  vfx=[LEDGE, SKYHOLE] + TILES("high", vanish={(0, -20): 3}), pop=238)
+S("achoo2", 242, "storm", [AF("tissue", *TL, 20, "squeeze", ff=[(10, "excited")], prop="item", item=PEPPER, sn=[2], lift=LEDGE_Y)],
   close_on(*TL, 20, y=LEDGE_Y, push=0.12, side=-1.4), vfx=[LEDGE, PUFF(*TL, 20, 2, 0.5, y=LEDGE_Y), SKYHOLE] + TILES("high", gone={(0, -20)}) + [SUNSHAFT(r=3.5, op=0.3)],
   lights=[FACEKEY(*TL, y=LEDGE_Y, c="#fff2cc")])
 HOLE2 = {(0, 0): 3, (-20, -20): 5, (20, -20): 7, (0, -40): 9}
-S("bigger", 234, "storm", [], cam([0, 30, -40], [10, 12, 18], push=0.12, fov=58),
-  vfx=[LEDGE, SKYHOLE] + TILES("high", gone={(0, -20)}, vanish=HOLE2) + [SUNSHAFT(r=6, op=0.4)], crowds=FAIRCROWD("stunned"), pop=235)
-S("rumbled", 237, "storm", [AF("tissue", *TL, 0, "worried", [(238, "terrified")], look=[0, 0.3], lift=LEDGE_Y)], close_on(*TL, 0, y=LEDGE_Y, push=0.12, side=1.2, shake=IMPACT(10, 0.6)),
+S("bigger", 243, "storm", [], cam([0, 30, -40], [10, 12, 18], push=0.12, fov=58),
+  vfx=[LEDGE, SKYHOLE] + TILES("high", gone={(0, -20)}, vanish=HOLE2) + [SUNSHAFT(r=6, op=0.4)], crowds=FAIRCROWD("stunned"), pop=244)
+S("rumbled", 246, "storm", [AF("tissue", *TL, 0, "worried", [(247, "terrified")], look=[0, 0.3], lift=LEDGE_Y)], close_on(*TL, 0, y=LEDGE_Y, push=0.12, side=1.2, shake=IMPACT(10, 0.6)),
   vfx=[LEDGE, SKYHOLE, BOLT([8, 52, -46], [12, 34, -44], 9, seed=17)] + TILES("high", gone=set(HOLE2) | {(0, -20)}), lights=[COOL(*TL, y=LEDGE_Y)])
-S("closed", 240, "storm", [AF("tissue", *TL, 0, "worried", [(242, "heartbroken")], look=[0, 0.3], lift=LEDGE_Y)], UP(),
-  vfx=[LEDGE, SKYHOLE] + TILES("high", back={(0, 0): 4, (-20, -20): 7, (20, -20): 10, (0, -40): 13, (0, -20): L(240, 242)}) + [BOLT([-10, 52, -36], [-6, 36, -40], L(240, 240) + 3, seed=19)], pop=242)
-d = D(244)
-S("jettstairs", 244, "storm", [AF("tissue", *TL, 0, "heartbroken", [(249, "surprised")], lift=LEDGE_Y, look=[0.2, 0]),
+S("closed", 249, "storm", [AF("tissue", *TL, 0, "worried", [(251, "heartbroken")], look=[0, 0.3], lift=LEDGE_Y)], UP(),
+  vfx=[LEDGE, SKYHOLE] + TILES("high", back={(0, 0): 4, (-20, -20): 7, (20, -20): 10, (0, -40): 13, (0, -20): L(249, 251)}) + [BOLT([-10, 52, -36], [-6, 36, -40], L(249, 249) + 3, seed=19)], pop=251)
+d = D(253)
+S("jettstairs", 253, "storm", [AF("tissue", *TL, 0, "heartbroken", [(258, "surprised")], lift=LEDGE_Y, look=[0.2, 0]),
                               AF("jett", 0, 0, None, "determined", clips=[("runLeaning", -1)], path=[(0, 6.0, -35.8), (round(d * 0.7), JL[0], JL[1]), (d, JL[0], JL[1])], lift=LEDGE_Y)],
   cam([0.3, LEDGE_Y + 4.4, -37], [0.3, LEDGE_Y + 5.4, -19.5], push=0.1, fov=54), vfx=[LEDGE] + TILES("high") + [HAIL(0, -31, w=16, d=4, y=LEDGE_Y + 8, h=24, n=700)],
   lights=[COOL(0.3, -37, y=LEDGE_Y)], touch=None)
-S("laugh", 251, "storm", [AF("tissue", *TL, YAW(TL, JL), "nervous", [(254, "awkward")], lift=LEDGE_Y)], close_on(*TL, YAW(TL, JL), y=LEDGE_Y, push=0.2, side=1.4),
+S("laugh", 260, "storm", [AF("tissue", *TL, YAW(TL, JL), "nervous", [(263, "awkward")], lift=LEDGE_Y)], close_on(*TL, YAW(TL, JL), y=LEDGE_Y, push=0.2, side=1.4),
   vfx=[LEDGE] + TILES("high"), lights=[COOL(*TL, y=LEDGE_Y)])
-S("grabbed", 255, "storm", [AF("jett", *JL, YAW(JL, TL), "determined", [(258, "mischief")], prop="item", item=PEPPER, clips=[("shakeItem", 260)], lift=LEDGE_Y)],
-  close_on(*JL, YAW(JL, TL), y=LEDGE_Y, push=0.2, side=-1.4), vfx=[LEDGE] + TILES("high"), lights=[COOL(*JL, y=LEDGE_Y)], pop=256)
-S("choo1", 262, "storm", [AF("tissue", *TL, 8, "squeeze", ff=[(8, "excited")], sn=[2], lift=LEDGE_Y), AF("jett", *JL, -8, "squeeze", ff=[(8, "laugh")], sn=[2], prop="item", item=PEPPER, lift=LEDGE_Y)],
+S("grabbed", 264, "storm", [AF("jett", *JL, YAW(JL, TL), "determined", [(267, "mischief")], prop="item", item=PEPPER, clips=[("shakeItem", 269)], lift=LEDGE_Y)],
+  close_on(*JL, YAW(JL, TL), y=LEDGE_Y, push=0.2, side=-1.4), vfx=[LEDGE] + TILES("high"), lights=[COOL(*JL, y=LEDGE_Y)], pop=265)
+S("choo1", 271, "storm", [AF("tissue", *TL, 8, "squeeze", ff=[(8, "excited")], sn=[2], lift=LEDGE_Y), AF("jett", *JL, -8, "squeeze", ff=[(8, "laugh")], sn=[2], prop="item", item=PEPPER, lift=LEDGE_Y)],
   cam([0, LEDGE_Y + 4.6, -37.0], [0, LEDGE_Y + 5.2, -19.5], push=0.1, fov=54, shake=IMPACT(2, 0.4)),
   vfx=[LEDGE, PUFF(*TL, 8, 2, 0.5, y=LEDGE_Y), PUFF(*JL, -8, 2, 0.5, y=LEDGE_Y)] + TILES("high"), lights=[COOL(0.2, -37, y=LEDGE_Y)])
-S("choo2", 263, "storm", [AF("tissue", *TL, 0, "excited", look=[0, 0.3], lift=LEDGE_Y)], UP(), vfx=[LEDGE, SKYHOLE] + TILES("high", vanish={(0, -20): 2, (0, 0): 6, (-20, -20): 9}) + [SUNSHAFT(r=4, op=0.35)])
-S("choo3", 264, "storm", [], cam([0, 26, -36], [-14, 8, 16], push=0.15, fov=58),
+S("choo2", 272, "storm", [AF("tissue", *TL, 0, "excited", look=[0, 0.3], lift=LEDGE_Y)], UP(), vfx=[LEDGE, SKYHOLE] + TILES("high", vanish={(0, -20): 2, (0, 0): 6, (-20, -20): 9}) + [SUNSHAFT(r=4, op=0.35)])
+S("choo3", 273, "storm", [], cam([0, 26, -36], [-14, 8, 16], push=0.15, fov=58),
   vfx=[LEDGE, SKYHOLE] + TILES("high", gone={(0, -20), (0, 0), (-20, -20)}, vanish={(20, -20): 2, (0, -40): 5, (-20, 0): 8, (20, 0): 11, (0, 20): 14}) + [SUNSHAFT(r=7, op=0.45),
-  SUNSHAFT((-8, 46, -14), (-6, 0, -6), r=5, op=0.35)], crowds=FAIRCROWD("stunned"), pop=264)
+  SUNSHAFT((-8, 46, -14), (-6, 0, -6), r=5, op=0.35)], crowds=FAIRCROWD("stunned"), pop=273)
 
 # ================================================================ 7. the sun, the tissue, the pepper (91-105 s)
-S("forty2", 265, "storm", [AF("tissue", *TL, 8, "dizzy", [(267, "squeeze")], faceFx=[{"type": "sweat"}], lift=LEDGE_Y), AF("jett", *JL, -8, "dizzy", [(267, "squeeze")], faceFx=[{"type": "sweat"}], prop="item", item=PEPPER, lift=LEDGE_Y)],
+S("forty2", 274, "storm", [AF("tissue", *TL, 8, "dizzy", [(276, "squeeze")], faceFx=[{"type": "sweat"}], lift=LEDGE_Y), AF("jett", *JL, -8, "dizzy", [(276, "squeeze")], faceFx=[{"type": "sweat"}], prop="item", item=PEPPER, lift=LEDGE_Y)],
   cam([0, LEDGE_Y + 4.4, -37.0], [-0.6, LEDGE_Y + 5.8, -19.5], push=0.1, fov=54), vfx=[LEDGE, SKYHOLE] + TILES("high", gone=set(GRID[i] for i in range(0, 30, 2))),   # no beam: between camera and actors it washed the frame out (v2)
   lights=[FACEKEY(0.2, -37, y=LEDGE_Y, c="#fff2cc")], sfx=[{"type": "transition", "at": 0, "gain": -4}])
-S("sunout", 268, "gold", [AF("tissue", TL[0] - 0.6, TL[1], 8, "relieved", [(270, "triumphant")], clips=[("armsUp", 270)], lift=LEDGE_Y), AF("jett", *JL, -8, "relieved", [(270, "triumphant")], prop="item", item=PEPPER, lift=LEDGE_Y, pos=[JL[0] + 0.6, JL[1]])],
+S("sunout", 277, "gold", [AF("tissue", TL[0] - 0.6, TL[1], 8, "relieved", [(279, "triumphant")], clips=[("armsUp", 279)], lift=LEDGE_Y), AF("jett", *JL, -8, "relieved", [(279, "triumphant")], prop="item", item=PEPPER, lift=LEDGE_Y, pos=[JL[0] + 0.6, JL[1]])],
   close_on(TL[0] - 0.6, TL[1], 8, y=LEDGE_Y, push=0.1, side=-1.2, dist=9.0, ty=4.1), vfx=[LEDGE],   # v2: the two-shot left them tiny under the tower roof
   lights=[FACEKEY(0.2, -37, y=LEDGE_Y, c="#ffd8a8")])
-S("stood", 272, "gold", [AF("mayor", -3.0, 2.0, 180, "blank", [(276, "awkward")], look=[0, 0.3], faceFx=[{"type": "sweat"}]), AF("bandkid", 3.0, 1.5, 175, "blank", look=[0, 0.3], faceFx=[{"type": "sweat"}])],
+S("stood", 281, "gold", [AF("mayor", -3.0, 2.0, 180, "blank", [(285, "awkward")], look=[0, 0.3], faceFx=[{"type": "sweat"}]), AF("bandkid", 3.0, 1.5, 175, "blank", look=[0, 0.3], faceFx=[{"type": "sweat"}])],
   cam([0, 9, -14], [0.5, 10.0, 20.0], push=0.15, fov=56), vfx=[PUDDLES, LANDED], crowds=FAIRCROWD("stunned"))
-S("dripping", 277, "gold", [AF("mayor", 0, 0, 0, "blank", [(279, "sweatSmile")], look=[0, 0.25], faceFx=[{"type": "sweat"}])], close_on(0, 0, 0, push=0.2, side=1.2),
+S("dripping", 286, "gold", [AF("mayor", 0, 0, 0, "blank", [(288, "sweatSmile")], look=[0, 0.25], faceFx=[{"type": "sweat"}])], close_on(0, 0, 0, push=0.2, side=1.2),
   vfx=[PUDDLES, {"type": "burst", "pos": [0, 5.6, 0.2], "at": 8, "count": 6, "size": 0.12, "color": "#bfe6ff", "color2": "#ffffff", "speed": 0.1, "spread": 0.3, "gravity": 0.8, "drag": 0.02, "life": 26}],
   lights=[FACEKEY(0, 0, c="#ffd8a8")], crowds=FAIRCROWD("stunned"), pop=None)
-S("didntsay", 280, "gold", [AF("jett", *JL, YAW(JL, TL), "deadpan", [(283, "touched")], prop="item", item=PEPPER, lift=LEDGE_Y)], close_on(*JL, YAW(JL, TL), y=LEDGE_Y, push=0.2, side=-1.4),
+S("didntsay", 289, "gold", [AF("jett", *JL, YAW(JL, TL), "deadpan", [(292, "touched")], prop="item", item=PEPPER, lift=LEDGE_Y)], close_on(*JL, YAW(JL, TL), y=LEDGE_Y, push=0.2, side=-1.4),
   vfx=[LEDGE], lights=[FACEKEY(*JL, y=LEDGE_Y, c="#ffd8a8")], talk=True)
-S("handed", 284, "gold", [AF("jett", *JL, YAW(JL, TL), "touched", [(286, "dotSmile")], prop="item", item={"kind": "tissue", "scale": 1.4}, clips=[("presentPlate", 284)], lift=LEDGE_Y),
-                         AF("tissue", *TL, YAW(TL, JL), "surprised", [(287, "touched")], lift=LEDGE_Y)],
-  ots(TL, JL, y=LEDGE_Y, dist=4.2, side=2.4, ty=4.9), vfx=[LEDGE], lights=[FACEKEY(*JL, y=LEDGE_Y, c="#ffd8a8")], pop=287)
-S("anyweather", 288, "gold", [AF("bandkid", -3.0, 1.0, 15, "squeeze", ff=[(10, "laugh")], sn=[8]), AF("grandpa", 3.0, 1.5, -15, "happyArcs", [(292, "laugh")])],
+S("handed", 293, "gold", [AF("jett", *JL, YAW(JL, TL), "touched", [(295, "dotSmile")], prop="item", item={"kind": "tissue", "scale": 1.4}, clips=[("presentPlate", 293)], lift=LEDGE_Y),
+                         AF("tissue", *TL, YAW(TL, JL), "surprised", [(296, "touched")], lift=LEDGE_Y)],
+  ots(TL, JL, y=LEDGE_Y, dist=4.2, side=2.4, ty=4.9), vfx=[LEDGE], lights=[FACEKEY(*JL, y=LEDGE_Y, c="#ffd8a8")], pop=296)
+S("anyweather", 297, "gold", [AF("bandkid", -3.0, 1.0, 15, "squeeze", ff=[(10, "laugh")], sn=[8]), AF("grandpa", 3.0, 1.5, -15, "happyArcs", [(301, "laugh")])],
   cam([0, 5, 0], [0.5, 6.0, 17.0], push=0.15, fov=52), vfx=[PUDDLES, PUFF(-3.0, 1.0, 15, 8, 0.7), CLOUD(-3.0, 7.6, 1.0, size=3.0, dark=0.0, rain=0, appear=9)], crowds=FAIRCROWD("cheer", walk=0.3))
-S("likes", 293, "gold", [AF("mayor", 0, 0, 0, "squeeze", ff=[(10, "embarrassed")], sn=[6])], close_on(0, 0, 0, push=0.2, side=-1.2),
+S("likes", 302, "gold", [AF("mayor", 0, 0, 0, "squeeze", ff=[(10, "embarrassed")], sn=[6])], close_on(0, 0, 0, push=0.2, side=-1.2),
   vfx=[PUFF(0, 0, 0, 6, 0.7), {"type": "wind", "dir": [1, 0], "speed": 0.8, "box": [14, 5, 6], "centre": [2, 4, 0], "streaks": 30, "leaves": 30,
        "leafColors": ["#e84a6a", "#f2d23a", "#f4f2ee", "#a86ae8"]}], lights=[FACEKEY(0, 0, c="#ffd8a8")], crowds=FAIRCROWD("cheer"))
 JW, TW_ = (1.8, 2.0), (-1.8, 2.4)
-S("stillcalls", 296, "gold", [AF("jett", *JW, -15, "grin", [(300, "laugh")], prop="item", item=PEPPER, clips=[("pointSide", 299)])], close_on(*JW, -15, push=0.2, side=1.2, whip=5),
+S("stillcalls", 305, "gold", [AF("jett", *JW, -15, "grin", [(309, "laugh")], prop="item", item=PEPPER, clips=[("pointSide", 308)])], close_on(*JW, -15, push=0.2, side=1.2, whip=5),
   vfx=[PUDDLES], lights=[FACEKEY(*JW, c="#ffd8a8")], talk=True, crowds=FAIRCROWD("cheer"))
-d = D(301)
-S("carries", 301, "gold", [AF("tissue", 0, 0, None, "bigHappy", [(304, "laugh")], clips=[("walk", -1)], path=[(0, -2.9, -8), (d, -2.9, 0)]),
-                          AF("jett", 0, 0, None, "happyArcs", [(306, "catSmile")], clips=[("walk", -1)], prop="item", item=PEPPER, path=[(0, 2.9, -8), (d, 2.9, 0)])],
+d = D(310)
+S("carries", 310, "gold", [AF("tissue", 0, 0, None, "bigHappy", [(313, "laugh")], clips=[("walk", -1)], path=[(0, -2.9, -8), (d, -2.9, 0)]),
+                          AF("jett", 0, 0, None, "happyArcs", [(315, "catSmile")], clips=[("walk", -1)], prop="item", item=PEPPER, path=[(0, 2.9, -8), (d, 2.9, 0)])],
   cam([0, 3.2, -6], [0.3, 5.0, 12.0], to=[0.3, 5.2, 14.5], fov=54), vfx=[PUDDLES] + PATCH(-2.9, -8, h=11, r=2.0), crowds=FAIRCROWD("cheer", walk=0.3),
-  lights=[FACEKEY(0, -4, c="#ffd8a8")], pop=306)
+  lights=[FACEKEY(0, -4, c="#ffd8a8")], pop=315)
 
 # ================================================================ energy pass (lab/lessons) and hook punches
-k.snap("world", 0, amt=0.15, a=0.3, sound="pop")       # frame 0 already moving
-k.snap("thunder", 10, a=0.45, sound=None); k.snap("butme", 13, a=0.3, sound=None); k.snap("atonce", 123, a=0.5, sound=None)
-k.snap("thunderhit", 133, a=0, sound=None); k.snap("dry", 193, a=0.3, sound=None); k.snap("hole", 229, a=0, sound=None)
+k.snap("achoo0", 0, amt=0.15, a=0.3, sound="pop")       # frame 0 already moving
+k.snap("thunder", 40, a=0.45, sound=None); k.snap("atonce", 132, a=0.5, sound=None)
+k.snap("thunderhit", 142, a=0, sound=None); k.snap("dry", 202, a=0.3, sound=None); k.snap("hole", 238, a=0, sound=None)
 # no snap on two-shots, wides and tracking shots: in 9:16 a snap pushes the second person out of frame
-k.energy(skip={"weather", "tiny", "claps", "wherever", "patch", "fair", "sun", "kites", "town", "blackcloud", "rolled", "kitesrip", "giantwind", "worked", "spinning",
+k.energy(skip={"wholetown", "weather", "tiny", "claps", "wherever", "patch", "fair", "sun", "kites", "town", "blackcloud", "rolled", "kitesrip", "giantwind", "worked", "spinning",
                "thunderback", "cheered", "louder", "band", "bandsneeze", "raining", "middle", "bluepatch", "bigmake", "ranup", "hole", "bigger", "closed", "jettstairs",
                "choo1", "choo2", "choo3", "forty2", "sunout", "stood", "handed", "anyweather", "carries", "oneday", "stopstorm", "lightning"})
 
