@@ -7,6 +7,14 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From sneezes v3 (2026-12-07, kept by zaiyh as the final):
+- **The hero's odd thing goes in the first sentence, true to the story** ("When I sneeze, the weather changes. Mine's a
+  breeze the size of a hamster."); the stakes by ~8 s; the world rule after the hook, not before it. Outside reviews'
+  suggested lines are checked against the story first (sneezes: "I caused a storm" was false and was not used).
+- **Re-voicing only the opening works:** generate the new lines with the same ElevenLabs voice and settings, then
+  tighten_pauses, speed_up_voice to the body's wpm, join with a 0.34 s pause and re-align the whole file
+  (scratchpad splice recipe in the sneezes v3 commit). Shift every later word cue in the generator, CUES and D() too.
+
 From sneezes (2026-12-07, final 72.3; lab/reports/sneezes.md):
 - **Supporting characters' one-shot sounds at about -8 dB** (zaiyh: the others' sneezes at 0 dB "got annoying"); only
   the hero's signature sound sits near the voice. A sound repeated 10+ times in a video starts at -8.
