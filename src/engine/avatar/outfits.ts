@@ -10,9 +10,11 @@ const cache = new Map<string, THREE.Texture>();
 const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   let t = cache.get(key);
   if (!t) {
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    draw(c.getContext("2d")!);
+    // clothing draws at twice the resolution (2026-12-07, gnomes: "more detailed"); drawing code keeps its 1x coordinates
+    const R = key.startsWith("hd") ? 1 : 2, c = document.createElement("canvas");
+    c.width = w * R; c.height = h * R;
+    const g = c.getContext("2d")!; g.scale(R, R);
+    draw(g);
     t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
@@ -32,19 +34,43 @@ const fabric = (g: CanvasRenderingContext2D, w: number, h: number, key: string, 
   for (let i = 0; i < (w * h) / 40; i++) { g.fillStyle = rnd() < 0.5 ? DARK(0.08) : LIGHT(0.06); g.fillRect(rnd() * w, rnd() * h, 2, 2); }
   if (o.folds !== false) for (let i = 0; i < 6; i++) {
     // soft vertical folds: a dark and a light streak side by side (stronger since final-circle: "skins look plain", zaiyh)
-    const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.45) * h, y = h - len - rnd() * 0.1 * h, fw = 0.06 * w;
+    const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.45) * h, y = h - len - rnd() * 0.1 * h, fw = 0.1 * w; // wider since gnomes: at 0.06 they read as scratches on light cloth
     const gd = g.createLinearGradient(x - fw, 0, x + fw, 0);
     gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.19)); gd.addColorStop(0.55, LIGHT(0.13)); gd.addColorStop(1, LIGHT(0)); // stronger again 2026-12-06 (pig-pet, zaiyh)
     g.fillStyle = gd; g.fillRect(x - fw, y, fw * 2, len);
   }
+  // 2026-12-07 (gnomes, zaiyh: "all the clothing needs to be more detailed and better shading"): woven threads and
+  // compression wrinkles where cloth bunches (elbows, knees, cuffs, waist, under the arms)
+  for (let y = 0; y < h; y += 3) { g.fillStyle = DARK(0.035); g.fillRect(0, y, w, 1); }
+  for (let x = 0; x < w; x += 3) { g.fillStyle = LIGHT(0.025); g.fillRect(x, 0, 1, h); }
+  const kind = key.slice(0, 2), lw = Math.max(2, w / 70);
+  const crease = (y: number, x0 = 0.08, x1 = 0.92, a = 0.22) => {
+    const xa = (x0 + (rnd() - 0.5) * 0.08) * w, xb = (x1 + (rnd() - 0.5) * 0.08) * w, sag = (rnd() - 0.35) * 0.05 * w, yy = y + (rnd() - 0.5) * 6;
+    g.lineCap = "round";
+    g.strokeStyle = DARK(a); g.lineWidth = lw * 1.4; g.beginPath(); g.moveTo(xa, yy); g.quadraticCurveTo((xa + xb) / 2, yy + sag, xb, yy); g.stroke();
+    g.strokeStyle = LIGHT(a * 0.6); g.lineWidth = lw; g.beginPath(); g.moveTo(xa, yy - lw * 1.6); g.quadraticCurveTo((xa + xb) / 2, yy + sag - lw * 1.6, xb, yy - lw * 1.6); g.stroke();
+  };
+  if (kind === "as" || kind === "ls") { // limbs: h = the sleeve or trouser length (a full limb is 256 tall)
+    if (h > 180) for (let i = 0; i < 3; i++) crease(0.48 * 256 + i * 9, 0.1 + rnd() * 0.15, 0.6 + rnd() * 0.3);   // elbow / knee
+    for (let i = 0; i < 2; i++) crease(h - (h > 180 ? 34 : 14) - i * 9, 0.05, 0.95, 0.16);                      // bunching at the cuff or hem
+  } else if (kind === "tf") {
+    for (let i = 0; i < 3; i++) crease((0.8 + i * 0.045) * h, 0.12 + rnd() * 0.1, 0.78 + rnd() * 0.1, 0.16);      // waist
+    for (const sx of [0, 1]) for (let i = 0; i < 2; i++) { // diagonal pulls from under the arms toward the chest
+      const x0 = sx ? 0.97 * w : 0.03 * w, y0 = (0.16 + i * 0.07) * h, x1 = sx ? 0.8 * w : 0.2 * w, y1 = y0 + 0.08 * h;
+      g.strokeStyle = DARK(0.16); g.lineWidth = lw * 1.3; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + 0.01 * h, x1, y1); g.stroke();
+    }
+  } else if (kind === "ts") for (let i = 0; i < 2; i++) crease((0.82 + i * 0.05) * h, 0.1, 0.9, 0.14);
   shadeForm(g, w, h, o.edges !== false);
 };
 /** form shading over a whole box face: lit from above (light top, darker bottom), and optionally darker toward the side edges */
 const shadeForm = (g: CanvasRenderingContext2D, w: number, h: number, edges = true, k = 1) => {
   // 2026-12-06 (pig-pet, zaiyh: "better lighting and shading to the clothing"): deeper top-to-bottom falloff and wider edge roll-off
-  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, LIGHT(0.16 * k)); v.addColorStop(0.3, LIGHT(0)); v.addColorStop(1, DARK(0.27 * k));
+  // 2026-12-07 (gnomes, zaiyh): deeper again, plus a soft lit band across the upper third (cloth catching the key)
+  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, LIGHT(0.18 * k)); v.addColorStop(0.3, LIGHT(0)); v.addColorStop(1, DARK(0.34 * k));
   g.fillStyle = v; g.fillRect(0, 0, w, h);
-  if (edges) for (const [x0, x1] of [[0, 0.18], [1, 0.82]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.3 * k)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.18 * w, h); }
+  const hl = g.createLinearGradient(0, 0.12 * h, 0, 0.42 * h); hl.addColorStop(0, LIGHT(0)); hl.addColorStop(0.5, LIGHT(0.07 * k)); hl.addColorStop(1, LIGHT(0));
+  g.fillStyle = hl; g.fillRect(0, 0.12 * h, w, 0.3 * h);
+  if (edges) for (const [x0, x1] of [[0, 0.2], [1, 0.8]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.36 * k)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.2 * w, h); }
 };
 /** a dashed stitch line */
 const stitch = (g: CanvasRenderingContext2D, pts: [number, number][], color = "rgba(0,0,0,0.3)", width = 2, dash = [6, 5]) => {

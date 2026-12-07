@@ -364,6 +364,15 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (gnomes, stage 4, 2026-12-07)
+- **Clothing detail and shading, third pass** (zaiyh: "looks way better"): clothing textures draw at 2x (outfits.ts `tex`,
+  not the head), every garment gets woven threads and compression wrinkles (elbows, knees, cuffs, hems, waist, under the
+  arms), deeper top-to-bottom and edge shading with a lit band on the upper third, and wider vertical folds (0.06 read
+  as scratches on light cloth). Check light garments (cream, white) on a `sheet.portrait`: they show detail most.
+- **Gnomes:** gear `gnomeHat` {color, brim, flop, height} and beard style `gnome` (keeps the mouth visible; the full beard
+  hides it). Gnomes are small glazed people (bald, gloss 0.45, actor `scale`); brows hide under the brim.
+- **Hair variety** (zaiyh): "messy" is overused and the spiky top looks bad; show hair options on a portrait sheet.
+
 ## Built in (pig-pet, finished video, 2026-12-06)
 - **`birthdayCake` object** (src/engine/props/objects.ts; zaiyh wanted Waffles' cake more detailed): two tiers, drips,
   piped borders, sprinkles, ribbon, strawberries, ten candles, a gold "10". Use it for any hero birthday cake; `cake`
