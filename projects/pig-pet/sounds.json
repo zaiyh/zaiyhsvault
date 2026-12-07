@@ -700,6 +700,10 @@
   "gain": -2
  },
  {
+  "t": 73.16666666666667,
+  "type": "pop_c"
+ },
+ {
   "t": 74.1,
   "type": "camera_shutter"
  },
@@ -725,7 +729,7 @@
  },
  {
   "t": 77.1,
-  "type": "pop_c"
+  "type": "pop_soft"
  },
  {
   "t": 78.53333333333333,
@@ -733,19 +737,20 @@
  },
  {
   "t": 78.7,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 78.7,
   "type": "chomp"
  },
  {
-  "t": 78.9,
-  "type": "pop_soft"
- },
- {
-  "t": 78.9,
-  "type": "chomp"
- },
- {
-  "t": 78.9,
+  "t": 78.7,
   "type": "crunch",
   "gain": -8
+ },
+ {
+  "t": 78.9,
+  "type": "transition",
+  "gain": -4
  }
 ]

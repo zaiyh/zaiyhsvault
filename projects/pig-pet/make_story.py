@@ -39,9 +39,9 @@ SCENES = {"party": dict(set="livingRoom", **IN), "gran": dict(set="grandmaRoom",
           "photo": dict(set="fairSquare", look="GOLDEN_HOUR", lookOverrides={**GOLD, "post": SEPIA_POST}),
           "night": dict(set="grandmaRoom", look="INTERIOR_CANDLE", setParams={"night": True}),
           "parkgold": dict(set="park", look="GOLDEN_HOUR", lookOverrides=GOLD)}
-CUES = [0, 3, 7, 11, 17, 21, 27, 32, 37, 40, 48, 54, 56, 59, 62, 65, 69, 74, 79, 84, 90, 96, 101, 106, 111, 116, 118, 121, 126, 132,
+CUES = [0, 3, 7, 11, 17, 21, 27, 32, 37, 40, 48, 54, 56, 59, 62, 65, 69, 74, 79, 84, 90, 93, 96, 101, 106, 111, 116, 118, 121, 126, 132,
         138, 144, 148, 152, 156, 161, 165, 168, 172, 177, 182, 188, 192, 195, 196, 199, 200, 203, 206, 212, 217, 220, 222, 228, 236, 240,
-        243, 253, 259, 269]
+        243, 248, 253, 259, 263, 269, 272]
 REST = {"kid": "neutralTalk", "kidparty": "bigHappy", "kidfrost": "sweatSmile", "grandma": "dotSmile", "rory": "smug", "roryfrost": "awkward",
         "mayor": "proud", "waffles": "happyArcs", "wafflesfrost": "bigHappy"}
 k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
@@ -140,6 +140,7 @@ KID = (-3.0, 3.0); PIG = (1.0, 4.4); MAYOR = (0.0, -19.5)
 TABLE = lambda x=0.0, z=-5.0: {"type": "props", "items": [{"shape": "box", "pos": [x, 1.15, z], "size": [6.4, 0.3, 3.4], "color": "#e8e0d4"},
         {"shape": "box", "pos": [x, 1.27, z + 1.71], "size": [6.4, 0.5, 0.06], "color": "#e8407a"},
         *[{"shape": "box", "pos": [x + sx * 2.9, 0.5, z + sz * 1.4], "size": [0.3, 1.0, 0.3], "color": "#6a4228"} for sx in (-1, 1) for sz in (-1, 1)]]}
+WOBBLE = [{"f": 0, "v": 1.68}, {"f": 1, "v": 1.42}, {"f": 2, "v": 1.62}, {"f": 4, "v": 1.5}]   # the cake bulges as the pet bursts out
 PARTYCAKE = lambda x=0.0, z=-5.0, grow=None: {"type": "objects", "items": [{"kind": "birthdayCake", "pos": [x, 1.3, z], "scale": 1.5, **({"grow": grow} if grow else {})}]}
 BALLOONS = {"type": "props", "items": [it for x, z, c in ((-8, -11, "#e84a4a"), (-6.5, -11.5, "#3a8ae8"), (7, -11, "#f2d23a"), (8.5, -10.5, "#5ac85a"))
             for it in ({"shape": "cyl", "pos": [x, 7.5, z], "size": [0.9, 1.6, 0.9], "color": c, "glow": 0.1}, {"shape": "box", "pos": [x, 5.0, z], "size": [0.05, 3.6, 0.05], "color": "#f4f2ee"})]}
@@ -163,7 +164,8 @@ def bench(x, z, eaten=None, bow=False, cue=None):
 S("world", 0, "party", [A("kidparty", 1.1, -8.6, -8, "hollowShock", [(1, "starstruck"), (2, "bigHappy")], clips=[("armsUp", -1)]),
                         A("puppy4", -0.7, -5.2, 10, "bigHappy", clips=[("wag", -1), ("bark", -1)], lift=[(0, -2.4), (3, 3.9), (9, 3.1)]),   # hidden under the table until he bursts out (zaiyh)
                         A("kid", -6.4, -9.4, 15, bg=("worried", 60)), A("bravekid", 7.4, -9.2, -15, bg=("cheer", 60))],
-  cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52), vfx=[TABLE(), PARTYCAKE(-0.7, -5.2), BALLOONS, POP_OUT(0, 0, z=-5.2, x=-0.7)], lights=ROOM() + [FACEKEY(0.4, -7.5)],
+  cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52, shake=IMPACT(0, 0.3)),   # frame 0 is an event: the cake bulges and shakes (outside review, v6)
+  vfx=[TABLE(), PARTYCAKE(-0.7, -5.2, grow=WOBBLE), BALLOONS, POP_OUT(0, 0, z=-5.2, x=-0.7)], lights=ROOM() + [FACEKEY(0.4, -7.5)],
   touch=["puppy4", "props"])
 # "every tenth birthday cake": a flash of the town's giant cake already pouring puppies (teases the big event, gives away nothing)
 S("cake", 3, "square", [*pup_run(14, 3, -30, 3, reach=(6, 20), seed=13, spread=9.0)], cam([0, 7, -26], [3.5, 3.2, 8], push=0.15, fov=56),
@@ -226,7 +228,10 @@ S("knows", 84, "gran", [A("grandma", 0, -6, 0, "smug", [(86, "wink"), (89, "dotS
 
 # ================================================================ 3. the town's 300th birthday (90-137)
 S("town300", 90, "square", [A("kid", *KID, 160, bg=("cheer", 70)), A("waffles", *PIG, 170, "bigHappy", clips=[("wag", -1)])],
-  cam([0, 12, -30], [6, 14, 26], push=0.25, fov=55, whip=-6), vfx=[cake(90)] + flames(90), crowds=TOWN("cheer"), pop=95)
+  cam([0, 12, -30], [6, 14, 26], push=0.25, fov=55, whip=-6), vfx=[cake(90)] + flames(90), crowds=TOWN("cheer"))
+# v6: the 2.4 s wide split; "town's 300th birthday" on the kid's face looking up at it (outside review: bigger reactions, no long holds)
+S("town300b", 93, "square", [A("kid", *KID, 160, "surprised", [(95, "starstruck")])],
+  close_on(*KID, 160, push=0.25), vfx=[cake(90)] + flames(90), crowds=TOWN("cheer"), lights=[FACEKEY(*KID)], pop=95)
 S("mayor", 96, "square", [A("mayor", *MAYOR, 0, "proud", [(99, "bigHappy")], clips=[("shrugOut", 98)])], close_on(*MAYOR, 0, push=0.2, ty=5.0, h=5.3, dist=8.6),
   vfx=[cake(96)] + flames(96), lights=[FACEKEY(*MAYOR)], crowds=TOWN("cheer", 10), pop=100)
 # "as tall as the church": a low angle tilting up the cake with the tower top beside it
@@ -357,6 +362,9 @@ S("photo", 243, "night", [A("grandma", 0, -6, 20, "dotSmile", [(250, "smug")], c
   vfx=[{"type": "props", "items": [{"shape": "box", "pos": [-0.1, 3.4, -4.1], "size": [1.6, 1.2, 0.12], "color": "#c89a3a", "rotY": 20, "appear": L(243, 246) + 2},
                                    {"shape": "box", "pos": [0.0, 3.4, -3.95], "size": [1.3, 0.95, 0.04], "color": "#d8c4a0", "rotY": 20, "appear": L(243, 246) + 2}]}],
   lights=NIGHT_ROOM + [FACEKEY(0.1, -5.8, c="#ffd8a8")], touch=["grandma", "props"], sfx=[{"type": "transition", "at": 0, "gain": -2}])
+# v6: the 2.6 s shot split; "an old photo of her" on the kid's reaction (no grandma: she stood on the close-up's line, lessons)
+S("photokid", 248, "night", [A("kid", 2.2, -1.6, YAW((2.2, -1.6), (0, -6)), "surprised", [(250, "starstruck")])],
+  close_on(2.2, -1.6, YAW((2.2, -1.6), (0, -6)), push=0.25), lights=NIGHT_ROOM + [FACEKEY(2.2, -1.6, c="#ffd8a8")], pop=250)
 S("oldphoto", 253, "photo", [A("grandmayoung", -1.6, -15.0, 10, "bigHappy", [(258, "laugh")], clips=[("armsUp", -1)]), A("waffles", 3.4, -15.4, -20, "bigHappy", lift=0, clips=[("wag", -1)])],
   cam([0.9, 3.4, -15.2], [1.0, 4.6, -2.0], push=0.08, fov=56, hh=0.15), vfx=[cake(90)] + flames(90), touch=["waffles", "props"],
   sfx=[{"type": "camera_shutter", "at": 0}])
@@ -364,12 +372,20 @@ NB = (10.5, -12.0)   # off the path, clear of the park's lamp post (5.2, -8), it
 S("newbench", 259, "parkgold", [A("mayor", NB[0] + 4.8, NB[1] + 3.0, -40, "proud", [(265, "bigHappy")], clips=[("presentPlate", 262)]),
                                 A("waffles", NB[0] - 3.6, NB[1] + 2.6, 50, "starstruck", [(266, "bigHappy")], clips=[("wag", -1)]), A("kid", NB[0] - 7.0, NB[1] + 1.2, 60, bg=("cheer", 60))],
   cam([NB[0], 3.0, NB[1]], [NB[0] - 1, 5.5, NB[1] + 15.5], push=0.2, fov=50, whip=-5), vfx=[bench(*NB, bow=True)],
-  crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
+  crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}])
+# v6: the 2.7 s shot split; "Waffles a new bench" on Waffles' face lighting up
+S("newbench2", 263, "parkgold", [A("waffles", NB[0] - 3.6, NB[1] + 2.6, 50, "starstruck", [(266, "bigHappy")], clips=[("wag", -1)])],
+  pig_close(NB[0] - 3.6, NB[1] + 2.6, 50), crowds=[{"palette": "town", "count": 10, "area": [8, -20, 18, -16], "facing": 0, "mood": "cheer", "seed": 21, "cheer": 0.6}], pop=266)
 d = D(269)
 S("eatsthat", 269, "parkgold", [A("waffles", NB[0] - 0.6, NB[1] + 1.4, 0, "bigHappy", [(271, "happyArcs"), (272, "catSmile")], clips=[("bark", -1)])],
   cam([NB[0] - 0.6, 1.5, NB[1] + 1.4], [NB[0] - 1.0, 3.6, NB[1] + 9.0], push=0.2, fov=48),
   vfx=[bench(*NB, bow=True, eaten={0: G(270), 1: G(270, 6), 2: G(271), 3: G(271, 6), 4: G(272), 5: G(272, 5), 6: G(272, 9), 7: G(272, 12), 8: G(272, 15)}, cue=269),
-       crumbs(269, 270, (NB[0] - 0.6, 1.9, NB[1]), col="#9a6a3a"), crumbs(269, 272, (NB[0], 2.5, NB[1]), col="#9a6a3a")], pop=272, touch=["waffles", "props"])   # eats that too
+       crumbs(269, 270, (NB[0] - 0.6, 1.9, NB[1]), col="#9a6a3a")], pop=271, touch=["waffles", "props"])   # eats that too
+# v6 loop ending: "too." on the opening's party cake, already bulging, so the end runs straight into frame 0 (outside review)
+LOOPWOB = [{"f": 0, "v": 1.5}] + [{"f": f, "v": v} for i in range(6) for f, v in ((8 + 7 * i, 1.5), (10 + 7 * i, 1.6 + 0.02 * i), (12 + 7 * i, 1.48))]
+S("loop", 272, "party", [A("kidparty", 1.1, -8.6, -8, "worried", [(272, "hollowShock")], look=[-0.1, -0.1])],
+  cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52), vfx=[TABLE(), PARTYCAKE(-0.7, -5.2, grow=LOOPWOB), BALLOONS],
+  lights=ROOM() + [FACEKEY(0.4, -7.5)], sfx=[{"type": "transition", "at": 0, "gain": -4}])
 
 # ================================================================ energy pass (lab/lessons) and hook punches
 k.snap("world", 0, amt=0.15, a=0.3, sound="pop")      # frame 0 already moving
@@ -403,8 +419,8 @@ add_sfx("rorywolf", {"type": "wolf_howl", "word": 68, "gain": -12})
 add_sfx("calls", {"type": "pig_oink", "word": 73, "gain": -8})                                                         # "Bacon"
 add_sfx("everyone", {"type": "kids_laugh", "word": 75, "gain": -8}, {"type": "funny_fart", "word": 78, "gain": 4, "duck": 6})
 add_sfx("knows", {"type": "bell_pop", "word": 86, "gain": -4})
-add_sfx("town300", {"type": "transition", "at": 0, "gain": -2}, {"type": WR + "riser_04", "word": 95, "lead": 2.09, "gain": 5},
-        {"type": "crowd_cheer", "word": 92, "dur": 2.3, "gain": -10})
+add_sfx("town300", {"type": "transition", "at": 0, "gain": -2}, {"type": "crowd_cheer", "word": 92, "dur": 2.3, "gain": -10})
+add_sfx("town300b", {"type": WR + "riser_04", "word": 95, "lead": 2.09, "gain": 5})
 add_sfx("cut", {"type": "whoosh_quick", "word": 107, "gain": -4})
 add_sfx("puppyout", *YIP(113, g=-2))
 add_sfx("ten", *YIP(116, 117))
@@ -435,7 +451,8 @@ add_sfx("burped", {"type": "burp", "word": 221, "gain": 2, "duck": 6})
 add_sfx("lastpuppy", *YIP(226, g=-2))
 add_sfx("pulled", {"type": "whoosh_quick", "word": 229, "gain": -4}, {"type": "thud_pile", "word": 233, "gain": -10})
 add_sfx("thanks", {"type": "bell_pop", "word": 242, "gain": -6})
-add_sfx("newbench", {"type": WR + "riser_13", "word": 266, "lead": 2.67, "gain": 4}, {"type": "yay", "word": 265, "gain": -6}, {"type": "crowd_cheer", "at": 0, "dur": 2.6, "gain": -12})
-add_sfx("eatsthat", *[{"type": "chomp", "word": w, "gain": 0} for w in (270, 271, 272)], {"type": "crunch", "word": 272, "gain": -8})
+add_sfx("newbench", {"type": "crowd_cheer", "at": 0, "dur": 2.6, "gain": -12})
+add_sfx("newbench2", {"type": WR + "riser_13", "word": 266, "lead": 2.67, "gain": 4}, {"type": "yay", "word": 265, "gain": -6})
+add_sfx("eatsthat", *[{"type": "chomp", "word": w, "gain": 0} for w in (270, 271)], {"type": "crunch", "word": 271, "gain": -8})
 
 k.write(audio="audio/pig-pet.wav", names=["Waffles", "Rory", "Grandma"])   # no cold open: the voice starts on frame 0 (zaiyh)
