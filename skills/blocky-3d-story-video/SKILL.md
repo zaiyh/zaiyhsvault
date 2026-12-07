@@ -16,6 +16,20 @@ One persistent working folder holds the engine, every video's project and the le
 
 At the start of every session in the studio, read `lab/lessons.md`. It overrides the defaults in this skill where they differ.
 
+## Keeping usage low
+The user asked for every video to use less Claude usage without lowering quality. These rules change how the work is done, never the bar for what goes on screen.
+- **One chat per stage group.** Everything lives in the studio's files, so a new chat can pick up from them. When the script is approved (end of stage 2) and when the cast is approved (end of stage 4), tell the user it is a good moment to start a new chat and say what to type there (e.g. "next video: <name>, continue from stage 3"). In a resumed chat, read `lab/lessons.md` and only the project files and reference files the next stage needs.
+- **Always generate `story.json`** with a generator script, whatever the story's length. Keep the helpers (scenes, camera recipes, actors, crowds, live faces, sounds) in one shared helper file in the studio (create it from `references/long-story-example.py` the first time) and import it; each project's generator holds only its own story. Fix a shot by editing the generator, never by rewriting `story.json` by hand.
+- **Fewer, smaller images.** Look at the storyboard sheet first, then open only the shots that look wrong on it or score low in `qa_score.py`. Render the 15 % / 85 % stills only for shots with travel, a tracking camera or restaging. Downscale stills to about half size before viewing (`ffmpeg -i in.png -vf scale=iw/2:-1 out.png`) unless judging fine detail such as faces.
+- **Quiet output.** Send render, storyboard and other long command output to a file in `out/logs/` and read only the last lines and any error lines.
+- **Short lessons.** When updating `lab/lessons.md`, merge overlapping lessons and remove those already built into the engine.
+- **Engine questions.** Where Graphify is connected, use it to find definitions, callers and change impact in the engine instead of opening large files such as `outfits.ts` or `objects.ts`.
+- **Quality review.** The fresh-eyes reviewer starts from the sheet and the measured scores and opens single frames only where those point.
+- Never skip a gate, `script_check.py`, `voice_check.py`, the storyboard comparison or the quality review to save usage.
+
+## Saving changes
+Any change the user makes or approves to a script, a rule, a lesson or a note (in this skill, in `lab/`, or in a project) is saved in two places before the work is called done: committed and pushed to the vault repository (zaiyh/zaiyhsvault), and saved as a note in Graphify with `remember` for that repository.
+
 ## The pipeline
 Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.** Do not run ahead: each later stage depends on what was approved. If the user changes something after a gate, redo the stages after it.
 
@@ -76,7 +90,7 @@ npx remotion render src/index.ts Final out/<name>_board --props=projects/<name>/
 .venv/Scripts/python scripts/board_sheet.py projects/<name> out/<name>_board out/<name>_storyboard.jpg
 .venv/Scripts/python scripts/qa_score.py frames out/<name>_board lab/target/profile.json
 ```
-For a story of more than about 30 shots, write the shots with a small generator script (helpers for scenes, camera recipes and actors; see `references/story-format.md`, "Long stories") and render the storyboard in batches of about 17 frames (`--frames=0-16`, `--frames=17-33`, ...), then rename the files to three-digit numbers before building the sheet (`references/troubleshooting.md`).
+Write the shots with a small generator script for every story (helpers for scenes, camera recipes and actors; see `references/story-format.md`, "Long stories", and "Keeping usage low" above). For a story of more than about 30 shots, render the storyboard in batches of about 17 frames (`--frames=0-16`, `--frames=17-33`, ...), then rename the files to three-digit numbers before building the sheet (`references/troubleshooting.md`).
 
 This gives the beat table (`projects/<name>/beats.md`), a storyboard sheet with one frame per shot, and colour and detail scores for it. Compare the sheet with the target as described in `references/qa-and-learning.md` (section 2). Fix `story.json` and repeat until you would approve it yourself. Then show the user the storyboard sheet, the beat table and the scores, and say what you changed after comparing.
 
