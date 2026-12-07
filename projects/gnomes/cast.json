@@ -1,7 +1,7 @@
 {
  "me": {
   "skin": "#c8906a",
-  "hair": { "style": "curly", "color": "#8a3a1e" },
+  "hair": { "style": "twinTails", "color": "#3a2418" },
   "outfit": {
    "torso": { "kind": "overalls", "color": "#f06a9a", "denim": "#3a6ab8" },
    "sleeves": { "color": "#f06a9a", "length": 0.45 },
