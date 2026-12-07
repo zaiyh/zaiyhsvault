@@ -23,7 +23,7 @@ an artefact of the short pauses (pig-pet's approved voice shows the same; raw ta
 ## Cast (stage 4 draft, 2026-12-07)
 me (hero, narrator, "Bird Legs", a girl): pink tee + denim overalls, pink socks, Flossie's colour; dark brown
 twin tails (zaiyh picked them over the first draft's curly auburn hair, 2026-12-07). bram: orange jersey 9,
-navy shorts. grandma: green floral dress, apron, crown braid, red glasses (kitchen). mayor: cream suit, blue sash
+navy shorts, brown quiff (zaiyh: the spiky top "doesn't look good"; "messy" is used too much). grandma: green floral dress, apron, crown braid, red glasses (kitchen). mayor: cream suit, blue sash
 (mayortomato = splattered). bramdad: blue plaid, cap, stubble (hose). dog: small cream dog, blue collar.
 Gnomes are small glazed people (actor `scale` ~0.45, gloss 0.45, bald, new gear `gnomeHat` + beard style `gnome`
 that keeps the mouth visible; brows hide under the brim, so gnome feelings ride on the mouth):

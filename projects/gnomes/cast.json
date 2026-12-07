@@ -11,7 +11,7 @@
  },
  "bram": {
   "skin": "#f0d2b4",
-  "hair": { "style": "spikyTop", "color": "#6a4022" },
+  "hair": { "style": "quiff", "color": "#6a4022" },
   "outfit": {
    "torso": { "kind": "jersey", "color": "#f28a1a", "color2": "#1c2a5a", "number": 9 },
    "sleeves": { "color": "#f28a1a", "length": 0.4 },
