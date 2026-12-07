@@ -104,6 +104,11 @@ def TOMS(froms, to, f0, gap=3, splat=True):
     if splat: out += [{"type": "burst", "pos": [to[0], to[1] + 0.3, to[2] + 0.3], "at": f0 + i * gap + 9, "count": 10, "speed": 0.22, "spread": 0.9, "size": 0.13, "color": "#c8261e", "color2": "#e8501e", "life": 24} for i in range(len(froms))]
     return out
 COOL = lambda x, z, y=0: FACEKEY(x, z, i=120, c="#b8c8ff", y=y)
+def NL(x, z):
+    """a night gnome close-up: cool face key, a moonlight rim from behind (edges on hat and shoulders), warm lantern fill"""
+    a = math.radians(YAW((x, z), F))
+    return [COOL(x, z, y=-2.4), {"kind": "rim", "from": [-math.sin(a), 0.6, -math.cos(a)], "target": [x, 1.4, z], "color": "#9ab8ff", "intensity": 1.6},
+            {"kind": "point", "pos": [x + 1.2, 0.8, z + 1.2], "color": "#ffc878", "intensity": 6, "distance": 6}]
 
 # ================================================================ 1. the hook (0-11 s): the street of gnomes, Flossie, the army
 # "Every house in my town": high over the lane, a gnome in every garden; snap from frame 0
@@ -111,7 +116,7 @@ S("street", 0, "lane", LANE_G(), cam([0, 1, -4], [8, 30, 44], to=[3, 18, 26], fo
 # "has a garden gnome": the Parks' gnome, asleep, low and close
 S("agnome", 5, "lane", LANE_G(), GC(*PG, YAW(PG, F), dist=4.0, side=-0.8), vfx=[FLOSSIE()], lights=[FACEKEY(*PG, i=60, y=-2.4)])
 # "that guards it at night.": flash to midnight, its eyes snap open and the lantern glows
-S("atnight", 9, "nightw", LANE_G("asleep", [(10, "determined")]), GC(*PG, YAW(PG, F), dist=4.6, side=0.8), vfx=[FLOSSIE()], lights=[COOL(*PG, y=-2.4)], pop=10)
+S("atnight", 9, "nightw", LANE_G("asleep", [(10, "determined")]), GC(*PG, YAW(PG, F), dist=4.6, side=0.8), vfx=[FLOSSIE()], lights=NL(*PG), pop=10)
 # "Mine has a": our garden, Flossie alone in the middle, the gnomes around her
 S("mine", 14, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] + 1.0, 4.6, F[1] + 14.5], push=0.2, fov=50), vfx=[FLOSSIE()])
 # "plastic flamingo.": Flossie close, her signature sound
@@ -132,10 +137,10 @@ S("sleep", 36, "lane", LANE_G(), GC(*OG, YAW(OG, F), dist=4.4, side=1.0), vfx=[F
 # "At midnight,": the lane at night, every window lit
 S("midnight", 42, "night", LANE_G(), cam([0, 2, -2], [-10, 9, 22], push=0.15, fov=54), vfx=[FLOSSIE()], sfx=[{"type": "transition", "at": 0, "gain": -4}])
 # "they wake up and guard.": the Parks' gnome's eyes open, the others turn
-S("wake", 44, "nightw", LANE_G("asleep", [(45, "determined"), (48, "stern")]), cam([-13.4, 1.6, 0], [-8.5, 2.6, 7.5], push=0.2, fov=46), vfx=[FLOSSIE()], lights=[COOL(-13.4, 0, y=-2.4)], pop=45)
+S("wake", 44, "nightw", LANE_G("asleep", [(45, "determined"), (48, "stern")]), cam([-13.4, 1.6, 0], [-8.5, 2.6, 7.5], push=0.2, fov=46), vfx=[FLOSSIE()], lights=NL(-13.4, 0), pop=45)
 # "The Parks have a gnome with a lantern.": its lantern glowing
 S("lantern", 49, "night", [GA("parksgnome", *PG, YAW(PG, F), "proud", [(56, "triumphant")], gear=True)] + LANE_G()[1:],
-  GC(*PG, YAW(PG, F), dist=4.2, side=-1.2, whip=4), vfx=[FLOSSIE()], lights=[COOL(*PG, y=-2.4)], pop=56)
+  GC(*PG, YAW(PG, F), dist=4.2, side=-1.2, whip=4), vfx=[FLOSSIE()], lights=NL(*PG), pop=56)
 # "The Ozas have one with a shovel.": digging
 S("shovel", 57, "lane", [GA("ozagnome", *OG, YAW(OG, F), "determined", [(63, "mischief")], clips=[("dig", 63)])] + [LANE_G()[0], LANE_G()[2]],
   GC(*OG, YAW(OG, F), dist=5.0, side=1.6, whip=-4), vfx=[FLOSSIE()], lights=[FACEKEY(*OG, i=60, y=-2.4)], pop=63)
@@ -259,10 +264,10 @@ S("understood", 238, "fairt", [A("me", *ME_F, -10, "hollowShock", [(241, "holdin
 # "Gnomes don't sleep all day": the midnight callback (zaiyh's beat sheet): the gnomes awake and on guard, Flossie in front of them,
 # her signature sound back very quietly (zaiyh's idea: ties the reveal to her introduction)
 S("lazy", 242, "nightw", LANE_G("asleep", [(243, "stern")]), GC(*PG, YAW(PG, F), dist=4.6, side=0.8, push=0.1, hh=0.2),   # same framing as "that guards it at night"
-  vfx=[FLOSSIE()], lights=[COOL(*PG, y=-2.4)], sfx=[{"type": "bell_pop", "word": 244, "gain": -16}])
+  vfx=[FLOSSIE()], lights=NL(*PG), sfx=[{"type": "bell_pop", "word": 244, "gain": -16}])
 # "because they're lazy.": the Parks' gnome on night duty, lantern up (callback to its introduction)
 S("lazy2", 247, "nightw", LANE_G("stern"), GC(*OG, YAW(OG, F), dist=4.4, side=1.0, hh=0.2),
-  vfx=[FLOSSIE()], lights=[COOL(*OG, y=-2.4)])
+  vfx=[FLOSSIE()], lights=NL(*OG))
 # "They sleep because somebody": back in daylight, the street asleep and Flossie in the middle of it
 S("watchnight", 250, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] - 6, 8, F[1] + 20], push=0.12, fov=50, hh=0.2), vfx=[FLOSSIE()])
 S("watching", 253, "lane", LANE_G(), cam([F[0], 3.4, F[1]], [F[0] + 1.8, 3.6, F[1] + 6.6], push=0.1, fov=42, hh=0.2), vfx=[FLOSSIE()])

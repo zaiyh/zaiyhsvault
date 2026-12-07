@@ -368,6 +368,9 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Lawns need 3D detail** (storyboard detail 40 -> 47): a grass texture blurs to flat green at camera distance. New sets
   call `lawnDetail` (gnomeTown.ts: instanced grass tufts, clover, daisies; skip roads, gravel and stone paths). Glossy
   props (gnomes, Flossie) and night close-ups are the plainest frames: give close-ups a house or fence behind, not sky.
+- **Glossy plastic props** get relief, not matte: objects.ts `plastic(col, kind, rep)` (feather scallops or quills as a
+  colour map plus bump map, faded patches, scuffs); Flossie uses it. **Night close-ups**: a `rim` light from behind the
+  subject plus the cool face key and a small warm fill (gnomes make_story.py `NL`), or they read as a black slab.
 - **Scaled actors:** spacing_check.py scales footprints by actor `scale` (gnomes 0.45 were all "overlapping").
 - **zaiyh's beat sheet** (projects/gnomes/notes.md): match cut prop -> hero; a wobble before a fall; total silence (no
   snaps, no sound) after the turning point; a callback shot reuses the original's framing; a signature sound returns

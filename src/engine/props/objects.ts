@@ -35,6 +35,31 @@ const tube = (g: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Material) => 
 };
 const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const shade = (hex: string, k: number) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+/** glossy moulded plastic with feather relief: kind 0 = scallops (body, neck), 1 = long wing quills; colour map + bump map */
+const plastic = (col: string, kind: 0 | 1, rep: [number, number]) => {
+  const k = `plastic|${col}|${kind}|${rep}`; let m = mats.get(k);
+  if (m) return m;
+  const r = rng(kind ? 71 : 37), draw = (c: CanvasRenderingContext2D, bump: boolean) => {
+    c.fillStyle = bump ? "#808080" : col; c.fillRect(0, 0, 256, 256);
+    c.lineWidth = bump ? 3 : 2;
+    if (kind === 0) for (let row = 0; row < 15; row++) for (let i = -1; i < 10; i++) {   // overlapping scallops, offset rows
+      const x = i * 28 + (row % 2) * 14, y = row * 18;
+      if (!bump) { c.fillStyle = shade(col, 1.08 + r() * 0.06); c.beginPath(); c.arc(x, y, 12, 0.15, Math.PI - 0.15); c.fill(); }
+      c.strokeStyle = bump ? "#3a3a3a" : shade(col, 0.74); c.beginPath(); c.arc(x, y, 13, 0.1, Math.PI - 0.1); c.stroke();
+    }
+    else for (let i = 0; i < 12; i++) {   // long quills with a centre shaft
+      const x = i * 22 + 6; c.strokeStyle = bump ? "#3a3a3a" : shade(col, 0.7); c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x + 10, 128, x + 4, 256); c.stroke();
+      c.strokeStyle = bump ? "#b0b0b0" : shade(col, 1.15); c.lineWidth = 1; c.beginPath(); c.moveTo(x + 11, 10); c.lineTo(x + 13, 246); c.stroke(); c.lineWidth = 3;
+    }
+    if (!bump) for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(255,236,240,${0.05 + r() * 0.08})`; c.beginPath(); c.ellipse(r() * 256, r() * 256, 6 + r() * 22, 4 + r() * 12, r() * 3, 0, 6.3); c.fill(); }   // sun-faded patches
+    if (!bump) for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(60,30,40,${0.08 + r() * 0.12})`; c.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r() * 2); }   // scuffs
+  };
+  const map = canvasTex(256, 256, (c) => draw(c, false)), bump = canvasTex(256, 256, (c) => draw(c, true));
+  bump.colorSpace = THREE.NoColorSpace;
+  for (const t of [map, bump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; }
+  m = new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: kind ? 0.3 : 0.24, metalness: 0.05 });
+  mats.set(k, m); return m;
+};
 const plate = (g: THREE.Object3D, r = 0.85) => { C(g, r, r * 0.8, 0.08, M("#f4f2ec", 0.35), [0, 0.04, 0], [0, 0, 0], 24); C(g, r * 0.7, r * 0.7, 0.01, M("#e6e2d8", 0.4), [0, 0.085, 0], [0, 0, 0], 24); return 0.09; };
 
 // ---------------------------------------------------------------- food (base at y 0, front +z)
@@ -587,7 +612,9 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
    *  text "broken": the leg is gone below a jagged stub (pair it with "flamingoLeg" standing where the leg was, so the two
    *  read as one bird until they part); text "glued": a white bandage and a glue drip round the knee (the new leg) */
   lawnFlamingo: (g, o) => {
-    const col = o.color ?? "#f2559a", pink = M(col, 0.22, 0.05), deep = M(shade(col, 0.72), 0.3), leg = M("#e8789a", 0.3), ink = M("#141214", 0.3);
+    const col = o.color ?? "#f2559a", leg = M("#e8789a", 0.3), ink = M("#141214", 0.3);
+    // moulded feather scallops and sun-faded wear (2026-12-07: plain glossy pink was the plainest close-up on the board)
+    const pink = plastic(col, 0, [3, 2]), deep = plastic(shade(col, 0.72), 1, [1, 2]);
     const broken = o.text === "broken";
     S(g, 0.95, pink, [0, 2.75, -0.05], [0.82, 0.7, 1.25], 20);                                  // body
     S(g, 0.6, pink, [0, 2.95, -1.05], [0.6, 0.45, 0.9], 14);                                   // tail end, raised
