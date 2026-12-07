@@ -129,13 +129,13 @@
    "props"
   ]
  ],
- "24_cut": [
+ "25_cut": [
   [
    "mayor",
    "props"
   ]
  ],
- "25_puppyout": [
+ "26_puppyout": [
   [
    "puppy1",
    "puppy1"
@@ -217,7 +217,7 @@
    "props"
   ]
  ],
- "26_ten": [
+ "27_ten": [
   [
    "puppy1",
    "puppy1"
@@ -299,7 +299,7 @@
    "props"
   ]
  ],
- "27_hundred": [
+ "28_hundred": [
   [
    "puppy1",
    "puppy1"
@@ -381,7 +381,7 @@
    "props"
   ]
  ],
- "30_rorystuck": [
+ "31_rorystuck": [
   [
    "puppy1",
    "puppy1"
@@ -479,7 +479,7 @@
    "puppy4"
   ]
  ],
- "31_howled": [
+ "32_howled": [
   [
    "puppy1",
    "puppy1"
@@ -561,7 +561,7 @@
    "props"
   ]
  ],
- "32_keptgoing": [
+ "33_keptgoing": [
   [
    "puppy1",
    "puppy1"
@@ -643,7 +643,7 @@
    "props"
   ]
  ],
- "34_stillgoing": [
+ "35_stillgoing": [
   [
    "puppy1",
    "puppy1"
@@ -741,7 +741,7 @@
    "puppy4"
   ]
  ],
- "37_andstill": [
+ "38_andstill": [
   [
    "puppy1",
    "puppy1"
@@ -823,49 +823,49 @@
    "props"
   ]
  ],
- "44_chomp1": [
+ "45_chomp1": [
   [
    "waffles",
    "props"
   ]
  ],
- "45_upside": [
+ "46_upside": [
   [
    "waffles",
    "props"
   ]
  ],
- "46_chomp2": [
+ "47_chomp2": [
   [
    "waffles",
    "props"
   ]
  ],
- "47_through": [
+ "48_through": [
   [
    "waffles",
    "props"
   ]
  ],
- "48_chomps": [
+ "49_chomps": [
   [
    "waffles",
    "props"
   ]
  ],
- "49_gone": [
+ "50_gone": [
   [
    "waffles",
    "props"
   ]
  ],
- "52_burped": [
+ "53_burped": [
   [
    "wafflesfrost",
    "props"
   ]
  ],
- "53_lastpuppy": [
+ "54_lastpuppy": [
   [
    "wafflesfrost",
    "props"
@@ -879,7 +879,7 @@
    "set"
   ]
  ],
- "54_pulled": [
+ "55_pulled": [
   [
    "puppy1",
    "puppy1"
@@ -981,19 +981,19 @@
    "roryfrost"
   ]
  ],
- "57_photo": [
+ "58_photo": [
   [
    "grandma",
    "props"
   ]
  ],
- "58_oldphoto": [
+ "60_oldphoto": [
   [
    "waffles",
    "props"
   ]
  ],
- "60_eatsthat": [
+ "63_eatsthat": [
   [
    "waffles",
    "props"
