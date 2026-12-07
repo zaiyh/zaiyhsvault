@@ -7,6 +7,16 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From an outside review of pig-pet v5 (ChatGPT, given by zaiyh, 2026-12-06: overall 76; retention 72, audio 75
+provisional because it could not hear the track, visuals 84, pacing 74, story 75). It agrees with the measured score:
+- **Frame 0 must already show the surprise.** v5 hides the puppy until frame 3, so frame 0 is a cake and a kid. Keep a
+  hidden pet hidden, but make the cake already bulge, shake or crack on frame 0 so the first frame is an event.
+- **Cut long holds.** Shots over 2.2 s (pig-pet: photo 2.6, "every birthday" 2.7, town's birthday 2.4) get split into
+  two angles or end as soon as their line is said.
+- **The ending loops to frame 0.** The last shot should rhyme with the opening (pig-pet: end on a new cake with
+  something stirring inside) so viewers rewatch.
+- **Make reactions bigger** on surprises: a close-up of the reacting face with a snap zoom, not a held medium shot.
+
 From "pig-pet" finished video (score 72.8, 2026-12-06; report lab/reports/pig-pet.md):
 - **Close-ups along a facing line hit the other actor.** `pig_close`/`close_on` put the camera in front of the subject
   along its yaw; when that yaw is `YAW(subject, other)` the other actor stands between camera and face (pig-pet "eatit":
