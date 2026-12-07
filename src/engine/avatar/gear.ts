@@ -250,6 +250,16 @@ export const buildHeadGear = (def: CharacterDef) => {
     const band = put(g, new THREE.CylinderGeometry(0.87, 0.87, 0.14, 24, 1, true), M(darker(gear.bowler, 0.5), 0.6), [0, y0 + 0.1, 0]); band.scale.set(1, 1, 1.06);
     (band.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
   }
+  if (gear.partyHat) { // a striped paper cone on top of the hair, a pompom, a thin elastic under the chin
+    const p = gear.partyHat, hat = new THREE.Group(), n = 5, H = 1.15, R = 0.46;
+    hat.position.set(0, 1.3, 0); hat.rotation.z = -(p.tilt ?? 0.18); g.add(hat);
+    for (let i = 0; i < n; i++) { // stacked frustums, alternating colour = stripe bands
+      const r0 = R * (1 - i / n), r1 = R * (1 - (i + 1) / n);
+      put(hat, new THREE.CylinderGeometry(r1, r0, H / n, 20), M(i % 2 && p.stripe ? p.stripe : p.color, 0.6), [0, (i + 0.5) * H / n, 0]);
+    }
+    put(hat, new THREE.SphereGeometry(0.17, 12, 8), M(p.pompom ?? p.stripe ?? "#f4f2ee", 0.95), [0, H + 0.06, 0]);
+    for (const sx of [-1, 1]) put(g, B(0.03, 1.3, 0.03), M("#e8e4dc", 0.8), [sx * 0.6, 0.45, 0.2], [0.1, 0, sx * 0.08]);
+  }
   if (gear.bonnet) { // a cloth bonnet: a shell over the back and top of the head, a stiff brim round the face, a bow
     const b = gear.bonnet, m = M(b.color, 0.9);
     const shell = put(g, new THREE.SphereGeometry(0.82, 20, 12, Math.PI * 0.75, Math.PI * 1.5, 0, Math.PI * 0.72), m, [0, 0.66, -0.02]);

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
+import type { FaceFeatures } from "./faces";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
@@ -275,13 +276,17 @@ export const buildCrowd = (spec: CrowdSpec) => {
   // expression sequence, blink timing and gaze; nobody changes face in step with a neighbour
   const HG = headGeometry();
   const LOOKS: [number, number][] = [[0, 0], [-0.035, 0], [0.035, 0], [0, 0.02]];
+  // face variants (2026-12-06, pig-pet, zaiyh: "everyone should not have the same exact face"); a few, so textures stay cached
+  const FEATS: FaceFeatures[] = [{}, { eyeSize: 0.82, eyeGap: 0.03, brows: "thick", nose: "dot" }, { eyeShape: "tall", eyeSize: 1.1, lashes: true, mouthWidth: 0.85 },
+    { lid: true, eyeY: 0.02, brows: "soft", mouthWidth: 1.2 }, { eyeShape: "wide", eyeGap: -0.02, nose: "button", mouthY: -0.02 }, { eyeSize: 0.9, freckles: "#b8704a", brows: "bushy", eyeY: -0.02 }];
   const heads = who.map((w) => {
     const h = (k: number) => hash01(w.i * 31 + k, seed);
+    const feat = FEATS[Math.floor(h(9) * FEATS.length)];
     const seq = [w.face, Math.floor(h(1) * faces.length), Math.floor(h(2) * faces.length)];   // three faces, in turn
     const hold = 50 + Math.floor(h(3) * 70);                                                    // 1.7 to 4 s each
-    const mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[w.skin], faces[w.face]) });
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[w.skin], faces[w.face], { feat }) });
     const m = new THREE.Mesh(HG, mat); m.castShadow = true; m.frustumCulled = false; g.add(m);
-    return { m, mat, seq, hold, off: Math.floor(h(4) * hold), bp: 75 + Math.floor(h(5) * 50), bo: Math.floor(h(6) * 120),
+    return { m, mat, feat, seq, hold, off: Math.floor(h(4) * hold), bp: 75 + Math.floor(h(5) * 50), bo: Math.floor(h(6) * 120),
              look: LOOKS[Math.floor(h(7) * LOOKS.length)], lookHold: 40 + Math.floor(h(8) * 60) };
   });
   // spears: pole + square flag, standing beside the carrier
@@ -364,7 +369,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       const blink = ((k + hd.bo) % hd.bp) < 3;
       // the eyes drift between a few directions on their own clock
       const lk = Math.floor((k + hd.off * 2) / hd.lookHold) % 2 ? hd.look : ([0, 0] as [number, number]);
-      const opts = blink || lk[0] || lk[1] ? { blink: blink || undefined, look: lk[0] || lk[1] ? lk : undefined } : undefined;
+      const opts = { blink: blink || undefined, look: lk[0] || lk[1] ? lk : undefined, feat: hd.feat };
       const map = headTexture(SKINS[who[j].skin], face, opts);
       if (hd.mat.map !== map) { hd.mat.map = map; hd.mat.needsUpdate = true; }
     });

@@ -267,6 +267,16 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (pig-pet, stage 4, 2026-12-06)
+- **Nobody shares a face** (zaiyh: "everyone should not be having the same exact face"). Cast `face` now takes eyeSize,
+  eyeGap, eyeY, eyeShape (round/tall/wide), lid (heavy upper lid) , mouthWidth, mouthY. Give every named character a
+  different set (projects/pig-pet/cast.json). Crowd members pick one of six face variants (crowd.ts FEATS).
+- **Clothing light and shading** (zaiyh): stronger baked form shading (shadeForm, folds), the print doubles as a bump map
+  (bumpScale 3), inner sides of arms/legs and the torso underside are darkened, a contact shadow under the shirt hem, and
+  a faint grey cloth sheen (a white sheen at 0.45 washed colours to pastel; do not raise it). In build.ts `cloth()`.
+- **Gear `partyHat`** {color, stripe, pompom, tilt}: striped cone on top of the hair with a chin elastic.
+- **Cast sheets:** six in a row hides the back one; split casts into sheets of five or fewer.
+
 ## Built in (final-circle, stage 4, 2026-12-05)
 - **Skins looked plain** (zaiyh: "add more detail to the skins"): `fabric()` in outfits.ts now has coarser grain, deeper
   folds and `shadeForm` (light top, dark bottom, dark edges) on every garment; bare arms and legs get it too (arms 1.6x,

@@ -164,6 +164,9 @@ const gear = z.object({
     trim: hex.optional(), oversize: z.boolean().optional() }).strict().optional(),
   /** a herald's flat velvet cap with a feather (color = cap, feather) */
   heraldCap: z.object({ color: hex, feather: hex.optional() }).strict().optional(),
+  /** a cone party hat on top of the hair (added 2026-12-06, "pig-pet"): stripe bands, a pompom, an elastic under the chin;
+   *  tilt = sideways lean in radians (default 0.18) */
+  partyHat: z.object({ color: hex, stripe: hex.optional(), pompom: hex.optional(), tilt: z.number().min(-0.6).max(0.6).optional() }).strict().optional(),
 }).strict();
 
 /** what makes one character's face look like theirs (added 2026-12-03, faces pack). All optional. */
@@ -184,6 +187,21 @@ const face = z.object({
   blush: z.boolean().optional(),
   /** a painted skull face (added 2026-12-05, "final-circle"): dark eye sockets, a nose hole and a stitched jaw line in this colour */
   skull: hex.optional(),
+  // face proportions (added 2026-12-06, "pig-pet": zaiyh, "everyone should not have the same exact face")
+  /** eye size, 1 = default (0.75..1.3) */
+  eyeSize: z.number().min(0.75).max(1.3).optional(),
+  /** eyes further apart (+) or closer (-), in face widths (-0.06..0.06) */
+  eyeGap: z.number().min(-0.06).max(0.06).optional(),
+  /** eyes lower (+) or higher (-) (-0.05..0.05) */
+  eyeY: z.number().min(-0.05).max(0.05).optional(),
+  /** round (default), tall (oval upright) or wide (oval sideways) */
+  eyeShape: z.enum(["round", "tall", "wide"]).optional(),
+  /** a heavy upper lid on the resting open eyes (cool, tired or smug look); shock still opens them wide */
+  lid: z.boolean().optional(),
+  /** mouth width, 1 = default (0.7..1.4) */
+  mouthWidth: z.number().min(0.7).max(1.4).optional(),
+  /** mouth lower (+) or higher (-) (-0.04..0.04) */
+  mouthY: z.number().min(-0.04).max(0.04).optional(),
 }).strict();
 
 /** jewelry (added for "kings-taster"): gold and gems that sit on the head and torso. All parts optional. */

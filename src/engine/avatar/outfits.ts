@@ -34,16 +34,17 @@ const fabric = (g: CanvasRenderingContext2D, w: number, h: number, key: string, 
     // soft vertical folds: a dark and a light streak side by side (stronger since final-circle: "skins look plain", zaiyh)
     const x = (0.12 + rnd() * 0.76) * w, len = (0.25 + rnd() * 0.45) * h, y = h - len - rnd() * 0.1 * h, fw = 0.06 * w;
     const gd = g.createLinearGradient(x - fw, 0, x + fw, 0);
-    gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.13)); gd.addColorStop(0.55, LIGHT(0.09)); gd.addColorStop(1, LIGHT(0));
+    gd.addColorStop(0, DARK(0)); gd.addColorStop(0.45, DARK(0.19)); gd.addColorStop(0.55, LIGHT(0.13)); gd.addColorStop(1, LIGHT(0)); // stronger again 2026-12-06 (pig-pet, zaiyh)
     g.fillStyle = gd; g.fillRect(x - fw, y, fw * 2, len);
   }
   shadeForm(g, w, h, o.edges !== false);
 };
 /** form shading over a whole box face: lit from above (light top, darker bottom), and optionally darker toward the side edges */
 const shadeForm = (g: CanvasRenderingContext2D, w: number, h: number, edges = true, k = 1) => {
-  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, LIGHT(0.1 * k)); v.addColorStop(0.35, LIGHT(0)); v.addColorStop(1, DARK(0.16 * k));
+  // 2026-12-06 (pig-pet, zaiyh: "better lighting and shading to the clothing"): deeper top-to-bottom falloff and wider edge roll-off
+  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, LIGHT(0.16 * k)); v.addColorStop(0.3, LIGHT(0)); v.addColorStop(1, DARK(0.27 * k));
   g.fillStyle = v; g.fillRect(0, 0, w, h);
-  if (edges) for (const [x0, x1] of [[0, 0.14], [1, 0.86]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.22 * k)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.14 * w, h); }
+  if (edges) for (const [x0, x1] of [[0, 0.18], [1, 0.82]] as const) { const gd = g.createLinearGradient(x0 * w, 0, x1 * w, 0); gd.addColorStop(0, DARK(0.3 * k)); gd.addColorStop(1, DARK(0)); g.fillStyle = gd; g.fillRect(Math.min(x0, x1) * w, 0, 0.18 * w, h); }
 };
 /** a dashed stitch line */
 const stitch = (g: CanvasRenderingContext2D, pts: [number, number][], color = "rgba(0,0,0,0.3)", width = 2, dash = [6, 5]) => {
@@ -577,6 +578,8 @@ export const legSide = (o: Outfit, skin: string, outer = false) =>
       g.restore();
       if (style === "shorts") { g.fillStyle = shade(o.legs.color, 0.75); g.fillRect(0, 256 * len - 10, 128, 10); }
       stitch(g, [[0, 6], [128, 6]]); // waistband
+      const cs = g.createLinearGradient(0, 0, 0, 256 * 0.14); cs.addColorStop(0, DARK(0.38)); cs.addColorStop(1, DARK(0)); // contact shadow under the shirt hem
+      g.fillStyle = cs; g.fillRect(0, 0, 128, 256 * 0.14);
     }
     if (style === "track" && outer) { g.fillStyle = o.legs.stripe ?? "#f2efe8"; g.fillRect(40, 0, 14, 256 * len); g.fillRect(74, 0, 14, 256 * len); }
     if (style === "bones") limbBones(g, 128, 256 * 0.88, o.legs.stripe ?? "#ece6d6");

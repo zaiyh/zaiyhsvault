@@ -16,6 +16,9 @@ export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number
 export type FaceFeatures = {
   lashes?: boolean; freckles?: string; iris?: string; brows?: "none" | "soft" | "thick" | "bushy";
   nose?: "curve" | "dot" | "button" | "none"; mole?: boolean; blush?: boolean; skull?: string;
+  // face proportions (2026-12-06, pig-pet: "everyone should not have the same exact face", zaiyh)
+  eyeSize?: number; eyeGap?: number; eyeY?: number; eyeShape?: "round" | "tall" | "wide"; lid?: boolean;
+  mouthWidth?: number; mouthY?: number;
 };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look, animation phase (0..7),
  *  extra overlays, one-eye wink, forced eyes or mouth (face animations) */
@@ -133,7 +136,8 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
 
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
-  const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
+  const gap = feat.eyeGap ?? 0, ex = [0.33 - gap, 0.67 + gap], ey = 0.44 + (feat.eyeY ?? 0), er = 0.128;
+  const es = feat.eyeSize ?? 1, [esx, esy] = feat.eyeShape === "tall" ? [0.86, 1.14] : feat.eyeShape === "wide" ? [1.14, 0.86] : [1, 1];
   const SCLERA = feat.skull ? "#25222b" : "#fff"; // a skull's open eyes are dark holes with pale pupils (iris)
   const [lx, ly] = spec.look ?? [0, 0];
   const line = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(P(x), P(y)) : g.moveTo(P(x), P(y)))); g.stroke(); };
@@ -160,8 +164,18 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     let eyes = spec.eyes;
     if (eyes === "wink") eyes = i === 1 ? "arcs" : "open";
     if (opts.wink && i === 1) eyes = "arcs";
+    g.save(); g.translate(P(cx), P(ey)); g.scale(es * esx, es * esy); g.translate(-P(cx), -P(ey)); // this character's eye size and shape
     switch (eyes) {
       case "open":
+        if (feat.lid) { // a heavy upper lid: the top of the eye is cut off by a straight lid line
+          const ly0 = ey - er * 0.3;
+          g.save(); g.beginPath(); g.moveTo(P(cx - er - 0.03), P(ly0 - side * 0.03)); g.lineTo(P(cx + er + 0.03), P(ly0 + side * 0.03)); g.lineTo(P(cx + er + 0.03), P(ey + er + 0.03)); g.lineTo(P(cx - er - 0.03), P(ey + er + 0.03)); g.closePath(); g.clip();
+          g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+          pupil(cx + lx, ey + ly + 0.015, 0.046); g.restore();
+          g.lineWidth = lw * 1.4; line([[cx - er * 0.98, ly0 - side * 0.03 * 0.9], [cx + er * 0.98, ly0 + side * 0.03 * 0.9]]); g.lineWidth = lw;
+          lashes(cx, side, false);
+          break;
+        }
         g.fillStyle = SCLERA; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
         pupil(cx + lx, ey + ly, 0.046); lashes(cx, side, false);
         break;
@@ -268,10 +282,12 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         }
       }
     }
+    g.restore();
     g.lineWidth = lw;
   });
 
-  const mx = 0.5, my = 0.85;
+  const mx = 0.5, my = 0.85 + (feat.mouthY ?? 0), mw = feat.mouthWidth ?? 1;
+  g.save(); g.translate(P(mx), P(my)); g.scale(mw, 1); g.translate(-P(mx), -P(my)); // this character's mouth width
   const openD = (w: number, h: number, cx = mx, cy = my, tilt = 0) => {
     g.save(); g.translate(P(cx), P(cy)); g.rotate(tilt); g.translate(-P(cx), -P(cy));
     g.fillStyle = INK; g.beginPath(); g.moveTo(P(cx - w / 2), P(cy - h / 2));
@@ -346,6 +362,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       g.fillStyle = INK; break;
     }
   }
+  g.restore();
   if (spec.cheeks) {
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();
     g.beginPath(); g.arc(P(0.7), P(0.8), P(0.035), -Math.PI * 0.4, Math.PI * 0.4); g.stroke();

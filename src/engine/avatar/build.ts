@@ -51,27 +51,37 @@ export class Avatar {
     const detail = outfit.detail !== false;
     // gloss (final-circle, the gold player): a shinier skin and outfit with a little metal in it
     const gl = def.gloss ?? 0, mat = (o: THREE.MeshStandardMaterialParameters) => baseMat({ ...o, ...(gl ? { roughness: ROUGH - 0.55 * gl, metalness: 0.35 * gl } : {}) });
-    const side = mat({ map: torsoSide(outfit.torso, detail) }), top = mat({ color: outfit.torso.color });
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso, detail) }), side]));
+    // cloth (2026-12-06, pig-pet: "better lighting and shading on the clothing", zaiyh): the print doubles as a bump map, so
+    // folds, seams, knit and quilting catch the key light, plus a soft fabric sheen at grazing angles. tint < white darkens a
+    // face that sits in another body part's shadow (the inner sides of arms and legs)
+    const cloth = (map: THREE.Texture | null, color?: string, tint = "#ffffff") => {
+      const m = new THREE.MeshPhysicalMaterial({ roughness: gl ? ROUGH - 0.55 * gl : ROUGH, metalness: gl ? 0.35 * gl : 0,
+        sheen: detail ? 0.3 : 0, sheenRoughness: 0.6, sheenColor: new THREE.Color("#6a6a6a"), color: tint }); // a white sheen at 0.45 washed colours to pastel
+      if (map) { m.map = map; if (detail) { m.bumpMap = map; m.bumpScale = 3; } } else if (color) m.color.set(color).multiply(new THREE.Color(tint));
+      return m;
+    };
+    const IN = "#c4c0bc"; // ambient occlusion on the hidden inner sides
+    const side = cloth(torsoSide(outfit.torso, detail)), top = cloth(null, outfit.torso.color), under = cloth(null, outfit.torso.color, "#8a8680");
+    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, under, cloth(torsoFront(outfit.torso, detail)), side]));
     torso.position.y = 3;
     this.lean.add(torso);
 
-    const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? sleeveBase(outfit.torso) }), hand = mat({ color: skin });
-    const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    const armM = cloth(armSide(outfit, skin)), armIn = cloth(armSide(outfit, skin), undefined, IN), armTop = cloth(null, outfit.sleeves?.color ?? sleeveBase(outfit.torso)), hand = mat({ color: skin });
+    const legM = cloth(legSide(outfit, skin)), legIn = cloth(legSide(outfit, skin), undefined, IN), legTop = cloth(null, outfit.legs.color), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     // the outer face of each limb can differ (track stripes, a sleeve pocket)
-    const armOut = mat({ map: armSide(outfit, skin, true) }), legOut = mat({ map: legSide(outfit, skin, true) });
+    const armOut = cloth(armSide(outfit, skin, true)), legOut = cloth(legSide(outfit, skin, true));
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
       this.shoulder[s].position.set(sx * 1, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
-      const arm = shadow(new THREE.Mesh(LIMB, [sx > 0 ? armOut : armM, sx > 0 ? armM : armOut, armTop, hand, armM, armM]));
+      const arm = shadow(new THREE.Mesh(LIMB, [sx > 0 ? armOut : armIn, sx > 0 ? armIn : armOut, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
       this.shoulder[s].add(arm);
       const ag = buildArmGear(def, s); ag.position.set(sx * 0.5, -1, 0); this.shoulder[s].add(ag);
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
-      const leg = shadow(new THREE.Mesh(LEG, [sx > 0 ? legOut : legM, sx > 0 ? legM : legOut, legTop, sole, legM, legM]));
+      const leg = shadow(new THREE.Mesh(LEG, [sx > 0 ? legOut : legIn, sx > 0 ? legIn : legOut, legTop, sole, legM, legM]));
       leg.position.y = -1;
       this.hip[s].add(leg);
       this.hip[s].add(buildLegGear(def, s));
