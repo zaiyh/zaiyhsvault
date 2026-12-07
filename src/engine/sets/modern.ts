@@ -549,6 +549,15 @@ export const buildPark = (scene: THREE.Scene, p: ModernParams) => {
   for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6, 0), M("#9a9a92", 0.9)); rk.position.set(20 + Math.cos(a) * 9.8, 0.25, -20 + Math.sin(a) * 7); rk.scale.y = 0.5; scene.add(rk); }
   for (const [x, z] of [[17, -19], [22, -22]]) { const d = group(scene, x, z, r() * 6); box(d, 1.2, 0.8, 0.8, M("#f2f2ee", 0.6), 0, 0.05, 0); box(d, 0.5, 0.6, 0.5, M("#f2f2ee", 0.6), 0.5, 0.8, 0); box(d, 0.3, 0.15, 0.25, M("#e8a02a"), 0.85, 1.0, 0); }  // ducks
   fenceRun(scene, -40, 40, -48);
+  // Backdrop past the back fence, so low shots looking down the path end in trees and town, not sky.
+  for (let x = -40; x <= 40; x += 6) tree(scene, x + (r() - 0.5) * 3, -55 - r() * 5, 1.3 + r() * 0.6, r, ["#4a9a3a", "#3a8a3a", "#5aa83a"][Math.abs(x) % 3]);
+  const walls = ["#e8d8b8", "#d89a7a", "#c8d8e8", "#f2e2a8", "#b8c8a0"], roofs = ["#8a4a3a", "#5a5a6a", "#7a3a3a"], win = glow("#ffe8b0", 0.25);
+  for (let i = 0, x = -66; x <= 66; i++, x += 12) {
+    const h = 13 + (i % 3) * 4, g = group(scene, x, -74 - (i % 2) * 5);
+    box(g, 10, h, 8, M(walls[i % walls.length], 0.85), 0, 0, 0);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(7.6, 4.5, 4), M(roofs[i % roofs.length], 0.8)); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.8); roof.position.set(0, h + 2.25, 0); g.add(roof);
+    for (const wx of [-2.6, 2.6]) for (let wy = 2; wy < h - 1; wy += 3.2) box(g, 1.6, 1.6, 0.1, win, wx, wy, 4.05);
+  }
 };
 
 /** Grandma's bedroom: same shell as the bedroom (back wall at -14, side walls at +-15), dressed old-fashioned.

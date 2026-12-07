@@ -244,6 +244,23 @@ clips.add("sneeze", { tracks: {
   headPitch: [{ f: 0, v: 0 }, { f: 6, v: -28, ease: "sine" }, { f: 12, v: -34, ease: "sine" }, { f: 14, v: 30, ease: "snap" }, { f: 24, v: 8, ease: "sine" }],
   jaw: [{ f: 0, v: 0 }, { f: 10, v: 0.6 }, { f: 13, v: 0.2 }, { f: 14, v: 1, ease: "snap" }, { f: 22, v: 0 }],
   rootY: [{ f: 0, v: 0 }, { f: 14, v: -0.25, ease: "snap" }, { f: 24, v: 0, ease: "sine" }] } });
+// ---- sneezes (2026-12-07): people sneezing the weather
+/** a person's sneeze: leans back with the hands rising to the face (ah... ah...), then CHOO at frame 14: the body
+ *  snaps forward and dips, the head drops, the arms fly back down; settles by 26. Start it 14 frames before the burst. */
+clips.add("sneezeKid", { tracks: {
+  torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: -10, ease: "sine" }, { f: 12, v: -15, ease: "sine" }, { f: 14, v: 22, ease: "snap" }, { f: 26, v: 4, ease: "sine" }],
+  headPitch: [{ f: 0, v: 0 }, { f: 6, v: -16, ease: "sine" }, { f: 12, v: -24, ease: "sine" }, { f: 14, v: 20, ease: "snap" }, { f: 26, v: 2, ease: "sine" }],
+  ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 8, v: 55, ease: "sine" }, { f: 12, v: 62 }, { f: 14, v: 25, ease: "snap" }, { f: 26, v: 6, ease: "sine" }]),
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 8, v: -14, ease: "sine" }, { f: 14, v: 22, ease: "snap" }, { f: 26, v: 4, ease: "sine" }]),
+  rootY: [{ f: 0, v: 0 }, { f: 14, v: -0.25, ease: "snap" }, { f: 26, v: 0, ease: "sine" }] } });
+/** a trumpet to the lips (hold a bandTrumpet item): right arm up and in, left hand on the valves; held, with a small sway */
+clips.add("playTrumpet", { loop: true, period: 30, tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 92 }], "R.shoulderRoll": [{ f: 0, v: -26 }], "R.armLen": [{ f: 0, v: 0.72 }],
+  "L.shoulderPitch": [{ f: 0, v: 80 }], "L.shoulderRoll": [{ f: 0, v: -30 }], "L.armLen": [{ f: 0, v: 0.8 }],
+  torsoPitch: [{ f: 0, v: -4 }, { f: 15, v: -8, ease: "sine" }, { f: 30, v: -4, ease: "sine" }] } });
+/** shaking something held in the right hand (a pepper shaker over the face): fast up-down loop */
+clips.add("shakeItem", { loop: true, period: 8, tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 105 }, { f: 4, v: 128, ease: "sine" }, { f: 8, v: 105, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: -18 }], headPitch: [{ f: 0, v: -14 }] } });
 /** a hard stop: front legs braced forward, rump dropped, head thrown up (the horse "stopped dead") */
 clips.add("skidStop", { tracks: {
   ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 45, ease: "snap" }]), ...both("hipPitch", [{ f: 0, v: 0 }, { f: 3, v: -35, ease: "snap" }]),

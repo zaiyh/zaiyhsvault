@@ -539,6 +539,30 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     const bt = canvasTex(64, 96, (c) => { c.fillStyle = o.color ?? "#2a4aa8"; c.fillRect(0, 0, 64, 80); c.beginPath(); c.moveTo(0, 80); c.lineTo(16, 96); c.lineTo(32, 80); c.lineTo(48, 96); c.lineTo(64, 80); c.fill();
       c.fillStyle = o.color2 ?? "#e0b030"; c.fillRect(0, 0, 64, 6); c.beginPath(); c.arc(32, 40, 14, 0, 7); c.fill(); });
     const b = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.35), new THREE.MeshStandardMaterial({ map: bt, side: THREE.DoubleSide, roughness: 0.9 })); add(g, b, [0, 1.9, 0.12], [0, Math.PI / 2, 0]); },
+  /** a diamond kite facing +Z, centre at the origin, 2.4 tall: four panels (color, color2), cross spars, a bow tail (sneezes) */
+  kite: (g, o) => { const a = o.color ?? "#e84a4a", b = o.color2 ?? "#f2d23a", spar = M("#6a4a2a", 0.8);
+    const tri = (pts: number[], c: string) => { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); geo.computeVertexNormals();
+      add(g, new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.8 })), [0, 0, 0]); };
+    tri([0, 1.6, 0, -0.95, 0.5, 0, 0, 0.5, 0.02], a); tri([0, 1.6, 0, 0, 0.5, 0.02, 0.95, 0.5, 0], b);
+    tri([-0.95, 0.5, 0, 0, -0.8, 0, 0, 0.5, 0.02], b); tri([0, 0.5, 0.02, 0, -0.8, 0, 0.95, 0.5, 0], a);
+    tube(g, [0, 1.6, -0.03], [0, -0.8, -0.03], 0.03, spar); tube(g, [-0.95, 0.5, -0.03], [0.95, 0.5, -0.03], 0.03, spar);
+    tube(g, [0, -0.8, 0], [0.15, -2.6, 0], 0.015, M("#f4f2ee"));
+    for (let i = 0; i < 4; i++) { const y = -1.15 - i * 0.42, x = 0.04 * i; B(g, [0.28, 0.1, 0.04], M(i % 2 ? a : b, 0.8), [x, y, 0], [0, 0, 0.6]); B(g, [0.28, 0.1, 0.04], M(i % 2 ? a : b, 0.8), [x, y, 0], [0, 0, -0.6]); } },
+  /** a big glass pepper shaker (about 1 tall): pepper inside, a silver cap with holes (sneezes: Grandpa's pepper) */
+  pepperShaker: (g, o) => { const glass = new THREE.MeshStandardMaterial({ color: "#dfe8ee", roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.45 });
+    C(g, 0.22, 0.2, 0.55, M(o.color ?? "#2a2420", 0.95), [0, 0.3, 0], [0, 0, 0], 14); C(g, 0.26, 0.24, 0.75, glass, [0, 0.38, 0], [0, 0, 0], 18);
+    C(g, 0.2, 0.27, 0.24, M("#c8ccd4", 0.25, 0.85), [0, 0.87, 0], [0, 0, 0], 18); S(g, 0.2, M("#c8ccd4", 0.25, 0.85), [0, 0.98, 0], [1, 0.45, 1], 16);
+    for (let i = 0; i < 6; i++) { const t = (i / 6) * Math.PI * 2; C(g, 0.025, 0.025, 0.02, M("#1a1a1e"), [Math.cos(t) * 0.1, 1.07, Math.sin(t) * 0.1], [0, 0, 0], 6); }
+    C(g, 0.025, 0.025, 0.02, M("#1a1a1e"), [0, 1.075, 0], [0, 0, 0], 6); },
+  /** one paper tissue held up by its middle: a soft white square pinched at the bottom, corners flopping */
+  tissue: (g) => { const w = M("#fbfbf8", 0.95);
+    B(g, [0.5, 0.5, 0.06], w, [0, 0.45, 0], [0.15, 0, 0.785]); B(g, [0.36, 0.36, 0.05], w, [0.08, 0.5, 0.06], [-0.3, 0.4, 0.5]);
+    C(g, 0.06, 0.1, 0.3, w, [0, 0.12, 0], [0, 0, 0], 8); },
+  /** a marching-band trumpet, bell pointing +Z (forward from the hand), about 1.4 long */
+  bandTrumpet: (g) => { const brass = M("#e8b838", 0.25, 0.85);
+    C(g, 0.05, 0.05, 1.1, brass, [0, 0.25, 0.25], [Math.PI / 2, 0, 0], 10); C(g, 0.06, 0.32, 0.45, brass, [0, 0.25, 0.95], [Math.PI / 2, 0, 0], 18);
+    C(g, 0.05, 0.05, 0.7, brass, [0, 0.05, 0.3], [Math.PI / 2, 0, 0], 10); for (const z of [0.15, 0.3, 0.45]) C(g, 0.04, 0.04, 0.22, M("#d8dce2", 0.3, 0.8), [0, 0.38, z], [0, 0, 0], 8);
+    C(g, 0.06, 0.04, 0.12, M("#c8ccd2", 0.3, 0.8), [0, 0.25, -0.35], [Math.PI / 2, 0, 0], 10); },
   /** a drawstring swimming bag with a name on it (text, color) */
   swimBag: (g, o) => { const m = M(o.color ?? "#16b8c6", 0.7);
     B(g, [1.3, 1.6, 0.35], m, [0, -0.9, 0]); B(g, [1.35, 0.15, 0.4], M("#f2f2ee", 0.6), [0, -0.12, 0]);

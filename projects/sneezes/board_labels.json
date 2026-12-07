@@ -1,0 +1,792 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 0.9,
+  "line": "In this world,",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, push-in 27 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_weather",
+  "t": 0.9,
+  "dur": 1.33,
+  "line": "sneezes make the weather.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 3,
+  "id": "03_thunder",
+  "t": 2.23,
+  "dur": 1.7,
+  "line": "Big kids sneeze thunder.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, push-in 33 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_butme",
+  "t": 3.93,
+  "dur": 1.97,
+  "line": "But me? Achoo.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 24 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_breeze",
+  "t": 5.9,
+  "dur": 0.83,
+  "line": "A breeze the",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 6,
+  "id": "06_hamster",
+  "t": 6.73,
+  "dur": 1.37,
+  "line": "size of a hamster.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 7,
+  "id": "07_oneday",
+  "t": 8.1,
+  "dur": 1.87,
+  "line": "And one day, that tiny sneeze",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 18 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_stopstorm",
+  "t": 9.97,
+  "dur": 1.43,
+  "line": "had to stop a storm.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 9,
+  "id": "09_forty",
+  "t": 11.4,
+  "dur": 1.9,
+  "line": "I sneeze forty times a day,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "bedroom",
+  "camera": "close-up, push-in 29 %"
+ },
+ {
+  "n": 10,
+  "id": "10_tiny",
+  "t": 13.3,
+  "dur": 1.73,
+  "line": "and every one is tiny.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "medium, pull-back x1.3"
+ },
+ {
+  "n": 11,
+  "id": "11_lightning",
+  "t": 15.03,
+  "dur": 1.37,
+  "line": "Jett sneezes lightning,",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "medium, push-in 9 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "12_claps",
+  "t": 16.4,
+  "dur": 1.03,
+  "line": "and everyone claps.",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 13,
+  "id": "13_callsme",
+  "t": 17.43,
+  "dur": 1.5,
+  "line": "He calls me Tissue.",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "close-up, whip-in, push-in 22 %"
+ },
+ {
+  "n": 14,
+  "id": "14_everyone",
+  "t": 18.93,
+  "dur": 1.77,
+  "line": "Now everyone calls me Tissue.",
+  "look": "DAY_FAIR",
+  "set": "park",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 15,
+  "id": "15_onerule",
+  "t": 20.7,
+  "dur": 1.4,
+  "line": "And there's only one rule.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, whip-in, push-in 44 %"
+ },
+ {
+  "n": 16,
+  "id": "16_takeback",
+  "t": 22.1,
+  "dur": 2.17,
+  "line": "Weather you sneeze, you can't take back.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 17,
+  "id": "17_weird",
+  "t": 24.27,
+  "dur": 1.2,
+  "line": "But here's the weird part.",
+  "look": "DAY_FAIR",
+  "set": "oldTown",
+  "camera": "close-up, whip-in, push-in 44 %"
+ },
+ {
+  "n": 18,
+  "id": "18_wherever",
+  "t": 25.47,
+  "dur": 1.07,
+  "line": "Wherever I go,",
+  "look": "RAIN_OVERCAST",
+  "set": "oldTown",
+  "camera": "medium, pull-back x1.3"
+ },
+ {
+  "n": 19,
+  "id": "19_patch",
+  "t": 26.53,
+  "dur": 1.57,
+  "line": "there's a little patch of blue sky",
+  "look": "RAIN_OVERCAST",
+  "set": "oldTown",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 20,
+  "id": "20_abovehead",
+  "t": 28.1,
+  "dur": 0.97,
+  "line": "above my head.",
+  "look": "RAIN_OVERCAST",
+  "set": "oldTown",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 21,
+  "id": "21_grandpa",
+  "t": 29.07,
+  "dur": 1.83,
+  "line": "Grandpa always says one thing.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, whip-in, push-in 35 %"
+ },
+ {
+  "n": 22,
+  "id": "22_smallsneeze",
+  "t": 30.9,
+  "dur": 1.1,
+  "line": "\"Small sneeze,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 23,
+  "id": "23_doubt",
+  "t": 32,
+  "dur": 0.8,
+  "line": "clear sky.\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "grandmaRoom",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 24,
+  "id": "24_fair",
+  "t": 32.8,
+  "dur": 1.87,
+  "line": "Then came the Spring Kite Fair.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, whip-in, push-in 23 %"
+ },
+ {
+  "n": 25,
+  "id": "25_sun",
+  "t": 34.67,
+  "dur": 0.97,
+  "line": "The sun was out,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 26,
+  "id": "26_kites",
+  "t": 35.63,
+  "dur": 0.97,
+  "line": "the kites were up,",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, pull-back x1.5, pan/whip"
+ },
+ {
+  "n": 27,
+  "id": "27_flowers",
+  "t": 36.6,
+  "dur": 1.6,
+  "line": "and every flower was open.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 28,
+  "id": "28_pollen",
+  "t": 38.2,
+  "dur": 1.67,
+  "line": "Then the pollen hit.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 29,
+  "id": "29_town",
+  "t": 39.87,
+  "dur": 0.87,
+  "line": "The whole town",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 30,
+  "id": "30_atonce",
+  "t": 40.73,
+  "dur": 1.3,
+  "line": "sneezed at once.",
+  "look": "DAY_FAIR",
+  "set": "fairSquare",
+  "camera": "wide, push-in 33 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_blackcloud",
+  "t": 42.03,
+  "dur": 1,
+  "line": "A black cloud",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "very wide, push-in 10 %"
+ },
+ {
+  "n": 32,
+  "id": "32_rolled",
+  "t": 43.03,
+  "dur": 1.1,
+  "line": "rolled over the square.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 33,
+  "id": "33_thunderhit",
+  "t": 44.13,
+  "dur": 1.23,
+  "line": "Thunder.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 32 %, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_hail",
+  "t": 45.37,
+  "dur": 0.57,
+  "line": "Hail.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 35,
+  "id": "35_kitesrip",
+  "t": 45.93,
+  "dur": 1.7,
+  "line": "Kites ripped out of hands.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 36,
+  "id": "36_jettwind",
+  "t": 47.63,
+  "dur": 0.93,
+  "line": "Jett sneezed a",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 37,
+  "id": "37_giantwind",
+  "t": 48.57,
+  "dur": 1.4,
+  "line": "giant wind at it.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 38,
+  "id": "38_worked",
+  "t": 49.97,
+  "dur": 1.77,
+  "line": "For one second, it worked.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 39,
+  "id": "39_spinning",
+  "t": 51.73,
+  "dur": 2.07,
+  "line": "Then the cloud started spinning.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 22 %, rising"
+ },
+ {
+  "n": 40,
+  "id": "40_mayorsneeze",
+  "t": 53.8,
+  "dur": 0.97,
+  "line": "The mayor sneezed",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 41,
+  "id": "41_thunderback",
+  "t": 54.77,
+  "dur": 1.27,
+  "line": "thunder back at it.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_cheered",
+  "t": 56.03,
+  "dur": 1.37,
+  "line": "The crowd cheered.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 43,
+  "id": "43_louder",
+  "t": 57.4,
+  "dur": 1.47,
+  "line": "The cloud got louder.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_band",
+  "t": 58.87,
+  "dur": 0.9,
+  "line": "The brass band",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 45,
+  "id": "45_bandsneeze",
+  "t": 59.77,
+  "dur": 1.5,
+  "line": "sneezed all together.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 46,
+  "id": "46_raining",
+  "t": 61.27,
+  "dur": 1.4,
+  "line": "Now it was raining hail",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 47,
+  "id": "47_trumpets",
+  "t": 62.67,
+  "dur": 1,
+  "line": "and trumpets.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 48,
+  "id": "48_middle",
+  "t": 63.67,
+  "dur": 1.27,
+  "line": "And in the middle of it all,",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 49,
+  "id": "49_dry",
+  "t": 64.93,
+  "dur": 1.13,
+  "line": "I was dry.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 28 %, shake"
+ },
+ {
+  "n": 50,
+  "id": "50_lookedup",
+  "t": 66.07,
+  "dur": 1,
+  "line": "That's when I looked up.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 51,
+  "id": "51_bluepatch",
+  "t": 67.07,
+  "dur": 1.97,
+  "line": "My little blue patch.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 52,
+  "id": "52_grandpaline",
+  "t": 69.03,
+  "dur": 1.13,
+  "line": "Small sneeze,",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 42 %"
+ },
+ {
+  "n": 53,
+  "id": "53_clearsky",
+  "t": 70.17,
+  "dur": 0.83,
+  "line": "clear sky.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 54,
+  "id": "54_bigmake",
+  "t": 71,
+  "dur": 1.47,
+  "line": "Big sneezes make weather.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 15 %, shake"
+ },
+ {
+  "n": 55,
+  "id": "55_takeitback",
+  "t": 72.47,
+  "dur": 1.57,
+  "line": "Small ones take it back.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 56,
+  "id": "56_pepper",
+  "t": 74.03,
+  "dur": 1.53,
+  "line": "Grandpa held out his pepper.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 37 %"
+ },
+ {
+  "n": 57,
+  "id": "57_ranup",
+  "t": 75.57,
+  "dur": 1.37,
+  "line": "I ran up the church tower.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 48 %"
+ },
+ {
+  "n": 58,
+  "id": "58_achoo1",
+  "t": 76.93,
+  "dur": 1.4,
+  "line": "Achoo.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 59,
+  "id": "59_hole",
+  "t": 78.33,
+  "dur": 1.07,
+  "line": "A hole in the cloud.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 30 %, rising"
+ },
+ {
+  "n": 60,
+  "id": "60_achoo2",
+  "t": 79.4,
+  "dur": 1.4,
+  "line": "Achoo.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 61,
+  "id": "61_bigger",
+  "t": 80.8,
+  "dur": 0.9,
+  "line": "A bigger one.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "very wide, push-in 12 %"
+ },
+ {
+  "n": 62,
+  "id": "62_rumbled",
+  "t": 81.7,
+  "dur": 0.77,
+  "line": "Then the cloud",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 24 %, shake"
+ },
+ {
+  "n": 63,
+  "id": "63_closed",
+  "t": 82.47,
+  "dur": 1.57,
+  "line": "rumbled and closed it.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 64,
+  "id": "64_jettstairs",
+  "t": 84.03,
+  "dur": 1.67,
+  "line": "Jett ran up the stairs behind me.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 65,
+  "id": "65_laugh",
+  "t": 85.7,
+  "dur": 1,
+  "line": "I thought he'd laugh.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 66,
+  "id": "66_grabbed",
+  "t": 86.7,
+  "dur": 1.7,
+  "line": "He grabbed the pepper and shook it.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 67,
+  "id": "67_choo1",
+  "t": 88.4,
+  "dur": 0.87,
+  "line": "Achoo,",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %, shake"
+ },
+ {
+  "n": 68,
+  "id": "68_choo2",
+  "t": 89.27,
+  "dur": 0.87,
+  "line": "achoo,",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 69,
+  "id": "69_choo3",
+  "t": 90.13,
+  "dur": 0.83,
+  "line": "achoo.",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "very wide, push-in 15 %"
+ },
+ {
+  "n": 70,
+  "id": "70_forty2",
+  "t": 90.97,
+  "dur": 1.7,
+  "line": "Forty sneezes later,",
+  "look": "RAIN_OVERCAST",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 71,
+  "id": "71_sunout",
+  "t": 92.67,
+  "dur": 1.47,
+  "line": "the sun came out.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 72,
+  "id": "72_stood",
+  "t": 94.13,
+  "dur": 1.53,
+  "line": "The whole town stood there,",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 73,
+  "id": "73_dripping",
+  "t": 95.67,
+  "dur": 1.4,
+  "line": "dripping, staring up.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 74,
+  "id": "74_didntsay",
+  "t": 97.07,
+  "dur": 1.27,
+  "line": "Jett didn't say Tissue.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 75,
+  "id": "75_handed",
+  "t": 98.33,
+  "dur": 0.83,
+  "line": "He handed me one.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 76,
+  "id": "76_anyweather",
+  "t": 99.17,
+  "dur": 1.6,
+  "line": "Now the town sneezes any",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 77,
+  "id": "77_likes",
+  "t": 100.77,
+  "dur": 1.03,
+  "line": "weather it likes.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 78,
+  "id": "78_stillcalls",
+  "t": 101.8,
+  "dur": 1.5,
+  "line": "Jett still calls me Tissue.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "close-up, whip-in, push-in 45 %"
+ },
+ {
+  "n": 79,
+  "id": "79_carries",
+  "t": 103.3,
+  "dur": 2.87,
+  "line": "But now he carries the pepper.",
+  "look": "GOLDEN_HOUR",
+  "set": "fairSquare",
+  "camera": "wide"
+ }
+]

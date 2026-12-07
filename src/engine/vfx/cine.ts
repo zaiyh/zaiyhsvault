@@ -36,8 +36,9 @@ const SHAFT_FS = /* glsl */ `
     return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
                mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
   void main() {
-    float edge = pow(abs(dot(normalize(vN), vView)), 1.6);          // faces seen edge-on fade out: no hard silhouette
-    float along = smoothstep(0.0, 0.12, vAlong) * pow(vAlong, 0.8);  // uv.y = 1 at the source
+    // pow(0, y) is undefined in GLSL: on ANGLE it gave NaN at the shaft's foot, and bloom spread it into black frames (sneezes)
+    float edge = pow(max(abs(dot(normalize(vN), normalize(vView))), 1e-4), 1.6);   // faces seen edge-on fade out: no hard silhouette
+    float along = smoothstep(0.0, 0.12, vAlong) * pow(max(vAlong, 1e-4), 0.8);      // uv.y = 1 at the source
     float dust = 0.75 + 0.25 * n3(vWorld * 0.6 + vec3(0.0, -uTime * 0.01, uTime * 0.007));
     gl_FragColor = vec4(uColor * uOpacity * edge * along * dust, 1.0);
   }`;

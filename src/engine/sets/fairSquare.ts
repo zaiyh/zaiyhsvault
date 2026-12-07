@@ -28,6 +28,8 @@ export type FairSquareParams = {
   glow: number;
   hum: boolean; crackAt: number | null; roofOpen: boolean;
   hook: "empty" | LanternKind; smokeAmount?: unknown;
+  /** kite fair dressing: carts, balloons, kites, tents, and past the open +Z end an arch, a Ferris wheel, a carousel, houses */
+  kiteFair?: boolean; gateText?: string;
 };
 export const FAIR_SQUARE: FairSquareParams = {
   seed: 31, towerZ: -46, towerW: 14, towerH: 30,
@@ -209,6 +211,7 @@ export const buildFairSquare = (scene: THREE.Scene, p: FairSquareParams): Vfx[] 
   });
 
   if (p.fair) dressFair(scene, p, X, Z, r);
+  if (p.kiteFair) dressKiteFair(scene, p, X, r);
   return fx;
 };
 
@@ -266,6 +269,120 @@ const dressFair = (scene: THREE.Scene, p: FairSquareParams, X: number, Z: number
   }
   lantIM.forEach((im, i) => { im.count = counts[i]; im.castShadow = true; scene.add(im); });
   capIM.count = nc; flagIM.count = nf; scene.add(capIM, flagIM);
+};
+
+/** kite fair dressing (sneezes, 2026-12-07; zaiyh: "the fair looks too plain", "when you turn around it's an open back"):
+ *  along the sides, between the stalls: candy and popcorn carts, balloon bunches, kites hung on the stall posts, striped
+ *  tents in the back corners; past the open +Z end: an entrance arch with a painted banner (gateText), a Ferris wheel,
+ *  a carousel and a row of houses closing the view. The middle of the square (|x| < 12) is left clear for the action. */
+const at = <T extends THREE.Object3D>(o: T, x: number, y: number, z: number) => { o.position.set(x, y, z); return o; };
+const dressKiteFair = (scene: THREE.Scene, p: FairSquareParams, X: number, r: () => number) => {
+  const mat = (c: string, rough = 0.7, metal = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
+  const put = <T extends THREE.Object3D>(m: T, x: number, y: number, z: number, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; scene.add(shadow(m)); return m; };
+  const box = (w: number, h: number, d: number, m: THREE.Material) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  const cyl = (r0: number, r1: number, h: number, m: THREE.Material, seg = 16) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m);
+  const pal = ["#e84a4a", "#3a8ae8", "#f2d23a", "#5ac85a", "#a86ae8", "#f2803a", "#f6a8c0"];
+  const striped = (a: string, b: string, rep = 1) => { const t = stripes(a, b); t.wrapS = THREE.RepeatWrapping; t.repeat.set(rep, 1); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }); };
+  // ---- along the sides (x = +-(X - 2.5), between the stalls at z 16, 0, -16)
+  for (const sx of [-1, 1]) for (const [i, z] of [8, -8, -24, 26].entries()) {
+    const x = sx * (X - 2.6);
+    if (i % 2 === 0) { // a candy cart: wheeled box, striped canopy on four poles, jars on top
+      const g = new THREE.Group();
+      g.add(at(box(3.2, 1.6, 2, mat(pal[(i + (sx > 0 ? 3 : 0)) % 7], 0.6)), 0, 1.5, 0));
+      for (const wx of [-1.1, 1.1]) { const w = cyl(0.55, 0.55, 0.25, mat("#2a2624", 0.6), 14); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.55, 1.05); g.add(w); }
+      for (const [px, pz] of [[-1.5, -0.9], [1.5, -0.9], [-1.5, 0.9], [1.5, 0.9]]) g.add(at(box(0.12, 2.6, 0.12, mat("#f4f2ee")), px, 3.6, pz));
+      const can = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.2, 4, 1, true), striped("#e84a4a", "#f4f2ee", 2)); can.rotation.y = Math.PI / 4; can.position.y = 5.5; g.add(can);
+      for (let k = 0; k < 4; k++) g.add(at(cyl(0.28, 0.28, 0.6, mat(pal[(k + 2) % 7], 0.3)), -1.1 + k * 0.75, 2.6, 0));
+      put(g, x, 0, z, sx < 0 ? Math.PI / 2 : -Math.PI / 2);
+    } else { // a balloon bunch tied to a post, and a little kite seller's rack
+      const post = put(box(0.2, 4.5, 0.2, mat("#6a4a32")), x, 2.25, z);
+      void post;
+      for (let k = 0; k < 9; k++) {
+        const a = k * 2.4, h = 6.4 + (k % 3) * 0.8, bx = x + Math.cos(a) * 0.9, bz = z + Math.sin(a) * 0.9;
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), new THREE.MeshStandardMaterial({ color: pal[k % 7], roughness: 0.25, emissive: pal[k % 7], emissiveIntensity: 0.08 }));
+        b.scale.set(1, 1.2, 1); put(b, bx, h, bz);
+        const s = box(0.03, h - 4.5, 0.03, mat("#f4f2ee")); put(s, (x + bx) / 2, (h + 4.5) / 2, (z + bz) / 2);
+      }
+    }
+  }
+  // kites hung on the stall posts (flat diamonds with a tail of bows)
+  for (const sx of [-1, 1]) for (const z of [16, 0, -16]) for (const dz of [-3.3, 3.3]) {
+    const c = pal[Math.floor(r() * 7)], k = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.8 }));
+    k.rotation.set(0, sx < 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI / 4); put(k, sx * (X - 5 - 1.6), 5.4, z + dz, sx < 0 ? Math.PI / 2 : -Math.PI / 2);
+    for (let b = 0; b < 3; b++) put(box(0.08, 0.18, 0.35, mat(pal[(b + 2) % 7])), sx * (X - 5 - 1.6), 4.1 - b * 0.45, z + dz);
+  }
+  // striped tents in the back corners
+  for (const [x, z, a, b] of [[-17, -32, "#3a8ae8", "#f4f2ee"], [17, -32, "#e84a4a", "#f2d23a"]] as const) {
+    put(cyl(4.2, 4.2, 4.5, striped(a, b, 6), 20), x, 2.25, z);
+    put(new THREE.Mesh(new THREE.ConeGeometry(4.8, 3.6, 20), striped(a, b, 6)), x, 6.3, z);
+    put(box(0.12, 2.2, 0.12, mat("#6a4a32")), x, 9.2, z); put(box(1.4, 0.8, 0.05, mat(b === "#f4f2ee" ? a : b)), x + 0.75, 9.9, z);
+    put(box(2.2, 3.4, 0.2, mat("#2a2420")), x, 1.7, z + 4.15);   // the dark doorway
+  }
+  // ---- past the open end
+  const Z0 = 40;
+  // entrance arch: two striped pillars, a beam with the painted banner, flags on top
+  const pil = striped("#e84a4a", "#f4f2ee", 1); (pil.map as THREE.Texture).rotation = Math.PI / 2;
+  for (const sx of [-1, 1]) { put(box(1.8, 14, 1.8, pil), sx * 13, 7, Z0); put(new THREE.Mesh(new THREE.ConeGeometry(1.6, 2.4, 4), mat("#f2d23a", 0.5)), sx * 13, 15.2, Z0, Math.PI / 4); }
+  const bc = document.createElement("canvas"); bc.width = 1024; bc.height = 160; const g2 = bc.getContext("2d")!;
+  g2.fillStyle = "#2f6fb8"; g2.fillRect(0, 0, 1024, 160); g2.fillStyle = "#f2d23a"; g2.fillRect(0, 0, 1024, 12); g2.fillRect(0, 148, 1024, 12);
+  g2.fillStyle = "#ffffff"; g2.font = "bold 92px sans-serif"; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(p.gateText ?? "WELCOME TO THE FAIR", 512, 84);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+  const beam = box(26, 3.2, 0.8, mat("#2f6fb8")); (beam.material as THREE.MeshStandardMaterial).map = bt;
+  put(beam, 0, 12.4, Z0, Math.PI);   // the painted face toward the square (-Z side reads left to right)
+  for (let k = 0; k < 13; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 3), mat(pal[k % 7], 0.8)); f.rotation.x = Math.PI; put(f, -12 + k * 2, 10.2, Z0 - 0.5); }
+  // Ferris wheel
+  const W = new THREE.Group(), R = 15, CY = 19, steel = mat("#f4f2ee", 0.4, 0.3), red = mat("#e84a4a", 0.5);
+  for (const dz of [-1.3, 1.3]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.32, 8, 64), steel); ring.position.z = dz; W.add(ring);
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(R * 0.55, 0.22, 8, 48), steel); inner.position.z = dz; W.add(inner); }
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2, sp = box(0.22, R, 0.22, steel); sp.position.set(Math.cos(a) * R / 2, Math.sin(a) * R / 2, 0); sp.rotation.z = a - Math.PI / 2; W.add(sp);
+    const gx = Math.cos(a) * R, gy = Math.sin(a) * R, gnd = new THREE.Group();
+    gnd.add(at(box(2.0, 1.5, 2.0, mat(pal[k % 7], 0.5)), 0, -1.4, 0));
+    gnd.add(at(box(2.3, 0.25, 2.3, mat("#f4f2ee", 0.5)), 0, -0.45, 0));
+    gnd.position.set(gx, gy, 0); W.add(gnd);
+  }
+  const hub = cyl(1.1, 1.1, 3.2, red); hub.rotation.x = Math.PI / 2; W.add(hub);
+  put(W, 16, CY, 74);
+  for (const dz of [-2.4, 2.4]) for (const sx of [-1, 1]) { const leg = box(0.7, CY / Math.cos(0.32) + 1, 0.7, red); leg.rotation.z = sx * 0.32; put(leg, 16 + sx * Math.tan(0.32) * CY / 2, CY / 2, 74 + dz); }
+  put(box(12, 1.2, 7, mat("#8a6444")), 16, 0.6, 74);
+  // carousel
+  const C = new THREE.Group();
+  C.add(at(cyl(7, 7, 1.2, mat("#f2d23a", 0.5), 32), 0, 0.6, 0));
+  C.add(at(cyl(0.6, 0.6, 7, mat("#d8a838", 0.3, 0.6)), 0, 4.7, 0));
+  C.add(at(new THREE.Mesh(new THREE.ConeGeometry(8, 3.8, 24), striped("#e84a4a", "#f4f2ee", 8)), 0, 10.1, 0));
+  C.add(at(cyl(8, 8, 0.9, mat("#2f6fb8", 0.5), 32), 0, 7.9, 0));
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2, x = Math.cos(a) * 5, z = Math.sin(a) * 5;
+    C.add(at(cyl(0.1, 0.1, 6.6, mat("#d8a838", 0.3, 0.6), 8), x, 4.5, z));
+    const h = new THREE.Group(); const hc = pal[k % 7] === "#f2d23a" ? "#f4f2ee" : pal[k % 7];
+    h.add(at(box(0.8, 1.0, 2.2, mat(hc, 0.4)), 0, 0, 0), at(box(0.6, 1.0, 0.6, mat(hc, 0.4)), 0, 0.8, 1.0));
+    for (const lz of [-0.8, 0.8]) h.add(at(box(0.25, 1.0, 0.25, mat(hc, 0.4)), 0, -0.9, lz));
+    h.position.set(x, 2.8 + (k % 2) * 0.8, z); h.rotation.y = -a; C.add(h);
+  }
+  put(C, -17, 0, 60);
+  // a row of houses closing the view, and trees in front of them
+  for (let x = -70; x < 70; ) {
+    const w = 11 + r() * 6, h = 11 + r() * 8, c = ["#c9b89c", "#d8c8a8", "#b89a7a", "#c8a890", "#d0c0b0"][Math.floor(r() * 5)];
+    const wc = document.createElement("canvas"); wc.width = 64; wc.height = 64; const gw = wc.getContext("2d")!;
+    gw.fillStyle = c; gw.fillRect(0, 0, 64, 64); gw.fillStyle = "#2a2a34"; for (let yy = 10; yy < 56; yy += 22) for (let xx = 8; xx < 56; xx += 20) gw.fillRect(xx, yy, 9, 12);
+    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.repeat.set(Math.round(w / 6), Math.round(h / 6));
+    put(box(w, h, 10, new THREE.MeshStandardMaterial({ map: wt, roughness: 0.9 })), x + w / 2, h / 2, 100);
+    const roof = box(w + 0.6, 1.0, 8.4, mat(["#a4503c", "#6e3226", "#8a4a3a"][Math.floor(r() * 3)], 0.8));
+    roof.rotation.x = 0.5; put(roof, x + w / 2, h + 1.9, 97.6); const roof2 = roof.clone(); roof2.rotation.x = -0.5; put(roof2, x + w / 2, h + 1.9, 102.4);
+    x += w + 1;
+  }
+  for (let k = 0; k < 14; k++) {
+    const x = -60 + k * 9 + r() * 3, z = 88 + r() * 4;
+    if (Math.abs(x - 16) < 10 || Math.abs(x + 17) < 9) continue;
+    put(cyl(0.45, 0.55, 3, mat("#6a4a32")), x, 1.5, z);
+    put(new THREE.Mesh(new THREE.IcosahedronGeometry(2.6 + r(), 1), mat(["#4a9a3a", "#3a8a3a", "#5aa83a"][k % 3], 0.9)), x, 5.2, z);
+  }
+  // a ring of green hills all round, so a sideways or high view (the tower ledge) ends in land, not an empty horizon
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2 + r() * 0.2, R = 130 + r() * 25, s = 42 + r() * 16;
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat(["#5a8a3a", "#4a7a34", "#6a9a42"][k % 3], 1));
+    hill.scale.set(1.3, 0.9 + r() * 0.3, 0.8); hill.rotation.y = a; put(hill, Math.sin(a) * R, -2, Math.cos(a) * R);
+  }
 };
 
 /** defaults merged with a shot's setParams */
