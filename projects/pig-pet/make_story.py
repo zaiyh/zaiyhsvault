@@ -162,13 +162,14 @@ def bench(x, z, eaten=None, bow=False, cue=None):
 # ================================================================ 1. the world's rule (0-47)
 # frame 0: the birthday kid already mid-cheer, lit, snap zoom from frame 0 (lab/lessons: the hook)
 # swipe retention (zaiyh, 2026-12-06): no silent cold open; the voice starts on frame 0 and frame 0 IS the hook line in picture:
-# a puppy already bursting out of a birthday cake at the camera, frosting flying, the birthday kid's shocked face behind it
-S("world", 0, "party", [A("kidparty", 1.1, -8.6, -8, "hollowShock", [(1, "starstruck"), (2, "bigHappy")], clips=[("armsUp", -1)]),
-                        A("puppy4", -0.7, -5.2, 10, "bigHappy", clips=[("wag", -1), ("bark", -1)], lift=[(0, -2.4), (3, 3.9), (9, 3.1)]),   # hidden under the table until he bursts out (zaiyh)
-                        A("kid", -6.4, -9.4, 15, bg=("worried", 60)), A("bravekid", 7.4, -9.2, -15, bg=("cheer", 60))],
-  cam([0.2, 4.4, -7.0], [0.4, 5.6, 3.6], push=0.15, fov=52, shake=IMPACT(0, 0.3)),   # frame 0 is an event: the cake bulges and shakes (outside review, v6)
-  vfx=[TABLE(), PARTYCAKE(-0.7, -5.2, grow=WOBBLE), BALLOONS, POP_OUT(0, 0, z=-5.2, x=-0.7)], lights=ROOM() + [FACEKEY(0.4, -7.5)],
-  touch=["puppy4", "props"])
+# Waffles already bursting out of the hero's birthday cake at the camera, frosting flying, the hero's shocked face behind it
+# (v8, ChatGPT review of v7: show the pig in the first 2-3 s; v7 had a puppy here and Waffles first at 13.5 s)
+S("world", 0, "party", [A("kidparty", 2.4, -8.6, -12, "hollowShock", [(1, "starstruck"), (2, "bigHappy")], clips=[("armsUp", -1)]),
+                        A("waffles", -0.4, -5.2, 10, "bigHappy", clips=[("wag", -1), ("bark", -1)], lift=[(0, -2.4), (3, 3.9), (9, 3.1)]),   # hidden under the table until he bursts out (zaiyh)
+                        A("kid", -6.4, -9.4, 15, bg=("worried", 60)), A("bravekid", 9.0, -9.6, -15, bg=("cheer", 60))],
+  cam([0.3, 4.8, -7.0], [0.2, 6.0, 6.0], push=0.15, fov=52, shake=IMPACT(0, 0.3)),   # farther back than v7: the pig is wider than the puppy was
+  vfx=[TABLE(), PARTYCAKE(-0.4, -5.2, grow=WOBBLE), BALLOONS, POP_OUT(0, 0, "#f6c6d4", z=-5.2, x=-0.4)], lights=ROOM() + [FACEKEY(0.4, -7.5)],
+  touch=["waffles", "props"])
 # "every tenth birthday cake": a flash of the town's giant cake already pouring puppies (teases the big event, gives away nothing)
 S("cake", 3, "square", [*pup_run(14, 3, -30, 3, reach=(6, 20), seed=13, spread=9.0)], cam([0, 7, -26], [3.5, 3.2, 8], push=0.15, fov=56),
   vfx=[cake(3, sliced=True)] + flames(3), crowds=TOWN("worried"), touch=PP, pop=5)
@@ -402,14 +403,15 @@ add_sfx, punch = k.add_sfx, k.punch
 WR = "warrior_risers/"
 YIP = lambda *ws, g=-6: [{"type": "puppy_yip", "word": w, "gain": g} for w in ws]
 YIPAT = lambda *fs, g=-8: [{"type": "puppy_yip", "at": f, "gain": g} for f in fs]
-add_sfx("world", {"type": WR + "riser_10", "at": 0, "gain": 10}, *YIPAT(0, g=-2), {"type": "kids_laugh", "at": 2, "gain": -12})   # hook riser peaks 2.0 s in ("birthday cake")
+STING = lambda **at: [{"type": "pig_oink", **at, "gain": 0}, {"type": "bell_pop", **at, "gain": -4}]   # Waffles' signature sound on each reveal (v8)
+add_sfx("world", {"type": WR + "riser_10", "at": 0, "gain": 10}, *STING(at=0), {"type": "kids_laugh", "at": 2, "gain": -12})   # hook riser peaks 2.0 s in ("birthday cake")
 k.SHOT["cake"]["camera"].setdefault("shake", []).extend(IMPACT(60 - fr(3), 0.3))                                       # small shake on the riser's peak
 add_sfx("cake", {"type": "crowd_panic", "word": 3, "dur": 1.3, "gain": -14}, *YIPAT(6, 18))
 add_sfx("petinside", *YIP(9, g=-3))
 add_sfx("brave", {"type": "wolf_howl", "word": 16, "gain": -10})
 add_sfx("fast", {"type": "horse_gallop", "at": 0, "dur": 1.4, "gain": -8}, {"type": "horse_whinny", "word": 20, "gain": -8})
 add_sfx("rich", {"type": "money", "word": 26, "gain": -8})
-add_sfx("mine", {"type": WR + "riser_09", "word": 52, "lead": 1.37, "gain": 5}, {"type": "pig_oink", "word": 53, "gain": -4})
+add_sfx("mine", {"type": WR + "riser_09", "word": 52, "lead": 1.37, "gain": 5}, *STING(word=53))
 add_sfx("waffles", {"type": "pig_oink", "word": 55, "gain": -6})
 add_sfx("socks", {"type": "chomp", "word": 58, "gain": -2})
 add_sfx("homework", {"type": "chomp", "word": 59, "gain": -2}, {"type": "fahhh", "word": 60, "gain": -4})          # kid screams on "homework"

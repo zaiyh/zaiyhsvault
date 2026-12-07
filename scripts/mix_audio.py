@@ -84,7 +84,7 @@ if a.sounds:
 fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed instead of pulling the whole mix down
 mix = voice + bed + fx
 over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level
-mix[over] = np.sign(mix[over]) * (0.7 + 0.27 * np.tanh((np.abs(mix[over]) - 0.7) / 0.27))
+mix[over] = np.sign(mix[over]) * (0.7 + 0.14 * np.tanh((np.abs(mix[over]) - 0.7) / 0.14))   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 with wave.open(a.out, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")

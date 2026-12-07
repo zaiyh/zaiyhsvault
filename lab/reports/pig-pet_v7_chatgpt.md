@@ -54,3 +54,10 @@ ChatGPT's own editorial view, not a prediction of YouTube performance. The earli
 5. Build to a payoff that answers the opening question.
 
 Goal it sets: hook 6 -> 9 and retention 7 -> 9. It asks whether zaiyh would cut the 80 s video to a tighter 50-60 s.
+
+## Done in v8 (2026-12-07, same voice-over)
+- Waffles bursts out of the hero's cake on frame 0 instead of a puppy (out of the cake by frame 6, 0.2 s); camera pulled back so he fits, the hero moved right so the pig does not cover his face.
+- Pig sting (pig_oink 0 dB + bell_pop -4) on his burst at frame 0 and on his reveal at "small pink pig".
+- mix_audio.py ceiling 0.84: v8 peaks -1.1 dBFS (v7: 0), mean -11.6 unchanged.
+- Not done (needs a new read): the new opening line and the 50-60 s cut.
+- Render: out/pig-pet_v8.mp4, phone copy out/pig-pet_v8_phone.mp4.
