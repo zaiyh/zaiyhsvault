@@ -146,8 +146,8 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     for (const sx of [-1, 1]) spread(h, 3, sx * 48, sx * 70, (deg, i) => ({ deg, a: A_SIDE - 0.18, len: 1.0 + jit(i, 33) * 0.2,
       w: 0.3, thick: 0.4, sweep: -sx * 6, lift: 0, grav: 1.8, flick: 0.04, out: 0.05 }));
   },
-  summerWaves: (h) => { h.cap(longEdge); partTop(h); longFall(h, 2.0, 0.05, { front: true }); curtainBangs(h); },
-  wavyBangs: (h) => { h.cap(longEdge); partTop(h, { side: 0 }); longFall(h, 2.0, 0.05, { front: true }); bangs(h); },
+  summerWaves: (h) => { h.cap(longEdge); partTop(h); longFall(h, 2.55, 0.06, { front: true }); curtainBangs(h); },
+  wavyBangs: (h) => { h.cap(longEdge); partTop(h, { side: 0 }); longFall(h, 2.55, 0.06, { front: true }); bangs(h); },
   wispyBun: (h) => {
     h.cap((deg) => shortEdge(deg) - 0.05, 0.85);
     const c = V(0, 1.44, -0.2); gather(h, c.clone().add(V(0, -0.05, 0)), 24, 0, 345); bunAt(h, c);
@@ -159,7 +159,7 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     for (const sx of [-1, 1]) {
       const t = V(sx * 0.66, 0.78, -0.22);
       gather(h, t, 9, sx * 30, sx * 175, { a: () => 0.08, w: 0.38, spreadTie: 0.06 });
-      tailFrom(h, [t, t.clone().add(V(sx * 0.18, -0.25, -0.1)), V(sx * 0.85, 0.05, -0.62), V(sx * 0.9, -0.85, -0.66)], 7, { curl: 0.09, waves: 3.5, spread: 0.2 });
+      tailFrom(h, [t, t.clone().add(V(sx * 0.18, -0.25, -0.1)), V(sx * 0.85, 0.05, -0.62), V(sx * 0.9, -1.2, -0.66)], 7, { curl: 0.09, waves: 3.5, spread: 0.2 });
       tie(h, t, V(sx, 0, 0), 0.1, "#1a1a1e");
     }
     spread(h, 8, 120, 240, (deg, i) => ({ deg, a: A_SIDE - 0.2, len: 0.6, w: 0.3, thick: 0.4, sweep: jit(i, 68) * 10, lift: 0.08, grav: 1.2, out: 0.04, shade: 0.9 }));
@@ -167,7 +167,7 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   y2kCap: (h, c) => { // messy layered anime hair under a baseball cap
     h.cap(longEdge);
     spread(h, 9, -50, 50, (deg, i) => ({ deg, a: 0.66, len: 0.42 + jit(i, 80) * 0.1, w: 0.26, thick: 0.4, sweep: deg * 0.3 + jit(i, 81) * 20, lift: 0.1, grav: 1.2, out: 0.1 }));
-    longFall(h, 1.8, 0.03, { front: true, layered: true });
+    longFall(h, 2.2, 0.03, { front: true, layered: true });
     spread(h, 10, 60, 300, (deg, i) => ({ deg, a: 0.7, len: 0.7, w: 0.34, thick: 0.45, sweep: jit(i, 82) * 30, lift: 0.1, grav: 1.3, flick: 0.12, out: 0.12 }));
     baseballCap(h, c.hat ?? "#1d1d22");
   },
@@ -267,10 +267,10 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   },
 
   // ------------------------------------------------ long and tied styles
-  long: (h) => { h.cap(longEdge); partTop(h, { side: 1 }); longFall(h, 1.85, 0.02, { front: true, layered: true }); },
-  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 1.9, 0.08, { front: true }); },
-  sleekLong: (h) => { h.gloss = 0.3; h.cap(longEdge); partTop(h, { len: 1.0 }); longFall(h, 2.3, 0, { front: true }); },
-  bigCurls: (h) => { h.cap(longEdge, 0.8); partTop(h, { wave: 0.05 }); longFall(h, 1.95, 0, { front: true, curl: 0.11 }); },
+  long: (h) => { h.cap(longEdge); partTop(h, { side: 1 }); longFall(h, 2.3, 0.02, { front: true, layered: true }); },
+  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 2.35, 0.09, { front: true }); },
+  sleekLong: (h) => { h.gloss = 0.3; h.cap(longEdge); partTop(h, { len: 1.0 }); longFall(h, 2.9, 0, { front: true }); },
+  bigCurls: (h) => { h.cap(longEdge, 0.8); partTop(h, { wave: 0.05 }); longFall(h, 2.4, 0, { front: true, curl: 0.11 }); },
   bob: (h) => {
     h.cap(longEdge); partTop(h, { len: 0.8, side: 0 });
     spread(h, 20, 50, 310, (deg, i) => ({ deg, a: A_SIDE - 0.3 + jit(i, 108) * 0.06, len: 0.95, w: 0.4, thick: 0.4, lift: 0.08, grav: 1.6, flick: -0.12, out: 0.06 }));
@@ -279,14 +279,14 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   ponytail: (h) => {
     h.cap(shortEdge, 0.85);
     const t = V(0, 0.86, -0.66); gather(h, t, 22, -170, 170);
-    tailFrom(h, [t, t.clone().add(V(0, -0.2, -0.16)), V(0, -0.4, -0.66), V(0, -0.95, -0.62)], 7, { wave: 0.04 });
+    tailFrom(h, [t, t.clone().add(V(0, -0.2, -0.16)), V(0, -0.5, -0.66), V(0, -1.3, -0.62)], 7, { wave: 0.04 });
     tie(h, t, V(0, 0, 1));
     spread(h, 5, -30, 45, (deg, i) => ({ deg, a: 0.3, len: 0.62, w: 0.24, thick: 0.38, sweep: 30 + jit(i, 109) * 10, lift: 0.25, grav: 1.1, out: 0.1 }));
   },
   highPony: (h) => {
     h.cap(shortEdge, 0.85);
     const t = V(0, 1.3, -0.5); gather(h, t, 24, -175, 175);
-    tailFrom(h, [t, t.clone().add(V(0, 0.18, -0.25)), V(0.05, 0.85, -0.92), V(0.08, -0.15, -0.8)], 9, { wave: 0.05, spread: 0.2 });
+    tailFrom(h, [t, t.clone().add(V(0, 0.18, -0.25)), V(0.05, 0.9, -0.95), V(0.08, -0.4, -0.8)], 9, { wave: 0.05, spread: 0.2 });
     h.solid(new THREE.TorusGeometry(0.13, 0.07, 8, 16), "#f06a9a", [t.x, t.y, t.z], [Math.PI / 2 - 0.9, 0, 0], [1, 1, 1], 0.9);
     spread(h, 5, -20, 50, (deg, i) => ({ deg, a: 0.32, len: 0.72, w: 0.28, thick: 0.38, sweep: 50 + jit(i, 110) * 8, lift: 0.3, grav: 1.1, out: 0.1 }));
   },
@@ -295,7 +295,7 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     for (const sx of [-1, 1]) {
       const t = V(sx * 0.66, 1.0, -0.15);
       gather(h, t, 9, sx * 30, sx * 175, { a: () => 0.08, w: 0.38, spreadTie: 0.05 });
-      tailFrom(h, [t, t.clone().add(V(sx * 0.2, -0.15, -0.05)), V(sx * 0.95, 0.2, -0.45), V(sx * 0.95, -0.95, -0.62)], 7, { wave: 0.04, spread: 0.18 });
+      tailFrom(h, [t, t.clone().add(V(sx * 0.2, -0.15, -0.05)), V(sx * 0.95, 0.2, -0.45), V(sx * 0.95, -1.3, -0.62)], 7, { wave: 0.04, spread: 0.18 });
       tie(h, t, V(sx, 0, 0), 0.1, "#e04a6a");
     }
   },
@@ -310,19 +310,19 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     spread(h, 4, -10, 40, (deg, i) => ({ deg, a: 0.34, len: 0.6, w: 0.26, thick: 0.38, sweep: 40 + jit(i, 111) * 10, lift: 0.25, grav: 1.1, out: 0.1 }));
   },
   halfUp: (h) => {
-    h.cap(longEdge); longFall(h, 1.9, 0.02, { front: true });
+    h.cap(longEdge); longFall(h, 2.35, 0.02, { front: true });
     const c = V(0, 1.18, -0.6); gather(h, c, 14, -175, 175, { a: () => 0.3, w: 0.32 }); bunAt(h, c, 0.17, 6);
     frame(h, 1.2, 0.18, 50);
   },
   braids: (h) => {
     h.cap(longEdge, 0.85); partTop(h, { len: 0.7 });
     spread(h, 10, 110, 250, (deg) => ({ deg, a: A_SIDE - 0.2, len: 0.55, w: 0.36, thick: 0.4, lift: 0.04, grav: 1.6, out: 0.05 }));
-    for (const sx of [-1, 1]) h.braid([V(sx * 0.6, 0.78, 0.0), V(sx * 0.66, 0.25, 0.32), V(sx * 0.6, -0.2, 0.6), V(sx * 0.56, -0.8, 0.62)], 0.26, { tie: "#e04a6a" });
+    for (const sx of [-1, 1]) h.braid([V(sx * 0.6, 0.78, 0.0), V(sx * 0.66, 0.25, 0.32), V(sx * 0.6, -0.25, 0.6), V(sx * 0.56, -1.1, 0.62)], 0.26, { tie: "#e04a6a" });
   },
   sideBraid: (h) => {
     h.cap(longEdge, 0.85); partTop(h, { side: 1, len: 0.8 });
     spread(h, 12, 120, 270, (deg) => ({ deg, a: A_SIDE - 0.25, len: 0.7, w: 0.38, thick: 0.4, sweep: 50, lift: 0.04, grav: 1.4, out: 0.05 }));
-    h.braid([V(0.62, 0.72, -0.1), V(0.7, 0.2, 0.25), V(0.62, -0.25, 0.6), V(0.55, -0.9, 0.62)], 0.32, { tie: "#f2efe8" });
+    h.braid([V(0.62, 0.72, -0.1), V(0.7, 0.2, 0.25), V(0.62, -0.3, 0.6), V(0.55, -1.25, 0.62)], 0.32, { tie: "#f2efe8" });
   },
   crownBraid: (h) => {
     h.cap(shortEdge, 0.8);
@@ -372,14 +372,14 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
 export const FLOW_STYLE_NAMES = Object.keys(STYLES);
 export const isFlowStyle = (s: string) => s in STYLES;
 
-/** the girls' styles: much thinner strands, many more of them (zaiyh, 2026-12-08: "a lot thinner") */
+/** the girls' styles: fine, round strands, many more of them (zaiyh, 2026-12-08: strands "way too thick", "make them authentic") */
 const FINE = new Set(["summerWaves", "wavyBangs", "wispyBun", "curlyPigtails", "y2kCap", "bob", "long", "longWavy", "sleekLong", "bigCurls",
   "ponytail", "highPony", "twinTails", "spaceBuns", "bun", "halfUp", "braids", "sideBraid", "crownBraid", "curtains", "pixie", "afroPuffs"]);
 
 export const buildFlowHair = (style: string, color: string, tips?: string, opts: { underHat?: boolean; detail?: number; hat?: string } = {}) => {
   const hatted = style === "y2kCap" || style === "catEarHat";
   const h = new FlowHair(color, tips, opts.underHat || hatted, opts.detail ?? 1);
-  if (FINE.has(style) && (opts.detail ?? 1) >= 1) { h.strand = 0.3; h.density = 2.8; }
+  if (FINE.has(style) && (opts.detail ?? 1) >= 1) { h.strand = 0.24; h.density = 3.4; h.round = 0.8; }
   STYLES[style]?.(h, { hat: opts.hat });
   return h.group();
 };

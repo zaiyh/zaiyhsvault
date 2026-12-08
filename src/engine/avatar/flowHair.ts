@@ -112,6 +112,8 @@ export class FlowHair {
   /** skinny strands (zaiyh, 2026-12-08: "the hair strands need to be skinny"): every lock is drawn this much narrower,
    *  and spread() grows `density` times as many so the hair stays full */
   strand = 0.52; density = 1.8;
+  /** at least this round in cross-section (0 = flat ribbons as given; fine strands look real when nearly round) */
+  round = 0;
   /** under a hat: drop locks rooted on the crown and keep the rest below the brim */
   constructor(color: string, tips?: string, public underHat = false, public detail = 1, public gloss = 0.55) {
     this.base = new THREE.Color(color);
@@ -205,7 +207,7 @@ export class FlowHair {
   }
 
   private tube(raw: THREE.Vector3[], o: Look) {
-    const w = (o.w ?? 0.2) * (o.color || o.keepWidth ? 1 : this.strand), thick = o.thick ?? 0.45, shade = o.shade ?? 1, wave = o.wave ?? 0, waves = o.waves ?? 2, curl = o.curl ?? 0;
+    const w = (o.w ?? 0.2) * (o.color || o.keepWidth ? 1 : this.strand), thick = Math.max(o.thick ?? 0.45, o.keepWidth ? 0 : this.round), shade = o.shade ?? 1, wave = o.wave ?? 0, waves = o.waves ?? 2, curl = o.curl ?? 0;
     const phase = o.phase ?? this.nLock * 1.7, flick = o.flick ?? 0, solid = o.color ? new THREE.Color(o.color) : null;
     const curve = new THREE.CatmullRomCurve3(raw), N = this.seg * (curl ? 2 : 1), ring = Math.max(5, Math.round(RING * this.detail));
     const P = curve.getSpacedPoints(N), C = new THREE.Vector3(0, 0.6, 0);
