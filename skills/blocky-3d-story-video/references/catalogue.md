@@ -19,6 +19,8 @@ Keys are lowercase names you choose; shots refer to them.
 | Part | Options |
 |---|---|
 | `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `tufts`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
+| flowing `hair.style` (2026-12-08) | every style except `bald` and the plain hats is now smooth tapered locks that drape over the head and shoulders. Copied from licensed marketplace hair: `fluffyBoy`, `animeMessy` (try `tips`), `wolfLong`, `summerWaves`, `wavyBangs`, `wispyBun`, `curlyPigtails`, `y2kCap` (long messy hair under a baseball cap), `catEarHat` (fluffy hair under a beanie with cat ears). The older names (`messy`, `bob`, `quiff`, `afro`, `braids`, ...) were rebuilt the same way and keep their meaning. Optional `hair.tips`: a second colour the ends fade into; `hair.hat`: the cap or beanie colour for `y2kCap` / `catEarHat`. Hair under any hat drops its crown locks automatically. Samples of every style: `projects/_hairlab/all/*.json` on `HairSheet` (sheet.hair: front, three-quarter, back) |
+| `gear.beard` | `full`, `goatee`, `moustache`, `gnome` are soft locks (2026-12-08) that keep the mouth clear; `stubble` is a painted shadow |
 | `torso.kind` | `plain` {color} · `stripes` {color, color2, bands} · `plaid` {color, color2} · `varsity` {color, strip, trim}: an open jacket over a shirt, `strip` is the shirt colour · `coat` {color, trim}: a buttoned, belted coat with collar and pockets, `trim` = buttons and buckle |
 | `sleeves` | `color`; `length` 0 to 1 (0.4 = short sleeves, rest is skin); `cuff` = a striped cuff colour. Omit for sleeves matching the torso |
 | `legs` | `color`; `length` below 1 = shorts; `shoes` |
@@ -166,3 +168,9 @@ Every recipe is two or three keys. `H` = the subject's head position, about [x, 
 Measured framings that work: a **close-up** needs target y 4.6 to 4.8 and distance 7.5 to 8.5 (closer or lower fills the frame with torso and crops the head); a **medium** is target y 3.9 to 4.1 at 11.5 to 12.5. Keep night `flame` sizes at 3 or less, or they bloom into white discs.
 
 Framing rule: the caption baseline is at 71 % of the frame height. Aim the camera so faces sit between 30 % and 45 % from the top; in two-person shots keep the centre clear.
+
+**Hair made in Blender (2026-12-08).** 41 of the 47 hairstyles are made in Blender
+(scripts/blender/hair_samples.py) as real strands and load from public/hair/<style>.bin: every style except bald,
+the hats (rainHat, beanie, cap, capBack, bentBrimHat) and the two hats with hair (y2kCap, catEarHat), which keep the
+engine's own hair. The cast's `hair.color` (and `tips`) colours them as before. Crowds and hair under hats still use the
+engine's lighter hair. Samples: out/blender/batch1.png to batch4.png (rebuild with the script).

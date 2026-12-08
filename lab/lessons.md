@@ -475,3 +475,69 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Cloud sessions:** Remotion cannot download its browser here (remotion.media is blocked). Add
   `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
   to every still/render, and render stills one at a time (four in parallel hung for 10 minutes).
+
+## Flowing hair (2026-12-08, zaiyh: "more realistic, less blocky, more flowy", licensed marketplace hair as reference)
+- **`flowHair.ts` / `flowStyles.ts`:** hair is a smooth scalp cap plus many tapered locks grown from the scalp with gravity,
+  sliding over the head and shoulders and stopping at the brows (unless `coverFace`). Full-width clumps that come to a point
+  at the end read as fluffy; thin needles (width 0.2) or high `lift` read as spiky straw. Long hair needs width 0.4+.
+- **Styles:** fluffyBoy, animeMessy, wolfLong, summerWaves, wavyBangs, wispyBun, curlyPigtails; `hair.tips` for two-tone.
+  Every older style name was rebuilt as flowing hair too (same names, so old casts pick it up when re-rendered); hair.ts now
+  only holds bald and the plain hats. New: `y2kCap`, `catEarHat` with `hair.hat`. Straw-hat and plain-hat hair is flowing.
+- **Gathered hair** (buns, ponytails, combed parts) must follow the scalp: sample points along the lock and push each out
+  with `onHead`; a straight line from root to tie cuts through the head or floats as a basket weave.
+- **Beards** full/goatee/moustache/gnome are soft locks now (all videos). **Crowds** wear a low-detail fluffy cut (tinted).
+- **Check hair on `HairSheet`** (`sheet.hair`, head and shoulders at 0/40/180 degrees, 4 characters per sheet; test casts
+  in `projects/_hairlab/`). The portrait sheet is too wide to judge hair.
+- Here the full Chromium worked for stills: `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- **Hair taste (zaiyh, 2026-12-08, third pass):** boys' hair should lie down (lift near 0, gravity 1.6-1.8, small flicks,
+  layers 0.03-0.07 off the head); girls' long hair should be trimmed, not fluffed (no lift, gravity 1.9, layers 0.03-0.05
+  off the head, even ends, about 15% shorter). A darker scalp cap showing under the locks reads as an ugly patch: the cap
+  matches the hair colour and ends well above where the locks end.
+- **Skinny strands (zaiyh, 2026-12-08):** every lock is drawn at `strand` 0.52 of its width and `spread` makes `density`
+  1.8x as many (loops that build tails, buns and combed locks multiply by `h.density` too). Braids, locs, ties and mohawk
+  fins keep their width (`keepWidth`). Crowds use 0.75 / 1.2 to stay light.
+- **Detailed afro (zaiyh, 2026-12-08):** `coils()` in flowStyles.ts covers an ellipsoid with about 950 tight spiral coils
+  (thin, pointed, each a slightly different shade, gloss 0.85) over a darker bumpy base, reaching lower at the back (a `warp`, not a separate nape lump, which read as a second little head) and small
+  coils along the hairline; afroPuffs use it too. Blunt coil ends read as beads, so the coils taper to points.
+- **No flat base (zaiyh, 2026-12-08):** "the flat hair under the hair" looked bad. `cap()` now grows rows of short skinny
+  strands lying flat on the scalp (very short ones for fades and buzz cuts), over a thin shadowed backing that stops short
+  of the strand ends, so no smooth shell shows anywhere.
+- **Girls' hair: fine, authentic strands (zaiyh, 2026-12-08):** "the strands are way too thick" (not long): the girls' styles
+  (`FINE` in flowStyles.ts) use strand 0.24, density 3.4 and nearly round strands (`round` 0.8). Lengths unchanged.
+- **Skinnier bodies (zaiyh, 2026-12-08):** "make the bodies a bit skinnier, keep the block": `BODY_W` 0.82 in
+  src/engine/avatar/body.ts narrows torso, arms and legs in width and depth (height and head unchanged). Body gear sits in
+  the scaled torso group, arm and leg gear in scaled limb groups, so everything still fits; crowds and hair collision use it.
+- **wolfLong needs volume:** a big shaggy crown (lift about 0.5), a standing middle layer and long layers that flare at the
+  shoulders. With the girls' fine strands, volume reads as straw, so it keeps the normal strand width.
+- **Hair drapes onto the skinny body (zaiyh, 2026-12-08, "fix the hair to fit the body shape"):** the head (0.6 deep) is
+  deeper than the skinny torso (0.41), so long locks hung straight down behind the back with a gap. Below the jaw,
+  FlowHair.lock now eases locks in to lie on the back and chest (DRAPE_Z = half the torso depth). Check long styles from the side.
+- **Long girl hair compact (zaiyh, 2026-12-08, "too much volume, compact it in"):** partTop and longFall locks sit closer to
+  the head (out about 0.015-0.026 instead of 0.03-0.05, no lift on the part), longWavy waves 0.065, bigCurls curls 0.075.
+  Sample sheet: projects/_hairlab/longgirls.json.
+- **Blender hair (zaiyh, 2026-12-08, "make 2 girl and 2 boy hairstyles, use Blender"):** scripts/blender/hair_samples.py
+  grows real strand hair (Blender hair curves, Cycles, Principled Hair BSDF) on our blocky head and skinny body: guide locks
+  with the FlowHair rules, then 20-30 child strands per guide whose tips gather into clumps; about 10-14k strands, 15-40 s
+  a style on 4 CPUs. Styles: girlSleekLong, girlWavyCurtains, boyFluffyFringe, boySidePart; sheet out/blender/hair_blender.png.
+  Blender is not installed here: `python3 -m venv <scratchpad>/bl && <scratchpad>/bl/bin/pip install bpy==5.3.1 pillow`
+  (keep the venv in the scratchpad, it is large). Long hair over the shoulders moves to the chest or back on an S-curve that
+  ends above them, or it piles up; hair already hanging behind the back only eases in gently (to half the body depth + 0.1,
+  finishing well below the shoulders), or it creases into a dark band at shoulder height; give each wave its own phase, or the back looks braided; a coarse scalp layer lets skin show at the crown.
+  HAIR_ZOOM=1 renders a close-up of the crown.
+- **Blender hair in the engine (zaiyh, 2026-12-08: "hairstyles in Blender, keep our engine the same"; don't re-render old
+  videos):** hair_samples.py exports each Blender style to public/hair/<engine style>.bin (a quarter of the strands at
+  twice the width, plus the scalp under the roots) and lists it in public/hair/index.json. CanvasHost loads them before
+  the engine starts; buildFlowHair uses them for those styles (colour from the cast: darker roots, lighter or `tips` ends)
+  and falls back to the code-built FlowHair under hats, for crowds and when no file is loaded. Re-export with
+  HAIR_EXPORT_ONLY=1. Check with projects/_hairlab/blender4.json. The scalp triangles face inward: keep the hair
+  material DoubleSide or skin shows at the crown.
+- **All hairstyles in Blender (zaiyh, 2026-12-08: "put these 4 in the engine, then redo the rest"; old videos are not
+  re-rendered):** 41 styles in hair_samples.py, keyed by the engine's style names, from recipes: girl_hair (part,
+  waves, curls, layers, blunt cut `end_y`, bangs), boy_hair (top/side/back lengths, whorl/back/side/up combing, messy,
+  mohawk strip), flat_top, gather + tail + bun + puff (updos), plait (braids, crown braid, cornrows), locs (twisted
+  clumps), afro (coils to a ball). About 20 s a style; public/hair is about 12 MB. Pitfalls: a lock combed to a tie must
+  start right on the scalp (offset grows from 0) or the hairline shows a lip; a plait's weave direction follows the
+  `up` vector (a crown braid needs it pointing out of the head, or it stands up like a halo); cornrow paths must be
+  projected onto the scalp (`to_scalp`), not just pushed out; combed or braided clumps need depth about 0.2-0.5.
+- **Crowds keep simple hair (zaiyh, 2026-12-08):** "keep the crowd's hair blocky": crowds do not get the Blender strands;
+  they keep the engine's light crowd hair (crowdHairGeometry), so crowd scenes stay fast.
