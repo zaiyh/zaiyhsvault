@@ -83,13 +83,13 @@ PODIUM = OBJ({"kind": "podium", "pos": [0, 1.6, -13.8], "text": "DEBATE"})
 BENCH = (6.0, -8.6)                                                                 # the narrator's junk table in the parlour
 JUNK = OBJ({"kind": "table", "pos": [BENCH[0], 0, BENCH[1]]}, {"kind": "radio", "pos": [BENCH[0] + 0.6, 2.8, BENCH[1] - 0.2], "scale": 0.8, "yaw": -15},
            {"kind": "phone", "pos": [BENCH[0] - 1.4, 2.8, BENCH[1] + 0.3], "yaw": 30})
-TAPE = lambda: OBJ({"kind": "tapeRecorder", "pos": [CH[0] + 1.6, 0, CH[1] + 1.8], "yaw": 225, "scale": 0.8})
+TAPE = lambda: OBJ({"kind": "tapeRecorder", "pos": [CH[0] - 1.3, 0, CH[1] + 1.3], "yaw": 135, "scale": 0.8})
 TOWN = lambda mood="calm", n=14, seed=3: [
     {"palette": "town", "count": n, "area": [-12, -12, -8.5, 10], "facing": 70, "mood": mood, "seed": seed},
     {"palette": "town", "count": n, "area": [8.5, -12, 12, 10], "facing": -70, "mood": mood, "seed": seed + 1},
     {"palette": "town", "count": 8, "area": [-12, 14, 12, 18], "facing": 180, "mood": mood, "seed": seed + 2, "walk": 0.4, "walkDir": 90, "bothWays": True}]
 KIDS = lambda mood="calm", seed=5, cheer=0: [
-    {"palette": "town", "count": 12, "area": [-16, 13.8, 16, 16.5], "facing": 180, "mood": mood, "seed": seed, "scale": 0.8, **({"cheer": cheer} if cheer else {})},
+    {"palette": "town", "count": 12, "area": [-16, 13.4, 16, 15.6], "facing": 180, "mood": mood, "seed": seed, "scale": 0.8, **({"cheer": cheer} if cheer else {})},
     {"palette": "town", "count": 4, "area": [-6.6, -2, -4.2, 10], "facing": 160, "mood": mood, "seed": seed + 1, "scale": 0.8, **({"cheer": cheer} if cheer else {})},
     {"palette": "town", "count": 4, "area": [4.2, -2, 6.6, 10], "facing": 200, "mood": mood, "seed": seed + 2, "scale": 0.8, **({"cheer": cheer} if cheer else {})}]
 CROWD_DEBATE = lambda mood="calm", seed=31, cheer=0: [
@@ -99,7 +99,10 @@ FRONTWALL = {"type": "props", "items": [{"shape": "box", "pos": [0, 8, 17.2], "s
     {"shape": "box", "pos": [0, 1.8, 17.0], "size": [40, 3.6, 0.2], "color": "#7a9a78"},
     {"shape": "box", "pos": [-5, 7.5, 17.0], "size": [9, 5, 0.15], "color": "#b8875a"},
     *[{"shape": "box", "pos": [-8 + 2.2 * i, 7.6 + (i % 2) * 1.1, 16.9], "size": [1.6, 1.9, 0.05], "color": c} for i, c in enumerate(["#f2e08a", "#f4f2ee", "#a8d0f0", "#f6c6d4"])],
-    {"shape": "box", "pos": [9, 4.7, 17.0], "size": [4.4, 9.4, 0.2], "color": "#8a5a3a"}, {"shape": "box", "pos": [14.5, 11, 17.0], "size": [3, 3, 0.15], "color": "#4a8ae8"}]}
+    {"shape": "box", "pos": [9, 4.7, 17.0], "size": [4.4, 9.4, 0.2], "color": "#8a5a3a"},
+    *[it for x, y, w, h, c in ((-3.4, 6.6, 2.4, 3.0, "#e86a5a"), (0.4, 7.4, 3.2, 2.2, "#6ab0e0"), (3.6, 6.2, 2.0, 2.6, "#f2c84a"))
+      for it in ({"shape": "box", "pos": [x, y, 16.98], "size": [w + 0.3, h + 0.3, 0.08], "color": "#6a4a2e"}, {"shape": "box", "pos": [x, y, 16.92], "size": [w, h, 0.06], "color": c})],
+    {"shape": "box", "pos": [0, 3.9, 16.96], "size": [14, 0.25, 0.1], "color": "#6a4a2e"}, {"shape": "box", "pos": [14.5, 11, 17.0], "size": [3, 3, 0.15], "color": "#4a8ae8"}]}
 SIT = [("sit", -1)]
 GC = lambda facing, **kw: close_on(*CH, facing, side=0, ty=4.6, h=4.8, dist=5.0, **kw)
 ME_CL, OT_CL = (0.0, 3.0), (1.8, -1.2)                             # the narrator and Otto in the classroom aisle
@@ -182,10 +185,10 @@ S("turning", 191, "parnight", [A("grandma", *CH, CHY, "eyesClosedTalk", [(193, "
 DOOR = (6.5, 1.0)
 S("cantlie", 194, "parnight", [A("me", *DOOR, YAW(DOOR, CH), "confused", [(198, "worried")], clips=[("peek", -1)])],
   close_on(*DOOR, YAW(DOOR, CH) + 30, side=0), lights=NL + [FACEKEY(*DOOR, c="#ffd8a8")])
-UNDER = (CH[0] + 2.4, CH[1] + 2.4)
+UNDER = (CH[0] - 3.0, CH[1] + 2.6)
 S("hid", 200, "parnight", [A("me", *UNDER, YAW(UNDER, CH), "mischief", [(206, "determined")], clips=[("sitFloor", -1), ("reachForward", 203)]),
                            A("grandma", *CH, CHY, "eyesClosedTalk", [(200, "eyesClosedTalk")], clips=SIT + [("dozeNod", -1)], blue=FULL)],
-  cam([CH[0] + 1.5, 1.4, CH[1] + 1.6], [CH[0] + 6.5, 3.2, CH[1] + 7.0], push=0.2, fov=50), vfx=[TV(GTV()), TAPE()], lights=NL + [FACEKEY(*UNDER, y=-1.6), {"kind": "point", "pos": [CH[0] + 4, 3.0, CH[1] + 5], "color": "#ffc890", "intensity": 18, "distance": 10}],
+  cam([CH[0] - 1.0, 2.4, CH[1] + 1.2], [CH[0] - 0.4, 4.6, CH[1] + 9.6], push=0.15, fov=50), vfx=[TV(GTV()), TAPE()], lights=NL + [FACEKEY(*UNDER, y=-1.6), {"kind": "point", "pos": [CH[0] + 1.0, 3.5, CH[1] + 5.0], "color": "#ffc890", "intensity": 30, "distance": 10}],
   touch=[["me", "tapeRecorder"], ["me", "grandma"]])
 MORN = (BENCH[0], BENCH[1] - 2.6)
 TAPE_T = OBJ({"kind": "table", "pos": [BENCH[0], 0, BENCH[1]]}, {"kind": "tapeRecorder", "pos": [BENCH[0], 2.8, BENCH[1] + 0.4], "yaw": 180, "scale": 0.9})
@@ -269,8 +272,8 @@ S("bottom", 342, "assembly", [], cam([0, 0, 0], [1, 1, 1], fov=34, hh=0.15, keys
                                                                              {"f": d, "pos": [LIST[0] + 0.05, 3.9, LIST[1] - 0.9], "target": [LIST[0], 3.86, LIST[1]], "ease": "easeInOutSine"}]),
   vfx=[TV(OPEN((0, 3.0)))], lights=LUNCH_L + GOO(0), lookOverrides={"post": DIM_POST})
 S("myschool", 345, "assembly", [A("me", *ME_LUNCH, 0, "terrified", [(346, "heartbroken")], clips=[("presentPlate", -1)], look=[0, -0.25], blue=FULL)],
-  cam([ME_LUNCH[0], 3.4, ME_LUNCH[1]], [ME_LUNCH[0] + 3.4, 4.4, ME_LUNCH[1] + 1.0], push=0.15, fov=50, whip=-6, shake=IMPACT(L(345, 346), 0.4)),
-  vfx=[TV(OPEN((0, 3.0)))], lights=LUNCH_L + GOO(16))
+  cam([ME_LUNCH[0], 3.9, ME_LUNCH[1] + 0.4], [ME_LUNCH[0] + 4.4, 5.0, ME_LUNCH[1] + 2.6], push=0.12, fov=50, whip=-6, shake=IMPACT(L(345, 346), 0.4)),
+  vfx=[TV(OPEN((0, 3.0)))], lights=LUNCH_L + GOO(8))
 
 # ================================================================ 6. the truth, the gift (347-407)
 S("elmrow", 347, "sqnight", [], cam([-16, 4, 4], [8, 9, 24], push=0.25, fov=55, whip=6), vfx=[BANNER])
@@ -284,7 +287,7 @@ S("second", 367, "office", [A("mayor", *MD, 0, "smug", [(369, "inLove")], clips=
   cam([0, 4.0, -10.5], [-2.5, 5.6, -1.0], push=0.2, fov=46, whip=5), vfx=[TV(OTV())], lights=OFFL, pop=369)
 S("himself", 370, "office", [A("mayor", *MD, 0, "inLove", [(375, "starstruck")], clips=SIT, look=[0.3, 0]), MS()],
   ots(MD, (5.0, -4.5), dist=2.6, h=5.4, ty=2.6, side=-1.0), vfx=[TV(OTV())], lights=OFFL)
-S("nodrop2", 376, "office", [MS()], back_cam((5.0, -4.5), YAW((5.0, -4.5), (0, -10.5)), push=0.2), vfx=[TV(OTV())], lights=OFFL + [{"kind": "point", "pos": [7.5, 5.0, -1.5], "color": "#ffd8a8", "intensity": 22, "distance": 9}], pop=381)
+S("nodrop2", 376, "office", [MS()], back_cam((5.0, -4.5), YAW((5.0, -4.5), (0, -10.5)), dist=3.6, side=1.4, fov=48, push=0.2), vfx=[TV(OTV())], lights=OFFL + [{"kind": "point", "pos": [8.0, 5.5, -0.8], "color": "#ffd8a8", "intensity": 45, "distance": 12}], pop=381)
 S("gavehim", 382, "par", [A("me", 3.0, -1.0, -10, "mischief", [(386, "smug")], blue=FULL)],
   close_on(3.0, -1.0, -10, side=1.2, whip=-5), lights=ROOM() + [FACEKEY(3.0, -1.0)], talk=True, pop=386)
 S("bow", 387, "par", [A("me", TVP[0] + 2.8, TVP[1] + 1.0, -100, "mischief", [(393, "grin")], clips=[("presentPlate", 392)], blue=FULL)],
@@ -330,6 +333,7 @@ k.energy(skip={"town", "window", "banner", "freetv", "assembly", "laughed", "elm
 
 # sitting in a chair is meant to touch the chair; the narrator handles the tape recorder, the table and the plug
 for sh in k.shots:
+    if sh["set"] == "classroom": sh.setdefault("vfx", []).append(FRONTWALL)   # its missing front wall, where the narrator close-ups look
     for a in sh["actors"]:
         if any(c.get("clip") == "sit" for c in a.get("clips", [])): k.TOUCH.setdefault(sh["id"], []).append([a["character"], "set"])
     if any(v.get("items", [{}])[0].get("kind") == "townBanner" for v in sh.get("vfx", []) if v["type"] == "objects"):   # bounding box of the tower spire, not a real overlap

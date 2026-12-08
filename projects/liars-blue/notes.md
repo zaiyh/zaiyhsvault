@@ -1,4 +1,4 @@
-﻿# Liars Turn Blue Here ðŸ”µ: decisions
+# Liars Turn Blue Here ðŸ”µ: decisions
 
 ## Stage 1 (zaiyh, 2026-12-08)
 Picked title 1 of 10. This is the first video under the mystery rules (`skills/blocky-3d-story-video/references/story-rules.md`) and the reference short "Stitched Together" (technique only).
@@ -116,6 +116,11 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
   a front wall for the classroom (cameras on the narrator look +z at the missing wall); a key light from the camera
   side (FKN) for faces looking +z; no bloom on the white list (DIM_POST); Otto moved so his close-ups face the board;
   the Elm Row gift shot moved off the fences; drop-sticker close-ups aimed at the sticker.
-- Still weak on the board: "recorder under" (33) and "with no drop" (68) are dark; "my school" (62) shows mostly arm
-  and glow; the classroom front wall is plain cream in the narrator's close-ups.
+- Second pass (zaiyh: "fix what you need to fix"): 33 is now a wide of the narrator sliding the recorder under her chair
+  (the camera had stood behind the TV); 68 is wider and lit (his TV's bare back); 62 pulled back to the blue face and
+  arm; the classroom front wall (props FRONTWALL: posters, notice board, door; an earlier edit had silently missed) now
+  shows in every classroom shot. Board scores: colour 76.2, detail 35.8.
+- Voice (2026-12-08): zaiyh sent the finished voice (sped up, pitch +4) as an mp3: `vo_in/liars-blue_voice_pitch_4.mp3`
+  -> `audio/narration.wav` (mono 48 kHz, 105.3 s, both git-ignored). voice_check: no problems (257 wpm, pauses 0.17 s,
+  peak -0.3 dBFS). Its length matches words.json (last word ends 105.10 s); the aligner was not re-run.
 - Sounds are not placed yet (stage 6); the story's audio is `audio/liars-blue.wav`, made at stage 6 from the voice.
