@@ -1,4 +1,4 @@
-﻿"""Writes story.json for "gnomes" (Flossie and the 100 Angry Gnomes). One block per shot, with the word it starts on.
+"""Writes story.json for "gnomes" (Flossie and the 100 Angry Gnomes). One block per shot, with the word it starts on.
 usage (studio folder): python projects/gnomes/make_story.py && npx tsx scripts/build-video.ts projects/gnomes
 
 Built on lab/TEMPLATE.md (pig-pet v7/v8 blueprint), scripts/story_kit.py and projects/gnomes/notes.md (zaiyh's direction).
@@ -35,7 +35,8 @@ SCENES = {"lane": dict(set="gardenLane", look="DAY_FAIR", lookOverrides=HAZE, se
           "nightw": dict(set="gardenLane", look="NIGHT_MOODY", lookOverrides=NIGHT_FIX, setParams={**NOG, "night": True, "gnomes": "awake"}),
           "lanewarm": dict(set="gardenLane", look="GOLDEN_HOUR", lookOverrides=WARM, setParams=NOG),
           "kit": dict(set="kitchen", look="INTERIOR_SUNBEAM", lookOverrides={"post": SUNBEAM_POST}, setParams={"floorStyle": "planks", "beams": {"spacing": 5, "color": "#6a4a2e", "depth": 0.8},
-                      "wall": "#e2c8a4", "wallDark": "#c8ac88", "tile": "#7aa88a", "tileDark": "#5a8a6a"}),
+                      "wall": "#e2c8a4", "wallDark": "#c8ac88", "tile": "#7aa88a", "tileDark": "#5a8a6a",
+                      "chairs": [{"x": 2.0, "z": 2.9, "yaw": 215}, {"x": 4.3, "z": -6.8, "yaw": 250}]}),   # zaiyh: Grandma stood inside the default chair at (1.0, -5.3)
           "fair": dict(set="summerFair", look="DAY_FAIR", lookOverrides=FAIRDAY),
           "fairt": dict(set="summerFair", look="DAY_FAIR", lookOverrides=FAIRDAY, setParams={"tomatoes": 0.6}),
           "fairg": dict(set="summerFair", look="GOLDEN_HOUR", lookOverrides=GOLD, setParams={"tomatoes": 1.0})}
@@ -197,11 +198,11 @@ S("standwatch", 132, "kit", [A("grandma", *GR, -10, "stern", [(135, "worried")],
 # ================================================================ 4. the Summer Fair and the first air horn (41-48 s)
 S("fair", 137, "fair", [A("me", *ME_F, 160, "excited"), A("bram", *B_F, -160, "grin")], cam([0, 4, 0], [2, 9, 30], push=0.15, fov=54), crowds=TOWN("cheer", walk=0.3),
   sfx=[{"type": "transition", "at": 0, "gain": -4}])
-S("horn", 142, "fair", [A("bram", *B_F, -20, "mischief", [(146, "grin")], prop="item", item=HORN, clips=[("presentPlate", 146)])], close_on(*B_F, -20, push=0.2, whip=5),
-  lights=[FACEKEY(*B_F)], crowds=TOWN("cheer"), pop=146)
-S("noon", 148, "fair", [A("me", *ME_F, 20, "worried", [(149, "panicked")])], close_on(*ME_F, 20, push=0.2, side=-1.2), lights=[FACEKEY(*ME_F)], crowds=TOWN("calm"))
+S("horn", 142, "fair", [A("bram", *B_F, -20, "mischief", [(146, "grin")], prop="item", item=HORN, clips=[("presentPlate", 146)])], close_on(*B_F, -20, push=0.12, dist=11.5, ty=4.3, hh=0.5, whip=5),   # fix: show the horn
+  lights=[FACEKEY(*B_F)], crowds=TOWN("cheer")[:2], pop=146)   # the back band stood between the wider camera and Bram
+S("noon", 148, "fair", [A("me", *ME_F, 20, "worried", [(149, "panicked")])], close_on(*ME_F, 20, push=0.12, side=-1.2, dist=10, ty=4.4, hh=0.5), lights=[FACEKEY(*ME_F)], crowds=TOWN("calm")[:2])
 S("blew", 150, "fair", [A("bram", *B_F, -20, "mischief", [(151, "squeeze")], prop="item", item=HORN, clips=[("blowHorn", 151)])],
-  close_on(*B_F, -20, push=0.1, side=1.4, dist=8.4, shake=IMPACT(L(150, 151) + 2, 0.7)), lights=[FACEKEY(*B_F)], crowds=TOWN("stunned"),
+  close_on(*B_F, -20, push=0.08, side=1.6, dist=12.5, ty=4.3, hh=0.5, shake=IMPACT(L(150, 151) + 2, 0.7)), lights=[FACEKEY(*B_F)], crowds=TOWN("stunned")[:2],
   vfx=[{"type": "burst", "pos": [B_F[0] - 0.4, 5.0, B_F[1] + 1.6], "at": L(150, 151) + 2, "count": 8, "speed": 0.2, "dir": [-1, 0.3, 0.2], "spread": 0.4, "gravity": 0, "drag": 0.12,
         "size": 0.16, "color": "#f4f8ff", "shape": "puff", "life": 22}])
 S("street2", 153, "lanew", LANE_G("asleep", [(155, "grittedAngry")]), cam([0, 1, -4], [-18, 10, 24], push=0.12, fov=54), vfx=[FLOSSIE()])
@@ -218,12 +219,12 @@ S("pies", 161, "fair", [GA("ozagnome", 0, 0, None, "mischief", [(163, "grin")], 
 d = D(164)
 S("dog", 164, "fair", [A("dog", 0, 0, None, "scream", clips=[("bark", -1)], path=[(0, -12, 13), (d, 6, 14)]), A("mayor", *MAY_F, 30, "shocked", [(168, "panicked")])],
   cam([0, 1.2, 13.5], [0, 2.6, 22], fov=52, keys=[{"u": 0, "pos": [-10, 2.6, 21.5], "target": [-10.5, 1.2, 13.5]}, {"u": 1, "pos": [4.5, 2.6, 22], "target": [5, 1.2, 14]}]), crowds=[GN(26, (-16, 10, 2, 17), "angry", 90, 6, walk=1, walkDir=90, run=True)])
-S("lullaby", 169, "fair", [A("mayor", *MAY_F, 25, "hopeful", [(174, "happyArcs")], clips=[("singArms", -1)])], close_on(*MAY_F, 25, push=0.2, whip=5),
+S("lullaby", 169, "fair", [A("mayor", *MAY_F, 25, "hopeful", [(174, "happyArcs")], clips=[("singArms", -1)])], close_on(*MAY_F, 25, push=0.12, dist=13, h=6.5, ty=3.6, hh=0.5, whip=5),   # fix: the gnomes she sings to in the foreground
   lights=[FACEKEY(*MAY_F)], talk=True, crowds=[GN(14, (-10, 8.4, -2, 11), "angry", 180, 8)])
 THROW = [(-6.5, 1.6, 10.6), (-5.0, 1.6, 10.9), (-2.4, 1.6, 10.2), (-7.6, 1.6, 10.2)]
 S("threw", 175, "fair", [A("mayor", *MAY_F, 10, "hopeful", [(177, "shocked")], clips=[("singArms", -1)]),
                          GA("ozagnome", -5.0, 10.9, 180, "mischief", gear=False, clips=[("throwOver", 176)]), GA("parksgnome", -2.4, 10.2, 190, "grittedAngry", gear=False, clips=[("throwOver", 177)])],
-  cam([-5.5, 3.6, 5.6], [-3.2, 2.4, 15.5], push=0.15, fov=46), vfx=TOMS(THROW, [MAY_F[0], 4.6, MAY_F[1] + 0.5], L(175, 176) + 6, gap=3, splat=False),
+  cam([-5.5, 3.6, 5.6], [-3.2, 6.0, 17.5], push=0.12, fov=50), vfx=TOMS(THROW, [MAY_F[0], 4.6, MAY_F[1] + 0.5], L(175, 176) + 6, gap=3, splat=False),
   crowds=[GN(10, (-10, 9.2, -1, 12), "angry", 180, 9)])
 S("splat", 178, "fairt", [A("mayortomato", *MAY_F, 10, "disgust", [(179, "hollowShock")])], close_on(*MAY_F, 10, push=0.1, side=1.2, shake=IMPACT(2, 0.5)),
   vfx=TOMS([(MAY_F[0] + 2, 3.5, MAY_F[1] + 6)], [MAY_F[0], 4.8, MAY_F[1] + 0.6], -7) + [{"type": "objects", "items": [{"kind": "puddle", "pos": [MAY_F[0] + 0.8, MAY_F[1] + 1.4], "color": "#c8261e", "scale": 0.8}]}],
@@ -238,7 +239,7 @@ S("tookhose", 186, "fairt", [GA("ozagnome", 4.2, 9.0, 90, "mischief", [(189, "la
                                                                {"type": "objects", "items": [{"kind": "hoseReel", "pos": [DAD_F[0] + 3.2, DAD_F[1] - 2.5], "yaw": -40}]}],
   touch=["bramdad", "spray"])
 S("again", 190, "fairt", [A("bram", *B_F, -20, "mischief", [(192, "squeeze")], prop="item", item=HORN, clips=[("blowHorn", 192)]), A("me", -0.6, 6.8, 20, "panicked", [(195, "terrified")])],
-  close_on(*B_F, -20, push=0.1, side=1.6, dist=8.6, shake=IMPACT(L(190, 192) + 2, 0.8)), lights=[FACEKEY(*B_F)], crowds=[GN(14, (-15, 3, -8, 9), "angry", 60, 12)],
+  close_on(*B_F, -20, push=0.08, side=1.6, dist=13, ty=4.0, hh=0.5, shake=IMPACT(L(190, 192) + 2, 0.8)), lights=[FACEKEY(*B_F)], crowds=[GN(14, (-15, 3, -8, 9), "angry", 60, 12)],
   vfx=[{"type": "burst", "pos": [B_F[0] - 0.4, 5.0, B_F[1] + 1.6], "at": L(190, 192) + 2, "count": 10, "speed": 0.25, "dir": [-1, 0.3, 0.2], "spread": 0.5, "gravity": 0, "drag": 0.1,
         "size": 0.2, "color": "#f4f8ff", "shape": "puff", "life": 26}])
 # second horn = the whole town (the first one woke only our street, in close shots): a high crane over every garden, gnomes pouring out
@@ -307,12 +308,18 @@ S("climbs", 294, "fairt", [A("bram", *BRR, 24, "determined", [(301, "proud")], c
   cam([0, 3.4 + RIM, 5.0], [0.6, 5.4, 22.5], push=0.12, fov=48), vfx=[LYING(*FL_F)], crowds=ARMY("yawn", seed=23, n=0.6), touch=["bram", "set"])
 def WOB(a, period=16, n=4):
     return [{"f": i * period // 2, "v": (a if i % 2 else -a)} for i in range(n * 2 + 1)]
-S("wobble1", 303, "fairt", [A("bram", *BRR, 24, "nervous", clips=[("wobble", -1)], lift=RIM, roll=WOB(4)), A("me", *HR, -24, "determined", clips=[("oneLeg", -1)], lift=RIM)],
+# zaiyh: each wobble progressively funnier. 1 = one slow nervous sway; 2 = he tips, over-corrects and hops twice; 3 = he nearly
+# goes over (40 deg, toward the hero), three frantic hops while the hero leans away to dodge him (positive roll = toward screen left); then Bram's final near-fall in the coda
+HOP = lambda *fs, h=0.5: [(0, RIM)] + [p for f in fs for p in ((f, RIM + h), (f + 3, RIM))]
+S("wobble1", 303, "fairt", [A("bram", *BRR, 24, "nervous", clips=[("wobble", -1)], lift=RIM, roll=[{"f": 0, "v": 0}, {"f": 9, "v": 7}, {"f": 18, "v": -3}, {"f": 23, "v": 1}]),
+                            A("me", *HR, -24, "determined", clips=[("oneLeg", -1)], lift=RIM)],
   cam([0, 3.4 + RIM, 5.0], [0.4, 5.0, 19.5], push=0.15, fov=48), vfx=[LYING(*FL_F)], pop=303)
-S("wobble2", 304, "fairt", [A("bram", *BRR, 24, "panicked", clips=[("wobble", -1)], lift=RIM, roll=WOB(14, 12)), A("me", *HR, -24, "panicked", clips=[("wobble", -6)], lift=RIM, roll=WOB(9, 12))],
-  cam([0, 3.6 + RIM, 5.0], [-0.8, 4.4, 17.0], push=0.12, fov=48), vfx=[LYING(*FL_F)], pop=304)
-S("wobble3", 305, "fairt", [A("bram", *BRR, 24, "terrified", clips=[("wobble", -1)], lift=RIM, roll=[{"f": 0, "v": -6}, {"f": 5, "v": 18}, {"f": 10, "v": -12}, {"f": 16, "v": 32}, {"f": 21, "v": 26}]), A("me", *HR, -24, "panicked", clips=[("wobble", -4)], lift=RIM, roll=WOB(15, 10))],
-  cam([0, 3.4 + RIM, 5.0], [0.5, 6.2, 21.0], push=0.12, fov=50, shake=IMPACT(2, 0.4)), vfx=[LYING(*FL_F)], crowds=ARMY("yawn", seed=24, n=0.6), pop=305)
+S("wobble2", 304, "fairt", [A("bram", *BRR, 24, "panicked", clips=[("wobble", -1)], lift=HOP(5, 11, h=0.45), roll=[{"f": 0, "v": -4}, {"f": 4, "v": 18}, {"f": 9, "v": -12}, {"f": 13, "v": 22}, {"f": 17, "v": 10}]),
+                            A("me", *HR, -24, "nervous", clips=[("oneLeg", -1)], lift=RIM, roll=[{"f": 0, "v": 0}, {"f": 8, "v": 6}, {"f": 17, "v": 3}])],
+  cam([0, 3.6 + RIM, 5.0], [-0.8, 4.4, 17.0], push=0.1, fov=52), vfx=[LYING(*FL_F)], pop=304)
+S("wobble3", 305, "fairt", [A("bram", *BRR, 24, "terrified", clips=[("wobble", -1)], lift=HOP(3, 9, 15, h=0.6), roll=[{"f": 0, "v": 4}, {"f": 4, "v": 24}, {"f": 8, "v": -10}, {"f": 13, "v": 38}, {"f": 16, "v": 34}, {"f": 20, "v": 40}]),
+                            A("me", *HR, -24, "panicked", clips=[("wobble", -1)], lift=RIM, roll=[{"f": 0, "v": 0}, {"f": 6, "v": 12}, {"f": 13, "v": 22}, {"f": 20, "v": 18}])],
+  cam([0, 3.4 + RIM, 5.0], [0.5, 6.2, 21.0], push=0.12, fov=54), vfx=[LYING(*FL_F)], crowds=ARMY("yawn", seed=24, n=0.6), pop=305)   # no shake: it blurred the gag
 S("hourlater", 306, "fairg", [A("me", *HR, -24, "proud", clips=[("oneLeg", -1)], lift=RIM), A("bram", *BRR, 24, "relieved", clips=[("oneLeg", -1)], lift=RIM)],
   cam([0, 3, 4], [-6, 12, 32], push=0.12, fov=54), vfx=[LYING(*FL_F)], crowds=ARMY("asleep", seed=25), sfx=[{"type": "transition", "at": 0, "gain": -4}])
 S("snoring", 309, "fairg", [GA(ch, *p, 0, "asleep", gear=False, clips=[("dozeNod", -1 - i * 7)]) for i, (ch, p) in enumerate(FROZ)], cam([0, 1.6, 12.2], [0.6, 2.2, 17.5], push=0.12, fov=46),
@@ -344,7 +351,7 @@ k.snap("angry", 34, a=0.5, sound=None); k.snap("onerule", 72, amt=0.2, a=0.3, so
 k.snap("eyes", 160, amt=0.2, a=0.4, sound=None); k.snap("hundred", 206, a=0.3, sound=None)
 k.punch("birdlegs", 119, 0.3); k.punch("intown", 202, 0.35)
 # no snap on wides, two-shots, tracking shots or anything in the silence (it must not be rushed: notes.md)
-k.energy(skip={"street", "between", "row", "midnight", "everyone", "fair", "pies", "dog", "threw", "hose", "tookhose", "intown", "hundred", "army0", "ran", "crack", "standwatch",
+k.energy(skip={"horn", "noon", "blew", "lullaby", "again", "street", "between", "row", "midnight", "everyone", "fair", "pies", "dog", "threw", "hose", "tookhose", "intown", "hundred", "army0", "ran", "crack", "standwatch",
                "quiet", "stopped", "turned", "emptyspot", "understood", "lazy", "lazy2", "watchnight", "watching", "wasright", "climbed", "climbs", "wobble1", "wobble2",
                "wobble3", "hourlater", "snoring", "fairstood", "everyday", "twoofus", "wobbliest", "mine", "daytime", "sodoi", "lifted", "ten", "snapped", "standwatch"})
 
@@ -386,5 +393,12 @@ X("wobble1", {"type": "slide_whistle", "at": 0, "gain": -12}); X("wobble2", {"ty
 for i, g in enumerate((-4, -9, -7)): X("snoring", {"type": "snore", "at": i * 13, "gain": g})
 X("hourlater", {"type": "snore", "at": 8, "gain": -10})
 X("wobbliest", {"type": "slide_whistle", "at": D(345) - 18, "gain": 3})
+# zaiyh's Warrior risers on the shocking moments (lead = the clip's peak from sfx/warrior_risers/peaks.json, so it peaks on the word)
+WR = "warrior_risers/"
+X("street", {"type": WR + "riser_05", "at": 0, "gain": 10})                       # hook, loud (lessons: mirror)
+X("army0", {"type": WR + "riser_08", "word": 19, "lead": 1.74, "gain": 6})        # "And one day," the army flash-forward
+X("never", {"type": WR + "riser_10", "word": 74, "lead": 2.0, "gain": 5})         # "Never, ever wake a gnome"
+X("eyes", {"type": WR + "riser_04", "word": 160, "lead": 2.09, "gain": 5})        # "opened its eyes."
+X("crack", {"type": WR + "riser_11", "at": 2, "lead": 0.83, "gain": 6})           # "Crack!": short tail (0.2 s), so the silence stays silent
 
 k.write(audio="audio/gnomes.wav", names=["Flossie", "Bram", "Grandma", "Bird Legs"])

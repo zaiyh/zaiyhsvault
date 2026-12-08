@@ -7,6 +7,18 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From gnomes render 1 (zaiyh, 2026-12-07):
+- **zaiyh's Warrior risers go in every stage-6 plan** ("whatever happened to the risers I added?"): the hook (riser_05,
+  gain 10, frame 0) and every shocking or devastating moment, `lead` = peak_s from sfx/warrior_risers/peaks.json. Before a
+  silence, pick one with a short tail (riser_11: 0.2 s after its peak). Gnomes v1 had only riser_burst.
+- **Set furniture vs actors:** the kitchen's default chair (1.0, -5.3) went through Grandma at (1.5, -6.0) in three shots;
+  spacing_check misses set pieces. Move furniture with setParams (`chairs`) and look at one still of every set's shots.
+- **Fair close-ups too tight to read the action** (horn, blow, lullaby, throw): frame the prop and who it acts on
+  (close_on dist 11-13 for a held prop; the audience in the foreground of a performance). A wider camera can land behind
+  a crowd band: drop that band in the shot (gnomes `TOWN(...)[:2]`). Keep widened shots out of `k.energy` (its snap re-tightens).
+- **Repeated gags escalate in kind, not only size:** sway -> tip, over-correct and hop -> near-fall with hops while the
+  other character dodges. No camera shake on the gag (it blurred wobble 3). Actor `roll` + = leans toward screen left.
+
 **Originality: no location looks the same video after video** (zaiyh, 2026-12-07, gnomes: "I really don't want
 everything to be exactly the same for every video. It gets rid of originality."). Before stage 4, list each set's past
 uses (grep `"set"` in projects/*/story.json). A set already used in 2+ videos gets hefty changes (different backdrop,

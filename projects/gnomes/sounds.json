@@ -9,6 +9,11 @@
   "type": "pop_c"
  },
  {
+  "t": 0,
+  "type": "warrior_risers/riser_05",
+  "gain": 10
+ },
+ {
   "t": 1.4333333333333333,
   "type": "pop_soft_in"
  },
@@ -20,6 +25,11 @@
  {
   "t": 2.3666666666666667,
   "type": "pop_soft_in"
+ },
+ {
+  "t": 3.5266666666666664,
+  "type": "warrior_risers/riser_08",
+  "gain": 6
  },
  {
   "t": 4.066666666666666,
@@ -84,6 +94,11 @@
   "t": 19.7,
   "type": "sword_shing",
   "gain": -4
+ },
+ {
+  "t": 19.733333333333334,
+  "type": "warrior_risers/riser_10",
+  "gain": 5
  },
  {
   "t": 24.533333333333335,
@@ -163,6 +178,11 @@
   "type": "bed",
   "level": -99,
   "fade": 0.02
+ },
+ {
+  "t": 45.64333333333333,
+  "type": "warrior_risers/riser_04",
+  "gain": 5
  },
  {
   "t": 45.833333333333336,
@@ -283,6 +303,11 @@
   "t": 61.43333333333333,
   "type": "tiny_feet",
   "dur": 1.5
+ },
+ {
+  "t": 64.20333333333333,
+  "type": "warrior_risers/riser_11",
+  "gain": 6
  },
  {
   "t": 65.03333333333333,
