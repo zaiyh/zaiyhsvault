@@ -108,3 +108,8 @@ of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her 
   npx remotion render src/index.ts Final out/sunrise.mp4 --props=projects/sunrise/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
   ```
   Expect "115.37 s ... 85 sounds" from the mix and 3481 frames (116.03 s) from the build.
+
+## Done (zaiyh, 2026-12-08): "this video is finished"
+Rendered on the PC from the steps above. zaiyh closed it without a stage 8 quality review, so there is no score in
+lab/scores.csv or report in lab/reports/. The trial ideas from stage 1 (rule and stakes in the first line, a visible meter,
+a still camera, a costly-choice climax) stay unjudged until zaiyh decides whether they become lessons.
