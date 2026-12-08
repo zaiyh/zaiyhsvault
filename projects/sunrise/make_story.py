@@ -182,7 +182,8 @@ S("toowrong", 118, "hillp", [A("wren", 0, 1.8, 180, "disgust", [(120, "angryFrow
 # "So every morning at five,": the hatch, she climbs out into the dark
 lc = L(121, 122)
 S("atfive", 121, "roofn", [A("rusty", -3, 2.1, 200, "determined", [(125, "mischief")], clips=[("climbUp", 122)], lift=[(0, -3.0), (lc + 4, -3.0), (lc + 16, 0.3)])],
-  cam([-3, 2.8, 1.8], [-0.8, 4.6, -5.2], push=0.1, fov=50), vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(-3, 2.1, 200, i=80, c="#c8d0ff")], touch=["rusty", "set"])
+  cam([-3, 2.8, 1.8], [-0.8, 4.6, -5.2], push=0.1, fov=50), vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(-3, 2.1, 200, i=80, c="#c8d0ff")], touch=["rusty", "set"],
+  cine={})   # no depth of field: focused on Rusty while she is still below the deck, the blur tiled the whole frame (stage 6 still)
 # "I climb onto our roof": high over the roof, she walks to the chimney
 d = D(126)
 S("climbroof", 126, "roofn", [A("rusty", 0, 0, None, "determined", clips=[("walk", -1)], path=[(0, -2.4, 3.2), (d, 1.8, 1.0)])], cam([0, 1.5, 0.5], [-5, 7, 8.5], push=0.08, fov=54),

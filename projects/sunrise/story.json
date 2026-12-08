@@ -5510,10 +5510,6 @@
     }
    ],
    "cine": {
-    "dof": {
-     "target": 0,
-     "aperture": 0.002
-    },
     "exposure": 1.5
    }
   },

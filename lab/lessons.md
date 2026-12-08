@@ -541,3 +541,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   projected onto the scalp (`to_scalp`), not just pushed out; combed or braided clumps need depth about 0.2-0.5.
 - **Crowds keep simple hair (zaiyh, 2026-12-08):** "keep the crowd's hair blocky": crowds do not get the Blender strands;
   they keep the engine's light crowd hair (crowdHairGeometry), so crowd scenes stay fast.
+- **No depth of field on a shot whose focus actor starts hidden** (sunrise "atfive": Rusty starts 3 studs under the roof
+  and climbs out of the hatch; the kit's default DOF(0) focused on her and the blur tiled the whole frame for 0.4 s; the
+  board missed it, a 15% still caught it). Pass `cine={}` (or a target that is on screen) for climb-outs and pop-ups.
