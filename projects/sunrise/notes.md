@@ -109,7 +109,24 @@ of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her 
   ```
   Expect "115.37 s ... 85 sounds" from the mix and 3481 frames (116.03 s) from the build.
 
+## Render fixes (PC renders v2-v5, 2026-12-08)
+Rendered on the PC (about 4 min for 3,470 frames at concurrency 2; ffmpeg from .venv imageio_ffmpeg when it is not on PATH).
+- Render 1 notes: the baker stood inside the BAKERY sign (now BAKL (-9.6, -2.4)); the lane rooster faced into the door at
+  x -2 (now ROOL (-2.6, -1.8), yaw 50, both "roosters" and "gaveup"); the alarm clock stood on a doorstep milk bottle
+  (now x 3.8); the 0:28 roof shots read empty (rooftops set: dormers, TV aerials, weathervanes, pigeons on the neighbours'
+  roofs and a clock tower at (16, -58); trees tried and dropped, they blocked the view); hard music cuts to silence on
+  "Nothing." and "The sky stayed black." sounded horrible (now dips to -12 over 0.8 s); the crowing rooster floated
+  (the singing stone's box() had been pasted onto the end of a comment line in sunriseTown.ts, so the stone was never drawn).
+  Also: "notallowed" camera swung to facing -40 so the oak canopy no longer covers the frame.
+- Render 2 notes: Rusty's arms went through Wren in "tooloud" (Rusty now at z -1.4); the "complained" crowd's back row
+  stood inside the downhill house fronts (area z now -0.6..2.4).
+- Render 3: the Blender hair read as thin dark caps from the video's low angles (Wren's blonde came out brown). This video
+  sets blenderHair: false (story.json -> build-video -> shotsFile schema -> CanvasHost skips loading it) and uses the
+  engine's FlowHair until the Blender hair gets more volume and truer colours.
+- An outside review (82/100) asked for more movement around 80-100 s and a faster ending: slow push-ins on "peeked"
+  (0.15) and "slid" (0.12; 0.22 ran the camera into Rusty's hair, she is on its line), end hold 20 -> 9 frames (ends
+  0.3 s after the last word). Final: out/sunrise_v5.mp4, 115.67 s.
+- Lesson: never put a trailing comment on a line that a later edit may extend; twice here a comment swallowed code.
+
 ## Done (zaiyh, 2026-12-08): "this video is finished"
-Rendered on the PC from the steps above. zaiyh closed it without a stage 8 quality review, so there is no score in
-lab/scores.csv or report in lab/reports/. The trial ideas from stage 1 (rule and stakes in the first line, a visible meter,
-a still camera, a costly-choice climax) stay unjudged until zaiyh decides whether they become lessons.
+Final: out/sunrise_v5.mp4 on the PC, scored 59.1 (lab/reports/sunrise.md). No further changes unless zaiyh asks.

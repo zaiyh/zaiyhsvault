@@ -144,7 +144,7 @@ if (CO) {
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 // 1080x1920 (9:16) full-screen Shorts by default (zaiyh, 2026-12-06, after final-circle); supersample 1.5 as approved
-const file = shotsFile.parse({ fps: FPS, width: story.width ?? 1080, height: story.height ?? 1920, shots, cast });
+const file = shotsFile.parse({ fps: FPS, width: story.width ?? 1080, height: story.height ?? 1920, shots, cast, ...(story.blenderHair === false ? { blenderHair: false } : {}) });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio, scale: 1.5 }, null, 1));
 sounds.sort((a, b) => a.t - b.t);

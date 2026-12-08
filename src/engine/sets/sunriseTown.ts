@@ -218,7 +218,8 @@ export const buildChoirHill = (scene: THREE.Scene, p: ChoirHillParams) => {
     for (const sx of [-1, 1]) box(scene, 0.25, 3.2, 0.25, dark, sx * 7.2, 0, 5.6);
   }
   // the singing stone: a standing stone with a carved sun, where the town's song starts
-  const ss = grp(scene, ...(p.stone ?? [0, -7]) as [number, number]);   // stone: move it off the camera lines (sunrise climax) box(ss, 2.4, 3.6, 1.0, M("#a8a094", 0.9), 0, 0, 0);
+  const ss = grp(scene, ...(p.stone ?? [0, -7]) as [number, number]);   // stone: move it off the camera lines (sunrise climax)
+  box(ss, 2.4, 3.6, 1.0, M("#a8a094", 0.9), 0, 0, 0);
   const sunT = tex(128, 128, (g) => { g.fillStyle = "#a8a094"; g.fillRect(0, 0, 128, 128); speck(g, 128, 128, rng(5), 600, 0.08); g.strokeStyle = "#6a645a"; g.lineWidth = 5; g.beginPath(); g.arc(64, 72, 22, 0, Math.PI * 2); g.stroke();
     for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; g.beginPath(); g.moveTo(64 + Math.cos(a) * 30, 72 + Math.sin(a) * 30); g.lineTo(64 + Math.cos(a) * 44, 72 + Math.sin(a) * 44); g.stroke(); } });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), new THREE.MeshStandardMaterial({ map: sunT, roughness: 0.9 })); face.position.set(0, 2.1, -0.51); face.rotation.y = Math.PI; ss.add(face);
@@ -247,6 +248,23 @@ export const buildChoirHill = (scene: THREE.Scene, p: ChoirHillParams) => {
 };
 
 // ---------------------------------------------------------------- rooftops
+/** small things on a neighbour's roof (tallHouse local space, eaves at H, ridge at H + 5.2 over z -4): a dormer, an aerial, pigeons, a weathervane */
+const roofBits = (g: THREE.Object3D, H: number, i: number, r: () => number, night: boolean) => {
+  const dx = r() < 0.5 ? -1.4 : 1.4;
+  box(g, 1.8, 1.7, 2.2, M("#e8e2d0", 0.85), dx, H + 0.9, -1.7); box(g, 2.2, 0.22, 2.6, M("#4a4e5a", 0.7), dx, H + 2.6, -1.7);
+  box(g, 1.1, 0.9, 0.06, night ? glowM("#ffd890", 0.8) : new THREE.MeshStandardMaterial({ color: "#5a7a98", roughness: 0.15, metalness: 0.35 }), dx, H + 1.5, -0.58);
+  if (i % 3 !== 2) {   // a TV aerial on a pole by the ridge
+    const ax = -dx; cyl(g, 0.05, 0.05, 2.6, M("#8a8e94", 0.4, 0.7), ax, H + 4.4, -4, 6);
+    for (let k = 0; k < 4; k++) box(g, 1.4 - k * 0.25, 0.05, 0.05, M("#8a8e94", 0.4, 0.7), ax, H + 5.6 + k * 0.35, -4);
+  }
+  if (i % 4 === 1) {   // a weathervane: a cockerel arrow
+    cyl(g, 0.04, 0.04, 1.6, M("#2a2624", 0.4, 0.6), 0, H + 5.2, -4, 6); box(g, 1.2, 0.06, 0.06, M("#2a2624", 0.4, 0.6), 0, H + 6.2, -4);
+    box(g, 0.5, 0.45, 0.05, M("#2a2624", 0.4, 0.6), 0.25, H + 6.3, -4);
+  }
+  for (let k = 0; k < (i % 2 ? 3 : 0); k++) {   // pigeons along the ridge
+    const px = -2.2 + k * 1.1 + r() * 0.4; S(g, 0.22, M("#8a8e98", 0.8), px, H + 5.4, -4).scale.set(1.3, 0.9, 0.9); S(g, 0.12, M("#6a6e78", 0.8), px + 0.25, H + 5.65, -4);
+  }
+};
 export type RooftopsParams = { seed?: number; hatch?: "closed" | "open" | "locked"; night?: boolean; frost?: boolean };
 export const buildRooftops = (scene: THREE.Scene, p: RooftopsParams) => {
   mats.clear();
@@ -295,9 +313,16 @@ export const buildRooftops = (scene: THREE.Scene, p: RooftopsParams) => {
     const gx = (i % 8) - 3.5, gz = Math.floor(i / 8) - 2; if (Math.abs(gx) < 1 && gz === 0) continue;
     const x = gx * 15 + (r() - 0.5) * 3, z = gz * 16 + (r() - 0.5) * 3, front = r() < 0.5; if (Math.abs(x) < 14.5 && Math.abs(z + (front ? 0 : 8)) < 14) continue;   // keep 8 studs clear round the deck
     const floors = 3 + Math.floor(r() * 3);
-    tallHouse(scene, x, z + 4, front ? 0 : Math.PI, TALL[i % TALL.length], 600 + i, floors, night, frost).g.position.y = STREET + (r() - 0.5) * 3;
+    const hg = tallHouse(scene, x, z + 4, front ? 0 : Math.PI, TALL[i % TALL.length], 600 + i, floors, night, frost).g; hg.position.y = STREET + (r() - 0.5) * 3;
+    roofBits(hg, floors * 3.6 + 0.6, i, r, night);
   }
-  // a washing line across a neighbour's flat roof, and smoke-less chimney pots everywhere (the town is still asleep)
+  // a clock tower over the roofs, where the 0:28 roof shots look (zaiyh: they read empty)
+  const ct = grp(scene, 16, -58, -0.3, STREET); box(ct, 6, 30, 6, M("#c8bca8", 0.9), 0, 0, 0); box(ct, 6.8, 0.6, 6.8, M("#a89c88", 0.9), 0, 30, 0);
+  for (const [fx, fz, ry] of [[0, 3.05, 0], [0, -3.05, Math.PI], [3.05, 0, Math.PI / 2], [-3.05, 0, -Math.PI / 2]] as const) {
+    const cf = grp(ct, fx, fz, ry, 25); cyl(cf, 1.8, 1.8, 0.1, M("#f4f0e6", 0.6), 0, 0, 0, 24).rotation.x = Math.PI / 2;
+    box(cf, 0.12, 1.3, 0.06, M("#2a2624"), 0, -0.1, 0.1); box(cf, 0.9, 0.12, 0.06, M("#2a2624"), 0.4, 0, 0.12);
+  }
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(4.8, 10, 4), M("#4a4e5a", 0.7)); spire.rotation.y = Math.PI / 4; spire.position.y = 35.6; ct.add(sh(spire));  // a washing line across a neighbour's flat roof, and smoke-less chimney pots everywhere (the town is still asleep)
   const wl = grp(scene, -15, -12, 0.2, -1.5); for (const sx of [-1, 1]) box(wl, 0.12, 2.4, 0.12, M("#5a5e64", 0.4, 0.5), sx * 4, 0, 0);
   const line = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 8, 4), M("#e8e4dc")); line.rotation.z = Math.PI / 2; line.position.y = 2.3; wl.add(line);
   for (let k = 0; k < 6; k++) { const cl = new THREE.Mesh(new THREE.BoxGeometry(0.7 + r() * 0.4, 0.9 + r() * 0.6, 0.04), M(["#f4f0e6", "#e84a6a", "#4a8ae8", "#f2d23a"][k % 4], 0.9)); cl.position.set(-3 + k * 1.2, 1.75, 0); wl.add(sh(cl)); }

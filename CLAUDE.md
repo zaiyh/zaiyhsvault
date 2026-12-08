@@ -9,8 +9,8 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
   Its references are in `skills/blocky-3d-story-video/references/`.
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-  Current video: none (next: new titles). Previous: `projects/sunrise` ("The Kids Sing The Sun Up"), stages 1-6 done,
-  rendered on the PC; zaiyh called it finished (2026-12-08), no quality review; see notes.md. Before that: `projects/gnomes`
+  Current video: none (next: new titles). Previous: `projects/sunrise` ("The Kids Sing The Sun Up"), done: rendered on the PC
+  (out/sunrise_v5.mp4), final 59.1 (lab/reports/sunrise.md); zaiyh called it finished 2026-12-08. Before that: `projects/gnomes`
   (final 69.0, lab/reports/gnomes.md).
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
