@@ -7,4 +7,18 @@ Picked title 1 of 10. This is the first video under the mystery rules (`skills/b
 The spine is in `spine.md`. zaiyh asked for the script straight away (2026-12-08), so the draft follows the spine as written, with the tape version. The neighbour's-window variant was not chosen.
 - Draft 1 is in `script.txt`: 439 words, about 140 s at 188 wpm (about 2 min 5 s after `speed_up_voice` at 1.12x). script_check passes, with nothing copied.
 - The opening was reordered: Grandma comes first, then the rule (lesson from sneezes v3).
+- Draft 2 (zaiyh's notes, 2026-12-08), 450 words, about 144 s at 188 wpm, script_check clean:
+  1. The TVs get a visible clue: a tiny blue drop stamped on the back of every gift TV. The hatch hides behind it, and the mayor's own TV has none (that sets up the trap).
+  2. The humiliation leads into the investigation: while the class laughs, the narrator spots the blue drop in the screen's corner.
+  3. The goo reveal is the big visual sequence (see stage 5 below).
+  4. The ending is a plan, not a jump. The mayor's office window "glows till midnight" is planted at about 12 %. The narrator works out that he watches himself on a TV with no drop, so gives him one. The window glowing till midnight returns as the trap springing.
 - It awaits zaiyh's approval.
+
+## Stage 5 must-haves (zaiyh, from the draft 1 notes)
+The goo reveal is a major visual sequence, not one shot. It covers "At lunch, I unscrewed the back" to "At the bottom, my school" (about 9 s):
+1. Close on the screwdriver turning in the blue drop, with each screw dropping.
+2. The panel comes off. A hidden hatch behind the drop. Slow push in, and the class noise fades to silence.
+3. Blue goo creeps around the glass tub, lit from inside, so blue light spills on the narrator's face.
+4. The camera finds the list taped to the tub, a slow tilt down the names.
+5. Rack focus onto "Grandma" halfway down, with a freeze-beat on the narrator's face.
+6. Tilt down to the last line, "my school", and a whip back to the narrator's blue hands. The realization lands. Riser peak here (Warrior riser, per lessons).
