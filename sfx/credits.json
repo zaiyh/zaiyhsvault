@@ -902,5 +902,16 @@
   "kind": "loop",
   "seconds": 30.0,
   "check": "loudness spread 2.7 dB"
+ },
+ "rooster_crow": {
+  "title": "Rooster chicken calls_2.wav",
+  "creator": "AGFX",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/AGFX/sounds/43382",
+  "source": "freesound",
+  "query": "rooster crow single",
+  "kind": "oneshot",
+  "seconds": 2.56,
+  "check": "event stands 16 dB above the quiet parts, at 0.43 s"
  }
 }
