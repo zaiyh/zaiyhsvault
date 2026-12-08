@@ -1,4 +1,5 @@
 import { crowdHairGeometry } from "./flowStyles";
+import { BODY_W } from "./body";
 // Instanced crowds: hundreds of simplified avatars (two legs, torso, two arms, head with a drawn face, hair cap) in a
 // few draw calls. Members stand, cheer, walk or run; walkers really travel across the ground and wrap around inside
 // the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
@@ -163,18 +164,18 @@ export const buildCrowd = (spec: CrowdSpec) => {
     g.add(im);
     return im;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
+  const leg = () => new THREE.BoxGeometry(0.975 * BODY_W, 2, BODY_W).translate(0, -1, 0); // pivot at the hip (skinnier bodies, BODY_W)
   const legL = mk(leg()), legR = mk(leg());
   // one torso mesh per shirt style (each with its own printed pattern); members are dealt into them below
   const torsos = Array.from({ length: SHIRT_STYLES }, (_, st) => {
     const front = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtFront(st) }), side = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtSide(st) });
     const top = new THREE.MeshStandardMaterial({ roughness: 0.85, map: shirtTop() });
-    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 1), [side, side, top, top, front, side], n);
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2 * BODY_W, 2, BODY_W), [side, side, top, top, front, side], n);
     im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.count = 0;
     g.add(im);
     return im;
   });
-  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
+  const armL = mk(new THREE.BoxGeometry(BODY_W, 2, BODY_W).translate(0.5 * BODY_W, -1, 0)), armR = mk(new THREE.BoxGeometry(BODY_W, 2, BODY_W).translate(-0.5 * BODY_W, -1, 0));
   { const sl = new THREE.MeshStandardMaterial({ roughness: 0.85, map: sleeveTex() }), plain = new THREE.MeshStandardMaterial({ roughness: 0.85 });
     for (const a of [armL, armR]) (a as THREE.Mesh).material = [sl, sl, plain, plain, sl, sl]; }
   // flowing hair (2026-12-08): a low-detail fluffy cut; vertex colours carry the shading, the instance colour tints it
@@ -369,7 +370,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       base.makeRotationY(yaw).setPosition(x, bob * SC + (spec.lift ?? 0), z);
       if (SC !== 1) base.multiply(tilt.makeScale(SC, SC, SC));
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
-      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
+      put(legL, w.i, 0.5 * BODY_W, 2, 0, -swing); put(legR, w.i, -0.5 * BODY_W, 2, 0, swing);
       put(torsos[w.style], w.tslot, 0, 3, 0);
       if (hatted[w.i] || gnome) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 3.96, 0); // the hat covers the hair (head origin: the chin)
       if (gnome) { // hat brim at the brow (the brows hide under it), beard under the mouth; a few hats flop forward
@@ -393,7 +394,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
         on(skirt, wmn, 0, 2.05, 0);
         on(bonShell, bonnetOn[w.i], 0, 3.96 + 0.66, -0.02); on(bonRim, bonnetOn[w.i], 0, 3.96 + 0.62, 0.42);
       }
-      put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
+      put(armL, w.i, BODY_W, 4, 0, -up); put(armR, w.i, -BODY_W, 4, 0, -upR);
       const hd = heads[who.indexOf(w)];
       local.makeTranslation(0, 3.96, 0); hd.m.matrixAutoUpdate = false; hd.m.matrix.multiplyMatrices(base, local);
     }

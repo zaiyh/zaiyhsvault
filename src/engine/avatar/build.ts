@@ -7,6 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
+import { BODY_W } from "./body";
 import { buildFlowHair, isFlowStyle } from "./flowStyles";
 import { buildHeadJewelry, buildTorsoJewelry } from "./jewelry";
 import { armSide, headTexture, legSide, sleeveBase, torsoFront, torsoSide } from "./outfits";
@@ -65,7 +66,9 @@ export class Avatar {
     const side = cloth(torsoSide(outfit.torso, detail)), top = cloth(null, outfit.torso.color), under = cloth(null, outfit.torso.color, "#8a8680");
     const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, under, cloth(torsoFront(outfit.torso, detail)), side]));
     torso.position.y = 3;
-    this.lean.add(torso);
+    // skinnier bodies (2026-12-08): the torso and everything worn on it sit in a group narrowed by BODY_W in x and z
+    const body = new THREE.Group(); body.scale.set(BODY_W, 1, BODY_W); this.lean.add(body);
+    body.add(torso);
 
     const armM = cloth(armSide(outfit, skin)), armIn = cloth(armSide(outfit, skin), undefined, IN), armTop = cloth(null, outfit.sleeves?.color ?? sleeveBase(outfit.torso)), hand = mat({ color: skin });
     const legM = cloth(legSide(outfit, skin)), legIn = cloth(legSide(outfit, skin), undefined, IN), legTop = cloth(null, outfit.legs.color), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
@@ -74,18 +77,21 @@ export class Avatar {
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
-      this.shoulder[s].position.set(sx * 1, 4, 0);
+      this.shoulder[s].position.set(sx * BODY_W, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
+      // the arm and its gear are narrowed inside the shoulder pivot (scaled in the arm's own frame, so swings stay rigid)
+      const armG = new THREE.Group(); armG.scale.set(BODY_W, 1, BODY_W); this.shoulder[s].add(armG);
       const arm = shadow(new THREE.Mesh(LIMB, [sx > 0 ? armOut : armIn, sx > 0 ? armIn : armOut, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
-      this.shoulder[s].add(arm);
-      const ag = buildArmGear(def, s); ag.position.set(sx * 0.5, -1, 0); this.shoulder[s].add(ag);
+      armG.add(arm);
+      const ag = buildArmGear(def, s); ag.position.set(sx * 0.5, -1, 0); armG.add(ag);
       this.lean.add(this.shoulder[s]);
-      this.hip[s].position.set(sx * 0.5, 2, 0);
+      this.hip[s].position.set(sx * 0.5 * BODY_W, 2, 0);
+      const legG = new THREE.Group(); legG.scale.set(BODY_W, 1, BODY_W); this.hip[s].add(legG);
       const leg = shadow(new THREE.Mesh(LEG, [sx > 0 ? legOut : legIn, sx > 0 ? legIn : legOut, legTop, sole, legM, legM]));
       leg.position.y = -1;
-      this.hip[s].add(leg);
-      this.hip[s].add(buildLegGear(def, s));
+      legG.add(leg);
+      legG.add(buildLegGear(def, s));
       this.lean.add(this.hip[s]);
     }
 
@@ -114,9 +120,9 @@ export class Avatar {
     }
     this.head.add(buildHeadJewelry(def.jewelry, def.hair.style));
     this.head.add(buildHeadGear(def));
-    this.lean.add(buildTorsoJewelry(def.jewelry));
-    this.lean.add(buildBodyGear(def));
-    this.lean.add(buildSkirt(def));
+    body.add(buildTorsoJewelry(def.jewelry));
+    body.add(buildBodyGear(def));
+    body.add(buildSkirt(def));
     this.lean.add(this.head);
     this.setExpression(expression);
   }
@@ -173,7 +179,7 @@ export class Avatar {
   /** attachment point at the end of an arm (for held props and hand VFX) */
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();
-    a.position.set((s === "L" ? 1 : -1) * 0.5, -2, 0);
+    a.position.set((s === "L" ? 1 : -1) * 0.5 * BODY_W, -2, 0); // the middle of the (narrowed) hand
     this.shoulder[s].add(a);
     return a;
   }

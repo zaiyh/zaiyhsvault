@@ -6,6 +6,7 @@
 // the torso and arm tops sit at y 0.04, x -2..2, z -0.5..0.5.
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { BODY_W } from "./body";
 
 const PROFILE: [number, number][] = [[0, 1.2], [0.32, 1.2], [0.48, 1.16], [0.57, 1.06], [0.6, 0.92], [0.6, 0.3], [0.59, 0.18], [0.52, 0.06], [0.36, 0]];
 const ARC: number[] = [0];
@@ -62,13 +63,14 @@ const collide = (p: THREE.Vector3, m: number, coverFace: boolean): THREE.Vector3
   // the face: front locks stop at the brows unless the style covers the eyes
   if (!coverFace && p.z > 0.25 && Math.abs(p.x) < 0.44 && p.y > 0.08 && p.y < 0.82) return new THREE.Vector3(NaN, 0, 0);
   // shoulders and torso (arms included): a box under the head
-  if (p.y < 0.04 + m && Math.abs(p.x) < 2 + m && Math.abs(p.z) < 0.5 + m) {
-    const pen = [0.04 + m - p.y, 0.5 + m - p.z, p.z + 0.5 + m, 2 + m - Math.abs(p.x)];
+  const BX = 2 * BODY_W, BZ = 0.5 * BODY_W; // shoulders and arms reach x = +-2*BODY_W; the torso is BODY_W deep
+  if (p.y < 0.04 + m && Math.abs(p.x) < BX + m && Math.abs(p.z) < BZ + m) {
+    const pen = [0.04 + m - p.y, BZ + m - p.z, p.z + BZ + m, BX + m - Math.abs(p.x)];
     const k = pen.indexOf(Math.min(...pen));
     if (k === 0) { p.y = 0.04 + m; return new THREE.Vector3(0, 1, 0); }
-    if (k === 1) { p.z = 0.5 + m; return new THREE.Vector3(0, 0, 1); }
-    if (k === 2) { p.z = -0.5 - m; return new THREE.Vector3(0, 0, -1); }
-    p.x = Math.sign(p.x) * (2 + m); return new THREE.Vector3(Math.sign(p.x), 0, 0);
+    if (k === 1) { p.z = BZ + m; return new THREE.Vector3(0, 0, 1); }
+    if (k === 2) { p.z = -BZ - m; return new THREE.Vector3(0, 0, -1); }
+    p.x = Math.sign(p.x) * (BX + m); return new THREE.Vector3(Math.sign(p.x), 0, 0);
   }
   return null;
 };

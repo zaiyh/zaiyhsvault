@@ -504,3 +504,8 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   of the strand ends, so no smooth shell shows anywhere.
 - **Girls' hair: fine, authentic strands (zaiyh, 2026-12-08):** "the strands are way too thick" (not long): the girls' styles
   (`FINE` in flowStyles.ts) use strand 0.24, density 3.4 and nearly round strands (`round` 0.8). Lengths unchanged.
+- **Skinnier bodies (zaiyh, 2026-12-08):** "make the bodies a bit skinnier, keep the block": `BODY_W` 0.82 in
+  src/engine/avatar/body.ts narrows torso, arms and legs in width and depth (height and head unchanged). Body gear sits in
+  the scaled torso group, arm and leg gear in scaled limb groups, so everything still fits; crowds and hair collision use it.
+- **wolfLong needs volume:** a big shaggy crown (lift about 0.5), a standing middle layer and long layers that flare at the
+  shoulders. With the girls' fine strands, volume reads as straw, so it keeps the normal strand width.

@@ -48,7 +48,7 @@ Count the script's words from 0, ignoring punctuation. `words.json` (from `align
 | `shadow` | where the sun's shadow box sits (`focus` x, y, z) and its half-width in studs. Default: 14 studs around the first actor. Use a larger `extent` for wide shots (40 to 90) |
 | `motionBlur` | `"auto"` (default: blurs frames where the camera moves fast), `"off"`, or frame ranges `[[0, 4]]` |
 
-Units are **studs**: an avatar is 5.2 tall, 2 wide (4 with arms). Ground is y = 0. +X is screen-right when the camera looks along -Z.
+Units are **studs**: an avatar is 5.2 tall, 1.64 wide (3.3 with arms; bodies are BODY_W = 0.82 as wide and deep since 2026-12-08). Ground is y = 0. +X is screen-right when the camera looks along -Z.
 
 ## Actors
 ```json

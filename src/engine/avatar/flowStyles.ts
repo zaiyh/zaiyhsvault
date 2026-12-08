@@ -139,12 +139,23 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   // ------------------------------------------------ copied from the marketplace picks
   fluffyBoy: (h) => { h.cap(shortEdge); fluffyTop(h); },
   animeMessy: (h) => { h.cap(shortEdge); fluffyTop(h, { stiff: 0.75, spiky: 1, fringeSweep: 10 }); },
-  wolfLong: (h) => {
-    h.cap(longEdge); fluffyTop(h, { stiff: 0.3, spiky: 0.4, fringeSweep: 0 });
-    spread(h, 11, 110, 250, (deg, i) => ({ deg, a: A_SIDE - 0.15 + jit(i, 30) * 0.1, len: 1.25 + jit(i, 31) * 0.3, w: 0.36, thick: 0.42,
-      sweep: jit(i, 32) * 12, lift: 0.02, grav: 1.7, flick: 0.07, out: 0.05 }));
-    for (const sx of [-1, 1]) spread(h, 3, sx * 48, sx * 70, (deg, i) => ({ deg, a: A_SIDE - 0.18, len: 1.0 + jit(i, 33) * 0.2,
-      w: 0.3, thick: 0.4, sweep: -sx * 6, lift: 0, grav: 1.8, flick: 0.04, out: 0.05 }));
+  wolfLong: (h) => { // "Fluffy Mox Wolfcut": a big shaggy crown, full sides, long wispy layers flaring out at the shoulders
+    // zaiyh (2026-12-08): the first version had "no volume"; this one stands off the head on purpose
+    h.cap(longEdge);
+    // inner layer: long locks all round from mid-head to below the shoulders, flaring out at the ends
+    spread(h, 22, 70, 290, (deg, i) => ({ deg, a: A_SIDE - 0.3 + jit(i, 30) * 0.12, len: 1.5 + jit(i, 31) * 0.35, w: 0.36, thick: 0.4,
+      sweep: jit(i, 32) * 14, lift: 0.18, grav: 1.4, flick: 0.14, out: 0.07 + (i % 3) * 0.02, shade: i % 2 ? 1 : 0.9 }));
+    // shaggy middle layer: shorter, standing off the head, ends flicking out
+    spread(h, 24, 30, 330, (deg, i) => ({ deg, a: 0.28 + jit(i, 33) * 0.14, len: 0.85 + jit(i, 34) * 0.2, w: 0.34, thick: 0.42,
+      sweep: jit(i, 35) * 24, lift: 0.28, grav: 1.3, flick: 0.12, out: 0.11, wave: 0.03 }));
+    // crown: a puffed-up top of short locks that rise before they fall
+    spread(h, 16, 0, 340, (deg, i) => ({ deg, a: 0.04 + jit(i, 36) * 0.06, len: 0.62 + jit(i, 37) * 0.14, w: 0.32, thick: 0.42,
+      sweep: jit(i, 38) * 36, lift: 0.5, grav: 1.25, flick: 0.06, out: 0.14 }));
+    // choppy fringe to the brows and long face-framing pieces
+    spread(h, 11, -50, 50, (deg, i) => ({ deg, a: 0.2 + jit(i, 39) * 0.08, len: 0.78 + jit(i, 40) * 0.12, w: 0.3, thick: 0.4,
+      sweep: deg * 0.3 + jit(i, 41) * 14, lift: 0.25, grav: 1.3, flick: -0.02, out: 0.12 }));
+    for (const sx of [-1, 1]) spread(h, 4, sx * 44, sx * 68, (deg, i) => ({ deg, a: A_SIDE - 0.2, len: 1.15 + jit(i, 42) * 0.2,
+      w: 0.3, thick: 0.4, sweep: -sx * 6, lift: 0.2, grav: 1.4, flick: 0.12, out: 0.1 }));
   },
   summerWaves: (h) => { h.cap(longEdge); partTop(h); longFall(h, 2.55, 0.06, { front: true }); curtainBangs(h); },
   wavyBangs: (h) => { h.cap(longEdge); partTop(h, { side: 0 }); longFall(h, 2.55, 0.06, { front: true }); bangs(h); },
