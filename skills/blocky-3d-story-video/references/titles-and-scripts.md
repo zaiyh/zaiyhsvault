@@ -14,9 +14,10 @@ those samples is in `references/title-script-style.md`. **Read it in full before
 - `lab/scores.csv`: videos already made in this studio. Their premises are also off limits.
 
 ## Stage 1: ten titles
-1. Think of premises first, titles second. For each idea write the four things the style page calls the core:
-   the law of the world, the narrator's "worst" trait, the disaster, and the reframe (what the law really meant).
-   Drop any idea without a real reframe, or whose trait is not the tool the ending needs.
+1. Think of premises first, titles second. For each idea write the central question, the one twist (its type from
+   `references/story-rules.md`), and how the ending changes the opening. Drop any idea whose ending can be guessed
+   from the title, whose twist has no fair-play clues, or that only explains a premise. Say plainly which ideas are
+   weakest and why.
 2. Reject anything close to a world, power or name in section 8 of the style page or in `lab/scores.csv`.
 3. Check each idea can be staged with the sets and effects that exist (`references/catalogue.md`). If an idea needs a
    new set, say so next to it: it costs engine work (`references/extending.md`).
@@ -32,8 +33,9 @@ Present them like this and wait for the user's pick:
 Do not reveal the reframe in the list unless the user asks; they may want to read the script fresh.
 
 ## Stage 2: the script
-1. Plan before writing. Fill the 12 parts from the style page in one line each, and list every plant with its
-   pay-off. Every plant must pay off; the last line must call back to something in the first third.
+1. Plan before writing: the story spine from `references/story-rules.md` (central question, belief ladder, one
+   twist with 2-3 fair-play moments, clue ledger of plants and pay-offs, escalation, contrast, ending), laid on the
+   mystery shape there. Show it and wait for approval. Every plant must pay off; the ending reframes the opening.
 2. Write to the family's length unless the user asks otherwise: **world story 370 to 435 words** (about 2 minutes),
    time-travel 225 to 246 words. For a shorter video keep all 12 parts and shrink each; never drop the coda.
 3. Save the draft as `projects/<name>/script.txt` and run:

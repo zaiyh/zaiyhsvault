@@ -11,7 +11,10 @@ Story shape and sentence numbers come from the 10 sample scripts; the full accou
 - Plant details early and pay every one of them off; the last line calls back to the first third.
 - **World stories resolve.** They end with a short present-tense coda and a callback joke. Only the time-travel comedy family ends on an unfinished sentence.
 
-## Shape of a world story (370 to 435 words, about 2 minutes)
+## Story shape: use `references/story-rules.md`
+New stories use the mystery shape in `references/story-rules.md` (the default since 2026-12-08). The world-story table below is kept for reference and for the `--family world` check only: its "How it works" step is exactly the premise-explaining the user asked to drop.
+
+## Shape of a world story (legacy; 370 to 435 words, about 2 minutes)
 | Part | Starts at | Job |
 |---|---|---|
 | Premise | 0 % | "In this world, ...": the law in one line |

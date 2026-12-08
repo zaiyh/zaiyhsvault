@@ -57,6 +57,8 @@ From an outside review of pig-pet v8 (ChatGPT, given by zaiyh, 2026-12-07; lab/r
 - **Opening in four beats:** premise 0-2 s, contrast 2-4 s, the hero's odd thing by 3-4 s (in words and on screen),
   then a curiosity line at 6-8 s that is true to the story ("And one day, that tiny sneeze had to stop a storm.").
   This outranks the samples' "You see," in the first 8 % (script_check flags it; ignore that CHECK). pig-pet: 15 s.
+  Since 2026-12-08 (`skills/.../references/story-rules.md`): the "premise" beat is the central question or oddity
+  shown, never how it works; the mystery family of script_check no longer asks for "You see,".
 - **First major story development by 8-10 s;** the intro after it stays short.
 - **Middle (35-50 s): cut any shot that adds no information or laugh;** comedy beats get one shot each, never stretched.
 - **The last 10 s pay off the opening;** no new material in the coda (pig-pet's grandma photo read as a new story).

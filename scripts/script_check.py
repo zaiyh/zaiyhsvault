@@ -1,5 +1,5 @@
 """Checks a draft script against the measured shape of the sample scripts, and for wording copied from them.
-usage: python script_check.py <script.txt> [--family world|timetravel] [--samples <dir>] [--ngrams <file.json>]
+usage: python script_check.py <script.txt> [--family mystery|world|timetravel] [--samples <dir>] [--ngrams <file.json>]
        python script_check.py --build-ngrams <samples dir> <out.json>      (studio owner only; makes the fingerprint file)
 
 The ranges are the min and max measured over the samples (see references/title-script-style.md).
@@ -40,12 +40,12 @@ text = norm(open(args[0], encoding="utf-8").read().strip())
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ngf = ngf or os.path.join(here, "lab", "samples_ngrams.json"); sdir = sdir or os.path.join(here, "lab", "samples")
 w = words_of(text); sents = sentences(text); lens = [len(words_of(s)) for s in sents]; low = text.lower()
-if family is None: family = "world" if low.startswith("in this world") else ("timetravel" if low.startswith("i ") else "world")
+if family is None: family = "world" if low.startswith("in this world") else ("timetravel" if low.startswith("i ") else "mystery")
 
-RANGES = {   # (sample min, sample max) per family
+RANGES = {   # (sample min, sample max) per family; mystery keeps the world family's length and rhythm
     "world":      {"words": (370, 435), "sentences": (49, 68), "median sentence": (5, 7), "longest sentence": (16, 25), "sentences of 4 words or fewer %": (22, 41), "sentences starting And %": (4, 13), "quoted lines": (0, 9)},
     "timetravel": {"words": (225, 246), "sentences": (21, 29), "median sentence": (8, 11), "longest sentence": (20, 20), "sentences of 4 words or fewer %": (14, 28), "sentences starting And %": (0, 7), "quoted lines": (2, 8)},
-}[family]
+}[{"mystery": "world"}.get(family, family)]
 SLACK = {"words": 15, "sentences": 5, "median sentence": 0.5, "longest sentence": 3, "sentences of 4 words or fewer %": 5, "sentences starting And %": 4, "quoted lines": 2}
 first_words = [words_of(s)[0] for s in sents if words_of(s)]
 got = {"words": len(w), "sentences": len(sents), "median sentence": st.median(lens), "longest sentence": max(lens),
@@ -63,16 +63,22 @@ for k, (lo, hi) in RANGES.items():
     row(k, f"{got[k]}  (samples {lo} to {hi})", lo - SLACK[k] <= got[k] <= hi + SLACK[k])
 
 print("structure")
-if family == "world":
-    row("opens 'In this world,'", sents[0][:60], low.startswith("in this world,"))
-    ys = next((i for i, s in enumerate(sents) if s.lower().startswith("you see,")), None)
-    row("'You see,' in the first 8 %", "absent" if ys is None else f"at {where(ys)} %", ys is not None and where(ys) <= 8)
-    turn = next((i for i, s in enumerate(sents) if 32 <= where(i) <= 48 and re.match(r"(then|until|this|so the next|at (sunrise|noon|dawn|midnight|sunset)|one (day|night|morning))\b", s.lower()) and not s.lower().startswith("then there")), None)
-    row("the turn at 34 to 43 %", "not found" if turn is None else f"at {where(turn)} %: {sents[turn][:50]}", turn is not None, "start the big event with Then / Until / This <day> / At sunrise")
-    intro = next((i for i, s in enumerate(sents) if where(i) >= 8 and re.search(r"\b(my name is|and me,|gave me|my \w+ is|i always|i'm|i am)", s.lower())), None)
-    print(f"  info  narrator first speaks of themself  {'not found' if intro is None else f'at {where(intro)} %: {sents[intro][:50]}'}   (samples 12 to 27 %)")
-    coda = next((i for i in range(len(sents) - 5, len(sents)) if i >= 0 and re.match(r"(and )?now\b|and every|he still|she still", sents[i].lower())), None)
-    row("'Now ...' coda in the last lines", "not found" if coda is None else f"at {where(coda)} %: {sents[coda][:50]}", coda is not None, "close in the present tense with the new normal")
+if family == "mystery":   # story-rules.md: the hook asks, the rule is withheld, the ending reframes the opening
+    hook = [s for s in sents if where(sents.index(s)) <= 10]
+    print(f"  info  question in the first 10 %        {'yes' if any('?' in s for s in hook) else 'none (the hook can also be an odd object or a broken rule shown, not asked)'}")
+    ys = next((i for i, s in enumerate(sents) if re.match(r"(you see,|here's how it works|the way it works)", s.lower())), None)
+    row("premise not explained early", "absent" if ys is None else f"explainer at {where(ys)} %: {sents[ys][:50]}", ys is None or where(ys) >= 50, "show the effect, withhold how it works until the reveal")
+if family in ("world", "mystery"):
+    if family == "world":
+        row("opens 'In this world,'", sents[0][:60], low.startswith("in this world,"))
+        ys = next((i for i, s in enumerate(sents) if s.lower().startswith("you see,")), None)
+        row("'You see,' in the first 8 %", "absent" if ys is None else f"at {where(ys)} %", ys is not None and where(ys) <= 8)
+        turn = next((i for i, s in enumerate(sents) if 32 <= where(i) <= 48 and re.match(r"(then|until|this|so the next|at (sunrise|noon|dawn|midnight|sunset)|one (day|night|morning))\b", s.lower()) and not s.lower().startswith("then there")), None)
+        row("the turn at 34 to 43 %", "not found" if turn is None else f"at {where(turn)} %: {sents[turn][:50]}", turn is not None, "start the big event with Then / Until / This <day> / At sunrise")
+        intro = next((i for i, s in enumerate(sents) if where(i) >= 8 and re.search(r"\b(my name is|and me,|gave me|my \w+ is|i always|i'm|i am)", s.lower())), None)
+        print(f"  info  narrator first speaks of themself  {'not found' if intro is None else f'at {where(intro)} %: {sents[intro][:50]}'}   (samples 12 to 27 %)")
+        coda = next((i for i in range(len(sents) - 5, len(sents)) if i >= 0 and re.match(r"(and )?now\b|and every|he still|she still", sents[i].lower())), None)
+        row("'Now ...' coda in the last lines", "not found" if coda is None else f"at {where(coda)} %: {sents[coda][:50]}", coda is not None, "close in the present tense with the new normal")
     row("short, finished last line", f"{lens[-1]} words (samples 4 to 14): {sents[-1][:60]}", lens[-1] <= 14 and not sents[-1].endswith(("…", "...")), "the world family resolves; no cut-off ending")
     seen = {}
     for i, s in enumerate(sents):

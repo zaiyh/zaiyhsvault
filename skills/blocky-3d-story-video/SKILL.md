@@ -45,11 +45,13 @@ Nine stages. **Stop at every gate marked ✋ and wait for the user's approval.**
 | 8 | Quality review | score and report | — |
 | 9 | Learn | lessons for the next video | — |
 
+**Story rules come first.** Since 2026-12-08 every story is a mystery-driven story with dark comedy, unexpected consequences and an ending that recontextualizes the opening. Read `references/story-rules.md` before stages 1 and 2: where it disagrees with the sample-derived world-story shape, it wins.
+
 ### 1. Titles ✋
-Read `references/title-script-style.md` (the analysis of the user's 10 sample videos) and `references/titles-and-scripts.md`. Offer 10 numbered titles in the measured title shapes, each with its one-line world, the narrator's trait and the sets it would use. None may reuse a sample's world, power or names. Wait for the choice.
+Read `references/story-rules.md`, `references/title-script-style.md` (the analysis of the user's 10 sample videos) and `references/titles-and-scripts.md`. Offer 10 numbered titles in the measured title shapes, each with its one-line world, the narrator's trait and the sets it would use. None may reuse a sample's world, power or names. Wait for the choice.
 
 ### 2. Script ✋
-Create the project by copying `projects/example/`. Plan the 12 story parts and every plant and pay-off, then write the script to the sample length (world story 370 to 435 words, about 2 minutes, unless the user asks for another length) into `projects/<name>/script.txt`. Run `.venv/Scripts/python scripts/script_check.py projects/<name>/script.txt` and fix every `CHECK` line: it compares the draft with the samples' numbers and structure and fails on any five-word run copied from them. Show the script, the checker's table and one line on what makes the story new.
+Create the project by copying `projects/example/`. Write the story spine from `references/story-rules.md` (central question, belief ladder, one twist with its fair-play moments, clue ledger, escalation, contrast, ending) and show it for approval before drafting. Then write the script to the sample length (world story 370 to 435 words, about 2 minutes, unless the user asks for another length) into `projects/<name>/script.txt`. Run `.venv/Scripts/python scripts/script_check.py projects/<name>/script.txt` and fix every `CHECK` line: it compares the draft with the samples' numbers and structure and fails on any five-word run copied from them. Show the script, the checker's table, the final-gate scores from `references/story-rules.md` (revise anything under 4 first) and one line on what makes the story new.
 
 ### 3. Voice-over ✋
 Ask the user to record the approved script and give you the file. Save it as `projects/<name>/audio/narration.wav`, then:
@@ -140,6 +142,7 @@ While `lab/config.json` has `"self_improve": true`: write `lab/reports/<name>.md
 ## Reference files
 | File | Read it when |
 |---|---|
+| `references/story-rules.md` | stages 1, 2 and 5: the mystery, twist and retention rules (they override the world-story shape) |
 | `references/title-script-style.md` | stages 1 and 2: the measured style of the 10 samples |
 | `references/titles-and-scripts.md` | stages 1 and 2: procedure |
 | `references/script-rules.md` | stage 2 |
