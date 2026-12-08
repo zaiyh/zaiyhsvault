@@ -1,4 +1,4 @@
-# zaiyhsvault: the blocky story-video studio (RI Studios)
+﻿# zaiyhsvault: the blocky story-video studio (RI Studios)
 
 This repo IS the studio: engine (`src/`), scripts (`scripts/`), every video (`projects/<name>/`), lessons (`lab/`),
 sound library (`sfx/`, plus "short Roblox story soundboard" for background tracks).
