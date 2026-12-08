@@ -531,3 +531,11 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   and falls back to the code-built FlowHair under hats, for crowds and when no file is loaded. Re-export with
   HAIR_EXPORT_ONLY=1. Check with projects/_hairlab/blender4.json. The scalp triangles face inward: keep the hair
   material DoubleSide or skin shows at the crown.
+- **All hairstyles in Blender (zaiyh, 2026-12-08: "put these 4 in the engine, then redo the rest"; old videos are not
+  re-rendered):** 41 styles in hair_samples.py, keyed by the engine's style names, from recipes: girl_hair (part,
+  waves, curls, layers, blunt cut `end_y`, bangs), boy_hair (top/side/back lengths, whorl/back/side/up combing, messy,
+  mohawk strip), flat_top, gather + tail + bun + puff (updos), plait (braids, crown braid, cornrows), locs (twisted
+  clumps), afro (coils to a ball). About 20 s a style; public/hair is about 12 MB. Pitfalls: a lock combed to a tie must
+  start right on the scalp (offset grows from 0) or the hairline shows a lip; a plait's weave direction follows the
+  `up` vector (a crown braid needs it pointing out of the head, or it stands up like a halo); cornrow paths must be
+  projected onto the scalp (`to_scalp`), not just pushed out; combed or braided clumps need depth about 0.2-0.5.

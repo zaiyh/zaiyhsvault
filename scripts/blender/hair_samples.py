@@ -416,6 +416,11 @@ def on_head(q, off):
     return C_HEAD + d * (lo + off) if L < lo + off else q.copy()
 
 
+def to_scalp(q, off):
+    """q moved along the line from the head's centre to `off` above the scalp (in or out)"""
+    return on_head(C_HEAD + (q - C_HEAD).normalized() * 0.01, off)
+
+
 def top_r(y):  # radius of the rounded top at height y (0.92..1.2)
     for i in range(0, 4):
         (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
@@ -522,6 +527,118 @@ def wisps(rng, n=16):
     return gs
 
 
+# ---------------------------------------------------------------- braids, cornrows, locs and the afro (batch 4)
+def catmull(ctrl, n):
+    """a smooth curve through the control points, n points long"""
+    P = [ctrl[0]] + list(ctrl) + [ctrl[-1]]
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        m = max(2, n // (len(ctrl) - 1))
+        for j in range(m):
+            t = j / m
+            t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    out.append(ctrl[-1].copy())
+    return out
+
+
+def plait(rng, ctrl, w, up=None, brush=0.22, n=80):
+    """a three-strand plait along the control points: each strand weaves side to side and over and under;
+    the end is a short loose brush"""
+    path = catmull(ctrl, n)
+    fr = frames(path, up or Vector((0, 0, 1)))
+    L = sum((path[i] - path[i - 1]).length for i in range(1, len(path)))
+    turns, guides, s = L / (w * 2.3), [], 0.0
+    strands = [[], [], []]
+    for i, p in enumerate(path):
+        if i:
+            s += (path[i] - path[i - 1]).length
+        taper = 1 - 0.35 * (s / L) ** 2
+        _, N, B = fr[i]
+        for k in range(3):
+            ph = 2 * math.pi * turns * s / L + 2 * math.pi * k / 3
+            strands[k].append(p + B * (w * math.sin(ph) * taper) + N * (w * 0.45 * math.sin(2 * ph) * taper))
+    for k in range(3):
+        guides.append((strands[k], fr[0][1], None, 0.5))
+    t = fr[-1][0]
+    for k in range(10):  # the brush below the tie
+        d = (t + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.25).normalized()
+        st = path[-1]
+        guides.append(([st + d * (brush * j / 6) for j in range(7)], fr[-1][1], None, 0.5))
+    return guides
+
+
+def braid_pair(rng):
+    """a middle part, the hair taken back behind the ears into two plaits that lie on the chest"""
+    gs = []
+    for sx in (1, -1):
+        tie = Vector((sx * 0.6, 0.52, -0.12))
+        gs += gather(rng, tie, keep=lambda az, a, p, sx=sx: p.x * sx > -0.01, n=230)
+        gs += plait(rng, [tie, Vector((sx * 0.66, 0.1, 0.12)), Vector((sx * 0.62, -0.5, 0.5)), Vector((sx * 0.6, -1.35, 0.5))], 0.095)
+    return gs
+
+
+def side_braid(rng):
+    tie = Vector((0.58, 0.55, -0.05))
+    return gather(rng, tie, n=420) + plait(rng, [tie, Vector((0.68, 0.12, 0.16)), Vector((0.6, -0.5, 0.52)), Vector((0.55, -1.45, 0.52))], 0.125)
+
+
+def crown_braid(rng):
+    """a plait wrapped round the head like a crown; all the hair is taken up into it"""
+    ring_y, ring = 0.95, []  # front 1.12 above the hairline, back 0.78
+    for k in range(41):
+        t = 2 * math.pi * k / 40
+        q = Vector((math.sin(t) * 0.6, ring_y + 0.17 * math.cos(t), math.cos(t) * 0.6))
+        ring.append(to_scalp(q, 0.05))
+    gs = []
+    for az, a, p, nn in roots(rng, GIRL_LINE, 420):
+        t = math.radians(az)
+        end = to_scalp(Vector((math.sin(t) * 0.6, ring_y + 0.17 * math.cos(t), math.cos(t) * 0.6)), 0.03)
+        pts = [p + nn * 0.004] + [on_head(p.lerp(end, k / 8), 0.004 + 0.02 * min(1, k / 4)) for k in range(1, 9)]
+        gs.append((pts, nn, None, 0.2))
+    return gs + plait(rng, ring, 0.085, up=Vector((0, 0, 1)), brush=0.0, n=160)  # weave up and down, lying on the head
+
+
+def cornrows(rng, rows=8):
+    """tight plaits running along the scalp from the hairline to the nape, scalp showing between the rows"""
+    gs = []
+    for r in range(rows):
+        x0 = -0.44 + 0.88 * r / (rows - 1)
+        ctrl = []
+        for k in range(9):
+            th = math.radians(55 + 150 * k / 8)
+            q = C_HEAD + Vector((x0 * 1.2, math.sin(th), math.cos(th))) * 0.8
+            ctrl.append(to_scalp(q, 0.03))
+        gs += plait(rng, ctrl, 0.035, up=Vector((0, 1, 0)), brush=0.1, n=60)
+    return gs
+
+
+def locs(rng):
+    """locs: thick twisted ropes falling from the whole scalp"""
+    gs = []
+    for az, a, p, nn in roots(rng, GIRL_LINE, 95):
+        front = max(0.0, math.cos(math.radians(az)))
+        side = math.copysign(1, p.x) if abs(p.x) > 0.02 else 1
+        want = Vector((side * (0.3 + 1.1 * front), -1, -0.2 * (1 - front)))
+        g = grow(p + nn * 0.004, nn, want, 1.7 * rng.uniform(0.9, 1.05) - 0.3 * front, 24, 0.05, 1.7, 0.05,
+                 fz=1 if front > 0.4 else -1)
+        if g:
+            gs.append((g, nn, None, 1.0, 9.0))  # twisted: the strands wind round the rope
+    return gs
+
+
+def afro(rng, centre=Vector((0, 0.95, -0.12)), R=0.98):
+    """a round afro: tight coils springing straight out from the scalp to a soft ball"""
+    gs = []
+    for az, a, p, nn in roots(rng, BOY_LINE, 900):
+        d = (p - centre).normalized()
+        L = max(0.12, R - (p - centre).length)
+        pts = [p + nn * 0.004 + d * (L * i / 10) for i in range(11)]
+        gs.append((curl_guide(pts, 0.03, 0.09, rng.uniform(0, 6.28), start_y=9), nn))
+    return gs
+
+
 def boy_fringe(rng):
     """laid-down fluffy fringe: grows out from a crown whorl, the fringe lies on the forehead down to the brows"""
     W, _ = surf(180, 0.3)
@@ -598,12 +715,19 @@ STYLES = {
     "curlyPigtails": (lambda r: pair(r, Vector((0.56, 0.72, -0.25)), lambda t, sx: tail(r, t, Vector((sx * 0.7, -0.2, -0.2)), 1.3, n=40, grav=1.3, curl=0.06, fz=0)), "#1a100c", "#3a281c", "#6a4030", "#e86aa0", 24, 0.04, 0.45, 0.0042),
     "manBun": (lambda r: gather(r, Vector((0, 1.28, -0.42)), line=BOY_LINE, n=420) + bun(r, Vector((0, 1.38, -0.5)), 0.2, n=80, messy=0.03), "#3a2414", "#6a4a2a", "#e0b090", "#4a5a3a", 24, 0.04, 0.5, 0.0044),
     "afroPuffs": (lambda r: pair(r, Vector((0.42, 1.22, -0.08)), lambda t, sx: puff(r, t + Vector((sx * 0.16, 0.16, 0)), 0.36)), "#1a120c", "#3a2a1c", "#6a4030", "#f0d060", 20, 0.035, 0.3, 0.0046),
+    # batch 4 (2026-12-08): braids, cornrows, locs and the afro
+    "braids": (braid_pair, "#2a1a10", "#5a3a20", "#f1c7a6", "#c8a0e0", 34, 0.05, 0.2, 0.0046),
+    "sideBraid": (side_braid, "#b07a3a", "#e0b070", "#f1c7a6", "#5a7aa0", 34, 0.055, 0.2, 0.0046),
+    "crownBraid": (crown_braid, "#c09050", "#e8c888", "#e0b090", "#a05a6a", 30, 0.05, 0.2, 0.0046),
+    "cornrows": (cornrows, "#140e0a", "#2a1e16", "#6a4030", "#e05a3a", 24, 0.022, 0.15, 0.003),
+    "locs": (locs, "#2a1a10", "#5a3a20", "#6a4030", "#d0c070", 40, 0.04, 0.12, 0.0045),
+    "afro": (afro, "#120c08", "#2a1e16", "#6a4030", "#40a0a0", 14, 0.03, 0.3, 0.0048),
 }
 # the engine's style name each Blender style replaces (avatars with that hair.style load public/hair/<name>.bin)
 ENGINE = {"girlSleekLong": "sleekLong", "girlWavyCurtains": "summerWaves", "boyFluffyFringe": "fluffyBoy", "boySidePart": "sidePart"}
 HAIR_DIR = os.path.join(ROOT, "public", "hair")
 NO_SCALP = {"mohawk"}  # the shaved sides show skin
-GIRLS = {"girlSleekLong", "girlWavyCurtains", "long", "longWavy", "wavyBangs", "bigCurls", "bob", "curtains", "ponytail", "highPony", "twinTails", "spaceBuns", "bun", "wispyBun", "halfUp", "curlyPigtails", "afroPuffs"}  # scalp: GIRL_LINE
+GIRLS = {"girlSleekLong", "girlWavyCurtains", "long", "longWavy", "wavyBangs", "bigCurls", "bob", "curtains", "ponytail", "highPony", "twinTails", "spaceBuns", "bun", "wispyBun", "halfUp", "curlyPigtails", "afroPuffs", "braids", "sideBraid", "crownBraid", "locs"}  # scalp: GIRL_LINE
 
 
 def line_of(name):
@@ -653,6 +777,7 @@ def children(rng, guides, per, R, gather, rad):
         g, n0 = entry[0], entry[1]
         clip = entry[2] if len(entry) > 2 else None  # a flat top: child strands are cut at the same height
         depth = entry[3] if len(entry) > 3 else 0.6  # how far a clump spreads off the scalp
+        twist = entry[4] if len(entry) > 4 else 0.0  # turns of the strands round the clump (locs)
         fr = frames(g, n0)
         for c in range(per):
             ang, rr = rng.uniform(0, 2 * math.pi), R * math.sqrt(rng.random())
@@ -663,6 +788,9 @@ def children(rng, guides, per, R, gather, rad):
                 t = i / (len(g) - 1)
                 f = 1 - gather * t ** 1.3
                 _, N, B = fr[i]
+                if twist:
+                    tw = twist * t * 2 * math.pi
+                    u, v = rr * math.cos(ang + tw), rr * math.sin(ang + tw)
                 q = g[i] + B * (u * f) + N * (v * f) + Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))) * 0.002 * t
                 if q.y > -0.1 and math.hypot(q.x, q.z) < 0.7:
                     collide_head(q, 0.004)

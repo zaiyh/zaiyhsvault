@@ -168,3 +168,9 @@ Every recipe is two or three keys. `H` = the subject's head position, about [x, 
 Measured framings that work: a **close-up** needs target y 4.6 to 4.8 and distance 7.5 to 8.5 (closer or lower fills the frame with torso and crops the head); a **medium** is target y 3.9 to 4.1 at 11.5 to 12.5. Keep night `flame` sizes at 3 or less, or they bloom into white discs.
 
 Framing rule: the caption baseline is at 71 % of the frame height. Aim the camera so faces sit between 30 % and 45 % from the top; in two-person shots keep the centre clear.
+
+**Hair made in Blender (2026-12-08).** 41 of the 47 hairstyles are made in Blender
+(scripts/blender/hair_samples.py) as real strands and load from public/hair/<style>.bin: every style except bald,
+the hats (rainHat, beanie, cap, capBack, bentBrimHat) and the two hats with hair (y2kCap, catEarHat), which keep the
+engine's own hair. The cast's `hair.color` (and `tips`) colours them as before. Crowds and hair under hats still use the
+engine's lighter hair. Samples: out/blender/batch1.png to batch4.png (rebuild with the script).
