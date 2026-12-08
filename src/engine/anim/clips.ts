@@ -337,3 +337,10 @@ clips.add("noodleFollow", { tracks: {
   "R.shoulderRoll": [{ f: 0, v: 14 }, { f: 12, v: 24, ease: "sine" }, { f: 24, v: 20 }],
   torsoPitch: [{ f: 0, v: 14 }, { f: 10, v: 20, ease: "sine" }, { f: 24, v: 16, ease: "sine" }],
   headYaw: [{ f: 0, v: 8 }, { f: 12, v: 14, ease: "sine" }, { f: 24, v: 12, ease: "sine" }] } });
+
+/** a rooster's crow (sunrise, 2026-12-08): head thrown back, beak open, wings flapping, tail fanned; then back down */
+clips.add("crow", { tracks: { headPitch: [{ f: 0, v: 0 }, { f: 4, v: -35, ease: "snap" }, { f: 30, v: -38 }, { f: 35, v: 0, ease: "sine" }],
+  jaw: [{ f: 0, v: 0 }, { f: 4, v: 1, ease: "snap" }, { f: 30, v: 1 }, { f: 33, v: 0 }], tail: [{ f: 0, v: 0 }, { f: 5, v: 30, ease: "snap" }, { f: 32, v: 30 }, { f: 36, v: 0 }],
+  ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: -60, ease: "snap" }, { f: 8, v: -10 }, { f: 12, v: -60 }, { f: 16, v: -10 }, { f: 20, v: -60 }, { f: 24, v: 0 }])   // the rooster: arms up (negative) = wings out } });
+/** a rooster giving up: head sinks, tail droops */
+clips.add("slump", { tracks: { headPitch: [{ f: 0, v: 0 }, { f: 14, v: 42, ease: "sine" }], tail: [{ f: 0, v: 0 }, { f: 14, v: -20, ease: "sine" }], rootY: [{ f: 0, v: 0 }, { f: 14, v: -0.25, ease: "sine" }] } });

@@ -44,6 +44,8 @@ export const MOODS: Record<string, string[]> = {
   asleep: ["asleep", "sleepy", "eyesClosedTalk", "asleep"],
   angry: ["grittedAngry", "angryFrown", "fuming", "angryTalk", "squeeze", "determined", "mischief"],
   yawn: ["yawn", "sleepy", "asleep", "yawn", "eyesClosedTalk"],
+  // sunrise (2026-12-08): the whole town singing at once, badly and loudly (open mouths)
+  sing: ["eyesClosedTalk", "scream", "bigHappy", "squeeze", "laugh", "excited", "triumphant", "eyesClosedTalk", "scream"],
 };
 
 // ---- shirt detail. Patterns are drawn in light grey on near-white, so each member's instance colour tints them:

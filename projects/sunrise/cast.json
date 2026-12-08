@@ -432,5 +432,146 @@
   "tail": "#1a3a2a",
   "comb": "#d8201e",
   "size": 1.2
+ },
+ "choir4": {
+  "skin": "#e8b48a",
+  "hair": {
+   "style": "afroPuffs",
+   "color": "#2a1a12"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "brows": "soft",
+   "nose": "button",
+   "eyeSize": 1.05,
+   "mouthWidth": 0.8,
+   "lashes": true
+  }
+ },
+ "choir5": {
+  "skin": "#a8704a",
+  "hair": {
+   "style": "fluffyBoy",
+   "color": "#3a2414"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "brows": "thick",
+   "nose": "curve",
+   "eyeSize": 0.9,
+   "eyeShape": "wide",
+   "mouthWidth": 1.0
+  }
+ },
+ "choir6": {
+  "skin": "#f4dcc4",
+  "hair": {
+   "style": "twinTails",
+   "color": "#1c1614"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "brows": "soft",
+   "nose": "dot",
+   "eyeSize": 1.0,
+   "eyeShape": "tall",
+   "mouthWidth": 0.85,
+   "lashes": true
+  }
+ },
+ "choir7": {
+  "skin": "#5a3420",
+  "hair": {
+   "style": "curly",
+   "color": "#1a1210"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "brows": "thick",
+   "nose": "dot",
+   "eyeSize": 0.95,
+   "lid": true,
+   "mouthWidth": 0.95
+  }
  }
 }
