@@ -30,3 +30,9 @@ no clipping, noise -72.5 dBFS. Raw mp3 kept in `vo_in/jarnathan_v4.mp3` (git-ign
 + `words_v1.json` (raw). speed_up_voice 1.12 / 0.18 -> `audio/narration.wav` + `words.json` (used): 133.8 s at 202 wpm,
 median pause 0.16 s, voice_check "no problems found". The aligner interpolated "Elm Row" (~0:37, 0.33 s each, plausible).
 Audio files are git-ignored: rebuild them from the mp3 with the commands above (align needs HF_HUB_DISABLE_XET=1 in the cloud).
+- **Reveal slowed (zaiyh, 2026-12-08: "move slower on the reveal").** `scripts/slow_section.py` (new) re-made the voice from
+  the raw read: words 310-346 ("At lunch, I unscrewed the back" to "my school.") at 1.0x with pauses capped at 0.4 s, the
+  rest at 1.12 / 0.18. Reveal 90.55-105.11 s = 14.6 s at 152 wpm (was 11.4 s at about 190 wpm); whole voice 138.1 s at
+  196 wpm; voice_check clean. The all-fast version is kept as `audio/narration_fast.wav` + `words_fast.json`.
+  Stage 5: the goo sequence now has about 14.6 s, not 9 s.
+  Rebuild: `python scripts/slow_section.py audio/narration_v1.wav words_v1.json audio/narration.wav words.json 310 346`.
