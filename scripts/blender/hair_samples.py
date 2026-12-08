@@ -1,0 +1,507 @@
+"""Blender hair samples (zaiyh, 2026-12-08: "make 2 girl and 2 boy hairstyles, but use Blender").
+
+Real strand hair (Blender hair curves, rendered in Cycles with the Principled Hair BSDF) on our blocky avatar:
+the head is the engine's rounded cylinder (r 0.6, 1.2 tall) and the body uses BODY_W = 0.82.
+Guide locks grow from the scalp with gravity and collide with the head and shoulders (the same rules as
+src/engine/avatar/flowHair.ts), then each guide gets a clump of child strands whose tips gather into points.
+
+Run (Blender as a Python module, see lab/lessons.md):
+  <venv>/bin/python scripts/blender/hair_samples.py [style ...]
+Writes out/blender/<style>.png and the 2x2 sheet out/blender/hair_blender.png.
+Maths is in the engine's head space (Y up, face +Z, character's left +X); Blender is Z up, so B = (x, -z, y).
+"""
+import math
+import os
+import random
+import sys
+
+import bpy
+from mathutils import Vector
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "out", "blender")
+BODY_W = 0.82
+PROF = [(0, 1.2), (0.32, 1.2), (0.48, 1.16), (0.57, 1.06), (0.6, 0.92), (0.6, 0.3), (0.59, 0.18), (0.52, 0.06), (0.36, 0), (0, 0)]
+ARC = [0.0]
+for i in range(1, len(PROF)):
+    ARC.append(ARC[-1] + math.dist(PROF[i - 1], PROF[i]))
+
+
+def seg_normal(i):  # outward normal of profile segment i (from PROF[i] to PROF[i+1])
+    (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+    L = math.hypot(r1 - r0, y1 - y0)
+    return (-(y1 - y0) / L, (r1 - r0) / L)
+
+
+def b(v):  # engine head space -> Blender
+    return Vector((v.x, -v.z, v.y))
+
+
+def surf(az, a, off=0.0):
+    """point and outward normal on the scalp: az degrees (0 = front), a = arc length from the crown centre"""
+    a = max(0.0, min(a, ARC[-2]))
+    i = max(k for k in range(len(ARC) - 1) if ARC[k] <= a)
+    i = min(i, len(PROF) - 2)
+    t = (a - ARC[i]) / (ARC[i + 1] - ARC[i])
+    r = PROF[i][0] + (PROF[i + 1][0] - PROF[i][0]) * t
+    y = PROF[i][1] + (PROF[i + 1][1] - PROF[i][1]) * t
+    n0 = seg_normal(i)
+    n1 = seg_normal(i + 1) if i + 1 < len(PROF) - 1 else n0
+    nr, ny = n0[0] + (n1[0] - n0[0]) * t, n0[1] + (n1[1] - n0[1]) * t
+    s, c = math.sin(math.radians(az)), math.cos(math.radians(az))
+    n = Vector((nr * s, ny, nr * c)).normalized()
+    return Vector((r * s, y, r * c)) + n * off, n
+
+
+def arc_at_side(y):  # arc length where the side of the head is at height y
+    for i in range(len(PROF) - 1):
+        (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+        if y1 <= y <= y0 and y0 != y1:
+            return ARC[i] + (ARC[i + 1] - ARC[i]) * (y0 - y) / (y0 - y1)
+    return ARC[-2]
+
+
+def r_head(y):
+    for i in range(3, len(PROF) - 1):
+        (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+        if y1 <= y <= y0:
+            return r0 + (r1 - r0) * (y0 - y) / (y0 - y1 or 1)
+    return 0.0
+
+
+def collide_head(p, m):
+    """push p out of the head (plus margin m); returns the push normal or None"""
+    rho = math.hypot(p.x, p.z)
+    if p.y < -m or p.y > 1.2 + m or rho > 0.6 + m:
+        return None
+    inside = 0 <= p.y <= 1.2 and rho <= r_head(p.y)
+    best = None
+    for i in range(len(PROF) - 1):
+        (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+        dr, dy = r1 - r0, y1 - y0
+        t = max(0.0, min(1.0, ((rho - r0) * dr + (p.y - y0) * dy) / (dr * dr + dy * dy)))
+        cr, cy = r0 + dr * t, y0 + dy * t
+        d = math.hypot(rho - cr, p.y - cy)
+        if best is None or d < best[0]:
+            best = (d, cr, cy, i)
+    d, cr, cy, i = best
+    if not inside and d >= m:
+        return None
+    nr, ny = seg_normal(i) if (inside or d < 1e-6) else ((rho - cr) / d, (p.y - cy) / d)
+    nr_, ny_ = cr + nr * m, cy + ny * m
+    ux, uz = (p.x / rho, p.z / rho) if rho > 1e-6 else (0.0, -1.0)
+    p.x, p.y, p.z = ux * max(nr_, 0.0), ny_, uz * max(nr_, 0.0)
+    return Vector((ux * nr, ny, uz * nr)).normalized()
+
+
+BX, BZ, TOP = 2 * BODY_W, 0.5 * BODY_W, 0.04
+
+
+def collide_body(p, m):
+    if p.y < TOP + m and abs(p.x) < BX + m and abs(p.z) < BZ + m:
+        pen = [TOP + m - p.y, BZ + m - p.z, p.z + BZ + m, BX + m - abs(p.x)]
+        k = pen.index(min(pen))
+        if k == 0:
+            p.y = TOP + m
+            return Vector((0, 1, 0))
+        if k == 1:
+            p.z = BZ + m
+            return Vector((0, 0, 1))
+        if k == 2:
+            p.z = -BZ - m
+            return Vector((0, 0, -1))
+        p.x = math.copysign(BX + m, p.x)
+        return Vector((math.copysign(1, p.x), 0, 0))
+    return None
+
+
+def in_face(p):
+    return p.z > 0.25 and abs(p.x) < 0.44 and 0.08 < p.y < 0.82
+
+
+def grow(root, n, want, L, seg, lift, grav, out, cover_face=False, fz=None):
+    """a guide lock from the scalp: start along `want` (laid on the scalp), then gravity, collisions and drape"""
+    t = want - n * want.dot(n)
+    if t.length < 1e-4:
+        t = Vector((0, -1, 0)) - n * (-n.y)
+    d = (t.normalized() + n * lift).normalized()
+    p = root.copy()
+    pts = [p.copy()]
+    ds = L / seg
+    for i in range(1, seg + 1):
+        d.y -= grav * ds * 1.6 * (0.4 + i / seg)
+        d.normalize()
+        prev = p.copy()
+        p += d * ds
+        m = out * min(1.0, 0.35 + (i / seg) * 2)
+        if p.y < 0.7:  # settle onto the chest or the back before the shoulders, so hair never piles up on top of them
+            side = fz if fz is not None else (1 if p.z > 0 else -1)
+            tz = side * (BZ + m + 0.01)
+            k = min(1.0, (0.7 - p.y) / 0.8) ** 2 * 0.35
+            if abs(p.x) < BX and (abs(p.z) > abs(tz) or p.y < 0.3 or side * p.z < abs(tz)):
+                p.z += (tz - p.z) * k
+                d = (p - prev).normalized()
+        if not cover_face and in_face(p):
+            break
+        for hit in (collide_head(p, m), collide_body(p, m)):
+            if hit is not None:
+                into = d.dot(hit)
+                if into < 0:
+                    d -= hit * into
+                if hit.y > 0.9 and p.y < 0.3:
+                    d.z += math.copysign(0.5, p.z if abs(p.z) > 1e-3 else -1)
+                d.normalize()
+        pts.append(p.copy())
+    return pts if len(pts) >= 3 else None
+
+
+def frames(pts, n0):
+    ts = [(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized() for i in range(len(pts))]
+    N = (n0 - ts[0] * n0.dot(ts[0])).normalized()
+    out = []
+    for t in ts:
+        N = (N - t * N.dot(t))
+        N = N.normalized() if N.length > 1e-6 else Vector((0, 1, 0))
+        out.append((t, N, t.cross(N)))
+    return out
+
+
+def wave_guide(pts, amp, wl, start_y=0.75, phase=0.0):
+    fr = frames(pts, Vector((0, 1, 0)))
+    s, res = 0.0, [pts[0].copy()]
+    for i in range(1, len(pts)):
+        s += (pts[i] - pts[i - 1]).length
+        ramp = max(0.0, min(1.0, (start_y - pts[i].y) / 0.4))
+        res.append(pts[i] + fr[i][2] * math.sin(s / wl * 2 * math.pi + phase) * amp * ramp)
+    return res
+
+
+# ---------------------------------------------------------------- styles
+def hairline(table, az):
+    a = abs(((az + 180) % 360) - 180)
+    for (a0, y0), (a1, y1) in zip(table, table[1:]):
+        if a0 <= a <= a1:
+            return y0 + (y1 - y0) * (a - a0) / (a1 - a0)
+    return table[-1][1]
+
+
+GIRL_LINE = [(0, 1.04), (30, 0.98), (60, 0.78), (90, 0.66), (130, 0.45), (180, 0.3)]
+BOY_LINE = [(0, 1.02), (30, 0.97), (55, 0.84), (90, 0.74), (130, 0.5), (180, 0.36)]
+
+
+def roots(rng, line, count, a_min=0.0):
+    res = []
+    while len(res) < count:
+        az, a = rng.uniform(-180, 180), rng.uniform(a_min, 1.4)
+        y = hairline(line, az)
+        if a > (arc_at_side(y) if y < 0.92 else a_for_top(y)):
+            continue
+        p, n = surf(az, a)
+        if rng.random() > max(math.hypot(p.x, p.z), 0.05) / 0.6:
+            continue
+        res.append((az, a, p, n))
+    return res
+
+
+def a_for_top(y):  # arc length where the rounded top edge is at height y (y above 0.92)
+    for i in range(0, 4):
+        (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+        if y1 <= y <= y0 and y0 != y1:
+            return ARC[i] + (ARC[i + 1] - ARC[i]) * (y0 - y) / (y0 - y1)
+    return ARC[1]
+
+
+def girl_long(rng, wavy):
+    guides = []
+    for az, a, p, n in roots(rng, GIRL_LINE, 420):
+        side = math.copysign(1, p.x) if abs(p.x) > 0.015 else rng.choice((-1, 1))
+        front = max(0.0, math.cos(math.radians(az)))
+        crown = max(0.0, 1 - a / 0.45)
+        want = Vector((side * (1.2 * front + 0.9 * front * crown + 0.5 * crown * (1 - front)), -1, -0.15 * (1 - front)))
+        L = 2.55 - 0.3 * front + rng.uniform(-0.08, 0.08)
+        fz = 1 if (front > 0.35 or (front > 0.1 and rng.random() < 0.5)) else -1
+        g = grow(p + n * 0.004, n, want, L, 30, 0.0, 1.9, 0.016 + rng.random() * 0.01, fz=fz)
+        if g:
+            if wavy:
+                g = wave_guide(g, 0.045 + rng.uniform(-0.01, 0.01), 0.62 * rng.uniform(0.85, 1.15), phase=rng.uniform(0, 6.28))
+            guides.append((g, n))
+    if wavy:  # curtain bangs: parted in the middle, sweeping out over the brows to the cheekbones
+        for k in range(40):
+            side = -1 if k % 2 else 1
+            az = side * rng.uniform(4, 38)
+            p, n = surf(az, a_for_top(hairline(GIRL_LINE, az)) - rng.uniform(0.02, 0.1))
+            g = grow(p + n * 0.004, n, Vector((side * 1.1, -1, 0.25)), 0.95 + rng.uniform(-0.08, 0.08), 18, 0.06, 1.4, 0.03, cover_face=True)
+            if g:
+                guides.append((wave_guide(g, 0.025, 0.5, 0.95, rng.uniform(0, 6.28)), n))
+    return guides
+
+
+def boy_fringe(rng):
+    """laid-down fluffy fringe: grows out from a crown whorl, the fringe lies on the forehead down to the brows"""
+    W, _ = surf(180, 0.3)
+    guides = []
+    for az, a, p, n in roots(rng, BOY_LINE, 520):
+        front = max(0.0, math.cos(math.radians(az)))
+        want = (p - W).normalized()
+        top = max(0.0, 1 - a / 0.75)
+        want.y -= 0.25 + 0.6 * (1 - top)
+        L = 0.3 + 0.32 * top + 0.12 * front + rng.uniform(-0.05, 0.05)
+        g = grow(p + n * 0.004, n, want, L, 12, 0.03 * front * top, 1.5, 0.01 + 0.01 * top)
+        if g:
+            guides.append((g, n))
+    return guides
+
+
+def boy_sweep(rng):
+    """side part on the character's left, the top swept across to the right with a little lift at the front"""
+    guides = []
+    for az, a, p, n in roots(rng, BOY_LINE, 520):
+        y = p.y
+        left = 35 < az < 150 and a > 0.25
+        front = max(0.0, math.cos(math.radians(az)))
+        if y < 0.95 and not left and abs(az) > 40:  # short sides and back
+            want, L, lift, out = Vector((0, -1, 0)), 0.22 + rng.uniform(-0.03, 0.03), 0.0, 0.008
+        elif left:
+            want, L, lift, out = Vector((1, -0.8, 0)), 0.3 + rng.uniform(-0.04, 0.04), 0.02, 0.01
+        else:
+            want = Vector((-1.0, -0.25, -0.35 + 0.5 * front))
+            L, lift, out = 0.55 + 0.12 * front + rng.uniform(-0.06, 0.06), 0.03 + 0.12 * front * (a < 0.45), 0.014
+        g = grow(p + n * 0.004, n, want, L, 12, lift, 1.45, out)
+        if g:
+            guides.append((g, n))
+    return guides
+
+
+STYLES = {
+    # name: (builder, colour root, colour tip, skin, shirt, children per guide, clump radius, tip gather, strand radius)
+    "girlSleekLong": (lambda r: girl_long(r, False), "#0f0d10", "#2a2430", "#c8906a", "#e8e4dc", 30, 0.05, 0.55, 0.0042),
+    "girlWavyCurtains": (lambda r: girl_long(r, True), "#5a2212", "#b5652e", "#f1c7a6", "#4a6a5a", 30, 0.05, 0.6, 0.0042),
+    "boyFluffyFringe": (boy_fringe, "#1c120c", "#3d2a1c", "#f1c7a6", "#3a3f4a", 20, 0.038, 0.8, 0.0048),
+    "boySidePart": (boy_sweep, "#7a5a2a", "#d9b56a", "#8a5a3a", "#7a2a2a", 20, 0.036, 0.75, 0.0048),
+}
+
+
+# ---------------------------------------------------------------- strands
+def children(rng, guides, per, R, gather, rad):
+    strands = []
+    for g, n0 in guides:
+        fr = frames(g, n0)
+        for c in range(per):
+            ang, rr = rng.uniform(0, 2 * math.pi), R * math.sqrt(rng.random())
+            u, v = math.cos(ang) * rr, math.sin(ang) * rr * 0.6
+            cut = len(g) if c < per * 0.4 else max(3, int(len(g) * rng.uniform(0.7, 1.0)))
+            pts = []
+            for i in range(cut):
+                t = i / (len(g) - 1)
+                f = 1 - gather * t ** 1.3
+                _, N, B = fr[i]
+                q = g[i] + B * (u * f) + N * (v * f) + Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))) * 0.002 * t
+                if q.y > -0.1 and math.hypot(q.x, q.z) < 0.7:
+                    collide_head(q, 0.004)
+                collide_body(q, 0.004)
+                pts.append(q)
+            radii = [rad * (1 - 0.7 * (i / (cut - 1)) ** 1.5) for i in range(cut)]
+            strands.append((pts, radii))
+    return strands
+
+
+# ---------------------------------------------------------------- scene
+def hexcol(h, a=1.0):
+    h = h.lstrip("#")
+    srgb = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in srgb]
+    return (*lin, a)
+
+
+def flat_mat(name, col, rough=0.6):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = hexcol(col)
+    bsdf.inputs["Roughness"].default_value = rough
+    return m
+
+
+def hair_mat(root, tip):
+    m = bpy.data.materials.new("hair")
+    m.use_nodes = True
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        if nd.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(nd)
+    out = next(nd for nd in nt.nodes if nd.type == "OUTPUT_MATERIAL")
+    info = nt.nodes.new("ShaderNodeHairInfo")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = hexcol(root)
+    ramp.color_ramp.elements[1].position = 0.85
+    ramp.color_ramp.elements[1].color = hexcol(tip)
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    mth = nt.nodes.new("ShaderNodeMath")
+    mth.operation = "MULTIPLY_ADD"
+    mth.inputs[1].default_value = 0.35
+    mth.inputs[2].default_value = 0.82
+    hb = nt.nodes.new("ShaderNodeBsdfHairPrincipled")
+    hb.parametrization = "COLOR"
+    hb.inputs["Roughness"].default_value = 0.32
+    hb.inputs["Radial Roughness"].default_value = 0.4
+    nt.links.new(info.outputs["Intercept"], ramp.inputs["Fac"])
+    nt.links.new(info.outputs["Random"], mth.inputs[0])
+    nt.links.new(ramp.outputs["Color"], hsv.inputs["Color"])
+    nt.links.new(mth.outputs[0], hsv.inputs["Value"])
+    nt.links.new(hsv.outputs["Color"], hb.inputs["Color"])
+    nt.links.new(hb.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def mesh_obj(name, verts, faces, mat, coll, smooth=True):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(b(Vector(v))) for v in verts], [], faces)
+    me.update()
+    if smooth:
+        me.shade_smooth()
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    return ob
+
+
+def head_mesh(skin, coll):
+    rings = []
+    a, steps = 0.0, 60
+    for k in range(steps + 1):
+        rings.append(surf(0, ARC[-2] * k / steps)[0])
+    verts, faces, S = [], [], 48
+    for p in rings:
+        r = math.hypot(p.x, p.z)
+        for j in range(S):
+            t = 2 * math.pi * j / S
+            verts.append((r * math.sin(t), p.y, r * math.cos(t)))
+    for k in range(steps):
+        for j in range(S):
+            faces.append((k * S + j, (k + 1) * S + j, (k + 1) * S + (j + 1) % S, k * S + (j + 1) % S))
+    mesh_obj("head", verts, faces, skin, coll)
+
+
+def scalp_mesh(line, col, coll):
+    """the scalp under the roots painted the hair's root colour, so no skin shows between strands"""
+    verts, faces, S, R = [], [], 96, 64
+    for j in range(S):
+        az = -180 + 360 * j / S
+        y = hairline(line, az)
+        amax = (arc_at_side(y) if y < 0.92 else a_for_top(y)) - 0.02
+        for k in range(R + 1):
+            verts.append(tuple(surf(az, amax * k / R, 0.005)[0]))
+    for j in range(S):
+        for k in range(R):
+            j2 = (j + 1) % S
+            faces.append((j * (R + 1) + k, j2 * (R + 1) + k, j2 * (R + 1) + k + 1, j * (R + 1) + k + 1))
+    mesh_obj("scalp", verts, faces, flat_mat("scalp", col, 0.9), coll)
+
+
+def box(name, c, size, mat, coll):
+    hx, hy, hz = (s / 2 for s in size)
+    vs = [(c[0] + sx * hx, c[1] + sy * hy, c[2] + sz * hz) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    mesh_obj(name, vs, fs, mat, coll, smooth=False)
+
+
+def blob(name, c, s, mat, coll):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12)
+    ob = bpy.context.active_object
+    for cl in ob.users_collection:
+        cl.objects.unlink(ob)
+    coll.objects.link(ob)
+    ob.location = b(Vector(c))
+    ob.scale = (s[0], s[2], s[1])
+    ob.data.materials.append(mat)
+    ob.data.shade_smooth()
+
+
+def face(coll):
+    white, black = flat_mat("eyeW", "#ffffff", 0.3), flat_mat("ink", "#111111", 0.4)
+    for sx in (-1, 1):
+        blob("eye", (sx * 0.2, 0.62, 0.585), (0.1, 0.12, 0.03), white, coll)
+        blob("pupil", (sx * 0.2, 0.6, 0.61), (0.045, 0.055, 0.015), black, coll)
+    blob("mouth", (0, 0.3, 0.592), (0.11, 0.04, 0.012), black, coll)
+
+
+def build(name, seed=7):
+    builder, root, tip, skin, shirt, per, R, gather, rad = STYLES[name]
+    rng = random.Random(seed)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    av = bpy.data.collections.new("avatar")
+    skin_m = flat_mat("skin", skin, 0.55)
+    head_mesh(skin_m, av)
+    face(av)
+    scalp_mesh(GIRL_LINE if name.startswith("girl") else BOY_LINE, root, av)
+    shirt_m = flat_mat("shirt", shirt, 0.8)
+    box("torso", (0, -0.96, 0), (2 * BODY_W, 2, BODY_W), shirt_m, av)
+    for sx in (-1, 1):
+        box("arm", (sx * 1.5 * BODY_W, -0.96, 0), (BODY_W * 0.98, 2, BODY_W), shirt_m, av)
+    strands = children(rng, builder(rng), per, R, gather, rad)
+    hc = bpy.data.hair_curves.new("hair")
+    hc.add_curves([len(s[0]) for s in strands])
+    hc.attributes["position"].data.foreach_set("vector", [c for s in strands for q in s[0] for c in b(q)])
+    rad_a = hc.attributes.get("radius") or hc.attributes.new("radius", "FLOAT", "POINT")
+    rad_a.data.foreach_set("value", [r for s in strands for r in s[1]])
+    hc.materials.append(hair_mat(root, tip))
+    av.objects.link(bpy.data.objects.new("hair", hc))
+    print(name, len(strands), "strands", file=sys.stderr)
+    # three views: front, three-quarter, back
+    for i, ang in enumerate((0, 40, 180)):
+        e = bpy.data.objects.new(f"view{i}", None)
+        e.instance_type, e.instance_collection = "COLLECTION", av
+        e.location = ((i - 1) * 3.5, 0, 0)
+        e.rotation_euler = (0, 0, math.radians(ang))
+        sc.collection.objects.link(e)
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    cam.data.type, cam.data.ortho_scale = "ORTHO", 9.6
+    cam.location, cam.rotation_euler = (0, -20, 0.1), (math.radians(90), 0, 0)
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy, sun.data.angle = 3.2, math.radians(8)
+    sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
+    sc.collection.objects.link(sun)
+    rim = bpy.data.objects.new("rim", bpy.data.lights.new("rim", "SUN"))
+    rim.data.energy = 1.2
+    rim.rotation_euler = (math.radians(-60), 0, math.radians(160))
+    sc.collection.objects.link(rim)
+    w = bpy.data.worlds.new("w")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = hexcol("#a9c1e0")
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.9
+    sc.world = w
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 40
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y = 1000, 340
+    sc.view_settings.view_transform = "Standard"
+    sc.render.filepath = os.path.join(OUT, f"{name}.png")
+    if os.environ.get("HAIR_ZOOM"):  # close-up of the crown of the front view, for checking
+        cam.data.ortho_scale, cam.location = 2.0, (-3.5, -20, 1.0)
+        sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples = 600, 400, 16
+        sc.render.filepath = os.path.join(OUT, "zoom.png")
+    bpy.ops.render.render(write_still=True)
+
+
+def sheet(names):
+    from PIL import Image, ImageDraw
+    ims = [Image.open(os.path.join(OUT, f"{n}.png")) for n in names]
+    W, H = ims[0].size
+    out = Image.new("RGB", (W, H * len(ims)), "white")
+    for i, (n, im) in enumerate(zip(names, ims)):
+        out.paste(im, (0, i * H))
+        ImageDraw.Draw(out).text((12, i * H + 10), n, fill=(20, 20, 30))
+    out.save(os.path.join(OUT, "hair_blender.png"))
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    names = [a for a in sys.argv[1:] if a in STYLES] or list(STYLES)
+    for n in names:
+        build(n)
+    if len(names) == len(STYLES):
+        sheet(list(STYLES))

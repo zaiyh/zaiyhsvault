@@ -515,3 +515,11 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Long girl hair compact (zaiyh, 2026-12-08, "too much volume, compact it in"):** partTop and longFall locks sit closer to
   the head (out about 0.015-0.026 instead of 0.03-0.05, no lift on the part), longWavy waves 0.065, bigCurls curls 0.075.
   Sample sheet: projects/_hairlab/longgirls.json.
+- **Blender hair (zaiyh, 2026-12-08, "make 2 girl and 2 boy hairstyles, use Blender"):** scripts/blender/hair_samples.py
+  grows real strand hair (Blender hair curves, Cycles, Principled Hair BSDF) on our blocky head and skinny body: guide locks
+  with the FlowHair rules, then 20-30 child strands per guide whose tips gather into clumps; about 10-14k strands, 15-40 s
+  a style on 4 CPUs. Styles: girlSleekLong, girlWavyCurtains, boyFluffyFringe, boySidePart; sheet out/blender/hair_blender.png.
+  Blender is not installed here: `python3 -m venv <scratchpad>/bl && <scratchpad>/bl/bin/pip install bpy==5.3.1 pillow`
+  (keep the venv in the scratchpad, it is large). Long hair must settle to the chest or back before y 0.7, or it piles
+  up on the shoulders; give each wave its own phase, or the back looks braided; a coarse scalp layer lets skin show at the crown.
+  HAIR_ZOOM=1 renders a close-up of the crown.
