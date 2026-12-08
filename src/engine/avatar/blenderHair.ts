@@ -113,7 +113,7 @@ export const blenderHairMesh = (style: string, color: string, tips?: string): TH
     g.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1));
-    if (d.scalp) g = withScalp(g, d.scalp, root);
+    if (d.scalp && d.scalp.cols > 0) g = withScalp(g, d.scalp, root);
     g.computeBoundingSphere();
     GEO.set(key, g);
   }

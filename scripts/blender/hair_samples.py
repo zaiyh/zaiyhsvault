@@ -325,6 +325,72 @@ def girl_hair(rng, L=2.55, part=0.0, wave=0.0, curl=0.0, fringe=None, tip_in=0.0
     return guides
 
 
+def boy_hair(rng, top, side, back, flow="whorl", lift=0.03, up=0.0, messy=0.0, grav=1.5, out=0.012, n=520,
+             region=None, clip_y=None, curl=0.0, line=None):
+    """short and medium hair: `top`, `side` and `back` lengths; the top combed by `flow` (whorl: out from the crown;
+    back: slicked back; side: swept to the character's right; forward); `up` stands the top up, `messy` scatters it,
+    `region(az, a, p)` keeps only some roots (a mohawk), `clip_y` cuts the top flat (a flat top)"""
+    line = line or BOY_LINE
+    W, _ = surf(180, 0.3)
+    guides = []
+    for az, a, p, nn in roots(rng, line, n):
+        if region and not region(az, a, p):  # outside a mohawk's strip: shaved
+            continue
+        shaved = False
+        front = max(0.0, math.cos(math.radians(az)))
+        backness = max(0.0, -math.cos(math.radians(az)))
+        topw = max(0.0, 1 - a / 0.75)
+        L = side + (top - side) * topw
+        if a > 0.75:
+            L += (back - side) * backness
+        if flow == "whorl":
+            want = (p - W).normalized()
+        elif flow == "back":
+            want = Vector((0, -0.2, -1))
+        elif flow == "up":
+            want = Vector((0, 1, 0)) if topw > 0.05 else Vector((0, -1, 0))
+        elif flow == "side":
+            want = Vector((-1, -0.25, 0.25 * front - 0.3 * backness))
+        else:
+            want = Vector((0, -0.2, 1))
+        # the sides comb down; at the front hairline a slicked-back, side or up style keeps its direction
+        want = want.lerp(Vector((0, -1, 0)), (1 - topw) * 0.85 * (1 - front if flow in ("back", "side", "up") else 1))
+        if messy:
+            want += Vector((rng.uniform(-1, 1), rng.uniform(-0.5, 0.5), rng.uniform(-1, 1))) * messy
+        lt = lift * topw + up * topw
+        if shaved:
+            want, L, lt = Vector((0, -1, 0)), 0.05, 0.0
+        g = grow(p + nn * 0.004, nn, want, L * rng.uniform(0.88, 1.1), max(8, min(28, int(L * 16))), lt,
+                 grav * (1 - 0.85 * min(1.0, up) * topw), out * (0.6 + topw))
+        if not g:
+            continue
+        if clip_y is not None:
+            g = [q for q in g if q.y <= clip_y and math.hypot(q.x, q.z) < 0.66] or g[:2]
+            if len(g) < 3:
+                continue
+        if curl:
+            g = curl_guide(g, curl, 0.16 * rng.uniform(0.85, 1.15), rng.uniform(0, 6.28), start_y=2)
+        guides.append((g, nn, clip_y))
+    return guides
+
+
+def flat_top(rng, top_y=1.56):
+    """a flat top: the top stands straight up and is cut level at `top_y`, with tight short sides"""
+    guides = []
+    for az, a, p, nn in roots(rng, BOY_LINE, 760):
+        if p.y > 0.86:
+            k = 1.0 + 0.06 * min(1.0, a / 0.6)
+            end = Vector((p.x * k, top_y + rng.uniform(-0.015, 0.015), p.z * k))
+            mid = p + nn * 0.05
+            pts = [p + nn * 0.004, mid] + [mid.lerp(end, t / 8) for t in range(1, 9)]
+            guides.append((pts, nn))
+        else:
+            g = grow(p + nn * 0.004, nn, Vector((0, -1, 0)), 0.07, 6, 0.0, 0.6, 0.002)
+            if g:
+                guides.append((g, nn))
+    return guides
+
+
 def boy_fringe(rng):
     """laid-down fluffy fringe: grows out from a crown whorl, the fringe lies on the forehead down to the brows"""
     W, _ = surf(180, 0.3)
@@ -374,10 +440,32 @@ STYLES = {
     "bigCurls": (lambda r: girl_hair(r, 2.3, curl=0.07), "#14100e", "#3a2a20", "#6a4030", "#4a7a5a", 30, 0.045, 0.45, 0.0042),
     "bob": (lambda r: girl_hair(r, 1.0, tip_in=0.6, fringe="full", end_y=0.12), "#1a1418", "#3a3038", "#f1c7a6", "#e8a0b0", 28, 0.045, 0.5, 0.0044),
     "curtains": (lambda r: girl_hair(r, 1.3, wave=0.02, layered=0.1, fringe="curtain", end_y=-0.45), "#6a4a28", "#b88a50", "#e0b090", "#4a5a7a", 28, 0.045, 0.55, 0.0044),
+    # batch 2 (2026-12-08): short and medium boy styles
+    "animeMessy": (lambda r: boy_hair(r, 0.62, 0.36, 0.42, lift=0.18, messy=0.55, grav=1.2, out=0.02), "#16161c", "#2f6bff", "#c8906a", "#e8e4dc", 20, 0.04, 0.9, 0.0048),
+    "messy": (lambda r: boy_hair(r, 0.5, 0.3, 0.34, lift=0.1, messy=0.45, out=0.016), "#4a3020", "#7a5a38", "#f1c7a6", "#5a7a4a", 20, 0.04, 0.8, 0.0048),
+    "spikyTop": (lambda r: boy_hair(r, 0.42, 0.16, 0.16, up=1.0, messy=0.2, grav=0.6, out=0.01), "#2a1a10", "#4a3020", "#8a5a3a", "#3a5a8a", 18, 0.035, 0.95, 0.0048),
+    "quiff": (lambda r: boy_hair(r, 0.62, 0.16, 0.18, flow="back", up=0.55, grav=1.0, out=0.01), "#3a2414", "#6a4a2a", "#f1c7a6", "#2a2d36", 20, 0.035, 0.75, 0.0048),
+    "slickBack": (lambda r: boy_hair(r, 0.62, 0.2, 0.24, flow="back", lift=0.0, grav=1.8, out=0.004), "#121014", "#2a2630", "#e0b090", "#3a3f4a", 22, 0.03, 0.5, 0.0044),
+    "swoop": (lambda r: boy_hair(r, 0.72, 0.24, 0.26, flow="side", lift=0.08, grav=1.4, out=0.012), "#5a3a1c", "#9a6a34", "#f1c7a6", "#7a4a8a", 20, 0.04, 0.75, 0.0048),
+    "tufts": (lambda r: boy_hair(r, 0.34, 0.2, 0.2, lift=0.12, messy=0.35, grav=1.0, out=0.012), "#2a1a10", "#5a3a20", "#6a4030", "#c87a2a", 16, 0.05, 0.95, 0.005),
+    "buzz": (lambda r: boy_hair(r, 0.07, 0.05, 0.05, flow="forward", lift=0.0, grav=0.6, out=0.002, n=900), "#1a1410", "#2a2018", "#8a5a3a", "#4a6a8a", 14, 0.03, 0.3, 0.0042),
+    "flatTop": (flat_top, "#141010", "#2a2020", "#6a4030", "#c8b060", 18, 0.03, 0.2, 0.0048),
+    "mohawk": (lambda r: boy_hair(r, 0.7, 0.05, 0.05, flow="up", up=0.7, messy=0.05, grav=0.25, out=0.004, n=3200, region=lambda az, a, p: abs(p.x) < 0.15 and (a < 0.75 or p.z < 0)), "#7a1a44", "#d03a7a", "#f1c7a6", "#2a2d36", 26, 0.03, 0.85, 0.0048),
+    "mullet": (lambda r: boy_hair(r, 0.4, 0.28, 1.35, lift=0.06, messy=0.15, out=0.012), "#6a4422", "#a87a40", "#f1c7a6", "#3a6a7a", 22, 0.04, 0.7, 0.0046),
+    "wolfCut": (lambda r: boy_hair(r, 0.58, 0.5, 0.85, lift=0.16, messy=0.35, grav=1.3, out=0.018), "#2a1a12", "#5a3a24", "#e0b090", "#6a6a6a", 22, 0.045, 0.85, 0.0046),
+    "wolfLong": (lambda r: boy_hair(r, 0.75, 1.0, 1.55, lift=0.22, messy=0.3, grav=1.4, out=0.02), "#d8b870", "#f0dca0", "#8a5a3a", "#4a5a7a", 24, 0.045, 0.8, 0.0046),
+    "pixie": (lambda r: boy_hair(r, 0.62, 0.22, 0.2, flow="side", lift=0.05, messy=0.1, grav=1.5, out=0.01, line=BOY_LINE), "#7a2a4a", "#b85a7a", "#f1c7a6", "#e8e4dc", 22, 0.035, 0.75, 0.0042),
+    "curly": (lambda r: boy_hair(r, 0.42, 0.26, 0.28, lift=0.12, grav=0.9, out=0.03, curl=0.05), "#1a120c", "#3a2a1c", "#6a4030", "#e0a040", 18, 0.04, 0.5, 0.0048),
 }
 # the engine's style name each Blender style replaces (avatars with that hair.style load public/hair/<name>.bin)
 ENGINE = {"girlSleekLong": "sleekLong", "girlWavyCurtains": "summerWaves", "boyFluffyFringe": "fluffyBoy", "boySidePart": "sidePart"}
 HAIR_DIR = os.path.join(ROOT, "public", "hair")
+NO_SCALP = {"mohawk"}  # the shaved sides show skin
+GIRLS = {"girlSleekLong", "girlWavyCurtains", "long", "longWavy", "wavyBangs", "bigCurls", "bob", "curtains"}  # scalp: GIRL_LINE
+
+
+def line_of(name):
+    return GIRL_LINE if name in GIRLS else BOY_LINE
 
 
 def export_engine(name, guides, per, R, gather, rad, seed, line):
@@ -406,7 +494,7 @@ def export_engine(name, guides, per, R, gather, rad, seed, line):
         fh.write(bytes(rads) + bytes(shade))
         if fh.tell() % 2:
             fh.write(b"\0")
-        S, Rr = 72, 40
+        S, Rr = (0, 0) if name in NO_SCALP else (72, 40)
         sg = scalp_grid(line, S, Rr, 0.008)
         fh.write(struct.pack("<HH", S, Rr + 1))
         fh.write(struct.pack(f"<{len(sg) * 3}h", *[round(c * 8000) for v in sg for c in v]))
@@ -419,7 +507,9 @@ def export_engine(name, guides, per, R, gather, rad, seed, line):
 # ---------------------------------------------------------------- strands
 def children(rng, guides, per, R, gather, rad):
     strands = []
-    for g, n0 in guides:
+    for entry in guides:
+        g, n0 = entry[0], entry[1]
+        clip = entry[2] if len(entry) > 2 else None  # a flat top: child strands are cut at the same height
         fr = frames(g, n0)
         for c in range(per):
             ang, rr = rng.uniform(0, 2 * math.pi), R * math.sqrt(rng.random())
@@ -436,7 +526,12 @@ def children(rng, guides, per, R, gather, rad):
                 # the body: slide to the guide's own side (chest or back), never up onto the shoulder, so no ridge forms
                 if q.y < TOP + 0.004 and abs(q.x) < BX and abs(q.z) < BZ + 0.004:
                     q.z = math.copysign(BZ + 0.004, g[i].z if abs(g[i].z) > 1e-3 else q.z)
+                if clip is not None and q.y > clip:
+                    break
                 pts.append(q)
+            if len(pts) < 3:
+                continue
+            cut = len(pts)
             radii = [rad * (1 - 0.7 * (i / (cut - 1)) ** 1.5) for i in range(cut)]
             strands.append((pts, radii))
     return strands
@@ -577,7 +672,8 @@ def build(name, seed=7):
     skin_m = flat_mat("skin", skin, 0.55)
     head_mesh(skin_m, av)
     face(av)
-    scalp_mesh(GIRL_LINE if name.startswith("girl") else BOY_LINE, root, av)
+    if name not in NO_SCALP:
+        scalp_mesh(line_of(name), root, av)
     shirt_m = flat_mat("shirt", shirt, 0.8)
     box("torso", (0, -0.96, 0), (2 * BODY_W, 2, BODY_W), shirt_m, av)
     for sx in (-1, 1):
@@ -585,7 +681,7 @@ def build(name, seed=7):
     guides = builder(rng)
     strands = children(rng, guides, per, R, gather, rad)
     if True:  # every style goes to the engine
-        export_engine(name, guides, per, R, gather, rad, seed, GIRL_LINE if name.startswith("girl") else BOY_LINE)
+        export_engine(name, guides, per, R, gather, rad, seed, line_of(name))
     if os.environ.get("HAIR_EXPORT_ONLY"):
         return
     hc = bpy.data.hair_curves.new("hair")
