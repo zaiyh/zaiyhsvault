@@ -565,3 +565,5 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   projected onto the scalp (`to_scalp`), not just pushed out; combed or braided clumps need depth about 0.2-0.5.
 - **Crowds keep simple hair (zaiyh, 2026-12-08):** "keep the crowd's hair blocky": crowds do not get the Blender strands;
   they keep the engine's light crowd hair (crowdHairGeometry), so crowd scenes stay fast.
+- **Mix must not crackle** (zaiyh, liars-blue: 'less clippy'): mix_audio.py uses a look-ahead limiter on the effects
+  bus and the master (no tanh waveshaping), and fades every one-shot 3 ms in / 25 ms out. Music dead-stops: 0.1 s, not 0.02.

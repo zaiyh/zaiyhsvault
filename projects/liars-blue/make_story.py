@@ -362,7 +362,7 @@ X("behind", {"type": WR + "riser_11", "word": 224, "lead": 0.83, "gain": 4})
 SIG("earsblue", 241, -4); X("earsblue", {"type": WR + "riser_10", "word": 241, "lead": 2.0, "gain": 5})
 # the plug: music cut dead on "Click!", back with Grandma waking pink
 X("plug", {"type": "whoosh_quick", "word": 245, "gain": -8})
-X("click", {"type": "click", "word": 248, "gain": 2}); BED("click", -99, 0.02, word=248); BED("woke", 0, 0.5)
+X("click", {"type": "click", "word": 248, "gain": 2}); BED("click", -99, 0.12, word=248); BED("woke", 0, 0.5)
 X("woke", {"type": "yawn", "at": 4, "gain": -8}); X("pancakes", {"type": "pan_sizzle", "word": 254, "gain": -10})
 X("fixed", {"type": "pop_b", "word": 259, "gain": -6})
 # the assembly: dread building into the humiliation
@@ -378,7 +378,7 @@ X("goo", {"type": "goo_squelch", "at": 6, "gain": -10}); X("goo", {"type": "drip
 X("taped", {"type": "pop_soft", "word": 336, "gain": -4}); X("names", {"type": "pop_c", "word": 337, "gain": -6})
 X("grandmaline", {"type": WR + "riser_10", "word": 341, "lead": 2.0, "gain": 5})
 # "my school": short-tail riser, music out, back gently on "Grandma was never the liar"
-X("myschool", {"type": WR + "riser_11", "word": 346, "lead": 0.83, "gain": 6}); BED("myschool", -99, 0.02, word=346)
+X("myschool", {"type": WR + "riser_11", "word": 346, "lead": 0.83, "gain": 6}); BED("myschool", -99, 0.12, word=346)
 DUR("elmrow", "wind_soft", -10); BED("neverliar", -6, 1.5)
 X("second", {"type": "pop_b", "word": 368, "gain": -6}); X("nodrop2", {"type": "pop_soft", "word": 381, "gain": -6})
 # the plan

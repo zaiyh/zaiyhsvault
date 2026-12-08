@@ -84,14 +84,28 @@ if a.sounds:
             f = min(d // 2, int(0.04 * SR)); w[:f] *= np.linspace(0, 1, f); w[-f:] *= np.linspace(1, 0, f)
         else:
             c = clip(s["type"]); w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
+            fi, fo = min(len(w) // 4, int(0.003 * SR)), min(len(w) // 4, int(0.025 * SR))   # no click where a clip starts or is cut off
+            w = w.copy(); w[:fi] *= np.linspace(0, 1, fi); w[len(w) - fo:] *= np.linspace(1, 0, fo)
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
         if s.get("duck"):                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
             d = len(w); r = min(d // 2, int(0.08 * SR)); dip = np.full(d, 10 ** (-abs(s["duck"]) / 20), np.float32)
             dip[:r] = np.linspace(1, dip[0], r); dip[-r:] = np.linspace(dip[0], 1, r); bed[i0:i0 + d] *= dip
-fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed instead of pulling the whole mix down
+def limit(x, ceiling, smooth=0.03):
+    """Smooth look-ahead limiter: turns the level down around a peak instead of bending the wave (which crackles).
+    Gain is worked out per 1 ms block: hold the lowest needed gain over 2*smooth, then average over smooth, so the dip
+    is already complete when the peak arrives and eases back up over ~smooth seconds."""
+    B = SR // 1000; m = -(-len(x) // B)
+    pk = np.pad(np.abs(x), (0, m * B - len(x))).reshape(m, B).max(1)
+    need = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
+    W = max(1, int(smooth * 1000)); held = np.lib.stride_tricks.sliding_window_view(np.pad(need, (W, W), constant_values=1.0), 2 * W + 1).min(1)
+    cs = np.cumsum(np.pad(held, (W // 2 + 1, W // 2), constant_values=1.0)); avg = (cs[W:] - cs[:-W]) / W
+    g = np.interp(np.arange(len(x)) / B, np.arange(m) + 0.5, avg[:m]).astype(np.float32)
+    return x * np.minimum(g, 1.0)
+
+fx = limit(fx, 0.45)                                  # loud or stacked effects are turned down, not squashed into distortion
 mix = voice + bed + fx
-over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level
-mix[over] = np.sign(mix[over]) * (0.7 + 0.14 * np.tanh((np.abs(mix[over]) - 0.7) / 0.14))   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
+mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
+assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling
 with wave.open(a.out, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")

@@ -138,3 +138,6 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - Downloads (zaiyh OK'd): kept goo_squelch (inside, goo), pan_sizzle (pancakes), crowd_gasp (Bluer, Bluest), radio_tune
   (radio). Rejected: 'screwdriver' (a person saying the word) and 'tv_hum' (CB-radio blips); town_murmur search got 403.
   wheel_spin and night_market stay as stand-ins. Remix: 141 sounds.
+- Smoother mix (zaiyh: 'more smooth and less clippy'): mix_audio.py now limits instead of bending the wave (tanh on
+  the effects bus and a soft clip on the master both crackled): 132k samples (2.75 s) had been bent, flattened runs
+  28,263 -> 204. One-shots get 3 ms / 25 ms fades. Music cuts on 'Click!' and 'my school' soften from 0.02 to 0.12 s.
