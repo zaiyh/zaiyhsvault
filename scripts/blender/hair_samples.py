@@ -128,18 +128,24 @@ def grow(root, n, want, L, seg, lift, grav, out, cover_face=False, fz=None):
     p = root.copy()
     pts = [p.copy()]
     ds = L / seg
+    z0 = y0 = None
     for i in range(1, seg + 1):
         d.y -= grav * ds * 1.6 * (0.4 + i / seg)
         d.normalize()
         prev = p.copy()
         p += d * ds
         m = out * min(1.0, 0.35 + (i / seg) * 2)
-        if p.y < 0.7:  # settle onto the chest or the back before the shoulders, so hair never piles up on top of them
+        if p.y < 0.9 and abs(p.x) < BX:  # settle onto the chest or the back on smooth S-curves
             side = fz if fz is not None else (1 if p.z > 0 else -1)
-            tz = side * (BZ + m + 0.01)
-            k = min(1.0, (0.7 - p.y) / 0.8) ** 2 * 0.35
-            if abs(p.x) < BX and (abs(p.z) > abs(tz) or p.y < 0.3 or side * p.z < abs(tz)):
-                p.z += (tz - p.z) * k
+            if z0 is None:
+                z0, y0 = p.z, p.y
+            if side * z0 > BZ + 0.1:  # hanging behind the back (or in front): ease in gently, never touching the body
+                tz, y1 = side * (BZ + 0.1), -0.9
+            else:  # over the shoulder: move to the chest or the back before reaching it
+                tz, y1 = side * (BZ + out + 0.012), 0.12
+            if side * z0 > side * tz or y1 > 0:
+                u = min(1.0, max(0.0, (y0 - p.y) / max(0.35, y0 - y1)))
+                p.z = z0 + (tz - z0) * u * u * (3 - 2 * u)
                 d = (p - prev).normalized()
         if not cover_face and in_face(p):
             break
@@ -185,7 +191,7 @@ def hairline(table, az):
     return table[-1][1]
 
 
-GIRL_LINE = [(0, 1.04), (30, 0.98), (60, 0.78), (90, 0.66), (130, 0.45), (180, 0.3)]
+GIRL_LINE = [(0, 1.04), (30, 0.98), (60, 0.78), (90, 0.66), (130, 0.5), (180, 0.38)]
 BOY_LINE = [(0, 1.02), (30, 0.97), (55, 0.84), (90, 0.74), (130, 0.5), (180, 0.36)]
 
 
@@ -217,7 +223,7 @@ def girl_long(rng, wavy):
         side = math.copysign(1, p.x) if abs(p.x) > 0.015 else rng.choice((-1, 1))
         front = max(0.0, math.cos(math.radians(az)))
         crown = max(0.0, 1 - a / 0.45)
-        want = Vector((side * (1.2 * front + 0.9 * front * crown + 0.5 * crown * (1 - front)), -1, -0.15 * (1 - front)))
+        want = Vector((side * (1.2 * front + 0.9 * front * crown + 0.5 * crown * (1 - front) * (abs(az) < 115)), -1, -0.15 * (1 - front)))
         L = 2.55 - 0.3 * front + rng.uniform(-0.08, 0.08)
         fz = 1 if (front > 0.35 or (front > 0.1 and rng.random() < 0.5)) else -1
         g = grow(p + n * 0.004, n, want, L, 30, 0.0, 1.9, 0.016 + rng.random() * 0.01, fz=fz)
@@ -262,11 +268,11 @@ def boy_sweep(rng):
         if y < 0.95 and not left and abs(az) > 40:  # short sides and back
             want, L, lift, out = Vector((0, -1, 0)), 0.22 + rng.uniform(-0.03, 0.03), 0.0, 0.008
         elif left:
-            want, L, lift, out = Vector((1, -0.8, 0)), 0.3 + rng.uniform(-0.04, 0.04), 0.02, 0.01
+            want, L, lift, out = Vector((0.55, -1, 0)), 0.28 + rng.uniform(-0.04, 0.04), 0.0, 0.008
         else:
             want = Vector((-1.0, -0.25, -0.35 + 0.5 * front))
-            L, lift, out = 0.55 + 0.12 * front + rng.uniform(-0.06, 0.06), 0.03 + 0.12 * front * (a < 0.45), 0.014
-        g = grow(p + n * 0.004, n, want, L, 12, lift, 1.45, out)
+            L, lift, out = 0.45 + 0.1 * front + rng.uniform(-0.05, 0.05), 0.02 + 0.1 * front * (a < 0.45), 0.01
+        g = grow(p + n * 0.004, n, want, L, 12, lift, 1.85, out)
         if g:
             guides.append((g, n))
     return guides
@@ -298,7 +304,9 @@ def children(rng, guides, per, R, gather, rad):
                 q = g[i] + B * (u * f) + N * (v * f) + Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))) * 0.002 * t
                 if q.y > -0.1 and math.hypot(q.x, q.z) < 0.7:
                     collide_head(q, 0.004)
-                collide_body(q, 0.004)
+                # the body: slide to the guide's own side (chest or back), never up onto the shoulder, so no ridge forms
+                if q.y < TOP + 0.004 and abs(q.x) < BX and abs(q.z) < BZ + 0.004:
+                    q.z = math.copysign(BZ + 0.004, g[i].z if abs(g[i].z) > 1e-3 else q.z)
                 pts.append(q)
             radii = [rad * (1 - 0.7 * (i / (cut - 1)) ** 1.5) for i in range(cut)]
             strands.append((pts, radii))
@@ -481,7 +489,8 @@ def build(name, seed=7):
     sc.view_settings.view_transform = "Standard"
     sc.render.filepath = os.path.join(OUT, f"{name}.png")
     if os.environ.get("HAIR_ZOOM"):  # close-up of the crown of the front view, for checking
-        cam.data.ortho_scale, cam.location = 2.0, (-3.5, -20, 1.0)
+        back = os.environ["HAIR_ZOOM"] == "back"  # HAIR_ZOOM=back: the shoulders of the back view
+        cam.data.ortho_scale, cam.location = (2.6, (3.5, -20, 0.2)) if back else (2.0, (-3.5, -20, 1.0))
         sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples = 600, 400, 16
         sc.render.filepath = os.path.join(OUT, "zoom.png")
     bpy.ops.render.render(write_still=True)

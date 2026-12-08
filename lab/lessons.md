@@ -520,6 +520,7 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   with the FlowHair rules, then 20-30 child strands per guide whose tips gather into clumps; about 10-14k strands, 15-40 s
   a style on 4 CPUs. Styles: girlSleekLong, girlWavyCurtains, boyFluffyFringe, boySidePart; sheet out/blender/hair_blender.png.
   Blender is not installed here: `python3 -m venv <scratchpad>/bl && <scratchpad>/bl/bin/pip install bpy==5.3.1 pillow`
-  (keep the venv in the scratchpad, it is large). Long hair must settle to the chest or back before y 0.7, or it piles
-  up on the shoulders; give each wave its own phase, or the back looks braided; a coarse scalp layer lets skin show at the crown.
+  (keep the venv in the scratchpad, it is large). Long hair over the shoulders moves to the chest or back on an S-curve that
+  ends above them, or it piles up; hair already hanging behind the back only eases in gently (to half the body depth + 0.1,
+  finishing well below the shoulders), or it creases into a dark band at shoulder height; give each wave its own phase, or the back looks braided; a coarse scalp layer lets skin show at the crown.
   HAIR_ZOOM=1 renders a close-up of the crown.
