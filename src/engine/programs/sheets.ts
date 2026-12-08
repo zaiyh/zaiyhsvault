@@ -85,3 +85,24 @@ programs.add("sheet.portrait", (e, props) => {
   const turn = Number(props.turn ?? 0);
   return (frame) => avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * turn)));
 });
+
+// added 2026-12-08 (flowing hair): head-and-shoulders close-ups to judge hair. One column per character, one row per
+// view angle (props.angles, default front, three-quarter and back); props.cast as for the other sheets.
+programs.add("sheet.hair", (e, props) => {
+  dayRig(e.scene, 30);
+  const cast = castOf(props), ids = Object.keys(cast), angles = (props.angles ?? [0, 40, 180]) as number[];
+  const dx = 4.3, dy = 3.4, R = angles.length;
+  // legs hidden: each row is a head over a torso (3.2 tall); the lowest torso stands on the ground
+  angles.forEach((ang, r) => ids.forEach((id, i) => {
+    const a = makeFigure(cast[id], "neutralTalk");
+    if ("hideLegs" in a) a.hideLegs();
+    a.root.position.set((i - (ids.length - 1) / 2) * dx, -2 + (R - 1 - r) * dy, 0);
+    a.root.rotation.y = THREE.MathUtils.degToRad(ang);
+    e.scene.add(a.root);
+  }));
+  e.camera.fov = 24; e.camera.updateProjectionMatrix();
+  const top = -2 + (R - 1) * dy + 5.4, w = ids.length * dx, cy = top / 2;
+  const t = Math.tan((12 * Math.PI) / 180), dist = Math.max(top / (2 * t), w / (2 * t * (e.width / e.height))) * 1.04;
+  e.camera.position.set(0, cy, dist); e.camera.lookAt(0, cy, 0);
+  return () => {};
+});

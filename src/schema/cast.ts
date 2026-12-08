@@ -12,7 +12,11 @@ export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun
   // added 2026-12-04 (shadows): a felt hat with a brim bent down on one side (colour = the hat)
   "bentBrimHat",
   // added 2026-12-03 (video 5): short spiky top with long layers down the back; a high ponytail with a scrunchie and a swoop fringe
-  "mullet", "highPony"] as const;
+  "mullet", "highPony",
+  // added 2026-12-08: flowing hair built from many smooth tapered locks (src/engine/avatar/flowStyles.ts), modelled on licensed marketplace hair
+  "fluffyBoy", "animeMessy", "wolfLong", "summerWaves", "wavyBangs", "wispyBun", "curlyPigtails",
+  // hats over flowing hair (2026-12-08): a baseball cap; a beanie with cat ears (`hat` colours them)
+  "y2kCap", "catEarHat"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -232,7 +236,9 @@ const jewelry = z.object({
 
 export const characterDef = z.object({
   skin: hex,
-  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
+  /** tips: a second colour the locks fade into at their ends (flowing styles only, e.g. black with blue tips) */
+  /** hat: the colour of the cap or beanie for y2kCap and catEarHat */
+  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, tips: hex.optional(), hat: hex.optional() }).strict(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
