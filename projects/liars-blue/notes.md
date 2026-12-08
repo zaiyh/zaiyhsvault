@@ -124,3 +124,14 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
   -> `audio/narration.wav` (mono 48 kHz, 105.3 s, both git-ignored). voice_check: no problems (257 wpm, pauses 0.17 s,
   peak -0.3 dBFS). Its length matches words.json (last word ends 105.10 s); the aligner was not re-run.
 - Sounds are not placed yet (stage 6); the story's audio is `audio/liars-blue.wav`, made at stage 6 from the voice.
+
+## Stage 6 sounds (2026-12-08, storyboard approved by zaiyh)
+- Sound block in make_story.py: 138 sounds + 9 music-level (bed) changes. Warrior risers on the hook (riser_05 +10) and
+  every shock (drop stamped, turning blue asleep, ears blue, the TV behind the snoring, face blue, goo, Grandma's line,
+  'my school' with short-tail riser_11, walked out blue). Signature 'someone turns blue' sound = bell_pop (nose/ears/all,
+  hands, face, the mayor blue/bluer/bluest; louder each time). Music = the Undertale cover (zaiyh's pick in gnomes),
+  cut dead on 'Click!' (back on Grandma waking), cut on 'But I wasn't looking' (back low at the unscrew), cut on 'my
+  school' (back on 'Grandma was never the liar'). kids_laugh on the classroom laugh and on 'Bluest'; yay on 'the right one'.
+- Mix: public/audio/liars-blue.wav (105.1 s, bed 7 dB under the voice).
+- Asked zaiyh before downloading sfx_wanted.json (tv hum, goo squelch, sizzle, crowd gasp, radio dial, screwdriver,
+  town murmur); until then night_market stands in for the town bustle and wheel_spin for the screwdriver.

@@ -332,6 +332,68 @@ k.energy(skip={"town", "window", "banner", "freetv", "assembly", "laughed", "elm
                "hatch", "goo", "taped", "names", "grandmaline", "bottom", "prizetv", "asleep", "hid", "inthistown", "blueberry", "pink"})
 
 # sitting in a chair is meant to touch the chair; the narrator handles the tape recorder, the table and the plug
+# ================================================================ sound and music (stage 6; music = "bed" level changes)
+X = k.add_sfx
+BED = lambda shot, level, fade, **at: X(shot, {"type": "bed", "level": level, "fade": fade, **(at or {"at": 0})})
+DUR = lambda shot, t, g: X(shot, {"type": t, "at": 0, "dur": "shot", "gain": g})
+SIG = lambda shot, word, g=-6: X(shot, {"type": "bell_pop", "word": word, "gain": g})   # signature: someone turns blue
+WR = "warrior_risers/"   # lead = peak_s from sfx/warrior_risers/peaks.json, so each peaks on its word
+# hook and the rule
+X("hook", {"type": WR + "riser_05", "at": 0, "gain": 10})
+SIG("patch", 20, -4); X("blueberry", {"type": "pop_c", "word": 29, "gain": -6})
+for s in ("town", "blueberry", "banner", "nodrop"): DUR(s, "night_market", -20)   # town bustle, far under
+DUR("six", "clock_tick", -6)
+SIG("nose", 40, -10); SIG("ears", 43, -8); SIG("allofher", 45, -4)
+X("callme", {"type": "kids_laugh", "at": 0, "gain": -10}); SIG("goblue", 64, -8)
+X("fixjunk", {"type": "wheel_spin", "word": 76, "gain": -10}); X("noswitch", {"type": "click", "word": 90, "gain": -4})
+for s in ("six", "callme", "me", "banner", "classtv", "pressed", "woke", "desk", "glowed"): X(s, {"type": "transition", "at": 0, "gain": -6})
+# the mayor and his TVs
+DUR("window", "wind_soft", -10); X("banner", {"type": "sail_flap", "at": 4, "gain": -10})
+X("nodrop", {"type": "pop_b", "word": 122, "gain": -6}); X("freetv", {"type": "pop_c", "word": 128, "gain": -6})
+X("dropback", {"type": "camera_shutter", "word": 146}); X("dropback", {"type": WR + "riser_09", "word": 146, "lead": 1.37, "gain": 0})
+X("listenersdo", {"type": "pop_soft", "word": 160, "gain": -4})
+X("pink", {"type": "slide_whistle", "word": 180, "gain": -10})
+# the night she turned blue asleep
+X("asleep", {"type": "snore", "word": 190, "gain": -4}); X("turning", {"type": "snore", "at": 0, "gain": -12})
+SIG("turning", 193, -4); X("turning", {"type": WR + "riser_04", "word": 193, "lead": 2.09, "gain": 3})
+X("hid", {"type": "whoosh_quick", "word": 206, "gain": -8})
+X("pressed", {"type": "click", "word": 213}); X("snoring", {"type": "snore", "at": 2, "gain": -6}); X("snoring", {"type": "snore", "at": 20, "gain": -10})
+X("behind", {"type": WR + "riser_11", "word": 224, "lead": 0.83, "gain": 4})
+SIG("earsblue", 241, -4); X("earsblue", {"type": WR + "riser_10", "word": 241, "lead": 2.0, "gain": 5})
+# the plug: music cut dead on "Click!", back with Grandma waking pink
+X("plug", {"type": "whoosh_quick", "word": 245, "gain": -8})
+X("click", {"type": "click", "word": 248, "gain": 2}); BED("click", -99, 0.02, word=248); BED("woke", 0, 0.5)
+X("woke", {"type": "yawn", "at": 4, "gain": -8}); X("pancakes", {"type": "pop_c", "word": 254, "gain": -8})
+X("fixed", {"type": "pop_b", "word": 259, "gain": -6})
+# the assembly: dread building into the humiliation
+X("assembly", {"type": "riser_fear", "word": 261, "gain": -8})
+SIG("hands", 281, -2); SIG("face", 284, -2); X("face", {"type": WR + "riser_04", "word": 284, "lead": 2.09, "gain": 5})
+X("laughed", {"type": "kids_laugh", "at": 0, "gain": -2}); X("teacher", {"type": "kids_laugh", "at": 0, "gain": -10})
+# the investigation: silence on "But I wasn't looking", music back low for the hatch
+BED("notlooking", -99, 0.3); X("corner", {"type": "camera_shutter", "word": 309}); BED("unscrew", -6, 1.0)
+X("unscrew", {"type": "wheel_spin", "word": 313, "gain": -6})
+X("hatch", {"type": "lantern_creak", "word": 322, "gain": -4}); X("hatch", {"type": "click", "word": 322, "gain": -6})
+X("inside", {"type": WR + "riser_09", "word": 325, "lead": 1.37, "gain": 4}); X("inside", {"type": "drip", "word": 325, "gain": -6})
+X("goo", {"type": "drip", "at": 6, "gain": -10}); X("goo", {"type": "drip", "at": 30, "gain": -12})
+X("taped", {"type": "pop_soft", "word": 336, "gain": -4}); X("names", {"type": "pop_c", "word": 337, "gain": -6})
+X("grandmaline", {"type": WR + "riser_10", "word": 341, "lead": 2.0, "gain": 5})
+# "my school": short-tail riser, music out, back gently on "Grandma was never the liar"
+X("myschool", {"type": WR + "riser_11", "word": 346, "lead": 0.83, "gain": 6}); BED("myschool", -99, 0.02, word=346)
+DUR("elmrow", "wind_soft", -10); BED("neverliar", -6, 1.5)
+X("second", {"type": "pop_b", "word": 368, "gain": -6}); X("nodrop2", {"type": "pop_soft", "word": 381, "gain": -6})
+# the plan
+BED("gavehim", 0, 0.3); X("bow", {"type": "pop_c", "word": 393, "gain": -4}); X("bow", {"type": "whoosh_quick", "word": 391, "gain": -10})
+X("desk", {"type": "build_place", "word": 399, "gain": -8}); X("thanks", {"type": "pop_soft_in", "word": 400, "gain": -4})
+DUR("glowed", "clock_tick", -8)
+# the debate: crowd, band, the mayor going blue, bluer, bluest
+DUR("debate", "crowd_cheer", -10); DUR("debate", "brass_band", -14); DUR("walked", "crowd_cheer", -12)
+X("walked", {"type": WR + "riser_12", "word": 420, "lead": 2.07, "gain": 5})
+SIG("brightblue", 420, 0); SIG("brightblue", 422, -6)
+SIG("bluer", 429, 0); SIG("bluest", 432, 2); X("bluest", {"type": "riser_burst", "word": 432, "lead": 2.31, "gain": -2})
+X("bluest", {"type": "kids_laugh", "word": 432, "gain": -4})
+BED("radio", -4, 0.5); DUR("inthistown", "crowd_cheer", -14); BED("inthistown", 0, 0.5)
+X("rightone", {"type": "yay", "word": 447, "gain": -6})
+
 for sh in k.shots:
     if sh["set"] == "classroom": sh.setdefault("vfx", []).append(FRONTWALL)   # its missing front wall, where the narrator close-ups look
     for a in sh["actors"]:
