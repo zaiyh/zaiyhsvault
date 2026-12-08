@@ -69,3 +69,7 @@ of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her 
   clearly at night, the sky stays dark purple, nothing blown out. Sheet: storyboard_v2.jpg.
 - Next: stage 6 (sounds + mix) needs the ElevenLabs mp3 (audio/ is not in the repo); render 15%/85% stills for the
   travel shots (atfive hatch climb, climbroof, climbed, stepped) before the full render.
+- Voice-over recovered (2026-12-08): the approved raw ElevenLabs mp3 is now kept at vo_in/sunrise_adam.mp3 (sha1 168aadc9,
+  from the stage 3 chat). Rebuild: ffmpeg -i vo_in/sunrise_adam.mp3 -ac 1 -ar 48000 audio/narration_v1.wav, then
+  scripts/speed_up_voice.py audio/narration_v1.wav words_v1.json audio/narration.wav words.json 1.12 0.18 (115.6 s;
+  word timings identical to the committed words.json).
