@@ -111,12 +111,13 @@ const meridian = (x0: number, yFront: number, yBack: number, out = 0.04, n = 10)
 };
 /** tight coils over an ellipsoid (afros, puffs; zaiyh 2026-12-08: "the afro is more detailed"): hundreds of small spiral
  *  curls standing out from a bumpy base, each a slightly different shade; `keep(p)` drops coils (over the face) */
-const coils = (h: FlowHair, c: THREE.Vector3, r: THREE.Vector3, n: number, keep: (p: THREE.Vector3) => boolean = () => true) => {
+const coils = (h: FlowHair, c: THREE.Vector3, r: THREE.Vector3, n: number, keep: (p: THREE.Vector3) => boolean = () => true, warp?: (q: THREE.Vector3, n: THREE.Vector3) => void) => {
   n = Math.round(n * (h.detail < 1 ? 0.3 : 1));
   const ga = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < n; i++) {
     const y = 1 - (2 * (i + 0.5)) / n, rr = Math.sqrt(1 - y * y), th = i * ga;
     const u = V(Math.cos(th) * rr, y, Math.sin(th) * rr), p = c.clone().add(V(u.x * r.x, u.y * r.y, u.z * r.z));
+    warp?.(p, u);
     if (!keep(p)) continue;
     const nrm = V(u.x / r.x, u.y / r.y, u.z / r.z).normalize(), side = V(-nrm.z, 0, nrm.x).normalize();
     const L = 0.1 + (jit(i, 140) + 0.5) * 0.07, tilt = side.multiplyScalar(jit(i, 141) * 0.05);
@@ -347,13 +348,11 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   },
   afro: (h) => {
     h.gloss = 0.85; h.cap(longEdge, 0.8);
+    // one round shape that reaches lower at the back to cover the nape (a separate nape lump read as a second little head)
     const c = V(0, 1.2, -0.18), r = V(0.94, 0.74, 0.86);
-    h.volume(c, r.clone().multiplyScalar(0.93), { bump: 0.05, freq: 15, shade: 0.7 }); // the dense base, darker between the coils
-    coils(h, c, r.clone().multiplyScalar(0.95), 950, (p) => !(p.z > 0.3 && p.y < 0.9) && p.y > 0.5); // keep the face clear
-    // the back reaches down to the nape
-    const nape = V(0, 0.78, -0.3), nr = V(0.68, 0.42, 0.42);
-    h.volume(nape, nr.clone().multiplyScalar(0.93), { bump: 0.04, freq: 15, shade: 0.7 });
-    coils(h, nape, nr.clone().multiplyScalar(0.95), 320, (p) => p.z < -0.15 && p.y > 0.42);
+    const warp = (q: THREE.Vector3, n: THREE.Vector3) => { const back = Math.max(0, -n.z), low = Math.max(0, 0.35 - n.y); q.y -= 0.42 * back * low; q.z -= 0.06 * back * low; };
+    h.volume(c, r.clone().multiplyScalar(0.93), { bump: 0.05, freq: 15, shade: 0.7, warp }); // the dense base, darker between the coils
+    coils(h, c, r.clone().multiplyScalar(0.95), 1100, (p) => !(p.z > 0.3 && p.y < 0.9) && p.y > 0.4, warp); // keep the face clear
     // a soft edge of small coils along the hairline and temples
     spread(h, 14, -70, 70, (deg, i) => ({ deg, a: A_SIDE - 0.02, len: 0.12, w: 0.07, thick: 1, curl: 0.025, waves: 2, blunt: true, keepWidth: true, lift: 0.9, grav: 0.2, out: 0.03, shade: 0.9 + jit(i, 144) * 0.2 }));
   },

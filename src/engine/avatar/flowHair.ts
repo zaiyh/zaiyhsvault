@@ -173,7 +173,7 @@ export class FlowHair {
   }
 
   /** a soft curly volume (afro, puffs, a high-top): a bumpy ellipsoid, shaded darker in the dips */
-  volume(center: THREE.Vector3, radii: THREE.Vector3, opts: { bump?: number; freq?: number; shade?: number; flatTop?: number } = {}) {
+  volume(center: THREE.Vector3, radii: THREE.Vector3, opts: { bump?: number; freq?: number; shade?: number; flatTop?: number; warp?: (q: THREE.Vector3, n: THREE.Vector3) => void } = {}) {
     let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, this.detail < 1 ? 3 : 5);
     g.deleteAttribute("normal"); g.deleteAttribute("uv");
     g = mergeVertices(g);
@@ -184,6 +184,7 @@ export class FlowHair {
       const q = new THREE.Vector3(n.x * radii.x, n.y * radii.y, n.z * radii.z).addScaledVector(n, bump * nz);
       if (opts.flatTop !== undefined && q.y > opts.flatTop) q.y = opts.flatTop + (q.y - opts.flatTop) * 0.15;
       q.add(center);
+      opts.warp?.(q, n);
       this.pos.push(q.x, q.y, q.z);
       tmp.copy(this.base).multiplyScalar((opts.shade ?? 1) * (0.78 + 0.3 * (nz * 0.5 + 0.5)));
       const band = Math.max(0, 1 - Math.abs(q.y - 1.15) / 0.12) * Math.max(0, n.z);
