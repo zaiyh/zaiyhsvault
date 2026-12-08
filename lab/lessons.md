@@ -7,6 +7,15 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From gnomes (2026-12-07, final 69.0: measured 68.1, visual 71; lab/reports/gnomes.md):
+- **Whips smear the picture:** sampled frames mid-whip were full blurs ("the mayor sang", "her name is"). Use `whip` only
+  on real reveals, smaller (about 3 instead of 4-5), and look at one mid-whip frame per whip.
+- **No empty frames:** "bram's gnome" was mostly sky (low GC h=1.0), "it woke every" a bare street, Grandma's kitchen wall
+  bare. Put gnomes or props in every street wide, and dress interior walls behind close-ups.
+- **Effects sized for a phone:** tomato bursts (size 0.13) and the horn puff barely read; double them and lift night fill.
+- **Coda captions over mouths** ("wobble", "two of us", "the wobbliest"): wide two-shots also need the chin above 62 %.
+- **Arc 61:** gnomes ended as bright as it began (x1.02 vs target x0.74): grade the golden coda darker (exposure 0.9).
+
 From gnomes render 1 (zaiyh, 2026-12-07):
 - **zaiyh's Warrior risers go in every stage-6 plan** ("whatever happened to the risers I added?"): the hook (riser_05,
   gain 10, frame 0) and every shocking or devastating moment, `lead` = peak_s from sfx/warrior_risers/peaks.json. Before a

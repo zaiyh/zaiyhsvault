@@ -1,4 +1,4 @@
-﻿# zaiyhsvault: the blocky story-video studio (RI Studios)
+# zaiyhsvault: the blocky story-video studio (RI Studios)
 
 This repo IS the studio: engine (`src/`), scripts (`scripts/`), every video (`projects/<name>/`), lessons (`lab/`),
 sound library (`sfx/`, plus "short Roblox story soundboard" for background tracks).
@@ -10,7 +10,7 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
   Current video: `projects/gnomes` ("Don't Wake The Garden Gnomes"), stages 1-6 done (sounds mixed, see notes.md);
-  rendered to out/gnomes.mp4 (stage 7); next is stage 8 (quality review), then stage 9 (lessons).
+  rendered and reviewed (final 69.0, lab/reports/gnomes.md); done unless zaiyh asks for changes.
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
 
