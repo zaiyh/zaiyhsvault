@@ -23,3 +23,10 @@ The goo reveal is a major visual sequence, not one shot. It covers "At lunch, I 
 4. The camera finds the list taped to the tub, a slow tilt down the names.
 5. Rack focus onto "Grandma" halfway down, with a freeze-beat on the narrator's face.
 6. Tilt down to the last line, "my school", and a whip back to the narrator's blue hands. The realization lands. Riser peak here (Warrior riser, per lessons).
+
+## Voice-over (stage 3, waiting for zaiyh's approval)
+ElevenLabs "Jarnathan - Confident and Versatile" (eleven v4), raw 176.7 s at 153 wpm, median pause 0.49 s, peak -0.4 dBFS,
+no clipping, noise -72.5 dBFS. Raw mp3 kept in `vo_in/jarnathan_v4.mp3` (git-ignored) -> `audio/narration_v1.wav` (mono 48 kHz)
++ `words_v1.json` (raw). speed_up_voice 1.12 / 0.18 -> `audio/narration.wav` + `words.json` (used): 133.8 s at 202 wpm,
+median pause 0.16 s, voice_check "no problems found". The aligner interpolated "Elm Row" (~0:37, 0.33 s each, plausible).
+Audio files are git-ignored: rebuild them from the mp3 with the commands above (align needs HF_HUB_DISABLE_XET=1 in the cloud).
