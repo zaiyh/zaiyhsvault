@@ -111,7 +111,7 @@ export class FlowHair {
   /** under a hat: drop locks rooted on the crown and keep the rest below the brim */
   constructor(color: string, tips?: string, public underHat = false, public detail = 1, public gloss = 0.55) {
     this.base = new THREE.Color(color);
-    this.root = this.base.clone().multiplyScalar(0.62);
+    this.root = this.base.clone().multiplyScalar(0.78); // roots a little darker (0.62 read as a dark patch under the hair)
     this.tips = tips ? new THREE.Color(tips) : this.base.clone().lerp(new THREE.Color("#ffffff"), 0.12);
     this.seg = detail < 1 ? 9 : 16;
   }
@@ -251,7 +251,8 @@ export class FlowHair {
 
   /** a smooth cap over the scalp so no skin shows between locks; edge(deg) = how far down it reaches (arc length) */
   cap(edge: (deg: number) => number, shade = 0.75, speckle = 0) {
-    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.root.clone().lerp(this.base, 0.35).multiplyScalar(shade), tmp = new THREE.Color();
+    // the cap matches the hair (zaiyh, 2026-12-08: a darker cap showing under the locks looked like an ugly patch)
+    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.base.clone().multiplyScalar(0.55 + 0.45 * shade), tmp = new THREE.Color();
     for (let j = 0; j <= V; j++) for (let i = 0; i <= U; i++) {
       const deg = (i / U) * 360, a = (j / V) * edge(deg > 180 ? deg - 360 : deg);
       const { p } = surf(deg, a, 0.012);

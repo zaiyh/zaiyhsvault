@@ -489,3 +489,7 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Check hair on `HairSheet`** (`sheet.hair`, head and shoulders at 0/40/180 degrees, 4 characters per sheet; test casts
   in `projects/_hairlab/`). The portrait sheet is too wide to judge hair.
 - Here the full Chromium worked for stills: `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- **Hair taste (zaiyh, 2026-12-08, third pass):** boys' hair should lie down (lift near 0, gravity 1.6-1.8, small flicks,
+  layers 0.03-0.07 off the head); girls' long hair should be trimmed, not fluffed (no lift, gravity 1.9, layers 0.03-0.05
+  off the head, even ends, about 15% shorter). A darker scalp cap showing under the locks reads as an ugly patch: the cap
+  matches the hair colour and ends well above where the locks end.

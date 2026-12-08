@@ -10,54 +10,56 @@ import { A_SIDE, FlowHair, jit, onHead, spread, surf, type LockSpec } from "./fl
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 /** the cap reaches the brows at the front, past the ears at the sides and to the nape at the back */
-const shortEdge = (deg: number) => A_SIDE + 0.06 + 0.32 * Math.min(1, Math.abs(deg) / 75);
-const longEdge = (deg: number) => A_SIDE + 0.04 + 0.5 * Math.min(1, Math.abs(deg) / 70);
+const shortEdge = (deg: number) => A_SIDE + 0.04 + 0.16 * Math.min(1, Math.abs(deg) / 75);
+const longEdge = (deg: number) => A_SIDE + 0.04 + 0.22 * Math.min(1, Math.abs(deg) / 70);
 /** a faded cut: close to the head, down to the ears and nape */
 const fadeEdge = (deg: number) => A_SIDE + 0.02 + 0.36 * Math.min(1, Math.abs(deg) / 75);
 
 type Top = { stiff?: number; spiky?: number; fringeSweep?: number; chaos?: number; len?: number; fringe?: boolean; fringeLen?: number; crown?: boolean };
 /** the fluffy layered short cut (fluffyBoy and friends): under-layer, middle layer, crown volume, fringe, sideburns */
 const fluffyTop = (h: FlowHair, o: Top = {}) => {
+  // zaiyh (2026-12-08): the boys' hair should lie down: low lift, stronger gravity, layers close to the head, small flicks
   const stiff = o.stiff ?? 0.2, spiky = o.spiky ?? 0.2, chaos = o.chaos ?? 1, L = o.len ?? 1, fs = o.fringeSweep ?? 18;
-  const w = 0.36 - spiky * 0.08, th = 0.5 - spiky * 0.1;
-  spread(h, 20, 55, 305, (deg, i) => ({ deg, a: A_SIDE - 0.22 + jit(i, 1) * 0.1, len: (0.6 + jit(i, 2) * 0.14) * L, w: w + 0.04, thick: th,
-    sweep: jit(i, 3) * 24 * chaos, lift: 0.04, grav: 1.4 - stiff * 0.4, flick: 0.06 + spiky * 0.08, out: 0.03, shade: 0.82 }));
-  spread(h, 18, 35, 325, (deg, i) => ({ deg, a: 0.3 + jit(i, 4) * 0.12, len: (0.72 + jit(i, 5) * 0.14) * L, w: w + 0.02, thick: th,
-    sweep: jit(i, 6) * 30 * chaos, lift: 0.12 + stiff * 0.2, grav: 1.4 - stiff * 0.5, flick: 0.06 + spiky * 0.1, out: 0.07 }));
-  if (o.crown !== false) spread(h, 12, 0, 330, (deg, i) => ({ deg, a: 0.05 + jit(i, 7) * 0.06, len: (0.5 + jit(i, 8) * 0.12 + spiky * 0.08) * Math.min(1, L), w, thick: th,
-    sweep: jit(i, 9) * 40 * chaos, lift: 0.3 + stiff * 0.5, grav: 1.5 - stiff * 0.7, flick: 0.04, out: 0.11 }));
-  if (o.fringe !== false) spread(h, 9, -52, 52, (deg, i) => ({ deg, a: 0.18 + jit(i, 10) * 0.08, len: (o.fringeLen ?? 0.72) + jit(i, 11) * 0.1, w: w - 0.03, thick: th - 0.05,
-    sweep: fs + deg * 0.25 + jit(i, 12) * 12 * chaos, lift: 0.18 + stiff * 0.2, grav: 1.3 - stiff * 0.3, flick: -0.02, out: 0.1 }));
-  for (const sx of [-1, 1]) spread(h, 3, sx * 60, sx * 82, (deg, i) => ({ deg, a: A_SIDE - 0.06, len: (0.42 + jit(i, 13) * 0.08) * Math.min(1, L),
-    w: 0.24, thick: th, sweep: -sx * 8, lift: 0.02, grav: 1.4, out: 0.05 }));
+  const w = 0.36 - spiky * 0.08, th = 0.45 - spiky * 0.1;
+  spread(h, 20, 55, 305, (deg, i) => ({ deg, a: A_SIDE - 0.24 + jit(i, 1) * 0.08, len: (0.58 + jit(i, 2) * 0.1) * L, w: w + 0.04, thick: th,
+    sweep: jit(i, 3) * 16 * chaos, lift: 0, grav: 1.8 - stiff * 0.3, flick: 0.02 + spiky * 0.04, out: 0.025, shade: 0.95 }));
+  spread(h, 18, 35, 325, (deg, i) => ({ deg, a: 0.3 + jit(i, 4) * 0.12, len: (0.7 + jit(i, 5) * 0.1) * L, w: w + 0.02, thick: th,
+    sweep: jit(i, 6) * 22 * chaos, lift: 0.02 + stiff * 0.06, grav: 1.8 - stiff * 0.4, flick: 0.02 + spiky * 0.05, out: 0.045 }));
+  if (o.crown !== false) spread(h, 12, 0, 330, (deg, i) => ({ deg, a: 0.05 + jit(i, 7) * 0.06, len: (0.55 + jit(i, 8) * 0.1 + spiky * 0.06) * Math.min(1, L), w, thick: th,
+    sweep: jit(i, 9) * 30 * chaos, lift: 0.06 + stiff * 0.18, grav: 1.8 - stiff * 0.5, flick: 0.02, out: 0.065 }));
+  if (o.fringe !== false) spread(h, 9, -52, 52, (deg, i) => ({ deg, a: 0.2 + jit(i, 10) * 0.06, len: (o.fringeLen ?? 0.72) + jit(i, 11) * 0.08, w: w - 0.03, thick: th - 0.05,
+    sweep: fs + deg * 0.25 + jit(i, 12) * 10 * chaos, lift: 0.04 + stiff * 0.08, grav: 1.6 - stiff * 0.3, flick: -0.02, out: 0.075 }));
+  for (const sx of [-1, 1]) spread(h, 3, sx * 60, sx * 82, (deg, i) => ({ deg, a: A_SIDE - 0.06, len: (0.42 + jit(i, 13) * 0.06) * Math.min(1, L),
+    w: 0.24, thick: th, sweep: -sx * 8, lift: 0, grav: 1.8, out: 0.03 }));
 };
 
-/** long locks all round: back, sides and (optionally) in front of the shoulders */
+/** long locks all round: back, sides and (optionally) in front of the shoulders.
+ *  zaiyh (2026-12-08): "too fluffed up, needs a trim": the layers hang close to the head, ends are even and neat */
 const longFall = (h: FlowHair, len: number, wave: number, o: { front?: boolean; layered?: boolean; curl?: number } = {}) => {
   const wv = (i: number) => (o.curl ? { curl: o.curl, waves: 4 + (i % 3), phase: i * 1.3 } : { wave, waves: 1.6 });
-  spread(h, 22, 92, 268, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 20) * 0.2, len: len + jit(i, 21) * 0.25 - (o.layered ? (i % 3) * 0.25 : 0),
-    w: 0.44, thick: 0.38, sweep: jit(i, 22) * 10, lift: 0.04, grav: 1.6, ...wv(i), flick: o.layered ? 0.12 : 0.03, out: 0.05 + (i % 2) * 0.04,
-    shade: i % 2 ? 1 : 0.86 }));
+  spread(h, 22, 92, 268, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 20) * 0.12, len: len + jit(i, 21) * 0.1 - (o.layered ? (i % 3) * 0.15 : 0),
+    w: 0.42, thick: 0.34, sweep: jit(i, 22) * 6, lift: 0, grav: 1.9, ...wv(i), flick: o.layered ? 0.04 : 0, out: 0.03 + (i % 2) * 0.02,
+    shade: i % 2 ? 1 : 0.93 }));
   for (const sx of [-1, 1]) {
-    spread(h, 6, sx * 58, sx * 100, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 23) * 0.1, len: len * 0.92 + jit(i, 24) * 0.2,
-      w: 0.4, thick: 0.38, sweep: jit(i, 25) * 8, lift: 0.04, grav: 1.6, ...wv(i + 3), flick: 0.03, out: 0.08 }));
-    if (o.front) spread(h, 3, sx * 42, sx * 56, (deg, i) => ({ deg, a: A_SIDE - 0.24, len: len * 0.85 + jit(i, 26) * 0.15,
-      w: 0.32, thick: 0.4, sweep: -sx * 4, lift: 0.04, grav: 1.6, ...wv(i + 7), out: 0.09 }));
+    spread(h, 6, sx * 58, sx * 100, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 23) * 0.08, len: len * 0.94 + jit(i, 24) * 0.08,
+      w: 0.38, thick: 0.34, sweep: jit(i, 25) * 5, lift: 0, grav: 1.9, ...wv(i + 3), out: 0.04 }));
+    if (o.front) spread(h, 3, sx * 42, sx * 56, (deg, i) => ({ deg, a: A_SIDE - 0.24, len: len * 0.85 + jit(i, 26) * 0.06,
+      w: 0.3, thick: 0.36, sweep: -sx * 4, lift: 0, grav: 1.9, ...wv(i + 7), out: 0.05 }));
   }
 };
-/** the top of long hair: locks from a middle part (or swept to one side with `side`) falling to each side */
+/** the top of long hair: locks from a middle part (or swept to one side with `side`) lying smooth down each side */
 const partTop = (h: FlowHair, o: { side?: number; len?: number; wave?: number } = {}) => {
-  for (const sx of [-1, 1]) spread(h, 8, sx * 8, sx * 170, (deg, i) => ({ deg, a: 0.1 + jit(i, 40) * 0.05, len: (o.len ?? 0.9) + jit(i, 41) * 0.15,
-    w: 0.4, thick: 0.4, sweep: o.side !== undefined ? o.side * 40 * sx : sx * 30, lift: 0.2, grav: 1.1, wave: o.wave ?? 0, out: 0.08, shade: 1.02 }));
+  for (const sx of [-1, 1]) spread(h, 8, sx * 8, sx * 170, (deg, i) => ({ deg, a: 0.1 + jit(i, 40) * 0.05, len: (o.len ?? 0.9) + jit(i, 41) * 0.08,
+    w: 0.4, thick: 0.34, sweep: o.side !== undefined ? o.side * 40 * sx : sx * 30, lift: 0.03, grav: 1.7, wave: o.wave ?? 0, out: 0.05 }));
 };
 /** full bangs to the brows */
 const bangs = (h: FlowHair, w = 0.28, len = 0.62, n = 9, spreadDeg = 48, sweep = 0) =>
   spread(h, n, -spreadDeg, spreadDeg, (deg, i) => ({ deg, a: 0.22 + jit(i, 43) * 0.05, len: len + jit(i, 44) * 0.1, w, thick: 0.38,
-    sweep: sweep + deg * 0.2 + jit(i, 45) * 10, lift: 0.3, grav: 1.1, out: 0.1 }));
+    sweep: sweep + deg * 0.2 + jit(i, 45) * 8, lift: 0.08, grav: 1.4, out: 0.07 }));
 /** curtain bangs parting at the middle */
 const curtainBangs = (h: FlowHair, len = 0.95) => {
   for (const sx of [-1, 1]) spread(h, 3, sx * 8, sx * 40, (deg, i) => ({ deg, a: 0.25, len: len + jit(i, 46) * 0.1, w: 0.26, thick: 0.4,
-    sweep: sx * 55, lift: 0.3, grav: 1.1, wave: 0.03, out: 0.1 }));
+    sweep: sx * 55, lift: 0.08, grav: 1.4, wave: 0.03, out: 0.07 }));
 };
 /** locks combed from the hairline (or a range of the scalp) to a point: a ponytail's or bun's gather. Each lock follows the
  *  scalp (points along the way are pushed out to it), so the hair reads as pulled tight over the head */
@@ -122,12 +124,12 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   wolfLong: (h) => {
     h.cap(longEdge); fluffyTop(h, { stiff: 0.3, spiky: 0.4, fringeSweep: 0 });
     spread(h, 11, 110, 250, (deg, i) => ({ deg, a: A_SIDE - 0.15 + jit(i, 30) * 0.1, len: 1.25 + jit(i, 31) * 0.3, w: 0.36, thick: 0.42,
-      sweep: jit(i, 32) * 20, lift: 0.12, grav: 1.1, flick: 0.18, out: 0.09 }));
+      sweep: jit(i, 32) * 12, lift: 0.02, grav: 1.7, flick: 0.07, out: 0.05 }));
     for (const sx of [-1, 1]) spread(h, 3, sx * 48, sx * 70, (deg, i) => ({ deg, a: A_SIDE - 0.18, len: 1.0 + jit(i, 33) * 0.2,
-      w: 0.3, thick: 0.42, sweep: -sx * 6, lift: 0.1, grav: 1.2, flick: 0.1, out: 0.09 }));
+      w: 0.3, thick: 0.4, sweep: -sx * 6, lift: 0, grav: 1.8, flick: 0.04, out: 0.05 }));
   },
-  summerWaves: (h) => { h.cap(longEdge); partTop(h); longFall(h, 3.0, 0.07, { front: true }); curtainBangs(h); },
-  wavyBangs: (h) => { h.cap(longEdge); partTop(h, { side: 0 }); longFall(h, 3.0, 0.07, { front: true }); bangs(h); },
+  summerWaves: (h) => { h.cap(longEdge); partTop(h); longFall(h, 2.55, 0.06, { front: true }); curtainBangs(h); },
+  wavyBangs: (h) => { h.cap(longEdge); partTop(h, { side: 0 }); longFall(h, 2.55, 0.06, { front: true }); bangs(h); },
   wispyBun: (h) => {
     h.cap((deg) => shortEdge(deg) - 0.05, 0.85);
     const c = V(0, 1.44, -0.2); gather(h, c.clone().add(V(0, -0.05, 0)), 24, 0, 345); bunAt(h, c);
@@ -228,11 +230,11 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   },
   mullet: (h) => {
     h.cap(shortEdge); fluffyTop(h, { len: 0.7, spiky: 0.5, stiff: 0.4, fringeSweep: 25 });
-    spread(h, 12, 115, 245, (deg, i) => ({ deg, a: A_SIDE - 0.1 + jit(i, 97) * 0.1, len: 1.25 + jit(i, 98) * 0.2, w: 0.34, thick: 0.4, sweep: jit(i, 99) * 10, lift: 0.04, grav: 1.6, flick: 0.12, out: 0.08 }));
+    spread(h, 12, 115, 245, (deg, i) => ({ deg, a: A_SIDE - 0.1 + jit(i, 97) * 0.1, len: 1.25 + jit(i, 98) * 0.2, w: 0.34, thick: 0.4, sweep: jit(i, 99) * 8, lift: 0, grav: 1.8, flick: 0.05, out: 0.05 }));
   },
   wolfCut: (h) => {
     h.cap(longEdge); fluffyTop(h, { stiff: 0.3, spiky: 0.4, fringeSweep: 0, chaos: 1.4, fringe: false }); curtainBangs(h, 0.75);
-    spread(h, 10, 115, 245, (deg, i) => ({ deg, a: A_SIDE - 0.15, len: 0.95 + jit(i, 100) * 0.2, w: 0.34, thick: 0.42, sweep: jit(i, 101) * 20, lift: 0.1, grav: 1.2, flick: 0.16, out: 0.09 }));
+    spread(h, 10, 115, 245, (deg, i) => ({ deg, a: A_SIDE - 0.15, len: 0.95 + jit(i, 100) * 0.2, w: 0.34, thick: 0.42, sweep: jit(i, 101) * 12, lift: 0.02, grav: 1.7, flick: 0.06, out: 0.05 }));
   },
   curtains: (h) => {
     h.cap(longEdge); partTop(h, { len: 0.75 }); curtainBangs(h, 0.85);
@@ -245,9 +247,9 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   },
 
   // ------------------------------------------------ long and tied styles
-  long: (h) => { h.cap(longEdge); partTop(h, { side: 1 }); longFall(h, 2.6, 0.02, { front: true, layered: true }); },
-  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 2.7, 0.11, { front: true }); },
-  sleekLong: (h) => { h.gloss = 0.3; h.cap(longEdge); partTop(h, { len: 1.0 }); longFall(h, 3.4, 0, { front: true }); },
+  long: (h) => { h.cap(longEdge); partTop(h, { side: 1 }); longFall(h, 2.3, 0.02, { front: true, layered: true }); },
+  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 2.35, 0.09, { front: true }); },
+  sleekLong: (h) => { h.gloss = 0.3; h.cap(longEdge); partTop(h, { len: 1.0 }); longFall(h, 2.9, 0, { front: true }); },
   bigCurls: (h) => { h.cap(longEdge, 0.8); partTop(h, { wave: 0.05 }); longFall(h, 2.4, 0, { front: true, curl: 0.11 }); },
   bob: (h) => {
     h.cap(longEdge); partTop(h, { len: 0.8, side: 0 });
@@ -288,7 +290,7 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     spread(h, 4, -10, 40, (deg, i) => ({ deg, a: 0.34, len: 0.6, w: 0.26, thick: 0.38, sweep: 40 + jit(i, 111) * 10, lift: 0.25, grav: 1.1, out: 0.1 }));
   },
   halfUp: (h) => {
-    h.cap(longEdge); longFall(h, 2.7, 0.02, { front: true });
+    h.cap(longEdge); longFall(h, 2.35, 0.02, { front: true });
     const c = V(0, 1.18, -0.6); gather(h, c, 14, -175, 175, { a: () => 0.3, w: 0.32 }); bunAt(h, c, 0.17, 6);
     frame(h, 1.2, 0.18, 50);
   },
