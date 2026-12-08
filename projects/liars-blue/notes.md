@@ -50,3 +50,32 @@ Audio files are git-ignored: rebuild them from the mp3 with the commands above (
 - **STAGE 3 APPROVED by zaiyh (2026-12-08):** `audio/narration.wav` (1.55x reference pace, slower reveal, pitch +4) +
   `words.json`, 105.3 s. Next: stage 4 (cast and character sheets).
 - Voice settings made the studio default (zaiyh, 2026-12-08): lessons, TEMPLATE "Pace", voice_check (270 / 0.17) and the new `scripts/pitch_voice.py`, which re-made `audio/narration.wav` (peak -1.2 dBFS, voice_check "no problems found").
+
+## Cast (stage 4 draft, 2026-12-08, waiting for zaiyh)
+Sheets: `sheet_main.json` / `sheet_blue.json` / `sheet_faces.json` -> out/liars-blue_cast.png, out/liars-blue_faces.png.
+- **me** (narrator, the fixer, "Blueberry"): green work jacket over a white tee, sleeves rolled up (forearms show, so
+  "my hands went blue" reads: avatars have no hands), grey cargo trousers, white sneakers, backwards cap, yellow
+  goggles on the forehead, tool belt, freckles. Green is nobody else's colour and is far from the story's blue.
+- **grandma**: light pink skin (so "pink" vs blue reads), lavender sweater, plum skirt, pink slippers, white wispy
+  bun, gold glasses. Different from gnomes' Grandma (green floral dress, crown braid).
+- **mayor**: maroon suit, gold tie and gold sash, slicked-back black hair, the widest smile. Not a drop of blue.
+- **otto** (the classmate who points): black-and-white striped tee, blond messy hair, dark shorts, high-tops.
+  (Draft 1 had a red tee, which clashed with the mayor's red suit.)
+- **teacher**: mustard plaid, brown skirt, red-brown bob, black glasses.
+- Blue versions: me_blue, grandma_blue (#4a7ae0), mayor_blue / mayor_bluer / mayor_bluest (three shades for "Blue.
+  Bluer. Bluest.").
+- Rendering in the cloud: Remotion cannot download its browser here; pass
+  `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+
+Engine work this script needs (none of it exists yet):
+1. **Blue spreading on skin**: a per-shot skin colour change over time (pink -> blue fade) and partial patches
+   (nose, then ears, then all; "one little patch"). Full-blue cast variants cover only the fully blue shots.
+2. **TV with a live screen**: the old prize TV (no off switch), the classroom TV and the gift TVs, with the mayor
+   talking on the screen; a tiny blue drop stamped on the back and in the screen's corner.
+3. **The goo reveal pieces**: a back panel with screws that come out, a screwdriver, a hidden hatch, a glass tub of
+   glowing blue goo (lights the narrator's face), and a taped list of names that the camera can read.
+4. **Small props**: tape recorder, a plug and cord pulled out, a bow-wrapped TV, a radio, the kid's drawing, a
+   podium for the debate, the mayor's town banner, the mayor's office window glowing at night.
+5. **A blueberry person** for the rules intro ("turns you into a blueberry until morning").
+Sets that exist: classroom, livingRoom, cityStreet / townStreet, park. A mayor's office and a debate stage are new or
+restyled sets (grandmaRoom was in three videos, so Grandma's room should be livingRoom restyled).
