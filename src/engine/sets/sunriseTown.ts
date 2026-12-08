@@ -176,11 +176,21 @@ const farRidge = (scene: THREE.Object3D, r: () => number, d: number, top: number
 };
 /** Choir Hill seen from the town: a big grassy dome at (x, z) whose top is at y = top, with an oak and the risers on it */
 const choirHillFar = (scene: THREE.Object3D, x: number, z: number, top: number, base: number, r: () => number) => {
-  const R = 70, h = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: grassTex("#4a7a3a", 21, 30), roughness: 1 }));
-  h.scale.set(1.5, (top - base) / R, 1); h.position.set(x, base, z); scene.add(h);
+  // a deep green dome with field stripes and hedgerows (2026-12-08: the plain dome read as a grey blob through the fog)
+  const R = 70, H = top - base;
+  const fields = tex(256, 256, (c) => { const rr = rng(23); c.fillStyle = "#3a6a2e"; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 9; i++) { c.fillStyle = ["#467a34", "#335e28", "#5a8a3a", "#3e7030"][i % 4]; c.fillRect(0, i * 28 + rr() * 6, 256, 22 + rr() * 8); }
+    c.strokeStyle = "#24401c"; c.lineWidth = 4; for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0, i * 28); c.bezierCurveTo(80, i * 28 + 10, 170, i * 28 - 10, 256, i * 28 + 4); c.stroke(); } }, [3, 2]);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(R, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: fields, roughness: 1 }));
+  h.scale.set(1.5, H / R, 1); h.position.set(x, base, z); h.receiveShadow = true; scene.add(h);
+  const surf = (u: number, v: number) => base + H * Math.sqrt(Math.max(0, 1 - u * u - v * v));   // u, v as fractions of the radii
+  // trees scattered over the slopes (none on the top, where the choir stands), a path of lanterns up the front
+  for (let i = 0; i < 60; i++) { const a = r() * Math.PI * 2, d = 0.35 + r() * 0.6, u = Math.sin(a) * d, v = Math.cos(a) * d; tree(scene, x + u * R * 1.5, z + v * R, 1.4 + r() * 0.8, r, ["#2f5a26", "#3a6a2e", "#2a5224"][i % 3], surf(u, v) - 0.5); }
+  for (let k = 0; k < 9; k++) { const v = 0.95 - k * 0.09, u = Math.sin(k * 0.9) * 0.06; const lx = x + u * R * 1.5, lz = z + v * R; box(scene, 0.4, 3, 0.4, glowM("#ffc060", 0.9), lx, surf(u, v), lz); }
   const t = grp(scene, x, z, 0, top - 0.6);
   for (let k = 0; k < 3; k++) box(t, 14, 0.6 + k * 0.6, 1.6, M("#8a6038", 0.8), 0, 0, k * 1.6);   // the risers, a speck on top
-  tree(t, -15, 9, 1.2, r, "#3a6a32");
+  tree(t, -15, 9, 1.5, r, "#2f5a26");
+  box(t, 2.4, 3.6, 1.0, M("#a8a094", 0.9), 0, 0, -7);   // the singing stone
 };
 
 // ---------------------------------------------------------------- choir hill

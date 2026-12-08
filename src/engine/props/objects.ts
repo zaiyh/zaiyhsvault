@@ -704,6 +704,50 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     const m = M(o.color ?? "#8ac83a", 0.15);
     for (const [x, z, r] of [[0, 0, 0.8], [0.6, 0.3, 0.45], [-0.5, 0.4, 0.4], [0.2, -0.6, 0.35], [-0.7, -0.3, 0.3], [1.1, -0.2, 0.18], [-1.1, 0.6, 0.15]] as const) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 18), m); d.scale.set(1, 1, 0.8); add(g, d, [x, 0.03, z]); }
   },
+  // ---- sunrise (added 2026-12-08). Held kinds point along +y from the grip at the origin. (Trumpets: use bandTrumpet.)
+  /** a big tuba held against the chest: grip at the hand, the coiled body around y 0.6, the bell opening up at y about 2.2 */
+  tuba: (g, o) => {
+    const brass = M(o.color ?? "#e0b030", 0.25, 0.85);
+    add(g, new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.18, 10, 24), brass), [0, 0.6, 0], [0, Math.PI / 2, 0]);
+    C(g, 0.2, 0.3, 1.0, brass, [0, 1.3, -0.1], [0, 0, 0], 16);
+    const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.3, 0.7, 24, 1, true), new THREE.MeshStandardMaterial({ color: o.color ?? "#e0b030", roughness: 0.25, metalness: 0.85, side: THREE.DoubleSide })); add(g, bell, [0, 2.1, -0.1]);
+    for (let k = 0; k < 4; k++) C(g, 0.07, 0.07, 0.35, brass, [0.3, 0.75 + k * 0.12, 0.25], [Math.PI / 2, 0, 0], 8);
+    tube(g, [0, 0.9, 0.2], [0, 1.2, 0.7], 0.05, brass);
+  },
+  /** a candle in a brass dish with a glowing flame (about 0.8 tall); color = wax */
+  candle: (g, o) => {
+    C(g, 0.32, 0.36, 0.08, M("#c8983a", 0.3, 0.7), [0, 0.04, 0], [0, 0, 0], 16); add(g, new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.03, 6, 12, Math.PI), M("#c8983a", 0.3, 0.7)), [0.36, 0.14, 0], [0, 0, Math.PI / 2]);
+    C(g, 0.11, 0.12, 0.6, M(o.color ?? "#f4ecd8", 0.6), [0, 0.38, 0], [0, 0, 0], 12); C(g, 0.015, 0.015, 0.06, M("#1a1410"), [0, 0.71, 0], [0, 0, 0], 4);
+    S(g, 0.07, M("#ffc040", 0.5, 0, 3), [0, 0.8, 0], [0.7, 1.4, 0.7], 10);
+  },
+  /** a crusty loaf with slashes on top (about 1.3 long) */
+  loaf: (g, o) => { S(g, 0.4, M(o.color ?? "#c8843a", 0.75), [0, 0.3, 0], [1.6, 0.75, 0.9], 16); for (let k = -1; k <= 1; k++) B(g, [0.08, 0.04, 0.5], M("#f0d8a8", 0.8), [k * 0.32, 0.6, 0], [0, 0.5, 0]); },
+  /** a glass milk pint with a foil cap (color = cap) */
+  milkBottle: (g, o) => { milk(g, o, false); },
+  /** the same bottle frozen solid: the milk has pushed a white column up out of the neck with the cap sitting on top */
+  milkBottleFrozen: (g, o) => { milk(g, o, true); },
+  /** a choir's black music folder, held open at the chest: grip at the hand, pages facing +z */
+  choirFolder: (g, o) => {
+    const cover = M(o.color ?? "#1c1a1e", 0.6), page = M("#f4f0e6", 0.8);
+    for (const sx of [-1, 1]) { B(g, [0.75, 1.0, 0.05], cover, [sx * 0.38, 0.5, 0], [0, sx * -0.25, 0]); B(g, [0.68, 0.92, 0.02], page, [sx * 0.37, 0.5, 0.04], [0, sx * -0.25, 0]); }
+    for (let k = 0; k < 5; k++) for (const sx of [-1, 1]) B(g, [0.55, 0.015, 0.01], M("#3a3632"), [sx * 0.37, 0.25 + k * 0.12, 0.06], [0, sx * -0.25, 0]);
+  },
+  /** a big brass padlock (about 0.9 tall) */
+  padlock: (g, o) => { B(g, [0.7, 0.6, 0.3], M(o.color ?? "#d8a838", 0.3, 0.75), [0, 0.3, 0]); add(g, new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 8, 16, Math.PI), M("#8a8e94", 0.3, 0.8)), [0, 0.6, 0]); B(g, [0.1, 0.2, 0.02], M("#2a2624"), [0, 0.28, 0.16]); },
+  /** a twin-bell alarm clock (about 1 tall) */
+  alarmClock: (g, o) => {
+    const body = M(o.color ?? "#d8302a", 0.4, 0.3), steel = M("#c8ccd2", 0.3, 0.8);
+    C(g, 0.42, 0.42, 0.3, body, [0, 0.55, 0], [Math.PI / 2, 0, 0], 20); C(g, 0.36, 0.36, 0.02, M("#f8f6f0", 0.5), [0, 0.55, 0.16], [Math.PI / 2, 0, 0], 20);
+    B(g, [0.03, 0.26, 0.02], M("#1a1a1c"), [0, 0.65, 0.18]); B(g, [0.2, 0.03, 0.02], M("#1a1a1c"), [0.08, 0.55, 0.18]);
+    for (const sx of [-1, 1]) { S(g, 0.18, steel, [sx * 0.3, 1.0, 0], [1, 0.7, 1], 12); B(g, [0.05, 0.25, 0.05], steel, [sx * 0.3, 0.13, 0.05], [0, 0, sx * 0.3]); }
+    B(g, [0.04, 0.2, 0.04], steel, [0, 1.05, 0]); B(g, [0.25, 0.04, 0.04], steel, [0, 1.15, 0]);
+  },
+};
+const milk = (g: THREE.Object3D, o: Opts, frozen: boolean) => {
+  const glass = new THREE.MeshStandardMaterial({ color: "#e8f0f6", roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.45 }), white = M(frozen ? "#f6f8fc" : "#fbfaf4", frozen ? 0.25 : 0.6), cap = M(o.color ?? "#c8c8d0", 0.3, 0.7);
+  C(g, 0.24, 0.24, 0.62, white, [0, 0.33, 0], [0, 0, 0], 12); C(g, 0.27, 0.27, 0.7, glass, [0, 0.35, 0], [0, 0, 0], 14); C(g, 0.15, 0.25, 0.22, glass, [0, 0.81, 0], [0, 0, 0], 14);
+  if (frozen) { C(g, 0.14, 0.15, 0.62, white, [0, 1.03, 0], [0, 0, 0], 12); C(g, 0.16, 0.16, 0.05, cap, [0, 1.36, 0], [0, 0, 0.25], 12); }
+  else C(g, 0.16, 0.16, 0.05, cap, [0, 0.94, 0], [0, 0, 0], 12);
 };
 
 export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES), things: Object.keys(FURNITURE) };
