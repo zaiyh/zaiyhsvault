@@ -496,3 +496,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Skinny strands (zaiyh, 2026-12-08):** every lock is drawn at `strand` 0.52 of its width and `spread` makes `density`
   1.8x as many (loops that build tails, buns and combed locks multiply by `h.density` too). Braids, locs, ties and mohawk
   fins keep their width (`keepWidth`). Crowds use 0.75 / 1.2 to stay light.
+- **Detailed afro (zaiyh, 2026-12-08):** `coils()` in flowStyles.ts covers an ellipsoid with about 950 tight spiral coils
+  (thin, pointed, each a slightly different shade, gloss 0.85) over a darker bumpy base, plus a nape volume and small
+  coils along the hairline; afroPuffs use it too. Blunt coil ends read as beads, so the coils taper to points.

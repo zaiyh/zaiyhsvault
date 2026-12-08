@@ -109,6 +109,21 @@ const meridian = (x0: number, yFront: number, yBack: number, out = 0.04, n = 10)
   for (let k = n; k >= 0; k--) { const y = yBack + (1.2 - yBack) * (k / n); if (rOf(y) > Math.abs(x0) + 0.02) pts.push(V(x0, y, -zAt(y))); }
   return pts.filter((p, i) => i === 0 || p.distanceTo(pts[i - 1]) > 0.04);
 };
+/** tight coils over an ellipsoid (afros, puffs; zaiyh 2026-12-08: "the afro is more detailed"): hundreds of small spiral
+ *  curls standing out from a bumpy base, each a slightly different shade; `keep(p)` drops coils (over the face) */
+const coils = (h: FlowHair, c: THREE.Vector3, r: THREE.Vector3, n: number, keep: (p: THREE.Vector3) => boolean = () => true) => {
+  n = Math.round(n * (h.detail < 1 ? 0.3 : 1));
+  const ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (2 * (i + 0.5)) / n, rr = Math.sqrt(1 - y * y), th = i * ga;
+    const u = V(Math.cos(th) * rr, y, Math.sin(th) * rr), p = c.clone().add(V(u.x * r.x, u.y * r.y, u.z * r.z));
+    if (!keep(p)) continue;
+    const nrm = V(u.x / r.x, u.y / r.y, u.z / r.z).normalize(), side = V(-nrm.z, 0, nrm.x).normalize();
+    const L = 0.1 + (jit(i, 140) + 0.5) * 0.07, tilt = side.multiplyScalar(jit(i, 141) * 0.05);
+    h.path({ pts: [p.clone().addScaledVector(nrm, -0.04), p.clone().addScaledVector(nrm, L * 0.5).add(tilt), p.clone().addScaledVector(nrm, L).addScaledVector(tilt, 1.6)],
+      w: 0.045 + (jit(i, 142) + 0.5) * 0.02, thick: 1, curl: 0.024, waves: 3, phase: i * 2.3, keepWidth: true, shade: 0.88 + (jit(i, 143) + 0.5) * 0.3 });
+  }
+};
 /** a baseball cap sitting on flowing hair (y2kCap) */
 const baseballCap = (h: FlowHair, color: string) => {
   const dark = "#" + new THREE.Color(color).multiplyScalar(0.8).getHexString();
@@ -330,12 +345,25 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     h.cap(fadeEdge, 0.55, 0.15);
     for (let k = 0; k < 8; k++) { const x = (k / 7 - 0.5) * 0.98; h.braid(meridian(x, 0.98, 0.62, 0.035), 0.13, { tail: 0 }); }
   },
-  afro: (h) => { h.cap(shortEdge, 0.8); h.volume(V(0, 1.2, -0.18), V(0.94, 0.74, 0.86), { bump: 0.07, freq: 11 }); },
+  afro: (h) => {
+    h.gloss = 0.85; h.cap(longEdge, 0.8);
+    const c = V(0, 1.2, -0.18), r = V(0.94, 0.74, 0.86);
+    h.volume(c, r.clone().multiplyScalar(0.93), { bump: 0.05, freq: 15, shade: 0.7 }); // the dense base, darker between the coils
+    coils(h, c, r.clone().multiplyScalar(0.95), 950, (p) => !(p.z > 0.3 && p.y < 0.9) && p.y > 0.5); // keep the face clear
+    // the back reaches down to the nape
+    const nape = V(0, 0.78, -0.3), nr = V(0.68, 0.42, 0.42);
+    h.volume(nape, nr.clone().multiplyScalar(0.93), { bump: 0.04, freq: 15, shade: 0.7 });
+    coils(h, nape, nr.clone().multiplyScalar(0.95), 320, (p) => p.z < -0.15 && p.y > 0.42);
+    // a soft edge of small coils along the hairline and temples
+    spread(h, 14, -70, 70, (deg, i) => ({ deg, a: A_SIDE - 0.02, len: 0.12, w: 0.07, thick: 1, curl: 0.025, waves: 2, blunt: true, keepWidth: true, lift: 0.9, grav: 0.2, out: 0.03, shade: 0.9 + jit(i, 144) * 0.2 }));
+  },
   afroPuffs: (h) => {
     h.cap(shortEdge, 0.8, 0.15);
     for (const sx of [-1, 1]) {
       gather(h, V(sx * 0.55, 1.15, -0.06), 9, sx * 6, sx * 174, { a: () => 0.05, w: 0.3, spreadTie: 0.05 });
-      h.volume(V(sx * 0.78, 1.24, -0.08), V(0.46, 0.44, 0.44), { bump: 0.05, freq: 12 });
+      const pc = V(sx * 0.78, 1.24, -0.08), pr = V(0.46, 0.44, 0.44);
+      h.volume(pc, pr.clone().multiplyScalar(0.92), { bump: 0.04, freq: 15, shade: 0.7 });
+      coils(h, pc, pr.clone().multiplyScalar(0.95), 320, (p) => Math.abs(p.x) > 0.45);
       tie(h, V(sx * 0.48, 1.13, -0.06), V(sx, -0.6, 0).normalize(), 0.16, "#e8c84a");
     }
   },
