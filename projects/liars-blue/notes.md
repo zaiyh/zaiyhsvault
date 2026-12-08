@@ -36,3 +36,11 @@ Audio files are git-ignored: rebuild them from the mp3 with the commands above (
   196 wpm; voice_check clean. The all-fast version is kept as `audio/narration_fast.wav` + `words_fast.json`.
   Stage 5: the goo sequence now has about 14.6 s, not 9 s.
   Rebuild: `python scripts/slow_section.py audio/narration_v1.wav words_v1.json audio/narration.wav words.json 310 346`.
+- **Pace from the reference (zaiyh, 2026-12-08: "take the voice speed from this video", Stitched Together).** zaiyh
+  uploaded the reference's audio (173.5 s). Measured with faster-whisper: 781 words, **271 wpm**, median pause 0.16 s
+  (p90 0.24, max 0.46), median word 0.180 s. Matched with `slow_section.py ... 310 346 1.55 0.264 1.24 0.496`:
+  outside the reveal 269 wpm, median pause 0.17 s, median word 0.181 s; reveal (68.28-80.43 s, 12.2 s) at 183 wpm,
+  still slower than the rest as zaiyh asked. Whole voice 105.3 s (1:45), 257 wpm. voice_check's pace WARN is against
+  the old 188 target, which zaiyh's choice overrides; everything else ok.
+  Files: `audio/narration.wav` + `words.json` (used); `narration_112.wav` + `words_112.json` (the 1.12x version with
+  the slow reveal) and `narration_fast.wav` + `words_fast.json` (all 1.12x) kept for comparison.
