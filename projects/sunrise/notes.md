@@ -87,3 +87,24 @@ of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her 
 - Missing from the library (sfx_wanted.json, fetch only once zaiyh agrees): rooster_crow (the climax line "Then a rooster
   crowed" has no sound yet; "roosters wait for the first note" too), kids_choir (the singing), crowd_murmur (the town
   waiting), ice_crackle ("the milk froze").
+
+### Stage 6 v2 (2026-12-08): downloads, Fallen Down, render on the PC
+- zaiyh agreed to the downloads: rooster_crow (on "a rooster", lead 0.43), ice_crackle ("froze"), kids_choir ("High
+  chant", a CC0 chant: quiet layer -16..-11 under the choir singing shots; zaiyh to judge by ear), crowd_murmur (indoor
+  murmur, -14 under the town waiting). 96 sound events.
+- Music: zaiyh "render it with Fallen Down". The PC's full original was not reachable, so the bed is built from the vault's
+  cut: knights_background.wav whole, then its 27.3-72.4 s part again with a 1.5 s crossfade (the song's build lands on the
+  climax), 2 s fade-out, 116 s. Mix 115.4 s, mean -12.0 dB, peak -1.5 dBFS.
+- zaiyh: the cloud is too slow (about 2+ h); render on the PC. Steps (repo root, Git Bash; audio/ and final.json are not
+  in git, so rebuild them):
+  ```
+  git fetch origin claude/bold-albattani-6q36p9 && git checkout claude/bold-albattani-6q36p9 && git pull
+  mkdir -p projects/sunrise/audio public/audio
+  ffmpeg -y -i projects/sunrise/vo_in/sunrise_adam.mp3 -ac 1 -ar 48000 projects/sunrise/audio/narration_v1.wav
+  .venv/Scripts/python scripts/speed_up_voice.py projects/sunrise/audio/narration_v1.wav projects/sunrise/words_v1.json projects/sunrise/audio/narration.wav out/words_check.json 1.12 0.18
+  ffmpeg -y -i "short Roblox story soundboard/knights_background.wav" -filter_complex "[0:a]atrim=0:72.4,asetpts=PTS-STARTPTS[a];[0:a]atrim=27.3:72.4,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=1.5:c1=tri:c2=tri,atrim=0:117,afade=t=out:st=115:d=2" -ac 1 -ar 48000 projects/sunrise/audio/music_fallen_down.wav
+  .venv/Scripts/python projects/sunrise/make_story.py && npx tsx scripts/build-video.ts projects/sunrise
+  .venv/Scripts/python scripts/mix_audio.py projects/sunrise/audio/narration.wav projects/sunrise/words.json public/audio/sunrise.wav --music projects/sunrise/audio/music_fallen_down.wav --sounds projects/sunrise/sounds.json --sfx-dir sfx
+  npx remotion render src/index.ts Final out/sunrise.mp4 --props=projects/sunrise/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
+  ```
+  Expect "115.37 s ... 85 sounds" from the mix and 3481 frames (116.03 s) from the build.

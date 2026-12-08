@@ -730,7 +730,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "kids_choir",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
   },
   {
    "id": "03_rusty",
@@ -2383,7 +2391,15 @@
      "aperture": 0.002
     },
     "exposure": 1.5
-   }
+   },
+   "sfx": [
+    {
+     "type": "kids_choir",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
   },
   {
    "id": "10_upcomes",
@@ -2723,6 +2739,12 @@
      "type": "bell_pop",
      "word": 46,
      "gain": -6
+    },
+    {
+     "type": "kids_choir",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
     }
    ]
   },
@@ -7620,6 +7642,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "kids_choir",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
     }
    ]
   },
@@ -8162,6 +8190,12 @@
      "type": "transition",
      "at": 0,
      "gain": -4
+    },
+    {
+     "type": "kids_choir",
+     "at": 0,
+     "dur": "shot",
+     "gain": -11
     }
    ]
   },
@@ -9644,6 +9678,12 @@
     {
      "type": "pop_c",
      "word": 234
+    },
+    {
+     "type": "ice_crackle",
+     "word": 234,
+     "lead": 0.21,
+     "gain": -6
     }
    ],
    "cine": {
@@ -10145,6 +10185,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
     }
    ]
   },
@@ -10305,6 +10351,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
     }
    ]
   },
@@ -16657,6 +16709,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "rooster_crow",
+     "word": 374,
+     "lead": 0.43,
+     "gain": 0
     }
    ]
   },

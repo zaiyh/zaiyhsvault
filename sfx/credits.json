@@ -924,5 +924,27 @@
   "kind": "oneshot",
   "seconds": 1.5,
   "check": "event stands 92 dB above the quiet parts, at 0.21 s"
+ },
+ "kids_choir": {
+  "title": "High chant.wav",
+  "creator": "adharca",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/adharca/sounds/319254",
+  "source": "freesound",
+  "query": "choir singing",
+  "kind": "loop",
+  "seconds": 5.53,
+  "check": "loudness spread 2.0 dB"
+ },
+ "crowd_murmur": {
+  "title": "G28-10-Indoor Crowd Murmur - Constant.wav",
+  "creator": "craigsmith",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/craigsmith/sounds/438369",
+  "source": "freesound",
+  "query": "crowd murmur",
+  "kind": "loop",
+  "seconds": 24.93,
+  "check": "loudness spread 1.2 dB"
  }
 }

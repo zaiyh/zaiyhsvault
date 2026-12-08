@@ -436,6 +436,11 @@ X("nowfive", {"type": "transition", "at": 0, "gain": -4})
 for s_ in ("itis", "worst"): X(s_, {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -12})
 X("worst", {"type": "kids_laugh", "at": 0, "gain": -10})
 X("earplugs", {"type": "snore", "word": 400, "gain": -4})
+# downloaded for sunrise (CC0, zaiyh agreed 2026-12-08): the rooster's crow, frozen milk, a choir layer, the waiting town
+X("rooster", {"type": "rooster_crow", "word": 374, "lead": 0.43, "gain": 0})   # the crow clip starts on "a rooster"
+X("milk", {"type": "ice_crackle", "word": 234, "lead": 0.21, "gain": -6})      # "froze"
+for s_, g in (("sunup", -16), ("atsix", -16), ("upcomes", -14), ("sang", -14), ("daytwo", -11)): X(s_, {"type": "kids_choir", "at": 0, "dur": "shot", "gain": g})
+for s_ in ("wholetown", "waiting"): X(s_, {"type": "crowd_murmur", "at": 0, "dur": "shot", "gain": -14})
 
 # zaiyh (storyboard approval, 2026-12-08): brighten the night shots (board 4: mean luma 68 vs the target's 101)
 NIGHT_EXPOSURE = 1.5   # PREDAWN's own exposure is 1.15
