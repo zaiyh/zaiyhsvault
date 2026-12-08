@@ -45,7 +45,7 @@ CUES = [0, 8, 15, 21, 32, 37, 41, 44, 48, 55, 62, 70, 80, 87, 92, 100, 105, 113,
         430, 432, 433, 439, 445]
 REST = {"me": "neutralTalk", "grandma": "deadpan", "mayor": "proud", "otto": "smug", "teacher": "neutralTalk",
         "mayor_blue": "proud", "mayor_bluer": "proud", "mayor_bluest": "proud"}
-k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
+k = Kit(HERE, SCENES, CUES, REST, near_push=0.2, end_hold=75)   # 2.5 s hold on the last shot, music fading (zaiyh: the ending felt rushed)
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
 
 # ---------------------------------------------------------------- blue skin (actor `blue`: 0..1 or keys, shot-local frames)

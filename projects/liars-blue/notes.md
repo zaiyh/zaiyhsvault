@@ -141,3 +141,8 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - Smoother mix (zaiyh: 'more smooth and less clippy'): mix_audio.py now limits instead of bending the wave (tanh on
   the effects bus and a soft clip on the master both crackled): 132k samples (2.75 s) had been bent, flattened runs
   28,263 -> 204. One-shots get 3 ms / 25 ms fades. Music cuts on 'Click!' and 'my school' soften from 0.02 to 0.12 s.
+- Ending slowed (zaiyh after watching v1: 'that ending was just too rushed'): scripts/add_pauses.py put silence in the
+  voice (+0.3 s before 'Not one!', +0.3 before 'Bluest.', +0.8 after it, +0.5 before 'In this town', +0.6 before
+  'Finally'); originals kept as audio/narration_raw.wav + words_raw.json. endHoldFrames 32 -> 75, and the music now plays
+  under the hold and fades (mix_audio --tail 2.5). Video 106.2 -> 110.1 s.
+  Mix: mix_audio.py ... --tail 2.5 (must match endHoldFrames / 30).

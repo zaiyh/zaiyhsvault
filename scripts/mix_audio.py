@@ -17,13 +17,14 @@ ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
 ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open before the voice (story coldOpen frames / 30)")
+ap.add_argument("--tail", type=float, default=0.0, help="seconds after the last word, matching the story's endHoldFrames / 30: the music plays on under the hold and fades out (0 = hard stop)")
 a = ap.parse_args()
 
 def load(path):
     raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
 
-end = json.load(open(a.words, encoding="utf-8"))["speech_end"] + a.lead
+end = json.load(open(a.words, encoding="utf-8"))["speech_end"] + a.lead + a.tail
 n = int(end * SR)
 voice = np.pad(load(a.narration), (int(round(a.lead * SR)), 0))[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:
@@ -102,6 +103,8 @@ def limit(x, ceiling, smooth=0.03):
     g = np.interp(np.arange(len(x)) / B, np.arange(m) + 0.5, avg[:m]).astype(np.float32)
     return x * np.minimum(g, 1.0)
 
+if a.tail > 0:                                        # the music plays on under the end hold and fades to nothing
+    k = int(a.tail * SR); bed[n - k:] *= np.linspace(1, 0, k) ** 1.5
 fx = limit(fx, 0.45)                                  # loud or stacked effects are turned down, not squashed into distortion
 mix = voice + bed + fx
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
