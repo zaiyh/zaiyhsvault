@@ -49,3 +49,4 @@ Audio files are git-ignored: rebuild them from the mp3 with the commands above (
   The natural-pitch version is kept as `audio/narration_natural.wav`.
 - **STAGE 3 APPROVED by zaiyh (2026-12-08):** `audio/narration.wav` (1.55x reference pace, slower reveal, pitch +4) +
   `words.json`, 105.3 s. Next: stage 4 (cast and character sheets).
+- Voice settings made the studio default (zaiyh, 2026-12-08): lessons, TEMPLATE "Pace", voice_check (270 / 0.17) and the new `scripts/pitch_voice.py`, which re-made `audio/narration.wav` (peak -1.2 dBFS, voice_check "no problems found").

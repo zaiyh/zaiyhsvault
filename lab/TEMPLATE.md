@@ -65,10 +65,11 @@ vidIQ, 2026-12-06: frame 1 is a visual event (the story's tension in picture, th
 narration), and the video ends within 5-8 s of the payoff or loops back to frame 1.
 
 ## Pace
-- Voice at about 200-210 words a minute: run `scripts/speed_up_voice.py <narration.wav> <words.json> <out.wav>
-  <out_words.json> 1.12 0.18` on every raw ElevenLabs read (pauses capped at 0.18 s, a beat kept after key short
-  lines, 1.12x with pitch kept). It re-times words.json, so captions, shots and sounds follow. Check the printed wpm;
-  if a read is already fast, use speed 1.0.
+- Voice at about 270 words a minute, pitch +4 (zaiyh, 2026-12-08, from the "Stitched Together" reference: 271 wpm,
+  pauses 0.16 s): run `scripts/speed_up_voice.py <raw.wav> <words_v1.json> <natural.wav> <words.json> 1.55 0.264` on
+  every raw ElevenLabs read (choose the speed so the printed wpm is about 270; keep = 0.17 x speed), or
+  `scripts/slow_section.py` when a reveal should stay slower, then `scripts/pitch_voice.py <natural.wav> <narration.wav>`
+  (+4 semitones, -1 dB; timing unchanged). Both re-time or keep words.json, so captions, shots and sounds follow.
 - A new shot about every 1.5 s. Split any two-sentence shot into two angles (reaction close-up, over-the-shoulder,
   tighter push).
 
@@ -101,8 +102,10 @@ narration), and the video ends within 5-8 s of the payoff or loops back to frame
 1. Voice: keep the raw ElevenLabs file in `projects/<name>/vo_in/`; convert it to `audio/narration_v1.wav` (mono
    48 kHz); `python scripts/align.py projects/<name>/audio/narration_v1.wav projects/<name>/script.txt projects/<name>/words_v1.json`;
    then `python scripts/speed_up_voice.py projects/<name>/audio/narration_v1.wav projects/<name>/words_v1.json
-   projects/<name>/audio/narration.wav projects/<name>/words.json 1.12 0.18` (it calls `ffmpeg`: put the imageio_ffmpeg
-   binary on PATH as ffmpeg.exe). Cars: 93.0 s -> 71.3 s, 206 wpm, 49 shots at 1.47 s.
+   projects/<name>/audio/narration_natural.wav projects/<name>/words.json 1.55 0.264` (it calls `ffmpeg`: put the
+   imageio_ffmpeg binary on PATH as ffmpeg.exe) and `python scripts/pitch_voice.py projects/<name>/audio/narration_natural.wav
+   projects/<name>/audio/narration.wav`. Liars-blue: 176.7 s -> 105.3 s, 257 wpm with a slower reveal (slow_section.py).
+   (Cars used the old 1.12 / 0.18: 93.0 s -> 71.3 s, 206 wpm.)
 2. Sounds go in one block after the shots (see "re-cut" at the end of projects/cars/make_story.py): drop the old
    synthesized risers (riser, riser_fear, riser_burst), `add_sfx("hook", ...)` with the Warrior risers by word,
    `IMPACT(41, 0.3)` on the hook, `yeah_kid` gain -2/-3, `whisper_hi` gain 7 duck 9, `punch(shot, word, a, pop)` about

@@ -59,7 +59,7 @@ Ask the user to record the approved script and give you the file. Save it as `pr
 .venv/Scripts/python scripts/align.py projects/<name>/audio/narration.wav projects/<name>/script.txt projects/<name>/words.json
 .venv/Scripts/python scripts/voice_check.py projects/<name>/audio/narration.wav projects/<name>/words.json
 ```
-Report the result in plain words: pace against the 188 words per minute target, pauses, any words the aligner could not hear, clipping or noise. The user decides whether to re-record. Never substitute a synthetic voice unless the user asks for a test.
+Report the result in plain words: pace (the raw read is then sped up to the studio default of about 270 words per minute with pitch +4; see `lab/TEMPLATE.md`, "Pace"), pauses, any words the aligner could not hear, clipping or noise. The user decides whether to re-record. Never substitute a synthetic voice unless the user asks for a test.
 
 - **Pauses too long** (median well over 0.36 s) is the usual fault of generated voices. Offer to shorten them: keep the original, run `scripts/tighten_pauses.py <in.wav> words.json <out.wav>` (it removes only silence), run `align.py` and `voice_check.py` again, and send the new file for the user to hear before approval.
 - **If the user asks for a voice description** to design a similar voice in a text-to-speech service, read `references/voice.md`. Do not generate the voice yourself unless asked; it costs the user credits.

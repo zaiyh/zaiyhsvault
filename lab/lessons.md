@@ -7,6 +7,16 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
+- Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
+  now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`
+  for a raw read of about 153 wpm (choose the speed so the printed wpm is about 270; keep = 0.17 x speed).
+- A reveal can stay slower (zaiyh, liars-blue: "move slower on the reveal"): `scripts/slow_section.py` with the reveal's
+  word range at speed / 1.25 and pauses 0.4 x that speed (liars-blue: 183 wpm in the reveal).
+- Then `scripts/pitch_voice.py narration_natural.wav narration.wav` (+4 semitones, -1 dB so the shift cannot clip; zaiyh
+  picked +4 over natural and +2). Timing is unchanged, so words.json stays valid. voice_check targets 270 / 0.17 now.
+- This replaces the 1.12 / 0.18 (about 200 wpm) rule from mirror below. 450 words now run about 1:45, not 2:15.
+
 From gnomes (2026-12-07, final 69.0: measured 68.1, visual 71; lab/reports/gnomes.md):
 - **Whips smear the picture:** sampled frames mid-whip were full blurs ("the mayor sang", "her name is"). Use `whip` only
   on real reveals, smaller (about 3 instead of 4-5), and look at one mid-whip frame per whip.
@@ -203,7 +213,7 @@ FINAL = v2, approved by zaiyh ("I love it. Looks great."); render in renders/kni
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
-- **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
+- **(Pace replaced 2026-12-08 by the 270 wpm default at the top; the cut every ~1.5 s still holds.) Pace was about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
   narration.wav words.json out.wav out_words.json 1.12 0.18` on every voice-over (pauses capped at 0.18 s, longer
   after key short lines, read 1.12x with pitch kept; it re-times words.json so nothing needs re-aligning). Split any
   two-sentence shot into two angles (a reaction close-up, an over-the-shoulder, a tighter push). Mirror went 63 s to

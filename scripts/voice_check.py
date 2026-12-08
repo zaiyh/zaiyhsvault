@@ -1,7 +1,9 @@
 """Checks a voice-over before it is accepted. Run after align.py.
 usage: python voice_check.py <narration.wav> <words.json>
 Reports pace, pauses, level, clipping and noise, each against the target measured on the reference
-(188 words per minute including pauses; pauses median 0.36 s; no long gaps except deliberate ones)."""
+(188 words per minute including pauses; pauses median 0.36 s; no long gaps except deliberate ones).
+Since 2026-12-08 (zaiyh) the studio default is the "Stitched Together" pace AFTER speed-up: about 270 words per minute,
+pauses about 0.17 s. A raw read warns on pace; that is expected before speed_up_voice / slow_section."""
 import sys, json, subprocess
 import numpy as np, imageio_ffmpeg
 
@@ -23,8 +25,9 @@ def line(name, value, ok, note=""):
     print(f"  {'ok  ' if ok else 'WARN'} {name:26s} {value}{('   ' + note) if note and not ok else ''}")
     if not ok: issues.append(name)
 print(f"voice-over: {len(words)} words, speech {start:.2f} to {end:.2f} s ({dur:.1f} s)")
-line("pace", f"{wpm:.0f} words/min (target 188)", 160 <= wpm <= 215, "re-record faster" if wpm < 160 else "re-record a little slower")
-line("pauses (median)", f"{med:.2f} s over {len(pauses)} pauses (target 0.36)", 0.15 <= med <= 0.6 or not pauses)
+line("pace", f"{wpm:.0f} words/min (target 270 after speed-up)", 240 <= wpm <= 290,
+     "speed it up (speed_up_voice / slow_section)" if wpm < 240 else "too fast: lower the speed")
+line("pauses (median)", f"{med:.2f} s over {len(pauses)} pauses (target 0.17 after speed-up)",0.15 <= med <= 0.6 or not pauses)
 line("long gaps (> 0.9 s)", f"{len(long)}: {long[:4]}", True)
 line("silence before first word", f"{start:.2f} s", start < 0.6, "trim the start of the file")
 line("speech level", f"{np.median(speech):.1f} dBFS median", np.median(speech) > -35, "recorded very quietly")
