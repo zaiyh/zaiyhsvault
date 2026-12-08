@@ -509,3 +509,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   the scaled torso group, arm and leg gear in scaled limb groups, so everything still fits; crowds and hair collision use it.
 - **wolfLong needs volume:** a big shaggy crown (lift about 0.5), a standing middle layer and long layers that flare at the
   shoulders. With the girls' fine strands, volume reads as straw, so it keeps the normal strand width.
+- **Hair drapes onto the skinny body (zaiyh, 2026-12-08, "fix the hair to fit the body shape"):** the head (0.6 deep) is
+  deeper than the skinny torso (0.41), so long locks hung straight down behind the back with a gap. Below the jaw,
+  FlowHair.lock now eases locks in to lie on the back and chest (DRAPE_Z = half the torso depth). Check long styles from the side.

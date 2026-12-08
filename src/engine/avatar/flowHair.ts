@@ -47,6 +47,7 @@ export const onHead = (q: THREE.Vector3, out = 0.04) => {
   return L < hi + out ? C.clone().addScaledVector(d, hi + out) : q.clone();
 };
 /** keep a point outside the head, the shoulders and (unless allowed) the face; returns the push direction or null */
+const DRAPE_Z = 0.5 * BODY_W; // half the torso depth
 const collide = (p: THREE.Vector3, m: number, coverFace: boolean): THREE.Vector3 | null => {
   // head
   const rho = Math.hypot(p.x, p.z);
@@ -139,8 +140,15 @@ export class FlowHair {
     const SEG = this.seg, pts = [p0.clone()], ds = s.len / SEG, p = p0.clone();
     for (let i = 1; i <= SEG; i++) {
       d.y -= grav * ds * 1.6 * (0.4 + i / SEG); d.normalize();
+      const prev = p.clone();
       p.addScaledVector(d, ds);
       const m = out * Math.min(1, 0.35 + (i / SEG) * 2);
+      // drape onto the body: the head is deeper than the skinny torso, so below the jaw locks ease in to lie on the back
+      // and chest instead of hanging straight down behind it (zaiyh, 2026-12-08: "fix the hair to fit the body shape")
+      if (p.y < 0.3) {
+        const t = DRAPE_Z + m * 0.6, k = Math.min(1, (0.3 - p.y) / 0.6) * 0.45;
+        if (Math.abs(p.z) > t) { p.z -= Math.sign(p.z) * (Math.abs(p.z) - t) * k; d.copy(p).sub(prev).normalize(); }
+      }
       const hit = collide(p, m, !!s.coverFace);
       if (hit && Number.isNaN(hit.x)) break; // reached the face: the lock ends here
       if (hit) {
