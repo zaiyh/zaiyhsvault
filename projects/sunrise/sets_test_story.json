@@ -1,0 +1,643 @@
+{
+ "audio": "audio/gnomes.wav",
+ "endHoldFrames": 10,
+ "shots": [
+  {
+   "id": "t1_hill_back",
+   "cue": 0,
+   "set": "choirHill",
+   "look": "DAWN_PINK",
+   "setParams": {},
+   "actors": [
+    {
+     "character": "choir1",
+     "pos": [
+      -3,
+      3.4
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.2
+      }
+     ]
+    },
+    {
+     "character": "wren",
+     "pos": [
+      0,
+      1.8
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 0.6
+      }
+     ]
+    },
+    {
+     "character": "choir2",
+     "pos": [
+      3,
+      3.4
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.2
+      }
+     ]
+    },
+    {
+     "character": "choir3",
+     "pos": [
+      1.5,
+      5.0
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.8
+      }
+     ]
+    },
+    {
+     "character": "rusty",
+     "pos": [
+      0,
+      -3
+     ],
+     "yaw": 180
+    }
+   ],
+   "camera": {
+    "fov": 45,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       6,
+       20
+      ],
+      "target": [
+       0,
+       4,
+       -30
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sun",
+     "h": 0.55
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "t2_hill_front",
+   "cue": 1,
+   "set": "choirHill",
+   "look": "PREDAWN",
+   "setParams": {
+    "night": true
+   },
+   "actors": [
+    {
+     "character": "choir1",
+     "pos": [
+      -3,
+      3.4
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.2
+      }
+     ]
+    },
+    {
+     "character": "wren",
+     "pos": [
+      0,
+      1.8
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 0.6
+      }
+     ]
+    },
+    {
+     "character": "choir2",
+     "pos": [
+      3,
+      3.4
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.2
+      }
+     ]
+    },
+    {
+     "character": "choir3",
+     "pos": [
+      1.5,
+      5.0
+     ],
+     "yaw": 180,
+     "lift": [
+      {
+       "f": 0,
+       "y": 1.8
+      }
+     ]
+    },
+    {
+     "character": "mayor",
+     "pos": [
+      -6,
+      -1
+     ],
+     "yaw": 160
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9,
+       5,
+       -17
+      ],
+      "target": [
+       0,
+       2,
+       8
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sun",
+     "h": 0.1
+    }
+   ],
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      0,
+      5,
+      -8
+     ],
+     "target": [
+      0,
+      3,
+      2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 60,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "t3_roof",
+   "cue": 2,
+   "set": "rooftops",
+   "look": "DAWN_PINK",
+   "setParams": {
+    "hatch": "locked"
+   },
+   "actors": [
+    {
+     "character": "rusty",
+     "pos": [
+      1.2,
+      0.2
+     ],
+     "yaw": 185,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.2,
+       4.6,
+       7.5
+      ],
+      "target": [
+       2.2,
+       4,
+       -30
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sun",
+     "h": 0.15,
+     "horizon": 11
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 20
+   }
+  },
+  {
+   "id": "t4_roof_hatch",
+   "cue": 3,
+   "set": "rooftops",
+   "look": "PREDAWN",
+   "setParams": {
+    "hatch": "open",
+    "night": true
+   },
+   "actors": [
+    {
+     "character": "rusty",
+     "pos": [
+      -3,
+      3.2
+     ],
+     "yaw": 200
+    },
+    {
+     "character": "rooster",
+     "pos": [
+      5,
+      -1.2
+     ],
+     "yaw": 230,
+     "lift": [
+      {
+       "f": 0,
+       "y": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       10,
+       10
+      ],
+      "target": [
+       -1,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sun",
+     "h": 0.0,
+     "horizon": 11
+    }
+   ],
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      3,
+      6,
+      6
+     ],
+     "target": [
+      -3,
+      2,
+      3
+     ],
+     "color": "#ffe6c8",
+     "intensity": 60,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 20
+   }
+  },
+  {
+   "id": "t5_lane_frost",
+   "cue": 4,
+   "set": "hillLane",
+   "look": "PREDAWN",
+   "setParams": {
+    "night": true,
+    "frost": true
+   },
+   "actors": [
+    {
+     "character": "baker",
+     "pos": [
+      -7.6,
+      -2.6
+     ],
+     "yaw": 30,
+     "prop": "item",
+     "item": {
+      "kind": "loaf"
+     }
+    },
+    {
+     "character": "rooster",
+     "pos": [
+      -5.2,
+      -2.2
+     ],
+     "yaw": 120
+    }
+   ],
+   "camera": {
+    "fov": 60,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4,
+       3.4,
+       3.3
+      ],
+      "target": [
+       -9.5,
+       2.2,
+       -4.2
+      ]
+     }
+    ]
+   },
+   "lights": [
+    {
+     "kind": "spot",
+     "pos": [
+      -4,
+      6,
+      4
+     ],
+     "target": [
+      -7,
+      2,
+      -2
+     ],
+     "color": "#ffe6c8",
+     "intensity": 60,
+     "angle": 18,
+     "penumbra": 0.7
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -3
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "t6_lane_gold",
+   "cue": 5,
+   "set": "hillLane",
+   "look": "SUNRISE_GOLD",
+   "setParams": {},
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      8.5,
+      -2.8
+     ],
+     "yaw": 150
+    },
+    {
+     "character": "mum",
+     "pos": [
+      15.5,
+      -2.8
+     ],
+     "yaw": 200
+    },
+    {
+     "character": "bandsman",
+     "pos": [
+      15.5,
+      2.6
+     ],
+     "yaw": 220,
+     "prop": "item",
+     "item": {
+      "kind": "bandTrumpet"
+     }
+    }
+   ],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12,
+       2.6,
+       3.4
+      ],
+      "target": [
+       12,
+       26,
+       -120
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sun",
+     "h": 1.0,
+     "horizon": 20
+    }
+   ],
+   "shadow": {
+    "focus": [
+     12,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "t7_props",
+   "cue": 6,
+   "set": "hillLane",
+   "look": "SUNRISE_GOLD",
+   "setParams": {
+    "bottles": false
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       3.0,
+       3.8
+      ],
+      "target": [
+       0,
+       0.7,
+       -2.4
+      ]
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "objects",
+     "items": [
+      {
+       "kind": "tuba",
+       "pos": [
+        -1.5,
+        0,
+        -3.0
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "candle",
+       "pos": [
+        -0.5,
+        0,
+        -3.0
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "loaf",
+       "pos": [
+        0.5,
+        0,
+        -3.0
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "milkBottle",
+       "pos": [
+        1.5,
+        0,
+        -3.0
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "milkBottleFrozen",
+       "pos": [
+        -1.5,
+        0,
+        -1.7
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "choirFolder",
+       "pos": [
+        -0.5,
+        0,
+        -1.7
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "padlock",
+       "pos": [
+        0.5,
+        0,
+        -1.7
+       ],
+       "yaw": -10
+      },
+      {
+       "kind": "alarmClock",
+       "pos": [
+        1.5,
+        0,
+        -1.7
+       ],
+       "yaw": -10
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 12
+   }
+  }
+ ]
+}

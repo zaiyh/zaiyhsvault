@@ -31,4 +31,9 @@ coat, bandHat), rooster (new species). Sheets: sheet_main / sheet_support / shee
 Engine added: rooster species (avatar/rooster.ts), gear ruff + earplugs, sets choirHill / rooftops / hillLane
 (sets/sunriseTown.ts), the "sun" effect as the meter (vfx/sun.ts: keyed h 0..1, pink line, glow, warm key),
 looks PREDAWN / DAWN_PINK / SUNRISE_GOLD. Test stills: out/sunrise_sets (not committed).
-Open: the Blender hairstyles are on claude/serene-hawking-8ye7a9 (not merged here); asked zaiyh whether to merge.
+Blender hair: zaiyh said go; claude/serene-hawking-8ye7a9 merged here, sheet projects/sunrise/cast_blender_hair.png.
+Props added to objects.ts: tuba, candle, loaf, milkBottle, milkBottleFrozen, choirFolder, padlock, alarmClock (trumpets:
+the existing bandTrumpet). Set test: sets_test.jpg (7 stills: hill from behind with the sun at h 0.55, choir faces
+predawn, roof facing the chimney and Choir Hill, roof at night with the hatch open, bakery with the baker, the stair
+street up to the hill at sunrise, props); its story is sets_test_story.json (camera spots that work in each set).
+Framing notes: the lane is 8 wide, so street cameras stay inside z -4..4; on the roof put the camera behind Rusty.
