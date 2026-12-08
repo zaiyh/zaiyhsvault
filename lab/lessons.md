@@ -524,3 +524,10 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   ends above them, or it piles up; hair already hanging behind the back only eases in gently (to half the body depth + 0.1,
   finishing well below the shoulders), or it creases into a dark band at shoulder height; give each wave its own phase, or the back looks braided; a coarse scalp layer lets skin show at the crown.
   HAIR_ZOOM=1 renders a close-up of the crown.
+- **Blender hair in the engine (zaiyh, 2026-12-08: "hairstyles in Blender, keep our engine the same"; don't re-render old
+  videos):** hair_samples.py exports each Blender style to public/hair/<engine style>.bin (a quarter of the strands at
+  twice the width, plus the scalp under the roots) and lists it in public/hair/index.json. CanvasHost loads them before
+  the engine starts; buildFlowHair uses them for those styles (colour from the cast: darker roots, lighter or `tips` ends)
+  and falls back to the code-built FlowHair under hats, for crowds and when no file is loaded. Re-export with
+  HAIR_EXPORT_ONLY=1. Check with projects/_hairlab/blender4.json. The scalp triangles face inward: keep the hair
+  material DoubleSide or skin shows at the crown.

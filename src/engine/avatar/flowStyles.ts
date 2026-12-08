@@ -5,6 +5,7 @@
 //   rebuilt: every other style in HAIR_STYLES except bald and the plain hats (beanie, rainHat, cap, capBack, bentBrimHat stay
 //     in hair.ts; the hair under them is flowing too, see hairUnderHat)
 // `tips` (optional) is a second colour the locks fade into; `hat` (optional) colours y2kCap's cap and catEarHat's beanie.
+import { blenderHairMesh, hasBlenderHair } from "./blenderHair";
 import * as THREE from "three";
 import { A_SIDE, FlowHair, jit, onHead, spread, surf, type LockSpec } from "./flowHair";
 
@@ -390,6 +391,10 @@ const FINE = new Set(["summerWaves", "wavyBangs", "wispyBun", "curlyPigtails", "
 
 export const buildFlowHair = (style: string, color: string, tips?: string, opts: { underHat?: boolean; detail?: number; hat?: string } = {}) => {
   const hatted = style === "y2kCap" || style === "catEarHat";
+  // a hairstyle made in Blender (public/hair/<style>.bin, see blenderHair.ts) replaces the code-built one, except under a hat
+  if (hasBlenderHair(style) && !opts.underHat && !hatted && (opts.detail ?? 1) >= 1) {
+    const g = new THREE.Group(); g.add(blenderHairMesh(style, color, tips)); return g;
+  }
   const h = new FlowHair(color, tips, opts.underHat || hatted, opts.detail ?? 1);
   if (FINE.has(style) && (opts.detail ?? 1) >= 1) { h.strand = 0.24; h.density = 3.4; h.round = 0.8; }
   STYLES[style]?.(h, { hat: opts.hat });

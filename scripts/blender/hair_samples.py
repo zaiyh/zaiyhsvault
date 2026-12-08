@@ -7,7 +7,8 @@ src/engine/avatar/flowHair.ts), then each guide gets a clump of child strands wh
 
 Run (Blender as a Python module, see lab/lessons.md):
   <venv>/bin/python scripts/blender/hair_samples.py [style ...]
-Writes out/blender/<style>.png and the 2x2 sheet out/blender/hair_blender.png.
+Writes out/blender/<style>.png, the sheet out/blender/hair_blender.png and, for the video engine, public/hair/<engine style>.bin
+(HAIR_EXPORT_ONLY=1 skips the renders).
 Maths is in the engine's head space (Y up, face +Z, character's left +X); Blender is Z up, so B = (x, -z, y).
 """
 import math
@@ -285,6 +286,45 @@ STYLES = {
     "boyFluffyFringe": (boy_fringe, "#1c120c", "#3d2a1c", "#f1c7a6", "#3a3f4a", 20, 0.038, 0.8, 0.0048),
     "boySidePart": (boy_sweep, "#7a5a2a", "#d9b56a", "#8a5a3a", "#7a2a2a", 20, 0.036, 0.75, 0.0048),
 }
+# the engine's style name each Blender style replaces (avatars with that hair.style load public/hair/<name>.bin)
+ENGINE = {"girlSleekLong": "sleekLong", "girlWavyCurtains": "summerWaves", "boyFluffyFringe": "fluffyBoy", "boySidePart": "sidePart"}
+HAIR_DIR = os.path.join(ROOT, "public", "hair")
+
+
+def export_engine(name, guides, per, R, gather, rad, seed, line):
+    """the engine's copy: a quarter of the strands at twice the width, so it renders fast.
+    Format (little endian): b"RIH1", uint32 strands, uint32 points, uint16 points per strand, int16 xyz * 8000
+    (engine head space), uint8 radius * 20000 per point, uint8 shade per strand (0..255 -> 0.82..1.18),
+    then the scalp under the roots: uint16 columns, uint16 rows, int16 xyz * 8000 per vertex (column-major, wraps around)"""
+    import struct
+    rng = random.Random(seed + 101)
+    game = children(rng, guides, max(6, per // 4), R, gather, rad * 2.2)
+    cnts, pos, rads, shade = [], [], [], []
+    for pts, radii in game:
+        keep = list(range(0, len(pts), 2 if len(pts) > 32 else 1))
+        if keep[-1] != len(pts) - 1:
+            keep.append(len(pts) - 1)
+        cnts.append(len(keep))
+        for i in keep:
+            pos += [max(-32767, min(32767, round(c * 8000))) for c in pts[i]]
+            rads.append(max(1, min(255, round(radii[i] * 20000))))
+        shade.append(rng.randrange(256))
+    os.makedirs(HAIR_DIR, exist_ok=True)
+    with open(os.path.join(HAIR_DIR, ENGINE[name] + ".bin"), "wb") as fh:
+        fh.write(b"RIH1" + struct.pack("<II", len(cnts), len(rads)))
+        fh.write(struct.pack(f"<{len(cnts)}H", *cnts))
+        fh.write(struct.pack(f"<{len(pos)}h", *pos))
+        fh.write(bytes(rads) + bytes(shade))
+        if fh.tell() % 2:
+            fh.write(b"\0")
+        S, Rr = 72, 40
+        sg = scalp_grid(line, S, Rr, 0.008)
+        fh.write(struct.pack("<HH", S, Rr + 1))
+        fh.write(struct.pack(f"<{len(sg) * 3}h", *[round(c * 8000) for v in sg for c in v]))
+    import json
+    styles = sorted(f[:-4] for f in os.listdir(HAIR_DIR) if f.endswith(".bin"))
+    json.dump({"styles": styles}, open(os.path.join(HAIR_DIR, "index.json"), "w"))
+    print(name, "->", ENGINE[name], len(cnts), "engine strands", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- strands
@@ -390,15 +430,21 @@ def head_mesh(skin, coll):
     mesh_obj("head", verts, faces, skin, coll)
 
 
-def scalp_mesh(line, col, coll):
-    """the scalp under the roots painted the hair's root colour, so no skin shows between strands"""
-    verts, faces, S, R = [], [], 96, 64
+def scalp_grid(line, S, R, off):
+    verts = []
     for j in range(S):
         az = -180 + 360 * j / S
         y = hairline(line, az)
         amax = (arc_at_side(y) if y < 0.92 else a_for_top(y)) - 0.02
         for k in range(R + 1):
-            verts.append(tuple(surf(az, amax * k / R, 0.005)[0]))
+            verts.append(tuple(surf(az, amax * k / R, off)[0]))
+    return verts
+
+
+def scalp_mesh(line, col, coll):
+    """the scalp under the roots painted the hair's root colour, so no skin shows between strands"""
+    S, R, faces = 96, 64, []
+    verts = scalp_grid(line, S, R, 0.005)
     for j in range(S):
         for k in range(R):
             j2 = (j + 1) % S
@@ -447,7 +493,12 @@ def build(name, seed=7):
     box("torso", (0, -0.96, 0), (2 * BODY_W, 2, BODY_W), shirt_m, av)
     for sx in (-1, 1):
         box("arm", (sx * 1.5 * BODY_W, -0.96, 0), (BODY_W * 0.98, 2, BODY_W), shirt_m, av)
-    strands = children(rng, builder(rng), per, R, gather, rad)
+    guides = builder(rng)
+    strands = children(rng, guides, per, R, gather, rad)
+    if name in ENGINE:
+        export_engine(name, guides, per, R, gather, rad, seed, GIRL_LINE if name.startswith("girl") else BOY_LINE)
+    if os.environ.get("HAIR_EXPORT_ONLY"):
+        return
     hc = bpy.data.hair_curves.new("hair")
     hc.add_curves([len(s[0]) for s in strands])
     hc.attributes["position"].data.foreach_set("vector", [c for s in strands for q in s[0] for c in b(q)])
@@ -512,5 +563,5 @@ if __name__ == "__main__":
     names = [a for a in sys.argv[1:] if a in STYLES] or list(STYLES)
     for n in names:
         build(n)
-    if len(names) == len(STYLES):
+    if len(names) == len(STYLES) and not os.environ.get("HAIR_EXPORT_ONLY"):
         sheet(list(STYLES))
