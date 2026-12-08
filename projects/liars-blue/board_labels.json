@@ -1,0 +1,832 @@
+[
+ {
+  "n": 1,
+  "id": "01_hook",
+  "t": 0,
+  "dur": 1.83,
+  "line": "My grandma is the bluest person in town.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 24 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_town",
+  "t": 1.83,
+  "dur": 1.53,
+  "line": "And in this town, liars turn blue.",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "wide, whip-in, push-in 22 %"
+ },
+ {
+  "n": 3,
+  "id": "03_patch",
+  "t": 3.37,
+  "dur": 1.33,
+  "line": "One little lie, one little patch,",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 27 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_blueberry",
+  "t": 4.7,
+  "dur": 1.97,
+  "line": "and a big one turns you into a blueberry until morning.",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 5,
+  "id": "05_six",
+  "t": 6.67,
+  "dur": 0.93,
+  "line": "Every evening at six it",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 6,
+  "id": "06_nose",
+  "t": 7.6,
+  "dur": 0.77,
+  "line": "starts with her nose,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 7,
+  "id": "07_ears",
+  "t": 8.37,
+  "dur": 0.6,
+  "line": "then her ears,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 8,
+  "id": "08_allofher",
+  "t": 8.97,
+  "dur": 0.7,
+  "line": "then all of her.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 45 %"
+ },
+ {
+  "n": 9,
+  "id": "09_callme",
+  "t": 9.67,
+  "dur": 1.63,
+  "line": "Kids at school call me Blueberry, too.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 10,
+  "id": "10_me",
+  "t": 11.3,
+  "dur": 1.53,
+  "line": "Me? I'm the worst liar in town.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 34 %"
+ },
+ {
+  "n": 11,
+  "id": "11_goblue",
+  "t": 12.83,
+  "dur": 1.53,
+  "line": "I go blue before I finish the sentence.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 12,
+  "id": "12_fixjunk",
+  "t": 14.37,
+  "dur": 2.07,
+  "line": "So I don't lie, I just fix Grandma's old junk.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 38 %"
+ },
+ {
+  "n": 13,
+  "id": "13_prizetv",
+  "t": 16.43,
+  "dur": 1.53,
+  "line": "Grandma just sits with her prize TV,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "medium, whip-in"
+ },
+ {
+  "n": 14,
+  "id": "14_noswitch",
+  "t": 17.97,
+  "dur": 0.97,
+  "line": "which has no off switch.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 46 %"
+ },
+ {
+  "n": 15,
+  "id": "15_onatsix",
+  "t": 18.93,
+  "dur": 1.4,
+  "line": "The mayor's on it every night at six.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 16,
+  "id": "16_nobody",
+  "t": 20.33,
+  "dur": 1.27,
+  "line": "Nobody watches him but her.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "medium, push-in 44 %"
+ },
+ {
+  "n": 17,
+  "id": "17_window",
+  "t": 21.6,
+  "dur": 2.1,
+  "line": "And him: his office window glows till midnight.",
+  "look": "NIGHT_MOODY",
+  "set": "townSquare",
+  "camera": "wide, whip-in, push-in 28 %"
+ },
+ {
+  "n": 18,
+  "id": "18_banner",
+  "t": 23.7,
+  "dur": 1.33,
+  "line": "His banner hangs over the whole town.",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 19,
+  "id": "19_nodrop",
+  "t": 25.03,
+  "dur": 0.97,
+  "line": "Not a drop of blue.",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 20,
+  "id": "20_freetv",
+  "t": 26,
+  "dur": 2.17,
+  "line": "He gave free TVs to every grandma on Elm Row,",
+  "look": "DAY_FAIR",
+  "set": "townSquare",
+  "camera": "medium, whip-in, push-in 32 %"
+ },
+ {
+  "n": 21,
+  "id": "21_classtv",
+  "t": 28.17,
+  "dur": 0.97,
+  "line": "and one to my classroom.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "medium, push-in 42 %"
+ },
+ {
+  "n": 22,
+  "id": "22_dropback",
+  "t": 29.13,
+  "dur": 2.13,
+  "line": "Each one has a tiny blue drop stamped on the back.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 23,
+  "id": "23_listeners",
+  "t": 31.27,
+  "dur": 2,
+  "line": "Grandma always says, \"Liars don't turn blue, kiddo.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, whip-in, push-in 50 %"
+ },
+ {
+  "n": 24,
+  "id": "24_listenersdo",
+  "t": 33.27,
+  "dur": 0.93,
+  "line": "Listeners do.\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 33 %"
+ },
+ {
+  "n": 25,
+  "id": "25_grumpy",
+  "t": 34.2,
+  "dur": 0.83,
+  "line": "I thought she was just grumpy,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 26,
+  "id": "26_neverlies",
+  "t": 35.03,
+  "dur": 1.47,
+  "line": "because Grandma never lies.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 27,
+  "id": "27_drawing",
+  "t": 36.5,
+  "dur": 0.77,
+  "line": "\"Do you like my drawing?\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 28,
+  "id": "28_no",
+  "t": 37.27,
+  "dur": 0.3,
+  "line": "\"No.\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 29,
+  "id": "29_pink",
+  "t": 37.57,
+  "dur": 0.73,
+  "line": "Pink as a pig.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 30,
+  "id": "30_asleep",
+  "t": 38.3,
+  "dur": 2.17,
+  "line": "Then one night, she fell asleep in her chair, snoring.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "medium, whip-in, push-in 42 %"
+ },
+ {
+  "n": 31,
+  "id": "31_turning",
+  "t": 40.47,
+  "dur": 1.27,
+  "line": "And turning blue.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 32,
+  "id": "32_cantlie",
+  "t": 41.73,
+  "dur": 0.97,
+  "line": "You can't lie in your sleep.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 33,
+  "id": "33_hid",
+  "t": 42.7,
+  "dur": 1.77,
+  "line": "So I hid my tape recorder under her chair.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 34,
+  "id": "34_pressed",
+  "t": 44.47,
+  "dur": 1.03,
+  "line": "In the morning I pressed play,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 33 %"
+ },
+ {
+  "n": 35,
+  "id": "35_snoring",
+  "t": 45.5,
+  "dur": 1.13,
+  "line": "and it was just snoring.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 36,
+  "id": "36_behind",
+  "t": 46.63,
+  "dur": 1.33,
+  "line": "And behind it, the TV.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 37,
+  "id": "37_neverlie",
+  "t": 47.97,
+  "dur": 1.77,
+  "line": "\"I have never told a lie,\" said the mayor.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 38,
+  "id": "38_earsblue",
+  "t": 49.73,
+  "dur": 2.17,
+  "line": "Right on those words, her ears went blue.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 39,
+  "id": "39_plug",
+  "t": 51.9,
+  "dur": 0.9,
+  "line": "That night, I pulled the",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 40,
+  "id": "40_click",
+  "t": 52.8,
+  "dur": 0.67,
+  "line": "plug. Click!",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 44 %"
+ },
+ {
+  "n": 41,
+  "id": "41_woke",
+  "t": 53.47,
+  "dur": 1.07,
+  "line": "Grandma woke up pink,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 42,
+  "id": "42_pancakes",
+  "t": 54.53,
+  "dur": 1.27,
+  "line": "made pancakes and even hummed.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 33 %"
+ },
+ {
+  "n": 43,
+  "id": "43_fixed",
+  "t": 55.8,
+  "dur": 0.73,
+  "line": "I'd fixed it.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 44,
+  "id": "44_assembly",
+  "t": 56.53,
+  "dur": 1.07,
+  "line": "Then came the school assembly.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "wide, whip-in, push-in 20 %"
+ },
+ {
+  "n": 45,
+  "id": "45_smiled",
+  "t": 57.6,
+  "dur": 1.5,
+  "line": "The mayor smiled on our classroom TV.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 46,
+  "id": "46_notone",
+  "t": 59.1,
+  "dur": 1.43,
+  "line": "\"Not one lie,\" he said.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 47,
+  "id": "47_hands",
+  "t": 60.53,
+  "dur": 0.9,
+  "line": "My hands went blue.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 48,
+  "id": "48_face",
+  "t": 61.43,
+  "dur": 0.7,
+  "line": "Then my face.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 31 %, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_pointed",
+  "t": 62.13,
+  "dur": 1.5,
+  "line": "Otto pointed. \"Blueberry's a liar!\"",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, whip-in, push-in 29 %"
+ },
+ {
+  "n": 50,
+  "id": "50_laughed",
+  "t": 63.63,
+  "dur": 0.77,
+  "line": "Everyone laughed,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 51,
+  "id": "51_teacher",
+  "t": 64.4,
+  "dur": 0.63,
+  "line": "even the teacher.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 52,
+  "id": "52_notlooking",
+  "t": 65.03,
+  "dur": 0.73,
+  "line": "But I wasn't looking at them.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, whip-in, push-in 45 %"
+ },
+ {
+  "n": 53,
+  "id": "53_corner",
+  "t": 65.77,
+  "dur": 2.5,
+  "line": "In the screen's corner sat a tiny blue drop.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 54,
+  "id": "54_unscrew",
+  "t": 68.27,
+  "dur": 1.7,
+  "line": "At lunch, I unscrewed the back.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 55,
+  "id": "55_hatch",
+  "t": 69.97,
+  "dur": 1.83,
+  "line": "Behind the drop was a hidden hatch.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 53 %"
+ },
+ {
+  "n": 56,
+  "id": "56_inside",
+  "t": 71.8,
+  "dur": 1.33,
+  "line": "Inside, blue goo",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 57,
+  "id": "57_goo",
+  "t": 73.13,
+  "dur": 1.7,
+  "line": "crawled around a glass tub.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up"
+ },
+ {
+  "n": 58,
+  "id": "58_taped",
+  "t": 74.83,
+  "dur": 1.37,
+  "line": "Taped to it was a list.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 59,
+  "id": "59_names",
+  "t": 76.2,
+  "dur": 1.4,
+  "line": "Forty-one names.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 60,
+  "id": "60_grandmaline",
+  "t": 77.6,
+  "dur": 1.57,
+  "line": "Halfway down, Grandma.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 61,
+  "id": "61_bottom",
+  "t": 79.17,
+  "dur": 0.8,
+  "line": "At the bottom,",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 62,
+  "id": "62_myschool",
+  "t": 79.97,
+  "dur": 0.93,
+  "line": "my school.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "classroom",
+  "camera": "close-up, whip-in, push-in 69 %, shake"
+ },
+ {
+  "n": 63,
+  "id": "63_elmrow",
+  "t": 80.9,
+  "dur": 2.33,
+  "line": "Every lie he tells on TV lands on whoever's watching.",
+  "look": "NIGHT_MOODY",
+  "set": "townSquare",
+  "camera": "wide, whip-in, push-in 11 %"
+ },
+ {
+  "n": 64,
+  "id": "64_neverliar",
+  "t": 83.23,
+  "dur": 1.1,
+  "line": "Grandma was never the liar.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 29 %"
+ },
+ {
+  "n": 65,
+  "id": "65_fan",
+  "t": 84.33,
+  "dur": 1.03,
+  "line": "She was his biggest fan.",
+  "look": "INTERIOR_CANDLE",
+  "set": "parlour",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 66,
+  "id": "66_second",
+  "t": 85.37,
+  "dur": 0.7,
+  "line": "His second biggest.",
+  "look": "INTERIOR_CANDLE",
+  "set": "mayorOffice",
+  "camera": "close-up, whip-in, push-in 44 %"
+ },
+ {
+  "n": 67,
+  "id": "67_himself",
+  "t": 86.07,
+  "dur": 1.57,
+  "line": "Every night, the mayor watches himself.",
+  "look": "INTERIOR_CANDLE",
+  "set": "mayorOffice",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 68,
+  "id": "68_nodrop2",
+  "t": 87.63,
+  "dur": 1.37,
+  "line": "On a TV with no drop.",
+  "look": "INTERIOR_CANDLE",
+  "set": "mayorOffice",
+  "camera": "close-up, push-in 34 %"
+ },
+ {
+  "n": 69,
+  "id": "69_gavehim",
+  "t": 89,
+  "dur": 1.03,
+  "line": "So I gave him one.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, whip-in, push-in 41 %"
+ },
+ {
+  "n": 70,
+  "id": "70_bow",
+  "t": 90.03,
+  "dur": 1.3,
+  "line": "I wrapped Grandma's TV in a bow",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, push-in 33 %"
+ },
+ {
+  "n": 71,
+  "id": "71_desk",
+  "t": 91.33,
+  "dur": 1.07,
+  "line": "and left it on his desk.",
+  "look": "INTERIOR_CANDLE",
+  "set": "mayorOffice",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 72,
+  "id": "72_thanks",
+  "t": 92.4,
+  "dur": 0.73,
+  "line": "Thank you, Mayor.",
+  "look": "INTERIOR_CANDLE",
+  "set": "mayorOffice",
+  "camera": "close-up, push-in 34 %"
+ },
+ {
+  "n": 73,
+  "id": "73_glowed",
+  "t": 93.13,
+  "dur": 1.3,
+  "line": "His window glowed till midnight.",
+  "look": "NIGHT_MOODY",
+  "set": "townSquare",
+  "camera": "wide, push-in 34 %"
+ },
+ {
+  "n": 74,
+  "id": "74_debate",
+  "t": 94.43,
+  "dur": 1.3,
+  "line": "Next morning was the big debate.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "wide, whip-in, push-in 23 %"
+ },
+ {
+  "n": 75,
+  "id": "75_walked",
+  "t": 95.73,
+  "dur": 1.13,
+  "line": "He walked out under his banner.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 76,
+  "id": "76_brightblue",
+  "t": 96.87,
+  "dur": 1.07,
+  "line": "Blue. Bright blue.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 77,
+  "id": "77_ineverlied",
+  "t": 97.93,
+  "dur": 1.5,
+  "line": "\"I have never told a lie.\"",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 29 %"
+ },
+ {
+  "n": 78,
+  "id": "78_bluer",
+  "t": 99.43,
+  "dur": 0.4,
+  "line": "Bluer.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 79,
+  "id": "79_notone2",
+  "t": 99.83,
+  "dur": 0.7,
+  "line": "\"Not one!\"",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 80,
+  "id": "80_bluest",
+  "t": 100.53,
+  "dur": 0.47,
+  "line": "Bluest.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "medium, push-in 30 %, shake"
+ },
+ {
+  "n": 81,
+  "id": "81_radio",
+  "t": 101,
+  "dur": 1.2,
+  "line": "Now Grandma listens to the radio.",
+  "look": "INTERIOR_SUNBEAM",
+  "set": "parlour",
+  "camera": "close-up, whip-in, push-in 17 %"
+ },
+ {
+  "n": 82,
+  "id": "82_inthistown",
+  "t": 102.2,
+  "dur": 1.83,
+  "line": "In this town, liars turn blue.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 83,
+  "id": "83_rightone",
+  "t": 104.03,
+  "dur": 2.13,
+  "line": "Finally, the right one did.",
+  "look": "GOLDEN_HOUR",
+  "set": "townSquare",
+  "camera": "medium, push-in 19 %, rising"
+ }
+]

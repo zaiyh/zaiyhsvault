@@ -10289,9 +10289,9 @@
    },
    "sfx": [
     {
-     "type": "pop_c",
+     "type": "pan_sizzle",
      "word": 254,
-     "gain": -8
+     "gain": -10
     }
    ]
   },
@@ -16788,7 +16788,7 @@
      "gain": 4
     },
     {
-     "type": "drip",
+     "type": "goo_squelch",
      "word": 325,
      "gain": -6
     }
@@ -17219,7 +17219,7 @@
    ],
    "sfx": [
     {
-     "type": "drip",
+     "type": "goo_squelch",
      "at": 6,
      "gain": -10
     },
@@ -22495,6 +22495,11 @@
      "type": "bell_pop",
      "word": 429,
      "gain": 0
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 429,
+     "gain": -4
     }
    ],
    "cine": {
@@ -22864,6 +22869,11 @@
      "word": 432
     },
     {
+     "type": "crowd_gasp",
+     "word": 432,
+     "gain": -6
+    },
+    {
      "type": "bell_pop",
      "word": 432,
      "gain": 2
@@ -23152,6 +23162,11 @@
      "level": -4,
      "fade": 0.5,
      "at": 0
+    },
+    {
+     "type": "radio_tune",
+     "at": 0,
+     "gain": -10
     }
    ],
    "cine": {

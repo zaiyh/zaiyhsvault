@@ -363,7 +363,7 @@ SIG("earsblue", 241, -4); X("earsblue", {"type": WR + "riser_10", "word": 241, "
 # the plug: music cut dead on "Click!", back with Grandma waking pink
 X("plug", {"type": "whoosh_quick", "word": 245, "gain": -8})
 X("click", {"type": "click", "word": 248, "gain": 2}); BED("click", -99, 0.02, word=248); BED("woke", 0, 0.5)
-X("woke", {"type": "yawn", "at": 4, "gain": -8}); X("pancakes", {"type": "pop_c", "word": 254, "gain": -8})
+X("woke", {"type": "yawn", "at": 4, "gain": -8}); X("pancakes", {"type": "pan_sizzle", "word": 254, "gain": -10})
 X("fixed", {"type": "pop_b", "word": 259, "gain": -6})
 # the assembly: dread building into the humiliation
 X("assembly", {"type": "riser_fear", "word": 261, "gain": -8})
@@ -373,8 +373,8 @@ X("laughed", {"type": "kids_laugh", "at": 0, "gain": -2}); X("teacher", {"type":
 BED("notlooking", -99, 0.3); X("corner", {"type": "camera_shutter", "word": 309}); BED("unscrew", -6, 1.0)
 X("unscrew", {"type": "wheel_spin", "word": 313, "gain": -6})
 X("hatch", {"type": "lantern_creak", "word": 322, "gain": -4}); X("hatch", {"type": "click", "word": 322, "gain": -6})
-X("inside", {"type": WR + "riser_09", "word": 325, "lead": 1.37, "gain": 4}); X("inside", {"type": "drip", "word": 325, "gain": -6})
-X("goo", {"type": "drip", "at": 6, "gain": -10}); X("goo", {"type": "drip", "at": 30, "gain": -12})
+X("inside", {"type": WR + "riser_09", "word": 325, "lead": 1.37, "gain": 4}); X("inside", {"type": "goo_squelch", "word": 325, "gain": -6})
+X("goo", {"type": "goo_squelch", "at": 6, "gain": -10}); X("goo", {"type": "drip", "at": 30, "gain": -12})
 X("taped", {"type": "pop_soft", "word": 336, "gain": -4}); X("names", {"type": "pop_c", "word": 337, "gain": -6})
 X("grandmaline", {"type": WR + "riser_10", "word": 341, "lead": 2.0, "gain": 5})
 # "my school": short-tail riser, music out, back gently on "Grandma was never the liar"
@@ -389,9 +389,9 @@ DUR("glowed", "clock_tick", -8)
 DUR("debate", "crowd_cheer", -10); DUR("debate", "brass_band", -14); DUR("walked", "crowd_cheer", -12)
 X("walked", {"type": WR + "riser_12", "word": 420, "lead": 2.07, "gain": 5})
 SIG("brightblue", 420, 0); SIG("brightblue", 422, -6)
-SIG("bluer", 429, 0); SIG("bluest", 432, 2); X("bluest", {"type": "riser_burst", "word": 432, "lead": 2.31, "gain": -2})
+SIG("bluer", 429, 0); X("bluer", {"type": "crowd_gasp", "word": 429, "gain": -4}); X("bluest", {"type": "crowd_gasp", "word": 432, "gain": -6}); SIG("bluest", 432, 2); X("bluest", {"type": "riser_burst", "word": 432, "lead": 2.31, "gain": -2})
 X("bluest", {"type": "kids_laugh", "word": 432, "gain": -4})
-BED("radio", -4, 0.5); DUR("inthistown", "crowd_cheer", -14); BED("inthistown", 0, 0.5)
+BED("radio", -4, 0.5); X("radio", {"type": "radio_tune", "at": 0, "gain": -10}); DUR("inthistown", "crowd_cheer", -14); BED("inthistown", 0, 0.5)
 X("rightone", {"type": "yay", "word": 447, "gain": -6})
 
 for sh in k.shots:

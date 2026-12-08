@@ -902,5 +902,49 @@
   "kind": "loop",
   "seconds": 30.0,
   "check": "loudness spread 2.7 dB"
+ },
+ "goo_squelch": {
+  "title": "Slime 27.wav",
+  "creator": "Archos",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Archos/sounds/433840",
+  "source": "freesound",
+  "query": "slime squelch",
+  "kind": "oneshot",
+  "seconds": 0.77,
+  "check": "event stands 47 dB above the quiet parts, at 0.09 s"
+ },
+ "pan_sizzle": {
+  "title": "BACON FRYING SIZZLE POP.wav",
+  "creator": "applauseav",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/applauseav/sounds/239639",
+  "source": "freesound",
+  "query": "frying pan sizzle",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 24 dB above the quiet parts, at 0.00 s"
+ },
+ "crowd_gasp": {
+  "title": "Gasp 4.wav",
+  "creator": "jayfrosting",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jayfrosting/sounds/333396",
+  "source": "freesound",
+  "query": "audience gasp",
+  "kind": "oneshot",
+  "seconds": 0.95,
+  "check": "event stands 35 dB above the quiet parts, at 0.09 s"
+ },
+ "radio_tune": {
+  "title": "AM Tuning.wav",
+  "creator": "NobodyYouKnowOf",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NobodyYouKnowOf/sounds/261873",
+  "source": "freesound",
+  "query": "radio tuning dial",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 35 dB above the quiet parts, at 1.23 s"
  }
 }

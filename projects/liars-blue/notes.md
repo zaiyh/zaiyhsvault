@@ -135,3 +135,6 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - Mix: public/audio/liars-blue.wav (105.1 s, bed 7 dB under the voice).
 - Asked zaiyh before downloading sfx_wanted.json (tv hum, goo squelch, sizzle, crowd gasp, radio dial, screwdriver,
   town murmur); until then night_market stands in for the town bustle and wheel_spin for the screwdriver.
+- Downloads (zaiyh OK'd): kept goo_squelch (inside, goo), pan_sizzle (pancakes), crowd_gasp (Bluer, Bluest), radio_tune
+  (radio). Rejected: 'screwdriver' (a person saying the word) and 'tv_hum' (CB-radio blips); town_murmur search got 403.
+  wheel_spin and night_market stay as stand-ins. Remix: 141 sounds.

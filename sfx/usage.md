@@ -101,6 +101,10 @@ How to place them:
 | `squeak_toy` | 0.6 s | single event (Flossie's signature chirp in gnomes) | Squeaky Dog Toy |
 | `tiny_feet` | 23.9 s | background layer (give it `dur`): many people running | R26-12-Many People Run then Walk on Hard Surface |
 | `wind_soft` | 30.0 s | background layer (give it `dur`): faint breeze, good under silences | a gentle breeze, wind 6 |
+| `goo_squelch` | 0.8 s | single event (slime squelch; liars-blue's goo) | Slime 27.wav |
+| `pan_sizzle` | 3.0 s | single event (frying sizzle) | BACON FRYING SIZZLE POP.wav |
+| `crowd_gasp` | 1.0 s | single event (one person's gasp; layer two for a crowd) | Gasp 4.wav |
+| `radio_tune` | 2.5 s | single event (AM radio dial tuning) | AM Tuning.wav |
 
 **Music level (`bed`)**: a shot's `sfx` item `{"type": "bed", "level": dB, "fade": s, "at"|"word": ...}` sets the music
 level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!" and fade it back on "Grandma was right".

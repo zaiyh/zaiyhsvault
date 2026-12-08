@@ -1,9 +1,34 @@
 [
- {"name": "tv_hum", "query": "old television static hum", "kind": "layer", "min": 3, "max": 60, "keep": 20.0},
- {"name": "goo_squelch", "query": "slime squelch", "kind": "oneshot", "min": 0.2, "max": 4, "keep": 1.2},
- {"name": "pan_sizzle", "query": "frying pan sizzle", "kind": "oneshot", "min": 1, "max": 30, "keep": 3.0},
- {"name": "crowd_gasp", "query": "crowd gasp", "kind": "oneshot", "min": 0.5, "max": 6, "keep": 2.0},
- {"name": "radio_tune", "query": "radio tuning dial", "kind": "oneshot", "min": 0.5, "max": 10, "keep": 2.5},
- {"name": "screwdriver", "query": "screwdriver unscrewing screw", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.5},
- {"name": "town_murmur", "query": "town square crowd murmur daytime", "kind": "layer", "min": 5, "max": 60, "keep": 20.0}
+    {
+        "name":  "goo_squelch",
+        "query":  "slime squelch",
+        "kind":  "oneshot",
+        "min":  0.2,
+        "max":  4,
+        "keep":  1.2
+    },
+    {
+        "name":  "pan_sizzle",
+        "query":  "frying pan sizzle",
+        "kind":  "oneshot",
+        "min":  1,
+        "max":  30,
+        "keep":  3.0
+    },
+    {
+        "name":  "crowd_gasp",
+        "query":  "audience gasp",
+        "kind":  "oneshot",
+        "min":  0.5,
+        "max":  6,
+        "keep":  2.0
+    },
+    {
+        "name":  "radio_tune",
+        "query":  "radio tuning dial",
+        "kind":  "oneshot",
+        "min":  0.5,
+        "max":  10,
+        "keep":  2.5
+    }
 ]
