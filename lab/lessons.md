@@ -397,6 +397,17 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
 
+## Built in (liars-blue, stage 4 engine work, 2026-12-08)
+- **Actor `blue`** {nose, ears, face, arms: number or keys 0..1, color}: skin turns blue by part (head texture patches,
+  limb textures swapped; tenths, so fades stay cheap). Use it instead of cutting to a `_blue` cast variant mid-shot.
+- **Effect `tv`** (src/engine/vfx/tv.ts): old box TVs with a live screen. A second camera films a `studio` far off the set
+  (default x 400); put the speaker there as a normal actor with `talk` and every TV shows him live. Also: the blue drop
+  (back sticker + screen corner, `drop: false` for none), `open` keys 0-3 (screws, panel, hatch), `inside` (glowing goo tub
+  with a taped, readable list; its light spills on whoever stands behind the TV), `offAt` (CRT collapse), `bow`, `stand`.
+  A close-up of the list: camera about 0.9 studs from it, fov 35; names default in DEFAULT_NAMES.
+- **Objects** screwdriver (spins about its shaft), tapeRecorder, plug, radio, drawing, podium, townBanner, blueberry.
+- Checked: concurrency 1 and 4 give byte-identical frames for all of it.
+
 ## Built in (gnomes, stage 5, 2026-12-07)
 - **Lawns need 3D detail** (storyboard detail 40 -> 47): a grass texture blurs to flat green at camera distance. New sets
   call `lawnDetail` (gnomeTown.ts: instanced grass tufts, clover, daisies; skip roads, gravel and stone paths). Glossy

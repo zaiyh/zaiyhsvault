@@ -79,3 +79,16 @@ Engine work this script needs (none of it exists yet):
 5. **A blueberry person** for the rules intro ("turns you into a blueberry until morning").
 Sets that exist: classroom, livingRoom, cityStreet / townStreet, park. A mayor's office and a debate stage are new or
 restyled sets (grandmaRoom was in three videos, so Grandma's room should be livingRoom restyled).
+
+## Stage 4 engine work (2026-12-08, local session)
+Done and checked on test stills (scratch project, not kept) and for determinism (concurrency 1 vs 4 identical):
+1. Blue spreading on skin: actor `blue` {nose, ears, face, arms, color}. Nose -> ears -> all works for Grandma; arms
+   then face for "my hands went blue. Then my face".
+2. TV with a live screen: effect `tv`. The mayor stands at the studio (x 400) with `talk`; every TV shows him live.
+   Blue drop on the back and in the screen's corner; the mayor's own TV gets `drop: false`.
+3. Goo reveal: `open` keys 0-3 (four screws back out, panel off, hatch swings open), `inside: true` (glowing goo tub,
+   blue light on the face behind the TV, taped list of 41 names readable in close-up: "Grandma Rosa Bell" is line 21,
+   "Elm Street School, Room 4" is last). Screwdriver object spins about its shaft for the close-up.
+4. Small props: tapeRecorder, plug (pull it with `keys`), radio, drawing, podium, townBanner, bow-wrapped TV (`bow`).
+5. Blueberry person: object `blueberry`.
+Still to do: the sets (Grandma's room, classroom, mayor's office, town/debate with the glowing office window).

@@ -35,6 +35,7 @@ import type { Vfx } from "../vfx";
 import "../vfx/cine";
 import "../vfx/weather";
 import "../vfx/shadows";
+import "../vfx/tv";
 import { buildPracticals } from "../looks/practicals";
 import type { PostParams } from "../post/pipeline";
 
@@ -385,6 +386,11 @@ export const buildShot = (e: Engine, spec: ShotSpec, start: number, index: numbe
       if (mouth) o.mouth = mouth;
       if (blink && !o.eyes && !o.wink) o.blink = true;
       if (a.look && !o.look) o.look = a.look;
+      if (a.blue) { // liars-blue: tenths, so a slow fade makes at most 11 textures per part
+        const q = (v: any) => Math.round(Math.min(1, Math.max(0, numOrKeys(v, local, 0))) * 10) / 10, c = a.blue.color ?? "#4a7ae0";
+        o.blue = { n: q(a.blue.nose), e: q(a.blue.ears), a: q(a.blue.face), c };
+        (av as any).setBodyBlue?.(q(a.blue.arms), c);
+      }
       // overlays and special eyes (stars, hearts, spirals, teary) move on an 8-step loop, 3 frames a step
       if (o.fx?.length || spec.fx?.length || ANIMATED_EYES.includes(spec.eyes)) o.phase = Math.floor((k + ai * 5) / 3) % 8;
       av.setExpression(exprName, Object.keys(o).length ? o : undefined);

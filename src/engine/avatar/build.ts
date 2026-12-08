@@ -41,6 +41,8 @@ export class Avatar {
   private headMat: THREE.MeshStandardMaterial;
   private headMesh!: THREE.Mesh;
   private expression = "";
+  private limbs!: Record<"armM" | "armIn" | "armOut" | "legM" | "legIn" | "legOut", THREE.MeshPhysicalMaterial> & { hand: THREE.Material };
+  private bodySkin = "";
   /** set by makeSilhouette: the avatar is drawn as a living shadow */
   private sil: { o: SilhouetteOpts; mat: THREE.MeshBasicMaterial } | null = null;
 
@@ -74,6 +76,7 @@ export class Avatar {
     const legM = cloth(legSide(outfit, skin)), legIn = cloth(legSide(outfit, skin), undefined, IN), legTop = cloth(null, outfit.legs.color), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     // the outer face of each limb can differ (track stripes, a sleeve pocket)
     const armOut = cloth(armSide(outfit, skin, true)), legOut = cloth(legSide(outfit, skin, true));
+    this.limbs = { armM, armIn, armOut, legM, legIn, legOut, hand };
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
@@ -125,6 +128,17 @@ export class Avatar {
     body.add(buildSkirt(def));
     this.lean.add(this.head);
     this.setExpression(expression);
+  }
+
+  /** liars-blue: the skin of arms, hands and legs turns blue by k (0..1); textures are cached per colour */
+  setBodyBlue(k: number, blue: string) {
+    const skin = k > 0 ? "#" + new THREE.Color(this.def.skin).lerp(new THREE.Color(blue), k).getHexString() : this.def.skin;
+    if (skin === this.bodySkin || this.sil) return;
+    this.bodySkin = skin;
+    const L = this.limbs, o = this.def.outfit, set = (m: THREE.MeshPhysicalMaterial, t: THREE.Texture) => { m.map = t; if (m.bumpMap) m.bumpMap = t; m.needsUpdate = true; };
+    set(L.armM, armSide(o, skin)); set(L.armIn, armSide(o, skin)); set(L.armOut, armSide(o, skin, true));
+    set(L.legM, legSide(o, skin)); set(L.legIn, legSide(o, skin)); set(L.legOut, legSide(o, skin, true));
+    (L.hand as THREE.MeshStandardMaterial).color.set(skin);
   }
 
   /** hide the legs (used by the hair sheet, which stacks head-and-shoulders rows) */
