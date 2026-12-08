@@ -40,10 +40,11 @@ Framing notes: the lane is 8 wide, so street cameras stay inside z -4..4; on the
 
 Next: stage 3, the voice-over from zaiyh (still to come); then stage 5, beats and storyboard.
 
-## Voice-over (stage 3, 2026-12-08: checked, waiting on zaiyh's approval)
+## Voice-over (stage 3, approved by zaiyh 2026-12-08: the 1.12 version)
 ElevenLabs "Adam - Radio Announcer" (eleven v4), file ElevenLabs_2026-12-08T17_35_50_Adam_-_Radio_Announcer_eleven_v4.mp3.
 Raw: 148.3 s at 163 wpm, median pause 0.46 s, no long gaps, peak -1.3 dBFS, noise -78 dBFS; 403/403 words heard
 ("o'clock" interpolated). speed_up_voice 1.12 / 0.18 -> 115.4 s at 210 wpm, median pause 0.16 s (noise WARN is the
 usual speed-up artefact). Option: 1.08 -> 119.9 s at 202 wpm. audio/ is gitignored: rebuild from the mp3 with
 ffmpeg -ac 1 -ar 48000 -> narration_v1.wav, then speed_up_voice with words_v1.json (committed).
 Cloud setup: Whisper model needs huggingface.co + us.aws.cdn.hf.co allowed and HF_HUB_DISABLE_XET=1.
+Used: audio/narration.wav + words.json (1.12, 210 wpm). Next: stage 5, beats and storyboard.
