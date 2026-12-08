@@ -493,3 +493,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   layers 0.03-0.07 off the head); girls' long hair should be trimmed, not fluffed (no lift, gravity 1.9, layers 0.03-0.05
   off the head, even ends, about 15% shorter). A darker scalp cap showing under the locks reads as an ugly patch: the cap
   matches the hair colour and ends well above where the locks end.
+- **Skinny strands (zaiyh, 2026-12-08):** every lock is drawn at `strand` 0.52 of its width and `spread` makes `density`
+  1.8x as many (loops that build tails, buns and combed locks multiply by `h.density` too). Braids, locs, ties and mohawk
+  fins keep their width (`keepWidth`). Crowds use 0.75 / 1.2 to stay light.

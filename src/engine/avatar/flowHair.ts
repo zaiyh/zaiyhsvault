@@ -85,6 +85,7 @@ export type Look = {
   blunt?: boolean;                   // keeps its width to a rounded end (locs, braids, ties) instead of a sharp point
   color?: string;                    // a solid colour instead of the hair's (ties, cuffs)
   up?: THREE.Vector3;                // which way the flat side faces (default: away from the head's centre)
+  keepWidth?: boolean;               // not thinned into skinny strands (braids, locs, ties)
 };
 export type LockSpec = Look & {
   deg: number; a: number;            // root on the scalp
@@ -108,12 +109,16 @@ export class FlowHair {
   readonly base: THREE.Color; readonly tips: THREE.Color; readonly root: THREE.Color;
   /** segments along each lock: fewer for low detail (crowds) */
   private seg: number;
+  /** skinny strands (zaiyh, 2026-12-08: "the hair strands need to be skinny"): every lock is drawn this much narrower,
+   *  and spread() grows `density` times as many so the hair stays full */
+  strand = 0.52; density = 1.8;
   /** under a hat: drop locks rooted on the crown and keep the rest below the brim */
   constructor(color: string, tips?: string, public underHat = false, public detail = 1, public gloss = 0.55) {
     this.base = new THREE.Color(color);
     this.root = this.base.clone().multiplyScalar(0.78); // roots a little darker (0.62 read as a dark patch under the hair)
     this.tips = tips ? new THREE.Color(tips) : this.base.clone().lerp(new THREE.Color("#ffffff"), 0.12);
     this.seg = detail < 1 ? 9 : 16;
+    if (detail < 1) { this.strand = 0.75; this.density = 1.2; } // crowds: fewer, wider strands
   }
 
   /** grow a lock from the scalp */
@@ -159,11 +164,11 @@ export class FlowHair {
   braid(pts: THREE.Vector3[], w: number, opts: { tie?: string; tail?: number; shade?: number } = {}) {
     const c = new THREE.CatmullRomCurve3(pts), L = c.getLength(), turns = Math.max(2, L / (w * 1.15));
     for (let k = 0; k < 3; k++)
-      this.path({ pts, w: w * 0.62, thick: 0.85, curl: w * 0.24, waves: turns, phase: (k * Math.PI * 2) / 3, blunt: true, shade: (opts.shade ?? 1) * (k === 1 ? 0.92 : 1) });
+      this.path({ pts, w: w * 0.62, thick: 0.85, curl: w * 0.24, waves: turns, phase: (k * Math.PI * 2) / 3, blunt: true, keepWidth: true, shade: (opts.shade ?? 1) * (k === 1 ? 0.92 : 1) });
     const tail = opts.tail ?? 0.3, end = c.getPoint(1), dir = c.getTangent(1);
     if (tail > 0) {
       if (opts.tie) this.path({ pts: [end.clone().addScaledVector(dir, -0.04), end.clone().addScaledVector(dir, 0.05)], w: w * 0.75, thick: 1, blunt: true, color: opts.tie });
-      for (let k = 0; k < 3; k++) this.path({ pts: [end.clone(), end.clone().addScaledVector(dir, tail * 0.5).add(new THREE.Vector3((k - 1) * 0.04, 0, 0)), end.clone().addScaledVector(dir, tail).add(new THREE.Vector3((k - 1) * 0.07, 0, 0.02))], w: w * 0.45, thick: 0.7 });
+      for (let k = 0; k < 3; k++) this.path({ pts: [end.clone(), end.clone().addScaledVector(dir, tail * 0.5).add(new THREE.Vector3((k - 1) * 0.04, 0, 0)), end.clone().addScaledVector(dir, tail).add(new THREE.Vector3((k - 1) * 0.07, 0, 0.02))], w: w * 0.45, thick: 0.7, keepWidth: true });
     }
   }
 
@@ -199,7 +204,7 @@ export class FlowHair {
   }
 
   private tube(raw: THREE.Vector3[], o: Look) {
-    const w = o.w ?? 0.2, thick = o.thick ?? 0.45, shade = o.shade ?? 1, wave = o.wave ?? 0, waves = o.waves ?? 2, curl = o.curl ?? 0;
+    const w = (o.w ?? 0.2) * (o.color || o.keepWidth ? 1 : this.strand), thick = o.thick ?? 0.45, shade = o.shade ?? 1, wave = o.wave ?? 0, waves = o.waves ?? 2, curl = o.curl ?? 0;
     const phase = o.phase ?? this.nLock * 1.7, flick = o.flick ?? 0, solid = o.color ? new THREE.Color(o.color) : null;
     const curve = new THREE.CatmullRomCurve3(raw), N = this.seg * (curl ? 2 : 1), ring = Math.max(5, Math.round(RING * this.detail));
     const P = curve.getSpacedPoints(N), C = new THREE.Vector3(0, 0.6, 0);
@@ -293,7 +298,7 @@ export class FlowHair {
 export const jit = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
 /** n locks spread between two angles (with jitter); spec(deg, i, t) returns the lock */
 export const spread = (h: FlowHair, n: number, from: number, to: number, spec: (deg: number, i: number, t: number) => LockSpec | null) => {
-  n = Math.max(2, Math.round(n * h.detail));
+  n = Math.max(2, Math.round(n * h.detail * h.density));
   for (let i = 0; i < n; i++) {
     const t = n === 1 ? 0.5 : i / (n - 1), deg = from + (to - from) * t + jit(i, from) * ((to - from) / n) * 0.6;
     const s = spec(deg, i, t); if (s) h.lock(s);

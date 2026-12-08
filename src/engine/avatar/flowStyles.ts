@@ -74,6 +74,7 @@ const gather = (h: FlowHair, to: THREE.Vector3, n: number, from = 0, upto = 360,
   });
 /** a round bun of curled locks wound round a centre */
 const bunAt = (h: FlowHair, c: THREE.Vector3, r = 0.3, n = 9) => {
+  n = Math.round(n * h.density);
   for (let i = 0; i < n; i++) {
     const a0 = (i / n) * Math.PI * 2, pts: THREE.Vector3[] = [];
     for (let k = 0; k <= 6; k++) {
@@ -85,6 +86,7 @@ const bunAt = (h: FlowHair, c: THREE.Vector3, r = 0.3, n = 9) => {
 };
 /** a hanging tail from a tie: several locks through the given control points (offset per lock) */
 const tailFrom = (h: FlowHair, pts: THREE.Vector3[], n: number, o: { w?: number; spread?: number; wave?: number; curl?: number; waves?: number } = {}) => {
+  n = Math.round(n * h.density);
   for (let k = 0; k < n; k++) {
     const off = V(jit(k, 65) * (o.spread ?? 0.16), 0, jit(k, 66) * (o.spread ?? 0.16));
     h.path({ pts: pts.map((p, j) => p.clone().addScaledVector(off, j === 0 ? 0.25 : 1).add(V(0, j === pts.length - 1 ? jit(k, 67) * 0.3 : 0, 0))),
@@ -194,16 +196,18 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
   },
   slickBack: (h) => {
     h.gloss = 0.3; h.cap(fadeEdge, 0.8);
-    for (let k = 0; k < 13; k++) {
-      const x = (k / 12 - 0.5) * 0.9, zf = Math.sqrt(Math.max(0.01, 0.36 - x * x));
+    const nS = Math.round(13 * h.density);
+    for (let k = 0; k < nS; k++) {
+      const x = (k / (nS - 1) - 0.5) * 0.9, zf = Math.sqrt(Math.max(0.01, 0.36 - x * x));
       h.path({ pts: [V(x, 0.98, zf - 0.02), V(x * 1.02, 1.17, zf * 0.6), V(x * 1.05, 1.26, 0), V(x * 1.08, 1.18, -zf * 0.75), V(x * 1.1, 0.88, -zf - 0.06)], w: 0.2, thick: 0.4, shade: k % 2 ? 1 : 0.9 });
     }
     for (const sx of [-1, 1]) spread(h, 5, sx * 70, sx * 115, (deg) => ({ deg, a: A_SIDE - 0.12, len: 0.5, w: 0.32, thick: 0.3, sweep: sx * 75, lift: 0.02, grav: 0.4, out: 0.05 }));
   },
   quiff: (h) => {
     h.gloss = 0.4; h.cap(fadeEdge, 0.75);
-    for (let k = 0; k < 11; k++) { // tall front locks swept up and back, each a little different
-      const x = (k / 10 - 0.5) * 0.8, up = 0.3 + Math.cos(x * 2.2) * 0.12 + jit(k, 130) * 0.06;
+    const nQ = Math.round(11 * h.density);
+    for (let k = 0; k < nQ; k++) { // tall front locks swept up and back, each a little different
+      const x = (k / (nQ - 1) - 0.5) * 0.8, up = 0.3 + Math.cos(x * 2.2) * 0.12 + jit(k, 130) * 0.06;
       h.path({ pts: [onHead(V(x, 0.95, 0.6), 0.02), V(x * 1.05, 1.2 + up * 0.6, 0.6), V(x * 1.1 + jit(k, 131) * 0.08, 1.22 + up, 0.25), onHead(V(x * 1.1, 1.3, -0.25 + jit(k, 132) * 0.1), 0.06)],
         w: 0.3, thick: 0.45, shade: k % 2 ? 1 : 0.88 });
     }
@@ -216,7 +220,7 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     for (let k = 0; k < 9; k++) { // a crest of flat fins from the forehead to the nape
       const t = k / 8, phi = -1.0 + t * 2.6, root = V(0, 0.62 + 0.6 * Math.cos(phi), -0.6 * Math.sin(phi)); // phi: angle from straight up
       const n = root.clone().sub(V(0, 0.62, 0)).normalize(), back = V(0, 0, -1), hgt = 0.6 + Math.sin(Math.PI * t) * 0.3;
-      h.path({ pts: [root, root.clone().addScaledVector(n, hgt * 0.5).addScaledVector(back, 0.08), root.clone().addScaledVector(n, hgt).addScaledVector(back, 0.26)], w: 0.5, thick: 0.3, up: V(1, 0, 0) });
+      h.path({ pts: [root, root.clone().addScaledVector(n, hgt * 0.5).addScaledVector(back, 0.08), root.clone().addScaledVector(n, hgt).addScaledVector(back, 0.26)], w: 0.5, thick: 0.3, up: V(1, 0, 0), keepWidth: true });
     }
   },
   buzz: (h) => { h.gloss = 0.9; h.cap(fadeEdge, 0.85, 0.25); },
@@ -316,11 +320,11 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
     h.cap(longEdge, 0.7, 0.2);
     let k = 0;
     spread(h, 28, 40, 320, (deg, i) => {
-      const pts = h.lock({ deg, a: 0.2 + (i % 3) * 0.2, len: 1.35 + jit(i, 112) * 0.2, w: 0.17, thick: 1, blunt: true, sweep: jit(i, 113) * 10, lift: 0.2, grav: 1.4, out: 0.08 + (i % 3) * 0.03 });
+      const pts = h.lock({ deg, a: 0.2 + (i % 3) * 0.2, len: 1.35 + jit(i, 112) * 0.2, w: 0.17, thick: 1, blunt: true, keepWidth: true, sweep: jit(i, 113) * 10, lift: 0.2, grav: 1.4, out: 0.08 + (i % 3) * 0.03 });
       if (pts && k++ % 5 === 1) { const j = Math.floor(pts.length * 0.65); h.path({ pts: [pts[j], pts[j + 1]], w: 0.21, thick: 1, blunt: true, color: "#d9a93a" }); }
       return null;
     });
-    spread(h, 5, -36, 36, (deg) => ({ deg, a: 0.25, len: 0.55, w: 0.16, thick: 1, blunt: true, sweep: deg, lift: 0.4, grav: 1.4, out: 0.1 }));
+    spread(h, 5, -36, 36, (deg) => ({ deg, a: 0.25, len: 0.55, w: 0.16, thick: 1, blunt: true, keepWidth: true, sweep: deg, lift: 0.4, grav: 1.4, out: 0.1 }));
   },
   cornrows: (h) => {
     h.cap(fadeEdge, 0.55, 0.15);
@@ -385,8 +389,9 @@ export const buildFlowBeard = (style: "full" | "moustache" | "goatee" | "gnome",
     const tip = V(0, -0.95, 0.62);
     for (const sx of [-1, 1]) spread(h, 5, sx * 90, sx * 40, (deg, i, t) => ({ deg, a: aAt(0.55 - t * 0.28), len: 0.36, w: 0.26, thick: 0.55,
       sweep: sx * 8, lift: 0.1, grav: 1.3, out: 0.035, coverFace: true }));
-    for (let k = 0; k < 11; k++) {
-      const x = (k / 10 - 0.5) * 0.95, z = 0.62 - Math.abs(x) * 0.25;
+    const nG = Math.round(11 * h.density);
+    for (let k = 0; k < nG; k++) {
+      const x = (k / (nG - 1) - 0.5) * 0.95, z = 0.62 - Math.abs(x) * 0.25;
       h.path({ pts: [V(x, 0.12 - Math.abs(x) * 0.1, z), V(x * 0.8, -0.2, z + 0.08), V(x * 0.4, -0.6, 0.66), tip.clone().add(V(x * 0.08, jit(k, 72) * 0.08, 0))],
         w: 0.26, thick: 0.6, wave: 0.03, waves: 2, shade: k % 2 ? 1 : 0.9 });
     }
