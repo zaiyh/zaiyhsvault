@@ -5,6 +5,7 @@
 // Head space: head = rounded cylinder r 0.6, y 0..1.2 (origin at the chin, face toward +Z, character's left = +X);
 // the torso and arm tops sit at y 0.04, x -2..2, z -0.5..0.5.
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const PROFILE: [number, number][] = [[0, 1.2], [0.32, 1.2], [0.48, 1.16], [0.57, 1.06], [0.6, 0.92], [0.6, 0.3], [0.59, 0.18], [0.52, 0.06], [0.36, 0]];
 const ARC: number[] = [0];
@@ -34,6 +35,16 @@ export const surf = (deg: number, a: number, out = 0) => {
   return { p: new THREE.Vector3(s * r, y, c * r).addScaledVector(n, out), n };
 };
 
+/** push a point out along the ray from the head's centre until it is `out` above the scalp (for combed and gathered locks) */
+export const onHead = (q: THREE.Vector3, out = 0.04) => {
+  const C = new THREE.Vector3(0, 0.55, 0), d = q.clone().sub(C), L = d.length();
+  if (L < 1e-4) return q.clone();
+  d.divideScalar(L);
+  const inside = (t: number) => { const p = C.clone().addScaledVector(d, t); return p.y >= 0 && p.y <= 1.2 && Math.hypot(p.x, p.z) < rHead(p.y); };
+  let lo = 0, hi = 1.2;
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (inside(m)) lo = m; else hi = m; }
+  return L < hi + out ? C.clone().addScaledVector(d, hi + out) : q.clone();
+};
 /** keep a point outside the head, the shoulders and (unless allowed) the face; returns the push direction or null */
 const collide = (p: THREE.Vector3, m: number, coverFace: boolean): THREE.Vector3 | null => {
   // head
@@ -62,35 +73,43 @@ const collide = (p: THREE.Vector3, m: number, coverFace: boolean): THREE.Vector3
   return null;
 };
 
-export type LockSpec = {
-  deg: number; a: number;            // root on the scalp
-  len: number;                       // length in studs
+/** how a lock looks (shared by grown locks and locks along explicit points) */
+export type Look = {
   w?: number;                        // width at the belly (default 0.2)
-  thick?: number;                    // thickness / width (default 0.45)
-  sweep?: number;                    // direction over the scalp in degrees: 0 = down the head, 90 = toward the character's left
-  lift?: number;                     // how far the lock rises off the scalp at the root (volume), 0..1
-  grav?: number;                     // gravity, 0 = stiff (spiky), 1 = normal, 2 = heavy
+  thick?: number;                    // thickness / width (default 0.45); 1 = round (locs, braids)
   wave?: number; waves?: number;     // side-to-side wave amplitude and number of waves along the lock
   curl?: number;                     // spiral (ringlet) radius; uses `waves` turns
-  flick?: number;                    // the tip flips outward
-  out?: number;                      // layer: distance kept from the head (inner layers small, outer larger)
+  flick?: number;                    // the tip flips outward (negative: curls under, as on a bob)
   phase?: number;
-  coverFace?: boolean;
   shade?: number;                    // colour multiplier (under-layers darker)
+  blunt?: boolean;                   // keeps its width to a rounded end (locs, braids, ties) instead of a sharp point
+  color?: string;                    // a solid colour instead of the hair's (ties, cuffs)
+  up?: THREE.Vector3;                // which way the flat side faces (default: away from the head's centre)
 };
-/** a lock along explicit points (buns, tied tails) */
-export type PathSpec = { pts: THREE.Vector3[]; w?: number; thick?: number; shade?: number; wave?: number; waves?: number; curl?: number; phase?: number };
+export type LockSpec = Look & {
+  deg: number; a: number;            // root on the scalp
+  len: number;                       // length in studs
+  sweep?: number;                    // direction over the scalp in degrees: 0 = down the head, 90 = toward the character's left
+  lift?: number;                     // how far the lock rises off the scalp at the root (volume), 0..1+
+  grav?: number;                     // gravity, 0 = stiff (spiky), 1 = normal, 2 = heavy
+  out?: number;                      // layer: distance kept from the head (inner layers small, outer larger)
+  coverFace?: boolean;
+};
+/** a lock along explicit points (buns, tied tails, braids) */
+export type PathSpec = Look & { pts: THREE.Vector3[] };
 
 const RING = 7;
 
 export class FlowHair {
   private pos: number[] = []; private col: number[] = []; private idx: number[] = [];
   private nLock = 0;
+  /** parts with their own materials (hats, scrunchies, cuffs) */
+  readonly extra: THREE.Object3D[] = [];
   readonly base: THREE.Color; readonly tips: THREE.Color; readonly root: THREE.Color;
   /** segments along each lock: fewer for low detail (crowds) */
   private seg: number;
   /** under a hat: drop locks rooted on the crown and keep the rest below the brim */
-  constructor(color: string, tips?: string, public underHat = false, public detail = 1) {
+  constructor(color: string, tips?: string, public underHat = false, public detail = 1, public gloss = 0.55) {
     this.base = new THREE.Color(color);
     this.root = this.base.clone().multiplyScalar(0.62);
     this.tips = tips ? new THREE.Color(tips) : this.base.clone().lerp(new THREE.Color("#ffffff"), 0.12);
@@ -98,8 +117,8 @@ export class FlowHair {
   }
 
   /** grow a lock from the scalp */
-  lock(s: LockSpec) {
-    if (this.underHat && s.a < 0.62) return;
+  lock(s: LockSpec): THREE.Vector3[] | null {
+    if (this.underHat && s.a < 0.62) { if (s.len < 1.2) return null; s = { ...s, a: 0.64 }; }
     const { p: p0, n: n0 } = surf(s.deg, s.a, 0.01);
     const down = new THREE.Vector3(0, -1, 0);
     let tD = down.clone().addScaledVector(n0, -down.dot(n0));
@@ -124,30 +143,78 @@ export class FlowHair {
       if (this.underHat && p.y > 1.06) p.y = 1.06;
       pts.push(p.clone());
     }
-    if (pts.length < 3) return;
-    this.tube(pts, s.w ?? 0.2, s.thick ?? 0.45, s.shade ?? 1, s.wave ?? 0, s.waves ?? 2, s.curl ?? 0, s.phase ?? this.nLock * 1.7, s.flick ?? 0);
+    if (pts.length < 3) return null;
+    this.tube(pts, s);
+    return pts;
   }
 
   /** a lock along given points */
   path(s: PathSpec) {
+    if (this.underHat && s.pts.some((q) => q.y > 1.1)) return;
     const c = new THREE.CatmullRomCurve3(s.pts), pts = c.getPoints(this.seg);
-    this.tube(pts, s.w ?? 0.2, s.thick ?? 0.5, s.shade ?? 1, s.wave ?? 0, s.waves ?? 2, s.curl ?? 0, s.phase ?? this.nLock * 1.7, 0);
+    this.tube(pts, { thick: 0.5, ...s });
   }
 
-  private tube(raw: THREE.Vector3[], w: number, thick: number, shade: number, wave: number, waves: number, curl: number, phase: number, flick: number) {
-    const curve = new THREE.CatmullRomCurve3(raw), N = this.seg, ring = Math.max(5, Math.round(RING * this.detail));
+  /** a three-strand plait along the points; ends in a tie and a short brush unless `tail` is 0 */
+  braid(pts: THREE.Vector3[], w: number, opts: { tie?: string; tail?: number; shade?: number } = {}) {
+    const c = new THREE.CatmullRomCurve3(pts), L = c.getLength(), turns = Math.max(2, L / (w * 1.15));
+    for (let k = 0; k < 3; k++)
+      this.path({ pts, w: w * 0.62, thick: 0.85, curl: w * 0.24, waves: turns, phase: (k * Math.PI * 2) / 3, blunt: true, shade: (opts.shade ?? 1) * (k === 1 ? 0.92 : 1) });
+    const tail = opts.tail ?? 0.3, end = c.getPoint(1), dir = c.getTangent(1);
+    if (tail > 0) {
+      if (opts.tie) this.path({ pts: [end.clone().addScaledVector(dir, -0.04), end.clone().addScaledVector(dir, 0.05)], w: w * 0.75, thick: 1, blunt: true, color: opts.tie });
+      for (let k = 0; k < 3; k++) this.path({ pts: [end.clone(), end.clone().addScaledVector(dir, tail * 0.5).add(new THREE.Vector3((k - 1) * 0.04, 0, 0)), end.clone().addScaledVector(dir, tail).add(new THREE.Vector3((k - 1) * 0.07, 0, 0.02))], w: w * 0.45, thick: 0.7 });
+    }
+  }
+
+  /** a soft curly volume (afro, puffs, a high-top): a bumpy ellipsoid, shaded darker in the dips */
+  volume(center: THREE.Vector3, radii: THREE.Vector3, opts: { bump?: number; freq?: number; shade?: number; flatTop?: number } = {}) {
+    let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, this.detail < 1 ? 3 : 5);
+    g.deleteAttribute("normal"); g.deleteAttribute("uv");
+    g = mergeVertices(g);
+    const P = g.getAttribute("position"), v0 = this.pos.length / 3, bump = opts.bump ?? 0.06, f = opts.freq ?? 9, tmp = new THREE.Color();
+    for (let i = 0; i < P.count; i++) {
+      const n = new THREE.Vector3(P.getX(i), P.getY(i), P.getZ(i)).normalize();
+      const nz = (Math.sin(n.x * f + 1.3) * Math.sin(n.y * f * 1.1 + 0.7) * Math.sin(n.z * f * 0.9 + 2.1) + 0.5 * Math.sin((n.x + n.y - n.z) * f * 2.1)) / 1.5;
+      const q = new THREE.Vector3(n.x * radii.x, n.y * radii.y, n.z * radii.z).addScaledVector(n, bump * nz);
+      if (opts.flatTop !== undefined && q.y > opts.flatTop) q.y = opts.flatTop + (q.y - opts.flatTop) * 0.15;
+      q.add(center);
+      this.pos.push(q.x, q.y, q.z);
+      tmp.copy(this.base).multiplyScalar((opts.shade ?? 1) * (0.78 + 0.3 * (nz * 0.5 + 0.5)));
+      const band = Math.max(0, 1 - Math.abs(q.y - 1.15) / 0.12) * Math.max(0, n.z);
+      tmp.lerp(new THREE.Color("#ffffff"), 0.18 * band);
+      this.col.push(tmp.r, tmp.g, tmp.b);
+    }
+    const I = g.getIndex()!;
+    for (let i = 0; i < I.count; i++) this.idx.push(v0 + I.getX(i));
+    this.nLock++;
+  }
+
+  /** a part with its own material (a hat, a scrunchie, a cuff) */
+  solid(geo: THREE.BufferGeometry, color: string, at: [number, number, number], rot: [number, number, number] = [0, 0, 0], scale: [number, number, number] = [1, 1, 1], rough = 0.8) {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, side: THREE.DoubleSide }));
+    m.position.set(...at); m.rotation.set(...rot); m.scale.set(...scale); m.castShadow = true; m.receiveShadow = true;
+    this.extra.push(m);
+    return m;
+  }
+
+  private tube(raw: THREE.Vector3[], o: Look) {
+    const w = o.w ?? 0.2, thick = o.thick ?? 0.45, shade = o.shade ?? 1, wave = o.wave ?? 0, waves = o.waves ?? 2, curl = o.curl ?? 0;
+    const phase = o.phase ?? this.nLock * 1.7, flick = o.flick ?? 0, solid = o.color ? new THREE.Color(o.color) : null;
+    const curve = new THREE.CatmullRomCurve3(raw), N = this.seg * (curl ? 2 : 1), ring = Math.max(5, Math.round(RING * this.detail));
     const P = curve.getSpacedPoints(N), C = new THREE.Vector3(0, 0.6, 0);
     const frames: { T: THREE.Vector3; Nn: THREE.Vector3; B: THREE.Vector3 }[] = [];
     for (let i = 0; i <= N; i++) {
       const T = curve.getTangentAt(i / N).normalize();
-      const Nn = P[i].clone().sub(C); Nn.addScaledVector(T, -Nn.dot(T));
-      if (Nn.lengthSq() < 1e-6) Nn.set(0, 0, 1);
+      const Nn = o.up ? o.up.clone() : P[i].clone().sub(C); Nn.addScaledVector(T, -Nn.dot(T));
+      if (Nn.lengthSq() < 1e-3) { Nn.copy(i ? frames[i - 1].Nn : new THREE.Vector3(0, 0, 1)); Nn.addScaledVector(T, -Nn.dot(T)); }
+      if (Nn.lengthSq() < 1e-6) Nn.set(1, 0, 0).addScaledVector(T, -T.x);
       Nn.normalize();
       frames.push({ T, Nn, B: new THREE.Vector3().crossVectors(T, Nn).normalize() });
     }
     // waves, curls and a flicked tip move the centre line
     for (let i = 0; i <= N; i++) {
-      const t = i / N, f = frames[i], ramp = Math.min(1, t * 3);
+      const t = i / N, f = frames[i], ramp = o.blunt ? 1 : Math.min(1, t * 3);
       if (wave) P[i].addScaledVector(f.B, wave * Math.sin(phase + t * waves * Math.PI * 2) * ramp);
       if (curl) { const th = phase + t * waves * Math.PI * 2; P[i].addScaledVector(f.B, curl * Math.cos(th) * ramp).addScaledVector(f.Nn, curl * Math.sin(th) * ramp); }
       if (flick) P[i].addScaledVector(f.Nn, flick * t * t);
@@ -155,13 +222,15 @@ export class FlowHair {
     const v0 = this.pos.length / 3, tmp = new THREE.Color(), shineDir = new THREE.Vector3(0, 0.55, 0.85).normalize();
     for (let i = 0; i <= N; i++) {
       const t = i / N, f = frames[i];
-      // a full clump that keeps its width for most of its length, then comes to a sharp point
-      const taper = (0.6 + 0.4 * Math.min(1, t / 0.12)) * (t < 0.45 ? 1 : Math.pow(Math.max(0, 1 - (t - 0.45) / 0.55), 0.8)) * (1 + 0.12 * Math.sin(Math.PI * t));
+      // a full clump that keeps its width for most of its length, then comes to a sharp point (or a rounded end if blunt)
+      const taper = o.blunt ? Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (t - 0.88) / 0.12), 2))) * Math.sqrt(Math.min(1, 0.3 + t * 12))
+        : (0.6 + 0.4 * Math.min(1, t / 0.12)) * (t < 0.45 ? 1 : Math.pow(Math.max(0, 1 - (t - 0.45) / 0.55), 0.8)) * (1 + 0.12 * Math.sin(Math.PI * t));
       const rw = w * 0.5 * taper, rt = rw * thick;
       for (let k = 0; k < ring; k++) {
         const th = (k / ring) * Math.PI * 2, cx = Math.cos(th), sx = Math.sin(th);
         const q = P[i].clone().addScaledVector(f.B, cx * rw).addScaledVector(f.Nn, sx * rt);
         this.pos.push(q.x, q.y, q.z);
+        if (solid) { tmp.copy(solid).multiplyScalar(0.85 + 0.15 * sx); this.col.push(tmp.r, tmp.g, tmp.b); continue; }
         // colour: dark roots, base, lighter tips; strand streaks; a shine band around the crown on the lit side
         tmp.copy(this.root).lerp(this.base, Math.min(1, t / 0.35));
         if (t > 0.5) tmp.lerp(this.tips, Math.min(1, (t - 0.5) / 0.45));
@@ -181,13 +250,14 @@ export class FlowHair {
   }
 
   /** a smooth cap over the scalp so no skin shows between locks; edge(deg) = how far down it reaches (arc length) */
-  cap(edge: (deg: number) => number, shade = 0.75) {
-    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.root.clone().lerp(this.base, 0.35).multiplyScalar(shade);
+  cap(edge: (deg: number) => number, shade = 0.75, speckle = 0) {
+    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.root.clone().lerp(this.base, 0.35).multiplyScalar(shade), tmp = new THREE.Color();
     for (let j = 0; j <= V; j++) for (let i = 0; i <= U; i++) {
       const deg = (i / U) * 360, a = (j / V) * edge(deg > 180 ? deg - 360 : deg);
-      if (this.underHat && j === 0) { /* keep the crown: a hat sits on it */ }
       const { p } = surf(deg, a, 0.012);
-      this.pos.push(p.x, p.y, p.z); this.col.push(c.r, c.g, c.b);
+      this.pos.push(p.x, p.y, p.z);
+      tmp.copy(c).multiplyScalar(1 - speckle * (0.5 + jit(i * 31 + j, 7)));
+      this.col.push(tmp.r, tmp.g, tmp.b);
     }
     for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) {
       const a = v0 + j * (U + 1) + i, b = a + 1, c2 = a + U + 1, d = c2 + 1;
@@ -203,10 +273,18 @@ export class FlowHair {
     g.setAttribute("color", new THREE.Float32BufferAttribute(this.col, 3));
     g.setIndex(this.idx);
     g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0, side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: this.gloss, metalness: 0, side: THREE.DoubleSide }));
     m.castShadow = true; m.receiveShadow = true;
     m.userData.flowHair = true;
     return m;
+  }
+
+  /** the hair mesh plus any parts with their own materials */
+  group() {
+    const g = new THREE.Group();
+    if (this.pos.length) g.add(this.mesh());
+    for (const e of this.extra) g.add(e);
+    return g;
   }
 }
 

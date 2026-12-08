@@ -481,7 +481,10 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   sliding over the head and shoulders and stopping at the brows (unless `coverFace`). Full-width clumps that come to a point
   at the end read as fluffy; thin needles (width 0.2) or high `lift` read as spiky straw. Long hair needs width 0.4+.
 - **Styles:** fluffyBoy, animeMessy, wolfLong, summerWaves, wavyBangs, wispyBun, curlyPigtails; `hair.tips` for two-tone.
-  Use them for new characters instead of the old block styles (old styles are unchanged, so old casts still render the same).
+  Every older style name was rebuilt as flowing hair too (same names, so old casts pick it up when re-rendered); hair.ts now
+  only holds bald and the plain hats. New: `y2kCap`, `catEarHat` with `hair.hat`. Straw-hat and plain-hat hair is flowing.
+- **Gathered hair** (buns, ponytails, combed parts) must follow the scalp: sample points along the lock and push each out
+  with `onHead`; a straight line from root to tie cuts through the head or floats as a basket weave.
 - **Beards** full/goatee/moustache/gnome are soft locks now (all videos). **Crowds** wear a low-detail fluffy cut (tinted).
 - **Check hair on `HairSheet`** (`sheet.hair`, head and shoulders at 0/40/180 degrees, 4 characters per sheet; test casts
   in `projects/_hairlab/`). The portrait sheet is too wide to judge hair.

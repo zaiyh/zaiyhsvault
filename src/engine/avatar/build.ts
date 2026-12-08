@@ -96,7 +96,7 @@ export class Avatar {
     if (!hoodUp(def) && !def.gear?.knightHelmet) { // a knight's helm covers all the hair
       const hatted = !!(def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat || def.gear?.heraldCap);
       const flow = isFlowStyle(def.hair.style);
-      const hair = flow ? buildFlowHair(def.hair.style as never, def.hair.color, def.hair.tips, { underHat: hatted }) : buildHair(def.hair.style, def.hair.color);
+      const hair = flow ? buildFlowHair(def.hair.style, def.hair.color, def.hair.tips, { underHat: hatted, hat: def.hair.hat }) : buildHair(def.hair.style, def.hair.color);
       // under a cowboy hat: drop every lock that sits wholly above the brim (the hat covers it), and press the rest
       // down so nothing pokes through the crown or floats between the head and the brim (added 2026-12-05, sheriff)
       if (hatted && !flow) { // (flowing hair handles hats itself)
