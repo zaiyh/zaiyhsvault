@@ -48,3 +48,16 @@ usual speed-up artefact). Option: 1.08 -> 119.9 s at 202 wpm. audio/ is gitignor
 ffmpeg -ac 1 -ar 48000 -> narration_v1.wav, then speed_up_voice with words_v1.json (committed).
 Cloud setup: Whisper model needs huggingface.co + us.aws.cdn.hf.co allowed and HF_HUB_DISABLE_XET=1.
 Used: audio/narration.wav + words.json (1.12, 210 wpm). Next: stage 5, beats and storyboard.
+
+## Stage 5 (2026-12-08, waiting on zaiyh's approval)
+make_story.py -> story.json: 92 shots, mean 1.25 s; swing OK; spacing 0 FAIL (WARNs are the choir on the risers, arms out).
+Storyboard sheet out/sunrise_storyboard.jpg (board 4), beat table beats.md. Storyboard scores: colour 61.3 (mean luma 68
+vs 101: the predawn act is dark by design), detail 22.7 (sky-heavy hill shots).
+Added for it: choir4-7 in cast.json (same robe and ruff, own faces and hair) so the risers are full; clips crow and slump
+(rooster); crowd mood "sing"; choirHill setParams stone ([x, z]; this video uses (-9, -13)) and crowd lantern posts only
+at the sides (both were in front of the climax cameras on board 1-2).
+Board fixes worth keeping: a hidden sun is h -1 (h 0 showed in the gap under the far hills); a snap on a camera aimed at
+the far horizon runs it forward by metres (no snap there); lane shots face characters along the street (x) so close-ups
+stay inside z -4..4; choir close-ups dist 9.6, aimed 0.4 higher.
+Next: zaiyh approves the board (or asks for changes), then stage 6 (sounds and mix: Warrior risers on the hook, "because
+of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her signature; the audio needs the mp3 again).

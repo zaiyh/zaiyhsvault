@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 from story_kit import Kit, YAW, IMPACT, DOF
 
 # ---------------------------------------------------------------- looks and scenes
-def H(look, **sp): return dict(set="choirHill", look=look, setParams=sp)
+STONE = (-9.0, -13.0)                              # the singing stone, moved off the climax camera lines (it blocked 8 board frames at (0, -7))
+def H(look, **sp): return dict(set="choirHill", look=look, setParams={"stone": list(STONE), **sp})
 def R(look, **sp): return dict(set="rooftops", look=look, setParams=sp)
 def LN(look, **sp): return dict(set="hillLane", look=look, setParams=sp)
 SCENES = {"hilln": H("PREDAWN", night=True), "hillnc": H("PREDAWN", night=True, crowd=1), "hillp": H("DAWN_PINK"),
@@ -38,7 +39,9 @@ S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.
 # ================================================================ places and helpers
 def SUN(h, horizon=None, line=None, **kw):
     """the meter: h = number or [(f, v)]; line = the pink band (number or [(f, v)])"""
-    kk = lambda v: v if isinstance(v, (int, float)) else [{"f": f, "v": x} for f, x in v]
+    # board 2: a "hidden" sun (h 0) showed in the gap under the far hills; hidden now means well below (-1)
+    hid = lambda x: -1.0 if x <= 0.02 else x
+    kk = lambda v: hid(v) if isinstance(v, (int, float)) else [{"f": f, "v": hid(x)} for f, x in v]
     out = {"type": "sun", "h": kk(h)}
     if horizon is not None: out["horizon"] = horizon
     if line is not None: out["line"] = kk(line)
@@ -53,8 +56,8 @@ WARMF = lambda x, z, y=0: {"kind": "point", "pos": [x + 1.0, 3.6 + y, z - 1.2], 
 LANT = dict(prop="lantern", lantern={"flame": "gold", "light": 2.5})
 
 # Choir Hill: three riser rows (z 1.8 / 3.4 / 5.0, lift 0.6 / 1.2 / 1.8), the choir faces -z (yaw 180), the sun at -z
-CH = [("choir4", -4.5, 1.8, 0.6), ("wren", 0.0, 1.8, 0.6), ("choir2", 4.5, 1.8, 0.6), ("choir1", -2.25, 3.4, 1.2), ("choir5", 2.25, 3.4, 1.2),
-      ("choir3", -4.5, 5.0, 1.8), ("choir6", 0.0, 5.0, 1.8), ("choir7", 4.5, 5.0, 1.8)]
+CH = [("choir4", -5.6, 1.8, 0.6), ("wren", 0.0, 1.8, 0.6), ("choir2", 5.6, 1.8, 0.6), ("choir1", -2.8, 3.4, 1.2), ("choir5", 2.8, 3.4, 1.2),
+      ("choir3", -5.6, 5.0, 1.8), ("choir6", 0.0, 5.0, 1.8), ("choir7", 5.6, 5.0, 1.8)]
 POS = {c: (x, z, l) for c, x, z, l in CH}
 SINGF = ["eyesClosedTalk", "happyArcs", "proud", "eyesClosedTalk", "dotSmile", "hopeful", "eyesClosedTalk", "proud"]
 def CHOIR(sing=True, faces=None, style="normal", skip=(), only=None, yaw=180, extra=None):
@@ -69,27 +72,30 @@ def CHOIR(sing=True, faces=None, style="normal", skip=(), only=None, yaw=180, ex
         out.append(A(c, x, z, yaw, **kw))
     return out
 def CLOSE_CH(c, **kw):
-    x, z, l = POS[c]; return close_on(x, z, 180, y=l, **kw)
+    """a choir close-up: farther back than a plain close-up (sleeves and ruffs filled the frame) and aimed higher"""
+    x, z, l = POS[c]; return close_on(x, z, 180, y=l, **{"dist": 9.6, "ty": 5.1, "h": 5.4, **kw})
 
-RU = (0.0, -3.0); WR = (2.4, -3.0)                 # the climax: Rusty in front of the choir, Wren steps down beside her
-DADH, MUMH, MAYH, BAKH, BANDH = (-9.2, -5.6), (-11.6, -4.4), (-6.0, -6.4), (9.4, -6.2), (11.4, -3.6)
-RUC = (-6.6, -4.2)                                 # Rusty in the crowd on day three, before she climbs
+RU = (-1.2, -3.0); WR = (3.8, -3.0)   # 5 apart: both sing with arms out (spacing_check)                 # the climax: Rusty in front of the choir, Wren steps down beside her
+DADH, MUMH, MAYH, BAKH, BANDH = (-7.8, -8.6), (-10.4, -7.6), (-1.6, -12.4), (12.6, -11.4), (11.4, -3.6)   # clear of the lamp post at (-10, -3)
+RUC = (-4.2, -8.0)                                 # Rusty in the crowd on day three, before she climbs
 def HILLTOWN(mood="worried", seed=11, cheer=0.0, back=True):
     """the whole town on the hill: two side bands facing the sun (and the singing stone), one band behind the risers"""
     m = {"mood": mood, "cheer": cheer} if cheer else {"mood": mood}
-    out = [{"palette": "town", "count": 16, "area": [-22, -13, -12.5, 3], "facing": 150, "seed": seed, **m},
-           {"palette": "town", "count": 16, "area": [12.5, -13, 22, 3], "facing": 210, "seed": seed + 1, **m}]
+    out = [{"palette": "town", "count": 16, "area": [-23, -13, -14, 3], "facing": 150, "seed": seed, **m},
+           {"palette": "town", "count": 16, "area": [14, -13, 23, 3], "facing": 210, "seed": seed + 1, **m}]
     if back: out.append({"palette": "town", "count": 22, "area": [-15, 8, 15, 15], "facing": 180, "seed": seed + 2, **m})
     return out
 NAMED = lambda f="worried", g=None, sing=False: [A(ch, *p, YAW(p, (0, -9)), f if not g else g.get(ch, f), **({"clips": [("singArms", -1)], "talk": True, "talkStyle": "shout"} if sing else {}))
                                                  for ch, p in (("dad", DADH), ("mum", MUMH), ("mayor", MAYH), ("baker", BAKH))]
-BACK = lambda **kw: cam([0, 4, -30], [5, 7, 22], **{"push": 0.1, "fov": 45, **kw})   # from behind the choir, toward the ridge and the sun
-RIDGE = lambda **kw: cam([0, 3, -80], [0, 5, -4], **{"push": 0.06, "fov": 26, "hh": 0.25, **kw})   # telephoto on the ridge: the meter alone
-FRONT = lambda **kw: cam([0, 4.4, 3.0], [0.5, 5.2, -15], **{"push": 0.1, "fov": 50, **kw})   # the choir's faces, the town below behind them
+BACK = lambda **kw: cam([0, 4.5, -30], [5, 9.5, 24], **{"push": 0.1, "fov": 45, **kw})   # high enough to see over the choir   # from behind the choir, toward the ridge and the sun
+RIDGE = lambda **kw: cam([0, 3, -110], [0, 4.0, -24],   # past the singing stone (it filled the first board)
+                        **{"push": 0.06, "fov": 26, "hh": 0.25, **kw})   # telephoto on the ridge: the meter alone
+FRONT = lambda **kw: cam([0, 5.2, 3.0], [5.0, 5.8, -12.5],   # beside the singing stone
+                        **{"push": 0.1, "fov": 50, **kw})   # the choir's faces, the town below behind them
 
 # rooftops: Rusty sings at the chimney; the hatch at (-3, 1.8)
 RR = (2.6, 0.4)
-ROOF_BACK = lambda **kw: cam([2.2, 4.0, -30], [-0.2, 4.6, 7.5], **{"push": 0.1, "fov": 55, **kw})
+ROOF_BACK = lambda **kw: cam([3.0, 4.2, -30], [1.2, 5.4, 9.5], **{"push": 0.04, "fov": 55, **kw})   # board 2: closer put her arm across the lens
 ROOF_FACE = lambda **kw: cam([RR[0], 4.7, RR[1]], [RR[0] - 3.9, 4.9, RR[1] - 4.0], **{"push": 0.1, "fov": 46, **kw})   # 3/4 front, clear of the chimney
 SIG = lambda at=0, g=0: {"type": "lantern_creak", "at": at, "gain": g}   # Rusty's signature: a rusty-gate creak on her voice reveals
 
@@ -101,7 +107,7 @@ OBJ = lambda *items: {"type": "objects", "items": list(items)}
 
 # ================================================================ 1. the hook (0-7.4 s): singing, the sun comes up, my voice, the dark week
 # "In this town,": frame 0 is the choir mid-song on the hill, faces lit pink, a snap from frame 0
-S("town", 0, "hillp", CHOIR(), cam([0, 5.3, 2.5], [1.6, 5.5, -9.5], push=0.12, fov=50), vfx=[SUN([(0, 0.35), (25, 0.6)])], lights=[FK(0, 1.8, 180, y=0.6)])
+S("town", 0, "hillp", CHOIR(), cam([0, 5.4, 2.5], [2.4, 6.2, -13.5], push=0.12, fov=50), vfx=[SUN([(0, 0.35), (25, 0.6)])], lights=[FK(0, 1.8, 180, y=0.6)])
 # "kids sing the sun up every morning.": from behind the choir, the sun climbs over the ridge (the meter, shown at once)
 d = D(3)
 S("sunup", 3, "hillp", CHOIR(), BACK(), vfx=[SUN([(0, 0.15), (d, 0.85)])])
@@ -109,12 +115,12 @@ S("sunup", 3, "hillp", CHOIR(), BACK(), vfx=[SUN([(0, 0.15), (d, 0.85)])])
 S("rusty", 10, "roofp", [A("rusty", *RR, 215, "excited", [(13, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout")], ROOF_FACE(), vfx=[SUN(0.05, ROOFH, line=0.8)],
   lights=[FK(*RR, 215, c="#ffd0d8")], sfx=[SIG()])
 # "rusty gate.": a rooster on the parapet flaps off in a burst of feathers
-S("gate", 14, "roofp", [A("rooster", 5.2, -1.0, 230, "shocked", clips=[("crow", -1)]), A("rusty", *RR, 200, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")],
-  cam([5.2, 1.6, -1.0], [3.0, 2.4, 3.6], push=0.12, fov=46), vfx=[SUN(0.05, ROOFH, line=0.8), FEATHERS([5.2, 2.0, -1.0], 3)], pop=14)
+S("gate", 14, "roofp", [A("rooster", 5.4, -3.8, 230, "shocked", clips=[("crow", -1)]), A("rusty", *RR, 200, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")],
+  cam([5.4, 2.0, -3.8], [5.6, 3.2, 2.2], push=0.12, fov=50), vfx=[SUN(0.05, ROOFH, line=0.8), FEATHERS([5.4, 2.0, -3.8], 3)], pop=14)
 # "And one week,": flash forward: the whole town on the dark hill with lanterns, waiting
 S("oneweek", 16, "hillnc", CHOIR(False, "worried") + NAMED(), cam([0, 2, 0], [4, 14, -26], push=0.1, fov=52), crowds=HILLTOWN("worried"), vfx=[SUN(0.0, line=0.15)])
 # "because of me,": her guilty face in the crowd, lantern light
-S("becauseme", 19, "hillnc", [A("rusty", *RUC, 160, "awkward", [(21, "heartbroken")], **LANT)], close_on(*RUC, 160, push=0.1), lights=[FK(*RUC, 160, i=70, c="#b8c8ff"), WARMF(*RUC)],
+S("becauseme", 19, "hillnc", [A("rusty", *RUC, 175, "awkward", [(21, "heartbroken")], **LANT)], close_on(*RUC, 175, push=0.1), lights=[FK(*RUC, 175, i=70, c="#b8c8ff"), WARMF(*RUC)],
   crowds=HILLTOWN("worried")[:1])
 # "the sun didn't come up at all.": from behind the town: a black ridge, only the pink line
 d = D(22)
@@ -133,7 +139,7 @@ S("upcomes", 43, "hillp", CHOIR(), BACK(push=0.14), vfx=[SUN([(0, 0.1), (d, 1.0)
 S("bakers", 47, "lanen", [A("baker", -7.6, -2.6, 30, "happyArcs", [(50, "proud")], item={"kind": "loaf"})], cam([-8.6, 3.0, -3.6], [-4.0, 3.4, 3.3], push=0.15, fov=58),
   vfx=[OBJ({"kind": "candle", "pos": [-9.2, 0, -3.4]}, {"kind": "candle", "pos": [-6.4, 0, -3.5]})], lights=[FK(-7.6, -2.6, 30, i=80, c="#ffc890")])
 # "Roosters wait for the first note.": a rooster on a doorstep, head cocked toward the hill
-S("roosters", 53, "lanen", [A("rooster", -2.6, -2.9, 160, "suspicious", [(57, "confused")], clips=[("turnHeadLeft", 56)])], cam([-2.6, 1.6, -2.9], [-0.4, 1.4, 1.4], push=0.12, fov=46),
+S("roosters", 53, "lanen", [A("rooster", -2.6, -2.9, 160, "suspicious", [(57, "confused")], clips=[("turnHeadLeft", 56)])], cam([-2.6, 1.8, -2.9], [0.6, 2.6, 2.6], push=0.12, fov=50),
   lights=[FK(-2.6, -2.9, 160, i=50, y=-3)])
 # "Nobody here owns an alarm clock.": an alarm clock out with the milk bottles on the step, low and close
 S("noclock", 59, "lanen", [], cam([5.0, 0.6, -3.3], [6.4, 1.3, -0.4], push=0.2, fov=40), vfx=[OBJ({"kind": "alarmClock", "pos": [5.0, 0.35, -3.4], "yaw": 20})],
@@ -159,31 +165,31 @@ S("weird", 87, "roofn", [A("rusty", *RR, 215, "mischief", [(90, "suspicious")])]
 # "Every morning, before the choir even starts,": the hill at night, the risers empty, the lamps lit
 S("beforechoir", 92, "hilln", [], cam([0, 2.5, 2.5], [-9, 6, -16], push=0.1, fov=52), vfx=[SUN(0.0, line=0.25)])
 # "the sky over our": our roof, nobody there, the hatch open, the sky pink behind the chimney
-S("skyover", 99, "roofp", [A("rooster", 5.4, -4.6, 160, "suspicious")], cam([1.5, 3.0, -6], [-4.5, 9.5, 8.5], push=0.08, fov=56), vfx=[SUN(0.08, ROOFH, line=0.9)])
+S("skyover", 99, "roofp", [A("rooster", 5.4, -4.6, 160, "confused")], cam([1.5, 3.0, -6], [-4.5, 9.5, 8.5], push=0.08, fov=56), vfx=[SUN(0.08, ROOFH, line=0.9)])
 # "is already pink.": the chimney pots against the pink line
-S("pink", 104, "roofp", [], cam([2.6, 6.2, -30], [1.0, 3.6, 3.8], push=0.12, fov=44), vfx=[SUN(0.1, ROOFH, line=1.0)], pop=106)
+S("pink", 104, "roofp", [], cam([2.6, 9.5, -30], [-1.4, 2.4, 4.8], push=0.12, fov=54), vfx=[SUN(0.1, ROOFH, line=1.0)], pop=106)
 # "I'm not allowed in the choir.": at the edge of the hill by the oak, watching the choir sing
 NA = (-12.5, 5.5)
-S("notallowed", 107, "hilln", [A("rusty", *NA, YAW(NA, (0, 3)), "heartbroken", [(110, "pout")])] + CHOIR(), close_on(*NA, YAW(NA, (0, 3)) + 40, push=0.1, side=1.0),
+S("notallowed", 107, "hilln", [A("rusty", *NA, YAW(NA, (0, 3)), "heartbroken", [(110, "pout")])] + CHOIR(faces=["neutralTalk"]), close_on(*NA, YAW(NA, (0, 3)) + 40, push=0.1, side=1.0, ty=4.3),
   vfx=[SUN(0.05, line=0.4)], lights=[FK(*NA, YAW(NA, (0, 3)) + 40, i=90, c="#c8d0ff")])
 # "My voice is too loud": flashback, she sings in the front row; the choir cringes
 S("tooloud", 113, "hillp", [A("rusty", 0, 0.2, 180, "excited", [(116, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout")]
   + CHOIR(False, ["squeeze", "disgust", "dizzy", "squeeze"], skip={"wren"}) + [A("wren", 0, 1.8, 180, "squeeze", lift=0.6, clips=[("cower", 3)])],
-  cam([0, 4.4, 1.2], [1.0, 5.0, -10], push=0.1, fov=50), vfx=[SUN(0.2)], lights=[FK(0, 0.2, 180)], sfx=[SIG(0, -6)], pop=117)
+  cam([0, 3.9, 1.2], [1.4, 5.0, -12], push=0.1, fov=50), vfx=[SUN(0.2)], lights=[FK(0, 0.2, 180)], sfx=[SIG(0, -6)], pop=117)
 # "and too wrong.": Wren close, disgusted
 S("toowrong", 118, "hillp", [A("wren", 0, 1.8, 180, "disgust", [(120, "angryFrown")], lift=0.6)] + CHOIR(False, ["squeeze"], only={"choir1", "choir5"}),
   CLOSE_CH("wren", side=-1.2), vfx=[SUN(0.2)], lights=[FK(0, 1.8, 180, y=0.6)])
 # "So every morning at five,": the hatch, she climbs out into the dark
 lc = L(121, 122)
 S("atfive", 121, "roofn", [A("rusty", -3, 2.1, 200, "determined", [(125, "mischief")], clips=[("climbUp", 122)], lift=[(0, -3.0), (lc + 4, -3.0), (lc + 16, 0.3)])],
-  cam([-3, 2.6, 1.8], [0.6, 5.6, 8.4], push=0.1, fov=50), vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(-3, 2.1, 200, i=80, c="#c8d0ff")], touch=["rusty", "set"])
+  cam([-3, 2.8, 1.8], [-0.8, 4.6, -5.2], push=0.1, fov=50), vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(-3, 2.1, 200, i=80, c="#c8d0ff")], touch=["rusty", "set"])
 # "I climb onto our roof": high over the roof, she walks to the chimney
 d = D(126)
-S("climbroof", 126, "roofn", [A("rusty", 0, 0, None, "determined", clips=[("walk", -1)], path=[(0, -2.4, 3.2), (d, 1.8, 1.0)])], cam([0, 1.5, -0.5], [-6, 11, 9], push=0.08, fov=54),
-  vfx=[SUN(0.0, ROOFH, line=0.5)])
+S("climbroof", 126, "roofn", [A("rusty", 0, 0, None, "determined", clips=[("walk", -1)], path=[(0, -2.4, 3.2), (d, 1.8, 1.0)])], cam([0, 1.5, 0.5], [-5, 7, 8.5], push=0.08, fov=54),
+  vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(0, 2, 30, i=120, c="#c8d0ff")])
 # "and sing to the chimney.": from behind her, belting at the chimney, Choir Hill far off, the line glows
 d = D(131)
-S("chimney", 131, "roofn", [A("rusty", *RR, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")], ROOF_BACK(), vfx=[SUN([(0, 0.0), (d, 0.06)], ROOFH, line=[(0, 0.4), (d, 0.85)])],
+S("chimney", 131, "roofp", [A("rusty", *RR, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")], ROOF_BACK(), vfx=[SUN([(0, 0.0), (d, 0.06)], ROOFH, line=[(0, 0.4), (d, 0.85)])],
   sfx=[SIG(4, -4)])
 
 # ================================================================ 4. Wren, the nickname, Dad (36.9-44.4 s)
@@ -192,11 +198,11 @@ S("wren", 136, "hillp", CHOIR(only={"wren", "choir1", "choir5", "choir6"}, faces
 WL = (-3.0, -0.8)
 S("callsme", 144, "lanep", [A("wren", *WL, 70, "smug", [(147, "laugh")], clips=[("pointSide", 146)], talk=True)], close_on(*WL, 70, push=0.12, side=-1.0), lights=[FK(*WL, 70, c="#ffd0d8")], pop=147)
 # "Now everyone calls me": the lane, everyone laughing at her
-S("everyone", 148, "lanep", [A("choir1", -6.5, 0.6, 140, "laugh"), A("choir4", -3.4, 1.4, 170, "bigHappy"), A("baker", 2.0, 1.2, -150, "laugh")], cam([-1, 4.0, 1.0], [0.5, 4.6, -3.6], push=0.15, fov=56),
-  crowds=[{"palette": "town", "count": 14, "area": [-14, 0.5, 14, 3.6], "facing": 180, "mood": "cheer", "seed": 21, "cheer": 0.2}], lights=[FK(-1, 1, 180, i=70)])
+S("everyone", 148, "lanep", [A("choir1", -7.6, 0.2, 100, "laugh"), A("choir4", -2.8, 1.8, 110, "bigHappy"), A("baker", 1.0, 2.8, 80, "laugh")], cam([-2, 4.2, 1.2], [10, 5.0, -1.5], push=0.15, fov=54),
+  crowds=[{"palette": "town", "count": 14, "area": [-14, 0.5, 5, 3.6], "facing": 95, "mood": "cheer", "seed": 21, "cheer": 0.2}], lights=[FK(-1, 1, 180, i=70)])
 # "Rusty.": her face, embarrassed
 RL = (1.0, -1.6)
-S("rustyname", 152, "lanep", [A("rusty", *RL, -70, "embarrassed", [(152, "pout")])], close_on(*RL, -70, push=0.12), lights=[FK(*RL, -70, c="#ffd0d8")])
+S("rustyname", 152, "lanep", [A("rusty", *RL, -70, "embarrassed", [(152, "pout")])], close_on(*RL, -70, push=0.12, ty=4.4), lights=[FK(*RL, -70, c="#ffd0d8")])
 # "Dad always says one thing.": Dad at his door in pyjamas, a milk bottle, yawning
 S("dadsays", 153, "lanep", [A("dad", *DADL, 25, "yawn", [(156, "dotSmile")], item={"kind": "milkBottle"})], cam([DADL[0], 4.0, DADL[1]], [DADL[0] + 2.6, 4.6, 3.4], push=0.15, fov=50),
   lights=[FK(*DADL, 25, c="#ffd0d8")])
@@ -204,14 +210,14 @@ S("dadsays", 153, "lanep", [A("dad", *DADL, 25, "yawn", [(156, "dotSmile")], ite
 S("heavy", 158, "lanep", [A("dad", *DADL, 25, "neutralTalk", [(161, "wink")], item={"kind": "milkBottle"}, talk=True)], close_on(*DADL, 25, push=0.12, dist=6.2), lights=[FK(*DADL, 25, c="#ffd0d8")])
 
 # ================================================================ 5. the complaint, the new rule, the lock (44.4-50.3 s)
-S("complained", 163, "lanep", [], cam([0, 3.0, 2.0], [4.0, 6.5, -3.6], push=0.15, fov=56),
-  crowds=[{"palette": "town", "count": 16, "area": [-10, 0.2, 10, 3.6], "facing": 190, "mood": "angry", "seed": 31}], lights=[FK(0, 2, 180, i=60)])
-MYL = (-1.5, -0.4)
-S("mayorrule", 167, "lanep", [A("mayor", *MYL, -60, "stern", [(171, "smug")], clips=[("pointUp", 170)])], close_on(*MYL, -60, push=0.12, dist=9.0, side=1.6),
-  crowds=[{"palette": "town", "count": 8, "area": [-14, 0.6, -6, 3.6], "facing": 120, "mood": "angry", "seed": 33}], lights=[FK(*MYL, -60, c="#ffd0d8")])
-S("nosinging", 173, "lanep", [A("mayor", *MYL, -60, "sternTalk", [(176, "stern")], talk=True)], close_on(*MYL, -60, push=0.12, side=-1.0), lights=[FK(*MYL, -60, c="#ffd0d8")])
+S("complained", 163, "lanep", [], cam([-2, 3.0, 2.0], [12, 10.5, -3.8], push=0.12, fov=54),
+  crowds=[{"palette": "town", "count": 16, "area": [-12, 0.2, 5, 3.6], "facing": 190, "mood": "angry", "seed": 31}], lights=[FK(0, 2, 180, i=60)])
+MYL = (-1.5, -0.4)   # he faces along the street (-x): a camera in front of him stays inside the lane
+S("mayorrule", 167, "lanep", [A("mayor", *MYL, -90, "stern", [(171, "smug")], clips=[("pointUp", 170)])], close_on(*MYL, -90, push=0.12, dist=9.0, side=1.6),
+  crowds=[{"palette": "town", "count": 8, "area": [6, -2, 14, 2], "facing": -90, "mood": "angry", "seed": 33}], lights=[FK(*MYL, -90, c="#ffd0d8")])
+S("nosinging", 173, "lanep", [A("mayor", *MYL, -90, "angryTalk", [(176, "stern")], talk=True)], close_on(*MYL, -90, push=0.12, side=-1.0), lights=[FK(*MYL, -90, c="#ffd0d8")])
 # "Mum locked the roof hatch.": the padlock snaps shut, Mum stern
-S("locked", 177, "roofl", [A("mum", -3.0, 3.6, 180, "stern", [(180, "smug")], item={"kind": "padlock"})], cam([-2.6, 3.2, 2.6], [-6.2, 4.8, -2.6], push=0.12, fov=48),
+S("locked", 177, "roofl", [A("mum", -3.0, 3.6, 180, "stern", [(180, "smug")], item={"kind": "padlock"})], cam([-3.0, 4.2, 3.4], [-5.6, 5.0, -3.6], push=0.12, fov=50),
   vfx=[SUN(0.0, ROOFH, line=0.5)], lights=[FK(-3.0, 3.6, 180, i=90, c="#c8d0ff")], pop=178)
 
 # ================================================================ 6. the failed days (50.3-64.9 s)
@@ -233,24 +239,24 @@ S("beautifully", 209, "hilln", [A("wren", 0, -0.6, 180, "eyesClosedTalk", [(210,
 d = D(211)
 S("thinner", 211, "hilln", [], RIDGE(), vfx=[SUN(0.0, line=[(0, 0.55), (d, 0.15)])])
 # "The mayor called in the brass band.": the band on the hill, trumpet and tuba, the mayor pointing them on
-S("brass", 216, "hilln", [A("bandsman", 2.2, -3.2, 180, "determined", item={"kind": "bandTrumpet"}, clips=[("playTrumpet", -1)]), A("mayor", -2.4, -2.6, 150, "hopeful", [(221, "proud")], clips=[("pointSide", 220)])],
-  cam([0, 3.6, -3], [4.5, 4.8, -13.5], push=0.1, fov=52), vfx=[SUN(0.0, line=0.2), OBJ({"kind": "tuba", "pos": [4.6, 0, -2.6], "yaw": 160})], lights=[FK(0, -3, 180, i=90, c="#c8d0ff")])
+S("brass", 216, "hilln", [A("bandsman", 2.2, -3.2, 180, "determined", item={"kind": "bandTrumpet"}, clips=[("playTrumpet", -1)]), A("mayor", -3.6, -2.4, 150, "hopeful", [(221, "proud")], clips=[("pointSide", 220)])],
+  cam([0, 3.6, -3], [9.5, 5.0, -10.5], push=0.1, fov=52), vfx=[SUN(0.0, line=0.2), OBJ({"kind": "tuba", "pos": [4.6, 0, -2.6], "yaw": 160})], lights=[FK(0, -3, 180, i=90, c="#c8d0ff")])
 # "Trumpets aren't singing.": blasting, cheeks puffed; a puff from the bell
 S("trumpets", 223, "hilln", [A("bandsman", 2.2, -3.2, 180, "squeeze", [(225, "dizzy")], item={"kind": "bandTrumpet"}, clips=[("playTrumpet", -1)])], close_on(2.2, -3.2, 180, push=0.1, side=1.6, dist=8.4),
   vfx=[SUN(0.0, line=0.2), PUFF([2.4, 4.6, -5.0], 4)], lights=[FK(2.2, -3.2, 180, c="#c8d0ff")])
-S("stayedblack", 226, "hilln", [A("bandsman", 2.2, -3.2, 180, "gloomy", item={"kind": "bandTrumpet"})], cam([0, 3.5, -40], [4.0, 6.5, 6.5], push=0.08, fov=48), vfx=[SUN(0.0, line=0.08)])
+S("stayedblack", 226, "hilln", [A("bandsman", 2.2, -3.2, 180, "gloomy", item={"kind": "bandTrumpet"})], cam([0, 3.5, -40], [7.0, 11.0, 9.0], push=0.08, fov=48), vfx=[SUN(0.0, line=0.08)])
 
 # ================================================================ 7. day three, the dark hill, the realisation (64.9-81.3 s)
-S("daythree", 230, "lanef", [], cam([0, 3, -3], [-14, 6.5, 3.6], push=0.1, fov=56), sfx=[{"type": "transition", "at": 0, "gain": -4}])
-S("milk", 232, "lanef", [], cam([-2.0, 0.6, -3.6], [-0.8, 1.5, -0.8], push=0.15, fov=40), vfx=[OBJ({"kind": "milkBottleFrozen", "pos": [-1.5, 0.35, -3.3], "yaw": 15})], lights=[FK(-1.5, -3.3, 20, i=50, y=-3.8)], pop=234)
-S("gaveup", 238, "lanef", [A("rooster", -2.6, -2.9, 160, "gloomy", clips=[("slump", 239)])], cam([-2.6, 1.4, -2.9], [-0.6, 1.6, 1.4], push=0.08, fov=46), lights=[FK(-2.6, -2.9, 160, i=50, y=-3)])
+S("daythree", 230, "lanef", [A("baker", -7.6, -2.6, 60, "hopeful", item={"kind": "loaf"})], cam([0, 3, -3], [-14, 6.5, 3.6], push=0.1, fov=56), sfx=[{"type": "transition", "at": 0, "gain": -4}])
+S("milk", 232, "lanef", [], cam([-1.5, 0.8, -3.3], [0.4, 2.2, 0.6], push=0.15, fov=44), vfx=[OBJ({"kind": "milkBottleFrozen", "pos": [-1.5, 0.35, -3.3], "yaw": 15})], lights=[FK(-1.5, -3.3, 20, i=50, y=-3.8)], pop=234)
+S("gaveup", 238, "lanef", [A("rooster", -2.6, -2.9, 160, "gloomy", clips=[("slump", 239)])], cam([-2.6, 1.8, -2.9], [0.6, 2.6, 2.6], push=0.08, fov=50), lights=[FK(-2.6, -2.9, 160, i=50, y=-3)])
 # "The whole town stood on the hill": high and wide, lanterns, faces toward the black ridge
-S("wholetown", 242, "hillnc", CHOIR(False, "worried") + NAMED(), cam([0, 1.5, 2], [0, 13, -24], push=0.08, fov=56), crowds=HILLTOWN("worried"), vfx=[SUN(0.0, line=0.12)])
+S("wholetown", 242, "hillnc", CHOIR(False, "worried") + NAMED(), cam([0, 1.5, 2], [7, 13, -24], push=0.08, fov=56), crowds=HILLTOWN("worried"), vfx=[SUN(0.0, line=0.12)])
 # "in the dark, waiting.": Mum and Dad with a lantern, tired and worried
-S("waiting", 249, "hillnc", [A("dad", *DADH, 150, "worried", [(251, "gloomy")], **LANT), A("mum", *MUMH, 150, "nervous", [(252, "worried")])],
-  cam([-10.4, 4.6, -5.0], [-6.5, 5.2, -12.6], push=0.1, fov=48), lights=[FK(-10.4, -5, 150, i=60, c="#b8c8ff"), WARMF(*DADH)], crowds=HILLTOWN("worried")[:1])
+S("waiting", 249, "hillnc", [A("dad", *DADH, 115, "worried", [(251, "gloomy")], **LANT), A("mum", *MUMH, 115, "nervous", [(252, "worried")])],
+  cam([-9.1, 4.6, -8.1], [-1.6, 5.2, -11.4], push=0.1, fov=48), lights=[FK(-9.1, -8.1, 150, i=60, c="#b8c8ff"), WARMF(*DADH)], crowds=HILLTOWN("worried")[:1])
 # "That's when I understood.": her face changes, snap
-S("understood", 253, "hillnc", [A("rusty", *RUC, 160, "thinking", [(256, "surprised")], **LANT)], close_on(*RUC, 160, push=0.1, side=-1.2), lights=[FK(*RUC, 160, i=70, c="#b8c8ff"), WARMF(*RUC)],
+S("understood", 253, "hillnc", [A("rusty", *RUC, 175, "thinking", [(256, "hopeful")], **LANT)], close_on(*RUC, 175, push=0.1, side=-1.2), lights=[FK(*RUC, 175, i=70, c="#b8c8ff"), WARMF(*RUC)],
   crowds=HILLTOWN("worried")[:1])
 # "Pretty songs don't wake the sun.": Wren singing softly, nothing
 S("pretty", 257, "hilln", CHOIR(only={"wren", "choir1", "choir5"}, faces=["eyesClosedTalk", "hopeful"]), CLOSE_CH("wren", side=-1.4, push=0.1), vfx=[SUN(0.0, line=0.3)], lights=[FK(0, 1.8, 180, i=90, y=0.6, c="#c8d0ff")])
@@ -264,16 +270,16 @@ S("foryears", 266, "roofp", [A("rusty", *RR, 180, "eyesClosedTalk", clips=[("sin
 # "singing it the rest of the way up.": the callback framing of "and up it comes": the choir at six, the sun from halfway
 d = D(273)
 S("restofway", 273, "hillp", CHOIR(), BACK(push=0.14), vfx=[SUN([(0, 0.45), (d, 1.0)])])
-S("dadright", 281, "hillnc", [A("dad", *DADH, 150, "yawn", [(283, "dotSmile")], **LANT)], close_on(*DADH, 150, push=0.1), lights=[FK(*DADH, 150, i=70, c="#b8c8ff"), WARMF(*DADH)],
+S("dadright", 281, "hillnc", [A("dad", *DADH, 115, "yawn", [(283, "dotSmile")], **LANT)], close_on(*DADH, 115, push=0.1), lights=[FK(*DADH, 115, i=70, c="#b8c8ff"), WARMF(*DADH)],
   crowds=HILLTOWN("worried")[:1])
-S("heavysleeper", 284, "hillnc", [A("rusty", *RUC, 160, "surprised", [(287, "determined")], **LANT)], close_on(*RUC, 160, push=0.1, side=1.2), lights=[FK(*RUC, 160, i=70, c="#b8c8ff"), WARMF(*RUC)],
+S("heavysleeper", 284, "hillnc", [A("rusty", *RUC, 175, "surprised", [(287, "determined")], **LANT)], close_on(*RUC, 175, push=0.1, side=1.2), lights=[FK(*RUC, 175, i=70, c="#b8c8ff"), WARMF(*RUC)],
   crowds=HILLTOWN("worried")[:1])
 
 # ================================================================ 8. the climax (81.3-107.9 s)
 # "I climbed the hill.": she walks out of the crowd to the front of the choir
 d = D(289)
-S("climbed", 289, "hillnc", [A("rusty", 0, 0, None, "determined", clips=[("walk", -1)], path=[(0, -5.4, -5.0), (d, RU[0], RU[1])])] + CHOIR(False, "suspicious") + NAMED("stunned"),
-  cam([-2.4, 4.2, -4.0], [-4.2, 5.2, -14.5], to=[-1.2, 5.0, -13.0], fov=50, hh=0.4), crowds=HILLTOWN("stunned"), lights=[FK(-2.4, -4, 180, i=90, c="#b8c8ff")])
+S("climbed", 289, "hillnc", [A("rusty", 0, 0, None, "determined", clips=[("walk", -1)], path=[(0, *RUC), (d, RU[0], RU[1])])] + CHOIR(False, "suspicious") + NAMED("surprised"),
+  cam([-2.6, 4.2, -5.5], [7.5, 5.0, -8.5], to=[7.0, 5.0, -6.5], fov=50, hh=0.4), crowds=HILLTOWN("stunned"), lights=[FK(-2.4, -4, 180, i=90, c="#b8c8ff")])
 # "Everyone who called me": everyone watching her, from in front of her
 S("everyonew", 293, "hillnc", [A("rusty", *RU, 180, "determined", [(295, "nervous")])] + CHOIR(False, ["suspicious", "blank", "deadpan"]) + NAMED("blank"),
   cam([0, 4.2, -1.0], [-1.0, 4.8, -12.5], push=0.08, fov=52), crowds=HILLTOWN("stunned"), lights=[FK(*RU, 180, i=100, c="#b8c8ff")])
@@ -283,14 +289,14 @@ S("wrenwatch", 297, "hillnc", CHOIR(False, ["suspicious"], only={"wren", "choir1
 S("opened", 300, "hillnc", [A("rusty", *RU, 180, "nervous", [(303, "determined"), (305, "eyesClosedTalk")], clips=[("singArms", 304)], talk=[301, 305], talkStyle="shout")], close_on(*RU, 180, push=0.08, side=-1.0),
   lights=[FK(*RU, 180, i=110, c="#c8d0ff")], vfx=[SUN(0.0, line=0.2)], sfx=[SIG(L(300, 305), -2)])
 # "Badly.": the choir kids wince
-S("badly", 306, "hillnc", CHOIR(False, ["squeeze", "disgust", "dizzy", "squeeze", "awkward"], only={"choir1", "choir5", "choir4", "choir2"}), CLOSE_CH("choir1", dist=9.5, side=1.0, push=0.08),
+S("badly", 306, "hillnc", CHOIR(False, ["squeeze", "disgust", "dizzy", "squeeze", "awkward"], only={"choir1", "choir5", "choir4", "wren"}), CLOSE_CH("choir4", dist=9.5, side=1.2, push=0.08),
   lights=[FK(-2.25, 3.4, 180, i=90, y=1.2, c="#c8d0ff")], pop=306)
 # "Loudly.": low angle, her whole body in it
-S("loudly", 307, "hillnc", [A("rusty", *RU, 180, "scream", clips=[("singArms", -1)], talk=True, talkStyle="shout")], cam([RU[0], 5.0, RU[1]], [RU[0] - 1.0, 1.4, RU[1] - 6.0], push=0.08, fov=54),
+S("loudly", 307, "hillnc", [A("rusty", *RU, 180, "excited", clips=[("singArms", -1)], talk=True, talkStyle="shout")], cam([RU[0], 5.0, RU[1]], [RU[0] - 1.0, 1.4, RU[1] - 6.0], push=0.08, fov=54),
   lights=[FK(*RU, 180, i=110, c="#c8d0ff")], vfx=[SUN(0.0, line=0.3)])
 # "The sun peeked over the hill.": from behind her, the first sliver (the crowd stunned)
 d = D(308)
-S("peeked", 308, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")] + NAMED("shocked"), cam([0, 4, -30], [1.2, 5.6, 8.0], push=0.1, fov=46),
+S("peeked", 308, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")] + NAMED("hopeful"), cam([0, 4, -30], [1.2, 5.6, 8.0], push=0.1, fov=46),
   vfx=[SUN([(0, 0.0), (d, 0.35)], line=0.6)], crowds=HILLTOWN("stunned"))
 # "Then my voice cracked,": her face, the crack
 S("cracked", 314, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", [(317, "embarrassed")], talk=[314, 316], talkStyle="shout")], close_on(*RU, 180, push=0.08, side=1.2),
@@ -312,16 +318,16 @@ S("wrenme", 331, "hillnc", CHOIR(False, ["thinking"], only={"wren"}, extra={"wre
 d = D(336)
 S("stepped", 336, "hillnc", [A("wren", 0, 0, None, "determined", [(342, "eyesClosedTalk")], clips=[("walk", -1)], path=[(0, 4.2, -0.4), (round(d * 0.7), *WR), (d, *WR)]),
                              A("rusty", *RU, 180, "eyesClosedTalk", [(339, "touched")], clips=[("singArms", -1)], talk=True, talkStyle="shout")],
-  cam([1.2, 4.4, -3.0], [1.6, 4.8, -15.5], push=0.08, fov=48), lights=[FK(1.2, -3, 180, i=110, c="#ffc8c0")], vfx=[SUN(0.1, line=0.8)])
+  cam([1.3, 3.2, -3.0], [1.5, 4.6, -19.0], push=0.08, fov=46), lights=[FK(1.2, -3, 180, i=110, c="#ffc8c0")], vfx=[SUN(0.1, line=0.8)])
 # "Not pretty.": Wren's close-up, shouting the song
 S("notpretty", 343, "hillnc", [A("wren", *WR, 180, "squeeze", [(344, "scream")], clips=[("singArms", -1)], talk=True, talkStyle="shout")], close_on(*WR, 180, push=0.1, side=1.2),
   lights=[FK(*WR, 180, i=110, c="#ffc8c0")], vfx=[SUN(0.15, line=0.9)])
 # "Loud.": the two of them from low, singing side by side
 S("loud", 345, "hillnc", [A("rusty", *RU, 180, "scream", [(345, "triumphant")], clips=[("singArms", -1)], talk=True, talkStyle="shout"),
                           A("wren", *WR, 180, "scream", clips=[("singArms", -9)], talk=True, talkStyle="shout")],
-  cam([1.2, 4.6, -3.0], [0.4, 1.6, -10.5], push=0.08, fov=52), lights=[FK(1.2, -3, 180, i=110, c="#ffc8c0")], vfx=[SUN(0.2, line=1.0)])
+  cam([1.3, 4.8, -3.0], [0.6, 1.8, -16.5], push=0.08, fov=52), lights=[FK(1.2, -3, 180, i=170, c="#ffc8c0")], vfx=[SUN(0.2, line=1.0)])
 # "Then the choir.": the whole choir belting
-S("thechoir", 346, "hillpc", CHOIR(faces=["scream", "squeeze", "eyesClosedTalk", "bigHappy"], style="shout") + [A("rusty", *RU, 180, "scream", clips=[("singArms", -1)], talk=True, talkStyle="shout"),
+S("thechoir", 346, "hillpc", CHOIR(faces=["bigHappy", "eyesClosedTalk", "laugh", "scream"], style="shout") + [A("rusty", *RU, 180, "triumphant", clips=[("singArms", -1)], talk=True, talkStyle="shout"),
   ], FRONT(fov=52), vfx=[SUN(0.25)], lights=[FK(0, 3.0, 180, i=80, y=1.0)])
 # "Then the bakers.": the baker in the crowd, loaf up, singing
 S("bakers2", 349, "hillpc", [A("baker", *BAKH, 210, "eyesClosedTalk", [(350, "scream")], item={"kind": "loaf"}, clips=[("singArms", -1)], talk=True, talkStyle="shout")],
@@ -331,30 +337,30 @@ d = D(352)
 S("wholetown2", 352, "hillpc", CHOIR(style="shout") + [A("rusty", *RU, 180, "scream", clips=[("singArms", -1)]), A("wren", *WR, 180, "scream", clips=[("singArms", -9)])] + NAMED("eyesClosedTalk", sing=True),
   cam([0, 3, -30], [3, 9, 24], push=0.1, fov=50), crowds=HILLTOWN("sing", seed=41, cheer=0.5), vfx=[SUN([(0, 0.3), (d, 0.45)])])
 # "every terrible voice at once.": the crowd's faces, Mum and Dad singing
-S("everyvoice", 356, "hillpc", [A("mum", *MUMH, 150, "scream", [(358, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout"), A("dad", *DADH, 150, "eyesClosedTalk", [(357, "scream")], clips=[("singArms", -7)], talk=True, talkStyle="shout")],
-  cam([-10.4, 4.6, -5.0], [-6.5, 5.2, -12.6], push=0.1, fov=52), crowds=HILLTOWN("sing", seed=41, cheer=0.5)[:1], lights=[FK(-10.4, -5, 150, i=70, c="#ffd0c8")], vfx=[SUN(0.45)])
+S("everyvoice", 356, "hillpc", [A("mum", *MUMH, 115, "excited", clips=[("singArms", -1)], talk=True, talkStyle="shout"), A("dad", *DADH, 115, "triumphant", clips=[("singArms", -7)], talk=True, talkStyle="shout")],
+  cam([-9.1, 4.6, -8.1], [-1.6, 5.2, -11.4], push=0.1, fov=52), crowds=HILLTOWN("sing", seed=41, cheer=0.5)[:1], lights=[FK(-9.1, -8.1, 150, i=70, c="#ffd0c8")], vfx=[SUN(0.45)])
 # "Up. Up. Up.": three cuts on the sun, each tighter, each higher
 S("up1", 361, "hillpc", [], RIDGE(fov=34), vfx=[SUN([(0, 0.48), (D(361), 0.62)])])
-S("up2", 362, "hillpc", [A("rusty", *RU, 180, "scream", clips=[("singArms", -1)]), A("wren", *WR, 180, "scream", clips=[("singArms", -9)])], cam([1.2, 4.2, -30], [1.2, 3.6, 3.0], push=0.1, fov=40),
+S("up2", 362, "hillpc", [A("rusty", *RU, 180, "scream", clips=[("singArms", -1)]), A("wren", *WR, 180, "scream", clips=[("singArms", -9)])], cam([0, 4, -30], [1.3, 5.6, 8.0], push=0.1, fov=46),   # the "peeked" framing (it read on board 3)
   vfx=[SUN([(0, 0.62), (D(362), 0.8)])])
 S("up3", 363, "hillpc", [], RIDGE(fov=22), vfx=[SUN([(0, 0.8), (D(363), 0.97)])])
 # "The sun cleared the hill.": gold, wide from behind the whole town
 S("cleared", 364, "hillgc", CHOIR(False, ["touched", "starstruck", "bigHappy"]) + [A("rusty", *RU, 180, "starstruck"), A("wren", *WR, 180, "starstruck")] + NAMED("starstruck"),
-  cam([0, 4, -30], [-4, 8, 22], push=0.12, fov=50), crowds=HILLTOWN("cheer", seed=43), vfx=[SUN([(0, 1.0), (D(364), 1.12)])])
+  cam([0, 4, -30], [-4, 11, 24], push=0.12, fov=50), crowds=HILLTOWN("cheer", seed=43), vfx=[SUN([(0, 1.0), (D(364), 1.12)])])
 # "Nobody said a word.": the two faces in the gold light
-S("noword", 369, "hillgc", [A("rusty", *RU, 180, "touched", [(372, "relieved")]), A("wren", *WR, 180, "starstruck", [(371, "touched")])], cam([1.2, 4.6, -3.0], [1.4, 4.9, -11.0], push=0.08, fov=48, hh=0.2),
+S("noword", 369, "hillgc", [A("rusty", *RU, 180, "touched", [(372, "relieved")]), A("wren", *WR, 180, "starstruck", [(371, "touched")])], cam([1.3, 3.2, -3.0], [1.5, 4.6, -19.0], push=0.08, fov=46, hh=0.2),
   vfx=[SUN(1.15)])
 # "Then a rooster crowed.": a rooster on the singing stone's step, crowing at the sun, against the light
-S("rooster", 373, "hillg", [A("rooster", 0.6, -5.6, 180, "proud", clips=[("crow", 374)])], cam([0.6, 2.4, -9], [3.4, 1.3, -1.8], push=0.1, fov=46), vfx=[SUN(1.2)],
-  lights=[FK(0.6, -5.6, 120, i=60, y=-3)])
+S("rooster", 373, "hillg", [A("rooster", STONE[0], STONE[1], 180, "proud", clips=[("crow", 374)], lift=3.6)], cam([STONE[0], 4.6, STONE[1] - 3], [STONE[0] + 4.6, 3.4, STONE[1] + 8.5], push=0.1, fov=46),
+  vfx=[SUN(1.2)], lights=[FK(STONE[0], STONE[1], 30, i=60, y=-0.6)], touch=["rooster", "set"])
 
 # ================================================================ 9. the coda (107.9-end): the worst choir in the world, Dad's earplugs
 S("nowfive", 377, "hillp", CHOIR(style="shout", faces=["scream", "eyesClosedTalk", "bigHappy"]) + [A("rusty", *RU, 180, "triumphant", [(380, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout")],
   FRONT(fov=52), vfx=[SUN(0.6)], lights=[FK(0, -1.0, 180, i=80, c="#ffd0c8")], cine={**DOF(0), **CODA})
-S("itis", 383, "hillp", CHOIR(style="shout", faces=["laugh", "scream", "squeeze"], only={"choir1", "choir5", "choir4", "wren"}), CLOSE_CH("choir5", dist=9.5, side=-1.2, push=0.1),
+S("itis", 383, "hillp", CHOIR(style="shout", faces=["laugh", "scream", "squeeze"], only={"choir1", "choir5", "choir4", "wren"}), CLOSE_CH("choir5", dist=9.5, side=-1.2, push=0.1, ty=4.6),
   vfx=[SUN(0.7)], lights=[FK(2.25, 3.4, 180, i=80, y=1.2, c="#ffd0c8")], cine={**DOF(0), **CODA})
 S("worst", 386, "hillp", [A("rusty", *RU, 180, "triumphant", [(388, "laugh")], clips=[("singArms", -1)], talk=True, talkStyle="shout"), A("wren", *WR, 180, "laugh", clips=[("singArms", -9)], talk=True, talkStyle="shout")],
-  cam([1.2, 4.6, -3.0], [0.8, 4.8, -10.5], push=0.1, fov=50), vfx=[SUN(0.75)], lights=[FK(1.2, -3, 180, i=90, c="#ffd0c8")], cine={**DOF(0), **CODA})
+  cam([1.3, 3.2, -3.0], [1.0, 4.6, -19.0], push=0.1, fov=46), vfx=[SUN(0.75)], lights=[FK(1.2, -3, 180, i=90, c="#ffd0c8")], cine={**DOF(0), **CODA})
 d = D(391)
 S("neverlate", 391, "hillg", CHOIR(style="shout") + [A("rusty", *RU, 180, "eyesClosedTalk", clips=[("singArms", -1)]), A("wren", *WR, 180, "eyesClosedTalk", clips=[("singArms", -9)])], BACK(push=0.12),
   vfx=[SUN([(0, 1.0), (d, 1.3)])], cine={**CODA})
@@ -370,7 +376,8 @@ k.snap("understood", 256, amt=0.18, a=0, sound="pop")     # the realisation
 k.snap("loudly", 307, amt=0.15, a=0.35, sound=None)       # shake 2
 k.snap("cleared", 366, amt=0.12, a=0.4, sound=None)       # shake 3
 k.punch("trumpets", 224, 0.3)                              # shake 4
-for s_, w_ in (("up1", 361), ("up2", 362), ("up3", 363)): k.snap(s_, w_, amt=0.12, a=0, sound="pop")
+for s_, w_ in (("up1", 361), ("up3", 363)): k.snap(s_, w_, amt=0.12, a=0, sound="pop")
+k.add_sfx("up2", {"type": "pop_b", "word": 362})   # no snap: aimed at the horizon, a snap ran the camera into her hair (board 3)
 # handheld only (no snap) on everything else: the trial's still camera
 for sh in k.shots: sh["camera"]["handheld"] = {"ampDeg": max(0.3, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 

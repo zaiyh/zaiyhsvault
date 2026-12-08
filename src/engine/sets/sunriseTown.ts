@@ -8,7 +8,7 @@
 //   (+-10, -3), a sign at (9, -9). The town lies below at +z (roofs from z 70), so a camera at -z looking +z sees the
 //   choir's faces with the town behind them; a camera at +z looking -z sees their backs and the sunrise.
 //   setParams: night (town windows and the lamps lit), risers (default true), crowd (0..1: trampled grass paths and
-//   lanterns stuck in the ground, for "the whole town stood on the hill").
+//   lanterns stuck in the ground at the sides, for "the whole town stood on the hill"), stone ([x, z], default [0, -7]).
 //
 // rooftops: the hero's flat roof deck at y = 0 (x -6..6, z -5..5) with a low parapet, a chimney stack with three pots
 //   at (2.6, -2.8) (stand at (2.6, 0.2) facing -z to sing to it), and the roof hatch at (-3, 1.8). The house falls to
@@ -194,7 +194,7 @@ const choirHillFar = (scene: THREE.Object3D, x: number, z: number, top: number, 
 };
 
 // ---------------------------------------------------------------- choir hill
-export type ChoirHillParams = { seed?: number; night?: boolean; risers?: boolean; crowd?: number };
+export type ChoirHillParams = { seed?: number; night?: boolean; risers?: boolean; crowd?: number; stone?: [number, number] };
 const hillY = (x: number, z: number) => { const rr = Math.hypot(x, z * (z > 0 ? 0.85 : 1)); return rr < 24 ? 0 : -Math.min(48, 0.02 * (rr - 24) ** 2); };
 export const buildChoirHill = (scene: THREE.Scene, p: ChoirHillParams) => {
   mats.clear();
@@ -218,7 +218,7 @@ export const buildChoirHill = (scene: THREE.Scene, p: ChoirHillParams) => {
     for (const sx of [-1, 1]) box(scene, 0.25, 3.2, 0.25, dark, sx * 7.2, 0, 5.6);
   }
   // the singing stone: a standing stone with a carved sun, where the town's song starts
-  const ss = grp(scene, 0, -7); box(ss, 2.4, 3.6, 1.0, M("#a8a094", 0.9), 0, 0, 0);
+  const ss = grp(scene, ...(p.stone ?? [0, -7]) as [number, number]);   // stone: move it off the camera lines (sunrise climax) box(ss, 2.4, 3.6, 1.0, M("#a8a094", 0.9), 0, 0, 0);
   const sunT = tex(128, 128, (g) => { g.fillStyle = "#a8a094"; g.fillRect(0, 0, 128, 128); speck(g, 128, 128, rng(5), 600, 0.08); g.strokeStyle = "#6a645a"; g.lineWidth = 5; g.beginPath(); g.arc(64, 72, 22, 0, Math.PI * 2); g.stroke();
     for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; g.beginPath(); g.moveTo(64 + Math.cos(a) * 30, 72 + Math.sin(a) * 30); g.lineTo(64 + Math.cos(a) * 44, 72 + Math.sin(a) * 44); g.stroke(); } });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), new THREE.MeshStandardMaterial({ map: sunT, roughness: 0.9 })); face.position.set(0, 2.1, -0.51); face.rotation.y = Math.PI; ss.add(face);
@@ -232,7 +232,8 @@ export const buildChoirHill = (scene: THREE.Scene, p: ChoirHillParams) => {
   for (let i = 0; i < 26; i++) { const a = 1.9 + (i / 26) * 2.6, x = Math.sin(a) * 23, z = Math.cos(a) * 23; const st = box(scene, 1.6, 0.9 + r() * 0.4, 1.1, M(shade("#9a948a", 0.8 + r() * 0.3), 0.95), x, -0.1, z, a); st.rotation.z = (r() - 0.5) * 0.1; }
   // the crowd's traces: worn paths and lanterns stuck in the grass round the top
   if ((p.crowd ?? 0) > 0) {
-    for (let i = 0; i < Math.round(18 * (p.crowd ?? 0)); i++) { const a = r() * Math.PI * 2, d = 10 + r() * 11; const lg = grp(scene, Math.sin(a) * d, Math.cos(a) * d); box(lg, 0.08, 2.2, 0.08, M("#3a2a1a"), 0, 0, 0); box(lg, 0.5, 0.6, 0.5, glowM("#ffc060", 1.6), 0, 2.2, 0); }
+    for (let i = 0; i < Math.round(18 * (p.crowd ?? 0)); i++) { const a = r() * Math.PI * 2, d = 10 + r() * 11; if (Math.abs(Math.sin(a) * d) < 9) continue;   // posts only at the sides: front and back camera lines stay clear
+      const lg = grp(scene, Math.sin(a) * d, Math.cos(a) * d); box(lg, 0.08, 2.2, 0.08, M("#3a2a1a"), 0, 0, 0); box(lg, 0.5, 0.6, 0.5, glowM("#ffc060", 1.6), 0, 2.2, 0); }
   }
   // the town below at +z: roofs and lit windows on the slope
   const town = grp(scene, 0, 0);
