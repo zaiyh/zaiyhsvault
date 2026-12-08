@@ -12,7 +12,8 @@ The spine is in `spine.md`. zaiyh asked for the script straight away (2026-12-08
   2. The humiliation leads into the investigation: while the class laughs, the narrator spots the blue drop in the screen's corner.
   3. The goo reveal is the big visual sequence (see stage 5 below).
   4. The ending is a plan, not a jump. The mayor's office window "glows till midnight" is planted at about 12 %. The narrator works out that he watches himself on a TV with no drop, so gives him one. The window glowing till midnight returns as the trap springing.
-- It awaits zaiyh's approval.
+- **APPROVED by zaiyh (2026-12-08): draft 2 is the final script.** Next is stage 3: zaiyh records it and the file is saved as
+  `projects/liars-blue/audio/narration.wav`. Then align, run voice_check, and run speed_up_voice at 1.12x (lessons, mirror).
 
 ## Stage 5 must-haves (zaiyh, from the draft 1 notes)
 The goo reveal is a major visual sequence, not one shot. It covers "At lunch, I unscrewed the back" to "At the bottom, my school" (about 9 s):
