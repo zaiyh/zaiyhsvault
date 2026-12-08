@@ -73,3 +73,17 @@ of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her 
   from the stage 3 chat). Rebuild: ffmpeg -i vo_in/sunrise_adam.mp3 -ac 1 -ar 48000 audio/narration_v1.wav, then
   scripts/speed_up_voice.py audio/narration_v1.wav words_v1.json audio/narration.wav words.json 1.12 0.18 (115.6 s;
   word timings identical to the committed words.json).
+
+## Stage 6 (sounds and mix, v1, 2026-12-08)
+- Sound block in make_story.py ("sound and music"), 87 sound events (76 sounds + 11 music-level changes). Music: zaiyh's
+  "Fallen Down" cover (short Roblox story soundboard/knights_background.wav, looped, 7 dB under the voice).
+- Warrior risers: hook (riser_05 gain 10, frame 0), "because of me", "didn't" (riser_11), "Never stop singing", "the weird
+  part", "understood", "cracked" (riser_11, short tail), "Loud." (riser_14), "Up. Up. Up." -> peaks on "cleared" (riser_03).
+- Rusty's signature lantern_creak on her voice beats + "cracked"; Dad's snore on both "heavy sleeper" lines and the earplugs.
+- Music shape: drops to -4 on "didn't move", out on "Nothing.", soft under Wren, up for the brass and cut dead on "The sky
+  stayed black", -8 for day three, OUT while she sings alone ("I opened my mouth"), back with the choir and full with the
+  whole town, out again for the hush ("Nobody said a word" + rooster), back for the coda.
+- Mix: public/audio/sunrise.wav 115.4 s, mean -12.0 dB, peak -1.5 dBFS. Animatic to listen: out/sunrise_animatic.mp4.
+- Missing from the library (sfx_wanted.json, fetch only once zaiyh agrees): rooster_crow (the climax line "Then a rooster
+  crowed" has no sound yet; "roosters wait for the first note" too), kids_choir (the singing), crowd_murmur (the town
+  waiting), ice_crackle ("the milk froze").

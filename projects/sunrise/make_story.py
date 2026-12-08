@@ -381,6 +381,62 @@ k.add_sfx("up2", {"type": "pop_b", "word": 362})   # no snap: aimed at the horiz
 # handheld only (no snap) on everything else: the trial's still camera
 for sh in k.shots: sh["camera"]["handheld"] = {"ampDeg": max(0.3, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 
+# ================================================================ sound and music (stage 6; music = "bed" level changes, as gnomes)
+X = k.add_sfx
+BED = lambda shot, level, fade, **at: X(shot, {"type": "bed", "level": level, "fade": fade, **(at or {"at": 0})})
+WR = "warrior_risers/"   # zaiyh's Warrior risers: lead = the clip's peak (sfx/warrior_risers/peaks.json), so it peaks on the word
+# 1. hook: a loud riser from frame 0, then the shock of "because of me" and "didn't come up"
+X("town", {"type": WR + "riser_05", "at": 0, "gain": 10})
+X("becauseme", {"type": WR + "riser_08", "word": 19, "lead": 1.74, "gain": 6})
+X("didnt", {"type": WR + "riser_11", "word": 24, "lead": 0.83, "gain": 5})
+# 2. the rules: a lazy yawn, candle-oven crackle, no alarm clock, the one rule, the sun sinking
+X("lazy", {"type": "yawn", "word": 34, "gain": -10})
+X("upcomes", {"type": "bell_pop", "word": 46, "gain": -6})
+X("bakers", {"type": "fire", "at": 0, "dur": "shot", "gain": -16})
+X("noclock", {"type": "clock_tick", "at": 0, "gain": -8})
+X("neverstop", {"type": WR + "riser_10", "word": 70, "lead": 2.0, "gain": 5})
+X("sinks", {"type": "slide_whistle", "word": 83, "gain": -8})
+X("weird", {"type": WR + "riser_02", "word": 90, "lead": 0.73, "gain": 3})
+# 3-4. the roof at five, the nickname, Dad's line (a quick snore: it returns on "Dad was right" and the earplugs)
+X("climbroof", {"type": "whoosh_quick", "at": 0, "gain": -6})
+X("everyone", {"type": "kids_laugh", "at": 0, "gain": -10})
+X("heavy", {"type": "snore", "word": 160, "gain": -8})
+# 5. the complaint, the rule, the padlock
+X("complained", {"type": "night_market", "at": 0, "dur": "shot", "gain": -14})   # a murmuring street
+X("nosinging", {"type": "click", "word": 174, "gain": -4})
+X("locked", {"type": "click", "word": 178, "gain": 0}); X("locked", {"type": "metal_clatter", "word": 178, "lead": 0.63, "gain": -14})
+# 6. the failed days: wind on the dark hill; the music drops out on "Nothing." and comes back soft under Wren
+for s_ in ("sixoclock", "sang", "didntmove", "daytwo", "nothing", "pinkline", "thinner", "stayedblack", "wholetown", "waiting"):
+    X(s_, {"type": "wind_soft", "at": 0, "dur": "shot", "gain": -12})
+X("daytwo", {"type": "transition", "at": 0, "gain": -4})
+BED("didntmove", -4, 0.6); BED("nothing", -99, 0.05); BED("wrenalone", -8, 1.2); BED("brass", -2, 0.4)
+for s_ in ("brass", "trumpets"): X(s_, {"type": "brass_band", "at": 0, "dur": "shot", "gain": -6})
+BED("stayedblack", -99, 0.05, word=226)   # the trumpets stop dead: "The sky stayed black."
+# 7. day three: the roosters give up, the town waits in the dark; the realisation
+BED("daythree", -8, 1.0)
+X("gaveup", {"type": "slide_whistle", "word": 240, "gain": -10})
+X("understood", {"type": WR + "riser_04", "word": 256, "lead": 2.09, "gain": 5})
+X("heavysleeper", {"type": "snore", "word": 287, "gain": -10})
+# 8. the climax: dread up the hill, the music cut while she sings alone; it comes back with the town
+X("climbed", {"type": "riser_fear", "word": 300, "lead": 7.15, "gain": -8})   # ends on "I opened my mouth"
+BED("opened", -99, 0.3)
+X("peeked", {"type": "bell_pop", "word": 310, "gain": -4})
+X("cracked", {"type": WR + "riser_11", "word": 316, "lead": 0.83, "gain": 6}); X("cracked", {"type": "lantern_creak", "word": 316, "gain": 0})
+X("slid", {"type": "slide_whistle", "word": 320, "gain": -6})
+X("keptgoing", {"type": "lantern_creak", "word": 325, "gain": -4})
+X("notpretty", {"type": WR + "riser_14", "word": 345, "lead": 1.66, "gain": 6})   # peaks on "Loud."
+BED("thechoir", -4, 1.0); BED("wholetown2", 0, 0.6)
+for s_, g in (("thechoir", -14), ("bakers2", -11), ("wholetown2", -8), ("everyvoice", -6)): X(s_, {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": g})
+X("up1", {"type": WR + "riser_03", "word": 365, "lead": 4.79, "gain": 4})   # builds over "Up. Up. Up." and peaks on "cleared"
+# the hush: music and crowd out after the sun clears, a breath of wind, then the rooster; the music returns for the coda
+BED("noword", -99, 0.2)
+for s_ in ("noword", "rooster"): X(s_, {"type": "wind_soft", "at": 0, "dur": "shot", "gain": -12})
+BED("nowfive", 0, 0.5)
+X("nowfive", {"type": "transition", "at": 0, "gain": -4})
+for s_ in ("itis", "worst"): X(s_, {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -12})
+X("worst", {"type": "kids_laugh", "at": 0, "gain": -10})
+X("earplugs", {"type": "snore", "word": 400, "gain": -4})
+
 # zaiyh (storyboard approval, 2026-12-08): brighten the night shots (board 4: mean luma 68 vs the target's 101)
 NIGHT_EXPOSURE = 1.5   # PREDAWN's own exposure is 1.15
 for sh in k.shots:

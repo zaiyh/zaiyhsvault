@@ -1,0 +1,6 @@
+[
+ {"name": "rooster_crow", "query": "rooster crow single", "kind": "oneshot", "min": 1, "max": 6, "keep": 3.0, "avoid": ["hens", "farm ambience"]},
+ {"name": "kids_choir", "query": "children choir singing sustained", "kind": "layer", "min": 3, "max": 60, "keep": 20.0},
+ {"name": "crowd_murmur", "query": "crowd murmur outdoor quiet", "kind": "layer", "min": 3, "max": 60, "keep": 20.0, "avoid": ["cheer", "applause"]},
+ {"name": "ice_crackle", "query": "ice cracking crackle", "kind": "oneshot", "min": 0.3, "max": 4, "keep": 1.5}
+]
