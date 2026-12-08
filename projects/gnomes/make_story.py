@@ -84,7 +84,9 @@ def ARMY(mood="angry", seed=3, run=False, n=1.0, charge=False):
     mv = {"walk": 0.8 if charge else 0.55, "walkDir": 0, "bothWays": not charge, "run": True} if run else {}
     return [GN(round(48 * n), (-16, 8, 16, 18), mood, 0, seed, **mv), GN(round(26 * n), (-17, -14, -7.5, 7), mood, 60, seed + 1, **mv),
             GN(round(26 * n), (7.5, -14, 17, 7), mood, -60, seed + 2, **mv), GN(round(14 * n), (-7, -15, 7, -8), mood, 0, seed + 3, **mv)]
-LANE_ARMY = lambda mood="angry", seed=7: [GN(70, (-46, 8.5, 46, 16.5), mood, 90, seed, walk=0.9, walkDir=90, bothWays=True, run=True)]
+# every gnome in town running down the lane; a walker owns its whole lane, so the street is cut into six stretches
+LANE_ARMY = lambda mood="angry", seed=7: [GN(14, (-46 + 15.4 * i, 8.5, -31.6 + 15.4 * i, 16.5), mood, 90, seed + i, walk=1, walkDir=90, bothWays=True, run=True) for i in range(6)]
+LANE_FROZEN = lambda seed=40: [GN(60, (-46, 8.5, 46, 16.5), "stunned", 90, seed)]
 TOWN = lambda mood="calm", seed=11, walk=0.0: [{"palette": "town", "count": 9, "area": [-16, -6, -11, 6], "facing": 70, "mood": mood, "seed": seed},
                                               {"palette": "town", "count": 9, "area": [11, -6, 16, 6], "facing": -70, "mood": mood, "seed": seed + 1},
                                               {"palette": "town", "count": 12, "area": [-14, 16, 14, 20], "facing": 180, "mood": mood, "seed": seed + 2, **({"walk": walk, "walkDir": 90, "bothWays": True} if walk else {})}]
@@ -140,7 +142,7 @@ S("midnight", 42, "night", LANE_G(), cam([0, 2, -2], [-10, 9, 22], push=0.15, fo
 # "they wake up and guard.": the Parks' gnome's eyes open, the others turn
 S("wake", 44, "nightw", LANE_G("asleep", [(45, "determined"), (48, "stern")]), cam([-13.4, 1.6, 0], [-8.5, 2.6, 7.5], push=0.2, fov=46), vfx=[FLOSSIE()], lights=NL(-13.4, 0), pop=45)
 # "The Parks have a gnome with a lantern.": its lantern glowing
-S("lantern", 49, "night", [GA("parksgnome", *PG, YAW(PG, F), "suspicious", [(56, "stern")], gear=True, clips=[("turnHeadRight", 51)])] + LANE_G()[1:],   # review: the lantern gnome slowly looks around
+S("lantern", 49, "night", [GA("parksgnome", *PG, YAW(PG, F), "suspicious", [(56, "proud")], gear=True, clips=[("turnHeadRight", 51)])] + LANE_G()[1:],   # review: the lantern gnome slowly looks around
   GC(*PG, YAW(PG, F), dist=4.2, side=-1.2, whip=4), vfx=[FLOSSIE()], lights=NL(*PG), pop=56)
 # "The Ozas have one with a shovel.": digging
 S("shovel", 57, "lane", [GA("ozagnome", *OG, YAW(OG, F), "determined", [(63, "mischief")], clips=[("dig", 63)])] + [LANE_G()[0], LANE_G()[2]],
@@ -239,9 +241,12 @@ S("again", 190, "fairt", [A("bram", *B_F, -20, "mischief", [(192, "squeeze")], p
   close_on(*B_F, -20, push=0.1, side=1.6, dist=8.6, shake=IMPACT(L(190, 192) + 2, 0.8)), lights=[FACEKEY(*B_F)], crowds=[GN(14, (-15, 3, -8, 9), "angry", 60, 12)],
   vfx=[{"type": "burst", "pos": [B_F[0] - 0.4, 5.0, B_F[1] + 1.6], "at": L(190, 192) + 2, "count": 10, "speed": 0.25, "dir": [-1, 0.3, 0.2], "spread": 0.5, "gravity": 0, "drag": 0.1,
         "size": 0.2, "color": "#f4f8ff", "shape": "puff", "life": 26}])
-S("thistime", 197, "lanew", LANE_G("asleep", [(200, "grittedAngry")]), cam([-14, 2.0, 0], [-6, 2.6, 6], push=0.25, fov=50, shake=IMPACT(0, 0.5)), vfx=[FLOSSIE()])
-S("intown", 201, "lanew", LANE_G("grittedAngry"), cam([0, 1, 10], [26, 22, 40], push=0.15, fov=56), vfx=[FLOSSIE()], crowds=LANE_ARMY())
-S("hundred", 205, "fairt", [], cam([0, 0, 2], [0, 40, 30], push=0.15, fov=56, rise=-3), crowds=ARMY("angry", run=True, seed=14, n=1.6))
+# second horn = the whole town (the first one woke only our street, in close shots): a high crane over every garden, gnomes pouring out
+S("thistime", 197, "lanew", LANE_G("asleep", [(200, "grittedAngry")]), cam([0, 0, 6], [-34, 30, 44], push=0.15, fov=56, shake=IMPACT(0, 0.5)), vfx=[FLOSSIE()], crowds=LANE_ARMY(seed=50))
+S("intown", 201, "lanew", LANE_G("grittedAngry"), cam([6, 1.0, 12.5], [-12, 4.6, 20.8], push=0.2, fov=54), vfx=[FLOSSIE()], crowds=LANE_ARMY())   # down in the street, the stampede
+# the overhead reveal, with the two of us small in the middle of it (the instructions: overwhelming next to the main characters)
+S("hundred", 205, "fairt", [A("me", -2.6, 7.0, 0, "terrified"), A("bram", 2.6, 7.0, 0, "panicked", [(207, "squeeze")])], cam([0, 0, 3], [0, 52, 32], push=0.12, fov=56, rise=-3),
+  crowds=ARMY("angry", run=True, seed=14, n=1.6) + [GN(30, (-12, 7.5 + 3.4 * i, 12, 10.9 + 3.4 * i), "angry", 180, 60 + i, walk=0.5, walkDir=180, run=True) for i in range(3)], cine={})
 
 # ================================================================ 6. Flossie falls (63-68.7 s)
 d = D(209)
@@ -251,15 +256,19 @@ S("ran", 209, "lanew", [GA("bramgnome", 0, 0, None, "grittedAngry", gear=False, 
 S("crack", 215, "lanew", [GA("bramgnome", F[0] + 1.2, F[1] + 1.6, -140, "shocked", gear=False, clips=[("cower", 3)])] + LANE_G()[:2],
   cam([F[0] - 1.4, 2.2, F[1]], [F[0] - 0.6, 3.6, F[1] + 10.0], push=0.08, fov=50, shake=IMPACT(2, 0.9)), vfx=FALL(2), touch=["bramgnome", "objects"])
 # review: one unmistakable close-up: Flossie on the grass, the stub, her leg lying beside her
-S("snapped", 219, "lanew", LANE_G()[:2], cam([F[0] - 1.5, 0.5, F[1] + 0.8], [F[0] + 0.4, 4.4, F[1] + 5.8], push=0.1, fov=46), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], cine=DOF(0, 0.004))
+LEG = (F[0] - 0.8, F[1] + 1.5)   # where the snapped leg lies (LYING)
+S("snapped", 219, "lanew", LANE_G()[:2], cam([LEG[0] - 0.3, 0.3, LEG[1]], [F[0] + 0.4, 4.4, F[1] + 5.8], push=0.42, fov=46), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], cine=DOF(0, 0.004))
 
 # ================================================================ 7. the silence and the realisation (68.7-82 s): no snaps, slow pushes
-S("quiet", 224, "fairt", [], cam([0, 2, 6], [4, 9, 34], push=0.08, fov=54, hh=0.2), crowds=ARMY("stunned", seed=15))
+# the silence plays in our street, round Flossie (the beat sheet: the gnomes freeze and turn to the broken leg and the empty spot)
+S("quiet", 224, "lanew", LANE_G("blank"), cam([F[0], 1.0, F[1] + 3], [F[0] + 9, 13, F[1] + 31], push=0.06, fov=54, hh=0.2), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], crowds=LANE_FROZEN())
+GF = [("parksgnome", (-2.0, -0.4), 90, "turnHeadRight"), ("ozagnome", (0.2, 0.0), -90, "turnHeadLeft"), ("bramgnome", (2.4, -0.4), 90, "turnHeadRight")]   # frozen in our garden, sideways to Flossie
 FROZ = [("parksgnome", (-2.4, 12.0)), ("ozagnome", (0.0, 12.6)), ("bramgnome", (2.4, 12.0))]
-S("stopped", 227, "fairt", [GA(ch, *p, 0, "blank", gear=False) for ch, p in FROZ], cam([0, 1.6, 12.2], [0.4, 2.4, 19.5], push=0.08, fov=46, hh=0.2),
-  crowds=[GN(20, (-8, 8.5, 8, 11), "stunned", 0, 16)])
-S("turned", 231, "fairt", [GA(ch, *p, 0, "blank", [(233, "surprised")], gear=False, clips=[("turnHeadLeft", -1)]) for ch, p in FROZ],
-  cam([0, 1.8, 12.2], [-1.2, 2.2, 17.5], push=0.06, fov=44, hh=0.2), crowds=[GN(20, (-8, 8.5, 8, 11), "stunned", 0, 16)])
+S("stopped", 227, "lanew", [GA(ch, *p, y, "blank", gear=False) for ch, p, y, _ in GF], cam([0.2, 1.2, -1.2], [6.5, 2.6, 4.5], push=0.06, fov=48, hh=0.2),
+  vfx=[LYING(F[0] - 2.4, F[1] + 0.3)])
+# from beside Flossie on the grass: their heads turn slowly round to her (and to us)
+S("turned", 231, "lanew", [GA(ch, *p, y, "blank", [(233, "hollowShock")], gear=False, clips=[(c, -1)]) for ch, p, y, c in GF],
+  cam([0.2, 1.3, -0.2], [0.6, 1.9, -7.4], push=0.05, fov=56, hh=0.2), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)])
 S("emptyspot", 235, "lanew", LANE_G("blank"), cam([F[0] - 1.2, 0.8, F[1]], [F[0] + 0.6, 3.8, F[1] + 10.5], push=0.12, fov=46, hh=0.2), vfx=[LYING(F[0] - 2.4, F[1] + 0.3), HOLE])
 S("understood", 238, "fairt", [A("me", *ME_F, -10, "hollowShock", [(241, "holdingTears")])], close_on(*ME_F, -10, push=0.1, hh=0.2), lights=[FACEKEY(*ME_F)],
   crowds=[GN(18, (-9, 13.5, 4, 16.5), "stunned", 180, 17)], cine=DOF(0, 0.004))

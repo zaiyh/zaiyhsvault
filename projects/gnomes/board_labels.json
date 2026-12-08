@@ -447,7 +447,7 @@
   "line": "This time, it woke",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 38 %, shake"
+  "camera": "wide, push-in 35 %, shake"
  },
  {
   "n": 46,
@@ -457,7 +457,7 @@
   "line": "every gnome in town.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "wide, push-in 16 %, shake"
+  "camera": "medium, push-in 24 %, shake"
  },
  {
   "n": 47,
@@ -467,7 +467,7 @@
   "line": "A hundred of them.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "wide, push-in 39 %, shake"
+  "camera": "wide, push-in 36 %, shake"
  },
  {
   "n": 48,
@@ -497,7 +497,7 @@
   "line": "Her leg snapped clean off.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 13 %"
+  "camera": "close-up, push-in 22 %"
  },
  {
   "n": 51,
@@ -506,8 +506,8 @@
   "dur": 1.2,
   "line": "Everything went quiet.",
   "look": "DAY_FAIR",
-  "set": "summerFair",
-  "camera": "wide, push-in 8 %"
+  "set": "gardenLane",
+  "camera": "wide, push-in 5 %"
  },
  {
   "n": 52,
@@ -516,8 +516,8 @@
   "dur": 1.47,
   "line": "Every gnome stopped and",
   "look": "DAY_FAIR",
-  "set": "summerFair",
-  "camera": "close-up, push-in 8 %"
+  "set": "gardenLane",
+  "camera": "close-up, push-in 13 %"
  },
  {
   "n": 53,
@@ -526,8 +526,8 @@
   "dur": 0.8,
   "line": "turned to look at",
   "look": "DAY_FAIR",
-  "set": "summerFair",
-  "camera": "close-up"
+  "set": "gardenLane",
+  "camera": "close-up, push-in 4 %"
  },
  {
   "n": 54,
