@@ -38,19 +38,20 @@ const fluffyTop = (h: FlowHair, o: Top = {}) => {
 const longFall = (h: FlowHair, len: number, wave: number, o: { front?: boolean; layered?: boolean; curl?: number } = {}) => {
   const wv = (i: number) => (o.curl ? { curl: o.curl, waves: 4 + (i % 3), phase: i * 1.3 } : { wave, waves: 1.6 });
   spread(h, 22, 92, 268, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 20) * 0.12, len: len + jit(i, 21) * 0.1 - (o.layered ? (i % 3) * 0.15 : 0),
-    w: 0.42, thick: 0.34, sweep: jit(i, 22) * 6, lift: 0, grav: 1.9, ...wv(i), flick: o.layered ? 0.04 : 0, out: 0.03 + (i % 2) * 0.02,
+    w: 0.42, thick: 0.34, sweep: jit(i, 22) * 6, lift: 0, grav: 1.9, ...wv(i), flick: o.layered ? 0.03 : 0, out: 0.014 + (i % 2) * 0.012,
     shade: i % 2 ? 1 : 0.93 }));
   for (const sx of [-1, 1]) {
     spread(h, 6, sx * 58, sx * 100, (deg, i) => ({ deg, a: A_SIDE - 0.34 + jit(i, 23) * 0.08, len: len * 0.94 + jit(i, 24) * 0.08,
-      w: 0.38, thick: 0.34, sweep: jit(i, 25) * 5, lift: 0, grav: 1.9, ...wv(i + 3), out: 0.04 }));
+      w: 0.38, thick: 0.34, sweep: jit(i, 25) * 5, lift: 0, grav: 1.9, ...wv(i + 3), out: 0.02 }));
     if (o.front) spread(h, 3, sx * 42, sx * 56, (deg, i) => ({ deg, a: A_SIDE - 0.24, len: len * 0.85 + jit(i, 26) * 0.06,
-      w: 0.3, thick: 0.36, sweep: -sx * 4, lift: 0, grav: 1.9, ...wv(i + 7), out: 0.05 }));
+      w: 0.3, thick: 0.36, sweep: -sx * 4, lift: 0, grav: 1.9, ...wv(i + 7), out: 0.026 }));
   }
 };
+/** (zaiyh, 2026-12-08: long girl hair had too much volume; outs halved so it lies close to the head) */
 /** the top of long hair: locks from a middle part (or swept to one side with `side`) lying smooth down each side */
 const partTop = (h: FlowHair, o: { side?: number; len?: number; wave?: number } = {}) => {
   for (const sx of [-1, 1]) spread(h, 8, sx * 8, sx * 170, (deg, i) => ({ deg, a: 0.1 + jit(i, 40) * 0.05, len: (o.len ?? 0.9) + jit(i, 41) * 0.08,
-    w: 0.4, thick: 0.34, sweep: o.side !== undefined ? o.side * 40 * sx : sx * 30, lift: 0.03, grav: 1.7, wave: o.wave ?? 0, out: 0.05 }));
+    w: 0.4, thick: 0.34, sweep: o.side !== undefined ? o.side * 40 * sx : sx * 30, lift: 0, grav: 1.8, wave: o.wave ?? 0, out: 0.022 }));
 };
 /** full bangs to the brows */
 const bangs = (h: FlowHair, w = 0.28, len = 0.62, n = 9, spreadDeg = 48, sweep = 0) =>
@@ -279,9 +280,9 @@ const STYLES: Record<string, (h: FlowHair, c: Ctx) => void> = {
 
   // ------------------------------------------------ long and tied styles
   long: (h) => { h.cap(longEdge); partTop(h, { side: 1 }); longFall(h, 2.3, 0.02, { front: true, layered: true }); },
-  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 2.35, 0.09, { front: true }); },
+  longWavy: (h) => { h.cap(longEdge); partTop(h, { wave: 0.03 }); longFall(h, 2.35, 0.065, { front: true }); },
   sleekLong: (h) => { h.gloss = 0.3; h.cap(longEdge); partTop(h, { len: 1.0 }); longFall(h, 2.9, 0, { front: true }); },
-  bigCurls: (h) => { h.cap(longEdge, 0.8); partTop(h, { wave: 0.05 }); longFall(h, 2.4, 0, { front: true, curl: 0.11 }); },
+  bigCurls: (h) => { h.cap(longEdge, 0.8); partTop(h, { wave: 0.05 }); longFall(h, 2.4, 0, { front: true, curl: 0.075 }); },
   bob: (h) => {
     h.cap(longEdge); partTop(h, { len: 0.8, side: 0 });
     spread(h, 20, 50, 310, (deg, i) => ({ deg, a: A_SIDE - 0.3 + jit(i, 108) * 0.06, len: 0.95, w: 0.4, thick: 0.4, lift: 0.08, grav: 1.6, flick: -0.12, out: 0.06 }));

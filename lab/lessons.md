@@ -512,3 +512,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Hair drapes onto the skinny body (zaiyh, 2026-12-08, "fix the hair to fit the body shape"):** the head (0.6 deep) is
   deeper than the skinny torso (0.41), so long locks hung straight down behind the back with a gap. Below the jaw,
   FlowHair.lock now eases locks in to lie on the back and chest (DRAPE_Z = half the torso depth). Check long styles from the side.
+- **Long girl hair compact (zaiyh, 2026-12-08, "too much volume, compact it in"):** partTop and longFall locks sit closer to
+  the head (out about 0.015-0.026 instead of 0.03-0.05, no lift on the part), longWavy waves 0.065, bigCurls curls 0.075.
+  Sample sheet: projects/_hairlab/longgirls.json.
