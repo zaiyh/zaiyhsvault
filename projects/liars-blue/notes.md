@@ -44,3 +44,8 @@ Audio files are git-ignored: rebuild them from the mp3 with the commands above (
   the old 188 target, which zaiyh's choice overrides; everything else ok.
   Files: `audio/narration.wav` + `words.json` (used); `narration_112.wav` + `words_112.json` (the 1.12x version with
   the slow reveal) and `narration_fast.wav` + `words_fast.json` (all 1.12x) kept for comparison.
+- **Pitch +4 semitones (zaiyh picked it from natural / +2 / +4, 2026-12-08).** Same timing, so `words.json` is unchanged:
+  `ffmpeg -i audio/narration_natural.wav -af "asetrate=48000*1.25992,aresample=48000,atempo=1/1.25992" -ac 1 audio/narration.wav` (plus `,volume=-1dB` at the end of the filter: the shift peaked at 0 dBFS).
+  The natural-pitch version is kept as `audio/narration_natural.wav`.
+- **STAGE 3 APPROVED by zaiyh (2026-12-08):** `audio/narration.wav` (1.55x reference pace, slower reveal, pitch +4) +
+  `words.json`, 105.3 s. Next: stage 4 (cast and character sheets).
