@@ -913,5 +913,16 @@
   "kind": "oneshot",
   "seconds": 2.56,
   "check": "event stands 16 dB above the quiet parts, at 0.43 s"
+ },
+ "ice_crackle": {
+  "title": "Ice.ogg",
+  "creator": "egomassive",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/egomassive/sounds/536807",
+  "source": "freesound",
+  "query": "ice cracking crackle",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 92 dB above the quiet parts, at 0.21 s"
  }
 }
