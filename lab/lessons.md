@@ -499,3 +499,6 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Detailed afro (zaiyh, 2026-12-08):** `coils()` in flowStyles.ts covers an ellipsoid with about 950 tight spiral coils
   (thin, pointed, each a slightly different shade, gloss 0.85) over a darker bumpy base, reaching lower at the back (a `warp`, not a separate nape lump, which read as a second little head) and small
   coils along the hairline; afroPuffs use it too. Blunt coil ends read as beads, so the coils taper to points.
+- **No flat base (zaiyh, 2026-12-08):** "the flat hair under the hair" looked bad. `cap()` now grows rows of short skinny
+  strands lying flat on the scalp (very short ones for fades and buzz cuts), over a thin shadowed backing that stops short
+  of the strand ends, so no smooth shell shows anywhere.

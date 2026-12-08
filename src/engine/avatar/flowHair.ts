@@ -256,19 +256,36 @@ export class FlowHair {
   }
 
   /** a smooth cap over the scalp so no skin shows between locks; edge(deg) = how far down it reaches (arc length) */
+  /** the scalp under the style: short skinny strands lying flat, combed down the head, out to edge(deg) (arc length).
+   *  zaiyh (2026-12-08): a smooth flat cap under the hair looked bad, so the base is strands too; a thin shadowed backing
+   *  sits just under them, stopping short of their ends, so skin never shows through the gaps. `speckle` > 0 = a fade or
+   *  buzz cut: very short strands. */
   cap(edge: (deg: number) => number, shade = 0.75, speckle = 0) {
-    // the cap matches the hair (zaiyh, 2026-12-08: a darker cap showing under the locks looked like an ugly patch)
-    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.base.clone().multiplyScalar(0.55 + 0.45 * shade), tmp = new THREE.Color();
+    // backing: hidden under the strands, only seen as shadow in the gaps between them
+    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.base.clone().multiplyScalar(0.5), tmp = new THREE.Color();
     for (let j = 0; j <= V; j++) for (let i = 0; i <= U; i++) {
-      const deg = (i / U) * 360, a = (j / V) * edge(deg > 180 ? deg - 360 : deg);
-      const { p } = surf(deg, a, 0.012);
-      this.pos.push(p.x, p.y, p.z);
-      tmp.copy(c).multiplyScalar(1 - speckle * (0.5 + jit(i * 31 + j, 7)));
-      this.col.push(tmp.r, tmp.g, tmp.b);
+      const deg = (i / U) * 360, a = (j / V) * (edge(deg > 180 ? deg - 360 : deg) - 0.06);
+      const { p } = surf(deg, a, 0.004);
+      this.pos.push(p.x, p.y, p.z); this.col.push(c.r, c.g, c.b);
     }
     for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) {
       const a = v0 + j * (U + 1) + i, b = a + 1, c2 = a + U + 1, d = c2 + 1;
       this.idx.push(a, b, c2, b, d, c2);
+    }
+    // strands: rows from the crown down to the edge, spaced by the scalp's width at that height
+    const short = speckle > 0, step = short ? 0.07 : 0.1, gap = (short ? 0.05 : 0.065) / Math.min(1, this.detail * 1.6);
+    const sh = 0.8 + 0.2 * shade;
+    let k = 0;
+    for (let a = 0.03; a < 1.4; a += step) {
+      const r = Math.max(0.05, surf(0, a).p.setY(0).length()), n = Math.max(5, Math.round((Math.PI * 2 * r) / gap));
+      for (let i = 0; i < n; i++, k++) {
+        const deg = (i / n) * 360 + jit(k, 150) * (360 / n), e = edge(deg > 180 ? deg - 360 : deg);
+        if (a > e - 0.02) continue;
+        const len = short ? 0.09 + (jit(k, 151) + 0.5) * 0.04 : Math.min(0.3, e - a + 0.06) + jit(k, 152) * 0.04;
+        if (this.underHat && a < 0.62) continue;
+        this.lock({ deg, a, len, w: short ? 0.11 : 0.2, thick: 0.45, sweep: jit(k, 153) * 30, lift: 0, grav: 2.2, out: 0.012,
+          shade: sh * (short ? 1 - speckle * (0.4 + jit(k, 154)) : 0.92 + jit(k, 155) * 0.12) });
+      }
     }
   }
 
