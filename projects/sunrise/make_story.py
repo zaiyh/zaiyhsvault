@@ -33,7 +33,7 @@ CUES = [0, 3, 10, 14, 16, 19, 22, 29, 35, 43, 47, 53, 59, 65, 70, 73, 79, 81, 87
         345, 346, 349, 352, 356, 361, 362, 363, 364, 369, 373, 377, 383, 386, 391, 398]
 REST = {"rusty": "dotSmile", "wren": "smug", "dad": "dotSmile", "dadplugs": "asleep", "mum": "neutralTalk", "mayor": "proud", "baker": "happyArcs",
         "bandsman": "determined", "rooster": "blank"}
-k = Kit(HERE, SCENES, CUES, REST, near_push=0.12, end_hold=20)
+k = Kit(HERE, SCENES, CUES, REST, near_push=0.12, end_hold=9)   # render 3 review: end right on the earplugs joke (was 20)
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
 
 # ================================================================ places and helpers
@@ -136,14 +136,17 @@ S("atsix", 35, "hilln", CHOIR(), FRONT(), vfx=[SUN(0.05, line=0.4)], lights=[FK(
 d = D(43)
 S("upcomes", 43, "hillp", CHOIR(), BACK(push=0.14), vfx=[SUN([(0, 0.1), (d, 1.0)])])
 # "Bakers bake by candle until then.": the bakery window, the baker with a loaf, candles
-S("bakers", 47, "lanen", [A("baker", -7.6, -2.6, 30, "happyArcs", [(50, "proud")], item={"kind": "loaf"})], cam([-8.6, 3.0, -3.6], [-4.0, 3.4, 3.3], push=0.15, fov=58),
-  vfx=[OBJ({"kind": "candle", "pos": [-9.2, 0, -3.4]}, {"kind": "candle", "pos": [-6.4, 0, -3.5]})], lights=[FK(-7.6, -2.6, 30, i=80, c="#ffc890")])
+BAKL = (-9.6, -2.4)   # zaiyh (render 1): at (-7.6, -2.6) his head was inside the hanging BAKERY sign (x -7.7, z -4.1..-1.7, y 4.4..5.6)
+ROOL = (-2.6, -1.8)   # zaiyh (render 1): at z -2.9 facing the wall (yaw 160) his beak went into the door at x -2
+S("bakers", 47, "lanen", [A("baker", *BAKL, 30, "happyArcs", [(50, "proud")], item={"kind": "loaf"})], cam([-8.6, 3.0, -3.6], [-4.0, 3.4, 3.3], push=0.15, fov=58),
+  vfx=[OBJ({"kind": "candle", "pos": [-9.2, 0, -3.4]}, {"kind": "candle", "pos": [-6.4, 0, -3.5]})], lights=[FK(*BAKL, 30, i=80, c="#ffc890")])
 # "Roosters wait for the first note.": a rooster on a doorstep, head cocked toward the hill
-S("roosters", 53, "lanen", [A("rooster", -2.6, -2.9, 160, "suspicious", [(57, "confused")], clips=[("turnHeadLeft", 56)])], cam([-2.6, 1.8, -2.9], [0.6, 2.6, 2.6], push=0.12, fov=50),
-  lights=[FK(-2.6, -2.9, 160, i=50, y=-3)])
+S("roosters", 53, "lanen", [A("rooster", *ROOL, 50, "suspicious", [(57, "confused")], clips=[("turnHeadLeft", 56)])], cam([ROOL[0], 1.8, ROOL[1]], [0.6, 2.6, 2.6], push=0.12, fov=50),
+  lights=[FK(*ROOL, 50, i=50, y=-3)])
 # "Nobody here owns an alarm clock.": an alarm clock out with the milk bottles on the step, low and close
-S("noclock", 59, "lanen", [], cam([5.0, 0.6, -3.3], [6.4, 1.3, -0.4], push=0.2, fov=40), vfx=[OBJ({"kind": "alarmClock", "pos": [5.0, 0.35, -3.4], "yaw": 20})],
-  lights=[FK(5.0, -3.4, 20, i=50, y=-3.8)], pop=63)
+# zaiyh (render 1): at x 5.0 a doorstep milk bottle (door 6, bottles at 5.4 / 5.95) stood inside the clock; 3.8 is clear
+S("noclock", 59, "lanen", [], cam([3.8, 0.6, -3.3], [5.2, 1.3, -0.4], push=0.2, fov=40), vfx=[OBJ({"kind": "alarmClock", "pos": [3.8, 0.35, -3.4], "yaw": 20})],
+  lights=[FK(3.8, -3.4, 20, i=50, y=-3.8)], pop=63)
 # "And there's only one rule.": the mayor at the singing stone, finger up, the pink sky behind
 S("onerule", 65, "hillp", [A("mayor", 1.4, -4.4, -10, "stern", [(68, "sternTalk")], clips=[("pointUp", 68)])], close_on(1.4, -4.4, -10, push=0.12, side=1.0), vfx=[SUN(0.2)],
   lights=[FK(1.4, -4.4, -10, c="#ffd0c8")])
@@ -169,13 +172,14 @@ S("skyover", 99, "roofp", [A("rooster", 5.4, -4.6, 160, "confused")], cam([1.5, 
 # "is already pink.": the chimney pots against the pink line
 S("pink", 104, "roofp", [], cam([2.6, 9.5, -30], [-1.4, 2.4, 4.8], push=0.12, fov=54), vfx=[SUN(0.1, ROOFH, line=1.0)], pop=106)
 # "I'm not allowed in the choir.": at the edge of the hill by the oak, watching the choir sing
-NA = (-12.5, 5.5)
-S("notallowed", 107, "hilln", [A("rusty", *NA, YAW(NA, (0, 3)), "heartbroken", [(110, "pout")])] + CHOIR(faces=["neutralTalk"]), close_on(*NA, YAW(NA, (0, 3)) + 40, push=0.1, side=1.0, ty=4.3),
-  vfx=[SUN(0.05, line=0.4)], lights=[FK(*NA, YAW(NA, (0, 3)) + 40, i=90, c="#c8d0ff")])
+NA = (-12.5, 5.5)   # zaiyh (render 1): the camera at facing +40 had the oak canopy filling the top of the frame; -40 looks away from it
+S("notallowed", 107, "hilln", [A("rusty", *NA, YAW(NA, (0, 3)), "heartbroken", [(110, "pout")])] + CHOIR(faces=["neutralTalk"]), close_on(*NA, YAW(NA, (0, 3)) - 40, push=0.1, side=1.0, ty=4.3),
+  vfx=[SUN(0.05, line=0.4)], lights=[FK(*NA, YAW(NA, (0, 3)) - 40, i=90, c="#c8d0ff")])
 # "My voice is too loud": flashback, she sings in the front row; the choir cringes
-S("tooloud", 113, "hillp", [A("rusty", 0, 0.2, 180, "excited", [(116, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout")]
+# zaiyh (render 2): at z 0.2 her arms went through Wren on the riser (z 1.8)
+S("tooloud", 113, "hillp", [A("rusty", 0, -1.4, 180, "excited", [(116, "eyesClosedTalk")], clips=[("singArms", -1)], talk=True, talkStyle="shout")]
   + CHOIR(False, ["squeeze", "disgust", "dizzy", "squeeze"], skip={"wren"}) + [A("wren", 0, 1.8, 180, "squeeze", lift=0.6, clips=[("cower", 3)])],
-  cam([0, 3.9, 1.2], [1.4, 5.0, -12], push=0.1, fov=50), vfx=[SUN(0.2)], lights=[FK(0, 0.2, 180)], sfx=[SIG(0, -6)], pop=117)
+  cam([0, 3.9, 0.2], [1.4, 5.0, -13], push=0.1, fov=50), vfx=[SUN(0.2)], lights=[FK(0, -1.4, 180)], sfx=[SIG(0, -6)], pop=117)
 # "and too wrong.": Wren close, disgusted
 S("toowrong", 118, "hillp", [A("wren", 0, 1.8, 180, "disgust", [(120, "angryFrown")], lift=0.6)] + CHOIR(False, ["squeeze"], only={"choir1", "choir5"}),
   CLOSE_CH("wren", side=-1.2), vfx=[SUN(0.2)], lights=[FK(0, 1.8, 180, y=0.6)])
@@ -212,7 +216,8 @@ S("heavy", 158, "lanep", [A("dad", *DADL, 25, "neutralTalk", [(161, "wink")], it
 
 # ================================================================ 5. the complaint, the new rule, the lock (44.4-50.3 s)
 S("complained", 163, "lanep", [], cam([-2, 3.0, 2.0], [12, 10.5, -3.8], push=0.12, fov=54),
-  crowds=[{"palette": "town", "count": 16, "area": [-12, 0.2, 5, 3.6], "facing": 190, "mood": "angry", "seed": 31}], lights=[FK(0, 2, 180, i=60)])
+  # zaiyh (render 2): crowd z up to 3.6 put the back row inside the downhill house fronts (z 4.2)
+  crowds=[{"palette": "town", "count": 16, "area": [-12, -0.6, 5, 2.4], "facing": 190, "mood": "angry", "seed": 31}], lights=[FK(0, 2, 180, i=60)])
 MYL = (-1.5, -0.4)   # he faces along the street (-x): a camera in front of him stays inside the lane
 S("mayorrule", 167, "lanep", [A("mayor", *MYL, -90, "stern", [(171, "smug")], clips=[("pointUp", 170)])], close_on(*MYL, -90, push=0.12, dist=9.0, side=1.6),
   crowds=[{"palette": "town", "count": 8, "area": [6, -2, 14, 2], "facing": -90, "mood": "angry", "seed": 33}], lights=[FK(*MYL, -90, c="#ffd0d8")])
@@ -248,9 +253,9 @@ S("trumpets", 223, "hilln", [A("bandsman", 2.2, -3.2, 180, "squeeze", [(225, "di
 S("stayedblack", 226, "hilln", [A("bandsman", 2.2, -3.2, 180, "gloomy", item={"kind": "bandTrumpet"})], cam([0, 3.5, -40], [7.0, 11.0, 9.0], push=0.08, fov=48), vfx=[SUN(0.0, line=0.08)])
 
 # ================================================================ 7. day three, the dark hill, the realisation (64.9-81.3 s)
-S("daythree", 230, "lanef", [A("baker", -7.6, -2.6, 60, "hopeful", item={"kind": "loaf"})], cam([0, 3, -3], [-14, 6.5, 3.6], push=0.1, fov=56), sfx=[{"type": "transition", "at": 0, "gain": -4}])
+S("daythree", 230, "lanef", [A("baker", *BAKL, 60, "hopeful", item={"kind": "loaf"})], cam([0, 3, -3], [-14, 6.5, 3.6], push=0.1, fov=56), sfx=[{"type": "transition", "at": 0, "gain": -4}])
 S("milk", 232, "lanef", [], cam([-1.5, 0.8, -3.3], [0.4, 2.2, 0.6], push=0.15, fov=44), vfx=[OBJ({"kind": "milkBottleFrozen", "pos": [-1.5, 0.35, -3.3], "yaw": 15})], lights=[FK(-1.5, -3.3, 20, i=50, y=-3.8)], pop=234)
-S("gaveup", 238, "lanef", [A("rooster", -2.6, -2.9, 160, "gloomy", clips=[("slump", 239)])], cam([-2.6, 1.8, -2.9], [0.6, 2.6, 2.6], push=0.08, fov=50), lights=[FK(-2.6, -2.9, 160, i=50, y=-3)])
+S("gaveup", 238, "lanef", [A("rooster", *ROOL, 50, "gloomy", clips=[("slump", 239)])], cam([ROOL[0], 1.8, ROOL[1]], [0.6, 2.6, 2.6], push=0.08, fov=50), lights=[FK(*ROOL, 50, i=50, y=-3)])
 # "The whole town stood on the hill": high and wide, lanterns, faces toward the black ridge
 S("wholetown", 242, "hillnc", CHOIR(False, "worried") + NAMED(), cam([0, 1.5, 2], [7, 13, -24], push=0.08, fov=56), crowds=HILLTOWN("worried"), vfx=[SUN(0.0, line=0.12)])
 # "in the dark, waiting.": Mum and Dad with a lantern, tired and worried
@@ -297,14 +302,14 @@ S("loudly", 307, "hillnc", [A("rusty", *RU, 180, "excited", clips=[("singArms", 
   lights=[FK(*RU, 180, i=110, c="#c8d0ff")], vfx=[SUN(0.0, line=0.3)])
 # "The sun peeked over the hill.": from behind her, the first sliver (the crowd stunned)
 d = D(308)
-S("peeked", 308, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")] + NAMED("hopeful"), cam([0, 4, -30], [1.2, 5.6, 8.0], push=0.1, fov=46),
+S("peeked", 308, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", clips=[("singArms", -1)], talk=True, talkStyle="shout")] + NAMED("hopeful"), cam([0, 4, -30], [1.2, 5.6, 8.0], push=0.15, fov=46),   # render 3 review: a slow push-in (was 0.1; 0.25 ran up to the crowd)
   vfx=[SUN([(0, 0.0), (d, 0.35)], line=0.6)], crowds=HILLTOWN("stunned"))
 # "Then my voice cracked,": her face, the crack
 S("cracked", 314, "hillnc", [A("rusty", *RU, 180, "eyesClosedTalk", [(317, "embarrassed")], talk=[314, 316], talkStyle="shout")], close_on(*RU, 180, push=0.08, side=1.2),
   lights=[FK(*RU, 180, i=110, c="#ffc8c0")], vfx=[SUN(0.35, line=0.6)])
 # "and it slid back down.": the sun sinks again, the town groans
 d = D(318)
-S("slid", 318, "hillnc", [A("rusty", *RU, 180, "panicked")] + NAMED("worried"), cam([0, 4, -30], [-1.2, 5.6, 8.0], push=0.06, fov=46),
+S("slid", 318, "hillnc", [A("rusty", *RU, 180, "panicked")] + NAMED("worried"), cam([0, 4, -30], [-1.2, 5.6, 8.0], push=0.12, fov=46),   # render 3 review: a slow push-in (was 0.06; 0.22 ran the camera into her hair: she is on its line)
   vfx=[SUN([(0, 0.35), (d, 0.04)], line=0.5)], crowds=HILLTOWN("worried"))
 # "I kept going.": eyes shut, determined, louder
 S("keptgoing", 323, "hillnc", [A("rusty", *RU, 180, "determined", [(324, "squeeze")], clips=[("singArms", -1)], talk=True, talkStyle="shout")], close_on(*RU, 180, push=0.12, side=-1.0),
@@ -410,9 +415,10 @@ X("locked", {"type": "click", "word": 178, "gain": 0}); X("locked", {"type": "me
 for s_ in ("sixoclock", "sang", "didntmove", "daytwo", "nothing", "pinkline", "thinner", "stayedblack", "wholetown", "waiting"):
     X(s_, {"type": "wind_soft", "at": 0, "dur": "shot", "gain": -12})
 X("daytwo", {"type": "transition", "at": 0, "gain": -4})
-BED("didntmove", -4, 0.6); BED("nothing", -99, 0.05); BED("wrenalone", -8, 1.2); BED("brass", -2, 0.4)
+# zaiyh (render 1): the hard cuts to silence on "Nothing." and "The sky stayed black." sounded horrible: soft dips instead
+BED("didntmove", -4, 0.6); BED("nothing", -12, 0.8); BED("wrenalone", -8, 1.2); BED("brass", -2, 0.4)
 for s_ in ("brass", "trumpets"): X(s_, {"type": "brass_band", "at": 0, "dur": "shot", "gain": -6})
-BED("stayedblack", -99, 0.05, word=226)   # the trumpets stop dead: "The sky stayed black."
+BED("stayedblack", -12, 0.8, word=226)   # the band stops; the music sinks under the dark sky
 # 7. day three: the roosters give up, the town waits in the dark; the realisation
 BED("daythree", -8, 1.0)
 X("gaveup", {"type": "slide_whistle", "word": 240, "gain": -10})
@@ -448,4 +454,6 @@ NIGHT_EXPOSURE = 1.5   # PREDAWN's own exposure is 1.15
 for sh in k.shots:
     if sh["look"] == "PREDAWN": sh["cine"] = {**sh.get("cine", {}), "exposure": NIGHT_EXPOSURE}
 
-k.write(audio="audio/sunrise.wav", names=["Rusty", "Wren", "Dad", "Mum"])
+# render 3 review: the Blender hair read as thin dark caps from the video's low angles (Wren's blonde came out brown);
+# this video uses the engine's own FlowHair until the Blender hair gets more volume and truer colours
+k.write(audio="audio/sunrise.wav", names=["Rusty", "Wren", "Dad", "Mum"], blenderHair=False)

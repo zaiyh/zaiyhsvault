@@ -166,6 +166,8 @@ export const shotSpec = z.object({
 
 export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(), height: z.number().int(), shots: z.array(shotSpec).min(1),
   /** the characters of this video (same format as cast.json); optional */
-  cast: castFile.optional() }).strict();
+  cast: castFile.optional(),
+  /** false: use the engine's own hair, not the Blender hairstyles (read by CanvasHost) */
+  blenderHair: z.boolean().optional() }).strict();
 export type ShotSpec = z.infer<typeof shotSpec>;
 export type ShotsFile = z.infer<typeof shotsFile>;

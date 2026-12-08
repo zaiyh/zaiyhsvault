@@ -21,7 +21,8 @@ export const CanvasHost: React.FC<{ program: string; props?: Record<string, unkn
     // the Blender hairstyles load first (once), because the engine builds avatars synchronously
     let e: Engine | null = null, gone = false;
     const wait = delayRender("blender hair");
-    loadBlenderHair(staticFile("hair")).then(() => {
+    // a story can opt out (blenderHair: false in story.json): the engine's own FlowHair is used instead
+    (props?.blenderHair === false ? Promise.resolve() : loadBlenderHair(staticFile("hair"))).then(() => {
       if (gone) return;
       const c = document.createElement("canvas");
       glCanvas.current = c;
