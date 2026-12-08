@@ -42,7 +42,7 @@ Where these rules disagree with the world-story shape in `title-script-style.md`
 
 | Part | Around | Job |
 |---|---|---|
-| Hook | 0–5 % | the oddity or question, shown and not explained; no "In this world, ... You see, ..." |
+| Hook | 0–10 % | the oddity or question; a world rule may be stated fast here if the story will later break it |
 | Belief A | 5–20 % | the narrator's (and the viewer's) first explanation; plant 2–3 clues in passing |
 | Crack | 20–35 % | evidence that doesn't fit; a new question |
 | Belief B / decision | 35–55 % | a new theory; the narrator acts on it |
@@ -50,7 +50,20 @@ Where these rules disagree with the world-story shape in `title-script-style.md`
 | Reveal | 70–88 % | the twist; earlier clues click into place (callbacks on screen) |
 | Last beat | 88–100 % | the ending that changes the opening; short and finished |
 
-The rule of the world, if there is one, is **withheld until the reveal**. Show its effects, not how it works. `script_check.py` (mystery family, the default when a script doesn't start "In this world,") flags an explainer ("You see, ...") in the first half.
+A world rule may be explained fast up front (the reference does it in about 15 s with "In this world, ... You see, ..."). What's banned is explaining being the whole story. **The rule must be something the story later breaks, fakes or misreads.** Ask "who would cheat this rule, and how?" `script_check.py` (mystery family) reports where an explainer sits as info only.
+
+## Techniques from the reference short (zaiyh, 2026-12-08)
+
+The reference is "Stitched Together" (@Gneef, 2 min 54 s). Its technique is listed here; never reuse its plot, world or objects.
+- **A visible proof everyone trusts, which turns out to be faked.** The whole twist is an unreliable explanation of the world's own rule. The setup scenes double as the world-building for the twist.
+- **A false resolution early.** The thing the narrator hopes for happens ("Nothing. No snap."), and the next morning it is reversed. Belief A breaks, and the narrator draws the wrong conclusion ("So she did love him"), which the viewer believes too.
+- **A clue the narrator brushes past.** A wrong-weather object ("I barely noticed...") gets one line and no emphasis. It becomes the weapon in the climax. The narrator's dismissal is what hides it.
+- **The narrator's lowly job is the key.** The janitor's mop keys open the one door they were never allowed to clean. Plant the job as a class or status detail, then use it as access.
+- **Documents escalate a private problem into a public one.** A ledger ("paid in full by ...") turns one couple into half the city. It shows who is guilty and how big the problem is in a single prop.
+- **A false ally is the second turn.** The person who seems trapped too sets the trap. This is still one main twist; the betrayal is a reversal inside the climax, not a second mystery.
+- **Everything planted in the world-building pays off in the climax:** the live screen and cameras, the weather, the gold line. Nothing in the setup is decoration.
+- **The last line inverts the proof.** "Our line doesn't wash off" calls back to the rule from second 10.
+- **Contrast:** a romance in a glass hall, then a room of shears and thread under the stage, then a riot in the rain.
 
 ## Per-beat check (stage 5 beat table)
 

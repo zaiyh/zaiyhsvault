@@ -67,7 +67,7 @@ if family == "mystery":   # story-rules.md: the hook asks, the rule is withheld,
     hook = [s for s in sents if where(sents.index(s)) <= 10]
     print(f"  info  question in the first 10 %        {'yes' if any('?' in s for s in hook) else 'none (the hook can also be an odd object or a broken rule shown, not asked)'}")
     ys = next((i for i, s in enumerate(sents) if re.match(r"(you see,|here's how it works|the way it works)", s.lower())), None)
-    row("premise not explained early", "absent" if ys is None else f"explainer at {where(ys)} %: {sents[ys][:50]}", ys is None or where(ys) >= 50, "show the effect, withhold how it works until the reveal")
+    print(f"  info  rule explained                     {'no explainer' if ys is None else f'at {where(ys)} %: {sents[ys][:50]}'}   (fine early if the story later breaks, fakes or misreads the rule)")
 if family in ("world", "mystery"):
     if family == "world":
         row("opens 'In this world,'", sents[0][:60], low.startswith("in this world,"))
