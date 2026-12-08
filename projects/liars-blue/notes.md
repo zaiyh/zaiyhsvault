@@ -1,4 +1,4 @@
-# Liars Turn Blue Here 🔵: decisions
+﻿# Liars Turn Blue Here ðŸ”µ: decisions
 
 ## Stage 1 (zaiyh, 2026-12-08)
 Picked title 1 of 10. This is the first video under the mystery rules (`skills/blocky-3d-story-video/references/story-rules.md`) and the reference short "Stitched Together" (technique only).
@@ -91,4 +91,15 @@ Done and checked on test stills (scratch project, not kept) and for determinism 
    "Elm Street School, Room 4" is last). Screwdriver object spins about its shaft for the close-up.
 4. Small props: tapeRecorder, plug (pull it with `keys`), radio, drawing, podium, townBanner, bow-wrapped TV (`bow`).
 5. Blueberry person: object `blueberry`.
-Still to do: the sets (Grandma's room, classroom, mayor's office, town/debate with the glowing office window).
+Sets (done, one test still each, checked by eye):
+- `parlour` (new, Grandma's room): rose dotted wallpaper, round green rug, her wingback chair (`chairAt` [x, z, yaw], seat
+  at 2.0 so `sit` lands; checked), side table + lamp, grandfather clock, lace curtains. No built-in TV: use effect `tv`.
+- `mayorOffice` (new): maroon/gold stripes over dark panelling, red carpet, big desk with nameplate, banker's lamp,
+  flags, tall curtained window. Night is lit by the lamp and a warm fill.
+- `townSquare` (new): cobbles, the town hall (columns, steps, clock tower); the big window over the door is his office
+  (`officeLit` at night), Elm Row houses down both sides (`tvGlow`: blue TV light in their windows), `stage` for the
+  debate. Put the banner and podiums on with objects.
+- `classroom` (used twice before): new `board` lines ("ASSEMBLY TODAY!"), new wall/floor/accent colours, TV on a cart.
+  This is a re-dress more than the "hefty change" the originality rule asks for; say so at the storyboard.
+- Last tweak not re-rendered: the office window light and the desk lamp were moved back a little (hot spots).
+Voice files: the cloud session still has them all and asked zaiyh there: push only the ElevenLabs mp3 (rebuild here) or all wavs.

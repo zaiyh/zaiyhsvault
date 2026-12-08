@@ -1,4 +1,4 @@
-# Lessons
+﻿# Lessons
 
 Read this file before every stage of every video and apply what it says. After each finished video, add at most five
 new lessons at the top of "Open" (newest first). A lesson must name the thing to change (a file, a field, a number)
@@ -298,18 +298,18 @@ From "rain-liars" (2026-11-20, final 74.4: measured 82.7, visual 55):
   (`--frames=a-b`, then rename to three-digit numbers); frame files from short ranges get two-digit names.
 
 Earlier:
-- **Scenes are too still.** Both test videos measured a frame-to-frame change of 1.3–1.7 against the target's 9.6
-  (QA category "camera", 48–49 of 100). In `story.json`: push in 15–25 % on every shot instead of 8–15 %; use more
+- **Scenes are too still.** Both test videos measured a frame-to-frame change of 1.3â€“1.7 against the target's 9.6
+  (QA category "camera", 48â€“49 of 100). In `story.json`: push in 15â€“25 % on every shot instead of 8â€“15 %; use more
   whip-ins on new subjects; put a crowd, a moving effect (embers, flames, fireballs, rain) or a second gesture in
   every shot longer than 1.5 s.
-- **Frames are too empty.** Edge density 6–9 % against the target's 13.6 % (category "detail", 50–56). Stage shots with
+- **Frames are too empty.** Edge density 6â€“9 % against the target's 13.6 % (category "detail", 50â€“56). Stage shots with
   crowds, props and textured walls behind the subject; avoid framings that are mostly plain ground or sky.
-- **Night shots run too warm.** Warmth in the last third was 2.8–3.0 times the first third; the target's is 1.7
-  (category "arc", 51–66). For night shots add `lookOverrides` with a less saturated key light
+- **Night shots run too warm.** Warmth in the last third was 2.8â€“3.0 times the first third; the target's is 1.7
+  (category "arc", 51â€“66). For night shots add `lookOverrides` with a less saturated key light
   (`"color": "#ffd8c0"`) or a lower `post.grade.gain` red, and check the storyboard's colour score.
 - **Cut more often.** By this tool's detector the target has 40 cuts per minute and a mean shot of 1.46 s. One shot
   per sentence is the minimum; add cuts on clause starts and punchline words.
-- **Pauses.** The stand-in voice left a median pause of 0.56–0.58 s; the target's is 0.36 s. Ask the narrator to keep
+- **Pauses.** The stand-in voice left a median pause of 0.56â€“0.58 s; the target's is 0.36 s. Ask the narrator to keep
   the gaps between sentences short.
 
 ## Built in
@@ -407,6 +407,7 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   A close-up of the list: camera about 0.9 studs from it, fov 35; names default in DEFAULT_NAMES.
 - **Objects** screwdriver (spins about its shaft), tapeRecorder, plug, radio, drawing, podium, townBanner, blueberry.
 - Checked: concurrency 1 and 4 give byte-identical frames for all of it.
+- **Sets** `parlour` (chairAt), `mayorOffice`, `townSquare` (officeLit, tvGlow, stage); classroom `board` lines.
 
 ## Built in (gnomes, stage 5, 2026-12-07)
 - **Lawns need 3D detail** (storyboard detail 40 -> 47): a grass texture blurs to flat green at camera distance. New sets
