@@ -1,6 +1,6 @@
 # Beat table — gnomes
 
-81 shots, 109.37 s, 349 words. Shot length: mean 1.35 s, median 1.30 s, range 0.57–2.63 s; 44 cuts per minute. (Target: mean 1.65 s, median 1.43 s, about 35 cuts per minute.)
+81 shots, 108.90 s, 349 words. Shot length: mean 1.34 s, median 1.30 s, range 0.57–2.17 s; 44 cuts per minute. (Target: mean 1.65 s, median 1.43 s, about 35 cuts per minute.)
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
@@ -9,14 +9,14 @@
 | 3 | 2.13 | 1.27 | that guards it at night. | gardenLane | NIGHT_MOODY | parksgnome [asleep → determined]; ozagnome [asleep → determined]; bramgnome [asleep → determined] | objects | close-up, push-in 17 % | — |
 | 4 | 3.40 | 0.67 | Mine has a | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | medium, push-in 20 % | — |
 | 5 | 4.07 | 1.20 | plastic flamingo. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 28 % | bell_pop |
-| 6 | 5.27 | 0.80 | And one day, | summerFair | DAY_FAIR | — | 48 gnome crowd, 26 gnome crowd, 26 gnome crowd, 14 gnome crowd | medium, push-in 26 %, shake | — |
+| 6 | 5.27 | 0.80 | And one day, | summerFair | DAY_FAIR | — | 67 gnome crowd, 36 gnome crowd, 36 gnome crowd, 20 gnome crowd, 11 gnome crowd, 11 gnome crowd, 11 gnome crowd, 11 gnome crowd, 11 gnome crowd | medium, push-in 10 %, shake | — |
 | 7 | 6.07 | 1.67 | that flamingo was all that stood | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 24 % | — |
 | 8 | 7.73 | 1.37 | between our town and | summerFair | DAY_FAIR | — | 48 gnome crowd, 26 gnome crowd, 26 gnome crowd, 14 gnome crowd | very wide, push-in 17 % | — |
 | 9 | 9.10 | 1.87 | a hundred angry gnomes. | summerFair | DAY_FAIR | bramgnome [grittedAngry → fuming] (swordRaise) | 24 gnome crowd | close-up, push-in 27 %, shake | — |
 | 10 | 10.97 | 1.93 | You see, gnomes sleep all day. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 45 % | — |
 | 11 | 12.90 | 0.67 | At midnight, | gardenLane | NIGHT_MOODY | parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | wide, push-in 14 % | transition |
 | 12 | 13.57 | 1.53 | they wake up and guard. | gardenLane | NIGHT_MOODY | parksgnome [asleep → determined → stern]; ozagnome [asleep → determined → stern]; bramgnome [asleep → determined → stern] | objects | close-up, push-in 34 % | — |
-| 13 | 15.10 | 1.73 | The Parks have a gnome with a lantern. | gardenLane | NIGHT_MOODY | parksgnome [proud → triumphant]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, whip-in, pull-back x6.3 | whoosh_air |
+| 13 | 15.10 | 1.73 | The Parks have a gnome with a lantern. | gardenLane | NIGHT_MOODY | parksgnome [suspicious → stern] (turnHeadRight); ozagnome [asleep]; bramgnome [asleep] | objects | close-up, whip-in, pull-back x6.3 | whoosh_air |
 | 14 | 16.83 | 1.37 | The Ozas have one with a shovel. | gardenLane | DAY_FAIR | ozagnome [determined → mischief] (dig); parksgnome [asleep]; bramgnome [asleep] | objects | close-up, whip-in, pull-back x2.0 | whoosh_short |
 | 15 | 18.20 | 2.07 | Bram's gnome has a sword. | gardenLane | DAY_FAIR | bramgnome [determined → grittedAngry] (swordRaise); parksgnome [asleep]; ozagnome [asleep] | objects | close-up, whip-in, pull-back x1.6, shake | whoosh_air |
 | 16 | 20.27 | 1.47 | And there's only one rule. | gardenLane | DAY_FAIR | me [smug → mischief] (pointUp); parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 36 %, shake | — |
@@ -40,20 +40,20 @@
 | 34 | 45.00 | 0.83 | he blew it. | summerFair | DAY_FAIR | bram [mischief → squeeze] (blowHorn) | 9 town crowd, 9 town crowd, 12 town crowd, burst | close-up, push-in 23 %, shake | — |
 | 35 | 45.83 | 1.27 | Every gnome on our street | gardenLane | DAY_FAIR | parksgnome [asleep → grittedAngry]; ozagnome [asleep → grittedAngry]; bramgnome [asleep → grittedAngry] | objects | wide, push-in 32 % | — |
 | 36 | 47.10 | 1.17 | opened its eyes. | gardenLane | DAY_FAIR | parksgnome [asleep → grittedAngry]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 47 %, shake | — |
-| 37 | 48.27 | 1.23 | They stole pies. | summerFair | DAY_FAIR | ozagnome [mischief → grin] (runLeaning); parksgnome [grin → catSmile] (runLeaning) | 9 town crowd, 9 town crowd, 12 town crowd | close-up, push-in 9 % | — |
+| 37 | 48.27 | 1.23 | They stole pies. | summerFair | DAY_FAIR | ozagnome [mischief → grin] (runLeaning); parksgnome [grin → catSmile] (runLeaning) | 9 town crowd, 9 town crowd, 12 town crowd | close-up | — |
 | 38 | 49.50 | 1.43 | They chased the mayor's dog. | summerFair | DAY_FAIR | dog [scream → hollowShock] (bark); mayor [shocked → panicked] | 26 gnome crowd | medium, pan/whip | — |
 | 39 | 50.93 | 1.73 | The mayor sang them a lullaby. | summerFair | DAY_FAIR | mayor [hopeful → happyArcs] (singArms) | 14 gnome crowd | close-up, whip-in, push-in 10 % | whoosh_short |
 | 40 | 52.67 | 0.80 | They threw tomatoes | summerFair | DAY_FAIR | mayor [hopeful → shocked] (singArms); ozagnome [mischief → smug] (throwOver); parksgnome [grittedAngry → fuming] (throwOver) | 10 gnome crowd, objects | medium, push-in 16 % | — |
 | 41 | 53.47 | 0.57 | at her. | summerFair | DAY_FAIR | mayortomato [disgust → hollowShock] | objects, burst, objects | close-up, push-in 18 %, shake | pop_c |
-| 42 | 54.03 | 1.80 | Bram's dad turned on the hose. | summerFair | DAY_FAIR | bramdad [determined → mischief] (sprayHose) | 16 gnome crowd, spray, objects | medium, push-in 20 % | — |
+| 42 | 54.03 | 1.80 | Bram's dad turned on the hose. | summerFair | DAY_FAIR | bramdad [determined → mischief] (sprayHose) | 16 gnome crowd, spray, objects | wide, push-in 14 % | — |
 | 43 | 55.83 | 1.27 | They took the hose. | summerFair | DAY_FAIR | ozagnome [mischief → laugh] (sprayHose); bramdad [shocked → squeeze] (cower) | spray, objects | medium, push-in 5 % | — |
 | 44 | 57.10 | 2.00 | So Bram blew the air horn again. | summerFair | DAY_FAIR | bram [mischief → squeeze] (blowHorn); me [panicked → terrified] | 14 gnome crowd, burst | close-up, push-in 23 %, shake | — |
 | 45 | 59.10 | 0.97 | This time, it woke | gardenLane | DAY_FAIR | parksgnome [asleep → grittedAngry]; ozagnome [asleep → grittedAngry]; bramgnome [asleep → grittedAngry] | objects | close-up, push-in 38 %, shake | — |
 | 46 | 60.07 | 1.37 | every gnome in town. | gardenLane | DAY_FAIR | parksgnome [grittedAngry → fuming]; ozagnome [grittedAngry → fuming]; bramgnome [grittedAngry → fuming] | 70 gnome crowd, objects | wide, push-in 16 %, shake | — |
-| 47 | 61.43 | 1.50 | A hundred of them. | summerFair | DAY_FAIR | — | 58 gnome crowd, 31 gnome crowd, 31 gnome crowd, 17 gnome crowd | wide, push-in 39 %, shake | — |
+| 47 | 61.43 | 1.50 | A hundred of them. | summerFair | DAY_FAIR | — | 77 gnome crowd, 42 gnome crowd, 42 gnome crowd, 22 gnome crowd | wide, push-in 39 %, shake | — |
 | 48 | 62.93 | 2.03 | Then one ran into our garden. | gardenLane | DAY_FAIR | bramgnome [grittedAngry → fuming] (runLeaning); parksgnome [asleep]; ozagnome [asleep] | objects | medium, push-in 20 % | — |
 | 49 | 64.97 | 1.87 | Crack! Flossie fell over. | gardenLane | DAY_FAIR | bramgnome [shocked → surprised] (cower); parksgnome [asleep]; ozagnome [asleep] | objects, burst | medium, push-in 7 %, shake | — |
-| 50 | 66.83 | 1.87 | Her leg snapped clean off. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep] | objects | close-up, push-in 22 % | — |
+| 50 | 66.83 | 1.87 | Her leg snapped clean off. | gardenLane | DAY_FAIR | parksgnome [asleep]; ozagnome [asleep] | objects | close-up, push-in 13 % | — |
 | 51 | 68.70 | 1.20 | Everything went quiet. | summerFair | DAY_FAIR | — | 48 gnome crowd, 26 gnome crowd, 26 gnome crowd, 14 gnome crowd | wide, push-in 8 % | — |
 | 52 | 69.90 | 1.47 | Every gnome stopped and | summerFair | DAY_FAIR | parksgnome [blank → worried]; ozagnome [blank → worried]; bramgnome [blank → worried] | 20 gnome crowd | close-up, push-in 8 % | — |
 | 53 | 71.37 | 0.80 | turned to look at | summerFair | DAY_FAIR | parksgnome [blank → surprised] (turnHeadLeft); ozagnome [blank → surprised] (turnHeadLeft); bramgnome [blank → surprised] (turnHeadLeft) | 20 gnome crowd | close-up | — |
@@ -84,4 +84,4 @@
 | 78 | 102.03 | 1.20 | Bram glued it on. | gardenLane | GOLDEN_HOUR | bram [proud → triumphant] (pointSide); parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | close-up, push-in 34 % | — |
 | 79 | 103.23 | 1.33 | And every day at noon, | gardenLane | GOLDEN_HOUR | me [proud → dotSmile] (oneLeg); bram [grin → catSmile] (oneLeg); parksgnome [asleep]; ozagnome [asleep]; bramgnome [asleep] | objects | wide, push-in 15 % | — |
 | 80 | 104.57 | 2.17 | two of us stand watch on one leg. | gardenLane | GOLDEN_HOUR | me [triumphant → proud] (oneLeg); bram [proud → nervous] (oneLeg) | objects | medium, push-in 15 % | — |
-| 81 | 106.73 | 2.63 | Bram's still the wobbliest. | gardenLane | GOLDEN_HOUR | bram [panicked → terrified] (wobble); me [shocked → laugh] (oneLeg) | objects | medium, push-in 11 %, shake | — |
+| 81 | 106.73 | 2.17 | Bram's still the wobbliest. | gardenLane | GOLDEN_HOUR | bram [panicked → terrified] (wobble); me [shocked → laugh] (oneLeg) | objects | medium, push-in 10 %, shake | — |

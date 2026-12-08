@@ -44,7 +44,7 @@ CUES = [0, 5, 9, 14, 17, 19, 22, 28, 32, 36, 42, 44, 49, 57, 64, 69, 74, 78, 82,
         242, 247, 250, 253, 257, 260, 265, 270, 274, 277, 279, 285, 289, 294, 303, 304, 305, 306, 309, 313, 319, 322, 328, 332, 337, 345]
 REST = {"me": "dotSmile", "bram": "smug", "grandma": "dotSmile", "mayor": "proud", "mayortomato": "blank", "bramdad": "neutralTalk",
         "parksgnome": "asleep", "ozagnome": "asleep", "bramgnome": "asleep"}
-k = Kit(HERE, SCENES, CUES, REST, near_push=0.2)
+k = Kit(HERE, SCENES, CUES, REST, near_push=0.2, end_hold=18)   # review: cut right after the last joke
 S, A, cam, close_on, ots, D, L, fr = k.S, k.A, k.cam, k.close_on, k.ots, k.D, k.L, k.fr
 
 # ================================================================ places and helpers
@@ -79,9 +79,9 @@ def FALL(c):
         {"type": "burst", "pos": [x - 0.1, 2.1, z + 0.2], "at": c, "count": 14, "speed": 0.3, "spread": 0.8, "size": 0.12, "color": "#e8789a", "color2": "#f4f2ee", "life": 26}]
 HOLE = {"type": "props", "items": [{"shape": "cyl", "pos": [F[0] - 0.14, 0.03, F[1]], "size": [0.9, 0.04, 0.9], "color": "#3a2414"}]}   # the empty spot
 GN = lambda n, area, mood="angry", facing=0, seed=1, **kw: {"palette": "gnome", "scale": 0.45, "count": n, "area": list(area), "facing": facing, "mood": mood, "seed": seed, **kw}
-def ARMY(mood="angry", seed=3, run=False, n=1.0):
-    """about a hundred gnomes on the green, round the fountain (not in it)"""
-    mv = {"walk": 0.55, "walkDir": 0, "bothWays": True, "run": True} if run else {}
+def ARMY(mood="angry", seed=3, run=False, n=1.0, charge=False):
+    """about a hundred gnomes on the green, round the fountain (not in it); charge: all running at +z (toward a camera there)"""
+    mv = {"walk": 0.8 if charge else 0.55, "walkDir": 0, "bothWays": not charge, "run": True} if run else {}
     return [GN(round(48 * n), (-16, 8, 16, 18), mood, 0, seed, **mv), GN(round(26 * n), (-17, -14, -7.5, 7), mood, 60, seed + 1, **mv),
             GN(round(26 * n), (7.5, -14, 17, 7), mood, -60, seed + 2, **mv), GN(round(14 * n), (-7, -15, 7, -8), mood, 0, seed + 3, **mv)]
 LANE_ARMY = lambda mood="angry", seed=7: [GN(70, (-46, 8.5, 46, 16.5), mood, 90, seed, walk=0.9, walkDir=90, bothWays=True, run=True)]
@@ -122,7 +122,8 @@ S("mine", 14, "lane", LANE_G(), cam([F[0], 2.6, F[1]], [F[0] + 1.0, 4.6, F[1] + 
 # "plastic flamingo.": Flossie close, her signature sound
 S("flossie0", 17, "lane", LANE_G(), cam([F[0], 3.9, F[1]], [F[0] - 1.6, 4.4, F[1] + 7.0], push=0.2, fov=44), vfx=[FLOSSIE()], sfx=SIG)
 # "And one day,": flash forward: the gnome army pouring across the fair
-S("army0", 19, "fair", [], cam([0, 1.5, 10], [-6, 3.4, 26], push=0.25, fov=54, shake=IMPACT(4, 0.35)), crowds=ARMY("angry", run=True), pop=20)
+# review: the flash-forward must make the viewer ask how a plastic flamingo could stop this: low, the army charging at us
+S("army0", 19, "fair", [], cam([0, 0.6, 6], [0.5, 2.6, 23.5], push=0.1, fov=58, shake=IMPACT(4, 0.5)), crowds=ARMY("angry", run=True, n=1.4, charge=True) + [GN(11, (-10, 7 + 2.8 * i, 10, 9.8 + 2.8 * i), "angry", 0, 31 + i, walk=1, walkDir=0, run=True) for i in range(5)], pop=20)   # a walker owns its lane: shallow rows give more runners
 # "that flamingo was all that stood": Flossie from low, heroic, the sky behind
 S("stood", 22, "lane", LANE_G(), cam([F[0], 3.6, F[1]], [F[0] + 1.6, 1.6, F[1] + 7.0], push=0.15, fov=50), vfx=[FLOSSIE()])
 # "between our town and": high over the green, the army filling it
@@ -139,7 +140,7 @@ S("midnight", 42, "night", LANE_G(), cam([0, 2, -2], [-10, 9, 22], push=0.15, fo
 # "they wake up and guard.": the Parks' gnome's eyes open, the others turn
 S("wake", 44, "nightw", LANE_G("asleep", [(45, "determined"), (48, "stern")]), cam([-13.4, 1.6, 0], [-8.5, 2.6, 7.5], push=0.2, fov=46), vfx=[FLOSSIE()], lights=NL(-13.4, 0), pop=45)
 # "The Parks have a gnome with a lantern.": its lantern glowing
-S("lantern", 49, "night", [GA("parksgnome", *PG, YAW(PG, F), "proud", [(56, "triumphant")], gear=True)] + LANE_G()[1:],
+S("lantern", 49, "night", [GA("parksgnome", *PG, YAW(PG, F), "suspicious", [(56, "stern")], gear=True, clips=[("turnHeadRight", 51)])] + LANE_G()[1:],   # review: the lantern gnome slowly looks around
   GC(*PG, YAW(PG, F), dist=4.2, side=-1.2, whip=4), vfx=[FLOSSIE()], lights=NL(*PG), pop=56)
 # "The Ozas have one with a shovel.": digging
 S("shovel", 57, "lane", [GA("ozagnome", *OG, YAW(OG, F), "determined", [(63, "mischief")], clips=[("dig", 63)])] + [LANE_G()[0], LANE_G()[2]],
@@ -211,7 +212,7 @@ S("pies", 161, "fair", [GA("ozagnome", 0, 0, None, "mischief", [(163, "grin")], 
                           path=[(0, -14.5, 9.5), (d, -7.0, 12.5)]),
                        GA("parksgnome", 0, 0, None, "grin", gear=False, clips=[("runLeaning", -1)], prop="item", item={"kind": "pie", "color": "#e8a838", "scale": 1.4},
                           path=[(0, -14.0, 6.5), (d, -6.5, 8.5)])],
-  cam([-10, 1.4, 10], [-5.5, 2.8, 16.5], push=0.15, fov=48), crowds=TOWN("worried"), pop=163)
+  cam([-9, 1.8, 10.5], [-4.6, 1.0, 12.2], push=0.1, fov=54), crowds=TOWN("worried"), pop=163)
 d = D(164)
 S("dog", 164, "fair", [A("dog", 0, 0, None, "scream", clips=[("bark", -1)], path=[(0, -12, 13), (d, 6, 14)]), A("mayor", *MAY_F, 30, "shocked", [(168, "panicked")])],
   cam([0, 1.2, 13.5], [0, 2.6, 22], fov=52, keys=[{"u": 0, "pos": [-10, 2.6, 21.5], "target": [-10.5, 1.2, 13.5]}, {"u": 1, "pos": [4.5, 2.6, 22], "target": [5, 1.2, 14]}]), crowds=[GN(26, (-16, 10, 2, 17), "angry", 90, 6, walk=1, walkDir=90, run=True)])
@@ -226,7 +227,7 @@ S("splat", 178, "fairt", [A("mayortomato", *MAY_F, 10, "disgust", [(179, "hollow
   vfx=TOMS([(MAY_F[0] + 2, 3.5, MAY_F[1] + 6)], [MAY_F[0], 4.8, MAY_F[1] + 0.6], -7) + [{"type": "objects", "items": [{"kind": "puddle", "pos": [MAY_F[0] + 0.8, MAY_F[1] + 1.4], "color": "#c8261e", "scale": 0.8}]}],
   lights=[FACEKEY(*MAY_F)], pop=178)
 S("hose", 180, "fairt", [A("bramdad", *DAD_F, -90, "determined", [(185, "mischief")], prop="item", item={"kind": "hoseNozzle"}, clips=[("sprayHose", 182)])],
-  cam([7.5, 3.0, 9], [4.0, 4.0, 18.5], push=0.18, fov=50), vfx=[{"type": "spray", "from": [DAD_F[0] - 1.0, 3.4, DAD_F[1] + 0.4], "dir": [-1, 0.22, 0.05], "speed": 0.75, "start": L(180, 182) + 2},
+  cam([6, 2.5, 8], [-4, 7, 24], push=0.12, fov=54), vfx=[{"type": "spray", "from": [DAD_F[0] - 1.0, 3.4, DAD_F[1] + 0.4], "dir": [-1, 0.22, 0.05], "speed": 0.75, "start": L(180, 182) + 2},
                                                               {"type": "objects", "items": [{"kind": "hoseReel", "pos": [DAD_F[0] + 3.2, DAD_F[1] - 2.5], "yaw": -40}]}],
   crowds=[GN(16, (0, 6.5, 6.4, 12), "angry", 90, 10)], lights=[FACEKEY(*DAD_F)])
 S("tookhose", 186, "fairt", [GA("ozagnome", 4.2, 9.0, 90, "mischief", [(189, "laugh")], gear=False, prop="item", item={"kind": "hoseNozzle", "scale": 1.6}, clips=[("sprayHose", -1)]),
@@ -240,7 +241,7 @@ S("again", 190, "fairt", [A("bram", *B_F, -20, "mischief", [(192, "squeeze")], p
         "size": 0.2, "color": "#f4f8ff", "shape": "puff", "life": 26}])
 S("thistime", 197, "lanew", LANE_G("asleep", [(200, "grittedAngry")]), cam([-14, 2.0, 0], [-6, 2.6, 6], push=0.25, fov=50, shake=IMPACT(0, 0.5)), vfx=[FLOSSIE()])
 S("intown", 201, "lanew", LANE_G("grittedAngry"), cam([0, 1, 10], [26, 22, 40], push=0.15, fov=56), vfx=[FLOSSIE()], crowds=LANE_ARMY())
-S("hundred", 205, "fairt", [], cam([0, 0, 2], [0, 40, 30], push=0.15, fov=56, rise=-3), crowds=ARMY("angry", run=True, seed=14, n=1.2))
+S("hundred", 205, "fairt", [], cam([0, 0, 2], [0, 40, 30], push=0.15, fov=56, rise=-3), crowds=ARMY("angry", run=True, seed=14, n=1.6))
 
 # ================================================================ 6. Flossie falls (63-68.7 s)
 d = D(209)
@@ -249,7 +250,8 @@ S("ran", 209, "lanew", [GA("bramgnome", 0, 0, None, "grittedAngry", gear=False, 
   vfx=[FLOSSIE(tiltKeys=[{"f": d - 9, "v": 0}, {"f": d - 6, "v": -7}, {"f": d - 3, "v": 6}, {"f": d, "v": -5}])])   # bumped: she wobbles before the crack
 S("crack", 215, "lanew", [GA("bramgnome", F[0] + 1.2, F[1] + 1.6, -140, "shocked", gear=False, clips=[("cower", 3)])] + LANE_G()[:2],
   cam([F[0] - 1.4, 2.2, F[1]], [F[0] - 0.6, 3.6, F[1] + 10.0], push=0.08, fov=50, shake=IMPACT(2, 0.9)), vfx=FALL(2), touch=["bramgnome", "objects"])
-S("snapped", 219, "lanew", LANE_G()[:2], cam([F[0] - 1.2, 0.4, F[1] + 1.2], [F[0] + 2.6, 1.3, F[1] + 5.0], push=0.12, fov=44), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], cine=DOF(0, 0.004))
+# review: one unmistakable close-up: Flossie on the grass, the stub, her leg lying beside her
+S("snapped", 219, "lanew", LANE_G()[:2], cam([F[0] - 1.5, 0.5, F[1] + 0.8], [F[0] + 0.4, 4.4, F[1] + 5.8], push=0.1, fov=46), vfx=[LYING(F[0] - 2.4, F[1] + 0.3)], cine=DOF(0, 0.004))
 
 # ================================================================ 7. the silence and the realisation (68.7-82 s): no snaps, slow pushes
 S("quiet", 224, "fairt", [], cam([0, 2, 6], [4, 9, 34], push=0.08, fov=54, hh=0.2), crowds=ARMY("stunned", seed=15))
@@ -296,11 +298,11 @@ S("climbs", 294, "fairt", [A("bram", *BRR, 24, "determined", [(301, "proud")], c
   cam([0, 3.4 + RIM, 5.0], [0.6, 5.4, 22.5], push=0.12, fov=48), vfx=[LYING(*FL_F)], crowds=ARMY("yawn", seed=23, n=0.6), touch=["bram", "set"])
 def WOB(a, period=16, n=4):
     return [{"f": i * period // 2, "v": (a if i % 2 else -a)} for i in range(n * 2 + 1)]
-S("wobble1", 303, "fairt", [A("bram", *BRR, 24, "nervous", clips=[("wobble", -1)], lift=RIM, roll=WOB(7)), A("me", *HR, -24, "determined", clips=[("oneLeg", -1)], lift=RIM)],
+S("wobble1", 303, "fairt", [A("bram", *BRR, 24, "nervous", clips=[("wobble", -1)], lift=RIM, roll=WOB(4)), A("me", *HR, -24, "determined", clips=[("oneLeg", -1)], lift=RIM)],
   cam([0, 3.4 + RIM, 5.0], [0.4, 5.0, 19.5], push=0.15, fov=48), vfx=[LYING(*FL_F)], pop=303)
-S("wobble2", 304, "fairt", [A("bram", *BRR, 24, "panicked", clips=[("wobble", -1)], lift=RIM, roll=WOB(13, 12)), A("me", *HR, -24, "panicked", clips=[("wobble", -6)], lift=RIM, roll=WOB(9, 12))],
+S("wobble2", 304, "fairt", [A("bram", *BRR, 24, "panicked", clips=[("wobble", -1)], lift=RIM, roll=WOB(14, 12)), A("me", *HR, -24, "panicked", clips=[("wobble", -6)], lift=RIM, roll=WOB(9, 12))],
   cam([0, 3.6 + RIM, 5.0], [-0.8, 4.4, 17.0], push=0.12, fov=48), vfx=[LYING(*FL_F)], pop=304)
-S("wobble3", 305, "fairt", [A("bram", *BRR, 24, "terrified", clips=[("wobble", -1)], lift=RIM, roll=WOB(20, 10)), A("me", *HR, -24, "panicked", clips=[("wobble", -4)], lift=RIM, roll=WOB(15, 10))],
+S("wobble3", 305, "fairt", [A("bram", *BRR, 24, "terrified", clips=[("wobble", -1)], lift=RIM, roll=[{"f": 0, "v": -6}, {"f": 5, "v": 18}, {"f": 10, "v": -12}, {"f": 16, "v": 32}, {"f": 21, "v": 26}]), A("me", *HR, -24, "panicked", clips=[("wobble", -4)], lift=RIM, roll=WOB(15, 10))],
   cam([0, 3.4 + RIM, 5.0], [0.5, 6.2, 21.0], push=0.12, fov=50, shake=IMPACT(2, 0.4)), vfx=[LYING(*FL_F)], crowds=ARMY("yawn", seed=24, n=0.6), pop=305)
 S("hourlater", 306, "fairg", [A("me", *HR, -24, "proud", clips=[("oneLeg", -1)], lift=RIM), A("bram", *BRR, 24, "relieved", clips=[("oneLeg", -1)], lift=RIM)],
   cam([0, 3, 4], [-6, 12, 32], push=0.12, fov=54), vfx=[LYING(*FL_F)], crowds=ARMY("asleep", seed=25), sfx=[{"type": "transition", "at": 0, "gain": -4}])
@@ -319,9 +321,12 @@ S("everyday", 332, "lanewarm", [A("me", *ME_G, -10, "proud", clips=[("oneLeg", -
   cam([F[0], 3.0, F[1]], [F[0] + 1.0, 6.0, F[1] + 21.5], push=0.15, fov=50), vfx=[FLOSSIE("glued")])
 S("twoofus", 337, "lanewarm", [A("me", *ME_G, -10, "triumphant", [(343, "proud")], clips=[("oneLeg", -1)]), A("bram", *BR_G, 10, "proud", [(344, "nervous")], clips=[("oneLeg", -1)], roll=WOB(4, 20))],
   cam([F[0], 3.8, F[1]], [F[0] + 0.6, 4.6, F[1] + 16.5], push=0.15, fov=50), vfx=[FLOSSIE("glued")], lights=[FACEKEY(*F, c="#ffd8a8")])
-S("wobbliest", 345, "lanewarm", [A("bram", *BR_G, 10, "panicked", [(348, "terrified")], clips=[("wobble", -1)], roll=[{"f": 0, "v": -8}, {"f": 8, "v": 14}, {"f": 16, "v": -18}, {"f": 26, "v": 26}, {"f": 34, "v": 34}]),
+# review: the biggest wobble of the video: he almost falls, recovers for a split second, cut
+d = D(345)
+S("wobbliest", 345, "lanewarm", [A("bram", *BR_G, 10, "panicked", [(348, "terrified")], clips=[("wobble", -1)],
+                                   roll=[{"f": 0, "v": -6}, {"f": 8, "v": 14}, {"f": 16, "v": -18}, {"f": d - 18, "v": 30}, {"f": d - 13, "v": 38}, {"f": d - 10, "v": 40}, {"f": d - 6, "v": 6}, {"f": d, "v": 9}]),
                                  A("me", *ME_G, -10, "shocked", [(347, "laugh")], clips=[("oneLeg", -1)])],
-  close_on(BR_G[0] + 1.6, BR_G[1], 0, push=0.12, dist=10.5, side=0.4, shake=IMPACT(26, 0.4)), vfx=[FLOSSIE("glued")], lights=[FACEKEY(*BR_G, c="#ffd8a8")], pop=348)
+  close_on(BR_G[0] - 0.8, BR_G[1], 0, push=0.1, dist=13.5, side=0.4, ty=3.6, shake=IMPACT(d - 12, 0.5)), vfx=[FLOSSIE("glued")], lights=[FACEKEY(*BR_G, c="#ffd8a8")], pop=348)
 
 # ================================================================ energy pass (lab/lessons) and hook punches
 k.snap("street", 0, amt=0.15, a=0.3, sound="pop")         # frame 0 already moving

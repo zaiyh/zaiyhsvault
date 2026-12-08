@@ -66,3 +66,14 @@ sequence; quick and funny for the final wobble. No added scenes, no story or dia
   pause, then climbs; each "Wobble" bigger and funnier; golden hour, every gnome snoring, mayor in tomatoes.
 - Ending: Flossie with her new leg, Bram proud beside her with the hero, both on one leg; Bram's wobble is the last
   joke; cut right after it.
+
+## Storyboard review (zaiyh, 2026-12-07): 91/100, "move this into production"; applied before stage 6
+- Flash-forward army must make the viewer ask how a plastic flamingo could stop them: low camera, army charging at us.
+- Gnome intros as characters: sword gnome proud, shovel gnome digging, lantern gnome slowly looking around.
+- Fair chaos: alternate wides, gnome close-ups, low angles of gnomes charging, quick mayor / Bram reactions.
+- Second air horn: a big payoff; the overhead green full of gnomes is the reveal.
+- Flossie's fall: one unmistakable close-up: lying on the grass, the snapped leg beside her, the stub where it was.
+- Revelation: do not over-edit: no zooms, no random camera moves, no comedy sounds.
+- Wobbles escalate: slight, visibly losing balance, almost falling. Bram's final wobble is the biggest of the video:
+  he almost falls, recovers for a split second, cut. Do not linger after the joke (end hold 18 frames).
+- Reminder from zaiyh: the result depends on animation timing, voice delivery and sound design: check those in stage 8.

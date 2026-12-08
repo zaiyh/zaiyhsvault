@@ -57,7 +57,7 @@
   "line": "And one day,",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "medium, push-in 26 %, shake"
+  "camera": "medium, push-in 10 %, shake"
  },
  {
   "n": 7,
@@ -367,7 +367,7 @@
   "line": "They stole pies.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "close-up, push-in 9 %"
+  "camera": "close-up"
  },
  {
   "n": 38,
@@ -417,7 +417,7 @@
   "line": "Bram's dad turned on the hose.",
   "look": "DAY_FAIR",
   "set": "summerFair",
-  "camera": "medium, push-in 20 %"
+  "camera": "wide, push-in 14 %"
  },
  {
   "n": 43,
@@ -497,7 +497,7 @@
   "line": "Her leg snapped clean off.",
   "look": "DAY_FAIR",
   "set": "gardenLane",
-  "camera": "close-up, push-in 22 %"
+  "camera": "close-up, push-in 13 %"
  },
  {
   "n": 51,
@@ -803,10 +803,10 @@
   "n": 81,
   "id": "81_wobbliest",
   "t": 106.73,
-  "dur": 2.63,
+  "dur": 2.17,
   "line": "Bram's still the wobbliest.",
   "look": "GOLDEN_HOUR",
   "set": "gardenLane",
-  "camera": "medium, push-in 11 %, shake"
+  "camera": "medium, push-in 10 %, shake"
  }
 ]

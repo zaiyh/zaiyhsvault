@@ -371,6 +371,10 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Glossy plastic props** get relief, not matte: objects.ts `plastic(col, kind, rep)` (feather scallops or quills as a
   colour map plus bump map, faded patches, scuffs); Flossie uses it. **Night close-ups**: a `rim` light from behind the
   subject plus the cool face key and a small warm fill (gnomes make_story.py `NL`), or they read as a black slab.
+- **A crowd charging at the camera:** a walker owns its whole lane, so one deep walking area gives only ~10 runners.
+  Stack several shallow rows (gnomes army0: five rows 2.8 deep, walk 1, no bothWays) for a wall of runners.
+- **Escalating gags** (zaiyh's review): each repeat bigger (wobble roll 4 -> 14 -> 32 deg), the last one biggest
+  (near-fall 40 deg, a split-second recovery, cut; end hold 18 frames). Keep the actor in frame at the peak.
 - **Scaled actors:** spacing_check.py scales footprints by actor `scale` (gnomes 0.45 were all "overlapping").
 - **zaiyh's beat sheet** (projects/gnomes/notes.md): match cut prop -> hero; a wobble before a fall; total silence (no
   snaps, no sound) after the turning point; a callback shot reuses the original's framing; a signature sound returns
