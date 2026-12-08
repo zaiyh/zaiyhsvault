@@ -502,3 +502,5 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **No flat base (zaiyh, 2026-12-08):** "the flat hair under the hair" looked bad. `cap()` now grows rows of short skinny
   strands lying flat on the scalp (very short ones for fades and buzz cuts), over a thin shadowed backing that stops short
   of the strand ends, so no smooth shell shows anywhere.
+- **Girls' hair finer and shorter (zaiyh, 2026-12-08):** the girls' styles (`FINE` in flowStyles.ts) use strand 0.3 and
+  density 2.8; long hair ends around the shoulders (longFall about 1.8-2.3) and tails and braids end near the chest.
