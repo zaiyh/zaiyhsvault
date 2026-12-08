@@ -21,8 +21,8 @@ No kitchen / oldTown / fairSquare.
 
 Next: stage 3, voice-over from zaiyh.
 
-## Stage 4 draft (2026-12-08, before the voice-over; zaiyh: "work on the new set and characters and props")
-Not yet approved. Cast in cast.json: rusty (hero, narrator: teal puffer, yellow scarf and wellies, copper bigCurls,
+## Stage 4 (approved by zaiyh 2026-12-08, before the voice-over; zaiyh: "work on the new set and characters and props")
+Approved as drawn (cast with the Blender hair, the three sets, the sun, the props). Cast in cast.json: rusty (hero, narrator: teal puffer, yellow scarf and wellies, copper bigCurls,
 check pyjama legs, freckles, wide mouth), wren (maroon choir robe, white ruff, gold soloist sash, blonde highPony),
 dad (oatmeal cardigan, blue check pyjamas, copper messy hair like Rusty, stubble, glasses; dadplugs = with orange
 earplugs for the last line), mum (plum dressing gown, lilac check pyjamas, bun), mayor (navy frock coat with gold,
@@ -37,3 +37,5 @@ the existing bandTrumpet). Set test: sets_test.jpg (7 stills: hill from behind w
 predawn, roof facing the chimney and Choir Hill, roof at night with the hatch open, bakery with the baker, the stair
 street up to the hill at sunrise, props); its story is sets_test_story.json (camera spots that work in each set).
 Framing notes: the lane is 8 wide, so street cameras stay inside z -4..4; on the roof put the camera behind Rusty.
+
+Next: stage 3, the voice-over from zaiyh (still to come); then stage 5, beats and storyboard.
