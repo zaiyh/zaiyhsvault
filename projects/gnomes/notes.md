@@ -92,3 +92,6 @@ sound block; music = the Undertale track (zaiyh's pick), cut on the first horn a
 
 **zaiyh's direction, word for word:** projects/gnomes/direction/ (1 beat sheet, 2 storyboard review 91/100, 3 final instructions, 4 final approval). The storyboard at commit 5910e5c is the approved main reference: do not revert or redesign it. The approval paste was cut off at 'D. The emotional'.
 
+
+**Final (zaiyh, 2026-12-07):** render 2 (out/gnomes.mp4, 69.0) is the final; the review's findings stay as lessons for the next video, not fixed here.
+
