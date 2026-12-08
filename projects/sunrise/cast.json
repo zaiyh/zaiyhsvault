@@ -1,14 +1,436 @@
 {
-  "pip":    { "skin": "#d9a27a", "hair": { "style": "bun", "color": "#2a6f6a" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f2c230" },
-                          "sleeves": { "color": "#f2c230", "cuff": "#2b3a67" }, "legs": { "color": "#2b3a67", "shoes": "#141826" } } },
-  "nana":   { "skin": "#b98562", "hair": { "style": "tufts", "color": "#e6e2da" },
-              "outfit": { "torso": { "kind": "stripes", "color": "#7a4a9a", "color2": "#e8d8f0", "bands": 6 },
-                          "sleeves": { "color": "#7a4a9a" }, "legs": { "color": "#4a3a50", "shoes": "#f2f0ee" } } },
-  "baker":  { "skin": "#f0d0b0", "hair": { "style": "beanie", "color": "#f4f2ee" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f4f2ee" },
-                          "sleeves": { "color": "#f4f2ee", "length": 0.4 }, "legs": { "color": "#6a5a4a" } } },
-  "guard":  { "skin": "#8a5a3a", "hair": { "style": "spikyTop", "color": "#1c1a1a" },
-              "outfit": { "torso": { "kind": "plaid", "color": "#2a6f6a", "color2": "#143a38" },
-                          "sleeves": { "color": "#2a6f6a" }, "legs": { "color": "#2b2726" } } }
+ "rusty": {
+  "skin": "#e8b48e",
+  "hair": {
+   "style": "bigCurls",
+   "color": "#b8501e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "puffer",
+    "color": "#1fa89e",
+    "trim": "#f2c230"
+   },
+   "sleeves": {
+    "color": "#1fa89e"
+   },
+   "legs": {
+    "color": "#2b3a67",
+    "style": "check",
+    "stripe": "#5a7ac8",
+    "shoes": "#f2c230",
+    "shoeStyle": "wellies"
+   }
+  },
+  "gear": {
+   "scarf": "#f2c230"
+  },
+  "face": {
+   "freckles": "#a8603e",
+   "brows": "thick",
+   "nose": "button",
+   "iris": "#4a7a3a",
+   "eyeSize": 1.1,
+   "eyeShape": "round",
+   "mouthWidth": 1.3
+  }
+ },
+ "wren": {
+  "skin": "#f6d8c0",
+  "hair": {
+   "style": "highPony",
+   "color": "#f0d890"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0",
+   "sash": {
+    "color": "#d8a838",
+    "rosette": "#f8f6f0"
+   }
+  },
+  "face": {
+   "lashes": true,
+   "brows": "soft",
+   "nose": "dot",
+   "iris": "#3a6ab8",
+   "eyeShape": "tall",
+   "eyeSize": 0.95,
+   "mouthWidth": 0.8
+  }
+ },
+ "dad": {
+  "skin": "#e8bb94",
+  "hair": {
+   "style": "messy",
+   "color": "#a8481e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "cardigan",
+    "color": "#d8c8a8",
+    "inner": "#4a6aa8",
+    "buttons": "#5a3a22",
+    "patches": "#7a5a3a"
+   },
+   "sleeves": {
+    "color": "#d8c8a8"
+   },
+   "legs": {
+    "color": "#4a6aa8",
+    "style": "check",
+    "stripe": "#f4f2ee",
+    "shoes": "#7a4a2a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "beard": {
+    "style": "stubble",
+    "color": "#8a3a18"
+   },
+   "glasses": "#2a2a2e"
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve",
+   "lid": true,
+   "eyeSize": 0.9,
+   "eyeShape": "wide",
+   "mouthWidth": 1.1
+  }
+ },
+ "dadplugs": {
+  "skin": "#e8bb94",
+  "hair": {
+   "style": "messy",
+   "color": "#a8481e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "cardigan",
+    "color": "#d8c8a8",
+    "inner": "#4a6aa8",
+    "buttons": "#5a3a22",
+    "patches": "#7a5a3a"
+   },
+   "sleeves": {
+    "color": "#d8c8a8"
+   },
+   "legs": {
+    "color": "#4a6aa8",
+    "style": "check",
+    "stripe": "#f4f2ee",
+    "shoes": "#7a4a2a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "beard": {
+    "style": "stubble",
+    "color": "#8a3a18"
+   },
+   "glasses": "#2a2a2e",
+   "earplugs": "#f26a2a"
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve",
+   "lid": true,
+   "eyeSize": 0.9,
+   "eyeShape": "wide",
+   "mouthWidth": 1.1
+  }
+ },
+ "mum": {
+  "skin": "#e0a882",
+  "hair": {
+   "style": "bun",
+   "color": "#3a2418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#8a4a8a",
+    "trim": "#f2c8e0"
+   },
+   "sleeves": {
+    "color": "#8a4a8a"
+   },
+   "legs": {
+    "color": "#e8d8ee",
+    "style": "check",
+    "stripe": "#b88ac8",
+    "shoes": "#f2c8e0",
+    "shoeStyle": "sandal"
+   }
+  },
+  "jewelry": {
+   "earrings": "#d8a838"
+  },
+  "face": {
+   "lashes": true,
+   "brows": "soft",
+   "nose": "curve",
+   "iris": "#4a7a3a",
+   "eyeShape": "tall",
+   "eyeSize": 0.88,
+   "mouthWidth": 0.95
+  }
+ },
+ "mayor": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "slickBack",
+   "color": "#c8c4bc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "frockCoat",
+    "color": "#1c2e5a",
+    "trim": "#d8a838",
+    "inner": "#f4ece0",
+    "buttons": "#d8a838",
+    "cuffs": "#d8a838"
+   },
+   "sleeves": {
+    "color": "#1c2e5a"
+   },
+   "legs": {
+    "color": "#2a2a30",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "bowler": "#1c1a1a",
+   "beard": {
+    "style": "moustache",
+    "color": "#d8d4cc"
+   },
+   "sash": {
+    "color": "#d8a838",
+    "rosette": "#c8302a"
+   }
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve",
+   "mole": true,
+   "eyeSize": 0.85,
+   "eyeShape": "wide",
+   "mouthWidth": 1.15
+  }
+ },
+ "choir1": {
+  "skin": "#6a4028",
+  "hair": {
+   "style": "buzz",
+   "color": "#1c1614"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "brows": "thick",
+   "nose": "dot",
+   "eyeSize": 0.95,
+   "mouthWidth": 0.9
+  }
+ },
+ "choir2": {
+  "skin": "#c8906a",
+  "hair": {
+   "style": "braids",
+   "color": "#2a1a12"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0"
+  },
+  "face": {
+   "lashes": true,
+   "brows": "soft",
+   "nose": "button",
+   "eyeSize": 1.0,
+   "mouthWidth": 0.85
+  }
+ },
+ "choir3": {
+  "skin": "#f2d2b6",
+  "hair": {
+   "style": "sidePart",
+   "color": "#d8a040"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#7a1a2a",
+    "sash": "#7a1a2a",
+    "pattern": "plain"
+   },
+   "sleeves": {
+    "color": "#7a1a2a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#7a1a2a",
+    "style": "skirt",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "loafer"
+   }
+  },
+  "gear": {
+   "ruff": "#f8f6f0",
+   "glasses": "#3a5ab8"
+  },
+  "face": {
+   "brows": "soft",
+   "nose": "dot",
+   "eyeSize": 0.9,
+   "mouthWidth": 0.9
+  }
+ },
+ "baker": {
+  "skin": "#b98562",
+  "hair": {
+   "style": "beanie",
+   "color": "#f8f6f0"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "chef",
+    "color": "#f8f6f0",
+    "buttons": "#c8b8a0",
+    "scarf": "#e8a838"
+   },
+   "sleeves": {
+    "color": "#f8f6f0",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#5a4a3a",
+    "style": "check",
+    "stripe": "#2a2420",
+    "shoes": "#2a2420",
+    "shoeStyle": "clog"
+   }
+  },
+  "gear": {
+   "apron": "#c8a878",
+   "beard": {
+    "style": "full",
+    "color": "#2a1a12"
+   }
+  },
+  "face": {
+   "brows": "bushy",
+   "nose": "curve",
+   "eyeSize": 0.85,
+   "mouthWidth": 1.2
+  }
+ },
+ "bandsman": {
+  "skin": "#f0c8a8",
+  "hair": {
+   "style": "buzz",
+   "color": "#6a4022"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#1e7a5a",
+    "trim": "#d8a838"
+   },
+   "sleeves": {
+    "color": "#1e7a5a",
+    "cuff": "#d8a838"
+   },
+   "legs": {
+    "color": "#1c1c22",
+    "style": "track",
+    "stripe": "#d8a838",
+    "shoes": "#1c1a1a",
+    "shoeStyle": "boot"
+   }
+  },
+  "gear": {
+   "bandHat": {
+    "color": "#1e7a5a",
+    "trim": "#d8a838",
+    "plume": "#f8f6f0",
+    "peak": "#1c1a1a"
+   },
+   "beard": {
+    "style": "moustache",
+    "color": "#6a4022"
+   }
+  },
+  "face": {
+   "brows": "thick",
+   "nose": "dot",
+   "eyeSize": 0.85,
+   "mouthWidth": 1.0
+  }
+ },
+ "rooster": {
+  "species": "rooster",
+  "feathers": "#c8501e",
+  "neck": "#e8a030",
+  "tail": "#1a3a2a",
+  "comb": "#d8201e",
+  "size": 1.2
+ }
 }

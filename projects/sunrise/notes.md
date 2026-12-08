@@ -20,3 +20,15 @@ roosters, the town.
 No kitchen / oldTown / fairSquare.
 
 Next: stage 3, voice-over from zaiyh.
+
+## Stage 4 draft (2026-12-08, before the voice-over; zaiyh: "work on the new set and characters and props")
+Not yet approved. Cast in cast.json: rusty (hero, narrator: teal puffer, yellow scarf and wellies, copper bigCurls,
+check pyjama legs, freckles, wide mouth), wren (maroon choir robe, white ruff, gold soloist sash, blonde highPony),
+dad (oatmeal cardigan, blue check pyjamas, copper messy hair like Rusty, stubble, glasses; dadplugs = with orange
+earplugs for the last line), mum (plum dressing gown, lilac check pyjamas, bun), mayor (navy frock coat with gold,
+bowler, moustache, gold sash), choir1-3 (same robe and ruff), baker (chef coat, apron, beanie), bandsman (green band
+coat, bandHat), rooster (new species). Sheets: sheet_main / sheet_support / sheet_extra / sheet_faces.json.
+Engine added: rooster species (avatar/rooster.ts), gear ruff + earplugs, sets choirHill / rooftops / hillLane
+(sets/sunriseTown.ts), the "sun" effect as the meter (vfx/sun.ts: keyed h 0..1, pink line, glow, warm key),
+looks PREDAWN / DAWN_PINK / SUNRISE_GOLD. Test stills: out/sunrise_sets (not committed).
+Open: the Blender hairstyles are on claude/serene-hawking-8ye7a9 (not merged here); asked zaiyh whether to merge.

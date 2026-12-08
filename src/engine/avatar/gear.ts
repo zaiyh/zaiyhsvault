@@ -86,6 +86,14 @@ export const buildBodyGear = (def: CharacterDef) => {
       put(g, B(0.2, 0.5, 0.26), gun, [sx * 1.18, 2.12, 0.05], [-0.35, 0, 0]); // grip
     }
   }
+  if (gear.ruff) { // a chorister's pleated white ruff round the neck (added 2026-12-08, "sunrise")
+    const m = M(gear.ruff, 0.75), n = 22;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      put(g, new THREE.SphereGeometry(0.2, 8, 6), m, [Math.sin(a) * 0.92, 4.06, Math.cos(a) * 0.62], [0, a, 0]).scale.set(0.55, 0.85, 1.1);
+    }
+    put(g, new THREE.CylinderGeometry(0.85, 0.95, 0.22, 24), M(darker(gear.ruff, 0.9), 0.8), [0, 4.0, 0]).scale.set(1, 1, 0.66);
+  }
   if (gear.scarf) {
     const m = M(gear.scarf, 0.9);
     put(g, B(1.7, 0.36, 1.08), m, [0, 4.02, 0]);
@@ -329,6 +337,10 @@ export const buildHeadGear = (def: CharacterDef) => {
   if (gear.headband) { // a band round the forehead, over the hair
     const hb = put(g, new THREE.CylinderGeometry(0.69, 0.69, 0.16, 24, 1, true), M(gear.headband, 0.9), [0, 0.98, 0]);
     (hb.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  }
+  if (gear.earplugs) { // foam earplugs poking out of both ears (added 2026-12-08, "sunrise": Dad's callback)
+    const m = M(gear.earplugs, 0.9);
+    for (const sx of [-1, 1]) put(g, new THREE.CylinderGeometry(0.09, 0.11, 0.2, 10), m, [sx * 0.66, 0.55, 0.05], [0, 0, Math.PI / 2]);
   }
   if (gear.glasses) {
     const m = M(gear.glasses, 0.4, 0.3);

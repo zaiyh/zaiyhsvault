@@ -172,6 +172,10 @@ const gear = z.object({
   partyHat: z.object({ color: hex, stripe: hex.optional(), pompom: hex.optional(), tilt: z.number().min(-0.6).max(0.6).optional() }).strict().optional(),
   /** a tall felt garden-gnome hat (added 2026-12-07, "gnomes"): a cone pulled down to the brows with a rolled brim, its tip
    *  flopping forward by `flop` radians per upper segment (default 0.3); height 1 = about 1.9 studs. Wear with hair "bald" */
+  /** a chorister's pleated ruff collar round the neck (added 2026-12-08, "sunrise"; wear with a plain "dress" as the robe) */
+  ruff: hex.optional(),
+  /** foam earplugs poking out of both ears (added 2026-12-08, "sunrise") */
+  earplugs: hex.optional(),
   gnomeHat: z.object({ color: hex, brim: hex.optional(), flop: z.number().min(-0.2).max(0.8).optional(), height: z.number().min(0.6).max(1.6).optional() }).strict().optional(),
 }).strict();
 
@@ -290,15 +294,25 @@ export const pigDef = z.object({
   size: z.number().min(0.4).max(2.5).optional(),
 }).strict();
 
-export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef, pigDef]));
+/** a rooster (added 2026-12-08, "sunrise"): body feathers, neck/head hackles (default a lighter feathers), a dark glossy
+ *  sickle tail, a red comb and wattles; size 1 = about 2.3 studs to the comb */
+export const roosterDef = z.object({
+  species: z.literal("rooster"),
+  feathers: hex, neck: hex.optional(), tail: hex.optional(), comb: hex.optional(),
+  size: z.number().min(0.4).max(2.5).optional(),
+}).strict();
+
+export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), z.union([characterDef, dogDef, horseDef, pigDef, roosterDef]));
 export type CharacterDef = z.infer<typeof characterDef>;
 export type DogDef = z.infer<typeof dogDef>;
 export type HorseDef = z.infer<typeof horseDef>;
 export type PigDef = z.infer<typeof pigDef>;
-export type FigureDef = CharacterDef | DogDef | HorseDef | PigDef;
+export type RoosterDef = z.infer<typeof roosterDef>;
+export type FigureDef = CharacterDef | DogDef | HorseDef | PigDef | RoosterDef;
 export const isDog = (d: FigureDef): d is DogDef => (d as DogDef).species === "dog";
 export const isHorse = (d: FigureDef): d is HorseDef => (d as HorseDef).species === "horse";
 /** an animal (dog or horse): no clothes, hair or human face */
 export const isPig = (d: FigureDef): d is PigDef => (d as PigDef).species === "pig";
-export const isAnimal = (d: FigureDef): d is DogDef | HorseDef | PigDef => isDog(d) || isHorse(d) || isPig(d);
+export const isRooster = (d: FigureDef): d is RoosterDef => (d as RoosterDef).species === "rooster";
+export const isAnimal = (d: FigureDef): d is DogDef | HorseDef | PigDef | RoosterDef => isDog(d) || isHorse(d) || isPig(d) || isRooster(d);
 export type CastFile = z.infer<typeof castFile>;

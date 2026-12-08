@@ -78,3 +78,11 @@ sets.add("summerFair", (scene, p) => buildSummerFair(scene, p as SummerFairParam
 // added 2026-12-05 (knights): a medieval jousting field (see tournament.ts); setParams { pen, snacks, flowers, mudSplash }
 import { buildTournament, type TournamentParams } from "./tournament";
 sets.add("tournament", (scene, p) => buildTournament(scene, { seed: 71, ...(p as TournamentParams) }));
+
+// added 2026-12-08 (sunrise): Choir Hill, the rooftops and the hill-town lane (see sunriseTown.ts); pair with the "sun"
+// effect (vfx/sun.ts) and the PREDAWN / DAWN_PINK / SUNRISE_GOLD looks.
+//   choirHill setParams { night, risers, crowd }, rooftops { hatch: closed | open | locked, night, frost }, hillLane { night, frost, bottles }
+import { buildChoirHill, buildRooftops, buildHillLane, type ChoirHillParams, type RooftopsParams, type HillLaneParams } from "./sunriseTown";
+sets.add("choirHill", (scene, p) => buildChoirHill(scene, p as ChoirHillParams));
+sets.add("rooftops", (scene, p) => buildRooftops(scene, p as RooftopsParams));
+sets.add("hillLane", (scene, p) => buildHillLane(scene, p as HillLaneParams));
