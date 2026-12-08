@@ -61,3 +61,11 @@ the far horizon runs it forward by metres (no snap there); lane shots face chara
 stay inside z -4..4; choir close-ups dist 9.6, aimed 0.4 higher.
 Next: zaiyh approves the board (or asks for changes), then stage 6 (sounds and mix: Warrior risers on the hook, "because
 of me", "didn't come up", "cracked", "cleared"; Rusty's rusty-gate creak as her signature; the audio needs the mp3 again).
+
+### Night shots brightened (zaiyh, storyboard approval, 2026-12-08)
+- Board approved; zaiyh asked to brighten the night shots. All 49 PREDAWN shots now get `cine.exposure = 1.5`
+  (NIGHT_EXPOSURE in make_story.py; PREDAWN's own exposure is 1.15). Dawn and gold shots unchanged.
+- Board 5 scores: colour 61.3 -> 63.1 (mean luma 68 -> 72 vs target 101), detail 22.7 -> 24.9. Faces and robes read
+  clearly at night, the sky stays dark purple, nothing blown out. Sheet: storyboard_v2.jpg.
+- Next: stage 6 (sounds + mix) needs the ElevenLabs mp3 (audio/ is not in the repo); render 15%/85% stills for the
+  travel shots (atfive hatch climb, climbroof, climbed, stepped) before the full render.

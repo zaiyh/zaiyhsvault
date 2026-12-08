@@ -381,4 +381,9 @@ k.add_sfx("up2", {"type": "pop_b", "word": 362})   # no snap: aimed at the horiz
 # handheld only (no snap) on everything else: the trial's still camera
 for sh in k.shots: sh["camera"]["handheld"] = {"ampDeg": max(0.3, sh["camera"].get("handheld", {}).get("ampDeg", 0))}
 
+# zaiyh (storyboard approval, 2026-12-08): brighten the night shots (board 4: mean luma 68 vs the target's 101)
+NIGHT_EXPOSURE = 1.5   # PREDAWN's own exposure is 1.15
+for sh in k.shots:
+    if sh["look"] == "PREDAWN": sh["cine"] = {**sh.get("cine", {}), "exposure": NIGHT_EXPOSURE}
+
 k.write(audio="audio/sunrise.wav", names=["Rusty", "Wren", "Dad", "Mum"])

@@ -1401,7 +1401,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -1534,7 +1535,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -1929,7 +1931,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -2350,7 +2353,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -2808,7 +2812,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -2911,7 +2916,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -3006,7 +3012,10 @@
      "type": "pop_b",
      "word": 63
     }
-   ]
+   ],
+   "cine": {
+    "exposure": 1.5
+   }
   },
   {
    "id": "14_onerule",
@@ -4218,7 +4227,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -4283,7 +4293,10 @@
      "h": -1.0,
      "line": 0.25
     }
-   ]
+   ],
+   "cine": {
+    "exposure": 1.5
+   }
   },
   {
    "id": "21_skyover",
@@ -4799,7 +4812,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -5408,7 +5422,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -5535,7 +5550,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -6832,7 +6848,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -7125,7 +7142,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -7471,7 +7489,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -7734,7 +7753,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -7984,7 +8004,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -8049,7 +8070,10 @@
      "h": -1.0,
      "line": 0.4
     }
-   ]
+   ],
+   "cine": {
+    "exposure": 1.5
+   }
   },
   {
    "id": "44_pinkline",
@@ -8311,7 +8335,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -8594,7 +8619,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -8709,7 +8735,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -8783,7 +8810,10 @@
       }
      ]
     }
-   ]
+   ],
+   "cine": {
+    "exposure": 1.5
+   }
   },
   {
    "id": "48_brass",
@@ -8938,7 +8968,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -9091,7 +9122,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    },
    "sfx": [
     {
@@ -9190,7 +9222,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -9280,7 +9313,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -9376,7 +9410,10 @@
      "type": "pop_c",
      "word": 234
     }
-   ]
+   ],
+   "cine": {
+    "exposure": 1.5
+   }
   },
   {
    "id": "53_gaveup",
@@ -9479,7 +9516,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -9856,7 +9894,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -10007,7 +10046,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -10168,7 +10208,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    },
    "sfx": [
     {
@@ -10360,7 +10401,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -11054,7 +11096,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -11187,7 +11230,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -11615,7 +11659,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12022,7 +12067,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12178,7 +12224,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12309,7 +12356,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12495,7 +12543,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12638,7 +12687,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12858,7 +12908,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -12972,7 +13023,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13184,7 +13236,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13301,7 +13354,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13468,7 +13522,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13582,7 +13637,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13745,7 +13801,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -13862,7 +13919,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
@@ -14005,7 +14063,8 @@
     "dof": {
      "target": 0,
      "aperture": 0.002
-    }
+    },
+    "exposure": 1.5
    }
   },
   {
