@@ -243,6 +243,88 @@ def girl_long(rng, wavy):
     return guides
 
 
+def curl_guide(pts, amp, wl, phase=0.0, start_y=0.85):
+    """springy curls: the lock winds round its own path (a helix) from below `start_y`"""
+    fr = frames(pts, Vector((0, 1, 0)))
+    s, res = 0.0, [pts[0].copy()]
+    for i in range(1, len(pts)):
+        s += (pts[i] - pts[i - 1]).length
+        ramp = max(0.0, min(1.0, (start_y - pts[i].y) / 0.3))
+        w = s / wl * 2 * math.pi + phase
+        res.append(pts[i] + (fr[i][1] * math.cos(w) + fr[i][2] * math.sin(w)) * amp * ramp)
+    return res
+
+
+def tuck(pts, amount):
+    """ends turned under towards the neck (a bob's tips)"""
+    res, n = [], len(pts)
+    for i, p in enumerate(pts):
+        t = max(0.0, (i / (n - 1) - 0.7) / 0.3)
+        q = p.copy()
+        k = 1 - amount * 0.35 * t * t
+        q.x, q.z = q.x * k, q.z * k
+        q.y += amount * 0.08 * t * t
+        res.append(q)
+    return res
+
+
+def bangs(rng, kind, guides, line=None):
+    """full bangs to the brows, curtain bangs parted in the middle, or a side-swept fringe"""
+    line = line or GIRL_LINE
+    n = {"full": 46, "curtain": 40, "side": 36}[kind]
+    for k in range(n):
+        if kind == "full":
+            az = rng.uniform(-50, 50)
+            p, nn = surf(az, a_for_top(hairline(line, az)) - rng.uniform(0.02, 0.16))
+            g = grow(p + nn * 0.004, nn, Vector((az / 120, -1, 0.5)), 0.66 + rng.uniform(-0.06, 0.06), 14, 0.07, 1.4, 0.03)
+        elif kind == "curtain":
+            side = -1 if k % 2 else 1
+            az = side * rng.uniform(4, 38)
+            p, nn = surf(az, a_for_top(hairline(line, az)) - rng.uniform(0.02, 0.1))
+            g = grow(p + nn * 0.004, nn, Vector((side * 1.1, -1, 0.25)), 0.95 + rng.uniform(-0.08, 0.08), 18, 0.06, 1.4, 0.03, cover_face=True)
+            if g:
+                g = wave_guide(g, 0.025, 0.5, 0.95, rng.uniform(0, 6.28))
+        else:
+            az = rng.uniform(-15, 55)
+            p, nn = surf(az, a_for_top(hairline(line, az)) - rng.uniform(0.02, 0.14))
+            g = grow(p + nn * 0.004, nn, Vector((-1.7, -0.3, 0.3)), 1.0 + rng.uniform(-0.1, 0.1), 18, 0.1, 0.9, 0.035)
+        if g:
+            guides.append((g, nn))
+
+
+def girl_hair(rng, L=2.55, part=0.0, wave=0.0, curl=0.0, fringe=None, tip_in=0.0, layered=0.0, n=420, line=None, end_y=None):
+    """long or medium hair from a part (`part` = degrees towards the character's left), optionally wavy, curly,
+    layered, with the ends tucked under, and with bangs"""
+    line = line or GIRL_LINE
+    px = 0.6 * math.sin(math.radians(part))
+    guides = []
+    for az, a, p, nn in roots(rng, line, n):
+        x_part = px * max(0.0, p.z) / 0.6
+        side = math.copysign(1, p.x - x_part) if abs(p.x - x_part) > 0.015 else rng.choice((-1, 1))
+        front = max(0.0, math.cos(math.radians(az)))
+        crown = max(0.0, 1 - a / 0.45)
+        sweep = 1.2 * front + 0.9 * front * crown + 0.5 * crown * (1 - front) * (abs(az) < 115)
+        want = Vector((side * sweep, -1, -0.15 * (1 - front)))
+        if end_y is not None:  # a blunt cut: every lock ends at the same height (a bob at the jaw)
+            L = (p.y - end_y) * 1.05 + max(0.0, 0.75 - a) * 0.6
+        Ls = (L - min(0.3, L * 0.12) * front * (end_y is None)) * (1 - layered * rng.random()) + rng.uniform(-0.06, 0.06)
+        fz = 1 if (front > 0.35 or (front > 0.1 and rng.random() < 0.5)) else -1
+        seg = max(12, min(30, int(Ls * 12)))
+        g = grow(p + nn * 0.004, nn, want, Ls, seg, 0.0, 1.9, 0.016 + rng.random() * 0.01 + curl * 0.6, fz=fz)
+        if not g:
+            continue
+        if wave:
+            g = wave_guide(g, wave + rng.uniform(-0.01, 0.01), 0.85 * rng.uniform(0.85, 1.15), phase=rng.uniform(0, 6.28))
+        if curl:
+            g = curl_guide(g, curl * rng.uniform(0.8, 1.2), 0.3 * rng.uniform(0.85, 1.15), rng.uniform(0, 6.28))
+        if tip_in:
+            g = tuck(g, tip_in)
+        guides.append((g, nn))
+    if fringe:
+        bangs(rng, fringe, guides, line)
+    return guides
+
+
 def boy_fringe(rng):
     """laid-down fluffy fringe: grows out from a crown whorl, the fringe lies on the forehead down to the brows"""
     W, _ = surf(180, 0.3)
@@ -285,6 +367,13 @@ STYLES = {
     "girlWavyCurtains": (lambda r: girl_long(r, True), "#5a2212", "#b5652e", "#f1c7a6", "#4a6a5a", 30, 0.05, 0.6, 0.0042),
     "boyFluffyFringe": (boy_fringe, "#1c120c", "#3d2a1c", "#f1c7a6", "#3a3f4a", 20, 0.038, 0.8, 0.0048),
     "boySidePart": (boy_sweep, "#7a5a2a", "#d9b56a", "#8a5a3a", "#7a2a2a", 20, 0.036, 0.75, 0.0048),
+    # batch 1 (2026-12-08): the rest of the long and medium girl styles; keys are the engine's style names
+    "long": (lambda r: girl_hair(r, 2.3, part=40, layered=0.18, fringe="side"), "#3a2418", "#6a4a30", "#f1c7a6", "#d8c8e0", 30, 0.05, 0.55, 0.0042),
+    "longWavy": (lambda r: girl_hair(r, 2.35, wave=0.045), "#6a1e10", "#b84a2a", "#f1c7a6", "#3a3a40", 30, 0.05, 0.6, 0.0042),
+    "wavyBangs": (lambda r: girl_hair(r, 2.5, wave=0.04, fringe="full"), "#2a1a12", "#5a3a24", "#c8906a", "#e0d0a0", 30, 0.05, 0.6, 0.0042),
+    "bigCurls": (lambda r: girl_hair(r, 2.3, curl=0.07), "#14100e", "#3a2a20", "#6a4030", "#4a7a5a", 30, 0.045, 0.45, 0.0042),
+    "bob": (lambda r: girl_hair(r, 1.0, tip_in=0.6, fringe="full", end_y=0.12), "#1a1418", "#3a3038", "#f1c7a6", "#e8a0b0", 28, 0.045, 0.5, 0.0044),
+    "curtains": (lambda r: girl_hair(r, 1.3, wave=0.02, layered=0.1, fringe="curtain", end_y=-0.45), "#6a4a28", "#b88a50", "#e0b090", "#4a5a7a", 28, 0.045, 0.55, 0.0044),
 }
 # the engine's style name each Blender style replaces (avatars with that hair.style load public/hair/<name>.bin)
 ENGINE = {"girlSleekLong": "sleekLong", "girlWavyCurtains": "summerWaves", "boyFluffyFringe": "fluffyBoy", "boySidePart": "sidePart"}
@@ -310,7 +399,7 @@ def export_engine(name, guides, per, R, gather, rad, seed, line):
             rads.append(max(1, min(255, round(radii[i] * 20000))))
         shade.append(rng.randrange(256))
     os.makedirs(HAIR_DIR, exist_ok=True)
-    with open(os.path.join(HAIR_DIR, ENGINE[name] + ".bin"), "wb") as fh:
+    with open(os.path.join(HAIR_DIR, ENGINE.get(name, name) + ".bin"), "wb") as fh:
         fh.write(b"RIH1" + struct.pack("<II", len(cnts), len(rads)))
         fh.write(struct.pack(f"<{len(cnts)}H", *cnts))
         fh.write(struct.pack(f"<{len(pos)}h", *pos))
@@ -324,7 +413,7 @@ def export_engine(name, guides, per, R, gather, rad, seed, line):
     import json
     styles = sorted(f[:-4] for f in os.listdir(HAIR_DIR) if f.endswith(".bin"))
     json.dump({"styles": styles}, open(os.path.join(HAIR_DIR, "index.json"), "w"))
-    print(name, "->", ENGINE[name], len(cnts), "engine strands", file=sys.stderr)
+    print(name, "->", ENGINE.get(name, name), len(cnts), "engine strands", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- strands
@@ -495,7 +584,7 @@ def build(name, seed=7):
         box("arm", (sx * 1.5 * BODY_W, -0.96, 0), (BODY_W * 0.98, 2, BODY_W), shirt_m, av)
     guides = builder(rng)
     strands = children(rng, guides, per, R, gather, rad)
-    if name in ENGINE:
+    if True:  # every style goes to the engine
         export_engine(name, guides, per, R, gather, rad, seed, GIRL_LINE if name.startswith("girl") else BOY_LINE)
     if os.environ.get("HAIR_EXPORT_ONLY"):
         return
@@ -547,7 +636,7 @@ def build(name, seed=7):
     bpy.ops.render.render(write_still=True)
 
 
-def sheet(names):
+def sheet(names, file="hair_blender.png"):
     from PIL import Image, ImageDraw
     ims = [Image.open(os.path.join(OUT, f"{n}.png")) for n in names]
     W, H = ims[0].size
@@ -555,7 +644,7 @@ def sheet(names):
     for i, (n, im) in enumerate(zip(names, ims)):
         out.paste(im, (0, i * H))
         ImageDraw.Draw(out).text((12, i * H + 10), n, fill=(20, 20, 30))
-    out.save(os.path.join(OUT, "hair_blender.png"))
+    out.save(os.path.join(OUT, file))
 
 
 if __name__ == "__main__":
@@ -563,5 +652,5 @@ if __name__ == "__main__":
     names = [a for a in sys.argv[1:] if a in STYLES] or list(STYLES)
     for n in names:
         build(n)
-    if len(names) == len(STYLES) and not os.environ.get("HAIR_EXPORT_ONLY"):
-        sheet(list(STYLES))
+    if not os.environ.get("HAIR_EXPORT_ONLY"):
+        sheet(names, "hair_blender.png" if len(names) == len(STYLES) else f"sheet_{names[0]}.png")
