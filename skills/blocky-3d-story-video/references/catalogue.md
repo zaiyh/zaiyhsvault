@@ -19,6 +19,8 @@ Keys are lowercase names you choose; shots refer to them.
 | Part | Options |
 |---|---|
 | `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `tufts`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
+| flowing `hair.style` (2026-12-08, prefer these) | smooth tapered locks that drape over the head and shoulders, modelled on licensed marketplace hair: `fluffyBoy` (soft messy layers, fringe to the brows), `animeMessy` (spikier; try `tips`), `wolfLong` (fluffy top, long tails to the shoulders), `summerWaves` (long waves to the chest, curtain bangs), `wavyBangs` (long waves, full fringe), `wispyBun` (high messy bun, wispy bangs), `curlyPigtails` (bangs, low tails ending in ringlets). Optional `hair.tips`: a second colour the ends fade into (black with blue tips). Under a hat the crown locks are dropped automatically. Check them on `HairSheet` (sheet.hair: front, three-quarter, back) |
+| `gear.beard` | `full`, `goatee`, `moustache`, `gnome` are soft locks (2026-12-08) that keep the mouth clear; `stubble` is a painted shadow |
 | `torso.kind` | `plain` {color} · `stripes` {color, color2, bands} · `plaid` {color, color2} · `varsity` {color, strip, trim}: an open jacket over a shirt, `strip` is the shirt colour · `coat` {color, trim}: a buttoned, belted coat with collar and pockets, `trim` = buttons and buckle |
 | `sleeves` | `color`; `length` 0 to 1 (0.4 = short sleeves, rest is skin); `cuff` = a striped cuff colour. Omit for sleeves matching the torso |
 | `legs` | `color`; `length` below 1 = shorts; `shoes` |

@@ -7,6 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
+import { buildFlowHair, isFlowStyle } from "./flowStyles";
 import { buildHeadJewelry, buildTorsoJewelry } from "./jewelry";
 import { armSide, headTexture, legSide, sleeveBase, torsoFront, torsoSide } from "./outfits";
 import { applySilhouette, shadowEyes, shadowHeadTexture, type SilhouetteOpts } from "./silhouette";
@@ -93,10 +94,12 @@ export class Avatar {
     this.headMesh = shadow(new THREE.Mesh(headGeometry(), this.headMat));
     this.head.add(this.headMesh);
     if (!hoodUp(def) && !def.gear?.knightHelmet) { // a knight's helm covers all the hair
-      const hair = buildHair(def.hair.style, def.hair.color);
+      const hatted = !!(def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat || def.gear?.heraldCap);
+      const flow = isFlowStyle(def.hair.style);
+      const hair = flow ? buildFlowHair(def.hair.style as never, def.hair.color, def.hair.tips, { underHat: hatted }) : buildHair(def.hair.style, def.hair.color);
       // under a cowboy hat: drop every lock that sits wholly above the brim (the hat covers it), and press the rest
       // down so nothing pokes through the crown or floats between the head and the brim (added 2026-12-05, sheriff)
-      if (def.gear?.cowboyHat || def.gear?.bowler || def.gear?.bonnet || def.gear?.tricorn || def.gear?.bicorne || def.gear?.bandana || def.gear?.strawHat || def.gear?.heraldCap) {
+      if (hatted && !flow) { // (flowing hair handles hats itself)
         hair.updateMatrixWorld(true);
         const drop: THREE.Object3D[] = [];
         hair.traverse((o) => {
@@ -116,6 +119,11 @@ export class Avatar {
     this.lean.add(buildSkirt(def));
     this.lean.add(this.head);
     this.setExpression(expression);
+  }
+
+  /** hide the legs (used by the hair sheet, which stacks head-and-shoulders rows) */
+  hideLegs() {
+    for (const h of Object.values(this.hip)) h.visible = false;
   }
 
   /** hide everything but the head (used by the expression sheet) */

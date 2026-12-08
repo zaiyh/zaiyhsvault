@@ -475,3 +475,14 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Cloud sessions:** Remotion cannot download its browser here (remotion.media is blocked). Add
   `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
   to every still/render, and render stills one at a time (four in parallel hung for 10 minutes).
+
+## Flowing hair (2026-12-08, zaiyh: "more realistic, less blocky, more flowy", licensed marketplace hair as reference)
+- **`flowHair.ts` / `flowStyles.ts`:** hair is a smooth scalp cap plus many tapered locks grown from the scalp with gravity,
+  sliding over the head and shoulders and stopping at the brows (unless `coverFace`). Full-width clumps that come to a point
+  at the end read as fluffy; thin needles (width 0.2) or high `lift` read as spiky straw. Long hair needs width 0.4+.
+- **Styles:** fluffyBoy, animeMessy, wolfLong, summerWaves, wavyBangs, wispyBun, curlyPigtails; `hair.tips` for two-tone.
+  Use them for new characters instead of the old block styles (old styles are unchanged, so old casts still render the same).
+- **Beards** full/goatee/moustache/gnome are soft locks now (all videos). **Crowds** wear a low-detail fluffy cut (tinted).
+- **Check hair on `HairSheet`** (`sheet.hair`, head and shoulders at 0/40/180 degrees, 4 characters per sheet; test casts
+  in `projects/_hairlab/`). The portrait sheet is too wide to judge hair.
+- Here the full Chromium worked for stills: `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.

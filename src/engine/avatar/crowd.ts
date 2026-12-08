@@ -1,3 +1,4 @@
+import { crowdHairGeometry } from "./flowStyles";
 // Instanced crowds: hundreds of simplified avatars (two legs, torso, two arms, head with a drawn face, hair cap) in a
 // few draw calls. Members stand, cheer, walk or run; walkers really travel across the ground and wrap around inside
 // the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
@@ -176,7 +177,9 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
   { const sl = new THREE.MeshStandardMaterial({ roughness: 0.85, map: sleeveTex() }), plain = new THREE.MeshStandardMaterial({ roughness: 0.85 });
     for (const a of [armL, armR]) (a as THREE.Mesh).material = [sl, sl, plain, plain, sl, sl]; }
-  const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
+  // flowing hair (2026-12-08): a low-detail fluffy cut; vertex colours carry the shading, the instance colour tints it
+  const hair = mk(crowdHairGeometry());
+  (hair.material as THREE.MeshStandardMaterial).vertexColors = true; (hair.material as THREE.MeshStandardMaterial).roughness = 0.55;
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
@@ -368,7 +371,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
       put(torsos[w.style], w.tslot, 0, 3, 0);
-      if (hatted[w.i] || gnome) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 4.72, 0); // the hat covers the hair cap
+      if (hatted[w.i] || gnome) hair.setMatrixAt(w.i, ZERO); else put(hair, w.i, 0, 3.96, 0); // the hat covers the hair (head origin: the chin)
       if (gnome) { // hat brim at the brow (the brows hide under it), beard under the mouth; a few hats flop forward
         const flop = H(w, 23) < 0.3 ? 0.35 : (H(w, 24) - 0.5) * 0.16;
         put(gHat!, w.i, 0, 4.92, -0.05, -flop); put(gBand!, w.i, 0, 4.95, -0.05);

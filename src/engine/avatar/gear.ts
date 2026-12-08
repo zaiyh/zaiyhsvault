@@ -1,3 +1,4 @@
+import { buildFlowBeard } from "./flowStyles";
 // 3D clothing parts and accessories (added 2026-12-03 for more detailed characters): hoods, collars, 3D shoes,
 // cargo pockets, skirts, backpacks, satchels, scarves, belts, headphones, goggles, beards and glasses.
 // Spaces: "body" = the avatar's lean group (torso y 2..4, front face z 0.5), "head" = head space (chin y 0, top 1.2,
@@ -337,25 +338,9 @@ export const buildHeadGear = (def: CharacterDef) => {
     for (const sx of [-1, 1]) put(g, B(0.03, 0.03, 0.62), m, [sx * 0.36, 0.69, 0.32]);
   }
   if (gear.beard) {
-    const m = new THREE.MeshStandardMaterial({ color: gear.beard.color, roughness: 0.9, flatShading: true });
     const st = gear.beard.style;
-    if (st === "full") {
-      put(g, B(0.9, 0.36, 0.36), m, [0, 0.13, 0.44]);                     // chin block below the mouth
-      put(g, new THREE.ConeGeometry(0.32, 0.4, 4), m, [0, -0.08, 0.46], [Math.PI, Math.PI / 4, 0]);
-      for (const sx of [-1, 1]) put(g, B(0.2, 0.62, 0.9), m, [sx * 0.52, 0.36, 0.05]); // along the jaw to the ears
-      put(g, B(0.5, 0.09, 0.12), m, [0, 0.37, 0.6]);                       // moustache
-    } else if (st === "gnome") { // the mouth (y ~0.18) stays visible: beard below the chin and along the jaw, moustache wings above it
-      for (const sx of [-1, 1]) put(g, B(0.18, 0.5, 0.7), m, [sx * 0.55, 0.22, 0.15]);
-      put(g, B(1.0, 0.3, 0.5), m, [0, -0.1, 0.38]);
-      put(g, new THREE.ConeGeometry(0.5, 1.0, 4), m, [0, -0.72, 0.46], [Math.PI, Math.PI / 4, 0]);
-      for (const sx of [-1, 1]) put(g, B(0.26, 0.08, 0.1), m, [sx * 0.15, 0.34, 0.61], [0, 0, sx * 0.25]);
-    } else if (st === "moustache") {
-      put(g, B(0.46, 0.09, 0.12), m, [0, 0.37, 0.6]);
-      for (const sx of [-1, 1]) put(g, B(0.14, 0.08, 0.1), m, [sx * 0.27, 0.33, 0.58], [0, 0, sx * 0.4]);
-    } else if (st === "goatee") {
-      put(g, B(0.3, 0.26, 0.2), m, [0, 0.1, 0.52]);
-      put(g, B(0.38, 0.08, 0.12), m, [0, 0.37, 0.6]);
-    } else {
+    if (st !== "stubble") g.add(buildFlowBeard(st, gear.beard.color)); // soft locks (2026-12-08, flowStyles.ts)
+    else {
       // stubble: a speckled dark shell over the jaw
       const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!;
       for (let i = 0; i < 1500; i++) { x.fillStyle = gear.beard.color; x.globalAlpha = 0.5; x.fillRect((i * 53) % 128, (i * 97) % 128, 2, 2); }

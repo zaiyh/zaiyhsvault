@@ -1,0 +1,222 @@
+// Flowing hair (added 2026-12-08, zaiyh: "more realistic, less blocky, more flowy", modelled on licensed marketplace hair).
+// Every style is a smooth scalp cap plus many tapered, curved locks. Each lock grows from a root on the scalp, bends under
+// gravity, slides over the head and shoulders instead of passing through them, and ends in a sharp tip. Smooth shading,
+// darker roots, lighter (or two-tone) tips and an anime-style shine band around the crown.
+// Head space: head = rounded cylinder r 0.6, y 0..1.2 (origin at the chin, face toward +Z, character's left = +X);
+// the torso and arm tops sit at y 0.04, x -2..2, z -0.5..0.5.
+import * as THREE from "three";
+
+const PROFILE: [number, number][] = [[0, 1.2], [0.32, 1.2], [0.48, 1.16], [0.57, 1.06], [0.6, 0.92], [0.6, 0.3], [0.59, 0.18], [0.52, 0.06], [0.36, 0]];
+const ARC: number[] = [0];
+for (let i = 1; i < PROFILE.length; i++) ARC.push(ARC[i - 1] + Math.hypot(PROFILE[i][0] - PROFILE[i - 1][0], PROFILE[i][1] - PROFILE[i - 1][1]));
+/** arc length from the crown centre to the top of the face's sides (y 0.92) */
+export const A_SIDE = ARC[4];
+const d2r = Math.PI / 180;
+
+/** head radius at height y (0 outside the head) */
+const rHead = (y: number) => {
+  if (y > 1.2 || y < 0) return 0;
+  for (let i = PROFILE.length - 1; i > 0; i--) {
+    const [r0, y0] = PROFILE[i], [r1, y1] = PROFILE[i - 1];
+    if (y >= Math.min(y0, y1) && y <= Math.max(y0, y1) && y0 !== y1) return r0 + ((y - y0) / (y1 - y0)) * (r1 - r0);
+  }
+  return 0.32;
+};
+/** a point on the scalp: `deg` around (0 = front, 90 = character's left), `a` = arc length down from the crown centre */
+export const surf = (deg: number, a: number, out = 0) => {
+  a = Math.max(0, Math.min(ARC[ARC.length - 1], a));
+  let i = 1; while (i < ARC.length - 1 && ARC[i] < a) i++;
+  const t = (a - ARC[i - 1]) / (ARC[i] - ARC[i - 1] || 1);
+  const r = PROFILE[i - 1][0] + (PROFILE[i][0] - PROFILE[i - 1][0]) * t, y = PROFILE[i - 1][1] + (PROFILE[i][1] - PROFILE[i - 1][1]) * t;
+  const dr = PROFILE[i][0] - PROFILE[i - 1][0], dy = PROFILE[i][1] - PROFILE[i - 1][1], L = Math.hypot(dr, dy) || 1;
+  const nr = -dy / L, ny = dr / L, s = Math.sin(deg * d2r), c = Math.cos(deg * d2r);
+  const n = new THREE.Vector3(s * nr, ny, c * nr).normalize();
+  return { p: new THREE.Vector3(s * r, y, c * r).addScaledVector(n, out), n };
+};
+
+/** keep a point outside the head, the shoulders and (unless allowed) the face; returns the push direction or null */
+const collide = (p: THREE.Vector3, m: number, coverFace: boolean): THREE.Vector3 | null => {
+  // head
+  const rho = Math.hypot(p.x, p.z);
+  if (p.y > -0.02 && p.y < 1.2 + m) {
+    const rh = p.y > 1.2 ? (rho < 0.32 ? 0.32 : 0) : rHead(p.y);
+    if (rho < 0.32 && p.y > 1.0 && p.y < 1.2 + m) { p.y = 1.2 + m; return new THREE.Vector3(0, 1, 0); }
+    if (rh > 0 && rho < rh + m) {
+      const k = (rh + m) / (rho || 1e-4), n = new THREE.Vector3(p.x, 0, p.z).normalize();
+      if (rho < 1e-4) n.set(0, 0, -1);
+      p.x *= k; p.z *= k; if (rho < 1e-4) p.z = -(rh + m);
+      return n;
+    }
+  }
+  // the face: front locks stop at the brows unless the style covers the eyes
+  if (!coverFace && p.z > 0.25 && Math.abs(p.x) < 0.44 && p.y > 0.08 && p.y < 0.82) return new THREE.Vector3(NaN, 0, 0);
+  // shoulders and torso (arms included): a box under the head
+  if (p.y < 0.04 + m && Math.abs(p.x) < 2 + m && Math.abs(p.z) < 0.5 + m) {
+    const pen = [0.04 + m - p.y, 0.5 + m - p.z, p.z + 0.5 + m, 2 + m - Math.abs(p.x)];
+    const k = pen.indexOf(Math.min(...pen));
+    if (k === 0) { p.y = 0.04 + m; return new THREE.Vector3(0, 1, 0); }
+    if (k === 1) { p.z = 0.5 + m; return new THREE.Vector3(0, 0, 1); }
+    if (k === 2) { p.z = -0.5 - m; return new THREE.Vector3(0, 0, -1); }
+    p.x = Math.sign(p.x) * (2 + m); return new THREE.Vector3(Math.sign(p.x), 0, 0);
+  }
+  return null;
+};
+
+export type LockSpec = {
+  deg: number; a: number;            // root on the scalp
+  len: number;                       // length in studs
+  w?: number;                        // width at the belly (default 0.2)
+  thick?: number;                    // thickness / width (default 0.45)
+  sweep?: number;                    // direction over the scalp in degrees: 0 = down the head, 90 = toward the character's left
+  lift?: number;                     // how far the lock rises off the scalp at the root (volume), 0..1
+  grav?: number;                     // gravity, 0 = stiff (spiky), 1 = normal, 2 = heavy
+  wave?: number; waves?: number;     // side-to-side wave amplitude and number of waves along the lock
+  curl?: number;                     // spiral (ringlet) radius; uses `waves` turns
+  flick?: number;                    // the tip flips outward
+  out?: number;                      // layer: distance kept from the head (inner layers small, outer larger)
+  phase?: number;
+  coverFace?: boolean;
+  shade?: number;                    // colour multiplier (under-layers darker)
+};
+/** a lock along explicit points (buns, tied tails) */
+export type PathSpec = { pts: THREE.Vector3[]; w?: number; thick?: number; shade?: number; wave?: number; waves?: number; curl?: number; phase?: number };
+
+const RING = 7;
+
+export class FlowHair {
+  private pos: number[] = []; private col: number[] = []; private idx: number[] = [];
+  private nLock = 0;
+  readonly base: THREE.Color; readonly tips: THREE.Color; readonly root: THREE.Color;
+  /** segments along each lock: fewer for low detail (crowds) */
+  private seg: number;
+  /** under a hat: drop locks rooted on the crown and keep the rest below the brim */
+  constructor(color: string, tips?: string, public underHat = false, public detail = 1) {
+    this.base = new THREE.Color(color);
+    this.root = this.base.clone().multiplyScalar(0.62);
+    this.tips = tips ? new THREE.Color(tips) : this.base.clone().lerp(new THREE.Color("#ffffff"), 0.12);
+    this.seg = detail < 1 ? 9 : 16;
+  }
+
+  /** grow a lock from the scalp */
+  lock(s: LockSpec) {
+    if (this.underHat && s.a < 0.62) return;
+    const { p: p0, n: n0 } = surf(s.deg, s.a, 0.01);
+    const down = new THREE.Vector3(0, -1, 0);
+    let tD = down.clone().addScaledVector(n0, -down.dot(n0));
+    if (tD.lengthSq() < 1e-4) tD.set(Math.sin(s.deg * d2r), 0, Math.cos(s.deg * d2r));
+    tD.normalize();
+    const tS = new THREE.Vector3().crossVectors(n0, tD).normalize();
+    const sw = (s.sweep ?? 0) * d2r, lift = s.lift ?? 0.15, grav = s.grav ?? 1, out = s.out ?? 0.04;
+    const d = tD.clone().multiplyScalar(Math.cos(sw)).addScaledVector(tS, Math.sin(sw)).addScaledVector(n0, lift).normalize();
+    const SEG = this.seg, pts = [p0.clone()], ds = s.len / SEG, p = p0.clone();
+    for (let i = 1; i <= SEG; i++) {
+      d.y -= grav * ds * 1.6 * (0.4 + i / SEG); d.normalize();
+      p.addScaledVector(d, ds);
+      const m = out * Math.min(1, 0.35 + (i / SEG) * 2);
+      const hit = collide(p, m, !!s.coverFace);
+      if (hit && Number.isNaN(hit.x)) break; // reached the face: the lock ends here
+      if (hit) {
+        const into = d.dot(hit); if (into < 0) d.addScaledVector(hit, -into);
+        if (hit.y > 0.9 && p.y < 0.3) d.z += Math.sign(p.z || -1) * 0.5; // resting on a shoulder: slide off front or back
+        if (this.underHat && p.y > 1.04) p.y = 1.04;
+        d.normalize();
+      }
+      if (this.underHat && p.y > 1.06) p.y = 1.06;
+      pts.push(p.clone());
+    }
+    if (pts.length < 3) return;
+    this.tube(pts, s.w ?? 0.2, s.thick ?? 0.45, s.shade ?? 1, s.wave ?? 0, s.waves ?? 2, s.curl ?? 0, s.phase ?? this.nLock * 1.7, s.flick ?? 0);
+  }
+
+  /** a lock along given points */
+  path(s: PathSpec) {
+    const c = new THREE.CatmullRomCurve3(s.pts), pts = c.getPoints(this.seg);
+    this.tube(pts, s.w ?? 0.2, s.thick ?? 0.5, s.shade ?? 1, s.wave ?? 0, s.waves ?? 2, s.curl ?? 0, s.phase ?? this.nLock * 1.7, 0);
+  }
+
+  private tube(raw: THREE.Vector3[], w: number, thick: number, shade: number, wave: number, waves: number, curl: number, phase: number, flick: number) {
+    const curve = new THREE.CatmullRomCurve3(raw), N = this.seg, ring = Math.max(5, Math.round(RING * this.detail));
+    const P = curve.getSpacedPoints(N), C = new THREE.Vector3(0, 0.6, 0);
+    const frames: { T: THREE.Vector3; Nn: THREE.Vector3; B: THREE.Vector3 }[] = [];
+    for (let i = 0; i <= N; i++) {
+      const T = curve.getTangentAt(i / N).normalize();
+      const Nn = P[i].clone().sub(C); Nn.addScaledVector(T, -Nn.dot(T));
+      if (Nn.lengthSq() < 1e-6) Nn.set(0, 0, 1);
+      Nn.normalize();
+      frames.push({ T, Nn, B: new THREE.Vector3().crossVectors(T, Nn).normalize() });
+    }
+    // waves, curls and a flicked tip move the centre line
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, f = frames[i], ramp = Math.min(1, t * 3);
+      if (wave) P[i].addScaledVector(f.B, wave * Math.sin(phase + t * waves * Math.PI * 2) * ramp);
+      if (curl) { const th = phase + t * waves * Math.PI * 2; P[i].addScaledVector(f.B, curl * Math.cos(th) * ramp).addScaledVector(f.Nn, curl * Math.sin(th) * ramp); }
+      if (flick) P[i].addScaledVector(f.Nn, flick * t * t);
+    }
+    const v0 = this.pos.length / 3, tmp = new THREE.Color(), shineDir = new THREE.Vector3(0, 0.55, 0.85).normalize();
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, f = frames[i];
+      // a full clump that keeps its width for most of its length, then comes to a sharp point
+      const taper = (0.6 + 0.4 * Math.min(1, t / 0.12)) * (t < 0.45 ? 1 : Math.pow(Math.max(0, 1 - (t - 0.45) / 0.55), 0.8)) * (1 + 0.12 * Math.sin(Math.PI * t));
+      const rw = w * 0.5 * taper, rt = rw * thick;
+      for (let k = 0; k < ring; k++) {
+        const th = (k / ring) * Math.PI * 2, cx = Math.cos(th), sx = Math.sin(th);
+        const q = P[i].clone().addScaledVector(f.B, cx * rw).addScaledVector(f.Nn, sx * rt);
+        this.pos.push(q.x, q.y, q.z);
+        // colour: dark roots, base, lighter tips; strand streaks; a shine band around the crown on the lit side
+        tmp.copy(this.root).lerp(this.base, Math.min(1, t / 0.35));
+        if (t > 0.5) tmp.lerp(this.tips, Math.min(1, (t - 0.5) / 0.45));
+        const nv = f.Nn.clone().multiplyScalar(sx).addScaledVector(f.B, cx * 0.6).normalize();
+        const band = Math.max(0, 1 - Math.abs(q.y - 1.08) / 0.09), lit = Math.pow(Math.max(0, nv.dot(shineDir)), 3);
+        tmp.lerp(new THREE.Color("#ffffff"), 0.32 * band * lit);
+        const streak = 1 + 0.07 * Math.sin(th * 3 + phase * 5) - 0.18 * Math.max(0, -sx); // the underside is darker
+        tmp.multiplyScalar(shade * streak);
+        this.col.push(tmp.r, tmp.g, tmp.b);
+      }
+    }
+    for (let i = 0; i < N; i++) for (let k = 0; k < ring; k++) {
+      const a = v0 + i * ring + k, b = v0 + i * ring + ((k + 1) % ring), c = a + ring, d = b + ring;
+      this.idx.push(a, c, b, b, c, d);
+    }
+    this.nLock++;
+  }
+
+  /** a smooth cap over the scalp so no skin shows between locks; edge(deg) = how far down it reaches (arc length) */
+  cap(edge: (deg: number) => number, shade = 0.75) {
+    const v0 = this.pos.length / 3, U = 48, V = 8, c = this.root.clone().lerp(this.base, 0.35).multiplyScalar(shade);
+    for (let j = 0; j <= V; j++) for (let i = 0; i <= U; i++) {
+      const deg = (i / U) * 360, a = (j / V) * edge(deg > 180 ? deg - 360 : deg);
+      if (this.underHat && j === 0) { /* keep the crown: a hat sits on it */ }
+      const { p } = surf(deg, a, 0.012);
+      this.pos.push(p.x, p.y, p.z); this.col.push(c.r, c.g, c.b);
+    }
+    for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) {
+      const a = v0 + j * (U + 1) + i, b = a + 1, c2 = a + U + 1, d = c2 + 1;
+      this.idx.push(a, b, c2, b, d, c2);
+    }
+  }
+
+  get count() { return this.nLock; }
+
+  mesh() {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(this.pos, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(this.col, 3));
+    g.setIndex(this.idx);
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0, side: THREE.DoubleSide }));
+    m.castShadow = true; m.receiveShadow = true;
+    m.userData.flowHair = true;
+    return m;
+  }
+}
+
+/** deterministic jitter in -0.5..0.5 */
+export const jit = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
+/** n locks spread between two angles (with jitter); spec(deg, i, t) returns the lock */
+export const spread = (h: FlowHair, n: number, from: number, to: number, spec: (deg: number, i: number, t: number) => LockSpec | null) => {
+  n = Math.max(2, Math.round(n * h.detail));
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0.5 : i / (n - 1), deg = from + (to - from) * t + jit(i, from) * ((to - from) / n) * 0.6;
+    const s = spec(deg, i, t); if (s) h.lock(s);
+  }
+};
