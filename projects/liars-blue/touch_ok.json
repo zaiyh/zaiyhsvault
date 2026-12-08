@@ -1,0 +1,250 @@
+{
+ "04_blueberry": [
+  [
+   "otto",
+   "props"
+  ]
+ ],
+ "12_fixjunk": [
+  [
+   "me",
+   "props"
+  ]
+ ],
+ "33_hid": [
+  [
+   "me",
+   "tapeRecorder"
+  ],
+  [
+   "me",
+   "grandma"
+  ],
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "34_pressed": [
+  [
+   "me",
+   "table"
+  ]
+ ],
+ "39_plug": [
+  [
+   "me",
+   "plug"
+  ]
+ ],
+ "54_unscrew": [
+  [
+   "me",
+   "props"
+  ]
+ ],
+ "70_bow": [
+  [
+   "me",
+   "props"
+  ]
+ ],
+ "01_hook": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "02_town": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "06_nose": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "07_ears": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "08_allofher": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "13_prizetv": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "16_nobody": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "17_window": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "18_banner": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "19_nodrop": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "23_listeners": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "24_listenersdo": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "26_neverlies": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "28_no": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "29_pink": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "30_asleep": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "31_turning": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "38_earsblue": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "40_click": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "63_elmrow": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "64_neverliar": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "66_second": [
+  [
+   "mayor",
+   "set"
+  ]
+ ],
+ "67_himself": [
+  [
+   "mayor",
+   "set"
+  ]
+ ],
+ "73_glowed": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "74_debate": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "75_walked": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "76_brightblue": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "77_ineverlied": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "78_bluer": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "79_notone2": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "80_bluest": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ],
+ "81_radio": [
+  [
+   "grandma",
+   "set"
+  ]
+ ],
+ "83_rightone": [
+  [
+   "set",
+   "townBanner"
+  ]
+ ]
+}

@@ -103,3 +103,19 @@ Sets (done, one test still each, checked by eye):
   This is a re-dress more than the "hefty change" the originality rule asks for; say so at the storyboard.
 - Last tweak not re-rendered: the office window light and the desk lamp were moved back a little (hot spots).
 Voice files: the cloud session still has them all and asked zaiyh there: push only the ElevenLabs mp3 (rebuild here) or all wavs.
+
+## Stage 5 storyboard (2026-12-08, local session; waiting for zaiyh's approval)
+`make_story.py` (pig-pet v7 pattern, scripts/story_kit.py): 83 shots, mean 1.27 s (target 1.65; TEMPLATE asks about 1.5),
+swing OK (a flip at least every 6 s), clipping check clear. Sheet `out/liars-blue_storyboard.jpg`, beat table `beats.md`.
+Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; close-ups dominate).
+- Reveal (68.3-80.4 s) as zaiyh listed: screwdriver at the drop with the screws backing out; the panel off and a slow
+  push in; the hatch opening and goo light on the narrator's blue face; the narrator's reaction over the shoulder; a
+  tilt down the list; rack focus onto "Grandma Rosa Bell" (line 21); tilt to "Elm Street School"; whip back to the
+  narrator's blue hands. Not done: the freeze-beat on the narrator's face at "Grandma" (the 0.7 s word has the list).
+- Fixes made after comparing boards: Grandma's sitting close-ups (camera at head height, 15 to -30 deg off her TV line);
+  a front wall for the classroom (cameras on the narrator look +z at the missing wall); a key light from the camera
+  side (FKN) for faces looking +z; no bloom on the white list (DIM_POST); Otto moved so his close-ups face the board;
+  the Elm Row gift shot moved off the fences; drop-sticker close-ups aimed at the sticker.
+- Still weak on the board: "recorder under" (33) and "with no drop" (68) are dark; "my school" (62) shows mostly arm
+  and glow; the classroom front wall is plain cream in the narrator's close-ups.
+- Sounds are not placed yet (stage 6); the story's audio is `audio/liars-blue.wav`, made at stage 6 from the voice.
