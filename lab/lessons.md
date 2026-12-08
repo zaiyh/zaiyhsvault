@@ -7,6 +7,19 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From sunrise (2026-12-08, final 59.1: measured 57.4, visual 63; lab/reports/sunrise.md):
+- **Coverage:** no empty sky inserts (the RIDGE shots, sun alone over the hill, were the empty frames and the low detail,
+  5.1 % vs 13.6 %: put a silhouette or the choir on the hill line, keep the sun's core under the bloom clip), and no
+  camera recipe more than 3 times across neighbouring beats (BACK from behind the choir was used 6+ times).
+- **Check positions against the set's built-in pieces**, not only actors (spacing_check misses them): the lane's BAKERY
+  sign (x -7.7, y 4.4-5.6), doorstep milk bottles (door x +-0.6..1.15, z -3.3), house fronts (z +-4.2: crowd areas stay
+  inside +-2.4). zaiyh found the baker in the sign, a rooster in a door, a clock on a bottle and a crowd in a wall.
+- **Never cut the music bed to silence under narration** (zaiyh: "it just sounds horrible"): dip to about -12 over 0.8 s.
+- **Judge hair in a real low-angle video still, not only the cast sheet:** the Blender hair read as bald caps from below
+  and turned blonde brown; sunrise rendered with `blenderHair: false` (story.json) until it is fixed.
+- **Code hygiene:** never end a code line with a comment a later edit may extend; it hid the singing stone (the
+  rooster floated) and twice broke make_story.py.
+
 From gnomes (2026-12-07, final 69.0: measured 68.1, visual 71; lab/reports/gnomes.md):
 - **Whips smear the picture:** sampled frames mid-whip were full blurs ("the mayor sang", "her name is"). Use `whip` only
   on real reveals, smaller (about 3 instead of 4-5), and look at one mid-whip frame per whip.
