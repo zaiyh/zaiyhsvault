@@ -88,3 +88,19 @@ How to place them:
 | `hail` | 23.6 s | background layer (give it `dur`) | Rain and hail fall on ground - Close Up |
 | `brass_band` | 5.7 s | background layer (give it `dur`) | army-band-1 |
 | `metal_clatter` | 1.2 s | single event (peak at 0.63 s) | Metal Clatter 2.wav |
+| `hose_spray` | | single event | garden hose spray |
+| `air_horn` | 0.7 s | single event (handheld canister horn) | Bicycle air horn 001 (3).wav |
+| `dog_bark` | 1.0 s | single event | Small dog bark |
+| `splat` | 0.6 s | single event (tomato hit) | splat2.ogg |
+| `plastic_snap` | 0.6 s | single event (something plastic breaking) | Snap.wav |
+| `slide_whistle` | 0.6 s | single event (comic wobble or near-fall) | classic dizzy take slide whistle.wav |
+| `yawn` | 2.0 s | single event | single yawn |
+| `sword_shing` | 1.2 s | single event | Sword Unsheath |
+| `shovel_dig` | 0.7 s | single event | Shovel.wav |
+| `lantern_creak` | 1.0 s | single event (small metal creak) | Gate Creak 4 (tiny).mp3 |
+| `squeak_toy` | 0.6 s | single event (Flossie's signature chirp in gnomes) | Squeaky Dog Toy |
+| `tiny_feet` | 23.9 s | background layer (give it `dur`): many people running | R26-12-Many People Run then Walk on Hard Surface |
+| `wind_soft` | 30.0 s | background layer (give it `dur`): faint breeze, good under silences | a gentle breeze, wind 6 |
+
+**Music level (`bed`)**: a shot's `sfx` item `{"type": "bed", "level": dB, "fade": s, "at"|"word": ...}` sets the music
+level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!" and fade it back on "Grandma was right".

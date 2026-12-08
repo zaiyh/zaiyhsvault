@@ -57,6 +57,12 @@ def whoosh():
     return (dark * (1 - sweep) + bright * sweep) * np.sin(np.pi * t / 0.8) ** 1.5 * 0.30
 
 fx = np.zeros(n, np.float32); count = 0
+if a.sounds:   # "bed" events: from t the music goes to `level` dB (-99 = off) over `fade` seconds and stays there
+    env = np.ones(n, np.float32); cur = 1.0
+    for s in sorted((s for s in json.load(open(a.sounds, encoding="utf-8")) if s["type"] == "bed"), key=lambda s: s["t"]):
+        i0 = min(n, int(s["t"] * SR)); tgt = 0.0 if s["level"] <= -90 else 10 ** (s["level"] / 20); f = max(1, int(s.get("fade", 0.02) * SR))
+        env[i0:] = tgt; r = env[i0:i0 + f]; r[:] = np.linspace(cur, tgt, f)[: len(r)]; cur = tgt
+    bed *= env
 if a.sounds:
     import os
     make = {"hit": hit, "whoosh": whoosh}; files = {}
@@ -68,6 +74,7 @@ if a.sounds:
         return files[kind]
     ONE_SHOT_PEAK, LAYER_RMS = 0.30, 0.25 * 10 ** (-16 / 20)        # one-shots peak a little under the voice; layers sit 16 dB under it
     for s in json.load(open(a.sounds, encoding="utf-8")):
+        if s["type"] == "bed": continue
         i0 = int(s["t"] * SR); g = 10 ** (s.get("gain", 0) / 20)
         if i0 >= n: continue                                         # nothing sounds after the dead stop
         if s["type"] in make: w = make[s["type"]]() * g

@@ -96,7 +96,7 @@ RIM = 1.6
 FL_F = (0.0, 8.2)                                 # broken Flossie, brought to the fair, on the grass in front of the fountain
 ME_F, B_F, DAD_F, MAY_F = (-3.4, 10.6), (3.2, 10.6), (9.0, 9.0), (-6.0, 5.6)
 HORN = {"kind": "airHorn", "scale": 1.3}
-SIG = [{"type": "bell_pop", "at": 0, "gain": -4}]   # Flossie's signature sound (stage 6 may swap it for a squeaky-toy chirp)
+SIG = [{"type": "squeak_toy", "at": 0, "gain": -3}]   # Flossie's signature sound: a squeaky-toy chirp, three times only (intro, callback, new leg)
 def ARC(a, b, f0, f1, h=3.0, n=6):
     """object keys along a thrown arc from a to b ([x, y, z]) between local frames f0 and f1"""
     return [{"f": 0, "pos": a}] + [{"f": round(f0 + (f1 - f0) * i / n), "pos": [a[j] + (b[j] - a[j]) * i / n + (h * 4 * (i / n) * (1 - i / n) if j == 1 else 0) for j in range(3)]} for i in range(n + 1)]
@@ -275,7 +275,7 @@ S("understood", 238, "fairt", [A("me", *ME_F, -10, "hollowShock", [(241, "holdin
 # "Gnomes don't sleep all day": the midnight callback (zaiyh's beat sheet): the gnomes awake and on guard, Flossie in front of them,
 # her signature sound back very quietly (zaiyh's idea: ties the reveal to her introduction)
 S("lazy", 242, "nightw", LANE_G("asleep", [(243, "stern")]), GC(*PG, YAW(PG, F), dist=4.6, side=0.8, push=0.1, hh=0.2),   # same framing as "that guards it at night"
-  vfx=[FLOSSIE()], lights=NL(*PG), sfx=[{"type": "bell_pop", "word": 244, "gain": -16}])
+  vfx=[FLOSSIE()], lights=NL(*PG), sfx=[{"type": "squeak_toy", "word": 244, "gain": -16}])
 # "because they're lazy.": the Parks' gnome on night duty, lantern up (callback to its introduction)
 S("lazy2", 247, "nightw", LANE_G("stern"), GC(*OG, YAW(OG, F), dist=4.4, side=1.0, hh=0.2),
   vfx=[FLOSSIE()], lights=NL(*OG))
@@ -347,5 +347,44 @@ k.punch("birdlegs", 119, 0.3); k.punch("intown", 202, 0.35)
 k.energy(skip={"street", "between", "row", "midnight", "everyone", "fair", "pies", "dog", "threw", "hose", "tookhose", "intown", "hundred", "army0", "ran", "crack", "standwatch",
                "quiet", "stopped", "turned", "emptyspot", "understood", "lazy", "lazy2", "watchnight", "watching", "wasright", "climbed", "climbs", "wobble1", "wobble2",
                "wobble3", "hourlater", "snoring", "fairstood", "everyday", "twoofus", "wobbliest", "mine", "daytime", "sodoi", "lifted", "ten", "snapped", "standwatch"})
+
+# ================================================================ sound and music (revision.md section 4; music = "bed" level changes)
+X = k.add_sfx
+BED = lambda shot, level, fade, **at: X(shot, {"type": "bed", "level": level, "fade": fade, **(at or {"at": 0})})
+# hook: whoosh into each night flash; the army flash-forward rumbles
+X("atnight", {"type": "whoosh_quick", "at": 0, "gain": -4}); X("midnight", {"type": "whoosh_quick", "at": 0, "gain": -6})
+X("army0", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": -2})
+# gnome intros: small character sounds
+X("lantern", {"type": "lantern_creak", "word": 51, "gain": -8}); X("shovel", {"type": "shovel_dig", "word": 63, "gain": -6})
+X("sword", {"type": "sword_shing", "word": 68, "gain": -4})
+X("everyone", {"type": "kids_laugh", "at": 0, "gain": -10})
+# Grandma: the theme drops to a soft pad, back up at the fair
+BED("grandma", -6, 0.6); BED("fair", 0, 0.3)
+X("fair", {"type": "crowd_cheer", "at": 0, "dur": "shot", "gain": -8})
+# first horn: medium and dry, the music stops dead for it and comes back with the gnomes waking
+X("blew", {"type": "air_horn", "word": 151}); BED("blew", -99, 0.02, word=151); BED("street2", 0, 0.4)
+# fair chaos
+X("pies", {"type": "whoosh_quick", "word": 163, "gain": -4}); X("pies", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": -8})
+X("dog", {"type": "dog_bark", "at": 2, "gain": -4}); X("dog", {"type": "dog_bark", "word": 166, "gain": -6}); X("dog", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": -6})
+for i in range(len(THROW)): X("threw", {"type": "whoosh_quick", "at": L(175, 176) + 6 + 3 * i, "gain": -10})
+X("splat", {"type": "splat", "at": 2})
+X("hose", {"type": "hose_spray", "word": 182, "gain": -4}); X("tookhose", {"type": "hose_spray", "at": 0, "gain": -4})
+# second horn: louder, echoing across town, then hundreds of tiny feet and a riser into the overhead reveal
+h2 = L(190, 192)
+X("again", {"type": "air_horn", "word": 192, "gain": 3}); X("again", {"type": "air_horn", "at": h2 + 10, "gain": -10}); X("again", {"type": "air_horn", "at": h2 + 20, "gain": -16})
+X("thistime", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": -2}); X("intown", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": 2})
+X("hundred", {"type": "tiny_feet", "at": 0, "dur": "shot", "gain": 0}); X("hundred", {"type": "riser_burst", "at": 0, "lead": 2.31, "gain": -2})
+# "Crack!": sharp plastic snap, a hollow thud on the grass, music cut on the snap
+X("crack", {"type": "plastic_snap", "at": 2, "gain": 2}); X("crack", {"type": "coconut_fall", "at": 16, "gain": -6}); BED("crack", -99, 0.01, at=2)
+# the silence: faint wind only (Flossie's chirp very quietly in the callback is on "lazy"); music returns gently on "Grandma was right"
+for s in ("quiet", "stopped", "turned", "emptyspot", "understood", "lazy", "lazy2", "watchnight", "watching", "wasright", "hasto"): X(s, {"type": "wind_soft", "at": 0, "dur": "shot", "gain": -10})
+BED("wasright", -4, 2.0); BED("climbed", 0, 1.0)
+# balancing: yawn, then a chorus; each wobble louder (slide whistle), Bram's last the biggest
+X("yawned", {"type": "yawn", "word": 276, "gain": -4})
+for i, g in enumerate((-8, -12, -10, -14)): X("ten", {"type": "yawn", "at": i * 5, "gain": g})
+X("wobble1", {"type": "slide_whistle", "at": 0, "gain": -12}); X("wobble2", {"type": "slide_whistle", "at": 0, "gain": -7}); X("wobble3", {"type": "slide_whistle", "at": 0, "gain": -2})
+for i, g in enumerate((-4, -9, -7)): X("snoring", {"type": "snore", "at": i * 13, "gain": g})
+X("hourlater", {"type": "snore", "at": 8, "gain": -10})
+X("wobbliest", {"type": "slide_whistle", "at": D(345) - 18, "gain": 3})
 
 k.write(audio="audio/gnomes.wav", names=["Flossie", "Bram", "Grandma", "Bird Legs"])

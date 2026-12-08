@@ -92,6 +92,8 @@ const shots = story.shots.map((s: any, i: number) => {
   // recorded sounds: "sfx": [{ type, word | at (local frames), dur: seconds | "shot" (a looped background layer), gain: dB, lead: seconds }]
   // lead = start that many seconds BEFORE the named frame (a riser as long as its lead ends exactly on the cut)
   for (const x of (rest.sfx ?? []) as any[]) {
+    // "bed": the music level changes from this frame: { type: "bed", level: dB (-99 = off), fade: seconds }
+    if (x.type === "bed") { sounds.push({ t: (start + Math.max(0, x.word !== undefined ? local(x.word) : (x.at ?? 0))) / FPS, type: "bed", level: x.level ?? 0, fade: x.fade ?? 0.02 } as any); continue; }
     if (!SOUNDS.includes(x.type) && !fs.existsSync(path.join("sfx", `${x.type}.wav`))) throw new Error(`shot ${s.id}: sound "${x.type}" is not built in and sfx/${x.type}.wav does not exist (run scripts/sfx_fetch.py)`);
     const f0 = Math.max(0, x.word !== undefined ? local(x.word) : (x.at ?? 0));
     const dur = x.dur === "shot" ? (frames - f0) / FPS : x.dur;

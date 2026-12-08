@@ -770,5 +770,137 @@
   "kind": "oneshot",
   "seconds": 1.2,
   "check": "event stands 52 dB above the quiet parts, at 0.25 s"
+ },
+ "air_horn": {
+  "title": "Bicycle air horn 001 (3).wav",
+  "creator": "ristooooo1",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ristooooo1/sounds/539143",
+  "source": "freesound",
+  "query": "air horn",
+  "kind": "oneshot",
+  "seconds": 0.73,
+  "check": "event stands 105 dB above the quiet parts, at 0.12 s"
+ },
+ "dog_bark": {
+  "title": "Small dog bark",
+  "creator": "giddster",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/giddster/sounds/484297",
+  "source": "freesound",
+  "query": "small dog bark",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 87 dB above the quiet parts, at 0.59 s"
+ },
+ "splat": {
+  "title": "splat2.ogg",
+  "creator": "gprosser",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/gprosser/sounds/361030",
+  "source": "freesound",
+  "query": "splat squish wet",
+  "kind": "oneshot",
+  "seconds": 0.6,
+  "check": "event stands 85 dB above the quiet parts, at 0.00 s"
+ },
+ "plastic_snap": {
+  "title": "Snap.wav",
+  "creator": "Lucky_Diamond555",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Lucky_Diamond555/sounds/319730",
+  "source": "freesound",
+  "query": "plastic snap break",
+  "kind": "oneshot",
+  "seconds": 0.6,
+  "check": "event stands 47 dB above the quiet parts, at 0.70 s"
+ },
+ "slide_whistle": {
+  "title": "classic dizzy take slide whistle.wav",
+  "creator": "martian",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/martian/sounds/403002",
+  "source": "freesound",
+  "query": "slide whistle",
+  "kind": "oneshot",
+  "seconds": 0.64,
+  "check": "event stands 53 dB above the quiet parts, at 0.45 s"
+ },
+ "yawn": {
+  "title": "single yawn",
+  "creator": "sherby168",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/sherby168/sounds/579666",
+  "source": "freesound",
+  "query": "yawn",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 74 dB above the quiet parts, at 2.30 s"
+ },
+ "sword_shing": {
+  "title": "Sword Unsheath",
+  "creator": "lucabia",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/lucabia/sounds/276872",
+  "source": "freesound",
+  "query": "sword unsheath",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 63 dB above the quiet parts, at 0.19 s"
+ },
+ "shovel_dig": {
+  "title": "Shovel.wav",
+  "creator": "abstraktgeneriert",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/abstraktgeneriert/sounds/213005",
+  "source": "freesound",
+  "query": "shovel dig dirt",
+  "kind": "oneshot",
+  "seconds": 0.67,
+  "check": "event stands 48 dB above the quiet parts, at 0.80 s"
+ },
+ "lantern_creak": {
+  "title": "Gate Creak 4 (tiny).mp3",
+  "creator": "recklessgoomba",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/recklessgoomba/sounds/483164",
+  "source": "freesound",
+  "query": "metal hinge creak small",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 28 dB above the quiet parts, at 0.66 s"
+ },
+ "squeak_toy": {
+  "title": "Squeaky Dog Toy",
+  "creator": "chungus43A",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/chungus43A/sounds/705389",
+  "source": "freesound",
+  "query": "squeaky toy squeak",
+  "kind": "oneshot",
+  "seconds": 0.6,
+  "check": "event stands 91 dB above the quiet parts, at 0.28 s"
+ },
+ "tiny_feet": {
+  "title": "R26-12-Many People Run then Walk on Hard Surface.wav",
+  "creator": "craigsmith",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/craigsmith/sounds/480674",
+  "source": "freesound",
+  "query": "running footsteps many",
+  "kind": "loop",
+  "seconds": 23.9,
+  "check": "loudness spread 7.0 dB"
+ },
+ "wind_soft": {
+  "title": "a gentle breeze, wind 6",
+  "creator": "mario1298",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/mario1298/sounds/181255",
+  "source": "freesound",
+  "query": "gentle wind breeze",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.7 dB"
  }
 }

@@ -1,0 +1,14 @@
+[
+ {"name": "air_horn", "query": "air horn", "avoid": ["earrape", "hype", "industrial"], "kind": "oneshot", "min": 0.5, "max": 8, "keep": 2.0},
+ {"name": "dog_bark", "query": "small dog bark", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.0},
+ {"name": "splat", "query": "splat squish wet", "kind": "oneshot", "min": 0.1, "max": 4, "keep": 0.6},
+ {"name": "plastic_snap", "query": "plastic snap break", "avoid": ["bottle"], "kind": "oneshot", "min": 0.05, "max": 4, "keep": 0.6},
+ {"name": "slide_whistle", "query": "slide whistle", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.5},
+ {"name": "yawn", "query": "yawn", "kind": "oneshot", "min": 0.5, "max": 8, "keep": 2.0},
+ {"name": "sword_shing", "query": "sword unsheath", "kind": "oneshot", "min": 0.2, "max": 5, "keep": 1.2},
+ {"name": "shovel_dig", "query": "shovel dig dirt", "kind": "oneshot", "min": 0.2, "max": 6, "keep": 1.2},
+ {"name": "lantern_creak", "query": "metal hinge creak small", "kind": "oneshot", "min": 0.2, "max": 5, "keep": 1.0},
+ {"name": "squeak_toy", "query": "squeaky toy squeak", "kind": "oneshot", "min": 0.1, "max": 4, "keep": 0.6},
+ {"name": "tiny_feet", "query": "running footsteps many", "kind": "loop", "min": 4, "max": 120},
+ {"name": "wind_soft", "query": "gentle wind breeze", "kind": "loop", "min": 10, "max": 240}
+]
