@@ -51,7 +51,7 @@ Audio files are git-ignored: rebuild them from the mp3 with the commands above (
   `words.json`, 105.3 s. Next: stage 4 (cast and character sheets).
 - Voice settings made the studio default (zaiyh, 2026-12-08): lessons, TEMPLATE "Pace", voice_check (270 / 0.17) and the new `scripts/pitch_voice.py`, which re-made `audio/narration.wav` (peak -1.2 dBFS, voice_check "no problems found").
 
-## Cast (stage 4 draft, 2026-12-08, waiting for zaiyh)
+## Cast (stage 4, APPROVED by zaiyh 2026-12-08)
 Sheets: `sheet_main.json` / `sheet_blue.json` / `sheet_faces.json` -> out/liars-blue_cast.png, out/liars-blue_faces.png.
 - **me** (narrator, the fixer, "Blueberry"): green work jacket over a white tee, sleeves rolled up (forearms show, so
   "my hands went blue" reads: avatars have no hands), grey cargo trousers, white sneakers, backwards cap, yellow
