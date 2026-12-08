@@ -9,8 +9,8 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
   Its references are in `skills/blocky-3d-story-video/references/`.
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-  Current video: `projects/gnomes` ("Don't Wake The Garden Gnomes"), script, voice-over and cast approved; next is the engine work in
-  its notes.md (Flossie, gnome crowd, props, garden lane, fair restyle), then stage 5 (beats and storyboard).
+  Current video: `projects/gnomes` ("Don't Wake The Garden Gnomes"), script, voice-over, cast and storyboard approved; next is stage 6
+  (sounds: plan in projects/gnomes/revision.md section 4; ask before downloading world sounds).
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
 
