@@ -120,12 +120,13 @@ def in_face(p):
     return p.z > 0.25 and abs(p.x) < 0.44 and 0.08 < p.y < 0.82
 
 
-def grow(root, n, want, L, seg, lift, grav, out, cover_face=False, fz=None):
-    """a guide lock from the scalp: start along `want` (laid on the scalp), then gravity, collisions and drape"""
+def grow(root, n, want, L, seg, lift, grav, out, cover_face=False, fz=None, d0=None):
+    """a guide lock from the scalp: start along `want` (laid on the scalp), then gravity, collisions and drape;
+    with `d0` it starts in that direction instead (a tail hanging from a tie)"""
     t = want - n * want.dot(n)
     if t.length < 1e-4:
         t = Vector((0, -1, 0)) - n * (-n.y)
-    d = (t.normalized() + n * lift).normalized()
+    d = d0.normalized() if d0 is not None else (t.normalized() + n * lift).normalized()
     p = root.copy()
     pts = [p.copy()]
     ds = L / seg
@@ -391,6 +392,136 @@ def flat_top(rng, top_y=1.56):
     return guides
 
 
+# ---------------------------------------------------------------- updos (batch 3)
+C_HEAD = Vector((0, 0.55, 0))
+
+
+def head_inside(q):
+    return 0 <= q.y <= 1.2 and math.hypot(q.x, q.z) <= r_head(q.y) if q.y < 1.2 else False
+
+
+def on_head(q, off):
+    """q pushed out (from the head's centre) to `off` above the scalp, if it is closer than that"""
+    d = q - C_HEAD
+    L = d.length
+    if L < 1e-5:
+        return q.copy()
+    d /= L
+    lo, hi = 0.0, 1.3
+    for _ in range(20):
+        m = (lo + hi) / 2
+        c = C_HEAD + d * m
+        inside = 0 <= c.y <= 1.2 and math.hypot(c.x, c.z) <= (r_head(c.y) if c.y <= 0.92 else top_r(c.y))
+        lo, hi = (m, hi) if inside else (lo, m)
+    return C_HEAD + d * (lo + off) if L < lo + off else q.copy()
+
+
+def top_r(y):  # radius of the rounded top at height y (0.92..1.2)
+    for i in range(0, 4):
+        (r0, y0), (r1, y1) = PROF[i], PROF[i + 1]
+        if y1 <= y <= y0:
+            return r0 + (r1 - r0) * (y0 - y) / ((y0 - y1) or 1)
+    return 0.6
+
+
+def gather(rng, to, keep=lambda az, a, p: True, n=360, line=None, off=0.02):
+    """hair combed tight over the scalp from the roots to a tie at `to`"""
+    guides = []
+    for az, a, p, nn in roots(rng, line or GIRL_LINE, n):
+        if not keep(az, a, p):
+            continue
+        end = to + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.04
+        o = off * rng.uniform(0.8, 1.6)
+        pts = [p + nn * 0.004] + [on_head(p.lerp(end, k / 12), 0.004 + o * min(1, k / 5)) for k in range(1, 12)] + [end]
+        guides.append((pts, nn, None, 0.2))  # combed flat: the clump hardly thickens off the scalp
+    return guides
+
+
+def tail(rng, at, d, L, n=90, spread=0.08, grav=1.6, wave=0.0, curl=0.0, fz=-1, jitter=0.25):
+    """a tail hanging from a tie: locks start round `at` going along `d`, then fall"""
+    guides = []
+    for k in range(n):
+        r, ang = spread * math.sqrt(rng.random()), rng.uniform(0, 6.28)
+        u = d.orthogonal().normalized()
+        v = d.cross(u)
+        st = at + u * (math.cos(ang) * r) + v * (math.sin(ang) * r)
+        dd = d + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * jitter
+        Ls = L * rng.uniform(0.85, 1.05)
+        g = grow(st, dd.normalized(), dd, Ls, max(10, int(Ls * 12)), 0, grav, 0.02, fz=fz, d0=dd)
+        if not g:
+            continue
+        if wave:
+            g = wave_guide(g, wave, 0.7, phase=rng.uniform(0, 6.28), start_y=at.y)
+        if curl:
+            g = curl_guide(g, curl, 0.28 * rng.uniform(0.85, 1.15), rng.uniform(0, 6.28), start_y=at.y + 0.1)
+        guides.append((g, dd.normalized()))
+    return guides
+
+
+def bun(rng, at, r, n=160, messy=0.0):
+    """a bun: locks wound round a ball at `at`"""
+    guides = []
+    for k in range(n):
+        u = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
+        v = u.orthogonal().normalized()
+        w = u.cross(v)
+        t0, span, rr = rng.uniform(0, 6.28), rng.uniform(2.0, 3.5), r * rng.uniform(0.9, 1.02)
+        pts = []
+        for i in range(16):
+            t = t0 + span * i / 15
+            q = at + (v * math.cos(t) + w * math.sin(t)) * rr
+            if messy:
+                q += Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))) * messy * (i / 15)
+            pts.append(q)
+        guides.append((pts, u))
+    return guides
+
+
+def puff(rng, at, r, n=260):
+    """an afro puff: coily locks springing out from the tie into a soft ball"""
+    guides = []
+    for k in range(n):
+        d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
+        L = r * rng.uniform(0.75, 1.0)
+        pts = [at + d * (L * i / 10) for i in range(11)]
+        guides.append((curl_guide(pts, 0.035, 0.09, rng.uniform(0, 6.28), start_y=9), d))
+    return guides
+
+
+def ponytail(rng, at, d, L, **kw):
+    return gather(rng, at) + tail(rng, at, d, L, **kw)
+
+
+def pair(rng, at, make):
+    """two of something (twin tails, space buns, puffs): each side's hair goes to its own tie; `at` is the left one"""
+    gs = []
+    for sx in (1, -1):
+        tie = Vector((at.x * sx, at.y, at.z))
+        gs += gather(rng, tie, keep=lambda az, a, p, sx=sx: p.x * sx > -0.01, n=200)
+        gs += make(tie, sx)
+    return gs
+
+
+def half_up(rng):
+    tie = Vector((0, 1.08, -0.6))
+    top = gather(rng, tie, keep=lambda az, a, p: p.y > 1.0 and abs(az) < 150, n=200)
+    down = [g for g in girl_hair(rng, 2.35, n=320) if g[0][0].y <= 1.02 or abs(g[0][0].z) < 0.2 and g[0][0].y < 1.1]
+    return top + down + bun(rng, tie + Vector((0, 0.02, -0.08)), 0.14, n=40) + tail(rng, tie, Vector((0, -0.3, -1)), 1.4, n=30, spread=0.05)
+
+
+def wisps(rng, n=16):
+    """face-framing strands at the temples"""
+    gs = []
+    for k in range(n):
+        sx = 1 if k % 2 else -1
+        az = sx * rng.uniform(40, 70)
+        p, nn = surf(az, a_for_top(hairline(GIRL_LINE, az)) - 0.03)
+        g = grow(p + nn * 0.004, nn, Vector((sx * 0.3, -1, 0.2)), 0.9 + rng.uniform(-0.1, 0.1), 14, 0.04, 1.4, 0.03)
+        if g:
+            gs.append((wave_guide(g, 0.03, 0.4, 1.0, rng.uniform(0, 6.28)), nn))
+    return gs
+
+
 def boy_fringe(rng):
     """laid-down fluffy fringe: grows out from a crown whorl, the fringe lies on the forehead down to the brows"""
     W, _ = surf(180, 0.3)
@@ -456,12 +587,23 @@ STYLES = {
     "wolfLong": (lambda r: boy_hair(r, 0.75, 1.0, 1.55, lift=0.22, messy=0.3, grav=1.4, out=0.02), "#d8b870", "#f0dca0", "#8a5a3a", "#4a5a7a", 24, 0.045, 0.8, 0.0046),
     "pixie": (lambda r: boy_hair(r, 0.62, 0.22, 0.2, flow="side", lift=0.05, messy=0.1, grav=1.5, out=0.01, line=BOY_LINE), "#7a2a4a", "#b85a7a", "#f1c7a6", "#e8e4dc", 22, 0.035, 0.75, 0.0042),
     "curly": (lambda r: boy_hair(r, 0.42, 0.26, 0.28, lift=0.12, grav=0.9, out=0.03, curl=0.05), "#1a120c", "#3a2a1c", "#6a4030", "#e0a040", 18, 0.04, 0.5, 0.0048),
+    # batch 3 (2026-12-08): ponytails, buns, pigtails, half-up and puffs
+    "ponytail": (lambda r: ponytail(r, Vector((0, 0.95, -0.64)), Vector((0, -0.4, -1)), 1.7, wave=0.02), "#3a2418", "#7a5434", "#f1c7a6", "#e86a6a", 26, 0.045, 0.6, 0.0042),
+    "highPony": (lambda r: ponytail(r, Vector((0, 1.28, -0.4)), Vector((0, 0.6, -1)), 1.9, grav=1.3, wave=0.03), "#141014", "#30282e", "#c8906a", "#7a5ac8", 26, 0.045, 0.6, 0.0042),
+    "twinTails": (lambda r: pair(r, Vector((0.52, 1.0, -0.22)), lambda t, sx: tail(r, t, Vector((sx * 0.5, 0.1, -0.3)), 1.9, n=70, grav=1.8, wave=0.03, fz=0, jitter=0.15)), "#d8b0d8", "#f8e0f8", "#f1c7a6", "#4a4a6a", 26, 0.045, 0.6, 0.0042),
+    "spaceBuns": (lambda r: pair(r, Vector((0.36, 1.3, -0.06)), lambda t, sx: bun(r, t + Vector((sx * 0.1, 0.12, 0)), 0.2)), "#141014", "#2a2028", "#8a5a3a", "#e8c040", 26, 0.04, 0.5, 0.0042),
+    "bun": (lambda r: gather(r, Vector((0, 1.22, -0.5))) + bun(r, Vector((0, 1.32, -0.6)), 0.25, n=180), "#5a3a1c", "#8a6034", "#f1c7a6", "#c85a3a", 26, 0.04, 0.5, 0.0042),
+    "wispyBun": (lambda r: gather(r, Vector((0, 1.38, -0.15))) + bun(r, Vector((0, 1.52, -0.18)), 0.23, n=150, messy=0.05) + wisps(r, 10) + girl_hair(r, 1, fringe="curtain", n=0), "#c09060", "#e8c890", "#f1c7a6", "#7aa0c8", 24, 0.04, 0.6, 0.0042),
+    "halfUp": (half_up, "#2a1a10", "#6a4a2a", "#f1c7a6", "#5aa07a", 26, 0.045, 0.55, 0.0042),
+    "curlyPigtails": (lambda r: pair(r, Vector((0.56, 0.72, -0.25)), lambda t, sx: tail(r, t, Vector((sx * 0.7, -0.2, -0.2)), 1.3, n=40, grav=1.3, curl=0.06, fz=0)), "#1a100c", "#3a281c", "#6a4030", "#e86aa0", 24, 0.04, 0.45, 0.0042),
+    "manBun": (lambda r: gather(r, Vector((0, 1.28, -0.42)), line=BOY_LINE, n=420) + bun(r, Vector((0, 1.38, -0.5)), 0.2, n=80, messy=0.03), "#3a2414", "#6a4a2a", "#e0b090", "#4a5a3a", 24, 0.04, 0.5, 0.0044),
+    "afroPuffs": (lambda r: pair(r, Vector((0.42, 1.22, -0.08)), lambda t, sx: puff(r, t + Vector((sx * 0.16, 0.16, 0)), 0.36)), "#1a120c", "#3a2a1c", "#6a4030", "#f0d060", 20, 0.035, 0.3, 0.0046),
 }
 # the engine's style name each Blender style replaces (avatars with that hair.style load public/hair/<name>.bin)
 ENGINE = {"girlSleekLong": "sleekLong", "girlWavyCurtains": "summerWaves", "boyFluffyFringe": "fluffyBoy", "boySidePart": "sidePart"}
 HAIR_DIR = os.path.join(ROOT, "public", "hair")
 NO_SCALP = {"mohawk"}  # the shaved sides show skin
-GIRLS = {"girlSleekLong", "girlWavyCurtains", "long", "longWavy", "wavyBangs", "bigCurls", "bob", "curtains"}  # scalp: GIRL_LINE
+GIRLS = {"girlSleekLong", "girlWavyCurtains", "long", "longWavy", "wavyBangs", "bigCurls", "bob", "curtains", "ponytail", "highPony", "twinTails", "spaceBuns", "bun", "wispyBun", "halfUp", "curlyPigtails", "afroPuffs"}  # scalp: GIRL_LINE
 
 
 def line_of(name):
@@ -510,10 +652,11 @@ def children(rng, guides, per, R, gather, rad):
     for entry in guides:
         g, n0 = entry[0], entry[1]
         clip = entry[2] if len(entry) > 2 else None  # a flat top: child strands are cut at the same height
+        depth = entry[3] if len(entry) > 3 else 0.6  # how far a clump spreads off the scalp
         fr = frames(g, n0)
         for c in range(per):
             ang, rr = rng.uniform(0, 2 * math.pi), R * math.sqrt(rng.random())
-            u, v = math.cos(ang) * rr, math.sin(ang) * rr * 0.6
+            u, v = math.cos(ang) * rr, math.sin(ang) * rr * depth
             cut = len(g) if c < per * 0.4 else max(3, int(len(g) * rng.uniform(0.7, 1.0)))
             pts = []
             for i in range(cut):
