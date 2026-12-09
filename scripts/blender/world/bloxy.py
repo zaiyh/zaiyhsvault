@@ -167,7 +167,22 @@ def coffee_table():
     C(0.4, 0.05, (0, 0, 0.375), WOOD, verts=16); C(0.05, 0.33, (0, 0, 0.18), DARKWOOD); C(0.2, 0.03, (0, 0, 0.015), DARKWOOD)
     B((0.18, 0.12, 0.04), (0.1, 0.05, 0.42), "#c0453a"); B((0.16, 0.11, 0.03), (0.1, 0.05, 0.455), "#e0b04a")   # a stack of books
 
-BUILD = {"coffee_table_round_01": coffee_table, "wooden_bookshelf_worn": bookshelf, "floor_lamp": floor_lamp, "ArmChair_01": armchair, "Television_01": television, "television_02": television_small,
+def school_desk():
+    B((0.7, 0.5, 0.04), (0, 0, 0.72), "#c8945a"); B((0.66, 0.46, 0.12), (0, 0.0, 0.64), "#b07a48")   # lid and book box
+    for sx in (-1, 1):
+        for sy in (-1, 1): B((0.04, 0.04, 0.58), (sx * 0.31, sy * 0.21, 0.29), "#4f6a5a")
+
+def school_chair():
+    B((0.42, 0.4, 0.04), (0, 0, 0.44), "#c8945a"); B((0.42, 0.04, 0.3), (0, 0.2, 0.68), "#c8945a")
+    for sx in (-1, 1):
+        for sy in (-1, 1): B((0.035, 0.035, 0.44), (sx * 0.18, sy * 0.17, 0.22), "#4f6a5a")
+    for sx in (-1, 1): B((0.035, 0.035, 0.32), (sx * 0.18, 0.19, 0.6), "#4f6a5a")
+
+def wall_clock():
+    C(0.2, 0.05, (0, 0, 0.2), "#f4f1ea", rot=FACE, verts=24); C(0.22, 0.04, (0, 0.01, 0.2), BLACK, rot=FACE, verts=24)
+    B((0.012, 0.01, 0.12), (0, -0.03, 0.25), BLACK); B((0.09, 0.01, 0.012), (0.04, -0.03, 0.2), BLACK)
+
+BUILD = {"SchoolDesk_01": school_desk, "SchoolChair_01": school_chair, "wall_clock": wall_clock, "coffee_table_round_01": coffee_table, "wooden_bookshelf_worn": bookshelf, "floor_lamp": floor_lamp, "ArmChair_01": armchair, "Television_01": television, "television_02": television_small,
          "vintage_radio_transceiver": radio, "side_table_01": side_table, "tea_set_01": tea_set, "vintage_oil_lamp": oil_lamp,
          "bench_vice_01": vice, "desk_lamp_arm_01": desk_lamp, "screwdrivers_02": screwdrivers, "adjustable_wrench": wrench,
          "vintage_electric_kettle": kettle, "metal_toolbox": toolbox, "vintage_cabinet_01": dresser, "mantel_clock_01": mantel_clock,

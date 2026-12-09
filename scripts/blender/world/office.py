@@ -98,9 +98,9 @@ def frame_pic(x, y, z, w, h, rot_z, pic):
     root.location = (x, y, z); root.rotation_euler = (0, 0, rot_z)
 for i, x in enumerate((-2.8, -1.5)): frame_pic(x, -RD / 2 + 0.1, 2.1, 0.8, 1.0, math.pi, "face")
 for x in (-2.75, 2.75): frame_pic(x, WY - 0.1, 2.0, 0.75, 1.0, 0, "face")                  # flanking the window: him, twice
-frame_pic(-RW / 2 + 0.1, -1.6, 2.0, 1.0, 1.3, math.radians(-90), "face")                       # the biggest, on the left wall
-for k, y in enumerate((-0.2, 0.7, 1.6)): frame_pic(-RW / 2 + 0.1, y, 1.9 + (k % 2) * 0.25, 0.55, 0.75, math.radians(-90), "news")
-for k, y in enumerate((-2.2, -1.3)): frame_pic(RW / 2 - 0.1, y, 1.9, 0.55, 0.75, math.radians(90), "news")
+frame_pic(-RW / 2 + 0.1, -1.6, 2.0, 1.0, 1.3, math.radians(90), "face")                       # the biggest, on the left wall
+for k, y in enumerate((-0.2, 0.7, 1.6)): frame_pic(-RW / 2 + 0.1, y, 1.9 + (k % 2) * 0.25, 0.55, 0.75, math.radians(90), "news")
+for k, y in enumerate((-2.2, -1.3)): frame_pic(RW / 2 - 0.1, y, 1.9, 0.55, 0.75, math.radians(-90), "news")
 box("plinth", (0.6, 0.6, 1.1), (2.6, 2.6, 0.55), mat("marble", hexc("#e8e4dc"), 0.3))
 model("marble_bust_01", (2.6, 2.6, 1.1), rot_z=math.radians(210), height=0.75, real=True)      # his bust, gazing at his chair
 light("bust_spot", "SPOT", (2.6, 1.6, 3.4), hexc("#e8f0ff"), 120, 0.1, (math.radians(20), 0, 0))

@@ -163,6 +163,12 @@ def banner_mat():
     nt.links.new(t.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Emission Color"]); nt.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.35   # his blue holds in any light
     return bm_
 
+def text(body, loc, size, m, rot_z=0.0, extrude=0.004, align="CENTER"):
+    """upright text facing -y (turn with rot_z): blackboard chalk, labels, name lists"""
+    cu = bpy.data.curves.new("txt", "FONT"); cu.body = body; cu.size = size; cu.extrude = extrude; cu.align_x = align
+    o = bpy.data.objects.new("txt", cu); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = (math.pi / 2, 0, rot_z); cu.materials.append(m); return o
+
 def drop_mesh(name, size, loc, m, rot=(0, 0, 0)):
     """the mayor's blue drop: a flat teardrop sticker (point up), `size` = height in metres"""
     me = bpy.data.meshes.new(name); bm = bmesh.new()
