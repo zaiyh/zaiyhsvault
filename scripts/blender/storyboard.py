@@ -77,7 +77,15 @@ def extra_spec(rng):
     if kind: torso["kind"] = kind
     return {"skin": rng.choice(SKINS), "outfit": {"torso": torso, "sleeves": {"color": c, "length": rng.choice([0.45, 1.0])},
             "legs": {"color": rng.choice(["#3a3a3e", "#2c3e50", "#6b4f3a", "#7f8c8d", "#1a1a1e"]), "style": rng.choice(["pants", "pants", "shorts"]), "shoes": rng.choice(["#222222", "#f4f2ee", "#6b4226"])}},
-            "hair": {"style": rng.choice(HAIRS), "color": rng.choice(HAIR_COL), "hat": rng.choice(CLOTH)}}
+            "hair": extra_hair(rng)}
+
+# extras wear real Roblox hair meshes fitted to the head (the sphere hair sat on top like a cap); never the narrator's twists,
+# and Otto's messy cut never in his blond
+EXTRA_HAIR = [["grandma/Part1_worn.obj", "grandma/Part3_worn.obj"], ["mayor/sweptback_worn.obj"], ["otto/messy_worn.obj"],
+              ["teacher/Part15_worn.obj"], ["me/Browncharmerhair1.obj"], ["me/Part77.obj"]]
+def extra_hair(rng):
+    files = rng.choice(EXTRA_HAIR); col = rng.choice([c for c in HAIR_COL if not (files[0].startswith("otto") and c == "#e8c048")])
+    return {"style": "bob", "color": col, "roblox": [{"files": files, "color": col}]}
 
 def extra_spots(shot, taken, rng):
     """(x, y, z, look, seat, pose) for the shot's crowd in this set; nobody within 0.7 of a cast member"""
