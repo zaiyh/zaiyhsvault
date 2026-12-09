@@ -31,7 +31,9 @@ a uniform, a knit sweater, work clothes); downloads need zaiyh's OK. Painted clo
 **Bigger heads, the reference's proportions (zaiyh, 2026-12-09: "our bodies are too big").** Measured on old souls: the
 same classic R6 body, but the head is about 0.7-0.75 of the torso's width (ours was 0.55). Every new cast.json
 character gets `"build": "story"` (r6.BUILDS: head x1.15, body unchanged; zaiyh picked 1.15, 1.35 was "too big").
-Clothes are matte, and any outfit the catalog lacks can be drawn with scripts/roblox/make_clothing.py in the Roblox style. Test: out/blender/body_outfits_test.png.
+Clothes are matte. **Clothing is made per video (zaiyh, 2026-12-09: "no need to make any new clothing, just make them
+per video"):** no clothing library ahead of time; at stage 4 each character's outfit is picked or drawn for that story
+(catalog, zaiyh's sheets, or scripts/roblox/make_clothing.py) into assets/roblox/clothing/<project>/. Test: out/blender/body_outfits_test.png.
 
 **One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
 made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
