@@ -1,0 +1,216 @@
+"""Classic Roblox R6 rig for the Blender engine: 6 parts at R6 proportions (torso 2x2x1 studs, limbs 1x2x1, round head),
+clothes painted as Shirt/Pants textures (shoes painted in, like real Roblox clothing), smooth hair/hat accessories,
+and a classic face decal that changes with the emotion. Built from a cast.json entry; front faces -y.
+  avatar(key, spec, loc, yaw, pose, face, blue={"nose": 1, ...}, seat_h)  ->  root empty"""
+import bpy, bmesh, math
+import numpy as np
+import wkit as W
+import avatar as AV          # faces (FACES, face_image), poses (POSES), mix_hex, load_cast
+U, BLUE, load_cast, POSES = AV.U, AV.BLUE, AV.load_cast, AV.POSES
+
+def rgb(h): return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
+
+class Canvas:                # one face of a part; X, Y in 0..1, Y up (Blender's pixel rows start at the bottom)
+    def __init__(s, col, w=128, h=128):
+        s.a = np.zeros((h, w, 3), np.float32) + rgb(col); g = np.mgrid[0:h, 0:w].astype(np.float32)
+        s.X, s.Y, s.w, s.h = g[1] / (w - 1), g[0] / (h - 1), w, h
+    def put(s, m, col): s.a[m] = rgb(col); return s
+    def rect(s, x0, y0, x1, y1, col): return s.put((s.X >= x0) & (s.X <= x1) & (s.Y >= y0) & (s.Y <= y1), col)
+    def seg(s, x0, y0, x1, y1, th, col):
+        dx, dy = x1 - x0, y1 - y0; t = np.clip(((s.X - x0) * dx + (s.Y - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+        return s.put(np.hypot(s.X - x0 - t * dx, s.Y - y0 - t * dy) < th, col)
+    def disc(s, x, y, r, col): return s.put(np.hypot(s.X - x, s.Y - y) < r, col)
+    def image(s, name):      # the painted-clothing look: soft darker edges
+        e = np.minimum(np.minimum(s.X, 1 - s.X), np.minimum(s.Y, 1 - s.Y)); a = s.a * (0.8 + 0.2 * np.clip(e / 0.1, 0, 1))[..., None]
+        im = bpy.data.images.new(name, s.w, s.h); im.pixels.foreach_set(np.concatenate([a, np.ones((s.h, s.w, 1), np.float32)], 2).ravel()); im.pack()
+        return im
+
+_MATS = {}
+def imat(name, img):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.42
+    return m
+def cmat(hexcol, rough=0.42):
+    if hexcol not in _MATS: _MATS[hexcol] = W.mat("r6" + hexcol, W.hexc(hexcol), rough)
+    return _MATS[hexcol]
+
+AXES = {"front": ((0, -1, 0), (1, 0, 0), (0, 0, 1)), "back": ((0, 1, 0), (-1, 0, 0), (0, 0, 1)),
+        "left": ((-1, 0, 0), (0, -1, 0), (0, 0, 1)), "right": ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+        "top": ((0, 0, 1), (1, 0, 0), (0, 1, 0)), "bottom": ((0, 0, -1), (1, 0, 0), (0, -1, 0))}
+def tbox(name, size, loc, mats, parent):
+    """A part with one material per side ('front','back','left','right','top','bottom'), each UV-filled 0..1."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+    uv = bm.loops.layers.uv.new(); order = list(AXES)
+    for f in bm.faces:
+        k = max(order, key=lambda k: f.normal.dot(__import__("mathutils").Vector(AXES[k][0])))
+        _, u, v = AXES[k]; su = abs(sum(a * b for a, b in zip(u, size))); sv = abs(sum(a * b for a, b in zip(v, size)))
+        f.material_index = order.index(k)
+        for l in f.loops: l[uv].uv = (sum(a * b for a, b in zip(u, l.vert.co)) / su + 0.5, sum(a * b for a, b in zip(v, l.vert.co)) / sv + 0.5)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for k in order: me.materials.append(mats[k])
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = loc
+    return W._link_parent(o, parent)
+
+def sph(name, r, sc, loc, col, parent, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=r, location=loc, rotation=rot); o = bpy.context.object
+    o.name = name; o.scale = sc; bpy.ops.object.shade_smooth(); o.data.materials.append(cmat(col, 0.5)); return W._link_parent(o, parent)
+def cone(name, r, d, loc, rot, col, parent):
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=r, depth=d, location=loc, rotation=rot); o = bpy.context.object
+    o.name = name; bpy.ops.object.shade_smooth(); o.data.materials.append(cmat(col, 0.5)); return W._link_parent(o, parent)
+
+# ------------------------------------------------------------------ Shirt and Pants textures
+def shirt(spec, hand_skin):
+    o = spec["outfit"]["torso"]; kind, c = o.get("kind"), o["color"]; c2 = o.get("color2", "#f4f2ee"); gear = spec.get("gear", {})
+    dark = AV.mix_hex(c, "#000000", 0.3)
+    def pattern(cv, side=False):
+        if kind == "stripes":
+            n = o.get("bands", 6)
+            for k in range(1, n, 2): cv.rect(0, k / n, 1, (k + 1) / n, c2)
+        elif kind == "plaid":
+            for k in range(4): cv.rect(0, 0.08 + k * 0.25, 1, 0.13 + k * 0.25, c2); cv.rect(0.1 + k * 0.25, 0, 0.15 + k * 0.25, 1, c2)
+        elif kind == "sweater":
+            for yy in (0.72, 0.36):
+                cv.rect(0, yy + 0.08, 1, yy + 0.1, c2); cv.rect(0, yy - 0.1, 1, yy - 0.08, c2)
+                cv.put(np.abs(cv.X * 10 % 2 - 1) * 0.1 + np.abs(cv.Y - yy) < 0.05, c2)
+            for k in range(8): cv.rect(k / 8, 0, k / 8 + 0.03, 0.07, dark)                   # ribbed hem
+        return cv
+    F = pattern(Canvas(c, 256, 256))
+    if kind == "jacket":
+        F.rect(0.36, 0, 0.64, 1, o.get("inner", "#ffffff")); F.rect(0.33, 0, 0.37, 1, o.get("trim", c)); F.rect(0.63, 0, 0.67, 1, o.get("trim", c))
+        F.rect(0, 0, 0.33, 0.07, o.get("trim", c)); F.rect(0.67, 0, 1, 0.07, o.get("trim", c))
+        F.rect(0.08, 0.18, 0.26, 0.34, dark); F.rect(0.74, 0.18, 0.92, 0.34, dark)                 # pockets
+        F.seg(0.2, 1, 0.36, 0.75, 0.025, o.get("trim", c)); F.seg(0.8, 1, 0.64, 0.75, 0.025, o.get("trim", c))
+    elif kind == "sweater":
+        F.put(np.hypot(F.X - 0.5, (F.Y - 1) * 1.6) < 0.18, c2)                                     # collar
+    elif kind == "suit":
+        v = (F.Y > 0.38) & (np.abs(F.X - 0.5) < 0.2 * (F.Y - 0.38) / 0.62 + 0.01); F.put(v, o.get("shirt", "#ffffff"))
+        F.put(v & (np.abs(F.X - 0.5) < 0.035) & (F.Y < 0.93), o.get("tie", "#d8a838")); F.rect(0.45, 0.88, 0.55, 0.96, o.get("tie", "#d8a838"))
+        F.put(np.abs(np.abs(F.X - 0.5) - (0.2 * (F.Y - 0.38) / 0.62 + 0.03)) < 0.025, dark)       # lapel lines
+        for yy in (0.3, 0.18): F.disc(0.5, yy, 0.025, dark)
+    if "sash" in gear:
+        F.seg(0.05, 1.05, 0.95, -0.05, 0.075, gear["sash"]["color"]); F.disc(0.7, 0.72, 0.085, gear["sash"].get("rosette", "#ffffff")); F.disc(0.7, 0.72, 0.04, gear["sash"]["color"])
+    if "belt" in gear: F.rect(0, 0, 1, 0.08, gear["belt"]); F.rect(0.44, 0, 0.56, 0.08, "#c8a040")
+    B = pattern(Canvas(c, 256, 256)); S = pattern(Canvas(c))
+    if "belt" in gear: B.rect(0, 0, 1, 0.08, gear["belt"]); S.rect(0, 0, 1, 0.08, gear["belt"])
+    torso = {"front": imat("shirtF", F.image("shirtF")), "back": imat("shirtB", B.image("shirtB")), "left": imat("shirtS", S.image("shirtS")),
+             "top": cmat(c), "bottom": cmat(spec["outfit"]["legs"]["color"])}; torso["right"] = torso["left"]
+    sl = spec["outfit"].get("sleeves", {}); slen = min(sl.get("length", 1.0), 0.86); scol = sl.get("color", c)
+    A = Canvas(hand_skin); A.rect(0, 1 - slen, 1, 1, scol)
+    if kind == "stripes":
+        n = o.get("bands", 6)
+        for k in range(1, n, 2): A.put((A.Y > 1 - slen) & (A.Y > k / n) & (A.Y < (k + 1) / n), c2)
+    if kind == "jacket": A.rect(0, 1 - slen, 1, 1 - slen + 0.06, o.get("trim", c))
+    if kind == "sweater": A.rect(0, 1 - slen, 1, 1 - slen + 0.07, c2)
+    am = imat("sleeve", A.image("sleeve"))
+    arm = {k: am for k in ("front", "back", "left", "right")}; arm["top"] = cmat(scol); arm["bottom"] = cmat(hand_skin)
+    return torso, arm
+
+def pants(spec, skin):
+    L = spec["outfit"]["legs"]; c, style, shoe = L["color"], L.get("style", "pants"), L.get("shoes", "#222222")
+    def side(k):
+        cv = Canvas(c)
+        if style == "shorts": cv.rect(0, 0, 1, 0.5, skin)
+        if style == "skirt": cv.rect(0, 0, 1, 0.45, AV.mix_hex(skin, "#ffffff", 0.15)); cv.rect(0, 0.45, 1, 0.5, AV.mix_hex(c, "#ffffff", 0.25))
+        if style == "cargo" and k in ("left", "right"): cv.rect(0.2, 0.45, 0.8, 0.65, AV.mix_hex(c, "#000000", 0.2))
+        if style == "cargo" and k == "front": cv.rect(0.15, 0.42, 0.85, 0.47, AV.mix_hex(c, "#000000", 0.15))
+        top = {"hightop": 0.28, "sneaker": 0.16, "flat": 0.1, "loafer": 0.12}.get(L.get("shoeStyle"), 0.14)
+        cv.rect(0, 0, 1, top, shoe)
+        if L.get("shoeStyle") in ("sneaker", "hightop"):
+            cv.rect(0, 0, 1, 0.035, "#e8e6e0" if shoe != "#f4f2ee" else "#a8a8b0")
+            if k == "front":
+                for yy in (top - 0.05, top - 0.09): cv.rect(0.35, yy, 0.65, yy + 0.015, "#888890")
+        return imat("pants" + k, cv.image("pants" + k))
+    m = {k: side(k) for k in ("front", "back", "left", "right")}; m["top"] = cmat(c); m["bottom"] = cmat(shoe); return m
+
+# ------------------------------------------------------------------ head: the classic round head with a face decal projected on the front
+def head(spec, face, skin, blue_nose, hc, parent):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.6 * U, depth=1.2 * U, location=(0, 0, hc)); o = bpy.context.object; o.name = "head"
+    bv = o.modifiers.new("round", "BEVEL"); bv.width = 0.24 * U; bv.segments = 6; bv.limit_method = "ANGLE"
+    bpy.ops.object.shade_smooth()
+    img = AV.face_image(face, spec, blue_nose)
+    m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.42
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.vector_type = "POINT"
+    mp.inputs["Scale"].default_value = (1 / (1.4 * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
+    # the decal spans 1.4 studs: Roblox-sized eyes and mouth
+    tx = N.new("ShaderNodeTexImage"); tx.image = img; tx.extension = "CLIP"
+    sx = N.new("ShaderNodeSeparateXYZ"); lt = N.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0
+    mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = list(W.hexc(skin)) + [1]
+    Ln.new(tc.outputs["Object"], mp.inputs["Vector"]); Ln.new(mp.outputs["Vector"], tx.inputs["Vector"]); Ln.new(tc.outputs["Object"], sx.inputs[0])
+    Ln.new(sx.outputs["Y"], lt.inputs[0]); Ln.new(lt.outputs[0], mu.inputs[0]); Ln.new(tx.outputs["Alpha"], mu.inputs[1])
+    Ln.new(mu.outputs[0], mx.inputs[0]); Ln.new(tx.outputs["Color"], mx.inputs[7]); Ln.new(mx.outputs[2], b.inputs["Base Color"])
+    o.data.materials.append(m); return W._link_parent(o, parent)
+
+def hair(style, col, hat, hc, gear, parent):
+    z = hc
+    if style == "capBack":
+        sph("hair", 0.62 * U, (1.02, 1.05, 0.62), (0, 0.1 * U, z + 0.05 * U), col, parent)
+        sph("cap", 0.64 * U, (1, 1, 0.6), (0, 0.04 * U, z + 0.28 * U), hat, parent)
+        sph("brim", 0.42 * U, (1, 0.85, 0.12), (0, 0.62 * U, z + 0.3 * U), hat, parent)
+        if "goggles" in gear:
+            for s in (-1, 1): sph("goggle", 0.17 * U, (1, 0.5, 1), (s * 0.24 * U, -0.6 * U, z + 0.48 * U), gear["goggles"], parent)
+            sph("strap", 0.645 * U, (1, 1, 0.08), (0, 0.04 * U, z + 0.48 * U), "#3a3030", parent)
+    elif style == "wispyBun":
+        sph("hair", 0.65 * U, (1, 1, 0.62), (0, 0.08 * U, z + 0.24 * U), col, parent)
+        sph("bun", 0.3 * U, (1, 1, 0.9), (0, 0.45 * U, z + 0.62 * U), col, parent)
+        for s in (-1, 1): sph("puff", 0.22 * U, (0.8, 1, 1.1), (s * 0.56 * U, 0.15 * U, z + 0.05 * U), col, parent)
+    elif style == "slickBack":
+        sph("hair", 0.65 * U, (1, 1.08, 0.55), (0, 0.12 * U, z + 0.28 * U), col, parent)
+        sph("back", 0.6 * U, (1.02, 0.7, 1), (0, 0.22 * U, z + 0.02 * U), col, parent)
+        sph("swoop", 0.4 * U, (1.2, 0.7, 0.45), (0.1 * U, -0.32 * U, z + 0.5 * U), col, parent)
+    elif style == "animeMessy":
+        sph("hair", 0.66 * U, (1, 1, 0.62), (0, 0.06 * U, z + 0.26 * U), col, parent)
+        for k in range(9):
+            a = k / 9 * 2 * math.pi; x, y = math.sin(a), -math.cos(a)
+            cone("spike", 0.2 * U, 0.55 * U, (x * 0.42 * U, y * 0.42 * U + 0.05 * U, z + 0.55 * U), (y * -0.9, x * 0.9, 0), col, parent)
+        sph("fringe", 0.5 * U, (1.1, 0.4, 0.35), (0, -0.42 * U, z + 0.45 * U), col, parent)
+    elif style == "bob":
+        sph("hair", 0.66 * U, (1, 1, 0.62), (0, 0.06 * U, z + 0.25 * U), col, parent)
+        sph("bob", 0.62 * U, (1.1, 0.95, 0.95), (0, 0.16 * U, z - 0.05 * U), col, parent)
+        sph("fringe", 0.5 * U, (1.15, 0.35, 0.3), (0, -0.44 * U, z + 0.42 * U), col, parent)
+
+# ------------------------------------------------------------------ the rig
+BUILDS = {   # studs: torso width/height, limb width, leg and arm length, head scale
+    "classic": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.0),
+    "bighead": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.45),
+    "slim":    dict(tw=1.7, th=2.0, lw=0.85, leg=2.5, arm=2.2, head=1.15),
+}
+def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", blue=None, seat_h=None, build="classic"):
+    spec = dict(spec, _key=key); blue = blue or {}; pz = POSES.get(pose, {}); bd = BUILDS[build] if isinstance(build, str) else build
+    def bv(part): v = blue.get(part, 0); return v if isinstance(v, (int, float)) else (v[-1]["v"] if v else 0)
+    skin = spec["skin"]
+    root = bpy.data.objects.new(key, None); bpy.context.scene.collection.objects.link(root)
+    def pivot(name, at, parent=None):
+        e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = at
+        return W._link_parent(e, parent or root)
+    torso_m, arm_m = shirt(spec, AV.mix_hex(skin, BLUE, bv("arms"))); leg_m = pants(spec, skin)
+    tw, th, lw, leg, arm = bd["tw"] * U, bd["th"] * U, bd["lw"] * U, bd["leg"] * U, bd["arm"] * U
+    hipZ = leg
+    for s, side in ((-1, "R"), (1, "L")):
+        hp = pivot("hip" + side, (s * tw / 4, 0, hipZ))
+        tbox("leg" + side, (tw / 2, U, leg), (s * tw / 4, 0, leg / 2), leg_m, hp)
+        hp.rotation_euler = (math.radians(pz.get("hips", (0, 0))[0 if s < 0 else 1]), 0, 0)
+    body = pivot("body", (0, 0, hipZ))
+    tbox("torso", (tw, U, th), (0, 0, hipZ + th / 2), torso_m, body)
+    for s, side in ((-1, "R"), (1, "L")):
+        ax = s * (tw + lw) / 2
+        ap = pivot("arm" + side, (ax, 0, hipZ + th - 0.25 * U), body)
+        tbox("arm" + side, (lw, lw, arm), (ax, 0, hipZ + th - arm / 2), arm_m, ap)
+        rx, ry = pz.get(side, (0, 0)); ap.rotation_euler = (math.radians(rx), math.radians(ry), 0)
+    hc = hipZ + th + 0.6 * U
+    hd = pivot("headpivot", (0, 0, hipZ + th), body)
+    head(spec, face, AV.mix_hex(skin, BLUE, bv("face")), bv("nose"), hc, hd)
+    if bv("ears") > 0.05:
+        for s in (-1, 1): sph("ear", 0.16 * U, (0.5, 0.8, 1), (s * 0.6 * U, 0.02 * U, hc), AV.mix_hex(skin, BLUE, bv("ears")), hd)
+    for s in (-1, 1):
+        if "earrings" in spec.get("jewelry", {}): sph("earring", 0.07 * U, (1, 1, 1), (s * 0.62 * U, -0.05 * U, hc - 0.32 * U), spec["jewelry"]["earrings"], hd)
+    hs = spec.get("hair", {}); hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
+    hx, hy, hz = pz.get("head", (0, 0, 0)); hd.rotation_euler = (math.radians(hx), math.radians(hy), math.radians(hz)); hd.scale = (bd["head"],) * 3
+    body.rotation_euler = (math.radians(-pz.get("lean", 0)), 0, 0)
+    z = loc[2]
+    if pz.get("sit"): z += (seat_h if seat_h is not None else 0.5) - hipZ + 0.5 * U
+    if pz.get("floor"): z += -hipZ + 0.5 * U
+    root.location = (loc[0], loc[1], z); root.rotation_euler = (0, 0, math.radians(yaw))
+    return root

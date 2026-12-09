@@ -173,5 +173,6 @@ fn.links.new(vol.outputs["Volume"], fn.nodes["Material Output"].inputs["Volume"]
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, LEN / 2, 20)); fb = bpy.context.object; fb.name = "haze"; fb.scale = (80, LEN + 60, 40); fb.data.materials.append(fog)
 sun = light("sun", "SUN", (0, 0, 30), hexc("#ffb27a"), 3.0, rot=(math.radians(76), 0, math.radians(-120))); sun.data.angle = math.radians(3)
 
-cam = camera((-0.6, -6.0, 1.1), (curve(LEN) * 0.5, LEN + 2, 16.5), lens=30)
-render(OUT, SCALE, cam)
+if __name__ == "__main__":   # run directly: render the preview views; imported: just build the set
+    cam = camera((-0.6, -6.0, 1.1), (curve(LEN) * 0.5, LEN + 2, 16.5), lens=30)
+    render(OUT, SCALE, cam)

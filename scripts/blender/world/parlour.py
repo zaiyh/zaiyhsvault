@@ -142,10 +142,11 @@ model("coffee_table_round_01", (0.25, 0.75, 0), height=0.4)                     
 for i, (fx_, fz, fs) in enumerate(((-1.6, 1.75, 0.45), (-1.0, 1.95, 0.3), (-2.1, 1.3, 0.32))):   # family photos on the window wall
     model("hanging_picture_frame_0%d" % (i % 3 + 1), (fx_, WY - 0.06, fz), height=fs)
 
-VIEW = sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "tv"
-VIEWS = {"tv": ((-1.3, -2.4, 1.45), (0.55, 2.6, 1.0), 24),          # chair, TV, the tower in the window
-         "bench": ((-1.0, -0.2, 1.5), (BX, 1.05, 0.95), 26),         # the narrator's workbench
-         "radio": ((0.9, 0.2, 2.15), (2.7, 2.35, 2.0), 30)}         # dresser, clock, wardrobe with the radio on top
-p_, a_, l_ = VIEWS[VIEW]
-cam = camera(p_, a_, lens=l_)
-render(OUT, SCALE, cam, exposure=0.0)
+if __name__ == "__main__":   # run directly: render the preview views; imported: just build the set
+    VIEW = sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "tv"
+    VIEWS = {"tv": ((-1.3, -2.4, 1.45), (0.55, 2.6, 1.0), 24),          # chair, TV, the tower in the window
+             "bench": ((-1.0, -0.2, 1.5), (BX, 1.05, 0.95), 26),         # the narrator's workbench
+             "radio": ((0.9, 0.2, 2.15), (2.7, 2.35, 2.0), 30)}         # dresser, clock, wardrobe with the radio on top
+    p_, a_, l_ = VIEWS[VIEW]
+    cam = camera(p_, a_, lens=l_)
+    render(OUT, SCALE, cam, exposure=0.0)

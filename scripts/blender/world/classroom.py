@@ -11,7 +11,7 @@ from wkit import *
 
 OUT, SCALE = args("out/blender/classroom.png")
 scn = scene(); rng = random.Random(31)
-VIEW = sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "room"
+VIEW = os.environ.get("SET_VIEW") or sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "room"
 RW, RD, RH = 9.0, 9.0, 3.4      # blackboard wall at +y, windows on the left (-x)
 
 M_WALL = tmat("green_wall", "painted_plaster_wall", 2.0, tint=hexc("#c4e0b4"), tint_amt=0.9)
@@ -189,8 +189,9 @@ light("fill", "AREA", (0.5, 0, RH - 0.1), hexc("#fff2dc"), 45 if VIEW != "hatch"
 if VIEW == "hatch": sun.data.energy = 0.6
 if VIEW == "hatch": light("dim", "AREA", (-2, -2, RH - 0.1), hexc("#ffe8c8"), 30, 3.0)   # the room falls quiet; the goo carries the light
 
-VIEWS = {"room": ((3.5, -4.0, 1.65), (-0.6, 3.6, 1.45), 20, 5.6),
-         "wall": ((0.6, -0.9, 1.6), (RX, 0.2, 1.9), 26, 4.0),
-         "hatch": ((1.85, 4.25, 1.6), (1.7, 3.3, 1.55), 22, 2.8)}
-p_, a_, l_, fs = VIEWS[VIEW]
-render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=0.0)
+if __name__ == "__main__":   # run directly: render the preview views; imported: just build the set
+    VIEWS = {"room": ((3.5, -4.0, 1.65), (-0.6, 3.6, 1.45), 20, 5.6),
+             "wall": ((0.6, -0.9, 1.6), (RX, 0.2, 1.9), 26, 4.0),
+             "hatch": ((1.85, 4.25, 1.6), (1.7, 3.3, 1.55), 22, 2.8)}
+    p_, a_, l_, fs = VIEWS[VIEW]
+    render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=0.0)

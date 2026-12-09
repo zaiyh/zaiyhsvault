@@ -84,7 +84,9 @@ def _plastic(name, f, size, tint, tint_amt):
     return m
 
 def _link_parent(o, parent):
-    if parent: o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
+    if parent:
+        bpy.context.view_layer.update()   # the parent's world matrix must be current, or the child is placed wrong
+        o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
     return o
 
 def box(name, size, loc, m, rot=(0, 0, 0), bevel=0.04, parent=None):

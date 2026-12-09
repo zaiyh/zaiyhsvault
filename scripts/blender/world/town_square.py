@@ -9,7 +9,7 @@ from wkit import *
 
 OUT, SCALE = args("out/blender/town_square.png")
 scn = scene(); rng = random.Random(11)
-VIEW = sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "wide"
+VIEW = os.environ.get("SET_VIEW") or sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "wide"
 
 M_COBBLE = tmat("cobbles", "cobblestone_floor_04", 1.4)
 M_HALL = mat("hall", hexc("#f4efe4"), 0.45, noise=0.06)   # clean white: too perfect, like a photo of a building
@@ -118,7 +118,8 @@ vol = fn.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Density"].default_
 fn.links.new(vol.outputs["Volume"], fn.nodes["Material Output"].inputs["Volume"])
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -15, 20)); fb = bpy.context.object; fb.scale = (100, 90, 40); fb.data.materials.append(fog)
 
-VIEWS = {"wide": ((5.0, -32.0, 1.8), (0, -4, 16), 20, 8.0),      # the whole hall over the square, banner and window
-         "stage": ((-2.6, -18.2, 1.5), (-1.2, SY - 0.6, 4.0), 24, 2.8)}   # low on the podium, banner towering behind
-p_, a_, l_, fs = VIEWS[VIEW]
-render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=-0.2)
+if __name__ == "__main__":   # run directly: render the preview views; imported: just build the set
+    VIEWS = {"wide": ((5.0, -32.0, 1.8), (0, -4, 16), 20, 8.0),      # the whole hall over the square, banner and window
+             "stage": ((-2.6, -18.2, 1.5), (-1.2, SY - 0.6, 4.0), 24, 2.8)}   # low on the podium, banner towering behind
+    p_, a_, l_, fs = VIEWS[VIEW]
+    render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=-0.2)

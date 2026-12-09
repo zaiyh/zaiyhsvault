@@ -10,7 +10,7 @@ from wkit import *
 
 OUT, SCALE = args("out/blender/office.png")
 scn = scene(); rng = random.Random(21)
-VIEW = sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "desk"
+VIEW = os.environ.get("SET_VIEW") or sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "desk"
 RW, RD, RH = 8.0, 7.0, 3.6      # window wall at +y, behind his desk
 
 M_WALL = tmat("navy_wall", "painted_plaster_wall", 2.0, tint=hexc("#3a5ab0"), tint_amt=0.95)
@@ -120,7 +120,8 @@ world = bpy.data.worlds.new("night"); scn.world = world; world.use_nodes = True
 world.node_tree.nodes["Background"].inputs["Color"].default_value = list(hexc("#141a3a")) + [1]
 world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
 
-VIEWS = {"desk": ((0.4, -3.0, 1.45), (0, DY + 0.6, 1.25), 22, 4.0),        # visitor's view: TV back, desk, his chair, the window
-         "tvback": ((0.35, DY - 0.9, 1.05), (0, DY + 0.1, 1.05), 35, 2.0)}  # the bare back of his TV, no sticker
-p_, a_, l_, fs = VIEWS[VIEW]
-render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=0.0)
+if __name__ == "__main__":   # run directly: render the preview views; imported: just build the set
+    VIEWS = {"desk": ((0.4, -3.0, 1.45), (0, DY + 0.6, 1.25), 22, 4.0),        # visitor's view: TV back, desk, his chair, the window
+             "tvback": ((0.35, DY - 0.9, 1.05), (0, DY + 0.1, 1.05), 35, 2.0)}  # the bare back of his TV, no sticker
+    p_, a_, l_, fs = VIEWS[VIEW]
+    render(OUT, SCALE, camera(p_, a_, lens=l_, fstop=fs), exposure=0.0)
