@@ -42,7 +42,7 @@ light("shop_glow", "AREA", (0, -4.5, 2.0), hexc("#ffb050"), 260, 6.0, (math.radi
 for (x, y) in ((-7, -5.0), (7, -5.0)): model("street_lamp_01", (x, y, 0), height=4.2); light("lamp", "POINT", (x, y - 0.3, 3.9), hexc("#ffc880"), 90, 0.3)
 house(-13, 0.5, 7, 6, 6.5, "#9aa8c0", rng, lit=0.1, name="row_w")   # Market Row asleep on either side
 house(13, 0.5, 7, 6, 5.5, "#c8a8a0", rng, lit=0.15, name="row_e")
-box("road", (90, 5.0, 0.03), (0, -7.5, 0.0), mat("broad", hexc("#c4cedc"), 0.6), bevel=0)
+box("road", (90, 5.0, 0.03), (0, -7.5, 0.0), SNOW, bevel=0)
 for (x, w) in ((-5, 2.0), (5.5, 2.6), (-10, 1.6)): bank(x, -4.9, w, 0.8, 0.6, rng)
 
 # ------------------------------------------------------------------ the back lane (y > 3): back door, bins, crates, the trail's end
@@ -63,6 +63,8 @@ for k in range(3): box("flour_sack", (0.5, 0.35, 0.6), (3.0 + k * 0.1, 4.6 + k *
 prints([(-14, 7.5), (-4, 6.0), (BACK[0] - 0.1, BACK[1] + 0.8)], stride=1.0, glow=1.0, light_every=3)
 prints([(BACK[0] + 0.25, BACK[1] + 0.8), (-4, 6.4), (-14, 8.0)], stride=1.0, glow=0.9, light_every=4)
 flakes(0, 4, 20, 14, 6, 250, rng)
+for bx in range(-40, 41, 6):   # ploughed berms along both kerbs
+    for by in (-5.1, -9.9): bank(bx + rng.uniform(-1, 1), by, rng.uniform(3.5, 5.5), 0.7, rng.uniform(0.35, 0.6), rng)
 prints([(-20, -9.0), (20, -8.6)], stride=0.5, glow=0.15, star=False); prints([(18, -6.2), (-2, -5.6), (-20, -6.0)], stride=0.45, glow=0.3, star=False)   # the town's old trails on Market Row
 
 # ------------------------------------------------------------------ inside (x = 40; no front wall, cameras look toward +y)

@@ -11,10 +11,11 @@ def snow_ground(x, y, w, d, z=0.0):
     box("snow_ground", (w, d, 0.2), (x, y, z - 0.1), SNOW, bevel=0)
 
 def bank(x, y, w, d, h, rng):
-    """a blocky snow bank: a few stacked, slightly turned slabs"""
+    """a blocky snow bank: a few stacked, slightly turned, soft-edged slabs"""
+    h, d = h * 1.4, d * 1.3   # zaiyh: "not enough snow": banks are fuller
     for k in range(3):
         box("bank", (w * (1 - 0.22 * k), d * (1 - 0.2 * k), h / 3), (x + rng.uniform(-0.1, 0.1), y, h / 6 + k * h / 3),
-            SNOW if k % 2 == 0 else SNOW_SH, rot=(0, 0, math.radians(rng.uniform(-4, 4))), bevel=0.05)
+            SNOW, rot=(0, 0, math.radians(rng.uniform(-4, 4))), bevel=min(h / 3, d) * 0.45)   # soft heaps; hard slabs read as steps
 
 _PM = {}
 def _print_mat(glow):
@@ -61,7 +62,10 @@ def fence(x0, x1, y, h=0.9, col="#6a4a34"):
     for k in range(n + 1):
         x = x0 + (x1 - x0) * k / n; box("picket", (0.12, 0.06, h), (x, y, h / 2), m, bevel=0.01)
         box("picket_snow", (0.14, 0.09, 0.05), (x, y, h + 0.02), SNOW, bevel=0.01)
-    for z in (h * 0.3, h * 0.75): box("rail", (abs(x1 - x0), 0.05, 0.08), ((x0 + x1) / 2, y + 0.05, z), m, bevel=0)
+    for z in (h * 0.3, h * 0.75):
+        box("rail", (abs(x1 - x0), 0.05, 0.08), ((x0 + x1) / 2, y + 0.05, z), m, bevel=0)
+        box("rail_snow", (abs(x1 - x0), 0.08, 0.04), ((x0 + x1) / 2, y + 0.05, z + 0.06), SNOW, bevel=0)
+    box("fence_drift", (abs(x1 - x0), 0.6, 0.3), ((x0 + x1) / 2, y, 0.08), SNOW, bevel=0.1)
 
 def sign(body, loc, w, h, board="#2a3a5a", ink="#f4ecd8", rot_z=0.0, size=None, lit=0.0):
     """a shop or building sign: a board with raised letters, facing -y (turned by rot_z)"""
@@ -83,7 +87,12 @@ def house(x, y, w, d, H, wall, rng, door="#3a5a8a", lit=0.6, rot_z=0.0, name="ho
         for s in (-1, 1): box("hlap", (0.03, d + 0.02, 0.05), (s * (w / 2 + 0.01), 0, z), lap, bevel=0, **P)
     for s in (-1, 1): box("hcorner", (0.16, 0.16, H), (s * w / 2, -d / 2, H / 2), mat("hcorner", hexc("#f2efe6"), 0.6), bevel=0.01, **P)
     prism("hroof", w + 0.6, d + 0.6, 2.2, (0, 0, H), tmat("hr" + name, "roof_slates_02", 2.0), rot_z=math.radians(90), parent=root)
-    prism("hroof_snow", w + 0.7, d + 0.7, 2.25, (0, 0, H + 0.12), SNOW, rot_z=math.radians(90), parent=root)
+    prism("hroof_snow", w + 0.8, d + 0.8, 2.4, (0, 0, H + 0.22), SNOW, rot_z=math.radians(90), parent=root)   # a deep snow load
+    for k in range(int(w / 1.2)):   # drifts piled against the front wall, lumpy, left clear at the door
+        dx_ = -w / 2 + 0.6 + k * 1.2
+        if abs(dx_ - (-w / 2 + 0.5 * w / max(1, int(w // 2.2)))) > 1.0:
+            box("hdrift", (1.3, 0.7, rng.uniform(0.35, 0.6)), (dx_, -d / 2 - 0.3, 0.15), SNOW, rot=(math.radians(-8), 0, math.radians(rng.uniform(-5, 5))), bevel=0.12, **P)
+    for s in (-1, 1): box("hdrift_side", (0.7, d, 0.45), (s * (w / 2 + 0.25), 0, 0.12), SNOW, rot=(0, math.radians(8 * s), 0), bevel=0.12, **P)
     ice = mat("ice", hexc("#cfe6ff"), 0.1)
     for k in range(int(w / 0.5)):
         L = rng.uniform(0.1, 0.45); box("icicle", (0.06, 0.06, L), (-w / 2 + 0.25 + k * 0.5, -d / 2 - 0.3, H - L / 2 + 0.05), ice, bevel=0.01, **P)
@@ -130,8 +139,8 @@ def fog(color, density, centre=(0, -10, 10), size=(120, 120, 30)):
 def flakes(x, y, w, d, h, n, rng):
     """falling snow caught mid-air: small bright flecks spread through the frame's depth"""
     m = mat("flake", hexc("#ffffff"), 0.4, emit=hexc("#eaf4ff"), strength=1.5)
-    for _ in range(n):
-        box("flake", (0.022, 0.022, 0.022), (x + rng.uniform(-w / 2, w / 2), y + rng.uniform(-d / 2, d / 2), rng.uniform(0.2, h)), m, bevel=0)
+    for _ in range(int(n * 2.5)):   # zaiyh: more snow falling
+        box("flake", (0.035, 0.035, 0.035), (x + rng.uniform(-w / 2, w / 2), y + rng.uniform(-d / 2, d / 2), rng.uniform(0.2, h)), m, bevel=0)
 
 def loaf(x, y, z, rot=0.0):
     """a blocky loaf of bread, golden crust, three scores on top"""

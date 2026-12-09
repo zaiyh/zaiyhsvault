@@ -39,11 +39,11 @@ prints([(-12, -6), (-6, -3.2), (BENCH[0] + 0.6, BENCH[1] - 0.6)], stride=0.45, g
 prints([(1.5, 14), (1.6, 0.4), (-2.6, -2.6)], stride=0.42, glow=0.35, star=False)                     # Hugo's, up his lane
 flakes(0, 2, 18, 14, 6, 200, rng)
 
-sky("#6e80a6", "#f4d4b0", 1.0, mid="#c8c4d0")                   # late afternoon: the sun low behind the pines
-sun = light("sun", "SUN", (0, 0, 30), hexc("#ffd4a0"), 2.8, rot=(math.radians(74), 0, math.radians(200))); sun.data.angle = math.radians(2)   # backlight: long shadows toward us
+sky("#5a70a0", "#ffcc98", 0.6, mid="#d8b8b8")                   # late afternoon: the sun low behind the pines
+sun = light("sun", "SUN", (0, 0, 30), hexc("#ffc488"), 4.5, rot=(math.radians(72), 0, math.radians(200))); sun.data.angle = math.radians(2)   # backlight: long shadows toward us
 light("blue_fill", "SUN", (0, 0, 30), hexc("#8aa8e8"), 0.7, rot=(math.radians(35), 0, math.radians(20)))
 backdrop("#d8d0d4", rng, centre=(0, 8), r0=34)
-fog("#b8c4d4", 0.01, centre=(0, 10, 10), size=(100, 100, 25))
+fog("#e0c8b8", 0.0035, centre=(0, 10, 10), size=(100, 100, 25))
 
 SPOTS = {"bench": BENCH, "lane": (1.5, 1.0)}
 if __name__ == "__main__":

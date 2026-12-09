@@ -11,9 +11,9 @@ from snowkit import *   # after scene(): its materials must survive the reset
 VIEW = os.environ.get("SET_VIEW") or (sys.argv[sys.argv.index("--") + 3] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 3 else "wide")
 
 snow_ground(0, -10, 120, 90)
-box("road", (120, 5.0, 0.04), (0, -7.5, 0.0), mat("road_snow", hexc("#c4cedc"), 0.6), bevel=0)   # trodden, greyer
+box("road", (120, 5.0, 0.04), (0, -7.5, 0.0), SNOW, bevel=0)   # trodden, greyer
 for k in range(24): box("rut", (4.5, 0.25, 0.03), (-55 + k * 4.8, -7.0 + (k % 2) * 1.0, 0.02), SNOW_SH, bevel=0)
-box("pavement", (120, 1.8, 0.08), (0, -4.3, 0.04), tmat("pave", "worn_brick_path", 1.2, tint=hexc("#b8c0cc"), tint_amt=0.5), bevel=0)   # shovelled clean
+box("pavement", (120, 1.8, 0.08), (0, -4.3, 0.04), tmat("pave", "worn_brick_path", 1.2, tint=hexc("#e4eaf2"), tint_amt=0.75), bevel=0)   # shovelled, already dusted again
 
 # ------------------------------------------------------------------ our house (front at y = 0), Lund's next door
 _, DOOR = house(0, 3.0, 6.5, 6.0, 4.4, "#e8c890", rng, door="#3a6ec8", lit=0.7, name="ours")
@@ -46,13 +46,15 @@ prints([(-25, -6.5), (-4.0, -5.0), (DOOR[0] - 0.4, -1.8), (DOOR[0] - 0.3, -0.6)]
 prints([(-30, -8.5), (30, -8.2)], stride=0.55, glow=0.2, star=False)
 prints([(30, -6.6), (-30, -6.9)], stride=0.4, glow=0.05, star=False)
 flakes(0, -8, 30, 20, 7, 400, rng)
+for bx in range(-40, 41, 6):   # ploughed berms along both kerbs
+    for by in (-5.1, -9.9): bank(bx + rng.uniform(-1, 1), by, rng.uniform(3.5, 5.5), 0.7, rng.uniform(0.35, 0.6), rng)
 
 # ------------------------------------------------------------------ blue dawn
-sky("#1c2a5c", "#ffc4a0", 0.9, mid="#d88ea8")                     # deep blue overhead, a pink-gold band where the sun is coming up
-sun = light("sun", "SUN", (0, 0, 30), hexc("#ffb88a"), 2.6, rot=(math.radians(68), 0, math.radians(-60))); sun.data.angle = math.radians(2)   # low warm key: long, crisp shadows
+sky("#1c2a5c", "#ffc4a0", 0.55, mid="#d88ea8")                     # deep blue overhead, a pink-gold band where the sun is coming up
+sun = light("sun", "SUN", (0, 0, 30), hexc("#ffb07a"), 4.2, rot=(math.radians(68), 0, math.radians(-60))); sun.data.angle = math.radians(2)   # low warm key: long, crisp shadows
 light("blue_fill", "SUN", (0, 0, 30), hexc("#7a9cff"), 0.55, rot=(math.radians(30), 0, math.radians(150)))   # cold sky fill: the shadows stay blue
 backdrop("#c8acc4", rng, centre=(0, -5), r0=38)
-fog("#a8bce0", 0.006)
+fog("#b8a8d0", 0.0035)
 
 STAGE_SPOTS = {"porch": DOOR, "lund_gate": LUND}
 if __name__ == "__main__":

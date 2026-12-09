@@ -1,6 +1,9 @@
 # snow-footprints: decisions
 
 ## Stage 4 (2026-12-09, awaiting zaiyh's approval)
+- **Stage 4 approved 2026-12-09.** Outdoor sets after zaiyh's notes: a fading backdrop (snowkit.backdrop), warmer
+  stronger sun with thin haze, and much more snow (2.5x flakes, deep roof load, wall and fence drifts, kerb berms,
+  snow-covered streets). Outdoor renders take 4-5 min each at 40 samples.
 - **Narrator = zaiyh's main character** (rig "Me", assets/main_character/): his hair is fixed; for this video he wears
   the blue knit sweater, jeans and new brown boots (clothes and faces change per video, zaiyh).
 - Cast: me, mum, mum_flour (dawn plant shot), hugo, pike, hale, lund, mayor. All `build: story`, hair from the hair

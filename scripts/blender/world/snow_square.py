@@ -14,7 +14,7 @@ LIGHT = os.environ.get("SET_LIGHT", "noon")
 
 snow_ground(0, 0, 120, 120)
 box("trampled", (22, 18, 0.02), (0, -2, 0.0), mat("tramp", hexc("#d0d8e4"), 0.65), bevel=0)
-box("square_paving", (8, 8, 0.05), (0, 4, 0.02), tmat("sq_pave", "cobblestone_floor_04", 1.4, tint=hexc("#b8b0a8"), tint_amt=0.4), bevel=0)   # shovelled round the clock
+box("square_paving", (8, 8, 0.05), (0, 4, 0.02), tmat("sq_pave", "cobblestone_floor_04", 1.4, tint=hexc("#e4e8ee"), tint_amt=0.7), bevel=0)   # shovelled round the clock, dusted again
 # ------------------------------------------------------------------ the clock column (a landmark at the centre)
 box("clock_base", (1.4, 1.4, 0.6), (0, 4, 0.3), mat("stone", hexc("#9a948c"), 0.7))
 cyl("clock_post", 0.18, 3.6, (0, 4, 2.4), mat("iron", hexc("#2a3a34"), 0.4), verts=12)
@@ -69,15 +69,15 @@ box("tape", (0.06, 1.0, 0.01), (LINE[0] + 0.5, LINE[1] - 1.5, 0.02), mat("tape_y
 prints([(LINE[0] + 0.9, LINE[1] - 3.4), (LINE[0] + 0.9, LINE[1] + 3.4)], stride=1.0, glow=0.0)   # the old metre-long trail
 
 if LIGHT == "sunrise":   # the coda: warm, low, golden-pink
-    sky("#5a78c0", "#ffc890", 1.1, mid="#f0a8a0")
+    sky("#5a78c0", "#ffc890", 0.7, mid="#f0a8a0")
     sun = light("sun", "SUN", (0, 0, 30), hexc("#ffb070"), 3.5, rot=(math.radians(76), 0, math.radians(-120)))
     light("blue_fill", "SUN", (0, 0, 30), hexc("#8aa0e8"), 0.5, rot=(math.radians(35), 0, math.radians(60)))
-    fog("#ffd0a8", 0.006); HAZE = "#f0c8b8"
+    fog("#ffd0a8", 0.0035); HAZE = "#f0c8b8"
 else:                    # cold noon, sun breaking through: crisp shadows, the whole town watching
-    sky("#7486a8", "#dcdce2", 1.0, mid="#b8c2d0")
-    sun = light("sun", "SUN", (0, 0, 30), hexc("#fff0dc"), 2.8, rot=(math.radians(48), 0, math.radians(35))); sun.data.angle = math.radians(2)
+    sky("#5c74a4", "#dcdce4", 0.6, mid="#a8b8d0")
+    sun = light("sun", "SUN", (0, 0, 30), hexc("#fff0d8"), 4.2, rot=(math.radians(48), 0, math.radians(35))); sun.data.angle = math.radians(2)
     light("blue_fill", "SUN", (0, 0, 30), hexc("#8aa8e8"), 0.6, rot=(math.radians(40), 0, math.radians(215)))
-    fog("#c4ccd8", 0.008); HAZE = "#cfd4dc"
+    fog("#c4ccd8", 0.0035); HAZE = "#cfd4dc"
 backdrop(HAZE, rng, centre=(0, 2), r0=36)
 flakes(0, 0, 24, 20, 7, 300, rng)
 
