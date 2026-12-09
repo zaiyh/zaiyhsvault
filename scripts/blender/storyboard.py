@@ -1,4 +1,4 @@
-﻿"""Blender storyboard: one frame per shot of a project's story.json, staged in the Blender sets with the R6 cast.
+"""Blender storyboard: one frame per shot of a project's story.json, staged in the Blender sets with the R6 cast.
 Run once per set (the set is built once, then each shot's actors and camera are swapped in):
   blender -b -P scripts/blender/storyboard.py -- <outdir> <scale%> <project dir> <set> [hatch]
 Frames are written as <outdir>/<shot number 001..>.png. What a shot shows comes from story.json (set, actors, clip -> pose,
@@ -64,8 +64,13 @@ def actors_of(shot):
 
 # ------------------------------------------------------------------ extras: story.json's crowds, restaged per Blender set
 import random
-MOOD_FACES = {"calm": ["neutralTalk", "dotSmile", "hopeful", "thinking", "relieved"], "cheer": ["grin", "laugh", "bigHappy", "excited", "proud"],
-              "worried": ["worried", "nervous", "awkward", "confused", "suspicious"], "stunned": ["shocked", "surprised", "hollowShock", "panicked", "terrified"]}
+# a wide pool per mood, dealt out without repeats in a shot, and about 2 in 5 extras wear the classic (comic) decals
+MOOD_FACES = {"calm": ["neutralTalk", "dotSmile", "hopeful", "thinking", "relieved", "smug", "mouthSmall", "blank", "deadpan", "touched",
+                       "cheeky", "wink", "sweatSmile", "proud"],
+              "cheer": ["grin", "laugh", "bigHappy", "excited", "proud", "happyArcs", "starstruck", "triumphant", "cheeky", "wink", "inLove", "dotSmile"],
+              "worried": ["worried", "nervous", "awkward", "confused", "suspicious", "sweatSmile", "embarrassed", "gloomy", "pout", "mouthSmall"],
+              "stunned": ["shocked", "surprised", "hollowShock", "panicked", "terrified", "confused", "nervous"]}
+NO_EXTRAS = {"04_blueberry"}   # zaiyh: Otto showing off the liar turning into a blueberry needs nobody else in the frame
 SKINS = ["#f0d2b4", "#e0b48c", "#c08a64", "#8d5a3c", "#5e3a26", "#f5dcc8", "#d6a07a"]
 CLOTH = ["#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#16a085", "#8e44ad", "#d35400", "#7f8c8d", "#ecf0f1", "#2c3e50", "#a0522d", "#e8a0b4"]   # no saturated blue: it is the mayor's
 HAIRS = ["slickBack", "animeMessy", "bob", "wispyBun", "capBack"]
@@ -108,9 +113,15 @@ def extra_spots(shot, taken, rng):
     return [(p, mood) for p in spots[:min(n, 26)]]
 
 def extras(shot, acs):
-    rng = random.Random(shot["id"]); out = []
+    if shot["id"] in NO_EXTRAS: return []
+    rng = random.Random(shot["id"]); out = []; deck = []
     for k, ((x, y, z, look, seat, pose), mood) in enumerate(extra_spots(shot, [a["loc"] for a in acs], rng)):
-        out.append(r6.avatar(f"extra{k}", extra_spec(rng), (x, y, z), face_to((x, y), look), pose, rng.choice(MOOD_FACES.get(mood, MOOD_FACES["calm"])), {}, seat_h=seat))
+        if not deck: deck = list(MOOD_FACES.get(mood, MOOD_FACES["calm"])); rng.shuffle(deck)
+        face, spec, name = deck.pop(), extra_spec(rng), f"extra{k}"
+        if rng.random() < 0.4: spec["faceSet"] = "comic"
+        cast[name] = spec                      # render_video.py reads the face set from here for talking and blinking
+        r = r6.avatar(name, spec, (x, y, z), face_to((x, y), look), pose, face, {}, seat_h=seat)
+        r["face"], r["pose"] = face, pose; out.append(r)
     return out
 
 def head_pos(root):

@@ -321,6 +321,38 @@ def berry_person(st, f0, n):
         if SB.clear(aim, p, own): break
     st.update(p=p, aim=aim, lens=22, fstop=4.0)
 
+def animate_extra(root, pose, f0, n, rng):
+    """background people never freeze (zaiyh: 'look more natural'): walkers walk across the ground with a bob and swing,
+    standers shift their weight and glance around, sitters turn their heads, the cheering crowd waves"""
+    pv = pivots(root); base = {k: tuple(o.rotation_euler) for k, o in pv.items()}; ph = rng.uniform(0, 6.3)
+    def add(k, lf, dx=0.0, dy=0.0, dz=0.0):
+        if k in pv: b = base[k]; key_rot(pv[k], f0 + lf, (b[0] + dx, b[1] + dy, b[2] + dz))
+    glances = [(g, math.radians(rng.uniform(-28, 28))) for g in sorted(rng.sample(range(0, max(1, n)), min(2, n)))]   # head turns
+    def head_yaw(lf):   # hold, turn over 6 frames, hold
+        yaw, last = 0.0, 0.0
+        for g, tgt in glances:
+            if lf >= g: u = min(1.0, (lf - g) / 6); u = u * u * (3 - 2 * u); yaw = last + (tgt - last) * u; last = tgt
+        return yaw
+    if pose == "walk":
+        yaw = root.rotation_euler.z; fwd = V((math.sin(yaw), -math.cos(yaw), 0)); start = root.location.copy()
+        speed = rng.uniform(0.028, 0.042); period = rng.uniform(15, 18)
+        for lf in range(n):
+            s = math.sin(lf / period * 2 * math.pi + ph)
+            root.location = start + fwd * speed * lf + V((0, 0, 0.018 * abs(s))); root.keyframe_insert("location", frame=f0 + lf)
+            for k, m in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)): add(k, lf, dx=s * math.radians(26) * m)
+            add("headpivot", lf, dz=head_yaw(lf) * 0.5)
+        return
+    for lf in range(n):
+        sway = math.sin(lf / 45 * 2 * math.pi + ph)
+        if pose == "sit":
+            add("body", lf, dx=math.radians(1.2) * sway); add("headpivot", lf, dz=head_yaw(lf), dx=math.radians(2) * sway)
+        elif pose in ("wave", "pointUp"):
+            w = math.sin(lf / 9 * 2 * math.pi + ph)
+            add("armR", lf, dy=math.radians(14) * w); add("body", lf, dy=math.radians(1.5) * sway); add("headpivot", lf, dz=head_yaw(lf) * 0.4)
+        else:   # standing: weight shift, a little arm drift, a glance or two
+            add("body", lf, dy=math.radians(1.6) * sway); add("armR", lf, dx=math.radians(3) * sway); add("armL", lf, dx=-math.radians(3) * sway)
+            add("headpivot", lf, dz=head_yaw(lf))
+
 # ------------------------------------------------------------------ the TV: the mayor live, rendered per frame in a studio
 FEED = os.path.abspath(OUT) + "_tv"
 def anim_feed(i, fs, f0, n):
@@ -469,9 +501,10 @@ def main():
             fa = fin_actors.get(ac["key"]); face_plan(root, ac["key"], fa, f0, n, ac["face"])
             animate_pose(root, fa, f0, n, ac["pose"], ac["seat"] is not None)
             animate_blue(root, ac["key"], (fa or {}).get("blue"), f0, n); animate_walk(root, fa, f0, n)
-        for root in st["crowd"]:   # extras keep their mood face and blink
+        for k, root in enumerate(st["crowd"]):   # extras keep their own mood face, blink, and move like people
             node, _ = face_node(root)
-            if node and node.image: face_plan(root, root.name, None, f0, n, os.path.splitext(os.path.basename(node.image.filepath))[0])
+            if node and node.image: face_plan(root, root.name.split(".")[0], None, f0, n, root.get("face") or "neutralTalk")
+            animate_extra(root, root.get("pose", "stand"), f0, n, random.Random(f"{shot['id']}{k}"))
         if has_berry(shot) and st["made"]: berry_person(st, f0, n)
         for ac, root in zip(st["acs"], st["made"]):   # sparkles where the blue starts to spread
             for lf, part in blue_events((fin_actors.get(ac["key"]) or {}).get("blue")):
