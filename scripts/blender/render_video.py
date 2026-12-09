@@ -236,6 +236,12 @@ def ambient_fx(i, st, f0, n):
             o.location = mid + V((0.015 * lf * dist / 30, 0.0, 0.008 * math.sin(lf / 20) * dist)); o.rotation_euler = (0, 0, lf * 0.002)
             o.keyframe_insert("location", frame=f0 + lf); o.keyframe_insert("rotation_euler", frame=f0 + lf)
         objs.append(o)
+    elif SB.SET.startswith("snow"):   # winter outside: snow falling past the lens (the set's own flakes hang still), no leaves or fireflies
+        o = specks("snowfall", 110, V((1.3, 1.3, 1.2)) * dist, 0.004 * dist, glow("snowfall", "#f4f8ff", 1.5), mid, f"sn{i}")
+        for lf in range(n):
+            o.location = mid + V((0.05 * math.sin(lf / 15) * dist, 0, 0.4 * dist - 0.007 * dist * lf))
+            o.keyframe_insert("location", frame=f0 + lf)
+        objs.append(o)
     elif look.startswith("NIGHT"):
         o = specks("fireflies", 40, V((1.2, 1.2, 0.6)) * dist, 0.006 * dist, glow("firefly", "#d8ff8a", 9.0), mid, f"ff{i}")
         for lf in range(n):
@@ -396,7 +402,8 @@ def ease(kind, t):
     if kind == "inout": return 0.5 - 0.5 * math.cos(math.pi * t)
     return t
 
-TROUBLE = set(range(22, 63)) | set(range(74, 81))      # from the blue drop to 'my school', and the debate: Dutch angles
+# liars-blue only: from the blue drop to 'my school', and the debate get Dutch angles (shot numbers are per project)
+TROUBLE = set(range(22, 63)) | set(range(74, 81)) if PROJ.replace("\\", "/").rstrip("/").endswith("liars-blue") else set()
 OVERRIDE = {   # the reveal sequence and the ending, as zaiyh listed them (notes.md, stage 5 must-haves)
     "04_blueberry": dict(move="pull", k=0.3, ease="glide"),       # starts tight, widens as the liar puffs into a berry
     "55_hatch": dict(move="dolly", k=0.7, ease="inout"),          # slow push in, the class noise fades

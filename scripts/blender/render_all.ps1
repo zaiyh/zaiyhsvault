@@ -14,6 +14,7 @@ New-Item -ItemType Directory -Force $frames, out/logs | Out-Null
 $env:RV_SAMPLES = "$Samples"; $env:RV_ONLY = $Shots; $env:RV_STILLS = ""
 $t0 = Get-Date
 foreach ($s in $Sets) {
+  $env:SET_LIGHT = ""; if ($s -match '^(.+)@(\w+)$') { $s = $matches[1]; $env:SET_LIGHT = $matches[2] }   # "snow_square@sunrise": the shots with bl.light sunrise
   $p = $s.Split(" "); $log = "out/logs/rv_$($p -join '_').log"
   Write-Host "rendering $s ..."
   & $blender -b -P scripts/blender/render_video.py -- $frames $Scale $proj @p *> $log
