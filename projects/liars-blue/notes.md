@@ -154,3 +154,18 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - art-bible.md (Grandma Blueberry): reference analysis, town, Grandma's house, town hall/office, classroom/TV, colour
   script (colour-script.svg), light and camera rules, clue placement, key moments, Blender build order.
   Core rule: saturated blue belongs only to the mayor.
+
+## Blender engine status (2026-12-08)
+- New way of working: Blender is the video engine. Characters = the user's Roblox R6 dummy (assets/roblox/dummy) built by
+  scripts/blender/world/r6.py; faces = Roblox face-kit decals (assets/roblox/faces/map.json); hair = real Roblox hair,
+  placed by r6.fit_hair (Studio's way, worked out from the user's worn export) with its own texture. Cast approved by the user ("this is fun").
+- Hair check: out/blender/hair_fit_check.png (front, three-quarter, side, back), scene out/blender/cast_hair_check.blend.
+- Storyboard: scripts/blender/storyboard.py (one frame per shot, per set; run per set, see scratchpad sb_all.ps1 pattern:
+  blender -b -P scripts/blender/storyboard.py -- out/liars-blue_bboard 25 projects/liars-blue <set> [hatch];
+  sets: mayorOffice, parlour, townSquare, classroom, classroom hatch). Sheet: scripts/board_sheet.py -> out/blender/liars-blue_storyboard.jpg.
+- First rough board sent. To fix next: town-square close-ups (19-20, 76-80) shot from behind the stage/podium;
+  hatch scene (54-62) camera stuck behind the class TV; empty frames 33, 44-46 (mayor should be ON the class TV screen), 53 (close-up of the blue drop);
+  some close-ups crop the head top; vary angles (over-the-shoulder, low/high) like the reference. Re-render with the new hair.
+- Still open: blue-nose overlay on kit faces; glasses for grandma; Face Kit 2 (separated face parts, Documents/roblox blendeer/face kittt2.obj) for special/comedy faces.
+- Roblox Studio is connected as an MCP server (Roblox_Studio, Studio's built-in StudioMCP via %LOCALAPPDATA%\Roblox\mcp.bat);
+  scripts/roblox/AttachHair.server.lua wears a hair with Humanoid:AddAccessory. Never sign in to Roblox for the user.
