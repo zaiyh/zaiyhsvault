@@ -127,7 +127,7 @@ def pants(spec, skin):
 # solid black tall oval eyes, thick black brows, thin black line mouths or open black mouths with white teeth.
 # Same for every character (no per-character eye shapes); expressions from avatar.FACES (eyes, brows, mouth, extras).
 _FIMG = {}
-def roblox_face(face, blue_nose=0.0, S=1024):
+def roblox_face(face, blue_nose=0.0, S=2048):
     key = (face, round(blue_nose, 2))
     if key in _FIMG: return _FIMG[key]
     eyes, brows, mouth, extra = AV.FACES.get(face, AV.FACES["neutralTalk"])
@@ -141,7 +141,7 @@ def roblox_face(face, blue_nose=0.0, S=1024):
     def arc(cx, cy, rx, ry, th, a0, a1):      # ellipse arc, angles in radians (0 = right, pi/2 = up)
         a = np.arctan2((V - cy) / ry, (X - cx) / rx); r = np.hypot((X - cx) / rx, (V - cy) / ry)
         return (np.abs(r - 1) * min(rx, ry) < th) & (a >= a0) & (a <= a1)
-    K, WH, RED, LINE = "#111111", "#ffffff", "#c8323c", 0.026
+    K, WH, RED, LINE = "#050505", "#ffffff", "#c8323c", 0.017
     EX, EY, RX, RY = 0.25, 0.16, 0.055, 0.125            # Roblox eye spacing and size on the head
     for s in (-1, 1):
         x = s * EX
@@ -161,10 +161,10 @@ def roblox_face(face, blue_nose=0.0, S=1024):
             put(ell(x - 0.035, EY + 0.02, 0.045, 0.045) | ell(x + 0.035, EY + 0.02, 0.045, 0.045) | seg(x - 0.065, EY, x, EY - 0.09, 0.03) | seg(x + 0.065, EY, x, EY - 0.09, 0.03), "#e8283c")
         elif eyes == "squeeze": put(seg(x - s * 0.07, EY + 0.06, x + s * 0.04, EY, LINE) | seg(x + s * 0.04, EY, x - s * 0.07, EY - 0.06, LINE), K)   # > <
         BY = EY + RY + 0.07
-        if brows == "angry": put(seg(x - s * 0.1, BY - 0.04, x + s * 0.06, BY + 0.05, 0.036), K)   # low at the middle
-        elif brows == "worried": put(seg(x - s * 0.1, BY + 0.04, x + s * 0.06, BY - 0.03, 0.032), K)   # high at the middle
-        elif brows == "raised": put(arc(x, BY - 0.02, 0.085, 0.05, 0.032, 0.5, 2.65), K)
-        elif brows == "flat": put(seg(x - 0.08, BY, x + 0.08, BY, 0.032), K)
+        if brows == "angry": put(seg(x - s * 0.1, BY - 0.04, x + s * 0.06, BY + 0.05, 0.026), K)   # low at the middle
+        elif brows == "worried": put(seg(x - s * 0.1, BY + 0.04, x + s * 0.06, BY - 0.03, 0.022), K)   # high at the middle
+        elif brows == "raised": put(arc(x, BY - 0.02, 0.085, 0.05, 0.022, 0.5, 2.65), K)
+        elif brows == "flat": put(seg(x - 0.08, BY, x + 0.08, BY, 0.022), K)
     MY = -0.2
     if mouth == "smile": put(arc(0, MY + 0.1, 0.2, 0.12, LINE, -2.55, -0.6), K)
     elif mouth in ("bigsmile", "grin", "laugh"):           # open D-shaped mouth, white teeth on top
@@ -205,7 +205,7 @@ def head(spec, face, skin, blue_nose, hc, parent):
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.vector_type = "POINT"
     mp.inputs["Scale"].default_value = (1 / (2.3 * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
     # the decal spans 2.3 studs (reference: big, bold faces): Roblox-sized eyes and mouth
-    tx = N.new("ShaderNodeTexImage"); tx.image = img; tx.extension = "CLIP"
+    tx = N.new("ShaderNodeTexImage"); tx.image = img; tx.interpolation = "Cubic"; tx.extension = "CLIP"
     sx = N.new("ShaderNodeSeparateXYZ"); lt = N.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0
     mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"
     mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = list(W.hexc(skin)) + [1]
