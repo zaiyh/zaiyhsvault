@@ -67,19 +67,19 @@ box("screen_glow", (sw, 0.01, sh), ((mn[0] + mx[0]) / 2 - 0.04, mn[1] - 0.006, m
 light("tv_light", "AREA", (0.0, mn[1] - 0.25, mn[2] + 0.35), hexc("#3d6bff"), 140, 0.6, (math.radians(90), 0, math.radians(180)))
 drop_mesh("tv_drop", 0.07, (0.25, mx[1] + 0.005, mn[2] + 0.15), M_DROP, rot=(0, 0, 0))   # on the back, facing the window
 model("side_table_01", (-1.25, -0.2, 0), height=0.6)
-model("tea_set_01", (-1.25, -0.2, 0.6), height=0.16)
-model("vintage_oil_lamp", (-1.15, 0.05, 0.6), height=0.42)
+model("tea_set_01", (-1.25, -0.2, 0.6), height=0.16, real=True)
+model("vintage_oil_lamp", (-1.15, 0.05, 0.6), height=0.42, real=True)
 
 # ------------------------------------------------------------------ left wall: the narrator's workbench
 BX = -RW / 2 + 0.45
 box("bench_top", (0.8, 2.2, 0.06), (BX, 0.9, 0.86), M_TRIM)
 for dy in (-1.0, 1.0): box("bench_leg", (0.7, 0.06, 0.86), (BX, 0.9 + dy, 0.43), M_TRIM, bevel=0.01)
-model("bench_vice_01", (BX + 0.1, 0.35, 0.89), rot_z=math.radians(90), height=0.22)
+model("bench_vice_01", (BX + 0.1, 0.35, 0.89), rot_z=math.radians(90), height=0.22, real=True)
 model("desk_lamp_arm_01", (BX - 0.1, 1.8, 0.89), rot_z=math.radians(-60), height=0.55)
-model("screwdrivers_02", (BX + 0.15, 1.2, 0.89), rot_z=0.6, height=0.06)
+model("screwdrivers_02", (BX + 0.15, 1.2, 0.89), rot_z=0.6, height=0.06, real=True)
 model("television_02", (BX - 0.05, 0.85, 0.89), rot_z=math.radians(70), height=0.38)   # a broken set, back off, mid-repair
-model("adjustable_wrench", (BX + 0.2, 0.75, 0.89), rot_z=1.2, height=0.03)
-model("vintage_electric_kettle", (BX + 0.05, 1.45, 0.89), height=0.25)
+model("adjustable_wrench", (BX + 0.2, 0.75, 0.89), rot_z=1.2, height=0.03, real=True)
+model("vintage_electric_kettle", (BX + 0.05, 1.45, 0.89), height=0.25, real=True)
 model("metal_toolbox", (BX + 0.05, 0.5, 0), height=0.3)
 for (ty, tz, s) in ((1.45, 1.17, 0.08), (0.35, 1.13, 0.07)):   # handwritten repair tags ("fixed!", "almost")
     box("tag", (0.005, s, s * 0.6), (BX + 0.36, ty, tz), M_TAG, bevel=0)
@@ -90,15 +90,15 @@ light("bench_lamp", "POINT", (BX + 0.05, 1.6, 1.25), hexc("#ffb866"), 55, 0.1)
 # ------------------------------------------------------------------ right wall: dresser, clocks, wardrobe with the radio
 DX = RW / 2 - 0.35
 model("vintage_cabinet_01", (DX, -0.6, 0), rot_z=math.radians(-90), height=0.95)
-model("mantel_clock_01", (DX - 0.05, -0.75, 0.95), rot_z=math.radians(-90), height=0.3)
+model("mantel_clock_01", (DX - 0.05, -0.75, 0.95), rot_z=math.radians(90), height=0.3, real=True)
 model("standing_picture_frame_01", (DX - 0.05, -0.3, 0.95), rot_z=math.radians(-70), height=0.24)
 model("fancy_picture_frame_01", (DX + 0.12, -0.5, 1.55), rot_z=math.radians(-90), height=0.5)
 ward = model("painted_wooden_cabinet", (DX - 0.15, 2.35, 0), rot_z=math.radians(-90), height=1.9)
 (wmn, wmx) = bbox(ward)
-radio = ground(model("vintage_radio_transceiver", (0, 0, 0), rot_z=math.radians(-90), height=0.42), wmx[2])
+radio = ground(model("vintage_radio_transceiver", (0, 0, 0), rot_z=math.radians(90), height=0.42, real=True), wmx[2])   # the payoff prop: detailed
 (rmn, rmx) = bbox(radio); radio.location.x += (wmn[0] + wmx[0]) / 2 - (rmn[0] + rmx[0]) / 2 - 0.05; radio.location.y += (wmn[1] + wmx[1]) / 2 - (rmn[1] + rmx[1]) / 2
 print("RADIO", [round(v, 2) for v in bbox(radio)[0] + bbox(radio)[1]], "WARD", [round(v, 2) for v in wmn + wmx])   # dusty, unplugged, waiting
-model("vintage_grandfather_clock_01", (-RW / 2 + 0.35, -RD / 2 + 0.4, 0), rot_z=math.radians(135), height=2.1)
+model("vintage_grandfather_clock_01", (-RW / 2 + 0.35, -RD / 2 + 0.4, 0), rot_z=math.radians(45), height=2.1, real=True)
 model("potted_plant_02", (WX + 1.1, WY - 0.35, 0), height=0.8)
 light("dresser_lamp", "POINT", (DX - 0.35, -0.2, 1.4), hexc("#ffb15a"), 60, 0.2)
 

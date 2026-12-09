@@ -114,13 +114,14 @@ def light(name, kind, loc, color, energy, size=0.3, rot=(0, 0, 0)):
     o = bpy.data.objects.new(name, L); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
     return o
 
-def model(name, loc, rot_z=0.0, height=None, scale=1.0):
-    """import a library model (glTF), grouped under one empty; `height` (m) rescales it to that height"""
+def model(name, loc, rot_z=0.0, height=None, scale=1.0, real=False):
+    """import a library model (glTF), grouped under one empty; `height` (m) rescales it to that height.
+    With BLOXY on, the blocky build is used unless real=True: small detailed props may look realistic, the world stays blocky"""
     before = set(bpy.context.scene.objects)
     import bloxy
-    if BLOXY and name in bloxy.BUILD: bloxy.BUILD[name]()
+    if BLOXY and not real and name in bloxy.BUILD: bloxy.BUILD[name]()
     else:
-        if BLOXY: print(f"wkit: no blocky build for {name}, photo-real model used")
+        if BLOXY and not real: print(f"wkit: no blocky build for {name}, photo-real model used")
         d = os.path.join(LIB, "models", name); g = [f for f in os.listdir(d) if f.endswith(".gltf")] if os.path.isdir(d) else []
         if not g: print(f"wkit: model {name} not in library"); return None
         bpy.ops.import_scene.gltf(filepath=os.path.join(d, g[0]))
