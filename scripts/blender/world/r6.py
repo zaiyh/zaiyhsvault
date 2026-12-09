@@ -41,7 +41,11 @@ def tbox(name, size, loc, mats, parent):
     """A part with one material per side ('front','back','left','right','top','bottom'), each UV-filled 0..1."""
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
-    uv = bm.loops.layers.uv.new(); order = list(AXES)
+    return _finish(name, bm, size, loc, mats, parent)
+
+def _finish(name, bm, size, loc, mats, parent):
+    """Side materials and 0..1 planar UVs on a part centred at its origin; size = its bounding box."""
+    uv = bm.loops.layers.uv.new(); order = list(AXES); bm.normal_update()
     for f in bm.faces:
         k = max(order, key=lambda k: f.normal.dot(__import__("mathutils").Vector(AXES[k][0])))
         _, u, v = AXES[k]; su = abs(sum(a * b for a, b in zip(u, size))); sv = abs(sum(a * b for a, b in zip(v, size)))
@@ -196,14 +200,13 @@ def roblox_face(face, blue_nose=0.0, S=2048):
 
 # ------------------------------------------------------------------ head: the classic round head with a face decal projected on the front
 def head(spec, face, skin, blue_nose, hc, parent):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.6 * U, depth=1.2 * U, location=(0, 0, hc)); o = bpy.context.object; o.name = "head"
-    bv = o.modifiers.new("round", "BEVEL"); bv.width = 0.24 * U; bv.segments = 6; bv.limit_method = "ANGLE"
-    bpy.ops.object.shade_smooth()
-    img = roblox_face(face, blue_nose)
+    o = dpart("head", "head", None, None, smooth=True)          # the real Roblox head from the user's dummy
+    img = face_decal(face); span = 1.25                           # a Roblox face decal covers the head's front
+    if img is None: img, span = roblox_face(face, blue_nose), 2.3  # fallback: drawn face
     m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
     b.inputs["Roughness"].default_value = 0.7   # matte, so the face's black stays black
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.vector_type = "POINT"
-    mp.inputs["Scale"].default_value = (1 / (2.3 * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
+    mp.inputs["Scale"].default_value = (1 / (span * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
     # the decal spans 2.3 studs (reference: big, bold faces): Roblox-sized eyes and mouth
     tx = N.new("ShaderNodeTexImage"); tx.image = img; tx.interpolation = "Cubic"; tx.extension = "CLIP"
     sx = N.new("ShaderNodeSeparateXYZ"); lt = N.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0
@@ -242,6 +245,96 @@ def hair(style, col, hat, hc, gear, parent):
         sph("bob", 0.62 * U, (1.1, 0.95, 0.95), (0, 0.16 * U, z - 0.05 * U), col, parent)
         sph("fringe", 0.5 * U, (1.15, 0.35, 0.3), (0, -0.44 * U, z + 0.42 * U), col, parent)
 
+# ------------------------------------------------------------------ the user's Roblox Studio exports (assets/roblox): dummy body, hair, face decals
+import os, json
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+RBX = os.path.join(ROOT, "assets", "roblox")
+
+def read_obj(path):
+    """{group: (verts, faces)} from an OBJ (positions and faces only), Roblox studs."""
+    V, G, cur = [], {}, None
+    with open(path, errors="ignore") as f:
+        for l in f:
+            if l.startswith(("o ", "g ")): cur = l[2:].strip()
+            elif l.startswith("v "): V.append(tuple(map(float, l.split()[1:4])))
+            elif l.startswith("f "): G.setdefault(cur, []).append([int(c.split("/")[0]) for c in l.split()[1:]])
+    out = {}
+    for g, fs in G.items():
+        fs = [[i - 1 if i > 0 else len(V) + i for i in fc] for fc in fs]
+        idx = sorted({i for fc in fs for i in fc}); m = {o: n for n, o in enumerate(idx)}
+        out[g] = ([V[i] for i in idx], [[m[i] for i in fc] for fc in fs])
+    return out
+
+def rb(p, c):   # Roblox studs (Y up, -Z front, +X = the character's right) -> Blender metres (Z up, -Y front, -X = right)
+    return (-(p[0] - c[0]) * U, (p[2] - c[2]) * U, (p[1] - c[1]) * U)
+
+DUMMY_PARTS = {"head": "Dummy1", "torso": "Dummy6", "armR": "Dummy2", "armL": "Dummy3", "legR": "Dummy4", "legL": "Dummy5"}
+_DUMMY = {}
+def dummy():
+    """The user's R6 dummy, in Blender metres, feet at z=0, centred on the torso."""
+    if not _DUMMY:
+        g = read_obj(os.path.join(RBX, "dummy", "dummy.obj")); t = g[DUMMY_PARTS["torso"]][0]
+        c = ((min(v[0] for v in t) + max(v[0] for v in t)) / 2, 0, (min(v[2] for v in t) + max(v[2] for v in t)) / 2)
+        for k, n in DUMMY_PARTS.items():
+            vs = [rb(v, c) for v in g[n][0]]; lo = [min(v[i] for v in vs) for i in range(3)]; hi = [max(v[i] for v in vs) for i in range(3)]
+            _DUMMY[k] = (vs, g[n][1], [(a + b) / 2 for a, b in zip(lo, hi)], [b - a for a, b in zip(lo, hi)])
+    return _DUMMY
+
+def dpart(name, part, mats, parent, smooth=False):
+    """A body part of the dummy; with mats, skinned with per-side clothing textures."""
+    vs, fs, ctr, size = dummy()[part]
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(v[i] - ctr[i] for i in range(3)) for v in vs], [], fs); me.validate()
+    if smooth: me.shade_smooth()
+    if mats is None:
+        o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = ctr; return W._link_parent(o, parent)
+    bm = bmesh.new(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+    return _finish(name, bm, size, ctr, mats, parent)
+
+_FACEMAP = None
+def face_decal(face):
+    """The Roblox face decal for a story face name (assets/roblox/faces/map.json), or None."""
+    global _FACEMAP
+    if _FACEMAP is None:
+        p = os.path.join(RBX, "faces", "map.json"); _FACEMAP = json.load(open(p)) if os.path.exists(p) else {}
+    f = _FACEMAP.get(face) or _FACEMAP.get("neutralTalk")
+    if not f: return None
+    path = os.path.join(RBX, "faces", f + ".png")
+    return bpy.data.images.load(path, check_existing=True) if os.path.exists(path) else None
+
+def fit_hair(allv):
+    """Where the head sits under a loose (not worn) Roblox accessory, and which way it faces.
+    Head = a 1.2-stud rounded block. The fit is the centre the hair hugs most without cutting into it;
+    the face is the side where the hair stops highest (the back hangs lowest). Returns (centre, quarter turns about Y)."""
+    P = np.array(allv, np.float32); P = P[np.linspace(0, len(P) - 1, min(len(P), 3000)).astype(int)]
+    lo, hi = P.min(0), P.max(0); mid = (lo + hi) / 2
+    def inside(Q, s): return ((np.abs(Q[..., 0]) / (0.6 * s)) ** 4 + (np.abs(Q[..., 2]) / (0.6 * s)) ** 4 < 1) & (np.abs(Q[..., 1]) < 0.6 * s)
+    best, bc = -1e9, None
+    for y in np.arange(hi[1] - 1.0, hi[1] - 0.5, 0.04):
+        for x in np.arange(mid[0] - 0.3, mid[0] + 0.31, 0.04):
+            for z in np.arange(mid[2] - 0.45, mid[2] + 0.46, 0.04):
+                Q = P - (x, y, z); a = inside(Q, 0.96).sum(); h = inside(Q, 1.3).sum() - inside(Q, 1.0).sum()
+                if h - 12 * a > best: best, bc = h - 12 * a, (x, y, z)
+    Q = P - bc; turns = None; top = -1e9
+    for k, d in enumerate(((0, 0, -1), (-1, 0, 0), (0, 0, 1), (1, 0, 0))):     # direction that should become the front (-Z)
+        side = Q[(Q[:, 0] * d[0] + Q[:, 2] * d[2]) > 0.35]
+        m = side[:, 1].min() if len(side) else 1.0
+        if m > top: top, turns = m, k
+    return bc, turns
+
+def roblox_hair(sets, hc, parent):
+    """Hair/hat meshes exported from Studio, fitted on the dummy head (fit_hair).
+    sets: [{"files": [...], "color": "#hex", "offset": [x, y, z] studs, "turns": 0-3 to override the facing}]"""
+    for st in sets:
+        parts = [g for f in st["files"] for g in read_obj(os.path.join(RBX, "hair", f)).values()]
+        c, k = fit_hair([v for vs, _ in parts for v in vs]); k = st.get("turns", k)
+        ox, oy, oz = st.get("offset", (0, 0, 0)); ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
+        def place(v):   # centre on the head, turn the face to -Z, then into Blender
+            x, y, z = v[0] - c[0], v[1] - c[1], v[2] - c[2]; x, z = x * ca - z * sa, x * sa + z * ca
+            bx, by, bz = rb((x + ox, y + oy, z + oz), (0, 0, 0)); return (bx, by, bz + hc)
+        for vs, fs in parts:
+            me = bpy.data.meshes.new("hair"); me.from_pydata([place(v) for v in vs], [], fs); me.validate(); me.shade_smooth()
+            me.materials.append(cmat(st["color"], 0.55)); o = bpy.data.objects.new("hair", me); bpy.context.scene.collection.objects.link(o)
+            W._link_parent(o, parent)
 # ------------------------------------------------------------------ the rig
 BUILDS = {   # studs: torso width/height, limb width, leg and arm length, head scale
     "classic": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.0),
@@ -257,27 +350,29 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
         e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = at
         return W._link_parent(e, parent or root)
     torso_m, arm_m = shirt(spec, AV.mix_hex(skin, BLUE, bv("arms"))); leg_m = pants(spec, skin)
-    tw, th, lw, leg, arm = bd["tw"] * U, bd["th"] * U, bd["lw"] * U, bd["leg"] * U, bd["arm"] * U
-    hipZ = leg
+    D = dummy()                                          # every character uses the user's R6 dummy
+    hipZ = D["legR"][2][2] + D["legR"][3][2] / 2
     for s, side in ((-1, "R"), (1, "L")):
-        hp = pivot("hip" + side, (s * tw / 4, 0, hipZ))
-        tbox("leg" + side, (tw / 2, U, leg), (s * tw / 4, 0, leg / 2), leg_m, hp)
+        c = D["leg" + side][2]; hp = pivot("hip" + side, (c[0], c[1], hipZ))
+        dpart("leg" + side, "leg" + side, leg_m, hp)
         hp.rotation_euler = (math.radians(pz.get("hips", (0, 0))[0 if s < 0 else 1]), 0, 0)
     body = pivot("body", (0, 0, hipZ))
-    tbox("torso", (tw, U, th), (0, 0, hipZ + th / 2), torso_m, body)
+    dpart("torso", "torso", torso_m, body)
     for s, side in ((-1, "R"), (1, "L")):
-        ax = s * (tw + lw) / 2
-        ap = pivot("arm" + side, (ax, 0, hipZ + th - 0.25 * U), body)
-        tbox("arm" + side, (lw, lw, arm), (ax, 0, hipZ + th - arm / 2), arm_m, ap)
+        c, sz = D["arm" + side][2], D["arm" + side][3]
+        ap = pivot("arm" + side, (c[0], c[1], c[2] + sz[2] / 2 - 0.25 * U), body)
+        dpart("arm" + side, "arm" + side, arm_m, ap)
         rx, ry = pz.get(side, (0, 0)); ap.rotation_euler = (math.radians(rx), math.radians(ry), 0)
-    hc = hipZ + th + 0.6 * U
-    hd = pivot("headpivot", (0, 0, hipZ + th), body)
-    head(spec, face, AV.mix_hex(skin, BLUE, bv("face")), bv("nose"), hc, hd)
+    hc = D["head"][2][2]; neck = D["torso"][2][2] + D["torso"][3][2] / 2
+    hd = pivot("headpivot", (0, 0, neck), body)
+    W._link_parent(head(spec, face, AV.mix_hex(skin, BLUE, bv("face")), bv("nose"), hc, None), hd)
     if bv("ears") > 0.05:
         for s in (-1, 1): sph("ear", 0.16 * U, (0.5, 0.8, 1), (s * 0.6 * U, 0.02 * U, hc), AV.mix_hex(skin, BLUE, bv("ears")), hd)
     for s in (-1, 1):
         if "earrings" in spec.get("jewelry", {}): sph("earring", 0.07 * U, (1, 1, 1), (s * 0.62 * U, -0.05 * U, hc - 0.32 * U), spec["jewelry"]["earrings"], hd)
-    hs = spec.get("hair", {}); hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
+    hs = spec.get("hair", {})
+    if hs.get("roblox"): roblox_hair(hs["roblox"], hc, hd)
+    else: hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
     hx, hy, hz = pz.get("head", (0, 0, 0)); hd.rotation_euler = (math.radians(hx), math.radians(hy), math.radians(hz)); hd.scale = (bd["head"],) * 3
     body.rotation_euler = (math.radians(-pz.get("lean", 0)), 0, 0)
     z = loc[2]

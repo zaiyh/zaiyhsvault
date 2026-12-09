@@ -4,7 +4,15 @@
   "hair": {
    "style": "capBack",
    "color": "#3a2418",
-   "hat": "#f07a2a"
+   "hat": "#f07a2a",
+   "roblox": [
+    {
+     "files": [
+      "me/Browncharmerhair1.obj"
+     ],
+     "color": "#3a2418"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -42,7 +50,16 @@
   "skin": "#f0c0a8",
   "hair": {
    "style": "wispyBun",
-   "color": "#e6e2da"
+   "color": "#e6e2da",
+   "roblox": [
+    {
+     "files": [
+      "grandma/Part1.obj",
+      "grandma/Part3.obj"
+     ],
+     "color": "#e6e2da"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -80,7 +97,15 @@
   "skin": "#e8bb94",
   "hair": {
    "style": "slickBack",
-   "color": "#1a1414"
+   "color": "#1a1414",
+   "roblox": [
+    {
+     "files": [
+      "mayor/Hairsweptback021.obj"
+     ],
+     "color": "#1a1414"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -116,7 +141,20 @@
   "skin": "#f0d2b4",
   "hair": {
    "style": "animeMessy",
-   "color": "#e8c048"
+   "color": "#e8c048",
+   "roblox": [
+    {
+     "files": [
+      "otto/messy.obj"
+     ],
+     "color": "#e8c048",
+     "offset": [
+      0,
+      0.15,
+      0
+     ]
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -147,7 +185,15 @@
   "skin": "#8a5a3a",
   "hair": {
    "style": "bob",
-   "color": "#a8401e"
+   "color": "#a8401e",
+   "roblox": [
+    {
+     "files": [
+      "teacher/Part15.obj"
+     ],
+     "color": "#a8401e"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -180,7 +226,15 @@
   "hair": {
    "style": "capBack",
    "color": "#3a2418",
-   "hat": "#f07a2a"
+   "hat": "#f07a2a",
+   "roblox": [
+    {
+     "files": [
+      "me/Browncharmerhair1.obj"
+     ],
+     "color": "#3a2418"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -218,7 +272,16 @@
   "skin": "#4a7ae0",
   "hair": {
    "style": "wispyBun",
-   "color": "#e6e2da"
+   "color": "#e6e2da",
+   "roblox": [
+    {
+     "files": [
+      "grandma/Part1.obj",
+      "grandma/Part3.obj"
+     ],
+     "color": "#e6e2da"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -256,7 +319,15 @@
   "skin": "#6a9ae8",
   "hair": {
    "style": "slickBack",
-   "color": "#1a1414"
+   "color": "#1a1414",
+   "roblox": [
+    {
+     "files": [
+      "mayor/Hairsweptback021.obj"
+     ],
+     "color": "#1a1414"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -292,7 +363,15 @@
   "skin": "#3a6ad8",
   "hair": {
    "style": "slickBack",
-   "color": "#1a1414"
+   "color": "#1a1414",
+   "roblox": [
+    {
+     "files": [
+      "mayor/Hairsweptback021.obj"
+     ],
+     "color": "#1a1414"
+    }
+   ]
   },
   "outfit": {
    "torso": {
@@ -328,7 +407,15 @@
   "skin": "#1e3ab8",
   "hair": {
    "style": "slickBack",
-   "color": "#1a1414"
+   "color": "#1a1414",
+   "roblox": [
+    {
+     "files": [
+      "mayor/Hairsweptback021.obj"
+     ],
+     "color": "#1a1414"
+    }
+   ]
   },
   "outfit": {
    "torso": {
