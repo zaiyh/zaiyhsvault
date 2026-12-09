@@ -7,6 +7,10 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**No grandparents (zaiyh, 2026-12-09: "we keep doing too much with grandma and grandpa").** No Grandma or Grandpa in
+titles, premises, casts or places (no grandma's house). Pick another loved person: a sibling, a parent, an uncle or
+aunt, a best friend, a teacher. Evidence: pig-pet, gnomes, sneezes and liars-blue all leaned on a grandparent.
+
 **Blender is the main style (zaiyh, 2026-12-09).** Every new video is made in the Blender engine (SKILL.md "Engine",
 scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
 the old engine's fields still apply where Blender reads the same story.json.
