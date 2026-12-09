@@ -9,7 +9,7 @@
   TV      - the mayor talks live on the screens (a feed rendered per frame in a studio far off set).
 Frames are written as <frames dir>/<global frame 0000>.jpg, so the sets can render in separate runs into one folder.
   blender -b -P scripts/blender/render_video.py -- <frames dir> <scale%> <project dir> <set> [hatch]
-  env RV_ONLY=01_hook,02_town (only these shots), RV_SAMPLES (EEVEE samples, default 24), RV_STILLS=1 (one frame at
+  env RV_ONLY=01_hook,02_town (only these shots), RV_SAMPLES (EEVEE samples, default 16: same look as 24 in the 2026-12-09 test), RV_TRACE (ray tracing resolution, default 2 = half), RV_STILLS=1 (one frame at
   15/50/85 % of each shot instead of every frame: the motion check)"""
 import bpy, os, sys, json, math, random, re
 os.environ["BOARD_LIB"] = "1"
@@ -19,8 +19,10 @@ import wkit as W, r6, berry as BERRY
 from mathutils import Vector as V, Quaternion as Q
 
 OUT, SCALE, PROJ = SB.OUTDIR, SB.SCALE, SB.PROJ
-SAMPLES = int(os.environ.get("RV_SAMPLES", "24")); ONLY = set(filter(None, os.environ.get("RV_ONLY", "").split(",")))
+SAMPLES = int(os.environ.get("RV_SAMPLES", "16")); ONLY = set(filter(None, os.environ.get("RV_ONLY", "").split(",")))
 STILLS = os.environ.get("RV_STILLS") == "1"
+TRACE = os.environ.get("RV_TRACE", "1")
+PROFILE = os.environ.get("RV_PROFILE") == "1"       # ray tracing resolution scale: "1" full, "2" half
 FIN = json.load(open(os.path.join(PROJ, "final.json")))["shots"]["shots"]
 LABELS = json.load(open(os.path.join(PROJ, "board_labels.json")))
 OFFS = [0]
@@ -495,6 +497,7 @@ def main():
     for i, shot in enumerate(SB.story["shots"], 1):
         if not SB.mine(shot) or (ONLY and shot["id"] not in ONLY): continue
         fs = FIN[i - 1]; f0, n = OFFS[i - 1], fs["frames"]; SCHED.clear()
+        import time; t_stage = time.perf_counter()
         st = SB.stage(i, shot, feed_fn=lambda i_, face, fs=fs, f0=f0, n=n: anim_feed(i_, fs, f0, n))
         fin_actors = {a["character"]: a for a in fs.get("actors", []) if a["pos"][0] < 100}
         for ac, root in zip(st["acs"], st["made"]):
@@ -520,11 +523,21 @@ def main():
         aim_e = bpy.data.objects.new("keyaim", None); bpy.context.scene.collection.objects.link(aim_e); aim_e.location = st["aim"]
         for kl in st["extra"]: kl.constraints.new("TRACK_TO").target = aim_e
         scn = W.setup(SCALE, cam, samples=SAMPLES); scn.render.use_motion_blur = True
+        rto = getattr(scn.eevee, "ray_tracing_options", None)
+        if rto is not None and hasattr(rto, "resolution_scale"): rto.resolution_scale = TRACE   # reflections/GI at 1/TRACE resolution
         if hasattr(scn.render, "motion_blur_shutter"): scn.render.motion_blur_shutter = 0.5
         scn.render.image_settings.file_format = "JPEG"; scn.render.image_settings.quality = 92
         frames = [f0 + int(n * p) for p in (0.15, 0.5, 0.85)] if STILLS else range(f0, f0 + n)
-        for f in frames:
-            scn.frame_set(f); scn.render.filepath = os.path.join(OUT, f"{f:04d}.jpg"); bpy.ops.render.render(write_still=True)
+        import time; t_set = t_ren = 0.0; t_shot = time.perf_counter()
+        if STILLS:
+            for f in frames:
+                t0 = time.perf_counter(); scn.frame_set(f); t1 = time.perf_counter()
+                scn.render.filepath = os.path.join(OUT, f"{f:04d}.jpg"); bpy.ops.render.render(write_still=True); t_ren += time.perf_counter() - t1; t_set += t1 - t0
+        else:   # the whole shot as one animation render: the engine keeps the scene between frames (stills re-synced it every frame)
+            t1 = time.perf_counter(); scn.frame_start, scn.frame_end = f0, f0 + n - 1
+            scn.render.filepath = os.path.join(OUT, "####"); scn.render.use_file_extension = True
+            bpy.ops.render.render(animation=True); t_ren += time.perf_counter() - t1
+        if PROFILE: print(f"PROFILE {shot['id']}: setup {t_shot - t_stage:.1f}s frame_set {t_set:.1f}s render {t_ren:.1f}s for {len(frames)} frames", flush=True)
         print(f"SHOT {i:03d} {shot['id']} frames {f0}-{f0 + n - 1} move {pl['move']} k {pl['k']:.2f}", flush=True); done += 1
         for o in list(scn.objects):   # drop this shot's animation so the next shot starts clean
             if o.animation_data: o.animation_data_clear()

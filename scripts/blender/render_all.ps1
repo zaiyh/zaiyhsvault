@@ -1,9 +1,9 @@
 # Renders a project's whole video in the Blender engine, then puts the captions and the mix on it.
-#   powershell -File scripts/blender/render_all.ps1 -Name liars-blue [-Scale 100] [-Samples 24] [-Shots 01_hook,02_town] [-Keep]
+#   powershell -File scripts/blender/render_all.ps1 -Name liars-blue [-Scale 100] [-Samples 16] [-Shots 01_hook,02_town] [-Keep]
 # 1. scripts/blender/render_video.py once per set (frames -> public/blender/<name>/<frame>.jpg, logs -> out/logs/rv_*.log)
 # 2. projects/<name>/blender_final.json (frames, captions and audio from final.json)
 # 3. Remotion BlenderFinal -> out/<name>_blender.mp4; the frames are deleted afterwards unless -Keep (they take ~1.5 GB)
-param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 24, [string]$Shots = "", [switch]$Keep)
+param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 16, [string]$Shots = "", [switch]$Keep)
 $ErrorActionPreference = "Continue"   # Blender and npx print warnings on stderr; failures are checked from the logs below
 $root = Resolve-Path "$PSScriptRoot/../.."; Set-Location $root
 $blender = "C:\Users\isaia\Downloads\roblox short soundtrack\blender\blender-5.3.1-windows-x64\blender.exe"
