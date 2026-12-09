@@ -7,6 +7,10 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Blender is the main style (zaiyh, 2026-12-09).** Every new video is made in the Blender engine (SKILL.md "Engine",
+scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
+the old engine's fields still apply where Blender reads the same story.json.
+
 From liars-blue QA (2026-12-09, final 57.7 with the Blender calibration: measured 58.0, visual 57; lab/reports/liars-blue.md; zaiyh: "love it"):
 - **End on silence:** the music tail ran to the last frame (sound 0/5). Cut music at the last word, hold ~1 s silent.
 - **Blender colour arc:** open bright and cool, end darker and warmer (arc x0.89 vs x0.74); golden hour for a finale outdoors.

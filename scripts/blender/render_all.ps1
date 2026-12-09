@@ -3,7 +3,9 @@
 # 1. scripts/blender/render_video.py once per set (frames -> public/blender/<name>/<frame>.jpg, logs -> out/logs/rv_*.log)
 # 2. projects/<name>/blender_final.json (frames, captions and audio from final.json)
 # 3. Remotion BlenderFinal -> out/<name>_blender.mp4; the frames are deleted afterwards unless -Keep (they take ~1.5 GB)
-param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 16, [string]$Shots = "", [switch]$Keep)
+#   -Sets: the project's Blender sets ("classroom hatch" = the classroom set's hatch view); default: liars-blue's
+param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 16, [string]$Shots = "", [switch]$Keep,
+      [string[]]$Sets = @("parlour", "classroom", "classroom hatch", "townSquare", "mayorOffice"))
 $ErrorActionPreference = "Continue"   # Blender and npx print warnings on stderr; failures are checked from the logs below
 $root = Resolve-Path "$PSScriptRoot/../.."; Set-Location $root
 $blender = "C:\Users\isaia\Downloads\roblox short soundtrack\blender\blender-5.3.1-windows-x64\blender.exe"
@@ -11,7 +13,7 @@ $proj = "projects/$Name"; $frames = "public/blender/$Name"
 New-Item -ItemType Directory -Force $frames, out/logs | Out-Null
 $env:RV_SAMPLES = "$Samples"; $env:RV_ONLY = $Shots; $env:RV_STILLS = ""
 $t0 = Get-Date
-foreach ($s in @("parlour", "classroom", "classroom hatch", "townSquare", "mayorOffice")) {
+foreach ($s in $Sets) {
   $p = $s.Split(" "); $log = "out/logs/rv_$($p -join '_').log"
   Write-Host "rendering $s ..."
   & $blender -b -P scripts/blender/render_video.py -- $frames $Scale $proj @p *> $log

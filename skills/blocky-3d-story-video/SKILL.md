@@ -1,11 +1,13 @@
 ---
 name: blocky-3d-story-video
-description: Full production pipeline for narrated, captioned story shorts with blocky toy avatars in a lit 3D world, rendered entirely in code (Three.js + Remotion, no AI image or video generators). Runs in approved stages - titles, script, voice-over, character sheets, beat table and storyboard, render, then a quality review scored against the target video, with lessons carried into the next video. Use this whenever the user wants title ideas, a script, character sheets, a storyboard or a finished MP4 for a blocky-avatar or Roblox-style story video, says "make a video", "next video", "new titles" in this studio, uploads a voice-over for one, or asks for a quality check or score of a rendered video, even if they don't name the style.
+description: Full production pipeline for narrated, captioned story shorts with blocky toy avatars in a lit 3D world, rendered entirely in code (Blender with Roblox R6 characters, plus Remotion for captions and sound; no AI image or video generators). Runs in approved stages - titles, script, voice-over, character sheets, beat table and storyboard, render, then a quality review scored against the target video, with lessons carried into the next video. Use this whenever the user wants title ideas, a script, character sheets, a storyboard or a finished MP4 for a blocky-avatar or Roblox-style story video, says "make a video", "next video", "new titles" in this studio, uploads a voice-over for one, or asks for a quality check or score of a rendered video, even if they don't name the style.
 ---
 
 # Blocky 3D story video — production pipeline
 
 Makes a portrait story short in a specific, measured style: rigid block characters with flat drawn faces, a textured hazy 3D town, one white word on screen at a time, a new shot on almost every sentence, and a story built on the measured shape of the user's 10 sample scripts. A code engine renders everything; you author **data files**, not code.
+
+**Engine: Blender is the main style (zaiyh, 2026-12-09).** Every new video is made in the Blender engine (`scripts/blender/`): Roblox R6 characters (`world/r6.py`), Studio-fitted Roblox hair (`assets/roblox/hair/README.md`), Roblox face-kit faces, sets in `scripts/blender/world/`, camera work from `lab/camera-old-souls.md`. `projects/liars-blue` is the worked example (its `notes.md`, "Blender engine status"). The old Three.js engine is only a fallback when the user asks for it; where commands below differ, the Blender ones win. `blender` below means `C:\Users\isaia\Downloads\roblox short soundtrack\blender\blender-5.3.1-windows-x64\blender.exe`.
 
 Make **original** stories, characters and worlds in this style. Never re-create the target video's or the samples' story, characters or designs.
 
@@ -65,7 +67,11 @@ Report the result in plain words: pace (the raw read is then sped up to the stud
 - **If the user asks for a voice description** to design a similar voice in a text-to-speech service, read `references/voice.md`. Do not generate the voice yourself unless asked; it costs the user credits.
 
 ### 4. Characters ✋
-Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`), then render the sheets:
+Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`; hair by catalog ID, `assets/roblox/hair/README.md`), then render the Blender cast sheet:
+```
+blender -b -P scripts/blender/world/cast_sheet.py -- out/blender/<name>_cast.png 50 projects/<name>
+```
+Old engine only:
 ```
 npx tsx scripts/sheet-props.ts projects/<name> sheet.cast
 npx remotion still src/index.ts CastSheet out/<name>_cast.png --props=projects/<name>/sheet.json --gl=angle
@@ -74,7 +80,7 @@ npx remotion still src/index.ts FaceSheet out/<name>_faces.png --props=projects/
 ```
 The cast sheet shows about five characters in a row; with more, write two `sheet.json` files (main cast, supporting cast) and render two sheets, or the back row is hidden. Before showing them, compare them with the target's characters using the checklist in `references/qa-and-learning.md` (section 1) and fix what fails: in particular, no character may wear the target hero's outfit (red jacket, white sleeves, brown trousers), and no two characters may share a colour once the warm night light is on them (yellow turns orange). Show the user the sheets with one line per character.
 
-Also list what the script needs that the engine does not have (a prop, an effect, a set). Small things are data: the `props` effect makes boxes and cylinders, and `cloud` makes a personal rain cloud (`references/catalogue.md`). Anything bigger is engine work (`references/extending.md`): say so before the storyboard, not after.
+Also list what the script needs that the engine does not have (a prop, an effect, a set). Small things are data: the `props` effect makes boxes and cylinders, and `cloud` makes a personal rain cloud (`references/catalogue.md`). Anything bigger is engine work (`references/extending.md`): say so before the storyboard, not after. In Blender, every set the story uses needs a world script in `scripts/blender/world/` (now: parlour, classroom, town_square, office) listed in `MODULE` in `scripts/blender/storyboard.py`; a new set is a new world script, kept Roblox-blocky (lessons, "Blender sets stay Roblox-blocky").
 
 ### 5. Beats and storyboard ✋
 Three rules the user set after watching the first video; they apply to every shot:
@@ -87,12 +93,11 @@ A storyboard shows one frame per shot, so it cannot show any of this. For every 
 Write `projects/<name>/story.json` (`references/story-format.md`, `references/catalogue.md`), applying every open lesson. Then:
 ```
 npx tsx scripts/build-video.ts projects/<name>
-npx tsx scripts/storyboard.ts projects/<name>
-npx remotion render src/index.ts Final out/<name>_board --props=projects/<name>/storyboard.json --sequence --image-format=jpeg --gl=angle --concurrency=1 --timeout=180000
-.venv/Scripts/python scripts/board_sheet.py projects/<name> out/<name>_board out/<name>_storyboard.jpg
-.venv/Scripts/python scripts/qa_score.py frames out/<name>_board lab/target/profile.json
+blender -b -P scripts/blender/storyboard.py -- out/<name>_bboard 25 projects/<name> <set>     # once per set; log to out/logs/
+.venv/Scripts/python scripts/board_sheet.py projects/<name> out/<name>_bboard out/blender/<name>_storyboard.jpg
+.venv/Scripts/python scripts/qa_score.py frames out/<name>_bboard lab/target/profile.json
 ```
-Write the shots with a small generator script for every story (helpers for scenes, camera recipes and actors; see `references/story-format.md`, "Long stories", and "Keeping usage low" above). For a story of more than about 30 shots, render the storyboard in batches of about 17 frames (`--frames=0-16`, `--frames=17-33`, ...), then rename the files to three-digit numbers before building the sheet (`references/troubleshooting.md`).
+Write the shots with a small generator script for every story (helpers for scenes, camera recipes and actors; see `references/story-format.md`, "Long stories", and "Keeping usage low" above). The Blender storyboard runs set by set and already writes three-digit file names. Test stills of moving shots come from the renderer: set `RV_STILLS=1` and `RV_ONLY=<ids>` and run `scripts/blender/render_video.py` for that set.
 
 This gives the beat table (`projects/<name>/beats.md`), a storyboard sheet with one frame per shot, and colour and detail scores for it. Compare the sheet with the target as described in `references/qa-and-learning.md` (section 2). Fix `story.json` and repeat until you would approve it yourself. Then show the user the storyboard sheet, the beat table and the scores, and say what you changed after comparing.
 
@@ -112,13 +117,13 @@ Read the names it kept: reject imitations and wrong sounds and fetch again with 
 If the user gives a recording that holds many sounds, split it into numbered clips with `scripts/sfx_split.py <file> sfx/<pack>`, build them a page to play (the page must embed the audio; the app's file viewer does not play sound, so open it in their browser), and ask them to label the ones worth keeping. You cannot hear them: never guess what a sound is. Add their picks with `scripts/sfx_adopt.py`, which also rewrites `sfx/usage.md`.
 
 You cannot hear the mix. Tell the user which sounds are where and ask them to listen. To change only the sound of a finished video, re-mix and attach it without re-rendering: `ffmpeg -i out/<name>.mp4 -i public/audio/<name>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out/<name>_sfx.mp4`.
-The project is now render-ready (`projects/<name>/final.json` + the mixed audio). Tell the user it is ready, how long the render will take (about 10 seconds of start-up plus roughly 0.15 seconds per frame), and **ask them to tell you to render on this computer**. Give them the command too, in case they want to run it themselves:
+The project is now render-ready (`projects/<name>/final.json` + the mixed audio). Tell the user it is ready, how long the render will take (about 10 seconds of start-up plus roughly 0.15 seconds per frame), and **ask them to tell you to render on this computer**. In Blender a 2-minute video takes about 26 minutes at the default 16 samples, plus about 2 minutes to encode. Give them the command too:
 ```
-npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
+powershell -File scripts/blender/render_all.ps1 -Name <name> -Sets <set>,<set>     # -> out/<name>_blender.mp4
 ```
 
 ### 7. Render
-Run the command when the user says so. Use relative paths and always `--gl=angle`.
+Run the command when the user says so, in the background, with quiet logs in `out/logs/`. To fix a few shots later, render only those (`-Shots <ids>`) and splice them in: `.venv/Scripts/python scripts/splice_shots.py <name> <ids>`. Send the user a phone copy under 30 MB (720 wide, about 1.8 Mbit/s). `qa_score.py` calibrates Blender videos itself (file names containing "blender").
 
 ### 8. Quality review
 Follow `references/qa-and-learning.md` (section 3): timing check, measured score against the target profile, then a visual review with fresh eyes (a sub-agent if you can start one), then `qa_score.py log`. Report to the user: the final score, the previous videos' scores, the weakest categories with their numbers, and the frames you looked at. If the log prints **GOAL REACHED** (85 or more), say so first: the user asked to be reminded so the self-improving loop can be switched off.
