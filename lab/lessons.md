@@ -11,6 +11,10 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
 the old engine's fields still apply where Blender reads the same story.json.
 
+**One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
+made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
+video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).
+
 **Every video gets brand-new sets (zaiyh, 2026-12-09).** Build new Blender world scripts at stage 4 for every set the
 story uses; never reuse an earlier video's room. Helpers and props may be reused (SKILL.md stage 4).
 
