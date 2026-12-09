@@ -7,6 +7,7 @@ The hair is exported worn, so r6.roblox_hair puts it back exactly (obj_head). On
 taken out per video (zaiyh: storage)."""
 import sys, os, re, json, shutil
 LIB = os.path.join("assets", "roblox", "hair", "library")
+TURNS = {"hg": 2}   # rigs exported facing another way: quarter turns for r6.roblox_hair (found by rendering)
 
 def read(path):
     V, VT, groups, cur, mats, faces = [], [], {}, None, {}, {}
@@ -33,13 +34,14 @@ def rigs_of(path, V, groups):
             P = [V[i] for i in vi]; lo = [min(p[k] for p in P) for k in range(3)]; hi = [max(p[k] for p in P) for k in range(3)]
             box[g] = ([(lo[k] + hi[k]) / 2 for k in range(3)], [hi[k] - lo[k] for k in range(3)], len(P))
     pre = lambda g: re.sub(r"\d+$", "", g)
-    rp = {pre(g) for g, (c, s, n) in box.items() if n == 42}
+    is_head = lambda s, n: n > 100 and all(abs(x - 1.2) < 0.15 for x in s)   # the standard Roblox head mesh
+    rp = {pre(g) for g, (c, s, n) in box.items() if n == 42 or (is_head(s, n) and not g.startswith("Handle"))}   # block rigs and mesh characters
     body = {g for g in box if pre(g) in rp}
-    out, seen = [], {}
+    out, seen, stem = [], {}, os.path.splitext(os.path.basename(path))[0]
     for g, (c, s, n) in box.items():
-        if g in body and n > 100 and all(abs(x - 1.2) < 0.15 for x in s):
+        if g in body and is_head(s, n) and not any(sum((c[k] - r["head"][k]) ** 2 for k in range(3)) < 0.01 for r in out):   # layered heads = one
             hair = [h for h, (hc, hs, hn) in box.items() if h not in body and hc[1] > c[1] - 1.2 and sum((hc[k] - c[k]) ** 2 for k in range(3)) < 2.25]
-            name = pre(g); seen[name] = seen.get(name, 0) + 1
+            name = pre(g) or stem; seen[name] = seen.get(name, 0) + 1   # parts named only 1..N: use the file name
             if seen[name] > 1: name += str(seen[name])          # the export has duplicate rig names (Sky, Charlie)
             out.append({"name": name, "file": os.path.abspath(path), "head": [round(x, 4) for x in c], "hair": hair})
     return out
@@ -48,6 +50,11 @@ def index(paths):
     rigs = []
     for p in paths:
         V, VT, groups, faces, mats, tex = read(p); rigs += rigs_of(p, V, groups)
+    seen = {}
+    for r in rigs:   # the same rig is often in several exports: keep every name unique
+        seen[r["name"].lower()] = seen.get(r["name"].lower(), 0) + 1
+        if seen[r["name"].lower()] > 1: r["name"] += f"_{os.path.splitext(os.path.basename(r['file']))[0]}"
+    assert len({r["name"].lower() for r in rigs}) == len(rigs), "duplicate rig names"
     os.makedirs(LIB, exist_ok=True); json.dump(rigs, open(os.path.join(LIB, "index.json"), "w"), indent=1)
     print(len(rigs), "rigs indexed ->", os.path.join(LIB, "index.json"))
 
@@ -69,7 +76,7 @@ def take(name, out):
         t = tex.get(mats.get(g))
         if t and os.path.exists(os.path.join(os.path.dirname(r["file"]), t)): shutil.copy(os.path.join(os.path.dirname(r["file"]), t), base + ".png")
         files.append(os.path.relpath(base + ".obj", os.path.join("assets", "roblox", "hair")).replace("\\", "/"))
-    print(json.dumps({"files": files}))
+    print(json.dumps(dict(files=files, **({"turns": TURNS[r["name"]]} if r["name"] in TURNS else {}))))
 
 if __name__ == "__main__":
     if sys.argv[1] == "index": index(sys.argv[2:])

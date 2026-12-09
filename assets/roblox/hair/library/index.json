@@ -1350,5 +1350,824 @@
    "Handle15",
    "Handle16"
   ]
+ },
+ {
+  "name": "NameItAnythingYouWant",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   80.0,
+   4.9712,
+   -60.9993
+  ],
+  "hair": [
+   "Handle1",
+   "Handle3"
+  ]
+ },
+ {
+  "name": "CuteGirl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   80.0,
+   4.2232,
+   -49.0
+  ],
+  "hair": [
+   "Handle4"
+  ]
+ },
+ {
+  "name": "White",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   76.0001,
+   4.6525,
+   -51.0001
+  ],
+  "hair": [
+   "Handle10",
+   "Handle13"
+  ]
+ },
+ {
+  "name": "VeronRemio",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   90.783,
+   4.5,
+   -58.0328
+  ],
+  "hair": [
+   "Handle15",
+   "Handle16"
+  ]
+ },
+ {
+  "name": "Toji_hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   22.0,
+   4.5,
+   25.0
+  ],
+  "hair": [
+   "Handle17",
+   "Handle18"
+  ]
+ },
+ {
+  "name": "StrawberryGirl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   84.0,
+   4.5,
+   -54.0
+  ],
+  "hair": [
+   "Handle19",
+   "Handle20"
+  ]
+ },
+ {
+  "name": "Startercharacter",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   90.0,
+   4.5,
+   -53.0
+  ],
+  "hair": [
+   "Handle21"
+  ]
+ },
+ {
+  "name": "Spiderman",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   79.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle22",
+   "Handle23",
+   "Handle25",
+   "Handle26"
+  ]
+ },
+ {
+  "name": "Slay",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   115.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle27",
+   "Handle28",
+   "Handle29"
+  ]
+ },
+ {
+  "name": "Rig_hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   -3.7541,
+   7.4973,
+   -3.4049
+  ],
+  "hair": []
+ },
+ {
+  "name": "RSix",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   91.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle30",
+   "Handle31",
+   "Handle32",
+   "Handle33"
+  ]
+ },
+ {
+  "name": "Purple",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   142.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle34",
+   "Handle35"
+  ]
+ },
+ {
+  "name": "Nobara",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   73.0,
+   4.5,
+   -47.0
+  ],
+  "hair": [
+   "Handle36",
+   "Handle37"
+  ]
+ },
+ {
+  "name": "NekoGirl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   87.0,
+   4.5,
+   -56.0
+  ],
+  "hair": [
+   "Handle38"
+  ]
+ },
+ {
+  "name": "Nanami_hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   28.0,
+   4.5,
+   22.0
+  ],
+  "hair": [
+   "Handle39",
+   "Handle41",
+   "Handle42"
+  ]
+ },
+ {
+  "name": "Npc",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   73.0,
+   4.5,
+   -54.0
+  ],
+  "hair": [
+   "Handle43"
+  ]
+ },
+ {
+  "name": "Muzan_hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   22.0,
+   4.5,
+   17.0
+  ],
+  "hair": [
+   "Handle44",
+   "Handle45",
+   "Handle46"
+  ]
+ },
+ {
+  "name": "Mom",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   77.0,
+   4.5,
+   -42.1407
+  ],
+  "hair": [
+   "Handle47"
+  ]
+ },
+ {
+  "name": "Mom2",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   73.0047,
+   5.067,
+   -42.0
+  ],
+  "hair": [
+   "Handle48",
+   "Handle49"
+  ]
+ },
+ {
+  "name": "hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   76.0187,
+   4.6283,
+   -60.808
+  ],
+  "hair": [
+   "Handle53",
+   "Handle55",
+   "Handle57",
+   "Handle58",
+   "Handle59"
+  ]
+ },
+ {
+  "name": "Me",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   100.0001,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle60",
+   "Handle61",
+   "Handle62"
+  ]
+ },
+ {
+  "name": "McdonaldsNekoWorker",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   74.3541,
+   4.5391,
+   -58.0129
+  ],
+  "hair": [
+   "Handle63",
+   "Handle64",
+   "Handle65",
+   "Handle66",
+   "Handle67",
+   "Handle69",
+   "Handle70",
+   "Handle71",
+   "Handle72"
+  ]
+ },
+ {
+  "name": "Man",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   82.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle73",
+   "Handle74",
+   "Handle75",
+   "Handle76"
+  ]
+ },
+ {
+  "name": "HeianRyomenSukunaModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   139.1935,
+   6.2094,
+   15.1666
+  ],
+  "hair": [
+   "Handle80"
+  ]
+ },
+ {
+  "name": "YujiRyomenSukunaModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   133.2635,
+   4.886,
+   15.1666
+  ],
+  "hair": [
+   "Handle81",
+   "Handle82"
+  ]
+ },
+ {
+  "name": "MegumiRyomenSukunaModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   126.85,
+   4.892,
+   15.1666
+  ],
+  "hair": [
+   "Handle83",
+   "Handle84",
+   "Handle85"
+  ]
+ },
+ {
+  "name": "MegumiRyomenSukunaModel2",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   121.331,
+   4.892,
+   15.1666
+  ],
+  "hair": [
+   "Handle86",
+   "Handle88"
+  ]
+ },
+ {
+  "name": "KidGojoSatoruModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   112.3345,
+   3.7605,
+   15.1175
+  ],
+  "hair": [
+   "Handle89",
+   "Handle90"
+  ]
+ },
+ {
+  "name": "StudentGojoSatoruModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   107.883,
+   4.89,
+   15.1666
+  ],
+  "hair": [
+   "Handle91",
+   "Handle92",
+   "Handle93"
+  ]
+ },
+ {
+  "name": "AwakenedGojoSatoruModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   102.539,
+   4.89,
+   15.1666
+  ],
+  "hair": []
+ },
+ {
+  "name": "TeacherGojoSatoruModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   97.6055,
+   4.9,
+   15.1666
+  ],
+  "hair": [
+   "Handle94"
+  ]
+ },
+ {
+  "name": "UnsealedGojoSatoruModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   92.9505,
+   5.0883,
+   15.1666
+  ],
+  "hair": [
+   "Handle95",
+   "Handle96"
+  ]
+ },
+ {
+  "name": "TeenYujiItadoriModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   83.3901,
+   5.0438,
+   15.1666
+  ],
+  "hair": [
+   "Handle97",
+   "Handle98"
+  ]
+ },
+ {
+  "name": "UniformYujiItadoriModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   77.9896,
+   5.0449,
+   15.1666
+  ],
+  "hair": [
+   "Handle99",
+   "Handle100"
+  ]
+ },
+ {
+  "name": "ShibuyaYujiItadoriModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   72.2507,
+   5.045,
+   15.1666
+  ],
+  "hair": [
+   "Handle101",
+   "Handle102"
+  ]
+ },
+ {
+  "name": "AwakenedYujiItadoriModel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   66.7253,
+   5.045,
+   15.1666
+  ],
+  "hair": [
+   "Handle103",
+   "Handle104"
+  ]
+ },
+ {
+  "name": "Guest",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   82.0,
+   4.5,
+   -44.0
+  ],
+  "hair": [
+   "Handle105"
+  ]
+ },
+ {
+  "name": "Girl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   71.0,
+   4.5,
+   -40.0
+  ],
+  "hair": [
+   "Handle106"
+  ]
+ },
+ {
+  "name": "Fall",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   136.0,
+   4.5,
+   -23.3469
+  ],
+  "hair": [
+   "Handle107",
+   "Handle108"
+  ]
+ },
+ {
+  "name": "Eren_hairttt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   20.0,
+   4.5,
+   23.0
+  ],
+  "hair": [
+   "Handle110",
+   "Handle111"
+  ]
+ },
+ {
+  "name": "EmoGirl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   93.0,
+   4.5,
+   -55.0
+  ],
+  "hair": [
+   "Handle112",
+   "Handle113",
+   "Handle114",
+   "Handle115",
+   "Handle116",
+   "Handle117",
+   "Handle118"
+  ]
+ },
+ {
+  "name": "Emo",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
+  "head": [
+   79.9999,
+   4.4729,
+   -55.0075
+  ],
+  "hair": [
+   "Handle119",
+   "Handle121",
+   "Handle122",
+   "Handle124"
+  ]
+ },
+ {
+  "name": "hdsds",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   75.0,
+   4.8691,
+   -40.0041
+  ],
+  "hair": [
+   "Handle1"
+  ]
+ },
+ {
+  "name": "Head",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   72.0,
+   3.0473,
+   -38.0
+  ],
+  "hair": [
+   "Handle2",
+   "Handle3"
+  ]
+ },
+ {
+  "name": "hdsds2",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   79.0,
+   4.8551,
+   -39.9997
+  ],
+  "hair": [
+   "Handle4",
+   "Handle5",
+   "Handle6",
+   "Handle7",
+   "Handle8"
+  ]
+ },
+ {
+  "name": "hdsds3",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   83.0,
+   4.5,
+   -48.0
+  ],
+  "hair": [
+   "Handle9"
+  ]
+ },
+ {
+  "name": "hdsds4",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   85.0041,
+   4.4572,
+   -52.0
+  ],
+  "hair": [
+   "Handle10",
+   "Handle11",
+   "Handle13"
+  ]
+ },
+ {
+  "name": "hdsds5",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hdsds.obj",
+  "head": [
+   86.0,
+   4.4479,
+   -60.0041
+  ],
+  "hair": [
+   "Handle14",
+   "Handle15"
+  ]
+ },
+ {
+  "name": "hg",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hg.obj",
+  "head": [
+   82.9767,
+   2.6681,
+   -58.1759
+  ],
+  "hair": [
+   "Handle1",
+   "Handle2"
+  ]
+ },
+ {
+  "name": "HeianRyomenSukunaModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   139.1935,
+   6.2094,
+   15.1666
+  ],
+  "hair": [
+   "Handle2"
+  ]
+ },
+ {
+  "name": "YujiRyomenSukunaModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   133.2635,
+   4.886,
+   15.1666
+  ],
+  "hair": [
+   "Handle3",
+   "Handle4"
+  ]
+ },
+ {
+  "name": "MegumiRyomenSukunaModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   126.85,
+   4.892,
+   15.1666
+  ],
+  "hair": [
+   "Handle5",
+   "Handle6",
+   "Handle7"
+  ]
+ },
+ {
+  "name": "MegumiRyomenSukunaModel2_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   121.331,
+   4.892,
+   15.1666
+  ],
+  "hair": [
+   "Handle8",
+   "Handle10"
+  ]
+ },
+ {
+  "name": "KidGojoSatoruModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   112.3345,
+   3.7605,
+   15.1175
+  ],
+  "hair": [
+   "Handle11",
+   "Handle12"
+  ]
+ },
+ {
+  "name": "StudentGojoSatoruModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   107.883,
+   4.89,
+   15.1666
+  ],
+  "hair": [
+   "Handle13",
+   "Handle14",
+   "Handle15"
+  ]
+ },
+ {
+  "name": "AwakenedGojoSatoruModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   102.539,
+   4.89,
+   15.1666
+  ],
+  "hair": []
+ },
+ {
+  "name": "TeacherGojoSatoruModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   97.6055,
+   4.9,
+   15.1666
+  ],
+  "hair": [
+   "Handle16"
+  ]
+ },
+ {
+  "name": "UnsealedGojoSatoruModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   92.9505,
+   5.0883,
+   15.1666
+  ],
+  "hair": [
+   "Handle17",
+   "Handle18"
+  ]
+ },
+ {
+  "name": "TeenYujiItadoriModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   83.3901,
+   5.0438,
+   15.1666
+  ],
+  "hair": [
+   "Handle19",
+   "Handle20"
+  ]
+ },
+ {
+  "name": "UniformYujiItadoriModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   77.9896,
+   5.0449,
+   15.1666
+  ],
+  "hair": [
+   "Handle21",
+   "Handle22"
+  ]
+ },
+ {
+  "name": "ShibuyaYujiItadoriModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   72.2507,
+   5.045,
+   15.1666
+  ],
+  "hair": [
+   "Handle23",
+   "Handle24"
+  ]
+ },
+ {
+  "name": "AwakenedYujiItadoriModel_more",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
+  "head": [
+   66.7253,
+   5.045,
+   15.1666
+  ],
+  "hair": [
+   "Handle25",
+   "Handle26"
+  ]
  }
 ]
