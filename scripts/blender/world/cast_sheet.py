@@ -13,7 +13,7 @@ BUILD = ["classic"] * 6
 if os.environ.get("BUILDS"):   # proportion options: me and grandma in each build
     LINE = [(k, f, "stand", {}) for k, f in (("me", "grin"), ("grandma", "happyArcs"))] * 3; BUILD = ["classic"] * 2 + ["bighead"] * 2 + ["slim"] * 2
 elif os.environ.get("FACES"):   # an emotion strip: one character, six faces
-    LINE = [(os.environ["FACES"], f, "stand", {}) for f in ("happyArcs", "smug", "surprised", "angryFrown", "heartbroken", "laugh")]
+    LINE = [(os.environ["FACES"], f, "stand", {}) for f in ("happyArcs", "smug", "shocked", "terrified", "heartbroken", "laugh")]
 else: LINE = [("me", "surprised", "stand", {}), ("grandma", "happyArcs", "stand", {"nose": 1, "ears": 0.7}), ("mayor", "grin", "wave", {}),
         ("otto", "cheeky", "pointSide", {}), ("teacher", "smug", "stand", {}), ("mayor_bluest", "shocked", "stand", {})]
 GAP = 0.62 if os.environ.get("FACES") else 1.3
@@ -26,4 +26,4 @@ box("wall", (12, 0.1, 5), (0, 1.6, 2.5), tmat("wall", "painted_plaster_wall", 2.
 light("key", "AREA", (-2.5, -3.5, 3.0), hexc("#ffcf96"), 500, 3.0, (math.radians(55), 0, math.radians(-35)))
 light("rim", "AREA", (2.5, 1.0, 3.0), hexc("#ffb070"), 200, 2.0, (math.radians(-40), 0, math.radians(160)))
 world = bpy.data.worlds.new("w"); scn.world = world; world.use_nodes = True; world.node_tree.nodes["Background"].inputs["Color"].default_value = list(hexc("#3a2a24")) + [1]
-render(OUT, SCALE, camera((0, -3.0, 1.3), (0, 0, 1.28), lens=40, fstop=0) if os.environ.get("FACES") else camera((0, -7.4, 1.0), (0, 0, 0.75), lens=35, fstop=0), res=(1920, 1080), save_blend=False)
+render(OUT, SCALE, camera((0, -3.0, 1.3), (0, 0, 1.28), lens=30, fstop=0) if os.environ.get("FACES") else camera((0, -7.4, 1.0), (0, 0, 0.75), lens=35, fstop=0), res=(1920, 1080), save_blend=False)

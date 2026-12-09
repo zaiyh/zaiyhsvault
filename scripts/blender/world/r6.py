@@ -123,17 +123,88 @@ def pants(spec, skin):
         return imat("pants" + k, cv.image("pants" + k))
     m = {k: side(k) for k in ("front", "back", "left", "right")}; m["top"] = cmat(c); m["bottom"] = cmat(shoe); return m
 
+# ------------------------------------------------------------------ faces drawn the way Roblox face decals look:
+# solid black tall oval eyes, thick black brows, thin black line mouths or open black mouths with white teeth.
+# Same for every character (no per-character eye shapes); expressions from avatar.FACES (eyes, brows, mouth, extras).
+_FIMG = {}
+def roblox_face(face, blue_nose=0.0, S=1024):
+    key = (face, round(blue_nose, 2))
+    if key in _FIMG: return _FIMG[key]
+    eyes, brows, mouth, extra = AV.FACES.get(face, AV.FACES["neutralTalk"])
+    g = np.mgrid[0:S, 0:S].astype(np.float32); V = g[0] / (S - 1) * 2 - 1; X = g[1] / (S - 1) * 2 - 1   # decal spans 1.4 studs
+    img = np.zeros((S, S, 4), np.float32)
+    def put(m, col, a=1.0): img[m, :3] = rgb(col); img[m, 3] = a
+    def ell(cx, cy, rx, ry): return ((X - cx) / rx) ** 2 + ((V - cy) / ry) ** 2 < 1
+    def seg(x0, y0, x1, y1, th):
+        dx, dy = x1 - x0, y1 - y0; t = np.clip(((X - x0) * dx + (V - y0) * dy) / (dx * dx + dy * dy + 1e-9), 0, 1)
+        return np.hypot(X - x0 - t * dx, V - y0 - t * dy) < th
+    def arc(cx, cy, rx, ry, th, a0, a1):      # ellipse arc, angles in radians (0 = right, pi/2 = up)
+        a = np.arctan2((V - cy) / ry, (X - cx) / rx); r = np.hypot((X - cx) / rx, (V - cy) / ry)
+        return (np.abs(r - 1) * min(rx, ry) < th) & (a >= a0) & (a <= a1)
+    K, WH, RED, LINE = "#111111", "#ffffff", "#c8323c", 0.026
+    EX, EY, RX, RY = 0.25, 0.16, 0.055, 0.125            # Roblox eye spacing and size on the head
+    for s in (-1, 1):
+        x = s * EX
+        if eyes in ("oval", "big") or (eyes == "wink" and s < 0):
+            k = 1.15 if eyes == "big" else 1.0; put(ell(x, EY, RX * k, RY * k), K)
+            put(ell(x - 0.018 * k, EY + 0.05 * k, 0.022 * k, 0.034 * k), WH); put(ell(x + 0.02 * k, EY - 0.05 * k, 0.011 * k, 0.016 * k), WH)   # shiny eyes, as in the reference
+        elif eyes == "half":                               # heavy lid: the oval cut flat on top
+            put(ell(x, EY - 0.03, RX, RY) & (V < EY + 0.02), K); put(ell(x - 0.015, EY - 0.04, 0.018, 0.026), WH); put(seg(x - 0.08, EY + 0.03, x + 0.08, EY + 0.03, LINE * 0.9), K)
+        elif eyes in ("arcs", "wink"): put(arc(x, EY - 0.05, 0.075, 0.08, LINE * 1.2, 0.25, 2.9), K)              # ^ ^
+        elif eyes == "closed": put(arc(x, EY + 0.03, 0.075, 0.05, LINE * 1.1, -2.9, -0.25), K)                    # sleeping
+        elif eyes == "small": put(ell(x, EY, 0.035, 0.06), K)
+        elif eyes == "wide":                               # shocked: white eyes, small black pupils
+            put(ell(x, EY, 0.095, 0.15), K); put(ell(x, EY, 0.075, 0.13), WH); put(ell(x, EY - 0.01, 0.03, 0.045), K)
+        elif eyes == "stars":
+            put(seg(x - 0.09, EY, x + 0.09, EY, 0.03) | seg(x, EY - 0.12, x, EY + 0.12, 0.03) | ell(x, EY, 0.05, 0.06), "#f5c518")
+        elif eyes == "hearts":
+            put(ell(x - 0.035, EY + 0.02, 0.045, 0.045) | ell(x + 0.035, EY + 0.02, 0.045, 0.045) | seg(x - 0.065, EY, x, EY - 0.09, 0.03) | seg(x + 0.065, EY, x, EY - 0.09, 0.03), "#e8283c")
+        elif eyes == "squeeze": put(seg(x - s * 0.07, EY + 0.06, x + s * 0.04, EY, LINE) | seg(x + s * 0.04, EY, x - s * 0.07, EY - 0.06, LINE), K)   # > <
+        BY = EY + RY + 0.07
+        if brows == "angry": put(seg(x - s * 0.1, BY - 0.04, x + s * 0.06, BY + 0.05, 0.036), K)   # low at the middle
+        elif brows == "worried": put(seg(x - s * 0.1, BY + 0.04, x + s * 0.06, BY - 0.03, 0.032), K)   # high at the middle
+        elif brows == "raised": put(arc(x, BY - 0.02, 0.085, 0.05, 0.032, 0.5, 2.65), K)
+        elif brows == "flat": put(seg(x - 0.08, BY, x + 0.08, BY, 0.032), K)
+    MY = -0.2
+    if mouth == "smile": put(arc(0, MY + 0.1, 0.2, 0.12, LINE, -2.55, -0.6), K)
+    elif mouth in ("bigsmile", "grin", "laugh"):           # open D-shaped mouth, white teeth on top
+        h = {"laugh": 0.2, "grin": 0.12, "bigsmile": 0.16}[mouth]; w = 0.24 if mouth == "grin" else 0.2
+        m = ell(0, MY + 0.06, w, h) & (V < MY + 0.06); put(m, K); put(m & (V > MY + 0.06 - 0.045), WH)
+        if mouth == "grin": put(m & (V < MY + 0.06 - 0.075) & (V > MY + 0.06 - 0.11), WH)
+        if mouth == "laugh": put(m & ell(0, MY - 0.11, 0.09, 0.05), RED)
+    elif mouth == "talk": put(ell(0, MY, 0.07, 0.055), K); put(ell(0, MY - 0.022, 0.045, 0.022), RED)
+    elif mouth == "flat": put(seg(-0.1, MY, 0.1, MY, LINE), K)
+    elif mouth == "frown": put(arc(0, MY - 0.12, 0.16, 0.1, LINE, 0.6, 2.55), K)
+    elif mouth == "o": put(ell(0, MY, 0.05, 0.06), K)
+    elif mouth == "O": put(ell(0, MY - 0.03, 0.1, 0.14), K); put(ell(0, MY - 0.1, 0.06, 0.04), RED)
+    elif mouth == "smirk": put(seg(-0.13, MY - 0.01, 0.05, MY - 0.01, LINE) | arc(0.05, MY + 0.06, 0.09, 0.07, LINE, -1.57, -0.15), K)
+    elif mouth == "wavy": put((np.abs(V - (MY + 0.025 * np.sin(X * 32))) < LINE) & (np.abs(X) < 0.15), K)
+    elif mouth == "teeth":                                 # gritted: black box, white teeth, black gaps
+        put((np.abs(X) < 0.17) & (np.abs(V - MY) < 0.065), K); put((np.abs(X) < 0.15) & (np.abs(V - MY) < 0.045), WH)
+        for k in (-2, -1, 0, 1, 2): put(seg(k * 0.05, MY - 0.045, k * 0.05, MY + 0.045, 0.008), K)
+        put(seg(-0.15, MY, 0.15, MY, 0.007), K)
+    elif mouth == "pout": put(arc(0, MY - 0.06, 0.06, 0.05, LINE, 0.4, 2.7), K)
+    if "blush" in extra:
+        for s in (-1, 1): put(ell(s * 0.4, EY - 0.18, 0.09, 0.04), "#f07a8c", 0.75)
+    if "sweat" in extra: put(ell(0.5, EY + 0.12, 0.04, 0.065) | seg(0.5, EY + 0.17, 0.5, EY + 0.24, 0.014), "#8fd4f5")
+    if "tear" in extra or "tears" in extra:
+        for s in ((-1, 1) if "tears" in extra else (1,)): put((np.abs(X - s * EX) < 0.028) & (V < EY - 0.1) & (V > EY - 0.45), "#8fd4f5", 0.9)
+    if blue_nose > 0.02: put(ell(0, -0.03, 0.07, 0.055), BLUE, min(1.0, blue_nose))
+    img = img.reshape(S // 2, 2, S // 2, 2, 4).mean((1, 3))  # 2x supersampling: smooth edges
+    im = bpy.data.images.new(f"rface_{face}_{key[1]}", S // 2, S // 2, alpha=True); im.pixels.foreach_set(img.ravel()); im.pack()
+    _FIMG[key] = im; return im
+
 # ------------------------------------------------------------------ head: the classic round head with a face decal projected on the front
 def head(spec, face, skin, blue_nose, hc, parent):
     bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.6 * U, depth=1.2 * U, location=(0, 0, hc)); o = bpy.context.object; o.name = "head"
     bv = o.modifiers.new("round", "BEVEL"); bv.width = 0.24 * U; bv.segments = 6; bv.limit_method = "ANGLE"
     bpy.ops.object.shade_smooth()
-    img = AV.face_image(face, spec, blue_nose)
+    img = roblox_face(face, blue_nose)
     m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
-    b.inputs["Roughness"].default_value = 0.42
+    b.inputs["Roughness"].default_value = 0.7   # matte, so the face's black stays black
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.vector_type = "POINT"
-    mp.inputs["Scale"].default_value = (1 / (1.4 * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
-    # the decal spans 1.4 studs: Roblox-sized eyes and mouth
+    mp.inputs["Scale"].default_value = (1 / (2.3 * U),) * 3; mp.inputs["Rotation"].default_value = (-math.pi / 2, 0, 0); mp.inputs["Location"].default_value = (0.5, 0.5, 0)
+    # the decal spans 2.3 studs (reference: big, bold faces): Roblox-sized eyes and mouth
     tx = N.new("ShaderNodeTexImage"); tx.image = img; tx.extension = "CLIP"
     sx = N.new("ShaderNodeSeparateXYZ"); lt = N.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0
     mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"
