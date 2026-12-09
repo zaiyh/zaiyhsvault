@@ -109,6 +109,16 @@ def model(name, loc, rot_z=0.0, height=None, scale=1.0):
     root.scale = (scale,) * 3; root.location = loc; root.rotation_euler = (0, 0, rot_z)
     return root
 
+def bbox(root):
+    """world-space (min, max) corners of everything under `root`"""
+    bpy.context.view_layer.update(); from mathutils import Vector
+    ps = [o.matrix_world @ Vector(c) for o in root.children_recursive if o.type == "MESH" for c in o.bound_box]
+    return tuple(min(p[i] for p in ps) for i in range(3)), tuple(max(p[i] for p in ps) for i in range(3))
+
+def ground(root, z=0.0):
+    """drop a model so its lowest point sits at height z"""
+    (_, _, z0), _ = bbox(root); root.location.z += z - z0; return root
+
 def drop_mesh(name, size, loc, m, rot=(0, 0, 0)):
     """the mayor's blue drop: a flat teardrop sticker (point up), `size` = height in metres"""
     me = bpy.data.meshes.new(name); bm = bmesh.new()

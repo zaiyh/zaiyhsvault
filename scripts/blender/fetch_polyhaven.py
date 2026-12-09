@@ -16,7 +16,8 @@ MODELS = ["ArmChair_01", "Rockingchair_01", "Television_01", "television_02", "v
           "bench_vice_01", "screwdrivers_02", "adjustable_wrench", "metal_toolbox", "wooden_bookshelf_worn", "vintage_cabinet_01",
           "painted_wooden_cabinet", "fancy_picture_frame_01", "standing_picture_frame_01", "ornate_mirror_01", "marble_bust_01",
           "portable_cassette_player", "potted_plant_02", "side_table_01", "coffee_table_round_01", "wall_clock", "SchoolDesk_01",
-          "SchoolChair_01", "standing_chalkboard_01", "street_lamp_01", "painted_wooden_bench", "wooden_crate_01", "planter_box_01"]
+          "SchoolChair_01", "standing_chalkboard_01", "street_lamp_01", "painted_wooden_bench", "wooden_crate_01", "planter_box_01",
+          "hanging_picture_frame_01", "hanging_picture_frame_02", "hanging_picture_frame_03"]
 HDRIS = ["aarfontein_dusk", "belfast_sunset_puresky"]
 TEX_MAPS = {"Diffuse": "diff", "nor_gl": "nor_gl", "Rough": "rough", "AO": "ao"}
 
