@@ -1,6 +1,6 @@
 # liars-blue ("Liars Turn Blue Here"), Blender render, 2026-12-09
 
-**Final 57.7** = measured 58.0 x 0.7 + visual 57 x 0.3 (fresh-eyes sub-agent, stills only). The first video rendered in
+**Final 57.7 (first scoring) -> see the update at the end** = measured 58.0 x 0.7 + visual 57 x 0.3 (fresh-eyes sub-agent, stills only). The first video rendered in
 the Blender engine. Scored with the Blender calibration in qa_score.py (ENGINE_GAIN: edges x1.52, frame change x1.28,
 measured on this same story rendered by both engines; before it, 55.4). Rows below are from the uncalibrated run except
 detail 25 (edge 5.1 %) and camera 60 (median 2.73).
@@ -32,3 +32,9 @@ captions over chins (3 Otto, 37 Mayor, 49 Otto); list 59-61 reads as abstract bl
    lens at eye height and the ceiling lamp out of frame.
 4. **Chin above 62 % in every close-up** (also in Blender FACE_FRONT and pulls); check one frame per close-up.
 5. **Blue must contrast:** no character whose outfit is near the "blue" skin colour (Grandma's lavender sweater).
+
+## Update, 2026-12-09 (after zaiyh's 'fix and change it')
+Re-rendered with frame_faces (chins above the captions, 49 shots reframed) in 26 min of frames (was 61) + 2.3 min encode.
+Narration now scored against the house voice and the ending against the house ending (qa_score.py VOICE, HOUSE_END).
+Measured 68.2; visual kept at 57 (not re-reviewed). Still open: Grandma's ceiling lamp in her close-ups; the caption over the
+Mayor's chin on Grandma's TV (shot 37, the feed is a separate set); Grandma's hair top cropped in a few tight close-ups (24, 26, 38).
