@@ -48,3 +48,4 @@ An anime academy duel (two rivals in a snowy courtyard, about 38 s). zaiyh wants
 9. The official calls "Enough!"; the loser's furious close-up.
 Ours: the academy yard (light-novel dressing), Aldric's gold fire, Ren walks through it, one hit, Aldric's sword
 spins away, cut on his cheek, red-faced "You'll pay for that, Gray Boy."
+- After the win (zaiyh): Ren feels amazing, strongest kid in the castle, grins the whole walk home (draft 4).
