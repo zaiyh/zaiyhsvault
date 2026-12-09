@@ -180,6 +180,11 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
   the class TV and Grandma's TV (shots 13-16, 21, 30, 37-40, 44-46); 53 = the drop in the screen corner; the hatch shots
   55-61 have their own close-ups (hatch, goo, list, Grandma's line, last line). Town-square podiums lowered to the R6 cast's
   chest (they hid the mouths). Still to look at: 17/18/63/73 are the same empty hall wide; the mayor's office TV has no feed.
+- **Extras (2026-12-09, zaiyh: "no extras at all"):** storyboard.py restages story.json's `crowds` per Blender set: classmates in
+  the empty desk chairs, the debate audience in three rows behind the barriers, townsfolk walking the square's sides. Random
+  outfits (no saturated blue), simple blocky hair (crowd rule), faces from the crowd's mood. Seeded by shot id, so stable.
+- **Faces (zaiyh, 2026-12-09):** the kit faces read too goofy for the story: rebuild them with Face Kit 2, BUT keep the mayor's
+  comic faces in the debate ending (76-80: smug grin, eye-roll, shocked, fuming): "those are awesome".
 - Still open: blue-nose overlay on kit faces; glasses for grandma; Face Kit 2 (separated face parts, Documents/roblox blendeer/face kittt2.obj) for special/comedy faces.
 - Roblox Studio is connected as an MCP server (Roblox_Studio, Studio's built-in StudioMCP via %LOCALAPPDATA%\Roblox\mcp.bat);
   scripts/roblox/AttachHair.server.lua wears a hair with Humanoid:AddAccessory. Never sign in to Roblox for the user.

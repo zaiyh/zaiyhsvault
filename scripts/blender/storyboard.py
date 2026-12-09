@@ -52,6 +52,49 @@ def actors_of(shot):
         out.append(dict(key=ac["character"], loc=(x, y, z), yaw=face_to((x, y), look), pose=pose, face=face, blue=ac.get("blue") or {}, seat=seat))
     return out
 
+# ------------------------------------------------------------------ extras: story.json's crowds, restaged per Blender set
+import random
+MOOD_FACES = {"calm": ["neutralTalk", "dotSmile", "hopeful", "thinking", "relieved"], "cheer": ["grin", "laugh", "bigHappy", "excited", "proud"],
+              "worried": ["worried", "nervous", "awkward", "confused", "suspicious"], "stunned": ["shocked", "surprised", "hollowShock", "panicked", "terrified"]}
+SKINS = ["#f0d2b4", "#e0b48c", "#c08a64", "#8d5a3c", "#5e3a26", "#f5dcc8", "#d6a07a"]
+CLOTH = ["#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#16a085", "#8e44ad", "#d35400", "#7f8c8d", "#ecf0f1", "#2c3e50", "#a0522d", "#e8a0b4"]   # no saturated blue: it is the mayor's
+HAIRS = ["slickBack", "animeMessy", "bob", "wispyBun", "capBack"]
+HAIR_COL = ["#1a1414", "#3a2418", "#6b4226", "#a0522d", "#e8c048", "#d8d0c4"]
+
+def extra_spec(rng):
+    kind = rng.choice([None, "stripes", "sweater", "jacket", "plaid"]); c = rng.choice(CLOTH)
+    torso = {"color": c, "color2": rng.choice(CLOTH)}
+    if kind: torso["kind"] = kind
+    return {"skin": rng.choice(SKINS), "outfit": {"torso": torso, "sleeves": {"color": c, "length": rng.choice([0.45, 1.0])},
+            "legs": {"color": rng.choice(["#3a3a3e", "#2c3e50", "#6b4f3a", "#7f8c8d", "#1a1a1e"]), "style": rng.choice(["pants", "pants", "shorts"]), "shoes": rng.choice(["#222222", "#f4f2ee", "#6b4226"])}},
+            "hair": {"style": rng.choice(HAIRS), "color": rng.choice(HAIR_COL), "hat": rng.choice(CLOTH)}}
+
+def extra_spots(shot, taken, rng):
+    """(x, y, z, look, seat, pose) for the shot's crowd in this set; nobody within 0.7 of a cast member"""
+    crowds = shot.get("crowds") or []
+    if not crowds: return []
+    n = sum(c.get("count", 0) for c in crowds); mood = crowds[0].get("mood", "calm"); spots = []
+    if SET == "classroom" and not HATCH:   # classmates in the empty chairs, facing the board
+        for y in (-2.6, -1.2, 0.2):
+            for x in (-2.6, -0.9, 0.8, 2.5): spots.append((x, y - 0.5, 0, (x, y + 5), 0.45, "sit"))
+    elif SET == "townSquare" and n >= 20:   # the debate audience behind the barriers, facing the stage
+        for r_, y in enumerate((SY - 7.2, SY - 8.2, SY - 9.2)):
+            for k in range(10):
+                x = -4.5 + k + (0.5 if r_ % 2 else 0) + rng.uniform(-0.15, 0.15)
+                spots.append((x, y + rng.uniform(-0.15, 0.15), 0, (x * 0.4, SY), None, rng.choice(["wave", "pointUp", "stand"]) if mood == "cheer" else "stand"))
+    elif SET == "townSquare":   # townsfolk walking along both sides of the square
+        for s in (-1, 1):
+            for k in range(6): spots.append((s * rng.uniform(4.6, 6.4), SY - 10 + k * 1.3, 0, (s * 5.5, SY + (20 if k % 2 else -20)), None, "walk"))
+    spots = [p for p in spots if all(math.hypot(p[0] - t[0], p[1] - t[1]) > 0.7 for t in taken)]
+    rng.shuffle(spots)
+    return [(p, mood) for p in spots[:min(n, 26)]]
+
+def extras(shot, acs):
+    rng = random.Random(shot["id"]); out = []
+    for k, ((x, y, z, look, seat, pose), mood) in enumerate(extra_spots(shot, [a["loc"] for a in acs], rng)):
+        out.append(r6.avatar(f"extra{k}", extra_spec(rng), (x, y, z), face_to((x, y), look), pose, rng.choice(MOOD_FACES.get(mood, MOOD_FACES["calm"])), {}, seat_h=seat))
+    return out
+
 def head_pos(root):
     for o in root.children_recursive:
         if o.name.startswith("head") and o.type == "MESH": return o.matrix_world.translation.copy()
@@ -144,6 +187,7 @@ for i, shot in enumerate(story["shots"], 1):
     made, extra, acs = [], [], actors_of(shot)
     for ac in acs:
         made.append(r6.avatar(ac["key"], cast[ac["key"]], ac["loc"], ac["yaw"], ac["pose"], ac["face"], ac["blue"], seat_h=ac["seat"]))
+    crowd = extras(shot, acs)
     bpy.context.view_layer.update()
     frame = labels.get(shot["id"], {}).get("camera", "close-up").split(",")[0].strip()
     lens, fstop = 24, 0
@@ -167,7 +211,7 @@ for i, shot in enumerate(story["shots"], 1):
     cam = W.camera(tuple(p), tuple(a_), lens=lens, fstop=fstop)
     for k in extra: k.constraints.new("TRACK_TO").target = cam.constraints[0].target
     W.render(os.path.join(OUTDIR, f"{i:03d}.png"), SCALE, cam, samples=16, save_blend=False); n += 1
-    for r in made:
+    for r in made + crowd:
         for o in list(r.children_recursive) + [r]: bpy.data.objects.remove(o, do_unlink=True)
     for o in extra + ([feed] if feed else []) + [c.target for c in cam.constraints if c.target] + [cam]: bpy.data.objects.remove(o, do_unlink=True)
 print("storyboard:", SET, "hatch" if HATCH else "", n, "frames")
