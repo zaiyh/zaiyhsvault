@@ -1,0 +1,1354 @@
+[
+ {
+  "name": "Malik",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -1.6712,
+   4.5009,
+   56.2862
+  ],
+  "hair": [
+   "Handle1",
+   "Handle2",
+   "Handle3"
+  ]
+ },
+ {
+  "name": "Mikhail",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -10.5112,
+   4.5009,
+   84.108
+  ],
+  "hair": [
+   "Handle4"
+  ]
+ },
+ {
+  "name": "Lincoln",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   11.2853,
+   4.5009,
+   47.4978
+  ],
+  "hair": [
+   "Handle5",
+   "Handle6"
+  ]
+ },
+ {
+  "name": "Ezra",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.5117,
+   4.5009,
+   47.5562
+  ],
+  "hair": [
+   "Handle7"
+  ]
+ },
+ {
+  "name": "Charlie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -3.4044,
+   4.5009,
+   69.1732
+  ],
+  "hair": [
+   "Handle8",
+   "Handle9",
+   "Handle10"
+  ]
+ },
+ {
+  "name": "Blinn",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   11.343,
+   4.5009,
+   40.1977
+  ],
+  "hair": [
+   "Handle11"
+  ]
+ },
+ {
+  "name": "Marcus",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -34.2729,
+   4.5009,
+   55.2128
+  ],
+  "hair": [
+   "Handle12",
+   "Handle13"
+  ]
+ },
+ {
+  "name": "Emmanuel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -32.9301,
+   4.5248,
+   92.7837
+  ],
+  "hair": [
+   "Handle14"
+  ]
+ },
+ {
+  "name": "Steven",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -28.8064,
+   4.5009,
+   92.9852
+  ],
+  "hair": [
+   "Handle15",
+   "Handle16"
+  ]
+ },
+ {
+  "name": "Christian",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -24.2501,
+   4.5248,
+   92.6236
+  ],
+  "hair": [
+   "Handle17",
+   "Handle18"
+  ]
+ },
+ {
+  "name": "Noriel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -19.9594,
+   4.5248,
+   92.626
+  ],
+  "hair": [
+   "Handle19"
+  ]
+ },
+ {
+  "name": "Kennedy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -15.146,
+   4.5782,
+   92.6655
+  ],
+  "hair": [
+   "Handle20",
+   "Handle21"
+  ]
+ },
+ {
+  "name": "Arvin",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -10.8758,
+   4.5011,
+   92.8138
+  ],
+  "hair": [
+   "Handle22",
+   "Handle23"
+  ]
+ },
+ {
+  "name": "James",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -6.6154,
+   4.5782,
+   92.7837
+  ],
+  "hair": [
+   "Handle24"
+  ]
+ },
+ {
+  "name": "Von",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -2.2719,
+   4.5782,
+   92.6352
+  ],
+  "hair": [
+   "Handle25",
+   "Handle26"
+  ]
+ },
+ {
+  "name": "William",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   2.0646,
+   4.5782,
+   92.6236
+  ],
+  "hair": [
+   "Handle27"
+  ]
+ },
+ {
+  "name": "Ivan",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   6.3553,
+   4.5782,
+   92.626
+  ],
+  "hair": [
+   "Handle28",
+   "Handle29"
+  ]
+ },
+ {
+  "name": "Ford",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -32.5855,
+   4.6895,
+   84.2882
+  ],
+  "hair": [
+   "Handle30",
+   "Handle31"
+  ]
+ },
+ {
+  "name": "Elijah",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -28.2355,
+   4.6895,
+   84.3381
+  ],
+  "hair": [
+   "Handle32",
+   "Handle33"
+  ]
+ },
+ {
+  "name": "Rany",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -23.8919,
+   4.6895,
+   84.1896
+  ],
+  "hair": [
+   "Handle34",
+   "Handle35"
+  ]
+ },
+ {
+  "name": "Darcy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -19.5555,
+   4.6895,
+   84.1781
+  ],
+  "hair": [
+   "Handle36"
+  ]
+ },
+ {
+  "name": "Jett",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -15.2647,
+   4.6895,
+   84.1804
+  ],
+  "hair": [
+   "Handle37",
+   "Handle38"
+  ]
+ },
+ {
+  "name": "Joeward",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -32.7967,
+   4.5009,
+   76.7488
+  ],
+  "hair": [
+   "Handle39",
+   "Handle40"
+  ]
+ },
+ {
+  "name": "JhayMark",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -28.4467,
+   4.5009,
+   76.7987
+  ],
+  "hair": [
+   "Handle41"
+  ]
+ },
+ {
+  "name": "Rustom",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -23.9948,
+   4.5009,
+   76.7488
+  ],
+  "hair": [
+   "Handle42"
+  ]
+ },
+ {
+  "name": "Lox",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -19.6448,
+   4.5009,
+   76.7987
+  ],
+  "hair": [
+   "Handle43",
+   "Handle44"
+  ]
+ },
+ {
+  "name": "Sky",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -15.3013,
+   4.5009,
+   76.6502
+  ],
+  "hair": [
+   "Handle45",
+   "Handle46"
+  ]
+ },
+ {
+  "name": "Sky2",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -10.9649,
+   4.5009,
+   76.6386
+  ],
+  "hair": [
+   "Handle47",
+   "Handle48"
+  ]
+ },
+ {
+  "name": "Sky3",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -6.6741,
+   4.5009,
+   76.641
+  ],
+  "hair": [
+   "Handle49",
+   "Handle50",
+   "Handle51"
+  ]
+ },
+ {
+  "name": "Lance",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -12.2775,
+   4.5009,
+   62.2477
+  ],
+  "hair": [
+   "Handle52"
+  ]
+ },
+ {
+  "name": "Owen",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -4.3659,
+   4.5009,
+   40.1371
+  ],
+  "hair": [
+   "Handle53",
+   "Handle54"
+  ]
+ },
+ {
+  "name": "Ian",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -8.3736,
+   4.5009,
+   40.2326
+  ],
+  "hair": [
+   "Handle55"
+  ]
+ },
+ {
+  "name": "Adrian",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -0.2593,
+   4.5009,
+   40.1891
+  ],
+  "hair": [
+   "Handle56"
+  ]
+ },
+ {
+  "name": "Elias",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -16.3102,
+   4.5013,
+   62.2463
+  ],
+  "hair": [
+   "Handle57",
+   "Handle58"
+  ]
+ },
+ {
+  "name": "Mikki",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -8.2003,
+   4.5009,
+   62.225
+  ],
+  "hair": [
+   "Handle59",
+   "Handle60"
+  ]
+ },
+ {
+  "name": "Reuben",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -20.4787,
+   4.5341,
+   62.2962
+  ],
+  "hair": [
+   "Handle61",
+   "Handle62"
+  ]
+ },
+ {
+  "name": "Philip",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -33.4494,
+   4.5341,
+   62.4539
+  ],
+  "hair": [
+   "Handle63",
+   "Handle64"
+  ]
+ },
+ {
+  "name": "Donnie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -29.1059,
+   4.5341,
+   62.3054
+  ],
+  "hair": [
+   "Handle65"
+  ]
+ },
+ {
+  "name": "Devin",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -24.7694,
+   4.5341,
+   62.2939
+  ],
+  "hair": [
+   "Handle66",
+   "Handle67"
+  ]
+ },
+ {
+  "name": "Lemmuel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -33.5469,
+   4.5155,
+   69.2273
+  ],
+  "hair": [
+   "Handle68"
+  ]
+ },
+ {
+  "name": "Benjie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -29.2034,
+   4.5155,
+   69.0788
+  ],
+  "hair": [
+   "Handle69",
+   "Handle70"
+  ]
+ },
+ {
+  "name": "Arch",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -24.867,
+   4.5155,
+   69.0673
+  ],
+  "hair": [
+   "Handle71",
+   "Handle72"
+  ]
+ },
+ {
+  "name": "Jose",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -20.5763,
+   4.5155,
+   69.0696
+  ],
+  "hair": [
+   "Handle73"
+  ]
+ },
+ {
+  "name": "Crescarl",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -16.0651,
+   4.596,
+   68.9407
+  ],
+  "hair": [
+   "Handle74"
+  ]
+ },
+ {
+  "name": "Miguel",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -11.8846,
+   4.596,
+   69.009
+  ],
+  "hair": [
+   "Handle75"
+  ]
+ },
+ {
+  "name": "Ryan",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -7.5345,
+   4.596,
+   69.0589
+  ],
+  "hair": [
+   "Handle76"
+  ]
+ },
+ {
+  "name": "Bowie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.3401,
+   4.5009,
+   40.3986
+  ],
+  "hair": [
+   "Handle77"
+  ]
+ },
+ {
+  "name": "Charlie2",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   0.809,
+   4.5009,
+   68.9103
+  ],
+  "hair": [
+   "Handle78",
+   "Handle79"
+  ]
+ },
+ {
+  "name": "Cydrit",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.1455,
+   4.5009,
+   68.8988
+  ],
+  "hair": [
+   "Handle80",
+   "Handle81"
+  ]
+ },
+ {
+  "name": "Angelo",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   9.4362,
+   4.5009,
+   68.9012
+  ],
+  "hair": [
+   "Handle82"
+  ]
+ },
+ {
+  "name": "Griffin",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -29.2524,
+   4.5001,
+   55.6122
+  ],
+  "hair": [
+   "Handle83",
+   "Handle84"
+  ]
+ },
+ {
+  "name": "Sam",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -25.0718,
+   4.5001,
+   55.6805
+  ],
+  "hair": [
+   "Handle85",
+   "Handle86"
+  ]
+ },
+ {
+  "name": "Wyatt",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -20.7218,
+   4.5001,
+   55.7304
+  ],
+  "hair": [
+   "Handle87",
+   "Handle88"
+  ]
+ },
+ {
+  "name": "Quinton",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -16.3783,
+   4.5001,
+   55.5819
+  ],
+  "hair": [
+   "Handle89",
+   "Handle90"
+  ]
+ },
+ {
+  "name": "Ollie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -12.0419,
+   4.5001,
+   55.5704
+  ],
+  "hair": [
+   "Handle91"
+  ]
+ },
+ {
+  "name": "Blake",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -7.7511,
+   4.5001,
+   55.5727
+  ],
+  "hair": [
+   "Handle92"
+  ]
+ },
+ {
+  "name": "Danny",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -35.3023,
+   4.5001,
+   47.169
+  ],
+  "hair": [
+   "Handle93"
+  ]
+ },
+ {
+  "name": "Alexander",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -31.0115,
+   4.5001,
+   47.1713
+  ],
+  "hair": [
+   "Handle94",
+   "Handle95"
+  ]
+ },
+ {
+  "name": "Levi",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -26.7751,
+   4.5,
+   47.2109
+  ],
+  "hair": [
+   "Handle96"
+  ]
+ },
+ {
+  "name": "Jamie",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -22.5945,
+   4.5,
+   47.2791
+  ],
+  "hair": [
+   "Handle97",
+   "Handle98"
+  ]
+ },
+ {
+  "name": "Michi",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -18.2446,
+   4.5,
+   47.329
+  ],
+  "hair": [
+   "Handle99"
+  ]
+ },
+ {
+  "name": "Shay",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -13.901,
+   4.5,
+   47.1805
+  ],
+  "hair": [
+   "Handle100",
+   "Handle101"
+  ]
+ },
+ {
+  "name": "Cole",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -9.5646,
+   4.5,
+   47.169
+  ],
+  "hair": [
+   "Handle102",
+   "Handle103"
+  ]
+ },
+ {
+  "name": "Faris",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -5.2739,
+   4.5,
+   47.1714
+  ],
+  "hair": [
+   "Handle105",
+   "Handle106"
+  ]
+ },
+ {
+  "name": "Wilson",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -0.9609,
+   4.5009,
+   47.3578
+  ],
+  "hair": [
+   "Handle107"
+  ]
+ },
+ {
+  "name": "Oscar",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -34.5734,
+   4.5009,
+   40.2052
+  ],
+  "hair": [
+   "Handle108"
+  ]
+ },
+ {
+  "name": "Ren",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -29.8941,
+   4.5009,
+   40.3131
+  ],
+  "hair": [
+   "Handle109"
+  ]
+ },
+ {
+  "name": "Trevor",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -25.544,
+   4.5009,
+   40.3629
+  ],
+  "hair": [
+   "Handle110",
+   "Handle111"
+  ]
+ },
+ {
+  "name": "Maximus",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -12.5734,
+   4.5009,
+   40.2052
+  ],
+  "hair": [
+   "Handle112",
+   "Handle113"
+  ]
+ },
+ {
+  "name": "Brett",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -16.8641,
+   4.5009,
+   40.2028
+  ],
+  "hair": [
+   "Handle114"
+  ]
+ },
+ {
+  "name": "Jeremy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -21.2005,
+   4.5009,
+   40.2144
+  ],
+  "hair": [
+   "Handle115"
+  ]
+ },
+ {
+  "name": "Pat",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   10.7088,
+   4.5009,
+   33.1881
+  ],
+  "hair": [
+   "Handle116",
+   "Handle117",
+   "Handle118"
+  ]
+ },
+ {
+  "name": "Remy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.2994,
+   4.5009,
+   33.2664
+  ],
+  "hair": [
+   "Handle119"
+  ]
+ },
+ {
+  "name": "Bobby",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -35.343,
+   4.6231,
+   32.8683
+  ],
+  "hair": [
+   "Handle120"
+  ]
+ },
+ {
+  "name": "Clayton",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -31.0065,
+   4.6231,
+   32.8568
+  ],
+  "hair": [
+   "Handle121",
+   "Handle122"
+  ]
+ },
+ {
+  "name": "Nikolai",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -26.7158,
+   4.6231,
+   32.859
+  ],
+  "hair": [
+   "Handle123"
+  ]
+ },
+ {
+  "name": "Tyson",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -22.3813,
+   4.5009,
+   33.3068
+  ],
+  "hair": [
+   "Handle124"
+  ]
+ },
+ {
+  "name": "Henry",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -18.0111,
+   4.5011,
+   33.4052
+  ],
+  "hair": [
+   "Handle125"
+  ]
+ },
+ {
+  "name": "Ellis",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -13.6907,
+   4.7671,
+   33.065
+  ],
+  "hair": [
+   "Handle126",
+   "Handle127",
+   "Handle128"
+  ]
+ },
+ {
+  "name": "Harry",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -9.3472,
+   4.7671,
+   32.9165
+  ],
+  "hair": [
+   "Handle129"
+  ]
+ },
+ {
+  "name": "Terrence",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -5.0107,
+   4.7671,
+   32.905
+  ],
+  "hair": [
+   "Handle130",
+   "Handle131"
+  ]
+ },
+ {
+  "name": "Dwight",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -0.72,
+   4.7671,
+   32.9073
+  ],
+  "hair": [
+   "Handle132"
+  ]
+ },
+ {
+  "name": "Winston",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   10.9078,
+   4.5009,
+   27.6596
+  ],
+  "hair": [
+   "Handle133"
+  ]
+ },
+ {
+  "name": "Randy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.4637,
+   4.5009,
+   27.74
+  ],
+  "hair": [
+   "Handle134",
+   "Handle135",
+   "Handle136"
+  ]
+ },
+ {
+  "name": "Sarge",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   0.2442,
+   4.5009,
+   27.5281
+  ],
+  "hair": [
+   "Handle137"
+  ]
+ },
+ {
+  "name": "Elliot",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -5.0658,
+   4.5009,
+   27.5183
+  ],
+  "hair": [
+   "Handle138",
+   "Handle139"
+  ]
+ },
+ {
+  "name": "Bryan",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -10.266,
+   4.5009,
+   27.7666
+  ],
+  "hair": [
+   "Handle140"
+  ]
+ },
+ {
+  "name": "Cecil",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -14.9658,
+   4.5009,
+   27.2781
+  ],
+  "hair": [
+   "Handle141",
+   "Handle142"
+  ]
+ },
+ {
+  "name": "Jason",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -19.9443,
+   4.5009,
+   27.1675
+  ],
+  "hair": [
+   "Handle143"
+  ]
+ },
+ {
+  "name": "Tommy",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -24.6779,
+   4.5009,
+   27.2963
+  ],
+  "hair": [
+   "Handle144"
+  ]
+ },
+ {
+  "name": "Allan",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -29.8085,
+   4.5009,
+   27.6481
+  ],
+  "hair": [
+   "Handle145",
+   "Handle146"
+  ]
+ },
+ {
+  "name": "Benson",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -34.5579,
+   4.5009,
+   27.4563
+  ],
+  "hair": [
+   "Handle147"
+  ]
+ },
+ {
+  "name": "Haruto",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -30.8968,
+   4.5009,
+   21.9314
+  ],
+  "hair": [
+   "Handle148"
+  ]
+ },
+ {
+  "name": "Benjamin",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -25.9291,
+   4.5009,
+   21.7963
+  ],
+  "hair": [
+   "Handle149",
+   "Handle150",
+   "Handle151"
+  ]
+ },
+ {
+  "name": "Bradley",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -20.8891,
+   4.5009,
+   21.5762
+  ],
+  "hair": [
+   "Handle152",
+   "Handle153",
+   "Handle154"
+  ]
+ },
+ {
+  "name": "Violet",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -16.1027,
+   4.5009,
+   21.0611
+  ],
+  "hair": [
+   "Handle155",
+   "Handle156"
+  ]
+ },
+ {
+  "name": "Harold",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -10.3863,
+   4.5009,
+   21.2195
+  ],
+  "hair": [
+   "Handle157"
+  ]
+ },
+ {
+  "name": "Milo",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   -4.458,
+   4.5009,
+   21.3588
+  ],
+  "hair": [
+   "Handle158"
+  ]
+ },
+ {
+  "name": "Todd",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   0.8025,
+   4.5009,
+   21.3466
+  ],
+  "hair": [
+   "Handle159"
+  ]
+ },
+ {
+  "name": "Edward",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   5.6546,
+   4.6352,
+   21.2048
+  ],
+  "hair": [
+   "Shades1",
+   "Hair1"
+  ]
+ },
+ {
+  "name": "Nic",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
+  "head": [
+   10.4846,
+   4.5009,
+   21.6645
+  ],
+  "hair": [
+   "Handle160",
+   "Handle161",
+   "Handle162"
+  ]
+ },
+ {
+  "name": "Toji",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   22.0,
+   4.5,
+   25.0
+  ],
+  "hair": [
+   "Handle1",
+   "Handle2"
+  ]
+ },
+ {
+  "name": "Rig",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   -3.7541,
+   7.4973,
+   -3.4049
+  ],
+  "hair": []
+ },
+ {
+  "name": "Nanami",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   28.0,
+   4.5,
+   22.0
+  ],
+  "hair": [
+   "Handle3",
+   "Handle5",
+   "Handle6"
+  ]
+ },
+ {
+  "name": "Muzan",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   22.0,
+   4.5,
+   17.0
+  ],
+  "hair": [
+   "Handle7",
+   "Handle8",
+   "Handle9"
+  ]
+ },
+ {
+  "name": "Eren",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   20.0,
+   4.5,
+   23.0
+  ],
+  "hair": [
+   "Handle11",
+   "Handle12"
+  ]
+ },
+ {
+  "name": "Akaza",
+  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
+  "head": [
+   26.0,
+   4.5,
+   17.0
+  ],
+  "hair": [
+   "Handle13",
+   "Handle15",
+   "Handle16"
+  ]
+ }
+]
