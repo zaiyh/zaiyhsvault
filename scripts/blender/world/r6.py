@@ -250,20 +250,34 @@ import os, json
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 RBX = os.path.join(ROOT, "assets", "roblox")
 
-def read_obj(path):
-    """{group: (verts, faces)} from an OBJ (positions and faces only), Roblox studs."""
-    V, G, cur = [], {}, None
+def read_obj(path, uv=False):
+    """{group: (verts, faces)} from an OBJ, Roblox studs; with uv=True, (verts, faces, per-face-corner UVs or None)."""
+    V, T, G, UV, cur = [], [], {}, {}, None
     with open(path, errors="ignore") as f:
         for l in f:
             if l.startswith(("o ", "g ")): cur = l[2:].strip()
             elif l.startswith("v "): V.append(tuple(map(float, l.split()[1:4])))
-            elif l.startswith("f "): G.setdefault(cur, []).append([int(c.split("/")[0]) for c in l.split()[1:]])
+            elif l.startswith("vt "): T.append(tuple(map(float, l.split()[1:3])))
+            elif l.startswith("f "):
+                cs = [c.split("/") for c in l.split()[1:]]
+                G.setdefault(cur, []).append([int(c[0]) for c in cs])
+                UV.setdefault(cur, []).append([int(c[1]) if len(c) > 1 and c[1] else 0 for c in cs])
     out = {}
     for g, fs in G.items():
         fs = [[i - 1 if i > 0 else len(V) + i for i in fc] for fc in fs]
         idx = sorted({i for fc in fs for i in fc}); m = {o: n for n, o in enumerate(idx)}
-        out[g] = ([V[i] for i in idx], [[m[i] for i in fc] for fc in fs])
+        r = ([V[i] for i in idx], [[m[i] for i in fc] for fc in fs])
+        if uv:
+            ok = T and all(i for fc in UV[g] for i in fc)
+            r += ([[T[i - 1 if i > 0 else len(T) + i] for i in fc] for fc in UV[g]] if ok else None,)
+        out[g] = r
     return out
+
+def obj_head(path):
+    """The head centre (studs) that roblox_hair.py writes for hair exported worn on an avatar, or None."""
+    for l in open(path, errors="ignore"):
+        if not l.startswith("#"): return None
+        if l.startswith("# head "): return tuple(map(float, l.split()[2:5]))
 
 def rb(p, c):   # Roblox studs (Y up, -Z front, +X = the character's right) -> Blender metres (Z up, -Y front, -X = right)
     return (-(p[0] - c[0]) * U, (p[2] - c[2]) * U, (p[1] - c[1]) * U)
@@ -325,15 +339,33 @@ def roblox_hair(sets, hc, parent):
     """Hair/hat meshes exported from Studio, fitted on the dummy head (fit_hair).
     sets: [{"files": [...], "color": "#hex", "offset": [x, y, z] studs, "turns": 0-3 to override the facing}]"""
     for st in sets:
-        parts = [g for f in st["files"] for g in read_obj(os.path.join(RBX, "hair", f)).values()]
-        c, k = fit_hair([v for vs, _ in parts for v in vs]); k = st.get("turns", k)
+        paths = [os.path.join(RBX, "hair", f) for f in st["files"]]
+        parts = [(g, p) for p in paths for g in read_obj(p, uv=True).values()]
+        worn = obj_head(paths[0])   # exported worn on an avatar: the head is known, so put it back exactly
+        c, k = (worn, 0) if worn else fit_hair([v for (vs, _, _), _ in parts for v in vs]); k = st.get("turns", k)
         ox, oy, oz = st.get("offset", (0, 0, 0)); ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
         def place(v):   # centre on the head, turn the face to -Z, then into Blender
             x, y, z = v[0] - c[0], v[1] - c[1], v[2] - c[2]; x, z = x * ca - z * sa, x * sa + z * ca
             bx, by, bz = rb((x + ox, y + oy, z + oz), (0, 0, 0)); return (bx, by, bz + hc)
-        for vs, fs in parts:
-            me = bpy.data.meshes.new("hair"); me.from_pydata([place(v) for v in vs], [], fs); me.validate(); me.shade_smooth()
-            me.materials.append(cmat(st["color"], 0.55)); o = bpy.data.objects.new("hair", me); bpy.context.scene.collection.objects.link(o)
+        for (vs, fs, uvs), p in parts:
+            me = bpy.data.meshes.new("hair"); me.from_pydata([place(v) for v in vs], [], fs); me.shade_smooth()
+            tex = os.path.splitext(p)[0] + ".png"
+            if uvs and os.path.exists(tex):   # the hair's own texture (its strands), tinted by "color" if given
+                lay = me.uv_layers.new(); flat = [u for fc in uvs for u in fc]
+                for i, d in enumerate(lay.data): d.uv = flat[i]
+                m = bpy.data.materials.new("hairtex"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
+                it = nt.nodes.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(tex, check_existing=True)
+                bs.inputs["Roughness"].default_value = 0.6; col = it.outputs["Color"]
+                if st.get("color"):   # recolour: keep the strands' light and dark, scaled so their average is exactly "color"
+                    px = np.array(it.image.pixels[:], np.float32).reshape(-1, 4); px = px[px[:, 3] > 0.5] if (px[:, 3] > 0.5).any() else px
+                    mean = max(1e-3, float(((px[:, :3] ** 2.2) @np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
+                    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(col, bw.inputs[0])
+                    sc = nt.nodes.new("ShaderNodeMath"); sc.operation = "MULTIPLY"; sc.inputs[1].default_value = 1 / mean; nt.links.new(bw.outputs[0], sc.inputs[0])
+                    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 1.0
+                    nt.links.new(sc.outputs[0], mx.inputs["A"]); mx.inputs["B"].default_value = list(W.hexc(st["color"])) + [1]; col = mx.outputs["Result"]
+                nt.links.new(col, bs.inputs["Base Color"]); me.materials.append(m)
+            else: me.materials.append(cmat(st.get("color", "#2a2020"), 0.55))
+            me.validate(); o = bpy.data.objects.new("hair", me); bpy.context.scene.collection.objects.link(o)
             W._link_parent(o, parent)
 # ------------------------------------------------------------------ the rig
 BUILDS = {   # studs: torso width/height, limb width, leg and arm length, head scale
