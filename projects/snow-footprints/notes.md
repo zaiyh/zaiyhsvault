@@ -1,6 +1,18 @@
 # snow-footprints: decisions
 
-## Stage 4 (2026-12-09, awaiting zaiyh's approval)
+## Stage 5 (2026-12-09, awaiting zaiyh's approval)
+- Generator: projects/snow-footprints/make_story.py (105 shots, mean 1.26 s, swing OK). Every actor carries its Blender spot
+  (`bl`: x, y, z, look x, y, seat) and shots their Blender framing (`bl`: cam, frame, props, crowd, light: "sunrise").
+  scripts/blender/storyboard.py reads them (snow sets in MODULE/VIEW, props incl. Lund's dog, winter extras with library
+  hair, no famous-character hair); build-video.ts drops `bl` and the Blender-only cast before the Remotion schema.
+- Plant/payoff pairs share one camera (checked at the end of make_story.py; table in beats_pairs.md, appended to beats.md
+  after every `storyboard.ts` run, which rewrites beats.md).
+- Board: out/blender/snow-footprints_storyboard.jpg (run per set; SET_LIGHT=sunrise for the coda shots). Scores: colour 71.4,
+  detail 20.7 (edge 4.1 % vs 13.6 %; liars-blue's board was 35.8: snow and blocky close-ups are smooth).
+- Known limits for stage 6: props and the dog are static (no walking dog, no shovel swing); Pike "crawls" with the `peek`
+  pose (no crawl pose); R6 feet are leg ends, so the FEET_CAM shots read as legs on the mat.
+
+## Stage 4 (2026-12-09)
 - **Stage 4 approved 2026-12-09.** Outdoor sets after zaiyh's notes: a fading backdrop (snowkit.backdrop), warmer
   stronger sun with thin haze, and much more snow (2.5x flakes, deep roof load, wall and fence drifts, kerb berms,
   snow-covered streets). Outdoor renders take 4-5 min each at 40 samples.

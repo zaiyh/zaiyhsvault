@@ -10,10 +10,11 @@ a = sys.argv[sys.argv.index("--") + 1:]; OUTDIR, SCALE, PROJ, SET = os.path.absp
 HATCH = len(a) > 4 and a[4] == "hatch"
 HATCH_SHOTS = {"54_unscrew", "55_hatch", "56_inside", "57_goo", "58_taped", "59_names", "60_grandmaline", "61_bottom", "62_myschool"}
 if HATCH: os.environ["SET_VIEW"] = "hatch"
-MODULE = {"parlour": "parlour", "classroom": "classroom", "townSquare": "town_square", "mayorOffice": "office"}[SET]
+MODULE = {"parlour": "parlour", "classroom": "classroom", "townSquare": "town_square", "mayorOffice": "office",
+          "snow_lane": "snow_lane", "snow_home": "snow_home", "snow_bakery": "snow_bakery", "snow_pond": "snow_pond", "snow_square": "snow_square"}[SET]
 S = importlib.import_module(MODULE)          # builds the set into the scene
 import wkit as W, r6, dressing
-dressing.dress(SET, S)                       # extra set dressing along the walls (world/dressing.py)
+if not SET.startswith("snow"): dressing.dress(SET, S)   # extra set dressing along the walls (world/dressing.py); the snow sets dress themselves
 
 def face_to(p, t): return math.degrees(math.atan2(t[0] - p[0], -(t[1] - p[1])))   # yaw that turns a character (front -y) toward t
 # per set: character -> (x, y, floor z, look-at (x, y), seat height or None). Base names: mayor_blue* use "mayor".
@@ -32,7 +33,11 @@ STAGE = {
 if HATCH: STAGE["classroom"]["me"] = (2.25, 3.85, 0, (1.7, 3.2), None)   # behind the class TV, at the open hatch
 # shots with no one on set look at the set's key view (camera, aim, lens)
 VIEW = {"parlour": ((-1.3, -2.4, 1.45), (0.55, 2.6, 1.0), 24), "classroom": ((3.5, -4.0, 1.65), (-0.6, 3.6, 1.45), 20),
-        "mayorOffice": ((0.4, -3.0, 1.45), (0, DY + 0.6, 1.25), 22), "townSquare": ((5.0, -32.0, 1.8), (0, -4, 16), 20)}
+        "mayorOffice": ((0.4, -3.0, 1.45), (0, DY + 0.6, 1.25), 22), "townSquare": ((5.0, -32.0, 1.8), (0, -4, 16), 20),
+        # snow-footprints: each set module's key view. Its shots carry their own staging (actor "bl", shot "bl"), see actors_of / stage
+        "snow_lane": ((-5.0, -13.5, 5.5), (3.0, 2.0, 2.4), 20), "snow_home": ((0.6, -3.4, 1.55), (-0.3, 1.6, 1.0), 20),
+        "snow_bakery": ((-4.0, -14.0, 2.6), (0, -2.5, 2.8), 22), "snow_pond": ((-7.0, -9.0, 5.0), (1.0, 8.0, 0.5), 20),
+        "snow_square": ((-2.0, -11.5, 6.5), (0, 6.0, 2.5), 18)}
 if HATCH: VIEW["classroom"] = ((1.85, 4.25, 1.6), (1.7, 3.3, 1.55), 22)
 
 story = json.load(open(os.path.join(PROJ, "story.json"))); labels = {x["id"]: x for x in json.load(open(os.path.join(PROJ, "board_labels.json")))}
@@ -50,7 +55,9 @@ def actors_of(shot):
     out = []
     for ac in shot.get("actors", []):
         if ac["pos"][0] >= 100: continue                       # off screen (a voice on the TV)
-        base = ac["character"].split("_")[0]; spot = STAGE[SET].get(base)
+        base = ac["character"].split("_")[0]
+        if ac.get("bl"): bx, by, bz, lx, ly, bs = ac["bl"]; spot = (bx, by, bz, (lx, ly), bs)   # the generator's own Blender spot
+        else: spot = STAGE.get(SET, {}).get(base)
         if spot is None: continue
         clip = (ac.get("clips") or [{}])[0].get("clip"); x, y, z, look, seat = spot
         pose = clip if clip in r6.POSES else ("sit" if seat else "stand")
@@ -76,11 +83,19 @@ CLOTH = ["#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#16a085", "#8e44ad", "#d35
 HAIRS = ["slickBack", "animeMessy", "bob", "wispyBun", "capBack"]
 HAIR_COL = ["#1a1414", "#3a2418", "#6b4226", "#a0522d", "#e8c048", "#d8d0c4"]
 
+WINTER = SET.startswith("snow")   # snow-footprints: townsfolk in coats and knits, each with a hair from zaiyh's library
+import glob
+LIB_HAIR = sorted(glob.glob(os.path.join(HERE, "..", "..", "assets", "roblox", "hair", "library", "*", "*.obj")))
+CAST_HAIR = {os.path.basename(f) for c in json.load(open(os.path.join(PROJ, "cast.json"))).values() for h in (c.get("hair") or {}).get("roblox", []) for f in h["files"]}
+import re as _re
+_IP = _re.compile(r"Gojo|Yuji|Sukuna|Megumi|Spiderman|Akaza|Muzan|Nanami|Nobara|Toji|Eren|Mcdonalds|[\\/]Me[\\/]", _re.I)   # no famous characters' hair, nor zaiyh's own
+LIB_HAIR = [h for h in LIB_HAIR if os.path.basename(h) not in CAST_HAIR and not _IP.search(h)]   # never a named character's hair
+
 def extra_spec(rng):
-    kind = rng.choice([None, "stripes", "sweater", "jacket", "plaid"]); c = rng.choice(CLOTH)
+    kind = rng.choice(["sweater", "jacket", "jacket", "plaid"] if WINTER else [None, "stripes", "sweater", "jacket", "plaid"]); c = rng.choice(CLOTH)
     torso = {"color": c, "color2": rng.choice(CLOTH)}
     if kind: torso["kind"] = kind
-    return {"skin": rng.choice(SKINS), "outfit": {"torso": torso, "sleeves": {"color": c, "length": rng.choice([0.45, 1.0])},
+    return {"skin": rng.choice(SKINS), "build": "story" if WINTER else "classic", "outfit": {"torso": torso, "sleeves": {"color": c, "length": 1.0 if WINTER else rng.choice([0.45, 1.0])},
             "legs": {"color": rng.choice(["#3a3a3e", "#2c3e50", "#6b4f3a", "#7f8c8d", "#1a1a1e"]), "style": rng.choice(["pants", "pants", "shorts"]), "shoes": rng.choice(["#222222", "#f4f2ee", "#6b4226"])}},
             "hair": extra_hair(rng)}
 
@@ -89,6 +104,9 @@ def extra_spec(rng):
 EXTRA_HAIR = [["grandma/Part1_worn.obj", "grandma/Part3_worn.obj"], ["mayor/sweptback_worn.obj"], ["otto/messy_worn.obj"],
               ["teacher/Part15_worn.obj"], ["me/Browncharmerhair1.obj"], ["me/Part77.obj"]]
 def extra_hair(rng):
+    if WINTER and LIB_HAIR:
+        col = rng.choice(HAIR_COL); f = os.path.relpath(rng.choice(LIB_HAIR), os.path.join(HERE, "..", "..", "assets", "roblox", "hair")).replace("\\", "/")
+        return {"style": "bob", "color": col, "roblox": [{"files": [f], "color": col}]}
     files = rng.choice(EXTRA_HAIR); col = rng.choice([c for c in HAIR_COL if not (files[0].startswith("otto") and c == "#e8c048")])
     st = {"files": files, "color": col}
     if files[0] in HAIR_OFFSET: st["offset"] = HAIR_OFFSET[files[0]]
@@ -100,6 +118,19 @@ HAIR_OFFSET = {}
 
 def extra_spots(shot, taken, rng):
     """(x, y, z, look, seat, pose) for the shot's crowd in this set; nobody within 0.7 of a cast member"""
+    bc = (shot.get("bl") or {}).get("crowd")
+    if bc:   # the generator's own crowd(s): n people in an area [x0, y0, x1, y1], all looking at one point, standing or walking
+        out, spots = [], []
+        for c in (bc if isinstance(bc, list) else [bc]):
+            x0, y0, x1, y1 = c["area"]; mine_ = []
+            for _ in range(c["n"] * 4):
+                x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+                if len(mine_) < c["n"] and all(math.hypot(x - p[0], y - p[1]) > 0.75 for p in spots) and all(math.hypot(x - t[0], y - t[1]) > 0.8 for t in taken):
+                    lk = c.get("look") or (x + rng.uniform(-9, 9), y + rng.choice((-20, 20)))
+                    pose = c.get("pose", "stand") if c.get("pose") != "mix" else rng.choice(["stand", "stand", "pointSide", "wave", "talkHands"])
+                    p = (x, y, 0, tuple(lk), None, pose); spots.append(p); mine_.append(p)
+            out += [(p, c.get("mood", "calm")) for p in mine_]
+        return out
     crowds = shot.get("crowds") or []
     if not crowds: return []
     n = sum(c.get("count", 0) for c in crowds); mood = crowds[0].get("mood", "calm"); spots = []
@@ -215,8 +246,30 @@ HATCH_VIEW = {"55_hatch": ((1.95, 4.2, 1.8), (1.7, 3.35, 1.55), 28, 2.8), "57_go
               "61_bottom": ((1.71, 3.74, 1.52), (1.7, 3.488, 1.50), 50, 1.4)}
 
 def mine(shot):
-    """is this shot staged by this run (its set, and the hatch view for the reveal close-ups)"""
-    return shot["set"] == SET and not ((shot["id"] in HATCH_SHOTS) != HATCH and SET == "classroom")
+    """is this shot staged by this run (its set, its light: SET_LIGHT=sunrise for snow_square's coda, and the hatch view)"""
+    return (shot["set"] == SET and (shot.get("bl") or {}).get("light") == os.environ.get("SET_LIGHT")
+            and not ((shot["id"] in HATCH_SHOTS) != HATCH and SET == "classroom"))
+
+def build_props(items):
+    """a shot's story props from the generator (shot "bl" props): blocky boxes and cylinders, and Lund's dog.
+    box: {size, at, color, yaw, tilt}; cyl: {r, h, at, color, tilt}; dog: {at, yaw, color}. Returns the objects to remove."""
+    out = []
+    for k, p in enumerate(items):
+        m = W.mat(f"prop{k}", W.hexc(p.get("color", "#8a6a44")), p.get("rough", 0.6), **({"emit": W.hexc(p["glow"]), "strength": 3.0} if p.get("glow") else {}))
+        rot = (math.radians(p.get("tilt", 0)), math.radians(p.get("roll", 0)), math.radians(p.get("yaw", 0)))
+        if p.get("kind") == "dog":   # a scruffy brown dog trotting, front -y like the cast, its lead trailing behind on the snow
+            root = bpy.data.objects.new("dog", None); bpy.context.scene.collection.objects.link(root); out.append(root)
+            col, dark = W.mat("dogfur", W.hexc(p.get("color", "#7a5232")), 0.9), W.mat("dogdark", W.hexc("#3a2618"), 0.8)
+            parts = [((0.26, 0.6, 0.26), (0, 0, 0.42), col), ((0.24, 0.26, 0.24), (0, -0.36, 0.62), col), ((0.14, 0.14, 0.1), (0, -0.52, 0.57), dark),
+                     ((0.06, 0.06, 0.12), (0.09, -0.36, 0.78), dark), ((0.06, 0.06, 0.12), (-0.09, -0.36, 0.78), dark), ((0.05, 0.22, 0.05), (0, 0.38, 0.58), col),
+                     ((0.1, 0.36, 0.02), (0, 0.6, 0.01), W.mat("lead", W.hexc("#c83a2a"), 0.5))]
+            parts += [((0.08, 0.08, 0.3), (sx * 0.08, sy, 0.15), col) for sx in (-1, 1) for sy in (-0.2, 0.2)]
+            for sz, lc, mm in parts:
+                o = W.box("dogpart", sz, lc, mm, bevel=0.02); o.parent = root; out.append(o)
+            root.location = (p["at"][0], p["at"][1], 0); root.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
+        elif p.get("kind") == "cyl": out.append(W.cyl("prop", p["r"], p["h"], tuple(p["at"]), m, rot=rot))
+        else: out.append(W.box("prop", tuple(p["size"]), tuple(p["at"]), m, rot=rot, bevel=0.01))
+    return out
 
 def stage(i, shot, feed_fn=None):
     """build shot i's actors, extras, face key and TV picture; returns them with the approved camera (p, aim, lens, fstop).
@@ -227,10 +280,17 @@ def stage(i, shot, feed_fn=None):
     for ac in acs:
         made.append(r6.avatar(ac["key"], cast[ac["key"]], ac["loc"], ac["yaw"], ac["pose"], ac["face"], ac["blue"], seat_h=ac["seat"]))
     crowd = extras(shot, acs)
+    bl = shot.get("bl") or {}
+    props = build_props(bl.get("props", []))   # kept apart from `extra`: those are lights, aimed at the camera target
     bpy.context.view_layer.update()
-    frame = labels.get(shot["id"], {}).get("camera", "close-up").split(",")[0].strip()
+    frame = bl.get("frame") or labels.get(shot["id"], {}).get("camera", "close-up").split(",")[0].strip()
     lens, fstop = 24, 0
-    if shot["id"] in HATCH_VIEW:
+    if bl.get("cam"):   # the generator's own framing (plant and payoff shots repeat one exactly)
+        p, a_, lens, fstop = bl["cam"]
+        if made:   # a soft key on the first face, from the camera's side
+            h = head_pos(made[0]); d = (V(tuple(p)) - h); d.z = 0
+            if d.length > 1e-3: d.normalize(); extra.append(W.light("facekey", "AREA", tuple(h + d * 0.9 + V((-d.y * 0.4, d.x * 0.4, 0.55))), W.hexc("#ffd9b0"), 30, 0.8))
+    elif shot["id"] in HATCH_VIEW:
         p, a_, lens, fstop = HATCH_VIEW[shot["id"]]
     elif made and frame == "wide":
         pts = [head_pos(r) for r in made] + ([V(SCREEN[0])] if feed else []); p, a_ = wide_cam(pts, names(*made))
@@ -247,11 +307,13 @@ def stage(i, shot, feed_fn=None):
         else: a_ = V(c); p = a_ + V((0.06, -0.8, 0.04)); lens, fstop = 35, 2.8
     else:
         p, a_, lens = VIEW[SET]
-    return dict(acs=acs, made=made, crowd=crowd, extra=extra, feed=feed, p=V(tuple(p)), aim=V(tuple(a_)), lens=lens, fstop=fstop, frame=frame)
+    return dict(acs=acs, made=made, crowd=crowd, extra=extra, props=props, feed=feed, p=V(tuple(p)), aim=V(tuple(a_)), lens=lens, fstop=fstop, frame=frame)
 
 def unstage(st, more=()):
     for r in st["made"] + st["crowd"]:
         for o in list(r.children_recursive) + [r]: bpy.data.objects.remove(o, do_unlink=True)
+    for o in st.get("props", []):
+        if o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
     for o in st["extra"] + ([st["feed"]] if st["feed"] else []) + list(more): bpy.data.objects.remove(o, do_unlink=True)
 
 def main():

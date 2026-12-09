@@ -26,6 +26,8 @@ import { shotsFile } from "../src/schema/shots";
 const dir = process.argv[2];
 if (!dir) { console.error("usage: npx tsx scripts/build-video.ts projects/<name>"); process.exit(1); }
 const story = JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"));
+// "bl" (Blender staging on shots and actors) is read by scripts/blender/ from story.json; the Remotion schema has no place for it
+for (const s of story.shots) { delete s.bl; for (const a of s.actors ?? []) delete a.bl; }
 const { words, speech_end } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number }[] };
 const FPS = 30, HOLD = story.endHoldFrames ?? 32; // 1.08 s of silent picture, as on the reference
 // cold open (vidIQ, 2026-12-06: "frame one is a visual event, before a word is spoken"):
@@ -142,7 +144,9 @@ if (CO) {
   for (const x of CO.sfx ?? []) sounds.push({ t: (x.at ?? 0) / FPS, type: x.type, ...(x.gain ? { gain: x.gain } : {}), ...(x.duck ? { duck: x.duck } : {}) });
 }
 const castPath = path.join(dir, "cast.json");
-const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
+const castRaw = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
+// a Blender-only cast (Roblox hair meshes, catalog clothing, no old-engine hair style) is read by scripts/blender/, not by Remotion
+const cast = castRaw && Object.values(castRaw).some((c: any) => !c.hair?.style) ? undefined : castRaw;
 // 1080x1920 (9:16) full-screen Shorts by default (zaiyh, 2026-12-06, after final-circle); supersample 1.5 as approved
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 1080, height: story.height ?? 1920, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
