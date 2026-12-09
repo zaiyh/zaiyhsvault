@@ -1,0 +1,32 @@
+# liars-blue ("Liars Turn Blue Here"), Blender render, 2026-12-09
+
+**Final 55.4** = measured 54.7 x 0.7 + visual 57 x 0.3 (fresh-eyes sub-agent, stills only). The first video rendered in
+the Blender engine; the measured profile was tuned on the Three.js engine, so read the detail and camera numbers loosely.
+zaiyh's verdict on the video: "love it".
+
+## Measured (qa_score.py)
+| Category | Score | Note |
+|---|---|---|
+| sound | 0 | the music tail runs to the last frame; target stops dead and holds ~1 s of silence |
+| detail | 7 | edge density 3.3 % vs 13.6 %: Blender's soft light and motion blur |
+| narration | 21 | 251 wpm vs 188: deliberate, zaiyh's ~270 wpm voice rule (lessons, liars-blue stage 3). Not a fault |
+| camera | 50 | frame-to-frame change 2.14 vs 9.62; 5 % nearly still frames |
+| arc | 61 | brightness x0.89 (target x0.74), warmth x0.87 (target x1.69) |
+| colour | 71 | |
+| captions | 81 | |
+| pacing | 83 | 44 cuts/min vs 40 |
+Timing (verify_final.py): every cut on its frame, captions complete.
+
+## Visual (fresh eyes, 57)
+Character 7, world 6, framing 6, camera angle 5, movement 5 (stills only), staging 6, lighting/colour 4, effects 6,
+captions/faces 6, overall 5. Evidence: Grandma's blue skin close to her lavender sweater (1, 8); town shots 74-79 flat
+beige daylight; Grandma shot from below with the lamp dominating (1, 7, 8, 23, 28, 40, 64), head cropped (26, 41);
+captions over chins (3 Otto, 37 Mayor, 49 Otto); list 59-61 reads as abstract blocks; 22 an empty classroom.
+
+## What to change next time
+1. **End on silence:** mix with the music cut at the last word and ~1 s silent hold (mix_audio.py `--tail`), sound score 0 -> 5.
+2. **Colour arc in Blender:** open bright/cool, end darker and warmer; the debate (74-83) wants golden hour, not flat day.
+3. **Eye-level camera for seated people:** render_video.py camera_track lifts and tilts up on seated close-ups; keep the
+   lens at eye height and the ceiling lamp out of frame.
+4. **Chin above 62 % in every close-up** (also in Blender FACE_FRONT and pulls); check one frame per close-up.
+5. **Blue must contrast:** no character whose outfit is near the "blue" skin colour (Grandma's lavender sweater).
