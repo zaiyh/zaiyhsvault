@@ -146,12 +146,7 @@
      "files": [
       "otto/messy.obj"
      ],
-     "color": "#e8c048",
-     "offset": [
-      0,
-      0.15,
-      0
-     ]
+     "color": "#e8c048"
     }
    ]
   },

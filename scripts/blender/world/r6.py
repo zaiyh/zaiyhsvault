@@ -316,24 +316,42 @@ def face_decal(face):
     return bpy.data.images.load(path, check_existing=True) if os.path.exists(path) else None
 
 def fit_hair(allv):
-    """Where the head sits under a loose (not worn) Roblox accessory, and which way it faces.
-    Head = a 1.2-stud rounded block. The fit is the centre the hair hugs most without cutting into it;
-    the face is the side where the hair stops highest (the back hangs lowest). Returns (centre, quarter turns about Y)."""
-    P = np.array(allv, np.float32); P = P[np.linspace(0, len(P) - 1, min(len(P), 3000)).astype(int)]
+    """Where the head sits under a loose (not worn) Roblox hair, and which way it faces: the way Studio wears every hair,
+    measured on the user's worn export (me/twists_worn.obj; this finds its head to 0.03 studs):
+    1. the hollow inside the hair is the head (round from above, 1.2 studs wide and tall): its spot is where that shape
+       fits with no hair cutting into it and the most hair hugging it -> left/right and front/back;
+    2. the inner roof of the hair rests 0.47 studs above the head centre, and a thin hair's top stays 0.05 above
+       the head's top (centre + 0.6) -> height;
+    3. the face is the side where the hair stops highest (the back hangs lowest). Returns (centre, quarter turns about Y)."""
+    P = np.array(allv, np.float32); P = P[np.linspace(0, len(P) - 1, min(len(P), 4000)).astype(int)]
     lo, hi = P.min(0), P.max(0); mid = (lo + hi) / 2
-    def inside(Q, s): return ((np.abs(Q[..., 0]) / (0.6 * s)) ** 4 + (np.abs(Q[..., 2]) / (0.6 * s)) ** 4 < 1) & (np.abs(Q[..., 1]) < 0.6 * s)
-    best, bc = -1e9, None
-    for y in np.arange(hi[1] - 1.0, hi[1] - 0.5, 0.04):
-        for x in np.arange(mid[0] - 0.3, mid[0] + 0.31, 0.04):
-            for z in np.arange(mid[2] - 0.45, mid[2] + 0.46, 0.04):
-                Q = P - (x, y, z); a = inside(Q, 0.96).sum(); h = inside(Q, 1.3).sum() - inside(Q, 1.0).sum()
-                if h - 12 * a > best: best, bc = h - 12 * a, (x, y, z)
-    Q = P - bc; turns = None; top = -1e9
-    for k, d in enumerate(((0, 0, -1), (-1, 0, 0), (0, 0, 1), (1, 0, 0))):     # direction that should become the front (-Z)
-        side = Q[(Q[:, 0] * d[0] + Q[:, 2] * d[2]) > 0.35]
-        m = side[:, 1].min() if len(side) else 1.0
+    def inside(Q, r):   # the Roblox head: a round-topped cylinder, radius and half-height r
+        rr = np.hypot(Q[:, 0], Q[:, 2]); edge = (Q[:, 1] > r - 0.15) & (rr > r - 0.15) & (np.hypot(rr - (r - 0.15), Q[:, 1] - (r - 0.15)) > 0.15)
+        return (rr < r) & (np.abs(Q[:, 1]) < r) & ~edge
+    best, (x, y, z) = -1e9, mid
+    for yy in np.arange(hi[1] - 1.4, hi[1] - 0.3, 0.03):
+        for xx in np.arange(mid[0] - 0.15, mid[0] + 0.16, 0.03):
+            for zz in np.arange(lo[2] + 0.4, hi[2] - 0.39, 0.03):
+                Q = P - (xx, yy, zz)
+                if ((np.hypot(Q[:, 0], Q[:, 2]) < 0.3) & (Q[:, 1] > 0.4)).sum() < 3: continue   # a hair always covers the top of the head
+                s = inside(Q, 0.75).sum() - inside(Q, 0.6).sum() - 25 * inside(Q, 0.57).sum()
+                if s > best: best, (x, y, z) = s, (xx, yy, zz)
+    def height(P, y):
+        roof = P[(np.hypot(P[:, 0] - x, P[:, 2] - z) < 0.25) & (P[:, 1] > y)]
+        # thin hair: the head (top +0.6) stays 0.05 under the hair's top
+        return min(float(roof[:, 1].min()) - 0.47, float(roof[:, 1].max()) - 0.65) if len(roof) else y
+    y = height(P, y); scale, y0 = 1.0, y
+    band = P[(P[:, 1] - y > 0.3) & (P[:, 1] - y < 0.5)]   # the cap around the top of the head
+    if len(band):
+        r = min(np.abs(band[:, 0] - x).max(), np.abs(band[:, 2] - z).max())
+        if r < 0.62:   # made for a smaller head: the head would poke through; grow it just enough to cover (never shrink)
+            scale = 0.64 / r; P = (P - (x, y, z)) * scale + (x, y, z); y = height(P, y - 0.3)
+    top, turns = -1e9, 0
+    for k, d in enumerate(((0, -1), (-1, 0), (0, 1), (1, 0))):     # the side that should become the front (-Z)
+        side = P[((P[:, 0] - x) * d[0] + (P[:, 2] - z) * d[1]) > 0.45]
+        m = side[:, 1].min() if len(side) else hi[1]
         if m > top: top, turns = m, k
-    return bc, turns
+    return (x, y, z), turns, scale, y0
 
 def roblox_hair(sets, hc, parent):
     """Hair/hat meshes exported from Studio, fitted on the dummy head (fit_hair).
@@ -342,10 +360,10 @@ def roblox_hair(sets, hc, parent):
         paths = [os.path.join(RBX, "hair", f) for f in st["files"]]
         parts = [(g, p) for p in paths for g in read_obj(p, uv=True).values()]
         worn = obj_head(paths[0])   # exported worn on an avatar: the head is known, so put it back exactly
-        c, k = (worn, 0) if worn else fit_hair([v for (vs, _, _), _ in parts for v in vs]); k = st.get("turns", k)
+        c, k, s, y0 = (worn, 0, 1.0, worn[1]) if worn else fit_hair([v for (vs, _, _), _ in parts for v in vs]); k = st.get("turns", k)
         ox, oy, oz = st.get("offset", (0, 0, 0)); ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
         def place(v):   # centre on the head, turn the face to -Z, then into Blender
-            x, y, z = v[0] - c[0], v[1] - c[1], v[2] - c[2]; x, z = x * ca - z * sa, x * sa + z * ca
+            x, y, z = (v[0] - c[0]) * s, (v[1] - y0) * s + y0 - c[1], (v[2] - c[2]) * s; x, z = x * ca - z * sa, x * sa + z * ca
             bx, by, bz = rb((x + ox, y + oy, z + oz), (0, 0, 0)); return (bx, by, bz + hc)
         for (vs, fs, uvs), p in parts:
             me = bpy.data.meshes.new("hair"); me.from_pydata([place(v) for v in vs], [], fs); me.shade_smooth()
@@ -361,6 +379,10 @@ def roblox_hair(sets, hc, parent):
                     mean = max(1e-3, float(((px[:, :3] ** 2.2) @np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
                     bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(col, bw.inputs[0])
                     sc = nt.nodes.new("ShaderNodeMath"); sc.operation = "MULTIPLY"; sc.inputs[1].default_value = 1 / mean; nt.links.new(bw.outputs[0], sc.inputs[0])
+                    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 0.5   # softer: dark patches keep the colour
+                    nt.links.new(sc.outputs[0], pw.inputs[0])
+                    fl = nt.nodes.new("ShaderNodeMath"); fl.operation = "MAXIMUM"; fl.inputs[1].default_value = 0.55   # near-black texture patches would read as a bald scalp
+                    nt.links.new(pw.outputs[0], fl.inputs[0]); sc = fl
                     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 1.0
                     nt.links.new(sc.outputs[0], mx.inputs["A"]); mx.inputs["B"].default_value = list(W.hexc(st["color"])) + [1]; col = mx.outputs["Result"]
                 nt.links.new(col, bs.inputs["Base Color"]); me.materials.append(m)
