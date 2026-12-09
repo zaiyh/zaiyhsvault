@@ -238,7 +238,10 @@ export const characterDef = z.object({
   skin: hex,
   /** tips: a second colour the locks fade into at their ends (flowing styles only, e.g. black with blue tips) */
   /** hat: the colour of the cap or beanie for y2kCap and catEarHat */
-  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, tips: hex.optional(), hat: hex.optional() }).strict(),
+  /** roblox: a Roblox hair asset for the Blender engine (scripts/blender/world/r6.py); the Three.js engine ignores it */
+  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, tips: hex.optional(), hat: hex.optional(), roblox: z.any().optional() }).strict(),
+  /** Blender engine: "comic" decals instead of Face Kit 2 (render_video.py face_plan) */
+  faceSet: z.enum(["comic", "kit2"]).optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),

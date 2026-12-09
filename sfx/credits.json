@@ -946,5 +946,60 @@
   "kind": "oneshot",
   "seconds": 2.5,
   "check": "event stands 35 dB above the quiet parts, at 1.23 s"
+ },
+ "cloth_rip": {
+  "title": "Short Ripping Sound",
+  "creator": "Kodack",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kodack/sounds/256307",
+  "source": "freesound",
+  "query": "cloth rip tear",
+  "kind": "oneshot",
+  "seconds": 0.8,
+  "check": "event stands 71 dB above the quiet parts, at 0.37 s"
+ },
+ "room_tone": {
+  "title": "Quiet Neighborhood Ambience (light wind, no people)",
+  "creator": "ahriik",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ahriik/sounds/481964",
+  "source": "freesound",
+  "query": "quiet room ambience",
+  "kind": "loop",
+  "seconds": 26.03,
+  "check": "loudness spread 1.0 dB"
+ },
+ "school_hall": {
+  "title": "AMB COLEGIO Y PAJAROS.wav",
+  "creator": "nickmed401",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/nickmed401/sounds/426479",
+  "source": "freesound",
+  "query": "classroom children ambience",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.5 dB"
+ },
+ "button_ping": {
+  "title": "Coin dropped on table 3",
+  "creator": "HoseNoseSounds",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/HoseNoseSounds/sounds/510732",
+  "source": "freesound",
+  "query": "coin drop",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "check": "event stands 53 dB above the quiet parts, at 0.52 s"
+ },
+ "magic_shimmer": {
+  "title": "Magic spell (small positive)",
+  "creator": "Nakhas",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Nakhas/sounds/506939",
+  "source": "freesound",
+  "query": "magic wand",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 61 dB above the quiet parts, at 0.41 s"
  }
 }

@@ -12,7 +12,8 @@ HATCH_SHOTS = {"54_unscrew", "55_hatch", "56_inside", "57_goo", "58_taped", "59_
 if HATCH: os.environ["SET_VIEW"] = "hatch"
 MODULE = {"parlour": "parlour", "classroom": "classroom", "townSquare": "town_square", "mayorOffice": "office"}[SET]
 S = importlib.import_module(MODULE)          # builds the set into the scene
-import wkit as W, r6
+import wkit as W, r6, dressing
+dressing.dress(SET, S)                       # extra set dressing along the walls (world/dressing.py)
 
 def face_to(p, t): return math.degrees(math.atan2(t[0] - p[0], -(t[1] - p[1])))   # yaw that turns a character (front -y) toward t
 # per set: character -> (x, y, floor z, look-at (x, y), seat height or None). Base names: mayor_blue* use "mayor".

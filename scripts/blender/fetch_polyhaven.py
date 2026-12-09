@@ -17,7 +17,13 @@ MODELS = ["ArmChair_01", "Rockingchair_01", "Television_01", "television_02", "v
           "painted_wooden_cabinet", "fancy_picture_frame_01", "standing_picture_frame_01", "ornate_mirror_01", "marble_bust_01",
           "portable_cassette_player", "potted_plant_02", "side_table_01", "coffee_table_round_01", "wall_clock", "SchoolDesk_01",
           "SchoolChair_01", "standing_chalkboard_01", "street_lamp_01", "painted_wooden_bench", "wooden_crate_01", "planter_box_01",
-          "hanging_picture_frame_01", "hanging_picture_frame_02", "hanging_picture_frame_03"]
+          "hanging_picture_frame_01", "hanging_picture_frame_02", "hanging_picture_frame_03",
+          # set dressing (liars-blue, zaiyh: "more detailed backgrounds")
+          "Barrel_01", "wooden_barrels_01", "fire_hydrant", "metal_trash_can", "potted_plant_01", "potted_plant_04", "planter_pot_clay",
+          "wicker_basket_01", "wicker_basket_02", "CoffeeCart_01", "street_lamp_02", "tree_small_02", "planter_box_02", "wooden_crate_02",
+          "ceramic_vase_02", "brass_vase_01", "book_encyclopedia_set_01", "decorative_book_set_01", "brass_candleholders",
+          "fancy_picture_frame_02", "vintage_suitcase", "Shelf_01", "binder_notebook", "vintage_microscope", "wooden_candlestick",
+          "vintage_telephone_wall_clock", "round_wooden_table_01", "wooden_stool_02"]
 HDRIS = ["aarfontein_dusk", "belfast_sunset_puresky"]
 TEX_MAPS = {"Diffuse": "diff", "nor_gl": "nor_gl", "Rough": "rough", "AO": "ao"}
 
@@ -36,7 +42,9 @@ for t in TEXTURES:
         try: new += get(fs[key]["1k"]["jpg"]["url"], os.path.join(LIB, "textures", t, f"{t}_{short}_1k.jpg"))
         except KeyError: missing.append(f"{t}:{key}")
 for m in MODELS:
-    g = files(m)["gltf"]["1k"]["gltf"]; base = os.path.join(LIB, "models", m)
+    fs_ = files(m)
+    if "gltf" not in fs_: print(f"{m}: no glTF on Poly Haven, skipped"); continue
+    g = fs_["gltf"]["1k"]["gltf"]; base = os.path.join(LIB, "models", m)
     new += get(g["url"], os.path.join(base, os.path.basename(g["url"])))
     for rel, inc in g.get("include", {}).items(): new += get(inc["url"], os.path.join(base, rel))
 for h in HDRIS:

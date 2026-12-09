@@ -177,6 +177,97 @@ def animate_walk(root, fa, f0, n):
         for k, s in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)):
             if k in pv: key_rot(pv[k], f0 + lf, (sw * s, 0, 0))
 
+# ------------------------------------------------------------------ effects (zaiyh: "use effects"): blue sparkles, dust, leaves, fireflies
+import bmesh
+def glow(name, hexcol, strength):
+    return bpy.data.materials.get(name) or W.mat(name, W.hexc(hexcol), 0.5, emit=W.hexc(hexcol), strength=strength)
+
+def blue_events(blue):
+    """(local frame, part) where each keyed blue part starts to rise"""
+    out = []
+    for part, v in (blue or {}).items():
+        if not isinstance(v, list): continue
+        ks = sorted(v, key=lambda k: k.get("f", 0))
+        for a, b in zip(ks, ks[1:]):
+            if b["v"] > a["v"] + 0.2: out.append((a["f"], part)); break
+    return out
+
+def sparkle_burst(center, f0, t0, n, rad, count=18, seed="s"):
+    """glowing blue-white sparks that pop in around `center`, twinkle, drift out and up, and fade (bloom makes them stars)"""
+    rng = random.Random(seed); objs = []
+    mats = (glow("spark_blue", "#7fb2ff", 14.0), glow("spark_white", "#ffffff", 10.0))
+    for k in range(count):
+        d = V((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 0.7))).normalized(); r0 = rad * rng.uniform(0.5, 1.1)
+        st_ = t0 + rng.randint(0, 6); life = rng.randint(10, 16); ph = rng.uniform(0, 6.3); size = rad * rng.uniform(0.025, 0.05)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=size, location=tuple(center)); o = bpy.context.object
+        o.name = "spark"; o.data.materials.append(mats[k % 3 == 0]); objs.append(o)
+        for lf in range(n):
+            u = (lf - st_) / life
+            if 0 <= u <= 1:
+                s = math.sin(math.pi * u) * (0.75 + 0.25 * math.sin(lf * 1.9 + ph))
+                o.location = center + d * r0 * (1 + 0.5 * u) + V((0, 0, rad * 0.35 * u))
+            else: s = 0.001
+            o.scale = (max(0.001, s),) * 3
+            o.keyframe_insert("scale", frame=f0 + lf); o.keyframe_insert("location", frame=f0 + lf)
+    return objs
+
+def specks(name, count, box_size, r, mat_, center, seed):
+    """one mesh of many tiny specks (dust, fireflies) scattered in a box around center"""
+    rng = random.Random(seed); bm = bmesh.new()
+    for _ in range(count):
+        m = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * rng.uniform(0.6, 1.4))
+        off = V((rng.uniform(-1, 1) * box_size.x, rng.uniform(-1, 1) * box_size.y, rng.uniform(-1, 1) * box_size.z))
+        bmesh.ops.translate(bm, verts=m["verts"], vec=off)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = center; me.materials.append(mat_)
+    return o
+
+def ambient_fx(i, st, f0, n):
+    """dust in the indoor light; leaves drifting through the square by day, fireflies by night"""
+    look = LABELS[i - 1]["look"]; aim, p = st["aim"], st["p"]; dist = max(0.3, (p - aim).length); objs = []
+    mid = aim + (p - aim) * 0.45                     # between the lens and the subject, where specks catch the light
+    if look.startswith("INTERIOR"):
+        o = specks("dust", 55, V((0.7, 0.7, 0.45)) * dist, 0.0013 * dist, glow("dust", "#ffe0b0", 0.7), mid, f"dust{i}")
+        for lf in range(n):   # a slow drift and turn, like air moving in a sunbeam
+            o.location = mid + V((0.015 * lf * dist / 30, 0.0, 0.008 * math.sin(lf / 20) * dist)); o.rotation_euler = (0, 0, lf * 0.002)
+            o.keyframe_insert("location", frame=f0 + lf); o.keyframe_insert("rotation_euler", frame=f0 + lf)
+        objs.append(o)
+    elif look.startswith("NIGHT"):
+        o = specks("fireflies", 40, V((1.2, 1.2, 0.6)) * dist, 0.006 * dist, glow("firefly", "#d8ff8a", 9.0), mid, f"ff{i}")
+        for lf in range(n):
+            o.location = mid + V((0.03 * math.sin(lf / 13) * dist, 0.02 * math.cos(lf / 17) * dist, 0.015 * math.sin(lf / 9) * dist))
+            o.keyframe_insert("location", frame=f0 + lf)
+        objs.append(o)
+    else:   # day and golden hour outside: leaves and petals tumbling across
+        rng = random.Random(f"leaf{i}"); cols = [W.mat(f"leaf{c}", W.hexc(c), 0.7) for c in ("#e08a3a", "#e8c44a", "#c9603a", "#f2a0b4")]
+        for k in range(16):
+            o = W.box("leaf", (0.06 * dist / 3, 0.004, 0.04 * dist / 3), tuple(mid), cols[k % 4], bevel=0); objs.append(o)
+            x0 = V((rng.uniform(-1.4, 1.4) * dist, rng.uniform(-1, 1) * dist * 0.6, rng.uniform(0.4, 1.4) * dist * 0.6)); ph = rng.uniform(0, 6.3)
+            fall = rng.uniform(0.012, 0.02) * dist; wind = rng.uniform(0.01, 0.02) * dist
+            for lf in range(n):
+                o.location = mid + x0 + V((wind * lf + 0.08 * dist * math.sin(lf / 7 + ph), 0, -fall * lf))
+                o.rotation_euler = (lf * 0.21 + ph, lf * 0.13, lf * 0.17)
+                o.keyframe_insert("location", frame=f0 + lf); o.keyframe_insert("rotation_euler", frame=f0 + lf)
+    return objs
+
+_DAY = {}
+def town_night(on):
+    """the square's NIGHT_MOOD shots: moonlit dark-blue sky, a cold moon for the sun, the street lamps lit (the set is golden hour)"""
+    scn = bpy.context.scene; bg = scn.world.node_tree.nodes["Background"]; sun = bpy.data.objects.get("sun")
+    fog = bpy.data.materials.get("fog"); vol = next((nd for nd in fog.node_tree.nodes if nd.type == "PRINCIPLED_VOLUME"), None) if fog else None
+    if not _DAY: _DAY.update(bg=bg.inputs["Strength"].default_value, sun=sun.data.energy if sun else 0, col=tuple(sun.data.color) if sun else None,
+                             fog=tuple(vol.inputs["Color"].default_value) if vol else None)
+    if vol: vol.inputs["Color"].default_value = (0.35, 0.45, 0.8, 1) if on else _DAY["fog"]   # night haze: blue, not amber
+    for o in [o for o in bpy.data.objects if o.name.startswith("lamp_glow")]: bpy.data.objects.remove(o, do_unlink=True)
+    if not on:
+        bg.inputs["Strength"].default_value = _DAY["bg"]
+        if sun: sun.data.energy, sun.data.color = _DAY["sun"], _DAY["col"]
+        return
+    bg.inputs["Strength"].default_value = 0.06
+    if sun: sun.data.energy, sun.data.color = 0.35, (0.55, 0.65, 1.0)
+    for x, y in ((-8, -19), (8, -19), (-12, -9), (12, -9), (-16.8, -20.5), (16.8, -20.5)):
+        W.light("lamp_glow", "POINT", (x, y, 4.3), W.hexc("#ffb060"), 260, 0.3)
+
 # ------------------------------------------------------------------ the rule's example: a liar puffs up into a blueberry
 def has_berry(shot):
     return any(it.get("kind") == "blueberry" for v in shot.get("vfx", []) if v.get("type") == "objects" for it in v.get("items", []))
@@ -203,6 +294,9 @@ def berry_person(st, f0, n):
     R = 2.0 * U; berry, crown, _rim = BERRY.build(tc, R, body)        # scripts/blender/world/berry.py: the detailed model
     parts = BERRY.burst(tc, R, spec["outfit"]["torso"]["color"]); st["extra"].extend(o for _k, o, _r in parts)
     BERRY.animate_burst(parts, tc, R, f0, BERRY_T + 3, n, ground=0.0)
+    hp = SB.head_pos(root)
+    for lf, part in blue_events(blue): st["extra"].extend(sparkle_burst(hp, f0, lf, n, 1.4 * U, count=12, seed=f"liar{part}"))
+    st["extra"].extend(sparkle_burst(tc, f0, BERRY_T + 1, n, 2.8 * U, count=34, seed="berrypop"))   # the big pop
     hd = pv["headpivot"]; h0 = hd.location.copy(); full = [c.scale.copy() for c in crown]
 
     def puff(lf):   # 0 -> 1 with an overshoot and a settle: 1.18 at +7, 0.94 at +11, 1.0 from +15
@@ -293,7 +387,7 @@ def plan(i, sid, st):
     # world building (zaiyh, 2026-12-09): every new place opens on the whole set, and every third close-up keeps the room
     opener = i == 1 or LABELS[i - 2]["set"] != LABELS[i - 1]["set"]
     if opener and LABELS[i - 1]["dur"] >= 0.9 and (st["made"] or st["feed"]):
-        pl.update(move="establish", k=1.8, lens0=0.5, ease="glide", roll0=0.0, roll1=0.0)   # high and wide, gliding down onto the framing
+        pl.update(move="establish", k=0.8 if frame == "wide" else 1.8, lens0=0.5, ease="glide", roll0=0.0, roll1=0.0)   # high and wide, gliding down onto the framing
     elif frame == "close-up" and i % 3 == 1 and not pl["whip"]:
         pl.update(lens0=0.6, lens1=0.6, deep=True)                    # an environmental close-up: the same spot, a wider lens, the set sharp
     pl.update(OVERRIDE.get(sid, {}))
@@ -377,6 +471,12 @@ def main():
             node, _ = face_node(root)
             if node and node.image: face_plan(root, root.name, None, f0, n, os.path.splitext(os.path.basename(node.image.filepath))[0])
         if has_berry(shot) and st["made"]: berry_person(st, f0, n)
+        for ac, root in zip(st["acs"], st["made"]):   # sparkles where the blue starts to spread
+            for lf, part in blue_events((fin_actors.get(ac["key"]) or {}).get("blue")):
+                c = SB.head_pos(root) - (V((0, 0, 1.6 * r6.U)) if part == "arms" else V())
+                st["extra"].extend(sparkle_burst(c, f0, lf, n, 1.6 * r6.U, seed=f"{shot['id']}{ac['key']}{part}"))
+        st["extra"].extend(ambient_fx(i, st, f0, n))
+        if SB.SET == "townSquare": town_night(LABELS[i - 1]["look"].startswith("NIGHT"))
         cam, pl = camera_track(i, shot["id"], st, f0, n)
         aim_e = bpy.data.objects.new("keyaim", None); bpy.context.scene.collection.objects.link(aim_e); aim_e.location = st["aim"]
         for kl in st["extra"]: kl.constraints.new("TRACK_TO").target = aim_e

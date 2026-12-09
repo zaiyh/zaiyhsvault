@@ -336,11 +336,18 @@ k.energy(skip={"town", "window", "banner", "freetv", "assembly", "laughed", "elm
 X = k.add_sfx
 BED = lambda shot, level, fade, **at: X(shot, {"type": "bed", "level": level, "fade": fade, **(at or {"at": 0})})
 DUR = lambda shot, t, g: X(shot, {"type": t, "at": 0, "dur": "shot", "gain": g})
-SIG = lambda shot, word, g=-6: X(shot, {"type": "bell_pop", "word": word, "gain": g})   # signature: someone turns blue
+SIG = lambda shot, word, g=-6: (X(shot, {"type": "bell_pop", "word": word, "gain": g}),          # signature: someone turns blue
+                                 X(shot, {"type": "magic_shimmer", "word": word, "gain": g - 6}))  # + the sparkle effect's shimmer
 WR = "warrior_risers/"   # lead = peak_s from sfx/warrior_risers/peaks.json, so each peaks on its word
 # hook and the rule
 X("hook", {"type": WR + "riser_05", "at": 0, "gain": 10})
 SIG("patch", 20, -4); X("blueberry", {"type": "pop_c", "word": 29, "gain": -6})
+# the liar puffing into a berry (render_video.py berry_person: blue from frame 14, puff from 26, the shirt bursts at 29)
+X("blueberry", {"type": "magic_shimmer", "at": 14, "gain": -10}); X("blueberry", {"type": "balloon_inflate", "at": 24, "gain": -6})
+X("blueberry", {"type": "cloth_rip", "at": 29, "gain": -4})
+for at, g in ((34, -8), (38, -11), (41, -13)): X("blueberry", {"type": "button_ping", "at": at, "gain": g})
+for s in ("callme", "classtv", "dropback", "assembly", "smiled", "notone", "hands", "face", "pointed", "laughed", "teacher"):
+    DUR(s, "school_hall", -20)   # the school's own murmur, far under
 for s in ("town", "blueberry", "banner", "nodrop"): DUR(s, "night_market", -20)   # town bustle, far under
 DUR("six", "clock_tick", -6)
 SIG("nose", 40, -10); SIG("ears", 43, -8); SIG("allofher", 45, -4)

@@ -670,6 +670,11 @@
      "type": "bell_pop",
      "word": 20,
      "gain": -4
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 20,
+     "gain": -10
     }
    ],
    "cine": {
@@ -800,6 +805,36 @@
      "type": "pop_c",
      "word": 29,
      "gain": -6
+    },
+    {
+     "type": "magic_shimmer",
+     "at": 14,
+     "gain": -10
+    },
+    {
+     "type": "balloon_inflate",
+     "at": 24,
+     "gain": -6
+    },
+    {
+     "type": "cloth_rip",
+     "at": 29,
+     "gain": -4
+    },
+    {
+     "type": "button_ping",
+     "at": 34,
+     "gain": -8
+    },
+    {
+     "type": "button_ping",
+     "at": 38,
+     "gain": -11
+    },
+    {
+     "type": "button_ping",
+     "at": 41,
+     "gain": -13
     },
     {
      "type": "night_market",
@@ -1252,6 +1287,11 @@
      "type": "bell_pop",
      "word": 40,
      "gain": -10
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 40,
+     "gain": -16
     }
    ],
    "cine": {
@@ -1514,6 +1554,11 @@
      "type": "bell_pop",
      "word": 43,
      "gain": -8
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 43,
+     "gain": -14
     }
    ]
   },
@@ -1811,6 +1856,11 @@
      "type": "bell_pop",
      "word": 45,
      "gain": -4
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 45,
+     "gain": -10
     }
    ]
   },
@@ -2101,6 +2151,12 @@
     }
    },
    "sfx": [
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
     {
      "type": "kids_laugh",
      "at": 0,
@@ -2825,6 +2881,11 @@
      "type": "bell_pop",
      "word": 64,
      "gain": -8
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 64,
+     "gain": -14
     }
    ],
    "cine": {
@@ -5219,6 +5280,12 @@
    },
    "sfx": [
     {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
+    {
      "type": "transition",
      "at": 0,
      "gain": -6
@@ -5656,6 +5723,12 @@
     {
      "type": "pop_b",
      "word": 146
+    },
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     },
     {
      "type": "camera_shutter",
@@ -7760,6 +7833,11 @@
      "gain": -4
     },
     {
+     "type": "magic_shimmer",
+     "word": 193,
+     "gain": -10
+    },
+    {
      "type": "warrior_risers/riser_04",
      "word": 193,
      "lead": 2.09,
@@ -9340,6 +9418,11 @@
      "type": "bell_pop",
      "word": 241,
      "gain": -4
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 241,
+     "gain": -10
     },
     {
      "type": "warrior_risers/riser_10",
@@ -11036,6 +11119,12 @@
      "at": 0
     },
     {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
+    {
      "type": "riser_fear",
      "word": 261,
      "gain": -8
@@ -11488,6 +11577,12 @@
     {
      "type": "pop_soft_in",
      "word": 268
+    },
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ],
    "cine": {
@@ -11938,7 +12033,15 @@
      "target": 0,
      "aperture": 0.002
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
   },
   {
    "id": "47_hands",
@@ -12176,9 +12279,20 @@
      "word": 281
     },
     {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
+    {
      "type": "bell_pop",
      "word": 281,
      "gain": -2
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 281,
+     "gain": -8
     }
    ],
    "cine": {
@@ -12680,9 +12794,20 @@
    },
    "sfx": [
     {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
+    {
      "type": "bell_pop",
      "word": 284,
      "gain": -2
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 284,
+     "gain": -8
     },
     {
      "type": "warrior_risers/riser_04",
@@ -13227,6 +13352,12 @@
     {
      "type": "pop_c",
      "word": 289
+    },
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     }
    ],
    "cine": {
@@ -13708,6 +13839,12 @@
    },
    "sfx": [
     {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
+    },
+    {
      "type": "kids_laugh",
      "at": 0,
      "gain": -2
@@ -14163,6 +14300,12 @@
     {
      "type": "pop_soft",
      "word": 294
+    },
+    {
+     "type": "school_hall",
+     "at": 0,
+     "dur": "shot",
+     "gain": -20
     },
     {
      "type": "kids_laugh",
@@ -22108,9 +22251,19 @@
      "gain": 0
     },
     {
+     "type": "magic_shimmer",
+     "word": 420,
+     "gain": -6
+    },
+    {
      "type": "bell_pop",
      "word": 422,
      "gain": -6
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 422,
+     "gain": -12
     }
    ],
    "cine": {
@@ -22497,6 +22650,11 @@
      "gain": 0
     },
     {
+     "type": "magic_shimmer",
+     "word": 429,
+     "gain": -6
+    },
+    {
      "type": "crowd_gasp",
      "word": 429,
      "gain": -4
@@ -22877,6 +23035,11 @@
      "type": "bell_pop",
      "word": 432,
      "gain": 2
+    },
+    {
+     "type": "magic_shimmer",
+     "word": 432,
+     "gain": -4
     },
     {
      "type": "riser_burst",
