@@ -17,6 +17,12 @@ within 20 s; a loved person at the centre of the problem; a twist about who the 
 false resolution, then the antagonist strikes again; win with a planted thing; a doubted witness proven right; no 12 s
 stretch without a turn; fragments at peaks; a cold one-sentence last line. Show the turn-by-turn timeline with the script.
 
+**A living world, not a set (zaiyh, 2026-12-09: "it felt alive, like a world. Ours just feels like a set").** Before
+stage 4 sets and the stage 5 storyboard, read lab/world-old-souls.md and apply its 9 rules: 10+ places in 2 minutes (3-5
+full sets plus one-shot vignettes), an exterior with a sign for each new place, the rule shown on strangers first,
+readable story props, a different light and time of day per place, depth in every frame, extras doing jobs, visible
+effects for the rule, recurring landmarks. List the places in the beat table and show them with the cast sheet.
+
 **One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
 made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
 video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).
