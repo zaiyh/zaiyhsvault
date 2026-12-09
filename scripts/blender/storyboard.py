@@ -1,4 +1,4 @@
-"""Blender storyboard: one frame per shot of a project's story.json, staged in the Blender sets with the R6 cast.
+﻿"""Blender storyboard: one frame per shot of a project's story.json, staged in the Blender sets with the R6 cast.
 Run once per set (the set is built once, then each shot's actors and camera are swapped in):
   blender -b -P scripts/blender/storyboard.py -- <outdir> <scale%> <project dir> <set> [hatch]
 Frames are written as <outdir>/<shot number 001..>.png. What a shot shows comes from story.json (set, actors, clip -> pose,
@@ -57,26 +57,117 @@ def head_pos(root):
         if o.name.startswith("head") and o.type == "MESH": return o.matrix_world.translation.copy()
     return root.location.copy()
 
+from mathutils import Vector as V
+def names(*roots): return {o.name for r in roots for o in list(r.children_recursive) + [r]}
+def free_len(a, b, own):
+    """how far the segment a -> b runs before it hits something that is not in `own` (the camera's line of sight)"""
+    dg = bpy.context.evaluated_depsgraph_get(); d = b - a; L = d.length; d.normalize(); o, gone = a.copy(), 0.0
+    while gone < L:
+        hit, loc, _n, _i, ob, _m = bpy.context.scene.ray_cast(dg, o, d, distance=L - gone)
+        if not hit: return L
+        gone += (loc - o).length + 1e-3; o = loc + d * 1e-3
+        if ob.original.name not in own: return gone
+    return L
+def clear(a, b, own): return free_len(a, b + (b - a).normalized() * 0.2, own) >= (b - a).length + 0.2   # 0.2 margin: no wall in the lens
+
+def face_cam(root, frame, i, low=False):
+    """close-up / medium on root's head: the shot's own angle first (varied by shot), then the nearest unblocked one"""
+    h = head_pos(root); base = root.rotation_euler.z; own = names(root)
+    close = frame == "close-up"; d = 1.7 if close else 2.5          # 1.35 cropped the hair top
+    first = [22, -28, 35, -18][i % 4]; dz0 = -0.3 if low else [0.08, 0.08, 0.3, -0.15][i % 4]   # high / low / eye level, like the reference
+    stage = loc_z(root) > 0.5
+    if stage: first, dz0 = [25, -25][i % 2], 0.3   # at the podium: in front and a little above, so the podium sits low in frame
+    chest = h - V((0, 0, 0.45))
+    for dz in (dz0, 0.45, 0.9):
+        for off in [first, -22, 45, -45, 70, -70, 0, 100, -100]:
+            y = base + math.radians(off); p = V((h.x + math.sin(y) * d, h.y - math.cos(y) * d, h.z + dz))
+            if clear(h, p, own) and (stage or clear(chest, p, own)):   # nothing in front of the face, nor across the lower frame
+                return p, V((h.x, h.y, h.z + (0.1 if close else -0.35))), (35 if close else 30), y
+    y = base + math.radians(first); return V((h.x + math.sin(y) * d, h.y - math.cos(y) * d, h.z + dz0)), h, 35, y
+
+def ots_cam(a, b):
+    """over B's shoulder onto A's face"""
+    ha, hb = head_pos(a), head_pos(b); fwd = V((ha.x - hb.x, ha.y - hb.y, 0)).normalized(); side = V((-fwd.y, fwd.x, 0))
+    p = hb - fwd * 0.55 + side * 0.35 + V((0, 0, 0.12))
+    return (p, ha) if clear(ha, p, names(a, b)) else None
+
+def loc_z(root): return root.matrix_world.translation.z
+
+def wide_cam(points, own):
+    """a wide that holds every point (heads, the TV), from the set's key-view side, pulled in if a wall is in the way"""
+    c = sum(points, V()) / len(points); spread = max((p - q).length for p in points for q in points)
+    vp, va, _ = VIEW[SET]; dirn = V((vp[0] - va[0], vp[1] - va[1], 0)).normalized()
+    want = max(3.0, spread * 2.4 + 1.5)
+    best = None
+    for up in (0.9, 1.6, 2.4):   # higher until nothing (barrier, podium) stands between the camera and the people
+        p = c + dirn * want + V((0, 0, up)); got = free_len(c, p, own) - 0.3   # own: the actors never count as a wall
+        cand = c + (p - c).normalized() * got if got < (p - c).length else p
+        if best is None or (cand - c).length > (best - c).length: best = cand
+        if got >= (p - c).length: break
+    return best, c
+
+# the class TV and Grandma's TV: where the screen is (world centre, size) and its corner drop
+if SET == "classroom" and not HATCH: SCREEN = ((1.64, 2.8735, 1.6), (0.46, 0.34), (1.83, 2.872, 1.47))
+elif SET == "parlour":
+    SCREEN = (((S.mn[0] + S.mx[0]) / 2 - 0.04, S.mn[1] - 0.012, S.mn[2] + (S.mx[2] - S.mn[2]) * 0.55),
+              ((S.mx[0] - S.mn[0]) * 0.62, (S.mx[2] - S.mn[2]) * 0.55), None)   # parlour.py's sw/sh; its `sh` name is reused later
+else: SCREEN = None
+FEED = os.path.abspath(OUTDIR) + "_tv"
+
+def tv_feed(i, face):
+    """render the mayor live in a little studio far off set (x 400), then put that picture on the TV screen"""
+    m = r6.avatar("mayor", cast["mayor"], (400, 0, 0), 0.0, "stand", face, {}, seat_h=None); bpy.context.view_layer.update()
+    h = head_pos(m); bg = W.box("feed_bg", (4, 0.1, 4), (400, 1.2, 1.5), W.mat("feed_bg", W.hexc("#6a1f2a"), 0.7), bevel=0)
+    cam = W.camera((400.15, -1.6, h.z + 0.1), (400, 0, h.z - 0.15), lens=40, fstop=0)
+    key = W.light("feed_key", "AREA", (400.8, -1.4, h.z + 0.8), W.hexc("#fff0dc"), 80, 1.2); key.constraints.new("TRACK_TO").target = cam.constraints[0].target
+    path = os.path.join(FEED, f"{i:03d}.png"); W.render(path, 100, cam, res=(480, 360), samples=8, save_blend=False)
+    for o in list(m.children_recursive) + [m, bg, key, cam.constraints[0].target, cam]: bpy.data.objects.remove(o, do_unlink=True)
+    (c, sz, _) = SCREEN
+    bpy.ops.mesh.primitive_plane_add(size=1, location=c, rotation=(math.radians(90), 0, 0)); p = bpy.context.active_object
+    p.name = "tvfeed"; p.scale = (sz[0], sz[1], 1)
+    mt = bpy.data.materials.new("tvfeed"); mt.use_nodes = True; nt = mt.node_tree; nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 0.75; tx = nt.nodes.new("ShaderNodeTexImage")
+    tx.image = bpy.data.images.load(path, check_existing=False); out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(tx.outputs["Color"], em.inputs["Color"]); nt.links.new(em.outputs["Emission"], out.inputs["Surface"]); p.data.materials.append(mt)
+    return p
+
+# the reveal close-ups with nobody on camera: hatch, goo, the list, Grandma's line, the last line (TV root at 1.7, 3.2; list faces +y)
+HATCH_VIEW = {"55_hatch": ((1.95, 4.2, 1.8), (1.7, 3.35, 1.55), 28, 2.8), "57_goo": ((1.95, 3.85, 1.62), (1.7, 3.32, 1.56), 35, 2.8),
+              "59_names": ((1.72, 3.86, 1.58), (1.7, 3.485, 1.56), 45, 2.8), "60_grandmaline": ((1.69, 3.74, 1.57), (1.7, 3.488, 1.564), 50, 1.4),
+              "61_bottom": ((1.71, 3.74, 1.52), (1.7, 3.488, 1.50), 50, 1.4)}
+
 n = 0
 for i, shot in enumerate(story["shots"], 1):
     if shot["set"] != SET or ((shot["id"] in HATCH_SHOTS) != HATCH and SET == "classroom"): continue
-    made = []
-    for ac in actors_of(shot):
+    tv = next((ac for ac in shot.get("actors", []) if ac["pos"][0] >= 100), None)
+    feed = tv_feed(i, (tv.get("faces") or [{"v": "neutralTalk"}])[-1]["v"]) if tv and SCREEN else None
+    made, extra, acs = [], [], actors_of(shot)
+    for ac in acs:
         made.append(r6.avatar(ac["key"], cast[ac["key"]], ac["loc"], ac["yaw"], ac["pose"], ac["face"], ac["blue"], seat_h=ac["seat"]))
     bpy.context.view_layer.update()
     frame = labels.get(shot["id"], {}).get("camera", "close-up").split(",")[0].strip()
-    if made and frame != "wide":
-        h = head_pos(made[0]); yaw = made[0].rotation_euler.z + math.radians(22)
-        fwd = (math.sin(yaw), -math.cos(yaw)); d = 1.35 if frame == "close-up" else 2.4
-        aim = (h.x, h.y, h.z - (0.05 if frame == "close-up" else 0.35))
-        cam = W.camera((h.x + fwd[0] * d, h.y + fwd[1] * d, h.z + 0.08), aim, lens=35 if frame == "close-up" else 30, fstop=2.8)
-        key = W.light("facekey", "AREA", (h.x + fwd[0] * 0.9 - fwd[1] * 0.5, h.y + fwd[1] * 0.9 + fwd[0] * 0.5, h.z + 0.6), W.hexc("#ffd9b0"), 35, 0.8)
-        key.rotation_euler = (aim[0] - key.location.x, aim[1] - key.location.y, 0); key.constraints.new("TRACK_TO").target = cam.constraints[0].target   # a soft key on the face, as in the reference
+    lens, fstop = 24, 0
+    if shot["id"] in HATCH_VIEW:
+        p, a_, lens, fstop = HATCH_VIEW[shot["id"]]
+    elif made and frame == "wide":
+        pts = [head_pos(r) for r in made] + ([V(SCREEN[0])] if feed else []); p, a_ = wide_cam(pts, names(*made))
+    elif made:
+        o = ots_cam(made[0], made[1]) if len(made) > 1 and i % 2 == 0 else None
+        if o: p, a_ = o; lens, fstop = 32, 2.8
+        else:
+            p, a_, lens, yaw = face_cam(made[0], frame, i, low=acs[0]["key"].startswith("mayor")); fstop = 4.0 if loc_z(made[0]) > 0.5 else 2.8   # the mayor from below; the podium stays legible
+            h = head_pos(made[0]); fwd = (math.sin(yaw), -math.cos(yaw))
+            key = W.light("facekey", "AREA", (h.x + fwd[0] * 0.9 - fwd[1] * 0.5, h.y + fwd[1] * 0.9 + fwd[0] * 0.5, h.z + 0.6), W.hexc("#ffd9b0"), 35, 0.8); extra.append(key)   # a soft key on the face
+    elif feed:   # the mayor on the TV: the screen fills the frame, or its corner drop
+        c, _, logo = SCREEN
+        if shot["id"] == "53_corner" and logo: a_ = V(logo); p = a_ + V((0.06, -0.32, 0.03)); lens, fstop = 50, 2.8
+        else: a_ = V(c); p = a_ + V((0.06, -0.8, 0.04)); lens, fstop = 35, 2.8
     else:
-        p_, a_, l_ = VIEW[SET]; cam = W.camera(p_, a_, lens=l_, fstop=0)
+        p, a_, lens = VIEW[SET]
+    cam = W.camera(tuple(p), tuple(a_), lens=lens, fstop=fstop)
+    for k in extra: k.constraints.new("TRACK_TO").target = cam.constraints[0].target
     W.render(os.path.join(OUTDIR, f"{i:03d}.png"), SCALE, cam, samples=16, save_blend=False); n += 1
     for r in made:
         for o in list(r.children_recursive) + [r]: bpy.data.objects.remove(o, do_unlink=True)
-    if bpy.data.objects.get("facekey"): bpy.data.objects.remove(bpy.data.objects["facekey"], do_unlink=True)
-    for o in [c.target for c in cam.constraints if c.target] + [cam]: bpy.data.objects.remove(o, do_unlink=True)
+    for o in extra + ([feed] if feed else []) + [c.target for c in cam.constraints if c.target] + [cam]: bpy.data.objects.remove(o, do_unlink=True)
 print("storyboard:", SET, "hatch" if HATCH else "", n, "frames")

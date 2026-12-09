@@ -53,8 +53,8 @@
    "roblox": [
     {
      "files": [
-      "grandma/Part1.obj",
-      "grandma/Part3.obj"
+      "grandma/Part1_worn.obj",
+      "grandma/Part3_worn.obj"
      ],
      "color": "#e6e2da"
     }
@@ -100,7 +100,7 @@
    "roblox": [
     {
      "files": [
-      "mayor/Hairsweptback021.obj"
+      "mayor/sweptback_worn.obj"
      ],
      "color": "#1a1414"
     }
@@ -144,7 +144,7 @@
    "roblox": [
     {
      "files": [
-      "otto/messy.obj"
+      "otto/messy_worn.obj"
      ],
      "color": "#e8c048"
     }
@@ -183,7 +183,7 @@
    "roblox": [
     {
      "files": [
-      "teacher/Part15.obj"
+      "teacher/Part15_worn.obj"
      ],
      "color": "#a8401e"
     }
@@ -269,8 +269,8 @@
    "roblox": [
     {
      "files": [
-      "grandma/Part1.obj",
-      "grandma/Part3.obj"
+      "grandma/Part1_worn.obj",
+      "grandma/Part3_worn.obj"
      ],
      "color": "#e6e2da"
     }
@@ -316,7 +316,7 @@
    "roblox": [
     {
      "files": [
-      "mayor/Hairsweptback021.obj"
+      "mayor/sweptback_worn.obj"
      ],
      "color": "#1a1414"
     }
@@ -360,7 +360,7 @@
    "roblox": [
     {
      "files": [
-      "mayor/Hairsweptback021.obj"
+      "mayor/sweptback_worn.obj"
      ],
      "color": "#1a1414"
     }
@@ -404,7 +404,7 @@
    "roblox": [
     {
      "files": [
-      "mayor/Hairsweptback021.obj"
+      "mayor/sweptback_worn.obj"
      ],
      "color": "#1a1414"
     }

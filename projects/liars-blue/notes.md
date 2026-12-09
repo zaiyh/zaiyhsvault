@@ -166,6 +166,20 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - First rough board sent. To fix next: town-square close-ups (19-20, 76-80) shot from behind the stage/podium;
   hatch scene (54-62) camera stuck behind the class TV; empty frames 33, 44-46 (mayor should be ON the class TV screen), 53 (close-up of the blue drop);
   some close-ups crop the head top; vary angles (over-the-shoulder, low/high) like the reference. Re-render with the new hair.
+- **Hair fitted in Roblox Studio (2026-12-09, zaiyh: "hair doesn't fit"; fit_hair's guesses put the mayor's hair high and
+  back, the teacher's over her eyes).** Place zzz, folder Workspace.HairFit: one copy of the R6 Rig per character, each hair
+  wrapped in an Accessory (Handle + HairAttachment) and worn with Humanoid:AddAccessory (otto's MessyHairstyleAccessory has
+  its own HairAttachment, so it is exact; grandma/mayor/teacher were fitted by eye by moving the HairAttachment). Keep the rigs
+  ANCHORED: unanchored, the heads drifted 0.45 studs up and every judgement was off. The loose->worn move
+  (Head.CFrame:ToObjectSpace(worn handle * loose handle^-1)) is baked into `<hair>_worn.obj` (+ "# head 0 0 0") by
+  `scripts/roblox/wear_obj.py`; cast.json points at those files, and r6.roblox_hair places them like twists_worn (no fit_hair).
+  Check: out/blender/hair_studio_front.png / _back.png. Otto's fringe covers the top of his eyes: that is the accessory itself.
+- **Storyboard v2 (2026-12-09):** storyboard.py now tries the shot's angle (varied: 3/4 left/right, high, low), then the nearest
+  angle whose line of sight to the face and chest is clear (ray casts), so no camera sits inside the podium, the class TV or
+  Grandma's chair; wides frame the actors (rising over barriers); the mayor is rendered live in a studio at x 400 and put on
+  the class TV and Grandma's TV (shots 13-16, 21, 30, 37-40, 44-46); 53 = the drop in the screen corner; the hatch shots
+  55-61 have their own close-ups (hatch, goo, list, Grandma's line, last line). Town-square podiums lowered to the R6 cast's
+  chest (they hid the mouths). Still to look at: 17/18/63/73 are the same empty hall wide; the mayor's office TV has no feed.
 - Still open: blue-nose overlay on kit faces; glasses for grandma; Face Kit 2 (separated face parts, Documents/roblox blendeer/face kittt2.obj) for special/comedy faces.
 - Roblox Studio is connected as an MCP server (Roblox_Studio, Studio's built-in StudioMCP via %LOCALAPPDATA%\Roblox\mcp.bat);
   scripts/roblox/AttachHair.server.lua wears a hair with Humanoid:AddAccessory. Never sign in to Roblox for the user.

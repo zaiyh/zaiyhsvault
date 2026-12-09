@@ -62,10 +62,11 @@ SY = -13.0
 box("stage", (10, 5, 1.1), (0, SY, 0.55), M_STAGE)
 box("stage_skirt", (10.1, 0.08, 0.9), (0, SY - 2.52, 0.5), M_SKIRT, bevel=0)
 for k in range(3): box("stage_step", (2.0, 0.5, 0.35 * (k + 1)), (3.6, SY - 2.75 - 0.5 * (2 - k), 0.175 * (k + 1)), M_STAGE)
-box("podium", (1.3, 0.8, 1.25), (-1.4, SY - 0.6, 1.73), M_STAGE); box("podium_top", (1.45, 0.95, 0.08), (-1.4, SY - 0.6, 2.38), M_GOLD)
-box("podium_plate", (0.9, 0.05, 0.4), (-1.4, SY - 1.03, 1.9), M_GOLD)
-cyl("mic_stand", 0.02, 0.5, (-1.4, SY - 0.8, 2.65), M_SPIRE); box("mic", (0.08, 0.14, 0.08), (-1.4, SY - 0.9, 2.92), M_SPIRE)
-box("podium2", (1.3, 0.8, 1.25), (1.4, SY - 0.6, 1.73), M_STAGE); box("podium2_top", (1.45, 0.95, 0.08), (1.4, SY - 0.6, 2.38), M_STAGE)   # Grandma's: plainer
+# podiums at the R6 cast's chest (about 0.9 above the stage): at 1.3 they hid the speakers' mouths
+box("podium", (1.0, 0.6, 0.85), (-1.4, SY - 0.6, 1.525), M_STAGE); box("podium_top", (1.12, 0.72, 0.06), (-1.4, SY - 0.6, 1.98), M_GOLD)
+box("podium_plate", (0.7, 0.05, 0.3), (-1.4, SY - 0.93, 1.6), M_GOLD)
+cyl("mic_stand", 0.02, 0.32, (-1.4, SY - 0.75, 2.17), M_SPIRE); box("mic", (0.07, 0.12, 0.07), (-1.4, SY - 0.82, 2.36), M_SPIRE)
+box("podium2", (1.0, 0.6, 0.85), (1.4, SY - 0.6, 1.525), M_STAGE); box("podium2_top", (1.12, 0.72, 0.06), (1.4, SY - 0.6, 1.98), M_STAGE)   # Grandma's: plainer
 for s in (-1, 1):
     cyl("flagpole", 0.05, 5.0, (s * 4.6, SY + 2.0, 3.6), M_GOLD)
     box("flag", (1.4, 0.03, 0.9), (s * 4.6 + s * 0.7, SY + 2.0, 5.5), mat("flag", hexc("#e8c44a"), 0.8), bevel=0)
