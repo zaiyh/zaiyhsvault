@@ -49,3 +49,11 @@ An anime academy duel (two rivals in a snowy courtyard, about 38 s). zaiyh wants
 Ours: the academy yard (light-novel dressing), Aldric's gold fire, Ren walks through it, one hit, Aldric's sword
 spins away, cut on his cheek, red-faced "You'll pay for that, Gray Boy."
 - After the win (zaiyh): Ren feels amazing, strongest kid in the castle, grins the whole walk home (draft 4).
+
+## Blender fight test (2026-12-09)
+scripts/blender/fight_test.py: the duel reference staged with R6 Ren (gray), Aldric (gold jacket) and a judge in an empty
+snowy yard; 16 shots, 492 frames (16.4 s): close-ups, sky beat, held wide standoff, "Begin!", low dash with snow kicked up,
+clash with impact frames (white, ink, red ink, inverted), Ren's lunge, Aldric's sword spinning in slow motion, the fall,
+the sword stabbing into the snow, Aldric glaring from the ground, Ren calm, "Enough!", red-ink fury close-up, wide.
+Sounds from sfx/: warrior risers on the hook and hits, telescope_clang + cannon_fire on the clash, sword_shing,
+metal_clatter, thud_pile, whooshes, wind bed. Checked as Cycles stills in the cloud; the video renders on zaiyh's PC.

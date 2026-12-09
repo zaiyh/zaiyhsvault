@@ -7,6 +7,15 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From the Blender fight test (2026-12-09, scripts/blender/fight_test.py):
+- **Kit 2 face names lie for anger:** in assets/roblox/faces/kit2, `angryTalk` is a squint grin that reads as laughing and
+  `fuming` is a pained squint. For anger use `angryFrown` (angry brows, frown) or `determined` (angry brows, flat mouth).
+- **Cloud checks of Blender need Cycles:** EEVEE renders black in the cloud (no GPU, EGL errors). Check stills with
+  FT_CYCLES=1 (Cycles CPU, 12 samples); the PC renders with EEVEE as usual.
+- **Ink impact frames need an adaptive threshold:** a fixed luminance cut (0.30) made bright snow scenes all white; cut at
+  the frame's 45th percentile so people and swords go black, snow and sky white.
+- **Roblox hair can cover the eyes** (Eren, KidGojo): raise it with `"offset": [0, 0.3, 0]` in the cast's hair.roblox entry.
+
 **Blender is the main style (zaiyh, 2026-12-09).** Every new video is made in the Blender engine (SKILL.md "Engine",
 scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
 the old engine's fields still apply where Blender reads the same story.json.
