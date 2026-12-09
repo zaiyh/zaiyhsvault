@@ -22,3 +22,13 @@ Story spine
   Dad's ring -> splits, white power | Lina's gray spark -> "her spark was getting loud" | rule "Never outshine the
   royals" -> last line "They never told us whose light it was."
 - Ending: gold windows go dark one by one as Ren walks into the royal city (keeps zaiyh's march-on-the-royals ending).
+
+## Stage 2: zaiyh's changes (2026-12-09)
+- Cut "Now everyone calls me Gray Boy."
+- Duel: no cape fire; Ren lands one hit, Aldric gets a small cut on his cheek.
+- More Lina: the one thing in that place that made Ren smile and happy (biggest bowl, laughs at his jokes, ribbon).
+- Poverty: hut with half a roof, never had anything; Mom's second saying "You're the hope and dreams of this family.
+  Your dad's, and mine." paid off at the fire.
+- Look (stage 4): fantasy light-novel/anime theme; clothing to match (academy uniforms, noble capes, patched poor clothes).
+- Ending walk: lots of emotion, big story impact; stage 5/6: wild SFX + impact frames, Warrior risers.
+- Draft 2: 609 words, about 3 min 14 s (longer by zaiyh's choice). script_check: only words/sentences flagged.
