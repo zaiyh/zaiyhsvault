@@ -7,7 +7,7 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
-From liars-blue QA (2026-12-09, final 55.4: measured 54.7, visual 57; lab/reports/liars-blue.md; zaiyh: "love it"):
+From liars-blue QA (2026-12-09, final 57.7 with the Blender calibration: measured 58.0, visual 57; lab/reports/liars-blue.md; zaiyh: "love it"):
 - **End on silence:** the music tail ran to the last frame (sound 0/5). Cut music at the last word, hold ~1 s silent.
 - **Blender colour arc:** open bright and cool, end darker and warmer (arc x0.89 vs x0.74); golden hour for a finale outdoors.
 - **Eye-level seated close-ups:** Grandma was shot from below with the ceiling lamp dominating (1, 7, 8, 23, 28, 40, 64).

@@ -54,26 +54,34 @@ def read_frames(src):
             if not ok: break
             yield f
 
+# Blender renders are softer (anti-aliasing, motion blur, soft shadows), so they show fewer Canny edges and smaller
+# pixel differences for the same content. Measured on the same story rendered by both engines (liars-blue, 2026-12-09):
+# edge density 3.3 % vs 5.0 %, frame change median 2.14 vs 2.73, although the Blender camera moves more. The Blender
+# numbers are scaled by these gains before comparing, so the score measures the video, not the engine.
+ENGINE_GAIN = {"blender": {"edge": 5.0 / 3.3, "motion": 2.73 / 2.14}}
+def engine_of(src): return "blender" if "blender" in os.path.basename(os.path.normpath(src)).lower() else "three"
+
 def analyse(src, with_audio=True, transcribe=True):
+    gain = ENGINE_GAIN.get(engine_of(src), {})
     fps = cv2.VideoCapture(src).get(cv2.CAP_PROP_FPS) if not os.path.isdir(src) else 30.0
     L = np.zeros(32); S = np.zeros(16); Hh = np.zeros(18); dens, lum, warm, motion, cuts, caps, sig = [], [], [], [], [0], [], []
     prev = prev_h = None; tiles = []
     for i, f in enumerate(read_frames(src)):
         small = cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
         l, s, hh, d, mean_l, rb = picture_stats(small)
-        L += l; S += s; Hh += hh; dens.append(d); lum.append(mean_l); warm.append(rb)
+        L += l; S += s; Hh += hh; dens.append(d * gain.get("edge", 1)); lum.append(mean_l); warm.append(rb)
         hsv = cv2.cvtColor(cv2.resize(small, (90, 120)), cv2.COLOR_BGR2HSV)
         hd = cv2.normalize(cv2.calcHist([hsv], [0, 1, 2], None, [16, 8, 8], [0, 180, 0, 256, 0, 256]), None).flatten()
         g = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32); g[BAND[0]:BAND[1]] = 0
         if prev is not None:
             dh = cv2.compareHist(prev_h, hd, cv2.HISTCMP_BHATTACHARYYA); dp = float(np.abs(g - prev).mean())
             if (dh > 0.38 or (dh > 0.25 and dp > 28)) and i - cuts[-1] >= 6: cuts.append(i)
-            else: motion.append(dp)
+            else: motion.append(dp * gain.get("motion", 1))
         prev, prev_h = g, hd
         c = caption_box(f); caps.append(c); sig.append(c[3] if c else None)
         if i % max(1, int(fps // 2)) == 0: tiles.append(cv2.resize(f, (150, 200)))
     n = len(lum)
-    out = {"frames": n, "fps": fps, "duration": n / fps, "luma_hist": norm(L), "sat_hist": norm(S), "hue_hist": norm(Hh),
+    out = {"engine": engine_of(src), "frames": n, "fps": fps, "duration": n / fps, "luma_hist": norm(L), "sat_hist": norm(S), "hue_hist": norm(Hh),
            "edge_hist": norm(np.histogram(dens, 10, (0, 0.3))[0]), "edge_mean": float(np.mean(dens)), "luma_mean": float(np.mean(lum)), "warmth_mean": float(np.mean(warm))}
     if os.path.isdir(src): return out, tiles
     lens = np.diff(cuts + [n]) / fps

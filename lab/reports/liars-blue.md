@@ -1,7 +1,9 @@
 # liars-blue ("Liars Turn Blue Here"), Blender render, 2026-12-09
 
-**Final 55.4** = measured 54.7 x 0.7 + visual 57 x 0.3 (fresh-eyes sub-agent, stills only). The first video rendered in
-the Blender engine; the measured profile was tuned on the Three.js engine, so read the detail and camera numbers loosely.
+**Final 57.7** = measured 58.0 x 0.7 + visual 57 x 0.3 (fresh-eyes sub-agent, stills only). The first video rendered in
+the Blender engine. Scored with the Blender calibration in qa_score.py (ENGINE_GAIN: edges x1.52, frame change x1.28,
+measured on this same story rendered by both engines; before it, 55.4). Rows below are from the uncalibrated run except
+detail 25 (edge 5.1 %) and camera 60 (median 2.73).
 zaiyh's verdict on the video: "love it".
 
 ## Measured (qa_score.py)
