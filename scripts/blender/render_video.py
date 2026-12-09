@@ -15,7 +15,7 @@ import bpy, os, sys, json, math, random, re
 os.environ["BOARD_LIB"] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import storyboard as SB                      # builds the set from the same argv (<out> <scale> <project> <set> [hatch])
-import wkit as W, r6
+import wkit as W, r6, berry as BERRY
 from mathutils import Vector as V, Quaternion as Q
 
 OUT, SCALE, PROJ = SB.OUTDIR, SB.SCALE, SB.PROJ
@@ -200,12 +200,9 @@ def berry_person(st, f0, n):
     pv = pivots(root); body = pv["body"]
     torso = next(c for c in root.children_recursive if c.type == "MESH" and c.name.startswith("torso"))
     tc = sum((torso.matrix_world @ V(c) for c in torso.bound_box), V()) / 8
-    berry = r6.sph("berry", 1.8 * U, (1, 1, 1), tuple(tc), "#3347b8", body)
-    bm = berry.active_material.node_tree.nodes["Principled BSDF"]; bm.inputs["Roughness"].default_value = 0.32
-    # the berry's leafy crown: a ring of leaves around the neck, splayed outward (the head sits in the middle of it)
-    crown = [r6.cone("crown", 0.2 * U, 0.55 * U, tuple(tc + V((math.cos(a) * 0.8 * U, math.sin(a) * 0.8 * U, 1.55 * U))),
-                     (math.radians(-65) * math.sin(a), math.radians(65) * math.cos(a), 0), "#2f5a2a", body)
-             for a in [k * 2 * math.pi / 5 + 0.3 for k in range(5)]]
+    R = 2.0 * U; berry, crown, _rim = BERRY.build(tc, R, body)        # scripts/blender/world/berry.py: the detailed model
+    parts = BERRY.burst(tc, R, spec["outfit"]["torso"]["color"]); st["extra"].extend(o for _k, o, _r in parts)
+    BERRY.animate_burst(parts, tc, R, f0, BERRY_T + 3, n, ground=0.0)
     hd = pv["headpivot"]; h0 = hd.location.copy(); full = [c.scale.copy() for c in crown]
 
     def puff(lf):   # 0 -> 1 with an overshoot and a settle: 1.18 at +7, 0.94 at +11, 1.0 from +15
@@ -217,7 +214,7 @@ def berry_person(st, f0, n):
     for lf in range(n):
         s = puff(lf); f = f0 + lf; wob = 0.06 * math.sin(lf * 0.9) * math.exp(-max(0, lf - BERRY_T) / 12) if s else 0
         berry.scale = (max(0.001, s * (1 + wob)), max(0.001, s * (1 - wob)), max(0.001, s * (0.95 - wob))); berry.keyframe_insert("scale", frame=f)
-        hd.location = h0 + V((0, 0, 0.7 * U * min(1, s))); hd.keyframe_insert("location", frame=f)
+        hd.location = h0 + V((0, 0, 0.5 * U * min(1, s))); hd.keyframe_insert("location", frame=f)   # the head settles into the crown's crater
         cs = max(0.001, min(1, (lf - BERRY_T - 5) / 4)) if lf > BERRY_T + 5 else 0.001
         for c, fs_ in zip(crown, full): c.scale = fs_ * cs; c.keyframe_insert("scale", frame=f)
     up = {"armR": (0, math.radians(80), 0), "armL": (0, math.radians(-80), 0), "hipR": (0, math.radians(18), 0), "hipL": (0, math.radians(-18), 0)}
@@ -293,6 +290,12 @@ def plan(i, sid, st):
     else: pl.update(move="dolly", k=min(0.85, max(0.2, push * 1.8)))
     if (pl["shake"] or pl["whip"]) and pl["move"] != "truck": pl.update(ease="snap", k=max(pl["k"], 0.6))
     if trouble and pl["move"] in ("arc", "dolly") and i % 3 != 0: pl.update(roll0=7.0 * sgn, roll1=2.5 * sgn)
+    # world building (zaiyh, 2026-12-09): every new place opens on the whole set, and every third close-up keeps the room
+    opener = i == 1 or LABELS[i - 2]["set"] != LABELS[i - 1]["set"]
+    if opener and LABELS[i - 1]["dur"] >= 0.9 and (st["made"] or st["feed"]):
+        pl.update(move="establish", k=1.8, lens0=0.5, ease="glide", roll0=0.0, roll1=0.0)   # high and wide, gliding down onto the framing
+    elif frame == "close-up" and i % 3 == 1 and not pl["whip"]:
+        pl.update(lens0=0.6, lens1=0.6, deep=True)                    # an environmental close-up: the same spot, a wider lens, the set sharp
     pl.update(OVERRIDE.get(sid, {}))
     return pl
 
@@ -316,11 +319,18 @@ def safe_arc(aim, end, deg, own):
 def camera_track(i, sid, st, f0, n):
     pl = plan(i, sid, st); end, aim = st["p"], st["aim"]; own = SB.names(*st["made"]) if st["made"] else set()
     k = pl["k"]; mv = pl["move"]; rng = random.Random(sid); ph = [rng.uniform(0, 6.3) for _ in range(6)]
-    if mv in ("dolly", "arc", "crane", "rack", "tilt"): k = safe_k(aim, end, k, own)
+    if mv in ("dolly", "arc", "crane", "rack", "tilt", "establish"): k = safe_k(aim, end, k, own)
     arc = safe_arc(aim, end, pl["arc"], own) if mv == "arc" else 0.0
+    rise = 0.0
+    if mv == "establish":   # as high as the set allows above the pulled-back start (ceilings, signs)
+        d = end - aim
+        for r_ in (0.7, 0.45, 0.25, 0.0):
+            if SB.clear(aim, aim + d * (1 + k) + V((0, 0, r_ * d.length * (1 + k))), own): rise = r_; break
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); bpy.context.scene.collection.objects.link(cam)
-    cam.data.lens = st["lens"]; cam.rotation_mode = "QUATERNION"; cam.data.clip_start = 0.02
-    if st["fstop"]: cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = pl.get("fstop", st["fstop"])
+    L0, L1 = st["lens"] * pl.get("lens0", 1.0), st["lens"] * pl.get("lens1", 1.0)
+    cam.data.lens = L0; cam.rotation_mode = "QUATERNION"; cam.data.clip_start = 0.02
+    if st["fstop"]:   # deeper focus than the storyboard's, so the set reads as a place; environmental close-ups deepest
+        cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = pl.get("fstop", 8.0 if pl.get("deep") else st["fstop"] * 1.6)
     hand = 0.35 if i in TROUBLE else 0.18          # degrees of handheld drift (reference: median jitter ~1 px of 360)
     for lf in range(n):
         t = lf / max(1, n - 1); e = ease(pl["ease"], t); a = aim.copy()
@@ -330,7 +340,9 @@ def camera_track(i, sid, st, f0, n):
             side = (end - aim).cross(V((0, 0, 1))).normalized() * (end - aim).length
             p = aim + (end - aim) * (1 + 0.1 * (1 - e)) + side * k * (0.5 - e) * (1 if i % 2 else -1)
         elif mv == "crane": p = aim + (end - aim) * (1 + k * (1 - e)) + V((0, 0, -0.3 * (1 - e) * (end - aim).length))
+        elif mv == "establish": p = aim + (end - aim) * (1 + k * (1 - e)) + V((0, 0, rise * (1 - e) * (end - aim).length * (1 + k)))
         else: p = aim + (end - aim) * (1 + k * (1 - e))
+        if L0 != L1: cam.data.lens = L0 + (L1 - L0) * e; cam.data.keyframe_insert("lens", frame=f0 + lf)
         if mv == "arc": p = orbit(p, aim, arc * (1 - e))
         if mv == "tilt": dz = pl["tilt"][0] + (pl["tilt"][1] - pl["tilt"][0]) * e; a = aim + V((0, 0, dz)); p = p + V((0, 0, dz))
         roll = pl["roll0"] + (pl["roll1"] - pl["roll0"]) * e

@@ -13,6 +13,13 @@ move on every shot ending on the approved framing, fast-then-settle dollies, orb
 crane on wides, pull-backs on quiet beats (~1 in 8), whip-ins with motion blur. Our v1 moved like a 2D push (speed 4.8
 vs 6.4, 1 pull-back vs 18).
 
+From liars-blue (zaiyh, 2026-12-09): **show the world, and build what the script names in detail.** 65 of 83 shots were
+close-ups, so the places never read. render_video.py `plan()` now opens every new place (shot >= 0.9 s) on the whole
+set, high and wide, gliding down onto the framing (`establish`); every third close-up is environmental (lens x0.6, f/8);
+focus is deeper everywhere (f-stop x1.6). Anything the script shows happening (a person turning into a blueberry) is
+modelled properly in Blender, not hinted with a primitive: scripts/blender/world/berry.py (lumpy skin, waxy bloom,
+crown crater, sepals, burst of buttons and scraps). The renderer had silently skipped story.json's `blueberry` object.
+
 From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
 - Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
   now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`
