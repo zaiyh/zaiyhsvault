@@ -1,4 +1,4 @@
-﻿# Lessons
+# Lessons
 
 Read this file before every stage of every video and apply what it says. After each finished video, add at most five
 new lessons at the top of "Open" (newest first). A lesson must name the thing to change (a file, a field, a number)
@@ -573,4 +573,5 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 
 ## Blender sets stay Roblox-blocky
 The films are Roblox-style. Blender sets use wkit.BLOXY (on): every prop is block-built in scripts/blender/world/bloxy.py (front faces -y; left-wall props rot 90, right-wall -90), and library textures become flat plastic colours with a faint overlay. Never use photo-real models or textures on screen; add a bloxy builder for any new prop.
+Match the reference video's look (old-souls reference): textures visible but clean (overlay 0.65), warm amber interiors that are dark in the corners (low fill, practical lamps carry the light, darker ceiling), a soft blurred background (camera fstop 2.8 focused on the aim), glow around lamps and screens (compositor bloom), AgX Punchy grade, rooms crammed with props.
 

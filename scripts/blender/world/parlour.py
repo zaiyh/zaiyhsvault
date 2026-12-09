@@ -15,11 +15,11 @@ scn = scene(); rng = random.Random(3)
 RW, RD, RH = 6.4, 6.0, 2.9            # room width (x), depth (y), height; the window wall is at +y
 
 # ------------------------------------------------------------------ materials: amber, rose, wood (no blue but the TV)
-M_WALL = tmat("plaster", "painted_plaster_wall", 2.0, tint=hexc("#e9b9a8"), tint_amt=0.6)
+M_WALL = tmat("plaster", "decrepit_wallpaper", 1.2, tint=hexc("#f0a868"), tint_amt=0.75)   # warm amber wallpaper
 M_WAINS = tmat("wainscot", "rough_wood", 0.9, tint=hexc("#8a5a3a"), tint_amt=0.55)
 M_FLOOR = tmat("floor", "old_wood_floor", 1.8)
 M_RUG = tmat("rug", "dirty_carpet", 1.2, tint=hexc("#b0503c"), tint_amt=0.6)
-M_CEIL = mat("ceiling", hexc("#efe2cc"), 0.9, noise=0.1)
+M_CEIL = mat("ceiling", hexc("#b88458"), 0.9, noise=0.1)
 M_TRIM = tmat("skirting", "rough_wood", 0.8, tint=hexc("#6a4430"), tint_amt=0.6)
 M_SILL = mat("sill", hexc("#efe6d4"), 0.6, noise=0.1)
 M_GLASS = mat("glass", hexc("#ffffff"), 0.05); M_GLASS.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1.0
@@ -129,13 +129,16 @@ mid = el.new(0.06); mid.color = list(hexc("#9a5f7e")) + [1]
 wn.links.new(tc.outputs["Generated"], sep.inputs[0]); wn.links.new(sep.outputs["Z"], ramp.inputs["Fac"]); wn.links.new(ramp.outputs["Color"], bg.inputs["Color"])
 bg.inputs["Strength"].default_value = 0.6
 light("dusk_in", "AREA", (WX, WY - 0.3, 1.7), hexc("#c89aa8"), 40, 1.4, (math.radians(-90), 0, 0))     # violet evening through the window
-light("room_fill", "AREA", (0.5, -1.5, RH - 0.05), hexc("#ffcf96"), 120, 3.0)                           # bright, warm: home is safe
+light("room_fill", "AREA", (0.5, -1.5, RH - 0.05), hexc("#ffb070"), 35, 3.0)                           # bright, warm: home is safe
 
 # a practical light in the top of the frame: Grandma's pendant lamp
 cyl("cord", 0.008, 0.45, (-0.3, -0.3, RH - 0.22), mat("cord", hexc("#2a2420"), 0.6), verts=6)
 bpy.ops.mesh.primitive_cone_add(radius1=0.32, radius2=0.12, depth=0.28, location=(-0.3, -0.3, RH - 0.55), vertices=24)
-sh = bpy.context.object; sh.data.materials.append(mat("shade", hexc("#e8a860"), 0.8, emit=hexc("#ffb15a"), strength=2.5))
-light("pendant", "POINT", (-0.3, -0.3, RH - 0.62), hexc("#ffb866"), 170, 0.15)
+sh = bpy.context.object; sh.data.materials.append(mat("shade", hexc("#e8a860"), 0.8, emit=hexc("#ffb15a"), strength=1.6))
+light("pendant", "POINT", (-0.3, -0.3, RH - 0.62), hexc("#ffa850"), 130, 0.15)
+model("wooden_bookshelf_worn", (-1.9, WY - 0.2, 0), height=1.7)                     # crammed bookshelf beside the window
+model("floor_lamp", (0.75, -0.4, 0), height=1.6); light("floor_lamp", "POINT", (0.75, -0.4, 1.4), hexc("#ffa850"), 60, 0.2)
+model("coffee_table_round_01", (0.25, 0.75, 0), height=0.4)                        # low table between chair and TV
 for i, (fx_, fz, fs) in enumerate(((-1.6, 1.75, 0.45), (-1.0, 1.95, 0.3), (-2.1, 1.3, 0.32))):   # family photos on the window wall
     model("hanging_picture_frame_0%d" % (i % 3 + 1), (fx_, WY - 0.06, fz), height=fs)
 
@@ -145,4 +148,4 @@ VIEWS = {"tv": ((-1.3, -2.4, 1.45), (0.55, 2.6, 1.0), 24),          # chair, TV,
          "radio": ((0.9, 0.2, 2.15), (2.7, 2.35, 2.0), 30)}         # dresser, clock, wardrobe with the radio on top
 p_, a_, l_ = VIEWS[VIEW]
 cam = camera(p_, a_, lens=l_)
-render(OUT, SCALE, cam, exposure=0.35)
+render(OUT, SCALE, cam, exposure=0.0)

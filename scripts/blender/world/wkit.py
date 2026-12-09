@@ -77,9 +77,9 @@ def _plastic(name, f, size, tint, tint_amt):
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; t.projection = "BOX"; t.projection_blend = 0.25; nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
     bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(t.outputs["Color"], bw.inputs["Color"])
-    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "OVERLAY"; mix.inputs["Factor"].default_value = 0.35
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "OVERLAY"; mix.inputs["Factor"].default_value = 0.65
     mix.inputs["A"].default_value = base + [1]; nt.links.new(bw.outputs["Val"], mix.inputs["B"]); nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; nt.links.new(bw.outputs["Val"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.45; nt.links.new(bw.outputs["Val"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     b.inputs["Roughness"].default_value = 0.6
     return m
 
@@ -163,16 +163,36 @@ def render(out, scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0, save
     r = scn.render; r.resolution_x, r.resolution_y = res; r.resolution_percentage = scale
     scn.view_settings.view_transform = "AgX"; scn.view_settings.exposure = exposure
     looks = [i.identifier for i in scn.view_settings.bl_rna.properties["look"].enum_items]
-    scn.view_settings.look = next((l for l in looks if "Medium High Contrast" in l), "None")
+    scn.view_settings.look = next((l for l in looks if "Punchy" in l), next((l for l in looks if "Medium High Contrast" in l), "None"))   # saturated, like the reference
     ee = scn.eevee
     for k, v in (("taa_render_samples", samples), ("use_shadows", True), ("use_volumetric_shadows", True), ("volumetric_end", 160.0), ("use_raytracing", True)):
         if hasattr(ee, k): setattr(ee, k, v)
+    _bloom(scn)
     os.makedirs(os.path.dirname(out), exist_ok=True); r.filepath = out; bpy.ops.render.render(write_still=True)
     if save_blend: bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(out)[0] + ".blend")
     print("WROTE", out)
 
-def camera(loc, aim, lens=32):
+def _bloom(scn, strength=0.5):
+    """glow around lamps, screens and windows, as in the reference renders (compositor Glare, Blender 4 or 5 API)"""
+    try:
+        if hasattr(scn, "compositing_node_group"):
+            ng = bpy.data.node_groups.new("comp", "CompositorNodeTree"); scn.compositing_node_group = ng
+            ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); out = ng.nodes.new("NodeGroupOutput")
+        else:
+            scn.use_nodes = True; ng = scn.node_tree; ng.nodes.clear(); out = ng.nodes.new("CompositorNodeComposite")
+        rl = ng.nodes.new("CompositorNodeRLayers"); g = ng.nodes.new("CompositorNodeGlare")
+        for k, v in (("Type", "Bloom"), ("Threshold", 1.0), ("Strength", strength), ("Size", 0.7), ("Quality", "High")):
+            try:
+                if k in g.inputs: g.inputs[k].default_value = v
+                else: setattr(g, {"Type": "glare_type", "Quality": "quality"}.get(k, k.lower()), v.upper() if isinstance(v, str) else v)
+            except Exception as e: print("wkit: glare", k, e)
+        ng.links.new(rl.outputs["Image"], g.inputs["Image"]); ng.links.new(g.outputs["Image"], out.inputs[0])
+    except Exception as e: print("wkit: bloom skipped", e)
+
+def camera(loc, aim, lens=32, fstop=2.8):
+    """camera tracking `aim`; focus is on the aim point with a shallow depth of field (soft background, as in the reference)"""
     cam = bpy.data.cameras.new("cam"); cam.lens = lens; co = bpy.data.objects.new("cam", cam); bpy.context.scene.collection.objects.link(co)
     co.location = loc; t = bpy.data.objects.new("aim", None); bpy.context.scene.collection.objects.link(t); t.location = aim
+    if fstop: cam.dof.use_dof = True; cam.dof.focus_object = t; cam.dof.aperture_fstop = fstop
     tr = co.constraints.new("TRACK_TO"); tr.target = t; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
     return co

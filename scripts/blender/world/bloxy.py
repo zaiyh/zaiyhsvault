@@ -148,7 +148,25 @@ def crate():
     B((0.5, 0.5, 0.5), (0, 0, 0.25), "#b88a58")
     for z in (0.08, 0.25, 0.42): B((0.52, 0.52, 0.06), (0, 0, z), "#9a7044")
 
-BUILD = {"ArmChair_01": armchair, "Television_01": television, "television_02": television_small,
+def bookshelf():
+    import random; rr = random.Random(5)
+    B((0.9, 0.32, 1.7), (0, 0.02, 0.85), DARKWOOD)
+    for k in range(5): B((0.84, 0.3, 0.03), (0, -0.01, 0.06 + k * 0.4), WOOD)
+    for k in range(4):   # rows of chunky books, a few leaning
+        x = -0.38
+        while x < 0.34:
+            w = rr.uniform(0.04, 0.08); h = rr.uniform(0.2, 0.32); c = rr.choice(("#c0453a", "#e0b04a", "#5f8a4a", "#8a5a9a", "#e8dcc0", "#d9774a", "#6a4a34"))
+            B((w, 0.22, h), (x + w / 2, -0.03, 0.075 + k * 0.4 + h / 2), c, rot=(0, 0.15 if rr.random() < 0.12 else 0, 0)); x += w + 0.008
+
+def floor_lamp():
+    C(0.15, 0.04, (0, 0, 0.02), DARKWOOD); C(0.025, 1.3, (0, 0, 0.67), GOLD)
+    B((0.36, 0.36, 0.3), (0, 0, 1.42), "#f2c27a", emit="#ffb860", strength=3.0)
+
+def coffee_table():
+    C(0.4, 0.05, (0, 0, 0.375), WOOD, verts=16); C(0.05, 0.33, (0, 0, 0.18), DARKWOOD); C(0.2, 0.03, (0, 0, 0.015), DARKWOOD)
+    B((0.18, 0.12, 0.04), (0.1, 0.05, 0.42), "#c0453a"); B((0.16, 0.11, 0.03), (0.1, 0.05, 0.455), "#e0b04a")   # a stack of books
+
+BUILD = {"coffee_table_round_01": coffee_table, "wooden_bookshelf_worn": bookshelf, "floor_lamp": floor_lamp, "ArmChair_01": armchair, "Television_01": television, "television_02": television_small,
          "vintage_radio_transceiver": radio, "side_table_01": side_table, "tea_set_01": tea_set, "vintage_oil_lamp": oil_lamp,
          "bench_vice_01": vice, "desk_lamp_arm_01": desk_lamp, "screwdrivers_02": screwdrivers, "adjustable_wrench": wrench,
          "vintage_electric_kettle": kettle, "metal_toolbox": toolbox, "vintage_cabinet_01": dresser, "mantel_clock_01": mantel_clock,
