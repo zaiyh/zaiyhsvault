@@ -11,6 +11,12 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
 the old engine's fields still apply where Blender reads the same story.json.
 
+**Engagement through the whole video (zaiyh, 2026-12-09: "our hooks are pretty good, but we need to work on engagement
+throughout").** Before writing a script (stage 2), read lab/story-old-souls.md and apply its 10 rules: the rule personal
+within 20 s; a loved person at the centre of the problem; a twist about who the narrator is; a deadline; confrontation,
+false resolution, then the antagonist strikes again; win with a planted thing; a doubted witness proven right; no 12 s
+stretch without a turn; fragments at peaks; a cold one-sentence last line. Show the turn-by-turn timeline with the script.
+
 **One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
 made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
 video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).
