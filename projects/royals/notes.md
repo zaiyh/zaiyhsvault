@@ -32,3 +32,5 @@ Story spine
 - Look (stage 4): fantasy light-novel/anime theme; clothing to match (academy uniforms, noble capes, patched poor clothes).
 - Ending walk: lots of emotion, big story impact; stage 5/6: wild SFX + impact frames, Warrior risers.
 - Draft 2: 609 words, about 3 min 14 s (longer by zaiyh's choice). script_check: only words/sentences flagged.
+- Duel rewrite (zaiyh, 2026-12-09): Ren stops losing on purpose (not full power, just done holding back), beats
+  Aldric outright; Aldric is furious ("You'll pay for that, Gray Boy."). Draft 3.
