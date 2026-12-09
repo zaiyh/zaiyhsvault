@@ -55,7 +55,7 @@ frame 0 over the hook line in picture, and every spoken line is a close-up on th
 **Earlier, 2026-12-06 (zaiyh): Final Circle v6 was the template** (replaced v3; now replaced by pig-pet v7 above).
 `out/final-circle_shorts_v6.mp4`, commit 8f8ada4, generator `projects/final-circle/make_story.py`. On top of v3 it has:
 frame 0 already moving (v5), a 0.8 s cold open on the video's best shot before the first word (`coldOpen` in
-`k.write`, mix with `--lead 0.8`), captions in phrases of up to 3 words / 14 letters, and every two-shot checked at
+`k.write`, mix with `--lead 0.8`), captions one word at a time like Old Souls (since 2026-12-09; was 3-word phrases), and every two-shot checked at
 9:16 (versus line-up facing camera). Every short is
 1080x1920 (9:16) full screen, and its first 4 s follow the hook rules at the top of `lab/lessons.md`: frame 0 a lit face
 already in motion (snap zoom from frame 0, the character mid-action; vidIQ flagged Final Circle's static opening),

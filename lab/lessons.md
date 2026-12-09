@@ -192,8 +192,6 @@ From "pig-pet" finished video (score 72.8, 2026-12-06; report lab/reports/pig-pe
   textured wall, bunting, a crowd or props behind every close-up, and keep a busy wide every few shots.
 - **Camera motion (67; change 3.1 vs 9.6 a frame).** The push-in alone is too gentle at 9:16: try `push` 0.3 and a
   whip on every scene change.
-- **Captions change 1.7 times a second vs 4.6** with the 3-word phrases of the template. That is zaiyh's template choice;
-  it costs about 2 points. Do not change it without asking.
 
 From "pig-pet" storyboard (zaiyh, 2026-12-06):
 - **Swipe retention: no silent cold open** (zaiyh: swipe retention dropped; "start the sound from the beginning"). This
@@ -235,8 +233,9 @@ frame before any render:
   How: `k.write(..., coldOpen={"from": "<shot>", "at": <local frame>, "frames": 24, "sfx": [{"type": "pop", "at": 0}]})`
   shows 0.8 s of that shot before the first word; mix with `--lead 0.8` (frames / 30). Final Circle v6 opens on the
   chicken-dance face-off: intriguing, and it does not give away the win.
-- **Captions are short phrases** (vidIQ): build-video groups words into phrases of up to 3 words and 14 letters (wider
-  runs off a 1080 px frame), breaking after punctuation and pauses and never ending on "the", "a", "and"...
+- **Captions read like Old Souls: one word at a time** (zaiyh, 2026-12-09; replaces vidIQ's 3-word phrases). build-video
+  shows each word on its own onset frame, lowercase, no punctuation, held through pauses (snow-footprints: 4.5 changes/s
+  vs the reference's 4.6).
 - **Check every two-shot at 9:16**: Final Circle's "bothdance" 2-shot (characters 10 studs apart, side-on) showed only
   trees after the 9:16 switch and went out like that in v4/v5. Put both people side by side facing the camera
   (fov about 60, 17 studs back) and look at a still of every shot with two people in it.

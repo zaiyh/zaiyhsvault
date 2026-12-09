@@ -48,20 +48,10 @@ const captionText = (spoken: string) => {
   if (low === "i" || low.startsWith("i'")) return "I" + low.slice(1);
   return low;
 };
-// captions in short phrases (vidIQ, 2026-12-06: "2-4 word phrases instead of one word at a time"): up to 3 words and
-// 14 letters, broken after punctuation and at pauses over 0.25 s; a phrase shows whole from its first word's frame
+// one word at a time, like the Old Souls reference (zaiyh, 2026-12-09; replaces vidIQ's 3-word phrases): each word
+// switches on its own onset frame and holds through the pause after it
 const captions: { w: string; f: number }[] = [];
-let phrase: string[] = [], phraseF = 0;
-words.forEach((w, i) => {
-  const c = captionText(w.w);
-  if (!c) return;
-  if (!phrase.length) phraseF = frameOf(i);
-  phrase.push(c);
-  const next = words[i + 1], text = phrase.join(" ");
-  const glue = /^(a|an|the|and|to|in|of|on|at|my|his|her|with|into|up|i)$/i.test(c) && phrase.length < 4; // never end on "the", "a"...
-  const brk = !next || /[.,!?;:…"]$/.test(w.w) || next.t - w.end > 0.25 || (!glue && phrase.length >= 3) || (text + " " + captionText(next.w)).length > 14; // 14 letters fill 1080 px
-  if (brk) { captions.push({ w: text, f: phraseF }); phrase = []; }
-});
+words.forEach((w, i) => { const c = captionText(w.w); if (c) captions.push({ w: c, f: frameOf(i) }); });
 if (captions.length && captions[0].f > LEAD) captions[0].f = Math.min(captions[0].f, LEAD + 2); // nothing blank at the start (a cold open stays clean)
 
 // caption-only sound words sit in the pause after a spoken word
