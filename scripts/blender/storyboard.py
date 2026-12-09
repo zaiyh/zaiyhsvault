@@ -90,7 +90,13 @@ EXTRA_HAIR = [["grandma/Part1_worn.obj", "grandma/Part3_worn.obj"], ["mayor/swep
               ["teacher/Part15_worn.obj"], ["me/Browncharmerhair1.obj"], ["me/Part77.obj"]]
 def extra_hair(rng):
     files = rng.choice(EXTRA_HAIR); col = rng.choice([c for c in HAIR_COL if not (files[0].startswith("otto") and c == "#e8c048")])
-    return {"style": "bob", "color": col, "roblox": [{"files": files, "color": col}]}
+    st = {"files": files, "color": col}
+    if files[0] in HAIR_OFFSET: st["offset"] = HAIR_OFFSET[files[0]]
+    return {"style": "bob", "color": col, "roblox": [st]}
+
+# hair meshes whose worn export sits off the head, as fixed for the cast (zaiyh 2026-12-09: the Mayor's hair sat forward
+# and high, the back of his head showing): studs, Roblox axes (y up, +z back)
+HAIR_OFFSET = {"mayor/sweptback_worn.obj": [0, -0.1, 0.15]}
 
 def extra_spots(shot, taken, rng):
     """(x, y, z, look, seat, pose) for the shot's crowd in this set; nobody within 0.7 of a cast member"""

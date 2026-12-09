@@ -92,7 +92,8 @@
    "mouthWidth": 0.85
   }
  },
- "mayor": { "faceSet": "comic",
+ "mayor": {
+  "faceSet": "comic",
   "skin": "#e8bb94",
   "hair": {
    "style": "slickBack",
@@ -102,7 +103,12 @@
      "files": [
       "mayor/sweptback_worn.obj"
      ],
-     "color": "#1a1414"
+     "color": "#1a1414",
+     "offset": [
+      0,
+      -0.1,
+      0.15
+     ]
     }
    ]
   },
@@ -308,7 +314,8 @@
    "mouthWidth": 0.85
   }
  },
- "mayor_blue": { "faceSet": "comic",
+ "mayor_blue": {
+  "faceSet": "comic",
   "skin": "#6a9ae8",
   "hair": {
    "style": "slickBack",
@@ -318,7 +325,12 @@
      "files": [
       "mayor/sweptback_worn.obj"
      ],
-     "color": "#1a1414"
+     "color": "#1a1414",
+     "offset": [
+      0,
+      -0.1,
+      0.15
+     ]
     }
    ]
   },
@@ -352,7 +364,8 @@
    "mouthWidth": 1.3
   }
  },
- "mayor_bluer": { "faceSet": "comic",
+ "mayor_bluer": {
+  "faceSet": "comic",
   "skin": "#3a6ad8",
   "hair": {
    "style": "slickBack",
@@ -362,7 +375,12 @@
      "files": [
       "mayor/sweptback_worn.obj"
      ],
-     "color": "#1a1414"
+     "color": "#1a1414",
+     "offset": [
+      0,
+      -0.1,
+      0.15
+     ]
     }
    ]
   },
@@ -396,7 +414,8 @@
    "mouthWidth": 1.3
   }
  },
- "mayor_bluest": { "faceSet": "comic",
+ "mayor_bluest": {
+  "faceSet": "comic",
   "skin": "#1e3ab8",
   "hair": {
    "style": "slickBack",
@@ -406,7 +425,12 @@
      "files": [
       "mayor/sweptback_worn.obj"
      ],
-     "color": "#1a1414"
+     "color": "#1a1414",
+     "offset": [
+      0,
+      -0.1,
+      0.15
+     ]
     }
    ]
   },
