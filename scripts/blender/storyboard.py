@@ -39,6 +39,13 @@ story = json.load(open(os.path.join(PROJ, "story.json"))); labels = {x["id"]: x 
 cast = r6.load_cast(PROJ); os.makedirs(OUTDIR, exist_ok=True)
 STAND_POSES = {"presentPlate", "handOver", "pointSide", "pointUp", "wave", "shrugOut", "reachForward", "peek", "tugForward", "yawnStretch", "walk"}
 
+def seated(pose):
+    """the sitting version of a standing gesture: sit's legs and body, the gesture's arms and head"""
+    name = pose + "_sit"
+    if name not in r6.POSES:
+        g = r6.POSES[pose]; r6.POSES[name] = dict(r6.POSES["sit"], **{k: g[k] for k in ("R", "L", "head") if k in g})
+    return name
+
 def actors_of(shot):
     out = []
     for ac in shot.get("actors", []):
@@ -47,7 +54,9 @@ def actors_of(shot):
         if spot is None: continue
         clip = (ac.get("clips") or [{}])[0].get("clip"); x, y, z, look, seat = spot
         pose = clip if clip in r6.POSES else ("sit" if seat else "stand")
-        if pose in STAND_POSES: seat = None
+        if pose in STAND_POSES and seat is not None and pose != "walk":
+            pose = seated(pose)                                  # a gesture in a chair: arms and head only, still sitting (not standing in it)
+        elif pose in STAND_POSES: seat = None
         if pose == "sit" and seat is None: pose = "stand"
         face = (ac.get("faces") or [{"v": "neutralTalk"}])[-1]["v"]
         out.append(dict(key=ac["character"], loc=(x, y, z), yaw=face_to((x, y), look), pose=pose, face=face, blue=ac.get("blue") or {}, seat=seat))
