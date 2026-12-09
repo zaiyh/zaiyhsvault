@@ -188,3 +188,4 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - Still open: blue-nose overlay on kit faces; glasses for grandma; Face Kit 2 (separated face parts, Documents/roblox blendeer/face kittt2.obj) for special/comedy faces.
 - Roblox Studio is connected as an MCP server (Roblox_Studio, Studio's built-in StudioMCP via %LOCALAPPDATA%\Roblox\mcp.bat);
   scripts/roblox/AttachHair.server.lua wears a hair with Humanoid:AddAccessory. Never sign in to Roblox for the user.
+- **Face Kit 2 faces (2026-12-09):** scripts/roblox/make_kit_faces.py builds 47 story faces (one eyes part + one mouth part each, eyes 14 px lower for this cast's fringes) into assets/roblox/faces/kit2; r6.face_decal uses them for everyone whose cast entry has no `faceSet: comic` (mayor and his blue variants keep the comic decals). Sheet: out/blender/liars-blue_kit_faces.png. Grandma's and Otto's fringes still cover their eyes in some shots (the hair meshes).

@@ -201,7 +201,7 @@ def roblox_face(face, blue_nose=0.0, S=2048):
 # ------------------------------------------------------------------ head: the classic round head with a face decal projected on the front
 def head(spec, face, skin, blue_nose, hc, parent):
     o = dpart("head", "head", None, None, smooth=True)          # the real Roblox head from the user's dummy
-    img = face_decal(face); span = 1.25                           # a Roblox face decal covers the head's front
+    img = face_decal(face, spec.get("faceSet") != "comic"); span = 1.25                          # a Roblox face decal covers the head's front
     if img is None: img, span = roblox_face(face, blue_nose), 2.3  # fallback: drawn face
     m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
     b.inputs["Roughness"].default_value = 0.7   # matte, so the face's black stays black
@@ -305,9 +305,14 @@ def dpart(name, part, mats, parent, smooth=False):
     return _finish(name, bm, size, ctr, mats, parent)
 
 _FACEMAP = None
-def face_decal(face):
-    """The Roblox face decal for a story face name (assets/roblox/faces/map.json), or None."""
+def face_decal(face, kit=True):
+    """The Roblox face decal for a story face name, or None: the calm Face Kit 2 faces (faces/kit2, built by
+    scripts/roblox/make_kit_faces.py) unless kit=False (cast faceSet "comic"), then the comic decals (faces/map.json)."""
     global _FACEMAP
+    if kit:
+        for f in (face, "neutralTalk"):
+            path = os.path.join(RBX, "faces", "kit2", f + ".png")
+            if os.path.exists(path): return bpy.data.images.load(path, check_existing=True)
     if _FACEMAP is None:
         p = os.path.join(RBX, "faces", "map.json"); _FACEMAP = json.load(open(p)) if os.path.exists(p) else {}
     f = _FACEMAP.get(face) or _FACEMAP.get("neutralTalk")
