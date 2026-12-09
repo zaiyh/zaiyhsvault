@@ -9,7 +9,7 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
   Its references are in `skills/blocky-3d-story-video/references/`.
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-  Current video: `projects/liars-blue` ("Liars Turn Blue Here"), stages 1-4 done (cast approved in the Blender engine, see notes.md "Blender engine status"); next is stage 5, the Blender storyboard.
+  Current video: `projects/liars-blue` ("Liars Turn Blue Here"), stages 1-5 done (storyboard approved in the Blender engine, see notes.md "Blender engine status"); next is stage 6, the project file (sound effects first).
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
 
