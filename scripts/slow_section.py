@@ -6,6 +6,7 @@ Word indexes are 0-based positions in raw_words.json (the section includes both)
 import sys, json, subprocess, os, tempfile, wave, numpy as np
 raw, wj, out, wout, i0, i1 = sys.argv[1:7]; i0, i1 = int(i0), int(i1)
 speed, keep, sspeed, skeep = (list(map(float, sys.argv[7:11])) + [1.12, 0.18, 1.0, 0.4][len(sys.argv[7:11]):])
+semis = float(sys.argv[11]) if len(sys.argv) > 11 else 0.0  # pitch shift, done in the same rubberband pass
 sr = 48000; here = os.path.dirname(os.path.abspath(__file__))
 a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
                                  capture_output=True, check=True).stdout, np.int16)
@@ -22,7 +23,7 @@ for k, (t0, t1, ws, sp, kp) in enumerate(parts):
     w.writeframes(a[int(t0 * sr):int(t1 * sr)].tobytes()); w.close()
     json.dump({"speech_end": ws[-1]["end"] - t0, "words": [{**x, "t": x["t"] - t0, "end": x["end"] - t0} for x in ws]},
               open(pj, "w", encoding="utf-8"))
-    subprocess.run([sys.executable, os.path.join(here, "speed_up_voice.py"), pw, pj, ow, oj, str(sp), str(kp)], check=True)
+    subprocess.run([sys.executable, os.path.join(here, "speed_up_voice.py"), pw, pj, ow, oj, str(sp), str(kp), str(semis)], check=True)
     seg = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", ow, "-f", "s16le", "-"], capture_output=True,
                                        check=True).stdout, np.int16)
     words += [{**x, "t": round(x["t"] + off, 3), "end": round(x["end"] + off, 3)} for x in json.load(open(oj))["words"]]

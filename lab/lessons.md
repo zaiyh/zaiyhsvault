@@ -75,7 +75,14 @@ focus is deeper everywhere (f-stop x1.6). Anything the script shows happening (a
 modelled properly in Blender, not hinted with a primitive: scripts/blender/world/berry.py (lumpy skin, waxy bloom,
 crown crater, sepals, burst of buttons and scraps). The renderer had silently skipped story.json's `blueberry` object.
 
-From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
+From snow-footprints stage 3 (zaiyh, 2026-12-09): **voice pitch +6, done in the same pass as the speed-up.** The +4
+pitch via asetrate+atempo on top of the atempo speed-up sounded "grainy and choppy" (two stretches). Speed and pitch
+now run in ONE rubberband pass: `slow_section.py raw.wav words_v1.json narration.wav words.json i0 i1 1.50 0.255 1.20
+0.48 6` (last arg = semitones; `speed_up_voice.py ... speed keep 6` without a slow reveal). Skip pitch_voice.py.
+Old Souls' narrator measures 211 Hz median (`scripts/voice_pitch.py`); +8.5 matched it, but zaiyh picked +6 (~180 Hz).
+Jarnathan raw read 166 wpm -> speed 1.50 gives 274 wpm (pause trimming adds ~9 %, so speed = 270/raw_wpm x 0.92).
+
+From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4** (pitch and method replaced above).
 - Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
   now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`
   for a raw read of about 153 wpm (choose the speed so the printed wpm is about 270; keep = 0.17 x speed).

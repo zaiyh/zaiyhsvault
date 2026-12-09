@@ -1,7 +1,10 @@
-"""Faster read (draft 13 of Mirror): cap every pause between words at KEEP seconds (longer after "…" and after key short lines), then speed up with atempo (pitch kept).
-Writes the new wav and remapped words.json. usage: speedup.py in.wav words.json out.wav out_words.json speed keep"""
+"""Faster read (draft 13 of Mirror): cap every pause between words at KEEP seconds (longer after "…" and after key short lines),
+then speed up and pitch-shift in ONE rubberband pass (2026-12-09, snow-footprints: atempo + a separate pitch pass sounded
+grainy and choppy). Writes the new wav and remapped words.json.
+usage: speed_up_voice.py in.wav words.json out.wav out_words.json speed keep [semitones 0]"""
 import sys, json, subprocess, wave, numpy as np
 src, wj, out, wout, speed, keep = sys.argv[1:7]; speed=float(speed); keep=float(keep)
+semis=float(sys.argv[7]) if len(sys.argv)>7 else 0.0
 sr=48000
 raw=subprocess.run(["ffmpeg","-v","error","-i",src,"-ac","1","-ar",str(sr),"-f","s16le","-"],capture_output=True,check=True).stdout
 a=np.frombuffer(raw,np.int16).astype(np.float32)/32768
@@ -27,7 +30,7 @@ for c0,c1 in cuts:
 pieces.append(a[pos:]); o=np.concatenate(pieces)
 tmp=out+".tmp.wav"
 w=wave.open(tmp,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes()); w.close()
-subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",f"atempo={speed}","-ar",str(sr),"-ac","1",out],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",f"rubberband=tempo={speed}:pitch={2**(semis/12):.5f}:pitchq=quality:transients=mixed,volume={-1 if semis else 0}dB","-ar",str(sr),"-ac","1",out],check=True)
 import os; os.remove(tmp)
 def m(t):
     r=sum(min(c1,t)-c0 for c0,c1 in cuts if c0<t)
