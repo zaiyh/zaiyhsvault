@@ -15,6 +15,12 @@ import numpy as np, cv2, imageio_ffmpeg
 
 W, H = 360, 480
 BAND = (int(H * 0.62), int(H * 0.76))          # caption band, excluded from picture statistics
+# zaiyh's chosen voice (lessons, liars-blue stage 3: "Stitched Together" pace): ~270 wpm, pauses ~0.17 s.
+# The narration is scored against it, not the target video's 188 wpm.
+VOICE = {"wpm": 270.0, "pause_median": 0.17}
+# zaiyh's ending (liars-blue notes: "that ending was just too rushed"): a long end hold with the music fading under it,
+# not the target's dead stop and silent second. Scored that way.
+HOUSE_END = True
 WEIGHTS = {"colour": 25, "detail": 10, "pacing": 15, "camera": 15, "captions": 10, "sound": 5, "narration": 10, "arc": 10}
 
 def norm(h):
@@ -103,7 +109,8 @@ def analyse(src, with_audio=True, transcribe=True):
         if len(a) > 1600:
             win = 160; m = len(a) // win; rms = np.sqrt((a[:m * win].reshape(m, win) ** 2).mean(axis=1) + 1e-12); db = 20 * np.log10(rms)
             loud = np.nonzero(db > -50)[0]; end = (loud[-1] + 1) * win / 16000 if len(loud) else 0
-            out.update({"sound_end": float(end), "silent_hold": float(n / fps - end), "level_before_stop": float(db[max(0, loud[-1] - 9):loud[-1] + 1].mean()) if len(loud) else -99})
+            out.update({"sound_end": float(end), "silent_hold": float(n / fps - end), "level_before_stop": float(db[max(0, loud[-1] - 9):loud[-1] + 1].mean()) if len(loud) else -99,
+                        "level_1s_earlier": float(db[max(0, loud[-1] - 109):max(1, loud[-1] - 99)].mean()) if len(loud) else -99})
             if transcribe:
                 try:
                     from faster_whisper import WhisperModel
@@ -134,10 +141,14 @@ def compare(m, t):
     r["captions"] = (np.mean([close(m["caption_x"], t["caption_x"], 0.03), close(m["caption_bottom"], t["caption_bottom"], 0.015), close(m["caption_height"], t["caption_height"], 0.012),
                               close(m["caption_coverage"], t["caption_coverage"], 0.2), close(m["caption_changes_per_s"], t["caption_changes_per_s"], t["caption_changes_per_s"])]),
                      f"centre x {m['caption_x']:.3f} vs {t['caption_x']:.3f}, baseline {m['caption_bottom']:.3f} vs {t['caption_bottom']:.3f}, height {m['caption_height']:.3f} vs {t['caption_height']:.3f}, on screen {m['caption_coverage'] * 100:.0f} % vs {t['caption_coverage'] * 100:.0f} %, {m['caption_changes_per_s']:.1f} word changes/s vs {t['caption_changes_per_s']:.1f}")
-    if "silent_hold" in m and "silent_hold" in t:
+    if "silent_hold" in m and HOUSE_END:   # zaiyh's ending: the music plays on under the end hold and fades out by the last frame
+        fade = m.get("level_1s_earlier", -99) - m["level_before_stop"]
+        r["sound"] = (0.5 * close(m["silent_hold"], 0.0, 0.6) + 0.5 * (1.0 if fade >= 10 else max(0.0, fade / 10)), f"music fades out by the last frame: {m['silent_hold']:.2f} s left silent (house: 0), fade over the last second {fade:.0f} dB (house: 10 or more)")
+    elif "silent_hold" in m and "silent_hold" in t:
         r["sound"] = (0.5 * close(m["silent_hold"], t["silent_hold"], 0.6) + 0.5 * (1.0 if m["level_before_stop"] > -40 else 0.0), f"silent hold {m['silent_hold']:.2f} s vs {t['silent_hold']:.2f}; level just before the stop {m['level_before_stop']:.0f} dBFS (a hard stop is above -40)")
     if "wpm" in m and "wpm" in t:
-        r["narration"] = (0.6 * close(m["wpm"], t["wpm"], 60) + 0.4 * close(m["pause_median"], t["pause_median"], 0.3), f"{m['wpm']:.0f} words/min vs {t['wpm']:.0f}; pause median {m['pause_median']:.2f} s vs {t['pause_median']:.2f}")
+        v = {**t, **VOICE}   # the house voice, not the target narrator
+        r["narration"] = (0.6 * close(m["wpm"], v["wpm"], 60) + 0.4 * close(m["pause_median"], v["pause_median"], 0.3), f"{m['wpm']:.0f} words/min vs {v['wpm']:.0f}; pause median {m['pause_median']:.2f} s vs {v['pause_median']:.2f}")
     r["arc"] = (0.5 * close(m["arc_luma"], t["arc_luma"], 0.5) + 0.5 * close(m["arc_warmth"], t["arc_warmth"], max(t["arc_warmth"], 0.5)),
                 f"last third vs first third: brightness x{m['arc_luma']:.2f} (target x{t['arc_luma']:.2f}), warmth x{m['arc_warmth']:.2f} (target x{t['arc_warmth']:.2f})")
     return r
@@ -148,8 +159,8 @@ HINTS = {
     "pacing": "Change where shots start: one per sentence, extra cuts on clause starts and punchline words; long shots only in the big event.",
     "camera": "Too many still frames = shots without a push-in: give every shot a creep-in. Too much motion = moves too fast or shake too long.",
     "captions": "Check Captions.tsx tuning (baseline, size) and that no frame after the first word is without a caption.",
-    "sound": "The mix must stop dead at the last word with about one second of silent picture (endHoldFrames 32).",
-    "narration": "Ask the narrator for the target pace (about 188 words per minute) with short pauses.",
+    "sound": "House ending: hold the last shot (endHoldFrames about 75) with the music fading out by the last frame (mix_audio --tail = endHoldFrames / 30).",
+    "narration": "Speed the read to the house pace (about 270 words per minute, pauses about 0.17 s) with speed_up_voice.py.",
     "arc": "The target goes from bright and cool to dark and warm. Order the looks that way: day, then dusk, then night.",
 }
 

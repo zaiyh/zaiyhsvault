@@ -22,7 +22,8 @@ OUT, SCALE, PROJ = SB.OUTDIR, SB.SCALE, SB.PROJ
 SAMPLES = int(os.environ.get("RV_SAMPLES", "16")); ONLY = set(filter(None, os.environ.get("RV_ONLY", "").split(",")))
 STILLS = os.environ.get("RV_STILLS") == "1"
 TRACE = os.environ.get("RV_TRACE", "1")
-PROFILE = os.environ.get("RV_PROFILE") == "1"       # ray tracing resolution scale: "1" full, "2" half
+PROFILE = os.environ.get("RV_PROFILE") == "1"
+DRY = os.environ.get("RV_DRY") == "1"       # ray tracing resolution scale: "1" full, "2" half
 FIN = json.load(open(os.path.join(PROJ, "final.json")))["shots"]["shots"]
 LABELS = json.load(open(os.path.join(PROJ, "board_labels.json")))
 OFFS = [0]
@@ -408,6 +409,39 @@ OVERRIDE = {   # the reveal sequence and the ending, as zaiyh listed them (notes
 
 FACE_FRONT = {"03_patch"}   # the storyboard had Otto's back here, but the line is about the patch on his nose
 
+def head_box(root):
+    """(chin, crown) world points of an avatar's head mesh"""
+    bpy.context.view_layer.update()
+    for o in root.children_recursive:
+        if o.name.startswith("head") and o.type == "MESH":
+            pts = [o.matrix_world @ V(c) for c in o.bound_box]; c = sum(pts, V()) / 8
+            return V((c.x, c.y, min(p.z for p in pts))), V((c.x, c.y, max(p.z for p in pts)))
+    return None
+
+def frame_faces(sid, st):
+    """QA 2026-12-09: seated close-ups looked up from below (the ceiling lamp took the frame) and captions crossed chins.
+    For close and medium shots of people: the camera at least at the subject's chin height, and the chin above 62 % of the
+    frame (the caption baseline is at 71 %). Returns True when the framing changed."""
+    if not st["made"] or st["frame"] == "wide" or (sid in OVERRIDE and sid not in FACE_FRONT): return False
+    from bpy_extras.object_utils import world_to_camera_view
+    p, aim = st["p"].copy(), st["aim"].copy(); d = (aim - p).length
+    boxes = [b for b in (head_box(r) for r in st["made"]) if b]
+    if not boxes or d < 1e-3: return False
+    chin, crown = min(boxes, key=lambda b: ((b[0] + b[1]) / 2 - aim).length)   # the subject: the head nearest the aim
+    changed = False
+    if p.z < chin.z: p.z = chin.z + 0.25 * (crown.z - chin.z); changed = True    # eye level, not looking up the nose
+    scn = bpy.context.scene; scn.render.resolution_x, scn.render.resolution_y = 1080, 1920
+    cam = bpy.data.objects.new("probe", bpy.data.cameras.new("probe")); scn.collection.objects.link(cam)
+    cam.data.lens = st["lens"]; cam.data.sensor_fit = "AUTO"; cam.rotation_mode = "QUATERNION"
+    for _ in range(12):
+        cam.location = p; cam.rotation_quaternion = look(p, aim, 0); bpy.context.view_layer.update()
+        vc, vt = world_to_camera_view(scn, cam, chin).y, world_to_camera_view(scn, cam, crown).y   # 0 bottom, 1 top
+        if vc >= 0.38 or vt >= 0.97: break
+        aim = aim - V((0, 0, 0.04 * d)); changed = True                     # tilt down: the head rises in the frame
+    bpy.data.objects.remove(cam)
+    if changed: st.update(p=p, aim=aim); print(f"REFRAME {sid} chin at {vc:.2f} of the height from the bottom", flush=True)
+    return changed
+
 def plan(i, sid, st):
     lab = LABELS[i - 1]["camera"]; m = re.search(r"push-in (\d+)", lab); push = int(m.group(1)) / 100 if m else 0.2
     frame = st["frame"]; trouble = i in TROUBLE; sgn = 1 if i % 2 else -1
@@ -518,6 +552,11 @@ def main():
             r0 = st["made"][0]; yw = r0.rotation_euler.z; h = SB.head_pos(r0)
             fwd = V((math.sin(yw), -math.cos(yw), 0)); side = V((math.cos(yw), math.sin(yw), 0))
             st.update(p=h + fwd * 1.6 + side * 0.45 + V((0, 0, 0.1)), aim=h + V((0, 0, 0.05)), lens=35, fstop=2.8)
+        frame_faces(shot["id"], st)
+        if DRY:                                  # RV_DRY=1: only list which shots frame_faces changes
+            for o in list(bpy.context.scene.objects):
+                if o.animation_data: o.animation_data_clear()
+            SB.unstage(st, []); continue
         if SB.SET == "townSquare": town_night(LABELS[i - 1]["look"].startswith("NIGHT"))
         cam, pl = camera_track(i, shot["id"], st, f0, n)
         aim_e = bpy.data.objects.new("keyaim", None); bpy.context.scene.collection.objects.link(aim_e); aim_e.location = st["aim"]
