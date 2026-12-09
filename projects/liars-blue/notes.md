@@ -146,3 +146,11 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
   'Finally'); originals kept as audio/narration_raw.wav + words_raw.json. endHoldFrames 32 -> 75, and the music now plays
   under the hold and fades (mix_audio --tail 2.5). Video 106.2 -> 110.1 s.
   Mix: mix_audio.py ... --tail 2.5 (must match endHoldFrames / 30).
+
+## Art direction (2026-12-08)
+- zaiyh's visual reference for the world: the short 'old souls' (2:52), upload path
+  C:\Users\isaia\.claude\uploads\bfde8f34-7b44-49d5-8e02-d4abb17d7574\3867dc01-old-souls-720-ytshorts.savetube.me.mp4
+  (private; a visual guide only, never copied). Frame sheets in out/ref/.
+- art-bible.md (Grandma Blueberry): reference analysis, town, Grandma's house, town hall/office, classroom/TV, colour
+  script (colour-script.svg), light and camera rules, clue placement, key moments, Blender build order.
+  Core rule: saturated blue belongs only to the mayor.
