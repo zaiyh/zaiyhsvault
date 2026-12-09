@@ -63,6 +63,20 @@ from the door; my sled jar is empty. Last line, a callback to the warm joke:
 | "Hugo the Fibber" | rival | doubted witness, proven right to the viewer |
 | metre-long stride | crack | the brick-and-leap test |
 
+## Visual memory: plant and payoff shots (for the stage 5 beat table)
+Each plant shot lingers 1-1.5 s with no explanation; each payoff shot repeats its exact framing.
+| Clue | Plant shot (line) | Payoff shot (line) |
+|---|---|---|
+| hospital letter | kitchen: Mum sets the bread down, camera drifts to the fridge, letter face down ("On the fridge was a letter") | same fridge framing, the narrator's hand turns it over ("I turned the letter on the fridge over") |
+| fresh bread | the loaf landing on the table, steam ("fresh bread on the table") | the same loaf shape on the bakery rack as Mum lifts two ("took two loaves") |
+| flour on her coat | Mum in the doorway at dawn, white dust on the shoulders ("Snow, probably") | the same coat on the bakery's back step, flour falling from the till shelf ("slipped round the back") |
+| taped boots | by the front door, silver tape, low angle ("only new thing we've had all year") | same low angle by the door at 2 a.m., tape split ("The tape had split") |
+| same shoe size | Mum's foot next to the narrator's on the mat, a joke ("same shoe size") | Pike's tape beside Mum's foot ("He looked at Mum's feet"); last shot: the same mat, her foot in his boots ("Mum still wears my boots") |
+| star tread | sole close-up as the boots come out of the box ("star tread") | the glowing star print in the snow ("Star tread," he said) |
+| sled jar | coins dropping into the jar on the windowsill ("every coin goes in my sled jar") | the jar tipped out on the counter ("tipped my sled jar") |
+| Lund's dog | the dog trotting alone past the narrator shovelling (world beat) | the same dog passing Lund's dark window (misdirect, "nobody has seen him walk that dog") |
+| notes under the till | the trail ends at the bakery's back door; through its window, a paper corner sticks out from under the till, unreadable ("to the bakery's back door") | the till lifted: dozens of notes, "I'll pay you back" readable |
+
 ## Escalation (no two beats the same kind)
 oddity (my boots' trail) → evidence (Hugo's prints) → contradiction (the stride) → decision (stay up and watch) →
 consequence (it's Mum) → bigger problem (Pike will measure her feet by Sunday) → decision (take the blame).

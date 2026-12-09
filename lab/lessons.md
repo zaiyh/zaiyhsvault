@@ -7,6 +7,14 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Visual memory: every clue is seen, then seen again (outside review of the snow-footprints script, given by zaiyh,
+2026-12-09: 94/100, "you don't need to make your stories more complicated; you need to make every detail matter more").**
+At stage 5, every clue in the spine's clue ledger gets a **plant shot**: the clue arrives in a small action (Mum sets the
+bread down, the camera finds the letter), the camera lingers 1-1.5 s on it, and we cut away without the narration
+explaining it. At the reveal, a **payoff shot** returns to that exact framing (same set, same lens, same angle) so the
+viewer recognises it. List each pair in the beat table. Keep using old souls as the benchmark: every reveal opens a
+new question.
+
 **No grandparents (zaiyh, 2026-12-09: "we keep doing too much with grandma and grandpa").** No Grandma or Grandpa in
 titles, premises, casts or places (no grandma's house). Pick another loved person: a sibling, a parent, an uncle or
 aunt, a best friend, a teacher. Evidence: pig-pet, gnomes, sneezes and liars-blue all leaned on a grandparent.
