@@ -34,3 +34,17 @@ Story spine
 - Draft 2: 609 words, about 3 min 14 s (longer by zaiyh's choice). script_check: only words/sentences flagged.
 - Duel rewrite (zaiyh, 2026-12-09): Ren stops losing on purpose (not full power, just done holding back), beats
   Aldric outright; Aldric is furious ("You'll pay for that, Gray Boy."). Draft 3.
+
+## Duel reference (zaiyh's screen recording, 2026-12-09; technique only, not an exact copy)
+An anime academy duel (two rivals in a snowy courtyard, about 38 s). zaiyh wants our duel staged pretty much like it:
+1. Close-ups of both fighters and a watcher before the start; a quiet beat (empty pale sky).
+2. Wide standoff: the two tiny on opposite sides of a big open yard, held about 3-4 s. Tension from stillness.
+3. An official raises a hand: "Begin!"
+4. Low ground-level shot of feet; snow kicked up; the dash with motion blur and speed lines.
+5. The clash: one white flash frame, then a close lunge.
+6. The loser's weapon spins through the air in slow motion (disarm).
+7. The loser on the ground: "I'm not done yet." He tries; it fails.
+8. The winner stands calm, back half to camera: "It's over."
+9. The official calls "Enough!"; the loser's furious close-up.
+Ours: the academy yard (light-novel dressing), Aldric's gold fire, Ren walks through it, one hit, Aldric's sword
+spins away, cut on his cheek, red-faced "You'll pay for that, Gray Boy."
