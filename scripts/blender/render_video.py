@@ -177,6 +177,59 @@ def animate_walk(root, fa, f0, n):
         for k, s in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)):
             if k in pv: key_rot(pv[k], f0 + lf, (sw * s, 0, 0))
 
+# ------------------------------------------------------------------ the rule's example: a liar puffs up into a blueberry
+def has_berry(shot):
+    return any(it.get("kind") == "blueberry" for v in shot.get("vfx", []) if v.get("type") == "objects" for it in v.get("items", []))
+
+BERRY_T = 26        # local frame the puff starts (the word "blueberry" lands on 29)
+def berry_person(st, f0, n):
+    """a townsperson beside the first actor: goes blue, then puffs into a round berry (arms and legs sticking out, head
+    on top, a leafy crown), with a wobble. Both face the open square (the key view's side); the actor turns side-on to
+    point at the berry, and the shot's camera is moved to hold both"""
+    otto = st["made"][0]; U = r6.U; o = otto.location.copy()
+    at = o + V((5 * U, 1.5 * U, 0)); camp = (o + at) / 2 + V((0, 10 * U, 0))   # stage side: the barriers are behind them
+    otto.rotation_euler.z = math.radians(SB.face_to((o.x, o.y), (at.x, at.y)) + 90); bpy.context.view_layer.update()   # right arm (pointSide) toward the berry
+    spec = SB.extra_spec(random.Random("berry")); SB.cast["liar"] = spec
+    blue = {"nose": [{"f": BERRY_T - 12, "v": 0}, {"f": BERRY_T - 8, "v": 1}], "face": [{"f": BERRY_T - 10, "v": 0}, {"f": BERRY_T - 2, "v": 1}],
+            "arms": [{"f": BERRY_T - 8, "v": 0}, {"f": BERRY_T, "v": 1}]}
+    lyaw = SB.face_to((at.x, at.y), (camp.x, camp.y)) + 20
+    root = r6.avatar("liar", spec, (at.x, at.y, 0), lyaw, "stand", "nervous", {}, seat_h=None); bpy.context.view_layer.update()
+    face_plan(root, "liar", {"faces": [{"f": 0, "v": "nervous"}, {"f": BERRY_T - 10, "v": "awkward"}, {"f": BERRY_T + 1, "v": "shocked"},
+                                       {"f": BERRY_T + 16, "v": "panicked"}]}, f0, n, "nervous")
+    animate_blue(root, "liar", blue, f0, n)
+    pv = pivots(root); body = pv["body"]
+    torso = next(c for c in root.children_recursive if c.type == "MESH" and c.name.startswith("torso"))
+    tc = sum((torso.matrix_world @ V(c) for c in torso.bound_box), V()) / 8
+    berry = r6.sph("berry", 1.8 * U, (1, 1, 1), tuple(tc), "#3347b8", body)
+    bm = berry.active_material.node_tree.nodes["Principled BSDF"]; bm.inputs["Roughness"].default_value = 0.32
+    # the berry's leafy crown: a ring of leaves around the neck, splayed outward (the head sits in the middle of it)
+    crown = [r6.cone("crown", 0.2 * U, 0.55 * U, tuple(tc + V((math.cos(a) * 0.8 * U, math.sin(a) * 0.8 * U, 1.55 * U))),
+                     (math.radians(-65) * math.sin(a), math.radians(65) * math.cos(a), 0), "#2f5a2a", body)
+             for a in [k * 2 * math.pi / 5 + 0.3 for k in range(5)]]
+    hd = pv["headpivot"]; h0 = hd.location.copy(); full = [c.scale.copy() for c in crown]
+
+    def puff(lf):   # 0 -> 1 with an overshoot and a settle: 1.18 at +7, 0.94 at +11, 1.0 from +15
+        t = lf - BERRY_T
+        if t <= 0: return 0.0
+        for (a, va), (b, vb) in zip([(0, 0), (7, 1.18), (11, 0.94), (15, 1.0)], [(7, 1.18), (11, 0.94), (15, 1.0), (99, 1.0)]):
+            if t <= b: u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return va + (vb - va) * u
+        return 1.0
+    for lf in range(n):
+        s = puff(lf); f = f0 + lf; wob = 0.06 * math.sin(lf * 0.9) * math.exp(-max(0, lf - BERRY_T) / 12) if s else 0
+        berry.scale = (max(0.001, s * (1 + wob)), max(0.001, s * (1 - wob)), max(0.001, s * (0.95 - wob))); berry.keyframe_insert("scale", frame=f)
+        hd.location = h0 + V((0, 0, 0.7 * U * min(1, s))); hd.keyframe_insert("location", frame=f)
+        cs = max(0.001, min(1, (lf - BERRY_T - 5) / 4)) if lf > BERRY_T + 5 else 0.001
+        for c, fs_ in zip(crown, full): c.scale = fs_ * cs; c.keyframe_insert("scale", frame=f)
+    up = {"armR": (0, math.radians(80), 0), "armL": (0, math.radians(-80), 0), "hipR": (0, math.radians(18), 0), "hipL": (0, math.radians(-18), 0)}
+    for k, r in up.items():   # limbs spring out to the sides as the body rounds
+        if k in pv: key_rot(pv[k], f0 + BERRY_T, (0, 0, 0)); key_rot(pv[k], f0 + BERRY_T + 6, r)
+    st["made"].append(root)
+    ho, hl = SB.head_pos(otto), SB.head_pos(root); aim = (ho + hl) / 2 - V((0, 0, 0.9 * U)); own = SB.names(*st["made"])
+    for off in (0, 15, -15, 30, -30):
+        p = orbit(camp + V((0, 0, aim.z + 1.2 * U)), aim, off)
+        if SB.clear(aim, p, own): break
+    st.update(p=p, aim=aim, lens=22, fstop=4.0)
+
 # ------------------------------------------------------------------ the TV: the mayor live, rendered per frame in a studio
 FEED = os.path.abspath(OUT) + "_tv"
 def anim_feed(i, fs, f0, n):
@@ -218,6 +271,7 @@ def ease(kind, t):
 
 TROUBLE = set(range(22, 63)) | set(range(74, 81))      # from the blue drop to 'my school', and the debate: Dutch angles
 OVERRIDE = {   # the reveal sequence and the ending, as zaiyh listed them (notes.md, stage 5 must-haves)
+    "04_blueberry": dict(move="pull", k=0.3, ease="glide"),       # starts tight, widens as the liar puffs into a berry
     "55_hatch": dict(move="dolly", k=0.7, ease="inout"),          # slow push in, the class noise fades
     "57_goo": dict(move="arc", arc=14, k=0.15, ease="inout"),
     "59_names": dict(move="tilt", tilt=(0.06, -0.02), k=0.08, ease="inout"),
@@ -310,6 +364,7 @@ def main():
         for root in st["crowd"]:   # extras keep their mood face and blink
             node, _ = face_node(root)
             if node and node.image: face_plan(root, root.name, None, f0, n, os.path.splitext(os.path.basename(node.image.filepath))[0])
+        if has_berry(shot) and st["made"]: berry_person(st, f0, n)
         cam, pl = camera_track(i, shot["id"], st, f0, n)
         aim_e = bpy.data.objects.new("keyaim", None); bpy.context.scene.collection.objects.link(aim_e); aim_e.location = st["aim"]
         for kl in st["extra"]: kl.constraints.new("TRACK_TO").target = aim_e
