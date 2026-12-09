@@ -28,7 +28,8 @@ class Canvas:                # one face of a part; X, Y in 0..1, Y up (Blender's
 _MATS = {}
 def imat(name, img):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.42
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.85; b.inputs["Specular IOR Level"].default_value = 0.2   # cloth is matte (zaiyh: "too shiny")
     return m
 def cmat(hexcol, rough=0.42):
     if hexcol not in _MATS: _MATS[hexcol] = W.mat("r6" + hexcol, W.hexc(hexcol), rough)
@@ -426,9 +427,9 @@ BUILDS = {   # studs: torso width/height, limb width, leg and arm length, head s
     "classic": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.0),
     "bighead": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.45),
     "slim":    dict(tw=1.7, th=2.0, lw=0.85, leg=2.5, arm=2.2, head=1.15),
-    # the old souls reference (zaiyh, 2026-12-09: "our bodies are too big"): same R6 body, head 0.75 of the torso's
-    # width instead of 0.55. Every new cast uses it ("build": "story" in each cast.json character).
-    "story":   dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.35),
+    # the old souls reference (zaiyh, 2026-12-09: "our bodies are too big"): same R6 body, a bigger head; zaiyh
+    # picked x1.15 from 1.0-1.35 (1.35, the measured 0.75 of the torso's width, was "too big"). Every new cast uses it ("build": "story" in each cast.json character).
+    "story":   dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.15),
 }
 def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", blue=None, seat_h=None, build="classic"):
     build = spec.get("build", build)   # a cast entry's own build wins

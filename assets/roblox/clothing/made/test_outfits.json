@@ -1,0 +1,12 @@
+{
+ "sweater": {"shirt": {"kind": "sweater", "color": "#8a3b34", "band": "#e8dcc4", "color2": "#8a3b34"},
+             "pants": {"kind": "jeans", "color": "#3c4f72", "shoes": "#3a2a20", "shoeStyle": "shoe"}},
+ "suit":    {"shirt": {"kind": "suit", "color": "#3a3d44", "tie": "#7a1e24"},
+             "pants": {"kind": "slacks", "color": "#34373e", "shoes": "#1c1a1a", "sole": "#2a2626"}},
+ "hoodie":  {"shirt": {"kind": "hoodie", "color": "#5f7a4a", "color2": "#e8e4dc"},
+             "pants": {"kind": "jeans", "color": "#2c3346", "shoes": "#f0ece4", "sole": "#c8c4bc", "shoeStyle": "sneaker"}},
+ "tee":     {"shirt": {"kind": "tee", "color": "#d9a441"},
+             "pants": {"kind": "slacks", "color": "#6b5a45", "shoes": "#3a2a20"}},
+ "buttonup":{"shirt": {"kind": "buttonup", "color": "#a9c4dc", "color2": "#f2f0ea"},
+             "pants": {"kind": "slacks", "color": "#2e3340", "shoes": "#1c1a1a", "sole": "#2a2626"}}
+}

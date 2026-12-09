@@ -11,6 +11,12 @@ In a cast.json character's `outfit`, add the files (vault-relative); the painted
 ```
 Either one alone works (a shirt over painted skin legs, or pants with a bare torso).
 
+## Our own, made by code (zaiyh, 2026-12-09: "try copying the Roblox style ... plain, but it also looks detailed")
+`python scripts/roblox/make_clothing.py <outfits.json> <out dir>` draws template sheets in the Roblox style (flat colour,
+fabric grain, darker edges, fold creases, seams, stitches, ribbed cuffs, pockets, buttons, shoes). Shirts: tee, sweater,
+hoodie, suit, buttonup; pants: jeans, slacks. Examples: made/test_outfits.json -> made/*.png; compare render
+out/blender/clothing_made_vs_roblox.png. All clothing materials are matte (r6.imat roughness 0.85, zaiyh: "too shiny").
+
 ## Sheets zaiyh sends (2026-12-09: "say I just send you Roblox clothing sheets, can you use those?")
 Yes: any classic Shirt or Pants template works as it is. Save it to assets/roblox/clothing/<project>/ and point
 shirtTemplate / pantsTemplate at it. Needs: Roblox's template layout, 585x559 (same shape at another size is scaled to
