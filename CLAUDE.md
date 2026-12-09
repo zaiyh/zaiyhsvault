@@ -17,5 +17,5 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
 ## Rules from zaiyh
 - Every change to a script, rule, lesson or note is committed and pushed here AND saved in Graphify with `remember`.
 - Save work to this vault, not elsewhere on the PC; sound files must not fill the PC's storage.
-- Render online first; render on the PC only if online is too slow.
+- Render on the PC only, never online (zaiyh, 2026-12-09; planning to make Blender the main engine).
 - Keep usage low (see "Keeping usage low" in the skill): quiet logs to `out/logs/`, few and half-size images.
