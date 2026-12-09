@@ -181,6 +181,104 @@ def animate_walk(root, fa, f0, n):
         for k, s in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)):
             if k in pv: key_rot(pv[k], f0 + lf, (sw * s, 0, 0))
 
+# ------------------------------------------------------------------ the generator's movement (zaiyh, 2026-12-09: "nobody's walking at all")
+# act (story actor "bla"): from [x, y(, z)] -> the staged spot (or seq: a chain of {from, style, t}), style walk|back|run|crawl|stride|leap, t [t0, t1] (fractions
+# of the shot), loop shovel|knock|tip|drop|slide|pull|write|headshake|tremble|doze|fidget|startle, poses [[fraction, pose]], arm {"R": deg} held-arm angle while
+# walking, follow: the camera travels with this walker. Every move ENDS on the staged spot, so the storyboard frame holds.
+def smooth(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+
+GAIT = {"walk": (0.55, 30, 26, 0.022, 0), "back": (0.5, 24, 20, 0.018, -4), "run": (0.8, 46, 40, 0.045, 10),
+        "crawl": (0.3, 14, 18, 0.01, 48), "stride": (1.0, 42, 30, 0.02, 4)}   # half-cycle length, leg and arm swing, bob, lean
+
+def leap_rot(u):
+    """(lift, lean, leg split, arm swing) through a jump: crouch, take off, split in the air, land, recover"""
+    if u < 0.22: k_ = smooth(u / 0.22); return -0.07 * k_, 14 * k_, 0.0, 35 * k_
+    if u < 0.3: k_ = smooth((u - 0.22) / 0.08); return -0.07 + 0.07 * k_, 14 - 10 * k_, 30 * k_, -60
+    if u < 0.7: air = (u - 0.3) / 0.4; return 0.42 * 4 * air * (1 - air), 4, 48, -70
+    if u < 0.8: k_ = smooth((u - 0.7) / 0.1); return -0.09 * k_, 4 + 12 * k_, 48 * (1 - k_), -70 + 50 * k_
+    k_ = smooth((u - 0.8) / 0.2); return -0.09 * (1 - k_), 16 * (1 - k_), 0.0, -20 * (1 - k_)
+
+def animate_act(root, act, f0, n):
+    """returns the walker's world positions per local frame when it travels (for a following camera), else None"""
+    if not act: return None
+    pv = pivots(root); base = {k: V(tuple(o.rotation_euler)) for k, o in pv.items()}; rad = math.radians
+    end = root.location.copy(); yaw_end = root.rotation_euler.z; arm = act.get("arm", {})
+    poses = sorted(act.get("poses", [])); loop = act.get("loop")
+    def pose_at(lf):   # the held pose at a local frame, blended over 4 frames into each change
+        cur = {k: V(v) for k, v in base.items()}
+        for fr, pz in poses:
+            at = int(fr * (n - 1)); w = smooth((lf - at) / 4)
+            if w <= 0 or pz not in r6.POSES: continue
+            tgt = pose_rot(pz)
+            for k in cur:
+                if k in tgt: cur[k] = cur[k].lerp(V(tgt[k]), w)
+        return cur
+    # the moves: one ("from", "style", "t") or a chain ("seq"); each ends where the next starts, the last on the staged spot
+    segs = act.get("seq") or ([dict(act)] if act.get("from") else [])
+    if segs:
+        pts = []
+        for sg in segs:
+            fr = sg["from"]; pts.append(V((fr[0], fr[1], fr[2] if len(fr) > 2 else end.z)))
+        pts.append(end); ss = []
+        for j, sg in enumerate(segs):
+            a_, b_ = pts[j], pts[j + 1]; d2 = V((b_.x - a_.x, b_.y - a_.y, 0)); st_ = sg.get("style", "walk")
+            yg = math.atan2(d2.x, -d2.y) if d2.length > 1e-3 else yaw_end
+            ss.append(dict(a=a_, b=b_, style=st_, t=sg.get("t", (0.0, 1.0)), yaw=yg + (math.pi if st_ == "back" else 0)))
+        path = []; walked = 0.0; prev = pts[0].copy()
+        for lf in range(n):
+            t = lf / max(1, n - 1); rot = pose_at(lf); lift = lean = 0.0
+            sg = ss[0]
+            for c in ss:
+                if t >= c["t"][0]: sg = c
+            t0, t1 = sg["t"]; u = min(1.0, max(0.0, (t - t0) / max(1e-3, t1 - t0))); style = sg["style"]; d = sg["b"] - sg["a"]
+            if style == "leap":
+                ue = smooth((u - 0.22) / 0.53); pos = sg["a"] + d * ue; lift, lean, sp, armsw = leap_rot(u)
+                rot["hipR"] = rot["hipR"] + V((rad(-sp), 0, 0)); rot["hipL"] = rot["hipL"] + V((rad(sp), 0, 0))
+                rot["armR"] = rot["armR"] + V((rad(armsw), 0, 0)); rot["armL"] = rot["armL"] + V((rad(armsw if armsw < 0 else -0.6 * armsw), 0, 0))
+                prev = pos.copy()
+            else:
+                pos = sg["a"] + d * (smooth(u) if style == "stride" else u)
+                walked += (pos - prev).length; prev = pos.copy()
+                stride, amp, aamp, bob, lean = GAIT.get(style, GAIT["walk"]); s = math.sin(walked / stride * math.pi)
+                fade = smooth(min(u, 1 - u) * (t1 - t0) * n / 6) if 0 < u < 1 else 0.0   # legs settle over ~6 frames at both ends
+                rot["hipR"] = rot["hipR"] + V((rad(amp) * s * fade, 0, 0)); rot["hipL"] = rot["hipL"] + V((-rad(amp) * s * fade, 0, 0))
+                for k_, m_ in (("armR", -1), ("armL", 1)):
+                    if k_[-1] in arm: rot[k_] = V((rad(arm[k_[-1]]), rot[k_].y, rot[k_].z))   # a holding arm stays on its prop
+                    else: rot[k_] = rot[k_] + V((rad(aamp) * s * m_ * fade, 0, 0))
+                lift = bob * abs(s) * fade - (0.14 if style == "crawl" else 0.0)
+                if style != "crawl": lean *= fade
+            if "body" in rot: rot["body"] = rot["body"] + V((rad(-lean), 0, 0))
+            tl = ss[-1]["t"][1]; turn = smooth((t - tl) * n / 6) if t > tl else 0.0   # after arriving, turn to the staged look
+            dy = (yaw_end - sg["yaw"] + math.pi) % (2 * math.pi) - math.pi
+            root.rotation_euler = (0, 0, sg["yaw"] + dy * turn); root.keyframe_insert("rotation_euler", frame=f0 + lf)
+            root.location = pos + V((0, 0, lift)); root.keyframe_insert("location", frame=f0 + lf); path.append(pos.copy())
+            for k, o in pv.items(): key_rot(o, f0 + lf, tuple(rot[k]))
+        return path
+    if not (loop or poses or arm): return None
+    for lf in range(n):   # in place: a work loop, pose changes, a held-arm angle
+        t = lf / max(1, n - 1); rot = pose_at(lf)
+        for sd, deg in arm.items(): rot["arm" + sd] = V((rad(deg), rot["arm" + sd].y, rot["arm" + sd].z))
+        if loop == "shovel":   # dig, lift, flick: both arms on the shaft, the body bending into it
+            c = math.sin(lf / 22 * 2 * math.pi); rot["armR"] = V((rad(-48 + 30 * c), rad(4), 0)); rot["armL"] = V((rad(-62 + 26 * c), rad(-10), 0))
+            if "body" in rot: rot["body"] = V((rad(-(14 + 12 * c)), 0, 0))
+        elif loop == "knock": rot["armR"] = V((rad(-82 + (12 * math.sin(lf / 5 * 2 * math.pi) if t < 0.7 else 0)), rad(4), 0))
+        elif loop == "tip": rot["armR"] = V((rad(-40 - 75 * smooth(t / 0.7)), rad(-25 * smooth(t / 0.7)), 0))
+        elif loop == "drop": rot["armR"] = V((rad(-72 + 14 * smooth(t / 0.4)), 0, 0))
+        elif loop == "slide": rot["armR"] = V((rad(-55 - 20 * smooth(t / 0.6)), rad(6), 0))
+        elif loop == "pull":   # tugging a boot: both arms pull back in bursts
+            c = max(0.0, math.sin(lf / 14 * 2 * math.pi)); rot["armR"] = V((rad(-75 + 25 * c), 0, 0)); rot["armL"] = V((rad(-75 + 25 * c), 0, 0))
+        elif loop == "write": rot["armR"] = V((rad(-60 + 4 * math.sin(lf / 3)), rad(8 * math.sin(lf / 7)), 0))
+        elif loop == "headshake" and "headpivot" in rot: rot["headpivot"] = rot["headpivot"] + V((0, 0, rad(18) * math.sin(lf / 7 * 2 * math.pi) * (1 - t)))
+        elif loop == "tremble":   # knees shaking
+            for k_, m_ in (("hipR", 1), ("hipL", -1)): rot[k_] = rot[k_] + V((rad(4) * m_ * math.sin(lf * 2.1), 0, 0))
+        elif loop == "doze" and "headpivot" in rot: rot["headpivot"] = rot["headpivot"] + V((rad(14) * smooth((t % 0.5) / 0.35), 0, 0))
+        elif loop == "fidget":
+            rot["armR"] = rot["armR"] + V((rad(10) * math.sin(lf / 13 * 2 * math.pi), 0, 0)); rot["armL"] = rot["armL"] + V((rad(-6) * math.sin(lf / 17 * 2 * math.pi), 0, 0))
+        elif loop == "startle":   # the whole body jolts on the sound
+            j = smooth(t / 0.12) * (1 - 0.4 * smooth((t - 0.3) / 0.6)); rot["armR"] = rot["armR"] + V((rad(-40) * j, 0, 0)); rot["armL"] = rot["armL"] + V((rad(-40) * j, 0, 0))
+        for k, o in pv.items(): key_rot(o, f0 + lf, tuple(rot[k]))
+    return None
+
 # ------------------------------------------------------------------ effects (zaiyh: "use effects"): blue sparkles, dust, leaves, fireflies
 import bmesh
 def glow(name, hexcol, strength):
@@ -343,6 +441,13 @@ def animate_extra(root, pose, f0, n, rng):
         for g, tgt in glances:
             if lf >= g: u = min(1.0, (lf - g) / 6); u = u * u * (3 - 2 * u); yaw = last + (tgt - last) * u; last = tgt
         return yaw
+    if pose == "shovel":   # a background shoveller: dig, lift, flick
+        for lf in range(n):
+            c = math.sin(lf / 22 * 2 * math.pi + ph)
+            if "armR" in pv: key_rot(pv["armR"], f0 + lf, (math.radians(-48 + 30 * c), math.radians(4), 0))
+            if "armL" in pv: key_rot(pv["armL"], f0 + lf, (math.radians(-62 + 26 * c), math.radians(-10), 0))
+            if "body" in pv: key_rot(pv["body"], f0 + lf, (math.radians(-(14 + 12 * c)), 0, 0))
+        return
     if pose == "walk":
         yaw = root.rotation_euler.z; fwd = V((math.sin(yaw), -math.cos(yaw), 0)); start = root.location.copy()
         speed = rng.uniform(0.028, 0.042); period = rng.uniform(15, 18)
@@ -499,6 +604,7 @@ def camera_track(i, sid, st, f0, n):
     k = pl["k"]; mv = pl["move"]; rng = random.Random(sid); ph = [rng.uniform(0, 6.3) for _ in range(6)]
     if mv in ("dolly", "arc", "crane", "rack", "tilt", "establish"): k = safe_k(aim, end, k, own)
     arc = safe_arc(aim, end, pl["arc"], own) if mv == "arc" else 0.0
+    if st.get("follow"): k, arc = min(k, 0.15), 0.0   # a travelling camera: the walk is the move
     rise = 0.0
     if mv == "establish":   # as high as the set allows above the pulled-back start (ceilings, signs)
         d = end - aim
@@ -522,6 +628,7 @@ def camera_track(i, sid, st, f0, n):
         else: p = aim + (end - aim) * (1 + k * (1 - e))
         if L0 != L1: cam.data.lens = L0 + (L1 - L0) * e; cam.data.keyframe_insert("lens", frame=f0 + lf)
         if mv == "arc": p = orbit(p, aim, arc * (1 - e))
+        if st.get("follow"): off = st["follow"][lf] - st["follow"][-1]; p = p + off; a = a + off   # travel with the walker
         if mv == "tilt": dz = pl["tilt"][0] + (pl["tilt"][1] - pl["tilt"][0]) * e; a = aim + V((0, 0, dz)); p = p + V((0, 0, dz))
         roll = pl["roll0"] + (pl["roll1"] - pl["roll0"]) * e
         # handheld drift, a decaying shake on impacts, and a whip-in over the first 5 frames
@@ -552,10 +659,18 @@ def main():
             fa = fin_actors.get(ac["key"]); face_plan(root, ac["key"], fa, f0, n, ac["face"])
             animate_pose(root, fa, f0, n, ac["pose"], ac["seat"] is not None)
             animate_blue(root, ac["key"], (fa or {}).get("blue"), f0, n); animate_walk(root, fa, f0, n)
+            trail = animate_act(root, ac.get("act"), f0, n)
+            if trail and ac["act"].get("follow"): st["follow"] = trail
         for k, root in enumerate(st["crowd"]):   # extras keep their own mood face, blink, and move like people
             node, _ = face_node(root)
             if node and node.image: face_plan(root, root.name.split(".")[0], None, f0, n, root.get("face") or "neutralTalk")
             animate_extra(root, root.get("pose", "stand"), f0, n, random.Random(f"{shot['id']}{k}"))
+        for o in st.get("props", []):   # a trotting dog: across the ground with a bounce
+            if o.name.startswith("dog") and o.get("from"):
+                a_, b_ = V((o["from"][0], o["from"][1], 0)), o.location.copy()
+                for lf in range(n):
+                    u = lf / max(1, n - 1); o.location = a_.lerp(b_, u) + V((0, 0, 0.03 * abs(math.sin(lf / 5 * math.pi))))
+                    o.keyframe_insert("location", frame=f0 + lf)
         if has_berry(shot) and st["made"]: berry_person(st, f0, n)
         for ac, root in zip(st["acs"], st["made"]):   # sparkles where the blue starts to spread
             for lf, part in blue_events((fin_actors.get(ac["key"]) or {}).get("blue")):

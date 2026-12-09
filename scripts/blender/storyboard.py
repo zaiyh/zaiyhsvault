@@ -66,7 +66,43 @@ def actors_of(shot):
         elif pose in STAND_POSES: seat = None
         if pose == "sit" and seat is None: pose = "stand"
         face = (ac.get("faces") or [{"v": "neutralTalk"}])[-1]["v"]
-        out.append(dict(key=ac["character"], loc=(x, y, z), yaw=face_to((x, y), look), pose=pose, face=face, blue=ac.get("blue") or {}, seat=seat))
+        out.append(dict(key=ac["character"], loc=(x, y, z), yaw=face_to((x, y), look), pose=pose, face=face, blue=ac.get("blue") or {}, seat=seat,
+                        act=ac.get("bla") or {}))   # bla: the generator's movement (render_video.animate_act) and held prop
+    return out
+
+# ------------------------------------------------------------------ props held in a hand (zaiyh: "props held correctly in people's hands")
+# Built in the arm's own frame: the arm pivot sits at the shoulder, the arm hangs along -z, the character's front is -y.
+# The fist is at GRIP below the pivot; a prop's parts are placed around it, so the prop turns with the arm.
+GRIP = -1.72 * r6.U
+HELD = {   # part: (kind, size or (r, h), local offset from the fist, rotation in degrees, colour[, glow])
+    "magnifier": [("cyl", (0.022, 0.2), (0, 0, -0.08), (0, 0, 0), "#5a3a22"),          # handle out of the fist
+                  ("cyl", (0.1, 0.03), (0, 0, -0.27), (90, 0, 0), "#c9a640"),          # brass ring, facing front
+                  ("cyl", (0.085, 0.034), (0, 0, -0.27), (90, 0, 0), "#cfe8ff", "#9fd0ff")],   # the lens catches light
+    "shovel": [("cyl", (0.022, 1.0), (0, 0, -0.2), (0, 0, 0), "#7a5232"),               # shaft: grip end above the fist
+               ("box", (0.3, 0.035, 0.34), (0, -0.04, -0.82), (-12, 0, 0), "#c83a2a")],
+    "loaves": [("box", (0.24, 0.13, 0.11), (0, -0.09, -0.06), (0, 0, 0), "#c98a4a"),
+               ("box", (0.24, 0.13, 0.11), (0, -0.09, 0.06), (0, 0, 8), "#d49656")],
+    "loaf": [("box", (0.26, 0.14, 0.12), (0, -0.09, -0.04), (0, 0, 0), "#c98a4a")],
+    "jar": [("cyl", (0.09, 0.22), (0, -0.1, -0.05), (0, 0, 0), "#dfeef2"), ("cyl", (0.095, 0.04), (0, -0.1, 0.08), (0, 0, 0), "#c83a2a")],
+    "tape": [("box", (0.1, 0.1, 0.05), (0, -0.06, -0.04), (90, 0, 0), "#e8c22a"), ("box", (0.02, 0.6, 0.004), (0, -0.4, -0.04), (0, 0, 0), "#f2e070")],
+    "note": [("box", (0.15, 0.006, 0.11), (0, -0.06, -0.08), (0, 0, 0), "#f4efe2")],
+    "letter": [("box", (0.2, 0.006, 0.14), (0, -0.06, -0.1), (0, 0, 0), "#f4efe2")],
+    "coin": [("cyl", (0.035, 0.008), (0, -0.07, -0.05), (90, 0, 0), "#e2b33a")],
+}
+
+def hold_prop(root, what, side="R"):
+    """what: a HELD name, or "shovel+L" style for the left hand. Returns the parts (children of the arm pivot)."""
+    if "+" in what: what, side = what.split("+")
+    arm = next((o for o in root.children_recursive if o.type == "EMPTY" and (o.name == "arm" + side or o.name.startswith(f"arm{side}."))), None)
+    if arm is None or what not in HELD: return []
+    from mathutils import Matrix
+    out = []
+    for part in HELD[what]:
+        kind, sz, off, rot, col = part[:5]
+        m = W.mat(f"held_{what}{len(out)}", W.hexc(col), 0.5, **({"emit": W.hexc(part[5]), "strength": 0.6} if len(part) > 5 else {}))
+        r = tuple(math.radians(a) for a in rot)
+        o = W.cyl("held", sz[0], sz[1], (0, 0, 0), m, rot=r) if kind == "cyl" else W.box("held", sz, (0, 0, 0), m, rot=r, bevel=0.008)
+        o.parent = arm; o.matrix_parent_inverse = Matrix.Identity(4); o.location = (off[0], off[1], GRIP + off[2]); out.append(o)
     return out
 
 # ------------------------------------------------------------------ extras: story.json's crowds, restaged per Blender set
@@ -126,10 +162,11 @@ def extra_spots(shot, taken, rng):
             for _ in range(c["n"] * 4):
                 x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
                 if len(mine_) < c["n"] and all(math.hypot(x - p[0], y - p[1]) > 0.75 for p in spots) and all(math.hypot(x - t[0], y - t[1]) > 0.8 for t in taken):
-                    lk = c.get("look") or (x + rng.uniform(-9, 9), y + rng.choice((-20, 20)))
-                    pose = c.get("pose", "stand") if c.get("pose") != "mix" else rng.choice(["stand", "stand", "pointSide", "wave", "talkHands"])
+                    pose = c.get("pose", "stand") if c.get("pose") != "mix" else rng.choice(["walk", "walk", "stand", "pointSide", "wave", "talkHands"])
+                    if pose == "walk": lk =(x + rng.choice((-20, 20)), y + rng.uniform(-4, 4))   # passers-by cross the frame
+                    else: lk = c.get("look") or (x + rng.uniform(-9, 9), y + rng.choice((-20, 20)))
                     p = (x, y, 0, tuple(lk), None, pose); spots.append(p); mine_.append(p)
-            out += [(p, c.get("mood", "calm")) for p in mine_]
+            out += [(p, c.get("mood", "calm"), c.get("hold")) for p in mine_]
         return out
     crowds = shot.get("crowds") or []
     if not crowds: return []
@@ -152,13 +189,14 @@ def extra_spots(shot, taken, rng):
 def extras(shot, acs):
     if shot["id"] in NO_EXTRAS: return []
     rng = random.Random(shot["id"]); out = []; deck = []
-    for k, ((x, y, z, look, seat, pose), mood) in enumerate(extra_spots(shot, [a["loc"] for a in acs], rng)):
+    for k, ((x, y, z, look, seat, pose), mood, *hold) in enumerate(extra_spots(shot, [a["loc"] for a in acs], rng)):
         if not deck: deck = list(MOOD_FACES.get(mood, MOOD_FACES["calm"])); rng.shuffle(deck)
         face, spec, name = deck.pop(), extra_spec(rng), f"extra{k}"
         if rng.random() < 0.4: spec["faceSet"] = "comic"
         cast[name] = spec                      # render_video.py reads the face set from here for talking and blinking
         r = r6.avatar(name, spec, (x, y, z), face_to((x, y), look), pose, face, {}, seat_h=seat)
         r["face"], r["pose"] = face, pose; out.append(r)
+        if hold and hold[0]: hold_prop(r, hold[0]); r["pose"] = hold[0] if hold[0] == "shovel" and pose != "walk" else pose   # shovellers shovel
     return out
 
 def head_pos(root):
@@ -267,6 +305,7 @@ def build_props(items):
             for sz, lc, mm in parts:
                 o = W.box("dogpart", sz, lc, mm, bevel=0.02); o.parent = root; out.append(o)
             root.location = (p["at"][0], p["at"][1], 0); root.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
+            if p.get("from"): root["from"] = list(p["from"])   # render_video trots it from here to `at`
         elif p.get("kind") == "cyl": out.append(W.cyl("prop", p["r"], p["h"], tuple(p["at"]), m, rot=rot))
         else: out.append(W.box("prop", tuple(p["size"]), tuple(p["at"]), m, rot=rot, bevel=0.01))
     return out
@@ -279,6 +318,7 @@ def stage(i, shot, feed_fn=None):
     made, extra, acs = [], [], actors_of(shot)
     for ac in acs:
         made.append(r6.avatar(ac["key"], cast[ac["key"]], ac["loc"], ac["yaw"], ac["pose"], ac["face"], ac["blue"], seat_h=ac["seat"]))
+        for h in ([ac["act"]["hold"]] if isinstance(ac["act"].get("hold"), str) else ac["act"].get("hold") or []): hold_prop(made[-1], h)
     crowd = extras(shot, acs)
     bl = shot.get("bl") or {}
     props = build_props(bl.get("props", []))   # kept apart from `extra`: those are lights, aimed at the camera target

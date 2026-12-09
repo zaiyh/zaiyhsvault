@@ -437,7 +437,7 @@
   "line": "He let me go.",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 45,
@@ -727,7 +727,7 @@
   "line": "\"A grown-up's stride, in your boots.",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 74,
@@ -851,37 +851,17 @@
  },
  {
   "n": 86,
-  "id": "86_step1",
+  "id": "86_stepleap",
   "t": 111.37,
-  "dur": 0.43,
-  "line": "Step.",
+  "dur": 1.6,
+  "line": "Step. Leap. Step. Leap.",
   "look": "DAY_FAIR",
   "set": "snow_square",
   "camera": "close-up, push-in 39 %"
  },
  {
   "n": 87,
-  "id": "87_leap",
-  "t": 111.8,
-  "dur": 0.33,
-  "line": "Leap.",
-  "look": "DAY_FAIR",
-  "set": "snow_square",
-  "camera": "close-up, push-in 39 %, shake"
- },
- {
-  "n": 88,
-  "id": "88_step2",
-  "t": 112.13,
-  "dur": 0.83,
-  "line": "Step. Leap.",
-  "look": "DAY_FAIR",
-  "set": "snow_square",
-  "camera": "close-up, push-in 39 %"
- },
- {
-  "n": 89,
-  "id": "89_knees",
+  "id": "87_knees",
   "t": 112.97,
   "dur": 0.7,
   "line": "My knees shook,",
@@ -890,8 +870,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 90,
-  "id": "90_deep",
+  "n": 88,
+  "id": "88_deep",
   "t": 113.67,
   "dur": 1.1,
   "line": "and the snow sank deep.",
@@ -900,8 +880,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 91,
-  "id": "91_tape",
+  "n": 89,
+  "id": "89_tape",
   "t": 114.77,
   "dur": 1.43,
   "line": "Pike laid his tape beside my prints.",
@@ -910,8 +890,8 @@
   "camera": "close-up, push-in 39 %"
  },
  {
-  "n": 92,
-  "id": "92_exactly",
+  "n": 90,
+  "id": "90_exactly",
   "t": 116.2,
   "dur": 0.93,
   "line": "A metre, exactly.",
@@ -920,8 +900,8 @@
   "camera": "close-up, push-in 30 %, shake"
  },
  {
-  "n": 93,
-  "id": "93_soitwas",
+  "n": 91,
+  "id": "91_soitwas",
   "t": 117.13,
   "dur": 0.9,
   "line": "\"So it was you.\"",
@@ -930,8 +910,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 94,
-  "id": "94_yes",
+  "n": 92,
+  "id": "92_yes",
   "t": 118.03,
   "dur": 0.4,
   "line": "\"Yes.\"",
@@ -940,8 +920,8 @@
   "camera": "close-up, push-in 19 %"
  },
  {
-  "n": 95,
-  "id": "95_hugo",
+  "n": 93,
+  "id": "93_hugo",
   "t": 118.43,
   "dur": 1.5,
   "line": "Hugo shouted that he saw someone tall.",
@@ -950,8 +930,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 96,
-  "id": "96_fibber2",
+  "n": 94,
+  "id": "94_fibber2",
   "t": 119.93,
   "dur": 1.37,
   "line": "Nobody believes Hugo the Fibber.",
@@ -960,8 +940,8 @@
   "camera": "close-up, push-in 39 %"
  },
  {
-  "n": 97,
-  "id": "97_tipped",
+  "n": 95,
+  "id": "95_tipped",
   "t": 121.3,
   "dur": 1.77,
   "line": "I tipped my sled jar out on Mr. Hale's counter,",
@@ -970,8 +950,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 98,
-  "id": "98_coin",
+  "n": 96,
+  "id": "96_coin",
   "t": 123.07,
   "dur": 1.17,
   "line": "one coin for every note.",
@@ -980,8 +960,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 99,
-  "id": "99_now",
+  "n": 97,
+  "id": "97_now",
   "t": 124.23,
   "dur": 1.5,
   "line": "Now I shovel the square every morning.",
@@ -990,8 +970,8 @@
   "camera": "wide, whip-in, push-in 23 %"
  },
  {
-  "n": 100,
-  "id": "100_firstday",
+  "n": 98,
+  "id": "98_firstday",
   "t": 125.73,
   "dur": 1.8,
   "line": "On the first day, Hugo showed up with his own shovel",
@@ -1000,8 +980,8 @@
   "camera": "close-up, push-in 39 %"
  },
  {
-  "n": 101,
-  "id": "101_noword",
+  "n": 99,
+  "id": "99_noword",
   "t": 127.53,
   "dur": 0.97,
   "line": "and didn't say a word.",
@@ -1010,8 +990,8 @@
   "camera": "close-up, push-in 39 %"
  },
  {
-  "n": 102,
-  "id": "102_neither",
+  "n": 100,
+  "id": "100_neither",
   "t": 128.5,
   "dur": 0.6,
   "line": "Neither did I.",
@@ -1020,8 +1000,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 103,
-  "id": "103_stillwears",
+  "n": 101,
+  "id": "101_stillwears",
   "t": 129.1,
   "dur": 1.13,
   "line": "Mum still wears my boots.",
@@ -1030,8 +1010,8 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 104,
-  "id": "104_samesize",
+  "n": 102,
+  "id": "102_samesize",
   "t": 130.23,
   "dur": 0.6,
   "line": "Same shoe size.",
@@ -1040,13 +1020,13 @@
   "camera": "close-up, push-in 30 %"
  },
  {
-  "n": 105,
-  "id": "105_last",
+  "n": 103,
+  "id": "103_last",
   "t": 130.83,
   "dur": 4.13,
   "line": "Turns out that wasn't the only thing I got from her.",
   "look": "GOLDEN_HOUR",
   "set": "snow_square",
-  "camera": "close-up, push-in 19 %"
+  "camera": "medium, push-in 30 %"
  }
 ]
