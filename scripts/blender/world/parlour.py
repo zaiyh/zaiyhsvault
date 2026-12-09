@@ -131,11 +131,13 @@ bg.inputs["Strength"].default_value = 0.6
 light("dusk_in", "AREA", (WX, WY - 0.3, 1.7), hexc("#c89aa8"), 40, 1.4, (math.radians(-90), 0, 0))     # violet evening through the window
 light("room_fill", "AREA", (0.5, -1.5, RH - 0.05), hexc("#ffb070"), 35, 3.0)                           # bright, warm: home is safe
 
-# a practical light in the top of the frame: Grandma's pendant lamp
-cyl("cord", 0.008, 0.45, (-0.3, -0.3, RH - 0.22), mat("cord", hexc("#2a2420"), 0.6), verts=6)
-bpy.ops.mesh.primitive_cone_add(radius1=0.32, radius2=0.12, depth=0.28, location=(-0.3, -0.3, RH - 0.55), vertices=24)
-sh = bpy.context.object; sh.data.materials.append(mat("shade", hexc("#e8a860"), 0.8, emit=hexc("#ffb15a"), strength=1.6))
-light("pendant", "POINT", (-0.3, -0.3, RH - 0.62), hexc("#ffa850"), 130, 0.15)
+# a practical light in the top of the frame: Grandma's pendant lamp. It hangs over the room in front of her chair, not over
+# her head (QA 2026-12-09: right above her it filled the top of every close-up of her); wides still see it.
+PX, PY = 0.25, 0.9
+cyl("cord", 0.008, 0.35, (PX, PY, RH - 0.17), mat("cord", hexc("#2a2420"), 0.6), verts=6)
+bpy.ops.mesh.primitive_cone_add(radius1=0.32, radius2=0.12, depth=0.28, location=(PX, PY, RH - 0.45), vertices=24)
+sh = bpy.context.object; sh.name = "pendant_shade"; sh.data.materials.append(mat("shade", hexc("#e8a860"), 0.8, emit=hexc("#ffb15a"), strength=1.6))
+light("pendant", "POINT", (PX, PY, RH - 0.52), hexc("#ffa850"), 130, 0.15)
 model("wooden_bookshelf_worn", (-1.9, WY - 0.2, 0), height=1.7)                     # crammed bookshelf beside the window
 model("floor_lamp", (0.75, -0.4, 0), height=1.6); light("floor_lamp", "POINT", (0.75, -0.4, 1.4), hexc("#ffa850"), 60, 0.2)
 model("coffee_table_round_01", (0.25, 0.75, 0), height=0.4)                        # low table between chair and TV

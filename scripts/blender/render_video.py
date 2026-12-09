@@ -407,6 +407,7 @@ OVERRIDE = {   # the reveal sequence and the ending, as zaiyh listed them (notes
     "83_rightone": dict(move="rise", k=0.0, ease="inout"),
 }
 
+FEED_LIFT = {"37_neverlie": 0.12}   # QA 2026-12-09: the caption crossed the Mayor's chin on Grandma's TV
 FACE_FRONT = {"03_patch"}   # the storyboard had Otto's back here, but the line is about the patch on his nose
 
 def head_box(root):
@@ -433,11 +434,16 @@ def frame_faces(sid, st):
     scn = bpy.context.scene; scn.render.resolution_x, scn.render.resolution_y = 1080, 1920
     cam = bpy.data.objects.new("probe", bpy.data.cameras.new("probe")); scn.collection.objects.link(cam)
     cam.data.lens = st["lens"]; cam.data.sensor_fit = "AUTO"; cam.rotation_mode = "QUATERNION"
-    for _ in range(12):
+    top = crown + V((0, 0, 0.35 * (crown.z - chin.z)))   # the hair rises above the head mesh
+    for _ in range(20):
         cam.location = p; cam.rotation_quaternion = look(p, aim, 0); bpy.context.view_layer.update()
-        vc, vt = world_to_camera_view(scn, cam, chin).y, world_to_camera_view(scn, cam, crown).y   # 0 bottom, 1 top
-        if vc >= 0.38 or vt >= 0.97: break
-        aim = aim - V((0, 0, 0.04 * d)); changed = True                     # tilt down: the head rises in the frame
+        vc, vt = world_to_camera_view(scn, cam, chin).y, world_to_camera_view(scn, cam, top).y   # 0 bottom, 1 top
+        if vc >= 0.38: break
+        if vt >= 0.96:                                                      # no room for the hair: back off (QA: hair cut off in 24, 26, 38)
+            q = aim + (p - aim) * 1.06
+            if not SB.clear(aim, q, SB.names(*st["made"])): break           # a wall behind the camera: keep the framing
+            p = q; changed = True
+        else: aim = aim - V((0, 0, 0.04 * d)); changed = True               # tilt down: the head rises in the frame
     bpy.data.objects.remove(cam)
     if changed: st.update(p=p, aim=aim); print(f"REFRAME {sid} chin at {vc:.2f} of the height from the bottom", flush=True)
     return changed
@@ -553,6 +559,8 @@ def main():
             fwd = V((math.sin(yw), -math.cos(yw), 0)); side = V((math.cos(yw), math.sin(yw), 0))
             st.update(p=h + fwd * 1.6 + side * 0.45 + V((0, 0, 0.1)), aim=h + V((0, 0, 0.05)), lens=35, fstop=2.8)
         frame_faces(shot["id"], st)
+        if shot["id"] in FEED_LIFT:   # a face on a TV: tilt down so it sits above the caption (frame_faces only sees real heads)
+            st["aim"] = st["aim"] - V((0, 0, FEED_LIFT[shot["id"]] * (st["aim"] - st["p"]).length))
         if DRY:                                  # RV_DRY=1: only list which shots frame_faces changes
             for o in list(bpy.context.scene.objects):
                 if o.animation_data: o.animation_data_clear()
