@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { CanvasHost } from "./remotion/CanvasHost";
-import { Final, type FinalProps } from "./remotion/Final";
+import { BlenderFinal, Final, type BlenderFinalProps, type FinalProps } from "./remotion/Final";
 
 const frames = (file: { shots: { frames: number }[] }) => file.shots.reduce((n, s) => n + s.frames, 0);
 // placeholder so the composition has something to show in the studio; real videos always pass --props
@@ -29,6 +29,12 @@ export const Root: React.FC = () => (
         const s = props.shots as unknown as { shots: { frames: number }[]; width?: number; height?: number };
         return { durationInFrames: frames(s), width: s.width ?? 720, height: s.height ?? 960 };
       }}
+    />
+    {/* The Blender engine's video: --props=projects/<name>/blender_final.json (written by scripts/blender/render_all.ps1). */}
+    <Composition
+      id="BlenderFinal" component={BlenderFinal} fps={30} width={1080} height={1920} durationInFrames={30}
+      defaultProps={{ frames: "blender/sample", count: 30, captions: [] } as BlenderFinalProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: props.count })}
     />
     {/* Preview sheets. --props=projects/<name>/sheet.json (from scripts/sheet-props.ts) shows your own cast. */}
     {SHEETS.map(([id, program, n, w, h]) => (

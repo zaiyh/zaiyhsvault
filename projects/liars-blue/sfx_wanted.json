@@ -1,0 +1,74 @@
+[
+    {
+        "name":  "goo_squelch",
+        "query":  "slime squelch",
+        "kind":  "oneshot",
+        "min":  0.2,
+        "max":  4,
+        "keep":  1.2
+    },
+    {
+        "name":  "pan_sizzle",
+        "query":  "frying pan sizzle",
+        "kind":  "oneshot",
+        "min":  1,
+        "max":  30,
+        "keep":  3.0
+    },
+    {
+        "name":  "crowd_gasp",
+        "query":  "audience gasp",
+        "kind":  "oneshot",
+        "min":  0.5,
+        "max":  6,
+        "keep":  2.0
+    },
+    {
+        "name":  "radio_tune",
+        "query":  "radio tuning dial",
+        "kind":  "oneshot",
+        "min":  0.5,
+        "max":  10,
+        "keep":  2.5
+    },
+    {
+        "name":  "magic_shimmer",
+        "query":  "magic wand",
+        "kind":  "oneshot",
+        "min":  0.4,
+        "max":  4,
+        "keep":  1.5
+    },
+    {
+        "name":  "cloth_rip",
+        "query":  "cloth rip tear",
+        "kind":  "oneshot",
+        "min":  0.2,
+        "max":  3,
+        "keep":  0.8
+    },
+    {
+        "name":  "button_ping",
+        "query":  "coin drop",
+        "kind":  "oneshot",
+        "min":  0.1,
+        "max":  2,
+        "keep":  0.5
+    },
+    {
+        "name":  "room_tone",
+        "query":  "quiet room ambience",
+        "kind":  "loop",
+        "min":  10,
+        "max":  120,
+        "keep":  30
+    },
+    {
+        "name":  "school_hall",
+        "query":  "classroom children ambience",
+        "kind":  "loop",
+        "min":  10,
+        "max":  120,
+        "keep":  30
+    }
+]

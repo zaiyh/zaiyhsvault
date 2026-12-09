@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#16161a"/>
+<text x="16" y="32" fill="#f0e6d0" font-size="22" font-weight="bold">Grandma Blueberry: colour script</text>
+<text x="16" y="91.0" fill="#e8e8e8" font-size="17">Act 1 · The town, by day</text>
+<rect x="400.0" y="56" width="150.8" height="58" rx="6" fill="#c9a98a"/>
+<rect x="556.8" y="56" width="150.8" height="58" rx="6" fill="#a9b2a6"/>
+<rect x="713.6" y="56" width="150.8" height="58" rx="6" fill="#c7a3a0"/>
+<rect x="870.4" y="56" width="150.8" height="58" rx="6" fill="#d2bf95"/>
+<rect x="1027.2" y="56" width="150.8" height="58" rx="6" fill="#efe3c8"/>
+<text x="16" y="161.0" fill="#e8e8e8" font-size="17">Act 1 · Grandma&#x27;s house, by day</text>
+<rect x="400.0" y="126" width="190.0" height="58" rx="6" fill="#f2b866"/>
+<rect x="596.0" y="126" width="190.0" height="58" rx="6" fill="#8a5a3a"/>
+<rect x="792.0" y="126" width="190.0" height="58" rx="6" fill="#c99a4a"/>
+<rect x="988.0" y="126" width="190.0" height="58" rx="6" fill="#c98f86"/>
+<text x="16" y="231.0" fill="#e8e8e8" font-size="17">Act 1 · Six o&#x27;clock</text>
+<rect x="400.0" y="196" width="386.0" height="58" rx="6" fill="#f2b866"/>
+<rect x="792.0" y="196" width="386.0" height="58" rx="6" fill="#2f5cff"/>
+<text x="16" y="301.0" fill="#e8e8e8" font-size="17">Act 2 · The school</text>
+<rect x="400.0" y="266" width="255.3" height="58" rx="6" fill="#cfd9b8"/>
+<rect x="661.3" y="266" width="255.3" height="58" rx="6" fill="#f3e6c2"/>
+<rect x="922.7" y="266" width="255.3" height="58" rx="6" fill="#9c6b43"/>
+<text x="16" y="371.0" fill="#e8e8e8" font-size="17">Act 2 · Night town</text>
+<rect x="400.0" y="336" width="190.0" height="58" rx="6" fill="#3b2f5e"/>
+<rect x="596.0" y="336" width="190.0" height="58" rx="6" fill="#241d3a"/>
+<rect x="792.0" y="336" width="190.0" height="58" rx="6" fill="#ffcc6a"/>
+<rect x="988.0" y="336" width="190.0" height="58" rx="6" fill="#9fc0ff"/>
+<text x="16" y="441.0" fill="#e8e8e8" font-size="17">Act 3 · The assembly and the reveal</text>
+<rect x="400.0" y="406" width="255.3" height="58" rx="6" fill="#a8ad9a"/>
+<rect x="661.3" y="406" width="255.3" height="58" rx="6" fill="#2f5cff"/>
+<rect x="922.7" y="406" width="255.3" height="58" rx="6" fill="#5fd0ff"/>
+<text x="16" y="511.0" fill="#e8e8e8" font-size="17">Act 3 · The mayor&#x27;s office</text>
+<rect x="400.0" y="476" width="255.3" height="58" rx="6" fill="#14204a"/>
+<rect x="661.3" y="476" width="255.3" height="58" rx="6" fill="#dfe8ff"/>
+<rect x="922.7" y="476" width="255.3" height="58" rx="6" fill="#ffb36b"/>
+<text x="16" y="581.0" fill="#e8e8e8" font-size="17">Act 4 · The debate (golden hour)</text>
+<rect x="400.0" y="546" width="255.3" height="58" rx="6" fill="#ffb45c"/>
+<rect x="661.3" y="546" width="255.3" height="58" rx="6" fill="#e07a3a"/>
+<rect x="922.7" y="546" width="255.3" height="58" rx="6" fill="#1b3cff"/>
+<text x="16" y="651.0" fill="#e8e8e8" font-size="17">Act 4 · The coda</text>
+<rect x="400.0" y="616" width="255.3" height="58" rx="6" fill="#f6c08a"/>
+<rect x="661.3" y="616" width="255.3" height="58" rx="6" fill="#e9a3a0"/>
+<rect x="922.7" y="616" width="255.3" height="58" rx="6" fill="#ffcf7a"/>
+</svg>

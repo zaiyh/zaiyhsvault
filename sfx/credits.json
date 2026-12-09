@@ -902,5 +902,104 @@
   "kind": "loop",
   "seconds": 30.0,
   "check": "loudness spread 2.7 dB"
+ },
+ "goo_squelch": {
+  "title": "Slime 27.wav",
+  "creator": "Archos",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Archos/sounds/433840",
+  "source": "freesound",
+  "query": "slime squelch",
+  "kind": "oneshot",
+  "seconds": 0.77,
+  "check": "event stands 47 dB above the quiet parts, at 0.09 s"
+ },
+ "pan_sizzle": {
+  "title": "BACON FRYING SIZZLE POP.wav",
+  "creator": "applauseav",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/applauseav/sounds/239639",
+  "source": "freesound",
+  "query": "frying pan sizzle",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 24 dB above the quiet parts, at 0.00 s"
+ },
+ "crowd_gasp": {
+  "title": "Gasp 4.wav",
+  "creator": "jayfrosting",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jayfrosting/sounds/333396",
+  "source": "freesound",
+  "query": "audience gasp",
+  "kind": "oneshot",
+  "seconds": 0.95,
+  "check": "event stands 35 dB above the quiet parts, at 0.09 s"
+ },
+ "radio_tune": {
+  "title": "AM Tuning.wav",
+  "creator": "NobodyYouKnowOf",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NobodyYouKnowOf/sounds/261873",
+  "source": "freesound",
+  "query": "radio tuning dial",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 35 dB above the quiet parts, at 1.23 s"
+ },
+ "cloth_rip": {
+  "title": "Short Ripping Sound",
+  "creator": "Kodack",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kodack/sounds/256307",
+  "source": "freesound",
+  "query": "cloth rip tear",
+  "kind": "oneshot",
+  "seconds": 0.8,
+  "check": "event stands 71 dB above the quiet parts, at 0.37 s"
+ },
+ "room_tone": {
+  "title": "Quiet Neighborhood Ambience (light wind, no people)",
+  "creator": "ahriik",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ahriik/sounds/481964",
+  "source": "freesound",
+  "query": "quiet room ambience",
+  "kind": "loop",
+  "seconds": 26.03,
+  "check": "loudness spread 1.0 dB"
+ },
+ "school_hall": {
+  "title": "AMB COLEGIO Y PAJAROS.wav",
+  "creator": "nickmed401",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/nickmed401/sounds/426479",
+  "source": "freesound",
+  "query": "classroom children ambience",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.5 dB"
+ },
+ "button_ping": {
+  "title": "Coin dropped on table 3",
+  "creator": "HoseNoseSounds",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/HoseNoseSounds/sounds/510732",
+  "source": "freesound",
+  "query": "coin drop",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "check": "event stands 53 dB above the quiet parts, at 0.52 s"
+ },
+ "magic_shimmer": {
+  "title": "Magic spell (small positive)",
+  "creator": "Nakhas",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Nakhas/sounds/506939",
+  "source": "freesound",
+  "query": "magic wand",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 61 dB above the quiet parts, at 0.41 s"
  }
 }

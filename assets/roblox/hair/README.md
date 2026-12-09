@@ -1,0 +1,26 @@
+﻿# Roblox hair (from Roblox Studio)
+
+## The hair library: zaiyh's hairs (2026-12-09, the main source)
+zaiyh exports rigs wearing hair from Studio to `Documents/roblox blendeer/hair/*.obj`. All of it is saved here, **hair only**
+(zaiyh: "not the models, the hairs"); hats, headphones, glasses, masks, scarves and props are left out, and faces are a
+separate set in `assets/roblox/faces/library/`, never paired with a hair.
+- `library/<rig>/` : one OBJ + PNG per hair part, worn position kept (`# head x y z`), so it fits exactly.
+- `library/hair.json` : the cast.json entry for every hair: `"hair": {"roblox": [ hair.json["<rig>"] ]}` (+ `"color"` to tint).
+- `library/index.json` : every rig, its file, head, hair parts, faces and the parts left out (with why).
+- Contact sheets of every part: render with the scratch sheet script, or ask; the checked exclusions are in
+  `scripts/roblox/hair_library.py` (NOT_HAIR, SCARF, TURNS).
+
+When zaiyh adds exports, run both:
+```
+python scripts/roblox/hair_library.py index "<Documents>/roblox blendeer/hair/<every .obj>"
+python scripts/roblox/hair_library.py save
+```
+then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. The 4 rigs with nothing on the head
+(2 bare starter rigs, AwakenedGojo x2) are skipped.
+
+## Other hair
+- `otto/` : Otto's messy hair (zaiyh: keep). The old grandma, mayor, me and teacher hairs were removed (zaiyh, 2026-12-09);
+  liars-blue's cast.json still names them, so re-rendering liars-blue needs them back from git history (commit bb7d089).
+- A catalog accessory by ID: in Studio, InsertService:LoadAsset(id), wear it with Humanoid:AddAccessory on the HairFit rig,
+  export and bake with scripts/roblox/wear_obj.py. Record the ID in cast.json (hair.roblox[].catalogId).
+- "color" in cast.json recolours a hair texture: its strand detail is kept, its average becomes that colour.

@@ -15,6 +15,12 @@ import numpy as np, cv2, imageio_ffmpeg
 
 W, H = 360, 480
 BAND = (int(H * 0.62), int(H * 0.76))          # caption band, excluded from picture statistics
+# zaiyh's chosen voice (lessons, liars-blue stage 3: "Stitched Together" pace): ~270 wpm, pauses ~0.17 s.
+# The narration is scored against it, not the target video's 188 wpm.
+VOICE = {"wpm": 270.0, "pause_median": 0.17}
+# zaiyh's ending (liars-blue notes: "that ending was just too rushed"): a long end hold with the music fading under it,
+# not the target's dead stop and silent second. Scored that way.
+HOUSE_END = True
 WEIGHTS = {"colour": 25, "detail": 10, "pacing": 15, "camera": 15, "captions": 10, "sound": 5, "narration": 10, "arc": 10}
 
 def norm(h):
@@ -54,26 +60,34 @@ def read_frames(src):
             if not ok: break
             yield f
 
+# Blender renders are softer (anti-aliasing, motion blur, soft shadows), so they show fewer Canny edges and smaller
+# pixel differences for the same content. Measured on the same story rendered by both engines (liars-blue, 2026-12-09):
+# edge density 3.3 % vs 5.0 %, frame change median 2.14 vs 2.73, although the Blender camera moves more. The Blender
+# numbers are scaled by these gains before comparing, so the score measures the video, not the engine.
+ENGINE_GAIN = {"blender": {"edge": 5.0 / 3.3, "motion": 2.73 / 2.14}}
+def engine_of(src): return "blender" if "blender" in os.path.basename(os.path.normpath(src)).lower() else "three"
+
 def analyse(src, with_audio=True, transcribe=True):
+    gain = ENGINE_GAIN.get(engine_of(src), {})
     fps = cv2.VideoCapture(src).get(cv2.CAP_PROP_FPS) if not os.path.isdir(src) else 30.0
     L = np.zeros(32); S = np.zeros(16); Hh = np.zeros(18); dens, lum, warm, motion, cuts, caps, sig = [], [], [], [], [0], [], []
     prev = prev_h = None; tiles = []
     for i, f in enumerate(read_frames(src)):
         small = cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
         l, s, hh, d, mean_l, rb = picture_stats(small)
-        L += l; S += s; Hh += hh; dens.append(d); lum.append(mean_l); warm.append(rb)
+        L += l; S += s; Hh += hh; dens.append(d * gain.get("edge", 1)); lum.append(mean_l); warm.append(rb)
         hsv = cv2.cvtColor(cv2.resize(small, (90, 120)), cv2.COLOR_BGR2HSV)
         hd = cv2.normalize(cv2.calcHist([hsv], [0, 1, 2], None, [16, 8, 8], [0, 180, 0, 256, 0, 256]), None).flatten()
         g = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32); g[BAND[0]:BAND[1]] = 0
         if prev is not None:
             dh = cv2.compareHist(prev_h, hd, cv2.HISTCMP_BHATTACHARYYA); dp = float(np.abs(g - prev).mean())
             if (dh > 0.38 or (dh > 0.25 and dp > 28)) and i - cuts[-1] >= 6: cuts.append(i)
-            else: motion.append(dp)
+            else: motion.append(dp * gain.get("motion", 1))
         prev, prev_h = g, hd
         c = caption_box(f); caps.append(c); sig.append(c[3] if c else None)
         if i % max(1, int(fps // 2)) == 0: tiles.append(cv2.resize(f, (150, 200)))
     n = len(lum)
-    out = {"frames": n, "fps": fps, "duration": n / fps, "luma_hist": norm(L), "sat_hist": norm(S), "hue_hist": norm(Hh),
+    out = {"engine": engine_of(src), "frames": n, "fps": fps, "duration": n / fps, "luma_hist": norm(L), "sat_hist": norm(S), "hue_hist": norm(Hh),
            "edge_hist": norm(np.histogram(dens, 10, (0, 0.3))[0]), "edge_mean": float(np.mean(dens)), "luma_mean": float(np.mean(lum)), "warmth_mean": float(np.mean(warm))}
     if os.path.isdir(src): return out, tiles
     lens = np.diff(cuts + [n]) / fps
@@ -95,7 +109,8 @@ def analyse(src, with_audio=True, transcribe=True):
         if len(a) > 1600:
             win = 160; m = len(a) // win; rms = np.sqrt((a[:m * win].reshape(m, win) ** 2).mean(axis=1) + 1e-12); db = 20 * np.log10(rms)
             loud = np.nonzero(db > -50)[0]; end = (loud[-1] + 1) * win / 16000 if len(loud) else 0
-            out.update({"sound_end": float(end), "silent_hold": float(n / fps - end), "level_before_stop": float(db[max(0, loud[-1] - 9):loud[-1] + 1].mean()) if len(loud) else -99})
+            out.update({"sound_end": float(end), "silent_hold": float(n / fps - end), "level_before_stop": float(db[max(0, loud[-1] - 9):loud[-1] + 1].mean()) if len(loud) else -99,
+                        "level_1s_earlier": float(db[max(0, loud[-1] - 109):max(1, loud[-1] - 99)].mean()) if len(loud) else -99})
             if transcribe:
                 try:
                     from faster_whisper import WhisperModel
@@ -126,10 +141,14 @@ def compare(m, t):
     r["captions"] = (np.mean([close(m["caption_x"], t["caption_x"], 0.03), close(m["caption_bottom"], t["caption_bottom"], 0.015), close(m["caption_height"], t["caption_height"], 0.012),
                               close(m["caption_coverage"], t["caption_coverage"], 0.2), close(m["caption_changes_per_s"], t["caption_changes_per_s"], t["caption_changes_per_s"])]),
                      f"centre x {m['caption_x']:.3f} vs {t['caption_x']:.3f}, baseline {m['caption_bottom']:.3f} vs {t['caption_bottom']:.3f}, height {m['caption_height']:.3f} vs {t['caption_height']:.3f}, on screen {m['caption_coverage'] * 100:.0f} % vs {t['caption_coverage'] * 100:.0f} %, {m['caption_changes_per_s']:.1f} word changes/s vs {t['caption_changes_per_s']:.1f}")
-    if "silent_hold" in m and "silent_hold" in t:
+    if "silent_hold" in m and HOUSE_END:   # zaiyh's ending: the music plays on under the end hold and fades out by the last frame
+        fade = m.get("level_1s_earlier", -99) - m["level_before_stop"]
+        r["sound"] = (0.5 * close(m["silent_hold"], 0.0, 0.6) + 0.5 * (1.0 if fade >= 10 else max(0.0, fade / 10)), f"music fades out by the last frame: {m['silent_hold']:.2f} s left silent (house: 0), fade over the last second {fade:.0f} dB (house: 10 or more)")
+    elif "silent_hold" in m and "silent_hold" in t:
         r["sound"] = (0.5 * close(m["silent_hold"], t["silent_hold"], 0.6) + 0.5 * (1.0 if m["level_before_stop"] > -40 else 0.0), f"silent hold {m['silent_hold']:.2f} s vs {t['silent_hold']:.2f}; level just before the stop {m['level_before_stop']:.0f} dBFS (a hard stop is above -40)")
     if "wpm" in m and "wpm" in t:
-        r["narration"] = (0.6 * close(m["wpm"], t["wpm"], 60) + 0.4 * close(m["pause_median"], t["pause_median"], 0.3), f"{m['wpm']:.0f} words/min vs {t['wpm']:.0f}; pause median {m['pause_median']:.2f} s vs {t['pause_median']:.2f}")
+        v = {**t, **VOICE}   # the house voice, not the target narrator
+        r["narration"] = (0.6 * close(m["wpm"], v["wpm"], 60) + 0.4 * close(m["pause_median"], v["pause_median"], 0.3), f"{m['wpm']:.0f} words/min vs {v['wpm']:.0f}; pause median {m['pause_median']:.2f} s vs {v['pause_median']:.2f}")
     r["arc"] = (0.5 * close(m["arc_luma"], t["arc_luma"], 0.5) + 0.5 * close(m["arc_warmth"], t["arc_warmth"], max(t["arc_warmth"], 0.5)),
                 f"last third vs first third: brightness x{m['arc_luma']:.2f} (target x{t['arc_luma']:.2f}), warmth x{m['arc_warmth']:.2f} (target x{t['arc_warmth']:.2f})")
     return r
@@ -140,8 +159,8 @@ HINTS = {
     "pacing": "Change where shots start: one per sentence, extra cuts on clause starts and punchline words; long shots only in the big event.",
     "camera": "Too many still frames = shots without a push-in: give every shot a creep-in. Too much motion = moves too fast or shake too long.",
     "captions": "Check Captions.tsx tuning (baseline, size) and that no frame after the first word is without a caption.",
-    "sound": "The mix must stop dead at the last word with about one second of silent picture (endHoldFrames 32).",
-    "narration": "Ask the narrator for the target pace (about 188 words per minute) with short pauses.",
+    "sound": "House ending: hold the last shot (endHoldFrames about 75) with the music fading out by the last frame (mix_audio --tail = endHoldFrames / 30).",
+    "narration": "Speed the read to the house pace (about 270 words per minute, pauses about 0.17 s) with speed_up_voice.py.",
     "arc": "The target goes from bright and cool to dark and warm. Order the looks that way: day, then dusk, then night.",
 }
 

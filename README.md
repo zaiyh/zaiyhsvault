@@ -1,6 +1,6 @@
 # zaiyh's vault: blocky story studio
 
-Private backup of the blocky story studio: a code-only pipeline (Three.js + Remotion, TypeScript, with Python helper scripts) that renders narrated blocky-avatar story shorts.
+Private backup of the blocky story studio: a code-only pipeline (Blender with Roblox R6 characters as the main engine, Remotion for captions and sound, the older Three.js engine as a fallback, with Python helper scripts) that renders narrated blocky-avatar story shorts.
 
 ## Layout
 - `src/` engine: avatars (outfits, hair, faces, gear, jewelry, crowds), sets, looks/lighting, VFX, camera, post.

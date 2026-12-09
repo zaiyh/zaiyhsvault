@@ -632,7 +632,16 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =
   tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
-    g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
+    const bl = opts?.blue;
+    g.fillStyle = bl?.a ? "#" + new THREE.Color(skin).lerp(new THREE.Color(bl.c), bl.a).getHexString() : skin; g.fillRect(0, 0, 1024, 512);
+    // blue patches (liars-blue): soft spots on the nose (front) and the ears (the sides, +-90 degrees)
+    const spot = (x: number, y: number, rx: number, ry: number, k: number) => {
+      if (k <= 0) return;
+      const c = new THREE.Color(bl!.c), rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rx); gr.addColorStop(0, `rgba(${rgb},${k})`); gr.addColorStop(0.65, `rgba(${rgb},${k})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y); g.fillStyle = gr; g.fillRect(x - rx, y - rx, rx * 2, rx * 2); g.restore();
+    };
+    if (bl) { spot(512, 285, 70, 60, bl.n); spot(256, 255, 62, 85, bl.e); spot(768, 255, 62, 85, bl.e); }
     // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin
     for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(70,30,22,${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
     const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, "rgba(60,25,18,0.34)"); top.addColorStop(1, "rgba(60,25,18,0)"); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);

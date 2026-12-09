@@ -9,13 +9,16 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
   Its references are in `skills/blocky-3d-story-video/references/`.
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-  Current video: `projects/gnomes` ("Don't Wake The Garden Gnomes"), stages 1-6 done (sounds mixed, see notes.md);
-  rendered and reviewed (final 69.0, lab/reports/gnomes.md); done unless zaiyh asks for changes.
+  Last video: `projects/liars-blue` ("Liars Turn Blue Here"), finished and approved by zaiyh 2026-12-09 (out/liars-blue_blender.mp4).
+  Current video: `projects/royals` ("Don't Outshine The Royals"), script at stage 2 (see its notes.md); a Blender fight test comes first.
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
 
 ## Rules from zaiyh
 - Every change to a script, rule, lesson or note is committed and pushed here AND saved in Graphify with `remember`.
 - Save work to this vault, not elsewhere on the PC; sound files must not fill the PC's storage.
-- Render on the PC only, never online (zaiyh, 2026-12-09; planning to make Blender the main engine).
+- Render on the PC only, never online (zaiyh, 2026-12-09; replaces "render online first").
+- **Blender is the main engine** (zaiyh, 2026-12-09: "the new engine I made should be Blender", merged to main the same day).
+  Blender renderer: `scripts/blender/` (storyboard.py, render_video.py, world/ sets and the R6 cast in world/r6.py).
+  The Three.js engine (`src/`) is the old engine: use it only if zaiyh asks.
 - Keep usage low (see "Keeping usage low" in the skill): quiet logs to `out/logs/`, few and half-size images.

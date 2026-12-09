@@ -11,6 +11,7 @@ const shake = z.object({
   mode: z.enum(["alt", "random"]).optional(), decay: z.number().optional(), bursts: z.number().optional(),
 }).strict();
 
+const nk = z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional();
 export const actorSpec = z.object({
   /** key in the cast file */
   character: z.string(),
@@ -105,6 +106,9 @@ export const actorSpec = z.object({
   pitch: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
   /** roll around the character's own facing axis in degrees, pivoting at the feet (180 = upside down: add lift). Keys allowed */
   roll: z.union([z.number(), z.array(z.object({ f: z.number(), v: z.number() }).strict())]).optional(),
+  /** skin turning blue (added 2026-12-08, liars-blue), each part 0..1 (keys allowed): nose = a patch on the nose, ears = patches
+   *  on both sides of the head, face = the whole head, arms = the skin of arms, hands and legs. color = the blue (#4a7ae0) */
+  blue: z.object({ nose: nk, ears: nk, face: nk, arms: nk, color: z.string().optional() }).strict().optional(),
 }).strict();
 
 export const shotSpec = z.object({

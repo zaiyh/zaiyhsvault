@@ -7,6 +7,72 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Blender is the main style (zaiyh, 2026-12-09).** Every new video is made in the Blender engine (SKILL.md "Engine",
+scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
+the old engine's fields still apply where Blender reads the same story.json.
+
+**Engagement through the whole video (zaiyh, 2026-12-09: "our hooks are pretty good, but we need to work on engagement
+throughout").** Before writing a script (stage 2), read lab/story-old-souls.md and apply its 10 rules: the rule personal
+within 20 s; a loved person at the centre of the problem; a twist about who the narrator is; a deadline; confrontation,
+false resolution, then the antagonist strikes again; win with a planted thing; a doubted witness proven right; no 12 s
+stretch without a turn; fragments at peaks; a cold one-sentence last line. Show the turn-by-turn timeline with the script.
+
+**A living world, not a set (zaiyh, 2026-12-09: "it felt alive, like a world. Ours just feels like a set").** Before
+stage 4 sets and the stage 5 storyboard, read lab/world-old-souls.md and apply its 9 rules: 10+ places in 2 minutes (3-5
+full sets plus one-shot vignettes), an exterior with a sign for each new place, the rule shown on strangers first,
+readable story props, a different light and time of day per place, depth in every frame, extras doing jobs, visible
+effects for the rule, recurring landmarks. List the places in the beat table and show them with the cast sheet.
+
+**Real Roblox clothing, not painted (zaiyh, 2026-12-09: "the realistic clothing look ... instead of the plain look").**
+At stage 4 dress every character in catalog Shirts and Pants (templates with folds and fabric): `outfit.shirtTemplate` /
+`pantsTemplate` in cast.json, how-to in assets/roblox/clothing/README.md. Pick clothes that tell who they are (a suit,
+a uniform, a knit sweater, work clothes); downloads need zaiyh's OK. Painted clothes only as a fallback.
+
+**Bigger heads, the reference's proportions (zaiyh, 2026-12-09: "our bodies are too big").** Measured on old souls: the
+same classic R6 body, but the head is about 0.7-0.75 of the torso's width (ours was 0.55). Every new cast.json
+character gets `"build": "story"` (r6.BUILDS: head x1.15, body unchanged; zaiyh picked 1.15, 1.35 was "too big").
+Clothes are matte. **Clothing is made per video (zaiyh, 2026-12-09: "no need to make any new clothing, just make them
+per video"):** no clothing library ahead of time; at stage 4 each character's outfit is picked or drawn for that story
+(catalog, zaiyh's sheets, or scripts/roblox/make_clothing.py) into assets/roblox/clothing/<project>/. Test: out/blender/body_outfits_test.png.
+
+**One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
+made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
+video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).
+
+**Every video gets brand-new sets (zaiyh, 2026-12-09).** Build new Blender world scripts at stage 4 for every set the
+story uses; never reuse an earlier video's room. Helpers and props may be reused (SKILL.md stage 4).
+
+From liars-blue QA (2026-12-09, final 57.7 with the Blender calibration: measured 58.0, visual 57; lab/reports/liars-blue.md; zaiyh: "love it"):
+- **End on silence:** the music tail ran to the last frame (sound 0/5). Cut music at the last word, hold ~1 s silent.
+- **Blender colour arc:** open bright and cool, end darker and warmer (arc x0.89 vs x0.74); golden hour for a finale outdoors.
+- **Eye-level seated close-ups:** Grandma was shot from below with the ceiling lamp dominating (1, 7, 8, 23, 28, 40, 64).
+- **Chin above 62 % in Blender close-ups too:** captions crossed chins in 3, 37, 49.
+- **"Blue" must contrast with the outfit:** Grandma's lavender sweater hid her blue skin. Narration 251 wpm is the
+  deliberate voice rule below, not a fault.
+
+From liars-blue stage 6 (zaiyh, 2026-12-09): **camera work at the level of the "old souls" reference** for every Blender
+render. Read lab/camera-old-souls.md; the renderer (scripts/blender/render_video.py `plan()`) builds it in: a real 3D
+move on every shot ending on the approved framing, fast-then-settle dollies, orbits with Dutch roll in the tense act,
+crane on wides, pull-backs on quiet beats (~1 in 8), whip-ins with motion blur. Our v1 moved like a 2D push (speed 4.8
+vs 6.4, 1 pull-back vs 18).
+
+From liars-blue (zaiyh, 2026-12-09): **show the world, and build what the script names in detail.** 65 of 83 shots were
+close-ups, so the places never read. render_video.py `plan()` now opens every new place (shot >= 0.9 s) on the whole
+set, high and wide, gliding down onto the framing (`establish`); every third close-up is environmental (lens x0.6, f/8);
+focus is deeper everywhere (f-stop x1.6). Anything the script shows happening (a person turning into a blueberry) is
+modelled properly in Blender, not hinted with a primitive: scripts/blender/world/berry.py (lumpy skin, waxy bloom,
+crown crater, sepals, burst of buttons and scraps). The renderer had silently skipped story.json's `blueberry` object.
+
+From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
+- Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
+  now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`
+  for a raw read of about 153 wpm (choose the speed so the printed wpm is about 270; keep = 0.17 x speed).
+- A reveal can stay slower (zaiyh, liars-blue: "move slower on the reveal"): `scripts/slow_section.py` with the reveal's
+  word range at speed / 1.25 and pauses 0.4 x that speed (liars-blue: 183 wpm in the reveal).
+- Then `scripts/pitch_voice.py narration_natural.wav narration.wav` (+4 semitones, -1 dB so the shift cannot clip; zaiyh
+  picked +4 over natural and +2). Timing is unchanged, so words.json stays valid. voice_check targets 270 / 0.17 now.
+- This replaces the 1.12 / 0.18 (about 200 wpm) rule from mirror below. 450 words now run about 1:45, not 2:15.
+
 From gnomes (2026-12-07, final 69.0: measured 68.1, visual 71; lab/reports/gnomes.md):
 - **Whips smear the picture:** sampled frames mid-whip were full blurs ("the mayor sang", "her name is"). Use `whip` only
   on real reveals, smaller (about 3 instead of 4-5), and look at one mid-whip frame per whip.
@@ -203,7 +269,7 @@ FINAL = v2, approved by zaiyh ("I love it. Looks great."); render in renders/kni
 **Start every short from `lab/TEMPLATE.md`** (zaiyh, 2026-12-04: Cars v2 and Mirror draft 16 are the template for every new short).
 
 From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this template for the next ones"):
-- **Pace is the template now: about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
+- **(Pace replaced 2026-12-08 by the 270 wpm default at the top; the cut every ~1.5 s still holds.) Pace was about 200 words a minute and a cut every ~1.5 s.** Run `scripts/speed_up_voice.py
   narration.wav words.json out.wav out_words.json 1.12 0.18` on every voice-over (pauses capped at 0.18 s, longer
   after key short lines, read 1.12x with pitch kept; it re-times words.json so nothing needs re-aligning). Split any
   two-sentence shot into two angles (a reaction close-up, an over-the-shoulder, a tighter push). Mirror went 63 s to
@@ -288,18 +354,18 @@ From "rain-liars" (2026-11-20, final 74.4: measured 82.7, visual 55):
   (`--frames=a-b`, then rename to three-digit numbers); frame files from short ranges get two-digit names.
 
 Earlier:
-- **Scenes are too still.** Both test videos measured a frame-to-frame change of 1.3–1.7 against the target's 9.6
-  (QA category "camera", 48–49 of 100). In `story.json`: push in 15–25 % on every shot instead of 8–15 %; use more
+- **Scenes are too still.** Both test videos measured a frame-to-frame change of 1.3â€“1.7 against the target's 9.6
+  (QA category "camera", 48â€“49 of 100). In `story.json`: push in 15â€“25 % on every shot instead of 8â€“15 %; use more
   whip-ins on new subjects; put a crowd, a moving effect (embers, flames, fireballs, rain) or a second gesture in
   every shot longer than 1.5 s.
-- **Frames are too empty.** Edge density 6–9 % against the target's 13.6 % (category "detail", 50–56). Stage shots with
+- **Frames are too empty.** Edge density 6â€“9 % against the target's 13.6 % (category "detail", 50â€“56). Stage shots with
   crowds, props and textured walls behind the subject; avoid framings that are mostly plain ground or sky.
-- **Night shots run too warm.** Warmth in the last third was 2.8–3.0 times the first third; the target's is 1.7
-  (category "arc", 51–66). For night shots add `lookOverrides` with a less saturated key light
+- **Night shots run too warm.** Warmth in the last third was 2.8â€“3.0 times the first third; the target's is 1.7
+  (category "arc", 51â€“66). For night shots add `lookOverrides` with a less saturated key light
   (`"color": "#ffd8c0"`) or a lower `post.grade.gain` red, and check the storyboard's colour score.
 - **Cut more often.** By this tool's detector the target has 40 cuts per minute and a mean shot of 1.46 s. One shot
   per sentence is the minimum; add cuts on clause starts and punchline words.
-- **Pauses.** The stand-in voice left a median pause of 0.56–0.58 s; the target's is 0.36 s. Ask the narrator to keep
+- **Pauses.** The stand-in voice left a median pause of 0.56â€“0.58 s; the target's is 0.36 s. Ask the narrator to keep
   the gaps between sentences short.
 
 ## Built in
@@ -386,6 +452,18 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - The ship's wheel: the helmsman stands beside it at (-15.1, 1.45) facing -z (x -17 is inside the mizzen mast).
 - Check close-ups against the facing direction: a camera must sit on the side the actor looks towards, or you film the back of the head. The `cower` clip hides the face.
 - Ships moving on keys must turn so the bow points along the path (heading = (cos ry, -sin ry)), or they slide sideways.
+
+## Built in (liars-blue, stage 4 engine work, 2026-12-08)
+- **Actor `blue`** {nose, ears, face, arms: number or keys 0..1, color}: skin turns blue by part (head texture patches,
+  limb textures swapped; tenths, so fades stay cheap). Use it instead of cutting to a `_blue` cast variant mid-shot.
+- **Effect `tv`** (src/engine/vfx/tv.ts): old box TVs with a live screen. A second camera films a `studio` far off the set
+  (default x 400); put the speaker there as a normal actor with `talk` and every TV shows him live. Also: the blue drop
+  (back sticker + screen corner, `drop: false` for none), `open` keys 0-3 (screws, panel, hatch), `inside` (glowing goo tub
+  with a taped, readable list; its light spills on whoever stands behind the TV), `offAt` (CRT collapse), `bow`, `stand`.
+  A close-up of the list: camera about 0.9 studs from it, fov 35; names default in DEFAULT_NAMES.
+- **Objects** screwdriver (spins about its shaft), tapeRecorder, plug, radio, drawing, podium, townBanner, blueberry.
+- Checked: concurrency 1 and 4 give byte-identical frames for all of it.
+- **Sets** `parlour` (chairAt), `mayorOffice`, `townSquare` (officeLit, tvGlow, stage); classroom `board` lines.
 
 ## Built in (gnomes, stage 5, 2026-12-07)
 - **Lawns need 3D detail** (storyboard detail 40 -> 47): a grass texture blurs to flat green at camera distance. New sets
@@ -543,3 +621,13 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
   projected onto the scalp (`to_scalp`), not just pushed out; combed or braided clumps need depth about 0.2-0.5.
 - **Crowds keep simple hair (zaiyh, 2026-12-08):** "keep the crowd's hair blocky": crowds do not get the Blender strands;
   they keep the engine's light crowd hair (crowdHairGeometry), so crowd scenes stay fast.
+- **Mix must not crackle** (zaiyh, liars-blue: 'less clippy'): mix_audio.py uses a look-ahead limiter on the effects
+  bus and the master (no tanh waveshaping), and fades every one-shot 3 ms in / 25 ms out. Music dead-stops: 0.1 s, not 0.02.
+- **Let the ending breathe** (zaiyh, liars-blue: 'that ending was just too rushed'): a fast voice (250+ wpm) leaves the
+  payoff beats under 0.5 s. Add pauses with scripts/add_pauses.py around the last reveal and before the closing line,
+  hold the last shot about 2.5 s (end_hold=75) with the music fading under it (mix_audio --tail = end_hold / 30).
+
+## Blender sets stay Roblox-blocky
+The films are Roblox-style. Blender sets use wkit.BLOXY (on): every prop is block-built in scripts/blender/world/bloxy.py (front faces -y; left-wall props rot 90, right-wall -90), and library textures become flat plastic colours with a faint overlay. The overall theme is blocky (buildings, furniture, big story props like the TV), but small detailed props may look realistic, as in the reference: pass real=True to model() (tea set, lamps, tools, clocks, the radio). Add a bloxy builder for any new large prop.
+Match the reference video's look (old-souls reference): textures visible but clean (overlay 0.65), warm amber interiors that are dark in the corners (low fill, practical lamps carry the light, darker ceiling), a soft blurred background (camera fstop 2.8 focused on the aim), glow around lamps and screens (compositor bloom), AgX Punchy grade, rooms crammed with props.
+

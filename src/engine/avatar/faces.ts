@@ -25,6 +25,8 @@ export type FaceFeatures = {
 export type FaceOpts = {
   mouth?: Mouth; blink?: boolean; look?: [number, number]; phase?: number; fx?: Overlay[]; wink?: boolean;
   eyes?: Eyes; forceMouth?: Mouth; feat?: FaceFeatures;
+  /** skin turning blue (liars-blue): n = nose patch, e = ear patches, a = all of the head, 0..1 each; c = the blue */
+  blue?: { n: number; e: number; a: number; c: string };
 };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag", "cry", "tongue", "cat", "bite"]; // too specific to be replaced by a talking mouth
 const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots", "wide", "teary", "sleepy"];

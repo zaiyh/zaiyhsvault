@@ -1,4 +1,4 @@
-// Background pack (2026-12-03, for new projects): eight everyday sets built in the blocky style, each fully dressed.
+﻿// Background pack (2026-12-03, for new projects): eight everyday sets built in the blocky style, each fully dressed.
 //   classroom, bedroom, livingRoom, library            (interiors: back wall at -Z, walls left and right, open toward +Z)
 //   forestPath, beach, cityStreet, park                 (exteriors: open sky; the far scenery sits at -Z)
 // Every set keeps a clear floor around the origin (about 7 studs each way) for the actors, so nobody stands inside a prop.
@@ -9,7 +9,9 @@ import { makeRng, type Rng } from "../tex/pocRng";
 export type ModernParams = { night?: boolean; seed?: number; wall?: string; floor?: string; accent?: string; market?: boolean;
   /** livingRoom only (added 2026-12-04, "mirror"): sofa false drops the sofa; stairs true builds a staircase along the
    *  back wall where the sofa was (and drops the back-wall window, which the landing would cover) */
-  sofa?: boolean; stairs?: boolean };
+  sofa?: boolean; stairs?: boolean;
+  /** classroom only (liars-blue): the chalkboard's lines of text instead of the default sums */
+  board?: string[] };
 
 // ---------------------------------------------------------------- small kit
 const M = (color: string, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
@@ -182,6 +184,7 @@ export const buildClassroom = (scene: THREE.Scene, p: ModernParams) => {
   const board = canvas(512, 200, (g) => {
     g.fillStyle = "#2a4a3a"; g.fillRect(0, 0, 512, 200); g.fillStyle = "rgba(255,255,255,0.05)"; for (let i = 0; i < 30; i++) g.fillRect(i * 17 % 512, (i * 31) % 200, 60, 8);
     g.strokeStyle = "rgba(240,240,230,0.85)"; g.fillStyle = "rgba(240,240,230,0.9)"; g.lineWidth = 3; g.font = "bold 30px sans-serif";
+    if (p.board) { g.font = "bold 40px sans-serif"; p.board.forEach((l, i) => g.fillText(l, 30, 60 + i * 56)); return; }
     g.fillText("2 + 3 = 5", 30, 60); g.fillText("A  B  C", 30, 120); g.fillText("Today:", 300, 50);
     g.beginPath(); g.arc(400, 120, 30, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.moveTo(330, 170); g.lineTo(380, 100); g.lineTo(430, 170); g.closePath(); g.stroke();
   });
@@ -643,8 +646,118 @@ export const buildGrandmaRoom = (scene: THREE.Scene, p: ModernParams) => {
   if (night) { const l = new THREE.PointLight("#ffd0a0", 30, 30, 1.5); l.position.set(-4, 8, -6); scene.add(l); }
 };
 
+// ---------------------------------------------------------------- liars-blue sets (2026-12-08)
+/** a wingback armchair (front +Z), seat top at 2.0 like `chair`, so the sit clips land on it */
+const armchair = (p: THREE.Object3D, x: number, z: number, ry: number, c: string) => {
+  const g = group(p, x, z, ry), m = M(c, 0.95), d = M(shade(c, 0.85), 0.95), leg = M("#3a2418", 0.5);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.25, 0.6, 0.25, leg, sx * 1.1, 0, sz * 1.0);
+  box(g, 2.6, 1.0, 2.4, m, 0, 0.6, 0); box(g, 2.0, 0.4, 2.0, M(shade(c, 1.1), 0.95), 0, 1.6, 0.15); // seat cushion top at 2.0
+  box(g, 2.6, 3.6, 0.6, d, 0, 1.6, -1.0);                                                          // tall back
+  for (const sx of [-1, 1]) { box(g, 0.45, 1.2, 2.4, d, sx * 1.3, 1.6, 0); box(g, 0.5, 1.6, 0.7, d, sx * 1.2, 3.6, -0.75); } // arms, wings
+  const doily = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), M("#f6f2ea", 0.95)); doily.position.set(0, 4.6, -0.69); g.add(doily);
+  return g;
+};
+
+/** Grandma's parlour (liars-blue): rose dotted wallpaper, dark floor, a round green rug, her wingback chair, a side table with
+ *  a lamp, a grandfather clock, a lace-curtained window and family photos. No TV: place one with the `tv` effect.
+ *  chairAt: [x, z, yaw deg] of the armchair (default [-3, -3, 50]) */
+export const buildParlour = (scene: THREE.Scene, p: ModernParams & { chairAt?: number[] }) => {
+  const night = !!p.night, s = p.seed ?? 19, W = 26, D = 12, H = 13;
+  room(scene, W, D, H, texM(planks(p.floor ?? "#5a3a26", s), 0.7), texM(wallpaper(p.wall ?? "#b88aa0", "dots", "#e8c8d4", s), 0.9), "#f2e6d8", night);
+  box(scene, W, 3.2, 0.2, M(p.accent ?? "#6a4a5a", 0.8), 0, 0, -D + 0.1); // wainscot
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(5.5, 40), texM(canvas(128, 128, (g) => { g.fillStyle = "#4a6a4a"; g.fillRect(0, 0, 128, 128); g.strokeStyle = "#c8b07a"; g.lineWidth = 4; for (const r of [56, 44, 30]) { g.beginPath(); g.arc(64, 64, r, 0, Math.PI * 2); g.stroke(); } }), 0.95));
+  rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.03, -3); rug.receiveShadow = true; scene.add(rug);
+  const [cx, cz, cr] = p.chairAt ?? [-3, -3, 50];
+  armchair(scene, cx, cz, THREE.MathUtils.degToRad(cr), "#8a3a4a");
+  // side table with a lamp, a doily and a teacup
+  const st = group(scene, cx - 2.6, cz - 1.0); cyl(st, 0.9, 0.9, 0.12, M("#5a3420", 0.5), 0, 2.4, 0); cyl(st, 0.14, 0.3, 2.4, M("#5a3420", 0.5), 0, 0, 0);
+  cyl(st, 0.6, 0.6, 0.02, M("#f6f2ea", 0.95), 0, 2.52, 0); cyl(st, 0.16, 0.12, 0.25, M("#f2f0ee", 0.4), 0.35, 2.54, 0.2);
+  cyl(st, 0.2, 0.3, 1.0, M("#c8a070", 0.4), -0.2, 2.52, -0.2); lamp(scene, st, -0.2, 3.5, -0.2, night, "#f2d8c0", 18);
+  // grandfather clock against the back wall
+  const ck = group(scene, 9, -D + 1.0); box(ck, 1.8, 8.5, 1.2, M("#4a2a1a", 0.5), 0, 0, 0);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), texM(canvas(64, 64, (g) => { g.fillStyle = "#f2ead6"; g.beginPath(); g.arc(32, 32, 30, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#222"; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 32); g.lineTo(32, 12); g.moveTo(32, 32); g.lineTo(46, 36); g.stroke(); }), 0.5));
+  face.position.set(0, 7.2, 0.61); ck.add(face); box(ck, 0.8, 3, 0.05, M("#c8a03a", 0.3, 0.6), 0, 2.6, 0.6);
+  const w = windowUnit(scene, 5, 5, night, "#f2ece0", "#f4efe6"); w.position.set(-2, 5, -D + 0.05);
+  for (const [x, y, fw, fh, k] of [[-9, 8, 2.4, 3, 1], [-6.4, 9, 1.6, 2, 2], [4.5, 8.4, 2, 2.6, 3], [4.6, 5.6, 1.4, 1.6, 4]]) frame(scene, x, y, -D + 0.1, fw, fh, s + k);
+  plant(scene, -W / 2 + 2, -D + 2, 1.0, "#8a5a8a");
+  shelf(scene, W / 2 - 1, -4, -Math.PI / 2, 5, 7, "#5a3420", s + 9, 4);
+};
+
+/** the mayor's office (liars-blue): maroon and gold striped walls over dark panelling, a red carpet, a big desk under a
+ *  tall curtained window, flags, bookshelves and a leather chair. Put his gift TV on the desk with the `tv` effect */
+export const buildMayorOffice = (scene: THREE.Scene, p: ModernParams) => {
+  const night = !!p.night, s = p.seed ?? 23, W = 30, D = 14, H = 16;
+  const carpet = canvas(256, 256, (g) => { g.fillStyle = p.floor ?? "#8a1e26"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#c89a3a"; g.lineWidth = 6; g.strokeRect(10, 10, 236, 236); g.strokeRect(24, 24, 208, 208); speck(g, 256, 256, makeRng(s), 1800, 0.05); }, [3, 3]);
+  room(scene, W, D, H, texM(carpet, 0.95), texM(wallpaper(p.wall ?? "#6a1e2a", "stripes", "#7e2c38", s), 0.9), "#c89a3a", night);
+  box(scene, W, 4.4, 0.25, M("#3a2216", 0.5), 0, 0, -D + 0.12); box(scene, W, 0.25, 0.4, M("#c89a3a", 0.35, 0.5), 0, 4.4, -D + 0.2);
+  for (const sx of [-1, 1]) box(scene, 0.25, 4.4, D + 40, M("#3a2216", 0.5), sx * (W / 2 - 0.12), 0, -D / 2 + 20);
+  const w = windowUnit(scene, 6, 8, night, "#3a2216", "#c89a3a"); w.position.set(0, 4.6, -D + 0.05);
+  // the desk: a solid front panel with gold trim, a nameplate, a phone and papers; his chair behind it
+  const dk = group(scene, 0, -7.5);
+  box(dk, 9, 3.0, 3.4, M("#4a2a18", 0.45), 0, 0, 0); box(dk, 9.4, 0.25, 3.8, M("#5a341e", 0.35), 0, 3.0, 0); box(dk, 9.0, 0.12, 0.05, M("#c89a3a", 0.3, 0.6), 0, 2.6, 1.71);
+  const np = canvas(128, 32, (g) => { g.fillStyle = "#c89a3a"; g.fillRect(0, 0, 128, 32); g.fillStyle = "#3a1a10"; g.font = "bold 20px serif"; g.textAlign = "center"; g.fillText("THE MAYOR", 64, 23); });
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), texM(np, 0.4)); plate.position.set(-2.6, 3.5, 1.4); plate.rotation.x = -0.4; dk.add(plate);
+  box(dk, 0.9, 0.35, 0.6, M("#1a1a1a", 0.4), 3.4, 3.25, 0.4); box(dk, 1.6, 0.06, 1.1, M("#f2f0e8", 0.9), -1.0, 3.25, 0.6);
+  chair(scene, 0, -10.5, 0, "#4a1a14", "#2a1a10");
+  // a banker's lamp on the desk; at night it and a warm fill light the room (the dark panelling swallows the ceiling light)
+  cyl(dk, 0.3, 0.4, 0.12, M("#c89a3a", 0.3, 0.6), -3.6, 3.22, -0.6); cyl(dk, 0.05, 0.05, 1.0, M("#c89a3a", 0.3, 0.6), -3.6, 3.3, -0.6);
+  box(dk, 1.2, 0.35, 0.5, night ? glow("#2a8a4a", 0.5) : M("#2a7a4a", 0.4), -3.6, 4.2, -0.6);
+  if (night) { const l = new THREE.PointLight("#ffd29a", 16, 14, 1.6); l.position.set(-3.6, 4.6, -8.4); scene.add(l); const f = new THREE.PointLight("#ffcf9a", 45, 30, 1.4); f.position.set(0, 9, 2); scene.add(f); }
+  for (const sx of [-1, 1]) { // flags on poles
+    const fg = group(scene, sx * 6.5, -D + 1.6); cyl(fg, 0.08, 0.08, 9, M("#c89a3a", 0.3, 0.6), 0, 0, 0);
+    box(fg, 2.6, 3.4, 0.05, M(sx < 0 ? "#8a1e26" : "#c89a3a", 0.8), 1.3 * -sx, 5.2, 0); const top = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), M("#c89a3a", 0.3, 0.6)); top.position.y = 9.1; fg.add(top);
+  }
+  for (const sx of [-1, 1]) shelf(scene, sx * (W / 2 - 1), -6, -sx * Math.PI / 2, 6, 10, "#3a2216", s + sx * 5, 5);
+  plant(scene, W / 2 - 2.5, -D + 2, 1.2, "#c89a3a");
+};
+
+/** the town square (liars-blue): cobbles, the town hall at -Z (columns, steps, a clock tower; the mayor's office is the
+ *  big window over the door, lit with officeLit), Elm Row houses down both sides (tvGlow: their windows flicker TV blue
+ *  at night), lamp posts and trees. stage: a debate platform in front of the hall */
+export const buildTownSquare = (scene: THREE.Scene, p: ModernParams & { officeLit?: boolean; tvGlow?: boolean; stage?: boolean }) => {
+  const night = !!p.night, s = p.seed ?? 29, r = makeRng(s);
+  outdoorGround(scene, canvas(256, 256, (g) => { g.fillStyle = "#8a8478"; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = shade("#9a9488", 0.8 + r() * 0.35); g.fillRect(x * 16 + (y % 2) * 8 + 1, y * 16 + 1, 14, 14); } speck(g, 256, 256, r, 2000, 0.07); }, [60, 60]));
+  const stone = M(p.wall ?? "#e4d8c0", 0.85), trim = M("#c8b898", 0.8), HZ = -26;
+  const hall = group(scene, 0, HZ);
+  box(hall, 34, 16, 10, stone, 0, 0, 0); box(hall, 36, 1.2, 11, trim, 0, 16, 0);
+  for (let k = 0; k < 4; k++) box(hall, 22 - k * 1.5, 0.5, 3 - k * 0.6, trim, 0, k * 0.5, 6.2 - k * 0.3); // steps
+  for (const x of [-8, -4.8, 4.8, 8]) { cyl(hall, 0.7, 0.7, 10, M("#f2eadb", 0.7), x, 0, 5.6, 14); box(hall, 1.8, 0.6, 1.8, trim, x, 10, 5.6); }
+  box(hall, 19, 1.2, 2.2, trim, 0, 10.6, 5.6); // entablature over the columns
+  box(hall, 5, 7, 0.3, M("#5a341e", 0.5), 0, 0.1, 5.05); // doors
+  const office = night && p.officeLit !== false ? glow("#f2a83a", 0.55) : M(night ? "#1a2238" : "#6a8aa8", 0.2);
+  box(hall, 4.6, 3.6, 0.2, office, 0, 12.0, 5.05); box(hall, 5.2, 0.3, 0.6, trim, 0, 11.7, 5.2);
+  if (night && p.officeLit !== false) { const l = new THREE.PointLight("#ffcf7a", 18, 16, 1.8); l.position.set(0, 13.6, HZ + 10); scene.add(l); }
+  for (const x of [-13, -8.5, 8.5, 13]) for (const y of [2.5, 11.5]) box(hall, 2.4, 3.4, 0.2, M(night ? "#1a2238" : "#6a8aa8", 0.2), x, y, 5.05);
+  // clock tower
+  box(hall, 7, 8, 6, stone, 0, 17.2, -1); box(hall, 7.6, 0.8, 6.6, trim, 0, 25.2, -1); cyl(hall, 0.1, 3.8, 4, M("#5a6a7a", 0.6), 0, 26, -1, 4);
+  const clock = new THREE.Mesh(new THREE.CircleGeometry(2.2, 28), texM(canvas(128, 128, (g) => { g.fillStyle = "#f6f0de"; g.beginPath(); g.arc(64, 64, 62, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#1a1a1a"; g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 14); g.moveTo(64, 64); g.lineTo(64, 104); g.stroke(); for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; g.fillStyle = "#1a1a1a"; g.fillRect(64 + Math.cos(a) * 52 - 3, 64 + Math.sin(a) * 52 - 3, 6, 6); } }), 0.5));
+  clock.position.set(0, 21.4, 2.06); hall.add(clock); if (night) (clock.material as THREE.MeshStandardMaterial).emissive.set("#3a3428");
+  // Elm Row: houses down both sides, facing the square
+  const cols = ["#d88a6a", "#8ab0c8", "#e8c87a", "#a8c890", "#c8a0c0", "#e8e0d0"];
+  for (const sx of [-1, 1]) for (let k = 0; k < 6; k++) {
+    const hz = -12 + k * 9, hg = group(scene, sx * 22, hz, -sx * Math.PI / 2), c = cols[(k * 2 + (sx > 0 ? 1 : 0)) % cols.length];
+    box(hg, 8, 7, 7, M(c, 0.85), 0, 0, 0); const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 6, 3.4, 4), M(shade(c, 0.55), 0.8)); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.85); roof.position.y = 8.7; roof.castShadow = true; hg.add(roof);
+    box(hg, 1.8, 3.4, 0.2, M("#5a3a2a", 0.6), -1.6, 0, 3.55);
+    const lit = night ? (p.tvGlow ? glow(r() < 0.5 ? "#5a8aff" : "#7aa8ff", 1.1 + r() * 0.5) : glow("#ffd890", 0.9)) : M("#7a98b8", 0.2);
+    box(hg, 2.2, 2, 0.2, lit, 1.8, 2.6, 3.55); box(hg, 2.2, 1.6, 0.2, night ? glow("#ffd890", 0.6) : M("#7a98b8", 0.2), 0, 5.0, 3.55);
+    fenceRun(hg, -4, 4, 6.2, "#f2ece0");
+  }
+  for (const sx of [-1, 1]) for (const z of [-14, 0, 14]) { // lamp posts
+    const lp = group(scene, sx * 13, z); cyl(lp, 0.15, 0.2, 7, M("#2a2a2e", 0.5, 0.4), 0, 0, 0); box(lp, 0.9, 1.1, 0.9, night ? glow("#ffe0a0", 1.4) : M("#f2ecd8", 0.4), 0, 7, 0);
+    if (night) { const l = new THREE.PointLight("#ffd8a0", 14, 18, 1.8); l.position.set(sx * 13, 7.4, z); scene.add(l); }
+  }
+  for (const [x, z] of [[-30, -18], [30, -20], [-32, 30], [31, 26]]) tree(scene, x, z, 1.1, r);
+  if (p.stage) { // the debate platform with bunting
+    box(scene, 16, 1.4, 7, M("#6a1e26", 0.7), 0, 0, -16); box(scene, 16.4, 0.2, 7.4, M("#c89a3a", 0.4, 0.4), 0, 1.4, -16);
+    for (let k = 0; k < 3; k++) box(scene, 4, 0.45, 1, M("#5a341e", 0.6), 0, k * 0.45, -12 + k * -0.9 + 0.4);
+    for (let k = 0; k < 15; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 3), M(k % 2 ? "#c89a3a" : "#8a1e26", 0.8)); f.rotation.x = Math.PI; f.position.set(-7.5 + k * (15 / 14), 8.2 - Math.sin((k / 14) * Math.PI) * 1.2, -19.3); scene.add(f); }
+    for (const sx of [-1, 1]) cyl(scene, 0.12, 0.12, 9, M("#c89a3a", 0.4, 0.5), sx * 8, 0, -19.3);
+  }
+};
+
 /** register the sets; each takes ModernParams through setParams */
 export const MODERN_SETS: Record<string, (scene: THREE.Scene, p: ModernParams) => void> = {
   classroom: buildClassroom, bedroom: buildBedroom, livingRoom: buildLivingRoom, library: buildLibrary,
   forestPath: buildForestPath, beach: buildBeach, cityStreet: buildCityStreet, park: buildPark, grandmaRoom: buildGrandmaRoom, bridge: buildBridge,
+  parlour: buildParlour, mayorOffice: buildMayorOffice, townSquare: buildTownSquare,
 };

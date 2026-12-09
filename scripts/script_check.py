@@ -58,7 +58,7 @@ def row(name, value, ok, note=""):
 def where(i): return round(sum(lens[:i]) / len(w) * 100)
 
 print(f"script check ({family} family): {args[0]}")
-print(f"  length at 188 words/min: {len(w) / 188 * 60:.0f} s")
+print(f"  length at 188 words/min: {len(w) / 188 * 60:.0f} s; at the 270 words/min default pace: {len(w) / 270 * 60:.0f} s")
 for k, (lo, hi) in RANGES.items():
     row(k, f"{got[k]}  (samples {lo} to {hi})", lo - SLACK[k] <= got[k] <= hi + SLACK[k])
 

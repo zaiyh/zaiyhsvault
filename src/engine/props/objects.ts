@@ -704,6 +704,93 @@ const FURNITURE: Record<string, (g: THREE.Group, o: Opts, r: () => number) => vo
     const m = M(o.color ?? "#8ac83a", 0.15);
     for (const [x, z, r] of [[0, 0, 0.8], [0.6, 0.3, 0.45], [-0.5, 0.4, 0.4], [0.2, -0.6, 0.35], [-0.7, -0.3, 0.3], [1.1, -0.2, 0.18], [-1.1, 0.6, 0.15]] as const) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 18), m); d.scale.set(1, 1, 0.8); add(g, d, [x, 0.03, z]); }
   },
+  // ---- liars-blue (2026-12-08). Old TVs are the "tv" effect (vfx/tv.ts); these are the small props around them.
+  /** a screwdriver lying along x (tip at +x), so `spin` turns it about its own shaft; color = handle */
+  screwdriver: (g, o) => {
+    C(g, 0.16, 0.16, 0.9, M(o.color ?? "#e8b020", 0.35), [-0.45, 0, 0], [0, 0, Math.PI / 2], 6);
+    C(g, 0.17, 0.17, 0.12, M("#1a1a1a", 0.5), [-0.02, 0, 0], [0, 0, Math.PI / 2], 6);
+    C(g, 0.05, 0.05, 1.0, M("#c8ccd0", 0.25, 0.9), [0.55, 0, 0], [0, 0, Math.PI / 2], 8);
+    B(g, [0.14, 0.09, 0.02], M("#c8ccd0", 0.25, 0.9), [1.08, 0, 0]);
+  },
+  /** a chunky cassette tape recorder (front +z): handle, buttons, a cassette window with two reels */
+  tapeRecorder: (g, o) => {
+    const body = M(o.color ?? "#2a2a2e", 0.5);
+    B(g, [1.8, 0.5, 1.1], body, [0, 0.25, 0]);
+    const t = canvasTex(128, 64, (c) => { c.fillStyle = "#18181a"; c.fillRect(0, 0, 128, 64); c.fillStyle = "#e8e0c8"; c.fillRect(14, 12, 100, 40); c.fillStyle = "#c8302a"; c.fillRect(14, 12, 100, 8); c.fillStyle = "#2a2a2e"; for (const x of [40, 88]) { c.beginPath(); c.arc(x, 34, 9, 0, Math.PI * 2); c.fill(); } });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45), new THREE.MeshStandardMaterial({ map: t, roughness: 0.3 })), [-0.25, 0.501, 0.05], [-Math.PI / 2, 0, 0]);
+    ["#c8302a", "#d8d8d8", "#d8d8d8", "#d8d8d8"].forEach((col, k) => B(g, [0.16, 0.1, 0.22], M(col, 0.4), [0.45 + k * 0.17 - 0.1, 0.55, 0.38]));
+    for (let k = 0; k < 6; k++) B(g, [0.5, 0.03, 0.02], M("#101012", 0.8), [0.55, 0.38 - k * 0.05, 0.56]); // speaker slots
+    B(g, [1.3, 0.08, 0.1], M("#444448", 0.5), [0, 0.85, -0.35]); for (const s of [-1, 1]) B(g, [0.08, 0.35, 0.1], M("#444448", 0.5), [s * 0.61, 0.66, -0.35]);
+  },
+  /** a wall plug on its cord: the plug at the origin pointing -z (into a socket), the cord trailing +z along the floor */
+  plug: (g, o) => {
+    const m = M(o.color ?? "#e8e4dc", 0.5);
+    B(g, [0.35, 0.3, 0.3], m, [0, 0.15, 0]); for (const s of [-1, 1]) B(g, [0.04, 0.12, 0.18], M("#c8a848", 0.3, 0.8), [s * 0.08, 0.15, -0.24]);
+    tube(g, [0, 0.15, 0.15], [0, 0.06, 0.9], 0.05, M("#2a2a2a", 0.6)); tube(g, [0, 0.06, 0.9], [0.4, 0.05, 3.5], 0.05, M("#2a2a2a", 0.6));
+  },
+  /** an old wooden tabletop radio (front +z): cloth speaker, a dial window, two knobs */
+  radio: (g, o) => {
+    B(g, [2.0, 1.2, 0.9], M(o.color ?? "#9a5a30", 0.45), [0, 0.6, 0]);
+    B(g, [1.0, 0.8, 0.02], M("#d8c8a0", 0.95), [-0.4, 0.62, 0.46]);
+    B(g, [0.6, 0.3, 0.02], M("#f2e2a0", 0.3, 0, 0.3), [0.55, 0.82, 0.46]);
+    for (const x of [0.4, 0.72]) C(g, 0.1, 0.1, 0.1, M("#3a2a1e", 0.4), [x, 0.38, 0.48], [Math.PI / 2, 0, 0], 12);
+  },
+  /** a kid's crayon drawing on a sheet (faces +z, stands upright on its bottom edge; use lay for flat): a house, a sun, two stick people */
+  drawing: (g, o) => {
+    const t = canvasTex(256, 192, (c) => {
+      c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 192); c.lineWidth = 6; c.lineCap = "round";
+      c.fillStyle = "#f2c230"; c.beginPath(); c.arc(214, 40, 22, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#c8302a"; c.strokeRect(40, 90, 70, 60); c.beginPath(); c.moveTo(32, 92); c.lineTo(75, 52); c.lineTo(118, 92); c.stroke();
+      c.strokeStyle = "#2a9a4a"; c.beginPath(); c.moveTo(0, 165); c.lineTo(256, 168); c.stroke();
+      for (const [x, col] of [[150, "#7a4a9a"], [196, "#2a7a3a"]] as const) { c.strokeStyle = col; c.beginPath(); c.arc(x, 100, 11, 0, Math.PI * 2); c.moveTo(x, 111); c.lineTo(x, 140); c.moveTo(x - 14, 122); c.lineTo(x + 14, 122); c.moveTo(x, 140); c.lineTo(x - 10, 160); c.moveTo(x, 140); c.lineTo(x + 10, 160); c.stroke(); }
+    });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, side: THREE.DoubleSide })), [0, 0.6, 0]);
+  },
+  /** a debate podium (front +z), 3.4 tall: color = body, color2 = trim; text on the front panel */
+  podium: (g, o) => {
+    const body = M(o.color ?? "#6a1e2a", 0.5), trim = M(o.color2 ?? "#e2b23a", 0.35, 0.5);
+    B(g, [2.2, 3.2, 1.4], body, [0, 1.6, 0]); B(g, [2.5, 0.16, 1.7], trim, [0, 3.28, 0.05], [0.12, 0, 0]); B(g, [2.4, 0.2, 1.6], trim, [0, 0.1, 0]);
+    const t = canvasTex(256, 128, (c) => { c.fillStyle = o.color ?? "#6a1e2a"; c.fillRect(0, 0, 256, 128); c.strokeStyle = o.color2 ?? "#e2b23a"; c.lineWidth = 8; c.strokeRect(10, 10, 236, 108); c.fillStyle = o.color2 ?? "#e2b23a"; c.font = "bold 40px sans-serif"; c.textAlign = "center"; c.fillText(o.text ?? "DEBATE", 128, 78); });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.95), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })), [0, 2.1, 0.71]);
+    C(g, 0.04, 0.04, 0.9, M("#2a2a2a", 0.4, 0.6), [0.5, 3.7, 0.3], [0.4, 0, 0], 6); S(g, 0.12, M("#1a1a1a", 0.6), [0.5, 4.12, 0.48]);
+  },
+  /** the mayor's town banner (front +z), 6 x 8 hanging from a rod: his smiling face and a slogan. Not a drop of blue.
+   *  color = cloth (maroon), color2 = gold, text = slogan */
+  townBanner: (g, o) => {
+    const cloth = o.color ?? "#6a1e2a", gold = o.color2 ?? "#e2b23a";
+    const t = canvasTex(384, 512, (c) => {
+      c.fillStyle = cloth; c.fillRect(0, 0, 384, 512); c.strokeStyle = gold; c.lineWidth = 14; c.strokeRect(14, 14, 356, 484);
+      c.fillStyle = "#d9a27a"; c.fillRect(112, 70, 160, 190); // face
+      c.fillStyle = "#151318"; c.fillRect(104, 52, 176, 46); c.fillRect(104, 52, 22, 90);
+      c.fillStyle = "#1a1418"; c.fillRect(142, 138, 22, 30); c.fillRect(220, 138, 22, 30);
+      c.strokeStyle = "#1a1418"; c.lineWidth = 9; c.beginPath(); c.arc(192, 196, 46, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+      c.fillStyle = "#4a1018"; c.fillRect(92, 262, 200, 70); c.fillStyle = gold; c.beginPath(); c.moveTo(192, 262); c.lineTo(206, 330); c.lineTo(178, 330); c.fill();
+      c.fillStyle = gold; c.font = "bold 46px sans-serif"; c.textAlign = "center";
+      const words = (o.text ?? "HONEST. ALWAYS.").split(" "); words.forEach((w, k) => c.fillText(w, 192, 400 + k * 54));
+    });
+    add(g, new THREE.Mesh(new THREE.PlaneGeometry(6, 8), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide })), [0, 4, 0]);
+    C(g, 0.12, 0.12, 6.8, M(gold, 0.3, 0.6), [0, 8.05, 0], [0, 0, Math.PI / 2], 10);
+    for (const s of [-1, 1]) S(g, 0.22, M(gold, 0.3, 0.6), [s * 3.5, 8.05, 0]);
+  },
+  /** a person turned into a blueberry (front +z): a 3.4-wide berry with a worried face, a leafy crown, legs and arms
+   *  sticking out. color = the blue, color2 = trousers */
+  blueberry: (g, o) => {
+    const blue = o.color ?? "#3a5ad0";
+    for (const s of [-1, 1]) { B(g, [0.7, 1.3, 0.7], M(o.color2 ?? "#3a3a48", 0.8), [s * 0.55, 0.65, 0]); B(g, [0.75, 0.25, 0.85], M("#1a1a1e", 0.6), [s * 0.55, 0.12, 0.06]); }
+    const face = canvasTex(512, 256, (c) => {
+      c.fillStyle = blue; c.fillRect(0, 0, 512, 256);
+      c.fillStyle = "#14121a"; for (const x of [208, 304]) { c.beginPath(); c.ellipse(x, 118, 13, 20, 0, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = "#14121a"; c.lineWidth = 7; c.beginPath(); c.moveTo(182, 96); c.lineTo(228, 80); c.moveTo(330, 96); c.lineTo(284, 80); c.stroke();
+      c.beginPath(); c.arc(256, 186, 26, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+      c.fillStyle = "rgba(255,255,255,0.22)"; c.beginPath(); c.ellipse(150, 70, 40, 22, -0.4, 0, Math.PI * 2); c.fill();
+    });
+    face.wrapS = THREE.RepeatWrapping; face.offset.x = 0.25; // three's sphere starts its u at -x: shift the face to +z
+    const berry = S(g, 1.7, new THREE.MeshStandardMaterial({ map: face, roughness: 0.35 }), [0, 2.9, 0], [1, 0.94, 1], 28);
+    berry.castShadow = true;
+    const leaf = M("#2a6a3a", 0.6);
+    for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; B(g, [0.22, 0.08, 0.7], leaf, [Math.sin(a) * 0.3, 4.48, Math.cos(a) * 0.3], [0.5, a, 0]); }
+    for (const s of [-1, 1]) B(g, [0.6, 1.3, 0.6], M(blue, 0.5), [s * 1.8, 2.3, 0], [0, 0, s * 0.35]);
+  },
 };
 
 export const OBJECT_KINDS = { food: Object.keys(FOOD), cars: Object.keys(CARS), bikes: Object.keys(BIKES), things: Object.keys(FURNITURE) };

@@ -1,0 +1,876 @@
+[
+ {
+  "t": 0,
+  "type": "pop_c"
+ },
+ {
+  "t": 0,
+  "type": "warrior_risers/riser_05",
+  "gain": 10
+ },
+ {
+  "t": 1.8333333333333333,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 1.8333333333333333,
+  "type": "night_market",
+  "dur": 1.5333333333333334,
+  "gain": -20
+ },
+ {
+  "t": 4.3,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 4.3,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 4.3,
+  "type": "bell_pop",
+  "gain": -4
+ },
+ {
+  "t": 4.3,
+  "type": "magic_shimmer",
+  "gain": -10
+ },
+ {
+  "t": 4.7,
+  "type": "night_market",
+  "dur": 1.9666666666666666,
+  "gain": -20
+ },
+ {
+  "t": 5.166666666666667,
+  "type": "magic_shimmer",
+  "gain": -10
+ },
+ {
+  "t": 5.5,
+  "type": "balloon_inflate",
+  "gain": -6
+ },
+ {
+  "t": 5.666666666666667,
+  "type": "pop_b"
+ },
+ {
+  "t": 5.666666666666667,
+  "type": "pop_c",
+  "gain": -6
+ },
+ {
+  "t": 5.666666666666667,
+  "type": "cloth_rip",
+  "gain": -4
+ },
+ {
+  "t": 5.833333333333333,
+  "type": "button_ping",
+  "gain": -8
+ },
+ {
+  "t": 5.966666666666667,
+  "type": "button_ping",
+  "gain": -11
+ },
+ {
+  "t": 6.066666666666666,
+  "type": "button_ping",
+  "gain": -13
+ },
+ {
+  "t": 6.666666666666667,
+  "type": "clock_tick",
+  "dur": 0.9333333333333333,
+  "gain": -6
+ },
+ {
+  "t": 6.666666666666667,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 7.933333333333334,
+  "type": "pop_c"
+ },
+ {
+  "t": 7.933333333333334,
+  "type": "bell_pop",
+  "gain": -10
+ },
+ {
+  "t": 7.933333333333334,
+  "type": "magic_shimmer",
+  "gain": -16
+ },
+ {
+  "t": 8.566666666666666,
+  "type": "bell_pop",
+  "gain": -8
+ },
+ {
+  "t": 8.566666666666666,
+  "type": "magic_shimmer",
+  "gain": -14
+ },
+ {
+  "t": 9.066666666666666,
+  "type": "bell_pop",
+  "gain": -4
+ },
+ {
+  "t": 9.066666666666666,
+  "type": "magic_shimmer",
+  "gain": -10
+ },
+ {
+  "t": 9.666666666666666,
+  "type": "school_hall",
+  "dur": 1.6333333333333333,
+  "gain": -20
+ },
+ {
+  "t": 9.666666666666666,
+  "type": "kids_laugh",
+  "gain": -10
+ },
+ {
+  "t": 9.666666666666666,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 11.3,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 11.866666666666667,
+  "type": "pop_soft"
+ },
+ {
+  "t": 13.1,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 13.1,
+  "type": "bell_pop",
+  "gain": -8
+ },
+ {
+  "t": 13.1,
+  "type": "magic_shimmer",
+  "gain": -14
+ },
+ {
+  "t": 15.433333333333334,
+  "type": "wheel_spin",
+  "gain": -10
+ },
+ {
+  "t": 16.433333333333334,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 18.366666666666667,
+  "type": "pop_b"
+ },
+ {
+  "t": 18.366666666666667,
+  "type": "click",
+  "gain": -4
+ },
+ {
+  "t": 21.6,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 21.6,
+  "type": "wind_soft",
+  "dur": 2.1,
+  "gain": -10
+ },
+ {
+  "t": 23.7,
+  "type": "night_market",
+  "dur": 1.3333333333333333,
+  "gain": -20
+ },
+ {
+  "t": 23.7,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 23.833333333333332,
+  "type": "sail_flap",
+  "gain": -10
+ },
+ {
+  "t": 24.433333333333334,
+  "type": "pop_c"
+ },
+ {
+  "t": 25.033333333333335,
+  "type": "night_market",
+  "dur": 0.9666666666666667,
+  "gain": -20
+ },
+ {
+  "t": 25.233333333333334,
+  "type": "pop_b",
+  "gain": -6
+ },
+ {
+  "t": 25.633333333333333,
+  "type": "pop_soft"
+ },
+ {
+  "t": 26,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 26.5,
+  "type": "pop_c",
+  "gain": -6
+ },
+ {
+  "t": 27.2,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 28.166666666666668,
+  "type": "school_hall",
+  "dur": 0.9666666666666667,
+  "gain": -20
+ },
+ {
+  "t": 28.166666666666668,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 28.83,
+  "type": "warrior_risers/riser_09"
+ },
+ {
+  "t": 29.133333333333333,
+  "type": "school_hall",
+  "dur": 2.1333333333333333,
+  "gain": -20
+ },
+ {
+  "t": 30.2,
+  "type": "pop_b"
+ },
+ {
+  "t": 30.2,
+  "type": "camera_shutter"
+ },
+ {
+  "t": 31.266666666666666,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 33.9,
+  "type": "pop_c"
+ },
+ {
+  "t": 33.9,
+  "type": "pop_soft",
+  "gain": -4
+ },
+ {
+  "t": 37.266666666666666,
+  "type": "pop_soft"
+ },
+ {
+  "t": 38,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 38,
+  "type": "slide_whistle",
+  "gain": -10
+ },
+ {
+  "t": 38.3,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 39.209999999999994,
+  "type": "warrior_risers/riser_04",
+  "gain": 3
+ },
+ {
+  "t": 40.13333333333333,
+  "type": "snore",
+  "gain": -4
+ },
+ {
+  "t": 40.46666666666667,
+  "type": "snore",
+  "gain": -12
+ },
+ {
+  "t": 41.3,
+  "type": "pop_b"
+ },
+ {
+  "t": 41.3,
+  "type": "bell_pop",
+  "gain": -4
+ },
+ {
+  "t": 41.3,
+  "type": "magic_shimmer",
+  "gain": -10
+ },
+ {
+  "t": 43.733333333333334,
+  "type": "whoosh_quick",
+  "gain": -8
+ },
+ {
+  "t": 44.46666666666667,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 45.06666666666667,
+  "type": "pop_c"
+ },
+ {
+  "t": 45.06666666666667,
+  "type": "click"
+ },
+ {
+  "t": 45.56666666666667,
+  "type": "snore",
+  "gain": -6
+ },
+ {
+  "t": 46.166666666666664,
+  "type": "snore",
+  "gain": -10
+ },
+ {
+  "t": 46.70333333333333,
+  "type": "warrior_risers/riser_11",
+  "gain": 4
+ },
+ {
+  "t": 47.53333333333333,
+  "type": "pop_soft"
+ },
+ {
+  "t": 49.46666666666667,
+  "type": "warrior_risers/riser_10",
+  "gain": 5
+ },
+ {
+  "t": 51.46666666666667,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 51.46666666666667,
+  "type": "bell_pop",
+  "gain": -4
+ },
+ {
+  "t": 51.46666666666667,
+  "type": "magic_shimmer",
+  "gain": -10
+ },
+ {
+  "t": 52.5,
+  "type": "whoosh_quick",
+  "gain": -8
+ },
+ {
+  "t": 53.13333333333333,
+  "type": "pop_b"
+ },
+ {
+  "t": 53.13333333333333,
+  "type": "click",
+  "gain": 2
+ },
+ {
+  "t": 53.13333333333333,
+  "type": "bed",
+  "level": -99,
+  "fade": 0.12
+ },
+ {
+  "t": 53.46666666666667,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 53.46666666666667,
+  "type": "bed",
+  "level": 0,
+  "fade": 0.5
+ },
+ {
+  "t": 53.6,
+  "type": "yawn",
+  "gain": -8
+ },
+ {
+  "t": 54.13333333333333,
+  "type": "pop_c"
+ },
+ {
+  "t": 54.7,
+  "type": "pan_sizzle",
+  "gain": -10
+ },
+ {
+  "t": 55.96666666666667,
+  "type": "pop_soft"
+ },
+ {
+  "t": 55.96666666666667,
+  "type": "pop_b",
+  "gain": -6
+ },
+ {
+  "t": 56.53333333333333,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 56.53333333333333,
+  "type": "school_hall",
+  "dur": 1.0666666666666667,
+  "gain": -20
+ },
+ {
+  "t": 56.53333333333333,
+  "type": "riser_fear",
+  "gain": -8
+ },
+ {
+  "t": 57.6,
+  "type": "school_hall",
+  "dur": 1.5,
+  "gain": -20
+ },
+ {
+  "t": 57.833333333333336,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 59.1,
+  "type": "school_hall",
+  "dur": 1.4333333333333333,
+  "gain": -20
+ },
+ {
+  "t": 59.61,
+  "type": "warrior_risers/riser_04",
+  "gain": 5
+ },
+ {
+  "t": 60.53333333333333,
+  "type": "school_hall",
+  "dur": 0.9,
+  "gain": -20
+ },
+ {
+  "t": 61,
+  "type": "pop_b"
+ },
+ {
+  "t": 61,
+  "type": "bell_pop",
+  "gain": -2
+ },
+ {
+  "t": 61,
+  "type": "magic_shimmer",
+  "gain": -8
+ },
+ {
+  "t": 61.43333333333333,
+  "type": "school_hall",
+  "dur": 0.7,
+  "gain": -20
+ },
+ {
+  "t": 61.7,
+  "type": "bell_pop",
+  "gain": -2
+ },
+ {
+  "t": 61.7,
+  "type": "magic_shimmer",
+  "gain": -8
+ },
+ {
+  "t": 62.13333333333333,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 62.13333333333333,
+  "type": "school_hall",
+  "dur": 1.5,
+  "gain": -20
+ },
+ {
+  "t": 63.233333333333334,
+  "type": "pop_c"
+ },
+ {
+  "t": 63.63333333333333,
+  "type": "school_hall",
+  "dur": 0.7666666666666667,
+  "gain": -20
+ },
+ {
+  "t": 63.63333333333333,
+  "type": "kids_laugh",
+  "gain": -2
+ },
+ {
+  "t": 64.4,
+  "type": "school_hall",
+  "dur": 0.6333333333333333,
+  "gain": -20
+ },
+ {
+  "t": 64.4,
+  "type": "kids_laugh",
+  "gain": -10
+ },
+ {
+  "t": 64.63333333333334,
+  "type": "pop_soft"
+ },
+ {
+  "t": 65.03333333333333,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 65.03333333333333,
+  "type": "bed",
+  "level": -99,
+  "fade": 0.3
+ },
+ {
+  "t": 67.6,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 67.6,
+  "type": "camera_shutter"
+ },
+ {
+  "t": 68.26666666666667,
+  "type": "bed",
+  "level": -6,
+  "fade": 1
+ },
+ {
+  "t": 68.86666666666666,
+  "type": "wheel_spin",
+  "gain": -6
+ },
+ {
+  "t": 71.16666666666667,
+  "type": "lantern_creak",
+  "gain": -4
+ },
+ {
+  "t": 71.16666666666667,
+  "type": "click",
+  "gain": -6
+ },
+ {
+  "t": 71.42999999999999,
+  "type": "warrior_risers/riser_09",
+  "gain": 4
+ },
+ {
+  "t": 72.8,
+  "type": "goo_squelch",
+  "gain": -6
+ },
+ {
+  "t": 73.33333333333333,
+  "type": "goo_squelch",
+  "gain": -10
+ },
+ {
+  "t": 74.13333333333334,
+  "type": "drip",
+  "gain": -12
+ },
+ {
+  "t": 75.66666666666667,
+  "type": "pop_soft",
+  "gain": -4
+ },
+ {
+  "t": 76.2,
+  "type": "pop_c",
+  "gain": -6
+ },
+ {
+  "t": 76.5,
+  "type": "warrior_risers/riser_10",
+  "gain": 5
+ },
+ {
+  "t": 78.5,
+  "type": "pop_b"
+ },
+ {
+  "t": 79.30333333333334,
+  "type": "warrior_risers/riser_11",
+  "gain": 6
+ },
+ {
+  "t": 79.96666666666667,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 80.13333333333334,
+  "type": "bed",
+  "level": -99,
+  "fade": 0.12
+ },
+ {
+  "t": 80.9,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 80.9,
+  "type": "wind_soft",
+  "dur": 2.3333333333333335,
+  "gain": -10
+ },
+ {
+  "t": 83.23333333333333,
+  "type": "bed",
+  "level": -6,
+  "fade": 1.5
+ },
+ {
+  "t": 84.9,
+  "type": "pop_c"
+ },
+ {
+  "t": 85.36666666666666,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 85.43333333333334,
+  "type": "pop_b",
+  "gain": -6
+ },
+ {
+  "t": 85.66666666666667,
+  "type": "pop_soft"
+ },
+ {
+  "t": 88.56666666666666,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 88.56666666666666,
+  "type": "pop_soft",
+  "gain": -6
+ },
+ {
+  "t": 89,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 89,
+  "type": "bed",
+  "level": 0,
+  "fade": 0.3
+ },
+ {
+  "t": 89.73333333333333,
+  "type": "pop_b"
+ },
+ {
+  "t": 90.9,
+  "type": "whoosh_quick",
+  "gain": -10
+ },
+ {
+  "t": 91.16666666666667,
+  "type": "pop_c"
+ },
+ {
+  "t": 91.16666666666667,
+  "type": "pop_c",
+  "gain": -4
+ },
+ {
+  "t": 91.33333333333333,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 92,
+  "type": "build_place",
+  "gain": -8
+ },
+ {
+  "t": 92.4,
+  "type": "pop_soft_in",
+  "gain": -4
+ },
+ {
+  "t": 93.13333333333334,
+  "type": "transition",
+  "gain": -6
+ },
+ {
+  "t": 93.13333333333334,
+  "type": "clock_tick",
+  "dur": 1.3,
+  "gain": -8
+ },
+ {
+  "t": 94.43333333333334,
+  "type": "whoosh_short"
+ },
+ {
+  "t": 94.43333333333334,
+  "type": "crowd_cheer",
+  "dur": 1.3,
+  "gain": -10
+ },
+ {
+  "t": 94.43333333333334,
+  "type": "brass_band",
+  "dur": 1.3,
+  "gain": -14
+ },
+ {
+  "t": 94.79666666666667,
+  "type": "warrior_risers/riser_12",
+  "gain": 5
+ },
+ {
+  "t": 95.73333333333333,
+  "type": "crowd_cheer",
+  "dur": 1.1333333333333333,
+  "gain": -12
+ },
+ {
+  "t": 96.86666666666666,
+  "type": "bell_pop"
+ },
+ {
+  "t": 96.86666666666666,
+  "type": "magic_shimmer",
+  "gain": -6
+ },
+ {
+  "t": 97.53333333333333,
+  "type": "pop_soft"
+ },
+ {
+  "t": 97.53333333333333,
+  "type": "bell_pop",
+  "gain": -6
+ },
+ {
+  "t": 97.53333333333333,
+  "type": "magic_shimmer",
+  "gain": -12
+ },
+ {
+  "t": 98.82333333333334,
+  "type": "riser_burst",
+  "gain": -2
+ },
+ {
+  "t": 99.43333333333334,
+  "type": "pop_soft_in"
+ },
+ {
+  "t": 99.43333333333334,
+  "type": "bell_pop"
+ },
+ {
+  "t": 99.43333333333334,
+  "type": "magic_shimmer",
+  "gain": -6
+ },
+ {
+  "t": 99.43333333333334,
+  "type": "crowd_gasp",
+  "gain": -4
+ },
+ {
+  "t": 101.13333333333334,
+  "type": "pop_b"
+ },
+ {
+  "t": 101.13333333333334,
+  "type": "crowd_gasp",
+  "gain": -6
+ },
+ {
+  "t": 101.13333333333334,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 101.13333333333334,
+  "type": "magic_shimmer",
+  "gain": -4
+ },
+ {
+  "t": 101.13333333333334,
+  "type": "kids_laugh",
+  "gain": -4
+ },
+ {
+  "t": 102.4,
+  "type": "whoosh_air"
+ },
+ {
+  "t": 102.4,
+  "type": "bed",
+  "level": -4,
+  "fade": 0.5
+ },
+ {
+  "t": 102.4,
+  "type": "radio_tune",
+  "gain": -10
+ },
+ {
+  "t": 104.1,
+  "type": "crowd_cheer",
+  "dur": 2.433333333333333,
+  "gain": -14
+ },
+ {
+  "t": 104.1,
+  "type": "bed",
+  "level": 0,
+  "fade": 0.5
+ },
+ {
+  "t": 107.13333333333334,
+  "type": "pop_c"
+ },
+ {
+  "t": 107.13333333333334,
+  "type": "yay",
+  "gain": -6
+ }
+]
