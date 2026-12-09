@@ -11,6 +11,11 @@ In a cast.json character's `outfit`, add the files (vault-relative); the painted
 ```
 Either one alone works (a shirt over painted skin legs, or pants with a bare torso).
 
+## Sheets zaiyh sends (2026-12-09: "say I just send you Roblox clothing sheets, can you use those?")
+Yes: any classic Shirt or Pants template works as it is. Save it to assets/roblox/clothing/<project>/ and point
+shirtTemplate / pantsTemplate at it. Needs: Roblox's template layout, 585x559 (same shape at another size is scaled to
+it); a PNG whose see-through parts are transparent (a JPG has none, so the skin areas would show the sheet's background).
+
 ## Getting a template (each download needs zaiyh's OK)
 1. Pick the item in the catalog (classic Shirts: Category=3&Subcategory=56; Pants: Subcategory=57); keep its ID.
 2. In Studio: `InsertService:LoadAsset(id)` -> its Shirt.ShirtTemplate / Pants.PantsTemplate gives the image ID.
