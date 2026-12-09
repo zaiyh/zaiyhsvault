@@ -33,6 +33,7 @@ def crt(w=0.7, d=0.55, h=0.5, body="#7a5236", ears=False):
     B((w * 0.9, 0.02, h * 0.84), (0, -d / 2 - 0.005, h * 0.5), "#3a3532")
     B((w * 0.64, 0.02, h * 0.68), (-w * 0.08, -d / 2 - 0.012, h * 0.52), "#1c2428")
     for k in range(2): C(0.028, 0.03, (w * 0.34, -d / 2 - 0.02, h * (0.66 - k * 0.24)), CREAM, rot=FACE)
+    for k in range(4): B((w * 0.5, 0.02, 0.025), (0, d / 2 + 0.005, h * (0.35 + k * 0.1)), "#2a2420")   # vents on the bare back
     if ears:
         for s in (-1, 1): B((0.015, 0.015, 0.42), (s * 0.12, 0.05, h + 0.18), METAL, rot=(0, s * 0.45, 0))
 def television(): crt()

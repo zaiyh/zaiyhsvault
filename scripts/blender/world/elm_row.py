@@ -152,18 +152,7 @@ box("office_window", (1.6, 0.12, 2.6), (hx, HY - 2.55, 20.5), M_OFFICE, bevel=0)
 light("office", "POINT", (hx, HY - 4.0, 20.5), hexc("#9fc0ff"), 2500, 1.0)
 drop_mesh("hall_drop", 1.2, (hx + 2.6, HY - 2.6, 23.2), M_DROP, rot=(0, 0, 0))   # his logo, the same drop as the stickers
 
-# the banner: the mayor's smiling face in his deep blue, slogan band in red
-W, Hh = 256, 512
-img = bpy.data.images.new("banner", W, Hh); px = np.zeros((Hh, W, 4), np.float32); px[..., :3] = (0.93, 0.88, 0.76); px[..., 3] = 1
-yy, xx = np.mgrid[0:Hh, 0:W]; cxp, cyp = W / 2, Hh * 0.58
-px[(xx - cxp) ** 2 + (yy - cyp) ** 2 < (W * 0.36) ** 2, :3] = (0.05, 0.10, 0.45)
-for ex in (-0.13, 0.13): px[(xx - cxp - ex * W) ** 2 + (yy - cyp - 0.06 * Hh) ** 2 < (W * 0.035) ** 2, :3] = 0.97
-r = np.hypot(xx - cxp, yy - cyp + 0.02 * Hh); ang = np.arctan2(yy - cyp + 0.02 * Hh, xx - cxp)
-px[(np.abs(r - W * 0.2) < W * 0.025) & (ang < -0.5) & (ang > -2.64), :3] = 0.97
-px[int(Hh * 0.08):int(Hh * 0.16), int(W * 0.15):int(W * 0.85), :3] = (0.55, 0.12, 0.10)
-img.pixels = px.ravel()
-bm_ = mat("banner", (1, 1, 1), 0.9); nt = bm_.node_tree; t = nt.nodes.new("ShaderNodeTexImage"); t.image = img
-nt.links.new(t.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+bm_ = banner_mat()   # the mayor's face in his deep blue, slogan band in red (wkit)
 # hung from the hall's cornice over the entrance, in front of the columns, so the office window above stays clear
 bpy.ops.mesh.primitive_plane_add(size=1, location=(hx, HY - 6.25, 9.2), rotation=(math.radians(90), 0, 0))
 ban = bpy.context.object; ban.scale = (4.6, 9.2, 1); ban.data.materials.append(bm_)

@@ -146,6 +146,23 @@ def ground(root, z=0.0):
     """drop a model so its lowest point sits at height z"""
     (_, _, z0), _ = bbox(root); root.location.z += z - z0; return root
 
+def banner_mat():
+    """the mayor's banner: his smiling face in deep blue on cream, a red slogan band (map it on a plane 1:2)"""
+    import numpy as np
+    W, Hh = 256, 512
+    img = bpy.data.images.new("banner", W, Hh); px = np.zeros((Hh, W, 4), np.float32); px[..., :3] = (0.93, 0.88, 0.76); px[..., 3] = 1
+    yy, xx = np.mgrid[0:Hh, 0:W]; cxp, cyp = W / 2, Hh * 0.58
+    px[(xx - cxp) ** 2 + (yy - cyp) ** 2 < (W * 0.36) ** 2, :3] = (0.05, 0.10, 0.45)
+    for ex in (-0.13, 0.13): px[(xx - cxp - ex * W) ** 2 + (yy - cyp - 0.06 * Hh) ** 2 < (W * 0.035) ** 2, :3] = 0.97
+    r = np.hypot(xx - cxp, yy - cyp + 0.02 * Hh); ang = np.arctan2(yy - cyp + 0.02 * Hh, xx - cxp)
+    px[(np.abs(r - W * 0.2) < W * 0.025) & (ang < -0.5) & (ang > -2.64), :3] = 0.97
+    px[int(Hh * 0.08):int(Hh * 0.16), int(W * 0.15):int(W * 0.85), :3] = (0.55, 0.12, 0.10)
+    img.pixels = px.ravel()
+    bm_ = mat("banner", (1, 1, 1), 0.9); nt = bm_.node_tree; t = nt.nodes.new("ShaderNodeTexImage"); t.image = img
+    nt.links.new(t.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    nt.links.new(t.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Emission Color"]); nt.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.35   # his blue holds in any light
+    return bm_
+
 def drop_mesh(name, size, loc, m, rot=(0, 0, 0)):
     """the mayor's blue drop: a flat teardrop sticker (point up), `size` = height in metres"""
     me = bpy.data.meshes.new(name); bm = bmesh.new()
