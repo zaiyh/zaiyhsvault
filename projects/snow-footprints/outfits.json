@@ -1,0 +1,18 @@
+{
+ "me":        {"shirt": {"kind": "sweater", "color": "#3a6ea5", "band": "#e8dcc4", "color2": "#3a6ea5"},
+               "pants": {"kind": "jeans", "color": "#2c3346", "shoes": "#6a4a30", "sole": "#2a2018", "shoeStyle": "boot"}},
+ "mum":     {"shirt": {"kind": "coat", "color": "#2e6a6e", "collar": "#e6dcc8", "buttons": "#c8a040"},
+               "pants": {"kind": "slacks", "color": "#3a3a42", "shoes": "#5a4636", "sole": "#2a2420", "shoeStyle": "boot", "tape": "#c4c8ce"}},
+ "mum_flour": {"shirt": {"kind": "coat", "color": "#2e6a6e", "collar": "#e6dcc8", "buttons": "#c8a040", "dust": "#f6f2ea"},
+               "pants": {"kind": "slacks", "color": "#3a3a42", "shoes": "#5a4636", "sole": "#2a2420", "shoeStyle": "boot", "tape": "#c4c8ce"}},
+ "hugo":      {"shirt": {"kind": "hoodie", "color": "#d08a2a", "color2": "#f0ece4"},
+               "pants": {"kind": "jeans", "color": "#34415e", "shoes": "#f0ece4", "sole": "#c8c4bc", "shoeStyle": "sneaker"}},
+ "pike":      {"shirt": {"kind": "coat", "color": "#22305a", "collar": "#18213e", "buttons": "#d8b048", "badge": "#e8c850", "belt": "#151212"},
+               "pants": {"kind": "slacks", "color": "#1e2638", "shoes": "#141212", "sole": "#0c0a0a", "shoeStyle": "boot"}},
+ "hale":      {"shirt": {"kind": "buttonup", "color": "#f2efe8", "color2": "#c8c2b6"},
+               "pants": {"kind": "slacks", "color": "#8a7660", "shoes": "#3a2a20"}},
+ "lund":      {"shirt": {"kind": "coat", "color": "#3c3a3a", "collar": "#262424", "buttons": "#1a1818"},
+               "pants": {"kind": "slacks", "color": "#2a2a2e", "shoes": "#141212", "sole": "#0c0a0a", "shoeStyle": "boot"}},
+ "mayor":     {"shirt": {"kind": "suit", "color": "#5a2a4a", "tie": "#d8a838", "shirt": "#f4ece0"},
+               "pants": {"kind": "slacks", "color": "#4e2440", "shoes": "#1c1a1a", "sole": "#2a2626"}}
+}

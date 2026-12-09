@@ -1,0 +1,17 @@
+{
+ "me": {
+  "skin": "#694028",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "main_me/me_Handle1.obj"
+     ]
+    }
+   ],
+   "source": "zaiyh's me.obj (2026-12-09): the curls only; the halo (Handle2) is off (zaiyh)"
+  },
+  "mainCharacter": true
+ }
+}

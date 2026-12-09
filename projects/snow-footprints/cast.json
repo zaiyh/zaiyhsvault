@@ -1,14 +1,154 @@
 {
-  "pip":    { "skin": "#d9a27a", "hair": { "style": "bun", "color": "#2a6f6a" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f2c230" },
-                          "sleeves": { "color": "#f2c230", "cuff": "#2b3a67" }, "legs": { "color": "#2b3a67", "shoes": "#141826" } } },
-  "nana":   { "skin": "#b98562", "hair": { "style": "tufts", "color": "#e6e2da" },
-              "outfit": { "torso": { "kind": "stripes", "color": "#7a4a9a", "color2": "#e8d8f0", "bands": 6 },
-                          "sleeves": { "color": "#7a4a9a" }, "legs": { "color": "#4a3a50", "shoes": "#f2f0ee" } } },
-  "baker":  { "skin": "#f0d0b0", "hair": { "style": "beanie", "color": "#f4f2ee" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f4f2ee" },
-                          "sleeves": { "color": "#f4f2ee", "length": 0.4 }, "legs": { "color": "#6a5a4a" } } },
-  "guard":  { "skin": "#8a5a3a", "hair": { "style": "spikyTop", "color": "#1c1a1a" },
-              "outfit": { "torso": { "kind": "plaid", "color": "#2a6f6a", "color2": "#143a38" },
-                          "sleeves": { "color": "#2a6f6a" }, "legs": { "color": "#2b2726" } } }
+ "me": {
+  "skin": "#694028",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "main_me/me_Handle1.obj"
+     ]
+    }
+   ],
+   "source": "zaiyh's me.obj (2026-12-09): the curls only; the halo (Handle2) is off (zaiyh)"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/me_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/me_pants.png"
+  },
+  "mainCharacter": true
+ },
+ "mum": {
+  "skin": "#c99272",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Mom/Mom_Handle47.obj"
+     ],
+     "color": "#4a2e22"
+    }
+   ],
+   "catalogNote": "library rig Mom"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/mum_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/mum_pants.png"
+  }
+ },
+ "mum_flour": {
+  "skin": "#c99272",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Mom/Mom_Handle47.obj"
+     ],
+     "color": "#4a2e22"
+    }
+   ],
+   "catalogNote": "library rig Mom"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/mum_flour_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/mum_flour_pants.png"
+  }
+ },
+ "hugo": {
+  "skin": "#f0c8a8",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Bowie/Bowie_Handle77.obj"
+     ],
+     "color": "#b0602a"
+    }
+   ],
+   "catalogNote": "library rig Bowie"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/hugo_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/hugo_pants.png"
+  }
+ },
+ "pike": {
+  "skin": "#e8b890",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Harold/Harold_Handle157.obj"
+     ],
+     "color": "#8a8580"
+    }
+   ],
+   "catalogNote": "library rig Harold"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/pike_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/pike_pants.png"
+  }
+ },
+ "hale": {
+  "skin": "#f2cfae",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Danny/Danny_Handle93.obj"
+     ],
+     "color": "#d8cfc0"
+    }
+   ],
+   "catalogNote": "library rig Danny"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/hale_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/hale_pants.png"
+  }
+ },
+ "lund": {
+  "skin": "#8a5a3a",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Winston/Winston_Handle133.obj"
+     ],
+     "color": "#1e1a18"
+    }
+   ],
+   "catalogNote": "library rig Winston"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/lund_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/lund_pants.png"
+  }
+ },
+ "mayor": {
+  "skin": "#e8bb94",
+  "build": "story",
+  "hair": {
+   "roblox": [
+    {
+     "files": [
+      "library/Henry/Henry_Handle125.obj"
+     ],
+     "color": "#c8a060"
+    }
+   ],
+   "catalogNote": "library rig Henry"
+  },
+  "outfit": {
+   "shirtTemplate": "assets/roblox/clothing/snow-footprints/mayor_shirt.png",
+   "pantsTemplate": "assets/roblox/clothing/snow-footprints/mayor_pants.png"
+  }
+ }
 }

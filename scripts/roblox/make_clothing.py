@@ -3,7 +3,8 @@ flat colour with a fabric grain, soft shading toward the edges, fold creases, se
 drawn into Roblox's 585x559 Shirt/Pants template so r6.clothed() wears them like real catalog clothing.
   python scripts/roblox/make_clothing.py <outfits.json> <out dir>
 outfits.json: {"<name>": {"shirt": {"kind": "sweater", "color": "#7a2e2e", ...}, "pants": {"kind": "jeans", ...}}}
-Shirt kinds: tee, sweater, hoodie, suit, buttonup. Pants kinds: jeans, slacks. Options per kind are read below.
+Shirt kinds: tee, sweater, hoodie, suit, buttonup, coat (collar, buttons, badge, belt). Any shirt: dust (flour/snow
+colour on the shoulders). Pants kinds: jeans, slacks; pants: tape (silver bands round the boots). Options per kind are read below.
 Writes <out dir>/<name>_shirt.png and <name>_pants.png."""
 import sys, os, json
 import numpy as np
@@ -50,6 +51,11 @@ def shade(f, strength=0.3, top=0.0):
     f.mul(1 - strength * (1 - np.clip(e, 0, 1)) ** 2)
     if top: f.mul(1 - top * np.exp(-f.v * 14))
 
+def dust(f, col, seed, reach):
+    """flour or snow dusted from above: speckles thick at the top, thinning down over `reach` (0..1)"""
+    r = np.random.default_rng(seed); m = r.random(f.a.shape) < 0.3 * np.exp(-f.v / reach)
+    f.c[m] = f.c[m] * 0.3 + rgb(col) * 0.7
+
 def stitch(f, x0, y0, x1, y1, col, dash=4):
     """a dashed stitch line, 1 px"""
     n = int(max(abs(x1 - x0) * f.w, abs(y1 - y0) * f.h))
@@ -67,7 +73,7 @@ def dark(h, k=0.6): return "#%02x%02x%02x" % tuple(int(c * 255 * k) for c in rgb
 
 # ------------------------------------------------------------------ shirts
 def shirt(spec, seed=1):
-    kind, col = spec["kind"], spec["color"]; c2 = spec.get("color2", "#f2f0ea"); fab = {"sweater": "knit", "suit": "wool"}.get(kind, "cotton")
+    kind, col = spec["kind"], spec["color"]; c2 = spec.get("color2", "#f2f0ea"); fab = {"sweater": "knit", "suit": "wool", "coat": "wool"}.get(kind, "cotton")
     img = np.zeros((H, W, 4), np.float32)
     def put(face, x, y): img[y:y + face.h, x:x + face.w, :3] = np.clip(face.c, 0, 1); img[y:y + face.h, x:x + face.w, 3] = face.a
     for k, (x, y, w, h) in TORSO.items():
@@ -99,6 +105,14 @@ def shirt(spec, seed=1):
                     for yy in np.arange(0.15, 0.95, 0.17): f.fill(np.hypot(f.u - 0.53, f.v - yy) < 0.018, c2)
                     for s in (-1, 1): f.line(0.5, 0.0, 0.5 + s * 0.17, 0.09, 0.02, 0.75)               # collar points
                     f.line(0.18, 0.2, 0.36, 0.2, 0.01, 0.8); stitch(f, 0.18, 0.37, 0.36, 0.37, dark(col, 0.75))
+            if kind == "coat":   # winter wool coat: wide collar, double row of buttons, flap pockets, optional badge
+                f.fill((f.v < 0.16) & (np.abs(f.u - 0.5) < 0.42 - f.v), spec.get("collar", dark(col, 0.8)))
+                f.line(0.5, 0.0, 0.5, 1, 0.012, 0.7)
+                for xx in (0.38, 0.62):
+                    for yy in (0.3, 0.5, 0.7): f.fill(np.hypot(f.u - xx, f.v - yy) < 0.028, spec.get("buttons", dark(col, 0.45)))
+                for xx in (0.2, 0.8): f.line(xx - 0.12, 0.8, xx + 0.12, 0.8, 0.014, 0.7); f.c[(np.abs(f.u - xx) < 0.12) & (f.v > 0.8) & (f.v < 0.95)] *= 0.94
+                if "badge" in spec: f.fill((np.abs(f.u - 0.22) + np.abs(f.v - 0.3) * 0.8) < 0.07, spec["badge"])
+                if "belt" in spec: f.fill(np.abs(f.v - 0.62) < 0.035, spec["belt"])
             if kind == "tee": stitch(f, 0, 0.95, 1, 0.95, dark(col, 0.75))
             for s in (-1, 1): f.line(0.5 + s * 0.5, 0.12, 0.5 + s * 0.3, 0.32, 0.03, 0.85)              # folds under the arms
             f.line(0.32, 0.78, 0.45, 0.88, 0.025, 0.85); f.line(0.66, 0.8, 0.55, 0.9, 0.025, 0.85)
@@ -110,6 +124,7 @@ def shirt(spec, seed=1):
             if kind == "hoodie": rib(f, 0.9, 1)
         if k in ("R", "L"): stitch(f, 0.5, 0, 0.5, 1, dark(col, 0.78))
         shade(f, 0.3 if k in "FB" else 0.36, top=0.1 if k in "FB" else 0)
+        if spec.get("dust"): dust(f, spec["dust"], seed + hash(k) % 97, 0.1 if k != "U" else 1)
         put(f, x, y)
     sleeve = spec.get("sleeve", 0.42 if kind == "tee" else 1.0)
     for side, faces in LIMB.items():
@@ -120,12 +135,15 @@ def shirt(spec, seed=1):
                 if sleeve < 1: f.a[f.v > sleeve] = 0
                 cuff = min(sleeve, 1) - 0.08
                 if kind in ("sweater", "hoodie") and sleeve >= 1: rib(f, 0.88, 1)
+                if kind == "coat": f.fill(f.v > 0.86, spec.get("collar", dark(col, 0.8))); f.line(0, 0.86, 1, 0.86, 0.01, 0.7)   # turned-back cuff
                 if kind == "suit": f.fill(f.v > 0.93, spec.get("shirt", "#f4f2ee")); f.line(0, 0.92, 1, 0.92, 0.01, 0.7)
                 if kind in ("tee",): stitch(f, 0, cuff + 0.03, 1, cuff + 0.03, dark(col, 0.75))
                 if k in ("F", "i"): f.line(0.15, 0.48, 0.85, 0.56, 0.025, 0.82); f.line(0.3, 0.6, 0.7, 0.63, 0.018, 0.88)   # elbow creases
                 if k == "o": stitch(f, 0.5, 0, 0.5, sleeve, dark(col, 0.78))
                 f.line(0.0, 0.03, 1.0, 0.03, 0.03, 0.82)                                               # shoulder seam
                 shade(f, 0.34, top=0.12)
+                if spec.get("dust"): dust(f, spec["dust"], seed + hash(side + k) % 97, 0.07)
+            elif k == "U" and spec.get("dust"): shade(f, 0.2); dust(f, spec["dust"], seed + hash(side) % 97, 1)
             elif k == "D":
                 if sleeve < 1: f.a[:] = 0
                 else: f.mul(0.8)
@@ -170,6 +188,9 @@ def pants(spec, seed=2):
                 f.fill(f.v > 0.965, sole)
                 if k == "F" and spec.get("shoeStyle", "shoe") == "sneaker":
                     for yy in (top + 0.03, top + 0.06): f.fill((np.abs(f.v - yy) < 0.006) & (np.abs(f.u - 0.5) < 0.18), sole)
+                if spec.get("tape"):   # boots held together with silver tape, wrapped round every side
+                    for yy in (top + 0.035, top + 0.085):
+                        b = np.abs(f.v - yy) < 0.016; f.fill(b, spec["tape"]); f.c[b] *= (0.85 + 0.25 * f.rng.random(f.a.shape))[b][..., None]
             elif k == "D": f.fill(np.ones_like(f.a, bool), sole)
             else: shade(f, 0.2)
             put(f, x, y)

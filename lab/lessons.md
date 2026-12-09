@@ -47,9 +47,9 @@ Clothes are matte. **Clothing is made per video (zaiyh, 2026-12-09: "no need to 
 per video"):** no clothing library ahead of time; at stage 4 each character's outfit is picked or drawn for that story
 (catalog, zaiyh's sheets, or scripts/roblox/make_clothing.py) into assets/roblox/clothing/<project>/. Test: out/blender/body_outfits_test.png.
 
-**One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
-made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
-video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).
+**One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character is the
+character in zaiyh's me.obj (assets/main_character/main.json and README.md; not the hair library's "Me"): his hair is copied unchanged into every cast.json as `me`;
+his clothes and facial expressions are chosen per video. Every other character is new per video.
 
 **Every video gets brand-new sets (zaiyh, 2026-12-09).** Build new Blender world scripts at stage 4 for every set the
 story uses; never reuse an earlier video's room. Helpers and props may be reused (SKILL.md stage 4).
