@@ -23,6 +23,11 @@ full sets plus one-shot vignettes), an exterior with a sign for each new place, 
 readable story props, a different light and time of day per place, depth in every frame, extras doing jobs, visible
 effects for the rule, recurring landmarks. List the places in the beat table and show them with the cast sheet.
 
+**Real Roblox clothing, not painted (zaiyh, 2026-12-09: "the realistic clothing look ... instead of the plain look").**
+At stage 4 dress every character in catalog Shirts and Pants (templates with folds and fabric): `outfit.shirtTemplate` /
+`pantsTemplate` in cast.json, how-to in assets/roblox/clothing/README.md. Pick clothes that tell who they are (a suit,
+a uniform, a knit sweater, work clothes); downloads need zaiyh's OK. Painted clothes only as a fallback.
+
 **One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
 made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
 video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).

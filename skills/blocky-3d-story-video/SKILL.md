@@ -67,7 +67,7 @@ Report the result in plain words: pace (the raw read is then sped up to the stud
 - **If the user asks for a voice description** to design a similar voice in a text-to-speech service, read `references/voice.md`. Do not generate the voice yourself unless asked; it costs the user credits.
 
 ### 4. Characters ✋
-Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`; hair by catalog ID, `assets/roblox/hair/README.md`), then render the Blender cast sheet:
+Re-read the approved script and list every character and crowd it needs, with what each must show (who is the narrator, who belongs to which side, who appears at night). Write `projects/<name>/cast.json` (options in `references/catalogue.md`; hair by catalog ID, `assets/roblox/hair/README.md`; real Roblox Shirts and Pants by catalog ID, `assets/roblox/clothing/README.md`), then render the Blender cast sheet:
 ```
 blender -b -P scripts/blender/world/cast_sheet.py -- out/blender/<name>_cast.png 50 projects/<name>
 ```

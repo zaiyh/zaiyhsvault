@@ -151,6 +151,7 @@ def animate_blue(root, key, blue, f0, n):
                 full = o.scale.copy()
                 for lf in range(n):
                     o.scale = full * max(0.001, min(1.0, val(keyed["ears"], lf) / 0.6)); o.keyframe_insert("scale", frame=f0 + lf)
+    # shortcut: the fade repaints the sleeves with r6.shirt (painted clothes); upgrade it if a template-clothed character fades
     if "arms" in keyed:                   # sleeve picture with plain skin and with blue skin, mixed by the keyed value
         _t0, a0 = r6.shirt(dict(spec, _key=key), skin); _t1, a1 = r6.shirt(dict(spec, _key=key), r6.AV.mix_hex(skin, r6.BLUE, 1.0))
         img0 = next(nd.image for nd in a0["front"].node_tree.nodes if nd.type == "TEX_IMAGE")

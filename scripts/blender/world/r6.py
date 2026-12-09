@@ -127,6 +127,33 @@ def pants(spec, skin):
         return imat("pants" + k, cv.image("pants" + k))
     m = {k: side(k) for k in ("front", "back", "left", "right")}; m["top"] = cmat(c); m["bottom"] = cmat(shoe); return m
 
+# ------------------------------------------------------------------ real Roblox classic clothing (zaiyh, 2026-12-09)
+# A Shirt/Pants template (585x559, from the catalog by ID) is cut into each side of a part, exactly as Roblox maps it.
+# Sides are ours (AXES): "left" is -x = the character's right. Boxes: (x, y from the top, w, h) in template pixels.
+TPL = {"torso": {"front": (231, 74, 128, 128), "back": (427, 74, 128, 128), "left": (165, 74, 64, 128), "right": (361, 74, 64, 128),
+                 "top": (231, 8, 128, 64), "bottom": (231, 204, 128, 64)},
+       "R": {"front": (217, 355, 64, 128), "left": (151, 355, 64, 128), "back": (85, 355, 64, 128), "right": (19, 355, 64, 128),
+             "top": (217, 289, 64, 64), "bottom": (217, 485, 64, 64)},
+       "L": {"front": (308, 355, 64, 128), "right": (374, 355, 64, 128), "back": (440, 355, 64, 128), "left": (506, 355, 64, 128),
+             "top": (308, 289, 64, 64), "bottom": (308, 485, 64, 64)}}
+_TPL = {}
+def _template(path):
+    if path not in _TPL:
+        im = bpy.data.images.load(os.path.join(ROOT, path)); w, h = im.size
+        _TPL[path] = np.array(im.pixels[:], np.float32).reshape(h, w, 4)   # rows from the bottom
+    return _TPL[path]
+def clothed(name, under, part, files):
+    """Per-side materials for `part` ("torso", "R", "L"): the templates in `files` laid in order over the colour `under`."""
+    mats = {}
+    for side, (x, y, w, h) in TPL[part].items():
+        out = np.zeros((h, w, 4), np.float32); out[..., :3] = rgb(under); out[..., 3] = 1
+        for f in files:
+            a = _template(f); H = a.shape[0]; c = a[H - y - h:H - y, x:x + w]; al = c[..., 3:4]
+            out[..., :3] = out[..., :3] * (1 - al) + c[..., :3] * al
+        im = bpy.data.images.new(f"{name}_{side}", w, h); im.pixels.foreach_set(out.ravel()); im.pack()
+        mats[side] = imat(f"{name}_{side}", im)
+    return mats
+
 # ------------------------------------------------------------------ faces drawn the way Roblox face decals look:
 # solid black tall oval eyes, thick black brows, thin black line mouths or open black mouths with white teeth.
 # Same for every character (no per-character eye shapes); expressions from avatar.FACES (eyes, brows, mouth, extras).
@@ -408,19 +435,27 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
     def pivot(name, at, parent=None):
         e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = at
         return W._link_parent(e, parent or root)
-    torso_m, arm_m = shirt(spec, AV.mix_hex(skin, BLUE, bv("arms"))); leg_m = pants(spec, skin)
+    ot = spec.get("outfit", {}); st, pt = ot.get("shirtTemplate"), ot.get("pantsTemplate")
+    if st or pt:   # real Roblox clothing: shirt over pants on the torso, shirt on the arms, pants on the legs
+        hand = AV.mix_hex(skin, BLUE, bv("arms")); both = [f for f in (pt, st) if f]
+        torso_m = clothed(key + "_torso", skin, "torso", both)
+        arm_m = {s: clothed(f"{key}_arm{s}", hand, s, [st] if st else []) for s in "RL"}
+        leg_m = {s: clothed(f"{key}_leg{s}", skin, s, [pt] if pt else []) for s in "RL"}
+    else:
+        torso_m, a, l = *shirt(spec, AV.mix_hex(skin, BLUE, bv("arms"))), pants(spec, skin)
+        arm_m, leg_m = {"R": a, "L": a}, {"R": l, "L": l}
     D = dummy()                                          # every character uses the user's R6 dummy
     hipZ = D["legR"][2][2] + D["legR"][3][2] / 2
     for s, side in ((-1, "R"), (1, "L")):
         c = D["leg" + side][2]; hp = pivot("hip" + side, (c[0], c[1], hipZ))
-        dpart("leg" + side, "leg" + side, leg_m, hp)
+        dpart("leg" + side, "leg" + side, leg_m[side], hp)
         hp.rotation_euler = (math.radians(pz.get("hips", (0, 0))[0 if s < 0 else 1]), 0, 0)
     body = pivot("body", (0, 0, hipZ))
     dpart("torso", "torso", torso_m, body)
     for s, side in ((-1, "R"), (1, "L")):
         c, sz = D["arm" + side][2], D["arm" + side][3]
         ap = pivot("arm" + side, (c[0], c[1], c[2] + sz[2] / 2 - 0.25 * U), body)
-        dpart("arm" + side, "arm" + side, arm_m, ap)
+        dpart("arm" + side, "arm" + side, arm_m[side], ap)
         rx, ry = pz.get(side, (0, 0)); ap.rotation_euler = (math.radians(rx), math.radians(ry), 0)
     hc = D["head"][2][2]; neck = D["torso"][2][2] + D["torso"][3][2] / 2
     hd = pivot("headpivot", (0, 0, neck), body)
