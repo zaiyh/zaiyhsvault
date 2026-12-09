@@ -62,10 +62,10 @@ magnifier, loaves, jar) sit on the ground; nobody holds anything.
 | 73 | "A grown-up's stride ..." | Pike steps in through our front door (doorway entrance) |
 | 79, 81 | Kids shovel the square / the whole town came | kids shovelling; townsfolk walking in to watch |
 | 82 | Pike drew a line beside the trail | Pike walks backwards, drawing the line with his boot heel |
-| 86-88 | Step. Leap. Step. Leap. | I stride and leap along the trail, the camera tracking beside me |
+| 86-88 | Step. Leap. Step. Leap. | **fully animated** (zaiyh): 86 a long stride into the first print; 87 a real jump (crouch, take off, legs split in the air, land on the next print with a small snow puff and a dip); 88 step, leap again, the camera tracking beside me and the crowd turning to follow. The prints under me land exactly 1 m apart |
 | 91 | Pike laid his tape | Pike kneels and pulls the tape out |
 | 97 | I tipped my sled jar out | I tip the jar; coins slide out on the counter |
-| 99-101 | Now I shovel the square ... Hugo showed up with his own shovel | I shovel; Hugo walks in carrying his shovel; we shovel side by side |
+| 99-102 | Now I shovel the square ... Hugo showed up with his own shovel ... Neither did I | **shovels in hands the whole ending** (zaiyh; v1 had one loose shovel in 99 and none in 100-102): 99 I shovel (loop, snow flicking off); 100 Hugo walks in carrying his shovel on his shoulder; 101 we shovel side by side in step; 102 I keep shovelling, a small smile. Kids in 79 also hold shovels |
 | 104-105 | Same shoe size ... | Mum and I walk side by side across the square at sunrise, toward the lens (the bookend) |
 
 About 40 of 105 shots gain movement; the rest keep their faces and gestures.
