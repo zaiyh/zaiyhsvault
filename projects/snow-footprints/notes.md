@@ -1,6 +1,15 @@
 # snow-footprints: decisions
 
-## Stage 5 (2026-12-09, awaiting zaiyh's approval)
+## Stages 6-7 (2026-12-09, zaiyh: "Ok render")
+- Captions one word at a time like Old Souls (zaiyh; build-video.ts default now).
+- Mix: narration + 43 placed sounds + "Fallen Down" cover (../../undertale-fallen_down_but_more_comforting.wav), 7 dB
+  under the voice, `mix_audio.py ... --tail 2.5` -> public/audio/snow-footprints.wav (134.96 s).
+- Render: `& scripts/blender/render_all.ps1 -Name snow-footprints -Sets @('snow_home','snow_lane','snow_bakery','snow_pond','snow_square','snow_square@sunrise')`
+  (call it with `&`, not `powershell -File`, or the list arrives as one string). 33 min of frames + encode.
+  -> out/snow-footprints_blender.mp4 (134.98 s, 1080x1920). Outdoor snow shots get falling snow past the lens.
+- Next: stage 8 quality review.
+
+## Stage 5 (2026-12-09, approved)
 - Generator: projects/snow-footprints/make_story.py (105 shots, mean 1.26 s, swing OK). Every actor carries its Blender spot
   (`bl`: x, y, z, look x, y, seat) and shots their Blender framing (`bl`: cam, frame, props, crowd, light: "sunrise").
   scripts/blender/storyboard.py reads them (snow sets in MODULE/VIEW, props incl. Lund's dog, winter extras with library

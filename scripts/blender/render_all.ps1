@@ -36,4 +36,4 @@ if ($Shots) { Write-Host "only some shots were rendered (-Shots): not encoding t
 npx remotion render src/index.ts BlenderFinal "out/${Name}_blender.mp4" "--props=$proj/blender_final.json" --crf=16 --concurrency=2 --timeout=180000 *> out/logs/rv_encode.log
 if ($LASTEXITCODE -ne 0) { Get-Content out/logs/rv_encode.log -Tail 15; throw "encode failed, see out/logs/rv_encode.log" }
 Write-Host "wrote out/${Name}_blender.mp4"
-if (-not $Keep) { Remove-Item -Recurse -Force $frames, "${frames}_tv"; Write-Host "deleted the frames ($frames)" }
+if (-not $Keep) { Remove-Item -Recurse -Force $frames, "${frames}_tv" -ErrorAction SilentlyContinue; Write-Host "deleted the frames ($frames)" }
