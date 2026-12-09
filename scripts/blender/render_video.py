@@ -372,6 +372,8 @@ OVERRIDE = {   # the reveal sequence and the ending, as zaiyh listed them (notes
     "83_rightone": dict(move="rise", k=0.0, ease="inout"),
 }
 
+FACE_FRONT = {"03_patch"}   # the storyboard had Otto's back here, but the line is about the patch on his nose
+
 def plan(i, sid, st):
     lab = LABELS[i - 1]["camera"]; m = re.search(r"push-in (\d+)", lab); push = int(m.group(1)) / 100 if m else 0.2
     frame = st["frame"]; trouble = i in TROUBLE; sgn = 1 if i % 2 else -1
@@ -476,6 +478,10 @@ def main():
                 c = SB.head_pos(root) - (V((0, 0, 1.6 * r6.U)) if part == "arms" else V())
                 st["extra"].extend(sparkle_burst(c, f0, lf, n, 1.6 * r6.U, seed=f"{shot['id']}{ac['key']}{part}"))
         st["extra"].extend(ambient_fx(i, st, f0, n))
+        if shot["id"] in FACE_FRONT and st["made"]:   # the face has to be seen: camera in front of it, a little to the side
+            r0 = st["made"][0]; yw = r0.rotation_euler.z; h = SB.head_pos(r0)
+            fwd = V((math.sin(yw), -math.cos(yw), 0)); side = V((math.cos(yw), math.sin(yw), 0))
+            st.update(p=h + fwd * 1.6 + side * 0.45 + V((0, 0, 0.1)), aim=h + V((0, 0, 0.05)), lens=35, fstop=2.8)
         if SB.SET == "townSquare": town_night(LABELS[i - 1]["look"].startswith("NIGHT"))
         cam, pl = camera_track(i, shot["id"], st, f0, n)
         aim_e = bpy.data.objects.new("keyaim", None); bpy.context.scene.collection.objects.link(aim_e); aim_e.location = st["aim"]
