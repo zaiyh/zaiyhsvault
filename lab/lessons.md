@@ -7,6 +7,12 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From liars-blue stage 6 (zaiyh, 2026-12-09): **camera work at the level of the "old souls" reference** for every Blender
+render. Read lab/camera-old-souls.md; the renderer (scripts/blender/render_video.py `plan()`) builds it in: a real 3D
+move on every shot ending on the approved framing, fast-then-settle dollies, orbits with Dutch roll in the tense act,
+crane on wides, pull-backs on quiet beats (~1 in 8), whip-ins with motion blur. Our v1 moved like a 2D push (speed 4.8
+vs 6.4, 1 pull-back vs 18).
+
 From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
 - Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
   now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`

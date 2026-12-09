@@ -179,11 +179,15 @@ HATCH_VIEW = {"55_hatch": ((1.95, 4.2, 1.8), (1.7, 3.35, 1.55), 28, 2.8), "57_go
               "59_names": ((1.72, 3.86, 1.58), (1.7, 3.485, 1.56), 45, 2.8), "60_grandmaline": ((1.69, 3.74, 1.57), (1.7, 3.488, 1.564), 50, 1.4),
               "61_bottom": ((1.71, 3.74, 1.52), (1.7, 3.488, 1.50), 50, 1.4)}
 
-n = 0
-for i, shot in enumerate(story["shots"], 1):
-    if shot["set"] != SET or ((shot["id"] in HATCH_SHOTS) != HATCH and SET == "classroom"): continue
+def mine(shot):
+    """is this shot staged by this run (its set, and the hatch view for the reveal close-ups)"""
+    return shot["set"] == SET and not ((shot["id"] in HATCH_SHOTS) != HATCH and SET == "classroom")
+
+def stage(i, shot, feed_fn=None):
+    """build shot i's actors, extras, face key and TV picture; returns them with the approved camera (p, aim, lens, fstop).
+    feed_fn(i, face) -> the TV screen plane, or None for the still feed (render_video.py passes an animated one)"""
     tv = next((ac for ac in shot.get("actors", []) if ac["pos"][0] >= 100), None)
-    feed = tv_feed(i, (tv.get("faces") or [{"v": "neutralTalk"}])[-1]["v"]) if tv and SCREEN else None
+    feed = (feed_fn or tv_feed)(i, (tv.get("faces") or [{"v": "neutralTalk"}])[-1]["v"]) if tv and SCREEN else None
     made, extra, acs = [], [], actors_of(shot)
     for ac in acs:
         made.append(r6.avatar(ac["key"], cast[ac["key"]], ac["loc"], ac["yaw"], ac["pose"], ac["face"], ac["blue"], seat_h=ac["seat"]))
@@ -208,10 +212,22 @@ for i, shot in enumerate(story["shots"], 1):
         else: a_ = V(c); p = a_ + V((0.06, -0.8, 0.04)); lens, fstop = 35, 2.8
     else:
         p, a_, lens = VIEW[SET]
-    cam = W.camera(tuple(p), tuple(a_), lens=lens, fstop=fstop)
-    for k in extra: k.constraints.new("TRACK_TO").target = cam.constraints[0].target
-    W.render(os.path.join(OUTDIR, f"{i:03d}.png"), SCALE, cam, samples=16, save_blend=False); n += 1
-    for r in made + crowd:
+    return dict(acs=acs, made=made, crowd=crowd, extra=extra, feed=feed, p=V(tuple(p)), aim=V(tuple(a_)), lens=lens, fstop=fstop, frame=frame)
+
+def unstage(st, more=()):
+    for r in st["made"] + st["crowd"]:
         for o in list(r.children_recursive) + [r]: bpy.data.objects.remove(o, do_unlink=True)
-    for o in extra + ([feed] if feed else []) + [c.target for c in cam.constraints if c.target] + [cam]: bpy.data.objects.remove(o, do_unlink=True)
-print("storyboard:", SET, "hatch" if HATCH else "", n, "frames")
+    for o in st["extra"] + ([st["feed"]] if st["feed"] else []) + list(more): bpy.data.objects.remove(o, do_unlink=True)
+
+def main():
+    n = 0
+    for i, shot in enumerate(story["shots"], 1):
+        if not mine(shot): continue
+        st = stage(i, shot)
+        cam = W.camera(tuple(st["p"]), tuple(st["aim"]), lens=st["lens"], fstop=st["fstop"])
+        for k in st["extra"]: k.constraints.new("TRACK_TO").target = cam.constraints[0].target
+        W.render(os.path.join(OUTDIR, f"{i:03d}.png"), SCALE, cam, samples=16, save_blend=False); n += 1
+        unstage(st, [c.target for c in cam.constraints if c.target] + [cam])
+    print("storyboard:", SET, "hatch" if HATCH else "", n, "frames")
+
+if os.environ.get("BOARD_LIB") != "1": main()

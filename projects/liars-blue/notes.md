@@ -189,4 +189,10 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
 - Roblox Studio is connected as an MCP server (Roblox_Studio, Studio's built-in StudioMCP via %LOCALAPPDATA%\Roblox\mcp.bat);
   scripts/roblox/AttachHair.server.lua wears a hair with Humanoid:AddAccessory. Never sign in to Roblox for the user.
 - **Face Kit 2 faces (2026-12-09):** scripts/roblox/make_kit_faces.py builds 47 story faces (one eyes part + one mouth part each, eyes 14 px lower for this cast's fringes) into assets/roblox/faces/kit2; r6.face_decal uses them for everyone whose cast entry has no `faceSet: comic` (mayor and his blue variants keep the comic decals). Sheet: out/blender/liars-blue_kit_faces.png. Grandma's and Otto's fringes still cover their eyes in some shots (the hair meshes).
+- **Stage 6 (2026-12-09):** sounds and mix unchanged from 2026-12-08 (public/audio/liars-blue.wav, sounds.json committed).
+  zaiyh: build a Blender renderer, camera work "on the quality of" the old souls reference; render on the PC.
+  Camera study: lab/camera-old-souls.md. Renderer: scripts/blender/render_video.py (moves end on the approved board
+  framing; talk/blink faces from scripts/roblox/make_anim_faces.py; poses, blue fades, walking, live TV feed), whole
+  video: `powershell -File scripts/blender/render_all.ps1 -Name liars-blue` -> out/liars-blue_blender.mp4 (Remotion
+  BlenderFinal adds the same captions and mix).
 - **Stage 5 APPROVED (2026-12-09):** zaiyh approved the Blender storyboard (commit ba0ec40: Studio-fitted hair, extras, Face Kit 2 faces, comic mayor). Next: stage 6, the project file (sound effects first; sounds.json already has zaiyh's own edits).

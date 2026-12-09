@@ -182,6 +182,13 @@ def drop_mesh(name, size, loc, m, rot=(0, 0, 0)):
     return o
 
 def render(out, scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0, save_blend=True):
+    scn = setup(scale, cam_obj, res, samples, exposure); r = scn.render
+    os.makedirs(os.path.dirname(out), exist_ok=True); r.filepath = out; bpy.ops.render.render(write_still=True)
+    if save_blend: bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(out)[0] + ".blend")
+    print("WROTE", out)
+
+def setup(scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0):
+    """the studio look (EEVEE, AgX Punchy, bloom) on the scene; shared by stills and scripts/blender/render_video.py"""
     scn = bpy.context.scene; scn.camera = cam_obj
     for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
         try: scn.render.engine = eng; break
@@ -191,12 +198,12 @@ def render(out, scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0, save
     looks = [i.identifier for i in scn.view_settings.bl_rna.properties["look"].enum_items]
     scn.view_settings.look = next((l for l in looks if "Punchy" in l), next((l for l in looks if "Medium High Contrast" in l), "None"))   # saturated, like the reference
     ee = scn.eevee
-    for k, v in (("taa_render_samples", samples), ("use_shadows", True), ("use_volumetric_shadows", True), ("volumetric_end", 160.0), ("use_raytracing", True)):
-        if hasattr(ee, k): setattr(ee, k, v)
+    for k, v in (("taa_render_samples", samples), ("use_shadows", True), ("use_volumetric_shadows", True), ("volumetric_end", 160.0), ("use_raytracing", True), ("shadow_pool_size", "1024")):
+        try:
+            if hasattr(ee, k): setattr(ee, k, v)   # shadow pool: the full-size parlour overflowed the default (missing shadows)
+        except TypeError: pass
     _bloom(scn)
-    os.makedirs(os.path.dirname(out), exist_ok=True); r.filepath = out; bpy.ops.render.render(write_still=True)
-    if save_blend: bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(out)[0] + ".blend")
-    print("WROTE", out)
+    return scn
 
 def _bloom(scn, strength=0.5):
     """glow around lamps, screens and windows, as in the reference renders (compositor Glare, Blender 4 or 5 API)"""
