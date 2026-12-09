@@ -8,10 +8,13 @@
    56.2862
   ],
   "hair": [
-   "Handle1",
-   "Handle2",
    "Handle3"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle1": "glasses/band",
+   "Handle2": "glasses/band"
+  }
  },
  {
   "name": "Mikhail",
@@ -23,7 +26,9 @@
   ],
   "hair": [
    "Handle4"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Lincoln",
@@ -34,9 +39,12 @@
    47.4978
   ],
   "hair": [
-   "Handle5",
-   "Handle6"
-  ]
+   "Handle5"
+  ],
+  "faces": [],
+  "other": {
+   "Handle6": "hat"
+  }
  },
  {
   "name": "Ezra",
@@ -48,7 +56,9 @@
   ],
   "hair": [
    "Handle7"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Charlie",
@@ -59,10 +69,13 @@
    69.1732
   ],
   "hair": [
-   "Handle8",
-   "Handle9",
    "Handle10"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle8": "glasses/band",
+   "Handle9": "headphones/glasses/other"
+  }
  },
  {
   "name": "Blinn",
@@ -74,7 +87,9 @@
   ],
   "hair": [
    "Handle11"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Marcus",
@@ -85,9 +100,12 @@
    55.2128
   ],
   "hair": [
-   "Handle12",
    "Handle13"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle12": "neck"
+  }
  },
  {
   "name": "Emmanuel",
@@ -99,7 +117,9 @@
   ],
   "hair": [
    "Handle14"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Steven",
@@ -110,9 +130,12 @@
    92.9852
   ],
   "hair": [
-   "Handle15",
    "Handle16"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle15": "headphones/glasses/other"
+  }
  },
  {
   "name": "Christian",
@@ -123,9 +146,12 @@
    92.6236
   ],
   "hair": [
-   "Handle17",
    "Handle18"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle17": "hat"
+  }
  },
  {
   "name": "Noriel",
@@ -137,7 +163,9 @@
   ],
   "hair": [
    "Handle19"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Kennedy",
@@ -150,7 +178,9 @@
   "hair": [
    "Handle20",
    "Handle21"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Arvin",
@@ -161,9 +191,12 @@
    92.8138
   ],
   "hair": [
-   "Handle22",
    "Handle23"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle22": "hat"
+  }
  },
  {
   "name": "James",
@@ -175,7 +208,9 @@
   ],
   "hair": [
    "Handle24"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Von",
@@ -188,7 +223,9 @@
   "hair": [
    "Handle25",
    "Handle26"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "William",
@@ -200,7 +237,9 @@
   ],
   "hair": [
    "Handle27"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Ivan",
@@ -211,9 +250,12 @@
    92.626
   ],
   "hair": [
-   "Handle28",
    "Handle29"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle28": "glasses/band"
+  }
  },
  {
   "name": "Ford",
@@ -226,7 +268,9 @@
   "hair": [
    "Handle30",
    "Handle31"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Elijah",
@@ -237,9 +281,12 @@
    84.3381
   ],
   "hair": [
-   "Handle32",
    "Handle33"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle32": "glasses/band"
+  }
  },
  {
   "name": "Rany",
@@ -250,9 +297,12 @@
    84.1896
   ],
   "hair": [
-   "Handle34",
    "Handle35"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle34": "hat"
+  }
  },
  {
   "name": "Darcy",
@@ -264,7 +314,9 @@
   ],
   "hair": [
    "Handle36"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Jett",
@@ -277,7 +329,9 @@
   "hair": [
    "Handle37",
    "Handle38"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Joeward",
@@ -290,7 +344,9 @@
   "hair": [
    "Handle39",
    "Handle40"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "JhayMark",
@@ -302,7 +358,9 @@
   ],
   "hair": [
    "Handle41"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Rustom",
@@ -314,7 +372,9 @@
   ],
   "hair": [
    "Handle42"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Lox",
@@ -325,9 +385,12 @@
    76.7987
   ],
   "hair": [
-   "Handle43",
    "Handle44"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle43": "headphones/glasses/other"
+  }
  },
  {
   "name": "Sky",
@@ -338,9 +401,12 @@
    76.6502
   ],
   "hair": [
-   "Handle45",
    "Handle46"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle45": "glasses/band"
+  }
  },
  {
   "name": "Sky2",
@@ -351,9 +417,12 @@
    76.6386
   ],
   "hair": [
-   "Handle47",
    "Handle48"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle47": "glasses/band"
+  }
  },
  {
   "name": "Sky3",
@@ -364,10 +433,13 @@
    76.641
   ],
   "hair": [
-   "Handle49",
-   "Handle50",
    "Handle51"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle49": "glasses/band",
+   "Handle50": "headphones/glasses/other"
+  }
  },
  {
   "name": "Lance",
@@ -379,7 +451,9 @@
   ],
   "hair": [
    "Handle52"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Owen",
@@ -390,9 +464,12 @@
    40.1371
   ],
   "hair": [
-   "Handle53",
    "Handle54"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle53": "glasses/band"
+  }
  },
  {
   "name": "Ian",
@@ -404,7 +481,9 @@
   ],
   "hair": [
    "Handle55"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Adrian",
@@ -416,7 +495,9 @@
   ],
   "hair": [
    "Handle56"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Elias",
@@ -427,9 +508,12 @@
    62.2463
   ],
   "hair": [
-   "Handle57",
-   "Handle58"
-  ]
+   "Handle57"
+  ],
+  "faces": [],
+  "other": {
+   "Handle58": "neck"
+  }
  },
  {
   "name": "Mikki",
@@ -440,9 +524,12 @@
    62.225
   ],
   "hair": [
-   "Handle59",
    "Handle60"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle59": "headphones/glasses/other"
+  }
  },
  {
   "name": "Reuben",
@@ -453,9 +540,12 @@
    62.2962
   ],
   "hair": [
-   "Handle61",
    "Handle62"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle61": "glasses/band"
+  }
  },
  {
   "name": "Philip",
@@ -466,9 +556,12 @@
    62.4539
   ],
   "hair": [
-   "Handle63",
-   "Handle64"
-  ]
+   "Handle63"
+  ],
+  "faces": [],
+  "other": {
+   "Handle64": "glasses/band"
+  }
  },
  {
   "name": "Donnie",
@@ -480,7 +573,9 @@
   ],
   "hair": [
    "Handle65"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Devin",
@@ -493,7 +588,9 @@
   "hair": [
    "Handle66",
    "Handle67"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Lemmuel",
@@ -505,7 +602,9 @@
   ],
   "hair": [
    "Handle68"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Benjie",
@@ -516,9 +615,12 @@
    69.0788
   ],
   "hair": [
-   "Handle69",
    "Handle70"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle69": "glasses/band"
+  }
  },
  {
   "name": "Arch",
@@ -529,9 +631,12 @@
    69.0673
   ],
   "hair": [
-   "Handle71",
    "Handle72"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle71": "glasses/band"
+  }
  },
  {
   "name": "Jose",
@@ -543,7 +648,9 @@
   ],
   "hair": [
    "Handle73"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Crescarl",
@@ -555,7 +662,9 @@
   ],
   "hair": [
    "Handle74"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Miguel",
@@ -567,7 +676,9 @@
   ],
   "hair": [
    "Handle75"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Ryan",
@@ -579,7 +690,9 @@
   ],
   "hair": [
    "Handle76"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Bowie",
@@ -591,7 +704,9 @@
   ],
   "hair": [
    "Handle77"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Charlie2",
@@ -602,9 +717,12 @@
    68.9103
   ],
   "hair": [
-   "Handle78",
    "Handle79"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle78": "headphones/glasses/other"
+  }
  },
  {
   "name": "Cydrit",
@@ -615,9 +733,12 @@
    68.8988
   ],
   "hair": [
-   "Handle80",
    "Handle81"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle80": "headphones/glasses/other"
+  }
  },
  {
   "name": "Angelo",
@@ -629,7 +750,9 @@
   ],
   "hair": [
    "Handle82"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Griffin",
@@ -640,9 +763,12 @@
    55.6122
   ],
   "hair": [
-   "Handle83",
-   "Handle84"
-  ]
+   "Handle83"
+  ],
+  "faces": [],
+  "other": {
+   "Handle84": "glasses/band"
+  }
  },
  {
   "name": "Sam",
@@ -653,9 +779,12 @@
    55.6805
   ],
   "hair": [
-   "Handle85",
-   "Handle86"
-  ]
+   "Handle85"
+  ],
+  "faces": [],
+  "other": {
+   "Handle86": "glasses/band"
+  }
  },
  {
   "name": "Wyatt",
@@ -666,9 +795,12 @@
    55.7304
   ],
   "hair": [
-   "Handle87",
-   "Handle88"
-  ]
+   "Handle87"
+  ],
+  "faces": [],
+  "other": {
+   "Handle88": "hat"
+  }
  },
  {
   "name": "Quinton",
@@ -681,7 +813,9 @@
   "hair": [
    "Handle89",
    "Handle90"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Ollie",
@@ -693,7 +827,9 @@
   ],
   "hair": [
    "Handle91"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Blake",
@@ -705,7 +841,9 @@
   ],
   "hair": [
    "Handle92"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Danny",
@@ -717,7 +855,9 @@
   ],
   "hair": [
    "Handle93"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Alexander",
@@ -728,9 +868,12 @@
    47.1713
   ],
   "hair": [
-   "Handle94",
-   "Handle95"
-  ]
+   "Handle94"
+  ],
+  "faces": [],
+  "other": {
+   "Handle95": "hat"
+  }
  },
  {
   "name": "Levi",
@@ -742,20 +885,9 @@
   ],
   "hair": [
    "Handle96"
-  ]
- },
- {
-  "name": "Jamie",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -22.5945,
-   4.5,
-   47.2791
   ],
-  "hair": [
-   "Handle97",
-   "Handle98"
-  ]
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Michi",
@@ -767,7 +899,9 @@
   ],
   "hair": [
    "Handle99"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Shay",
@@ -778,35 +912,12 @@
    47.1805
   ],
   "hair": [
-   "Handle100",
-   "Handle101"
-  ]
- },
- {
-  "name": "Cole",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -9.5646,
-   4.5,
-   47.169
+   "Handle100"
   ],
-  "hair": [
-   "Handle102",
-   "Handle103"
-  ]
- },
- {
-  "name": "Faris",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -5.2739,
-   4.5,
-   47.1714
-  ],
-  "hair": [
-   "Handle105",
-   "Handle106"
-  ]
+  "faces": [],
+  "other": {
+   "Handle101": "hat"
+  }
  },
  {
   "name": "Wilson",
@@ -818,7 +929,9 @@
   ],
   "hair": [
    "Handle107"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Oscar",
@@ -830,7 +943,9 @@
   ],
   "hair": [
    "Handle108"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Ren",
@@ -842,7 +957,9 @@
   ],
   "hair": [
    "Handle109"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Trevor",
@@ -853,22 +970,12 @@
    40.3629
   ],
   "hair": [
-   "Handle110",
    "Handle111"
-  ]
- },
- {
-  "name": "Maximus",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -12.5734,
-   4.5009,
-   40.2052
   ],
-  "hair": [
-   "Handle112",
-   "Handle113"
-  ]
+  "faces": [],
+  "other": {
+   "Handle110": "headphones/glasses/other"
+  }
  },
  {
   "name": "Brett",
@@ -880,7 +987,9 @@
   ],
   "hair": [
    "Handle114"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Jeremy",
@@ -892,7 +1001,9 @@
   ],
   "hair": [
    "Handle115"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Pat",
@@ -903,10 +1014,13 @@
    33.1881
   ],
   "hair": [
-   "Handle116",
-   "Handle117",
-   "Handle118"
-  ]
+   "Handle117"
+  ],
+  "faces": [],
+  "other": {
+   "Handle116": "glasses/band",
+   "Handle118": "hat"
+  }
  },
  {
   "name": "Remy",
@@ -918,7 +1032,9 @@
   ],
   "hair": [
    "Handle119"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Bobby",
@@ -930,7 +1046,9 @@
   ],
   "hair": [
    "Handle120"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Clayton",
@@ -941,9 +1059,12 @@
    32.8568
   ],
   "hair": [
-   "Handle121",
    "Handle122"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle121": "headphones/glasses/other"
+  }
  },
  {
   "name": "Nikolai",
@@ -955,7 +1076,9 @@
   ],
   "hair": [
    "Handle123"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Tyson",
@@ -967,7 +1090,9 @@
   ],
   "hair": [
    "Handle124"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Henry",
@@ -979,7 +1104,9 @@
   ],
   "hair": [
    "Handle125"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Ellis",
@@ -990,10 +1117,13 @@
    33.065
   ],
   "hair": [
-   "Handle126",
-   "Handle127",
-   "Handle128"
-  ]
+   "Handle127"
+  ],
+  "faces": [],
+  "other": {
+   "Handle126": "glasses/band",
+   "Handle128": "hat"
+  }
  },
  {
   "name": "Harry",
@@ -1005,7 +1135,9 @@
   ],
   "hair": [
    "Handle129"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Terrence",
@@ -1016,9 +1148,12 @@
    32.905
   ],
   "hair": [
-   "Handle130",
    "Handle131"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle130": "headphones/glasses/other"
+  }
  },
  {
   "name": "Dwight",
@@ -1030,7 +1165,9 @@
   ],
   "hair": [
    "Handle132"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Winston",
@@ -1042,7 +1179,9 @@
   ],
   "hair": [
    "Handle133"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Randy",
@@ -1053,10 +1192,13 @@
    27.74
   ],
   "hair": [
-   "Handle134",
-   "Handle135",
    "Handle136"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle134": "headphones/glasses/other",
+   "Handle135": "hat"
+  }
  },
  {
   "name": "Sarge",
@@ -1068,7 +1210,9 @@
   ],
   "hair": [
    "Handle137"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Elliot",
@@ -1079,9 +1223,12 @@
    27.5183
   ],
   "hair": [
-   "Handle138",
    "Handle139"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle138": "glasses/band"
+  }
  },
  {
   "name": "Bryan",
@@ -1093,7 +1240,9 @@
   ],
   "hair": [
    "Handle140"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Cecil",
@@ -1104,9 +1253,12 @@
    27.2781
   ],
   "hair": [
-   "Handle141",
    "Handle142"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle141": "headphones/glasses/other"
+  }
  },
  {
   "name": "Jason",
@@ -1118,7 +1270,9 @@
   ],
   "hair": [
    "Handle143"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Tommy",
@@ -1130,7 +1284,9 @@
   ],
   "hair": [
    "Handle144"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Allan",
@@ -1141,21 +1297,12 @@
    27.6481
   ],
   "hair": [
-   "Handle145",
    "Handle146"
-  ]
- },
- {
-  "name": "Benson",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -34.5579,
-   4.5009,
-   27.4563
   ],
-  "hair": [
-   "Handle147"
-  ]
+  "faces": [],
+  "other": {
+   "Handle145": "hat"
+  }
  },
  {
   "name": "Haruto",
@@ -1167,7 +1314,9 @@
   ],
   "hair": [
    "Handle148"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Benjamin",
@@ -1178,24 +1327,13 @@
    21.7963
   ],
   "hair": [
-   "Handle149",
    "Handle150",
    "Handle151"
-  ]
- },
- {
-  "name": "Bradley",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   -20.8891,
-   4.5009,
-   21.5762
   ],
-  "hair": [
-   "Handle152",
-   "Handle153",
-   "Handle154"
-  ]
+  "faces": [],
+  "other": {
+   "Handle149": "glasses/band"
+  }
  },
  {
   "name": "Violet",
@@ -1206,9 +1344,12 @@
    21.0611
   ],
   "hair": [
-   "Handle155",
    "Handle156"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle155": "neck"
+  }
  },
  {
   "name": "Harold",
@@ -1220,7 +1361,9 @@
   ],
   "hair": [
    "Handle157"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Milo",
@@ -1232,19 +1375,9 @@
   ],
   "hair": [
    "Handle158"
-  ]
- },
- {
-  "name": "Todd",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hair.obj",
-  "head": [
-   0.8025,
-   4.5009,
-   21.3466
   ],
-  "hair": [
-   "Handle159"
-  ]
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Edward",
@@ -1255,9 +1388,12 @@
    21.2048
   ],
   "hair": [
-   "Shades1",
    "Hair1"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Shades1": "glasses/band"
+  }
  },
  {
   "name": "Nic",
@@ -1268,10 +1404,13 @@
    21.6645
   ],
   "hair": [
-   "Handle160",
-   "Handle161",
-   "Handle162"
-  ]
+   "Handle160"
+  ],
+  "faces": [],
+  "other": {
+   "Handle161": "neck",
+   "Handle162": "hat"
+  }
  },
  {
   "name": "Toji",
@@ -1282,19 +1421,12 @@
    25.0
   ],
   "hair": [
-   "Handle1",
-   "Handle2"
-  ]
- },
- {
-  "name": "Rig",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairmore.obj",
-  "head": [
-   -3.7541,
-   7.4973,
-   -3.4049
+   "Handle1"
   ],
-  "hair": []
+  "faces": [
+   "Handle2"
+  ],
+  "other": {}
  },
  {
   "name": "Nanami",
@@ -1305,10 +1437,14 @@
    22.0
   ],
   "hair": [
-   "Handle3",
-   "Handle5",
-   "Handle6"
-  ]
+   "Handle5"
+  ],
+  "faces": [
+   "Handle3"
+  ],
+  "other": {
+   "Handle6": "glasses/band"
+  }
  },
  {
   "name": "Muzan",
@@ -1319,10 +1455,14 @@
    17.0
   ],
   "hair": [
-   "Handle7",
-   "Handle8",
+   "Handle7"
+  ],
+  "faces": [
    "Handle9"
-  ]
+  ],
+  "other": {
+   "Handle8": "hat"
+  }
  },
  {
   "name": "Eren",
@@ -1333,9 +1473,12 @@
    23.0
   ],
   "hair": [
-   "Handle11",
    "Handle12"
-  ]
+  ],
+  "faces": [
+   "Handle11"
+  ],
+  "other": {}
  },
  {
   "name": "Akaza",
@@ -1346,10 +1489,14 @@
    17.0
   ],
   "hair": [
-   "Handle13",
-   "Handle15",
-   "Handle16"
-  ]
+   "Handle13"
+  ],
+  "faces": [
+   "Handle15"
+  ],
+  "other": {
+   "Handle16": "neck"
+  }
  },
  {
   "name": "NameItAnythingYouWant",
@@ -1362,7 +1509,9 @@
   "hair": [
    "Handle1",
    "Handle3"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "CuteGirl",
@@ -1374,7 +1523,9 @@
   ],
   "hair": [
    "Handle4"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "White",
@@ -1385,9 +1536,12 @@
    -51.0001
   ],
   "hair": [
-   "Handle10",
+   "Handle10"
+  ],
+  "faces": [
    "Handle13"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "VeronRemio",
@@ -1400,20 +1554,9 @@
   "hair": [
    "Handle15",
    "Handle16"
-  ]
- },
- {
-  "name": "Toji_hairttt",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   22.0,
-   4.5,
-   25.0
   ],
-  "hair": [
-   "Handle17",
-   "Handle18"
-  ]
+  "faces": [],
+  "other": {}
  },
  {
   "name": "StrawberryGirl",
@@ -1424,21 +1567,12 @@
    -54.0
   ],
   "hair": [
-   "Handle19",
    "Handle20"
-  ]
- },
- {
-  "name": "Startercharacter",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   90.0,
-   4.5,
-   -53.0
   ],
-  "hair": [
-   "Handle21"
-  ]
+  "faces": [],
+  "other": {
+   "Handle19": "headphones/glasses/other"
+  }
  },
  {
   "name": "Spiderman",
@@ -1449,11 +1583,14 @@
    -23.3469
   ],
   "hair": [
-   "Handle22",
-   "Handle23",
-   "Handle25",
-   "Handle26"
-  ]
+   "Handle22"
+  ],
+  "faces": [],
+  "other": {
+   "Handle23": "neck",
+   "Handle25": "neck",
+   "Handle26": "hat"
+  }
  },
  {
   "name": "Slay",
@@ -1464,20 +1601,13 @@
    -23.3469
   ],
   "hair": [
-   "Handle27",
-   "Handle28",
-   "Handle29"
-  ]
- },
- {
-  "name": "Rig_hairttt",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   -3.7541,
-   7.4973,
-   -3.4049
+   "Handle27"
   ],
-  "hair": []
+  "faces": [],
+  "other": {
+   "Handle28": "headphones/glasses/other",
+   "Handle29": "glasses/band"
+  }
  },
  {
   "name": "RSix",
@@ -1488,11 +1618,14 @@
    -23.3469
   ],
   "hair": [
-   "Handle30",
-   "Handle31",
-   "Handle32",
-   "Handle33"
-  ]
+   "Handle30"
+  ],
+  "faces": [],
+  "other": {
+   "Handle31": "headphones/glasses/other",
+   "Handle32": "hat",
+   "Handle33": "headphones/glasses/other"
+  }
  },
  {
   "name": "Purple",
@@ -1503,9 +1636,12 @@
    -23.3469
   ],
   "hair": [
-   "Handle34",
    "Handle35"
-  ]
+  ],
+  "faces": [
+   "Handle34"
+  ],
+  "other": {}
  },
  {
   "name": "Nobara",
@@ -1516,9 +1652,12 @@
    -47.0
   ],
   "hair": [
-   "Handle36",
+   "Handle36"
+  ],
+  "faces": [
    "Handle37"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "NekoGirl",
@@ -1530,21 +1669,9 @@
   ],
   "hair": [
    "Handle38"
-  ]
- },
- {
-  "name": "Nanami_hairttt",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   28.0,
-   4.5,
-   22.0
   ],
-  "hair": [
-   "Handle39",
-   "Handle41",
-   "Handle42"
-  ]
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Npc",
@@ -1556,21 +1683,9 @@
   ],
   "hair": [
    "Handle43"
-  ]
- },
- {
-  "name": "Muzan_hairttt",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   22.0,
-   4.5,
-   17.0
   ],
-  "hair": [
-   "Handle44",
-   "Handle45",
-   "Handle46"
-  ]
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Mom",
@@ -1582,7 +1697,9 @@
   ],
   "hair": [
    "Handle47"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Mom2",
@@ -1593,9 +1710,12 @@
    -42.0
   ],
   "hair": [
-   "Handle48",
    "Handle49"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle48": "hat"
+  }
  },
  {
   "name": "hairttt",
@@ -1606,12 +1726,16 @@
    -60.808
   ],
   "hair": [
-   "Handle53",
-   "Handle55",
-   "Handle57",
-   "Handle58",
-   "Handle59"
-  ]
+   "Handle58"
+  ],
+  "faces": [
+   "Handle57"
+  ],
+  "other": {
+   "Handle53": "neck",
+   "Handle55": "neck",
+   "Handle59": "headphones/glasses/other"
+  }
  },
  {
   "name": "Me",
@@ -1622,10 +1746,14 @@
    -23.3469
   ],
   "hair": [
-   "Handle60",
-   "Handle61",
-   "Handle62"
-  ]
+   "Handle61"
+  ],
+  "faces": [
+   "Handle60"
+  ],
+  "other": {
+   "Handle62": "headphones/glasses/other"
+  }
  },
  {
   "name": "McdonaldsNekoWorker",
@@ -1636,16 +1764,20 @@
    -58.0129
   ],
   "hair": [
-   "Handle63",
-   "Handle64",
-   "Handle65",
    "Handle66",
    "Handle67",
    "Handle69",
    "Handle70",
    "Handle71",
    "Handle72"
-  ]
+  ],
+  "faces": [
+   "Handle65"
+  ],
+  "other": {
+   "Handle63": "neck",
+   "Handle64": "neck"
+  }
  },
  {
   "name": "Man",
@@ -1656,11 +1788,14 @@
    -23.3469
   ],
   "hair": [
-   "Handle73",
-   "Handle74",
-   "Handle75",
-   "Handle76"
-  ]
+   "Handle73"
+  ],
+  "faces": [],
+  "other": {
+   "Handle74": "neck",
+   "Handle75": "hat",
+   "Handle76": "neck"
+  }
  },
  {
   "name": "HeianRyomenSukunaModel",
@@ -1670,9 +1805,11 @@
    6.2094,
    15.1666
   ],
-  "hair": [
+  "hair": [],
+  "faces": [
    "Handle80"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "YujiRyomenSukunaModel",
@@ -1683,9 +1820,12 @@
    15.1666
   ],
   "hair": [
-   "Handle81",
    "Handle82"
-  ]
+  ],
+  "faces": [
+   "Handle81"
+  ],
+  "other": {}
  },
  {
   "name": "MegumiRyomenSukunaModel",
@@ -1696,10 +1836,14 @@
    15.1666
   ],
   "hair": [
-   "Handle83",
-   "Handle84",
+   "Handle84"
+  ],
+  "faces": [
    "Handle85"
-  ]
+  ],
+  "other": {
+   "Handle83": "neck"
+  }
  },
  {
   "name": "MegumiRyomenSukunaModel2",
@@ -1710,9 +1854,12 @@
    15.1666
   ],
   "hair": [
-   "Handle86",
+   "Handle86"
+  ],
+  "faces": [
    "Handle88"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "KidGojoSatoruModel",
@@ -1723,9 +1870,12 @@
    15.1175
   ],
   "hair": [
-   "Handle89",
+   "Handle89"
+  ],
+  "faces": [
    "Handle90"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "StudentGojoSatoruModel",
@@ -1736,32 +1886,14 @@
    15.1666
   ],
   "hair": [
-   "Handle91",
-   "Handle92",
+   "Handle92"
+  ],
+  "faces": [
    "Handle93"
-  ]
- },
- {
-  "name": "AwakenedGojoSatoruModel",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   102.539,
-   4.89,
-   15.1666
   ],
-  "hair": []
- },
- {
-  "name": "TeacherGojoSatoruModel",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   97.6055,
-   4.9,
-   15.1666
-  ],
-  "hair": [
-   "Handle94"
-  ]
+  "other": {
+   "Handle91": "glasses/band"
+  }
  },
  {
   "name": "UnsealedGojoSatoruModel",
@@ -1772,9 +1904,12 @@
    15.1666
   ],
   "hair": [
-   "Handle95",
+   "Handle95"
+  ],
+  "faces": [
    "Handle96"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "TeenYujiItadoriModel",
@@ -1785,9 +1920,12 @@
    15.1666
   ],
   "hair": [
-   "Handle97",
+   "Handle97"
+  ],
+  "faces": [
    "Handle98"
-  ]
+  ],
+  "other": {}
  },
  {
   "name": "UniformYujiItadoriModel",
@@ -1798,9 +1936,12 @@
    15.1666
   ],
   "hair": [
-   "Handle99",
    "Handle100"
-  ]
+  ],
+  "faces": [
+   "Handle99"
+  ],
+  "other": {}
  },
  {
   "name": "ShibuyaYujiItadoriModel",
@@ -1811,9 +1952,12 @@
    15.1666
   ],
   "hair": [
-   "Handle101",
    "Handle102"
-  ]
+  ],
+  "faces": [
+   "Handle101"
+  ],
+  "other": {}
  },
  {
   "name": "AwakenedYujiItadoriModel",
@@ -1824,21 +1968,12 @@
    15.1666
   ],
   "hair": [
-   "Handle103",
    "Handle104"
-  ]
- },
- {
-  "name": "Guest",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   82.0,
-   4.5,
-   -44.0
   ],
-  "hair": [
-   "Handle105"
-  ]
+  "faces": [
+   "Handle103"
+  ],
+  "other": {}
  },
  {
   "name": "Girl",
@@ -1850,7 +1985,9 @@
   ],
   "hair": [
    "Handle106"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Fall",
@@ -1861,22 +1998,12 @@
    -23.3469
   ],
   "hair": [
-   "Handle107",
    "Handle108"
-  ]
- },
- {
-  "name": "Eren_hairttt",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\hairttt.obj",
-  "head": [
-   20.0,
-   4.5,
-   23.0
   ],
-  "hair": [
-   "Handle110",
-   "Handle111"
-  ]
+  "faces": [],
+  "other": {
+   "Handle107": "hat"
+  }
  },
  {
   "name": "EmoGirl",
@@ -1887,14 +2014,18 @@
    -55.0
   ],
   "hair": [
-   "Handle112",
    "Handle113",
-   "Handle114",
-   "Handle115",
    "Handle116",
-   "Handle117",
    "Handle118"
-  ]
+  ],
+  "faces": [
+   "Handle114"
+  ],
+  "other": {
+   "Handle112": "small side piece",
+   "Handle115": "horns/tall piece",
+   "Handle117": "horns/tall piece"
+  }
  },
  {
   "name": "Emo",
@@ -1906,10 +2037,14 @@
   ],
   "hair": [
    "Handle119",
-   "Handle121",
-   "Handle122",
-   "Handle124"
-  ]
+   "Handle121"
+  ],
+  "faces": [
+   "Handle122"
+  ],
+  "other": {
+   "Handle124": "headphones/glasses/other"
+  }
  },
  {
   "name": "hdsds",
@@ -1921,7 +2056,9 @@
   ],
   "hair": [
    "Handle1"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "Head",
@@ -1934,7 +2071,9 @@
   "hair": [
    "Handle2",
    "Handle3"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "hdsds2",
@@ -1945,12 +2084,16 @@
    -39.9997
   ],
   "hair": [
-   "Handle4",
-   "Handle5",
-   "Handle6",
-   "Handle7",
-   "Handle8"
-  ]
+   "Handle7"
+  ],
+  "faces": [
+   "Handle6"
+  ],
+  "other": {
+   "Handle4": "headphones/glasses/other",
+   "Handle5": "glasses/band",
+   "Handle8": "neck"
+  }
  },
  {
   "name": "hdsds3",
@@ -1962,7 +2105,9 @@
   ],
   "hair": [
    "Handle9"
-  ]
+  ],
+  "faces": [],
+  "other": {}
  },
  {
   "name": "hdsds4",
@@ -1973,10 +2118,13 @@
    -52.0
   ],
   "hair": [
-   "Handle10",
-   "Handle11",
-   "Handle13"
-  ]
+   "Handle11"
+  ],
+  "faces": [],
+  "other": {
+   "Handle10": "neck",
+   "Handle13": "neck"
+  }
  },
  {
   "name": "hdsds5",
@@ -1987,9 +2135,12 @@
    -60.0041
   ],
   "hair": [
-   "Handle14",
    "Handle15"
-  ]
+  ],
+  "faces": [],
+  "other": {
+   "Handle14": "headphones/glasses/other"
+  }
  },
  {
   "name": "hg",
@@ -2000,174 +2151,11 @@
    -58.1759
   ],
   "hair": [
-   "Handle1",
-   "Handle2"
-  ]
- },
- {
-  "name": "HeianRyomenSukunaModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   139.1935,
-   6.2094,
-   15.1666
+   "Handle1"
   ],
-  "hair": [
-   "Handle2"
-  ]
- },
- {
-  "name": "YujiRyomenSukunaModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   133.2635,
-   4.886,
-   15.1666
-  ],
-  "hair": [
-   "Handle3",
-   "Handle4"
-  ]
- },
- {
-  "name": "MegumiRyomenSukunaModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   126.85,
-   4.892,
-   15.1666
-  ],
-  "hair": [
-   "Handle5",
-   "Handle6",
-   "Handle7"
-  ]
- },
- {
-  "name": "MegumiRyomenSukunaModel2_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   121.331,
-   4.892,
-   15.1666
-  ],
-  "hair": [
-   "Handle8",
-   "Handle10"
-  ]
- },
- {
-  "name": "KidGojoSatoruModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   112.3345,
-   3.7605,
-   15.1175
-  ],
-  "hair": [
-   "Handle11",
-   "Handle12"
-  ]
- },
- {
-  "name": "StudentGojoSatoruModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   107.883,
-   4.89,
-   15.1666
-  ],
-  "hair": [
-   "Handle13",
-   "Handle14",
-   "Handle15"
-  ]
- },
- {
-  "name": "AwakenedGojoSatoruModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   102.539,
-   4.89,
-   15.1666
-  ],
-  "hair": []
- },
- {
-  "name": "TeacherGojoSatoruModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   97.6055,
-   4.9,
-   15.1666
-  ],
-  "hair": [
-   "Handle16"
-  ]
- },
- {
-  "name": "UnsealedGojoSatoruModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   92.9505,
-   5.0883,
-   15.1666
-  ],
-  "hair": [
-   "Handle17",
-   "Handle18"
-  ]
- },
- {
-  "name": "TeenYujiItadoriModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   83.3901,
-   5.0438,
-   15.1666
-  ],
-  "hair": [
-   "Handle19",
-   "Handle20"
-  ]
- },
- {
-  "name": "UniformYujiItadoriModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   77.9896,
-   5.0449,
-   15.1666
-  ],
-  "hair": [
-   "Handle21",
-   "Handle22"
-  ]
- },
- {
-  "name": "ShibuyaYujiItadoriModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   72.2507,
-   5.045,
-   15.1666
-  ],
-  "hair": [
-   "Handle23",
-   "Handle24"
-  ]
- },
- {
-  "name": "AwakenedYujiItadoriModel_more",
-  "file": "C:\\Users\\isaia\\Documents\\roblox blendeer\\hair\\more.obj",
-  "head": [
-   66.7253,
-   5.045,
-   15.1666
-  ],
-  "hair": [
-   "Handle25",
-   "Handle26"
-  ]
+  "faces": [],
+  "other": {
+   "Handle2": "headphones/glasses/other"
+  }
  }
 ]

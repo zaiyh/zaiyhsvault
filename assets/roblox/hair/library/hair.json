@@ -1,0 +1,712 @@
+{
+ "Malik": {
+  "files": [
+   "library/Malik/Malik_Handle3.obj"
+  ]
+ },
+ "Mikhail": {
+  "files": [
+   "library/Mikhail/Mikhail_Handle4.obj"
+  ]
+ },
+ "Lincoln": {
+  "files": [
+   "library/Lincoln/Lincoln_Handle5.obj"
+  ]
+ },
+ "Ezra": {
+  "files": [
+   "library/Ezra/Ezra_Handle7.obj"
+  ]
+ },
+ "Charlie": {
+  "files": [
+   "library/Charlie/Charlie_Handle10.obj"
+  ]
+ },
+ "Blinn": {
+  "files": [
+   "library/Blinn/Blinn_Handle11.obj"
+  ]
+ },
+ "Marcus": {
+  "files": [
+   "library/Marcus/Marcus_Handle13.obj"
+  ]
+ },
+ "Emmanuel": {
+  "files": [
+   "library/Emmanuel/Emmanuel_Handle14.obj"
+  ]
+ },
+ "Steven": {
+  "files": [
+   "library/Steven/Steven_Handle16.obj"
+  ]
+ },
+ "Christian": {
+  "files": [
+   "library/Christian/Christian_Handle18.obj"
+  ]
+ },
+ "Noriel": {
+  "files": [
+   "library/Noriel/Noriel_Handle19.obj"
+  ]
+ },
+ "Kennedy": {
+  "files": [
+   "library/Kennedy/Kennedy_Handle20.obj",
+   "library/Kennedy/Kennedy_Handle21.obj"
+  ]
+ },
+ "Arvin": {
+  "files": [
+   "library/Arvin/Arvin_Handle23.obj"
+  ]
+ },
+ "James": {
+  "files": [
+   "library/James/James_Handle24.obj"
+  ]
+ },
+ "Von": {
+  "files": [
+   "library/Von/Von_Handle25.obj",
+   "library/Von/Von_Handle26.obj"
+  ]
+ },
+ "William": {
+  "files": [
+   "library/William/William_Handle27.obj"
+  ]
+ },
+ "Ivan": {
+  "files": [
+   "library/Ivan/Ivan_Handle29.obj"
+  ]
+ },
+ "Ford": {
+  "files": [
+   "library/Ford/Ford_Handle30.obj",
+   "library/Ford/Ford_Handle31.obj"
+  ]
+ },
+ "Elijah": {
+  "files": [
+   "library/Elijah/Elijah_Handle33.obj"
+  ]
+ },
+ "Rany": {
+  "files": [
+   "library/Rany/Rany_Handle35.obj"
+  ]
+ },
+ "Darcy": {
+  "files": [
+   "library/Darcy/Darcy_Handle36.obj"
+  ]
+ },
+ "Jett": {
+  "files": [
+   "library/Jett/Jett_Handle37.obj",
+   "library/Jett/Jett_Handle38.obj"
+  ]
+ },
+ "Joeward": {
+  "files": [
+   "library/Joeward/Joeward_Handle39.obj",
+   "library/Joeward/Joeward_Handle40.obj"
+  ]
+ },
+ "JhayMark": {
+  "files": [
+   "library/JhayMark/JhayMark_Handle41.obj"
+  ]
+ },
+ "Rustom": {
+  "files": [
+   "library/Rustom/Rustom_Handle42.obj"
+  ]
+ },
+ "Lox": {
+  "files": [
+   "library/Lox/Lox_Handle44.obj"
+  ]
+ },
+ "Sky": {
+  "files": [
+   "library/Sky/Sky_Handle46.obj"
+  ]
+ },
+ "Sky2": {
+  "files": [
+   "library/Sky2/Sky2_Handle48.obj"
+  ]
+ },
+ "Sky3": {
+  "files": [
+   "library/Sky3/Sky3_Handle51.obj"
+  ]
+ },
+ "Lance": {
+  "files": [
+   "library/Lance/Lance_Handle52.obj"
+  ]
+ },
+ "Owen": {
+  "files": [
+   "library/Owen/Owen_Handle54.obj"
+  ]
+ },
+ "Ian": {
+  "files": [
+   "library/Ian/Ian_Handle55.obj"
+  ]
+ },
+ "Adrian": {
+  "files": [
+   "library/Adrian/Adrian_Handle56.obj"
+  ]
+ },
+ "Elias": {
+  "files": [
+   "library/Elias/Elias_Handle57.obj"
+  ]
+ },
+ "Mikki": {
+  "files": [
+   "library/Mikki/Mikki_Handle60.obj"
+  ]
+ },
+ "Reuben": {
+  "files": [
+   "library/Reuben/Reuben_Handle62.obj"
+  ]
+ },
+ "Philip": {
+  "files": [
+   "library/Philip/Philip_Handle63.obj"
+  ]
+ },
+ "Donnie": {
+  "files": [
+   "library/Donnie/Donnie_Handle65.obj"
+  ]
+ },
+ "Devin": {
+  "files": [
+   "library/Devin/Devin_Handle66.obj",
+   "library/Devin/Devin_Handle67.obj"
+  ]
+ },
+ "Lemmuel": {
+  "files": [
+   "library/Lemmuel/Lemmuel_Handle68.obj"
+  ]
+ },
+ "Benjie": {
+  "files": [
+   "library/Benjie/Benjie_Handle70.obj"
+  ]
+ },
+ "Arch": {
+  "files": [
+   "library/Arch/Arch_Handle72.obj"
+  ]
+ },
+ "Jose": {
+  "files": [
+   "library/Jose/Jose_Handle73.obj"
+  ]
+ },
+ "Crescarl": {
+  "files": [
+   "library/Crescarl/Crescarl_Handle74.obj"
+  ]
+ },
+ "Miguel": {
+  "files": [
+   "library/Miguel/Miguel_Handle75.obj"
+  ]
+ },
+ "Ryan": {
+  "files": [
+   "library/Ryan/Ryan_Handle76.obj"
+  ]
+ },
+ "Bowie": {
+  "files": [
+   "library/Bowie/Bowie_Handle77.obj"
+  ]
+ },
+ "Charlie2": {
+  "files": [
+   "library/Charlie2/Charlie2_Handle79.obj"
+  ]
+ },
+ "Cydrit": {
+  "files": [
+   "library/Cydrit/Cydrit_Handle81.obj"
+  ]
+ },
+ "Angelo": {
+  "files": [
+   "library/Angelo/Angelo_Handle82.obj"
+  ]
+ },
+ "Griffin": {
+  "files": [
+   "library/Griffin/Griffin_Handle83.obj"
+  ]
+ },
+ "Sam": {
+  "files": [
+   "library/Sam/Sam_Handle85.obj"
+  ]
+ },
+ "Wyatt": {
+  "files": [
+   "library/Wyatt/Wyatt_Handle87.obj"
+  ]
+ },
+ "Quinton": {
+  "files": [
+   "library/Quinton/Quinton_Handle89.obj",
+   "library/Quinton/Quinton_Handle90.obj"
+  ]
+ },
+ "Ollie": {
+  "files": [
+   "library/Ollie/Ollie_Handle91.obj"
+  ]
+ },
+ "Blake": {
+  "files": [
+   "library/Blake/Blake_Handle92.obj"
+  ]
+ },
+ "Danny": {
+  "files": [
+   "library/Danny/Danny_Handle93.obj"
+  ]
+ },
+ "Alexander": {
+  "files": [
+   "library/Alexander/Alexander_Handle94.obj"
+  ]
+ },
+ "Levi": {
+  "files": [
+   "library/Levi/Levi_Handle96.obj"
+  ]
+ },
+ "Michi": {
+  "files": [
+   "library/Michi/Michi_Handle99.obj"
+  ]
+ },
+ "Shay": {
+  "files": [
+   "library/Shay/Shay_Handle100.obj"
+  ]
+ },
+ "Wilson": {
+  "files": [
+   "library/Wilson/Wilson_Handle107.obj"
+  ]
+ },
+ "Oscar": {
+  "files": [
+   "library/Oscar/Oscar_Handle108.obj"
+  ]
+ },
+ "Ren": {
+  "files": [
+   "library/Ren/Ren_Handle109.obj"
+  ]
+ },
+ "Trevor": {
+  "files": [
+   "library/Trevor/Trevor_Handle111.obj"
+  ]
+ },
+ "Brett": {
+  "files": [
+   "library/Brett/Brett_Handle114.obj"
+  ]
+ },
+ "Jeremy": {
+  "files": [
+   "library/Jeremy/Jeremy_Handle115.obj"
+  ]
+ },
+ "Pat": {
+  "files": [
+   "library/Pat/Pat_Handle117.obj"
+  ]
+ },
+ "Remy": {
+  "files": [
+   "library/Remy/Remy_Handle119.obj"
+  ]
+ },
+ "Bobby": {
+  "files": [
+   "library/Bobby/Bobby_Handle120.obj"
+  ]
+ },
+ "Clayton": {
+  "files": [
+   "library/Clayton/Clayton_Handle122.obj"
+  ]
+ },
+ "Nikolai": {
+  "files": [
+   "library/Nikolai/Nikolai_Handle123.obj"
+  ]
+ },
+ "Tyson": {
+  "files": [
+   "library/Tyson/Tyson_Handle124.obj"
+  ]
+ },
+ "Henry": {
+  "files": [
+   "library/Henry/Henry_Handle125.obj"
+  ]
+ },
+ "Ellis": {
+  "files": [
+   "library/Ellis/Ellis_Handle127.obj"
+  ]
+ },
+ "Harry": {
+  "files": [
+   "library/Harry/Harry_Handle129.obj"
+  ]
+ },
+ "Terrence": {
+  "files": [
+   "library/Terrence/Terrence_Handle131.obj"
+  ]
+ },
+ "Dwight": {
+  "files": [
+   "library/Dwight/Dwight_Handle132.obj"
+  ]
+ },
+ "Winston": {
+  "files": [
+   "library/Winston/Winston_Handle133.obj"
+  ]
+ },
+ "Randy": {
+  "files": [
+   "library/Randy/Randy_Handle136.obj"
+  ]
+ },
+ "Sarge": {
+  "files": [
+   "library/Sarge/Sarge_Handle137.obj"
+  ]
+ },
+ "Elliot": {
+  "files": [
+   "library/Elliot/Elliot_Handle139.obj"
+  ]
+ },
+ "Bryan": {
+  "files": [
+   "library/Bryan/Bryan_Handle140.obj"
+  ]
+ },
+ "Cecil": {
+  "files": [
+   "library/Cecil/Cecil_Handle142.obj"
+  ]
+ },
+ "Jason": {
+  "files": [
+   "library/Jason/Jason_Handle143.obj"
+  ]
+ },
+ "Tommy": {
+  "files": [
+   "library/Tommy/Tommy_Handle144.obj"
+  ]
+ },
+ "Allan": {
+  "files": [
+   "library/Allan/Allan_Handle146.obj"
+  ]
+ },
+ "Haruto": {
+  "files": [
+   "library/Haruto/Haruto_Handle148.obj"
+  ]
+ },
+ "Benjamin": {
+  "files": [
+   "library/Benjamin/Benjamin_Handle150.obj",
+   "library/Benjamin/Benjamin_Handle151.obj"
+  ]
+ },
+ "Violet": {
+  "files": [
+   "library/Violet/Violet_Handle156.obj"
+  ]
+ },
+ "Harold": {
+  "files": [
+   "library/Harold/Harold_Handle157.obj"
+  ]
+ },
+ "Milo": {
+  "files": [
+   "library/Milo/Milo_Handle158.obj"
+  ]
+ },
+ "Edward": {
+  "files": [
+   "library/Edward/Edward_Hair1.obj"
+  ]
+ },
+ "Nic": {
+  "files": [
+   "library/Nic/Nic_Handle160.obj"
+  ]
+ },
+ "Toji": {
+  "files": [
+   "library/Toji/Toji_Handle1.obj"
+  ]
+ },
+ "Nanami": {
+  "files": [
+   "library/Nanami/Nanami_Handle5.obj"
+  ]
+ },
+ "Muzan": {
+  "files": [
+   "library/Muzan/Muzan_Handle7.obj"
+  ]
+ },
+ "Eren": {
+  "files": [
+   "library/Eren/Eren_Handle12.obj"
+  ]
+ },
+ "Akaza": {
+  "files": [
+   "library/Akaza/Akaza_Handle13.obj"
+  ]
+ },
+ "NameItAnythingYouWant": {
+  "files": [
+   "library/NameItAnythingYouWant/NameItAnythingYouWant_Handle1.obj",
+   "library/NameItAnythingYouWant/NameItAnythingYouWant_Handle3.obj"
+  ]
+ },
+ "CuteGirl": {
+  "files": [
+   "library/CuteGirl/CuteGirl_Handle4.obj"
+  ]
+ },
+ "White": {
+  "files": [
+   "library/White/White_Handle10.obj"
+  ]
+ },
+ "VeronRemio": {
+  "files": [
+   "library/VeronRemio/VeronRemio_Handle15.obj",
+   "library/VeronRemio/VeronRemio_Handle16.obj"
+  ]
+ },
+ "StrawberryGirl": {
+  "files": [
+   "library/StrawberryGirl/StrawberryGirl_Handle20.obj"
+  ]
+ },
+ "Spiderman": {
+  "files": [
+   "library/Spiderman/Spiderman_Handle22.obj"
+  ]
+ },
+ "Slay": {
+  "files": [
+   "library/Slay/Slay_Handle27.obj"
+  ]
+ },
+ "RSix": {
+  "files": [
+   "library/RSix/RSix_Handle30.obj"
+  ]
+ },
+ "Purple": {
+  "files": [
+   "library/Purple/Purple_Handle35.obj"
+  ]
+ },
+ "Nobara": {
+  "files": [
+   "library/Nobara/Nobara_Handle36.obj"
+  ]
+ },
+ "NekoGirl": {
+  "files": [
+   "library/NekoGirl/NekoGirl_Handle38.obj"
+  ]
+ },
+ "Npc": {
+  "files": [
+   "library/Npc/Npc_Handle43.obj"
+  ]
+ },
+ "Mom": {
+  "files": [
+   "library/Mom/Mom_Handle47.obj"
+  ]
+ },
+ "Mom2": {
+  "files": [
+   "library/Mom2/Mom2_Handle49.obj"
+  ]
+ },
+ "hairttt": {
+  "files": [
+   "library/hairttt/hairttt_Handle58.obj"
+  ]
+ },
+ "Me": {
+  "files": [
+   "library/Me/Me_Handle61.obj"
+  ]
+ },
+ "McdonaldsNekoWorker": {
+  "files": [
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle66.obj",
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle67.obj",
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle69.obj",
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle70.obj",
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle71.obj",
+   "library/McdonaldsNekoWorker/McdonaldsNekoWorker_Handle72.obj"
+  ]
+ },
+ "Man": {
+  "files": [
+   "library/Man/Man_Handle73.obj"
+  ]
+ },
+ "YujiRyomenSukunaModel": {
+  "files": [
+   "library/YujiRyomenSukunaModel/YujiRyomenSukunaModel_Handle82.obj"
+  ]
+ },
+ "MegumiRyomenSukunaModel": {
+  "files": [
+   "library/MegumiRyomenSukunaModel/MegumiRyomenSukunaModel_Handle84.obj"
+  ]
+ },
+ "MegumiRyomenSukunaModel2": {
+  "files": [
+   "library/MegumiRyomenSukunaModel2/MegumiRyomenSukunaModel2_Handle86.obj"
+  ]
+ },
+ "KidGojoSatoruModel": {
+  "files": [
+   "library/KidGojoSatoruModel/KidGojoSatoruModel_Handle89.obj"
+  ]
+ },
+ "StudentGojoSatoruModel": {
+  "files": [
+   "library/StudentGojoSatoruModel/StudentGojoSatoruModel_Handle92.obj"
+  ]
+ },
+ "UnsealedGojoSatoruModel": {
+  "files": [
+   "library/UnsealedGojoSatoruModel/UnsealedGojoSatoruModel_Handle95.obj"
+  ]
+ },
+ "TeenYujiItadoriModel": {
+  "files": [
+   "library/TeenYujiItadoriModel/TeenYujiItadoriModel_Handle97.obj"
+  ]
+ },
+ "UniformYujiItadoriModel": {
+  "files": [
+   "library/UniformYujiItadoriModel/UniformYujiItadoriModel_Handle100.obj"
+  ]
+ },
+ "ShibuyaYujiItadoriModel": {
+  "files": [
+   "library/ShibuyaYujiItadoriModel/ShibuyaYujiItadoriModel_Handle102.obj"
+  ]
+ },
+ "AwakenedYujiItadoriModel": {
+  "files": [
+   "library/AwakenedYujiItadoriModel/AwakenedYujiItadoriModel_Handle104.obj"
+  ]
+ },
+ "Girl": {
+  "files": [
+   "library/Girl/Girl_Handle106.obj"
+  ]
+ },
+ "Fall": {
+  "files": [
+   "library/Fall/Fall_Handle108.obj"
+  ]
+ },
+ "EmoGirl": {
+  "files": [
+   "library/EmoGirl/EmoGirl_Handle113.obj",
+   "library/EmoGirl/EmoGirl_Handle116.obj",
+   "library/EmoGirl/EmoGirl_Handle118.obj"
+  ]
+ },
+ "Emo": {
+  "files": [
+   "library/Emo/Emo_Handle119.obj",
+   "library/Emo/Emo_Handle121.obj"
+  ]
+ },
+ "hdsds": {
+  "files": [
+   "library/hdsds/hdsds_Handle1.obj"
+  ]
+ },
+ "Head": {
+  "files": [
+   "library/Head/Head_Handle2.obj",
+   "library/Head/Head_Handle3.obj"
+  ]
+ },
+ "hdsds2": {
+  "files": [
+   "library/hdsds2/hdsds2_Handle7.obj"
+  ]
+ },
+ "hdsds3": {
+  "files": [
+   "library/hdsds3/hdsds3_Handle9.obj"
+  ]
+ },
+ "hdsds4": {
+  "files": [
+   "library/hdsds4/hdsds4_Handle11.obj"
+  ]
+ },
+ "hdsds5": {
+  "files": [
+   "library/hdsds5/hdsds5_Handle15.obj"
+  ]
+ },
+ "hg": {
+  "files": [
+   "library/hg/hg_Handle1.obj"
+  ],
+  "turns": 2
+ }
+}

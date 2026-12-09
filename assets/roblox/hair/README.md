@@ -1,18 +1,26 @@
-﻿# Roblox hair exports (from Roblox Studio)
-One sub-folder per character, each holding the .obj, .mtl and texture .png that Studio writes:
-  me/  grandma/  mayor/  otto/  teacher/
-Export the hair WORN BY a default R6 block rig (select the whole rig, right-click, Export Selection):
-the rig's head is used to line the hair up on the Blender avatar (scripts/blender/world/r6.py).
-  python scripts/roblox_hair.py "<export>.obj" <hair group> assets/roblox/hair/<char>/<name>.obj <head group>
-writes the hair, its texture (<name>.png) and "# head x y z"; r6 then puts it back exactly as worn
-(me/twists_worn.obj came from the user's "me" avatar: Handle1 = hair, Rig1 = head).
-Hairs copied out of a loose pack (no head group) are placed by r6.fit_hair, a guess; worn exports look better.
-"color" in cast.json recolours the texture: its strand detail is kept, its average becomes that colour.
+﻿# Roblox hair (from Roblox Studio)
 
-## Best: a catalog accessory by ID (zaiyh, 2026-12-09)
-For every new character, get the hair's **catalog ID** (the number in its roblox.com/catalog link) when the hair is picked.
-In Studio, InsertService:LoadAsset(id) gives the real Accessory with Roblox's own HairAttachment (what accessory-inserter
-plugins do); wear it on the character's rig in Workspace.HairFit with Humanoid:AddAccessory, export the rig, and bake it
-with scripts/roblox/wear_obj.py. The fit is exact, like Otto's. Record the ID in cast.json (hair.roblox[].catalogId).
-Hairs without an ID (loose pack meshes, player 'RenderMesh' uploads) have no attachment: fit them by eye on the HairFit rig
-(front and side) and bake that. Never swap a chosen hair for a different one to make it fit.
+## The hair library: zaiyh's hairs (2026-12-09, the main source)
+zaiyh exports rigs wearing hair from Studio to `Documents/roblox blendeer/hair/*.obj`. All of it is saved here, **hair only**
+(zaiyh: "not the models, the hairs"); hats, headphones, glasses, masks, scarves and props are left out, and faces are a
+separate set in `assets/roblox/faces/library/`, never paired with a hair.
+- `library/<rig>/` : one OBJ + PNG per hair part, worn position kept (`# head x y z`), so it fits exactly.
+- `library/hair.json` : the cast.json entry for every hair: `"hair": {"roblox": [ hair.json["<rig>"] ]}` (+ `"color"` to tint).
+- `library/index.json` : every rig, its file, head, hair parts, faces and the parts left out (with why).
+- Contact sheets of every part: render with the scratch sheet script, or ask; the checked exclusions are in
+  `scripts/roblox/hair_library.py` (NOT_HAIR, SCARF, TURNS).
+
+When zaiyh adds exports, run both:
+```
+python scripts/roblox/hair_library.py index "<Documents>/roblox blendeer/hair/<every .obj>"
+python scripts/roblox/hair_library.py save
+```
+then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. The 4 rigs with nothing on the head
+(2 bare starter rigs, AwakenedGojo x2) are skipped.
+
+## Other hair
+- `otto/` : Otto's messy hair (zaiyh: keep). The old grandma, mayor, me and teacher hairs were removed (zaiyh, 2026-12-09);
+  liars-blue's cast.json still names them, so re-rendering liars-blue needs them back from git history (commit bb7d089).
+- A catalog accessory by ID: in Studio, InsertService:LoadAsset(id), wear it with Humanoid:AddAccessory on the HairFit rig,
+  export and bake with scripts/roblox/wear_obj.py. Record the ID in cast.json (hair.roblox[].catalogId).
+- "color" in cast.json recolours a hair texture: its strand detail is kept, its average becomes that colour.
