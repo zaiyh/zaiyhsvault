@@ -28,6 +28,10 @@ At stage 4 dress every character in catalog Shirts and Pants (templates with fol
 `pantsTemplate` in cast.json, how-to in assets/roblox/clothing/README.md. Pick clothes that tell who they are (a suit,
 a uniform, a knit sweater, work clothes); downloads need zaiyh's OK. Painted clothes only as a fallback.
 
+**Bigger heads, the reference's proportions (zaiyh, 2026-12-09: "our bodies are too big").** Measured on old souls: the
+same classic R6 body, but the head is about 0.7-0.75 of the torso's width (ours was 0.55). Every new cast.json
+character gets `"build": "story"` (r6.BUILDS: head x1.35, body unchanged). Test: out/blender/body_outfits_test.png.
+
 **One main character in every video, all other characters new (zaiyh, 2026-12-09).** zaiyh's main character (being
 made; spec to live in assets/main_character/) is copied unchanged into every cast.json; every other character is new per
 video. Until it exists, ask zaiyh at stage 4 (SKILL.md stage 4).

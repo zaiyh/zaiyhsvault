@@ -20,6 +20,14 @@ Either one alone works (a shirt over painted skin legs, or pants with a bare tor
 ## Files
 - test/shirt_denim_jacket.png: "Grey Striped Shirt with Denim Jacket" (Roblox, catalog 144076436, image 144076435)
 - test/pants_jeans.png: "Jeans" (Roblox, catalog 129458426, image 129458425)
+- test/shirt_grey_suit_vest.png: "Grey Suit w/ Black Vest [+]" (TIX Clothing +, catalog 6554200369)
+- test/shirt_denim_white_hoodie.png: "Denim Jacket with White Hoodie" (Roblox, 398633584)
+- test/shirt_blue_plaid.png: "Blue Plaid Shirt" (Roblox, 398635081)
+- test/pants_ripped_skater.png: "Ripped Skater Pants" (Roblox, 398635338)
+- test/pants_black_jeans_white_shoes.png: "Black Jeans with White Shoes" (Roblox, 398633812)
+- test/pants_dark_green_jeans.png: "Dark Green Jeans" (Roblox, 144076760)
+- test/pants_white_suit_black_vest.png: "White Suit 'n' Black Vest [-]" (TIX Clothing +, 6555794614)
+Blocked (401, newer player uploads): Grey Knitted Sweater 11469196099, black suit 12116667358, all black pants 7189083561.
 Check: the front, side and back render of these on the R6 body (2026-12-09) matched Roblox's own mapping.
 
 Limit: render_video.py's blue-arm fade still repaints sleeves with the painted shirt (liars-blue only).

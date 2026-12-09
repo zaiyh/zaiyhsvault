@@ -426,8 +426,12 @@ BUILDS = {   # studs: torso width/height, limb width, leg and arm length, head s
     "classic": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.0),
     "bighead": dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.45),
     "slim":    dict(tw=1.7, th=2.0, lw=0.85, leg=2.5, arm=2.2, head=1.15),
+    # the old souls reference (zaiyh, 2026-12-09: "our bodies are too big"): same R6 body, head 0.75 of the torso's
+    # width instead of 0.55. Every new cast uses it ("build": "story" in each cast.json character).
+    "story":   dict(tw=2.0, th=2.0, lw=1.0, leg=2.0, arm=2.0, head=1.35),
 }
 def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", blue=None, seat_h=None, build="classic"):
+    build = spec.get("build", build)   # a cast entry's own build wins
     spec = dict(spec, _key=key); blue = blue or {}; pz = POSES.get(pose, {}); bd = BUILDS[build] if isinstance(build, str) else build
     def bv(part): v = blue.get(part, 0); return v if isinstance(v, (int, float)) else (v[-1]["v"] if v else 0)
     skin = spec["skin"]
