@@ -11,6 +11,9 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 scripts/blender/, worked example projects/liars-blue). The old Three.js engine only when zaiyh asks. Lessons below about
 the old engine's fields still apply where Blender reads the same story.json.
 
+**Every video gets brand-new sets (zaiyh, 2026-12-09).** Build new Blender world scripts at stage 4 for every set the
+story uses; never reuse an earlier video's room. Helpers and props may be reused (SKILL.md stage 4).
+
 From liars-blue QA (2026-12-09, final 57.7 with the Blender calibration: measured 58.0, visual 57; lab/reports/liars-blue.md; zaiyh: "love it"):
 - **End on silence:** the music tail ran to the last frame (sound 0/5). Cut music at the last word, hold ~1 s silent.
 - **Blender colour arc:** open bright and cool, end darker and warmer (arc x0.89 vs x0.74); golden hour for a finale outdoors.
