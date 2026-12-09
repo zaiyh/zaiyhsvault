@@ -94,9 +94,9 @@ def extra_hair(rng):
     if files[0] in HAIR_OFFSET: st["offset"] = HAIR_OFFSET[files[0]]
     return {"style": "bob", "color": col, "roblox": [st]}
 
-# hair meshes whose worn export sits off the head, as fixed for the cast (zaiyh 2026-12-09: the Mayor's hair sat forward
-# and high, the back of his head showing): studs, Roblox axes (y up, +z back)
-HAIR_OFFSET = {"mayor/sweptback_worn.obj": [0, -0.1, 0.15]}
+# per-hair corrections, studs, Roblox axes (y up, +z back). Fix fits in Studio (Workspace.HairFit) and bake them into the
+# _worn.obj instead; the Mayor's refit (2026-12-09) is baked in, so this is empty.
+HAIR_OFFSET = {}
 
 def extra_spots(shot, taken, rng):
     """(x, y, z, look, seat, pose) for the shot's crowd in this set; nobody within 0.7 of a cast member"""

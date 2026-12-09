@@ -196,3 +196,7 @@ Board scores: colour 77.6, detail 35.8 (edge density 5.0 % vs target 13.6 %; clo
   video: `powershell -File scripts/blender/render_all.ps1 -Name liars-blue` -> out/liars-blue_blender.mp4 (Remotion
   BlenderFinal adds the same captions and mix).
 - **Stage 5 APPROVED (2026-12-09):** zaiyh approved the Blender storyboard (commit ba0ec40: Studio-fitted hair, extras, Face Kit 2 faces, comic mayor). Next: stage 6, the project file (sound effects first; sounds.json already has zaiyh's own edits).
+- **Mayor's hair refit in Studio (2026-12-09, zaiyh: 'fix the mayor's hair', 'use Roblox Studio'):** seen from the side in
+  Workspace.HairFit.Fit_mayor the swept-back hair sat high and forward (back of the head bare). HairAttachment moved
+  +0.1 y, -0.15 z (hair 0.1 down, 0.15 back; previous value in its PrevPosition attribute), handle re-placed as
+  AddAccessory does. The same move is baked into assets/roblox/hair/mayor/sweptback_worn.obj (no cast.json offset).
