@@ -5,6 +5,7 @@ import bpy, bmesh, math, os, sys
 
 VAULT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 LIB = os.path.abspath(os.path.join(VAULT, "..", "assets", "polyhaven"))
+BLOXY = True   # Roblox-style: flat plastic surfaces and block-built props (bloxy.py) instead of photo-real ones
 hexc = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5))   # sRGB hex -> linear
 
 def args(default_out):
@@ -41,6 +42,7 @@ def tmat(name, tex, size=2.0, tint=None, tint_amt=0.6, bump=1.0, rough_mul=1.0):
     d = os.path.join(LIB, "textures", tex); f = lambda k: os.path.join(d, f"{tex}_{k}_1k.jpg")
     if not os.path.exists(f("diff")):
         print(f"wkit: texture {tex} not in library, flat colour used"); return mat(name, tint or (0.6, 0.6, 0.6), 0.85, noise=0.2)
+    if BLOXY: return _plastic(name, f, size, tint, tint_amt)
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
@@ -60,6 +62,25 @@ def tmat(name, tex, size=2.0, tint=None, tint_amt=0.6, bump=1.0, rough_mul=1.0):
     if os.path.exists(f("nor_gl")) and bump:
         n = img("nor_gl", True); nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = bump
         nt.links.new(n.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+def _plastic(name, f, size, tint, tint_amt):
+    """Roblox-style material: one clean colour (the texture's average, tinted) with the texture only as a faint
+    grey overlay and a shallow bump, so brick, cobble and wood still read but the surface looks like plastic"""
+    import numpy as np
+    im = bpy.data.images.load(f("diff"), check_existing=True); px = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(px)
+    mean = px.reshape(-1, 4)[:, :3].mean(0)
+    base = [m_ * (1 - tint_amt + tint_amt * t_) for m_, t_ in zip(mean, tint)] if tint else list(mean)
+    lum = sum(base) / 3; base = [min(1.0, lum + (c - lum) * 1.35) * 1.15 for c in base]   # a little brighter and more saturated
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; t.projection = "BOX"; t.projection_blend = 0.25; nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(t.outputs["Color"], bw.inputs["Color"])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "OVERLAY"; mix.inputs["Factor"].default_value = 0.35
+    mix.inputs["A"].default_value = base + [1]; nt.links.new(bw.outputs["Val"], mix.inputs["B"]); nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; nt.links.new(bw.outputs["Val"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = 0.6
     return m
 
 def _link_parent(o, parent):
@@ -95,9 +116,14 @@ def light(name, kind, loc, color, energy, size=0.3, rot=(0, 0, 0)):
 
 def model(name, loc, rot_z=0.0, height=None, scale=1.0):
     """import a library model (glTF), grouped under one empty; `height` (m) rescales it to that height"""
-    d = os.path.join(LIB, "models", name); g = [f for f in os.listdir(d) if f.endswith(".gltf")] if os.path.isdir(d) else []
-    if not g: print(f"wkit: model {name} not in library"); return None
-    before = set(bpy.context.scene.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(d, g[0]))
+    before = set(bpy.context.scene.objects)
+    import bloxy
+    if BLOXY and name in bloxy.BUILD: bloxy.BUILD[name]()
+    else:
+        if BLOXY: print(f"wkit: no blocky build for {name}, photo-real model used")
+        d = os.path.join(LIB, "models", name); g = [f for f in os.listdir(d) if f.endswith(".gltf")] if os.path.isdir(d) else []
+        if not g: print(f"wkit: model {name} not in library"); return None
+        bpy.ops.import_scene.gltf(filepath=os.path.join(d, g[0]))
     new = [o for o in bpy.context.scene.objects if o not in before]
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     for o in new:

@@ -89,16 +89,16 @@ light("bench_lamp", "POINT", (BX + 0.05, 1.6, 1.25), hexc("#ffb866"), 55, 0.1)
 
 # ------------------------------------------------------------------ right wall: dresser, clocks, wardrobe with the radio
 DX = RW / 2 - 0.35
-model("vintage_cabinet_01", (DX, -0.6, 0), rot_z=math.radians(90), height=0.95)
-model("mantel_clock_01", (DX - 0.05, -0.75, 0.95), rot_z=math.radians(90), height=0.3)
-model("standing_picture_frame_01", (DX - 0.05, -0.3, 0.95), rot_z=math.radians(100), height=0.24)
-model("fancy_picture_frame_01", (DX + 0.12, -0.5, 1.55), rot_z=math.radians(90), height=0.5)
-ward = model("painted_wooden_cabinet", (DX - 0.15, 2.35, 0), rot_z=math.radians(90), height=1.9)
+model("vintage_cabinet_01", (DX, -0.6, 0), rot_z=math.radians(-90), height=0.95)
+model("mantel_clock_01", (DX - 0.05, -0.75, 0.95), rot_z=math.radians(-90), height=0.3)
+model("standing_picture_frame_01", (DX - 0.05, -0.3, 0.95), rot_z=math.radians(-70), height=0.24)
+model("fancy_picture_frame_01", (DX + 0.12, -0.5, 1.55), rot_z=math.radians(-90), height=0.5)
+ward = model("painted_wooden_cabinet", (DX - 0.15, 2.35, 0), rot_z=math.radians(-90), height=1.9)
 (wmn, wmx) = bbox(ward)
-radio = ground(model("vintage_radio_transceiver", (0, 0, 0), rot_z=math.radians(90), height=0.42), wmx[2])
+radio = ground(model("vintage_radio_transceiver", (0, 0, 0), rot_z=math.radians(-90), height=0.42), wmx[2])
 (rmn, rmx) = bbox(radio); radio.location.x += (wmn[0] + wmx[0]) / 2 - (rmn[0] + rmx[0]) / 2 - 0.05; radio.location.y += (wmn[1] + wmx[1]) / 2 - (rmn[1] + rmx[1]) / 2
 print("RADIO", [round(v, 2) for v in bbox(radio)[0] + bbox(radio)[1]], "WARD", [round(v, 2) for v in wmn + wmx])   # dusty, unplugged, waiting
-model("vintage_grandfather_clock_01", (-RW / 2 + 0.35, -RD / 2 + 0.4, 0), rot_z=math.radians(45), height=2.1)
+model("vintage_grandfather_clock_01", (-RW / 2 + 0.35, -RD / 2 + 0.4, 0), rot_z=math.radians(135), height=2.1)
 model("potted_plant_02", (WX + 1.1, WY - 0.35, 0), height=0.8)
 light("dresser_lamp", "POINT", (DX - 0.35, -0.2, 1.4), hexc("#ffb15a"), 60, 0.2)
 

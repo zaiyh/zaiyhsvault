@@ -570,3 +570,7 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 - **Let the ending breathe** (zaiyh, liars-blue: 'that ending was just too rushed'): a fast voice (250+ wpm) leaves the
   payoff beats under 0.5 s. Add pauses with scripts/add_pauses.py around the last reveal and before the closing line,
   hold the last shot about 2.5 s (end_hold=75) with the music fading under it (mix_audio --tail = end_hold / 30).
+
+## Blender sets stay Roblox-blocky
+The films are Roblox-style. Blender sets use wkit.BLOXY (on): every prop is block-built in scripts/blender/world/bloxy.py (front faces -y; left-wall props rot 90, right-wall -90), and library textures become flat plastic colours with a faint overlay. Never use photo-real models or textures on screen; add a bloxy builder for any new prop.
+
