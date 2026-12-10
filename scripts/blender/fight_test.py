@@ -445,7 +445,7 @@ _r = random.Random(7)
 SHARDS = [shard_mesh(f"shard{i}", _r, _r.choice((3, 4, 5))) for i in range(8)]
 def ribbon_mesh(name, span, rise, width):
     """a spiral ribbon: an arc of the unit circle that climbs as it goes, widest in the middle, sharp at both ends"""
-    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); prev = None; n = 28; tv = {}
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); prev = None; n = 96; tv = {}   # 96 (was 28): smooth curves in close-ups (zaiyh: "higher resolution")
     for i in range(n + 1):
         t = i / n; a = span * t; w = width * math.sin(math.pi * t) ** 0.7 + 0.004
         c = V((math.cos(a), math.sin(a), rise * t)); pair = (bm.verts.new(c + V((0, 0, w / 2))), bm.verts.new(c - V((0, 0, w / 2))))
@@ -907,7 +907,7 @@ def show(keys):
 
 FR = os.path.join(OUT, "frames"); os.makedirs(FR, exist_ok=True)
 ASSEMBLE = os.environ.get("FT_ASSEMBLE") == "1"   # skip rendering: only put the frames already in <out>/frames together
-W.setup(SCALE, CO, res=(1080, 1920), samples=16); scn.render.use_motion_blur = True
+W.setup(SCALE, CO, res=(1080, 1920), samples=24); scn.render.use_motion_blur = True
 if hasattr(scn.render, "motion_blur_shutter"): scn.render.motion_blur_shutter = 0.5
 scn.render.image_settings.file_format = "JPEG"; scn.render.image_settings.quality = 92
 if os.environ.get("FT_CYCLES") == "1":   # cloud checks only (no GPU there, EEVEE renders black): Cycles on the CPU
