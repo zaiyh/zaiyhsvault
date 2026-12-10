@@ -188,7 +188,7 @@ def animate_walk(root, fa, f0, n):
 def smooth(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
 
 GAIT = {"walk": (0.55, 30, 26, 0.022, 0), "back": (0.5, 24, 20, 0.018, -4), "run": (0.8, 46, 40, 0.045, 10),
-        "crawl": (0.3, 14, 18, 0.01, 48), "stride": (1.0, 42, 30, 0.02, 4)}   # half-cycle length, leg and arm swing, bob, lean
+        "crawl": (0.3, 10, 18, 0.01, 65), "stride": (1.0, 42, 30, 0.02, 4)}   # half-cycle length, leg and arm swing, bob, lean
 
 def leap_rot(u):
     """(lift, lean, leg split, arm swing) through a jump: crouch, take off, split in the air, land, recover"""
@@ -245,9 +245,14 @@ def animate_act(root, act, f0, n):
                 for k_, m_ in (("armR", -1), ("armL", 1)):
                     if k_[-1] in arm: rot[k_] = V((rad(arm[k_[-1]]), rot[k_].y, rot[k_].z))   # a holding arm stays on its prop
                     else: rot[k_] = rot[k_] + V((rad(aamp) * s * m_ * fade, 0, 0))
-                lift = bob * abs(s) * fade - (0.14 if style == "crawl" else 0.0)
+                lift = bob * abs(s) * fade
+                if style == "crawl":   # on hands and knees: legs out behind, body low and level, the free hand on the ground
+                    for k_ in ("hipR", "hipL"): rot[k_] = rot[k_] + V((rad(70), 0, 0))
+                    if "L" not in arm: rot["armL"] = V((rad(-65 + 12 * s), rot["armL"].y, rot["armL"].z))
+                    if "R" not in arm: rot["armR"] = V((rad(-65 - 12 * s), rot["armR"].y, rot["armR"].z))
+                    lift -= 0.32
                 if style != "crawl": lean *= fade
-            if "body" in rot: rot["body"] = rot["body"] + V((rad(-lean), 0, 0))
+            if "body" in rot: rot["body"] = rot["body"] + V((rad(lean), 0, 0))   # +x tips the body toward its front (-y)
             tl = ss[-1]["t"][1]; turn = smooth((t - tl) * n / 6) if t > tl else 0.0   # after arriving, turn to the staged look
             dy = (yaw_end - sg["yaw"] + math.pi) % (2 * math.pi) - math.pi
             root.rotation_euler = (0, 0, sg["yaw"] + dy * turn); root.keyframe_insert("rotation_euler", frame=f0 + lf)
@@ -260,7 +265,7 @@ def animate_act(root, act, f0, n):
         for sd, deg in arm.items(): rot["arm" + sd] = V((rad(deg), rot["arm" + sd].y, rot["arm" + sd].z))
         if loop == "shovel":   # dig, lift, flick: both arms on the shaft, the body bending into it
             c = math.sin(lf / 22 * 2 * math.pi); rot["armR"] = V((rad(-48 + 30 * c), rad(4), 0)); rot["armL"] = V((rad(-62 + 26 * c), rad(-10), 0))
-            if "body" in rot: rot["body"] = V((rad(-(14 + 12 * c)), 0, 0))
+            if "body" in rot: rot["body"] = V((rad(14 + 12 * c), 0, 0))
         elif loop == "knock": rot["armR"] = V((rad(-82 + (12 * math.sin(lf / 5 * 2 * math.pi) if t < 0.7 else 0)), rad(4), 0))
         elif loop == "tip": rot["armR"] = V((rad(-40 - 75 * smooth(t / 0.7)), rad(-25 * smooth(t / 0.7)), 0))
         elif loop == "drop": rot["armR"] = V((rad(-72 + 14 * smooth(t / 0.4)), 0, 0))
@@ -446,7 +451,7 @@ def animate_extra(root, pose, f0, n, rng):
             c = math.sin(lf / 22 * 2 * math.pi + ph)
             if "armR" in pv: key_rot(pv["armR"], f0 + lf, (math.radians(-48 + 30 * c), math.radians(4), 0))
             if "armL" in pv: key_rot(pv["armL"], f0 + lf, (math.radians(-62 + 26 * c), math.radians(-10), 0))
-            if "body" in pv: key_rot(pv["body"], f0 + lf, (math.radians(-(14 + 12 * c)), 0, 0))
+            if "body" in pv: key_rot(pv["body"], f0 + lf, (math.radians(14 + 12 * c), 0, 0))
         return
     if pose == "walk":
         yaw = root.rotation_euler.z; fwd = V((math.sin(yaw), -math.cos(yaw), 0)); start = root.location.copy()
@@ -681,7 +686,7 @@ def main():
             r0 = st["made"][0]; yw = r0.rotation_euler.z; h = SB.head_pos(r0)
             fwd = V((math.sin(yw), -math.cos(yw), 0)); side = V((math.cos(yw), math.sin(yw), 0))
             st.update(p=h + fwd * 1.6 + side * 0.45 + V((0, 0, 0.1)), aim=h + V((0, 0, 0.05)), lens=35, fstop=2.8)
-        frame_faces(shot["id"], st)
+        if not (shot.get("bl") or {}).get("keep"): frame_faces(shot["id"], st)   # keep: an insert framed on a thing, not a face
         if shot["id"] in FEED_LIFT:   # a face on a TV: tilt down so it sits above the caption (frame_faces only sees real heads)
             st["aim"] = st["aim"] - V((0, 0, FEED_LIFT[shot["id"]] * (st["aim"] - st["p"]).length))
         if DRY:                                  # RV_DRY=1: only list which shots frame_faces changes

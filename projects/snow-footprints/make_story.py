@@ -51,8 +51,8 @@ def OC(frame, push=0.2, whip=None, shake=None):
     d = {"close-up": 6.5, "medium": 12.0, "wide": 22.0}[frame]
     return cam([0, 4.7, 0], [0, 4.9, d], push=push, whip=whip, shake=shake)
 
-def SH(id, cue, scene, actors, frame, cam_=None, props=(), crowd=None, talk=False, pop=None, push=0.2, whip=None, shake=None, sfx=()):
-    bl = {"frame": frame}
+def SH(id, cue, scene, actors, frame, cam_=None, props=(), crowd=None, talk=False, pop=None, push=0.2, whip=None, shake=None, sfx=(), keep=False):
+    bl = {"frame": frame, **({"keep": True} if keep else {})}   # keep: an insert framed on a thing; no face reframing
     if cam_: bl["cam"] = [list(cam_[0]), list(cam_[1]), cam_[2], cam_[3]]
     if props: bl["props"] = list(props)
     if crowd: bl["crowd"] = crowd
@@ -125,7 +125,7 @@ SH("mayor", 40, "square", [P("mayor", 4.2, -0.4, (-10, -6), "smug", [(46, "proud
    ((0.5, -4.6, 1.4), (4.8, 0.6, 1.6), 24, 4.0), crowd={"n": 4, "area": [-2, -9, 9, -5], "pose": "mix", "mood": "cheer"}, pop=47)
 SH("dog", 48, "lane", [], "medium", DOG_CAM, props=[DOG(4.0, -4.2, frm=(6.0, -4.2))])                                  # plant: the dog, alone
 SH("shovel", 56, "lane", [P("me", -4.5, -4.3, (-7, -4.6), "gloomy", [(59, "determined")], hold="shovel", loop="shovel")], "medium",
-   ((-3.0, -6.6, 2.0), (-4.8, -4.3, 0.8), 26, 4.0))
+   ((-6.6, -6.4, 1.35), (-4.9, -4.3, 0.75), 26, 4.0))   # from the front-left, so the shovel reads
 SH("jar", 61, "kitchen", [P("me", 0.0, 1.55, JAR[:2], "happyArcs", [(66, "dotSmile")], hold="coin", loop="drop")], "close-up", JAR_CAM, pop=62)   # plant: the sled jar
 SH("boots", 68, "hall", [], "close-up", MYBOOTS_CAM, pop=74)                                          # plant: the star tread, new
 SH("onlynew", 76, "hall", [], "close-up", TAPED_CAM)                                                  # plant: Mum's taped boots, beside them
@@ -145,11 +145,11 @@ SH("letter", 139, "kitchen", [], "close-up", FRIDGE_CAM)                        
 SH("knock", 147, "lane", [P("pike", -1.6, -2.1, DOOR, "angryFrown", [(150, "sternTalk")], frm=(-1.0, -4.8), t=(0, 0.6), poses=[(0.65, "reachForward")])], "medium", KNOCK_CAM,
    whip=-6, sfx=[{"type": "pop_b", "word": 150}])
 SH("never", 151, "lane", [P("pike", -1.6, -2.1, (-1.0, -6.0), "smug", [(154, "proud")], hold="magnifier", arm={"R": -35}, poses=[(0.4, "talkHands")])], "close-up", push=0.12)
-SH("crawl", 155, "lane", [P("pike", -1.45, -2.8, (-1.63, -4.5), "suspicious", [(162, "thinking")], frm=(-1.5, -1.75, 0.22), style="crawl", hold="magnifier", arm={"R": -95}),
+SH("crawl", 155, "lane", [P("pike", -1.45, -2.8, (-1.63, -4.5), "suspicious", [(162, "thinking")], frm=(-1.5, -1.75, 0.22), style="crawl", hold="magnifier", arm={"R": -129}),
                           P("me", -1.63, -1.2, (-1.45, -2.8), "worried", poses=[(0.45, "peek")])], "medium",
    ((0.4, -5.0, 1.5), (-1.45, -2.8, 0.9), 28, 4.0))
-SH("star", 164, "lane", [P("pike", -1.75, -1.85, (-1.63, -2.4), "suspicious", [(166, "smug")], frm=(-1.75, -1.65), style="crawl", hold="magnifier", arm={"R": -95})],
-   "close-up", STAR_CAM, talk=False, pop=165)   # payoff: the star tread
+SH("star", 164, "lane", [P("pike", -1.85, -1.24, (-1.27, -2.18), "suspicious", [(166, "smug")], frm=(-2.04, -0.93), style="crawl", hold="magnifier", arm={"R": -129})],
+   "close-up", STAR_CAM, talk=False, pop=165, keep=True)   # payoff: the star tread
 SH("yourboots", 168, "lane", [P("pike", -1.45, -2.8, ME_PORCH, "sternTalk", pose="pointSide", hold="magnifier+L"), P("me", *ME_PORCH, (-1.45, -2.8), "shocked")],
    "close-up", ((-0.6, -4.3, 1.3), (-1.45, -2.8, 1.2), 30, 2.8), talk=True, shake=IMPACT(4, 0.4), sfx=[{"type": "riser_burst", "word": 169}])
 SH("trail", 170, "lane", [], "medium", ((-2.6, -2.6, 1.3), (14, -3.8, 0.2), 28, 4.0))
@@ -169,9 +169,9 @@ SH("fibber", 216, "square", [P("hugo", 2.5, -1.5, (0, -6), "pout", [(220, "embar
 SH("moose", 222, "square", [P("hugo", 2.5, -1.5, (0, -6), "proud", [(226, "grin")], pose="talkHands")], "close-up", talk=True, pop=228)
 SH("hisprints", 229, "lane", [], "medium", ((-4.2, -4.6, 0.8), (-2.0, -1.8, 0.1), 28, 4.0))
 SH("shook", 238, "lane", [P("pike", -1.45, -2.8, (-3.5, -5.0), "deadpan", [(241, "stern")], loop="headshake", hold="magnifier", arm={"R": -15}), P("me", *ME_PORCH, (-1.45, -2.8), "confused", poses=[(0.5, "shrugOut")])], "medium", ((-0.1, -4.6, 1.4), (-1.45, -2.4, 1.1), 28, 2.8))
-SH("grey", 243, "lane", [P("pike", -3.05, -2.25, (-2.6, -2.8), "thinking", frm=(-3.25, -2.05), style="crawl", hold="magnifier", arm={"R": -95})],
-   "close-up", ((-2.1, -3.5, 0.5), (-2.6, -2.8, 0.02), 35, 2.8))
-SH("metre", 249, "lane", [P("pike", -0.6, -3.0, (-1.5, -2.9), "suspicious", [(256, "surprised")], pose="peek", frm=(-0.2, -3.0), style="crawl", hold="tape", arm={"R": -80})], "medium",
+SH("grey", 243, "lane", [P("pike", -2.9, -1.66, (-2.26, -2.56), "thinking", frm=(-3.11, -1.36), style="crawl", hold="magnifier", arm={"R": -129})],
+   "close-up", ((-2.1, -3.5, 0.5), (-2.6, -2.8, 0.02), 35, 2.8), keep=True)
+SH("metre", 249, "lane", [P("pike", -0.6, -3.0, (-1.5, -2.9), "suspicious", [(256, "surprised")], pose="peek", frm=(-0.2, -3.0), style="crawl", hold="tape", arm={"R": -110})], "medium",
    ((0.4, -4.6, 1.7), (-1.3, -2.9, 0.3), 26, 4.0), props=TAPE(-1.45, -3.4, -2.4), pop=256)
 SH("toolong", 258, "lane", [P("pike", -0.6, -3.0, (-1.3, -1.2), "sternTalk", hold="tape+L")], "close-up", talk=True)
 SH("letgo", 263, "lane", [P("me", -0.4, -3.6, (0.4, -6.4), "relieved", [(265, "happyArcs")], frm=ME_PORCH, follow=True)], "medium",
@@ -249,7 +249,7 @@ SH("stepleap", 506, "square", [P("me", LINE_X, -3.8, (LINE_X, 0), "squeeze", [(5
    sfx=[{"type": "pop_c", "word": 506}, {"type": "whoosh_short", "word": 507}, {"type": "pop_c", "word": 508}, {"type": "whoosh_short", "word": 509}])
 SH("knees", 510, "square", [P("me", LINE_X, -3.8, (LINE_X, 0), "terrified", [(512, "squeeze")], loop="tremble")], "close-up")
 SH("deep", 513, "square", [], "close-up", ((-1.75, -2.95, 0.35), (LINE_X, -2.4, 0.0), 40, 2.8))
-SH("tape", 518, "square", [P("pike", *TEST_PIKE, (LINE_X, -2.9), "suspicious", pose="peek", frm=(-3.3, -3.3), style="crawl", hold="tape", arm={"R": -80}), P("me", LINE_X, -1.6, (LINE_X, -2.9), "nervous", loop="fidget")], "medium",
+SH("tape", 518, "square", [P("pike", *TEST_PIKE, (LINE_X, -2.9), "suspicious", pose="peek", frm=(-3.3, -3.3), style="crawl", hold="tape", arm={"R": -110}), P("me", LINE_X, -1.6, (LINE_X, -2.9), "nervous", loop="fidget")], "medium",
    ((0.3, -5.2, 2.2), (-2.4, -2.7, 0.4), 26, 4.0), props=TAPE(-2.35, -3.4, -2.4))
 SH("exactly", 525, "square", [], "close-up", ((-1.75, -3.55, 0.55), (-2.35, -2.9, 0.02), 40, 2.8), props=TAPE(-2.35, -3.4, -2.4),
    shake=IMPACT(6, 0.35), sfx=[{"type": "riser_burst", "word": 527}])
