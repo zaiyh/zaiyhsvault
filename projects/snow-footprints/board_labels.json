@@ -27,7 +27,7 @@
   "line": "I was in bed all night.",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 4,
@@ -207,7 +207,7 @@
   "line": "The hospital gives away old loaves.",
   "look": "INTERIOR_SUNBEAM",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 22,
@@ -237,7 +237,7 @@
   "line": "He's never been wrong.",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 23 %"
+  "camera": "medium, push-in 33 %"
  },
  {
   "n": 25,
@@ -297,7 +297,7 @@
   "line": "out at two and back at four.",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 31,
@@ -327,7 +327,7 @@
   "line": "I knew who did it.",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "wide, push-in 20 %"
  },
  {
   "n": 34,
@@ -347,7 +347,7 @@
   "line": "So he calls me Snowflake,",
   "look": "DAY_FAIR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 36,
@@ -427,7 +427,7 @@
   "line": "\"Too long for a kid.\"",
   "look": "DAY_COOL",
   "set": "snow_lane",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 44,
@@ -447,7 +447,7 @@
   "line": "So someone tall had borrowed my boots",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 46,
@@ -477,7 +477,7 @@
   "line": "\"I was at your window.",
   "look": "GOLDEN_HOUR",
   "set": "snow_pond",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 49,
@@ -507,7 +507,7 @@
   "line": "Nobody believes Hugo the Fibber.",
   "look": "GOLDEN_HOUR",
   "set": "snow_pond",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 52,
@@ -587,7 +587,7 @@
   "line": "She pulled on mine.",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 60,
@@ -737,7 +737,7 @@
   "line": "Whoever it was lives in this house.\"",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 75,
@@ -797,7 +797,7 @@
   "line": "I didn't sleep.",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 81,
@@ -827,7 +827,7 @@
   "line": "\"Walk.\"",
   "look": "DAY_FAIR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %, shake"
+  "camera": "close-up, push-in 39 %, shake"
  },
  {
   "n": 84,
@@ -907,7 +907,7 @@
   "line": "\"So it was you.\"",
   "look": "DAY_FAIR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 92,
@@ -927,7 +927,7 @@
   "line": "Hugo shouted that he saw someone tall.",
   "look": "DAY_FAIR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 94,
@@ -997,7 +997,7 @@
   "line": "Neither did I.",
   "look": "GOLDEN_HOUR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 101,
@@ -1017,7 +1017,7 @@
   "line": "Same shoe size.",
   "look": "GOLDEN_HOUR",
   "set": "snow_square",
-  "camera": "close-up, push-in 30 %"
+  "camera": "close-up, push-in 39 %"
  },
  {
   "n": 103,

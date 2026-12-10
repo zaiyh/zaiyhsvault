@@ -649,3 +649,12 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 The films are Roblox-style. Blender sets use wkit.BLOXY (on): every prop is block-built in scripts/blender/world/bloxy.py (front faces -y; left-wall props rot 90, right-wall -90), and library textures become flat plastic colours with a faint overlay. The overall theme is blocky (buildings, furniture, big story props like the TV), but small detailed props may look realistic, as in the reference: pass real=True to model() (tea set, lamps, tools, clocks, the radio). Add a bloxy builder for any new large prop.
 Match the reference video's look (old-souls reference): textures visible but clean (overlay 0.65), warm amber interiors that are dark in the corners (low fill, practical lamps carry the light, darker ceiling), a soft blurred background (camera fstop 2.8 focused on the aim), glow around lamps and screens (compositor bloom), AgX Punchy grade, rooms crammed with props.
 
+
+- **Every character a face of their own, in the Blender engine too** (zaiyh, snow-footprints movement test: "everyone
+  looks the same"). Blender used one Face Kit 2 picture per expression for the whole cast. Cast `faceLook` (eye [size,
+  gap, down], mouth [width, height, down], brows thin/thick/arch in the hair colour, freckles, blush, lashes, glasses,
+  moustache, goatee; a string reuses another key's look) -> scripts/roblox/make_cast_faces.py writes
+  assets/roblox/faces/looks/<project>_<key> (render_all runs it). Extras pick one of 8 crowd looks or the comic set.
+- **Show the world, not only faces** (zaiyh: "not every shot needs to be so close up ... look at how old souls showed the
+  world"; v1 was 57 of 103 close-ups). Aim for close-ups under 40 %: dialogue and reactions as mediums with the place
+  behind them, walkers crossing the background, and mediums at f/4+ so the town stays sharp (auto mediums now 3.4 m, 28 mm).

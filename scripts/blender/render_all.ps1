@@ -11,6 +11,7 @@ $root = Resolve-Path "$PSScriptRoot/../.."; Set-Location $root
 $blender = "C:\Users\isaia\Downloads\roblox short soundtrack\blender\blender-5.3.1-windows-x64\blender.exe"
 $proj = "projects/$Name"; $frames = "public/blender/$Name"
 New-Item -ItemType Directory -Force $frames, out/logs | Out-Null
+& .venv/Scripts/python scripts/roblox/make_cast_faces.py $proj *> out/logs/cast_faces.log   # every character's own faces
 $env:RV_SAMPLES = "$Samples"; $env:RV_ONLY = $Shots; $env:RV_STILLS = ""
 $t0 = Get-Date
 foreach ($s in $Sets) {

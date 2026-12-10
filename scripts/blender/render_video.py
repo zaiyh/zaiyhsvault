@@ -33,9 +33,11 @@ for s in FIN: OFFS.append(OFFS[-1] + s["frames"])
 FACEDIR = os.path.abspath(os.path.join(r6.RBX, "faces"))
 _MAP = {k: v for k, v in json.load(open(os.path.join(FACEDIR, "map.json"))).items() if not k.startswith("_")}
 _IMG = {}
-def face_img(face, kit, var=""):
+def face_img(face, kit, var="", look=None):
     """the decal picture for a face (+ '__open' talk frame / '__blink'), as r6.face_decal picks it"""
-    if kit:
+    lp = os.path.join(FACEDIR, "looks", look or "-", face + var + ".png")
+    if kit and look and os.path.exists(lp): path = lp
+    elif kit:
         name = face if os.path.exists(os.path.join(FACEDIR, "kit2", face + ".png")) else "neutralTalk"
         path = os.path.join(FACEDIR, "kit2", name + var + ".png")
     else: path = os.path.join(FACEDIR, _MAP.get(face, _MAP["neutralTalk"]) + var + ".png")
@@ -77,7 +79,7 @@ def face_plan(root, key, fa, f0, n, base_face):
         for a, b in talk:
             if a <= lf < b - 1 and ((lf - a) // 3) % 2 == 0: var = "__open"
         if not var and lf in blinks and face not in CLOSED: var = "__blink"
-        plan[f0 + lf] = face_img(face, kit, var)
+        plan[f0 + lf] = face_img(face, kit, var, SB.cast.get(key, {}).get("_look"))
     SCHED.append((node, plan))
 
 # ------------------------------------------------------------------ bodies: poses, blue, walking

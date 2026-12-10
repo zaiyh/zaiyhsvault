@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 0.00 | 0.93 | This morning, my boots | snow_lane | DAY_COOL | me [shocked → hollowShock] (peek) | — | close-up, push-in 30 %, shake | — |
 | 2 | 0.93 | 0.80 | robbed a bakery. | snow_bakery | NIGHT_WARM | — | — | wide, whip-in, push-in 22 % | pop_soft_in, whoosh_air |
-| 3 | 1.73 | 1.07 | I was in bed all night. | snow_lane | DAY_COOL | me [confused → sweatSmile] | — | close-up, push-in 30 % | — |
+| 3 | 1.73 | 1.07 | I was in bed all night. | snow_lane | DAY_COOL | me [confused → sweatSmile] | — | close-up, push-in 39 % | — |
 | 4 | 2.80 | 2.10 | In this town, snow remembers every footprint. | snow_lane | DAY_COOL | me [happyArcs → dotSmile] | — | wide, push-in 20 % | — |
 | 5 | 4.90 | 1.07 | Fresh prints glow blue, | snow_bakery | NIGHT_WARM | — | — | close-up, push-in 30 % | — |
 | 6 | 5.97 | 2.03 | fade to grey by morning, and stay until the thaw. | snow_lane | DAY_COOL | — | — | close-up, push-in 39 % | — |
@@ -24,21 +24,21 @@
 | 18 | 23.67 | 0.80 | She got home at six, | snow_home | INTERIOR_CANDLE | mum_flour [gloomy → worried] | — | close-up, push-in 39 % | — |
 | 19 | 24.47 | 1.67 | her coat dusted white. Snow, probably. | snow_home | INTERIOR_CANDLE | mum_flour [awkward → nervous → sweatSmile] | — | close-up, push-in 30 % | — |
 | 20 | 26.13 | 1.27 | She put fresh bread on the table. | snow_home | INTERIOR_SUNBEAM | mum_flour [proud → happyArcs]; me [excited → starstruck] | — | close-up, push-in 30 % | — |
-| 21 | 27.40 | 1.37 | The hospital gives away old loaves. | snow_home | INTERIOR_SUNBEAM | mum_flour [dotSmile → cheeky] (talkHands) | — | close-up, push-in 30 % | — |
+| 21 | 27.40 | 1.37 | The hospital gives away old loaves. | snow_home | INTERIOR_SUNBEAM | mum_flour [dotSmile → cheeky] (talkHands) | — | close-up, push-in 39 % | — |
 | 22 | 28.77 | 1.63 | On the fridge was a letter, face down. | snow_home | INTERIOR_SUNBEAM | — | — | close-up, push-in 30 % | — |
 | 23 | 30.40 | 1.27 | Then Constable Pike knocked. | snow_lane | DAY_COOL | pike [angryFrown → sternTalk] | — | close-up, whip-in, push-in 45 % | whoosh_air |
-| 24 | 31.67 | 0.90 | He's never been wrong. | snow_lane | DAY_COOL | pike [smug → proud] | — | close-up, push-in 23 % | — |
+| 24 | 31.67 | 0.90 | He's never been wrong. | snow_lane | DAY_COOL | pike [smug → proud] | — | medium, push-in 33 % | — |
 | 25 | 32.57 | 1.87 | He crawled down our steps with his magnifying glass. | snow_lane | DAY_COOL | pike [suspicious → thinking]; me [worried → nervous] | — | close-up, push-in 39 % | — |
 | 26 | 34.43 | 1.10 | "Star tread," he said. | snow_lane | DAY_COOL | pike [suspicious → smug] | — | close-up, push-in 30 % | — |
 | 27 | 35.53 | 0.53 | "Your boots." | snow_lane | DAY_COOL | pike [sternTalk → stern] (pointSide); me [shocked → surprised] | — | close-up, push-in 30 %, shake | — |
 | 28 | 36.07 | 1.00 | The trail went from our porch | snow_lane | DAY_COOL | — | — | close-up, push-in 39 % | — |
 | 29 | 37.07 | 1.10 | to the bakery's back door, | snow_bakery | NIGHT_WARM | — | — | wide, push-in 20 % | — |
-| 30 | 38.17 | 1.23 | out at two and back at four. | snow_lane | DAY_COOL | pike [smug → proud] (talkHands) | — | close-up, push-in 30 % | — |
+| 30 | 38.17 | 1.23 | out at two and back at four. | snow_lane | DAY_COOL | pike [smug → proud] (talkHands) | — | close-up, push-in 39 % | — |
 | 31 | 39.40 | 0.63 | Two of Mr. | snow_bakery | NIGHT_WARM | hale [fuming → angryTalk] | — | close-up, push-in 39 % | — |
 | 32 | 40.03 | 1.03 | Hale's loaves were gone. | snow_bakery | NIGHT_WARM | — | — | close-up, push-in 30 % | — |
-| 33 | 41.07 | 0.73 | I knew who did it. | snow_lane | DAY_COOL | me [suspicious → angryFrown] | — | close-up, push-in 30 % | — |
+| 33 | 41.07 | 0.73 | I knew who did it. | snow_lane | DAY_COOL | me [suspicious → angryFrown] | — | wide, push-in 20 % | — |
 | 34 | 41.80 | 1.73 | I took Hugo's best street in November. | snow_lane | DAY_COOL | me [smug → cheeky]; hugo [angryFrown → fuming] | — | close-up, push-in 39 % | — |
-| 35 | 43.53 | 0.97 | So he calls me Snowflake, | snow_square | DAY_FAIR | hugo [mischief → laugh] (pointSide) | — | close-up, push-in 30 % | — |
+| 35 | 43.53 | 0.97 | So he calls me Snowflake, | snow_square | DAY_FAIR | hugo [mischief → laugh] (pointSide) | — | close-up, push-in 39 % | — |
 | 36 | 44.50 | 1.07 | and now everyone does. | snow_square | DAY_FAIR | me [embarrassed → awkward] | — | close-up, push-in 39 % | — |
 | 37 | 45.57 | 1.60 | Everyone calls him Hugo the Fibber. | snow_square | DAY_FAIR | hugo [pout → embarrassed] | — | close-up, push-in 39 % | — |
 | 38 | 47.17 | 1.33 | He once said he fought a moose. | snow_square | DAY_FAIR | hugo [proud → grin] (talkHands) | — | close-up, push-in 30 % | — |
@@ -46,15 +46,15 @@
 | 40 | 50.17 | 0.97 | But Pike shook his head. | snow_lane | DAY_COOL | pike [deadpan → stern]; me [confused → thinking] | — | close-up, push-in 39 % | — |
 | 41 | 51.13 | 1.67 | Hugo's prints were grey, hours older. | snow_lane | DAY_COOL | pike [thinking → suspicious] | — | close-up, push-in 30 % | — |
 | 42 | 52.80 | 1.60 | And the boot trail's steps were a metre apart. | snow_lane | DAY_COOL | pike [suspicious → surprised] (peek) | — | close-up, push-in 39 % | — |
-| 43 | 54.40 | 0.87 | "Too long for a kid." | snow_lane | DAY_COOL | pike [sternTalk → stern] | — | close-up, push-in 30 % | — |
+| 43 | 54.40 | 0.87 | "Too long for a kid." | snow_lane | DAY_COOL | pike [sternTalk → stern] | — | close-up, push-in 39 % | — |
 | 44 | 55.27 | 0.63 | He let me go. | snow_lane | DAY_COOL | me [relieved → happyArcs] | — | close-up, push-in 39 % | — |
-| 45 | 55.90 | 1.47 | So someone tall had borrowed my boots | snow_home | INTERIOR_CANDLE | me [thinking → suspicious] | — | close-up, push-in 30 % | — |
+| 45 | 55.90 | 1.47 | So someone tall had borrowed my boots | snow_home | INTERIOR_CANDLE | me [thinking → suspicious] | — | close-up, push-in 39 % | — |
 | 46 | 57.37 | 0.97 | and put them back. | snow_home | INTERIOR_CANDLE | — | — | close-up, push-in 30 % | — |
 | 47 | 58.33 | 0.93 | Hugo found me at the pond. | snow_pond | GOLDEN_HOUR | me [gloomy → pout]; hugo [nervous → worried] | — | wide, whip-in, push-in 23 % | whoosh_short |
-| 48 | 59.27 | 1.10 | "I was at your window. | snow_pond | GOLDEN_HOUR | hugo [worried → nervous] (talkHands) | — | close-up, push-in 30 % | — |
+| 48 | 59.27 | 1.10 | "I was at your window. | snow_pond | GOLDEN_HOUR | hugo [worried → nervous] (talkHands) | — | close-up, push-in 39 % | — |
 | 49 | 60.37 | 1.10 | Someone left your house at two. | snow_pond | GOLDEN_HOUR | hugo [nervous → worried]; me [suspicious → thinking] | — | close-up, push-in 39 % | — |
 | 50 | 61.47 | 0.90 | Tall, long coat." | snow_pond | GOLDEN_HOUR | hugo [terrified → worried] (pointUp) | — | close-up, push-in 30 % | pop_b |
-| 51 | 62.37 | 1.40 | Nobody believes Hugo the Fibber. | snow_pond | GOLDEN_HOUR | me [deadpan → smug] | — | close-up, push-in 30 % | — |
+| 51 | 62.37 | 1.40 | Nobody believes Hugo the Fibber. | snow_pond | GOLDEN_HOUR | me [deadpan → smug] | — | close-up, push-in 39 % | — |
 | 52 | 63.77 | 1.50 | But Mr. Lund next door is tall. | snow_lane | DAY_COOL | lund [stern → angryFrown] | — | close-up, push-in 39 % | — |
 | 53 | 65.27 | 2.00 | And nobody has seen him walk that dog in years. | snow_lane | DAY_COOL | — | — | close-up, push-in 39 % | — |
 | 54 | 67.27 | 1.87 | That night, I sat by the door with my shovel. | snow_home | INTERIOR_CANDLE | me [determined → smug] (sitFloor) | — | close-up, push-in 39 % | — |
@@ -62,7 +62,7 @@
 | 56 | 70.10 | 0.37 | Click. | snow_home | INTERIOR_CANDLE | me [shocked → hollowShock] (sitFloor) | — | close-up, whip-in, push-in 44 %, shake | click, whoosh_air |
 | 57 | 70.47 | 2.00 | Mum sat on the step and pulled off her taped boots. | snow_home | INTERIOR_CANDLE | mum [gloomy → worried] (reachForward); me [worried → nervous] (peek) | — | close-up, push-in 39 % | — |
 | 58 | 72.47 | 0.73 | The tape had split. | snow_home | INTERIOR_CANDLE | — | — | close-up, push-in 30 % | — |
-| 59 | 73.20 | 0.60 | She pulled on mine. | snow_home | INTERIOR_CANDLE | mum [determined → hopeful] (reachForward) | — | close-up, push-in 30 % | — |
+| 59 | 73.20 | 0.60 | She pulled on mine. | snow_home | INTERIOR_CANDLE | mum [determined → hopeful] (reachForward) | — | close-up, push-in 39 % | — |
 | 60 | 73.80 | 1.60 | I followed her prints, | snow_bakery | NIGHT_WARM | me [nervous → worried] | — | close-up, whip-in, push-in 45 % | whoosh_short |
 | 61 | 75.40 | 1.97 | blue and fresh and a metre apart, | snow_bakery | NIGHT_WARM | — | — | close-up, push-in 30 % | — |
 | 62 | 77.37 | 2.30 | through the sleeping town to the golden bakery. | snow_bakery | NIGHT_WARM | me [excited → starstruck] | — | wide, push-in 20 % | — |
@@ -77,16 +77,16 @@
 | 71 | 92.13 | 1.87 | and the snow just made it show. | snow_bakery | NIGHT_WARM | — | — | wide, push-in 20 % | — |
 | 72 | 94.00 | 1.13 | On Friday, Pike came back. | snow_lane | DAY_COOL | pike [angryFrown → angryTalk] | — | close-up, whip-in, push-in 45 % | whoosh_air |
 | 73 | 95.13 | 1.90 | "A grown-up's stride, in your boots. | snow_home | INTERIOR_CANDLE | pike [sternTalk → suspicious] | — | close-up, push-in 39 % | — |
-| 74 | 97.03 | 1.37 | Whoever it was lives in this house." | snow_home | INTERIOR_CANDLE | pike [sternTalk → stern] (pointSide); mum [nervous → worried] | — | close-up, push-in 30 % | — |
+| 74 | 97.03 | 1.37 | Whoever it was lives in this house." | snow_home | INTERIOR_CANDLE | pike [sternTalk → stern] (pointSide); mum [nervous → worried] | — | close-up, push-in 39 % | — |
 | 75 | 98.40 | 0.83 | He looked at Mum's feet. | snow_home | INTERIOR_CANDLE | mum [nervous → worried]; pike [suspicious → thinking] | — | close-up, push-in 30 % | — |
 | 76 | 99.23 | 1.17 | "Sunday, before the thaw, | snow_home | INTERIOR_CANDLE | pike [smug → stern] (pointUp) | — | close-up, push-in 30 % | — |
 | 77 | 100.40 | 1.03 | I measure every foot in it." | snow_home | INTERIOR_CANDLE | mum [terrified → panicked] | — | close-up, push-in 30 % | — |
 | 78 | 101.43 | 2.13 | Grown-ups who steal go to the Cold House. | snow_square | DAY_FAIR | — | — | close-up, push-in 30 % | — |
 | 79 | 103.57 | 1.30 | Kids just shovel the square. | snow_square | DAY_FAIR | — | — | wide, push-in 20 % | — |
-| 80 | 104.87 | 0.67 | I didn't sleep. | snow_home | INTERIOR_CANDLE | me [gloomy → heartbroken] (sitFloor) | — | close-up, push-in 30 % | — |
+| 80 | 104.87 | 0.67 | I didn't sleep. | snow_home | INTERIOR_CANDLE | me [gloomy → heartbroken] (sitFloor) | — | close-up, push-in 39 % | — |
 | 81 | 105.53 | 1.87 | On Sunday, the whole town came to watch. | snow_square | DAY_FAIR | pike [smug → happyArcs]; me [determined → deadpan] | — | wide, whip-in, push-in 23 % | whoosh_short |
 | 82 | 107.40 | 1.33 | Pike drew a line beside the trail. | snow_square | DAY_FAIR | pike [thinking → stern] (peek) | — | close-up, push-in 39 % | — |
-| 83 | 108.73 | 0.33 | "Walk." | snow_square | DAY_FAIR | pike [sternTalk → stern] (pointSide) | — | close-up, push-in 30 %, shake | pop_b |
+| 83 | 108.73 | 0.33 | "Walk." | snow_square | DAY_FAIR | pike [sternTalk → stern] (pointSide) | — | close-up, push-in 39 %, shake | pop_b |
 | 84 | 109.07 | 1.30 | I'd filled my coat with six bricks, | snow_square | DAY_FAIR | me [determined → squeeze] (presentPlate) | — | close-up, push-in 39 % | — |
 | 85 | 110.37 | 1.00 | as heavy as Mum. | snow_square | DAY_FAIR | mum [holdingTears → heartbroken] | — | close-up, push-in 30 % | — |
 | 86 | 111.37 | 1.60 | Step. Leap. Step. Leap. | snow_square | DAY_FAIR | me [squeeze → triumphant → determined → triumphant] | — | close-up, push-in 39 % | pop_c |
@@ -94,18 +94,18 @@
 | 88 | 113.67 | 1.10 | and the snow sank deep. | snow_square | DAY_FAIR | — | — | close-up, push-in 30 % | — |
 | 89 | 114.77 | 1.43 | Pike laid his tape beside my prints. | snow_square | DAY_FAIR | pike [suspicious → thinking] (peek); me [nervous → worried] | — | close-up, push-in 39 % | — |
 | 90 | 116.20 | 0.93 | A metre, exactly. | snow_square | DAY_FAIR | — | — | close-up, push-in 30 %, shake | — |
-| 91 | 117.13 | 0.90 | "So it was you." | snow_square | DAY_FAIR | pike [smug → stern] | — | close-up, push-in 30 % | — |
+| 91 | 117.13 | 0.90 | "So it was you." | snow_square | DAY_FAIR | pike [smug → stern] | — | close-up, push-in 39 % | — |
 | 92 | 118.03 | 0.40 | "Yes." | snow_square | DAY_FAIR | me [determined → holdingTears] | — | close-up, push-in 19 % | — |
-| 93 | 118.43 | 1.50 | Hugo shouted that he saw someone tall. | snow_square | DAY_FAIR | hugo [angryTalk → fuming] (pointUp) | — | close-up, push-in 30 % | — |
+| 93 | 118.43 | 1.50 | Hugo shouted that he saw someone tall. | snow_square | DAY_FAIR | hugo [angryTalk → fuming] (pointUp) | — | close-up, push-in 39 % | — |
 | 94 | 119.93 | 1.37 | Nobody believes Hugo the Fibber. | snow_square | DAY_FAIR | hugo [pout → heartbroken] | — | close-up, push-in 39 % | — |
 | 95 | 121.30 | 1.77 | I tipped my sled jar out on Mr. Hale's counter, | snow_bakery | NIGHT_WARM | me [determined → relieved] | — | close-up, push-in 30 % | — |
 | 96 | 123.07 | 1.17 | one coin for every note. | snow_bakery | NIGHT_WARM | hale [touched → relieved] | — | close-up, push-in 30 % | — |
 | 97 | 124.23 | 1.50 | Now I shovel the square every morning. | snow_square | GOLDEN_HOUR | me [determined → dotSmile] | — | wide, whip-in, push-in 23 % | whoosh_air |
 | 98 | 125.73 | 1.80 | On the first day, Hugo showed up with his own shovel | snow_square | GOLDEN_HOUR | hugo [deadpan → awkward]; me [surprised → shocked] | — | close-up, push-in 39 % | — |
 | 99 | 127.53 | 0.97 | and didn't say a word. | snow_square | GOLDEN_HOUR | me [deadpan → dotSmile]; hugo [deadpan → dotSmile] | — | close-up, push-in 39 % | — |
-| 100 | 128.50 | 0.60 | Neither did I. | snow_square | GOLDEN_HOUR | me [smug → happyArcs] | — | close-up, push-in 30 % | — |
+| 100 | 128.50 | 0.60 | Neither did I. | snow_square | GOLDEN_HOUR | me [smug → happyArcs] | — | close-up, push-in 39 % | — |
 | 101 | 129.10 | 1.13 | Mum still wears my boots. | snow_home | INTERIOR_CANDLE | mum [dotSmile → happyArcs]; me [happyArcs → dotSmile] | — | close-up, push-in 30 % | — |
-| 102 | 130.23 | 0.60 | Same shoe size. | snow_square | GOLDEN_HOUR | mum [happyArcs → touched] | — | close-up, push-in 30 % | — |
+| 102 | 130.23 | 0.60 | Same shoe size. | snow_square | GOLDEN_HOUR | mum [happyArcs → touched] | — | close-up, push-in 39 % | — |
 | 103 | 130.83 | 4.13 | Turns out that wasn't the only thing I got from her. | snow_square | GOLDEN_HOUR | me [touched → dotSmile]; mum [happyArcs → dotSmile] | — | medium, push-in 30 % | — |
 
 ## Plant and payoff shots (visual memory: same camera, or the same lens and offset)

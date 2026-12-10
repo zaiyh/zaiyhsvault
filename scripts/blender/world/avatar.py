@@ -244,4 +244,7 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
 
 def load_cast(project_dir):
     import json
-    return json.load(open(os.path.join(project_dir, "cast.json")))
+    cast = json.load(open(os.path.join(project_dir, "cast.json"))); p = os.path.basename(os.path.normpath(project_dir))
+    for k, c in cast.items():   # a faceLook: faces of their own, built by scripts/roblox/make_cast_faces.py
+        if c.get("faceLook"): c["_look"] = f"{p}_{k}"
+    return cast

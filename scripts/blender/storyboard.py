@@ -192,7 +192,8 @@ def extras(shot, acs):
     for k, ((x, y, z, look, seat, pose), mood, *hold) in enumerate(extra_spots(shot, [a["loc"] for a in acs], rng)):
         if not deck: deck = list(MOOD_FACES.get(mood, MOOD_FACES["calm"])); rng.shuffle(deck)
         face, spec, name = deck.pop(), extra_spec(rng), f"extra{k}"
-        if rng.random() < 0.4: spec["faceSet"] = "comic"
+        if rng.random() < 0.3: spec["faceSet"] = "comic"
+        else: spec["_look"] = f"crowd{rng.randrange(8)}"   # extras do not share one face either
         cast[name] = spec                      # render_video.py reads the face set from here for talking and blinking
         r = r6.avatar(name, spec, (x, y, z), face_to((x, y), look), pose, face, {}, seat_h=seat)
         r["face"], r["pose"] = face, pose; out.append(r)
@@ -220,7 +221,7 @@ def clear(a, b, own): return free_len(a, b + (b - a).normalized() * 0.2, own) >=
 def face_cam(root, frame, i, low=False):
     """close-up / medium on root's head: the shot's own angle first (varied by shot), then the nearest unblocked one"""
     h = head_pos(root); base = root.rotation_euler.z; own = names(root)
-    close = frame == "close-up"; d = 1.7 if close else 2.5          # 1.35 cropped the hair top
+    close = frame == "close-up"; d = 1.7 if close else 3.4          # 1.35 cropped the hair top; mediums back far enough to show the place (zaiyh)
     first = [22, -28, 35, -18][i % 4]; dz0 = -0.3 if low else [0.08, 0.08, 0.3, -0.15][i % 4]   # high / low / eye level, like the reference
     stage = loc_z(root) > 0.5
     if stage: first, dz0 = [25, -25][i % 2], 0.3   # at the podium: in front and a little above, so the podium sits low in frame
@@ -229,7 +230,7 @@ def face_cam(root, frame, i, low=False):
         for off in [first, -22, 45, -45, 70, -70, 0, 100, -100]:
             y = base + math.radians(off); p = V((h.x + math.sin(y) * d, h.y - math.cos(y) * d, h.z + dz))
             if clear(h, p, own) and (stage or clear(chest, p, own)):   # nothing in front of the face, nor across the lower frame
-                return p, V((h.x, h.y, h.z + (0.1 if close else -0.35))), (35 if close else 30), y
+                return p, V((h.x, h.y, h.z + (0.1 if close else -0.4))), (35 if close else 28), y
     y = base + math.radians(first); return V((h.x + math.sin(y) * d, h.y - math.cos(y) * d, h.z + dz0)), h, 35, y
 
 def ots_cam(a, b):
@@ -336,9 +337,9 @@ def stage(i, shot, feed_fn=None):
         pts = [head_pos(r) for r in made] + ([V(SCREEN[0])] if feed else []); p, a_ = wide_cam(pts, names(*made))
     elif made:
         o = ots_cam(made[0], made[1]) if len(made) > 1 and i % 2 == 0 else None
-        if o: p, a_ = o; lens, fstop = 32, 2.8
+        if o: p, a_ = o; lens, fstop = 32, 4.0
         else:
-            p, a_, lens, yaw = face_cam(made[0], frame, i, low=acs[0]["key"].startswith("mayor")); fstop = 4.0 if loc_z(made[0]) > 0.5 else 2.8   # the mayor from below; the podium stays legible
+            p, a_, lens, yaw = face_cam(made[0], frame, i, low=acs[0]["key"].startswith("mayor")); fstop = 4.0 if loc_z(made[0]) > 0.5 or frame != "close-up" else 3.2   # mediums keep the town sharp behind them (zaiyh: show the world); the mayor from below; the podium stays legible
             h = head_pos(made[0]); fwd = (math.sin(yaw), -math.cos(yaw))
             key = W.light("facekey", "AREA", (h.x + fwd[0] * 0.9 - fwd[1] * 0.5, h.y + fwd[1] * 0.9 + fwd[0] * 0.5, h.z + 0.6), W.hexc("#ffd9b0"), 35, 0.8); extra.append(key)   # a soft key on the face
     elif feed:   # the mayor on the TV: the screen fills the frame, or its corner drop
