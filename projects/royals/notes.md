@@ -95,4 +95,17 @@ Aldric's attack; Ren's one hit ends it). Ren's power is GRAY (gray-silver bolts 
 eyes, silver slash rim; white is saved for the ending); a few red bolts and the red-ink frame at the clash only,
 foreshadowing (zaiyh). "A tiny cut on his cheek": cheek_cut close-up, the cut stays from the hit on. "Aldric got up
 shaking, his face bright red": ald_fury now has him get up trembling as his skin floods red; he stands shaking in the
-final wide. Fire tuning: Principled Volume emission ~65 (45 = smoke, 180 blew out white under AgX).
+final wide.
+Fix pass (2026-12-09, zaiyh: "a little bit cartoony but not blocks"; "this is just a rough; for the actual scene later add more
+background and detail everything more"). APPROVED fire (zaiyh, "that looks good, let's use it"): Aldric throws a BIG
+BALL OF FIRE (`fireball()`: 16 cel flames over a sphere + 4 core flames + a gold glow, flying hand -> Ren and swallowing
+him) wrapped in swirling ribbons. Cel flames = flat jagged shards facing the camera, 2 drawings on 2s, streaky flowing
+texture (yellow core, orange, red edge, dark red shadow strokes). When Ren walks out, only the AURA stays: the ribbons keep
+swirling, a gold glow (`aura_glow`), and a ring of small flames on the snow burning down. Rejected on the way: volume fire,
+teardrop cones ("too goofy"), the roblox-vfx skill's flipbook puff fire (read as explosions/smoke), a wall of flames.
+Run (zaiyh): Ren WALKS out of the fire (keep), but the approach to the clash is a real quick run: the old half-speed
+close-ups strode in place ("walking on air"); now full-speed runs covering ground, cameras travelling with the runners.
+Crowd shot looks down the row of faces; the student in front of the final wide removed.
+FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
+everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
+varied looks and reactions, richer lighting and set dressing, more FX detail.

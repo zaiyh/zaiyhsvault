@@ -93,7 +93,7 @@ HAIRS = [("Adrian/Adrian_Handle56", "#3a2a1e"), ("Blake/Blake_Handle92", "#14110
          ("CuteGirl/CuteGirl_Handle4", "#d8b060"), ("Charlie/Charlie_Handle10", "#5a3a22"), ("Danny/Danny_Handle93", "#1c1a1a"),
          ("Bowie/Bowie_Handle77", "#b0502a"), ("Brett/Brett_Handle114", "#e0c070")]
 SKINS = ["#f0cfae", "#d9a27a", "#b98562", "#f3d6bd", "#8d5a3c"]
-for i, a_ in enumerate((30, 50, 128, 146, 164, 182, 200, 218, 236, 302, 320)):
+for i, a_ in enumerate((30, 50, 128, 146, 164, 182, 200, 218, 236, 302)):   # 320 stood right in front of the final wide
     hf, hc_ = HAIRS[i % len(HAIRS)]; rr = 7.5 + 0.6 * (i % 2)
     spec = {"skin": SKINS[i % len(SKINS)], "hair": {"roblox": [{"files": [f"library/{hf}.obj"], "color": hc_, "offset": [0, 0.3, 0]}]},
             "outfit": {"torso": {"kind": "jacket", "color": "#d8a828", "inner": "#f4f0e6", "trim": "#8a5a10"}, "sleeves": {"color": "#d8a828"},
@@ -352,43 +352,158 @@ def spiral(center, f, life=12, seed=0):
             bolt([(x * 0.8 + cx * 0.2 + r.uniform(-0.03, 0.03), y * 0.8 + cy * 0.2, z) for x, y, z in pts], "red", None, fr, 0.6)
 
 # ------------------------------------------------------------------ gold fire (royals script: "He threw gold fire. I walked right through it.")
-# zaiyh: the fire looks REAL, not cartoon: volumetric blobs (Principled Volume) whose density and glow come from 4D noise that
-# churns every frame, with a hot pale-gold core, orange edges and a thin dark smoke rim, plus a gold light that moves with it.
-def fire_mat():
-    m = bpy.data.materials.new("goldFire"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
-    N.remove(N["Principled BSDF"]); out = N["Material Output"]; pv = N.new("ShaderNodeVolumePrincipled")
-    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"
-    nz.inputs["Scale"].default_value = 2.4; nz.inputs["Detail"].default_value = 8.0; nz.inputs["Roughness"].default_value = 0.62
-    dr = nz.inputs["W"].driver_add("default_value").driver; dr.type = "SCRIPTED"; dr.expression = "frame / 9"   # the flames churn
-    L.new(tc.outputs["Object"], nz.inputs["Vector"])
-    ln = N.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; L.new(tc.outputs["Object"], ln.inputs[0])
-    fall = N.new("ShaderNodeMath"); fall.operation = "SUBTRACT"; fall.inputs[0].default_value = 1.0; L.new(ln.outputs["Value"], fall.inputs[1])
-    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; L.new(nz.outputs["Fac"], mul.inputs[0]); L.new(fall.outputs[0], mul.inputs[1])
-    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.1; mr.inputs["From Max"].default_value = 0.42; L.new(mul.outputs[0], mr.inputs["Value"])
+# zaiyh's reference (2026-12-09, a Roblox anime fire VFX): sharp jagged cel flames, yellow inside an orange-red rim, crisp edges
+# and a strong glow, with glowing ribbons swirling round the base. So: flat flame shards turned to the camera (two drawings
+# that swap on 2s, so the fire boils), and spiral ribbons (yellow-white core, orange rim) spinning round it.
+# Tried before and dropped: volume fire (washed out on the snow), solid teardrop cones ("too goofy"), soft wispy tongues.
+import bmesh
+def fire_tex(name, mode):
+    """zaiyh's reference texture: a hot white-yellow core that glows (blooms), through gold and orange to a red edge that fades
+    out wispy, with brush-stroke streaks running along the ribbon / up the flame, churning every frame.
+    mode "ribbon": across = distance from the ribbon's centre line (UV v); "shard": distance from the flame's base centre"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+    N.remove(N["Principled BSDF"]); M = lambda op, a, b=None, clamp=False: _math(N, L, op, a, b, clamp)
+    tc = N.new("ShaderNodeTexCoord"); sx = N.new("ShaderNodeSeparateXYZ")
+    if mode == "ribbon":
+        L.new(tc.outputs["UV"], sx.inputs[0]); along = sx.outputs["X"]; across = M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", sx.outputs["Y"], 0.5), 2.0))
+    else:
+        L.new(tc.outputs["Object"], sx.inputs[0]); along = sx.outputs["Z"]
+        across = M("SQRT", M("ADD", M("POWER", M("MULTIPLY", sx.outputs["X"], 2.2), 2.0), M("POWER", M("MULTIPLY", M("SUBTRACT", sx.outputs["Z"], 0.1), 0.62), 2.0)), clamp=True)
+    tm = N.new("ShaderNodeValue"); d = tm.outputs[0].driver_add("default_value").driver; d.type = "SCRIPTED"; d.expression = "frame"
+    flow = M("SUBTRACT", M("MULTIPLY", along, 3.0), M("MULTIPLY", tm.outputs[0], 0.22 if mode == "ribbon" else 0.12))   # the pattern streams up the flame / along the ribbon
+    def noise(sx_, sy_, scale, w_div, detail):
+        cx = N.new("ShaderNodeCombineXYZ"); L.new(M("MULTIPLY", flow, sx_), cx.inputs[0]); L.new(M("MULTIPLY", across, sy_), cx.inputs[1])
+        nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"; nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = detail
+        dr = nz.inputs["W"].driver_add("default_value").driver; dr.type = "SCRIPTED"; dr.expression = f"frame / {w_div}"
+        L.new(cx.outputs[0], nz.inputs["Vector"]); return nz.outputs["Fac"]
+    big = noise(1.0, 16.0, 1.6, 6, 4.0); fine = noise(2.5, 42.0, 2.4, 3, 6.0)   # broad strokes + fine hair streaks
+    shade = M("ADD", M("ADD", M("MULTIPLY", across, 0.85), M("MULTIPLY", M("SUBTRACT", big, 0.5), 0.45)), M("MULTIPLY", M("SUBTRACT", fine, 0.5), 0.3), clamp=True)
     cr = N.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
-    el[0].color = (0.12, 0.01, 0.0, 1); el[1].color = (1.0, 0.8, 0.4, 1); el.new(0.4).color = (1.0, 0.28, 0.02, 1); el.new(0.72).color = (1.0, 0.58, 0.1, 1)
-    L.new(mr.outputs["Result"], cr.inputs["Fac"])
-    dens = N.new("ShaderNodeMath"); dens.operation = "MULTIPLY"; dens.inputs[1].default_value = 7.0; L.new(mr.outputs["Result"], dens.inputs[0])
-    pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.2; L.new(mr.outputs["Result"], pw.inputs[0])
-    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.inputs[1].default_value = 65.0; L.new(pw.outputs[0], em.inputs[0])   # 45 read as smoke, 180 blew out white (AgX)
-    nz.inputs["Distortion"].default_value = 0.8   # turbulent tongues instead of round puffs
-    pv.inputs["Color"].default_value = (0.05, 0.04, 0.035, 1)   # what is not glowing reads as smoke
-    L.new(dens.outputs[0], pv.inputs["Density"]); L.new(cr.outputs["Color"], pv.inputs["Emission Color"]); L.new(em.outputs[0], pv.inputs["Emission Strength"])
-    L.new(pv.outputs["Volume"], out.inputs["Volume"]); return m
-FIRE = fire_mat()
-def flame(f_on, f_off, keys, seed=0):
-    """one fire blob: keys = [(frame, (x, y, z), size)], shown f_on..f_off, turned randomly so no two blobs share a pattern"""
-    r = random.Random(seed); bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=2, location=keys[0][1])
-    o = bpy.context.object; o.data.materials.append(FIRE); FX.append(o)
-    o.rotation_euler = (r.uniform(0, 6.3), r.uniform(0, 6.3), r.uniform(0, 6.3))
-    for f, p, sz in keys:
-        o.location = p; o.scale = (sz, sz, sz * 1.35); key(o, "location", f); key(o, "scale", f)   # taller than wide: fire rises
+    el[0].color = (1.0, 0.95, 0.45, 1); el[1].position = 0.97; el[1].color = (0.85, 0.05, 0.0, 0)
+    for pos, c in ((0.2, (1.0, 0.72, 0.04, 1)), (0.5, (1.0, 0.36, 0.0, 1)), (0.78, (0.9, 0.1, 0.0, 1)), (0.86, (0.85, 0.06, 0.0, 0.85))): el.new(pos).color = c
+    L.new(shade, cr.inputs["Fac"])
+    # shadows: dark red-brown strokes where the fine streaks dip, only away from the hot core (depth, like inked anime fire)
+    dark = M("MULTIPLY", M("MULTIPLY", M("SUBTRACT", 0.42, fine), 5.0, clamp=True), M("MULTIPLY", M("SUBTRACT", shade, 0.28), 4.0, clamp=True))
+    mxc = N.new("ShaderNodeMix"); mxc.data_type = "RGBA"; mxc.inputs[7].default_value = (0.28, 0.03, 0.0, 1)
+    L.new(dark, mxc.inputs[0]); L.new(cr.outputs["Color"], mxc.inputs[6])
+    em = N.new("ShaderNodeEmission"); L.new(mxc.outputs[2], em.inputs["Color"])
+    L.new(M("ADD", M("MULTIPLY", M("POWER", M("SUBTRACT", 1.0, shade), 3.0), 2.6), 0.9), em.inputs["Strength"])   # only the core crosses the bloom threshold (9 washed it all to cream under AgX)
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+    L.new(cr.outputs["Alpha"], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); return m
+def _math(N, L, op, a, b=None, clamp=False):
+    n = N.new("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
+    for i, v in enumerate((a, b)):
+        if v is None: continue
+        if isinstance(v, (int, float)): n.inputs[i].default_value = v
+        else: L.new(v, n.inputs[i])
+    return n.outputs[0]
+F_RIBBON = fire_tex("fireRibbon", "ribbon"); F_SHARD = fire_tex("fireShard", "shard")
+def shard_mesh(name, r, spikes):
+    """a flat jagged flame (local XZ plane): a rounded base and a crown of sharp, uneven spikes, the tallest near the middle"""
+    pts = [(0.5 * math.cos(a), 0.28 * math.sin(a)) for a in [math.pi + math.pi * k / 8 for k in range(1, 8)]]   # rounded bottom, left to right
+    top = [(-0.5, 0.05)]
+    for k in range(spikes):
+        x0 = -0.5 + k / spikes; x1 = x0 + 1 / spikes; mid = 1 - abs((x0 + x1) / 2) * 1.6
+        top += [(x0 + 0.15 / spikes, r.uniform(0.15, 0.4) * mid + 0.1), ((x0 + x1) / 2 + r.uniform(-0.08, 0.08) / spikes, r.uniform(0.7, 1.5) * mid + 0.2)]
+    top.append((0.5, 0.05))
+    outline = pts + list(reversed(top))   # bottom left -> right, then the crown back right -> left
+    bm = bmesh.new(); vs = [bm.verts.new((x, 0, z)) for x, z in outline]; bm.faces.new(vs)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:]); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
+_r = random.Random(7)
+SHARDS = [shard_mesh(f"shard{i}", _r, _r.choice((3, 4, 5))) for i in range(8)]
+def ribbon_mesh(name, span, rise, width):
+    """a spiral ribbon: an arc of the unit circle that climbs as it goes, widest in the middle, sharp at both ends"""
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); prev = None; n = 28; tv = {}
+    for i in range(n + 1):
+        t = i / n; a = span * t; w = width * math.sin(math.pi * t) ** 0.7 + 0.004
+        c = V((math.cos(a), math.sin(a), rise * t)); pair = (bm.verts.new(c + V((0, 0, w / 2))), bm.verts.new(c - V((0, 0, w / 2))))
+        tv[pair[0]] = (t, 0.0); tv[pair[1]] = (t, 1.0)   # UV: u along the ribbon, v across it (the texture's core is v = 0.5)
+        if prev:
+            fc = bm.faces.new((prev[0], pair[0], pair[1], prev[1]))
+            for lp in fc.loops: lp[uv].uv = tv[lp.vert]
+        prev = pair
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
+def _cam_fwd(f, p):
+    cf0, cams = CUR_SHOT; cp = V([c for c in cams if c[0] <= f - cf0 or c is cams[0]][-1][1])   # this shot's camera at frame f
+    fwd = cp - p; fwd.z = 0; return fwd.normalized() if fwd.length else V((0, -1, 0))
+def _path(keys, f):
+    i = max(j for j in range(len(keys)) if keys[j][0] <= f) if f >= keys[0][0] else 0
+    j = min(i + 1, len(keys) - 1); fa, pa, sa = keys[i]; fb, pb, sb = keys[j]
+    t = 0 if fb == fa else max(0.0, min(1.0, (f - fa) / (fb - fa))); return V(pa).lerp(V(pb), t), sa + (sb - sa) * t
+def _shown(o, f_on, f_off):
     for fr, hid in ((f_on - 1, True), (f_on, False), (f_off, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
-    return o
+def glow_mat():
+    """the fire's aura: a soft gold glow round each flame, brightest in the middle and fading out at the edge (no hard rim)"""
+    m = bpy.data.materials.new("fireGlow"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+    N.remove(N["Principled BSDF"]); M = lambda op, a, b=None, clamp=False: _math(N, L, op, a, b, clamp)
+    tc = N.new("ShaderNodeTexCoord"); sx = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sx.inputs[0])
+    d = M("SQRT", M("ADD", M("POWER", M("MULTIPLY", sx.outputs["X"], 2.0), 2.0), M("POWER", M("MULTIPLY", M("SUBTRACT", sx.outputs["Z"], 0.35), 1.4), 2.0)))
+    a = M("MULTIPLY", M("POWER", M("SUBTRACT", 1.0, d, clamp=True), 2.0), 0.45)
+    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.62, 0.12, 1); em.inputs["Strength"].default_value = 2.0
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+    L.new(a, mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); return m
+F_GLOW = glow_mat()
+def glow_card():
+    bm = bmesh.new(); vs = [bm.verts.new(c) for c in ((-0.5, 0, -0.15), (0.5, 0, -0.15), (0.5, 0, 1.1), (-0.5, 0, 1.1))]; bm.faces.new(vs)
+    me = bpy.data.meshes.new("glowCard"); bm.to_mesh(me); bm.free(); me.materials.append(F_GLOW); return me
+GLOW_CARD = glow_card()
+def flame(f_on, f_off, keys, seed=0):
+    """one cel flame following keys = [(frame, (x, y, z), size)]: rim, body and core layers, two drawings swapping on 2s,
+    always turned to the camera, with a soft gold glow (aura) behind it that pulses with the flicker"""
+    r = random.Random(seed); objs = []
+    for d in range(2):   # two drawings
+        sh = r.choice(SHARDS)
+        for mat, s_, dz, push in ((F_SHARD, 1.0, 0.0, 0.0), (F_SHARD, 0.6, -0.05, 0.03)):   # the texture does core-to-rim; a smaller second shard adds a hot inner tongue
+            me = sh.copy(); me.materials.append(mat); o = bpy.data.objects.new("flame", me); scn.collection.objects.link(o); FX.append(o)
+            objs.append((o, d, s_, dz, push))
+    g = bpy.data.objects.new("flameGlow", GLOW_CARD); scn.collection.objects.link(g); FX.append(g)
+    objs.append((g, -1, 1.9, -0.1, -0.08))   # drawing -1: shown the whole time, a little behind the flame
+    for f in range(f_on, f_off + 1):
+        p, sz = _path(keys, f); fwd = _cam_fwd(f, p); yaw = math.atan2(fwd.x, -fwd.y); dr = ((f - f_on) // 2) % 2
+        for o, d, s_, dz, push in objs:
+            o.hide_render = (d not in (dr, -1)) or not (f_on <= f < f_off); key(o, "hide_render", f, "CONSTANT")
+            if (f - f_on) % 2 == 0:   # the drawing moves on 2s...
+                pul = r.uniform(0.9, 1.1) if d == -1 else 1.0
+                o.location = p + fwd * push * sz + V((0, 0, dz * sz)); o.scale = (sz * s_ * pul, sz * s_ * pul, sz * s_ * 1.15 * pul); o["tilt"] = r.uniform(-0.12, 0.12)
+                key(o, "location", f, "CONSTANT"); key(o, "scale", f, "CONSTANT")
+            o.rotation_euler = (0, o.get("tilt", 0.0), yaw); key(o, "rotation_euler", f, "CONSTANT")   # ...but faces the camera every frame (a cut left slivers)
+    return objs
+def aura_glow(keys, f_on, f_off):
+    """one big soft gold glow card, keys = [(frame, base, size)], facing the camera"""
+    g = bpy.data.objects.new("auraGlow", GLOW_CARD); scn.collection.objects.link(g); FX.append(g); _shown(g, f_on, f_off)
+    for f in range(f_on, f_off + 1, 2):
+        p, sz = _path(keys, f); fwd = _cam_fwd(f, p); g.location = p - fwd * 0.2; g.scale = (sz, sz, sz)
+        g.rotation_euler = (0, 0, math.atan2(fwd.x, -fwd.y)); key(g, "location", f, "CONSTANT"); key(g, "scale", f, "CONSTANT"); key(g, "rotation_euler", f, "CONSTANT")
+def fireball(keys, f_on, f_off, seed=0, n=16):
+    """a big ball of fire, keys = [(frame, centre, radius)]: n cel flames spread over a sphere round the centre (they face the
+    camera, so the ball reads round with a jagged flaming edge), a hot core of bigger flames, and one big glow behind it all"""
+    r = random.Random(seed)
+    for k in range(n + 4):
+        core = k >= n
+        if core: d = V((r.uniform(-0.2, 0.2), r.uniform(-0.2, 0.2), r.uniform(-0.25, 0.1)))
+        else:
+            d = V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized() * 0.62
+        s = r.uniform(1.15, 1.4) if core else r.uniform(0.75, 1.0)
+        flame(f_on, f_off, [(f, tuple(V(c) + d * rad - V((0, 0, 0.45 * rad * s))), rad * s) for f, c, rad in keys], seed=seed * 100 + k)
+    aura_glow([(f, tuple(V(c) - V((0, 0, 1.0 * rad))), rad * 2.6) for f, c, rad in keys], f_on, f_off)
+def swirl(keys, f_on, f_off, seed=0, n=3):
+    """glowing ribbons spiralling round the fire: keys = [(frame, centre, radius)]; each ribbon spins (on 2s), tilted"""
+    r = random.Random(seed)
+    for k in range(n):
+        span, rise, w = r.uniform(3.2, 4.6), r.uniform(0.15, 0.45), r.uniform(0.06, 0.13); h0 = r.uniform(0.0, 0.9); tilt = (r.uniform(-0.3, 0.3), r.uniform(-0.3, 0.3))
+        a0 = r.uniform(0, 6.3); spin = r.uniform(0.35, 0.55) * r.choice((1, 1, -1)); rr = r.uniform(0.85, 1.15)
+        for mat, ws, rs in ((F_RIBBON, 1.8, 1.0),):   # one textured ribbon: white-yellow centre line, orange to red edges, streaks
+            me = ribbon_mesh("ribbon", span, rise, w * ws); me.materials.append(mat)
+            o = bpy.data.objects.new("ribbon", me); scn.collection.objects.link(o); FX.append(o); _shown(o, f_on, f_off)
+            for f in range(f_on, f_off + 1, 2):
+                c, rad_ = _path(keys, f); o.location = c + V((0, 0, h0 * rad_)); o.scale = (rad_ * rr * rs,) * 2 + (rad_,)
+                o.rotation_euler = (tilt[0], tilt[1], a0 + spin * (f - f_on)); key(o, "location", f, "CONSTANT"); key(o, "scale", f, "CONSTANT"); key(o, "rotation_euler", f, "CONSTANT")
 def fire_light(keys):
-    li = bpy.data.lights.new("fireLight", "POINT"); li.color = (1.0, 0.68, 0.25); o = bpy.data.objects.new("fireLight", li)
+    li = bpy.data.lights.new("fireLight", "POINT"); li.color = (1.0, 0.72, 0.3); o = bpy.data.objects.new("fireLight", li)
     scn.collection.objects.link(o); FX.append(o)
-    for f, p, e in keys: o.location = p; li.energy = e; key(o, "location", f); li.keyframe_insert("energy", frame=f)
+    for f, p, e in keys: o.location = p; li.energy = e * 0.25; key(o, "location", f); li.keyframe_insert("energy", frame=f)   # x0.25: full energy tinted everything pink
 def walk_cycle(who, f0, f1, y0, y1, step=12, x=0.0):
     """a calm, unhurried walk (Ren through the fire): small stride, arms loose, upright"""
     for f in range(f0, f1 + 1):
@@ -476,14 +591,10 @@ def S_goldfire(f0, n):
     set_pose("aldric", {"R": (-40, 10), "L": (-88, -8), "lean": 13, "hips": (-35, 28), "drop": 0.1}, f0 + n - 1)
     place("ren", f0, xy=(0, -4.6)); idle("ren", "guard", f0, n, amt=0.4, seed=31)
     FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="deadpan")
-    r = random.Random(30); hand = V((0.34, 3.0, 1.3)); tgt = V((0, -4.6, 0.9))
-    for k, f in enumerate(range(f0 + 7, f0 + 21)):   # a blob a frame, each crossing the yard in 9 frames, growing as it goes
-        end = tgt + V((r.uniform(-0.5, 0.5), r.uniform(-0.4, 0.5), r.uniform(-0.3, 0.5)))
-        mid = hand.lerp(end, 0.5) + V((r.uniform(-0.25, 0.25), 0, r.uniform(0, 0.35)))
-        flame(f, f0 + n, [(f, tuple(hand), 0.16), (f + 4, tuple(mid), 0.38), (f + 9, tuple(end), 0.62), (f0 + n, tuple(end + V((0, 0, 0.35))), r.uniform(0.7, 0.9))], seed=k)
-    for k in range(9):   # it lands and blooms round him
-        a_ = 2 * math.pi * k / 9; p = tgt + V((0.55 * math.cos(a_), 0.55 * math.sin(a_), r.uniform(-0.2, 0.4)))
-        flame(f0 + 15, f0 + n, [(f0 + 15, tuple(p), 0.2), (f0 + 20, tuple(p + V((0, 0, 0.2))), 0.75), (f0 + n, tuple(p + V((0, 0, 0.45))), 0.85)], seed=50 + k)
+    hand = V((0.34, 3.0, 1.3)); tgt = V((0, -4.6, 0.9))
+    # zaiyh: "a big ball of fire": it forms in his hand, flies across the yard growing, and swallows Ren whole
+    fireball([(f0 + 7, tuple(hand), 0.15), (f0 + 16, tuple(tgt), 0.95), (f0 + n, tuple(tgt + V((0, 0, 0.1))), 1.15)], f0 + 7, f0 + n, seed=30)
+    swirl([(f0 + 7, tuple(hand), 0.25), (f0 + 16, tuple(tgt - V((0, 0, 0.6))), 0.8), (f0 + n, tuple(tgt - V((0, 0, 0.6))), 0.95)], f0 + 7, f0 + n, seed=35, n=3)
     fire_light([(f0 + 6, tuple(hand), 0), (f0 + 8, tuple(hand), 400), (f0 + 16, tuple(tgt + V((0, 0.8, 0.4))), 1600), (f0 + n, tuple(tgt + V((0, 0.8, 0.6))), 1300)])
 shot("gold_fire", 32, S_goldfire, [(0, (1.2, 5.6, 1.6), (0, -1.5, 1.0), 30), (15, (1.1, 5.2, 1.55), (0, -2.5, 1.0), 32),
                                    (16, (0.8, -7.6, 1.3), (0, -4.6, 1.2), 35, "cut"), (31, (0.75, -7.3, 1.3), (0, -4.6, 1.25), 35)],
@@ -493,14 +604,14 @@ def S_walk(f0, n):
     walk_cycle("ren", f0, f0 + n - 1, -4.6, -3.0)
     eye_glow("ren", f0 + 6, f0 + n); aura("ren", f0, f0 + n, seed=33, n=2, reach=0.06)
     FACE_PLAN.setdefault(f0, {})["ren"] = "deadpan"
+    # zaiyh: he walks out of the ball and only its aura is left round him: the gold glow and swirling ribbons stay, and a ring
+    # of small flames on the snow burns down
     r = random.Random(34)
-    for k in range(26):
-        x, y, z = r.uniform(-1.6, 1.6), r.uniform(-5.4, -3.3), r.uniform(0.3, 1.4); sz = r.uniform(0.5, 0.85)
-        keys = [(f, (x, y, z + 0.25 * (f - f0) / n), sz * r.uniform(0.9, 1.1)) for f in range(f0, f0 + n + 1, 4)]
-        if abs(x) < 0.75 and y > -4.3:   # ahead of him and in his way: the fire parts, pushed aside, dying as he gets within 0.4 m
-            fp = f0 + 1 + int(max(0, min(1, (y - 0.4 + 4.6) / 1.6)) * (n - 2))
-            keys = [kf for kf in keys if kf[0] < fp] + [(fp, (x, y, z), sz), (min(f0 + n, fp + 5), (x + math.copysign(0.6, x or 1), y, z + 0.3), 0.08)]
-        flame(f0, f0 + n, keys, seed=100 + k)
+    for k in range(9):
+        a_ = 2 * math.pi * k / 9 + r.uniform(-0.2, 0.2); p = (0.9 * math.cos(a_), -4.6 + 0.9 * math.sin(a_), 0.1); sz = r.uniform(0.35, 0.5)
+        flame(f0, f0 + n, [(f0, p, sz), (f0 + n // 2, p, sz * 0.75), (f0 + n, p, 0.1)], seed=100 + k)
+    aura_glow([(f0, (0, -4.6, 0.25), 2.6), (f0 + n, (0, -4.0, 0.25), 1.6)], f0, f0 + n)
+    swirl([(f0, (0, -4.6, 0.1), 1.0), (f0 + n, (0, -4.6, 0.3), 1.3)], f0, f0 + n, seed=36, n=3)   # the swirl keeps turning where he stood
     fire_light([(f0, (0, -4.3, 1.0), 1300), (f0 + n, (0, -4.6, 1.2), 700)])
 shot("walk_through", 44, S_walk, [(0, (0.35, -1.3, 0.85), (0, -4.2, 1.15), 32), (43, (0.3, -0.8, 0.85), (0, -3.3, 1.2), 36)],
      sounds=[("fire", 0, -6), ("magic_shimmer", 6, -12)])
@@ -516,32 +627,34 @@ shot("dash", 20, S_dash, [(0, (0.6, 7.2, 0.22), (0, 3.5, 0.35), 24), (19, (0.6, 
      impact=[(0, 20, "lines")], sounds=[("whoosh_air", 0, 0), ("riser_burst", 20, 0)])
 # the duel's high tracking shot (1.9-2.8 s there): over Aldric's shoulder as both charge in, snow kicked at every stride
 def S_track(f0, n):
-    run_cycle("aldric", f0, f0 + n - 1, 3.6, 1.3); run_cycle("ren", f0, f0 + n - 1, -3.2, -0.75)
+    run_cycle("aldric", f0, f0 + n - 1, 3.8, 1.6); run_cycle("ren", f0, f0 + n - 1, -3.6, -1.4)
     for f in contacts(f0, f0 + n - 1):
         t = (f - f0) / (n - 1)
-        burst((0, 3.6 - 2.3 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f); burst((0, -3.2 + 2.45 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f + 50)
+        burst((0, 3.8 - 2.2 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f); burst((0, -3.6 + 2.2 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f + 50)
     FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="determined")
 shot("run_track", 18, S_track, [(0, (1.7, 6.3, 2.9), (0, 1.8, 0.45), 30), (17, (1.7, 4.0, 2.9), (0, -0.5, 0.45), 30)],
      sounds=[("whoosh_air", 0, -8)])
 # the duel's split-second face inserts right before the clash (2.9-3.5 s there): the attacker shouting, the other one calm
-# zaiyh: the look before the clash has to read, so it is drawn out in slow motion (half-speed run, stride every 10 frames):
-# Aldric's face, Ren's face, then both in one frame closing in, eyes locked, before the clash snaps back to full speed
+# zaiyh (2026-12-09): the run into the clash must be a real, quick run. The old half-speed inserts strode in place (legs
+# moving, almost no ground covered) and read as walking on air. Now each insert is a full-speed run covering ~0.12 m a
+# frame (the stride's own speed, so feet don't slide), with the close-up cameras travelling with the runner; the inserts
+# overlap in time (anime cheat) and the eye lock ends exactly where the clash starts (Aldric 1.05, Ren -0.75).
 def S_shout(f0, n):
-    run_cycle("aldric", f0, f0 + n - 1, 1.5, 1.38, step=10, head=-22)
+    run_cycle("aldric", f0, f0 + n - 1, 2.1, 1.15, head=-22)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"   # the kit's angryTalk decal reads as laughing
-shot("ald_shout", 12, S_shout, [(0, (0.25, -0.05, 1.0), (0, 1.47, 1.15), 40), (11, (0.22, -0.1, 1.0), (0, 1.37, 1.15), 42)],   # head and shoulders, ~1.5 m off
-     impact=[(0, 12, "lines")], sounds=[("whoosh_quick", 0, -6)])
+shot("ald_shout", 8, S_shout, [(0, (0.25, 0.58, 1.0), (0, 2.1, 1.15), 40), (7, (0.22, -0.37, 1.0), (0, 1.15, 1.15), 42)],   # head and shoulders, tracking him
+     impact=[(0, 8, "lines")], sounds=[("whoosh_quick", 0, -6)])
 def S_stare(f0, n):
-    run_cycle("ren", f0, f0 + n - 1, -1.0, -0.88, step=10, head=-22);FACE_PLAN.setdefault(f0, {})["ren"] = "determined"
+    run_cycle("ren", f0, f0 + n - 1, -2.1, -0.75, head=-22); FACE_PLAN.setdefault(f0, {})["ren"] = "determined"
     eye_glow("ren", f0, f0 + n)
-# zaiyh: tight on his eyes as they glow red, then zoom out to head and shoulders
-shot("ren_stare", 16, S_stare, [(0, (-0.25, 0.55, 1.0), (0, -0.98, 1.22), 95), (5, (-0.25, 0.55, 1.0), (0, -0.96, 1.22), 95),
-                                (15, (-0.22, 0.6, 1.0), (0, -0.88, 1.15), 40)], sounds=[("magic_shimmer", 0, -10)])
+# zaiyh: tight on his eyes as they glow, then zoom out to head and shoulders (the camera runs with him)
+shot("ren_stare", 12, S_stare, [(0, (-0.25, -0.57, 1.0), (0, -2.1, 1.22), 95), (5, (-0.25, 0.04, 1.0), (0, -1.49, 1.22), 95),
+                                (11, (-0.22, 0.73, 1.0), (0, -0.75, 1.15), 40)], sounds=[("magic_shimmer", 0, -10)])
 def S_lock(f0, n):
-    run_cycle("aldric", f0, f0 + n - 1, 1.3, 1.1, step=10, head=-15); run_cycle("ren", f0, f0 + n - 1, -0.88, -0.75, step=10, head=-15)
+    run_cycle("aldric", f0, f0 + n - 1, 2.25, 1.05, head=-15); run_cycle("ren", f0, f0 + n - 1, -1.95, -0.75, head=-15)
     FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="determined")
-    aura("aldric", f0 + 2, f0 + n, seed=1, n=3, reach=0.08); aura("ren", f0 + 4, f0 + n, seed=2, n=3, reach=0.08)   # lightning coats the blades as they lock eyes
-shot("eye_lock", 14, S_lock, [(0, (3.7, 0.2, 1.2), (0, 0.2, 1.1), 30), (13, (3.3, 0.2, 1.18), (0, 0.2, 1.1), 30)],
+    aura("aldric", f0 + 1, f0 + n, seed=1, n=3, reach=0.08); aura("ren", f0 + 2, f0 + n, seed=2, n=3, reach=0.08)   # lightning coats the blades as they lock eyes
+shot("eye_lock", 10, S_lock, [(0, (5.2, 0.2, 1.2), (0, 0.2, 1.1), 30), (9, (4.6, 0.15, 1.18), (0, 0.15, 1.1), 30)],
      sounds=[("wind_soft", 0, -10), ("magic_shimmer", 2, -12)])
 def S_clash(f0, n):
     # Aldric carries the dash in (still moving at 1.05), winds up while closing, the slash accelerates into contact (frame 7);
@@ -636,7 +749,7 @@ shot("cheek_cut", 18, S_cheek, [(0, (0.6, 1.05, 0.95), (0.05, 1.8, 0.9), 55), (1
      sounds=[("sword_shing", 0, -14)])
 def S_crowd(f0, n):   # royals script: "Nobody clapped." The gold class just stares; the camera drifts across them in silence
     place("judge", f0); idle("judge", "stand", f0, n, amt=0.3, every=20, seed=41); FACE_PLAN.setdefault(f0, {})["judge"] = "stern"
-shot("crowd_silent", 30, S_crowd, [(0, (-1.8, -0.6, 1.4), (-7.0, 2.6, 1.2), 32), (29, (-1.9, -0.5, 1.4), (-7.0, 2.0, 1.2), 33)],   # the arc of faces, barely drifting (a pan smeared)
+shot("crowd_silent", 30, S_crowd, [(0, (-4.4, -5.4, 1.45), (-6.8, 3.6, 1.3), 38), (29, (-4.3, -5.1, 1.45), (-6.8, 3.6, 1.3), 40)],   # down the row of faces, so many read in a portrait frame
      sounds=[("wind_soft", 0, -6)], blur=False)
 def S_calm(f0, n):
     # Ren holds the lunge a beat, then steps back out of it and lowers the sword, slowly
@@ -714,7 +827,6 @@ def show(keys):
 FR = os.path.join(OUT, "frames"); os.makedirs(FR, exist_ok=True)
 ASSEMBLE = os.environ.get("FT_ASSEMBLE") == "1"   # skip rendering: only put the frames already in <out>/frames together
 W.setup(SCALE, CO, res=(1080, 1920), samples=16); scn.render.use_motion_blur = True
-if hasattr(scn.eevee, "volumetric_tile_size"): scn.eevee.volumetric_tile_size = "4"   # finer volume grid: the gold fire's detail
 if hasattr(scn.render, "motion_blur_shutter"): scn.render.motion_blur_shutter = 0.5
 scn.render.image_settings.file_format = "JPEG"; scn.render.image_settings.quality = 92
 if os.environ.get("FT_CYCLES") == "1":   # cloud checks only (no GPU there, EEVEE renders black): Cycles on the CPU
@@ -737,6 +849,7 @@ for i, s in enumerate(SHOTS):
     for o in [FLY] + list(FLY.children): o.hide_render = True; o.keyframe_insert("hide_render", frame=f0)
     CUT.hide_render = i <= IDX["ren_hits"]; CUT.keyframe_insert("hide_render", frame=f0)   # the cheek cut is there from the hit on
     FACE_PLAN.setdefault(f0, {}).update({k: "neutralTalk" for k in ACT if k not in FACE_PLAN.get(f0, {})})
+    CUR_SHOT = (f0, s["cams"])   # flame() turns its gold core toward this shot's camera
     s["setup"](f0, n)
     cams_with_cuts(f0, s["cams"])
     hits = [lf for (lf, nf, mode) in s["impact"] if mode in ("white", "ink", "redInk") and nf]
