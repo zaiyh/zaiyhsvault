@@ -48,7 +48,7 @@
 | 42 | 52.80 | 1.60 | And the boot trail's steps were a metre apart. | snow_lane | DAY_COOL | pike [suspicious → surprised] (peek) | — | close-up, push-in 39 % | — |
 | 43 | 54.40 | 0.87 | "Too long for a kid." | snow_lane | DAY_COOL | pike [sternTalk → stern] | — | close-up, push-in 39 % | — |
 | 44 | 55.27 | 0.63 | He let me go. | snow_lane | DAY_COOL | me [relieved → happyArcs] | — | close-up, push-in 39 % | — |
-| 45 | 55.90 | 1.47 | So someone tall had borrowed my boots | snow_home | INTERIOR_CANDLE | me [thinking → suspicious] | — | close-up, push-in 39 % | — |
+| 45 | 55.90 | 1.47 | So someone tall had borrowed my boots | snow_home | INTERIOR_CANDLE | me [thinking → suspicious] | — | close-up, push-in 30 % | — |
 | 46 | 57.37 | 0.97 | and put them back. | snow_home | INTERIOR_CANDLE | — | — | close-up, push-in 30 % | — |
 | 47 | 58.33 | 0.93 | Hugo found me at the pond. | snow_pond | GOLDEN_HOUR | me [gloomy → pout]; hugo [nervous → worried] | — | wide, whip-in, push-in 23 % | whoosh_short |
 | 48 | 59.27 | 1.10 | "I was at your window. | snow_pond | GOLDEN_HOUR | hugo [worried → nervous] (talkHands) | — | close-up, push-in 39 % | — |
@@ -83,7 +83,7 @@
 | 77 | 100.40 | 1.03 | I measure every foot in it." | snow_home | INTERIOR_CANDLE | mum [terrified → panicked] | — | close-up, push-in 30 % | — |
 | 78 | 101.43 | 2.13 | Grown-ups who steal go to the Cold House. | snow_square | DAY_FAIR | — | — | close-up, push-in 30 % | — |
 | 79 | 103.57 | 1.30 | Kids just shovel the square. | snow_square | DAY_FAIR | — | — | wide, push-in 20 % | — |
-| 80 | 104.87 | 0.67 | I didn't sleep. | snow_home | INTERIOR_CANDLE | me [gloomy → heartbroken] (sitFloor) | — | close-up, push-in 39 % | — |
+| 80 | 104.87 | 0.67 | I didn't sleep. | snow_home | INTERIOR_CANDLE | me [gloomy → heartbroken] (sitFloor) | — | close-up, push-in 30 % | — |
 | 81 | 105.53 | 1.87 | On Sunday, the whole town came to watch. | snow_square | DAY_FAIR | pike [smug → happyArcs]; me [determined → deadpan] | — | wide, whip-in, push-in 23 % | whoosh_short |
 | 82 | 107.40 | 1.33 | Pike drew a line beside the trail. | snow_square | DAY_FAIR | pike [thinking → stern] (peek) | — | close-up, push-in 39 % | — |
 | 83 | 108.73 | 0.33 | "Walk." | snow_square | DAY_FAIR | pike [sternTalk → stern] (pointSide) | — | close-up, push-in 39 %, shake | pop_b |

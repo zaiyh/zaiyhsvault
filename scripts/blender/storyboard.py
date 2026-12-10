@@ -348,7 +348,15 @@ def stage(i, shot, feed_fn=None):
         else: a_ = V(c); p = a_ + V((0.06, -0.8, 0.04)); lens, fstop = 35, 2.8
     else:
         p, a_, lens = VIEW[SET]
-    return dict(acs=acs, made=made, crowd=crowd, extra=extra, props=props, feed=feed, p=V(tuple(p)), aim=V(tuple(a_)), lens=lens, fstop=fstop, frame=frame)
+    pv = V(tuple(p)); keep = []
+    # nobody of the crowd between the lens and the subject (a giant blurred extra hid the shot; zaiyh storyboard 2026-12-09);
+    # the moves start up to ~1.8x further back, so measure to there too
+    near = max(3.2, min((head_pos(r) - pv).length for r in made) * 1.3) if made else 3.2
+    for r in crowd:
+        if (head_pos(r) - pv).length < near and (head_pos(r) - pv).dot(V(tuple(a_)) - pv) > 0:
+            for o in list(r.children_recursive) + [r]: bpy.data.objects.remove(o, do_unlink=True)
+        else: keep.append(r)
+    return dict(acs=acs, made=made, crowd=keep, extra=extra, props=props, feed=feed, p=pv, aim=V(tuple(a_)), lens=lens, fstop=fstop, frame=frame)
 
 def unstage(st, more=()):
     for r in st["made"] + st["crowd"]:

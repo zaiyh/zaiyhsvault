@@ -447,7 +447,7 @@
   "line": "So someone tall had borrowed my boots",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 39 %"
+  "camera": "close-up, push-in 30 %"
  },
  {
   "n": 46,
@@ -797,7 +797,7 @@
   "line": "I didn't sleep.",
   "look": "INTERIOR_CANDLE",
   "set": "snow_home",
-  "camera": "close-up, push-in 39 %"
+  "camera": "close-up, push-in 30 %"
  },
  {
   "n": 81,

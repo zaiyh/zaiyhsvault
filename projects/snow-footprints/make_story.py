@@ -178,7 +178,8 @@ SH("letgo", 263, "lane", [P("me", -0.4, -3.6, (0.4, -6.4), "relieved", [(265, "h
    ((0.9, -5.6, 1.4), (-0.4, -3.6, 1.1), 28, 2.8), pop=265)
 
 # ================================================================ 3. the tall stranger, the watch (56-79 s)
-SH("someone", 267, "hall", [P("me", 5.0, -0.5, (6.0, 0.6), "thinking", [(269, "suspicious")], frm=(4.2, -1.0), t=(0, 0.6))], "medium")
+SH("someone", 267, "hall", [P("me", 5.0, -0.5, (6.0, 0.6), "thinking", [(269, "suspicious")], frm=(4.2, -1.0), t=(0, 0.6))], "close-up",
+   ((5.95, -1.1, 1.4), (5.0, -0.5, 1.2), 30, 2.8))   # from in front: the hall is too small for an auto camera
 SH("putback", 274, "hall", [], "close-up", MYBOOTS_CAM)
 SH("pond", 278, "pond", [P("me", *POND_ME, (-4.5, -6), "gloomy", seat=0.5), P("hugo", -1.0, -4.6, POND_ME, "nervous", frm=(1.6, -6.2))], "wide", whip=6)
 SH("window", 284, "pond", [P("hugo", *POND_HUGO, POND_ME, "worried", [(287, "nervous")], pose="talkHands")], "medium", talk=True)
@@ -229,7 +230,7 @@ SH("measure", 457, "hall", [P("mum", *HALL_MUM, HALL_PIKE, "terrified", [(460, "
 SH("coldhouse", 463, "square", [], "close-up", HUTCAST_CAM)
 SH("kids", 471, "square", [], "wide", ((-2.0, -11.5, 6.5), (0, 6.0, 2.5), 18, 8.0),
    crowd={"n": 8, "area": [-6, -6, 6, 0], "pose": "stand", "hold": "shovel", "mood": "worried"})
-SH("nosleep", 476, "hall", [P("me", *HALL_ME, (6.75, 0.6), "gloomy", [(478, "heartbroken")], pose="sitFloor", loop="fidget")], "medium")
+SH("nosleep", 476, "hall", [P("me", *HALL_ME, (6.75, 0.6), "gloomy", [(478, "heartbroken")], pose="sitFloor", loop="fidget")], "close-up", ((6.4, 0.1, 1.05), (5.5, -0.4, 0.8), 30, 2.8))
 
 # ================================================================ 6. the stride test (105-121 s)
 SH("town", 479, "square", [P("pike", -3.6, -1.8, (LINE_X, -7.5), "smug", frm=(-5.0, -0.6)), P("me", LINE_X, -7.8, (LINE_X, 0), "determined", frm=(LINE_X - 0.4, -9.6))], "wide",
