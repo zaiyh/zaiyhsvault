@@ -1,10 +1,10 @@
 # Renders a project's whole video in the Blender engine, then puts the captions and the mix on it.
-#   powershell -File scripts/blender/render_all.ps1 -Name liars-blue [-Scale 100] [-Samples 16] [-Shots 01_hook,02_town] [-Keep]
+#   powershell -File scripts/blender/render_all.ps1 -Name liars-blue [-Scale 100] [-Samples 16] [-Shots 01_hook,02_town] [-DeleteFrames]
 # 1. scripts/blender/render_video.py once per set (frames -> public/blender/<name>/<frame>.jpg, logs -> out/logs/rv_*.log)
 # 2. projects/<name>/blender_final.json (frames, captions and audio from final.json)
-# 3. Remotion BlenderFinal -> out/<name>_blender.mp4; the frames are deleted afterwards unless -Keep (they take ~1.5 GB)
+# 3. Remotion BlenderFinal -> out/<name>_blender.mp4; the frames are KEPT (zaiyh, 2026-12-10: never delete frames until zaiyh says the video is final; fixes re-render only the changed shots). -DeleteFrames removes them (~1.5 GB), only after zaiyh's "final"
 #   -Sets: the project's Blender sets ("classroom hatch" = the classroom set's hatch view); default: liars-blue's
-param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 16, [string]$Shots = "", [switch]$Keep,
+param([Parameter(Mandatory)][string]$Name, [int]$Scale = 100, [int]$Samples = 16, [string]$Shots = "", [switch]$DeleteFrames,
       [string[]]$Sets = @("parlour", "classroom", "classroom hatch", "townSquare", "mayorOffice"))
 $ErrorActionPreference = "Continue"   # Blender and npx print warnings on stderr; failures are checked from the logs below
 $root = Resolve-Path "$PSScriptRoot/../.."; Set-Location $root
@@ -35,4 +35,4 @@ if ($Shots) { Write-Host "only some shots were rendered (-Shots): not encoding t
 npx remotion render src/index.ts BlenderFinal "out/${Name}_blender.mp4" "--props=$proj/blender_final.json" --crf=16 --concurrency=2 --timeout=180000 *> out/logs/rv_encode.log
 if ($LASTEXITCODE -ne 0) { Get-Content out/logs/rv_encode.log -Tail 15; throw "encode failed, see out/logs/rv_encode.log" }
 Write-Host "wrote out/${Name}_blender.mp4"
-if (-not $Keep) { Remove-Item -Recurse -Force $frames, "${frames}_tv"; Write-Host "deleted the frames ($frames)" }
+if ($DeleteFrames) { Remove-Item -Recurse -Force $frames, "${frames}_tv"; Write-Host "deleted the frames ($frames)" }
