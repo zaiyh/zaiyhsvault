@@ -848,11 +848,23 @@ def crystal(loc, h, glow=8.0, cracked=False, col="#ffe9a8"):
         a = k / 7 * 2 * math.pi; s = rng.uniform(0.18, 0.32) * h
         sh = cone(s * 0.2, s, (x + math.cos(a) * h * 0.2, y + math.sin(a) * h * 0.2, z - h * 0.3), m, verts=6, rot_z=0)
         sh.rotation_euler = (math.sin(a) * R(-25), math.cos(a) * R(25), 0)
-    if cracked:   # Ren's crack: a dark zigzag down the front face
-        pts = [(0, -0.02, 0.45), (0.06, 0, 0.25), (-0.04, 0, 0.05), (0.05, 0, -0.15), (-0.02, 0, -0.3)]
-        for (a_, b_) in zip(pts, pts[1:]):
-            mx, mz = (a_[0] + b_[0]) / 2 * h, (a_[2] + b_[2]) / 2 * h; L = math.hypot((b_[0] - a_[0]) * h, (b_[2] - a_[2]) * h)
-            B((0.05 * h / 4, 0.05, L), (x + mx, y - h * 0.2, z + mz), P("#3a2a10"), rot=(0, math.atan2(b_[0] - a_[0], b_[2] - a_[2]), 0), bevel=0)
+    if cracked:   # Ren's crack (zaiyh: "fix the crack"): a thin dark zigzag ON the front face (-y), with a white glow
+        # along it and two short branches; every point is put on the faceted surface, so nothing floats or pokes out the tip
+        from mathutils import Vector
+        def surf(fx, fz):   # fx: across the face (-1..1 of its half-width), fz: height as a fraction of h from the centre
+            zz = fz * h
+            r = 0.22 * h * ((0.5 * h - zz) / (0.62 * h) if zz >= -0.12 * h else (zz + 0.5 * h) / (0.38 * h))
+            return Vector((x + fx * r * 0.5, y - r * math.cos(math.radians(30)) - 0.004 * h, z + zz))
+        DARK = P("#2a1a08", rough=0.6); LIT = P("#ffffff", emit="#ffffff", strength=3.0)
+        def line(p0, p1, w, m, push=0.0):
+            d = p1 - p0; o = B((w, w * 0.5, d.length + w * 0.5), tuple((p0 + p1) / 2 + Vector((0, -push, 0))), m, bevel=0)
+            o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); return o
+        main = [(0.0, 0.36), (0.35, 0.24), (-0.25, 0.09), (0.3, -0.05), (-0.1, -0.2), (0.15, -0.32)]
+        pts = [surf(*q) for q in main]
+        for p0, p1 in zip(pts, pts[1:]):
+            line(p0, p1, 0.022 * h, LIT); line(p0, p1, 0.009 * h, DARK, push=0.003 * h)   # the glow behind, the dark line on top
+        for i, q in ((2, (-0.65, 0.0)), (3, (0.7, -0.13))):                              # branches
+            p0, p1 = pts[i], surf(*q); line(p0, p1, 0.014 * h, LIT); line(p0, p1, 0.006 * h, DARK, push=0.003 * h)
 
 # ------------------------------------------------------------------ the gray streets (Ordinaries), downhill south
 def gray_streets(detail="far"):
