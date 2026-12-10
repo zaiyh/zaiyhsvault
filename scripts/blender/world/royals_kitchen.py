@@ -192,9 +192,9 @@ diners = []
 for y in (-4.6, -8.4):
     for xc in (-65.5, -55.5):
         for s in (-1, 1):
-            for k in range(10):
-                x = xc - 3.4 + k * 0.76; yy = y + s * 0.85
-                if rng.random() > 0.5 or any(math.hypot(x - cx, yy - cy) < 1.6 for (cx, cy) in CAMS) or any(math.hypot(x - a, yy - b) < 0.6 for (a, b) in taken): continue
+            for k in range(7):   # 1.1 m apart: at 0.76 their shoulders and arms ran into each other (zaiyh)
+                x = xc - 3.3 + k * 1.1; yy = y + s * 0.85
+                if rng.random() > 0.5 or any(math.hypot(x - cx, yy - cy) < 1.6 for (cx, cy) in CAMS) or any(math.hypot(x - a, yy - b) < 1.0 for (a, b) in taken): continue
                 tpl = rng.choice(("gray_student_a", "gray_student_b", "gray_student_a", "gray_student_b", "mom", "dad"))
                 diners.append((tpl, x, yy, 0 if s > 0 else 180, rng.choice(("sitEat", "sitEat", "sitTalk", "sit")), rng.choice(("neutralTalk", "laugh", "deadpan", "gloomy", "grin", "eyesClosedTalk")), 0.0, 0.5))
                 bowl(x, y + s * 0.3, Z + 0.87, 0.15)

@@ -238,7 +238,9 @@ import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 if not FIRE_V:
     if "mom" in cast: r6.avatar("mom", cast["mom"], (BEDX - 0.4, BEDY - 0.55, 0.05), yaw=-35, pose="sit", face="sick", seat_h=0.46)
-    if "ren" in cast: r6.avatar("ren", cast["ren"], (HX + 0.2, HY + 0.3, 0.05), yaw=115, pose="stand", face="shocked")
+    _mx, _my = BEDX - 0.4, BEDY - 0.55; _rx, _ry = HX + 0.2, HY + 0.3; _d = math.hypot(_rx - _mx, _ry - _my) or 1.0
+    _rx, _ry = _mx + (_rx - _mx) / _d * max(_d, 1.15), _my + (_ry - _my) / _d * max(_d, 1.15)   # Ren stood 0.78 m from Mom, pressed into her (zaiyh)
+    if "ren" in cast: r6.avatar("ren", cast["ren"], (_rx, _ry, 0.05), yaw=115, pose="stand", face="shocked")
     W.light("moonFill", "AREA", (HX, HY - 0.6, H_ + 3.0), hexc("#7a90d0"), 400, 4.0)
 else:
     if RAGE_V:

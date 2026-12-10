@@ -121,7 +121,7 @@ SHOTS = [
     # 12 the city
     ("I walked up the road to the royal city.", "cityroad_wide", ""),
     ("Barefoot. Lina's ribbon on my wrist.", "cityroad_front", ""),
-    ("Mom's voice in my head.", "cityroad_wide", ""),
+    ("Mom's voice in my head.", "cityroad_front", ""),
     ("Every window glowed gold.", "cityroad_high", ""),
     ("Boom. One went dark.", "cityroad_gate", ""),
     ("Boom. Then ten.", "cityroad_dark_wide", ""),
