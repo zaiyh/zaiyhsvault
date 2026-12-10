@@ -119,6 +119,16 @@ if FIRE_V:
     for k in range(6):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + k * 0.6, HY + k * 0.8, 5 + k * 3.2), segments=16, ring_count=8)
         o = bpy.context.object; o.scale = (2 + k * 0.8, 2 + k * 0.8, 2.2 + k * 0.6); o.data.materials.append(sm)
+    sm2 = sm.copy(); sm2.node_tree.nodes["Principled Volume"].inputs["Color"].default_value = (0.5, 0.46, 0.42, 1)   # lighter smoke low down, lit orange by the flames
+    sm2.node_tree.nodes["Principled Volume"].inputs["Density"].default_value = 0.9
+    for k in range(14):                                                                                # puffs curling off the roof and out of the window
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + rng.uniform(-2.0, 2.0) + k * 0.15, HY + rng.uniform(-1.0, 1.4) + k * 0.2, H_ + 1.0 + k * 0.6), segments=16, ring_count=8)
+        o = bpy.context.object; s_ = 0.8 + k * 0.14; o.scale = (s_ * 1.3, s_, s_ * 0.9); o.data.materials.append(sm2)
+    SMK = [P(c, rough=1.0) for c in ("#3a3430", "#4a4440", "#5a524c", "#2e2a28")]                     # blocky smoke puffs: EEVEE volumes barely read at this size
+    for k in range(22):
+        t = k / 21; sz = 0.45 + t * 1.3
+        B((sz, sz, sz), (HX + rng.uniform(-1.6, 1.6) + t * 2.5, HY + rng.uniform(-0.8, 0.8) + t * 3.0, H_ + 0.9 + t * 9.0 + rng.uniform(-0.3, 0.3)),
+          rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
     RW.sun_crest(GATE[0], GATE[1] - 0.12, 0.7, 0.32)                                                   # the royal crest, nailed to the gate
     C(0.03, 0.08, (GATE[0], GATE[1] - 0.15, 0.7), IRON, rot=(R(90), 0, 0), verts=6)
     CK = (GATE[0] + 1.2, GATE[1] + 1.0)                                                                # the birthday cake, face down in the mud
