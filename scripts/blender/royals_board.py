@@ -47,12 +47,12 @@ def angle(cam, how):
     aim's height looking up, high = up looking down, left/right = swung 28 deg round the aim"""
     if not how: return cam
     aim = cam.constraints[0].target; A = aim.location.copy(); L = cam.location - A
-    if how == "push": L = L * 0.6
-    elif how == "low": L = Vector((L.x * 0.9, L.y * 0.9, -0.35 if A.z > 0.6 else 0.15))
-    elif how == "high": L = Vector((L.x * 0.85, L.y * 0.85, L.z + max(1.2, L.length * 0.45)))
-    else: L = Matrix.Rotation(math.radians(28 if how == "left" else -28), 3, "Z") @ L
+    if how == "push": L = L * 0.42                                                     # much closer (0.6 barely read)
+    elif how == "low": L = Vector((L.x * 0.7, L.y * 0.7, -min(1.4, 0.35 * L.length + 0.5)))   # near the floor, looking up
+    elif how == "high": L = Vector((L.x * 0.7, L.y * 0.7, L.z + max(2.0, L.length * 0.8)))      # well above, looking down
+    else: L = Matrix.Rotation(math.radians(50 if how == "left" else -50), 3, "Z") @ L   # 50 deg round (28 read as the same shot)
     c = cam.copy(); c.data = cam.data.copy(); bpy.context.scene.collection.objects.link(c); c.location = A + L
-    if how == "push": c.data.lens = cam.data.lens * 1.15
+    if how == "push": c.data.lens = cam.data.lens * 1.35
     return c
 
 os.makedirs(OUTDIR, exist_ok=True)

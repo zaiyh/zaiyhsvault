@@ -163,7 +163,7 @@ def view_of(n):
     """shot n's camera: its SHOTS view, plus an angle when its scene already used that view"""
     v = SHOTS[n - 1][1]
     if v.startswith("fight@"): return v
-    seen = sum(1 for j in range(max(0, n - 13), n - 1) if SHOTS[j][1] == v)   # the same view in the last 12 shots (intercuts too)
+    seen = sum(1 for j in range(n - 1) if SHOTS[j][1] == v)   # every earlier use in the whole video: no two shots look the same (zaiyh)
     return v if seen == 0 else f"{v}~{ANGLES[(seen - 1) % len(ANGLES)]}"
 
 def image_for(view, cache, n=None):
