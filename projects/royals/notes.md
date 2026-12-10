@@ -133,7 +133,46 @@ white keyed out; one fixed face for all expressions). zaiyh dislikes the closed-
 Hair fit checked front + side (cast_sheet CLOSE/SIDE): Dad -> Michi hair, gold_student_b -> Slay (Toji and Nobara hid faces).
 CAST APPROVED by zaiyh 2026-12-09 (sheets: royals_ren_lina.png, royals_fit_*.png).
 
-## Stage 4 next: sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
+## Stage 4: sets BUILT (2026-12-09/10, overnight run; awaiting zaiyh's review)
+One shared world, scripts/blender/world/royals_world.py, that every set builds on (RW.build(look, academy_d, gray, city,
+road, snow)): the academy castle (white stone, gold cones, keep with great doors + royals' balcony, bell tower NW at BELL,
+wings, a flat roof terrace on the west wing at ROOF), the royal city on a 24 m plateau to the NE (city wall + gate at GATE,
+tiers of houses with gold windows, the palace with a glass crown holding THE CRYSTAL: the landmark seen from every outdoor
+set), the gray streets downhill south (rows of patched houses facing each other across mud lanes; HUT at the bottom edge),
+the lane gate -> gray streets and the road gray streets -> ramp -> royal gate, mountains, hills, forests. Looks: day,
+sunset (sun disc in the west), overcast, night (moon, stars), dusk. Interiors use RW.wall (real window openings), so their
+windows look out onto the same world. Shared helpers: house, round_tower, banner, sun_crest (the royal crest), crystal
+(cracked=True after Ren), extras (background people from the cast's template extras, own skin/hair each), lamp, tree.
+Each set: blender -b -P scripts/blender/world/royals_<set>.py -- out/blender/royals_<set>.png 50 <view,view> projects/royals
+renders each view to out/blender/royals_<set>_<view>.png (contact strip: royals_<set>_sheet.jpg). Registered in
+storyboard.py MODULE as royals<Set> (e.g. royalsCourtyard); set ROYALS_PEOPLE=0 builds it without the preview people.
+1. royals_courtyard (day, snow): duel ring with gold inlay, cloister arcades with named doors (LIBRARY, DUEL HALL, GOLD
+   DORMITORY, TREASURY / KITCHENS, SERVICE, LAUNDRY, STORES), four marble kings, braziers, frozen fountain, red carpet up
+   the stairs, DUEL RANKINGS board (31. REN (GRAY)), weapon racks, trees, students/guards at work. Views wide, landmark
+   (from the wall walk to the palace crystal), close, corner.
+2. royals_classroom (day): tiered lecture hall in the north wing; board "LESSON 12 / GOLD IS BORN / NOT MADE / NEVER
+   OUTSHINE THE ROYALS" (plant for "Gold isn't born. It's taken."), Ren front row, Aldric right behind, ORDINARIES benches
+   at the back, crystal model, portraits, plum patterned wallpaper; windows onto the royal city. Views wide, board, close, window.
+3. royals_kitchen (day): hearth with cauldrons and steam, pot racks, jars, sacks, vegetables; SOUP - GRAY LINE counter with
+   THE biggest bowl set aside; menu TURNIP SOUP / NO SECONDS; gray tables; GOLD HALL door. Views wide, counter, hearth, window.
+4. royals_roof (sunset): the west-wing terrace: chalk circle, scorch marks, straw dummy, target, string lights, laundry,
+   pigeons, chalk tally DAY 30; the bell tower right beside it. Views wide, two, close, tower.
+5. royals_belltower (night): belfry with the bell frame; clues: main beam sawn almost through + sawdust, a GOLD THREAD on a
+   nail by the cut, the forged note pinned up ("MEET ME AT THE BELL TOWER AT MIDNIGHT - R"); Lina with her lantern.
+   Views wide, inside, close, clue.
+6. royals_hut (night; ROYALS_VARIANT=fire: dusk, hut burning, royal crest nailed to the gate, cake in the mud, Mom's gray
+   light rising toward the palace): half a roof (bare rafters), Mom's straw bed, one candle, drip bucket, too-small shoes,
+   chalk height marks, a drawing of Dad. Views wide, inside, close, gate.
+7. royals_streets (overcast): market lane x north lane, the well, MISSING posters (TOMAS, ELSA, BRAM, NELL, PIP, ODA) under a
+   gold ROYAL DECREE "THE TEST IS AN HONOUR / REPORT ALL SPARKS", GRAY QUARTER sign, bread stall, carts, laundry, chimney
+   smoke, Ren walking home with the cake. Views wide, lane, square, ren.
+8. royals_palace (day): the crystal room inside the glass crown; cracked crystal on a gold-edged plinth, eight faintly
+   glowing gray channels running into it (the drain plant), throne, BOOK OF NAMES (gray names crossed out, "REN ???").
+   Views wide, touch, drain, book.
+9. royals_cityroad (night; ROYALS_VARIANT=dark: every gold window out): ROYAL CITY arch, gold kings up the ramp, guards,
+   gold students on the wall walk, Ren walking with white sparks and Lina's blue ribbon. Views wide, gate, front, high.
+
+## Stage 4 plan (kept for reference): sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
 Each new, Roblox-blocky, own palette and light; show a still of each with the cast. Plan with lab/world-old-souls.md.
 zaiyh (2026-12-09): this is a longer video, so the sets must be VERY detailed, BIG and expanded, "like it's a whole world.
 I want everyone to see it." See lab/lessons.md "Sets are big, detailed worlds": build beyond the frame on every side,

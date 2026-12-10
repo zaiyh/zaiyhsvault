@@ -10,7 +10,9 @@ a = sys.argv[sys.argv.index("--") + 1:]; OUTDIR, SCALE, PROJ, SET = os.path.absp
 HATCH = len(a) > 4 and a[4] == "hatch"
 HATCH_SHOTS = {"54_unscrew", "55_hatch", "56_inside", "57_goo", "58_taped", "59_names", "60_grandmaline", "61_bottom", "62_myschool"}
 if HATCH: os.environ["SET_VIEW"] = "hatch"
-MODULE = {"parlour": "parlour", "classroom": "classroom", "townSquare": "town_square", "mayorOffice": "office"}[SET]
+MODULE = {"parlour": "parlour", "classroom": "classroom", "townSquare": "town_square", "mayorOffice": "office",
+          **{f"royals{k.capitalize()}": f"royals_{k}" for k in ("courtyard", "classroom", "kitchen", "roof", "belltower", "hut", "streets", "palace", "cityroad")}}[SET]
+if MODULE.startswith("royals_"): os.environ["ROYALS_PEOPLE"] = "0"   # royals sets build without their preview people
 S = importlib.import_module(MODULE)          # builds the set into the scene
 import wkit as W, r6, dressing
 dressing.dress(SET, S)                       # extra set dressing along the walls (world/dressing.py)

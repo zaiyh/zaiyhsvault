@@ -60,4 +60,5 @@ def town_square(S):
         model("planter_box_01", (x, y, 0), height=0.7)
 
 def dress(set_name, S):
+    if set_name.startswith("royals"): return   # royals sets are fully dressed in their own scripts
     {"parlour": parlour, "classroom": classroom, "mayorOffice": office, "townSquare": town_square}[set_name](S)

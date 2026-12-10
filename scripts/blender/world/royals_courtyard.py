@@ -147,7 +147,7 @@ for (x, y) in ((-7.6, 13.6), (7.6, 13.6)): W.model("marble_bust_01", (x, y, 1.7)
 NB = (-8.6, -17.8); _nb0 = set(scn.objects)
 B((3.4, 0.25, 2.2), (NB[0], NB[1], 2.0), WOOD, bevel=0.03); B((3.1, 0.1, 1.9), (NB[0], NB[1] - 0.12, 2.0), BOARD, bevel=0)
 for s in (-1, 1): B((0.18, 0.18, 3.1), (NB[0] + s * 1.6, NB[1], 1.55), WOOD)
-W.prism("nbroof", 3.9, 0.9, 0.5, (NB[0], NB[1], 3.1), T("roof_slates_02", 1.0, "#4a5266", 0.5), rot_z=0)
+W.prism("nbroof", 0.9, 3.9, 0.5, (NB[0], NB[1], 3.1), T("roof_slates_02", 1.0, "#4a5266", 0.5), rot_z=R(90))
 W.text("DUEL RANKINGS", (NB[0], NB[1] - 0.2, 2.62), 0.2, SIGN); W.text("GOLD CLASS", (NB[0], NB[1] - 0.2, 2.4), 0.13, P("#9a6a1c"))
 for k, (n, col) in enumerate((("1. PRINCE ALDRIC", "#9a6a1c"), ("2. LADY MIRELLE", "#9a6a1c"), ("3. LORD CASSIAN", "#9a6a1c"), ("4. LADY OPHE", "#9a6a1c"), ("31. REN  (GRAY)", "#6a6a6a"))):
     W.text(n, (NB[0] - 1.35, NB[1] - 0.2, 2.15 - k * 0.24), 0.14, P(col, rough=0.5), align="LEFT")
@@ -171,7 +171,7 @@ for k in range(14):
 
 # ------------------------------------------------------------------ people: the cast in the yard, with life behind them
 import r6
-cast = r6.load_cast(PROJ)
+cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 def who(k, x, y, yaw, pose="stand", face="neutralTalk"):
     if k in cast: return r6.avatar(k, cast[k], (x, y, 0), yaw=yaw, pose=pose, face=face, build=cast[k].get("build", "classic"))
 who("ren", rx - 0.3, ry - 4.4, 175, face="determined")

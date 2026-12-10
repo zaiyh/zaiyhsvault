@@ -1,0 +1,89 @@
+"""royals set 9: the road up to the royal city at night, the ending ("I walked up the road to the royal city. Barefoot.
+Lina's ribbon on my wrist... Every window glowed gold. Boom. One went dark. Boom. Then ten. Boom. Then the whole city.").
+The paved road climbs from the plain to the ramp up the plateau cliff and the great gate (royals_world.GATE); behind it
+the royal city's gold windows rise in tiers to the palace and its crystal crown. Gold statues of kings line the ramp,
+banners and lamps line the road, guards hold the gate, gold students crowd the wall walk to watch.
+Variant ROYALS_VARIANT=dark: every gold window and lamp out, only the crystal (and Ren's white light) left.
+Run:  blender -b -P scripts/blender/world/royals_cityroad.py -- <out.png> [scale%] [views] [project dir]
+Views: wide (low behind Ren up the road to the gate and the city), gate (the gate, guards and the watchers on the
+wall), front (Ren walking towards us, white light, the road behind him), high (crane over the ramp: the whole city)."""
+import bpy, math, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wkit as W
+from wkit import hexc
+import royals_world as RW
+from royals_world import P, T, B, C, R, GOLD, TRIM
+
+A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OUT, SCALE = W.args("out/blender/royals_cityroad.png")
+VIEW = A[2] if len(A) > 2 else "wide"; PROJ = A[3] if len(A) > 3 else "projects/royals"
+DARK = os.environ.get("ROYALS_VARIANT") == "dark"
+scn = W.scene(); rng = random.Random(99)
+RW.build(look="night", academy_d="far", gray="far", city="far", road="full", snow=False)
+
+GX, GY = RW.GATE; CZ = RW.CITY_Z
+RAMP0, RAMP1 = 146.0, 190.0                                   # the ramp climbs the cliff from y 146 (ground) to 190 (plateau)
+def rz(y): return 0.0 if y < RAMP0 else CZ if y > RAMP1 else (y - RAMP0) / (RAMP1 - RAMP0) * CZ
+SLOPE = math.atan2(CZ, RAMP1 - RAMP0)
+STONE = RW.WHITE_STONE(); IRON = P("#2a2624", rough=0.45)
+
+# ------------------------------------------------------------------ the road: kerbs, a royal milestone arch, gold statues up the ramp
+for s in (-1, 1):
+    B((0.6, 80, 0.5), (GX + s * 5.3, 105, 0.25), STONE, bevel=0.03)                                     # kerbs on the flat
+    B((0.6, 47, 1.0), (GX + s * 5.3, (RAMP0 + RAMP1) / 2, CZ / 2 + 0.4), STONE, rot=(SLOPE, 0, 0), bevel=0.03)   # ramp parapets
+AY = 120.0                                                                                       # the arch where royal land begins
+for s in (-1, 1): B((2.0, 2.0, 9.0), (GX + s * 6.6, AY, 4.5), STONE, bevel=0.05)
+B((15.2, 2.2, 1.6), (GX, AY, 9.8), STONE, bevel=0.05); B((15.6, 2.4, 0.3), (GX, AY, 10.75), GOLD(), bevel=0.02)
+RW.sun_crest(GX, AY - 1.15, 9.8, 0.9)
+W.text("ROYAL CITY", (GX, AY - 1.12, 9.45), 0.42, P("#6a4a10")).location.z = 9.2
+for s in (-1, 1): RW.banner(GX + s * 6.6, AY - 1.05, 6.4, 1.4, 4.0)
+for k in range(5):                                                                               # gold kings with raised swords, up both sides of the ramp
+    y = RAMP0 + 4 + k * 8.5; z = rz(y)
+    for s in (-1, 1):
+        x = GX + s * 7.4
+        B((1.4, 1.4, 1.4), (x, y, z + 0.7), STONE, bevel=0.04)
+        u = 0.36; GS = P("#d9a93c", rough=0.25)
+        for (sz, off) in (((u, u, 2 * u), (-u / 2, 0, 1.4 + u)), ((u, u, 2 * u), (u / 2, 0, 1.4 + u)), ((2 * u, u, 2 * u), (0, 0, 1.4 + 3 * u)),
+                          ((u, u, 2 * u), (-1.5 * u, 0, 1.4 + 3 * u)), ((1.2 * u, 1.2 * u, 1.2 * u), (0, 0, 1.4 + 4.6 * u))):
+            B(sz, (x + off[0], y + off[1], z + off[2]), GS, bevel=0.01)
+        B((u, u, 2 * u), (x + 1.5 * u, y, z + 1.4 + 4.0 * u), GS, rot=(0, R(s * 150), 0), bevel=0.01)    # sword arm up
+        B((0.08, 0.08, 1.2), (x + 1.5 * u, y, z + 1.4 + 6.0 * u), GS, bevel=0)
+# a pair of guard posts at the ramp foot, torches on the gate towers
+for s in (-1, 1):
+    B((2.0, 2.0, 2.6), (GX + s * 9.0, RAMP0 - 6, 1.3), STONE, bevel=0.04); W.prism("post", 2.4, 2.4, 1.0, (GX + s * 9.0, RAMP0 - 6, 2.6), RW.SLATE(), rot_z=0)
+    for z_ in (CZ + 6.0, CZ + 11.0):
+        C(0.08, 0.8, (GX + s * 6.2, GY - 2.8, z_), IRON, verts=8)
+        RW.cone(0.2, 0.6, (GX + s * 6.2, GY - 2.8, z_ + 0.7), P("#ff9a30", emit="#ffb040", strength=25), verts=4)
+        if not DARK: W.light("torchL", "POINT", (GX + s * 6.2, GY - 3.2, z_ + 0.8), hexc("#ff9a40"), 500, 0.3)
+
+# ------------------------------------------------------------------ people: guards at the gate, gold students along the wall walk, Ren on the road
+import r6
+cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
+REN = (GX + 0.6, 128.0)
+if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180, pose="walk", face="determined")
+WH = (1, 1, 1)
+B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
+W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
+for k in range(30):                                                                              # his white light: small sparks rising off him
+    a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.4, 1.1)
+    B((0.04, 0.04, 0.04), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.4)), P("#ffffff", emit="#ffffff", strength=20), bevel=0)
+ppl = [("royal_guard", GX + s * 2.4, GY - 1.5, 0, "stand", "stern", rz(GY - 1.5) + 0.3) for s in (-1, 1)]
+ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k < 10 else (GX + 8 + (k - 10) * 2.4), GY - 0.4, 0, ("stand", "pointSide", "talkHands")[k % 3],
+         ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]
+RW.extras(cast, ppl, seed=99)
+
+if DARK:   # the whole city goes dark: every gold window and lamp out; only the crystal keeps burning
+    for k_, m in RW._M.items():
+        if k_[1] in ("#ffc461",): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0
+    for o in list(scn.objects):
+        if o.type == "LIGHT" and o.name.startswith(("lampL", "torchL")): o.data.energy = 0.0
+
+if __name__ == "__main__":
+    VIEWS = {"wide":  ((REN[0] - 1.0, REN[1] - 5.0, 1.1), (GX, 230.0, CZ + 14.0), 22, 0),
+             "gate":  ((GX + 6.0, RAMP0 + 18.0, rz(RAMP0 + 18) + 3.0), (GX, GY, CZ + 7.0), 24, 0),
+             "front": ((REN[0] + 0.3, REN[1] + 4.2, 1.3), (REN[0], REN[1], 1.2), 35, 2.8),
+             "high":  ((GX + 26.0, 92.0, 34.0), (GX + 30.0, 250.0, CZ + 10.0), 20, 0)}
+    base = os.path.splitext(OUT)[0] + ("_dark" if DARK else "")
+    for v in VIEW.split(","):
+        p_, a_, l_, fs = VIEWS[v]
+        W.render(f"{base}_{v}.png", SCALE, W.camera(p_, a_, lens=l_, fstop=fs), samples=32, exposure=0.8, save_blend=False)
