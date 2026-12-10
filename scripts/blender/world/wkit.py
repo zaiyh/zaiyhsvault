@@ -116,18 +116,32 @@ def light(name, kind, loc, color, energy, size=0.3, rot=(0, 0, 0)):
     o = bpy.data.objects.new(name, L); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
     return o
 
+_MODELS = {}   # name -> the objects of its first glTF import (model() copies them after that)
+def _cached(name):
+    try: return name in _MODELS and all(o.name in bpy.data.objects for o in _MODELS[name])
+    except ReferenceError: return False   # the first import was deleted: import again
 def model(name, loc, rot_z=0.0, height=None, scale=1.0, real=False):
     """import a library model (glTF), grouped under one empty; `height` (m) rescales it to that height.
     With BLOXY on, the blocky build is used unless real=True: small detailed props may look realistic, the world stays blocky"""
-    before = set(bpy.context.scene.objects)
+    before = set(bpy.context.scene.objects); new = None
     import bloxy
     if BLOXY and not real and name in bloxy.BUILD: bloxy.BUILD[name]()
+    elif _cached(name):
+        # import once, copy after: a set imported the same glTF 40-60 times (~3.5 s each). The copies share the mesh and
+        # materials of the first import (no caller edits them, they only move, scale or parent), so the pixels are the same
+        src = _MODELS[name]; m = {}
+        for o in src:
+            c = o.copy(); m[o] = c
+            for coll in o.users_collection: coll.objects.link(c)
+        for o, c in m.items(): c.parent = m.get(o.parent)   # top-level ones get the new root below
+        new = list(m.values())
     else:
         if BLOXY and not real: print(f"wkit: no blocky build for {name}, photo-real model used")
         d = os.path.join(LIB, "models", name); g = [f for f in os.listdir(d) if f.endswith(".gltf")] if os.path.isdir(d) else []
         if not g: print(f"wkit: model {name} not in library"); return None
         bpy.ops.import_scene.gltf(filepath=os.path.join(d, g[0]))
-    new = [o for o in bpy.context.scene.objects if o not in before]
+        _MODELS[name] = [o for o in bpy.context.scene.objects if o not in before]
+    if new is None: new = [o for o in bpy.context.scene.objects if o not in before]
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     for o in new:
         if o.parent is None: o.parent = root
