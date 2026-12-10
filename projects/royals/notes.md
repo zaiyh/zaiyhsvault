@@ -86,3 +86,13 @@ Ren's eyes glow red under his fringe, camera tight (95 mm) then zooms out. Light
 red core + black streak Ren; hot core inside a fat glow, on 2s) through the eye lock and the clash; right after the hit
 frames it bursts out ~0.5 m (modest: Ren holds back) and the two colours twist round each other and fade. Effects must
 avoid clash frames 7-12 (white/ink/black/redInk/invert), which swallow them. Sounds: magic_shimmer, thunder at -14 dB.
+Script-fit pass (2026-12-09, zaiyh: "make sure that fight fits the script"; 24 shots, 676 frames, 22.5 s, ~7 min render).
+Mapped to the duel paragraph: castle academy courtyard (stone walls, towers, gold banners; snow on the ground) with
+11 gold-class students in a silent ring ("Nobody clapped" gets its own crowd shot). "He threw gold fire. I walked
+right through it": gold_fire (Aldric throws realistic volumetric gold fire; zaiyh wanted it real, not cartoon) and
+walk_through (Ren walks out as the flames part, eyes glowing), then the charge and clash zaiyh liked (the clash is
+Aldric's attack; Ren's one hit ends it). Ren's power is GRAY (gray-silver bolts with the black streak, gray-white
+eyes, silver slash rim; white is saved for the ending); a few red bolts and the red-ink frame at the clash only,
+foreshadowing (zaiyh). "A tiny cut on his cheek": cheek_cut close-up, the cut stays from the hit on. "Aldric got up
+shaking, his face bright red": ald_fury now has him get up trembling as his skin floods red; he stands shaking in the
+final wide. Fire tuning: Principled Volume emission ~65 (45 = smoke, 180 blew out white under AgX).

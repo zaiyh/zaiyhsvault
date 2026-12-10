@@ -39,6 +39,26 @@ for k in range(26):
 # mist: a thin volume so the far field fades into the sky
 # (no volume mist: it greyed the sky)
 
+# ------------------------------------------------------------------ the academy courtyard (royals script: the duel is at the castle; snow stays
+# on the ground): blocky stone walls with merlons, corner towers with gold pyramid roofs, gold banners, a gate. Far enough out
+# (x +-21, y +-22) that the standoff camera at x 17 stays inside.
+stone = W.mat("stone", (0.6, 0.58, 0.54), rough=0.9, noise=0.2, bump=0.3); stone_d = W.mat("stoneDark", (0.44, 0.43, 0.42), rough=0.9, noise=0.2, bump=0.3)
+roofm = W.mat("roofGold", (0.8, 0.56, 0.14), rough=0.35); bannerm = W.mat("banner", (0.86, 0.62, 0.12), rough=0.6); voidm = W.mat("void", (0.04, 0.04, 0.05), rough=1.0)
+CX, CY, WH = 21.0, 22.0, 8.0
+for s in (-1, 1):
+    W.box("wallX", (1.6, 2 * CY, WH), (s * CX, 0, WH / 2), stone, bevel=0.05); W.box("wallY", (2 * CX, 1.6, WH), (0, s * CY, WH / 2), stone, bevel=0.05)
+    for t in np.arange(-CY + 1.5, CY - 1, 2.2): W.box("merlon", (1.6, 1.0, 1.1), (s * CX, t, WH + 0.55), stone, bevel=0.04)
+    for t in np.arange(-CX + 1.5, CX - 1, 2.2): W.box("merlon", (1.0, 1.6, 1.1), (t, s * CY, WH + 0.55), stone, bevel=0.04)
+    for t in (-14, -7, 0, 7, 14):   # banners hang on the inner faces of the long walls, windows between them
+        W.box("banner", (0.08, 1.6, 3.6), (s * (CX - 0.85), t, WH - 2.4), bannerm, bevel=0.01)
+        W.box("window", (0.06, 0.9, 1.6), (s * (CX - 0.82), t + 3.5, WH - 3.0), voidm, bevel=0)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        W.box("tower", (5, 5, 14), (sx * CX, sy * CY, 7), stone_d, bevel=0.06)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=3.9, depth=4.5, location=(sx * CX, sy * CY, 16.25), rotation=(0, 0, rad(45)))
+        bpy.context.object.data.materials.append(roofm)
+W.box("gate", (6, 0.3, 5.5), (0, CY - 0.75, 2.75), voidm, bevel=0); W.box("gateArch", (7.4, 1.9, 1.2), (0, CY, 6.1), stone_d, bevel=0.05)
+
 # ------------------------------------------------------------------ cast: Ren (gray, an Ordinary), Aldric (gold, the prince), a judge
 CAST = {
     "ren":    {"skin": "#d9a27a", "hair": {"roblox": [{"files": ["library/Eren/Eren_Handle12.obj"], "color": "#2a2624", "offset": [0, 0.3, 0]}]},
@@ -66,6 +86,20 @@ def pivots(root):
                 if o.name == k or o.name.startswith(k + "."): out.setdefault(k, o)
     return out
 PV = {k: pivots(r) for k, r in ACT.items()}
+
+# the gold class watches in a ring (royals script: "Nobody clapped"): still, silent. Not in ACT, so every shot keeps them.
+# Gaps on +-x and +-y keep the standoff, dash and tracking cameras clear.
+HAIRS = [("Adrian/Adrian_Handle56", "#3a2a1e"), ("Blake/Blake_Handle92", "#14110f"), ("Bobby/Bobby_Handle120", "#8a5a2a"),
+         ("CuteGirl/CuteGirl_Handle4", "#d8b060"), ("Charlie/Charlie_Handle10", "#5a3a22"), ("Danny/Danny_Handle93", "#1c1a1a"),
+         ("Bowie/Bowie_Handle77", "#b0502a"), ("Brett/Brett_Handle114", "#e0c070")]
+SKINS = ["#f0cfae", "#d9a27a", "#b98562", "#f3d6bd", "#8d5a3c"]
+for i, a_ in enumerate((30, 50, 128, 146, 164, 182, 200, 218, 236, 302, 320)):
+    hf, hc_ = HAIRS[i % len(HAIRS)]; rr = 7.5 + 0.6 * (i % 2)
+    spec = {"skin": SKINS[i % len(SKINS)], "hair": {"roblox": [{"files": [f"library/{hf}.obj"], "color": hc_, "offset": [0, 0.3, 0]}]},
+            "outfit": {"torso": {"kind": "jacket", "color": "#d8a828", "inner": "#f4f0e6", "trim": "#8a5a10"}, "sleeves": {"color": "#d8a828"},
+                       "legs": {"color": "#f4f0e6" if i % 3 else "#3a3a44", "shoes": "#3a2a1a"}}}
+    r6.avatar(f"student{i}", spec, loc=(rr * math.cos(rad(a_)), rr * math.sin(rad(a_)), 0), yaw=a_ - 90, pose="stand",
+              face=("deadpan", "stern")[i % 2])
 
 # swords: blade forward (-y) out of the right fist when the arm hangs, so raising the arm forward points it up
 steel = W.mat("steel", (0.82, 0.85, 0.9), rough=0.18); gold = W.mat("gilt", (0.85, 0.62, 0.15), rough=0.3); grip = W.mat("grip", (0.22, 0.13, 0.07), rough=0.7)
@@ -229,7 +263,7 @@ def slash(center, f, rim, tilt=35, r=1.0, life=4):
         o.location = V(center) + V((0.01 * k, 0, 0)); o.rotation_euler = (rad(tilt), 0, 0); o.keyframe_insert("rotation_euler", frame=f)
         o.rotation_euler = (rad(tilt + 25), 0, 0); o.keyframe_insert("rotation_euler", frame=f + life)   # it turns and goes; never scales
         for fr, hid in ((f - 1, True), (f, False), (f + life, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
-REN_RIM, ALD_RIM = (0.25, 0.55, 1.0), (1.0, 0.62, 0.08)
+REN_RIM, ALD_RIM = (0.62, 0.66, 0.78), (1.0, 0.62, 0.08)   # Ren's slash rim silver-gray (his power is gray)
 
 # ------------------------------------------------------------------ sword auras (zaiyh): Aldric's blade crackles gold, Ren's black and
 # red like Conqueror's Haki (zaiyh's reference: Roger vs Whitebeard): each bolt is a hot near-white core inside a fat glow, jagging
@@ -237,6 +271,10 @@ REN_RIM, ALD_RIM = (0.25, 0.55, 1.0), (1.0, 0.62, 0.08)
 # Kept small: Ren is holding back.
 M_GOLD = W.mat("boltGold", (1.0, 0.95, 0.7), emit=(1.0, 0.92, 0.6), strength=30.0)
 M_GOLDGLOW = W.mat("boltGoldGlow", (1.0, 0.7, 0.1), emit=(1.0, 0.62, 0.08), strength=7.0)
+# royals script: Ren's power is GRAY now (white only at the very end), so his bolts are silver-gray with the black streak;
+# a few RED bolts join the clash only, to foreshadow the power that comes out later (zaiyh)
+M_GRAY = W.mat("boltGray", (0.93, 0.95, 1.0), emit=(0.92, 0.94, 1.0), strength=26.0)
+M_GRAYGLOW = W.mat("boltGrayGlow", (0.5, 0.53, 0.6), emit=(0.5, 0.53, 0.6), strength=3.5)
 M_RED = W.mat("boltRed", (1.0, 0.6, 0.65), emit=(1.0, 0.55, 0.6), strength=30.0)
 M_REDGLOW = W.mat("boltRedGlow", (1.0, 0.05, 0.1), emit=(1.0, 0.04, 0.08), strength=8.0)
 M_BLACK = W.mat("boltBlack", (0.01, 0.01, 0.012), rough=1.0)
@@ -264,10 +302,10 @@ def blade_bolt(r, reach=0.3):
     br = [pts[j]] + [tuple(V(pts[j]) + d * i + V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.02) for i in (1, 2, 3)]
     return pts, br
 def bolt(pts, who, parent=None, f=0, s=1.0):
-    """one bolt as core + glow (+ black streak beside it for Ren), shown for 2 frames from f"""
-    core, glow = (M_RED, M_REDGLOW) if who == "ren" else (M_GOLD, M_GOLDGLOW)
+    """one bolt as core + glow (+ black streak beside it for Ren's gray and the red), shown for 2 frames from f"""
+    core, glow = {"ren": (M_GRAY, M_GRAYGLOW), "red": (M_RED, M_REDGLOW), "aldric": (M_GOLD, M_GOLDGLOW)}[who]
     flash_for(tube(pts, 0.005 * s, core, parent), f); flash_for(tube(pts, 0.016 * s, glow, parent), f)
-    if who == "ren": flash_for(tube([(x + 0.018, y, z - 0.012) for x, y, z in pts], 0.006 * s, M_BLACK, parent), f)
+    if who != "aldric": flash_for(tube([(x + 0.018, y, z - 0.012) for x, y, z in pts], 0.006 * s, M_BLACK, parent), f)
 def aura(who, f0, f1, seed=0, n=2, reach=0.3):
     """crackle on the sword from f0 to f1: gold for Aldric, black and red for Ren"""
     r = random.Random(seed)
@@ -284,19 +322,19 @@ def expand(center, f, seed=0, flashes=3, r0=0.25, r1=0.5):
             d = V((r.uniform(-1, 1), r.uniform(-0.5, 0.5), r.uniform(-0.6, 1))).normalized(); pts = [tuple(c)]
             for s in range(1, 7):
                 pts.append(tuple(c + d * reach * s / 6 + V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.04))
-            bolt(pts, ("aldric", "ren")[i % 2], None, f + 2 * k, 1.3 - 0.25 * k)
+            bolt(pts, ("aldric", "ren", "aldric", "ren", "aldric", "red")[i], None, f + 2 * k, 1.3 - 0.25 * k)   # one red in six: foreshadowing
 def eye_glow(who, f0, f1):
     """Conqueror's-Haki red eyes: a hot red dot plus a soft red halo over each eye, on the head mesh, from f0 to f1"""
     hd = next(c for c in PV[who]["headpivot"].children if c.type == "MESH" and c.name.startswith("head"))
     bb = [V(v) for v in hd.bound_box]; lo = V((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
     hi = V((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb))); sz = hi - lo; mid = (lo + hi) / 2
-    hot = W.mat("eyeHot", (1.0, 0.35, 0.35), emit=(1.0, 0.25, 0.25), strength=40.0)
-    halo = W.mat("eyeHalo", (1.0, 0.0, 0.05), emit=(1.0, 0.02, 0.06), strength=6.0)
+    hot = W.mat("eyeHot", (0.95, 0.97, 1.0), emit=(0.95, 0.97, 1.0), strength=30.0)      # gray-white: Ren's power is gray (royals script)
+    halo = W.mat("eyeHalo", (0.55, 0.58, 0.66), emit=(0.55, 0.58, 0.66), strength=4.0)
     for s in (-1, 1):   # Ren's fringe hides his eyes, so they glow just under it; spacing tuned on the close-up frame
         at = (mid.x + s * 0.12 * sz.x, lo.y + 0.05 * sz.y, mid.z + 0.08 * sz.z)
         for m, rr in ((hot, 0.07), (halo, 0.16)):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=at)
-            o = bpy.context.object; o.scale = (1, 0.25, 0.7); o.data.materials.append(m); o.parent = hd
+            o = bpy.context.object; o.scale = (1, 0.25, 0.7); o.data.materials.append(m); o.parent = hd; FX.append(o)   # removed after the shot (show() would unhide it later)
             for fr, hid in ((0, True), (f0, False), (f1, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
 def spiral(center, f, life=12, seed=0):
     """at the clash the two auras meet: a gold strand and a black-red strand twist round each other and rise, small"""
@@ -310,6 +348,76 @@ def spiral(center, f, life=12, seed=0):
                 rad_ = (0.08 + 0.22 * t) * grow
                 pts.append((cx + rad_ * math.cos(a) + r.uniform(-0.02, 0.02), cy + rad_ * math.sin(a) + r.uniform(-0.02, 0.02), cz - 0.2 + 0.55 * t * grow))
             bolt(pts, who, None, fr, 1.2)
+        if k % 2 == 0:   # a thin red thread flickers through the twist every other drawing: a hint, not a third colour
+            bolt([(x * 0.8 + cx * 0.2 + r.uniform(-0.03, 0.03), y * 0.8 + cy * 0.2, z) for x, y, z in pts], "red", None, fr, 0.6)
+
+# ------------------------------------------------------------------ gold fire (royals script: "He threw gold fire. I walked right through it.")
+# zaiyh: the fire looks REAL, not cartoon: volumetric blobs (Principled Volume) whose density and glow come from 4D noise that
+# churns every frame, with a hot pale-gold core, orange edges and a thin dark smoke rim, plus a gold light that moves with it.
+def fire_mat():
+    m = bpy.data.materials.new("goldFire"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+    N.remove(N["Principled BSDF"]); out = N["Material Output"]; pv = N.new("ShaderNodeVolumePrincipled")
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"
+    nz.inputs["Scale"].default_value = 2.4; nz.inputs["Detail"].default_value = 8.0; nz.inputs["Roughness"].default_value = 0.62
+    dr = nz.inputs["W"].driver_add("default_value").driver; dr.type = "SCRIPTED"; dr.expression = "frame / 9"   # the flames churn
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ln = N.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; L.new(tc.outputs["Object"], ln.inputs[0])
+    fall = N.new("ShaderNodeMath"); fall.operation = "SUBTRACT"; fall.inputs[0].default_value = 1.0; L.new(ln.outputs["Value"], fall.inputs[1])
+    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; L.new(nz.outputs["Fac"], mul.inputs[0]); L.new(fall.outputs[0], mul.inputs[1])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.1; mr.inputs["From Max"].default_value = 0.42; L.new(mul.outputs[0], mr.inputs["Value"])
+    cr = N.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
+    el[0].color = (0.12, 0.01, 0.0, 1); el[1].color = (1.0, 0.8, 0.4, 1); el.new(0.4).color = (1.0, 0.28, 0.02, 1); el.new(0.72).color = (1.0, 0.58, 0.1, 1)
+    L.new(mr.outputs["Result"], cr.inputs["Fac"])
+    dens = N.new("ShaderNodeMath"); dens.operation = "MULTIPLY"; dens.inputs[1].default_value = 7.0; L.new(mr.outputs["Result"], dens.inputs[0])
+    pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.2; L.new(mr.outputs["Result"], pw.inputs[0])
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.inputs[1].default_value = 65.0; L.new(pw.outputs[0], em.inputs[0])   # 45 read as smoke, 180 blew out white (AgX)
+    nz.inputs["Distortion"].default_value = 0.8   # turbulent tongues instead of round puffs
+    pv.inputs["Color"].default_value = (0.05, 0.04, 0.035, 1)   # what is not glowing reads as smoke
+    L.new(dens.outputs[0], pv.inputs["Density"]); L.new(cr.outputs["Color"], pv.inputs["Emission Color"]); L.new(em.outputs[0], pv.inputs["Emission Strength"])
+    L.new(pv.outputs["Volume"], out.inputs["Volume"]); return m
+FIRE = fire_mat()
+def flame(f_on, f_off, keys, seed=0):
+    """one fire blob: keys = [(frame, (x, y, z), size)], shown f_on..f_off, turned randomly so no two blobs share a pattern"""
+    r = random.Random(seed); bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=2, location=keys[0][1])
+    o = bpy.context.object; o.data.materials.append(FIRE); FX.append(o)
+    o.rotation_euler = (r.uniform(0, 6.3), r.uniform(0, 6.3), r.uniform(0, 6.3))
+    for f, p, sz in keys:
+        o.location = p; o.scale = (sz, sz, sz * 1.35); key(o, "location", f); key(o, "scale", f)   # taller than wide: fire rises
+    for fr, hid in ((f_on - 1, True), (f_on, False), (f_off, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
+    return o
+def fire_light(keys):
+    li = bpy.data.lights.new("fireLight", "POINT"); li.color = (1.0, 0.68, 0.25); o = bpy.data.objects.new("fireLight", li)
+    scn.collection.objects.link(o); FX.append(o)
+    for f, p, e in keys: o.location = p; li.energy = e; key(o, "location", f); li.keyframe_insert("energy", frame=f)
+def walk_cycle(who, f0, f1, y0, y1, step=12, x=0.0):
+    """a calm, unhurried walk (Ren through the fire): small stride, arms loose, upright"""
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / max(1, f1 - f0); ph = math.pi * (f - f0) / step; s = math.sin(ph); a = 18 * s
+        set_pose(who, {"hips": (-a, a), "L": (-12 * s, -6), "R": (-30 + 8 * s, 8), "lean": 3, "head": (-6, 0, 0)}, f)
+        place(who, f, xy=(x, y0 + (y1 - y0) * t), yaw=YAW0[who], z=-U * (1 - math.cos(math.radians(a))) + 0.01 * abs(math.cos(ph)))
+
+# ------------------------------------------------------------------ after the hit (royals script): "A tiny cut on his cheek." "Aldric got
+# up shaking, his face bright red."
+def head_mesh(who): return next(c for c in PV[who]["headpivot"].children if c.type == "MESH" and c.name.startswith("head"))
+def make_cut():
+    hd = head_mesh("aldric"); bb = [V(v) for v in hd.bound_box]
+    lo = V((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb))); hi = V((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+    sz = hi - lo; mid = (lo + hi) / 2; cm = W.mat("cut", (0.62, 0.02, 0.03), rough=0.4)
+    o = W.box("cheekCut", (0.3 * sz.x, 0.03 * sz.y, 0.012 * sz.z), (mid.x + 0.24 * sz.x, lo.y + 0.11 * sz.y, mid.z - 0.08 * sz.z), cm, rot=(0, rad(18), 0), bevel=0)
+    o.parent = hd; o.hide_render = True; return o
+CUT = make_cut()
+def red_face(f_from, f_to):
+    """Aldric's skin goes red with fury; keyed on the head material's skin colour, so it stays red afterwards"""
+    mx = next(n for n in head_mesh("aldric").data.materials[0].node_tree.nodes if n.type == "MIX")
+    sk = mx.inputs[6]; c0 = list(sk.default_value); red = (0.85, 0.16, 0.12, 1)
+    sk.default_value = c0; sk.keyframe_insert("default_value", frame=f_from)
+    sk.default_value = [0.4 * a + 0.6 * b for a, b in zip(c0, red)]; sk.keyframe_insert("default_value", frame=f_to)
+def tremble(who, f0, f1, amp=0.007, seed=0):
+    """shaking with rage: tiny jitter on top of whatever the body is doing (sampled per frame, then keyed)"""
+    r = random.Random(seed); o = ACT[who]; base = []
+    for f in range(f0, f1): scn.frame_set(f); base.append(o.location.copy())
+    for f, b in zip(range(f0, f1), base):
+        o.location = b + V((r.uniform(-amp, amp), r.uniform(-amp, amp), r.uniform(0, amp))); key(o, "location", f, "LINEAR")
 
 # ------------------------------------------------------------------ camera
 cam = bpy.data.cameras.new("cam"); CO = bpy.data.objects.new("cam", cam); scn.collection.objects.link(CO); scn.camera = CO
@@ -360,6 +468,42 @@ def S_begin(f0, n):
     FACE_PLAN.setdefault(f0, {})["judge"] = "sternTalk"
 shot("begin", 18, S_begin, [(0, (-3.3, 1.7, 1.35), (-5, 0, 1.45), 40), (17, (-3.5, 1.5, 1.35), (-5, 0, 1.5), 40)],
      sounds=[("bell_pop", 4, -2), ("riser_11", 17, -2)])
+# royals script: "He threw gold fire. I walked right through it." Aldric throws a stream of real-looking gold fire; it swallows Ren
+def S_goldfire(f0, n):
+    place("aldric", f0, xy=(0, 3.6)); set_pose("aldric", "guard", f0)
+    set_pose("aldric", {"R": (-55, 10), "L": (35, -20), "lean": -6, "hips": (-22, 18), "drop": 0.05, "head": (0, 0, -8)}, f0 + 4, ip="EXPO")   # loads the throw
+    set_pose("aldric", {"R": (-40, 10), "L": (-95, -8), "lean": 16, "hips": (-35, 28), "drop": 0.1}, f0 + 7, ip="BACK")                   # and throws
+    set_pose("aldric", {"R": (-40, 10), "L": (-88, -8), "lean": 13, "hips": (-35, 28), "drop": 0.1}, f0 + n - 1)
+    place("ren", f0, xy=(0, -4.6)); idle("ren", "guard", f0, n, amt=0.4, seed=31)
+    FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="deadpan")
+    r = random.Random(30); hand = V((0.34, 3.0, 1.3)); tgt = V((0, -4.6, 0.9))
+    for k, f in enumerate(range(f0 + 7, f0 + 21)):   # a blob a frame, each crossing the yard in 9 frames, growing as it goes
+        end = tgt + V((r.uniform(-0.5, 0.5), r.uniform(-0.4, 0.5), r.uniform(-0.3, 0.5)))
+        mid = hand.lerp(end, 0.5) + V((r.uniform(-0.25, 0.25), 0, r.uniform(0, 0.35)))
+        flame(f, f0 + n, [(f, tuple(hand), 0.16), (f + 4, tuple(mid), 0.38), (f + 9, tuple(end), 0.62), (f0 + n, tuple(end + V((0, 0, 0.35))), r.uniform(0.7, 0.9))], seed=k)
+    for k in range(9):   # it lands and blooms round him
+        a_ = 2 * math.pi * k / 9; p = tgt + V((0.55 * math.cos(a_), 0.55 * math.sin(a_), r.uniform(-0.2, 0.4)))
+        flame(f0 + 15, f0 + n, [(f0 + 15, tuple(p), 0.2), (f0 + 20, tuple(p + V((0, 0, 0.2))), 0.75), (f0 + n, tuple(p + V((0, 0, 0.45))), 0.85)], seed=50 + k)
+    fire_light([(f0 + 6, tuple(hand), 0), (f0 + 8, tuple(hand), 400), (f0 + 16, tuple(tgt + V((0, 0.8, 0.4))), 1600), (f0 + n, tuple(tgt + V((0, 0.8, 0.6))), 1300)])
+shot("gold_fire", 32, S_goldfire, [(0, (1.2, 5.6, 1.6), (0, -1.5, 1.0), 30), (15, (1.1, 5.2, 1.55), (0, -2.5, 1.0), 32),
+                                   (16, (0.8, -7.6, 1.3), (0, -4.6, 1.2), 35, "cut"), (31, (0.75, -7.3, 1.3), (0, -4.6, 1.25), 35)],
+     sounds=[("whoosh_air", 6, -2), ("fire", 7, -2), ("cannon_fire", 16, -10)])
+def S_walk(f0, n):
+    # Ren walks out of the fire, unhurried; the flames part round him; his eyes glow gray; a little gray crackles on his blade
+    walk_cycle("ren", f0, f0 + n - 1, -4.6, -3.0)
+    eye_glow("ren", f0 + 6, f0 + n); aura("ren", f0, f0 + n, seed=33, n=2, reach=0.06)
+    FACE_PLAN.setdefault(f0, {})["ren"] = "deadpan"
+    r = random.Random(34)
+    for k in range(26):
+        x, y, z = r.uniform(-1.6, 1.6), r.uniform(-5.4, -3.3), r.uniform(0.3, 1.4); sz = r.uniform(0.5, 0.85)
+        keys = [(f, (x, y, z + 0.25 * (f - f0) / n), sz * r.uniform(0.9, 1.1)) for f in range(f0, f0 + n + 1, 4)]
+        if abs(x) < 0.75 and y > -4.3:   # ahead of him and in his way: the fire parts, pushed aside, dying as he gets within 0.4 m
+            fp = f0 + 1 + int(max(0, min(1, (y - 0.4 + 4.6) / 1.6)) * (n - 2))
+            keys = [kf for kf in keys if kf[0] < fp] + [(fp, (x, y, z), sz), (min(f0 + n, fp + 5), (x + math.copysign(0.6, x or 1), y, z + 0.3), 0.08)]
+        flame(f0, f0 + n, keys, seed=100 + k)
+    fire_light([(f0, (0, -4.3, 1.0), 1300), (f0 + n, (0, -4.6, 1.2), 700)])
+shot("walk_through", 44, S_walk, [(0, (0.35, -1.3, 0.85), (0, -4.2, 1.15), 32), (43, (0.3, -0.8, 0.85), (0, -3.3, 1.2), 36)],
+     sounds=[("fire", 0, -6), ("magic_shimmer", 6, -12)])
 def S_dash(f0, n):
     # the duel's push-off: a low crouch held 3 frames, a spray of snow, then a real run away from the low camera
     set_pose("aldric", "crouch", f0); set_pose("aldric", "crouch", f0 + 2, ip="EXPO")
@@ -485,6 +629,15 @@ def S_ground(f0, n):
     place("aldric", f0 + 15, xy=(0, 1.8), z=drop_of("sitUp"), fall=0); idle("aldric", "sitUp", f0 + 15, n - 15, amt=1.6, every=10, seed=8)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
 shot("ald_ground", 38, S_ground, [(0, (1.4, -0.3, 1.2), (0, 1.8, 0.55), 35), (37, (1.1, 0.1, 1.05), (0, 1.8, 0.6), 35)], sounds=[("riser_fear", 0, -14)])
+def S_cheek(f0, n):   # royals script: "A tiny cut on his cheek."
+    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.0, every=10, seed=40)
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+shot("cheek_cut", 18, S_cheek, [(0, (0.6, 1.05, 0.95), (0.05, 1.8, 0.9), 55), (17, (0.55, 1.15, 0.95), (0.05, 1.8, 0.9), 58)],
+     sounds=[("sword_shing", 0, -14)])
+def S_crowd(f0, n):   # royals script: "Nobody clapped." The gold class just stares; the camera drifts across them in silence
+    place("judge", f0); idle("judge", "stand", f0, n, amt=0.3, every=20, seed=41); FACE_PLAN.setdefault(f0, {})["judge"] = "stern"
+shot("crowd_silent", 30, S_crowd, [(0, (-1.8, -0.6, 1.4), (-7.0, 2.6, 1.2), 32), (29, (-1.9, -0.5, 1.4), (-7.0, 2.0, 1.2), 33)],   # the arc of faces, barely drifting (a pan smeared)
+     sounds=[("wind_soft", 0, -6)], blur=False)
 def S_calm(f0, n):
     # Ren holds the lunge a beat, then steps back out of it and lowers the sword, slowly
     place("ren", f0, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 5, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 18, xy=(0, -0.62))
@@ -497,13 +650,21 @@ def S_enough(f0, n):
     place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "pre", f0 + 2, ip="BACK"); set_pose("judge", "enough", f0 + 5)
     FACE_PLAN.setdefault(f0, {})["judge"] = "sternTalk"
 shot("enough", 20, S_enough, [(0, (-3.3, 1.6, 1.35), (-5, 0, 1.45), 40), (19, (-3.5, 1.4, 1.35), (-5, 0, 1.47), 40)], sounds=[("bell_pop", 5, -4)])
+FISTS = {"R": (10, 14), "L": (10, -14), "lean": 6, "hips": (-6, 6), "head": (-8, 0, 0)}   # standing, fists clenched at his sides
 def S_fury(f0, n):
-    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=2.0, every=8, seed=11); FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
-shot("ald_fury", 40, S_fury, [(0, (0.35, -0.2, 0.95), (0, 1.8, 0.85), 50), (39, (0.3, 0.35, 0.92), (0, 1.8, 0.85), 50)],
+    # royals script: "Aldric got up shaking, his face bright red. 'You'll pay for that, Gray Boy.'" He sits trembling, then
+    # gets up (the camera rises with him), stands shaking, and his face floods red
+    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); set_pose("aldric", "sitUp", f0); place("aldric", f0 + 9, xy=(0, 1.8), z=drop_of("sitUp"))
+    set_pose("aldric", "sitUp", f0 + 9); set_pose("aldric", "elbows", f0 + 15, ip="EXPO")
+    place("aldric", f0 + 22, xy=(0, 1.8), ip="BACK"); set_pose("aldric", FISTS, f0 + 22, ip="BACK"); set_pose("aldric", FISTS, f0 + n - 1)
+    tremble("aldric", f0, f0 + n, amp=0.008, seed=11); red_face(f0 + 4, f0 + 20)
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+shot("ald_fury", 40, S_fury, [(0, (0.35, -0.2, 0.95), (0, 1.8, 0.85), 50), (9, (0.35, -0.15, 0.95), (0, 1.8, 0.85), 50),
+                              (22, (0.32, 0.1, 1.3), (0, 1.8, 1.32), 50), (39, (0.3, 0.35, 1.3), (0, 1.8, 1.32), 50)],
      impact=[(0, 2, "redInk")], sounds=[("riser_11", 0, 0), ("cannon_fire", 0, -6)])
 def S_end(f0, n):
     place("ren", f0, xy=(0, -0.62)); idle("ren", "lower", f0, n, amt=0.5, every=16, seed=12)
-    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.2, every=10, seed=13)
+    place("aldric", f0, xy=(0, 1.8)); set_pose("aldric", FISTS, f0); set_pose("aldric", FISTS, f0 + n - 1); tremble("aldric", f0, f0 + n, amp=0.006, seed=13)   # on his feet now, still shaking, staring at Ren
     place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=18, seed=14)
     FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown", judge="stern")
 shot("end_wide", 36, S_end, [(0, (9, -7, 4.2), (0, 0.4, 0.5), 35), (35, (10.5, -8.2, 5.0), (0, 0.4, 0.5), 35)], sounds=[("wind_soft", 0, -8)])
@@ -553,13 +714,15 @@ def show(keys):
 FR = os.path.join(OUT, "frames"); os.makedirs(FR, exist_ok=True)
 ASSEMBLE = os.environ.get("FT_ASSEMBLE") == "1"   # skip rendering: only put the frames already in <out>/frames together
 W.setup(SCALE, CO, res=(1080, 1920), samples=16); scn.render.use_motion_blur = True
+if hasattr(scn.eevee, "volumetric_tile_size"): scn.eevee.volumetric_tile_size = "4"   # finer volume grid: the gold fire's detail
 if hasattr(scn.render, "motion_blur_shutter"): scn.render.motion_blur_shutter = 0.5
 scn.render.image_settings.file_format = "JPEG"; scn.render.image_settings.quality = 92
 if os.environ.get("FT_CYCLES") == "1":   # cloud checks only (no GPU there, EEVEE renders black): Cycles on the CPU
     scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"; scn.cycles.samples = 12; scn.cycles.use_denoising = True
 WHO = {"ald_close": ["aldric"], "ren_close": ["ren"], "sky": [], "standoff": ["ren", "aldric", "judge"], "begin": ["judge"],
        "dash": ["aldric"], "run_track": ["ren", "aldric"], "ald_shout": ["aldric"], "ren_stare": ["ren"], "eye_lock": ["ren", "aldric"], "clash": ["ren", "aldric"], "ren_hits": ["ren", "aldric"], "sword_spin": [], "ald_falls": ["aldric"],
-       "sword_lands": ["aldric"], "ald_ground": ["aldric"], "ren_calm": ["ren", "aldric"], "enough": ["judge"], "ald_fury": ["aldric"],
+       "sword_lands": ["aldric"], "ald_ground": ["aldric"], "ren_calm": ["ren", "aldric"], "enough": ["judge"], "ald_fury": ["aldric"], "gold_fire": ["aldric", "ren"], "walk_through": ["ren"],
+       "cheek_cut": ["aldric"], "crowd_silent": ["judge"],
        "end_wide": ["ren", "aldric", "judge"]}
 for i, s in enumerate(SHOTS):
     f0, n = OFFS[i], s["n"]
@@ -572,6 +735,7 @@ for i, s in enumerate(SHOTS):
         vis = k in WHO[s["id"]] and not (k == "aldric" and i > IDX["ren_hits"])
         for o in [SWORD[k]] + list(SWORD[k].children): o.hide_render = not vis; o.keyframe_insert("hide_render", frame=f0)
     for o in [FLY] + list(FLY.children): o.hide_render = True; o.keyframe_insert("hide_render", frame=f0)
+    CUT.hide_render = i <= IDX["ren_hits"]; CUT.keyframe_insert("hide_render", frame=f0)   # the cheek cut is there from the hit on
     FACE_PLAN.setdefault(f0, {}).update({k: "neutralTalk" for k in ACT if k not in FACE_PLAN.get(f0, {})})
     s["setup"](f0, n)
     cams_with_cuts(f0, s["cams"])
