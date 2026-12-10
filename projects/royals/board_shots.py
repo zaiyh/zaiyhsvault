@@ -131,7 +131,34 @@ SHOTS = [
     ("They never told us whose light it was.", "palace_wide", "the cracked crystal, last light"),
 ]
 
-def image_for(view, cache):
+# per shot: the cast's face (or (pose, face)) in that set, "+key" adds someone (x, y, z, yaw, pose, face), "-key" hides
+# them (scripts/blender/royals_board.py). Faces follow the line; Ren's own face has crying and rage variants only.
+STAGING = {
+    1: {"ren": "thinking"}, 4: {"ren": ("reachForward", "surprised")}, 5: {"aldric": "smug", "headmaster": "stern"},
+    13: {"ren": ("walk", "neutralTalk")}, 14: {"ren": "deadpan"}, 15: {"aldric": "smug", "ren": "neutralTalk"},
+    16: {"aldric": ("reachForward", "cheeky")}, 17: {"aldric": ("pointSide", "smug"), "ren": "gloomy"},
+    18: {"ren": "gloomy"}, 19: {"ren": "gloomy", "mom": "sick"}, 21: {"mom": ("sitTalk", "touched"), "ren": "neutralTalk"},
+    22: {"mom": ("sitTalk", "hopeful")}, 23: {"mom": "touched"}, 24: {"mom": ("sitTalk", "stern")},
+    25: {"ren": ("sitFloor", "deadpan"), "aldric": ("pointSide", "laugh")}, 33: {"ren": "determined", "aldric": "hollowShock"},
+    37: {"ren": "grin", "aldric": "fuming"}, 39: {"ren": ("pointUp", "triumphant")}, 40: {"ren": ("walk", "grin")},
+    41: {"mom": ("sit", "sick")}, 42: {"aldric": ("powerUp", "smug"), "-ren": None}, 43: {"mom": ("sitTalk", "sick"), "ren": "worried"},
+    44: {"mom": ("sitTalk", "holdingTears")}, 45: {"-ren": None}, 46: {"-ren": None},
+    47: {"lina": ("wave", "bigHappy"), "ren": "dotSmile"}, 48: {"lina": ("presentPlate", "dotSmile")}, 49: {"lina": "thinking"},
+    50: {"lina": ("handOver", "grin"), "ren": "grin"}, 51: {"lina": "laugh", "ren": "cheeky"}, 52: {"lina": "laugh", "ren": "grin"},
+    54: {"lina": ("reachForward", "surprised")}, 55: {"lina": ("reachForward", "starstruck"), "ren": ("pointSide", "excited")},
+    56: {"lina": ("wave", "excited")}, 57: {"lina": ("handOver", "touched"), "ren": ("stand", "touched")}, 58: {"lina": "dotSmile", "ren": "relieved"},
+    59: {"-lina": None, "ren": "confused"}, 61: {"lina": "nervous"}, 62: {"ren": "shocked", "aldric": "smug"}, 64: {"lina": "terrified"},
+    65: {"lina": "laugh", "ren": "grin"}, 66: {"-lina": None}, 67: {"-lina": None},
+    68: {"-headmaster": None, "-aldric": None, "+headmaster": (1.6, -3.0, 0.0, -30, "talkHands", "sternTalk"), "ren": "worried"},
+    69: {"ren": "gloomy"}, 70: {"ren": "blank"}, 73: {"ren": "hopeful"},
+    78: {"ren": ("kneelReach", "surprised")}, 83: {"ren": ("kneelDespair", "hollowShock")}, 87: {"mom": "sick"},
+    88: {"lina": "dotSmile", "ren": "relieved"}, 89: {"lina": ("reachForward", "excited")}, 90: {"ren": ("reachForward", "determined")},
+    91: {"ren": ("kneelDespair", "crying")}, 107: {"-ren": None, "aldric": "terrified", "headmaster": "hollowShock"},
+}
+
+def image_for(view, cache, n=None):
+    staged = os.path.join(ROOT, "out", "royals_board", f"{n:03d}.png") if n else ""
+    if staged and os.path.exists(staged): return staged    # the shot staged in Blender (royals_board.py)
     if view.startswith("fight@"):
         t = view[6:]; out = os.path.join(cache, f"fight_{t}.png")
         if not os.path.exists(out):
@@ -163,7 +190,7 @@ def main():
     lines = ["# royals beats (rough board, timed to the sped-up voice-over)", "", "| # | Start | Length | Line | View | To stage |", "|---|---|---|---|---|---|"]
     missing = []
     for i, (words, view, note) in enumerate(SHOTS):
-        p = image_for(view, cache)
+        p = image_for(view, cache, i + 1)
         if os.path.exists(p): im = Image.open(p).convert("RGB")
         else: im = Image.new("RGB", (W_, H_), "#422"); missing.append(view)
         im = im.resize((W_, int(im.height * W_ / im.width)))

@@ -1,0 +1,732 @@
+[
+{
+"t": 0.0,
+"type": "wind_soft",
+"dur": 3.127,
+"gain": -18
+},
+{
+"t": 2.377,
+"type": "riser",
+"gain": -2
+},
+{
+"t": 3.127,
+"type": "room_tone",
+"dur": 1.09,
+"gain": -18
+},
+{
+"t": 4.317,
+"type": "crystal_crack",
+"gain": 0
+},
+{
+"t": 4.317,
+"type": "telescope_clang",
+"gain": -4
+},
+{
+"t": 5.357,
+"type": "magic_shimmer",
+"gain": -6
+},
+{
+"t": 7.26,
+"type": "school_hall",
+"dur": 5.117,
+"gain": -20
+},
+{
+"t": 7.26,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 8.733,
+"type": "pop_soft",
+"gain": 0
+},
+{
+"t": 9.483,
+"type": "riser_fear",
+"gain": -4
+},
+{
+"t": 9.677,
+"type": "warrior_risers/riser_05",
+"gain": 0
+},
+{
+"t": 9.917,
+"type": "click",
+"gain": 0
+},
+{
+"t": 11.047,
+"type": "camera_shutter",
+"gain": 0
+},
+{
+"t": 12.377,
+"type": "room_tone",
+"dur": 5.19,
+"gain": -18
+},
+{
+"t": 12.377,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 13.293,
+"type": "pop_c",
+"gain": 0
+},
+{
+"t": 15.29,
+"type": "pop_soft_in",
+"gain": -4
+},
+{
+"t": 16.633,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 17.567,
+"type": "school_hall",
+"dur": 4.683,
+"gain": -20
+},
+{
+"t": 17.567,
+"type": "pop_b",
+"gain": 0
+},
+{
+"t": 19.26,
+"type": "whoosh_quick",
+"gain": 0
+},
+{
+"t": 20.43,
+"type": "pop_soft",
+"gain": 0
+},
+{
+"t": 21.213,
+"type": "pop_c",
+"gain": 0
+},
+{
+"t": 22.25,
+"type": "wind_soft",
+"dur": 9.03,
+"gain": -18
+},
+{
+"t": 22.25,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 24.363,
+"type": "pop_soft",
+"gain": 0
+},
+{
+"t": 25.307,
+"type": "bell_pop",
+"gain": -4
+},
+{
+"t": 29.597,
+"type": "heartbeat",
+"gain": -2
+},
+{
+"t": 31.28,
+"type": "school_hall",
+"dur": 11.087,
+"gain": -22
+},
+{
+"t": 31.28,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 33.657,
+"type": "bed",
+"level": -99,
+"fade": 0.15
+},
+{
+"t": 33.857,
+"type": "crowd_gasp",
+"gain": -4
+},
+{
+"t": 35.347,
+"type": "sword_shing",
+"gain": 0
+},
+{
+"t": 36.34,
+"type": "warrior_risers/riser_09",
+"gain": 0
+},
+{
+"t": 36.437,
+"type": "whoosh_quick",
+"gain": 0
+},
+{
+"t": 37.71,
+"type": "fire_whoosh",
+"gain": 0
+},
+{
+"t": 37.81,
+"type": "thunder",
+"gain": -14
+},
+{
+"t": 38.14,
+"type": "warrior_risers/riser_14",
+"gain": 0
+},
+{
+"t": 38.803,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 39.003,
+"type": "magic_shimmer",
+"gain": -8
+},
+{
+"t": 39.8,
+"type": "telescope_clang",
+"gain": 0
+},
+{
+"t": 39.8,
+"type": "cannon_fire",
+"gain": -4
+},
+{
+"t": 41.29,
+"type": "pop_soft",
+"gain": -6
+},
+{
+"t": 43.163,
+"type": "school_hall",
+"dur": 10.184,
+"gain": -22
+},
+{
+"t": 43.163,
+"type": "whoosh_quick",
+"gain": 0
+},
+{
+"t": 45.037,
+"type": "sword_shing",
+"gain": -6
+},
+{
+"t": 46.203,
+"type": "heartbeat",
+"gain": -4
+},
+{
+"t": 47.733,
+"type": "bed",
+"level": 0,
+"fade": 0.6
+},
+{
+"t": 49.417,
+"type": "riser_burst",
+"gain": -2
+},
+{
+"t": 53.347,
+"type": "room_tone",
+"dur": 1.37,
+"gain": -18
+},
+{
+"t": 53.347,
+"type": "pop_b",
+"gain": 0
+},
+{
+"t": 54.717,
+"type": "wind_soft",
+"dur": 11.956,
+"gain": -18
+},
+{
+"t": 54.717,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 54.717,
+"type": "bed",
+"level": -10,
+"fade": 0.8
+},
+{
+"t": 57.007,
+"type": "riser_fear",
+"gain": -4
+},
+{
+"t": 58.777,
+"type": "cough",
+"gain": -2
+},
+{
+"t": 62.267,
+"type": "fire_whoosh",
+"gain": -6
+},
+{
+"t": 66.673,
+"type": "school_hall",
+"dur": 9.067,
+"gain": -20
+},
+{
+"t": 66.673,
+"type": "bed",
+"level": 0,
+"fade": 1.0
+},
+{
+"t": 66.673,
+"type": "bell_pop",
+"gain": 0
+},
+{
+"t": 67.563,
+"type": "pop_soft_in",
+"gain": 0
+},
+{
+"t": 68.787,
+"type": "pop_c",
+"gain": 0
+},
+{
+"t": 70.103,
+"type": "pop_soft",
+"gain": 0
+},
+{
+"t": 71.78,
+"type": "kids_laugh",
+"gain": -10
+},
+{
+"t": 75.74,
+"type": "wind_soft",
+"dur": 9.603,
+"gain": -18
+},
+{
+"t": 75.74,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 77.483,
+"type": "magic_shimmer",
+"gain": 0
+},
+{
+"t": 78.85,
+"type": "pop_b",
+"gain": 0
+},
+{
+"t": 79.83,
+"type": "wings_flutter",
+"gain": 0
+},
+{
+"t": 80.03,
+"type": "kids_laugh",
+"gain": -8
+},
+{
+"t": 81.733,
+"type": "pop_soft_in",
+"gain": 0
+},
+{
+"t": 82.847,
+"type": "riser_fear",
+"gain": -2
+},
+{
+"t": 83.133,
+"type": "loading_soft",
+"gain": -6
+},
+{
+"t": 85.343,
+"type": "wind_soft",
+"dur": 14.12,
+"gain": -18
+},
+{
+"t": 85.343,
+"type": "click",
+"gain": 0
+},
+{
+"t": 87.153,
+"type": "camera_shutter",
+"gain": 0
+},
+{
+"t": 87.937,
+"type": "pop_c",
+"gain": 0
+},
+{
+"t": 89.253,
+"type": "bed",
+"level": -12,
+"fade": 1.0
+},
+{
+"t": 89.997,
+"type": "wood_collapse",
+"gain": 0
+},
+{
+"t": 89.997,
+"type": "thunder",
+"gain": -6
+},
+{
+"t": 89.997,
+"type": "bed",
+"level": -99,
+"fade": 0.1
+},
+{
+"t": 90.097,
+"type": "thud_pile",
+"gain": 0
+},
+{
+"t": 94.357,
+"type": "pop_soft",
+"gain": -6
+},
+{
+"t": 95.66,
+"type": "magic_shimmer",
+"gain": -6
+},
+{
+"t": 96.363,
+"type": "click",
+"gain": 0
+},
+{
+"t": 97.64,
+"type": "whoosh_quick",
+"gain": 0
+},
+{
+"t": 99.463,
+"type": "room_tone",
+"dur": 6.42,
+"gain": -20
+},
+{
+"t": 99.463,
+"type": "clock_tick",
+"gain": -6
+},
+{
+"t": 102.693,
+"type": "bed",
+"level": -6,
+"fade": 1.0
+},
+{
+"t": 102.693,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 104.477,
+"type": "fire",
+"dur": 3.826,
+"gain": -12
+},
+{
+"t": 104.477,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 105.883,
+"type": "bed",
+"level": -14,
+"fade": 0.5
+},
+{
+"t": 105.883,
+"type": "fire_whoosh",
+"gain": 0
+},
+{
+"t": 106.76,
+"type": "telescope_clang",
+"gain": -4
+},
+{
+"t": 107.087,
+"type": "riser_fear",
+"gain": -4
+},
+{
+"t": 108.303,
+"type": "fire",
+"dur": 18.384,
+"gain": -10
+},
+{
+"t": 108.303,
+"type": "splat",
+"gain": 0
+},
+{
+"t": 109.313,
+"type": "heartbeat",
+"gain": 0
+},
+{
+"t": 110.39,
+"type": "magic_shimmer",
+"gain": 0
+},
+{
+"t": 112.997,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 116.88,
+"type": "bed",
+"level": -99,
+"fade": 0.1
+},
+{
+"t": 116.88,
+"type": "camera_shutter",
+"gain": 0
+},
+{
+"t": 118.433,
+"type": "pop_soft",
+"gain": -6
+},
+{
+"t": 119.363,
+"type": "warrior_risers/riser_07",
+"gain": 0
+},
+{
+"t": 120.6,
+"type": "pop_c",
+"gain": -6
+},
+{
+"t": 121.783,
+"type": "pop_soft",
+"gain": -6
+},
+{
+"t": 122.767,
+"type": "pop_b",
+"gain": -6
+},
+{
+"t": 124.963,
+"type": "crystal_crack",
+"gain": 0
+},
+{
+"t": 124.963,
+"type": "telescope_clang",
+"gain": -6
+},
+{
+"t": 126.687,
+"type": "fire",
+"dur": 8.773,
+"gain": -12
+},
+{
+"t": 126.687,
+"type": "electric_crackle",
+"dur": 8.773,
+"gain": -14
+},
+{
+"t": 127.217,
+"type": "heartbeat",
+"gain": 0
+},
+{
+"t": 127.767,
+"type": "heartbeat",
+"gain": -3
+},
+{
+"t": 130.827,
+"type": "whoosh_air",
+"gain": 0
+},
+{
+"t": 130.993,
+"type": "riser_burst",
+"gain": 0
+},
+{
+"t": 131.81,
+"type": "crystal_crack",
+"gain": 0
+},
+{
+"t": 131.86,
+"type": "metal_clatter",
+"gain": -4
+},
+{
+"t": 133.193,
+"type": "cannon_fire",
+"gain": 0
+},
+{
+"t": 133.193,
+"type": "thunder",
+"gain": -4
+},
+{
+"t": 133.193,
+"type": "boom_deep",
+"gain": -4
+},
+{
+"t": 134.017,
+"type": "magic_shimmer",
+"gain": 0
+},
+{
+"t": 134.467,
+"type": "magic_shimmer",
+"gain": -3
+},
+{
+"t": 134.917,
+"type": "magic_shimmer",
+"gain": -1
+},
+{
+"t": 135.76,
+"type": "hiss",
+"gain": -4
+},
+{
+"t": 136.883,
+"type": "wind_soft",
+"dur": 11.707,
+"gain": -20
+},
+{
+"t": 136.883,
+"type": "bed",
+"level": -4,
+"fade": 2.0
+},
+{
+"t": 136.883,
+"type": "transition",
+"gain": 0
+},
+{
+"t": 141.29,
+"type": "warrior_risers/riser_11",
+"gain": -2
+},
+{
+"t": 142.12,
+"type": "boom_deep",
+"gain": 0
+},
+{
+"t": 142.12,
+"type": "cannon_fire",
+"gain": -8
+},
+{
+"t": 142.31,
+"type": "warrior_risers/riser_11",
+"gain": -2
+},
+{
+"t": 143.14,
+"type": "boom_deep",
+"gain": 0
+},
+{
+"t": 143.14,
+"type": "cannon_fire",
+"gain": -8
+},
+{
+"t": 143.25,
+"type": "warrior_risers/riser_11",
+"gain": -2
+},
+{
+"t": 144.08,
+"type": "boom_deep",
+"gain": 0
+},
+{
+"t": 144.08,
+"type": "cannon_fire",
+"gain": -8
+},
+{
+"t": 144.18,
+"type": "thunder",
+"gain": -6
+},
+{
+"t": 145.373,
+"type": "bed",
+"level": 0,
+"fade": 1.0
+},
+{
+"t": 147.417,
+"type": "magic_shimmer",
+"gain": -6
+}
+]
