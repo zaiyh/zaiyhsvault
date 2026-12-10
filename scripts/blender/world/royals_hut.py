@@ -266,7 +266,9 @@ if __name__ == "__main__":
                  "back":  ((RENP[0] + 0.55, RENP[1] - 2.6, 1.05), (HX - 0.1, HY - 0.5, 1.6), 30, 0),
                  "ren":   ((RENP[0] + 0.85, RENP[1] + 1.25, 1.12), (RENP[0], RENP[1] - 0.05, 1.06), 55, 2.4),
                  "cake":  ((CAKE[0] + 0.85, CAKE[1] - 0.8, 0.8), (CAKE[0] + 0.02, CAKE[1] + 0.02, 0.03), 32, 1.3),
-                 "gate":  ((GATE[0] - 2.6, GATE[1] - 1.3, 1.2), (GATE[0] + 0.6, GATE[1] + 1.0, 0.9), 26, 0)}
+                 "gate":  ((GATE[0] - 2.6, GATE[1] - 1.3, 1.2), (GATE[0] + 0.6, GATE[1] + 1.0, 0.9), 26, 0),
+                 "far":   ((HX + 6.5, FY - 18.0, 5.0), (HX - 0.4, HY, 2.2), 26, 0),     # well back and up: the whole hut burning (moved angles landed inside the flame cards)
+                 "side":  ((HX - 10.0, FY - 6.0, 1.8), (HX, HY, 2.2), 24, 0)}           # from the lane at the side
     else:
         VIEWS = {"wide":   ((HX + 4.2, FY - 9.0, 3.2), (HX - 0.6, HY + 0.4, 1.4), 20, 0),
                  "inside": ((HX + 2.3, HY - 1.7, 1.6), (HX + 0.5, HY + 0.6, 0.9), 16, 0),

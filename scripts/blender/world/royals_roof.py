@@ -105,7 +105,8 @@ if __name__ == "__main__":
     VIEWS = {"wide":  ((X1 - 1.0, Y1 + 1.5, Z + 5.0), (X0 - 30.0, Y0 - 10.0, Z - 2.0), 18, 0),
              "two":   ((TC[0] + 2.2, TC[1] - 4.2, Z + 1.6), (TC[0] - 0.3, TC[1] + 0.1, Z + 1.35), 26, 0),
              "close": ((TC[0] + 1.0, TC[1] - 2.7, Z + 1.4), (TC[0] - 1.0, TC[1] + 0.2, Z + 1.45), 50, 2.8),
-             "tower": ((X1 - 1.0, Y1 - 1.0, Z + 2.2), (RW.BELL[0], RW.BELL[1], 30.0), 20, 0)}
+             "tower": ((X1 - 1.0, Y1 - 1.0, Z + 2.2), (RW.BELL[0], RW.BELL[1], 30.0), 20, 0),
+             "side":  ((TC[0] - 3.0, TC[1] - 3.6, Z + 1.2), (TC[0], TC[1] + 0.2, Z + 1.35), 28, 0)}   # the two of them from the front left, low, the sunset behind (shot 58; side on, a training dummy blocked them)
     base = os.path.splitext(OUT)[0]
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
