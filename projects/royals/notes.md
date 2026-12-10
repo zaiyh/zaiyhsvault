@@ -106,6 +106,10 @@ teardrop cones ("too goofy"), the roblox-vfx skill's flipbook puff fire (read as
 Run (zaiyh): Ren WALKS out of the fire (keep), but the approach to the clash is a real quick run: the old half-speed
 close-ups strode in place ("walking on air"); now full-speed runs covering ground, cameras travelling with the runners.
 Crowd shot looks down the row of faces; the student in front of the final wide removed.
+Shine pass (zaiyh: keep the fire's exact shape and look, "get rid of the grainy look", make it less plain): the streak
+noise read as wood grain, so the flames are now smooth glossy gradients (only a gentle wobble left, no dark strokes);
+added embers flying off and four-point twinkles flashing on the fire (`sparks`), and a warm glow pool on the snow
+(`ground_glow`, faint on the bright snow).
 FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
 everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
 varied looks and reactions, richer lighting and set dressing, more FX detail.

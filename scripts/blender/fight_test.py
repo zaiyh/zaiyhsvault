@@ -377,13 +377,15 @@ def fire_tex(name, mode):
         dr = nz.inputs["W"].driver_add("default_value").driver; dr.type = "SCRIPTED"; dr.expression = f"frame / {w_div}"
         L.new(cx.outputs[0], nz.inputs["Vector"]); return nz.outputs["Fac"]
     big = noise(1.0, 16.0, 1.6, 6, 4.0); fine = noise(2.5, 42.0, 2.4, 3, 6.0)   # broad strokes + fine hair streaks
-    shade = M("ADD", M("ADD", M("MULTIPLY", across, 0.85), M("MULTIPLY", M("SUBTRACT", big, 0.5), 0.45)), M("MULTIPLY", M("SUBTRACT", fine, 0.5), 0.3), clamp=True)
+    # zaiyh: "get rid of the grainy look": the streak noise read as wood grain, so only a gentle wobble of the broad noise is
+    # left (the bands still breathe and flow) and the fine streaks and dark strokes are gone: smooth, glossy core-to-rim
+    shade = M("ADD", M("MULTIPLY", across, 0.9), M("MULTIPLY", M("SUBTRACT", big, 0.5), 0.12), clamp=True)
     cr = N.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
     el[0].color = (1.0, 0.95, 0.45, 1); el[1].position = 0.97; el[1].color = (0.85, 0.05, 0.0, 0)
     for pos, c in ((0.2, (1.0, 0.72, 0.04, 1)), (0.5, (1.0, 0.36, 0.0, 1)), (0.78, (0.9, 0.1, 0.0, 1)), (0.86, (0.85, 0.06, 0.0, 0.85))): el.new(pos).color = c
     L.new(shade, cr.inputs["Fac"])
     # shadows: dark red-brown strokes where the fine streaks dip, only away from the hot core (depth, like inked anime fire)
-    dark = M("MULTIPLY", M("MULTIPLY", M("SUBTRACT", 0.42, fine), 5.0, clamp=True), M("MULTIPLY", M("SUBTRACT", shade, 0.28), 4.0, clamp=True))
+    dark = M("MULTIPLY", fine, 0.0)   # shadow strokes off (part of the grain zaiyh disliked)
     mxc = N.new("ShaderNodeMix"); mxc.data_type = "RGBA"; mxc.inputs[7].default_value = (0.28, 0.03, 0.0, 1)
     L.new(dark, mxc.inputs[0]); L.new(cr.outputs["Color"], mxc.inputs[6])
     em = N.new("ShaderNodeEmission"); L.new(mxc.outputs[2], em.inputs["Color"])
@@ -476,6 +478,51 @@ def aura_glow(keys, f_on, f_off):
     for f in range(f_on, f_off + 1, 2):
         p, sz = _path(keys, f); fwd = _cam_fwd(f, p); g.location = p - fwd * 0.2; g.scale = (sz, sz, sz)
         g.rotation_euler = (0, 0, math.atan2(fwd.x, -fwd.y)); key(g, "location", f, "CONSTANT"); key(g, "scale", f, "CONSTANT"); key(g, "rotation_euler", f, "CONSTANT")
+# zaiyh (2026-12-09): keep the fire's exact shape and look, but make it shinier and less plain: embers fly off it, four-point
+# anime twinkles flash on it, and it throws a warm pool of glow on the snow
+def _emit_mat(name, col, strength):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+    N.remove(N["Principled BSDF"]); em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = col + (1,)
+    em.inputs["Strength"].default_value = strength; L.new(em.outputs[0], N["Material Output"].inputs["Surface"]); return m
+def star_mesh(name, inner, mat):
+    """a flat four-point sparkle (local XZ): long points on the axes, pinched waist"""
+    bm = bmesh.new(); c = bm.verts.new((0, 0, 0)); ring = []
+    for k in range(8):
+        a = math.pi * k / 4; rr = 1.0 if k % 2 == 0 else inner; ring.append(bm.verts.new((rr * math.cos(a), 0, rr * math.sin(a))))
+    for k in range(8): bm.faces.new((c, ring[k], ring[(k + 1) % 8]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat); return me
+EMBER = star_mesh("ember", 0.45, _emit_mat("emberHot", (1.0, 0.72, 0.25), 9.0))      # chunky little ember, blooms
+TWINKLE = star_mesh("twinkle", 0.12, _emit_mat("twinkleWhite", (1.0, 0.95, 0.75), 14.0))   # thin cross sparkle
+def sparks(keys, f_on, f_off, seed=0, rate=2, twinkles=0.35):
+    """embers thrown off a fire, keys = [(frame, centre, radius)]: rate a frame, each flies out and up, slows, shrinks and
+    dies in 8-16 frames (on 2s); some are twinkles instead, a bright cross that flashes in place for 4 frames"""
+    r = random.Random(seed)
+    for f in range(f_on, f_off):
+        for _ in range(rate):
+            c, rad = _path(keys, f); d = V((r.gauss(0, 1), r.gauss(0, 1), abs(r.gauss(0, 1)) * 0.6)).normalized()
+            tw = r.random() < twinkles; life = 4 if tw else r.randint(8, 16)
+            o = bpy.data.objects.new("spark", TWINKLE if tw else EMBER); scn.collection.objects.link(o); FX.append(o); _shown(o, f, min(f + life, f_off + 6))
+            p0 = c + d * rad * r.uniform(0.5, 0.9); v = d * rad * r.uniform(0.05, 0.1) + V((0, 0, rad * r.uniform(0.02, 0.05)))
+            s0 = max(0.05, rad * (r.uniform(0.16, 0.24) if tw else r.uniform(0.07, 0.11))); roll = r.uniform(0, 0.8)   # smaller vanished in the wide
+            for g in range(0, life + 1, 2):
+                t = g / life; fr = f + g
+                o.location = p0 + v * (g - 0.35 * g * g / life); k = s0 * ((math.sin(math.pi * t) * 1.3) if tw else (1 - t * 0.8))
+                fwd = _cam_fwd(fr, o.location); o.scale = (k, k, k); o.rotation_euler = (0, roll, math.atan2(fwd.x, -fwd.y))
+                for path in ("location", "scale", "rotation_euler"): key(o, path, fr, "CONSTANT")
+def ground_glow(keys, f_on, f_off):
+    """the warm pool of light the fire throws on the snow: a flat disc, keys = [(frame, (x, y), radius)]"""
+    m = bpy.data.materials.new("groundGlow"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+    N.remove(N["Principled BSDF"]); M = lambda op, a, b=None, clamp=False: _math(N, L, op, a, b, clamp)
+    tc = N.new("ShaderNodeTexCoord"); vl = N.new("ShaderNodeVectorMath"); vl.operation = "LENGTH"; L.new(tc.outputs["Object"], vl.inputs[0])
+    a = M("MULTIPLY", M("POWER", M("SUBTRACT", 1.0, vl.outputs["Value"], clamp=True), 1.8), 0.55)
+    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.5, 0.12, 1); em.inputs["Strength"].default_value = 1.6
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+    L.new(a, mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N["Material Output"].inputs["Surface"])
+    bpy.ops.mesh.primitive_circle_add(vertices=32, radius=1.0, fill_type="NGON"); o = bpy.context.object; o.data.materials.append(m)
+    FX.append(o); _shown(o, f_on, f_off)
+    for f in range(f_on, f_off + 1, 2):
+        p, rad = _path([(fk, (x, y, 0.02), rk) for fk, (x, y), rk in keys], f); o.location = p; o.scale = (rad, rad, 1)
+        key(o, "location", f, "CONSTANT"); key(o, "scale", f, "CONSTANT")
 def fireball(keys, f_on, f_off, seed=0, n=16):
     """a big ball of fire, keys = [(frame, centre, radius)]: n cel flames spread over a sphere round the centre (they face the
     camera, so the ball reads round with a jagged flaming edge), a hot core of bigger flames, and one big glow behind it all"""
@@ -488,6 +535,8 @@ def fireball(keys, f_on, f_off, seed=0, n=16):
         s = r.uniform(1.15, 1.4) if core else r.uniform(0.75, 1.0)
         flame(f_on, f_off, [(f, tuple(V(c) + d * rad - V((0, 0, 0.45 * rad * s))), rad * s) for f, c, rad in keys], seed=seed * 100 + k)
     aura_glow([(f, tuple(V(c) - V((0, 0, 1.0 * rad))), rad * 2.6) for f, c, rad in keys], f_on, f_off)
+    sparks(keys, f_on, f_off, seed=seed + 7, rate=3)
+    ground_glow([(f, (c[0], c[1]), rad * 2.2) for f, c, rad in keys], f_on, f_off)
 def swirl(keys, f_on, f_off, seed=0, n=3):
     """glowing ribbons spiralling round the fire: keys = [(frame, centre, radius)]; each ribbon spins (on 2s), tilted"""
     r = random.Random(seed)
@@ -611,6 +660,8 @@ def S_walk(f0, n):
         a_ = 2 * math.pi * k / 9 + r.uniform(-0.2, 0.2); p = (0.9 * math.cos(a_), -4.6 + 0.9 * math.sin(a_), 0.1); sz = r.uniform(0.35, 0.5)
         flame(f0, f0 + n, [(f0, p, sz), (f0 + n // 2, p, sz * 0.75), (f0 + n, p, 0.1)], seed=100 + k)
     aura_glow([(f0, (0, -4.6, 0.25), 2.6), (f0 + n, (0, -4.0, 0.25), 1.6)], f0, f0 + n)
+    sparks([(f0, (0, -4.6, 0.5), 0.9), (f0 + n, (0, -4.3, 0.4), 0.8)], f0, f0 + n, seed=37, rate=2)   # embers keep drifting off the aura
+    ground_glow([(f0, (0, -4.6), 2.0), (f0 + n, (0, -4.4), 1.4)], f0, f0 + n)
     swirl([(f0, (0, -4.6, 0.1), 1.0), (f0 + n, (0, -4.6, 0.3), 1.3)], f0, f0 + n, seed=36, n=3)   # the swirl keeps turning where he stood
     fire_light([(f0, (0, -4.3, 1.0), 1300), (f0 + n, (0, -4.6, 1.2), 700)])
 shot("walk_through", 44, S_walk, [(0, (0.35, -1.3, 0.85), (0, -4.2, 1.15), 32), (43, (0.3, -0.8, 0.85), (0, -3.3, 1.2), 36)],

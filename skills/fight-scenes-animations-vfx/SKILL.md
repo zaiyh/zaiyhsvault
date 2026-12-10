@@ -57,7 +57,8 @@ Copy the technique and timing, never the characters or designs.
   rim, orange body, yellow core layers, two drawings swapping on 2s, facing the camera EVERY frame or cuts show slivers)
   plus glowing spiral ribbons spinning round the fire (`ribbon_mesh`/`swirl`). Texture (`fire_tex`): a yellow core line
   that blooms, through gold and orange to a red edge fading out, with churning brush-stroke streaks along the ribbon / up
-  the flame, flowing (the pattern streams up / along with frame), dark red shadow strokes for depth. Keep emission low
+  the flame, flowing (the pattern streams up / along with frame). Keep it SMOOTH: streak noise and dark strokes read as
+  wood grain ("grainy", zaiyh). Shine comes from embers and four-point twinkles (`sparks`), not texture. Keep emission low
   (~0.9 at the edge, ~3.5 at the core): higher washes everything to cream under AgX. A thrown fire attack is a BIG BALL
   (`fireball`: cel flames over a sphere + core + gold glow) that swallows the target; after it, leave only the aura
   (ribbons, `aura_glow`, small flames burning down). Rejected: volume fire (washes out on snow), solid teardrop cones
