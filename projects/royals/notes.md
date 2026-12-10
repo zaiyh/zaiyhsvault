@@ -232,3 +232,4 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - Crashes go 150 ms after the word they follow (make_sounds.on); the ring split cracks on "split".
 - 18:41 take (v3) replaces it: same checks pass, cleaner (noise 35 dB under the speech vs 31). Now audio/narration_elevenlabs.mp3; the 18:35 take is kept as *_v2.
 - zaiyh: "don't make it as fast": now speed_up_voice ... 1.35 0.27 0.3 1.15 (243 wpm, was 272; mix 2:51, under 3:00). Studio pace target in voice_check stays 270 but royals uses 243.
+- zaiyh: "as slow as it can go without trimming the script, remove any pitch alters": speed_up_voice ... 1.29 0.27 0.3 1.1 -> 232 wpm, mix 2:58.5 (the 3:00 limit). The stretch is tempo only (rubberband pitch=1, no formant setting, no de-esser). voice_check's 270 wpm pace WARN is expected for royals.

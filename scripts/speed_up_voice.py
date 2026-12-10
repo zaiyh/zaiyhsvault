@@ -33,9 +33,9 @@ for c0,c1 in cuts:
 pieces.append(a[pos:]); o=np.concatenate(pieces)
 tmp=out+".tmp.wav"
 # clean-up (zaiyh 2026-12-10, "fix the imperfections"): adeclick removes mouth clicks/pops, highpass cuts rumble below 70 Hz,
-# rubberband stretches with formants kept and crisp transients (atempo at 1.5x warbled and smeared consonants), deesser tames
+# rubberband stretches with formants kept and crisp transients (atempo at 1.5x warbled and smeared consonants), (no de-esser, no formant setting: zaiyh 2026-12-10 "remove any pitch alters"; pitch=1 is explicit, the voice keeps its own pitch and tone) deesser was removed; it tamed
 # the hiss the speed-up brings out; volume -4 dB first so a loud take cannot clip after the stretch (the mixer sets the level). Same tempo, so the timings (and words.json) are unchanged.
-AF="volume=-4dB,adeclick=w=55:o=75,highpass=f=70,rubberband=tempo={speed}:transients=crisp:detector=compound:phase=laminar:window=standard:formant=preserved:pitchq=quality,deesser=i=0.35,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
+AF="volume=-4dB,adeclick=w=55:o=75,highpass=f=70,rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
 # the last sentence plays slower (zaiyh's royals ending: at 1.5x "light it" ran together into "like it"): split in the pause
 # before it, stretch each part on its own (each padded 0.6 s, since rubberband eats a file's first moment), join
 SLOW=float(sys.argv[8]) if len(sys.argv)>8 else 1.2
