@@ -33,7 +33,11 @@ def record(out, scale, cam_obj, **kw):
 W.render = record
 if VAR: os.environ["ROYALS_VARIANT"] = VAR
 sys.argv = [sys.argv[0], "--", os.path.join(OUTDIR, f"_set_{SET}.png"), str(SCALE), ",".join(views), PROJ]
-runpy.run_path(os.path.join(HERE, "world", f"royals_{SET}.py"), run_name="__main__")
+T_BUILD = time.time()
+if os.environ.get("BOARD_CPROFILE"):   # where the set build's time goes: top functions by total time, into the log
+    import cProfile, pstats; _pr = cProfile.Profile(); _pr.enable()
+runpy.run_path(os.path.join(HERE, "world", f"royals_{SET}.py"), run_name="__main__"); print(f"TIME set build {time.time() - T_BUILD:.1f} s", flush=True)
+if os.environ.get("BOARD_CPROFILE"): _pr.disable(); pstats.Stats(_pr).sort_stats("tottime").print_stats(20)
 W.render = _render
 CAST = r6.load_cast(PROJ)
 
@@ -57,16 +61,18 @@ def angle(cam, how):
 
 os.makedirs(OUTDIR, exist_ok=True)
 for n, (words, view, note) in MINE:
+    t_stage = time.time()
     st = STATE.get(key_of(view)[2])
     if st is None: print("no view", view); continue
+    OBJ = {o.name: o for o in bpy.data.objects}   # one pass: objects.get(name) scanned all ~17k objects per call
     for name, h in st["hide"].items():
-        o = bpy.data.objects.get(name)
-        if o: o.hide_render = h
+        o = OBJ.get(name)
+        if o and o.hide_render != h: o.hide_render = h
     for name, e in st["energy"].items():
-        o = bpy.data.objects.get(name)
-        if o: o.data.energy = e
+        o = OBJ.get(name)
+        if o and o.data.energy != e: o.data.energy = e
     for name, (l, r) in st["xf"].items():
-        o = bpy.data.objects.get(name)
+        o = OBJ.get(name)
         if o: o.location, o.rotation_euler = l, r
     made, hidden = [], []
     for k, v in BS.STAGING.get(n, {}).items():
@@ -88,8 +94,16 @@ for n, (words, view, note) in MINE:
             made.append(r6.avatar(k, CAST[k], loc=loc, yaw=yaw, pose=pose, face=face, seat_h=None if sh < 0 else sh))
     kw = dict(st["kw"]); kw["samples"] = min(kw.get("samples", 32), 24); kw["save_blend"] = False
     cam = angle(st["cam"], view.split("~")[1] if "~" in view else "")
-    t0 = time.time(); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw); print(f"TIME shot {n:03d}: render {time.time() - t0:.1f} s", flush=True)
+    if os.environ.get("BOARD_PROFILE"):   # where a shot's time goes: cold render, same again (warm), 1 sample, tiny size
+        P = os.environ["BOARD_PROFILE"]; os.makedirs(P, exist_ok=True)
+        ob = [o for o in bpy.context.scene.objects if not o.hide_render]
+        print("PROFILE objects shown", len(ob), "of", len(bpy.context.scene.objects), "| materials", len(bpy.data.materials), "| images", len(bpy.data.images), "| tris", sum(len(o.data.polygons) for o in ob if o.type == "MESH"), flush=True)
+        for tag, kk, sc in (("cold", kw, SCALE), ("warm", kw, SCALE), ("1sample", dict(kw, samples=1), SCALE), ("tiny", dict(kw, samples=1), 10)):
+            t0 = time.time(); _render(os.path.join(P, f"{n:03d}_{tag}.png"), sc, cam, **kk); print(f"PROFILE {tag}: {time.time() - t0:.1f} s", flush=True)
+        sys.exit(0)
+    t0 = time.time(); print(f"TIME shot {n:03d}: staging {t0 - t_stage:.1f} s", flush=True); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw); print(f"TIME shot {n:03d}: render {time.time() - t0:.1f} s", flush=True)
     if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
     for m in made:
         for o in tree(m): bpy.data.objects.remove(o, do_unlink=True)
     for o, h in hidden: o.hide_render = h
+    print(f"TIME shot {n:03d}: total {time.time() - t_stage:.1f} s", flush=True)

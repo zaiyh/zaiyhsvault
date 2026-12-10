@@ -473,14 +473,18 @@ def fit_hair(allv):
         if m > top: top, turns = m, k
     return (x, y, z), turns, scale, y0
 
+_HAIR = {}   # hair files -> (their meshes, where they sit on the head)
 def roblox_hair(sets, hc, parent):
     """Hair/hat meshes exported from Studio, fitted on the dummy head (fit_hair).
     sets: [{"files": [...], "color": "#hex", "offset": [x, y, z] studs, "turns": 0-3 to override the facing}]"""
     for st in sets:
         paths = [os.path.join(RBX, "hair", f) for f in st["files"]]
-        parts = [(g, p) for p in paths for g in read_obj(p, uv=True).values()]
-        worn = obj_head(paths[0])   # exported worn on an avatar: the head is known, so put it back exactly
-        c, k, s, y0 = (worn, 0, 1.0, worn[1]) if worn else fit_hair([v for (vs, _, _), _ in parts for v in vs]); k = st.get("turns", k)
+        hk = tuple(paths)
+        if hk not in _HAIR:   # read and fitted once per hair: every shot used to redo it, with the same answer
+            parts = [(g, p) for p in paths for g in read_obj(p, uv=True).values()]
+            worn = obj_head(paths[0])   # exported worn on an avatar: the head is known, so put it back exactly
+            _HAIR[hk] = (parts, (worn, 0, 1.0, worn[1]) if worn else fit_hair([v for (vs, _, _), _ in parts for v in vs]))
+        parts, (c, k, s, y0) = _HAIR[hk]; k = st.get("turns", k)
         ox, oy, oz = st.get("offset", (0, 0, 0)); ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
         def place(v):   # centre on the head, turn the face to -Z, then into Blender
             x, y, z = (v[0] - c[0]) * s, (v[1] - y0) * s + y0 - c[1], (v[2] - c[2]) * s; x, z = x * ca - z * sa, x * sa + z * ca

@@ -83,10 +83,21 @@ def _plastic(name, f, size, tint, tint_amt):
     b.inputs["Roughness"].default_value = 0.6
     return m
 
+def _world(o):
+    """o's world matrix from its own parent chain (what view_layer.update() would compute), or None when the chain has
+    constraints or a non-object parent: then only a full update is right"""
+    if o.constraints or o.parent_type != "OBJECT": return None
+    if o.parent is None: return o.matrix_basis.copy()
+    pw = _world(o.parent)
+    return None if pw is None else pw @ o.matrix_parent_inverse @ o.matrix_basis
+
 def _link_parent(o, parent):
     if parent:
-        bpy.context.view_layer.update()   # the parent's world matrix must be current, or the child is placed wrong
-        o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
+        # the parent's world matrix must be current, or the child is placed wrong. A full view_layer.update() per call
+        # was 62% of a set build (836 calls x 0.27 s on 17k objects); the parent chain alone gives the same matrix
+        pw = _world(parent)
+        if pw is None: bpy.context.view_layer.update(); pw = parent.matrix_world
+        o.parent = parent; o.matrix_parent_inverse = pw.inverted()
     return o
 
 def box(name, size, loc, m, rot=(0, 0, 0), bevel=0.04, parent=None):
