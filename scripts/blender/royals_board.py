@@ -19,6 +19,7 @@ def key_of(view):   # "hut_fire_ren~low" -> ("hut", "fire", "ren")
     parts = view.split("~")[0].split("_"); s = parts[0]; v = parts[1] if len(parts) > 2 and parts[1] in ("fire", "dark", "rage", "day") else ""
     return s, v, parts[-1]
 MINE = [(i + 1, (sh[0], BS.view_of(i + 1), sh[2])) for i, sh in enumerate(BS.SHOTS) if not sh[1].startswith("fight@") and key_of(sh[1])[:2] == (SET, VAR)]
+if os.environ.get("BOARD_ONLY"): MINE = [m for m in MINE if m[0] in {int(x) for x in os.environ["BOARD_ONLY"].split(",")}]   # re-render just these shots
 if not MINE: print("no shots for", SET, VAR); sys.exit(0)
 views = sorted({key_of(sh[1])[2] for _, sh in MINE})
 
@@ -50,12 +51,31 @@ def angle(cam, how):
     """a new camera from a set view: the same aim (and focus), moved: push = closer on the same line, low = down near the
     aim's height looking up, high = up looking down, left/right = swung 28 deg round the aim"""
     if not how: return cam
-    aim = cam.constraints[0].target; A = aim.location.copy(); L = cam.location - A
-    if how == "push": L = L * 0.42                                                     # much closer (0.6 barely read)
-    elif how == "low": L = Vector((L.x * 0.7, L.y * 0.7, -min(1.4, 0.35 * L.length + 0.5)))   # near the floor, looking up
-    elif how == "high": L = Vector((L.x * 0.7, L.y * 0.7, L.z + max(2.0, L.length * 0.8)))      # well above, looking down
-    else: L = Matrix.Rotation(math.radians(50 if how == "left" else -50), 3, "Z") @ L   # 50 deg round (28 read as the same shot)
-    c = cam.copy(); c.data = cam.data.copy(); bpy.context.scene.collection.objects.link(c); c.location = A + L
+    aim = cam.constraints[0].target; A = aim.location.copy(); L0 = cam.location - A
+    def offset(h):
+        L = L0.copy()
+        if h == "push": return L * 0.42                                                 # much closer (0.6 barely read)
+        if h == "low": return Vector((L.x * 0.7, L.y * 0.7, -min(1.4, 0.35 * L.length + 0.5)))   # near the floor, looking up
+        if h == "high": return Vector((L.x * 0.7, L.y * 0.7, L.z + max(2.0, L.length * 0.8)))    # well above, looking down
+        return Matrix.Rotation(math.radians(50 if h == "left" else -50), 3, "Z") @ L    # 50 deg round (28 read as the same shot)
+    dg = bpy.context.evaluated_depsgraph_get(); scn = bpy.context.scene
+    def clear(L):
+        """how far from the aim the camera can sit on this line before a rendered surface is in the way (the moved
+        cameras landed inside walls, pots, floors and heads: blank black/white/wood shots, zaiyh 2026-12-10)"""
+        d = L.normalized(); o = A + d * 0.5; left = L.length - 0.5   # start 0.5 out: the aim often sits inside a head
+        while left > 0:
+            hit, loc, _, _, ob, _ = scn.ray_cast(dg, o, d, distance=left)
+            if not hit: return L.length
+            if ob is not None and (ob.hide_render or (ob.parent and ob.parent.hide_render)): left -= (loc - o).length + 0.01; o = loc + d * 0.01; continue
+            return (loc - A).length - 0.3
+        return L.length
+    best = None
+    for h in (how,) + tuple(a for a in ("push", "low", "left", "high", "right") if a != how):
+        L = offset(h); r = clear(L)
+        if r >= min(L.length, max(1.2, 0.6 * L.length)): best = L.normalized() * min(r, L.length); break   # clear enough
+        if best is None or r > best.length: best = L.normalized() * max(r, 0.3)
+    if best.length < 1.0: return cam                                                     # nowhere clear: keep the set's own view
+    c = cam.copy(); c.data = cam.data.copy(); bpy.context.scene.collection.objects.link(c); c.location = A + best
     if how == "push": c.data.lens = cam.data.lens * 1.35
     return c
 
