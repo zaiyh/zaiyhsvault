@@ -422,7 +422,7 @@ def royal_landscape(snow):
         x = rng.uniform(X0 - 120, X1 + 200); y = rng.uniform(Y1 + 140, Y1 + 260); h = rng.uniform(70, 150); r = h * rng.uniform(0.9, 1.3)
         cone(r, h, (x, y, h / 2 - 3), rock, verts=6, rot_z=rng.uniform(0, 60))
         cone(r * 0.3, h * 0.3, (x, y, h * 0.85 - 3), cap, verts=6, rot_z=rng.uniform(0, 60))
-        cone(r * 1.15, h * 0.22, (x, y, h * 0.11 - 3), LEAF[2], verts=6, rot_z=rng.uniform(0, 60))
+        cone(r * 1.15, h * 0.22, (x, y, h * 0.11 - 3), LEAF[-1], verts=6, rot_z=rng.uniform(0, 60))
 
 LOOKS = {   # sky gradient bottom -> top, sun colour, energy, elevation, azimuth, fill
     "day":      ("#d6e6f6", "#4f8ad6", "#fff0d6", 4.6, 40, -35, "#a8c0ff", 0.7),

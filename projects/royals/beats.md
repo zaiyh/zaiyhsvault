@@ -1,111 +1,111 @@
-# royals beats (rough board, before the voice-over)
+# royals beats (rough board, timed to the sped-up voice-over)
 
-| # | Line | View | To stage |
-|---|---|---|---|
-| 1 | In my kingdom, a crystal decides | palace_wide |  |
-| 2 | Gold means Extraordinary. | courtyard_wide | gold students glowing |
-| 3 | Gray means Ordinary. | streets_wide |  |
-| 4 | When I touched it, it cracked. | palace_touch | STAGE: Ren's hand on the crystal, crack flash |
-| 5 | And the royals have wanted to fix that crack | palace_drain |  |
-| 6 | You see, gold kids get castles. | courtyard_landmark |  |
-| 7 | Gray kids get brooms. | courtyard_corner | STAGE: gray students sweeping |
-| 8 | And there's only one rule. | classroom_board |  |
-| 9 | Never outshine the royals. | classroom_board | push in on NEVER OUTSHINE THE ROYALS |
-| 10 | But here's the weird part. | streets_square |  |
-| 11 | Every year, a few gray kids pass the test. | palace_book |  |
-| 12 | Then they're never seen again. | streets_lane | MISSING posters close |
-| 13 | My name is Ren. | streets_ren |  |
-| 14 | I'm the only gray kid in the gold class. | classroom_wide |  |
-| 15 | Prince Aldric sits behind me. | classroom_close |  |
-| 16 | He copies my homework. | classroom_back | STAGE: Aldric leaning over Ren's paper |
-| 17 | He calls me Gray Boy. | classroom_close | Aldric smug |
-| 18 | We live in a hut with half a roof. | hut_wide |  |
-| 19 | We've never had anything. | hut_inside |  |
-| 20 | Not even shoes that fit. | hut_close | too-small shoes |
-| 21 | But Mom always says two things. | hut_inside | STAGE: Mom on the straw bed |
-| 22 | "You're the hope and dreams of this family. | hut_close | Mom's face, warm |
-| 23 | Your dad's, and mine." | hut_close | the drawing of Dad |
-| 24 | And, "Never show them all of it." | hut_close | Mom serious |
-| 25 | For a whole year, I lost every duel on purpose. | courtyard_wide | STAGE: Ren on the ground, rankings 31 |
-| 26 | Then Aldric called my mom a beggar. | fight@1 |  |
-| 27 | I was done holding back. | fight@3 | Ren's eyes |
-| 28 | Not all of it. Just enough. | fight@5 |  |
-| 29 | He threw gold fire. | fight@8 |  |
-| 30 | I walked right through it. | fight@11 |  |
-| 31 | One hit, and the prince was on the floor. | fight@14 |  |
-| 32 | A tiny cut on his cheek. | fight@16 |  |
-| 33 | Nobody clapped. | courtyard_close | silent crowd |
-| 34 | Aldric got up shaking, his face bright red. | fight@18.5 |  |
-| 35 | "You'll pay for that, Gray Boy." | fight@20 |  |
-| 36 | He stared at me like I'd stolen something. | fight@21.5 |  |
-| 37 | And honestly? It felt amazing. | courtyard_close | Ren grinning |
-| 38 | For the first time in my life, I wasn't Gray Boy. | courtyard_landmark |  |
-| 39 | I was the strongest kid in that whole castle. | courtyard_wide |  |
-| 40 | I grinned the entire walk home. | streets_ren | Ren walking, grin |
-| 41 | That night, Mom's hands were gray again. | hut_close | STAGE: Mom's gray hands close-up (sick face) |
-| 42 | Grayer every week, right as Aldric's gold got brighter. | courtyard_close | Aldric glowing |
-| 43 | She coughed, and she told me the truth. | hut_inside |  |
-| 44 | Dad was the strongest Ordinary in a hundred years. | hut_close | Dad's drawing / flashback |
-| 45 | On the night of my birth, the royals burned our house down, | hut_fire_wide | flashback tint |
-| 46 | and Dad never came out, because they were looking for a baby. | hut_fire_gate |  |
-| 47 | Then came Lina. | kitchen_wide |  |
-| 48 | She served soup at the academy. | kitchen_counter |  |
-| 49 | She'd never made a single spark. | kitchen_hearth |  |
-| 50 | She saved me the biggest bowl every day. | kitchen_counter | THE bowl |
-| 51 | She laughed at my worst jokes. | kitchen_window | STAGE: Lina laughing |
-| 52 | In that whole gold castle, she was the only thing that made me smile. | kitchen_wide |  |
-| 53 | So every sunset, I trained her on the roof. | roof_wide |  |
-| 54 | On day thirty, she made one. | roof_close | chalk tally DAY 30 |
-| 55 | Gray, just like mine. | roof_two | STAGE: gray spark in Lina's hand |
-| 56 | She screamed so loud the pigeons flew off. | roof_tower | pigeons |
-| 57 | Then she tied a blue ribbon on my wrist, | roof_two | the ribbon |
-| 58 | and for one whole minute, I forgot I was poor. | roof_wide | sunset hold |
-| 59 | The next morning, there was a note in her locker. | kitchen_window | STAGE: the note |
-| 60 | In my handwriting. | belltower_clue | the note close |
-| 61 | "Meet me at the bell tower at midnight." | belltower_wide |  |
-| 62 | I never wrote it. | classroom_close | Ren shocked |
-| 63 | At midnight, the bell tower fell. | belltower_wide | STAGE: collapse |
-| 64 | Lina was inside. | belltower_inside |  |
-| 65 | The only person who ever made this place feel like home. | roof_two | memory |
-| 66 | I found one thing in the rubble. | belltower_close |  |
-| 67 | A gold thread. | belltower_clue |  |
-| 68 | The headmaster called it an accident. | courtyard_close | STAGE: headmaster |
-| 69 | By morning, the thread was gone from my pocket. | classroom_close |  |
-| 70 | So I stopped. | classroom_wide |  |
-| 71 | No sparks. No duels. | courtyard_corner |  |
-| 72 | Head down, for a whole year. | streets_lane |  |
-| 73 | On Mom's birthday, I walked home with a cake. | streets_ren |  |
-| 74 | There was smoke over the gray streets. | streets_wide | STAGE: smoke column |
-| 75 | Our hut was burning. | hut_fire_wide |  |
-| 76 | A royal crest was nailed to the gate. | hut_fire_gate |  |
-| 77 | The cake hit the mud. | hut_fire_cake |  |
-| 78 | Then I noticed something. | hut_fire_ren |  |
-| 79 | A thin gray light, rising out of the fire. | hut_fire_back |  |
-| 80 | Out of Mom. | hut_fire_back | close on the light leaving |
-| 81 | It floated over the rooftops, straight to the palace. | cityroad_land |  |
-| 82 | Straight to the crystal. | palace_drain |  |
-| 83 | That's when I understood. | hut_fire_ren |  |
-| 84 | Gold isn't born. It's taken. | classroom_board | board: GOLD IS BORN / NOT MADE |
-| 85 | The crystal doesn't test gray kids. It drains them. | palace_drain |  |
-| 86 | That's where the missing kids went. | streets_lane | MISSING posters |
-| 87 | That's why Mom was sick. | hut_close |  |
-| 88 | That's why Lina had to go. | roof_two |  |
-| 89 | Her spark was getting loud. | roof_close |  |
-| 90 | And me? The crystal tried. It cracked. | palace_touch |  |
-| 91 | Mom was right. | hut_fire_ren |  |
-| 92 | Never show them all of it. Not until they come for you. | hut_rage_eye |  |
-| 93 | I was her hope and dreams. | hut_rage_scream |  |
-| 94 | And they took her anyway. | hut_rage_ren |  |
-| 95 | Dad's ring split in half. | hut_rage_ring |  |
-| 96 | Everything went white. | hut_rage_burst |  |
-| 97 | Not gray. Not gold. White. | hut_rage_ren |  |
-| 98 | The fire around me just went out. | hut_rage_after |  |
-| 99 | I walked up the road to the royal city. | cityroad_wide |  |
-| 100 | Barefoot. Lina's ribbon on my wrist. | cityroad_front |  |
-| 101 | Mom's voice in my head. | cityroad_front |  |
-| 102 | Every window glowed gold. | cityroad_high |  |
-| 103 | Boom. One went dark. | cityroad_gate |  |
-| 104 | Boom. Then ten. | cityroad_dark_wide |  |
-| 105 | Boom. Then the whole city. | cityroad_dark_high |  |
-| 106 | They told us never to outshine the royals. | cityroad_dark_front |  |
-| 107 | They never told us whose light it was. | palace_wide | the cracked crystal, last light |
+| # | Start | Length | Line | View | To stage |
+|---|---|---|---|---|---|
+| 1 | 0:00.0 | 2.0s | In my kingdom, a crystal decides | palace_wide |  |
+| 2 | 0:02.0 | 1.1s | Gold means Extraordinary. | courtyard_wide | gold students glowing |
+| 3 | 0:03.1 | 1.1s | Gray means Ordinary. | streets_wide |  |
+| 4 | 0:04.2 | 1.1s | When I touched it, it cracked. | palace_touch | STAGE: Ren's hand on the crystal, crack flash |
+| 5 | 0:05.4 | 1.9s | And the royals have wanted to fix that crack | palace_drain |  |
+| 6 | 0:07.3 | 1.5s | You see, gold kids get castles. | courtyard_landmark |  |
+| 7 | 0:08.7 | 1.2s | Gray kids get brooms. | courtyard_corner | STAGE: gray students sweeping |
+| 8 | 0:09.9 | 1.1s | And there's only one rule. | classroom_board |  |
+| 9 | 0:11.0 | 1.3s | Never outshine the royals. | classroom_board | push in on NEVER OUTSHINE THE ROYALS |
+| 10 | 0:12.4 | 0.9s | But here's the weird part. | streets_square |  |
+| 11 | 0:13.3 | 2.0s | Every year, a few gray kids pass the test. | palace_book |  |
+| 12 | 0:15.3 | 1.3s | Then they're never seen again. | streets_lane | MISSING posters close |
+| 13 | 0:16.6 | 0.9s | My name is Ren. | streets_ren |  |
+| 14 | 0:17.6 | 1.7s | I'm the only gray kid in the gold class. | classroom_wide |  |
+| 15 | 0:19.3 | 1.2s | Prince Aldric sits behind me. | classroom_close |  |
+| 16 | 0:20.4 | 0.8s | He copies my homework. | classroom_back | STAGE: Aldric leaning over Ren's paper |
+| 17 | 0:21.2 | 1.0s | He calls me Gray Boy. | classroom_close | Aldric smug |
+| 18 | 0:22.2 | 1.3s | We live in a hut with half a roof. | hut_wide |  |
+| 19 | 0:23.5 | 0.8s | We've never had anything. | hut_inside |  |
+| 20 | 0:24.4 | 0.9s | Not even shoes that fit. | hut_close | too-small shoes |
+| 21 | 0:25.3 | 1.5s | But Mom always says two things. | hut_inside | STAGE: Mom on the straw bed |
+| 22 | 0:26.8 | 1.6s | "You're the hope and dreams of this family. | hut_close | Mom's face, warm |
+| 23 | 0:28.4 | 1.1s | Your dad's, and mine." | hut_close | the drawing of Dad |
+| 24 | 0:29.5 | 1.8s | And, "Never show them all of it." | hut_close | Mom serious |
+| 25 | 0:31.3 | 2.4s | For a whole year, I lost every duel on purpose. | courtyard_wide | STAGE: Ren on the ground, rankings 31 |
+| 26 | 0:33.7 | 1.7s | Then Aldric called my mom a beggar. | fight@1 |  |
+| 27 | 0:35.3 | 1.1s | I was done holding back. | fight@3 | Ren's eyes |
+| 28 | 0:36.4 | 1.3s | Not all of it. Just enough. | fight@5 |  |
+| 29 | 0:37.7 | 1.1s | He threw gold fire. | fight@8 |  |
+| 30 | 0:38.8 | 1.0s | I walked right through it. | fight@11 |  |
+| 31 | 0:39.8 | 1.5s | One hit, and the prince was on the floor. | fight@14 |  |
+| 32 | 0:41.3 | 1.1s | A tiny cut on his cheek. | fight@16 |  |
+| 33 | 0:42.4 | 0.8s | Nobody clapped. | courtyard_close | silent crowd |
+| 34 | 0:43.2 | 1.9s | Aldric got up shaking, his face bright red. | fight@18.5 |  |
+| 35 | 0:45.0 | 1.2s | "You'll pay for that, Gray Boy." | fight@20 |  |
+| 36 | 0:46.2 | 1.5s | He stared at me like I'd stolen something. | fight@21.5 |  |
+| 37 | 0:47.7 | 1.7s | And honestly? It felt amazing. | courtyard_close | Ren grinning |
+| 38 | 0:49.4 | 2.2s | For the first time in my life, I wasn't Gray Boy. | courtyard_landmark |  |
+| 39 | 0:51.6 | 1.7s | I was the strongest kid in that whole castle. | courtyard_wide |  |
+| 40 | 0:53.3 | 1.4s | I grinned the entire walk home. | streets_ren | Ren walking, grin |
+| 41 | 0:54.7 | 1.7s | That night, Mom's hands were gray again. | hut_close | STAGE: Mom's gray hands close-up (sick face) |
+| 42 | 0:56.5 | 2.2s | Grayer every week, right as Aldric's gold got brighter. | courtyard_close | Aldric glowing |
+| 43 | 0:58.7 | 1.5s | She coughed, and she told me the truth. | hut_inside |  |
+| 44 | 1:00.2 | 2.1s | Dad was the strongest Ordinary in a hundred years. | hut_close | Dad's drawing / flashback |
+| 45 | 1:02.3 | 1.9s | On the night of my birth, the royals burned our house down, | hut_fire_wide | flashback tint |
+| 46 | 1:04.2 | 2.5s | and Dad never came out, because they were looking for a baby. | hut_fire_gate |  |
+| 47 | 1:06.7 | 0.9s | Then came Lina. | kitchen_wide |  |
+| 48 | 1:07.6 | 1.2s | She served soup at the academy. | kitchen_counter |  |
+| 49 | 1:08.8 | 1.3s | She'd never made a single spark. | kitchen_hearth |  |
+| 50 | 1:10.1 | 1.7s | She saved me the biggest bowl every day. | kitchen_counter | THE bowl |
+| 51 | 1:11.8 | 1.3s | She laughed at my worst jokes. | kitchen_window | STAGE: Lina laughing |
+| 52 | 1:13.1 | 2.7s | In that whole gold castle, she was the only thing that made me smile. | kitchen_wide |  |
+| 53 | 1:15.7 | 1.7s | So every sunset, I trained her on the roof. | roof_wide |  |
+| 54 | 1:17.5 | 1.4s | On day thirty, she made one. | roof_close | chalk tally DAY 30 |
+| 55 | 1:18.8 | 1.0s | Gray, just like mine. | roof_two | STAGE: gray spark in Lina's hand |
+| 56 | 1:19.8 | 1.9s | She screamed so loud the pigeons flew off. | roof_tower | pigeons |
+| 57 | 1:21.7 | 1.4s | Then she tied a blue ribbon on my wrist, | roof_two | the ribbon |
+| 58 | 1:23.1 | 2.2s | and for one whole minute, I forgot I was poor. | roof_wide | sunset hold |
+| 59 | 1:25.3 | 1.8s | The next morning, there was a note in her locker. | kitchen_window | STAGE: the note |
+| 60 | 1:27.2 | 0.8s | In my handwriting. | belltower_clue | the note close |
+| 61 | 1:27.9 | 1.3s | "Meet me at the bell tower at midnight." | belltower_wide |  |
+| 62 | 1:29.3 | 0.7s | I never wrote it. | classroom_close | Ren shocked |
+| 63 | 1:30.0 | 1.4s | At midnight, the bell tower fell. | belltower_wide | STAGE: collapse |
+| 64 | 1:31.4 | 0.7s | Lina was inside. | belltower_inside |  |
+| 65 | 1:32.1 | 2.2s | The only person who ever made this place feel like home. | roof_two | memory |
+| 66 | 1:34.4 | 1.3s | I found one thing in the rubble. | belltower_close |  |
+| 67 | 1:35.7 | 0.7s | A gold thread. | belltower_clue |  |
+| 68 | 1:36.4 | 1.3s | The headmaster called it an accident. | courtyard_close | STAGE: headmaster |
+| 69 | 1:37.6 | 1.8s | By morning, the thread was gone from my pocket. | classroom_close |  |
+| 70 | 1:39.5 | 0.6s | So I stopped. | classroom_wide |  |
+| 71 | 1:40.1 | 1.2s | No sparks. No duels. | courtyard_corner |  |
+| 72 | 1:41.3 | 1.4s | Head down, for a whole year. | streets_lane |  |
+| 73 | 1:42.7 | 1.8s | On Mom's birthday, I walked home with a cake. | streets_ren |  |
+| 74 | 1:44.5 | 1.4s | There was smoke over the gray streets. | streets_wide | STAGE: smoke column |
+| 75 | 1:45.9 | 0.9s | Our hut was burning. | hut_fire_wide |  |
+| 76 | 1:46.8 | 1.5s | A royal crest was nailed to the gate. | hut_fire_gate |  |
+| 77 | 1:48.3 | 1.0s | The cake hit the mud. | hut_fire_cake |  |
+| 78 | 1:49.3 | 1.1s | Then I noticed something. | hut_fire_ren |  |
+| 79 | 1:50.4 | 2.0s | A thin gray light, rising out of the fire. | hut_fire_back |  |
+| 80 | 1:52.4 | 0.6s | Out of Mom. | hut_fire_back | close on the light leaving |
+| 81 | 1:53.0 | 1.2s | It floated over the rooftops, straight to the palace. | cityroad_land |  |
+| 82 | 1:54.2 | 1.9s | Straight to the crystal. | palace_drain |  |
+| 83 | 1:56.1 | 0.8s | That's when I understood. | hut_fire_ren |  |
+| 84 | 1:56.9 | 1.6s | Gold isn't born. It's taken. | classroom_board | board: GOLD IS BORN / NOT MADE |
+| 85 | 1:58.4 | 2.2s | The crystal doesn't test gray kids. It drains them. | palace_drain |  |
+| 86 | 2:00.6 | 1.2s | That's where the missing kids went. | streets_lane | MISSING posters |
+| 87 | 2:01.8 | 1.0s | That's why Mom was sick. | hut_close |  |
+| 88 | 2:02.8 | 1.0s | That's why Lina had to go. | roof_two |  |
+| 89 | 2:03.8 | 1.1s | Her spark was getting loud. | roof_close |  |
+| 90 | 2:05.0 | 1.7s | And me? The crystal tried. It cracked. | palace_touch |  |
+| 91 | 2:06.7 | 0.5s | Mom was right. | hut_fire_ren |  |
+| 92 | 2:07.2 | 2.2s | Never show them all of it. Not until they come for you. | hut_rage_eye |  |
+| 93 | 2:09.4 | 1.4s | I was her hope and dreams. | hut_rage_scream |  |
+| 94 | 2:10.8 | 1.0s | And they took her anyway. | hut_rage_ren |  |
+| 95 | 2:11.8 | 1.4s | Dad's ring split in half. | hut_rage_ring |  |
+| 96 | 2:13.2 | 0.8s | Everything went white. | hut_rage_burst |  |
+| 97 | 2:14.0 | 1.4s | Not gray. Not gold. White. | hut_rage_ren |  |
+| 98 | 2:15.5 | 1.4s | The fire around me just went out. | hut_rage_after |  |
+| 99 | 2:16.9 | 1.4s | I walked up the road to the royal city. | cityroad_wide |  |
+| 100 | 2:18.3 | 1.4s | Barefoot. Lina's ribbon on my wrist. | cityroad_front |  |
+| 101 | 2:19.7 | 1.1s | Mom's voice in my head. | cityroad_front |  |
+| 102 | 2:20.7 | 1.4s | Every window glowed gold. | cityroad_high |  |
+| 103 | 2:22.1 | 1.0s | Boom. One went dark. | cityroad_gate |  |
+| 104 | 2:23.1 | 0.9s | Boom. Then ten. | cityroad_dark_wide |  |
+| 105 | 2:24.1 | 1.3s | Boom. Then the whole city. | cityroad_dark_high |  |
+| 106 | 2:25.4 | 1.8s | They told us never to outshine the royals. | cityroad_dark_front |  |
+| 107 | 2:27.2 | 1.4s | They never told us whose light it was. | palace_wide | the cracked crystal, last light |

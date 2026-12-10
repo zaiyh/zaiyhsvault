@@ -21,43 +21,54 @@ FPS, U = 30, r6.U
 rad = math.radians
 
 # ------------------------------------------------------------------ the yard: an empty field of snow under a pale sky
-scn = W.scene(); scn.render.fps = FPS
-world = bpy.data.worlds.new("sky"); scn.world = world; world.use_nodes = True
-bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.70, 0.78, 0.90, 1); bg.inputs["Strength"].default_value = 1.5
-snow = W.mat("snow", (0.90, 0.92, 0.96), rough=0.85, noise=0.10, bump=0.25)
-bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0)); gr = bpy.context.object; gr.name = "ground"; gr.data.materials.append(snow)
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.2; sun.angle = rad(6); sun.color = (1.0, 0.97, 0.92)
-so = bpy.data.objects.new("sun", sun); scn.collection.objects.link(so); so.rotation_euler = (rad(52), 0, rad(-35))
-fill = bpy.data.lights.new("fill", "SUN"); fill.energy = 0.9; fill.color = (0.75, 0.82, 1.0); fill.use_shadow = False
-fo = bpy.data.objects.new("fill", fill); scn.collection.objects.link(fo); fo.rotation_euler = (rad(60), 0, rad(150))
-# a few far snow drifts so the horizon is not a ruler line
-rng = random.Random(4)
-for k in range(26):
-    ang, d = rng.uniform(0, 2 * math.pi), rng.uniform(35, 90)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(math.cos(ang) * d, math.sin(ang) * d, -0.6), segments=16, ring_count=8)
-    o = bpy.context.object; o.scale = (rng.uniform(4, 9), rng.uniform(3, 7), rng.uniform(1.0, 2.2)); o.data.materials.append(snow)
-# mist: a thin volume so the far field fades into the sky
-# (no volume mist: it greyed the sky)
+ROYALS = os.environ.get("FT_SET") == "royals"   # zaiyh: the real duel is in the academy courtyard with the approved cast
+if ROYALS:
+    _before = set(bpy.data.objects)
+    import royals_courtyard as CY_                 # builds the courtyard set (its own world, sun and people)
+    for o in set(bpy.data.objects) - _before:
+        if o.parent is None: o.location.y -= CY_.RING[1]   # the duel ring's centre at the origin, where the fight is staged
+    for o in [o for o in set(bpy.data.objects) - _before if o.parent is None and o.type == "EMPTY" and o.name.split(".")[0] in ("ren", "aldric", "headmaster")]:
+        for c in list(o.children_recursive) + [o]: bpy.data.objects.remove(c, do_unlink=True)   # the set's own preview Ren/Aldric/headmaster: the fight stages them
+    scn = bpy.context.scene; scn.render.fps = FPS
+    import avatar as _av; RCAST = _av.load_cast(os.path.join(ROOT, "projects", "royals"))
+else:   # the rough test's empty snow yard and placeholder walls
+    scn = W.scene(); scn.render.fps = FPS
+    world = bpy.data.worlds.new("sky"); scn.world = world; world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.70, 0.78, 0.90, 1); bg.inputs["Strength"].default_value = 1.5
+    snow = W.mat("snow", (0.90, 0.92, 0.96), rough=0.85, noise=0.10, bump=0.25)
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0)); gr = bpy.context.object; gr.name = "ground"; gr.data.materials.append(snow)
+    sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.2; sun.angle = rad(6); sun.color = (1.0, 0.97, 0.92)
+    so = bpy.data.objects.new("sun", sun); scn.collection.objects.link(so); so.rotation_euler = (rad(52), 0, rad(-35))
+    fill = bpy.data.lights.new("fill", "SUN"); fill.energy = 0.9; fill.color = (0.75, 0.82, 1.0); fill.use_shadow = False
+    fo = bpy.data.objects.new("fill", fill); scn.collection.objects.link(fo); fo.rotation_euler = (rad(60), 0, rad(150))
+    # a few far snow drifts so the horizon is not a ruler line
+    rng = random.Random(4)
+    for k in range(26):
+        ang, d = rng.uniform(0, 2 * math.pi), rng.uniform(35, 90)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(math.cos(ang) * d, math.sin(ang) * d, -0.6), segments=16, ring_count=8)
+        o = bpy.context.object; o.scale = (rng.uniform(4, 9), rng.uniform(3, 7), rng.uniform(1.0, 2.2)); o.data.materials.append(snow)
+    # mist: a thin volume so the far field fades into the sky
+    # (no volume mist: it greyed the sky)
 
-# ------------------------------------------------------------------ the academy courtyard (royals script: the duel is at the castle; snow stays
-# on the ground): blocky stone walls with merlons, corner towers with gold pyramid roofs, gold banners, a gate. Far enough out
-# (x +-21, y +-22) that the standoff camera at x 17 stays inside.
-stone = W.mat("stone", (0.6, 0.58, 0.54), rough=0.9, noise=0.2, bump=0.3); stone_d = W.mat("stoneDark", (0.44, 0.43, 0.42), rough=0.9, noise=0.2, bump=0.3)
-roofm = W.mat("roofGold", (0.8, 0.56, 0.14), rough=0.35); bannerm = W.mat("banner", (0.86, 0.62, 0.12), rough=0.6); voidm = W.mat("void", (0.04, 0.04, 0.05), rough=1.0)
-CX, CY, WH = 21.0, 22.0, 8.0
-for s in (-1, 1):
-    W.box("wallX", (1.6, 2 * CY, WH), (s * CX, 0, WH / 2), stone, bevel=0.05); W.box("wallY", (2 * CX, 1.6, WH), (0, s * CY, WH / 2), stone, bevel=0.05)
-    for t in np.arange(-CY + 1.5, CY - 1, 2.2): W.box("merlon", (1.6, 1.0, 1.1), (s * CX, t, WH + 0.55), stone, bevel=0.04)
-    for t in np.arange(-CX + 1.5, CX - 1, 2.2): W.box("merlon", (1.0, 1.6, 1.1), (t, s * CY, WH + 0.55), stone, bevel=0.04)
-    for t in (-14, -7, 0, 7, 14):   # banners hang on the inner faces of the long walls, windows between them
-        W.box("banner", (0.08, 1.6, 3.6), (s * (CX - 0.85), t, WH - 2.4), bannerm, bevel=0.01)
-        W.box("window", (0.06, 0.9, 1.6), (s * (CX - 0.82), t + 3.5, WH - 3.0), voidm, bevel=0)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        W.box("tower", (5, 5, 14), (sx * CX, sy * CY, 7), stone_d, bevel=0.06)
-        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=3.9, depth=4.5, location=(sx * CX, sy * CY, 16.25), rotation=(0, 0, rad(45)))
-        bpy.context.object.data.materials.append(roofm)
-W.box("gate", (6, 0.3, 5.5), (0, CY - 0.75, 2.75), voidm, bevel=0); W.box("gateArch", (7.4, 1.9, 1.2), (0, CY, 6.1), stone_d, bevel=0.05)
+    # ------------------------------------------------------------------ the academy courtyard (royals script: the duel is at the castle; snow stays
+    # on the ground): blocky stone walls with merlons, corner towers with gold pyramid roofs, gold banners, a gate. Far enough out
+    # (x +-21, y +-22) that the standoff camera at x 17 stays inside.
+    stone = W.mat("stone", (0.6, 0.58, 0.54), rough=0.9, noise=0.2, bump=0.3); stone_d = W.mat("stoneDark", (0.44, 0.43, 0.42), rough=0.9, noise=0.2, bump=0.3)
+    roofm = W.mat("roofGold", (0.8, 0.56, 0.14), rough=0.35); bannerm = W.mat("banner", (0.86, 0.62, 0.12), rough=0.6); voidm = W.mat("void", (0.04, 0.04, 0.05), rough=1.0)
+    CX, CY, WH = 21.0, 22.0, 8.0
+    for s in (-1, 1):
+        W.box("wallX", (1.6, 2 * CY, WH), (s * CX, 0, WH / 2), stone, bevel=0.05); W.box("wallY", (2 * CX, 1.6, WH), (0, s * CY, WH / 2), stone, bevel=0.05)
+        for t in np.arange(-CY + 1.5, CY - 1, 2.2): W.box("merlon", (1.6, 1.0, 1.1), (s * CX, t, WH + 0.55), stone, bevel=0.04)
+        for t in np.arange(-CX + 1.5, CX - 1, 2.2): W.box("merlon", (1.0, 1.6, 1.1), (t, s * CY, WH + 0.55), stone, bevel=0.04)
+        for t in (-14, -7, 0, 7, 14):   # banners hang on the inner faces of the long walls, windows between them
+            W.box("banner", (0.08, 1.6, 3.6), (s * (CX - 0.85), t, WH - 2.4), bannerm, bevel=0.01)
+            W.box("window", (0.06, 0.9, 1.6), (s * (CX - 0.82), t + 3.5, WH - 3.0), voidm, bevel=0)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            W.box("tower", (5, 5, 14), (sx * CX, sy * CY, 7), stone_d, bevel=0.06)
+            bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=3.9, depth=4.5, location=(sx * CX, sy * CY, 16.25), rotation=(0, 0, rad(45)))
+            bpy.context.object.data.materials.append(roofm)
+    W.box("gate", (6, 0.3, 5.5), (0, CY - 0.75, 2.75), voidm, bevel=0); W.box("gateArch", (7.4, 1.9, 1.2), (0, CY, 6.1), stone_d, bevel=0.05)
 
 # ------------------------------------------------------------------ cast: Ren (gray, an Ordinary), Aldric (gold, the prince), a judge
 CAST = {
@@ -70,6 +81,7 @@ CAST = {
                "outfit": {"torso": {"kind": "jacket", "color": "#2f3e5e", "inner": "#e8e4dc", "trim": "#c8a040"}, "sleeves": {"color": "#2f3e5e"},
                           "legs": {"color": "#24242a", "shoes": "#141414"}}},
 }
+if ROYALS: CAST = {"ren": RCAST["ren"], "aldric": RCAST["aldric"], "judge": RCAST["headmaster"]}
 REN, ALD = (0.0, -2.3), (0.0, 2.3)          # metres; Ren faces +y (yaw 180), Aldric faces -y (yaw 0)
 JUDGE = (-5.0, 0.0)
 
@@ -95,7 +107,8 @@ HAIRS = [("Adrian/Adrian_Handle56", "#3a2a1e"), ("Blake/Blake_Handle92", "#14110
 SKINS = ["#f0cfae", "#d9a27a", "#b98562", "#f3d6bd", "#8d5a3c"]
 for i, a_ in enumerate((30, 50, 128, 146, 164, 182, 200, 218, 236, 302)):   # 320 stood right in front of the final wide
     hf, hc_ = HAIRS[i % len(HAIRS)]; rr = 7.5 + 0.6 * (i % 2)
-    spec = {"skin": SKINS[i % len(SKINS)], "hair": {"roblox": [{"files": [f"library/{hf}.obj"], "color": hc_, "offset": [0, 0.3, 0]}]},
+    if ROYALS: spec = RCAST["gold_student_a" if i % 2 else "gold_student_b"]
+    else: spec = {"skin": SKINS[i % len(SKINS)], "hair": {"roblox": [{"files": [f"library/{hf}.obj"], "color": hc_, "offset": [0, 0.3, 0]}]},
             "outfit": {"torso": {"kind": "jacket", "color": "#d8a828", "inner": "#f4f0e6", "trim": "#8a5a10"}, "sleeves": {"color": "#d8a828"},
                        "legs": {"color": "#f4f0e6" if i % 3 else "#3a3a44", "shoes": "#3a2a1a"}}}
     r6.avatar(f"student{i}", spec, loc=(rr * math.cos(rad(a_)), rr * math.sin(rad(a_)), 0), yaw=a_ - 90, pose="stand",
@@ -212,7 +225,13 @@ def drop_of(pose):
 
 # ------------------------------------------------------------------ faces: the decal swaps on its frame
 FACE_IMG = {}
-def face_image(face):
+def face_image(face, who=None):
+    spec = CAST.get(who, {}) if who else {}
+    if spec.get("faceImage"):
+        fp = os.path.join(r6.RBX, spec["faceImage"]); var = os.path.splitext(fp)[0] + "_" + face + ".png"
+        fp = var if os.path.exists(var) else fp
+        if fp not in FACE_IMG: FACE_IMG[fp] = bpy.data.images.load(fp, check_existing=True)
+        return FACE_IMG[fp]
     if face not in FACE_IMG: FACE_IMG[face] = r6.face_decal(face)
     return FACE_IMG[face]
 def face_node(root):
@@ -224,7 +243,7 @@ FNODE = {k: face_node(r) for k, r in ACT.items()}
 FACE_PLAN = {}                                # frame -> {actor: face}
 def on_frame(s, *_):
     for k, face in FACE_PLAN.get(s.frame_current, {}).items():
-        im = face_image(face)
+        im = face_image(face, k)
         if FNODE[k] is not None and im is not None and FNODE[k].image != im: FNODE[k].image = im
 bpy.app.handlers.frame_change_pre.append(on_frame)
 

@@ -140,11 +140,27 @@ def image_for(view, cache):
         return out
     return os.path.join(ROOT, "out", "blender", f"royals_{view}.png")
 
+def norm(w): return "".join(ch for ch in w.lower() if ch.isalnum() or ch == "'")
+
+def timings():
+    """each shot's start and length in the sped-up voice-over (words.json), found by walking the script's words in order"""
+    p = os.path.join(HERE, "words.json")
+    if not os.path.exists(p): return None
+    import json; W = json.load(open(p, encoding="utf-8"))["words"]; ws = [norm(w["w"]) for w in W]; out, i = [], 0
+    for words, _, _ in SHOTS:
+        key = [norm(x) for x in words.split() if norm(x)][:3]
+        while i < len(ws) and ws[i:i + len(key)] != key: i += 1
+        assert i < len(ws), f"shot not found in the voice-over: {words}"
+        out.append(W[i]["t"]); i += 1
+    end = W[-1]["end"]
+    return [(t, (out[k + 1] if k + 1 < len(out) else end) - t) for k, t in enumerate(out)]
+
 def main():
     cache = os.path.join(ROOT, "out", "roughboard"); os.makedirs(cache, exist_ok=True)
     W_, H_, cols = 180, 320, 12; font = ImageFont.load_default()
     rows = (len(SHOTS) + cols - 1) // cols; sheet = Image.new("RGB", (cols * W_, rows * (H_ + 34)), "#111")
-    lines = ["# royals beats (rough board, before the voice-over)", "", "| # | Line | View | To stage |", "|---|---|---|---|"]
+    T = timings()
+    lines = ["# royals beats (rough board, timed to the sped-up voice-over)", "", "| # | Start | Length | Line | View | To stage |", "|---|---|---|---|---|---|"]
     missing = []
     for i, (words, view, note) in enumerate(SHOTS):
         p = image_for(view, cache)
@@ -155,10 +171,13 @@ def main():
         x, y = (i % cols) * W_, (i // cols) * (H_ + 34); sheet.paste(im, (x, y))
         d = ImageDraw.Draw(sheet); col = "#ff8080" if note.startswith(STAGE) else "#ffffff"
         d.text((x + 4, y + H_ + 2), f"{i + 1}. {words[:30]}", fill=col, font=font); d.text((x + 4, y + H_ + 16), view[:30], fill="#aaa", font=font)
-        lines.append(f"| {i + 1} | {words} | {view} | {note} |")
+        st, ln = T[i] if T else (0, 0)
+        lines.append(f"| {i + 1} | {int(st // 60)}:{st % 60:04.1f} | {ln:.1f}s | {words} | {view} | {note} |")
     out = os.path.join(ROOT, "out", "royals_roughboard.jpg"); sheet.save(out, quality=85)
     open(os.path.join(HERE, "beats.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     n_stage = sum(1 for s in SHOTS if s[2].startswith(STAGE))
+    if T:
+        ln = [l for _, l in T]; print(f"lengths: shortest {min(ln):.2f}s, longest {max(ln):.2f}s, median {sorted(ln)[len(ln)//2]:.2f}s, under 0.7s: {[k + 1 for k, l in enumerate(ln) if l < 0.7]}, over 3s: {[k + 1 for k, l in enumerate(ln) if l > 3]}")
     print(f"{len(SHOTS)} shots, {n_stage} still to stage, missing images: {sorted(set(missing))} -> {out}")
 
 if __name__ == "__main__":
