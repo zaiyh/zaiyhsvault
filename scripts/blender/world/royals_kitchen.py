@@ -187,7 +187,7 @@ RW.extras(cast, [("gray_student_a", -59.8, CY - 1.9, 165, "stand", "deadpan"), (
                  ("gray_student_b", -55.0, -9.25, 180, "sit", "deadpan", 0.0, 0.5), ("gray_student_a", -53.5, -7.55, 0, "sit", "neutralTalk", 0.0, 0.5),
                  ("gray_student_a", -67.0, 2.9, 0, "reachForward", "neutralTalk")], seed=31)
 # the hall at lunch: gray kids and a few worn-out workers along the benches, eating, talking, staring into their bowls
-CAMS = ((-64.2, CY - 2.8), (-59.6, -4.5), (-56.5, 1.4)); taken = {(-66.0, -5.45), (-64.5, -3.75), (-55.0, -9.25), (-53.5, -7.55)}
+CAMS = ((-64.2, CY - 2.8), (-59.6, -4.5), (-56.5, 1.4)); taken = {(-66.0, -5.45), (-64.5, -3.75), (-55.0, -9.25), (-53.5, -7.55), (-59.8, CY - 1.9), (-58.6, CY - 2.6), (-57.4, CY - 3.2), (-67.0, 2.9), (-61.6, CY - 1.3)}   # the soup queue too
 diners = []
 for y in (-4.6, -8.4):
     for xc in (-65.5, -55.5):

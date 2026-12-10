@@ -184,10 +184,14 @@ MOOD = {1: "cold", 2: "proud", 3: "sad", 5: "cold", 6: "proud", 7: "sad", 8: "te
 # shots in the same set), a view used again gets a new angle on it each time (royals_board.angle): push in, low, high,
 # swung left, swung right
 ANGLES = ("push", "low", "left", "high", "right")
+# hand-picked angles where the automatic one read badly on the 2026-12-10 sheet: inside the fire's flame cards (75, 80; flat
+# cards the camera check can't see), pressed against Ren (83, 91), near black (58)
+VIEW_FIX = {58: "roof_wide~high", 75: "hut_fire_wide~high", 80: "hut_fire_wide~left", 83: "hut_fire_ren~left", 91: "hut_fire_ren~high"}
 def view_of(n):
     """shot n's camera: its SHOTS view, plus an angle when its scene already used that view"""
     v = SHOTS[n - 1][1]
     if v.startswith("fight@"): return v
+    if n in VIEW_FIX: return VIEW_FIX[n]
     seen = sum(1 for j in range(n - 1) if SHOTS[j][1] == v)   # every earlier use in the whole video: no two shots look the same (zaiyh)
     return v if seen == 0 else f"{v}~{ANGLES[(seen - 1) % len(ANGLES)]}"
 
