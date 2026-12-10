@@ -162,6 +162,22 @@ def star(center, f, life=6):
         o = W.box("ray", (0.02, 0.02, 1.1 if k % 2 == 0 else 0.6), (0, 0, 0), spark, rot=(0, rad(45 * k), 0), bevel=0); o.parent = g; o.location = (0, 0, 0); FX.append(o)
     g.scale = (0.01,) * 3; g.keyframe_insert("scale", frame=f - 1); g.scale = (1.4,) * 3; g.keyframe_insert("scale", frame=f + 1)
     g.scale = (0.01,) * 3; g.keyframe_insert("scale", frame=f + life)
+# roblox-vfx anime_cel: a slash is a hard flat crescent born at FULL size (no grow-in), white core + saturated rim, gone in 3-4 frames
+def slash(center, f, rim, tilt=35, r=1.0, life=4):
+    import bmesh
+    for k, (rad_, wid, col, stren) in enumerate(((r * 1.08, 0.16, rim, 14.0), (r, 0.09, (1, 1, 1), 30.0))):
+        me = bpy.data.meshes.new("slash"); bm = bmesh.new(); N = 24; ring = []
+        for i in range(N + 1):   # an arc in the local YZ plane (faces a camera on the x axis), thin at both ends
+            t = i / N; th = rad(-75 + 150 * t); w = wid * math.sin(math.pi * t) + 0.004
+            ring.append((bm.verts.new((0, rad_ * math.cos(th), rad_ * math.sin(th))), bm.verts.new((0, (rad_ - w) * math.cos(th), (rad_ - w) * math.sin(th)))))
+        for a, b in zip(ring, ring[1:]): bm.faces.new((a[0], b[0], b[1], a[1]))
+        bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new("slash", me); scn.collection.objects.link(o); FX.append(o)
+        o.data.materials.append(W.mat(f"slash{k}", col, emit=col, strength=stren))
+        o.location = V(center) + V((0.01 * k, 0, 0)); o.rotation_euler = (rad(tilt), 0, 0); o.keyframe_insert("rotation_euler", frame=f)
+        o.rotation_euler = (rad(tilt + 25), 0, 0); o.keyframe_insert("rotation_euler", frame=f + life)   # it turns and goes; never scales
+        for fr, hid in ((f - 1, True), (f, False), (f + life, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
+REN_RIM, ALD_RIM = (0.25, 0.55, 1.0), (1.0, 0.62, 0.08)
 
 # ------------------------------------------------------------------ camera
 cam = bpy.data.cameras.new("cam"); CO = bpy.data.objects.new("cam", cam); scn.collection.objects.link(CO); scn.camera = CO
@@ -211,15 +227,17 @@ def S_dash(f0, n):
     FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
     for k in range(0, n, 4): burst((0, 4.6 - 3.4 * k / n, 0.05), f0 + k + 1, n=4, size=0.1, spread=0.5, life=10, seed=k)
 shot("dash", 20, S_dash, [(0, (0.6, 7.2, 0.22), (0, 3.5, 0.35), 24), (19, (0.6, 3.6, 0.22), (0, 0.5, 0.45), 24)],
-     sounds=[("whoosh_air", 0, 0), ("riser_burst", 20, 0)])
+     impact=[(0, 20, "lines")], sounds=[("whoosh_air", 0, 0), ("riser_burst", 20, 0)])
 def S_clash(f0, n):
     place("ren", f0, xy=(0, -0.62)); place("aldric", f0, xy=(0, 0.62))
     set_pose("ren", "guard", f0); set_pose("ren", "swipeA", f0 + 3); set_pose("ren", "swipeB", f0 + 7)
     set_pose("aldric", "guard", f0); set_pose("aldric", "windup", f0 + 3); set_pose("aldric", "slash", f0 + 7)
     FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="angryFrown")
     star((0, 0, 1.25), f0 + 7, 7); burst((0, 0, 0.05), f0 + 7, n=12, size=0.14, spread=1.3, life=16, seed=7)
+    slash((0.05, -0.15, 1.2), f0 + 7, REN_RIM, tilt=40, r=0.9); slash((0.08, 0.15, 1.25), f0 + 7, ALD_RIM, tilt=-40, r=1.0)
+# roblox-vfx beats: a dark beat right before the brightest frame, then impact frames with black separators
 shot("clash", 26, S_clash, [(0, (3.0, -0.3, 1.1), (0, 0, 1.05), 32), (25, (2.5, -0.25, 1.05), (0, 0, 1.05), 32)],
-     impact=[(7, 1, "white"), (8, 2, "ink"), (10, 1, "redInk"), (11, 1, "invert")],
+     impact=[(5, 2, "dark"), (7, 1, "white"), (8, 1, "ink"), (9, 1, "black"), (10, 1, "redInk"), (11, 1, "black"), (12, 1, "invert")],
      sounds=[("telescope_clang", 7, 2), ("cannon_fire", 7, -4), ("whoosh_quick", 3, 0)])
 def S_hit(f0, n):
     place("ren", f0, xy=(0, -0.62)); place("aldric", f0, xy=(0, 0.62)); place("aldric", f0 + 5, xy=(0, 0.62)); place("aldric", f0 + 12, xy=(0, 1.3))
@@ -228,9 +246,9 @@ def S_hit(f0, n):
     for o in [SWORD["aldric"]] + list(SWORD["aldric"].children):
         o.hide_render = False; o.keyframe_insert("hide_render", frame=f0); o.hide_render = True; o.keyframe_insert("hide_render", frame=f0 + 5)
     FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="angryFrown"); FACE_PLAN.setdefault(f0 + 5, {})["aldric"] = "shocked"
-    star((0, 0.3, 1.1), f0 + 5, 6)
+    star((0, 0.3, 1.1), f0 + 5, 6); slash((0, 0.25, 1.1), f0 + 4, REN_RIM, tilt=-20, r=1.1)
 shot("ren_hits", 22, S_hit, [(0, (-2.8, -0.9, 0.55), (0, 0, 1.0), 30), (21, (-2.4, -0.8, 0.55), (0, 0, 1.0), 30)],
-     impact=[(5, 2, "ink"), (7, 1, "white")], sounds=[("cannon_fire", 5, 0), ("telescope_clang", 5, -6), ("crowd_gasp", 8, -10)])
+     impact=[(3, 1, "dark"), (5, 2, "ink"), (7, 1, "white")], sounds=[("cannon_fire", 5, 0), ("telescope_clang", 5, -6), ("crowd_gasp", 8, -10)])
 def S_spin(f0, n):
     flyshow(f0)
     for k in range(0, n, 2):
@@ -285,7 +303,17 @@ TOTAL = OFFS[-1]
 CHECK = [OFFS[i] + int(s["n"] * 0.5) for i, s in enumerate(SHOTS)] + [OFFS[6] + 8, OFFS[7] + 5]
 
 # ------------------------------------------------------------------ impact frames, applied to the written frame
-def impact(path, mode):
+def focus_lines(w, h, seed):
+    """anime speed lines from the frame edge toward the middle; redrawn on 2s (roblox-vfx anime_cel: shapes hold on 2s)"""
+    r = random.Random(seed // 2); ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = xs - w * 0.5, ys - h * 0.5; ang = np.arctan2(dy, dx).ravel(); rr = (np.hypot(dx, dy) / (0.5 * math.hypot(w, h))).ravel()
+    m = np.zeros(w * h, np.float32)
+    for _ in range(46):
+        a, wd, r0 = r.uniform(-math.pi, math.pi), r.uniform(0.004, 0.012), r.uniform(0.45, 0.75)
+        d = np.abs((ang - a + math.pi) % (2 * math.pi) - math.pi)
+        m = np.maximum(m, ((d < wd * (rr - r0) / (1 - r0)) & (rr > r0)).astype(np.float32))
+    return m[:, None]
+def impact(path, mode, f=0):
     im = bpy.data.images.load(path); w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px)
     c = px.reshape(-1, 4)[:, :3]; li = c @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     th = float(np.percentile(li, 45))   # the darker shapes (people, swords) go black, the snow and sky white
@@ -293,6 +321,9 @@ def impact(path, mode):
     if mode == "white": c[:] = c + (1 - c) * 0.82
     elif mode == "invert": c[:] = 1 - c
     elif mode == "ink": c[:] = ink
+    elif mode == "dark": c[:] = (c * 0.5 + li[:, None] * 0.5) * 0.35   # the dark beat before the flash
+    elif mode == "black": c[:] = 0.02                                  # a separator between impact frames
+    elif mode == "lines": lm = focus_lines(w, h, f); c[:] = c * (1 - 0.85 * lm) + 0.85 * lm
     else: c[:] = np.array([0.02, 0.02, 0.02]) * (1 - ink) + np.array([0.92, 0.08, 0.06]) * ink
     im.pixels.foreach_set(px); im.filepath_raw = path; im.file_format = "JPEG"; im.save(); bpy.data.images.remove(im)
 
@@ -342,7 +373,7 @@ for i, s in enumerate(SHOTS):
     for (lf, nf, mode) in s["impact"]:
         for f in range(f0 + lf, f0 + lf + nf):
             p = os.path.join(FR, f"{f:04d}.jpg")
-            if os.path.exists(p) and f in frames: impact(p, mode)
+            if os.path.exists(p) and f in frames: impact(p, mode, f)
     print(f"SHOT {i + 1:02d} {s['id']} frames {f0}-{f0 + n - 1}", flush=True)
     for o in list(scn.objects):
         if o.animation_data: o.animation_data_clear()

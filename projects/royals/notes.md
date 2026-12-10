@@ -57,3 +57,7 @@ clash with impact frames (white, ink, red ink, inverted), Ren's lunge, Aldric's 
 the sword stabbing into the snow, Aldric glaring from the ground, Ren calm, "Enough!", red-ink fury close-up, wide.
 Sounds from sfx/: warrior risers on the hook and hits, telescope_clang + cannon_fire on the clash, sword_shing,
 metal_clatter, thud_pile, whooshes, wind bed. Checked as Cycles stills in the cloud; the video renders on zaiyh's PC.
+VFX pass (2026-12-09, from the SyphoDev roblox-vfx skill, installed in ~/.claude/skills; its anime_cel style and BEATS rules,
+done in Blender since the skill itself builds Roblox Studio kits): cel slash crescents born at full size (white core, Ren blue /
+Aldric gold rim, 4 frames), a dark beat before each flash, black separators between the clash's impact frames, and speed lines
+redrawn on 2s during the dash. The whole render takes about 2.5 min on the PC.
