@@ -50,3 +50,4 @@
   The narration lives only in the main vault folder (projects/snow-footprints/audio, git-ignored).
 - v3 rendered 21:49 (frames kept in public/blender/snow-footprints): no black frames, fibber2 clean, mix without dings/risers. Phone copy out/snow-footprints_v3_phone.mp4 sent to zaiyh.
 - 2026-12-09 22:00: zaiyh approved v3 ("All right, that's fine."). Final: out/snow-footprints_blender.mp4 in the zaiyhsvault-snow folder.
+- 2026-12-09: zaiyh: merge snow-footprints into main LATER, once the other session's royals work on main is done (faces, movement, sfxDrop, render_all -Keep/cast faces all live only on this branch).
