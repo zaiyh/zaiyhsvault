@@ -126,6 +126,11 @@ with two stripes; "uniform" trousers (crease, side stripe; boots with a cuff); g
 cape, headmaster white cape). Cast: Ren, Aldric (prince), Lina (academy kitchen, gray dress + apron), Mom (worn knit,
 poor), Dad (flashback, gray work clothes), headmaster (royal white/gold, white hair), royal guard, gray students, gold
 students. Black hair reads dark brown under the sheet's warm light; it read black in the courtyard daylight.
+Cast update 2: Ren's hair = StudentGojoSatoruModel (spiky, black, lifted 0.15); his face is being picked from the
+"Part" face kit (Documents/roblox blendeer) - zaiyh rejected eyes moved low. Lina: feminine dress (r6 kind/style "dress":
+apron bib, blue neck bow, puffed sleeves, pleated gray skirt) and the McdonaldsNekoWorker face (assets/roblox/faces/lina_neko.png,
+white keyed out; one fixed face for all expressions). zaiyh dislikes the closed-eye smile (happyArcs): use it rarely.
+Hair fit checked front + side (cast_sheet CLOSE/SIDE): Dad -> Michi hair, gold_student_b -> Slay (Toji and Nobara hid faces).
 FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
 everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
 varied looks and reactions, richer lighting and set dressing, more FX detail.

@@ -1,12 +1,12 @@
 {
  "_note": "royals cast (stage 4). Ordinaries: gray and black academy uniform. Royals / Extraordinaries: white and gold (zaiyh, 2026-12-09). Ren is new (not zaiyh's main character), black anime hair. Every entry uses the story build.",
  "_sheets": {
-  "main": "ren:determined,aldric:smug,lina:happyArcs,mom:happyArcs,dad:determined,headmaster:stern",
+  "main": "ren:determined,aldric:smug,lina:neutralTalk,mom:neutralTalk,dad:determined,headmaster:stern",
   "support": "gray_student_a:neutralTalk,gray_student_b:neutralTalk,gold_student_a:smug,gold_student_b:smug,royal_guard:stern"
  },
  "ren": {
   "build": "story", "skin": "#d9a27a",
-  "hair": {"roblox": [{"files": ["library/MegumiRyomenSukunaModel/MegumiRyomenSukunaModel_Handle84.obj"], "color": "#050506"}]},
+  "hair": {"roblox": [{"files": ["library/StudentGojoSatoruModel/StudentGojoSatoruModel_Handle92.obj"], "color": "#050506", "offset": [0, 0.15, 0]}]},
   "outfit": {
    "torso": {"kind": "uniform", "color": "#858a93", "lapel": "#1a1b1f", "shirt": "#3c3f46", "tie": "#141417", "buttons": "#1a1b1f", "crest": "#c4c8cf", "piping": "#1a1b1f"},
    "sleeves": {"color": "#858a93"},
@@ -27,10 +27,11 @@
   "build": "story", "skin": "#f3d6bd",
   "hair": {"roblox": [{"files": ["library/Purple/Purple_Handle35.obj"], "color": "#6a3a1e"}]},
   "outfit": {
-   "torso": {"kind": "jacket", "color": "#9ca0a8", "inner": "#f4f2ee", "trim": "#2a2b30"},
-   "sleeves": {"color": "#9ca0a8", "length": 0.5},
-   "legs": {"color": "#2a2b30", "style": "skirt", "shoes": "#1a1a1c", "shoeStyle": "flat"}
-  }
+   "torso": {"kind": "dress", "color": "#8f949d", "apron": "#f6f4ef", "bow": "#6f9fd8"},
+   "sleeves": {"color": "#8f949d", "length": 0.32},
+   "legs": {"color": "#8f949d", "style": "dress", "stockings": "#f2efe8", "shoes": "#1a1a1c", "shoeStyle": "flat"}
+  },
+  "faceImage": "faces/lina_neko.png", "faceSpan": 1.25
  },
  "mom": {
   "build": "story", "skin": "#d9a27a",
@@ -43,7 +44,7 @@
  },
  "dad": {
   "build": "story", "skin": "#d9a27a",
-  "hair": {"roblox": [{"files": ["library/Toji/Toji_Handle1.obj"], "color": "#050506"}]},
+  "hair": {"roblox": [{"files": ["library/Michi/Michi_Handle99.obj"], "color": "#050506"}]},
   "outfit": {
    "torso": {"kind": "plain", "color": "#5c6068"},
    "sleeves": {"color": "#5c6068", "length": 0.7},
@@ -81,7 +82,7 @@
  },
  "gold_student_b": {
   "build": "story", "skin": "#8d5a3c",
-  "hair": {"roblox": [{"files": ["library/Nobara/Nobara_Handle36.obj"], "color": "#b0502a"}]},
+  "hair": {"roblox": [{"files": ["library/Slay/Slay_Handle27.obj"], "color": "#b0502a"}]},
   "outfit": {
    "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#d6a62e", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
    "sleeves": {"color": "#f3f1ea"},

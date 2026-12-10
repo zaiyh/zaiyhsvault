@@ -109,6 +109,16 @@ def shirt(spec, hand_skin):
         F.disc(0.77, 0.7, 0.022, lap)
         for x0 in (0.07, 0.71): F.rect(x0, 0.2, x0 + 0.22, 0.235, pip)                             # lower pocket flaps
         F.rect(0, 0, 1, 0.03, pip)                                                                  # hem piping
+    elif kind == "dress":   # a feminine kitchen dress (royals' Lina, zaiyh 2026-12-09): round collar, neck bow, frilled apron bib
+        wh, rib = o.get("apron", "#f6f4ef"), o.get("bow", "#7fa6d6"); edge = AV.mix_hex(wh, "#000000", 0.12)
+        F.put((F.Y > 0.3) & (np.abs(F.X - 0.5) < 0.17) & (F.Y < 0.66 + 0.035 * np.cos((F.X - 0.5) * 70)), wh)   # bib, scalloped top
+        F.put((F.Y > 0.3) & (np.abs(np.abs(F.X - 0.5) - 0.17) < 0.012) & (F.Y < 0.68), edge)     # bib frill edges
+        F.rect(0.08, 0.1, 0.92, 0.17, wh); F.rect(0.08, 0.1, 0.92, 0.112, edge)                   # apron waistband
+        F.seg(0.33, 0.66, 0.2, 1.0, 0.018, wh); F.seg(0.67, 0.66, 0.8, 1.0, 0.018, wh)            # apron straps
+        F.put(np.hypot((F.X - 0.41) / 1.2, F.Y - 0.98) < 0.1, wh); F.put(np.hypot((F.X - 0.59) / 1.2, F.Y - 0.98) < 0.1, wh)   # round collar
+        F.put((np.abs(F.X - 0.5) < 0.09) & (np.abs(F.Y - 0.86) < 0.012 + 0.4 * np.abs(F.X - 0.5)), rib)   # neck bow
+        F.disc(0.5, 0.86, 0.018, AV.mix_hex(rib, "#000000", 0.2))
+        for yy in (0.55, 0.45, 0.35): F.disc(0.5, yy, 0.012, edge)                               # little bib buttons
     if "sash" in gear:
         F.seg(0.05, 1.05, 0.95, -0.05, 0.075, gear["sash"]["color"]); F.disc(0.7, 0.72, 0.085, gear["sash"].get("rosette", "#ffffff")); F.disc(0.7, 0.72, 0.04, gear["sash"]["color"])
     if "belt" in gear: F.rect(0, 0, 1, 0.08, gear["belt"]); F.rect(0.44, 0, 0.56, 0.08, "#c8a040")
@@ -117,6 +127,11 @@ def shirt(spec, hand_skin):
     if kind == "uniform":   # back seam, collar, hem piping; side seams
         pip = o.get("piping", o.get("lapel", dark)); B.rect(0.497, 0, 0.503, 0.85, dark); B.rect(0.3, 0.9, 0.7, 1, o.get("lapel", dark)); B.rect(0, 0, 1, 0.03, pip)
         S.rect(0.47, 0, 0.53, 1, dark); S.rect(0, 0, 1, 0.03, pip)
+    if kind == "dress":   # apron band round the sides and a big bow tied at the back, collar at the back of the neck
+        wh = o.get("apron", "#f6f4ef"); B.rect(0, 0.1, 1, 0.17, wh); S.rect(0, 0.1, 1, 0.17, wh)
+        for sx in (-1, 1): B.put(np.hypot((B.X - 0.5 - sx * 0.1) / 1.6, B.Y - 0.135) < 0.07, wh)   # bow loops
+        B.seg(0.48, 0.12, 0.4, -0.05, 0.025, wh); B.seg(0.52, 0.12, 0.6, -0.05, 0.025, wh)         # bow tails
+        B.rect(0.3, 0.93, 0.7, 1, wh)
     torso = {"front": imat("shirtF", F.image("shirtF")), "back": imat("shirtB", B.image("shirtB")), "left": imat("shirtS", S.image("shirtS")),
              "top": cmat(c), "bottom": cmat(spec["outfit"]["legs"]["color"])}; torso["right"] = torso["left"]
     sl = spec["outfit"].get("sleeves", {}); slen = min(sl.get("length", 1.0), 0.86); scol = sl.get("color", c)
@@ -126,6 +141,8 @@ def shirt(spec, hand_skin):
         for k in range(1, n, 2): A.put((A.Y > 1 - slen) & (A.Y > k / n) & (A.Y < (k + 1) / n), c2)
     if kind == "jacket": A.rect(0, 1 - slen, 1, 1 - slen + 0.06, o.get("trim", c))
     if kind == "sweater": A.rect(0, 1 - slen, 1, 1 - slen + 0.07, c2)
+    if kind == "dress":     # short puffed sleeve with a white frilled cuff
+        b = 1 - slen; A.rect(0, b, 1, b + 0.06, o.get("apron", "#f6f4ef")); A.put((A.Y > b - 0.03) & (A.Y < b) & (np.cos(A.X * 40) > 0), o.get("apron", "#f6f4ef"))
     if kind == "uniform":   # cuff with two stripes of piping, and a shirt cuff peeking out
         pip = o.get("piping", o.get("lapel", dark)); b = 1 - slen
         A.rect(0, b, 1, b + 0.03, o.get("shirt", "#f2f2f4")); A.rect(0, b + 0.05, 1, b + 0.07, pip); A.rect(0, b + 0.1, 1, b + 0.115, pip)
@@ -142,6 +159,11 @@ def pants(spec, skin):
         if style == "cargo" and k in ("left", "right"): cv.rect(0.2, 0.45, 0.8, 0.65, AV.mix_hex(c, "#000000", 0.2))
         if style == "cargo" and k == "front": cv.rect(0.15, 0.42, 0.85, 0.47, AV.mix_hex(c, "#000000", 0.15))
         top = {"hightop": 0.28, "sneaker": 0.16, "flat": 0.1, "loafer": 0.12, "boot": 0.3}.get(L.get("shoeStyle"), 0.14)
+        if style == "dress":     # flared skirt to below the knee with a scalloped hem, the apron down the front, stockings
+            hem = 0.42 + 0.025 * np.cos(cv.X * 38); stock = L.get("stockings", "#f2efe8")
+            cv.put(cv.Y < hem, stock); cv.put((cv.Y >= hem) & (cv.Y < hem + 0.04), AV.mix_hex(c, "#000000", 0.15))   # hem band
+            for k2 in range(1, 4): cv.rect(k2 / 4 - 0.006, 0.47, k2 / 4 + 0.006, 1, AV.mix_hex(c, "#000000", 0.08))   # pleats
+            if k == "front" and "apron" in L: cv.put((cv.Y >= hem + 0.08) & (np.abs(cv.X - 0.5) < 0.36), L["apron"])     # optional apron skirt
         if style == "uniform":   # pressed trousers: a crease down the front, a stripe down the outer side
             if k == "front": cv.rect(0.48, top, 0.52, 1, AV.mix_hex(c, "#000000", 0.18))
             if k in ("left", "right"): cv.rect(0.4, top, 0.6, 1, L.get("stripe", AV.mix_hex(c, "#000000", 0.3)))
@@ -252,10 +274,48 @@ def roblox_face(face, blue_nose=0.0, S=2048):
     im = bpy.data.images.new(f"rface_{face}_{key[1]}", S // 2, S // 2, alpha=True); im.pixels.foreach_set(img.ravel()); im.pack()
     _FIMG[key] = im; return im
 
+def touch_face(src, fs, name):
+    """A per-character copy of a face decal (cast "face": {"eyeTop": 0-1, the highest the eyes may sit, "lashes": true, "blush": true}):
+    finds the eyes (dark ink above the mouth) on whatever expression it is, moves them down (so a long fringe does not hide
+    them), adds two lashes at each eye's outer top corner and a soft blush under each eye. royals 2026-12-09."""
+    if not any(fs.get(k) for k in ("eyeTop", "lashes", "blush")): return src
+    if name in bpy.data.images: return bpy.data.images[name]
+    w, h = src.size; a = np.array(src.pixels[:], np.float32).reshape(h, w, 4)      # row 0 is the bottom
+    ink = (a[..., 3] > 0.5) & (a[..., :3].mean(-1) < 0.35); rows = np.where(ink.any(1))[0]
+    if rows.size == 0: return src
+    top, bot = rows.max(), rows.min(); gap = np.where(np.diff(rows) > h * 0.04)[0]    # the blank band between mouth and eyes
+    cut = int((rows[gap[-1]] + rows[gap[-1] + 1]) / 2) if gap.size else (top + bot) // 2
+    d = int(max(0, top - fs["eyeTop"] * h)) if fs.get("eyeTop") else 0        # eyes top no higher than eyeTop (0-1 from the bottom)
+    if d and gap.size:
+        d = max(0, min(d, rows[gap[-1] + 1] - rows[gap[-1]] - int(h * 0.04)))          # never onto the mouth
+        a[cut - d:h - d] = a[cut:h].copy(); a[h - d:] = 0
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+    def put(m, col, al):   # paint over (straight alpha, values as stored in the PNG)
+        c = np.array([int(col[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32); a0 = a[m, 3:4]; na = al + a0 * (1 - al)
+        a[m, :3] = (c * al + a[m, :3] * a0 * (1 - al)) / np.maximum(na, 1e-6); a[m, 3] = na[:, 0]
+    def seg(x0, y0, x1, y1, th):
+        dx, dy = x1 - x0, y1 - y0; t = np.clip(((X - x0) * dx + (Y - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+        return np.hypot(X - x0 - t * dx, Y - y0 - t * dy) < th
+    eye = (a[..., 3] > 0.5) & (a[..., :3].mean(-1) < 0.35) & (Y > cut - d)
+    for side in (X < w / 2, X >= w / 2):
+        ys, xs = np.where(eye & side)
+        if xs.size < 20: continue
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); out = x0 if side[0, 0] else x1; s = -1 if side[0, 0] else 1
+        if fs.get("lashes"):   # a lid line over the eye and three lashes flicking outward (up-pointing ones hide in fringes)
+            inn = x1 if s < 0 else x0; put(seg(inn - s * w * 0.01, y1 + h * 0.012, out + s * w * 0.02, y1 + h * 0.022, h * 0.008), "#050505", 1.0)
+            for ux, uy in ((0.055, 0.0), (0.05, 0.025), (0.035, 0.045)):
+                put(seg(out + s * w * 0.02, y1 + h * 0.02, out + s * (0.02 + ux) * w, y1 + h * (0.02 + uy), h * 0.007), "#050505", 1.0)
+        if fs.get("blush"):
+            put((((X - (x0 + x1) / 2) / (w * 0.07)) ** 2 + ((Y - (y0 - h * 0.05)) / (h * 0.025)) ** 2) < 1, "#f2879a", 0.55)
+    im = bpy.data.images.new(name, w, h, alpha=True); im.pixels.foreach_set(a.ravel()); im.pack(); return im
+
 # ------------------------------------------------------------------ head: the classic round head with a face decal projected on the front
 def head(spec, face, skin, blue_nose, hc, parent):
     o = dpart("head", "head", None, None, smooth=True)          # the real Roblox head from the user's dummy
     img = face_decal(face, spec.get("faceSet") != "comic"); span = 1.25                          # a Roblox face decal covers the head's front
+    if spec.get("faceImage"):   # one fixed face picture for every expression (royals' Lina: the Neko worker's feminine eyes, zaiyh 2026-12-09)
+        img = bpy.data.images.load(os.path.join(RBX, spec["faceImage"]), check_existing=True); span = spec.get("faceSpan", span)
+    elif img is not None and spec.get("face"): img = touch_face(img, spec["face"], spec["_key"] + "_" + face)
     if img is None: img, span = roblox_face(face, blue_nose), 2.3  # fallback: drawn face
     m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
     b.inputs["Roughness"].default_value = 0.7   # matte, so the face's black stays black
