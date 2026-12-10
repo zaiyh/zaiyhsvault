@@ -111,6 +111,26 @@ if VIDEO:
     SPAN = {i + 1: (START[i], START[i + 1] if i + 1 < len(START) else TOTAL) for i in range(len(START))}
     MOVES = ("push", "arc_l", "pull", "arc_r", "rise")
 
+def live_faces(n):
+    """every shown face decal with its blink (<face>__blink.png) and open-mouth (<face>__open.png) pictures, a phase from
+    its owner's name, and whether its owner speaks this shot (a line in quotes: the first person STAGING names)"""
+    words = BS.SHOTS[n - 1][0]; speaker = next(iter(BS.STAGING.get(n, {})), "").lstrip("+-") if words.lstrip()[:1] in "\"“" else ""
+    out, seen = [], set()
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.hide_render or not o.material_slots: continue
+        root = o
+        while root.parent: root = root.parent
+        if root.hide_render: continue
+        for s in o.material_slots:
+            if not s.material or not s.material.use_nodes: continue
+            for nd in s.material.node_tree.nodes:
+                if nd.type != "TEX_IMAGE" or not nd.image or "faces" not in nd.image.filepath.replace("\\", "/") or nd in seen: continue
+                seen.add(nd); fp = bpy.path.abspath(nd.image.filepath); stem = os.path.splitext(fp)[0]
+                var = [bpy.data.images.load(stem + sfx, check_existing=True) if os.path.exists(stem + sfx) else None for sfx in ("__blink.png", "__open.png")]
+                ph = sum(map(ord, root.name)) * 7 % 97
+                out.append((nd, nd.image, var[0], var[1], ph, root.name.split(".")[0] == speaker))
+    return out
+
 def video_shot(n, cam, kw):
     f0, f1 = SPAN[n]; scn = bpy.context.scene
     c = cam.copy(); c.data = cam.data.copy(); scn.collection.objects.link(c)
@@ -125,10 +145,15 @@ def video_shot(n, cam, kw):
     r.image_settings.file_format = "JPEG"; r.image_settings.quality = 92; os.makedirs(VIDEO, exist_ok=True)
     frames = sorted({f0, (f0 + f1) // 2, f1 - 1}) if os.environ.get("BOARD_VIDEO_STILLS") else range(f0, f1)
     over = os.environ.get("BOARD_VIDEO_OVERWRITE") == "1"
+    live = live_faces(n)
     for f in frames:   # one frame at a time: skips frames already on disk, so a stopped run resumes
         out = os.path.join(VIDEO, f"{f:04d}.jpg")
         if os.path.exists(out) and not over: continue
+        for node, base, blink, mouth, ph, talk in live:   # faces are alive: blinks on each person's own rhythm, the speaker's mouth flaps
+            b = blink and (f + ph) % (90 + ph % 50) < 4
+            node.image = blink if b else (mouth if talk and mouth and (f // 4) % 2 else base)
         scn.frame_set(f); c.location = at(f); r.filepath = out; bpy.ops.render.render(write_still=True)
+    for node, base, *_ in live: node.image = base
     bpy.data.objects.remove(c, do_unlink=True)
 
 os.makedirs(OUTDIR, exist_ok=True)
