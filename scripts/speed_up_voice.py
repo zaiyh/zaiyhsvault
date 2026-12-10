@@ -36,8 +36,9 @@ tmp=out+".tmp.wav"
 # rubberband stretches with formants kept and crisp transients (atempo at 1.5x warbled and smeared consonants), (no de-esser, no formant setting: zaiyh 2026-12-10 "remove any pitch alters"; pitch=1 is explicit, the voice keeps its own pitch and tone) deesser was removed; it tamed
 # the hiss the speed-up brings out; volume -4 dB first so a loud take cannot clip after the stretch (the mixer sets the level). Same tempo, so the timings (and words.json) are unchanged.
 # cleaner voice (zaiyh 2026-12-10 "make it sound cleaner"; none of it moves pitch): -2.5 dB of mud at 280 Hz, +2 dB clarity at
-# 3.5 kHz, gentle 2.5:1 levelling so soft word ends stay up, a light de-esser. STRETCH: rubberband (pitch=1) or atempo (env VOICE_STRETCH=atempo)
-STRETCH=("atempo={speed}" if os.environ.get("VOICE_STRETCH")=="atempo" else "rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard")
+# 3.5 kHz, gentle 2.5:1 levelling so soft word ends stay up, a light de-esser. STRETCH: atempo (default) or rubberband (env VOICE_STRETCH=rubberband)
+# atempo is the default: zaiyh A/B, 2026-12-10, "B is miles better" (rubberband sounded smeared/phasey). VOICE_STRETCH=rubberband to compare.
+STRETCH=("rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard" if os.environ.get("VOICE_STRETCH")=="rubberband" else "atempo={speed}")
 AF="volume=-4dB,adeclick=w=55:o=75,highpass=f=70,"+STRETCH+",equalizer=f=280:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:makeup=2,deesser=i=0.25,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
 # the last sentence plays slower (zaiyh's royals ending: at 1.5x "light it" ran together into "like it"): split in the pause
 # before it, stretch each part on its own (each padded 0.6 s, since rubberband eats a file's first moment), join

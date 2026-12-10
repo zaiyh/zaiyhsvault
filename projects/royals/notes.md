@@ -234,3 +234,4 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - zaiyh: "don't make it as fast": now speed_up_voice ... 1.35 0.27 0.3 1.15 (243 wpm, was 272; mix 2:51, under 3:00). Studio pace target in voice_check stays 270 but royals uses 243.
 - zaiyh: "as slow as it can go without trimming the script, remove any pitch alters": speed_up_voice ... 1.29 0.27 0.3 1.1 -> 232 wpm, mix 2:58.5 (the 3:00 limit). The stretch is tempo only (rubberband pitch=1, no formant setting, no de-esser). voice_check's 270 wpm pace WARN is expected for royals.
 - "make it sound cleaner": voice EQ (-2.5 dB at 280 Hz, +2 dB at 3.5 kHz), 2.5:1 levelling, light de-esser (none move pitch); music 10 dB under the voice (--bed-db 10). A/B sent: A = rubberband (in use), B = atempo (VOICE_STRETCH=atempo, audio/narration_fast_B.wav).
+- zaiyh picked B (atempo): "B is miles better". atempo is now the default in speed_up_voice.py; the mix in use is B (music 10 dB under).
