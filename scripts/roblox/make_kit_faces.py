@@ -26,7 +26,78 @@ FACES = {   # story face name: (eyes, mouth), Face Kit 2 part names without "_di
     "wink": ("Wink2", "Happy32"), "pout": ("Dot4", "Sad2"), "touched": ("Sorry2", "Happy52"),
     "holdingTears": ("Woah2", "Sad22"), "angryTalk": ("Bocchi2", "Chub2"), "fuming": ("Bocchi2", "Gruuuu2"),
     "relieved": ("Yup2", "Happy52"), "sleep": ("Closed2", "Neutral2"),
+    "crying": ("Woah2", "Sad22"), "sick": ("Tired2", "Sad22"),
 }
+MOUTH_SCALE = {"sick": (0.55, 18)}
+PAINT = {   # painted on top of the kit parts (royals, zaiyh: "see him crying a little"; "Mom visibly sick, see her eyes")
+    "crying": ("tears", "blush"), "sick": ("bags", "pale", "sweat"),
+}
+
+def eye_centres(eyes_img):
+    """x centre and bottom of each eye of an eyes part (after the 14 px drop)"""
+    A = eyes_img.getchannel("A"); out = []
+    for x0, x1 in ((0, 128), (128, 256)):
+        bb = A.crop((x0, 0, x1, 256)).getbbox()
+        if bb: out.append(((bb[0] + bb[2]) / 2 + x0, bb[3] + 14))
+    return out
+
+def paint(im, eyes_img, marks):
+    import math
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im, "RGBA"); ec = eye_centres(eyes_img)
+    for (cx, by) in ec:
+        if "tears" in marks:   # wet lower lids, a stream down each cheek that wobbles, a drop at the end with a glint
+            d.arc((cx - 20, by - 26, cx + 20, by + 6), 20, 160, fill=(120, 196, 236, 245), width=4)
+            o = -14 if cx < 128 else 14                                                     # down the outer cheek, clear of the mouth
+            for k in range(19):
+                y = by + 2 + k * 3; x = cx + o + 2.2 * math.sin(k * 0.7)
+                d.ellipse((x - 4.5, y - 3, x + 4.5, y + 3), fill=(140, 206, 242, 235))
+            yd = by + 64; d.ellipse((cx + o - 7, yd - 8, cx + o + 7, yd + 10), fill=(140, 206, 242, 245)); d.ellipse((cx + o - 3, yd - 4, cx + o, yd), fill=(255, 255, 255, 255))
+        if "bags" in marks:
+            d.arc((cx - 22, by - 18, cx + 22, by + 10), 25, 155, fill=(96, 66, 86, 200), width=4)
+            d.arc((cx - 20, by - 12, cx + 20, by + 16), 30, 150, fill=(128, 98, 118, 130), width=3)
+    if "blush" in marks:
+        for (cx, by) in ec: d.ellipse((cx - 22, by + 14, cx + 4, by + 26), fill=(232, 120, 140, 150))
+    if "pale" in marks:
+        for (cx, by) in ec: d.ellipse((cx - 24, by + 16, cx + 6, by + 32), fill=(168, 178, 152, 110))
+    if "sweat" in marks: d.ellipse((186, 70, 196, 88), fill=(150, 214, 240, 235)); d.polygon(((186, 76), (196, 76), (191, 62)), fill=(150, 214, 240, 235))
+    return im
+
+FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
+    # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
+    "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown")}},   # Ren (royals)
+}
+
+def fixed_variants():
+    import math
+    from PIL import ImageDraw
+    for name, f in FIXED.items():
+        src = Image.open(os.path.join(ROOT, "assets", "roblox", "faces", name + ".png")).convert("RGBA")
+        for face, marks in f["variants"].items():
+            im = src.copy(); px = im.load(); d = ImageDraw.Draw(im, "RGBA"); K = (20, 20, 20, 255)
+            def wipe(b):
+                for x in range(b[0], b[2]):
+                    for y in range(b[1], b[3]): px[x, y] = (0, 0, 0, 0)
+            if "sadbrows" in marks:   # inner ends up: grief
+                for b in f["brows"]: wipe(b)
+                (lx, ly), (rx, ry) = f["eyes"]
+                d.line(((lx - 42, ly - 22), (lx + 34, ly - 44)), fill=K, width=8); d.line(((rx + 42, ry - 22), (rx - 34, ry - 44)), fill=K, width=8)
+            if "frown" in marks:      # a trembling frown
+                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; pts = []
+                for k in range(41):
+                    t = k / 40 * 2 - 1; pts.append((cx + t * 62, y0 + 30 - 22 * (1 - t * t) + 3.0 * math.sin(k * 0.45)))
+                d.line(pts, fill=K, width=8, joint="curve")
+            for (cx, cy) in f["eyes"]:
+                o = -20 if cx < 224 else 20
+                if "tears" in marks:
+                    d.arc((cx - 30, cy - 28, cx + 30, cy + 22), 20, 160, fill=(120, 196, 236, 245), width=6)
+                    for k in range(30):
+                        y = cy + 18 + k * 4.5; x = cx + o + 3.5 * math.sin(k * 0.6)
+                        d.ellipse((x - 7, y - 5, x + 7, y + 5), fill=(140, 206, 242, 235))
+                    yd = cy + 160; d.ellipse((cx + o - 11, yd - 12, cx + o + 11, yd + 15), fill=(140, 206, 242, 245)); d.ellipse((cx + o - 5, yd - 6, cx + o, yd), fill=(255, 255, 255, 255))
+                if "blush" in marks: d.ellipse((cx - 40, cy + 34, cx + 4, cy + 54), fill=(232, 120, 140, 140))
+            im.save(os.path.join(ROOT, "assets", "roblox", "faces", f"{name}_{face}.png"))
 
 def main(kit=None):
     os.makedirs(PARTS, exist_ok=True)
@@ -37,7 +108,13 @@ def main(kit=None):
         # parts share one face layout at different resolutions (128/224/256): scale to 256 and stack without moving
         a, b = (Image.open(os.path.join(PARTS, p + ".png")).convert("RGBA").resize((256, 256), Image.LANCZOS) for p in (eyes, mouth))
         # eyes 14 px lower: this cast's fringes (the narrator's, Grandma's) hid the kit's eye line
-        Image.alpha_composite(b, a.transform(a.size, Image.AFFINE, (1, 0, 0, 0, 1, -14))).save(os.path.join(OUT, name + ".png"))
+        if name in MOUTH_SCALE:   # a smaller mouth, set lower (a wide frown under long hair read as a mustache)
+            k, dy = MOUTH_SCALE[name]; bb = b.getchannel("A").getbbox(); cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+            b = b.transform(b.size, Image.AFFINE, (1 / k, 0, cx - cx / k, 0, 1 / k, cy - (cy + dy) / k), Image.BICUBIC)
+        im = Image.alpha_composite(b, a.transform(a.size, Image.AFFINE, (1, 0, 0, 0, 1, -14)))
+        if name in PAINT: im = paint(im, a, PAINT[name])
+        im.save(os.path.join(OUT, name + ".png"))
+    fixed_variants()
     print(len(FACES), "faces from", len(used), "parts ->", OUT)
 
 if __name__ == "__main__":

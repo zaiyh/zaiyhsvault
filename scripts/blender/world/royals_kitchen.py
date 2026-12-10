@@ -150,6 +150,30 @@ W.text("GOLD HALL", (X1 - 0.45, -7.0, Z + 3.08), 0.24, P("#9a6a1c"), rot_z=R(-90
 W.model("metal_trash_can", (X0 + 0.7, -10.8, 0), height=0.7); W.model("wicker_basket_02", (X0 + 0.8, -2.3, 0), height=0.4, real=True)
 W.model("wall_clock", (XC, Y0 + 0.4, Z + 4.8), height=0.5)
 
+# ------------------------------------------------------------------ the hall, lived in: crumbs and spills, a chores board, a faded banner, a mop, a water barrel, trays, sconces, cobwebs, a drain
+for k in range(40): B((0.03, 0.03, 0.015), (rng.uniform(-69, -52), rng.choice((-4.6, -8.4)) + rng.uniform(-0.45, 0.45), Z + 0.885), P("#c8a060"), bevel=0)
+for k in range(3): o = C(rng.uniform(0.12, 0.25), 0.005, (rng.uniform(-68, -53), rng.choice((-4.6, -8.4)) + rng.uniform(-0.3, 0.3), Z + 0.875), SOUP, verts=12); o.scale = (1.4, 0.8, 1)
+for k in range(4): o = C(rng.uniform(0.2, 0.4), 0.005, (rng.uniform(-69, -52), rng.uniform(-11, -2.5), Z + 0.012), P("#5a4a3a", rough=0.3), verts=12); o.scale = (1.5, 0.8, 1)   # spills on the floor
+B((1.8, 0.08, 1.2), (-61.0, Y0 + 0.42, Z + 2.6), WOOD, bevel=0.02); B((1.6, 0.04, 1.0), (-61.0, Y0 + 0.46, Z + 2.6), P("#c8b898", rough=1.0), bevel=0)   # chores board
+for k, ln in enumerate(("CHORES", "SCRUB POTS - TOMAS", "FLOOR - ELSA", "BINS - REN", "NO TALKING TO GOLD")):
+    W.text(ln, (-61.0, Y0 + 0.49, Z + 3.0 - k * 0.17), 0.1 if k else 0.13, P("#2a2014") if k < 4 else P("#8a1f1f"), rot_z=math.pi)
+for k in range(3): B((0.12, 0.02, 0.12), (-61.6 + k * 0.6, Y0 + 0.5, Z + 3.08), P("#c83a3a"), bevel=0)   # pins
+B((3.2, 0.04, 1.2), (-66.0, Y0 + 0.42, Z + 5.0), P("#7a7a80", rough=1.0), bevel=0)                 # a faded banner
+W.text("GRAY HALL", (-66.0, Y0 + 0.45, Z + 4.9), 0.28, P("#b8b4ac"), rot_z=math.pi)
+C(0.25, 0.4, (X0 + 1.2, -9.0, Z + 0.2), P("#6a6a68", rough=0.4), verts=12); B((0.05, 0.05, 1.4), (X0 + 1.3, -9.0, Z + 0.8), WOOD, rot=(R(10), R(-10), 0), bevel=0)   # mop and bucket
+B((0.3, 0.3, 0.12), (X0 + 1.4, -9.1, Z + 0.1), P("#a8a090", rough=1.0), bevel=0.05)
+C(0.4, 1.0, (X0 + 1.0, -6.8, Z + 0.5), WOOD, verts=14); C(0.41, 0.05, (X0 + 1.0, -6.8, Z + 0.25), IRON, verts=14); C(0.41, 0.05, (X0 + 1.0, -6.8, Z + 0.8), IRON, verts=14)   # water barrel
+C(0.36, 0.02, (X0 + 1.0, -6.8, Z + 1.0), P("#4a5a6a", rough=0.05), verts=14); B((0.05, 0.5, 0.05), (X0 + 1.1, -6.6, Z + 1.1), P("#8a7a5a"), rot=(R(-25), 0, 0), bevel=0)
+for k in range(8): B((0.5, 0.36, 0.03), (-52.6, -3.0, Z + 0.9 + k * 0.035), P("#8a6a4a", rough=0.7), rot=(0, 0, R(rng.uniform(-6, 6))), bevel=0.005)   # tray stack
+B((0.7, 0.7, 0.88), (-52.6, -3.0, Z + 0.44), WOOD, bevel=0.02)
+for x in (-70.0, -65.8, -56.3):                                                                     # sconces on the south wall
+    B((0.2, 0.2, 0.3), (x, Y0 + 0.5, Z + 3.0), IRON, bevel=0.02); C(0.04, 0.16, (x, Y0 + 0.55, Z + 3.25), P("#efe4c8"), verts=8)
+    RW.cone(0.025, 0.06, (x, Y0 + 0.55, Z + 3.36), P("#ffd070", emit="#ffc050", strength=20), verts=6, rot_z=0)
+for (cx, cy) in ((X0 + 0.4, Y0 + 0.4), (X1 - 0.4, Y0 + 0.4), (X0 + 0.4, Y1 - 0.4)):
+    for j in range(5): B((0.005, 0.005, 0.7), (cx, cy, Z + H - 0.5 - j * 0.06), P("#d8d8e0", rough=0.5), rot=(R(30 + j * 25), 0, R(45)), bevel=0)   # cobwebs
+B((0.5, 0.5, 0.02), (XC, -7.0, Z + 0.012), IRON, bevel=0)                                           # floor drain
+for k in range(5): B((0.04, 0.46, 0.022), (XC - 0.2 + k * 0.1, -7.0, Z + 0.02), P("#14120e"), bevel=0)
+
 # ------------------------------------------------------------------ people: Lina behind the counter, Ren in front with his tray, the gray line
 import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
@@ -162,6 +186,21 @@ RW.extras(cast, [("gray_student_a", -59.8, CY - 1.9, 165, "stand", "deadpan"), (
                  ("gray_student_b", -66.0, -5.45, 180, "sit", "neutralTalk", 0.0, 0.5), ("gray_student_a", -64.5, -3.75, 0, "sit", "laugh", 0.0, 0.5),
                  ("gray_student_b", -55.0, -9.25, 180, "sit", "deadpan", 0.0, 0.5), ("gray_student_a", -53.5, -7.55, 0, "sit", "neutralTalk", 0.0, 0.5),
                  ("gray_student_a", -67.0, 2.9, 0, "reachForward", "neutralTalk")], seed=31)
+# the hall at lunch: gray kids and a few worn-out workers along the benches, eating, talking, staring into their bowls
+CAMS = ((-64.2, CY - 2.8), (-59.6, -4.5), (-56.5, 1.4)); taken = {(-66.0, -5.45), (-64.5, -3.75), (-55.0, -9.25), (-53.5, -7.55)}
+diners = []
+for y in (-4.6, -8.4):
+    for xc in (-65.5, -55.5):
+        for s in (-1, 1):
+            for k in range(10):
+                x = xc - 3.4 + k * 0.76; yy = y + s * 0.85
+                if rng.random() > 0.5 or any(math.hypot(x - cx, yy - cy) < 1.6 for (cx, cy) in CAMS) or any(math.hypot(x - a, yy - b) < 0.6 for (a, b) in taken): continue
+                tpl = rng.choice(("gray_student_a", "gray_student_b", "gray_student_a", "gray_student_b", "mom", "dad"))
+                diners.append((tpl, x, yy, 0 if s > 0 else 180, rng.choice(("sitEat", "sitEat", "sitTalk", "sit")), rng.choice(("neutralTalk", "laugh", "deadpan", "gloomy", "grin", "eyesClosedTalk")), 0.0, 0.5))
+                bowl(x, y + s * 0.3, Z + 0.87, 0.15)
+                if rng.random() < 0.5: B((0.03, 0.18, 0.015), (x + 0.15, y + s * 0.3, Z + 0.89), P("#a0a0a0", rough=0.25), rot=(0, 0, R(rng.uniform(-30, 30))), bevel=0)   # spoon
+                if rng.random() < 0.4: C(0.06, 0.12, (x - 0.2, y + s * 0.2, Z + 0.93), P("#9a8a70", rough=0.6), verts=10)   # cup
+RW.extras(cast, diners, seed=32)
 
 if __name__ == "__main__":
     VIEWS = {"wide":    ((-53.0, -11.0, 3.6), (-64.0, 2.0, 1.4), 16, 0),

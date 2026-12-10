@@ -34,6 +34,7 @@ FACES = {   # eyes, brows, mouth, extras
     "wink": ("wink", "", "smile", ""), "pout": ("oval", "worried", "pout", ""), "touched": ("arcs", "worried", "smile", "tear"),
     "holdingTears": ("big", "worried", "frown", "tear"), "angryTalk": ("oval", "angry", "teeth", ""), "fuming": ("half", "angry", "teeth", ""),
     "relieved": ("arcs", "", "smile", ""), "sleep": ("closed", "", "o", ""),
+    "crying": ("big", "worried", "wavy", "cry blush"), "sick": ("tired", "worried", "frown", "sick sweat"), "sobbing": ("squeeze", "worried", "O", "cry blush"),
 }
 def face_image(face, spec, blue_nose=0.0, S=512):
     key = (face, spec.get("_key"), round(blue_nose, 2))
@@ -62,6 +63,9 @@ def face_image(face, spec, blue_nose=0.0, S=512):
         elif eyes == "arcs": put(arc(x, EY - 0.05, 0.1, 0.09, 0.024, 0.15, 3.0), K)
         elif eyes == "closed": put(arc(x, EY + 0.04, 0.1, 0.07, 0.022, -2.9, -0.2), K)
         elif eyes == "small": put(ell(x, EY, 0.04 * es, 0.05 * es), K)
+        elif eyes == "tired":   # open but heavy: the upper lid low over the pupil, a lid line, a dull glint
+            rx, ry = 0.075 * es, 0.12 * es * tall; put(ell(x, EY, rx, ry), K); img[(V > EY + ry * 0.35) & (np.abs(X - x) < rx * 1.3)] = 0
+            put(seg(x - rx * 1.35, EY + ry * 0.38, x + rx * 1.35, EY + ry * 0.3, 0.02), K); put(ell(x - rx * 0.3, EY + ry * 0.05, rx * 0.28, ry * 0.18), "#d8d8d8")
         elif eyes == "wide":
             put(ell(x, EY, 0.13, 0.16), K); put(ell(x, EY, 0.11, 0.14), WH); put(ell(x, EY - 0.01, 0.045, 0.055), K)
         elif eyes == "stars":
@@ -101,6 +105,16 @@ def face_image(face, spec, blue_nose=0.0, S=512):
     if "sweat" in extra: put(ell(0.55, EY + 0.15, 0.04, 0.07) | (seg(0.55, EY + 0.21, 0.55, EY + 0.26, 0.015)), "#9fd8f0")
     if "tear" in extra or "tears" in extra:
         for s in ((-1, 1) if "tears" in extra else (1,)): put((np.abs(X - s * EX) < 0.03) & (V < EY - 0.1) & (V > EY - 0.5), "#9fd8f0", 0.9)
+    if "sick" in extra:   # dark bags under the eyes, pale gray-green cheeks
+        for s in (-1, 1):
+            put(arc(s * EX, EY - 0.02, 0.11, 0.1, 0.026, -2.6, -0.55), "#6a4a5a", 0.75); put(arc(s * EX, EY - 0.06, 0.1, 0.09, 0.018, -2.5, -0.65), "#8a6a7a", 0.5)
+            put(ell(s * 0.42, EY - 0.22, 0.11, 0.06), "#a8b098", 0.45)
+    if "cry" in extra:   # real crying: wet lower lids, wide wobbling streams down to the chin, a drop at the end, a second glint
+        for s in (-1, 1):
+            put(arc(s * EX, EY - 0.02, 0.1, 0.12, 0.03, -2.7, -0.45), "#7fc4ec", 0.95)
+            put((np.abs(X - s * (EX + 0.02) - 0.012 * np.sin(V * 22)) < 0.045) & (V < EY - 0.11) & (V > EY - 0.6), "#8fd0f2", 0.92)
+            put(ell(s * (EX + 0.02), EY - 0.64, 0.055, 0.07), "#8fd0f2", 0.95); put(ell(s * (EX + 0.005), EY - 0.62, 0.018, 0.022), WH)
+            if eyes == "big": put(ell(s * EX + 0.03, EY - 0.06, 0.02, 0.02), WH)
     if fs.get("freckles"):
         for s in (-1, 1):
             for dx, dy in ((0, 0), (0.06, -0.03), (-0.05, -0.04)): put(ell(s * 0.36 + dx, EY - 0.17 + dy, 0.018, 0.018), fs["freckles"])
@@ -132,6 +146,11 @@ POSES = {
     "yawnStretch": {"R": (-165, 20), "L": (-165, -20)},
     "walk": {"R": (25, 5), "L": (-25, -5), "hips": (-25, 25)},
     "talkHands": {"R": (-45, 15), "L": (-20, -8)},
+    "kneelReach": {"hips": (58, 52), "kneel": 58, "R": (-12, 14), "L": (-118, -14), "lean": 20, "head": (22, 0, -6)},   # dropped to his knees, one arm stretched for the fire, eyes up at it
+    "kneelDespair": {"hips": (58, 52), "kneel": 58, "R": (-150, 34), "L": (-150, -34), "lean": 30, "head": (-16, 0, 0)},   # on his knees, hands to his head
+    "sitEat": {"hips": (-90, -90), "R": (-62, 14), "L": (-35, -8), "sit": True, "head": (-6, 0, 0)},
+    "sitTalk": {"hips": (-90, -90), "R": (-45, 25), "L": (-25, -8), "sit": True},
+    "despair": {"R": (-155, 28), "L": (-155, -28), "lean": 10, "head": (-12, 0, 0)},
 }
 
 # ------------------------------------------------------------------ hair and clothes

@@ -14,6 +14,7 @@ import bpy, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wkit as W
 from wkit import hexc
+from mathutils import Vector
 import royals_world as RW
 from royals_world import P, T, B, C, R, GOLD
 
@@ -41,6 +42,7 @@ for z in (0.45, 0.95):
     B((6.4, 0.06, 0.12), (HX - 4.2, FY - 0.05, z), OLDW, rot=(0, R(rng.uniform(-2, 2)), 0), bevel=0)
     B((6.4, 0.06, 0.12), (HX + 4.2, FY - 0.05, z), OLDW, rot=(0, R(rng.uniform(-2, 2)), 0), bevel=0)
 GATE = (HX, FY - 0.08)
+RENP = (GATE[0] + 0.3, GATE[1] - 1.7); CAKE = (GATE[0] + 1.15, GATE[1] - 1.0)                 # fire variant: where Ren kneels, where the cake fell
 for k in range(5): B((0.14, 0.05, 1.2), (GATE[0] - 0.62 + k * 0.31, GATE[1], 0.65), OLDW, bevel=0.005)
 for z in (0.35, 1.0): B((1.4, 0.05, 0.12), (GATE[0], GATE[1] - 0.05, z), OLDW, bevel=0)
 B((1.5, 0.05, 0.12), (GATE[0], GATE[1] - 0.06, 0.68), OLDW, rot=(0, R(-24), 0), bevel=0)
@@ -74,6 +76,92 @@ B((W_ + 0.6, 0.14, 0.14), (HX, HY, RZ), OLDW, bevel=0)                          
 for k in range(6):   # bare rafters over the front half, two broken off short
     x = hx0 + 0.2 + k * (W_ - 0.4) / 5; L = D_ / 2 + 0.3 if k not in (2, 4) else 0.8
     B((0.1, L, 0.12), (x, HY - L / 2 * 0.87, RZ - L / 2 * 0.48), OLDW, rot=(R(29), 0, 0), bevel=0)
+# the hut's skin, up close: planks with dark seams and odd tones, nailed patches, corner posts, a sill beam on stones,
+# door and window frames, a cracked pane with a rag behind it, stones and moss on the roof, the stove pipe through it
+SEAM = P("#2a2420", rough=1.0); TONES = ("#6a6458", "#7e776a", "#5e5a52", "#8a8070")
+def seams(axis, a0, a1, fixed, out, holes):
+    a = a0 + 0.27
+    while a < a1 - 0.1:
+        segs = [(0.12, H_)]
+        for (c, b, w_, hh) in holes:
+            if abs(a - c) < w_ / 2 + 0.05: segs = [(0.12, b), (b + hh, H_)] if b > 0.2 else [(b + hh, H_)]
+        for (z0, z1) in segs:
+            if z1 - z0 > 0.1:
+                loc = (a, fixed + out * 0.08, (z0 + z1) / 2) if axis == "x" else (fixed + out * 0.08, a, (z0 + z1) / 2)
+                B((0.035, 0.02, z1 - z0) if axis == "x" else (0.02, 0.035, z1 - z0), loc, SEAM, bevel=0)
+        a += rng.uniform(0.24, 0.32)
+    for k in range(3):                                                                        # boards in another tone, a nailed patch
+        c = rng.uniform(a0 + 0.4, a1 - 0.4); z = rng.uniform(0.4, H_ - 0.6)
+        if any(abs(c - hc) < hw / 2 + 0.3 for (hc, hb, hw, hh) in holes): continue
+        sz = (rng.uniform(0.5, 1.1), 0.03, rng.uniform(0.25, 0.6)) if axis == "x" else (0.03, rng.uniform(0.5, 1.1), rng.uniform(0.25, 0.6))
+        loc = (c, fixed + out * 0.1, z) if axis == "x" else (fixed + out * 0.1, c, z)
+        B(sz, loc, P(rng.choice(TONES), rough=0.95, noise=0.3), rot=(0, R(rng.uniform(-4, 4)), 0) if axis == "x" else (R(rng.uniform(-4, 4)), 0, 0), bevel=0.005)
+seams("x", hx0, hx1, hy0, -1, [(HX - 1.1, 0, 0.9, 1.9), (HX + 1.3, 1.0, 0.8, 0.7)])
+seams("y", hy0, hy1, hx0, -1, []); seams("y", hy0, hy1, hx1, 1, [(HY + 0.6, 1.0, 0.7, 0.6)])
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        B((0.2, 0.2, H_ + 0.1), (HX + sx * (W_ / 2 + 0.02), HY + sy * (D_ / 2 + 0.02), H_ / 2 + 0.05), OLDW, bevel=0.01)   # corner posts
+        B((0.4, 0.4, 0.16), (HX + sx * (W_ / 2), HY + sy * (D_ / 2), 0.06), P("#6a6862", noise=0.3), bevel=0.04)          # stone pads
+for s in (-1, 1): B((W_ + 0.3, 0.16, 0.16), (HX, HY + s * (D_ / 2 + 0.04), 0.14), OLDW, bevel=0.01)                       # sill beams
+for s in (-1, 1): B((0.12, 0.18, 2.0), (HX - 1.1 + s * 0.52, hy0 - 0.06, 1.0), OLDW, bevel=0.01)                         # door frame
+B((1.25, 0.2, 0.14), (HX - 1.1, hy0 - 0.06, 1.98), OLDW, bevel=0.01)
+for s in (-1, 1): B((0.08, 0.14, 0.8), (HX + 1.3 + s * 0.44, hy0 - 0.06, 1.35), OLDW, bevel=0)                           # window frame
+for zz in (0.97, 1.73): B((0.98, 0.18, 0.08), (HX + 1.3, hy0 - 0.06, zz), OLDW, bevel=0)
+B((0.76, 0.02, 0.66), (HX + 1.3, hy0 - 0.01, 1.35), P("#9aa6b0", rough=0.05), bevel=0)                                   # the one pane
+for k in range(3): B((0.012, 0.025, rng.uniform(0.15, 0.3)), (HX + 1.2 + k * 0.06, hy0 - 0.03, 1.4 + k * 0.03), P("#e8ecf0"), rot=(0, R(rng.uniform(-50, 50)), 0), bevel=0)   # the crack
+B((0.7, 0.02, 0.55), (HX + 1.3, hy0 + 0.05, 1.32), P("#8a6a6a", rough=1.0), bevel=0)                                     # a rag for a curtain
+B((0.4, 0.06, 0.75), (HX + 1.3 + 0.65, hy0 - 0.1, 1.3), OLDW, rot=(0, R(-8), R(-20)), bevel=0.005)                         # a shutter, one hinge
+for k in range(5):                                                                        # stones holding the roof boards down
+    C(rng.uniform(0.12, 0.2), 0.12, (HX + rng.uniform(-2.3, 2.3), HY + 1.0 + rng.uniform(-0.3, 0.3), (RZ + H_) / 2 + 0.12), P("#6a6a66", noise=0.3), rot=(R(-29), 0, 0), verts=7)
+for k in range(8): B((rng.uniform(0.2, 0.5), rng.uniform(0.2, 0.5), 0.03), (HX + rng.uniform(-2.5, 2.5), HY + rng.uniform(0.5, 2.0), (RZ + H_) / 2 + 0.04 - (rng.random() - 0.5) * 0.3), P("#4a5a32", rough=1.0, noise=0.4), rot=(R(-29), 0, 0), bevel=0)   # moss
+C(0.07, 1.6, (HX - 2.1, HY + 1.5, RZ + 0.2), IRON, verts=8); C(0.12, 0.08, (HX - 2.1, HY + 1.5, RZ + 1.0), IRON, verts=8)   # stove pipe through the roof, its cap
+B((0.35, 0.2, 0.06), (HX - 2.1, HY + 1.5, RZ + 1.12), IRON, bevel=0)
+# the yard, lived in: rain barrel, laundry line, bench by the door, boots, stepping stones, straw, a lantern hook, chickens
+C(0.32, 0.8, (hx1 + 0.4, hy0 - 0.3, 0.4), OLDW, verts=14); C(0.33, 0.05, (hx1 + 0.4, hy0 - 0.3, 0.2), IRON, verts=14); C(0.33, 0.05, (hx1 + 0.4, hy0 - 0.3, 0.65), IRON, verts=14)
+C(0.29, 0.02, (hx1 + 0.4, hy0 - 0.3, 0.79), PUDDLE, verts=14)
+B((0.12, 1.2, 0.08), (hx1 + 0.3, hy0 + 0.2, H_ + 0.02), OLDW, rot=(R(-8), 0, 0), bevel=0)                                 # a broken gutter
+B((0.1, 0.1, 2.0), (HX + 6.2, HY - 1.0, 1.0), OLDW, bevel=0.01)                                                         # laundry line pole
+B((0.02, 1.0, 0.02), (HX + 5.8, HY - 1.0, 1.9), P("#c8c0b0"), bevel=0)
+a_, b_ = (hx1, hy0 + 0.4, 2.0), (HX + 6.2, HY - 1.0, 1.9)
+mx, my = (a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2; L = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+B((L, 0.015, 0.015), (mx, my, 1.95), P("#c8c0b0"), rot=(0, 0, math.atan2(b_[1] - a_[1], b_[0] - a_[0])), bevel=0)
+for k, (c, w_, h_) in enumerate((("#7a7a80", 0.4, 0.5), ("#8a7a6a", 0.3, 0.6), ("#6a6a70", 0.5, 0.35), ("#9a9088", 0.25, 0.3))):
+    t = 0.2 + k * 0.2; B((w_, 0.02, h_), (a_[0] + (b_[0] - a_[0]) * t, a_[1] + (b_[1] - a_[1]) * t, 1.93 - h_ / 2), P(c, rough=1.0), rot=(0, 0, math.atan2(b_[1] - a_[1], b_[0] - a_[0])), bevel=0)
+for s in (-1, 1): C(0.15, 0.38, (HX - 2.0 + s * 0.45, hy0 - 0.45, 0.19), OLDW, verts=10)                                 # the bench
+B((1.4, 0.3, 0.06), (HX - 2.0, hy0 - 0.45, 0.41), OLDW, bevel=0.01)
+for s in (-1, 1): B((0.12, 0.26, 0.14), (HX - 2.0 + s * 0.09, hy0 - 0.45, 0.51), P("#3a2a1e"), bevel=0.02)                 # Mom's work boots on it
+B((0.04, 0.22, 0.04), (HX - 0.35, hy0 - 0.15, 2.0), IRON, bevel=0)                                                       # the lantern hook, empty
+for k in range(7): C(rng.uniform(0.2, 0.28), 0.06, (HX - 1.1 + 1.1 * k / 6 + rng.uniform(-0.15, 0.15), hy0 - 0.6 - k * (hy0 - 1.0 - FY) / 6, 0.07), P("#7a7670", noise=0.3), verts=7)   # stepping stones
+for k in range(30): B((rng.uniform(0.1, 0.3), 0.02, 0.01), (HX + rng.uniform(-6, 6), HY + rng.uniform(-5, 2.5), 0.065), P("#b8a060", rough=1.0), rot=(0, 0, rng.uniform(0, 3)), bevel=0)   # straw
+for k in range(14): RW.cone(0.06, rng.uniform(0.15, 0.3), (HX + rng.uniform(-7, 7), FY + rng.uniform(0.1, 0.5), 0.1), P("#6a6a40"), verts=3, rot_z=rng.uniform(0, 90))   # dead grass by the fence
+def chicken(x, y, yaw, sleeping=False):
+    root = bpy.data.objects.new("chicken", None); scn.collection.objects.link(root); wh = P("#e8e0d0", rough=0.9)
+    ps = [B((0.2, 0.3, 0.2), (0, 0, 0.2), wh), B((0.12, 0.12, 0.14), (0, -0.16, 0.34 if not sleeping else 0.27), wh), B((0.04, 0.06, 0.03), (0, -0.25, 0.33 if not sleeping else 0.26), P("#e8a030"), bevel=0),
+          B((0.04, 0.05, 0.06), (0, -0.17, 0.43 if not sleeping else 0.36), P("#c8202a"), bevel=0), B((0.14, 0.08, 0.14), (0, 0.16, 0.3), wh)]
+    if not sleeping: ps += [B((0.025, 0.025, 0.1), (s * 0.05, 0, 0.05), P("#e8a030"), bevel=0) for s in (-1, 1)]
+    for p_ in ps: p_.parent = root
+    root.location = (x, y, 0.06); root.rotation_euler = (0, 0, R(yaw))
+if not FIRE_V: chicken(HX - 3.0, HY - 2.8, 30, sleeping=True); chicken(HX - 3.3, HY - 2.6, -20, sleeping=True)
+# across the lane: waste ground, a crumbling stone wall, a dead tree, weeds, an old cart, a trough
+LY_ = FY - 4.0                                                                                # the lane's far edge
+STONES = [P(c, noise=0.35) for c in ("#7a766e", "#6a665e", "#86827a", "#73705f")]
+x_ = HX - 8.0                                                                                 # a low dry-stone wall: knee-high courses of small stones,
+while x_ < HX + 8.0:                                                                          # crumbled in places, broken open across from the gate
+    L_ = rng.uniform(0.28, 0.46); cx_ = x_ + L_ / 2; x_ += L_ + 0.015
+    if abs(cx_ - HX) < 1.8: continue
+    n_ = 4 if math.sin(cx_ * 0.9) > -0.3 else rng.choice((1, 2))
+    for c_ in range(n_):
+        if c_ == n_ - 1 and rng.random() < 0.3: continue
+        h_ = rng.uniform(0.13, 0.17); B((L_ * rng.uniform(0.9, 1.0), rng.uniform(0.3, 0.38), h_), (cx_ + (c_ % 2) * 0.1, LY_ - 1.0 + rng.uniform(-0.03, 0.03), c_ * 0.16 + h_ / 2),
+                                         rng.choice(STONES), rot=(0, R(rng.uniform(-3, 3)), R(rng.uniform(-4, 4))), bevel=0.035)
+for k in range(14): B((rng.uniform(0.15, 0.3),) * 2 + (0.13,), (HX - 8 + rng.uniform(0, 16), LY_ - 0.5 + rng.uniform(-0.3, 0.3), 0.06), rng.choice(STONES), rot=(R(rng.uniform(-20, 20)), 0, R(rng.uniform(0, 90))), bevel=0.03)   # fallen stones
+C(0.22, 3.2, (HX + 5.5, LY_ - 3.0, 1.6), P("#4a3a2e", noise=0.3), verts=8)                                                # the dead tree
+for k in range(6):
+    a = k * 1.05; L = rng.uniform(1.0, 1.8)
+    B((0.1, 0.1, L), (HX + 5.5 + math.cos(a) * L * 0.35, LY_ - 3.0 + math.sin(a) * L * 0.35, 2.6 + k * 0.15), P("#4a3a2e"), rot=(math.sin(a) * R(50), math.cos(a) * R(-50), 0), bevel=0)
+RW.tufts(HX - 9, HX + 9, LY_ - 6, LY_ + 0.4, 0.0, 160, rng, cols=("#5a6a3a", "#6a7a40", "#4a5a32", "#7a7a4a"))
+RW.carriage(HX - 6.0, LY_ - 3.2, 0, 70, royal=False, horses=1, rng=rng) if not FIRE_V else None
+B((1.6, 0.6, 0.5), (HX - 5.2, LY_ - 2.8, 0.25), P("#6a6862", noise=0.3), rot=(0, 0, R(70)), bevel=0.04); B((1.4, 0.45, 0.05), (HX - 5.2, LY_ - 2.8, 0.48), PUDDLE, rot=(0, 0, R(70)), bevel=0)   # trough
 # gray house walls close on both sides (the neighbours)
 for s in (-1, 1): RW.house(HX + s * 7.6, HY + 0.5, 6.0, 6.0, 4.5, RW.GRAY_WALL(), P("#5a5550", noise=0.3), rot_z=R(s * 3), lit=0.3, poor=True)
 
@@ -131,30 +219,44 @@ if FIRE_V:
           rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
     RW.sun_crest(GATE[0], GATE[1] - 0.12, 0.7, 0.32)                                                   # the royal crest, nailed to the gate
     C(0.03, 0.08, (GATE[0], GATE[1] - 0.15, 0.7), IRON, rot=(R(90), 0, 0), verts=6)
-    CK = (GATE[0] + 1.2, GATE[1] + 1.0)                                                                # the birthday cake, face down in the mud
-    C(0.28, 0.22, (CK[0], CK[1], 0.12), P("#f4e8d8", rough=0.5), rot=(R(25), 0, 0), verts=24); C(0.3, 0.06, (CK[0] + 0.05, CK[1] - 0.05, 0.05), P("#f8f0e8", rough=0.4), verts=24)
-    for k in range(5): C(0.012, 0.09, (CK[0] + rng.uniform(-0.2, 0.2), CK[1] - 0.3 + rng.uniform(-0.1, 0.1), 0.06), P(rng.choice(("#e86a8a", "#6a9ae8", "#e8d86a"))), rot=(R(80), 0, R(rng.uniform(0, 180))), verts=6)
-    for k in range(4): bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(CK[0] + rng.uniform(-0.4, 0.4), CK[1] + rng.uniform(-0.4, 0.4), 0.08), segments=8, ring_count=5); bpy.context.object.data.materials.append(P("#e83a4a"))
+    RW.cake(CAKE[0], CAKE[1], 0.0, ruined=True, seed=12)                                                # the birthday cake, face down in the mud beside him
     GL = P("#c8ccd8", emit="#e0e4f0", strength=4)                                                      # the thin gray light rising out of the fire
-    for k in range(24):
-        t = k / 23; B((0.08, 0.08, 1.4), (HX + 0.6 + t * 6.0 + math.sin(t * 7) * 0.6, HY + 0.4 + t * 30, 3.0 + t * 20), GL, rot=(R(-50), 0, R(10 + math.sin(t * 5) * 20)), bevel=0)
+    pt = lambda t: (HX + 0.6 + t * 6.0 + math.sin(t * 7) * 0.6, HY + 0.4 + t * 30, 3.0 + t * 20)
+    GL2 = P("#a8b0c8", emit="#c8d0e8", strength=1.2)
+    for k in range(90):                                                                          # one unbroken ribbon of light: each piece reaches the next
+        a, b = pt(k / 90), pt((k + 1) / 90); d = [b[i] - a[i] for i in range(3)]; L = math.sqrt(sum(v * v for v in d))
+        mid = tuple((a[i] + b[i]) / 2 for i in range(3)); th = 0.09 * (1 - 0.5 * k / 90)
+        o = B((th, th, L * 1.15), mid, GL, bevel=0); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))
+        if k % 3 == 0:
+            o = B((th * 3, th * 3, L * 3.2), mid, GL2, bevel=0); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))   # soft glow round it
+    for k in range(30):                                                                          # motes drifting off it
+        c = pt(rng.uniform(0, 1)); s_ = rng.uniform(0.05, 0.12); B((s_, s_, s_), (c[0] + rng.uniform(-0.8, 0.8), c[1] + rng.uniform(-0.8, 0.8), c[2] + rng.uniform(-0.6, 0.6)), GL, bevel=0)
 
 # ------------------------------------------------------------------ people and light
 import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 if not FIRE_V:
-    if "mom" in cast: r6.avatar("mom", cast["mom"], (BEDX - 0.4, BEDY - 0.55, 0.05), yaw=-60, pose="sit", face="worried", seat_h=0.46)
+    if "mom" in cast: r6.avatar("mom", cast["mom"], (BEDX - 0.4, BEDY - 0.55, 0.05), yaw=-35, pose="sit", face="sick", seat_h=0.46)
     if "ren" in cast: r6.avatar("ren", cast["ren"], (HX + 0.2, HY + 0.3, 0.05), yaw=115, pose="stand", face="shocked")
     W.light("moonFill", "AREA", (HX, HY - 0.6, H_ + 3.0), hexc("#7a90d0"), 400, 4.0)
 else:
-    if "ren" in cast: r6.avatar("ren", cast["ren"], (GATE[0] + 0.6, GATE[1] - 1.6, 0.0), yaw=200, pose="stand", face="heartbroken")
+    if "ren" in cast: r6.avatar("ren", cast["ren"], (RENP[0], RENP[1], 0.0), yaw=182, pose="kneelReach", face="crying")   # on his knees at the gate, reaching for the fire
 RW.extras(cast, [("gray_student_b", HX - 9.5, FY - 2.6, 30, "stand", "worried"), ("gray_student_a", HX + 9.0, FY - 3.2, -30, "pointSide", "shocked")] if FIRE_V else [], seed=66)
 
+RW.populate(cast, RW.HUT, radius=30, seed=67, limit=8)
+
 if __name__ == "__main__":
-    VIEWS = {"wide":   ((HX + 4.2, FY - 9.0, 3.2), (HX - 0.6, HY + 0.4, 1.4), 20, 0),
-             "inside": ((HX + 2.3, HY - 1.7, 1.6), (HX + 0.5, HY + 0.6, 0.9), 16, 0),
-             "close":  ((HX + 0.6, HY - 1.6, 1.0), (BEDX - 0.4, BEDY - 0.55, 0.95), 32, 2.8),
-             "gate":   ((GATE[0] - 1.8, GATE[1] - 3.2, 1.3), (GATE[0] + 0.3, GATE[1] + 0.8, 0.7), 26, 0)}
+    if FIRE_V:   # the fire, shot as a sequence: establish, over his shoulder, his face, the cake, the crest
+        VIEWS = {"wide":  ((HX + 3.6, FY - 10.5, 1.3), (HX - 0.4, HY, 2.6), 22, 0),
+                 "back":  ((RENP[0] + 0.55, RENP[1] - 2.6, 1.05), (HX - 0.1, HY - 0.5, 1.6), 30, 0),
+                 "ren":   ((RENP[0] + 0.85, RENP[1] + 1.25, 1.12), (RENP[0], RENP[1] - 0.05, 1.06), 55, 2.4),
+                 "cake":  ((CAKE[0] + 0.85, CAKE[1] - 0.8, 0.8), (CAKE[0] + 0.02, CAKE[1] + 0.02, 0.03), 32, 1.3),
+                 "gate":  ((GATE[0] - 2.6, GATE[1] - 1.3, 1.2), (GATE[0] + 0.6, GATE[1] + 1.0, 0.9), 26, 0)}
+    else:
+        VIEWS = {"wide":   ((HX + 4.2, FY - 9.0, 3.2), (HX - 0.6, HY + 0.4, 1.4), 20, 0),
+                 "inside": ((HX + 2.3, HY - 1.7, 1.6), (HX + 0.5, HY + 0.6, 0.9), 16, 0),
+                 "close":  ((HX + 0.73, HY - 1.24, 1.1), (BEDX - 0.4, BEDY - 0.55, 1.12), 38, 2.8),
+                 "gate":   ((GATE[0] - 1.8, GATE[1] - 3.2, 1.3), (GATE[0] + 0.3, GATE[1] + 0.8, 0.7), 26, 0)}
     base = os.path.splitext(OUT)[0] + ("_fire" if FIRE_V else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]

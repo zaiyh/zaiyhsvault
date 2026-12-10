@@ -314,7 +314,8 @@ def head(spec, face, skin, blue_nose, hc, parent):
     o = dpart("head", "head", None, None, smooth=True)          # the real Roblox head from the user's dummy
     img = face_decal(face, spec.get("faceSet") != "comic"); span = 1.25                          # a Roblox face decal covers the head's front
     if spec.get("faceImage"):   # one fixed face picture for every expression (royals' Lina: the Neko worker's feminine eyes, zaiyh 2026-12-09)
-        img = bpy.data.images.load(os.path.join(RBX, spec["faceImage"]), check_existing=True); span = spec.get("faceSpan", span)
+        fp = os.path.join(RBX, spec["faceImage"]); var = os.path.splitext(fp)[0] + "_" + face + ".png"   # an expression variant of the fixed face (make_kit_faces.FIXED)
+        img = bpy.data.images.load(var if os.path.exists(var) else fp, check_existing=True); span = spec.get("faceSpan", span)
     elif img is not None and spec.get("face"): img = touch_face(img, spec["face"], spec["_key"] + "_" + face)
     if img is None: img, span = roblox_face(face, blue_nose), 2.3  # fallback: drawn face
     m = bpy.data.materials.new("head_" + spec["_key"]); m.use_nodes = True; nt = m.node_tree; N, Ln = nt.nodes, nt.links; b = N["Principled BSDF"]
@@ -570,5 +571,8 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
     z = loc[2]
     if pz.get("sit"): z += (seat_h if seat_h is not None else 0.5) - hipZ + 0.5 * U
     if pz.get("floor"): z += -hipZ + 0.5 * U
+    if pz.get("kneel"):   # on the knees: legs angled back and down, the hips raised so the knees (the legs' ends) rest on the ground
+        th = math.radians(abs(pz.get("hips", (pz["kneel"], 0))[0])); Lz, Ly = D["legR"][3][2], D["legR"][3][1]
+        z += -hipZ + Lz * math.cos(th) + Ly * math.sin(th) / 2
     root.location = (loc[0], loc[1], z); root.rotation_euler = (0, 0, math.radians(yaw))
     return root

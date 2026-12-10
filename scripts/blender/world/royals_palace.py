@@ -19,7 +19,7 @@ OUT, SCALE = W.args("out/blender/royals_palace.png")
 VIEW = A[2] if len(A) > 2 else "wide"; PROJ = A[3] if len(A) > 3 else "projects/royals"
 scn = W.scene(); rng = random.Random(88)
 RW.CRACKED = True
-RW.build(look="day", academy_d="far", gray="far", city="far", road="far", snow=True)
+RW.build(look="day", academy_d="far", gray="far", city="full", road="far", snow=True)
 scn.objects["crystalL"].data.energy = 2500                      # the landmark light is for far views; inside, gentler
 _cm = RW._M.get(("#ffe9a8", "#ffe9a8", 14.0, 0.1, 0.0))                                     # and the crystal itself glows less up close, so it keeps its facets
 if _cm: _cm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.5

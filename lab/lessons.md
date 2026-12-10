@@ -665,3 +665,18 @@ live alongside real, detailed models (in old souls: the spaceship, planet, space
 valves and wheels, desk rockets, trees). In every set, use real=True / Poly Haven / library models for the hero props
 and small detail (food, dishes, tools, books, plants, lamps, machines, the story's crystal and ring) and for trees and
 nature, and keep the architecture and furniture blocky. Aim for a clear mix in every frame, not all-blocky.
+## Every set to the gold-area bar; towns are lived in (zaiyh, 2026-12-10, royals stage 4 review)
+- The courtyard and classroom were the bar ("perfect job in the gold area"); quality fell off in later sets. Hold every
+  set, prop and house to it: no plain shapes. The cake was a white cylinder, the hut a box, the lane bare. Detail
+  every hero prop (cake: plate, tiers, ribbon, piped borders, drips, fruit, sprinkles, striped candles, lettering).
+- Houses come from `royals_world.house(fine=True)`: footing, posts/quoins, beams, framed windows with shutters and
+  boxes, door frame/step/lamp, roof courses, eaves, gutter, chimney pots, clutter. Near districts build fine; far ones don't.
+- A town is lived in: commoners far outnumber royals (about 3:1), market stalls staffed by day and shut at night,
+  carriages and carts with horses waiting, grass and weeds in the gaps, animals (dogs, cats, pigeons, chickens).
+  The world fills `RW.CROWD`; each set calls `RW.populate(cast, focus, radius)` near its cameras.
+- Emotion is in the body, not only the face: Ren seeing his home burn kneels (`kneelReach`, legs angled back onto the
+  knees), reaching, and cries (`crying` face: tears down the outer cheeks). A sick character looks sick (`sick`: tired
+  eyes, dark bags, pale cheeks) and her eyes must show: the `worried`/`heartbroken` eyes sit under long fringes.
+- Shoot an emotional beat as a sequence: establish (low, silhouette), over the shoulder, the face, the prop, the clue.
+- Faces are altered in code, never by hand (zaiyh loved Ren's crying face): kit faces + painted marks + resized parts,
+  and expression variants of a character's own fixed face. Method: skill `references/catalogue.md`, "Altering faces".

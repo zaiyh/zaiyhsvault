@@ -19,7 +19,7 @@ OUT, SCALE = W.args("out/blender/royals_cityroad.png")
 VIEW = A[2] if len(A) > 2 else "wide"; PROJ = A[3] if len(A) > 3 else "projects/royals"
 DARK = os.environ.get("ROYALS_VARIANT") == "dark"
 scn = W.scene(); rng = random.Random(99)
-RW.build(look="night", academy_d="far", gray="far", city="far", road="full", snow=False)
+RW.build(look="night", academy_d="far", gray="far", city="full", road="full", snow=False)
 
 GX, GY = RW.GATE; CZ = RW.CITY_Z
 RAMP0, RAMP1 = 146.0, 190.0                                   # the ramp climbs the cliff from y 146 (ground) to 190 (plateau)
@@ -72,6 +72,8 @@ ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k <
          ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]
 RW.extras(cast, ppl, seed=99)
 
+RW.populate(cast, (GX, 200.0), radius=60, seed=98, limit=15)
+
 if DARK:   # the whole city goes dark: every gold window and lamp out; only the crystal keeps burning
     for k_, m in RW._M.items():
         if k_[1] in ("#ffc461", "#ffb040", "#ffc050"): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0
@@ -82,7 +84,8 @@ if __name__ == "__main__":
     VIEWS = {"wide":  ((REN[0] - 1.0, REN[1] - 5.0, 1.1), (GX, 230.0, CZ + 14.0), 22, 0),
              "gate":  ((GX + 6.0, RAMP0 + 18.0, rz(RAMP0 + 18) + 3.0), (GX, GY, CZ + 7.0), 24, 0),
              "front": ((REN[0] + 0.3, REN[1] + 4.2, 1.3), (REN[0], REN[1], 1.2), 35, 2.8),
-             "high":  ((GX + 26.0, 92.0, 34.0), (GX + 30.0, 250.0, CZ + 10.0), 20, 0)}
+             "high":  ((GX + 26.0, 92.0, 34.0), (GX + 30.0, 250.0, CZ + 10.0), 20, 0),
+             "land":  ((390.0, 120.0, 85.0), (190.0, 320.0, 20.0), 18, 0)}   # aerial: the royal plateau, the lake under its cliff, the mountains behind
     base = os.path.splitext(OUT)[0] + ("_dark" if DARK else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]

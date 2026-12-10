@@ -174,3 +174,21 @@ Framing rule: the caption baseline is at 71 % of the frame height. Aim the camer
 the hats (rainHat, beanie, cap, capBack, bentBrimHat) and the two hats with hair (y2kCap, catEarHat), which keep the
 engine's own hair. The cast's `hair.color` (and `tips`) colours them as before. Crowds and hair under hats still use the
 engine's lighter hair. Samples: out/blender/batch1.png to batch4.png (rebuild with the script).
+
+## Altering faces (Blender engine; zaiyh 2026-12-10: "save that skill, it's awesome")
+New expressions are made by editing face pictures in code, never by hand. Everything lives in
+`scripts/roblox/make_kit_faces.py`; run `.venv\Scripts\python scripts/roblox/make_kit_faces.py` after any change.
+- **Kit faces** (`FACES`): a story face = one Face Kit 2 eyes part over one mouth part -> `assets/roblox/faces/kit2/<face>.png`.
+- **Paint on top** (`PAINT`): marks drawn over a kit face, placed from the measured eye positions (`eye_centres`):
+  `tears` (wet lower lids, a wobbling stream down the OUTER cheek, a drop with a glint), `blush`, `bags` (sick or
+  sleepless), `pale` (gray-green cheeks), `sweat`. Examples: `crying` = Woah2 + Sad22 + tears + blush;
+  `sick` = Tired2 + Sad22 + bags + pale + sweat.
+- **Resize a part** (`MOUTH_SCALE`): `{face: (scale, drop px)}` shrinks the mouth and moves it down. A wide frown under
+  long hair reads as a mustache; Mom's sick frown is (0.55, 18).
+- **A character's own fixed face** (cast `faceImage`, e.g. Ren's `faces/Part131.png`) ignores kit expressions. To give it
+  one, add it to `FIXED`: measure its eye dots, brow boxes and mouth box (alpha bbox per quarter of the image), then list
+  variants with marks: `sadbrows` (wipes the brows, redraws them inner-ends-up), `frown` (wipes the mouth, draws a
+  trembling frown), `tears`, `blush`. This writes `<image>_<face>.png` next to it; `r6.head` picks that file whenever
+  the story asks for that face, and falls back to the fixed face otherwise.
+- Check every new face on a skin-coloured preview at 256 px before rendering: tears must clear the mouth, no remnants
+  of wiped brows, the frown must read as a mouth under the hair.
