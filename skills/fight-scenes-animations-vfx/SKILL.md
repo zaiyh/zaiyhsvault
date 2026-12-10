@@ -51,7 +51,12 @@ Copy the technique and timing, never the characters or designs.
 - **Any 3D effect placed on impact-frame frames is swallowed**: put bursts on the first normal frame after them.
 - Slashes: flat crescents born at full size with a white core and a coloured rim, turned and hidden, never scaled.
 - Sword lightning (zaiyh's reference: the Roger vs Whitebeard Conqueror's Haki clash): each bolt is a hot near-white core
-  inside a fat glow, redrawn on 2s; Ren's red bolts carry a black streak. `aura()` coats the blade (reach ~0.08 m);
+  inside a fat glow, redrawn on 2s; a character's bolts carry a black streak. Colours follow the STORY's colour logic
+  (royals: Ren is gray, white only at the end; red only as foreshadowing at the clash), so check the script first.
+- Fire: realistic volumetric fire (`fire_mat`/`flame`/`fire_light`); Principled Volume emission ~65 under AgX (45 reads
+  as smoke, 180 blows out white).
+- Fit the fight to the script: every sentence of the narration about the fight needs its beat on screen (royals: gold
+  fire, walk through it, one hit, the cheek cut, the silent crowd, getting up shaking and red-faced). `aura()` coats the blade (reach ~0.08 m);
   on the hit `expand()` bursts outward and `spiral()` twists the two colours round each other. Keep it modest when a
   character is holding back (~0.5 m). Bolts hang off an empty under the sword so the per-shot sword show/hide leaves
   them alone.
