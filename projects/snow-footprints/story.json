@@ -14039,5 +14039,13 @@
     }
    }
   }
+ ],
+ "sfxDrop": [
+  "pop_b",
+  "pop_c",
+  "pop_soft",
+  "pop_soft_in",
+  "riser_fear",
+  "riser_burst"
  ]
 }

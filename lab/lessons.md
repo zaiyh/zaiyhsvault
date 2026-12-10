@@ -658,3 +658,6 @@ Match the reference video's look (old-souls reference): textures visible but cle
 - **Show the world, not only faces** (zaiyh: "not every shot needs to be so close up ... look at how old souls showed the
   world"; v1 was 57 of 103 close-ups). Aim for close-ups under 40 %: dialogue and reactions as mediums with the place
   behind them, walkers crossing the background, and mediums at f/4+ so the town stays sharp (auto mediums now 3.4 m, 28 mm).
+- **Fewer edit sounds** (zaiyh, snow-footprints v2: "get rid of most of the risers ... the dings ... let the story speak
+  for itself"). Default to the story world's own sounds and whip whooshes only; pops/dings and risers are opt-in. Drop
+  types per story with `story.sfxDrop` (build-video.ts).

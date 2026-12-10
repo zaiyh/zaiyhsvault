@@ -286,6 +286,9 @@ SH("last", 594, "sunrise", [P("me", -0.5, -2.5, (-0.5, -8), "touched", [(600, "d
 k.cues = list(k.CUES)
 k.energy(skip={s["id"].split("_", 1)[1] for s in k.shots if s["bl"]["frame"] == "wide"})
 k.write(audio="audio/snow-footprints.wav", names=["Pike", "Hugo", "Hale", "Lund", "Mum"])
+# zaiyh (v2): no dings or risers, let the story speak; keep the world's own sounds (clock, click, coins) and the whip whooshes
+import json as _j; _p = os.path.join(HERE, "story.json"); _s = _j.load(open(_p, encoding="utf8"))
+_s["sfxDrop"] = ["pop_b", "pop_c", "pop_soft", "pop_soft_in", "riser_fear", "riser_burst"]; _j.dump(_s, open(_p, "w", encoding="utf8"), indent=1)
 
 # the beat table's plant / payoff pairs (lessons: visual memory), checked: each pair must share one camera
 PAIRS = [("letter", "turned"), ("bread", "took"), ("jar", "tipped"), ("onlynew", "split"), ("size", "feet"), ("size", "stillwears"),

@@ -45,3 +45,6 @@
 - Known faults: 54_thatnight was black (auto medium inside the hall wall; fixed with a front camera, checked in stills, not
   yet in the video); a blond extra still crosses the lens at the start of 94_fibber2.
 - Next render: use -Keep so a single shot can be re-rendered without redoing all 40 minutes.
+- v3 mix (zaiyh: "get rid of most of the risers ... the dings ... let the story speak for itself"): story.sfxDrop removes
+  every pop and riser (28 of 43 sounds); kept the clock ticks, the click, the coins and the whip-pan whooshes (15).
+  The narration lives only in the main vault folder (projects/snow-footprints/audio, git-ignored).

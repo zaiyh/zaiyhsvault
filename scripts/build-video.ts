@@ -142,6 +142,8 @@ const file = shotsFile.parse({ fps: FPS, width: story.width ?? 1080, height: sto
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio, scale: 1.5 }, null, 1));
 sounds.sort((a, b) => a.t - b.t);
-fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds, null, 1));
+// story.sfxDrop: sound types left out of the mix (zaiyh, snow-footprints: "get rid of the dings and risers, let the story speak")
+const drop = new Set<string>(story.sfxDrop ?? []);
+fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds.filter((s) => !drop.has(s.type)), null, 1));
 const lens = shots.map((s: any) => s.frames / FPS);
 console.log(`${shots.length} shots, ${captions.length} captions, ${sounds.length} sounds, ${total} frames (${(total / FPS).toFixed(2)} s); shot lengths ${lens.map((x: number) => x.toFixed(2)).join(", ")} s; mean ${(lens.reduce((a: number, b: number) => a + b, 0) / lens.length).toFixed(2)} s`);
