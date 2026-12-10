@@ -110,6 +110,20 @@ Shine pass (zaiyh: keep the fire's exact shape and look, "get rid of the grainy 
 noise read as wood grain, so the flames are now smooth glossy gradients (only a gentle wobble left, no dark strokes);
 added embers flying off and four-point twinkles flashing on the fire (`sparks`), and a warm glow pool on the snow
 (`ground_glow`, faint on the bright snow).
+## Stage 2 -> 3 (2026-12-09)
+zaiyh moved on from the script (draft 4, 683 words) and is preparing the ElevenLabs voice. Hard limit: the video must be
+under 3:00 (YouTube Shorts). At the studio pace (~270 wpm after speed_up_voice, slower reveals) the narration runs about
+2:32-2:45, leaving ~15-25 s for holds; if the sped-up read comes out over ~2:50, trim before stage 5.
+
+## Stage 4: cast (draft, awaiting approval)
+cast.json + sheets out/blender/royals_cast_*.png (review: royals_cast_review.jpg). zaiyh: Ren is NOT zaiyh's main
+character: a new boy with a nice black anime hairstyle from the library (default "Ren" rig; 8 options shown).
+Uniforms (zaiyh): Ordinaries gray and black, royals white and gold, nice and detailed. New r6 outfit kind "uniform":
+blazer with lapels and piping, shirt and tie, double-breasted buttons, crest on the breast pocket, pocket flaps, cuffs
+with two stripes; "uniform" trousers (crease, side stripe; boots with a cuff); gear "epaulettes" and "cape" (Aldric gold
+cape, headmaster white cape). Cast: Ren, Aldric (prince), Lina (academy kitchen, gray dress + apron), Mom (worn knit,
+poor), Dad (flashback, gray work clothes), headmaster (royal white/gold, white hair), royal guard, gray students, gold
+students. Black hair reads dark brown under the sheet's warm light; it read black in the courtyard daylight.
 FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
 everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
 varied looks and reactions, richer lighting and set dressing, more FX detail.

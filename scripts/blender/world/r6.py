@@ -93,11 +93,30 @@ def shirt(spec, hand_skin):
         F.put(v & (np.abs(F.X - 0.5) < 0.035) & (F.Y < 0.93), o.get("tie", "#d8a838")); F.rect(0.45, 0.88, 0.55, 0.96, o.get("tie", "#d8a838"))
         F.put(np.abs(np.abs(F.X - 0.5) - (0.2 * (F.Y - 0.38) / 0.62 + 0.03)) < 0.025, dark)       # lapel lines
         for yy in (0.3, 0.18): F.disc(0.5, yy, 0.025, dark)
+    elif kind == "uniform":   # academy blazer (royals, zaiyh 2026-12-09): lapels, shirt and tie, double buttons, crest pocket, piping
+        lap, sh, tie = o.get("lapel", dark), o.get("shirt", "#f2f2f4"), o.get("tie", dark)
+        btn, crest, pip = o.get("buttons", "#c8a040"), o.get("crest", "#c8a040"), o.get("piping", o.get("lapel", dark))
+        w = 0.15 * (F.Y - 0.5) / 0.5 + 0.012                                                       # the open V at the neck
+        v = (F.Y > 0.5) & (np.abs(F.X - 0.5) < w); F.put(v, sh)
+        F.put(v & (np.abs(F.X - 0.5) < 0.028) & (F.Y < 0.9), tie); F.rect(0.465, 0.88, 0.535, 0.96, tie)   # tie and knot
+        F.put((F.Y > 0.44) & ~v & (np.abs(F.X - 0.5) < w + 0.07), lap)                             # lapels beside the V
+        F.put(np.abs(np.abs(F.X - 0.5) - (w + 0.07)) < 0.008, pip)                                 # lapel piping
+        F.rect(0.496, 0, 0.504, 0.5, dark)                                                          # front edge
+        for yy in (0.38, 0.26, 0.14):
+            for xx in (0.42, 0.58): F.disc(xx, yy, 0.022, btn)                                     # double-breasted buttons
+        F.rect(0.66, 0.6, 0.88, 0.625, pip)                                                         # breast pocket welt
+        F.rect(0.72, 0.66, 0.82, 0.76, crest); F.put(np.hypot(F.X - 0.77, F.Y - 0.66) < 0.05, crest)   # shield crest
+        F.disc(0.77, 0.7, 0.022, lap)
+        for x0 in (0.07, 0.71): F.rect(x0, 0.2, x0 + 0.22, 0.235, pip)                             # lower pocket flaps
+        F.rect(0, 0, 1, 0.03, pip)                                                                  # hem piping
     if "sash" in gear:
         F.seg(0.05, 1.05, 0.95, -0.05, 0.075, gear["sash"]["color"]); F.disc(0.7, 0.72, 0.085, gear["sash"].get("rosette", "#ffffff")); F.disc(0.7, 0.72, 0.04, gear["sash"]["color"])
     if "belt" in gear: F.rect(0, 0, 1, 0.08, gear["belt"]); F.rect(0.44, 0, 0.56, 0.08, "#c8a040")
     B = pattern(Canvas(c, 256, 256)); S = pattern(Canvas(c))
     if "belt" in gear: B.rect(0, 0, 1, 0.08, gear["belt"]); S.rect(0, 0, 1, 0.08, gear["belt"])
+    if kind == "uniform":   # back seam, collar, hem piping; side seams
+        pip = o.get("piping", o.get("lapel", dark)); B.rect(0.497, 0, 0.503, 0.85, dark); B.rect(0.3, 0.9, 0.7, 1, o.get("lapel", dark)); B.rect(0, 0, 1, 0.03, pip)
+        S.rect(0.47, 0, 0.53, 1, dark); S.rect(0, 0, 1, 0.03, pip)
     torso = {"front": imat("shirtF", F.image("shirtF")), "back": imat("shirtB", B.image("shirtB")), "left": imat("shirtS", S.image("shirtS")),
              "top": cmat(c), "bottom": cmat(spec["outfit"]["legs"]["color"])}; torso["right"] = torso["left"]
     sl = spec["outfit"].get("sleeves", {}); slen = min(sl.get("length", 1.0), 0.86); scol = sl.get("color", c)
@@ -107,8 +126,11 @@ def shirt(spec, hand_skin):
         for k in range(1, n, 2): A.put((A.Y > 1 - slen) & (A.Y > k / n) & (A.Y < (k + 1) / n), c2)
     if kind == "jacket": A.rect(0, 1 - slen, 1, 1 - slen + 0.06, o.get("trim", c))
     if kind == "sweater": A.rect(0, 1 - slen, 1, 1 - slen + 0.07, c2)
+    if kind == "uniform":   # cuff with two stripes of piping, and a shirt cuff peeking out
+        pip = o.get("piping", o.get("lapel", dark)); b = 1 - slen
+        A.rect(0, b, 1, b + 0.03, o.get("shirt", "#f2f2f4")); A.rect(0, b + 0.05, 1, b + 0.07, pip); A.rect(0, b + 0.1, 1, b + 0.115, pip)
     am = imat("sleeve", A.image("sleeve"))
-    arm = {k: am for k in ("front", "back", "left", "right")}; arm["top"] = cmat(scol); arm["bottom"] = cmat(hand_skin)
+    arm = {k: am for k in ("front", "back", "left", "right")}; arm["top"] = cmat(gear.get("epaulettes", scol)); arm["bottom"] = cmat(hand_skin)
     return torso, arm
 
 def pants(spec, skin):
@@ -119,7 +141,11 @@ def pants(spec, skin):
         if style == "skirt": cv.rect(0, 0, 1, 0.45, AV.mix_hex(skin, "#ffffff", 0.15)); cv.rect(0, 0.45, 1, 0.5, AV.mix_hex(c, "#ffffff", 0.25))
         if style == "cargo" and k in ("left", "right"): cv.rect(0.2, 0.45, 0.8, 0.65, AV.mix_hex(c, "#000000", 0.2))
         if style == "cargo" and k == "front": cv.rect(0.15, 0.42, 0.85, 0.47, AV.mix_hex(c, "#000000", 0.15))
-        top = {"hightop": 0.28, "sneaker": 0.16, "flat": 0.1, "loafer": 0.12}.get(L.get("shoeStyle"), 0.14)
+        top = {"hightop": 0.28, "sneaker": 0.16, "flat": 0.1, "loafer": 0.12, "boot": 0.3}.get(L.get("shoeStyle"), 0.14)
+        if style == "uniform":   # pressed trousers: a crease down the front, a stripe down the outer side
+            if k == "front": cv.rect(0.48, top, 0.52, 1, AV.mix_hex(c, "#000000", 0.18))
+            if k in ("left", "right"): cv.rect(0.4, top, 0.6, 1, L.get("stripe", AV.mix_hex(c, "#000000", 0.3)))
+            if L.get("shoeStyle") == "boot": cv.rect(0, top - 0.03, 1, top, L.get("stripe", "#c8a040"))   # boot cuff
         cv.rect(0, 0, 1, top, shoe)
         if L.get("shoeStyle") in ("sneaker", "hightop"):
             cv.rect(0, 0, 1, 0.035, "#e8e6e0" if shoe != "#f4f2ee" else "#a8a8b0")
@@ -457,6 +483,13 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
         hp.rotation_euler = (math.radians(pz.get("hips", (0, 0))[0 if s < 0 else 1]), 0, 0)
     body = pivot("body", (0, 0, hipZ))
     dpart("torso", "torso", torso_m, body)
+    cape = spec.get("gear", {}).get("cape")
+    if cape:   # a short noble cape from the shoulders to the knees, with a trim band and a clasp (royals)
+        tc, ts = D["torso"][2], D["torso"][3]; top = tc[2] + ts[2] / 2; ln = ts[2] + 0.55 * D["legR"][3][2]
+        cy = tc[1] + ts[1] / 2 + 0.06 * U
+        cp = W.box("cape", (ts[0] * 1.08, 0.08 * U, ln), (tc[0], cy, top - ln / 2), cmat(cape["color"]), bevel=0.01); W._link_parent(cp, body)
+        tb = W.box("capeTrim", (ts[0] * 1.1, 0.1 * U, 0.12 * U), (tc[0], cy, top - ln + 0.06 * U), cmat(cape.get("trim", "#d8a838")), bevel=0.005); W._link_parent(tb, body)
+        cl = W.box("capeCollar", (ts[0] * 1.12, ts[1] * 0.9, 0.16 * U), (tc[0], tc[1] + 0.06 * U, top + 0.02 * U), cmat(cape.get("trim", "#d8a838")), bevel=0.01); W._link_parent(cl, body)
     for s, side in ((-1, "R"), (1, "L")):
         c, sz = D["arm" + side][2], D["arm" + side][3]
         ap = pivot("arm" + side, (c[0], c[1], c[2] + sz[2] / 2 - 0.25 * U), body)

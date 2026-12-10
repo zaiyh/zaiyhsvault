@@ -1,0 +1,109 @@
+{
+ "_note": "royals cast (stage 4). Ordinaries: gray and black academy uniform. Royals / Extraordinaries: white and gold (zaiyh, 2026-12-09). Ren is new (not zaiyh's main character), black anime hair. Every entry uses the story build.",
+ "_sheets": {
+  "main": "ren:determined,aldric:smug,lina:happyArcs,mom:happyArcs,dad:determined,headmaster:stern",
+  "support": "gray_student_a:neutralTalk,gray_student_b:neutralTalk,gold_student_a:smug,gold_student_b:smug,royal_guard:stern"
+ },
+ "ren": {
+  "build": "story", "skin": "#d9a27a",
+  "hair": {"roblox": [{"files": ["library/Ren/Ren_Handle109.obj"], "color": "#050506"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#858a93", "lapel": "#1a1b1f", "shirt": "#3c3f46", "tie": "#141417", "buttons": "#1a1b1f", "crest": "#c4c8cf", "piping": "#1a1b1f"},
+   "sleeves": {"color": "#858a93"},
+   "legs": {"color": "#1c1d22", "style": "uniform", "stripe": "#858a93", "shoes": "#101012", "shoeStyle": "loafer"}
+  }
+ },
+ "aldric": {
+  "build": "story", "skin": "#f0cfae",
+  "hair": {"roblox": [{"files": ["library/KidGojoSatoruModel/KidGojoSatoruModel_Handle89.obj"], "color": "#e8c860"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#d6a62e", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
+   "sleeves": {"color": "#f3f1ea"},
+   "legs": {"color": "#f3f1ea", "style": "uniform", "stripe": "#d6a62e", "shoes": "#f3f1ea", "shoeStyle": "boot"}
+  },
+  "gear": {"epaulettes": "#d6a62e", "cape": {"color": "#d6a62e", "trim": "#f3f1ea"}}
+ },
+ "lina": {
+  "build": "story", "skin": "#f3d6bd",
+  "hair": {"roblox": [{"files": ["library/CuteGirl/CuteGirl_Handle4.obj"], "color": "#6a3a1e"}]},
+  "outfit": {
+   "torso": {"kind": "jacket", "color": "#9ca0a8", "inner": "#f4f2ee", "trim": "#2a2b30"},
+   "sleeves": {"color": "#9ca0a8", "length": 0.5},
+   "legs": {"color": "#2a2b30", "style": "skirt", "shoes": "#1a1a1c", "shoeStyle": "flat"}
+  }
+ },
+ "mom": {
+  "build": "story", "skin": "#d9a27a",
+  "hair": {"roblox": [{"files": ["library/Mom/Mom_Handle47.obj"], "color": "#3a2a22"}]},
+  "outfit": {
+   "torso": {"kind": "sweater", "color": "#7c7268", "color2": "#8f857a"},
+   "sleeves": {"color": "#7c7268"},
+   "legs": {"color": "#5a5048", "style": "skirt", "shoes": "#3a2e24", "shoeStyle": "flat"}
+  }
+ },
+ "dad": {
+  "build": "story", "skin": "#d9a27a",
+  "hair": {"roblox": [{"files": ["library/Toji/Toji_Handle1.obj"], "color": "#050506"}]},
+  "outfit": {
+   "torso": {"kind": "plain", "color": "#5c6068"},
+   "sleeves": {"color": "#5c6068", "length": 0.7},
+   "legs": {"color": "#2a2b30", "style": "cargo", "shoes": "#1a1a1c"}
+  }
+ },
+ "headmaster": {
+  "build": "story", "skin": "#e8c4a0",
+  "hair": {"roblox": [{"files": ["library/Nanami/Nanami_Handle5.obj"], "color": "#d4d4d8"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#b8891c", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
+   "sleeves": {"color": "#f3f1ea"},
+   "legs": {"color": "#f3f1ea", "style": "uniform", "stripe": "#d6a62e", "shoes": "#d6a62e", "shoeStyle": "loafer"}
+  },
+  "gear": {"epaulettes": "#d6a62e", "cape": {"color": "#f3f1ea", "trim": "#d6a62e"}}
+ },
+ "royal_guard": {
+  "build": "story", "skin": "#b98562",
+  "hair": {"roblox": [{"files": ["library/Levi/Levi_Handle96.obj"], "color": "#2a2624"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#e6e2d6", "lapel": "#b8891c", "shirt": "#e6e2d6", "tie": "#b8891c", "buttons": "#b8891c", "crest": "#b8891c", "piping": "#b8891c"},
+   "sleeves": {"color": "#e6e2d6"},
+   "legs": {"color": "#e6e2d6", "style": "uniform", "stripe": "#b8891c", "shoes": "#6a4a20", "shoeStyle": "boot"}
+  },
+  "gear": {"epaulettes": "#b8891c", "belt": "#6a4a20"}
+ },
+ "gold_student_a": {
+  "build": "story", "skin": "#f3d6bd",
+  "hair": {"roblox": [{"files": ["library/Brett/Brett_Handle114.obj"], "color": "#e0c070"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#d6a62e", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
+   "sleeves": {"color": "#f3f1ea"},
+   "legs": {"color": "#f3f1ea", "style": "uniform", "stripe": "#d6a62e", "shoes": "#3a2a1a", "shoeStyle": "loafer"}
+  }
+ },
+ "gold_student_b": {
+  "build": "story", "skin": "#8d5a3c",
+  "hair": {"roblox": [{"files": ["library/Nobara/Nobara_Handle36.obj"], "color": "#b0502a"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#d6a62e", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
+   "sleeves": {"color": "#f3f1ea"},
+   "legs": {"color": "#d6a62e", "style": "skirt", "shoes": "#3a2a1a", "shoeStyle": "loafer"}
+  }
+ },
+ "gray_student_a": {
+  "build": "story", "skin": "#b98562",
+  "hair": {"roblox": [{"files": ["library/Adrian/Adrian_Handle56.obj"], "color": "#3a2a1e"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#858a93", "lapel": "#1a1b1f", "shirt": "#3c3f46", "tie": "#141417", "buttons": "#1a1b1f", "crest": "#c4c8cf", "piping": "#1a1b1f"},
+   "sleeves": {"color": "#858a93"},
+   "legs": {"color": "#1c1d22", "style": "uniform", "stripe": "#858a93", "shoes": "#101012", "shoeStyle": "loafer"}
+  }
+ },
+ "gray_student_b": {
+  "build": "story", "skin": "#f0cfae",
+  "hair": {"roblox": [{"files": ["library/Violet/Violet_Handle156.obj"], "color": "#2a1a14"}]},
+  "outfit": {
+   "torso": {"kind": "uniform", "color": "#858a93", "lapel": "#1a1b1f", "shirt": "#3c3f46", "tie": "#141417", "buttons": "#1a1b1f", "crest": "#c4c8cf", "piping": "#1a1b1f"},
+   "sleeves": {"color": "#858a93"},
+   "legs": {"color": "#1c1d22", "style": "skirt", "shoes": "#101012", "shoeStyle": "loafer"}
+  }
+ }
+}
