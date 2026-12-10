@@ -61,7 +61,18 @@ for s in (-1, 1):
 import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 REN = (GX + 0.6, 128.0)
-if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180, pose="walk", face="whiteeyes")   # zaiyh: his eyes stay white on the walk (Part131_whiteeyes: the rage eyes, no tears, set mouth)
+ren_ = r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180, pose="walk", face="determined") if "ren" in cast else None
+if ren_:   # zaiyh: his eyes glow white on the walk, the duel's eyes (fight_test.eye_glow): a hot dot and a soft halo under the fringe
+    import bpy
+    from mathutils import Vector as _V
+    hd = next(c for c in ren_.children_recursive if c.type == "MESH" and c.name.startswith("head"))
+    bb = [_V(v) for v in hd.bound_box]; lo = _V([min(v[i] for v in bb) for i in range(3)]); hi = _V([max(v[i] for v in bb) for i in range(3)]); sz = hi - lo; mid = (lo + hi) / 2
+    hot = W.mat("eyeHot", (0.95, 0.97, 1.0), emit=(0.95, 0.97, 1.0), strength=30.0); halo = W.mat("eyeHalo", (0.55, 0.58, 0.66), emit=(0.55, 0.58, 0.66), strength=4.0)
+    for s in (-1, 1):
+        at = (mid.x + s * 0.12 * sz.x, lo.y + 0.05 * sz.y, mid.z + 0.08 * sz.z)
+        for m, rr in ((hot, 0.07), (halo, 0.16)):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=at)
+            o = bpy.context.object; o.scale = (1, 0.25, 0.7); o.data.materials.append(m); o.parent = hd
 WH = (1, 1, 1)
 B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
 W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
