@@ -1001,5 +1001,93 @@
   "kind": "oneshot",
   "seconds": 1.5,
   "check": "event stands 61 dB above the quiet parts, at 0.41 s"
+ },
+ "cough": {
+  "title": "Woman coughing three times",
+  "creator": "Ashe Kirk",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=134159342",
+  "source": "wikimedia_audio",
+  "query": "woman cough",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 65 dB above the quiet parts, at 0.09 s"
+ },
+ "wings_flutter": {
+  "title": "Bird Flap B 03.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/330964",
+  "source": "freesound",
+  "query": "bird wings flapping",
+  "kind": "oneshot",
+  "seconds": 1.37,
+  "check": "event stands 72 dB above the quiet parts, at 0.58 s"
+ },
+ "wood_collapse": {
+  "title": "building collapse / demolition",
+  "creator": "greyfeather",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/greyfeather/sounds/712918",
+  "source": "freesound",
+  "query": "building collapse rubble",
+  "kind": "oneshot",
+  "seconds": 2.95,
+  "check": "event stands 12 dB above the quiet parts, at 0.06 s"
+ },
+ "electric_crackle": {
+  "title": "Crackle",
+  "creator": "AtevonHes",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/AtevonHes/sounds/452876",
+  "source": "freesound",
+  "query": "electric arc crackle",
+  "kind": "loop",
+  "seconds": 17.51,
+  "check": "loudness spread 2.4 dB"
+ },
+ "boom_deep": {
+  "title": "DistantBomb.mp3",
+  "creator": "stemsandseedspod",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/stemsandseedspod/sounds/508742",
+  "source": "freesound",
+  "query": "explosion distant boom",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 41 dB above the quiet parts, at 0.05 s"
+ },
+ "heartbeat": {
+  "title": "Single Heartbeat HQ_BeatSmith.wav",
+  "creator": "Lunardrive",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Lunardrive/sounds/22417",
+  "source": "freesound",
+  "query": "heartbeat single",
+  "kind": "oneshot",
+  "seconds": 0.89,
+  "check": "event stands 25 dB above the quiet parts, at 0.02 s"
+ },
+ "crystal_crack": {
+  "title": "glass-shattering_01.ogg",
+  "creator": "C_Rogers",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/C_Rogers/sounds/203375",
+  "source": "freesound",
+  "query": "glass crack",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 52 dB above the quiet parts, at 0.01 s"
+ },
+ "fire_whoosh": {
+  "title": "ESE - WHOOSH - CALM - Fire Flame.wav",
+  "creator": "EpicSoundEffects",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/EpicSoundEffects/sounds/475879",
+  "source": "freesound",
+  "query": "fire whoosh",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 64 dB above the quiet parts, at 0.04 s"
  }
 }

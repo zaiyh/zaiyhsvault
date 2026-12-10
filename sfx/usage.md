@@ -113,3 +113,11 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `button_ping` | 0.5 s | single event | Coin dropped on table 3, HoseNoseSounds. Buttons popping off and landing |
 | `room_tone` | 26.0 s | background layer (give it `dur`) | Quiet Neighborhood Ambience (light wind), ahriik. Outdoors only: it is a street, not a room |
 | `school_hall` | 30.0 s | background layer (give it `dur`) | AMB COLEGIO Y PAJAROS, nickmed401. School murmur with birds, far under (-20) |
+| `cough` | 1.5 s | single event | Woman coughing three times, Ashe Kirk. royals: Mom coughing before the truth |
+| `wings_flutter` | 1.4 s | single event | Bird Flap B 03. royals: the pigeons flying off the roof |
+| `wood_collapse` | 3.0 s | single event | building collapse / demolition, greyfeather. royals: the bell tower falling (layer with thud_pile) |
+| `electric_crackle` | 17.5 s | background layer (give it `dur`) | Crackle, AtevonHes. royals: Ren's aura and lightning |
+| `boom_deep` | 3.0 s | single event | DistantBomb, stemsandseedspod. royals: each "Boom" as the city goes dark |
+| `fire_whoosh` | 1.5 s | single event | ESE - WHOOSH - CALM - Fire Flame, EpicSoundEffects. royals: Aldric's gold fire |
+| `heartbeat` | 0.9 s | single event | Single Heartbeat HQ, Lunardrive. royals: under "Never show them all of it" |
+| `crystal_crack` | 1.2 s | single event | glass-shattering_01, C_Rogers. royals: the crystal cracking, Dad's ring splitting |

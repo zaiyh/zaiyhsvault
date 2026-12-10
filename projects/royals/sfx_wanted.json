@@ -1,0 +1,10 @@
+[
+ {"name": "cough", "query": "woman cough", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.5},
+ {"name": "wings_flutter", "query": "bird wings flapping", "kind": "oneshot", "min": 0.5, "max": 8, "keep": 2.5},
+ {"name": "wood_collapse", "query": "building collapse rubble", "kind": "oneshot", "min": 1, "max": 12, "keep": 4},
+ {"name": "electric_crackle", "query": "electric arc crackle", "kind": "loop", "min": 2, "max": 60, "keep": 8},
+ {"name": "boom_deep", "query": "explosion distant boom", "kind": "oneshot", "min": 0.5, "max": 8, "keep": 3},
+ {"name": "fire_whoosh", "query": "fire whoosh", "kind": "oneshot", "min": 0.3, "max": 5, "keep": 1.5},
+ {"name": "heartbeat", "query": "heartbeat single", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.2},
+ {"name": "crystal_crack", "query": "glass crack", "kind": "oneshot", "min": 0.2, "max": 4, "keep": 1.2}
+]
