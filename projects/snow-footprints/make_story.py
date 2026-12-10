@@ -190,6 +190,7 @@ SH("lund", 303, "lane", [P("lund", 7.5, -1.3, (0, -2.5), "stern", [(308, "angryF
    sfx=[{"type": "riser_fear", "word": 309}], crowd={"n": 5, "area": [-9, -9.0, 7, -5.8], "pose": "walk", "mood": "calm"})
 SH("dog2", 310, "lane", [], "medium", DOG_CAM, props=[DOG(6.4, -4.2, frm=(8.8, -4.2))])                                 # payoff: same framing, past Lund's dark windows
 SH("thatnight", 320, "hall", [P("me", *HALL_ME, (6.75, 0.6), "determined", [(328, "smug")], pose="sitFloor", loop="fidget")], "medium",
+   ((6.7, 0.35, 1.2), (5.5, -0.4, 0.7), 26, 4.0),   # from in front: the auto medium sat inside the hall wall (black, v2)
    props=[BOX((1.0, 0.04, 0.04), (5.6, -0.8, 0.05), "#8a6a44"), BOX((0.35, 0.4, 0.04), (6.2, -0.8, 0.04), "#c83a2a")])
 SH("clock", 330, "hall", [P("me", *HALL_ME, (6.75, 0.6), "blank", [(331, "sleep")], pose="sitFloor", loop="doze")], "close-up", sfx=[{"type": "clock_tick", "word": 330}, {"type": "clock_tick", "word": 332}])
 SH("click", 333, "hall", [P("me", *HALL_ME, (5.0, 1.75), "shocked", [(333, "hollowShock")], pose="sitFloor", loop="startle")], "close-up", whip=-5,

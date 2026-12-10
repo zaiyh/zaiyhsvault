@@ -38,3 +38,10 @@
 - Footprints are scenery (snowkit.prints: star tread, glow 1 = fresh blue to 0 = grey). Still engine work before stage 5:
   Lund's dog, story props carried by actors (shovel, magnifying glass, bricks, tape measure), crowds in winter clothes,
   storyboard.py MODULE/STAGE entries for the five sets.
+
+## v2 render (2026-12-09, 20:51)
+- Movement (walk, crawl, step-leap, shovels held), own faces per character (faceLook), 18 close-ups reframed wider,
+  background walkers. out/snow-footprints_blender.mp4 (180 MB), phone copy out/snow-footprints_v2_phone.mp4, sent to zaiyh.
+- Known faults: 54_thatnight was black (auto medium inside the hall wall; fixed with a front camera, checked in stills, not
+  yet in the video); a blond extra still crosses the lens at the start of 94_fibber2.
+- Next render: use -Keep so a single shot can be re-rendered without redoing all 40 minutes.
