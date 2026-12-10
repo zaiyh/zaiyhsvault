@@ -660,3 +660,8 @@ lab/world-old-souls.md, and match its density: rooms packed edge to edge with th
 built-up backgrounds (buildings with lit windows, trees, lamps, railings); machine detail where it fits (pipes, valves,
 panels, hazard stripes); practical lights (hanging lamps, glowing windows and panels) carrying the light. Put a still of
 the new set next to the reference sheet and compare before showing zaiyh.
+Mix blocky and real like old souls (zaiyh): blocky characters and blocky big pieces (buildings, walls, furniture, floors)
+live alongside real, detailed models (in old souls: the spaceship, planet, space suit, cake, clocks, lamps, monitors,
+valves and wheels, desk rockets, trees). In every set, use real=True / Poly Haven / library models for the hero props
+and small detail (food, dishes, tools, books, plants, lamps, machines, the story's crystal and ring) and for trees and
+nature, and keep the architecture and furniture blocky. Aim for a clear mix in every frame, not all-blocky.
