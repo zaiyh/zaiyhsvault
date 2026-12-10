@@ -6,11 +6,6 @@
 "gain": -18
 },
 {
-"t": 2.377,
-"type": "riser",
-"gain": -2
-},
-{
 "t": 3.127,
 "type": "room_tone",
 "dur": 1.09,
@@ -45,16 +40,6 @@
 {
 "t": 8.733,
 "type": "pop_soft",
-"gain": 0
-},
-{
-"t": 9.483,
-"type": "riser_fear",
-"gain": -4
-},
-{
-"t": 9.677,
-"type": "warrior_risers/riser_05",
 "gain": 0
 },
 {
@@ -173,11 +158,6 @@
 "gain": 0
 },
 {
-"t": 36.34,
-"type": "warrior_risers/riser_09",
-"gain": 0
-},
-{
 "t": 36.437,
 "type": "whoosh_quick",
 "gain": 0
@@ -191,11 +171,6 @@
 "t": 37.81,
 "type": "thunder",
 "gain": -14
-},
-{
-"t": 38.14,
-"type": "warrior_risers/riser_14",
-"gain": 0
 },
 {
 "t": 38.803,
@@ -250,11 +225,6 @@
 "fade": 0.6
 },
 {
-"t": 49.417,
-"type": "riser_burst",
-"gain": -2
-},
-{
 "t": 53.347,
 "type": "room_tone",
 "dur": 1.37,
@@ -281,11 +251,6 @@
 "type": "bed",
 "level": -10,
 "fade": 0.8
-},
-{
-"t": 57.007,
-"type": "riser_fear",
-"gain": -4
 },
 {
 "t": 58.777,
@@ -369,11 +334,6 @@
 "t": 81.733,
 "type": "pop_soft_in",
 "gain": 0
-},
-{
-"t": 82.847,
-"type": "riser_fear",
-"gain": -2
 },
 {
 "t": 83.133,
@@ -498,11 +458,6 @@
 "gain": -4
 },
 {
-"t": 107.087,
-"type": "riser_fear",
-"gain": -4
-},
-{
 "t": 108.303,
 "type": "fire",
 "dur": 18.384,
@@ -543,11 +498,6 @@
 "t": 118.433,
 "type": "pop_soft",
 "gain": -6
-},
-{
-"t": 119.363,
-"type": "warrior_risers/riser_07",
-"gain": 0
 },
 {
 "t": 120.6,
@@ -599,11 +549,6 @@
 {
 "t": 130.827,
 "type": "whoosh_air",
-"gain": 0
-},
-{
-"t": 130.993,
-"type": "riser_burst",
 "gain": 0
 },
 {
@@ -669,11 +614,6 @@
 "gain": 0
 },
 {
-"t": 141.29,
-"type": "warrior_risers/riser_11",
-"gain": -2
-},
-{
 "t": 142.12,
 "type": "boom_deep",
 "gain": 0
@@ -684,11 +624,6 @@
 "gain": -8
 },
 {
-"t": 142.31,
-"type": "warrior_risers/riser_11",
-"gain": -2
-},
-{
 "t": 143.14,
 "type": "boom_deep",
 "gain": 0
@@ -697,11 +632,6 @@
 "t": 143.14,
 "type": "cannon_fire",
 "gain": -8
-},
-{
-"t": 143.25,
-"type": "warrior_risers/riser_11",
-"gain": -2
 },
 {
 "t": 144.08,
