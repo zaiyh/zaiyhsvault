@@ -3,13 +3,25 @@
 "t": 0.3,
 "type": "wind_soft",
 "dur": 3.243,
-"gain": -18
+"gain": -26
+},
+{
+"t": 0.3,
+"type": "bed",
+"level": -6,
+"fade": 0.02
 },
 {
 "t": 3.543,
 "type": "room_tone",
 "dur": 1.09,
 "gain": -18
+},
+{
+"t": 4.633,
+"type": "bed",
+"level": 0,
+"fade": 1.0
 },
 {
 "t": 5.603,
@@ -26,11 +38,6 @@
 "type": "school_hall",
 "dur": 5.203,
 "gain": -20
-},
-{
-"t": 7.667,
-"type": "transition",
-"gain": 0
 },
 {
 "t": 9.227,
@@ -69,11 +76,6 @@
 "gain": -4
 },
 {
-"t": 17.127,
-"type": "transition",
-"gain": 0
-},
-{
 "t": 18.06,
 "type": "school_hall",
 "dur": 4.677,
@@ -104,11 +106,6 @@
 "type": "wind_soft",
 "dur": 9.033,
 "gain": -18
-},
-{
-"t": 22.737,
-"type": "transition",
-"gain": 0
 },
 {
 "t": 24.853,
@@ -228,11 +225,6 @@
 },
 {
 "t": 55.193,
-"type": "transition",
-"gain": 0
-},
-{
-"t": 55.193,
 "type": "bed",
 "level": -10,
 "fade": 0.8
@@ -284,11 +276,6 @@
 "type": "wind_soft",
 "dur": 9.604,
 "gain": -18
-},
-{
-"t": 76.243,
-"type": "transition",
-"gain": 0
 },
 {
 "t": 79.353,
@@ -394,11 +381,6 @@
 "type": "bed",
 "level": -6,
 "fade": 1.0
-},
-{
-"t": 103.353,
-"type": "transition",
-"gain": 0
 },
 {
 "t": 105.14,
@@ -557,11 +539,6 @@
 "type": "bed",
 "level": -4,
 "fade": 2.0
-},
-{
-"t": 137.777,
-"type": "transition",
-"gain": 0
 },
 {
 "t": 143.03,

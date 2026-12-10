@@ -114,6 +114,11 @@ g_ = np.empty(m_, np.float32); cur = 1.0
 for i, v in enumerate(act):
     tgt = 0.5 if v else 1.0; cur += (tgt - cur) * (0.4 if tgt < cur else 0.033); g_[i] = cur
 fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
+# the music dips too (5 dB) and comes back slowly (0.6 s), so the soft end of a word ("Extraordinary.") is not drowned
+gb = np.empty(m_, np.float32); cur = 1.0
+for i, v in enumerate(act):
+    tgt = 0.56 if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
+bed *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb).astype(np.float32)
 mix = voice + bed + fx
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling

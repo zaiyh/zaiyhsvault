@@ -65,3 +65,5 @@ zaiyh (2026-12-10): "Fallen Down" (the full cover, ../../../undertale-fallen_dow
 
 ## Fetched for royals (2026-12-10, CC0, credits in sfx/credits.json)
 cough, wings_flutter, wood_collapse, electric_crackle, boom_deep, fire_whoosh, heartbeat, crystal_crack (listed in sfx/usage.md).
+
+- 2026-12-10 (zaiyh): no transition sound either (all 8 removed). Hook: music 6 dB down and the wind at -26 until shot 4, so "Extraordinary." isn't cut off; the mixer dips the music 5 dB under speech with a slow 0.6 s return.
