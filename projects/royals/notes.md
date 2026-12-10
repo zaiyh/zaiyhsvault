@@ -235,3 +235,10 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - zaiyh: "as slow as it can go without trimming the script, remove any pitch alters": speed_up_voice ... 1.29 0.27 0.3 1.1 -> 232 wpm, mix 2:58.5 (the 3:00 limit). The stretch is tempo only (rubberband pitch=1, no formant setting, no de-esser). voice_check's 270 wpm pace WARN is expected for royals.
 - "make it sound cleaner": voice EQ (-2.5 dB at 280 Hz, +2 dB at 3.5 kHz), 2.5:1 levelling, light de-esser (none move pitch); music 10 dB under the voice (--bed-db 10). A/B sent: A = rubberband (in use), B = atempo (VOICE_STRETCH=atempo, audio/narration_fast_B.wav).
 - zaiyh picked B (atempo): "B is miles better". atempo is now the default in speed_up_voice.py; the mix in use is B (music 10 dB under).
+
+## 2026-12-10 afternoon: speed, duel timing, captions
+- Board renders 3.5x faster with the same pictures (613af35): the time was Blender re-evaluating the whole 17k-object scene on every parenting, not rendering. A kitchen set takes 159 s (was 549 s).
+- The duel is re-timed to the slower voice: end_wide holds 96 frames, and shots 35/36 cut in at fight@20.7 and fight@22.1. The duel renders ALONE: beside a board set it ran out of VRAM.
+- The palace book prints its names flat on the page; they used to read twice.
+- Captions: `make_captions.py` writes captions.json, 307 phrases of 2-3 words timed to words.json, using the last video's rules and the script's own capitals. Rerun it after any voice change.
+- Next: zaiyh reviews the new storyboard (all sets with the angle variants). After approval, the final renderer for royals (animated shots + duel pieces + captions.json + mix -> BlenderFinal).
