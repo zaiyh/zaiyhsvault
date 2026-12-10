@@ -7,7 +7,7 @@ Shots come from projects/royals/board_shots.py SHOTS (words, "<set>[_<variant>]_
   {"+mom": (x, y, z, yaw, pose, face)}     someone added for this shot (cast.json key after the +)
   {"-aldric": None}                        someone hidden
 Frames are written as <out dir>/<shot number 001..>.png; the rest of the board keeps its set-view stills."""
-import bpy, sys, os, math, importlib, runpy
+import bpy, sys, os, math, importlib, runpy, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "world"))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); PROJ = os.path.join(ROOT, "projects", "royals")
 a = sys.argv[sys.argv.index("--") + 1:]; OUTDIR, SCALE, SET = os.path.abspath(a[0]), int(a[1]), a[2]
@@ -126,6 +126,23 @@ for n, (words, view, note) in MINE:
                 pose = nm
             for o in tree(r): hidden.append((o, o.hide_render)); o.hide_render = True
             made.append(r6.avatar(k, CAST[k], loc=loc, yaw=yaw, pose=pose, face=face, seat_h=None if sh < 0 else sh))
+    # everyone reacts (zaiyh: "bland facial expressions"): extras take the shot's mood, each a different face from their
+    # neighbour; Aldric and the headmaster their rest face. Whoever STAGING names keeps that.
+    mood = BS.MOOD.get(n, "calm"); pool = BS.MOODS[mood]; staged = {k.lstrip("+-") for k in BS.STAGING.get(n, {})}
+    j = 0
+    for r in [o for o in bpy.data.objects if o.parent is None and o.type == "EMPTY" and "spec" in o.keys() and not o.hide_render and o not in made]:
+        k = r.name.split(".")[0]
+        if k in staged: continue
+        if k in BS.REST: face = BS.REST[k].get(mood, BS.REST[k]["_"]); spec = CAST[k]
+        elif k.startswith("x") and "_" in k: face = pool[(j + n) % len(pool)]; j += 1; spec = json.loads(r["spec"])
+        else: continue
+        pose, sh = r.get("pose", "stand"), r.get("seat_h", -1.0)
+        if sh >= 0 and pose not in ("sit", "sitTalk", "sitEat", "sitFloor"):
+            nm = pose + "_sit"
+            if nm not in r6.POSES: g = r6.POSES[pose]; r6.POSES[nm] = dict(r6.POSES["sit"], **{q: g[q] for q in ("R", "L", "head") if q in g})
+            pose = nm
+        for o in tree(r): hidden.append((o, o.hide_render)); o.hide_render = True
+        made.append(r6.avatar(k, spec, loc=tuple(r.get("base", r.location)), yaw=r.get("yaw", math.degrees(r.rotation_euler.z)), pose=pose, face=face, seat_h=None if sh < 0 else sh))
     kw = dict(st["kw"]); kw["samples"] = min(kw.get("samples", 32), 24); kw["save_blend"] = False
     cam = angle(st["cam"], view.split("~")[1] if "~" in view else "")
     if os.environ.get("BOARD_PROFILE"):   # where a shot's time goes: cold render, same again (warm), 1 sample, tiny size

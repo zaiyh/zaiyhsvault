@@ -155,6 +155,31 @@ STAGING = {
     91: {"ren": ("kneelDespair", "crying")}, 107: {"-ren": None, "aldric": "terrified", "headmaster": "hollowShock"},
 }
 
+# zaiyh (2026-12-10): "all of our characters have just like bland facial expressions". Everyone in a shot reacts:
+# the background people (extras) take a face from the shot's MOOD pool, each a different one from their neighbour;
+# Aldric and the headmaster take their REST face (smug / suspicious) unless the mood overrides it. STAGING still wins.
+# Kit 2 faces (calm set, kept by zaiyh). Never angryTalk or fuming for anger (lessons: they read as laughing / pain).
+MOODS = {
+    "calm":  ("dotSmile", "thinking", "neutralTalk", "happyArcs", "awkward", "hopeful"),
+    "proud": ("proud", "smug", "triumphant", "grin", "happyArcs"),
+    "cold":  ("smug", "suspicious", "deadpan", "stern", "proud"),
+    "mock":  ("laugh", "smug", "cheeky", "mischief", "grin", "laugh"),
+    "tense": ("worried", "nervous", "suspicious", "awkward", "thinking"),
+    "shock": ("shocked", "surprised", "hollowShock", "panicked", "shocked"),
+    "awe":   ("starstruck", "surprised", "excited", "shocked", "hopeful"),
+    "happy": ("grin", "dotSmile", "happyArcs", "laugh", "bigHappy"),
+    "sad":   ("gloomy", "worried", "heartbroken", "holdingTears", "blank"),
+    "fear":  ("terrified", "panicked", "worried", "nervous", "hollowShock"),
+}
+REST = {"aldric": {"_": "smug", "shock": "hollowShock", "fear": "terrified", "awe": "angryFrown"},
+        "headmaster": {"_": "suspicious", "shock": "hollowShock", "fear": "terrified", "mock": "smug"}}
+MOOD = {1: "cold", 2: "proud", 3: "sad", 5: "cold", 6: "proud", 7: "sad", 8: "tense", 9: "tense", 10: "tense",
+        12: "fear", 14: "cold", 15: "cold", 16: "mock", 17: "mock", 25: "mock", 33: "shock", 37: "shock", 38: "awe",
+        39: "awe", 40: "happy", 42: "proud", 47: "happy", 48: "happy", 49: "happy", 50: "happy", 51: "happy", 52: "happy",
+        62: "mock", 68: "cold", 69: "cold", 70: "cold", 71: "sad", 72: "sad", 73: "happy", 74: "fear", 84: "tense",
+        86: "sad", 99: "tense", 100: "tense", 101: "tense", 102: "tense", 103: "shock", 104: "fear", 105: "fear",
+        106: "fear", 107: "fear"}
+
 # zaiyh (2026-12-10): "don't just cut between the same two angles. Use different angles." Inside one scene (a run of
 # shots in the same set), a view used again gets a new angle on it each time (royals_board.angle): push in, low, high,
 # swung left, swung right

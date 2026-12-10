@@ -579,5 +579,5 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
         th = math.radians(abs(pz.get("hips", (pz["kneel"], 0))[0])); Lz, Ly = D["legR"][3][2], D["legR"][3][1]
         z += -hipZ + Lz * math.cos(th) + Ly * math.sin(th) / 2
     root.location = (loc[0], loc[1], z); root.rotation_euler = (0, 0, math.radians(yaw))
-    root["base"] = list(loc); root["yaw"] = yaw; root["pose"] = pose; root["seat_h"] = -1.0 if seat_h is None else seat_h   # so a storyboard can restage it
+    root["base"] = list(loc); root["yaw"] = yaw; root["pose"] = pose; root["seat_h"] = -1.0 if seat_h is None else seat_h; root["spec"] = json.dumps(spec)   # an extra's own skin/hair, so a storyboard can rebuild it with another face   # so a storyboard can restage it
     return root
