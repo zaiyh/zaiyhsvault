@@ -18,7 +18,7 @@ SHOTS = [
     # 2 the world
     ("You see, gold kids get castles.", "courtyard_landmark", ""),
     ("Gray kids get brooms.", "courtyard_corner", STAGE + ": gray students sweeping"),
-    ("And there's only one rule.", "classroom_board", ""),
+    ("And there's only one rule.", "classroom_wide", ""),
     ("Never outshine the royals.", "classroom_board", "push in on NEVER OUTSHINE THE ROYALS"),
     ("But here's the weird part.", "streets_square", ""),
     ("Every year, a few gray kids pass the test.", "palace_book", ""),
@@ -35,8 +35,8 @@ SHOTS = [
     ("Not even shoes that fit.", "hut_close", "too-small shoes"),
     ("But Mom always says two things.", "hut_inside", STAGE + ": Mom on the straw bed"),
     ("\"You're the hope and dreams of this family.", "hut_close", "Mom's face, warm"),
-    ("Your dad's, and mine.\"", "hut_close", "the drawing of Dad"),
-    ("And, \"Never show them all of it.\"", "hut_close", "Mom serious"),
+    ("Your dad's, and mine.\"", "hut_wide", "the drawing of Dad"),
+    ("And, \"Never show them all of it.\"", "hut_inside", "Mom serious"),
     # 5 the duel
     ("For a whole year, I lost every duel on purpose.", "courtyard_wide", STAGE + ": Ren on the ground, rankings 31"),
     ("Then Aldric called my mom a beggar.", "fight@1", ""),
@@ -98,7 +98,7 @@ SHOTS = [
     ("The cake hit the mud.", "hut_fire_cake", ""),
     ("Then I noticed something.", "hut_fire_ren", ""),
     ("A thin gray light, rising out of the fire.", "hut_fire_back", ""),
-    ("Out of Mom.", "hut_fire_back", "close on the light leaving"),
+    ("Out of Mom.", "hut_fire_wide", "close on the light leaving"),
     ("It floated over the rooftops, straight to the palace.", "cityroad_land", ""),
     ("Straight to the crystal.", "palace_drain", ""),
     # 11 the truth / rage
@@ -121,7 +121,7 @@ SHOTS = [
     # 12 the city
     ("I walked up the road to the royal city.", "cityroad_wide", ""),
     ("Barefoot. Lina's ribbon on my wrist.", "cityroad_front", ""),
-    ("Mom's voice in my head.", "cityroad_front", ""),
+    ("Mom's voice in my head.", "cityroad_wide", ""),
     ("Every window glowed gold.", "cityroad_high", ""),
     ("Boom. One went dark.", "cityroad_gate", ""),
     ("Boom. Then ten.", "cityroad_dark_wide", ""),
