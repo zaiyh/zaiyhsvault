@@ -260,7 +260,8 @@ SH("yes", 532, "square", [P("me", LINE_X, -1.6, TEST_PIKE, "determined", [(532, 
 SH("hugo", 533, "square", [P("hugo", 1.5, -5.6, (LINE_X, -3.0), "angryTalk", [(537, "fuming")], pose="pointUp")], "medium", talk=True,
    crowd=[{"n": 5, "area": [0.6, -9.5, 4.5, -6.6], "look": [LINE_X, -4], "mood": "stunned"}])
 SH("fibber2", 540, "square", [P("hugo", 1.5, -5.6, (-2, -10), "pout", [(543, "heartbroken")], frm=(2.6, -4.6))], "medium",
-   crowd=[{"n": 8, "area": [-1, -9.5, 4.5, -6.6], "look": [1.5, -5.6], "pose": "mix", "mood": "cheer"}])
+   ((-0.6, -8.3, 1.5), (1.5, -5.6, 1.0), 28, 4.0),   # in front of him; the jeering crowd behind him, never in the lens (v2)
+   crowd=[{"n": 8, "area": [-0.5, -4.6, 5.0, -2.0], "look": [1.5, -5.6], "pose": "mix", "mood": "cheer"}])
 
 # ================================================================ 7. paying back, the coda at sunrise (121-135 s)
 SH("tipped", 545, "bakery", [P("me", 38.8, -1.3, JAR2, "determined", [(549, "relieved")], hold="jar", loop="tip")], "close-up", JAR2_CAM,   # payoff: the jar
