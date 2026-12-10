@@ -157,12 +157,12 @@ def build(renp, hut, ren, rng):
                 at = (at[0], at[1], at[2] + 0.06 * sz.z)                          # up onto the painted pupil (it sat on the lower lid)
                 # red glow on the eye (zaiyh): a red bloom round the pupil, a hot red point in it, and a red light trail
                 # streaming back off the outer corner, anime-style
-                for col, st, al, rr in (("#ff1a1a", 2.0, 0.35, 0.035), ("#ff2020", 1.0, 0.18, 0.13)):
+                for col, st, al, rr in (("#ff2020", 1.0, 0.18, 0.13),):   # only the soft haze: the pupil itself is painted in the eye (zaiyh: "pupils need to be in the eye")
                     bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=(at[0], at[1] - 0.004 * sz.y, at[2]))
                     o = bpy.context.object; o.scale = (1, 0.2, 0.75); _mat_obj(o, glow("rageEyeRed", col, st, al)); o.parent = hd
                     if rr > 0.1: EYEHALO.append(o)
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012 * sz.x, segments=8, ring_count=4, location=(at[0], at[1] - 0.01 * sz.y, at[2]))
-                o = bpy.context.object; _mat_obj(o, P("#ff4040", emit="#ff3030", strength=8.0)); o.parent = hd
+                o = bpy.context.object; o.hide_render = True; o.parent = hd   # no floating dot: the painted pupil is the pupil
                 for j in range(5):   # the trail: thin red streaks sweeping out and back from the eye's outer corner
                     L = (0.35 - j * 0.05) * sz.x; ox = at[0] + s * (0.08 * sz.x + L / 2)
                     o = B((L, 0.004 * sz.y, (0.018 - j * 0.003) * sz.z), (ox, at[1] + j * 0.015 * sz.y, at[2] + (j - 2) * 0.012 * sz.z), glow("rageEyeTrail", "#ff1a1a", 2.5 - j * 0.35, 0.8 - j * 0.12),

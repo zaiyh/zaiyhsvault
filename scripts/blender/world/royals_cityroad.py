@@ -18,8 +18,9 @@ A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT, SCALE = W.args("out/blender/royals_cityroad.png")
 VIEW = A[2] if len(A) > 2 else "wide"; PROJ = A[3] if len(A) > 3 else "projects/royals"
 DARK = os.environ.get("ROYALS_VARIANT") == "dark"
+DAY = os.environ.get("ROYALS_VARIANT") == "day"                                                 # day: the royal town lived in (plaza, market, avenue)
 scn = W.scene(); rng = random.Random(99)
-RW.build(look="night", academy_d="far", gray="far", city="full", road="full", snow=False)
+RW.build(look="day" if DAY else "night", academy_d="far", gray="far", city="full", road="full", snow=False)
 
 GX, GY = RW.GATE; CZ = RW.CITY_Z
 RAMP0, RAMP1 = 146.0, 190.0                                   # the ramp climbs the cliff from y 146 (ground) to 190 (plateau)
@@ -64,6 +65,13 @@ if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180,
 WH = (1, 1, 1)
 B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
 W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
+import royals_rage as RR                                                                          # the aura zaiyh approved at the hut, calmer: he walks in it
+RR.RENXY[:] = [REN[0], REN[1]]
+A_RIM = P("#ff3a3a", emit="#ff2a2a", strength=1.8); A_BODY = P("#f2f5ff", emit="#eef2ff", strength=1.6); A_CORE = P("#ffffff", emit="#ffffff", strength=2.8)
+for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.15, 2.1, 6, 0.3), (0.0, 1.1, 0.75, 1.15, 5, 0.24)):
+    sd = rng.random() * 1000
+    for (m, sc, dy) in ((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024)):
+        o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
 for k in range(18):                                                                              # his white light: small sparks rising off him
     a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.7, 1.5)
     B((0.018, 0.018, 0.018), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.6)), P("#ffffff", emit="#ffffff", strength=6), bevel=0)
@@ -72,7 +80,7 @@ ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k <
          ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]
 RW.extras(cast, ppl, seed=99)
 
-RW.populate(cast, (GX, 200.0), radius=60, seed=98, limit=15)
+RW.populate(cast, (GX, 200.0), radius=60, seed=98, limit=15) if not DAY else RW.populate(cast, (GX, 268.0), radius=36, seed=99, limit=22, avoid=((GX - 6.0, 258.0),))
 
 if DARK:   # the whole city goes dark: every gold window and lamp out; only the crystal keeps burning
     for k_, m in RW._M.items():
@@ -86,7 +94,12 @@ if __name__ == "__main__":
              "front": ((REN[0] + 0.3, REN[1] + 4.2, 1.3), (REN[0], REN[1], 1.2), 35, 2.8),
              "high":  ((GX + 26.0, 92.0, 34.0), (GX + 30.0, 250.0, CZ + 10.0), 20, 0),
              "land":  ((390.0, 120.0, 85.0), (190.0, 320.0, 20.0), 18, 0)}   # aerial: the royal plateau, the lake under its cliff, the mountains behind
-    base = os.path.splitext(OUT)[0] + ("_dark" if DARK else "")
+    if DAY:   # the royal town by day: the fountain plaza and market ring, the avenue of carriages
+        VIEWS = {"plaza":  ((GX + 17.0, 247.0, CZ + 6.0), (GX, 270.0, CZ + 1.0), 24, 0),
+                 "market": ((GX - 6.0, 258.0, CZ + 1.8), (GX + 5.0, 276.0, CZ + 1.4), 24, 0),
+                 "avenue": ((GX + 3.0, 212.0, CZ + 2.2), (GX, 266.0, CZ + 2.4), 26, 0)}
+    base = os.path.splitext(OUT)[0] + ("_dark" if DARK else "_day" if DAY else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
+        RR.face_aura(p_)                                                                          # his aura turns to this shot's camera
         W.render(f"{base}_{v}.png", SCALE, W.camera(p_, a_, lens=l_, fstop=fs), samples=32, exposure=0.8, save_blend=False)

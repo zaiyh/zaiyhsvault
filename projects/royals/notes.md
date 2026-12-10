@@ -172,6 +172,15 @@ storyboard.py MODULE as royals<Set> (e.g. royalsCourtyard); set ROYALS_PEOPLE=0 
 9. royals_cityroad (night; ROYALS_VARIANT=dark: every gold window out): ROYAL CITY arch, gold kings up the ramp, guards,
    gold students on the wall walk, Ren walking with white sparks and Lina's blue ribbon. Views wide, gate, front, high.
 
+Detail pass (2026-12-10, zaiyh's review: "the quality fell off later"; every set to the gold-area bar):
+- Faces altered in code (skill catalogue "Altering faces"): Ren crying/rage (his own face's variants), Mom sick
+  (eyes showing). Kneel poses (kneelReach), powerUp. The cake: detailed, and crushed into a splat at the fire.
+- Towns lived in: fine houses, stalls (staffed by day, shut at night), carriages and horses, grass, animals; crowds
+  kept light (zaiyh: 60 was overkill) and clear of the cameras. Royal landscape: lake, trees, boulders, mountains.
+- Hut fire: Ren kneeling and crying, cake splat, Mom's light as one ribbon. Hut RAGE (ROYALS_VARIANT=rage,
+  royals_rage.py): white with some red (zaiyh), cel-flame aura APPROVED, lightning, pillar, split ring, fire out;
+  views burst, scream, eye, ren, ring, after. City road: Ren walks in a calmer copy of the same aura.
+
 Known open items after the overnight renders (2026-12-10): the palace `book` close-up shows its names twice (text floats off the page; fix or reframe at stage 5); the hut fire flames still go pale at their hottest; the bell tower `inside` view keeps Lina small. Sheets: out/blender/royals_<set>_sheet.jpg.
 
 ## Stage 4 plan (kept for reference): sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)

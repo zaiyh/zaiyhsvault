@@ -1,0 +1,165 @@
+"""royals rough storyboard (stage 5 draft, before the voice-over): one panel per sentence of script.txt, each placed on a
+set view already rendered in Blender (out/blender/royals_<set>_<view>.png) or a frame of the fight test (fight@<seconds>).
+STAGE marks a shot whose cast, pose or prop still has to be staged in that set for the real board.
+usage: .venv/Scripts/python projects/royals/board_shots.py   ->  out/royals_roughboard.jpg + projects/royals/beats.md
+When the voice-over and words.json exist, make_story.py takes this list as its shot order."""
+import os, subprocess
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+STAGE = "STAGE"
+# (first words of the sentence, view, what the real shot needs)
+SHOTS = [
+    # 1 the crystal hook
+    ("In my kingdom, a crystal decides", "palace_wide", ""),
+    ("Gold means Extraordinary.", "courtyard_wide", "gold students glowing"),
+    ("Gray means Ordinary.", "streets_wide", ""),
+    ("When I touched it, it cracked.", "palace_touch", STAGE + ": Ren's hand on the crystal, crack flash"),
+    ("And the royals have wanted to fix that crack", "palace_drain", ""),
+    # 2 the world
+    ("You see, gold kids get castles.", "courtyard_landmark", ""),
+    ("Gray kids get brooms.", "courtyard_corner", STAGE + ": gray students sweeping"),
+    ("And there's only one rule.", "classroom_board", ""),
+    ("Never outshine the royals.", "classroom_board", "push in on NEVER OUTSHINE THE ROYALS"),
+    ("But here's the weird part.", "streets_square", ""),
+    ("Every year, a few gray kids pass the test.", "palace_book", ""),
+    ("Then they're never seen again.", "streets_lane", "MISSING posters close"),
+    # 3 Ren
+    ("My name is Ren.", "streets_ren", ""),
+    ("I'm the only gray kid in the gold class.", "classroom_wide", ""),
+    ("Prince Aldric sits behind me.", "classroom_close", ""),
+    ("He copies my homework.", "classroom_back", STAGE + ": Aldric leaning over Ren's paper"),
+    ("He calls me Gray Boy.", "classroom_close", "Aldric smug"),
+    # 4 home
+    ("We live in a hut with half a roof.", "hut_wide", ""),
+    ("We've never had anything.", "hut_inside", ""),
+    ("Not even shoes that fit.", "hut_close", "too-small shoes"),
+    ("But Mom always says two things.", "hut_inside", STAGE + ": Mom on the straw bed"),
+    ("\"You're the hope and dreams of this family.", "hut_close", "Mom's face, warm"),
+    ("Your dad's, and mine.\"", "hut_close", "the drawing of Dad"),
+    ("And, \"Never show them all of it.\"", "hut_close", "Mom serious"),
+    # 5 the duel
+    ("For a whole year, I lost every duel on purpose.", "courtyard_wide", STAGE + ": Ren on the ground, rankings 31"),
+    ("Then Aldric called my mom a beggar.", "fight@1", ""),
+    ("I was done holding back.", "fight@3", "Ren's eyes"),
+    ("Not all of it. Just enough.", "fight@5", ""),
+    ("He threw gold fire.", "fight@8", ""),
+    ("I walked right through it.", "fight@11", ""),
+    ("One hit, and the prince was on the floor.", "fight@14", ""),
+    ("A tiny cut on his cheek.", "fight@16", ""),
+    ("Nobody clapped.", "courtyard_close", "silent crowd"),
+    ("Aldric got up shaking, his face bright red.", "fight@18.5", ""),
+    ("\"You'll pay for that, Gray Boy.\"", "fight@20", ""),
+    ("He stared at me like I'd stolen something.", "fight@21.5", ""),
+    ("And honestly? It felt amazing.", "courtyard_close", "Ren grinning"),
+    ("For the first time in my life, I wasn't Gray Boy.", "courtyard_landmark", ""),
+    ("I was the strongest kid in that whole castle.", "courtyard_wide", ""),
+    ("I grinned the entire walk home.", "streets_ren", "Ren walking, grin"),
+    # 6 the truth
+    ("That night, Mom's hands were gray again.", "hut_close", STAGE + ": Mom's gray hands close-up (sick face)"),
+    ("Grayer every week, right as Aldric's gold got brighter.", "courtyard_close", "Aldric glowing"),
+    ("She coughed, and she told me the truth.", "hut_inside", ""),
+    ("Dad was the strongest Ordinary in a hundred years.", "hut_close", "Dad's drawing / flashback"),
+    ("On the night of my birth, the royals burned our house down,", "hut_fire_wide", "flashback tint"),
+    ("and Dad never came out, because they were looking for a baby.", "hut_fire_gate", ""),
+    # 7 Lina
+    ("Then came Lina.", "kitchen_wide", ""),
+    ("She served soup at the academy.", "kitchen_counter", ""),
+    ("She'd never made a single spark.", "kitchen_hearth", ""),
+    ("She saved me the biggest bowl every day.", "kitchen_counter", "THE bowl"),
+    ("She laughed at my worst jokes.", "kitchen_window", STAGE + ": Lina laughing"),
+    ("In that whole gold castle, she was the only thing that made me smile.", "kitchen_wide", ""),
+    ("So every sunset, I trained her on the roof.", "roof_wide", ""),
+    ("On day thirty, she made one.", "roof_close", "chalk tally DAY 30"),
+    ("Gray, just like mine.", "roof_two", STAGE + ": gray spark in Lina's hand"),
+    ("She screamed so loud the pigeons flew off.", "roof_tower", "pigeons"),
+    ("Then she tied a blue ribbon on my wrist,", "roof_two", "the ribbon"),
+    ("and for one whole minute, I forgot I was poor.", "roof_wide", "sunset hold"),
+    # 8 the bell tower
+    ("The next morning, there was a note in her locker.", "kitchen_window", STAGE + ": the note"),
+    ("In my handwriting.", "belltower_clue", "the note close"),
+    ("\"Meet me at the bell tower at midnight.\"", "belltower_wide", ""),
+    ("I never wrote it.", "classroom_close", "Ren shocked"),
+    ("At midnight, the bell tower fell.", "belltower_wide", STAGE + ": collapse"),
+    ("Lina was inside.", "belltower_inside", ""),
+    ("The only person who ever made this place feel like home.", "roof_two", "memory"),
+    ("I found one thing in the rubble.", "belltower_close", ""),
+    ("A gold thread.", "belltower_clue", ""),
+    ("The headmaster called it an accident.", "courtyard_close", STAGE + ": headmaster"),
+    ("By morning, the thread was gone from my pocket.", "classroom_close", ""),
+    # 9 hiding
+    ("So I stopped.", "classroom_wide", ""),
+    ("No sparks. No duels.", "courtyard_corner", ""),
+    ("Head down, for a whole year.", "streets_lane", ""),
+    # 10 the fire
+    ("On Mom's birthday, I walked home with a cake.", "streets_ren", ""),
+    ("There was smoke over the gray streets.", "streets_wide", STAGE + ": smoke column"),
+    ("Our hut was burning.", "hut_fire_wide", ""),
+    ("A royal crest was nailed to the gate.", "hut_fire_gate", ""),
+    ("The cake hit the mud.", "hut_fire_cake", ""),
+    ("Then I noticed something.", "hut_fire_ren", ""),
+    ("A thin gray light, rising out of the fire.", "hut_fire_back", ""),
+    ("Out of Mom.", "hut_fire_back", "close on the light leaving"),
+    ("It floated over the rooftops, straight to the palace.", "cityroad_land", ""),
+    ("Straight to the crystal.", "palace_drain", ""),
+    # 11 the truth / rage
+    ("That's when I understood.", "hut_fire_ren", ""),
+    ("Gold isn't born. It's taken.", "classroom_board", "board: GOLD IS BORN / NOT MADE"),
+    ("The crystal doesn't test gray kids. It drains them.", "palace_drain", ""),
+    ("That's where the missing kids went.", "streets_lane", "MISSING posters"),
+    ("That's why Mom was sick.", "hut_close", ""),
+    ("That's why Lina had to go.", "roof_two", ""),
+    ("Her spark was getting loud.", "roof_close", ""),
+    ("And me? The crystal tried. It cracked.", "palace_touch", ""),
+    ("Mom was right.", "hut_fire_ren", ""),
+    ("Never show them all of it. Not until they come for you.", "hut_rage_eye", ""),
+    ("I was her hope and dreams.", "hut_rage_scream", ""),
+    ("And they took her anyway.", "hut_rage_ren", ""),
+    ("Dad's ring split in half.", "hut_rage_ring", ""),
+    ("Everything went white.", "hut_rage_burst", ""),
+    ("Not gray. Not gold. White.", "hut_rage_ren", ""),
+    ("The fire around me just went out.", "hut_rage_after", ""),
+    # 12 the city
+    ("I walked up the road to the royal city.", "cityroad_wide", ""),
+    ("Barefoot. Lina's ribbon on my wrist.", "cityroad_front", ""),
+    ("Mom's voice in my head.", "cityroad_front", ""),
+    ("Every window glowed gold.", "cityroad_high", ""),
+    ("Boom. One went dark.", "cityroad_gate", ""),
+    ("Boom. Then ten.", "cityroad_dark_wide", ""),
+    ("Boom. Then the whole city.", "cityroad_dark_high", ""),
+    ("They told us never to outshine the royals.", "cityroad_dark_front", ""),
+    ("They never told us whose light it was.", "palace_wide", "the cracked crystal, last light"),
+]
+
+def image_for(view, cache):
+    if view.startswith("fight@"):
+        t = view[6:]; out = os.path.join(cache, f"fight_{t}.png")
+        if not os.path.exists(out):
+            import imageio_ffmpeg; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-y", "-ss", t, "-i", os.path.join(ROOT, "out", "fight_test", "fight_test.mp4"),
+                            "-frames:v", "1", out], check=True)
+        return out
+    return os.path.join(ROOT, "out", "blender", f"royals_{view}.png")
+
+def main():
+    cache = os.path.join(ROOT, "out", "roughboard"); os.makedirs(cache, exist_ok=True)
+    W_, H_, cols = 180, 320, 12; font = ImageFont.load_default()
+    rows = (len(SHOTS) + cols - 1) // cols; sheet = Image.new("RGB", (cols * W_, rows * (H_ + 34)), "#111")
+    lines = ["# royals beats (rough board, before the voice-over)", "", "| # | Line | View | To stage |", "|---|---|---|---|"]
+    missing = []
+    for i, (words, view, note) in enumerate(SHOTS):
+        p = image_for(view, cache)
+        if os.path.exists(p): im = Image.open(p).convert("RGB")
+        else: im = Image.new("RGB", (W_, H_), "#422"); missing.append(view)
+        im = im.resize((W_, int(im.height * W_ / im.width)))
+        if im.height > H_: top = (im.height - H_) // 2; im = im.crop((0, top, W_, top + H_))
+        x, y = (i % cols) * W_, (i // cols) * (H_ + 34); sheet.paste(im, (x, y))
+        d = ImageDraw.Draw(sheet); col = "#ff8080" if note.startswith(STAGE) else "#ffffff"
+        d.text((x + 4, y + H_ + 2), f"{i + 1}. {words[:30]}", fill=col, font=font); d.text((x + 4, y + H_ + 16), view[:30], fill="#aaa", font=font)
+        lines.append(f"| {i + 1} | {words} | {view} | {note} |")
+    out = os.path.join(ROOT, "out", "royals_roughboard.jpg"); sheet.save(out, quality=85)
+    open(os.path.join(HERE, "beats.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    n_stage = sum(1 for s in SHOTS if s[2].startswith(STAGE))
+    print(f"{len(SHOTS)} shots, {n_stage} still to stage, missing images: {sorted(set(missing))} -> {out}")
+
+if __name__ == "__main__":
+    main()
