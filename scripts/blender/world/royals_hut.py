@@ -21,7 +21,8 @@ from royals_world import P, T, B, C, R, GOLD
 A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT, SCALE = W.args("out/blender/royals_hut.png")
 VIEW = A[2] if len(A) > 2 else "wide"; PROJ = A[3] if len(A) > 3 else "projects/royals"
-FIRE_V = os.environ.get("ROYALS_VARIANT") == "fire"
+VAR_ = os.environ.get("ROYALS_VARIANT", "")
+FIRE_V = VAR_ in ("fire", "rage"); RAGE_V = VAR_ == "rage"                                    # rage: the same evening, the ring splits, the fire goes out
 scn = W.scene(); rng = random.Random(66)
 RW.build(look="dusk" if FIRE_V else "night", academy_d="far", gray="full", city="far", road="far", snow=False)
 
@@ -197,22 +198,22 @@ for k in range(3): B((0.32, 0.01, 0.3), (HX + 0.4 + k * 0.38, hy1 - 0.08, 1.15 +
 # ------------------------------------------------------------------ the fire variant: flames, smoke, the crest on the gate, the cake in the mud, Mom's light rising
 if FIRE_V:
     FA = P("#ff6a1a", emit="#ff8a20", strength=6); FB = P("#ffc040", emit="#ffd060", strength=9)
-    for k in range(70):
+    for k in range(0 if RAGE_V else 70):
         x = HX + rng.uniform(-W_ / 2 - 0.2, W_ / 2 + 0.2); y = HY + rng.uniform(-D_ / 2 - 0.2, D_ / 2 + 0.2); z = rng.uniform(0.2, H_ + 1.2)
         RW.cone(rng.uniform(0.2, 0.45), rng.uniform(0.7, 1.8), (x, y, z), FA if k % 3 else FB, verts=4, rot_z=rng.uniform(0, 90))
-    for k in range(4): W.light("fireL", "POINT", (HX + rng.uniform(-2, 2), HY + rng.uniform(-1.5, 1.5), 1.6), hexc("#ff7a2a"), 2500, 1.0)
+    for k in range(0 if RAGE_V else 4): W.light("fireL", "POINT", (HX + rng.uniform(-2, 2), HY + rng.uniform(-1.5, 1.5), 1.6), hexc("#ff7a2a"), 2500, 1.0)
     sm = bpy.data.materials.new("smoke"); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
     vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.12, 0.11, 0.1, 1); vol.inputs["Density"].default_value = 0.35
     nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
-    for k in range(6):
+    for k in range(0 if RAGE_V else 6):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + k * 0.6, HY + k * 0.8, 5 + k * 3.2), segments=16, ring_count=8)
         o = bpy.context.object; o.scale = (2 + k * 0.8, 2 + k * 0.8, 2.2 + k * 0.6); o.data.materials.append(sm)
     sm2 = sm.copy(); sm2.node_tree.nodes["Principled Volume"].inputs["Color"].default_value = (0.5, 0.46, 0.42, 1)   # lighter smoke low down, lit orange by the flames
     sm2.node_tree.nodes["Principled Volume"].inputs["Density"].default_value = 0.9
-    for k in range(14):                                                                                # puffs curling off the roof and out of the window
+    for k in range(0 if RAGE_V else 14):                                                               # puffs curling off the roof and out of the window
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + rng.uniform(-2.0, 2.0) + k * 0.15, HY + rng.uniform(-1.0, 1.4) + k * 0.2, H_ + 1.0 + k * 0.6), segments=16, ring_count=8)
         o = bpy.context.object; s_ = 0.8 + k * 0.14; o.scale = (s_ * 1.3, s_, s_ * 0.9); o.data.materials.append(sm2)
-    SMK = [P(c, rough=1.0) for c in ("#3a3430", "#4a4440", "#5a524c", "#2e2a28")]                     # blocky smoke puffs: EEVEE volumes barely read at this size
+    SMK = [P(c, rough=1.0) for c in (("#8a8884", "#a09c96", "#b8b4ae", "#6a6662") if RAGE_V else ("#3a3430", "#4a4440", "#5a524c", "#2e2a28"))]   # rage: pale snuffed smoke                     # blocky smoke puffs: EEVEE volumes barely read at this size
     for k in range(22):
         t = k / 21; sz = 0.45 + t * 1.3
         B((sz, sz, sz), (HX + rng.uniform(-1.6, 1.6) + t * 2.5, HY + rng.uniform(-0.8, 0.8) + t * 3.0, H_ + 0.9 + t * 9.0 + rng.uniform(-0.3, 0.3)),
@@ -223,13 +224,13 @@ if FIRE_V:
     GL = P("#c8ccd8", emit="#e0e4f0", strength=4)                                                      # the thin gray light rising out of the fire
     pt = lambda t: (HX + 0.6 + t * 6.0 + math.sin(t * 7) * 0.6, HY + 0.4 + t * 30, 3.0 + t * 20)
     GL2 = P("#a8b0c8", emit="#c8d0e8", strength=1.2)
-    for k in range(90):                                                                          # one unbroken ribbon of light: each piece reaches the next
+    for k in range(0 if RAGE_V else 90):                                                         # one unbroken ribbon of light: each piece reaches the next
         a, b = pt(k / 90), pt((k + 1) / 90); d = [b[i] - a[i] for i in range(3)]; L = math.sqrt(sum(v * v for v in d))
         mid = tuple((a[i] + b[i]) / 2 for i in range(3)); th = 0.09 * (1 - 0.5 * k / 90)
         o = B((th, th, L * 1.15), mid, GL, bevel=0); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))
         if k % 3 == 0:
             o = B((th * 3, th * 3, L * 3.2), mid, GL2, bevel=0); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))   # soft glow round it
-    for k in range(30):                                                                          # motes drifting off it
+    for k in range(0 if RAGE_V else 30):                                                         # motes drifting off it
         c = pt(rng.uniform(0, 1)); s_ = rng.uniform(0.05, 0.12); B((s_, s_, s_), (c[0] + rng.uniform(-0.8, 0.8), c[1] + rng.uniform(-0.8, 0.8), c[2] + rng.uniform(-0.6, 0.6)), GL, bevel=0)
 
 # ------------------------------------------------------------------ people and light
@@ -240,13 +241,25 @@ if not FIRE_V:
     if "ren" in cast: r6.avatar("ren", cast["ren"], (HX + 0.2, HY + 0.3, 0.05), yaw=115, pose="stand", face="shocked")
     W.light("moonFill", "AREA", (HX, HY - 0.6, H_ + 3.0), hexc("#7a90d0"), 400, 4.0)
 else:
-    if "ren" in cast: r6.avatar("ren", cast["ren"], (RENP[0], RENP[1], 0.0), yaw=182, pose="kneelReach", face="crying")   # on his knees at the gate, reaching for the fire
+    if RAGE_V:
+        ren_ = r6.avatar("ren", cast["ren"], (RENP[0], RENP[1], 0.0), yaw=0, pose="powerUp", face="rage") if "ren" in cast else None
+        import royals_rage; royals_rage.build(RENP, (HX, HY, W_, D_, H_), ren_, rng)               # the white power, the fire snuffed
+    elif "ren" in cast: r6.avatar("ren", cast["ren"], (RENP[0], RENP[1], 0.0), yaw=182, pose="kneelReach", face="crying")   # on his knees at the gate, reaching for the fire
 RW.extras(cast, [("gray_student_b", HX - 9.5, FY - 2.6, 30, "stand", "worried"), ("gray_student_a", HX + 9.0, FY - 3.2, -30, "pointSide", "shocked")] if FIRE_V else [], seed=66)
 
 RW.populate(cast, RW.HUT, radius=30, seed=67, limit=8)
 
 if __name__ == "__main__":
-    if FIRE_V:   # the fire, shot as a sequence: establish, over his shoulder, his face, the cake, the crest
+    if RAGE_V:   # the ring splits, everything goes white, the fire goes out
+        VIEWS = {"burst": ((RENP[0] + 1.9, RENP[1] - 3.0, 0.5), (RENP[0], RENP[1] + 0.6, 1.7), 18, 0),
+                 "ren":   ((RENP[0] + 0.45, RENP[1] - 1.7, 0.7), (RENP[0], RENP[1], 1.3), 32, 0),
+                 "ring":  ((RENP[0] + 0.6, RENP[1] - 0.95, 0.38), (RENP[0] + 0.2, RENP[1] - 0.45, 0.03), 45, 1.6),
+                 "after": ((HX + 3.6, FY - 10.5, 1.3), (HX - 0.4, HY, 2.0), 22, 0)}
+        import royals_rage; hc, ey = royals_rage.HEAD.get("c"), royals_rage.HEAD.get("eye")
+        if hc is not None:   # the reference's close beats: the scream lit red and blue, the white eye with its tiny red pupil
+            VIEWS["scream"] = ((hc.x + 0.25, hc.y - 1.0, hc.z - 0.15), (hc.x, hc.y, hc.z - 0.05), 60, 2.0)
+            VIEWS["eye"] = ((ey.x - 0.02, ey.y - 0.32, ey.z + 0.01), (ey.x, ey.y, ey.z), 85, 2.8)
+    elif FIRE_V:   # the fire, shot as a sequence: establish, over his shoulder, his face, the cake, the crest
         VIEWS = {"wide":  ((HX + 3.6, FY - 10.5, 1.3), (HX - 0.4, HY, 2.6), 22, 0),
                  "back":  ((RENP[0] + 0.55, RENP[1] - 2.6, 1.05), (HX - 0.1, HY - 0.5, 1.6), 30, 0),
                  "ren":   ((RENP[0] + 0.85, RENP[1] + 1.25, 1.12), (RENP[0], RENP[1] - 0.05, 1.06), 55, 2.4),
@@ -257,7 +270,15 @@ if __name__ == "__main__":
                  "inside": ((HX + 2.3, HY - 1.7, 1.6), (HX + 0.5, HY + 0.6, 0.9), 16, 0),
                  "close":  ((HX + 0.73, HY - 1.24, 1.1), (BEDX - 0.4, BEDY - 0.55, 1.12), 38, 2.8),
                  "gate":   ((GATE[0] - 1.8, GATE[1] - 3.2, 1.3), (GATE[0] + 0.3, GATE[1] + 0.8, 0.7), 26, 0)}
-    base = os.path.splitext(OUT)[0] + ("_fire" if FIRE_V else "")
+    base = os.path.splitext(OUT)[0] + ("_rage" if RAGE_V else "_fire" if FIRE_V else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
+        if RAGE_V:
+            close = v in ("scream", "eye", "ren", "ring")
+            for o in royals_rage.WASH + royals_rage.BLAST: o.hide_render = close   # cut from the blast to the face, as an edit does
+            for o in royals_rage.AURA: o.hide_render = v in ("scream", "eye")      # nothing between the lens and his face
+            for o in bpy.data.objects:
+                if o.type == "LIGHT" and o.name.startswith("rage"):
+                    if "e0" not in o: o["e0"] = o.data.energy                            # its full strength, set once
+                    o.data.energy = o["e0"] * (0.3 if close else 1.0)                    # close-ups: the face lit, not burnt out
         W.render(f"{base}_{v}.png", SCALE, W.camera(p_, a_, lens=l_, fstop=fs), samples=32, exposure=0.9 if not FIRE_V else 0.0, save_blend=False)

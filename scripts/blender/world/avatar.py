@@ -148,6 +148,7 @@ POSES = {
     "talkHands": {"R": (-45, 15), "L": (-20, -8)},
     "kneelReach": {"hips": (58, 52), "kneel": 58, "R": (-12, 14), "L": (-118, -14), "lean": 20, "head": (22, 0, -6)},   # dropped to his knees, one arm stretched for the fire, eyes up at it
     "kneelDespair": {"hips": (58, 52), "kneel": 58, "R": (-150, 34), "L": (-150, -34), "lean": 30, "head": (-16, 0, 0)},   # on his knees, hands to his head
+    "powerUp": {"R": (-14, 42), "L": (-14, -42), "lean": -8, "head": (16, 0, 0)},   # power exploding: arms flung down and out, chest up, head back (royals rage)
     "sitEat": {"hips": (-90, -90), "R": (-62, 14), "L": (-35, -8), "sit": True, "head": (-6, 0, 0)},
     "sitTalk": {"hips": (-90, -90), "R": (-45, 25), "L": (-25, -8), "sit": True},
     "despair": {"R": (-155, 28), "L": (-155, -28), "lean": 10, "head": (-12, 0, 0)},

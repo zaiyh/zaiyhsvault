@@ -66,7 +66,7 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
-                "variants": {"crying": ("tears", "blush", "sadbrows", "frown")}},   # Ren (royals)
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes")}},   # Ren (royals)
 }
 
 def fixed_variants():
@@ -83,6 +83,19 @@ def fixed_variants():
                 for b in f["brows"]: wipe(b)
                 (lx, ly), (rx, ry) = f["eyes"]
                 d.line(((lx - 42, ly - 22), (lx + 34, ly - 44)), fill=K, width=8); d.line(((rx + 42, ry - 22), (rx - 34, ry - 44)), fill=K, width=8)
+            if "whiteeyes" in marks:   # the rage reference: the eye goes white, a tiny red pupil
+                for (cx, cy) in f["eyes"]:
+                    wipe((int(cx - 24), int(cy - 20), int(cx + 24), int(cy + 20)))
+                    d.ellipse((cx - 30, cy - 17, cx + 30, cy + 17), fill=(255, 255, 255, 255), outline=K, width=6)
+                    d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=(120, 0, 0, 255)); d.ellipse((cx - 4, cy - 4, cx + 4, cy + 4), fill=(255, 30, 30, 255))
+            if "angrybrows" in marks:   # inner ends driven down: fury
+                for b in f["brows"]: wipe(b)
+                (lx, ly), (rx, ry) = f["eyes"]
+                d.line(((lx - 44, ly - 48), (lx + 38, ly - 18)), fill=K, width=11); d.line(((rx + 44, ry - 48), (rx - 38, ry - 18)), fill=K, width=11)
+            if "shout" in marks:      # mouth wide open: a dark shout with a row of top teeth
+                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2
+                d.ellipse((cx - 52, y0 - 22, cx + 52, y1 + 40), fill=(60, 18, 22, 255), outline=K, width=7)
+                d.chord((cx - 44, y0 - 16, cx + 44, y0 + 30), 180, 360, fill=(250, 248, 240, 255))
             if "frown" in marks:      # a trembling frown
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; pts = []
                 for k in range(41):

@@ -680,3 +680,11 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
 - Shoot an emotional beat as a sequence: establish (low, silhouette), over the shoulder, the face, the prop, the clue.
 - Faces are altered in code, never by hand (zaiyh loved Ren's crying face): kit faces + painted marks + resized parts,
   and expression variants of a character's own fixed face. Method: skill `references/catalogue.md`, "Altering faces".
+- Royals rage (Ren's power breaks loose at the hut): lots of VFX light, WHITE with SOME RED in it (zaiyh 2026-12-10;
+  overrides "red only as foreshadowing at the clash" for this beat). Built in `scripts/blender/world/royals_rage.py`:
+  pillar, shockwaves, shards, aura, cracks, floating stones, split ring, lightning (white core in red glow, black
+  streak on some), red sparks and twinkles, red rim lights.
+- Power bursts in stills: keep emission at the fight skill's levels (core ~3.5, rim ~1.2, sparks ~5) and never start a
+  pillar of light at the character's feet (it swallows him). Close-ups show only what is ON him (aura, eyes, red eye
+  glow) plus nearby props; the big blast (pillar, shards, bolts, rings, cracks) and soft halos are hidden there, and
+  the rage lights drop to 30 %. The first rage renders at strength 10-30 were pure white sheets.
