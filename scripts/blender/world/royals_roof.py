@@ -98,7 +98,7 @@ import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 def who(k, x, y, yaw, pose="stand", face="neutralTalk"):
     if k in cast: return r6.avatar(k, cast[k], (x, y, Z + 0.08), yaw=yaw, pose=pose, face=face)
-who("lina", TC[0] - 1.0, TC[1] + 0.2, 68, "reachForward", "determined")          # the sun behind her
+who("lina", TC[0] - 1.0, TC[1] + 0.2, 68, "cupHands", "determined")          # the sun behind her
 who("ren", TC[0] + 1.0, TC[1] - 0.6, -112, "pointSide", "grin")
 
 if __name__ == "__main__":

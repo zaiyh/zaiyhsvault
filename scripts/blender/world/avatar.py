@@ -140,6 +140,8 @@ POSES = {
     "shrugOut": {"R": (-35, 40), "L": (-35, -40), "head": (0, 10, 0)},
     "reachForward": {"R": (-80, 5), "L": (-80, -5), "lean": 8},
     "presentPlate": {"R": (-65, 10), "L": (-65, -10)},
+    "cupHands": {"R": (-50, -30), "L": (-50, 30), "head": (-10, 0, 0)},   # the same, trying before her first spark (roof training)
+    "cupSpark": {"R": (-50, -30), "L": (-50, 30), "head": (-10, 0, 0), "spark": True},   # hands low and together, a small gray spark in front, eyes on it (zaiyh: reachForward with a spark looked goofy)
     "handOver": {"R": (-80, 0), "L": (-20, -5)},
     "peek": {"R": (-40, 5), "L": (-40, -5), "lean": 12, "head": (0, -12, 0)},
     "tugForward": {"R": (-60, 5), "L": (-60, -5), "lean": -10},

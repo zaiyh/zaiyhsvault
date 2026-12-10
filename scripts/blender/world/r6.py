@@ -572,6 +572,13 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
     if hs.get("roblox"): roblox_hair(hs["roblox"], hc, hd)
     else: hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
     hx, hy, hz = pz.get("head", (0, 0, 0)); hd.rotation_euler = (math.radians(hx), math.radians(hy), math.radians(hz)); hd.scale = (bd["head"],) * 3
+    if pz.get("spark"):   # a small gray spark held in front of the cupped hands (royals: Lina learning magic, zaiyh 2026-12-10)
+        at = (0, -1.7 * U, neck - 1.3 * U); core = W.mat("sparkGray", tuple(rgb("#e8ebf0")), emit=tuple(rgb("#dfe4ec")), strength=7.0)
+        s = sph("spark", 0.13 * U, (1, 1, 1), at, "#e8ebf0", body); s.data.materials[0] = core
+        for rot, L in (((0, 0, 0), 0.55), ((math.pi / 2, 0, 0), 0.55), ((0, math.pi / 2, 0), 0.55), ((0, math.pi / 4, 0), 0.3), ((0, -math.pi / 4, 0), 0.3)):
+            W.box("spark", (0.025 * U, 0.025 * U, L * U), at, core, rot=rot, bevel=0, parent=body)   # a four-point twinkle
+        ld = bpy.data.lights.new("sparkL", "POINT"); ld.energy = 12; ld.color = (0.88, 0.9, 0.95); ld.shadow_soft_size = 0.05
+        lo = bpy.data.objects.new("sparkL", ld); bpy.context.scene.collection.objects.link(lo); lo.location = at; W._link_parent(lo, body)
     body.rotation_euler = (math.radians(-pz.get("lean", 0)), 0, 0)
     z = loc[2]
     if pz.get("sit"): z += (seat_h if seat_h is not None else 0.5) - hipZ + 0.5 * U

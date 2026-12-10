@@ -61,7 +61,7 @@ for s in (-1, 1):
 import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 REN = (GX + 0.6, 128.0)
-if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180, pose="walk", face="determined")
+if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180, pose="walk", face="whiteeyes")   # zaiyh: his eyes stay white on the walk (Part131_whiteeyes: the rage eyes, no tears, set mouth)
 WH = (1, 1, 1)
 B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
 W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
@@ -73,6 +73,23 @@ for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.5, 2.55, 7, 0.32), (-0.62, 0.45, 
     sd = rng.random() * 1000
     for (m, sc, dy) in ((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024)):
         o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
+# red lightning spiralling round his body inside the aura (zaiyh 2026-12-10): two jagged helices, a white-hot core in a fat
+# red glow, plus short red bolts crackling off him, as the hut rage bolts
+from mathutils import Vector
+L_HOT = P("#ffffff", emit="#ffffff", strength=4.0); L_RED = RR.glow("roadBoltRed", "#ff2020", 1.4, 0.35)
+def _tube(pts, r, m):
+    for a, b in zip(pts, pts[1:]):
+        d = b - a; o = C(r, d.length * 1.08, tuple((a + b) / 2), m, verts=6); RR.point(o, d)
+for ph in (0.0, math.pi):
+    pts = [Vector((REN[0] + math.cos(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + rng.uniform(-0.06, 0.06),
+                   REN[1] + math.sin(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + rng.uniform(-0.06, 0.06), 0.15 + t * 2.5 + rng.uniform(-0.05, 0.05)))
+           for t in [i / 36 for i in range(37)]]
+    _tube(pts, 0.012, L_HOT); _tube(pts, 0.05, L_RED)
+for k in range(10):
+    a = rng.uniform(0, 2 * math.pi); d = Vector((math.cos(a), math.sin(a), rng.uniform(0.1, 0.9))).normalized(); s = Vector((REN[0] + math.cos(a) * 0.5, REN[1] + math.sin(a) * 0.5, rng.uniform(0.3, 2.2)))
+    side = d.cross(Vector((0, 0, 1))).normalized(); L = rng.uniform(0.4, 1.0)
+    pts = [s + d * L * j / 6 + side * (0 if j in (0, 6) else rng.uniform(-1, 1) * L * 0.1) for j in range(7)]
+    _tube(pts, 0.008, L_HOT); _tube(pts, 0.035, L_RED)
 for k in range(18):                                                                              # his white light: small sparks rising off him
     a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.7, 1.5)
     B((0.018, 0.018, 0.018), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.6)), P("#ffffff", emit="#ffffff", strength=6), bevel=0)

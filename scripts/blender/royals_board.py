@@ -47,6 +47,13 @@ def roots(key):
 def tree(o): return [o] + list(o.children_recursive)
 
 from mathutils import Vector, Matrix
+def blank(path):
+    """a frame with almost no detail (solid white, black, wall): mean neighbour difference under 0.007 on a 1/4-size
+    gray copy. Measured on the 2026-12-10 sheet: blank shots 0.0016-0.0060, the darkest real night shot 0.0079"""
+    import numpy as np
+    im = bpy.data.images.load(path); w, h = im.size; a = np.array(im.pixels[:]).reshape(h, w, 4)[::4, ::4, :3].mean(2); bpy.data.images.remove(im)
+    return np.abs(np.diff(a, axis=0)).mean() + np.abs(np.diff(a, axis=1)).mean() < 0.007
+
 def angle(cam, how):
     """a new camera from a set view: the same aim (and focus), moved: push = closer on the same line, low = down near the
     aim's height looking up, high = up looking down, left/right = swung 28 deg round the aim"""
@@ -58,7 +65,7 @@ def angle(cam, how):
         if h == "low": return Vector((L.x * 0.7, L.y * 0.7, -min(1.4, 0.35 * L.length + 0.5)))   # near the floor, looking up
         if h == "high": return Vector((L.x * 0.7, L.y * 0.7, L.z + max(2.0, L.length * 0.8)))    # well above, looking down
         return Matrix.Rotation(math.radians(50 if h == "left" else -50), 3, "Z") @ L    # 50 deg round (28 read as the same shot)
-    dg = bpy.context.evaluated_depsgraph_get(); scn = bpy.context.scene
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); scn = bpy.context.scene   # the shot's own cast is staged now
     def clear(L):
         """how far from the aim the camera can sit on this line before a rendered surface is in the way (the moved
         cameras landed inside walls, pots, floors and heads: blank black/white/wood shots, zaiyh 2026-12-10)"""
@@ -69,12 +76,23 @@ def angle(cam, how):
             if ob is not None and (ob.hide_render or (ob.parent and ob.parent.hide_render)): left -= (loc - o).length + 0.01; o = loc + d * 0.01; continue
             return (loc - A).length - 0.3
         return L.length
+    def seen(L):
+        """the camera's own line back to the aim is open (no shoulder, flame or crystal pressed against the lens)"""
+        d = -L.normalized(); o = A + L; left = L.length - 0.6
+        while left > 0:
+            hit, loc, _, _, ob, _ = scn.ray_cast(dg, o, d, distance=left)
+            if not hit: return True
+            if ob is not None and ob.hide_render: left -= (loc - o).length + 0.01; o = loc + d * 0.01; continue
+            return False
+        return True
+    near = min(1.4, 0.8 * L0.length)   # closer than this to the aim read as a blur of a body or a face (shots 41, 83, 90, 91)
     best = None
     for h in (how,) + tuple(a for a in ("push", "low", "left", "high", "right") if a != how):
         L = offset(h); r = clear(L)
+        if r >= near and not seen(L.normalized() * min(r, L.length)): r = 0.0
         if r >= min(L.length, max(1.2, 0.6 * L.length)): best = L.normalized() * min(r, L.length); break   # clear enough
         if best is None or r > best.length: best = L.normalized() * max(r, 0.3)
-    if best.length < 1.0: return cam                                                     # nowhere clear: keep the set's own view
+    if best.length < max(1.0, near): return cam                                         # nowhere clear: keep the set's own view
     c = cam.copy(); c.data = cam.data.copy(); bpy.context.scene.collection.objects.link(c); c.location = A + best
     if how == "push": c.data.lens = cam.data.lens * 1.35
     return c
@@ -163,6 +181,11 @@ for n, (words, view, note) in MINE:
             pose = nm
         for o in tree(r): hidden.append((o, o.hide_render)); o.hide_render = True
         made.append(r6.avatar(k, spec, loc=tuple(r.get("base", r.location)), yaw=r.get("yaw", math.degrees(r.rotation_euler.z)), pose=pose, face=face, seat_h=None if sh < 0 else sh))
+    ppl = [o for o in bpy.data.objects if o.parent is None and o.type == "EMPTY" and "spec" in o.keys() and not o.hide_render]
+    for i, a in enumerate(ppl):   # people standing inside each other (zaiyh, shot 5): flag every pair closer than 0.9 m
+        if os.environ.get("BOARD_DUMP"): print(f"DUMP {n} {a.name} {tuple(round(v, 2) for v in a.location)}", flush=True)
+        for b in ppl[i + 1:]:
+            if (a.location - b.location).length < 0.9: print(f"OVERLAP shot {n:03d}: {a.name} and {b.name} {(a.location - b.location).length:.2f} m apart", flush=True)
     kw = dict(st["kw"]); kw["samples"] = min(kw.get("samples", 32), 24); kw["save_blend"] = False
     cam = angle(st["cam"], view.split("~")[1] if "~" in view else "")
     if os.environ.get("BOARD_PROFILE"):   # where a shot's time goes: cold render, same again (warm), 1 sample, tiny size
@@ -180,6 +203,8 @@ for n, (words, view, note) in MINE:
         for o, h in hidden: o.hide_render = h
         continue
     t0 = time.time(); print(f"TIME shot {n:03d}: staging {t0 - t_stage:.1f} s", flush=True); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw); print(f"TIME shot {n:03d}: render {time.time() - t0:.1f} s", flush=True)
+    if cam is not st["cam"] and blank(os.path.join(OUTDIR, f"{n:03d}.png")):   # a moved angle came out empty: use the set's own view
+        print(f"TIME shot {n:03d}: blank at {view}, set view instead", flush=True); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, st["cam"], **kw)
     if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
     for m in made:
         for o in tree(m): bpy.data.objects.remove(o, do_unlink=True)

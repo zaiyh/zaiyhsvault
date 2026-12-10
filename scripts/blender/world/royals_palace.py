@@ -91,8 +91,8 @@ if "ren" in cast: r6.avatar("ren", cast["ren"], (PX, PY - 1.45, PLT), yaw=180, p
 if "headmaster" in cast: r6.avatar("headmaster", cast["headmaster"], (PX - 2.6, PY - 5.6, ZF + 0.12), yaw=200, pose="stand", face="stern")
 if "aldric" in cast: r6.avatar("aldric", cast["aldric"], (PX + 2.4, PY - 5.4, ZF + 0.12), yaw=150, pose="stand", face="smug")
 RW.extras(cast, [("royal_guard", SX - 1.8, SY + 0.2, 180, "stand", "stern", ZF + 0.12), ("royal_guard", SX + 1.8, SY + 0.2, 180, "stand", "stern", ZF + 0.12),
-                 ("gray_student_a", PX - 1.0, PY - 7.0, 180, "stand", "worried", ZF + 0.12), ("gray_student_b", PX - 2.0, PY - 7.4, 160, "stand", "deadpan", ZF + 0.12),
-                 ("gold_student_a", PX + 3.6, PY - 4.8, 140, "stand", "smug", ZF + 0.12)], seed=88)
+                 ("gray_student_a", PX - 4.2, PY - 7.0, 180, "stand", "worried", ZF + 0.12), ("gray_student_b", PX - 3.4, PY - 8.0, 160, "stand", "deadpan", ZF + 0.12),   # clear of the guards (they stood inside one, zaiyh)
+                 ("gold_student_a", PX + 4.2, PY - 4.2, 140, "stand", "smug", ZF + 0.12)], seed=88)
 
 if __name__ == "__main__":
     VIEWS = {"wide":  ((SX + 0.4, SY - 0.2, ZF + 2.4), (PX, PY + 1.0, CZ - 0.5), 16, 0),
