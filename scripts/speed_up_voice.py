@@ -34,15 +34,26 @@ pieces.append(a[pos:]); o=np.concatenate(pieces)
 tmp=out+".tmp.wav"
 # clean-up (zaiyh 2026-12-10, "fix the imperfections"): adeclick removes mouth clicks/pops, highpass cuts rumble below 70 Hz,
 # rubberband stretches with formants kept and crisp transients (atempo at 1.5x warbled and smeared consonants), deesser tames
-# the hiss the speed-up brings out. Same tempo, so the timings (and words.json) are unchanged.
-AF="adeclick=w=55:o=75,highpass=f=70,rubberband=tempo={speed}:transients=crisp:detector=compound:phase=laminar:window=standard:formant=preserved:pitchq=quality,deesser=i=0.35,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
-w=wave.open(tmp,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(np.concatenate([np.zeros(int(0.6*sr),np.float32),o]),-1,1)*32767).astype(np.int16).tobytes()); w.close()
-subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",AF.format(speed=speed,trim=0.6/speed-LEAD),"-ar",str(sr),"-ac","1",out],check=True)
+# the hiss the speed-up brings out; volume -4 dB first so a loud take cannot clip after the stretch (the mixer sets the level). Same tempo, so the timings (and words.json) are unchanged.
+AF="volume=-4dB,adeclick=w=55:o=75,highpass=f=70,rubberband=tempo={speed}:transients=crisp:detector=compound:phase=laminar:window=standard:formant=preserved:pitchq=quality,deesser=i=0.35,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
+# the last sentence plays slower (zaiyh's royals ending: at 1.5x "light it" ran together into "like it"): split in the pause
+# before it, stretch each part on its own (each padded 0.6 s, since rubberband eats a file's first moment), join
+SLOW=float(sys.argv[8]) if len(sys.argv)>8 else 1.2
+def cutpos(t): return t-sum(min(c1,t)-c0 for c0,c1 in cuts if c0<t)
+li=max(i for i in range(1,len(W)) if W[i-1]["w"].rstrip('"\u201d').endswith((".","!","?")))
+P=cutpos((W[li-1]["end"]+W[li]["t"])/2)
+def stretch(x,sp,lead):
+    with wave.open(tmp,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(np.concatenate([np.zeros(int(0.6*sr),np.float32),x]),-1,1)*32767).astype(np.int16).tobytes())
+    raw=subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",AF.format(speed=sp,trim=0.6/sp-lead),"-ar",str(sr),"-ac","1","-f","s16le","-"],check=True,capture_output=True).stdout
+    return np.frombuffer(raw,np.int16).astype(np.float32)/32768
+p=int(P*sr); y=np.concatenate([stretch(o[:p],speed,LEAD)[:int(round((P/speed+LEAD)*sr))],stretch(o[p:],SLOW,0.0)])
+with wave.open(out,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes())
 import os; os.remove(tmp)
 def m(t):
-    r=sum(min(c1,t)-c0 for c0,c1 in cuts if c0<t)
-    return round((t-r)/speed+LEAD,3)
+    c=cutpos(t)
+    return round((c/speed if c<=P else P/speed+(c-P)/SLOW)+LEAD,3)
 for x in W: x["t"]=m(x["t"]); x["end"]=m(x["end"])
 J["speech_end"]=m(J["speech_end"]); json.dump(J,open(wout,"w",encoding="utf-8"),ensure_ascii=False,indent=1)
-d=len(o)/sr/speed+LEAD
+print("last sentence from", W[li]["w"], "at", W[li]["t"], "s, played at", SLOW)
+d=len(y)/sr
 print(f"{len(cuts)} pauses cut, {sum(c1-c0 for c0,c1 in cuts):.1f} s removed; {len(a)/sr:.1f} s -> {d:.1f} s; {len(W)/J['speech_end']*60:.0f} wpm")

@@ -20,7 +20,7 @@ def on(shot, word, kind, gain=0, **kw):
     """a sound right AFTER `word` in that shot ends: a crash on top of a word buries it (zaiyh, 2026-12-10: the crack
     covered "touched it, it" in the hook)"""
     w = next(w for w in WORDS if w["t"] >= START[shot] - 0.05 and w["w"].strip(".,!?\"").lower() == word)
-    OUT.append(dict(t=round(w["end"], 3), type=kind, gain=gain, **kw))
+    OUT.append(dict(t=round(w["end"] + 0.15, 3), type=kind, gain=gain, **kw))   # +150 ms: the aligner ends a word a little early (the crack made "cracked" sound like "crashed")
 def bed(shot, level, fade=0.3, off=0.0):
     OUT.append(dict(t=round(START[shot] + off, 3), type="bed", level=level, fade=fade))
 
@@ -70,7 +70,7 @@ bed(84, -99, 0.1); at(84, "camera_shutter")
 at(85, "pop_soft", 0, -6); at(86, "pop_c", 0, -6); at(87, "pop_soft", 0, -6); at(88, "pop_b", 0, -6)
 on(90, "cracked", "crystal_crack"); on(90, "cracked", "telescope_clang", -6)
 at(92, "heartbeat"); at(92, "heartbeat", 0.55, -3); at(94, "whoosh_air")
-at(95, "crystal_crack"); at(95, "metal_clatter", 0.05, -4)
+on(95, "split", "crystal_crack"); on(95, "split", "metal_clatter", -4)   # the ring splits on "split", after "ring" is heard
 at(96, "cannon_fire"); at(96, "thunder", 0, -4); at(96, "boom_deep", 0, -4)
 at(98, "hiss", 0.3, -4)
 # ---------------------------------------------------------------- 99-107 the walk, the booms, the last line

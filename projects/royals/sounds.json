@@ -2,7 +2,7 @@
 {
 "t": 0.3,
 "type": "wind_soft",
-"dur": 3.243,
+"dur": 3.317,
 "gain": -26
 },
 {
@@ -12,571 +12,571 @@
 "fade": 0.02
 },
 {
-"t": 3.543,
+"t": 3.617,
 "type": "room_tone",
-"dur": 1.09,
+"dur": 1.07,
 "gain": -18
 },
 {
-"t": 4.633,
+"t": 4.687,
 "type": "bed",
 "level": 0,
 "fade": 1.0
 },
 {
-"t": 5.603,
+"t": 5.85,
 "type": "crystal_crack",
 "gain": 0
 },
 {
-"t": 5.603,
+"t": 5.85,
 "type": "telescope_clang",
 "gain": -4
 },
 {
-"t": 7.667,
+"t": 7.96,
 "type": "school_hall",
-"dur": 5.203,
+"dur": 4.97,
 "gain": -20
 },
 {
-"t": 9.227,
+"t": 9.433,
 "type": "pop_soft",
 "gain": 0
 },
 {
-"t": 10.41,
+"t": 10.523,
 "type": "click",
 "gain": 0
 },
 {
-"t": 11.54,
+"t": 11.533,
 "type": "camera_shutter",
 "gain": 0
 },
 {
-"t": 12.87,
+"t": 12.93,
 "type": "room_tone",
-"dur": 5.19,
+"dur": 5.317,
 "gain": -18
 },
 {
-"t": 12.87,
+"t": 12.93,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 13.787,
+"t": 13.9,
 "type": "pop_c",
 "gain": 0
 },
 {
-"t": 15.783,
+"t": 16.083,
 "type": "pop_soft_in",
 "gain": -4
 },
 {
-"t": 18.06,
+"t": 18.247,
 "type": "school_hall",
-"dur": 4.677,
+"dur": 4.573,
 "gain": -20
 },
 {
-"t": 18.06,
+"t": 18.247,
 "type": "pop_b",
 "gain": 0
 },
 {
-"t": 19.74,
+"t": 19.83,
 "type": "whoosh_quick",
 "gain": 0
 },
 {
-"t": 20.91,
+"t": 21.067,
 "type": "pop_soft",
 "gain": 0
 },
 {
-"t": 21.7,
+"t": 21.903,
 "type": "pop_c",
 "gain": 0
 },
 {
-"t": 22.737,
+"t": 22.82,
 "type": "wind_soft",
-"dur": 9.033,
+"dur": 9.04,
 "gain": -18
 },
 {
-"t": 24.853,
+"t": 24.907,
 "type": "pop_soft",
 "gain": 0
 },
 {
-"t": 30.087,
+"t": 30.243,
 "type": "heartbeat",
 "gain": -2
 },
 {
-"t": 31.77,
+"t": 31.86,
 "type": "school_hall",
-"dur": 11.07,
+"dur": 10.737,
 "gain": -22
 },
 {
-"t": 31.77,
+"t": 31.86,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 34.133,
+"t": 34.443,
 "type": "bed",
 "level": -99,
 "fade": 0.15
 },
 {
-"t": 34.333,
+"t": 34.643,
 "type": "crowd_gasp",
 "gain": -4
 },
 {
-"t": 35.823,
+"t": 35.92,
 "type": "sword_shing",
 "gain": 0
 },
 {
-"t": 36.913,
+"t": 36.917,
 "type": "whoosh_quick",
 "gain": 0
 },
 {
-"t": 38.197,
+"t": 38.033,
 "type": "fire_whoosh",
 "gain": 0
 },
 {
-"t": 38.297,
+"t": 38.133,
 "type": "thunder",
 "gain": -14
 },
 {
-"t": 39.277,
+"t": 39.007,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 40.273,
+"t": 40.03,
 "type": "telescope_clang",
 "gain": 0
 },
 {
-"t": 40.273,
+"t": 40.03,
 "type": "cannon_fire",
 "gain": -4
 },
 {
-"t": 41.763,
+"t": 41.52,
 "type": "pop_soft",
 "gain": -6
 },
 {
-"t": 43.637,
+"t": 43.327,
 "type": "school_hall",
-"dur": 10.186,
+"dur": 10.11,
 "gain": -22
 },
 {
-"t": 43.637,
+"t": 43.327,
 "type": "whoosh_quick",
 "gain": 0
 },
 {
-"t": 45.523,
+"t": 45.23,
 "type": "sword_shing",
 "gain": -6
 },
 {
-"t": 46.68,
+"t": 46.403,
 "type": "heartbeat",
 "gain": -4
 },
 {
-"t": 48.21,
+"t": 48.003,
 "type": "bed",
 "level": 0,
 "fade": 0.6
 },
 {
-"t": 53.823,
+"t": 53.437,
 "type": "room_tone",
-"dur": 1.37,
+"dur": 1.543,
 "gain": -18
 },
 {
-"t": 53.823,
+"t": 53.437,
 "type": "pop_b",
 "gain": 0
 },
 {
-"t": 55.193,
+"t": 54.98,
 "type": "wind_soft",
-"dur": 11.947,
+"dur": 12.537,
 "gain": -18
 },
 {
-"t": 55.193,
+"t": 54.98,
 "type": "bed",
 "level": -10,
 "fade": 0.8
 },
 {
-"t": 59.253,
+"t": 59.183,
 "type": "cough",
 "gain": -2
 },
 {
-"t": 62.733,
+"t": 62.817,
 "type": "fire_whoosh",
 "gain": -6
 },
 {
-"t": 67.14,
+"t": 67.517,
 "type": "school_hall",
-"dur": 9.103,
+"dur": 9.426,
 "gain": -20
 },
 {
-"t": 67.14,
+"t": 67.517,
 "type": "bed",
 "level": 0,
 "fade": 1.0
 },
 {
-"t": 68.06,
+"t": 68.497,
 "type": "pop_soft_in",
 "gain": 0
 },
 {
-"t": 69.283,
+"t": 69.73,
 "type": "pop_c",
 "gain": 0
 },
 {
-"t": 70.627,
+"t": 71.073,
 "type": "pop_soft",
 "gain": 0
 },
 {
-"t": 72.303,
+"t": 72.857,
 "type": "kids_laugh",
 "gain": -10
 },
 {
-"t": 76.243,
+"t": 76.943,
 "type": "wind_soft",
-"dur": 9.604,
+"dur": 9.957,
 "gain": -18
 },
 {
-"t": 79.353,
+"t": 80.237,
 "type": "pop_b",
 "gain": 0
 },
 {
-"t": 80.333,
+"t": 81.31,
 "type": "wings_flutter",
 "gain": 0
 },
 {
-"t": 80.533,
+"t": 81.51,
 "type": "kids_laugh",
 "gain": -8
 },
 {
-"t": 82.237,
+"t": 83.347,
 "type": "pop_soft_in",
 "gain": 0
 },
 {
-"t": 83.637,
+"t": 84.92,
 "type": "loading_soft",
 "gain": -6
 },
 {
-"t": 85.847,
+"t": 86.9,
 "type": "wind_soft",
-"dur": 14.256,
+"dur": 14.483,
 "gain": -18
 },
 {
-"t": 85.847,
+"t": 86.9,
 "type": "click",
 "gain": 0
 },
 {
-"t": 87.657,
+"t": 88.653,
 "type": "camera_shutter",
 "gain": 0
 },
 {
-"t": 88.443,
+"t": 89.447,
 "type": "pop_c",
 "gain": 0
 },
 {
-"t": 89.787,
+"t": 90.827,
 "type": "bed",
 "level": -12,
 "fade": 1.0
 },
 {
-"t": 90.53,
+"t": 91.65,
 "type": "wood_collapse",
 "gain": 0
 },
 {
-"t": 90.53,
+"t": 91.65,
 "type": "thunder",
 "gain": -6
 },
 {
-"t": 90.53,
+"t": 91.65,
 "type": "bed",
 "level": -99,
 "fade": 0.1
 },
 {
-"t": 90.63,
+"t": 91.75,
 "type": "thud_pile",
 "gain": 0
 },
 {
-"t": 94.953,
+"t": 96.067,
 "type": "pop_soft",
 "gain": -6
 },
 {
-"t": 96.96,
+"t": 98.117,
 "type": "click",
 "gain": 0
 },
 {
-"t": 98.28,
+"t": 99.51,
 "type": "whoosh_quick",
 "gain": 0
 },
 {
-"t": 100.103,
+"t": 101.383,
 "type": "room_tone",
-"dur": 6.457,
+"dur": 6.584,
 "gain": -20
 },
 {
-"t": 100.103,
+"t": 101.383,
 "type": "clock_tick",
 "gain": -6
 },
 {
-"t": 103.353,
+"t": 104.843,
 "type": "bed",
 "level": -6,
 "fade": 1.0
 },
 {
-"t": 105.14,
+"t": 106.647,
 "type": "fire",
-"dur": 3.887,
+"dur": 3.696,
 "gain": -12
 },
 {
-"t": 105.14,
+"t": 106.647,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 106.56,
+"t": 107.967,
 "type": "bed",
 "level": -14,
 "fade": 0.5
 },
 {
-"t": 106.56,
+"t": 107.967,
 "type": "fire_whoosh",
 "gain": 0
 },
 {
-"t": 107.483,
+"t": 108.787,
 "type": "telescope_clang",
 "gain": -4
 },
 {
-"t": 109.027,
+"t": 110.343,
 "type": "fire",
-"dur": 18.546,
+"dur": 17.99,
 "gain": -10
 },
 {
-"t": 109.027,
+"t": 110.343,
 "type": "splat",
 "gain": 0
 },
 {
-"t": 110.037,
+"t": 111.313,
 "type": "heartbeat",
 "gain": 0
 },
 {
-"t": 113.727,
+"t": 114.853,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 117.687,
+"t": 118.693,
 "type": "bed",
 "level": -99,
 "fade": 0.1
 },
 {
-"t": 117.687,
+"t": 118.693,
 "type": "camera_shutter",
 "gain": 0
 },
 {
-"t": 119.24,
+"t": 120.143,
 "type": "pop_soft",
 "gain": -6
 },
 {
-"t": 121.407,
+"t": 122.27,
 "type": "pop_c",
 "gain": -6
 },
 {
-"t": 122.6,
+"t": 123.373,
 "type": "pop_soft",
 "gain": -6
 },
 {
-"t": 123.597,
+"t": 124.387,
 "type": "pop_b",
 "gain": -6
 },
 {
-"t": 127.343,
+"t": 128.217,
 "type": "crystal_crack",
 "gain": 0
 },
 {
-"t": 127.343,
+"t": 128.217,
 "type": "telescope_clang",
 "gain": -6
 },
 {
-"t": 127.573,
+"t": 128.333,
 "type": "fire",
-"dur": 8.78,
+"dur": 8.377,
 "gain": -12
 },
 {
-"t": 127.573,
+"t": 128.333,
 "type": "electric_crackle",
-"dur": 8.78,
+"dur": 8.377,
 "gain": -14
 },
 {
-"t": 128.11,
+"t": 128.917,
 "type": "heartbeat",
 "gain": 0
 },
 {
-"t": 128.66,
+"t": 129.467,
 "type": "heartbeat",
 "gain": -3
 },
 {
-"t": 131.683,
+"t": 132.353,
 "type": "whoosh_air",
 "gain": 0
 },
 {
-"t": 132.667,
+"t": 134.063,
 "type": "crystal_crack",
 "gain": 0
 },
 {
-"t": 132.717,
+"t": 134.063,
 "type": "metal_clatter",
 "gain": -4
 },
 {
-"t": 134.05,
+"t": 134.417,
 "type": "cannon_fire",
 "gain": 0
 },
 {
-"t": 134.05,
+"t": 134.417,
 "type": "thunder",
 "gain": -4
 },
 {
-"t": 134.05,
+"t": 134.417,
 "type": "boom_deep",
 "gain": -4
 },
 {
-"t": 136.653,
+"t": 137.01,
 "type": "hiss",
 "gain": -4
 },
 {
-"t": 137.777,
+"t": 138.093,
 "type": "wind_soft",
-"dur": 11.783,
+"dur": 12.24,
 "gain": -20
 },
 {
-"t": 137.777,
+"t": 138.093,
 "type": "bed",
 "level": -4,
 "fade": 2.0
 },
 {
-"t": 143.03,
+"t": 143.517,
 "type": "boom_deep",
 "gain": 0
 },
 {
-"t": 143.03,
+"t": 143.517,
 "type": "cannon_fire",
 "gain": -8
 },
 {
-"t": 144.05,
+"t": 144.66,
 "type": "boom_deep",
 "gain": 0
 },
 {
-"t": 144.05,
+"t": 144.66,
 "type": "cannon_fire",
 "gain": -8
 },
 {
-"t": 145.017,
+"t": 145.7,
 "type": "boom_deep",
 "gain": 0
 },
 {
-"t": 145.017,
+"t": 145.7,
 "type": "cannon_fire",
 "gain": -8
 },
 {
-"t": 145.117,
+"t": 145.8,
 "type": "thunder",
 "gain": -6
 },
 {
-"t": 146.343,
+"t": 146.96,
 "type": "bed",
 "level": 0,
 "fade": 1.0

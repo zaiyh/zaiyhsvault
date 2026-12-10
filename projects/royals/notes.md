@@ -226,3 +226,7 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - zaiyh: a hook word sounded cut short. Causes found: the pause cutter cut into soft word endings (now cuts only inside silence below -50 dB with 40 ms kept each side); "In" started at 0.00 s (now 0.3 s of silence first, all timings +0.3 s); the crystal crack + clang sat on "touched it, it" (now right after "cracked.", shots 4 and 90, via make_sounds.on()). The mixer now dips effects 6 dB while the voice speaks.
 - Voice re-processed: rubberband (not atempo), adeclick, 70 Hz high-pass, de-esser. The old voice is kept as audio/narration_fast_atempo.wav.
 - scripts/listen.py transcribes audio with faster-whisper and lists words that differ from the script or that it is unsure of (how Claude 'listens').
+
+### Voice-over v2 (2026-12-10)
+- New ElevenLabs take (Adam, Dominant/Firm, eleven v4) -> audio/narration_elevenlabs.mp3; v1 files kept as *_v1. Aligned 683/683, 256.6 s; sped up 1.5x with keep 0.255 (-4 dB first, no clipping), the last sentence at 1.2x (at 1.5x "light it" ran together). voice_check: no problems. Whisper hears every word (only spelling differences: Lena/Lina, Aldrich, 30, 10).
+- Crashes go 150 ms after the word they follow (make_sounds.on); the ring split cracks on "split".
