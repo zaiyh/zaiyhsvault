@@ -76,7 +76,7 @@ Copy the technique and timing, never the characters or designs.
 - Speed lines on 2s for rushes and shouts; snow bursts on footfalls, kept small.
 
 ## 5. Sound
-Only from `sfx/` (whoosh_quick, whoosh_air, telescope_clang, cannon_fire, thunder, magic_shimmer, wind_soft); nothing
+Only from `sfx/` (whoosh_quick, whoosh_air, telescope_clang, cannon_fire, thunder, wind_soft; no risers, transition sound or dings such as magic_shimmer, zaiyh 2026-12-10); nothing
 new is downloaded. Effects sit low (-10 to -14 dB) under the clang.
 
 ## 6. Check and deliver

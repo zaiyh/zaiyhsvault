@@ -10,7 +10,7 @@ the length is decided per video (no forced 50-60 s cut). Check every point at th
 **Opening (goal 9/10)**
 - The first line states the premise as a contrast, and the hero's odd thing is on screen by 2-3 s (shape of it, pig-pet
   terms: "In this town, brave kids get wolves... but I got THIS. A tiny pink pig!"). Frame 0 stays an event (template rules below).
-- The hero's odd thing gets a signature sound on every reveal (pig-pet v8: `pig_oink` 0 + `bell_pop` -4).
+- The hero's odd thing gets a signature sound on every reveal (pig-pet v8: `pig_oink` 0; no ding with it since 2026-12-10).
 - Someone who has never seen the channel must want the next 5 s: no setup before the premise.
 - Four-beat opening (pig-pet v8 review): premise 0-2 s, contrast 2-4 s, the hero's odd thing by 3-4 s, a true curiosity
   line at 6-8 s; the first story development by 8-10 s. The coda pays off the opening and adds nothing new.
@@ -42,7 +42,7 @@ generator `projects/pig-pet/make_story.py` at commit fb2e43c; start a new projec
 - **Close-ups never have another actor on the camera's line** and never sit in shade without a `FACEKEY`.
 - **Detailed hero props** (`birthdayCake` in objects.ts), story props placed clear of the set's own furniture, and
   anything tied to a prop vanishes with it.
-- **Sound**: 160 sounds: the user's pack for the edit (no risers, no transition sound: zaiyh 2026-12-10), fetched story-world sounds on
+- **Sound**: 160 sounds: the user's pack for the edit (no risers, no transition sound, no dings: zaiyh 2026-12-10), fetched story-world sounds on
   every on-screen action (yips, oinks, chomps, howls, siren, hose), and a music bed zaiyh picks, 7 dB under the voice
   (pig-pet: `undertale-fallen_down_but_more_comforting.wav`). No `--lead`.
 - **The ending lands on the payoff** (never cut away from the punchline to loop).
@@ -74,7 +74,7 @@ narration), and the video ends within 5-8 s of the payoff or loops back to frame
   tighter push).
 
 ## Sound
-- No risers (Warrior or synthesized) and no transition sound, anywhere (zaiyh, 2026-12-10: "I will not be using those no more").
+- No risers (Warrior or synthesized), no transition sound and no dings (bell_pop, magic_shimmer), anywhere (zaiyh, 2026-12-10: "I will not be using those no more").
 - Kid reactions where they fit: a "Yeah!" (`yeah_kid`) on wins, a soft "hi" (`whisper_hi`) on a greeting or a sheepish moment.
 - Pop-out punches on big reveals: a small shake (0.3-0.35) plus a pop on the word.
 - Mix as Mirror and Cars: no music unless zaiyh gives a track, bed 7 dB under the voice.

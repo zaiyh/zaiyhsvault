@@ -105,7 +105,7 @@ This gives the beat table (`projects/<name>/beats.md`), a storyboard sheet with 
 
 ### 6. Project file ✋
 **Sound effects first.** The hit and whoosh alone are too few. Read `sfx/usage.md`: it lists every sound in the studio's library and where the user wants each one used. Two kinds work together:
-- **the user's pack** (pops, clicks, whooshes, a shutter, ticking, loading, money; no risers and no transition sound (zaiyh, 2026-12-10: "I will not be using those no more")): the punctuation of the edit. Use them through the whole video, following the user's own instructions in that file;
+- **the user's pack** (pops, clicks, whooshes, a shutter, ticking, loading, money; no risers, no transition sound and no dings (`bell_pop`, `magic_shimmer`) (zaiyh, 2026-12-10: "I will not be using those no more")): the punctuation of the edit. Use them through the whole video, following the user's own instructions in that file;
 - **story-world sounds** (rain, fire, thunder, crowds and whatever this story shows): if the library lacks one, list it in `projects/<name>/sfx_wanted.json` (start from `sfx/wanted_world.json`) and, **after the user agrees to the download**, fetch public-domain recordings:
 ```
 .venv/Scripts/python scripts/sfx_fetch.py projects/<name>/sfx_wanted.json sfx

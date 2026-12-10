@@ -125,7 +125,7 @@
   "kind": "oneshot",
   "seconds": 0.86,
   "what": "pop in / pop out with a bell-like ring",
-  "where": "something popping in or out of the picture"
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "loading_soft": {
   "title": "clip 3 of pack_1103",
@@ -1001,7 +1001,8 @@
   "query": "magic wand",
   "kind": "oneshot",
   "seconds": 1.5,
-  "check": "event stands 61 dB above the quiet parts, at 0.41 s"
+  "check": "event stands 61 dB above the quiet parts, at 0.41 s",
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "cough": {
   "title": "Woman coughing three times",

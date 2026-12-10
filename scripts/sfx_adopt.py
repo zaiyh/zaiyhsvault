@@ -32,7 +32,7 @@ open(os.path.join(out, "usage.md"), "w", encoding="utf-8").write(
 "How to place them:\n"
 "- **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.\n"
 "- **Whooshes** go on camera whips and fast moves, starting on the first frame of the move.\n"
-"- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers` or `transition`**: no risers and no transition sound (zaiyh, 2026-12-10: \"I will not be using those no more\"). The files stay in the library but are not placed.\n"
+"- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers`, `transition`, `bell_pop` or `magic_shimmer`**: no risers, no transition sound and no dings (`bell_pop`, `magic_shimmer`) (zaiyh, 2026-12-10: \"I will not be using those no more\"). The files stay in the library but are not placed.\n"
 "- **`clock_tick`, `loading_soft`, `loading_anim`** run under waiting, counting or building moments; keep them a few dB down (`gain` -4).\n"
 "- Keep the rain, fire and crowd layers as they are; these sounds are added on top, never instead.\n\n"
 "## The story-world set\n| Sound | Length | Kind | Source title |\n|---|---|---|---|\n" + "\n".join(rows_lib) + "\n")

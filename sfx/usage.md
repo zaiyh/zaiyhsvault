@@ -8,7 +8,7 @@ edit its punctuation (pops, whooshes), the second gives the world its sound.
 | Sound | Length | What it is | Where to use it |
 |---|---|---|---|
 | `whoosh_air` | 0.97 s | whoosh (the click at the end removed) | camera whips and fast moves |
-| `bell_pop` | 0.86 s | pop in / pop out with a bell-like ring | something popping in or out of the picture |
+| `bell_pop` | 0.86 s | pop in / pop out with a bell-like ring | NOT USED (zaiyh 2026-12-10) |
 | `loading_soft` | 1.03 s | soft loading sound | when something is loading, filling or getting ready |
 | `pop_soft_in` | 0.17 s | soft pop-in | a gentle appearance; a good default pop |
 | `camera_shutter` | 0.64 s | camera shutter | a snapshot, a freeze, a reveal held like a photo |
@@ -35,7 +35,7 @@ edit its punctuation (pops, whooshes), the second gives the world its sound.
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.
 - **Whooshes** go on camera whips and fast moves, starting on the first frame of the move.
-- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers` or `transition`**: no risers and no transition sound (zaiyh, 2026-12-10: "I will not be using those no more"). The files stay in the library but are not placed.
+- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers`, `transition`, `bell_pop` or `magic_shimmer`**: no risers, no transition sound and no dings (`bell_pop`, `magic_shimmer`) (zaiyh, 2026-12-10: "I will not be using those no more"). The files stay in the library but are not placed.
 - **`clock_tick`, `loading_soft`, `loading_anim`** run under waiting, counting or building moments; keep them a few dB down (`gain` -4).
 - Keep the rain, fire and crowd layers as they are; these sounds are added on top, never instead.
 
@@ -107,7 +107,7 @@ How to place them:
 
 **Music level (`bed`)**: a shot's `sfx` item `{"type": "bed", "level": dB, "fade": s, "at"|"word": ...}` sets the music
 level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!" and fade it back on "Grandma was right".
-| `magic_shimmer` | 1.5 s | single event | Magic spell (small positive), Nakhas. liars-blue: under every "turns blue" bell_pop (gain 6 dB lower) and the liar going blue |
+| `magic_shimmer` | 1.5 s | single event | NOT USED (zaiyh 2026-12-10) |
 | `cloth_rip` | 0.8 s | single event | Short Ripping Sound, Kodack. A shirt bursting (the berry puff) |
 | `button_ping` | 0.5 s | single event | Coin dropped on table 3, HoseNoseSounds. Buttons popping off and landing |
 | `room_tone` | 26.0 s | background layer (give it `dur`) | Quiet Neighborhood Ambience (light wind), ahriik. Outdoors only: it is a street, not a room |
