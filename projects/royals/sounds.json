@@ -22,11 +22,6 @@
 "gain": -4
 },
 {
-"t": 5.357,
-"type": "magic_shimmer",
-"gain": -6
-},
-{
 "t": 7.26,
 "type": "school_hall",
 "dur": 5.117,
@@ -121,11 +116,6 @@
 "gain": 0
 },
 {
-"t": 25.307,
-"type": "bell_pop",
-"gain": -4
-},
-{
 "t": 29.597,
 "type": "heartbeat",
 "gain": -2
@@ -176,11 +166,6 @@
 "t": 38.803,
 "type": "whoosh_air",
 "gain": 0
-},
-{
-"t": 39.003,
-"type": "magic_shimmer",
-"gain": -8
 },
 {
 "t": 39.8,
@@ -275,11 +260,6 @@
 "fade": 1.0
 },
 {
-"t": 66.673,
-"type": "bell_pop",
-"gain": 0
-},
-{
 "t": 67.563,
 "type": "pop_soft_in",
 "gain": 0
@@ -308,11 +288,6 @@
 {
 "t": 75.74,
 "type": "transition",
-"gain": 0
-},
-{
-"t": 77.483,
-"type": "magic_shimmer",
 "gain": 0
 },
 {
@@ -394,11 +369,6 @@
 "gain": -6
 },
 {
-"t": 95.66,
-"type": "magic_shimmer",
-"gain": -6
-},
-{
 "t": 96.363,
 "type": "click",
 "gain": 0
@@ -471,11 +441,6 @@
 {
 "t": 109.313,
 "type": "heartbeat",
-"gain": 0
-},
-{
-"t": 110.39,
-"type": "magic_shimmer",
 "gain": 0
 },
 {
@@ -577,21 +542,6 @@
 "gain": -4
 },
 {
-"t": 134.017,
-"type": "magic_shimmer",
-"gain": 0
-},
-{
-"t": 134.467,
-"type": "magic_shimmer",
-"gain": -3
-},
-{
-"t": 134.917,
-"type": "magic_shimmer",
-"gain": -1
-},
-{
 "t": 135.76,
 "type": "hiss",
 "gain": -4
@@ -653,10 +603,5 @@
 "type": "bed",
 "level": 0,
 "fade": 1.0
-},
-{
-"t": 147.417,
-"type": "magic_shimmer",
-"gain": -6
 }
 ]
