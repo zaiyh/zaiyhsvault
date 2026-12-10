@@ -15,10 +15,10 @@ VAR = a[3] if len(a) > 3 else ""
 sys.path.insert(0, PROJ); import board_shots as BS
 import wkit as W, r6
 
-def key_of(view):   # "hut_fire_ren" -> ("hut", "fire", "ren")
-    parts = view.split("_"); s = parts[0]; v = parts[1] if len(parts) > 2 and parts[1] in ("fire", "dark", "rage", "day") else ""
+def key_of(view):   # "hut_fire_ren~low" -> ("hut", "fire", "ren")
+    parts = view.split("~")[0].split("_"); s = parts[0]; v = parts[1] if len(parts) > 2 and parts[1] in ("fire", "dark", "rage", "day") else ""
     return s, v, parts[-1]
-MINE = [(i + 1, sh) for i, sh in enumerate(BS.SHOTS) if not sh[1].startswith("fight@") and key_of(sh[1])[:2] == (SET, VAR)]
+MINE = [(i + 1, (sh[0], BS.view_of(i + 1), sh[2])) for i, sh in enumerate(BS.SHOTS) if not sh[1].startswith("fight@") and key_of(sh[1])[:2] == (SET, VAR)]
 if not MINE: print("no shots for", SET, VAR); sys.exit(0)
 views = sorted({key_of(sh[1])[2] for _, sh in MINE})
 
@@ -40,6 +40,20 @@ CAST = r6.load_cast(PROJ)
 def roots(key):
     return [o for o in bpy.data.objects if o.parent is None and o.type == "EMPTY" and o.name.split(".")[0] == key]
 def tree(o): return [o] + list(o.children_recursive)
+
+from mathutils import Vector, Matrix
+def angle(cam, how):
+    """a new camera from a set view: the same aim (and focus), moved: push = closer on the same line, low = down near the
+    aim's height looking up, high = up looking down, left/right = swung 28 deg round the aim"""
+    if not how: return cam
+    aim = cam.constraints[0].target; A = aim.location.copy(); L = cam.location - A
+    if how == "push": L = L * 0.6
+    elif how == "low": L = Vector((L.x * 0.9, L.y * 0.9, -0.35 if A.z > 0.6 else 0.15))
+    elif how == "high": L = Vector((L.x * 0.85, L.y * 0.85, L.z + max(1.2, L.length * 0.45)))
+    else: L = Matrix.Rotation(math.radians(28 if how == "left" else -28), 3, "Z") @ L
+    c = cam.copy(); c.data = cam.data.copy(); bpy.context.scene.collection.objects.link(c); c.location = A + L
+    if how == "push": c.data.lens = cam.data.lens * 1.15
+    return c
 
 os.makedirs(OUTDIR, exist_ok=True)
 for n, (words, view, note) in MINE:
@@ -73,7 +87,9 @@ for n, (words, view, note) in MINE:
             for o in tree(r): hidden.append((o, o.hide_render)); o.hide_render = True
             made.append(r6.avatar(k, CAST[k], loc=loc, yaw=yaw, pose=pose, face=face, seat_h=None if sh < 0 else sh))
     kw = dict(st["kw"]); kw["samples"] = min(kw.get("samples", 32), 24); kw["save_blend"] = False
-    _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, st["cam"], **kw)
+    cam = angle(st["cam"], view.split("~")[1] if "~" in view else "")
+    _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw)
+    if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
     for m in made:
         for o in tree(m): bpy.data.objects.remove(o, do_unlink=True)
     for o, h in hidden: o.hide_render = h

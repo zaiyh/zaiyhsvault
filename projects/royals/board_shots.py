@@ -155,6 +155,17 @@ STAGING = {
     91: {"ren": ("kneelDespair", "crying")}, 107: {"-ren": None, "aldric": "terrified", "headmaster": "hollowShock"},
 }
 
+# zaiyh (2026-12-10): "don't just cut between the same two angles. Use different angles." Inside one scene (a run of
+# shots in the same set), a view used again gets a new angle on it each time (royals_board.angle): push in, low, high,
+# swung left, swung right
+ANGLES = ("push", "low", "left", "high", "right")
+def view_of(n):
+    """shot n's camera: its SHOTS view, plus an angle when its scene already used that view"""
+    v = SHOTS[n - 1][1]
+    if v.startswith("fight@"): return v
+    seen = sum(1 for j in range(max(0, n - 13), n - 1) if SHOTS[j][1] == v)   # the same view in the last 12 shots (intercuts too)
+    return v if seen == 0 else f"{v}~{ANGLES[(seen - 1) % len(ANGLES)]}"
+
 def image_for(view, cache, n=None):
     staged = os.path.join(ROOT, "out", "royals_board", f"{n:03d}.png") if n else ""
     if staged and os.path.exists(staged): return staged    # the shot staged in Blender (royals_board.py)
@@ -200,9 +211,9 @@ def main():
         if im.height > H_: top = (im.height - H_) // 2; im = im.crop((0, top, W_, top + H_))
         x, y = (i % cols) * W_, (i // cols) * (H_ + 34); sheet.paste(im, (x, y))
         d = ImageDraw.Draw(sheet); col = "#ff8080" if note.startswith(STAGE) else "#ffffff"
-        d.text((x + 4, y + H_ + 2), f"{i + 1}. {words[:30]}", fill=col, font=font); d.text((x + 4, y + H_ + 16), view[:30], fill="#aaa", font=font)
+        d.text((x + 4, y + H_ + 2), f"{i + 1}. {words[:30]}", fill=col, font=font); d.text((x + 4, y + H_ + 16), view_of(i + 1)[:30], fill="#aaa", font=font)
         st, ln = T[i] if T else (0, 0)
-        lines.append(f"| {i + 1} | {int(st // 60)}:{st % 60:04.1f} | {ln:.1f}s | {words} | {view} | {note} |")
+        lines.append(f"| {i + 1} | {int(st // 60)}:{st % 60:04.1f} | {ln:.1f}s | {words} | {view_of(i + 1)} | {note} |")
     out = os.path.join(ROOT, "out", "royals_roughboard.jpg"); sheet.save(out, quality=85)
     open(os.path.join(HERE, "beats.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     n_stage = sum(1 for s in SHOTS if s[2].startswith(STAGE))
