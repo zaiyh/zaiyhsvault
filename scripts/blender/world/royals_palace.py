@@ -76,9 +76,12 @@ B((0.5, 0.4, 1.0), (BK[0], BK[1], ZF + 0.5), P("#5e3a22", rough=0.5), bevel=0.02
 B((0.8, 0.55, 0.05), (BK[0], BK[1] - 0.02, ZF + 1.1), P("#f2e8d2", rough=0.9), rot=(R(-18), 0, 0), bevel=0)
 INK, GRY = P("#2a2014"), P("#7a7a80")
 for k, (nm, gray) in enumerate((("LADY MIRELLE  GOLD", False), ("TOMAS  GRAY", True), ("LORD CASSIAN  GOLD", False), ("ELSA  GRAY", True), ("BRAM  GRAY", True), ("REN  ???", False))):
-    zz = ZF + 1.26 - k * 0.07; yy = BK[1] - 0.25 + k * 0.022
-    t = W.text(nm, (BK[0] - 0.36, yy, zz), 0.045, GRY if gray else INK, align="LEFT"); t.rotation_euler = (R(90 - 18), 0, 0)
-    if gray: B((0.5, 0.005, 0.006), (BK[0] - 0.12, yy - 0.004, zz + 0.016), P("#8a1f1f"), rot=(R(-18), 0, 0), bevel=0)   # crossed out
+    # printed ON the page (zaiyh: "the names appear twice"): the text stood up at 72 deg off a page tilted -18 deg, so the
+    # letters and their reflection read as two lines. Now flat in the page's plane, 3 mm above it, top line farthest away
+    th = R(-18); v = 0.18 - k * 0.07; w = 0.03
+    yy = BK[1] - 0.02 + v * math.cos(th) - w * math.sin(th); zz = ZF + 1.1 + v * math.sin(th) + w * math.cos(th)
+    t = W.text(nm, (BK[0] - 0.36, yy, zz), 0.045, GRY if gray else INK, align="LEFT", extrude=0.0005); t.rotation_euler = (th, 0, 0)
+    if gray: B((0.5, 0.008, 0.002), (BK[0] - 0.12, yy + 0.012 * math.cos(th), zz + 0.012 * math.sin(th) + 0.001), P("#8a1f1f"), rot=(th, 0, 0), bevel=0)   # crossed out
 
 # ------------------------------------------------------------------ people: Ren's hand on the crystal, the court watching
 import r6

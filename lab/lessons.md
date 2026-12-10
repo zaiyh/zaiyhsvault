@@ -686,3 +686,4 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
 
 - **Angles (zaiyh, 2026-12-10): never cut between the same two angles.** Every scene uses a spread of views (wide, side, over-the-shoulder, close, insert, low, high); a view used again within ~12 shots gets a new angle on it (royals: board_shots.view_of + royals_board.angle: push in, low, left, high, right). Check: no view repeats within 3 shots.
 - **Frames are kept until zaiyh says final (2026-12-10).** Never delete storyboard, fight or video frames before then; fixes re-render only the changed shots. render_all.ps1 keeps them by default (-DeleteFrames only after "final").
+- **Multitask when the result is the same (zaiyh, 2026-12-10).** Never wait idle on a render: do script, audio, caption, assembly and fix work meanwhile; use both render slots (the duel alone: VRAM).
