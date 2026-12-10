@@ -152,7 +152,7 @@ if __name__ == "__main__":
              "window": ((5.45, Y1 - 2.4, Z + 3.2), (110.0, 300.0, 70.0), 24, 0)}
     _ax, _ay, _az = seat(1, -1, 3); _rx, _ry, _rz = seat(0, -1, 3)   # Aldric's seat, and Ren's in the row in front
     VIEWS["back"] = ((_ax + 1.4, _ay + 0.8, _az + 1.7), (_rx + 0.1, _ry, _rz + 0.75), 30, 2.8)   # over Aldric's shoulder onto Ren's desk (he copies)
-    VIEWS["side"] = (((_rx + _ax) / 2, YC + 0.3, _rz + 1.25), ((_rx + _ax) / 2, _ry, _rz + 0.9), 22, 2.8)   # from the aisle: Ren and Aldric side by side, one row apart
+    VIEWS["side"] = ((_rx - 1.6, YC, _az + 1.4), (_rx + 1.1, _ry, _rz + 1.0), 26, 2.8)   # from the front of the aisle, 3/4: Ren near, Aldric in the row behind him (the mid-row aim saw only Aldric's desk)
     base = os.path.splitext(OUT)[0]
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
