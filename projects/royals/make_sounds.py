@@ -63,10 +63,11 @@ at(66, "pop_soft", 0, -6); at(68, "click"); at(69, "whoosh_quick")
 # ---------------------------------------------------------------- 70-74 hiding; walking home
 at(70, "clock_tick", 0, -6); bed(73, -6, 1.0)
 # ---------------------------------------------------------------- 74-82 the fire
-at(74, "whoosh_air"); bed(75, -14, 0.5); at(75, "fire_whoosh"); at(76, "telescope_clang", 0, -4); at(77, "splat")
+at(74, "whoosh_air"); bed(75, 0, 0.1);   # the violin track starts here and plays to the end (zaiyh)
+at(75, "fire_whoosh"); at(76, "telescope_clang", 0, -4); at(77, "splat")
 at(78, "heartbeat"); at(81, "whoosh_air")
 # ---------------------------------------------------------------- 83-98 understanding, the rage
-bed(84, -99, 0.1); at(84, "camera_shutter")
+at(84, "camera_shutter")
 at(85, "pop_soft", 0, -6); at(86, "pop_c", 0, -6); at(87, "pop_soft", 0, -6); at(88, "pop_b", 0, -6)
 on(90, "cracked", "crystal_crack"); on(90, "cracked", "telescope_clang", -6)
 at(92, "heartbeat"); at(92, "heartbeat", 0.55, -3); at(94, "whoosh_air")
@@ -74,10 +75,9 @@ on(95, "split", "crystal_crack"); on(95, "split", "metal_clatter", -4)   # the r
 at(96, "cannon_fire"); at(96, "thunder", 0, -4); at(96, "boom_deep", 0, -4)
 at(98, "hiss", 0.3, -4)
 # ---------------------------------------------------------------- 99-107 the walk, the booms, the last line
-bed(99, -4, 2.0)
 for s in (103, 104, 105):
     at(s, "boom_deep"); at(s, "cannon_fire", 0, -8)
-at(105, "thunder", 0.1, -6); bed(106, 0, 1.0)
+at(105, "thunder", 0.1, -6)
 
 OUT.sort(key=lambda s: s["t"])
 json.dump(OUT, open(os.path.join(HERE, "sounds.json"), "w"), indent=0)
