@@ -4,7 +4,6 @@ STAGE marks a shot whose cast, pose or prop still has to be staged in that set f
 usage: .venv/Scripts/python projects/royals/board_shots.py   ->  out/royals_roughboard.jpg + projects/royals/beats.md
 When the voice-over and words.json exist, make_story.py takes this list as its shot order."""
 import os, subprocess
-from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 STAGE = "STAGE"
@@ -186,6 +185,7 @@ def timings():
     return [(t, (out[k + 1] if k + 1 < len(out) else end) - t) for k, t in enumerate(out)]
 
 def main():
+    from PIL import Image, ImageDraw, ImageFont   # here, not at the top: Blender's Python (royals_board.py imports this file) has no PIL
     cache = os.path.join(ROOT, "out", "roughboard"); os.makedirs(cache, exist_ok=True)
     W_, H_, cols = 180, 320, 12; font = ImageFont.load_default()
     rows = (len(SHOTS) + cols - 1) // cols; sheet = Image.new("RGB", (cols * W_, rows * (H_ + 34)), "#111")
