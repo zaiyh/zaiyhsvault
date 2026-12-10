@@ -181,6 +181,11 @@ Detail pass (2026-12-10, zaiyh's review: "the quality fell off later"; every set
   royals_rage.py): white with some red (zaiyh), cel-flame aura APPROVED, lightning, pillar, split ring, fire out;
   views burst, scream, eye, ren, ring, after. City road: Ren walks in a calmer copy of the same aura.
 
+## Stage 3: voice-over (2026-12-10, awaiting zaiyh's listen)
+ElevenLabs "Jarnathan - Confident and Versatile" (eleven v4), saved as audio/narration_elevenlabs.mp3 -> narration.wav
+(4:18, 159 wpm). Aligned 683/683 words (words_raw.json). Sped up: speed_up_voice.py ... 1.5 0.255 -> narration_fast.wav,
+words.json: 2:29, 276 wpm, pauses 0.17 s, no long gaps, no clipping (peak -0.0 dBFS, 0 % clipped). Leaves ~30 s under 3:00 for holds.
+
 Known open items after the overnight renders (2026-12-10): the palace `book` close-up shows its names twice (text floats off the page; fix or reframe at stage 5); the hut fire flames still go pale at their hottest; the bell tower `inside` view keeps Lina small. Sheets: out/blender/royals_<set>_sheet.jpg.
 
 ## Stage 4 plan (kept for reference): sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
