@@ -194,3 +194,16 @@ Engine work: none beyond the fight test's fire (done); per-expression faces for 
 FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
 everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
 varied looks and reactions, richer lighting and set dressing, more FX detail.
+
+## Rage reference (zaiyh, 2026-12-10): refs/rage_reference.mp4
+zaiyh's screen recording of an anime rage edit (TikTok, about 10 s), saved as the reference for Ren's rage at the
+burning hut (technique only, not a copy). What it does, in order:
+1. A one-frame flash of a screaming face, lit red and blue.
+2. About 2 s of pure black (silence before the storm).
+3. Cut to white: the hero stands still, head down, face in shadow, ash/petals falling around him.
+4. A slow push-in on the shadowed face; hair and face become flat black-and-white ink shapes.
+5. An extreme close-up of one eye: white, a tiny red pupil.
+6. The eye blurs to white; the pupil turns into a black dot that grows.
+7. Black again, then a screaming mouth lit purple glows up out of the dark.
+For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-style frames, a tiny white-hot pupil
+(his power is white), black holds, and the scream before "Everything went white."
