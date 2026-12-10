@@ -26,8 +26,12 @@ for c0,c1 in cuts:
     a[pos:pos+fade]*=np.linspace(0,1,fade)
 pieces.append(a[pos:]); o=np.concatenate(pieces)
 tmp=out+".tmp.wav"
+# clean-up (zaiyh 2026-12-10, "fix the imperfections"): adeclick removes mouth clicks/pops, highpass cuts rumble below 70 Hz,
+# rubberband stretches with formants kept and crisp transients (atempo at 1.5x warbled and smeared consonants), deesser tames
+# the hiss the speed-up brings out. Same tempo, so the timings (and words.json) are unchanged.
+AF="adeclick=w=55:o=75,highpass=f=70,rubberband=tempo={speed}:transients=crisp:detector=compound:phase=laminar:window=standard:formant=preserved:pitchq=quality,deesser=i=0.35"
 w=wave.open(tmp,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes()); w.close()
-subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",f"atempo={speed}","-ar",str(sr),"-ac","1",out],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",AF.format(speed=speed),"-ar",str(sr),"-ac","1",out],check=True)
 import os; os.remove(tmp)
 def m(t):
     r=sum(min(c1,t)-c0 for c0,c1 in cuts if c0<t)
