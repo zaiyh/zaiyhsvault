@@ -649,3 +649,8 @@ landmarks instead of a flat sky or wall), with layers of detail near, middle and
 or life in the background where the story allows. Outdoor sets share one world map (the academy, the city, the gray
 streets and the palace are places in the same world, seen from each other). Plan each set's layout and landmarks before
 building it; show a wide establishing still plus a close still for each.
+zaiyh added: "don't just focus on the main center of the set. Everything needs to be detailed and nice. Take your time,
+do it correctly. Use good models." Edges, corners, back walls, rooftops and far streets get the same care as the spot
+where the actors stand; check stills from several angles (not only the hero angle) and fix bare or empty patches. Use
+good models: the best bloxy builders, Poly Haven / library models (real=True for small detailed props), make a new
+builder when a prop does not exist yet rather than a plain box. Quality over speed.
