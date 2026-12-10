@@ -104,6 +104,7 @@ def angle(cam, how):
 # never overwritten (a stopped run resumes; BOARD_VIDEO_OVERWRITE=1 re-renders). BOARD_VIDEO_STILLS=1 renders only
 # the first, middle and last frame of each shot (the motion check). The duel shots come from the fight render.
 VIDEO = os.environ.get("BOARD_VIDEO", ""); FPS = 30
+if VIDEO: VIDEO = os.path.abspath(VIDEO)   # Blender resolved a relative path to C:\ (the frames left the vault)
 if VIDEO:
     import wave
     _w = wave.open(os.path.join(ROOT, "public", "audio", "royals.wav")); TOTAL = round(_w.getnframes() / _w.getframerate() * FPS)
