@@ -966,6 +966,7 @@ for f in range(1, TOTAL): st.elements.append(f"{f:04d}.jpg")
 ch = 2
 for i, s in enumerate(SHOTS):
     for (name, lf, gain) in s["sounds"]:
+        if name.startswith(("riser", "warrior")) or name in ("bell_pop", "magic_shimmer", "transition"): continue   # zaiyh 2026-12-10: no risers, dings or transition sounds, ever
         p = next((q for q in (os.path.join(SFX, name + ".wav"), os.path.join(SFX, "warrior_risers", name + ".wav")) if os.path.exists(q)), "")
         if not os.path.exists(p): print("missing sound", name); continue
         peak = {"riser_05": 1.37, "riser_11": 0.83, "riser_15": 0.61, "riser_burst": 2.0}.get(name, 0.0)   # risers peak on the frame
