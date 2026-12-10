@@ -150,6 +150,8 @@ if __name__ == "__main__":
              "board":  ((4.2, YC - 4.8, Z + 3.2), (X0, YC + 0.6, Z + 2.6), 20, 0),
              "close":  ((-5.0, YC - 3.6, Z + 1.3), (-1.6, YC - 1.5, Z + 1.25), 32, 2.8),
              "window": ((5.45, Y1 - 2.4, Z + 3.2), (110.0, 300.0, 70.0), 24, 0)}
+    _ax, _ay, _az = seat(1, -1, 3); _rx, _ry, _rz = seat(0, -1, 3)   # Aldric's seat, and Ren's in the row in front
+    VIEWS["back"] = ((_ax + 1.4, _ay + 0.8, _az + 1.7), (_rx + 0.1, _ry, _rz + 0.75), 30, 2.8)   # over Aldric's shoulder onto Ren's desk (he copies)
     base = os.path.splitext(OUT)[0]
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]

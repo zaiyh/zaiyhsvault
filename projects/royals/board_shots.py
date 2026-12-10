@@ -27,7 +27,7 @@ SHOTS = [
     ("My name is Ren.", "streets_ren", ""),
     ("I'm the only gray kid in the gold class.", "classroom_wide", ""),
     ("Prince Aldric sits behind me.", "classroom_close", ""),
-    ("He copies my homework.", "classroom_close", STAGE + ": Aldric leaning over Ren's paper"),
+    ("He copies my homework.", "classroom_back", STAGE + ": Aldric leaning over Ren's paper"),
     ("He calls me Gray Boy.", "classroom_close", "Aldric smug"),
     # 4 home
     ("We live in a hut with half a roof.", "hut_wide", ""),
