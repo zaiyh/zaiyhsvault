@@ -640,3 +640,12 @@ From "cars" (2026-12-04, final 75.9: measured 78.5, visual 70; bikes was 72.4):
 The films are Roblox-style. Blender sets use wkit.BLOXY (on): every prop is block-built in scripts/blender/world/bloxy.py (front faces -y; left-wall props rot 90, right-wall -90), and library textures become flat plastic colours with a faint overlay. The overall theme is blocky (buildings, furniture, big story props like the TV), but small detailed props may look realistic, as in the reference: pass real=True to model() (tea set, lamps, tools, clocks, the radio). Add a bloxy builder for any new large prop.
 Match the reference video's look (old-souls reference): textures visible but clean (overlay 0.65), warm amber interiors that are dark in the corners (low fill, practical lamps carry the light, darker ceiling), a soft blurred background (camera fstop 2.8 focused on the aim), glow around lamps and screens (compositor bloom), AgX Punchy grade, rooms crammed with props.
 
+
+## Sets are big, detailed worlds (zaiyh, 2026-12-09, royals)
+"These sets need to be very detailed and expanded... make them big, make them like it's a whole world. I want everyone
+to see it." Every set is a place the camera can roam, not one room or a backdrop: build past the frame on every side
+(neighbouring rooms, corridors, windows that look onto more built world, streets that continue, skyline and distant
+landmarks instead of a flat sky or wall), with layers of detail near, middle and far, crammed with props, and people
+or life in the background where the story allows. Outdoor sets share one world map (the academy, the city, the gray
+streets and the palace are places in the same world, seen from each other). Plan each set's layout and landmarks before
+building it; show a wide establishing still plus a close still for each.

@@ -135,6 +135,10 @@ CAST APPROVED by zaiyh 2026-12-09 (sheets: royals_ren_lina.png, royals_fit_*.png
 
 ## Stage 4 next: sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
 Each new, Roblox-blocky, own palette and light; show a still of each with the cast. Plan with lab/world-old-souls.md.
+zaiyh (2026-12-09): this is a longer video, so the sets must be VERY detailed, BIG and expanded, "like it's a whole world.
+I want everyone to see it." See lab/lessons.md "Sets are big, detailed worlds": build beyond the frame on every side,
+near/mid/far detail, distant landmarks; the academy, city road, gray streets and palace are one shared world map
+(royals_world.py base the outdoor sets reuse). A wide establishing still plus a close still per set.
 1. royals_courtyard: academy courtyard and castle front, white-and-gold banners (opening, the clash/fight).
 2. royals_classroom: tiered royal classroom, Ordinaries' gray benches at the back.
 3. royals_kitchen: academy kitchen / soup hall where Lina works (steam, pots).
