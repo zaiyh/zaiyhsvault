@@ -1,6 +1,6 @@
 # royals sound plan (draft 1, 2026-12-10; awaiting zaiyh)
 
-**zaiyh, 2026-12-10: remove the risers.** Every riser below (riser, riser_fear, riser_burst, warrior_risers) is out of the mix; the hits, booms and layers stay.
+**zaiyh, 2026-12-10: remove the risers.** Every riser below (riser, riser_fear, riser_burst, warrior_risers) is out of the mix; the hits, booms and layers stay. **Also no dings** (bell_pop, magic_shimmer: zaiyh, 2026-12-10).
 
 Shot numbers are the rough board's (beats.md, timed to the sped-up voice-over, 2:29). Sounds come from `sfx/` (usage.md);
 zaiyh's notes: "wild SFX + impact frames, Warrior risers" and a big, emotional ending walk. Effects sit under the voice
