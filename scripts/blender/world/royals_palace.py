@@ -95,7 +95,8 @@ if __name__ == "__main__":
     VIEWS = {"wide":  ((SX + 0.4, SY - 0.2, ZF + 2.4), (PX, PY + 1.0, CZ - 0.5), 16, 0),
              "touch": ((PX + 2.6, PY - 2.0, PLT + 1.3), (PX, PY - 1.0, PLT + 1.1), 28, 2.8),
              "drain": ((PX + math.cos(R(202.5)) * 8.0, PY + math.sin(R(202.5)) * 8.0, ZF + 0.5), (PX, PY, ZF + 1.6), 22, 0),
-             "book":  ((BK[0] + 0.15, BK[1] - 0.55, ZF + 2.1), (BK[0], BK[1], ZF + 1.12), 40, 2.8)}
+             "book":  ((BK[0] + 0.15, BK[1] - 0.55, ZF + 2.1), (BK[0], BK[1], ZF + 1.12), 40, 2.8),
+             "royals": ((PX + 3.0, PY - 0.5, ZF + 1.8), (PX - 0.3, PY - 5.5, ZF + 1.3), 24, 0)}   # past the plinth to Aldric and the headmaster watching (they stand at PY - 5.5)
     base = os.path.splitext(OUT)[0]
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]

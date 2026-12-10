@@ -14,7 +14,7 @@ SHOTS = [
     ("Gold means Extraordinary.", "courtyard_wide", "gold students glowing"),
     ("Gray means Ordinary.", "streets_wide", ""),
     ("When I touched it, it cracked.", "palace_touch", STAGE + ": Ren's hand on the crystal, crack flash"),
-    ("And the royals have wanted to fix that crack", "palace_drain", ""),
+    ("And the royals have wanted to fix that crack", "palace_royals", ""),
     # 2 the world
     ("You see, gold kids get castles.", "courtyard_landmark", ""),
     ("Gray kids get brooms.", "courtyard_corner", STAGE + ": gray students sweeping"),
