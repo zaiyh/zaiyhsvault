@@ -185,7 +185,8 @@ def set_pose(key_, pose, f, root_extra=None, ip=None):
     for i, s in enumerate(("R", "L")):
         o = pv["hip" + s]; o.rotation_euler = (rad(hp[i]), 0, 0); key(o, "rotation_euler", f, ip)
     b = pv["body"]; b.rotation_euler = (rad(pz.get("lean", 0)), 0, 0); key(b, "rotation_euler", f, ip)   # + lean = forward (the sign was inverted until 2026-12-09)
-    hx, hy, hz = pz.get("head", (0, 0, 0)); h = pv["headpivot"]; h.rotation_euler = (rad(hx), rad(hy), rad(hz)); key(h, "rotation_euler", f, ip)
+    hx, hy, hz = pz.get("head", (0, 0, 0)); h = pv["headpivot"]
+    if ROYALS and key_ == "aldric": hx -= 14   # chin up (negative = up): the approved cast's blond fringe hid his eyes in every close-up; reads proud too; h.rotation_euler = (rad(hx), rad(hy), rad(hz)); key(h, "rotation_euler", f, ip)
 
 def place(who, f, xy=None, yaw=None, z=0.0, fall=0.0, ip=None):
     """the whole body: position, facing, height (crouch / floor) and a fall about the feet (deg, - = backwards)"""
