@@ -59,6 +59,40 @@ def angle(cam, how):
     if how == "push": c.data.lens = cam.data.lens * 1.35
     return c
 
+# ------------------------------------------------------------------ video mode (env BOARD_VIDEO=<frames dir>)
+# Each shot becomes moving footage that ENDS on its approved board framing: the camera starts a little off it and
+# eases in (push-in, pull-back or a slow arc, rotating through the shots so cuts never repeat a move). Frames are
+# written as <frames dir>/<global frame 0000>.jpg on the narration's clock (shot n starts on its first word's frame),
+# never overwritten (a stopped run resumes; BOARD_VIDEO_OVERWRITE=1 re-renders). BOARD_VIDEO_STILLS=1 renders only
+# the first, middle and last frame of each shot (the motion check). The duel shots come from the fight render.
+VIDEO = os.environ.get("BOARD_VIDEO", ""); FPS = 30
+if VIDEO:
+    import wave
+    _w = wave.open(os.path.join(ROOT, "public", "audio", "royals.wav")); TOTAL = round(_w.getnframes() / _w.getframerate() * FPS)
+    _T = BS.timings(); START = [0] + [round(t * FPS) for t, _ in _T[1:]]
+    SPAN = {i + 1: (START[i], START[i + 1] if i + 1 < len(START) else TOTAL) for i in range(len(START))}
+    MOVES = ("push", "arc_l", "pull", "arc_r", "rise")
+
+def video_shot(n, cam, kw):
+    f0, f1 = SPAN[n]; scn = bpy.context.scene
+    c = cam.copy(); c.data = cam.data.copy(); scn.collection.objects.link(c)
+    A = c.constraints[0].target.location.copy(); end = c.location.copy(); L = end - A; mv = MOVES[n % len(MOVES)]
+    if mv == "push": start = A + L * 1.12                                            # dolly in that settles
+    elif mv == "pull": start = A + L * 0.92                                          # a quiet pull back
+    elif mv == "rise": start = A + Vector((L.x, L.y, L.z - 0.06 * L.length)) * 1.04   # small crane up
+    else: start = A + Matrix.Rotation(math.radians(7 if mv == "arc_l" else -7), 3, "Z") @ L   # slow orbit
+    last = max(f0 + 1, f1 - 1)
+    def at(f): u = min(1.0, max(0.0, (f - f0) / (last - f0))); return start.lerp(end, 1 - (1 - u) ** 4)   # eases out: settles on the board framing
+    W.setup(SCALE, c, kw.get("res", (1080, 1920)), kw["samples"], kw.get("exposure", 0.0)); r = scn.render
+    r.image_settings.file_format = "JPEG"; r.image_settings.quality = 92; os.makedirs(VIDEO, exist_ok=True)
+    frames = sorted({f0, (f0 + f1) // 2, f1 - 1}) if os.environ.get("BOARD_VIDEO_STILLS") else range(f0, f1)
+    over = os.environ.get("BOARD_VIDEO_OVERWRITE") == "1"
+    for f in frames:   # one frame at a time: skips frames already on disk, so a stopped run resumes
+        out = os.path.join(VIDEO, f"{f:04d}.jpg")
+        if os.path.exists(out) and not over: continue
+        scn.frame_set(f); c.location = at(f); r.filepath = out; bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(c, do_unlink=True)
+
 os.makedirs(OUTDIR, exist_ok=True)
 for n, (words, view, note) in MINE:
     t_stage = time.time()
@@ -101,6 +135,13 @@ for n, (words, view, note) in MINE:
         for tag, kk, sc in (("cold", kw, SCALE), ("warm", kw, SCALE), ("1sample", dict(kw, samples=1), SCALE), ("tiny", dict(kw, samples=1), 10)):
             t0 = time.time(); _render(os.path.join(P, f"{n:03d}_{tag}.png"), sc, cam, **kk); print(f"PROFILE {tag}: {time.time() - t0:.1f} s", flush=True)
         sys.exit(0)
+    if VIDEO:
+        t0 = time.time(); video_shot(n, cam, kw); print(f"TIME shot {n:03d}: video {time.time() - t0:.1f} s", flush=True)
+        if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
+        for m in made:
+            for o in tree(m): bpy.data.objects.remove(o, do_unlink=True)
+        for o, h in hidden: o.hide_render = h
+        continue
     t0 = time.time(); print(f"TIME shot {n:03d}: staging {t0 - t_stage:.1f} s", flush=True); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw); print(f"TIME shot {n:03d}: render {time.time() - t0:.1f} s", flush=True)
     if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
     for m in made:
