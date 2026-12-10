@@ -253,7 +253,7 @@ if __name__ == "__main__":
     if RAGE_V:   # the ring splits, everything goes white, the fire goes out
         VIEWS = {"burst": ((RENP[0] + 1.9, RENP[1] - 3.0, 0.5), (RENP[0], RENP[1] + 0.6, 1.7), 18, 0),
                  "ren":   ((RENP[0] + 0.45, RENP[1] - 1.7, 0.7), (RENP[0], RENP[1], 1.3), 32, 0),
-                 "ring":  ((RENP[0] + 0.6, RENP[1] - 0.95, 0.38), (RENP[0] + 0.2, RENP[1] - 0.45, 0.03), 45, 1.6),
+                 "ring":  ((RENP[0] + 0.6, RENP[1] - 0.95, 0.38), (RENP[0] + 0.2, RENP[1] - 0.45, 0.03), 45, 5.6),
                  "after": ((HX + 3.6, FY - 10.5, 1.3), (HX - 0.4, HY, 2.0), 22, 0)}
         import royals_rage; hc, ey = royals_rage.HEAD.get("c"), royals_rage.HEAD.get("eye")
         if hc is not None:   # the reference's close beats: the scream lit red and blue, the white eye with its tiny red pupil
@@ -277,6 +277,8 @@ if __name__ == "__main__":
             close = v in ("scream", "eye", "ren", "ring")
             for o in royals_rage.WASH + royals_rage.BLAST: o.hide_render = close   # cut from the blast to the face, as an edit does
             for o in royals_rage.AURA: o.hide_render = v in ("scream", "eye")      # nothing between the lens and his face
+            royals_rage.face_aura(p_)                                               # the flame cards turn to this shot's camera
+            for o in royals_rage.EYEHALO: o.hide_render = v == "eye"
             for o in bpy.data.objects:
                 if o.type == "LIGHT" and o.name.startswith("rage"):
                     if "e0" not in o: o["e0"] = o.data.energy                            # its full strength, set once

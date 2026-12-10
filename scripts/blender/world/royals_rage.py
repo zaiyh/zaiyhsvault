@@ -36,10 +36,38 @@ def point(o, d):
 
 HEAD = {}   # filled by build(): Ren's head centre and one eye, in world space
 KEEP, BLAST = set(), []   # BLAST: the big burst, shown only in the wide shots
+CARDS, RENXY = [], [0.0, 0.0]   # flame cards (object, sideways offset, depth behind him, height) and where he stands
 AURA = []   # the flames round his body: dropped in the face close-ups (scream, eye)
+EYEHALO = []   # soft glows round the eyes: dropped in the extreme close-up so the white eye and tiny red pupil read
 WASH = []   # soft glows that turn a close-up into a white sheet: hidden for close shots
 
+
+def flame_card(w, h, n, m, seed):
+    """a flat cel flame (the fight skill's shard_mesh look): a solid base rising into n jagged tongues of uneven height,
+    in the local XZ plane facing -y; the outline is the same for every layer of one card when given the same seed"""
+    import random as _r
+    g = _r.Random(int(seed)); pts = [(-w / 2, 0.0)]
+    pts.append((-w * 0.56, h * 0.3)); pts.append((-w * 0.5, h * 0.5))
+    for i in range(n):
+        x_l = -w / 2 + w * i / n; x_r = -w / 2 + w * (i + 1) / n; peak = h * g.uniform(0.62, 1.0) * (1 - 0.35 * abs((i + 0.5) / n - 0.5) * 2)
+        pts.append((x_l + (x_r - x_l) * g.uniform(0.3, 0.7) + g.uniform(-0.04, 0.04) * w, peak))   # the tongue, leaning a little
+        pts.append((x_r, h * g.uniform(0.42, 0.56)))                                                  # the notch after it
+    pts[-1] = (w * 0.5, h * 0.5); pts.append((w * 0.56, h * 0.3)); pts.append((w / 2, 0.0))
+    me = bpy.data.meshes.new("aura"); bm = bmesh.new(); vs = [bm.verts.new((x, 0.0, z)) for x, z in pts]; f = bm.faces.new(vs)
+    bmesh.ops.triangulate(bm, faces=[f]); bm.to_mesh(me); bm.free(); me.materials.append(m)
+    o = bpy.data.objects.new("aura", me); bpy.context.scene.collection.objects.link(o); o["seed"] = seed; return o
+
+def face_aura(cam):
+    """turn every flame card to the camera and set it just behind him from the camera's side (call per shot)"""
+    if not CARDS: return
+    c0 = CARDS[0][0]; ren_xy = Vector((RENXY[0], RENXY[1]))
+    d = Vector((cam[0], cam[1])) - ren_xy; d = d.normalized() if d.length > 1e-4 else Vector((0, -1))
+    th = math.atan2(d.x, -d.y); right = Vector((math.cos(th), math.sin(th)))
+    for (o, lat, depth, z) in CARDS:
+        p = ren_xy + right * lat - d * depth; o.location = (p.x, p.y, z); o.rotation_euler = (0, 0, th)
+
 def build(renp, hut, ren, rng):
+    RENXY[:] = list(renp); seed_k = 0
     x0, y0 = renp; HX, HY, W_, D_, H_ = hut
     HOT = P("#ffffff", emit="#ffffff", strength=3.5)                       # the core: pure white
     RIM = P("#e4ecff", emit="#e8f0ff", strength=1.2)                        # a cold white rim
@@ -60,12 +88,23 @@ def build(renp, hut, ren, rng):
         base = Vector((x0, y0, 1.0)) + Vector(d) * rng.uniform(0.4, 0.9)
         o = RW.cone(rng.uniform(0.05, 0.12), L, tuple(base + Vector(d) * L / 2), HOT if k % 3 else RIM, verts=3, rot_z=0); point(o, d)
     _s1 = set(bpy.data.objects)
-    # the aura round his body: white cel flames licking upward
-    for k in range(18):
-        a = k / 18 * 2 * math.pi + rng.uniform(-0.1, 0.1); rr = rng.uniform(0.36, 0.5); h = rng.uniform(0.6, 1.5)
-        if math.sin(a) < -0.25: continue                                    # never in front of his face
-        o = RW.cone(rng.uniform(0.06, 0.12), h, (x0 + math.cos(a) * rr, y0 + math.sin(a) * rr, rng.uniform(0.2, 1.3) + h / 2), HOT if k % 2 else RIM, verts=4, rot_z=rng.uniform(0, 90))
-        o.rotation_euler = (math.sin(a) * R(-14), math.cos(a) * R(14), R(rng.uniform(0, 90))); AURA.append(o)
+    # the aura (zaiyh: "an aura instead of white shards going through him"): the fight skill's cel fire. Flat jagged
+    # flame cards hugging his silhouette, always turned to the camera (face_aura), each in three layers: a red rim, a
+    # white body, a hot core; plus two glowing ribbons spiralling round him, one white, one red
+    A_RIM = P("#ff3a3a", emit="#ff2a2a", strength=2.2); A_BODY = P("#f2f5ff", emit="#eef2ff", strength=2.0); A_CORE = P("#ffffff", emit="#ffffff", strength=3.5)
+    for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.5, 2.55, 7, 0.32),      # the big shape behind his whole body
+                                      (-0.62, 0.45, 0.62, 1.35, 4, 0.22), (0.62, 0.45, 0.62, 1.35, 4, 0.22),   # round his flung arms
+                                      (0.0, 1.15, 0.95, 1.6, 5, 0.26),     # flaring up off his head and shoulders
+                                      (-0.3, 0.0, 0.55, 0.8, 3, 0.18), (0.3, 0.0, 0.55, 0.8, 3, 0.18)):        # licking round his feet
+        for k, (m, sc, dy) in enumerate(((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024))):
+            o = flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, rng.random() * 1000 if k == 0 else seed_k)
+            if k == 0: seed_k = o["seed"]
+            o.location = (x0, y0, z + (1 - sc) * 0.05); AURA.append(o); CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
+    for (ph, m, mh) in ((0.0, HOT, HALO), (math.pi, A_RIM, glow("rageRibbonRed", "#ff2020", 1.2, 0.3))):           # the spiral ribbons
+        pts = [Vector((x0 + math.cos(ph + t * 4.2 * math.pi) * (0.62 - 0.12 * t), y0 + math.sin(ph + t * 4.2 * math.pi) * (0.62 - 0.12 * t), 0.08 + t * 2.4)) for t in [i / 60 for i in range(61)]]
+        for a, b in zip(pts, pts[1:]):
+            d = b - a; o = B((0.05, 0.012, d.length * 1.1), tuple((a + b) / 2), m, bevel=0); point(o, d); AURA.append(o)
+            o = B((0.12, 0.03, d.length * 1.1), tuple((a + b) / 2), HOT, bevel=0); _mat_obj(o, mh); point(o, d); AURA.append(o)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(x0, y0, 0.95), segments=24, ring_count=12); o = _mat_obj(bpy.context.object, glow("rageBody", "#eef3ff", 1.5, 0.1)); o.scale = (0.75, 0.75, 1.25); WASH.append(o)
     KEEP.update(set(bpy.data.objects) - _s1)
     # the ground cracks open under him, white light in the cracks
@@ -87,7 +126,6 @@ def build(renp, hut, ren, rng):
     torus((rx - 0.05, ry, 0.012), 0.045, 0.011, METAL, keep=-1, rot=(R(6), 0, R(30)))
     torus((rx + 0.07, ry + 0.02, 0.012), 0.045, 0.011, METAL, keep=1, rot=(R(-8), R(10), R(-15)))
     for s in (-1, 1): bpy.ops.mesh.primitive_uv_sphere_add(radius=0.016, location=(rx + 0.01 + s * 0.035, ry + 0.01, 0.014), segments=12, ring_count=6); _mat_obj(bpy.context.object, HOT)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(rx + 0.01, ry + 0.01, 0.02), segments=16, ring_count=8); _mat_obj(bpy.context.object, HALO)
     for k in range(4):   # light leaking up out of the break
         o = B((0.003, 0.003, rng.uniform(0.04, 0.1)), (rx + 0.01 + rng.uniform(-0.03, 0.03), ry + 0.01 + rng.uniform(-0.03, 0.03), 0.1), HOT, bevel=0)
         o.rotation_euler = (R(rng.uniform(-25, 25)), R(rng.uniform(-25, 25)), 0)
@@ -115,12 +153,14 @@ def build(renp, hut, ren, rng):
                 at = (mid.x + s * 0.17 * sz.x, lo.y - 0.01 * sz.y, mid.z + 0.1 * sz.z)
                 for m, rr in ((EYE_H, 0.16),):
                     bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=at)
-                    o = bpy.context.object; o.scale = (1, 0.25, 0.7); _mat_obj(o, m); o.parent = hd
+                    o = bpy.context.object; o.scale = (1, 0.25, 0.7); _mat_obj(o, m); o.parent = hd; EYEHALO.append(o)
+                at = (at[0], at[1], at[2] + 0.06 * sz.z)                          # up onto the painted pupil (it sat on the lower lid)
                 # red glow on the eye (zaiyh): a red bloom round the pupil, a hot red point in it, and a red light trail
                 # streaming back off the outer corner, anime-style
-                for col, st, al, rr in (("#ff1a1a", 2.0, 0.45, 0.07), ("#ff2020", 1.0, 0.18, 0.13)):
+                for col, st, al, rr in (("#ff1a1a", 2.0, 0.35, 0.035), ("#ff2020", 1.0, 0.18, 0.13)):
                     bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=(at[0], at[1] - 0.004 * sz.y, at[2]))
                     o = bpy.context.object; o.scale = (1, 0.2, 0.75); _mat_obj(o, glow("rageEyeRed", col, st, al)); o.parent = hd
+                    if rr > 0.1: EYEHALO.append(o)
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012 * sz.x, segments=8, ring_count=4, location=(at[0], at[1] - 0.01 * sz.y, at[2]))
                 o = bpy.context.object; _mat_obj(o, P("#ff4040", emit="#ff3030", strength=8.0)); o.parent = hd
                 for j in range(5):   # the trail: thin red streaks sweeping out and back from the eye's outer corner
@@ -177,6 +217,15 @@ def build(renp, hut, ren, rng):
     for k in range(10):   # red embers whirling up in a spiral round him
         t = k / 9; a = t * 4 * math.pi; rr = 0.6 + t * 1.2
         for j in range(3): B((0.03, 0.03, 0.03), (x0 + math.cos(a + j * 0.15) * rr, y0 + math.sin(a + j * 0.15) * rr, 0.3 + t * 3.0 + j * 0.05), RED, bevel=0)
+    # lightning crackling inside the aura (zaiyh liked the aura; now the red and white lightning in it): short jagged
+    # bolts round his silhouette, behind and beside him only, kept for the Ren shot (dropped in the face close-ups)
+    _s3 = set(bpy.data.objects)
+    for k in range(14):
+        a = rng.uniform(R(-20), R(200))                                       # the back half (he faces -y)
+        st = (x0 + math.cos(a) * rng.uniform(0.35, 0.55), y0 + math.sin(a) * rng.uniform(0.3, 0.5), rng.uniform(0.2, 2.1))
+        d = (math.cos(a) * 0.7 + rng.uniform(-0.3, 0.3), math.sin(a) * 0.7, rng.uniform(0.2, 1.0))
+        bolt(st, d, rng.uniform(0.5, 1.2), 300 + k, ink=(k % 5 == 0))
+    new_ = set(bpy.data.objects) - _s3; KEEP.update(new_); AURA.extend(new_)
     # light: everything near goes white, with red pulsing through it
     W.light("rageL", "POINT", (x0, y0, 1.4), hexc("#f4f8ff"), 3000, 0.4)
     W.light("rageL2", "POINT", (x0, y0 - 1.2, 0.4), hexc("#ffffff"), 1500, 0.2)
@@ -185,3 +234,5 @@ def build(renp, hut, ren, rng):
     W.light("rageBlue", "POINT", (x0 - 1.4, y0 - 0.9, 1.6), hexc("#3a5aff"), 900, 0.3)   # the reference: the scream lit red on one side, blue on the other
     W.light("rageRim", "SPOT", (x0, y0 + 3.0, 3.0), hexc("#ff3030"), 4000, 0.3, rot=(R(-50), 0, R(180)))   # red rim light from behind
     BLAST[:] = [o for o in set(bpy.data.objects) - _s0 - KEEP if o.type != "LIGHT"]
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.name.startswith("rage"): o.data.volume_factor = 0.05
