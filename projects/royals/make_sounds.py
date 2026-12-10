@@ -15,6 +15,12 @@ def at(shot, kind, off=0.0, gain=0, **kw):
     OUT.append(dict(t=round(max(0.0, START[shot] + off), 3), type=kind, gain=gain, **kw))
 def layer(a, b, kind, gain):
     OUT.append(dict(t=round(START[a], 3), type=kind, dur=round(END[b] - START[a], 3), gain=gain))
+WORDS = json.load(open(os.path.join(HERE, "words.json"), encoding="utf-8"))["words"]
+def on(shot, word, kind, gain=0, **kw):
+    """a sound right AFTER `word` in that shot ends: a crash on top of a word buries it (zaiyh, 2026-12-10: the crack
+    covered "touched it, it" in the hook)"""
+    w = next(w for w in WORDS if w["t"] >= START[shot] - 0.05 and w["w"].strip(".,!?\"").lower() == word)
+    OUT.append(dict(t=round(w["end"], 3), type=kind, gain=gain, **kw))
 def bed(shot, level, fade=0.3, off=0.0):
     OUT.append(dict(t=round(START[shot] + off, 3), type="bed", level=level, fade=fade))
 
@@ -28,7 +34,7 @@ layer(74, 76, "fire", -12); layer(77, 90, "fire", -10); layer(91, 97, "fire", -1
 layer(99, 107, "wind_soft", -20)
 
 # ---------------------------------------------------------------- 1-12 the hook and the world
-at(4, "crystal_crack", 0.1); at(4, "telescope_clang", 0.1, -4)
+on(4, "cracked", "crystal_crack"); on(4, "cracked", "telescope_clang", -4)
 at(6, "transition"); at(7, "pop_soft"); at(8, "click")
 at(9, "camera_shutter")
 at(10, "whoosh_air"); at(11, "pop_c"); at(12, "pop_soft_in", 0, -4)
@@ -61,7 +67,7 @@ at(78, "heartbeat"); at(81, "whoosh_air")
 # ---------------------------------------------------------------- 83-98 understanding, the rage
 bed(84, -99, 0.1); at(84, "camera_shutter")
 at(85, "pop_soft", 0, -6); at(86, "pop_c", 0, -6); at(87, "pop_soft", 0, -6); at(88, "pop_b", 0, -6)
-at(90, "crystal_crack"); at(90, "telescope_clang", 0, -6)
+on(90, "cracked", "crystal_crack"); on(90, "cracked", "telescope_clang", -6)
 at(92, "heartbeat"); at(92, "heartbeat", 0.55, -3); at(94, "whoosh_air")
 at(95, "crystal_crack"); at(95, "metal_clatter", 0.05, -4)
 at(96, "cannon_fire"); at(96, "thunder", 0, -4); at(96, "boom_deep", 0, -4)

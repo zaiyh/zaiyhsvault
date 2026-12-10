@@ -221,3 +221,8 @@ burning hut (technique only, not a copy). What it does, in order:
 7. Black again, then a screaming mouth lit purple glows up out of the dark.
 For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-style frames, a tiny white-hot pupil
 (his power is white), black holds, and the scream before "Everything went white."
+
+### Audio fixes (2026-12-10)
+- zaiyh: a hook word sounded cut short. Causes found: the pause cutter cut into soft word endings (now cuts only inside silence below -50 dB with 40 ms kept each side); "In" started at 0.00 s (now 0.3 s of silence first, all timings +0.3 s); the crystal crack + clang sat on "touched it, it" (now right after "cracked.", shots 4 and 90, via make_sounds.on()). The mixer now dips effects 6 dB while the voice speaks.
+- Voice re-processed: rubberband (not atempo), adeclick, 70 Hz high-pass, de-esser. The old voice is kept as audio/narration_fast_atempo.wav.
+- scripts/listen.py transcribes audio with faster-whisper and lists words that differ from the script or that it is unsure of (how Claude 'listens').

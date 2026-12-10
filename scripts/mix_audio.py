@@ -106,6 +106,14 @@ def limit(x, ceiling, smooth=0.03):
 if a.tail > 0:                                        # the music plays on under the end hold and fades to nothing
     k = int(a.tail * SR); bed[n - k:] *= np.linspace(1, 0, k) ** 1.5
 fx = limit(fx, 0.45)                                  # loud or stacked effects are turned down, not squashed into distortion
+# effects dip 6 dB while the voice speaks (zaiyh, 2026-12-10: a crash buried "touched it, it"): fast in (20 ms), slow out
+# (150 ms), so hits still land full in the gaps between words but never cover one
+B_ = SR // 200; m_ = len(voice) // B_
+act = (np.sqrt((voice[:m_ * B_].reshape(m_, B_) ** 2).mean(1)) > 0.25 * 10 ** (-16 / 20)).astype(np.float32)   # speaking: within 16 dB of the voice level
+g_ = np.empty(m_, np.float32); cur = 1.0
+for i, v in enumerate(act):
+    tgt = 0.5 if v else 1.0; cur += (tgt - cur) * (0.4 if tgt < cur else 0.033); g_[i] = cur
+fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
 mix = voice + bed + fx
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling
