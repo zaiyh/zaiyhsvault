@@ -117,8 +117,9 @@ under 3:00 (YouTube Shorts). At the studio pace (~270 wpm after speed_up_voice, 
 
 ## Stage 4: cast (draft, awaiting approval)
 cast.json + sheets out/blender/royals_cast_*.png (review: royals_cast_review.jpg). zaiyh: Ren is NOT zaiyh's main
-character: a new boy with a nice black anime hairstyle. zaiyh asked for more attractive hair for both: Ren = Haruto
-(messy layered, black, lifted 0.2 studs so his eyes clear the fringe); Lina = Purple (twin tails, soft bangs, auburn).
+character: a new boy with a nice black anime hairstyle. zaiyh asked for more attractive hair for both: Ren = Megumi
+(MegumiRyomenSukunaModel: spiky, swept up, black; zaiyh wanted "a spikier anime hairstyle", Haruto was rejected; eyes
+clear); Lina = Purple (twin tails, soft bangs, auburn; zaiyh likes it, colour fine).
 Uniforms (zaiyh): Ordinaries gray and black, royals white and gold, nice and detailed. New r6 outfit kind "uniform":
 blazer with lapels and piping, shirt and tie, double-breasted buttons, crest on the breast pocket, pocket flaps, cuffs
 with two stripes; "uniform" trousers (crease, side stripe; boots with a cuff); gear "epaulettes" and "cape" (Aldric gold
