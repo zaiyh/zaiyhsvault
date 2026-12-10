@@ -59,9 +59,7 @@ on the cut they lead into, `transition` on a change of place or time.
 | 106-107 | They told us ... whose light it was. | music back for the last line, fade out on the crystal |
 
 ## Music
-Nothing in "short Roblox story soundboard" fits a royal anime story (a calm Undertale cover, a pirate theme). zaiyh to
-pick: a calm track under the world and Lina, cut at the bell tower and the fire, then an emotional one for the ending
-walk. Without one, the mixer's plain pad is used.
+zaiyh (2026-12-10): "Fallen Down" (the full cover, ../../../undertale-fallen_down_but_more_comforting.wav from the vault), 7 dB under the voice; the bed cues in make_sounds.py cut it on the insult, the bell tower, "Gold isn't born" and bring it back for the walk and the last line.
 
 ## Fetched for royals (2026-12-10, CC0, credits in sfx/credits.json)
 cough, wings_flutter, wood_collapse, electric_crackle, boom_deep, fire_whoosh, heartbeat, crystal_crack (listed in sfx/usage.md).
