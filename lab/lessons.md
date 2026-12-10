@@ -661,3 +661,6 @@ Match the reference video's look (old-souls reference): textures visible but cle
 - **Fewer edit sounds** (zaiyh, snow-footprints v2: "get rid of most of the risers ... the dings ... let the story speak
   for itself"). Default to the story world's own sounds and whip whooshes only; pops/dings and risers are opt-in. Drop
   types per story with `story.sfxDrop` (build-video.ts).
+- **Wider, but faces still readable** (snow-footprints v3 review, 68.3): 3.4 m auto mediums overcorrected; faces went small
+  on a phone. Mediums: knees-up, place behind. Check the FIRST frame of every moving shot too: lamp posts, backs and blobs
+  sit in the lens where a whip or arc starts. Snow sets need dressing (detail 45).
