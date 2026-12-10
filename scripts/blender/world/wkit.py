@@ -190,6 +190,10 @@ def render(out, scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0, save
 def setup(scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0):
     """the studio look (EEVEE, AgX Punchy, bloom) on the scene; shared by stills and scripts/blender/render_video.py"""
     scn = bpy.context.scene; scn.camera = cam_obj
+    try:   # compile EEVEE shaders in 4 worker processes, not one thread: a shot spent ~90 s on one CPU core with the GPU idle. Same pixels.
+        ps = bpy.context.preferences.system
+        if ps.shader_compilation_method != "SUBPROCESS": ps.shader_compilation_method = "SUBPROCESS"; ps.gpu_shader_workers = 4
+    except (AttributeError, TypeError): pass
     for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
         try: scn.render.engine = eng; break
         except TypeError: pass

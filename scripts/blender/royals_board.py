@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); PROJ = os.path.join(ROOT
 a = sys.argv[sys.argv.index("--") + 1:]; OUTDIR, SCALE, SET = os.path.abspath(a[0]), int(a[1]), a[2]
 VAR = a[3] if len(a) > 3 else ""
 sys.path.insert(0, PROJ); import board_shots as BS
-import wkit as W, r6
+import wkit as W, r6, time
 
 def key_of(view):   # "hut_fire_ren~low" -> ("hut", "fire", "ren")
     parts = view.split("~")[0].split("_"); s = parts[0]; v = parts[1] if len(parts) > 2 and parts[1] in ("fire", "dark", "rage", "day") else ""
@@ -88,7 +88,7 @@ for n, (words, view, note) in MINE:
             made.append(r6.avatar(k, CAST[k], loc=loc, yaw=yaw, pose=pose, face=face, seat_h=None if sh < 0 else sh))
     kw = dict(st["kw"]); kw["samples"] = min(kw.get("samples", 32), 24); kw["save_blend"] = False
     cam = angle(st["cam"], view.split("~")[1] if "~" in view else "")
-    _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw)
+    t0 = time.time(); _render(os.path.join(OUTDIR, f"{n:03d}.png"), SCALE, cam, **kw); print(f"TIME shot {n:03d}: render {time.time() - t0:.1f} s", flush=True)
     if cam is not st["cam"]: bpy.data.objects.remove(cam, do_unlink=True)
     for m in made:
         for o in tree(m): bpy.data.objects.remove(o, do_unlink=True)
