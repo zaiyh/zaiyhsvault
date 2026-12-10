@@ -242,3 +242,9 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - The palace book prints its names flat on the page; they used to read twice.
 - Captions: `make_captions.py` writes captions.json, 307 phrases of 2-3 words timed to words.json, using the last video's rules and the script's own capitals. Rerun it after any voice change.
 - Next: zaiyh reviews the new storyboard (all sets with the angle variants). After approval, the final renderer for royals (animated shots + duel pieces + captions.json + mix -> BlenderFinal).
+
+## Music (zaiyh, 2026-12-10)
+- Track: audio/music_the_demand_of_man.mp3 (zaiyh's violin piece "The Demand of Man"). Do NOT mix it in until the final render.
+- It starts from its beginning when Ren sees the hut on fire: shot 75 "Our hut was burning", 126.44 s, and plays to the end of the video
+  (silence before it; mix_audio.py loops music from t=0, so pad the track with 126.44 s of silence first, or add an offset).
+- Other fixes today: the cake is a "cake" group in the streets set, hidden in shots 13 and 40 ("-cake"); only shot 73 is the birthday.

@@ -134,12 +134,12 @@ SHOTS = [
 # them (scripts/blender/royals_board.py). Faces follow the line; Ren's own face has crying and rage variants only.
 STAGING = {
     1: {"ren": "thinking"}, 4: {"ren": ("reachForward", "surprised")}, 5: {"aldric": "comic:smug", "headmaster": "stern"},
-    13: {"ren": ("walk", "neutralTalk")}, 14: {"ren": "deadpan"}, 15: {"aldric": "comic:smug", "ren": "neutralTalk"},
+    13: {"ren": ("walk", "neutralTalk"), "-cake": 1}, 14: {"ren": "deadpan"}, 15: {"aldric": "comic:smug", "ren": "neutralTalk"},
     16: {"aldric": ("reachForward", "cheeky")}, 17: {"aldric": ("pointSide", "comic:smug"), "ren": "gloomy"},
     18: {"ren": "gloomy"}, 19: {"ren": "gloomy", "mom": "sick"}, 21: {"mom": ("sitTalk", "touched"), "ren": "neutralTalk"},
     22: {"mom": ("sitTalk", "hopeful")}, 23: {"mom": "touched"}, 24: {"mom": ("sitTalk", "stern")},
     25: {"ren": ("sitFloor", "deadpan"), "aldric": ("pointSide", "comic:proud")}, 33: {"ren": "determined", "aldric": "hollowShock"},
-    37: {"ren": "grin", "aldric": "comic:fuming"}, 39: {"ren": ("pointUp", "triumphant")}, 40: {"ren": ("walk", "grin")},
+    37: {"ren": "grin", "aldric": "comic:fuming"}, 39: {"ren": ("pointUp", "triumphant")}, 40: {"ren": ("walk", "grin"), "-cake": 1},
     41: {"mom": ("sit", "sick")}, 42: {"aldric": ("powerUp", "comic:smug"), "-ren": None}, 43: {"mom": ("sitTalk", "sick"), "ren": "worried"},
     44: {"mom": ("sitTalk", "holdingTears")}, 45: {"-ren": None}, 46: {"-ren": None},
     47: {"lina": ("wave", "bigHappy"), "ren": "dotSmile"}, 48: {"lina": ("presentPlate", "dotSmile")}, 49: {"lina": "thinking"},

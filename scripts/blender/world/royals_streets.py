@@ -177,7 +177,11 @@ cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own
 if "ren" in cast:
     RNX, RNY = 1.6, LANE - 6.5
     r6.avatar("ren", cast["ren"], (RNX, RNY, 0), yaw=-20, pose="presentPlate", face="grin")
-    RW.cake(RNX - 0.12, RNY - 0.45, 0.86, rot_z=-20, seed=12)   # Mom's birthday cake, carried flat on his hands
+    _before = set(bpy.data.objects)
+RW.cake(RNX - 0.12, RNY - 0.45, 0.86, rot_z=-20, seed=12)   # Mom's birthday cake, carried flat on his hands
+_ck = bpy.data.objects.new("cake", None); bpy.context.scene.collection.objects.link(_ck)   # one group, so the storyboard can hide it ("-cake": only shot 73 is the birthday)
+for _o in set(bpy.data.objects) - _before - {_ck}:
+    if _o.parent is None: W._link_parent(_o, _ck)
 RW.extras(cast, [("gray_student_a", WX + 0.9, WY - 1.1, 150, "reachForward", "deadpan"), ("gray_student_b", WX - 1.5, WY - 0.6, -120, "wave", "grin"),
                  ("gray_student_a", -16.6, LANE - 0.6, 200, "presentPlate", "neutralTalk"), ("mom", -15.0, LANE + 1.0, 0, "stand", "deadpan"),
                  ("gray_student_b", 10.0, LANE + 0.4, 90, "stand", "deadpan"), ("mom", 14.0, LANE - 1.0, 180, "talkHands", "neutralTalk"),
