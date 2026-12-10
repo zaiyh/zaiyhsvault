@@ -68,7 +68,8 @@ W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
 import royals_rage as RR                                                                          # the aura zaiyh approved at the hut, calmer: he walks in it
 RR.RENXY[:] = [REN[0], REN[1]]
 A_RIM = P("#ff3a3a", emit="#ff2a2a", strength=1.8); A_BODY = P("#f2f5ff", emit="#eef2ff", strength=1.6); A_CORE = P("#ffffff", emit="#ffffff", strength=2.8)
-for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.15, 2.1, 6, 0.3), (0.0, 1.1, 0.75, 1.15, 5, 0.24)):
+for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.5, 2.55, 7, 0.32), (-0.62, 0.45, 0.62, 1.35, 4, 0.22), (0.62, 0.45, 0.62, 1.35, 4, 0.22),
+                                  (0.0, 1.15, 0.95, 1.6, 5, 0.26)):   # the hut's silhouette shape (zaiyh approved it); the two-card copy read as flat strips
     sd = rng.random() * 1000
     for (m, sc, dy) in ((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024)):
         o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
