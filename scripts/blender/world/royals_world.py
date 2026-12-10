@@ -985,15 +985,33 @@ def frame_pic(axis, c, fixed, z, w_, h_, inward, pic="#7a5a3a", seed=0):
 
 SKINS = ["#f0cfae", "#d9a27a", "#b98562", "#f3d6bd", "#8d5a3c", "#e8b896"]
 HAIRC = ["#1c1a1a", "#3a2a1e", "#8a5a2a", "#d8b060", "#5a3a22", "#b0502a", "#e0c070", "#2a2624"]
+# zaiyh's hair kit (assets/roblox/hair/library): students each get their own style, girls (skirt templates) from GIRL_HAIR.
+# Left out: the main cast's hairs, scarf rigs (the Yujis), and fits that read wrong on the sheet (Nobara, Toji, Muzan).
+GIRL_HAIR = ["CuteGirl", "Emo", "EmoGirl", "Fall", "Girl", "Head", "McdonaldsNekoWorker", "Me", "Mom2", "NameItAnythingYouWant",
+             "NekoGirl", "Npc", "RSix", "Slay", "Spiderman", "StrawberryGirl", "VeronRemio", "White", "hairttt", "hdsds", "hdsds2",
+             "hdsds3", "hdsds4", "hdsds5", "hg"]
+NOT_EXTRA_HAIR = {"StudentGojoSatoruModel", "KidGojoSatoruModel", "Purple", "Mom", "Michi", "Nanami", "Levi", "AwakenedYujiItadoriModel",
+                  "ShibuyaYujiItadoriModel", "UniformYujiItadoriModel", "YujiRyomenSukunaModel", "Nobara", "Toji", "Muzan"}
+_DECKS = {}
+def _next_hair(girl):
+    """the next style from a shuffled deck, so no style repeats until the whole kit is used"""
+    import json, os
+    lib = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "roblox", "hair", "library", "hair.json")))
+    d = _DECKS.setdefault(girl, [])
+    if not d:
+        d += [n for n in sorted(lib) if (n in GIRL_HAIR) == girl and n not in NOT_EXTRA_HAIR]; random.Random(7 + girl).shuffle(d)
+    return dict(lib[d.pop()])
+
 def extras(cast, people, seed=1):
     """background people from the cast's template extras (gold_student_a/b, gray_student_a/b, royal_guard...),
-    each with its own skin and hair colour so nobody is a clone. people: (template, x, y, yaw, pose, face[, z])"""
+    each with its own skin, hairstyle and hair colour so nobody is a clone. people: (template, x, y, yaw, pose, face[, z])"""
     import copy, r6
     rng = random.Random(seed); made = []
     for i, p in enumerate(people):
         tpl, x, y, yaw, pose, face = p[:6]; z = p[6] if len(p) > 6 else 0.0; seat = p[7] if len(p) > 7 else None
         if tpl not in cast: continue
         sp = copy.deepcopy(cast[tpl]); sp["skin"] = rng.choice(SKINS)
+        if "student" in tpl: sp["hair"] = {"roblox": [_next_hair(sp["outfit"]["legs"].get("style") == "skirt")]}
         for h in sp.get("hair", {}).get("roblox", []): h["color"] = rng.choice(HAIRC)
         made.append(r6.avatar(f"x{seed}_{i}", sp, (x, y, z), yaw=yaw, pose=pose, face=face, seat_h=seat))
     return made
