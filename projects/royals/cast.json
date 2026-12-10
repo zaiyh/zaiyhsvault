@@ -7,6 +7,7 @@
  "ren": {
   "build": "story", "skin": "#d9a27a",
   "hair": {"roblox": [{"files": ["library/StudentGojoSatoruModel/StudentGojoSatoruModel_Handle92.obj"], "color": "#050506", "offset": [0, 0.15, 0]}]},
+  "faceImage": "faces/Part131.png",
   "outfit": {
    "torso": {"kind": "uniform", "color": "#858a93", "lapel": "#1a1b1f", "shirt": "#3c3f46", "tie": "#141417", "buttons": "#1a1b1f", "crest": "#c4c8cf", "piping": "#1a1b1f"},
    "sleeves": {"color": "#858a93"},
