@@ -129,12 +129,6 @@
 "gain": 0
 },
 {
-"t": 40.44,
-"type": "bed",
-"level": -99,
-"fade": 0.15
-},
-{
 "t": 40.64,
 "type": "crowd_gasp",
 "gain": -4

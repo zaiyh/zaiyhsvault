@@ -61,9 +61,10 @@ on the cut they lead into, `transition` on a change of place or time.
 | 106-107 | They told us ... whose light it was. | music back for the last line, fade out on the crystal |
 
 ## Music
-zaiyh (2026-12-10): "Fallen Down" (the full cover, ../../../undertale-fallen_down_but_more_comforting.wav from the vault), 7 dB under the voice; the bed cues in make_sounds.py cut it on the insult, the bell tower, "Gold isn't born" and bring it back for the walk and the last line.
+zaiyh (2026-12-10): "Fallen Down" (the full cover, ../../../undertale-fallen_down_but_more_comforting.wav from the vault), 7 dB under the voice; the bed cues in make_sounds.py cut it on the bell tower, "Gold isn't born" and bring it back for the walk and the last line.
 
 ## Fetched for royals (2026-12-10, CC0, credits in sfx/credits.json)
 cough, wings_flutter, wood_collapse, electric_crackle, boom_deep, fire_whoosh, heartbeat, crystal_crack (listed in sfx/usage.md).
 
 - 2026-12-10 (zaiyh): no transition sound either (all 8 removed). Hook: music 6 dB down and the wind at -26 until shot 4, so "Extraordinary." isn't cut off; the mixer dips the music 5 dB under speech with a slow 0.6 s return.
+- 2026-12-10 (zaiyh): the music is NOT cut for the fight; it plays on through shots 26-37.
