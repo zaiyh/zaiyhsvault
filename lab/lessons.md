@@ -688,3 +688,5 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
   pillar of light at the character's feet (it swallows him). Close-ups show only what is ON him (aura, eyes, red eye
   glow) plus nearby props; the big blast (pillar, shards, bolts, rings, cracks) and soft halos are hidden there, and
   the rage lights drop to 30 %. The first rage renders at strength 10-30 were pure white sheets.
+
+- **Angles (zaiyh, 2026-12-10): never cut between the same two angles.** Every scene uses a spread of views (wide, side, over-the-shoulder, close, insert, low, high); a view used again within ~12 shots gets a new angle on it (royals: board_shots.view_of + royals_board.angle: push in, low, left, high, right). Check: no view repeats within 3 shots.
