@@ -81,7 +81,7 @@ ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k <
          ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]
 RW.extras(cast, ppl, seed=99)
 
-RW.populate(cast, (GX, 200.0), radius=60, seed=98, limit=15) if not DAY else RW.populate(cast, (GX, 268.0), radius=36, seed=99, limit=22, avoid=((GX - 6.0, 258.0),))
+RW.populate(cast, (GX, 200.0), radius=60, seed=98, limit=15) if not DAY else RW.populate(cast, (GX, 268.0), radius=36, seed=99, limit=22, avoid=((GX + 3.5, 261.9), (GX, 198.0)))
 
 if DARK:   # the whole city goes dark: every gold window and lamp out; only the crystal keeps burning
     for k_, m in RW._M.items():
@@ -96,9 +96,10 @@ if __name__ == "__main__":
              "high":  ((GX + 26.0, 92.0, 34.0), (GX + 30.0, 250.0, CZ + 10.0), 20, 0),
              "land":  ((390.0, 120.0, 85.0), (190.0, 320.0, 20.0), 18, 0)}   # aerial: the royal plateau, the lake under its cliff, the mountains behind
     if DAY:   # the royal town by day: the fountain plaza and market ring, the avenue of carriages
-        VIEWS = {"plaza":  ((GX + 17.0, 247.0, CZ + 6.0), (GX, 270.0, CZ + 1.0), 24, 0),
-                 "market": ((GX - 6.0, 258.0, CZ + 1.8), (GX + 5.0, 276.0, CZ + 1.4), 24, 0),
-                 "avenue": ((GX + 3.0, 212.0, CZ + 2.2), (GX, 266.0, CZ + 2.4), 26, 0)}
+        Z_ = RW.CITY_Z + 0.2   # the plateau; cameras placed from royal_grounds' layout (plaza at (GX, 268), stalls at r 16.5, benches r 9, carriages at GX +-2.8)
+        VIEWS = {"plaza":  ((GX, 244.0, Z_ + 12.0), (GX, 268.0, Z_), 22, 0),                 # high over the avenue end: fountain, ring of stalls
+                 "market": ((GX + 3.5, 261.9, Z_ + 1.7), (GX + 15.7, 273.1, Z_ + 1.3), 24, 0),   # eye level by the fountain, looking at the stalls
+                 "avenue": ((GX, 198.0, Z_ + 1.7), (GX, 268.0, Z_ + 3.0), 26, 0)}               # down the avenue centre, between the carriages
     base = os.path.splitext(OUT)[0] + ("_dark" if DARK else "_day" if DAY else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
