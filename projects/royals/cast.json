@@ -54,7 +54,7 @@
  },
  "headmaster": {
   "build": "story", "skin": "#e8c4a0",
-  "hair": {"roblox": [{"files": ["library/Nanami/Nanami_Handle5.obj"], "color": "#d4d4d8"}]},
+  "hair": {"roblox": [{"files": ["library/Nanami/Nanami_Handle5.obj"], "color": "#d4d4d8", "turns": 1}]},
   "outfit": {
    "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#b8891c", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
    "sleeves": {"color": "#f3f1ea"},
