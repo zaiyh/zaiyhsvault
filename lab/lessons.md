@@ -654,3 +654,9 @@ do it correctly. Use good models." Edges, corners, back walls, rooftops and far 
 where the actors stand; check stills from several angles (not only the hero angle) and fix bare or empty patches. Use
 good models: the best bloxy builders, Poly Haven / library models (real=True for small detailed props), make a new
 builder when a prop does not exist yet rather than a plain box. Quality over speed.
+Detail benchmark (zaiyh): the old souls video. Before building each set, look at out/ref/old_souls_sheet.jpg and read
+lab/world-old-souls.md, and match its density: rooms packed edge to edge with themed props; readable signs and labels
+(building names, door plates, nameplates, numbers, warnings); textured ground (paving, carpet, tiles), never flat colour;
+built-up backgrounds (buildings with lit windows, trees, lamps, railings); machine detail where it fits (pipes, valves,
+panels, hazard stripes); practical lights (hanging lamps, glowing windows and panels) carrying the light. Put a still of
+the new set next to the reference sheet and compare before showing zaiyh.
