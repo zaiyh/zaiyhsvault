@@ -16,7 +16,7 @@
  },
  "aldric": {
   "build": "story", "skin": "#f0cfae",
-  "hair": {"roblox": [{"files": ["library/KidGojoSatoruModel/KidGojoSatoruModel_Handle89.obj"], "color": "#e8c860", "offset": [0, 0.2, 0]}]},
+  "hair": {"roblox": [{"files": ["library/KidGojoSatoruModel/KidGojoSatoruModel_Handle89.obj"], "color": "#e8c860"}]},
   "outfit": {
    "torso": {"kind": "uniform", "color": "#f3f1ea", "lapel": "#d6a62e", "shirt": "#ffffff", "tie": "#d6a62e", "buttons": "#d6a62e", "crest": "#d6a62e", "piping": "#d6a62e"},
    "sleeves": {"color": "#f3f1ea"},

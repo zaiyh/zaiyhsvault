@@ -424,6 +424,7 @@ def face_decal(face, kit=True):
     """The Roblox face decal for a story face name, or None: the calm Face Kit 2 faces (faces/kit2, built by
     scripts/roblox/make_kit_faces.py) unless kit=False (cast faceSet "comic"), then the comic decals (faces/map.json)."""
     global _FACEMAP
+    if face.startswith("comic:"): face, kit = face[6:], False   # one expressive comic face on a Kit 2 character (Aldric's sneer and rage)
     if kit:
         for f in (face, "neutralTalk"):
             path = os.path.join(RBX, "faces", "kit2", f + ".png")

@@ -643,7 +643,7 @@ def shot(id, n, setup, cams, impact=(), sounds=(), blur=True, fx=None):
     SHOTS.append(dict(id=id, n=n, setup=setup, cams=cams, impact=list(impact), sounds=list(sounds), blur=blur, fx=fx))
 
 def S_close_ald(f0, n):
-    place("aldric", f0); idle("aldric", "guard", f0, n, seed=1); FACE_PLAN.setdefault(f0, {})["aldric"] = "smug"   # smug is his normal face (zaiyh, 2026-12-10)
+    place("aldric", f0); idle("aldric", "guard", f0, n, seed=1); FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:smug"   # smug is his normal face (zaiyh, 2026-12-10)
 shot("ald_close", 26, S_close_ald, [(0, (0.35, 0.6, 1.36), ald_h(0.02), 50), (25, (0.3, 0.95, 1.35), ald_h(0.02), 50)],
      sounds=[("riser_05", 25, 0)])
 def S_close_ren(f0, n):
@@ -654,7 +654,7 @@ shot("sky", 16, lambda f0, n: None, [(0, (0, -6, 1.2), (0, 20, 9), 30), (15, (0,
 def S_standoff(f0, n):
     for i, k in enumerate(("ren", "aldric")): place(k, f0); idle(k, "guard", f0 + 3 * i, n, amt=0.6, every=18, seed=3 + i)   # tension from stillness, not frozen
     place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=20, seed=5)
-    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="smug", judge="suspicious")
+    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="comic:smug", judge="suspicious")
 shot("standoff", 72, S_standoff, [(0, (17, 0, 2.6), (0, 0, 0.7), 40), (71, (15, 0, 2.4), (0, 0, 0.7), 40)], sounds=[("wind_soft", 0, -8)])
 def S_begin(f0, n):
     place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "pre", f0 + 2, ip="BACK"); set_pose("judge", "begin", f0 + 5)   # small dip, then the arm snaps up and settles
@@ -668,7 +668,7 @@ def S_goldfire(f0, n):
     set_pose("aldric", {"R": (-40, 10), "L": (-95, -8), "lean": 16, "hips": (-35, 28), "drop": 0.1}, f0 + 7, ip="BACK")                   # and throws
     set_pose("aldric", {"R": (-40, 10), "L": (-88, -8), "lean": 13, "hips": (-35, 28), "drop": 0.1}, f0 + n - 1)
     place("ren", f0, xy=(0, -4.6)); idle("ren", "guard", f0, n, amt=0.4, seed=31)
-    FACE_PLAN.setdefault(f0, {}).update(aldric="smug", ren="deadpan")
+    FACE_PLAN.setdefault(f0, {}).update(aldric="comic:smug", ren="deadpan")
     hand = V((0.34, 3.0, 1.3)); tgt = V((0, -4.6, 0.9))
     # zaiyh: "a big ball of fire": it forms in his hand, flies across the yard growing, and swallows Ren whole
     fireball([(f0 + 7, tuple(hand), 0.15), (f0 + 16, tuple(tgt), 0.95), (f0 + n, tuple(tgt + V((0, 0, 0.1))), 1.15)], f0 + 7, f0 + n, seed=30)
@@ -700,7 +700,7 @@ def S_dash(f0, n):
     set_pose("aldric", "crouch", f0); set_pose("aldric", "crouch", f0 + 2, ip="EXPO")
     place("aldric", f0, xy=(0, 4.6), z=drop_of("crouch")); place("aldric", f0 + 2, xy=(0, 4.6), z=drop_of("crouch"))
     run_cycle("aldric", f0 + 3, f0 + n - 1, 4.6, 2.6)
-    FACE_PLAN.setdefault(f0, {})["aldric"] = "smug"
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:smug"
     for f in contacts(f0 + 3, f0 + n - 1): burst((0, 4.6 - 2.0 * (f - f0 - 3) / (n - 4), 0.05), f, n=4, size=0.1, spread=0.5, life=10, seed=f)
     burst((0, 4.6, 0.05), f0 + 3, n=7, size=0.08, spread=1.1, life=10, up=0.4, seed=21)   # kept small: a big spray filled the low camera
 shot("dash", 20, S_dash, [(0, (0.6, 7.2, 0.22), (0, 3.5, 0.35), 24), (19, (0.6, 5.4, 0.22), (0, 1.6, 0.45), 24)],
@@ -711,7 +711,7 @@ def S_track(f0, n):
     for f in contacts(f0, f0 + n - 1):
         t = (f - f0) / (n - 1)
         burst((0, 3.8 - 2.2 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f); burst((0, -3.6 + 2.2 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f + 50)
-    FACE_PLAN.setdefault(f0, {}).update(aldric="smug", ren="determined")
+    FACE_PLAN.setdefault(f0, {}).update(aldric="comic:smug", ren="determined")
 shot("run_track", 18, S_track, [(0, (1.7, 6.3, 2.9), (0, 1.8, 0.45), 30), (17, (1.7, 4.0, 2.9), (0, -0.5, 0.45), 30)],
      sounds=[("whoosh_air", 0, -8)])
 # the duel's split-second face inserts right before the clash (2.9-3.5 s there): the attacker shouting, the other one calm
@@ -732,7 +732,7 @@ shot("ren_stare", 12, S_stare, [(0, (-0.25, -0.57, 1.0), (0, -2.1, 1.22), 95), (
                                 (11, (-0.22, 0.73, 1.0), (0, -0.75, 1.15), 40)], sounds=[("magic_shimmer", 0, -10)])
 def S_lock(f0, n):
     run_cycle("aldric", f0, f0 + n - 1, 2.25, 1.05, head=-15); run_cycle("ren", f0, f0 + n - 1, -1.95, -0.75, head=-15)
-    FACE_PLAN.setdefault(f0, {}).update(aldric="smug", ren="determined")
+    FACE_PLAN.setdefault(f0, {}).update(aldric="comic:smug", ren="determined")
     aura("aldric", f0 + 1, f0 + n, seed=1, n=3, reach=0.08); aura("ren", f0 + 2, f0 + n, seed=2, n=3, reach=0.08)   # lightning coats the blades as they lock eyes
 shot("eye_lock", 10, S_lock, [(0, (5.2, 0.2, 1.2), (0, 0.2, 1.1), 30), (9, (4.6, 0.15, 1.18), (0, 0.15, 1.1), 30)],
      sounds=[("wind_soft", 0, -10), ("magic_shimmer", 2, -12)])
@@ -752,7 +752,7 @@ def S_clash(f0, n):
     set_pose("aldric", "wideHit", f0 + 7, ip="BACK"); set_pose("aldric", "wideFT", f0 + 10); set_pose("aldric", "guard", f0 + 21)
     set_pose("ren", "guard", f0); set_pose("ren", "wideWind", f0 + 4, ip="EXPO")
     set_pose("ren", "wideHit", f0 + 7, ip="BACK"); set_pose("ren", "wideFT", f0 + 10); set_pose("ren", "guard", f0 + 21)
-    FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="smug")
+    FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="comic:smug")
     star((0, 0, 1.25), f0 + 7, 7); burst((0, 0, 0.05), f0 + 7, n=12, size=0.14, spread=1.3, life=16, seed=7)
     aura("aldric", f0, f0 + 7, seed=3, n=3, reach=0.08); aura("ren", f0, f0 + 7, seed=4, n=3, reach=0.08)   # still coating the blades
     expand((0, 0.1, 1.15), f0 + 13, seed=6, flashes=4)  # right after the hit frames (7-12 are flash/ink/separators): the coating bursts out, modest
@@ -820,11 +820,11 @@ def S_ground(f0, n):
     place("aldric", f0 + 4, xy=(0, 1.8), z=0.14, fall=-90); set_pose("aldric", "stand", f0 + 4)
     place("aldric", f0 + 10, xy=(0, 1.8), z=0.5 * (0.14 + drop_of("sitUp")), fall=-50); set_pose("aldric", "elbows", f0 + 10, ip="BACK")
     place("aldric", f0 + 15, xy=(0, 1.8), z=drop_of("sitUp"), fall=0); idle("aldric", "sitUp", f0 + 15, n - 15, amt=1.6, every=10, seed=8)
-    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:fuming"
 shot("ald_ground", 38, S_ground, [(0, (1.4, -0.3, 1.2), (0, 1.8, 0.55), 35), (37, (1.1, 0.1, 1.05), (0, 1.8, 0.6), 35)], sounds=[("riser_fear", 0, -14)])
 def S_cheek(f0, n):   # royals script: "A tiny cut on his cheek."
     place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.0, every=10, seed=40)
-    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:fuming"
 shot("cheek_cut", 18, S_cheek, [(0, (0.6, 1.05, 0.95), (0.05, 1.8, 0.9), 55), (17, (0.55, 1.15, 0.95), (0.05, 1.8, 0.9), 58)],
      sounds=[("sword_shing", 0, -14)])
 def S_crowd(f0, n):   # royals script: "Nobody clapped." The gold class just stares; the camera drifts across them in silence
@@ -836,7 +836,7 @@ def S_calm(f0, n):
     place("ren", f0, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 5, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 18, xy=(0, -0.62))
     set_pose("ren", "wideUpFT", f0); set_pose("ren", "wideUpFT", f0 + 5); set_pose("ren", "lower", f0 + 18); idle("ren", "lower", f0 + 18, n - 18, amt=0.5, every=16, seed=9)
     place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.4, every=10, seed=10)
-    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown")
+    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="comic:fuming")
 shot("ren_calm", 38, S_calm, [(0, (-1.0, -2.6, 1.45), (0.05, -0.4, 1.2), 40), (37, (-0.9, -2.3, 1.45), (0.05, -0.4, 1.2), 40)],
      sounds=[("sword_shing", 12, -8)])
 def S_enough(f0, n):
@@ -851,7 +851,7 @@ def S_fury(f0, n):
     set_pose("aldric", "sitUp", f0 + 9); set_pose("aldric", "elbows", f0 + 15, ip="EXPO")
     place("aldric", f0 + 22, xy=(0, 1.8), ip="BACK"); set_pose("aldric", FISTS, f0 + 22, ip="BACK"); set_pose("aldric", FISTS, f0 + n - 1)
     tremble("aldric", f0, f0 + n, amp=0.008, seed=11); red_face(f0 + 4, f0 + 20)
-    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:fuming"
 shot("ald_fury", 40, S_fury, [(0, (0.35, -0.2, 0.95), (0, 1.8, 0.85), 50), (9, (0.35, -0.15, 0.95), (0, 1.8, 0.85), 50),
                               (22, (0.32, 0.1, 1.3), (0, 1.8, 1.32), 50), (39, (0.3, 0.35, 1.3), (0, 1.8, 1.32), 50)],
      impact=[(0, 2, "redInk")], sounds=[("riser_11", 0, 0), ("cannon_fire", 0, -6)])
@@ -859,7 +859,7 @@ def S_end(f0, n):
     place("ren", f0, xy=(0, -0.62)); idle("ren", "lower", f0, n, amt=0.5, every=16, seed=12)
     place("aldric", f0, xy=(0, 1.8)); set_pose("aldric", FISTS, f0); set_pose("aldric", FISTS, f0 + n - 1); tremble("aldric", f0, f0 + n, amp=0.006, seed=13)   # on his feet now, still shaking, staring at Ren
     place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=18, seed=14)
-    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown", judge="suspicious")
+    FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="comic:fuming", judge="suspicious")
 shot("end_wide", 96, S_end, [(0, (9, -7, 4.2), (0, 0.4, 0.5), 35), (95, (11.9, -9.2, 5.7), (0, 0.4, 0.5), 35)], sounds=[("wind_soft", 0, -8)])   # 96 frames (was 36): the slower voice needs ~2 s more on "He stared at me..."
 
 OFFS = [0]

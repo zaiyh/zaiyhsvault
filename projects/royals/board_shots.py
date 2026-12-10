@@ -133,20 +133,20 @@ SHOTS = [
 # per shot: the cast's face (or (pose, face)) in that set, "+key" adds someone (x, y, z, yaw, pose, face), "-key" hides
 # them (scripts/blender/royals_board.py). Faces follow the line; Ren's own face has crying and rage variants only.
 STAGING = {
-    1: {"ren": "thinking"}, 4: {"ren": ("reachForward", "surprised")}, 5: {"aldric": "smug", "headmaster": "stern"},
-    13: {"ren": ("walk", "neutralTalk")}, 14: {"ren": "deadpan"}, 15: {"aldric": "smug", "ren": "neutralTalk"},
-    16: {"aldric": ("reachForward", "cheeky")}, 17: {"aldric": ("pointSide", "smug"), "ren": "gloomy"},
+    1: {"ren": "thinking"}, 4: {"ren": ("reachForward", "surprised")}, 5: {"aldric": "comic:smug", "headmaster": "stern"},
+    13: {"ren": ("walk", "neutralTalk")}, 14: {"ren": "deadpan"}, 15: {"aldric": "comic:smug", "ren": "neutralTalk"},
+    16: {"aldric": ("reachForward", "cheeky")}, 17: {"aldric": ("pointSide", "comic:smug"), "ren": "gloomy"},
     18: {"ren": "gloomy"}, 19: {"ren": "gloomy", "mom": "sick"}, 21: {"mom": ("sitTalk", "touched"), "ren": "neutralTalk"},
     22: {"mom": ("sitTalk", "hopeful")}, 23: {"mom": "touched"}, 24: {"mom": ("sitTalk", "stern")},
-    25: {"ren": ("sitFloor", "deadpan"), "aldric": ("pointSide", "laugh")}, 33: {"ren": "determined", "aldric": "hollowShock"},
-    37: {"ren": "grin", "aldric": "fuming"}, 39: {"ren": ("pointUp", "triumphant")}, 40: {"ren": ("walk", "grin")},
-    41: {"mom": ("sit", "sick")}, 42: {"aldric": ("powerUp", "smug"), "-ren": None}, 43: {"mom": ("sitTalk", "sick"), "ren": "worried"},
+    25: {"ren": ("sitFloor", "deadpan"), "aldric": ("pointSide", "comic:proud")}, 33: {"ren": "determined", "aldric": "hollowShock"},
+    37: {"ren": "grin", "aldric": "comic:fuming"}, 39: {"ren": ("pointUp", "triumphant")}, 40: {"ren": ("walk", "grin")},
+    41: {"mom": ("sit", "sick")}, 42: {"aldric": ("powerUp", "comic:smug"), "-ren": None}, 43: {"mom": ("sitTalk", "sick"), "ren": "worried"},
     44: {"mom": ("sitTalk", "holdingTears")}, 45: {"-ren": None}, 46: {"-ren": None},
     47: {"lina": ("wave", "bigHappy"), "ren": "dotSmile"}, 48: {"lina": ("presentPlate", "dotSmile")}, 49: {"lina": "thinking"},
     50: {"lina": ("handOver", "grin"), "ren": "grin"}, 51: {"lina": "laugh", "ren": "cheeky"}, 52: {"lina": "laugh", "ren": "grin"},
     54: {"lina": ("reachForward", "surprised")}, 55: {"lina": ("reachForward", "starstruck"), "ren": ("pointSide", "excited")},
     56: {"lina": ("wave", "excited")}, 57: {"lina": ("handOver", "touched"), "ren": ("stand", "touched")}, 58: {"lina": "dotSmile", "ren": "relieved"},
-    59: {"-lina": None, "ren": "confused"}, 61: {"lina": "nervous"}, 62: {"ren": "shocked", "aldric": "smug"}, 64: {"lina": "terrified"},
+    59: {"-lina": None, "ren": "confused"}, 61: {"lina": "nervous"}, 62: {"ren": "shocked", "aldric": "comic:smug"}, 64: {"lina": "terrified"},
     65: {"lina": "laugh", "ren": "grin"}, 66: {"-lina": None}, 67: {"-lina": None},
     68: {"-headmaster": None, "-aldric": None, "+headmaster": (1.6, -3.0, 0.0, -30, "talkHands", "sternTalk"), "ren": "worried"},
     69: {"ren": "gloomy"}, 70: {"ren": "blank"}, 73: {"ren": "hopeful"},
@@ -171,7 +171,7 @@ MOODS = {
     "sad":   ("gloomy", "worried", "heartbroken", "holdingTears", "blank"),
     "fear":  ("terrified", "panicked", "worried", "nervous", "hollowShock"),
 }
-REST = {"aldric": {"_": "smug", "shock": "hollowShock", "fear": "terrified", "awe": "angryFrown"},
+REST = {"aldric": {"_": "comic:smug", "mock": "comic:proud", "shock": "hollowShock", "fear": "terrified", "awe": "comic:fuming"},
         "headmaster": {"_": "suspicious", "shock": "hollowShock", "fear": "terrified", "mock": "smug"}}
 MOOD = {1: "cold", 2: "proud", 3: "sad", 5: "cold", 6: "proud", 7: "sad", 8: "tense", 9: "tense", 10: "tense",
         12: "fear", 14: "cold", 15: "cold", 16: "mock", 17: "mock", 25: "mock", 33: "shock", 37: "shock", 38: "awe",
