@@ -26,7 +26,7 @@ SHOTS = [
     # 3 Ren
     ("My name is Ren.", "streets_ren", ""),
     ("I'm the only gray kid in the gold class.", "classroom_wide", ""),
-    ("Prince Aldric sits behind me.", "classroom_close", ""),
+    ("Prince Aldric sits behind me.", "classroom_side", ""),
     ("He copies my homework.", "classroom_back", STAGE + ": Aldric leaning over Ren's paper"),
     ("He calls me Gray Boy.", "classroom_close", "Aldric smug"),
     # 4 home
@@ -85,7 +85,7 @@ SHOTS = [
     ("I found one thing in the rubble.", "belltower_close", ""),
     ("A gold thread.", "belltower_clue", ""),
     ("The headmaster called it an accident.", "courtyard_close", STAGE + ": headmaster"),
-    ("By morning, the thread was gone from my pocket.", "classroom_close", ""),
+    ("By morning, the thread was gone from my pocket.", "classroom_side", ""),
     # 9 hiding
     ("So I stopped.", "classroom_wide", ""),
     ("No sparks. No duels.", "courtyard_corner", ""),
