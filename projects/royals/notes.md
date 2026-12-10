@@ -231,3 +231,4 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - New ElevenLabs take (Adam, Dominant/Firm, eleven v4) -> audio/narration_elevenlabs.mp3; v1 files kept as *_v1. Aligned 683/683, 256.6 s; sped up 1.5x with keep 0.255 (-4 dB first, no clipping), the last sentence at 1.2x (at 1.5x "light it" ran together). voice_check: no problems. Whisper hears every word (only spelling differences: Lena/Lina, Aldrich, 30, 10).
 - Crashes go 150 ms after the word they follow (make_sounds.on); the ring split cracks on "split".
 - 18:41 take (v3) replaces it: same checks pass, cleaner (noise 35 dB under the speech vs 31). Now audio/narration_elevenlabs.mp3; the 18:35 take is kept as *_v2.
+- zaiyh: "don't make it as fast": now speed_up_voice ... 1.35 0.27 0.3 1.15 (243 wpm, was 272; mix 2:51, under 3:00). Studio pace target in voice_check stays 270 but royals uses 243.
