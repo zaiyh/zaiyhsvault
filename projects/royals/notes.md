@@ -131,6 +131,21 @@ Cast update 2: Ren's hair = StudentGojoSatoruModel (spiky, black, lifted 0.15); 
 apron bib, blue neck bow, puffed sleeves, pleated gray skirt) and the McdonaldsNekoWorker face (assets/roblox/faces/lina_neko.png,
 white keyed out; one fixed face for all expressions). zaiyh dislikes the closed-eye smile (happyArcs): use it rarely.
 Hair fit checked front + side (cast_sheet CLOSE/SIDE): Dad -> Michi hair, gold_student_b -> Slay (Toji and Nobara hid faces).
+CAST APPROVED by zaiyh 2026-12-09 (sheets: royals_ren_lina.png, royals_fit_*.png).
+
+## Stage 4 next: sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
+Each new, Roblox-blocky, own palette and light; show a still of each with the cast. Plan with lab/world-old-souls.md.
+1. royals_courtyard: academy courtyard and castle front, white-and-gold banners (opening, the clash/fight).
+2. royals_classroom: tiered royal classroom, Ordinaries' gray benches at the back.
+3. royals_kitchen: academy kitchen / soup hall where Lina works (steam, pots).
+4. royals_roof: academy roof at sunset (Ren and Lina).
+5. royals_belltower: bell tower interior/top.
+6. royals_hut: Ren's family hut with half a roof, Mom (worn, poor; cold light).
+7. royals_streets: gray Ordinary streets (desaturated, overcast).
+8. royals_palace: palace hall / crystal room (crystal on a plinth, royal crest).
+9. royals_cityroad: royal city road (gold banners, crowd of gold students).
+Props (data, not engine work): crystal, Lina's blue ribbon, gold thread, Dad's ring, cake, royal crest, gray light.
+Engine work: none beyond the fight test's fire (done); per-expression faces for Ren/Lina only if zaiyh wants them.
 FOR THE REAL SCENE (zaiyh): this fight test is a rough. In the actual royals render, add much more background and detail
 everywhere: a fuller academy courtyard (props, stairs, statues, balconies with more watchers), more students with
 varied looks and reactions, richer lighting and set dressing, more FX detail.
