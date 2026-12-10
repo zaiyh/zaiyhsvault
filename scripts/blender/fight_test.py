@@ -407,10 +407,18 @@ def fire_tex(name, mode):
     L.new(shade, cr.inputs["Fac"])
     # shadows: dark red-brown strokes where the fine streaks dip, only away from the hot core (depth, like inked anime fire)
     dark = M("MULTIPLY", fine, 0.0)   # shadow strokes off (part of the grain zaiyh disliked)
+    # gloss (zaiyh, 2026-12-10: "a little bit more shiny, a more glossy look"): a thin near-white highlight streak running
+    # along one side of the body, like light on a glossy surface; it breathes with the broad noise and stays off the rim
+    side = M("MULTIPLY", M("SUBTRACT", sx.outputs["Y"], 0.5), 2.0) if mode == "ribbon" else M("MULTIPLY", sx.outputs["X"], 2.2)
+    band = M("SUBTRACT", 1.0, M("DIVIDE", M("ABSOLUTE", M("SUBTRACT", side, -0.42)), 0.16), clamp=True)
+    gloss = M("MULTIPLY", M("MULTIPLY", M("POWER", band, 2.0), M("ADD", 0.75, M("MULTIPLY", big, 0.5))),
+              M("MULTIPLY", M("SUBTRACT", 0.8, across), 3.0, clamp=True), clamp=True)
+    glc = N.new("ShaderNodeMix"); glc.data_type = "RGBA"; glc.inputs[7].default_value = (1.0, 0.97, 0.82, 1)
+    L.new(M("MULTIPLY", gloss, 0.85), glc.inputs[0]); L.new(cr.outputs["Color"], glc.inputs[6])
     mxc = N.new("ShaderNodeMix"); mxc.data_type = "RGBA"; mxc.inputs[7].default_value = (0.28, 0.03, 0.0, 1)
-    L.new(dark, mxc.inputs[0]); L.new(cr.outputs["Color"], mxc.inputs[6])
+    L.new(dark, mxc.inputs[0]); L.new(glc.outputs[2], mxc.inputs[6])
     em = N.new("ShaderNodeEmission"); L.new(mxc.outputs[2], em.inputs["Color"])
-    L.new(M("ADD", M("MULTIPLY", M("POWER", M("SUBTRACT", 1.0, shade), 3.0), 2.6), 0.9), em.inputs["Strength"])   # only the core crosses the bloom threshold (9 washed it all to cream under AgX)
+    L.new(M("ADD", M("ADD", M("MULTIPLY", M("POWER", M("SUBTRACT", 1.0, shade), 3.0), 2.6), 0.9), M("MULTIPLY", gloss, 2.4)), em.inputs["Strength"])   # the streak crosses the bloom threshold: it shines   # only the core crosses the bloom threshold (9 washed it all to cream under AgX)
     tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
     L.new(cr.outputs["Alpha"], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); return m
@@ -859,6 +867,7 @@ for s in SHOTS: OFFS.append(OFFS[-1] + s["n"])
 TOTAL = OFFS[-1]
 IDX = {s["id"]: i for i, s in enumerate(SHOTS)}
 CHECK = [OFFS[i] + int(s["n"] * 0.5) for i, s in enumerate(SHOTS)] + [OFFS[IDX["clash"]] + 8, OFFS[IDX["ren_hits"]] + 5]
+if os.environ.get("FT_FRAMES"): CHECK = [int(x) for x in os.environ["FT_FRAMES"].split(",")]   # stills of just these frames
 
 # ------------------------------------------------------------------ impact frames, applied to the written frame
 def focus_lines(w, h, seed):
