@@ -852,7 +852,7 @@ def S_end(f0, n):
     place("aldric", f0, xy=(0, 1.8)); set_pose("aldric", FISTS, f0); set_pose("aldric", FISTS, f0 + n - 1); tremble("aldric", f0, f0 + n, amp=0.006, seed=13)   # on his feet now, still shaking, staring at Ren
     place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=18, seed=14)
     FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown", judge="stern")
-shot("end_wide", 36, S_end, [(0, (9, -7, 4.2), (0, 0.4, 0.5), 35), (35, (10.5, -8.2, 5.0), (0, 0.4, 0.5), 35)], sounds=[("wind_soft", 0, -8)])
+shot("end_wide", 96, S_end, [(0, (9, -7, 4.2), (0, 0.4, 0.5), 35), (95, (11.9, -9.2, 5.7), (0, 0.4, 0.5), 35)], sounds=[("wind_soft", 0, -8)])   # 96 frames (was 36): the slower voice needs ~2 s more on "He stared at me..."
 
 OFFS = [0]
 for s in SHOTS: OFFS.append(OFFS[-1] + s["n"])
