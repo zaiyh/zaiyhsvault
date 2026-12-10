@@ -160,6 +160,9 @@ def image_for(view, cache, n=None):
     staged = os.path.join(ROOT, "out", "royals_board", f"{n:03d}.png") if n else ""
     if staged and os.path.exists(staged): return staged    # the shot staged in Blender (royals_board.py)
     if view.startswith("fight@"):
+        import glob   # the courtyard fight (fight_test.py FT_SET=royals): its nearest rendered frame wins over the rough test
+        fr = sorted(glob.glob(os.path.join(ROOT, "out", "fight_royals", "frames", "*.jpg")))
+        if fr: return min(fr, key=lambda p: abs(int(os.path.basename(p)[:4]) / 30 - float(view[6:])))
         t = view[6:]; out = os.path.join(cache, f"fight_{t}.png")
         if not os.path.exists(out):
             import imageio_ffmpeg; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-y", "-ss", t, "-i", os.path.join(ROOT, "out", "fight_test", "fight_test.mp4"),
