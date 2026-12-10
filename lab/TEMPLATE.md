@@ -42,7 +42,7 @@ generator `projects/pig-pet/make_story.py` at commit fb2e43c; start a new projec
 - **Close-ups never have another actor on the camera's line** and never sit in shade without a `FACEKEY`.
 - **Detailed hero props** (`birthdayCake` in objects.ts), story props placed clear of the set's own furniture, and
   anything tied to a prop vanishes with it.
-- **Sound**: 160 sounds: Warrior risers on the hype words, the user's pack for the edit, fetched story-world sounds on
+- **Sound**: 160 sounds: the user's pack for the edit (no risers, no transition sound: zaiyh 2026-12-10), fetched story-world sounds on
   every on-screen action (yips, oinks, chomps, howls, siren, hose), and a music bed zaiyh picks, 7 dB under the voice
   (pig-pet: `undertale-fallen_down_but_more_comforting.wav`). No `--lead`.
 - **The ending lands on the payoff** (never cut away from the punchline to loop).
@@ -74,9 +74,7 @@ narration), and the video ends within 5-8 s of the payoff or loops back to frame
   tighter push).
 
 ## Sound
-- A Warrior SFX riser (`sfx/warrior_risers`, each under 6 s) on the hook at gain 10 with a small camera shake on its
-  peak (`IMPACT(peak_frame, 0.3)`), then one on every hype moment (the rule breaks, the twist, the chase, the last
-  line), peaking on the cue word (lead = `peak_s` from `peaks.json`), each file used once if possible.
+- No risers (Warrior or synthesized) and no transition sound, anywhere (zaiyh, 2026-12-10: "I will not be using those no more").
 - Kid reactions where they fit: a "Yeah!" (`yeah_kid`) on wins, a soft "hi" (`whisper_hi`) on a greeting or a sheepish moment.
 - Pop-out punches on big reveals: a small shake (0.3-0.35) plus a pop on the word.
 - Mix as Mirror and Cars: no music unless zaiyh gives a track, bed 7 dB under the voice.
@@ -106,9 +104,8 @@ narration), and the video ends within 5-8 s of the payoff or loops back to frame
    imageio_ffmpeg binary on PATH as ffmpeg.exe) and `python scripts/pitch_voice.py projects/<name>/audio/narration_natural.wav
    projects/<name>/audio/narration.wav`. Liars-blue: 176.7 s -> 105.3 s, 257 wpm with a slower reveal (slow_section.py).
    (Cars used the old 1.12 / 0.18: 93.0 s -> 71.3 s, 206 wpm.)
-2. Sounds go in one block after the shots (see "re-cut" at the end of projects/cars/make_story.py): drop the old
-   synthesized risers (riser, riser_fear, riser_burst), `add_sfx("hook", ...)` with the Warrior risers by word,
-   `IMPACT(41, 0.3)` on the hook, `yeah_kid` gain -2/-3, `whisper_hi` gain 7 duck 9, `punch(shot, word, a, pop)` about
+2. Sounds go in one block after the shots (see "re-cut" at the end of projects/cars/make_story.py): no risers
+   and no transition sound, `yeah_kid` gain -2/-3, `whisper_hi` gain 7 duck 9, `punch(shot, word, a, pop)` about
    five times.
 3. `python projects/<name>/make_story.py && npx tsx scripts/build-video.ts projects/<name>`, then
    `npx tsx scripts/collide_check.ts projects/<name>/final.json --allow projects/<name>/touch_ok.json`.

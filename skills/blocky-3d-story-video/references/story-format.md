@@ -42,7 +42,7 @@ Count the script's words from 0, ignoring punctuation. `words.json` (from `align
 |---|---|
 | `cue` | index of the shot's first word. Or `cueSound: k` to start on the k-th entry of `soundWords` |
 | `sound` | `"hit"` or `"whoosh"`: a sound effect on the shot's first frame |
-| `sfx` | recorded sounds: a list of `{ "type", "word" or "at" (local frame), "dur": seconds or "shot" (makes it a looped background layer), "gain": dB, "lead": seconds }`. `lead` starts the sound that long before the named frame (risers). `type` is a file in `sfx/` (see the catalogue, section 7) |
+| `sfx` | recorded sounds: a list of `{ "type", "word" or "at" (local frame), "dur": seconds or "shot" (makes it a looped background layer), "gain": dB, "lead": seconds }`. `lead` starts the sound that long before the named frame. `type` is a file in `sfx/` (see the catalogue, section 7) |
 | `set`, `setParams` | a set id and optional overrides of its defaults (see the catalogue) |
 | `look`, `lookOverrides` | a look id; overrides replace whole top-level groups: `sky`, `fog`, `lights`, `post` |
 | `shadow` | where the sun's shadow box sits (`focus` x, y, z) and its half-width in studs. Default: 14 studs around the first actor. Use a larger `extent` for wide shots (40 to 90) |

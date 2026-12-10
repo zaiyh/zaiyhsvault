@@ -92,9 +92,7 @@ From gnomes (2026-12-07, final 69.0: measured 68.1, visual 71; lab/reports/gnome
 - **Arc 61:** gnomes ended as bright as it began (x1.02 vs target x0.74): grade the golden coda darker (exposure 0.9).
 
 From gnomes render 1 (zaiyh, 2026-12-07):
-- **zaiyh's Warrior risers go in every stage-6 plan** ("whatever happened to the risers I added?"): the hook (riser_05,
-  gain 10, frame 0) and every shocking or devastating moment, `lead` = peak_s from sfx/warrior_risers/peaks.json. Before a
-  silence, pick one with a short tail (riser_11: 0.2 s after its peak). Gnomes v1 had only riser_burst.
+- **No risers and no transition sound, ever** (zaiyh, 2026-12-10: "I will not be using those no more"). This replaces the old Warrior-riser lessons.
 - **Set furniture vs actors:** the kitchen's default chair (1.0, -5.3) went through Grandma at (1.5, -6.0) in three shots;
   spacing_check misses set pieces. Move furniture with setParams (`chairs`) and look at one still of every set's shots.
 - **Fair close-ups too tight to read the action** (horn, blow, lullaby, throw): frame the prop and who it acts on
@@ -283,8 +281,6 @@ From "mirror" (2026-12-04, FINAL = draft 14, approved by zaiyh: "keep this templ
   after key short lines, read 1.12x with pitch kept; it re-times words.json so nothing needs re-aligning). Split any
   two-sentence shot into two angles (a reaction close-up, an over-the-shoulder, a tighter push). Mirror went 63 s to
   50.8 s and 27 to 33 shots; zaiyh: "a lot more attractive and easier to watch".
-- **Hook riser loud enough to notice** (Warrior riser at gain 10 on frame 0) with a small shake on its peak
-  (`IMPACT(peak_frame, 0.3)`), then risers on every hype moment.
 - **No open sky or bare walls behind anyone indoors** (sky is fine in outdoor scenes, zaiyh). Rooms are built without a front wall: any camera looking toward +z needs
   a dressed wall (striped paper, skirting, framed pictures; see HALL_FRONT in projects/mirror/make_story.py), and
   mirrors and windows show it too. Check one still per shot for bare backgrounds before rendering.
@@ -311,9 +307,8 @@ From the user, "kings-taster" (2026-12-03):
   back, i.e. seat centre z = actor z - 0.55 + depth/2) and `sitFloor`. Legs point straight forward (no knees).
 
 From the user's sound pack (2026-11-21):
-- **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
-  whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
-  `riser_fear` before the disaster, `money` on money. They are added to the rain, fire and crowd layers, not instead of them.
+- **Use the user's labelled sounds in every video (not the risers or `transition`)**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
+  whooshes on whips, `money` on money. They are added to the rain, fire and crowd layers, not instead of them.
 
 From the user's frame-by-frame review and round 3 (2026-11-21, final 75.3: measured 83.5, visual 56):
 - **Faces must be alive in every shot** (the user). Nobody holds one expression: the speaker's mouth follows the words

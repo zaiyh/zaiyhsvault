@@ -161,7 +161,7 @@
   "kind": "oneshot",
   "seconds": 1.84,
   "what": "riser",
-  "where": "building up to a cut or a reveal"
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "riser_fear": {
   "title": "clip 7 of pack_1103",
@@ -170,7 +170,7 @@
   "kind": "oneshot",
   "seconds": 7.15,
   "what": "fear riser (long)",
-  "where": "dread building: the threat approaches, before the disaster"
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "whoosh_quick": {
   "title": "clip 8 of pack_1103",
@@ -251,7 +251,7 @@
   "kind": "oneshot",
   "seconds": 2.31,
   "what": "soft riser that starts slow and then bursts",
-  "where": "a build that ends in an impact or a big reveal"
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "pop_c": {
   "title": "clip 25 of pack_1103",
@@ -269,7 +269,7 @@
   "kind": "oneshot",
   "seconds": 0.77,
   "what": "transition sound",
-  "where": "transitions and cuts to a new place or time"
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "bike_bell": {
   "title": "bicycle-bell_04.wav",
@@ -396,7 +396,8 @@
   "source": "Warrior SFX, 'Top 15 Riser Sound Effect For Editing (2026)', https://youtu.be/nw5AytS8W5o",
   "permission": "Channel owner replied 'Yes Man! But Use Each One For Under 6 Seconds So The Copyright Risk Becomes Lower!' to 'are these sounds free to use?' (YouTube comment, ~May 2026; screenshot from zaiyh 2026-12-04). Informal permission, not a formal license.",
   "rule": "use each clip for under 6 seconds",
-  "files": "sfx/warrior_risers/riser_01..15.wav, cut from zaiyh's screen recording 2026-12-04"
+  "files": "sfx/warrior_risers/riser_01..15.wav, cut from zaiyh's screen recording 2026-12-04",
+  "where": "NOT USED (zaiyh 2026-12-10)"
  },
  "alarm_ring": {
   "title": "uncle.mp3",

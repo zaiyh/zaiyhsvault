@@ -142,9 +142,8 @@ All positions are in studs.
 | A recorded sound on an event | `"sfx": [{ "type": "pop", "word": 11 }]` on the shot (or `"at"`: local frame). The file is `sfx/pop.wav` |
 | A background layer for a shot | `"sfx": [{ "type": "rain_light", "dur": "shot", "gain": -9 }]`: looped for the shot, in step with the video's clock so it runs on unbroken across cuts |
 
-| A riser that ends on a cut | `"sfx": [{ "type": "riser", "at": 0, "lead": 1.84 }]` on the shot AFTER the build: `lead` starts the sound that many seconds early, so a riser as long as its lead peaks on the cut |
 
-**`sfx/usage.md` is the guide to the library**: every sound, its length, what it is and where the user wants it. The user's own pack: `pop_soft_in`, `pop_soft`, `pop_b`, `pop_c`, `bell_pop`, `click`, `whoosh_air`, `whoosh_quick`, `whoosh_short`, `riser` (1.84 s), `riser_burst` (2.31 s), `riser_fear` (7.15 s), `transition`, `camera_shutter`, `clock_tick`, `loading_soft`, `loading_anim`, `money`. Alternate the pops and the whooshes; never the same one twice running.
+**`sfx/usage.md` is the guide to the library**: every sound, its length, what it is and where the user wants it. The user's own pack: `pop_soft_in`, `pop_soft`, `pop_b`, `pop_c`, `bell_pop`, `click`, `whoosh_air`, `whoosh_quick`, `whoosh_short`, `camera_shutter`, `clock_tick`, `loading_soft`, `loading_anim`, `money`. Alternate the pops and the whooshes; never the same one twice running. Never use the risers (`riser`, `riser_burst`, `riser_fear`, `sfx/warrior_risers`) or `transition`: no risers and no transition sound (zaiyh, 2026-12-10: "I will not be using those no more").
 
 The hit and whoosh are synthesised. Recordings come from `scripts/sfx_fetch.py` (public-domain clips found through the Openverse API; each one is listed in `sfx/credits.json`). The library in `sfx/` is shared by all videos in the studio, so fetch a sound once. Useful set: `pop`, `drip`, `splash`, `thunder`, `hiss`, `rain_light`, `rain_heavy`, `fire`, `crowd_panic`, `crowd_cheer`. Default levels: events peak a little under the voice; layers sit 16 dB under it; `gain` shifts that in dB. Everything stops with the voice at the last spoken word.
 

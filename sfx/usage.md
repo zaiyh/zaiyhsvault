@@ -2,7 +2,7 @@
 
 Read this before placing sounds. The first table is the user's own pack with the user's own instructions; follow them.
 The second table is the public-domain set fetched for the story world (rain, fire, crowds). Use both: the pack gives the
-edit its punctuation (pops, whooshes, risers), the second gives the world its sound.
+edit its punctuation (pops, whooshes), the second gives the world its sound.
 
 ## The user's pack (their labels)
 | Sound | Length | What it is | Where to use it |
@@ -12,8 +12,8 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `loading_soft` | 1.03 s | soft loading sound | when something is loading, filling or getting ready |
 | `pop_soft_in` | 0.17 s | soft pop-in | a gentle appearance; a good default pop |
 | `camera_shutter` | 0.64 s | camera shutter | a snapshot, a freeze, a reveal held like a photo |
-| `riser` | 1.84 s | riser | building up to a cut or a reveal |
-| `riser_fear` | 7.15 s | fear riser (long) | dread building: the threat approaches, before the disaster |
+| `riser` | 1.84 s | riser | NOT USED (zaiyh 2026-12-10) |
+| `riser_fear` | 7.15 s | fear riser (long) | NOT USED (zaiyh 2026-12-10) |
 | `whoosh_quick` | 0.23 s | soft quick whoosh | small fast moves: a gesture, a quick pan, an object passing |
 | `clock_tick` | 2.98 s | ticking clock | time passing, waiting, a countdown |
 | `pop_soft` | 0.12 s | soft pop | small appearances and face changes |
@@ -22,9 +22,9 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 | `pop_b` | 0.76 s | pop | appearances; alternate with the other pops |
 | `click` | 0.19 s | click | a switch, a decision, a small precise action |
 | `whoosh_short` | 0.15 s | whoosh | camera whips and fast cuts; alternate with whoosh_air |
-| `riser_burst` | 2.31 s | soft riser that starts slow and then bursts | a build that ends in an impact or a big reveal |
+| `riser_burst` | 2.31 s | soft riser that starts slow and then bursts | NOT USED (zaiyh 2026-12-10) |
 | `pop_c` | 0.23 s | pop | appearances; alternate with the other pops |
-| `transition` | 0.77 s | transition sound | transitions and cuts to a new place or time |
+| `transition` | 0.77 s | transition sound | NOT USED (zaiyh 2026-12-10) |
 | `build_place` | 0.38 s | wooden thunk with a clack as the piece locks (a build being placed) | on the frame any build (wall, ramp, floor) appears; keep it quiet: gain -8 so it sits well under the voice |
 | `snore` | 1.1 s | a funny snore | zaiyh: the kid asleep at his computer at the very start; a quick one |
 | `yay` | 3.98 s | the "Yayyy" sound effect | zaiyh: the moment the hero wins and starts celebrating (final-circle: the fireworks) |
@@ -35,8 +35,7 @@ edit its punctuation (pops, whooshes, risers), the second gives the world its so
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.
 - **Whooshes** go on camera whips and fast moves, starting on the first frame of the move.
-- **Risers must END on the cut or the reveal.** Give the sound a `lead` equal to its length (in seconds) so it starts early and peaks on the frame you name.
-- **`transition`** goes on a hard change of place or time, on the first frame of the new shot.
+- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers` or `transition`**: no risers and no transition sound (zaiyh, 2026-12-10: "I will not be using those no more"). The files stay in the library but are not placed.
 - **`clock_tick`, `loading_soft`, `loading_anim`** run under waiting, counting or building moments; keep them a few dB down (`gain` -4).
 - Keep the rain, fire and crowd layers as they are; these sounds are added on top, never instead.
 
@@ -64,7 +63,7 @@ How to place them:
 | `engine_idle` | 20.0 s | single event | 120621 Car engine idle variations, 'turn it off', Blyth.wav |
 | `night_market` | 30.0 s | single event | Walking through the noisy food commercial street |
 | `crunch` | 1.2 s | single event | Crushed Can.wav |
-| `warrior_risers` |  s | single event |  |
+| `warrior_risers` |  s | single event | NOT USED (zaiyh 2026-12-10) |
 | `alarm_ring` | 2.5 s | single event | uncle.mp3 |
 | `horse_whinny` | 1.87 s | single event | Horse |
 | `horse_gallop` | 15.85 s | background layer (give it `dur`) | G38-02-Horse gallops In Out.wav |
