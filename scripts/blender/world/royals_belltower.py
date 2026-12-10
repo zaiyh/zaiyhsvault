@@ -96,7 +96,7 @@ W.light("belowL", "POINT", (BX, BY - 6, Z - 6), hexc("#ffb070"), 400, 1.0)
 
 if __name__ == "__main__":
     VIEWS = {"wide":   ((BX - 16.0, BY - 22.0, Z + 6.0), (BX, BY, Z + 3.5), 28, 0),
-             "inside": ((BX - 2.8, BY - 2.8, Z + 1.3), (BX + 0.6, BY + 1.0, Z + 1.9), 16, 0),
+             "inside": ((BX - 1.0, BY - 2.6, Z + 0.7), (BX + 1.0, BY + 1.2, Z + 1.3), 16, 0),
              "close":  ((LX + 0.3, LY - 1.9, Z + 1.3), (LX, LY, Z + 1.25), 40, 2.8),
              "clue":   ((MAIN[0] + 1.1, MAIN[1] - 1.2, MAIN[2] + 0.2), (MAIN[0] + 0.85, MAIN[1], MAIN[2] - 0.1), 40, 2.8)}
     base = os.path.splitext(OUT)[0]

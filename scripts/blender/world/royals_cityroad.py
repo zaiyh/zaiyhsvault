@@ -64,9 +64,9 @@ if "ren" in cast: r6.avatar("ren", cast["ren"], (REN[0], REN[1], 0.09), yaw=180,
 WH = (1, 1, 1)
 B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
 W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
-for k in range(30):                                                                              # his white light: small sparks rising off him
-    a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.4, 1.1)
-    B((0.04, 0.04, 0.04), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.4)), P("#ffffff", emit="#ffffff", strength=20), bevel=0)
+for k in range(18):                                                                              # his white light: small sparks rising off him
+    a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.7, 1.5)
+    B((0.018, 0.018, 0.018), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.6)), P("#ffffff", emit="#ffffff", strength=6), bevel=0)
 ppl = [("royal_guard", GX + s * 2.4, GY - 1.5, 0, "stand", "stern", rz(GY - 1.5) + 0.3) for s in (-1, 1)]
 ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k < 10 else (GX + 8 + (k - 10) * 2.4), GY - 0.4, 0, ("stand", "pointSide", "talkHands")[k % 3],
          ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]
@@ -74,7 +74,7 @@ RW.extras(cast, ppl, seed=99)
 
 if DARK:   # the whole city goes dark: every gold window and lamp out; only the crystal keeps burning
     for k_, m in RW._M.items():
-        if k_[1] in ("#ffc461",): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0
+        if k_[1] in ("#ffc461", "#ffb040", "#ffc050"): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0
     for o in list(scn.objects):
         if o.type == "LIGHT" and o.name.startswith(("lampL", "torchL")): o.data.energy = 0.0
 

@@ -21,6 +21,8 @@ scn = W.scene(); rng = random.Random(88)
 RW.CRACKED = True
 RW.build(look="day", academy_d="far", gray="far", city="far", road="far", snow=True)
 scn.objects["crystalL"].data.energy = 2500                      # the landmark light is for far views; inside, gentler
+_cm = RW._M.get(("#ffe9a8", "#ffe9a8", 14.0, 0.1, 0.0))                                     # and the crystal itself glows less up close, so it keeps its facets
+if _cm: _cm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.5
 
 PX, PY = RW.PALACE; ZF = RW.CITY_Z + 42 + 23.0                  # the crown's floor
 CX_, CY_, CZ = RW.CRYSTAL; RR = 9.0                              # room radius (inside the glass)
@@ -91,9 +93,9 @@ RW.extras(cast, [("royal_guard", SX - 1.8, SY + 0.2, 180, "stand", "stern", ZF +
 
 if __name__ == "__main__":
     VIEWS = {"wide":  ((SX + 0.4, SY - 0.2, ZF + 2.4), (PX, PY + 1.0, CZ - 0.5), 16, 0),
-             "touch": ((PX + 1.6, PY - 3.4, PLT + 1.4), (PX, PY - 0.9, PLT + 1.1), 30, 2.8),
-             "drain": ((PX + math.cos(R(22.5 + 270)) * 8.0, PY + math.sin(R(22.5 + 270)) * 8.0, ZF + 0.5), (PX, PY, ZF + 1.6), 22, 0),
-             "book":  ((BK[0] + 0.1, BK[1] - 1.0, ZF + 1.6), (BK[0], BK[1], ZF + 1.12), 40, 2.8)}
+             "touch": ((PX + 2.6, PY - 2.0, PLT + 1.3), (PX, PY - 1.0, PLT + 1.1), 28, 2.8),
+             "drain": ((PX + math.cos(R(202.5)) * 8.0, PY + math.sin(R(202.5)) * 8.0, ZF + 0.5), (PX, PY, ZF + 1.6), 22, 0),
+             "book":  ((BK[0] + 0.15, BK[1] - 0.55, ZF + 2.1), (BK[0], BK[1], ZF + 1.12), 40, 2.8)}
     base = os.path.splitext(OUT)[0]
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]

@@ -93,7 +93,8 @@ for sx in (-1, 1):
 CANDLE = (HX - 0.55, HY + 1.25, 0.7)
 C(0.04, 0.12, (CANDLE[0], CANDLE[1], CANDLE[2] + 0.06), P("#efe4c8"), verts=10)
 RW.cone(0.02, 0.06, (CANDLE[0], CANDLE[1], CANDLE[2] + 0.16), P("#ffd070", emit="#ffc050", strength=30), verts=6, rot_z=0)
-W.light("candle", "POINT", (CANDLE[0], CANDLE[1], CANDLE[2] + 0.3), hexc("#ffb050"), 30, 0.05)
+W.light("candle", "POINT", (CANDLE[0], CANDLE[1], CANDLE[2] + 0.3), hexc("#ffb050"), 120, 0.05)
+W.light("hutFill", "AREA", (HX, HY, H_ - 0.2), hexc("#ffb878"), 60, 3.0)                                   # warm bounce under the roof
 for k in range(2): C(0.08, 0.05, (HX - 0.75 + k * 0.25, HY + 1.05, 0.72), P("#b8b0a0"), verts=10)       # two chipped bowls
 B((0.5, 0.4, 0.5), (HX - 2.1, HY + 1.4, 0.3), IRON, bevel=0.02); C(0.06, 1.8, (HX - 2.1, HY + 1.5, 1.4), IRON, verts=8)   # tiny stove and pipe
 C(0.16, 0.25, (HX - 0.2, HY - 0.1, 0.18), P("#6a6a68", rough=0.4), verts=12); C(0.15, 0.02, (HX - 0.2, HY - 0.1, 0.29), PUDDLE, verts=12)   # bucket catching drips
@@ -107,7 +108,7 @@ for k in range(3): B((0.32, 0.01, 0.3), (HX + 0.4 + k * 0.38, hy1 - 0.08, 1.15 +
 
 # ------------------------------------------------------------------ the fire variant: flames, smoke, the crest on the gate, the cake in the mud, Mom's light rising
 if FIRE_V:
-    FA = P("#ff6a1a", emit="#ff8a20", strength=24); FB = P("#ffc040", emit="#ffd060", strength=36)
+    FA = P("#ff6a1a", emit="#ff8a20", strength=6); FB = P("#ffc040", emit="#ffd060", strength=9)
     for k in range(70):
         x = HX + rng.uniform(-W_ / 2 - 0.2, W_ / 2 + 0.2); y = HY + rng.uniform(-D_ / 2 - 0.2, D_ / 2 + 0.2); z = rng.uniform(0.2, H_ + 1.2)
         RW.cone(rng.uniform(0.2, 0.45), rng.uniform(0.7, 1.8), (x, y, z), FA if k % 3 else FB, verts=4, rot_z=rng.uniform(0, 90))
@@ -132,19 +133,19 @@ if FIRE_V:
 import r6
 cast = r6.load_cast(PROJ) if RW.PEOPLE else {}   # the storyboard stages its own cast
 if not FIRE_V:
-    if "mom" in cast: r6.avatar("mom", cast["mom"], (BEDX - 0.4, BEDY - 0.55, 0.05), yaw=200, pose="sit", face="worried", seat_h=0.46)
-    if "ren" in cast: r6.avatar("ren", cast["ren"], (HX + 0.2, HY + 0.3, 0.05), yaw=60, pose="stand", face="shocked")
-    W.light("moonFill", "AREA", (HX, HY - 0.6, H_ + 3.0), hexc("#7a90d0"), 140, 4.0)
+    if "mom" in cast: r6.avatar("mom", cast["mom"], (BEDX - 0.4, BEDY - 0.55, 0.05), yaw=-60, pose="sit", face="worried", seat_h=0.46)
+    if "ren" in cast: r6.avatar("ren", cast["ren"], (HX + 0.2, HY + 0.3, 0.05), yaw=115, pose="stand", face="shocked")
+    W.light("moonFill", "AREA", (HX, HY - 0.6, H_ + 3.0), hexc("#7a90d0"), 400, 4.0)
 else:
     if "ren" in cast: r6.avatar("ren", cast["ren"], (GATE[0] + 0.6, GATE[1] - 1.6, 0.0), yaw=200, pose="stand", face="heartbroken")
 RW.extras(cast, [("gray_student_b", HX - 9.5, FY - 2.6, 30, "stand", "worried"), ("gray_student_a", HX + 9.0, FY - 3.2, -30, "pointSide", "shocked")] if FIRE_V else [], seed=66)
 
 if __name__ == "__main__":
     VIEWS = {"wide":   ((HX + 4.2, FY - 9.0, 3.2), (HX - 0.6, HY + 0.4, 1.4), 20, 0),
-             "inside": ((HX - 1.4, HY - 1.4, H_ + 2.2), (BEDX - 0.2, BEDY - 0.2, 0.6), 18, 0),
-             "close":  ((BEDX - 1.9, BEDY - 2.0, 1.1), (BEDX - 0.4, BEDY - 0.55, 0.95), 38, 2.8),
+             "inside": ((HX + 2.3, HY - 1.7, 1.6), (HX + 0.5, HY + 0.6, 0.9), 16, 0),
+             "close":  ((HX + 0.6, HY - 1.6, 1.0), (BEDX - 0.4, BEDY - 0.55, 0.95), 32, 2.8),
              "gate":   ((GATE[0] - 1.8, GATE[1] - 3.2, 1.3), (GATE[0] + 0.3, GATE[1] + 0.8, 0.7), 26, 0)}
     base = os.path.splitext(OUT)[0] + ("_fire" if FIRE_V else "")
     for v in VIEW.split(","):
         p_, a_, l_, fs = VIEWS[v]
-        W.render(f"{base}_{v}.png", SCALE, W.camera(p_, a_, lens=l_, fstop=fs), samples=32, exposure=0.5 if not FIRE_V else 0.0, save_blend=False)
+        W.render(f"{base}_{v}.png", SCALE, W.camera(p_, a_, lens=l_, fstop=fs), samples=32, exposure=0.9 if not FIRE_V else 0.0, save_blend=False)

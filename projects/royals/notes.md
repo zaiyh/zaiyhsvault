@@ -172,6 +172,8 @@ storyboard.py MODULE as royals<Set> (e.g. royalsCourtyard); set ROYALS_PEOPLE=0 
 9. royals_cityroad (night; ROYALS_VARIANT=dark: every gold window out): ROYAL CITY arch, gold kings up the ramp, guards,
    gold students on the wall walk, Ren walking with white sparks and Lina's blue ribbon. Views wide, gate, front, high.
 
+Known open items after the overnight renders (2026-12-10): the palace `book` close-up shows its names twice (text floats off the page; fix or reframe at stage 5); the hut fire flames still go pale at their hottest; the bell tower `inside` view keeps Lina small. Sheets: out/blender/royals_<set>_sheet.jpg.
+
 ## Stage 4 plan (kept for reference): sets (to build, one world script each, named royals_*, listed in MODULE in storyboard.py)
 Each new, Roblox-blocky, own palette and light; show a still of each with the cast. Plan with lab/world-old-souls.md.
 zaiyh (2026-12-09): this is a longer video, so the sets must be VERY detailed, BIG and expanded, "like it's a whole world.
