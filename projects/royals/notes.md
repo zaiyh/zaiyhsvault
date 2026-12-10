@@ -61,3 +61,28 @@ VFX pass (2026-12-09, from the SyphoDev roblox-vfx skill, installed in ~/.claude
 done in Blender since the skill itself builds Roblox Studio kits): cel slash crescents born at full size (white core, Ren blue /
 Aldric gold rim, 4 frames), a dark beat before each flash, black separators between the clash's impact frames, and speed lines
 redrawn on 2s during the dash. The whole render takes about 2.5 min on the PC.
+Animation pass (2026-12-09, zaiyh's brief: Roblox look from the TikTok R6 fight "ten shadows vs regular", fight quality from the
+duel; same story and shots): every key now has its own easing (EXPO into strikes, BACK for follow-through and knockback, LINEAR
+for the dash), anticipation keys (crouch before the dash, windup hold, Ren's coil), follow-through poses after each swing,
+momentum carried across cuts (Aldric arrives still running, Ren's lunge travels, Aldric is thrown back tilting and the fall
+picks up that tilt, then a bounce and a short slide), a hit reaction (head snaps back), elbows-then-sit-up, and idle breathing
+in every held shot (heavier for Aldric when angry). One small camera shake per shot.
+Duel pass (2026-12-09, zaiyh re-sent the duel clip "Rudeus Greyrat vs Luke Greyrat", 15.7 s from "Begin!" to "Enough!"):
+its rhythm is quick cuts on the charge (feet push-off, a high tracking shot, 0.15 s face inserts), a leaping overhead attack
+that hangs, a held whiteout that fades over ~1 s into the aftermath, then long holds. Added: run_cycle() (a real run: legs
+and arms in opposition, hips drop at full stride so feet stay on the snow, bob and twist, ground covered), a "run_track"
+high tracking shot of both charging, "ald_shout" and "ren_stare" inserts, Aldric leaps into the clash, and zaiyh's rule that
+swings come WIDE from around (arm loads behind the right shoulder, body twists away, sweeps round; Ren's winning cut rises).
+Clash and hit cameras moved to a high 3/4 so the sweeps read. Faces: the R6 kit's "angryTalk" decal reads as laughing.
+Camera pass (2026-12-09, zaiyh): "lean" in set_pose was inverted (every forward lean leaned back, the run too); fixed, + = forward.
+Cuts inside a shot: a cam key with "cut" jumps (the key before it is CONSTANT), placed on impact frames so the flash hides it.
+Clash: off Ren's left shoulder looking up at Aldric leaping -> cut on contact to the high 3/4 -> cut to a side medium as they
+part. Decisive hit: off Ren's left as his blade loads -> cut on the hit to the wide, slow push-in toward Aldric. The shake
+follows the shot's own aim and stops before a cut. The sword lands tip first (+90 about x = blade down), 0.2 m into the
+snow, quivers and settles (zaiyh: blade to the ground).
+Lightning pass (2026-12-09, zaiyh's reference: the Roger vs Whitebeard Conqueror's Haki clash): the look before the clash is
+slow motion (ald_shout 12, ren_stare 16, new eye_lock two-shot 14; half-speed run, heads tipped up so eyes clear the hair).
+Ren's eyes glow red under his fringe, camera tight (95 mm) then zooms out. Lightning coats both blades (gold Aldric,
+red core + black streak Ren; hot core inside a fat glow, on 2s) through the eye lock and the clash; right after the hit
+frames it bursts out ~0.5 m (modest: Ren holds back) and the two colours twist round each other and fade. Effects must
+avoid clash frames 7-12 (white/ink/black/redInk/invert), which swallow them. Sounds: magic_shimmer, thunder at -14 dB.

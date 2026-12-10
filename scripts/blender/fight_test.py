@@ -100,24 +100,76 @@ P = {
     "sitUp":  {"hips": (-90, -90), "R": (-35, 10), "L": (45, -12), "lean": -22, "head": (-14, 0, 0), "floor": True},
     "run":    {"R": (-70, 10), "L": (40, -10), "lean": 24, "hips": (-40, 30)},
     "runB":   {"R": (-50, 10), "L": (-10, -10), "lean": 24, "hips": (30, -40)},
+    # anticipation / follow-through / reaction keys (2026-12-09 animation pass: the move between the poses)
+    "crouch":  {"R": (-40, 10), "L": (-25, -25), "lean": 30, "hips": (-50, 40), "drop": 0.2},
+    "slashFT": {"R": (10, 20), "L": (30, -30), "lean": 32, "hips": (-46, 38), "drop": 0.16, "head": (8, 0, 0)},
+    "swipeFT": {"R": (-60, 95), "L": (20, -40), "lean": 20, "hips": (-32, 26), "drop": 0.1, "head": (0, 0, 14)},
+    "coil":    {"R": (-30, 30), "L": (-40, -20), "lean": -6, "hips": (-30, 30), "drop": 0.12, "head": (-5, 0, 0)},
+    "lungeFT": {"R": (-80, 0), "L": (45, -25), "lean": 30, "hips": (-60, 45), "drop": 0.22},
+    "hitBack": {"R": (-110, 55), "L": (-150, -30), "lean": -30, "head": (35, 0, 8), "hips": (20, -25)},
+    "flail":   {"R": (-170, 30), "L": (-170, -30), "head": (20, 0, 0), "hips": (10, -15)},
+    "sprawl":  {"R": (-160, 60), "L": (-160, -60), "head": (10, 0, 0), "hips": (15, -20)},
+    "elbows":  {"R": (40, 15), "L": (40, -15), "lean": -10, "head": (-25, 0, 0), "hips": (-40, -40)},
+    "pre":     {"R": (-20, 8)},
+    # wide swings (zaiyh: the swing comes from around, not a plain Roblox chop): the sword arm, held out, sweeps round the
+    # shoulder (3rd value: turn about the vertical, - = his right/back, + = across to his left) while the whole body twists with it
+    "wideWind": {"R": (-95, -45, -120), "L": (-30, 20), "lean": -4, "hips": (-25, 20), "drop": 0.08, "head": (0, 0, -10)},
+    "wideHit":  {"R": (-85, -45, -10), "L": (10, -20), "lean": 18, "hips": (-40, 32), "drop": 0.14},
+    "wideFT":   {"R": (-75, -45, 95), "L": (25, -30), "lean": 24, "hips": (-45, 36), "drop": 0.16, "head": (0, 0, 10)},
+    "coilWide": {"R": (-35, -45, -115), "L": (-35, 25), "lean": 4, "hips": (-35, 30), "drop": 0.14, "head": (0, 0, -8)},
+    "wideUp":   {"R": (-95, -45, -5), "L": (30, -20), "lean": 26, "hips": (-55, 40), "drop": 0.2},
+    "wideUpFT": {"R": (-125, -45, 90), "L": (40, -25), "lean": 28, "hips": (-58, 42), "drop": 0.2, "head": (0, 0, 10)},
 }
+# Easing (Blender's own, set for the keys inserted next): "EXPO" accelerates INTO the next key (a strike),
+# "BACK" overshoots and settles out of it (follow-through, knockback), "LINEAR" for steady travel, "BEZIER" eases both ends.
+PREF = bpy.context.preferences.edit; IP0 = PREF.keyframe_new_interpolation_type
+import atexit; atexit.register(lambda: setattr(PREF, "keyframe_new_interpolation_type", IP0))
+def key(o, path, f, ip=None):
+    """a fresh key with its easing (a replaced key would keep its old one); every other key in the script stays BEZIER"""
+    try: o.keyframe_delete(path, frame=f)
+    except RuntimeError: pass
+    PREF.keyframe_new_interpolation_type = ip or "BEZIER"; o.keyframe_insert(path, frame=f); PREF.keyframe_new_interpolation_type = "BEZIER"
 HIPZ = None
-def set_pose(key, pose, f, root_extra=None):
-    pz = P[pose]; pv = PV[key]; global HIPZ
+def set_pose(key_, pose, f, root_extra=None, ip=None):
+    pz = P[pose] if isinstance(pose, str) else pose; pv = PV[key_]; global HIPZ
     for s in ("R", "L"):
-        rx, ry = pz.get(s, (0, 0)); o = pv["arm" + s]; o.rotation_euler = (rad(rx), rad(ry if s == "R" else ry), 0); o.keyframe_insert("rotation_euler", frame=f)
+        a_ = tuple(pz.get(s, (0, 0))) + (0,); o = pv["arm" + s]; o.rotation_euler = (rad(a_[0]), rad(a_[1]), rad(a_[2])); key(o, "rotation_euler", f, ip)
     hp = pz.get("hips", (0, 0))
     for i, s in enumerate(("R", "L")):
-        o = pv["hip" + s]; o.rotation_euler = (rad(hp[i]), 0, 0); o.keyframe_insert("rotation_euler", frame=f)
-    b = pv["body"]; b.rotation_euler = (rad(-pz.get("lean", 0)), 0, 0); b.keyframe_insert("rotation_euler", frame=f)
-    hx, hy, hz = pz.get("head", (0, 0, 0)); h = pv["headpivot"]; h.rotation_euler = (rad(hx), rad(hy), rad(hz)); h.keyframe_insert("rotation_euler", frame=f)
+        o = pv["hip" + s]; o.rotation_euler = (rad(hp[i]), 0, 0); key(o, "rotation_euler", f, ip)
+    b = pv["body"]; b.rotation_euler = (rad(pz.get("lean", 0)), 0, 0); key(b, "rotation_euler", f, ip)   # + lean = forward (the sign was inverted until 2026-12-09)
+    hx, hy, hz = pz.get("head", (0, 0, 0)); h = pv["headpivot"]; h.rotation_euler = (rad(hx), rad(hy), rad(hz)); key(h, "rotation_euler", f, ip)
 
-def place(key, f, xy=None, yaw=None, z=0.0, fall=0.0):
+def place(who, f, xy=None, yaw=None, z=0.0, fall=0.0, ip=None):
     """the whole body: position, facing, height (crouch / floor) and a fall about the feet (deg, - = backwards)"""
-    r = ACT[key]; base = {"ren": (REN, 180), "aldric": (ALD, 0), "judge": (JUDGE, 90)}[key]
+    r = ACT[who]; base = {"ren": (REN, 180), "aldric": (ALD, 0), "judge": (JUDGE, 90)}[who]
     x, y = xy if xy is not None else base[0]; yw = base[1] if yaw is None else yaw
     r.location = (x, y, z); r.rotation_euler = (rad(fall), 0, rad(yw))
-    r.keyframe_insert("location", frame=f); r.keyframe_insert("rotation_euler", frame=f)
+    key(r, "location", f, ip); key(r, "rotation_euler", f, ip)
+
+def idle(key, pose, f0, n, amt=1.0, every=14, seed=0):
+    """a held pose that breathes: lean, arms and head drift a little (nobody stands frozen in a held shot)"""
+    base = P[pose]; r = random.Random(seed)
+    for k, f in enumerate(range(f0, f0 + n + every, every)):
+        s = amt * (1 if k % 2 else -1); d = dict(base)
+        d["lean"] = base.get("lean", 0) + 2.0 * s
+        for side, amp in (("R", 3), ("L", -2)):
+            a_ = list(base.get(side, (0, 0))); a_[0] += amp * s; d[side] = tuple(a_)
+        hx, hy, hz = base.get("head", (0, 0, 0)); d["head"] = (hx + 1.5 * s, hy, hz + r.uniform(-3, 3) * amt)
+        set_pose(key, d, f)
+
+YAW0 = {"ren": 180, "aldric": 0, "judge": 90}
+def run_cycle(who, f0, f1, y0, y1, step=5, x=0.0, head=10):   # head: pitch; close-ups pass a negative one so the face (eyes) clears the hair
+    """a real run, keyed every frame: legs and the free arm swing in opposition, the sword arm pumps back, the body leans,
+    twists with the stride and bobs (hips drop at full stride so the feet stay on the snow), and the root covers the ground"""
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / max(1, f1 - f0); ph = math.pi * (f - f0) / step; s = math.sin(ph); a = 42 * s
+        set_pose(who, {"hips": (-a, a), "L": (-62 * s - 10, -10), "R": (40 * s + 15, 12),
+                       "lean": 24 + 3 * abs(math.cos(ph)), "head": (head, 0, -4 * s)}, f)   # head tips up to look ahead over the forward lean
+        z = -2 * U * (1 - math.cos(math.radians(a))) + 0.03 * abs(math.cos(ph))
+        place(who, f, xy=(x, y0 + (y1 - y0) * t), yaw=YAW0[who] + 6 * s, z=z)
+def contacts(f0, f1, step=5):   # the frames a foot strikes the snow (full stride)
+    return [f for f in range(f0, f1 + 1) if (f - f0) % step == step // 2]
 
 def drop_of(pose):
     pz = P[pose]
@@ -179,20 +231,107 @@ def slash(center, f, rim, tilt=35, r=1.0, life=4):
         for fr, hid in ((f - 1, True), (f, False), (f + life, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
 REN_RIM, ALD_RIM = (0.25, 0.55, 1.0), (1.0, 0.62, 0.08)
 
+# ------------------------------------------------------------------ sword auras (zaiyh): Aldric's blade crackles gold, Ren's black and
+# red like Conqueror's Haki (zaiyh's reference: Roger vs Whitebeard): each bolt is a hot near-white core inside a fat glow, jagging
+# along the blade then leaping off it into the air with a branch; Ren's carry a black streak beside them. Redrawn on 2s (anime_cel).
+# Kept small: Ren is holding back.
+M_GOLD = W.mat("boltGold", (1.0, 0.95, 0.7), emit=(1.0, 0.92, 0.6), strength=30.0)
+M_GOLDGLOW = W.mat("boltGoldGlow", (1.0, 0.7, 0.1), emit=(1.0, 0.62, 0.08), strength=7.0)
+M_RED = W.mat("boltRed", (1.0, 0.6, 0.65), emit=(1.0, 0.55, 0.6), strength=30.0)
+M_REDGLOW = W.mat("boltRedGlow", (1.0, 0.05, 0.1), emit=(1.0, 0.04, 0.08), strength=8.0)
+M_BLACK = W.mat("boltBlack", (0.01, 0.01, 0.012), rough=1.0)
+AURA = {}
+for k in ("ren", "aldric"):   # bolts hang off an empty under the sword, so the per-shot sword show/hide (direct children only) leaves them alone
+    AURA[k] = bpy.data.objects.new(f"aura_{k}", None); scn.collection.objects.link(AURA[k]); AURA[k].parent = SWORD[k]
+def tube(pts, r, mat, parent=None):
+    cu = bpy.data.curves.new("bolt", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 1
+    sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+    for p, q in zip(sp.points, pts): p.co = (q[0], q[1], q[2], 1)
+    o = bpy.data.objects.new("bolt", cu); scn.collection.objects.link(o); o.data.materials.append(mat)
+    if parent: o.parent = parent
+    FX.append(o); return o
+def flash_for(o, f, n=2):
+    for fr, hid in ((f - 1, True), (f, False), (f + n, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
+def blade_bolt(r, reach=0.3):
+    """a jagged bolt: starts on the blade (local -y), runs along it a little, then leaps off into the air; returns (main, branch)"""
+    y = r.uniform(-0.95, -0.2); pts = [(0, y, r.uniform(-0.03, 0.03))]
+    out = V((r.uniform(-1, 1), r.uniform(-0.4, 0.4), r.choice((-1, 1)) * r.uniform(0.5, 1))).normalized()
+    for k in range(1, 8):
+        t = k / 7; p = V(pts[-1]) + V((0, r.uniform(-0.06, 0.02) * (1 - t), 0)) + out * reach * t / 3.5
+        p += V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.035   # the zigzag
+        pts.append(tuple(p))
+    j = r.randint(2, 4); d = V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))).normalized() * reach * 0.12
+    br = [pts[j]] + [tuple(V(pts[j]) + d * i + V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.02) for i in (1, 2, 3)]
+    return pts, br
+def bolt(pts, who, parent=None, f=0, s=1.0):
+    """one bolt as core + glow (+ black streak beside it for Ren), shown for 2 frames from f"""
+    core, glow = (M_RED, M_REDGLOW) if who == "ren" else (M_GOLD, M_GOLDGLOW)
+    flash_for(tube(pts, 0.005 * s, core, parent), f); flash_for(tube(pts, 0.016 * s, glow, parent), f)
+    if who == "ren": flash_for(tube([(x + 0.018, y, z - 0.012) for x, y, z in pts], 0.006 * s, M_BLACK, parent), f)
+def aura(who, f0, f1, seed=0, n=2, reach=0.3):
+    """crackle on the sword from f0 to f1: gold for Aldric, black and red for Ren"""
+    r = random.Random(seed)
+    for f in range(f0, f1, 2):
+        for _ in range(n):
+            main, br = blade_bolt(r, reach); bolt(main, who, AURA[who], f, 1.7); bolt(br, who, AURA[who], f, 1.2)   # thick enough to read in wides
+def expand(center, f, seed=0, flashes=3, r0=0.25, r1=0.5):
+    """zaiyh: the swords hit, then the coating lightning bursts outward from the contact point, gold and black-red, and
+    dies; modest (r1 = 0.5 m) because Ren is not using his full strength"""
+    r = random.Random(seed); c = V(center)
+    for k in range(flashes):
+        reach = r0 + (r1 - r0) * k / max(1, flashes - 1)
+        for i in range(6):
+            d = V((r.uniform(-1, 1), r.uniform(-0.5, 0.5), r.uniform(-0.6, 1))).normalized(); pts = [tuple(c)]
+            for s in range(1, 7):
+                pts.append(tuple(c + d * reach * s / 6 + V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.04))
+            bolt(pts, ("aldric", "ren")[i % 2], None, f + 2 * k, 1.3 - 0.25 * k)
+def eye_glow(who, f0, f1):
+    """Conqueror's-Haki red eyes: a hot red dot plus a soft red halo over each eye, on the head mesh, from f0 to f1"""
+    hd = next(c for c in PV[who]["headpivot"].children if c.type == "MESH" and c.name.startswith("head"))
+    bb = [V(v) for v in hd.bound_box]; lo = V((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
+    hi = V((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb))); sz = hi - lo; mid = (lo + hi) / 2
+    hot = W.mat("eyeHot", (1.0, 0.35, 0.35), emit=(1.0, 0.25, 0.25), strength=40.0)
+    halo = W.mat("eyeHalo", (1.0, 0.0, 0.05), emit=(1.0, 0.02, 0.06), strength=6.0)
+    for s in (-1, 1):   # Ren's fringe hides his eyes, so they glow just under it; spacing tuned on the close-up frame
+        at = (mid.x + s * 0.12 * sz.x, lo.y + 0.05 * sz.y, mid.z + 0.08 * sz.z)
+        for m, rr in ((hot, 0.07), (halo, 0.16)):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=rr * sz.x, segments=12, ring_count=6, location=at)
+            o = bpy.context.object; o.scale = (1, 0.25, 0.7); o.data.materials.append(m); o.parent = hd
+            for fr, hid in ((0, True), (f0, False), (f1, True)): o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr)
+def spiral(center, f, life=12, seed=0):
+    """at the clash the two auras meet: a gold strand and a black-red strand twist round each other and rise, small"""
+    r = random.Random(seed); cx, cy, cz = center
+    for k, fr in enumerate(range(f, f + life, 2)):
+        grow = 0.6 + 0.4 * k / max(1, life // 2)
+        for strand, who in enumerate(("aldric", "ren")):
+            ph = k * 0.9 + strand * math.pi; pts = []
+            for i in range(14):
+                t = i / 13; a = ph + t * math.pi * 3
+                rad_ = (0.08 + 0.22 * t) * grow
+                pts.append((cx + rad_ * math.cos(a) + r.uniform(-0.02, 0.02), cy + rad_ * math.sin(a) + r.uniform(-0.02, 0.02), cz - 0.2 + 0.55 * t * grow))
+            bolt(pts, who, None, fr, 1.2)
+
 # ------------------------------------------------------------------ camera
 cam = bpy.data.cameras.new("cam"); CO = bpy.data.objects.new("cam", cam); scn.collection.objects.link(CO); scn.camera = CO
 AIM = bpy.data.objects.new("aim", None); scn.collection.objects.link(AIM)
 tr = CO.constraints.new("TRACK_TO"); tr.target = AIM; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
 cam.dof.use_dof = True; cam.dof.focus_object = AIM; cam.dof.aperture_fstop = 2.8
-def cam_key(f, pos, aim, lens=35):
+def cam_key(f, pos, aim, lens=35, ip=None):
+    """ip="CONSTANT" holds this framing until the next key: a cut inside a shot (no blur across it)"""
     CO.location = pos; AIM.location = aim; cam.lens = lens
-    CO.keyframe_insert("location", frame=f); AIM.keyframe_insert("location", frame=f); cam.keyframe_insert("lens", frame=f)
+    key(CO, "location", f, ip); key(AIM, "location", f, ip); key(cam, "lens", f, ip)
+def cams_with_cuts(f0, cams):
+    """cam keys (frame, pos, aim, lens[, "cut"]): a "cut" key jumps to the new framing (the key before it holds)"""
+    for i, c in enumerate(cams):
+        nxt_cut = i + 1 < len(cams) and len(cams[i + 1]) > 4 and cams[i + 1][4] == "cut"
+        cam_key(f0 + c[0], c[1], c[2], c[3], ip="CONSTANT" if nxt_cut else None)
 def shake(f0, f1, amp=0.06, seed=3):
-    """an impact shake: the aim jumps side to side and settles (amp in metres at the aim)"""
-    r = random.Random(seed); base = V(AIM.location)
+    """an impact shake: the aim jumps side to side and settles (amp in metres at the aim), around the shot's own aim at each frame"""
+    r = random.Random(seed); base = {}
+    for f in range(f0, f1): scn.frame_set(f); base[f] = V(AIM.location)
     for f in range(f0, f1):
         k = (f - f0); a_ = amp * (0.74 ** k) * (1 if k % 2 == 0 else -1)
-        AIM.location = base + V((a_ * r.uniform(0.6, 1), a_ * r.uniform(-0.3, 0.3), a_ * r.uniform(0.4, 1))); AIM.keyframe_insert("location", frame=f)
+        AIM.location = base[f] + V((a_ * r.uniform(0.6, 1), a_ * r.uniform(-0.3, 0.3), a_ * r.uniform(0.4, 1))); key(AIM, "location", f)
 
 # ------------------------------------------------------------------ the shots (frames are local; cam keys: (frame, pos, aim, lens))
 H = 1.3   # head height in metres
@@ -203,52 +342,114 @@ def shot(id, n, setup, cams, impact=(), sounds=(), blur=True, fx=None):
     SHOTS.append(dict(id=id, n=n, setup=setup, cams=cams, impact=list(impact), sounds=list(sounds), blur=blur, fx=fx))
 
 def S_close_ald(f0, n):
-    place("aldric", f0); set_pose("aldric", "guard", f0); FACE_PLAN.setdefault(f0, {})["aldric"] = "smug"; FACE_PLAN.setdefault(f0 + 14, {})["aldric"] = "angryFrown"
+    place("aldric", f0); idle("aldric", "guard", f0, n, seed=1); FACE_PLAN.setdefault(f0, {})["aldric"] = "smug"; FACE_PLAN.setdefault(f0 + 14, {})["aldric"] = "angryFrown"
 shot("ald_close", 26, S_close_ald, [(0, (0.35, 0.6, 1.36), ald_h(0.02), 50), (25, (0.3, 0.95, 1.35), ald_h(0.02), 50)],
      sounds=[("riser_05", 25, 0)])
 def S_close_ren(f0, n):
-    place("ren", f0); set_pose("ren", "guard", f0); FACE_PLAN.setdefault(f0, {})["ren"] = "deadpan"
+    place("ren", f0); idle("ren", "guard", f0, n, amt=0.6, seed=2); FACE_PLAN.setdefault(f0, {})["ren"] = "deadpan"
 shot("ren_close", 26, S_close_ren, [(0, (-0.35, -0.6, 1.36), ren_h(0.02), 50), (25, (-0.3, -0.95, 1.35), ren_h(0.02), 50)],
      sounds=[("sword_shing", 2, -6)])
 shot("sky", 16, lambda f0, n: None, [(0, (0, -6, 1.2), (0, 20, 9), 30), (15, (0, -6, 1.2), (0, 20, 10), 30)], sounds=[("wind_soft", 0, -10)])
 def S_standoff(f0, n):
-    for k in ("ren", "aldric"): place(k, f0); set_pose(k, "guard", f0)
-    place("judge", f0); set_pose("judge", "stand", f0)
+    for i, k in enumerate(("ren", "aldric")): place(k, f0); idle(k, "guard", f0 + 3 * i, n, amt=0.6, every=18, seed=3 + i)   # tension from stillness, not frozen
+    place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=20, seed=5)
     FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown", judge="stern")
 shot("standoff", 72, S_standoff, [(0, (17, 0, 2.6), (0, 0, 0.7), 40), (71, (15, 0, 2.4), (0, 0, 0.7), 40)], sounds=[("wind_soft", 0, -8)])
 def S_begin(f0, n):
-    place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "stand", f0 + 2); set_pose("judge", "begin", f0 + 5)
+    place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "pre", f0 + 2, ip="BACK"); set_pose("judge", "begin", f0 + 5)   # small dip, then the arm snaps up and settles
     FACE_PLAN.setdefault(f0, {})["judge"] = "sternTalk"
 shot("begin", 18, S_begin, [(0, (-3.3, 1.7, 1.35), (-5, 0, 1.45), 40), (17, (-3.5, 1.5, 1.35), (-5, 0, 1.5), 40)],
      sounds=[("bell_pop", 4, -2), ("riser_11", 17, -2)])
 def S_dash(f0, n):
-    place("aldric", f0, xy=(0, 4.6)); place("aldric", f0 + n - 1, xy=(0, 1.2))
-    for k in range(0, n, 4): set_pose("aldric", "run" if (k // 4) % 2 == 0 else "runB", f0 + k)
+    # the duel's push-off: a low crouch held 3 frames, a spray of snow, then a real run away from the low camera
+    set_pose("aldric", "crouch", f0); set_pose("aldric", "crouch", f0 + 2, ip="EXPO")
+    place("aldric", f0, xy=(0, 4.6), z=drop_of("crouch")); place("aldric", f0 + 2, xy=(0, 4.6), z=drop_of("crouch"))
+    run_cycle("aldric", f0 + 3, f0 + n - 1, 4.6, 2.6)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
-    for k in range(0, n, 4): burst((0, 4.6 - 3.4 * k / n, 0.05), f0 + k + 1, n=4, size=0.1, spread=0.5, life=10, seed=k)
-shot("dash", 20, S_dash, [(0, (0.6, 7.2, 0.22), (0, 3.5, 0.35), 24), (19, (0.6, 3.6, 0.22), (0, 0.5, 0.45), 24)],
+    for f in contacts(f0 + 3, f0 + n - 1): burst((0, 4.6 - 2.0 * (f - f0 - 3) / (n - 4), 0.05), f, n=4, size=0.1, spread=0.5, life=10, seed=f)
+    burst((0, 4.6, 0.05), f0 + 3, n=7, size=0.08, spread=1.1, life=10, up=0.4, seed=21)   # kept small: a big spray filled the low camera
+shot("dash", 20, S_dash, [(0, (0.6, 7.2, 0.22), (0, 3.5, 0.35), 24), (19, (0.6, 5.4, 0.22), (0, 1.6, 0.45), 24)],
      impact=[(0, 20, "lines")], sounds=[("whoosh_air", 0, 0), ("riser_burst", 20, 0)])
+# the duel's high tracking shot (1.9-2.8 s there): over Aldric's shoulder as both charge in, snow kicked at every stride
+def S_track(f0, n):
+    run_cycle("aldric", f0, f0 + n - 1, 3.6, 1.3); run_cycle("ren", f0, f0 + n - 1, -3.2, -0.75)
+    for f in contacts(f0, f0 + n - 1):
+        t = (f - f0) / (n - 1)
+        burst((0, 3.6 - 2.3 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f); burst((0, -3.2 + 2.45 * t, 0.05), f, n=3, size=0.09, spread=0.4, life=9, seed=f + 50)
+    FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="determined")
+shot("run_track", 18, S_track, [(0, (1.7, 6.3, 2.9), (0, 1.8, 0.45), 30), (17, (1.7, 4.0, 2.9), (0, -0.5, 0.45), 30)],
+     sounds=[("whoosh_air", 0, -8)])
+# the duel's split-second face inserts right before the clash (2.9-3.5 s there): the attacker shouting, the other one calm
+# zaiyh: the look before the clash has to read, so it is drawn out in slow motion (half-speed run, stride every 10 frames):
+# Aldric's face, Ren's face, then both in one frame closing in, eyes locked, before the clash snaps back to full speed
+def S_shout(f0, n):
+    run_cycle("aldric", f0, f0 + n - 1, 1.5, 1.38, step=10, head=-22)
+    FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"   # the kit's angryTalk decal reads as laughing
+shot("ald_shout", 12, S_shout, [(0, (0.25, -0.05, 1.0), (0, 1.47, 1.15), 40), (11, (0.22, -0.1, 1.0), (0, 1.37, 1.15), 42)],   # head and shoulders, ~1.5 m off
+     impact=[(0, 12, "lines")], sounds=[("whoosh_quick", 0, -6)])
+def S_stare(f0, n):
+    run_cycle("ren", f0, f0 + n - 1, -1.0, -0.88, step=10, head=-22);FACE_PLAN.setdefault(f0, {})["ren"] = "determined"
+    eye_glow("ren", f0, f0 + n)
+# zaiyh: tight on his eyes as they glow red, then zoom out to head and shoulders
+shot("ren_stare", 16, S_stare, [(0, (-0.25, 0.55, 1.0), (0, -0.98, 1.22), 95), (5, (-0.25, 0.55, 1.0), (0, -0.96, 1.22), 95),
+                                (15, (-0.22, 0.6, 1.0), (0, -0.88, 1.15), 40)], sounds=[("magic_shimmer", 0, -10)])
+def S_lock(f0, n):
+    run_cycle("aldric", f0, f0 + n - 1, 1.3, 1.1, step=10, head=-15); run_cycle("ren", f0, f0 + n - 1, -0.88, -0.75, step=10, head=-15)
+    FACE_PLAN.setdefault(f0, {}).update(aldric="angryFrown", ren="determined")
+    aura("aldric", f0 + 2, f0 + n, seed=1, n=3, reach=0.08); aura("ren", f0 + 4, f0 + n, seed=2, n=3, reach=0.08)   # lightning coats the blades as they lock eyes
+shot("eye_lock", 14, S_lock, [(0, (3.7, 0.2, 1.2), (0, 0.2, 1.1), 30), (13, (3.3, 0.2, 1.18), (0, 0.2, 1.1), 30)],
+     sounds=[("wind_soft", 0, -10), ("magic_shimmer", 2, -12)])
 def S_clash(f0, n):
-    place("ren", f0, xy=(0, -0.62)); place("aldric", f0, xy=(0, 0.62))
-    set_pose("ren", "guard", f0); set_pose("ren", "swipeA", f0 + 3); set_pose("ren", "swipeB", f0 + 7)
-    set_pose("aldric", "guard", f0); set_pose("aldric", "windup", f0 + 3); set_pose("aldric", "slash", f0 + 7)
+    # Aldric carries the dash in (still moving at 1.05), winds up while closing, the slash accelerates into contact (frame 7);
+    # both blades bounce off: follow-through, then each is shoved back and settles into guard
+    # as in the duel, the attacker leaps in with the sword overhead, hangs a moment, and drops into the strike
+    # both swing WIDE: the arm loads out behind the right shoulder with the body twisted away (-30), then the body unwinds
+    # and the blade sweeps round to meet the other one in the middle, and carries on across to the left (follow-through)
+    place("aldric", f0, xy=(0, 1.05)); place("aldric", f0 + 3, xy=(0, 0.85), z=0.35, yaw=-30, ip="EXPO")
+    place("aldric", f0 + 7, xy=(0, 0.62), z=drop_of("wideHit"), yaw=15, ip="BACK"); place("aldric", f0 + 12, xy=(0, 0.72), z=drop_of("wideFT"), yaw=30)
+    place("aldric", f0 + 16, xy=(0, 0.85), yaw=20); place("aldric", f0 + 22, xy=(0, 0.85), yaw=0)
+    place("ren", f0, xy=(0, -0.75)); place("ren", f0 + 4, xy=(0, -0.68), z=drop_of("wideWind"), yaw=150, ip="EXPO")
+    place("ren", f0 + 7, xy=(0, -0.62), z=drop_of("wideHit"), yaw=195, ip="BACK"); place("ren", f0 + 12, xy=(0, -0.7), z=drop_of("wideFT"), yaw=210)
+    place("ren", f0 + 16, xy=(0, -0.8), yaw=200); place("ren", f0 + 22, xy=(0, -0.8), yaw=180)
+    set_pose("aldric", "run", f0); set_pose("aldric", "wideWind", f0 + 3); set_pose("aldric", "wideWind", f0 + 5, ip="EXPO")
+    set_pose("aldric", "wideHit", f0 + 7, ip="BACK"); set_pose("aldric", "wideFT", f0 + 10); set_pose("aldric", "guard", f0 + 21)
+    set_pose("ren", "guard", f0); set_pose("ren", "wideWind", f0 + 4, ip="EXPO")
+    set_pose("ren", "wideHit", f0 + 7, ip="BACK"); set_pose("ren", "wideFT", f0 + 10); set_pose("ren", "guard", f0 + 21)
     FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="angryFrown")
     star((0, 0, 1.25), f0 + 7, 7); burst((0, 0, 0.05), f0 + 7, n=12, size=0.14, spread=1.3, life=16, seed=7)
-    slash((0.05, -0.15, 1.2), f0 + 7, REN_RIM, tilt=40, r=0.9); slash((0.08, 0.15, 1.25), f0 + 7, ALD_RIM, tilt=-40, r=1.0)
+    aura("aldric", f0, f0 + 7, seed=3, n=3, reach=0.08); aura("ren", f0, f0 + 7, seed=4, n=3, reach=0.08)   # still coating the blades
+    expand((0, 0.1, 1.15), f0 + 13, seed=6, flashes=4)  # right after the hit frames (7-12 are flash/ink/separators): the coating bursts out, modest
+    spiral((0, 0.1, 1.1), f0 + 15, life=10, seed=5)     # and gold and black-red twist round each other and fade, small
+    slash((0.05, -0.15, 1.05), f0 + 7, REN_RIM, tilt=75, r=0.9); slash((0.08, 0.15, 1.1), f0 + 7, ALD_RIM, tilt=105, r=1.0)   # near-flat arcs: wide sweeps
 # roblox-vfx beats: a dark beat right before the brightest frame, then impact frames with black separators
-shot("clash", 26, S_clash, [(0, (3.0, -0.3, 1.1), (0, 0, 1.05), 32), (25, (2.5, -0.25, 1.05), (0, 0, 1.05), 32)],
+# camera, in three framings cut on the beats (the impact frames hide the cuts):
+#  0-6  low over Ren's shoulder looking UP at Aldric leaping in, slow push (the duel's leap toward the lens)
+#  7-15 high 3/4 wide for the contact, so both wide sweeps read
+#  16-  side medium as they are shoved apart and settle
+shot("clash", 26, S_clash, [(0, (-1.1, -1.9, 0.5), (0.2, 0.9, 1.4), 22), (6, (-1.0, -1.7, 0.5), (0.2, 0.75, 1.3), 22),   # off Ren's LEFT shoulder: his back never hides Aldric
+                            (7, (3.6, -0.4, 2.4), (0, 0.1, 0.95), 28, "cut"), (15, (3.4, -0.38, 2.3), (0, 0.1, 0.95), 28),
+                            (16, (3.3, 0.05, 1.15), (0, 0.05, 1.0), 28, "cut"), (25, (3.1, 0.05, 1.12), (0, 0.05, 1.0), 28)],
      impact=[(5, 2, "dark"), (7, 1, "white"), (8, 1, "ink"), (9, 1, "black"), (10, 1, "redInk"), (11, 1, "black"), (12, 1, "invert")],
-     sounds=[("telescope_clang", 7, 2), ("cannon_fire", 7, -4), ("whoosh_quick", 3, 0)])
+     sounds=[("telescope_clang", 7, 2), ("cannon_fire", 7, -4), ("whoosh_quick", 3, 0), ("thunder", 7, -14)])
 def S_hit(f0, n):
-    place("ren", f0, xy=(0, -0.62)); place("aldric", f0, xy=(0, 0.62)); place("aldric", f0 + 5, xy=(0, 0.62)); place("aldric", f0 + 12, xy=(0, 1.3))
-    set_pose("ren", "guard", f0); set_pose("ren", "lunge", f0 + 3)
-    set_pose("aldric", "slash", f0); set_pose("aldric", "recoil", f0 + 6)
+    # Ren coils (a short draw back), then the lunge accelerates and he travels into it; Aldric starts another windup and is
+    # caught: head snaps back, body thrown back still tipping (the fall shot picks up that tilt)
+    # Ren's winning cut is a wide RISING sweep: blade loaded low behind his right hip, body coiled away, then he steps in and
+    # it comes round and up through Aldric's sword, finishing high on the left
+    place("ren", f0, xy=(0, -0.8), z=drop_of("coilWide"), yaw=155); place("ren", f0 + 2, xy=(0, -0.86), z=drop_of("coilWide"), yaw=150, ip="EXPO")
+    place("ren", f0 + 5, xy=(0, -0.3), z=drop_of("wideUp"), yaw=190, ip="BACK"); place("ren", f0 + 12, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210)
+    set_pose("ren", "coilWide", f0); set_pose("ren", "coilWide", f0 + 2, ip="EXPO"); set_pose("ren", "wideUp", f0 + 5, ip="BACK")
+    set_pose("ren", "wideUpFT", f0 + 8); set_pose("ren", "wideUpFT", f0 + 17)
+    place("aldric", f0, xy=(0, 0.85)); place("aldric", f0 + 5, xy=(0, 0.85), ip="BACK"); place("aldric", f0 + 13, xy=(0, 1.3), fall=-12); place("aldric", f0 + n - 1, xy=(0, 1.32), fall=-14)
+    set_pose("aldric", "guard", f0); set_pose("aldric", "windup", f0 + 4); set_pose("aldric", "hitBack", f0 + 5, ip="BACK"); set_pose("aldric", "recoil", f0 + 12)
     for o in [SWORD["aldric"]] + list(SWORD["aldric"].children):
         o.hide_render = False; o.keyframe_insert("hide_render", frame=f0); o.hide_render = True; o.keyframe_insert("hide_render", frame=f0 + 5)
     FACE_PLAN.setdefault(f0, {}).update(ren="determined", aldric="angryFrown"); FACE_PLAN.setdefault(f0 + 5, {})["aldric"] = "shocked"
-    star((0, 0.3, 1.1), f0 + 5, 6); slash((0, 0.25, 1.1), f0 + 4, REN_RIM, tilt=-20, r=1.1)
-shot("ren_hits", 22, S_hit, [(0, (-2.8, -0.9, 0.55), (0, 0, 1.0), 30), (21, (-2.4, -0.8, 0.55), (0, 0, 1.0), 30)],
-     impact=[(3, 1, "dark"), (5, 2, "ink"), (7, 1, "white")], sounds=[("cannon_fire", 5, 0), ("telescope_clang", 5, -6), ("crowd_gasp", 8, -10)])
+    star((0, 0.45, 1.1), f0 + 5, 6); slash((0, 0.4, 1.0), f0 + 4, REN_RIM, tilt=60, r=1.1)
+shot("ren_hits", 22, S_hit, [(0, (-1.1, -2.0, 0.8), (0.25, 0.45, 1.0), 26), (4, (-1.0, -1.85, 0.78), (0.25, 0.45, 1.0), 26),   # off Ren's left: the coil loads out to his right, Aldric in view
+                             (5, (-3.6, -0.3, 1.9), (0, 0.35, 0.9), 26, "cut"), (21, (-3.0, 0.1, 1.65), (0, 0.7, 0.9), 28)],   # cut on the hit, slow push-in toward Aldric   # cut on the hit, slow push-in through the aftermath   # wide enough to keep Aldric as he's thrown
+     impact=[(3, 1, "dark"), (5, 1, "ink"), (6, 3, "whiteout"), (9, 12, "fade")],   # the duel's decisive hit: a held whiteout fading back over the aftermath
+     sounds=[("cannon_fire", 5, 0), ("telescope_clang", 5, -6), ("crowd_gasp", 8, -10)])
 def S_spin(f0, n):
     flyshow(f0)
     for k in range(0, n, 2):
@@ -257,8 +458,10 @@ def S_spin(f0, n):
 shot("sword_spin", 48, S_spin, [(0, (1.6, 0.2, 1.4), (0.1, 1.8, 2.3), 35), (47, (1.4, 1.5, 2.2), (0.1, 3.6, 3.6), 35)],
      sounds=[("whoosh_air", 0, -4), ("magic_shimmer", 2, -12)], blur=False)
 def S_fall(f0, n):
-    place("aldric", f0, xy=(0, 1.3)); set_pose("aldric", "recoil", f0)
-    place("aldric", f0 + 7, xy=(0, 1.75), z=0.14, fall=-90); place("aldric", f0 + 9, xy=(0, 1.78), z=0.2, fall=-84); place("aldric", f0 + 11, xy=(0, 1.8), z=0.14, fall=-90)
+    # the tip-over keeps the hit's momentum: it accelerates (gravity), arms trail up, one bounce, a short slide, then he goes slack
+    place("aldric", f0, xy=(0, 1.32), fall=-14, ip="EXPO"); set_pose("aldric", "recoil", f0); set_pose("aldric", "flail", f0 + 5)
+    place("aldric", f0 + 7, xy=(0, 1.7), z=0.14, fall=-90); place("aldric", f0 + 9, xy=(0, 1.76), z=0.2, fall=-84); place("aldric", f0 + 11, xy=(0, 1.8), z=0.14, fall=-90)
+    set_pose("aldric", "sprawl", f0 + 9); set_pose("aldric", "stand", f0 + 16)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "shocked"
     burst((0, 2.2, 0.05), f0 + 7, n=14, size=0.16, spread=1.2, life=18, seed=11)
 shot("ald_falls", 24, S_fall, [(0, (3.4, 0.7, 1.5), (0, 1.6, 0.6), 32), (23, (3.0, 0.8, 1.3), (0, 1.9, 0.3), 32)],
@@ -266,41 +469,50 @@ shot("ald_falls", 24, S_fall, [(0, (3.4, 0.7, 1.5), (0, 1.6, 0.6), 32), (23, (3.
 def S_lands(f0, n):
     place("aldric", f0, xy=(0, 1.8), z=0.14, fall=-90); FACE_PLAN.setdefault(f0, {})["aldric"] = "shocked"
     flyshow(f0)
-    FLY.location = (-0.7, 2.6, 2.6); FLY.rotation_euler = (rad(-70), 0, 0); FLY.keyframe_insert("location", frame=f0); FLY.keyframe_insert("rotation_euler", frame=f0)
-    FLY.location = (-0.7, 2.6, 0.95); FLY.rotation_euler = (rad(-78), 0, 0); FLY.keyframe_insert("location", frame=f0 + 6); FLY.keyframe_insert("rotation_euler", frame=f0 + 6)
+    # tip first: +90 about x points the blade straight down; it stabs 0.2 m into the snow, then quivers and settles
+    FLY.location = (-0.7, 2.6, 2.6); FLY.rotation_euler = (rad(72), 0, 0); FLY.keyframe_insert("location", frame=f0); FLY.keyframe_insert("rotation_euler", frame=f0)
+    FLY.location = (-0.7, 2.6, 0.95); FLY.rotation_euler = (rad(88), 0, 0); FLY.keyframe_insert("location", frame=f0 + 6); FLY.keyframe_insert("rotation_euler", frame=f0 + 6)
+    for df, ang in ((7, 83), (8, 92), (9, 85.5), (10, 90), (12, 87.5), (15, 88)):
+        FLY.rotation_euler = (rad(ang), 0, 0); FLY.keyframe_insert("rotation_euler", frame=f0 + df)
     burst((-0.7, 2.6, 0.05), f0 + 6, n=7, size=0.08, spread=0.5, life=12, seed=5)
 shot("sword_lands", 22, S_lands, [(0, (0.6, 0.6, 0.45), (-0.6, 2.6, 0.7), 30), (21, (0.5, 0.9, 0.42), (-0.6, 2.6, 0.7), 30)],
      impact=[(6, 1, "invert")], sounds=[("metal_clatter", 6, -2)])
 def S_ground(f0, n):
+    # he pushes up on his elbows, then sits up (a little overshoot), then breathes hard
     place("aldric", f0, xy=(0, 1.8), z=0.14, fall=-90); set_pose("aldric", "stand", f0)
-    place("aldric", f0 + 3, xy=(0, 1.8), z=0.14, fall=-90); place("aldric", f0 + 10, xy=(0, 1.8), z=drop_of("sitUp"), fall=0); set_pose("aldric", "sitUp", f0 + 10)
+    place("aldric", f0 + 4, xy=(0, 1.8), z=0.14, fall=-90); set_pose("aldric", "stand", f0 + 4)
+    place("aldric", f0 + 10, xy=(0, 1.8), z=0.5 * (0.14 + drop_of("sitUp")), fall=-50); set_pose("aldric", "elbows", f0 + 10, ip="BACK")
+    place("aldric", f0 + 15, xy=(0, 1.8), z=drop_of("sitUp"), fall=0); idle("aldric", "sitUp", f0 + 15, n - 15, amt=1.6, every=10, seed=8)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
 shot("ald_ground", 38, S_ground, [(0, (1.4, -0.3, 1.2), (0, 1.8, 0.55), 35), (37, (1.1, 0.1, 1.05), (0, 1.8, 0.6), 35)], sounds=[("riser_fear", 0, -14)])
 def S_calm(f0, n):
-    place("ren", f0, xy=(0, -0.62)); set_pose("ren", "lunge", f0); set_pose("ren", "lower", f0 + 10)
-    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); set_pose("aldric", "sitUp", f0)
+    # Ren holds the lunge a beat, then steps back out of it and lowers the sword, slowly
+    place("ren", f0, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 5, xy=(0, -0.24), z=drop_of("wideUpFT"), yaw=210); place("ren", f0 + 18, xy=(0, -0.62))
+    set_pose("ren", "wideUpFT", f0); set_pose("ren", "wideUpFT", f0 + 5); set_pose("ren", "lower", f0 + 18); idle("ren", "lower", f0 + 18, n - 18, amt=0.5, every=16, seed=9)
+    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.4, every=10, seed=10)
     FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown")
 shot("ren_calm", 38, S_calm, [(0, (-1.0, -2.6, 1.45), (0.05, -0.4, 1.2), 40), (37, (-0.9, -2.3, 1.45), (0.05, -0.4, 1.2), 40)],
      sounds=[("sword_shing", 12, -8)])
 def S_enough(f0, n):
-    place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "stand", f0 + 2); set_pose("judge", "enough", f0 + 5)
+    place("judge", f0); set_pose("judge", "stand", f0); set_pose("judge", "pre", f0 + 2, ip="BACK"); set_pose("judge", "enough", f0 + 5)
     FACE_PLAN.setdefault(f0, {})["judge"] = "sternTalk"
 shot("enough", 20, S_enough, [(0, (-3.3, 1.6, 1.35), (-5, 0, 1.45), 40), (19, (-3.5, 1.4, 1.35), (-5, 0, 1.47), 40)], sounds=[("bell_pop", 5, -4)])
 def S_fury(f0, n):
-    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); set_pose("aldric", "sitUp", f0); FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
+    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=2.0, every=8, seed=11); FACE_PLAN.setdefault(f0, {})["aldric"] = "angryFrown"
 shot("ald_fury", 40, S_fury, [(0, (0.35, -0.2, 0.95), (0, 1.8, 0.85), 50), (39, (0.3, 0.35, 0.92), (0, 1.8, 0.85), 50)],
      impact=[(0, 2, "redInk")], sounds=[("riser_11", 0, 0), ("cannon_fire", 0, -6)])
 def S_end(f0, n):
-    place("ren", f0, xy=(0, -0.62)); set_pose("ren", "lower", f0)
-    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); set_pose("aldric", "sitUp", f0)
-    place("judge", f0); set_pose("judge", "stand", f0)
+    place("ren", f0, xy=(0, -0.62)); idle("ren", "lower", f0, n, amt=0.5, every=16, seed=12)
+    place("aldric", f0, xy=(0, 1.8), z=drop_of("sitUp")); idle("aldric", "sitUp", f0, n, amt=1.2, every=10, seed=13)
+    place("judge", f0); idle("judge", "stand", f0, n, amt=0.4, every=18, seed=14)
     FACE_PLAN.setdefault(f0, {}).update(ren="deadpan", aldric="angryFrown", judge="stern")
 shot("end_wide", 36, S_end, [(0, (9, -7, 4.2), (0, 0.4, 0.5), 35), (35, (10.5, -8.2, 5.0), (0, 0.4, 0.5), 35)], sounds=[("wind_soft", 0, -8)])
 
 OFFS = [0]
 for s in SHOTS: OFFS.append(OFFS[-1] + s["n"])
 TOTAL = OFFS[-1]
-CHECK = [OFFS[i] + int(s["n"] * 0.5) for i, s in enumerate(SHOTS)] + [OFFS[6] + 8, OFFS[7] + 5]
+IDX = {s["id"]: i for i, s in enumerate(SHOTS)}
+CHECK = [OFFS[i] + int(s["n"] * 0.5) for i, s in enumerate(SHOTS)] + [OFFS[IDX["clash"]] + 8, OFFS[IDX["ren_hits"]] + 5]
 
 # ------------------------------------------------------------------ impact frames, applied to the written frame
 def focus_lines(w, h, seed):
@@ -313,7 +525,7 @@ def focus_lines(w, h, seed):
         d = np.abs((ang - a + math.pi) % (2 * math.pi) - math.pi)
         m = np.maximum(m, ((d < wd * (rr - r0) / (1 - r0)) & (rr > r0)).astype(np.float32))
     return m[:, None]
-def impact(path, mode, f=0):
+def impact(path, mode, f=0, t=0.0):
     im = bpy.data.images.load(path); w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px)
     c = px.reshape(-1, 4)[:, :3]; li = c @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     th = float(np.percentile(li, 45))   # the darker shapes (people, swords) go black, the snow and sky white
@@ -322,7 +534,9 @@ def impact(path, mode, f=0):
     elif mode == "invert": c[:] = 1 - c
     elif mode == "ink": c[:] = ink
     elif mode == "dark": c[:] = (c * 0.5 + li[:, None] * 0.5) * 0.35   # the dark beat before the flash
-    elif mode == "black": c[:] = 0.02                                  # a separator between impact frames
+    elif mode == "whiteout": c[:] = c + (1 - c) * 0.97
+    elif mode == "fade": c[:] = c + (1 - c) * 0.9 * (1 - t) ** 1.5         # t: 0..1 through the fade
+    elif mode == "black": c[:] = 0.02                                 # a separator between impact frames
     elif mode == "lines": lm = focus_lines(w, h, f); c[:] = c * (1 - 0.85 * lm) + 0.85 * lm
     else: c[:] = np.array([0.02, 0.02, 0.02]) * (1 - ink) + np.array([0.92, 0.08, 0.06]) * ink
     im.pixels.foreach_set(px); im.filepath_raw = path; im.file_format = "JPEG"; im.save(); bpy.data.images.remove(im)
@@ -344,7 +558,7 @@ scn.render.image_settings.file_format = "JPEG"; scn.render.image_settings.qualit
 if os.environ.get("FT_CYCLES") == "1":   # cloud checks only (no GPU there, EEVEE renders black): Cycles on the CPU
     scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"; scn.cycles.samples = 12; scn.cycles.use_denoising = True
 WHO = {"ald_close": ["aldric"], "ren_close": ["ren"], "sky": [], "standoff": ["ren", "aldric", "judge"], "begin": ["judge"],
-       "dash": ["aldric"], "clash": ["ren", "aldric"], "ren_hits": ["ren", "aldric"], "sword_spin": [], "ald_falls": ["aldric"],
+       "dash": ["aldric"], "run_track": ["ren", "aldric"], "ald_shout": ["aldric"], "ren_stare": ["ren"], "eye_lock": ["ren", "aldric"], "clash": ["ren", "aldric"], "ren_hits": ["ren", "aldric"], "sword_spin": [], "ald_falls": ["aldric"],
        "sword_lands": ["aldric"], "ald_ground": ["aldric"], "ren_calm": ["ren", "aldric"], "enough": ["judge"], "ald_fury": ["aldric"],
        "end_wide": ["ren", "aldric", "judge"]}
 for i, s in enumerate(SHOTS):
@@ -354,15 +568,16 @@ for i, s in enumerate(SHOTS):
     hide_all_actors(); show(WHO[s["id"]])
     for k in ACT:   # everyone back to the start pose, then this shot's keys
         place(k, f0); set_pose(k, "stand", f0)
-    for k in ("ren", "aldric"):   # a sword shows with its owner; Aldric's is gone once Ren knocks it away (shot 8 on)
-        vis = k in WHO[s["id"]] and not (k == "aldric" and i > 7)
+    for k in ("ren", "aldric"):   # a sword shows with its owner; Aldric's is gone once Ren knocks it away (after ren_hits)
+        vis = k in WHO[s["id"]] and not (k == "aldric" and i > IDX["ren_hits"])
         for o in [SWORD[k]] + list(SWORD[k].children): o.hide_render = not vis; o.keyframe_insert("hide_render", frame=f0)
     for o in [FLY] + list(FLY.children): o.hide_render = True; o.keyframe_insert("hide_render", frame=f0)
     FACE_PLAN.setdefault(f0, {}).update({k: "neutralTalk" for k in ACT if k not in FACE_PLAN.get(f0, {})})
     s["setup"](f0, n)
-    for (lf, pos, aim, lens) in s["cams"]: cam_key(f0 + lf, pos, aim, lens)
-    for (lf, nf, mode) in s["impact"]:
-        if mode in ("white", "ink", "redInk") and nf: shake(f0 + lf, f0 + min(n - 1, lf + 12), amp=0.07, seed=lf)
+    cams_with_cuts(f0, s["cams"])
+    hits = [lf for (lf, nf, mode) in s["impact"] if mode in ("white", "ink", "redInk") and nf]
+    cuts = [c[0] for c in s["cams"] if len(c) > 4 and c[4] == "cut" and hits and c[0] > hits[0]]
+    if hits: shake(f0 + hits[0], f0 + min(n - 1, hits[0] + 7, *[c - 1 for c in cuts]), amp=0.05, seed=hits[0])   # stops before a cut   # one small shake per shot, the impact frames do the rest
     scn.render.use_motion_blur = s["blur"]
     # a face holds until the next swap: fill the plan for every frame of the shot
     cur = {}
@@ -373,7 +588,7 @@ for i, s in enumerate(SHOTS):
     for (lf, nf, mode) in s["impact"]:
         for f in range(f0 + lf, f0 + lf + nf):
             p = os.path.join(FR, f"{f:04d}.jpg")
-            if os.path.exists(p) and f in frames: impact(p, mode, f)
+            if os.path.exists(p) and f in frames: impact(p, mode, f, (f - f0 - lf) / max(1, nf - 1))
     print(f"SHOT {i + 1:02d} {s['id']} frames {f0}-{f0 + n - 1}", flush=True)
     for o in list(scn.objects):
         if o.animation_data: o.animation_data_clear()
