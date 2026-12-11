@@ -4,6 +4,7 @@ drawn into Roblox's 585x559 Shirt/Pants template so r6.clothed() wears them like
   python scripts/roblox/make_clothing.py <outfits.json> <out dir>
 outfits.json: {"<name>": {"shirt": {"kind": "sweater", "color": "#7a2e2e", ...}, "pants": {"kind": "jeans", ...}}}
 Shirt kinds: tee, sweater, hoodie, suit, buttonup. Pants kinds: jeans, slacks. Options per kind are read below.
+Any piece: "dirt": 0..1 (smudges and hem dust, for people who live in the dirt), "patch": "#hex" (shirt: left elbow, pants: right knee).
 Writes <out dir>/<name>_shirt.png and <name>_pants.png."""
 import sys, os, json
 import numpy as np
@@ -63,6 +64,24 @@ def rib(f, v0, v1, k=0.82):
     m = (f.v >= v0) & (f.v <= v1); r = 0.9 + 0.1 * ((f.u * f.w / 3) % 1 < 0.5)
     f.c[m] *= (r * k)[m][..., None]
 
+def grime(f, amt, col="#7e5e40"):   # dusty mid-brown: darkens light cloth, lightens dark cloth
+    """underground wear (option "dirt": 0..1): soft dirt smudges, heavier low down, dust along the hem, speckled"""
+    if not amt: return
+    d = np.zeros((f.h, f.w), np.float32)
+    for _ in range(int(3 + 6 * amt)):
+        cu, cv, r = f.rng.uniform(0, 1), f.rng.uniform(0, 1) ** 0.6, f.rng.uniform(0.08, 0.25)
+        d += f.rng.uniform(0.3, 0.8) * np.exp(-((f.u - cu) ** 2 + (f.v - cv) ** 2) / (r * r))
+    d += 0.6 * np.clip((f.v - 0.7) / 0.3, 0, 1)
+    d = np.clip(d * amt * 0.6, 0, 0.7) * (0.75 + 0.5 * f.rng.random((f.h, f.w)))
+    f.c = f.c * (1 - d[..., None]) + rgb(col) * d[..., None]
+
+def patch(f, col, u0, v0, u1, v1):
+    """a sewn-on patch (option "patch": its colour) with a stitched border"""
+    m = (f.u > u0) & (f.u < u1) & (f.v > v0) & (f.v < v1)
+    f.c[m] = rgb(col) * (0.92 + 0.08 * f.rng.random((int(m.sum()), 1)))
+    a, b, c, d = u0 + 0.04, v0 + 0.04, u1 - 0.04, v1 - 0.04
+    for e in ((a, b, c, b), (a, d, c, d), (a, b, a, d), (c, b, c, d)): stitch(f, *e, dark(col, 0.55), dash=3)
+
 def dark(h, k=0.6): return "#%02x%02x%02x" % tuple(int(c * 255 * k) for c in rgb(h))
 
 # ------------------------------------------------------------------ shirts
@@ -109,7 +128,7 @@ def shirt(spec, seed=1):
             if kind == "sweater": rib(f, 0, 0.05); rib(f, 0.9, 1)
             if kind == "hoodie": rib(f, 0.9, 1)
         if k in ("R", "L"): stitch(f, 0.5, 0, 0.5, 1, dark(col, 0.78))
-        shade(f, 0.3 if k in "FB" else 0.36, top=0.1 if k in "FB" else 0)
+        grime(f, spec.get("dirt", 0))
         put(f, x, y)
     sleeve = spec.get("sleeve", 0.42 if kind == "tee" else 1.0)
     for side, faces in LIMB.items():
@@ -165,7 +184,7 @@ def pants(spec, seed=2):
                 if k in "Fi": f.line(0.2, 0.55, 0.8, 0.58, 0.025, 0.86)                                # knee crease
                 f.mul(1 - 0.12 * np.exp(-((f.v - top) / 0.05) ** 2))                                   # bunching over the shoe
                 f.line(0.15, 0.25, 0.4, 0.35, 0.03, 0.88); f.line(0.6, 0.72, 0.85, 0.78, 0.025, 0.88)   # leg folds
-                shade(f, 0.32, top=0.12)
+                if "patch" in spec and side == "R" and k == "F": patch(f, spec["patch"], 0.2, 0.44, 0.8, 0.64)   # knee
                 s = f.v > top; f.fill(s, shoe); f.c[s] *= (0.85 + 0.15 * (1 - (f.v[s] - top) / (1 - top)))[..., None]
                 f.fill(f.v > 0.965, sole)
                 if k == "F" and spec.get("shoeStyle", "shoe") == "sneaker":
