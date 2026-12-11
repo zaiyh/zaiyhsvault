@@ -143,7 +143,7 @@ from mathutils import Quaternion
 LENS = 32
 FRAME_H = {"close": 5.0, "mcu": 7.0, "medium": 10.5}                     # frame height in head heights
 ELEV = {"tense": -9, "fear": 16, "sad": 22, "cold": -10, "mock": -12, "proud": -14, "shock": 8, "awe": -16, "happy": 10, "calm": 12}
-CAM_FIX = {}   # shot: "set" (keep the set view, still moving) or a size, after the storyboard review
+CAM_FIX = {92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); shot: "set" (keep the set view, still moving) or a size, after the storyboard review
 
 def heads():
     """every shown avatar root -> (chin, crown) of its head mesh"""
@@ -363,7 +363,7 @@ def video_shot(n, cam, kw):
     parts, subj = plan_shot(n, cam, f0, f1)
     follow = walkers.get(subj, Vector()) if subj is not None else Vector()   # the camera travels with a walking subject
     c.constraints.clear(); c.rotation_mode = "QUATERNION"
-    if subj is not None:   # focus rides on the subject's head, not the set view's old aim point (shot 37 started blurred)
+    if subj is not None and CAM_FIX.get(n) != "set":   # focus rides on the subject's head, not the set view's old aim point (shot 37 started blurred)
         c.data.dof.focus_object = next((o for o in subj.children_recursive if o.type == "MESH" and o.name.startswith("head")), c.data.dof.focus_object)
     def place(f):
         a, pl, lens = max((p for p in parts if p[0] <= f), key=lambda p: p[0], default=parts[0])
