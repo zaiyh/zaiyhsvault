@@ -186,7 +186,7 @@ MOOD = {1: "cold", 2: "proud", 3: "sad", 5: "cold", 6: "proud", 7: "sad", 8: "te
 ANGLES = ("push", "low", "left", "high", "right")
 # hand-picked angles where the automatic one read badly on the 2026-12-10 sheet: inside the fire's flame cards (75, 80; flat
 # cards the camera check can't see), pressed against Ren (83, 91), near black (58)
-VIEW_FIX = {58: "roof_side", 75: "hut_fire_far", 80: "hut_fire_side", 83: "hut_fire_ren~left", 91: "hut_fire_ren~high"}
+VIEW_FIX = {58: "roof_side", 75: "hut_fire_far", 80: "hut_fire_side", 83: "hut_fire_ren~left", 91: "hut_fire_ren~high", 107: "palace_wide~high"}   # 107: the push put the camera inside the crystal (white screen)
 def view_of(n):
     """shot n's camera: its SHOTS view, plus an angle when its scene already used that view"""
     v = SHOTS[n - 1][1]
