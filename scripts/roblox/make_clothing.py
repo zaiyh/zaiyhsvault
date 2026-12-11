@@ -4,6 +4,7 @@ drawn into Roblox's 585x559 Shirt/Pants template so r6.clothed() wears them like
   python scripts/roblox/make_clothing.py <outfits.json> <out dir>
 outfits.json: {"<name>": {"shirt": {"kind": "sweater", "color": "#7a2e2e", ...}, "pants": {"kind": "jeans", ...}}}
 Shirt kinds: tee, sweater, hoodie, suit, buttonup. Pants kinds: jeans, slacks. Options per kind are read below.
+Underground work clothes (shirt): "bib", "vest" or "apron": "#hex", drawn over the shirt. Pants: "kneepads": "#hex".
 Any piece: "dirt": 0..1 (smudges and hem dust, for people who live in the dirt), "patch": "#hex" (shirt: left elbow, pants: right knee).
 Writes <out dir>/<name>_shirt.png and <name>_pants.png."""
 import sys, os, json
@@ -82,6 +83,35 @@ def patch(f, col, u0, v0, u1, v1):
     a, b, c, d = u0 + 0.04, v0 + 0.04, u1 - 0.04, v1 - 0.04
     for e in ((a, b, c, b), (a, d, c, d), (a, b, a, d), (c, b, c, d)): stitch(f, *e, dark(col, 0.55), dash=3)
 
+def cloth(f, m, col):   # an overlay garment's area: flat colour with a little grain, stitched where it ends is up to the caller
+    f.c[m] = rgb(col) * (0.9 + 0.1 * f.rng.random((int(m.sum()), 1)))
+
+def workwear(f, k, spec):
+    """underground work garments drawn over the shirt, on the torso faces k (F, B, R, L):
+    "bib": overalls bib and straps, "vest": open leather vest, "apron": farm apron with a neck strap and a pocket"""
+    if "bib" in spec:
+        c = spec["bib"]; st = dark(c, 0.55)
+        if k == "F":
+            cloth(f, (f.u > 0.22) & (f.u < 0.78) & (f.v > 0.4), c); stitch(f, 0.25, 0.43, 0.75, 0.43, st)
+            for a, b in ((0.2, 0.32), (0.68, 0.8)): cloth(f, (f.u > a) & (f.u < b) & (f.v < 0.42), c); f.fill(np.hypot(f.u - (a + b) / 2, f.v - 0.42) < 0.035, "#c8a040")
+            f.line(0.36, 0.55, 0.64, 0.55, 0.01, 0.7)                                                   # bib pocket
+        elif k == "B":
+            for a, b in ((0.2, 0.32), (0.68, 0.8)): cloth(f, (f.u > a) & (f.u < b), c)
+            cloth(f, f.v > 0.72, c)
+        elif k in "RL": cloth(f, f.v > 0.72, c)
+    if "vest" in spec:
+        c = spec["vest"]; st = dark(c, 0.55)
+        if k == "F":
+            for s in (-1, 1): cloth(f, s * (f.u - 0.5) > 0.12, c); stitch(f, 0.5 + s * 0.15, 0, 0.5 + s * 0.15, 1, st)
+        elif k in "BRL": cloth(f, np.ones_like(f.a, bool), c); stitch(f, 0, 0.95, 1, 0.95, st)
+    if "apron" in spec:
+        c = spec["apron"]; st = dark(c, 0.6)
+        if k == "F":
+            cloth(f, (f.u > 0.16) & (f.u < 0.84) & (f.v > 0.3), c)
+            for a in (0.28, 0.66): cloth(f, (f.u > a) & (f.u < a + 0.06) & (f.v < 0.3), c)
+            stitch(f, 0.3, 0.62, 0.7, 0.62, st); f.line(0.5, 0.62, 0.5, 0.82, 0.01, 0.7); stitch(f, 0.3, 0.82, 0.7, 0.82, st)   # two-part pocket
+        elif k in "BRL": cloth(f, (f.v > 0.5) & (f.v < 0.57), c)                                          # the waist ties
+
 def dark(h, k=0.6): return "#%02x%02x%02x" % tuple(int(c * 255 * k) for c in rgb(h))
 
 # ------------------------------------------------------------------ shirts
@@ -128,6 +158,7 @@ def shirt(spec, seed=1):
             if kind == "sweater": rib(f, 0, 0.05); rib(f, 0.9, 1)
             if kind == "hoodie": rib(f, 0.9, 1)
         if k in ("R", "L"): stitch(f, 0.5, 0, 0.5, 1, dark(col, 0.78))
+        workwear(f, k, spec)
         grime(f, spec.get("dirt", 0))
         put(f, x, y)
     sleeve = spec.get("sleeve", 0.42 if kind == "tee" else 1.0)
@@ -184,6 +215,7 @@ def pants(spec, seed=2):
                 if k in "Fi": f.line(0.2, 0.55, 0.8, 0.58, 0.025, 0.86)                                # knee crease
                 f.mul(1 - 0.12 * np.exp(-((f.v - top) / 0.05) ** 2))                                   # bunching over the shoe
                 f.line(0.15, 0.25, 0.4, 0.35, 0.03, 0.88); f.line(0.6, 0.72, 0.85, 0.78, 0.025, 0.88)   # leg folds
+                if "kneepads" in spec and k == "F": patch(f, spec["kneepads"], 0.14, 0.46, 0.86, 0.66)   # leather kneepads, both legs
                 if "patch" in spec and side == "R" and k == "F": patch(f, spec["patch"], 0.2, 0.44, 0.8, 0.64)   # knee
                 s = f.v > top; f.fill(s, shoe); f.c[s] *= (0.85 + 0.15 * (1 - (f.v[s] - top) / (1 - top)))[..., None]
                 f.fill(f.v > 0.965, sole)

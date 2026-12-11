@@ -39,7 +39,8 @@
  "digger": {
   "build": "story", "skin": "#8d5a3c",
   "hair": {"roblox": [{"files": ["library/Danny/Danny_Handle93.obj"], "color": "#1e1612"}]},
-  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/digger_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/digger_pants.png"}
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/digger_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/digger_pants.png"},
+  "gear": {"minerHelmet": {"color": "#c89a30", "lamp": "#ffe8a0"}}
  },
  "farmer": {
   "build": "story", "skin": "#f3d6bd",

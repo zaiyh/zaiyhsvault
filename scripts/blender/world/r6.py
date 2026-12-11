@@ -584,6 +584,13 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
         if g:   # goggles pushed up on the forehead, over the Roblox hair (sky-drill: Big Bro)
             for s in (-1, 1): sph("goggle", 0.17 * U, (1, 0.5, 1), (s * 0.24 * U, -0.64 * U, hc + 0.4 * U), g, hd)
             sph("strap", 0.66 * U, (1, 1, 0.08), (0, 0.0, hc + 0.4 * U), "#3a3030", hd)
+        mh = spec.get("gear", {}).get("minerHelmet")
+        if mh:   # a miner's hard hat over the hair, with a glowing lamp on the front (sky-drill: diggers)
+            sph("helmet", 0.74 * U, (1, 1, 0.62), (0, 0.02 * U, hc + 0.36 * U), mh.get("color", "#c89a30"), hd)
+            sph("helmetBrim", 0.82 * U, (1, 1.04, 0.07), (0, 0.0, hc + 0.36 * U), mh.get("color", "#c89a30"), hd)
+            sph("lampRim", 0.17 * U, (1, 0.5, 1), (0, -0.74 * U, hc + 0.56 * U), "#3a3634", hd)
+            lamp = sph("lamp", 0.12 * U, (1, 0.5, 1), (0, -0.79 * U, hc + 0.56 * U), "#fff4c8", hd)
+            lamp.data.materials[0] = W.mat("helmetLamp", tuple(rgb("#fff4c8")), emit=tuple(rgb(mh.get("lamp", "#ffe8a0"))), strength=6.0)
     else: hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
     hx, hy, hz = pz.get("head", (0, 0, 0)); hd.rotation_euler = (math.radians(hx), math.radians(hy), math.radians(hz)); hd.scale = (bd["head"],) * 3
     if pz.get("spark"):   # a small gray spark held in front of the cupped hands (royals: Lina learning magic, zaiyh 2026-12-10)
