@@ -280,7 +280,7 @@ if __name__ == "__main__":
         if RAGE_V:
             close = v in ("scream", "eye", "ren", "ring")
             for o in royals_rage.WASH + royals_rage.BLAST: o.hide_render = close   # cut from the blast to the face, as an edit does
-            for o in royals_rage.AURA: o.hide_render = v in ("scream", "eye")      # nothing between the lens and his face
+            for o in royals_rage.AURA: o.hide_render = False      # flame and lightning in every rage shot, the face close-ups too (zaiyh 2026-12-11)
             royals_rage.face_aura(p_)                                               # the flame cards turn to this shot's camera
             for o in royals_rage.EYEHALO: o.hide_render = v == "eye"
             for o in bpy.data.objects:
