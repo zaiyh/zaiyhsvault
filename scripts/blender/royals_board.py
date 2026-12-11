@@ -237,7 +237,7 @@ def path(E, A, m, n_frames, own):
 def plan_shot(n, cam, f0, f1):
     """a list of (first frame, per-frame placements) parts for shot n: one or two angles"""
     H = heads(); A0 = cam.constraints[0].target.location.copy() if cam.constraints else cam.location
-    subj = subject(n, H, A0); side = 1 if n % 2 else -1; fix = CAM_FIX.get(n)
+    subj = subject(n, H, A0); side = 1 if (n // 2) % 2 else -1   # n and n+2 swap sides (15 and 17 were the same close-up of Aldric); fix = CAM_FIX.get(n)
     seq = ("mcu", "close", "medium", "close", "mcu", "close")
     size = fix or ("close" if BS.MOOD.get(n) in ("shock", "fear") else seq[n % len(seq)])
     parts = []
