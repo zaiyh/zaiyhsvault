@@ -1,4 +1,4 @@
-{
+﻿{
  "_note": "sky-drill cast (stage 4, 2026-12-11). Clothes made per video by scripts/roblox/make_clothing.py from assets/roblox/clothing/sky-drill/outfits.json. Underground = earthy work clothes; palace = purple/gold king, steel-grey soldiers. Big Bro is NOT Kamina: black hair, teal hoodie, goggles, no cape, no shades, no bare chest. scale: Riko 0.82 (smallest digger), Big Bro 1.12, kids 0.72.",
  "_sheets": {
   "main": "riko:hopeful,bigbro:grin,chief:sick,king:gloomy",
@@ -6,7 +6,7 @@
  },
  "riko": {
   "build": "story", "skin": "#e0ac84", "scale": 0.82,
-  "hair": {"roblox": [{"files": ["library/Riko/Riko_simonhair.obj"], "catalogId": 94285694574202, "color": "#3a2418"}]},
+  "hair": {"roblox": [{"files": ["library/Riko/Riko_simonhair.obj"], "catalogId": 94285694574202, "color": "#24305a"}]},
   "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/riko_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/riko_pants.png"},
   "gear": {"neckDrill": {"color": "#b8bcc4", "collar": "#9a7230"}}
  },

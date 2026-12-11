@@ -1,8 +1,8 @@
-# sky-drill: "Nobody Goes Above Ground"
+﻿# sky-drill: "Nobody Goes Above Ground"
 
 ## Stage 3: voice-over (2026-12-11) APPROVED
 - Raw read: ElevenLabs "Adam - Dominant, Firm" (eleven v4), kept as `audio/narration_eleven_raw.wav` + `words_v1.json`
-  (157 s, 151 wpm, clean: peak -0.6 dBFS, no clipping; aligner missed only "Grown-ups" ×2, interpolated).
+  (157 s, 151 wpm, clean: peak -0.6 dBFS, no clipping; aligner missed only "Grown-ups" Ã—2, interpolated).
 - Studio default applied: `slow_section.py ... 348 395 1.6 0.272 1.28 0.51` (body 1.6x, reveal "The king looked up" to
   the end at 1.28x with longer pauses) -> `audio/narration.wav` + `words.json`. No pitch change (zaiyh 2026-12-11:
   same as royals; a first +4 version was rejected).
@@ -19,5 +19,5 @@
   goggles over Roblox hair (Big Bro), and a per-character "scale" (Riko 0.82, Big Bro 1.12, kid 0.72).
   Limit: the z offsets for sitting, lying on the floor and kneeling still use full size.
 - Riko's hair: zaiyh picked catalog 94285694574202 ("simonhair"). Pulled from Studio's cache because zaiyh was away and
-  Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). Colour #3a2418, no texture.
+  Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). It is Simon's hair (zaiyh): navy #24305a, no texture.
 - Big Bro: Megumi for now; zaiyh is choosing from the 18 anime hairs (out/blender/anime_hairs_a.png / _b.png).
