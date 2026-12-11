@@ -66,3 +66,20 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 - Most likely workflow: keyframed characters + camera inside Studio (Moon Animator style), played back and recorded live at 30 fps. Our choice: same idea - a scripted frame(t) camera played live in Studio and recorded at 30 fps, checked with a held-frame detector; any shot that stutters is re-recorded or rendered frame by frame.
 - Detail bar (nursery, hospital, birthday shots): every surface near the lens carries props and signage (incubators with labels, monitors with readouts, wall pictures, bunting, cake, chairs), lights glow with bloom, background soft.
 - zaiyh (2026-12-11): he makes his sets and props with AI and records takes, cutting when he needs to. Our method follows: sets and props from Studio's AI tools first (generate_scene for a set's layout, generate_mesh for props, generate_material for surfaces), hand-building only what AI gets wrong. Record one continuous take per set/camera move, then cut the takes to the words in the edit (his ~1 s shots and jump-cut push-ins are pieces of longer takes).
+
+## His props and sets, frame by frame (2026-12-11, 48 frames across the whole video)
+- Props are **clean, chunky and simple**: hospital beds, cribs, desks, chairs, a grandfather clock, lockers, valves, porthole
+  doors. Mostly flat colours with smooth bevelled edges, **not** heavily textured. Our Blender props already match or
+  beat his prop detail.
+- **Story signs and decals everywhere**, and they carry the shot: "Welcome to the world Ivy / born at 9:41 PM", an ORBIT
+  magazine cover, a "FIRST TO JUPITER" plaque, "CHAMBER 1", "BACKUP VALVE", a JAMES REED name plate, heart monitors
+  with numbers, mission maps. Every set has 2-4 readable, story-specific signs.
+- **Textured surfaces only where the floor or wall is big**: diamond-plate metal floors, brick pavers, wood floors.
+  Walls are mostly plain painted colours.
+- **The quality is the lighting and the lens**: warm golden key light with bloom, strong depth of field (backgrounds
+  melt), one colour mood per set (gold office, red chamber, purple night, cold steel airlock), close and medium shots
+  where the character fills the frame and props sit soft in the background.
+- **Many different sets per video** (hospital, birthday, space station, space, town square, office, airlock, launch
+  chamber), so his library is broad across genres and reused: offices, hospitals, homes and streets come back.
+Lessons for us: (1) props simple and clean, which the Blender kit already does; (2) a sign and decal maker for
+story text; (3) per-set colour mood plus DOF and bloom in Studio; (4) frame the character, not the props.
