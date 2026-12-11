@@ -80,5 +80,16 @@ engine, so they get no Blender gain.)
   it, bookshelves, a desk, a kitchen and street light through the glass. Stills: `studio/shots/v2/` (full-size PNG).
   glTF export (File > Export as glTF) crashed Studio on the whole city and refuses other creators' meshes, so a
   Blender route would lose part of every free model. Place saved as Roblox version 18 and `studio/city-test.rbxl`.
+- **Crash (2026-12-11):** the only Studio crash in a week: it died inside File > Export as glTF on the whole city,
+  in a session that had been open for 49 h. Fixes: never export the whole city; restart Studio daily; the old avatars
+  (ServerStorage/OldWorkspace, 22k parts) moved out to `studio/avatars-oldworkspace.rbxm`, so the place went from about
+  64k to 41k objects (Roblox v19). Process Lasso only lowered Studio's priority (ProBalance); excluding it is zaiyh's to do.
+- **Moving faces in Studio (proved 2026-12-11):** an EditableImage (AssetService:CreateEditableImage, then
+  `Decal.TextureContent = Content.fromObject(img)`) shows on a face decal in edit mode with no upload. So the
+  Blender engine's own frames (`assets/roblox/faces/<face>`, `__blink`, `__open` from make_anim_faces.py) can be swapped
+  on the head: blink every few seconds, `__open`/rest on the words.json timing. Getting the pixels in is the blocker:
+  uploads and localhost HTTP both need a Studio setting (Assistant Settings > MCP Permissions: an approved upload
+  folder, or 127.0.0.1 in the HTTP allowlist). Uploading as Image assets is the lasting route (works in playtest
+  recordings too). Avatars with a 3D face accessory (the Hero's "bighappyness") need their accessory texture swapped instead.
 - **Verdict:** Studio + free models closes most of the world-detail gap in one session. The best mix is likely to
   build sets in Studio and render them in Studio (or export to Blender) with our camera rules.
