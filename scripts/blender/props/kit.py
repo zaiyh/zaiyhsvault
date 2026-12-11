@@ -110,6 +110,8 @@ MAT_DEFS = {
     "water": _flat((0.10, 0.30, 0.55), (0.15, 0.40, 0.65), 3),
     "white": _flat((0.86, 0.84, 0.80), (0.9, 0.88, 0.84), 3),
     "pink": _flat((0.85, 0.25, 0.45), (0.9, 0.35, 0.55), 3),
+    "void": _flat((0.01, 0.01, 0.015), (0.02, 0.02, 0.03), 3),
+    "inkwhite": _flat((0.85, 0.85, 0.88), (0.9, 0.9, 0.92), 3),
 }
 
 
@@ -240,6 +242,7 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "plaster": ("Plaster", (236, 226, 204)), "plaster2": ("Plaster", (240, 205, 150)), "rooftile": ("ClayRoofTiles", (176, 84, 62)),
     "window": ("Glass", (70, 95, 130)), "brick": ("Brick", (150, 86, 66)), "water": ("Glass", (90, 160, 210)),
     "white": ("SmoothPlastic", (242, 238, 230)), "pink": ("SmoothPlastic", (236, 120, 160)),
+    "void": ("SmoothPlastic", (8, 8, 12)), "inkwhite": ("Neon", (235, 235, 240)),
 }
 
 def export_roblox(k, name, out, uv_studs=4.0):
