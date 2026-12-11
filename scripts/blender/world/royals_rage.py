@@ -49,6 +49,7 @@ VARS = []    # [empty, empty, ...] per effect: one drawing shown at a time, swap
 SPINS = []   # (empty, radians per frame)
 PULSE = []   # lights that flicker
 BLASTE = []  # the blast's empty
+DRIFT = []   # (obj, fn): fn(obj, f) moves obj each frame (the burning hut's smoke rising)
 
 def group(objs, name, at=(0.0, 0.0, 0.0)):
     e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = at
@@ -67,6 +68,7 @@ def show(f):
     for sets in VARS:
         v = (f // 2) % len(sets)
         for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0)
+    for o, fn in DRIFT: fn(o, f)
 
 def follow(d):
     """carry the aura, lightning, sparks and their light with Ren as he walks (d: how far he has walked); the flame cards

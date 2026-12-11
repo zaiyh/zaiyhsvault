@@ -346,7 +346,7 @@ def cull(c, frames, place, big=8.0, margin=1.35):
     each frame paid for all of them). Big things (walls, houses, over `big` m across) stay so their shadows stay."""
     import numpy as np
     bpy.context.view_layer.update()   # positions must include the drawings just shown, or they measure as shrunk to nothing
-    scn = bpy.context.scene; obs = [o for o in scn.objects if o.type == "MESH" and not o.hide_render]
+    scn = bpy.context.scene; obs = [o for o in scn.objects if o.type == "MESH" and not o.hide_render and not o.get("nocull")]   # nocull: things that move into view (smoke)
     if not obs: return []
     box = np.array([[tuple(o.matrix_world @ Vector(b)) for b in o.bound_box] for o in obs], np.float32)   # (N, 8, 3)
     diag = np.linalg.norm(box.max(1) - box.min(1), axis=1); seen = diag > big

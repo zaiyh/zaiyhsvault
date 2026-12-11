@@ -200,11 +200,22 @@ if FIRE_V:
     FA = P("#ff6a1a", emit="#ff8a20", strength=6); FB = P("#ffc040", emit="#ffd060", strength=9)
     import royals_rage   # its frame handler swaps drawings (VARS) and flickers lights (PULSE): the fire burns, not frozen (zaiyh 2026-12-11)
     spots = [(HX + rng.uniform(-W_ / 2 - 0.2, W_ / 2 + 0.2), HY + rng.uniform(-D_ / 2 - 0.2, D_ / 2 + 0.2), rng.uniform(0.2, H_ + 1.2), rng.uniform(0.2, 0.45), rng.uniform(0.7, 1.8), rng.uniform(0, 90)) for k in range(0 if RAGE_V else 70)]   # same rng draws as before: the rest of the set stays put
-    sets_ = []
+    sets_ = []; F_RIM = P("#d81e08", emit="#e8240a", strength=0.9); F_BODY = P("#ff6a10", emit="#ff7014", strength=1.4); F_CORE = P("#ffc030", emit="#ffc840", strength=2.6)   # low: brighter washed the sheets to cream
     for d in range(3 if spots else 0):   # three drawings of the same fire: each flame licks taller or shorter and leans
         fr = random.Random(900 + d); before = set(bpy.data.objects)
         for k, (x, y, z, r_, h_, rz_) in enumerate(spots):
+            if k % 3: continue   # a few spikes left in the windows; the connected sheets below carry the fire
             RW.cone(r_ * fr.uniform(0.85, 1.15), h_ * fr.uniform(0.7, 1.35), (x + fr.uniform(-0.08, 0.08), y + fr.uniform(-0.08, 0.08), z), FA if k % 3 else FB, verts=4, rot_z=rz_ + fr.uniform(-15, 15))
+        # the fire wraps the hut (zaiyh: "envelop the house... a connecting fire, not just spiky"): one cel flame sheet per
+        # wall and two crossed over the roof, each a red rim, an orange body and a yellow core nested on the same outline
+        o_ = W_ / 2 + 0.12; p_ = D_ / 2 + 0.12
+        for i, (cx, cy, rz, nx, ny, w, z0, h) in enumerate((
+                (HX, HY - p_, 0, 0, -1, W_ + 0.6, 0.0, H_ + 1.8), (HX, HY + p_, 180, 0, 1, W_ + 0.6, 0.0, H_ + 1.8),
+                (HX + o_, HY, 90, 1, 0, D_ + 0.6, 0.0, H_ + 1.6), (HX - o_, HY, -90, -1, 0, D_ + 0.6, 0.0, H_ + 1.6),
+                (HX, HY, 0, 0, -1, W_ * 0.95, H_ * 0.8, 2.8), (HX, HY, 90, 1, 0, D_ * 0.95, H_ * 0.8, 2.6))):
+            for (m, sc, out) in ((F_RIM, 1.0, 0.0), (F_BODY, 0.86, 0.03), (F_CORE, 0.62, 0.06)):
+                c = royals_rage.flame_card(w * sc, h * (0.6 + 0.4 * sc), max(5, int(w * 2.2)), m, 5000 + d * 100 + i)
+                c.location = (cx + nx * out, cy + ny * out, z0); c.rotation_euler = (0, 0, R(rz))
         sets_.append(royals_rage.group([o for o in bpy.data.objects if o not in before], f"fireDraw{d}"))
     if sets_: royals_rage.VARS.append(sets_)
     for k in range(0 if RAGE_V else 4):
@@ -221,10 +232,16 @@ if FIRE_V:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + rng.uniform(-2.0, 2.0) + k * 0.15, HY + rng.uniform(-1.0, 1.4) + k * 0.2, H_ + 1.0 + k * 0.6), segments=16, ring_count=8)
         o = bpy.context.object; s_ = 0.8 + k * 0.14; o.scale = (s_ * 1.3, s_, s_ * 0.9); o.data.materials.append(sm2)
     SMK = [P(c, rough=1.0) for c in (("#8a8884", "#a09c96", "#b8b4ae", "#6a6662") if RAGE_V else ("#3a3430", "#4a4440", "#5a524c", "#2e2a28"))]   # rage: pale snuffed smoke                     # blocky smoke puffs: EEVEE volumes barely read at this size
+    import royals_rage
+    def rise(o, f):   # the puff climbs the column on a 12 s loop, growing as it goes, shrinking away at the top (zaiyh 2026-12-11)
+        t = (o["t0"] + f / 360) % 1; s = (0.45 + t * 1.3) / o["sz0"] * min(1.0, (1 - t) * 8)
+        o.location = (HX + o["ox"] + t * 2.5, HY + o["oy"] + t * 3.0, H_ + 0.9 + t * 9.0 + o["oz"]); o.scale = (s, s, s); o.rotation_euler.z = o["rz0"] + f * 0.012
     for k in range(22):
-        t = k / 21; sz = 0.45 + t * 1.3
-        B((sz, sz, sz), (HX + rng.uniform(-1.6, 1.6) + t * 2.5, HY + rng.uniform(-0.8, 0.8) + t * 3.0, H_ + 0.9 + t * 9.0 + rng.uniform(-0.3, 0.3)),
-          rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
+        t = k / 21; sz = 0.45 + t * 1.3; ox, oy, oz = rng.uniform(-1.6, 1.6), rng.uniform(-0.8, 0.8), rng.uniform(-0.3, 0.3)
+        o = B((sz, sz, sz), (HX + ox + t * 2.5, HY + oy + t * 3.0, H_ + 0.9 + t * 9.0 + oz),
+              rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
+        o["t0"], o["sz0"], o["ox"], o["oy"], o["oz"], o["rz0"], o["nocull"] = t, sz, ox, oy, oz, o.rotation_euler.z, 1
+        royals_rage.DRIFT.append((o, rise))
     RW.sun_crest(GATE[0], GATE[1] - 0.12, 0.7, 0.32)                                                   # the royal crest, nailed to the gate
     C(0.03, 0.08, (GATE[0], GATE[1] - 0.15, 0.7), IRON, rot=(R(90), 0, 0), verts=6)
     RW.cake(CAKE[0], CAKE[1], 0.0, ruined=True, seed=12)                                                # the birthday cake, face down in the mud beside him
