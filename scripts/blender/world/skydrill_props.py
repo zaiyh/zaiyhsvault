@@ -252,6 +252,19 @@ def palace_doors(w=4.0, h=5.0):   # a stone arch with two heavy wooden doors (do
         for k in range(3): box((w / 2 - 0.1, 0.24, 0.12), (s * w / 4, 0, 0.8 + k * 1.6), IRON, bevel=0)
         ball(0.12, (s * 0.3, -0.14, h * 0.45), GOLD)
 
+def place(name, loc, rz=0.0, s=1.0, rot=None, **kw):
+    """build prop `name` and move it to loc, turned rz degrees about z (or by a full rot=(x, y, z) in degrees), scaled s.
+    kw goes to the builder (e.g. place("mine_cart", ..., load=False)). Returns its objects; named parts keep their names.
+    An R6 character is about 1.5 m: hand props were drawn for a 2 m man, so sets pass s=0.75 for tools."""
+    import bpy
+    from mathutils import Euler, Matrix
+    before = set(bpy.data.objects); BUILD[name](**kw); new = [o for o in bpy.data.objects if o not in before]
+    r = Euler([math.radians(a) for a in (rot or (0, 0, rz))]).to_matrix().to_4x4()
+    M = Matrix.Translation(loc) @ r @ Matrix.Scale(s, 4)
+    for o in new:
+        if o.parent is None: o.matrix_world = M @ o.matrix_world
+    return new
+
 def _shift(fn, at):   # build fn's parts, then move them by `at` (for props made from other props)
     import bpy
     before = set(bpy.data.objects); fn()
