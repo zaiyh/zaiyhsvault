@@ -131,3 +131,13 @@ so each lights a small warm pool. The work light: b 0.5, range 20, warm. Keep Am
 **Then "too dark" (zaiyh, 2026-12-11), so the current default warm interior is:** Ambient (118,96,66), OutdoorAmbient (70,56,38),
 Exposure +0.1, ColorCorrection tint (255,242,220), lanterns (255,212,125) b 2.2 range 20, work light b 0.9 range 24.
 A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tint. Light dark corners with a nearby lantern, not more ambient.
+
+## Blender .glb into Studio: facing and pivots (2026-12-11)
+- A model built in Blender facing -Y arrives in Studio facing -Z. The kit templates store a pivot turned 180 degrees, so after PivotTo(cf) the model faces +Z of cf.
+  Backwards panels are invisible from the front (back faces are culled). Check a new set from its open side, not only where terrain sits behind it.
+- Import lands each model at the camera; set WorldPivot from GetBoundingBox (bottom centre) in Luau.
+- Several .glb files at once: put them in one folder, type "a.glb" "b.glb" in the File > Import name box, then press Start Import in the Import Queue.
+- Terrain: FillBall fills the whole sphere, including air above the ground, so dig craters with an Air ball placed above the surface.
+  Raycasts against terrain filled in the same script may miss: fill in one call and measure in the next.
+- Sets away from other terrain need rock terrain around them (FillBlock rock, then hollow it with Air), or the sky shows through the gaps.
+- Lighting is global: one ModuleScript (ServerStorage.SetMoods) holds a mood per set; apply it before recording.

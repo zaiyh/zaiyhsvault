@@ -45,3 +45,18 @@ standard attachments added before accessories weld (see lab/roblox-studio-know-h
   shirt 116272305807950 + shorts 134296758259850 (Young Simon The Digger: bare midriff with wrap, brown shorts with waist tie; matches zaiyh's reference).
 - Big Bro: hair 80477994998369, shades 128184270984430 (face accessory; the hat-type 73189577615584 sat inside the head),
   flame cape 71632593743764, shirt 13664736727 (blue swirl tattoos, zaiyh asked for his tattoos; was 89339008545938), pants 128235853314475, scale 1.12.
+
+## Studio sets (2026-12-11, zaiyh: "just make all the sets and make them look good")
+All in place 3newwwww. Pictures: studio/stills/skydrill_sets/ (_all_sets.jpg). Lighting is global, so before recording a set's shots run
+`require(game.ServerStorage.SetMoods).apply("<mood>")`. Each set model has a Mood attribute.
+| Set | Where | Mood | Script lines |
+|---|---|---|---|
+| Village (Hearth Hollow + CaveShell + VillageFarm) | x 158-242, z 1962-2046, floor y 2 | cave | opening, digging, mushroom farmers, kids with dirt, Riko and Big Bro |
+| Set_QuakeSite | centre 420, 2003 | quake | "the ceiling split open", the face buried in rock, the keyhole, eyes open (MetalFace eyeglow: Neon + EyeLight) |
+| Set_DrillShaft | centre 620, 2003, 48 wide, 120 tall | shaft | "Up. Up. Up.", through rock, light above |
+| Set_Surface + Surface_Nature | crater 2000, 0 | surface | "the sky", wind, grass and hills; GlobalWind sways the grass |
+| Set_Palace | hill 2330, -60, faces the crater | palace | the soldiers, the stone palace |
+| Set_ThroneRoom | 2000, 2, 1000 (throne at the -Z end) | throne | the king, "Why?", "Trust me, boy" |
+| Set_Ending | ServerStorage.HiddenSets (move to workspace) | ending | clouds folding open, something looking down |
+Templates: ServerStorage.CaveKit, ServerStorage.SetKit (pivots at the bottom, front faces +Z of the frame you PivotTo).
+Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch, dirt_pile, rubble, column, throne, banner, tree, bush, tower_roof, cave kit).
