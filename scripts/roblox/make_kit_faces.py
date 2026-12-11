@@ -118,7 +118,8 @@ def fixed_variants():
                     s = 1 if ex < 224 else -1; ya, yb = ey - 9, ey - 2          # lid height at the outer and inner end
                     for x in range(int(ex - 22), int(ex + 22)):
                         t = (x - (ex - 22 * s)) / (44 * s); yl = ya + (yb - ya) * t
-                        for y in range(int(ey - 24), int(yl)): px[x, y] = (0, 0, 0, 0)
+                        for y in range(int(ey - 24), int(yl)):
+                            if (x - ex) ** 2 + (y - ey) ** 2 < 18 ** 2: px[x, y] = (0, 0, 0, 0)   # only the dot, never the brow above it
                     d.line(((ex - 24 * s, ya - 1), (ex + 24 * s, yb - 1)), fill=K, width=7)
             if "smirk" in marks:       # a small closed mouth, one corner turned up
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2
