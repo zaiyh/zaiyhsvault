@@ -1,4 +1,4 @@
-# Roblox Studio know-how
+﻿# Roblox Studio know-how
 
 How to make video in Roblox Studio without it breaking. Look and pacing come from Old Souls (`lab/old-souls-study.md`), never from here.
 Distilled 2026-12-11 from github.com/laSenu/roblox-in-this-town (MIT); only the technical parts were kept, plus our own finds.
@@ -104,4 +104,6 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - Creator Store search hits are mostly keyword-stuffed spam uploads; rank by toolbox API votes + verified + scriptCount 0 + meshPart count, then look.
 - Never start Roblox Studio from the Start menu while it is open: that entry runs RobloxStudioInstaller, which closes the open Studio (it happened 2026-12-11; cloud autosave kept the work). Reach the open window through the taskbar instead. The studio_id changes after a restart: call list_roblox_studios again.
 - Viewport set up 2026-12-11: Avatar Settings and Terrain Editor closed, ribbon collapsed (double-click a ribbon tab) -> 1452x823.
-- **Roblox Studio videos render at 60 fps** (zaiyh, 2026-12-11): frame(t) at t = i/60, ffmpeg -r 60. Twice the frames of 30 fps, so ~2x render time (~0.3-0.9 s/frame: a 90 s video is 5400 frames, ~30-80 min). Mixamo keys are 15/s with linear easing, fine at 60.
+- **Roblox Studio videos are 30 fps** like Old Souls (zaiyh, 2026-12-11; briefly 60, changed back the same day): frame(t) at t = i/30, ffmpeg -r 30.
+
+- Catalog clothes on our R6 rigs: the Friend rig has no standard attachments (HairAttachment, HatAttachment, FaceFrontAttachment, NeckAttachment, BodyBackAttachment...), so Humanoid:AddAccessory welds nothing. Add them first, then weld each Handle to the matching body attachment. Prefer face-accessory shades (FaceFrontAttachment) over hat-type ones, which can sit inside the head. Catalog search: catalog.roblox.com/v1/search/items/details?Keyword=...&Category=3 (classic clothes) or 11 (accessories); InsertService:LoadAsset works for free-to-insert catalog items even when insert_asset 404s.

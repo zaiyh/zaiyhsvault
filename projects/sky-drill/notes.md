@@ -1,8 +1,8 @@
-# sky-drill: "Nobody Goes Above Ground"
+﻿# sky-drill: "Nobody Goes Above Ground"
 
 ## Stage 3: voice-over (2026-12-11) APPROVED
 - Raw read: ElevenLabs "Adam - Dominant, Firm" (eleven v4), kept as `audio/narration_eleven_raw.wav` + `words_v1.json`
-  (157 s, 151 wpm, clean: peak -0.6 dBFS, no clipping; aligner missed only "Grown-ups" Ã—2, interpolated).
+  (157 s, 151 wpm, clean: peak -0.6 dBFS, no clipping; aligner missed only "Grown-ups" Ãƒâ€”2, interpolated).
 - Studio default applied: `slow_section.py ... 348 395 1.6 0.272 1.28 0.51` (body 1.6x, reveal "The king looked up" to
   the end at 1.28x with longer pauses) -> `audio/narration.wav` + `words.json`. No pitch change (zaiyh 2026-12-11:
   same as royals; a first +4 version was rejected).
@@ -36,4 +36,12 @@ zaiyh heard a cut in the old narration.wav. Cause: slow_section started the slow
 (the one drop at "in its" is natural and is also in the raw read). The join sits in silence.
 Lesson: start a slowed section at a word that follows a real pause, never in the middle of a phrase.
 
-- 2026-12-11 (zaiyh): Studio version of this video, Old Souls quality, rendered at 60 fps.
+- 2026-12-11 (zaiyh): Studio version of this video, Old Souls quality, rendered at 30 fps like Old Souls (60 was asked, then changed back to 30 the same day).
+
+## Studio cast (2026-12-11, zaiyh: Riko = Simon the Digger, Big Bro = Kamina, from the Roblox catalog)
+Saved in the place at ServerStorage.Cast (Riko, BigBro); items in ServerStorage.SimonKit / KaminaKit. R6 rigs need the
+standard attachments added before accessories weld (see lab/roblox-studio-know-how.md).
+- Riko: hair 94285694574202 (Simon Hair | Gurren Lagann), jacket 138907233786928, core-drill necklace 105690174977603,
+  navy torso, brown legs.
+- Big Bro: hair 80477994998369, shades 128184270984430 (face accessory; the hat-type 73189577615584 sat inside the head),
+  flame cape 71632593743764, shirt 89339008545938, pants 128235853314475, scale 1.12.
