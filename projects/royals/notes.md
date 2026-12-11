@@ -285,3 +285,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v11 (2026-12-11): the 'mirrors' zaiyh saw shaking were the rib banners seen from inside; removed from royals_palace (other palace shots still show them in their old frames). Shot 1 re-rendered and spliced onto v9 again. Band frame change median 0.41, max 0.76, no jumps. out/Royals full render v11.mp4.
 
+- zaiyh loves v11 (2026-12-11): 'I love it'; no other part needs re-rendering (the other palace shots stay as they are). Frames and earlier outputs kept until zaiyh says it's final.
+
