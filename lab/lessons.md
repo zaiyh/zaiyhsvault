@@ -192,6 +192,8 @@ From "pig-pet" storyboard (zaiyh, 2026-12-06):
 - **Dialogue = close-up on the speaker** (zaiyh: "when dialogue is going on, there need to be more close-ups to their
   face"). Any shot where a character says or is quoted saying a line: `close_on` the speaker with `talk=True`, not an
   OTS or a two-shot. Reactions to a line ("everyone calls me Bacon") are a close-up on the one reacting, crowd blurred.
+  Narration is the narrator's inner voice: no mouth moves on it (zaiyh 2026-12-11). Reference for when and how mouths
+  move: Old Souls (zaiyh likes how it does it); study its talking shots if a talking test clip looks off.
 - **9:16 eats two-shots after the snap zoom.** `k.energy` snaps 24 % closer on far shots on top of the push; in 9:16
   that pushed the second person out of every two-shot and wide (storyboard v2: stood, thanks, old photo). Put two-shots
   and wides in `k.energy(skip=...)`, and stage pairs in line with the camera (in 9:16 the frame is only ~15 degrees
