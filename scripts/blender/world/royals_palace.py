@@ -54,10 +54,7 @@ for k in range(64):
     B((0.46, 0.08, 0.06), (PX + math.cos(a) * 4.6, PY + math.sin(a) * 4.6, ZF + 1.12), GOLD(), rot=(0, 0, a + R(90)), bevel=0)
 
 # ------------------------------------------------------------------ the court round the wall: banners on the ribs, braziers, a throne, the stair, the book
-for k in range(12):
-    a = k * math.pi / 6 + R(15)
-    if abs(math.sin(a) + 1) < 0.3: continue                                              # keep the stair side clear
-    RW.banner(PX + math.cos(a) * (RR - 0.2), PY + math.sin(a) * (RR - 0.2), ZF + 6.5, 1.4, 4.0, rot_z=a + R(90))
+# no banners on the ribs: from inside they read as framed mirrors and kept shaking (zaiyh 2026-12-11: "just remove them")
 FIRE = P("#ffb040", emit="#ffc860", strength=20)
 for k in range(4):
     a = k * math.pi / 2 + R(45); x, y = PX + math.cos(a) * 6.8, PY + math.sin(a) * 6.8
