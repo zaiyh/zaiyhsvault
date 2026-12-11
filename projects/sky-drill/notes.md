@@ -22,4 +22,8 @@
   Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). It is Simon's hair (zaiyh), with the goggles on top (zaiyh: "don't forget the goggles"). The goggles are painted in
   its texture (red frame, yellow lenses), not separate geometry, so the hair uses its own texture
   (Riko_simonhair.png, decoded from Studio's KTX2 cache) with NO "color": a tint would turn the goggles navy too.
-- Big Bro: Megumi for now; zaiyh is choosing from the 18 anime hairs (out/blender/anime_hairs_a.png / _b.png).
+- Big Bro's hair: zaiyh picked catalog 120172615382498 (Kamina's blue spiky hair). zaiyh holds licences for all props and
+  clothing used, and this replaces the "don't copy Kamina" brief for the hair only. library/BigBro/BigBro_kaminahair.obj
+  plus its texture, pulled the same way as Riko's. 45% of the texture is cut-out strand cards, so its cast entry has
+  "alpha": true (new in r6.roblox_hair). The worn position comes from Head.HairAttachment * Handle.HairAttachment^-1:
+  in Edit mode the AccessoryWeld hadn't moved the handle (it sat 500 studs away).

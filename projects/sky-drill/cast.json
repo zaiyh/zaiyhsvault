@@ -1,5 +1,5 @@
 {
- "_note": "sky-drill cast (stage 4, 2026-12-11). Clothes made per video by scripts/roblox/make_clothing.py from assets/roblox/clothing/sky-drill/outfits.json. Underground = earthy work clothes; palace = purple/gold king, steel-grey soldiers. Big Bro is NOT Kamina: black hair, teal hoodie, goggles, no cape, no shades, no bare chest. scale: Riko 0.82 (smallest digger), Big Bro 1.12, kids 0.72.",
+ "_note": "sky-drill cast (stage 4, 2026-12-11). Clothes made per video by scripts/roblox/make_clothing.py from assets/roblox/clothing/sky-drill/outfits.json. Underground = earthy work clothes; palace = purple/gold king, steel-grey soldiers. Hair: zaiyh's own picks, licensed (2026-12-11): Riko = Simon's hair with its goggles, Big Bro = Kamina's blue hair. Big Bro's clothes stay his own: teal hoodie, goggles, no cape, no shades, no bare chest. scale: Riko 0.82 (smallest digger), Big Bro 1.12, kids 0.72.",
  "_sheets": {
   "main": "riko:hopeful,bigbro:grin,chief:sick,king:gloomy",
   "support": "soldier_a:stern,soldier_b:determined,digger:neutralTalk,farmer:smug,kid:excited"
@@ -12,7 +12,7 @@
  },
  "bigbro": {
   "build": "story", "skin": "#a86f4c", "scale": 1.12,
-  "hair": {"roblox": [{"files": ["library/MegumiRyomenSukunaModel/MegumiRyomenSukunaModel_Handle84.obj"], "color": "#151214"}]},
+  "hair": {"roblox": [{"files": ["library/BigBro/BigBro_kaminahair.obj"], "catalogId": 120172615382498, "alpha": true}]},
   "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/bigbro_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/bigbro_pants.png"},
   "gear": {"goggles": "#e0902a"}
  },

@@ -714,5 +714,12 @@
    "library/Riko/Riko_simonhair.obj"
   ],
   "catalogId": 94285694574202
+ },
+ "BigBro": {
+  "files": [
+   "library/BigBro/BigBro_kaminahair.obj"
+  ],
+  "catalogId": 120172615382498,
+  "alpha": true
  }
 }

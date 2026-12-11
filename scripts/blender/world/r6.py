@@ -477,7 +477,8 @@ def fit_hair(allv):
 _HAIR = {}   # hair files -> (their meshes, where they sit on the head)
 def roblox_hair(sets, hc, parent):
     """Hair/hat meshes exported from Studio, fitted on the dummy head (fit_hair).
-    sets: [{"files": [...], "color": "#hex", "offset": [x, y, z] studs, "turns": 0-3 to override the facing}]"""
+    sets: [{"files": [...], "color": "#hex", "offset": [x, y, z] studs, "turns": 0-3 to override the facing,
+            "alpha": true to cut the mesh out with the texture's transparency}]"""
     for st in sets:
         paths = [os.path.join(RBX, "hair", f) for f in st["files"]]
         hk = tuple(paths)
@@ -499,6 +500,7 @@ def roblox_hair(sets, hc, parent):
                 m = bpy.data.materials.new("hairtex"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
                 it = nt.nodes.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(tex, check_existing=True)
                 bs.inputs["Roughness"].default_value = 0.6; col = it.outputs["Color"]
+                if st.get("alpha"): nt.links.new(it.outputs["Alpha"], bs.inputs["Alpha"])   # strand cards cut out by the texture (sky-drill: Big Bro's Kamina hair)
                 if st.get("color"):   # recolour: keep the strands' light and dark, scaled so their average is exactly "color"
                     px = np.array(it.image.pixels[:], np.float32).reshape(-1, 4); px = px[px[:, 3] > 0.5] if (px[:, 3] > 0.5).any() else px
                     mean = max(1e-3, float(((px[:, :3] ** 2.2) @np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
