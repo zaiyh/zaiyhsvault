@@ -143,7 +143,7 @@ from mathutils import Quaternion
 LENS = 32
 FRAME_H = {"close": 5.0, "mcu": 7.0, "medium": 10.5}                     # frame height in head heights
 ELEV = {"tense": -9, "fear": 16, "sad": 22, "cold": -10, "mock": -12, "proud": -14, "shock": 8, "awe": -16, "happy": 10, "calm": 12}
-CAM_FIX = {91: "medium", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 wider so it does not repeat 83; shot: "set" (keep the set view, still moving) or a size, after the storyboard review
+CAM_FIX = {58: "set", 91: "medium", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 wider so it does not repeat 83; shot: "set" (keep the set view, still moving) or a size, after the storyboard review
 
 def heads():
     """every shown avatar root -> (chin, crown) of its head mesh"""
@@ -222,7 +222,7 @@ def path(E, A, m, n_frames, own):
         k, lat, up = m["k"] * shrink, m["lat"] * shrink, m["up"] * shrink
         S = A + D * (1 + k) + right * lat * L + Vector((0, 0, up * L))
         if m["arc"]: S = A + Matrix.Rotation(math.radians(m["arc"] * shrink), 3, "Z") @ (S - A)
-        if free(A + (S - A).normalized() * 0.35, S, own) >= (S - A).length - 0.35 - 0.05: break
+        if free(A + (S - A).normalized() * 0.35, S, own) >= (S - A).length - 0.35 - 0.05 and (k == 0 or free(E, S, own) >= (S - E).length - 0.05): break   # the travel itself must be clear too (shot 53 flew through a tower)
     ph = [((hash((round(E.x, 2), i)) % 628) / 100) for i in range(4)]
     out = []
     for i in range(n_frames):
@@ -237,7 +237,7 @@ def path(E, A, m, n_frames, own):
 def plan_shot(n, cam, f0, f1):
     """a list of (first frame, per-frame placements) parts for shot n: one or two angles"""
     H = heads(); A0 = cam.constraints[0].target.location.copy() if cam.constraints else cam.location
-    subj = subject(n, H, A0); side = 1 if (n // 2) % 2 else -1; fix = CAM_FIX.get(n)   # n and n+2 swap sides (15 and 17 were the same close-up of Aldric)
+    subj = subject(n, H, A0); side = 1 if (n // 2) % 2 else -1; fix = CAM_FIX.get(n) or ("set" if "_two" in BS.view_of(n) else None)   # n and n+2 swap sides (15 and 17 were the same close-up of Aldric)
     seq = ("mcu", "close", "medium", "close", "mcu", "close")
     size = fix or ("close" if BS.MOOD.get(n) in ("shock", "fear") else seq[n % len(seq)])
     parts = []
