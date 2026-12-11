@@ -242,6 +242,12 @@ if FIRE_V:
               rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
         o["t0"], o["sz0"], o["ox"], o["oy"], o["oz"], o["rz0"], o["nocull"] = t, sz, ox, oy, oz, o.rotation_euler.z, 1
         royals_rage.DRIFT.append((o, rise))
+    sr = random.Random(4242)   # more smoke (zaiyh 2026-12-11, "not overboard"): two big columns off the tops of the taller flames
+    for k in range(0 if RAGE_V else 36):
+        t = (k % 18) / 18; side = -1 if k < 18 else 1; sz = 0.9 + t * 1.7
+        a = (HX + side * sr.uniform(0.6, 1.8), HY + sr.uniform(-0.8, 0.8), H_ + 4.5 + sr.uniform(-0.4, 0.4)); d = (2.0 + side * 1.2, 3.5, 13.0)
+        o = B((sz, sz, sz), tuple(a[i] + d[i] * t for i in range(3)), sr.choice(SMK), rot=(R(sr.uniform(0, 45)), R(sr.uniform(0, 45)), R(sr.uniform(0, 90))), bevel=0.08 * sz)
+        royals_rage.drift(o, royals_rage.wisp, a=a, d=d, t0=t, loop=420, s0=0.9, s1=2.6, sz0=sz, rz0=o.rotation_euler.z)
     RW.sun_crest(GATE[0], GATE[1] - 0.12, 0.7, 0.32)                                                   # the royal crest, nailed to the gate
     C(0.03, 0.08, (GATE[0], GATE[1] - 0.15, 0.7), IRON, rot=(R(90), 0, 0), verts=6)
     RW.cake(CAKE[0], CAKE[1], 0.0, ruined=True, seed=12)                                                # the birthday cake, face down in the mud beside him
