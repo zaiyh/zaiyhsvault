@@ -117,7 +117,7 @@ def live_faces(n):
     its owner's name, and whether its owner speaks this shot: a line with a quote is the first person STAGING names;
     every other line is Ren's narration, so Ren talks whenever he is in the shot (zaiyh 2026-12-11: faces must talk)"""
     words = BS.SHOTS[n - 1][0]; quoted = any(q in words for q in "\"“")
-    speaker = next((k.lstrip("+") for k in BS.STAGING.get(n, {}) if not k.startswith("-")), "") if quoted else "ren"
+    speaker = next((k.lstrip("+") for k in BS.STAGING.get(n, {}) if not k.startswith("-")), "") if quoted else ""   # narration is Ren's inner voice: no mouth moves (zaiyh 2026-12-11)
     out, seen = [], set()
     for o in bpy.data.objects:
         if o.type != "MESH" or o.hide_render or not o.material_slots: continue
@@ -356,7 +356,7 @@ def video_shot(n, cam, kw):
     f0, f1 = SPAN[n]; scn = bpy.context.scene
     c = cam.copy(); c.data = cam.data.copy(); scn.collection.objects.link(c)
     words = BS.SHOTS[n - 1][0]; stg = BS.STAGING.get(n, {})
-    speaker = next((k.lstrip("+") for k in stg if not k.startswith("-")), "") if any(q in words for q in "\"“") else "ren"
+    speaker = next((k.lstrip("+") for k in stg if not k.startswith("-")), "") if any(q in words for q in "\"“") else ""
     staged = {k.lstrip("+"): (v[4] if k.startswith("+") else v[0]) for k, v in stg.items() if isinstance(v, tuple) and not k.startswith("-")}
     walkers, keyed = animate_people(n, f0, f1, speaker, staged)
     scn.frame_set(f0)
