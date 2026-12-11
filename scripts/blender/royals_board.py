@@ -143,7 +143,7 @@ from mathutils import Quaternion
 LENS = 32
 FRAME_H = {"close": 5.0, "mcu": 7.0, "medium": 10.5}                     # frame height in head heights
 ELEV = {"tense": -9, "fear": 16, "sad": 22, "cold": -10, "mock": -12, "proud": -14, "shock": 8, "awe": -16, "happy": 10, "calm": 12}
-CAM_FIX = {58: "set", 91: "medium", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 wider so it does not repeat 83; shot: "set" (keep the set view, still moving) or a size, after the storyboard review
+CAM_FIX = {58: "set", 72: "set", 91: "medium", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 wider so it does not repeat 83; shot: "set" (keep the set view, still moving) or a size, after the storyboard review
 
 def heads():
     """every shown avatar root -> (chin, crown) of its head mesh"""
