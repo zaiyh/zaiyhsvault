@@ -833,7 +833,7 @@ def palace():
 def _glass():
     m = bpy.data.materials.new("crownGlass"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (0.8, 0.9, 1.0, 1); b.inputs["Roughness"].default_value = 0.05
-    b.inputs["Transmission Weight"].default_value = 0.9; b.inputs["Alpha"].default_value = 0.35
+    b.inputs["Transmission Weight"].default_value = 0.0; b.inputs["Alpha"].default_value = 0.35   # no refraction: the raytraced transmission was re-sampled each frame and everything seen through the crown shook (zaiyh 2026-12-11)
     try: m.surface_render_method = "BLENDED"
     except Exception: pass
     return m
