@@ -4,7 +4,7 @@ tags:
   - test
   - roblox-studio
 date: 2026-12-11
-status: ready
+status: done
 ---
 
 # Roblox Studio Test: build a city
@@ -41,4 +41,37 @@ Put them next to Old Souls frames and a Royals frame, then judge detail, "feels 
 Write the result below and tell zaiyh.
 
 ## Result
-(not run yet)
+Run 2026-12-11 by Claude in zaiyh's place "3newwwww" (zaiyh: clear it and use it; the old contents were moved to
+ServerStorage/OldWorkspace, not deleted). Saved to Roblox as place version 15. Stills: `studio/shots/`, assets: `studio/assets.md`.
+About 40 Studio tool calls: 9 build scripts, 20 asset inserts, 9 screenshots.
+
+**Built:** a crossing of two streets with zebra crossings and sidewalks, 10 different buildings (12 shop signs, awnings,
+posters, planters, 241 lit windows), 24 streetlights, 7 parked cars, benches, bins, a bus stop, 4 strings of lights,
+a hardware shop you can walk into, a ground-floor apartment behind glass (bed, sofa, TV, lamp, shelf, pictures),
+10 real R6 avatars posed (hero and friend facing each other, walkers, a sitter, a pair talking, a shopper, one crossing).
+
+| still | edge density |
+|---|---|
+| 1 wide street | 8.2 % |
+| 2 medium, two talking | 5.0 % |
+| 3 close-up over the friend's shoulder | 7.3 % |
+| 4 inside the shop | 6.9 % |
+| **mean** | **6.9 %** (Old Souls 7.6 %, Royals/Blender 3.3 %) |
+
+(Same Canny measure as `scripts/qa_score.py`, on a 3:4 centre crop. Studio frames are aliased like the old Three.js
+engine, so they get no Blender gain.)
+
+**Judgement:**
+- **Detail:** much closer to Old Souls than Royals. Free models bring brick, window frames, cars and shelves we would
+  never model by hand. Gap on detail mostly closed.
+- **Feels like a world:** yes on the street. String lights, lit windows, awnings, signs and parked cars read as a
+  lived-in block at dusk, and the wide shot has depth like Old Souls' night streets. The shop interior is weak: one flat,
+  evenly lit brick box with a few props. Old Souls rooms are fuller and lit from one side.
+- **Characters:** they are the real thing (same avatars as the reference style), and limbs pose fine. Faces and the
+  bobbing anime look of Old Souls still need expressions and animation, which stills cannot show.
+- **Limits found:** `Lighting.Technology` cannot be set from a script, so the stills are NOT in Future lighting:
+  zaiyh must set it in Properties. `.rbxl` save-to-file is a Studio menu action (File > Save to File As), not
+  scriptable. Screenshots time out when several are taken at once. Studio stills are aliased, no motion blur or soft
+  shadows: Blender still wins on render quality.
+- **Verdict:** Studio + free models closes most of the world-detail gap in one session. The best mix is likely to
+  build sets in Studio and render them in Studio (or export to Blender) with our camera rules.
