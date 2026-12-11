@@ -11,7 +11,7 @@ sound library (`sfx/`, plus "short Roblox story soundboard" for background track
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
   Last video: `projects/liars-blue` ("Liars Turn Blue Here"), finished and approved by zaiyh 2026-12-09 (out/liars-blue_blender.mp4).
   In progress: `projects/sky-drill` ("Nobody Goes Above Ground"), voice approved, stage 4 next: read its HANDOFF.md first.
-  Current video: `projects/royals` ("Don't Outshine The Royals"), script at stage 2 (see its notes.md); a Blender fight test comes first.
+  Finished: `projects/royals` ("Don't Outshine The Royals"), final approved by zaiyh 2026-12-11 (out/Royals full render v11.mp4).
 - Fights and action beats: follow `skills/fight-scenes-animations-vfx/SKILL.md` ("Fight scenes / animations with VFX").
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.

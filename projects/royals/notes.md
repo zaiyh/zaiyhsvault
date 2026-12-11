@@ -287,3 +287,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - zaiyh loves v11 (2026-12-11): 'I love it'; no other part needs re-rendering (the other palace shots stay as they are). Frames and earlier outputs kept until zaiyh says it's final.
 
+- FINAL (2026-12-11): zaiyh: 'The 11 is the final.' Final video: out/Royals full render v11.mp4.
+
