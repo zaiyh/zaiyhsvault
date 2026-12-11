@@ -711,13 +711,13 @@
  },
  "Riko": {
   "files": [
-   "library/Riko/Riko_simonhair.obj"
+   "library/Riko/Riko_Handle1.obj"
   ],
   "catalogId": 94285694574202
  },
  "BigBro": {
   "files": [
-   "library/BigBro/BigBro_kaminahair.obj"
+   "library/BigBro/BigBro_Handle1.obj"
   ],
   "catalogId": 120172615382498,
   "alpha": true

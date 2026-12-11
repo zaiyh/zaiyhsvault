@@ -29,6 +29,6 @@ then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. 
   `wear_obj.py` with Head.HairAttachment.CFrame * Handle.HairAttachment.CFrame:Inverse() (in Edit mode the weld may not have moved the handle yet). Check the decoded size equals Handle.Size.
   Texture: point Studio's camera at the hair so the full-size texture streams in, then decode the new
   `rbx-storage` KTX2 (BC1/BC3 + zstd) with `scripts/roblox/ktx2_png.py`, run by Blender's bundled
-  `5.3/python/bin/python.exe` (it has zstandard). Save it as `<same name>.png` next to the OBJ.
-  First used for sky-drill's Riko: `library/Riko/` (catalog 94285694574202, "simonhair").
+  `5.3/python/bin/python.exe` (it has zstandard). Save as `library/<Rig>/<Rig>_Handle1.obj` + `.png` like the other rigs, add it to hair.json and index.json.
+  First used for sky-drill: `library/Riko/` (94285694574202, Simon) and `library/BigBro/` (120172615382498, Kamina).
 - "color" in cast.json recolours a hair texture: its strand detail is kept, its average becomes that colour.

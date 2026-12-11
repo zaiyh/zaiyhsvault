@@ -2157,5 +2157,35 @@
   "other": {
    "Handle2": "headphones/glasses/other"
   }
+ },
+ {
+  "name": "Riko",
+  "file": "Studio rbx-storage cache, catalog 94285694574202: simonhair (Simon's hair, goggles painted on)",
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "hair": [
+   "Handle1"
+  ],
+  "faces": [],
+  "other": {},
+  "catalogId": 94285694574202
+ },
+ {
+  "name": "BigBro",
+  "file": "Studio rbx-storage cache, catalog 120172615382498: kamina1Accessory (Kamina's hair)",
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "hair": [
+   "Handle1"
+  ],
+  "faces": [],
+  "other": {},
+  "catalogId": 120172615382498
  }
 ]
