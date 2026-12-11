@@ -1,6 +1,6 @@
-"""Wooden wheelbarrow prop for Roblox Studio, built in Blender (Old Souls style: bevelled, painted, baked shading).
+﻿"""Wooden wheelbarrow prop for Roblox Studio, built in Blender (Old Souls style: bevelled, painted, baked shading).
 
-    blender -b -P scripts/blender/props/wheelbarrow.py -- out/props/wheelbarrow
+    blender -b -P scripts/blender/props/wheelbarrow.py -- library/props/wheelbarrow
 
 Writes into the out dir:
   preview.png           Eevee look-check
