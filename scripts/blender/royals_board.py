@@ -202,8 +202,7 @@ def part_cam(n, base_cam, size, side, H, subj, kind):
         return base_cam.location.copy(), A, mv, set()
     chin, crown = H[subj]; hh = max(0.05, crown.z - chin.z); hc = (chin + crown) / 2; own = set(tree(subj))
     span = FRAME_H[size] * hh; d = span / (2 * math.tan(math.atan(18 / LENS)))
-    base = base_cam.location - hc; base.z = 0
-    base = base.normalized() if base.length > 1e-3 else Vector((0, -1, 0))
+    yw = subj.matrix_world.to_euler().z; base = Vector((math.sin(yw), -math.cos(yw), 0))   # the side his face is on (an R6 faces -y at yaw 0), never the back of his head
     e = math.radians(ELEV.get(BS.MOOD.get(n, "calm"), 10))
     for yaw in (28 * side, -28 * side, 45 * side, -45 * side, 12 * side, 0):
         h = Matrix.Rotation(math.radians(yaw), 3, "Z") @ base; v = Vector((h.x * math.cos(e), h.y * math.cos(e), math.sin(e)))
