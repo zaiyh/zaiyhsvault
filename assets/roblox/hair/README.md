@@ -1,4 +1,4 @@
-﻿# Roblox hair (from Roblox Studio)
+# Roblox hair (from Roblox Studio)
 
 ## The hair library: zaiyh's hairs (2026-12-09, the main source)
 zaiyh exports rigs wearing hair from Studio to `Documents/roblox blendeer/hair/*.obj`. All of it is saved here, **hair only**
@@ -26,7 +26,7 @@ then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. 
   No hands on Studio (zaiyh away): scripts can't read a hair you don't own, but wearing it makes Studio cache the mesh.
   Take the newest `%LOCALAPPDATA%/Roblox/rbx-storage/**` file holding "version 7.00", decode it with
   `scripts/roblox/rbxmesh_draco.py <cache file> <loose.obj>` (Blender's Draco DLL, no Blender run), then
-  `wear_obj.py` with Head.CFrame:ToObjectSpace(Handle.CFrame). Check the decoded size equals Handle.Size.
+  `wear_obj.py` with Head.HairAttachment.CFrame * Handle.HairAttachment.CFrame:Inverse() (in Edit mode the weld may not have moved the handle yet). Check the decoded size equals Handle.Size.
   Texture: point Studio's camera at the hair so the full-size texture streams in, then decode the new
   `rbx-storage` KTX2 (BC1/BC3 + zstd) with `scripts/roblox/ktx2_png.py`, run by Blender's bundled
   `5.3/python/bin/python.exe` (it has zstandard). Save it as `<same name>.png` next to the OBJ.
