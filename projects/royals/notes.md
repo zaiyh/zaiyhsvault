@@ -293,3 +293,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v13 (2026-12-11): duel in order with the charge/clash once (zaiyh saw it twice in v12): fight@0, 1.9, 3.133, 5.27, 6.47, 9.133, 15.17, 17.73, 19.93. Stand-up shot (ald_fury, duel frames 588-627) re-rendered without depth of field or motion blur into out/fight_royals_fix (zaiyh: 'it blurs when he stands up'); the old duel frames are kept. out/Royals full render v13.mp4.
 
+- FINAL (2026-12-11): zaiyh: v13 is the final (replaces v11). Final video: out/Royals full render v13.mp4.
+
