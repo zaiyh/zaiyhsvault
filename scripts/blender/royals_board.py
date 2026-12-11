@@ -374,8 +374,9 @@ def video_shot(n, cam, kw):
     frames = ends if os.environ.get("BOARD_VIDEO_STILLS") else range(f0, f1)   # stills: each angle's first and last frame
     over = os.environ.get("BOARD_VIDEO_OVERWRITE") == "1"
     live = live_faces(n)
-    hid = [] if os.environ.get("BOARD_NOCULL") else cull(c, sorted({f0 + (f1 - 1 - f0) * k // 6 for k in range(7)} | set(ends)), place)
     RRm = sys.modules.get("royals_rage")   # the rage set's fire and lightning move: drawings on 2s, spins, pulses, the blast
+    for e in [e for sets in (RRm.VARS if RRm else []) for e in sets]: e.scale = (1, 1, 1)   # cull must see every drawing, or the hidden ones stay hidden
+    hid = [] if os.environ.get("BOARD_NOCULL") else cull(c, sorted({f0 + (f1 - 1 - f0) * k // 6 for k in range(7)} | set(ends)), place)
     if RRm and RRm.VARS: RRm.begin(f0, f1, grow="went white" in words)
     def faces(f):   # blinks on each person's own rhythm; the speaker's mouth opens and shuts on the syllables of each word
         if RRm and RRm.CARDS: place(f); RRm.face_aura(tuple(c.location))   # flame cards face the moving camera every frame
