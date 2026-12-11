@@ -267,3 +267,5 @@ House fire: connected cel flame sheets wrap the hut, climbing ~1.5 houses over t
 ## v4, 2026-12-11
 Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass crown's top cap; lifted 6 cm in royals_world). Shot 7: a gray kid holding a broom by the courtyard brazier. Shot 73: Ren walks carrying the cake (walkCarry pose; the cake is parented to the walker for the shot). Out: out/royals_blender_v4.mp4 (= out/Royals full render v4.mp4), phone copy out/royals_blender_v4_phone.mp4; full size delivered via vidIQ upload.
 
+- 2026-12-11: zaiyh couldn't hear the background track over the voice: music now 6 dB under the voice (--bed-db 6), replacing 10.
+
