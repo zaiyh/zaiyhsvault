@@ -826,7 +826,7 @@ def palace():
     for k in range(12):
         a = k * math.pi / 6; C(0.45, 14, (x + math.cos(a) * 8.6, y + math.sin(a) * 8.6, zt + 30), GOLD(), verts=8)   # crown ribs
     C(9.2, 14, (x, y, zt + 30), _glass(), verts=32)
-    cone(9.8, 8, (x, y, zt + 41), GOLD(), verts=32, rot_z=0); C(0.25, 8, (x, y, zt + 49), GOLD(), verts=8)
+    cone(9.8, 8, (x, y, zt + 41.06), GOLD(), verts=32, rot_z=0)   # lifted: its base sat exactly on the glass top and the two flickered (z-fight, zaiyh 2026-12-11); C(0.25, 8, (x, y, zt + 49), GOLD(), verts=8)
     crystal(CRYSTAL, 7.0, glow=14.0, cracked=CRACKED)
     W.light("crystalL", "POINT", CRYSTAL, hexc("#ffe8a8"), 60000, 3.0)
 

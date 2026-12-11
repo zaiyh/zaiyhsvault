@@ -263,7 +263,7 @@ def plan_shot(n, cam, f0, f1):
 # walkers cross the ground with a stride and bob, the staged gesture lands on the shot's second word, the speaker nods and
 # beats a hand on the words, everyone else breathes, shifts weight and glances round; sitters turn their heads.
 import random
-STILL_POSES = ("stand", "walk", "sit", "sitTalk", "sitEat", "sitFloor")
+STILL_POSES = ("stand", "walk", "walkCarry", "sit", "sitTalk", "sitEat", "sitFloor")
 def pivots(root):
     out = {}
     for o in root.children_recursive:
@@ -299,8 +299,9 @@ def animate_people(n, f0, f1, speaker, staged_pose):
         sp = staged_pose.get(key)                         # the gesture STAGING gives this shot: rest -> pose on the 2nd word
         gesture = sp and sp not in STILL_POSES and not sit and not sp.startswith(("kneel", "lie"))
         rest = pose_rot("stand") if gesture else None
-        if pose == "walk":   # swing from a straight stand: the "walk" pose is a frozen mid-step, and swinging on top of it limped
-            for k in ("hipR", "hipL", "armR", "armL"):
+        carry = pose == "walkCarry"   # walking with something held out in both hands (shot 73: the cake): the arms stay put
+        if pose in ("walk", "walkCarry"):   # swing from a straight stand: the "walk" pose is a frozen mid-step, and swinging on top of it limped
+            for k in ("hipR", "hipL") + (() if carry else ("armR", "armL")):
                 if k in base: base[k] = (0.0, 0.0, 0.0)
             yaw = r.rotation_euler.z; fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); start = r.location.copy()
             # a natural walk (as fight_test.walk_cycle): the speed comes from the stride, so the planted foot never slides
@@ -309,14 +310,14 @@ def animate_people(n, f0, f1, speaker, staged_pose):
         for lf in range(N):
             f = f0 + lf; d = {k: [0.0, 0.0, 0.0] for k in pv}
             sway = math.sin(lf / 45 * 2 * math.pi + ph); breath = math.sin(lf / 38 * 2 * math.pi + ph)
-            if pose == "walk":
+            if pose in ("walk", "walkCarry"):
                 ph_ = math.pi * lf / step + ph; s = math.sin(ph_); a = amp * s
                 # the body dips as the legs spread (feet stay on the ground), plus a small lift as each foot passes under
                 r.location = start + walkers[r] * lf + Vector((0, 0, -2 * r6.U * (1 - math.cos(a)) + 0.008 * abs(math.cos(ph_)))); r.keyframe_insert("location", frame=f)
                 if "hipR" in d: d["hipR"][0] += a
                 if "hipL" in d: d["hipL"][0] -= a
-                if "armR" in d: d["armR"][0] += -0.6 * a - rad(4)   # arms opposite the legs, smaller, hanging a touch forward
-                if "armL" in d: d["armL"][0] += 0.5 * a - rad(4)
+                if "armR" in d and not carry: d["armR"][0] += -0.6 * a - rad(4)   # arms opposite the legs, smaller, hanging a touch forward
+                if "armL" in d and not carry: d["armL"][0] += 0.5 * a - rad(4)
                 if "body" in d: d["body"][0] += rad(3); d["body"][2] += 0.12 * a   # upright with a slight lean, the chest turning against the hips
                 if "headpivot" in d: d["headpivot"][2] -= 0.1 * a                    # the head stays looking ahead
             elif sit:
@@ -370,6 +371,12 @@ def video_shot(n, cam, kw):
     speaker = next((k.lstrip("+") for k in stg if not k.startswith("-")), "") if any(q in words for q in "\"“") else ""
     staged = {k.lstrip("+"): (v[4] if k.startswith("+") else v[0]) for k, v in stg.items() if isinstance(v, tuple) and not k.startswith("-")}
     walkers, keyed = animate_people(n, f0, f1, speaker, staged)
+    held = []   # what a carrying walker holds (the cake) rides on him: parented for the shot, put back after
+    scn.frame_set(f0)   # the walker at his first step, not where the keying loop left him
+    for r in [r for r in walkers if r.get("pose") == "walkCarry"]:
+        for o in [o for o in bpy.data.objects if o.name.split(".")[0] == "cake" and o.parent is None and not o.hide_render]:
+            mw = o.matrix_world.copy(); held.append((o, mw)); o.parent = r; o.matrix_world = mw
+            for m in [o] + list(o.children_recursive): m["nocull"] = 1
     scn.frame_set(f0)
     parts, subj = plan_shot(n, cam, f0, f1)
     follow = walkers.get(subj, Vector()) if subj is not None else Vector()   # the camera travels with a walking subject
@@ -417,6 +424,7 @@ def video_shot(n, cam, kw):
     for node, base, *_ in live: node.image = base
     for o in hid: o.hide_render = False
     for o, loc, rot in keyed: o.animation_data_clear(); o.location, o.rotation_euler = loc, rot   # the next shot starts from the staging
+    for o, mw in held: o.parent = None; o.matrix_world = mw
     if RRm and RRm.VARS: RRm.end()
     bpy.data.objects.remove(c, do_unlink=True)
 

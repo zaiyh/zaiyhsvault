@@ -149,7 +149,7 @@ STAGING = {
     59: {"-lina": None, "ren": "confused"}, 61: {"lina": "nervous"}, 62: {"ren": "shocked", "aldric": "comic:smug"}, 64: {"lina": "terrified"},
     65: {"lina": "laugh", "ren": "grin"}, 66: {"-lina": None}, 67: {"-lina": None},
     68: {"-headmaster": None, "-aldric": None, "+headmaster": (1.6, -3.0, 0.0, -30, "talkHands", "sternTalk"), "ren": "worried"},
-    69: {"ren": "gloomy"}, 70: {"ren": "blank"}, 73: {"ren": "hopeful"},
+    69: {"ren": "gloomy"}, 70: {"ren": "blank"}, 73: {"ren": ("walkCarry", "hopeful")},
     78: {"ren": ("kneelReach", "surprised")}, 83: {"ren": ("kneelDespair", "hollowShock")}, 87: {"mom": "sick"},
     88: {"lina": "dotSmile", "ren": "relieved"}, 89: {"lina": ("cupSpark", "excited")}, 90: {"ren": ("reachForward", "determined")},
     91: {"ren": ("kneelDespair", "crying")}, 107: {"-ren": None, "aldric": "terrified", "headmaster": "hollowShock"},

@@ -147,6 +147,8 @@ POSES = {
     "tugForward": {"R": (-60, 5), "L": (-60, -5), "lean": -10},
     "yawnStretch": {"R": (-165, 20), "L": (-165, -20)},
     "walk": {"R": (25, 5), "L": (-25, -5), "hips": (-25, 25)},
+    "walkCarry": {"R": (-65, 10), "L": (-65, -10), "hips": (-25, 25)},   # walking with a plate or cake held out
+    "sweep": {"R": (-40, 12), "L": (-50, -12)},   # both hands low on a broom handle
     "talkHands": {"R": (-45, 15), "L": (-20, -8)},
     "kneelReach": {"hips": (58, 52), "kneel": 58, "R": (-12, 14), "L": (-118, -14), "lean": 20, "head": (22, 0, -6)},   # dropped to his knees, one arm stretched for the fire, eyes up at it
     "kneelDespair": {"hips": (58, 52), "kneel": 58, "R": (-150, 34), "L": (-150, -34), "lean": 30, "head": (-16, 0, 0)},   # on his knees, hands to his head

@@ -181,6 +181,12 @@ who("gold_student_b", rx + 6.2, ry + 5.8, -60, face="laugh")
 who("gray_student_a", -AX + 2.6, -9.5, 110, face="deadpan")                                     # sweeping by the racks
 B((0.05, 0.05, 1.3), (-AX + 2.2, -9.75, 0.7), P("#8a6a44"), rot=(R(-20), R(25), 0), bevel=0)        # his broom
 B((0.35, 0.12, 0.25), (-AX + 1.95, -10.0, 0.12), P("#c8a868"), rot=(0, R(25), 0), bevel=0)
+SWX, SWY, SWYAW = 0.7, -12.1, 135                                                               # "Gray kids get brooms.": a gray kid in the corner view, a broom in his hand (zaiyh 2026-12-11)
+who("gray_student_b", SWX, SWY, SWYAW, pose="stand", face="deadpan")
+_f = (math.sin(R(SWYAW)), -math.cos(R(SWYAW))); _r = (-math.cos(R(SWYAW)), -math.sin(R(SWYAW)))   # his forward and his right
+_bx, _by = SWX + _r[0] * 0.44 + _f[0] * 0.1, SWY + _r[1] * 0.44 + _f[1] * 0.1
+B((0.05, 0.05, 1.3), (_bx, _by, 0.72), P("#8a6a44"), rot=(0, 0, R(SWYAW)), bevel=0)        # the handle, upright in his right hand
+B((0.42, 0.14, 0.14), (_bx, _by, 0.07), P("#c8a868"), rot=(0, 0, R(SWYAW)), bevel=0)      # the bristles on the ground
 who("royal_guard", 3.4, Y0 + 1.6, 0, face="stern")                                              # at the gate
 RW.extras(cast, [   # the yard at work: gold students in groups, gray students carrying and sweeping, guards on the doors and the wall
     ("gold_student_a", -9.6, 11.6, 140, "talkHands", "smug"), ("gold_student_b", -10.8, 12.4, 200, "stand", "laugh"), ("gold_student_a", -9.9, 13.2, 250, "stand", "neutralTalk"),
