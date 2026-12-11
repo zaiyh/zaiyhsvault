@@ -127,3 +127,4 @@ The flat look came from a high grey Ambient (92,86,80) lighting everything evenl
 Cave preset that works: Ambient (50,40,34), OutdoorAmbient (30,25,22), Exposure -0.15, EnvironmentDiffuseScale 0.2,
 EnvironmentSpecularScale 0.15, ColorCorrection contrast at least 0.12. Lanterns: PointLight b 1.5, range 16, colour (255,165,85),
 so each lights a small warm pool. The work light: b 0.5, range 20, warm. Keep Ambient high enough that shadows hold detail; never pure black.
+**Approved by zaiyh (2026-12-11: 'more warm, yellow lights for sure, looks great'):** lanterns yellow (255,205,95), b 1.7; work light (255,210,120); Ambient (60,44,26); OutdoorAmbient (36,27,16); ColorCorrection tint (255,236,200). Use this as the default warm-interior mood.
