@@ -248,6 +248,8 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 - It starts from its beginning when Ren sees the hut on fire: shot 75 "Our hut was burning", 126.44 s, and plays to the end of the video
   (silence before it; mix_audio.py loops music from t=0, so pad the track with 126.44 s of silence first, or add an offset).
 - Other fixes today: the cake is a "cake" group in the streets set, hidden in shots 13 and 40 ("-cake"); only shot 73 is the birthday.
+- Ren's "grin" (shot 40), approved by zaiyh 2026-12-10: his calm look stays, his cocky side shows. Brows in a V, narrowed
+  eyes, a small closed smirk (Part131_grin.png; make_kit_faces FIXED marks surebrows, sharplids, smirk). Toothy grins were rejected.
 - Final mix (2026-12-10): make_music.py builds audio/music_bed.wav (Fallen Down to 126.44 s, eased out over 0.5 s, then the
   violin from its start, both levelled alike); the bed cues after shot 75 are gone so the violin plays on to the end.
   Mix: mix_audio.py audio/narration_fast.wav (atempo B) words.json public/audio/royals.wav --music audio/music_bed.wav
