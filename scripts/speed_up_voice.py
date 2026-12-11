@@ -38,7 +38,12 @@ tmp=out+".tmp.wav"
 # cleaner voice (zaiyh 2026-12-10 "make it sound cleaner"; none of it moves pitch): -2.5 dB of mud at 280 Hz, +2 dB clarity at
 # 3.5 kHz, gentle 2.5:1 levelling so soft word ends stay up, a light de-esser. STRETCH: atempo (default) or rubberband (env VOICE_STRETCH=rubberband)
 # atempo is the default: zaiyh A/B, 2026-12-10, "B is miles better" (rubberband sounded smeared/phasey). VOICE_STRETCH=rubberband to compare.
-STRETCH=("rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard" if os.environ.get("VOICE_STRETCH")=="rubberband" else "atempo={speed}")
+# optional pitch in the SAME pass (zaiyh, sky-drill 2026-12-11: a second pitch pass after the speed-up sounded "doubled"):
+# env VOICE_PITCH_ST=<semitones> resamples (asetrate, formants move with the pitch) and the stretch runs at speed/r, so the
+# voice is stretched once and the timing is the same as without it.
+PITCH_R=2**(float(os.environ.get("VOICE_PITCH_ST","0"))/12)
+PRE=f"asetrate={sr*PITCH_R:.3f},aresample={sr}," if PITCH_R!=1 else ""
+STRETCH=PRE+("rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard" if os.environ.get("VOICE_STRETCH")=="rubberband" else "atempo={speed}")
 AF="volume=-4dB,adeclick=w=55:o=75,highpass=f=70,"+STRETCH+",equalizer=f=280:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:makeup=2,deesser=i=0.25,atrim=start={trim},asetpts=N/SR/TB"   # trim = the 0.3 s lead-in after the speed-up
 # the last sentence plays slower (zaiyh's royals ending: at 1.5x "light it" ran together into "like it"): split in the pause
 # before it, stretch each part on its own (each padded 0.6 s, since rubberband eats a file's first moment), join
@@ -48,7 +53,7 @@ li=max(i for i in range(1,len(W)) if W[i-1]["w"].rstrip('"\u201d').endswith(("."
 P=cutpos((W[li-1]["end"]+W[li]["t"])/2)
 def stretch(x,sp,lead):
     with wave.open(tmp,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(np.concatenate([np.zeros(int(0.6*sr),np.float32),x]),-1,1)*32767).astype(np.int16).tobytes())
-    raw=subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",AF.format(speed=sp,trim=0.6/sp-lead),"-ar",str(sr),"-ac","1","-f","s16le","-"],check=True,capture_output=True).stdout
+    raw=subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af",AF.format(speed=sp/PITCH_R,trim=0.6/sp-lead),"-ar",str(sr),"-ac","1","-f","s16le","-"],check=True,capture_output=True).stdout
     return np.frombuffer(raw,np.int16).astype(np.float32)/32768
 p=int(P*sr); y=np.concatenate([stretch(o[:p],speed,LEAD)[:int(round((P/speed+LEAD)*sr))],stretch(o[p:],SLOW,0.0)])
 with wave.open(out,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes())
