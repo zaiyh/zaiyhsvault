@@ -59,3 +59,9 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 - Mixamo Walking + Running (In Place) converted to R6; stride widened in the converter (walk 1.6x, run 1.2x) so legs/arms swing ~+-35-45 deg like Old Souls. Arms aim along the upper arm, legs blend thigh + hip-to-foot.
 - Walk at ~3.6 studs/s, run at ~7. Cast rigs saved as stills are fully Anchored: unanchor all but HumanoidRootPart before animating.
 - Studio render know-how is in lab/roblox-studio-know-how.md.
+
+## How he records (checked 2026-12-11)
+- Push-ins are real 3D camera moves in the engine, not editor zooms: foreground and background shift against each other (parallax) in every push-in checked.
+- Almost no stutter: 7 held frames in 172 s, 30 fps. Background depth of field and strong warm bloom are in the picture itself.
+- Most likely workflow: keyframed characters + camera inside Studio (Moon Animator style), played back and recorded live at 30 fps. Our choice: same idea - a scripted frame(t) camera played live in Studio and recorded at 30 fps, checked with a held-frame detector; any shot that stutters is re-recorded or rendered frame by frame.
+- Detail bar (nursery, hospital, birthday shots): every surface near the lens carries props and signage (incubators with labels, monitors with readouts, wall pictures, bunting, cake, chairs), lights glow with bloom, background soft.
