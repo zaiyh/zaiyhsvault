@@ -44,4 +44,4 @@ standard attachments added before accessories weld (see lab/roblox-studio-know-h
 - Riko: hair 94285694574202 (Simon Hair | Gurren Lagann), jacket 138907233786928, core-drill necklace 105690174977603,
   navy torso, brown legs.
 - Big Bro: hair 80477994998369, shades 128184270984430 (face accessory; the hat-type 73189577615584 sat inside the head),
-  flame cape 71632593743764, shirt 89339008545938, pants 128235853314475, scale 1.12.
+  flame cape 71632593743764, shirt 13664736727 (blue swirl tattoos, zaiyh asked for his tattoos; was 89339008545938), pants 128235853314475, scale 1.12.
