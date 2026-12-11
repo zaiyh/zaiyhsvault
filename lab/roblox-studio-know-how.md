@@ -121,3 +121,9 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
   scripts/blender/props/wheelbarrow.py (about 1 min). Don't launch Studio with computer-use open_application: it runs the
   installer, which restarts Studio and closes the place (Team Create kept everything). Raycast floors from y=10, not 60:
   the cave ceiling is above.
+
+## Cave mood lighting (zaiyh 2026-12-11: "the lighting is too bright")
+The flat look came from a high grey Ambient (92,86,80) lighting everything evenly, plus one big white work light (b 1.6, range 34).
+Cave preset that works: Ambient (50,40,34), OutdoorAmbient (30,25,22), Exposure -0.15, EnvironmentDiffuseScale 0.2,
+EnvironmentSpecularScale 0.15, ColorCorrection contrast at least 0.12. Lanterns: PointLight b 1.5, range 16, colour (255,165,85),
+so each lights a small warm pool. The work light: b 0.5, range 20, warm. Keep Ambient high enough that shadows hold detail; never pure black.
