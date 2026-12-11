@@ -198,10 +198,17 @@ for k in range(3): B((0.32, 0.01, 0.3), (HX + 0.4 + k * 0.38, hy1 - 0.08, 1.15 +
 # ------------------------------------------------------------------ the fire variant: flames, smoke, the crest on the gate, the cake in the mud, Mom's light rising
 if FIRE_V:
     FA = P("#ff6a1a", emit="#ff8a20", strength=6); FB = P("#ffc040", emit="#ffd060", strength=9)
-    for k in range(0 if RAGE_V else 70):
-        x = HX + rng.uniform(-W_ / 2 - 0.2, W_ / 2 + 0.2); y = HY + rng.uniform(-D_ / 2 - 0.2, D_ / 2 + 0.2); z = rng.uniform(0.2, H_ + 1.2)
-        RW.cone(rng.uniform(0.2, 0.45), rng.uniform(0.7, 1.8), (x, y, z), FA if k % 3 else FB, verts=4, rot_z=rng.uniform(0, 90))
-    for k in range(0 if RAGE_V else 4): W.light("fireL", "POINT", (HX + rng.uniform(-2, 2), HY + rng.uniform(-1.5, 1.5), 1.6), hexc("#ff7a2a"), 2500, 1.0)
+    import royals_rage   # its frame handler swaps drawings (VARS) and flickers lights (PULSE): the fire burns, not frozen (zaiyh 2026-12-11)
+    spots = [(HX + rng.uniform(-W_ / 2 - 0.2, W_ / 2 + 0.2), HY + rng.uniform(-D_ / 2 - 0.2, D_ / 2 + 0.2), rng.uniform(0.2, H_ + 1.2), rng.uniform(0.2, 0.45), rng.uniform(0.7, 1.8), rng.uniform(0, 90)) for k in range(0 if RAGE_V else 70)]   # same rng draws as before: the rest of the set stays put
+    sets_ = []
+    for d in range(3 if spots else 0):   # three drawings of the same fire: each flame licks taller or shorter and leans
+        fr = random.Random(900 + d); before = set(bpy.data.objects)
+        for k, (x, y, z, r_, h_, rz_) in enumerate(spots):
+            RW.cone(r_ * fr.uniform(0.85, 1.15), h_ * fr.uniform(0.7, 1.35), (x + fr.uniform(-0.08, 0.08), y + fr.uniform(-0.08, 0.08), z), FA if k % 3 else FB, verts=4, rot_z=rz_ + fr.uniform(-15, 15))
+        sets_.append(royals_rage.group([o for o in bpy.data.objects if o not in before], f"fireDraw{d}"))
+    if sets_: royals_rage.VARS.append(sets_)
+    for k in range(0 if RAGE_V else 4):
+        royals_rage.PULSE.append(W.light("fireL", "POINT", (HX + rng.uniform(-2, 2), HY + rng.uniform(-1.5, 1.5), 1.6), hexc("#ff7a2a"), 2500, 1.0))
     sm = bpy.data.materials.new("smoke"); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
     vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.12, 0.11, 0.1, 1); vol.inputs["Density"].default_value = 0.35
     nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])

@@ -31,7 +31,7 @@ layer(3, 3, "room_tone", -18); layer(10, 13, "room_tone", -18)
 layer(18, 24, "wind_soft", -18); layer(25, 32, "school_hall", -22); layer(34, 39, "school_hall", -22); layer(40, 40, "room_tone", -18)
 layer(41, 46, "wind_soft", -18); layer(47, 52, "school_hall", -20); layer(53, 58, "wind_soft", -18)
 layer(59, 69, "wind_soft", -18); layer(70, 74, "room_tone", -20)
-layer(74, 76, "fire", -12); layer(77, 90, "fire", -10); layer(91, 97, "fire", -12); layer(91, 97, "electric_crackle", -14)
+layer(45, 46, "fire", -10); layer(74, 90, "fire", -10); layer(91, 97, "fire", -12); layer(91, 97, "electric_crackle", -14)
 layer(99, 107, "wind_soft", -20)
 
 # ---------------------------------------------------------------- 1-12 the hook and the world
