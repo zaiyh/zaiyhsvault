@@ -720,3 +720,9 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
 - **Delivery:** the chat takes up to 30 MB, and signed links failed to download on zaiyh's phone. Send the whole video
   as 1080p HEVC (libx265 two-pass, ~1180 kb/s, -tag:v hvc1, about 28 MB for 3 min) in the chat.
 - **ETAs: short and accurate.** Splice-sized fixes are minutes, not an hour; overstated ETAs annoyed zaiyh.
+- **The characters barely moved, and the animation took forever (zaiyh).** The "characters must move" rule was already
+  here and was still broken: most shots were posed characters with only the camera moving. Now a GATE at stage 5: the
+  beat table gets a "movement" column for every shot (who moves, the action, the word it lands on: walk with travel,
+  carry, point, turn, kneel, run, talk). Camera-only shots need a reason, at most about 1 in 5. Show zaiyh this column
+  with the storyboard and send short moving test clips of the action shots before any full render, so movement is
+  fixed in the plan, not in rounds of re-renders.
