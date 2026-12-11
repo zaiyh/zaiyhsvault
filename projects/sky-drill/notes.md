@@ -35,3 +35,5 @@ zaiyh heard a cut in the old narration.wav. Cause: slow_section started the slow
 "understand!"). Result: 91.1 s, 262 wpm, voice_check "no problems found". A scan for sudden stops finds 0 cuts
 (the one drop at "in its" is natural and is also in the raw read). The join sits in silence.
 Lesson: start a slowed section at a word that follows a real pause, never in the middle of a phrase.
+
+- 2026-12-11 (zaiyh): Studio version of this video, Old Souls quality, rendered at 60 fps.

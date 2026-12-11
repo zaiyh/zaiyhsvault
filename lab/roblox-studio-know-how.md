@@ -104,3 +104,4 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - Creator Store search hits are mostly keyword-stuffed spam uploads; rank by toolbox API votes + verified + scriptCount 0 + meshPart count, then look.
 - Never start Roblox Studio from the Start menu while it is open: that entry runs RobloxStudioInstaller, which closes the open Studio (it happened 2026-12-11; cloud autosave kept the work). Reach the open window through the taskbar instead. The studio_id changes after a restart: call list_roblox_studios again.
 - Viewport set up 2026-12-11: Avatar Settings and Terrain Editor closed, ribbon collapsed (double-click a ribbon tab) -> 1452x823.
+- **Roblox Studio videos render at 60 fps** (zaiyh, 2026-12-11): frame(t) at t = i/60, ffmpeg -r 60. Twice the frames of 30 fps, so ~2x render time (~0.3-0.9 s/frame: a 90 s video is 5400 frames, ~30-80 min). Mixamo keys are 15/s with linear easing, fine at 60.
