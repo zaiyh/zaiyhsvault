@@ -43,3 +43,14 @@ devforum.roblox.com/t/tips-for-capturing-high-quality-screenshots-and-videos-in-
 create.roblox.com/docs/art/overview-studio, videohighlight.com/v/qGhhl_mp5Pk,
 devforum.roblox.com/t/assistant-updates-mesh-generation-new-mcp-server-tools-screenshot-tool-and-more/4527258,
 meshy.ai/tutorials/roblox-mcp
+
+## Looking past the tutorials (zaiyh: "channels like Old Souls don't give up the sauce")
+- A whole wave of Roblox story Shorts is not made in Studio at all: stills from an image model (Nano Banana) with a fixed
+  "Roblox style lock" line on every prompt and a character sheet per character as reference, animated with a video model
+  (Veo, Kling start/end frames, Seedance), then voice, captions, music. Sources: hohjd.com/guides/roblox-story,
+  varg.ai/how-to/skills/want-true-story-cartoon-short, lilys.ai/notes/1143535.
+- This fits everything we measured on Old Souls (30 fps, almost no held frames, real parallax on push-ins, soft bevelled
+  props, ~1 s shots) and zaiyh's "he uses AI to make all these". We never tested it; we assumed Studio + AI props.
+- Tells to check on Old Souls frames: details drifting between shots (outfits, props), garbled text/signs, objects
+  morphing mid-move, impossible physics.
+- Test: one 5 s Seedance clip of Riko in the village (vidIQ quote 125 credits; account had 3 on 2026-12-11).
