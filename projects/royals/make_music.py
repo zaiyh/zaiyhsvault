@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 import board_shots as BS
 SR = 48000
 FALLEN = os.path.join(ROOT, "..", "..", "undertale-fallen_down_but_more_comforting.wav")
-VIOLIN = os.path.join(HERE, "audio", "music_the_demand_of_man.mp3")
+VIOLIN = os.path.join(HERE, "audio", "music_suspense_tension.mp3")   # zaiyh 2026-12-11: leberch "suspense-tension" replaces "The Demand of Man" (kept in audio/)
 
 def load(path):
     raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout

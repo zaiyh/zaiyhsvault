@@ -295,3 +295,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - FINAL (2026-12-11): zaiyh: v13 is the final (replaces v11). Final video: out/Royals full render v13.mp4.
 
+- v14 (2026-12-11): zaiyh: remove 'The Demand of Man' and use leberch 'suspense-tension' (audio/music_suspense_tension.mp3) instead, from shot 75 to the end (make_music.py); Fallen Down unchanged before it; --bed-db 5. Sound only, on the v13 picture: out/Royals full render v14.mp4, chat copy out/Royals final v14 1080p.mp4 (HEVC, 28 MB). zaiyh: check the track's licence for publishing.
+
