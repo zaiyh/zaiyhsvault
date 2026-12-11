@@ -210,9 +210,9 @@ if FIRE_V:
         # wall and two crossed over the roof, each a red rim, an orange body and a yellow core nested on the same outline
         o_ = W_ / 2 + 0.12; p_ = D_ / 2 + 0.12
         for i, (cx, cy, rz, nx, ny, w, z0, h) in enumerate((
-                (HX, HY - p_, 0, 0, -1, W_ + 0.6, 0.0, H_ + 1.8), (HX, HY + p_, 180, 0, 1, W_ + 0.6, 0.0, H_ + 1.8),
-                (HX + o_, HY, 90, 1, 0, D_ + 0.6, 0.0, H_ + 1.6), (HX - o_, HY, -90, -1, 0, D_ + 0.6, 0.0, H_ + 1.6),
-                (HX, HY, 0, 0, -1, W_ * 0.95, H_ * 0.8, 2.8), (HX, HY, 90, 1, 0, D_ * 0.95, H_ * 0.8, 2.6))):
+                (HX, HY - p_, 0, 0, -1, W_ + 0.6, 0.0, H_ + 3.2), (HX, HY + p_, 180, 0, 1, W_ + 0.6, 0.0, H_ + 3.2),
+                (HX + o_, HY, 90, 1, 0, D_ + 0.6, 0.0, H_ + 3.0), (HX - o_, HY, -90, -1, 0, D_ + 0.6, 0.0, H_ + 3.0),
+                (HX, HY, 0, 0, -1, W_ * 0.95, H_ * 0.8, H_ * 1.6 + 2.0), (HX, HY, 90, 1, 0, D_ * 0.95, H_ * 0.8, H_ * 1.5 + 2.0))):   # zaiyh's house-fire reference: flames climb one to one and a half houses above the roof
             for (m, sc, out) in ((F_RIM, 1.0, 0.0), (F_BODY, 0.86, 0.03), (F_CORE, 0.62, 0.06)):
                 c = royals_rage.flame_card(w * sc, h * (0.6 + 0.4 * sc), max(5, int(w * 2.2)), m, 5000 + d * 100 + i)
                 c.location = (cx + nx * out, cy + ny * out, z0); c.rotation_euler = (0, 0, R(rz))
