@@ -62,13 +62,13 @@ def _keys(interp, fn):
     try: fn()
     finally: pr.keyframe_new_interpolation_type = old
 
+def show(f):
+    """the drawing on screen at frame f, set by the frame handler (keyed 1/0 scales got blended: flames showed 1 frame in 4)"""
+    for sets in VARS:
+        v = (f // 2) % len(sets)
+        for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0)
+
 def begin(f0, f1, grow=False):
-    def var():
-        for sets in VARS:
-            for f in range(f0, f1 + 2, 2):
-                v = (f // 2) % len(sets)
-                for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0); e.keyframe_insert("scale", frame=f)
-    _keys("CONSTANT", var)
     def lin():
         for e, w in SPINS:
             for f in (f0, f1): e.rotation_euler = (0, 0, w * f); e.keyframe_insert("rotation_euler", frame=f)
@@ -82,8 +82,7 @@ def begin(f0, f1, grow=False):
     _keys("LINEAR", lin)
 
 def end():
-    for sets in VARS:
-        for i, e in enumerate(sets): e.animation_data_clear(); e.scale = (1, 1, 1) if i == 0 else (0, 0, 0)
+    show(0)
     for e, _ in SPINS: e.animation_data_clear(); e.rotation_euler = (0, 0, 0)
     for L in PULSE:
         if L.data.animation_data: L.data.animation_data_clear()
