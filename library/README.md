@@ -27,3 +27,13 @@ Into Studio: File > Import the .glb, tick Anchored. Record the Roblox asset ids 
 | gable | 10 x 5 | on top of a wall (z=10), 45 deg roof |
 | roof_panel | 11 x 7.4 | origin at ridge; ridge at z=15.3, tilt 45 deg about X |
 | stairs | 4.4 wide, 1.8 rise | raised doors and porches |
+
+## Cave kit (`library/cave/`, Roblox-native)
+| Piece | Size (studs) | Use |
+|---|---|---|
+| cave_wall | 22 x 29 x 7 | rock wall, front +Z, pivot at back-bottom; tile every 17, scale 0.95-1.15, yaw jitter 6 deg |
+| cave_ceiling | 24 x 24 x 5 | faces down with hanging rocks, pivot at top; tile every 20, random 90 deg turns |
+| cave_floor | 24 x 24 | packed earth plus stones, pivot at surface; tile every 20 |
+| rock_pile | 7 x 5 x 3 | corners and wall feet |
+| mine_frame | 14 x 14 | timber support arch |
+In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave is `workspace.CaveShell` (81 pieces, built 2026-12-11 over the terrain cave: walls x 158-242, z 1962-2046, floor y 2, ceiling 27.7).

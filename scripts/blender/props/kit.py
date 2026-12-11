@@ -83,6 +83,8 @@ MAT_DEFS = {
     "dirt": _flat((0.045, 0.026, 0.014), (0.12, 0.07, 0.035), 7),
     "stone": _flat((0.09, 0.085, 0.08), (0.24, 0.22, 0.2), 6),
     "glass": _flat((0.95, 0.62, 0.22), (1.0, 0.82, 0.45), 3),    # lit lantern glass
+    "rock": _flat((0.10, 0.085, 0.07), (0.22, 0.19, 0.16), 4),
+    "ground": _flat((0.07, 0.05, 0.035), (0.14, 0.10, 0.07), 5),
 }
 
 
@@ -103,11 +105,12 @@ class Kit:
         return self.mats[name]
 
     # --- core ---
-    def finish(self, ob, mat, M, bevel=0.045, seg=3, grain="X"):
+    def finish(self, ob, mat, M, bevel=0.045, seg=3, grain="X", smooth=True):
         if bevel:
             b = ob.modifiers.new("b", "BEVEL"); b.width = bevel; b.segments = seg
             b.limit_method = "ANGLE"; b.angle_limit = math.radians(40); b.harden_normals = True
-        ob.data.shade_smooth()
+        if smooth: ob.data.shade_smooth()
+        else: ob.data.shade_flat()
         dg = bpy.context.evaluated_depsgraph_get()
         me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
         ob.modifiers.clear(); ob.data = me
@@ -162,6 +165,25 @@ class Kit:
             v.co = Vector((v.co.x * squash[0], v.co.y * squash[1], v.co.z * squash[2]))
         return self.finish(self._obj("ball", bm), mat, M, 0, 0, "X")
 
+    def surface(self, us, vs, fn, mat, down=False):
+        """Faceted sheet: fn(u, v) -> (x, y, z) for each grid point. Faces point +Z/-Y as built; down=True flips them."""
+        bm = bmesh.new()
+        g = [[bm.verts.new(fn(u, v)) for u in us] for v in vs]
+        for j in range(len(vs) - 1):
+            for i in range(len(us) - 1):
+                f = bm.faces.new((g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]))
+                if down: f.normal_flip()
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+        return self.finish(self._obj("surf", bm), mat, Matrix(), 0, 0, "X", smooth=False)
+
+    def rock(self, r, M, mat="rock", squash=(1, 1, 1)):
+        """Low-poly faceted boulder."""
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+        for v in bm.verts:
+            v.co *= 1 + 0.28 * noise.noise(v.co * 1.7 + Vector((random.random() * 50, 0, 0)))
+            v.co = Vector((v.co.x * squash[0], v.co.y * squash[1], v.co.z * squash[2]))
+        return self.finish(self._obj("rock", bm), mat, M, 0, 0, "X", smooth=False)
+
     @staticmethod
     def frame(p0, p1):
         p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
@@ -183,6 +205,7 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "wood": ("Wood", (163, 113, 74)), "darkwood": ("Wood", (105, 72, 48)), "metal": ("Metal", (72, 72, 76)),
     "brass": ("Metal", (180, 140, 60)), "leather": ("Fabric", (70, 45, 30)), "cloth": ("Fabric", (190, 170, 130)),
     "dirt": ("Ground", (110, 80, 55)), "stone": ("Slate", (120, 115, 110)), "glass": ("Neon", (255, 200, 120)),
+    "rock": ("Rock", (118, 104, 90)), "ground": ("Ground", (96, 78, 60)),
 }
 
 def export_roblox(k, name, out, uv_studs=4.0):
