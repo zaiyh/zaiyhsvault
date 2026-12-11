@@ -72,7 +72,11 @@ focus is deeper everywhere (f-stop x1.6). Anything the script shows happening (a
 modelled properly in Blender, not hinted with a primitive: scripts/blender/world/berry.py (lumpy skin, waxy bloom,
 crown crater, sepals, burst of buttons and scraps). The renderer had silently skipped story.json's `blueberry` object.
 
-From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4.**
+**Voice pitch is never altered (zaiyh, royals 2026-12-10: "remove any pitch alters"; restated for sky-drill 2026-12-11).**
+Skip `scripts/pitch_voice.py`; speed_up_voice/slow_section write `audio/narration.wav` directly (atempo, pitch kept).
+This replaces the +4 step below.
+
+From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4 (pitch since removed, see above).**
 - Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
   now sped up to about 270 wpm (pauses about 0.17 s): `speed_up_voice.py raw.wav words_v1.json out.wav words.json 1.55 0.264`
   for a raw read of about 153 wpm (choose the speed so the printed wpm is about 270; keep = 0.17 x speed).
