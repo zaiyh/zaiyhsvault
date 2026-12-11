@@ -1,4 +1,4 @@
-# Old Souls study: how it is shot, built and animated (2026-12-11)
+﻿# Old Souls study: how it is shot, built and animated (2026-12-11)
 
 The bar for every Roblox Studio video (zaiyh): sets, props, animation and camera must hold up next to Old Souls.
 Measured from `reference videos/old-souls.mp4` (171.9 s, 178 shots) with a shot-by-shot camera tracker
@@ -8,7 +8,7 @@ Measured from `reference videos/old-souls.mp4` (171.9 s, 178 shots) with a shot-
 - **Almost nothing is still.** 92 % of shots move; only 14 of 178 are static.
 - **The default move is a slow push-in.** 60 % of shots push in, typically 15 %/s closer (quartiles 8 / 15 / 28 %/s).
   17 % pull out. Pans are small (median 2 % of frame width/s): the camera dollies in, it does not sweep.
-- **Roll drift.** 21 % of shots roll during the shot, about 2.4°. Action shots whip harder: 10–14° roll plus fast zoom.
+- **Roll drift.** 21 % of shots roll during the shot, about 2.4Â°. Action shots whip harder: 10â€“14Â° roll plus fast zoom.
 - **Cuts on words.** Median shot 0.95 s (quartiles 0.57 / 1.27 s). 17 % are under 0.4 s: one word per cut.
   The same setup is often cut into several word-long pieces, each a little further in (a jump-cut push).
 - **Framing.** Tight, low, wide lens close to the subject. Faces fill a third of the frame in close-ups.
@@ -34,7 +34,7 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 ## Characters and animation
 - Classic R6 bodies, catalogue hair and clothes, bold face decals that swap for blinks, talking and emotion
   (crying, shouting, wide eyes).
-- Walks have a big stride: legs and arms swing about 35–45°, the head turns toward the other speaker.
+- Walks have a big stride: legs and arms swing about 35â€“45Â°, the head turns toward the other speaker.
 - Runs lean forward hard with a wide leg spread.
 - Characters hold or drag each other (an arm around a shoulder, pulling someone along).
 - Gestures are posed and held, never constant noodling.
@@ -44,13 +44,13 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 - Overlays added in editing: glows, sparkles, light streaks, impact rings, title cards, speed lines.
 
 ## What we change (plan)
-1. **Camera rig script.** Every shot gets a push-in (default 15 %/s, eased), optional roll drift of 2–3°,
+1. **Camera rig script.** Every shot gets a push-in (default 15 %/s, eased), optional roll drift of 2â€“3Â°,
    and a "word cuts" mode that splits a shot into word-length pieces, each starting a little closer.
    Walk mode: the camera follows the actor's root at a fixed offset. Depth of field on.
 2. **Sets per beat, built to the bar.** Part-built hero sets with decals for signage. Kit pieces only when
    they pass the bar. Dense foreground props, soft background.
 3. **Animation.** Mixamo R6 set (`assets/mixamo/r6`, Studio folder `ReplicatedStorage.MixamoR6`) for idles, talking,
-   reactions and walk. Hand-made moves for story-specific actions. Boost walk stride to the 35–45° swing.
+   reactions and walk. Hand-made moves for story-specific actions. Boost walk stride to the 35â€“45Â° swing.
 4. **Lighting.** Warm practical lights, brighter grade, blue nights with lit windows (see the colour numbers in
    `Vault/Roblox Studio Test.md`).
 5. **Post.** One-word captions, glow and speed-line overlays, motion blur on whip moves.
@@ -58,4 +58,4 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 ## Walk and run (2026-12-11, approved by zaiyh: "looks great")
 - Mixamo Walking + Running (In Place) converted to R6; stride widened in the converter (walk 1.6x, run 1.2x) so legs/arms swing ~+-35-45 deg like Old Souls. Arms aim along the upper arm, legs blend thigh + hip-to-foot.
 - Walk at ~3.6 studs/s, run at ~7. Cast rigs saved as stills are fully Anchored: unanchor all but HumanoidRootPart before animating.
-- Studio render know-how taken from skills/roblox-in-this-town (see its OLD-SOULS.md).
+- Studio render know-how is in lab/roblox-studio-know-how.md.

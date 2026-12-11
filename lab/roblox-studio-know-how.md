@@ -1,0 +1,99 @@
+# Roblox Studio know-how
+
+How to make video in Roblox Studio without it breaking. Look and pacing come from Old Souls (`lab/old-souls-study.md`), never from here.
+Distilled 2026-12-11 from github.com/laSenu/roblox-in-this-town (MIT); only the technical parts were kept, plus our own finds.
+
+## Rendering: frame by frame, never live
+- A shot is a pure function of time: `frame(t)` poses every character, face, prop, light and returns the camera. No state carried between frames,
+  so any frame renders alone and a render resumes.
+- A script loop does the frames (never one tool call per frame). Name frames by global index; skip ones that exist; retry a failed capture up to 5x.
+- Before: `settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21` ("Automatic" lowers detail). Render one warm-up frame (a swapped
+  face texture shows one capture late). After (in `finally`): camera back to `Fixed`, quality back to `Automatic` (a Scriptable camera is
+  saved with the place and kills mouse look).
+- ~0.3-0.9 s per frame. Studio must stay visible: a covered window gives empty frames and, after a while, every MCP call times out.
+- Crop 9:16 from the measured viewport height (changes after a restart), scale to 1080x1920.
+- Script client: `%LOCALAPPDATA%\Roblox\Versions\<newest>\StudioMCP.exe`, JSON-RPC one object per line (`initialize`, `notifications/initialized`,
+  `tools/call` execute_luau / screen_capture with camera_position + look_at_position). Pick the Studio by place name; only one process owns it.
+- `video_capture` (live) is only for quick looks: it drops frames and drifts.
+
+## Animation
+- Deterministic playback per frame: `track:Play(0)` once, `AdjustSpeed(0)`, set `TimePosition`, then `Animator:StepAnimations(0)`.
+  Stop every track not used this frame (old tracks blend in).
+- Our animations: Mixamo converted to R6 KeyframeSequences (`assets/mixamo/`, asset 129879089716357), played via
+  `KeyframeSequenceProvider:RegisterKeyframeSequence`. Walk ~3.6 studs/s, run ~7.
+- **Cast rigs saved as stills are fully Anchored: unanchor all but HumanoidRootPart, or animations do nothing.** Reset posed shoulder C0s.
+- Code poses go on `Motor6D.C0` (fixed table of R6 rest C0s, never read back from the model), not `.Transform` (the animator overwrites it).
+  Needs `StarterPlayer.AvatarJointUpgrade = Disabled` (set by hand).
+- No arm poses on top of a walk; start a walk ~0.2 s after a pose. A walk must end before a turn starts (else a one-frame body jump).
+- Place characters by the feet (hip ~3 studs up), ground height from a downward raycast at each spot.
+- Hand props: after posing, `prop:PivotTo(rightArm.CFrame * CFrame.new(0, -1.05, 0) * CFrame.Angles(math.rad(-90), 0, 0))`.
+- Lying down: rotate the whole model about the feet over ~0.35 s with ease-out.
+- Reactions start 6-8 frames after the event; head first, body 3-6 frames later. Extras: random phase, smaller motion, never in sync.
+
+## Faces
+- Sharp faces: an image on a card in front of the head, not a decal (decals render blocky):
+```lua
+local card = Instance.new("Part"); card.Size = Vector3.new(1.25, 1.25, 0.05); card.Transparency = 1; card.CanCollide = false; card.Massless = true
+local w = Instance.new("Weld"); w.Part0 = head; w.Part1 = card; w.C0 = CFrame.new(0, 0, -0.62); w.Parent = card  -- Weld, NOT WeldConstraint (draws a green square)
+card.Parent = head
+local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 400; g.Parent = card
+local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Size = UDim2.fromScale(1, 1); im.Parent = g
+```
+- Preload face textures. Shouts, screams, effort sounds: one strong face, not the talking mouth (talking faces are friendly).
+- Count accessories after dressing: R6 silently drops layered clothing and many new hairs. Hair or moustache over the eyes/mouth: pick another.
+
+## Light
+- Before every render, switch off every post effect we do not own, and always DepthOfField/Blur in Studio (they blur near characters and kill
+  anti-aliasing; the Old Souls soft background is added in post). Keep exactly one Atmosphere and one ColorCorrection.
+```lua
+local OURS = { MyCC = true, MyBloom = true }
+for _, root in ipairs({ game.Lighting, workspace.CurrentCamera }) do
+  for _, e in ipairs(root:GetDescendants()) do
+    if e:IsA("PostEffect") and (not OURS[e.Name] or e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect")) then e.Enabled = false end
+  end
+end
+```
+- Night / dark rooms: a fill `PointLight` (Shadows false, Range ~16, Brightness ~1, slightly cool) on an invisible part placed each frame a few
+  studs in front of the camera towards the subject. Faces stay readable.
+- Night room in a day place: dark window panes, `Reflectance` ~0.04 on dark objects (else they mirror the blue sky).
+- Story lights `Shadows = false` unless the shadow matters (render speed). Too many lamps blow out a room.
+- One colour world per place; neon mixed with pastels reads shrill.
+
+## Camera (maths only; framing and pacing = Old Souls)
+- Blend look directions as yaw/pitch, never as vectors (opposites cancel and the view tips into sky/floor):
+```lua
+local function angles(d) return math.atan2(-d.X, -d.Z), math.asin(math.clamp(d.Y / d.Magnitude, -1, 1)) end
+local y1, p1 = angles(look1 - pos1); local y2, p2 = angles(look2 - pos2)
+local dy = ((y2 - y1 + math.pi) % (2 * math.pi)) - math.pi
+local yaw, pitch = y1 + dy * u, p1 + (p2 - p1) * u
+local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math.cos(yaw) * math.cos(pitch))
+```
+- Frame height H at distance D: D = H / (2 tan(FOV/2)). 9:16 frame width = 0.5625 x height.
+- Raycast head-to-camera line of sight (walls, props, cars, signs; not tree crowns or lamp posts). Blocked: try 35/70/110 degrees around, then
+  the other side. Never < ~2.5 studs from a head, < ~1.2 from a prop, < ~2 studs high. Invisible blockers in window openings.
+- Same subject, two very different angles: blend the look-at point, or cut. After a character turns, use a fixed camera position.
+- Looking along +Z, +X is screen-left (rows come out mirrored).
+- Look targets within ~35 degrees of the body; stage speakers ~45 degrees to camera; groups open towards camera (horseshoe), never backs to lens.
+
+## Sets and kits
+- Creator Store search: `apis.roblox.com/toolbox-service/v2/assets:search?searchCategoryType=Model&query=...` (votes, script count, triangles);
+  thumbnails `thumbnails.roblox.com/v1/assets?...`; make a sheet and pick by eye. Only what reaches the Old Souls bar; building is the default.
+- Strip every `LuaSourceContainer`, `ClickDetector`, `ProximityPrompt`, `Sound`, `Remote*`, `Bindable*`, `Tool` (one cafe had 50 scripts). Anchor all.
+  Keep kits in ServerStorage; clone pieces into the scene.
+- Places are builder code (rebuildable), solid walls in a `Buildings` folder (camera collision), named anchors for story spots.
+- Interiors as film sets: one open side, floor apron in front, real materials.
+- Every place has its people doing the place's activity (queue, eat, carry, work), staged in depth. Walker lanes must not cross story marks.
+- Archive (don't delete) trees, stands, lamp posts near the camera path for a shot. Props sit on the side away from the camera.
+- Terrain snaps to 4-stud cells and pokes through roads: carve under roads or use parts.
+
+## Effects
+- Never partial transparency on body parts or hair (sorting flicker; hair loses its front layer at ~0.1).
+- Vanish: 3-4 one-frame white Highlight blinks with a tiny jump, 0.2 s full white, then neon cubes that fly out and shrink (size, not transparency).
+- BillboardGui does not show in `screen_capture`: use camera-facing parts with a SurfaceGui, or 2D overlays in post.
+- `TextScaled` stops at 100 px: lower `PixelsPerStud` until the longest word fits. Signs: `LightInfluence = 0`, check the front face in a still.
+- Particles frozen per frame: `TimeScale = 0`, emit manually.
+
+## Studio and MCP traps
+- A `--` comment before `end` on the same line breaks a whole chunk ("Failed to parse").
+- `_G` state dies with Studio: keep one "load everything" command; save the place regularly. "Device removed" = driver reset: let the user press OK.
+- Catalog HTTP 429: wait, search less at once.

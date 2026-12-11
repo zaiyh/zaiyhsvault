@@ -1,4 +1,4 @@
-# zaiyhsvault: the blocky story-video studio (RI Studios)
+﻿# zaiyhsvault: the blocky story-video studio (RI Studios)
 
 This repo IS the studio: engine (`src/`), scripts (`scripts/`), every video (`projects/<name>/`), lessons (`lab/`),
 sound library (`sfx/`, plus "short Roblox story soundboard" for background tracks).
@@ -17,8 +17,7 @@ copying them. After each video: update its row in `Vault/Videos.md` and "Right n
   Last video: `projects/liars-blue` ("Liars Turn Blue Here"), finished and approved by zaiyh 2026-12-09 (out/liars-blue_blender.mp4).
   In progress: `projects/sky-drill` ("Nobody Goes Above Ground"), voice approved, stage 4 next: read its HANDOFF.md first.
   Finished: `projects/royals` ("Don't Outshine The Royals"), final approved by zaiyh 2026-12-11 (out/Royals full render v14.mp4).
-- Roblox Studio videos (Old Souls style): `lab/old-souls-study.md`, then `skills/roblox-in-this-town/OLD-SOULS.md`
-  (Studio render/animation know-how we took from that skill; its camera and pacing are NOT used).
+- Roblox Studio videos (Old Souls style): `lab/old-souls-study.md`, then `lab/roblox-studio-know-how.md` (rendering, animation, faces, light, camera maths, kits, traps).
 - Fights and action beats: follow `skills/fight-scenes-animations-vfx/SKILL.md` ("Fight scenes / animations with VFX").
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
