@@ -227,9 +227,9 @@ def setup(scale, cam_obj, res=(1080, 1920), samples=64, exposure=0.0):
     looks = [i.identifier for i in scn.view_settings.bl_rna.properties["look"].enum_items]
     scn.view_settings.look = next((l for l in looks if "Punchy" in l), next((l for l in looks if "Medium High Contrast" in l), "None"))   # saturated, like the reference
     ee = scn.eevee
-    for k, v in (("taa_render_samples", samples), ("use_shadows", True), ("use_volumetric_shadows", True), ("volumetric_end", 160.0), ("use_raytracing", True), ("shadow_pool_size", "1024")):
+    for k, v in (("taa_render_samples", samples), ("use_shadows", True), ("use_volumetric_shadows", True), ("volumetric_end", 160.0), ("use_raytracing", True), ("shadow_pool_size", "2048")):
         try:
-            if hasattr(ee, k): setattr(ee, k, v)   # shadow pool: the full-size parlour overflowed the default (missing shadows)
+            if hasattr(ee, k): setattr(ee, k, v)   # shadow pool: the full-size parlour overflowed the default; the royals palace and rage sets overflowed 1024 (5009/4096 pages) and the dropped pages flickered frame to frame (zaiyh 2026-12-11)
         except TypeError: pass
     _bloom(scn)
     return scn
