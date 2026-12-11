@@ -60,3 +60,4 @@ All in place 3newwwww. Pictures: studio/stills/skydrill_sets/ (_all_sets.jpg). L
 | Set_Ending | ServerStorage.HiddenSets (move to workspace) | ending | clouds folding open, something looking down |
 Templates: ServerStorage.CaveKit, ServerStorage.SetKit (pivots at the bottom, front faces +Z of the frame you PivotTo).
 Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch, dirt_pile, rubble, column, throne, banner, tree, bush, tower_roof, cave kit).
+- 2026-12-11: the giant face was rebuilt to zaiyh's reference picture (red helmet head, pale dome, keyhole slot on top, red V brow, slanted yellow-green eyes, cream face, red cheek guards, navy shoulders, red fists). Swapped into all three sets: quake (eyes off, Neon switched to plain), shaft and surface (eyes on). To open the eyes: set eyeglow to Material Neon, colour (215,240,90), and enable EyeLight.

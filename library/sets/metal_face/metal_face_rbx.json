@@ -1,1 +1,1 @@
-{"redmetal": ["Metal", [150, 38, 30]], "darkmetal": ["Metal", [42, 42, 48]], "eyeglow": ["Neon", [255, 205, 70]], "metal": ["Metal", [72, 72, 76]], "gold": ["Metal", [210, 165, 60]]}
+{"steel": ["SmoothPlastic", [196, 190, 200]], "paintred": ["SmoothPlastic", [200, 42, 40]], "darkmetal": ["Metal", [42, 42, 48]], "eyeglow": ["Neon", [255, 205, 70]], "cyan": ["Neon", [90, 205, 225]], "cream": ["SmoothPlastic", [236, 214, 200]], "navy": ["SmoothPlastic", [62, 80, 120]]}

@@ -97,6 +97,11 @@ MAT_DEFS = {
     "leaf": _flat((0.05, 0.16, 0.03), (0.10, 0.28, 0.06), 5),
     "bark": _flat((0.10, 0.06, 0.03), (0.18, 0.11, 0.06), 6),
     "roof": _flat((0.05, 0.07, 0.15), (0.09, 0.12, 0.24), 5),
+    "paintred": _flat((0.55, 0.04, 0.04), (0.62, 0.06, 0.05), 4),
+    "cream": _flat((0.80, 0.68, 0.60), (0.86, 0.74, 0.66), 4),
+    "navy": _flat((0.06, 0.09, 0.20), (0.08, 0.12, 0.25), 4),
+    "steel": _flat((0.55, 0.53, 0.58), (0.65, 0.63, 0.68), 4),
+    "cyan": _flat((0.15, 0.6, 0.75), (0.2, 0.7, 0.85), 3),
 }
 
 
@@ -222,6 +227,8 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "gold": ("Metal", (210, 165, 60)), "mushcap": ("SmoothPlastic", (60, 150, 140)), "mushglow": ("Neon", (130, 240, 210)),
     "stem": ("SmoothPlastic", (225, 208, 175)), "redcloth": ("Fabric", (140, 28, 34)), "marble": ("Marble", (228, 222, 212)),
     "leaf": ("Grass", (78, 128, 52)), "bark": ("Wood", (92, 64, 44)), "roof": ("Slate", (58, 68, 104)),
+    "paintred": ("SmoothPlastic", (200, 42, 40)), "cream": ("SmoothPlastic", (236, 214, 200)), "navy": ("SmoothPlastic", (62, 80, 120)),
+    "steel": ("SmoothPlastic", (196, 190, 200)), "cyan": ("Neon", (90, 205, 225)),
 }
 
 def export_roblox(k, name, out, uv_studs=4.0):
