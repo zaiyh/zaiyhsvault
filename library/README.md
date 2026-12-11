@@ -14,3 +14,14 @@ Into Studio: File > Import the .glb, tick Anchored. Record the Roblox asset ids 
 | stool | prop | 1.7 x 1.8 x 2.0 | - | - | scripts/blender/props/stool.py |
 | bench | prop | 6.0 x 1.3 x 2.1 | - | - | scripts/blender/props/bench.py |
 | lantern | prop (add a PointLight) | 0.8 x 0.8 x 1.8 | - | - | scripts/blender/props/lantern.py |
+
+## House kit (library/houses): 10-stud grid, origin bottom centre, front faces -Y. See scripts/blender/props/assemble_demo.py for how pieces fit.
+| Model | Size (studs) | Fits |
+|---|---|---|
+| wall_plain | 10 x 10 | braced plank wall |
+| wall_window | 10 x 10 | lit window, open shutters |
+| wall_door | 10 x 10 | doorway 4.4 x 7.6 with step |
+| door | 4.3 x 7.1 | origin at hinge; place at (-2.15, 0, 0.5) from wall_door |
+| gable | 10 x 5 | on top of a wall (z=10), 45 deg roof |
+| roof_panel | 11 x 7.4 | origin at ridge; ridge at z=15.3, tilt 45 deg about X |
+| stairs | 4.4 wide, 1.8 rise | raised doors and porches |
