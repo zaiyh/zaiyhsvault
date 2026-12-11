@@ -24,6 +24,7 @@ All free models from the Roblox Creator Store. Their scripts were removed on ins
 | 8704290264 | Potted Plant | d_ytme | planters |
 | 6198115651 | Store Awning | Abnextro | awnings |
 | 94120875474188 | String Lights | Simonnisabnormall | inserted, not used (string lights were built from parts) |
+| 106784400879270, 109418202606423, 85814922431579 | face Part86 rest, blink, open (our uploads, Image) | zaiyh | Milo's moving face: `Friend.FaceAnimator` script swaps them |
 | 9914694425 | Bookshelf (With Books) | bradyocon | apartment bookshelves |
 | 77804249471367 | Hanging Lamp | Witkfr3070 | shop and apartment pendants |
 | 12084344112 | Cardboard Box | NickiBreeki | shop stock boxes |

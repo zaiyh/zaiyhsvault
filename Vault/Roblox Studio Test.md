@@ -90,6 +90,10 @@ engine, so they get no Blender gain.)
   on the head: blink every few seconds, `__open`/rest on the words.json timing. Getting the pixels in is the blocker:
   uploads and localhost HTTP both need a Studio setting (Assistant Settings > MCP Permissions: an approved upload
   folder, or 127.0.0.1 in the HTTP allowlist). Uploading as Image assets is the lasting route (works in playtest
-  recordings too). Avatars with a 3D face accessory (the Hero's "bighappyness") need their accessory texture swapped instead.
+  recordings too). **Working (same day):** zaiyh approved `assets/roblox/faces` for uploads; the Part86 trio was
+  uploaded as Images (IDs in `studio/assets.md`) and a `FaceAnimator` Script on Milo blinks every 2.5-5 s and talks
+  in bursts while his `Talking` attribute is on. Clip: `studio/clips/milo_face_talk_blink.mp4` (Studio video_capture
+  in a playtest). Don't call ContentProvider:PreloadAsync in a server Script: it hung the script. Next: drive the
+  mouth from words.json instead of random bursts. Avatars with a 3D face accessory (the Hero's "bighappyness") need their accessory texture swapped instead.
 - **Verdict:** Studio + free models closes most of the world-detail gap in one session. The best mix is likely to
   build sets in Studio and render them in Studio (or export to Blender) with our camera rules.
