@@ -143,7 +143,7 @@ from mathutils import Quaternion
 LENS = 32
 FRAME_H = {"close": 5.0, "mcu": 7.0, "medium": 10.5}                     # frame height in head heights
 ELEV = {"tense": -9, "fear": 16, "sad": 22, "cold": -10, "mock": -12, "proud": -14, "shock": 8, "awe": -16, "happy": 10, "calm": 12}
-CAM_FIX = {47: "set", 48: "set", 49: "mcu", 50: "set", 51: "medium", 52: "set", 58: "set", 72: "set", 91: "set", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 on its own high view so it does not repeat 83 (waist-up put the fence in front of him); kitchen 47-52 on their own views (the counter forced every close-up into the same picture, Ren left out); shot: "set" (keep the set view, still moving) or a size, after the storyboard review
+CAM_FIX = {107: "mcu", 47: "set", 48: "set", 49: "mcu", 50: "set", 51: "medium", 52: "set", 58: "set", 72: "set", 91: "set", 92: "set", 93: "set", 95: "set"}   # the rage inserts (eye, scream, ring) keep their designed framing (ring test 2026-12-11); 91 on its own high view so it does not repeat 83 (waist-up put the fence in front of him); kitchen 47-52 on their own views (the counter forced every close-up into the same picture, Ren left out); shot: "set" (keep the set view, still moving) or a size, after the storyboard review
 
 def heads():
     """every shown avatar root -> (chin, crown) of its head mesh"""
@@ -241,7 +241,7 @@ def plan_shot(n, cam, f0, f1):
     seq = ("mcu", "close", "medium", "close", "mcu", "close")
     size = fix or ("close" if BS.MOOD.get(n) in ("shock", "fear") else seq[n % len(seq)])
     parts = []
-    if opener(n) and f1 - f0 >= 45:   # a new place opens: a high glide onto the set's own view, then onto the person
+    if opener(n) and f1 - f0 >= 45 and fix is None:   # a new place opens: a high glide onto the set's own view, then onto the person
         cut = f0 + (f1 - f0) * 2 // 5 if subj is not None else f1
         parts.append((f0, cut, part_cam(n, cam, "set", side, H, None, "establish")))
         if cut < f1: parts.append((cut, f1, part_cam(n, cam, "mcu", -side, H, subj, "move")))
