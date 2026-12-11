@@ -269,3 +269,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - 2026-12-11: zaiyh couldn't hear the background track over the voice: music now 6 dB under the voice (--bed-db 6), replacing 10.
 
+- v5 (2026-12-11): shot 1 re-rendered with the 2048 MB shadow pool (0 'Shadow buffer full', ceiling max frame change 8.8 -> 0.75); music 6 dB under. out/royals_blender_v5.mp4, phone copy, full size via vidIQ.
+
