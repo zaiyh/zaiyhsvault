@@ -1,4 +1,4 @@
-﻿# sky-drill: "Nobody Goes Above Ground"
+# sky-drill: "Nobody Goes Above Ground"
 
 ## Stage 3: voice-over (2026-12-11) APPROVED
 - Raw read: ElevenLabs "Adam - Dominant, Firm" (eleven v4), kept as `audio/narration_eleven_raw.wav` + `words_v1.json`
