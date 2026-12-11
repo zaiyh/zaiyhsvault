@@ -66,7 +66,7 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
-                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin", "smuglids")}},   # Ren (royals)
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin", "smuglids", "cockybrows")}},   # Ren (royals)
 }
 
 def fixed_variants():
@@ -102,6 +102,11 @@ def fixed_variants():
                 bot = [(R[0] + (L[0] - R[0]) * t, R[1] + (L[1] - R[1]) * t + 52 * math.sin(math.pi * t ** 0.8) * (1 - 0.55 * t)) for t in [k / 20 for k in range(1, 20)]]
                 d.polygon(top + bot, fill=(250, 248, 240, 255)); d.line(top + bot + [top[0]], fill=K, width=8, joint="curve")
                 d.line([(R[0] + 3, R[1] + 4), (R[0] + 10, R[1] - 4), (R[0] + 13, R[1] - 14)], fill=K, width=6, joint="curve")   # the smirk crease
+            if "cockybrows" in marks:   # one brow low and flat over a squint, the other hiked up in an arch
+                for b in f["brows"]: wipe(b)
+                (lx, ly), (rx, ry) = f["eyes"]
+                d.line(((lx - 46, ly - 30), (lx + 40, ly - 24)), fill=K, width=11)
+                d.arc((rx - 48, ry - 84, rx + 48, ry - 20), 200, 340, fill=K, width=11)
             if "smuglids" in marks:   # heavy lids: the top of each eye dot shaved off flat
                 for (ex, ey) in f["eyes"]:
                     for x in range(int(ex - 20), int(ex + 20)):
