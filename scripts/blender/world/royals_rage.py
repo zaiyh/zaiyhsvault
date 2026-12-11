@@ -70,6 +70,22 @@ def show(f):
         for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0)
     for o, fn in DRIFT: fn(o, f)
 
+def wisp(o, f):
+    """a smoke block climbing from o["a"] along o["d"] on a loop of o["loop"] frames, growing o["s0"] -> o["s1"], shrinking away at the top"""
+    t = (o["t0"] + f / o["loop"]) % 1; s = (o["s0"] + t * (o["s1"] - o["s0"])) / o["sz0"] * min(1.0, (1 - t) * 8)
+    o.location = Vector(o["a"]) + Vector(o["d"]) * t; o.scale = (s, s, s); o.rotation_euler.z = o["rz0"] + f * 0.012
+
+def billow(o, f):
+    """a soft smoke volume swaying and swelling in place (a loop would pop: volumes cannot fade)"""
+    if "home" not in o.keys(): o["home"] = list(o.location); o["sc"] = list(o.scale)
+    h, sc, ph = o["home"], o["sc"], o["ph"]; k = 1 + 0.12 * math.sin(f / 40 + ph)
+    o.location = (h[0] + math.sin(f / 80 + ph) * 0.8, h[1] + math.sin(f / 95 + ph) * 0.4, h[2] + math.sin(f / 55 + ph) * 0.5); o.scale = (sc[0] * k, sc[1] * k, sc[2] * k)
+
+def drift(o, fn, **props):
+    """register o to move every frame; never culled (it moves into view)"""
+    for k, v in props.items(): o[k] = v
+    o["nocull"] = 1; DRIFT.append((o, fn)); return o
+
 def follow(d):
     """carry the aura, lightning, sparks and their light with Ren as he walks (d: how far he has walked); the flame cards
     are children of the card groups, so moving the groups moves them too"""
@@ -202,7 +218,8 @@ def build(renp, hut, ren, rng):
     SMK = [P(c, rough=1.0) for c in ("#b8b4ae", "#a09c96", "#d0ccc6")]
     for k in range(30):   # thin wisps rising off the black timbers, bent away from the blast
         t = k / 29; sz = 0.25 + t * 0.9; px = HX + rng.uniform(-W_ / 2, W_ / 2); py = HY + rng.uniform(-D_ / 2, D_ / 2)
-        B((sz, sz, sz), (px + t * 1.5 * (px - x0) / 4, py + t * 2.5, H_ * 0.6 + t * 6), rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
+        o = B((sz, sz, sz), (px + t * 1.5 * (px - x0) / 4, py + t * 2.5, H_ * 0.6 + t * 6), rng.choice(SMK), rot=(R(rng.uniform(0, 45)), R(rng.uniform(0, 45)), R(rng.uniform(0, 90))), bevel=0.08 * sz)
+        drift(o, wisp, a=(px, py, H_ * 0.6), d=(1.5 * (px - x0) / 4, 2.5, 6.0), t0=t, loop=300, s0=0.25, s1=1.15, sz0=sz, rz0=o.rotation_euler.z)   # rising (zaiyh: all the smoke moves)
     # glowing white eyes, under his fringe (as eye_glow in fight_test.py)
     if ren is not None:
         hd = next((c for c in ren.children_recursive if c.type == "MESH" and c.name.startswith("head")), None)

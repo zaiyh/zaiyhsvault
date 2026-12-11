@@ -225,12 +225,12 @@ if FIRE_V:
     nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
     for k in range(0 if RAGE_V else 6):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + k * 0.6, HY + k * 0.8, 5 + k * 3.2), segments=16, ring_count=8)
-        o = bpy.context.object; o.scale = (2 + k * 0.8, 2 + k * 0.8, 2.2 + k * 0.6); o.data.materials.append(sm)
+        o = bpy.context.object; o.scale = (2 + k * 0.8, 2 + k * 0.8, 2.2 + k * 0.6); o.data.materials.append(sm); royals_rage.drift(o, royals_rage.billow, ph=k * 1.7)
     sm2 = sm.copy(); sm2.node_tree.nodes["Principled Volume"].inputs["Color"].default_value = (0.5, 0.46, 0.42, 1)   # lighter smoke low down, lit orange by the flames
     sm2.node_tree.nodes["Principled Volume"].inputs["Density"].default_value = 0.9
     for k in range(0 if RAGE_V else 14):                                                               # puffs curling off the roof and out of the window
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(HX + rng.uniform(-2.0, 2.0) + k * 0.15, HY + rng.uniform(-1.0, 1.4) + k * 0.2, H_ + 1.0 + k * 0.6), segments=16, ring_count=8)
-        o = bpy.context.object; s_ = 0.8 + k * 0.14; o.scale = (s_ * 1.3, s_, s_ * 0.9); o.data.materials.append(sm2)
+        o = bpy.context.object; s_ = 0.8 + k * 0.14; o.scale = (s_ * 1.3, s_, s_ * 0.9); o.data.materials.append(sm2); royals_rage.drift(o, royals_rage.billow, ph=k * 2.3)
     SMK = [P(c, rough=1.0) for c in (("#8a8884", "#a09c96", "#b8b4ae", "#6a6662") if RAGE_V else ("#3a3430", "#4a4440", "#5a524c", "#2e2a28"))]   # rage: pale snuffed smoke                     # blocky smoke puffs: EEVEE volumes barely read at this size
     import royals_rage
     def rise(o, f):   # the puff climbs the column on a 12 s loop, growing as it goes, shrinking away at the top (zaiyh 2026-12-11)

@@ -102,9 +102,10 @@ for x in range(-36, 37, 9):                                                     
 sm = bpy.data.materials.new("chimneySmoke"); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
 vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.6, 0.6, 0.62, 1); vol.inputs["Density"].default_value = 0.25
 nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
+import royals_rage
 for k in range(8):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(rng.uniform(-40, 40), rng.choice((-124, -136, -112, -148)) + 1, rng.uniform(10, 14)), segments=12, ring_count=6)
-    o = bpy.context.object; o.scale = (1.2, 1.2, 2.6); o.rotation_euler = (R(15), 0, 0); o.data.materials.append(sm)
+    o = bpy.context.object; o.scale = (1.2, 1.2, 2.6); o.rotation_euler = (R(15), 0, 0); o.data.materials.append(sm); royals_rage.drift(o, royals_rage.billow, ph=k * 1.9)   # chimney smoke sways (zaiyh: all the smoke moves)
 for (x, y) in ((-8.0, LANE - 2.4), (17.0, LANE + 2.4)): RW.lamp(x, y, h=3.8, real=True, warm=False)   # unlit: no oil to spare
 C(0.08, 3.6, (26.0, LANE - 2.4, 1.6), IRON, rot=(R(14), 0, 0), verts=8)                    # a leaning broken lamp post
 
