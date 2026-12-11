@@ -102,3 +102,5 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - Studio was on EditQualityLevel Automatic: materials rendered flat and untextured in every still. Set Level21 before ANY still or capture, not only renders. This alone was most of the gap to Old Souls detail.
 - The viewport was 1736x586 (panels eat the height): FOV 70 vertical is ~128 deg across, so stills look warped and a 9:16 crop is only ~330 px wide. Give the viewport a tall window (close bottom panels) before judging or rendering.
 - Creator Store search hits are mostly keyword-stuffed spam uploads; rank by toolbox API votes + verified + scriptCount 0 + meshPart count, then look.
+- Never start Roblox Studio from the Start menu while it is open: that entry runs RobloxStudioInstaller, which closes the open Studio (it happened 2026-12-11; cloud autosave kept the work). Reach the open window through the taskbar instead. The studio_id changes after a restart: call list_roblox_studios again.
+- Viewport set up 2026-12-11: Avatar Settings and Terrain Editor closed, ribbon collapsed (double-click a ribbon tab) -> 1452x823.
