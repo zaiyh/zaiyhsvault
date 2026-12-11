@@ -6,13 +6,13 @@
  },
  "riko": {
   "build": "story", "skin": "#e0ac84", "scale": 0.92,
-  "hair": {"roblox": [{"files": ["library/Riko/Riko_Handle1.obj"], "catalogId": 94285694574202}]},
+  "hair": {"roblox": [{"files": ["library/Riko/Riko_Handle1.obj"], "catalogId": 94285694574202, "color": "#2c2638", "keepAccents": true}]},
   "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/riko_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/riko_pants.png"},
   "gear": {"neckDrill": {"color": "#b8bcc4", "collar": "#9a7230"}}
  },
  "bigbro": {
   "build": "story", "skin": "#a86f4c", "scale": 1.12,
-  "hair": {"roblox": [{"files": ["library/BigBro/BigBro_Handle1.obj"], "catalogId": 120172615382498, "alpha": true}]},
+  "hair": {"roblox": [{"files": ["library/BigBro/BigBro_Handle1.obj"], "catalogId": 120172615382498, "alpha": true, "color": "#3a5cb0", "keepAccents": true}]},
   "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/bigbro_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/bigbro_pants.png"}
  },
  "chief": {

@@ -501,7 +501,16 @@ def roblox_hair(sets, hc, parent):
                 it = nt.nodes.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(tex, check_existing=True)
                 bs.inputs["Roughness"].default_value = 0.6; col = it.outputs["Color"]
                 if st.get("alpha"): nt.links.new(it.outputs["Alpha"], bs.inputs["Alpha"])   # strand cards cut out by the texture (sky-drill: Big Bro's Kamina hair)
-                if st.get("color"):   # recolour: keep the strands' light and dark, scaled so their average is exactly "color"
+                if st.get("color") and st.get("keepAccents"):   # same recolour as below, baked, but red/yellow parts (goggles, streaks) keep their own paint
+                    im = it.image; px = np.array(im.pixels[:], np.float32).reshape(-1, 4)
+                    acc = (px[:, 0] - px[:, 2] > 0.12) & (px[:, 3] > 0.5)   # warm pixels: the painted-on accents, not the hair
+                    hair_px = px[(px[:, 3] > 0.5) & ~acc]
+                    lum = (px[:, :3] ** 2.2) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+                    mean = max(1e-3, float(((hair_px[:, :3] ** 2.2) @ np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
+                    k = np.maximum(np.sqrt(lum / mean), 0.55)[:, None]; tint = np.array(W.hexc(st["color"])[:3], np.float32)
+                    out = px.copy(); out[~acc, :3] = np.clip(k[~acc] * tint, 0, 1) ** (1 / 2.2)   # pixels are sRGB, tint is linear
+                    ni = bpy.data.images.new(im.name + "_tint", im.size[0], im.size[1], alpha=True); ni.pixels[:] = out.ravel(); it.image = ni
+                elif st.get("color"):   # recolour: keep the strands' light and dark, scaled so their average is exactly "color"
                     px = np.array(it.image.pixels[:], np.float32).reshape(-1, 4); px = px[px[:, 3] > 0.5] if (px[:, 3] > 0.5).any() else px
                     mean = max(1e-3, float(((px[:, :3] ** 2.2) @np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
                     bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(col, bw.inputs[0])
