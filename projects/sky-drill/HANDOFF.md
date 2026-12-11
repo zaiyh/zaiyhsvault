@@ -24,17 +24,17 @@ Pipeline: `skills/blocky-3d-story-video/SKILL.md` (Blender is the main engine). 
 
 ## The approved voice-over (stage 3)
 - Raw read: ElevenLabs "Adam - Dominant, Firm" (eleven v4), file
-  `ElevenLabs_2026-12-11T10_07_40_Adam_-_Dominant__Firm_eleven_v4.mp3` (zaiyh's download). 157 s, 151 wpm, clean.
-- Final: `projects/sky-drill/audio/narration.wav` (90.3 s, 265 wpm, reveal 204 wpm, median pause 0.17 s, median pitch
+  `ElevenLabs_2026-12-11T13_04_46_Adam_-_Dominant__Firm_eleven_v4.mp3` (zaiyh's re-download, 2026-12-11; the first read's build had a cut). 157 s, 152 wpm, raw pitch 143 Hz -> +5.
+- Final: `projects/sky-drill/audio/narration.wav` (rebuilt 2026-12-11: 91.1 s, 262 wpm, section 210 wpm, 0 cuts; before that 90.3 s, 265 wpm, reveal 204 wpm, median pause 0.17 s, median pitch
   185 Hz, voice_check "no problems found") + `projects/sky-drill/words.json` (committed).
 - **Audio is gitignored** (`projects/*/audio/`). zaiyh has `narration.wav` from the cloud chat: put it in
   `projects/sky-drill/audio/`. If it is missing, rebuild it exactly (PowerShell):
   ```
   ffmpeg -i <the ElevenLabs mp3> -ac 1 -ar 48000 projects/sky-drill/audio/narration_eleven_raw.wav
-  $env:VOICE_PITCH_ST="5"; python scripts/slow_section.py projects/sky-drill/audio/narration_eleven_raw.wav projects/sky-drill/words_v1.json projects/sky-drill/audio/narration.wav projects/sky-drill/words.json 348 395 1.6 0.272 1.28 0.51; Remove-Item Env:VOICE_PITCH_ST
+  $env:VOICE_PITCH_ST="5"; python scripts/slow_section.py projects/sky-drill/audio/narration_eleven_raw.wav projects/sky-drill/words_v2_raw.json projects/sky-drill/audio/narration.wav projects/sky-drill/words.json 347 395 1.6 0.272 1.28 0.51; Remove-Item Env:VOICE_PITCH_ST
   python scripts/voice_check.py projects/sky-drill/audio/narration.wav projects/sky-drill/words.json
   ```
-  (`words_v1.json` = the raw read's alignment, committed. Words 348-395 = "The king looked up" to the end, read slower.)
+  (`words_v2_raw.json` = this read's alignment: `python scripts/align.py <raw.wav> projects/sky-drill/script.txt projects/sky-drill/words_v2_raw.json`. Words 347-395 = "The king looked up" to the end, read slower. Word 347 is "The": the old build started the section at 348 ("king") and cut "The king" in the middle, because the two words touch with no gap. Start a slow section at a word that follows a pause. Run with .venv\Scripts on PATH, because slow_section calls ffmpeg.)
 - **New studio voice default** (in lessons + TEMPLATE): match the Old Souls narrator. Measure the raw read's median pitch
   (librosa pyin), set `VOICE_PITCH_ST = round(12*log2(186 / raw Hz))` on speed_up_voice.py / slow_section.py so the
   pitch goes in the SAME stretch pass. Never a second pitch pass (pitch_voice.py or rubberband): zaiyh heard it as

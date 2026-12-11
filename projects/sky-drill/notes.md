@@ -27,3 +27,11 @@
   plus its texture, pulled the same way as Riko's. 45% of the texture is cut-out strand cards, so its cast entry has
   "alpha": true (new in r6.roblox_hair). The worn position comes from Head.HairAttachment * Handle.HairAttachment^-1:
   in Edit mode the AccessoryWeld hadn't moved the handle (it sat 500 studs away).
+
+## Voice-over redone (2026-12-11)
+zaiyh heard a cut in the old narration.wav. Cause: slow_section started the slow ending at word 348 ("king"), and
+"The" and "king" touch with no gap, so the join cut the phrase in two. Rebuilt from zaiyh's new download
+(ElevenLabs 13_04_46, Adam) with the same chain and section 347-395 (from "The", after the pause that follows
+"understand!"). Result: 91.1 s, 262 wpm, voice_check "no problems found". A scan for sudden stops finds 0 cuts
+(the one drop at "in its" is natural and is also in the raw read). The join sits in silence.
+Lesson: start a slowed section at a word that follows a real pause, never in the middle of a phrase.
