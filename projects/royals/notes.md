@@ -259,3 +259,7 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
 ## Moving re-render, 2026-12-11
 Full video re-rendered with moving cameras (Old Souls grammar), natural stride walk, narration as inner voice (mouths only on quoted lines), rage aura + lightning on every frame. Frames in public/blender/royals_v2 (old frames in public/blender/royals kept). Out: out/royals_blender_v2.mp4 (280 MB), phone copy out/royals_blender_v2_phone.mp4 (24 MB, sent to zaiyh). Camera fixes: CAM_FIX for kitchen 47-52 (49 mcu, 51 medium on Lina), 58/72/91-95 set, 107 mcu (no glide: the push started inside the crystal). Waiting on zaiyh's review; known look-alikes: 60/67 (gold thread, no note prop), 82/85, 99/105, 101/106.
 
+
+## Fire and smoke pass, 2026-12-11
+House fire: connected cel flame sheets wrap the hut, climbing ~1.5 houses over the roof (zaiyh's house-fire reference), three drawings swapped on 2s, flickering light; more smoke (two rising columns, not overboard). All smoke moves (royals_rage.wisp / billow via DRIFT). Fire crackle in both fire scenes. Out: out/royals_blender_v3.mp4 (= out/Royals full render.mp4, 274 MB) and out/royals_blender_v3_phone.mp4. Full file delivered through the user's vidIQ upload storage (chat sends to the phone only up to 30 MB). Known look-alike: 45 vs 75 (same wide of the burning hut).
+
