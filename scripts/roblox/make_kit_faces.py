@@ -66,7 +66,7 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
-                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes")}},   # Ren (royals)
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin",)}},   # Ren (royals)
 }
 
 def fixed_variants():
@@ -96,6 +96,10 @@ def fixed_variants():
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2
                 d.ellipse((cx - 52, y0 - 22, cx + 52, y1 + 40), fill=(60, 18, 22, 255), outline=K, width=7)
                 d.chord((cx - 44, y0 - 16, cx + 44, y0 + 30), 180, 360, fill=(250, 248, 240, 255))
+            if "grin" in marks:       # a wide toothy grin, corners curled up (zaiyh 2026-12-10, shot 40)
+                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; top = y0 + 8
+                d.chord((cx - 66, top - 34, cx + 66, top + 46), 0, 180, fill=(250, 248, 240, 255), outline=K, width=7)
+                for s in (-1, 1): d.line(((cx + s * 63, top + 8), (cx + s * 71, top - 1)), fill=K, width=7, joint="curve")
             if "frown" in marks:      # a trembling frown
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; pts = []
                 for k in range(41):
