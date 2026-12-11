@@ -24,6 +24,12 @@ All free models from the Roblox Creator Store. Their scripts were removed on ins
 | 8704290264 | Potted Plant | d_ytme | planters |
 | 6198115651 | Store Awning | Abnextro | awnings |
 | 94120875474188 | String Lights | Simonnisabnormall | inserted, not used (string lights were built from parts) |
+| 9914694425 | Bookshelf (With Books) | bradyocon | apartment bookshelves |
+| 77804249471367 | Hanging Lamp | Witkfr3070 | shop and apartment pendants |
+| 12084344112 | Cardboard Box | NickiBreeki | shop stock boxes |
+| 5297864495 | Desk and computer | MURMELI678 | apartment desk |
+| 4634815297 | Kitchen Counter | Strangeology | apartment kitchen |
+| 75637880918558, 100586538076110 | Store shelves | HazelOmegaCrystal200, AnthonyRider9087 | inserted, not used: their products did not load (white boxes); shop shelves were built from parts |
 
 The people are avatars already in zaiyh's place "3newwwww" (Emo Girl = hero, Milo = friend, Todd, Violet, Harold, Edward,
 Bradley, Purple, Benson, Strawberry Girl). Road, sidewalks, signs, posters, string lights and the apartment shell are plain parts.

@@ -73,5 +73,12 @@ engine, so they get no Blender gain.)
   zaiyh must set it in Properties. `.rbxl` save-to-file is a Studio menu action (File > Save to File As), not
   scriptable. Screenshots time out when several are taken at once. Studio stills are aliased, no motion blur or soft
   shadows: Blender still wins on render quality.
+- **v2 pass (same day, zaiyh chose Studio-only over a Blender export):** `Lighting.Technology` no longer exists;
+  its replacement `Lighting.LightingStyle = Realistic` (with PrioritizeLightingQuality) CAN be set by script, plus
+  `settings().Rendering.EditQualityLevel = Level21`. Real shadows fixed most of the "grainy and blah". Shop restocked
+  with part-built shelves of products, boxes and pendants, lit from one side; apartment got a normal TV, a sofa facing
+  it, bookshelves, a desk, a kitchen and street light through the glass. Stills: `studio/shots/v2/` (full-size PNG).
+  glTF export (File > Export as glTF) crashed Studio on the whole city and refuses other creators' meshes, so a
+  Blender route would lose part of every free model. Place saved as Roblox version 18 and `studio/city-test.rbxl`.
 - **Verdict:** Studio + free models closes most of the world-detail gap in one session. The best mix is likely to
   build sets in Studio and render them in Studio (or export to Blender) with our camera rules.
