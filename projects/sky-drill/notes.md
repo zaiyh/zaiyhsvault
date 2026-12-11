@@ -72,3 +72,9 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
   - Shirt 14603018526 (Abs Muscles Buff Anime)
   - skin (196,150,112), legs (40,36,40); remove the default face decal; ScaleTo 2.1. He stands in front of the throne.
   - This replaces cast.json's purple-suit king for the Studio film.
+- 2026-12-11 (zaiyh's second reference, projects/sky-drill/ref_king.jpg): the king is **bald, in white robes**, not the long-hair and black-cape version. workspace.King is now:
+  - FaceAccessory 113114869395243
+  - Shirt 2778552419 (White Musculata with White Toga: toga over one shoulder, bare arm)
+  - Pants 10653264040 (White Monk Robes, rope sash)
+  - all skin (196,128,58); no hair, no cape
+  - ScaleTo 2.1; lift by the leg bottom (the pivot is not the root part) so his feet sit on the carpet at y 2.2, z 963.
