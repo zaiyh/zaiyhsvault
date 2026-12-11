@@ -66,7 +66,7 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
-                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin",)}},   # Ren (royals)
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin", "smuglids")}},   # Ren (royals)
 }
 
 def fixed_variants():
@@ -96,10 +96,17 @@ def fixed_variants():
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2
                 d.ellipse((cx - 52, y0 - 22, cx + 52, y1 + 40), fill=(60, 18, 22, 255), outline=K, width=7)
                 d.chord((cx - 44, y0 - 16, cx + 44, y0 + 30), 180, 360, fill=(250, 248, 240, 255))
-            if "grin" in marks:       # a wide toothy grin, corners curled up (zaiyh 2026-12-10, shot 40)
-                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; top = y0 + 8
-                d.chord((cx - 66, top - 34, cx + 66, top + 46), 0, 180, fill=(250, 248, 240, 255), outline=K, width=7)
-                for s in (-1, 1): d.line(((cx + s * 63, top + 8), (cx + s * 71, top - 1)), fill=K, width=7, joint="curve")
+            if "grin" in marks:       # a cocky grin: lopsided, his right corner hiked up, teeth on that side, a crease (zaiyh 2026-12-10, shot 40)
+                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; L, R = (cx - 52, y0 + 22), (cx + 62, y0 - 8)
+                top = [(L[0] + (R[0] - L[0]) * t, L[1] + (R[1] - L[1]) * t ** 1.6) for t in [k / 20 for k in range(21)]]   # flat on the left, sweeping up on the right
+                bot = [(R[0] + (L[0] - R[0]) * t, R[1] + (L[1] - R[1]) * t + 52 * math.sin(math.pi * t ** 0.8) * (1 - 0.55 * t)) for t in [k / 20 for k in range(1, 20)]]
+                d.polygon(top + bot, fill=(250, 248, 240, 255)); d.line(top + bot + [top[0]], fill=K, width=8, joint="curve")
+                d.line([(R[0] + 3, R[1] + 4), (R[0] + 10, R[1] - 4), (R[0] + 13, R[1] - 14)], fill=K, width=6, joint="curve")   # the smirk crease
+            if "smuglids" in marks:   # heavy lids: the top of each eye dot shaved off flat
+                for (ex, ey) in f["eyes"]:
+                    for x in range(int(ex - 20), int(ex + 20)):
+                        for y in range(int(ey - 22), int(ey - 6)): px[x, y] = (0, 0, 0, 0)
+                    d.line(((ex - 17, ey - 5), (ex + 17, ey - 7)), fill=K, width=6)
             if "frown" in marks:      # a trembling frown
                 wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2; pts = []
                 for k in range(41):
