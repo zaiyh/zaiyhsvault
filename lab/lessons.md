@@ -72,9 +72,11 @@ focus is deeper everywhere (f-stop x1.6). Anything the script shows happening (a
 modelled properly in Blender, not hinted with a primitive: scripts/blender/world/berry.py (lumpy skin, waxy bloom,
 crown crater, sepals, burst of buttons and scraps). The renderer had silently skipped story.json's `blueberry` object.
 
-**Voice pitch is never altered (zaiyh, royals 2026-12-10: "remove any pitch alters"; restated for sky-drill 2026-12-11).**
-Skip `scripts/pitch_voice.py`; speed_up_voice/slow_section write `audio/narration.wav` directly (atempo, pitch kept).
-This replaces the +4 step below.
+**Voice matches the Old Souls narrator (zaiyh, sky-drill 2026-12-11, approved "I like this new sound").** Reference:
+"reference videos/old-souls.mp4", 268 wpm, pauses 0.18 s, median pitch 186 Hz. Measure the raw read's median pitch
+(librosa pyin) and set `VOICE_PITCH_ST` = 12 x log2(186 / raw Hz), rounded (Adam 132 Hz -> 5), on speed_up_voice.py /
+slow_section.py: the pitch goes in the same stretch pass. Never pitch in a second pass (pitch_voice.py, rubberband):
+it sounds "doubled". No extra high cut: it sounds "muffled". This replaces royals' "no pitch alters" and the +4 step below.
 
 From liars-blue stage 3 (zaiyh, 2026-12-08): **new default voice: the "Stitched Together" pace, pitch +4 (pitch since removed, see above).**
 - Reference measured from zaiyh's upload: 271 wpm, median pause 0.16 s, median word 0.180 s. Every raw ElevenLabs read is
