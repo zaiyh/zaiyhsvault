@@ -379,7 +379,9 @@ def video_shot(n, cam, kw):
     if RRm and RRm.VARS: RRm.begin(f0, f1, grow="went white" in words)
     def faces(f):   # blinks on each person's own rhythm; the speaker's mouth opens and shuts on the syllables of each word
         if RRm and RRm.CARDS: place(f); RRm.face_aura(tuple(c.location))   # flame cards face the moving camera every frame
-        if RRm and RRm.VARS: RRm.show(f)
+        if RRm and RRm.VARS:
+            RRm.show(f); w = next((v for r, v in walkers.items() if r.name.split(".")[0] == "ren"), None)
+            RRm.follow(w * (f - f0) if w is not None else (0, 0, 0))
         on = any(a <= f < b and (f - a) // 3 % 2 == 0 for a, b in WORDF)
         for node, base, blink, mouth, ph, talk in live:
             b = blink and (f + ph) % (90 + ph % 50) < 4

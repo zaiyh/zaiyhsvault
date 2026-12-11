@@ -68,6 +68,13 @@ def show(f):
         v = (f // 2) % len(sets)
         for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0)
 
+def follow(d):
+    """carry the aura, lightning, sparks and their light with Ren as he walks (d: how far he has walked); the flame cards
+    are children of the card groups, so moving the groups moves them too"""
+    for e in [e for sets in VARS for e in sets] + [e for e, _ in SPINS] + PULSE:
+        if "home" not in e.keys(): e["home"] = list(e.location)
+        e.location = Vector(e["home"]) + Vector(d)
+
 def begin(f0, f1, grow=False):
     def lin():
         for e, w in SPINS:
@@ -82,7 +89,7 @@ def begin(f0, f1, grow=False):
     _keys("LINEAR", lin)
 
 def end():
-    show(0)
+    show(0); follow((0, 0, 0))
     for e, _ in SPINS: e.animation_data_clear(); e.rotation_euler = (0, 0, 0)
     for L in PULSE:
         if L.data.animation_data: L.data.animation_data_clear()
