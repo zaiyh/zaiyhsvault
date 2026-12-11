@@ -77,13 +77,14 @@ WH = (1, 1, 1)
 B((0.12, 0.04, 0.08), (REN[0] + 0.55, REN[1] + 0.0, 0.62), P("#3a6ae8", emit="#3a6ae8", strength=0.5), bevel=0)   # Lina's blue ribbon on his wrist
 W.light("renWhite", "POINT", (REN[0], REN[1], 1.2), WH, 300, 0.6)
 import royals_rage as RR                                                                          # the aura zaiyh approved at the hut, calmer: he walks in it
-RR.RENXY[:] = [REN[0], REN[1]]
+RR.RENXY[:] = [REN[0], REN[1]]; _ca, _cb = [], []
 A_RIM = P("#ff3a3a", emit="#ff2a2a", strength=1.8); A_BODY = P("#f2f5ff", emit="#eef2ff", strength=1.6); A_CORE = P("#ffffff", emit="#ffffff", strength=2.8)
 for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.5, 2.55, 7, 0.32), (-0.62, 0.45, 0.62, 1.35, 4, 0.22), (0.62, 0.45, 0.62, 1.35, 4, 0.22),
                                   (0.0, 1.15, 0.95, 1.6, 5, 0.26)):   # the hut's silhouette shape (zaiyh approved it); the two-card copy read as flat strips
     sd = rng.random() * 1000
     for (m, sc, dy) in ((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024)):
-        o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
+        o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05)); _ca.append(o)
+        o = RR.flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, sd + 777); RR.CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05)); _cb.append(o)   # the 2nd drawing
 # red lightning spiralling round his body inside the aura (zaiyh 2026-12-10): two jagged helices, a white-hot core in a fat
 # red glow, plus short red bolts crackling off him, as the hut rage bolts
 from mathutils import Vector
@@ -91,19 +92,31 @@ L_HOT = P("#ffffff", emit="#ffffff", strength=4.0); L_RED = RR.glow("roadBoltRed
 def _tube(pts, r, m):
     for a, b in zip(pts, pts[1:]):
         d = b - a; o = C(r, d.length * 1.08, tuple((a + b) / 2), m, verts=6); RR.point(o, d)
-for ph in (0.0, math.pi):
-    pts = [Vector((REN[0] + math.cos(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + rng.uniform(-0.06, 0.06),
-                   REN[1] + math.sin(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + rng.uniform(-0.06, 0.06), 0.15 + t * 2.5 + rng.uniform(-0.05, 0.05)))
-           for t in [i / 36 for i in range(37)]]
-    _tube(pts, 0.012, L_HOT); _tube(pts, 0.05, L_RED)
-for k in range(10):
-    a = rng.uniform(0, 2 * math.pi); d = Vector((math.cos(a), math.sin(a), rng.uniform(0.1, 0.9))).normalized(); s = Vector((REN[0] + math.cos(a) * 0.5, REN[1] + math.sin(a) * 0.5, rng.uniform(0.3, 2.2)))
-    side = d.cross(Vector((0, 0, 1))).normalized(); L = rng.uniform(0.4, 1.0)
-    pts = [s + d * L * j / 6 + side * (0 if j in (0, 6) else rng.uniform(-1, 1) * L * 0.1) for j in range(7)]
-    _tube(pts, 0.008, L_HOT); _tube(pts, 0.035, L_RED)
+eb = RR.group(_cb, "roadCardsB"); eb.scale = (0, 0, 0); RR.VARS.append([RR.group(_ca, "roadCardsA"), eb])   # the flames swap on 2s
+def _lightning(g):
+    for ph in (0.0, math.pi):
+        pts = [Vector((REN[0] + math.cos(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + g.uniform(-0.06, 0.06),
+                       REN[1] + math.sin(ph + t * 3.6 * math.pi) * (0.75 - 0.15 * t) + g.uniform(-0.06, 0.06), 0.15 + t * 2.5 + g.uniform(-0.05, 0.05)))
+               for t in [i / 36 for i in range(37)]]
+        _tube(pts, 0.012, L_HOT); _tube(pts, 0.05, L_RED)
+    for k in range(10):
+        a = g.uniform(0, 2 * math.pi); d = Vector((math.cos(a), math.sin(a), g.uniform(0.1, 0.9))).normalized(); s = Vector((REN[0] + math.cos(a) * 0.5, REN[1] + math.sin(a) * 0.5, g.uniform(0.3, 2.2)))
+        side = d.cross(Vector((0, 0, 1))).normalized(); L = g.uniform(0.4, 1.0)
+        pts = [s + d * L * j / 6 + side * (0 if j in (0, 6) else g.uniform(-1, 1) * L * 0.1) for j in range(7)]
+        _tube(pts, 0.008, L_HOT); _tube(pts, 0.035, L_RED)
+import random as _rnd
+_sets = []
+for v, g in enumerate((rng, _rnd.Random(5100), _rnd.Random(5200))):   # three drawings of the lightning, redrawn on 2s
+    _b = set(bpy.data.objects); _lightning(g); e = RR.group(set(bpy.data.objects) - _b, f"roadBolts{v}")
+    if v: e.scale = (0, 0, 0)
+    _sets.append(e)
+RR.VARS.append(_sets)
+_b = set(bpy.data.objects)
 for k in range(18):                                                                              # his white light: small sparks rising off him
     a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.7, 1.5)
     B((0.018, 0.018, 0.018), (REN[0] + math.cos(a) * r, REN[1] + math.sin(a) * r, rng.uniform(0.2, 2.6)), P("#ffffff", emit="#ffffff", strength=6), bevel=0)
+RR.SPINS.append((RR.group(set(bpy.data.objects) - _b, "roadSparks", (REN[0], REN[1], 0.0)), 0.09))
+RR.PULSE.append(bpy.data.objects["renWhite"])
 ppl = [("royal_guard", GX + s * 2.4, GY - 1.5, 0, "stand", "stern", rz(GY - 1.5) + 0.3) for s in (-1, 1)]
 ppl += [(("gold_student_a", "gold_student_b")[k % 2], (GX - 30 + k * 2.4) if k < 10 else (GX + 8 + (k - 10) * 2.4), GY - 0.4, 0, ("stand", "pointSide", "talkHands")[k % 3],
          ("smug", "laugh", "shocked", "neutralTalk")[k % 4], CZ + 10.0) for k in range(20)]

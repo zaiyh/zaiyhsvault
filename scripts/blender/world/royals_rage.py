@@ -42,6 +42,54 @@ EYEHALO = []   # soft glows round the eyes: dropped in the extreme close-up so t
 WASH = []   # soft glows that turn a close-up into a white sheet: hidden for close shots
 
 
+# ---- motion (zaiyh 2026-12-11: the rage lightning and aura were frozen). Each drawing set hangs under an empty; the
+# drawings swap on 2s by keying the empties' scale (1 shown, 0 gone), the ribbons and embers spin round him, the lights
+# pulse, and on "Everything went white" the blast grows out from him. royals_board calls begin() / end() per shot.
+VARS = []    # [empty, empty, ...] per effect: one drawing shown at a time, swapped every 2 frames
+SPINS = []   # (empty, radians per frame)
+PULSE = []   # lights that flicker
+BLASTE = []  # the blast's empty
+
+def group(objs, name, at=(0.0, 0.0, 0.0)):
+    e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = at
+    bpy.context.view_layer.update(); inv = e.matrix_world.inverted()
+    for o in objs:
+        if o.parent is None and o is not e: o.parent = e; o.matrix_parent_inverse = inv
+    return e
+
+def _keys(interp, fn):
+    pr = bpy.context.preferences.edit; old = pr.keyframe_new_interpolation_type; pr.keyframe_new_interpolation_type = interp
+    try: fn()
+    finally: pr.keyframe_new_interpolation_type = old
+
+def begin(f0, f1, grow=False):
+    def var():
+        for sets in VARS:
+            for f in range(f0, f1 + 2, 2):
+                v = (f // 2) % len(sets)
+                for i, e in enumerate(sets): e.scale = (1, 1, 1) if i == v else (0, 0, 0); e.keyframe_insert("scale", frame=f)
+    _keys("CONSTANT", var)
+    def lin():
+        for e, w in SPINS:
+            for f in (f0, f1): e.rotation_euler = (0, 0, w * f); e.keyframe_insert("rotation_euler", frame=f)
+        for k, L in enumerate(PULSE):
+            b = L.get("base", L.data.energy); L["base"] = b
+            for f in range(f0, f1):
+                L.data.energy = b * (1 + 0.22 * math.sin(f * 0.9 + k) + 0.12 * math.sin(f * 2.3 + 2 * k)); L.data.keyframe_insert("energy", frame=f)
+        if BLASTE:
+            e = BLASTE[0]
+            for f, s in ((f0, 0.3 if grow else 1.0), (f0 + 4, 0.75 if grow else 1.0), (f0 + 12, 1.0)): e.scale = (s, s, s); e.keyframe_insert("scale", frame=f)
+    _keys("LINEAR", lin)
+
+def end():
+    for sets in VARS:
+        for i, e in enumerate(sets): e.animation_data_clear(); e.scale = (1, 1, 1) if i == 0 else (0, 0, 0)
+    for e, _ in SPINS: e.animation_data_clear(); e.rotation_euler = (0, 0, 0)
+    for L in PULSE:
+        if L.data.animation_data: L.data.animation_data_clear()
+        L.data.energy = L.get("base", L.data.energy)
+    for e in BLASTE: e.animation_data_clear(); e.scale = (1, 1, 1)
+
 def flame_card(w, h, n, m, seed):
     """a flat cel flame (the fight skill's shard_mesh look): a solid base rising into n jagged tongues of uneven height,
     in the local XZ plane facing -y; the outline is the same for every layer of one card when given the same seed"""
@@ -92,6 +140,7 @@ def build(renp, hut, ren, rng):
     # flame cards hugging his silhouette, always turned to the camera (face_aura), each in three layers: a red rim, a
     # white body, a hot core; plus two glowing ribbons spiralling round him, one white, one red
     A_RIM = P("#ff3a3a", emit="#ff2a2a", strength=2.2); A_BODY = P("#f2f5ff", emit="#eef2ff", strength=2.0); A_CORE = P("#ffffff", emit="#ffffff", strength=3.5)
+    card_a, card_b = [], []
     for (lat, z, w, hh, n, depth) in ((0.0, 0.0, 1.5, 2.55, 7, 0.32),      # the big shape behind his whole body
                                       (-0.62, 0.45, 0.62, 1.35, 4, 0.22), (0.62, 0.45, 0.62, 1.35, 4, 0.22),   # round his flung arms
                                       (0.0, 1.15, 0.95, 1.6, 5, 0.26),     # flaring up off his head and shoulders
@@ -99,12 +148,18 @@ def build(renp, hut, ren, rng):
         for k, (m, sc, dy) in enumerate(((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024))):
             o = flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, rng.random() * 1000 if k == 0 else seed_k)
             if k == 0: seed_k = o["seed"]
-            o.location = (x0, y0, z + (1 - sc) * 0.05); AURA.append(o); CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05))
+            o.location = (x0, y0, z + (1 - sc) * 0.05); AURA.append(o); CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05)); card_a.append(o)
+        for (m, sc, dy) in ((A_RIM, 1.0, 0.0), (A_BODY, 0.84, 0.012), (A_CORE, 0.58, 0.024)):   # its second drawing (the flames swap on 2s)
+            o = flame_card(w * sc, hh * (0.6 + 0.4 * sc), n, m, seed_k + 777)
+            o.location = (x0, y0, z + (1 - sc) * 0.05); AURA.append(o); CARDS.append((o, lat, depth - dy, z + (1 - sc) * 0.05)); card_b.append(o)
+    ea, eb = group(card_a, "rageCardsA"), group(card_b, "rageCardsB"); eb.scale = (0, 0, 0); VARS.append([ea, eb])
+    _rib = set(bpy.data.objects)
     for (ph, m, mh) in ((0.0, HOT, HALO), (math.pi, A_RIM, glow("rageRibbonRed", "#ff2020", 1.2, 0.3))):           # the spiral ribbons
         pts = [Vector((x0 + math.cos(ph + t * 4.2 * math.pi) * (0.62 - 0.12 * t), y0 + math.sin(ph + t * 4.2 * math.pi) * (0.62 - 0.12 * t), 0.08 + t * 2.4)) for t in [i / 60 for i in range(61)]]
         for a, b in zip(pts, pts[1:]):
             d = b - a; o = B((0.05, 0.012, d.length * 1.1), tuple((a + b) / 2), m, bevel=0); point(o, d); AURA.append(o)
             o = B((0.12, 0.03, d.length * 1.1), tuple((a + b) / 2), HOT, bevel=0); _mat_obj(o, mh); point(o, d); AURA.append(o)
+    SPINS.append((group(set(bpy.data.objects) - _rib, "rageSpin", (x0, y0, 0.0)), 0.16))   # the ribbons spiral round him
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(x0, y0, 0.95), segments=24, ring_count=12); o = _mat_obj(bpy.context.object, glow("rageBody", "#eef3ff", 1.5, 0.1)); o.scale = (0.75, 0.75, 1.25); WASH.append(o)
     KEEP.update(set(bpy.data.objects) - _s1)
     # the ground cracks open under him, white light in the cracks
@@ -174,31 +229,36 @@ def build(renp, hut, ren, rng):
     def tube(pts, r, m):
         for a, b in zip(pts, pts[1:]):
             d = b - a; o = C(r, d.length * 1.08, tuple((a + b) / 2), m, verts=6); point(o, d)
-    def bolt(start, d, L, seed_k, ink=False):
+    def bolt(start, d, L, seed_k, ink=False, g=None):
         """lightning: jagged, a white-hot core in a fat red glow, sometimes a black streak (fight skill signature)"""
+        g = g or rng
         d = Vector(d).normalized(); side = d.cross(Vector((0, 0, 1))); side = side.normalized() if side.length > 1e-3 else Vector((1, 0, 0)); up = d.cross(side)
-        pts = [Vector(start)]; n = rng.randint(6, 10)
+        pts = [Vector(start)]; n = g.randint(6, 10)
         for j in range(1, n + 1):
-            t = j / n; jig = 0 if j == n else rng.uniform(-1, 1) * L * 0.09
-            pts.append(Vector(start) + d * L * t + side * jig + up * rng.uniform(-1, 1) * L * 0.06)
+            t = j / n; jig = 0 if j == n else g.uniform(-1, 1) * L * 0.09
+            pts.append(Vector(start) + d * L * t + side * jig + up * g.uniform(-1, 1) * L * 0.06)
         tube(pts, 0.012, HOT); tube(pts, 0.045, RED_H)
         if ink: tube([p + up * 0.03 for p in pts], 0.01, INK)
         for j in range(2, len(pts) - 1, 2):   # forks
-            if rng.random() < 0.6:
-                f_d = (d + side * rng.uniform(-0.9, 0.9) + up * rng.uniform(-0.5, 0.5)).normalized(); fL = L * rng.uniform(0.15, 0.3)
-                fp = [pts[j], pts[j] + f_d * fL * 0.5 + side * rng.uniform(-0.05, 0.05), pts[j] + f_d * fL]
+            if g.random() < 0.6:
+                f_d = (d + side * g.uniform(-0.9, 0.9) + up * g.uniform(-0.5, 0.5)).normalized(); fL = L * g.uniform(0.15, 0.3)
+                fp = [pts[j], pts[j] + f_d * fL * 0.5 + side * g.uniform(-0.05, 0.05), pts[j] + f_d * fL]
                 tube(fp, 0.008, HOT); tube(fp, 0.03, RED_H)
-    for k in range(16):   # bolts crackling off him, out and up
-        a = rng.uniform(0, 2 * math.pi); el = rng.uniform(-10, 60)
-        d = (math.cos(a) * math.cos(R(el)), math.sin(a) * math.cos(R(el)), math.sin(R(el)))
-        bolt((x0 + d[0] * 0.3, y0 + d[1] * 0.3, rng.uniform(0.6, 1.6)), d, rng.uniform(1.5, 4.0), k, ink=(k % 4 == 0))
-    for k in range(6):    # bolts running up the pillar
-        bolt((x0 + rng.uniform(-0.3, 0.3), y0 + rng.uniform(-0.3, 0.3), 2.0 + k * 3.0), (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), 1), rng.uniform(3, 6), 100 + k)
-    for k in range(3):    # bolts striking the ground round him
-        a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(2.0, 4.0); gx, gy = x0 + math.cos(a) * rr, y0 + math.sin(a) * rr
-        bolt((gx, gy, 6.0), (rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), -1), 6.0, 200 + k)
-        o = torus((gx, gy, 0.03), 0.4, 0.03, RED); o.scale = (1, 1, 0.4)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=(gx, gy, 0.05), segments=16, ring_count=8); _mat_obj(bpy.context.object, RED_H)
+    def outer_bolts(g, marks):
+        for k in range(16):   # bolts crackling off him, out and up
+            a = g.uniform(0, 2 * math.pi); el = g.uniform(-10, 60)
+            d = (math.cos(a) * math.cos(R(el)), math.sin(a) * math.cos(R(el)), math.sin(R(el)))
+            bolt((x0 + d[0] * 0.3, y0 + d[1] * 0.3, g.uniform(0.6, 1.6)), d, g.uniform(1.5, 4.0), k, ink=(k % 4 == 0), g=g)
+        for k in range(6):    # bolts running up the pillar
+            bolt((x0 + g.uniform(-0.3, 0.3), y0 + g.uniform(-0.3, 0.3), 2.0 + k * 3.0), (g.uniform(-0.3, 0.3), g.uniform(-0.3, 0.3), 1), g.uniform(3, 6), 100 + k, g=g)
+        for k in range(3):    # bolts striking the ground round him (the scorch marks only once)
+            a = g.uniform(0, 2 * math.pi); rr = g.uniform(2.0, 4.0); gx, gy = x0 + math.cos(a) * rr, y0 + math.sin(a) * rr
+            bolt((gx, gy, 6.0), (g.uniform(-0.15, 0.15), g.uniform(-0.15, 0.15), -1), 6.0, 200 + k, g=g)
+            if marks:
+                o = torus((gx, gy, 0.03), 0.4, 0.03, RED); o.scale = (1, 1, 0.4)
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=(gx, gy, 0.05), segments=16, ring_count=8); _mat_obj(bpy.context.object, RED_H)
+    _b = set(bpy.data.objects); outer_bolts(rng, True)
+    outer0 = {o for o in set(bpy.data.objects) - _b if not o.name.startswith(("Torus", "Sphere"))}
     for k in range(14):   # red rims on some shards
         a = rng.uniform(0, 2 * math.pi); el = rng.uniform(0, 30); L = rng.uniform(1.0, 3.2)
         d = (math.cos(a) * math.cos(R(el)), math.sin(a) * math.cos(R(el)), math.sin(R(el)))
@@ -214,18 +274,30 @@ def build(renp, hut, ren, rng):
         if k % 4 == 0:
             for rot in ((0, 0, 0), (R(90), 0, 0), (0, R(90), 0)): B((s * 0.25, s * 0.25, s * 5), p, m, rot=rot, bevel=0)   # a twinkle: crossed spikes
         else: B((s, s, s), p, m, rot=(R(rng.uniform(0, 90)),) * 3, bevel=0)
+    _e = set(bpy.data.objects)
     for k in range(10):   # red embers whirling up in a spiral round him
         t = k / 9; a = t * 4 * math.pi; rr = 0.6 + t * 1.2
         for j in range(3): B((0.03, 0.03, 0.03), (x0 + math.cos(a + j * 0.15) * rr, y0 + math.sin(a + j * 0.15) * rr, 0.3 + t * 3.0 + j * 0.05), RED, bevel=0)
+    SPINS.append((group(set(bpy.data.objects) - _e, "rageEmbers", (x0, y0, 0.0)), -0.11))   # they whirl the other way
     # lightning crackling inside the aura (zaiyh liked the aura; now the red and white lightning in it): short jagged
     # bolts round his silhouette, behind and beside him only, kept for the Ren shot (dropped in the face close-ups)
-    _s3 = set(bpy.data.objects)
-    for k in range(14):
-        a = rng.uniform(R(-20), R(200))                                       # the back half (he faces -y)
-        st = (x0 + math.cos(a) * rng.uniform(0.35, 0.55), y0 + math.sin(a) * rng.uniform(0.3, 0.5), rng.uniform(0.2, 2.1))
-        d = (math.cos(a) * 0.7 + rng.uniform(-0.3, 0.3), math.sin(a) * 0.7, rng.uniform(0.2, 1.0))
-        bolt(st, d, rng.uniform(0.5, 1.2), 300 + k, ink=(k % 5 == 0))
+    def inner_bolts(g):
+        for k in range(14):
+            a = g.uniform(R(-20), R(200))                                       # the back half (he faces -y)
+            st = (x0 + math.cos(a) * g.uniform(0.35, 0.55), y0 + math.sin(a) * g.uniform(0.3, 0.5), g.uniform(0.2, 2.1))
+            d = (math.cos(a) * 0.7 + g.uniform(-0.3, 0.3), math.sin(a) * 0.7, g.uniform(0.2, 1.0))
+            bolt(st, d, g.uniform(0.5, 1.2), 300 + k, ink=(k % 5 == 0), g=g)
+    _s3 = set(bpy.data.objects); inner_bolts(rng)
     new_ = set(bpy.data.objects) - _s3; KEEP.update(new_); AURA.extend(new_)
+    # two more drawings of all the lightning, from their own seeds (the rest of the scene keeps its approved layout):
+    # the bolts are redrawn on 2s, as the fight skill's lightning
+    import random as _rnd
+    o_sets, i_sets = [group(outer0, "rageBoltsOut0")], [group(new_, "rageBoltsIn0")]
+    for v in (1, 2):
+        g = _rnd.Random(4100 + v); _b = set(bpy.data.objects); outer_bolts(g, False); ov = set(bpy.data.objects) - _b
+        _b = set(bpy.data.objects); inner_bolts(g); iv = set(bpy.data.objects) - _b; KEEP.update(iv); AURA.extend(iv)
+        eo, ei = group(ov, f"rageBoltsOut{v}"), group(iv, f"rageBoltsIn{v}"); eo.scale = ei.scale = (0, 0, 0); o_sets.append(eo); i_sets.append(ei)
+    KEEP.update(i_sets); VARS.extend([o_sets, i_sets])
     # light: everything near goes white, with red pulsing through it
     W.light("rageL", "POINT", (x0, y0, 1.4), hexc("#f4f8ff"), 3000, 0.4)
     W.light("rageL2", "POINT", (x0, y0 - 1.2, 0.4), hexc("#ffffff"), 1500, 0.2)
@@ -235,4 +307,5 @@ def build(renp, hut, ren, rng):
     W.light("rageRim", "SPOT", (x0, y0 + 3.0, 3.0), hexc("#ff3030"), 4000, 0.3, rot=(R(-50), 0, R(180)))   # red rim light from behind
     BLAST[:] = [o for o in set(bpy.data.objects) - _s0 - KEEP if o.type != "LIGHT"]
     for o in bpy.data.objects:
-        if o.type == "LIGHT" and o.name.startswith("rage"): o.data.volume_factor = 0.05
+        if o.type == "LIGHT" and o.name.startswith("rage"): o.data.volume_factor = 0.05; PULSE.append(o)
+    BLASTE[:] = [group(BLAST, "rageBlast", (x0, y0, 1.0))]   # "Everything went white": the blast grows out from him

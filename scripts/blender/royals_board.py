@@ -110,12 +110,14 @@ if VIDEO:
     _w = wave.open(os.path.join(ROOT, "public", "audio", "royals.wav")); TOTAL = round(_w.getnframes() / _w.getframerate() * FPS)
     _T = BS.timings(); START = [0] + [round(t * FPS) for t, _ in _T[1:]]
     SPAN = {i + 1: (START[i], START[i + 1] if i + 1 < len(START) else TOTAL) for i in range(len(START))}
-    MOVES = ("push", "arc_l", "pull", "arc_r", "rise")
+    WORDF = [(round(w["t"] * FPS), round(w["end"] * FPS) + 1) for w in json.load(open(os.path.join(PROJ, "words.json")))["words"]]
 
 def live_faces(n):
     """every shown face decal with its blink (<face>__blink.png) and open-mouth (<face>__open.png) pictures, a phase from
-    its owner's name, and whether its owner speaks this shot (a line in quotes: the first person STAGING names)"""
-    words = BS.SHOTS[n - 1][0]; speaker = next(iter(BS.STAGING.get(n, {})), "").lstrip("+-") if words.lstrip()[:1] in "\"“" else ""
+    its owner's name, and whether its owner speaks this shot: a line with a quote is the first person STAGING names;
+    every other line is Ren's narration, so Ren talks whenever he is in the shot (zaiyh 2026-12-11: faces must talk)"""
+    words = BS.SHOTS[n - 1][0]; quoted = any(q in words for q in "\"“")
+    speaker = next((k.lstrip("+") for k in BS.STAGING.get(n, {}) if not k.startswith("-")), "") if quoted else "ren"
     out, seen = [], set()
     for o in bpy.data.objects:
         if o.type != "MESH" or o.hide_render or not o.material_slots: continue
@@ -132,29 +134,274 @@ def live_faces(n):
                 out.append((nd, nd.image, var[0], var[1], ph, root.name.split(".")[0] == speaker))
     return out
 
+# ------------------------------------------------------------------ the Old Souls camera (zaiyh 2026-12-11; lab/camera-old-souls.md,
+# lab/reports/royals-vs-old-souls-camera.md). Each shot frames whoever matters close or waist-up, from a high or low 3/4
+# (never flat-on, the face off centre in the upper part of the frame), and travels: a push of 25-45 % that drifts sideways
+# and tilts down onto the face, fast then still drifting; pulls on sad beats, Dutch on tense ones, an orbit now and then,
+# a high wide glide where a new place opens, and a second angle (waist-up, then close) on a long sentence.
+from mathutils import Quaternion
+LENS = 32
+FRAME_H = {"close": 5.0, "mcu": 7.0, "medium": 10.5}                     # frame height in head heights
+ELEV = {"tense": -9, "fear": 16, "sad": 22, "cold": -10, "mock": -12, "proud": -14, "shock": 8, "awe": -16, "happy": 10, "calm": 12}
+CAM_FIX = {}   # shot: "set" (keep the set view, still moving) or a size, after the storyboard review
+
+def heads():
+    """every shown avatar root -> (chin, crown) of its head mesh"""
+    bpy.context.view_layer.update(); out = {}
+    for r in [o for o in bpy.data.objects if o.parent is None and o.type == "EMPTY" and "spec" in o.keys() and not o.hide_render]:
+        for o in r.children_recursive:
+            if o.type == "MESH" and o.name.startswith("head") and not o.hide_render:
+                pts = [o.matrix_world @ Vector(c) for c in o.bound_box]; c = sum(pts, Vector()) / 8
+                out[r] = (Vector((c.x, c.y, min(p.z for p in pts))), Vector((c.x, c.y, max(p.z for p in pts)))); break
+    return out
+
+def free(a, b, own=()):
+    """how far from a toward b is open: hidden things and `own` (the subject's own meshes) are seen through"""
+    dg = bpy.context.evaluated_depsgraph_get(); scn = bpy.context.scene; d = b - a; L = d.length
+    if L < 1e-4: return 0.0
+    d.normalize(); o = a.copy(); left = L
+    while left > 0:
+        hit, loc, _, _, ob, _ = scn.ray_cast(dg, o, d, distance=left)
+        if not hit: return L
+        if ob is not None and (ob.hide_render or ob in own or (ob.parent and ob.parent.hide_render)):
+            left -= (loc - o).length + 0.01; o = loc + d * 0.01; continue
+        return (loc - a).length
+    return L
+
+def look(p, aim, roll=0.0):
+    return (aim - p).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), math.radians(roll))
+
+def ease(t): t = min(1.0, max(0.0, t)); return 0.3 * t + 0.7 * (1 - (1 - t) ** 3)   # fast, then still drifting (never parks)
+
+def subject(n, H, A):
+    for k in BS.STAGING.get(n, {}):
+        if k.startswith("-"): continue
+        for r in H:
+            if r.name.split(".")[0] == k.lstrip("+"): return r
+    near = [r for r in H if ((H[r][0] + H[r][1]) / 2 - A).length < 1.6]   # the set view was aimed at a person
+    return min(near, key=lambda r: ((H[r][0] + H[r][1]) / 2 - A).length) if near else None
+
+def opener(n): return n == 1 or BS.view_of(n).split("_")[0] != BS.view_of(n - 1).split("_")[0]
+
+def move_of(n, s, kind):
+    """the move for a part of a shot: k = how much farther the start is, lat/up = sideways and upward start offset (of the
+    distance), roll = Dutch (start, end) degrees, arc = degrees round the subject"""
+    mood = BS.MOOD.get(n, "calm")
+    if kind == "establish": return dict(k=0.9, lat=0.25 * s, up=0.45, roll=(0, 0), arc=0)
+    if mood == "sad" or n % 8 == 3: return dict(k=-0.28, lat=0.08 * s, up=0.0, roll=(0, 0), arc=0)       # pull back
+    if mood in ("shock", "fear"): return dict(k=0.6, lat=0.1 * s, up=0.12, roll=(9 * s, 3 * s), arc=0)
+    if mood in ("tense", "mock", "cold"): return dict(k=0.45, lat=0.14 * s, up=0.12, roll=(6 * s, 2 * s), arc=0)
+    if n % 5 == 0: return dict(k=0.2, lat=0.0, up=0.08, roll=(0, 0), arc=34 * s)                          # an orbit
+    return dict(k=0.42, lat=0.14 * s, up=0.14, roll=(0, 0), arc=0)
+
+def part_cam(n, base_cam, size, side, H, subj, kind):
+    """(end position, aim, move) for one part of a shot, clear of walls along the whole path, or None"""
+    mv = move_of(n, side, kind)
+    if subj is None or size == "set":   # a place or a thing: the set view itself, moving
+        A = base_cam.constraints[0].target.location.copy() if base_cam.constraints else base_cam.location + base_cam.matrix_world.to_quaternion() @ Vector((0, 0, -5))
+        return base_cam.location.copy(), A, mv, set()
+    chin, crown = H[subj]; hh = max(0.05, crown.z - chin.z); hc = (chin + crown) / 2; own = set(tree(subj))
+    span = FRAME_H[size] * hh; d = span / (2 * math.tan(math.atan(18 / LENS)))
+    base = base_cam.location - hc; base.z = 0
+    base = base.normalized() if base.length > 1e-3 else Vector((0, -1, 0))
+    e = math.radians(ELEV.get(BS.MOOD.get(n, "calm"), 10))
+    for yaw in (28 * side, -28 * side, 45 * side, -45 * side, 12 * side, 0):
+        h = Matrix.Rotation(math.radians(yaw), 3, "Z") @ base; v = Vector((h.x * math.cos(e), h.y * math.cos(e), math.sin(e)))
+        reach = free(hc + v * 0.3, hc + v * d * (1.0 + max(0.0, mv["k"]) + 0.25), own) + 0.3
+        if reach < d * 1.08: continue                       # no room even for the end framing on this side
+        m = dict(mv); m["k"] = min(mv["k"], reach / d - 1.08) if mv["k"] > 0 else mv["k"]
+        right = v.cross(Vector((0, 0, 1))).normalized()
+        aim = hc - Vector((0, 0, 0.2 * span)) - right * (0.09 * span * side)   # face high (captions at 71 %) and off centre
+        return hc + v * d, aim, m, own
+    return None
+
+def path(E, A, m, n_frames, own):
+    """per-frame (position, rotation): starts k farther, sideways and higher, and eases onto the framing; shortened if
+    the start would sit behind something"""
+    D = E - A; L = D.length; right = D.cross(Vector((0, 0, 1))).normalized() if L > 1e-4 else Vector((1, 0, 0))
+    for shrink in (1.0, 0.6, 0.3, 0.0):
+        k, lat, up = m["k"] * shrink, m["lat"] * shrink, m["up"] * shrink
+        S = A + D * (1 + k) + right * lat * L + Vector((0, 0, up * L))
+        if m["arc"]: S = A + Matrix.Rotation(math.radians(m["arc"] * shrink), 3, "Z") @ (S - A)
+        if free(A + (S - A).normalized() * 0.35, S, own) >= (S - A).length - 0.35 - 0.05: break
+    ph = [((hash((round(E.x, 2), i)) % 628) / 100) for i in range(4)]
+    out = []
+    for i in range(n_frames):
+        t = i / max(1, n_frames - 1); u = ease(t)
+        if m["arc"]: p = A + Matrix.Rotation(math.radians(m["arc"] * shrink * (1 - u)), 3, "Z") @ (D * (1 + k * (1 - u)) + Vector((0, 0, up * L * (1 - u))))
+        else: p = A + D * (1 + k * (1 - u)) + right * lat * L * (1 - u) + Vector((0, 0, up * L * (1 - u)))
+        roll = m["roll"][0] + (m["roll"][1] - m["roll"][0]) * u
+        yaw = 0.2 * (math.sin(i * 0.21 + ph[0]) + 0.5 * math.sin(i * 0.53 + ph[1])); pit = 0.2 * (math.sin(i * 0.17 + ph[2]) + 0.5 * math.sin(i * 0.47 + ph[3]))
+        out.append((p, look(p, A, roll) @ Quaternion((0, 1, 0), math.radians(yaw)) @ Quaternion((1, 0, 0), math.radians(pit))))
+    return out
+
+def plan_shot(n, cam, f0, f1):
+    """a list of (first frame, per-frame placements) parts for shot n: one or two angles"""
+    H = heads(); A0 = cam.constraints[0].target.location.copy() if cam.constraints else cam.location
+    subj = subject(n, H, A0); side = 1 if n % 2 else -1; fix = CAM_FIX.get(n)
+    seq = ("mcu", "close", "medium", "close", "mcu", "close")
+    size = fix or ("close" if BS.MOOD.get(n) in ("shock", "fear") else seq[n % len(seq)])
+    parts = []
+    if opener(n) and f1 - f0 >= 45:   # a new place opens: a high glide onto the set's own view, then onto the person
+        cut = f0 + (f1 - f0) * 2 // 5 if subj is not None else f1
+        parts.append((f0, cut, part_cam(n, cam, "set", side, H, None, "establish")))
+        if cut < f1: parts.append((cut, f1, part_cam(n, cam, "mcu", -side, H, subj, "move")))
+    elif subj is not None and f1 - f0 >= 72 and fix is None:   # a long sentence: waist-up, then close on a word
+        ws = [round(w["t"] * FPS) for w in json.load(open(os.path.join(PROJ, "words.json")))["words"]]
+        mid = (f0 + f1) // 2; cut = min((w for w in ws if f0 + 24 < w < f1 - 24), key=lambda w: abs(w - mid), default=mid)
+        parts += [(f0, cut, part_cam(n, cam, "medium", side, H, subj, "move")), (cut, f1, part_cam(n, cam, "close", -side, H, subj, "move"))]
+    else: parts.append((f0, f1, part_cam(n, cam, size, side, H, subj, "move")))
+    out = []
+    for a, b, pc in parts:
+        if pc is None: pc = part_cam(n, cam, "set", side, H, None, "move")   # nowhere clear near the person: the set view
+        E, A, m, own = pc; out.append((a, path(E, A, m, b - a, own), LENS if own else cam.data.lens))
+        print(f"CAM shot {n:03d} frames {a}-{b}: {'subject ' + subj.name if subj and own else 'set view'} k={m['k']:.2f} arc={m['arc']} roll={m['roll']}", flush=True)
+    return out, subj
+
+# ------------------------------------------------------------------ bodies move (zaiyh 2026-12-11: "not a single character is walking")
+# walkers cross the ground with a stride and bob, the staged gesture lands on the shot's second word, the speaker nods and
+# beats a hand on the words, everyone else breathes, shifts weight and glances round; sitters turn their heads.
+import random
+STILL_POSES = ("stand", "walk", "sit", "sitTalk", "sitEat", "sitFloor")
+def pivots(root):
+    out = {}
+    for o in root.children_recursive:
+        if o.type == "EMPTY":
+            for k in ("hipR", "hipL", "armR", "armL", "headpivot", "body"):
+                if o.name == k or o.name.startswith(k + "."): out.setdefault(k, o)
+    return out
+
+def pose_rot(pose):
+    pz = r6.POSES.get(pose, {}); rad = math.radians
+    hp = pz.get("hips", (0, 0)); out = {"hipR": (rad(hp[0]), 0, 0), "hipL": (rad(hp[1]), 0, 0), "body": (rad(-pz.get("lean", 0)), 0, 0)}
+    for s in ("R", "L"):
+        rx, ry = pz.get(s, (0, 0)); out["arm" + s] = (rad(rx), rad(ry), 0)
+    hx, hy, hz = pz.get("head", (0, 0, 0)); out["headpivot"] = (rad(hx), rad(hy), rad(hz)); return out
+
+def animate_people(n, f0, f1, speaker, staged_pose):
+    """keys every shown person's pivots (and a walker's root) for frames f0..f1-1; returns ({root: velocity per frame},
+    everything keyed, to clear after the shot)"""
+    rng = random.Random(n); walkers, keyed = {}, []; N = f1 - f0; rad = math.radians
+    ws = [a for a, b in WORDF if f0 <= a < f1]; gest_f = ws[1] if len(ws) > 1 else f0 + 8
+    for r in [o for o in bpy.data.objects if o.parent is None and o.type == "EMPTY" and "spec" in o.keys() and not o.hide_render]:
+        key = r.name.split(".")[0]; pose = r.get("pose", "stand"); sit = r.get("seat_h", -1.0) >= 0 or pose.startswith("sit")
+        pv = pivots(r)
+        if not pv: continue
+        base = {k: tuple(o.rotation_euler) for k, o in pv.items()}; ph = rng.uniform(0, 6.3); keyed += [(o, o.location.copy(), o.rotation_euler.copy()) for o in pv.values()]
+        glances = [(g, rad(rng.uniform(-25, 25))) for g in sorted(rng.sample(range(0, max(1, N)), min(2, N)))]
+        def head_yaw(lf):
+            yaw, last = 0.0, 0.0
+            for g, tgt in glances:
+                if lf >= g: u = min(1.0, (lf - g) / 6); u = u * u * (3 - 2 * u); yaw = last + (tgt - last) * u; last = tgt
+            return yaw
+        talk = key == speaker
+        sp = staged_pose.get(key)                         # the gesture STAGING gives this shot: rest -> pose on the 2nd word
+        gesture = sp and sp not in STILL_POSES and not sit and not sp.startswith(("kneel", "lie"))
+        rest = pose_rot("stand") if gesture else None
+        if pose == "walk":
+            yaw = r.rotation_euler.z; fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); start = r.location.copy()
+            speed = 0.045 if key in ("ren", "lina", "mom", "aldric") else rng.uniform(0.028, 0.042); walkers[r] = fwd * speed; keyed.append((r, r.location.copy(), r.rotation_euler.copy()))
+        for lf in range(N):
+            f = f0 + lf; d = {k: [0.0, 0.0, 0.0] for k in pv}
+            sway = math.sin(lf / 45 * 2 * math.pi + ph); breath = math.sin(lf / 38 * 2 * math.pi + ph)
+            if pose == "walk":
+                s = math.sin(lf / 16 * 2 * math.pi + ph)
+                r.location = start + walkers[r] * lf + Vector((0, 0, 0.02 * abs(s))); r.keyframe_insert("location", frame=f)
+                for k, m in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)):
+                    if k in d: d[k][0] += s * rad(28) * m
+                if "body" in d: d["body"][0] += rad(4)      # leaning into the walk
+            elif sit:
+                if "body" in d: d["body"][0] += rad(1.2) * breath
+                if "headpivot" in d: d["headpivot"][2] += head_yaw(lf); d["headpivot"][0] += rad(2) * sway
+            else:
+                if "body" in d: d["body"][1] += rad(1.6) * sway; d["body"][0] += rad(0.8) * breath
+                for k, m in (("armR", 1), ("armL", -1)):
+                    if k in d: d[k][0] += rad(3) * sway * m
+                if "headpivot" in d: d["headpivot"][2] += head_yaw(lf) * (0.4 if talk else 1.0)
+            if talk:   # nods and hand beats on the words
+                for a in ws:
+                    if 0 <= f - a < 8:
+                        u = math.sin((f - a) / 8 * math.pi)
+                        if "headpivot" in d: d["headpivot"][0] += rad(3.5) * u
+                        if pose != "walk" and not gesture and (ws.index(a) % 3 == 0) and "armR" in d: d["armR"][0] += rad(-14) * u
+            for k, o in pv.items():
+                b = base[k]
+                if gesture and k in rest:   # hold the rest pose, then reach the staged one in 3 frames
+                    u = min(1.0, max(0.0, (f - gest_f) / 3)); u = u * u * (3 - 2 * u)
+                    b = tuple(rest[k][i] + (base[k][i] - rest[k][i]) * u for i in range(3))
+                o.rotation_euler = tuple(b[i] + d[k][i] for i in range(3)); o.keyframe_insert("rotation_euler", frame=f)
+    return walkers, keyed
+
+def cull(c, frames, place, big=8.0, margin=1.35):
+    """hide the small things no sample of this shot's camera can see (speed: the sets hold ~45k objects, ~40M tris and
+    each frame paid for all of them). Big things (walls, houses, over `big` m across) stay so their shadows stay."""
+    import numpy as np
+    scn = bpy.context.scene; obs = [o for o in scn.objects if o.type == "MESH" and not o.hide_render]
+    if not obs: return []
+    box = np.array([[tuple(o.matrix_world @ Vector(b)) for b in o.bound_box] for o in obs], np.float32)   # (N, 8, 3)
+    diag = np.linalg.norm(box.max(1) - box.min(1), axis=1); seen = diag > big
+    for f in frames:
+        place(f); bpy.context.view_layer.update()
+        M = np.array(c.matrix_world.inverted(), np.float32); p = box @ M[:3, :3].T + M[:3, 3]; z = -p[..., 2]   # depth in front
+        fr = c.data.view_frame(scene=scn); d = -fr[0].z; xh = max(abs(v.x) for v in fr) / d; yh = max(abs(v.y) for v in fr) / d
+        zz = np.maximum(z, 1e-3); u = p[..., 0] / zz / xh; v = p[..., 1] / zz / yh
+        front = (z > 0.05).any(1); straddle = front & (z <= 0.05).any(1)                              # a box around the lens: keep
+        inside = (u.max(1) > -margin) & (u.min(1) < margin) & (v.max(1) > -margin) & (v.min(1) < margin)
+        seen |= straddle | (front & inside)
+    hid = [o for o, s in zip(obs, seen) if not s]
+    for o in hid: o.hide_render = True
+    print(f"CULL {len(hid)} of {len(obs)} meshes hidden", flush=True)
+    return hid
+
 def video_shot(n, cam, kw):
     f0, f1 = SPAN[n]; scn = bpy.context.scene
     c = cam.copy(); c.data = cam.data.copy(); scn.collection.objects.link(c)
-    A = c.constraints[0].target.location.copy(); end = c.location.copy(); L = end - A; mv = MOVES[n % len(MOVES)]
-    if mv == "push": start = A + L * 1.12                                            # dolly in that settles
-    elif mv == "pull": start = A + L * 0.92                                          # a quiet pull back
-    elif mv == "rise": start = A + Vector((L.x, L.y, L.z - 0.06 * L.length)) * 1.04   # small crane up
-    else: start = A + Matrix.Rotation(math.radians(7 if mv == "arc_l" else -7), 3, "Z") @ L   # slow orbit
-    last = max(f0 + 1, f1 - 1)
-    def at(f): u = min(1.0, max(0.0, (f - f0) / (last - f0))); return start.lerp(end, 1 - (1 - u) ** 4)   # eases out: settles on the board framing
+    words = BS.SHOTS[n - 1][0]; stg = BS.STAGING.get(n, {})
+    speaker = next((k.lstrip("+") for k in stg if not k.startswith("-")), "") if any(q in words for q in "\"“") else "ren"
+    staged = {k.lstrip("+"): (v[4] if k.startswith("+") else v[0]) for k, v in stg.items() if isinstance(v, tuple) and not k.startswith("-")}
+    walkers, keyed = animate_people(n, f0, f1, speaker, staged)
+    scn.frame_set(f0)
+    parts, subj = plan_shot(n, cam, f0, f1)
+    follow = walkers.get(subj, Vector()) if subj is not None else Vector()   # the camera travels with a walking subject
+    c.constraints.clear(); c.rotation_mode = "QUATERNION"
+    def place(f):
+        a, pl, lens = max((p for p in parts if p[0] <= f), key=lambda p: p[0], default=parts[0])
+        p, q = pl[min(len(pl) - 1, max(0, f - a))]; c.location = p + follow * (f - f0); c.rotation_quaternion = q; c.data.lens = lens
     W.setup(SCALE, c, kw.get("res", (1080, 1920)), kw["samples"], kw.get("exposure", 0.0)); r = scn.render
     r.image_settings.file_format = "JPEG"; r.image_settings.quality = 92; os.makedirs(VIDEO, exist_ok=True)
-    frames = sorted({f0, (f0 + f1) // 2, f1 - 1}) if os.environ.get("BOARD_VIDEO_STILLS") else range(f0, f1)
+    ends = sorted({x for i, (a, *_) in enumerate(parts) for x in (a, (parts[i + 1][0] if i + 1 < len(parts) else f1) - 1)})
+    frames = ends if os.environ.get("BOARD_VIDEO_STILLS") else range(f0, f1)   # stills: each angle's first and last frame
     over = os.environ.get("BOARD_VIDEO_OVERWRITE") == "1"
     live = live_faces(n)
-    for f in frames:   # one frame at a time: skips frames already on disk, so a stopped run resumes
-        out = os.path.join(VIDEO, f"{f:04d}.jpg")
-        if os.path.exists(out) and not over: continue
-        for node, base, blink, mouth, ph, talk in live:   # faces are alive: blinks on each person's own rhythm, the speaker's mouth flaps
+    hid = [] if os.environ.get("BOARD_NOCULL") else cull(c, sorted({f0 + (f1 - 1 - f0) * k // 6 for k in range(7)} | set(ends)), place)
+    RRm = sys.modules.get("royals_rage")   # the rage set's fire and lightning move: drawings on 2s, spins, pulses, the blast
+    if RRm and RRm.VARS: RRm.begin(f0, f1, grow="went white" in words)
+    def faces(f):   # blinks on each person's own rhythm; the speaker's mouth opens and shuts on the syllables of each word
+        if RRm and RRm.CARDS: place(f); RRm.face_aura(tuple(c.location))   # flame cards face the moving camera every frame
+        on = any(a <= f < b and (f - a) // 3 % 2 == 0 for a, b in WORDF)
+        for node, base, blink, mouth, ph, talk in live:
             b = blink and (f + ph) % (90 + ph % 50) < 4
-            node.image = blink if b else (mouth if talk and mouth and (f // 4) % 2 else base)
-        scn.frame_set(f); c.location = at(f); r.filepath = out; bpy.ops.render.render(write_still=True)
+            node.image = blink if b else (mouth if talk and mouth and on else base)
+    if os.environ.get("BOARD_VIDEO_STILLS"):
+        for f in frames:
+            out = os.path.join(VIDEO, f"{f:04d}.jpg")
+            if os.path.exists(out) and not over: continue
+            faces(f); scn.frame_set(f); place(f); r.filepath = out; bpy.ops.render.render(write_still=True)
+    else:   # one animation render per shot: Blender loads the scene once, not once a frame (5.3 s a frame was mostly that)
+        todo = [f for f in frames if over or not os.path.exists(os.path.join(VIDEO, f"{f:04d}.jpg"))]
+        if todo:
+            for f in range(f0, f1):
+                place(f); c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_quaternion", frame=f); c.data.keyframe_insert("lens", frame=f)
+            def on_frame(scn_, *_): faces(scn_.frame_current)
+            bpy.app.handlers.frame_change_pre.append(on_frame)
+            scn.frame_start, scn.frame_end = todo[0], f1 - 1; r.use_overwrite = over; r.filepath = os.path.join(VIDEO, "####")
+            t0 = time.time(); bpy.ops.render.render(animation=True)
+            print(f"TIME shot {n:03d}: {(time.time() - t0) / max(1, f1 - todo[0]):.2f} s a frame", flush=True)
+            bpy.app.handlers.frame_change_pre.remove(on_frame)
     for node, base, *_ in live: node.image = base
+    for o in hid: o.hide_render = False
+    for o, loc, rot in keyed: o.animation_data_clear(); o.location, o.rotation_euler = loc, rot   # the next shot starts from the staging
+    if RRm and RRm.VARS: RRm.end()
     bpy.data.objects.remove(c, do_unlink=True)
 
 os.makedirs(OUTDIR, exist_ok=True)

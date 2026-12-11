@@ -66,7 +66,10 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
+                "blink_r": 18, "blink_box": {"rage": (32, 19, 0), "grin": (27, 13, 2)}, "open": (30, 10, 16),
                 "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("surebrows", "sharplids", "smirk")}},   # Ren (royals)
+    "lina_neko": {"eyes": ((325, 557), (700, 557)), "eyebox": ((88, 492, 447, 612), (583, 492, 937, 612)), "mouth": (478, 800, 548, 842),
+                  "open": (22, 14, 18), "lw": 12, "variants": {}},   # Lina (royals): talking and blinking only
 }
 
 def fixed_variants():
@@ -144,6 +147,37 @@ def fixed_variants():
                     yd = cy + 160; d.ellipse((cx + o - 11, yd - 12, cx + o + 11, yd + 15), fill=(140, 206, 242, 245)); d.ellipse((cx + o - 5, yd - 6, cx + o, yd), fill=(255, 255, 255, 255))
                 if "blush" in marks: d.ellipse((cx - 40, cy + 34, cx + 4, cy + 54), fill=(232, 120, 140, 140))
             im.save(os.path.join(ROOT, "assets", "roblox", "faces", f"{name}_{face}.png"))
+        talk_blink(name, f)
+
+def talk_blink(name, f):
+    """<face>__blink.png (eyes shut) and <face>__open.png (mouth open) for a fixed face and each of its variants: the
+    renderer swaps them in for blinks and for the spoken words (zaiyh 2026-12-11: faces must talk)"""
+    from PIL import ImageDraw
+    K = (20, 20, 20, 255); lw = f.get("lw", 7); D = os.path.join(ROOT, "assets", "roblox", "faces")
+    for face in [""] + list(f["variants"]):
+        stem = name + ("_" + face if face else ""); src = Image.open(os.path.join(D, stem + ".png")).convert("RGBA")
+        im = src.copy(); px = im.load(); d = ImageDraw.Draw(im, "RGBA")
+        for i, (cx, cy) in enumerate(f["eyes"]):
+            if "eyebox" in f: box, r2 = f["eyebox"][i], None
+            else:
+                rx, ry, dy = f.get("blink_box", {}).get(face, (f["blink_r"], f["blink_r"], 0))   # rage's white eye, grin's lid lines are wider
+                cy0 = cy; cy = cy + dy; box = (int(cx - rx), int(cy - ry), int(cx + rx) + 1, int(cy + ry) + 1)
+            for x in range(box[0], box[2]):
+                for y in range(box[1], box[3]):
+                    if "eyebox" in f or ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1: px[x, y] = (0, 0, 0, 0)
+            w = (box[2] - box[0]) / 2 * 0.82; o = cx - (box[0] + box[2]) / 2
+            d.arc((cx - w - o, cy - w * 0.45, cx + w - o, cy + w * 0.3), 20, 160, fill=K, width=lw)   # a shut lid, curving down
+        im.save(os.path.join(D, stem + "__blink.png"))
+        if face == "rage": shutil.copyfile(os.path.join(D, stem + ".png"), os.path.join(D, stem + "__open.png")); continue   # already shouting
+        im = src.copy(); px = im.load(); d = ImageDraw.Draw(im, "RGBA"); x0, y0, x1, y1 = f["mouth"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        for x in range(x0, x1):
+            for y in range(y0, y1): px[x, y] = (0, 0, 0, 0)
+        hw, up, dn = f["open"]
+        if face == "grin":   # still the smirk: a small lopsided opening, the corner curled up
+            d.chord((cx - 30, y0 + 2, cx + 30, y0 + 30), 0, 180, fill=(70, 22, 28, 255), outline=K, width=7)
+            d.line([(cx + 24, y0 + 12), (cx + 38, y0 + 8), (cx + 44, y0 + 2)], fill=K, width=8, joint="curve")
+        else: d.ellipse((cx - hw, cy - up, cx + hw, cy + dn), fill=(70, 22, 28, 255), outline=K, width=max(4, lw - 2))
+        im.save(os.path.join(D, stem + "__open.png"))
 
 def main(kit=None):
     os.makedirs(PARTS, exist_ok=True)
