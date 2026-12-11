@@ -242,7 +242,7 @@ def plan_shot(n, cam, f0, f1):
     size = fix or ("close" if BS.MOOD.get(n) in ("shock", "fear") else seq[n % len(seq)])
     parts = []
     if opener(n) and f1 - f0 >= 45 and fix is None:   # a new place opens: a high glide onto the set's own view, then onto the person
-        cut = f0 + (f1 - f0) * 2 // 5 if subj is not None else f1
+        cut = f0 + (f1 - f0) * 2 // 5 if subj is not None and n != 1 else f1   # shot 1: one glide; its cut to a near-same angle read as a quick clip (zaiyh 2026-12-11)
         parts.append((f0, cut, part_cam(n, cam, "set", side, H, None, "establish")))
         if cut < f1: parts.append((cut, f1, part_cam(n, cam, "mcu", -side, H, subj, "move")))
     elif subj is not None and f1 - f0 >= 72 and fix is None:   # a long sentence: waist-up, then close on a word
