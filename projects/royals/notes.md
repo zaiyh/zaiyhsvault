@@ -255,3 +255,7 @@ For royals: Ren in front of the burning hut / as the gray light leaves Mom; ink-
   Mix: mix_audio.py audio/narration_fast.wav (atempo B) words.json public/audio/royals.wav --music audio/music_bed.wav
   --sounds sounds.json --sfx-dir sfx --bed-db 10 --tail 2.0. The real duel renders with FT_SET=royals (out/fight_royals);
   plain fight_test.py without it is the old test arena.
+
+## Moving re-render, 2026-12-11
+Full video re-rendered with moving cameras (Old Souls grammar), natural stride walk, narration as inner voice (mouths only on quoted lines), rage aura + lightning on every frame. Frames in public/blender/royals_v2 (old frames in public/blender/royals kept). Out: out/royals_blender_v2.mp4 (280 MB), phone copy out/royals_blender_v2_phone.mp4 (24 MB, sent to zaiyh). Camera fixes: CAM_FIX for kitchen 47-52 (49 mcu, 51 medium on Lina), 58/72/91-95 set, 107 mcu (no glide: the push started inside the crystal). Waiting on zaiyh's review; known look-alikes: 60/67 (gold thread, no note prop), 82/85, 99/105, 101/106.
+
