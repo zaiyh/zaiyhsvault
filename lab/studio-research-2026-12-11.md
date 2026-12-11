@@ -54,3 +54,23 @@ meshy.ai/tutorials/roblox-mcp
 - Tells to check on Old Souls frames: details drifting between shots (outfits, props), garbled text/signs, objects
   morphing mid-move, impossible physics.
 - Test: one 5 s Seedance clip of Riko in the village (vidIQ quote 125 credits; account had 3 on 2026-12-11).
+
+## Made with Claude (zaiyh: "they use Claude to make it", 2026-12-11)
+Free Claude Code skills that do this, all through the Studio MCP:
+- **Props: roclicks meshlab** (github.com/zriptic/roclicks-skills, MIT). Each prop is Luau code that writes an EditableMesh
+  from bevelBox / lathe / loft / tube shapes. Lune runs the same code outside Studio and writes an .obj; headless Blender
+  renders it; Claude looks at the render and fixes the code, repeating. Ambient occlusion is baked into vertex colours.
+  Into Studio as a live EditableMesh (a few props) or as OBJ to GLB, imported with units in studs. Limits: 20k triangles and
+  60k vertices per mesh. Keep edges crisp except on round or hero pieces; glTF imports come in turned 180 degrees.
+  This is how Claude makes bevelled, polished props, the gap we could not close with parts or AI meshes.
+- **Sets: Studify** (same repo). Study references; survey with GetPartBoundsInBox; zone map in coordinates; blockout, then
+  stop for review; one brick() helper; spend as many parts on detail as on massing; no gaps (sink 0.1-0.3 into neighbours);
+  frame every opening; 5-8 colours per zone; screenshot from player height. "Chunky, not blocky."
+- **Camera and animation: roblox-cinematic-animation** (github.com/adnvli, AGPL). Measured numbers instead of guesses:
+  spline easing, overlap, moving holds; Cine shot player with real lenses, eased moves, handheld noise, DOF; a lint for
+  jump cuts, 180-degree crossings, uniform shot lengths, constant-speed motion, FOV 70 everywhere.
+- **Pipeline: roblox-horror-shorts** (github.com/Zubairxuba, MIT). Narration word timings drive one story clock; Director
+  runs each line, DirectorCam frames each beat (new shot about every 1.05 s, head at most 28% of frame); rehearse with
+  video_capture, QA frozen frames and motion, then record the Play session live with a white sync flash; -14 LUFS.
+- roblox-in-this-town (laSenu) is the one we already took; it renders frame by frame.
+Next: download these into the vault (read before running), then remake the wheelbarrow with meshlab and compare with Old Souls.
