@@ -40,7 +40,7 @@ at(7, "pop_soft"); at(8, "click")
 at(9, "camera_shutter")
 at(10, "whoosh_air"); at(11, "pop_c"); at(12, "pop_soft_in", 0, -4)
 # ---------------------------------------------------------------- 13-24 Ren, home
-at(14, "pop_b"); at(15, "whoosh_quick"); at(16, "pop_soft"); at(17, "pop_c")
+at(15, "whoosh_quick"); at(16, "pop_soft"); at(17, "pop_c")
 at(20, "pop_soft"); at(24, "heartbeat", 0.1, -2)
 # ---------------------------------------------------------------- 25-40 the duel ("Fallen Down" plays on through the fight: zaiyh 2026-12-10, "no need to cut it")
 at(25, "whoosh_air"); at(26, "crowd_gasp", 0.2, -4)
@@ -48,13 +48,13 @@ at(27, "sword_shing"); at(28, "whoosh_quick")
 at(29, "fire_whoosh"); at(29, "thunder", 0.1, -14); at(30, "whoosh_air")
 at(31, "telescope_clang"); at(31, "cannon_fire", 0, -4)
 at(32, "pop_soft", 0, -6); at(34, "whoosh_quick"); at(35, "sword_shing", 0, -6); at(36, "heartbeat", 0, -4)
-bed(37, 0, 0.6); at(40, "pop_b")
+bed(37, 0, 0.6)
 # ---------------------------------------------------------------- 41-46 the truth
 bed(41, -10, 0.8); at(43, "cough", 0.1, -2)
 at(45, "fire_whoosh", 0, -6)
 # ---------------------------------------------------------------- 47-58 Lina
 bed(47, 0, 1.0); at(48, "pop_soft_in"); at(49, "pop_c"); at(50, "pop_soft"); at(51, "kids_laugh", 0, -10)
-at(55, "pop_b"); at(56, "wings_flutter"); at(56, "kids_laugh", 0.2, -8)
+at(56, "wings_flutter"); at(56, "kids_laugh", 0.2, -8)
 at(57, "pop_soft_in"); at(58, "loading_soft", 0, -6)
 # ---------------------------------------------------------------- 59-69 the bell tower
 at(59, "click"); at(60, "camera_shutter"); at(61, "pop_c"); bed(62, -12, 1.0)
@@ -68,7 +68,7 @@ at(75, "fire_whoosh"); at(76, "telescope_clang", 0, -4); at(77, "splat")
 at(78, "heartbeat"); at(81, "whoosh_air")
 # ---------------------------------------------------------------- 83-98 understanding, the rage
 at(84, "camera_shutter")
-at(85, "pop_soft", 0, -6); at(86, "pop_c", 0, -6); at(87, "pop_soft", 0, -6); at(88, "pop_b", 0, -6)
+at(85, "pop_soft", 0, -6); at(86, "pop_c", 0, -6); at(87, "pop_soft", 0, -6)
 on(90, "cracked", "crystal_crack"); on(90, "cracked", "telescope_clang", -6)
 at(92, "heartbeat"); at(92, "heartbeat", 0.55, -3); at(94, "whoosh_air")
 on(95, "split", "crystal_crack"); on(95, "split", "metal_clatter", -4)   # the ring splits on "split", after "ring" is heard

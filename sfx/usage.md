@@ -35,7 +35,7 @@ edit its punctuation (pops, whooshes), the second gives the world its sound.
 How to place them:
 - **Pops and clicks** go on the frame something appears, changes or is pointed at. Vary them: do not use the same pop twice in a row.
 - **Whooshes** go on camera whips and fast moves, starting on the first frame of the move.
-- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers`, `transition`, `bell_pop` or `magic_shimmer`**: no risers, no transition sound and no dings (`bell_pop`, `magic_shimmer`) (zaiyh, 2026-12-10: "I will not be using those no more"). The files stay in the library but are not placed.
+- **Never use `riser`, `riser_fear`, `riser_burst`, `warrior_risers`, `transition`, `bell_pop`, `magic_shimmer` or `pop_b`**: no risers, no transition sound and no dings (`bell_pop`, `magic_shimmer`, `pop_b`: zaiyh 2026-12-11 heard it as a ding) (zaiyh, 2026-12-10: "I will not be using those no more"). The files stay in the library but are not placed.
 - **`clock_tick`, `loading_soft`, `loading_anim`** run under waiting, counting or building moments; keep them a few dB down (`gain` -4).
 - Keep the rain, fire and crowd layers as they are; these sounds are added on top, never instead.
 
