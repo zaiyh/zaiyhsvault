@@ -25,6 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 
 ## Right now
 - In progress: [[Vault/Videos#Nobody Goes Above Ground|Nobody Goes Above Ground]] (sky-drill), stage 4 next. Start with [[projects/sky-drill/HANDOFF|its handoff]].
+- Test ready: [[Vault/Roblox Studio Test|Roblox Studio Test]], building a city with Claude + the Roblox Studio MCP.
 - Last finished: Don't Outshine The Royals (royals), approved 2026-12-11.
 
 ## How this vault is kept
