@@ -66,7 +66,7 @@ def paint(im, eyes_img, marks):
 FIXED = {   # a cast member's own fixed face (cast "faceImage") -> expression variants <image>_<face>.png, which r6.head
     # uses when that face is asked for. Measured on the 448 px image: eye dots, brow boxes, mouth box.
     "Part131": {"eyes": ((150, 168), (310, 156)), "brows": ((95, 116, 214, 156), (250, 103, 365, 144), (250, 134, 294, 152)), "mouth": (160, 320, 300, 356),
-                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("grin", "smuglids", "cockybrows")}},   # Ren (royals)
+                "variants": {"crying": ("tears", "blush", "sadbrows", "frown"), "rage": ("tears", "angrybrows", "shout", "whiteeyes"), "grin": ("surebrows", "sharplids", "smirk")}},   # Ren (royals)
 }
 
 def fixed_variants():
@@ -107,6 +107,22 @@ def fixed_variants():
                 (lx, ly), (rx, ry) = f["eyes"]
                 d.line(((lx - 46, ly - 30), (lx + 40, ly - 24)), fill=K, width=11)
                 d.arc((rx - 48, ry - 84, rx + 48, ry - 20), 200, 340, fill=K, width=11)
+            if "surebrows" in marks:   # the confident look zaiyh sent (2026-12-10): both brows driven in and down, calmer than rage
+                for b in f["brows"]: wipe(b)
+                (lx, ly), (rx, ry) = f["eyes"]
+                for (a0, a1) in (((lx - 48, ly - 48), (lx + 36, ly - 18)), ((rx + 48, ry - 48), (rx - 36, ry - 18))):
+                    d.line((a0, a1), fill=K, width=12)
+                    for (px_, py_), r in ((a0, 4), (a1, 6)): d.ellipse((px_ - r, py_ - r, px_ + r, py_ + r), fill=K)   # rounded, thicker at the inner end
+            if "sharplids" in marks:   # narrowed eyes: the dot cut by a lid that slants down to the nose
+                for (ex, ey) in f["eyes"]:
+                    s = 1 if ex < 224 else -1; ya, yb = ey - 9, ey - 2          # lid height at the outer and inner end
+                    for x in range(int(ex - 22), int(ex + 22)):
+                        t = (x - (ex - 22 * s)) / (44 * s); yl = ya + (yb - ya) * t
+                        for y in range(int(ey - 24), int(yl)): px[x, y] = (0, 0, 0, 0)
+                    d.line(((ex - 24 * s, ya - 1), (ex + 24 * s, yb - 1)), fill=K, width=7)
+            if "smirk" in marks:       # a small closed mouth, one corner turned up
+                wipe(f["mouth"]); x0, y0, x1, y1 = f["mouth"]; cx = (x0 + x1) / 2
+                d.line([(cx - 34, y0 + 18), (cx + 24, y0 + 16), (cx + 38, y0 + 8), (cx + 44, y0 + 2)], fill=K, width=9, joint="curve")
             if "smuglids" in marks:   # heavy lids: the top of each eye dot shaved off flat
                 for (ex, ey) in f["eyes"]:
                     for x in range(int(ex - 20), int(ex + 20)):
