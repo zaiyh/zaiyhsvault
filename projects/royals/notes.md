@@ -277,3 +277,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v8 (2026-12-11): zaiyh: music up a little. --bed-db 7 (measures 9.8 dB voice over music, old-souls is 10.9). out/Royals full render v8.mp4, phone copy royals_blender_v8_phone.mp4.
 
+- v9 (2026-12-11): zaiyh: music up more. --bed-db 5 (8.6 dB voice over music). out/Royals full render v9.mp4, phone copy royals_blender_v9_phone.mp4.
+
