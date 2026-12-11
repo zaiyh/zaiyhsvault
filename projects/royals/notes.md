@@ -263,3 +263,7 @@ Full video re-rendered with moving cameras (Old Souls grammar), natural stride w
 ## Fire and smoke pass, 2026-12-11
 House fire: connected cel flame sheets wrap the hut, climbing ~1.5 houses over the roof (zaiyh's house-fire reference), three drawings swapped on 2s, flickering light; more smoke (two rising columns, not overboard). All smoke moves (royals_rage.wisp / billow via DRIFT). Fire crackle in both fire scenes. Out: out/royals_blender_v3.mp4 (= out/Royals full render.mp4, 274 MB) and out/royals_blender_v3_phone.mp4. Full file delivered through the user's vidIQ upload storage (chat sends to the phone only up to 30 MB). Known look-alike: 45 vs 75 (same wide of the burning hut).
 
+
+## v4, 2026-12-11
+Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass crown's top cap; lifted 6 cm in royals_world). Shot 7: a gray kid holding a broom by the courtyard brazier. Shot 73: Ren walks carrying the cake (walkCarry pose; the cake is parented to the walker for the shot). Out: out/royals_blender_v4.mp4 (= out/Royals full render v4.mp4), phone copy out/royals_blender_v4_phone.mp4; full size delivered via vidIQ upload.
+
