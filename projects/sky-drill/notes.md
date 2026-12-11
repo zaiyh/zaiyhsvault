@@ -78,3 +78,16 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
   - Pants 10653264040 (White Monk Robes, rope sash)
   - all skin (196,128,58); no hair, no cape
   - ScaleTo 2.1; lift by the leg bottom (the pivot is not the root part) so his feet sit on the carpet at y 2.2, z 963.
+- 2026-12-11, zaiyh's notes: Lord Genome is the king (done). Robots must be the SAME R6 blocky body as the cast. Forest around the kingdom. Better outside landscaping. Ending back to the first version, peeking through the cloud hole.
+  - **Ending:** HiddenSets.Set_Ending holds the SkyWatcher again (AntiSpiral removed; the Blender model stays in library/sets/anti_spiral). Camera (1975,8,25) looking at (2150,470,-650).
+  - **Robots:** ServerStorage.RobotCitizens Robot1-6 are R6, grey body plus a catalog robot head and robot shirt and pants.
+    - Heads 12368139960, 12368218189, 12368243556, 12368260558, 17629406821, 89263173619096.
+    - Shirts 6521067805, 14338153784, 79651241453122, 770143309, 1099057587, 17570437598.
+    - Pants 87038070920085, 7087870235, 97591999531558, 673492685, 627298619, 4944308106.
+    - Town_Robots holds 28 of them, standing on the ground.
+  - **Landscape:** ServerStorage.Landscape (ModuleScript) holds height(x,z): fbm hills, mountains (rock, snow) past 650 from the town, the town hill slope, the crater flat and a lake bowl at (1940,-300).
+    - Terrain was rebuilt over x 1000..3400, z -1300..820.
+    - Surface_Nature was replaced by Surface_Forest: about 3,700 BigOak/BigPine (library/nature, Blender big_oak.py/big_pine.py) plus wildflower patches.
+    - Clearings are kept for the crater, the lake and the road.
+    - A dirt road winds from the gatehouse (2096,-17) down to the crater, with 8 lamp posts.
+  - **Still rough:** the bluff under the wall left of the gate shows bare earth.
