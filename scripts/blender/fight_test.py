@@ -852,9 +852,11 @@ def S_fury(f0, n):
     place("aldric", f0 + 22, xy=(0, 1.8), ip="BACK"); set_pose("aldric", FISTS, f0 + 22, ip="BACK"); set_pose("aldric", FISTS, f0 + n - 1)
     tremble("aldric", f0, f0 + n, amp=0.008, seed=11); red_face(f0 + 4, f0 + 20)
     FACE_PLAN.setdefault(f0, {})["aldric"] = "comic:fuming"
+    # zaiyh 2026-12-11 "it blurs when he stands up": the focus sat on a fixed aim while he rose, so his face went soft; no depth of field here
+    for f, s in ((f0 - 1, 2.8), (f0, 64.0), (f0 + n - 1, 64.0), (f0 + n, 2.8)): cam.dof.aperture_fstop = s; cam.keyframe_insert("dof.aperture_fstop", frame=f)
 shot("ald_fury", 40, S_fury, [(0, (0.35, -0.2, 0.95), (0, 1.8, 0.85), 50), (9, (0.35, -0.15, 0.95), (0, 1.8, 0.85), 50),
                               (22, (0.32, 0.1, 1.3), (0, 1.8, 1.32), 50), (39, (0.3, 0.35, 1.3), (0, 1.8, 1.32), 50)],
-     impact=[(0, 2, "redInk")], sounds=[("riser_11", 0, 0), ("cannon_fire", 0, -6)])
+     impact=[(0, 2, "redInk")], sounds=[("riser_11", 0, 0), ("cannon_fire", 0, -6)], blur=False)
 def S_end(f0, n):
     place("ren", f0, xy=(0, -0.62)); idle("ren", "lower", f0, n, amt=0.5, every=16, seed=12)
     place("aldric", f0, xy=(0, 1.8)); set_pose("aldric", FISTS, f0); set_pose("aldric", FISTS, f0 + n - 1); tremble("aldric", f0, f0 + n, amp=0.006, seed=13)   # on his feet now, still shaking, staring at Ren
