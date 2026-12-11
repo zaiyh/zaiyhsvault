@@ -273,3 +273,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v6 (2026-12-11): zaiyh: voice too loud. Music now 3 dB under the voice (--bed-db 3); audio swapped onto the v5 picture (out/Royals full render v6.mp4, phone copy royals_blender_v6_phone.mp4).
 
+- v7 (2026-12-11): zaiyh asked for the same voice-to-music ratio as the reference 'reference videos/old-souls.mp4'. Measured (50 ms RMS, speech vs between-word level): old-souls 10.9 dB voice over music; ours matches at --bed-db 9 (10.9 dB). out/Royals full render v7.mp4, phone copy royals_blender_v7_phone.mp4.
+
