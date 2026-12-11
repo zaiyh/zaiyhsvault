@@ -252,6 +252,8 @@ def plan_shot(n, cam, f0, f1):
     else: parts.append((f0, f1, part_cam(n, cam, size, side, H, subj, "move")))
     out = []
     for a, b, pc in parts:
+        if pc is None and subj is not None:   # blocked: a tighter framing of the face (either side) before falling back to the set view (shot 44 showed her back)
+            pc = part_cam(n, cam, "close", side, H, subj, "move") or part_cam(n, cam, "close", -side, H, subj, "move")
         if pc is None: pc = part_cam(n, cam, "set", side, H, None, "move")   # nowhere clear near the person: the set view
         E, A, m, own = pc; out.append((a, path(E, A, m, b - a, own), LENS if own else cam.data.lens))
         print(f"CAM shot {n:03d} frames {a}-{b}: {'subject ' + subj.name if subj and own else 'set view'} k={m['k']:.2f} arc={m['arc']} roll={m['roll']}", flush=True)
