@@ -283,3 +283,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v10 (2026-12-11): shot 1 one continuous glide (the cut at frame 32 read as a quick clip) and the crown glass without refraction (the mirrors/pillars seen through it shook). Shot 1 frames 0-79 encoded alone (remotion --frames=0-79) and joined onto v9 from frame 80 (ffmpeg concat filter, re-encode crf 16): no full re-encode needed for a one-shot fix. Mirror band frame change median 0.49. out/Royals full render v10.mp4, phone copy royals_blender_v10_phone.mp4.
 
+- v11 (2026-12-11): the 'mirrors' zaiyh saw shaking were the rib banners seen from inside; removed from royals_palace (other palace shots still show them in their old frames). Shot 1 re-rendered and spliced onto v9 again. Band frame change median 0.41, max 0.76, no jumps. out/Royals full render v11.mp4.
+
