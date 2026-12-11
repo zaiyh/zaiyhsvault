@@ -1,5 +1,7 @@
 ﻿# Model library (reused across every video)
 
+**Default is Roblox-native** (zaiyh, 2026-12-11: models must look like Roblox): build with `run.py -- <root> --roblox <names>`. Each model is `<name>_rbx.glb`, one mesh per material with no painted texture, plus `<name>_rbx.json` giving each piece its Roblox Material and colour. After File > Import, set each MeshPart's Material and Color from the json (piece names match). The painted `<name>.glb` versions are kept only for comparison.
+
 Every model built for a video lives here so the next video can reuse it (zaiyh, 2026-12-11: build once, recycle sets,
 houses, walls and windows across videos). One folder per model: the .glb, its texture, a preview, and the Blender script
 that makes it under scripts/blender/props/. Rebuild: `blender -b -P scripts/blender/props/<name>.py -- library/props/<name>`.

@@ -177,6 +177,64 @@ class Kit:
     def nail(self, p, r=0.045): return self.ball(r, "metal", T(*p), sub=1)
 
 
+# ---------- Roblox-native export: one mesh per material, no painted texture ----------
+# Studio gives each piece a real Roblox material + colour (zaiyh: "these models have to look like Roblox").
+ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
+    "wood": ("Wood", (163, 113, 74)), "darkwood": ("Wood", (105, 72, 48)), "metal": ("Metal", (72, 72, 76)),
+    "brass": ("Metal", (180, 140, 60)), "leather": ("Fabric", (70, 45, 30)), "cloth": ("Fabric", (190, 170, 130)),
+    "dirt": ("Ground", (110, 80, 55)), "stone": ("Slate", (120, 115, 110)), "glass": ("Neon", (255, 200, 120)),
+}
+
+def export_roblox(k, name, out, uv_studs=4.0):
+    import json
+    out.mkdir(parents=True, exist_ok=True); sc = k.sc
+    groups = {}
+    for p in k.pieces: groups.setdefault(p.data.materials[0].name.split(".")[0], []).append(p)
+    parts, tris = [], 0
+    for mat, obs in groups.items():
+        for o in bpy.context.view_layer.objects: o.select_set(o in obs)
+        bpy.context.view_layer.objects.active = obs[0]
+        if len(obs) > 1: bpy.ops.object.join()
+        ob = bpy.context.active_object; ob.name = ob.data.name = mat
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.cube_project(cube_size=uv_studs, scale_to_bounds=False, correct_aspect=False)  # material tiles at world scale
+        bpy.ops.object.mode_set(mode="OBJECT")
+        ob.data.calc_loop_triangles(); tris += len(ob.data.loop_triangles)
+        rm, rgb = ROBLOX[mat]
+        m = bpy.data.materials.new(mat + "_flat"); m.use_nodes = True                 # preview colour only
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[((c / 255) ** 2.2) for c in rgb], 1)
+        m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.55
+        ob.data.materials.clear(); ob.data.materials.append(m)
+        parts.append(ob); assert len(ob.data.loop_triangles) <= 20000, (name, mat)
+    for o in bpy.context.view_layer.objects: o.select_set(o in parts)
+    bpy.ops.export_scene.gltf(filepath=str(out / f"{name}_rbx.glb"), export_format="GLB", use_selection=True, export_materials="NONE")
+    (out / f"{name}_rbx.json").write_text(json.dumps({p.name: ROBLOX[p.name] for p in parts}))
+    _preview(sc, parts, out / "preview_rbx.png")
+    lo = Vector([min((o.matrix_world @ Vector(c))[i] for o in parts for c in o.bound_box) for i in range(3)])
+    hi = Vector([max((o.matrix_world @ Vector(c))[i] for o in parts for c in o.bound_box) for i in range(3)])
+    return tris, [round(v, 2) for v in (hi - lo)]
+
+
+def _preview(sc, obs, path):
+    bb = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
+    lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+    ctr, size = (lo + hi) / 2, max((hi - lo).length, 1.0)
+    bpy.ops.mesh.primitive_plane_add(size=200)
+    gm = bpy.data.materials.new("g"); gm.use_nodes = True
+    gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.2, 0.17, 0.14, 1)
+    bpy.context.active_object.data.materials.append(gm)
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
+    cam.location = ctr + Vector((0.75, -1.0, 0.62)) * size * 1.25; cam.data.lens = 50
+    cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun)
+    sun.data.energy = 3.5; sun.data.color = (1, 0.9, 0.78); sun.rotation_euler = (math.radians(50), 0, math.radians(35))
+    if not sc.world: sc.world = bpy.data.worlds.new("w")
+    sc.world.use_nodes = True; sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.35, 0.33, 0.32, 1)
+    sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = 400
+    sc.render.filepath = str(path); bpy.ops.render.render(write_still=True)
+
+
 # ---------- bake + export ----------
 def _srgb(c):
     c = np.clip(c, 0, 1); return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)

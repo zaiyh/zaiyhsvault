@@ -11,15 +11,17 @@ sys.path.insert(0, str(Path(__file__).parent))
 import kit
 
 args = sys.argv[sys.argv.index("--") + 1:]
+rbx = "--roblox" in args                       # Roblox-native: per-material meshes, materials set in Studio
+args = [a for a in args if a != "--roblox"]
 root, names = Path(args[0]).resolve(), args[1:]
 tiles = []
 for i, name in enumerate(names):
     t0 = time.time()
     k = kit.Kit(seed=i + 7)
     importlib.import_module(name).make(k)
-    tris, size = kit.bake_and_export(k, name, root / name)
+    tris, size = (kit.export_roblox if rbx else kit.bake_and_export)(k, name, root / name)
     print(f"[prop] {name}: {tris} tris, size studs {size}, {time.time() - t0:.0f}s", flush=True)
-    im = bpy.data.images.load(str(root / name / "preview.png"))
+    im = bpy.data.images.load(str(root / name / ("preview_rbx.png" if rbx else "preview.png")))
     tiles.append(np.array(im.pixels[:], np.float32).reshape(im.size[1], im.size[0], 4)[::-1, :, :3])
 
 cols = min(4, len(tiles)); rows = -(-len(tiles) // cols); h, w = tiles[0].shape[:2]
