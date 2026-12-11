@@ -1,0 +1,56 @@
+# Old Souls study: how it is shot, built and animated (2026-12-11)
+
+The bar for every Roblox Studio video (zaiyh): sets, props, animation and camera must hold up next to Old Souls.
+Measured from `reference videos/old-souls.mp4` (171.9 s, 178 shots) with a shot-by-shot camera tracker
+(LK features + similarity fit per shot) and contact sheets of every shot. Techniques only, never his story or characters.
+
+## Camera (measured)
+- **Almost nothing is still.** 92 % of shots move; only 14 of 178 are static.
+- **The default move is a slow push-in.** 60 % of shots push in, typically 15 %/s closer (quartiles 8 / 15 / 28 %/s).
+  17 % pull out. Pans are small (median 2 % of frame width/s): the camera dollies in, it does not sweep.
+- **Roll drift.** 21 % of shots roll during the shot, about 2.4°. Action shots whip harder: 10–14° roll plus fast zoom.
+- **Cuts on words.** Median shot 0.95 s (quartiles 0.57 / 1.27 s). 17 % are under 0.4 s: one word per cut.
+  The same setup is often cut into several word-long pieces, each a little further in (a jump-cut push).
+- **Framing.** Tight, low, wide lens close to the subject. Faces fill a third of the frame in close-ups.
+  Low angles looking up at characters, and a foreground object near the lens (cot rail, table, bush, door frame) for depth.
+- **Walking shots.** The camera travels with the walkers (backwards in front of them, or beside them), so they stay
+  the same size while the background slides. Foreground bushes pass across the lens.
+- **Action.** Fast push or pull with a whip roll, motion blur on the fastest frames, speed-line overlays.
+
+## Sets and city
+- **A new set for almost every story beat.** Hospital nursery, birthday room, press crowd, space centre plaza,
+  launch pad, station interior, office, airlock corridor, night street with a telescope. He builds a lot of sets.
+- **Mixed sourcing.** Modern city pieces (glass-front office, tiled plaza, pines, lamp posts, parked cars) look like
+  kits; airlocks, chambers and control rooms are part-built with signage decals ("CHAMBER 1", big painted numbers,
+  gauges, warning stripes). Space shots use planet meshes on a star sky.
+- **Dense close to camera, plain far away.** Detail sits where the lens is; the background is soft (depth of field)
+  and carried by light: warm practical lights indoors, blue night with lit windows outdoors, hard sun by day.
+- **Props everywhere.** Mugs, name plates, clocks, posters, bunting, cables. No bare surface in a close-up.
+- **Crowds** are many avatars packed tight in the frame.
+
+Sourcing rule (zaiyh): build sets and props ourselves by default to keep the quality. Use a Creator Store
+set or model only when it already meets the Old Souls bar. Judge every set and prop against Old Souls before use.
+
+## Characters and animation
+- Classic R6 bodies, catalogue hair and clothes, bold face decals that swap for blinks, talking and emotion
+  (crying, shouting, wide eyes).
+- Walks have a big stride: legs and arms swing about 35–45°, the head turns toward the other speaker.
+- Runs lean forward hard with a wide leg spread.
+- Characters hold or drag each other (an arm around a shoulder, pulling someone along).
+- Gestures are posed and held, never constant noodling.
+
+## Post
+- One-word white captions in the lower middle.
+- Overlays added in editing: glows, sparkles, light streaks, impact rings, title cards, speed lines.
+
+## What we change (plan)
+1. **Camera rig script.** Every shot gets a push-in (default 15 %/s, eased), optional roll drift of 2–3°,
+   and a "word cuts" mode that splits a shot into word-length pieces, each starting a little closer.
+   Walk mode: the camera follows the actor's root at a fixed offset. Depth of field on.
+2. **Sets per beat, built to the bar.** Part-built hero sets with decals for signage. Kit pieces only when
+   they pass the bar. Dense foreground props, soft background.
+3. **Animation.** Mixamo R6 set (`assets/mixamo/r6`, Studio folder `ReplicatedStorage.MixamoR6`) for idles, talking,
+   reactions and walk. Hand-made moves for story-specific actions. Boost walk stride to the 35–45° swing.
+4. **Lighting.** Warm practical lights, brighter grade, blue nights with lit windows (see the colour numbers in
+   `Vault/Roblox Studio Test.md`).
+5. **Post.** One-word captions, glow and speed-line overlays, motion blur on whip moves.

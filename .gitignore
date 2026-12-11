@@ -25,3 +25,5 @@ public/blender/
 .obsidian/workspace*.json
 .obsidian/cache
 .trash/
+
+assets/mixamo/_incoming/

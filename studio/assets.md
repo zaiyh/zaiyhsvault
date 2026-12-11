@@ -34,3 +34,4 @@ All free models from the Roblox Creator Store. Their scripts were removed on ins
 
 The people are avatars already in zaiyh's place "3newwwww" (Emo Girl = hero, Milo = friend, Todd, Violet, Harold, Edward,
 Bradley, Purple, Benson, Strawberry Girl). Road, sidewalks, signs, posters, string lights and the apartment shell are plain parts.
+| 129879089716357 | MixamoR6 animations (our upload, Model): 16 R6 KeyframeSequences from Mixamo, built by scripts/roblox/r6_anims_to_rbxm.py | zaiyh | ReplicatedStorage.MixamoR6; play via KeyframeSequenceProvider:RegisterKeyframeSequence |

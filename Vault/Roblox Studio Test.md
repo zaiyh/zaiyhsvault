@@ -97,3 +97,10 @@ engine, so they get no Blender gain.)
   mouth from words.json instead of random bursts. Avatars with a 3D face accessory (the Hero's "bighappyness") need their accessory texture swapped instead.
 - **Verdict:** Studio + free models closes most of the world-detail gap in one session. The best mix is likely to
   build sets in Studio and render them in Studio (or export to Blender) with our camera rules.
+
+- **Mixamo animations (2026-12-11).** 16 Mixamo clips (idles, talking, reactions, walk in place, sitting) converted to R6:
+  `scripts/blender/mixamo_to_r6.py` (FBX to small JSON in `assets/mixamo/r6`) then `scripts/roblox/r6_anims_to_rbxm.py`
+  (one binary .rbxm, uploaded as Model 129879089716357, inserted as `ReplicatedStorage.MixamoR6`). Open Cloud refuses
+  .rbxmx models; .rbxm works. Friend's shoulder C0s are still bent from the old stills: reset them before playing animations.
+  Not yet checked by eye in a playtest.
+- **Old Souls study:** [[old-souls-study]] in `lab/old-souls-study.md`: push-ins on 60 % of shots, word cuts, sets per beat.
