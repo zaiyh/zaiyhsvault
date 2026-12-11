@@ -20,3 +20,8 @@ sfx/_candidates/
 # Blender video frames (scripts/blender/render_all.ps1 deletes them after encoding)
 public/blender/
 
+
+# Obsidian: keep settings, skip per-device layout and cache
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/

@@ -3,6 +3,11 @@
 This repo IS the studio: engine (`src/`), scripts (`scripts/`), every video (`projects/<name>/`), lessons (`lab/`),
 sound library (`sfx/`, plus "short Roblox story soundboard" for background tracks).
 
+## Obsidian vault
+This repo is also an Obsidian vault (zaiyh, 2026-12-11). Start every task with `00 Start Here.md`, then follow only
+the links the task needs. Hub notes live in `Vault/` (Videos, Studio, Characters) and link to the real files rather than
+copying them. After each video: update its row in `Vault/Videos.md` and "Right now" in `00 Start Here.md`.
+
 ## Making a video
 - The pipeline is the skill in `skills/blocky-3d-story-video/SKILL.md`. Read it when the user says "next video",
   "continue from stage N", or asks for titles, a script, a storyboard, a render or a quality check. Follow its gates.

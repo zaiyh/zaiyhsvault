@@ -1,0 +1,15 @@
+{
+  "showUnsupportedFiles": true,
+  "userIgnoreFilters": [
+    "node_modules/",
+    "out/",
+    "public/",
+    "assets/",
+    "sfx/",
+    "short Roblox story soundboard/",
+    "renders/",
+    "lab/samples/",
+    "lab/target/",
+    "docs/history/"
+  ]
+}
