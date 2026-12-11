@@ -363,6 +363,8 @@ def video_shot(n, cam, kw):
     parts, subj = plan_shot(n, cam, f0, f1)
     follow = walkers.get(subj, Vector()) if subj is not None else Vector()   # the camera travels with a walking subject
     c.constraints.clear(); c.rotation_mode = "QUATERNION"
+    if subj is not None:   # focus rides on the subject's head, not the set view's old aim point (shot 37 started blurred)
+        c.data.dof.focus_object = next((o for o in subj.children_recursive if o.type == "MESH" and o.name.startswith("head")), c.data.dof.focus_object)
     def place(f):
         a, pl, lens = max((p for p in parts if p[0] <= f), key=lambda p: p[0], default=parts[0])
         p, q = pl[min(len(pl) - 1, max(0, f - a))]; c.location = p + follow * (f - f0); c.rotation_quaternion = q; c.data.lens = lens
