@@ -291,3 +291,5 @@ Shot 1 gold flicker was a z-fight (the palace's gold roof cone sat on the glass 
 
 - v12 (2026-12-11): zaiyh: 'the voice isn't synced on the duel'. The fight@ offsets were set for an older, slower voice, so the duel's moments landed on the wrong lines (fire on 'Just enough', no fire on 'walked right through it'). Re-matched by content (duel frames: 0 sneer, 30 Ren, 70-135 standoff, 160-188 fire, 190-235 walk through, 282-291 eyes glow, 294-340 clash/hit, 430-485 floor, ~490 cheek, 590-629 red face): fight@0, 8.53, 3.33, 5.27, 6.4, 9.8, 15.17, 17.73, 19.93 for shots 26-35. Frames copied over royals_v2 (assemble.py only copies missing ones), duel 1213-1641 encoded alone and spliced into v11. out/Royals full render v12.mp4.
 
+- v13 (2026-12-11): duel in order with the charge/clash once (zaiyh saw it twice in v12): fight@0, 1.9, 3.133, 5.27, 6.47, 9.133, 15.17, 17.73, 19.93. Stand-up shot (ald_fury, duel frames 588-627) re-rendered without depth of field or motion blur into out/fight_royals_fix (zaiyh: 'it blurs when he stands up'); the old duel frames are kept. out/Royals full render v13.mp4.
+
