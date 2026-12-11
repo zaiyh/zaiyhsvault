@@ -9,7 +9,7 @@ then: npx remotion render src/index.ts BlenderFinal out/royals_blender.mp4 --pro
 import json, os, shutil, sys, wave
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, HERE)
 import board_shots as BS
-FPS = 30; FR = os.path.join(ROOT, "public", "blender", "royals"); FIGHT = os.path.join(ROOT, "out", "fight_royals", "frames")
+FPS = 30; FRN = os.environ.get("ROYALS_FRAMES", "royals"); FR = os.path.join(ROOT, "public", "blender", FRN)   # royals_v2: the moving re-render (2026-12-11), old frames kept; FIGHT = os.path.join(ROOT, "out", "fight_royals", "frames")
 CHECK = "--check" in sys.argv
 
 w = wave.open(os.path.join(ROOT, "public", "audio", "royals.wav")); TOTAL = round(w.getnframes() / w.getframerate() * FPS)
@@ -32,6 +32,6 @@ if missing:
     for n, (v, c) in sorted(missing.items()): print(f"  shot {n:3d} {v}: {c} frames missing")
     sys.exit(f"{sum(c for _, c in missing.values())} frames missing: not ready to encode")
 caps = json.load(open(os.path.join(HERE, "captions.json")))
-json.dump({"frames": "blender/royals", "count": TOTAL, "captions": caps, "audio": "audio/royals.wav"},
+json.dump({"frames": "blender/" + FRN, "count": TOTAL, "captions": caps, "audio": "audio/royals.wav"},
           open(os.path.join(HERE, "blender_final.json"), "w"))
 print("wrote projects/royals/blender_final.json: ready to encode")
