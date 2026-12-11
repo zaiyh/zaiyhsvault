@@ -9,7 +9,8 @@ then: npx remotion render src/index.ts BlenderFinal out/royals_blender.mp4 --pro
 import json, os, shutil, sys, wave
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, HERE)
 import board_shots as BS
-FPS = 30; FRN = os.environ.get("ROYALS_FRAMES", "royals"); FR = os.path.join(ROOT, "public", "blender", FRN)   # royals_v2: the moving re-render (2026-12-11), old frames kept; FIGHT = os.path.join(ROOT, "out", "fight_royals", "frames")
+FPS = 30; FRN = os.environ.get("ROYALS_FRAMES", "royals"); FR = os.path.join(ROOT, "public", "blender", FRN)   # royals_v2: the moving re-render (2026-12-11), old frames kept
+FIGHT = os.path.join(ROOT, "out", "fight_royals", "frames")
 CHECK = "--check" in sys.argv
 
 w = wave.open(os.path.join(ROOT, "public", "audio", "royals.wav")); TOTAL = round(w.getnframes() / w.getframerate() * FPS)
