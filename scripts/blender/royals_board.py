@@ -297,7 +297,9 @@ def animate_people(n, f0, f1, speaker, staged_pose):
         sp = staged_pose.get(key)                         # the gesture STAGING gives this shot: rest -> pose on the 2nd word
         gesture = sp and sp not in STILL_POSES and not sit and not sp.startswith(("kneel", "lie"))
         rest = pose_rot("stand") if gesture else None
-        if pose == "walk":
+        if pose == "walk":   # swing from a straight stand: the "walk" pose is a frozen mid-step, and swinging on top of it limped
+            for k in ("hipR", "hipL", "armR", "armL"):
+                if k in base: base[k] = (0.0, 0.0, 0.0)
             yaw = r.rotation_euler.z; fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); start = r.location.copy()
             speed = 0.045 if key in ("ren", "lina", "mom", "aldric") else rng.uniform(0.028, 0.042); walkers[r] = fwd * speed; keyed.append((r, r.location.copy(), r.rotation_euler.copy()))
         for lf in range(N):
