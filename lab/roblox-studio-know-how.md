@@ -97,3 +97,8 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - A `--` comment before `end` on the same line breaks a whole chunk ("Failed to parse").
 - `_G` state dies with Studio: keep one "load everything" command; save the place regularly. "Device removed" = driver reset: let the user press OK.
 - Catalog HTTP 429: wait, search less at once.
+
+## Found 2026-12-11
+- Studio was on EditQualityLevel Automatic: materials rendered flat and untextured in every still. Set Level21 before ANY still or capture, not only renders. This alone was most of the gap to Old Souls detail.
+- The viewport was 1736x586 (panels eat the height): FOV 70 vertical is ~128 deg across, so stills look warped and a 9:16 crop is only ~330 px wide. Give the viewport a tall window (close bottom panels) before judging or rendering.
+- Creator Store search hits are mostly keyword-stuffed spam uploads; rank by toolbox API votes + verified + scriptCount 0 + meshPart count, then look.
