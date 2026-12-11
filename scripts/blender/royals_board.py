@@ -301,16 +301,22 @@ def animate_people(n, f0, f1, speaker, staged_pose):
             for k in ("hipR", "hipL", "armR", "armL"):
                 if k in base: base[k] = (0.0, 0.0, 0.0)
             yaw = r.rotation_euler.z; fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); start = r.location.copy()
-            speed = 0.045 if key in ("ren", "lina", "mom", "aldric") else rng.uniform(0.028, 0.042); walkers[r] = fwd * speed; keyed.append((r, r.location.copy(), r.rotation_euler.copy()))
+            # a natural walk (as fight_test.walk_cycle): the speed comes from the stride, so the planted foot never slides
+            amp = rad(20 if key in ("ren", "lina", "mom", "aldric") else rng.uniform(17, 23)); step = 15 if key == "ren" else rng.uniform(13, 16)
+            speed = 2 * 2 * r6.U * math.sin(amp) / step; walkers[r] = fwd * speed; keyed.append((r, r.location.copy(), r.rotation_euler.copy()))
         for lf in range(N):
             f = f0 + lf; d = {k: [0.0, 0.0, 0.0] for k in pv}
             sway = math.sin(lf / 45 * 2 * math.pi + ph); breath = math.sin(lf / 38 * 2 * math.pi + ph)
             if pose == "walk":
-                s = math.sin(lf / 16 * 2 * math.pi + ph)
-                r.location = start + walkers[r] * lf + Vector((0, 0, 0.02 * abs(s))); r.keyframe_insert("location", frame=f)
-                for k, m in (("hipR", 1), ("hipL", -1), ("armR", -0.8), ("armL", 0.8)):
-                    if k in d: d[k][0] += s * rad(28) * m
-                if "body" in d: d["body"][0] += rad(4)      # leaning into the walk
+                ph_ = math.pi * lf / step + ph; s = math.sin(ph_); a = amp * s
+                # the body dips as the legs spread (feet stay on the ground), plus a small lift as each foot passes under
+                r.location = start + walkers[r] * lf + Vector((0, 0, -2 * r6.U * (1 - math.cos(a)) + 0.008 * abs(math.cos(ph_)))); r.keyframe_insert("location", frame=f)
+                if "hipR" in d: d["hipR"][0] += a
+                if "hipL" in d: d["hipL"][0] -= a
+                if "armR" in d: d["armR"][0] += -0.6 * a - rad(4)   # arms opposite the legs, smaller, hanging a touch forward
+                if "armL" in d: d["armL"][0] += 0.5 * a - rad(4)
+                if "body" in d: d["body"][0] += rad(3); d["body"][2] += 0.12 * a   # upright with a slight lean, the chest turning against the hips
+                if "headpivot" in d: d["headpivot"][2] -= 0.1 * a                    # the head stays looking ahead
             elif sit:
                 if "body" in d: d["body"][0] += rad(1.2) * breath
                 if "headpivot" in d: d["headpivot"][2] += head_yaw(lf); d["headpivot"][0] += rad(2) * sway
