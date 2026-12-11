@@ -698,3 +698,25 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
 
 - Flicker (royals, 2026-12-11): props that 'shake and flicker' were EEVEE dropping shadow pages ('Shadow buffer full' in the render log). Grep every render log for it; the pool is 2048 MB now (wkit.py). Prove a shot steady by measuring per-region frame-to-frame change across the whole shot, never by eye on a few frames.
 
+
+## Royals post-mortem (zaiyh, 2026-12-11): the mistakes that cost the most time
+- **Touch only what zaiyh named.** "Fix the shaking in scene 1" means shot 1 only: never re-render other scenes unasked
+  (the rage scene was started and had to be stopped).
+- **Find the object before fixing it.** zaiyh's "mirrors" were the rib banners, not the glass: one wasted fix. Zoom his
+  screenshot or the frame, name the object back to him, then fix. If a thing keeps misbehaving, offer to remove it.
+- **Never say "fixed" without measuring the whole shot** (see Flicker above). Six frames checked by eye let the shaking ship twice.
+- **Do the smallest re-encode.** Sound only: copy the picture (`-c:v copy`), about 2 minutes. One span: render only
+  its frames and splice them in (concat, veryfast); never a full re-render or re-encode for one fix.
+- **Mix: measure first.** Five rounds (v5-v9) of guessing the music level. Measure the reference's voice-to-music ratio
+  (projects/royals scratch ratio method: 50 ms RMS, speech vs between-word level) and start there. Approved: --bed-db 5.
+- **Duel offsets must keep the duel in order.** Re-timing fight@ shots to the voice showed the charge and clash twice.
+  After changing offsets, list each shot's duel frame range and check they only go forward and never overlap;
+  assemble.py copies only missing frames, so copy changed ones by hand.
+- **No depth of field on a moving face** with a fixed focus aim: the prince went soft as he stood up.
+- **Before calling a video final, watch the whole thing for:** voice sync on every line, no moment shown twice, no
+  blur, no shaking, music audible. Three "finals" (v11, v13, v14) came from skipping this.
+- **Music must be cleared before the final mix.** 'The Demand of Man' got a copyright claim on YouTube. Ask zaiyh for
+  the licence/source of every track when it is added; Undertale's 'Fallen Down' is still a claim risk.
+- **Delivery:** the chat takes up to 30 MB, and signed links failed to download on zaiyh's phone. Send the whole video
+  as 1080p HEVC (libx265 two-pass, ~1180 kb/s, -tag:v hvc1, about 28 MB for 3 min) in the chat.
+- **ETAs: short and accurate.** Splice-sized fixes are minutes, not an hour; overstated ETAs annoyed zaiyh.
