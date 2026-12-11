@@ -27,5 +27,8 @@ then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. 
   Take the newest `%LOCALAPPDATA%/Roblox/rbx-storage/**` file holding "version 7.00", decode it with
   `scripts/roblox/rbxmesh_draco.py <cache file> <loose.obj>` (Blender's Draco DLL, no Blender run), then
   `wear_obj.py` with Head.CFrame:ToObjectSpace(Handle.CFrame). Check the decoded size equals Handle.Size.
-  No texture this way (flat colour). First used for sky-drill's Riko: `library/Riko/` (catalog 94285694574202, "simonhair").
+  Texture: point Studio's camera at the hair so the full-size texture streams in, then decode the new
+  `rbx-storage` KTX2 (BC1/BC3 + zstd) with `scripts/roblox/ktx2_png.py`, run by Blender's bundled
+  `5.3/python/bin/python.exe` (it has zstandard). Save it as `<same name>.png` next to the OBJ.
+  First used for sky-drill's Riko: `library/Riko/` (catalog 94285694574202, "simonhair").
 - "color" in cast.json recolours a hair texture: its strand detail is kept, its average becomes that colour.

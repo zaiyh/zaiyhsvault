@@ -19,5 +19,7 @@
   goggles over Roblox hair (Big Bro), and a per-character "scale" (Riko 0.82, Big Bro 1.12, kid 0.72).
   Limit: the z offsets for sitting, lying on the floor and kneeling still use full size.
 - Riko's hair: zaiyh picked catalog 94285694574202 ("simonhair"). Pulled from Studio's cache because zaiyh was away and
-  Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). It is Simon's hair (zaiyh): navy #24305a, no texture.
+  Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). It is Simon's hair (zaiyh), with the goggles on top (zaiyh: "don't forget the goggles"). The goggles are painted in
+  its texture (red frame, yellow lenses), not separate geometry, so the hair uses its own texture
+  (Riko_simonhair.png, decoded from Studio's KTX2 cache) with NO "color": a tint would turn the goggles navy too.
 - Big Bro: Megumi for now; zaiyh is choosing from the 18 anime hairs (out/blender/anime_hairs_a.png / _b.png).

@@ -6,7 +6,7 @@
  },
  "riko": {
   "build": "story", "skin": "#e0ac84", "scale": 0.82,
-  "hair": {"roblox": [{"files": ["library/Riko/Riko_simonhair.obj"], "catalogId": 94285694574202, "color": "#24305a"}]},
+  "hair": {"roblox": [{"files": ["library/Riko/Riko_simonhair.obj"], "catalogId": 94285694574202}]},
   "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/riko_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/riko_pants.png"},
   "gear": {"neckDrill": {"color": "#b8bcc4", "collar": "#9a7230"}}
  },
