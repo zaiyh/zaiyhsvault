@@ -54,3 +54,8 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
 4. **Lighting.** Warm practical lights, brighter grade, blue nights with lit windows (see the colour numbers in
    `Vault/Roblox Studio Test.md`).
 5. **Post.** One-word captions, glow and speed-line overlays, motion blur on whip moves.
+
+## Walk and run (2026-12-11, approved by zaiyh: "looks great")
+- Mixamo Walking + Running (In Place) converted to R6; stride widened in the converter (walk 1.6x, run 1.2x) so legs/arms swing ~+-35-45 deg like Old Souls. Arms aim along the upper arm, legs blend thigh + hip-to-foot.
+- Walk at ~3.6 studs/s, run at ~7. Cast rigs saved as stills are fully Anchored: unanchor all but HumanoidRootPart before animating.
+- Studio render know-how taken from skills/roblox-in-this-town (see its OLD-SOULS.md).
