@@ -23,4 +23,9 @@ then look at the new parts on a contact sheet and add any hat/prop to NOT_HAIR. 
   liars-blue's cast.json still names them, so re-rendering liars-blue needs them back from git history (commit bb7d089).
 - A catalog accessory by ID: in Studio, InsertService:LoadAsset(id), wear it with Humanoid:AddAccessory on the HairFit rig,
   export and bake with scripts/roblox/wear_obj.py. Record the ID in cast.json (hair.roblox[].catalogId).
+  No hands on Studio (zaiyh away): scripts can't read a hair you don't own, but wearing it makes Studio cache the mesh.
+  Take the newest `%LOCALAPPDATA%/Roblox/rbx-storage/**` file holding "version 7.00", decode it with
+  `scripts/roblox/rbxmesh_draco.py <cache file> <loose.obj>` (Blender's Draco DLL, no Blender run), then
+  `wear_obj.py` with Head.CFrame:ToObjectSpace(Handle.CFrame). Check the decoded size equals Handle.Size.
+  No texture this way (flat colour). First used for sky-drill's Riko: `library/Riko/` (catalog 94285694574202, "simonhair").
 - "color" in cast.json recolours a hair texture: its strand detail is kept, its average becomes that colour.

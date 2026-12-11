@@ -1,0 +1,18 @@
+{
+ "riko":      {"shirt": {"kind": "tee", "color": "#c8902e", "sleeve": 0.42},
+               "pants": {"kind": "slacks", "color": "#5c5a3a", "belt": "#3a2616", "shoes": "#3a2a20", "shoeStyle": "boot"}},
+ "bigbro":    {"shirt": {"kind": "hoodie", "color": "#2f7f86", "color2": "#e07a2a"},
+               "pants": {"kind": "jeans", "color": "#34363c", "shoes": "#1c1a1a", "shoeStyle": "boot"}},
+ "chief":     {"shirt": {"kind": "sweater", "color": "#7a2f38", "band": "#d8c49a", "color2": "#7a2f38"},
+               "pants": {"kind": "slacks", "color": "#4a4038", "shoes": "#2a1e16"}},
+ "king":      {"shirt": {"kind": "suit", "color": "#3e2456", "tie": "#d0a030", "shirt": "#f4f0e6"},
+               "pants": {"kind": "slacks", "color": "#33204a", "shoes": "#d0a030", "sole": "#8a6a20"}},
+ "soldier":   {"shirt": {"kind": "suit", "color": "#6a7280", "tie": "#2a2e36", "shirt": "#3a3f48"},
+               "pants": {"kind": "slacks", "color": "#3a3f48", "belt": "#1c1a1a", "shoes": "#141414", "shoeStyle": "boot"}},
+ "digger":    {"shirt": {"kind": "buttonup", "color": "#4a6080", "color2": "#d8d2c4"},
+               "pants": {"kind": "jeans", "color": "#4a4a52", "shoes": "#3a2a20", "shoeStyle": "boot"}},
+ "farmer":    {"shirt": {"kind": "sweater", "color": "#5a7a3a", "band": "#e8dcc4", "color2": "#5a7a3a"},
+               "pants": {"kind": "slacks", "color": "#6a6458", "shoes": "#3a2a20", "shoeStyle": "boot"}},
+ "kid":       {"shirt": {"kind": "tee", "color": "#d86a8a"},
+               "pants": {"kind": "jeans", "color": "#3c4f72", "shoes": "#f0ece4", "sole": "#c8c4bc", "shoeStyle": "sneaker"}}
+}

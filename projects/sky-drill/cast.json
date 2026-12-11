@@ -1,14 +1,55 @@
 {
-  "pip":    { "skin": "#d9a27a", "hair": { "style": "bun", "color": "#2a6f6a" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f2c230" },
-                          "sleeves": { "color": "#f2c230", "cuff": "#2b3a67" }, "legs": { "color": "#2b3a67", "shoes": "#141826" } } },
-  "nana":   { "skin": "#b98562", "hair": { "style": "tufts", "color": "#e6e2da" },
-              "outfit": { "torso": { "kind": "stripes", "color": "#7a4a9a", "color2": "#e8d8f0", "bands": 6 },
-                          "sleeves": { "color": "#7a4a9a" }, "legs": { "color": "#4a3a50", "shoes": "#f2f0ee" } } },
-  "baker":  { "skin": "#f0d0b0", "hair": { "style": "beanie", "color": "#f4f2ee" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f4f2ee" },
-                          "sleeves": { "color": "#f4f2ee", "length": 0.4 }, "legs": { "color": "#6a5a4a" } } },
-  "guard":  { "skin": "#8a5a3a", "hair": { "style": "spikyTop", "color": "#1c1a1a" },
-              "outfit": { "torso": { "kind": "plaid", "color": "#2a6f6a", "color2": "#143a38" },
-                          "sleeves": { "color": "#2a6f6a" }, "legs": { "color": "#2b2726" } } }
+ "_note": "sky-drill cast (stage 4, 2026-12-11). Clothes made per video by scripts/roblox/make_clothing.py from assets/roblox/clothing/sky-drill/outfits.json. Underground = earthy work clothes; palace = purple/gold king, steel-grey soldiers. Big Bro is NOT Kamina: black hair, teal hoodie, goggles, no cape, no shades, no bare chest. scale: Riko 0.82 (smallest digger), Big Bro 1.12, kids 0.72.",
+ "_sheets": {
+  "main": "riko:hopeful,bigbro:grin,chief:sick,king:gloomy",
+  "support": "soldier_a:stern,soldier_b:determined,digger:neutralTalk,farmer:smug,kid:excited"
+ },
+ "riko": {
+  "build": "story", "skin": "#e0ac84", "scale": 0.82,
+  "hair": {"roblox": [{"files": ["library/Riko/Riko_simonhair.obj"], "catalogId": 94285694574202, "color": "#3a2418"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/riko_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/riko_pants.png"},
+  "gear": {"neckDrill": {"color": "#b8bcc4", "collar": "#9a7230"}}
+ },
+ "bigbro": {
+  "build": "story", "skin": "#a86f4c", "scale": 1.12,
+  "hair": {"roblox": [{"files": ["library/MegumiRyomenSukunaModel/MegumiRyomenSukunaModel_Handle84.obj"], "color": "#151214"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/bigbro_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/bigbro_pants.png"},
+  "gear": {"goggles": "#e0902a"}
+ },
+ "chief": {
+  "build": "story", "skin": "#d9a27a",
+  "hair": {"roblox": [{"files": ["library/Harold/Harold_Handle157.obj"], "color": "#b8b4ae"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/chief_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/chief_pants.png"}
+ },
+ "king": {
+  "build": "story", "skin": "#f0cfae",
+  "hair": {"roblox": [{"files": ["library/Winston/Winston_Handle133.obj"], "color": "#e8e4dc"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/king_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/king_pants.png"},
+  "gear": {"cape": {"color": "#f4f0e6", "trim": "#d0a030"}}
+ },
+ "soldier_a": {
+  "build": "story", "skin": "#b98562",
+  "hair": {"roblox": [{"files": ["library/Sarge/Sarge_Handle137.obj"], "color": "#2a2624"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/soldier_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/soldier_pants.png"}
+ },
+ "soldier_b": {
+  "build": "story", "skin": "#e8c4a0",
+  "hair": {"roblox": [{"files": ["library/Tyson/Tyson_Handle124.obj"], "color": "#4a3020"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/soldier_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/soldier_pants.png"}
+ },
+ "digger": {
+  "build": "story", "skin": "#8d5a3c",
+  "hair": {"roblox": [{"files": ["library/Danny/Danny_Handle93.obj"], "color": "#1e1612"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/digger_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/digger_pants.png"}
+ },
+ "farmer": {
+  "build": "story", "skin": "#f3d6bd",
+  "hair": {"roblox": [{"files": ["library/Mom2/Mom2_Handle49.obj"], "color": "#8a4a22"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/farmer_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/farmer_pants.png"}
+ },
+ "kid": {
+  "build": "story", "skin": "#d9a27a", "scale": 0.72,
+  "hair": {"roblox": [{"files": ["library/Ollie/Ollie_Handle91.obj"], "color": "#2a1a10"}]},
+  "outfit": {"shirtTemplate": "assets/roblox/clothing/sky-drill/kid_shirt.png", "pantsTemplate": "assets/roblox/clothing/sky-drill/kid_pants.png"}
+ }
 }

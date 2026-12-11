@@ -556,6 +556,13 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
         cp = W.box("cape", (ts[0] * 1.08, 0.08 * U, ln), (tc[0], cy, top - ln / 2), cmat(cape["color"]), bevel=0.01); W._link_parent(cp, body)
         tb = W.box("capeTrim", (ts[0] * 1.1, 0.1 * U, 0.12 * U), (tc[0], cy, top - ln + 0.06 * U), cmat(cape.get("trim", "#d8a838")), bevel=0.005); W._link_parent(tb, body)
         cl = W.box("capeCollar", (ts[0] * 1.12, ts[1] * 0.9, 0.16 * U), (tc[0], tc[1] + 0.06 * U, top + 0.02 * U), cmat(cape.get("trim", "#d8a838")), bevel=0.01); W._link_parent(cl, body)
+    nd = spec.get("gear", {}).get("neckDrill")
+    if nd:   # a tiny drill on a cord round the neck, resting on the chest (sky-drill: Riko)
+        tc, ts = D["torso"][2], D["torso"][3]; top = tc[2] + ts[2] / 2; fy = tc[1] - ts[1] / 2 - 0.05 * U
+        th = math.atan2(0.32, 0.55); cord = cmat("#2a1e16")
+        for s in (-1, 1): W.box("drillCord", (0.04 * U, 0.04 * U, math.hypot(0.32, 0.55) * U), (s * 0.16 * U, fy, top - 0.275 * U), cord, rot=(0, s * th, 0), bevel=0, parent=body)
+        sph("drillCollar", 0.12 * U, (1, 1, 0.55), (0, fy - 0.04 * U, top - 0.6 * U), nd.get("collar", "#7a5a2a"), body)
+        cone("drill", 0.11 * U, 0.42 * U, (0, fy - 0.04 * U, top - 0.84 * U), (math.pi, 0, 0), nd.get("color", "#b8bcc4"), body)
     for s, side in ((-1, "R"), (1, "L")):
         c, sz = D["arm" + side][2], D["arm" + side][3]
         ap = pivot("arm" + side, (c[0], c[1], c[2] + sz[2] / 2 - 0.25 * U), body)
@@ -569,7 +576,12 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
     for s in (-1, 1):
         if "earrings" in spec.get("jewelry", {}): sph("earring", 0.07 * U, (1, 1, 1), (s * 0.62 * U, -0.05 * U, hc - 0.32 * U), spec["jewelry"]["earrings"], hd)
     hs = spec.get("hair", {})
-    if hs.get("roblox"): roblox_hair(hs["roblox"], hc, hd)
+    if hs.get("roblox"):
+        roblox_hair(hs["roblox"], hc, hd)
+        g = spec.get("gear", {}).get("goggles")
+        if g:   # goggles pushed up on the forehead, over the Roblox hair (sky-drill: Big Bro)
+            for s in (-1, 1): sph("goggle", 0.17 * U, (1, 0.5, 1), (s * 0.24 * U, -0.64 * U, hc + 0.4 * U), g, hd)
+            sph("strap", 0.66 * U, (1, 1, 0.08), (0, 0.0, hc + 0.4 * U), "#3a3030", hd)
     else: hair(hs.get("style", "bob"), hs.get("color", "#3a2418"), hs.get("hat", hs.get("color")), hc, spec.get("gear", {}), hd)
     hx, hy, hz = pz.get("head", (0, 0, 0)); hd.rotation_euler = (math.radians(hx), math.radians(hy), math.radians(hz)); hd.scale = (bd["head"],) * 3
     if pz.get("spark"):   # a small gray spark held in front of the cupped hands (royals: Lina learning magic, zaiyh 2026-12-10)
@@ -586,6 +598,6 @@ def avatar(key, spec, loc=(0, 0, 0), yaw=0.0, pose="stand", face="neutralTalk", 
     if pz.get("kneel"):   # on the knees: legs angled back and down, the hips raised so the knees (the legs' ends) rest on the ground
         th = math.radians(abs(pz.get("hips", (pz["kneel"], 0))[0])); Lz, Ly = D["legR"][3][2], D["legR"][3][1]
         z += -hipZ + Lz * math.cos(th) + Ly * math.sin(th) / 2
-    root.location = (loc[0], loc[1], z); root.rotation_euler = (0, 0, math.radians(yaw))
+    root.location = (loc[0], loc[1], z); root.rotation_euler = (0, 0, math.radians(yaw)); root.scale = (spec.get("scale", 1.0),) * 3   # small kids / a tall Big Bro (sky-drill)
     root["base"] = list(loc); root["yaw"] = yaw; root["pose"] = pose; root["seat_h"] = -1.0 if seat_h is None else seat_h; root["spec"] = json.dumps(spec)   # an extra's own skin/hair, so a storyboard can rebuild it with another face   # so a storyboard can restage it
     return root

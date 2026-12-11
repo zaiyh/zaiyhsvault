@@ -708,5 +708,11 @@
    "library/hg/hg_Handle1.obj"
   ],
   "turns": 2
+ },
+ "Riko": {
+  "files": [
+   "library/Riko/Riko_simonhair.obj"
+  ],
+  "catalogId": 94285694574202
  }
 }

@@ -12,3 +12,12 @@
   `audio/narration.wav` + `words.json`: 90.3 s, 265 wpm, reveal 204 wpm, pitch 185 Hz, voice_check clean.
   Tried and rejected: +4 in a second pass; natural pitch; +6/+5 with rubberband in a second pass ("doubled"), a high
   cut ("muffled"). **STAGE 3 APPROVED by zaiyh (2026-12-11: "I like this new sound").** Next: stage 4 in a new chat.
+
+## Stage 4: cast (2026-12-11, in progress)
+- cast.json: the real cast (Riko, Big Bro, the chief, the king, two soldiers, a digger, a farmer, a kid), in real clothing
+  templates made from assets/roblox/clothing/sky-drill/outfits.json. r6.py gained gear.neckDrill (Riko's drill on a cord),
+  goggles over Roblox hair (Big Bro), and a per-character "scale" (Riko 0.82, Big Bro 1.12, kid 0.72).
+  Limit: the z offsets for sitting, lying on the floor and kneeling still use full size.
+- Riko's hair: zaiyh picked catalog 94285694574202 ("simonhair"). Pulled from Studio's cache because zaiyh was away and
+  Studio won't export it by script: library/Riko/Riko_simonhair.obj (see assets/roblox/hair/README.md). Colour #3a2418, no texture.
+- Big Bro: Megumi for now; zaiyh is choosing from the 18 anime hairs (out/blender/anime_hairs_a.png / _b.png).
