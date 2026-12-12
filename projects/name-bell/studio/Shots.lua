@@ -155,7 +155,14 @@ local function hips(r, a)
   for n, sg in { ["Right Hip"] = 1, ["Left Hip"] = -1 } do local m = joint(r, n); m.C0 = rest(m) * CFrame.Angles(0, 0, rad(a) * sg); m.Transform = CFrame.identity end
 end
 local bend0 = bend
-bend = function(r, fwd, turn) bend0(r, fwd, turn); if not r:GetAttribute("QA_Air") then hips(r, fwd or 0) end end
+bend = function(r, fwd, turn)
+  bend0(r, fwd, turn)
+  if not r:GetAttribute("QA_Air") then
+    hips(r, -(fwd or 0))
+    -- the hips rise as the torso tips round the root (measured: about 2 studs x (1 - cos)): drop the body to keep the feet down
+    r:PivotTo(r:GetPivot() - V(0, 2 * (1 - math.cos(rad(fwd or 0))) * r:GetScale(), 0))
+  end
+end   -- legs turn back as the torso tips forward: they stay under the body
 local function sitAt(r, x, z, tx, tz, t, k)
   k = k or 1   -- 1 sitting .. 0 standing (stand-up in between)
   local s = r:GetScale()
@@ -381,7 +388,7 @@ local function stairPt(s, rr)
 end
 local function climb(r, s, t, rate)
   local p, a = stairPt(s, 4.45)
-  put(r, p.X, p.Z, p.X - math.sin(a), p.Z + math.cos(a), { y = p.Y })
+  put(r, p.X, p.Z, p.X - math.sin(a), p.Z + math.cos(a), { y = p.Y + 0.2 })   -- walk_in_place swings the front foot into the next step: ride a little high
   R.clip(r, "walk_in_place", t * (rate or 1) + hash(r.Name)); r:SetAttribute("QA_Walk", true)
   return p
 end
@@ -597,10 +604,10 @@ for k, w in { 126, 130, 134 } do
   end)
 end
 shot(138, "B13 bread outside the tower door", "night", function(t, u, d, T)
-  local m = rig("Mum"); stand(m, sq(1.4, -24.2), sq(1.4, -36), t); local b = smooth(t / 0.9)
+  local m = rig("Mum"); stand(m, sq(1.8, -23.9), sq(0.4, -36), t); local b = smooth(t / 0.9)
   bend(m, 38 * b); arm(m, "R", 18 + 12 * b, 0)
   P.Basket:PivotTo(CFrame.new(6000.4, 1.4 + 1.8, -25.4)); used[P.Basket] = true
-  return dolly(V(6005.5, 2.4, -20.5), V(6004.4, 2.6, -22), V(6000.6, 2.6, -25.2), V(6000.6, 2.4, -25.2), u), 52, 6
+  return dolly(V(5996.2, 5.4, -19.6), V(5996.8, 5.0, -20.4), V(6000.8, 2.8, -25), V(6000.8, 2.6, -25), u), 54, 6.5
 end)
 shot(151, "B14 for the birds she says", "night", function(t, u, d, T)
   local m = rig("Mum"); stand(m, sq(1.2, -23.8), sq(1.6, -19.5), t, "talking_general")

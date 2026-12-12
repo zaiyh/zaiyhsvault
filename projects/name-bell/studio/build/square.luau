@@ -75,7 +75,7 @@ end
 P(T, "Course", V(TW + 1.4, 1, TW + 1.4), CF(at(TX, TZ, TH)), C(104, 96, 88), M.Slate)
 -- the string course at TH is the belfry floor (solid): kids sit on it
 -- door: oak planks with iron straps, an arch stone above, a step, two lanterns
-P(T, "DoorStep", V(7, 0.6, 3), CF(at(TX, TZ + TW / 2 + 1.2, 0.3)), C(120, 112, 100), M.Slate)
+P(T, "DoorStep", V(7, 1.5, 3), CF(at(TX, TZ + TW / 2 + 1.2, 0.75)), C(120, 112, 100), M.Slate)   -- flush with the stage (top 1.5): no ledge out of the door
 local door = Instance.new("Model"); door.Name = "Door"; door.Parent = T
 local dz = TZ + TW / 2 - 0.5
 P(door, "Leaf", V(5, 8, 0.5), CF(at(TX, dz, 4)), C(96, 62, 38), M.WoodPlanks)
