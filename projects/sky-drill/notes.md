@@ -116,3 +116,11 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - Kept clear: the main avenue, a plaza ring around the spire, the road, the crater clearing and the lake.
   - **Moved out:** the medieval town pieces are in HiddenSets.Set_Town_Medieval, and the castle exterior is in HiddenSets.Set_Palace. The throne room is unchanged.
   - **Not yet themed:** LampPosts, benches and the cobbles are still from the medieval town.
+- 2026-12-11, zaiyh said "yup" to all three: high-tech street props, desert canyons like ref_city.jpg, and a clean plateau edge.
+  - **Street props:** citystreet.py builds city_lamp, city_bench and city_planter (library/city). They replace every LampPost and Bench in town and on the road. 16 planters line the avenue.
+  - **Road and streets:** road slabs are now Concrete (150,152,158) with white kerbs; the city's terrain cobbles are now Concrete.
+  - **Desert:** Surface_Forest is in HiddenSets. Terrain is re-stamped from Landscape.height with sand (214,182,132) over sandstone (168,124,84); the mountains are sandstone.
+    - Ring and branch canyons are carved 420-820 studs from the spire, with land bridges where the road crosses. Nothing is carved near the crater.
+    - The lake is gone (dry dip).
+  - **Paving:** Pavement (198,192,178) is under the city and on the plateau top; below y 50 it is Sandstone, so the plateau edge reads as a bluff.
+  - **Studio quirk:** distant terrain can keep its old colours in captures. Check materials by raycast, not by a far shot.
