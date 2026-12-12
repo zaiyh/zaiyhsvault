@@ -50,14 +50,17 @@ def main():
     ap.add_argument("--shutter", type=float, default=0.5, help="fraction of a frame's motion smeared (0.5 = 180 deg shutter)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     names = sorted(f for f in os.listdir(a.inp) if re.fullmatch(r"\d{4}\.jpg", f))
-    n = len(names); b = min(a.b or n, n)
+    n = int(names[-1][:4]) + 1; b = min(a.b or n, n)   # highest frame, not the file count: a test may hold only some ranges
     starts = cuts(a.shots) + [10 ** 9]
     shot_of = lambda i: max(s for s in starts if s <= i)
     load = lambda i: cv2.imread(os.path.join(a.inp, f"{i:04d}.jpg")).astype(np.float32) / 255
 
+    have = lambda j: 0 <= j < n and os.path.exists(os.path.join(a.inp, f"{j:04d}.jpg"))
+
     def one(i):
+        if not have(i): return
         cur = load(i)
-        f = blur(cur, [load(j) for j in (i - 1, i + 1) if 0 <= j < n and shot_of(j) == shot_of(i)], [o for o in (-1, 1) if 0 <= i + o < n and shot_of(i + o) == shot_of(i)], a.shutter)
+        f = blur(cur, [load(j) for j in (i - 1, i + 1) if have(j) and shot_of(j) == shot_of(i)], [o for o in (-1, 1) if have(i + o) and shot_of(i + o) == shot_of(i)], a.shutter)
         f = calm(f, a.k)
         cv2.imwrite(os.path.join(a.out, f"{i:04d}.jpg"), np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
 

@@ -926,7 +926,9 @@ end
 shot(61.94, "E3 the soldiers came", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
   onHead(); clip(rig("Riko"), "surprised", t); clip(rig("BigBro"), "surprised", t + 0.1)
-  soldiersMarch(t, v2(2075, -42), v2(2050, -20))
+  -- on the flat grass (ground y 12 all over x 2035-2068, z -60..-35): the old line crossed a terrain rock bump and
+  -- they seemed to walk out of the rock (zaiyh)
+  soldiersMarch(t, v2(2066, -60), v2(2048, -40))
   local l = rig("Soldier1").HumanoidRootPart.Position
   return look(V(l.X - 9, l.Y + 4, l.Z + 7), l + V(2, 1, -2), -4), 60, 12
 end)

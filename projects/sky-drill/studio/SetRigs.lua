@@ -48,7 +48,32 @@ function M.robots(folder, t)
     local ph = hash(r.Name) * 7
     local b = base(r)
     if role == "Walker" then
-      r:PivotTo(b + b.LookVector * 3.6 * t)
+      -- zaiyh: walkers marched straight on forever (200+ studs by the late shots) through rocks and houses. Now each
+      -- walks back and forth over the clear ground in front of and behind its spot (rays at chest and knee height,
+      -- measured once and kept as the WalkSpan attribute), turning round at the ends.
+      local span = r:GetAttribute("WalkSpan")
+      if not span then
+        -- a robot-sized box stepped out a stud at a time (rays slipped past a tower's trim)
+        local p = OverlapParams.new(); p.FilterType = Enum.RaycastFilterType.Exclude
+        p.FilterDescendantsInstances = { folder, workspace:FindFirstChild("Actors"), workspace:FindFirstChild("ShotProps"), workspace.CurrentCamera }
+        local function free(dir)
+          for k = 0, 24 do
+            local c = CFrame.lookAt(b.Position + dir * k, b.Position + dir * (k + 1)) * CFrame.new(0, 0.3, 0)
+            if #workspace:GetPartBoundsInBox(c, Vector3.new(2.4, 3.4, 1.6), p) > 0 then return math.max(0, k - 1.5) end
+          end
+          return 24
+        end
+        span = Vector2.new(-free(-b.LookVector), free(b.LookVector)); r:SetAttribute("WalkSpan", span)
+      end
+      local L = span.Y - span.X
+      if L > 2 then
+        local d = (3.6 * t + ph * 10) % (2 * L); local fwd = d < L
+        local s = fwd and span.X + d or span.Y - (d - L)
+        local at = b.Position + b.LookVector * s
+        r:PivotTo(CFrame.lookAt(at, at + (fwd and b.LookVector or -b.LookVector)))
+      else
+        r:PivotTo(b); role = "Guard"   -- boxed in: stands instead of walking into something
+      end
     end
     M.clip(r, ROLE[role] or "breathing_idle", t + ph)
   end
