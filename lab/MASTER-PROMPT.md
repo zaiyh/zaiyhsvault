@@ -24,7 +24,13 @@ c. Load wait: before each captured frame, wait for ContentProvider to finish loa
 d. Rough cut early: right after the storyboard, a fast half-size render of the WHOLE video with the real voice and music
    (no post). I judge pacing, framing and phone audio once, before any full-quality render.
 e. Framing sheet: one still per shot on a single sheet, approved before recording, so framing is fixed in one round.
-f. At the start, ask me in ONE message for: references, music files and their licences, and anything that must be exact
+f. Helper agents (three, each with one job; keep usage low, no agent for small tasks):
+   - QA reviewer: checks recorded frames and clips (a) while the next shot records.
+   - Blender model builder: builds props and sets headless into library/ while you set up shots in Studio.
+   - Sound agent: sound effects, music choice and the phone-speaker check, alongside the picture work.
+   YOU are the only one who touches Studio and runs recordings, post or encodes (one Studio, one PC: two at once
+   undo each other or run slower). Helpers write files only; you check their results before using or sending them.
+g. At the start, ask me in ONE message for: references, music files and their licences, and anything that must be exact
    (e.g. "eyes spin like a drill"). Put the musts into the auto-checks from the first frame.
 
 HOW I WANT MY VIDEOS
