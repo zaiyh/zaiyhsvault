@@ -130,3 +130,9 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
   - **Walls:** citywall.py builds city_wall (60 x 56, battered, buttresses, lit seam), city_wall_tower (round bastion), city_wall_gate (20 x 36 opening) and city_airship (112-long metal blimp), all in library/city.
     - workspace.Set_CityWalls is a ring at r432 around the spire: 37 segments plus 37 bastions, with the gate where the road crosses (angle 2.61 rad). Concrete is filled under the ring.
   - **Airships:** workspace.Set_Airships holds 6 blimps at 210-400 up, scale 0.9-1.6. They are static for now and can be moved at filming.
+- 2026-12-11, zaiyh: "not everything in the city needs the exact same colour palette."
+  - Each of the 408 Set_City towers now gets a weighted random palette (seed 5). The pieces it sets are:
+    - **body ('white'):** warm white, cream, sand, pale grey, blue-grey, or occasionally dark grey. About 25% are Concrete instead of SmoothPlastic.
+    - **glass ('window'):** blue, teal, bronze, smoky, green or sky.
+    - **frame ('steel'):** steel, gunmetal, brass, dark or white.
+  - The spire, walls and street props keep their own colours.
