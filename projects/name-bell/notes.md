@@ -15,3 +15,12 @@ Decisions so far (newest last).
   tower stairs, bell chamber, the mountain mine (Dad's story, a vignette).
 - Next: stage 3, voice-over (ElevenLabs Adam as on Sky Drill, sped to ~270 wpm, pitch to 186 Hz per lab/lessons.md).
   Before stage 4: build the QA reviewer agent and auto-checks (lab/MASTER-PROMPT.md).
+
+## Stage 3: voice-over (2026-12-12), waiting for zaiyh
+- Raw read: ElevenLabs "Adam - Dominant, Firm" eleven v4 (2026-12-12T19_09_23) -> audio/narration_eleven_raw.wav (not
+  committed, wavs stay local) + words_v1.json. 261.7 s, 159 wpm; aligner interpolated 5 words (bell, keeper., grown, ups, Dong.).
+- Raw median pitch 130.1 Hz -> VOICE_PITCH_ST=6.19.
+- `VOICE_PITCH_ST=6.19 slow_section.py ... 472 515 1.5 0.272 1.1 0.51` (slow section: "He sends me a list" to "handed him
+  the key"; both joins sit in real pauses, 0.96 s and 1.05 s, true silence, no clicks) -> audio/narration.wav + words.json.
+- Result: 157.3 s, 265 wpm, reveal 201 wpm, pitch 190 Hz, voice_check "no problems found". First try 1.6/1.28 was 284/230 wpm, too fast.
+- Note: ffmpeg is not on PATH on this PC; slow_section needs a copy of imageio_ffmpeg's exe named ffmpeg.exe on PATH.
