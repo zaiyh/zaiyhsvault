@@ -53,7 +53,7 @@ def main():
     ap.add_argument("shots"); ap.add_argument("inp"); ap.add_argument("out")
     ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int, default=None)
     ap.add_argument("--k", type=float, default=0.0, help="texture calm; 0 since name-bell v2: it flattened the textured materials")
-    ap.add_argument("--shutter", type=float, default=0.5, help="fraction of a frame's motion smeared (0.5 = 180 deg shutter)")
+    ap.add_argument("--shutter", type=float, default=0.0, help="fraction of a frame's motion smeared; 0 since name-bell v2: Old Souls has no motion blur (its fastest pans are crisp)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     names = sorted(f for f in os.listdir(a.inp) if re.fullmatch(r"\d{4}\.jpg", f))
     n = int(names[-1][:4]) + 1; b = min(a.b or n, n)   # highest frame, not the file count: a test may hold only some ranges

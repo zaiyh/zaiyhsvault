@@ -476,6 +476,7 @@ local TIGHT = { D9 = true, E8 = true, G13 = true, G15 = true, H8 = true }
 -- clear line (v2): a face shot whose lens sees a rope, a wall or another head before the face swings round the
 -- subject to the first angle where rays both ways (lens <-> face, lens <-> chest) are clear. Chosen once per shot.
 local CLEAR = {}
+local PICK = { A11 = 0, A2 = 0, A3 = 0, A8 = 0, A9 = 0, B1 = 0, B14 = 0, B15 = 0, B16 = 0, B19 = 45, B2 = 0, B20 = 45, B21 = 45, B3 = 0, B8 = -30, C11 = 0, C2 = -15, C3 = 0, C5 = 0, C7 = 15, C8 = 0, D1 = 45, D10 = -30, D11 = 0, D13 = 15, D14 = -15, D15 = 15, D16 = 45, D3 = 0, D4 = 15, D5 = 15, D9 = 0, E10 = 0, E12 = 0, E13 = 0, E14 = -15, E14b = 0, E15 = 0, E6 = 0, E7 = 0, E8 = 0, F1 = 0, F2 = 0, F3 = 0, F4 = 0, F5 = 0, F7 = 0, F8 = 0, G1 = -30, G10 = 0, G12 = 0, G14b = 0, G15 = -60, G16 = -30, G17 = -30, G18 = -45, G2 = -45, G3 = 0, G4 = 0, G4b = 0, G6 = -45, G7 = 0, G8 = 0, H3 = 15, H7 = -15, H8 = -45 }   -- filled by scripts/roblox/solve_angles.py
 local function blocked(a, b, r, own)
   local ex = { workspace.CurrentCamera }
   if own then   -- the face check: the subject's own arms DO block (a hand on the rope over the face)
@@ -519,6 +520,8 @@ end
 local function close(r, u, y0, y1, d0, d1, dh, aim, e, roll, fov)
   if not TIGHT[CUR] then d0, d1 = d0 * 1.7, d1 * 1.7; aim = (aim or 1.5) - 0.7; dh = math.max(dh or 0, 0.1) end   -- eye level: a higher lens hid eyes under bangs
   local key = CUR .. r.Name
+  local pick = (M.FORCE and M.FORCE[CUR]) or PICK[CUR]   -- PICK: angles the offline solver measured on the real camera
+  if pick then CLEAR[key] = pick; CLEAR[key .. "k"] = 1 end
   if CLEAR[key] == nil then
     CLEAR[key] = 0
     for _, a in workspace.Actors:GetChildren() do if a:FindFirstChild("HumanoidRootPart") then solve(a) end end   -- limbs and hair sit where the last frame left them until solved
@@ -770,7 +773,7 @@ end)
 -- 4. THE LIST -------------------------------------------------------------------------------
 shot(289, "D1 Mum was out late", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-6, -6), hm(-6, -9), t); head(me, 5)
-  return dolly(V(6296.2, 4.6, -0.5), V(6295.4, 4.4, -2.5), V(6294, 5.8, -8.5), V(6294, 5.8, -8.5), u), 50, 6
+  return close(me, u, 20, 12, 3.4, 3.0, 0.2, 1.3)
 end)
 shot(298, "D2 looking for my present in her coat", "home", function(t, u, d, T)
   local me = rig("Me"); local p = walk(me, hm(-4, -4.2), hm(-10.6, -0.4), t, { speed = 3.6, lookAt = hm(-13, -0.4) })
@@ -778,8 +781,8 @@ shot(298, "D2 looking for my present in her coat", "home", function(t, u, d, T)
   return look(V(6296.5 - 1.6 * u, 5.4, 5.8 - 1.2 * u), h + V(0, -0.4, 0)), 56, 8
 end)
 shot(308, "D3 there wasn't a present", "home", function(t, u, d, T)
-  local me = rig("Me"); stand(me, hm(-10.6, -0.4), hm(-13, -0.4), t); arm(me, "R", 62, 0); head(me, -12)
-  return dolly(V(6292, 4.4, 2.2), V(6291.4, 4.2, 1.6), V(6288.4, 3.8, -0.2), V(6288.4, 3.8, -0.2), u), 48, 4
+  local me = rig("Me"); stand(me, hm(-10.6, -0.4), hm(-6, -0.4), t, "disappointed"); arm(me, "R", 62, 0); arm(me, "L", 62, 0); head(me, -8)   -- facing the room: the empty coat in her hands
+  return close(me, u, 20, 12, 3.2, 2.8, 0.2, 1.1)
 end)
 shot(312, "D4 there was the key", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-10.6, -0.4), hm(-5, -0.4), t); arm(me, "R", 112, -28); head(me, -4); hold(me, P.Key, "R")
@@ -809,11 +812,11 @@ shot(334, "D9 Silent", "home", function(t, u, d, T)
 end)
 shot(335, "D10 the bell wasn't picking anything", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-6, -5.6), hm(-6, -9), t); arm(me, "L", 40, 0); hold(me, P.List, "L", CFrame.Angles(0, 0, math.pi))
-  return dolly(V(6296, 4.4, -1.2), V(6295.5, 4.6, -2.4), V(6294, 5.9, -8.5), V(6294, 5.9, -8.5), u), 50, 5
+  return close(me, u, -20, -12, 3.4, 3.0, 0.2, 1.3)
 end)
 shot(340, "D11 Mum was", "night", function(t, u, d, T)
   local m = rig("Mum"); walk(m, sq(-6, 6), sq(-0.6, -14), t, { dy = -0.1 }); arm(m, "R", 14, 4); hold(m, P.Basket, "R")
-  return dolly(V(5992, 2.2, 14), V(5993, 2.4, 11), V(6000, 10, -30), V(6000, 12, -30), u), 58, 12
+  return close(m, u, 0, 0, 4.2, 3.6, 0.2, 1.4)
 end)
 shot(342, "D12 I ran to the one person", "night", function(t, u, d, T)
   local me = rig("Me"); local p = walk(me, sq(-16, 31), sq(9, 34), t, { run = true, speed = 9 })
@@ -1008,7 +1011,7 @@ shot(557, "G6 and nobody argues with the bell", "belfryDawn", function(t, u, d, 
   return close(ma, u, 35, 25, 5.5, 4.8, -1.0, 1.6)
 end)
 shot(563, "G7 but he only knew one rope", "belfryDawn", function(t, u, d, T)
-  confront(t, { skip = { Mum = true } }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true })
+  confront(t, { skip = { Mum = true } }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true }); arm(rig("Mayor"), "L", 15, 0)
   return close(rig("Mayor"), u, 62, 56, 4, 3.6, 0, 1.3, smooth)
 end)
 shot(569, "G8 I knew all of them", "belfryDawn", function(t, u, d, T)
@@ -1092,20 +1095,20 @@ end)
 shot(643, "H3 not even the mayor", "belfryDawn", function(t, u, d, T)
   kidsRing(t, { still = true }); ringer(rig("Me"), 3, t, { still = true }); stand(rig("Mum"), pol(250, 7.4), MEP, t)
   stand(rig("Guard1"), pol(340, 7.8), CEN, t); stand(rig("Guard2"), pol(0, 7.8), CEN, t)
-  local ma = rig("Mayor"); at(ma, pol(RT(MAYR), 7.3), CEN); clip(ma, "disappointed", t); head(ma, -12)
-  return close(ma, u, 30, 24, 4.0, 3.6, 0.3, 1.4)
+  local ma = rig("Mayor"); at(ma, pol(RT(MAYR), 7.3), CEN); clip(ma, "disappointed", t); head(ma, 4)
+  return close(ma, u, 30, 24, 4.0, 3.6, -0.5, 1.4)
 end)
 shot(652, "H4 I rang twelve more names", "belfryDawn", function(t, u, d, T)
   swing(t, 16); local me = rig("Me"); ringer(me, 3, t)
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t); arm(m, "L", 100, 10)
   kidsRing(t, { still = true })
-  return dolly(V(6008, 57.5, -27.6), V(6007.6, 57.2, -28.1), V(6000, 50.6, -36), V(6000, 50.4, -36.4), u), 66, 11
+  return dolly(V(6010.5, 60.2, -31.0), V(6010.1, 59.9, -31.5), V(6000, 50.6, -36), V(6000, 50.4, -36.4), u), 66, 11
 end)
 shot(661, "H5 Pell was waiting when Tam walked out", "square", function(t, u, d, T)
   door(1); crowd(t, { skip = { T3 = true, T7 = true, T8 = true } })
   local tam = rig("Tam"); walk(tam, sq(0, -26.4), sq(0, -21.4), t, { speed = 3, dy = -0.12 })
   local p = rig("Pell"); stand(p, sq(0.4, -18.6), sq(0, -26), t); local o = smooth(t / 1.2); arm(p, "R", 60 * o, -30 * o); arm(p, "L", 60 * o, -30 * o)
-  return dolly(V(6005.5, 5.2, -16), V(6005, 5, -16.8), V(6000, 4, -22), V(6000, 4, -22.4), u), 52, 6
+  return dolly(V(6007.5, 6.4, -13.5), V(6007, 6.2, -14.3), V(6000, 4, -21.5), V(6000, 4, -21.8), u), 56, 9
 end)
 shot(671, "H6 the mayor is still up there", "belfryDay", function(t, u, d, T)
   local ma = rig("Mayor"); local p = pol(200, 6.4); sitAt(ma, p.X, p.Y, 6000, -36, t)
@@ -1129,9 +1132,7 @@ shot(689, "H8 now it's my hand", "belfryDay", function(t, u, d, T)
   bell(14 * k * math.sin(2 * math.pi * t / PER)); head(me, 4)
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t)
   -- from behind her shoulder: her hands on the rope, the bell swinging above
-  local h = H(me); local bp = V(6000, 57, -36); local back = V(h.X - bp.X, 0, h.Z - bp.Z).Unit; local side = V(-back.Z, 0, back.X)
-  local aim = h:Lerp(bp, 0.3)
-  return dolly(h + back * 2.4 + side * 1.1 + V(0, 0.5, 0), h + back * 2.1 + side * 0.9 + V(0, 0.6, 0), aim, aim + V(0, 0.2, 0), u, smooth), 64, 3
+  return close(me, u, 20, 12, 3.0, 2.6, 0.3, 1.6, smooth, 0, 56)
 end)
 M.END = 159.0
 
