@@ -24,10 +24,13 @@ c. Load wait: before each captured frame, wait for ContentProvider to finish loa
 d. Rough cut early: right after the storyboard, a fast half-size render of the WHOLE video with the real voice and music
    (no post). I judge pacing, framing and phone audio once, before any full-quality render.
 e. Framing sheet: one still per shot on a single sheet, approved before recording, so framing is fixed in one round.
-f. Helper agents (three, each with one job; keep usage low, no agent for small tasks):
-   - QA reviewer: checks recorded frames and clips (a) while the next shot records.
-   - Blender model builder: builds props and sets headless into library/ while you set up shots in Studio.
-   - Sound agent: sound effects, music choice and the phone-speaker check, alongside the picture work.
+f. Helper agents (each starts from scratch, so each costs extra usage: use them only where they pay back):
+   - QA reviewer: ALWAYS. Checks recorded frames and clips (a) while the next shot records. Every fault it catches saves a
+     whole re-record, re-render and resend round, which cost far more on Sky Drill than the reviewer does.
+   - Blender model builder: ONLY for big builds (a whole set, a city), so you keep working in Studio meanwhile. Small props:
+     build them yourself, it's cheaper.
+   - No sound agent: sound work is small; do it yourself between recordings.
+   After the video, show me where the usage went (explain-usage) and adjust this.
    YOU are the only one who touches Studio and runs recordings, post or encodes (one Studio, one PC: two at once
    undo each other or run slower). Helpers write files only; you check their results before using or sending them.
 g. At the start, ask me in ONE message for: references, music files and their licences, and anything that must be exact
