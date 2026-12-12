@@ -14,6 +14,7 @@ How a video gets made. Back to [[00 Start Here|Start Here]].
 - [[skills/fight-scenes-animations-vfx/SKILL|Fight scenes and VFX]]
 
 ## Style rules
+- [[lab/MASTER-PROMPT|Master prompt]]: paste it to start every new video (how zaiyh wants videos made, plus the send check)
 - [[lab/lessons|Lessons]]: overrides the skill where they differ
 - [[lab/story-old-souls|Story rules]] (from the Old Souls reference): read before writing a script
 - [[lab/world-old-souls|World rules]]: read before sets and the storyboard
