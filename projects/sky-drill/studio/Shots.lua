@@ -274,7 +274,7 @@ end
 
 local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  if P and P:FindFirstChild("DrillCord") then return end
+  if P and P:FindFirstChild("DrillCord") and P.DrillBit:FindFirstChild("mark") then return end
   if P then P:Destroy() end -- an older prop set: rebuild it
   P = Instance.new("Folder"); P.Name = "ShotProps"
   for i = 1, 6 do shovel("Shovel" .. i).Parent = P end
@@ -316,8 +316,11 @@ local function ensureProps()
   for i = 1, 6 do cyl("t" .. i, 0.36 - i * 0.05, 0.1, -0.1 - i * 0.09, i % 2 == 0 and gold or teal) end
   for s = 0, 2 do for i = 1, 6 do
     local a = rad(s * 120 + i * 55); local rr = (0.36 - i * 0.05) / 2
-    mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), Color3.fromRGB(245, 230, 170), Enum.Material.Metal)
+    -- one spiral is bright red so the eye can follow it round (three identical ones strobed into a jitter)
+    local c = s == 0 and Color3.fromRGB(230, 40, 40) or Color3.fromRGB(245, 230, 170)
+    mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), c, s == 0 and Enum.Material.Neon or Enum.Material.Metal)
   end end
+  mk(bit, "mark", V(0.06, 0.02, 0.16), CFrame.new(0.1, 0.005, 0), Color3.fromRGB(230, 40, 40), Enum.Material.Neon) -- a notch on the collar top
   bit.WorldPivot = CFrame.new(); bit.Parent = P -- no PrimaryPart: the collar cylinder is turned 90 deg and made it tumble
   -- the cord it hangs from (zaiyh: it floated in his chest on nothing): two strands from the collar up round his neck
   local cord = Instance.new("Model"); cord.Name = "DrillCord"
@@ -451,7 +454,7 @@ end
 -- the bit on Riko's chest turns about its own axis, placed after the rig is solved (frame()); 14 rad/s = 0.47 rad a
 -- frame: much faster aliases to standing still (v1 spun at 40 rad/s and read as a still drill with a rolling camera)
 local SPIN
-local function spinDrill(t) SPIN = t * 14; used[P.DrillBit] = true end
+local function spinDrill(t) SPIN = t * 5; used[P.DrillBit] = true end -- ~0.8 turns a second: slow enough to follow the red spiral round
 local function unspin() SPIN = nil end
 local function bitCF(r)
   local s = r:GetScale()
@@ -475,7 +478,7 @@ end
 local function showBit(r) SPIN = SPIN or 0; used[P.DrillBit] = true; return bitCF(r).Position + V(0, -0.3, 0) end
 local function drillGlow(on, T)
   if on > 0 then
-    P.DrillGlow.CFrame = bitCF(rig("Riko")) * CFrame.new(0, -0.3, 0); P.DrillGlow.Size = V(1, 1, 1) * (0.6 + 0.2 * math.sin(T * 30)) * on
+    P.DrillGlow.CFrame = bitCF(rig("Riko")) * CFrame.new(0, -0.3, 0); P.DrillGlow.Size = V(1, 1, 1) * (0.7 + 0.05 * math.sin(T * 6)) * on -- a slow breathe: a 30 rad/s pulse flashed the collar brown/green
     P.DrillGlow.Transparency = 0.88; P.DrillGlow.PointLight.Brightness = 4 * on; used[P.DrillGlow] = true -- mostly light: a solid ball hid the spin
   end
 end
