@@ -13,6 +13,20 @@ FIRST, BEFORE ANYTHING ELSE
 3. Before stage 4, build the QA reviewer agent and auto-checks (postponed from Sky Drill). It runs the SEND CHECK below on every
    still and clip before I see it, so I stop being the quality inspector.
 
+NO-HICCUP SYSTEM (build it before stage 4, use it on every recording)
+a. Auto-checks in Studio on every recorded frame: feet on the ground (raycast), hair/hats attached to heads, walkers' position
+   changes, mouths move and stay inside the face, things meant to spin/move really change between frames. Failures are logged
+   per frame. Then the reviewer agent looks at a half-size contact sheet with the SEND CHECK. Fix every failure before I see it.
+b. Version stamp: every Studio module prints a version tag (git hash or file hash) into the recording log; studio_vrec.py refuses
+   to record if it doesn't match the files on disk. (Stops "Studio ran old code": require() cache, unpushed SetRigs.)
+c. Load wait: before each captured frame, wait for ContentProvider to finish loading every image, mesh and decal in view
+   (missing spiral eyes once in Sky Drill).
+d. Rough cut early: right after the storyboard, a fast half-size render of the WHOLE video with the real voice and music
+   (no post). I judge pacing, framing and phone audio once, before any full-quality render.
+e. Framing sheet: one still per shot on a single sheet, approved before recording, so framing is fixed in one round.
+f. At the start, ask me in ONE message for: references, music files and their licences, and anything that must be exact
+   (e.g. "eyes spin like a drill"). Put the musts into the auto-checks from the first frame.
+
 HOW I WANT MY VIDEOS
 - Style: Old Souls. He is the quality bar for everything: sets, props, lighting, camera, text, pacing, sound. Check his video
   before you build a set, before you plan camera angles and before you record. Never "a castle on open land": places are lived in
@@ -35,6 +49,7 @@ HOW I WANT MY VIDEOS
 
 HOW TO WORK WITH ME
 - Do the work and don't over-ask. Ask only for real choices (titles, a look, a reference). Answer every message I send.
+- I give all my notes on a test in one message and say "approved" when it's done; treat anything else as not yet approved.
 - Show me as you go: models as they're built, one still per set, and short test clips (10 s or less) of every change.
   NO full render until I've approved the tests.
 - Change only what I named. Small fixes are spliced in (re-render only those frames; sound-only changes copy the picture).
