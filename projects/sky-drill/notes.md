@@ -156,3 +156,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 - A few grass patches round the crater (zaiyh: "a little bit of grass"). King re-seated: HRP upright at (2000, 12.7, 951.2) facing +Z.
 - Captions one word at a time (make_captions.py); mix = narration + "Fallen Down" 10 dB under + sounds.json cues.
 - Known weak spots: D6 "through rock" is a white flash, E3 soldiers shot is mostly a wall, the falling drill-shaft shots are close on the face.
+
+- Music change (zaiyh 2026-12-12): 'Welcome To My Mind' (audio/welcome-to-my-mind.mp3, javiervmusic) takes over from Fallen Down when the king explains, on 'There's something out there much worse than me' (79.54 s). Mix: python scripts/mix_audio.py projects/sky-drill/audio/narration.wav projects/sky-drill/words.json public/audio/skydrill.wav --music '<Downloads>/roblox short soundtrack/undertale-fallen_down_but_more_comforting.wav' --music2 projects/sky-drill/audio/welcome-to-my-mind.mp3 --music2-at 79.54 --bed-db 10 --tail 2.54 --sounds projects/sky-drill/sounds.json --sfx-dir sfx

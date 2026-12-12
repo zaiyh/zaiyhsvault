@@ -17,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
 ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open before the voice (story coldOpen frames / 30)")
+ap.add_argument("--music2", help="a second track that takes over from --music at --music2-at seconds (1 s crossfade), from its own start")
+ap.add_argument("--music2-at", type=float, default=0.0)
 ap.add_argument("--tail", type=float, default=0.0, help="seconds after the last word, matching the story's endHoldFrames / 30: the music plays on under the hold and fades out (0 = hard stop)")
 a = ap.parse_args()
 
@@ -29,6 +31,12 @@ n = int(end * SR)
 voice = np.pad(load(a.narration), (int(round(a.lead * SR)), 0))[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:
     bed = np.resize(load(a.music), n)
+    if a.music2:   # each track at the same loudness, so the change is the music, not the level
+        i0, x = int(a.music2_at * SR), int(1.0 * SR); m2 = load(a.music2)[: max(0, n - i0)]
+        rms0 = lambda y: float(np.sqrt((y[np.abs(y) > 1e-4] ** 2).mean() + 1e-12))
+        bed = bed / rms0(bed[:i0]); m2 = m2 / rms0(m2)
+        fade = np.ones(n, np.float32); fade[i0:] = 0; fade[max(0, i0 - x):i0] = np.linspace(1, 0, min(x, i0))
+        bed *= fade; bed[i0:i0 + len(m2)] += m2 * np.minimum(1, np.arange(len(m2)) / (0.15 * SR))
 else:
     t = np.arange(n) / SR; bed = np.zeros(n, np.float32)
     chords = [(146.83, 220.0, 293.66, 349.23), (130.81, 196.0, 261.63, 329.63), (116.54, 174.61, 233.08, 293.66), (130.81, 196.0, 246.94, 329.63)]
