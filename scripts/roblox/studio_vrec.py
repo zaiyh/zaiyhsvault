@@ -86,14 +86,30 @@ def main():
     ap.add_argument("shots"); ap.add_argument("out")
     ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int, default=None)
     ap.add_argument("--frames", default=None); ap.add_argument("--check", default=None)
+    ap.add_argument("--resync", default=None, help="a vrec_sync.json: extract again from its recording, no Studio")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.resync:
+        d = json.load(open(a.resync)); video, batches, t0 = d["video"], d["batches"], time.time()
+        extract(a, video, batches, t0); return
+    rest = None
+    while True:   # one recording per MAXF frames: Studio's Video Record stops at 14 min (840 s) on its own
+        video, batches, t0, rest = record(a, rest)
+        extract(a, video, batches, t0)
+        if not rest: break
+
+
+MAXF = 2100   # ~11 min of recording at 0.31 s a frame
+
+
+def record(a, frames=None):
     s = Studio(studio_id=STUDIO)
     batches, before = [], set(glob.glob(os.path.join(VID, "*.mp4")))
     try:
         push(s, a.shots)
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
-        frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n)))
+        if frames is None: frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n)))
+        frames, rest = frames[:MAXF], frames[MAXF:]
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
         vp = s.luau(SETUP); assert vp.replace(" ", "") == "1080,1920", f"viewport {vp}"
         s.call("open_plugin", {"plugin_id": "ViewSelector", "item_id": "Toggle", "plugin_type": "Feature",
@@ -104,7 +120,7 @@ def main():
             r = json.loads(s.luau(BATCH % (seg[0], WARM, ",".join(map(str, seg)), WARM, HOLD)))
             batches.append((list(zip(seg, r["ts"])), r["c1"]))
             print(f"{k + len(seg)}/{len(frames)} posed, {(time.time() - t0) / (k + len(seg)):.2f} s/frame", flush=True)
-        time.sleep(0.5); plugin(s, False); rec = False
+        time.sleep(2.5); plugin(s, False); rec = False   # 0.5 s cut off the closing flash: the recording lags
     finally:
         # the action is a toggle whatever "open" says: a second press starts a new recording (it did, and that
         # 0.3 MB file was read instead of the real one)
@@ -125,6 +141,46 @@ def main():
     video = max(new, key=os.path.getsize); print("recording", video, flush=True)
     # the pose timings, so a failed extraction can be redone from the same recording (python -c, by hand)
     json.dump({"video": video, "batches": batches}, open(os.path.join(a.out, "vrec_sync.json"), "w"))
+    return video, batches, t0, rest
+
+
+def pair(runs, batches):
+    """(open flash end, close flash start) per batch. A white run is a flash only if ~0.5 s long (a white sky shot made a
+    2.4 s one); the close is the run starting nearest open + c1. A missing close (the end of the recording) falls back
+    to open + c1, off by the ~1% clock drift (0.1 s on a 10 s batch)."""
+    # A flash next to a white sky pose merges into one long run: then only its far edge is a flash edge, and the other
+    # end comes from Studio's clock (c1) instead.
+    flashes = [r for r in runs if r[1] - r[0] > 0.35]
+    short = lambda r: r[1] - r[0] < 0.8
+    out, j = [], 0
+    for _, c1 in batches:
+        o = flashes[j]
+        if short(o): e = o[1]
+        else:   # open merged: the close flash, found from the run's start (if the white came after) or its end
+            e = None
+        cand = []
+        for k in range(j + 1, len(flashes)):
+            r = flashes[k]
+            if e is not None:
+                if abs(r[0] - (e + c1)) < 0.6: cand.append((abs(r[0] - (e + c1)), k, r[0]))
+            elif short(r) and abs(r[0] - (o[0] + c1)) < 3: cand.append((0, k, r[0]))
+            if r[0] > (e or o[1]) + c1 + 3: break
+        if cand:
+            _, k, s1 = min(cand); j = k + 1
+            if e is None: e = s1 - c1
+        else:
+            if e is None: e = o[1]
+            s1 = e + c1; j = next((k for k, r in enumerate(flashes) if r[0] > s1 + 0.3), len(flashes))
+        if not cand or not short(o): print(f"batch at {e:.1f}s: one edge from Studio's clock", flush=True)
+        out.append((e, s1))
+        if j >= len(flashes): j = len(flashes) - 1
+    return out
+
+
+assert pair([(0, .5), (5, 5.5), (5.6, 8), (10.5, 11), (12, 12.5), (22.6, 23)], [(0, 10), (0, 10)]) == [(.5, 10.5), (12.5, 22.6)]
+
+
+def extract(a, video, batches, t0):
     # pass 1: white runs (start, end); each batch is bracketed by two: its times are stretched to fit between them,
     # since the recording's clock and Studio's os.clock() drift ~1% apart
     runs, start, last = [], None, 0
@@ -133,10 +189,8 @@ def main():
         elif m <= 235 and start is not None: runs.append((start, t)); start = None
         last = t
     if start is not None: runs.append((start, last))
-    assert len(runs) == 2 * len(batches), f"found {len(runs)} flashes for {len(batches)} batches (2 each)"
     want = []
-    for k, (b, c1) in enumerate(batches):
-        e, s1 = runs[2 * k][1], runs[2 * k + 1][0]
+    for (b, c1), (e, s1) in zip(batches, pair(runs, batches)):
         want += [(e + (ts + HOLD / 2) * (s1 - e) / c1, i) for i, ts in b]
     want.sort()
     # pass 2: the video frame nearest each pose's mid-hold
