@@ -208,7 +208,7 @@ local EMOFACE = {
 }
 local SC, AN = { Me = "scared" }, { Me = "angry" }
 -- shot code -> rig -> emotion: the list, the betrayal, the confrontation (scared); taking the ropes (angry)
-local EMO = { D9 = SC, D10 = SC, D16 = SC, E1 = SC, E8 = SC, F2 = SC, F8 = SC, G8 = AN, G9 = AN, G12 = AN }
+local EMO = { B17 = SC, D4 = SC, D5 = SC, D9 = SC, D10 = SC, D16 = SC, E1 = SC, E2 = SC, E3 = SC, E8 = SC, E9 = SC, E10 = SC, E11 = SC, E12 = SC, E13 = SC, E14 = SC, E15 = SC, F2 = SC, F8 = SC, G8 = AN, G9 = AN, G12 = AN }
 local CUR_EMO = {}
 local talkers = {}
 local function faceLevel(r, lv)
@@ -626,7 +626,8 @@ shot(165, "B16 she keeps it in her coat", "home", function(t, u, d, T)
   return close(m, u, 24, 16, 4, 3.3, -0.5, 1.2)
 end)
 shot(171, "B17 my dad was rung Miner", "home", function(t, u, d, T)
-  return dolly(V(6303.6, 6.6, 4.6), V(6305.8, 6.9, 3.4), V(6312, 7.0, 1.6), V(6312, 7.0, 1.6), u, ease5), 52, 6
+  local me = rig("Me"); stand(me, hm(8.4, 2.6), hm(11.9, 1.2), t); head(me, 18)
+  return dolly(V(6303.4, 4.4, 6.6), V(6304.1, 4.4, 6.0), V(6310.5, 5.2, 1.6), V(6310.5, 5.4, 1.6), u, ease5), 56, 6
 end)
 shot(176, "B18 down the mountain, never came back", "dawn", function(t, u, d, T)
   for k, n in { "T3", "T4", "T5" } do walk(rig(n), sq(24 + k * 3, -56 - k * 2), sq(8, -220), t + k * 0.3, { speed = 3, dy = -0.12 }) end
@@ -639,7 +640,7 @@ shot(191, "B19 how the bell knows our names", "home", function(t, u, d, T)
 end)
 shot(201, "B20 she just smiled", "home", function(t, u, d, T)
   stand(rig("Me"), hm(-3, -2.8), hm(-3, 4.4), t)
-  local m = rig("Mum"); stand(m, hm(-3, 4.4), hm(-3, -2.8), t, "thoughtful_head_nod")
+  local m = rig("Mum"); stand(m, hm(-3, 4.4), hm(-3, -2.8), t, "thoughtful_head_nod"); faceLevel(m, 1); talkers[m] = true   -- the smile face, held (not speech)
   return close(m, u, 10, 4, 3.6, 2.8, 0.1, 1.6)
 end)
 shot(204, "B21 the bell only says what the hand tells it", "home", function(t, u, d, T)
@@ -944,8 +945,8 @@ end)
 shot(578, "G10 Tam looked at the others", "belfryDawn", function(t, u, d, T)
   confront(t, { skip = { Mum = true }, kidSkip = {} }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true })
   kidsRing(t, { still = true, skip = { Tam = true } })
-  local tam = rig("Tam"); stand(tam, TAMP, MEP, t); head(tam, 0, 55 * smooth(t / 0.6))
-  return close(tam, u, 20, 30, 4, 3.4, -0.4, 1.5)
+  local tam = rig("Tam"); stand(tam, TAMP, MEP, t); head(tam, 8, 40 * smooth(t / 0.6))
+  local cf, fv, fo, o = close(tam, u, -8, 4, 4.6, 4.0, -0.7, 1.4); o.exposure = -0.5; return cf, fv, fo, o
 end)
 -- the pattern: every kid on a rope, me calling it (all ropes pull in one rhythm)
 local function ropesScene(t, o)
@@ -979,8 +980,8 @@ shot(607, "G15 Mine. Keeper.", "belfryDawn", function(t, u, d, T)
   return close(me, u, 38, 28, 3.2, 2.6, 0.1, 1.5)
 end)
 shot(609, "G16 then the mayor's name", "belfryDawn", function(t, u, d, T)
-  local _, ma = ropesScene(t); head(ma, 22 * smooth(t / 0.6))
-  return close(ma, u, 0, 6, 3.4, 2.8, 0, 1.7)
+  ropesScene(t)
+  return dolly(V(6006.5, 55.4, -29.2), V(6006, 55.0, -29.8), V(6000, 51, -36), V(6000, 50.8, -36.4), u), 64, 9
 end)
 shot(613, "G17 and after it, nothing at all", "belfryDawn", function(t, u, d, T)
   local _, ma = ropesScene(t, { still = true, mayorDrop = true }); bell(10 * math.exp(-t * 2) * math.sin(t * 4.5))
@@ -1006,14 +1007,14 @@ end)
 shot(643, "H3 not even the mayor", "belfryDawn", function(t, u, d, T)
   kidsRing(t, { still = true }); ringer(rig("Me"), 3, t, { still = true }); stand(rig("Mum"), pol(250, 7.4), MEP, t)
   stand(rig("Guard1"), pol(340, 7.8), CEN, t); stand(rig("Guard2"), pol(0, 7.8), CEN, t)
-  local ma = rig("Mayor"); at(ma, pol(RT(MAYR), 7.3), CEN); clip(ma, "disappointed", t); head(ma, -10)
-  return close(ma, u, 40, 25, 6, 5, -1.2, 1.6)
+  local ma = rig("Mayor"); at(ma, pol(RT(MAYR), 7.3), CEN); clip(ma, "disappointed", t); head(ma, -38)
+  return close(ma, u, 62, 54, 8.6, 7.6, 0.6, 0.6)
 end)
 shot(652, "H4 I rang twelve more names", "belfryDawn", function(t, u, d, T)
   swing(t, 16); local me = rig("Me"); ringer(me, 3, t)
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t); arm(m, "L", 100, 10)
   kidsRing(t, { still = true })
-  return close(me, u, 48, 42, 6.6, 5.8, -0.8, 0.9, nil, nil, 56)
+  return dolly(p3(pol(40, 8.0), 55.4), p3(pol(44, 7.8), 55.0), H(me) + V(0, -0.6, 0), H(me) + V(0, -0.6, 0), u), 60, 5
 end)
 shot(661, "H5 Pell was waiting when Tam walked out", "square", function(t, u, d, T)
   door(1); crowd(t, { skip = { T3 = true, T7 = true, T8 = true } })
@@ -1037,7 +1038,10 @@ shot(689, "H8 now it's my hand", "belfryDay", function(t, u, d, T)
   local dd = 0.7 * k * (0.5 - 0.5 * math.cos(2 * math.pi * t / PER)); arm(me, "R", 148 - 40 * dd / 0.7, 6); arm(me, "L", 148 - 40 * dd / 0.7, 6); rope(3, dd)
   bell(14 * k * math.sin(2 * math.pi * t / PER)); head(me, 4)
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t)
-  return close(me, u, 44, 36, 5.6, 4.6, -0.6, 1.0, smooth)
+  -- from behind her shoulder: her hands on the rope, the bell swinging above
+  local h = H(me); local bp = V(6000, 57, -36); local back = V(h.X - bp.X, 0, h.Z - bp.Z).Unit; local side = V(-back.Z, 0, back.X)
+  local aim = h:Lerp(bp, 0.3)
+  return dolly(h + back * 2.4 + side * 1.1 + V(0, 0.5, 0), h + back * 2.1 + side * 0.9 + V(0, 0.6, 0), aim, aim + V(0, 0.2, 0), u, smooth), 64, 3
 end)
 M.END = 159.0
 
