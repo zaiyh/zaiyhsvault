@@ -167,6 +167,7 @@ P(basket, "Weave", V(1.0, 1.8, 1.8), CF(at(TX - 5.6, TZ + 2.6, BY + 0.7)) * CFra
 P(basket, "Handle", V(0.2, 1.4, 1.6), CF(at(TX - 5.6, TZ + 2.6, BY + 1.7)), C(150, 110, 60), M.Wood)
 for k = 1, 3 do P(basket, "Loaf", V(0.9, 0.5, 0.5), CF(at(TX - 5.8 + k * 0.2, TZ + 2.4 + k * 0.15, BY + 1.4)), C(196, 140, 72), M.SmoothPlastic, Enum.PartType.Ball) end
 basket.WorldPivot = CF(at(TX - 5.6, TZ + 2.6, BY))
+basket:PivotTo(basket:GetPivot() + Vector3.new(11.6, 0, -8.6))   -- into the free corner (6, -6): the ringers stand at r 6-7.3
 for k = 1, 5 do
   local x, z = rng:NextNumber(-6, 6), rng:NextNumber(-6, 6)
   if math.abs(x) + math.abs(z) > 5 then

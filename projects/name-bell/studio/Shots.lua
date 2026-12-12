@@ -201,14 +201,15 @@ local TALKFACE = {
   ["209715003"] = { "rbxassetid://124736181217212", "rbxassetid://71994962818726" },         -- guards
 }
 local EMOFACE = {
+  ["629933140"] = { worried = { [1] = "rbxassetid://90865500692994", [2] = "rbxassetid://97185580807302" } },   -- Mum: talk_faces.py frown style
   ["106784400879270"] = {
     angry = { [0] = "rbxassetid://107000160899895", "rbxassetid://99268887600753", "rbxassetid://137618460317307" },
     scared = { [0] = "rbxassetid://114090384636853", "rbxassetid://114090384636853", "rbxassetid://106148593261634" },
   },
 }
-local SC, AN = { Me = "scared" }, { Me = "angry" }
+local SC, AN, WO = { Me = "scared" }, { Me = "angry" }, { Me = "scared", Mum = "worried" }
 -- shot code -> rig -> emotion: the list, the betrayal, the confrontation (scared); taking the ropes (angry)
-local EMO = { B17 = SC, D4 = SC, D5 = SC, D9 = SC, D10 = SC, D16 = SC, E1 = SC, E2 = SC, E3 = SC, E8 = SC, E9 = SC, E10 = SC, E11 = SC, E12 = SC, E13 = SC, E14 = SC, E15 = SC, F2 = SC, F8 = SC, G8 = AN, G9 = AN, G12 = AN }
+local EMO = { B17 = SC, D4 = SC, D5 = SC, D9 = SC, D10 = SC, D16 = SC, E1 = SC, E2 = SC, E3 = SC, E8 = SC, E9 = WO, E10 = WO, E11 = WO, E12 = WO, E13 = WO, E14 = WO, E15 = WO, F1 = WO, F2 = WO, F3 = WO, F4 = WO, F5 = WO, F6 = WO, F7 = WO, F8 = WO, G1 = WO, G2 = WO, G8 = AN, G9 = AN, G12 = AN }
 local CUR_EMO = {}
 local talkers = {}
 local function faceLevel(r, lv)
@@ -216,7 +217,7 @@ local function faceLevel(r, lv)
   local base = d:GetAttribute("Face0"); if not base then base = d.Texture; d:SetAttribute("Face0", base) end
   local id = base:match("%d+")
   local e = CUR_EMO[r.Name]; local et = e and EMOFACE[id] and EMOFACE[id][e]
-  if et then d.Texture = et[lv]; return end
+  if et then d.Texture = et[lv] or base; return end
   local t = TALKFACE[id]
   d.Texture = (lv > 0 and t) and t[lv] or base
 end
@@ -641,7 +642,7 @@ end)
 shot(201, "B20 she just smiled", "home", function(t, u, d, T)
   stand(rig("Me"), hm(-3, -2.8), hm(-3, 4.4), t)
   local m = rig("Mum"); stand(m, hm(-3, 4.4), hm(-3, -2.8), t, "thoughtful_head_nod"); faceLevel(m, 1); talkers[m] = true   -- the smile face, held (not speech)
-  return close(m, u, 10, 4, 3.6, 2.8, 0.1, 1.6)
+  return close(m, u, 26, 18, 3.6, 2.8, 0.1, 1.6)
 end)
 shot(204, "B21 the bell only says what the hand tells it", "home", function(t, u, d, T)
   stand(rig("Me"), hm(-3, -2.8), hm(-3, 4.4), t)
@@ -829,7 +830,7 @@ shot(438, "E11 then at the man behind me", "belfry", function(t, u, d, T)
   local m = rig("Mum"); stand(m, MUMP, MAYP, t); head(m, 4); hold(m, P.Basket, "R"); arm(m, "R", 18, 4)
   local me, ma = rig("Me"), rig("Mayor"); stand(me, MEP, MUMP, t); stand(ma, MAYP, MUMP, t)
   local h = H(m); local cf = m.HumanoidRootPart.CFrame
-  return dolly(h - cf.LookVector * 2.2 + cf.RightVector * 1.1 + V(0, 0.3, 0), h - cf.LookVector * 1.9 + cf.RightVector * 1.0 + V(0, 0.3, 0), (H(me) + H(ma)) / 2, H(ma), u), 50, 9
+  return dolly(h - cf.LookVector * 3.4 + cf.RightVector * 2.0 + V(0, 0.5, 0), h - cf.LookVector * 3.1 + cf.RightVector * 1.9 + V(0, 0.5, 0), (H(me) + H(ma)) / 2, H(ma), u), 46, 9
 end)
 local function confront(t, o)
   o = o or {}
@@ -1014,7 +1015,7 @@ shot(652, "H4 I rang twelve more names", "belfryDawn", function(t, u, d, T)
   swing(t, 16); local me = rig("Me"); ringer(me, 3, t)
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t); arm(m, "L", 100, 10)
   kidsRing(t, { still = true })
-  return dolly(p3(pol(40, 8.0), 55.4), p3(pol(44, 7.8), 55.0), H(me) + V(0, -0.6, 0), H(me) + V(0, -0.6, 0), u), 60, 5
+  return dolly(V(6008, 57.5, -27.6), V(6007.6, 57.2, -28.1), V(6000, 50.6, -36), V(6000, 50.4, -36.4), u), 66, 11
 end)
 shot(661, "H5 Pell was waiting when Tam walked out", "square", function(t, u, d, T)
   door(1); crowd(t, { skip = { T3 = true, T7 = true, T8 = true } })
