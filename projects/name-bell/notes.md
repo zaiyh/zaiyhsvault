@@ -27,3 +27,6 @@ Decisions so far (newest last).
 
 - 2026-12-12 (zaiyh): voice-over APPROVED as the original ElevenLabs take, no pitch change. A +0.4 semitone shift to match Old Souls sounded terrible (phase-vocoder artifacts), so never pitch-shift a narration. voice_compare.py showed the pitch and speed already match Old Souls.
 - Mix: mix_audio.py --bed-db 2 --bed-tilt 6 --duck-db 3 --tail 2.03, Fallen Down, sounds.json (18 cues, new CC0 bell_big/bells_peal/door_creak/key_lock/footsteps_stairs/town_crowd).
+
+- 2026-12-12 v1 rendered: out/Name Bell v1.mp4 (master, 233 MB) + (phone) 28 MB HEVC. Frames out/nb_frames -> post_frames -> public/blender/namebell; captions oldsouls; mix public/audio/namebell.wav. Reviewer agent (2 rounds) fixed: faces vs beats (Me scared in tense beats, Mum worried talk faces rbxassetid 90865500692994/97185580807302), rope over faces, B17/G10/G16/H3/H4/H8 reframes. QA left 9 stair-foot frames the reviewer judged not visible.
+- Lesson: run the reviewer on the mids framing sheet BEFORE any full recording (zaiyh: 'too many failed attempts'); each full recording costs ~25 min.
