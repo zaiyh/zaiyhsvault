@@ -1,4 +1,4 @@
-"""Fast 1080x1920 recording through Studio's own Video Record (lab/roblox-studio-know-how.md "Recording above the
+﻿"""Fast 1080x1920 recording through Studio's own Video Record (lab/roblox-studio-know-how.md "Recording above the
 monitor's size"). Studio records its render, not the screen, so a portrait device on Actual Resolution gives full-size
 frames on a 1080p monitor in one pass (~0.4 s a frame instead of ~3 s for studio_rec.py --tiles).
 
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
 from studio_rec import STUDIO, push, polish
 
-HOLD, SEG, WARM = 0.2, 60, 1.5   # hold per pose, poses per batch, settle time after each cut
+HOLD, SEG, WARM = 0.1, 60, 1.5   # hold per pose (0.1 proven exact on 174 frames incl. fast motion, 2026-12-12; was 0.2), poses per batch, settle after a cut
 FF = os.path.join(os.path.dirname(__file__), "..", "..", "node_modules", "@remotion", "compositor-win32-x64-msvc")
 VID = os.path.expandvars(r"%USERPROFILE%\Videos\Roblox")
 DEVICE = "Video 1080x1920"
@@ -86,8 +86,11 @@ def main():
     ap.add_argument("shots"); ap.add_argument("out")
     ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int, default=None)
     ap.add_argument("--frames", default=None); ap.add_argument("--check", default=None)
+    ap.add_argument("--hold", type=float, default=None, help="seconds each pose is held (default HOLD)")
     ap.add_argument("--resync", default=None, help="a vrec_sync.json: extract again from its recording, no Studio")
     a = ap.parse_args()
+    global HOLD
+    if a.hold: HOLD = a.hold
     os.makedirs(a.out, exist_ok=True)
     if a.resync:
         d = json.load(open(a.resync)); video, batches, t0 = d["video"], d["batches"], time.time()
@@ -99,7 +102,7 @@ def main():
         if not rest: break
 
 
-MAXF = 2100   # ~11 min of recording at 0.31 s a frame
+MAXF = 2500   # ~12.5 min of recording at 0.24 s a frame plus cuts and flashes
 
 
 def record(a, frames=None):
@@ -194,10 +197,16 @@ def extract(a, video, batches, t0):
         want += [(e + (ts + HOLD / 2) * (s1 - e) / c1, i) for i, ts in b]
     want.sort()
     # pass 2: the video frame nearest each pose's mid-hold
-    errs, got = [], 0
+    from concurrent.futures import ThreadPoolExecutor
+    errs, got, busy = [], 0, []
+    pool = ThreadPoolExecutor(6)   # polish is OpenCV, which lets threads run in parallel: one thread took 0.36 s a frame
 
-    def save(i, fr):   # saved as found: a whole video's frames held in memory would need ~17 GB
+    def save(i, fr):   # saved as found (at most 24 waiting): a whole video's frames in memory would need ~17 GB
         nonlocal got; got += 1
+        busy.append(pool.submit(save1, i, fr))
+        while len(busy) > 24: busy.pop(0).result()
+
+    def save1(i, fr):
         im = Image.fromarray(fr)
         if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
         im = polish(im); im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
@@ -214,7 +223,9 @@ def extract(a, video, batches, t0):
         prev = (t, fr)
         if j >= len(want): break
     while j < len(want): save(want[j][1], prev[1]); j += 1
-    os.remove(video)                                         # the vault keeps the frames, not the raw recording
+    for f in busy: f.result()
+    pool.shutdown()
+    os.remove(video)                                        # the vault keeps the frames, not the raw recording
     if errs:
         errs.sort(); off = [e for e in errs if e[2] != 0]
         print("check vs reference: median diff %.1f, worst %s; %d of %d frames closer to a neighbour: %s"
