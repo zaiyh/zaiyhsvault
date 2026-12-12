@@ -124,3 +124,9 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - The lake is gone (dry dip).
   - **Paving:** Pavement (198,192,178) is under the city and on the plateau top; below y 50 it is Sandstone, so the plateau edge reads as a bluff.
   - **Studio quirk:** distant terrain can keep its old colours in captures. Check materials by raycast, not by a far shot.
+- 2026-12-11, zaiyh: fix the city floor ("most of it is dirt"), add big walls around the city and the robot, and add metal blimps in the sky.
+  - **Floor:** everything within 420 of the spire, outside the plateau and the crater (r64), is levelled to a flat Concrete basin at y 10. The road rides a concrete causeway down from the plateau, the plateau sides are concrete, and the 348 outer towers are re-seated on the floor.
+    - Pavement in this place is overridden by "Flagstone MV" (dark), so city floors must use Concrete (colour 206,204,198).
+  - **Walls:** citywall.py builds city_wall (60 x 56, battered, buttresses, lit seam), city_wall_tower (round bastion), city_wall_gate (20 x 36 opening) and city_airship (112-long metal blimp), all in library/city.
+    - workspace.Set_CityWalls is a ring at r432 around the spire: 37 segments plus 37 bastions, with the gate where the road crosses (angle 2.61 rad). Concrete is filled under the ring.
+  - **Airships:** workspace.Set_Airships holds 6 blimps at 210-400 up, scale 0.9-1.6. They are static for now and can be moved at filming.
