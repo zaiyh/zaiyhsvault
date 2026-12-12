@@ -219,3 +219,5 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   frame's cast (30% grey-world), with no warm shift. Throne room exp 0.85. Check a one-frame-per-shot sheet before recording.
 - Legacy accessories (no attachment, `AttachmentPoint` + HeadWeld) can sit low on scaled heads: raise HeadWeld.C0
   (Chief's WizardBeard +0.32).
+
+- Floating hair (Sky Drill v2): the Chief's catalog WizardBeard is a beard+hair-band mesh that hovered off his bald head; nudging its HeadWeld only moved the gap. Fixed by swapping to a face-attachment beard (catalog 103970674901498) seated on FaceFrontAttachment and scaled by head size. Check hair from the side in a lineup, not just by attachment offsets: a seated accessory can still float if the mesh itself is shaped for another head.

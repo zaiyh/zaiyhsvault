@@ -769,7 +769,7 @@ shot(50.49, "D3 the chief screamed", "quake", function(t, u, d, T)
   if (p - v2(420, 2017)).Magnitude < 0.1 then clip(c, "yelling", t) end
   arm(c, "R", 120, 30); arm(c, "L", 115, 30); mouth(c, 2)
   local cf = look(V(419.6, 3.4, p.Y - 6.2 + u * 0.4), V(420.6, 6.2, p.Y), 4)
-  return shake(cf, T, 0.8), 58, 6
+  return shake(cf, T, 0.8), 58, 6, { exposure = -0.7 } -- a lamp just behind him burnt his face white
 end)
 -- drill shaft: the head lies face-up and climbs; the camera rides above it
 local function dRise(T) return math.max(0, (T - 52.41)) * 26 end
