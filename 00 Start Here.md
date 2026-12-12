@@ -24,7 +24,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[lab/lessons|Lessons]]: what to do differently. **Read before every stage.** It overrides the skill.
 
 ## Right now
-- In progress: [[Vault/Videos#Nobody Goes Above Ground|Nobody Goes Above Ground]] (sky-drill): v2 rendered 2026-12-12 (out/Sky Drill v2.mp4), waiting for zaiyh's notes. Next: test a 0.1 s hold in studio_vrec.py for faster renders (promised to zaiyh); after Sky Drill, build the QA reviewer agent. Start with [[projects/sky-drill/HANDOFF|its handoff]].
+- In progress: [[Vault/Videos#Nobody Goes Above Ground|Nobody Goes Above Ground]] (sky-drill): v3 rendered 2026-12-12 (out/Sky Drill v3.mp4: motion blur + smoothing via scripts/roblox/post_frames.py, new opening, corded drill, robots on clear ground, heroes standing on the head, Welcome To My Mind from 76.7 s), waiting for zaiyh. After Sky Drill, build the QA reviewer agent. Start with [[projects/sky-drill/HANDOFF|its handoff]].
 - Test ready: [[Vault/Roblox Studio Test|Roblox Studio Test]], building a city with Claude + the Roblox Studio MCP.
 - Last finished: Don't Outshine The Royals (royals), approved 2026-12-11.
 

@@ -162,3 +162,9 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 - v2 rendered 2026-12-12: out/Sky Drill v2.mp4 (171 MB) + (phone) 26 MB. Frames: studio_vrec.py (one 14-min recording for 0-2699 re-extracted with --resync, plus 2700-2801), sync checked against the tiled reference frames. Captions captionStyle oldsouls. Place saved (version 132).
 
 - v3 notes from zaiyh (2026-12-12): (1) the worn drill pendant sat half inside Riko's chest when first shown (B3a); fixed by using the corded bit in every shot with Riko, turning only in C11. (2) The opening looked at nothing: A1 now opens on Riko staring up as dust falls, then tilts to the ceiling crack. (3) Still grainy next to Old Souls: new scripts/roblox/post_frames.py adds optical-flow motion blur (within shots, 180-degree shutter) and edge-preserving texture smoothing. Frames: public/blender/skydrill3raw -> skydrill3.
+
+## v3 (2026-12-12)
+- Rendered out/Sky Drill v3.mp4 (phone copy 26 MB). zaiyh approved test clips first: 10 s opening, robots, Big Bro on the head.
+- Fixes: walkers pace inside clear ground (SetRigs WalkSpan), soldiers march on flat grass, all Humanoid name tags off, onHead() raycasts the steel under each foot (headTop() was 3.2 studs up).
+- Pipeline trap: never set ErrorActionPreference Stop around npx in PowerShell 5.1 (node's stderr becomes fatal).
+
