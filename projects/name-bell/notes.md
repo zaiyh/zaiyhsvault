@@ -3,7 +3,7 @@
 Decisions so far (newest last).
 
 - 2026-12-12 (zaiyh): picked title 1 of 10, "Your Name Rings At Ten". Music: "Fallen Down"
-  (`..\..\undertale-fallen_down_but_more_comforting.wav`, the Sky Drill track). Licence still to confirm before the final mix.
+  (`..\..\undertale-fallen_down_but_more_comforting.wav`, the Sky Drill track). zaiyh: no licence check needed ("my videos are on YouTube just fine").
 - 2026-12-12 (zaiyh): "every story needs to be 10 out of 10" and "add more human nature": script rebuilt on the Old Souls
   script's technique (plain honest narrator, real dialogue, every detail planted and paid, reveal worked out in plain logic,
   fragments only at peaks, a human villain motive, repeated lines that change meaning). No whimsical lists, no nickname gag.

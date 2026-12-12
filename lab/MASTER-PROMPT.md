@@ -33,7 +33,7 @@ f. Helper agents (each starts from scratch, so each costs extra usage: use them 
    After the video, show me where the usage went (explain-usage) and adjust this.
    YOU are the only one who touches Studio and runs recordings, post or encodes (one Studio, one PC: two at once
    undo each other or run slower). Helpers write files only; you check their results before using or sending them.
-g. At the start, ask me in ONE message for: references, music files and their licences, and anything that must be exact
+g. At the start, ask me in ONE message for: references, music files, and anything that must be exact
    (e.g. "eyes spin like a drill"). Put the musts into the auto-checks from the first frame.
 
 HOW I WANT MY VIDEOS
@@ -54,7 +54,7 @@ HOW I WANT MY VIDEOS
 - References: when I give a reference image or clip, use it directly; don't invent your own version.
 - Text: Old Souls caption style (studied in Sky Drill), not text that just pops on and off.
 - Sound: voice on top, with music I can clearly hear ON A PHONE SPEAKER (check with a 350 Hz high-pass), stereo like Old Souls, music
-  and sound effects that fit the moment. Ask me for the licence of every music track before the final mix.
+  and sound effects that fit the moment. No need to ask me about music licences (zaiyh, 2026-12-12).
 
 HOW TO WORK WITH ME
 - Do the work and don't over-ask. Ask only for real choices (titles, a look, a reference). Answer every message I send.
