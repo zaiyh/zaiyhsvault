@@ -221,3 +221,5 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   (Chief's WizardBeard +0.32).
 
 - Floating hair (Sky Drill v2): the Chief's catalog WizardBeard is a beard+hair-band mesh that hovered off his bald head; nudging its HeadWeld only moved the gap. Fixed by swapping to a face-attachment beard (catalog 103970674901498) seated on FaceFrontAttachment and scaled by head size. Check hair from the side in a lineup, not just by attachment offsets: a seated accessory can still float if the mesh itself is shaped for another head.
+
+- Grade vs Old Souls (zaiyh side-by-side, Sky Drill v2): our look pass had drowned everything orange and blown faces white. Old Souls keeps colour near neutral with soft light. Now: bloom 0.3 at threshold 1.6, ColorCorrection tint 70% toward white and no saturation boost, polish glow 0.12, S-curve 0.18, grey-world 60%, saturation +4%. Always judge the grade in a strip next to Old Souls frames, never on its own.

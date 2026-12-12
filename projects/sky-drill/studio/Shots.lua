@@ -351,7 +351,7 @@ end
 ---------------------------------------------------------------- sets
 local SETS = {
   village = { mood = "cave", y0 = 12, floor = 2.04, exp = -1.15 }, quake = { mood = "quake", y0 = 10, floor = 2.0, exp = -0.3 }, shaft = { mood = "shaft", y0 = 10, exp = -0.2 },
-  surface = { mood = "surface", y0 = 80 }, throne = { mood = "throne", y0 = 20, exp = 0.85 }, ending = { mood = "ending", y0 = 80 },
+  surface = { mood = "surface", y0 = 80, exp = -0.5 }, throne = { mood = "throne", y0 = 20, exp = 0.85 }, ending = { mood = "ending", y0 = 80 },
 }
 local curSet
 local function useSet(name)
@@ -364,8 +364,10 @@ local function useSet(name)
   local function dim(c, k) return Color3.new(c.R * k, c.G * k, c.B * k) end
   L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)
   L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1; L.GlobalShadows = true; L.ShadowSoftness = 0.12
-  local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.8; bl.Threshold = 1.15; bl.Size = 32 end
-  local cc = L:FindFirstChildOfClass("ColorCorrectionEffect"); if cc then cc.Contrast += 0.06; cc.Saturation += 0.12 end
+  local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.3; bl.Threshold = 1.6; bl.Size = 24 end
+  -- zaiyh's side-by-side vs Old Souls: ours was drenched orange and blown out; Old Souls keeps colours near neutral
+  local cc = L:FindFirstChildOfClass("ColorCorrectionEffect")
+  if cc then cc.TintColor = cc.TintColor:Lerp(Color3.new(1, 1, 1), 0.7); cc.Saturation = math.min(cc.Saturation, 0) end
   local e = SS.HiddenSets:FindFirstChild("Set_Ending") or workspace:FindFirstChild("Set_Ending")
   if e then e.Parent = (name == "ending") and workspace or SS.HiddenSets end
 end
