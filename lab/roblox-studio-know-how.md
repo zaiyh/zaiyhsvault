@@ -243,3 +243,16 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 
 - **require() is cached per ModuleScript for the whole Studio session** (Sky Drill, 2026-12-12). Changing a module's Source does not reload it for code that requires the original instance. Always require a fresh :Clone() of any module you edit (Shots.lua does this for SetRigs). A check that clones while the real code does not will pass on code that never runs.
 
+
+## QA system (built 2026-12-12, name-bell; MASTER-PROMPT "NO-HICCUP SYSTEM")
+- `studio_vrec.py` now does it on every recording: (b) pushes QA.lua and every .lua beside Shots.lua, reads each module's
+  Source hash back from Studio and refuses to record on a mismatch, or if Shots.lua requires a pushed module without
+  `:Clone()`; (c) waits for ContentProvider's queue to empty before each frame; (a) samples every on-screen rig per frame
+  (feet gap by raycast, only for feet the camera can see; accessory seat error; face texture; leg swing; position) into
+  `<out>/qa.jsonl`, then runs `qa_check.py`, which writes `qa_report.txt` and `qa_sheet.jpg` (failures in red).
+- Shots.lua hints, set on a rig inside frame(): `QA_Walk` (walking: must travel and swing legs), `QA_Talk` (speaking: face
+  must change over the line), `QA_Air` (off the ground on purpose), `QA_Spin` on a prop (must turn 0.03-0.5 rad a frame).
+- (e) framing sheet: `studio_vrec.py Shots.lua <out> --mids 0.6` records one frame per shot through the same checks.
+- Then the reviewer agent (`.claude/agents/qa-reviewer.md`, Agent subagent_type "qa-reviewer") reads the sheet and the
+  report against the SEND CHECK and answers PASS or a fault list. Fix every fault, re-record those frames, re-check.
+- First test (Sky Drill 880-920): the feet check flagged kids hidden behind Big Bro until it learned to skip unseen feet.

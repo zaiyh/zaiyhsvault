@@ -1,4 +1,4 @@
-﻿"""Fast 1080x1920 recording through Studio's own Video Record (lab/roblox-studio-know-how.md "Recording above the
+"""Fast 1080x1920 recording through Studio's own Video Record (lab/roblox-studio-know-how.md "Recording above the
 monitor's size"). Studio records its render, not the screen, so a portrait device on Actual Resolution gives full-size
 frames on a 1080p monitor in one pass (~0.4 s a frame instead of ~3 s for studio_rec.py --tiles).
 
@@ -46,8 +46,15 @@ return 1"""
 # one batch: flash, then each pose held HOLD s; returns each pose's start, seconds after the flash went away
 BATCH = """
 local S = require(game.ServerStorage.Shots); local cam = workspace.CurrentCamera; local f = workspace.SyncFlash
+local Q = require(game.ServerStorage.QA:Clone()); local HS = game:GetService("HttpService"); local qa = {}
 local function pose(i)                         -- unrolled: the viewport is portrait already; returns the shot name
-  local info = S.frame(i); cam.CFrame = S.view.cf; cam.FieldOfView = S.view.vfov; return info:match("^%%d+ (%%S+)")
+  local A, P = workspace:FindFirstChild("Actors") or workspace, workspace:FindFirstChild("ShotProps") or workspace
+  Q.reset({ A, P })
+  local info = S.frame(i); cam.CFrame = S.view.cf; cam.FieldOfView = S.view.vfov
+  local sh = info:match("^%%d+ (%%S+)")
+  local w, q = Q.loaded()                       -- c: every image, mesh and decal in view has loaded
+  local o = Q.sample(i, A, P); o.shot = sh; o.wait = w; o.queue = q; qa[#qa + 1] = HS:JSONEncode(o)
+  return sh
 end
 local shot = pose(%d); task.wait(%f); f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(0.5)
 f.CFrame = CFrame.new(0, -5000, 0); task.wait(); local c0 = os.clock()
@@ -62,7 +69,33 @@ for _, i in {%s} do
 end
 f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(); local c1 = os.clock() - c0; task.wait(0.5)
 f.CFrame = CFrame.new(0, -5000, 0)
-return game:GetService("HttpService"):JSONEncode({ ts = ts, c1 = c1 })"""
+return HS:JSONEncode({ ts = ts, c1 = c1, qa = qa })"""
+
+
+def push_all(s, shots):
+    """b: version stamp. Pushes QA.lua and every .lua beside Shots.lua as ServerStorage modules, reads each module's
+    Source back through QA.hash, and refuses to record if one differs from the file on disk or if Shots.lua requires a
+    pushed module without :Clone() (Studio would run its cached old copy)."""
+    from qa_check import module_hash, stale_requires
+    files = {"QA": os.path.join(os.path.dirname(os.path.abspath(__file__)), "QA.lua")}
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(shots)), "*.lua")):
+        files[os.path.splitext(os.path.basename(f))[0]] = f
+    files["Shots"] = shots
+    bad = stale_requires(open(shots, encoding="utf-8-sig").read(), list(files))
+    if bad: sys.exit(f"refusing to record: Shots.lua requires {bad} without :Clone() (Studio would run its cached copy)")
+    want = {}
+    for name, f in files.items():
+        src = open(f, encoding="utf-8-sig").read(); assert "]=====]" not in src
+        s.luau('local SS=game.ServerStorage; local old=SS:FindFirstChild("%s"); if old then old:Destroy() end; '
+               'local m=Instance.new("ModuleScript"); m.Name="%s"; m.Source=[=====[' % (name, name) + src + ']=====]; m.Parent=SS; return "ok"')
+        want[name] = module_hash(src)
+    got = json.loads(s.luau('local Q = require(game.ServerStorage.QA:Clone()); local o = {}; for _, n in {%s} do '
+                            'o[n] = Q.hash(game.ServerStorage[n].Source) end; return game:GetService("HttpService"):JSONEncode(o)'
+                            % ",".join('"%s"' % n for n in files)))
+    off = [n for n in files if got.get(n) != want[n]]
+    if off: sys.exit(f"refusing to record: Studio's {off} do not match the files on disk")
+    print("version stamp", want, flush=True)
+    return want
 
 
 def plugin(s, on):
@@ -88,6 +121,7 @@ def main():
     ap.add_argument("--frames", default=None); ap.add_argument("--check", default=None)
     ap.add_argument("--hold", type=float, default=None, help="seconds each pose is held (default HOLD)")
     ap.add_argument("--resync", default=None, help="a vrec_sync.json: extract again from its recording, no Studio")
+    ap.add_argument("--mids", type=float, default=None, help="framing sheet: one frame per shot, at this fraction of it")
     a = ap.parse_args()
     global HOLD
     if a.hold: HOLD = a.hold
@@ -100,6 +134,7 @@ def main():
         video, batches, t0, rest = record(a, rest)
         extract(a, video, batches, t0)
         if not rest: break
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "qa_check.py"), a.out])
 
 
 MAXF = 2500   # ~12.5 min of recording at 0.24 s a frame plus cuts and flashes
@@ -109,8 +144,11 @@ def record(a, frames=None):
     s = Studio(studio_id=STUDIO)
     batches, before = [], set(glob.glob(os.path.join(VID, "*.mp4")))
     try:
-        push(s, a.shots)
+        stamp = push_all(s, a.shots)
+        with open(os.path.join(a.out, "qa.jsonl"), "a", encoding="utf-8") as fq: fq.write(json.dumps({"hashes": stamp}) + "\n")
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
+        if frames is None and a.mids is not None:   # e: framing sheet, one still per shot
+            frames = sorted({int(x) for x in s.luau("return require(game.ServerStorage.Shots).mids(%f)" % a.mids).split(",")})
         if frames is None: frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n)))
         frames, rest = frames[:MAXF], frames[MAXF:]
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
@@ -122,6 +160,8 @@ def record(a, frames=None):
             seg = frames[k:k + SEG]
             r = json.loads(s.luau(BATCH % (seg[0], WARM, ",".join(map(str, seg)), WARM, HOLD)))
             batches.append((list(zip(seg, r["ts"])), r["c1"]))
+            # QA samples (the first is the warm-up pose before the flash, also seg[0])
+            with open(os.path.join(a.out, "qa.jsonl"), "a", encoding="utf-8") as fq: fq.write("\n".join(r["qa"][1:]) + "\n")
             print(f"{k + len(seg)}/{len(frames)} posed, {(time.time() - t0) / (k + len(seg)):.2f} s/frame", flush=True)
         time.sleep(2.5); plugin(s, False); rec = False   # 0.5 s cut off the closing flash: the recording lags
     finally:
