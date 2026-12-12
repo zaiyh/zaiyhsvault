@@ -170,3 +170,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 
 - v3b: zaiyh wanted both music tracks louder: remixed with --bed-db 5 (was 10) and swapped the audio into v3 with ffmpeg -c:v copy (no re-render). out/Sky Drill v3b.mp4.
 
+- v3c: zaiyh: 'see how the audio is separated' in Old Souls. Measured: Old Souls is stereo, voice centred, music wide (side 14.5 dB under mid while speaking); ours was mono. mix_audio.py now writes stereo: voice + effects centred, music keeps its own width. v3c side/mid -15.0 dB. Voice over bed: Old Souls ~5 dB, ours ~6 dB.
+

@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Nobody Goes Above Ground (`sky-drill`) | v3 rendered 2026-12-12, waiting for zaiyh | out/Sky Drill v3b.mp4 (phone copy: out/Sky Drill v3b (phone).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
+| Nobody Goes Above Ground (`sky-drill`) | v3 rendered 2026-12-12, waiting for zaiyh | out/Sky Drill v3c.mp4 (phone copy: out/Sky Drill v3c (phone).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
 | Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | â€“ | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
 | Liars Turn Blue Here (`liars-blue`) | finished, approved 2026-12-09 | 64.8 | [[projects/liars-blue/notes\|notes]], [[projects/liars-blue/beats\|beats]], [[lab/reports/liars-blue\|report]] |
 | gnomes (`gnomes`) | done | 69.0 | [[projects/gnomes/notes\|notes]], [[projects/gnomes/beats\|beats]], [[projects/gnomes/revision\|revision]], [[lab/reports/gnomes\|report]] |

@@ -1,4 +1,4 @@
-"""Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
+﻿"""Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
 
 usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--sfx-dir sfx]
 
@@ -22,21 +22,25 @@ ap.add_argument("--music2-at", type=float, default=0.0)
 ap.add_argument("--tail", type=float, default=0.0, help="seconds after the last word, matching the story's endHoldFrames / 30: the music plays on under the hold and fades out (0 = hard stop)")
 a = ap.parse_args()
 
-def load(path):
-    raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+def load(path, ch=1):
+    raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", str(ch), "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    return x if ch == 1 else x.reshape(-1, ch)
+# The mix is STEREO (zaiyh, 2026-12-12, from Old Souls): voice and effects in the centre, music kept in its own stereo
+# width, so the two sit apart instead of on top of each other. bed is (n, 2); C() lifts a per-sample gain to both channels.
+C = lambda g: np.asarray(g, np.float32)[:, None]
 
 end = json.load(open(a.words, encoding="utf-8"))["speech_end"] + a.lead + a.tail
 n = int(end * SR)
 voice = np.pad(load(a.narration), (int(round(a.lead * SR)), 0))[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:
-    bed = np.resize(load(a.music), n)
+    m1 = load(a.music, 2); bed = m1[np.arange(n) % len(m1)]
     if a.music2:   # each track at the same loudness, so the change is the music, not the level
-        i0, x = int(a.music2_at * SR), int(1.0 * SR); m2 = load(a.music2)[: max(0, n - i0)]
+        i0, x = int(a.music2_at * SR), int(1.0 * SR); m2 = load(a.music2, 2)[: max(0, n - i0)]
         rms0 = lambda y: float(np.sqrt((y[np.abs(y) > 1e-4] ** 2).mean() + 1e-12))
         bed = bed / rms0(bed[:i0]); m2 = m2 / rms0(m2)
         fade = np.ones(n, np.float32); fade[i0:] = 0; fade[max(0, i0 - x):i0] = np.linspace(1, 0, min(x, i0))
-        bed *= fade; bed[i0:i0 + len(m2)] += m2 * np.minimum(1, np.arange(len(m2)) / (0.15 * SR))
+        bed *= C(fade); bed[i0:i0 + len(m2)] += m2 * C(np.minimum(1, np.arange(len(m2)) / (0.15 * SR)))
 else:
     t = np.arange(n) / SR; bed = np.zeros(n, np.float32)
     chords = [(146.83, 220.0, 293.66, 349.23), (130.81, 196.0, 261.63, 329.63), (116.54, 174.61, 233.08, 293.66), (130.81, 196.0, 246.94, 329.63)]
@@ -44,11 +48,11 @@ else:
         env = np.clip(1 - np.abs(((t / 5.0 - ci + 0.5) % len(chords)) - 0.5), 0, 1) ** 1.5  # slow cross-fades, no beat
         for f in ch:
             bed += env * (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t + 0.3) + 0.15 * np.sin(2 * np.pi * 3 * f * t))
-    bed *= 1 + 0.05 * np.sin(2 * np.pi * 0.2 * t)
+    bed *= 1 + 0.05 * np.sin(2 * np.pi * 0.2 * t); bed = np.stack([bed, bed], 1)
 rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
 voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
 bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
-bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start; the END is a hard stop on purpose
+bed[: int(0.05 * SR)] *= C(np.linspace(0, 1, int(0.05 * SR)))   # no click at the start; the END is a hard stop on purpose
 
 def hit():
     d = int(0.45 * SR); t = np.arange(d) / SR
@@ -71,7 +75,7 @@ if a.sounds:   # "bed" events: from t the music goes to `level` dB (-99 = off) o
     for s in sorted((s for s in json.load(open(a.sounds, encoding="utf-8")) if s["type"] == "bed"), key=lambda s: s["t"]):
         i0 = min(n, int(s["t"] * SR)); tgt = 0.0 if s["level"] <= -90 else 10 ** (s["level"] / 20); f = max(1, int(s.get("fade", 0.02) * SR))
         env[i0:] = tgt; r = env[i0:i0 + f]; r[:] = np.linspace(cur, tgt, f)[: len(r)]; cur = tgt
-    bed *= env
+    bed *= C(env)
 if a.sounds:
     import os
     make = {"hit": hit, "whoosh": whoosh}; files = {}
@@ -98,21 +102,21 @@ if a.sounds:
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
         if s.get("duck"):                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
             d = len(w); r = min(d // 2, int(0.08 * SR)); dip = np.full(d, 10 ** (-abs(s["duck"]) / 20), np.float32)
-            dip[:r] = np.linspace(1, dip[0], r); dip[-r:] = np.linspace(dip[0], 1, r); bed[i0:i0 + d] *= dip
+            dip[:r] = np.linspace(1, dip[0], r); dip[-r:] = np.linspace(dip[0], 1, r); bed[i0:i0 + d] *= C(dip[: len(bed) - i0])
 def limit(x, ceiling, smooth=0.03):
     """Smooth look-ahead limiter: turns the level down around a peak instead of bending the wave (which crackles).
     Gain is worked out per 1 ms block: hold the lowest needed gain over 2*smooth, then average over smooth, so the dip
     is already complete when the peak arrives and eases back up over ~smooth seconds."""
     B = SR // 1000; m = -(-len(x) // B)
-    pk = np.pad(np.abs(x), (0, m * B - len(x))).reshape(m, B).max(1)
+    pk = np.pad(np.abs(x) if x.ndim == 1 else np.abs(x).max(1), (0, m * B - len(x))).reshape(m, B).max(1)   # stereo: the louder channel
     need = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
     W = max(1, int(smooth * 1000)); held = np.lib.stride_tricks.sliding_window_view(np.pad(need, (W, W), constant_values=1.0), 2 * W + 1).min(1)
     cs = np.cumsum(np.pad(held, (W // 2 + 1, W // 2), constant_values=1.0)); avg = (cs[W:] - cs[:-W]) / W
     g = np.interp(np.arange(len(x)) / B, np.arange(m) + 0.5, avg[:m]).astype(np.float32)
-    return x * np.minimum(g, 1.0)
+    g = np.minimum(g, 1.0); return x * (g if x.ndim == 1 else g[:, None])
 
 if a.tail > 0:                                        # the music plays on under the end hold and fades to nothing
-    k = int(a.tail * SR); bed[n - k:] *= np.linspace(1, 0, k) ** 1.5
+    k = int(a.tail * SR); bed[n - k:] *= C(np.linspace(1, 0, k) ** 1.5)
 fx = limit(fx, 0.45)                                  # loud or stacked effects are turned down, not squashed into distortion
 # effects dip 6 dB while the voice speaks (zaiyh, 2026-12-10: a crash buried "touched it, it"): fast in (20 ms), slow out
 # (150 ms), so hits still land full in the gaps between words but never cover one
@@ -126,10 +130,10 @@ fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
 gb = np.empty(m_, np.float32); cur = 1.0
 for i, v in enumerate(act):
     tgt = 0.56 if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
-bed *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb).astype(np.float32)
-mix = voice + bed + fx
+bed *= C(np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb))
+mix = C(voice) + bed + C(fx)
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling
 with wave.open(a.out, "wb") as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")
