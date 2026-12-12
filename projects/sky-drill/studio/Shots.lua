@@ -856,11 +856,11 @@ shot(60.07, "E2 yelled so loud", "surface", function(t, u, d, T)
   local k = ease(u); local hp = H(b)
   return look(lerp(hp + V(-2, -1.5, -6), hp + V(-60, 40, -120), k), lerp(hp, hp + V(0, -4, 0), k), lerp(-10, 0, k)), lerp(52, 64, k), lerp(6, 120, k)
 end)
-local function soldiersMarch(t, from, to, sp)
+local function soldiersMarch(t, from, to, sp, w)
   local dir = (to - from).Unit; local side = Vector2.new(-dir.Y, dir.X)
   for i = 1, 6 do
     local row, col = math.floor((i - 1) / 2), (i - 1) % 2
-    local o = side * (col * 3 - 1.5) - dir * (row * 3.2)
+    local o = side * (col - 0.5) * (w or 3) - dir * (row * 3.2)
     walk(rig("Soldier" .. i), from + o, to + o, t, { speed = sp or 3.8, y0 = 80 })
   end
 end
@@ -874,7 +874,7 @@ end)
 shot(62.92, "E4a they dragged us", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
   local from, to = v2(2052, 12), v2(2100, -8)
-  soldiersMarch(t, from + Vector2.new(4, -2), to + Vector2.new(4, -2), 4)
+  soldiersMarch(t, from + Vector2.new(-3.6, 1.5), to + Vector2.new(-3.6, 1.5), 4, 4.5) -- right behind the two: never through them, never between them and the lens
   local r, b = rig("Riko"), rig("BigBro")
   local p = walk(r, from + Vector2.new(-1, 1.5), to + Vector2.new(-1, 1.5), t, { speed = 4, y0 = 80 })
   walk(b, from + Vector2.new(0.5, -1.5), to + Vector2.new(0.5, -1.5), t, { speed = 4, y0 = 80 })
