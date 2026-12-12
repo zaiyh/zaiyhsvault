@@ -514,7 +514,8 @@ shot(0.00, "A1 never seen the sky", "village", function(t, u, d, T)
   local h = H(r); local k = smooth(clamp((t - 0.9) / 1.3))
   local pos = (h + V(0.7, -0.5, -4.6) + V(0, 0.15, 0.4) * t):Lerp(h + V(0.8, -0.2, -2.2), k)   -- slow push while he stares
   local look = (h + V(0, -0.35, 0)):Lerp(V(199.8, 22, 1994), k)
-  return CFrame.lookAt(pos, look), lerp(46, 62, k), lerp(4.4, 18, k), { noclip = true }
+  -- zaiyh: "super lighted" on his face (a village lamp right on him); darker on the face, normal once on the ceiling
+  return CFrame.lookAt(pos, look), lerp(46, 62, k), lerp(4.4, 18, k), { noclip = true, exposure = lerp(-1.1, 0, k) }
 end)
 shot(2.20, "A2 everyone underground", "village", function(t, u, d, T)
   villageLife(t + 2)
