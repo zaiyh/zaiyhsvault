@@ -110,3 +110,9 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - under-body: (32,32,36)
   - Mid-grey reads tan under the warm surface sun, so keep the metals cool and dark.
   - Each make() prints its bbox centre to the build log; Studio uses those numbers as OFF so the piece pivots on its body part.
+- 2026-12-11: zaiyh asked for a high-tech town and castle, and sent ref_city.jpg (a dense white high-rise grid around a central tower with a saucer and dome). The city follows it:
+  - **Pieces:** scripts/blender/props/citykit.py builds library/city: city_tower_a (slender, 80), b (broad, 40), c (stepped, 94), d (round, 70), e (podium, 26) and city_spire (172 tall, saucer 92 across).
+  - **In Studio:** workspace.Set_City holds the spire where the castle stood (2322,62,-59), 60 towers on the plateau grid, and about 360 lower blocks spreading 370 studs out over the hills (forest cleared under them, terrain paved).
+    - Kept clear: the main avenue, a plaza ring around the spire, the road, the crater clearing and the lake.
+  - **Moved out:** the medieval town pieces are in HiddenSets.Set_Town_Medieval, and the castle exterior is in HiddenSets.Set_Palace. The throne room is unchanged.
+  - **Not yet themed:** LampPosts, benches and the cobbles are still from the medieval town.
