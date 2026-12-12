@@ -98,16 +98,19 @@ def main():
         vp = s.luau(SETUP); assert vp.replace(" ", "") == "1080,1920", f"viewport {vp}"
         s.call("open_plugin", {"plugin_id": "ViewSelector", "item_id": "Toggle", "plugin_type": "Feature",
                                "data_model": "Standalone", "open": False})   # the view cube is recorded otherwise
-        t0 = time.time(); plugin(s, True); time.sleep(1.5)
+        t0 = time.time(); plugin(s, True); rec = True; time.sleep(1.5)
         for k in range(0, len(frames), SEG):
             seg = frames[k:k + SEG]
             r = json.loads(s.luau(BATCH % (seg[0], WARM, ",".join(map(str, seg)), WARM, HOLD)))
             batches.append((list(zip(seg, r["ts"])), r["c1"]))
             print(f"{k + len(seg)}/{len(frames)} posed, {(time.time() - t0) / (k + len(seg)):.2f} s/frame", flush=True)
-        time.sleep(0.5); plugin(s, False)
+        time.sleep(0.5); plugin(s, False); rec = False
     finally:
-        try: plugin(s, False)
-        except Exception: pass
+        # the action is a toggle whatever "open" says: a second press starts a new recording (it did, and that
+        # 0.3 MB file was read instead of the real one)
+        if "rec" in locals() and rec:
+            try: plugin(s, False)
+            except Exception: pass
         try: s.luau("require(game.ServerStorage.Shots).finish(); return 1"); s.luau(RESTORE)
         except Exception: pass
         s.call("open_plugin", {"plugin_id": "ViewSelector", "item_id": "Toggle", "plugin_type": "Feature",
@@ -119,7 +122,9 @@ def main():
         time.sleep(1)
     else:
         sys.exit("no recording appeared in " + VID)
-    video = new[-1]; print("recording", video, flush=True)
+    video = max(new, key=os.path.getsize); print("recording", video, flush=True)
+    # the pose timings, so a failed extraction can be redone from the same recording (python -c, by hand)
+    json.dump({"video": video, "batches": batches}, open(os.path.join(a.out, "vrec_sync.json"), "w"))
     # pass 1: white runs (start, end); each batch is bracketed by two: its times are stretched to fit between them,
     # since the recording's clock and Studio's os.clock() drift ~1% apart
     runs, start, last = [], None, 0
