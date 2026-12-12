@@ -152,3 +152,22 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   - s = Torso.Size.Y/2, so it works at any ScaleTo.
 - **Animations in Edit mode:** Animator:StepAnimations(0) poses rigs. Suit pieces held on by WeldConstraint (unanchored, massless) follow the limbs.
 - Studio gets minimized while zaiyh uses the PC, and captures then come back empty. Restore it from the taskbar, never with open_application.
+
+## Script capture of a whole video (Sky Drill, 2026-12-11)
+- `scripts/roblox/studio_rec.py <Shots.lua> <out>` drives StudioMCP.exe over stdio (`studio_mcp.py`): pushes the shot module,
+  then per frame `require(Shots).frame(i)` + screen_capture, about 0.65 s a frame. `rec_mids.ps1` makes a one-frame-per-shot
+  review sheet: always review a sheet (and Old Souls framing) before the full record.
+- 9:16 from a landscape viewport: roll the camera 90 deg, set FOV from the frame's horizontal FOV, rotate the capture +90 (not -90).
+- Edit mode does not move Part1 when a joint changes: place every part from the HRP through its joints yourself (`solve` in
+  Shots.lua). Re-read the joints every frame (SetRigs.clip swaps them), and use only joints whose two parts are in that rig.
+- Cloned avatars keep accessory welds to the rig they came from (here City.People): one solve then drags the other rig's
+  parts across the map. Re-point every weld whose part is outside its own rig; weld legacy hats (no attachments) to Head with
+  C0 = (0, 0.5*scale, 0), C1 = AttachmentPoint.
+- An anchored root still creeps a little each frame in Edit: pin the King's HRP every frame or he ends up lying on the throne.
+- Camera-in-geometry fix: ray from the aim point back to the lens; if it hits something the lens-to-aim ray does not, the lens is
+  inside it: move in front. Skip it where props sit between lens and subject on purpose (throne arms), and park extras whose
+  root is in the near 60% of the lens path.
+- Place a camera from the subject's own facing (`sub`/`subPush`: yaw, distance, height), not world offsets: world offsets broke
+  every time a rig faced the other way.
+- `ensureProps` only builds when ShotProps is missing: delete the folder after changing a prop's build code.
+- PowerShell `Set-Content -Encoding utf8` writes a BOM, which Luau rejects: read module files with utf-8-sig.
