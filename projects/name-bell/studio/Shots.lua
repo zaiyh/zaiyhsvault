@@ -629,7 +629,7 @@ shot(171, "B17 my dad was rung Miner", "home", function(t, u, d, T)
   return dolly(V(6303.6, 6.6, 4.6), V(6305.8, 6.9, 3.4), V(6312, 7.0, 1.6), V(6312, 7.0, 1.6), u, ease5), 52, 6
 end)
 shot(176, "B18 down the mountain, never came back", "dawn", function(t, u, d, T)
-  for k, n in { "T3", "T4", "T5" } do walk(rig(n), sq(24 + k * 3, -56 - k * 2), sq(8, -220), t + k * 0.3, { speed = 3 }) end
+  for k, n in { "T3", "T4", "T5" } do walk(rig(n), sq(24 + k * 3, -56 - k * 2), sq(8, -220), t + k * 0.3, { speed = 3, dy = -0.12 }) end
   return dolly(V(6040, 5, -44), V(6038, 5.6, -50), V(6006, 26, -250), V(6006, 30, -250), u), 60, 20
 end)
 shot(191, "B19 how the bell knows our names", "home", function(t, u, d, T)
@@ -745,7 +745,7 @@ shot(335, "D10 the bell wasn't picking anything", "home", function(t, u, d, T)
   return dolly(V(6296, 4.4, -1.2), V(6295.5, 4.6, -2.4), V(6294, 5.9, -8.5), V(6294, 5.9, -8.5), u), 50, 5
 end)
 shot(340, "D11 Mum was", "night", function(t, u, d, T)
-  local m = rig("Mum"); walk(m, sq(-6, 6), sq(-0.6, -14), t); arm(m, "R", 14, 4); hold(m, P.Basket, "R")
+  local m = rig("Mum"); walk(m, sq(-6, 6), sq(-0.6, -14), t, { dy = -0.1 }); arm(m, "R", 14, 4); hold(m, P.Basket, "R")
   return dolly(V(5992, 2.2, 14), V(5993, 2.4, 11), V(6000, 10, -30), V(6000, 12, -30), u), 58, 12
 end)
 shot(342, "D12 I ran to the one person", "night", function(t, u, d, T)
@@ -1017,7 +1017,7 @@ shot(652, "H4 I rang twelve more names", "belfryDawn", function(t, u, d, T)
 end)
 shot(661, "H5 Pell was waiting when Tam walked out", "square", function(t, u, d, T)
   door(1); crowd(t, { skip = { T3 = true, T7 = true, T8 = true } })
-  local tam = rig("Tam"); walk(tam, sq(0, -26.4), sq(0, -21.4), t, { speed = 3 })
+  local tam = rig("Tam"); walk(tam, sq(0, -26.4), sq(0, -21.4), t, { speed = 3, dy = -0.12 })
   local p = rig("Pell"); stand(p, sq(0.4, -18.6), sq(0, -26), t); local o = smooth(t / 1.2); arm(p, "R", 60 * o, -30 * o); arm(p, "L", 60 * o, -30 * o)
   return dolly(V(6002.6, 6.4, -12.4), V(6002.2, 6.2, -13.4), V(6000, 4, -24), V(6000, 4, -24), u), 52, 6
 end)

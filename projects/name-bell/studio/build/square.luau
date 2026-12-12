@@ -170,6 +170,7 @@ basket.WorldPivot = CF(at(TX - 5.6, TZ + 2.6, BY))
 for k = 1, 5 do
   local x, z = rng:NextNumber(-6, 6), rng:NextNumber(-6, 6)
   if math.abs(x) + math.abs(z) > 5 then
+    if math.sqrt(x * x + z * z) < 8.6 then x, z = math.sign(x) * 6.6, math.sign(z) * 6.6 end   -- corners only: the ringers stand at 6-7.3
     P(B, "Candle", V(0.3, 0.6, 0.3), CF(at(TX + x, TZ + z, BY + 0.5)), C(236, 226, 200), M.SmoothPlastic)
     local f = P(B, "Flame", V(0.18, 0.3, 0.18), CF(at(TX + x, TZ + z, BY + 0.95)), C(255, 190, 90), M.Neon)
     local l = Instance.new("PointLight"); l.Color = C(255, 200, 120); l.Range = 9; l.Brightness = 1.2; l.Shadows = false; l.Parent = f
