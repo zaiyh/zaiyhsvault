@@ -507,8 +507,14 @@ local function hideQuakeFace(t) R.metalFace(QF(), { eyes = 0, rise = 300, t = t 
 
 -- 1. HOOK ------------------------------------------------------------------
 shot(0.00, "A1 never seen the sky", "village", function(t, u, d, T)
+  -- zaiyh: the old opening was a bare ceiling ("looking at nothing"). Open on Riko staring up as dust falls on him,
+  -- hold his face ~0.9 s, then tilt up past him to the ceiling he's looking at.
   villageLife(t); crackAt(T)
-  return dolly(V(202.5, 2.6, 2003.5), V(201.4, 4.2, 2000.5), V(199.5, 18, 1994), V(200, 26, 1993), u, ease, -5, 0), 64, 6, { noclip = true }
+  local r = rig("Riko"); put(r, 199.5, 1999.5, 199.5, 1993); clip(r, "breathing_idle", t); head(r, 28)
+  local h = H(r); local k = smooth(clamp((t - 0.9) / 1.3))
+  local pos = (h + V(0.7, -0.5, -4.6) + V(0, 0.15, 0.4) * t):Lerp(h + V(0.8, -0.2, -2.2), k)   -- slow push while he stares
+  local look = (h + V(0, -0.35, 0)):Lerp(V(199.8, 22, 1994), k)
+  return CFrame.lookAt(pos, look), lerp(46, 62, k), lerp(4.4, 18, k), { noclip = true }
 end)
 shot(2.20, "A2 everyone underground", "village", function(t, u, d, T)
   villageLife(t + 2)
@@ -1141,8 +1147,9 @@ function M.frame(i)
   for _, r in A:GetChildren() do if not used[r] then park(r) else solve(r) end end
   if s.set == "throne" then solve(workspace.King) end
   if s.set == "surface" or s.set == "ending" then for _, r in workspace.Town_Robots:GetChildren() do solve(r) end end
-  local cd = rig("Riko"):FindFirstChild("CoreDrill"); if cd then cd.Handle.Transparency = 0 end
-  if SPIN then P.DrillBit:PivotTo(bitCF(rig("Riko"))); hangBit(rig("Riko")) end
+  -- the corded bit in every shot with Riko (zaiyh: the worn pendant sat half inside his chest in B3a); it only turns in C11
+  local rk = rig("Riko")
+  if used[rk] or SPIN then used[P.DrillBit] = true; P.DrillBit:PivotTo(bitCF(rk)); hangBit(rk) end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   -- never film from inside a wall or crate: if something solid sits between the subject and the lens, move in front of it
   if not o.noclip and s.set ~= "throne" then
