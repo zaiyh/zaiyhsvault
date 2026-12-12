@@ -1,4 +1,4 @@
--- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
+﻿-- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
 -- frame(i) poses the world for global frame i (30 fps) and sets the camera; the recorder then captures.
 -- Camera is rolled 90 deg so the 9:16 frame uses the viewport's long side (post rotates it back).
 -- Old Souls grammar (lab/camera-old-souls.md): every shot moves, ease-out pushes with a pan, low/high angles,
@@ -492,8 +492,14 @@ end
 local function king(t, mode, nod)
   local k = workspace.King
   -- pin the root every frame: it creeps a little per frame in Edit and ends up lying back on the throne
-  k.HumanoidRootPart.CFrame = CFrame.lookAt(V(2000, 12.7, 951.2), V(2000, 12.7, 952.2))
+  -- zaiyh: his legs came up at his head and sank into the throne. The Mixamo sitting clip folds R6's one-piece legs up
+  -- (rolled ~180 deg), so the clip only drives arms and head here: torso upright, both legs 30 deg below level (this
+  -- rig's legs rest pointing forward, so Angles(0,0,-a) on Right Hip swings them down), thighs resting on the cushion
+  -- (y 8.25) at its front edge. Checked by raycasting the leg corners against the throne: nothing passes through.
+  k.HumanoidRootPart.CFrame = CFrame.lookAt(V(2000, 11.25, 952.8), V(2000, 11.25, 953.8))
   R.clip(k, mode or "sitting_idle", t)
+  k.HumanoidRootPart.RootJoint.Transform = CFrame.identity
+  k.Torso["Right Hip"].Transform = CFrame.Angles(0, 0, -rad(30)); k.Torso["Left Hip"].Transform = CFrame.Angles(0, 0, rad(30))
   local n = k.Torso:FindFirstChild("Neck"); local rc = n:GetAttribute("RestC0") or n.C0; n:SetAttribute("RestC0", rc)
   n.C0 = rc * CFrame.Angles(-rad(nod or 0), 0, 0); n.Transform = CFrame.identity
 end
@@ -1058,7 +1064,16 @@ end
 -- zaiyh (2026-12-12): show the city, then slowly rise above the clouds, where he pulls the clouds open and shows himself.
 -- WF = the watcher's face centre when revealed; WN = the way the face looks (down at the crater where the heroes stand).
 local WF, WN = V(2147, 506, -649), V(-0.183, -0.582, 0.792)
-local function sky(T, fold, reveal) R.ending(endSet(), { reveal = reveal or 0, fold = fold, t = T - 83.5 }); if not reveal then hideWatcher() end end
+-- space: shots that look up at him clear the haze, so the space behind him is black, not navy "sky" (zaiyh); the
+-- ground shots keep the mood's own haze (read once, kept as attributes)
+local function sky(T, fold, reveal, space)
+  R.ending(endSet(), { reveal = reveal or 0, fold = fold, t = T - 83.5 }); if not reveal then hideWatcher() end
+  local a = Lighting:FindFirstChildOfClass("Atmosphere")
+  if a then
+    if not a:GetAttribute("D0") then a:SetAttribute("D0", a.Density); a:SetAttribute("H0", a.Haze) end
+    a.Density = space and 0.02 or a:GetAttribute("D0"); a.Haze = space and 0 or a:GetAttribute("H0")
+  end
+end
 shot(83.50, "G0 outside", "ending", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 0)
   endingHeroes(t)
@@ -1076,13 +1091,15 @@ shot(86.06, "G1b folding open", "ending", function(t, u, d, T)
   surfaceWorld(T)
   -- the clouds fold apart; from "pulling them open" (87.2) he slides down into the gap
   local rv = nil -- (not `cond and nil or x`: that is always x)
-  if T >= 87.2 then rv = 0.45 + 0.4 * smooth((T - 87.2) / 1.04) end
-  sky(T, 0.2 + 0.8 * smooth(t / d), rv)
+  -- zaiyh: he popped in half-way down. Now he starts just above the frame (reveal -0.15 = 368 studs up) and eases down
+  -- into the gap over the last 1.8 s of the shot, slowing as he settles (from far above, all the motion fell in 0.3 s)
+  if T >= 86.44 then local u2 = clamp((T - 86.44) / 1.8); rv = lerp(-0.15, 0.85, 1 - (1 - u2) ^ 2.2) end
+  sky(T, 0.2 + 0.8 * smooth(t / d), rv, true)
   local k = smooth(u)
   return look(WF + WN * lerp(700, 620, k) + V(12, 0, 0), WF + V(0, 40 * (1 - k), 0), lerp(4, -3, k)), 60, 620, { noclip = true }
 end)
 shot(88.24, "G2a behind the sky", "ending", function(t, u, d, T)
-  surfaceWorld(T); sky(T, 1, 0.85 + 0.15 * smooth(t / 0.8))
+  surfaceWorld(T); sky(T, 1, 0.85 + 0.15 * smooth(t / 0.8), true)
   return look(WF + WN * lerp(600, 500, ease(u)) + V(-10, 0, 0), WF, lerp(-3, 2, u)), 58, 500, { noclip = true }
 end)
 shot(89.50, "G2r their faces", "ending", function(t, u, d, T)
@@ -1112,7 +1129,7 @@ shot(90.30, "G2b looking down", "ending", function(t, u, d, T)
   return dolly(low(mid - dir * 6.5 + side * 1.8 + V(0, 0.8, 0)), low(mid - dir * 5.5 + side * 1.4 + V(0, 1.1, 0)), lerp(mid, WF, 0.9), WF, u, smooth, -4, -2), 66, 600, { noclip = true }
 end)
 shot(91.00, "G2c at us", "ending", function(t, u, d, T)
-  surfaceWorld(T); sky(T, 1, 1)
+  surfaceWorld(T); sky(T, 1, 1, true)
   return look(WF + WN * lerp(520, 400, smooth(u)), WF, 0), 54, 450, { noclip = true }
 end)
 M.END = 93.4

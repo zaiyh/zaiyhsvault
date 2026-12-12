@@ -120,6 +120,12 @@ function M.ending(set, s)
   if sw then
     local b = base(sw)
     sw:PivotTo(b + Vector3.new(0, 320 * (1 - (s.reveal or 1)), 0) + Vector3.new(0, 3 * math.sin(t * 0.8), 0))
+    -- spiral eyes (zaiyh: like the king's, but all white, spinning): each eye model sits at its Rel offset from the
+    -- watcher's pivot, turned about its own axis by time, so any frame poses alone
+    local se = sw:FindFirstChild("SpiralEyes")
+    if se then for _, e in se:GetChildren() do
+      local rel = e:GetAttribute("Rel"); if rel then e:PivotTo(sw:GetPivot() * rel * CFrame.Angles(0, 0, -2.4 * t)) end
+    end end
     local rim = sw:FindFirstChild("rim")
     if rim then rim.Color = Color3.new(1, 1, 1):Lerp(Color3.fromRGB(170, 225, 255), 0.5 + 0.5 * math.sin(t * 2)) end
   end
