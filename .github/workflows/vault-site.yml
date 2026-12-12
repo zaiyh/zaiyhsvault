@@ -1,0 +1,50 @@
+# Builds the vault website (Quartz) and puts it on GitHub Pages every time the vault changes.
+# Site: https://zaiyh.github.io/zaiyhsvault/   Build script: site/build.sh
+name: Vault website
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.md", "**.png", "**.jpg", "**.jpeg", "**.webp", "**.gif", "**.svg", "site/**", ".github/workflows/vault-site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: v4
+          path: .quartz
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: .quartz
+      - run: site/build.sh "$GITHUB_WORKSPACE/.quartz"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

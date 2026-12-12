@@ -29,5 +29,6 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - Last finished: Don't Outshine The Royals (royals), approved 2026-12-11.
 
 ## How this vault is kept
+- Website: https://zaiyh.github.io/zaiyhsvault/ (Quartz). It rebuilds by itself on every push to main ([[site/README|how it works]]).
 - Hub notes live in `Vault/`. Facts live in one place only: the hubs link to `lab/`, `projects/` and `skills/` instead of copying them.
 - After each video: update its row in [[Vault/Videos|Videos]], add lessons to [[lab/lessons|Lessons]], and update "Right now" above.

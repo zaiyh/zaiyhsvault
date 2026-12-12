@@ -27,3 +27,6 @@ public/blender/
 .trash/
 
 assets/mixamo/_incoming/
+
+# Vault website build (site/build.sh)
+.quartz/
