@@ -141,3 +141,14 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   Raycasts against terrain filled in the same script may miss: fill in one call and measure in the next.
 - Sets away from other terrain need rock terrain around them (FillBlock rock, then hollow it with Air), or the sky shows through the gaps.
 - Lighting is global: one ModuleScript (ServerStorage.SetMoods) holds a mood per set; apply it before recording.
+
+## Found 2026-12-11 (Sky Drill prep)
+- **Terrain snaps to 4-stud voxels.** A thin FillBlock or an Air cut smaller than 4 studs barely changes the surface. Use blocks at least 4 wide, on the 4-grid.
+  - Paving over existing ground can raise it by up to 2. After any terrain pass, re-seat characters and props by raycast.
+- **Walls instead of terrain cliffs:** clean edges come from Part walls (retaining walls, ramp side walls, pit rings), with the terrain beyond them flattened. Never leave a raw terrain slope in a city.
+- **R6 seated legs:** Mixamo sitting_idle leaves R6 legs hanging. Pose the hips on C0:
+  - Right Hip: `CFrame.new(s,-s,0) * fromMatrix(0, (0,0,-1),(0,1,0),(1,0,0)) * Angles(0,0,+90°)`
+  - Left Hip: `CFrame.new(-s,-s,0) * fromMatrix(0, (0,0,1),(0,1,0),(-1,0,0)) * Angles(0,0,-90°)`
+  - s = Torso.Size.Y/2, so it works at any ScaleTo.
+- **Animations in Edit mode:** Animator:StepAnimations(0) poses rigs. Suit pieces held on by WeldConstraint (unanchored, massless) follow the limbs.
+- Studio gets minimized while zaiyh uses the PC, and captures then come back empty. Restore it from the taskbar, never with open_application.

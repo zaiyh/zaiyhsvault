@@ -136,3 +136,15 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - **glass ('window'):** blue, teal, bronze, smoky, green or sky.
     - **frame ('steel'):** steel, gunmetal, brass, dark or white.
   - The spire, walls and street props keep their own colours.
+- 2026-12-11, zaiyh: "do it": prep before filming.
+  - **Crater / plateau:** workspace.Set_PlateauWall replaces the lumpy terrain cliffs.
+    - It holds a white retaining wall round the plateau (127 bays, gap for the road) and white walls along both sides of the road ramp down to the floor.
+    - The crater is a clean round pit (wall r48, neon trim) in the concrete floor. Its sand floor is at about -2, with the head clear of it.
+  - **Plateau floor:** it sits at y 60, because the earlier paving rose 2 (voxel rounding). Robots, lamps, benches and planters were re-seated onto it.
+  - **Rigs:** ServerStorage.SetRigs (copy in projects/sky-drill/studio/SetRigs.lua) poses everything as a pure function of t from each model's BasePivot attribute. M.reset(root) puts things back after recording.
+    - robots(folder, t): role clips from ReplicatedStorage.MixamoR6. Walkers move 3.6/s, and the welded suits follow the animation.
+    - metalFace(m, {eyes, rise, shake, t}): the eyes flicker on.
+    - airships(folder, t, speed): drift and bob.
+    - ending(set, {reveal, fold, t}): the clouds drift the wrong way and fold open into a ring around the SkyWatcher, which descends.
+    - clip(rig, name, t): any MixamoR6 clip.
+  - **King:** seated on the throne, facing +Z. sitting_idle covers the arms. The legs are code-posed via hip C0 (rest C0 position (+-s, -s, 0), s = Torso.Size.Y/2 = 2.1 at his ScaleTo 2.1; rotate Z +90 right / -90 left). He is lifted 0.9 so his legs rest on the cushion (Seated attribute).
