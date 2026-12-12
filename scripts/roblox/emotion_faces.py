@@ -103,10 +103,65 @@ def make(a, emo):
     return [np.array(closed)] + opened
 
 
+def dread(a):
+    """Mind scrambled by something too big to understand (zaiyh: 'a higher dimensional being ... people's minds kind of
+    scramble'): pinprick pupils pointing different ways, mismatched brows (one shot up, one knotted), a shaking wavy
+    open mouth and a sweat drop. Same image at rest and talking: nobody says a word in this beat."""
+    a = a.copy()
+    lab, eyes, brows, mouth = parts(a)
+    ink = (0, 0, 0)
+    ring = max(8, int(min(e[1][2] for e in eyes) * 0.075))
+    pupils = [c for c in (cc for cc in [(i, st, cen) for i, st, cen in _comps(a)])
+              if any(e[1][0] < c[2][0] < e[1][0] + e[1][2] and e[1][1] < c[2][1] < e[1][1] + e[1][3] for e in eyes)
+              and c[1][2] < a.shape[1] * 0.08]
+    clear(a, lab, brows); clear(a, lab, mouth, 9)
+    for _, st, _ in pupils:                               # pupils sit on the white: paint white over them
+        x, y, w, h = st[:4]; a[y - 3:y + h + 3, x - 3:x + w + 3, :3] = 255
+    big = Image.fromarray(a).resize((a.shape[1] * K, a.shape[0] * K), Image.LANCZOS)
+    d = ImageDraw.Draw(big)
+    S = lambda p: (p[0] * K, p[1] * K)
+    def dot(p, rad):
+        d.ellipse([(p[0] - rad) * K, (p[1] - rad) * K, (p[0] + rad) * K, (p[1] + rad) * K], fill=(*ink, 255))
+    def stroke(pts, wd):
+        d.line([S(p) for p in pts], fill=(*ink, 255), width=int(wd * K), joint="curve")
+        for p in (pts[0], pts[-1]): dot(p, wd / 2)
+    (_, s0, _), (_, s1, _) = eyes
+    L = (s0[0] + s0[2] / 2, s0[1] + s0[3] / 2, max(s0[2], s0[3]) / 2)
+    R = (s1[0] + s1[2] / 2, s1[1] + s1[3] / 2, max(s1[2], s1[3]) / 2)
+    # scrambled gaze: tiny pupils, the left one drifting up-out, the right one down-in
+    dot((L[0] - L[2] * 0.35, L[1] - L[2] * 0.28), ring * 0.55)
+    dot((R[0] - R[2] * 0.22, R[1] + R[2] * 0.3), ring * 0.55)
+    # brows: left shot way up and arched, right knotted low and crooked (puzzled)
+    u = np.linspace(0, 1, 30)
+    stroke([(L[0] - L[2] * 0.95 + L[2] * 1.8 * t, L[1] - L[2] * (1.45 + 0.35 * (1 - (2 * t - 1) ** 2))) for t in u], ring * 1.3)
+    stroke([(R[0] - R[2] * 0.9, R[1] - R[2] * 1.05), (R[0] - R[2] * 0.1, R[1] - R[2] * 1.3), (R[0] + R[2] * 0.85, R[1] - R[2] * 1.12)], ring * 1.3)
+    # mouth: a small shaking open mouth, its edges a zig-zag wobble
+    xs = [c[1][0] for c in mouth] + [c[1][0] + c[1][2] for c in mouth]
+    ys = [c[1][1] for c in mouth] + [c[1][1] + c[1][3] for c in mouth]
+    W = max(xs) - min(xs); cx = (max(xs) + min(xs)) / 2; cy = (max(ys) + min(ys)) / 2
+    n = 9; w = W * 0.62; hgt = W * 0.16
+    top = [(cx - w / 2 + w * i / n, cy - hgt / 2 + (ring * 0.6 if i % 2 else -ring * 0.2)) for i in range(n + 1)]
+    bot = [(cx + w / 2 - w * i / n, cy + hgt / 2 + (ring * 0.6 if i % 2 else -ring * 0.2)) for i in range(n + 1)]
+    d.polygon([S(p) for p in top + bot], fill=(52, 10, 16, 255))
+    stroke(top + bot + top[:1], ring * 1.0)
+    # sweat drop at the left temple
+    sx, sy, sr = L[0] - L[2] * 1.25, L[1] - L[2] * 0.2, L[2] * 0.22
+    drop = [(sx + sr * np.sin(t) * (1 - np.cos(t)) * 0.9, sy - sr * 1.6 * np.cos(t)) for t in np.linspace(0, 2 * np.pi, 40)]
+    d.polygon([S(p) for p in drop], fill=(180, 225, 255, 255))
+    d.line([S(p) for p in drop + drop[:1]], fill=(*ink, 255), width=int(ring * 0.6 * K))
+    out = np.array(big.resize((a.shape[1], a.shape[0]), Image.LANCZOS))
+    return [out, out, out]
+
+
+def _comps(a):
+    dark = ((a[..., :3].mean(2) < 160) & (a[..., 3] > 40)).astype(np.uint8)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(dark, 8)
+    return [(i, st[i], cen[i]) for i in range(1, n) if st[i][4] > 20]
+
 if __name__ == "__main__":
     src, pre, emo = sys.argv[1], sys.argv[2], sys.argv[3]
-    assert emo in ("angry", "scared"), "emotions: angry, scared"
+    assert emo in ("angry", "scared", "dread"), "emotions: angry, scared, dread"
     a = np.array(Image.open(src).convert("RGBA"))
-    for lv, im in enumerate(make(a, emo)):
+    for lv, im in enumerate(dread(a) if emo == "dread" else make(a, emo)):
         Image.fromarray(im).save(f"{pre}_{emo}_{lv}.png")
     print("wrote", pre, emo)

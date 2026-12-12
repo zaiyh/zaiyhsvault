@@ -230,3 +230,5 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 
 - Emotions (zaiyh 2026-12-12: 'they're getting captured, why are they making smiley faces?'): every face carries its beat. scripts/roblox/emotion_faces.py redraws a round-eyed line face as angry (glaring lids, brows down at the inner end, scowl) or scared (worried brows, wide eyes, mouth open), each with rest/mid/wide mouths for talking. In Shots.lua the EMO table maps shot code -> {rig = emotion}, and faceLevel swaps to EMOFACE for it. Default grins only on happy beats.
 - Camera: never put the lens below the floor or near the feet tilted up at the sky; characters read as hanging in the air. G2b is now over the shoulder.
+
+- Dread face (zaiyh: a higher-dimensional being scrambles the mind): emotion_faces.py 'dread' gives pinprick pupils pointing different ways, mismatched brows (one shot up, one knotted), a chattering zig-zag mouth and a sweat drop. A reaction needs a shot that SHOWS the faces. Upturned faces are framed from along their gaze (above and in front, the watcher's point of view), with arms posed below the faces.

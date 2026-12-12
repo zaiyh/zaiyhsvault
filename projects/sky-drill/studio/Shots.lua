@@ -174,17 +174,21 @@ local EMOFACE = {
   ["106784400879270"] = {
     angry = { [0] = "rbxassetid://107000160899895", "rbxassetid://99268887600753", "rbxassetid://137618460317307" },
     scared = { [0] = "rbxassetid://114090384636853", "rbxassetid://114090384636853", "rbxassetid://106148593261634" },
+    -- the face in the sky: a higher-dimensional thing scrambles the mind (zaiyh) - pinprick pupils, mismatched brows
+    dread = { [0] = "rbxassetid://140246532705010", "rbxassetid://140246532705010", "rbxassetid://140246532705010" },
   },
 }
 -- shot code -> { rig name -> emotion }; shots not listed keep each face as it is
 local A_ = { Riko = "angry", BigBro = "angry" }
 local S_ = { Riko = "scared", BigBro = "scared" }
+local D_ = { Riko = "dread", BigBro = "dread" }
 local EMO = {
   C1 = S_, C2 = S_, C3 = S_, C4 = S_, C5 = S_, C10 = S_,               -- the quake, the face in the rock
   E3 = A_, E4a = A_, E4b = A_, E5 = A_,                                -- soldiers, dragged to the king
   F1a = A_, F1b = A_, F1c = A_, F2 = A_, F3a = A_, F3b = A_, F4 = A_, F6 = A_, -- buried on purpose: the confrontation
   F8 = S_, F9 = S_,                                                    -- "something worse than me"
-  G0 = A_, G1a = A_, G1b = A_, G2a = A_, G2b = A_, G2c = S_,           -- still captive; the last beat is fear
+  G0 = A_, G1a = A_,                                                   -- still captive
+  G1b = D_, G2a = D_, G2r = D_, G2b = D_, G2c = D_,                    -- the face appears: minds scramble
 }
 local CUR_EMO = {}
 -- the King's face is painted into his head accessory's texture
@@ -1032,7 +1036,20 @@ shot(88.24, "G2a behind the sky", "ending", function(t, u, d, T)
   surfaceWorld(T); sky(T, 1, 0.85 + 0.15 * smooth(t / 0.8))
   return look(WF + WN * lerp(600, 500, ease(u)) + V(-10, 0, 0), WF, lerp(-3, 2, u)), 58, 500, { noclip = true }
 end)
-shot(89.50, "G2b looking down", "ending", function(t, u, d, T)
+shot(89.50, "G2r their faces", "ending", function(t, u, d, T)
+  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 1, 1)
+  local h, r, b, w = endingHeroes(t)
+  -- the reaction: both faces staring up past the lens as their minds scramble (zaiyh). Slow push in, a faint tremble.
+  local mid = (H(r) + H(b)) / 2
+  -- from where it hangs: down along their upturned gaze, so both faces fill the frame (raised arms sit below them)
+  -- frozen: arms hang a little out from the body, nothing raised across the faces
+  for _, x in { r, b } do arm(x, "L", 8, 14); arm(x, "R", 8, -14) end
+  local hl = (r.Head.CFrame.LookVector + b.Head.CFrame.LookVector).Unit
+  local c = lerp(H(r), H(b), 0.62) + V(0, -0.1, 0)
+  local cf = dolly(c + hl * 8.5, c + hl * 7, c, c, u, smooth, 0, 0)
+  return shake(cf, T, 0.15), 44, 7.5
+end)
+shot(90.30, "G2b looking down", "ending", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 1, 1)
   local h, r, b, w = endingHeroes(t)
   local mid = (H(r) + H(b)) / 2
