@@ -25,12 +25,66 @@ def post(raw):
 
 ROT = int(os.environ.get("REC_ROT", "90"))
 
+# --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
+# The frame's camera is pitched to a few angles about its own centre (pure rotation, so the tiles stitch exactly) and
+# each final pixel's ray is looked up in the tile nearest its pitch. Tile focal = SS x the final focal (SS >= 1: the
+# tiles are a little sharper than the output, never stretched).
+import numpy as np, cv2, math
+OW, OH, SS = 1080, 1920, 1.05
+_maps = {}
+
+def tile_plan(vfov, W, H):
+    """pitches (deg), tile vertical fov (deg) and remap tables for a frame of vertical fov `vfov` (deg)."""
+    key = (round(vfov, 2), W, H)
+    if key in _maps: return _maps[key]
+    f = (OH / 2) / math.tan(math.radians(vfov) / 2); ft = f * SS
+    a = math.atan((H / 2) / ft)                                   # tile half-angle (vertical)
+    assert (W / 2) / ft > (OW / 2) / f * 1.06, "viewport too narrow for the frame width"
+    half = math.radians(vfov) / 2
+    n = max(1, math.ceil(2 * half / (2 * a * 0.86)))
+    pitches = [0.0] if n == 1 else list(np.linspace(-(half - a * 0.86), half - a * 0.86, n))
+    u, v = np.meshgrid(np.arange(OW) + 0.5 - OW / 2, np.arange(OH) + 0.5 - OH / 2)
+    x, y, z = u / f, -v / f, -np.ones_like(u)                      # camera space: looks down -Z, +Y up
+    phi = np.arctan2(y, np.sqrt(x * x + z * z))
+    pick = np.argmin(np.abs(phi[..., None] - np.array(pitches)[None, None, :]), axis=2)
+    mx = np.zeros((OH, OW), np.float32); my = np.zeros((OH, OW), np.float32)
+    for k, p in enumerate(pitches):                                # ray into tile k: rotate by -p about X
+        c, s = math.cos(-p), math.sin(-p)
+        yk, zk = y * c - z * s, y * s + z * c
+        m = pick == k
+        mx[m] = (W / 2 + ft * x[m] / -zk[m]) + k * W              # tiles sit side by side in one strip
+        my[m] = H / 2 - ft * yk[m] / -zk[m]
+    plan = ([math.degrees(p) for p in pitches], math.degrees(2 * a), mx, my)
+    _maps[key] = plan
+    return plan
+
+def capture_tiled(s, W, H):
+    vfov = float(s.luau("return require(game.ServerStorage.Shots).view.vfov"))
+    pitches, tfov, mx, my = tile_plan(vfov, W, H)
+    tiles = []
+    for p in pitches:
+        s.luau(f"return require(game.ServerStorage.Shots).tile({p:.5f}, {tfov:.5f})")
+        im = cv2.imdecode(np.frombuffer(s.capture(), np.uint8), cv2.IMREAD_COLOR)
+        assert im.shape[:2] == (H, W), f"viewport changed size: {im.shape}"
+        tiles.append(im)
+    out = cv2.remap(np.hstack(tiles), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    return Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB))
+
+def _selfcheck():
+    # the frame pixel straight down each tile's axis lands on that tile's centre
+    vf = 60; p, _, mx, my = tile_plan(vf, 1452, 645); f = (OH / 2) / math.tan(math.radians(vf) / 2)
+    for k, pk in enumerate(p):
+        row = int(OH / 2 - f * math.tan(math.radians(pk)))
+        assert abs(my[row, OW // 2] - 645 / 2) < 2 and abs(mx[row, OW // 2] - k * 1452 - 726) < 2, (k, my[row, OW // 2], mx[row, OW // 2])
+_selfcheck()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("shots"); ap.add_argument("out")
     ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int, default=None)
     ap.add_argument("--step", type=int, default=1); ap.add_argument("--frames", default=None)
     ap.add_argument("--sheet", default=None); ap.add_argument("--push-only", action="store_true"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--tiles", action="store_true", help="native-resolution frames stitched from pitched tiles (about 3x slower)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     s = Studio(studio_id=STUDIO)
@@ -40,7 +94,9 @@ def main():
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
         frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n), a.step))
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
-        s.luau(f"return require(game.ServerStorage.Shots).frame({frames[0]})"); time.sleep(0.3); s.capture()  # warm-up
+        s.luau(f"return require(game.ServerStorage.Shots).frame({frames[0]})"); time.sleep(0.3)
+        w = Image.open(io.BytesIO(s.capture())).size   # warm-up; also the viewport size for --tiles
+        global VP; VP = w
         done, t0, thumbs = 0, time.time(), []
         for i in frames:
             dst = os.path.join(a.out, f"{i:04d}.jpg")
@@ -49,7 +105,7 @@ def main():
             for tries in range(5):
                 try:
                     info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
-                    img = post(s.capture()); break
+                    img = capture_tiled(s, *VP) if a.tiles else post(s.capture()); break
                 except Exception as e:
                     print("retry", i, str(e)[:200], flush=True); time.sleep(2)
             else:

@@ -85,6 +85,12 @@ end
 local jointCache = setmetatable({}, { __mode = "k" })
 local function solve(r)
   local root = r:FindFirstChild("HumanoidRootPart"); if not root then return end
+  -- every part anchored: in Edit, writing an unanchored part's CFrame drags its whole assembly, root included
+  -- (Riko's unanchored drill pendant swung him backwards or tilted him 39 deg in v1)
+  if not r:GetAttribute("AllAnchored") then
+    for _, p in r:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end
+    r:SetAttribute("AllAnchored", true)
+  end
   local js = nil -- no cache: SetRigs.clip swaps the joint instances between frames
   if not js then
     js = {}
@@ -94,12 +100,15 @@ local function solve(r)
       if not (j.Part0:IsDescendantOf(r) and j.Part1:IsDescendantOf(r)) then continue end
       if j:IsA("JointInstance") then js[#js + 1] = j
       elseif j:IsA("WeldConstraint") and j.Part0 and j.Part1 then
-        if not j:GetAttribute("Off") then j:SetAttribute("Off", j.Part0.CFrame:ToObjectSpace(j.Part1.CFrame)) end
         js[#js + 1] = j
       end
     end
     jointCache[r] = js
   end
+  -- a WeldConstraint's offset is read fresh before anything moves: writing a part's CFrame drags its whole assembly
+  -- in Edit, so a stale cached offset made the engine swing the (anchored) root around (Riko faced backwards in v1)
+  local wo = {}
+  for _, j in js do if j:IsA("WeldConstraint") then wo[j] = j.Part0.CFrame:ToObjectSpace(j.Part1.CFrame) end end
   local done = { [root] = true }
   local changed = true
   while changed do
@@ -107,7 +116,7 @@ local function solve(r)
     for _, j in js do
       local a, b = j.Part0, j.Part1
       local off
-      if j:IsA("WeldConstraint") then off = j:GetAttribute("Off")
+      if j:IsA("WeldConstraint") then off = wo[j]
       else off = j.C0 * (j:IsA("Motor6D") and j.Transform or CFrame.identity) * j.C1:Inverse() end
       if done[a] and not done[b] then b.CFrame = a.CFrame * off; done[b] = true; changed = true
       elseif done[b] and not done[a] then a.CFrame = b.CFrame * off:Inverse(); done[a] = true; changed = true end
@@ -134,6 +143,55 @@ local function hold(r, prop, side, off)
 end
 local function park(m) m:PivotTo(CFrame.new(0, -900, 0)) end
 
+-- talking mouths ------------------------------------------------------------
+-- a card on the face (know-how "Faces"): a skin patch hides the drawn mouth, an open mouth sits on it.
+-- Only quoted lines move a mouth (narration is Riko's inner voice); shouts and laughs hold one shape.
+-- TALK: scripts/roblox/mouth_levels.py on the narration (0 shut, 1 mid, 2 wide per frame, from the voice's loudness)
+local TALK = {
+  { 889, "022110110110001100011221110110110122110110112211", "BigBro" },
+  { 1476, "1221000", "BigBro" },
+  { 1498, "2201101101100", "BigBro" },
+  { 2082, "0011221221", "BigBro" },
+  { 2112, "12211101102212110110200122110", "BigBro" },
+  { 2199, "00011011011011011010001221221221101101101", "King" },
+  { 2244, "002211101122110011012211011010211011", "BigBro" },
+  { 2386, "0011011011011012211001221112211101101101101021102211000", "King" },
+}
+local MOUTH_IMG = { [0] = "", "rbxassetid://125555576134026", "rbxassetid://115920271840473" }
+local MOUTH_AT = { BigBro = { y = 0.66, w = 0.42 }, King = { y = 0.8, w = 0.34 }, default = { y = 0.64, w = 0.38 } }
+local cards = {}
+local function mouthCard(r)
+  local h = r.Head
+  local c = h:FindFirstChild("MouthCard")
+  if not c then
+    local s = h.Size.Y
+    c = Instance.new("Part"); c.Name = "MouthCard"; c.Size = V(1.25 * s, 1.25 * s, 0.05); c.Transparency = 1
+    c.CanCollide = false; c.CastShadow = false; c.Massless = true; c.Anchored = true
+    local w = Instance.new("Weld"); w.Part0 = h; w.Part1 = c; w.C0 = CFrame.new(0, 0, -0.62 * s); w.Parent = c
+    local g = Instance.new("SurfaceGui"); g.Name = "G"; g.Face = Enum.NormalId.Front; g.PixelsPerStud = 400; g.LightInfluence = 1; g.Parent = c
+    local at = MOUTH_AT[r.Name] or MOUTH_AT.default
+    local function lab(n, img, sx, sy)
+      local l = Instance.new("ImageLabel"); l.Name = n; l.BackgroundTransparency = 1; l.Image = img; l.AnchorPoint = Vector2.new(0.5, 0.5)
+      l.Position = UDim2.fromScale(0.5, at.y); l.Size = UDim2.fromScale(sx, sy); l.Parent = g; return l
+    end
+    lab("Patch", "rbxassetid://120587629007141", at.w * 1.75, at.w * 0.9).ImageColor3 = h.Color -- wide enough to hide the drawn smile's outline
+    lab("Mouth", "", at.w, at.w * 0.5)
+    c.Parent = h
+  end
+  cards[c] = true
+  return c
+end
+local function mouth(r, lv)
+  local c = mouthCard(r)
+  c.G.Patch.Visible = lv > 0; c.G.Mouth.Visible = lv > 0; c.G.Mouth.Image = MOUTH_IMG[lv]
+end
+local function talkLevel(i, who)
+  for _, s in TALK do
+    if s[3] == who and i >= s[1] and i < s[1] + #s[2] then return tonumber(s[2]:sub(i - s[1] + 1, i - s[1] + 1)) end
+  end
+  return 0
+end
+
 -- canned motions on top of a clip -----------------------------------------
 local function dig(r, t, prop)
   local s = r:GetScale()
@@ -151,6 +209,7 @@ local function laugh(r, t)
   clip(r, "breathing_idle", t)
   local w = math.sin((t + hash(r.Name)) * 2 * math.pi * 4.5)
   bend(r, -12 + 6 * w); head(r, 14 + 6 * w); arm(r, "L", 25 + 6 * w, 10); arm(r, "R", 15, 20)
+  mouth(r, w > -0.3 and 2 or 1)
 end
 local function pointAt(r, t, upDeg)
   clip(r, "breathing_idle", t); arm(r, "R", upDeg or 90, 0); head(r, (upDeg or 90) > 120 and 20 or 0)
@@ -216,6 +275,18 @@ local function ensureProps()
   local rocks = Instance.new("Model"); rocks.Name = "Rocks"
   for i = 1, 18 do local s = 0.8 + (i * 7 % 10) / 4; rock("r" .. i, V(s, s * 0.8, s * 1.1), i).Parent = rocks end
   rocks.WorldPivot = CFrame.new(); rocks.Parent = P
+  -- the drill bit that spins in C11: a gold and teal taper, tip down, with helical ridges so the turn reads on camera
+  -- (the pendant is one mesh with its cord, so it can't turn on its own). Pivot = top of the collar, axis = pivot Y.
+  local bit = Instance.new("Model"); bit.Name = "DrillBit"
+  local gold, teal = Color3.fromRGB(214, 172, 74), Color3.fromRGB(60, 170, 160)
+  local cyl = function(n, d, h, y, c) return mk(bit, n, V(h, d, d), CFrame.new(0, y, 0) * CFrame.Angles(0, 0, rad(90)), c, Enum.Material.Metal, Enum.PartType.Cylinder) end
+  cyl("collar", 0.4, 0.1, -0.05, gold)
+  for i = 1, 6 do cyl("t" .. i, 0.36 - i * 0.05, 0.1, -0.1 - i * 0.09, i % 2 == 0 and gold or teal) end
+  for s = 0, 2 do for i = 1, 6 do
+    local a = rad(s * 120 + i * 55); local rr = (0.36 - i * 0.05) / 2
+    mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), Color3.fromRGB(245, 230, 170), Enum.Material.Metal)
+  end end
+  bit.WorldPivot = CFrame.new(); bit.Parent = P -- no PrimaryPart: the collar cylinder is turned 90 deg and made it tumble
   -- spin glow on the drill
   local glow = mk(P, "DrillGlow", V(0.5, 0.5, 0.5), CFrame.new(), Color3.fromRGB(120, 230, 255), Enum.Material.Neon, Enum.PartType.Ball)
   glow.Transparency = 0.35; local pl = Instance.new("PointLight"); pl.Color = glow.Color; pl.Range = 10; pl.Brightness = 3; pl.Parent = glow
@@ -231,7 +302,7 @@ local function ensureActors()
   if vf then for _, r in vf:GetChildren() do r.Parent = A end; vf:Destroy() end
   for i = 1, 6 do local r = SS.RobotCitizens["Robot" .. i]:Clone(); r.Name = "Soldier" .. i; r.Parent = A end
   for _, r in A:GetChildren() do
-    for _, p in r:GetDescendants() do if p:IsA("BasePart") then p.Anchored = (p.Name == "HumanoidRootPart"); p.CanCollide = false end end
+    for _, p in r:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true; p.CanCollide = false end end
     for _, m in r:GetDescendants() do if m:IsA("Motor6D") then rest(m) end end
   end
 end
@@ -331,21 +402,22 @@ local function rocksFall(c, t, spread, h, delay)
   end
   used[P.Rocks] = true
 end
+-- the bit on Riko's chest turns about its own axis, placed after the rig is solved (frame()); 14 rad/s = 0.47 rad a
+-- frame: much faster aliases to standing still (v1 spun at 40 rad/s and read as a still drill with a rolling camera)
+local SPIN
+local function spinDrill(t) SPIN = t * 14; used[P.DrillBit] = true end
+local function unspin() SPIN = nil end
+local function bitCF(r)
+  local s = r:GetScale()
+  return limbCF(r, "Torso") * CFrame.new(0, 0.25 * s, -0.56 * s) * CFrame.Angles(0, SPIN or 0, 0)
+end
+-- the bit on show, not turning; returns its middle (camera target)
+local function showBit(r) SPIN = SPIN or 0; used[P.DrillBit] = true; return bitCF(r).Position + V(0, -0.3, 0) end
 local function drillGlow(on, T)
-  local acc = rig("Riko"):FindFirstChild("CoreDrill")
-  if on > 0 and acc then
-    P.DrillGlow.CFrame = (solve(rig("Riko")) or acc.Handle.CFrame); P.DrillGlow.Size = V(1, 1, 1) * (0.6 + 0.2 * math.sin(T * 30)) * on
-    P.DrillGlow.Transparency = 0.35; P.DrillGlow.PointLight.Brightness = 4 * on; used[P.DrillGlow] = true
+  if on > 0 then
+    P.DrillGlow.CFrame = bitCF(rig("Riko")) * CFrame.new(0, -0.3, 0); P.DrillGlow.Size = V(1, 1, 1) * (0.6 + 0.2 * math.sin(T * 30)) * on
+    P.DrillGlow.Transparency = 0.88; P.DrillGlow.PointLight.Brightness = 4 * on; used[P.DrillGlow] = true -- mostly light: a solid ball hid the spin
   end
-end
-local function spinDrill(t)
-  local acc = rig("Riko"):FindFirstChild("CoreDrill"); if not acc then return end
-  local w = acc.Handle:FindFirstChild("AccessoryWeld"); if not w then return end
-  local rc = w:GetAttribute("RestC1") or w.C1; w:SetAttribute("RestC1", rc); w.C1 = rc * CFrame.Angles(0, t * 40, 0)
-end
-local function unspin()
-  local acc = rig("Riko"):FindFirstChild("CoreDrill"); local w = acc and acc.Handle:FindFirstChild("AccessoryWeld")
-  if w and w:GetAttribute("RestC1") then w.C1 = w:GetAttribute("RestC1") end
 end
 
 -- the throne room cast
@@ -476,7 +548,7 @@ end)
 shot(18.72, "B3a tiny drill", "village", function(t, u, d, T)
   villageLife(t + 18.7)
   local r = rig("Riko"); put(r, 199.5, 2000, 199.5, 1990); clip(r, "breathing_idle", t); head(r, -8)
-  local c = DP(r)
+  local c = showBit(r)
   return dolly(c + V(1.6, 0.8, -5.6), c + V(0.6, 0.4, -3.4), c + V(0, 0.4, 0), c, u, ease), 42, 2.6
 end)
 shot(20.13, "B3b found it in the dirt", "village", function(t, u, d, T)
@@ -500,7 +572,8 @@ end
 shot(22.92, "B5a everyone calls me", "village", function(t, u, d, T)
   villageLife(t + 23, { Kid1 = true, Kid2 = true, Kid4 = true })
   kidsLaugh(t)
-  return orbit(V(199.7, 4.4, 1995.4), -20, 16, 6.4, 5.6, 0.2, -0.4, u, 0, 4), 54, 6
+  -- from beside Riko onto the laughing kids (v1's orbit passed through Riko and filmed his shirt)
+  return orbit(V(199.7, 4.4, 1995.4), 28, 48, 4.8, 4.2, 0.4, 0, u, 0, 4), 54, 4.5
 end)
 shot(24.28, "B5b mole boy", "village", function(t, u, d, T)
   villageLife(t + 24.3, { Kid1 = true, Kid2 = true, Kid4 = true })
@@ -527,7 +600,7 @@ shot(25.89, "B7a not my real brother", "village", function(t, u, d, T)
 end)
 shot(27.00, "B7b loudest guy", "village", function(t, u, d, T)
   villageLife(t + 27, { Digger1 = true })
-  local b = rig("BigBro"); put(b, 204, 1996, 200, 2004, { y0 = 12 }); clip(b, "yelling", t, 0.3)
+  local b = rig("BigBro"); put(b, 204, 1996, 200, 2004, { y0 = 12 }); clip(b, "yelling", t, 0.3); mouth(b, 2)
   local h = H(b)
   return dolly(h + V(-2.2, -2.6, 6.6), h + V(-1.5, -1.8, 4.6), h + V(0, -0.3, 0), h, u, ease5, 14, 9), 50, 4.6
 end)
@@ -626,7 +699,7 @@ end)
 shot(42.41, "C7b the size of my drill", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 0, rise = 0, t = t })
   local r = rig("Riko"); put(r, 416.6, 2012, 416.6, 2004); clip(r, "breathing_idle", t); head(r, -12)
-  local c = DP(r)
+  local c = showBit(r)
   return dolly(c + V(-1.6, 0.8, -3.2), c + V(-0.5, 0.3, -2), c, c, u, ease, 6, 2), 42, 2.4
 end)
 shot(43.99, "C8 I pushed it in", "quake", function(t, u, d, T)
@@ -655,7 +728,9 @@ shot(46.20, "C11 my drill spun", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 1, rise = 0, t = t })
   local r = rig("Riko"); put(r, 416.5, 2016, 418, 2004); clip(r, "surprised", t + 0.6)
   spinDrill(t); drillGlow(1, T)
-  local cf, f = subPush(r, u, 20, 12, 5.6, 4.2, 0.3, 0.1, 1.6, 4, 8); return cf, 48, f
+  -- close on the drill itself, level camera: the drill turns, not the lens (v1 rolled the camera instead)
+  local c = bitCF(r).Position + V(0, -0.3, 0)
+  return dolly(c + V(-1.8, 0.6, -3.6), c + V(-0.9, 0.3, -2.2), c, c, u, ease), 44, 2.4
 end)
 
 -- 4. GOING UP --------------------------------------------------------------
@@ -680,7 +755,7 @@ shot(50.49, "D3 the chief screamed", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 1, rise = 1.2 * t, shake = 0.4, t = t })
   local c = rig("Chief"); local p = walk(c, v2(421, 2030), v2(420, 2017), t, { run = true, speed = 6 })
   if (p - v2(420, 2017)).Magnitude < 0.1 then clip(c, "yelling", t) end
-  arm(c, "R", 120, 30); arm(c, "L", 115, 30)
+  arm(c, "R", 120, 30); arm(c, "L", 115, 30); mouth(c, 2)
   local cf = look(V(419.6, 3.4, p.Y - 6.2 + u * 0.4), V(420.6, 6.2, p.Y), 4)
   return shake(cf, T, 0.8), 58, 6
 end)
@@ -704,9 +779,10 @@ end
 upCut(52.74, 1); upCut(53.45, 2); upCut(53.83, 3)
 shot(54.05, "D6 through rock", "shaft", function(t, u, d, T)
   R.metalFace(DF(), { eyes = 1, rise = dRise(T), shake = 0.6, t = t })
-  local f = dFace(T)
-  local cf = look(V(603, f.Y - 6, 2014), f + V(0, 30, 0), lerp(-8, 8, u))
-  return shake(cf, T, 1.6), 72, 20, { exposure = -0.6 + u * 0.6 }
+  -- a fixed lens high in the shaft, the head climbing up at it (v1 aimed at a bare, blown-out rock wall)
+  local f = dFace(T); local f0 = dFace(54.05)
+  local cf = look(f0 + V(7, 48, 7), f, lerp(-6, 6, u))
+  return shake(cf, T, 1.2 + 2 * u), 66, (f0 + V(7, 48, 7) - f).Magnitude, { exposure = -0.4, noclip = true }
 end)
 -- surface: the head bursts out of the crater pit
 local function surfaceWorld(T) R.airships(workspace.Set_Airships, T); R.robots(workspace.Town_Robots, T) end
@@ -725,7 +801,7 @@ shot(55.69, "D7 the ceiling broke", "surface", function(t, u, d, T)
 end)
 local function onHead()
   local h = headTop(); local r, b = rig("Riko"), rig("BigBro")
-  put(r, h.X - 1.5, h.Z + 0.8, h.X - 1.5, h.Z - 20, { y = h.Y - 0.3 }); put(b, h.X + 1.8, h.Z + 0.3, h.X + 1.8, h.Z - 20, { y = h.Y - 0.3 })
+  put(r, h.X - 1.5, h.Z + 0.8, h.X - 1.5, h.Z - 20, { y = h.Y }); put(b, h.X + 1.8, h.Z + 0.3, h.X + 1.8, h.Z - 20, { y = h.Y })
   return h, r, b
 end
 shot(56.64, "D8 there it was the sky", "surface", function(t, u, d, T)
@@ -733,7 +809,9 @@ shot(56.64, "D8 there it was the sky", "surface", function(t, u, d, T)
   local h, r, b = onHead()
   clip(r, "breathing_idle", t); head(r, 30 * smooth(t / 0.8)); clip(b, "breathing_idle", t + 0.5); head(b, 34 * smooth((t - 0.1) / 0.8))
   local hp = H(r); local k = smooth(u)
-  return look(hp + V(1.5, -0.6 + 3 * k, -5 + 2 * k), lerp(hp, hp + V(0, 60, -80), k), lerp(2, -4, k)), lerp(50, 64, k), 6
+  -- low in front of them, looking up at their faces with the open sky behind (v1 turned away to empty blue)
+  local mid = (hp + H(b)) / 2
+  return look(mid + V(-1.2 + 0.6 * k, -3.2 - 0.6 * k, -6 + 1.4 * k), mid + V(0, 0.6 + 1.2 * k, 0), lerp(3, -3, k)), lerp(56, 50, k), 6
 end)
 
 -- 5. THE SURFACE -------------------------------------------------------------
@@ -741,7 +819,8 @@ shot(58.20, "E1a wind", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
   local h, r, b = onHead(); clip(r, "breathing_idle", t); clip(b, "breathing_idle", t); head(r, 10, -20)
   local hp = H(r)
-  return dolly(hp + V(3.2, -0.6, -3.4), hp + V(2.5, -0.3, -2.6), hp, hp + V(0.2, 0, 0), u, ease, 6, 3), 48, 3.5
+  -- from Riko's open side: Big Bro stands 3.3 studs to his +X, where v1's camera sat inside him
+  return dolly(hp + V(-3.2, -0.6, -3.4), hp + V(-2.5, -0.3, -2.6), hp, hp + V(-0.2, 0, 0), u, ease, -6, -3), 48, 3.5
 end)
 shot(58.65, "E1b light", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
@@ -753,12 +832,13 @@ end)
 shot(59.02, "E1c grass forever", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
   local h, r, b = onHead(); clip(r, "breathing_idle", t); clip(b, "breathing_idle", t + 1)
-  return dolly(h + V(-14, -6, 30), h + V(-20, 0, 40), h + V(40, 6, -60), h + V(60, 10, -70), u, smooth, 0, 2), 62, 60
+  -- over their shoulders, rising: the two of them small against the open land (v1 filmed from below the head's top)
+  return dolly(h + V(-0.5, 4.5, 6.5), h + V(-1.5, 7.5, 9.5), h + V(4, 1, -60), h + V(6, 0, -80), u, ease, 0, 2), 62, 9
 end)
 shot(60.07, "E2 yelled so loud", "surface", function(t, u, d, T)
   surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
   local h, r, b = onHead(); clip(r, "breathing_idle", t)
-  clip(b, "yelling", t, 0.2); arm(b, "R", 150, 60); arm(b, "L", 150, 60); head(b, 18)
+  clip(b, "yelling", t, 0.2); arm(b, "R", 150, 60); arm(b, "L", 150, 60); head(b, 18); mouth(b, 2)
   local k = ease(u); local hp = H(b)
   return look(lerp(hp + V(-2, -1.5, -6), hp + V(-60, 40, -120), k), lerp(hp, hp + V(0, -4, 0), k), lerp(-10, 0, k)), lerp(52, 64, k), lerp(6, 120, k)
 end)
@@ -785,7 +865,7 @@ shot(62.92, "E4a they dragged us", "surface", function(t, u, d, T)
   local p = walk(r, from + Vector2.new(-1, 1.5), to + Vector2.new(-1, 1.5), t, { speed = 4, y0 = 80 })
   walk(b, from + Vector2.new(0.5, -1.5), to + Vector2.new(0.5, -1.5), t, { speed = 4, y0 = 80 })
   local y = r.HumanoidRootPart.Position.Y
-  return look(V(p.X + 9, y + 0.6, p.Y + 6), V(p.X - 0.5, y + 1.4, p.Y - 0.5), 3), 60, 10
+  return look(V(p.X + 9, y + 3.2, p.Y + 6), V(p.X - 0.5, y + 0.8, p.Y - 0.5), 3), 60, 10 -- above the grass tufts
 end)
 shot(64.22, "E4b king of the world", "surface", function(t, u, d, T)
   surfaceWorld(T)
@@ -799,7 +879,8 @@ end)
 -- 6. THE KING ----------------------------------------------------------------
 shot(66.16, "F1a every village", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_idle", -6)
-  return dolly(V(2004, 22, 952), V(2003, 23, 950), V(2000, 26, 943), V(2000, 25.5, 943), u, ease, 4, 2), 46, 7
+  local h = KH() -- high 3/4 looking down on him (v1 filmed the banner above the throne)
+  return dolly(h + V(4, 3, 8), h + V(3, 2.2, 6.2), h + V(0, -0.6, 0), h + V(0, -0.4, 0), u, ease, 4, 2), 46, 7.5
 end)
 shot(66.76, "F1b every tunnel", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_idle", -6)
@@ -937,12 +1018,18 @@ function M.frame(i)
   useSet(s.set)
   table.clear(used)
   for _, r in A:GetChildren() do resetJoints(r) end
+  for c in cards do c.G.Patch.Visible = false; c.G.Mouth.Visible = false end
+  SPIN = nil
   local cf, vfov, focus, o = s.fn(t, u, d, T)
   o = o or {}
+  for _, who in { "BigBro", "King" } do
+    local lv = talkLevel(i, who)
+    if lv > 0 then mouth(who == "King" and workspace.King or rig(who), lv) end
+  end
   -- extras that wander into the near half of the lens get sent home (the subject sits at the focus distance)
   local fz = focus or 10
   for _, r in A:GetChildren() do
-    local hrp = used[r] and r:FindFirstChild("HumanoidRootPart")
+    local hrp = used[r] and r.Name ~= "Riko" and r.Name ~= "BigBro" and r:FindFirstChild("HumanoidRootPart")
     if hrp then
       local rel = hrp.Position - cf.Position; local along = rel:Dot(cf.LookVector)
       if along > -1 and along < fz * 0.6 and (rel - cf.LookVector * along).Magnitude < 2.2 * r:GetScale() then used[r] = nil end
@@ -951,6 +1038,7 @@ function M.frame(i)
   for _, r in A:GetChildren() do if not used[r] then park(r) else solve(r) end end
   if s.set == "throne" then solve(workspace.King) end
   if s.set == "surface" or s.set == "ending" then for _, r in workspace.Town_Robots:GetChildren() do solve(r) end end
+  if SPIN then P.DrillBit:PivotTo(bitCF(rig("Riko"))) end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   -- never film from inside a wall or crate: if something solid sits between the subject and the lens, move in front of it
   if not o.noclip and s.set ~= "throne" then
@@ -971,11 +1059,17 @@ function M.frame(i)
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(vfov) / 2) * 9 / 16))
-  local dof = Lighting:FindFirstChildOfClass("DepthOfFieldEffect")
-  if dof then dof.Enabled = true; dof.FocusDistance = focus or 10; dof.InFocusRadius = math.max(2, (focus or 10) * 0.5); dof.FarIntensity = 0.35; dof.NearIntensity = 0.25 end
+  -- no DepthOfField or Blur in Studio: they blur near characters and kill anti-aliasing (know-how "Light")
+  for _, e in Lighting:GetChildren() do if e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect") then e.Enabled = false end end
+  M.view = { cf = cf, vfov = vfov }
   local base = require(SS.SetMoods).moods[SETS[s.set].mood].Exposure
   Lighting.ExposureCompensation = base + (SETS[s.set].exp or 0) + (o.exposure or 0)
   return string.format("%d %s %.2f", i, s.name, t)
+end
+-- tiled capture: the frame's own camera, unrolled, tilted up by p degrees, vertical FOV fov (studio_rec.py --tiles)
+function M.tile(p, fov)
+  cam.CFrame = M.view.cf * CFrame.Angles(math.rad(p), 0, 0); cam.FieldOfView = fov
+  return string.format("%.4f", M.view.vfov)
 end
 function M.finish()
   cam.CameraType = Enum.CameraType.Fixed

@@ -171,3 +171,26 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   every time a rig faced the other way.
 - `ensureProps` only builds when ShotProps is missing: delete the folder after changing a prop's build code.
 - PowerShell `Set-Content -Encoding utf8` writes a BOM, which Luau rejects: read module files with utf-8-sig.
+
+## Sky Drill v2 fixes (2026-12-12, after zaiyh's v1 notes: gliding, no mouths, fake drill spin, head-top glitches, soft picture)
+- **Animator track limit:** tracks from older module copies keep playing (about 60 at weight 1) and new ones never start, so
+  legs freeze and characters glide. Stop every track from `Animator:GetPlayingAnimationTracks()` before playing a clip, and
+  give rigs fresh Animators after a module re-push.
+- **Anchor every rig part, not only the root.** In Edit, writing an unanchored part's CFrame drags its whole assembly, root
+  included: Riko's unanchored necklace swung him backwards or tilted him 39 deg in v1. `solve()` places every part itself.
+- **Crisp 1080x1920 without upscaling:** `studio_rec.py --tiles` pitches the frame's own camera to 3-4 angles about its centre
+  (pure rotation, so tiles stitch exactly) at a tile focal of 1.05x the output's, then remaps each output pixel's ray into its
+  tile (cv2.remap Lanczos). About 2 s a frame. The old rolled capture upscaled 645 px to 1080 (1.67x) and was soft.
+- **DepthOfField and Blur stay off in Studio** (Shots.frame turns them off every frame).
+- **Talking mouths:** a MouthCard welded to the head front (C0 = (0,0,-0.62*headY)), SurfaceGui at 400 px/stud, a skin-tinted
+  soft patch (ImageColor3 = Head.Color) over the drawn mouth, then a mid or wide open mouth (assets/roblox/mouths, uploaded).
+  Per-frame levels from the narration's loudness over each quoted span: `scripts/roblox/mouth_levels.py`. Only quoted lines
+  move; shouts and laughs hold the wide mouth. Patch about 1.75x the mouth width, or the drawn smile's outline shows as a ring.
+- **Spins:** above about 0.5 rad a frame a spin aliases to standing still. A catalog pendant is one mesh with its cord, so a
+  spinning drill is a prop (DrillBit) placed on the chest after solve. A model whose PrimaryPart is a turned cylinder pivots on
+  that cylinder's axes: leave PrimaryPart empty and use WorldPivot.
+- **Accessories:** re-seat every accessory the way AddAccessory does (weld Part0 = the rig part holding the same-named
+  Attachment, C0 = that attachment, C1 = the handle's): 11 villager hairs were 0.1-0.4 studs off (sunk over eyes).
+  Check a lineup of the whole cast before recording; post-apocalyptic villagers get no modern caps (Digger3: miner's hard hat).
+- Camera traps found on the v2 review sheet: an orbit radius that passes through another actor, a camera that turns 180 deg
+  to "look at the sky" behind itself, a camera below the surface the actors stand on, grass tufts at lens height.

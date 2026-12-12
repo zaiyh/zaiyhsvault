@@ -31,7 +31,9 @@ end
 function M.clip(rig, name, t)
   local hum = rig:FindFirstChildOfClass("Humanoid")
   local want = track(hum, name)
-  for _, tr in tracks[hum] do if tr ~= want and tr.IsPlaying then tr:Stop(0) end end
+  -- stop every other track on the animator, including ones loaded by an earlier copy of this module (they blend in otherwise)
+  local an = hum:FindFirstChildOfClass("Animator")
+  for _, tr in an:GetPlayingAnimationTracks() do if tr ~= want then tr:Stop(0) end end
   if not want.IsPlaying then want:Play(0); want:AdjustSpeed(0) end
   want.TimePosition = t % want.Length
   hum:FindFirstChildOfClass("Animator"):StepAnimations(0)
