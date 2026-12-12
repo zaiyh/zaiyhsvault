@@ -30,24 +30,29 @@ ROT = int(os.environ.get("REC_ROT", "90"))
 # each final pixel's ray is looked up in the tile nearest its pitch. Tile focal = SS x the final focal (SS >= 1: the
 # tiles are a little sharper than the output, never stretched).
 import numpy as np, cv2, math
-OW, OH, SS = 1080, 1920, 1.05
+OW, OH = 1080, 1920
+# SS: supersampling. The stitch is made at SS x the output size and shrunk with area averaging, which smooths edges and
+# the stair-steps of magnified clothing textures (the "grain" next to Old Souls). Tiles render at that same focal.
+SS = float(os.environ.get("REC_SS", "1.25"))  # 1.25 keeps one tile column in a 1452 px viewport; more needs a wider one
 _maps = {}
 
 def tile_plan(vfov, W, H):
     """pitches (deg), tile vertical fov (deg) and remap tables for a frame of vertical fov `vfov` (deg)."""
     key = (round(vfov, 2), W, H)
     if key in _maps: return _maps[key]
-    f = (OH / 2) / math.tan(math.radians(vfov) / 2); ft = f * SS
+    ow, oh = round(OW * SS), round(OH * SS)                       # stitch size, shrunk to OW x OH afterwards
+    f = (oh / 2) / math.tan(math.radians(vfov) / 2); ft = f * 1.02
     a = math.atan((H / 2) / ft)                                   # tile half-angle (vertical)
-    assert (W / 2) / ft > (OW / 2) / f * 1.06, "viewport too narrow for the frame width"
+    if (W / 2) / ft < (ow / 2) / f * 1.03:                        # frame wider than one tile: shrink tile focal to fit
+        ft = (W / 2) / ((ow / 2) / f * 1.03); a = math.atan((H / 2) / ft)
     half = math.radians(vfov) / 2
-    n = max(1, math.ceil(2 * half / (2 * a * 0.86)))
-    pitches = [0.0] if n == 1 else list(np.linspace(-(half - a * 0.86), half - a * 0.86, n))
-    u, v = np.meshgrid(np.arange(OW) + 0.5 - OW / 2, np.arange(OH) + 0.5 - OH / 2)
+    n = max(1, math.ceil(2 * half / (2 * a * 0.95)))             # 5% overlap: each extra tile costs ~0.5 s a frame
+    pitches = [0.0] if n == 1 else list(np.linspace(-(half - a * 0.95), half - a * 0.95, n))
+    u, v = np.meshgrid(np.arange(ow) + 0.5 - ow / 2, np.arange(oh) + 0.5 - oh / 2)
     x, y, z = u / f, -v / f, -np.ones_like(u)                      # camera space: looks down -Z, +Y up
     phi = np.arctan2(y, np.sqrt(x * x + z * z))
     pick = np.argmin(np.abs(phi[..., None] - np.array(pitches)[None, None, :]), axis=2)
-    mx = np.zeros((OH, OW), np.float32); my = np.zeros((OH, OW), np.float32)
+    mx = np.zeros((oh, ow), np.float32); my = np.zeros((oh, ow), np.float32)
     for k, p in enumerate(pitches):                                # ray into tile k: rotate by -p about X
         c, s = math.cos(-p), math.sin(-p)
         yk, zk = y * c - z * s, y * s + z * c
@@ -68,14 +73,15 @@ def capture_tiled(s, W, H):
         assert im.shape[:2] == (H, W), f"viewport changed size: {im.shape}"
         tiles.append(im)
     out = cv2.remap(np.hstack(tiles), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    if out.shape[1] != OW: out = cv2.resize(out, (OW, OH), interpolation=cv2.INTER_AREA)
     return Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB))
 
 def _selfcheck():
     # the frame pixel straight down each tile's axis lands on that tile's centre
-    vf = 60; p, _, mx, my = tile_plan(vf, 1452, 645); f = (OH / 2) / math.tan(math.radians(vf) / 2)
+    vf = 60; p, _, mx, my = tile_plan(vf, 1452, 645); oh, ow = mx.shape; f = (oh / 2) / math.tan(math.radians(vf) / 2)
     for k, pk in enumerate(p):
-        row = int(OH / 2 - f * math.tan(math.radians(pk)))
-        assert abs(my[row, OW // 2] - 645 / 2) < 2 and abs(mx[row, OW // 2] - k * 1452 - 726) < 2, (k, my[row, OW // 2], mx[row, OW // 2])
+        row = int(oh / 2 - f * math.tan(math.radians(pk)))
+        assert abs(my[row, ow // 2] - 645 / 2) < 2 and abs(mx[row, ow // 2] - k * 1452 - 726) < 2, (k, my[row, ow // 2], mx[row, ow // 2])
 _selfcheck()
 
 def main():

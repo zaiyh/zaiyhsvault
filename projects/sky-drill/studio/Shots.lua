@@ -174,7 +174,7 @@ local function mouthCard(r)
       local l = Instance.new("ImageLabel"); l.Name = n; l.BackgroundTransparency = 1; l.Image = img; l.AnchorPoint = Vector2.new(0.5, 0.5)
       l.Position = UDim2.fromScale(0.5, at.y); l.Size = UDim2.fromScale(sx, sy); l.Parent = g; return l
     end
-    lab("Patch", "rbxassetid://120587629007141", at.w * 1.75, at.w * 0.9).ImageColor3 = h.Color -- wide enough to hide the drawn smile's outline
+    lab("Patch", "rbxassetid://120587629007141", at.w * 1.75, at.w * 0.9).ImageColor3 = h.Color:Lerp(Color3.new(0, 0, 0), 0.1) -- a touch darker: GUI light runs brighter than the head's shading; wide enough to hide the drawn smile's outline
     lab("Mouth", "", at.w, at.w * 0.5)
     c.Parent = h
   end
@@ -354,6 +354,14 @@ local function useSet(name)
   if curSet == name then return end
   curSet = name
   Moods.apply(SETS[name].mood)
+  -- richer light than the moods alone (zaiyh: "graphics weak next to Old Souls"): less flat ambient so lamps and sun shape
+  -- the faces, full environment light and reflections, soft real shadows, bloom that catches lanterns and glows
+  local L = Lighting
+  local function dim(c, k) return Color3.new(c.R * k, c.G * k, c.B * k) end
+  L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)
+  L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1; L.GlobalShadows = true; L.ShadowSoftness = 0.12
+  local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.8; bl.Threshold = 1.15; bl.Size = 32 end
+  local cc = L:FindFirstChildOfClass("ColorCorrectionEffect"); if cc then cc.Contrast += 0.06; cc.Saturation += 0.12 end
   local e = SS.HiddenSets:FindFirstChild("Set_Ending") or workspace:FindFirstChild("Set_Ending")
   if e then e.Parent = (name == "ending") and workspace or SS.HiddenSets end
 end
@@ -935,8 +943,12 @@ shot(76.85, "F7a the king looked up", "throne", function(t, u, d, T)
   local h = KH()
   return look(h + V(1.8, -1.2 + 2.5 * k, 6.4 - k), lerp(h, h + V(0, 3, -1), smooth((t - 0.5) / 1.1)), lerp(2, -4, k)), 48, 6.5
 end)
+local function hideWatcher()
+  local sw = workspace.Set_Ending:FindFirstChild("SkyWatcher"); if sw then sw:PivotTo(sw:GetPivot() + V(0, 5000, 0)) end
+end
 shot(78.52, "F7b past the clouds", "ending", function(t, u, d, T)
-  R.ending(workspace.Set_Ending, { reveal = 0, fold = 0, t = t })
+  -- only the clouds: the watcher stays hidden until the ending (zaiyh, 2026-12-12)
+  R.ending(workspace.Set_Ending, { reveal = 0, fold = 0, t = t }); hideWatcher()
   return dolly(V(2040, 40, 80), V(2040, 46, 70), V(2147, 460, -649), V(2147, 470, -649), u, smooth, 0, 3), 60, 400
 end)
 shot(79.54, "F8 something worse than me", "throne", function(t, u, d, T)
@@ -961,34 +973,49 @@ local function endingHeroes(t)
   for _, x in { r, b } do local p = x:GetPivot().Position; x:PivotTo(CFrame.lookAt(p, V(w.X, p.Y, w.Z))); head(x, 40) end
   return h, r, b, w
 end
+-- zaiyh (2026-12-12): show the city, then slowly rise above the clouds, where he pulls the clouds open and shows himself.
+-- WF = the watcher's face centre when revealed; WN = the way the face looks (down at the crater where the heroes stand).
+local WF, WN = V(2147, 506, -649), V(-0.183, -0.582, 0.792)
+local function sky(T, fold, reveal) R.ending(endSet(), { reveal = reveal or 0, fold = fold, t = T - 83.5 }); if not reveal then hideWatcher() end end
 shot(83.50, "G0 outside", "ending", function(t, u, d, T)
-  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); R.ending(endSet(), { reveal = 0, fold = 0, t = T - 83.5 })
+  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 0)
   endingHeroes(t)
-  return dolly(V(1940, 30, 120), V(1945, 36, 112), V(2100, 90, -200), V(2100, 110, -200), u, smooth, 0, 2), 64, 300
+  -- low behind the crater: the city skyline under a heavy cloud ceiling
+  return dolly(V(1985, 9, 45), V(1988, 13, 38), V(2080, 90, -300), V(2085, 120, -300), u, smooth, 0, 2), 62, 300
 end)
 shot(84.20, "G1a moving the wrong way", "ending", function(t, u, d, T)
-  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
-  R.ending(endSet(), { reveal = 0, fold = 0.35 * smooth(t / d), t = T - 83.5 })
-  local h, r, b, w = endingHeroes(t)
-  local mid = (H(r) + H(b)) / 2
-  local dir = (w - mid).Unit
-  return look(mid - dir * 7 + V(0, -2.5, 0), lerp(mid, w, 0.65 + 0.1 * smooth(u)), -6 + 3 * u), 62, 400, { noclip = true }
+  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 0.2 * smooth(t / d))
+  endingHeroes(t)
+  -- one slow crane out of the city up toward the cloud layer, the clouds sliding against the wind
+  local k = smooth(u)
+  return look(lerp(V(1995, 30, 20), WF + WN * 560, k), lerp(V(2080, 140, -320), WF, k), lerp(0, 4, k)), 60, 500, { noclip = true }
 end)
 shot(86.06, "G1b folding open", "ending", function(t, u, d, T)
-  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
-  R.ending(endSet(), { reveal = 0, fold = 0.35 + 0.65 * smooth(t / d), t = T - 83.5 })
-  local h, r, b, w = endingHeroes(t)
-  local c = h + V(0, 2, 0)
-  local dir = (w - c).Unit; local side = dir:Cross(V(0, 1, 0)).Unit
-  return dolly(c - dir * 22 + side * 8 + V(0, -4, 0), c - dir * 28 + side * 10 + V(0, -3, 0), lerp(c, w, 0.25), lerp(c, w, 0.3), u, smooth, 4, 6), 66, 500, { noclip = true }
+  surfaceWorld(T)
+  -- the clouds fold apart; from "pulling them open" (87.2) he slides down into the gap
+  local rv = nil -- (not `cond and nil or x`: that is always x)
+  if T >= 87.2 then rv = 0.45 + 0.4 * smooth((T - 87.2) / 1.04) end
+  sky(T, 0.2 + 0.8 * smooth(t / d), rv)
+  local k = smooth(u)
+  return look(WF + WN * lerp(700, 620, k) + V(12, 0, 0), WF + V(0, 40 * (1 - k), 0), lerp(4, -3, k)), 60, 620, { noclip = true }
 end)
-shot(88.24, "G2 looking down at us", "ending", function(t, u, d, T)
-  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t })
-  R.ending(endSet(), { reveal = smooth(t / 2.2), fold = 1, t = T - 83.5 })
+shot(88.24, "G2a behind the sky", "ending", function(t, u, d, T)
+  surfaceWorld(T); sky(T, 1, 0.85 + 0.15 * smooth(t / 0.8))
+  return look(WF + WN * lerp(600, 500, ease(u)) + V(-10, 0, 0), WF, lerp(-3, 2, u)), 58, 500, { noclip = true }
+end)
+shot(89.50, "G2b looking down", "ending", function(t, u, d, T)
+  surfaceWorld(T); R.metalFace(SF(), { eyes = 1, t = t }); sky(T, 1, 1)
   local h, r, b, w = endingHeroes(t)
   local mid = (H(r) + H(b)) / 2
-  local dir = (w - mid).Unit
-  return dolly(mid - dir * 9 + V(0, -2, 0), mid - dir * 6 + V(0, -1.5, 0), lerp(mid, w, 0.5), w, u, smooth, 0, -2), 56, 600, { noclip = true }
+  local dir = (WF - mid).Unit
+  -- low behind the two of them: tiny on the head, the face filling the sky above
+  -- lower and a little aside, so their heads sit under the face instead of in front of it
+  local side = dir:Cross(V(0, 1, 0)).Unit
+  return dolly(mid - dir * 9 + side * 2 + V(0, -5, 0), mid - dir * 7.5 + side * 1.6 + V(0, -4.4, 0), lerp(mid, WF, 0.9), WF, u, smooth, -4, -2), 70, 600, { noclip = true }
+end)
+shot(91.00, "G2c at us", "ending", function(t, u, d, T)
+  surfaceWorld(T); sky(T, 1, 1)
+  return look(WF + WN * lerp(520, 400, smooth(u)), WF, 0), 54, 450, { noclip = true }
 end)
 M.END = 93.4
 

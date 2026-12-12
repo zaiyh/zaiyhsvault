@@ -194,3 +194,9 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   Check a lineup of the whole cast before recording; post-apocalyptic villagers get no modern caps (Digger3: miner's hard hat).
 - Camera traps found on the v2 review sheet: an orbit radius that passes through another actor, a camera that turns 180 deg
   to "look at the sky" behind itself, a camera below the surface the actors stand on, grass tufts at lens height.
+- **Graphics next to Old Souls** (zaiyh, 2026-12-12: "grainy, graphics weak"): Old Souls' upload is only 360x640, so its clean
+  look is lighting and softness, not resolution. Ours was flat ambient light (moods put Ambient near 0.46) with environment
+  light at 0.2. Shots.useSet now halves Ambient, sets EnvironmentDiffuse/Specular to 1, soft shadows, bloom threshold 1.15,
+  +contrast/+saturation. Capture supersamples 1.25x (stitch larger, INTER_AREA down): smooths edges and texture stair-steps.
+  More supersampling needs a wider viewport (Studio's side panels leave 1452 px; 1.6x would need 12 tiles a frame).
+- Ending reveal: hide the watcher (pivot +5000 after R.ending) until the beat that reveals it; Lua `c and nil or x` is always x.
