@@ -744,7 +744,7 @@ shot(46.20, "C11 my drill spun", "quake", function(t, u, d, T)
   spinDrill(t); drillGlow(1, T)
   -- close on the drill itself, level camera: the drill turns, not the lens (v1 rolled the camera instead)
   local c = bitCF(r).Position + V(0, -0.3, 0)
-  return dolly(c + V(-1.8, 0.6, -3.6), c + V(-0.9, 0.3, -2.2), c, c, u, ease), 44, 2.4
+  return dolly(c + V(-1.8, 0.6, -3.6), c + V(-0.9, 0.3, -2.2), c, c, u, ease), 44, 2.4, { exposure = -1.0 } -- drill glow blew the frame white
 end)
 
 -- 4. GOING UP --------------------------------------------------------------
@@ -756,14 +756,14 @@ shot(48.09, "D1 grabbed my shoulder", "quake", function(t, u, d, T)
   local g = smooth(t / 0.3); arm(b, "R", 100 * g, -40 * g)
   local bh, rh = H(b), H(r)
   local w = smooth((t - 0.6) / 0.25)
-  return look(lerp(V(415.5, 4.2, 2009.5), V(416.5, 4.6, 2010.5), ease(u)), lerp(rh + V(0, -1, 0), bh, w), lerp(-3, 6, w)), 50, 6
+  return look(lerp(V(415.5, 4.2, 2009.5), V(416.5, 4.6, 2010.5), ease(u)), lerp(rh + V(0, -1, 0), bh, w), lerp(-3, 6, w)), 50, 6, { exposure = -1.0 } -- faces were blown white
 end)
 shot(49.22, "D2 we're going up", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 1, rise = 0, t = t })
   local b = rig("BigBro"); put(b, 419.4, 2016.4, 418, 2010); clip(b, "breathing_idle", t)
   local pt = smooth((t - 0.25) / 0.25); arm(b, "R", lerp(30, 172, pt), 0); head(b, 12 * pt)
   local h = H(b)
-  return dolly(h + V(-1.2, -2.6, -5.6), h + V(-0.8, -1.8, -3.9), h + V(0, 0.4, 0), h + V(0, 1.6, 0), u, ease, -12, -8), 54, 4.5
+  return dolly(h + V(-1.2, -2.6, -5.6), h + V(-0.8, -1.8, -3.9), h + V(0, 0.4, 0), h + V(0, 1.6, 0), u, ease, -12, -8), 54, 4.5, { exposure = -1.0 } -- face was blown white
 end)
 shot(50.49, "D3 the chief screamed", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 1, rise = 1.2 * t, shake = 0.4, t = t })
