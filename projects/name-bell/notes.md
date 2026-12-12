@@ -24,3 +24,6 @@ Decisions so far (newest last).
   the key"; both joins sit in real pauses, 0.96 s and 1.05 s, true silence, no clicks) -> audio/narration.wav + words.json.
 - Result: 157.3 s, 265 wpm, reveal 201 wpm, pitch 190 Hz, voice_check "no problems found". First try 1.6/1.28 was 284/230 wpm, too fast.
 - Note: ffmpeg is not on PATH on this PC; slow_section needs a copy of imageio_ffmpeg's exe named ffmpeg.exe on PATH.
+
+- 2026-12-12 (zaiyh): voice-over APPROVED as the original ElevenLabs take, no pitch change. A +0.4 semitone shift to match Old Souls sounded terrible (phase-vocoder artifacts), so never pitch-shift a narration. voice_compare.py showed the pitch and speed already match Old Souls.
+- Mix: mix_audio.py --bed-db 2 --bed-tilt 6 --duck-db 3 --tail 2.03, Fallen Down, sounds.json (18 cues, new CC0 bell_big/bells_peal/door_creak/key_lock/footsteps_stairs/town_crowd).
