@@ -91,3 +91,7 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - Clearings are kept for the crater, the lake and the road.
     - A dirt road winds from the gatehouse (2096,-17) down to the crater, with 8 lamp posts.
   - **Still rough:** the bluff under the wall left of the gate shows bare earth.
+- 2026-12-11, zaiyh: "make a road coming out of the main entrance... not just lumpy goofy grass".
+  - **Road:** workspace.Surface_Road is a built road, not terrain paint: cobblestone Part slabs 12 wide and 3 thick, with Slate kerbs.
+  - **Route:** it leaves the gatehouse (2089,57.6,-16), runs down the hill past the crater, then through the forest to about (1620,0,500). 25 lamp posts stand on alternating sides.
+  - **Ground under it:** terrain is cut with Air down to 1.5 below the road line, so the ground meets the slab at the kerbs. The top layer under the road is Ground, so no grass blades poke through.
