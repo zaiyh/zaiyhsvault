@@ -1,4 +1,4 @@
--- Copy of the place's ServerStorage.SetRigs ModuleScript (Sky Drill, 2026-12-11). Paste back into Studio to restore.
+﻿-- Copy of the place's ServerStorage.SetRigs ModuleScript (Sky Drill, 2026-12-11). Paste back into Studio to restore.
 -- Sky Drill set rigs: every moving thing as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
 -- Each call poses from the model's BasePivot attribute (stamped on first use), so any frame renders alone.
 local KSP = game:GetService("KeyframeSequenceProvider")
@@ -124,7 +124,7 @@ function M.ending(set, s)
     -- watcher's pivot, turned about its own axis by time, so any frame poses alone
     local se = sw:FindFirstChild("SpiralEyes")
     if se then for _, e in se:GetChildren() do
-      local rel = e:GetAttribute("Rel"); if rel then e:PivotTo(sw:GetPivot() * rel * CFrame.Angles(0, 0, -2.4 * t)) end
+      local rel = e:GetAttribute("Rel"); if rel then e:PivotTo(sw:GetPivot() * rel * CFrame.Angles(0, 0, -7.5 * t)) end   -- 1.2 turns a second: slower read as still (zaiyh)
     end end
     local rim = sw:FindFirstChild("rim")
     if rim then rim.Color = Color3.new(1, 1, 1):Lerp(Color3.fromRGB(170, 225, 255), 0.5 + 0.5 * math.sin(t * 2)) end
