@@ -873,8 +873,23 @@ shot(55.69, "D7 the ceiling broke", "surface", function(t, u, d, T)
   return shake(cf, T, t < 0.5 and 5 or 1), 62, 40, { exposure = t < 0.12 and 3 or 0 }
 end)
 local function onHead()
+  -- each stands on the head's real surface under his feet (zaiyh: Big Bro stood on thin air: the top is round, and
+  -- both had the height of its peak). Feet still off the head are pulled toward the middle.
   local h = headTop(); local r, b = rig("Riko"), rig("BigBro")
-  put(r, h.X - 1.5, h.Z + 0.8, h.X - 1.5, h.Z - 20, { y = h.Y }); put(b, h.X + 1.8, h.Z + 0.3, h.X + 1.8, h.Z - 20, { y = h.Y })
+  local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = { SF() }
+  local function stand(x, z)
+    for _ = 1, 6 do
+      -- under each foot (they face -Z, so feet sit at x +-0.56): the top is round, and the middle stands higher than either foot
+      local a = workspace:Raycast(V(x - 0.56, h.Y + 15, z), V(0, -30, 0), rp)
+      local c = workspace:Raycast(V(x + 0.56, h.Y + 15, z), V(0, -30, 0), rp)
+      if a and c then return x, z, math.max(a.Position.Y, c.Position.Y) end   -- headTop() sits 3.2 studs above the real steel: never trust its Y
+      x, z = h.X + (x - h.X) * 0.7, h.Z + (z - h.Z) * 0.7
+    end
+    return h.X, h.Z, h.Y
+  end
+  local rx, rz, ry = stand(h.X - 1.5, h.Z + 0.8); local bx, bz, by = stand(h.X + 1.8, h.Z + 0.3)
+  put(r, rx, rz, rx, h.Z - 20, { y = ry }); put(b, bx, bz, bx, h.Z - 20, { y = by })
+  h = V(h.X, (ry + by) / 2, h.Z)   -- cameras were framed off their feet: follow the feet down so framings hold
   return h, r, b
 end
 shot(56.64, "D8 there it was the sky", "surface", function(t, u, d, T)
