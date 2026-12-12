@@ -168,3 +168,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 - Fixes: walkers pace inside clear ground (SetRigs WalkSpan), soldiers march on flat grass, all Humanoid name tags off, onHead() raycasts the steel under each foot (headTop() was 3.2 studs up).
 - Pipeline trap: never set ErrorActionPreference Stop around npx in PowerShell 5.1 (node's stderr becomes fatal).
 
+- v3b: zaiyh wanted both music tracks louder: remixed with --bed-db 5 (was 10) and swapped the audio into v3 with ffmpeg -c:v copy (no re-render). out/Sky Drill v3b.mp4.
+
