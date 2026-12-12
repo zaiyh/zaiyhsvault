@@ -168,6 +168,25 @@ local TALKFACE = {
   ["150070305"] = { "rbxassetid://130571173963549", "rbxassetid://87570311728216" },         -- Kid4, Digger3
   ["209715003"] = { "rbxassetid://124736181217212", "rbxassetid://71994962818726" },         -- Digger2
 }
+-- Emotions: the same face redrawn angry / scared (scripts/roblox/emotion_faces.py). zaiyh, 2026-12-12: "they're getting
+-- captured ... angry, not happy" - the beat sets the face, never the avatar's default grin. id -> emo -> { [0] rest, mid, wide }
+local EMOFACE = {
+  ["106784400879270"] = {
+    angry = { [0] = "rbxassetid://107000160899895", "rbxassetid://99268887600753", "rbxassetid://137618460317307" },
+    scared = { [0] = "rbxassetid://114090384636853", "rbxassetid://114090384636853", "rbxassetid://106148593261634" },
+  },
+}
+-- shot code -> { rig name -> emotion }; shots not listed keep each face as it is
+local A_ = { Riko = "angry", BigBro = "angry" }
+local S_ = { Riko = "scared", BigBro = "scared" }
+local EMO = {
+  C1 = S_, C2 = S_, C3 = S_, C4 = S_, C5 = S_, C10 = S_,               -- the quake, the face in the rock
+  E3 = A_, E4a = A_, E4b = A_, E5 = A_,                                -- soldiers, dragged to the king
+  F1a = A_, F1b = A_, F1c = A_, F2 = A_, F3a = A_, F3b = A_, F4 = A_, F6 = A_, -- buried on purpose: the confrontation
+  F8 = S_, F9 = S_,                                                    -- "something worse than me"
+  G0 = A_, G1a = A_, G1b = A_, G2a = A_, G2b = A_, G2c = S_,           -- still captive; the last beat is fear
+}
+local CUR_EMO = {}
 -- the King's face is painted into his head accessory's texture
 local KING_TEX = { [0] = "rbxassetid://122050998753020", "rbxassetid://130493246757921", "rbxassetid://97021643724955" }
 local talkers = {}
@@ -179,7 +198,10 @@ local function faceLevel(r, lv)
   end
   local d = r.Head:FindFirstChildOfClass("Decal"); if not d then return end
   local base = d:GetAttribute("Face0"); if not base then base = d.Texture; d:SetAttribute("Face0", base) end
-  local t = TALKFACE[base:match("%d+")]
+  local id = base:match("%d+")
+  local e = CUR_EMO[r.Name]; local et = e and EMOFACE[id] and EMOFACE[id][e]
+  if et then d.Texture = et[lv]; return end
+  local t = TALKFACE[id]
   d.Texture = (lv > 0 and t) and t[lv] or base
 end
 local function mouth(r, lv) faceLevel(r, lv); talkers[r] = true end
@@ -187,6 +209,7 @@ do -- preload so a swapped face shows on the frame it is set, not one capture la
   local ids = {}
   for _, t in TALKFACE do for _, x in t do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end end
   for _, x in KING_TEX do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end
+  for _, f in EMOFACE do for _, t in f do for _, x in t do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end end end
   pcall(function() game:GetService("ContentProvider"):PreloadAsync(ids) end)
 end
 local function talkLevel(i, who)
@@ -1017,7 +1040,10 @@ shot(89.50, "G2b looking down", "ending", function(t, u, d, T)
   -- low behind the two of them: tiny on the head, the face filling the sky above
   -- lower and a little aside, so their heads sit under the face instead of in front of it
   local side = dir:Cross(V(0, 1, 0)).Unit
-  return dolly(mid - dir * 9 + side * 2 + V(0, -5, 0), mid - dir * 7.5 + side * 1.6 + V(0, -4.4, 0), lerp(mid, WF, 0.9), WF, u, smooth, -4, -2), 70, 600, { noclip = true }
+  -- the lens never goes under the floor: v2 put it 5 below their heads, under the crater, so they hung in the air (zaiyh)
+  local function low(p) return V(p.X, math.max(p.Y, ground(p.X, p.Z, mid.Y + 6) + 1.3), p.Z) end
+  -- over their shoulders, just above the heads: a lens near their feet tilted up at the sky made them hang in the air
+  return dolly(low(mid - dir * 6.5 + side * 1.8 + V(0, 0.8, 0)), low(mid - dir * 5.5 + side * 1.4 + V(0, 1.1, 0)), lerp(mid, WF, 0.9), WF, u, smooth, -4, -2), 66, 600, { noclip = true }
 end)
 shot(91.00, "G2c at us", "ending", function(t, u, d, T)
   surfaceWorld(T); sky(T, 1, 1)
@@ -1051,7 +1077,8 @@ function M.frame(i)
   useSet(s.set)
   table.clear(used)
   for _, r in A:GetChildren() do resetJoints(r) end
-  for r in talkers do faceLevel(r, 0) end; table.clear(talkers)
+  CUR_EMO = {}; for r in talkers do faceLevel(r, 0) end; table.clear(talkers)
+  CUR_EMO = EMO[s.name:match("^%S+")] or {}
   SPIN = nil
   local cf, vfov, focus, o = s.fn(t, u, d, T)
   o = o or {}
@@ -1059,6 +1086,7 @@ function M.frame(i)
     local lv = talkLevel(i, who)
     if lv > 0 then mouth(who == "King" and workspace.King or rig(who), lv) end
   end
+  for name in CUR_EMO do local r = A:FindFirstChild(name); if r and used[r] and not talkers[r] then mouth(r, 0) end end
   -- extras that wander into the near half of the lens get sent home (the subject sits at the focus distance)
   local fz = focus or 10
   for _, r in A:GetChildren() do
