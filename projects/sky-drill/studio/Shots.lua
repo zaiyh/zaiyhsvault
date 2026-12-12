@@ -4,7 +4,9 @@
 -- Old Souls grammar (lab/camera-old-souls.md): every shot moves, ease-out pushes with a pan, low/high angles,
 -- foreground objects, Dutch roll on tense beats, shake only on impacts, walkers lead the camera.
 local SS = game:GetService("ServerStorage")
-local R = require(SS.SetRigs)
+-- a CLONE: Studio caches require() per ModuleScript for the whole session, so edits to SetRigs' Source never reached the
+-- recordings (zaiyh's spiral eyes did not spin; walkers kept walking through rocks) while checks that cloned it passed
+local R = require(SS.SetRigs:Clone())
 local Moods = require(SS.SetMoods)
 local Lighting = game:GetService("Lighting")
 local FPS = 30

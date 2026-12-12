@@ -240,3 +240,6 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 - Video Record stops by itself at 14 min (840 s): studio_vrec.py now makes one recording per 2100 frames. Its open_plugin Toggle is a real toggle whatever 'open' says, so never press it twice. A flash next to a white sky pose merges into one long white run, and pair() handles that case. --resync <vrec_sync.json> re-extracts from a saved recording without Studio.
 
 - studio_vrec.py speed (2026-12-12): a 0.1 s hold is exact (174 of 174 frames, including fast motion), and posing runs at about 0.23 s a frame. Frame extraction now runs on 6 threads, about 2x faster (it had been 0.36 s a frame on one thread). A full 93 s video takes about 15 min to record plus about 7 min to extract. Next speed-up: extract one recording while the next is being recorded.
+
+- **require() is cached per ModuleScript for the whole Studio session** (Sky Drill, 2026-12-12). Changing a module's Source does not reload it for code that requires the original instance. Always require a fresh :Clone() of any module you edit (Shots.lua does this for SetRigs). A check that clones while the real code does not will pass on code that never runs.
+

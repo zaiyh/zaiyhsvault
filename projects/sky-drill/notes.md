@@ -176,3 +176,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 
 - Spiral eyes v3 (zaiyh: spin for real, super thin): lines R*0.016 (~0.75 studs), 7 turns, 420 segments per eye; spin -7.5 rad/s (1.2 turns/s; 0.4 turns/s read as still).
 
+- TRAP found 2026-12-12: Shots.lua did require(SS.SetRigs), and Studio caches require() per ModuleScript for the whole session, so SetRigs edits (walker WalkSpan, spiral spin) never reached recordings; checks passed because they required a :Clone(). Shots now requires SS.SetRigs:Clone(). Surface (1680-1961) and ending (2480-2802) re-recorded. Eyes spin +25 rad/s (4 turns/s, lines flow inward like a drill).
+
