@@ -83,3 +83,5 @@ set or model only when it already meets the Old Souls bar. Judge every set and p
   chamber), so his library is broad across genres and reused: offices, hospitals, homes and streets come back.
 Lessons for us: (1) props simple and clean, which the Blender kit already does; (2) a sign and decal maker for
 story text; (3) per-set colour mood plus DOF and bloom in Studio; (4) frame the character, not the props.
+
+- On-screen text (measured 2026-12-12 frame by frame): one white word, hard switch on the word's first frame, no scale/fade/slide, never blank, same spot every shot. What made ours feel like it 'pops up and disappears' was size: Old Souls' x-height is 24 px (ascender 33) at 960 tall with a ~3 px outline, baseline 667; ours was 36. Use captionStyle 'oldsouls' in BlenderFinal props (src/remotion/Captions.tsx CAPTION_OLD_SOULS). Other on-screen text in Old Souls is in-world (birth cards, newspaper headline, watch reading 4:12), never overlaid.

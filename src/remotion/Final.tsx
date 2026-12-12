@@ -3,7 +3,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { CanvasHost } from "./CanvasHost";
-import { Captions, type Caption } from "./Captions";
+import { CAPTION_OLD_SOULS, Captions, type Caption } from "./Captions";
 
 export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; audio?: string; scale?: number };
 
@@ -17,13 +17,13 @@ export const Final: React.FC<FinalProps> = ({ shots, captions, audio, scale }) =
 
 /** The Blender engine's video: its rendered frames (public/<frames>/<frame 0000>.jpg, scripts/blender/render_video.py)
  *  under the same captions and pre-mixed audio as Final. */
-export type BlenderFinalProps = { frames: string; count: number; captions: Caption[]; audio?: string };
-export const BlenderFinal: React.FC<BlenderFinalProps> = ({ frames, captions, audio }) => {
+export type BlenderFinalProps = { frames: string; count: number; captions: Caption[]; audio?: string; captionStyle?: "oldsouls" };
+export const BlenderFinal: React.FC<BlenderFinalProps> = ({ frames, captions, audio, captionStyle }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Img src={staticFile(`${frames}/${String(f).padStart(4, "0")}.jpg`)} style={{ width: "100%", height: "100%" }} />
-      <Captions captions={captions} />
+      <Captions captions={captions} tune={captionStyle === "oldsouls" ? CAPTION_OLD_SOULS : undefined} />
       {audio ? <Audio src={staticFile(audio)} /> : null}
     </AbsoluteFill>
   );

@@ -12,6 +12,10 @@ const FONT = "CaptionFont";
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
 export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+// Old Souls, measured 2026-12-12 on its frames 1105/2345/2378 (640 tall, scaled to 960): x-height 24, ascender 33,
+// baseline 667, outline ~3. Same hard switch and no animation as above; it is smaller and lighter, so a change reads calm.
+export const CAPTION_OLD_SOULS = { xHeight: 24, baseline: 667, outline: 3, shadow: 2 };
+export type CaptionTune = typeof CAPTION_TUNE;
 
 export const useCaptionFont = () => {
   const [ready, setReady] = useState(false);
@@ -27,7 +31,8 @@ export const useCaptionFont = () => {
   return ready;
 };
 
-export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
+export const Captions: React.FC<{ captions: Caption[]; tune?: CaptionTune }> = ({ captions, tune = CAPTION_TUNE }) => {
+  const CAPTION_TUNE = tune;
   const frame = useCurrentFrame();
   const { height, width } = useVideoConfig();
   const ready = useCaptionFont();

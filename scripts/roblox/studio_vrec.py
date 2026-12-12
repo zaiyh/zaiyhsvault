@@ -135,15 +135,10 @@ def main():
         want += [(e + (ts + HOLD / 2) * (s1 - e) / c1, i) for i, ts in b]
     want.sort()
     # pass 2: the video frame nearest each pose's mid-hold
-    got, j, prev = {}, 0, None
-    for t, _, fr in read_video(video):
-        while j < len(want) and (prev is not None and abs(prev[0] - want[j][0]) <= abs(t - want[j][0])):
-            got[want[j][1]] = prev[1]; j += 1
-        prev = (t, fr)
-        if j >= len(want): break
-    while j < len(want): got[want[j][1]] = prev[1]; j += 1
-    errs = []
-    for i, fr in got.items():
+    errs, got = [], 0
+
+    def save(i, fr):   # saved as found: a whole video's frames held in memory would need ~17 GB
+        nonlocal got; got += 1
         im = Image.fromarray(fr)
         if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
         im = polish(im); im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
@@ -153,12 +148,19 @@ def main():
                 ref = os.path.join(a.check, f"{i + o:04d}.jpg")
                 if os.path.exists(ref): d[o] = float(np.abs(x - np.asarray(Image.open(ref).resize((135, 240)), np.float32)).mean())
             if 0 in d: errs.append((d[0], i, min(d, key=d.get)))
-    os.remove(video)                                          # the vault keeps the frames, not the raw recording
+    j, prev = 0, None
+    for t, _, fr in read_video(video):
+        while j < len(want) and (prev is not None and abs(prev[0] - want[j][0]) <= abs(t - want[j][0])):
+            save(want[j][1], prev[1]); j += 1
+        prev = (t, fr)
+        if j >= len(want): break
+    while j < len(want): save(want[j][1], prev[1]); j += 1
+    os.remove(video)                                         # the vault keeps the frames, not the raw recording
     if errs:
         errs.sort(); off = [e for e in errs if e[2] != 0]
         print("check vs reference: median diff %.1f, worst %s; %d of %d frames closer to a neighbour: %s"
               % (errs[len(errs) // 2][0], errs[-3:], len(off), len(errs), off[:8]))
-    print(f"done {len(got)} frames in {time.time() - t0:.0f} s")
+    print(f"done {got} frames in {time.time() - t0:.0f} s")
 
 
 if __name__ == "__main__":
