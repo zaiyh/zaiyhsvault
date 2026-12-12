@@ -158,3 +158,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 - Known weak spots: D6 "through rock" is a white flash, E3 soldiers shot is mostly a wall, the falling drill-shaft shots are close on the face.
 
 - Music change (zaiyh 2026-12-12): 'Welcome To My Mind' (audio/welcome-to-my-mind.mp3, javiervmusic) takes over from Fallen Down when the king explains, from the pause before 'The king looked up' (76.7 s; zaiyh left the exact spot to Claude). Mix: python scripts/mix_audio.py projects/sky-drill/audio/narration.wav projects/sky-drill/words.json public/audio/skydrill.wav --music '<Downloads>/roblox short soundtrack/undertale-fallen_down_but_more_comforting.wav' --music2 projects/sky-drill/audio/welcome-to-my-mind.mp3 --music2-at 76.7 --bed-db 10 --tail 2.54 --sounds projects/sky-drill/sounds.json --sfx-dir sfx
+
+- v2 rendered 2026-12-12: out/Sky Drill v2.mp4 (171 MB) + (phone) 26 MB. Frames: studio_vrec.py (one 14-min recording for 0-2699 re-extracted with --resync, plus 2700-2801), sync checked against the tiled reference frames. Captions captionStyle oldsouls. Place saved (version 132).

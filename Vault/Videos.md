@@ -1,4 +1,4 @@
----
+﻿---
 title: Videos
 tags:
   - index
@@ -10,8 +10,8 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Nobody Goes Above Ground (`sky-drill`) | v1 rendered 2026-12-11, waiting for zaiyh | out/Sky Drill v1.mp4 | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
-| Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | – | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
+| Nobody Goes Above Ground (`sky-drill`) | v2 rendered 2026-12-12, waiting for zaiyh | out/Sky Drill v2.mp4 (phone copy: out/Sky Drill v2 (phone).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
+| Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | â€“ | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
 | Liars Turn Blue Here (`liars-blue`) | finished, approved 2026-12-09 | 64.8 | [[projects/liars-blue/notes\|notes]], [[projects/liars-blue/beats\|beats]], [[lab/reports/liars-blue\|report]] |
 | gnomes (`gnomes`) | done | 69.0 | [[projects/gnomes/notes\|notes]], [[projects/gnomes/beats\|beats]], [[projects/gnomes/revision\|revision]], [[lab/reports/gnomes\|report]] |
 | sneezes (`sneezes`) | done | 72.3 | [[projects/sneezes/beats\|beats]], [[lab/reports/sneezes\|report]] |
@@ -20,16 +20,16 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 | knights (`knights`) | done | 68.5 | [[projects/knights/beats\|beats]] |
 | cars (`cars`) | done | 75.9 | [[projects/cars/beats\|beats]] |
 | bikes (`bikes`) | done | 72.4 | [[projects/bikes/beats\|beats]], [[projects/bikes/qa_report\|qa_report]] |
-| pirate (`pirate`) | done | – | [[projects/pirate/beats\|beats]] |
-| sheriff (`sheriff`) | done | – | [[projects/sheriff/beats\|beats]] |
-| shadows (`shadows`) | done | – | [[projects/shadows/beats\|beats]] |
-| mirror (`mirror`) | done | – | [[projects/mirror/beats\|beats]] |
-| umbrella (`umbrella`) | done | – | [[projects/umbrella/beats\|beats]], [[projects/umbrella/lessons\|lessons]], [[lab/reports/umbrella\|report]] |
-| kings-taster (`kings-taster`) | done | – | [[projects/kings-taster/beats\|beats]], [[projects/kings-taster/qa_report\|qa_report]] |
-| lanterns (`lanterns`) | done | – | [[projects/lanterns/NOTES\|notes]], [[projects/lanterns/beats\|beats]] |
+| pirate (`pirate`) | done | â€“ | [[projects/pirate/beats\|beats]] |
+| sheriff (`sheriff`) | done | â€“ | [[projects/sheriff/beats\|beats]] |
+| shadows (`shadows`) | done | â€“ | [[projects/shadows/beats\|beats]] |
+| mirror (`mirror`) | done | â€“ | [[projects/mirror/beats\|beats]] |
+| umbrella (`umbrella`) | done | â€“ | [[projects/umbrella/beats\|beats]], [[projects/umbrella/lessons\|lessons]], [[lab/reports/umbrella\|report]] |
+| kings-taster (`kings-taster`) | done | â€“ | [[projects/kings-taster/beats\|beats]], [[projects/kings-taster/qa_report\|qa_report]] |
+| lanterns (`lanterns`) | done | â€“ | [[projects/lanterns/NOTES\|notes]], [[projects/lanterns/beats\|beats]] |
 
 ## Nobody Goes Above Ground
-Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. v1 filmed in Roblox Studio by script (studio_rec.py, 76 shots, 2802 frames), one-word captions, "Fallen Down" 10 dB under the voice. Waiting for zaiyh's review. Start with [[projects/sky-drill/HANDOFF|the handoff]].
+Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. v1 filmed in Roblox Studio by script (studio_rec.py, 76 shots, 2802 frames), one-word captions, "Fallen Down" 10 dB under the voice. v2 (2026-12-12): recorded with studio_vrec.py (Studio Video Record, 1080x1920), dread faces and the G2r reaction shot, the drill hung on a cord and spun readably, Old Souls-size captions, and 'Welcome To My Mind' from 'The king looked up'. Waiting for zaiyh's review. Start with [[projects/sky-drill/HANDOFF|the handoff]].
 
 ## Planned
 - **Magic Academy**: ordinaries vs extraordinaries (nobles). The ordinary hero is the strongest. Dark revenge ending. Can run longer than usual.
