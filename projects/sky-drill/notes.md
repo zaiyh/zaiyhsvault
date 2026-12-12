@@ -95,3 +95,7 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
   - **Road:** workspace.Surface_Road is a built road, not terrain paint: cobblestone Part slabs 12 wide and 3 thick, with Slate kerbs.
   - **Route:** it leaves the gatehouse (2089,57.6,-16), runs down the hill past the crater, then through the forest to about (1620,0,500). 25 lamp posts stand on alternating sides.
   - **Ground under it:** terrain is cut with Air down to 1.5 below the road line, so the ground meets the slab at the kerbs. The top layer under the road is Ground, so no grass blades poke through.
+- 2026-12-11, zaiyh: "make the robot suits in blender for the robots and put them over the dummies".
+  - **Suit:** scripts/blender/props/robosuit.py builds library/robosuit (robot_head/torso/arm/leg). Each piece is centred on its R6 part, front -Y: a steel shell, navy joints, cyan neon lights and a 'paintred' accent.
+  - **In Studio:** the templates are in SetKit.RobotSuit; ServerStorage.RobotSuitKit.suit(model, accent) welds them onto an R6 dummy and strips its catalog items.
+  - **Robots:** all Town_Robots and the RobotCitizens templates are suited, with 6 accent colours in rotation. The catalog robot items are no longer used.
