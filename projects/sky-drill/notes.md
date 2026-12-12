@@ -178,3 +178,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 
 - TRAP found 2026-12-12: Shots.lua did require(SS.SetRigs), and Studio caches require() per ModuleScript for the whole session, so SetRigs edits (walker WalkSpan, spiral spin) never reached recordings; checks passed because they required a :Clone(). Shots now requires SS.SetRigs:Clone(). Surface (1680-1961) and ending (2480-2802) re-recorded. Eyes spin +25 rad/s (4 turns/s, lines flow inward like a drill).
 
+- v4 rendered 2026-12-12: out/Sky Drill v4.mp4 (145 MB) + (phone) 27 MB, stereo mix. zaiyh approved anti-spiral test 4 first. Place v158+.
+
