@@ -726,3 +726,6 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
   carry, point, turn, kneel, run, talk). Camera-only shots need a reason, at most about 1 in 5. Show zaiyh this column
   with the storyboard and send short moving test clips of the action shots before any full render, so movement is
   fixed in the plan, not in rounds of re-renders.
+
+- **Check the mix as a phone hears it** (Sky Drill, 2026-12-12): phone speakers play nothing under about 350 Hz. A bass-heavy music bed that measures fine full-band all but disappears on a phone. Measure voice over music with a 350 Hz high-pass, and match music tracks on that band (mix_audio.py does this now; use --bed-tilt to brighten a bassy bed).
+

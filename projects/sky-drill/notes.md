@@ -180,3 +180,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 
 - v4 rendered 2026-12-12: out/Sky Drill v4.mp4 (145 MB) + (phone) 27 MB, stereo mix. zaiyh approved anti-spiral test 4 first. Place v158+.
 
+- v4b 2026-12-12 (zaiyh: music too quiet on phone). Phone speakers drop everything under ~350 Hz, and track 1 is mostly bass. mix_audio.py now matches the two tracks on phone-band loudness and gained --bed-tilt (lift above 350 Hz), --duck-db and --music2-db. Mix: --bed-db 2 --bed-tilt 6 --duck-db 3 --music2-db 3. Phone-band voice over music went from 5.0/10.3 dB to 4.4/5.9 dB (track 1/track 2). out/Sky Drill v4b.mp4 + (YouTube upload).
+

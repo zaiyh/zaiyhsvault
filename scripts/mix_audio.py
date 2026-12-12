@@ -16,6 +16,9 @@ SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--bed-tilt", type=float, default=0.0, help="dB lift for the music above ~350 Hz, so phone speakers (no bass) still play it (zaiyh, 2026-12-12)")
+ap.add_argument("--music2-db", type=float, default=0.0, help="extra dB for the second track (its soft intro reads quieter than its average)")
+ap.add_argument("--duck-db", type=float, default=5.0, help="dB the music dips while the voice speaks")
 ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open before the voice (story coldOpen frames / 30)")
 ap.add_argument("--music2", help="a second track that takes over from --music at --music2-at seconds (1 s crossfade), from its own start")
 ap.add_argument("--music2-at", type=float, default=0.0)
@@ -37,8 +40,13 @@ if a.music:
     m1 = load(a.music, 2); bed = m1[np.arange(n) % len(m1)]
     if a.music2:   # each track at the same loudness, so the change is the music, not the level
         i0, x = int(a.music2_at * SR), int(1.0 * SR); m2 = load(a.music2, 2)[: max(0, n - i0)]
-        rms0 = lambda y: float(np.sqrt((y[np.abs(y) > 1e-4] ** 2).mean() + 1e-12))
-        bed = bed / rms0(bed[:i0]); m2 = m2 / rms0(m2)
+        # loudness as a phone speaker hears it (nothing under ~350 Hz): a bass-heavy track matched on full-band level
+        # all but vanished on zaiyh's phone next to a brighter one
+        def rms0(y):
+            m = y.mean(1); f = np.fft.rfftfreq(len(m), 1 / SR)
+            h = np.fft.irfft(np.fft.rfft(m) / (1 + (350 / np.maximum(f, 1)) ** 4), len(m))
+            return float(np.sqrt((h[np.abs(m) > 1e-4] ** 2).mean() + 1e-12))
+        bed = bed / rms0(bed[:i0]); m2 = m2 / rms0(m2) * 10 ** (a.music2_db / 20)   # m2 is already cut to the part that plays (its quiet intro), so it is matched on that
         fade = np.ones(n, np.float32); fade[i0:] = 0; fade[max(0, i0 - x):i0] = np.linspace(1, 0, min(x, i0))
         bed *= C(fade); bed[i0:i0 + len(m2)] += m2 * C(np.minimum(1, np.arange(len(m2)) / (0.15 * SR)))
 else:
@@ -51,6 +59,9 @@ else:
     bed *= 1 + 0.05 * np.sin(2 * np.pi * 0.2 * t); bed = np.stack([bed, bed], 1)
 rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
 voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
+if a.bed_tilt:   # smooth shelf: 0 dB in the bass, +tilt above ~350 Hz; loudness is set after, so this rebalances, not boosts
+    f = np.fft.rfftfreq(len(bed), 1 / SR); g = 10 ** (a.bed_tilt / 20 * (1 / (1 + (350 / np.maximum(f, 1)) ** 2)))
+    bed = np.fft.irfft(np.fft.rfft(bed, axis=0) * g[:, None], len(bed), axis=0).astype(np.float32)
 bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
 bed[: int(0.05 * SR)] *= C(np.linspace(0, 1, int(0.05 * SR)))   # no click at the start; the END is a hard stop on purpose
 
@@ -129,7 +140,7 @@ fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
 # the music dips too (5 dB) and comes back slowly (0.6 s), so the soft end of a word ("Extraordinary.") is not drowned
 gb = np.empty(m_, np.float32); cur = 1.0
 for i, v in enumerate(act):
-    tgt = 0.56 if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
+    tgt = 10 ** (-a.duck_db / 20) if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
 bed *= C(np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb))
 mix = C(voice) + bed + C(fx)
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
