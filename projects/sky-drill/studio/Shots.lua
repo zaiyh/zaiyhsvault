@@ -274,7 +274,7 @@ end
 
 local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  if P and P:FindFirstChild("DrillCord") and P.DrillBit:FindFirstChild("mark") then return end
+  if P and P:FindFirstChild("DrillCord") and P.DrillBit:FindFirstChild("mark") and P.DrillBit.collar.Material == Enum.Material.SmoothPlastic then return end
   if P then P:Destroy() end -- an older prop set: rebuild it
   P = Instance.new("Folder"); P.Name = "ShotProps"
   for i = 1, 6 do shovel("Shovel" .. i).Parent = P end
@@ -311,14 +311,15 @@ local function ensureProps()
   -- (the pendant is one mesh with its cord, so it can't turn on its own). Pivot = top of the collar, axis = pivot Y.
   local bit = Instance.new("Model"); bit.Name = "DrillBit"
   local gold, teal = Color3.fromRGB(214, 172, 74), Color3.fromRGB(60, 170, 160)
-  local cyl = function(n, d, h, y, c) return mk(bit, n, V(h, d, d), CFrame.new(0, y, 0) * CFrame.Angles(0, 0, rad(90)), c, Enum.Material.Metal, Enum.PartType.Cylinder) end
+  -- SmoothPlastic, not Metal: Metal's reflections came out dark green in Video Record (studio_vrec.py) and read as not gold
+  local cyl = function(n, d, h, y, c) return mk(bit, n, V(h, d, d), CFrame.new(0, y, 0) * CFrame.Angles(0, 0, rad(90)), c, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder) end
   cyl("collar", 0.4, 0.1, -0.05, gold)
   for i = 1, 6 do cyl("t" .. i, 0.36 - i * 0.05, 0.1, -0.1 - i * 0.09, i % 2 == 0 and gold or teal) end
   for s = 0, 2 do for i = 1, 6 do
     local a = rad(s * 120 + i * 55); local rr = (0.36 - i * 0.05) / 2
     -- one spiral is bright red so the eye can follow it round (three identical ones strobed into a jitter)
     local c = s == 0 and Color3.fromRGB(230, 40, 40) or Color3.fromRGB(245, 230, 170)
-    mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), c, s == 0 and Enum.Material.Neon or Enum.Material.Metal)
+    mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), c, s == 0 and Enum.Material.Neon or Enum.Material.SmoothPlastic)
   end end
   mk(bit, "mark", V(0.06, 0.02, 0.16), CFrame.new(0.1, 0.005, 0), Color3.fromRGB(230, 40, 40), Enum.Material.Neon) -- a notch on the collar top
   bit.WorldPivot = CFrame.new(); bit.Parent = P -- no PrimaryPart: the collar cylinder is turned 90 deg and made it tumble
