@@ -209,7 +209,7 @@ local EMOFACE = {
 }
 local SC, AN, WO = { Me = "scared" }, { Me = "angry" }, { Me = "scared", Mum = "worried" }
 -- shot code -> rig -> emotion: the list, the betrayal, the confrontation (scared); taking the ropes (angry)
-local EMO = { B17 = SC, D4 = SC, D5 = SC, D9 = SC, D10 = SC, D16 = SC, E1 = SC, E2 = SC, E3 = SC, E8 = SC, E9 = WO, E10 = WO, E11 = WO, E12 = WO, E13 = WO, E14 = WO, E15 = WO, F1 = WO, F2 = WO, F3 = WO, F4 = WO, F5 = WO, F6 = WO, F7 = WO, F8 = WO, G1 = WO, G2 = WO, G8 = AN, G9 = AN, G12 = AN }
+local EMO = { B17 = SC, D4 = SC, D5 = SC, D9 = SC, D10 = SC, D16 = SC, E1 = SC, E2 = SC, E3 = SC, E8 = SC, E9 = WO, E10 = WO, E11 = WO, E12 = WO, E13 = WO, E14 = WO, E15 = WO, F1 = WO, F2 = WO, F3 = WO, F4 = WO, F5 = WO, F6 = WO, F7 = WO, F8 = WO, G1 = WO, G2 = WO, G8 = AN, G9 = AN, G12 = AN, E14b = SC, E15b = WO, G4b = SC }
 local CUR_EMO = {}
 local talkers = {}
 local function faceLevel(r, lv)
@@ -469,7 +469,13 @@ end
 local S = {}
 local function shot(w, name, set, fn) S[#S + 1] = { t0 = w == 0 and 0 or WT[w + 1] - 0.12, name = name, set = set, fn = fn } end
 -- subject shots: returns camera, fov, focus, and asks the driver to pull the lens out of any wall it lands in
-local function close(r, u, y0, y1, d0, d1, dh, aim, e, roll, fov) local cf, f = subPush(r, u, y0, y1, d0, d1, dh, dh, aim or 1.5, roll or 0, roll or 0, e); return cf, fov or 50, f, { clipfix = true } end
+-- v2 (zaiyh, 2026-12-12): Old Souls frames people waist-up with their hands in view, from about eye level; v1's
+-- close-ups filled the frame with a face from under the chin. close() now frames a medium unless the shot is in TIGHT.
+local CUR = ""
+local TIGHT = { D9 = true, E8 = true, G13 = true, G15 = true, H8 = true }
+local function close(r, u, y0, y1, d0, d1, dh, aim, e, roll, fov)
+  if not TIGHT[CUR] then d0, d1 = d0 * 1.7, d1 * 1.7; aim = (aim or 1.5) - 0.7; dh = math.max(dh or 0, 0.35) end
+  local cf, f = subPush(r, u, y0, y1, d0, d1, dh, dh, aim or 1.5, roll or 0, roll or 0, e); return cf, fov or 50, f, { clipfix = true } end
 -- over a's shoulder at b (9:16 is narrow: two people go one behind the other, never side by side)
 local function ots(a, b, u, side, fov)
   local h = H(a); local cf = a.HumanoidRootPart.CFrame; local sc = a:GetScale(); local tg = H(b)
@@ -822,7 +828,7 @@ shot(424, "E9 holding the bread basket was Mum", "belfry", function(t, u, d, T)
 end)
 shot(434, "E10 she looked at me", "belfry", function(t, u, d, T)
   kidsSit(t, { Tam = true }); stand(rig("Tam"), TAMP, MEP, t)
-  local m = rig("Mum"); stand(m, MUMP, MEP, t); arm(m, "R", 18, 4); hold(m, P.Basket, "R")
+  local m = rig("Mum"); stand(m, MUMP, MEP, t, "surprised"); arm(m, "R", 18, 4); hold(m, P.Basket, "R")
   return close(m, u, 8, 2, 3.4, 2.9, -0.4, 1.5)
 end)
 shot(438, "E11 then at the man behind me", "belfry", function(t, u, d, T)
@@ -842,34 +848,41 @@ local function confront(t, o)
   return m, me, ma
 end
 shot(444, "E12 what did you do", "belfry", function(t, u, d, T)
-  local m = confront(t); return close(m, u, -6, 0, 3.2, 2.7, -0.4, 1.5)
+  local m = confront(t, { mumClip = "talking_question_two_hands" }); return close(m, u, -6, 0, 3.2, 2.7, -0.4, 1.5)
 end)
 shot(448, "E13 the mayor smiled", "belfry", function(t, u, d, T)
-  local _, _, ma = confront(t); return close(ma, u, 12, 6, 3.6, 3.0, -0.8, 1.7)
+  local _, _, ma = confront(t, { mayorClip = "thoughtful_head_nod" }); return close(ma, u, 12, 6, 3.6, 3.0, -0.8, 1.7)
 end)
 shot(451, "E14 eleven years, where my miners went", "belfry", function(t, u, d, T)
   local _, _, ma = confront(t, { mayorClip = "talking_general" }); head(ma, 6, 35 * math.sin(t * 1.3))
   return close(ma, u, -20, -8, 5, 4, -0.3, 1.6)
 end)
+shot(455, "E14b so this is where my miners went", "belfry", function(t, u, d, T)
+  local _, me = confront(t); stand(me, MEP, MUMP, t, "surprised"); head(me, 4, 20)
+  return close(me, u, -30, -24, 2.8, 2.4, 0.2, 1.5, smooth)
+end)
 shot(462, "E15 she only looked at me", "belfry", function(t, u, d, T)
-  local m = confront(t); return close(m, u, 15, 10, 3.2, 2.8, -0.4, 1.5, smooth)
+  local m = confront(t, { mumClip = "disappointed" }); return close(m, u, 15, 10, 3.2, 2.8, -0.4, 1.5, smooth)
 end)
 
 -- 6. THE TRUTH (the slow section) ----------------------------------------------------------
+shot(467, "E15b she only looked at me", "belfry", function(t, u, d, T)
+  local m, me = confront(t, { mumClip = "disappointed" }); return ots(me, m, u, -1, 50)
+end)
 shot(472, "F1 he sends me a list every year", "belfry", function(t, u, d, T)
-  local m = confront(t); return close(m, u, -4, 2, 3.4, 2.6, -0.4, 1.5, smooth)
+  local m = confront(t, { mumClip = "talking_question_one_hand" }); return close(m, u, -4, 2, 3.4, 2.6, -0.4, 1.5, smooth)
 end)
 shot(479, "F2 I ring what he writes", "belfry", function(t, u, d, T)
-  local _, me = confront(t); return close(me, u, 6, 6, 2.8, 2.4, 0, 1.6, smooth)
+  local _, me = confront(t); stand(me, MEP, MUMP, t, "nervously_look_around"); return close(me, u, 6, 6, 2.8, 2.4, 0, 1.6, smooth)
 end)
 shot(484, "F3 except when I can't", "belfry", function(t, u, d, T)
-  local m = confront(t); head(m, -4, 40 * smooth(t / 0.8)); return close(m, u, 20, 14, 3.4, 3.0, -0.4, 1.5, smooth)
+  local m = confront(t, { mumClip = "disappointed" }); head(m, -4, 40 * smooth(t / 0.8)); return close(m, u, 20, 14, 3.4, 3.0, -0.4, 1.5, smooth)
 end)
 shot(488, "F4 I already gave that mountain your father", "belfry", function(t, u, d, T)
-  local m = confront(t); return close(m, u, 2, -2, 2.9, 2.5, -0.4, 1.5, smooth)
+  local m = confront(t, { mumClip = "telling_a_secret" }); return close(m, u, 2, -2, 2.9, 2.5, -0.4, 1.5, smooth)
 end)
 shot(495, "F5 I wasn't giving it you too", "belfry", function(t, u, d, T)
-  local m = confront(t); bend(m, 6); return close(m, u, -10, -4, 2.8, 2.4, -0.4, 1.5, smooth)
+  local m = confront(t, { mumClip = "standing_arguing" }); bend(m, 6); return close(m, u, -10, -4, 2.8, 2.4, -0.4, 1.5, smooth)
 end)
 shot(501, "F6 she wasn't taking kids", "belfry", function(t, u, d, T)
   confront(t)
@@ -880,7 +893,7 @@ shot(505, "F7 she was hiding them", "belfry", function(t, u, d, T)
   return close(m, u, 25, 20, 4.5, 4, -0.8, 1.3, smooth)
 end)
 shot(509, "F8 I'd just handed him the key", "belfry", function(t, u, d, T)
-  local _, me, ma = confront(t); head(me, -14); arm(ma, "R", 40, 0); hold(ma, P.Key, "R")
+  local _, me, ma = confront(t); stand(me, MEP, MUMP, t, "disappointed"); head(me, -14); arm(ma, "R", 40, 0); hold(ma, P.Key, "R")
   return close(me, u, -25, -15, 2.6, 2.2, 0, 1.5, smooth, -5)
 end)
 
@@ -917,6 +930,11 @@ shot(538, "G4 at dawn I ring every one of them Miner", "belfry", function(t, u, 
   local ma = rig("Mayor"); ringer(ma, MAYR, t, { still = true }); arm(ma, "L", 92, -30)
   return close(ma, u, 15, 5, 4.4, 3.4, -0.5, 1.7)
 end)
+shot(549, "G4b starting with you", "belfry", function(t, u, d, T)
+  local _, me = confront(t, { skip = { Mum = true } }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true })
+  stand(me, MEP, MUMP, t, "surprised")
+  return close(me, u, 10, 4, 2.8, 2.3, 0.2, 1.5, ease5)
+end)
 -- dawn: the same marks in the morning light
 shot(552, "G5 the sun was coming up", "belfryDawn", function(t, u, d, T)
   confront(t, { skip = { Mum = true } }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true })
@@ -934,7 +952,7 @@ shot(563, "G7 but he only knew one rope", "belfryDawn", function(t, u, d, T)
 end)
 shot(569, "G8 I knew all of them", "belfryDawn", function(t, u, d, T)
   local _, me = confront(t, { skip = { Mum = true } }); guardsHold(t); ringer(rig("Mayor"), MAYR, t, { still = true })
-  head(me, 6)
+  stand(me, MEP, MUMP, t, "head_nod_yes"); head(me, 6)
   return close(me, u, 0, 0, 2.4, 1.9, 0, 1.6, ease5)
 end)
 shot(574, "G9 I looked at Tam", "belfryDawn", function(t, u, d, T)
@@ -976,13 +994,17 @@ shot(599, "G14 the first name rang across the whole town", "dawn", function(t, u
   swing(T, 22); crowd(t, { up = true }); pell(t)
   return dolly(V(6004, 2.4, 6), V(6003, 3.4, 2), V(6000, 44, -36), V(6000, 50, -36), u), 60, 40
 end)
+shot(603, "G14b across the whole town", "dawn", function(t, u, d, T)
+  swing(T, 22); crowd(t, { up = true }); pell(t); local p = rig("Pell"); head(p, 30)
+  return close(p, u, 20, 12, 3.4, 2.9, -0.2, 1.4, smooth)
+end)
 shot(607, "G15 Mine. Keeper.", "belfryDawn", function(t, u, d, T)
   local me = ropesScene(t); head(me, 16)
   return close(me, u, 38, 28, 3.2, 2.6, 0.1, 1.5)
 end)
 shot(609, "G16 then the mayor's name", "belfryDawn", function(t, u, d, T)
-  ropesScene(t)
-  return dolly(V(6006.5, 55.4, -29.2), V(6006, 55.0, -29.8), V(6000, 51, -36), V(6000, 50.8, -36.4), u), 64, 9
+  local _, ma = ropesScene(t); clip(ma, "surprised", t); head(ma, 20)
+  return close(ma, u, 66, 60, 4.2, 3.6, 0.3, 1.4, ease5)
 end)
 shot(613, "G17 and after it, nothing at all", "belfryDawn", function(t, u, d, T)
   local _, ma = ropesScene(t, { still = true, mayorDrop = true }); bell(10 * math.exp(-t * 2) * math.sin(t * 4.5))
@@ -1028,7 +1050,12 @@ shot(671, "H6 the mayor is still up there", "belfryDay", function(t, u, d, T)
   local w = 0.5 + 0.5 * math.sin(t * 2 * math.pi * 0.5); arm(ma, "R", lerp(45, 120, w), 14); hold(ma, P.Loaf1, "R", CFrame.new(0, 0.1, 0))
   return dolly(V(5987.5, 51.6, -40), V(5984.5, 52.4, -42), H(ma), H(ma), u), 50, 8
 end)
-shot(677, "H7 the bell only says what the hand tells it", "belfryDay", function(t, u, d, T)
+shot(677, "H7 Mum was right", "belfryDay", function(t, u, d, T)
+  local me = rig("Me"); ringer(me, 3, t, { still = true }); swing(T, 12)
+  local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "thoughtful_head_nod", t); arm(m, "L", 30, 0)
+  return close(m, u, -24, -16, 3.4, 3.0, 0.2, 1.5, smooth)
+end)
+shot(680, "H7b the bell only says what the hand tells it", "belfryDay", function(t, u, d, T)
   local me = rig("Me"); ringer(me, 3, t, { still = true })
   local m = rig("Mum"); at(m, pol(122, 7.0), pol(75, 5.4)); clip(m, "breathing_idle", t); arm(m, "L", 30, 0); head(m, -6)
   swing(T, 12); return dolly(V(6005.6, 52.6, -29.4), V(6005.2, 52.4, -29.9), V(6000, 56.8, -36), V(6000, 56.6, -36), u, smooth), 58, 9
@@ -1075,7 +1102,7 @@ function M.frame(i)
   CUR_EMO = {}; for r in talkers do faceLevel(r, 0) end; table.clear(talkers)
   CUR_EMO = EMO[s.name:match("^%S+")] or {}
   resetSet()
-  local cf, vfov, focus, o = s.fn(t, u, d, T)
+  CUR = s.name:match("^(%S+)"); local cf, vfov, focus, o = s.fn(t, u, d, T)
   o = o or {}
   for _, who in { "Me", "Mum", "Mayor", "Pell" } do
     local r = rig(who); local lv, on = talkLevel(i, who)
