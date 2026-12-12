@@ -25,7 +25,7 @@ for i, p in piers do
 	P("LanternCap", V(0.8, 0.28, 0.8), CF(lp + V(0, 0.55, 0)), C(40, 38, 36), M.Metal)
 	local g = P("LanternGlass", V(0.62, 0.8, 0.62), CF(lp), C(255, 206, 120), M.Neon)
 	P("LanternBase", V(0.8, 0.18, 0.8), CF(lp - V(0, 0.48, 0)), C(40, 38, 36), M.Metal)
-	local l = Instance.new("PointLight"); l.Color = C(255, 200, 130); l.Brightness = 2.2; l.Range = 16; l.Shadows = true; l.Parent = g
+	local l = Instance.new("PointLight"); l.Color = C(255, 200, 130); l.Brightness = 1.3; l.Range = 26; l.Shadows = true; l.Parent = g   -- wide and soft: light the walls, not just the nearest face
 	if i == 1 then
 		-- eleven years of tally marks scratched on the pier face (groups of five), chalk-white
 		local face = p.Position - out * (p.Size.X / 2 + 0.02)

@@ -52,7 +52,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("shots"); ap.add_argument("inp"); ap.add_argument("out")
     ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int, default=None)
-    ap.add_argument("--k", type=float, default=1.0)
+    ap.add_argument("--k", type=float, default=0.0, help="texture calm; 0 since name-bell v2: it flattened the textured materials")
     ap.add_argument("--shutter", type=float, default=0.5, help="fraction of a frame's motion smeared (0.5 = 180 deg shutter)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     names = sorted(f for f in os.listdir(a.inp) if re.fullmatch(r"\d{4}\.jpg", f))

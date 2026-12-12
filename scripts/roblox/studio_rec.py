@@ -1,4 +1,4 @@
-﻿"""Record a Studio video frame by frame (lab/roblox-studio-know-how.md "Rendering").
+"""Record a Studio video frame by frame (lab/roblox-studio-know-how.md "Rendering").
 Pushes a Shots ModuleScript (frame(i) poses the world + camera, camera rolled 90 deg), captures each frame through
 StudioMCP.exe and writes 1080x1920 jpgs. Studio must stay visible (not minimized) the whole time.
 usage: python scripts/roblox/studio_rec.py <Shots.lua> <out_dir> [--from N] [--to N] [--step K] [--frames 1,5,9]
@@ -34,19 +34,19 @@ def polish(im, k=1.0):
     import cv2
     a = np.asarray(im, np.float32) / 255
     s = cv2.bilateralFilter(a, 9, 0.1, 6)                          # grain out, edges kept
-    a = a + (s - a) * 0.7 * k
+    a = a + (s - a) * 0.15 * k   # v2: was 0.7; Old Souls measures 1.7x our fine detail, it is crisp, not smoothed
     sm = cv2.resize(a, (a.shape[1] // 4, a.shape[0] // 4), interpolation=cv2.INTER_AREA)
     lum = (sm * np.array([0.3, 0.6, 0.1], np.float32)).sum(2, keepdims=True)  # luminance: a blue sky is not a hot spot
     hi = np.clip((lum - 0.8) / 0.2, 0, 1) ** 2 * sm                 # only hot spots: lamps, neon, sun glints
     g = cv2.GaussianBlur(hi, (0, 0), 5) + cv2.GaussianBlur(hi, (0, 0), 16) * 0.7
     g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
     a = 1 - (1 - a) * (1 - np.clip(g * 0.12 * k, 0, 1))            # screen the glow on (faint: Old Souls barely glows)
-    a = a + (cv2.GaussianBlur(a, (0, 0), 1.6) - a) * 0.35 * k       # soft, not crunchy
+    a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.2)) * 0.4 * k        # light unsharp (v2: was a soften; Old Souls is crisp)
     a = a + ((a * a * (3 - 2 * a)) - a) * 0.18 * k                  # gentle S-curve
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
     # part-neutralise the frame's colour cast (lantern orange, mossy green) so skin and clothes keep their own colours
-    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (0.6 * k)).astype(np.float32)
+    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (0.3 * k)).astype(np.float32)   # v2: was 0.6; Old Souls keeps its warm lamp colour
     l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.04 * k)  # colour near neutral, not milky (Old Souls)
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
