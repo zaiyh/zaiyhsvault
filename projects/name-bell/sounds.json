@@ -1,0 +1,20 @@
+[
+  {"type": "bell_big", "t": 0.25, "gain": -9},
+  {"type": "town_crowd", "t": 0.0, "dur": 16.0, "gain": -22},
+  {"type": "bell_big", "t": 5.6, "gain": -6},
+  {"type": "footsteps_stairs", "t": 20.4, "dur": 3.0, "gain": -16},
+  {"type": "bell_big", "t": 22.0, "gain": -9},
+  {"type": "town_crowd", "t": 46.0, "dur": 17.0, "gain": -21},
+  {"type": "kids_laugh", "t": 61.4, "gain": -12},
+  {"type": "clock_tick", "t": 63.0, "gain": -20},
+  {"type": "key_lock", "t": 83.2, "gain": -8},
+  {"type": "door_creak", "t": 83.8, "gain": -12},
+  {"type": "footsteps_stairs", "t": 84.5, "dur": 1.6, "gain": -15},
+  {"type": "footsteps_stairs", "t": 118.0, "dur": 1.5, "gain": -13},
+  {"type": "metal_clatter", "t": 119.1, "gain": -16},
+  {"type": "bell_big", "t": 135.1, "gain": -2},
+  {"type": "bells_peal", "t": 135.9, "dur": 6.0, "gain": -12},
+  {"type": "crowd_gasp", "t": 142.1, "gain": -14},
+  {"type": "bells_peal", "t": 148.0, "dur": 4.0, "gain": -16},
+  {"type": "bell_big", "t": 156.2, "gain": -8}
+]

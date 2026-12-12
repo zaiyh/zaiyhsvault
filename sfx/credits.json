@@ -1091,5 +1091,71 @@
   "kind": "oneshot",
   "seconds": 1.5,
   "check": "event stands 64 dB above the quiet parts, at 0.04 s"
+ },
+ "bells_peal": {
+  "title": "All bells ringing at Notre-Dame in Paris",
+  "creator": "Mxsmanic",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Mxsmanic/sounds/139109",
+  "source": "freesound",
+  "query": "church bells ringing",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.0 dB"
+ },
+ "door_creak": {
+  "title": "The Door Creaks: You're Not Alone.wav",
+  "creator": "MATRIXXX_",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/MATRIXXX_/sounds/704612",
+  "source": "freesound",
+  "query": "wooden door creak open",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 65 dB above the quiet parts, at 3.19 s"
+ },
+ "key_lock": {
+  "title": "unlock_door.wav",
+  "creator": "fuzzpapi",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/fuzzpapi/sounds/147347",
+  "source": "freesound",
+  "query": "key unlock lock",
+  "kind": "oneshot",
+  "seconds": 1.14,
+  "check": "event stands 47 dB above the quiet parts, at 1.20 s"
+ },
+ "footsteps_stairs": {
+  "title": "Door opening stairs walking.wav",
+  "creator": "BonnyOrbit",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/BonnyOrbit/sounds/334143",
+  "source": "freesound",
+  "query": "footsteps stairs wooden",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 8.2 dB"
+ },
+ "bell_toll": {
+  "title": "BELLHand-Blue Snowball Microphone, CU_Large, Strike_Nicholas Judy_TDC",
+  "creator": "designerschoice",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/designerschoice/sounds/804746",
+  "source": "freesound",
+  "query": "large bell strike",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 57 dB above the quiet parts, at 0.06 s"
+ },
+ "town_crowd": {
+  "title": "Crowded Park",
+  "creator": "TravieDoodle",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/TravieDoodle/sounds/569185",
+  "source": "freesound",
+  "query": "crowd talking outside",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.3 dB"
  }
 }

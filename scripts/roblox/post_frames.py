@@ -15,6 +15,12 @@ FPS = 30
 def cuts(shots_lua):
     """first frame of every shot, read from the shot(t0, ...) lines"""
     t0s = [float(x) for x in re.findall(r'^shot\(\s*([\d.]+)', open(shots_lua, encoding="utf8").read(), re.M)]
+    words = [os.path.join(os.path.dirname(shots_lua), f) for f in os.listdir(os.path.dirname(shots_lua) or ".") if f.endswith("Words.lua")]
+    if words:   # word-timed shots (name-bell on): shot(w, ...) starts at word w's time - 0.12, as in Shots.lua
+        src = open(shots_lua, encoding="utf8").read()   # plus shots made in a loop: for k, w in { 126, 130 } do shot(w, ...)
+        t0s += [float(x) for g in re.findall(r'^for \w+, w in \{([\d, ]+)\} do', src, re.M) for x in g.split(",")]
+        wt = [float(x) for x in re.findall(r"[-\d.]+", open(words[0], encoding="utf8").read().split("{", 1)[1])]
+        t0s = [max(0.0, wt[int(w)] - 0.12) for w in t0s]
     return sorted({round(t * FPS) for t in t0s})
 
 
