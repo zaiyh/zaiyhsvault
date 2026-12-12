@@ -1135,6 +1135,15 @@ shot(91.00, "G2c at us", "ending", function(t, u, d, T)
   return look(WF + WN * lerp(520, 400, smooth(u)), WF, 0), 54, 450, { noclip = true }
 end)
 M.END = 93.4
+-- thumbnail still only (after END, never in the video): behind both heroes, a little above, the face filling the sky (zaiyh)
+shot(93.5, "THUMB behind them", "ending", function(t, u, d, T)
+  surfaceWorld(90.6); R.metalFace(SF(), { eyes = 1, t = 0.7 }); sky(90.6, 1, 1)
+  local h, r, b, w = endingHeroes(0.7)
+  local mid = (H(r) + H(b)) / 2
+  local dir = (WF - mid).Unit; local flat = V(dir.X, 0, dir.Z).Unit
+  local pos = mid - flat * 10 + flat:Cross(V(0, 1, 0)) * 1.6 + V(0, 2.5, 0)   -- the face sits 6-36 deg up: aim 12 deg up, wide, heroes in the bottom third
+  return look(pos, pos + (flat * math.cos(math.rad(13)) + V(0, math.sin(math.rad(13)), 0)) * 10, 0), 88, 600, { noclip = true }
+end)
 
 ---------------------------------------------------------------- frame driver
 M.shots = S
