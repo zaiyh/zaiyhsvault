@@ -65,7 +65,14 @@ end
 for _, s in { { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } } do
   P(T, "Buttress", V(2.6, TH + 2, 2.6), CF(at(TX + s[1] * (TW / 2), TZ + s[2] * (TW / 2), (TH + 2) / 2)), C(112, 104, 96), M.Slate)
 end
-for _, y in { 8.5, 24.5, 40.5, TH } do P(T, "Course", V(TW + 1.4, 1, TW + 1.4), CF(at(TX, TZ, y)), C(104, 96, 88), M.Slate).Transparency = 0 end
+-- string courses: bands round the outside only (solid slabs here blocked the stair shaft); the one at TH is the belfry floor
+for _, y in { 8.5, 24.5, 40.5 } do
+  for _, sd in { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } } do
+    local sz = sd[1] == 0 and V(TW + 1.4, 1, 0.7) or V(0.7, 1, TW + 1.4)
+    P(T, "Course", sz, CF(at(TX + sd[1] * (TW / 2 + 0.35), TZ + sd[2] * (TW / 2 + 0.35), y)), C(104, 96, 88), M.Slate)
+  end
+end
+P(T, "Course", V(TW + 1.4, 1, TW + 1.4), CF(at(TX, TZ, TH)), C(104, 96, 88), M.Slate)
 -- the string course at TH is the belfry floor (solid): kids sit on it
 -- door: oak planks with iron straps, an arch stone above, a step, two lanterns
 P(T, "DoorStep", V(7, 0.6, 3), CF(at(TX, TZ + TW / 2 + 1.2, 0.3)), C(120, 112, 100), M.Slate)
@@ -94,15 +101,15 @@ do
 end
 task.wait()
 
--- belfry (the bell chamber): four corner piers, open arches, a rail, the bell frame, the big bell, twelve ropes
+-- belfry (the bell chamber, 18 tall so the bell's lip clears every head and camera): four corner piers, open arches, a rail, the bell frame, the big bell, twelve ropes
 local B = folder("Belfry")
 local BY = TH + 0.5                    -- belfry floor top
 for _, s in { { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } } do
-  P(B, "Pier", V(3.4, 14, 3.4), CF(at(TX + s[1] * (TW / 2 - 1.2), TZ + s[2] * (TW / 2 - 1.2), BY + 7)), stone, M.Brick)
+  P(B, "Pier", V(3.4, 18, 3.4), CF(at(TX + s[1] * (TW / 2 - 1.2), TZ + s[2] * (TW / 2 - 1.2), BY + 9)), stone, M.Brick)
 end
 for _, side in { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } } do
   local along = side[1] == 0 and V(TW - 6, 1.6, WT) or V(WT, 1.6, TW - 6)
-  P(B, "ArchTop", along, CF(at(TX + side[1] * (TW / 2 - WT / 2), TZ + side[2] * (TW / 2 - WT / 2), BY + 13)), stone2, M.Brick)
+  P(B, "ArchTop", along, CF(at(TX + side[1] * (TW / 2 - WT / 2), TZ + side[2] * (TW / 2 - WT / 2), BY + 17)), stone2, M.Brick)
   local rail = side[1] == 0 and V(TW - 6, 0.5, 0.5) or V(0.5, 0.5, TW - 6)
   P(B, "Rail", rail, CF(at(TX + side[1] * (TW / 2 - 0.6), TZ + side[2] * (TW / 2 - 0.6), BY + 2.6)), C(86, 60, 40), M.Wood)
   for k = -2, 2 do
@@ -110,11 +117,11 @@ for _, side in { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } } do
     P(B, "Baluster", V(0.35, 2.6, 0.35), CF(at(TX + side[1] * (TW / 2 - 0.6), TZ + side[2] * (TW / 2 - 0.6), BY + 1.3) + p), C(86, 60, 40), M.Wood)
   end
 end
-P(B, "Ceiling", V(TW + 1, 1, TW + 1), CF(at(TX, TZ, BY + 14.3)), C(90, 70, 52), M.WoodPlanks)
+P(B, "Ceiling", V(TW + 1, 1, TW + 1), CF(at(TX, TZ, BY + 18.3)), C(90, 70, 52), M.WoodPlanks)
 P(B, "Floor", V(TW - 2, 0.2, TW - 2), CF(at(TX, TZ, BY + 0.1)), C(110, 84, 60), M.WoodPlanks)
 -- bell frame: two oak beams across, a headstock
-for _, sx in { -1, 1 } do P(B, "Frame", V(1, 1, TW - 3), CF(at(TX + sx * 2.2, TZ, BY + 11.6)), C(80, 56, 36), M.Wood) end
-P(B, "Headstock", V(5.4, 1.2, 1.4), CF(at(TX, TZ, BY + 11)), C(74, 52, 34), M.Wood)
+for _, sx in { -1, 1 } do P(B, "Frame", V(1, 1, TW - 3), CF(at(TX + sx * 2.2, TZ, BY + 15.6)), C(80, 56, 36), M.Wood) end
+P(B, "Headstock", V(5.4, 1.2, 1.4), CF(at(TX, TZ, BY + 15)), C(74, 52, 34), M.Wood)
 -- the big bell: stacked cylinders (crown, waist, sound bow, lip), bronze SmoothPlastic (Metal records too dark)
 local bell = Instance.new("Model"); bell.Name = "BigBell"; bell.Parent = B
 local bronze = C(150, 108, 52)
@@ -125,16 +132,16 @@ local function radius(u)            -- u 0 at the crown .. 1 at the lip
   local w = (u - 0.6) / 0.4; return 2.55 + w * w * 0.75 + w * 0.15
 end
 local BL = 6.4
-P(bell, "Crown", V(0.9, 1.6, 1.6), CF(at(TX, TZ, BY + 10.0)) * CFrame.Angles(0, 0, rad(90)), C(120, 86, 40), M.SmoothPlastic, Enum.PartType.Cylinder)
+P(bell, "Crown", V(0.9, 1.6, 1.6), CF(at(TX, TZ, BY + 14.0)) * CFrame.Angles(0, 0, rad(90)), C(120, 86, 40), M.SmoothPlastic, Enum.PartType.Cylinder)
 for k = 0, 23 do
   local u = (k + 0.5) / 24
   local d = radius(u) * 2
-  P(bell, "S" .. k, V(BL / 24 + 0.02, d, d), CF(at(TX, TZ, BY + 9.6 - u * BL)) * CFrame.Angles(0, 0, rad(90)), bronze, M.SmoothPlastic, Enum.PartType.Cylinder)
+  P(bell, "S" .. k, V(BL / 24 + 0.02, d, d), CF(at(TX, TZ, BY + 13.6 - u * BL)) * CFrame.Angles(0, 0, rad(90)), bronze, M.SmoothPlastic, Enum.PartType.Cylinder)
 end
-P(bell, "Band", V(0.18, radius(0.86) * 2 + 0.1, radius(0.86) * 2 + 0.1), CF(at(TX, TZ, BY + 9.6 - 0.86 * BL)) * CFrame.Angles(0, 0, rad(90)), C(196, 150, 72), M.SmoothPlastic, Enum.PartType.Cylinder)
-P(bell, "Clapper", V(0.6, 3.2, 0.6), CF(at(TX, TZ, BY + 5.6)), C(60, 56, 52), M.SmoothPlastic)
-P(bell, "Ball", V(1.2, 1.2, 1.2), CF(at(TX, TZ, BY + 3.9)), C(60, 56, 52), M.SmoothPlastic, Enum.PartType.Ball)
-bell.WorldPivot = CF(at(TX, TZ, BY + 10.4))    -- swings about the headstock
+P(bell, "Band", V(0.18, radius(0.86) * 2 + 0.1, radius(0.86) * 2 + 0.1), CF(at(TX, TZ, BY + 13.6 - 0.86 * BL)) * CFrame.Angles(0, 0, rad(90)), C(196, 150, 72), M.SmoothPlastic, Enum.PartType.Cylinder)
+P(bell, "Clapper", V(0.6, 3.2, 0.6), CF(at(TX, TZ, BY + 9.6)), C(60, 56, 52), M.SmoothPlastic)
+P(bell, "Ball", V(1.2, 1.2, 1.2), CF(at(TX, TZ, BY + 7.9)), C(60, 56, 52), M.SmoothPlastic, Enum.PartType.Ball)
+bell.WorldPivot = CF(at(TX, TZ, BY + 14.4))    -- swings about the headstock
 -- twelve ropes in a ring, each with a striped sally (the grip): "she taught me every rope"
 local ROPES = Instance.new("Folder"); ROPES.Name = "Ropes"; ROPES.Parent = B
 local sallies = { C(196, 52, 48), C(48, 96, 168), C(230, 196, 70), C(70, 140, 70), C(150, 70, 150), C(220, 130, 50) }
@@ -142,11 +149,12 @@ for k = 1, 12 do
   local a = (k - 0.5) / 12 * math.pi * 2
   local x, z = math.cos(a) * 5.4, math.sin(a) * 5.4
   local r = Instance.new("Model"); r.Name = "Rope" .. k; r.Parent = ROPES
-  P(r, "Line", V(0.14, 10, 0.14), CF(at(TX + x, TZ + z, BY + 8.6)), C(196, 170, 120), M.SmoothPlastic)
-  P(r, "Sally", V(0.32, 1.5, 0.32), CF(at(TX + x, TZ + z, BY + 3.2)), sallies[(k - 1) % 6 + 1], M.Fabric)
+  P(r, "Line", V(0.14, 14, 0.14), CF(at(TX + x, TZ + z, BY + 10.6)), C(196, 170, 120), M.SmoothPlastic)
+  -- rope 12 is the big bell's own rope (the mayor grabs it): thicker, a gold sally
+  P(r, "Sally", k == 12 and V(0.5, 2.0, 0.5) or V(0.32, 1.5, 0.32), CF(at(TX + x, TZ + z, BY + 3.2)), k == 12 and C(214, 172, 74) or sallies[(k - 1) % 6 + 1], M.Fabric)
   P(r, "Tail", V(0.14, 2.2, 0.14), CF(at(TX + x, TZ + z, BY + 1.3)), C(196, 170, 120), M.SmoothPlastic)
-  P(r, "Pulley", V(0.4, 0.8, 0.8), CF(at(TX + x, TZ + z, BY + 13.6)) * CFrame.Angles(0, 0, rad(90)), C(80, 56, 36), M.Wood, Enum.PartType.Cylinder)
-  r.WorldPivot = CF(at(TX + x, TZ + z, BY + 13.6))
+  P(r, "Pulley", V(0.4, 0.8, 0.8), CF(at(TX + x, TZ + z, BY + 17.6)) * CFrame.Angles(0, 0, rad(90)), C(80, 56, 36), M.Wood, Enum.PartType.Cylinder)
+  r.WorldPivot = CF(at(TX + x, TZ + z, BY + 17.6))
 end
 -- the hiding place: bedrolls, blankets, the bread basket, a water pail, candles (kids have lived here 11 years)
 for k = 1, 8 do
@@ -155,10 +163,10 @@ for k = 1, 8 do
   P(B, "Bedroll", V(2.6, 0.5, 1.2), CF(at(TX + x, TZ + z, BY + 0.45)) * CFrame.Angles(0, -a, 0), ({ C(150, 60, 50), C(70, 90, 130), C(120, 110, 80), C(90, 110, 70) })[k % 4 + 1], M.Fabric)
 end
 local basket = Instance.new("Model"); basket.Name = "BreadBasket"; basket.Parent = B
-P(basket, "Weave", V(1.0, 1.8, 1.8), CF(at(TX + 2.4, TZ + 3.2, BY + 0.7)) * CFrame.Angles(0, 0, rad(90)), C(170, 128, 70), M.Fabric, Enum.PartType.Cylinder)
-P(basket, "Handle", V(0.2, 1.4, 1.6), CF(at(TX + 2.4, TZ + 3.2, BY + 1.7)), C(150, 110, 60), M.Wood)
-for k = 1, 3 do P(basket, "Loaf", V(0.9, 0.5, 0.5), CF(at(TX + 2.2 + k * 0.2, TZ + 3.0 + k * 0.15, BY + 1.4)), C(196, 140, 72), M.SmoothPlastic, Enum.PartType.Ball) end
-basket.WorldPivot = CF(at(TX + 2.4, TZ + 3.2, BY))
+P(basket, "Weave", V(1.0, 1.8, 1.8), CF(at(TX - 5.6, TZ + 2.6, BY + 0.7)) * CFrame.Angles(0, 0, rad(90)), C(170, 128, 70), M.Fabric, Enum.PartType.Cylinder)
+P(basket, "Handle", V(0.2, 1.4, 1.6), CF(at(TX - 5.6, TZ + 2.6, BY + 1.7)), C(150, 110, 60), M.Wood)
+for k = 1, 3 do P(basket, "Loaf", V(0.9, 0.5, 0.5), CF(at(TX - 5.8 + k * 0.2, TZ + 2.4 + k * 0.15, BY + 1.4)), C(196, 140, 72), M.SmoothPlastic, Enum.PartType.Ball) end
+basket.WorldPivot = CF(at(TX - 5.6, TZ + 2.6, BY))
 for k = 1, 5 do
   local x, z = rng:NextNumber(-6, 6), rng:NextNumber(-6, 6)
   if math.abs(x) + math.abs(z) > 5 then
@@ -168,7 +176,7 @@ for k = 1, 5 do
   end
 end
 -- the roof on top
-kit("TowerRoof", T, CF(at(TX, TZ, BY + 14.8)), (TW + 3) / 21)
+kit("TowerRoof", T, CF(at(TX, TZ, BY + 18.8)), (TW + 3) / 21)
 task.wait()
 
 -- stair shaft: a spiral of 64 stone steps round a centre column (the story says 200; the camera sees a turn or two)
