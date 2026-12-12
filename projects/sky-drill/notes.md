@@ -172,3 +172,5 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
 
 - v3c: zaiyh: 'see how the audio is separated' in Old Souls. Measured: Old Souls is stereo, voice centred, music wide (side 14.5 dB under mid while speaking); ours was mono. mix_audio.py now writes stereo: voice + effects centred, music keeps its own width. v3c side/mid -15.0 dB. Voice over bed: Old Souls ~5 dB, ours ~6 dB.
 
+- 2026-12-12 (zaiyh): space behind the Anti-Spiral now follows ref_sky_watcher.webp: scripts/roblox/space_backdrop.py paints studio/img/space_backdrop.png (uploaded as rbxassetid://103913214191498), shown on Set_Ending.Space's slab by a SurfaceGui 'Backdrop' (LightInfluence 0, central 46%). The hard neon pink bars (Space parts 1400 long) are hidden. Spiral eye lines thinner (width R*0.045, 4.6 turns). The king's 'flashing' was not found in the new frames: the only in-shot spikes are his mouth and the captions; v3c's folded legs poked through his body and are gone with the new sitting pose.
+
