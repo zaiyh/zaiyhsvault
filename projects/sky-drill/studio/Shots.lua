@@ -1,4 +1,4 @@
--- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
+﻿-- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
 -- frame(i) poses the world for global frame i (30 fps) and sets the camera; the recorder then captures.
 -- Camera is rolled 90 deg so the 9:16 frame uses the viewport's long side (post rotates it back).
 -- Old Souls grammar (lab/camera-old-souls.md): every shot moves, ease-out pushes with a pan, low/high angles,
@@ -351,7 +351,7 @@ end
 ---------------------------------------------------------------- sets
 local SETS = {
   village = { mood = "cave", y0 = 12, floor = 2.04, exp = -1.15 }, quake = { mood = "quake", y0 = 10, floor = 2.0, exp = -0.3 }, shaft = { mood = "shaft", y0 = 10, exp = -0.2 },
-  surface = { mood = "surface", y0 = 80 }, throne = { mood = "throne", y0 = 20 }, ending = { mood = "ending", y0 = 80 },
+  surface = { mood = "surface", y0 = 80 }, throne = { mood = "throne", y0 = 20, exp = 0.85 }, ending = { mood = "ending", y0 = 80 },
 }
 local curSet
 local function useSet(name)
@@ -933,7 +933,7 @@ end)
 shot(73.30, "F5 trust me boy", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_talking", -2)
   local h = KH()
-  return dolly(h + V(-3, -1.2, 7.4), h + V(-2.2, -0.8, 5.6), h + V(0, -0.6, 0), h + V(0, -0.5, 0), u, ease, 3, 5), 48, 6.5, { exposure = 0.6 } -- his face sat in shadow
+  return dolly(h + V(-3, -1.2, 7.4), h + V(-2.2, -0.8, 5.6), h + V(0, -0.6, 0), h + V(0, -0.5, 0), u, ease, 3, 5), 48, 6.5, { exposure = 0.25 } -- his face sat in shadow
 end)
 shot(74.81, "F6 then make me understand", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_idle", 0)
@@ -958,7 +958,7 @@ end)
 shot(79.54, "F8 something worse than me", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_idle", 4)
   local h = KH()
-  return dolly(h + V(-0.4, -0.3, 5.2), h + V(-0.25, -0.2, 4.3), h, h, u, smooth, -2, -3), 40, 4.6, { exposure = 0.6 }
+  return dolly(h + V(-0.4, -0.3, 5.2), h + V(-0.25, -0.2, 4.3), h, h, u, smooth, -2, -3), 40, 4.6, { exposure = 0.25 }
 end)
 shot(81.71, "F9 the palace went silent", "throne", function(t, u, d, T)
   throneGuards(t); king(t, "sitting_idle", 4)

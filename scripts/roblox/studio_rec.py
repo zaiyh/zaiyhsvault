@@ -40,13 +40,14 @@ def polish(im, k=1.0):
     hi = np.clip((lum - 0.8) / 0.2, 0, 1) ** 2 * sm                 # only hot spots: lamps, neon, sun glints
     g = cv2.GaussianBlur(hi, (0, 0), 5) + cv2.GaussianBlur(hi, (0, 0), 16) * 0.7
     g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
-    a = 1 - (1 - a) * (1 - np.clip(g * 0.45 * k, 0, 1))            # screen the glow on
+    a = 1 - (1 - a) * (1 - np.clip(g * 0.35 * k, 0, 1))            # screen the glow on
     a = a + (cv2.GaussianBlur(a, (0, 0), 1.6) - a) * 0.35 * k       # soft, not crunchy
     a = a + ((a * a * (3 - 2 * a)) - a) * 0.25 * k                  # S-curve contrast
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
-    l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.14 * k)  # colour
-    a = a * np.array([1 + 0.035 * k, 1, 1 - 0.04 * k], np.float32)  # warm
+    # part-neutralise the frame's colour cast (lantern orange, mossy green) so skin and clothes keep their own colours
+    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (0.3 * k)).astype(np.float32)
+    l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.08 * k)  # colour
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     r2 = ((xx / w - 0.5) / 0.5) ** 2 + ((yy / h - 0.5) / 0.5) ** 2

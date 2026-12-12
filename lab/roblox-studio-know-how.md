@@ -212,3 +212,10 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   a light soften, an S-curve, a highlight roll-off, +14% colour, a warm shift and a vignette. Fix burnt faces at the source
   (per-set `exp`: the village is -1.15), not in the grade. Dark close-ups get `{ exposure = 0.6 }` on the shot.
 - Every quoted line gets the talking-face swap (Sky Drill: Big Bro, King; laughing villagers and the Chief too).
+- **Lighting pass findings (2026-12-12).** Lighting is already LightingStyle Realistic + PrioritizeLightingQuality (the
+  Unified Lighting name for Future; Technology itself is script-locked). The bad casts came from the LIGHTS, not the grade:
+  three 215,240,110 lights at brightness 4 turned the quake/shaft rock sickly green (now 255,225,185), and 232 deep-orange
+  lanterns made skin lemon-yellow (each moved 35% toward white, attribute Desat). The grade then only part-neutralises the
+  frame's cast (30% grey-world), with no warm shift. Throne room exp 0.85. Check a one-frame-per-shot sheet before recording.
+- Legacy accessories (no attachment, `AttachmentPoint` + HeadWeld) can sit low on scaled heads: raise HeadWeld.C0
+  (Chief's WizardBeard +0.32).
