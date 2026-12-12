@@ -1117,7 +1117,7 @@ function M.frame(i)
       if x:IsA("BasePart") then local t0 = x:GetAttribute("T0"); if t0 == nil then t0 = x.Transparency; x:SetAttribute("T0", t0) end; x.Transparency = hide and 1 or t0 end
     end
   end
-  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.UpVector * 1.2 + cf.RightVector * 1.4); P.Fill.PointLight.Brightness = SETS[s.set].fill; used[P.Fill] = true end
+  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = SETS[s.set].fill * 0.8; used[P.Fill] = true end   -- a 3/4 key from above the side: a fill at the lens lit faces flat white
   cf = handheld(cf, T)
   -- 9:16 frame on the viewport's long side: roll the camera 90 deg, set the viewport-vertical FOV to the frame's horizontal FOV
   cam.CameraType = Enum.CameraType.Scriptable
