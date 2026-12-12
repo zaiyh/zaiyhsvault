@@ -200,3 +200,9 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   +contrast/+saturation. Capture supersamples 1.25x (stitch larger, INTER_AREA down): smooths edges and texture stair-steps.
   More supersampling needs a wider viewport (Studio's side panels leave 1452 px; 1.6x would need 12 tiles a frame).
 - Ending reveal: hide the watcher (pivot +5000 after R.ending) until the beat that reveals it; Lua `c and nil or x` is always x.
+- **Talking mouths, v3 (replaces the MouthCard above; zaiyh 2026-12-12: "making a circle around the mouth").** Never lay a
+  card over a face: a skin patch always shows a ring. Swap the face itself, like Old Souls: `scripts/roblox/talk_faces.py`
+  takes the face (thumbnails.roblox.com gives 700x700 PNGs of any decal/image asset), erases the drawn mouth in the image
+  (decal: alpha 0, so the real head shows; painted head texture: inpaint), draws mid/wide open mouths in the face's own ink,
+  and Shots `faceLevel` swaps Decal.Texture (or the head accessory's SpecialMesh.TextureId for faces painted on a mesh).
+  Uploaded set: assets/roblox/talkfaces. upload_image needs a local http.server that really serves the folder (check 200 first).

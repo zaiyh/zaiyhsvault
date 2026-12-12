@@ -157,33 +157,37 @@ local TALK = {
   { 2244, "002211101122110011012211011010211011", "BigBro" },
   { 2386, "0011011011011012211001221112211101101101101021102211000", "King" },
 }
-local MOUTH_IMG = { [0] = "", "rbxassetid://125555576134026", "rbxassetid://115920271840473" }
-local MOUTH_AT = { BigBro = { y = 0.66, w = 0.42 }, King = { y = 0.8, w = 0.34 }, default = { y = 0.64, w = 0.38 } }
-local cards = {}
-local function mouthCard(r)
-  local h = r.Head
-  local c = h:FindFirstChild("MouthCard")
-  if not c then
-    local s = h.Size.Y
-    c = Instance.new("Part"); c.Name = "MouthCard"; c.Size = V(1.25 * s, 1.25 * s, 0.05); c.Transparency = 1
-    c.CanCollide = false; c.CastShadow = false; c.Massless = true; c.Anchored = true
-    local w = Instance.new("Weld"); w.Part0 = h; w.Part1 = c; w.C0 = CFrame.new(0, 0, -0.62 * s); w.Parent = c
-    local g = Instance.new("SurfaceGui"); g.Name = "G"; g.Face = Enum.NormalId.Front; g.PixelsPerStud = 400; g.LightInfluence = 1; g.Parent = c
-    local at = MOUTH_AT[r.Name] or MOUTH_AT.default
-    local function lab(n, img, sx, sy)
-      local l = Instance.new("ImageLabel"); l.Name = n; l.BackgroundTransparency = 1; l.Image = img; l.AnchorPoint = Vector2.new(0.5, 0.5)
-      l.Position = UDim2.fromScale(0.5, at.y); l.Size = UDim2.fromScale(sx, sy); l.Parent = g; return l
-    end
-    lab("Patch", "rbxassetid://120587629007141", at.w * 1.75, at.w * 0.9).ImageColor3 = h.Color:Lerp(Color3.new(0, 0, 0), 0.1) -- a touch darker: GUI light runs brighter than the head's shading; wide enough to hide the drawn smile's outline
-    lab("Mouth", "", at.w, at.w * 0.5)
-    c.Parent = h
+-- Talking = swapping the whole face for a version of the same face with its mouth redrawn open (Old Souls swaps face
+-- decals). No overlay card: a card over the face always showed a ring (zaiyh, 2026-12-12). Made by scripts/roblox/talk_faces.py.
+-- original face decal id -> { mid, wide }
+local TALKFACE = {
+  ["106784400879270"] = { "rbxassetid://129376358356318", "rbxassetid://140648605843826" }, -- Big Bro, Kid1
+  ["14030506"] = { "rbxassetid://114869716046151", "rbxassetid://120614817070680" },         -- Chief, Farmer3
+  ["4635943840"] = { "rbxassetid://98421869484325", "rbxassetid://86442755543587" },         -- Kid2, Digger4
+  ["629933140"] = { "rbxassetid://115331853188825", "rbxassetid://80732625145625" },         -- Kid3
+  ["150070305"] = { "rbxassetid://130571173963549", "rbxassetid://87570311728216" },         -- Kid4, Digger3
+  ["209715003"] = { "rbxassetid://124736181217212", "rbxassetid://71994962818726" },         -- Digger2
+}
+-- the King's face is painted into his head accessory's texture
+local KING_TEX = { [0] = "rbxassetid://122050998753020", "rbxassetid://130493246757921", "rbxassetid://97021643724955" }
+local talkers = {}
+local function faceLevel(r, lv)
+  if r.Name == "King" then
+    local m = r:FindFirstChild("Accessory (Lordgenome)", true); m = m and m.Handle:FindFirstChildOfClass("SpecialMesh")
+    if m then m.TextureId = KING_TEX[lv] end
+    return
   end
-  cards[c] = true
-  return c
+  local d = r.Head:FindFirstChildOfClass("Decal"); if not d then return end
+  local base = d:GetAttribute("Face0"); if not base then base = d.Texture; d:SetAttribute("Face0", base) end
+  local t = TALKFACE[base:match("%d+")]
+  d.Texture = (lv > 0 and t) and t[lv] or base
 end
-local function mouth(r, lv)
-  local c = mouthCard(r)
-  c.G.Patch.Visible = lv > 0; c.G.Mouth.Visible = lv > 0; c.G.Mouth.Image = MOUTH_IMG[lv]
+local function mouth(r, lv) faceLevel(r, lv); talkers[r] = true end
+do -- preload so a swapped face shows on the frame it is set, not one capture late
+  local ids = {}
+  for _, t in TALKFACE do for _, x in t do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end end
+  for _, x in KING_TEX do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end
+  pcall(function() game:GetService("ContentProvider"):PreloadAsync(ids) end)
 end
 local function talkLevel(i, who)
   for _, s in TALK do
@@ -1045,7 +1049,7 @@ function M.frame(i)
   useSet(s.set)
   table.clear(used)
   for _, r in A:GetChildren() do resetJoints(r) end
-  for c in cards do c.G.Patch.Visible = false; c.G.Mouth.Visible = false end
+  for r in talkers do faceLevel(r, 0) end; table.clear(talkers)
   SPIN = nil
   local cf, vfov, focus, o = s.fn(t, u, d, T)
   o = o or {}
