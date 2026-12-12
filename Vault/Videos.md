@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Nobody Goes Above Ground (`sky-drill`) | in progress (stage 4 next) | – | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
+| Nobody Goes Above Ground (`sky-drill`) | v1 rendered 2026-12-11, waiting for zaiyh | out/Sky Drill v1.mp4 | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
 | Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | – | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
 | Liars Turn Blue Here (`liars-blue`) | finished, approved 2026-12-09 | 64.8 | [[projects/liars-blue/notes\|notes]], [[projects/liars-blue/beats\|beats]], [[lab/reports/liars-blue\|report]] |
 | gnomes (`gnomes`) | done | 69.0 | [[projects/gnomes/notes\|notes]], [[projects/gnomes/beats\|beats]], [[projects/gnomes/revision\|revision]], [[lab/reports/gnomes\|report]] |
@@ -29,7 +29,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 | lanterns (`lanterns`) | done | – | [[projects/lanterns/NOTES\|notes]], [[projects/lanterns/beats\|beats]] |
 
 ## Nobody Goes Above Ground
-Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. Next: stage 4. Start with [[projects/sky-drill/HANDOFF|the handoff]].
+Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. v1 filmed in Roblox Studio by script (studio_rec.py, 76 shots, 2802 frames), one-word captions, "Fallen Down" 10 dB under the voice. Waiting for zaiyh's review. Start with [[projects/sky-drill/HANDOFF|the handoff]].
 
 ## Planned
 - **Magic Academy**: ordinaries vs extraordinaries (nobles). The ordinary hero is the strongest. Dark revenge ending. Can run longer than usual.

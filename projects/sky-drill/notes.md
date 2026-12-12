@@ -148,3 +148,11 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
     - ending(set, {reveal, fold, t}): the clouds drift the wrong way and fold open into a ring around the SkyWatcher, which descends.
     - clip(rig, name, t): any MixamoR6 clip.
   - **King:** seated on the throne, facing +Z. sitting_idle covers the arms. The legs are code-posed via hip C0 (rest C0 position (+-s, -s, 0), s = Torso.Size.Y/2 = 2.1 at his ScaleTo 2.1; rotate Z +90 right / -90 left). He is lifted 0.9 so his legs rest on the cushion (Seated attribute).
+
+## v1 (2026-12-11)
+- Filmed in Studio place "3newwwww" (saved as version 70) by `studio/Shots.lua` + `scripts/roblox/studio_rec.py` into
+  public/blender/skydrill (2802 frames, 30 fps, 93.4 s). Review sheets: out/sky-drill/sheet12_*.jpg.
+- Villagers: Chief, Digger1-4, Farmer1-3, Kid1-4 in earthy work clothes (no City.People avatars: moved to ServerStorage.HiddenSets).
+- A few grass patches round the crater (zaiyh: "a little bit of grass"). King re-seated: HRP upright at (2000, 12.7, 951.2) facing +Z.
+- Captions one word at a time (make_captions.py); mix = narration + "Fallen Down" 10 dB under + sounds.json cues.
+- Known weak spots: D6 "through rock" is a white flash, E3 soldiers shot is mostly a wall, the falling drill-shaft shots are close on the face.
