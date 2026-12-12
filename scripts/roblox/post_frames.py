@@ -1,4 +1,4 @@
-﻿"""Second look pass over recorded frames (zaiyh 2026-12-12: "still super grainy" next to Old Souls; asked for more post and
+"""Second look pass over recorded frames (zaiyh 2026-12-12: "still super grainy" next to Old Souls; asked for more post and
 motion blur). Runs after studio_vrec.py / studio_rec.py, on frames that already had polish().
 1. Motion blur: each frame is blended with its neighbours (1-2-1 weights) inside its own shot, never across a cut.
    That is camera-move blur and it also stops fine textures (cave rock, stone floor) shimmering frame to frame.
@@ -57,7 +57,7 @@ def main():
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     names = sorted(f for f in os.listdir(a.inp) if re.fullmatch(r"\d{4}\.jpg", f))
     n = int(names[-1][:4]) + 1; b = min(a.b or n, n)   # highest frame, not the file count: a test may hold only some ranges
-    starts = cuts(a.shots) + [10 ** 9]
+    starts = sorted({0, *cuts(a.shots)}) + [10 ** 9]   # frame 0 opens the first shot even when shot 1 starts a few frames in
     shot_of = lambda i: max(s for s in starts if s <= i)
     load = lambda i: cv2.imread(os.path.join(a.inp, f"{i:04d}.jpg")).astype(np.float32) / 255
 
