@@ -99,3 +99,14 @@ Blender sources: scripts/blender/props (metal_face, mushroom_big, mushroom_patch
   - **Suit:** scripts/blender/props/robosuit.py builds library/robosuit (robot_head/torso/arm/leg). Each piece is centred on its R6 part, front -Y: a steel shell, navy joints, cyan neon lights and a 'paintred' accent.
   - **In Studio:** the templates are in SetKit.RobotSuit; ServerStorage.RobotSuitKit.suit(model, accent) welds them onto an R6 dummy and strips its catalog items.
   - **Robots:** all Town_Robots and the RobotCitizens templates are suited, with 6 accent colours in rotation. The catalog robot items are no longer used.
+- 2026-12-11, zaiyh on suit v1: "they look too childish". Suit v2 in robosuit.py:
+  - **Shapes:** tapered armour plates (taper()), a narrow eye slit, a hex reactor, exposed knee and elbow joints and pistons, panel seams.
+  - **Studio colours:**
+    - gunmetal: SmoothPlastic (62,72,90)
+    - darkmetal: SmoothPlastic (30,36,50)
+    - metal: DiamondPlate (95,100,110)
+    - lightline: Neon (170,225,255)
+    - accent: Metal, muted, in rotation: (130,30,32), (180,125,40), (55,85,125), (160,75,30), (85,95,50), (180,172,150)
+    - under-body: (32,32,36)
+  - Mid-grey reads tan under the warm surface sun, so keep the metals cool and dark.
+  - Each make() prints its bbox centre to the build log; Studio uses those numbers as OFF so the piece pivots on its body part.

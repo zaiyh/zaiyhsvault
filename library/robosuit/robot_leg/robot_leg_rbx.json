@@ -1,1 +1,1 @@
-{"steel": ["SmoothPlastic", [196, 190, 200]], "navy": ["SmoothPlastic", [62, 80, 120]], "paintred": ["SmoothPlastic", [200, 42, 40]], "cyan": ["Neon", [90, 205, 225]]}
+{"darkmetal": ["Metal", [42, 42, 48]], "gunmetal": ["Metal", [92, 96, 106]], "metal": ["Metal", [72, 72, 76]], "paintred": ["SmoothPlastic", [200, 42, 40]], "void": ["SmoothPlastic", [8, 8, 12]]}
