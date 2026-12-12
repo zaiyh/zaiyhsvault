@@ -206,3 +206,9 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
   (decal: alpha 0, so the real head shows; painted head texture: inpaint), draws mid/wide open mouths in the face's own ink,
   and Shots `faceLevel` swaps Decal.Texture (or the head accessory's SpecialMesh.TextureId for faces painted on a mesh).
   Uploaded set: assets/roblox/talkfaces. upload_image needs a local http.server that really serves the folder (check 200 first).
+- **Look pass (Old Souls grade), 2026-12-12.** Studio refuses script writes to Lighting.Technology, and DOF/Blur break
+  near characters, so the look is finished in `studio_rec.polish()` on every frame (REC_POLISH=0 for raw):
+  bilateral smoothing (texture grain out, edges kept), a glow from luminance hot spots only (a blue sky must not glow),
+  a light soften, an S-curve, a highlight roll-off, +14% colour, a warm shift and a vignette. Fix burnt faces at the source
+  (per-set `exp`: the village is -1.15), not in the grade. Dark close-ups get `{ exposure = 0.6 }` on the shot.
+- Every quoted line gets the talking-face swap (Sky Drill: Big Bro, King; laughing villagers and the Chief too).

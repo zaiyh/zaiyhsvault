@@ -24,6 +24,34 @@ def post(raw):
     return im.crop((0, top, w, top + fh)).resize((1080, 1920), Image.LANCZOS)
 
 ROT = int(os.environ.get("REC_ROT", "90"))
+POLISH = os.environ.get("REC_POLISH", "1") == "1"
+
+
+def polish(im, k=1.0):
+    """The look pass that Studio's script-locked lighting can't do (zaiyh: graphics grainy and weak next to Old Souls).
+    Edge-preserving smoothing takes the grain out of textures, bright areas glow (two blur sizes), a light soften,
+    then a warm S-curve grade with a bit more colour and a vignette. k scales the whole pass."""
+    import cv2
+    a = np.asarray(im, np.float32) / 255
+    s = cv2.bilateralFilter(a, 9, 0.1, 6)                          # grain out, edges kept
+    a = a + (s - a) * 0.7 * k
+    sm = cv2.resize(a, (a.shape[1] // 4, a.shape[0] // 4), interpolation=cv2.INTER_AREA)
+    lum = (sm * np.array([0.3, 0.6, 0.1], np.float32)).sum(2, keepdims=True)  # luminance: a blue sky is not a hot spot
+    hi = np.clip((lum - 0.8) / 0.2, 0, 1) ** 2 * sm                 # only hot spots: lamps, neon, sun glints
+    g = cv2.GaussianBlur(hi, (0, 0), 5) + cv2.GaussianBlur(hi, (0, 0), 16) * 0.7
+    g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
+    a = 1 - (1 - a) * (1 - np.clip(g * 0.45 * k, 0, 1))            # screen the glow on
+    a = a + (cv2.GaussianBlur(a, (0, 0), 1.6) - a) * 0.35 * k       # soft, not crunchy
+    a = a + ((a * a * (3 - 2 * a)) - a) * 0.25 * k                  # S-curve contrast
+    # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
+    a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
+    l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.14 * k)  # colour
+    a = a * np.array([1 + 0.035 * k, 1, 1 - 0.04 * k], np.float32)  # warm
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r2 = ((xx / w - 0.5) / 0.5) ** 2 + ((yy / h - 0.5) / 0.5) ** 2
+    a = a * (1 - 0.2 * k * np.clip(r2 - 0.25, 0, 1))[..., None]    # vignette
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
 # The frame's camera is pitched to a few angles about its own centre (pure rotation, so the tiles stitch exactly) and
@@ -116,6 +144,7 @@ def main():
                     print("retry", i, str(e)[:200], flush=True); time.sleep(2)
             else:
                 sys.exit(f"frame {i} failed")
+            if POLISH: img = polish(img)
             img.save(dst, quality=92); done += 1
             if a.sheet: thumbs.append((info, img.resize((270, 480))))
             if done % 30 == 0: print(f"{done} frames, {(time.time() - t0) / done:.2f} s/frame, at {info}", flush=True)
