@@ -69,7 +69,11 @@ The reference is "Stitched Together" (@Gneef, 2 min 54 s). Its technique is list
 
 Each beat names what it does: **new info / new question / changes understanding / raises stakes / plants a payoff**. A beat that does none of these is cut or rewritten. Retention comes from the story itself (open loops, delayed answers, mini-reveals, dramatic irony), not only from cuts and zooms. Don't withhold simple information just to tease, and don't open a loop that never closes.
 
-## Final gate (scored 1–5 before showing the script; anything under 4 is revised first)
+## Final gate (scored out of 10 before showing the script; every line must be 10, anything less is rewritten first)
+
+zaiyh, 2026-12-12: "every story needs to be 10 out of 10." Also re-read the Old Souls transcript before writing and write
+like a person: an honest narrator ("Honestly, I..."), real dialogue, the reveal worked out in plain logic, every detail
+planted and paid. Cut any line that only sounds clever or is a list of cute world examples (name-bell script v2).
 
 The hook creates curiosity · the central mystery is compelling · developments are meaningful · clues are planted and paid off · stakes escalate · the twist is unexpected but logical · the ending pays off or reframes the opening · a viewer couldn't call the ending at the midpoint.
 
