@@ -1,4 +1,4 @@
-﻿-- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
+-- Sky Drill: every shot as a pure function of time (lab/roblox-studio-know-how.md "frame by frame").
 -- frame(i) poses the world for global frame i (30 fps) and sets the camera; the recorder then captures.
 -- Camera is rolled 90 deg so the 9:16 frame uses the viewport's long side (post rotates it back).
 -- Old Souls grammar (lab/camera-old-souls.md): every shot moves, ease-out pushes with a pan, low/high angles,
@@ -274,7 +274,8 @@ end
 
 local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  if P then return end
+  if P and P:FindFirstChild("DrillCord") then return end
+  if P then P:Destroy() end -- an older prop set: rebuild it
   P = Instance.new("Folder"); P.Name = "ShotProps"
   for i = 1, 6 do shovel("Shovel" .. i).Parent = P end
   for i = 1, 4 do pail("Pail" .. i).Parent = P end
@@ -318,6 +319,10 @@ local function ensureProps()
     mk(bit, "ridge" .. s .. i, V(0.07, 0.05, 0.11), CFrame.Angles(0, a, 0) * CFrame.new(rr, -0.1 - i * 0.09, 0) * CFrame.Angles(0, 0, rad(30)), Color3.fromRGB(245, 230, 170), Enum.Material.Metal)
   end end
   bit.WorldPivot = CFrame.new(); bit.Parent = P -- no PrimaryPart: the collar cylinder is turned 90 deg and made it tumble
+  -- the cord it hangs from (zaiyh: it floated in his chest on nothing): two strands from the collar up round his neck
+  local cord = Instance.new("Model"); cord.Name = "DrillCord"
+  for _, n in { "L", "R" } do mk(cord, n, V(1, 0.03, 0.03), CFrame.new(), Color3.fromRGB(40, 28, 22), Enum.Material.Fabric) end
+  cord.Parent = P
   -- spin glow on the drill
   local glow = mk(P, "DrillGlow", V(0.5, 0.5, 0.5), CFrame.new(), Color3.fromRGB(120, 230, 255), Enum.Material.Neon, Enum.PartType.Ball)
   glow.Transparency = 0.35; local pl = Instance.new("PointLight"); pl.Color = glow.Color; pl.Range = 10; pl.Brightness = 3; pl.Parent = glow
@@ -450,7 +455,21 @@ local function spinDrill(t) SPIN = t * 14; used[P.DrillBit] = true end
 local function unspin() SPIN = nil end
 local function bitCF(r)
   local s = r:GetScale()
-  return limbCF(r, "Torso") * CFrame.new(0, 0.25 * s, -0.56 * s) * CFrame.Angles(0, SPIN or 0, 0)
+  -- hangs clear of the chest (torso front is z -0.5) with a slight swing, then turns about its own axis
+  return limbCF(r, "Torso") * CFrame.new(0, 0.1 * s, -0.82 * s) * CFrame.Angles(0.07 * math.sin((SPIN or 0) * 0.3), 0, 0) * CFrame.Angles(0, SPIN or 0, 0)
+end
+-- the cord strands: from the bit's collar over the top of the chest to either side of the neck
+local function hangBit(r)
+  local s = r:GetScale(); local tc = limbCF(r, "Torso")
+  local top = bitCF(r).Position
+  for k, n in { L = -1, R = 1 } do
+    local nk = (tc * CFrame.new(n * 0.28 * s, 1.0 * s, -0.52 * s)).Position
+    local a = top + (tc.RightVector * n * 0.03) + V(0, 0.03, 0)
+    local p = P.DrillCord[k]; p.Size = V((nk - a).Magnitude, 0.03, 0.03)
+    p.CFrame = CFrame.lookAt((a + nk) / 2, nk) * CFrame.Angles(0, math.rad(90), 0)
+  end
+  used[P.DrillCord] = true
+  local cd = r:FindFirstChild("CoreDrill"); if cd then cd.Handle.Transparency = 1 end -- the pendant mesh can't turn: the bit replaces it
 end
 -- the bit on show, not turning; returns its middle (camera target)
 local function showBit(r) SPIN = SPIN or 0; used[P.DrillBit] = true; return bitCF(r).Position + V(0, -0.3, 0) end
@@ -769,9 +788,11 @@ shot(46.20, "C11 my drill spun", "quake", function(t, u, d, T)
   R.metalFace(QF(), { eyes = 1, rise = 0, t = t })
   local r = rig("Riko"); put(r, 416.5, 2016, 418, 2004); clip(r, "surprised", t + 0.6)
   spinDrill(t); drillGlow(1, T)
+  workspace.Set_QuakeSite.Rubble.rock.Transparency = 1 -- the big rubble lump sat between the lens and the bit (a cheat, never seen in this close-up)
   -- close on the drill itself, level camera: the drill turns, not the lens (v1 rolled the camera instead)
   local c = bitCF(r).Position + V(0, -0.3, 0)
-  return dolly(c + V(-1.8, 0.6, -3.6), c + V(-0.9, 0.3, -2.2), c, c, u, ease), 44, 2.4, { exposure = -1.0 } -- drill glow blew the frame white
+  -- wide enough to see the cord run up to his neck, so it reads as a pendant, not a thing floating in his chest
+  return dolly(c + V(-2.0, 2.0, -4.4), c + V(-1.2, 1.5, -3.0), c + V(0, 0.4, 0), c + V(0, 0.3, 0), u, ease), 44, 3.4, { exposure = -1.0 } -- drill glow blew the frame white
 end)
 
 -- 4. GOING UP --------------------------------------------------------------
@@ -1096,7 +1117,7 @@ function M.frame(i)
   for _, r in A:GetChildren() do resetJoints(r) end
   CUR_EMO = {}; for r in talkers do faceLevel(r, 0) end; table.clear(talkers)
   CUR_EMO = EMO[s.name:match("^%S+")] or {}
-  SPIN = nil
+  SPIN = nil; workspace.Set_QuakeSite.Rubble.rock.Transparency = 0
   local cf, vfov, focus, o = s.fn(t, u, d, T)
   o = o or {}
   for _, who in { "BigBro", "King" } do
@@ -1116,7 +1137,8 @@ function M.frame(i)
   for _, r in A:GetChildren() do if not used[r] then park(r) else solve(r) end end
   if s.set == "throne" then solve(workspace.King) end
   if s.set == "surface" or s.set == "ending" then for _, r in workspace.Town_Robots:GetChildren() do solve(r) end end
-  if SPIN then P.DrillBit:PivotTo(bitCF(rig("Riko"))) end
+  local cd = rig("Riko"):FindFirstChild("CoreDrill"); if cd then cd.Handle.Transparency = 0 end
+  if SPIN then P.DrillBit:PivotTo(bitCF(rig("Riko"))); hangBit(rig("Riko")) end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   -- never film from inside a wall or crate: if something solid sits between the subject and the lens, move in front of it
   if not o.noclip and s.set ~= "throne" then
