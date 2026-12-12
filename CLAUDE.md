@@ -15,7 +15,8 @@ copying them. After each video: update its row in `Vault/Videos.md` and "Right n
 - Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
   Last video: `projects/liars-blue` ("Liars Turn Blue Here"), finished and approved by zaiyh 2026-12-09 (out/liars-blue_blender.mp4).
-  In progress: `projects/sky-drill` ("Nobody Goes Above Ground"), voice approved, stage 4 next: read its HANDOFF.md first.
+  Finished: `projects/sky-drill` ("Nobody Goes Above Ground"), approved by zaiyh 2026-12-12 (out/Sky Drill v4b.mp4).
+- **New video: zaiyh pastes `lab/MASTER-PROMPT.md`.** Read it and run its SEND CHECK on everything you send.
   Finished: `projects/royals` ("Don't Outshine The Royals"), final approved by zaiyh 2026-12-11 (out/Royals full render v14.mp4).
 - Roblox Studio videos (Old Souls style): `lab/old-souls-study.md`, then `lab/roblox-studio-know-how.md` (rendering, animation, faces, light, camera maths, kits, traps).
 - Fights and action beats: follow `skills/fight-scenes-animations-vfx/SKILL.md` ("Fight scenes / animations with VFX").

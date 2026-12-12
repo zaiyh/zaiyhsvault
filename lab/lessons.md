@@ -729,3 +729,21 @@ nature, and keep the architecture and furniture blocky. Aim for a clear mix in e
 
 - **Check the mix as a phone hears it** (Sky Drill, 2026-12-12): phone speakers play nothing under about 350 Hz. A bass-heavy music bed that measures fine full-band all but disappears on a phone. Measure voice over music with a 350 Hz high-pass, and match music tracks on that band (mix_audio.py does this now; use --bed-tilt to brighten a bassy bed).
 
+
+## Sky Drill post-mortem (zaiyh, 2026-12-12): what cost the most rounds
+The first video made in Roblox Studio (frame-by-frame capture). It reached v4b and was approved after about 25 rounds of notes. Most of those notes were things I could have caught myself:
+- **Never send a frame with a visible fault.** zaiyh: "How are you going to send me a storyboard picture with a character with the hair floating above his head and not fix it?" Before anything is sent, run the SEND CHECK in lab/MASTER-PROMPT.md: hair on heads, feet on the ground, mouths moving, walks with real steps, faces that fit the moment, nothing inside a body, a prop or a rock.
+- **Tests first, short ones.** No full render until zaiyh has seen a short test (10 s or less) of the change. Long tests annoyed him ("why are these tests taking so long?").
+- **Check Old Souls before building or recording, every time.** The castle went up as "open land and a castle" with no forest, no road and no walls. Old Souls places are lived in: trees, roads, walls, ships in the sky, varied colours.
+- **When zaiyh gives a reference image, use it directly.** For the Anti-Spiral's space I first invented a neon pink bar. The storyboard reference was the answer and he had to point at it.
+- **Verify the real output, not a side check.** Studio caches require() per ModuleScript, so recordings ran old SetRigs code while my checks (on a :Clone()) passed. Two approved fixes (robot walk, spiral spin) never reached the video. Measure in the recorded frames themselves.
+- **Motion has to read at playback speed.** A spin of 0.4 turns a second looked still, and the drill once "spun" only because the camera did. Compare frames a few apart. If the change is subtle on a contact sheet, it is invisible on a phone.
+- **Real ground under every walker.** Robots walked through rocks, and Big Bro stood on thin air on the robot head. Raycast the ground under each foot, and keep walkers inside measured clear space.
+- **Faces fit the story beat.** Smiling while being captured is wrong; angry or scared is right. A higher being on screen means scrambled, terrified, puzzled faces.
+- **Mouths stay inside the face** (they grew past the head). Every speaking character talks.
+- **Mixamo sit clips fold R6 legs up.** Check seated legs hang down and are not inside the chair.
+- **Lighting: change in small steps.** The cave went too bright, then warm, then too dark. Make one change and send one still.
+- **Models: build in Blender, import into Studio, and keep them in library/.** Store imports looked terrible (the wheelbarrow), and a wheelbarrow should not take 20-30 minutes. Robots wear suits over the same body as the cast, not a separate childish robot.
+- **Do not overcomplicate or over-ask.** zaiyh: "Just make all the sets and make them look good." Do the work, show models as they are made, give short and honest ETAs, and explain steps plainly when he is lost.
+- **Phone first for sound and picture.** He watches and uploads from his phone: check the mix with a 350 Hz high-pass (lesson above), and deliver HEVC at about 2.45 Mb/s for a 93 s video (29 MB).
+- **Music licence.** Track 1 is Undertale's "Fallen Down" (remix), which is a known YouTube claim risk (see the Royals post-mortem). Ask about every track's licence before the final mix.

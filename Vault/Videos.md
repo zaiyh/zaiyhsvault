@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Nobody Goes Above Ground (`sky-drill`) | v4 rendered 2026-12-12, waiting for zaiyh | out/Sky Drill v4.mp4 (phone copy: out/Sky Drill v4 (phone).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
+| Nobody Goes Above Ground (`sky-drill`) | finished, approved by zaiyh 2026-12-12 | out/Sky Drill v4b.mp4 (YouTube copy: out/Sky Drill v4b (YouTube upload).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
 | Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | â€“ | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
 | Liars Turn Blue Here (`liars-blue`) | finished, approved 2026-12-09 | 64.8 | [[projects/liars-blue/notes\|notes]], [[projects/liars-blue/beats\|beats]], [[lab/reports/liars-blue\|report]] |
 | gnomes (`gnomes`) | done | 69.0 | [[projects/gnomes/notes\|notes]], [[projects/gnomes/beats\|beats]], [[projects/gnomes/revision\|revision]], [[lab/reports/gnomes\|report]] |
@@ -29,7 +29,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 | lanterns (`lanterns`) | done | â€“ | [[projects/lanterns/NOTES\|notes]], [[projects/lanterns/beats\|beats]] |
 
 ## Nobody Goes Above Ground
-Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. v1 filmed in Roblox Studio by script (studio_rec.py, 76 shots, 2802 frames), one-word captions, "Fallen Down" 10 dB under the voice. v2 (2026-12-12): recorded with studio_vrec.py (Studio Video Record, 1080x1920), dread faces and the G2r reaction shot, the drill hung on a cord and spun readably, Old Souls-size captions, and 'Welcome To My Mind' from 'The king looked up'. Waiting for zaiyh's review. Start with [[projects/sky-drill/HANDOFF|the handoff]].
+Project `sky-drill`. Gurren Lagann-inspired script with new names (Riko, Big Bro, the chief, the king). ElevenLabs Adam voice-over, approved. v1 filmed in Roblox Studio by script (studio_rec.py, 76 shots, 2802 frames), one-word captions, "Fallen Down" 10 dB under the voice. v2 (2026-12-12): recorded with studio_vrec.py (Studio Video Record, 1080x1920), dread faces and the G2r reaction shot, the drill hung on a cord and spun readably, Old Souls-size captions, and 'Welcome To My Mind' from 'The king looked up'. v3-v4b (2026-12-12): motion blur, robots on clear ground, seated king, Anti-Spiral with drill-spinning eyes and space backdrop, phone-tuned stereo mix. Approved; lessons in lab/lessons.md (Sky Drill post-mortem). Start with [[projects/sky-drill/HANDOFF|the handoff]].
 
 ## Planned
 - **Magic Academy**: ordinaries vs extraordinaries (nobles). The ordinary hero is the strongest. Dark revenge ending. Can run longer than usual.
