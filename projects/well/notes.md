@@ -17,3 +17,5 @@ Decisions so far (newest last).
 - Result: 179.9 s, 258 wpm, section 82.0-127.2 s at 193 wpm, voice_check "no problems found".
   Sent to zaiyh as audio/Well voice v1.m4a.
 - ffmpeg: a copy of imageio_ffmpeg's exe is at %LOCALAPPDATA%\ffbin\ffmpeg.exe; put that folder on PATH.
+
+- 2026-12-13 (zaiyh): v1 (258 wpm, same speed-up as Name Bell's 265 wpm) is 'wayy too fast'. Made v2A (slow_section 1.3/0.3, section 1.0/0.55: 224 wpm, 207 s) and v2B (1.2/0.35, 0.95/0.6: 204 wpm, 228 s). Waiting for zaiyh's pick; then the 270 wpm target in lessons/voice_check gets replaced.
