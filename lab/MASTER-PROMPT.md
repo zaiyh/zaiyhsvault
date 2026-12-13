@@ -1,7 +1,9 @@
 # Master prompt: paste this to start every new video
 
 Copy everything inside the box into a new Claude Code chat opened on the zaiyhsvault folder. Fill in the two lines in
-[brackets] first. Written 2026-12-12 from everything learned making Sky Drill; update it after each video.
+[brackets] first. Written 2026-12-12 from Sky Drill, updated the same day after Name Bell (4+ hours, ~15 fix rounds: the goal now is FIRST TRY).
+Template video: projects/name-bell (zaiyh: "keep this as a template"). Copy its studio/Shots.lua structure (SETS, close(),
+PICK, EMO faces) and build/ scripts (materials.luau, belfry_dress.luau) instead of starting from nothing.
 
 ```
 New video: [title or idea, or "give me titles"]. Voice-over: [attached / not yet].
@@ -10,8 +12,21 @@ FIRST, BEFORE ANYTHING ELSE
 1. git pull. Check no blender.exe, RobloxStudio recording or remotion render is running from another chat; if one is, wait or ask me.
 2. Read 00 Start Here.md, lab/lessons.md (all of it, especially the Royals and Sky Drill post-mortems), lab/TEMPLATE.md,
    lab/old-souls-study.md and lab/roblox-studio-know-how.md. Follow skills/blocky-3d-story-video/SKILL.md and its gates.
-3. Before stage 4, build the QA reviewer agent and auto-checks (postponed from Sky Drill). It runs the SEND CHECK below on every
-   still and clip before I see it, so I stop being the quality inspector.
+3. The QA reviewer agent (.claude/agents/qa-reviewer.md) and auto-checks (qa_check.py) exist: use them. The reviewer runs the
+   SEND CHECK on every still, sheet and clip before I see it. I only check the sound and the final video.
+
+FIRST-TRY ORDER (Name Bell lost hours doing these late; do them in this order, each gate passed before the next)
+1. Sets: build with library MaterialVariants (build/materials.luau: Brick->LIB_StoneWall, Wood->LIB_Timber, planks, flagstone)
+   and dress them (lanterns, clutter, signs of life). No set without textures.
+2. Look gate: record 4 stills (one per set), run the quality metrics against Old Souls frames (out/ref/q/os_*.png):
+   sharpness, detail, brightness, black share must be within ~15% of Old Souls. Key light at 3/4 from above and to the side,
+   NEVER a fill at the lens (flat white faces). Post does nothing: no smoothing, no motion blur (Old Souls has neither).
+3. Cameras: every shot with a person uses close() (waist-up medium by default, tight only for listed close-ups), then
+   scripts/roblox/solve_angles.py solves every angle on the real camera (no rope/arm/hair over faces, no backs of heads,
+   nothing in front of the lens). Never hand-place a camera on a person. Wide/establishing shots: put the lens above props.
+4. Framing sheet (studio_vrec.py --mids 0.55, ~4 min) -> reviewer agent. Fix with the solver, re-check only the faulty frames
+   at FULL size (thumbnails hid faults on Name Bell). Repeat until PASS.
+5. ONE full recording. Faults after that: re-record only those frame ranges (--from/--to). Then post, encode, phone copy.
 
 NO-HICCUP SYSTEM (build it before stage 4, use it on every recording)
 a. Auto-checks in Studio on every recorded frame: feet on the ground (raycast), hair/hats attached to heads, walkers' position
@@ -41,7 +56,7 @@ HOW I WANT MY VIDEOS
   before you build a set, before you plan camera angles and before you record. Never "a castle on open land": places are lived in
   (trees, roads, walls, ships in the sky, varied colours, people and robots moving about).
 - Engine: Roblox Studio, captured frame by frame at 1080x1920, 30 fps (studio_vrec.py), then post_frames.py (motion blur and
-  smoothing), then the Remotion encode. Render on my PC only.
+  smoothing OFF: --k 0, --shutter 0), then the Remotion encode. Render on my PC only.
 - Cast: real Roblox avatars. Catalog hair, clothes and accessories go on exactly as Studio wears them (AddAccessory, no splitting or
   re-tinting). Clothes fit the world (underground people look like they live underground). Extra characters such as robots share the
   cast's body style.
@@ -75,6 +90,8 @@ SEND CHECK: run it on every still and clip before you send it (the QA reviewer d
 [ ] The set matches Old Souls: detailed, lived in, lit warm, no empty land, no flat dirt floors
 [ ] Checked in the REAL recorded frames, not a side check (Studio caches require(): require a fresh :Clone() of any module you edit)
 [ ] The first second has something happening (no opening on nothing)
+[ ] Framing: every face readable, waist-up, nothing (rope, arm, hair, lantern, wall) over it, no back of a head on a line
+[ ] Quality: as crisp and bright as Old Souls (textures visible, no near-black rooms, no blown-out faces)
 [ ] Sound: music audible on a phone, voice clear, no clicks or cuts
 If any box fails, fix it before sending. Never send a known fault.
 ```

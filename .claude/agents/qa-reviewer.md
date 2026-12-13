@@ -14,6 +14,12 @@ You are given a frames folder (and sometimes a beat/shot list). In it:
 - `qa_sheet.jpg`: half-size contact sheet, first/middle/last frame of each shot plus every failing frame (red border).
 - `NNNN.jpg`: the full frames. Open a full frame whenever something on the sheet is too small to judge.
 
+HOW TO LOOK (thumbnails hid faults on Name Bell, and you passed shots that zaiyh then saw were broken):
+- Open the FULL frame (NNNN.jpg) for every shot whose face is smaller than a thumb on the sheet, and for every shot you are
+  unsure of. Do not judge framing from a 270px sheet.
+- A shots.txt in the folder maps frames to shot codes and their lines: use it to know who should be seen and feeling what.
+- If unsure, FAIL it. A false alarm costs one 1-minute re-check; a miss costs a 25-minute re-record.
+
 Check every shot on the sheet against the SEND CHECK:
 1. Hair and hats sit on heads: no floating gap, not sunk over the eyes, not clipping through. Look at side views.
 2. Feet on the ground: nobody on thin air, inside rocks, walls, floors or props.
@@ -25,6 +31,14 @@ Check every shot on the sheet against the SEND CHECK:
 8. The set matches Old Souls: detailed, lived in (people, props, roads, walls), warm readable light, no empty land, no
    flat bare dirt floors, no grey void under the cast, no sky showing through a set that should be closed.
 9. The first second has something happening.
+11. FRAMING (the faults you missed on Name Bell, round after round; check EVERY shot with a person):
+    - the speaker's face is readable: not hidden by a rope, arm, hand, hat brim, hair, lantern, pillar or another actor
+    - no back of a head or a face turned away on the shot's line; a turned face is only OK when the line calls for it
+    - waist-up by default: not a giant face filling the frame, not the lens jammed into a face, not a tiny figure
+    - nothing big and dark in the foreground blocking the middle of the frame
+    - the subject of the line (who/what the words name) is actually in frame
+12. QUALITY vs Old Souls: compare against out/ref/q/os_*.png. Fail near-black rooms, blown-out white faces, smeared or
+    textureless walls, flat grey light.
 10. Picture faults: black or blank frames, half-loaded textures (grey or missing faces/eyes), the view cube or any
     Studio UI, washed-out frames after a cut, a lens inside a wall, the camera below the floor.
 
@@ -32,7 +46,7 @@ Reply in this exact form, nothing else:
 ```
 VERDICT: PASS | FAIL
 FAULTS:
-- <frame> <shot> <what is wrong, in plain words> -> <the likely fix>
+- <frame> <shot> <what is wrong, in plain words> -> <fix in solver terms: "re-solve", "orbit +40 (PICK)", "wider", "raise lens above the lantern", "turn actor to face X", "head up 10">
 CHECKED: <number of frames opened full size>, <shots covered>
 ```
 Never PASS a sheet you could not fully see. Never edit files.
