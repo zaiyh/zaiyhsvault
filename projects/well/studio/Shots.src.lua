@@ -79,12 +79,14 @@ end
 ---------------------------------------------------------------- sets
 -- mood: WLMoods; y0: ground ray start; floor: flat floor (no ray); clip=false: never move the camera out of walls; fest: Asking Day dressing
 local SETS = {
-  day = { mood = "day", y0 = 12 }, asking = { mood = "asking", y0 = 12, fest = true },
-  night = { mood = "night", y0 = 12, exp = 0.6, fill = 0.7 },
-  home = { mood = "home", y0 = 8, floor = 0, fill = 0.6, exp = 0.3 },
-  shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.5, exp = 0.3 },
-  shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.5, fest = true },
-  room = { mood = "room", y0 = -19, clip = false, fill = 0.5, exp = 0.2 },
+  -- exp measured on the v1 framing sheet against Old Souls (look_metrics.py, median brightness 45.6): day 37.5, home 36,
+  -- room 35, night 29, shaft 22, shaftDay 13 -> raised so the lit sets sit near Old Souls and the dark ones stay readable
+  day = { mood = "day", y0 = 12, exp = 0.3 }, asking = { mood = "asking", y0 = 12, fest = true, exp = 0.3 },
+  night = { mood = "night", y0 = 12, exp = 0.9, fill = 0.7 },
+  home = { mood = "home", y0 = 8, floor = 0, fill = 0.6, exp = 0.65 },
+  shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.6, exp = 0.8 },
+  shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.9, fest = true, exp = 1.4 },
+  room = { mood = "room", y0 = -19, clip = false, fill = 0.5, exp = 0.6 },
   roomDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.5, fest = true },
 }
 local VIL = workspace.WL_Village
@@ -222,6 +224,12 @@ local function tomCot(t, o)
 end
 
 --@H4@
+-- the shaft is 4.8 wide: face shots down there sit just in front of the face, below it, looking up past it to the mouth
+local function shaftFace(r, u, side, lift)
+  local h = H(r); local s = r:GetScale()
+  local p = V(9000 + (side or 0.5), h.Y - 1.1 * s + 0.25 * u + (lift or 0), -1.75)
+  return look(p, h + V(0, 0.15, 0)), 50, (h - p).Magnitude, {}
+end
 
 -- 1. HOOK: the well knows ---------------------------------------------------------------
 shot(0, "A1 in this village nobody chooses", "day", function(t, u, d, T)
@@ -265,12 +273,12 @@ shot(37, "A8 never once been wrong", "day", function(t, u, d, T)
 end)
 shot(47, "A9 on your 13th birthday", "asking", function(t, u, d, T)
   crowd(t, { skip = { K1 = true } })
-  local k = rig("K1"); stand(k, ring(0, 4.5), WC, t); head(k, -6)
-  return close(k, u, 160, 170, 4.4, 3.6, 0.3, 1.4)
+  local k = rig("K1"); stand(k, ring(0, 4.5), vg(0, 12), t); head(k, -6)
+  return close(k, u, 10, 0, 4.4, 3.6, 0.3, 1.4)
 end)
 shot(53, "A10 in front of everyone", "asking", function(t, u, d, T)
   crowd(t, { kids = true, skip = { K1 = true } })
-  local k = rig("K1"); stand(k, ring(0, 4.5), WC, t)
+  local k = rig("K1"); stand(k, ring(0, 4.5), vg(0, 12), t)
   return dolly(V(9000.6, 6.8, -6.5), V(9000.4, 6.0, -5.2), V(9000, 2.6, 9), V(9000, 2.8, 9), u), 56, 14
 end)
 shot(62, "A11 and ask about your future", "asking", function(t, u, d, T)
@@ -313,9 +321,9 @@ shot(100, "B6 two honey loaves", "home", function(t, u, d, T)
   return dolly(V(9587.0, 5.2, 4.6), V(9586.6, 4.8, 3.6), V(9585.5, 3.6, -0.8), V(9585.5, 3.6, -0.8), u), 46, 5
 end)
 shot(107, "B7 one for us one for the birds", "home", function(t, u, d, T)
-  local g = rig("Gran"); stand(g, hm(-11.4, 2.2), hm(-14, 3.2), t)
+  local g = rig("Gran"); stand(g, hm(-11.4, 2.2), hm(-6, 4.4), t)
   local k = smooth(t / 1.2); arm(g, "R", lerp(40, 70, k), 0); hold(g, P.Basket, "R", CFrame.new(0, 0.2, 0))
-  return close(g, u, -40, -30, 3.4, 3.0, 0.2, 1.3)
+  return close(g, u, 10, 0, 3.4, 3.0, 0.2, 1.3)
 end)
 shot(114, "B8 read out loud by the fire", "home", function(t, u, d, T)
   reading(t)
@@ -335,10 +343,10 @@ shot(139, "B11 she had her rules", "home", function(t, u, d, T)
   return close(g, u, 15, 5, 3.4, 3.0, 0.2, 1.4)
 end)
 shot(143, "B12 never talk at the kitchen sink", "home", function(t, u, d, T)
-  local me = rig("Me"); stand(me, hm(-11.8, -4.5), hm(-14, -4.5), t); arm(me, "R", 60, 0); arm(me, "L", 60, 0)
-  local k = smooth((t - 0.8) / 0.5); head(me, 0, -50 * k)
+  local me = rig("Me"); stand(me, hm(-11.8, -4.5), hm(-10.4, -1.8), t); arm(me, "R", 40, 0)
+  local k = smooth((t - 0.8) / 0.5); head(me, -6 * k)
   local g = rig("Gran"); stand(g, hm(-10.4, -1.8), hm(-11.8, -4.5), t); arm(g, "L", 70 * k, 0)
-  return close(me, u, -50, -40, 3.6, 3.2, 0.3, 1.2)
+  return close(me, u, 10, 0, 3.6, 3.2, 0.3, 1.2)
 end)
 shot(149, "B13 never blow out the lantern", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(3.4, -6.4), hm(4.4, -8.4), t); bend(me, 14 * smooth(t / 0.8))
@@ -371,22 +379,22 @@ shot(183, "C4 his little brother Ned", "day", function(t, u, d, T)
 end)
 shot(190, "C5 leaned over the well and shouted", "day", function(t, u, d, T)
   lid(1); crowd(t)
-  local n = rig("Ned"); asker(n, 180, t, { r = 4.1, lean = 34, up = -30, hand = false }); arm(n, "R", 70, 10); arm(n, "L", 70, 10)
+  local n = rig("Ned"); asker(n, 180, t, { r = 4.6, lean = 34, up = -30, hand = false }); arm(n, "R", 70, 10); arm(n, "L", 70, 10)
   return dolly(V(9000.2, -6, 0.4), V(9000.1, -4.5, 0.2), V(9000, 4.6, -3.6), V(9000, 4.6, -3.6), u), 50, 9
 end)
 shot(199, "C6 that's Tom's voice give him back", "day", function(t, u, d, T)
   lid(1); crowd(t)
-  local n = rig("Ned"); asker(n, 180, t, { r = 4.1, lean = 22, up = -16, hand = false }); arm(n, "R", 78, 12); arm(n, "L", 78, 12)
+  local n = rig("Ned"); asker(n, 180, t, { r = 4.6, lean = 22, up = -16, hand = false }); arm(n, "R", 78, 12); arm(n, "L", 78, 12)
   return close(n, u, 10, 0, 3.2, 2.8, 0.3, 1.2)
 end)
 shot(205, "C7 everyone laughed at him", "day", function(t, u, d, T)
-  crowd(t, { laugh = true, lookAt = ring(180, 4.1) })
-  local n = rig("Ned"); asker(n, 180, t, { r = 4.1, lean = 10, up = -8, hand = false })
+  crowd(t, { laugh = true, lookAt = ring(180, 4.6) })
+  local n = rig("Ned"); asker(n, 180, t, { r = 4.6, lean = 10, up = -8, hand = false })
   return dolly(V(9013, 4.6, 19), V(9011.5, 4.6, 17.6), V(9001, 3, 4), V(9001, 3, 4), u), 56, 14
 end)
 shot(209, "C8 honestly so did I", "day", function(t, u, d, T)
-  crowd(t, { laugh = true, lookAt = ring(180, 4.1), skip = { V5 = true } })
-  local me = rig("Me"); at(me, vg(-3.2, 11.2), ring(180, 4.1))
+  crowd(t, { laugh = true, lookAt = ring(180, 4.6), skip = { V5 = true } })
+  local me = rig("Me"); at(me, vg(-3.2, 11.2), ring(180, 4.6))
   if u < 0.6 then laugh(me, t) else clip(me, "breathing_idle", t); head(me, -10) end
   return close(me, u, 15, 5, 3.4, 3.0, 0.2, 1.3)
 end)
@@ -442,7 +450,7 @@ shot(255, "E1 I couldn't sleep", "home", function(t, u, d, T)
 end)
 shot(263, "E2 from my window I saw Gran", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-7, -12), t); arm(me, "L", 60, 0)
-  return close(me, u, 180, 170, 3.2, 2.8, 0.3, 1.3)
+  return dolly(V(9593.8, 5.6, -5.4), V(9593.6, 5.4, -5.9), V(9593, 5.8, -9.6), V(9593, 5.8, -9.6), u), 50, 4
 end)
 shot(268, "E3 lowering a basket into the well", "night", function(t, u, d, T)
   local g = rig("Gran"); stand(g, ring(0, 4.3), WC, t); bend(g, 14); handOver(g, t, 0.9)
@@ -457,11 +465,11 @@ end)
 shot(279, "E5 the rope came back up empty", "night", function(t, u, d, T)
   local g = rig("Gran"); stand(g, ring(0, 4.3), WC, t); bend(g, 10); handOver(g, t, 1.1, 140, 90)
   local b = P.BasketEmpty; b:PivotTo(CFrame.new(9000, -3 + 2.6 * t, 2.0)); used[b] = true
-  return close(g, u, 20, 10, 3.6, 3.2, 0.2, 1.4)
+  return dolly(V(9001.6, 3.8, -1.6), V(9001.4, 3.9, -1.2), H(g), H(g), u), 48, 6
 end)
 shot(285, "E6 birds don't live at the bottom", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-7, -12), t); arm(me, "L", 60, 0); head(me, -4)
-  return close(me, u, 170, 175, 3.0, 2.6, 0.2, 1.4, smooth)
+  return dolly(V(9595.4, 4.8, -8.7), V(9595.2, 4.8, -8.8), H(me), H(me), u, smooth), 46, 2.6
 end)
 
 -- 6. Down the well ---------------------------------------------------------------
@@ -472,7 +480,7 @@ end)
 shot(299, "F2 a rope ladder under the lid", "night", function(t, u, d, T)
   local k = smooth(t / 1.4); lid(0.45 * k)
   local me = rig("Me"); at(me, ring(0, 4.0), WC); clip(me, "breathing_idle", t); bend(me, 24); arm(me, "R", 100 + 40 * k, 0); arm(me, "L", 100 + 40 * k, 0); head(me, -10)
-  return close(me, u, 30, 20, 3.6, 3.2, 0.3, 1.2)
+  return dolly(V(9005.4, 5.0, 6.6), V(9005.0, 4.9, 6.0), H(me), H(me), u), 50, 6
 end)
 shot(307, "F3 and climbed down", "shaft", function(t, u, d, T)
   lid(1)
@@ -511,7 +519,7 @@ shot(352, "F12 hears every secret in town", "room", function(t, u, d, T)
   return dolly(V(9019.6, -18.6, -2.6), V(9019.8, -19.0, -1.6), V(9020.8, -20.9, -1.2), V(9020.8, -20.9, -1.2), u), 46, 2.4
 end)
 shot(361, "F13 that's how the well is never wrong", "room", function(t, u, d, T)
-  local me = rig("Me"); stand(me, vg(17.2, -0.4), vg(20.6, -1.2), t); head(me, -6)
+  local me = rig("Me"); stand(me, vg(17.2, -0.4), vg(12, 1.6), t); head(me, -6, 30)
   return close(me, u, 30, 20, 3.2, 2.8, 0.2, 1.3, smooth)
 end)
 shot(368, "F14 on the cot a boy eating honey bread", "room", function(t, u, d, T)
@@ -665,7 +673,7 @@ end)
 shot(562, "H5 my hand on the bottom rung", "shaft", function(t, u, d, T)
   lid(1)
   local me = rig("Me"); stand(me, vg(0, 0.2), vg(0, -5), t); arm(me, "R", lerp(40, 128, smooth(t / 0.8)), -4); head(me, 16)
-  return close(me, u, 150, 140, 3.0, 2.6, 0.3, 1.6)
+  return shaftFace(me, u, -0.6)
 end)
 shot(570, "H6 the ladder lifted away", "shaft", function(t, u, d, T)
   lid(1); ladder(2.6 * smooth((t - 0.3) / 1.2))
@@ -694,7 +702,7 @@ end)
 shot(604, "H11 the lid", "shaft", function(t, u, d, T)
   ladder(30)
   local me = rig("Me"); stand(me, vg(0.6, 0.4), vg(0, -5), t); head(me, 34)
-  return close(me, u, 160, 170, 3.2, 2.8, -0.2, 1.4, smooth)
+  return shaftFace(me, u, 0.5)
 end)
 
 -- 9. Asking Day ---------------------------------------------------------------
@@ -726,7 +734,7 @@ shot(631, "J5 I didn't answer", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local me = rig("Me"); stand(me, vg(0.4, 0.6), vg(0, -5), t); head(me, 26)
   local st = P.Stone2; st:PivotTo(CFrame.new(9000.6, 2 - 30 * t, 1.4)); used[st] = true
-  return close(me, u, 170, 160, 3.2, 2.8, -0.3, 1.4)
+  return shaftFace(me, u, 0.6)
 end)
 shot(634, "J6 the well said nothing", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, skip = { K2 = true } })
@@ -747,12 +755,12 @@ shot(656, "J9 Tom stood under the shaft", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local tom = rig("Tom"); stand(tom, vg(0.2, 0.4), vg(0, -5), t); head(tom, 34)
   local me = rig("Me"); stand(me, vg(2.2, 1.0), vg(0.2, 0.4), t)
-  return close(tom, u, 170, 160, 3.2, 2.8, -0.3, 1.2)
+  return shaftFace(tom, u, -0.5)
 end)
 shot(664, "J10 it cracked", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local tom = rig("Tom"); stand(tom, vg(0.2, 0.4), vg(0, -5), t); head(tom, 34)
-  return close(tom, u, 175, 175, 2.6, 2.3, -0.3, 1.2)
+  return shaftFace(tom, u, 0.3, 0.3)
 end)
 shot(666, "J11 up top nobody moved", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true })
@@ -764,12 +772,12 @@ shot(670, "J12 I took a breath", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local me = rig("Me"); stand(me, vg(0.2, 0.2), vg(0, -5), t); head(me, 30); bend(me, -6 * smooth(t / 1.2))
   local tom = rig("Tom"); stand(tom, vg(-1.6, 1.2), vg(0.2, 0.2), t)
-  return close(me, u, 160, 150, 3.4, 3.0, -0.3, 1.4)
+  return shaftFace(me, u, 0.7)
 end)
 shot(685, "J13 Gran put us here", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local me = rig("Me"); stand(me, vg(0.2, 0.2), vg(0, -5), t); head(me, 34)
-  return close(me, u, 170, 175, 3.0, 2.6, -0.3, 1.4)
+  return shaftFace(me, u, -0.4, 0.2)
 end)
 shot(696, "J14 Gran laughed too loud", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, turn = true })
@@ -786,7 +794,7 @@ shot(707, "J16 thunk a stone hit the wall", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
   local me = rig("Me"); stand(me, vg(0.2, 0.2), vg(0, -5), t); local k = smooth((t - 0.45) / 0.2); head(me, 30 - 30 * k, -40 * k); arm(me, "L", 90 * k, 30 * k)
   local st = P.Stone3; st:PivotTo(CFrame.new(9001.6, math.max(-18 + 2 - 70 * t, -23.7), -1.2)); used[st] = true
-  return close(me, u, 150, 140, 3.6, 3.2, 0.2, 1.4)
+  return shaftFace(me, u, 0.8)
 end)
 shot(715, "J17 then nothing", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, lookAt = vg(-7.4, 3.6) })
@@ -816,7 +824,7 @@ shot(744, "J21 shouting down that well for a year", "shaftDay", function(t, u, d
   local n = rig("Ned"); stand(n, vg(-0.5, 0), vg(0.6, 0.2), t); arm(n, "R", 80, -30); arm(n, "L", 80, -30)
   local tom = rig("Tom"); stand(tom, vg(0.6, 0.2), vg(-0.5, 0), t); arm(tom, "R", 80, -30); arm(tom, "L", 80, -30); head(tom, -10)
   local rp_ = P.NedRope; rp_.CFrame = CFrame.new(9000, FLOOR + 20, -0.3); used[rp_] = true
-  return close(n, u, 60, 50, 3.4, 3.0, 0.2, 1.2)
+  return dolly(V(9000.3, -20.9, 2.0), V(9000.2, -20.8, 1.8), V(9000.05, -20.6, 0.1), V(9000.05, -20.6, 0.1), u), 54, 2
 end)
 shot(753, "J22 the whole village was listening", "shaftDay", function(t, u, d, T)
   lid(1); ladder(30)
@@ -835,6 +843,7 @@ end)
 shot(766, "J24 Gran chose me for the well", "asking", function(t, u, d, T)
   lid(1)
   local me = rig("Me"); stand(me, ring(0, 4.2), WC, t); head(me, -18)
-  return close(me, u, 20, 40, 3.4, 5.0, 0.4, 1.3, smooth)
+  crowd(t, { kids = true })
+  return dolly(V(9001.2, 6.4, 9.0), V(9003.5, 12, 17), V(9000, 2.4, 0), V(9000, 2.0, 0), u, smooth), 54, 10
 end)
 M.END = 228.0

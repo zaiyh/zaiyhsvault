@@ -16,7 +16,7 @@ local CAST = {
   -- Tom (15, a year under the well): pale grubby shirt, dark trousers, shaggy hair
   Tom    = { 5700087366, 16449143448, { 14569352444 }, "4635943840", SKIN.b, 0.86 },
   -- Ned (12, Tom's little brother): brown jumper, brown trousers
-  Ned    = { 78140228962146, 6922991645, { 15210241346 }, "150070305", SKIN.c, 0.76 },
+  Ned    = { 78140228962146, 6922991645, { 15210241346 }, "4635943840", SKIN.c, 0.76 },
   -- the baker who asks about the winter
   Baker  = { 126897019260458, 12535554936, { 14331146669 }, "14030506", SKIN.a, 1.04 },
   -- villagers on the green (Name Bell's checked townsfolk items, new combinations)
