@@ -99,3 +99,12 @@ Measured on 123 framing-sheet frames against out/ref/q/os_*.png (look_metrics, m
 - Round 3 (QA round 6 still saw flat white hair indoors). A raw frame (REC_POLISH=0) showed the hair WITH strand shading: my own gamma lifts were flattening it. Replaced every gamma lift with a shadow lift `a + s*a*(1-a)^2` (studio_rec.shlift: lifts darks/mids, leaves white alone). Studio Bloom 0.3 -> 0.08 (the orange halo). Home set exposed under with lift 1.3 like the room. Outdoor close shots of Gran get per-shot exposure trims (EXPO table). Final: sharpness 1.11x, detail 1.11x, brightness 0.96x, black 6.8% vs 8.6%.
 - Check a "see-through" fault with a bright test block behind the part before believing it: Gran's sleeve was solid, the catalog shirt's sleeve print is just hazy.
 - Always look at a raw frame before blaming Studio for a picture fault.
+
+## Camera numbers re-measured + reference clips (2026-12-13, after The Well was scrapped)
+- From out/ref/os_study/cam.json (139 shots): median shot 1.07 s (quartiles 0.75 / 1.57); 66% push in at median 17%/s
+  (quartiles 9 / 28), about 19% closer per shot; 14% pull out; 11% static; roll > 2 deg on 20% of shots (median 5 deg).
+- out/ref/os_clips/: 23 clips cut whole from his shots, one per shot type (establishing interior/exterior, two-shot
+  dialogue, waist-up emotion, full figure in set with action, crowd, inserts of story props and signs, hand insert, walk
+  through a door, corridor action, action whip, close-up peaks), with index.md. Shot lists point at these.
+- What the sheets show every time: people big in the frame and doing something, warm or strongly coloured light per set,
+  props crowding the frame edges, readable story text in the world, lens at chest height or lower.

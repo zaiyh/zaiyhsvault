@@ -5,6 +5,25 @@ Copy everything inside the box into a new Claude Code chat opened on the zaiyhsv
 animations and scripts with Old Souls as the reference, where the quality needs to match it exactly").
 History it replaces: Sky Drill and Name Bell (2026-12-12, first-try order), The Well (7 review rounds, usage rules).
 
+BEFORE THE NEXT STORY: PREP CHAT (paste this box first, in its own chat, once; skip it when lab/prep-done.md exists)
+~~~
+Prep for the next video. Read lab/MASTER-PROMPT.md in full (THE WELL v1: WHAT NOT TO DO, OLD SOULS CAMERA GRAMMAR, WHO
+CHECKS WHAT), lab/old-souls-study.md, lab/roblox-studio-know-how.md and the Well post-mortem at the top of lab/lessons.md.
+Build three things, test each, commit and push each, and save the key facts in Graphify with remember:
+1. Old Souls reference clips: out/ref/os_clips/ is DONE (23 clips + index.md, 2026-12-13); add clips only if a shot type is missing.
+   (Was: about 20 clips with index.md: about 20 clips of 1-4 s, each with
+   its timestamp, shot type, lens height, foreground and what the people are doing. Every shot list row points at one.
+2. Old Souls camera kit (library/, with a README): a low eased push-in with foreground, travel-with-walker, a jump-cut
+   push, an over-the-shoulder shot, an establishing wide. Each helper keeps the lens out of parts along the WHOLE move.
+   Test each on an existing set: overlap_check zero LENS lines; record frame by frame with studio_rec; video_check
+   motion >= 70% of Old Souls, nothing frozen, no pops. These replace close()/facing() as the default.
+3. Action library (library/, with an index): ~15 R6 actions so nobody stands idle (point, carry, reach, turn and look,
+   shout, hug, pull someone along, sit down/stand up, climb a ladder, kneel, knock, drop, wave, startled, cry), from
+   the Mixamo clips where possible, converted like the walk. Each plays correctly in Studio.
+Then send me ONE phone clip (15 s or less) of the camera kit and actions beside an Old Souls clip, for my yes.
+When I say yes, write lab/prep-done.md listing what was built and where.
+~~~
+
 ```
 New video: [title or idea, or "give me titles"]. Voice-over: [attached / not yet].
 
@@ -203,9 +222,12 @@ OLD SOULS CAMERA GRAMMAR (what the shot list is built from; from lab/old-souls-s
 - Lens LOW (hip to chest height) and CLOSE to the subject, wide-ish lens, a foreground object near the lens (rail, table edge,
   bush, door frame, a shoulder). Looking slightly UP at people. Never a lens at a ceiling corner looking down.
 - People DOING something in every shot, framed full figure or waist-up IN their set with the set readable behind them.
-- Camera always moving: eased push-in (~15%/s) by default; some pull-outs; travel with walkers (backwards in front of them or
-  beside them); 2-3 deg roll drift on some; whip moves on action.
-- Shots ~0.5-1.3 s, cut on words; a long line becomes 2-3 angles or a jump-cut push (same setup, each piece closer).
+- Camera always moving (measured on his 139 shots, 2026-12-13): 66% push in (median 17%/s, about 19% closer per shot),
+  14% pull out, 11% static; ~5 deg roll drift on 20% of shots; travel with walkers (backwards in front of them or beside
+  them); whip moves on action.
+- Shots: median 1.07 s (half of them 0.75-1.57 s), cut on words; a long line becomes 2-3 angles or a jump-cut push.
+- Reference clips: out/ref/os_clips/ (23 clips, index.md: type, measured move, what to copy). Every shot-list row names
+  the clip it copies.
 - Mix: wide/establishing ~25%, full figure ~30%, waist-up ~20%, insert ~15% (<= 1 s each), close-up ~10% (peaks).
 - Each set: one wide that shows where we are, then the coverage. Crowds packed tight and moving.
 
