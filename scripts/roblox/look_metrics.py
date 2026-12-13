@@ -21,18 +21,19 @@ def metrics(im):
         "black%": float((g < 0.08).mean() * 100),
     }
 
-refs = [metrics(prep(p)) for p in sorted(glob.glob("out/ref/q/os_*.png"))]
-assert refs, "no Old Souls refs in out/ref/q"
-ref = {k: float(np.mean([r[k] for r in refs])) for k in refs[0]}
-print("Old Souls mean  " + "  ".join(f"{k} {v:.2f}" for k, v in ref.items()))
-bad = 0
-for p in sys.argv[1:]:
-    m = metrics(prep(p))
-    parts = []
-    for k, v in m.items():
-        # black share is near zero in Old Souls: judge it in absolute points (within 3), the rest in % of the mean
-        ok = abs(v - ref[k]) <= 3 if k == "black%" else abs(v - ref[k]) <= 0.15 * ref[k]
-        bad += not ok
-        parts.append(f"{k} {v:.2f}{'' if ok else ' WARN'}")
-    print(f"{p.split(chr(92))[-1].split('/')[-1]:<40} " + "  ".join(parts))
-print("RESULT:", "all within band" if not bad else f"{bad} out of band")
+if __name__ == "__main__":   # importable by look_check.py without running
+    refs = [metrics(prep(p)) for p in sorted(glob.glob("out/ref/q/os_*.png"))]
+    assert refs, "no Old Souls refs in out/ref/q"
+    ref = {k: float(np.mean([r[k] for r in refs])) for k in refs[0]}
+    print("Old Souls mean  " + "  ".join(f"{k} {v:.2f}" for k, v in ref.items()))
+    bad = 0
+    for p in sys.argv[1:]:
+        m = metrics(prep(p))
+        parts = []
+        for k, v in m.items():
+            # black share is near zero in Old Souls: judge it in absolute points (within 3), the rest in % of the mean
+            ok = abs(v - ref[k]) <= 3 if k == "black%" else abs(v - ref[k]) <= 0.15 * ref[k]
+            bad += not ok
+            parts.append(f"{k} {v:.2f}{'' if ok else ' WARN'}")
+        print(f"{p.split(chr(92))[-1].split('/')[-1]:<40} " + "  ".join(parts))
+    print("RESULT:", "all within band" if not bad else f"{bad} out of band")
