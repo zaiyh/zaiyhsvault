@@ -104,7 +104,8 @@ P(root, "Chimney", V(1.6, 4.5, 4.4), CF(at(W / 2 - 1.3, -2, 8.9)), C(126, 116, 1
 -- on the mantel: a clock, a framed drawing of Gran and a baby (the lie), candles
 P(root, "Clock", V(0.8, 1.4, 1.1), CF(at(W / 2 - 1.5, -3.6, 7.35)), C(110, 70, 40), M.Wood)
 local frame = P(root, "Portrait", V(0.15, 1.6, 1.3), CF(at(W / 2 - 2.18, -2.0, 7.5)), C(150, 110, 60), M.Wood)   -- on the chimney face (it was buried inside it)
-sign(frame, Enum.NormalId.Left, "Gran\n& little bee", Enum.Font.IndieFlower, C(60, 40, 30), 90)
+local paper = P(root, "PortraitPaper", V(0.05, 1.3, 1.0), CF(at(W / 2 - 2.28, -2.0, 7.5)), C(238, 226, 196), M.SmoothPlastic)   -- cream insert: dark ink on bare wood did not read
+sign(paper, Enum.NormalId.Left, "Gran\n& little bee", Enum.Font.IndieFlower, C(60, 40, 30), 90)
 for k = 0, 1 do
   P(root, "MantelCandle", V(0.3, 0.7, 0.3), CF(at(W / 2 - 1.5, 0.8 + k * 0.7, 7.0)), C(236, 226, 200))
   local f = P(root, "MantelFlame", V(0.15, 0.25, 0.15), CF(at(W / 2 - 1.5, 0.8 + k * 0.7, 7.5)), C(255, 190, 90), M.Neon)
