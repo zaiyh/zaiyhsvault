@@ -216,9 +216,11 @@ end
 
 -- shot sizes (blocky R6, scale s): frame height at the subject, lens height over the feet, aim height over the feet
 M.SIZES = {
-  full  = { h = 8.6, lens = 2.0, aim = 2.9, fov = 55 },   -- whole body in the set, lens at hip height looking up
-  waist = { h = 3.6, lens = 3.3, aim = 4.0, fov = 50 },   -- dialogue: waist up, lens at chest
-  close = { h = 2.2, lens = 4.1, aim = 4.5, fov = 45 },   -- peaks only: eyes to chin, lens a little under the eyes
+  -- 2026-12-13: Old Souls shoots level from chest/neck height with a tight lens: on screen head/torso width 0.65,
+  -- legs/torso 0.93. Our old hip-height wide lens (fov 55) gave 0.43 and 1.43: small heads, long thick legs.
+  full  = { h = 8.6, lens = 3.6, aim = 2.8, fov = 38 },   -- whole body in the set, lens at chest height, nearly level
+  waist = { h = 3.6, lens = 4.0, aim = 3.9, fov = 36 },   -- dialogue: waist up, lens at the neck, level
+  close = { h = 2.2, lens = 4.4, aim = 4.5, fov = 32 },   -- peaks only: eyes to chin, lens at the eyes
 }
 local function distFor(h, fov) return h / (2 * math.tan(rad(fov / 2))) end
 local function sub(o) -- subject CFrame (HRP) and scale from o.sub (a rig or a CFrame)

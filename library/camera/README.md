@@ -84,3 +84,10 @@ Rules that came out of testing:
   video_check PASS (0 frozen, 0 pops, motion 6.07 = 110% of Old Souls, median shot 1.1 s, 0 blown);
   look_check PASS on every 10th frame (sharpness 1.03x, detail 1.10x, brightness 1.04x, black 6.4 vs 8.5).
 - phone copy beside the Old Souls clips: `renders/prep_kit_vs_oldsouls.mp4` (`library/test/side_by_side.py`).
+
+## Camera height and lens (2026-12-13)
+Old Souls uses the same classic R6 bodies and sizes we do. What made ours look chunky was the camera. Measured on
+screen in full-figure shots: his head/torso width 0.65 and legs/torso 0.93; our old hip-height lens with fov 55 gave
+0.43 and 1.43 (small heads, long thick legs). `M.SIZES` now puts the lens at chest/neck height, nearly level, with a
+tight lens (full fov 38, waist 36, close 32): 0.57 and 0.94 in the living-room test. Stage actors facing the open
+side of the set; a turning gesture (point) moves the head, so put the lens on the side the head turns to.

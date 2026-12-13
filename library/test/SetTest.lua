@@ -693,9 +693,11 @@ end
 
 -- shot sizes (blocky R6, scale s): frame height at the subject, lens height over the feet, aim height over the feet
 M.SIZES = {
-  full  = { h = 8.6, lens = 2.0, aim = 2.9, fov = 55 },   -- whole body in the set, lens at hip height looking up
-  waist = { h = 3.6, lens = 3.3, aim = 4.0, fov = 50 },   -- dialogue: waist up, lens at chest
-  close = { h = 2.2, lens = 4.1, aim = 4.5, fov = 45 },   -- peaks only: eyes to chin, lens a little under the eyes
+  -- 2026-12-13: Old Souls shoots level from chest/neck height with a tight lens: on screen head/torso width 0.65,
+  -- legs/torso 0.93. Our old hip-height wide lens (fov 55) gave 0.43 and 1.43: small heads, long thick legs.
+  full  = { h = 8.6, lens = 3.6, aim = 2.8, fov = 38 },   -- whole body in the set, lens at chest height, nearly level
+  waist = { h = 3.6, lens = 4.0, aim = 3.9, fov = 36 },   -- dialogue: waist up, lens at the neck, level
+  close = { h = 2.2, lens = 4.4, aim = 4.5, fov = 32 },   -- peaks only: eyes to chin, lens at the eyes
 }
 local function distFor(h, fov) return h / (2 * math.tan(rad(fov / 2))) end
 local function sub(o) -- subject CFrame (HRP) and scale from o.sub (a rig or a CFrame)
@@ -1015,10 +1017,10 @@ add(1.2, "P1 Gran talks", "living", function(t, u, d, T)
   warmKey(); local g = gran(t); Act.play(g, "talk", t); mouth(g, 2)
   return OSCam.push("P1L", { sub = g, size = "waist", yaw = 20, aim = 3.4, to = Vector3.new(10398, 2 + 1.5 * g:GetScale(), -8.2) }, u, d, T)
 end)
--- P2 the kid points at the window (049 full figure push)
+-- P2 the kid points off toward the front door, bookshelf behind (049 full figure push); the point turns his head toward +Z, so the lens goes that side
 add(1.1, "P2 kid points", "living", function(t, u, d, T)
-  warmKey(); local k = rig(KID); at(k, lv(-6, -2), lv(8, -11)); Act.play(k, "point", t + 0.1)
-  return OSCam.push("P2L", { sub = k, size = "full", yaw = 35 }, u, d, T)
+  warmKey(); local k = rig(KID); at(k, lv(-7, -1), lv(4, 6)); Act.play(k, "point", t + 0.1)
+  return OSCam.push("P2L", { sub = k, size = "full", yaw = -40 }, u, d, T)
 end)
 -- O1 over the kid's shoulder onto Gran (010 two-shot dialogue)
 add(1.1, "O1 ots Gran", "living", function(t, u, d, T)
@@ -1028,8 +1030,8 @@ add(1.1, "O1 ots Gran", "living", function(t, u, d, T)
 end)
 -- P3 the kid at the window talks, the lit street behind (052 waist-up)
 add(1.2, "P3 kid window", "living", function(t, u, d, T)
-  warmKey(); local k = rig(KID); at(k, lv(11.2, -8.6), lv(4, 6)); Act.play(k, "talk", t); mouth(k, 2)
-  return OSCam.push("P3L", { sub = k, size = "full", yaw = 5 }, u, d, T)
+  warmKey(); local k = rig(KID); at(k, lv(8, -9.2), lv(0, 6)); Act.play(k, "talk", t); mouth(k, 2)
+  return OSCam.push("P3L", { sub = k, size = "full", yaw = 0 }, u, d, T)
 end); S[#S].exp = 0.4; S[#S].fill = 2.2   -- backlit by the window: a strong key on his face (Old Souls lights faces)
 
 ---------------------------------------------------------------- frame driver (kit test)
