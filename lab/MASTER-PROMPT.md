@@ -34,10 +34,10 @@ FIRST, BEFORE ANYTHING ELSE
 1. git pull. Check no blender.exe, RobloxStudio recording or remotion render is running from another chat; if one is, wait or ask me.
 2. Read 00 Start Here.md, lab/lessons.md (all of it), lab/old-souls-study.md, lab/roblox-studio-know-how.md, lab/TEMPLATE.md.
    Follow skills/blocky-3d-story-video/SKILL.md and its gates. lessons.md overrides the skill where they differ.
-3. Template: projects/well (the latest, with every fix built in). Copy its studio/ structure instead of starting from nothing:
-   Shots.src.lua + build_shots.py (SETS with exp/fill/lift, close()/MED/TIGHT, facing(), twoShot(), overWell-style POVs,
-   PICK, the EMO face table, the EXPO per-shot exposure table, film-set walls that hide only when the lens is outside),
-   WLMoods.lua, build/*.luau. Name Bell (projects/name-bell) is the older template.
+3. Code to reuse (NOT a style to copy): projects/well/studio has the plumbing (SETS with exp/fill/lift, the EMO face table,
+   per-shot EXPO, film-set walls that hide only when the lens is outside, build_shots.py, M.lifts) and projects/name-bell the
+   older structure. Their SHOTS are the example of what not to make (THE WELL v1: WHAT NOT TO DO). Design every shot new
+   from OLD SOULS CAMERA GRAMMAR. Sky Drill, Royals and Liars Blue did well on YouTube: their pacing is the bar too.
 4. In ONE message, ask me for: references, music files, and anything that must be exact. Put every "must" into the checks
    from the first frame.
 
@@ -50,6 +50,8 @@ STAGE 1-2: STORY AND SCRIPT (10/10 or it doesn't reach me)
   clever-sounding lines that say nothing, anything that reads as machine-written.
 - Score every gate in skills/.../story-rules.md. Show me the table only when every gate is honestly 10/10; name the weak
   gate and fix it first.
+- LENGTH: at most ~600 words (2:30-3:00 at 205 wpm; Old Souls is 2:52). Show me "N words = M:SS" with the script, every
+  time. The Well's 772 words gave 3:48 and zaiyh called it "extremely long".
 
 STAGE 3: VOICE-OVER
 - I make the ElevenLabs read and send it. Accept it into the vault (audio/), then time it to ~205 wpm with
@@ -87,8 +89,12 @@ STAGE 4b: CAST AND ANIMATION
 - Machines and story props are rigged and really move.
 
 STAGE 5: CAMERA AND SHOTS
-- Plan the shot list against the Old Souls mix above before writing code: mark each shot wide / full / waist-up / insert /
-  close-up (peaks only). Count it. Fix the mix on paper.
+- Write the shot list as a table BEFORE code: shot | words | seconds | size | lens height and angle | who | WHAT THEY DO |
+  camera move | foreground. Check it on paper against OLD SOULS CAMERA GRAMMAR and the WHAT NOT TO DO rows 4-11: median
+  <= 1.3 s, none over 3 s, an action in every shot, <= 2 POVs, no setup more than twice in a row, no-face shots <= 1 s,
+  close-ups only on peaks. Count it. Fix the mix on paper.
+- Put 6 of our planned frames (one per set) next to 6 Old Souls frames of similar beats (out/ref/os_shots/) and compare
+  lens height, framing, foreground and how busy the frame is. If ours look different, change the plan, not the reference.
 - Every shot with a person: close() (full figure by default, MED list for dialogue, TIGHT list for peaks only) or facing()/
   twoShot() (which find a clear side by raycast), then scripts/roblox/solve_angles.py solves the angle on the real camera
   (no rope, arm, hair or wall over a face; no back of a head on a line that needs the face; nothing in front of the lens).
@@ -99,13 +105,18 @@ STAGE 5: CAMERA AND SHOTS
 
 STAGE 6: CHECKS, THEN THE FRAMING SHEET (numbers first, then eyes)
 1. scripts/roblox/overlap_check.py <Shots.lua> --step 3: whole-timeline pass-through scan. Zero FIX lines at depth >= 5.
-   Background people far away matter less; anything in view gets fixed.
+   Background people far away matter less; anything in view gets fixed. ZERO "LENS" lines (camera inside or against a
+   part anywhere in a move). Every "no face in view" range is an insert its line names, <= 1 s, or it is re-shot.
+1b. DRAFT MOTION CUT: record the whole video fast and small (studio_vrec is fine for this draft) and run
+   scripts/roblox/video_check.py <dir> --cuts <starts.txt> for motion, shot length and running time. Fails here are design
+   faults (static shots, long shots): fix the shot list, not the grade. Its frozen-frame line only counts on final frames.
 2. Framing sheet: one frame per shot at 55% (studio_rec.py --frames from Shots mids(0.55)), then look_check.py on it.
    Every measure PASS.
-3. The reviewer agent (.claude/agents/qa-reviewer.md; run it as a general-purpose agent told to read that file) checks
-   the sheet ONCE in full, with the measured numbers attached, judging only what scripts can't: framing, readable faces,
-   does the shot fit its line, shot mix. Later rounds see ONLY the changed shots, at full size. At most 3 rounds; after that
-   fix what's left yourself and record.
+3. The reviewer agent (.claude/agents/qa-reviewer.md; run it as a general-purpose agent told to read that file AND this
+   whole prompt) checks once in full: the first/mid/last frame of every shot, the 1-fps sheets, the shot list, and the
+   numbers from look_check, video_check and overlap_check. It judges what scripts can't: framing against Old Souls, readable
+   faces, an action in every shot, does the shot fit its line, repeated setups. Later rounds see ONLY the changed shots.
+   At most 3 rounds; after that fix what's left yourself and record.
 4. The reviewer is a filter, not the judge. Before spending a fix round on a claim, check it cheaply (a "see-through" sleeve
    on the Well was solid: a bright test block behind it never showed). At the start of the first video using this prompt,
    calibrate it once: mix real Old Souls frames into a sheet. If it fails Old Souls it is too harsh; if it can't tell them
@@ -113,9 +124,66 @@ STAGE 6: CHECKS, THEN THE FRAMING SHEET (numbers first, then eyes)
 5. Look at images yourself only where a number fails or the reviewer flags a shot: half size, only those shots.
 
 STAGE 7: ONE RECORDING, POST, SOUND, DELIVERY
-- ONE full recording (studio_vrec.py; it applies each set's lift). Faults after that: re-record only those frame ranges.
+- ONE final recording with studio_rec.py (frame by frame, ~1 s a frame: start it, it runs unattended; it applies each set's
+  lift and cannot drop or drift). studio_vrec live recording is for drafts only (The Well: 10% frozen frames, 1.4 s drift,
+  smeared textures). Faults after that: re-record only those frame ranges.
+- WATCH GATE before zaiyh sees anything: video_check.py on the final frames (every line PASS), look_check.py PASS, 1-fps
+  contact sheets of the WHOLE video (one frame per second, shot codes on them) read by you AND the reviewer, plus the
+  first and last frame of every shot. Any fault: fix, re-record that range, run the gate again.
 - post_frames.py with --k 0 --shutter 0 (no motion blur, no smoothing), captions 'oldsouls', SFX, music mix.
 - Send me the sound check. After I approve: final encode, phone copy (HEVC, ~29 MB) in the chat, master in out/.
+
+THE WELL v1: WHAT NOT TO DO (zaiyh scrapped it, 2026-12-13: "extremely laggy and buggy ... textures glitching ... camera
+angles nothing like Old Souls ... 3:48 extremely long ... no mistakes, that's what we said". Use it as the example of what
+never to make. Every row was measured on its frames; every fix is a gate below. Post-mortem: lab/lessons.md.)
+ WHAT WENT WRONG                                    | THE FIX (a gate, not a hope)
+ 1  Camera went through walls, trees, shelves,      | overlap_check.py now also scans the LENS on every 3rd frame of every
+    the well lid, actors mid-move: 41 pops, 36      | shot: lens inside a part, a part within 2.2 studs ahead. Zero LENS
+    shots. Only the 55% frame was ever checked.      | lines or the shot is re-pathed. Check moves from first to last frame.
+ 2  10% frozen frames, freezes up to 1.3 s (OS 2%): | Final frames come from studio_rec.py (frame by frame, cannot drop).
+    the live recorder (studio_vrec) dropped poses.  | studio_vrec only for drafts. video_check.py: frozen <= 2%.
+ 3  Textures smeared and crawled every frame:       | Same cause: Studio's compressed live video + polish's smoothing. Judge
+    compressed live video + bilateral smoothing.     | any look filter on a PLAYED clip of 60+ frames, never on stills.
+ 4  Nobody moved: 80 of 123 shots near-static,      | Every shot has an action: walk, turn, point, carry, reach, react, look
+    people stood facing the lens arms out (A-pose).  | round, sit, climb. No idle A-pose ever. Background people move too.
+    Motion 31% of Old Souls.                         | video_check.py: motion inside shots >= 70% of Old Souls.
+ 5  Camera nothing like Old Souls: slow, eye level, | Shot list designed against his grammar (below) before any code, and a
+    waist-up, centred, the Name Bell close()/facing()| strip of our frames placed next to his frames at the same story beat.
+    helpers everywhere. Judged by a reviewer tally.  | The helpers are tools, not a style: every shot is chosen, not default.
+ 6  Shots 1.8 s median, up to 3.8 s (OS ~0.8 s);    | Cut on words: a line of 2+ s is 2-3 angles (or a jump-cut push).
+    32 cuts/min vs 78.                               | video_check.py: median <= 1.3 s, no shot over 3 s.
+ 7  3:48 long (OS 2:52): 772-word script at 205 wpm.| Script <= ~600 words. State the running time (words / 205 min) with the
+                                                     | script BEFORE zaiyh approves it. Target 2:30-3:00.
+ 8  Shots with nobody in them for 2-4 s: empty      | No-face shots max 1 s each and only as inserts that name the line
+    room (G5 4 s), pipes (F11 3 s), a note macro    | (the candle, the lid). overlap_check prints "no face in view": each one
+    (F12 3 s), jars and name cards (F10), a facade.  | is justified by its line or replaced.
+ 9  The same setup over and over: Gran facing the   | No setup used for more than 2 shots in a row; each set gets wide, full,
+    lens in the room ~20 times; J12/J13 the same    | low 3/4, over-shoulder, insert. Count setups per set in the shot list.
+    head-from-below for 7 s; 12 shaft POVs at the end|
+ 10 Shaft and rim POVs: tunnels of blown-white      | Max 2 POV shots per video. No surface within 3 studs of a light (whites
+    rings, half the frame stone, tiny figures.       | clip); a POV frames a FACE, never a ring of wall.
+ 11 Giant faces cut at the frame (Tom, Gran, kids   | Close-ups only on the 3-5 peak lines, framed eyes-to-chin, head whole.
+    from below cut at the eyes), big hats cropped.  |
+ 12 Bodies wrong: legs splayed while walking (G2,   | Walks use the Mixamo walk on flat ground; check a walking clip PLAYED.
+    G10), people overlapping (G16, H2), the lantern | Held props attached to the hand and visible as the object (lit glass).
+    a floating black block.                          |
+ 13 Full recording drifted 1.4 s out of step at the | Proof of sync on the final frames: compare 1 frame per shot with a
+    end; the drift was found only after it was sent.| studio_rec frame (done automatically when final frames ARE studio_rec).
+ 14 Sent without anyone watching it start to end.   | WATCH GATE (stage 7): 1-fps contact sheets of the whole cut + video_check
+                                                     | + the reviewer on the sheets, BEFORE zaiyh gets a file. Stills passing
+                                                     | is not a video passing.
+ 15 7 review rounds on stills, then the faults that | The reviewer reviews motion (first/mid/last frame per shot + the 1-fps
+    mattered were never reviewed.                    | sheets + video_check numbers), with this whole prompt as its brief.
+
+OLD SOULS CAMERA GRAMMAR (what the shot list is built from; from lab/old-souls-study.md)
+- Lens LOW (hip to chest height) and CLOSE to the subject, wide-ish lens, a foreground object near the lens (rail, table edge,
+  bush, door frame, a shoulder). Looking slightly UP at people. Never a lens at a ceiling corner looking down.
+- People DOING something in every shot, framed full figure or waist-up IN their set with the set readable behind them.
+- Camera always moving: eased push-in (~15%/s) by default; some pull-outs; travel with walkers (backwards in front of them or
+  beside them); 2-3 deg roll drift on some; whip moves on action.
+- Shots ~0.5-1.3 s, cut on words; a long line becomes 2-3 angles or a jump-cut push (same setup, each piece closer).
+- Mix: wide/establishing ~25%, full figure ~30%, waist-up ~20%, insert ~15% (<= 1 s each), close-up ~10% (peaks).
+- Each set: one wide that shows where we are, then the coverage. Crowds packed tight and moving.
 
 USAGE (zaiyh, 2026-12-13: "the amount of usage per production is worrying me")
 - Usage is real money and rework is what costs. Set the look before the shots; fix the mix on paper; use the solver.
@@ -135,6 +203,11 @@ HOW TO WORK WITH ME
 
 SEND CHECK: run it on every still, sheet and clip before you send it
 [ ] look_check.py PASS (sharpness, detail, brightness, black share, blown whites)
+[ ] video_check.py PASS on the final frames (frozen <= 2%, no pops, motion >= 70% of Old Souls, median shot <= 1.3 s, none
+    over 3 s, running time <= 180 s)
+[ ] overlap_check.py: zero LENS lines (camera never inside or against a part, first to last frame of every shot)
+[ ] Every shot: someone doing something; no idle A-pose; no empty-set shot over 1 s; <= 2 POVs; no setup 3 times in a row
+[ ] Watched start to end: 1-fps sheets of the whole video read by me and the reviewer; nothing in WHAT NOT TO DO appears
 [ ] overlap_check.py: no pass-through in view (actors through actors, walls, props)
 [ ] Hair and hats sit on heads; feet on the ground; seated legs hang; nothing pokes through a body, chair or prop
 [ ] Walkers step and move (no gliding); moving things visibly move at playback speed (frames 3-5 apart)

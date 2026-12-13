@@ -27,6 +27,31 @@ end
 for f = F0, F1, STEP do
   local name = S.frame(f); local code = name:match("^%%d+ (%%S+)") or "?"
   local cf = S.view.cf; local tv = math.tan(math.rad(S.view.vfov / 2))
+  -- LENS (The Well v1: 41 pops where the camera went through walls mid-move; only the 55%% frame had been checked)
+  do
+    local lp = OverlapParams.new(); lp.FilterType = Enum.RaycastFilterType.Exclude; lp.FilterDescendantsInstances = SKIP
+    for _, h in workspace:GetPartBoundsInRadius(cf.Position, 0.3, lp) do
+      if h.Transparency < 0.6 and h.Size.Magnitude > 0.6 then table.insert(out, string.format("%%d|%%s|LENS|inside|%%s|0|V|27", f, code, h:GetFullName():sub(-30))); break end
+    end
+    local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = SKIP
+    local hit = workspace:Raycast(cf.Position, cf.LookVector * 2.2, rp)
+    if hit and hit.Instance.Transparency < 0.6 and not hit.Instance:IsDescendantOf(workspace.Actors) then
+      table.insert(out, string.format("%%d|%%s|LENS|wall %%.1f studs ahead|%%s|0|V|27", f, code, hit.Distance, hit.Instance.Name))
+    end
+    local seen = 0
+    for _, r in workspace.Actors:GetChildren() do
+      local hd = r:FindFirstChild("Head")
+      if hd and hd.Position.Y > -100 then
+        local rel = hd.Position - cf.Position; local along = rel:Dot(cf.LookVector)
+        if along > 0.3 and math.abs(rel:Dot(cf.UpVector)) < along * tv and math.abs(rel:Dot(cf.RightVector)) < along * tv * 9 / 16 then
+          local rr = RaycastParams.new(); rr.FilterType = Enum.RaycastFilterType.Exclude; rr.FilterDescendantsInstances = { r, table.unpack(SKIP) }
+          local b = workspace:Raycast(cf.Position, rel, rr)
+          if not b or b.Instance.Transparency >= 0.6 then seen += 1 end
+        end
+      end
+    end
+    if seen == 0 then table.insert(out, string.format("%%d|%%s|LENS|no face in view|-|0|V|0", f, code)) end
+  end
   for _, r in workspace.Actors:GetChildren() do
     local hd = r:FindFirstChild("Head")
     if hd and hd.Position.Y > -100 then
@@ -77,6 +102,14 @@ def main():
     s.close()
     # one line per (shot, actor, what it is inside), worst first: in view and near
     agg = {}
+    lens = [r for r in rows if r[2] == "LENS"]; rows = [r for r in rows if r[2] != "LENS"]
+    la = {}
+    for fr, code, _, kind, part, *_ in lens:
+        la.setdefault((code, kind.split(" ")[0] if kind.startswith("wall") else kind), []).append((int(fr), part))
+    for (code, kind), v in sorted(la.items(), key=lambda kv: kv[1][0][0]):
+        sev = "INFO" if kind == "no face in view" else "LENS"
+        print(f"{sev} {code:4} {kind:16} {v[0][1][:30]:30} frames {v[0][0]}-{v[-1][0]} (x{len(v)})")
+    print(f"{sum(1 for (c, k) in la if k != 'no face in view')} shots with the lens in or against a part (each is a FAIL: re-solve or move the path)")
     for fr, code, actor, part, hit, dist, vis, dp in rows:
         k = (code, actor, hit)
         e = agg.setdefault(k, {"frames": [], "parts": set(), "dist": 999, "vis": False, "dp": 0}); e["dp"] = max(e["dp"], int(dp))
