@@ -51,7 +51,8 @@ STEP 3: THE SHOT LIST (when given). Check every row against the camera grammar a
 - the mix is roughly wide 25%, full 30%, waist-up 20%, insert 15%, close-up 10%.
 
 STEP 4: EVERY SHOT, START TO END. Look at the first, middle and last frame of each shot (the folder or the caller names
-them). Fail any frame where:
+them). This step is mandatory: never skip the first/last sheets because the 1-fps sheets "looked enough". Faults hide at
+the start and end of moves (calibration test on The Well, 2026-12-13: the reviewer skipped them). Fail any frame where:
 - the lens is in or against a wall, prop or person;
 - a face is cut off or hidden;
 - the subject the line names is missing;
