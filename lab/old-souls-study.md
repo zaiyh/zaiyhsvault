@@ -1,10 +1,11 @@
-﻿# Old Souls study: how it is shot, built and animated (2026-12-11)
+# Old Souls study: how it is shot, built and animated (2026-12-11)
 
 The bar for every Roblox Studio video (zaiyh): sets, props, animation and camera must hold up next to Old Souls.
 Measured from `reference videos/old-souls.mp4` (171.9 s, 178 shots) with a shot-by-shot camera tracker
 (LK features + similarity fit per shot) and contact sheets of every shot. Techniques only, never his story or characters.
 
 ## Camera (measured)
+- **Shot-size mix (counted 2026-12-13, ~150 shots, contact sheets out/ref/os_shots/):** wide/establishing ~25%, full figure in the set ~30% (lens low, often 3/4 back or side, foreground near the lens), waist-up medium ~20% (dialogue), prop inserts ~15%, true close-ups ~10% (peaks only: the watch, the shout). zaiyh: 'not too many close-up shots like the Bell video' - Name Bell was almost all mediums. Shots.lua: close() frames FULL figure by default, MED list for dialogue, TIGHT list for peaks.
 - **Almost nothing is still.** 92 % of shots move; only 14 of 178 are static.
 - **The default move is a slow push-in.** 60 % of shots push in, typically 15 %/s closer (quartiles 8 / 15 / 28 %/s).
   17 % pull out. Pans are small (median 2 % of frame width/s): the camera dollies in, it does not sweep.
