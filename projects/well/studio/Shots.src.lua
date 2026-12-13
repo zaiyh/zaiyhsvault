@@ -262,10 +262,11 @@ local function lowUp(r, u, fov, side)
   return dolly(p0, p1, tg, tg, u), fov or 56, (tg - p0).Magnitude, { clipfix = false, exposure = 1.2 }   -- the face is lit from far above: the shaft sets were taken down for the walls
 end
 -- the well's view: from just inside the mouth, up at the face that leans over to ask (askers look down, so this is their face)
-local function wellPOV(r, u, fov)
+local function wellPOV(r, u, fov, up)
   local h = H(r); local d = V(h.X - 9000, 0, h.Z).Unit
-  local p0 = V(9000, 3.4, 0) - d * 0.2; local p1 = V(9000, 3.5, 0) - d * 0.1   -- level with the rim top: lower and the liner hides the face
-  return dolly(p0, p1, h, h, u), fov or 54, (h - p0).Magnitude, { clipfix = false }
+  local p0 = V(9000, 3.9, 0) - d * 0.2; local p1 = V(9000, 4.0, 0) - d * 0.1   -- just over the rim top: at 3.4 the rim filled half the frame and cut faces at the nose (final recording); lower and the liner hides the face
+  local a = h + V(0, up or 0.9, 0)   -- aim over the head (0 for someone leaning in over the lens): the rim sits low as a foreground strip, not half the frame
+  return dolly(p0, p1, a, a, u), fov or 54, (h - p0).Magnitude, { clipfix = false }
 end
 -- the lens out along a face (side tilts it off the face line), pulled in to clear a wall: no backs of heads
 local RPX = RaycastParams.new(); RPX.FilterType = Enum.RaycastFilterType.Exclude
@@ -360,7 +361,7 @@ end)
 shot(22, "A6 you drop a stone you ask", "day", function(t, u, d, T)
   crowd(t, { skip = { V3 = true } })
   local r = rig("V3"); asker(r, 20, t, { stone = "Stone2", drop = 0.4, lean = 24 })   -- at -60 the ground snap stood her on the roof eave
-  lid(1); return wellPOV(r, u, 54)
+  lid(1); return wellPOV(r, u, 54, 0)
 end)
 shot(28, "A7 a voice comes up out of the dark", "day", function(t, u, d, T)
   lid(1)
