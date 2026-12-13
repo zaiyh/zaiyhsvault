@@ -41,6 +41,28 @@ function M.cuts() local o = {}; for _, s in S do o[#o + 1] = s.name:match("^%S+"
 M.OSCam, M.Act = OSCam, Act
 function M.camlog() local o = {}; for k, v in OSCam.LOG do o[#o + 1] = k .. " " .. v end; table.sort(o); return table.concat(o, "\n") end
 function M.shotAt(T) local k = 1; for i, s in S do if s.t0 <= T + 1e-6 then k = i end end; return k end
+function KEY(cf, col, b)   -- a 3/4 key from above the side of the lens, on the faces
+  P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0)
+  P.Fill.PointLight.Color = col; P.Fill.PointLight.Brightness = b; P.Fill.PointLight.Range = 16
+end
+LOOKS = {
+  golden = function(s, cf)   -- low warm sun, orange haze, warm tint, a warm key on the faces (Old Souls lights faces)
+    Lighting.ClockTime = 17.2; Lighting.Brightness = 2.4
+    Lighting.Ambient = Color3.new(0.30, 0.22, 0.16); Lighting.OutdoorAmbient = Color3.new(0.40, 0.29, 0.20)
+    Lighting.ColorShift_Top = Color3.fromRGB(255, 165, 85); Lighting.ColorShift_Bottom = Color3.fromRGB(90, 60, 40)
+    local at = Lighting:FindFirstChildOfClass("Atmosphere")
+    if at then at.Density = 0.3; at.Haze = 1.6; at.Glare = 0.5; at.Color = Color3.fromRGB(255, 190, 130); at.Decay = Color3.fromRGB(210, 120, 80) end
+    local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect"); if cc then cc.TintColor = Color3.fromRGB(255, 233, 205) end
+    Lighting.ExposureCompensation = 0.35 + (s.exp or 0)
+    KEY(cf, Color3.fromRGB(255, 200, 150), 1.6)
+  end,
+  night = function(s, cf)    -- blue night, a warm lantern key on the faces (his nights: purple world, warm faces)
+    Moods.apply("night")
+    local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect"); if cc then cc.TintColor = Color3.fromRGB(225, 220, 255) end
+    Lighting.ExposureCompensation = Moods.moods.night.Exposure + 0.6 + (s.exp or 0)
+    KEY(cf, Color3.fromRGB(255, 160, 80), 2.2)
+  end,
+}
 function M.frame(i)
   ensureActors(); ensureProps()
   OSCam.SKIP = { P }; OSCam.ACTORS = A; OSCam.FG = ensureFG(); OSCam.frame(); OSCam.prep = solve
@@ -72,6 +94,8 @@ function M.frame(i)
   for _, e in Lighting:GetChildren() do if e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect") then e.Enabled = false end end
   M.view = { cf = cf, vfov = vfov }
   Lighting.ExposureCompensation = Moods.moods[SETS[s.set].mood].Exposure + (SETS[s.set].exp or 0) + (s.exp or 0) + 0.3
+  local look = workspace:GetAttribute("LookVariant")   -- look tests (lab/old-souls-deep-look.md): same shots, another mood
+  if look and LOOKS[look] and s.set ~= "home" then LOOKS[look](s, cf) end
   return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(math.rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end

@@ -1,4 +1,4 @@
-﻿# OSCam: the Old Souls camera kit
+# OSCam: the Old Souls camera kit
 
 Built in the prep chat (2026-12-13) after The Well v1 was scrapped (41 lens pops through walls, 80 of 123 shots
 static, eye-level waist-ups from `close()`/`facing()`). **OSCam replaces close()/facing() as the default.** Every
@@ -13,11 +13,15 @@ Every call is `(key, o, u, d, T) -> CFrame, vfov, focus`. `key` is the shot code
 
 | move | use it for | Old Souls clip | what it does |
 |---|---|---|---|
-| `OSCam.push(key, o, u, d, T)` | the default: anyone doing something | 049, 010, 052 | lens low (hip for `full`, chest for `waist`), looking slightly up, eased push-in at 17%/s (about 19% closer on a 1.1 s shot), a small drift and tilt down, optional roll. `o = { sub = rig, size = "full"/"waist"/"close", yaw = 25, roll, push, pan, dist, lens, aim, fov, to = Vector3 (subject moves), fg = "Barrel", avoid = {rigs}, profile = true (side-on face allowed), faceR (0 for a hug) }` |
+| `OSCam.push(key, o, u, d, T)` | the default: anyone doing something | 049, 010, 052 | lens low (hip for `full`, chest for `waist`), looking slightly up, eased push-in at 17%/s (about 19% closer on a 1.1 s shot), a small drift and tilt down, optional roll (max 1.5 deg). `o = { sub = rig, size = "full"/"waist"/"close", yaw = 25, roll, push, pan, dist, lens, aim, fov, to = Vector3 (subject moves), fg = "Barrel", avoid = {rigs}, profile = true (side-on face allowed), faceR (0 for a hug), still = true (held shot) }` |
 | `OSCam.travel(key, o, u, d, T)` | walkers | 087, 119 | the lens keeps pace with a walker, in front walking backwards (`side = 0`), beside (`90`/`-90`) or 3/4 (`35`); the walker gains about 15% on it. `o = { a, b = the walker's HRP at u 0 and 1, scale, side, gain, size }` |
 | `OSCam.jump(key, o, k, n, u, d, T)` | a long line: one setup cut into word-long pieces | 091, 014 | piece k of n, each about 22% closer than the last and pushing on its own, the aim rising to the next size down (full to waist); all pieces share one key and are checked as one path |
 | `OSCam.ots(key, o, u, d, T)` | dialogue | 010 | behind and beside the listener's head, aimed at the speaker's face, a slow push; the listener's shoulder is foreground and never covers the face. `o = { speaker, listener, side = 1/-1, back, off, fov }` |
 | `OSCam.wide(key, o, u, d, T)` | the first shot of every set | 044, 023, 000 | lens low (2.6) and far (24), wide (62 deg), slow push (or pull with `push < 0`), pan and a little roll. `o = { center, yaw (world, 0 looks to -Z), dist, lens, push, pan, roll, fov, aim, fg }` |
+
+Level camera (from lab/old-souls-deep-look.md): every move is held to roll <= `OSCam.MAXROLL` (1.5 deg) and pitch
+<= `OSCam.MAXPITCH` (6 deg), so verticals stay upright like his. `still = true` on a push makes a held shot that only
+breathes (3% push): his median zoom over all frames is 3.8%/s, so about half his shots hardly move. Mix them in.
 
 Shot sizes (`OSCam.SIZES`): `full` frames 8.6 studs (whole body in the set), `waist` 3.6 (dialogue), `close` 2.2
 (peaks only, 3-5 per video).

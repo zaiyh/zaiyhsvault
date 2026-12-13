@@ -91,9 +91,15 @@ local function fgScore(cf, focus, vfov)
 end
 
 -- a move: lens p0 -> p1, aim l0 -> l1, roll r0 -> r1 (deg), fov; at(u) eases along it
+-- Old Souls keeps the camera level: verticals upright (measured 1.9 deg vs our 6.8 with 4 deg rolls and tilted lenses)
+M.MAXROLL, M.MAXPITCH = 1.5, 6
 local function at(mv, u)
   local k = (mv.ease or M.ease)(u)
-  return CFrame.lookAt(lerp(mv.p0, mv.p1, k), lerp(mv.l0, mv.l1, k)) * CFrame.Angles(0, 0, rad(lerp(mv.r0 or 0, mv.r1 or 0, k)))
+  local p, l = lerp(mv.p0, mv.p1, k), lerp(mv.l0, mv.l1, k)
+  local d = l - p; local h = Vector3.new(d.X, 0, d.Z).Magnitude; local lim = h * math.tan(rad(M.MAXPITCH))
+  if math.abs(d.Y) > lim then l = p + Vector3.new(d.X, math.sign(d.Y) * lim, d.Z) end
+  local r = math.clamp(lerp(mv.r0 or 0, mv.r1 or 0, k), -M.MAXROLL, M.MAXROLL)
+  return CFrame.lookAt(p, l) * CFrame.Angles(0, 0, rad(r))
 end
 M.at = at
 -- check a whole move; returns ok, why, foreground score
@@ -227,7 +233,8 @@ function M.push(key, o, u, d, T)
   local cf, s = sub(o); local z = M.SIZES[o.size or "full"]
   local fov = o.fov or z.fov
   local d0 = o.dist or distFor(z.h * s, fov) * 1.1
-  local push = o.push or math.clamp(0.17 * (d or 1.1) * 1.05, 0.12, 0.35)
+  -- o.still: a held shot that only breathes (his median zoom over ALL frames is 3.8%/s: about half his shots hardly move)
+  local push = o.still and 0.03 or (o.push or math.clamp(0.17 * (d or 1.1) * 1.05, 0.12, 0.35))
   local feet = cf.Position - V(0, 3 * s, 0)
   local aimY = (o.aim or z.aim) * s
   local own = typeof(o.sub) ~= "CFrame" and o.sub or nil; prep({ own, table.unpack(o.avoid or {}) })
@@ -238,7 +245,7 @@ function M.push(key, o, u, d, T)
     local a1 = o.to and (o.to - V(0, 3 * s, 0) + V(0, aimY, 0)) or a0   -- a subject that moves (sits back, steps): aim follows to o.to
     local dd = d0 * ds
     local right = dir:Cross(Vector3.yAxis).Unit
-    local panW = (o.pan or 0.08) * dd * 2 * math.tan(rad(fov / 2)) * 9 / 16
+    local panW = (o.pan or (o.still and 0.02 or 0.08)) * dd * 2 * math.tan(rad(fov / 2)) * 9 / 16
     local lens = V(0, (o.lens or z.lens) * s * hs, 0)
     return { face = face, faceDir = faceDir, faceMin = o.profile and 0 or nil, faceR = o.faceR, own = own, floor = feet.Y, p0 = feet + dir * dd + lens, p1 = feet + dir * dd * (1 - push) + lens,
       l0 = a0 + right * panW * 0.5, l1 = a1 - right * panW * 0.5 - V(0, 0.06 * z.h * s, 0),   -- his pushes drift and tilt down a touch

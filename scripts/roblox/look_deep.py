@@ -151,14 +151,16 @@ def table(rows):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("ours"); ap.add_argument("--os", default="out/ref/deep")
     ap.add_argument("--csv", default="out/logs/look_deep.csv"); ap.add_argument("--every", type=int, default=15)
+    ap.add_argument("--stills", action="store_true", help="skip the motion measures (grade tuning)")
     a = ap.parse_args()
     osS = sorted(glob.glob(os.path.join(a.os, "os_2fps", "*.jpg"))); osM = sorted(glob.glob(os.path.join(a.os, "os_30", "*.jpg")))
     ours = sorted(glob.glob(os.path.join(a.ours, "*.jpg")) + glob.glob(os.path.join(a.ours, "*.png")))
     if not osS or not ours: sys.exit("no frames")
     print(f"Old Souls {len(osS)} stills, {len(osM)} motion frames | ours {len(ours)} frames from {a.ours}", file=sys.stderr)
     T1 = table([stills(load(f)) for f in osS]); T2 = table([stills(load(f)) for f in ours[::max(1, a.every)]])
-    M1 = table(motion(osM, 10)); M2 = table(motion(ours, 3))
-    T1.update(M1); T2.update(M2)
+    if not a.stills:
+        M1 = table(motion(osM, 10)); M2 = table(motion(ours, 3))
+        T1.update(M1); T2.update(M2)
     os.makedirs(os.path.dirname(a.csv), exist_ok=True)
     with open(a.csv, "w", encoding="utf-8") as f:
         f.write("measure,old_souls,ours,ratio\n")

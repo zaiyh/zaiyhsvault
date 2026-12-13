@@ -41,7 +41,7 @@ end, SC)
 add(1.1, "P1 push point", "day", function(t, u, d, T)
   local v = rig("V5"); at(v, vg(-6.5, 6.6), vg(0, 0)); Act.play(v, "point", t + 0.1)
   local k = rig("K3"); at(k, vg(-3.6, 8.6), vg(0, 0)); Act.play(k, "turnLook", t)
-  return OSCam.push("P1", { sub = v, size = "full", yaw = 35, roll = 4, fg = "Barrel" }, u, d, T)
+  return OSCam.push("P1", { sub = v, size = "full", yaw = 35, roll = 1.5, still = true, fg = "Barrel" }, u, d, T)
 end); S[#S].exp = -0.4   -- white cottage walls behind V5 clipped (8-9% blown)
 -- O1 over Me's shoulder onto Gran shouting (010 two-shot dialogue)
 local GSPOT, MSPOT = vg(-2, -14.6), vg(-2, -10.6)   -- O1 looks north: Gran's cottage fills the background, not the sky
@@ -105,5 +105,5 @@ add(1.2, "P5 push hug", "home", function(t, u, d, T)
   local c = hm(0.5, 4)
   at(g, c + V2(0.75 * gs, 0), c - V2(1, 0)); at(me, c - V2(0.75 * ms, 0), c + V2(1, 0))
   Act.play(g, "hug", t + 0.1); Act.play(me, "hug", t)
-  return OSCam.push("P5", { sub = g, size = "full", yaw = 55, roll = -4, avoid = { me }, faceR = 0, fg = "Crate" }, u, d, T)   -- a hug puts the faces together: a thin face test
+  return OSCam.push("P5", { sub = g, size = "full", yaw = 55, roll = -1.5, still = true, avoid = { me }, faceR = 0, fg = "Crate" }, u, d, T)   -- a hug puts the faces together: a thin face test
 end, SC)

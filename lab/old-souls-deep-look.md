@@ -88,3 +88,44 @@ Already matching: contrast, colourfulness, local contrast, bloom, haze, backgrou
 detail falloff, and the acting/animation motion.
 
 Check every new set with `look_deep.py` before the full recording: the flagged lines are the to-do list.
+
+## Done and tested (2026-12-13, same day)
+
+**Grade (studio_rec `grade_os`, on by default; `REC_GRADE=0` for the old look; knobs REC_GBP 0.09, REC_GWARM 0.09,
+REC_GSAT -0.12, REC_GMID 1.08, REC_GSOFT 1.4; vignette off, `REC_VIG`).** Tuned in 9 rounds on the kit frames.
+Real blacks, saturation, colourfulness, highlight warmth and blown whites now match. The rest is the scene.
+
+**look_check reference moved to the whole video** (out/ref/deep/os_2fps, 344 frames). The 30 picked stills in
+out/ref/q were 58% sharper (Laplacian 8.0 vs 5.1) and had less black (8.6% vs 14.4% under luma 0.08) than Old Souls
+overall, which had pushed us to sharpen.
+
+**Camera (OSCam):** roll capped at 1.5 deg, pitch at 6 deg, `still = true` for held shots. Kit clip re-recorded:
+zoom 3.8 %/s (OS 3.8, was 6.1), pan 0.66 (OS 0.56, was 0.84); video_check PASS (motion 113%). Vertical-line tilt
+only fell 6.8 -> 5.8 deg: most of it is the village itself (pitched roofs, beams, leaning props), not the camera.
+
+**Set look test on the village** (`library/test/look_lab.lua` switches materials/windows reversibly; the test
+driver's `LookVariant` attribute switches the mood; 31 frames each through the real pipeline):
+
+| variant | warmth (OS 0.13) | grain (OS 0.47) | edges (OS 3.7) | crushed % (OS 7.6) | mid luma (OS 0.40) | little lights (OS 70) |
+|---|---|---|---|---|---|---|
+| A today (day, textured) | 0.04 | 0.61 | 5.3 | 3.9 | 0.51 | 53 |
+| B smooth materials | 0.06 | 0.53 | 4.7 | 0.8 | 0.55 | 46 |
+| C smooth + golden hour | 0.07 | 0.51 | 3.5 | 7.2 | 0.32 (faces dark) | 8 |
+| **C2 smooth + golden + warm face key** | **0.13** | 0.59 | 4.1 | 1.5 | 0.46 | 20 |
+| D smooth + night + lit windows | 0.07 | 0.28 | 4.3 | 3.8 | 0.27 (faces day-bright) | 42 |
+| D2 night + lantern-orange face key | 0.16 | 0.07 | 3.4 | 27 (too dark) | 0.19 | 21 |
+
+By eye C2 is the closest to Old Souls (warm world, warm lit faces); D2 reads like his nights (purple world, warm
+faces) but wants about +0.5 exposure. Smooth materials alone take grain 1.31x -> 1.13x and edges 1.42x -> 1.28x.
+
+What the test could NOT fix, so it is set building, not grading:
+- **Visible lights** stay at 0.3-0.75x: the village has almost no lamps, and lit windows are small in frame. Each set
+  needs practicals placed IN shot (lanterns, string lights, lamp posts, lit shopfronts, ceiling lights indoors).
+- **Sky:** village shots show 18% sky (median), Old Souls ~0. A level camera sees more sky: stage people against
+  walls, trees and buildings, or go inside. Interiors and night solve it.
+- **One main colour** stays near 0.75x: the set's own colours are mixed (green grass, red roofs, white walls, blue sky).
+  Pick a set palette around the mood colour when building.
+- **Avatars** (bold faces, hair clear of the eyes, saturated outfits) were not tested here.
+
+Defaults for the next video: grade_os on, OSCam level, smooth materials on every set we build (texture on big floors
+only), a mood per set with a warm key on faces (C2 for day, D2 at +0.5 exposure for night), practicals in every shot.

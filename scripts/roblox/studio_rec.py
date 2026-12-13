@@ -27,6 +27,7 @@ ROT = int(os.environ.get("REC_ROT", "90"))
 POLISH = os.environ.get("REC_POLISH", "1") == "1"
 SOFT = os.environ.get("REC_SOFT", "1") == "1"
 BP, GAMMA = float(os.environ.get("REC_BP", "0.02")), float(os.environ.get("REC_GAMMA", "0.6"))   # final black point + lift
+VIG = float(os.environ.get("REC_VIG", "0"))   # was 0.2 before 2026-12-13
 LIFT = float(os.environ.get("REC_LIFT", "0.3"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
 
 
@@ -60,12 +61,42 @@ def polish(im, k=1.0, lift=None):
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     r2 = ((xx / w - 0.5) / 0.5) ** 2 + ((yy / h - 0.5) / 0.5) ** 2
-    a = a * (1 - 0.2 * k * np.clip(r2 - 0.25, 0, 1))[..., None]    # vignette
+    a = a * (1 - VIG * k * np.clip(r2 - 0.25, 0, 1))[..., None]    # vignette: off by default (Old Souls has none, measured 2026-12-13)
     if SOFT:   # v3 (Well, 2026-12-13): measured 2.0x Old Souls sharpness, 1.7x detail (texture grain); this lands both in the 15% band
         a = cv2.GaussianBlur(cv2.bilateralFilter(np.clip(a, 0, 1).astype(np.float32), -1, 0.25, 8), (0, 0), 0.55)
     # v3 final grade: Old Souls is brighter AND has deeper blacks than our lifted frames; black point then lift (measured on the Well sheet)
     a = shlift(np.clip((np.clip(a, 0, 1) - BP) / (1 - BP), 0, 1), GAMMA)
+    if OS_GRADE: a = grade_os(a)
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
+OS_GRADE = os.environ.get("REC_GRADE", "os") == "os"   # REC_GRADE=0 for the pre-2026-12-13 look
+
+
+def grade_os(a, bp=None, warm=None, sat=None):
+    """Old Souls grade, from lab/old-souls-deep-look.md (measured on his whole video): real blacks (he crushes ~7% of
+    pixels), warm highlights over neutral shadows, no green, colours that reach full saturation, whites that never clip.
+    a: float RGB 0..1 (H, W, 3)."""
+    bp = GBP if bp is None else bp; warm = GWARM if warm is None else warm; sat = GSAT if sat is None else sat
+    a = np.clip((a - bp) / (1 - bp), 0, 1) ** GMID                          # black point: shadows go to real black; mids a touch down
+    y = (a * np.array([0.299, 0.587, 0.114], np.float32)).sum(2, keepdims=True)
+    w = np.clip((y - 0.05) / 0.75, 0, 1); w = w * w * (3 - 2 * w)           # mids-to-highlights weight
+    sh = 1 - np.clip(y / 0.3, 0, 1)                                          # shadow weight
+    a = a + w * np.array([warm, warm * 0.25, -warm * 0.8], np.float32)      # warm mids and highlights
+    a = a * (1 + sh * np.array([-0.55, 0, 0.45], np.float32))              # shadows back toward neutral (multiplied: black stays black)
+    a[..., 1] -= 0.035                                                       # take the green out
+    y = (a * np.array([0.299, 0.587, 0.114], np.float32)).sum(2, keepdims=True)
+    c = a - y; s = np.abs(c).max(2, keepdims=True)
+    a = y + c * (1 + sat * np.clip(s / 0.25, 0, 1))                         # vibrance: coloured things get more colour
+    a = np.clip(a, 0, None)
+    a = np.where(a > 0.85, 0.85 + 0.1 * (1 - np.exp(-(a - 0.85) / 0.1)), a)   # whites roll off below 0.95: no clip
+    if GSOFT > 0: a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), GSOFT * a.shape[1] / 1080)   # the extra contrast reads as extra sharpness
+    return a
+
+
+GBP, GWARM, GSAT = float(os.environ.get("REC_GBP", "0.09")), float(os.environ.get("REC_GWARM", "0.09")), float(os.environ.get("REC_GSAT", "-0.12"))
+GMID = float(os.environ.get("REC_GMID", "1.08"))
+GSOFT = float(os.environ.get("REC_GSOFT", "1.4"))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
 # The frame's camera is pitched to a few angles about its own centre (pure rotation, so the tiles stitch exactly) and
