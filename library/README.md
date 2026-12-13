@@ -5,6 +5,9 @@ over-the-shoulder, establishing wide; lens checked along the whole move), replac
 `library/actions/` R6Actions, ~19 R6 actions (point, carry, reach, hug, pull, sit/stand, climb, kneel, knock, drop,
 wave, startled, cry...): see its index.md. Tests: `library/test/`.
 
+**Sets built the Old Souls way (2026-12-13):** `library/sets/living_room/` (SetLiving, a warm living room at night:
+smooth parts, one palette, practical lights in frame, story signs): see its README. Build new sets the same way.
+
 **Default is Roblox-native** (zaiyh, 2026-12-11: models must look like Roblox): build with `run.py -- <root> --roblox <names>`. Each model is `<name>_rbx.glb`, one mesh per material with no painted texture, plus `<name>_rbx.json` giving each piece its Roblox Material and colour. After File > Import, set each MeshPart's Material and Color from the json (piece names match). The painted `<name>.glb` versions are kept only for comparison.
 
 Every model built for a video lives here so the next video can reuse it (zaiyh, 2026-12-11: build once, recycle sets,

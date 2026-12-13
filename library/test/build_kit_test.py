@@ -42,7 +42,7 @@ M.OSCam, M.Act = OSCam, Act
 function M.camlog() local o = {}; for k, v in OSCam.LOG do o[#o + 1] = k .. " " .. v end; table.sort(o); return table.concat(o, "\n") end
 function M.shotAt(T) local k = 1; for i, s in S do if s.t0 <= T + 1e-6 then k = i end end; return k end
 function KEY(cf, col, b)   -- a 3/4 key from above the side of the lens, on the faces
-  P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0)
+  P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 1.0 + cf.UpVector * 3.2 + cf.RightVector * 4.0)
   P.Fill.PointLight.Color = col; P.Fill.PointLight.Brightness = b; P.Fill.PointLight.Range = 16
 end
 LOOKS = {
@@ -87,7 +87,7 @@ function M.frame(i)
   if SETS[s.set].fill then used[P.Fill] = true end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   frontFor(cf)
-  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = SETS[s.set].fill * 0.8; used[P.Fill] = true end
+  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.min(2.5, 0.4 * (focus or 6)) + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = (s.fill or SETS[s.set].fill) * 0.8; used[P.Fill] = true end
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(vfov) / 2) * 9 / 16))
@@ -115,3 +115,4 @@ def build(shots_file, out):
 
 build("kit_shots.lua", "KitTest.lua")
 build("action_shots.lua", "ActionTest.lua")
+build("set_shots.lua", "SetTest.lua")

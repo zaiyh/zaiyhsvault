@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 PAIR = {"W1": "044_establishing_with_people", "T1": "087_walk_through_a_door", "T2": "119_porthole_walk",
         "P1": "049_full_figure_exterior", "O1": "010_two-shot_dialogue", "O2": "052_waist-up_emotion",
         "P4": "029_full_figure_in_set_action", "W2": "000_establishing_interior", "J1": "091_office_dialogue",
-        "J2": "091_office_dialogue", "J3": "014_close-up_peak", "P2": "102_seated_reaction", "P5": "136_crying_close-up_peak"}
+        "J2": "091_office_dialogue", "J3": "014_close-up_peak", "P2": "102_seated_reaction", "P5": "136_crying_close-up_peak", "P3": "052_waist-up_emotion"}
 NAME = {"W": "establishing wide", "T": "travel with walker", "P": "low push-in + foreground", "O": "over the shoulder", "J": "jump-cut push"}
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 W, H = 540, 960
