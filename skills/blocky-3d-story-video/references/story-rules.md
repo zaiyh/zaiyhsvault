@@ -74,6 +74,8 @@ Each beat names what it does: **new info / new question / changes understanding 
 zaiyh, 2026-12-12: "every story needs to be 10 out of 10." Also re-read the Old Souls transcript before writing and write
 like a person: an honest narrator ("Honestly, I..."), real dialogue, the reveal worked out in plain logic, every detail
 planted and paid. Cut any line that only sounds clever or is a list of cute world examples (name-bell script v2).
+No filler lines (zaiyh, 2026-12-13): nickname lines ("They call me Gray Boy." / "Now everyone calls me Gray Boy."),
+stock wrap-ups and house phrases that add nothing are goofy. Every line must move the story, plant something or pay it off.
 
 The hook creates curiosity · the central mystery is compelling · developments are meaningful · clues are planted and paid off · stakes escalate · the twist is unexpected but logical · the ending pays off or reframes the opening · a viewer couldn't call the ending at the midpoint.
 
