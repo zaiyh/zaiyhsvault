@@ -14,6 +14,22 @@ sets, props, cast, animation, camera, light, picture, captions, sound. "Matches 
 measured by script, and holds up next to his frames by eye. Take his techniques only, never his story, characters or sets.
 Never send me anything that fails the bar: fix it first.
 
+WHO CHECKS WHAT (zaiyh, 2026-12-13, after The Well: "when the videos come out, I need to be able to check those ... the
+recording failed, you have him check it? No, have me check it.")
+- The reviewer agent checks PAPER and STILLS only: the shot list, storyboard, framing sheets, look stills, and the numbers.
+  It never stands in for zaiyh on anything that moves.
+- zaiyh checks EVERY VIDEO: every test clip, the first-scene clip, the draft motion cut and the final. Nothing goes to the
+  next stage on a video until zaiyh says it's good. Before sending him a video, it must pass every automatic check
+  (video_check, look_check, overlap_check LENS) and the SEND CHECK, so he only sees videos that are worth his time.
+- Send videos as phone copies (HEVC, small): short test clips <= 15 s, with an Old Souls clip of a similar beat beside it
+  when the clip is about camera or motion. Say in one line what to look at.
+- The video checkpoints, in order (each waits for zaiyh's yes):
+  V1. FIRST SCENE: as soon as the first set, cast and its shots work, a 10-15 s clip of that scene, side by side with
+      Old Souls. It shows camera, movement, look and pace before anything else is built.
+  V2. DRAFT MOTION CUT: the whole video, small and fast, with the voice and music. It shows pacing, shot flow and length.
+  V3. FINAL: after the final frame-by-frame recording, post, captions and mix.
+  A "no" with notes means fix exactly those notes and resend only what changed.
+
 OLD SOULS IN NUMBERS (the targets; every one is checked)
 - Picture (scripts/roblox/look_check.py <frames dir>, vs out/ref/q/os_*.png): sharpness, detail, brightness within 15%
   of Old Souls; black share within 3 points; blown whites (pixels with min RGB >= 235) median <= 1%, no frame over 8%.
@@ -57,7 +73,8 @@ STAGE 3: VOICE-OVER
 - I make the ElevenLabs read and send it. Accept it into the vault (audio/), then time it to ~205 wpm with
   slow_section.py raw.wav words_v1.json out.wav words.json <reveal from> <reveal to> 1.2 0.35 0.95 0.6
   (scale the 1.2 for another raw pace). Run voice_check.py. Send me the voice; I approve it. 265-270 wpm is too fast.
-- From here on you run every stage yourself. I only check the sound and the final video.
+- From here on you run every stage yourself, and I check every video (WHO CHECKS WHAT: V1 first scene, V2 draft motion cut,
+  V3 final). The reviewer checks paper and stills.
 
 STAGE 4a: SETS AND THE LOOK GATE (before a single shot is written)
 - Build every set with library MaterialVariants (build/materials.luau) and dress it like a lived-in Old Souls place:
@@ -103,35 +120,42 @@ STAGE 5: CAMERA AND SHOTS
 - Every shot moves (push-in by default). Lens low, foreground near the lens. Keep shot codes in shot order everywhere.
 - Turn actors to face into the room, not into a wall, so the lens has space.
 
-STAGE 6: CHECKS, THEN THE FRAMING SHEET (numbers first, then eyes)
+STAGE 5b: V1 FIRST-SCENE CLIP (zaiyh checks)
+- When the first set, its cast and its shots work: overlap_check (zero LENS lines), then record that scene (10-15 s) frame
+  by frame, run video_check on it (motion, frozen, pops) and look_check, then send zaiyh the phone copy beside an Old Souls
+  clip of a similar beat. Build the rest only after his yes. His notes on this clip apply to every later scene.
+
+STAGE 6: CHECKS, FRAMING SHEET, DRAFT MOTION CUT (numbers first, then eyes)
 1. scripts/roblox/overlap_check.py <Shots.lua> --step 3: whole-timeline pass-through scan. Zero FIX lines at depth >= 5.
    Background people far away matter less; anything in view gets fixed. ZERO "LENS" lines (camera inside or against a
    part anywhere in a move). Every "no face in view" range is an insert its line names, <= 1 s, or it is re-shot.
-1b. DRAFT MOTION CUT: record the whole video fast and small (studio_vrec is fine for this draft) and run
-   scripts/roblox/video_check.py <dir> --cuts <starts.txt> for motion, shot length and running time. Fails here are design
-   faults (static shots, long shots): fix the shot list, not the grade. Its frozen-frame line only counts on final frames.
-2. Framing sheet: one frame per shot at 55% (studio_rec.py --frames from Shots mids(0.55)), then look_check.py on it.
+2. Framing sheet: the first, middle and last frame of every shot (studio_rec.py --frames), then look_check.py on it.
    Every measure PASS.
 3. The reviewer agent (.claude/agents/qa-reviewer.md; run it as a general-purpose agent told to read that file AND this
-   whole prompt) checks once in full: the first/mid/last frame of every shot, the 1-fps sheets, the shot list, and the
-   numbers from look_check, video_check and overlap_check. It judges what scripts can't: framing against Old Souls, readable
-   faces, an action in every shot, does the shot fit its line, repeated setups. Later rounds see ONLY the changed shots.
-   At most 3 rounds; after that fix what's left yourself and record.
+   whole prompt) checks the PAPER AND STILLS once in full: the shot list, the framing sheet, and the numbers from
+   look_check and overlap_check. It judges what scripts can't: framing against Old Souls, readable faces, an action in
+   every shot, does the shot fit its line, repeated setups. Later rounds see ONLY the changed shots. At most 3 rounds;
+   after that fix what's left yourself.
 4. The reviewer is a filter, not the judge. Before spending a fix round on a claim, check it cheaply (a "see-through" sleeve
    on the Well was solid: a bright test block behind it never showed). At the start of the first video using this prompt,
    calibrate it once: mix real Old Souls frames into a sheet. If it fails Old Souls it is too harsh; if it can't tell them
    apart, don't trust it on picture quality.
-5. Look at images yourself only where a number fails or the reviewer flags a shot: half size, only those shots.
+5. V2 DRAFT MOTION CUT (zaiyh checks): record the whole video fast and small (studio_vrec is fine for this draft), with
+   the voice and music. Run video_check.py <dir> --cuts <starts.txt> (motion, shot length, pops, running time; its
+   frozen-frame line only counts on final frames). Fails are design faults (static or long shots, lens paths): fix the
+   shot list, not the grade, until it passes. Read the 1-fps sheets yourself. Then send zaiyh the phone copy. The final
+   recording starts only after his yes.
 
-STAGE 7: ONE RECORDING, POST, SOUND, DELIVERY
+STAGE 7: ONE RECORDING, POST, SOUND, V3 FINAL (zaiyh checks)
 - ONE final recording with studio_rec.py (frame by frame, ~1 s a frame: start it, it runs unattended; it applies each set's
   lift and cannot drop or drift). studio_vrec live recording is for drafts only (The Well: 10% frozen frames, 1.4 s drift,
   smeared textures). Faults after that: re-record only those frame ranges.
-- WATCH GATE before zaiyh sees anything: video_check.py on the final frames (every line PASS), look_check.py PASS, 1-fps
-  contact sheets of the WHOLE video (one frame per second, shot codes on them) read by you AND the reviewer, plus the
-  first and last frame of every shot. Any fault: fix, re-record that range, run the gate again.
+- WATCH GATE before zaiyh gets the final: video_check.py on the final frames (every line PASS), look_check.py PASS, and
+  YOU read 1-fps contact sheets of the WHOLE video (one frame per second, shot codes on them) plus the first and last
+  frame of every shot. Any fault: fix, re-record that range, run the gate again.
 - post_frames.py with --k 0 --shutter 0 (no motion blur, no smoothing), captions 'oldsouls', SFX, music mix.
-- Send me the sound check. After I approve: final encode, phone copy (HEVC, ~29 MB) in the chat, master in out/.
+- V3: send zaiyh the phone copy (HEVC, ~29 MB) for picture and sound together; the master stays in out/. Sound-only notes
+  re-mix and copy the picture; picture notes re-record only those shots.
 
 THE WELL v1: WHAT NOT TO DO (zaiyh scrapped it, 2026-12-13: "extremely laggy and buggy ... textures glitching ... camera
 angles nothing like Old Souls ... 3:48 extremely long ... no mistakes, that's what we said". Use it as the example of what
@@ -169,10 +193,10 @@ never to make. Every row was measured on its frames; every fix is a gate below. 
     a floating black block.                          |
  13 Full recording drifted 1.4 s out of step at the | Proof of sync on the final frames: compare 1 frame per shot with a
     end; the drift was found only after it was sent.| studio_rec frame (done automatically when final frames ARE studio_rec).
- 14 Sent without anyone watching it start to end.   | WATCH GATE (stage 7): 1-fps contact sheets of the whole cut + video_check
-                                                     | + the reviewer on the sheets, BEFORE zaiyh gets a file. Stills passing
+ 14 Sent without anyone watching it start to end.   | zaiyh checks every video (V1, V2, V3). Before each: video_check
+                                                     | + 1-fps sheets read by you. Stills passing
                                                      | is not a video passing.
- 15 7 review rounds on stills, then the faults that | The reviewer reviews motion (first/mid/last frame per shot + the 1-fps
+ 15 7 review rounds on stills, then the faults that | The reviewer checks paper and stills (first/mid/last frame per shot,
     mattered were never reviewed.                    | sheets + video_check numbers), with this whole prompt as its brief.
 
 OLD SOULS CAMERA GRAMMAR (what the shot list is built from; from lab/old-souls-study.md)
@@ -207,7 +231,7 @@ SEND CHECK: run it on every still, sheet and clip before you send it
     over 3 s, running time <= 180 s)
 [ ] overlap_check.py: zero LENS lines (camera never inside or against a part, first to last frame of every shot)
 [ ] Every shot: someone doing something; no idle A-pose; no empty-set shot over 1 s; <= 2 POVs; no setup 3 times in a row
-[ ] Watched start to end: 1-fps sheets of the whole video read by me and the reviewer; nothing in WHAT NOT TO DO appears
+[ ] Watched start to end: 1-fps sheets of the whole video read by me; nothing in WHAT NOT TO DO appears. Then zaiyh checks it.
 [ ] overlap_check.py: no pass-through in view (actors through actors, walls, props)
 [ ] Hair and hats sit on heads; feet on the ground; seated legs hang; nothing pokes through a body, chair or prop
 [ ] Walkers step and move (no gliding); moving things visibly move at playback speed (frames 3-5 apart)

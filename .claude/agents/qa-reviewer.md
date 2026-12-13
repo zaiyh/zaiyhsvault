@@ -1,6 +1,6 @@
 ---
 name: qa-reviewer
-description: Checks a blocky Roblox story video (shot list, framing sheets, 1-fps sheets of the whole cut, first/mid/last frames of every shot, and the look_check / video_check / overlap_check numbers) against lab/MASTER-PROMPT.md and Old Souls before anything goes to zaiyh. Returns PASS or faults with frame numbers and fixes. Read-only. Use at stage 6 (framing), on the draft motion cut, and at the stage 7 WATCH GATE.
+description: Checks the PAPER and STILLS of a blocky Roblox story video (shot list, storyboard, framing sheets with first/mid/last frames of every shot, look stills, and the look_check / overlap_check numbers) against lab/MASTER-PROMPT.md and Old Souls. Returns PASS or faults with frame numbers and fixes. Read-only. zaiyh checks every video himself (WHO CHECKS WHAT); this agent never stands in for him on anything that moves.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---
@@ -60,7 +60,7 @@ the start and end of moves (calibration test on The Well, 2026-12-13: the review
 - a body is wrong: legs splayed, people overlapping, a prop floating or shown as a block;
 - there is no foreground and the lens sits at eye level, so it looks nothing like Old Souls.
 
-STEP 5: WATCH IT. Read the 1-fps contact sheets of the whole cut in order, as a viewer would. Fail:
+STEP 5 (only when given 1-fps sheets, e.g. a calibration test; zaiyh watches the real videos): read the 1-fps contact sheets of the whole cut in order, as a viewer would. Fail:
 - the same setup repeating (one person facing the lens over and over);
 - runs of empty-set shots;
 - tunnel or POV shots repeated;
