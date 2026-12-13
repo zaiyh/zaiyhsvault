@@ -25,6 +25,7 @@ def post(raw):
 
 ROT = int(os.environ.get("REC_ROT", "90"))
 POLISH = os.environ.get("REC_POLISH", "1") == "1"
+SOFT = os.environ.get("REC_SOFT", "1") == "1"   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
 
 
 def polish(im, k=1.0):
@@ -52,6 +53,8 @@ def polish(im, k=1.0):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     r2 = ((xx / w - 0.5) / 0.5) ** 2 + ((yy / h - 0.5) / 0.5) ** 2
     a = a * (1 - 0.2 * k * np.clip(r2 - 0.25, 0, 1))[..., None]    # vignette
+    if SOFT:   # v3 (Well, 2026-12-13): measured 2.0x Old Souls sharpness, 1.7x detail (texture grain); this lands both in the 15% band
+        a = cv2.GaussianBlur(cv2.bilateralFilter(np.clip(a, 0, 1).astype(np.float32), -1, 0.25, 8), (0, 0), 0.8)
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------

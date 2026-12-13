@@ -86,3 +86,10 @@ Lessons for us: (1) props simple and clean, which the Blender kit already does; 
 story text; (3) per-set colour mood plus DOF and bloom in Studio; (4) frame the character, not the props.
 
 - On-screen text (measured 2026-12-12 frame by frame): one white word, hard switch on the word's first frame, no scale/fade/slide, never blank, same spot every shot. What made ours feel like it 'pops up and disappears' was size: Old Souls' x-height is 24 px (ascender 33) at 960 tall with a ~3 px outline, baseline 667; ours was 36. Use captionStyle 'oldsouls' in BlenderFinal props (src/remotion/Captions.tsx CAPTION_OLD_SOULS). Other on-screen text in Old Souls is in-world (birth cards, newspaper headline, watch reading 4:12), never overlaid.
+
+## Picture quality pass (Well, 2026-12-13)
+Measured on 123 framing-sheet frames against out/ref/q/os_*.png (look_metrics, medians):
+- Before: sharpness 2.03x, detail 1.70x Old Souls: our Studio frames are crisper and busier (high-contrast wood/stone grain). A plain blur fixes sharpness but not detail.
+- Fix (studio_rec.py polish v3, REC_SOFT=1 default): bilateral flatten (sigmaColor 0.25, sigmaSpace 8) then Gaussian 0.8 at 1080x1920. After: sharpness 0.92x, detail 1.07x, brightness 0.91x, black 0.93x: all in band.
+- Blown whites (Gran's hair/poncho/arms) clip in Studio itself, before the look pass: a handheld lantern at brightness 1.6 one stud from the body, a desk candle at 1.8, and the lens fill light. Lantern 0.8 + dimmer neon glass, candle 1.0, room fill 0.4 with exposure 0.8. Old Souls lights flat: no strong light right next to a body.
+- Trap: a metrics helper read an old frame folder for several rounds; always point it at the current sheet and check the frame count.

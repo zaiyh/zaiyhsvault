@@ -16,7 +16,7 @@ src=re.sub(r"^local TIGHT = \{.*$","local TIGHT = { G18 = true, H9 = true, J10 =
 # wide/establishing ~25%, full figure ~30%, waist-up medium ~20%, inserts ~15%, close-ups ~10%.
 # measured: blocky heads read as close-ups below ~6 body-studs of frame; full x3.8 (~9), MED x2.3 (~6)
 # close() frames FULL figure by default (lens low, looking slightly up); MED for dialogue; TIGHT for the peaks.
-SIZES = 'local MED = { B2 = true, B12 = true, D1 = true, D3 = true, B5 = true, B9 = true, C6 = true, F17 = true, G3 = true, G8 = true, G13 = true, G15 = true, G19 = true, G20 = true, H2 = true, H8 = true, J8 = true, J14 = true, J15 = true }'
+SIZES = 'local MED = { B2 = true, B12 = true, D1 = true, D3 = true, C6 = true, F17 = true, G3 = true, G13 = true, G15 = true, G19 = true, G20 = true, H2 = true, H8 = true, J8 = true, J15 = true }   -- B5 B9 G8 J14 out: QA read them as giant Gran faces'
 src=re.sub(r"^local TIGHT = \{.*$","local TIGHT = { F15 = true, G18 = true, G23 = true, H9 = true, J10 = true, J13 = true, D5 = true }\n"+SIZES,src,count=1,flags=re.M)
 oldc = "  if not TIGHT[CUR] then d0, d1 = d0 * 1.7, d1 * 1.7; aim = (aim or 1.5) - 0.7; dh = math.max(dh or 0, 0.1) end"
 assert oldc in src
@@ -36,6 +36,10 @@ assert "ROPES" not in drv
 # extras between the lens and the subject: clear out to 85% of the focus distance (A2/A6/D2: a villager's back filled the frame)
 assert "along < fz * 0.6" in drv
 drv=drv.replace("along < fz * 0.6","along < fz * 0.85")
+# a speaker on a closed-mouth frame was marked talking without a face set: the shot's emotion never showed (G19 grinned)
+_t='if on and used[r] then if lv > 0 then mouth(r, lv) else talkers[r] = true; r:SetAttribute("QA_Talk", true) end end'
+assert drv.count(_t)==1
+drv=drv.replace(_t,'if on and used[r] then mouth(r, lv) end')
 # solver: a lens inside a stone or 1.6 studs from a wall is never clean (A11/B1/C4 hid behind the well rim)
 dotl="  if dot < 0.3 then bad += 20 + (0.3 - dot) * 20 end\n"
 assert src.count(dotl)==1

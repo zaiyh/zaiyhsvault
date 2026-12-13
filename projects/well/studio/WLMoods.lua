@@ -13,7 +13,7 @@ M.moods = {
   -- down the shaft at night: cold stone, moon circle above, Gran's lantern carries the light
   shaft   = { ClockTime = 0, Brightness = 0.5, Ambient = {84,84,100}, OutdoorAmbient = {90,96,130}, Exposure = 0.3, Tint = {236,238,255}, Contrast = 0.16, Sat = -0.02, Haze = 0, Clouds = 0.3 },
   -- the voice room: one candle, copper pipes catching it
-  room    = { ClockTime = 0, Brightness = 0, Ambient = {90,84,78}, OutdoorAmbient = {50,48,48}, Exposure = 0.15, Tint = {255,246,236}, Contrast = 0.16, Sat = 0.04, Haze = 0, Clouds = 0 },
+  room    = { ClockTime = 0, Brightness = 0, Ambient = {150,138,124}, OutdoorAmbient = {50,48,48}, Exposure = 0.15, Tint = {255,246,236}, Contrast = 0.16, Sat = 0.04, Haze = 0, Clouds = 0 },
   -- the room on Asking Day: daylight down the shaft once the lid opens
   roomday = { ClockTime = 9, Brightness = 2.2, Ambient = {104,92,80}, OutdoorAmbient = {110,104,98}, Exposure = 0.2, Tint = {255,244,228}, Contrast = 0.14, Sat = 0.04, Haze = 0, Clouds = 0.4 },
 }

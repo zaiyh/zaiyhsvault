@@ -178,10 +178,10 @@ egg(P(hb, "Loaf", V(0.7, 0.6, 1.2), CF(0, 0.55, 0), C(206, 150, 70), M.SmoothPla
 hb.WorldPivot = CF(0, 1.6, 0)
 local hl = Instance.new("Model"); hl.Name = "Lantern"; hl.Parent = PR
 P(hl, "Base", V(0.8, 0.2, 0.8), CF(0, -0.55, 0), C(44, 42, 40), M.Metal)
-local hg = P(hl, "Glass", V(0.6, 0.9, 0.6), CF(0, 0, 0), C(255, 210, 130), M.Neon)
+local hg = P(hl, "Glass", V(0.6, 0.9, 0.6), CF(0, 0, 0), C(215, 160, 90), M.Neon)   -- dimmer neon: less bloom on the hand
 P(hl, "Cap", V(0.8, 0.25, 0.8), CF(0, 0.55, 0), C(44, 42, 40), M.Metal)
 P(hl, "Bail", V(0.08, 0.6, 0.6), CF(0, 0.9, 0), C(44, 42, 40), M.Metal)
-light(hg, C(255, 214, 150), 1.6, 16, true)
+light(hg, C(255, 214, 150), 0.8, 16, true)   -- 1.6 a stud from the body blew Gran's whites out (QA vs Old Souls)
 hl.WorldPivot = CF(0, 1.1, 0)
 local stone = Instance.new("Model"); stone.Name = "AskStone"; stone.Parent = PR
 P(stone, "Stone", V(0.5, 0.4, 0.5), CF(0, 0, 0), C(160, 152, 140), M.Slate, Enum.PartType.Ball)

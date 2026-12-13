@@ -245,7 +245,7 @@ local crate = kit("Crate", RM, CF(at(RX0 + 8.6, RZ0 + 3.2, fy)), 0.6)
 local _, csz = crate:GetBoundingBox()
 P(RM, "Candle", V(0.35, 0.9, 0.35), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 0.45)), C(236, 226, 200), M.SmoothPlastic)
 local flame = P(RM, "Flame", V(0.2, 0.35, 0.2), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 1.05)), C(255, 190, 90), M.Neon)
-light(flame, C(255, 222, 176), 1.8, 18, true)
+light(flame, C(255, 222, 176), 1.0, 18, true)   -- 1.8 blew Gran's whites at the desk
 P(RM, "Wax", V(0.6, 0.12, 0.6), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 0.05)), C(230, 220, 196), M.SmoothPlastic, Enum.PartType.Cylinder).CFrame *= CFrame.Angles(0, 0, rad(90))
 -- tally marks scratched on the north wall: a year of days
 local tally = P(RM, "TallyPanel", V(5, 2.6, 0.06), CF(at(RX0 + 4.5, RZ0 + 0.03, fy + 5.2)), C(150, 142, 130), M.SmoothPlastic)

@@ -86,7 +86,7 @@ local SETS = {
   home = { mood = "home", y0 = 8, floor = 0, fill = 0.6, exp = 0.45 },
   shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.6, exp = 0.8 },
   shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.9, fest = true, exp = 1.4 },
-  room = { mood = "room", y0 = -19, clip = false, fill = 0.5, exp = 0.45 },
+  room = { mood = "room", y0 = -19, clip = false, fill = 0.4, exp = 0.8 },   -- ambient up (WLMoods), lantern and lens fill down: Old Souls lights flat, no hot whites
   roomDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.5, fest = true },
 }
 local VIL = workspace.WL_Village
@@ -400,7 +400,7 @@ shot(87, "B4 as a baby", "home", function(t, u, d, T)
 end)
 shot(92, "B5 the well chose you for me", "home", function(t, u, d, T)
   local g, me = reading(t, { nobook = true }); head(g, 4, 40); arm(g, "R", 40, 30)
-  return close(g, u, 40, 30, 3.4, 3.0, 0.2, 1.3, smooth)
+  return dolly(V(9610.2, 5.6, -7.0), V(9610.0, 5.5, -6.6), V(9609.1, 3.6, -0.3), V(9609.1, 3.6, -0.3), u), 46, 7, { clipfix = false }
 end)
 shot(100, "B6 two honey loaves", "home", function(t, u, d, T)
   local g = rig("Gran"); stand(g, hm(-10.4, -3.0), hm(-6, -3.0), t); bend(g, 4)   -- faces the room: facing the counter left no lens room; arm(g, "R", 60, 0); arm(g, "L", 60, 0)
@@ -417,7 +417,7 @@ shot(114, "B8 read out loud by the fire", "home", function(t, u, d, T)
 end)
 shot(126, "B9 slow and low", "home", function(t, u, d, T)
   local g = reading(t); head(g, 2, 30)
-  return close(g, u, 40, 30, 3.4, 3.0, 0.2, 1.3)
+  return dolly(V(9612.4, 5.0, -6.0), V(9612.2, 4.9, -5.6), V(9608.6, 3.0, 1.6), V(9608.6, 3.0, 1.6), u), 54, 8, { clipfix = false }
 end)
 shot(131, "B10 talking from the bottom of something", "home", function(t, u, d, T)
   local g, me = reading(t)
@@ -500,7 +500,7 @@ shot(231, "D3 halfway through the answer", "day", function(t, u, d, T)
   crowd(t, { kids = true, skip = { V1 = true } })
   local me = rig("Me"); stand(me, vg(-5.6, 7.6), WC, t); head(me, -8, 6)
   local b = rig("Baker"); asker(b, 0, t, { r = 4.6, lean = 18, up = -16, hand = false })
-  return close(me, u, 20, 10, 3.4, 3.0, 0.2, 1.3)
+  return close(me, u, 50, 40, 3.4, 3.0, 0.2, 1.3)
 end)
 shot(235, "D4 the voice cracked", "day", function(t, u, d, T)
   lid(1)
@@ -536,7 +536,7 @@ shot(255, "E1 I couldn't sleep", "home", function(t, u, d, T)
 end)
 shot(263, "E2 from my window I saw Gran", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-7, -12), t); arm(me, "L", 60, 0)
-  return dolly(V(9595.6, 4.4, -2.8), V(9595.2, 4.4, -3.4), V(9593, 4.4, -9.4), V(9593, 4.6, -9.4), u), 50, 7
+  return facing(me, u, 6, 54, 2.5)
 end)
 shot(268, "E3 lowering a basket into the well", "night", function(t, u, d, T)
   local g = rig("Gran"); stand(g, ring(0, 4.3), WC, t); bend(g, 14); handOver(g, t, 0.9)
@@ -561,7 +561,7 @@ end)
 -- 6. Down the well ---------------------------------------------------------------
 shot(294, "F1 when her lantern went inside", "night", function(t, u, d, T)
   local g = rig("Gran"); walk(g, vg(1.2, -6), vg(0.4, -22.5), t, { speed = 2.6 }); lantern(g)
-  return dolly(V(8991, 6, 6), V(8992, 5.6, 4.6), V(9000, 3, -12), V(9000, 3, -16), u), 52, 16
+  return dolly(V(9008, 6, -4), V(9007.6, 5.8, -5), V(9001, 3, -9), V(9000.5, 3, -18), u), 50, 10, { clipfix = false }
 end)
 shot(299, "F2 a rope ladder under the lid", "night", function(t, u, d, T)
   local k = smooth(t / 1.4); lid(0.45 * k)
@@ -655,7 +655,7 @@ shot(410, "G5 thirty years from when she was seven", "room", function(t, u, d, T
 end)
 shot(418, "G6 when her voice broke", "room", function(t, u, d, T)
   local g = rig("Gran"); sitAt(g, 9018.8, 5.0, 9014, 2, t); head(g, -14)
-  return facing(g, u, 7, 50, 0.4)
+  return facing(g, u, 9.5, 50, 0.4)
 end)
 shot(430, "G7 kept her and taught her to run it", "room", function(t, u, d, T)
   return dolly(V(9016.8, -20.4, 2.8), V(9017.2, -20.5, 2.2), V(9020.8, -21.0, -1.2), V(9020.8, -21.0, -1.2), u, smooth), 50, 5.5
@@ -699,7 +699,7 @@ end)
 shot(494, "G16 slow and low the sink", "room", function(t, u, d, T)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, -4, 6)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
-  return dolly(V(9009.3, -19.4, -2.7), V(9009.5, -19.4, -2.4), V(9013.55, -21.4, 3.55), V(9013.55, -21.4, 3.55), u), 56, 7.5, { clipfix = false }
+  return dolly(V(9009.3, -19.4, -2.7), V(9009.5, -19.4, -2.4), V(9013.55, -21.4, 3.55), V(9013.55, -21.4, 3.55), u), 70, 7.5, { clipfix = false }
 end)
 shot(499, "G17 ten years of reading by the fire", "home", function(t, u, d, T)
   local g, me = reading(t); head(g, 2, 30)
@@ -713,7 +713,7 @@ end)
 shot(510, "G19 what happens to Tom", "room", function(t, u, d, T)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, 6)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
-  return close(me, u, 25, 15, 3.2, 2.8, 0.2, 1.3)
+  return dolly(V(9009.6, -19.6, -1.4), V(9009.8, -19.6, -1.1), V(9013.0, -21.2, 3.9), V(9013.0, -21.2, 3.9), u), 60, 6.5, { clipfix = false, exposure = -0.4 }   -- G16's side, nearer Me; the lantern whited his face
 end)
 shot(514, "G20 the night cart to the city", "room", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
@@ -742,7 +742,7 @@ end)
 shot(540, "H2 I'm sorry this has to stop", "room", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(13.4, 3.8), vg(12.2, 4.4), t); lantern(g); arm(g, "R", 62, 10)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(13.4, 3.8), t); head(me, 12)
-  return facing(g, u, 8, 50, 1.2)
+  return twoShot(g, me, u, 8, 50)
 end)
 shot(546, "H3 we'll go to the elders together", "room", function(t, u, d, T)
   local g = rig("Gran"); walk(g, vg(13, 3.4), vg(5.4, 0.2), t, { speed = 2.0 }); lantern(g)
@@ -830,7 +830,7 @@ end)
 shot(646, "J7 then a voice I knew Ned", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, skip = { K1 = true, K3 = true } })   -- Ned runs through where K1 stands
   local n = rig("Ned"); walk(n, vg(-3.2, 6.6), vg(-0.6, 4.8), t, { speed = 3.4 })
-  return close(n, u, 10, 0, 4.0, 3.4, 0.2, 1.2)
+  return dolly(V(9006.5, 4.6, 3.0), V(9006.2, 4.5, 3.2), V(8998.5, 3.0, 5.8), V(8999.5, 3.0, 5.2), u), 50, 8, { clipfix = false }
 end)
 shot(652, "J8 where is my brother", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, skip = { K3 = true } })
