@@ -19,3 +19,4 @@ Decisions so far (newest last).
 - ffmpeg: a copy of imageio_ffmpeg's exe is at %LOCALAPPDATA%\ffbin\ffmpeg.exe; put that folder on PATH.
 
 - 2026-12-13 (zaiyh): v1 (258 wpm, same speed-up as Name Bell's 265 wpm) is 'wayy too fast'. Made v2A (slow_section 1.3/0.3, section 1.0/0.55: 224 wpm, 207 s) and v2B (1.2/0.35, 0.95/0.6: 204 wpm, 228 s). Waiting for zaiyh's pick; then the 270 wpm target in lessons/voice_check gets replaced.
+- 2026-12-13 (zaiyh): **v2B APPROVED** (204 wpm, 227.6 s). Copied to audio/narration.wav + words.json. zaiyh needs his PC: pause. Next: Studio visible -> look stills, home set, cast, cameras, framing sheet, QA reviewer.

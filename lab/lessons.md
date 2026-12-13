@@ -7,6 +7,11 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Voice pace is ~205 wpm now, not 270 (zaiyh, 2026-12-13, well).** The Name Bell/Sky Drill speed-up (about 265 wpm) was
+"wayy too fast". Approved: `slow_section.py raw.wav words_v1.json out.wav words.json <reveal from> <reveal to> 1.2 0.35 0.95 0.6`
+on a 164 wpm ElevenLabs Adam read -> 204 wpm overall, reveal 163 wpm, median pause 0.29 s. Scale the 1.2 so a different raw
+read lands near 205. voice_check.py's pace target is 190-220. This replaces the 270 wpm default below.
+
 From the Blender fight test (2026-12-09, scripts/blender/fight_test.py):
 - **Kit 2 face names lie for anger:** in assets/roblox/faces/kit2, `angryTalk` is a squint grin that reads as laughing and
   `fuming` is a pained squint. For anger use `angryFrown` (angry brows, frown) or `determined` (angry brows, flat mouth).
