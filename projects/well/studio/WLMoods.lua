@@ -9,11 +9,11 @@ M.moods = {
   -- Saturday night: blue moonlight, lit windows and lamps
   night   = { ClockTime = 0, Brightness = 0.6, Ambient = {96,102,136}, OutdoorAmbient = {104,114,156}, Exposure = 0.4, Tint = {228,234,255}, Contrast = 0.14, Sat = -0.04, Haze = 0.4, Clouds = 0.3 },
   -- Gran's cottage in the evening: fire, candle, lantern
-  home    = { ClockTime = 0, Brightness = 0, Ambient = {132,110,88}, OutdoorAmbient = {60,62,84}, Exposure = 0.1, Tint = {255,242,222}, Contrast = 0.12, Sat = 0.04, Haze = 0, Clouds = 0 },
+  home    = { ClockTime = 0, Brightness = 0, Ambient = {136,124,110}, OutdoorAmbient = {60,62,84}, Exposure = 0.25, Tint = {255,246,234}, Contrast = 0.12, Sat = 0.04, Haze = 0, Clouds = 0 },
   -- down the shaft at night: cold stone, moon circle above, Gran's lantern carries the light
   shaft   = { ClockTime = 0, Brightness = 0.5, Ambient = {84,84,100}, OutdoorAmbient = {90,96,130}, Exposure = 0.3, Tint = {236,238,255}, Contrast = 0.16, Sat = -0.02, Haze = 0, Clouds = 0.3 },
   -- the voice room: one candle, copper pipes catching it
-  room    = { ClockTime = 0, Brightness = 0, Ambient = {96,80,64}, OutdoorAmbient = {50,46,44}, Exposure = 0.25, Tint = {255,240,218}, Contrast = 0.16, Sat = 0.04, Haze = 0, Clouds = 0 },
+  room    = { ClockTime = 0, Brightness = 0, Ambient = {90,84,78}, OutdoorAmbient = {50,48,48}, Exposure = 0.15, Tint = {255,246,236}, Contrast = 0.16, Sat = 0.04, Haze = 0, Clouds = 0 },
   -- the room on Asking Day: daylight down the shaft once the lid opens
   roomday = { ClockTime = 9, Brightness = 2.2, Ambient = {104,92,80}, OutdoorAmbient = {110,104,98}, Exposure = 0.2, Tint = {255,244,228}, Contrast = 0.14, Sat = 0.04, Haze = 0, Clouds = 0.4 },
 }

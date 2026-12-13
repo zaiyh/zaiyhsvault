@@ -60,17 +60,30 @@ task.wait()
 ---------------------------------------------------------------- the well (ring, roof, crank, bucket, lid, ladder)
 local WELL = folder("Well")
 local ringH = 3
+-- three courses of rough stones, staggered half a stone per course, each stone its own shade (reads as masonry, not a barrel)
+local mid = R0 + 0.55
+-- a thin mortar liner behind the stones closes the gaps between them (the shaft stays open)
 for k = 0, 23 do
   local a = k / 24 * math.pi * 2
-  local mid = R0 + 0.55
-  P(WELL, "Ring", V(1.1, ringH, 0.86), CF(at(math.cos(a) * mid, math.sin(a) * mid, ringH / 2)) * CFrame.Angles(0, -a + math.pi / 2, 0),
-    rng:NextNumber() < 0.5 and stone or stone2, M.Brick)
-  P(WELL, "Cap", V(1.3, 0.35, 0.9), CF(at(math.cos(a) * mid, math.sin(a) * mid, ringH + 0.17)) * CFrame.Angles(0, -a + math.pi / 2, 0), mortar, M.Slate)
+  P(WELL, "Liner", V(0.95, ringH, 0.3), CF(at(math.cos(a) * (R0 + 0.45), math.sin(a) * (R0 + 0.45), ringH / 2)) * CFrame.Angles(0, -a + math.pi / 2, 0), mortar, M.Slate)
+end
+for course = 0, 2 do
+  for k = 0, 13 do
+    local a = (k + (course % 2) * 0.5) / 14 * math.pi * 2
+    local shade = rng:NextNumber(0.85, 1.12)
+    P(WELL, "Stone", V(1.32 + rng:NextNumber(-0.1, 0.1), 0.92, 0.5), CF(at(math.cos(a) * (R0 + 0.82), math.sin(a) * (R0 + 0.82), 0.5 + course * 1.0))
+      * CFrame.Angles(0, -a + math.pi / 2, 0) * CFrame.Angles(rng:NextNumber(-0.04, 0.04), 0, rng:NextNumber(-0.05, 0.05)),
+      C(math.floor(140 * shade), math.floor(132 * shade), math.floor(120 * shade)), M.Slate)
+  end
+end
+for k = 0, 13 do
+  local a = k / 14 * math.pi * 2
+  P(WELL, "Cap", V(1.4, 0.35, 1.0), CF(at(math.cos(a) * mid, math.sin(a) * mid, ringH + 0.17)) * CFrame.Angles(0, -a + math.pi / 2, 0), C(120, 114, 104), M.Slate)
 end
 -- moss at the foot of the ring
 for k = 1, 10 do
   local a = rng:NextNumber(0, math.pi * 2)
-  P(WELL, "Moss", V(1.2, 0.3, 0.6), CF(at(math.cos(a) * 3.2, math.sin(a) * 3.2, 0.15)) * CFrame.Angles(0, -a, 0), C(70, 100, 50), M.Grass)
+  P(WELL, "Moss", V(1.2, 0.3, 0.6), CF(at(math.cos(a) * 3.65, math.sin(a) * 3.65, 0.15)) * CFrame.Angles(0, -a, 0), C(70, 100, 50), M.Grass)
 end
 -- two oak posts, crossbeam, crank with handle, rope down to the bucket, a small shingle roof
 for _, sx in { -1, 1 } do
@@ -115,7 +128,7 @@ task.wait()
 
 ---------------------------------------------------------------- the shaft: stone wall down 36 studs, a rope ladder, a door at the bottom
 local SH = folder("Shaft")
-local DEPTH = 36
+local DEPTH = 24
 for y = 0, DEPTH - 4, 4 do
   for k = 0, 23 do
     local a = k / 24 * math.pi * 2
@@ -127,8 +140,13 @@ for y = 0, DEPTH - 4, 4 do
     end
   end
   -- damp moss and drips on the wall
-  if y % 8 == 0 then P(SH, "Damp", V(0.2, 2.4, 1.2), CF(at(-R0 + 0.05, (y % 16 == 0) and 0.8 or -0.9, -y - 2)), C(64, 84, 52), M.Grass) end
+  if y % 8 == 0 then P(SH, "Damp", V(0.2, 2.4, 1.2), CF(at(-R0 + 0.05, (y % 16 == 0) and 0.8 or -0.9, -y - 2)), C(64, 84, 52), M.Slate) end
 end
+-- moonlight down the shaft (cool, from the mouth) and a warm spill from the room door at the bottom
+local moon = P(SH, "MoonGlow", V(0.2, 0.2, 0.2), CF(at(0, 0, 1)), C(0, 0, 0), M.SmoothPlastic); moon.Transparency = 1
+light(moon, C(170, 186, 230), 1.4, 30)
+local spill = P(SH, "DoorSpill", V(0.2, 0.2, 0.2), CF(at(R0 + 2, 0, -DEPTH + 3)), C(0, 0, 0), M.SmoothPlastic); spill.Transparency = 1
+light(spill, C(255, 214, 160), 1.1, 12)
 P(SH, "Floor", V(7, 1, 7), CF(at(0, 0, -DEPTH - 0.5)), C(96, 92, 86), M.Slate)
 P(SH, "Puddle", V(2.6, 0.06, 1.8), CF(at(-0.6, 0.4, -DEPTH + 0.03)), C(60, 66, 70), M.Glass).Reflectance = 0.25
 -- the rope ladder hangs from hooks under the lid on the north side (-Z), down to the floor. Model "Ladder": lift it by its pivot.
@@ -139,7 +157,7 @@ for y = 2.2, -DEPTH + 0.6, -1.1 do P(ladder, "Rung", V(1.7, 0.18, 0.28), CF(at(0
 for _, sx in { -0.75, 0.75 } do P(SH, "Hook", V(0.2, 0.5, 0.4), CF(at(sx, -R0 + 0.2, 2.5)), C(60, 58, 56), M.Metal) end
 ladder.WorldPivot = CF(at(0, LZ, 2.6))
 -- the bucket's rope down the middle (long; the bucket itself sits on the rim)
-P(SH, "WellRope", V(0.1, 30, 0.1), CF(at(0.4, 0, -12)), C(184, 156, 110), M.Fabric)
+P(SH, "WellRope", V(0.1, 18, 0.1), CF(at(0.4, 0, -6)), C(184, 156, 110), M.Fabric)
 -- Gran's basket rope: a second line on the south side, the empty hook at the bottom
 P(SH, "BasketRope", V(0.1, DEPTH, 0.1), CF(at(0, R0 - 0.4, -DEPTH / 2 + 2)), C(170, 140, 96), M.Fabric)
 P(SH, "BasketHook", V(0.15, 0.6, 0.15), CF(at(0, R0 - 0.4, -DEPTH + 1.6)), C(60, 58, 56), M.Metal)
@@ -227,7 +245,7 @@ local crate = kit("Crate", RM, CF(at(RX0 + 8.6, RZ0 + 3.2, fy)), 0.6)
 local _, csz = crate:GetBoundingBox()
 P(RM, "Candle", V(0.35, 0.9, 0.35), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 0.45)), C(236, 226, 200), M.SmoothPlastic)
 local flame = P(RM, "Flame", V(0.2, 0.35, 0.2), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 1.05)), C(255, 190, 90), M.Neon)
-light(flame, C(255, 200, 120), 2.2, 18, true)
+light(flame, C(255, 222, 176), 1.8, 18, true)
 P(RM, "Wax", V(0.6, 0.12, 0.6), CF(at(RX0 + 8.6, RZ0 + 3.2, fy + csz.Y + 0.05)), C(230, 220, 196), M.SmoothPlastic, Enum.PartType.Cylinder).CFrame *= CFrame.Angles(0, 0, rad(90))
 -- tally marks scratched on the north wall: a year of days
 local tally = P(RM, "TallyPanel", V(5, 2.6, 0.06), CF(at(RX0 + 4.5, RZ0 + 0.03, fy + 5.2)), C(150, 142, 130), M.SmoothPlastic)
@@ -359,5 +377,41 @@ for _, sx in { -1, 1 } do P(F, "BannerPole", V(0.35, 10, 0.35), CF(at(sx * 6.2, 
 P(F, "Stage", V(10, 0.8, 4), CF(at(0, 10, 0.4)), oak, M.WoodPlanks)
 kit("Stool", F, face(-7, 8, 0, 0))
 for k = 1, 6 do kit("Bench", F, face(-12 + k * 4, 18, 0, 0)) end
+---------------------------------------------------------------- the far village and hills: no empty horizon (Old Souls places are lived in)
+local FAR = folder("Far")
+for k = 0, 27 do
+  local a = k / 28 * math.pi * 2 + rng:NextNumber(-0.05, 0.05)
+  local d = rng:NextNumber(74, 96)
+  local x, z = math.cos(a) * d, math.sin(a) * d
+  if x < 66 then
+    local m = kit(({ "Cottage", "TownhouseB", "TownhouseC" })[k % 3 + 1], FAR, face(x, z, 0, 0), rng:NextNumber(0.9, 1.15)); m.Name = "FarHouse"
+  end
+end
+-- fields with fences and hay stacks beyond the houses (west and south)
+for k = 0, 5 do
+  local cx, cz = -150 + (k % 3) * 46, (k < 3) and 140 or -150
+  local col = ({ C(170, 150, 80), C(110, 140, 70), C(150, 120, 70) })[k % 3 + 1]
+  P(FAR, "Field", V(40, 1, 36), CF(at(cx, cz, -0.5)), col, M.Grass)
+  for x = -20, 20, 4 do P(FAR, "FencePost", V(0.4, 2.4, 0.4), CF(at(cx + x, cz - 18, 1.2)), oakDark, M.Wood) end
+  P(FAR, "FenceRail", V(40, 0.3, 0.25), CF(at(cx, cz - 18, 1.8)), oakDark, M.Wood)
+  P(FAR, "HayStack", V(3, 3, 3), CF(at(cx + 8, cz + 6, 1.2)), C(214, 184, 100), M.Grass, Enum.PartType.Ball)
+end
+-- a windmill on the west rise and a church spire south: landmarks seen from the green
+local mill = Instance.new("Model"); mill.Name = "Windmill"; mill.Parent = FAR
+P(mill, "Tower", V(8, 18, 8), CF(at(-130, -40, 9)), C(220, 210, 190), M.Plaster)
+P(mill, "Cap", V(9, 4, 9), CF(at(-130, -40, 20)), C(120, 70, 50), M.WoodPlanks)
+for k = 0, 3 do P(mill, "Sail", V(1.4, 14, 0.3), CF(at(-130, -35.4, 20)) * CFrame.Angles(0, 0, rad(k * 90 + 20)) * CF(0, 7, 0), C(230, 224, 210), M.Fabric) end
+local ch = Instance.new("Model"); ch.Name = "Church"; ch.Parent = FAR
+P(ch, "Nave", V(14, 10, 22), CF(at(-20, 150, 5)), C(160, 152, 140), M.Brick)
+P(ch, "Spire", V(6, 24, 6), CF(at(-20, 136, 12)), C(150, 142, 130), M.Brick)
+P(ch, "Point", V(4, 8, 4), CF(at(-20, 136, 28)), C(90, 70, 60), M.Slate)
 root.Parent = workspace
+-- rolling hills all round at 230-420 studs (terrain), so the sky never meets flat grass
+local TR = workspace.Terrain
+for k = 0, 17 do
+  local a = k / 18 * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
+  local d = rng:NextNumber(260, 380)
+  local r = rng:NextNumber(70, 120)
+  TR:FillBall(at(math.cos(a) * d, math.sin(a) * d, -r * 0.6), r, M.Grass)
+end
 return "village built: " .. #root:GetDescendants() .. " parts"
