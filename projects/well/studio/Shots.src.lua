@@ -38,7 +38,7 @@ local SC, AN, WO, SW = { Me = "scared" }, { Me = "angry" }, { Gran = "worried" }
 -- shot code -> rig -> emotion. The window and the room (scared), Gran found out (worried), the answer from below (angry)
 local EMO = { E6 = SC, F3 = SC, F13 = SC, F16 = SC, F17 = SC, D8 = WO, G1 = SW, G2 = SW, G3 = SW, G4 = SW, G6 = SW, G8 = SW, G9 = SW,
   G10 = SW, G12 = SW, G13 = SW, G15 = SW, G16 = SC, G18 = SC, G19 = SC, G20 = SW, G21 = SW, G22 = SW, G23 = SW, H1 = SW, H2 = SW,
-  H3 = SC, H5 = SC, H6 = SC, H7 = SC, H8 = SC, H9 = SC, H11 = SC, J5 = SC, J9 = SC, J12 = SC, J13 = AN, J15 = WO, J16 = SC,
+  H3 = SW, D3 = SC, H5 = SC, H6 = SC, H7 = SC, H8 = SC, H9 = SC, H11 = SC, J5 = SC, J9 = SC, J12 = SC, J13 = AN, J15 = WO, J16 = SC,
   J17 = WO, J18 = WO, J23 = WO }
 local CUR_EMO = {}
 local talkers = {}
@@ -393,7 +393,7 @@ end)
 shot(79, "B3 the well told her to take me in", "day", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(3.8, 5.2), vg(1.2, 6.4), t); arm(g, "L", 55, -8)
   local me = rig("Me"); stand(me, vg(2.2, 6.0), vg(3.8, 5.2), t); head(me, 10)
-  return dolly(V(9002.6, 3.6, 12.5), V(9002.8, 3.5, 11.2), V(9003, 3.4, 5.4), V(9003, 3.4, 5.4), u), 52, 7
+  return twoShot(g, me, u, 9, 50)
 end)
 shot(87, "B4 as a baby", "home", function(t, u, d, T)
   return dolly(V(9604, 6.5, 0.2), V(9606, 6.8, -0.8), V(9612.8, 7.5, -2), V(9612.8, 7.5, -2), u, smooth), 50, 7
@@ -432,11 +432,11 @@ shot(143, "B12 never talk at the kitchen sink", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-10.6, -4.5), hm(-9.4, -1.8), t); arm(me, "R", 40, 0)
   local k = smooth((t - 0.8) / 0.5); head(me, -6 * k)
   local g = rig("Gran"); stand(g, hm(-9.4, -1.8), hm(-10.6, -4.5), t); arm(g, "L", 70 * k, 0)
-  return dolly(V(9595.5, 4.2, -5.8), V(9595.9, 4.0, -6.2), V(9588.9, 2.8, -3.15), V(9588.9, 2.8, -3.15), u), 54, 7.5, { clipfix = false }
+  return dolly(V(9596.9, 4.6, -6.6), V(9597.2, 4.4, -6.9), V(9590.1, 2.8, -3.15), V(9590.1, 2.8, -3.15), u), 56, 8.5, { clipfix = false }
 end)
 shot(149, "B13 never blow out the lantern", "home", function(t, u, d, T)
-  local me = rig("Me"); stand(me, hm(3.4, -6.4), hm(0, -2), t); head(me, 0, -50 * smooth(t / 0.8))   -- lantern behind him, he looks back at it
-  return facing(me, u, 6, 54, 0.3)
+  local me = rig("Me"); stand(me, hm(3.4, -6.4), hm(0, -2), t); head(me, 8, 0)   -- lantern behind him, he looks back at it
+  local cf, fv, fd, o = facing(me, u, 6.5, 54, -0.5); o.exposure = -0.5; return cf, fv, fd, o   -- the lamp glow whited his face
 end)
 shot(157, "B14 I thought that was just Gran", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(2, 4), hm(4, 8), t); local k = smooth(t / 0.5) * (1 - smooth((t - 1.0) / 0.4))
@@ -466,12 +466,12 @@ end)
 shot(190, "C5 leaned over the well and shouted", "day", function(t, u, d, T)
   lid(1); crowd(t)
   local n = rig("Ned"); asker(n, 0, t, { r = 4.6, lean = 44, up = -34, hand = false })   -- north is where the open lid stands; arm(n, "R", 70, 10); arm(n, "L", 70, 10)
-  return overWell(n, u, 50)
+  return facing(n, u, 6.5, 50, 0.2, 0.4)
 end)
 shot(199, "C6 that's Tom's voice give him back", "day", function(t, u, d, T)
   lid(1); crowd(t)
-  local n = rig("Ned"); asker(n, 0, t, { r = 4.6, lean = 34, up = -24, hand = false }); arm(n, "R", 78, 12); arm(n, "L", 78, 12)
-  return dolly(V(9006.4, 3.2, 7.4), V(9006.0, 3.1, 7.0), V(9000, 3.6, 3.7), V(9000, 3.6, 3.7), u), 50, 7.5
+  local n = rig("Ned"); asker(n, 0, t, { r = 4.6, lean = 20, up = 6, hand = false })   -- head up: shouting at the crowd, face to the lens; arm(n, "R", 78, 12); arm(n, "L", 78, 12)
+  return facing(n, u, 6.5, 50, -0.6, 1.4)
 end)
 shot(205, "C7 everyone laughed at him", "day", function(t, u, d, T)
   crowd(t, { laugh = true, lookAt = ring(180, 4.6) })
@@ -489,7 +489,7 @@ end)
 shot(213, "D1 the baker asked the well", "day", function(t, u, d, T)
   crowd(t)
   local b = rig("Baker"); asker(b, 0, t, { r = 4.6, lean = 14, up = -10 }); arm(b, "L", 40, -10)
-  return overWell(b, u, 52)
+  return facing(b, u, 7, 50, -0.6, 0.4)
 end)
 shot(223, "D2 if his shop would last the winter", "day", function(t, u, d, T)
   crowd(t, { kids = true })
@@ -699,7 +699,7 @@ end)
 shot(494, "G16 slow and low the sink", "room", function(t, u, d, T)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, -4, 6)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
-  return dolly(V(9010.75, -19.6, -0.6), V(9010.9, -19.6, -0.3), V(9013.55, -21.4, 3.55), V(9013.55, -21.4, 3.55), u), 60, 5, { clipfix = false }
+  return dolly(V(9009.3, -19.4, -2.7), V(9009.5, -19.4, -2.4), V(9013.55, -21.4, 3.55), V(9013.55, -21.4, 3.55), u), 56, 7.5, { clipfix = false }
 end)
 shot(499, "G17 ten years of reading by the fire", "home", function(t, u, d, T)
   local g, me = reading(t); head(g, 2, 30)
@@ -835,7 +835,7 @@ end)
 shot(652, "J8 where is my brother", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, skip = { K3 = true } })
   local n = rig("Ned"); asker(n, 0, t, { r = 4.3, lean = 20, up = -14, hand = false }); arm(n, "R", 76, 10); arm(n, "L", 76, 10)
-  return wellPOV(n, u, 54)
+  return facing(n, u, 6.5, 50, -0.6, 0.4)
 end)
 shot(656, "J9 Tom stood under the shaft", "shaftDay", function(t, u, d, T)
   lid(0.22); ladder(30)
@@ -890,7 +890,7 @@ end)
 shot(717, "J18 the well had never once been wrong", "asking", function(t, u, d, T)
   lid(0.22); crowd(t, { kids = true, lookAt = vg(-9.0, 4.2) })
   local g = rig("Gran"); stand(g, vg(-9.0, 4.2), WC, t); head(g, -8)
-  return close(g, u, 40, 30, 3.0, 2.7, 0.2, 1.4, smooth)
+  return facing(g, u, 8, 50, 0.8)
 end)
 shot(725, "J19 the lid scraped open daylight", "shaftDay", function(t, u, d, T)
   lid(0.22 + 0.78 * smooth(t / 1.4)); ladder(30)
@@ -917,14 +917,14 @@ shot(753, "J22 the whole village was listening", "shaftDay", function(t, u, d, T
   for k, n in { "V1", "V3", "V5", "V6", "K1", "Baker" } do
     local r = rig(n); local a = -100 + (k - 1) * 40; at(r, ring(a, 3.8), WC); clip(r, "breathing_idle", t); bend(r, 40); head(r, -26); r:SetAttribute("QA_Air", true)
   end
-  return dolly(V(9000.2, -20, 0.2), V(9000.2, -18.6, 0.2), V(9000, 5, 0), V(9000, 5, 0), u, smooth, 0, 12), 46, 24, { exposure = -0.6 }
+  return dolly(V(9000.2, -20, 0.2), V(9000.2, -18.6, 0.2), V(9000, 5, 0), V(9000, 5, 0), u, smooth, 0, 12), 46, 24, { exposure = -1.2 }
 end)
 shot(760, "J23 the well chose me for Gran", "asking", function(t, u, d, T)
   lid(1); crowd(t, { kids = true, lookAt = vg(-6, 12) , skip = { V1 = true, V2 = true, V4 = true, K1 = true } })
   local g = rig("Gran"); walk(g, vg(-6.6, 4), vg(-18.6, 7.6), t, { speed = 1.6 }); head(g, -10)
   local a = rig("V2"); walk(a, vg(-9.0, 2.6), vg(-20, 6.4), t, { speed = 1.6 }); arm(a, "R", 50, 20)
   local b = rig("V4"); walk(b, vg(-4.8, 5.8), vg(-17, 8.0), t, { speed = 1.6 }); arm(b, "L", 50, 20)
-  return dolly(V(8988, 7, 21), V(8986, 6.6, 20), V(8992.5, 3, 4.8), V(8987, 3, 6.4), u), 46, 15, { clipfix = false }
+  return facing(g, u, 9, 50, 0.6, 1.5)
 end)
 shot(766, "J24 Gran chose me for the well", "asking", function(t, u, d, T)
   lid(1)
