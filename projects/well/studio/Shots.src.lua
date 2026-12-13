@@ -105,8 +105,14 @@ local function useSet(name)
   local cc = L:FindFirstChildOfClass("ColorCorrectionEffect")
   if cc then cc.TintColor = cc.TintColor:Lerp(Color3.new(1, 1, 1), 0.7); cc.Saturation = math.min(cc.Saturation, 0) end
 end
--- the voice room's south wall is a film-set flat: always out, so the room films from the south
-for _, x in VIL.Room.RoomFront:GetDescendants() do if x:IsA("BasePart") then x.Transparency = 1; x.CastShadow = false; x.CanQuery = false end end
+-- the voice room's south wall is a film-set flat: out only when the lens is south of it (QA round 7: lenses inside the
+-- room looking south saw the earth through the missing wall); never in raycasts, so the solver can film through it
+local FRONT = {}; for _, x in VIL.Room.RoomFront:GetDescendants() do if x:IsA("BasePart") then x.CastShadow = false; x.CanQuery = false; FRONT[#FRONT + 1] = x end end
+local HFRONT = workspace.WL_Home:FindFirstChild("FrontWall")   -- the cottage's front: the bed-side lenses saw sky (QA round 7)
+local function frontFor(cf)
+  local out = cf.Position.Z > 6.8; for _, x in FRONT do x.Transparency = out and 1 or 0 end
+  if HFRONT then HFRONT.Transparency = (cf.Position.Z > HFRONT.Position.Z - 0.6) and 1 or 0 end
+end
 
 -- places: village origin x 9000 (well at (9000, 0), green south +Z, Gran's cottage door (9000, -23.6));
 -- shaft floor y -24, ladder on the north wall (z -2.05); voice room x 9006.4..9022.4, z -7..7; Gran's home interior x 9600
@@ -322,8 +328,8 @@ end
 local EXPO = { E5 = -0.6, F1 = -0.7, J15 = -0.6, J18 = -0.6, D3 = -0.3 }
 local shot0 = shot
 local function shot(w, name, set, fn)
-  local e = EXPO[name:match("^%S+")]
-  if e then local f0 = fn; fn = function(...) local cf, fv, fd, o = f0(...); o = o or {}; o.exposure = (o.exposure or 0) + e; return cf, fv, fd, o end end
+  local e = EXPO[name:match("^%S+")] or 0
+  local f0 = fn; fn = function(...) local cf, fv, fd, o = f0(...); o = o or {}; o.exposure = (o.exposure or 0) + e; frontFor(cf); return cf, fv, fd, o end
   shot0(w, name, set, fn)
 end
 shot(0, "A1 in this village nobody chooses", "day", function(t, u, d, T)
@@ -464,7 +470,7 @@ end)
 shot(177, "C3 they never found him", "day", function(t, u, d, T)
   local a = rig("V2"); stand(a, vg(73, 26), vg(82, 30), t); head(a, -18)
   local b = rig("V5"); stand(b, vg(72, 29.5), vg(82, 30), t); head(b, -14); arm(b, "L", 30, 0)
-  return close(a, u, 30, 20, 3.6, 3.2, 0.2, 1.3)
+  return close(a, u, 30, 20, 3.6, 3.2, 0.9, 1.3)
 end)
 shot(183, "C4 his little brother Ned", "day", function(t, u, d, T)
   crowd(t)
@@ -569,7 +575,7 @@ end)
 -- 6. Down the well ---------------------------------------------------------------
 shot(294, "F1 when her lantern went inside", "night", function(t, u, d, T)
   local g = rig("Gran"); walk(g, vg(1.2, -6), vg(0.4, -22.5), t, { speed = 2.6 }); lantern(g)
-  local p = g.HumanoidRootPart.Position; return CFrame.lookAt(p + V(2, 2.6, 7), p + V(0, 0.4, -4)), 50, 7, { clipfix = false, exposure = -0.7 }
+  local p = g.HumanoidRootPart.Position; return CFrame.lookAt(p + V(-1.5, 3.2, 10), p + V(0, 0, -4)), 54, 10
 end)
 shot(299, "F2 a rope ladder under the lid", "night", function(t, u, d, T)
   local k = smooth(t / 1.4); lid(0.45 * k)
@@ -618,7 +624,7 @@ shot(361, "F13 that's how the well is never wrong", "room", function(t, u, d, T)
 end)
 shot(368, "F14 on the cot a boy eating honey bread", "room", function(t, u, d, T)
   local tom = tomCot(t, { eat = true })
-  return close(tom, u, 20, 10, 4.2, 3.6, 0.6, 0.8)
+  return close(tom, u, 20, 10, 4.2, 3.6, -0.3, 0.8)
 end)
 shot(377, "F15 Tom", "room", function(t, u, d, T)
   local tom = tomCot(t, { down = true }); hold(tom, P.Loaf, "R", CFrame.new(0, 0.1, 0)); arm(tom, "R", 40, 18)
@@ -627,12 +633,12 @@ end)
 shot(378, "F16 he looked up and his voice cracked", "room", function(t, u, d, T)
   local tom = tomCot(t); head(tom, lerp(-18, 10, smooth(t / 0.6)), -10)
   local me = rig("Me"); stand(me, vg(12.6, 2.4), TOMSEAT, t)
-  return close(tom, u, 10, 4, 3.2, 2.8, 0.4, 0.8)
+  return close(tom, u, 10, 4, 3.2, 2.8, -0.3, 0.8)
 end)
 shot(385, "F17 you're early she said Sunday", "room", function(t, u, d, T)
-  local tom = tomCot(t); head(tom, 10, -10)
+  local tom = tomCot(t); head(tom, 16, -10)
   local me = rig("Me"); stand(me, vg(12.6, 2.4), TOMSEAT, t)
-  return close(tom, u, 20, 12, 3.2, 2.8, 0.4, 0.8)
+  return close(tom, u, 20, 12, 3.2, 2.8, -0.3, 0.8)
 end)
 
 -- 7. Gran ---------------------------------------------------------------
@@ -641,7 +647,7 @@ shot(390, "G1 creak", "shaft", function(t, u, d, T)
   local g = rig("Gran"); local k = smooth(t / 1.0)
   if k < 1 then onLadder(g, FLOOR + 1.1 * (1 - k), t, true) else stand(g, vg(0, -1.15), vg(0, -5), t) end
   lantern(g, "L")
-  return dolly(V(9000.6, -23.2, 1.9), V(9000.5, -23.1, 1.8), V(9000, -18.6, -1.6), V(9000, -19.4, -1.6), u), 60, 5, { clipfix = false }
+  return CFrame.lookAt(V(9000.5, -15.6, 0.8), H(g) + V(0, -1.4, 0)), 62, 5, { clipfix = false }   -- the shaft is too narrow for a side lens (solver 31): down the shaft at her and the lantern
 end)
 shot(391, "G2 Gran stepped off the ladder behind me", "room", function(t, u, d, T)
   local me = rig("Me"); stand(me, vg(11.4, 1.8), TOMSEAT, t); head(me, 0, lerp(0, 70, smooth(t / 0.7)))
@@ -930,8 +936,8 @@ end)
 shot(760, "J23 the well chose me for Gran", "asking", function(t, u, d, T)
   lid(1); crowd(t, { kids = true, lookAt = vg(-6, 12) , skip = { V1 = true, V2 = true, V4 = true, K1 = true } })
   local g = rig("Gran"); walk(g, vg(-6.6, 4), vg(-18.6, 7.6), t, { speed = 1.6 }); head(g, -10)
-  local a = rig("V2"); walk(a, vg(-9.0, 2.6), vg(-20, 6.4), t, { speed = 1.6 }); arm(a, "R", 50, 20)
-  return facing(g, u, 9, 50, 0.6, 1.5)
+  local a = rig("V2"); walk(a, vg(-9.0, 2.6), vg(-20, 6.4), t, { speed = 1.6 })
+  return facing(g, u, 9, 50, -0.6, 1.5)
 end)
 shot(766, "J24 Gran chose me for the well", "asking", function(t, u, d, T)
   lid(1)

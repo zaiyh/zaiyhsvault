@@ -32,6 +32,7 @@ local honey = C(222, 152, 40)
 -- shell
 P(root, "Floor", V(W, 1, D + 6), CF(at(0, 3, -0.5)), wood, M.WoodPlanks)
 P(root, "Back", V(W, H, 1), CF(at(0, -D / 2, H / 2)), plaster, M.Plaster)
+local fw = P(root, "FrontWall", V(W, H, 1), CF(at(0, D / 2, H / 2)), wood, M.WoodPlanks); fw.CanQuery = false; fw.CastShadow = false   -- film-set flat: Shots hides it when the lens is outside
 P(root, "Left", V(1, H, D), CF(at(-W / 2, 0, H / 2)), plaster, M.Plaster)
 P(root, "Right", V(1, H, D), CF(at(W / 2, 0, H / 2)), plaster, M.Plaster)
 P(root, "Ceiling", V(W, 1, D), CF(at(0, 0, H + 0.5)), C(96, 70, 46), M.WoodPlanks)

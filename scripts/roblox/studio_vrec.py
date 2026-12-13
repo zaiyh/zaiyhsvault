@@ -137,6 +137,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "qa_check.py"), a.out])
 
 
+LIFTS = []
 MAXF = 2500   # ~12.5 min of recording at 0.24 s a frame plus cuts and flashes
 
 
@@ -150,6 +151,9 @@ def record(a, frames=None):
         if frames is None and a.mids is not None:   # e: framing sheet, one still per shot
             frames = sorted({int(x) for x in s.luau("return require(game.ServerStorage.Shots).mids(%f)" % a.mids).split(",")})
         if frames is None: frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n)))
+        global LIFTS   # per-set midtone lift (a set exposed under in Studio), the same as studio_rec reads from frame()
+        try: LIFTS = [(int(x), int(y), float(z)) for x, y, z in (r.split(":") for r in s.luau("return require(game.ServerStorage.Shots).lifts()").split(";") if r)]
+        except Exception: LIFTS = []   # drivers without M.lifts()
         frames, rest = frames[:MAXF], frames[MAXF:]
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
         vp = s.luau(SETUP); assert vp.replace(" ", "") == "1080,1920", f"viewport {vp}"
@@ -249,7 +253,7 @@ def extract(a, video, batches, t0):
     def save1(i, fr):
         im = Image.fromarray(fr)
         if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
-        im = polish(im); im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
+        im = polish(im, lift=next((l for f0, f1, l in LIFTS if f0 <= i < f1), None)); im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
         if a.check:   # sync proof: the frame must match its own reference better than the neighbours' references
             x = np.asarray(im.resize((135, 240)), np.float32); d = {}
             for o in (-1, 0, 1):

@@ -43,6 +43,16 @@ drv=drv.replace(_e,"(o.exposure or 0) + 0.3   -- v2: Old Souls is ~1.35x brighte
 # the set tells studio_rec its midtone lift: only dark interiors (room) are exposed under, so day sets keep their blacks
 _r='return string.format("%d %s %.2f", i, s.name, t)'
 assert drv.count(_r)==1
+# studio_vrec asks once which frames carry a lift (lift=X only reaches studio_rec through frame()'s return): "f0:f1:lift;..."
+_f="function M.frame(i)"
+assert drv.count(_f)==1
+drv=drv.replace(_f,'''function M.lifts()
+  local o = {}
+  for k, s in S do local l = SETS[s.set].lift
+    if l then local t1 = (S[k + 1] and S[k + 1].t0) or M.END; o[#o + 1] = string.format("%d:%d:%s", math.floor(s.t0 * FPS + 0.5), math.floor(t1 * FPS + 0.5), l) end end
+  return table.concat(o, ";")
+end
+'''+_f)
 drv=drv.replace(_r,'return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")')
 # a speaker on a closed-mouth frame was marked talking without a face set: the shot's emotion never showed (G19 grinned)
 _t='if on and used[r] then if lv > 0 then mouth(r, lv) else talkers[r] = true; r:SetAttribute("QA_Talk", true) end end'
