@@ -15,17 +15,33 @@ FIRST, BEFORE ANYTHING ELSE
 3. The QA reviewer agent (.claude/agents/qa-reviewer.md) and auto-checks (qa_check.py) exist: use them. The reviewer runs the
    SEND CHECK on every still, sheet and clip before I see it. I only check the sound and the final video.
 
+USAGE AND THE REVIEWER (zaiyh, 2026-12-13, The Well: 7 full reviews at ~170-280k tokens each; "the amount of usage per
+production is worrying me", "how can this agent be accurate")
+- Usage is real money. Rework is the cost: set the look on the sets BEFORE writing shots, never re-light 123 shots at the end.
+- Numbers before pictures: metrics, blown-white %, overlap scan are scripts. Open an image only when a number fails,
+  half size, only the shots in question.
+- The reviewer is a filter, not the judge. It is often right (blown whites, cut faces) and sometimes wrong (called a solid
+  sleeve see-through; verdicts drift round to round). Verify a claim cheaply before spending a fix round on it (e.g. a
+  bright test block behind a "see-through" part). zaiyh is the final judge.
+- Give the reviewer the measured numbers; it judges only what scripts can't: framing, readable faces, does the shot fit the line.
+- Next video, at the start: calibrate it once by mixing real Old Souls frames into a sheet. If it fails Old Souls, it is
+  too harsh; if it can't tell them apart, don't trust it on picture quality.
+- After the video: show zaiyh where the usage went.
 FIRST-TRY ORDER (Name Bell lost hours doing these late; do them in this order, each gate passed before the next)
 1. Sets: build with library MaterialVariants (build/materials.luau: Brick->LIB_StoneWall, Wood->LIB_Timber, planks, flagstone)
    and dress them (lanterns, clutter, signs of life). No set without textures.
 2. Look gate: record 4 stills (one per set), run the quality metrics against Old Souls frames (out/ref/q/os_*.png):
    sharpness, detail, brightness, black share must be within ~15% of Old Souls. Key light at 3/4 from above and to the side,
-   NEVER a fill at the lens (flat white faces). Post does nothing: no smoothing, no motion blur (Old Souls has neither).
+   NEVER a fill at the lens (flat white faces). No motion blur. The recorder's look pass (studio_rec polish v3: soften,
+   shadow lift, black point) is already tuned to Old Souls: keep it. Also measure blown whites (% pixels min RGB >= 235; Old
+   Souls 0.1-0.5%). Picture fault? Record ONE raw frame (REC_POLISH=0) FIRST to see whether Studio or the grade causes it.
+   No strong light within a few studs of a white surface (lantern, candle, lens fill, moon light). Dark interiors: expose
+   under in Studio and give the set lift= (shadow lift), never a gamma lift (it flattens white hair).
 3. Cameras: every shot with a person uses close() (waist-up medium by default, tight only for listed close-ups), then
    scripts/roblox/solve_angles.py solves every angle on the real camera (no rope/arm/hair over faces, no backs of heads,
    nothing in front of the lens). Never hand-place a camera on a person. Wide/establishing shots: put the lens above props.
-4. Framing sheet (studio_vrec.py --mids 0.55, ~4 min) -> reviewer agent. Fix with the solver, re-check only the faulty frames
-   at FULL size (thumbnails hid faults on Name Bell). Repeat until PASS.
+4. Framing sheet (studio_vrec.py --mids 0.55, ~4 min) -> reviewer agent ONCE on the whole sheet. Fix with the solver, then
+   send the reviewer ONLY the changed shots at FULL size. At most 3 review rounds; after that fix what is left yourself and record.
 5. ONE full recording. Faults after that: re-record only those frame ranges (--from/--to). Then post, encode, phone copy.
 
 NO-HICCUP SYSTEM (build it before stage 4, use it on every recording)

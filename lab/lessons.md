@@ -7,6 +7,16 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+**Usage and QA rounds: cap at 3, trust numbers first, verify the reviewer (zaiyh, 2026-12-13, well).** The Well took 7
+full QA-agent reviews (~170-280k tokens each), 4 of them on blown whites. zaiyh: "7 reviews is a lot", "the amount of usage
+per production is worrying me", "how can this agent be accurate". Causes: the look was tuned after the shots existed;
+I changed Studio lights for 3 rounds when my own gamma lift was flattening white hair (a raw frame, `REC_POLISH=0`, showed
+the strands at once); the reviewer was sent the whole sheet every round; it was sometimes wrong (a "see-through" sleeve was
+solid: a red test block behind it never showed). Change: one full review, then changed shots only, max 3 rounds; metrics,
+blown-white % (min RGB >= 235, Old Souls 0.1-0.5%) and the overlap scan are scripts, so look at images only when a number
+fails; verify a reviewer claim cheaply before fixing it; next video calibrate the reviewer on real Old Souls frames.
+Rules are in `lab/MASTER-PROMPT.md` ("USAGE AND THE REVIEWER") and the grade is in `scripts/roblox/studio_rec.py` polish v3.
+
 **Voice pace is ~205 wpm now, not 270 (zaiyh, 2026-12-13, well).** The Name Bell/Sky Drill speed-up (about 265 wpm) was
 "wayy too fast". Approved: `slow_section.py raw.wav words_v1.json out.wav words.json <reveal from> <reveal to> 1.2 0.35 0.95 0.6`
 on a 164 wpm ElevenLabs Adam read -> 204 wpm overall, reveal 163 wpm, median pause 0.29 s. Scale the 1.2 so a different raw
