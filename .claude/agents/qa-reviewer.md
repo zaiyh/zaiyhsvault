@@ -34,7 +34,9 @@ Check every shot on the sheet against the SEND CHECK:
 11. FRAMING (the faults you missed on Name Bell, round after round; check EVERY shot with a person):
     - the speaker's face is readable: not hidden by a rope, arm, hand, hat brim, hair, lantern, pillar or another actor
     - no back of a head or a face turned away on the shot's line; a turned face is only OK when the line calls for it
-    - waist-up by default: not a giant face filling the frame, not the lens jammed into a face, not a tiny figure
+    - shot sizes follow Old Souls (lab/old-souls-study.md, counted 2026-12-13): mostly wides and full figures, waist-up
+      for dialogue, close-ups only on a few peaks (~10%). Fail a giant face that is not a peak, a lens jammed into a face,
+      an arm or shoulder filling the frame. Also count the mix over the whole sheet and fail it if close-ups pass ~15%.
     - nothing big and dark in the foreground blocking the middle of the frame
     - the subject of the line (who/what the words name) is actually in frame
 12. QUALITY vs Old Souls: compare against out/ref/q/os_*.png. Fail near-black rooms, blown-out white faces, smeared or
