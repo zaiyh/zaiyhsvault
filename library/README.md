@@ -1,5 +1,10 @@
 ﻿# Model library (reused across every video)
 
+**Code kits (prep chat 2026-12-13):** `library/camera/` OSCam, the Old Souls camera kit (push-in, travel, jump-cut push,
+over-the-shoulder, establishing wide; lens checked along the whole move), replaces close()/facing(): see its README.
+`library/actions/` R6Actions, ~19 R6 actions (point, carry, reach, hug, pull, sit/stand, climb, kneel, knock, drop,
+wave, startled, cry...): see its index.md. Tests: `library/test/`.
+
 **Default is Roblox-native** (zaiyh, 2026-12-11: models must look like Roblox): build with `run.py -- <root> --roblox <names>`. Each model is `<name>_rbx.glb`, one mesh per material with no painted texture, plus `<name>_rbx.json` giving each piece its Roblox Material and colour. After File > Import, set each MeshPart's Material and Color from the json (piece names match). The painted `<name>.glb` versions are kept only for comparison.
 
 Every model built for a video lives here so the next video can reuse it (zaiyh, 2026-12-11: build once, recycle sets,
