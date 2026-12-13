@@ -166,7 +166,7 @@ P(SH, "DoorLintel", V(1.4, 1, 3.6), CF(at(R0 + 0.45, 0, -DEPTH + 7.5)), mortar, 
 local sdoor = Instance.new("Model"); sdoor.Name = "Door"; sdoor.Parent = SH
 P(sdoor, "Leaf", V(0.35, 6.6, 3.2), CF(at(R0 + 0.5, 0, -DEPTH + 3.3)), C(88, 60, 38), M.WoodPlanks)
 for _, y in { 1.2, 5.2 } do P(sdoor, "Strap", V(0.4, 0.3, 3.25), CF(at(R0 + 0.5, 0, -DEPTH + y)), C(52, 50, 50), M.Metal) end
-sdoor.WorldPivot = CF(at(R0 + 0.5, -1.6, -DEPTH)); sdoor:PivotTo(sdoor.WorldPivot * CFrame.Angles(0, rad(-70), 0))
+sdoor.WorldPivot = CF(at(R0 + 0.5, -1.6, -DEPTH)); sdoor:PivotTo(sdoor.WorldPivot * CFrame.Angles(0, rad(70), 0))   -- swings into the tunnel: open into the shaft it blocked every face shot
 task.wait()
 
 ---------------------------------------------------------------- the voice room under the green (east of the shaft)
