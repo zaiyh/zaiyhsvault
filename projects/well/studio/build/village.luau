@@ -144,9 +144,9 @@ for y = 0, DEPTH - 4, 4 do
 end
 -- moonlight down the shaft (cool, from the mouth) and a warm spill from the room door at the bottom
 local moon = P(SH, "MoonGlow", V(0.2, 0.2, 0.2), CF(at(0, 0, 1)), C(0, 0, 0), M.SmoothPlastic); moon.Transparency = 1
-light(moon, C(170, 186, 230), 1.4, 30)
+light(moon, C(170, 186, 230), 0.6, 30)   -- 1.4 lit the upper shaft stone white (QA vs Old Souls)
 local spill = P(SH, "DoorSpill", V(0.2, 0.2, 0.2), CF(at(R0 + 2, 0, -DEPTH + 3)), C(0, 0, 0), M.SmoothPlastic); spill.Transparency = 1
-light(spill, C(255, 214, 160), 1.1, 12)
+light(spill, C(255, 214, 160), 0.4, 12)
 P(SH, "Floor", V(7, 1, 7), CF(at(0, 0, -DEPTH - 0.5)), C(96, 92, 86), M.Slate)
 P(SH, "Puddle", V(2.6, 0.06, 1.8), CF(at(-0.6, 0.4, -DEPTH + 0.03)), C(60, 66, 70), M.Glass).Reflectance = 0.25
 -- the rope ladder hangs from hooks under the lid on the north side (-Z), down to the floor. Model "Ladder": lift it by its pivot.

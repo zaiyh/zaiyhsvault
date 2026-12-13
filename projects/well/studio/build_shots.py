@@ -36,6 +36,14 @@ assert "ROPES" not in drv
 # extras between the lens and the subject: clear out to 85% of the focus distance (A2/A6/D2: a villager's back filled the frame)
 assert "along < fz * 0.6" in drv
 drv=drv.replace("along < fz * 0.6","along < fz * 0.85")
+# whites clipped in Studio (Gran's hair, white arms) in the room: that set is exposed under and carries lift= (below)
+_e="(o.exposure or 0) + 0.3   -- v2: Old Souls is ~1.35x brighter"
+assert drv.count(_e)==1
+drv=drv.replace(_e,"(o.exposure or 0) + 0.3   -- v2: Old Souls is ~1.35x brighter; a set with lift= is exposed under and lifted in studio_rec")
+# the set tells studio_rec its midtone lift: only dark interiors (room) are exposed under, so day sets keep their blacks
+_r='return string.format("%d %s %.2f", i, s.name, t)'
+assert drv.count(_r)==1
+drv=drv.replace(_r,'return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")')
 # a speaker on a closed-mouth frame was marked talking without a face set: the shot's emotion never showed (G19 grinned)
 _t='if on and used[r] then if lv > 0 then mouth(r, lv) else talkers[r] = true; r:SetAttribute("QA_Talk", true) end end'
 assert drv.count(_t)==1

@@ -3,7 +3,7 @@ Pushes a Shots ModuleScript (frame(i) poses the world + camera, camera rolled 90
 StudioMCP.exe and writes 1080x1920 jpgs. Studio must stay visible (not minimized) the whole time.
 usage: python scripts/roblox/studio_rec.py <Shots.lua> <out_dir> [--from N] [--to N] [--step K] [--frames 1,5,9]
        [--sheet out.jpg] (one half-size contact sheet of the frames rendered)   [--push-only]"""
-import argparse, io, os, sys, time
+import argparse, io, os, re, sys, time
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
@@ -25,10 +25,12 @@ def post(raw):
 
 ROT = int(os.environ.get("REC_ROT", "90"))
 POLISH = os.environ.get("REC_POLISH", "1") == "1"
-SOFT = os.environ.get("REC_SOFT", "1") == "1"   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
+SOFT = os.environ.get("REC_SOFT", "1") == "1"
+BP, GAMMA = float(os.environ.get("REC_BP", "0.06")), float(os.environ.get("REC_GAMMA", "0.85"))   # final black point + lift
+LIFT = float(os.environ.get("REC_LIFT", "0.88"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
 
 
-def polish(im, k=1.0):
+def polish(im, k=1.0, lift=None):
     """The look pass that Studio's script-locked lighting can't do (zaiyh: graphics grainy and weak next to Old Souls).
     Edge-preserving smoothing takes the grain out of textures, bright areas glow (two blur sizes), a light soften,
     then a warm S-curve grade with a bit more colour and a vignette. k scales the whole pass."""
@@ -43,6 +45,7 @@ def polish(im, k=1.0):
     g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
     a = 1 - (1 - a) * (1 - np.clip(g * 0.12 * k, 0, 1))            # screen the glow on (faint: Old Souls barely glows)
     a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.2)) * 0.4 * k        # light unsharp (v2: was a soften; Old Souls is crisp)
+    a = np.clip(a, 0, 1) ** (lift or LIFT)   # v3: midtone lift for a set exposed under in Studio (Well room): whites keep their drawing
     a = a + ((a * a * (3 - 2 * a)) - a) * 0.18 * k                  # gentle S-curve
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
@@ -54,7 +57,9 @@ def polish(im, k=1.0):
     r2 = ((xx / w - 0.5) / 0.5) ** 2 + ((yy / h - 0.5) / 0.5) ** 2
     a = a * (1 - 0.2 * k * np.clip(r2 - 0.25, 0, 1))[..., None]    # vignette
     if SOFT:   # v3 (Well, 2026-12-13): measured 2.0x Old Souls sharpness, 1.7x detail (texture grain); this lands both in the 15% band
-        a = cv2.GaussianBlur(cv2.bilateralFilter(np.clip(a, 0, 1).astype(np.float32), -1, 0.25, 8), (0, 0), 0.8)
+        a = cv2.GaussianBlur(cv2.bilateralFilter(np.clip(a, 0, 1).astype(np.float32), -1, 0.25, 8), (0, 0), 0.55)
+    # v3 final grade: Old Souls is brighter AND has deeper blacks than our lifted frames; black point then lift (measured on the Well sheet)
+    a = np.clip((np.clip(a, 0, 1) - BP) / (1 - BP), 0, 1) ** GAMMA
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
@@ -148,7 +153,8 @@ def main():
                     print("retry", i, str(e)[:200], flush=True); time.sleep(2)
             else:
                 sys.exit(f"frame {i} failed")
-            if POLISH: img = polish(img)
+            if POLISH:
+                m = re.search(r"lift=([\d.]+)", str(info)); img = polish(img, lift=float(m.group(1)) if m else None)
             img.save(dst, quality=92); done += 1
             if a.sheet: thumbs.append((info, img.resize((270, 480))))
             if done % 30 == 0: print(f"{done} frames, {(time.time() - t0) / done:.2f} s/frame, at {info}", flush=True)

@@ -45,12 +45,16 @@ for k = 1, 9 do
 end
 -- back window onto the well (night outside). Panes dark blue, the well roof and a lamp glow beyond.
 P(root, "WinFrame", V(6, 4.6, 0.4), CF(at(-7, -D / 2 + 0.55, 6.2)), beam, M.Wood)
-P(root, "WinNight", V(5.4, 4, 0.2), CF(at(-7, -D / 2 + 0.7, 6.2)), C(26, 36, 72), M.SmoothPlastic)
+P(root, "WinNight", V(5.4, 4, 0.2), CF(at(-7, -D / 2 + 0.7, 6.2)), C(16, 24, 52), M.Neon)   -- self-lit: room light washed plain panes pale
 P(root, "WinMullionV", V(0.2, 4, 0.3), CF(at(-7, -D / 2 + 0.75, 6.2)), beam, M.Wood)
 P(root, "WinMullionH", V(5.4, 0.2, 0.3), CF(at(-7, -D / 2 + 0.75, 6.2)), beam, M.Wood)
-P(root, "WinWellRoof", V(1.8, 0.7, 0.1), CF(at(-6.4, -D / 2 + 0.82, 5.4)) * CFrame.Angles(0, 0, rad(0)), C(18, 22, 40), M.SmoothPlastic)
-P(root, "WinWellRing", V(1.3, 0.6, 0.1), CF(at(-6.4, -D / 2 + 0.82, 4.6)), C(22, 26, 46), M.SmoothPlastic)
+P(root, "WinWellRoof", V(1.8, 0.7, 0.1), CF(at(-6.4, -D / 2 + 0.82, 5.4)) * CFrame.Angles(0, 0, rad(0)), C(0, 0, 0), M.Neon)
+P(root, "WinWellRing", V(1.3, 0.6, 0.1), CF(at(-6.4, -D / 2 + 0.82, 4.6)), C(0, 0, 0), M.Neon)
 P(root, "WinLamp", V(0.25, 0.25, 0.1), CF(at(-8.6, -D / 2 + 0.85, 5.2)), C(255, 200, 110), M.Neon)
+-- Gran beside the well with her lantern (E2: "from my window I saw Gran"); flat silhouette like the roof
+P(root, "WinGran", V(0.42, 0.9, 0.1), CF(at(-4.95, -D / 2 + 0.82, 4.9)), C(0, 0, 0), M.Neon).CastShadow = false
+P(root, "WinGranHead", V(0.3, 0.28, 0.1), CF(at(-4.95, -D / 2 + 0.82, 5.52)), C(0, 0, 0), M.Neon).CastShadow = false
+P(root, "WinGranLamp", V(0.14, 0.16, 0.12), CF(at(-4.65, -D / 2 + 0.8, 4.7)), C(255, 200, 110), M.Neon).CastShadow = false
 P(root, "Sill", V(6.4, 0.3, 0.9), CF(at(-7, -D / 2 + 0.95, 3.8)), beam, M.Wood)
 for k = 1, 2 do P(root, "SillPot", V(0.6, 0.6, 0.6), CF(at(-8.6 + k * 1.2, -D / 2 + 1.0, 4.25)), C(170, 90, 60), M.SmoothPlastic, Enum.PartType.Cylinder).CFrame *= CFrame.Angles(0, 0, rad(90)) end
 ---------------------------------------------------------------- kitchen (left)
@@ -181,7 +185,7 @@ P(hl, "Base", V(0.8, 0.2, 0.8), CF(0, -0.55, 0), C(44, 42, 40), M.Metal)
 local hg = P(hl, "Glass", V(0.6, 0.9, 0.6), CF(0, 0, 0), C(215, 160, 90), M.Neon)   -- dimmer neon: less bloom on the hand
 P(hl, "Cap", V(0.8, 0.25, 0.8), CF(0, 0.55, 0), C(44, 42, 40), M.Metal)
 P(hl, "Bail", V(0.08, 0.6, 0.6), CF(0, 0.9, 0), C(44, 42, 40), M.Metal)
-light(hg, C(255, 214, 150), 0.8, 16, true)   -- 1.6 a stud from the body blew Gran's whites out (QA vs Old Souls)
+light(hg, C(255, 214, 150), 0.35, 12, true)   -- 1.6 a stud from the body blew Gran's whites out (QA vs Old Souls)
 hl.WorldPivot = CF(0, 1.1, 0)
 local stone = Instance.new("Model"); stone.Name = "AskStone"; stone.Parent = PR
 P(stone, "Stone", V(0.5, 0.4, 0.5), CF(0, 0, 0), C(160, 152, 140), M.Slate, Enum.PartType.Ball)

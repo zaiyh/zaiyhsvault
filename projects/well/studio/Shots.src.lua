@@ -82,11 +82,11 @@ local SETS = {
   -- exp measured on the v1 framing sheet against Old Souls (look_metrics.py, median brightness 45.6): day 37.5, home 36,
   -- room 35, night 29, shaft 22, shaftDay 13 -> raised so the lit sets sit near Old Souls and the dark ones stay readable
   day = { mood = "day", y0 = 12, exp = 0.3 }, asking = { mood = "asking", y0 = 12, fest = true, exp = 0.3 },
-  night = { mood = "night", y0 = 12, exp = 0.9, fill = 0.7 },
+  night = { mood = "night", y0 = 12, exp = 1.25, fill = 0.7 },
   home = { mood = "home", y0 = 8, floor = 0, fill = 0.6, exp = 0.45 },
-  shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.6, exp = 0.8 },
-  shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.9, fest = true, exp = 1.4 },
-  room = { mood = "room", y0 = -19, clip = false, fill = 0.4, exp = 0.8 },   -- ambient up (WLMoods), lantern and lens fill down: Old Souls lights flat, no hot whites
+  shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.15, exp = 0.5 },   -- the lens fill lit the nearest shaft stone white
+  shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.2, fest = true, exp = 0.7 },
+  room = { mood = "room", y0 = -19, clip = false, fill = 0.4, exp = 0.0, lift = 0.52 },   -- ambient up (WLMoods), lantern and lens fill down: Old Souls lights flat, no hot whites
   roomDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.5, fest = true },
 }
 local VIL = workspace.WL_Village
@@ -253,7 +253,7 @@ local function lowUp(r, u, fov, side)
   local h = H(r)
   local p0 = V(9000 + (side or -0.5), h.Y - 0.9, -1.9); local p1 = p0 + V(0, 0.2, 0.15)   -- below the face, not at the floor: from the floor only the chin showed
   local tg = h + V(0, 0.9, 0)
-  return dolly(p0, p1, tg, tg, u), fov or 56, (tg - p0).Magnitude, { clipfix = false }
+  return dolly(p0, p1, tg, tg, u), fov or 56, (tg - p0).Magnitude, { clipfix = false, exposure = 1.2 }   -- the face is lit from far above: the shaft sets were taken down for the walls
 end
 -- the well's view: from just inside the mouth, up at the face that leans over to ask (askers look down, so this is their face)
 local function wellPOV(r, u, fov)
@@ -500,7 +500,7 @@ shot(231, "D3 halfway through the answer", "day", function(t, u, d, T)
   crowd(t, { kids = true, skip = { V1 = true } })
   local me = rig("Me"); stand(me, vg(-5.6, 7.6), WC, t); head(me, -8, 6)
   local b = rig("Baker"); asker(b, 0, t, { r = 4.6, lean = 18, up = -16, hand = false })
-  return close(me, u, 50, 40, 3.4, 3.0, 0.2, 1.3)
+  return close(me, u, -30, -40, 3.4, 3.0, 0.2, 1.3)
 end)
 shot(235, "D4 the voice cracked", "day", function(t, u, d, T)
   lid(1)
@@ -532,11 +532,11 @@ end)
 -- 5. The night before ---------------------------------------------------------------
 shot(255, "E1 I couldn't sleep", "home", function(t, u, d, T)
   local me = rig("Me"); lie(me, 9598.6, -7.4, 2.85, t); head(me, 0, 8 * math.sin(t * 0.8))
-  return dolly(V(9599.6, 9.4, -4.6), V(9599.4, 9.0, -5.0), V(9598.6, 2.3, -7.4), V(9598.6, 2.3, -7.4), u, smooth), 48, 7
+  return dolly(V(9599.6, 9.4, -4.6), V(9599.4, 9.0, -5.0), V(9598.6, 2.3, -7.4), V(9598.6, 2.3, -7.4), u, smooth), 48, 7, { exposure = -0.7 }
 end)
 shot(263, "E2 from my window I saw Gran", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-7, -12), t); arm(me, "L", 60, 0)
-  return facing(me, u, 6, 54, 2.5)
+  return CFrame.lookAt(V(9595.4, 5.4, -1.6), V(9593.4, 5.2, -10)), 50, 8, { clipfix = false, exposure = -0.6 }
 end)
 shot(268, "E3 lowering a basket into the well", "night", function(t, u, d, T)
   local g = rig("Gran"); stand(g, ring(0, 4.3), WC, t); bend(g, 14); handOver(g, t, 0.9)
@@ -561,7 +561,7 @@ end)
 -- 6. Down the well ---------------------------------------------------------------
 shot(294, "F1 when her lantern went inside", "night", function(t, u, d, T)
   local g = rig("Gran"); walk(g, vg(1.2, -6), vg(0.4, -22.5), t, { speed = 2.6 }); lantern(g)
-  return dolly(V(9008, 6, -4), V(9007.6, 5.8, -5), V(9001, 3, -9), V(9000.5, 3, -18), u), 50, 10, { clipfix = false }
+  local p = g.HumanoidRootPart.Position; return CFrame.lookAt(p + V(2, 2.6, 7), p + V(0, 0.4, -4)), 50, 7, { clipfix = false, exposure = -0.7 }
 end)
 shot(299, "F2 a rope ladder under the lid", "night", function(t, u, d, T)
   local k = smooth(t / 1.4); lid(0.45 * k)
@@ -662,7 +662,7 @@ shot(430, "G7 kept her and taught her to run it", "room", function(t, u, d, T)
 end)
 shot(438, "G8 thirty years in the dark", "room", function(t, u, d, T)
   local g = rig("Gran"); sitAt(g, 9018.8, 5.0, 9014, 2, t); head(g, 6)
-  return close(g, u, 10, 0, 3.2, 2.8, 0.6, 0.8)
+  return close(g, u, 10, 0, 4.6, 4.0, 0.6, 0.8)
 end)
 shot(445, "G9 I still can't sleep without a light", "room", function(t, u, d, T)
   local g = rig("Gran"); sitAt(g, 9018.8, 5.0, 9014, 2, t); head(g, 4); arm(g, "L", 70, 10); hold(g, P.Lantern, "L", CFrame.new(0, -0.2, 0))
@@ -703,7 +703,7 @@ shot(494, "G16 slow and low the sink", "room", function(t, u, d, T)
 end)
 shot(499, "G17 ten years of reading by the fire", "home", function(t, u, d, T)
   local g, me = reading(t); head(g, 2, 30)
-  return dolly(V(9611.4, 5.4, -7.4), V(9611.5, 5.3, -6.9), V(9608.6, 3.2, 1.6), V(9608.6, 3.2, 1.6), u), 54, 6.8, { clipfix = false }   -- both sit facing the fire (+X): from the bed side
+  return dolly(V(9611.4, 5.4, -7.4), V(9611.5, 5.3, -6.9), V(9608.6, 3.2, 1.6), V(9608.6, 3.2, 1.6), u), 54, 6.8, { clipfix = false, exposure = -0.7 }   -- both sit facing the fire (+X): from the bed side
 end)
 shot(506, "G18 she'd been training me", "room", function(t, u, d, T)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, -10)
@@ -711,9 +711,9 @@ shot(506, "G18 she'd been training me", "room", function(t, u, d, T)
   return close(me, u, 0, 0, 2.6, 2.2, 0.2, 1.4, ease5)
 end)
 shot(510, "G19 what happens to Tom", "room", function(t, u, d, T)
-  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, 6)
-  local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
-  return dolly(V(9009.6, -19.6, -1.4), V(9009.8, -19.6, -1.1), V(9013.0, -21.2, 3.9), V(9013.0, -21.2, 3.9), u), 60, 6.5, { clipfix = false, exposure = -0.4 }   -- G16's side, nearer Me; the lantern whited his face
+  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.2, 2.0), t); head(me, 6)
+  local g = rig("Gran"); stand(g, vg(15.2, 2.0), vg(12.2, 4.4), t); lantern(g)
+  return facing(me, u, 7, 52, 1.6)
 end)
 shot(514, "G20 the night cart to the city", "room", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
@@ -742,7 +742,7 @@ end)
 shot(540, "H2 I'm sorry this has to stop", "room", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(13.4, 3.8), vg(12.2, 4.4), t); lantern(g); arm(g, "R", 62, 10)
   local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(13.4, 3.8), t); head(me, 12)
-  return twoShot(g, me, u, 8, 50)
+  return facing(g, u, 9, 50, 0.9)
 end)
 shot(546, "H3 we'll go to the elders together", "room", function(t, u, d, T)
   local g = rig("Gran"); walk(g, vg(13, 3.4), vg(5.4, 0.2), t, { speed = 2.0 }); lantern(g)
