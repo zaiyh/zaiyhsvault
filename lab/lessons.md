@@ -5,6 +5,24 @@ new lessons at the top of "Open" (newest first). A lesson must name the thing to
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.
 
+## The Well v1 post-mortem (2026-12-13): zaiyh "extremely laggy and buggy ... camera angles nothing like Old Souls ... waste of my money"
+Measured on the sent video (out/well_full), against Old Souls:
+- Camera through walls/props mid-move: 41 pops in 18 shots (C4 dives into a trunk, F10 sweeps through shelves, G12/F1 open
+  inside a wall). Cause: every check (mids sheet, solver, reviewer) looked at ONE frame per shot (55%); moves were never
+  checked from start to end. RULE: check the lens along the whole move (raycast lens->subject and lens-inside-part test at
+  every 3rd frame); any frame blocked = the shot fails.
+- Frozen frames: 10.4% repeated frames, 77 freezes, longest 1.3 s (Old Souls 1.9%). Causes: studio_vrec live recording
+  dropping poses when Studio lags, plus fully static shots (J6, J12, D1). RULE: run a held-frame count on every recording;
+  > 2% fails.
+- Texture "glitching": the live recorder is Studio's compressed video; polish's bilateral smooth turns it into a smear that
+  changes every frame. RULE: final frames come from studio_rec (frame by frame) or the texture flicker is measured first.
+- Nobody moving / wrong camera: movement inside shots 1.73 vs Old Souls 5.53 (3x less); 32 cuts/min vs 78 (shots 2.4x
+  longer). Shots were built on the Name Bell close()/facing() helpers (eye-level, waist-up, slow) and judged by a reviewer
+  tally, never put side by side with Old Souls frames. RULE: motion and cut rate are measured against Old Souls before
+  recording, and a strip of our shots sits next to his.
+- Length 3:48 vs his 2:52: 772 words at 205 wpm. RULE: at the script stage state the running time (words / 205) and keep
+  it near Old Souls' length before zaiyh approves.
+- Biggest one: the finished video was never watched start to finish before sending. Stills passing is not a video passing.
 ## Open
 
 **Usage and QA rounds: cap at 3, trust numbers first, verify the reviewer (zaiyh, 2026-12-13, well).** The Well took 7
