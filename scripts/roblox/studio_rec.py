@@ -26,9 +26,14 @@ def post(raw):
 ROT = int(os.environ.get("REC_ROT", "90"))
 POLISH = os.environ.get("REC_POLISH", "1") == "1"
 SOFT = os.environ.get("REC_SOFT", "1") == "1"
-BP, GAMMA = float(os.environ.get("REC_BP", "0.06")), float(os.environ.get("REC_GAMMA", "0.85"))   # final black point + lift
-LIFT = float(os.environ.get("REC_LIFT", "0.88"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
+BP, GAMMA = float(os.environ.get("REC_BP", "0.02")), float(os.environ.get("REC_GAMMA", "0.6"))   # final black point + lift
+LIFT = float(os.environ.get("REC_LIFT", "0.3"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
 
+
+def shlift(a, s):
+    """Shadow/mid lift that leaves highlights almost alone (a gamma lift flattened white hair: QA Well round 6).
+    +s*a*(1-a)^2: biggest at a=1/3, ~0 at white; monotonic for s < 3."""
+    a = np.clip(a, 0, 1); return a + s * a * (1 - a) ** 2
 
 def polish(im, k=1.0, lift=None):
     """The look pass that Studio's script-locked lighting can't do (zaiyh: graphics grainy and weak next to Old Souls).
@@ -43,9 +48,9 @@ def polish(im, k=1.0, lift=None):
     hi = np.clip((lum - 0.8) / 0.2, 0, 1) ** 2 * sm                 # only hot spots: lamps, neon, sun glints
     g = cv2.GaussianBlur(hi, (0, 0), 5) + cv2.GaussianBlur(hi, (0, 0), 16) * 0.7
     g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
-    a = 1 - (1 - a) * (1 - np.clip(g * 0.12 * k, 0, 1))            # screen the glow on (faint: Old Souls barely glows)
+    a = 1 - (1 - a) * (1 - np.clip(g * 0.05 * k, 0, 1))            # screen the glow on (faint: Old Souls barely glows)
     a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.2)) * 0.4 * k        # light unsharp (v2: was a soften; Old Souls is crisp)
-    a = np.clip(a, 0, 1) ** (lift or LIFT)   # v3: midtone lift for a set exposed under in Studio (Well room): whites keep their drawing
+    a = shlift(a, lift if lift is not None else LIFT)   # v3: lift darks and mids of a set exposed under in Studio; whites keep their drawing
     a = a + ((a * a * (3 - 2 * a)) - a) * 0.18 * k                  # gentle S-curve
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
@@ -59,7 +64,7 @@ def polish(im, k=1.0, lift=None):
     if SOFT:   # v3 (Well, 2026-12-13): measured 2.0x Old Souls sharpness, 1.7x detail (texture grain); this lands both in the 15% band
         a = cv2.GaussianBlur(cv2.bilateralFilter(np.clip(a, 0, 1).astype(np.float32), -1, 0.25, 8), (0, 0), 0.55)
     # v3 final grade: Old Souls is brighter AND has deeper blacks than our lifted frames; black point then lift (measured on the Well sheet)
-    a = np.clip((np.clip(a, 0, 1) - BP) / (1 - BP), 0, 1) ** GAMMA
+    a = shlift(np.clip((np.clip(a, 0, 1) - BP) / (1 - BP), 0, 1), GAMMA)
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
@@ -114,6 +119,7 @@ def capture_tiled(s, W, H):
     return Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB))
 
 def _selfcheck():
+    assert abs(shlift(np.float32(1.0), 1.5) - 1) < 1e-6 and shlift(np.float32(0.9), 1.5) < 0.92 and shlift(np.float32(0.3), 1.5) > 0.5
     # the frame pixel straight down each tile's axis lands on that tile's centre
     vf = 60; p, _, mx, my = tile_plan(vf, 1452, 645); oh, ow = mx.shape; f = (oh / 2) / math.tan(math.radians(vf) / 2)
     for k, pk in enumerate(p):

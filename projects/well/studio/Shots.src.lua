@@ -83,10 +83,10 @@ local SETS = {
   -- room 35, night 29, shaft 22, shaftDay 13 -> raised so the lit sets sit near Old Souls and the dark ones stay readable
   day = { mood = "day", y0 = 12, exp = 0.3 }, asking = { mood = "asking", y0 = 12, fest = true, exp = 0.3 },
   night = { mood = "night", y0 = 12, exp = 1.25, fill = 0.7 },
-  home = { mood = "home", y0 = 8, floor = 0, fill = 0.6, exp = 0.45 },
+  home = { mood = "home", y0 = 8, floor = 0, fill = 0.3, exp = -0.1, lift = 1.3 },   -- exposed under + shadow lift: the fire and bed lantern blew Gran's whites (QA round 6)
   shaft = { mood = "shaft", y0 = -19, clip = false, fill = 0.15, exp = 0.5 },   -- the lens fill lit the nearest shaft stone white
   shaftDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.2, fest = true, exp = 0.7 },
-  room = { mood = "room", y0 = -19, clip = false, fill = 0.4, exp = 0.0, lift = 0.52 },   -- ambient up (WLMoods), lantern and lens fill down: Old Souls lights flat, no hot whites
+  room = { mood = "room", y0 = -19, clip = false, fill = 0.4, exp = 0.0, lift = 1.9 },   -- shadow lift strength (studio_rec shlift)   -- ambient up (WLMoods), lantern and lens fill down: Old Souls lights flat, no hot whites
   roomDay = { mood = "roomday", y0 = -19, clip = false, fill = 0.5, fest = true },
 }
 local VIL = workspace.WL_Village
@@ -101,7 +101,7 @@ local function useSet(name)
   local function dim(c, k) return Color3.new(c.R * k, c.G * k, c.B * k) end
   L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)
   L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1; L.GlobalShadows = true; L.ShadowSoftness = 0.12
-  local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.3; bl.Threshold = 1.6; bl.Size = 24 end
+  local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.08; bl.Threshold = 2.2; bl.Size = 16 end   -- QA round 6: 0.3 put an orange halo on Gran's white hair and arms; Old Souls barely blooms
   local cc = L:FindFirstChildOfClass("ColorCorrectionEffect")
   if cc then cc.TintColor = cc.TintColor:Lerp(Color3.new(1, 1, 1), 0.7); cc.Saturation = math.min(cc.Saturation, 0) end
 end
@@ -318,6 +318,14 @@ local function topdown(r, u)
 end
 
 -- 1. HOOK: the well knows ---------------------------------------------------------------
+-- per-shot exposure trims: Gran's white hair clips in sun and moonlight close to the lens (QA round 6; catalog hair is never re-tinted)
+local EXPO = { E5 = -0.6, F1 = -0.7, J15 = -0.6, J18 = -0.6, D3 = -0.3 }
+local shot0 = shot
+local function shot(w, name, set, fn)
+  local e = EXPO[name:match("^%S+")]
+  if e then local f0 = fn; fn = function(...) local cf, fv, fd, o = f0(...); o = o or {}; o.exposure = (o.exposure or 0) + e; return cf, fv, fd, o end end
+  shot0(w, name, set, fn)
+end
 shot(0, "A1 in this village nobody chooses", "day", function(t, u, d, T)
   crowd(t)
   return dolly(V(9034, 26, 46), V(9024, 18, 34), V(9000, 2, 0), V(9000, 3, 0), u, ease, -4, -1), 56, 40
@@ -532,7 +540,7 @@ end)
 -- 5. The night before ---------------------------------------------------------------
 shot(255, "E1 I couldn't sleep", "home", function(t, u, d, T)
   local me = rig("Me"); lie(me, 9598.6, -7.4, 2.85, t); head(me, 0, 8 * math.sin(t * 0.8))
-  return dolly(V(9599.6, 9.4, -4.6), V(9599.4, 9.0, -5.0), V(9598.6, 2.3, -7.4), V(9598.6, 2.3, -7.4), u, smooth), 48, 7, { exposure = -0.7 }
+  local tg = H(me); return CFrame.lookAt(tg + V(0.6, 6.2 - 0.3 * smooth(t), 1.4), tg), 52, 6.5, { exposure = -0.7 }
 end)
 shot(263, "E2 from my window I saw Gran", "home", function(t, u, d, T)
   local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-7, -12), t); arm(me, "L", 60, 0)
@@ -554,7 +562,7 @@ shot(279, "E5 the rope came back up empty", "night", function(t, u, d, T)
   return overWell(g, u, 50)
 end)
 shot(285, "E6 birds don't live at the bottom", "home", function(t, u, d, T)
-  local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-4, -2), t); arm(me, "L", 60, 0); head(me, -4)   -- turned into the room: facing the wall left no lens room
+  local me = rig("Me"); stand(me, hm(-7, -7.6), hm(-4, -2), t); arm(me, "L", 20, 0); head(me, 8)   -- turned into the room: facing the wall left no lens room
   return facing(me, u, 6, 54, 1.2)
 end)
 
@@ -576,7 +584,7 @@ end)
 shot(311, "F4 at the bottom a door", "shaft", function(t, u, d, T)
   lid(1)
   local me = rig("Me"); stand(me, vg(-0.6, 0.4), vg(4, 0), t); head(me, 4)
-  return dolly(V(8998.2, -19.6, -1.4), V(8998.4, -19.7, -1.2), V(9004.5, -21.0, 0.4), V(9004.5, -21.0, 0.4), u), 58, 6, { clipfix = false }
+  return dolly(V(9000.4, -19.6, -0.8), V(9000.6, -19.7, -0.6), V(9004.5, -21.0, 0.4), V(9004.5, -21.0, 0.4), u), 58, 6, { clipfix = false }
 end)
 shot(316, "F5 behind it a room", "room", function(t, u, d, T)
   local me = rig("Me"); walk(me, vg(3.6, 0), vg(7.6, 0.6), t, { speed = 2.2 })
@@ -662,7 +670,7 @@ shot(430, "G7 kept her and taught her to run it", "room", function(t, u, d, T)
 end)
 shot(438, "G8 thirty years in the dark", "room", function(t, u, d, T)
   local g = rig("Gran"); sitAt(g, 9018.8, 5.0, 9014, 2, t); head(g, 6)
-  return close(g, u, 10, 0, 4.6, 4.0, 0.6, 0.8)
+  return facing(g, u, 7, 50, -0.6)
 end)
 shot(445, "G9 I still can't sleep without a light", "room", function(t, u, d, T)
   local g = rig("Gran"); sitAt(g, 9018.8, 5.0, 9014, 2, t); head(g, 4); arm(g, "L", 70, 10); hold(g, P.Lantern, "L", CFrame.new(0, -0.2, 0))
@@ -697,7 +705,7 @@ shot(487, "G15 nobody comes looking for those kids", "room", function(t, u, d, T
   return close(g, u, -15, -5, 3.0, 2.7, 0.2, 1.4)
 end)
 shot(494, "G16 slow and low the sink", "room", function(t, u, d, T)
-  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(15.0, 3.0), t); head(me, -4, 6)
+  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(14.4, 1.6), t); head(me, -4, 6)
   local g = rig("Gran"); stand(g, vg(15.0, 3.0), vg(12.2, 4.4), t); lantern(g)
   return dolly(V(9009.3, -19.4, -2.7), V(9009.5, -19.4, -2.4), V(9013.55, -21.4, 3.55), V(9013.55, -21.4, 3.55), u), 70, 7.5, { clipfix = false }
 end)
@@ -741,7 +749,7 @@ shot(535, "H1 then her eyes filled up", "room", function(t, u, d, T)
 end)
 shot(540, "H2 I'm sorry this has to stop", "room", function(t, u, d, T)
   local g = rig("Gran"); stand(g, vg(13.4, 3.8), vg(12.2, 4.4), t); lantern(g); arm(g, "R", 62, 10)
-  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(13.4, 3.8), t); head(me, 12)
+  local me = rig("Me"); stand(me, vg(12.2, 4.4), vg(13.4, 3.8), t); head(me, 24)
   return facing(g, u, 9, 50, 0.9)
 end)
 shot(546, "H3 we'll go to the elders together", "room", function(t, u, d, T)
