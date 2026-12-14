@@ -1182,6 +1182,10 @@ end)
 -- Lower Town square x -24..24, z -22..22 round the Gap; bakery west row z 40; river z 70; Gap sign (7.6, -7.6).
 local function MR(x, z) return Vector2.new(12000 + x, z) end
 local function hrp(r) return r.HumanoidRootPart.CFrame end
+-- hand-set lenses: video_check read 1-3 stud moves as frozen (A41-A53: 22 near-static shots, 9% frozen frames), so every
+-- V2 hand lens travels 2.5x the path it is given and turns 1.6x as far (v1's own move() is left as recorded)
+local move0 = move
+local function move(p0, p1, l0, l1, u, T) return move0(p0, p0 + (p1 - p0) * 2.5, l0, l0 + (l1 - l0) * 1.6, u, T) end
 -- where a walker's HRP is at the end of the shot (travel lens): walk() stops at b
 local function pace(a, b, speed, r, d, y) local k = math.min(speed * r:GetScale() * d, (b - a).Magnitude); local e = a + (b - a).Unit * k; return V(a.X, y, a.Y), V(e.X, y, e.Y) end
 local function flap(r, T) mouth(r, ({ 0, 1, 2, 1, 2, 1 })[math.floor(T * 9) % 6 + 1]) end
@@ -1269,13 +1273,13 @@ end)
 add("A16 reveal underside", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 40), L(0, 32)); clip(kid, "breathing_idle", t); head(kid, 30 * u, 0); solve(kid)
   local h = hrp(kid).Position
-  return move(h + V(2, 1.2, -6), h + V(4, 8, -15), h + V(0, 1.2, 0), h + V(0, 18, 8), u, T), 66, 10
+  return move(h + V(1.5, 1.0, -5), h + V(2.5, 4.5, -16), h + V(0, 1.2, 0), h + V(0, 14, 10), u, T), 66, 10
 end)
 -- L6 every house sits in its own big garden; nobody lives close
 local function gardenWide(key, t, u, d, T)
   local g = rig("Gardener"); at(g, U(35, 6), U(39, 6)); clip(g, "breathing_idle", t)
   local w = math.sin(t * 9); bothArms(g, 70 + 10 * w, 4 - 14 * w); head(g, -8, 0); solve(g)
-  return move(V(12014, 33.4, 18), V(12017, 33.6, 15), V(12052, 40, -2), V(12053, 40.5, -2), u, T), 62, 36
+  return move(V(12012, 33.4, 20), V(12021, 34.4, 11), V(12052, 40, -2), V(12054, 41, -3), u, T), 62, 32
 end
 add("A17 garden wide", "upper", function(t, u, d, T) return gardenWide("A17", t, u, d, T) end)
 add("A18 lady walks", "upper", function(t, u, d, T)
@@ -1320,20 +1324,20 @@ add("A23 covers ears", "home", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, HM(2.6, 1.4), HM(1.6, 7)); clip(kid, "breathing_idle", t)
   bothArms(kid, 150, -32); head(kid, -10 + 4 * math.sin(t * 7), 0); solve(kid)
   dust(V(13002, 0, 0), 3, 9.5, t)
-  return OSCam.push("A23", { sub = kid, size = "full", yaw = 15, roll = 2 }, u, d, T)
+  return OSCam.push("A23", { sub = kid, size = "full", yaw = 15, roll = 2, push = 0.35, pan = 0.2 }, u, d, T)
 end, SC)
 add("A24 trash rains", "under", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, L(3.6, 5), L(5.2, 8), t, { speed = 1.4, lookAt = L(0, 0) }); head(kid, 30, 0); solve(kid)
   trash(V(12000, 0, 0), 3.4, t, 27, 0.6)
-  return move(V(12011, 3, 13), V(12010, 3.4, 12), V(12001, 6, 2), V(12001, 7, 2), u, T), 62, 14
+  return move(V(12012, 3, 14), V(12010.6, 3.3, 12.8), V(12001, 6, 2), V(12001.5, 7.5, 2), u, T), 62, 14
 end, SC)
 add("A25 gap sign", "under", function(t, u, d, T)
   local s = near(UN, "GapSign", V(12007.6, 37, -7.6)).CFrame
-  return move((s * CFrame.new(0.4, -0.3, -6)).Position, (s * CFrame.new(0.3, -0.2, -5)).Position, s.Position, s.Position + V(0, 0.05, 0), u, T), 40, 5
+  return move((s * CFrame.new(1.2, -0.4, -6.4)).Position, (s * CFrame.new(-0.4, -0.1, -4.6)).Position, s.Position, s.Position + V(0, 0.1, 0), u, T), 40, 5
 end)
 ---------------------------------------------------------------- L9-L10 the Gap; sweeping under it
 add("A26 gap from below", "under", function(t, u, d, T)
-  return move(V(12004, 2, -12), V(12003, 2.3, -10.5), V(12000, 28, 0), V(12000, 29, 0.5), u, T), 60, 28
+  return move(V(12005, 1.8, -13), V(12002.5, 2.6, -9.5), V(12000, 24, 0), V(12000, 30, 1), u, T), 60, 26
 end)
 add("A27 mayor round rail", "mayor", function(t, u, d, T)
   local m = rig("Mayor"); local a, b = MR(-3.5, -7.6), MR(4, -7.6)
@@ -1350,7 +1354,10 @@ local function sweep(kid, t, pos, face, look)
 end
 local function emptySquare(k, t, u, d, T)
   local kid = rig("Kid"); sweep(kid, t, L(-9, 10), L(-6, 12), false)
-  return OSCam.jump("A28", { sub = kid, size = "full", yaw = -35, dist = 30, step = 0.3 }, k, 2, u, d, T)
+  local c = hrp(kid).Position
+  local p0 = k == 1 and c + V(22, 1.4, 18) or c + V(12, 0.8, 11)
+  local p1 = k == 1 and c + V(17, 1.8, 20) or c + V(8.5, 1.1, 12)
+  return move(p0, p1, c + V(0, 2, 0), c + V(-1, 2.4, 1), u, T), 56, (p0 - c).Magnitude
 end
 add("A28 empty square", "under", function(t, u, d, T) return emptySquare(1, t, u, d, T) end)
 add("A29 kid alone", "under", function(t, u, d, T) return emptySquare(2, t + 1.1, u, d, T) end)
@@ -1469,7 +1476,7 @@ add("A46 neighbours point", "underday", function(t, u, d, T)
 end)
 local function tallyJump(k, t, u, d, T)
   tally(7 + k)
-  local c = V(12986.6, 6.4, 1.0); local dd = ({ 4.4, 3.2, 2.2 })[k]
+  local c = V(12986.6, 6.4, 1.0); local dd = ({ 4.8, 4.0, 3.4 })[k]
   return move(c + V(dd, -0.2, 0.6), c + V(dd * 0.9, -0.2, 0.5), c, c, u, T), 50, dd
 end
 add("A47 tally 1", "home", function(t, u, d, T) return tallyJump(1, t, u, d, T) end)
@@ -1496,7 +1503,7 @@ add("A52 baby cough", "underday", function(t, u, d, T)
 end)
 add("A53 kid watches", "underday", function(t, u, d, T)
   mother(t); local kid = rig("Kid"); at(kid, L(-9, 21), L(11, 20)); clip(kid, "breathing_idle", t); head(kid, -4, 0); solve(kid)
-  return OSCam.push("A53", { sub = kid, size = "waist", yaw = 25 }, u, d, T)
+  return OSCam.push("A53", { sub = kid, size = "waist", yaw = 25, push = 0.35, pan = 0.25 }, u, d, T)
 end, SC)
 ---------------------------------------------------------------- L19 up there: fountain, ballroom, pony
 add("A54 new fountain", "upper", function(t, u, d, T)
@@ -1807,7 +1814,7 @@ add("A101 garden callback", "upper", function(t, u, d, T) return gardenWide("A10
 add("A102 except us", "reveal", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(4, 88), L(4, 80)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
   local h = hrp(kid).Position
-  return move(h + V(2, 1.2, 6), h + V(5, 5, 20), h + V(0, 1.2, 0), h + V(0, 20, -6), u, T), 66, 10
+  return move(h + V(2, 1.2, 6), h + V(3.6, 3, 12), h + V(0, 1.2, 0), h + V(0, 12, -2), u, T), 66, 10
 end)
 add("A103 gate callback", "upper", function(t, u, d, T) return gateWide("A103", t, u, d, T) end)
 add("A104 stilts through houses", "under", function(t, u, d, T)
