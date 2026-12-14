@@ -14,6 +14,12 @@ new lessons at the top of "Open" (newest first). A lesson must name the thing to
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.
 
+## 2026-12-14 Star Gap: too much time (zaiyh: "way too much time", might swap)
+- What I did: measured pacing, shot sizes and lighting against Old Souls only AFTER the full recording, then planned fix rounds (V3b ETA 15:00).
+- What zaiyh wanted: the references and rules are set in stone; the video right the first time, inside the budget.
+- Rule: run every measure (pacing_report, shot_mix, look_check, overlap) on the PAPER plan and stills before the first recording; a failing measure blocks the recording, not the send.
+- Check: rec_gate plan in 7-checks-v2.md (build it before the next video).
+
 ## The Well v1 post-mortem (2026-12-13): zaiyh "extremely laggy and buggy ... camera angles nothing like Old Souls ... waste of my money"
 Measured on the sent video (out/well_full), against Old Souls:
 - Camera through walls/props mid-move: 41 pops in 18 shots (C4 dives into a trunk, F10 sweeps through shelves, G12/F1 open
