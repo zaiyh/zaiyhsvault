@@ -128,7 +128,7 @@ local YAWS = { 0, 15, -15, 30, -30, 45, -45, 60, -60, 80, -80, 100, -100, 130, -
 local function solve(key, build, avoid, o)
   local c = cache[key]; if c then return c end
   local best, firstWhy, whys = nil, nil, {}
-  for _, ds in o.dists or { 1, 0.85, 0.72 } do
+  for _, ds in o.dists or { 1, 0.85, 0.72, 0.6, 0.5 } do   -- 0.6/0.5: small rooms fall back to about the old, tighter full size
     for _, hs in o.heights or { 1, 1.3 } do
       for _, dy in o.yaws or YAWS do
         local mv = build(dy, ds, hs)
@@ -218,7 +218,12 @@ end
 M.SIZES = {
   -- 2026-12-13: Old Souls shoots level from chest/neck height with a tight lens: on screen head/torso width 0.65,
   -- legs/torso 0.93. Our old hip-height wide lens (fov 55) gave 0.43 and 1.43: small heads, long thick legs.
-  full  = { h = 8.6, lens = 3.6, aim = 2.8, fov = 38 },   -- whole body in the set, lens at chest height, nearly level
+  -- 2026-12-14 (zaiyh: "you didn't show the scenery and nice set we've built"): full was h 8.6, a body edge to edge
+  -- with no set; measured on Star Gap the solver's pull-ins made half the "full" shots waist-up. Full now leaves the
+  -- set round the person (~half the frame height), and wide frames a person small in the set. Same lens height and fov,
+  -- so the R6 proportions don't change. Gate: scripts/roblox/shot_mix.luau + shot_mix.py.
+  wide  = { h = 19, lens = 3.4, aim = 3.4, fov = 40 },    -- the set with someone in it (~0.28 of the frame height)
+  full  = { h = 11, lens = 3.6, aim = 2.9, fov = 38 },    -- whole body IN the set, lens at chest height, nearly level
   waist = { h = 3.6, lens = 4.0, aim = 3.9, fov = 36 },   -- dialogue: waist up, lens at the neck, level
   close = { h = 2.2, lens = 4.4, aim = 4.5, fov = 32 },   -- peaks only: eyes to chin, lens at the eyes
 }
@@ -271,7 +276,7 @@ function M.jump(key, o, k, n, u, d, T)
   local mv = solve(key, function(dy, ds, hs)
     local dir = (cf * CFrame.Angles(0, rad((o.yaw or 20) + dy), 0)).LookVector
     -- the aim and lens rise to the next size down as it closes in (a fixed hip aim cut the head off the last piece)
-    local ze = (o.size or "full") == "full" and M.SIZES.waist or M.SIZES.close
+    local ze = M.SIZES[({ wide = "full", full = "waist" })[o.size or "full"] or "close"]
     local a = feet + V(0, (o.aim or z.aim) * s, 0); local lens = V(0, (o.lens or z.lens) * s * hs, 0)
     local a1 = feet + V(0, (o.aim or ze.aim) * s, 0); local lens1 = V(0, (o.lens or ze.lens) * s * hs, 0)
     return { face = face, faceDir = faceDir, own = own, floor = feet.Y, p0 = feet + dir * d0 * ds + lens, p1 = feet + dir * d0 * ds * dEnd + lens1, l0 = a, l1 = a1, fov = fov, ease = function(x) return x end }
@@ -300,7 +305,7 @@ function M.travel(key, o, u, d, T)
     local lens = V(0, (o.lens or z.lens) * s * hs, 0); local aim = V(0, (o.aim or z.aim) * s, 0)
     return { p0 = feetA + dir * d0 * ds + lens, p1 = feetB + dir * d0 * ds * (1 - gain) + lens, l0 = feetA + aim, l1 = feetB + aim,
       r0 = 0, r1 = o.roll or 0, fov = fov, ease = function(x) return x end }   -- linear: the lens keeps the walker's pace
-  end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85 }, heights = { 1, 1.25 } })
+  end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85, 0.72, 0.6 }, heights = { 1, 1.25 } })
   return M.handheld(at(mv, u), T or u * (d or 1), 0.45), fov, (mv.l0 - mv.p0).Magnitude
 end
 

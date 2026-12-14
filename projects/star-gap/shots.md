@@ -45,21 +45,21 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A3 | for a pony, | 0.9 | F | chest | daughter, pony | pony appears in sparkles, she hugs its neck | push | fountain rim | 029 |
 | A4 | my dad went | 0.9 | M | chest, below eye | Dad, kid | HOME: Dad staggers at the window, hand to eyes; kid grabs his arm | push roll | chair back | 052 |
 | A5 | blind. | 0.5 | C | eye level | Dad | his eyes go grey; mouth open | push | - | 014 |
-| A6 | Honestly, I thought (L2) | 1.0 | F | chest | kid | UNDER: sweeping the square, shrugs | jump 1/2 | crate | 029 |
+| A6 | Honestly, I thought (L2) | 1.0 | W | chest | kid | UNDER: sweeping the square, shrugs | jump 1/2 | crate | 029 |
 | A7 | it was a coincidence. | 1.0 | M | chest | kid | stops, looks up at the underside | jump 2/2 | crate | 029 |
 | A8 | In our world, (L3) | 0.8 | W | low, far | city, kid tiny | night: a star streak across the sky over both towns | wide push | stilt | 023 |
 | A9 | when a star falls, | 1.0 | F | low, looking up | rich man | on a roof, lunges with a net, catches the star | whip | roof edge | 033 |
 | A10 | whoever catches it | 0.8 | I | hand level | his hands | cupping the glowing star | push | net rim | 004 |
 | A11 | gets one wish. | 1.0 | M | chest | rich man | eyes shut, wishing, gold light on his face | push | - | 052 |
 | A12 | And stars always land (L4) | 1.2 | W | low | Upper roofs, people | a star arcs onto the highest roof; a butler runs to it | wide push | chimney | 044 |
-| A13 | on the highest roof. | 1.1 | F | low | kid | UNDER: points up between the stilts | push | barrel | 049 |
+| A13 | on the highest roof. | 1.1 | W | low | kid | UNDER: points up between the stilts | push | barrel | 049 |
 | A14 | That's why the rich built Upper Town. (L5) | 1.6 | W | low | rich couple | walk under the UPPER TOWN gate arch (sign readable) | wide push | gate post | 130 |
 | A15 | A whole city on stilts, | 1.4 | W | street level up | Lower folk | carts and walkers pass between giant stilts | travel | cart | 044 |
 | A16 | right on top of ours. | 1.7 | W | chest, pulls away | kid | pull from the kid in the street up to reveal the underside overhead | pull | lamp post | 000 |
 | A17 | Up there, every house sits in its own big garden. (L6) | 1.5 | W | low | gardener | a mansion alone in a garden; gardener clipping a hedge | wide push | hedge | 044 |
 | A18 | Nobody lives close | 1.5 | F | travel 3/4 | rich lady | walks a long garden path, waves at a neighbour far away | travel | topiary | 087 |
 | A19 | to anybody. | 1.4 | M | chest | rich man | alone on a balcony sipping tea | push | railing | 052 |
-| A20 | Down here, we live right under their floors. (L7) | 1.2 | F | chest | kid, Dad | HOME: footsteps thump above, both look up | push | table | 000 |
+| A20 | Down here, we live right under their floors. (L7) | 1.2 | W | chest | kid, Dad | HOME: footsteps thump above, both look up | push | table | 000 |
 | A21 | (cont.) | 1.1 | I | low | - | dust sifts through the planks over the candle | push | candle | 004 |
 | A22 | We get their shadow, (L8) | 1.0 | W | low | neighbours | UNDER by day: people working in permanent shade | push | crates | 044 |
 | A23 | their noise, | 0.7 | M | chest | kid | covers ears as the lamp swings from stomping above | push roll | - | 052 |
@@ -69,7 +69,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A27 | in the mayor's floor, | 1.3 | F | chest | mayor | MAYOR: steps round the railed hole in his gold bedroom | push | bedpost | 029 |
 | A28 | over the old square | 1.1 | W | low | kid tiny | UNDER: the empty square, boarded shops | jump 1/2 | broom | 000 |
 | A29 | where nobody lives. | 1.1 | W | low | kid | (same, closer) kid alone sweeping | jump 2/2 | broom | 000 |
-| A30 | Sweeping under it is my job. (L10) | 1.5 | F | chest | kid | sweeps a pile; light from the Gap on the stones | push | barrel | 029 |
+| A30 | Sweeping under it is my job. (L10) | 1.5 | W | chest | kid | sweeps a pile; light from the Gap on the stones | push | barrel | 029 |
 | A31 | Peels. | 0.4 | I | ground | - | a peel slaps down | still | - | 013 |
 | A32 | Bottles. | 0.4 | I | ground | - | a bottle clinks and rolls | still | - | 013 |
 | A33 | Never anything good. | 0.9 | M | chest | kid | picks up a broken toy, tosses it in the bin | push | bin | 052 |
@@ -84,12 +84,12 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A42 | Every star that landed up there, | 1.0 | I | through window | - | a star streaks onto the Upper roofline | push | window frame | 004 |
 | A43 | I chalked | 1.0 | F | chest | kid | chalks a tally on the wall | push | chair | 029 |
 | A44 | on our wall. | 1.0 | I | wall | - | the chalk wall: "STARS" and rows of tallies | push | - | 019 |
-| A45 | And every morning after a star, (L15) | 1.5 | F | low | kid | UNDER morning: steps out the door, looks round worried | push | door frame | 087 |
+| A45 | And every morning after a star, (L15) | 1.5 | W | low | kid | UNDER morning: steps out the door, looks round worried | push | door frame | 087 |
 | A46 | something went wrong down here. | 1.7 | W | low | neighbours | packed, pointing at something off screen | push | backs of heads | 020 |
 | A47 | A star, (L16) | 0.5 | I | wall | - | a tally line scraped on in chalk | jump 1/3 | - | 013 |
-| A48 | and the bakery burned down. | 1.5 | F | low | baker | kneels in front of the smoking bakery (charred BAKERY sign) | push | barrel | 029 |
+| A48 | and the bakery burned down. | 1.5 | W | low | baker | kneels in front of the smoking bakery (charred BAKERY sign) | push | barrel | 029 |
 | A49 | A star, (L17) | 0.5 | I | wall | - | next tally, closer | jump 2/3 | - | 013 |
-| A50 | and the river went brown. | 1.5 | F | low | woman | lifts a bucket of brown water at the river edge, startled | push | reeds | 029 |
+| A50 | and the river went brown. | 1.5 | W | low | woman | lifts a bucket of brown water at the river edge, startled | push | reeds | 029 |
 | A51 | A star, (L18) | 0.5 | I | wall | - | next tally, closer still | jump 3/3 | - | 013 |
 | A52 | and the baby next door got a cough | 1.6 | M | chest | mother, baby | rocks the coughing baby in a doorway, worried | push | door frame | 052 |
 | A53 | that wouldn't stop. | 1.0 | M | chest | kid | watching from across the street | push | cart | 052 |
@@ -108,12 +108,12 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A66 | Music. | 0.4 | M | chest | trumpeter | blows the trumpet | push | - | 020 |
 | A67 | Fireworks. | 0.5 | F | low | guests | fireworks burst, faces lit, arms up | push | - | 020 |
 | A68 | Big silver nets. | 1.0 | F | low | rich men | swing huge nets on poles; a star drops into one | whip | net pole | 033 |
-| A69 | Down here, everybody locked their doors. (L25) | 0.9 | F | low | neighbour | UNDER: slams a door, shutters close | push | lantern | 087 |
+| A69 | Down here, everybody locked their doors. (L25) | 0.9 | W | low | neighbour | UNDER: slams a door, shutters close | push | lantern | 087 |
 | A70 | (cont.) | 0.9 | I | lock | - | a bolt slides shut | push | - | 013 |
 | A71 | Except me. (L26) | 1.0 | W | low | kid | alone in the square under the lit Gap | wide push | broom | 000 |
-| A72 | I was sweeping under the Gap. | 1.1 | F | chest | kid | sweeps, glances up at firework light through the Gap | push | barrel | 029 |
+| A72 | I was sweeping under the Gap. | 1.1 | W | chest | kid | sweeps, glances up at firework light through the Gap | push | barrel | 029 |
 | A73 | Then the sky | 0.7 | M | chest | kid | light floods the face; shields eyes (startled) | jump 1/2 | - | 014 |
-| A74 | went white. | 0.8 | M | chest | kid | (closer) | jump 2/2 | - | 014 |
+| A74 | went white. | 0.8 | C | chest | kid | (closer) | jump 2/2 | - | 014 |
 | A75 | One star missed (L28) | 1.0 | F | low | rich men | UPPER: lunge with nets, miss, tumble | whip roll | net pole | 047 |
 | A76 | every net up there. | 0.9 | F | chest | rich man | swings an empty net, falls on his face | push | railing | 047 |
 | A77 | It bounced off a roof, (L29) | 1.0 | I | roof | - | the star hits roof tiles in sparks and bounces | whip | - | 033 |
@@ -126,8 +126,8 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A84 | I didn't wish for gold. (L32) | 1.2 | F | low | kid | looks up through the Gap at the gold party | push | broom | 049 |
 | A85 | I didn't wish for a pony. | 1.2 | M | chest | kid | closes eyes, holds the star to the chest | push | - | 052 |
 | A86 | "I want my dad (L33) | 1.0 | M | chest | kid talks | speaking (mouth) | jump 1/2 | - | 014 |
-| A87 | to see again." | 1.0 | M | chest | kid | (closer) the star bursts and flies up out of the hands | jump 2/2 | - | 014 |
-| A88 | In the morning, (L34) | 1.2 | F | low | kid | HOME morning: comes through the door, stops | push | door frame | 087 |
+| A87 | to see again." | 1.0 | C | chest | kid | (closer) the star bursts and flies up out of the hands | jump 2/2 | - | 014 |
+| A88 | In the morning, (L34) | 1.2 | W | low | kid | HOME morning: comes through the door, stops | push | door frame | 087 |
 | A89 | Dad was standing at the window, | 1.3 | F | chest | Dad | turns from the window | push | chair | 029 |
 | A90 | looking right at me. | 1.3 | C | eye level | Dad | clear eyes, wet, smiling (peak 2) | push | - | 136 |
 | A91 | "You got tall," he said. (L35) | 1.5 | M | chest | Dad talks, kid | hands on the kid's shoulders, talking, then they hug | push | table | 010 |
@@ -150,7 +150,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A108 | The baby. | 0.6 | M | chest | mother | callback of A52 | push | door frame | 052 |
 | A109 | Dad's eyes. (L46) | 0.8 | M | chest | Dad | at the window, looking out | push | sill | 052 |
 | A110 | For a pony. | 0.9 | F | low | daughter | brushing the pony, humming | push | hedge | 049 |
-| A111 | I looked up through the Gap. (L47) | 1.2 | F | low | kid | steps into the square under the Gap, looks up | push | broom | 049 |
+| A111 | I looked up through the Gap. (L47) | 1.2 | W | low | kid | steps into the square under the Gap, looks up | push | broom | 049 |
 | A112 | The mayor was looking down at me, plaster in his hair. (L48) | 1.6 | M | POV up (1 of max 2) | mayor | looking down through the Gap, plaster in his hair | push | Gap rail | 052 |
 | A113 | He wasn't angry. He was scared. (L49) | 1.4 | C | eye level | mayor | scared face (peak 3) | push | rail | 014 |
 | A114 | The next star could fall any night. (L50) | 1.4 | W | low | kid small, bottom | one star twinkles over the city | wide push | stilt | 023 |

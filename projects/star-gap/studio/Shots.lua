@@ -644,7 +644,7 @@ local YAWS = { 0, 15, -15, 30, -30, 45, -45, 60, -60, 80, -80, 100, -100, 130, -
 local function solve(key, build, avoid, o)
   local c = cache[key]; if c then return c end
   local best, firstWhy, whys = nil, nil, {}
-  for _, ds in o.dists or { 1, 0.85, 0.72 } do
+  for _, ds in o.dists or { 1, 0.85, 0.72, 0.6, 0.5 } do   -- 0.6/0.5: small rooms fall back to about the old, tighter full size
     for _, hs in o.heights or { 1, 1.3 } do
       for _, dy in o.yaws or YAWS do
         local mv = build(dy, ds, hs)
@@ -734,7 +734,12 @@ end
 M.SIZES = {
   -- 2026-12-13: Old Souls shoots level from chest/neck height with a tight lens: on screen head/torso width 0.65,
   -- legs/torso 0.93. Our old hip-height wide lens (fov 55) gave 0.43 and 1.43: small heads, long thick legs.
-  full  = { h = 8.6, lens = 3.6, aim = 2.8, fov = 38 },   -- whole body in the set, lens at chest height, nearly level
+  -- 2026-12-14 (zaiyh: "you didn't show the scenery and nice set we've built"): full was h 8.6, a body edge to edge
+  -- with no set; measured on Star Gap the solver's pull-ins made half the "full" shots waist-up. Full now leaves the
+  -- set round the person (~half the frame height), and wide frames a person small in the set. Same lens height and fov,
+  -- so the R6 proportions don't change. Gate: scripts/roblox/shot_mix.luau + shot_mix.py.
+  wide  = { h = 19, lens = 3.4, aim = 3.4, fov = 40 },    -- the set with someone in it (~0.28 of the frame height)
+  full  = { h = 11, lens = 3.6, aim = 2.9, fov = 38 },    -- whole body IN the set, lens at chest height, nearly level
   waist = { h = 3.6, lens = 4.0, aim = 3.9, fov = 36 },   -- dialogue: waist up, lens at the neck, level
   close = { h = 2.2, lens = 4.4, aim = 4.5, fov = 32 },   -- peaks only: eyes to chin, lens at the eyes
 }
@@ -787,7 +792,7 @@ function M.jump(key, o, k, n, u, d, T)
   local mv = solve(key, function(dy, ds, hs)
     local dir = (cf * CFrame.Angles(0, rad((o.yaw or 20) + dy), 0)).LookVector
     -- the aim and lens rise to the next size down as it closes in (a fixed hip aim cut the head off the last piece)
-    local ze = (o.size or "full") == "full" and M.SIZES.waist or M.SIZES.close
+    local ze = M.SIZES[({ wide = "full", full = "waist" })[o.size or "full"] or "close"]
     local a = feet + V(0, (o.aim or z.aim) * s, 0); local lens = V(0, (o.lens or z.lens) * s * hs, 0)
     local a1 = feet + V(0, (o.aim or ze.aim) * s, 0); local lens1 = V(0, (o.lens or ze.lens) * s * hs, 0)
     return { face = face, faceDir = faceDir, own = own, floor = feet.Y, p0 = feet + dir * d0 * ds + lens, p1 = feet + dir * d0 * ds * dEnd + lens1, l0 = a, l1 = a1, fov = fov, ease = function(x) return x end }
@@ -816,7 +821,7 @@ function M.travel(key, o, u, d, T)
     local lens = V(0, (o.lens or z.lens) * s * hs, 0); local aim = V(0, (o.aim or z.aim) * s, 0)
     return { p0 = feetA + dir * d0 * ds + lens, p1 = feetB + dir * d0 * ds * (1 - gain) + lens, l0 = feetA + aim, l1 = feetB + aim,
       r0 = 0, r1 = o.roll or 0, fov = fov, ease = function(x) return x end }   -- linear: the lens keeps the walker's pace
-  end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85 }, heights = { 1, 1.25 } })
+  end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85, 0.72, 0.6 }, heights = { 1, 1.25 } })
   return M.handheld(at(mv, u), T or u * (d or 1), 0.45), fov, (mv.l0 - mv.p0).Magnitude
 end
 
@@ -1132,7 +1137,7 @@ local function sweeper(t, look)
   return kid
 end
 add("A6 kid sweeping", "under", function(t, u, d, T) local kid = sweeper(t, false)
-  return OSCam.push("A6", { sub = kid, size = "full", yaw = -40, push = 0.4, pan = 0.25, roll = 2 }, u, d, T) end)
+  return OSCam.push("A6", { sub = kid, size = "wide", yaw = -40, push = 0.4, pan = 0.25, roll = 2 }, u, d, T) end)
 add("A7 kid looks up", "under", function(t, u, d, T) local kid = sweeper(t + 1.1, true)
   return OSCam.push("A7", { sub = kid, size = "full", yaw = -25, push = 0.35, pan = 0.2 }, u, d, T) end)
 -- A8 a star streaks across the night sky over both towns
@@ -1185,7 +1190,7 @@ add("A13 kid points up", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(2, 40), L(2, 48)); Act.play(kid, "point", t); arm(kid, "R", 160, 0); head(kid, 34, 0)
   local f1 = rig("L3"); walk(f1, L(10, 52), L(-6, 52), t, { speed = 3 })
   local h = kid.HumanoidRootPart.CFrame   -- low on his left: the pointing arm stays on the far side of his face
-  return move((h * CFrame.new(-3.4, -1.4, -9.5)).Position, (h * CFrame.new(-1.6, -0.4, -5.2)).Position, h.Position + V(0, 3.2, 0), h.Position + V(0, 3.6, 0), u, T), 64, 9
+  return move((h * CFrame.new(-5.6, -1.2, -15.5)).Position, (h * CFrame.new(-3.2, -0.6, -10.5)).Position, h.Position + V(0, 3.6, 0), h.Position + V(0, 4.2, 0), u, T), 64, 14   -- 1.6x further than V2: the stilts he points at read
 end)
 
 ;(function() -- own function scope: the base file is near Luau's 200-locals limit
@@ -1327,7 +1332,7 @@ add("A20 footsteps above", "home", function(t, u, d, T)
   local kid, dad = homePair(t); local k = ease(u * 2.5)
   head(kid, 38 * k, 0); head(dad, 34 * k, 0); solve(kid); solve(dad)
   dust(V(12997, 0, -1), 3, 9.5, t)
-  return OSCam.push("A20", { sub = kid, size = "full", yaw = 25, avoid = { dad }, fg = "Crate" }, u, d, T)
+  return OSCam.push("A20", { sub = kid, size = "wide", yaw = 25, avoid = { dad }, fg = "Crate" }, u, d, T)
 end)
 add("A21 dust on candle", "home", function(t, u, d, T)
   homePair(t); dust(V(12996.6, 0, -1.3), 1.6, 9.2, t)
@@ -1389,7 +1394,7 @@ add("A28 empty square", "under", function(t, u, d, T) return emptySquare(1, t, u
 add("A29 kid alone", "under", function(t, u, d, T) return emptySquare(2, t + 1.1, u, d, T) end)
 add("A30 sweeps pile", "under", function(t, u, d, T)
   local kid = rig("Kid"); sweep(kid, t, L(-6.6, 4.2), L(-2, 3), false)
-  return OSCam.push("A30", { sub = kid, size = "full", yaw = 35, fg = "Barrel" }, u, d, T)
+  return OSCam.push("A30", { sub = kid, size = "wide", yaw = 35, fg = "Barrel" }, u, d, T)
 end)
 local function lands(piece, at2, u, lu, roll)
   local p = P.Trash[piece]; local k = clamp(u / lu)
@@ -1413,7 +1418,7 @@ add("A33 toy in bin", "under", function(t, u, d, T)
   local toy = P.Trash.Toy; local bin = V(12007.5, 3.3, 6.5)
   toy.CFrame = u < 0.62 and hand or CFrame.new(hand.Position:Lerp(bin, clamp((u - 0.62) / 0.3))) * CFrame.Angles(u * 9, 0, 0)
   used[P.Trash] = true
-  return OSCam.push("A33", { sub = kid, size = "full", yaw = 30, dist = 11 }, u, d, T)
+  return OSCam.push("A33", { sub = kid, size = "full", yaw = 30 }, u, d, T)
 end)
 ---------------------------------------------------------------- L11 Dad used to light the lamps (memory, warm)
 local LAMPZ = 48
@@ -1427,7 +1432,7 @@ local function ladderDad(t)
 end
 add("A34 dad lights lamp", "under", function(t, u, d, T)
   ladderDad(t)
-  return move(V(11997, 1.6, LAMPZ + 8), V(11996, 1.9, LAMPZ + 7), V(11991, 6.5, LAMPZ), V(11991, 7, LAMPZ), u, T), 60, 9
+  return move(V(12001, 2.0, LAMPZ + 13), V(12000, 2.2, LAMPZ + 12), V(11991, 6.5, LAMPZ), V(11991, 7, LAMPZ), u, T), 60, 9
 end)
 add("A35 lamp flares", "under", function(t, u, d, T)
   ladderDad(t)
@@ -1483,7 +1488,7 @@ add("A43 chalks tally", "home", function(t, u, d, T)
   tally(6)
   local kid = rig("Kid"); at(kid, HM(-12.3, 1.6), HM(-16, 1.6)); clip(kid, "breathing_idle", t)
   arm(kid, "R", 100 + 8 * math.sin(t * 10), 0); head(kid, 6, 0); solve(kid)
-  return move(V(12993, 3.4, 5.4), V(12992.4, 3.6, 4.8), V(12987.4, 4.6, 1.6), V(12987.4, 4.8, 1.6), u, T), 56, 7
+  return move(V(12995, 3.0, 6.7), V(12994.4, 3.2, 6.1), V(12987.4, 4.6, 1.6), V(12987.4, 4.8, 1.6), u, T), 56, 9   -- the kit finds no front angle at the wall: hand cam, 1.35x further back than V2
 end)
 add("A44 chalk wall", "home", function(t, u, d, T)
   tally(7)
@@ -1493,12 +1498,12 @@ end)
 ---------------------------------------------------------------- L15-L18 every morning after a star
 add("A45 morning door", "underday", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, L(-10.5, 30), L(-6, 30), t, { speed = 2.4 }); head(kid, 4, 40 * math.sin(clamp(t - 1) * 3)); solve(kid)
-  return move(V(11999, 2.6, 34.5), V(11998.4, 2.7, 34), V(11991, 3.4, 30), V(11991.5, 3.4, 30), u, T), 58, 9
+  return move(V(12001.8, 2.4, 36.1), V(12001.2, 2.5, 35.6), V(11991, 3.4, 30), V(11991.5, 3.4, 30), u, T), 58, 12   -- the kit's angles put a stilt in front: V2 line, 1.35x back
 end, SC)
 add("A46 neighbours point", "underday", function(t, u, d, T)
   local f = L(-12.8, 42)
   for i, n in { "L1", "L2", "L3" } do local r = rig(n); at(r, L(-3 + i * 1.8, 36 - i * 0.6), f); if i == 2 then Act.play(r, "point", t) else clip(r, "breathing_idle", t) end end
-  return move(V(12004, 4.4, 30), V(12003.5, 4.6, 31), V(11990, 5, 43), V(11990, 5.2, 43), u, T), 58, 9
+  return move(V(12009.6, 7.5, 24.8), V(12009, 7.6, 25.6), V(11990, 5, 43), V(11990, 5.2, 43), u, T), 58, 26   -- 1.4x further back than V2: the street reads
 end)
 local function tallyJump(k, t, u, d, T)
   tally(7 + k)
@@ -1509,12 +1514,12 @@ add("A47 tally 1", "home", function(t, u, d, T) return tallyJump(1, t, u, d, T) 
 add("A48 bakery burned", "underday", function(t, u, d, T)
   local b = rig("L2"); at(b, L(-8.4, 40), L(-12.8, 40)); Act.play(b, "kneel", t); head(b, 10, 0); solve(b)
   dust(V(11984, 14, 40), 3, 14, t, true)
-  return move(V(11998, 2.2, 46), V(11997.4, 2.4, 45), V(11989.5, 4, 40), V(11989.5, 4.4, 40), u, T), 60, 10
+  return move(V(12002.3, 1.4, 49), V(12001.6, 1.6, 48.4), V(11989.5, 4, 40), V(11989.5, 4.4, 40), u, T), 60, 15   -- 1.5x further back than V2: the whole burned bakery
 end)
 add("A49 tally 2", "home", function(t, u, d, T) return tallyJump(2, t, u, d, T) end)
 add("A50 river brown", "underday", function(t, u, d, T)
   local w = rig("L1"); at(w, L(-9, 65.4), L(-9, 70)); Act.play(w, "startled", t); bothArms(w, 70, -12); solve(w)
-  return OSCam.push("A50", { sub = w, size = "full", yaw = 30, fg = "Bush" }, u, d, T)
+  return OSCam.push("A50", { sub = w, size = "wide", yaw = 30, fg = "Bush" }, u, d, T)
 end)
 add("A51 tally 3", "home", function(t, u, d, T) return tallyJump(3, t, u, d, T) end)
 local function mother(t)
@@ -1530,7 +1535,7 @@ add("A52 baby cough", "underday", function(t, u, d, T)
 end)
 add("A53 kid watches", "underday", function(t, u, d, T)
   mother(t); local kid = rig("Kid"); at(kid, L(-9, 21), L(11, 20)); clip(kid, "breathing_idle", t); head(kid, -4, 0); solve(kid)
-  return OSCam.push("A53", { sub = kid, size = "waist", yaw = 25, push = 0.35, pan = 0.25 }, u, d, T)
+  return OSCam.push("A53", { sub = kid, size = "waist", yaw = 25, push = 0.15, pan = 0.25 }, u, d, T)
 end, SC)
 ---------------------------------------------------------------- L19 up there: fountain, ballroom, pony
 add("A54 new fountain", "upper", function(t, u, d, T)
@@ -1666,7 +1671,7 @@ add("A68 silver nets", "upper", function(t, u, d, T)
 end)
 add("A69 doors slam", "under", function(t, u, d, T)
   local r = rig("L2"); at(r, L(-11.2, -28.5), L(-14, -28.5)); Act.play(r, "pull", t); solve(r)
-  return OSCam.push("A69", { sub = r, size = "full", yaw = 50, fg = "Barrel" }, u, d, T)
+  return OSCam.push("A69", { sub = r, size = "wide", yaw = 15, fg = "Barrel" }, u, d, T)
 end)
 add("A70 bolt", "under", function(t, u, d, T)
   -- (the bolt insert read as a flat wall: a closer angle on the door shutting instead)
@@ -1679,7 +1684,7 @@ add("A71 except me", "under", function(t, u, d, T)
 end)
 add("A72 sweeps under gap", "under", function(t, u, d, T)
   local kid = rig("Kid"); sweep(kid, t, L(1.4, 2.2), L(4, 5), u > 0.55)
-  return OSCam.push("A72", { sub = kid, size = "full", yaw = 30, fg = "Barrel" }, u, d, T)
+  return OSCam.push("A72", { sub = kid, size = "wide", yaw = 30, fg = "Barrel" }, u, d, T)
 end)
 local function whiteSky(k, t, u, d, T)
   local kid = rig("Kid"); at(kid, L(2.4, -1.4), L(2.4, 6)); Act.play(kid, "startled", t); arm(kid, "R", 125, 14); head(kid, 30, 0); solve(kid)
@@ -1732,7 +1737,7 @@ end)
 add("A80 star down the shaft", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(2.4, -1.4), L(10, -1)); clip(kid, "breathing_idle", t); head(kid, 55, 0); bothArms(kid, 120 * u, 4); solve(kid)
   local top, bot = V(12000, 30, 0), H(kid) + V(0, 2.4, 0.4); star(P.Star, CFrame.new(top:Lerp(bot, u ^ 1.6)), 4)
-  return move(V(12005, 1.6, 7.5), V(12004.5, 1.7, 7), V(12000.5, 9, 0), V(12000.5, 8, 0), u, T), 68, 9
+  return move(V(12008, 1.6, 11.5), V(12007.4, 1.7, 10.8), V(12000.5, 9, 0), V(12000.5, 8, 0), u, T), 68, 9
 end)
 ---------------------------------------------------------------- L30-L33 the wish
 local function holding(t, up, dy)
@@ -1751,7 +1756,7 @@ add("A82 warm star", "under", function(t, u, d, T)
 end)
 add("A83 it hummed", "under", function(t, u, d, T)
   local kid = holding(t, 66); head(kid, -14, 0); solve(kid); star(P.Star, Act.handsCF(kid, 0.2), 4 + math.sin(T * 6))
-  return OSCam.push("A83", { sub = kid, size = "waist", yaw = 20 }, u, d, T)
+  return OSCam.push("A83", { sub = kid, size = "full", yaw = 20 }, u, d, T)
 end)
 add("A84 not gold", "under", function(t, u, d, T)
   local kid = holding(t, 50); head(kid, 55, 0); solve(kid); star(P.Star, Act.handsCF(kid, 0.2), 3.5)
@@ -1759,7 +1764,7 @@ add("A84 not gold", "under", function(t, u, d, T)
 end)
 add("A85 star to chest", "under", function(t, u, d, T)
   local kid = holding(t, 44); head(kid, -6, 0); solve(kid); star(P.Star, Act.handsCF(kid, 0.6), 4)
-  return OSCam.push("A85", { sub = kid, size = "waist", yaw = -15 }, u, d, T)
+  return OSCam.push("A85", { sub = kid, size = "waist", yaw = -15, push = 0.12 }, u, d, T)
 end)
 local function wish(k, t, u, d, T)
   local kid = holding(t, 50); head(kid, 2, 0); flap(kid, T); solve(kid)
@@ -1774,7 +1779,7 @@ add("A87 to see again", "under", function(t, u, d, T) return wish(2, t + 1, u, d
 ---------------------------------------------------------------- L34-L37 the morning; the ceiling comes down
 add("A88 morning door", "homeday", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, HM(-9, -8.8), HM(-9, -5.6), t, { speed = 2.6 }); head(kid, 6, 0); solve(kid)
-  return OSCam.push("A88", { sub = kid, size = "full", yaw = 15, dist = 12, fg = "Crate" }, u, d, T)
+  return OSCam.push("A88", { sub = kid, size = "wide", yaw = -30, fg = "Crate" }, u, d, T)
 end)
 local function dadTurns(t, k)
   local dad = rig("Dad"); local f = HM(6, -12):Lerp(HM(-6, -3), k); at(dad, HM(6, -6.6), f); clip(dad, "breathing_idle", t); return dad
@@ -1886,7 +1891,7 @@ end)
 ---------------------------------------------------------------- L47-L52 the mayor looks down; where to stand
 add("A111 steps under gap", "under", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, L(4.4, 8.6), L(1.2, 2.2), t, { speed = 2.2 }); head(kid, 40 * clamp(u * 2 - 0.8), 0); solve(kid)
-  return OSCam.push("A111", { sub = kid, size = "full", yaw = 25, fg = "Barrel" }, u, d, T)
+  return OSCam.push("A111", { sub = kid, size = "wide", yaw = 25, fg = "Barrel" }, u, d, T)
 end)
 local function mayorRail(t)
   local m = rig("Mayor"); at(m, MR(2.5, -5.9), MR(2.5, 0), { y = 31.4 }); clip(m, "breathing_idle", t); bend(m, 50); head(m, -36, 0); solve(m)
@@ -1909,7 +1914,7 @@ end)
 add("A114 next star", "reveal", function(t, u, d, T)
   star(P.Star, CFrame.new(12002, 17, 128) * CFrame.Angles(0, 0, t), 3 + 1.5 * math.sin(T * 5)); P.Star:ScaleTo(2.5)
   local kid = rig("Kid"); at(kid, L(-3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
-  return move(V(11995.6, 3.9, 165.5), V(11996.4, 4.1, 164.4), V(12002, 15, 128), V(12002.3, 15.6, 128), u, T), 60, 5
+  return move(V(11992, 3.0, 185), V(11992.8, 3.2, 183.5), V(12002, 15, 128), V(12002.3, 15.6, 128), u, T), 60, 5
 end)
 add("A115 where to stand", "under", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, L(4.8, 1.4), L(2.4, -1.4), t, { speed = 1.6 }); head(kid, 30 * clamp(u * 2 - 0.6), 0); solve(kid)

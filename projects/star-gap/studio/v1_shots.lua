@@ -104,7 +104,7 @@ local function sweeper(t, look)
   return kid
 end
 add("A6 kid sweeping", "under", function(t, u, d, T) local kid = sweeper(t, false)
-  return OSCam.push("A6", { sub = kid, size = "full", yaw = -40, push = 0.4, pan = 0.25, roll = 2 }, u, d, T) end)
+  return OSCam.push("A6", { sub = kid, size = "wide", yaw = -40, push = 0.4, pan = 0.25, roll = 2 }, u, d, T) end)
 add("A7 kid looks up", "under", function(t, u, d, T) local kid = sweeper(t + 1.1, true)
   return OSCam.push("A7", { sub = kid, size = "full", yaw = -25, push = 0.35, pan = 0.2 }, u, d, T) end)
 -- A8 a star streaks across the night sky over both towns
@@ -157,5 +157,5 @@ add("A13 kid points up", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(2, 40), L(2, 48)); Act.play(kid, "point", t); arm(kid, "R", 160, 0); head(kid, 34, 0)
   local f1 = rig("L3"); walk(f1, L(10, 52), L(-6, 52), t, { speed = 3 })
   local h = kid.HumanoidRootPart.CFrame   -- low on his left: the pointing arm stays on the far side of his face
-  return move((h * CFrame.new(-3.4, -1.4, -9.5)).Position, (h * CFrame.new(-1.6, -0.4, -5.2)).Position, h.Position + V(0, 3.2, 0), h.Position + V(0, 3.6, 0), u, T), 64, 9
+  return move((h * CFrame.new(-5.6, -1.2, -15.5)).Position, (h * CFrame.new(-3.2, -0.6, -10.5)).Position, h.Position + V(0, 3.6, 0), h.Position + V(0, 4.2, 0), u, T), 64, 14   -- 1.6x further than V2: the stilts he points at read
 end)
