@@ -86,3 +86,7 @@ Decisions (zaiyh, 2026-12-14):
   grade COOL 0.14 SHARP 0.35 LIFT 0.2 GSAT 0.9. tune_check stairs 7 -> 4 (p50 0.498, sat 0.361, blobs 39, local
   contrast 0.117); look_check sharpness 1.07x + detail 0.85x PASS, brightness 1.25x + black 12.7% FAIL. Grade can't go
   further (darker = crushed fails): remaining gap is the beige set + beige uniforms (saturation) and midtone level.
+- Emotion faces built (2026-12-14 ~19:40): scripts/roblox/cast_emotions.py redraws the mouth (sad/happy/worried/shocked)
+  on Hana, Ryo, RyoA, RyoB, Teacher face textures (assets/roblox/talkfaces/backrow, uploaded); Light sad/happy
+  (light_faces.py). build_shots.py BRFACE: shot(..., { Hana = "sad", MC = "happy" }) swaps the face per shot (MC head
+  texture, others the face accessory). Mouth-only: eyes stay as drawn. Talking mouths per emotion not built yet.

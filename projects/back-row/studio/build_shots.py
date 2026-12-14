@@ -28,6 +28,36 @@ base = sub(base, 'if A and A:GetAttribute("WL") then return end\n  if A then A.N
            '  local MASTERS = { "S1", "S2", "S3", "S4", "S5", "S6", "G1", "G2", "G3", "G4", "G5" }\n'
            '  for k = 1, 24 do local x = SS.BR_Cast[MASTERS[(k * 7) % #MASTERS + 1]]:Clone(); x.Name = "X" .. k; x.Parent = A end\n'
            '  for _, r in SS.BR_Cast:GetChildren()')
+# emotion faces (zaiyh 2026-12-14: "focus on the facial emotions ... don't just have still faces"): shot(..., emo) names
+# a face per character; MC swaps his head texture, everyone else the face accessory's (scripts/roblox/cast_emotions.py,
+# light_faces.py, uploads in assets/roblox/talkfaces/light + backrow)
+BRFACE = r'''local BRFACE = {
+  MC = { sad = "rbxassetid://122161202453247", happy = "rbxassetid://121264171641227" },
+  Hana = { sad = "rbxassetid://85688451557460", happy = "rbxassetid://124212583552936", worried = "rbxassetid://133418905438943", shocked = "rbxassetid://73330427315678" },
+  Ryo = { sad = "rbxassetid://109485874763334", happy = "rbxassetid://100947397069561", worried = "rbxassetid://86571920168037", shocked = "rbxassetid://79647048664937" },
+  RyoA = { sad = "rbxassetid://92746242837075", happy = "rbxassetid://138345375287177", worried = "rbxassetid://112243073032191", shocked = "rbxassetid://91418204910802" },
+  RyoB = { sad = "rbxassetid://123914441563150", happy = "rbxassetid://124405805040827", worried = "rbxassetid://95810456590909", shocked = "rbxassetid://105632230327842" },
+  Teacher = { sad = "rbxassetid://95557763558021", happy = "rbxassetid://134379236416148", worried = "rbxassetid://96853933454595", shocked = "rbxassetid://136091744508236" },
+}
+local function brFacePart(r)
+  if r.Name == "MC" then return r.Head:IsA("MeshPart") and r.Head or nil end
+  for _, a in r:GetChildren() do
+    if a:IsA("Accessory") and a:FindFirstChild("Handle") and a.Handle:IsA("MeshPart") and a.Name:lower():find("face") then return a.Handle end
+  end
+end
+-- true when this rig's face is one of Back Row's emotion faces (handled here, not by the decal path)
+local function brFace(r)
+  local bf = BRFACE[r.Name]; if not bf then return false end
+  local part = brFacePart(r); if not part then return false end
+  local base = part:GetAttribute("Tex0"); if not base then base = part.TextureID; part:SetAttribute("Tex0", base) end
+  local e = CUR_EMO[r.Name]
+  part.TextureID = (e and bf[e]) or base
+  return true
+end
+do local ids = {}; for _, f in BRFACE do for _, x in f do local v = Instance.new("Decal"); v.Texture = x; ids[#ids + 1] = v end end
+  pcall(function() game:GetService("ContentProvider"):PreloadAsync(ids) end) end
+'''
+base = sub(base, "local function faceLevel(r, lv)\n", BRFACE + "local function faceLevel(r, lv)\n  if brFace(r) then return end\n")
 a = base.index("local function ensureProps()"); b = base.index("local function ensureActors()")
 base = base[:a] + r'''local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
