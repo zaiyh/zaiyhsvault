@@ -15,6 +15,18 @@ Clip = out/ref/os_clips/<clip>.mp4 (the Old Souls shot each row copies).
 | MAYOR | the mayor's bedroom: gold, four-poster bed, the Gap (railed square hole in the floor, light falling through it), ceiling that collapses | rich gold | night | new; interior of an UPPER mansion |
 Night or dark interior: most of the video (the story is a night story); the day shots (L15-L18 mornings) are in UNDER's shadow.
 
+## Set gate (before any recording of that set; zaiyh asked "do our backgrounds hold up to his for sure?" - not yet)
+On 6 stills per set with the cast in them:
+- `tune_check.py`: all 14 targets PASS, including small bright lights 40-70 in frame (prep's living room had 11).
+- `clean_measure.py` vs his 1080p frames: background edge density <= his (prep: 1.24x, too busy) and background
+  colour spread >= ~0.9x his (prep: 0.68x).
+- Fix in the SET, never the grade: fewer props directly behind actors (props crowd the frame edges and the near
+  foreground instead), plain painted walls, more and brighter bulbs/lanterns (Neon bulbs + 2 PointLights each), a
+  second colour accent per set (UNDER: warm door lanterns in the teal; UPPER: blue night against gold).
+- Shirts: the tighter lens magnifies classic shirt templates into stair-steps; pick smooth or high-res shirt textures
+  and check one waist-up still per actor.
+- Report each set's numbers to zaiyh on a sheet beside his frames, before V1.
+
 ## Crazy-visual moments (built and checked first)
 1. The two-level city wide: Upper Town's gardens on stilts over Lower Town's lamps (A8, A16, A62, A103).
 2. The Long Night: dozens of star streaks (Beam + trail + PointLight) over the city; nets on poles catching glowing stars (A62-A67, A73).
