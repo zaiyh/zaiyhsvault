@@ -1157,5 +1157,148 @@
   "kind": "loop",
   "seconds": 30.0,
   "check": "loudness spread 2.3 dB"
+ },
+ "crowd_laugh": {
+  "title": "Laugh Group of Children.wav",
+  "creator": "FunWithSound",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/FunWithSound/sounds/416703",
+  "source": "freesound",
+  "query": "group laughter",
+  "kind": "loop",
+  "seconds": 4.48,
+  "check": "loudness spread 2.3 dB"
+ },
+ "paper_rip": {
+  "title": "Paper Tear.wav",
+  "creator": "Marissrar",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Marissrar/sounds/366909",
+  "source": "freesound",
+  "query": "paper tear rip",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 89 dB above the quiet parts, at 0.48 s"
+ },
+ "locker_slam": {
+  "title": "Casillero.wav",
+  "creator": "JDax88",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/JDax88/sounds/646890",
+  "source": "freesound",
+  "query": "locker slam metal",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 103 dB above the quiet parts, at 0.51 s"
+ },
+ "marker_write": {
+  "title": "scribble.mp3",
+  "creator": "indigosierra",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/indigosierra/sounds/82610",
+  "source": "freesound",
+  "query": "marker writing on paper",
+  "kind": "loop",
+  "seconds": 2.73,
+  "check": "loudness spread 1.6 dB"
+ },
+ "chalk_board": {
+  "title": "writing_charcoal_board.wav",
+  "creator": "rui_aires",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/rui_aires/sounds/365892",
+  "source": "freesound",
+  "query": "chalk writing blackboard",
+  "kind": "loop",
+  "seconds": 15.67,
+  "check": "loudness spread 4.4 dB"
+ },
+ "school_chime": {
+  "title": "School Bell Tone 2",
+  "creator": "MysteryPancake",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/MysteryPancake/sounds/592560",
+  "source": "freesound",
+  "query": "school bell chime",
+  "kind": "oneshot",
+  "seconds": 1.59,
+  "check": "event stands 57 dB above the quiet parts, at 2.59 s"
+ },
+ "book_thud": {
+  "title": "take book.ogg",
+  "creator": "Kneeling",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kneeling/sounds/643872",
+  "source": "freesound",
+  "query": "book drop thud",
+  "kind": "oneshot",
+  "seconds": 1.2,
+  "check": "event stands 63 dB above the quiet parts, at 2.15 s"
+ },
+ "page_turn": {
+  "title": "turnPage.mp3",
+  "creator": "partheeban",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/partheeban/sounds/457767",
+  "source": "freesound",
+  "query": "page turn book",
+  "kind": "oneshot",
+  "seconds": 0.71,
+  "check": "event stands 91 dB above the quiet parts, at 0.00 s"
+ },
+ "footsteps_hall": {
+  "title": "Japan_Matsudo_Hotel_Stairwell_Footsteps.wav",
+  "creator": "RutgerMuller",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "source": "freesound",
+  "query": "footsteps corridor walking",
+  "kind": "loop",
+  "seconds": 12.53,
+  "check": "loudness spread 5.8 dB"
+ },
+ "dark_drone": {
+  "title": "spacedrone3.wav",
+  "creator": "Elektrocell",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Elektrocell/sounds/20705",
+  "source": "freesound",
+  "query": "dark ambient drone",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.4 dB"
+ },
+ "group_laugh_mock": {
+  "title": "Crowd laugh.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/324894",
+  "source": "freesound",
+  "query": "people laughing",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 102 dB above the quiet parts, at 0.65 s"
+ },
+ "classroom_chatter": {
+  "title": "People talking (Adults & Children)",
+  "creator": "Breviceps",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Breviceps/sounds/473586",
+  "source": "freesound",
+  "query": "school children talking",
+  "kind": "loop",
+  "seconds": 24.56,
+  "check": "loudness spread 1.7 dB"
+ },
+ "papers_throw": {
+  "title": "crumbling Paper.mp3",
+  "creator": "Bash360",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Bash360/sounds/214854",
+  "source": "freesound",
+  "query": "paper rustle",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 37 dB above the quiet parts, at 0.09 s"
  }
 }

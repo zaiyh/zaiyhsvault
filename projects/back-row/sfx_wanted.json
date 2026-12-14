@@ -1,0 +1,15 @@
+[
+ {"name": "crowd_laugh", "query": "crowd laughing", "kind": "loop", "min": 3, "max": 60},
+ {"name": "group_laugh_mock", "query": "group of teenagers laughing", "kind": "oneshot", "min": 1, "max": 20},
+ {"name": "classroom_chatter", "query": "classroom chatter students", "kind": "loop", "min": 8, "max": 180},
+ {"name": "paper_rip", "query": "paper tear rip", "kind": "oneshot", "min": 0.3, "max": 6},
+ {"name": "papers_throw", "query": "papers flutter thrown", "kind": "oneshot", "min": 0.5, "max": 8},
+ {"name": "locker_slam", "query": "locker slam metal", "kind": "oneshot", "min": 0.3, "max": 6},
+ {"name": "marker_write", "query": "marker writing on paper", "kind": "loop", "min": 2, "max": 60},
+ {"name": "chalk_board", "query": "chalk writing blackboard", "kind": "loop", "min": 2, "max": 60},
+ {"name": "school_chime", "query": "school bell chime", "kind": "oneshot", "min": 1, "max": 15},
+ {"name": "book_thud", "query": "book drop thud", "kind": "oneshot", "min": 0.2, "max": 4},
+ {"name": "page_turn", "query": "page turn book", "kind": "oneshot", "min": 0.2, "max": 4},
+ {"name": "footsteps_hall", "query": "footsteps corridor walking", "kind": "loop", "min": 4, "max": 60},
+ {"name": "dark_drone", "query": "dark ambient drone", "kind": "loop", "min": 8, "max": 120}
+]

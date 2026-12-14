@@ -1,0 +1,6 @@
+[
+ {"name": "crowd_laugh", "query": "group laughter", "kind": "loop", "min": 2, "max": 60},
+ {"name": "group_laugh_mock", "query": "people laughing", "kind": "oneshot", "min": 1, "max": 20},
+ {"name": "classroom_chatter", "query": "school children talking", "kind": "loop", "min": 8, "max": 300},
+ {"name": "papers_throw", "query": "paper rustle", "kind": "oneshot", "min": 0.5, "max": 10}
+]
