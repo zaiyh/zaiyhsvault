@@ -2,6 +2,10 @@
 
 Ends with `voice_yes` (zaiyh's words).
 
+Speed (zaiyh 2026-12-14, 6-hour target): once the ElevenLabs connector works, I make the read myself right after the
+script reaches 10/10 (his locked voice and settings), and send script + timed voice to zaiyh TOGETHER for one yes
+(fills script_yes and voice_yes). Until then:
+
 ## Do
 1. zaiyh makes the ElevenLabs read and sends it. Put it in `audio/` (gitignored); commit words.json.
 2. Time it to ~205 wpm, the reveal slower:
