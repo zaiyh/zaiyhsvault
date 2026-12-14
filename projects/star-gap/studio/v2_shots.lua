@@ -551,7 +551,7 @@ end
 add("A81 catches", "under", function(t, u, d, T)
   local kid = holding(t, 70); head(kid, -8, 0); solve(kid)
   local hc = Act.handsCF(kid, -0.3); star(P.Star, hc, 3.2 - 1.4 * u); burst(CFrame.new(hc.Position), u, 0.5)
-  return OSCam.push("A81", { sub = kid, size = "waist", yaw = 10 }, u, d, T)
+  return OSCam.push("A81", { sub = kid, size = "full", yaw = 20 }, u, d, T)   -- was waist: the catch flash filled the lens
 end)
 add("A82 warm star", "under", function(t, u, d, T)
   local kid = holding(t, 62); head(kid, -20, 0); solve(kid)
@@ -576,7 +576,8 @@ local function wish(k, t, u, d, T)
   local hc = Act.handsCF(kid, 0.4)
   if k == 2 and u > 0.45 then local f = (u - 0.45) / 0.55; burst(CFrame.new(hc.Position), f, 0.7); star(P.Star, CFrame.new(hc.Position + V(0, 14 * f * f, 0)), 6)
   else star(P.Star, hc, 4) end
-  return OSCam.jump("A86", { sub = kid, size = "waist", yaw = 10 }, k, 2, u, d, T)
+  -- A87 full figure: the star rises 14 studs past his face, a waist shot had its points filling the lens (V2 pops 2750-52)
+  return OSCam.jump("A86", { sub = kid, size = k == 2 and "full" or "waist", yaw = 10 }, k, 2, u, d, T)
 end
 add("A86 I want my dad", "under", function(t, u, d, T) return wish(1, t, u, d, T) end)
 add("A87 to see again", "under", function(t, u, d, T) return wish(2, t + 1, u, d, T) end)

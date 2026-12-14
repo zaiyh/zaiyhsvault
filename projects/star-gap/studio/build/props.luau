@@ -15,25 +15,56 @@ end
 local function model(name, pivot) local m = Instance.new("Model"); m.Name = name; m.Parent = F; return m end
 local SOFT = "rbxasset://textures/particles/sparkles_main.dds"
 
--- Star: a five-pointed star (five Neon wedges round a core) inside a soft glow
-local star = model("Star")
-local core = P(star, "Core", V(0.42, 0.42, 0.42), CF(), C(255, 244, 200), M.Neon, Enum.PartType.Ball)
-for k = 0, 4 do
-  local a = rad(k * 72)
-  P(star, "Point", V(0.14, 0.42, 0.1), CF() * CFrame.Angles(0, 0, a) * CF(0, 0.3, 0), C(255, 226, 140), M.Neon)
+-- Star (zaiyh 2026-12-14: story props were "coloured blocks"; the old neon ball + sticks burnt to a white blob up close):
+-- five points, each split into a light and a dark half (the bevelled-star look), in deep gold Neon that glows without
+-- clipping to white, a gold hub, a faint halo. Same as library/props/star_prop/build.luau. Tip radius 0.5 at scale 1.
+local function goldStar(name)
+  local star = model(name)
+  local R, R0, T = 0.5, 0.2, 0.16
+  local deep, mid, pale = C(214, 150, 36), C(236, 182, 64), C(250, 222, 140)
+  local core = P(star, "Core", V(0.22, 0.22, 0.22), CF(), pale, M.Neon, Enum.PartType.Ball)
+  local nrm = V(0, 0, -1)
+  for k = 0, 4 do
+    local a = rad(k * 72)
+    local dir = V(-math.sin(a), math.cos(a), 0)
+    local half, L = math.sin(rad(36)) * R0, R - math.cos(rad(36)) * R0
+    local base = dir * (math.cos(rad(36)) * R0)
+    for side = -1, 1, 2 do
+      local perp = dir:Cross(nrm).Unit * side
+      for face = -1, 1, 2 do   -- WedgePart triangle lies in local YZ: Y along the ray, Z across it, ridge on the centre line
+        local Y, Z = dir, -perp
+        local w = Instance.new("WedgePart"); w.Name = "Facet"; w.Size = V(T / 2, L, half)
+        w.CFrame = CFrame.fromMatrix(base + dir * (L / 2) + perp * (half / 2) + nrm * face * (T / 4), Y:Cross(Z), Y, Z)
+        w.Color = (face < 0 and side < 0) and mid or deep; w.Material = M.Neon
+        w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CastShadow = false; w.Parent = star
+      end
+    end
+  end
+  P(star, "Hub", V(T * 1.15, R0 * 1.7, R0 * 1.7), CFrame.Angles(0, rad(90), 0), mid, M.Neon, Enum.PartType.Cylinder)
+  local halo = P(star, "Halo", V(1.1, 1.1, 1.1), CF(), C(255, 190, 90), M.Neon, Enum.PartType.Ball); halo.Transparency = 0.94
+  local pl = Instance.new("PointLight"); pl.Color = C(255, 200, 110); pl.Brightness = 2.5; pl.Range = 12; pl.Shadows = false; pl.Parent = core
+  local sp = Instance.new("ParticleEmitter"); sp.Name = "Glitter"; sp.Texture = SOFT; sp.Rate = 8; sp.Lifetime = NumberRange.new(0.5, 0.9)
+  sp.Speed = NumberRange.new(0.6, 1.4); sp.SpreadAngle = Vector2.new(180, 180); sp.Size = NumberSequence.new(0.18, 0); sp.LightEmission = 0.6
+  sp.Color = ColorSequence.new(C(255, 236, 170)); sp.Parent = core
+  star.PrimaryPart = core
+  return star
 end
-local halo = P(star, "Halo", V(1.3, 1.3, 1.3), CF(), C(255, 214, 120), M.Neon, Enum.PartType.Ball); halo.Transparency = 0.82
-local pl = Instance.new("PointLight"); pl.Color = C(255, 214, 140); pl.Brightness = 2.5; pl.Range = 12; pl.Shadows = false; pl.Parent = core
-local sp = Instance.new("ParticleEmitter"); sp.Name = "Glitter"; sp.Texture = SOFT; sp.Rate = 18; sp.Lifetime = NumberRange.new(0.5, 0.9)
-sp.Speed = NumberRange.new(0.6, 1.4); sp.SpreadAngle = Vector2.new(180, 180); sp.Size = NumberSequence.new(0.18, 0); sp.LightEmission = 1
-sp.Color = ColorSequence.new(C(255, 236, 170)); sp.Parent = core
-star.PrimaryPart = core
+goldStar("Star")
 
--- Burst: the wish flash, a bright sphere and a ring of rays; the driver scales it and fades Transparency
+-- Burst: the wish flash. Was a neon ball + 8 neon sticks that crossed the lens as white bars (V2 pops A77, A87).
+-- Now a camera-facing soft glow + a four-way soft starburst (BillboardGui, so no geometry can pass through the camera);
+-- the driver (burst() in v1_shots.lua) sizes it with Flash.Size and fades it with ImageTransparency.
 local burst = model("Burst")
-local bc = P(burst, "BurstCore", V(1, 1, 1), CF(), C(255, 240, 200), M.Neon, Enum.PartType.Ball)
-for k = 0, 7 do P(burst, "Ray", V(0.12, 2.4, 0.12), CF() * CFrame.Angles(0, 0, rad(k * 45)) * CF(0, 1.4, 0), C(255, 226, 150), M.Neon) end
+local bc = P(burst, "BurstCore", V(0.5, 0.5, 0.5), CF(), C(255, 240, 200), M.Neon, Enum.PartType.Ball); bc.Transparency = 1
 local bl = Instance.new("PointLight"); bl.Color = C(255, 226, 160); bl.Brightness = 6; bl.Range = 18; bl.Parent = bc
+local fl = Instance.new("BillboardGui"); fl.Name = "Flash"; fl.Size = UDim2.new(4, 0, 4, 0); fl.LightInfluence = 0; fl.Brightness = 1.6
+fl.AlwaysOnTop = false; fl.ClipsDescendants = false; fl.Parent = bc
+local function img(name, size, rot, col)
+  local i = Instance.new("ImageLabel"); i.Name = name; i.Image = SOFT; i.BackgroundTransparency = 1; i.ImageColor3 = col
+  i.AnchorPoint = Vector2.new(0.5, 0.5); i.Position = UDim2.fromScale(0.5, 0.5); i.Size = size; i.Rotation = rot; i.Parent = fl
+end
+img("Glow", UDim2.fromScale(0.7, 0.7), 0, C(255, 214, 130))
+for k = 0, 3 do img("Streak", UDim2.fromScale(0.09, 1), k * 45, C(255, 232, 170)) end
 burst.PrimaryPart = bc
 
 -- Net: pivot at the grip (lower hand); the handle runs up +Y to a silver hoop with a hanging mesh bag

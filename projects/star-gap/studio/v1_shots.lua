@@ -33,8 +33,10 @@ local function twinkle(c, r, k)
   used[P.Twinkles] = true
 end
 local function burst(cf, k, big)
-  local b = P.Burst; b:ScaleTo((0.15 + 1.1 * ease(k)) * (big or 1)); b:PivotTo(cf)
-  for _, p in b:GetDescendants() do if p:IsA("BasePart") then p.Transparency = math.clamp(0.25 + k * 0.7, 0, 0.95) end end
+  local b = P.Burst; b:PivotTo(cf)   -- a camera-facing soft flash (build/props.luau): grow it, then fade it
+  local s = 5 * (0.15 + 1.1 * ease(k)) * (big or 1); local f = b.BurstCore.Flash
+  f.Size = UDim2.new(s, 0, s, 0)
+  for _, i in f:GetChildren() do i.ImageTransparency = math.clamp(0.1 + k * 0.85, 0, 1) end
   b.BurstCore.PointLight.Brightness = 6 * (1 - k * 0.6)
   used[b] = true
 end
@@ -139,7 +141,7 @@ add("A11 wishing", "upper", function(t, u, d, T)
 end)
 -- A12 a star arcs onto the highest roof (the tower); a butler runs for it, the gardener points
 add("A12 tower lands", "upper", function(t, u, d, T)
-  local top = V(12030, 86.5, -74)
+  local top = V(12030, 95.5, -74)   -- just above the new tower's star finial (library/sets/clock_tower, top y 94.3)
   local k = math.min(1, u / 0.6); local from = top + V(-20, 16, 6)   -- starts inside the frame, top left
   if k < 1 then
     local p = from:Lerp(top, k) + V(0, 18 * math.sin(k * math.pi), 0)

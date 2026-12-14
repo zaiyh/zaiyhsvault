@@ -23,7 +23,7 @@ base = sub(base, 'if A and A:GetAttribute("WL") then return end\n  if A then A.N
 a = base.index("local function ensureProps()"); b = base.index("local function ensureActors()")
 base = base[:a] + r'''local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  local PROPS_V = 3 -- bump when the prop set changes: an older set is rebuilt
+  local PROPS_V = 5 -- bump when the prop set changes: an older set is rebuilt
   if P and P:GetAttribute("SG") == PROPS_V then return end
   if P then P:Destroy() end
   P = Instance.new("Folder"); P.Name = "ShotProps"; P:SetAttribute("SG", PROPS_V)
@@ -32,10 +32,15 @@ base = base[:a] + r'''local function ensureProps()
   local n2 = SS.SG_Props.Net:Clone(); n2.Name = "Net2"; n2.Parent = P
   for _, n in { "Comet", "Comet2", "Comet3", "Comet4", "Comet5", "Comet6" } do   -- a falling star: bright head, a long fading tail along its path
     local m = Instance.new("Model"); m.Name = n
-    local h = mk(m, "Head", V(1.4, 1.4, 1.4), CFrame.new(), Color3.fromRGB(255, 246, 210), Enum.Material.Neon, Enum.PartType.Ball); h.CastShadow = false
+    -- zaiyh 2026-12-14 ("coloured blocks"): the head was a 1.4 white neon ball that blobbed the lens (V2 A77); now a small
+    -- gold core in a camera-facing soft glow, with thin gold tails
+    local h = mk(m, "Head", V(0.7, 0.7, 0.7), CFrame.new(), Color3.fromRGB(255, 214, 120), Enum.Material.Neon, Enum.PartType.Ball); h.CastShadow = false
     local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 220, 150); l.Brightness = 4; l.Range = 30; l.Parent = h
-    for k, w in { { 0.9, 0.15 }, { 0.6, 0.45 }, { 0.35, 0.7 } } do
-      local t = mk(m, "Tail" .. k, V(w[1], w[1], 1), CFrame.new(), Color3.fromRGB(255, 226, 160), Enum.Material.Neon); t.Transparency = w[2]; t.CastShadow = false
+    local g = Instance.new("BillboardGui"); g.Size = UDim2.new(4, 0, 4, 0); g.LightInfluence = 0; g.Brightness = 1.4; g.Parent = h
+    local i = Instance.new("ImageLabel"); i.Image = "rbxasset://textures/particles/sparkles_main.dds"; i.BackgroundTransparency = 1
+    i.ImageColor3 = Color3.fromRGB(255, 218, 140); i.Size = UDim2.fromScale(1, 1); i.Parent = g
+    for k, w in { { 0.45, 0.35 }, { 0.3, 0.6 }, { 0.18, 0.8 } } do
+      local t = mk(m, "Tail" .. k, V(w[1], w[1], 1), CFrame.new(), Color3.fromRGB(244, 196, 100), Enum.Material.Neon); t.Transparency = w[2]; t.CastShadow = false
     end
     m.PrimaryPart = h; m.Parent = P
   end

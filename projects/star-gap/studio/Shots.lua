@@ -256,7 +256,7 @@ local function mk(parent, name, size, cf, color, mat, shape)
 end
 local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  local PROPS_V = 3 -- bump when the prop set changes: an older set is rebuilt
+  local PROPS_V = 5 -- bump when the prop set changes: an older set is rebuilt
   if P and P:GetAttribute("SG") == PROPS_V then return end
   if P then P:Destroy() end
   P = Instance.new("Folder"); P.Name = "ShotProps"; P:SetAttribute("SG", PROPS_V)
@@ -265,10 +265,15 @@ local function ensureProps()
   local n2 = SS.SG_Props.Net:Clone(); n2.Name = "Net2"; n2.Parent = P
   for _, n in { "Comet", "Comet2", "Comet3", "Comet4", "Comet5", "Comet6" } do   -- a falling star: bright head, a long fading tail along its path
     local m = Instance.new("Model"); m.Name = n
-    local h = mk(m, "Head", V(1.4, 1.4, 1.4), CFrame.new(), Color3.fromRGB(255, 246, 210), Enum.Material.Neon, Enum.PartType.Ball); h.CastShadow = false
+    -- zaiyh 2026-12-14 ("coloured blocks"): the head was a 1.4 white neon ball that blobbed the lens (V2 A77); now a small
+    -- gold core in a camera-facing soft glow, with thin gold tails
+    local h = mk(m, "Head", V(0.7, 0.7, 0.7), CFrame.new(), Color3.fromRGB(255, 214, 120), Enum.Material.Neon, Enum.PartType.Ball); h.CastShadow = false
     local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 220, 150); l.Brightness = 4; l.Range = 30; l.Parent = h
-    for k, w in { { 0.9, 0.15 }, { 0.6, 0.45 }, { 0.35, 0.7 } } do
-      local t = mk(m, "Tail" .. k, V(w[1], w[1], 1), CFrame.new(), Color3.fromRGB(255, 226, 160), Enum.Material.Neon); t.Transparency = w[2]; t.CastShadow = false
+    local g = Instance.new("BillboardGui"); g.Size = UDim2.new(4, 0, 4, 0); g.LightInfluence = 0; g.Brightness = 1.4; g.Parent = h
+    local i = Instance.new("ImageLabel"); i.Image = "rbxasset://textures/particles/sparkles_main.dds"; i.BackgroundTransparency = 1
+    i.ImageColor3 = Color3.fromRGB(255, 218, 140); i.Size = UDim2.fromScale(1, 1); i.Parent = g
+    for k, w in { { 0.45, 0.35 }, { 0.3, 0.6 }, { 0.18, 0.8 } } do
+      local t = mk(m, "Tail" .. k, V(w[1], w[1], 1), CFrame.new(), Color3.fromRGB(244, 196, 100), Enum.Material.Neon); t.Transparency = w[2]; t.CastShadow = false
     end
     m.PrimaryPart = h; m.Parent = P
   end
@@ -1056,8 +1061,10 @@ local function twinkle(c, r, k)
   used[P.Twinkles] = true
 end
 local function burst(cf, k, big)
-  local b = P.Burst; b:ScaleTo((0.15 + 1.1 * ease(k)) * (big or 1)); b:PivotTo(cf)
-  for _, p in b:GetDescendants() do if p:IsA("BasePart") then p.Transparency = math.clamp(0.25 + k * 0.7, 0, 0.95) end end
+  local b = P.Burst; b:PivotTo(cf)   -- a camera-facing soft flash (build/props.luau): grow it, then fade it
+  local s = 5 * (0.15 + 1.1 * ease(k)) * (big or 1); local f = b.BurstCore.Flash
+  f.Size = UDim2.new(s, 0, s, 0)
+  for _, i in f:GetChildren() do i.ImageTransparency = math.clamp(0.1 + k * 0.85, 0, 1) end
   b.BurstCore.PointLight.Brightness = 6 * (1 - k * 0.6)
   used[b] = true
 end
@@ -1162,7 +1169,7 @@ add("A11 wishing", "upper", function(t, u, d, T)
 end)
 -- A12 a star arcs onto the highest roof (the tower); a butler runs for it, the gardener points
 add("A12 tower lands", "upper", function(t, u, d, T)
-  local top = V(12030, 86.5, -74)
+  local top = V(12030, 95.5, -74)   -- just above the new tower's star finial (library/sets/clock_tower, top y 94.3)
   local k = math.min(1, u / 0.6); local from = top + V(-20, 16, 6)   -- starts inside the frame, top left
   if k < 1 then
     local p = from:Lerp(top, k) + V(0, 18 * math.sin(k * math.pi), 0)
@@ -1734,7 +1741,7 @@ end
 add("A81 catches", "under", function(t, u, d, T)
   local kid = holding(t, 70); head(kid, -8, 0); solve(kid)
   local hc = Act.handsCF(kid, -0.3); star(P.Star, hc, 3.2 - 1.4 * u); burst(CFrame.new(hc.Position), u, 0.5)
-  return OSCam.push("A81", { sub = kid, size = "waist", yaw = 10 }, u, d, T)
+  return OSCam.push("A81", { sub = kid, size = "full", yaw = 20 }, u, d, T)   -- was waist: the catch flash filled the lens
 end)
 add("A82 warm star", "under", function(t, u, d, T)
   local kid = holding(t, 62); head(kid, -20, 0); solve(kid)
@@ -1759,7 +1766,8 @@ local function wish(k, t, u, d, T)
   local hc = Act.handsCF(kid, 0.4)
   if k == 2 and u > 0.45 then local f = (u - 0.45) / 0.55; burst(CFrame.new(hc.Position), f, 0.7); star(P.Star, CFrame.new(hc.Position + V(0, 14 * f * f, 0)), 6)
   else star(P.Star, hc, 4) end
-  return OSCam.jump("A86", { sub = kid, size = "waist", yaw = 10 }, k, 2, u, d, T)
+  -- A87 full figure: the star rises 14 studs past his face, a waist shot had its points filling the lens (V2 pops 2750-52)
+  return OSCam.jump("A86", { sub = kid, size = k == 2 and "full" or "waist", yaw = 10 }, k, 2, u, d, T)
 end
 add("A86 I want my dad", "under", function(t, u, d, T) return wish(1, t, u, d, T) end)
 add("A87 to see again", "under", function(t, u, d, T) return wish(2, t + 1, u, d, T) end)
