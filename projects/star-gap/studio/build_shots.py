@@ -1,4 +1,4 @@
-"""Build projects/star-gap/studio/Shots.lua: The Well's rig/camera plumbing (Shots.lua up to the shot list) with Star Gap's
+﻿"""Build projects/star-gap/studio/Shots.lua: The Well's rig/camera plumbing (Shots.lua up to the shot list) with Star Gap's
 cast, props, moods and sets swapped in, plus library/camera/OSCam.lua, library/actions/R6Actions.lua, the shot list
 (v1_shots.lua) and the kit test's frame driver (library/test/build_kit_test.py DRIVER).
 usage: python projects/star-gap/studio/build_shots.py   then   scripts/roblox/studio_rec.py projects/star-gap/studio/Shots.lua <dir> --tiles"""
@@ -15,19 +15,22 @@ def sub(src, old, new):
     return src.replace(old, new)
 
 base = sub(base, "SS.WLMoods", "SS.SGMoods")
+# the morning variant of HOME: its sun (a SpotLight in the set, off) on only in homeday
+base = sub(base, "  Moods.apply(SETS[name].mood)\n", "  Moods.apply(SETS[name].mood)\n  local sun = workspace.SetHome:FindFirstChild(\"MorningSun\", true); if sun then sun.Enabled = SETS[name].morning == true end\n")
 base = sub(base, 'if A and A:GetAttribute("WL") then return end\n  if A then A.Name = "NB_Actors"; A.Parent = SS end -- Name Bell\'s cast: kept in ServerStorage\n  A = Instance.new("Folder"); A.Name = "Actors"; A:SetAttribute("WL", true)\n  for _, r in SS.WL_Cast:GetChildren()',
            'if A and A:GetAttribute("SG") then return end\n  if A then A:Destroy() end   -- another video\'s actors: rebuilt from its own cast folder when it needs them\n  A = Instance.new("Folder"); A.Name = "Actors"; A:SetAttribute("SG", true)\n  for _, r in SS.SG_Cast:GetChildren()')
 # props: Star Gap's own set (SG_Props) plus the comets, twinkles, blind eyes and the lens fill the driver needs
 a = base.index("local function ensureProps()"); b = base.index("local function ensureActors()")
 base = base[:a] + r'''local function ensureProps()
   P = workspace:FindFirstChild("ShotProps")
-  local PROPS_V = 2 -- bump when the prop set changes: an older set is rebuilt
+  local PROPS_V = 3 -- bump when the prop set changes: an older set is rebuilt
   if P and P:GetAttribute("SG") == PROPS_V then return end
   if P then P:Destroy() end
   P = Instance.new("Folder"); P.Name = "ShotProps"; P:SetAttribute("SG", PROPS_V)
   for _, n in { "Star", "Burst", "Net", "Broom", "Pony" } do SS.SG_Props[n]:Clone().Parent = P end
   local s2 = SS.SG_Props.Star:Clone(); s2.Name = "Star2"; s2.Parent = P
-  for _, n in { "Comet", "Comet2" } do   -- a falling star: bright head, a long fading tail along its path
+  local n2 = SS.SG_Props.Net:Clone(); n2.Name = "Net2"; n2.Parent = P
+  for _, n in { "Comet", "Comet2", "Comet3", "Comet4", "Comet5", "Comet6" } do   -- a falling star: bright head, a long fading tail along its path
     local m = Instance.new("Model"); m.Name = n
     local h = mk(m, "Head", V(1.4, 1.4, 1.4), CFrame.new(), Color3.fromRGB(255, 246, 210), Enum.Material.Neon, Enum.PartType.Ball); h.CastShadow = false
     local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 220, 150); l.Brightness = 4; l.Range = 30; l.Parent = h
@@ -42,6 +45,29 @@ base = base[:a] + r'''local function ensureProps()
   local be = Instance.new("Model"); be.Name = "BlindEyes"
   for k = 1, 2 do local e = mk(be, "Eye", V(0.13, 0.11, 0.02), CFrame.new(), Color3.fromRGB(176, 182, 192)); e.CastShadow = false end
   be.Parent = P
+  local du = Instance.new("Model"); du.Name = "Dust"   -- dust specks, smoke puffs, plaster bits (the shot sets size/colour)
+  for k = 1, 24 do local t = mk(du, "D", V(0.12, 0.12, 0.12), CFrame.new(), Color3.fromRGB(196, 186, 168), Enum.Material.SmoothPlastic, Enum.PartType.Ball); t.CastShadow = false end
+  du.Parent = P
+  local tr = Instance.new("Model"); tr.Name = "Trash"   -- what the rich drop through the Gap
+  mk(tr, "Peel", V(0.5, 0.12, 0.3), CFrame.new(), Color3.fromRGB(214, 186, 70), Enum.Material.SmoothPlastic)
+  mk(tr, "Bottle", V(1.0, 0.36, 0.36), CFrame.new(), Color3.fromRGB(70, 120, 80), Enum.Material.Glass, Enum.PartType.Cylinder)
+  mk(tr, "Toy", V(0.5, 0.5, 0.5), CFrame.new(), Color3.fromRGB(196, 56, 50), Enum.Material.SmoothPlastic)
+  for k = 1, 9 do mk(tr, "Junk", V(0.3 + 0.1 * (k % 4), 0.15, 0.4 + 0.1 * (k % 3)), CFrame.new(), ({ Color3.fromRGB(170, 150, 80), Color3.fromRGB(124, 96, 66), Color3.fromRGB(220, 214, 204), Color3.fromRGB(190, 150, 70) })[k % 4 + 1], Enum.Material.SmoothPlastic) end
+  for _, x in tr:GetChildren() do x.CastShadow = false end
+  tr.Parent = P
+  local la = Instance.new("Model"); la.Name = "Ladder"   -- Dad's lamp ladder: pivot at the foot, leaning on -Z
+  for _, x in { -0.7, 0.7 } do mk(la, "Rail", V(0.22, 9, 0.22), CFrame.new(x, 4.4, -0.8) * CFrame.Angles(math.rad(-10), 0, 0), Color3.fromRGB(120, 88, 56), Enum.Material.Wood) end
+  for k = 1, 8 do mk(la, "Rung", V(1.4, 0.16, 0.16), CFrame.new(0, k * 1.05, -0.8 + (k * 1.05 - 4.4) * math.tan(math.rad(10))), Color3.fromRGB(120, 88, 56), Enum.Material.Wood) end
+  la.WorldPivot = CFrame.new(); la.Parent = P
+  local bo = Instance.new("Model"); bo.Name = "Bolt"   -- a door bolt: plate on the wall (faces +X), bar slides along Z
+  mk(bo, "Plate", V(0.12, 0.9, 2.6), CFrame.new(), Color3.fromRGB(60, 56, 52), Enum.Material.Metal)
+  mk(bo, "Keeper", V(0.3, 0.5, 0.4), CFrame.new(0.15, 0, 0.9), Color3.fromRGB(60, 56, 52), Enum.Material.Metal)
+  mk(bo, "Bar", V(0.24, 0.24, 1.6), CFrame.new(0.18, 0, -0.5), Color3.fromRGB(150, 150, 146), Enum.Material.Metal)
+  bo.WorldPivot = CFrame.new(); bo.Parent = P
+  local ba = Instance.new("Model"); ba.Name = "Baby"   -- a swaddled baby in a blanket
+  mk(ba, "Blanket", V(1.0, 0.7, 1.5), CFrame.new(), Color3.fromRGB(200, 186, 150), Enum.Material.Fabric)
+  mk(ba, "Face", V(0.5, 0.5, 0.5), CFrame.new(0, 0.2, -0.6), Color3.fromRGB(234, 196, 160), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+  ba.WorldPivot = CFrame.new(); ba.Parent = P
   local fill = mk(P, "Fill", V(0.2, 0.2, 0.2), CFrame.new(), Color3.new(1, 1, 1)); fill.Transparency = 1; fill.CastShadow = false
   local fl = Instance.new("PointLight"); fl.Color = Color3.fromRGB(255, 228, 196); fl.Range = 16; fl.Shadows = false; fl.Parent = fill
   P.Parent = workspace
@@ -55,6 +81,9 @@ base = base[:a] + '''local SETS = {
   under = { mood = "under", y0 = 20, fill = 0.5 },
   reveal = { mood = "reveal", y0 = 20 },
   home = { mood = "home", y0 = 6, fill = 0.3 },
+  homeday = { mood = "home", y0 = 6, fill = 0.3, morning = true },
+  underday = { mood = "underday", y0 = 20, fill = 0.5 },
+  mayor = { mood = "mayor", floor = 31.4, fill = 0.4 },
 }
 ''' + base[b:]
 
@@ -63,7 +92,7 @@ DRIVER = re.search(r"DRIVER = r'''(.*?)'''", kit, re.S).group(1)
 cam, act = rd("library/camera/OSCam.lua"), rd("library/actions/R6Actions.lua")
 inline = lambda name, src: f"local {name} = (function()\n{src}\nend)()\n"
 here = os.path.dirname(os.path.abspath(__file__))
-shots = open(os.path.join(here, "v1_shots.lua"), encoding="utf-8-sig").read()
+shots = "".join(open(os.path.join(here, f), encoding="utf-8-sig").read() + "\n" for f in ("v1_shots.lua", "v2_shots.lua"))
 src = (base.replace("The Well Is Never Wrong", "Stars Fall On The Rich (built from The Well)", 1) + "\n" + inline("OSCam", cam) + inline("Act", act) +
        "\n---------------------------------------------------------------- shots\nlocal S = {}\n"
        "local function shot(t0, d, name, set, fn, emo) S[#S + 1] = { t0 = t0, d = d, name = name, set = set, fn = fn, emo = emo } end\n"

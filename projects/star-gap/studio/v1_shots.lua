@@ -1,11 +1,12 @@
--- Stars Fall On The Rich: V1 = shots A1-A13 (projects/star-gap/shots.md), cut on the word starts of words.json.
+﻿-- Stars Fall On The Rich: V1 = shots A1-A13 (projects/star-gap/shots.md), cut on the word starts of words.json.
 -- Places: Upper Town lawn top y 31.3 (U, x from 12000), Lower Town street y 0.4 under the deck (L, same x/z),
 -- HOME film set at x 13000 (HM: back wall z -9, window x 2..10, table (-3, -1)).
 local CUR = ""
 local function U(x, z) return Vector2.new(12000 + x, z) end
 local L = U
 local function HM(x, z) return Vector2.new(13000 + x, z) end
-local CUTS = { 0, 1.276, 1.836, 2.356, 2.884, 3.452, 4.548, 5.216, 6.128, 7.112, 7.8, 8.832, 10.192, 11.6 }
+-- A1-A13 cut by hand on the word starts; A14 on from cuts_from_words.py (the last shot holds 1.5 s after the voice)
+local CUTS = { 0, 1.276, 1.836, 2.356, 2.884, 3.452, 4.548, 5.216, 6.128, 7.112, 7.8, 8.832, 10.192, 11.288, 12.928, 14.24, 15.464, 18.208, 18.896, 19.608, 20.6, 21.544, 23.008, 23.728, 24.48, 25.304, 26.248, 27.032, 28.072, 29.248, 31.032, 31.712, 32.28, 33.408, 34.496, 35.304, 36.904, 37.528, 38.416, 39.04, 39.848, 40.704, 42.256, 42.736, 43.512, 45.192, 46.8, 47.248, 48.856, 49.32, 50.752, 51.216, 52.848, 53.816, 55.28, 56.232, 56.712, 58.056, 60.24, 61.592, 62.272, 63.568, 64.712, 66.136, 67.968, 69.8, 70.432, 71.096, 72.208, 73.312, 74.36, 75.184, 76.568, 77.24, 78.016, 78.832, 80.04, 80.936, 82.688, 83.296, 83.92, 85.336, 86.192, 87.88, 89.176, 90.368, 91.12, 92.008, 92.96, 94.352, 95.352, 97.016, 98.336, 98.86, 100.578, 102.312, 103.928, 106.029, 107.766, 108.877, 110.635, 113.887, 115.18, 118.029, 120.15, 122.635, 124.191, 125.019, 126.029, 127.37, 128.779, 130.243, 132.731, 134.443, 136.371, 138.287, 140.47 }
 local n = 0
 local function add(name, set, fn, emo) n += 1; shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, fn, emo) end
 local SC = { Kid = "scared" }
