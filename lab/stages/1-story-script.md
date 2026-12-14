@@ -1,6 +1,10 @@
 # Stage 1: story and script
 
-Ends with `script_yes` (zaiyh's words). It only reaches him at 10/10.
+zaiyh writes the script (2026-12-14). His handover is `script_yes` (quote his message). I never rewrite his story.
+I read it once against the rules below. Only for a real problem (over ~600 words, a clue never paid off, a
+line the voice can't say, a hole in the logic) I send him ONE short message with the line and a suggested fix,
+and keep building everything that doesn't depend on it. No problem found = go straight to the voice.
+The rules below are what I check his script against (and what I follow if he ever asks me to write one).
 
 ## The story
 - An Old Souls turnaround: a mystery, every clue planted early and paid off, a real shock that makes sense in plain

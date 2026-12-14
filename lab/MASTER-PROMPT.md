@@ -4,8 +4,10 @@ zaiyh pastes this file into a new Claude Code chat opened on the zaiyhsvault fol
 Decluttered 2026-12-14: the detail now lives in one short file per stage (`lab/stages/`). This page is the map.
 
 ```
-New video: [title or idea, or "give me titles"]. Voice-over: [attached / not yet].
+New video: [title]. Script, references, music and musts: attached.
 ```
+zaiyh writes the script and hands over everything at once (2026-12-14). I make the voice-over myself with the
+ElevenLabs connector; he is not needed for it.
 
 ## 1. The goal
 Old Souls is the standard for EVERYTHING: story, voice, sets, cast, animation, camera, light, picture, captions, sound.
@@ -26,7 +28,7 @@ AND it holds up next to his frames by eye. Take his techniques only, never his s
 Each yes from zaiyh hands me a batch. Inside it I work without asking:
 | His yes | The batch I then own, start to finish |
 |---|---|
-| `script_yes` + `voice_yes` | sets, look gate, cast, animation, and the shot plan on paper |
+| His handover (script = `script_yes`) | voice-over, sets, look gate, cast, animation, and the shot plan on paper |
 | `plan_yes` | cameras, first scene recorded and checked, V1 clip sent |
 | `v1_yes` | every other scene, all checks, reviewer, storyboard, V2 draft sent |
 | `v2_yes` | final recording, post, captions, mix, V3 sent |
@@ -46,8 +48,8 @@ Each stage ends with a gate in `projects/<video>/gates.json`. Fill a gate only w
 | # | Stage | File | Gate that ends it | Who says yes |
 |---|---|---|---|---|
 | 0 | Start: pull, read, ask for references | `stages/0-start.md` | (none) | |
-| 1 | Story and script | `stages/1-story-script.md` | `script_yes` | zaiyh |
-| 2 | Voice-over | `stages/2-voice.md` | `voice_yes` | zaiyh |
+| 1 | Story and script | `stages/1-story-script.md` | `script_yes` | zaiyh (he writes it) |
+| 2 | Voice-over | `stages/2-voice.md` | `voice_yes` | me: voice_check PASS (zaiyh handed it over) |
 | 3 | Sets and the look | `stages/3-sets-look.md` | `look_gate` | scripts (tune_check + look_check) |
 | 4 | Cast and animation | `stages/4-cast-animation.md` | (checked in V1) | |
 | 5 | Shot plan (on paper) | `stages/5-shot-plan.md` | `plan_yes` | zaiyh |
@@ -86,7 +88,7 @@ the video's Shots.lua.
 ## 5b. Time budget: about 6 hours of my work per ~2-minute video (zaiyh 2026-12-14: "1-2 days isn't gonna work")
 | Stage | Budget |
 |---|---|
-| Titles + script + voice (sent to zaiyh together) | 1 h |
+| Script read-through + voice-over (his script) | 0.5 h |
 | Sets + look gate | 1.5 h |
 | Cast, animation, shot plan | 1 h |
 | V1 first scene | 0.5 h |

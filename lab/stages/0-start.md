@@ -8,8 +8,8 @@
 3. Create `projects/<video>/gates.json`:
    `{"script_yes":"","voice_yes":"","plan_yes":"","v1_yes":"","storyboard_sent":"","reviewer_run":"","v2_yes":"","v3_yes":"","sent":{}}`
    (No look_gate key: it opens only when tune_check and look_check record PASSes in checks.json.)
-4. In ONE message, ask zaiyh for: references, music files, and anything that must be exact.
-   Every "must" he names goes into the checks from the first frame.
+4. zaiyh hands over everything at once: script, references, music files, and anything that must be exact.
+   If a piece is missing, ask for all missing pieces in ONE message. Every "must" goes into the checks from frame 1.
 
 ## Code to reuse (plumbing, NOT a style to copy)
 - `projects/well/studio`: SETS with exp/fill/lift, the EMO face table, per-shot EXPO, film-set walls that hide only
@@ -21,4 +21,4 @@
 ## Checklist
 - [ ] Pulled; nothing else rendering
 - [ ] gates.json created
-- [ ] Asked zaiyh for references, music, musts (one message)
+- [ ] Have his script, references, music, musts (missing pieces asked in one message)

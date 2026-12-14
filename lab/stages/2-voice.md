@@ -1,24 +1,25 @@
 # Stage 2: voice-over
 
-Ends with `voice_yes` (zaiyh's words).
-
-Speed (zaiyh 2026-12-14, 6-hour target): once the ElevenLabs connector works, I make the read myself right after the
-script reaches 10/10 (his locked voice and settings), and send script + timed voice to zaiyh TOGETHER for one yes
-(fills script_yes and voice_yes). Until then:
+I make it; zaiyh handed this stage over (2026-12-14: "eleven labs will be added also so you won't need me for that").
+`voice_yes` = voice_check PASS, written as "voice_check PASS <date>; zaiyh handed voice over 2026-12-14".
+He hears it first in V1. If he dislikes the voice there, that's a rejection: lessons.md first, then fix.
 
 ## Do
-1. zaiyh makes the ElevenLabs read and sends it. Put it in `audio/` (gitignored); commit words.json.
+1. Make the read with the ElevenLabs connector: the locked voice and settings from the last approved video
+   (Star Gap: "Adam - Dominant, Firm", in `projects/star-gap/notes.md`). Never pick a new voice without asking him.
+   If the connector isn't working, push-notify him and keep building sets meanwhile.
+   Put it in `audio/` (gitignored); commit words.json.
 2. Time it to ~205 wpm, the reveal slower:
    `slow_section.py raw.wav words_v1.json out.wav words.json <reveal from> <reveal to> 1.2 0.35 0.95 0.6`
    (scale the 1.2 for another raw pace). 265-270 wpm is too fast.
-3. Run `voice_check.py`. Send zaiyh the voice; he approves it.
+3. Run `voice_check.py` and listen-check the numbers below. No need to send it to zaiyh.
 
 From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3).
 
 ## Checklist
 - [ ] ~205 wpm overall, reveal ~163 wpm, median pause ~0.3 s
 - [ ] voice_check: no problems
-- [ ] zaiyh said yes
+- [ ] Locked voice + settings used (no new voice without asking)
 
 ## From past videos (lessons.md line refs)
 - Re-voicing part of a read: same voice and settings, splice with ~0.34 s pause, re-align the whole file, shift every later cue. (153)
