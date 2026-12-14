@@ -90,7 +90,7 @@ the video's Shots.lua.
 Pick the column for the length his script times to (words / 205 wpm). Between lengths, scale between the columns.
 | Stage | ~1 min | ~2 min |
 |---|---|---|
-| Script + title + voice-over | 0.5 h | 0.5 h |
+| Questions, script (2 passes) + title + voice-over | 0.5 h | 0.5 h |
 | Sets + look gate | 1-1.5 h | 1.5 h |
 | Cast, animation, shot plan | 0.75 h | 1 h |
 | V1 first scene | 0.5 h | 0.5 h |

@@ -84,13 +84,19 @@ it under "story changes" so he sees it.
   and taken names (`lab/story/title-script-style.md` section 8 and `lab/scores.csv` list what's taken).
 
 ## How to do it
-1. Read his idea and the Old Souls transcript. Plan first, briefly: his story in 3 sentences, the central question,
+0. Questions first (zaiyh 2026-12-14): read his idea and list every gap I would otherwise guess (who the twist is
+   about, the ending, the main character, tone, a must). Ask them ALL in ONE message, with my suggested answer for
+   each so he can just say "yes". One round only; anything still open after that, I decide by the rules.
+1. Read the Old Souls transcript. Plan first, briefly: his story in 3 sentences, the central question,
    the one twist + 2-3 fair-play clues, each clue's plant and payoff, the ending. Keep his musts.
 2. Write it. Save his idea as `projects/<video>/idea.txt` and the script as `projects/<video>/script.txt`.
 3. Run `.venv\Scripts\python.exe scripts/script_check.py projects/<video>/script.txt`.
    Use only: median/longest/short-sentence numbers, quoted lines, and the uniqueness lines.
    Ignore its "words" and "sentences" ranges: they come from the old 2-minute samples at 188 wpm; the length rule
    above wins.
+3b. Second pass (zaiyh 2026-12-14): treat the draft as "just okay". Rewrite it once more, harder: cut every line
+   that doesn't move/plant/pay, sharpen the hook, make dialogue sound like people, check nothing reads
+   machine-written. Then run script_check again.
 4. Score every gate out of 10 (be honest; fix the weakest, then rescore):
    hook pulls in the first 3 s · the central question is gripping · simple enough to tell in 3 sentences ·
    developments matter · clues planted and paid off · stakes rise · twist unexpected but logical · ending pays off the
