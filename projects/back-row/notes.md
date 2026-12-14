@@ -22,3 +22,11 @@ Decisions (zaiyh, 2026-12-14):
 - Voice (zaiyh's ElevenLabs file, Adam - Dominant, Firm): raw 162 wpm 2:38 -> slow_section 1.2/0.35, reveal 'I looked for Hana.'..'her turn.' (words 254-289) at 0.95/0.6 = 168 wpm; +0.5/0.8/0.5 s pauses after 'Death Note.' / before 'Every morning' / before 'Tomorrow'. Result 207 wpm, 2:04, voice_check PASS. audio/back-row/narration.wav (gitignored), words.json.
 - Redone with the locked C2 pitch (VOICE_PITCH_ST=3.5, set before slow_section): 124 -> 151 Hz (my autocorr measure), 207 wpm, 2:04, voice_check PASS. Listen copy: back-row_voice_C2_207wpm.mp3. Lesson: always set VOICE_PITCH_ST from the locked voice, even on zaiyh's own file.
 - Take 2 (zaiyh: 'Re do it I t clipped at the end'): new ElevenLabs file 16_13_32 (take 1 kept as audio/back-row/raw_take1.wav). Same chain (C2 3.5 st, slow_section 254-289, ending pauses) + 1.5 s silent tail after 'writing.'. 207 wpm, file 2:05.7, voice_check PASS. Listen copy back-row_voice_C2_take2.mp3.
+- Classroom refs (zaiyh 2026-12-14): ref/classroom_1_sunlit.jpg, ref/classroom_2_soft.jpg (anime style). Match:
+  pale blue-grey walls, one wall of big tall windows (left in ref 1, right in ref 2) with low warm sun raking in hard
+  beams across the floor; rows of single desks with pale wood tops + metal frames and orange/wood chairs on metal legs;
+  dark green chalkboard centered on the front wall, teacher's wooden desk in front; long fluorescent tube lights hung
+  from the ceiling; notice boards, a clock over the board, a bookshelf, a fan, a trash bin, a few papers on the floor;
+  glossy floor reflecting the window light. Ref 1's Chinese board text + flag: NOT copied (Japanese school): board
+  gets Japanese chalk writing, no flag. MC's seat = last row against the window wall, sakura tree outside it.
+  Light: warm golden morning/afternoon sun for most; colder and darker toward the twist/ending.
