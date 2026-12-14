@@ -45,3 +45,13 @@
   Someone will compare this video with Old Souls (reference videos/old-souls.mp4) side by side to close the quality gap.
 - Measured gap at the end: sharpness 0.71x Old Souls, brightness 0.70x, dark area 31% vs 18% (look_check, mid-frames).
   +0.4 EV test: brightness 0.87x, dark area 23%, sharpness 0.78x (renders/star-gap/lighting_before_after.jpg, not used).
+
+## Fix round (2026-12-14 afternoon): too dark, grainy, glitchy
+- Research: lab/star-gap-fix-research.md. Test sheets: renders/star-gap/fixtest_brightness_aim.jpg, fixtest_edges.jpg.
+- zaiyh picked "STRONG ON CHARACTER" (fill 5 studs in front of the subject, range 9, brightness >= 2) and 1x smoothing.
+- Grade: REC_GAIN=1.0 REC_GMID=1.0 (REC_BP=0.06 REC_GAMMA=0.3 as before); sets keep full ambient (build_shots.py).
+- PC: NVIDIA DSR 2.25x DL on, desktop 2880x1620, texture filtering High quality; Studio maximized -> viewport 2412x1185.
+  Capture is ~4 s a frame at this size (was 1.3 s): full video ~4.8 h at REC_SS=1.0.
+- Glitches: shot t0 snapped to the frame grid (build_shots.py), studio_rec.py settle() after a set change, laugh 2 Hz,
+  cut_scan.py checks every cut. Star burst attack (v1_shots.lua burst) waits for plan_yes (shot code lock).
+- Studio id changed after a restart: studio_rec.py reads REC_STUDIO (default the current id).

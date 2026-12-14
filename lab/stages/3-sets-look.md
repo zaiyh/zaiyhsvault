@@ -48,3 +48,7 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Effects sized for a phone; VFX bursts moderate; a light pillar never starts at a character's feet. (129, 723)
 - A story colour change must contrast with the outfit (a lavender sweater hid blue skin). (92)
 - Copyrighted references (game skins) become our own generic take, never copied. (565)
+- Full numbers, DSR steps and recorder settings: lab/lighting-reference.md.
+- Subject light (Star Gap 2026-12-14, zaiyh's pick "STRONG ON CHARACTER"): a strong fill 5 studs in front of the subject,
+  range 9, so faces read and the walls behind keep their mood. Never cut a set's ambient after its mood. Grade
+  REC_GAIN=1.0 REC_GMID=1.0 (0.815/1.206 halved the mids: every Studio brightening was capped, the old loop).

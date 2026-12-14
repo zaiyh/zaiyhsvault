@@ -8,7 +8,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
 
-STUDIO = "3d1b6c90-5281-44a0-945d-9d8aae713e1a"
+STUDIO = os.environ.get("REC_STUDIO", "95e92725-c9d3-4c12-9217-abc3d4712305")   # changes when Studio restarts: list_roblox_studios
 
 def push(s, path):
     src = open(path, encoding="utf-8-sig").read()  # PowerShell writes a BOM; Luau chokes on it
@@ -160,6 +160,18 @@ def _selfcheck():
         assert abs(my[row, ow // 2] - 645 / 2) < 2 and abs(mx[row, ow // 2] - k * 1452 - 726) < 2, (k, my[row, ow // 2], mx[row, ow // 2])
 _selfcheck()
 
+_set = [None]
+def settle(s, info):
+    """After a set/mood change Studio needs a few renders for time of day and clouds (Star Gap 650, 1310 popped one
+    frame in): capture and throw away until two captures in a row match, at most 10."""
+    m = re.search(r"set=(\S+)", str(info))
+    if not m or m.group(1) == _set[0]: return
+    _set[0], prev = m.group(1), None
+    for _ in range(10):
+        a = cv2.imdecode(np.frombuffer(s.capture(), np.uint8), cv2.IMREAD_GRAYSCALE).astype(np.float32).mean()
+        if prev is not None and abs(a - prev) < 0.5: return
+        prev = a
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("shots"); ap.add_argument("out")
@@ -189,6 +201,7 @@ def main():
             for tries in range(5):
                 try:
                     info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
+                    settle(s, info)
                     img = capture_tiled(s, *VP) if a.tiles else post(s.capture()); break
                 except Exception as e:
                     print("retry", i, str(e)[:200], flush=True); time.sleep(2)
@@ -196,7 +209,7 @@ def main():
                 sys.exit(f"frame {i} failed")
             if POLISH:
                 m = re.search(r"lift=([\d.]+)", str(info)); img = polish(img, lift=float(m.group(1)) if m else None)
-            img.save(dst, quality=92); done += 1
+            img.save(dst, quality=98, subsampling=0); done += 1   # q92 4:2:0 left 8x8 blocks (Star Gap research 2026-12-14)
             if a.sheet: thumbs.append((info, img.resize((270, 480))))
             if done % 30 == 0: print(f"{done} frames, {(time.time() - t0) / done:.2f} s/frame, at {info}", flush=True)
         if a.sheet and thumbs:

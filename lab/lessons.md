@@ -16,6 +16,18 @@ ALL his shots of that type, not one frame; the first line of a send says "looks 
 numbers; a test that misses gets fixed, not sent. Check: look_deep.py on the frames + a per-type framing measure
 against his shots. (stages 5, send-check)
 
+**2026-12-14 Star Gap final: too dark, grainy, glitchy (zaiyh: "you can't even see anything in most characters ...
+very grainy ... very glitchy").** What I did: shipped v3b with video_check FAIL (8 pops, 68 frozen frames, 18
+near-static shots), subjects at 0.20 luma vs Old Souls 0.35-0.37 (40% of frames the subject is too dark to see, Old
+Souls 16%), REC_SS=1.0 (no supersampling: stair-step edges on hair and hats), a phone copy of 1080p at 1.46 Mb/s (smears
+textures, blocks the darks) tagged full-range bt470bg. Then, comparing with Old Souls, I listed the darkness as one row
+in a table instead of the main fault. Pops at 650 and 1310 are the set's light/mood changing one frame INTO a shot; 2352
+is a camera snap. Rule: the subject must be visible: subject-box median luma >= 0.30 and <= 20% of frames under 0.15,
+measured on stills before recording; video_check FAIL blocks the send, no exceptions; record with supersampling;
+never 720p (zaiyh: "Nothing gets done at 720p"): send the full-quality 1080p file by Google Drive link, tagged
+bt709 tv range. When zaiyh says the video looks worse, lead with
+the biggest visible fault. Check: scratchpad dark_grain.py measures (to be built into look_check). (stages 3, 8)
+
 **2026-12-14 back-row voice:** zaiyh sent his own ElevenLabs file; I only timed it (no pitch). He: "You need to alter
 the voice also". Rule: a voice file from zaiyh gets the locked voice's full treatment too, VOICE_PITCH_ST included
 (Star Gap C2 = 3.5). Check: note the pitch (Hz before/after) in notes.md before logging voice_yes. (stage 2)

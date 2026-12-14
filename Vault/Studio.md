@@ -19,6 +19,7 @@ How a video gets made. Back to [[00 Start Here|Start Here]].
 - [[lab/story/story-rules|Story rules]], [[lab/story/script-rules|Script rules]], [[lab/story/titles-and-scripts|Titles and scripts]]
 - [[lab/old-souls-study|Old Souls study]], [[lab/story-old-souls|Story]], [[lab/world-old-souls|World]], [[lab/camera-old-souls|Camera]]
 - [[lab/roblox-studio-know-how|Roblox Studio know-how]]: rendering, animation, faces, light, camera maths, kits, traps
+- [[lab/lighting-reference|Lighting reference]]: the approved light (STRONG ON CHARACTER), all numbers, NVIDIA DSR steps, recorder/encode settings
 - [[lab/lessons|Lessons]]: history; its rules now live in the stage files
 - The "Fahhh" sound is for when something goes wrong for the hero or villain, with a surprised or scared face.
 

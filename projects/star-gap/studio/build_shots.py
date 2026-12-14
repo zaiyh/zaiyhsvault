@@ -102,6 +102,18 @@ src = (base.replace("The Well Is Never Wrong", "Stars Fall On The Rich (built fr
        "\n---------------------------------------------------------------- shots\nlocal S = {}\n"
        "local function shot(t0, d, name, set, fn, emo) S[#S + 1] = { t0 = t0, d = d, name = name, set = set, fn = fn, emo = emo } end\n"
        + shots + DRIVER)
+# 2026-12-14 fix round (lab/star-gap-fix-research.md), zaiyh picked "STRONG ON CHARACTER" on the test sheet:
+# shot starts on the frame grid, so the driver, M.cuts() and splices agree (53 of 96 cuts were one frame apart)
+src = sub(src, "local function shot(t0, d, name, set, fn, emo) S[#S + 1]", "local function shot(t0, d, name, set, fn, emo) t0 = math.floor(t0 * 30 + 0.5) / 30; S[#S + 1]")
+# sets keep their full ambient (the 0.55/0.7 cut made the subjects black)
+src = sub(src, "L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)", "L.Ambient = dim(L.Ambient, 1); L.OutdoorAmbient = dim(L.OutdoorAmbient, 1)")
+# a strong light 5 studs in front of the subject with a 9-stud reach: lights the people, stops before the walls behind
+src = sub(src, "P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.min(2.5, 0.4 * (focus or 6)) + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = (s.fill or SETS[s.set].fill) * 0.8",
+          "P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.max(0.5, (focus or 6) - 5) + cf.UpVector * 2.0 + cf.RightVector * 2.0); P.Fill.PointLight.Brightness = math.max(2.0, (s.fill or SETS[s.set].fill) * 4); P.Fill.PointLight.Range = 9")
+# the recorder waits for a new mood to settle (underday's clouds took 3-4 renders): it needs the set in the frame info
+src = sub(src, 'return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift', 'return string.format("%d %s %.2f set=%s", i, s.name, t, s.set) .. (SETS[s.set].lift')
+# laugh: mouth swapped at 4.5 Hz read as flicker on a waist shot
+src = sub(src, "math.sin((t + hash(r.Name)) * 2 * math.pi * 4.5)", "math.sin((t + hash(r.Name)) * 2 * math.pi * 2.0)")
 assert "]=====]" not in src
 open(os.path.join(here, "Shots.lua"), "w", encoding="utf-8").write(src)
 print("Shots.lua", src.count("\n"), "lines", len(re.findall(r"^add\(", shots, flags=re.M)), "shots")

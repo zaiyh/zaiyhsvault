@@ -244,7 +244,7 @@ end
 local function sing(r, T) mouth(r, (math.floor(T * 7.3) % 3 == 0) and 1 or 2) end  -- off-key singing: a loose open-shut
 local function laugh(r, t)
   clip(r, "breathing_idle", t)
-  local w = math.sin((t + hash(r.Name)) * 2 * math.pi * 4.5)
+  local w = math.sin((t + hash(r.Name)) * 2 * math.pi * 2.0)
   bend(r, -12 + 6 * w); head(r, 14 + 6 * w); arm(r, "L", 25 + 6 * w, 10); arm(r, "R", 15, 20)
   mouth(r, w > -0.3 and 2 or 1)
 end
@@ -383,7 +383,7 @@ local function useSet(name)
   FEST.Parent = SETS[name].fest and VIL or SS
   local L = Lighting
   local function dim(c, k) return Color3.new(c.R * k, c.G * k, c.B * k) end
-  L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)
+  L.Ambient = dim(L.Ambient, 1); L.OutdoorAmbient = dim(L.OutdoorAmbient, 1)
   L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1; L.GlobalShadows = true; L.ShadowSoftness = 0.12
   local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.08; bl.Threshold = 2.2; bl.Size = 16 end   -- QA round 6: 0.3 put an orange halo on Gran's white hair and arms; Old Souls barely blooms
   local cc = L:FindFirstChildOfClass("ColorCorrectionEffect")
@@ -724,7 +724,8 @@ local function placeFG(key, mv, o, fg)
 end
 local function fgOf(key) return tonumber((M.LOG[key] or ""):match("fg (%d+)")) or 0 end
 
--- handheld: a slow drift and a little shake, like his camera (never a static frame)
+-- handheld: a slow drift and a little shake, like his camera (never a static frame). Every move takes o.hand (amp, deg)
+-- to set it per shot; defaults unchanged. 2026-12-14 measured: his |roll| 0.45 deg/s; ours at the defaults 1.06.
 function M.handheld(cf, T, amp)
   amp = amp or 0.35
   return cf * CFrame.Angles(rad(math.noise(T * 0.9, 11) * amp), rad(math.noise(T * 0.9, 23) * amp), rad(math.noise(T * 0.6, 37) * amp * 0.6))
@@ -775,7 +776,7 @@ function M.push(key, o, u, d, T)
       r0 = 0, r1 = o.roll or 0, fov = fov }
   end, o.avoid, o)
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- JUMP-CUT PUSH: piece k of n of one setup, each piece a step closer (~22%) and pushing on its own (~10%).
@@ -802,7 +803,7 @@ function M.jump(key, o, k, n, u, d, T)
   local f0 = (1 - step) ^ (k - 1); local f1 = f0 * 0.9
   local function fu(f) return (1 - f) / (1 - dEnd) end
   local uu = lerp(fu(f0), fu(f1), M.ease(u))
-  return M.handheld(at(mv, uu), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
+  return M.handheld(at(mv, uu), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
 end
 
 -- TRAVEL WITH A WALKER: o = { a = Vector3, b = Vector3 (the walker's HRP at u = 0 and u = 1), scale,
@@ -822,7 +823,7 @@ function M.travel(key, o, u, d, T)
     return { p0 = feetA + dir * d0 * ds + lens, p1 = feetB + dir * d0 * ds * (1 - gain) + lens, l0 = feetA + aim, l1 = feetB + aim,
       r0 = 0, r1 = o.roll or 0, fov = fov, ease = function(x) return x end }   -- linear: the lens keeps the walker's pace
   end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85, 0.72, 0.6 }, heights = { 1, 1.25 } })
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.45), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.45), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- OVER THE SHOULDER: o = { speaker = rig, listener = rig, side = 1 (listener's right shoulder) | -1, back, off (sideways, 1.8; wider for a speaker shorter than the listener), fov }
@@ -842,7 +843,7 @@ function M.ots(key, o, u, d, T)
     local aim = sh + V(0, -0.15, 0)   -- the lens pushes 12% and slides outward 0.3 (his OTS pans ~0.2w)
     return { face = sh, faceDir = sp.Head.CFrame.LookVector, own = sp, p0 = p, p1 = p + (aim - p).Unit * 0.12 * (aim - p).Magnitude + right * side * 0.3 * s, l0 = aim, l1 = aim - V(0, 0.1, 0), fov = fov }
   end, avoid, { yaws = { 0, -1, 15, -15, 30, -30, 45, -45 }, dists = { 1, 1.25, 0.8 }, heights = { 1, 0.6, 1.3, 1.6 } })   -- lower for a short speaker, higher to clear a tall listener's shoulder
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- ESTABLISHING WIDE: o = { center = Vector3 (what the set is about, on the ground), yaw = world deg of the view
@@ -865,7 +866,7 @@ function M.wide(key, o, u, d, T)
       l0 = a - right * panW * 0.5, l1 = a + right * panW * 0.5, r0 = -(o.roll or 3) * 0.5, r1 = (o.roll or 3) * 0.5, fov = fov }
   end, o.avoid, { dists = { 1, 0.8, 0.65, 1.25 }, heights = { 1, 1.6, 2.4 } })
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 return M
@@ -1030,7 +1031,7 @@ end)()
 
 ---------------------------------------------------------------- shots
 local S = {}
-local function shot(t0, d, name, set, fn, emo) S[#S + 1] = { t0 = t0, d = d, name = name, set = set, fn = fn, emo = emo } end
+local function shot(t0, d, name, set, fn, emo) t0 = math.floor(t0 * 30 + 0.5) / 30; S[#S + 1] = { t0 = t0, d = d, name = name, set = set, fn = fn, emo = emo } end
 -- Stars Fall On The Rich: V1 = shots A1-A13 (projects/star-gap/shots.md), cut on the word starts of words.json.
 -- Places: Upper Town lawn top y 31.3 (U, x from 12000), Lower Town street y 0.4 under the deck (L, same x/z),
 -- HOME film set at x 13000 (HM: back wall z -9, window x 2..10, table (-3, -1)).
@@ -1966,7 +1967,7 @@ function M.frame(i)
   if SETS[s.set].fill then used[P.Fill] = true end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   frontFor(cf)
-  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.min(2.5, 0.4 * (focus or 6)) + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = (s.fill or SETS[s.set].fill) * 0.8; used[P.Fill] = true end
+  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.max(0.5, (focus or 6) - 5) + cf.UpVector * 2.0 + cf.RightVector * 2.0); P.Fill.PointLight.Brightness = math.max(2.0, (s.fill or SETS[s.set].fill) * 4); P.Fill.PointLight.Range = 9; used[P.Fill] = true end
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(vfov) / 2) * 9 / 16))
@@ -1975,7 +1976,23 @@ function M.frame(i)
   Lighting.ExposureCompensation = Moods.moods[SETS[s.set].mood].Exposure + (SETS[s.set].exp or 0) + (s.exp or 0) + 0.3
   local look = workspace:GetAttribute("LookVariant")   -- look tests (lab/old-souls-deep-look.md): same shots, another mood
   if look and LOOKS[look] and s.set ~= "home" then LOOKS[look](s, cf) end
-  return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")
+  return string.format("%d %s %.2f set=%s", i, s.name, t, s.set) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")
+end
+-- where each posed head lands in the 9:16 frame (% from the top, % from the left): the shot cookbook's face gate
+function M.faces(i)
+  M.frame(i)
+  local cf, tv = M.view.cf, math.tan(math.rad(M.view.vfov) / 2); local o = {}
+  for _, r in A:GetChildren() do
+    local h = used[r] and r:FindFirstChild("Head")
+    if h then
+      local p = cf:PointToObjectSpace(h.Position)
+      if p.Z < 0 then
+        local y, x = 0.5 - p.Y / -p.Z / (2 * tv), 0.5 + p.X / -p.Z / (2 * tv * 9 / 16)
+        if x > 0 and x < 1 and y > 0 and y < 1 then o[#o + 1] = string.format("%s %.1f %.1f", r.Name, y * 100, x * 100) end
+      end
+    end
+  end
+  return table.concat(o, ", ")
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(math.rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
 function M.finish() cam.CameraType = Enum.CameraType.Fixed; settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic end
