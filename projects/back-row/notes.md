@@ -19,3 +19,4 @@ Decisions (zaiyh, 2026-12-14):
   Remove its apple + logo-lettered notebook; keep its face/hair; adjust as needed. Outfit: class uniform by default
   (asked; suit if he says so). Check rig type on insert (R6 needed); if R15, carry its head/hair/face onto an R6.
 - Order: Star Gap keeps Studio; back-row's Studio work starts once Star Gap's heavy recordings are done.
+- Voice (zaiyh's ElevenLabs file, Adam - Dominant, Firm): raw 162 wpm 2:38 -> slow_section 1.2/0.35, reveal 'I looked for Hana.'..'her turn.' (words 254-289) at 0.95/0.6 = 168 wpm; +0.5/0.8/0.5 s pauses after 'Death Note.' / before 'Every morning' / before 'Tomorrow'. Result 207 wpm, 2:04, voice_check PASS. audio/back-row/narration.wav (gitignored), words.json.
