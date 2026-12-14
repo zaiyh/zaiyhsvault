@@ -344,7 +344,7 @@ local function useSet(name)
   FEST.Parent = SETS[name].fest and VIL or SS
   local L = Lighting
   local function dim(c, k) return Color3.new(c.R * k, c.G * k, c.B * k) end
-  L.Ambient = dim(L.Ambient, 0.55); L.OutdoorAmbient = dim(L.OutdoorAmbient, 0.7)
+  L.Ambient = dim(L.Ambient, 1); L.OutdoorAmbient = dim(L.OutdoorAmbient, 1)
   L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1; L.GlobalShadows = true; L.ShadowSoftness = 0.12
   local bl = L:FindFirstChildOfClass("BloomEffect"); if bl then bl.Enabled = true; bl.Intensity = 0.08; bl.Threshold = 2.2; bl.Size = 16 end   -- QA round 6: 0.3 put an orange halo on Gran's white hair and arms; Old Souls barely blooms
   local cc = L:FindFirstChildOfClass("ColorCorrectionEffect")
@@ -1135,7 +1135,7 @@ function M.frame(i)
   if SETS[s.set].fill then used[P.Fill] = true end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   frontFor(cf)
-  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.min(2.5, 0.4 * (focus or 6)) + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = (s.fill or SETS[s.set].fill) * 0.8; used[P.Fill] = true end
+  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.max(0.5, (focus or 6) - 5) + cf.UpVector * 2.0 + cf.RightVector * 2.0); P.Fill.PointLight.Brightness = math.max(2.0, (s.fill or SETS[s.set].fill) * 4); P.Fill.PointLight.Range = 9; used[P.Fill] = true end   -- lab/lighting-reference.md: STRONG ON CHARACTER
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(vfov) / 2) * 9 / 16))
