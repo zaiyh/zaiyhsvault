@@ -5,6 +5,14 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row cast: bodies wrong, too slow, getting worse (zaiyh: "The body sizing other than light looks
+wrong and this is taking way too much time ... Not impressed at all ... we are just making everything worse again").**
+What I did: patched the cast one complaint at a time (faces, skirt, shorts, hair, head scale), each a new lineup,
+over ~1.5 h, while the other characters stayed stock R6 blocks (torso 2.0 x 2.0 x 1.0) next to the slimmer Light
+model (1.83 x 2.0 x 0.89) he likes. What he wanted: one cast that matches, fast. Rule: build every character on the
+SAME body as the approved lead (clone his rig, swap face/hair/clothes), and fix the whole cast in one pass with one
+lineup, not one patch per message. Check: one full-cast lineup next to the approved lead before sending. (stage 4)
+
 **2026-12-14 Back Row cast: heads too big (zaiyh: "What's wrong with the characters heads they are so big").** What I
 found: (1) the Light model's head is 1.69 studs (0.92 of torso width; R6/Old Souls ~0.62); (2) the cast template
 NB_Cast.Me carried RestC0 attributes stamped at an old 0.75 scale, so Shots' resetJoints sank every head ~0.25 into
