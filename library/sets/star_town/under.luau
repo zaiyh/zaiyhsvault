@@ -34,7 +34,8 @@ local WARM, BULB, WIN = C(255, 206, 150), C(230, 120, 44), C(214, 120, 52)
 local stone, stoneDark, woodC, woodD = C(104, 112, 118), C(70, 76, 82), C(118, 84, 58), C(78, 56, 40)
 local ROOFS = { { C(118, 70, 56), M.ClayRoofTiles }, { C(134, 84, 62), M.ClayRoofTiles }, { C(96, 62, 52), M.ClayRoofTiles }, { C(104, 84, 64), M.WoodPlanks }, { C(84, 86, 90), M.Slate }, { C(120, 100, 80), M.WoodPlanks } }
 local CLOTH = { C(176, 72, 64), C(70, 96, 150), C(214, 204, 180), C(196, 160, 70), C(92, 130, 96), C(150, 110, 150) }
-local PLASTER = { C(150, 168, 170), C(178, 170, 150), C(140, 150, 164), C(170, 150, 136), C(132, 156, 146), C(160, 160, 168) }
+local PLASTER = { C(110, 116, 110), C(128, 118, 100), C(102, 106, 112), C(120, 104, 90), C(98, 110, 100), C(116, 110, 106) }
+local CHAR, SOOT, GRIME = C(42, 38, 36), C(28, 26, 26), C(70, 66, 58)
 local rng = Random.new(7)
 
 ---------------------------------------------------------------- ground
@@ -60,6 +61,24 @@ local function dress(m, xf, z, w, h, side, dz, o)
   local pz = z + w / 2 - 1
   cylY("Drainpipe", 0.35, h - 1, at(fx + out * 0.2, (h - 1) / 2 + 0.5, pz), C(70, 74, 78), M.CorrodedMetal).Parent = m
   wb("DrainShoe", V(0.6, 0.3, 0.6), at(fx + out * 0.35, 0.65, pz), C(70, 74, 78), M.CorrodedMetal, nil, m)
+  -- dirt: a grime band at the base and rain streaks down from the cornice and the sills
+  wb("GrimeBand", V(0.08, 3.2, w), at(fx - side * 0.03, 2.4, z), o.burned and SOOT or GRIME, M.Slate, nil, m).Transparency = 0.15
+  wb("DampMoss", V(0.1, 0.9, w * 0.7), at(fx + out * 0.01, 1.4, z + rng:NextNumber(-w * 0.15, w * 0.15)), C(56, 74, 46), M.Grass, nil, m)
+  for i = 1, rng:NextInteger(4, 7) do
+    local sl = rng:NextNumber(2, h * 0.6)
+    local st = wb("Streak", V(0.06, sl, rng:NextNumber(0.5, 1.2)), at(fx + out * 0.02, h - sl / 2, z + rng:NextNumber(-w / 2 + 0.5, w / 2 - 0.5)), o.burned and SOOT or GRIME, M.Slate, nil, m); st.Transparency = 0.2
+  end
+  -- cracks: thin zigzags
+  for i = 1, rng:NextInteger(1, 3) do
+    local cy, cz = rng:NextNumber(2, h - 2), z + rng:NextNumber(-w / 2 + 1, w / 2 - 1)
+    for k = 0, 3 do wb("Crack", V(0.06, 1.5, 0.14), at(fx + out * 0.03, cy - k * 1.1, cz + (k % 2) * 0.35) * CFrame.Angles((k % 2 == 0) and rad(18) or rad(-18), 0, 0), SOOT, M.Slate, nil, m) end
+  end
+  -- plaster fallen off down to the laths
+  if rng:NextNumber() < 0.45 then
+    local hz, hy = z + rng:NextNumber(-w / 2 + 1.5, w / 2 - 1.5), rng:NextNumber(2, h - 3)
+    wb("PlasterHole", V(0.08, rng:NextNumber(1.2, 2.4), rng:NextNumber(1.4, 2.8)), at(fx + out * 0.02, hy, hz), C(96, 76, 58), M.WoodPlanks, nil, m)
+    for k = 1, 3 do wb("PlasterChunk", V(rng:NextNumber(0.3, 0.6), 0.25, rng:NextNumber(0.3, 0.6)), at(xf + out * rng:NextNumber(0.6, 1.4), 0.62, hz + rng:NextNumber(-1, 1)) * CFrame.Angles(0, rng:NextNumber(0, 3), rng:NextNumber(-0.3, 0.3)), C(160, 156, 146), M.Plaster, nil, m) end
+  end
   -- crumbling plaster: bare brick patches
   for i = 1, rng:NextInteger(1, 3) do
     wb("BrickPatch", V(0.1, rng:NextNumber(0.8, 2), rng:NextNumber(1, 2.4)), at(fx, rng:NextNumber(1.5, h - 2), z + rng:NextNumber(-w / 2 + 1.5, w / 2 - 1.5)), C(132, 82, 64), M.Brick, nil, m)
@@ -93,6 +112,9 @@ local function dress(m, xf, z, w, h, side, dz, o)
       wb("CartHandle", V(0.15, 0.15, 2.6), at(xf + out * 2.0, 1.4, s + 2.6), woodD, M.Wood, nil, m)
     end
   end
+  -- rubble and a fallen plank
+  for i = 1, rng:NextInteger(2, 5) do wb("Rubble", V(rng:NextNumber(0.4, 0.9), rng:NextNumber(0.3, 0.6), rng:NextNumber(0.4, 0.9)), at(xf + out * rng:NextNumber(0.6, 2.2), 0.65, z + rng:NextNumber(-w / 2, w / 2)) * CFrame.Angles(rng:NextNumber(0, 1), rng:NextNumber(0, 3), rng:NextNumber(0, 1)), ({ C(120, 112, 104), C(132, 82, 64), C(96, 92, 88) })[rng:NextInteger(1, 3)], M.Slate, nil, m) end
+  if rng:NextNumber() < 0.4 then wb("FallenPlank", V(0.2, 0.4, rng:NextNumber(2.5, 4)), at(xf + out * 0.6, 1.4, z + rng:NextNumber(-w / 3, w / 3)) * CFrame.Angles(rad(rng:NextNumber(40, 65)), 0, 0), woodC:Lerp(GRIME, 0.3), M.WoodPlanks, nil, m) end
   -- litter in the gutter
   for i = 1, rng:NextInteger(1, 3) do wb("Litter", V(rng:NextNumber(0.3, 0.7), 0.06, rng:NextNumber(0.3, 0.6)), at(xf + out * rng:NextNumber(1.6, 2.4), 0.55, z + rng:NextNumber(-w / 2, w / 2)) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), ({ C(200, 190, 170), C(120, 100, 80), C(90, 110, 90) })[rng:NextInteger(1, 3)], M.Fabric, nil, m) end
 end
@@ -103,7 +125,13 @@ local function house(name, xf, z, w, d, h, side, col, o)
   o = o or {}
   local m = Instance.new("Model"); m.Name = name; m.Parent = chunk
   local cx = xf + side * d / 2
-  P("Body", V(d, h, w), at(cx, h / 2, z), col, M.Plaster, nil, m)
+  if o.burned then col = col:Lerp(CHAR, 0.75); o.roof = false end
+  P("Body", V(d, h, w), at(cx, h / 2, z), col, o.burned and M.Slate or M.Plaster, nil, m)
+  if o.burned then
+    P("BurntTop", V(d - 1, 0.4, w - 1), at(cx, h + 0.1, z), SOOT, M.Slate, nil, m)
+    for k = 1, 4 do P("CharredBeam", V(0.45, rng:NextNumber(3, 6), 0.45), at(cx + rng:NextNumber(-d / 3, d / 3), h + 1.5, z + rng:NextNumber(-w / 3, w / 3)) * CFrame.Angles(rng:NextNumber(-0.6, 0.6), 0, rng:NextNumber(-0.6, 0.6)), SOOT, M.Wood, nil, m) end
+    for k = 1, 8 do P("Ash", V(rng:NextNumber(0.5, 1.2), 0.3, rng:NextNumber(0.5, 1.2)), at(xf - side * rng:NextNumber(0.6, 2), 0.6, z + rng:NextNumber(-w / 2, w / 2)) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), ({ SOOT, CHAR, C(70, 60, 54) })[rng:NextInteger(1, 3)], M.Slate, nil, m) end
+  end
   P("Base", V(d + 0.3, 1.2, w + 0.3), at(cx, 0.6, z), stoneDark, M.Slate, nil, m)
   P("Cornice", V(d + 0.6, 0.6, w + 0.6), at(cx, h + 0.3, z), woodD, M.Wood, nil, m)
   local fx = xf - side * 0.1
@@ -113,7 +141,7 @@ local function house(name, xf, z, w, d, h, side, col, o)
   P("DoorFrame", V(0.4, 7, 4), at(fx, 3.5, dz), woodC, M.Wood, nil, m).CanQuery = true
   P("Step", V(1.4, 0.4, 4), at(xf - side * 0.6, 0.6, dz), stone, M.Slate, nil, m)
   -- door lantern (the small warm lights near the actors)
-  if not o.dark then
+  if not o.dark and not o.burned and rng:NextNumber() < 0.75 then
     local lx = xf - side * 0.6
     P("Bracket", V(0.9, 0.15, 0.15), at(xf - side * 0.4, 7.6, dz + 2.4), woodD, M.Metal, nil, m)
     local box = P("LanternBox", V(0.6, 0.9, 0.6), at(lx, 7.1, dz + 2.4), C(40, 38, 36), M.Metal, nil, m)
@@ -124,16 +152,31 @@ local function house(name, xf, z, w, d, h, side, col, o)
   for _, wy in { 4.2, h - 4.6 } do
     for _, wz in { z + w * 0.18, z + w * 0.38 } do
       if math.abs(wz - dz) > 2.6 and wy < h - 2 then
-        local pane = P("Window", V(0.2, 2.6, 2.0), at(fx - side * 0.12, wy, wz), (o.dark or (rng:NextNumber() < 0.25)) and C(34, 40, 46) or WIN, (o.dark and M.SmoothPlastic) or M.Neon, nil, m)
+        local ws = rng:NextNumber()
+        local boarded = o.dark or (not o.burned and ws < 0.18)
+        local smashed = o.burned or (not boarded and ws < 0.33)
+        local lit = not boarded and not smashed and ws > 0.6
+        local pane = P("Window", V(0.2, 2.6, 2.0), at(fx - side * 0.12, wy, wz), lit and WIN or (o.burned and SOOT or C(30, 34, 38)), lit and M.Neon or M.SmoothPlastic, nil, m)
         pane.CanQuery = false
+        if smashed then -- glass shards left in the corners
+          for _, c in { { 1, 1 }, { -1, 1 }, { 1, -1 } } do
+            local sh = P("Shard", V(0.08, rng:NextNumber(0.5, 1), rng:NextNumber(0.4, 0.8)), at(fx - side * 0.2, wy + c[2] * 0.9, wz + c[1] * 0.7) * CFrame.Angles(rad(rng:NextNumber(-40, 40)), 0, 0), C(150, 170, 176), M.Glass, nil, m)
+            sh.Transparency = 0.4; sh.CanQuery = false
+          end
+          if o.burned then P("SootPlume", V(0.08, 3, 2.6), at(fx - side * 0.16, wy + 2.6, wz), SOOT, M.Slate, nil, m).CanQuery = false end
+        end
+        if boarded and not o.dark then
+          for _, a in { 35, -35, 0 } do P("Board", V(0.2, 0.45, 3), at(fx - side * 0.25, wy + (a == 0 and 0.6 or 0), wz) * CFrame.Angles(rad(a), 0, 0), C(rng:NextInteger(100, 130), 88, 64), M.WoodPlanks, nil, m).CanQuery = false end
+        end
         P("WinFrame", V(0.3, 3.0, 2.4), at(fx + side * 0.1, wy, wz), woodD, M.Wood, nil, m)
-        if not o.dark then
+        if not o.dark and not o.burned and not boarded then
           local sc = SHUT[rng:NextInteger(1, #SHUT)]
           for _, k in { -1, 1 } do
             -- the two windows sit 0.2w apart: on narrow houses a shutter between them would cover the other window
             local first = wz < z + w * 0.28
             if w * 0.2 < 4.6 and ((first and k == 1) or (not first and k == -1)) then continue end
-            local broken = rng:NextNumber() < 0.12
+            if rng:NextNumber() < 0.2 then continue end -- shutter gone
+            local broken = rng:NextNumber() < 0.35
             local sh = P("Shutter", V(0.12, 2.8, 1.05), at(fx - side * 0.3, wy - (broken and 0.35 or 0), wz + k * 1.75) * CFrame.Angles(broken and rad(12) or 0, k * side * rad(6), 0), sc, M.WoodPlanks, nil, m); sh.CanQuery = false
             P("ShutterSlat", V(0.13, 0.12, 0.9), sh.CFrame * CF(0, 0.5, 0), sc:Lerp(C(0, 0, 0), 0.25), M.Wood, nil, m).CanQuery = false
             P("ShutterSlat", V(0.13, 0.12, 0.9), sh.CFrame * CF(0, -0.5, 0), sc:Lerp(C(0, 0, 0), 0.25), M.Wood, nil, m).CanQuery = false
@@ -143,9 +186,9 @@ local function house(name, xf, z, w, d, h, side, col, o)
         if o.dark then
           P("Board", V(0.2, 0.5, 3.2), at(fx - side * 0.25, wy, wz) * CFrame.Angles(rad(35), 0, 0), C(120, 96, 70), M.WoodPlanks, nil, m)
           P("Board", V(0.2, 0.5, 3.2), at(fx - side * 0.25, wy, wz) * CFrame.Angles(rad(-35), 0, 0), C(112, 90, 66), M.WoodPlanks, nil, m)
-        elseif rng:NextNumber() < 0.5 then
+        elseif not o.burned and rng:NextNumber() < 0.18 then
           P("FlowerBox", V(0.8, 0.6, 2.2), at(fx - side * 0.45, wy - 1.95, wz), C(96, 70, 50), M.Wood, nil, m)
-          for k = -1, 1 do P("Flower", V(0.4, 0.4, 0.4), at(fx - side * 0.45, wy - 1.45, wz + k * 0.7), ({ C(176, 92, 84), C(196, 170, 96), C(120, 150, 110) })[k + 2], M.Fabric, Enum.PartType.Ball, m) end
+          for k = -1, 1 do P("Flower", V(0.4, 0.4, 0.4), at(fx - side * 0.45, wy - 1.45, wz + k * 0.7), ({ C(176, 92, 84), C(196, 170, 96), C(120, 150, 110) })[k + 2]:Lerp(C(110, 90, 60), 0.6), M.Fabric, Enum.PartType.Ball, m) end
         end
       end
     end
@@ -156,13 +199,19 @@ local function house(name, xf, z, w, d, h, side, col, o)
     local sl = half / math.cos(a)
     for _, s in { -1, 1 } do
       local rc = ROOFS[rng:NextInteger(1, #ROOFS)]
-      local rf = P("Roof", V(sl, 0.7, w + 1.2), at(cx + s * half / 2, h + 0.6 + math.tan(a) * half / 2, z) * CFrame.Angles(0, 0, -s * a), rc[1], rc[2], nil, m)
+      local sag = (rng:NextNumber() < 0.25) and rad(rng:NextNumber(3, 7)) or 0
+      local rf = P("Roof", V(sl, 0.7, w + 1.2), at(cx + s * half / 2, h + 0.6 + math.tan(a) * half / 2, z) * CFrame.Angles(0, 0, -s * (a - sag)) * CFrame.Angles(rng:NextNumber(-0.03, 0.03), 0, 0), rc[1], rc[2], nil, m)
+      if rng:NextNumber() < 0.35 then -- a hole: dark gap and snapped rafters sticking up
+        local hz = rng:NextNumber(-w / 4, w / 4)
+        P("RoofHole", V(rng:NextNumber(1.4, 2.4), 0.75, rng:NextNumber(1.6, 3)), rf.CFrame * CF(0, 0.05, hz), SOOT, M.Slate, nil, m)
+        for k = -1, 1, 2 do P("Rafter", V(0.25, 0.25, 2.2), rf.CFrame * CF(k * 0.5, 0.5, hz) * CFrame.Angles(rad(rng:NextNumber(15, 40)), 0, 0), woodD, M.Wood, nil, m) end
+      end
       -- patched and mended: the poor fix their roofs with whatever they have
       if rng:NextNumber() < 0.45 then P("Patch", V(rng:NextNumber(1.5, 3), 0.2, rng:NextNumber(1.5, 3.5)), rf.CFrame * CFrame.new(rng:NextNumber(-1.5, 1.5), 0.4, rng:NextNumber(-w / 3, w / 3)), ({ C(110, 92, 70), C(90, 90, 92), C(126, 104, 74) })[rng:NextInteger(1, 3)], ({ M.WoodPlanks, M.CorrodedMetal, M.Wood })[rng:NextInteger(1, 3)], nil, m) end
     end
-    P("Chimney", V(1.6, 4, 1.6), at(cx + d * 0.2, h + 3.4, z + w * 0.25), C(110, 100, 94), M.Brick, nil, m)
-    P("ChimneyPot", V(0.7, 0.8, 0.7), at(cx + d * 0.2, h + 5.8, z + w * 0.25), C(96, 70, 56), M.Brick, nil, m)
-  elseif not o.dark then
+    P("Chimney", V(1.6, 4, 1.6), at(cx + d * 0.2, h + 3.4, z + w * 0.25) * CFrame.Angles(rng:NextNumber(-0.06, 0.06), 0, rng:NextNumber(-0.06, 0.06)), C(110, 100, 94), M.Brick, nil, m)
+    if rng:NextNumber() < 0.7 then P("ChimneyPot", V(0.7, 0.8, 0.7), at(cx + d * 0.2, h + 5.8, z + w * 0.25), C(96, 70, 56), M.Brick, nil, m) end
+  elseif not o.dark and not o.burned then
     -- flat roofs are where the poor live too: water barrels, crates, washing, pots, a tarp lean-to
     local ry = h + 0.6
     if rng:NextNumber() < 0.7 then cylY("RoofBarrel", 1.8, 2.4, at(cx + rng:NextNumber(-d / 3, d / 3), ry + 1.2, z + rng:NextNumber(-w / 3, w / 3)), C(92, 64, 44), M.Wood, m) end
@@ -205,6 +254,7 @@ for i, p in plots do
   local h = rng:NextInteger(13, 19)
   local o = {}
   if p.side < 0 and math.abs(p.z - 40) < 7 then o.sign = "BAKERY"; o.bakery = true end
+  if not o.bakery and math.abs(p.z) > 34 and rng:NextNumber() < 0.13 then o.burned = true end
   if p.side > 0 and math.abs(p.z + 46) < 7 then o.sign = "LAMP OIL" end
   if p.side < 0 and math.abs(p.z + 70) < 7 then o.sign = "MENDING" end
   local hm = house(o.bakery and "Bakery" or ("House" .. i), p.side * 12.8, p.z, p.w, 16, h, p.side, PLASTER[rng:NextInteger(1, #PLASTER)], o)
@@ -230,7 +280,7 @@ for _, s in { -1, 1 } do
     while z < 180 do
       local w = rng:NextInteger(11, 16)
       for _, f in { -1, 1 } do
-        house("Sprawl", sx + f * 7.5, z + w / 2, w, 12, rng:NextInteger(9, 14), f, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true })
+        house("Sprawl", sx + f * 7.5, z + w / 2, w, 12, rng:NextInteger(9, 14), f, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true, burned = rng:NextNumber() < 0.07 })
       end
       if rng:NextNumber() < 0.45 then
         local ly = rng:NextNumber(7.5, 9)
@@ -296,6 +346,15 @@ for z = -190, 190, 7 do
   if rng:NextNumber() < 0.5 and math.abs(z) > 26 then
     local pw = rng:NextNumber(1.5, 4)
     local pd = P("Puddle", V(pw, 0.05, pw * rng:NextNumber(0.5, 1)), at(rng:NextNumber(-8, 8), 0.43, z) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), C(84, 92, 96), M.SmoothPlastic); pd.Reflectance = 0.35; pd.Transparency = 0.35; pd.CanQuery = false
+  end
+end
+for i = 1, 90 do
+  local x, z = rng:NextNumber(-9, 9), rng:NextNumber(-195, 195)
+  if math.abs(z) > 24 then
+    local r = rng:NextNumber()
+    if r < 0.35 then local ph = P("Pothole", V(rng:NextNumber(1, 2.4), 0.06, rng:NextNumber(0.8, 2)), at(x, 0.42, z) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), C(46, 44, 42), M.Ground); ph.CanQuery = false
+    elseif r < 0.7 then for k = 1, 3 do wb("Weed", V(0.3, rng:NextNumber(0.3, 0.7), 0.3), at(x + rng:NextNumber(-0.4, 0.4), 0.55, z + rng:NextNumber(-0.4, 0.4)), C(70, 96, 50), M.Grass, Enum.PartType.Ball) end
+    else for k = 1, 3 do wb("LooseCobble", V(0.6, 0.3, 0.5), at(x + rng:NextNumber(-0.6, 0.6), 0.5, z + rng:NextNumber(-0.6, 0.6)) * CFrame.Angles(rng:NextNumber(0, 0.5), rng:NextNumber(0, 3), 0), C(96, 94, 90), M.Cobblestone) end end
   end
 end
 for z = -186, 186, 9 do
@@ -377,11 +436,14 @@ flush()
 ---------------------------------------------------------------- street lamps and string lights (the small lights)
 newChunk("Lights")
 local function streetLamp(x, z)
-  P("LampPost", V(0.45, 9, 0.45), at(x, 4.5, z), C(36, 38, 40), M.Metal)
-  P("LampArm", V(0.3, 0.3, 1.6), at(x, 9, z), C(36, 38, 40), M.Metal)
-  P("LampHood", V(1.2, 0.4, 1.2), at(x, 9.2, z), C(36, 38, 40), M.Metal)
-  local g = P("LampGlass", V(0.8, 1.0, 0.8), at(x, 8.5, z), BULB, M.Neon); g.CanQuery = false
-  lamp(g, WARM, 1.3, 11)
+  local bent = rng:NextNumber() < 0.2 and CFrame.Angles(rad(rng:NextNumber(-9, 9)), 0, rad(rng:NextNumber(-9, 9))) or CFrame.identity
+  local base = at(x, 0, z) * bent
+  P("LampPost", V(0.45, 9, 0.45), base * CF(0, 4.5, 0), C(36, 38, 40), M.CorrodedMetal)
+  P("LampArm", V(0.3, 0.3, 1.6), base * CF(0, 9, 0), C(36, 38, 40), M.CorrodedMetal)
+  P("LampHood", V(1.2, 0.4, 1.2), base * CF(0, 9.2, 0), C(36, 38, 40), M.CorrodedMetal)
+  local dead = rng:NextNumber() < 0.3
+  local g = P("LampGlass", V(0.8, 1.0, 0.8), base * CF(0, 8.5, 0), dead and C(40, 40, 38) or BULB, dead and M.Glass or M.Neon); g.CanQuery = false
+  if not dead then lamp(g, WARM, 1.3, 11) end
 end
 for z = -186, 186, 24 do if math.abs(z) > 24 then streetLamp(-10.0, z); streetLamp(10.0, z + 12) end end
 for _, s in { { -16, -16 }, { 16, 16 }, { -16, 16 }, { 16, -16 } } do streetLamp(s[1], s[2]) end
@@ -398,7 +460,8 @@ local function stringRun(a, b, sag, step)
     end
     if i > 0 and i < k then
       local col = (i % 5 == 0) and C(255, 170, 120) or BULB
-      local bl = P("Bulb", V(0.35, 0.35, 0.35), CF(p - V(0, 0.22, 0)), col, M.Neon, Enum.PartType.Ball); bl.CanQuery = false; bl.CastShadow = false
+      local dead = rng:NextNumber() < 0.25 and i ~= math.floor(k / 2)
+      local bl = P("Bulb", V(0.35, 0.35, 0.35), CF(p - V(0, 0.22, 0)), dead and C(54, 48, 40) or col, dead and M.Glass or M.Neon, Enum.PartType.Ball); bl.CanQuery = false; bl.CastShadow = false
       if i == math.floor(k / 2) then light(bl, WARM, 0.5, 9) end
     end
     prev = p
@@ -417,10 +480,23 @@ local function barrel(x, z, s) s = s or 1; cylY("Barrel", 1.8 * s, 2.4 * s, at(x
 local function crate(x, z, s, a) s = s or 1; P("Crate", V(2 * s, 2 * s, 2 * s), at(x, s + 0.4, z) * CFrame.Angles(0, rad(a or 0), 0), C(150, 112, 72), M.WoodPlanks) end
 barrel(-19, -9); barrel(-19.6, -7, 0.85); crate(-18.5, 9, 1, 12); crate(-18.8, 11, 0.8, -8); crate(19, -12, 1.1, 20); barrel(19, 10)
 -- trash fallen through the Gap: peels, bottles, broken things, a heap near the circle's edge
-for i = 1, 28 do
-  local a, r = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(1.5, 5.5)
-  local col = ({ C(196, 170, 70), C(70, 110, 80), C(150, 140, 130), C(120, 70, 50), C(90, 120, 150) })[rng:NextInteger(1, 5)]
-  P("Trash", V(rng:NextNumber(0.3, 0.9), rng:NextNumber(0.15, 0.4), rng:NextNumber(0.3, 0.9)), at(math.cos(a) * r - 2, 0.6, math.sin(a) * r + 3) * CFrame.Angles(0, a, rng:NextNumber(-0.3, 0.3)), col, M.SmoothPlastic)
+-- (a real heap, not confetti: the rich throw their broken things down the Gap)
+local HX, HZ = -2, 3
+P("HeapMound", V(7, 1.6, 5.5), at(HX, 0.3, HZ), C(78, 72, 64), M.Ground, Enum.PartType.Ball)
+for i = 1, 60 do
+  local a, r = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(0, 3.6) ^ 1.1
+  local x, z = HX + math.cos(a) * r * 1.2, HZ + math.sin(a) * r
+  local y = 0.6 + math.max(0, 1.1 - r * 0.3)
+  local k = rng:NextNumber()
+  local spin = CFrame.Angles(rng:NextNumber(-0.8, 0.8), rng:NextNumber(0, 6.28), rng:NextNumber(-0.8, 0.8))
+  if k < 0.2 then P("BrokenCrate", V(rng:NextNumber(0.6, 1.2), 0.15, rng:NextNumber(0.8, 1.4)), at(x, y, z) * spin, C(124, 96, 66), M.WoodPlanks)
+  elseif k < 0.35 then local b = cylY("Bottle", 0.3, 0.8, at(x, y, z) * spin, ({ C(60, 110, 70), C(110, 70, 40), C(170, 190, 196) })[rng:NextInteger(1, 3)], M.Glass); b.Transparency = 0.3
+  elseif k < 0.5 then P("Rag", V(rng:NextNumber(0.8, 1.6), 0.08, rng:NextNumber(0.6, 1.2)), at(x, y, z) * spin, ({ C(120, 60, 56), C(70, 80, 100), C(150, 140, 120) })[rng:NextInteger(1, 3)]:Lerp(GRIME, 0.4), M.Fabric)
+  elseif k < 0.62 then P("Peel", V(0.4, 0.1, 0.25), at(x, y, z) * spin, C(170, 150, 70):Lerp(C(90, 70, 40), rng:NextNumber(0, 0.6)), M.SmoothPlastic)
+  elseif k < 0.72 then P("PlateShard", V(0.5, 0.06, 0.4), at(x, y, z) * spin, C(220, 214, 204), M.Marble) -- rich china, broken
+  elseif k < 0.8 then P("ChairLeg", V(0.18, 1.6, 0.18), at(x, y, z) * spin, C(150, 110, 60), M.Wood)
+  elseif k < 0.88 then P("GiltScrap", V(0.5, 0.1, 0.3), at(x, y, z) * spin, C(190, 150, 70), M.Foil) -- even the rubbish up there had gold on it
+  else P("Sack", V(1.1, 0.9, 0.8), at(x, y, z) * spin, C(130, 116, 90), M.Fabric, Enum.PartType.Ball) end
 end
 local bin = cylY("Bin", 2, 2.6, at(7.5, 1.7, 6.5), C(70, 84, 86), M.Metal)
 local post = P("GapSignPost", V(0.3, 6, 0.3), at(7.6, 3.4, -7.6), C(50, 46, 42), M.Wood)
