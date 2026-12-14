@@ -1,12 +1,14 @@
 {
-  "script_yes": "2026-12-13 (backfilled from notes.md): \"I approve it. It looks awesome\"",
-  "voice_yes": "2026-12-14 (backfilled from notes.md): \"I meant the new voice, Stargap Voice C2\"",
-  "look_gate": "",
-  "plan_yes": "",
-  "v1_yes": "2026-12-14 (backfilled from notes.md): zaiyh said \"Yes\" to starting V2 after V1",
-  "storyboard_sent": "2026-12-14 ~06:05: 116-shot storyboard sheet + shots.md sent to zaiyh (late: after V2 recording had started)",
-  "reviewer_run": "2026-12-14 ~06:08: qa reviewer on storyboard + shot list, FAIL, 15 notes; fixed A25 A81 A82 A90 A114, A63 partly",
-  "v2_yes": "",
-  "v3_yes": "",
-  "sent": {}
+ "script_yes": "2026-12-13 (backfilled from notes.md): \"I approve it. It looks awesome\"",
+ "voice_yes": "2026-12-14 (backfilled from notes.md): \"I meant the new voice, Stargap Voice C2\"",
+ "look_gate": "",
+ "plan_yes": "",
+ "v1_yes": "2026-12-14 (backfilled from notes.md): zaiyh said \"Yes\" to starting V2 after V1",
+ "storyboard_sent": "2026-12-14 ~06:05: 116-shot storyboard sheet + shots.md sent to zaiyh (late: after V2 recording had started)",
+ "reviewer_run": "2026-12-14 ~06:08: qa reviewer on storyboard + shot list, FAIL, 15 notes; fixed A25 A81 A82 A90 A114, A63 partly",
+ "v2_yes": "",
+ "v3_yes": "",
+ "sent": {
+  "V3": "2026-12-14 out/Star Gap v3 (phone).mp4 26.6 MB; video_check: frozen 0%, motion 79% OS, median 1.10 s, longest 2.9 s, 140.5 s, blown 0 PASS; pops 7 FAIL (star flashes A68/A75/A77, A16 at threshold); look_check FAIL (black 33.1 vs 18, brightness 0.71x, sharpness 0.70x); overlap 0 LENS 0 FIX; 1-fps read done"
+ }
 }
