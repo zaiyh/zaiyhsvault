@@ -18,6 +18,8 @@ copying them. After each video: update its row in `Vault/Videos.md` and "Right n
   at its top AND into the stage file they belong to.
 - Reference when a stage needs it: `lab/old-souls-study.md`, `lab/roblox-studio-know-how.md` (rendering, animation,
   faces, light, camera maths, kits, traps).
+- The "blocky-3d-story-video" skill may still load in a chat (installed from a .skill file): it is RETIRED. Never
+  follow it; MASTER-PROMPT and lab/stages/ win. Scripts run with `.venv\Scripts\python.exe`.
 - Roblox Studio is the only engine (zaiyh, 2026-12-14). The Three.js engine, the old story-video skill, TEMPLATE.md and
   the old-engine projects were deleted that day (they're in git history before that commit). What stays outside
   `scripts/roblox/`: Remotion (`src/remotion`, only the BlenderFinal composition: frames + captions + audio),
