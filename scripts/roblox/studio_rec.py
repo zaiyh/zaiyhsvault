@@ -3,7 +3,7 @@ Pushes a Shots ModuleScript (frame(i) poses the world + camera, camera rolled 90
 StudioMCP.exe and writes 1080x1920 jpgs. Studio must stay visible (not minimized) the whole time.
 usage: python scripts/roblox/studio_rec.py <Shots.lua> <out_dir> [--from N] [--to N] [--step K] [--frames 1,5,9]
        [--sheet out.jpg] (one half-size contact sheet of the frames rendered)   [--push-only]"""
-import argparse, io, os, re, sys, time
+import argparse, io, json, os, re, sys, time
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
@@ -165,6 +165,16 @@ def _selfcheck():
         assert abs(my[row, ow // 2] - 645 / 2) < 2 and abs(mx[row, ow // 2] - k * 1452 - 726) < 2, (k, my[row, ow // 2], mx[row, ow // 2])
 _selfcheck()
 
+# Per-set grade (zaiyh 2026-12-14: "each set is different lighting ... each set is going to need different lighting"):
+# REC_SETGRADE=<json> maps a set/mood name (the frame info's set=X) to grade values {"GAIN": .., "GSAT": .., ...};
+# a frame whose set is listed uses them, any other frame the env/default values.
+_GKEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "GRAIN", "SHARP")
+_gbase = {k: globals()[k] for k in _GKEYS}
+_gsets = json.load(open(os.environ["REC_SETGRADE"], encoding="utf-8")) if os.environ.get("REC_SETGRADE") else {}
+def setgrade(info):
+    m = re.search(r"set=(\S+)", str(info)); g = _gsets.get(m.group(1), {}) if m else {}
+    for k in _GKEYS: globals()[k] = float(g.get(k, _gbase[k]))
+
 _set = [None]
 def settle(s, info):
     """After a set/mood change Studio needs a few renders for time of day and clouds (Star Gap 650, 1310 popped one
@@ -213,6 +223,7 @@ def main():
             else:
                 sys.exit(f"frame {i} failed")
             if POLISH:
+                setgrade(info)
                 m = re.search(r"lift=([\d.]+)", str(info)); img = polish(img, lift=float(m.group(1)) if m else None)
             img.save(dst, quality=98, subsampling=0); done += 1   # q92 4:2:0 left 8x8 blocks (Star Gap research 2026-12-14)
             if a.sheet: thumbs.append((info, img.resize((270, 480))))
