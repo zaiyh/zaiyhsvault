@@ -1071,7 +1071,7 @@ local function burst(cf, k, big)
   local s = 5 * (0.15 + 1.1 * ease(k)) * (big or 1); local f = b.BurstCore.Flash
   f.Size = UDim2.new(s, 0, s, 0)
   for _, i in f:GetChildren() do i.ImageTransparency = math.clamp(0.1 + k * 0.85, 0, 1) end
-  b.BurstCore.PointLight.Brightness = 6 * (1 - k * 0.6)
+  b.BurstCore.PointLight.Brightness = 6 * math.min(1, k * 8) * (1 - k * 0.6)   -- ramps up over a few frames (was full on in one: a pop)
   used[b] = true
 end
 -- hand-set lenses: never stop (half eased, half linear, like OSCam) and drift a little by hand (video_check: frozen tails)
