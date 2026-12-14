@@ -34,7 +34,9 @@ def brief(root):
         g = json.load(open(gp, encoding="utf-8-sig"))
     except ValueError:
         return f"projects/{video}/gates.json is not valid JSON: fix it first."
-    lines = [f"LIVE VIDEO: {video} (projects/{video}/gates.json)"]
+    lines = ["RETIRED: never invoke or follow the 'blocky-3d-story-video' skill (old Three.js/Blender pipeline). "
+             "Roblox Studio is the only engine: lab/MASTER-PROMPT.md + lab/stages/ are the rules.",
+             f"LIVE VIDEO: {video} (projects/{video}/gates.json)"]
     nxt = None
     for k, what, sec in GATES:
         ok = not missing(video, ["tune_check", "look_check"], root, fresh=False) if k == "look_gate" else done(g, k)
