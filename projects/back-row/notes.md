@@ -80,3 +80,9 @@ Decisions (zaiyh, 2026-12-14):
 - 2026-12-14 ~18:15 look pass on the new cast (gate8): tune_check misses class 2, genkan 4, stairs 6, yard 2. Grade
   search can't move genkan/stairs (content-bound). Stairs notice board + posters + 2F fill lamp: detail 0.74x -> 0.83x
   but tune FAIL 7 (close framings: big faces + dark seated knees fill the frame). STOPPED for zaiyh (3rd honest fix).
+- ~19:00 stairs (zaiyh: "Re frame it we need it done correctly and fix the sitting animation to look normal"):
+  stair sit = hips 50 + lean 6 + arms 10 (legs down onto the lower step, not straight at the lens); 3 wides + 2
+  waist-up mediums from the landing (was 2 close-ups + tight two-shots). Stairs mood Sat 0.25->0.5 (stairsset 0.3->0.5),
+  grade COOL 0.14 SHARP 0.35 LIFT 0.2 GSAT 0.9. tune_check stairs 7 -> 4 (p50 0.498, sat 0.361, blobs 39, local
+  contrast 0.117); look_check sharpness 1.07x + detail 0.85x PASS, brightness 1.25x + black 12.7% FAIL. Grade can't go
+  further (darker = crushed fails): remaining gap is the beige set + beige uniforms (saturation) and midtone level.

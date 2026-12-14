@@ -72,15 +72,18 @@ end)
 -- from the landing to the 2F arrival; MC and Hana sit on its third step facing the window (-X)
 local function sitStep(r, k, z, t)
   local s = r:GetScale(); local x = 15988 + 7 * (k + 0.5) / 9; local top = -6 + 6 * (k + 1) / 9
-  put(r, x + 0.3, z, x - 10, z, { y = top, dy = -1.5 * s }); clip(r, "breathing_idle", t); hips(r, 90); r:SetAttribute("QA_Air", true)
+  put(r, x + 0.3, z, x - 10, z, { y = top, dy = -1.5 * s }); clip(r, "breathing_idle", t); r:SetAttribute("QA_Air", true)
+  -- relaxed stair sit (zaiyh 2026-12-14: "fix the sitting animation to look normal"): legs down onto the lower step,
+  -- not straight out at the lens; arms hang, slight lean
+  hips(r, 50); bend(r, 6); arm(r, "R", 10, 0); arm(r, "L", 10, 0)
 end
 local function pair(t) sitStep(rig("MC"), 4, -33.4, t); sitStep(rig("Hana"), 4, -35.6, t) end
 for i, c in { { "stairs", gk(15998.6, 3.4, -32.4), gk(15990, -2.5, -34.5), 50, 9 },        -- wide from the 2F arrival, window beyond
-              { "stairs", gk(15984.8, -0.6, -34.5), gk(15991.5, -0.9, -34.5), 44, 6.7 },    -- two-shot from the landing
-              { "stairs", gk(15985.2, -0.3, -36.2), gk(15991.3, -0.35, -35.6), 22, 6 },      -- Hana close-up
-              { "stairsset", gk(15986.4, -3.6, -32.6), gk(15992, -0.8, -34.5), 46, 6 },     -- low from the landing, up the flight
-              { "stairsset", gk(15985, -0.4, -32.1), gk(15991.5, -0.9, -35.4), 46, 7 },     -- landing corner
-              { "stairsset", gk(15985.2, 0.05, -32.8), gk(15991.3, 0.0, -33.4), 22, 6 } } do -- MC close-up
+              { "stairs", gk(15983.8, -1.2, -31.9), gk(15991.5, -2.2, -34.5), 54, 8.2 },    -- wide two-shot from the landing corner
+              { "stairs", gk(15986.4, -0.3, -37.1), gk(15991.6, -0.75, -35.6), 38, 5.4 },      -- Hana medium (waist up)
+              { "stairsset", gk(15984.2, -4.6, -36.8), gk(15992, -1.8, -34.5), 54, 8.5 },   -- low from the landing, up the flight
+              { "stairsset", gk(15984.0, -0.6, -37.3), gk(15991.5, -1.8, -34.2), 52, 8 },   -- landing far corner, wide
+              { "stairsset", gk(15986.4, -0.2, -32.0), gk(15991.6, -0.65, -33.4), 38, 5.4 } } do -- MC medium (waist up)
   shot((11 + i) * F, F, "G" .. (12 + i), c[1], function(t) pair(t); return still(c[2], c[3], c[4], c[5])() end)
 end
 -- ===== YARD (frames 18..23): yard ground y -12, building front x 15983, sakura trunk (15975, 9)

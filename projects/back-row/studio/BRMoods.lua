@@ -12,9 +12,9 @@ M.moods = {
   -- genkan: cool daylight through the glass doors, the sun on the yard outside
   genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 124, 130, 140 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = -0.15, Tint = { 248, 244, 240 }, Contrast = 0.14, Sat = 0.38, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
   -- back stairs at midday: warm light down through the landing window
-  stairs    = { ClockTime = 14.5, Lat = -10, Brightness = 3.0, Ambient = { 136, 128, 118 }, OutdoorAmbient = { 150, 144, 136 }, Exposure = -0.35, Tint = { 255, 248, 240 }, Contrast = 0.12, Sat = 0.25, Haze = 0.5, AtmCol = { 230, 210, 180 }, Decay = { 200, 160, 130 }, Clouds = 0.25, SunCol = { 255, 236, 214 } },
+  stairs    = { ClockTime = 14.5, Lat = -10, Brightness = 3.0, Ambient = { 136, 128, 118 }, OutdoorAmbient = { 150, 144, 136 }, Exposure = -0.35, Tint = { 255, 248, 240 }, Contrast = 0.12, Sat = 0.5, Haze = 0.5, AtmCol = { 230, 210, 180 }, Decay = { 200, 160, 130 }, Clouds = 0.25, SunCol = { 255, 236, 214 } },
   -- the secret (s47-s57): orange sunset straight through the landing window
-  stairsset = { ClockTime = 17.6, Lat = -10, Brightness = 2.6, Ambient = { 140, 112, 96 }, OutdoorAmbient = { 160, 120, 100 }, Exposure = -0.25, Tint = { 255, 236, 216 }, Contrast = 0.12, Sat = 0.3, Haze = 1.0, AtmCol = { 255, 170, 120 }, Decay = { 220, 120, 90 }, Clouds = 0.3, SunCol = { 255, 196, 140 } },
+  stairsset = { ClockTime = 17.6, Lat = -10, Brightness = 2.6, Ambient = { 140, 112, 96 }, OutdoorAmbient = { 160, 120, 100 }, Exposure = -0.25, Tint = { 255, 236, 216 }, Contrast = 0.12, Sat = 0.5, Haze = 1.0, AtmCol = { 255, 170, 120 }, Decay = { 220, 120, 90 }, Clouds = 0.3, SunCol = { 255, 196, 140 } },
   -- yard by day: the sun on the building front and the sakura
   yard      = { ClockTime = 16, Lat = -10, Brightness = 3.0, Ambient = { 130, 128, 126 }, OutdoorAmbient = { 150, 150, 156 }, Exposure = 0.0, Tint = { 255, 238, 214 }, Contrast = 0.06, Sat = 0.28, Haze = 0.7, AtmCol = { 210, 214, 230 }, Decay = { 180, 170, 190 }, Clouds = 0.35, SunCol = { 255, 214, 160 } },
   -- yard at dusk (the ending): sun gone under, purple-blue sky, the 2-A windows dark, cold
