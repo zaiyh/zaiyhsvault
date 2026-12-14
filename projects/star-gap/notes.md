@@ -55,3 +55,6 @@
 - Glitches: shot t0 snapped to the frame grid (build_shots.py), studio_rec.py settle() after a set change, laugh 2 Hz,
   cut_scan.py checks every cut. Star burst attack (v1_shots.lua burst) waits for plan_yes (shot code lock).
 - Studio id changed after a restart: studio_rec.py reads REC_STUDIO (default the current id).
+
+- 2026-12-14: uploaded to YouTube by zaiyh. zaiyh approved the re-cut plan (recut_plan.md) as the model; no V3 re-record.
+

@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Stars Fall On The Rich 🌠 (`star-gap`) | finished 2026-12-14 (V3b, 96 shots, 140 s; zaiyh: "it's finished"). Took far too long: lessons.md 2026-12-14. Lighting/sharpness still below Old Souls | – | [[projects/star-gap/shots\|shots]], [[lab/prep-done\|prep done]] |
+| Stars Fall On The Rich 🌠 (`star-gap`) | finished and uploaded to YouTube 2026-12-14 (V3b, 96 shots, 140 s; zaiyh: "it's finished"). Took far too long: lessons.md 2026-12-14. Lighting/sharpness still below Old Souls | – | [[projects/star-gap/shots\|shots]], [[lab/prep-done\|prep done]] |
 | The Well Is Never Wrong 🪣 (`well`) | scrapped by zaiyh 2026-12-13 (laggy, camera through walls, nobody moving, 3:48) | out/The Well Is Never Wrong v1.mp4 | [[lab/stages/well-v1-dont\|what not to do]], [[projects/well/notes\|notes]] |
 | Nobody Goes Above Ground (`sky-drill`) | finished, approved by zaiyh 2026-12-12 | out/Sky Drill v4b.mp4 (YouTube copy: out/Sky Drill v4b (YouTube upload).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
 | Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | â€“ | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
