@@ -47,3 +47,5 @@ Into Studio: File > Import the .glb, tick Anchored. Record the Roblox asset ids 
 In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave is `workspace.CaveShell` (81 pieces, built 2026-12-11 over the terrain cave: walls x 158-242, z 1962-2046, floor y 2, ceiling 27.7).
 
 **Clock tower** (2026-12-14, Star Gap): `library/sets/clock_tower/build.luau`, a part-built tower (plinth, quoins, lit arched windows, 4 round clock faces with numerals and hands, belfry + bell, stepped roof, star finial), 296 parts, ~63 studs tall. Set O / PARENT / TIME at the top and run it in Studio.
+
+**Dress lights** (2026-12-14, Star Gap): `library/sets/dress_lights/dress.luau` turns flat Neon blocks into detail on any set (ROOT at the top): lit windows get mullions, curtains and a sill; lamp cubes get a lantern cage; bulb cubes become round. Idempotent. Lit-window glow reads amber, not lemon, at rgb(150,88,40) under the Star Gap grade.

@@ -35,3 +35,5 @@
   bedroom; pony riding read as a tangle of legs -> she leads the pony; the door-bolt insert read as a flat wall -> a
   closer angle on the door. Draft stand-ins: no ballroom set (A55 lawn dance), no trumpet prop, no bucket.
 - Pass-through scan 0 to fix (kid moved off the Gap's trash sacks; mayor lunges with bend, not a tilt, at the rail).
+
+- 2026-12-14 (V2 feedback, props were coloured blocks): clock tower rebuilt (library/sets/clock_tower/build.luau, old in ServerStorage.TowerOld); star, flash and comet rebuilt (build/props.luau + build_shots.py, PROPS_V 5); 633 windows, 154 lanterns, 341 bulbs dressed with library/sets/dress_lights/dress.luau, window glow set to rgb(150,88,40). Place saved (v421).
