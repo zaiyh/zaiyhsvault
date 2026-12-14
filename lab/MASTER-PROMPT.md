@@ -85,15 +85,17 @@ the video's Shots.lua.
 - Render on his PC only. Never launch Studio from the Start menu (it runs the installer and closes the open place).
 - Commit and push every script, rule or note change, and save it in Graphify with `remember`.
 
-## 5b. Time budget: about 6 hours of my work per ~2-minute video (zaiyh 2026-12-14: "1-2 days isn't gonna work")
-| Stage | Budget |
-|---|---|
-| Script read-through + voice-over (his script) | 0.5 h |
-| Sets + look gate | 1.5 h |
-| Cast, animation, shot plan | 1 h |
-| V1 first scene | 0.5 h |
-| Other scenes, checks, V2 draft | 1.5 h |
-| Post, captions, mix (final recording runs ~1 h unattended) | 0.5 h |
+## 5b. Time budget: set per video by its length (zaiyh 2026-12-14: "1-2 days isn't gonna work"; "it just depends on per video time")
+Pick the column for the length his script times to (words / 205 wpm). Between lengths, scale between the columns.
+| Stage | ~1 min | ~2 min |
+|---|---|---|
+| Script read-through + voice-over (his script) | 0.5 h | 0.5 h |
+| Sets + look gate | 1-1.5 h | 1.5 h |
+| Cast, animation, shot plan | 0.75 h | 1 h |
+| V1 first scene | 0.5 h | 0.5 h |
+| Other scenes, checks, V2 draft | 0.75 h | 1.5 h |
+| Post, captions, mix (final recording runs unattended: ~30 min / ~1 h) | 0.33 h | 0.5 h |
+| **Total** | **~4 h** | **~5.5 h** |
 - Post the budget with clock times at the start. If a stage runs 50% over, say so in one line and why.
 - Never sit idle waiting for zaiyh: build the next stage's pieces that don't depend on his answer.
 - Start the final recording when he's away (it needs no one); tell him when it will be done.
