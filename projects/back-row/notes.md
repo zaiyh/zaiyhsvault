@@ -67,3 +67,5 @@ Decisions (zaiyh, 2026-12-14):
   REC_GAIN=0.883 REC_COOL=0 REC_LIFT=0.383 REC_BP=0.043 REC_GAMMA=0.020 REC_GBP=0.099 REC_GMID=1.193 REC_GWARM=0.054
   REC_GSAT=0.22 REC_GSOFT=0 REC_GRAIN=0.002 REC_SHARP=0.5 -> tune_check fails class 3, genkan 7, stairs 6, yard 4.
   Faces: anime face accessories (cast.luau). Stairs lenses still too alike; genkan shows backs.
+- Cast (zaiyh 2026-12-14): everyone rebuilt on Light's body ("Everyone looks perfect except for Hana"); Hana = option C:
+  long black hair 15742900777 + red-eye face 72585260411631 (zaiyh: "C"). Girls wear the boys' uniform trousers.

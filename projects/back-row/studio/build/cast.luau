@@ -14,7 +14,7 @@ local SKIRT = { 7152900178, 6929138450 }
 -- Light face, which is painted on his mesh head). Picked from assets/roblox/clothing/back-row/faces.jpg; skin set to
 -- match each face's own skin tone.
 local CAST = {
-  Hana = { { 14629878137 }, 127172845434228, SKIN.e, 0.98, true },
+  Hana = { { 15742900777 }, 72585260411631, SKIN.e, 0.98, true },
   Ryo  = { { 14610424896 }, 15986197604, SKIN.b, 1.04 },
   RyoA = { { 15519715774 }, 125006124328177, SKIN.b, 1.0 },
   RyoB = { { 16103497571 }, 72034962962368, SKIN.b, 1.02 },
