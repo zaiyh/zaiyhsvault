@@ -52,7 +52,7 @@ def polish(im, k=1.0, lift=None):
     g = cv2.GaussianBlur(hi, (0, 0), 5) + cv2.GaussianBlur(hi, (0, 0), 16) * 0.7
     g = cv2.resize(g, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
     a = 1 - (1 - a) * (1 - np.clip(g * 0.05 * k, 0, 1))            # screen the glow on (faint: Old Souls barely glows)
-    a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.2)) * 0.4 * k        # light unsharp (v2: was a soften; Old Souls is crisp)
+    a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.2)) * SHARP * k      # light unsharp (v2: was a soften; Old Souls is crisp)
     a = shlift(a, lift if lift is not None else LIFT)   # v3: lift darks and mids of a set exposed under in Studio; whites keep their drawing
     a = a + ((a * a * (3 - 2 * a)) - a) * 0.18 * k                  # gentle S-curve
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
@@ -69,9 +69,14 @@ def polish(im, k=1.0, lift=None):
     # v3 final grade: Old Souls is brighter AND has deeper blacks than our lifted frames; black point then lift (measured on the Well sheet)
     a = shlift(np.clip((np.clip(a, 0, 1) - BP) / (1 - BP), 0, 1), GAMMA)
     if OS_GRADE: a = grade_os(a)
+    if GRAIN > 0:   # fine luminance grain, mostly in the mids (Old Souls' flat areas carry ~2x ours: tune_check "grain")
+        l = a.mean(2)
+        a = a + (np.random.standard_normal(l.shape).astype(np.float32) * GRAIN * 4 * l * (1 - l))[..., None]
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
+SHARP = float(os.environ.get("REC_SHARP", "0.4"))   # unsharp amount in polish
+GRAIN = float(os.environ.get("REC_GRAIN", "0"))     # opt-in grain (Back Row look pass 2026-12-14); 0 = as before
 OS_GRADE = os.environ.get("REC_GRADE", "os") == "os"   # REC_GRADE=0 for the pre-2026-12-13 look
 
 

@@ -63,3 +63,7 @@ Decisions (zaiyh, 2026-12-14):
   deeper pinks); genkan/yard-21 lenses moved off walls (lens_probe clean).
 - Sets end with a smoothing pass (small parts -> SmoothPlastic); moods Sat up, Contrast down; genkan Exposure -0.15.
 - Next: raw frames (REC_POLISH=0) + tune_search.py for blacks/p95/grain/sharpness (grade numbers).
+- 16:36 stop for zaiyh (two honest fix rounds, look_gate still FAIL). Best grade so far (offline on out/back-row/gate5_raw):
+  REC_GAIN=0.883 REC_COOL=0 REC_LIFT=0.383 REC_BP=0.043 REC_GAMMA=0.020 REC_GBP=0.099 REC_GMID=1.193 REC_GWARM=0.054
+  REC_GSAT=0.22 REC_GSOFT=0 REC_GRAIN=0.002 REC_SHARP=0.5 -> tune_check fails class 3, genkan 7, stairs 6, yard 4.
+  Faces: anime face accessories (cast.luau). Stairs lenses still too alike; genkan shows backs.
