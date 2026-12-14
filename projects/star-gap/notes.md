@@ -13,3 +13,12 @@
   362 428 1.25 0.35 0.99 0.6` -> 139.3 s, 203 wpm, reveal ("I looked at the chalk" to "For a pony.") 157 wpm,
   voice_check no problems. Audio in audio/ (gitignored); words.json committed.
 - Music: zaiyh's "In this town - Dreamcore (Roblox Nostalgia)" wav (Downloads\roblox short soundtrack). Licence/source asked.
+
+## V1 (2026-12-14): sent to zaiyh, waiting for his check
+- Cast: projects/star-gap/studio/build/cast.luau -> SS.SG_Cast (Kid, Dad, Daughter, Mayor, RichMan, Butler, Gardener, L1-L3).
+- Props: build/props.luau -> SS.SG_Props (Star, Burst, Net, Broom, Pony); the driver adds Comet, Twinkles and BlindEyes.
+- Shots: v1_shots.lua (A1-A13, cuts on word starts, 11.6 s) -> build_shots.py -> Shots.lua. Record with REC_BP=0.06 REC_GAMMA=0.3 REC_SS=1.0 --tiles --force.
+- Gates: video_check PASS (0% frozen, 0 pops, motion 82% of OS); overlap/LENS 0 to fix. The look numbers are a guide only (parent's ruling).
+- Learned: hand-set dolly() lenses must never stop (half eased, half linear) and need a handheld drift, or the ends of shots read as frozen.
+  Moves of 1-4 studs at 50 studs away read as static. A star falling from outside the frame never reads.
+- Not done yet: the purple bar in the street reveal (not used in V1); the A5 grey eyes are small patches over the brows (a stand-in).
