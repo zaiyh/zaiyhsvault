@@ -37,11 +37,9 @@ move: push (default), pull, travel, jump kN, ots, still, whip. fb = flashback (d
 | s1 | Every morning, | 1.12 | W | low, desk height | a girl, back to lens | CLASS empty at dawn: a girl bent over MC's desk writing; pink hair tie on her wrist, face never shown | push | chair back | 000 |
 | s2 | someone wrote a new word | 1.03 | F | chest, 3/4 | MC | CLASS: slides the back door open, steps in, stops | push | door frame | 087 |
 | s3 | on my desk. | 0.89 | I | over desk | - | his desk covered in purple words | push | chair back | 004 |
-| s4 | Freak. | 0.51 | I | desk | - | the word FREAK | jump 1/3 | - | 013 |
-| s5 | Loser. | 0.67 | I | desk | - | LOSER | jump 2/3 | - | 013 |
+| s4 | Freak. Loser. | 1.17 | M | low, over the desk | MC | the words FREAK, LOSER big in the foreground; MC's face behind them, reading | push | desk words | 052 |
 | s6 | Ghost. | 0.53 | F | low 3/4 | MC | drops into his chair, staring at GHOST | push | desk | 102 |
-| s7 | Written in marker | 0.57 | F | low 3/4 | MC | at his desk, rubs the word with his thumb; purple smears | push | chair | 029 |
-| s8 | that smelled like grape candy. | 1.61 | M | chest, below eye | MC | sniffs his thumb, frowns | push | - | 052 |
+| s7 | Written in marker that smelled like grape candy. | 2.17 | F | low 3/4 | MC | rubs the word with his thumb, purple smears; sniffs his thumb, frowns | push | chair | 029 |
 | s9 | And every morning, our teacher | 1.37 | W | chest, back of room | class, teacher | the full class 2-A, sun beams, teacher on the platform | push | desks | 000 |
 | s10 | took attendance right over it. | 1.62 | F | low 3/4 | teacher | reads the register, glances at MC's desk, reads on | push | front desks | 029 |
 | s11 | I sit in the last row, | 1.12 | W | low, front row | MC far | lens over the front desks to MC at the back by the window | push | front desk | 000 |
@@ -50,8 +48,7 @@ move: push (default), pull, travel, jump kN, ots, still, whip. fb = flashback (d
 | s14 | Honestly, that tree | 0.96 | W | chest, side | MC, class | CLASS from the side: MC chin on hand by the window, petals drifting past, class busy | push | desks | 000 |
 | s15 | was my only friend at school. | 1.64 | F | low 3/4 | MC | a petal lands on his desk; he moves his book so it stays | push | desk | 029 |
 | s16 | Until Hana. | 0.96 | M | chest | Hana | at the front door, smiling, sun behind, pink tie on wrist | push | door frame | 052 |
-| s17 | The bullies were | 0.6 | W | low | bullies | back corner: three delinquents sprawled on desks, feet up | push | chair | 044 |
-| s18 | Ryo | 0.27 | M | below eye | Ryo | cracks his knuckles, grins | push | - | 052 |
+| s17 | The bullies were Ryo | 0.87 | W | low | bullies | back corner: three delinquents sprawled on desks, feet up; Ryo cracks his knuckles, grins | push | chair | 044 |
 | s19 | and his two friends. | 1.09 | F | chest | 2 friends | high-five, laughing | push | desk | 029 |
 | s20 | They filled my shoes | 0.83 | F | low 3/4 | Ryo, friends | GENKAN: Ryo squeezes glue into MC's slippers in his shoe locker | push | locker door | 029 |
 | s21 | with glue. | 0.79 | I | floor | MC's foot | foot sinks into the slipper, glue oozes (goo_squelch) | push | - | 004 |
@@ -126,14 +123,12 @@ move: push (default), pull, travel, jump kN, ots, still, whip. fb = flashback (d
 | s90 | float down into the sakura tree. | 1.91 | W | ground, looking up | - | pieces drift into the blossom | push | branch | 049 |
 | s91 | And something else | 0.72 | W | ground | - | a black shape drops past the window | push | branch | 044 |
 | s92 | fell with them. | 0.91 | I | tree | - | black notebook tumbling through petals | push | petals | 004 |
-| s93 | Black. | 0.53 | I | air | - | notebook falling | jump 1/2 | - | 013 |
-| s94 | Heavy. | 0.69 | I | air | - | notebook falling, closer | jump 2/2 | - | 013 |
+| s93 | Black. Heavy. | 1.21 | W | ground, looking up | MC (small) | the notebook falls past the building; MC tiny at the 2-A window above | push | branch | 023 |
 | s95 | Thud. | 0.47 | I | ground | - | notebook hits the grass, petals jump (book_thud) | still | - | 013 |
 | s96 | A notebook, lying in the grass | 1.62 | W | ground | - | notebook in the grass, tree and building behind | push | grass | 023 |
 | s97 | under the tree. | 0.92 | F | looking up | MC | at the window above, looking down | push | branch | 049 |
 | s98 | After school, | 0.8 | W | low | yard | YARD at dusk, empty (school_chime) | push | fence | 044 |
-| s99 | I went down | 0.5 | F | travel | MC | walks across the yard toward the tree | travel | fence post | 087 |
-| s100 | and picked it up. | 0.88 | F | low 3/4 | MC | crouches, picks up the notebook | push | grass | 029 |
+| s99 | I went down and picked it up. | 1.38 | F | travel 3/4 | MC | walks across the yard to the tree, crouches, picks up the notebook | travel | fence post | 087 |
 | s101 | Two white words on the cover. | 1.62 | M | low, under the book | MC | looks down at the cover in his hands | push | notebook | 052 |
 | s102 | Death Note. | 1.24 | M | low, under the book | MC | DEATH NOTE big in the near foreground, plain white letters; his face above it (dark_drone starts) | push | notebook | 056 |
 | s103 | I opened it | 0.6 | M | chest | MC | opens it (page_turn) | push | - | 052 |

@@ -43,3 +43,4 @@ Decisions (zaiyh, 2026-12-14):
   (#2, Light) uniform: tan blazer, white shirt, red tie, dark trousers; girls the same tan blazer + white shirt with a
   red ribbon/tie and a dark pleated skirt. MC keeps model #2's own outfit (no swap). Delinquents: same uniform worn
   badly (blazer open, tie loose, shirt untucked), bleached hair. Teacher: suit, older man.
+- Plan ok'd 2026-12-14 WITH conditions: (1) samples first: send sample stills of every set + cast and a short test clip before V1; (2) cuts not too fast: no shot under 0.6 s except the sound-word hits (Ghost/Bang/Rip/Thud); merged s4+5, s7+8, s17+18, s93+94, s99+100 -> 105 shots, median 1.12 s (Old Souls 1.07). Recheck on the real recording.
