@@ -263,6 +263,9 @@ SEND CHECK: run it on every still, sheet and clip before you send it
 [ ] video_check.py PASS on the final frames (frozen <= 2%, no pops, motion >= 70% of Old Souls, median shot <= 1.3 s, none
     over 3 s, running time <= 180 s)
 [ ] overlap_check.py: zero LENS lines (camera never inside or against a part, first to last frame of every shot)
+[ ] shot_mix.luau + shot_mix.py PASS: the REAL on-camera sizes (not the paper) hit the mix, every set opens with a wide
+    that shows it off, no shot closer than its paper size (zaiyh 2026-12-14: "you didn't show the scenery and nice set
+    we've built ... the same mistake every single video": Star Gap V2's paper said 18% wides, the camera gave 9%)
 [ ] Every shot: someone doing something; no idle A-pose; no empty-set shot over 1 s; <= 2 POVs; no setup 3 times in a row
 [ ] Watched start to end: 1-fps sheets of the whole video read by me; nothing in WHAT NOT TO DO appears. Then zaiyh checks it.
 [ ] overlap_check.py: no pass-through in view (actors through actors, walls, props)
