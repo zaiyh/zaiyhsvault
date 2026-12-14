@@ -4,7 +4,7 @@ Decisions (zaiyh, 2026-12-14):
 - Script + title approved (script.txt, 426 words = ~2:05 at 205 wpm).
 - Voice: zaiyh makes it himself (ElevenLabs not linked yet) and sends it. I run voice_check on it (205 wpm target).
 - MC: look like Light Yagami from Roblox (a Roblox Light Yagami avatar/model). Never named Light on screen.
-- Everyone else: matching Japanese school uniforms (dark boys' jackets, sailor girls'); build them if the catalog has no match.
+- Everyone else: the SAME uniform as the MC's Light model (see "Uniforms" below); build it if the catalog has no match.
   Bullies: 3 delinquents (Ryo + 2), bleached hair, loose ties. Teacher: older man at the board.
 - Sets: main classroom FULL of students, MC's seat last row by the window, sakura tree outside the window;
   also shoe lockers / hallway lockers, back stairs, schoolyard under the tree.
@@ -16,8 +16,8 @@ Decisions (zaiyh, 2026-12-14):
   10285660004 (spewbikles, clothes by Natuzakiz), 121668746979782 (L3ap's Lab), 95579583589621 (XandersUltimate),
   4836343631 (lagotholis). Paid one skipped: 124363504556832 ($2.99). Must be R6 like the rest of the cast.
 - zaiyh 2026-12-14 picked #2 (121668746979782, L3ap's Lab): "2 you should be able to alter the face and all".
-  Remove its apple + logo-lettered notebook; keep its face/hair; adjust as needed. Outfit: class uniform by default
-  (asked; suit if he says so). Check rig type on insert (R6 needed); if R15, carry its head/hair/face onto an R6.
+  Remove its apple + logo-lettered notebook; keep its face/hair; adjust as needed. Outfit: keeps his own;
+  the whole class matches him. Check rig type on insert (R6 needed); if R15, carry its head/hair/face onto an R6.
 - Order: Star Gap keeps Studio; back-row's Studio work starts once Star Gap's heavy recordings are done.
 - Voice (zaiyh's ElevenLabs file, Adam - Dominant, Firm): raw 162 wpm 2:38 -> slow_section 1.2/0.35, reveal 'I looked for Hana.'..'her turn.' (words 254-289) at 0.95/0.6 = 168 wpm; +0.5/0.8/0.5 s pauses after 'Death Note.' / before 'Every morning' / before 'Tomorrow'. Result 207 wpm, 2:04, voice_check PASS. audio/back-row/narration.wav (gitignored), words.json.
 - Redone with the locked C2 pitch (VOICE_PITCH_ST=3.5, set before slow_section): 124 -> 151 Hz (my autocorr measure), 207 wpm, 2:04, voice_check PASS. Listen copy: back-row_voice_C2_207wpm.mp3. Lesson: always set VOICE_PITCH_ST from the locked voice, even on zaiyh's own file.
