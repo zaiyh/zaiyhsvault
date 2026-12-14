@@ -86,7 +86,8 @@ it under "story changes" so he sees it.
 ## How to do it
 0. Questions first (zaiyh 2026-12-14): read his idea and list every gap I would otherwise guess (who the twist is
    about, the ending, the main character, tone, a must). Ask them ALL in ONE message, with my suggested answer for
-   each so he can just say "yes". One round only; anything still open after that, I decide by the rules.
+   each so he can just say "yes". Add the production questions in the same message (how the sets should feel,
+   cast, references, musts) so production needs no extra stop. One round only; anything still open after that, I decide by the rules.
 1. Read the Old Souls transcript. Plan first, briefly: his story in 3 sentences, the central question,
    the one twist + 2-3 fair-play clues, each clue's plant and payoff, the ending. Keep his musts.
 2. Write it. Save his idea as `projects/<video>/idea.txt` and the script as `projects/<video>/script.txt`.

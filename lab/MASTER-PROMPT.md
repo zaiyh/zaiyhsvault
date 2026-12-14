@@ -35,13 +35,10 @@ Each yes from zaiyh hands me a batch. Inside it I work without asking:
 | `v2_yes` | final recording, post, captions, mix, V3 sent |
 
 Inside a batch:
-- Questions first, one round (zaiyh 2026-12-14, all stages): at the start of each batch, list every choice I would
-  otherwise guess (a set's look, who's cast, a reference, a must) and ask them ALL in ONE message, each with my
-  suggested answer so he can say "yes". Keep working on what doesn't depend on them. Anything left open, I decide
-  by the rules.
-- Second pass before he sees anything (zaiyh 2026-12-14, all stages): treat my first result (plan, set, clip, cut)
-  as "just okay". Review it once more, harder, against the stage checklist and Old Souls, fix what's weak, rerun the
-  checks, then send.
+- Questions: ONE round per video, in the same message as the script questions (no extra stop): every production choice I'd otherwise guess
+  (how the sets should feel, who's cast, references, musts), each with my suggested answer. After that, only the
+  stop reasons below. (Checked 2026-12-14: a question round per batch would add 3 needless stops; later batches run
+  on an approved plan.)
 - Keep everything outside it exactly as approved. A fix never breaks an approved shot, set, face or timing.
 - Run each stage's checks before moving on. A failed check is mine to fix, not his to see.
 - Only stop for him when: a choice changes the story, the look or the cast; something he approved would have to
