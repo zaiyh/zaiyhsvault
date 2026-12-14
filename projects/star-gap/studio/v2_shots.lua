@@ -31,6 +31,13 @@ local function cave(k)   -- 0 up .. 1 down on the bed; each piece falls after it
     p.CFrame = p:GetAttribute("StartCF"):Lerp(p:GetAttribute("EndCF"), u)
   end
 end
+-- a warm fill lamp for shots nothing lights (A52 mean 8.7, A99 mean 7.6 of 255 after +0.65 EV); off unless a shot sets it
+local FILL = workspace:FindFirstChild("SGFill") or Instance.new("Part")
+FILL.Name = "SGFill"; FILL.Anchored = true; FILL.CanCollide = false; FILL.CanQuery = false; FILL.CastShadow = false
+FILL.Transparency = 1; FILL.Size = Vector3.new(0.2, 0.2, 0.2); FILL.Parent = workspace
+local LAMP = FILL:FindFirstChildOfClass("PointLight") or Instance.new("PointLight", FILL)
+LAMP.Color = Color3.fromRGB(255, 196, 140); LAMP.Shadows = false
+local function fill(pos, b, r) FILL.Position = pos; LAMP.Brightness = b; LAMP.Range = r; LAMP.Enabled = true end
 local nA50 = 50   -- shot index of A50 (shots are added in order A1..A116)
 local add0 = add
 local swapped = nil   -- a face decal a shot swapped (A90 Dad smiles), put back before the next shot
@@ -38,7 +45,7 @@ add = function(name, set, fn, emo)
   local i = n + 1
   add0(name, set, function(t, u, d, T)
     if swapped then swapped[1].Texture = swapped[2]; swapped = nil end
-    tally(31); cave(0); P.Star:ScaleTo(1)
+    tally(31); cave(0); P.Star:ScaleTo(1); LAMP.Enabled = false
     WATER.Color = i >= nA50 and Color3.fromRGB(104, 78, 46) or WATER0
     return fn(t, u, d, T)
   end, emo)
@@ -328,6 +335,7 @@ local function mother(t)
 end
 add("A52 baby cough", "underday", function(t, u, d, T)
   local m = mother(t); local h = hrp(m)
+  fill((h * CFrame.new(1.5, 3.5, -4)).Position, 1.6, 14)   -- from the camera side, above her head
   return move((h * CFrame.new(2.0, 0.8, -9.5)).Position, (h * CFrame.new(1.8, 0.8, -8.5)).Position, h.Position + V(0, 2.0, 0), h.Position + V(0, 2.2, 0), u, T), 56, 8
 end)
 add("A53 kid watches", "underday", function(t, u, d, T)
@@ -638,6 +646,7 @@ local function realise(k, t, u, d, T)
 end
 add("A98 wish doesn't make luck", "homeday", function(t, u, d, T) return realise(1, t, u, d, T) end, SC)
 add("A99 underside over roof", "homeday", function(t, u, d, T)
+  fill(V(13006, 7, -10), 2.2, 18)   -- between the lens and the underside it looks up at
   return move(V(13006, 3.2, -3.4), V(13006.4, 3.2, -4.4), V(13006, 10, -16), V(13006, 10.5, -16), u, T), 54, 12
 end)
 add("A100 from whoever is closest", "homeday", function(t, u, d, T) return realise(2, t + 2, u, d, T) end, SC)
