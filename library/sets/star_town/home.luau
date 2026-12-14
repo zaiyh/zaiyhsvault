@@ -27,7 +27,7 @@ local function text(part, face, s, color, font)
 end
 
 -- palette: faded warm browns (Lower Town), chalk white, one cool window
-local wall, wallPatch, plank, plankD = C(150, 126, 100), C(170, 150, 120), C(112, 80, 54), C(82, 58, 40)
+local wall, wallPatch, plank, plankD = C(112, 98, 84), C(96, 82, 70), C(112, 80, 54), C(82, 58, 40)   -- grey-brown, darker patches: cream walls read as a tidy flat
 local floorC, cloth, blanket, tin = C(104, 76, 52), C(120, 96, 80), C(118, 72, 62), C(150, 146, 136)
 local chalk, slate, flame, warm = C(236, 232, 220), C(54, 58, 60), C(255, 196, 110), C(255, 190, 120)
 local W, D, H = 28, 18, 10
@@ -45,9 +45,7 @@ P(back, "OverDoor", V(4, H - 7.5, 1), CF(at(-9, -D / 2, 7.5 + (H - 7.5) / 2)), w
 P(back, "UnderWin", V(8, 3.5, 1), CF(at(6, -D / 2, 1.75)), wall)
 P(back, "OverWin", V(8, H - 8.5, 1), CF(at(6, -D / 2, 8.5 + (H - 8.5) / 2)), wall)
 -- patches and nailed boards: a poor house mended many times
-for _, s in { { -2, 6.5, 3, 2 }, { -6, 2, 2.2, 1.4 }, { 12, 6, 2, 3 } } do
-  P(root, "WallPatch", V(s[3], s[4], 0.12), CF(at(s[1], -D / 2 + 0.56, s[2])), wallPatch)
-end
+-- (patches and stains both read as cut-out shapes on a plain wall: the boards carry the poverty instead)
 for _, s in { { 4, 2.5 }, { -4, 7.8 } } do
   P(root, "Board", V(0.14, 0.7, 3.6), CF(at(W / 2 - 0.57, s[1], s[2])) * CFrame.Angles(rad(8), 0, 0), plank, M.Wood)
 end
@@ -57,6 +55,19 @@ for _, s in { -1, 1 } do
   P(root, "Skirt", V(0.2, 0.5, D - 1), CF(at(s * (W / 2 - 0.6), 0, 0.25)), plankD, M.Wood)
   P(root, "Dado", V(0.25, 0.3, D - 1), CF(at(s * (W / 2 - 0.6), 0, 3.4)), plankD, M.Wood)
 end
+
+-- rough boards on the lower walls (vertical planks, uneven tones), up to the dado
+local function boards(x0, x1, zc, xc, alongZ)
+  local t = x0
+  while t < x1 - 0.1 do
+    local w = math.min(rng:NextNumber(0.9, 1.4), x1 - t); local c = plank:Lerp(plankD, rng:NextNumber(0.1, 0.8))
+    if alongZ then P(root, "WallBoard", V(0.15, 3.3, w - 0.06), CF(at(xc, t + w / 2, 1.75)), c, M.Wood)
+    else P(root, "WallBoard", V(w - 0.06, 3.3, 0.15), CF(at(t + w / 2, zc, 1.75)), c, M.Wood) end
+    t += w
+  end
+end
+boards(-13.5, -11, -D / 2 + 0.58); boards(-7, 13.5, -D / 2 + 0.58)
+boards(-D / 2 + 0.6, D / 2, nil, -W / 2 + 0.58, true); boards(-D / 2 + 0.6, D / 2, nil, W / 2 - 0.58, true)
 
 -- the ceiling: Upper Town's floor. Planks along X on joists along Z; gold light leaks through the cracks
 local ceil = Instance.new("Model"); ceil.Name = "Ceiling"; ceil.Parent = root
@@ -97,18 +108,19 @@ P(root, "Sill", V(9, 0.3, 1.6), CF(at(6, -D / 2 + 0.6, 3.4)), plank, M.Wood)
 P(root, "Curtain", V(2.6, 5.4, 0.15), CF(at(2.6, -D / 2 + 0.75, 6)), cloth, M.Fabric)
 P(root, "CurtainRod", V(10, 0.15, 0.15), CF(at(6, -D / 2 + 0.8, 8.9)), tin, M.Metal)
 local out = Instance.new("Model"); out.Name = "Outside"; out.Parent = root
-P(out, "DeckUnder", V(160, 3, 120), CF(at(0, -D / 2 - 70, 30)), C(58, 62, 66), M.Concrete)
-for zz = -D / 2 - 14, -D / 2 - 120, -9 do P(out, "DeckBeam", V(160, 1.6, 1.2), CF(at(0, zz, 27.7)), C(70, 52, 38), M.Wood) end
-for _, x in { -30, 18, 60 } do cyl(out, "Stilt", 6, 30, CF(at(x, -D / 2 - 40 - (x % 7), 14)), C(96, 96, 100), M.Slate) end
+P(out, "DeckUnder", V(160, 3, 120), CF(at(0, -D / 2 - 70, 20)), C(58, 62, 66), M.Concrete)
+for zz = -D / 2 - 14, -D / 2 - 120, -9 do P(out, "DeckBeam", V(160, 1.6, 1.2), CF(at(0, zz, 17.7)), C(70, 52, 38), M.Wood) end
+for _, x in { -30, 18, 60 } do cyl(out, "Stilt", 6, 20, CF(at(x, -D / 2 - 40 - (x % 7), 9)), C(96, 96, 100), M.Slate) end
 for i, x in { -24, -8, 8, 24, 40 } do
   for _, zz in { -D / 2 - 22, -D / 2 - 48 } do
-    P(out, "HangCord", V(0.08, 3, 0.08), CF(at(x, zz, 25)), C(30, 30, 30))
-    local g = P(out, "HangLantern", V(0.7, 0.9, 0.7), CF(at(x, zz, 23)), C(255, 200, 120), M.Neon); g.CastShadow = false
+    P(out, "HangCord", V(0.08, 3, 0.08), CF(at(x, zz, 16)), C(30, 30, 30))
+    local g = P(out, "HangLantern", V(0.7, 0.9, 0.7), CF(at(x, zz, 14)), C(255, 200, 120), M.Neon); g.CastShadow = false
+    if i % 2 == 0 then light(g, warm, 1.4, 22) end   -- lights the deck's underside so the window shows it
   end
 end
-P(out, "HouseOpp", V(40, 18, 1), CF(at(6, -D / 2 - 16, 9)), C(92, 80, 70), M.Brick)
+P(out, "HouseOpp", V(40, 7, 1), CF(at(6, -D / 2 - 30, 3.5)), C(92, 80, 70), M.Brick)
 for i, x in { -6, 6, 18 } do
-  local w = P(out, "OppWindow", V(2.4, 3, 0.2), CF(at(x, -D / 2 - 15.4, 6 + (i % 2) * 6)), C(196, 128, 62), M.Neon); w.CastShadow = false
+  local w = P(out, "OppWindow", V(2.4, 3, 0.2), CF(at(x, -D / 2 - 29.4, 3.5)), C(196, 128, 62), M.Neon); w.CastShadow = false
 end
 P(out, "Street", V(60, 0.3, 14), CF(at(6, -D / 2 - 8, 0)), C(100, 96, 90), M.Plastic)
 local sun = P(root, "MorningSunSrc", V(1, 1, 1), CF(at(6, -D / 2 - 6, 9)) * CFrame.Angles(rad(-30), 0, 0), C(0, 0, 0)); sun.Transparency = 1; sun.CanQuery = false
@@ -123,14 +135,14 @@ text(head, Enum.NormalId.Right, "STARS", chalk)
 local n = 0
 for g = 0, 6 do
   local row, col = g // 4, g % 4
-  local gz, gy = -6.4 + col * 2.4, 6.6 - row * 2.2
+  local gz, gy = 1.4 - col * 2.4, 6.6 - row * 2.2
   for k = 0, 4 do
     n += 1; if n > 31 then break end
     local mk
     if k < 4 then
-      mk = P(root, "Tally", V(0.05, 1.3, 0.12), CF(at(-W / 2 + 0.64, gz + k * 0.38, gy)) * CFrame.Angles(rad(rng:NextNumber(-5, 5)), 0, 0), chalk)
+      mk = P(root, "Tally", V(0.05, 1.3, 0.12), CF(at(-W / 2 + 0.64, gz - k * 0.38, gy)) * CFrame.Angles(rad(rng:NextNumber(-5, 5)), 0, 0), chalk)
     else
-      mk = P(root, "Tally", V(0.05, 0.12, 1.8), CF(at(-W / 2 + 0.64, gz + 0.57, gy)) * CFrame.Angles(rad(-35), 0, 0), chalk)
+      mk = P(root, "Tally", V(0.05, 0.12, 1.8), CF(at(-W / 2 + 0.64, gz - 0.57, gy)) * CFrame.Angles(rad(35), 0, 0), chalk)
     end
     mk:SetAttribute("N", n); mk.CastShadow = false
   end
@@ -181,8 +193,8 @@ P(root, "CoatPeg", V(0.15, 0.15, 0.5), CF(at(-12.6, -D / 2 + 0.7, 6.7)), plankD,
 local s0, s1 = at(-13, -6, 9), at(13, 4, 9)
 for i = 0, 7 do
   local t = i / 7; local p = s0:Lerp(s1, t) - V(0, math.sin(t * math.pi) * 1.4, 0)
-  local box = P(root, "TinLantern", V(0.55, 0.7, 0.55), CF(p), tin, M.Metal)
-  local g = P(root, "TinLanternGlow", V(0.32, 0.4, 0.32), CF(p - V(0, 0.05, 0)), flame, M.Neon); g.CastShadow = false
+  P(root, "TinLanternCap", V(0.6, 0.16, 0.6), CF(p + V(0, 0.33, 0)), tin, M.Metal); P(root, "TinLanternBase", V(0.6, 0.1, 0.6), CF(p - V(0, 0.32, 0)), tin, M.Metal)
+  local g = P(root, "TinLanternGlow", V(0.42, 0.52, 0.42), CF(p), flame, M.Neon); g.CastShadow = false
   if i % 2 == 1 then light(g, warm, 0.9, 10) end
 end
 for i = 0, 13 do
@@ -206,4 +218,4 @@ P(root, "FrontCrate", V(2.2, 1.8, 2.2), CF(at(-11.5, 7.4, 0.9)) * CFrame.Angles(
 root.Parent = workspace
 local parts, lights = 0, 0
 for _, d in root:GetDescendants() do if d:IsA("BasePart") then parts += 1 elseif d:IsA("Light") then lights += 1 end end
-return string.format("SetHome built: %d parts, %d lights, %d tally marks", parts, lights, n)
+return string.format("SetHome built: %d parts, %d lights, %d tally marks", parts, lights, math.min(n, 31))
