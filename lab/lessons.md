@@ -5,6 +5,17 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 shot cookbook test clip: sent knowing it was off (zaiyh: "you knew it was off, and you just sent, 'Is
+this okay?' ... these numbers got to get a lot closer ... in between 5% of those numbers").** What I did: sent a 10 s
+camera-kit test (The Well test bed) as "works as in the cookbook" without measuring it; look_deep afterwards: 25 of 40
+measures off, camera zoom 1.64x and pan 2.06x his, 5 of 9 shots faces (his ~30%), waist/full faces ~12 points too
+high; his frames were read from ONE frame per type by eye. What he wanted: the clip measured against his videos
+first, the fault said up front, and nothing sent that I know he won't like. Rule: every camera number (move speeds,
+shot-size mix, where the face/prop sits per shot type) within 5% of Old Souls (ours/his 0.95-1.05), measured over
+ALL his shots of that type, not one frame; the first line of a send says "looks like Old Souls: yes/no" with the
+numbers; a test that misses gets fixed, not sent. Check: look_deep.py on the frames + a per-type framing measure
+against his shots. (stages 5, send-check)
+
 **2026-12-14 back-row voice:** zaiyh sent his own ElevenLabs file; I only timed it (no pitch). He: "You need to alter
 the voice also". Rule: a voice file from zaiyh gets the locked voice's full treatment too, VOICE_PITCH_ST included
 (Star Gap C2 = 3.5). Check: note the pitch (Hz before/after) in notes.md before logging voice_yes. (stage 2)

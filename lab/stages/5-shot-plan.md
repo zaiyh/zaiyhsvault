@@ -57,6 +57,11 @@ framing, foreground, how busy. If ours look different, change the plan, not the 
   the actor or change the shot type.
 - Keep shot codes in shot order everywhere.
 
+## Camera numbers within 5% (zaiyh 2026-12-14)
+Zoom and pan speed, the share of held shots, the shot-size mix, and where the face (or prop) sits per shot type: each
+within 5% of Old Souls (ours/his 0.95-1.05), his number taken over all his shots of that type (`library/camera/README.md`
+"Shot cookbook"). Measure on the real frames before anything is sent.
+
 ## From past videos (lessons.md line refs)
 - Shoot an emotional beat as a sequence: establish, over-the-shoulder, the face, the prop, the clue. (716)
 - The payoff word gets the biggest image. (276)

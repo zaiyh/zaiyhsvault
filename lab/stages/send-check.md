@@ -5,6 +5,11 @@ The number checks record their own results in `projects/<video>/checks.json`; th
 they're all fresh PASSes. The eyes half is mine: write what I looked at into `gates.json` ->
 `"sent": {"<file name>": "..."}` (the send hook also needs that).
 
+## First line of every send (zaiyh 2026-12-14)
+"Looks like Old Souls: yes/no", with the numbers (`scripts/roblox/look_deep.py <frames>`; it records nowhere, so it
+runs on tests too). Camera numbers (move speeds, shot mix, face/prop position per shot type) within 5% of his
+(ours/his 0.95-1.05), measured over all his shots of that type. If it misses, fix it; never send it as "is this okay?".
+
 ## Numbers (scripts; run them with the vault's Python: `.venv\Scripts\python.exe`)
 - [ ] tech_check PASS (`run_luau.py scripts/roblox/tech_check.luau 600`): every actor R6 with its 6 joints connected,
       accessories welded, a face on every head, the Mixamo clips in Studio. Read its WARN images: any on a face or
