@@ -42,10 +42,11 @@ Put 6 planned frames (one per set) beside 6 Old Souls frames of similar beats (`
 framing, foreground, how busy. If ours look different, change the plan, not the reference.
 
 ## Placing cameras (after plan_yes)
-- Every shot with a person: `close()` (full figure by default, MED list for dialogue, TIGHT for peaks only) or
-  `facing()`/`twoShot()`, then `scripts/roblox/solve_angles.py` solves the angle on the real camera (no rope, arm,
-  hair or wall over a face; no back of a head on a line that needs the face; nothing in front of the lens).
-- Never hand-place a camera on a person. Solver score ~31 = no clean angle: restage the actor or change the shot type.
+- Every shot: the OSCam call for its type from the shot cookbook (`library/camera/README.md`, "Shot cookbook").
+  OSCam replaced `close()`/`facing()`: it solves the angle on the real set along the whole move (no wall, arm or
+  hair over a face, no back of a head, nothing in front of the lens).
+- Never hand-place a camera on a person. OSCam errors "no clear path: restage the shot" = no clean angle: restage
+  the actor or change the shot type.
 - Keep shot codes in shot order everywhere.
 
 ## From past videos (lessons.md line refs)

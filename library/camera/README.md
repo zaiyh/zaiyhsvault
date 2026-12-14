@@ -16,7 +16,7 @@ Every call is `(key, o, u, d, T) -> CFrame, vfov, focus`. `key` is the shot code
 | `OSCam.push(key, o, u, d, T)` | the default: anyone doing something | 049, 010, 052 | lens at chest for `full`, neck for `waist`, eyes for `close`, nearly level, eased push-in at 17%/s (about 19% closer on a 1.1 s shot), a small drift and tilt down, optional roll (max 1.5 deg). `o = { sub = rig, size = "full"/"waist"/"close", yaw = 25, roll, push, pan, dist, lens, aim, fov, to = Vector3 (subject moves), fg = "Barrel", avoid = {rigs}, profile = true (side-on face allowed), faceR (0 for a hug), still = true (held shot) }` |
 | `OSCam.travel(key, o, u, d, T)` | walkers | 087, 119 | the lens keeps pace with a walker, in front walking backwards (`side = 0`), beside (`90`/`-90`) or 3/4 (`35`); the walker gains about 15% on it. `o = { a, b = the walker's HRP at u 0 and 1, scale, side, gain, size }` |
 | `OSCam.jump(key, o, k, n, u, d, T)` | a long line: one setup cut into word-long pieces | 091, 014 | piece k of n, each about 22% closer than the last and pushing on its own, the aim rising to the next size down (full to waist); all pieces share one key and are checked as one path |
-| `OSCam.ots(key, o, u, d, T)` | dialogue | 010 | behind and beside the listener's head, aimed at the speaker's face, a slow push; the listener's shoulder is foreground and never covers the face. `o = { speaker, listener, side = 1/-1, back, off, fov }` |
+| `OSCam.ots(key, o, u, d, T)` | dialogue | 113 | behind and beside the listener's head, aimed at the speaker's face, a slow push; the listener's shoulder is foreground and never covers the face. `o = { speaker, listener, side = 1/-1, back, off, fov }` |
 | `OSCam.wide(key, o, u, d, T)` | the first shot of every set | 044, 023, 000 | lens low (2.6) and far (24), wide (62 deg), slow push (or pull with `push < 0`), pan and a little roll. `o = { center, yaw (world, 0 looks to -Z), dist, lens, push, pan, roll, fov, aim, fg }` |
 
 Level camera (from lab/old-souls-deep-look.md): every move is held to roll <= `OSCam.MAXROLL` (1.5 deg) and pitch
@@ -93,14 +93,23 @@ from the top; moves are measured (`out/ref/os_clips/index.md`). Lens heights on 
 Distances below are what the code computes at scale 1 (`distFor(h, fov) x 1.1`), before the solver shortens them.
 Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-souls-numbers.md`).
 
+Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 2026-12-14):
+- Roll is capped at 1.5 deg (`MAXROLL`): his +3/+5/-10 rolls can't be copied; never pass `roll` above 1.5.
+- `OSCam.wide` ignores `people = {...}`. Put the people in `avoid` (keeps the lens out of them), then look at the
+  middle frame: no call guarantees they are in shot.
+- `OSCam.ots` defaults to fov 50, wider than the tight-lens rule (36-38): pass `fov = 38`.
+- A CFrame subject (inserts, backs to camera) skips every face test: check those frames by eye.
+
 **1. Wide / establishing** (`cookbook/os_wide.png`, clip 044, 1.2 s)
 - His: Space Center front, sign and logo across 30-45%; one small figure walking (man in a hat), ~20% of the frame tall,
   feet at ~78%; lens low and level, empty paving as the bottom quarter. Push 19%, pan R 0.10w, tilt down 0.13h, roll +3.
 - Ours: from back-row samples, pending.
 - Call: `OSCam.push("A1", { sub = rig, size = "wide", yaw = 30, fg = "Bush" }, u, d, T)` (lens 3.4, aim 3.4, fov 40,
-  frame 19 studs at ~28.7 away; person ~0.28 of the frame). For a set with no one to hang it on:
-  `OSCam.wide("A1", { center = groundPos, yaw = 0, dist = 24, lens = 2.6, push = 0.12, pan = 0.15, fg = "Crate", avoid = { rigs } }, u, d, T)`
-  (fov 62; roll is clamped to +-1.5).
+  frame 19 studs at ~28.7 away; person ~0.28 of the frame). This is the default: it keeps the chest-height, tight
+  lens, so the R6 proportions hold. Only for a set with no one in it, or a crowd with no one person to hang it on:
+  `OSCam.wide("A1", { center = groundPos, yaw = 0, dist = 24, lens = 3.4, fov = 40, push = 0.12, pan = 0.15, fg = "Crate", avoid = { rigs } }, u, d, T)`
+  (the kit's own defaults, lens 2.6 and fov 62, are the old low, wide lens that made people look chunky; go
+  wider only on an empty set).
 - Avoid: cameras through walls; a big set needs a real wide that stops short of the wall, not a "wide" that is
   really a full (Star Gap V3b pulled 19 of them back). One wide opens every set.
 
@@ -128,8 +137,9 @@ Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-so
   framed by a round porthole, the red lever at left. Lens at the listener's shoulder. Push 64%, pan R 0.20w, tilt
   down 0.25h. (He has few true OTS shots; 010, which the kit names, is a two-shot behind crib rails.)
 - Ours: from back-row samples, pending.
-- Call: `OSCam.ots("O1", { speaker = a, listener = b, side = 1 }, u, d, T)` (back 3.0, off 1.8, lens 0.45 below
-  the listener's head, push 12% + 0.3 slide, fov 50). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
+- Call: `OSCam.ots("O1", { speaker = a, listener = b, side = 1, fov = 38 }, u, d, T)` (back 3.0, off 1.8, lens 0.45
+  below the listener's head, push 12% + 0.3 slide; `fov = 38` because the default 50 is too wide. Not filmed at 38
+  yet: look at the middle frame). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
 - Avoid: the listener's shoulder or flung arm covering the face (listener keeps arms down); the back of a head.
 
 **5. Insert (prop)** (`cookbook/os_insert.png`, clip 056, 1.5 s)
@@ -143,7 +153,7 @@ Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-so
 
 **6. Close-up (peaks only, 3-5 per video)** (`cookbook/os_closeup.png`, clip 136, 2.8 s)
 - His: crying face fills ~75% of the width, hair top ~11%, eyes ~39%, beard/chin ~61%, caption at ~67%; jacket and
-  red-lit wall behind. Barely moves: push 7%, roll +5.
+  red-lit wall behind. Barely moves: push 7%, roll +5 (ours stops at 1.5).
 - Ours: from back-row samples, pending.
 - Call: `OSCam.push("A5", { sub = rig, size = "close", yaw = 10 }, u, d, T)` (lens 4.4 = eyes, aim 4.5, fov 32,
   frame 2.2 studs at ~4.2 away). Use `still = true` for a held peak like his.
