@@ -113,7 +113,8 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
   lens, so the R6 proportions hold. Only for a set with no one in it, or a crowd with no one person to hang it on:
   `OSCam.wide("A1", { center = groundPos, yaw = 0, dist = 24, lens = 3.4, fov = 40, push = 0.12, pan = 0.15, fg = "Crate", avoid = { rigs } }, u, d, T)`
   (the kit's own defaults, lens 2.6 and fov 62, are the old low, wide lens that made people look chunky; go
-  wider only on an empty set).
+  wider only on an empty set). Small room: `size = "wide"` wants ~29 studs and finds no clear path (Gran's home,
+  test R6); use `OSCam.wide` at the room's own distance (R6: `dist = 14, lens = 3.4, fov = 40, aim = 3`).
 - Avoid: cameras through walls; a big set needs a real wide that stops short of the wall, not a "wide" that is
   really a full (Star Gap V3b pulled 19 of them back). One wide opens every set.
 
@@ -126,6 +127,7 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 - Call: `OSCam.push("A4", { sub = rig, size = "full", yaw = 35, fg = "Crate", avoid = { other } }, u, d, T)`
   (lens 3.6 = chest, aim 2.9, fov 38, frame 11 studs at ~17.6 away; push 17%/s x d, clamped 12-35%).
   Add `still = true` on about half of them (3% breathe): his median zoom over all frames is 3.8%/s.
+  Small room: pass `dist = 9` (test R8); the solver may still close in to a waist-up there, so check the frame.
 - Avoid: sets hidden behind the actor (V2: the solver's pull-ins made half the "full" shots waist-up; run
   `shot_mix` on the real camera). Actors face the open side of the set, not a wall.
 
