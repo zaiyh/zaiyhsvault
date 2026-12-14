@@ -6,7 +6,8 @@ Decluttered 2026-12-14: the detail now lives in one short file per stage (`lab/s
 ```
 New video: [title]. Script, references, music and musts: attached.
 ```
-zaiyh writes the script and hands over everything at once (2026-12-14). I make the voice-over myself with the
+zaiyh writes the story and hands over everything at once (2026-12-14). I rewrite his script to fit his rules
+(`skills/script-rewrite/SKILL.md`), then make the voice-over myself with the
 ElevenLabs connector; he is not needed for it.
 
 ## 1. The goal
@@ -89,7 +90,7 @@ the video's Shots.lua.
 Pick the column for the length his script times to (words / 205 wpm). Between lengths, scale between the columns.
 | Stage | ~1 min | ~2 min |
 |---|---|---|
-| Script read-through + voice-over (his script) | 0.5 h | 0.5 h |
+| Script rewrite + voice-over | 0.5 h | 0.5 h |
 | Sets + look gate | 1-1.5 h | 1.5 h |
 | Cast, animation, shot plan | 0.75 h | 1 h |
 | V1 first scene | 0.5 h | 0.5 h |

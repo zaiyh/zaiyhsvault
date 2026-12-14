@@ -4,3 +4,5 @@ Copies of the Claude skills this studio is made with, kept here so they are back
   frames, sword lightning, glowing eyes (its Blender worked example was deleted 2026-12-14; to be rebuilt in Roblox Studio).
 
 The video pipeline itself is `lab/MASTER-PROMPT.md` and `lab/stages/` (the old blocky-3d-story-video skill was deleted 2026-12-14).
+
+- `script-rewrite/`: rewrites zaiyh's script to fit all his script rules (the one merged list). Installed copy: ~/.claude/skills/script-rewrite.
