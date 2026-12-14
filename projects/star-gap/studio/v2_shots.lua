@@ -33,9 +33,11 @@ local function cave(k)   -- 0 up .. 1 down on the bed; each piece falls after it
 end
 local nA50 = 50   -- shot index of A50 (shots are added in order A1..A116)
 local add0 = add
+local swapped = nil   -- a face decal a shot swapped (A90 Dad smiles), put back before the next shot
 add = function(name, set, fn, emo)
   local i = n + 1
   add0(name, set, function(t, u, d, T)
+    if swapped then swapped[1].Texture = swapped[2]; swapped = nil end
     tally(31); cave(0); P.Star:ScaleTo(1)
     WATER.Color = i >= nA50 and Color3.fromRGB(104, 78, 46) or WATER0
     return fn(t, u, d, T)
@@ -155,7 +157,7 @@ add("A24 trash rains", "under", function(t, u, d, T)
 end, SC)
 add("A25 gap sign", "under", function(t, u, d, T)
   local s = near(UN, "GapSign", V(12007.6, 37, -7.6)).CFrame
-  return move((s * CFrame.new(1.2, -0.4, -6.4)).Position, (s * CFrame.new(-0.4, -0.1, -4.6)).Position, s.Position, s.Position + V(0, 0.1, 0), u, T), 40, 5
+  return move((s * CFrame.new(1.4, -0.6, -14)).Position, (s * CFrame.new(0.6, -0.4, -12.4)).Position, s.Position, s.Position + V(0, 0.1, 0), u, T), 60, 11
 end)
 ---------------------------------------------------------------- L9-L10 the Gap; sweeping under it
 add("A26 gap from below", "under", function(t, u, d, T)
@@ -407,9 +409,9 @@ local function rainStars(t, u, seed)
   local ms = { P.Comet3, P.Comet4, P.Comet5, P.Comet6 }   -- drawn 3x thick: a star at 250 studs read as a dot
   for i, m in ms do
     local k = (u * 1.1 + hash(seed .. i)) % 1
-    local a = V(11930 + 140 * hash(seed .. "x" .. i), 72 + 25 * hash(seed .. "y" .. i), -30 + 60 * hash(seed .. "z" .. i))
-    local b = a + V(44, -32, 16)
-    m.Head.Size = V(4, 4, 4); for j = 1, 3 do local tl = m["Tail" .. j]; tl.Size = V(({ 2.7, 1.8, 1.05 })[j], ({ 2.7, 1.8, 1.05 })[j], tl.Size.Z) end
+    local a = V(11962 + 70 * hash(seed .. "x" .. i), 30 + 20 * hash(seed .. "y" .. i), 62 + 40 * hash(seed .. "z" .. i))
+    local b = a + V(22, -16, 8)
+    m.Head.Size = V(2.2, 2.2, 2.2); for j = 1, 3 do local tl = m["Tail" .. j]; tl.Size = V(({ 1.2, 0.8, 0.45 })[j], ({ 1.2, 0.8, 0.45 })[j], tl.Size.Z) end
     comet(m, a:Lerp(b, k), (b - a).Unit, 60)
   end
 end
@@ -540,12 +542,12 @@ local function holding(t, up, dy)
 end
 add("A81 catches", "under", function(t, u, d, T)
   local kid = holding(t, 70); head(kid, -8, 0); solve(kid)
-  local hc = Act.handsCF(kid, 0.2); star(P.Star, hc, 6 - 3 * u); burst(CFrame.new(hc.Position), u, 0.5)
+  local hc = Act.handsCF(kid, -0.3); star(P.Star, hc, 3.2 - 1.4 * u); burst(CFrame.new(hc.Position), u, 0.5)
   return OSCam.push("A81", { sub = kid, size = "waist", yaw = 10 }, u, d, T)
 end)
 add("A82 warm star", "under", function(t, u, d, T)
   local kid = holding(t, 62); head(kid, -20, 0); solve(kid)
-  local hc = Act.handsCF(kid, 0.2); star(P.Star, hc * CFrame.Angles(0, t, 0), 3 + 1.5 * math.sin(T * 6))
+  local hc = Act.handsCF(kid, -0.3); star(P.Star, hc * CFrame.Angles(0, t, 0), 1.9 + 0.6 * math.sin(T * 6))
   local h = hrp(kid)
   return move((h * CFrame.new(0.8, 0.6, -3.2)).Position, (h * CFrame.new(0.7, 0.55, -2.7)).Position, hc.Position, hc.Position, u, T), 48, 3
 end)
@@ -585,6 +587,8 @@ add("A89 dad turns", "homeday", function(t, u, d, T)
 end)
 add("A90 clear eyes", "homeday", function(t, u, d, T)
   local dad = dadTurns(t, 1); head(dad, 0, 0); solve(dad)
+  local fd = dad.Head:FindFirstChildOfClass("Decal")
+  if fd then swapped = { fd, fd.Texture }; fd.Texture = "rbxassetid://106784400879270" end
   return OSCam.push("A90", { sub = dad, size = "close", yaw = 8 }, u, d, T)
 end)
 local function hugPair(t)
@@ -703,9 +707,9 @@ add("A113 scared", "mayor", function(t, u, d, T)
   return shotM(move(V(12001.2, 34.4, -3.0), V(12001, 34.7, -3.4), h, h, u, T), 40, 4)
 end)
 add("A114 next star", "reveal", function(t, u, d, T)
-  star(P.Star, CFrame.new(12012, 96, -40) * CFrame.Angles(0, 0, t), 3 + 1.5 * math.sin(T * 5)); P.Star:ScaleTo(10)
+  star(P.Star, CFrame.new(12002, 17, 128) * CFrame.Angles(0, 0, t), 3 + 1.5 * math.sin(T * 5)); P.Star:ScaleTo(2.5)
   local kid = rig("Kid"); at(kid, L(-3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
-  return move(V(11998, 7, 176), V(12001, 8.5, 162), V(12002, 42, 40), V(12004, 47, 40), u, T), 62, 20
+  return move(V(11995.6, 3.9, 165.5), V(11996.4, 4.1, 164.4), V(12002, 15, 128), V(12002.3, 15.6, 128), u, T), 60, 5
 end)
 add("A115 where to stand", "under", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, L(4.8, 1.4), L(2.4, -1.4), t, { speed = 1.6 }); head(kid, 30 * clamp(u * 2 - 0.6), 0); solve(kid)
