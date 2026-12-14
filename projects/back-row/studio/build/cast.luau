@@ -14,7 +14,7 @@ local SKIRT = { 7152900178, 6929138450 }
 -- Light face, which is painted on his mesh head). Picked from assets/roblox/clothing/back-row/faces.jpg; skin set to
 -- match each face's own skin tone.
 local CAST = {
-  Hana = { { 15742909574 }, 127172845434228, SKIN.e, 0.98, true },
+  Hana = { { 14629878137 }, 127172845434228, SKIN.e, 0.98, true },
   Ryo  = { { 14610424896 }, 15986197604, SKIN.b, 1.04 },
   RyoA = { { 15519715774 }, 125006124328177, SKIN.b, 1.0 },
   RyoB = { { 16103497571 }, 72034962962368, SKIN.b, 1.02 },
@@ -106,6 +106,24 @@ for name, s in CAST do
   else d.Texture = "rbxassetid://" .. s[2]; report[#report + 1] = name .. " face acc " .. s[2] .. " failed" end
   local bc = r:FindFirstChildOfClass("BodyColors")
   for _, k in { "HeadColor3", "LeftArmColor3", "RightArmColor3", "LeftLegColor3", "RightLegColor3", "TorsoColor3" } do bc[k] = s[3] end
+  -- Light's body for everyone (zaiyh 2026-12-14: "the other characters still look wrong ... rebuild the bodies ...
+  -- light is fine"): clone the MC, keep his slim torso/limbs, move this character's head (+ hair, face) onto his neck,
+  -- their clothes and skin on.
+  do
+    local m = out.MC:Clone(); m.Name = name
+    for _, c in m:GetChildren() do if c:IsA("Shirt") or c:IsA("Pants") or c:IsA("Accessory") or c:IsA("BodyColors") then c:Destroy() end end
+    for _, c in r:GetChildren() do if c:IsA("Shirt") or c:IsA("Pants") or c:IsA("BodyColors") then c:Clone().Parent = m end end
+    local h, rn, mn = r.Head, r.Torso.Neck, m.Torso.Neck
+    m.Head:Destroy()
+    local newcf = m.Torso.CFrame * mn.C0 * rn.C1:Inverse()
+    local delta = newcf * h.CFrame:Inverse()
+    for _, acc in r:GetChildren() do
+      if acc:IsA("Accessory") then acc.Handle.CFrame = delta * acc.Handle.CFrame; acc.Parent = m end
+    end
+    h.CFrame = newcf; h.Parent = m; mn.Part1 = h; mn.C1 = rn.C1
+    for _, d in m:GetDescendants() do if d:IsA("Motor6D") then d:SetAttribute("RestC0", nil) end end
+    r:Destroy(); r = m
+  end
   r:ScaleTo(s[4])
   if name == "Hana" then   -- clue 1: the pink hair tie on her right wrist, every shot
     local arm = r["Right Arm"]

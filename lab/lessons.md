@@ -23,6 +23,9 @@ REVERTED the same day (zaiyh: "The characters look too big what happened to the 
 RestC0 spread every body to full 1.0 spacing, so the cast he had approved read bigger. Rule: the approved cast's look
 IS the target; a "bug fix" that changes how an approved character looks is a look change and goes to zaiyh as a
 before/after BEFORE it lands.
+FIX (zaiyh: "rebuild the bodies from scratch ... light is fine"): every character is now a clone of the MC's Light
+body (slim torso 1.83 x 0.89, limbs ~0.8) with only its own head (hair + face), skin and clothes moved on
+(cast.luau). Hana: one-colour brown bob 14629878137. Rule: one approved body for the whole cast.
 
 **2026-12-14 Back Row girls: shorts rejected, Hana's hair two-tone (zaiyh: "why is her hair multicolored? This shorts
 look terrible ... just give her the same pants as the men").** What I did: (1) offered flat brown shorts over tights;
