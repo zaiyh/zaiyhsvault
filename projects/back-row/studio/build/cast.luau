@@ -9,6 +9,7 @@ local C = Color3.fromRGB
 local SKIN = { a = C(240, 200, 166), b = C(226, 182, 146), c = C(204, 150, 112), e = C(248, 214, 184) }
 local FACE = { "106784400879270", "4635943840", "629933140", "150070305", "209715003" }
 local SKIRT = { 7152900178, 6929138450 }
+local SKIRT3D = 18561580337   -- 3D pleated skirt (R6 waist accessory) over the leg paint: zaiyh 2026-12-14 "the females have no pants"
 -- name = { hair ids, face, skin, scale, girl?, shirt/pants override }
 -- faces: catalog anime face accessories (zaiyh 2026-12-14: "the faces are boring especially on Hana"; he likes the MC's
 -- Light face, which is painted on his mesh head). Picked from assets/roblox/clothing/back-row/faces.jpg; skin set to
@@ -94,8 +95,9 @@ for name, s in CAST do
   else
     uShirt:Clone().Parent = r
     if s[5] then
-      local sk = load(SKIRT[(#name % #SKIRT) + 1])
-      if sk and sk:IsA("Pants") then sk:Clone().Parent = r else report[#report + 1] = name .. " skirt failed"; uPants:Clone().Parent = r end
+      -- no flat Pants: dark tights (leg colour, set below) under the 3D skirt; the flat skirt paint read as bare legs
+      local s3 = load(SKIRT3D)
+      if not (s3 and s3:IsA("Accessory") and wear(r, s3)) then report[#report + 1] = name .. " 3D skirt failed" end
     else uPants:Clone().Parent = r end
   end
   for _, id in s[1] do
@@ -109,6 +111,7 @@ for name, s in CAST do
   else d.Texture = "rbxassetid://" .. s[2]; report[#report + 1] = name .. " face acc " .. s[2] .. " failed" end
   local bc = r:FindFirstChildOfClass("BodyColors")
   for _, k in { "HeadColor3", "LeftArmColor3", "RightArmColor3", "LeftLegColor3", "RightLegColor3", "TorsoColor3" } do bc[k] = s[3] end
+  if s[5] and not s[6] then bc.LeftLegColor3 = C(36, 34, 42); bc.RightLegColor3 = C(36, 34, 42) end   -- black tights
   r:ScaleTo(s[4])
   if name == "Hana" then   -- clue 1: the pink hair tie on her right wrist, every shot
     local arm = r["Right Arm"]

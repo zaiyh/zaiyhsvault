@@ -18,6 +18,9 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Seated people sit ON the seat with legs hanging; feet on real ground; nothing through a body, chair or wall.
 - Held props are attached to the hand and read as the object (a lit lantern, not a black block).
 
+- Skirts are 3D (a catalog waist-accessory skirt over sock/tights leg paint), never a flat classic Pants texture alone:
+  on R6 that reads as bare legs (zaiyh 2026-12-14: "Why do the females have no pants make a skirt").
+
 ## Faces
 - Bold decals that change with the beat (EMO table: scared, worried, angry...).
 - Named characters get faces with character (bold anime eyes, highlights, brows; blush for girls), chosen from a

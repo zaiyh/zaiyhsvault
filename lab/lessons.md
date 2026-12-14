@@ -5,6 +5,12 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row board v7: girls look like they have no pants (zaiyh: "Why do the females have no pants make a
+skirt for the pants").** What I did: gave the girls a classic "skirt" Pants texture only; on an R6 rig it is flat paint
+on the legs, so from most angles the girls read as bare-legged. What he wanted: a real skirt. Rule: girls in skirts wear
+a 3D skirt (catalog waist-accessory skirt, as Studio wears it) over leg paint that reads as socks/tights; check every
+girl full-figure from front and side in the lineup. Check: full-figure lineup frame per girl before any send. (stage 4)
+
 **2026-12-14 Back Row gate stills: boring faces (zaiyh: "the faces are boring especially on Hana").** What I did:
 gave the cast plain classic catalog faces (Hana a round-eyed line face, ":|"-type mouths), picked by id without a
 lineup. What he wanted: faces with character, Hana most of all (the lead girl). Rule: pick every named character's
