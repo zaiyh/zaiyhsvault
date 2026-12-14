@@ -89,8 +89,9 @@ Rules that came out of testing:
 
 One recipe per shot type: his frame, ours, the call, what went wrong before. His frames are the middle frame of
 the clip, half size, in `cookbook/` (all 8 on one sheet: `cookbook/os_sheet.png`). Ours are the middle frame of
-the approved Star Gap final (`renders/star-gap/final`, frames from `projects/star-gap/sg_starts_v3.txt`), half size;
-his row over ours: `cookbook/compare_sheet.png`. Heights are % of frame height
+the approved Star Gap final (`renders/star-gap/final`, frames from `projects/star-gap/sg_starts_v3.txt`) or, where
+Star Gap had none, the test bed (`library/test/cookbook_shots.lua` on The Well's sets, stills in `out/cookbook_test*`),
+half size; his row over ours: `cookbook/compare_sheet.png`. Heights are % of frame height
 from the top; moves are measured (`out/ref/os_clips/index.md`). Lens heights on his frames are read by eye.
 Distances below are what the code computes at scale 1 (`distFor(h, fov) x 1.1`), before the solver shortens them.
 Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-souls-numbers.md`).
@@ -132,7 +133,10 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 - His: angry boy, head and chest fill ~70% of the width, eyes at ~40%, frame cut at the belt; the building and
   its red lamps readable behind. Lens just under his eyes. Push 21%, pan R 0.09w, tilt down 0.07h.
 - Ours (`cookbook/our_waist.png`, Star Gap A39, `size = "waist", dist = 7`): Dad's eyes at ~58%, the top third
-  empty wall. GAP: his eyes sit at ~40%. Check where the eyes land on the middle frame; lower `aim` (e.g. 3.6) to lift them.
+  empty wall. GAP: his eyes sit at ~40%. Tested (test bed C4/C5): on a standing person the default puts the eyes
+  at ~27%, and `aim = 3.6` cut the top of the head off. So the aim is right for standing people; a face that sits
+  low (A39) means the subject's head is lower than a standing head (sitting, bending): then pass `aim` = the
+  head's height over the feet minus 0.6.
 - Call: `OSCam.push("A10", { sub = rig, size = "waist", yaw = -30, avoid = { other } }, u, d, T)` (lens 4.0 = neck,
   aim 3.9, fov 36, frame 3.6 studs at ~6.1 away). A line over 2 s: `OSCam.jump("A73", { sub = rig, size = "waist", yaw = 15 }, k, n, u, d, T)`, n pieces each ~22% closer.
 - Avoid: a table between two people with the lens side-on (use 4 instead). No view repeated within 3 shots.
@@ -141,10 +145,10 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 - His: the listener's sweater shoulder is the bottom-right ~25% of the frame, the speaker's face at ~47%, centre,
   framed by a round porthole, the red lever at left. Lens at the listener's shoulder. Push 64%, pan R 0.20w, tilt
   down 0.25h. (He has few true OTS shots; 010, which the kit names, is a two-shot behind crib rails.)
-- Ours: none yet (Star Gap had no OTS). Film one in the back-row samples.
+- Ours (`cookbook/our_ots.png`, test bed C1, `fov = 38`): Gran shouting, face at ~40%, the listener's shoulder as
+  foreground bottom left, the cottage behind. Matches his.
 - Call: `OSCam.ots("O1", { speaker = a, listener = b, side = 1, fov = 38 }, u, d, T)` (back 3.0, off 1.8, lens 0.45
-  below the listener's head, push 12% + 0.3 slide; `fov = 38` because the default 50 is too wide. Not filmed at 38
-  yet: look at the middle frame). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
+  below the listener's head, push 12% + 0.3 slide; `fov = 38` because the default 50 is too wide). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
 - Avoid: the listener's shoulder or flung arm covering the face (listener keeps arms down); the back of a head.
 
 **5. Insert (prop)** (`cookbook/os_insert.png`, clip 056, 1.5 s)
@@ -152,20 +156,24 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
   so the insert still has a face. Push 30%, pan R 0.10w, tilt down 0.11h.
 - Ours (`cookbook/our_insert.png`, Star Gap A10, a waist push on him, not a CFrame insert): the star held at
   chest height (~75%), his grin at ~50%. The same idea as his (prop + face); his prop sits higher (~44%).
-- Call (no insert move in the kit; push takes a CFrame as the subject): `OSCam.push("I1", { sub = CFrame.lookAt(propPos, propPos + towardLens), size = "close", aim = 3, lens = 3.4, push = 0.27 }, u, d, T)`
-  (the kit puts "feet" 3 below `sub`, so aim 3 lands on propPos and lens 3.4 sits 0.4 above it; frame 2.2 studs;
-  no face test on a CFrame subject, so check the frame by eye).
+- Call (no insert move in the kit): a waist push on the person holding the prop, aimed between the hands and
+  the face: `OSCam.push("I1", { sub = rig, size = "waist", yaw = 20, aim = 3.4, push = 0.27 }, u, d, T)`. Test bed C8
+  (`cookbook/test_insert_face.png`): face at ~25%, the book across the bottom third. It keeps the face test.
+  Tested and rejected (C6): a CFrame subject aimed at the prop (`size = "close"`) gave an unreadable frame of
+  arms and table, with no face.
 - Avoid: no-face inserts over 1 s, and only one that names its line; frame the prop AND who it acts on.
 
 **6. Close-up (peaks only, 3-5 per video)** (`cookbook/os_closeup.png`, clip 136, 2.8 s)
 - His: crying face fills ~75% of the width, hair top ~11%, eyes ~39%, beard/chin ~61%, caption at ~67%; jacket and
   red-lit wall behind. Barely moves: push 7%, roll +5 (ours stops at 1.5).
-- Ours (`cookbook/our_closeup.png`, Star Gap A5, `size = "close"`): cap at ~25%, eyes ~52%, mouth ~75%, chin
-  out of frame. GAP: too tight and too low. The kit aims at the head centre (aim 4.5), so the eyes sit mid-frame.
+- Star Gap A5 (kit defaults): cap at ~25%, eyes ~52%, mouth ~75%, chin out of frame: too tight and too low. The
+  kit aims at the head centre (aim 4.5), so the eyes sit mid-frame. Test bed C2 (`cookbook/test_closeup_default.png`)
+  showed the same: head top cut, chin at ~75%.
+- Ours (`cookbook/our_closeup.png`, test bed C3, `aim = 4.2, dist = 5`): head top ~10%, chin ~57% on the middle and
+  last frame. Matches his. (The test pose "startled" turned the head away: pick an action that faces the lens.)
 - Call: `OSCam.push("A5", { sub = rig, size = "close", yaw = 10, aim = 4.2, dist = 5 }, u, d, T)` (lens 4.4 = eyes,
-  fov 32). `aim = 4.2` puts the eyes near his ~39% and `dist = 5` frames ~2.6 studs, which puts the chin at ~58%
-  (worked out from the code; first tried in the back-row samples). The kit defaults, aim 4.5 and 2.2 studs, gave A5.
-  Use `still = true` for a held peak like his.
+  fov 32, frame ~2.6 studs). Use `still = true` for a held peak like his. Avoid "cry" in a close-up test: the
+  hands cover the face.
 - Avoid: too many close-ups (Bell); a chin below 62% of the frame height (check the LAST frame, the push lowers it).
 
 **7. Travel / walk-with** (`cookbook/os_travel.png`, clip 087, 0.9 s)
@@ -181,8 +189,10 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **8. Whip (real reveals and action only)** (`cookbook/os_whip.png`, clip 033, 2.7 s)
 - His: an astronaut tumbling past the lens on a spinning ring, motion-blurred, stars behind. Pull 8%, tilt up
   0.18h, roll -10, small shake.
-- Ours: none yet (Star Gap had none). Film one in the back-row samples.
-- Call: no whip move in the kit, and roll is capped at 1.5 deg (`MAXROLL`). Closest: a fast push,
+- Ours (`cookbook/our_whip.png`, test bed C7): a fast push on V5 pointing. It reads as an ordinary push, NOT a
+  whip: no blur, no roll. GAP: the kit can't whip.
+- Call: no whip move in the kit, and roll is capped at 1.5 deg (`MAXROLL`). Until one is added (a code change,
+  zaiyh's OK first), use the fast push only where an ordinary push is fine:
   `OSCam.push("W1", { sub = rig, size = "full", push = 0.35, pan = 0.25, roll = 1.5 }, u, d, T)`.
 - Avoid: whips anywhere but real reveals, and keep them small; look at one mid-whip frame per whip.
 

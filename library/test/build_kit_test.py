@@ -116,3 +116,4 @@ def build(shots_file, out):
 build("kit_shots.lua", "KitTest.lua")
 build("action_shots.lua", "ActionTest.lua")
 build("set_shots.lua", "SetTest.lua")
+build("cookbook_shots.lua", "CookbookTest.lua")
