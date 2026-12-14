@@ -39,10 +39,10 @@ local rng = Random.new(11)
 newChunk("Ground")
 local function lawn(x0, x1, z0, z1) P("Lawn", V(x1 - x0, 0.3, z1 - z0), at((x0 + x1) / 2, 0.15, (z0 + z1) / 2), LAWN, M.Grass) end
 lawn(-80, 80, -100, -12); lawn(-80, 80, 12, 100); lawn(-80, -14, -12, 12); lawn(14, 80, -12, 12)
-P("Avenue", V(8, 0.34, 88), at(0, 0.17, -56), C(176, 168, 150), M.Pavement)
-P("CrossPath", V(150, 0.34, 5), at(0, 0.17, -40), C(176, 168, 150), M.Pavement)
-P("CrossPath", V(150, 0.34, 5), at(0, 0.17, 40), C(176, 168, 150), M.Pavement)
-for _, x in { -40, 40 } do P("SidePath", V(5, 0.34, 190), at(x, 0.17, 0), C(176, 168, 150), M.Pavement) end
+P("Avenue", V(8, 0.34, 88), at(0, 0.17, -56), C(226, 220, 206), M.Marble)
+P("CrossPath", V(150, 0.34, 5), at(0, 0.17, -40), C(226, 220, 206), M.Marble)
+P("CrossPath", V(150, 0.34, 5), at(0, 0.17, 40), C(226, 220, 206), M.Marble)
+for _, x in { -40, 40 } do P("SidePath", V(5, 0.34, 190), at(x, 0.17, 0), C(226, 220, 206), M.Marble) end
 -- railing round the deck edge (seen from below in every big wide)
 local function rail(a, b)
   local len = (b - a).Magnitude; local mid = (a + b) / 2
@@ -310,6 +310,112 @@ P("Rug", V(8, 0.1, 6), at(6, 0.45, 8), C(60, 70, 120), M.Fabric)
 P("Painting", V(0.2, 4, 6), at(14.4, 7, 4), C(196, 156, 74), M.Metal)
 local pn = P("PaintingCanvas", V(0.1, 3.2, 5.2), at(14.3, 7, 4), C(70, 90, 120), M.SmoothPlastic)
 text(pn, Enum.NormalId.Left, "OUR STARS", GOLDL, 40, Enum.Font.Fondamento)
+flush()
+
+---------------------------------------------------------------- premium landscaping (zaiyh 2026-12-14: "better landscaping", "needs to be premium")
+-- mowed lawn stripes, low box-hedge parterres filled with flowers, gravel paths with gold-edged borders, cypress
+-- avenues, cone and spiral topiary, lily ponds, marble gazebos with gold domes, flower urns, lit path lamps
+local FLOWERS = { C(196, 64, 82), C(224, 186, 84), C(232, 226, 232), C(140, 90, 170), C(226, 128, 156), C(110, 130, 200) }
+local GRAVEL = C(214, 206, 188)
+local function bed(x, z, w, d, col)
+  P("BedEdge", V(w + 0.8, 0.9, d + 0.8), at(x, 0.45, z), C(40, 78, 46), M.Grass)
+  for _, s in { -1, 1 } do -- a thin gold kerb round the bed, not a lid
+    P("BedEdgeGold", V(w + 0.9, 0.14, 0.14), at(x, 0.92, z + s * (d / 2 + 0.4)), GOLD, M.Foil)
+    P("BedEdgeGold", V(0.14, 0.14, d + 0.9), at(x + s * (w / 2 + 0.4), 0.92, z), GOLD, M.Foil)
+  end
+  P("BedLeaves", V(w, 0.6, d), at(x, 0.55, z), C(40, 74, 42), M.Grass)
+  for i = 0, math.floor(w / 0.55) - 1 do for j = 0, math.floor(d / 0.55) - 1 do
+    if rng:NextNumber() < 0.7 then P("Flower", V(0.32, 0.32, 0.32), at(x - w / 2 + 0.28 + i * 0.55, 0.92 + rng:NextNumber(0, 0.12), z - d / 2 + 0.28 + j * 0.55), col or FLOWERS[rng:NextInteger(1, #FLOWERS)], M.Fabric, Enum.PartType.Ball).CastShadow = false end
+  end end
+end
+local function cypress(x, z, s)
+  cylY("CypTrunk", 0.5 * s, 1.4 * s, at(x, 0.7 * s, z), C(80, 60, 44), M.Wood)
+  for k = 0, 3 do P("Cypress", V(2.2 - k * 0.45, 3.2, 2.2 - k * 0.45) * s, at(x, (2.6 + k * 1.9) * s, z), C(30, 62, 40), M.Grass, Enum.PartType.Ball) end
+end
+local function spiral(x, z)
+  P("TopiaryPot", V(1.6, 1.2, 1.6), at(x, 0.6, z), C(236, 232, 224), M.Marble); P("TopiaryPotRim", V(1.8, 0.2, 1.8), at(x, 1.25, z), GOLD, M.Foil)
+  for k = 0, 3 do P("Topiary", V(1.6 - k * 0.3, 1.6 - k * 0.3, 1.6 - k * 0.3), at(x, 2.2 + k * 1.3, z), C(44, 88, 50), M.Grass, Enum.PartType.Ball) end
+end
+local function pond(x, z, r)
+  cylY("PondRim", r * 2 + 1, 0.7, at(x, 0.35, z), C(230, 224, 212), M.Marble)
+  cylY("PondRimGold", r * 2 + 1.1, 0.2, at(x, 0.6, z), GOLD, M.Foil)
+  local wtr = cylY("PondWater", r * 2, 0.2, at(x, 0.66, z), C(34, 80, 100), M.Glass); wtr.Transparency = 0.05
+  for i = 1, 6 do local a = rng:NextNumber(0, 6.28); local rr = rng:NextNumber(0.4, r - 0.8); cylY("LilyPad", rng:NextNumber(0.7, 1.1), 0.08, at(x + math.cos(a) * rr, 0.76, z + math.sin(a) * rr), C(70, 130, 70), M.LeafyGrass) end
+  for i = 1, 3 do local a = rng:NextNumber(0, 6.28); P("Lily", V(0.35, 0.35, 0.35), at(x + math.cos(a) * (r - 1), 0.9, z + math.sin(a) * (r - 1)), C(246, 190, 210), M.Neon, Enum.PartType.Ball).CanQuery = false end
+  local g = P("PondGlow", V(0.4, 0.2, 0.4), at(x, 0.5, z), C(120, 200, 255), M.Neon); g.CanQuery = false; light(g, C(120, 200, 255), 0.8, r * 2 + 2)
+end
+local function gazebo(x, z)
+  cylY("GazeboFloor", 7, 0.6, at(x, 0.5, z), C(230, 224, 212), M.Marble)
+  for a = 0, 5 do cylY("GazeboColumn", 0.5, 5, at(x + math.cos(a * math.pi / 3) * 3, 3.3, z + math.sin(a * math.pi / 3) * 3), C(240, 236, 228), M.Marble) end
+  cylY("GazeboRing", 7.2, 0.6, at(x, 6.1, z), GOLD, M.Foil)
+  for k = 0, 3 do cylY("GazeboRoof", 7 - k * 1.6, 0.8, at(x, 6.7 + k * 0.7, z), GOLD, M.Foil) end
+  P("GazeboTop", V(0.7, 0.7, 0.7), at(x, 9.6, z), GOLD, M.Foil, Enum.PartType.Ball)
+  local l = P("GazeboLantern", V(0.6, 0.8, 0.6), at(x, 5.2, z), GOLDL, M.Neon); l.CanQuery = false; lamp(l, C(255, 206, 140), 1.2, 10)
+end
+local function urn(x, z)
+  P("UrnPlinth", V(1.4, 1.4, 1.4), at(x, 0.7, z), C(236, 232, 224), M.Marble)
+  P("FlowerUrn", V(1.4, 1.2, 1.4), at(x, 2, z), GOLD, M.Foil, Enum.PartType.Ball)
+  for i = 1, 5 do P("UrnFlower", V(0.5, 0.5, 0.5), at(x + rng:NextNumber(-0.5, 0.5), 2.8 + rng:NextNumber(0, 0.4), z + rng:NextNumber(-0.5, 0.5)), FLOWERS[rng:NextInteger(1, #FLOWERS)], M.Fabric, Enum.PartType.Ball) end
+end
+local function pathLamp(x, z)
+  P("PathLampPost", V(0.25, 2, 0.25), at(x, 1, z), C(40, 36, 30), M.Metal)
+  local g = P("PathLamp", V(0.5, 0.5, 0.5), at(x, 2.2, z), GOLDL, M.Neon, Enum.PartType.Ball); g.CanQuery = false
+  if rng:NextNumber() < 0.5 then light(g, C(255, 206, 140), 0.7, 7) end
+end
+
+newChunk("LawnStripes") -- mowed stripes: alternate a lighter green across every lawn
+for x = -78, 78, 6 do
+  for _, zr in { { -98, -14 }, { 14, 98 } } do P("Stripe", V(3, 0.32, zr[2] - zr[1]), at(x, 0.16, (zr[1] + zr[2]) / 2), C(88, 140, 74), M.Grass) end
+end
+flush()
+local MANS = { { -56, -66, 22, 18, 1 }, { 56, -62, 20, 18, 1 }, { -56, 4, 18, 22, 1 }, { 56, 0, 20, 20, -1 }, { -54, 68, 22, 18, -1 }, { 56, 66, 20, 20, -1 } }
+for i, mm in MANS do
+  newChunk("Garden" .. i)
+  local cx, cz, w, d, face = mm[1], mm[2], mm[3], mm[4], mm[5]
+  local fz0 = cz + face * (d / 2 + 5.2) -- in front of the steps
+  -- gravel drive from the steps to the hedge, gold-edged
+  P("Drive", V(4, 0.34, 4.4), at(cx, 0.17, fz0 + face * 2.2), GRAVEL, M.Pebble)
+  for _, sx in { -2.1, 2.1 } do P("DriveEdge", V(0.2, 0.3, 4.4), at(cx + sx, 0.3, fz0 + face * 2.2), GOLD, M.Foil) end
+  -- parterres either side of the drive: box-hedge frame, a flower fill per side, a spiral topiary at the centre
+  for _, sx in { -1, 1 } do
+    local bx = cx + sx * (w / 4 + 3.5)
+    bed(bx, fz0 + face * 2, w / 2 - 1, 3.2, FLOWERS[(i + (sx > 0 and 1 or 3)) % #FLOWERS + 1])
+    spiral(cx + sx * 3.2, fz0 + face * 0.6)
+  end
+  -- side gardens: one has a lily pond, one a gazebo; flower borders inside the hedges
+  local side = (i % 2 == 0) and 1 or -1
+  pond(cx - side * (w / 2 + 5), cz, 3)
+  gazebo(cx + side * (w / 2 + 5), cz - face * (d / 4))
+  for _, sx in { -1, 1 } do bed(cx + sx * (w / 2 + 8), cz + face * (d / 4), 1.4, d * 0.6) end
+  -- cypresses at the back corners, path lamps along the drive
+  for _, sx in { -1, 1 } do cypress(cx + sx * (w / 2 + 7), cz - face * (d / 2 + 6), rng:NextNumber(1.1, 1.4)) end
+  for _, sx in { -2.6, 2.6 } do pathLamp(cx + sx, fz0 + face * 3.8) end
+  flush()
+end
+-- the grand avenue from the gate to the fountain: cypress rows, flower urns, flower beds, path lamps
+newChunk("Avenue")
+for z = -90, -34, 7 do
+  for _, sx in { -1, 1 } do
+    if (z // 7) % 2 == 0 then cypress(sx * 9.5, z, 1.0) end
+    if (z // 7) % 2 == 0 then urn(sx * 5.2, z + 3.5) else pathLamp(sx * 4.6, z + 3.5) end
+  end
+end
+for _, sx in { -1, 1 } do bed(sx * 13, -62, 2.4, 50) end
+-- the open lawns between the gardens: beds and ball topiary along every walk, a lily pond at each crossing
+for _, zc in { -40, 40 } do
+  for x = -70, 70, 14 do if math.abs(x) > 10 and math.abs(x - 40) > 4 and math.abs(x + 40) > 4 then
+    for _, sz in { -1, 1 } do bed(x, zc + sz * 4.6, 8, 1.8); P("BallTopiary", V(2, 2, 2), at(x + 5.5, 1.2, zc + sz * 4.6), C(44, 88, 50), M.Grass, Enum.PartType.Ball) end
+  end end
+end
+for _, xc in { -40, 40 } do
+  for z = -84, 84, 14 do if math.abs(z) > 16 and math.abs(z - 40) > 4 and math.abs(z + 40) > 4 then
+    for _, sx in { -1, 1 } do bed(xc + sx * 4.6, z, 1.8, 8) end
+    cypress(xc + 4.6, z + 6, 0.9); cypress(xc - 4.6, z + 6, 0.9)
+  end end
+  for _, zc in { -40, 40 } do pond(xc, zc, 2.2) end
+end
+-- a ring of flower beds round the fountain
+for a = 0, 7 do bed(math.cos(a * math.pi / 4) * 10, -26 + math.sin(a * math.pi / 4) * 10, 2.4, 2.4, FLOWERS[a % #FLOWERS + 1]) end
 flush()
 
 root.Parent = town
