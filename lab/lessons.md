@@ -5,6 +5,10 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row girls: skirt rejected (zaiyh: "I'm not a fan of the skirt at all").** What I did: picked one
+3D skirt (brown pleated 18561580337) myself and sent it as the fix. What he wanted: to choose the look. Rule: a cast/
+wardrobe change goes to him as a side-by-side of 3-4 options on the character, never one pick. Check: options sheet. (stage 4)
+
 **2026-12-14 Back Row board v7: girls look like they have no pants (zaiyh: "Why do the females have no pants make a
 skirt for the pants").** What I did: gave the girls a classic "skirt" Pants texture only; on an R6 rig it is flat paint
 on the legs, so from most angles the girls read as bare-legged. What he wanted: a real skirt. Rule: girls in skirts wear
