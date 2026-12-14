@@ -22,3 +22,16 @@
 - Learned: hand-set dolly() lenses must never stop (half eased, half linear) and need a handheld drift, or the ends of shots read as frozen.
   Moves of 1-4 studs at 50 studs away read as static. A star falling from outside the frame never reads.
 - Not done yet: the purple bar in the street reveal (not used in V1); the A5 grey eyes are small patches over the brows (a stand-in).
+
+## V2 (2026-12-14): the draft cut, A1-A116 (140.5 s)
+- zaiyh said "Yes" to starting V2 after V1 was sent.
+- v2_shots.lua (A14-A116) after v1_shots.lua; CUTS on the voice's word starts from cuts_from_words.py (first 3 words of each
+  shots.md row matched in order; 2 words matched "the Gap." in the wrong line). v2_cuts.txt for video_check.
+- New sets in the driver: mayor (bedroom floor 31.4; its front wall FilmFlat goes out when the lens is behind it),
+  underday (the day mood), homeday (HOME with MorningSun on). New props: Ladder, Net2, Comet3-6, Dust, Trash, Baby.
+- Story state every frame: tally marks (31 unless the shot counts), the river brown from A50 on, the ceiling up until A94.
+- Restaged after the mid-frame sheets: OSCam found no lens in the HOME corners (window, chalk wall) -> hand-set lenses
+  there; the Gap POV from below is blocked by a deck beam over the hole (BeamZ at x 0), so A112 is filmed in the
+  bedroom; pony riding read as a tangle of legs -> she leads the pony; the door-bolt insert read as a flat wall -> a
+  closer angle on the door. Draft stand-ins: no ballroom set (A55 lawn dance), no trumpet prop, no bucket.
+- Pass-through scan 0 to fix (kid moved off the Gap's trash sacks; mayor lunges with bend, not a tilt, at the rail).
