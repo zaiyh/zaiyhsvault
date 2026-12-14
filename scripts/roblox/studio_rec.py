@@ -170,6 +170,8 @@ def main():
     s = Studio(studio_id=STUDIO)
     try:
         push(s, a.shots)
+        # Automatic quality drops shadows/detail when Studio is busy (found 2026-12-13): pin it to max for every recording
+        s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
         if a.push_only: print("pushed"); return
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
         frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n), a.step))
