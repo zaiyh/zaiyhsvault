@@ -394,7 +394,7 @@ for i = 0, 11 do
   local a = i / 12 * 2 * math.pi
   workspace.Terrain:FillBall(O + V(math.cos(a) * 440, -60, math.sin(a) * 440), rng:NextInteger(110, 150), Enum.Material.Grass)
 end
-local moon = P("Moon", V(46, 46, 46), at(-260, 260, -520), C(220, 230, 255), M.Neon, Enum.PartType.Ball); moon.CanQuery = false; moon.CastShadow = false
+-- the moon lives in library/sets/star_town/sky.luau (big and low behind the mountains)
 -- around the square: boarded shops, set back (nobody lives on the old square)
 for side = -1, 1, 2 do
   for _, z in { -14, 0, 14 } do house("Boarded", side * 24, z, 13.4, 14, 16, side, PLASTER[rng:NextInteger(1, #PLASTER)], { dark = true, doorOff = 0 }) end

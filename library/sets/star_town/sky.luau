@@ -58,5 +58,10 @@ for i = 0, 11 do
   local p = O + V(math.cos(a) * 330, 6, math.sin(a) * 330); local t = V(-math.sin(a), 0, math.cos(a)) * 170
   haze("ValleyMist", p - t, p + t, 80, C(150, 160, 210), 0.55, 0.9)
 end
+-- 4) a big full moon sitting low behind the far ranges to the north (-Z): over the deck in the street reveal
+local mp = O + V(150, 900, -1450)
+local moon = P("Moon", V(170, 170, 170), CF(mp), C(236, 238, 255), Enum.Material.Neon, Enum.PartType.Ball)
+haze("MoonHalo", mp - V(0, 260, 0), mp + V(0, 260, 0), 520, C(170, 180, 255), 0.55, 1)
+local st = workspace:FindFirstChild("StarTown"); local om = st and st:FindFirstChild("Moon", true); if om then om:Destroy() end   -- the small moon older Lower Town builds made
 root.Parent = workspace
-return "Sky: 9 shooting stars, Upper glow, valley mist"
+return "Sky: 9 shooting stars, Upper glow, valley mist, moon"
