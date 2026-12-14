@@ -19,6 +19,10 @@ NB_Cast.Me carried RestC0 attributes stamped at an old 0.75 scale, so Shots' res
 the shoulders and pulled the limbs in, on every frame so far. Fix: cast.luau scales head + hair/face about the neck
 (MC 0.74, others 0.88) and clears RestC0 on every Motor6D after building. Rule: after building a cast, clear RestC0
 and check head/torso ratio (~0.62-0.68) in a full-figure lineup next to an Old Souls frame. (stage 4)
+REVERTED the same day (zaiyh: "The characters look too big what happened to the sizing we made earlier"): clearing
+RestC0 spread every body to full 1.0 spacing, so the cast he had approved read bigger. Rule: the approved cast's look
+IS the target; a "bug fix" that changes how an approved character looks is a look change and goes to zaiyh as a
+before/after BEFORE it lands.
 
 **2026-12-14 Back Row girls: shorts rejected, Hana's hair two-tone (zaiyh: "why is her hair multicolored? This shorts
 look terrible ... just give her the same pants as the men").** What I did: (1) offered flat brown shorts over tights;
