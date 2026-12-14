@@ -10,7 +10,7 @@ import studio_rec as R
 raw, out, line = sys.argv[1:4]
 p = {k: float(v) for k, v in (x.split("=") for x in line.split())}
 for k in ("LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT"): setattr(R, k, p[k])
-R.SOFT = False; os.makedirs(out, exist_ok=True)
+R.SOFT = False; R.GAIN, R.COOL = 1.0, 0.0; os.makedirs(out, exist_ok=True)   # gain/cool applied here, not twice
 for f in sorted(glob.glob(os.path.join(raw, "*.jpg"))):
     x = np.asarray(Image.open(f).convert("RGB"), np.float32) / 255 * p["gain"] * np.array([1 - p["cool"], 1, 1 + p["cool"]], np.float32)
     R.polish(Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8))).save(os.path.join(out, os.path.basename(f)), quality=92)

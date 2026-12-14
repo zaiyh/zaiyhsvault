@@ -25,10 +25,12 @@ def post(raw):
 
 ROT = int(os.environ.get("REC_ROT", "90"))
 POLISH = os.environ.get("REC_POLISH", "1") == "1"
-SOFT = os.environ.get("REC_SOFT", "1") == "1"
-BP, GAMMA = float(os.environ.get("REC_BP", "0.02")), float(os.environ.get("REC_GAMMA", "0.6"))   # final black point + lift
+SOFT = os.environ.get("REC_SOFT", "0") == "1"   # off since 2026-12-13: his 1080p picture is crisp (the soften matched a 360p copy)
+# FROZEN 2026-12-13 (lab/prep-done.md): tune_search.py on the living room vs his 1080p videos, 11/14 tune_check targets
+BP, GAMMA = float(os.environ.get("REC_BP", "0.052")), float(os.environ.get("REC_GAMMA", "0.099"))   # final black point + lift
+GAIN, COOL = float(os.environ.get("REC_GAIN", "0.815")), float(os.environ.get("REC_COOL", "0.007"))   # pre-look exposure + white balance
 VIG = float(os.environ.get("REC_VIG", "0"))   # was 0.2 before 2026-12-13
-LIFT = float(os.environ.get("REC_LIFT", "0.3"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
+LIFT = float(os.environ.get("REC_LIFT", "0.0"))   # gamma on the mids for every frame; a frame whose info ends " lift=X" (a set exposed under in Studio) uses X   # texture flatten + light soften to Old Souls level (REC_SOFT=0 to skip)
 
 
 def shlift(a, s):
@@ -41,7 +43,7 @@ def polish(im, k=1.0, lift=None):
     Edge-preserving smoothing takes the grain out of textures, bright areas glow (two blur sizes), a light soften,
     then a warm S-curve grade with a bit more colour and a vignette. k scales the whole pass."""
     import cv2
-    a = np.asarray(im, np.float32) / 255
+    a = np.clip(np.asarray(im, np.float32) / 255 * GAIN * np.array([1 - COOL, 1, 1 + COOL], np.float32), 0, 1)
     s = cv2.bilateralFilter(a, 9, 0.1, 6)                          # grain out, edges kept
     a = a + (s - a) * 0.15 * k   # v2: was 0.7; Old Souls measures 1.7x our fine detail, it is crisp, not smoothed
     sm = cv2.resize(a, (a.shape[1] // 4, a.shape[0] // 4), interpolation=cv2.INTER_AREA)
@@ -94,9 +96,9 @@ def grade_os(a, bp=None, warm=None, sat=None):
     return a
 
 
-GBP, GWARM, GSAT = float(os.environ.get("REC_GBP", "0.09")), float(os.environ.get("REC_GWARM", "0.09")), float(os.environ.get("REC_GSAT", "-0.12"))
-GMID = float(os.environ.get("REC_GMID", "1.08"))
-GSOFT = float(os.environ.get("REC_GSOFT", "1.4"))
+GBP, GWARM, GSAT = float(os.environ.get("REC_GBP", "0.006")), float(os.environ.get("REC_GWARM", "0.032")), float(os.environ.get("REC_GSAT", "0.002"))
+GMID = float(os.environ.get("REC_GMID", "1.206"))
+GSOFT = float(os.environ.get("REC_GSOFT", "0.81"))
 
 # --- tiled mode: native-resolution 1080x1920 from a landscape viewport --------------------------------------------
 # The frame's camera is pitched to a few angles about its own centre (pure rotation, so the tiles stitch exactly) and

@@ -119,9 +119,10 @@ lamp(P(out, "StreetLamp", V(1.1, 0.7, 1.1), CF(at(1, -D / 2 - 8, 9)), warmLight,
 
 -- string lights over the window and along the bookshelf: small warm bulbs, every fourth one lights the wall
 local function stringLights(a, b, n, sag)
+  n = math.min(n, math.floor((b - a).Magnitude / 0.9))   -- bulbs at least 0.9 studs apart: packed bulbs merged into a white tube on camera
   for i = 0, n do
     local u = i / n; local p = a:Lerp(b, u) - V(0, sag * 4 * u * (1 - u), 0)
-    local bulb = P(root, "Bulb", V(0.6, 0.6, 0.6), CF(p), C(255, 246, 220), M.Neon, Enum.PartType.Ball)
+    local bulb = P(root, "Bulb", V(0.35, 0.35, 0.35), CF(p), C(255, 246, 220), M.Neon, Enum.PartType.Ball)
     bulb.CanQuery = false; bulb.CastShadow = false
     if i % 4 == 0 then light(bulb, warmLight, 0.35, 5) end
   end
