@@ -32,6 +32,7 @@ local function cylY(name, d, h, cf, color, mat, parent) return P(name, V(h, d, d
 local GOLD, GOLDL, WIN = C(196, 156, 74), C(255, 210, 130), C(255, 196, 110)
 local CREAM, CREAM2, ROOF = C(206, 192, 166), C(190, 178, 160), C(130, 74, 58)
 local HEDGE, LAWN = C(46, 86, 52), C(70, 116, 64)
+local MARBLE, BLUE = C(238, 234, 226), C(46, 64, 104)
 local rng = Random.new(11)
 
 ---------------------------------------------------------------- lawn, paths, edge railing
@@ -91,14 +92,54 @@ local function hedgeBox(cx, cz, w, d)
 end
 
 ---------------------------------------------------------------- mansions
-local function mansion(name, cx, cz, w, d, h, col, face)
+local function mansion(name, cx, cz, w, d, h, col, face, o)
+  o = o or {}
   newChunk(name)
   local m = chunk
-  P("Plinth", V(w + 1, 1.2, d + 1), at(cx, 0.6, cz), C(150, 144, 134), M.Slate)
-  P("Body", V(w, h, d), at(cx, h / 2 + 1, cz), col, M.Plaster)
-  P("Band", V(w + 0.4, 0.6, d + 0.4), at(cx, h / 2 + 1, cz), C(170, 160, 142), M.Marble)
-  P("Parapet", V(w + 0.6, 1.4, d + 0.6), at(cx, h + 1.7, cz), C(170, 160, 142), M.Marble)
-  P("RoofDeck", V(w - 1, 0.3, d - 1), at(cx, h + 1.3, cz), C(150, 120, 90), M.WoodPlanks)
+  -- rich look (zaiyh 2026-12-14: "they look too much like the ones under"): white marble, gold trim, blue slate
+  -- mansard roofs and turrets, a columned portico with a pediment, balconies, gold uplights washing the facade
+  col = MARBLE
+  P("Plinth", V(w + 1.6, 1.4, d + 1.6), at(cx, 0.7, cz), C(120, 116, 112), M.Granite)
+  for k = 0, 2 do P("Steps", V(10 - k, 0.45, 1.2), at(cx, 0.22 + k * 0.45, cz + face * (d / 2 + 4.6 - k * 1.1)), C(220, 214, 204), M.Marble) end
+  if o.hollow then -- a marble skin round a room that is already built (the mayor's bedroom); the back wall lifts out for filming
+    for _, s in { { V(w, h, 0.6), V(0, 0, -d / 2 + 0.3), "Skin" }, { V(w, h, 0.6), V(0, 0, d / 2 - 0.3), "FilmFlatSkin" }, { V(0.6, h, d), V(-w / 2 + 0.3, 0, 0), "Skin" }, { V(0.6, h, d), V(w / 2 - 0.3, 0, 0), "Skin" } } do
+      P(s[3], s[1], at(cx, h / 2 + 1, cz) + s[2], col, M.Marble)
+    end
+  else P("Body", V(w, h, d), at(cx, h / 2 + 1, cz), col, M.Marble) end
+  for _, by in { 1.6, h / 2 + 1 } do P("Band", V(w + 0.5, 0.6, d + 0.5), at(cx, by, cz), GOLD, M.Metal) end
+  P("Cornice", V(w + 1.2, 0.8, d + 1.2), at(cx, h + 1.2, cz), C(226, 220, 208), M.Marble)
+  P("CorniceGold", V(w + 1.3, 0.25, d + 1.3), at(cx, h + 0.7, cz), GOLD, M.Metal)
+  P("RoofDeck", V(w - 1, 0.3, d - 1), at(cx, h + 1.3, cz), C(120, 84, 60), M.WoodPlanks)
+  -- terrace balustrade (the roof party stands behind it)
+  for _, s in { { V(w, 0, 0), V(0, 0, -d / 2) }, { V(w, 0, 0), V(0, 0, d / 2) }, { V(0, 0, d), V(-w / 2, 0, 0) }, { V(0, 0, d), V(w / 2, 0, 0) } } do
+    local len, c0 = s[1].Magnitude, O + V(cx, Y + h + 1.6, cz) + s[2]
+    P("BalRail", (s[1].X ~= 0) and V(len, 0.4, 0.6) or V(0.6, 0.4, len), CF(c0 + V(0, 2.2, 0)), C(236, 232, 224), M.Marble)
+    for i = 0, math.floor(len / 1.4) do P("Baluster", V(0.35, 2, 0.35), CF(c0 - s[1] / 2 + s[1] * (i / math.floor(len / 1.4)) + V(0, 1, 0)), C(236, 232, 224), M.Marble) end
+  end
+  -- corner turrets on the front face: round towers with stepped cone roofs and gold finials
+  for _, sx in { -1, 1 } do
+    local tx, tz = cx + sx * (w / 2), cz + face * (d / 2)
+    local tw = 4.4
+    cylY("Turret", tw, h + 6, at(tx, (h + 6) / 2 + 1, tz), C(238, 234, 226), M.Marble)
+    cylY("TurretGold", tw + 0.3, 0.4, at(tx, h + 6.8, tz), GOLD, M.Metal)
+    for k = 0, 5 do cylY("TurretRoof", (tw + 0.8) * (1 - k / 6), 1.1, at(tx, h + 7.6 + k * 1.05, tz), BLUE, M.Slate) end
+    P("Finial", V(0.6, 0.6, 0.6), at(tx, h + 14.4, tz), GOLD, M.Metal, Enum.PartType.Ball)
+    P("FinialSpike", V(0.2, 1.6, 0.2), at(tx, h + 15.4, tz), GOLD, M.Metal)
+    for _, wy in { 5, h / 2 + 4.5, h + 3.5 } do
+      local wp = P("TurretWindow", V(1.2, 2.6, 0.2), at(tx, wy, tz + face * (tw / 2 - 0.05)), WIN, M.Neon); wp.CanQuery = false
+      P("TurretWinFrame", V(1.6, 3.0, 0.15), at(tx, wy, tz + face * (tw / 2 - 0.12)), GOLD, M.Metal)
+    end
+  end
+  -- balcony over the portico
+  P("Balcony", V(w * 0.5, 0.5, 2.4), at(cx, h / 2 + 1.2, cz + face * (d / 2 + 1.2)), C(230, 224, 214), M.Marble)
+  P("BalconyRail", V(w * 0.5, 0.3, 0.3), at(cx, h / 2 + 3.4, cz + face * (d / 2 + 2.3)), GOLD, M.Metal)
+  for i = 0, 10 do P("BalconyBar", V(0.18, 2, 0.18), at(cx - w * 0.25 + i * w * 0.05, h / 2 + 2.4, cz + face * (d / 2 + 2.3)), GOLD, M.Metal) end
+  -- gold uplights at the plinth washing the front face (from far away the rich houses glow; the poor ones never do)
+  for _, sx in { -0.3, 0.3 } do
+    local up = P("Uplight", V(0.6, 0.3, 0.6), at(cx + sx * w, 1.6, cz + face * (d / 2 + 1.4)), C(30, 28, 26), M.Metal)
+    local sp = Instance.new("SpotLight"); sp.Face = Enum.NormalId.Top; sp.Angle = 70; sp.Brightness = 3; sp.Range = h + 6; sp.Color = C(255, 196, 120); sp.Parent = up
+    up.CFrame = up.CFrame * CFrame.Angles(face * rad(-12), 0, 0)
+  end
   -- windows on all four sides, two floors, warm and gold-framed
   for _, f in { { V(0, 0, -1), w }, { V(0, 0, 1), w }, { V(-1, 0, 0), d }, { V(1, 0, 0), d } } do
     local n, len = f[1], f[2]
@@ -107,19 +148,47 @@ local function mansion(name, cx, cz, w, d, h, col, face)
       local off = -len / 2 + i * len / k
       for _, wy in { 3.6, h / 2 + 3.4 } do
         local pos = O + V(cx, Y + wy + 1, cz) + n * ((n.X ~= 0 and w or d) / 2 + 0.05) + (n.X ~= 0 and V(0, 0, off) or V(off, 0, 0))
-        local sz = n.X ~= 0 and V(0.2, 3.2, 1.8) or V(1.8, 3.2, 0.2)
-        local pane = P("Window", sz, CF(pos), (rng:NextNumber() < 0.15) and C(40, 44, 56) or WIN, M.Neon); pane.CanQuery = false
-        P("WinFrame", sz + (n.X ~= 0 and V(0.1, 0.5, 0.5) or V(0.5, 0.5, 0.1)), CF(pos - n * 0.05), GOLD, M.Metal)
+        -- tall arched windows (the poor have small square ones): pane + round top + gold frame + keystone
+        local sz = n.X ~= 0 and V(0.2, 4.6, 2) or V(2, 4.6, 0.2)
+        local lit = rng:NextNumber() > 0.12
+        local pane = P("Window", sz, CF(pos), lit and WIN or C(40, 44, 56), lit and M.Neon or M.Glass); pane.CanQuery = false
+        local arc = P("WindowArch", V(0.2, 2, 2), CF(pos + V(0, 2.3, 0)) * (n.X ~= 0 and CFrame.identity or CFrame.Angles(0, rad(90), 0)), lit and WIN or C(40, 44, 56), lit and M.Neon or M.Glass, Enum.PartType.Cylinder); arc.CanQuery = false
+        P("WinFrame", sz + (n.X ~= 0 and V(0, 0.6, 0.6) or V(0.6, 0.6, 0)), CF(pos - n * 0.12), GOLD, M.Metal)
+        P("Keystone", n.X ~= 0 and V(0.4, 0.8, 0.6) or V(0.6, 0.8, 0.4), CF(pos + V(0, 3.4, 0) + n * 0.1), C(236, 230, 218), M.Marble)
+        P("Pilaster", n.X ~= 0 and V(0.3, 5.6, 0.5) or V(0.5, 5.6, 0.3), CF(pos + (n.X ~= 0 and V(0, 0.2, 1.7) or V(1.7, 0.2, 0)) + n * 0.1), C(230, 224, 212), M.Marble)
       end
     end
   end
   -- penthouse with a pitched clay roof on the back half (the front half stays a party terrace)
   local pd = d * 0.45; local pz = cz - face * (d / 2 - pd / 2)
-  P("Penthouse", V(w - 2, 7, pd), at(cx, h + 5.5, pz), col, M.Plaster)
-  for i = -1, 1 do local g = P("PentWindow", V(1.8, 2.6, 0.2), at(cx + i * (w / 4), h + 5.5, pz + face * (pd / 2 + 0.05)), WIN, M.Neon); g.CanQuery = false end
-  local a = rad(30); local half = (w - 2) / 2 + 0.8; local sl = half / math.cos(a)
-  for _, s in { -1, 1 } do P("Roof", V(sl, 0.8, pd + 1.4), at(cx + s * half / 2, h + 9 + math.tan(a) * half / 2, pz) * CFrame.Angles(0, 0, -s * a), ROOF, M.ClayRoofTiles) end
-  P("Chimney", V(1.6, 5, 1.6), at(cx - w * 0.3, h + 11, pz), C(150, 120, 100), M.Brick)
+  -- blue slate mansard on the back half: stepped, steep, gold cresting, dormers
+  if not o.noMansard then
+  for k = 0, 4 do
+    P("Mansard", V(w - 2 - k * 1.3, 1.6, pd - k * 1.3), at(cx, h + 2.1 + k * 1.6, pz), BLUE, M.Slate)
+  end
+  P("Cresting", V(w - 7.2, 0.3, pd - 5.2), at(cx, h + 10.1, pz), GOLD, M.Metal)
+  for i = -1, 1 do
+    local dx = cx + i * (w / 4)
+    local dzp = pz + face * (pd / 2 - 0.6)
+    P("Dormer", V(2.4, 3, 1.6), at(dx, h + 4.4, dzp), C(236, 232, 224), M.Marble)
+    local g = P("DormerWindow", V(1.4, 2, 0.2), at(dx, h + 4.3, dzp + face * 0.82), WIN, M.Neon); g.CanQuery = false
+    P("DormerCap", V(2.8, 0.4, 2), at(dx, h + 6.1, dzp), BLUE, M.Slate)
+  end
+  end
+  for _, sx in { -0.36, 0.36 } do P("Chimney", V(1.4, 4, 1.4), at(cx + sx * w, h + 9, pz), C(220, 214, 204), M.Marble); P("ChimneyCap", V(1.8, 0.4, 1.8), at(cx + sx * w, h + 11.1, pz), GOLD, M.Metal) end
+  -- portico: four full-height columns and a pediment
+  local pz2 = cz + face * (d / 2 + 2.6)
+  for _, x in { -4.5, -1.5, 1.5, 4.5 } do
+    cylY("PorticoColumn", 1.1, h - 1, at(cx + x, (h - 1) / 2 + 1, pz2), C(240, 236, 228), M.Marble)
+    P("ColumnCap", V(1.5, 0.5, 1.5), at(cx + x, h - 0.3, pz2), GOLD, M.Metal)
+  end
+  P("Entablature", V(11, 1.2, 3.8), at(cx, h + 0.5, pz2 - face * 0.7), C(236, 232, 224), M.Marble)
+  for _, s in { -1, 1 } do
+    local wdg = Instance.new("WedgePart"); wdg.Name = "Pediment"; wdg.Anchored = true; wdg.Size = V(3.4, 3, 5.5); wdg.Color = C(236, 232, 224); wdg.Material = M.Marble
+    wdg.CFrame = at(cx + s * 2.75, h + 2.6, pz2 - face * 0.7) * CFrame.Angles(0, rad(s > 0 and -90 or 90), 0); wdg.Parent = chunk
+  end
+  P("PedimentGold", V(11.2, 0.25, 3.9), at(cx, h + 1.15, pz2 - face * 0.7), GOLD, M.Metal)
+  local crest = P("Crest", V(1.4, 1.4, 0.2), at(cx, h + 2.4, pz2 + face * 1.15), GOLDL, M.Neon, Enum.PartType.Ball); crest.CanQuery = false
   -- party string lights over the terrace
   for k = 0, 10 do
     local u = k / 10
@@ -129,12 +198,12 @@ local function mansion(name, cx, cz, w, d, h, col, face)
   -- door and porch on the face side
   local fz = cz + face * (d / 2 + 0.1)
   P("Door", V(4, 7, 0.3), at(cx, 4.5, fz), C(70, 46, 34), M.Wood)
-  for _, x in { -3.2, 3.2 } do P("Column", V(1, 9, 1), at(cx + x, 5.5, fz + face * 2.4), C(214, 200, 176), M.Marble) end
-  P("Porch", V(9, 0.6, 3.4), at(cx, 10.3, fz + face * 1.8), C(170, 160, 142), M.Marble)
+  P("DoorGold", V(4.6, 0.4, 0.4), at(cx, 8.2, fz), GOLD, M.Metal)
   for _, x in { -3.2, 3.2 } do local g = P("PorchLamp", V(0.7, 1, 0.7), at(cx + x, 7.4, fz + face * 0.6), GOLDL, M.Neon); g.CanQuery = false; lamp(g, C(255, 206, 140), 1.2, 9) end
   -- roof terrace: lanterns on the parapet (the party up there is lit, warm)
   for _, s in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do local g = P("RoofLantern", V(0.7, 1, 0.7), at(cx + s[1] * (w / 2 - 0.4), h + 3, cz + s[2] * (d / 2 - 0.4)), GOLDL, M.Neon); g.CanQuery = false; lamp(g, C(255, 196, 120), 1.0, 10) end
   flush()
+  if o.noGarden then return m end
   hedgeBox(cx, cz, w + 18, d + 18)
   newChunk(name .. "Garden")
   for i = 1, 4 do tree(cx + (i % 2 == 0 and 1 or -1) * (w / 2 + 6), cz + (i <= 2 and -1 or 1) * (d / 2 + 5), rng:NextNumber(0.85, 1.15)) end
@@ -183,22 +252,20 @@ local function wall(name, size, x, z) return P(name, size, at(x, MH / 2 + 0.4, z
 wall("BWallN", V(MW, MH, 1), 0, -MD / 2); wall("BWallW", V(1, MH, MD), -MW / 2, 0); wall("BWallE", V(1, MH, MD), MW / 2, 0)
 local front = wall("BWallS", V(MW, MH, 1), 0, MD / 2); front.Name = "FilmFlat"
 P("BedCeiling", V(MW, 1, MD), at(0, MH + 0.9, 0), C(214, 190, 140), M.Plaster)
--- upper floor and roof terrace (the mayor's party roof)
-P("UpperFloorBody", V(MW + 1, 12, MD + 1), at(0, MH + 7.4, 0), CREAM, M.Plaster)
-P("MParapet", V(MW + 1.6, 1.4, MD + 1.6), at(0, MH + 14, 0), C(170, 160, 142), M.Marble)
-P("MRoofDeck", V(MW - 0.5, 0.3, MD - 0.5), at(0, MH + 13.5, 0), C(150, 120, 90), M.WoodPlanks)
-for _, s in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do local g = P("RoofLantern", V(0.8, 1.1, 0.8), at(s[1] * (MW / 2), MH + 15.3, s[2] * (MD / 2)), GOLDL, M.Neon); g.CanQuery = false; lamp(g, C(255, 196, 120), 1.1, 11) end
--- the outside: windows, porch facing the fountain (north, -Z)
-for i = -2, 2 do
-  for _, wy in { 5, MH + 5 } do
-    local pane = P("Window", V(2, 3.4, 0.2), at(i * 5.5, wy, -MD / 2 - 0.6), WIN, M.Neon); pane.CanQuery = false
-    P("WinFrame", V(2.6, 4, 0.2), at(i * 5.5, wy, -MD / 2 - 0.55), GOLD, M.Metal)
-  end
-end
-P("MayorDoor", V(4.4, 8, 0.4), at(0, 4.4, -MD / 2 - 0.7), C(70, 46, 34), M.Wood)
-local ms = P("MayorSign", V(6, 1.2, 0.2), at(0, 9.6, -MD / 2 - 0.8), C(40, 46, 60))
-text(ms, Enum.NormalId.Front, "THE MAYOR", GOLDL, 40, Enum.Font.Fondamento)
--- inside: the Gap rail (gold), a chandelier right over it, the four-poster bed beside it, rugs, dresser
+-- the outside: the grandest mansion in town, hollow round the bedroom, front (-Z) to the fountain; dome instead of a mansard
+local MHT = 25
+flush()
+mansion("MayorHouse", 0, 0, MW + 1.4, MD + 1.4, MHT, MARBLE, -1, { hollow = true, noMansard = true, noGarden = true })
+newChunk("Mayor")
+local DY = MHT + 1.4
+cylY("DomeDrum", 12, 4, at(0, DY + 2, 6), MARBLE, M.Marble)
+P("Dome", V(12, 12, 12), at(0, DY + 4, 6), BLUE, M.Slate, Enum.PartType.Ball)
+cylY("DomeRing", 12.4, 0.5, at(0, DY + 4.1, 6), GOLD, M.Metal)
+cylY("DomeLantern", 2, 2.4, at(0, DY + 11.1, 6), GOLDL, M.Neon).CanQuery = false
+P("DomeSpire", V(0.3, 4, 0.3), at(0, DY + 14.1, 6), GOLD, M.Metal)
+for a = 0, 7 do local g = P("DrumWindow", V(1, 2.4, 1), at(math.cos(a * math.pi / 4) * 5.9, DY + 2, 6 + math.sin(a * math.pi / 4) * 5.9), WIN, M.Neon); g.CanQuery = false end
+local ms = P("MayorSign", V(6, 1.2, 0.2), at(0, 10.4, -MD / 2 - 1.0), C(40, 46, 60))
+text(ms, Enum.NormalId.Front, "THE MAYOR", GOLDL, 40, Enum.Font.Fondamento)-- inside: the Gap rail (gold), a chandelier right over it, the four-poster bed beside it, rugs, dresser
 for _, s in { { V(10.6, 0.3, 0.3), at(0, 3.2, -5.3) }, { V(10.6, 0.3, 0.3), at(0, 3.2, 5.3) }, { V(0.3, 0.3, 10.6), at(-5.3, 3.2, 0) }, { V(0.3, 0.3, 10.6), at(5.3, 3.2, 0) } } do P("GapRail", s[1], s[2], GOLD, M.Metal) end
 for _, x in { -5.3, 5.3 } do for _, z in { -5.3, 5.3 } do P("GapRailPost", V(0.4, 3.2, 0.4), at(x, 1.6, z), GOLD, M.Metal) end end
 local ch = P("Chandelier", V(3, 0.6, 3), at(0, MH - 1.4, 0), GOLD, M.Metal)

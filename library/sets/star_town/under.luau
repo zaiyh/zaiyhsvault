@@ -32,12 +32,14 @@ local function cylY(name, d, h, cf, color, mat) return P(name, V(h, d, d), cf * 
 
 local WARM, BULB, WIN = C(255, 206, 150), C(255, 168, 84), C(255, 184, 104)
 local stone, stoneDark, woodC, woodD = C(104, 112, 118), C(70, 76, 82), C(118, 84, 58), C(78, 56, 40)
+local ROOFS = { { C(118, 70, 56), M.ClayRoofTiles }, { C(134, 84, 62), M.ClayRoofTiles }, { C(96, 62, 52), M.ClayRoofTiles }, { C(104, 84, 64), M.WoodPlanks }, { C(84, 86, 90), M.Slate }, { C(120, 100, 80), M.WoodPlanks } }
+local CLOTH = { C(176, 72, 64), C(70, 96, 150), C(214, 204, 180), C(196, 160, 70), C(92, 130, 96), C(150, 110, 150) }
 local PLASTER = { C(150, 168, 170), C(178, 170, 150), C(140, 150, 164), C(170, 150, 136), C(132, 156, 146), C(160, 160, 168) }
 local rng = Random.new(7)
 
 ---------------------------------------------------------------- ground
 newChunk("Ground")
-P("Ground", V(420, 2, 420), at(0, -1, 0), C(64, 62, 58), M.Ground)
+P("Ground", V(420, 2, 420), at(0, -0.95, 0), C(64, 62, 58), M.Ground)
 P("Street", V(20, 0.4, 400), at(0, 0.2, 0), C(98, 96, 92), M.Cobblestone)
 P("Square", V(48, 0.42, 44), at(0, 0.21, 0), C(112, 108, 100), M.Pavement)
 cylY("GapCircle", 12, 0.44, at(0, 0.22, 0), C(88, 92, 96), M.Slate)
@@ -90,9 +92,30 @@ local function house(name, xf, z, w, d, h, side, col, o)
     local a = rad(32); local half = d / 2 + 0.6
     local sl = half / math.cos(a)
     for _, s in { -1, 1 } do
-      P("Roof", V(sl, 0.7, w + 1.2), at(cx + s * half / 2, h + 0.6 + math.tan(a) * half / 2, z) * CFrame.Angles(0, 0, -s * a), C(118, 70, 56), M.ClayRoofTiles, nil, m)
+      local rc = ROOFS[rng:NextInteger(1, #ROOFS)]
+      local rf = P("Roof", V(sl, 0.7, w + 1.2), at(cx + s * half / 2, h + 0.6 + math.tan(a) * half / 2, z) * CFrame.Angles(0, 0, -s * a), rc[1], rc[2], nil, m)
+      -- patched and mended: the poor fix their roofs with whatever they have
+      if rng:NextNumber() < 0.45 then P("Patch", V(rng:NextNumber(1.5, 3), 0.2, rng:NextNumber(1.5, 3.5)), rf.CFrame * CFrame.new(rng:NextNumber(-1.5, 1.5), 0.4, rng:NextNumber(-w / 3, w / 3)), ({ C(110, 92, 70), C(90, 90, 92), C(126, 104, 74) })[rng:NextInteger(1, 3)], ({ M.WoodPlanks, M.CorrodedMetal, M.Wood })[rng:NextInteger(1, 3)], nil, m) end
     end
     P("Chimney", V(1.6, 4, 1.6), at(cx + d * 0.2, h + 3.4, z + w * 0.25), C(110, 100, 94), M.Brick, nil, m)
+    P("ChimneyPot", V(0.7, 0.8, 0.7), at(cx + d * 0.2, h + 5.8, z + w * 0.25), C(96, 70, 56), M.Brick, nil, m)
+  elseif not o.dark then
+    -- flat roofs are where the poor live too: water barrels, crates, washing, pots, a tarp lean-to
+    local ry = h + 0.6
+    if rng:NextNumber() < 0.7 then cylY("RoofBarrel", 1.8, 2.4, at(cx + rng:NextNumber(-d / 3, d / 3), ry + 1.2, z + rng:NextNumber(-w / 3, w / 3)), C(92, 64, 44), M.Wood, m) end
+    if rng:NextNumber() < 0.6 then P("RoofCrate", V(1.6, 1.4, 1.6), at(cx + rng:NextNumber(-d / 3, d / 3), ry + 0.7, z + rng:NextNumber(-w / 3, w / 3)) * CFrame.Angles(0, rng:NextNumber(0, 1.5), 0), C(140, 108, 72), M.WoodPlanks, nil, m) end
+    if rng:NextNumber() < 0.55 then
+      local lz0, lz1 = z - w * 0.4, z + w * 0.4
+      P("WashLine", V(0.08, 0.08, lz1 - lz0), at(cx, ry + 2.6, z), C(40, 36, 30), M.SmoothPlastic, nil, m).CanQuery = false
+      for k = 1, rng:NextInteger(3, 6) do P("Washing", V(0.1, rng:NextNumber(1, 1.8), rng:NextNumber(0.8, 1.6)), at(cx, ry + 1.9, lz0 + (lz1 - lz0) * k / 7), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric, nil, m).CanQuery = false end
+      for _, lz in { lz0, lz1 } do P("WashPole", V(0.2, 3, 0.2), at(cx, ry + 1.5, lz), woodD, M.Wood, nil, m) end
+    end
+    if rng:NextNumber() < 0.35 then
+      local tx = cx + side * (d / 2 - 2.2)
+      P("TarpPost", V(0.2, 2.6, 0.2), at(tx, ry + 1.3, z - 1.4), woodD, M.Wood, nil, m); P("TarpPost", V(0.2, 2.6, 0.2), at(tx, ry + 1.3, z + 1.4), woodD, M.Wood, nil, m)
+      P("Tarp", V(3.4, 0.1, 3.4), at(tx - side * 1.4, ry + 2.2, z) * CFrame.Angles(0, 0, side * rad(18)), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric, nil, m)
+    end
+    if rng:NextNumber() < 0.5 then for k = 1, 3 do P("Pot", V(0.7, 0.6, 0.7), at(cx + side * (d / 2 - 0.8), ry + 0.3, z - w * 0.3 + k * 1.1), C(150, 84, 60), M.Brick, nil, m); P("Plant", V(0.8, 0.8, 0.8), at(cx + side * (d / 2 - 0.8), ry + 0.9, z - w * 0.3 + k * 1.1), C(70, 110, 64), M.LeafyGrass, Enum.PartType.Ball, m) end end
   end
   if o.sign then
     local s = P("Sign", V(0.3, 1.8, w * 0.6), at(fx - side * 0.25, h - 1.6, z + w * 0.1), o.signCol or C(64, 50, 38), M.Wood, nil, m)
@@ -146,12 +169,38 @@ for _, s in { -1, 1 } do
       for _, f in { -1, 1 } do
         house("Sprawl", sx + f * 7.5, z + w / 2, w, 12, rng:NextInteger(9, 14), f, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true })
       end
-      if rng:NextNumber() < 0.35 then local g = P("SprawlLamp", V(0.5, 0.7, 0.5), at(sx + 6, 7, z), C(255, 168, 84), M.Neon); g.CanQuery = false; if rng:NextNumber() < 0.4 then light(g, WARM, 0.8, 12) end end
+      if rng:NextNumber() < 0.45 then
+        local ly = rng:NextNumber(7.5, 9)
+        P("StreetLine", V(15, 0.08, 0.08), at(sx, ly, z + w / 2), C(40, 36, 30), M.SmoothPlastic).CanQuery = false
+        for k = 1, rng:NextInteger(4, 8) do P("Washing", V(rng:NextNumber(0.8, 1.6), rng:NextNumber(1, 1.8), 0.1), at(sx - 6 + k * 1.5, ly - 0.7, z + w / 2), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric).CanQuery = false end
+      end
+      if rng:NextNumber() < 0.55 then local g = P("SprawlLamp", V(0.5, 0.7, 0.5), at(sx + 6, 7, z), C(255, 168, 84), M.Neon); g.CanQuery = false; if rng:NextNumber() < 0.4 then light(g, WARM, 0.8, 12) end end
       z += w + 1
       n += 1; if n % 8 == 0 then flush(); newChunk("Houses") end
     end
   end
 end
+-- outside the town: grass, crop fields with fences, scattered trees (the aerial must not end on a flat plane)
+workspace.Terrain:FillBlock(CFrame.new(O + V(0, -2, 0)), V(1100, 4, 1100), Enum.Material.Grass)
+workspace.Terrain:FillBlock(CFrame.new(O + V(0, -2, 0)), V(424, 4, 424), Enum.Material.Ground) -- no grass blades through the streets
+flush(); newChunk("Fields")
+for i = 1, 14 do
+  local fx, fz = rng:NextInteger(-300, 300), rng:NextInteger(-300, 300)
+  if math.abs(fx) > 225 or math.abs(fz) > 225 then
+    local fw, fd = rng:NextInteger(30, 60), rng:NextInteger(30, 60)
+    for r = 0, math.floor(fd / 3) - 1 do P("CropRow", V(fw, 0.6, 1.6), at(fx, 0.1, fz - fd / 2 + r * 3), ({ C(96, 118, 60), C(140, 124, 70), C(84, 104, 56) })[i % 3 + 1], M.LeafyGrass) end
+    for _, s in { -1, 1 } do P("Fence", V(fw, 1.4, 0.2), at(fx, 0.7, fz + s * fd / 2), C(110, 86, 60), M.Wood); P("Fence", V(0.2, 1.4, fd), at(fx + s * fw / 2, 0.7, fz), C(110, 86, 60), M.Wood) end
+  end
+end
+flush(); newChunk("Trees")
+for i = 1, 120 do
+  local a, r = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(220, 380)
+  local tx, tz = math.cos(a) * r, math.sin(a) * r
+  local s = rng:NextNumber(1.2, 2.2)
+  cylY("Trunk", 1.2 * s, 5 * s, at(tx, 2.5 * s, tz), C(80, 60, 44), M.Wood)
+  P("Leaves", V(6, 6, 6) * s, at(tx, 6.5 * s, tz), Color3.fromHSV(0.3 + rng:NextNumber(-0.03, 0.03), 0.45, 0.28), M.LeafyGrass, Enum.PartType.Ball)
+end
+flush(); newChunk("Sky")
 -- far hills and the moon
 for i = 0, 11 do
   local a = i / 12 * 2 * math.pi
