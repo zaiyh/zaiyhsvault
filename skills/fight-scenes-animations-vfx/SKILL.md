@@ -5,6 +5,8 @@ description: Fight scenes / animations with VFX for this studio's Blender engine
 
 # Fight scenes / animations with VFX
 
+> **2026-12-14: the Blender renderer this skill used (fight_test.py, scripts/blender/world, projects/royals) was deleted: Roblox Studio is the only engine.** The skill will be rebuilt for Studio. Until then, its rules on bodies, swings, camera, impacts and sound still apply, but its commands and file paths don't. Build fights in Studio (lab/stages/4-cast-animation.md) and tell zaiyh the skill is pending its Studio rebuild.
+
 The worked example is `scripts/blender/fight_test.py` (the royals duel, `projects/royals/notes.md`, "Blender fight test").
 Start every fight by copying its structure: shots in a list, per-shot pose keys, camera keys, impacts, effects, sounds.
 Render on the PC only:

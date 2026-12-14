@@ -86,7 +86,7 @@ engine, so they get no Blender gain.)
   64k to 41k objects (Roblox v19). Process Lasso only lowered Studio's priority (ProBalance); excluding it is zaiyh's to do.
 - **Moving faces in Studio (proved 2026-12-11):** an EditableImage (AssetService:CreateEditableImage, then
   `Decal.TextureContent = Content.fromObject(img)`) shows on a face decal in edit mode with no upload. So the
-  Blender engine's own frames (`assets/roblox/faces/<face>`, `__blink`, `__open` from make_anim_faces.py) can be swapped
+  Blender engine's own frames (`assets/roblox/faces/<face>`, `__blink`, `__open` from make_anim_faces.py, deleted 2026-12-14) can be swapped
   on the head: blink every few seconds, `__open`/rest on the words.json timing. Getting the pixels in is the blocker:
   uploads and localhost HTTP both need a Studio setting (Assistant Settings > MCP Permissions: an approved upload
   folder, or 127.0.0.1 in the HTTP allowlist). Uploading as Image assets is the lasting route (works in playtest

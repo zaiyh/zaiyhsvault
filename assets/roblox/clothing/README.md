@@ -1,7 +1,7 @@
 # Real Roblox clothing (zaiyh, 2026-12-09: "the realistic clothing look they have ... instead of the plain look")
 
 Characters wear real Roblox classic Shirts and Pants: the 585x559 template images, with folds, fabric and shading drawn
-in. scripts/blender/world/r6.py `clothed()` cuts each template into the R6 parts exactly as Roblox maps it (`TPL`).
+in. the old Blender renderer's r6.py `clothed()` (deleted 2026-12-14, in git history) cuts each template into the R6 parts exactly as Roblox maps it (`TPL`).
 
 ## Use
 In a cast.json character's `outfit`, add the files (vault-relative); the painted `torso`/`legs` fields are then ignored:

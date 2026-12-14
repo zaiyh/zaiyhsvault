@@ -1,4 +1,4 @@
-﻿# Camera grammar of the reference "old souls" (zaiyh, 2026-12-09: "the camera work needs to be on the quality of that")
+# Camera grammar of the reference "old souls" (zaiyh, 2026-12-09: "the camera work needs to be on the quality of that")
 
 Measured on zaiyh's upload (171.9 s, private; path in projects/liars-blue/notes.md "Art direction") with a tracker that
 fits a zoom/pan/tilt/roll transform between frames (`scripts/cam_study.py <video> <out.json>`; run it on any render to compare):
@@ -46,7 +46,7 @@ scratch script os_sheets.py from cam_study.py's json. Read by eye, all 139 shots
 - **Rhythm:** a cut every 1.2 s (our royals board: 1.7 s); a long sentence gets two angles of the same moment
   (wide then close, or the speaker then the listener).
 
-## How the Blender renderer does it (scripts/blender/render_video.py, `plan()`)
+## How the old Blender renderer did it (render_video.py `plan()`, deleted 2026-12-14; kept as history)
 Every move ENDS on the approved storyboard framing; only the start differs.
 - close-up: dolly in from 1 + k times the distance, k = 1.8 x the planned push (0.2-0.85), ease-out cubic;
   every 4th close-up an 18 deg orbit instead; planned push <= 14 % -> a pull-back.
