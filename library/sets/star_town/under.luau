@@ -236,6 +236,20 @@ local function house(name, xf, z, w, d, h, side, col, o)
   return m
 end
 
+-- cross streets (along X) clear of the shop signs (z -70, -46, 40) and the river (z 70)
+local CROSS = { -165, -112, 112, 165 }
+local function onCross(zc, w) for _, cz in CROSS do if math.abs(zc - cz) < w / 2 + 5.8 then return true end end return false end
+newChunk("Roads")
+for _, cz in CROSS do
+  P("CrossStreet", V(420, 0.38, 11), at(0, 0.19, cz), C(92, 90, 86), M.Cobblestone)
+  for x = -190, 190, 24 do local g = P("CrossLamp", V(0.5, 0.7, 0.5), at(x, 7, cz + 5.2), BULB, M.Neon); g.CanQuery = false
+    P("CrossLampPost", V(0.3, 7, 0.3), at(x, 3.5, cz + 5.6), C(40, 36, 30), M.CorrodedMetal); if rng:NextNumber() < 0.6 then light(g, WARM, 1.0, 13) end end
+end
+for _, s in { -1, 1 } do
+  P("BackLane", V(6, 0.36, 420), at(s * 50, 0.18, 0), C(86, 84, 80), M.Cobblestone)
+  P("OuterRoad", V(16, 0.36, 420), at(s * 74.5, 0.18, 0), C(92, 90, 86), M.Cobblestone)
+end
+flush()
 newChunk("Houses")
 local plots = {}
 for side = -1, 1, 2 do
@@ -243,7 +257,7 @@ for side = -1, 1, 2 do
   while z < 196 do
     local w = rng:NextInteger(12, 16)
     local zc = z + w / 2
-    if math.abs(zc) > 26 + w / 2 or math.abs(zc) < 0 then
+    if (math.abs(zc) > 26 + w / 2) and not onCross(zc, w) then
       plots[#plots + 1] = { side = side, z = zc, w = w }
     end
     z += w + 0.6
@@ -265,8 +279,8 @@ for side = -1, 1, 2 do
   local z = -150
   while z < 150 do
     local w = rng:NextInteger(12, 17)
-    house("Back", side * 47, z + w / 2, w, 14, rng:NextInteger(12, 20), -side, PLASTER[rng:NextInteger(1, #PLASTER)])
-    if math.abs(z) > 30 then house("Alley", side * 66, z + w / 2, w, 13, rng:NextInteger(11, 17), -side, PLASTER[rng:NextInteger(1, #PLASTER)]) end
+    if not onCross(z + w / 2, w) then house("Back", side * 47, z + w / 2, w, 14, rng:NextInteger(12, 20), -side, PLASTER[rng:NextInteger(1, #PLASTER)]) end
+    if math.abs(z) > 30 and not onCross(z + w / 2, w) then house("Alley", side * 66, z + w / 2, w, 13, rng:NextInteger(11, 17), -side, PLASTER[rng:NextInteger(1, #PLASTER)]) end
     z += w + 1.2
     n += 1; if n % 10 == 0 then flush(); newChunk("Houses") end
   end
@@ -274,21 +288,21 @@ end
 -- the sprawl outside the deck: more Lower Town streets east and west, pitched roofs (only out from under the deck)
 for _, s in { -1, 1 } do
   for k = 0, 2 do
-    local sx = s * (104 + k * 38)
-    P("SideStreet", V(14, 0.36, 400), at(sx, 0.18, 0), C(92, 90, 86), M.Cobblestone)
+    local sx = s * (104 + k * 42)
+    P("SideStreet", V(18, 0.36, 400), at(sx, 0.18, 0), C(92, 90, 86), M.Cobblestone)
     local z = -180
     while z < 180 do
       local w = rng:NextInteger(11, 16)
-      for _, f in { -1, 1 } do
-        house("Sprawl", sx + f * 7.5, z + w / 2, w, 12, rng:NextInteger(9, 14), f, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true, burned = rng:NextNumber() < 0.07 })
-      end
+      if not onCross(z + w / 2, w) and rng:NextNumber() > 0.04 then for _, f in { -1, 1 } do -- now and then an empty plot: a gap to see through
+        house("Sprawl", sx + f * 9.5, z + w / 2, w, 12, rng:NextInteger(9, 14), f, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true, burned = rng:NextNumber() < 0.07 })
+      end end
       if rng:NextNumber() < 0.45 then
         local ly = rng:NextNumber(7.5, 9)
-        P("StreetLine", V(15, 0.08, 0.08), at(sx, ly, z + w / 2), C(40, 36, 30), M.SmoothPlastic).CanQuery = false
-        for k = 1, rng:NextInteger(4, 8) do P("Washing", V(rng:NextNumber(0.8, 1.6), rng:NextNumber(1, 1.8), 0.1), at(sx - 6 + k * 1.5, ly - 0.7, z + w / 2), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric).CanQuery = false end
+        P("StreetLine", V(19, 0.08, 0.08), at(sx, ly, z + w / 2), C(40, 36, 30), M.SmoothPlastic).CanQuery = false
+        for k = 1, rng:NextInteger(4, 8) do P("Washing", V(rng:NextNumber(0.8, 1.6), rng:NextNumber(1, 1.8), 0.1), at(sx - 8 + k * 1.9, ly - 0.7, z + w / 2), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric).CanQuery = false end
       end
       if rng:NextNumber() < 0.6 then
-        local lx = sx + (rng:NextNumber() < 0.5 and 6 or -6)
+        local lx = sx + (rng:NextNumber() < 0.5 and 8 or -8)
         P("SprawlBracket", V(0.9, 0.15, 0.15), at(lx + (lx > sx and 0.45 or -0.45), 7.6, z), C(40, 36, 30), M.Metal)
         local g = P("SprawlLamp", V(0.5, 0.7, 0.5), at(lx, 7, z), BULB, M.Neon); g.CanQuery = false; light(g, WARM, 1.0, 13)
       end
