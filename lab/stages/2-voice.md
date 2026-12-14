@@ -19,7 +19,8 @@ From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3)
 ## Checklist
 - [ ] ~205 wpm overall, reveal ~163 wpm, median pause ~0.3 s
 - [ ] voice_check: no problems
-- [ ] Locked voice + settings used (no new voice without asking)
+- [ ] Locked voice + settings used (no new voice without asking), VOICE_PITCH_ST too, even on a file zaiyh made
+      himself; pitch Hz before/after written in notes.md (back-row 2026-12-14: "You need to alter the voice also")
 
 ## From past videos (lessons.md line refs)
 - Re-voicing part of a read: same voice and settings, splice with ~0.34 s pause, re-align the whole file, shift every later cue. (153)

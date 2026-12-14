@@ -5,6 +5,10 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 back-row voice:** zaiyh sent his own ElevenLabs file; I only timed it (no pitch). He: "You need to alter
+the voice also". Rule: a voice file from zaiyh gets the locked voice's full treatment too, VOICE_PITCH_ST included
+(Star Gap C2 = 3.5). Check: note the pitch (Hz before/after) in notes.md before logging voice_yes. (stage 2)
+
 (Old instruction, kept for history:) Read this file before every stage of every video and apply what it says. After each finished video, add at most five
 new lessons at the top of "Open" (newest first). A lesson must name the thing to change (a file, a field, a number)
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
