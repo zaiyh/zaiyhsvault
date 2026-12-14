@@ -1432,7 +1432,7 @@ local function ladderDad(t)
 end
 add("A34 dad lights lamp", "under", function(t, u, d, T)
   ladderDad(t)
-  return move(V(12001, 2.0, LAMPZ + 13), V(12000, 2.2, LAMPZ + 12), V(11991, 6.5, LAMPZ), V(11991, 7, LAMPZ), u, T), 60, 9
+  return move(V(12003, 2.2, LAMPZ + 16), V(12002, 2.4, LAMPZ + 14.8), V(11991, 7.6, LAMPZ), V(11991, 8, LAMPZ), u, T), 64, 9   -- reviewer r2: Dad on the ladder was off the top
 end)
 add("A35 lamp flares", "under", function(t, u, d, T)
   ladderDad(t)
@@ -1612,14 +1612,14 @@ local function rainStars(t, u, seed)
   local ms = { P.Comet3, P.Comet4, P.Comet5, P.Comet6 }   -- drawn 3x thick: a star at 250 studs read as a dot
   for i, m in ms do
     local k = (u * 1.1 + hash(seed .. i)) % 1
-    local a = V(11962 + 70 * hash(seed .. "x" .. i), 30 + 20 * hash(seed .. "y" .. i), 62 + 40 * hash(seed .. "z" .. i))
+    local a = V(11962 + 70 * hash(seed .. "x" .. i), 58 + 24 * hash(seed .. "y" .. i), 62 + 40 * hash(seed .. "z" .. i))   -- reviewer r2: at y 30-50 the Upper Town bridge hid them (A63 showed no streaks)
     local b = a + V(22, -16, 8)
-    m.Head.Size = V(2.2, 2.2, 2.2); for j = 1, 3 do local tl = m["Tail" .. j]; tl.Size = V(({ 1.2, 0.8, 0.45 })[j], ({ 1.2, 0.8, 0.45 })[j], tl.Size.Z) end
+    m.Head.Size = V(3.4, 3.4, 3.4); for j = 1, 3 do local tl = m["Tail" .. j]; tl.Size = V(({ 1.9, 1.3, 0.7 })[j], ({ 1.9, 1.3, 0.7 })[j], tl.Size.Z) end
     comet(m, a:Lerp(b, k), (b - a).Unit, 60)
   end
 end
 add("A63 long night", "reveal", function(t, u, d, T)
-  rainStars(t, u, "ln"); local kid = rig("Kid"); at(kid, L(3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
+  rainStars(t, u, "ln"); local kid = rig("Kid"); at(kid, L(1.5, 168), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)   -- reviewer r2: the kid was out of frame
   return move(V(12001, 6, 184), V(11998, 7, 172), V(12000, 40, 40), V(11997, 44, 40), u, T), 64, 20   -- V2 passed under a clothesline: a shirt swept the top of frame (pop 1958)
 end)
 add("A64 starlight on face", "under", function(t, u, d, T)
@@ -1667,7 +1667,7 @@ add("A68 silver nets", "upper", function(t, u, d, T)
   local k = math.min(1, u / 0.6); local from = hoop + V(14, 26, -30)
   if k < 1 then comet(P.Comet, from:Lerp(hoop, ease(k)), (hoop - from).Unit, 24 * (1 - k) + 4) else star(P.Star, CFrame.new(hoop - V(0, 0.9, 0)), 3) end
   local h = hrp(a)
-  return OSCam.push("A68", { sub = a, size = "full", yaw = 33, lens = 1.6, avoid = { b } }, u, d, T)
+  return move((h * CFrame.new(-9, -1.4, -14)).Position, (h * CFrame.new(-5, -1.2, -13)).Position, h.Position + V(2, 4.5, 0), h.Position + V(2.5, 5, 0), u, T), 64, 14
 end)
 add("A69 doors slam", "under", function(t, u, d, T)
   local r = rig("L2"); at(r, L(-11.2, -28.5), L(-14, -28.5)); Act.play(r, "pull", t); solve(r)
@@ -1698,7 +1698,7 @@ add("A75 nets miss", "upper", function(t, u, d, T)
   local a, b = netMen(t, u, true)
   local from, to = V(11990, 70, -40), V(12060, 38, 10); comet(P.Comet, from:Lerp(to, u), (to - from).Unit, 30)
   local h = hrp(a)
-  return OSCam.push("A75", { sub = a, size = "full", yaw = 42, lens = 1.6, avoid = { b } }, u, d, T)
+  return move((h * CFrame.new(-11, -1, -12)).Position, (h * CFrame.new(-4, -1, -14)).Position, h.Position + V(3, 4, 0), h.Position + V(5, 4.5, 0), u, T, 3), 64, 14
 end)
 add("A76 falls on face", "upper", function(t, u, d, T)
   local r = rig("RichMan"); local k = ease(clamp(u * 1.5 - 0.2))
@@ -1725,7 +1725,7 @@ end
 add("A78 star rolls", "mayor", function(t, u, d, T)
   local m = mayorBed(t); Act.play(m, "startled", t); hips(m, 90); head(m, -10, -40); solve(m)
   local a, b = V(11993, 31.9, 7), V(11999, 31.9, 1); star(P.Star, CFrame.new(a:Lerp(b, u)) * CFrame.Angles(0, 0, -u * 12), 3)
-  return shotM(OSCam.push("A78", { sub = m, size = "full", yaw = 30 }, u, d, T))
+  return shotM(OSCam.push("A78", { sub = m, size = "full", yaw = -30 }, u, d, T))   -- reviewer r2: from +30 his body hid the rolling star
 end)
 add("A79 dives too late", "mayor", function(t, u, d, T)
   local m = rig("Mayor"); local k = ease(u * 1.4)
@@ -1914,8 +1914,8 @@ end)
 add("A113 scared", "mayor", function(t, u, d, T)
   local m = mayorRail(t)
   local h = H(m)
-  return shotM(OSCam.push("A113", { sub = m, size = "close", yaw = 0 }, u, d, T))
-end)
+  return shotM(OSCam.push("A113", { sub = m, size = "waist", yaw = 0 }, u, d, T))   -- reviewer r2: hat filled the frame, face read neutral
+end, { Mayor = "scared" })
 add("A114 next star", "reveal", function(t, u, d, T)
   star(P.Star, CFrame.new(12002, 17, 128) * CFrame.Angles(0, 0, t), 3 + 1.5 * math.sin(T * 5)); P.Star:ScaleTo(2.5)
   local kid = rig("Kid"); at(kid, L(-3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
@@ -1965,6 +1965,8 @@ local DARK = {
   A36 = { exp = 0.3 }, A27 = { exp = 0.3 }, A112 = { exp = 0.3 }, A29 = { exp = 0.3 }, A22 = { exp = 0.3 }, A50 = { exp = 0.3 },
   A33 = { exp = 0.3 }, A55 = { exp = 0.3 }, A48 = { exp = 0.3 }, A58 = { exp = 0.3 }, A80 = { exp = 0.3 }, A109 = { exp = 0.3 },
   A34 = { exp = 0.3 },
+  -- reviewer r2: blown whites (the burst on her white dress; star light on the pale Gap floor)
+  A2 = { exp = -0.3 }, A81 = { exp = -0.3 }, A83 = { exp = -0.3 }, A84 = { exp = -0.3 },
 }
 for _, s in S do local k = DARK[s.name:match("^(%S+)")]; if k then s.exp = (s.exp or 0) + k.exp; s.fill = k.fill or s.fill end end
 

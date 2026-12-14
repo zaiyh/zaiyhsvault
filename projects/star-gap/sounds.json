@@ -1,0 +1,184 @@
+[
+ {
+  "type": "night_market",
+  "t": 0.0,
+  "gain": -32,
+  "dur": 17.0
+ },
+ {
+  "type": "pop_soft_in",
+  "t": 1.47,
+  "gain": -10
+ },
+ {
+  "type": "pop_c",
+  "t": 2.13,
+  "gain": -10
+ },
+ {
+  "type": "horse_whinny",
+  "t": 2.43,
+  "gain": -18
+ },
+ {
+  "type": "whoosh_air",
+  "t": 5.2,
+  "gain": -12
+ },
+ {
+  "type": "whoosh_short",
+  "t": 6.63,
+  "gain": -12
+ },
+ {
+  "type": "money",
+  "t": 7.1,
+  "gain": -14
+ },
+ {
+  "type": "pop_b",
+  "t": 9.43,
+  "gain": -12
+ },
+ {
+  "type": "whoosh_air",
+  "t": 14.23,
+  "gain": -14
+ },
+ {
+  "type": "thud_pile",
+  "t": 19.7,
+  "gain": -16
+ },
+ {
+  "type": "thud_pile",
+  "t": 20.2,
+  "gain": -18
+ },
+ {
+  "type": "crunch",
+  "t": 23.93,
+  "gain": -16
+ },
+ {
+  "type": "thud_pile",
+  "t": 24.43,
+  "gain": -18
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 29.43,
+  "gain": -14
+ },
+ {
+  "type": "click",
+  "t": 42.47,
+  "gain": -12
+ },
+ {
+  "type": "click",
+  "t": 46.8,
+  "gain": -12
+ },
+ {
+  "type": "pop_soft",
+  "t": 56.7,
+  "gain": -14
+ },
+ {
+  "type": "whoosh_air",
+  "t": 64.7,
+  "gain": -12
+ },
+ {
+  "type": "night_market",
+  "t": 67.97,
+  "gain": -30,
+  "dur": 9.0
+ },
+ {
+  "type": "crowd_cheer",
+  "t": 69.8,
+  "gain": -24
+ },
+ {
+  "type": "whoosh_short",
+  "t": 71.1,
+  "gain": -12
+ },
+ {
+  "type": "money",
+  "t": 71.7,
+  "gain": -14
+ },
+ {
+  "type": "whoosh_air",
+  "t": 78.0,
+  "gain": -12
+ },
+ {
+  "type": "pop_b",
+  "t": 80.33,
+  "gain": -12
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 80.93,
+  "gain": -14
+ },
+ {
+  "type": "thud_pile",
+  "t": 83.2,
+  "gain": -14
+ },
+ {
+  "type": "whoosh_air",
+  "t": 83.3,
+  "gain": -12
+ },
+ {
+  "type": "pop_soft_in",
+  "t": 84.13,
+  "gain": -8
+ },
+ {
+  "type": "loading_soft",
+  "t": 86.2,
+  "gain": -20
+ },
+ {
+  "type": "thud_pile",
+  "t": 98.97,
+  "gain": -10
+ },
+ {
+  "type": "crunch",
+  "t": 99.17,
+  "gain": -14
+ },
+ {
+  "type": "click",
+  "t": 103.93,
+  "gain": -14
+ },
+ {
+  "type": "click",
+  "t": 112.27,
+  "gain": -16
+ },
+ {
+  "type": "click",
+  "t": 112.77,
+  "gain": -16
+ },
+ {
+  "type": "horse_whinny",
+  "t": 127.77,
+  "gain": -20
+ },
+ {
+  "type": "pop_soft",
+  "t": 132.73,
+  "gain": -14
+ }
+]
