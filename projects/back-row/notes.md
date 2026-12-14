@@ -77,3 +77,6 @@ Decisions (zaiyh, 2026-12-14):
   -> every named character (Light, Hana, Ryo, RyoA, RyoB, Teacher) gets per-shot emotion faces (sad / happy / worried /
   shocked ...) + talking mouths; the shot table gets an EMOTION column; faceLevel learns MeshPart.TextureID (face
   accessories + Light's head). Light: sad + happy textures approved as a start.
+- 2026-12-14 ~18:15 look pass on the new cast (gate8): tune_check misses class 2, genkan 4, stairs 6, yard 2. Grade
+  search can't move genkan/stairs (content-bound). Stairs notice board + posters + 2F fill lamp: detail 0.74x -> 0.83x
+  but tune FAIL 7 (close framings: big faces + dark seated knees fill the frame). STOPPED for zaiyh (3rd honest fix).

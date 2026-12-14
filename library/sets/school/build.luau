@@ -220,6 +220,22 @@ P(st, "Divider", V(sx1 - FX - 4, 12, 0.6), CF((FX + 4 + sx1) / 2, GY + 6, -38), 
 local fl = P(st, "FloorSign", V(0.1, 1.2, 1.6), CF(sx1 - 0.1, 3, -34.5), C(40, 90, 60))
 text(fl, Enum.NormalId.Left, SIGNS.stairs, C(240, 240, 236))
 P(st, "FireBox", V(0.4, 1.6, 1.2), CF(sx1 - 0.2, GY + 2.5, -44), C(200, 40, 40), M.Metal)
+-- notice board + posters behind the pair on flight 2 (Back Row: stairs failed detail 0.74x on bare wall), a fill lamp
+-- over the 2F arrival (crushed 13.5%: the seated pair sat in the dark)
+local nb = P(st, "NoticeBoard", V(0.2, 3.2, 5.6), CF(sx1 - 0.1, 2.6, -35.2), C(176, 136, 92), M.Wood)
+P(st, "NoticeFrame", V(0.15, 3.5, 5.9), CF(sx1 - 0.02, 2.6, -35.2), C(120, 92, 64), M.Wood)
+local rng = Random.new(7)
+local PAPER = { C(246, 244, 236), C(250, 226, 160), C(196, 224, 244), C(246, 200, 210), C(214, 238, 200), C(250, 250, 250) }
+for k, q in { { 1.6, -37.2 }, { 3.4, -36.9 }, { 2.0, -35.7 }, { 3.6, -35.0 }, { 1.7, -34.0 }, { 3.3, -33.3 }, { 2.3, -32.9 } } do
+  local w, h = rng:NextNumber(0.8, 1.15), rng:NextNumber(0.9, 1.3)
+  local sh = P(st, "Poster", V(0.05, h, w), CF(sx1 - 0.25, q[1], q[2]) * CFrame.Angles(math.rad(rng:NextNumber(-4, 4)), 0, 0), PAPER[(k - 1) % #PAPER + 1], M.SmoothPlastic)
+  for j = 1, 3 do P(st, "PosterLine", V(0.02, 0.07, w * rng:NextNumber(0.5, 0.8)), sh.CFrame * CFrame.new(-0.03, h * 0.3 - j * h * 0.18, 0), C(70, 70, 76), M.SmoothPlastic) end
+  P(st, "Pin", V(0.08, 0.1, 0.1), sh.CFrame * CFrame.new(-0.05, h / 2 - 0.08, 0), k % 2 == 0 and C(220, 40, 40) or C(40, 90, 200), M.SmoothPlastic)
+end
+local nbs = P(st, "NoticeSign", V(0.1, 0.5, 2.0), CF(sx1 - 0.1, 4.6, -35.2), C(40, 90, 60)); text(nbs, Enum.NormalId.Left, "掲示板", C(240, 240, 236))
+P(st, "Extinguisher", V(0.5, 1.4, 0.5), CF(sx1 - 0.4, 0.7, -31.8), C(200, 30, 30), M.SmoothPlastic)
+local fill = P(st, "Lamp2F", V(3, 0.2, 0.5), CF(FX + 10, 7.8, -34.5), C(240, 240, 230), M.Neon)
+local fl2 = Instance.new("SurfaceLight"); fl2.Face = Enum.NormalId.Bottom; fl2.Color = C(255, 244, 230); fl2.Brightness = 0.9; fl2.Range = 14; fl2.Angle = 120; fl2.Parent = fill
 local lamp = P(st, "Lamp", V(1.2, 0.3, 1.2), CF(FX + 8, GY + 23.6, -38), C(240, 240, 230), M.Neon)
 local pl = Instance.new("PointLight"); pl.Color = C(255, 236, 214); pl.Brightness = 0.6; pl.Range = 14; pl.Parent = lamp
 
