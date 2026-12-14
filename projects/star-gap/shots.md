@@ -59,7 +59,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A17 | Up there, every house sits in its own big garden. (L6) | 1.5 | W | low | gardener | a mansion alone in a garden; gardener clipping a hedge | wide push | hedge | 044 |
 | A18 | Nobody lives close | 1.5 | F | travel 3/4 | rich lady | walks a long garden path, waves at a neighbour far away | travel | topiary | 087 |
 | A19 | to anybody. | 1.4 | M | chest | rich man | alone on a balcony sipping tea | push | railing | 052 |
-| A20 | Down here, we live right under their floors. (L7) | 1.2 | W | chest | kid, Dad | HOME: footsteps thump above, both look up | push | table | 000 |
+| A20 | Down here, we live right under their floors. (L7) | 1.2 | F | chest | kid, Dad | HOME: footsteps thump above, both look up | push | table | 000 |
 | A21 | (cont.) | 1.1 | I | low | - | dust sifts through the planks over the candle | push | candle | 004 |
 | A22 | We get their shadow, (L8) | 1.0 | W | low | neighbours | UNDER by day: people working in permanent shade | push | crates | 044 |
 | A23 | their noise, | 0.7 | M | chest | kid | covers ears as the lamp swings from stomping above | push roll | - | 052 |
@@ -111,7 +111,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A69 | Down here, everybody locked their doors. (L25) | 0.9 | W | low | neighbour | UNDER: slams a door, shutters close | push | lantern | 087 |
 | A70 | (cont.) | 0.9 | I | lock | - | a bolt slides shut | push | - | 013 |
 | A71 | Except me. (L26) | 1.0 | W | low | kid | alone in the square under the lit Gap | wide push | broom | 000 |
-| A72 | I was sweeping under the Gap. | 1.1 | W | chest | kid | sweeps, glances up at firework light through the Gap | push | barrel | 029 |
+| A72 | I was sweeping under the Gap. | 1.1 | F | chest | kid | sweeps, glances up at firework light through the Gap | push | barrel | 029 |
 | A73 | Then the sky | 0.7 | M | chest | kid | light floods the face; shields eyes (startled) | jump 1/2 | - | 014 |
 | A74 | went white. | 0.8 | C | chest | kid | (closer) | jump 2/2 | - | 014 |
 | A75 | One star missed (L28) | 1.0 | F | low | rich men | UPPER: lunge with nets, miss, tumble | whip roll | net pole | 047 |
@@ -119,7 +119,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A77 | It bounced off a roof, (L29) | 1.0 | I | roof | - | the star hits roof tiles in sparks and bounces | whip | - | 033 |
 | A78 | rolled across the mayor's floor, | 1.2 | F | floor level | mayor | MAYOR: the star rolls across the carpet past his startled face as he sits up | push | bedpost | 029 |
 | A79 | and dropped straight | 1.0 | F | chest | mayor | dives after it from the bed, too late | push | railing | 047 |
-| A80 | through the Gap. | 1.5 | W | from below | kid below | UNDER: the star falls down the shaft of light toward the kid's upturned face | push | stilt | 004 |
+| A80 | through the Gap. | 1.5 | F | from below | kid below | UNDER: the star falls down the shaft of light toward the kid's upturned face | push | stilt | 004 |
 | A81 | Into my hands. (L30) | 0.9 | C | below chin | kid | catches it; light bursts up into the face (peak 1) | push | - | 014 |
 | A82 | It was warm. (L31) | 1.0 | I | hand | - | the star pulsing in cupped hands | push | - | 004 |
 | A83 | It hummed, like it was waiting. | 1.3 | M | chest | kid | staring at it, light on the face | push | - | 052 |
@@ -166,3 +166,5 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 - POV: 1 (A112). No setup 3 times in a row (the chalk jump A47/49/51 alternates with other shots).
 - No-face shots: inserts <= 1.0 s; the wide sky shots A8/A63/A114 keep the kid in frame.
 - Every shot: someone doing something; extras move in every Lower and Upper wide.
+
+A20, A72, A80: paper W -> F (2026-12-14): a wall behind the lens stops the camera before the person reads as a wide; checked on stills.

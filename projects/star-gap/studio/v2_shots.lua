@@ -782,7 +782,7 @@ for _, s in S do local k = DARK[s.name:match("^(%S+)")]; if k then s.exp = (s.ex
 
 -- WIDES THAT SHOW THE SET (zaiyh: "you didn't show the scenery"): shot_mix measured these paper-W shots as full figures
 -- (person 0.30-0.53 of frame height). Each camera backs straight out along its view by k so the person is < 0.26 tall.
-local WIDEN = { A1=1.62, A6=1.69, A13=1.38, A16=1.42, A20=1.69, A22=2, A29=1.42, A30=1.58, A45=2, A46=1.77, A48=1.46, A50=1.19, A55=1.5, A69=1.15, A72=1.5, A80=1.38, A88=1.5, A104=1.35, A111=1.65,
+local WIDEN = { A1=1.62, A6=1.69, A13=1.38, A16=1.42, A20=1.69, A22=2, A29=1.42, A30=1.58, A45=2, A46=1.77, A48=1.3, A50=1.19, A55=1.5, A69=1.15, A72=1.5, A80=1.38, A88=1.5, A104=1.35, A111=1.65,
   A53=1.15, A89=1.15, A106=1.15 }   -- closer than their paper size
 for _, s in S do
   local k = WIDEN[s.name:match("^(%S+)")]
@@ -793,3 +793,7 @@ for _, s in S do
     return cf * CFrame.new(0, 0, back), fov, (focus or 10) + back
   end end
 end
+
+-- WHOLE-VIDEO EXPOSURE (test for zaiyh's eye, 2026-12-14): look_check black 33% vs Old Souls 18%, brightness 0.71x
+local GLOBAL_EV = 0   -- +0.4 tested (lighting_before_after.jpg), waiting on zaiyh
+for _, s in S do s.exp = (s.exp or 0) + GLOBAL_EV end
