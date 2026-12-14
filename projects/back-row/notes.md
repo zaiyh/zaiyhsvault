@@ -39,5 +39,7 @@ Decisions (zaiyh, 2026-12-14):
   ("filled my shoes with glue") AND the "Bang" shot (slammed into the getabako, a little door bends).
   hallway: long windowed corridor; back stairs = concrete stairwell.
   outside: concrete school building with a clock on the front, dirt sports ground, fence, the sakura tree in bloom.
-  Uniforms: boys black gakuran (stand collar, gold buttons); girls navy sailor uniforms with red scarf; delinquents
-  wear the gakuran open, shirts untucked, bleached hair. Teacher: suit, older man.
+  Uniforms (zaiyh 2026-12-14: "They need to match the uniform as light tho"): EVERY student wears the MC model's
+  (#2, Light) uniform: tan blazer, white shirt, red tie, dark trousers; girls the same tan blazer + white shirt with a
+  red ribbon/tie and a dark pleated skirt. MC keeps model #2's own outfit (no swap). Delinquents: same uniform worn
+  badly (blazer open, tie loose, shirt untucked), bleached hair. Teacher: suit, older man.
