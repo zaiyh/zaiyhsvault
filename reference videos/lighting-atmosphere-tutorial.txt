@@ -1,0 +1,151 @@
+[0:00] Hey everyone. So pretty recently, I've had a handful of people come and ask me. Hey, how do you do your lighting in atmosphere?
+[0:07] Well, I decided why not make a video on it?
+[0:11] First off, hi, I'm 5s. I
+[0:15] Strive to create detailed 3d immersive environments and experiences that I resonate with because I find it fun and relaxing
+[0:23] That I'm kind of good at
+[0:25] I've been using studio for
+[0:28] Like at least eight years give or take and I've learned that lighting and atmosphere are key puzzle pieces
+[0:35] I go into the bigger picture of drawing a line between a good game and a talented gifted
+[0:42] Experience that people will remember
+[0:44] Some of you might be watching cuz you know me or some of you might be watching to learn what I just said
+[0:51] I'll do my best to make sure that by the end
+[0:54] You'll step away from this video and you'll understand how I think about lighting
+[0:59] How I build atmosphere and how to apply it to your own games, even if you're not a lighting expert
+[1:06] Before you even do your lighting you got to think what mood and emotion am I trying to portray?
+[1:12] How I want this to feel?
+[1:13] You can have the same landscape and it can have drastically different lighting and atmosphere
+[1:18] Solely dependent on the mood and feeling you want the player to have all right
+[1:23] So you're watching the lighting and atmosphere video obviously you already got your map done
+[1:27] And this is a little like basically thinking that I used to display stuff
+[1:31] I made a while ago and just keep reusing it and using it for different lighting and atmosphere
+[1:36] so
+[1:38] Let's say you wanted to be a nice bright sunny day
+[1:41] happy feeling
+[1:43] Like the picture before where you want it to be some darker
+[1:48] More eerie gritty foggy atmosphere like the picture before
+[1:53] Well, you're in luck random citizen. I'll show you how to do both
+[1:58] All right step one clock time
+[2:01] Controls your time of day and where your sun's at obviously
+[2:05] Got mine set right above here
+[2:09] put that at I'd say 14 there
+[2:12] And obviously it controls where your sun's at
+[2:17] And where your light glare and all that sun rays are going to be but it also controls your shadows as well
+[2:22] So for this little trench area here
+[2:26] I want some nice shadow coming down on the side
+[2:28] So that'll help with that because you want some light to dark contrast
+[2:34] Step two play around with the lighting properties you ever stepped foot outside
+[2:38] You'll notice that the sun's a bit brighter than this
+[2:41] So I'd recommend turning up that brightness
+[2:43] changing the lighting style to realistic too and
+[2:46] matching that ambience something more
+[2:49] Like with a yellow undertone more brighter and happy
+[2:53] I mean it may not change much
+[2:55] But the little details like that count
+[2:59] Alrighty it's looking pretty good already
+[3:02] But if you want to go the extra mile, that's where the atmosphere comes in
+[3:06] When I say atmosphere, I don't just mean the actual thing called atmosphere
+[3:10] I mean I do but I also mean the skybox
+[3:13] Bloom color correction depth of field sun rays and all that stuff
+[3:19] If you don't see any of the little features that I just said you can always hit lighting here
+[3:24] And for instance color correction effect you're gonna slap that right in there
+[3:29] Taking a skybox is important because you want one that looks good and compliments your build
+[3:34] I just normally grab mine from toolbox
+[3:41] Bloom here is basically the glow where the shine
+[3:45] of the light from the sun and
+[3:47] Also point lights and other stuff like that that you add into the game
+[3:52] Your atmosphere you typically wanted to compliment the colors you've chosen to be like the main focus of your lighting
+[3:59] Which in this case is yellow and blue
+[4:01] I also like to give it a bit of density
+[4:04] haze and glare just to like brighten it up a bit
+[4:08] and
+[4:08] usually I like doing this because the
+[4:11] Style that I'm going for with this daytime is from halo two anniversary
+[4:14] Which is one of my favorite games like kind of ever
+[4:20] Next up you got color correction
+[4:22] You can change the brightness
+[4:26] contrast
+[4:28] saturation
+[4:31] Tint I don't like messing around with photos
+[4:36] On your phone or the options that I give you
+[4:40] And just enable and disable it also. It's pretty nice
+[4:44] When I'm doing color correction, I don't typically change too much with it
+[4:49] More so if we're doing
+[4:51] stylized builds
+[4:53] Like if you want something black and white or
+[4:55] I don't know just something super warped out like I was changing it before
+[5:01] I'll just do a little bit of minor tweaks of that just to add more warmth
+[5:08] Next up would be depth of field
+[5:10] I don't think I'm going to touch depth of field
+[5:14] For this lighting tutorial very much unless maybe I do that in the ring part
+[5:18] I have no idea because I'm filming this before
+[5:22] But
+[5:23] Yeah, you can see why
+[5:26] Doesn't really add much to the lighting at all more so for this distance blur
+[5:33] Then finally we got sun rays
+[5:36] This one's pretty self-explanatory just mess around with how intense you want the sun rays to be
+[5:41] I'm actually kind of content with what it is right now. So I'm just gonna let that be
+[5:46] Also doing this tutorial. I know you can stack sun ray effects
+[5:51] Which is
+[5:52] Pretty neat if you want to blind someone
+[5:54] lastly
+[5:55] The big part that's often overlooked
+[5:58] is ambient sounds
+[6:00] And for this one, I just grabbed a forest ambient sound from the toolbox
+[6:05] And put it on loop in sound service
+[6:08] A large part of the atmosphere and the surrounding of the game
+[6:14] Isn't just visually but also audibly as well
+[6:44] Well, that's it
+[6:47] All right, thanks for watching guys
+[6:49] See you in the next video. Ah, wait, am I missing something?
+[6:58] Oh, yeah, wait, I gotta do that uh old dark rainy part
+[7:02] So obviously now that we're doing a darker atmosphere, we want to change time tonight
+[7:08] And from there, I'd go right into making the ambience pretty dark
+[7:13] To make it a stark contrast to our previous sunny daytime
+[7:18] For this one, I'll be getting a light as a point for the player's eye to catch since it's also much darker
+[7:26] As we keep going to make it more tweaks, it'll get darker
+[7:29] And obviously a major tweak that we need to make is changing the atmosphere because we certainly don't need that glare anymore
+[7:42] Now you're probably thinking oh five. Why is it so bright?
+[7:46] Because I forgot to edit in
+[7:48] Burning down the brightness
+[7:50] There you go
+[7:51] nice and dark
+[7:54] I'd also go in that color correction
+[7:56] Kind of reset it there because we don't need it to
+[7:59] be that warm
+[8:01] and change that tint color
+[8:03] Something more blue or whatever you're going for
+[8:08] For our little light here, I don't really think it reaches enough so I'll go and grab
+[8:12] Got two point lights that up here one for closer because the uh
+[8:16] Light does appear to be more bright closer and then one for distance to try and make it reach farther
+[8:23] Now take that turn it down just a little bit
+[8:26] And then increase that ring
+[8:32] So you got your little nighttime set up here, right little area got your light and all
+[8:37] Nice and happy
+[8:38] But you don't want it to be happy
+[8:40] It's a dark creepy eerie atmosphere
+[8:43] So let's actually add some atmosphere and put some rain in there too
+[8:48] But you can't have rain. You don't have clouds
+[8:52] So if you go over to the terrain area here and you do the little click thing that I showed you before
+[8:57] Any typing clouds
+[8:59] You just pop some clouds in there
+[9:01] Go to the properties tab
+[9:04] And you can turn up the cover and if you want to you can also mess around with the density of them as well
+[9:08] to make it seem more darker and heavier
+[9:11] And let's say you got more of a tinted color to your game. You can also change the
+[9:17] color of the clouds too
+[9:19] So let's say you got some acid rain going on make a nice green where uh
+[9:23] So leave it the way it is
+[9:27] This rain that I'm adding in here is a mixture of some of my own and some that I got from toolbox
+[9:33] Luckily for you the viewer
+[9:35] This game will be linked in the description on copy blocked. So you can have the different settings
+[9:40] atmospheres
+[9:42] And a little build here from the video then finally to top it all off
+[10:25] We got our sound effects
+[10:27] Put some rain sounds in there
+[10:29] And some night forest sounds and that should tie it all together
+[11:33] Last part of this video, but definitely not least here's some of my friend's work holly
+[11:38] She makes some amazing landscapes and atmospheres as well
+[11:42] The place I opened up this video was actually one of her creations
+[11:46] Your channel will be linked in the description and I'm sure you'll be able to find some more roblox studio content
+[11:51] From one of the best builders on the platform
+[11:54] Once again, I'm fives. Thank you all for watching

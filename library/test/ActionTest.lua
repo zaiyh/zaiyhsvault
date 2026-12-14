@@ -693,9 +693,11 @@ end
 
 -- shot sizes (blocky R6, scale s): frame height at the subject, lens height over the feet, aim height over the feet
 M.SIZES = {
-  full  = { h = 8.6, lens = 2.0, aim = 2.9, fov = 55 },   -- whole body in the set, lens at hip height looking up
-  waist = { h = 3.6, lens = 3.3, aim = 4.0, fov = 50 },   -- dialogue: waist up, lens at chest
-  close = { h = 2.2, lens = 4.1, aim = 4.5, fov = 45 },   -- peaks only: eyes to chin, lens a little under the eyes
+  -- 2026-12-13: Old Souls shoots level from chest/neck height with a tight lens: on screen head/torso width 0.65,
+  -- legs/torso 0.93. Our old hip-height wide lens (fov 55) gave 0.43 and 1.43: small heads, long thick legs.
+  full  = { h = 8.6, lens = 3.6, aim = 2.8, fov = 38 },   -- whole body in the set, lens at chest height, nearly level
+  waist = { h = 3.6, lens = 4.0, aim = 3.9, fov = 36 },   -- dialogue: waist up, lens at the neck, level
+  close = { h = 2.2, lens = 4.4, aim = 4.5, fov = 32 },   -- peaks only: eyes to chin, lens at the eyes
 }
 local function distFor(h, fov) return h / (2 * math.tan(rad(fov / 2))) end
 local function sub(o) -- subject CFrame (HRP) and scale from o.sub (a rig or a CFrame)
@@ -1094,7 +1096,7 @@ M.OSCam, M.Act = OSCam, Act
 function M.camlog() local o = {}; for k, v in OSCam.LOG do o[#o + 1] = k .. " " .. v end; table.sort(o); return table.concat(o, "\n") end
 function M.shotAt(T) local k = 1; for i, s in S do if s.t0 <= T + 1e-6 then k = i end end; return k end
 function KEY(cf, col, b)   -- a 3/4 key from above the side of the lens, on the faces
-  P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0)
+  P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 1.0 + cf.UpVector * 3.2 + cf.RightVector * 4.0)
   P.Fill.PointLight.Color = col; P.Fill.PointLight.Brightness = b; P.Fill.PointLight.Range = 16
 end
 LOOKS = {
@@ -1139,7 +1141,7 @@ function M.frame(i)
   if SETS[s.set].fill then used[P.Fill] = true end
   for _, p in P:GetChildren() do if not used[p] then park(p) end end
   frontFor(cf)
-  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * 2.5 + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = SETS[s.set].fill * 0.8; used[P.Fill] = true end
+  if SETS[s.set].fill then P.Fill.CFrame = CFrame.new(cf.Position + cf.LookVector * math.min(2.5, 0.4 * (focus or 6)) + cf.UpVector * 3.2 + cf.RightVector * 4.0); P.Fill.PointLight.Brightness = (s.fill or SETS[s.set].fill) * 0.8; used[P.Fill] = true end
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(vfov) / 2) * 9 / 16))

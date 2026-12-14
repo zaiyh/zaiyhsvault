@@ -10,6 +10,8 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
+| Stars Fall On The Rich 🌠 (`star-gap`) | in progress, started 2026-12-13, due 2026-12-14; script approved, shot list v1 (116 shots, 4 sets), set gate with background checks | – | [[projects/star-gap/shots\|shots]], [[lab/prep-done\|prep done]] |
+| The Well Is Never Wrong 🪣 (`well`) | scrapped by zaiyh 2026-12-13 (laggy, camera through walls, nobody moving, 3:48) | out/The Well Is Never Wrong v1.mp4 | [[lab/MASTER-PROMPT\|master prompt: WHAT NOT TO DO]], [[projects/well/notes\|notes]] |
 | Nobody Goes Above Ground (`sky-drill`) | finished, approved by zaiyh 2026-12-12 | out/Sky Drill v4b.mp4 (YouTube copy: out/Sky Drill v4b (YouTube upload).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |
 | Don't Outshine The Royals (`royals`) | finished, approved 2026-12-11 | â€“ | [[projects/royals/notes\|notes]], [[projects/royals/beats\|beats]] |
 | Liars Turn Blue Here (`liars-blue`) | finished, approved 2026-12-09 | 64.8 | [[projects/liars-blue/notes\|notes]], [[projects/liars-blue/beats\|beats]], [[lab/reports/liars-blue\|report]] |
