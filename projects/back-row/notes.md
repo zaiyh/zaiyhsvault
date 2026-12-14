@@ -20,3 +20,4 @@ Decisions (zaiyh, 2026-12-14):
   (asked; suit if he says so). Check rig type on insert (R6 needed); if R15, carry its head/hair/face onto an R6.
 - Order: Star Gap keeps Studio; back-row's Studio work starts once Star Gap's heavy recordings are done.
 - Voice (zaiyh's ElevenLabs file, Adam - Dominant, Firm): raw 162 wpm 2:38 -> slow_section 1.2/0.35, reveal 'I looked for Hana.'..'her turn.' (words 254-289) at 0.95/0.6 = 168 wpm; +0.5/0.8/0.5 s pauses after 'Death Note.' / before 'Every morning' / before 'Tomorrow'. Result 207 wpm, 2:04, voice_check PASS. audio/back-row/narration.wav (gitignored), words.json.
+- Redone with the locked C2 pitch (VOICE_PITCH_ST=3.5, set before slow_section): 124 -> 151 Hz (my autocorr measure), 207 wpm, 2:04, voice_check PASS. Listen copy: back-row_voice_C2_207wpm.mp3. Lesson: always set VOICE_PITCH_ST from the locked voice, even on zaiyh's own file.
