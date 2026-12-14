@@ -88,7 +88,9 @@ Rules that came out of testing:
 ## Shot cookbook (2026-12-14)
 
 One recipe per shot type: his frame, ours, the call, what went wrong before. His frames are the middle frame of
-the clip, half size, in `cookbook/` (all 8 on one sheet: `cookbook/os_sheet.png`). Heights are % of frame height
+the clip, half size, in `cookbook/` (all 8 on one sheet: `cookbook/os_sheet.png`). Ours are the middle frame of
+the approved Star Gap final (`renders/star-gap/final`, frames from `projects/star-gap/sg_starts_v3.txt`), half size;
+his row over ours: `cookbook/compare_sheet.png`. Heights are % of frame height
 from the top; moves are measured (`out/ref/os_clips/index.md`). Lens heights on his frames are read by eye.
 Distances below are what the code computes at scale 1 (`distFor(h, fov) x 1.1`), before the solver shortens them.
 Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-souls-numbers.md`).
@@ -103,7 +105,8 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **1. Wide / establishing** (`cookbook/os_wide.png`, clip 044, 1.2 s)
 - His: Space Center front, sign and logo across 30-45%; one small figure walking (man in a hat), ~20% of the frame tall,
   feet at ~78%; lens low and level, empty paving as the bottom quarter. Push 19%, pan R 0.10w, tilt down 0.13h, roll +3.
-- Ours: from back-row samples, pending.
+- Ours (`cookbook/our_wide.png`, Star Gap A1, `size = "wide"`): the daughter in the night garden, ~25% of the frame
+  tall, feet at ~61%; mansion behind, flower-bed edge as foreground bottom right. Matches his; our person sits higher.
 - Call: `OSCam.push("A1", { sub = rig, size = "wide", yaw = 30, fg = "Bush" }, u, d, T)` (lens 3.4, aim 3.4, fov 40,
   frame 19 studs at ~28.7 away; person ~0.28 of the frame). This is the default: it keeps the chest-height, tight
   lens, so the R6 proportions hold. Only for a set with no one in it, or a crowd with no one person to hang it on:
@@ -117,7 +120,8 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 - His: man standing behind his desk, head at ~40%, cut at the shins (~55% of the frame tall); desk edge as
   foreground on the right; window blinds and rocket models behind. Lens about his chest, level. Push 37%, pan R
   0.15w, tilt down 0.16h.
-- Ours: from back-row samples, pending.
+- Ours (`cookbook/our_full.png`, Star Gap A24, `size = "full"`): the kid with his head at ~28%, legs hidden by the
+  clutter in the bottom third (foreground), the street behind. Close to his; his shows more of the body.
 - Call: `OSCam.push("A4", { sub = rig, size = "full", yaw = 35, fg = "Crate", avoid = { other } }, u, d, T)`
   (lens 3.6 = chest, aim 2.9, fov 38, frame 11 studs at ~17.6 away; push 17%/s x d, clamped 12-35%).
   Add `still = true` on about half of them (3% breathe): his median zoom over all frames is 3.8%/s.
@@ -127,7 +131,8 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **3. Waist-up (dialogue)** (`cookbook/os_waist.png`, clip 052, 0.8 s)
 - His: angry boy, head and chest fill ~70% of the width, eyes at ~40%, frame cut at the belt; the building and
   its red lamps readable behind. Lens just under his eyes. Push 21%, pan R 0.09w, tilt down 0.07h.
-- Ours: from back-row samples, pending.
+- Ours (`cookbook/our_waist.png`, Star Gap A39, `size = "waist", dist = 7`): Dad's eyes at ~58%, the top third
+  empty wall. GAP: his eyes sit at ~40%. Check where the eyes land on the middle frame; lower `aim` (e.g. 3.6) to lift them.
 - Call: `OSCam.push("A10", { sub = rig, size = "waist", yaw = -30, avoid = { other } }, u, d, T)` (lens 4.0 = neck,
   aim 3.9, fov 36, frame 3.6 studs at ~6.1 away). A line over 2 s: `OSCam.jump("A73", { sub = rig, size = "waist", yaw = 15 }, k, n, u, d, T)`, n pieces each ~22% closer.
 - Avoid: a table between two people with the lens side-on (use 4 instead). No view repeated within 3 shots.
@@ -136,7 +141,7 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 - His: the listener's sweater shoulder is the bottom-right ~25% of the frame, the speaker's face at ~47%, centre,
   framed by a round porthole, the red lever at left. Lens at the listener's shoulder. Push 64%, pan R 0.20w, tilt
   down 0.25h. (He has few true OTS shots; 010, which the kit names, is a two-shot behind crib rails.)
-- Ours: from back-row samples, pending.
+- Ours: none yet (Star Gap had no OTS). Film one in the back-row samples.
 - Call: `OSCam.ots("O1", { speaker = a, listener = b, side = 1, fov = 38 }, u, d, T)` (back 3.0, off 1.8, lens 0.45
   below the listener's head, push 12% + 0.3 slide; `fov = 38` because the default 50 is too wide. Not filmed at 38
   yet: look at the middle frame). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
@@ -145,7 +150,8 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **5. Insert (prop)** (`cookbook/os_insert.png`, clip 056, 1.5 s)
 - His: the watch (the line is "4:12") held up to the lens at ~44%, middle right; the boy's face behind it, upper left,
   so the insert still has a face. Push 30%, pan R 0.10w, tilt down 0.11h.
-- Ours: from back-row samples, pending.
+- Ours (`cookbook/our_insert.png`, Star Gap A10, a waist push on him, not a CFrame insert): the star held at
+  chest height (~75%), his grin at ~50%. The same idea as his (prop + face); his prop sits higher (~44%).
 - Call (no insert move in the kit; push takes a CFrame as the subject): `OSCam.push("I1", { sub = CFrame.lookAt(propPos, propPos + towardLens), size = "close", aim = 3, lens = 3.4, push = 0.27 }, u, d, T)`
   (the kit puts "feet" 3 below `sub`, so aim 3 lands on propPos and lens 3.4 sits 0.4 above it; frame 2.2 studs;
   no face test on a CFrame subject, so check the frame by eye).
@@ -154,15 +160,19 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **6. Close-up (peaks only, 3-5 per video)** (`cookbook/os_closeup.png`, clip 136, 2.8 s)
 - His: crying face fills ~75% of the width, hair top ~11%, eyes ~39%, beard/chin ~61%, caption at ~67%; jacket and
   red-lit wall behind. Barely moves: push 7%, roll +5 (ours stops at 1.5).
-- Ours: from back-row samples, pending.
-- Call: `OSCam.push("A5", { sub = rig, size = "close", yaw = 10 }, u, d, T)` (lens 4.4 = eyes, aim 4.5, fov 32,
-  frame 2.2 studs at ~4.2 away). Use `still = true` for a held peak like his.
+- Ours (`cookbook/our_closeup.png`, Star Gap A5, `size = "close"`): cap at ~25%, eyes ~52%, mouth ~75%, chin
+  out of frame. GAP: too tight and too low. The kit aims at the head centre (aim 4.5), so the eyes sit mid-frame.
+- Call: `OSCam.push("A5", { sub = rig, size = "close", yaw = 10, aim = 4.2, dist = 5 }, u, d, T)` (lens 4.4 = eyes,
+  fov 32). `aim = 4.2` puts the eyes near his ~39% and `dist = 5` frames ~2.6 studs, which puts the chin at ~58%
+  (worked out from the code; first tried in the back-row samples). The kit defaults, aim 4.5 and 2.2 studs, gave A5.
+  Use `still = true` for a held peak like his.
 - Avoid: too many close-ups (Bell); a chin below 62% of the frame height (check the LAST frame, the push lowers it).
 
 **7. Travel / walk-with** (`cookbook/os_travel.png`, clip 087, 0.9 s)
 - His: boy walking through a doorway toward the lens, head at ~33%, feet at ~78%; the door frame dark at both
   edges as foreground; lens at his chest. Push 12%, pan R 0.10w, shake 2.7.
-- Ours: from back-row samples, pending.
+- Ours (`cookbook/our_travel.png`, Star Gap A18, `side = 35`): the rich man walking and waving, head at ~33%, feet
+  at ~62%; hedge as foreground, mansion behind. Matches his, a little smaller.
 - Call: `OSCam.travel("A18", { a = hrpStart, b = hrpEnd, scale = s, side = 35 }, u, d, T)` (side 0 = in front walking
   backwards, 90/-90 beside; full size at ~16.8 away; the walker gains 15%; linear, handheld 0.45).
 - Avoid: matching the walker's speed exactly (let them gain/pass); a 3/4 behind that shows two backs for 1.5 s
@@ -171,7 +181,7 @@ Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 20
 **8. Whip (real reveals and action only)** (`cookbook/os_whip.png`, clip 033, 2.7 s)
 - His: an astronaut tumbling past the lens on a spinning ring, motion-blurred, stars behind. Pull 8%, tilt up
   0.18h, roll -10, small shake.
-- Ours: from back-row samples, pending.
+- Ours: none yet (Star Gap had none). Film one in the back-row samples.
 - Call: no whip move in the kit, and roll is capped at 1.5 deg (`MAXROLL`). Closest: a fast push,
   `OSCam.push("W1", { sub = rig, size = "full", push = 0.35, pan = 0.25, roll = 1.5 }, u, d, T)`.
 - Avoid: whips anywhere but real reveals, and keep them small; look at one mid-whip frame per whip.
