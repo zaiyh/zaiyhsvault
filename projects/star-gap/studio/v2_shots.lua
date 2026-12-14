@@ -739,3 +739,28 @@ add("A116 so does he", "mayor", function(t, u, d, T)
   return shotM(move(V(12002, 36.4, 0), V(12002.5, 36.8, 3), h - V(0, 1.4, 0), h - V(0, 1.8, 0), u, T), 58, 9)
 end)
 end)()
+
+-- DARK SHOTS (zaiyh 2026-12-14 "fix the dark shots"): look_check on V2 = brightness 0.67x Old Souls, black 37% vs his 18%;
+-- 27 of 103 shots were over half black. Lift them in the scene (fill = the warm lamp the driver puts by the lens, exp = EV
+-- for that shot only), never the grade. Numbers: % black in V2 (1 frame/s). Sky shots: exposure only (a near lamp lights nothing).
+local DARK = {
+  A53 = { exp = 1.0, fill = 1.6 },  -- 91%
+  A52 = { exp = 0.9, fill = 1.6 },  -- 82%
+  A108 = { exp = 0.9, fill = 1.6 }, -- 81%
+  A102 = { exp = 0.8 },             -- 84% sky
+  A114 = { exp = 0.8 },             -- 84% sky
+  A18 = { exp = 0.6, fill = 1.2 },  -- 77%
+  A76 = { exp = 0.6, fill = 1.2 },  -- 74%
+  A26 = { exp = 0.6 },              -- 74% looking up the Gap
+  A63 = { exp = 0.6 },              -- 74% sky
+  A8 = { exp = 0.6 },               -- 72% sky
+  A13 = { exp = 0.6, fill = 1.2 },  -- 72%
+  A99 = { exp = 0.5, fill = 1.0 },  -- 70%
+  A42 = { exp = 0.6 },              -- 69% through the window
+  A12 = { exp = 0.5 },              -- 68% tower, sky
+  A25 = { exp = 0.6, fill = 1.0 },  -- 67% the Gap sign
+  A41 = { exp = 0.5, fill = 1.0 },  -- 65%
+  A9 = { exp = 0.4, fill = 1.0 },   -- 65%
+  A23 = { exp = 0.5, fill = 1.0 },  -- 63%
+}
+for _, s in S do local k = DARK[s.name:match("^(%S+)")]; if k then s.exp = (s.exp or 0) + k.exp; s.fill = k.fill or s.fill end end
