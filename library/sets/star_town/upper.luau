@@ -57,6 +57,38 @@ local e = O + V(0, Y, 0)
 rail(e + V(-79.5, 0, -99.5), e + V(-5, 0, -99.5)); rail(e + V(5, 0, -99.5), e + V(79.5, 0, -99.5))
 rail(e + V(-79.5, 0, 99.5), e + V(79.5, 0, 99.5)); rail(e + V(-79.5, 0, -99.5), e + V(-79.5, 0, 99.5)); rail(e + V(79.5, 0, -99.5), e + V(79.5, 0, 99.5))
 flush()
+-- zaiyh 2026-12-14: "add a sign or a banner to distinguish the above ground town". Royal blue banners with a gold star
+-- hang down every edge (the poor see them from every street), and a big gilt UPPER TOWN sign hangs over the main street.
+newChunk("Banners")
+local ROYAL = C(58, 78, 170)
+local function banner(x, z, n)   -- n: outward normal of the edge
+  local p = O + V(x, Y, z) + n * 0.95
+  local face = (n.Z ~= 0) and CFrame.identity or CFrame.Angles(0, rad(90), 0)
+  local b = P("Banner", V(4, 9, 0.15), CF(p - V(0, 7.6, 0)) * face, ROYAL, M.Fabric)
+  -- gold star badge on the outside face, lit by a little lamp on the rod (the underside is dark: unlit banners vanished)
+  local sp2 = p - V(0, 7.4, 0) + n * 0.12
+  local st = P("BannerStar", V(3, 3, 0.05), CF(sp2) * face, ROYAL, M.Fabric)   -- 5-point star as a glyph (crossed bars read as an asterisk)
+  text(st, (n.Z > 0 or n.X < 0) and Enum.NormalId.Back or Enum.NormalId.Front, "★", GOLDL, 30, Enum.Font.GothamBlack).Parent.LightInfluence = 0.3
+  local g = P("BannerLamp", V(0.6, 0.5, 0.6), CF(p - V(0, 2.6, 0) + n * 0.5), GOLDL, M.Neon); g.CanQuery = false
+  local s = Instance.new("SpotLight"); s.Face = Enum.NormalId.Bottom; s.Angle = 60; s.Range = 12; s.Brightness = 1.6; s.Color = C(255, 206, 140); s.Parent = g
+  P("BannerRod", V(5, 0.3, 0.3), CF(p - V(0, 3.0, 0)) * face, GOLD, M.Foil)
+  P("BannerHem", V(4, 0.4, 0.2), CF(p - V(0, 12.0, 0)) * face, GOLD, M.Foil)
+  for _, s in { -1, 1 } do P("BannerTassel", V(0.35, 1.2, 0.35), CF(p - V(0, 12.8, 0)) * face * CF(s * 1.6, 0, 0), GOLD, M.Foil) end
+end
+for x = -72, 72, 16 do if math.abs(x) > 10 then banner(x, 99.5, V(0, 0, 1)) end; banner(x, -99.5, V(0, 0, -1)) end
+for z = -88, 88, 16 do banner(79.5, z, V(1, 0, 0)); banner(-79.5, z, V(-1, 0, 0)) end
+-- the big sign over the main street (z +100 edge, centre): navy board, gold frame, gilt letters, two lamps on it
+local sp = O + V(0, Y - 6.5, 101.2)
+local board = P("UpperSign", V(26, 5, 0.4), CF(sp), C(28, 34, 60), M.SmoothPlastic)
+text(board, Enum.NormalId.Back, "UPPER TOWN", GOLDL, 40, Enum.Font.Fondamento).Parent.LightInfluence = 0
+for _, y in { -2.7, 2.7 } do P("SignFrame", V(26.8, 0.45, 0.6), CF(sp + V(0, y, 0)), GOLD, M.Foil) end
+for _, x in { -13.2, 13.2 } do P("SignFrame", V(0.45, 5.8, 0.6), CF(sp + V(x, 0, 0)), GOLD, M.Foil); P("SignChain", V(0.25, 3.4, 0.25), CF(sp + V(x * 0.8, 4.2, -0.2)), GOLD, M.Foil) end
+P("SignCrown", V(3, 1.6, 0.5), CF(sp + V(0, 3.6, 0)), GOLD, M.Foil, Enum.PartType.Ball)
+for _, x in { -9, 9 } do
+  local g = P("SignLamp", V(0.8, 0.6, 0.8), CF(sp + V(x, 3.4, 1.6)), GOLDL, M.Neon); g.CanQuery = false
+  local s = Instance.new("SpotLight"); s.Face = Enum.NormalId.Bottom; s.Angle = 80; s.Range = 12; s.Brightness = 2.2; s.Color = C(255, 206, 140); s.Parent = g
+end
+flush()
 
 ---------------------------------------------------------------- the UPPER TOWN gate and the fountain
 newChunk("Gate")
