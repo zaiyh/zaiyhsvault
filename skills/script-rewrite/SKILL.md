@@ -1,23 +1,29 @@
 ---
 name: script-rewrite
-description: Rewrite zaiyh's own story-video script so it fits every one of his script rules (Old Souls voice, hook in the first line, one simple mystery with one twist, planted clues paid off, ending that breathes, word count for the target length) while keeping his story. Use whenever zaiyh sends or pastes a script, a story draft or a new-video handover with a script, or asks to fix, tighten, check or rewrite a script, even if he doesn't say "rewrite".
+description: Write the script AND title for zaiyh's story videos from his rough idea, following every one of his script rules (Old Souls voice, hook in the first line, one simple mystery with one twist, planted clues paid off, ending that breathes, word count for the target length). Also rewrites a full script he sends. Use whenever zaiyh gives a video idea, a rough story, a premise, a script or a new-video handover, or asks for a script, a title, or to fix, tighten or check a script, even if he doesn't say "script".
 ---
 
-# Rewrite zaiyh's script to fit his rules
+# Write zaiyh's script and title from his idea, by his rules
 
-zaiyh writes the story; I rewrite it to fit his rules (zaiyh 2026-12-14: "rewrite my script to fit just within the
-rules"). This file is the ONE list of his script rules. It merges `lab/story/` (story-rules, script-rules,
+zaiyh gives a rough idea of the story; I write the script and come up with the title, using his rules (zaiyh
+2026-12-14: "I'm just gonna give you a rough idea ... You write it and come up with the title for it. But you use my
+rules to write it."). If he sends a full script instead, I rewrite it to fit the same rules. This file is the ONE list
+of his script and title rules. It merges `lab/story/` (story-rules, script-rules,
 titles-and-scripts, title-script-style) and his later corrections. Where those older files disagree with this one,
 this one wins: they're kept as background only.
 
 ## What stays his (never change without asking)
-His plot, his characters and who they are, his twist, his ending idea, his world, any line he marks as a must.
-If the story itself breaks a rule below (e.g. 5 named characters, two twists), make the smallest fix that keeps his
-idea, and list it under "story changes" so he sees it.
+Everything his idea names: the premise, characters, twist, ending, world, and any line or moment he marks as a must.
+What he leaves open (clues, the twist's mechanics, dialogue, the hook) I invent, by the rules below.
+If his idea breaks a rule (e.g. 5 named characters, two twists), make the smallest fix that keeps his idea and list
+it under "story changes" so he sees it.
 
-## What I change freely
-Wording, sentence length, order of lines, cutting filler, the hook line, planting a clue earlier, splitting or
-merging sentences, making dialogue sound like people, trimming to the word count.
+## The title (I write it)
+- 3-6 words, Title Case, present tense, one emoji at the very end that pictures the central thing
+  (e.g. "Stars Fall On The Rich").
+- States the world's rule as a plain fact or a warning ("Don't ..."). Everyday nouns a kid knows.
+  Never says "I", never asks a question, never hints at the twist.
+- Makes the viewer ask "what happens if ...?". Give 3 options and say which one I'd use.
 
 ## The rules (newest first wins)
 
@@ -78,8 +84,9 @@ merging sentences, making dialogue sound like people, trimming to the word count
   and taken names (`lab/story/title-script-style.md` section 8 and `lab/scores.csv` list what's taken).
 
 ## How to do it
-1. Read his script and the Old Souls transcript. Note his story in 3 sentences and his musts.
-2. Rewrite. Save his original as `projects/<video>/script_original.txt` and mine as `projects/<video>/script.txt`.
+1. Read his idea and the Old Souls transcript. Plan first, briefly: his story in 3 sentences, the central question,
+   the one twist + 2-3 fair-play clues, each clue's plant and payoff, the ending. Keep his musts.
+2. Write it. Save his idea as `projects/<video>/idea.txt` and the script as `projects/<video>/script.txt`.
 3. Run `.venv\Scripts\python.exe scripts/script_check.py projects/<video>/script.txt`.
    Use only: median/longest/short-sentence numbers, quoted lines, and the uniqueness lines.
    Ignore its "words" and "sentences" ranges: they come from the old 2-minute samples at 188 wpm; the length rule
@@ -88,7 +95,7 @@ merging sentences, making dialogue sound like people, trimming to the word count
    hook pulls in the first 3 s · the central question is gripping · simple enough to tell in 3 sentences ·
    developments matter · clues planted and paid off · stakes rise · twist unexpected but logical · ending pays off the
    opening and has room · no line could be cut · sounds like a person (Old Souls voice).
-5. Send zaiyh ONE message: the rewritten script, "N words = M:SS", the score table (all 10s), the hook options, and
-   a short list of what I changed and why (wording changes in one line; every story change on its own line).
-6. Don't wait: go on to the voice and sets (MASTER-PROMPT 2b). If he objects to a change, fix it and redo only the
-   voice lines it touches.
+5. Send zaiyh ONE message: the title options, the script, "N words = M:SS", the score table (all 10s), the hook
+   options, and any "story changes" to his idea, each on its own line.
+6. His yes is `script_yes` (his words). While he reads it, prepare what doesn't depend on the exact lines
+   (set list, cast, references). After his yes: voice and the rest (MASTER-PROMPT 2b).

@@ -24,7 +24,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[lab/lessons|Lessons]]: history of past mistakes. The rules now live in [[lab/MASTER-PROMPT|MASTER-PROMPT]] and `lab/stages/`, which win.
 
 ## Right now
-- **Starting a new video:** zaiyh sends his script, references, music and musts in one message; follow [[lab/MASTER-PROMPT|the master prompt]].
+- **Starting a new video:** zaiyh sends a rough story idea, the length, references, music and musts in one message; I write the script and title; follow [[lab/MASTER-PROMPT|the master prompt]].
 - **Paused (2026-12-14): "Stars Fall On The Rich" (`projects/star-gap`), waiting on look_gate + plan_yes.** Script approved, shot list v1 in [[projects/star-gap/shots|shots]]; every set must pass tune_check + background checks on 6 stills before recording; zaiyh checks V1, V2, V3.
 - **Prep done (2026-12-13):** [[lab/prep-done|prep-done]]: Old Souls camera kit (library/camera/OSCam.lua), 19 R6 actions (library/actions), frozen recorder look 11/14 vs his 1080p videos (reference videos/os-ghost, os-hexed, os-skins), his-style faces, set recipe.
 - Scrapped 2026-12-13: The Well Is Never Wrong (`well`). Its faults and fixes are the table in lab/stages/well-v1-dont.md.

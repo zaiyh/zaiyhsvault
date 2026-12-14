@@ -1,8 +1,8 @@
 # Stage 1: story and script
 
-zaiyh writes the story; I REWRITE it to fit all his rules (2026-12-14). Follow `skills/script-rewrite/SKILL.md`:
-it is the one merged list of his script rules and the steps. His handover is `script_yes` (quote his message).
-I keep his plot, characters, twist and ending; I send him the rewrite + change list in ONE message and keep working.
+zaiyh gives a rough idea; I WRITE the script and the title by his rules (2026-12-14). Follow
+`skills/script-rewrite/SKILL.md`: the one merged list of his script + title rules and the steps. I keep everything his
+idea names, send title options + script + 10/10 table in ONE message, and his yes is `script_yes` (his words).
 The notes below are the older version of the same rules; where they differ, the skill wins.
 
 ## The story

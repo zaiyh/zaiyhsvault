@@ -4,10 +4,10 @@ zaiyh pastes this file into a new Claude Code chat opened on the zaiyhsvault fol
 Decluttered 2026-12-14: the detail now lives in one short file per stage (`lab/stages/`). This page is the map.
 
 ```
-New video: [title]. Script, references, music and musts: attached.
+New video: [rough idea of the story]. Length: [~1 min / ~2 min]. References, music, musts: attached.
 ```
-zaiyh writes the story and hands over everything at once (2026-12-14). I rewrite his script to fit his rules
-(`skills/script-rewrite/SKILL.md`), then make the voice-over myself with the
+zaiyh gives a rough idea of the story and hands over everything else at once (2026-12-14). I write the script and the
+title by his rules (`skills/script-rewrite/SKILL.md`); after his yes I make the voice-over myself with the
 ElevenLabs connector; he is not needed for it.
 
 ## 1. The goal
@@ -29,7 +29,7 @@ AND it holds up next to his frames by eye. Take his techniques only, never his s
 Each yes from zaiyh hands me a batch. Inside it I work without asking:
 | His yes | The batch I then own, start to finish |
 |---|---|
-| His handover (script = `script_yes`) | voice-over, sets, look gate, cast, animation, and the shot plan on paper |
+| `script_yes` (my script + title) | voice-over, sets, look gate, cast, animation, and the shot plan on paper |
 | `plan_yes` | cameras, first scene recorded and checked, V1 clip sent |
 | `v1_yes` | every other scene, all checks, reviewer, storyboard, V2 draft sent |
 | `v2_yes` | final recording, post, captions, mix, V3 sent |
@@ -49,7 +49,7 @@ Each stage ends with a gate in `projects/<video>/gates.json`. Fill a gate only w
 | # | Stage | File | Gate that ends it | Who says yes |
 |---|---|---|---|---|
 | 0 | Start: pull, read, ask for references | `stages/0-start.md` | (none) | |
-| 1 | Story and script | `stages/1-story-script.md` | `script_yes` | zaiyh (he writes it) |
+| 1 | Story and script | `stages/1-story-script.md` | `script_yes` | zaiyh (I write it from his idea) |
 | 2 | Voice-over | `stages/2-voice.md` | `voice_yes` | me: voice_check PASS (zaiyh handed it over) |
 | 3 | Sets and the look | `stages/3-sets-look.md` | `look_gate` | scripts (tune_check + look_check) |
 | 4 | Cast and animation | `stages/4-cast-animation.md` | (checked in V1) | |
@@ -90,7 +90,7 @@ the video's Shots.lua.
 Pick the column for the length his script times to (words / 205 wpm). Between lengths, scale between the columns.
 | Stage | ~1 min | ~2 min |
 |---|---|---|
-| Script rewrite + voice-over | 0.5 h | 0.5 h |
+| Script + title + voice-over | 0.5 h | 0.5 h |
 | Sets + look gate | 1-1.5 h | 1.5 h |
 | Cast, animation, shot plan | 0.75 h | 1 h |
 | V1 first scene | 0.5 h | 0.5 h |

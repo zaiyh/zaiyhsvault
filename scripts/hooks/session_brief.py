@@ -7,7 +7,7 @@ from checklog import missing
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
 GATES = [
-    ("script_yes", "zaiyh handed over his script (quote his message; N words = M:SS)", "lab/stages/1-story-script.md"),
+    ("script_yes", "zaiyh approved my script + title written from his idea (N words = M:SS)", "lab/stages/1-story-script.md"),
     ("voice_yes", "I made the voice with ElevenLabs and voice_check PASSED (zaiyh handed voice over)", "lab/stages/2-voice.md"),
     ("look_gate", "tune_check + look_check PASS (ticked by the checks themselves, from checks.json)", "lab/stages/3-sets-look.md + 4-cast-animation.md"),
     ("plan_yes", "zaiyh approved the shot plan (table: who does what, camera, reference clip, what must not change)", "lab/stages/5-shot-plan.md"),

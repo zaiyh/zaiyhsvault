@@ -5,4 +5,4 @@ Copies of the Claude skills this studio is made with, kept here so they are back
 
 The video pipeline itself is `lab/MASTER-PROMPT.md` and `lab/stages/` (the old blocky-3d-story-video skill was deleted 2026-12-14).
 
-- `script-rewrite/`: rewrites zaiyh's script to fit all his script rules (the one merged list). Installed copy: ~/.claude/skills/script-rewrite.
+- `script-rewrite/`: writes the script + title from zaiyh's rough idea (or rewrites his script) by all his rules (the one merged list). Installed copy: ~/.claude/skills/script-rewrite.
