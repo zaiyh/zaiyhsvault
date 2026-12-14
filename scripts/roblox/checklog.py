@@ -10,6 +10,19 @@ import glob, json, os, re, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
+def live_gates(root=ROOT):
+    """the open videos' gates.json files; a video zaiyh closed ("closed" set in its gates.json) is never the live one"""
+    out = []
+    for g in glob.glob(os.path.join(root, "projects", "*", "gates.json")):
+        try:
+            if json.load(open(g, encoding="utf-8-sig")).get("closed"):
+                continue
+        except (OSError, ValueError):
+            pass
+        out.append(g)
+    return out
+
+
 def video_for(target, root=ROOT):
     """the video a check is about: a projects/<v> or renders/<v> folder named in its target, else the live video
     (the gates.json changed most recently, as the session brief picks it)"""
@@ -17,7 +30,7 @@ def video_for(target, root=ROOT):
     m = re.search(r"(?:projects|renders)[\\/]+([\w.-]+)", str(target or "").replace(os.sep, "/"))
     if m and m.group(1) in names:
         return m.group(1)
-    files = glob.glob(os.path.join(root, "projects", "*", "gates.json"))
+    files = live_gates(root)
     return os.path.basename(os.path.dirname(max(files, key=os.path.getmtime))) if files else None
 
 
@@ -71,6 +84,8 @@ def _selfcheck():
     record("look_check", True, "x", "", d); assert missing("new", ["look_check"], d) == []
     time.sleep(0.02); open(os.path.join(d, "projects", "new", "studio", "Shots.lua"), "w").write("--")
     assert "stale" in missing("new", ["look_check"], d)[0] and missing("new", ["look_check"], d, fresh=False) == []
+    json.dump({"closed": "done"}, open(os.path.join(d, "projects", "new", "gates.json"), "w"))
+    assert video_for("C:/x/frames", d) == "old" and video_for("renders/new/a.mp4", d) == "new"
 
 
 if __name__ == "__main__":

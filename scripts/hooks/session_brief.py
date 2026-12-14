@@ -1,9 +1,9 @@
 """SessionStart hook (also fires after compaction): tells Claude which video is live, which gates are done, and which
 MASTER-PROMPT section to re-read now. (zaiyh 2026-12-14: rules were written down but drifted mid-session.)
-The live video = the projects/<video>/gates.json changed most recently. Stdout becomes session context."""
+The live video = the open (not "closed") projects/<video>/gates.json changed most recently. Stdout becomes session context."""
 import glob, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
-from checklog import missing
+from checklog import missing, live_gates
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
 GATES = [
@@ -24,9 +24,9 @@ def done(g, k):
 
 
 def brief(root):
-    files = glob.glob(os.path.join(root, "projects", "*", "gates.json"))
+    files = live_gates(root)
     if not files:
-        return ("No video has a gates.json yet. New video: create projects/<video>/gates.json with the keys "
+        return ("No video open (none has a gates.json, or all are \"closed\"). New video: create projects/<video>/gates.json with the keys "
                 + ", ".join(k for k, _, _ in GATES) + " (empty strings) and \"sent\": {}, then read lab/MASTER-PROMPT.md and lab/stages/0-start.md.")
     gp = max(files, key=os.path.getmtime)
     video = os.path.basename(os.path.dirname(gp))
@@ -64,7 +64,7 @@ def brief(root):
 def _selfcheck():
     import tempfile, time
     d = tempfile.mkdtemp()
-    assert "No video" in brief(d)
+    assert "No video open" in brief(d)
     for v, g in (("old", {}), ("new", {"script_yes": "ok", "voice_yes": "ok", "look_gate": "I say so"})):
         os.makedirs(os.path.join(d, "projects", v)); json.dump(g, open(os.path.join(d, "projects", v, "gates.json"), "w"))
         time.sleep(0.05)
