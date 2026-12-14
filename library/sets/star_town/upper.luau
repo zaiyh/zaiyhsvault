@@ -31,8 +31,8 @@ end
 local function cylY(name, d, h, cf, color, mat, parent) return P(name, V(h, d, d), cf * CFrame.Angles(0, 0, rad(90)), color, mat, Enum.PartType.Cylinder, parent) end
 local GOLD, GOLDL, WIN = C(222, 176, 72), C(255, 210, 130), C(196, 128, 62) -- WIN: darker amber, full colour Neon blew out to flat yellow under bloom
 local CREAM, CREAM2, ROOF = C(206, 192, 166), C(190, 178, 160), C(130, 74, 58)
-local HEDGE, LAWN = C(46, 86, 52), C(70, 116, 64)
-local MARBLE, BLUE = C(238, 234, 226), C(46, 64, 104)
+local HEDGE, LAWN = C(66, 112, 68), C(70, 116, 64)   -- hedges lifted: near-black greens crushed the set gate
+local MARBLE, BLUE = C(222, 212, 194), C(46, 64, 104)   -- ivory, not white: white walls on night sky broke the contrast gate
 local rng = Random.new(11)
 
 ---------------------------------------------------------------- lawn, paths, edge railing
@@ -134,7 +134,7 @@ flush()
 ---------------------------------------------------------------- gardens: hedges, trees, gold lamps
 local function tree(x, z, s)
   cylY("Trunk", 1.0 * s, 5 * s, at(x, 2.5 * s, z), C(96, 70, 50), M.Wood)
-  for k = 0, 2 do P("Leaves", V(4.6, 4.2, 4.6) * s * (1 - k * 0.18), at(x + rng:NextNumber(-0.6, 0.6), (5.2 + k * 2.2) * s, z + rng:NextNumber(-0.6, 0.6)), Color3.fromHSV(0.30 + rng:NextNumber(-0.02, 0.03), 0.5, 0.36 + k * 0.05), M.LeafyGrass, Enum.PartType.Ball) end
+  for k = 0, 2 do P("Leaves", V(4.6, 4.2, 4.6) * s * (1 - k * 0.18), at(x + rng:NextNumber(-0.6, 0.6), (5.2 + k * 2.2) * s, z + rng:NextNumber(-0.6, 0.6)), Color3.fromHSV(0.30 + rng:NextNumber(-0.02, 0.03), 0.5, 0.46 + k * 0.05), M.LeafyGrass, Enum.PartType.Ball) end
 end
 local function goldLamp(x, z)
   P("GLPost", V(0.5, 7, 0.5), at(x, 3.5, z), C(40, 36, 30), M.Metal)
@@ -201,7 +201,7 @@ local function mansion(name, cx, cz, w, d, h, col, face, o)
   -- gold uplights at the plinth washing the front face (from far away the rich houses glow; the poor ones never do)
   for _, sx in { -0.3, 0.3 } do
     local up = P("Uplight", V(0.6, 0.3, 0.6), at(cx + sx * w, 1.6, cz + face * (d / 2 + 1.4)), C(30, 28, 26), M.Metal)
-    local sp = Instance.new("SpotLight"); sp.Face = Enum.NormalId.Top; sp.Angle = 70; sp.Brightness = 3; sp.Range = h + 6; sp.Color = C(255, 196, 120); sp.Parent = up
+    local sp = Instance.new("SpotLight"); sp.Face = Enum.NormalId.Top; sp.Angle = 70; sp.Brightness = 2; sp.Range = h + 6   -- 3 burnt the ivory walls to white (set gate contrast); sp.Color = C(255, 196, 120); sp.Parent = up
     up.CFrame = up.CFrame * CFrame.Angles(face * rad(-12), 0, 0)
   end
   -- windows on all four sides, two floors, warm and gold-framed
@@ -215,8 +215,8 @@ local function mansion(name, cx, cz, w, d, h, col, face, o)
         -- tall arched windows (the poor have small square ones): pane + round top + gold frame + keystone
         local sz = n.X ~= 0 and V(0.2, 4.6, 2) or V(2, 4.6, 0.2)
         local lit = rng:NextNumber() > 0.5   -- set gate: every window lit = 200+ small lights; half reads richer and calmer
-        local pane = P("Window", sz, CF(pos), lit and WIN or C(40, 44, 56), lit and M.Neon or M.Glass); pane.CanQuery = false
-        local arc = P("WindowArch", V(0.2, 2, 2), CF(pos + V(0, 2.3, 0)) * (n.X ~= 0 and CFrame.identity or CFrame.Angles(0, rad(90), 0)), lit and WIN or C(40, 44, 56), lit and M.Neon or M.Glass, Enum.PartType.Cylinder); arc.CanQuery = false
+        local pane = P("Window", sz, CF(pos), lit and WIN or C(78, 86, 120), lit and M.Neon or M.SmoothPlastic); pane.CanQuery = false   -- unlit: drawn blue curtains (black glass crushed the gate)
+        local arc = P("WindowArch", V(0.2, 2, 2), CF(pos + V(0, 2.3, 0)) * (n.X ~= 0 and CFrame.identity or CFrame.Angles(0, rad(90), 0)), lit and WIN or C(78, 86, 120), lit and M.Neon or M.SmoothPlastic, Enum.PartType.Cylinder); arc.CanQuery = false
         P("WinFrame", sz + (n.X ~= 0 and V(0, 0.6, 0.6) or V(0.6, 0.6, 0)), CF(pos - n * 0.12), GOLD, M.Foil)
         P("Keystone", n.X ~= 0 and V(0.4, 0.8, 0.6) or V(0.6, 0.8, 0.4), CF(pos + V(0, 3.4, 0) + n * 0.1), C(236, 230, 218), M.SmoothPlastic)
         P("Pilaster", n.X ~= 0 and V(0.3, 5.6, 0.5) or V(0.5, 5.6, 0.3), CF(pos + (n.X ~= 0 and V(0, 0.2, 1.7) or V(1.7, 0.2, 0)) + n * 0.1), C(230, 224, 212), M.SmoothPlastic)
@@ -400,7 +400,7 @@ local function flower(x, y, z, kind, col)
 end
 local FKINDS = { "tulip", "rose", "daisy", "lavender" }
 local function bed(x, z, w, d, col)
-  P("BedEdge", V(w + 0.8, 0.9, d + 0.8), at(x, 0.45, z), C(40, 78, 46), M.Grass)
+  P("BedEdge", V(w + 0.8, 0.9, d + 0.8), at(x, 0.45, z), C(64, 110, 68), M.Grass)
   for _, s in { -1, 1 } do -- a thin gold kerb round the bed, not a lid
     P("BedEdgeGold", V(w + 0.9, 0.14, 0.14), at(x, 0.92, z + s * (d / 2 + 0.4)), GOLD, M.Foil)
     P("BedEdgeGold", V(0.14, 0.14, d + 0.9), at(x + s * (w / 2 + 0.4), 0.92, z), GOLD, M.Foil)
@@ -420,7 +420,7 @@ local function cypress(x, z, s)
 end
 local function spiral(x, z)
   P("TopiaryPot", V(1.6, 1.2, 1.6), at(x, 0.6, z), C(236, 232, 224), M.SmoothPlastic); P("TopiaryPotRim", V(1.8, 0.2, 1.8), at(x, 1.25, z), GOLD, M.Foil)
-  for k = 0, 3 do P("Topiary", V(1.6 - k * 0.3, 1.6 - k * 0.3, 1.6 - k * 0.3), at(x, 2.2 + k * 1.3, z), C(44, 88, 50), M.Grass, Enum.PartType.Ball) end
+  for k = 0, 3 do P("Topiary", V(1.6 - k * 0.3, 1.6 - k * 0.3, 1.6 - k * 0.3), at(x, 2.2 + k * 1.3, z), C(64, 114, 66), M.Grass, Enum.PartType.Ball) end
 end
 local function pond(x, z, r)
   cylY("PondRim", r * 2 + 1, 0.7, at(x, 0.35, z), C(230, 224, 212), M.SmoothPlastic)
@@ -492,7 +492,7 @@ for _, sx in { -1, 1 } do bed(sx * 13, -62, 2.4, 50) end
 -- the open lawns between the gardens: beds and ball topiary along every walk, a lily pond at each crossing
 for _, zc in { -40, 40 } do
   for x = -70, 70, 14 do if math.abs(x) > 10 and math.abs(x - 40) > 4 and math.abs(x + 40) > 4 then
-    for _, sz in { -1, 1 } do bed(x, zc + sz * 4.6, 8, 1.8); P("BallTopiary", V(2, 2, 2), at(x + 5.5, 1.2, zc + sz * 4.6), C(44, 88, 50), M.Grass, Enum.PartType.Ball) end
+    for _, sz in { -1, 1 } do bed(x, zc + sz * 4.6, 8, 1.8); P("BallTopiary", V(2, 2, 2), at(x + 5.5, 1.2, zc + sz * 4.6), C(64, 114, 66), M.Grass, Enum.PartType.Ball) end
   end end
 end
 for _, xc in { -40, 40 } do
