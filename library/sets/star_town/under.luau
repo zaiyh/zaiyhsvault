@@ -33,7 +33,7 @@ local function cylY(name, d, h, cf, color, mat) return P(name, V(h, d, d), cf * 
 local WARM, BULB, WIN = C(255, 206, 150), C(230, 120, 44), C(214, 120, 52)
 local stone, stoneDark, woodC, woodD = C(104, 112, 118), C(70, 76, 82), C(118, 84, 58), C(78, 56, 40)
 local ROOFS = { { C(118, 70, 56), M.ClayRoofTiles }, { C(134, 84, 62), M.ClayRoofTiles }, { C(96, 62, 52), M.ClayRoofTiles }, { C(104, 84, 64), M.WoodPlanks }, { C(84, 86, 90), M.Slate }, { C(120, 100, 80), M.WoodPlanks } }
-local CLOTH = { C(176, 72, 64), C(70, 96, 150), C(214, 204, 180), C(196, 160, 70), C(92, 130, 96), C(150, 110, 150) }
+local CLOTH = { C(112, 66, 60), C(66, 76, 96), C(132, 124, 108), C(120, 104, 70), C(76, 90, 74), C(100, 86, 96) } -- faded, grey-washed: a broke town's washing
 local PLASTER = { C(110, 116, 110), C(128, 118, 100), C(102, 106, 112), C(120, 104, 90), C(98, 110, 100), C(116, 110, 106) }
 local CHAR, SOOT, GRIME = C(42, 38, 36), C(28, 26, 26), C(70, 66, 58)
 local rng = Random.new(7)

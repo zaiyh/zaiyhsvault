@@ -29,7 +29,7 @@ local function text(part, face, s, color, ppu, font)
   t.Font = font or Enum.Font.FredokaOne; t.TextScaled = true; t.TextColor3 = color; t.Parent = g; return t
 end
 local function cylY(name, d, h, cf, color, mat, parent) return P(name, V(h, d, d), cf * CFrame.Angles(0, 0, rad(90)), color, mat, Enum.PartType.Cylinder, parent) end
-local GOLD, GOLDL, WIN = C(222, 176, 72), C(255, 210, 130), C(255, 196, 110)
+local GOLD, GOLDL, WIN = C(222, 176, 72), C(255, 210, 130), C(196, 128, 62) -- WIN: darker amber, full colour Neon blew out to flat yellow under bloom
 local CREAM, CREAM2, ROOF = C(206, 192, 166), C(190, 178, 160), C(130, 74, 58)
 local HEDGE, LAWN = C(46, 86, 52), C(70, 116, 64)
 local MARBLE, BLUE = C(238, 234, 226), C(46, 64, 104)
