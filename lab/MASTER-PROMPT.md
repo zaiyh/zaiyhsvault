@@ -252,6 +252,11 @@ HOW TO WORK WITH ME
   projects/<name>/notes.md, Vault/Videos.md, 00 Start Here.md, and add the video's lessons to lab/lessons.md.
 - Never launch Studio from the Start menu (it runs the installer and closes the open place). Render on my PC only.
 
+RECORDING GATE (zaiyh 2026-12-14, after Star Gap V2 was recorded at full quality before the storyboard was sent):
+a hook (.claude/settings.json -> scripts/hooks/rec_gate.py) blocks studio_rec.py until projects/<video>/gates.json has
+"storyboard_sent" and "reviewer_run" filled in, and blocks full-quality --tiles runs over 15 s until "v2_yes" holds
+zaiyh's own words. Fill each gate only when it really happened. At the start of every stage, re-read its section here.
+
 SEND CHECK: run it on every still, sheet and clip before you send it
 [ ] tune_check.py PASS on the set's 6 stills (all 14 targets) before any full recording
 [ ] look_check.py PASS (sharpness, detail, brightness, black share, blown whites)

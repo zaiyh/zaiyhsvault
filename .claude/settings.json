@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "PowerShell|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$env:CLAUDE_PROJECT_DIR/scripts/hooks/rec_gate.py\"",
+            "shell": "powershell",
+            "timeout": 15,
+            "statusMessage": "Checking recording gates"
+          }
+        ]
+      }
+    ]
+  }
+}
