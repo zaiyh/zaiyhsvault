@@ -94,3 +94,5 @@ Decisions (zaiyh, 2026-12-14):
   genkan, FAIL stairs (brightness 1.26x, black 12.6) + yard (brightness 1.19x). tune_check misses class 2 (blobs 29.5,
   flat 62.9%), genkan 2 (sat 0.459, local contrast 0.116), stairs 4, yard 3. Genkan mood Contrast 0.14->0.04, Ambient up,
   Sat 0.38->0.5; yard mood tried softer, reverted. Remaining misses are content-bound (grade searches flat).
+- zaiyh 2026-12-14 ~20:30: "I want to judge it by eye." -> look_gate is his eye on board v8 (renders/back-row/look board
+  v8 ...), not the tune_check numbers. Waiting for his verdict. V1 = the classroom scene, which passes look_check.
