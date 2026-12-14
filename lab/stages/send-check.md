@@ -1,5 +1,7 @@
 # Send check
 
+Before this check: the second pass (MASTER-PROMPT 2b): review the result once more, harder, and fix what's weak.
+
 Run on every still, sheet and clip before it goes to zaiyh. If any box fails, fix it first. Never send a known fault.
 The number checks record their own results in `projects/<video>/checks.json`; the send hook blocks a video until
 they're all fresh PASSes. The eyes half is mine: write what I looked at into `gates.json` ->
