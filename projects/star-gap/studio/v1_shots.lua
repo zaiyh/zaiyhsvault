@@ -50,7 +50,7 @@ add("A1 star held up", "upper", function(t, u, d, T)
   local g = rig("Daughter"); at(g, U(0, 26), U(0, 34)); clip(g, "breathing_idle", t)
   bothArms(g, 165, 12); head(g, 22, 0); solve(g)
   star(P.Star, CFrame.new(H(g) + V(0, 1.8 * g:GetScale() + 0.08 * math.sin(t * 5), 0.2)) * CFrame.Angles(0, 0, t * 0.8), 3)
-  return OSCam.push("A1", { sub = g, size = "full", yaw = 30, fg = "Bush" }, u, d, T)
+  return OSCam.push("A1", { sub = g, size = "wide", yaw = 30, fg = "Bush" }, u, d, T)
 end)
 -- A2 she wishes: the star bursts into light between her hands
 add("A2 star bursts", "upper", function(t, u, d, T)

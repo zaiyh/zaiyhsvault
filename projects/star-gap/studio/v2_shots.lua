@@ -91,7 +91,7 @@ local function shotM(cf, fov, f) flat(cf); return cf, fov, f end
 local function gateWide(key, t, u, d, T)
   local a, b = rig("RichMan"), rig("Butler")
   walk(a, U(-1.6, -97), U(-1.6, -80), t, { speed = 2.6 }); walk(b, U(1.6, -98), U(1.6, -80), t, { speed = 2.6 })
-  return OSCam.wide(key, { center = V(12000, 31.3, -92), yaw = 0, dist = 21, lens = 2.4, fov = 60, people = { a, b } }, u, d, T)
+  return OSCam.wide(key, { center = V(12000, 31.3, -92), yaw = 0, dist = 30, lens = 4.4, fov = 58, people = { a, b } }, u, d, T)
 end
 add("A14 gate arch", "upper", function(t, u, d, T) return gateWide("A14", t, u, d, T) end)
 -- A15 Lower folk pass between the giant stilts
@@ -110,7 +110,7 @@ end)
 local function gardenWide(key, t, u, d, T)
   local g = rig("Gardener"); at(g, U(35, 6), U(39, 6)); clip(g, "breathing_idle", t)
   local w = math.sin(t * 9); bothArms(g, 70 + 10 * w, 4 - 14 * w); head(g, -8, 0); solve(g)
-  return move(V(12012, 33.4, 20), V(12021, 34.4, 11), V(12052, 40, -2), V(12054, 41, -3), u, T), 62, 32
+  return move(V(12030, 40, 100), V(12031, 40.4, 93), V(12054, 45, -4), V(12054.5, 45, -6), u, T), 62, 60   -- down the east row: three mansions, each alone in its garden (was one wall)
 end
 add("A17 garden wide", "upper", function(t, u, d, T) return gardenWide("A17", t, u, d, T) end)
 add("A18 lady walks", "upper", function(t, u, d, T)
@@ -350,7 +350,7 @@ add("A54 new fountain", "upper", function(t, u, d, T)
     bothArms(r, 82, -18 + 16 * math.sin(t * 14 + i)); head(r, 10, 0); solve(r); ppl[#ppl + 1] = r
   end
   twinkle(V(12000, 37.5, -26), 3.6, u)
-  return OSCam.wide("A54", { center = V(12000, 31.3, -20), yaw = 180, dist = 17, lens = 2.4, people = ppl }, u, d, T)
+  return OSCam.wide("A54", { center = V(12000, 31.3, -20), yaw = 180, dist = 26, lens = 3.6, people = ppl }, u, d, T)
 end)
 add("A55 new ballroom", "upper", function(t, u, d, T)   -- couples spin under the festoons (no ballroom set: lawn dance)
   local ppl = {}
@@ -372,12 +372,12 @@ add("A56 pony ride", "upper", function(t, u, d, T)
   local side = p + Vector2.new(0, 2.4); put(g, side.X, side.Y, side.X + 1, side.Y); clip(g, "walk_in_place", t); g:SetAttribute("QA_Walk", true)
   arm(g, "L", 70, -20); head(g, 10, 30); mouth(g, 2); solve(g)
   local y = 31.3 + 3 * g:GetScale()
-  return OSCam.travel("A56", { a = V(a.X, y, a.Y), b = V(b.X, y, b.Y), scale = 1.4, side = -90, dist = 11 }, u, d, T)
+  return OSCam.travel("A56", { a = V(a.X, y, a.Y), b = V(b.X, y, b.Y), scale = 1.4, side = -55, dist = 20 }, u, d, T)
 end)
 ---------------------------------------------------------------- L20-L22 thirty-one stars; Dad laughs
 add("A57 full wall", "home", function(t, u, d, T)
   local kid = rig("Kid"); walk(kid, HM(-9, 1.6), HM(-7, 1.6), t, { speed = 1.2, lookAt = HM(-16, 1.4) }); head(kid, 14, 0); solve(kid)
-  return OSCam.push("A57", { sub = kid, size = "full", yaw = 150, dist = 11 }, u, d, T)
+  return move(V(13001.5, 4.2, 4.6), V(13000.6, 4.3, 4.2), V(12987, 5, 1.4), V(12987, 5.1, 1.4), u, T), 58, 14   -- behind him: the whole tally wall (the kit turned it round to face him, away from the wall)
 end)
 add("A58 worried candle", "home", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, HM(-6.4, 1.6), HM(-3.4, -1.1)); clip(kid, "breathing_idle", t); head(kid, -12, 0); solve(kid)
@@ -690,8 +690,9 @@ end)
 add("A110 for a pony", "upper", function(t, u, d, T)
   local g = rig("Daughter"); local pc = U(-2.2, 27.6)
   P.Pony:ScaleTo(1); prop(P.Pony, CFrame.lookAt(V(pc.X, 31.3, pc.Y), V(pc.X + 1, 31.3, pc.Y - 1)))
-  at(g, U(-0.4, 26.4), pc); clip(g, "breathing_idle", t); arm(g, "R", 85, -10 + 18 * math.sin(t * 5)); head(g, -6, 0); mouth(g, 1); solve(g)
-  return OSCam.push("A110", { sub = g, size = "full", yaw = -75 }, u, d, T)
+  at(g, U(-2.2, 25.0), pc); clip(g, "breathing_idle", t); arm(g, "R", 85, -10 + 18 * math.sin(t * 5)); head(g, -6, 0); mouth(g, 1); solve(g)
+  local h = hrp(g).Position   -- hand cam: every kit angle put the pony between lens and girl; this is in front of her, the pony behind her
+  return move(h + V(-11.5, 0.6, -2.5), h + V(-10, 0.6, -2.2), h + V(0, 0.2, 1.3), h + V(0, 0.1, 1.3), u, T), 52, 11
 end)
 ---------------------------------------------------------------- L47-L52 the mayor looks down; where to stand
 add("A111 steps under gap", "under", function(t, u, d, T)

@@ -40,7 +40,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 
 | shot | words (line) | s | size | lens / angle | who | WHAT THEY DO | move | foreground | clip |
 |---|---|---|---|---|---|---|---|---|---|
-| A1 | The night the mayor's (L1) | 1.1 | F | chest, low 3/4 | daughter | holds a glowing star up over her head in the garden | push | hedge | 049 |
+| A1 | The night the mayor's (L1) | 1.1 | W | chest, low 3/4 | daughter | holds a glowing star up over her head in the garden | push | hedge | 049 |
 | A2 | daughter wished | 0.6 | I | hand level | daughter's hands | the star bursts into light between her fingers | push | - | 004 |
 | A3 | for a pony, | 0.9 | F | chest | daughter, pony | pony appears in sparkles, she hugs its neck | push | fountain rim | 029 |
 | A4 | my dad went | 0.9 | M | chest, below eye | Dad, kid | HOME: Dad staggers at the window, hand to eyes; kid grabs his arm | push roll | chair back | 052 |
