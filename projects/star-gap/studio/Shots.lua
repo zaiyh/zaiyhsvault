@@ -1026,12 +1026,15 @@ local function twinkle(c, r, k)
   end
   used[P.Twinkles] = true
 end
-local function burst(cf, k)
-  local b = P.Burst; b:ScaleTo(0.15 + 1.1 * ease(k)); b:PivotTo(cf)
+local function burst(cf, k, big)
+  local b = P.Burst; b:ScaleTo((0.15 + 1.1 * ease(k)) * (big or 1)); b:PivotTo(cf)
   for _, p in b:GetDescendants() do if p:IsA("BasePart") then p.Transparency = math.clamp(0.25 + k * 0.7, 0, 0.95) end end
   b.BurstCore.PointLight.Brightness = 6 * (1 - k * 0.6)
   used[b] = true
 end
+-- hand-set lenses: never stop (half eased, half linear, like OSCam) and drift a little by hand (video_check: frozen tails)
+local function LIN(x) return 0.5 * ease(x) + 0.5 * clamp(x) end
+local function move(p0, p1, l0, l1, u, T) return handheld(dolly(p0, p1, l0, l1, u, LIN), T, 0.5) end
 local function bothArms(r, up, out) arm(r, "L", up, out); arm(r, "R", up, out) end
 
 -- A1 the mayor's daughter holds a glowing star up on the lawn (frame 0 is the event)
@@ -1048,7 +1051,7 @@ add("A2 star bursts", "upper", function(t, u, d, T)
   local hc = Act.handsCF(g)
   burst(CFrame.new(hc.Position) * CFrame.Angles(0, 0, t), u)
   local h = g.HumanoidRootPart.CFrame   -- in front, a little high: her face over the burst, her arms below the lens line
-  return dolly((h * CFrame.new(1.4, 1.6, -6.8)).Position, (h * CFrame.new(1.2, 1.5, -6.0)).Position, hc.Position + V(0, 0.9, 0), hc.Position + V(0, 1.0, 0), u), 60, 6
+  return move((h * CFrame.new(1.4, 1.6, -6.8)).Position, (h * CFrame.new(1.2, 1.5, -6.0)).Position, hc.Position + V(0, 0.9, 0), hc.Position + V(0, 1.0, 0), u, T), 60, 6
 end)
 -- A3 a pony appears in sparkles; she hugs its neck
 add("A3 pony appears", "upper", function(t, u, d, T)
@@ -1058,7 +1061,7 @@ add("A3 pony appears", "upper", function(t, u, d, T)
   P.Pony:ScaleTo(math.max(0.05, k)); prop(P.Pony, CFrame.lookAt(V(pc.X, 31.3, pc.Y), V(pc.X + 1, 31.3, pc.Y - 1)))
   twinkle(V(pc.X, 33, pc.Y), 2.4, u)
   local mid = V((pc.X + 12000 - 0.6) / 2, 33.2, (pc.Y + 26.2) / 2)   -- side-on: both the girl and the pony in profile
-  return dolly(mid + V(7.5, 0.2, 6.5), mid + V(6.8, 0.1, 5.9), mid, mid + V(0, 0.15, 0), u), 58, 9
+  return move(mid + V(7.5, 0.2, 6.5), mid + V(6.8, 0.1, 5.9), mid, mid + V(0, 0.15, 0), u, T), 58, 9
 end)
 -- A4 HOME: Dad staggers back from the window, hand to his eyes; the kid grabs his arm
 add("A4 dad staggers", "home", function(t, u, d, T)
@@ -1088,14 +1091,14 @@ local function sweeper(t, look)
   return kid
 end
 add("A6 kid sweeping", "under", function(t, u, d, T) local kid = sweeper(t, false)
-  return OSCam.jump("J6", { sub = kid, size = "full", yaw = -40, step = 0.3 }, 1, 2, u, d, T) end)
+  return OSCam.push("A6", { sub = kid, size = "full", yaw = -40, push = 0.4, pan = 0.25, roll = 2 }, u, d, T) end)
 add("A7 kid looks up", "under", function(t, u, d, T) local kid = sweeper(t + 1.1, true)
-  return OSCam.jump("J6", { sub = kid, size = "full", yaw = -40, step = 0.3 }, 2, 2, u, d, T) end)
+  return OSCam.push("A7", { sub = kid, size = "full", yaw = -25, push = 0.35, pan = 0.2 }, u, d, T) end)
 -- A8 a star streaks across the night sky over both towns
 add("A8 star streak", "reveal", function(t, u, d, T)
   local a, b = V(11905, 165, -150), V(12075, 118, -115)
   comet(P.Comet, a:Lerp(b, u), (b - a).Unit, 70)
-  return dolly(V(12000, 7, 172), V(12000, 7.6, 164), V(12000, 33, 40), V(12000, 36, 40), u), 62, 80
+  return move(V(12000, 7, 172), V(11994, 9, 150), V(12000, 33, 40), V(11996, 40, 40), u, T), 62, 80
 end)
 -- A9 a rich man on his lawn lunges with a net and catches the falling star
 local RM, RF = U(-20, -30), U(-14, -36)
@@ -1109,13 +1112,13 @@ add("A9 net catch", "upper", function(t, u, d, T)
   if k < 1 then comet(P.Comet, from:Lerp(hoop, ease(k)), (hoop - from).Unit, 30 * (1 - k) + 4)
   else star(P.Star, CFrame.new(hoop - V(0, 0.9, 0)), 3) end
   local h = r.HumanoidRootPart.CFrame   -- low, in front and to his left, looking up past him to the falling star and the hoop
-  return dolly((h * CFrame.new(-4, -1.6, -13.5)).Position, (h * CFrame.new(-3.6, -1.5, -12.5)).Position, h.Position + V(0, 4.5, 0), h.Position + V(0, 5, 0), u), 66, 13
+  return move((h * CFrame.new(-4, -1.6, -13.5)).Position, (h * CFrame.new(-3.6, -1.5, -12.5)).Position, h.Position + V(0, 4.5, 0), h.Position + V(0, 5, 0), u, T), 66, 13
 end)
 -- A10 his hands cup the glowing star
 add("A10 hands cup", "upper", function(t, u, d, T)
   local r = rig("RichMan"); at(r, RM, RF); clip(r, "breathing_idle", t); bothArms(r, 55, 4); head(r, -16, 0); solve(r)
   star(P.Star, Act.handsCF(r, 0.25) * CFrame.Angles(0, t, 0), 3.5)
-  return OSCam.push("A10", { sub = r, size = "waist", yaw = -30, dist = 9 }, u, d, T)
+  return OSCam.push("A10", { sub = r, size = "waist", yaw = -30, dist = 9, push = 0.3, pan = 0.1 }, u, d, T)
 end)
 -- A11 eyes shut, wishing, gold light on his face
 add("A11 wishing", "upper", function(t, u, d, T)
@@ -1126,22 +1129,22 @@ end)
 -- A12 a star arcs onto the highest roof (the tower); a butler runs for it, the gardener points
 add("A12 tower lands", "upper", function(t, u, d, T)
   local top = V(12030, 86.5, -74)
-  local k = math.min(1, u / 0.6); local from = V(11960, 150, -120)
+  local k = math.min(1, u / 0.6); local from = top + V(-20, 16, 6)   -- starts inside the frame, top left
   if k < 1 then
     local p = from:Lerp(top, k) + V(0, 18 * math.sin(k * math.pi), 0)
     local p2 = from:Lerp(top, k + 0.02) + V(0, 18 * math.sin((k + 0.02) * math.pi), 0)
-    comet(P.Comet, p, (p2 - p).Unit, 26)
-  else burst(CFrame.new(top), (u - 0.6) / 0.4); star(P.Star, CFrame.new(top), 4) end
-  local b = rig("Butler"); walk(b, U(14, -40), U(24, -60), t, { run = true, speed = 9 })
-  local g = rig("Gardener"); at(g, U(4, -44), U(30, -74)); Act.play(g, "point", t)
-  return dolly(V(12008, 34, -27), V(12010, 34.3, -31), V(12030, 62, -74), V(12030, 63, -74), u), 64, 40
+    comet(P.Comet, p, (p2 - p).Unit, 18)
+  else burst(CFrame.new(top), (u - 0.6) / 0.4, 5); star(P.Star, CFrame.new(top), 6) end
+  local b = rig("Butler"); walk(b, U(20, -50), U(28, -66), t, { run = true, speed = 9 })
+  local g = rig("Gardener"); at(g, U(12, -56), U(30, -74)); Act.play(g, "point", t)
+  return move(V(12008, 34, -27), V(12017, 37, -41), V(12030, 55, -74), V(12032, 57.5, -74), u, T), 64, 40
 end)
 -- A13 UNDER: the kid points up between the stilts
 add("A13 kid points up", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(2, 40), L(2, 48)); Act.play(kid, "point", t); arm(kid, "R", 160, 0); head(kid, 34, 0)
   local f1 = rig("L3"); walk(f1, L(10, 52), L(-6, 52), t, { speed = 3 })
   local h = kid.HumanoidRootPart.CFrame   -- low on his left: the pointing arm stays on the far side of his face
-  return dolly((h * CFrame.new(-3.4, -1.4, -9.5)).Position, (h * CFrame.new(-3.1, -1.35, -8.6)).Position, h.Position + V(0, 3.5, 0), h.Position + V(0, 4.2, 0), u), 64, 9
+  return move((h * CFrame.new(-3.4, -1.4, -9.5)).Position, (h * CFrame.new(-1.6, -0.4, -5.2)).Position, h.Position + V(0, 3.2, 0), h.Position + V(0, 3.6, 0), u, T), 64, 9
 end)
 
 ---------------------------------------------------------------- frame driver (kit test)
