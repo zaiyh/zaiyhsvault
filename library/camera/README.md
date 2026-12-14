@@ -2,7 +2,7 @@
 
 Built in the prep chat (2026-12-13) after The Well v1 was scrapped (41 lens pops through walls, 80 of 123 shots
 static, eye-level waist-ups from `close()`/`facing()`). **OSCam replaces close()/facing() as the default.** Every
-move is from Old Souls' measured grammar (lab/MASTER-PROMPT.md "OLD SOULS CAMERA GRAMMAR", out/ref/os_clips/index.md).
+move is from Old Souls' measured grammar (lab/stages/5-shot-plan.md, out/ref/os_clips/index.md).
 
 File: `library/camera/OSCam.lua` (a ModuleScript source). Test bed: `library/test/` (see "Tested" below).
 

@@ -1,0 +1,46 @@
+# Stage 4: cast and animation
+
+Checked by zaiyh in the V1 clip (stage 6).
+
+## Cast
+- Real Roblox avatars only (never home-built blocky ones). Catalog hair, clothes and accessories go on exactly as
+  Studio wears them (AddAccessory, no splitting, no re-tinting). Clothes fit the world.
+- Extra characters share the cast's body style. Same R6 as Old Souls.
+
+## Movement
+- R6, Mixamo clips (`ReplicatedStorage.MixamoR6`) for walks, runs, sits, idles and gestures. Action library in
+  `library/` (point, carry, reach, turn and look, shout, hug, pull along, sit/stand, climb, kneel, knock, drop, wave,
+  startled, cry).
+- Walks: stride widened so legs and arms swing ~35-45 deg; walk ~3.6 studs/s; run ~7 with a hard forward lean.
+  Everyone who moves takes real steps (no gliding). Check a walk PLAYED, not as stills.
+- Every shot has an action. Nobody stands idle; never an idle A-pose. Background people move too.
+- Gestures are posed and held, never constant noodling. Characters touch when the story says so (a hug, a pull).
+- Seated people sit ON the seat with legs hanging; feet on real ground; nothing through a body, chair or wall.
+- Held props are attached to the hand and read as the object (a lit lantern, not a black block).
+
+## Faces
+- Bold decals that change with the beat (EMO table: scared, worried, angry...).
+- Every speaker's mouth moves and stays inside the face, including closed-mouth frames (they still wear the shot's
+  emotion: the Well's default-grin bug).
+- Eyes visible when the line needs them (catalog fringe over the eyes: put the lens a little under eye level).
+
+## Studio trap
+- Studio caches `require()`: require a fresh `:Clone()` of any module you edit, and check in REAL recorded frames.
+
+## Checklist
+- [ ] Real avatars, accessories as Studio wears them
+- [ ] Walks/runs step at the right speed and swing
+- [ ] Every actor has an action; no A-pose
+- [ ] Mouths move inside faces; faces match the beat
+- [ ] Sitting, feet, held props correct
+
+## From past videos (lessons.md line refs)
+- Narration is the narrator's inner voice: no mouths move on narration lines. (234)
+- Expressions change on the meaningful word; eyes look at things. (355)
+- Emotion shows in the body (kneel, reach, cry). A sick character looks sick. (713)
+- Gestures reach their pose in 2-4 frames. Falls and flights are fast (12-20 frames), never a slow float. (296)
+- Actions fill the shot: wind-up, hold, arc, follow-through. A real swing, not just holding the prop. (586)
+- Keep crowds out of a walker's lane. Climbers follow the step under the foot and tilt with the slope. (357, 328)
+- Vehicles turn so the front points along the path. Props tied to something vanish with it. (499, 206)
+- Robots or costumes go over the same body as the cast. Clothes chosen per video say who each character is. (779, 76)
+- One of zaiyh's main characters appears in every video; all others are new. (80)

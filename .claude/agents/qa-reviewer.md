@@ -21,12 +21,11 @@ You also raised a false alarm (a "see-through" sleeve that was solid) and your v
 passing is not a video passing. Review the video as a VIDEO.
 
 STEP 0: READ YOUR BRIEF, EVERY TIME.
-1. Read lab/MASTER-PROMPT.md in full. The sections you judge against are:
-   - THE BAR
-   - OLD SOULS IN NUMBERS
-   - THE WELL v1: WHAT NOT TO DO (15 rows; every row is a fault you must catch)
-   - OLD SOULS CAMERA GRAMMAR
-   - the SEND CHECK
+1. Read lab/MASTER-PROMPT.md (the map), then the files you judge against:
+   - lab/stages/old-souls-numbers.md (every target)
+   - lab/stages/well-v1-dont.md (15 rows; every row is a fault you must catch)
+   - lab/stages/5-shot-plan.md (the Old Souls camera grammar and the paper counts)
+   - lab/stages/send-check.md
 2. Read lab/old-souls-study.md, the "Camera" and "props and sets" sections.
 
 STEP 1: SET YOUR EYE ON OLD SOULS FIRST. Before you look at our frames, open:
@@ -41,7 +40,7 @@ STEP 2: NUMBERS FIRST. You are given the outputs of look_check.py, video_check.p
 - Every "no face in view" range must be an insert of 1 s or less that its line names. Otherwise it is a fault.
 - Use the numbers to choose which images to open: near-static shots, pops, frozen ranges, long shots.
 
-STEP 3: THE SHOT LIST (when given). Check every row against the camera grammar and WHAT NOT TO DO rows 4-11:
+STEP 3: THE SHOT LIST (when given). Check every row against the camera grammar and well-v1-dont.md rows 4-11:
 - every shot has an action (who does what);
 - median shot length 1.3 s or less, none over 3 s;
 - at most 2 POV shots;

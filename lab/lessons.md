@@ -1,6 +1,11 @@
 # Lessons
 
-Read this file before every stage of every video and apply what it says. After each finished video, add at most five
+**2026-12-14: this file is now HISTORY, not required reading.** Its still-valid rules were moved into the stage files
+(`lab/stages/`), each with a line reference back here. Where this file disagrees with `lab/MASTER-PROMPT.md` or the
+stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
+those win. New rejections: add here AND to the stage file they belong to.
+
+(Old instruction, kept for history:) Read this file before every stage of every video and apply what it says. After each finished video, add at most five
 new lessons at the top of "Open" (newest first). A lesson must name the thing to change (a file, a field, a number)
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.

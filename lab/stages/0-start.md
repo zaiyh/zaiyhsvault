@@ -1,0 +1,22 @@
+# Stage 0: start
+
+## Do
+1. `git pull`. Check that no blender.exe, Roblox Studio recording or remotion render is running from another chat.
+   If one is, wait or ask zaiyh.
+2. Read `lab/MASTER-PROMPT.md` (the map) and this file. Read the other stage files only when you reach them.
+3. Create `projects/<video>/gates.json`:
+   `{"script_yes":"","voice_yes":"","look_gate":"","plan_yes":"","v1_yes":"","storyboard_sent":"","reviewer_run":"","v2_yes":"","v3_yes":"","sent":{}}`
+4. In ONE message, ask zaiyh for: references, music files, and anything that must be exact.
+   Every "must" he names goes into the checks from the first frame.
+
+## Code to reuse (plumbing, NOT a style to copy)
+- `projects/well/studio`: SETS with exp/fill/lift, the EMO face table, per-shot EXPO, film-set walls that hide only
+  when the lens is outside, build_shots.py, M.lifts. Its SHOTS are the example of what not to make.
+- `projects/name-bell`: the older structure.
+- `lab/prep-done.md`: the camera kit and action library in `library/`.
+- Sky Drill, Royals and Liars Blue did well on YouTube: their pacing is the bar too.
+
+## Checklist
+- [ ] Pulled; nothing else rendering
+- [ ] gates.json created
+- [ ] Asked zaiyh for references, music, musts (one message)

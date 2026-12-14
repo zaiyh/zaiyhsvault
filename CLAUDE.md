@@ -8,17 +8,20 @@ This repo is also an Obsidian vault (zaiyh, 2026-12-11). Start every task with `
 the links the task needs. Hub notes live in `Vault/` (Videos, Studio, Characters) and link to the real files rather than
 copying them. After each video: update its row in `Vault/Videos.md` and "Right now" in `00 Start Here.md`.
 
-## Making a video
-- The pipeline is the skill in `skills/blocky-3d-story-video/SKILL.md`. Read it when the user says "next video",
-  "continue from stage N", or asks for titles, a script, a storyboard, a render or a quality check. Follow its gates.
-  Its references are in `skills/blocky-3d-story-video/references/`.
-- Always read `lab/lessons.md` first (it overrides the skill where they differ), then `lab/TEMPLATE.md`.
+## Making a video (current pipeline: Roblox Studio, Old Souls style)
+- **`lab/MASTER-PROMPT.md` is the rulebook and the map.** Each stage has one short file in `lab/stages/`; read the
+  stage file before doing that stage, and `lab/stages/send-check.md` before sending anything. Where any other file
+  disagrees (the skill, TEMPLATE.md, lessons.md), MASTER-PROMPT and the stage files win.
+- Progress lives in `projects/<video>/gates.json`. A hook prints it at session start and after compaction.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-  Last video: `projects/liars-blue` ("Liars Turn Blue Here"), finished and approved by zaiyh 2026-12-09 (out/liars-blue_blender.mp4).
-  Finished: `projects/sky-drill` ("Nobody Goes Above Ground"), approved by zaiyh 2026-12-12 (out/Sky Drill v4b.mp4).
-  Finished: `projects/royals` ("Don't Outshine The Royals"), final approved by zaiyh 2026-12-11 (out/Royals full render v14.mp4).
-- **New video: zaiyh pastes `lab/MASTER-PROMPT.md`.** Read it and run its SEND CHECK on everything you send.
-- Roblox Studio videos (Old Souls style): `lab/old-souls-study.md`, then `lab/roblox-studio-know-how.md` (rendering, animation, faces, light, camera maths, kits, traps).
+- `lab/lessons.md` is history: its still-valid rules were moved into the stage files on 2026-12-14. Add new rejections
+  at its top AND into the stage file they belong to.
+- Reference when a stage needs it: `lab/old-souls-study.md`, `lab/roblox-studio-know-how.md` (rendering, animation,
+  faces, light, camera maths, kits, traps).
+- Older pipelines (Three.js `src/`, Blender `scripts/blender/`, `skills/blocky-3d-story-video/SKILL.md`, `lab/TEMPLATE.md`)
+  made the earlier videos: use them only if zaiyh asks.
+- Finished videos: Star Gap is in progress; The Well v1 was scrapped; Sky Drill (2026-12-12), Royals (2026-12-11) and
+  Liars Blue (2026-12-09) are approved.
 - Fights and action beats: follow `skills/fight-scenes-animations-vfx/SKILL.md` ("Fight scenes / animations with VFX").
 - Past results: `lab/scores.csv`, `lab/reports/`.
 - Engine questions: use Graphify (repo zaiyh/zaiyhsvault) for definitions, callers and impact before opening big files.
@@ -27,7 +30,4 @@ copying them. After each video: update its row in `Vault/Videos.md` and "Right n
 - Every change to a script, rule, lesson or note is committed and pushed here AND saved in Graphify with `remember`.
 - Save work to this vault, not elsewhere on the PC; sound files must not fill the PC's storage.
 - Render on the PC only, never online (zaiyh, 2026-12-09; replaces "render online first").
-- **Blender is the main engine** (zaiyh, 2026-12-09: "the new engine I made should be Blender", merged to main the same day).
-  Blender renderer: `scripts/blender/` (storyboard.py, render_video.py, world/ sets and the R6 cast in world/r6.py).
-  The Three.js engine (`src/`) is the old engine: use it only if zaiyh asks.
 - Keep usage low (see "Keeping usage low" in the skill): quiet logs to `out/logs/`, few and half-size images.

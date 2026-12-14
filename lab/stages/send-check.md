@@ -1,0 +1,29 @@
+# Send check
+
+Run on every still, sheet and clip before it goes to zaiyh. If any box fails, fix it first. Never send a known fault.
+For a video: write what passed into `projects/<video>/gates.json` -> `"sent": {"<file name>": "..."}`
+(the send hook blocks the file until it's there).
+
+## Numbers (scripts)
+- [ ] tune_check PASS on the set's 6 stills (14 targets), before any full recording
+- [ ] look_check PASS (sharpness, detail, brightness, black share, blown whites)
+- [ ] video_check PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls, median shot <= 1.3 s, none over 3 s, <= 180 s)
+- [ ] overlap_check: zero LENS lines; no pass-through in view (actors through actors, walls, props)
+- [ ] shot_mix PASS on the REAL camera sizes; every set opens with a wide that shows it off
+
+## Eyes (me, on the real recorded frames)
+- [ ] Watched start to end: 1-fps sheets of the whole clip read; nothing from `well-v1-dont.md`
+- [ ] Every shot: someone doing something; no idle A-pose; no empty-set shot over 1 s; <= 2 POVs; no setup 3x in a row
+- [ ] Hair and hats on heads; feet on the ground; seated legs hang; nothing through a body, chair or prop
+- [ ] Walkers step (no gliding); moving things visibly move at playback speed
+- [ ] Every speaker's mouth moves inside the face; faces match the line; eyes visible when needed
+- [ ] Faces readable, nothing over them, no back of a head on a line that needs the face
+- [ ] Sets: walls and ceiling there from the lens's side; dressed, lived in, signs; nothing floating
+- [ ] White hair, cloth and skin keep their shading; no halos; no black or milky frames
+- [ ] The first second has something happening
+- [ ] Sound: music audible on a phone, voice clear, no clicks or cuts
+
+## The Well v1 (what never to make again)
+Camera through walls (41 pops) · 10% frozen frames · smeared textures · nobody moving (A-pose) · eye-level waist-up
+helpers everywhere · 1.8 s median shots · 3:48 long · 2-4 s empty shots · same setup 20 times · POV tunnels of blown
+white · giant cropped faces · splayed walking legs · 1.4 s sync drift · sent without anyone watching it end to end.

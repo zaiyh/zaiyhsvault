@@ -1,0 +1,50 @@
+# Stage 3: sets and the look
+
+Before a single shot is written. Ends with `look_gate` (tune_check + look_check PASS on every set).
+
+## Building sets
+- Dress every set like a lived-in Old Souls place: props on every surface near the lens, 2-4 readable story signs per
+  set, lights that make sense. No bare land, no flat dirt floors, nothing floating. A new set per story beat.
+- Real Roblox materials (plaster, fabric, carpet, wood, brick, slate) via library MaterialVariants
+  (`build/materials.luau`). Big surfaces textured, walls mostly plain colour, props clean and chunky. No all-smooth plastic.
+- Build sets and props myself (Blender -> Studio, or Studio's AI tools, fixing what they get wrong). Store models only
+  if they truly match the bar. Save every model in `library/` for reuse.
+- Rooms have every wall and a ceiling. A wall removed for wide shots is a film-set flat that hides ONLY when the lens
+  is outside it (the Well: lenses inside saw earth and sky through missing walls).
+- Machines and story props are rigged and really move.
+
+## Lighting
+- Warm and readable, one colour mood per set, key light at 3/4 from above and to the side.
+- NEVER a strong light within a few studs of a white surface (handheld lantern, candle, lens fill, moon glow): it clips
+  whites in Studio and no grade brings them back.
+- Studio bloom low (Intensity ~0.08, Threshold ~2.2).
+- Dark interiors: expose under in Studio and give the set `lift=` (the recorder's shadow lift), never a gamma lift
+  (it flattens white hair).
+
+## The gate
+1. Record 6 stills per set WITH the cast in them.
+2. `scripts/roblox/tune_check.py`: 14 targets (blacks, warmth, brightness, contrast, colour, little lights, grain,
+   edges, flat area, sharpness, detail). Find recorder settings with `tune_search.py` on raw frames (REC_POLISH=0).
+3. `look_check.py` on the same stills. Every measure PASS.
+4. Picture fault? Record ONE raw frame (REC_POLISH=0) first, to see whether Studio or the grade causes it.
+5. Show the sets: if a number and the eye disagree, show zaiyh before/after against the approved look. Don't tune a
+   number until it passes and the picture gets worse (Star Gap).
+
+## Checklist
+- [ ] Every set dressed, signed, lit, walls + ceiling
+- [ ] No strong light near white surfaces
+- [ ] tune_check PASS (14/14) on every set
+- [ ] look_check PASS on every set
+
+## From past videos (lessons.md line refs)
+- New sets every video; never reuse an earlier video's room. A place used in 2+ videos needs heavy changes. (84, 143)
+- Plan 6+ distinct places, each with its own light or time of day. Exteriors get a sign. (62, 378)
+- Build past the frame on every side: neighbouring rooms, streets that continue, a skyline. Outdoor sets share one map. (680)
+- Detail edges and corners, not just the actors' spot; check stills from several angles. (688)
+- Towns are lived in: ordinary people outnumber the main cast, plus stalls, carts, animals; extras do jobs. (710, 62)
+- Model what the script names properly, never as a plain shape (a cake is not a white cylinder). (105, 706)
+- Colour arc: open brighter and cooler, end darker and warmer (golden hour for a finale). (90, 131, 289)
+- Change lighting in small steps: one change, one still. (778)
+- Effects sized for a phone; VFX bursts moderate; a light pillar never starts at a character's feet. (129, 723)
+- A story colour change must contrast with the outfit (a lavender sweater hid blue skin). (92)
+- Copyrighted references (game skins) become our own generic take, never copied. (565)

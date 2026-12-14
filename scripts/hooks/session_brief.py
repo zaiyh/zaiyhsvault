@@ -5,15 +5,15 @@ import glob, json, os, sys
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
 GATES = [
-    ("script_yes", "zaiyh approved the script (N words = M:SS)", "STAGE 1-2"),
-    ("voice_yes", "zaiyh approved the timed voice", "STAGE 3"),
-    ("look_gate", "tune_check + look_check PASS on every set's stills", "STAGE 4a"),
-    ("plan_yes", "zaiyh approved the shot plan (table: who does what, camera, reference clip, what must not change)", "STAGE 5"),
-    ("v1_yes", "zaiyh said yes to the V1 first-scene clip", "STAGE 5b"),
-    ("storyboard_sent", "storyboard + shot list sent to zaiyh", "STAGE 6"),
-    ("reviewer_run", "reviewer agent ran on paper and stills", "STAGE 6"),
-    ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "STAGE 6"),
-    ("v3_yes", "zaiyh approved the V3 final", "STAGE 7"),
+    ("script_yes", "zaiyh approved the script (N words = M:SS)", "lab/stages/1-story-script.md"),
+    ("voice_yes", "zaiyh approved the timed voice", "lab/stages/2-voice.md"),
+    ("look_gate", "tune_check + look_check PASS on every set's stills", "lab/stages/3-sets-look.md + 4-cast-animation.md"),
+    ("plan_yes", "zaiyh approved the shot plan (table: who does what, camera, reference clip, what must not change)", "lab/stages/5-shot-plan.md"),
+    ("v1_yes", "zaiyh said yes to the V1 first-scene clip", "lab/stages/6-v1-first-scene.md"),
+    ("storyboard_sent", "storyboard + shot list sent to zaiyh", "lab/stages/7-checks-v2.md"),
+    ("reviewer_run", "reviewer agent ran on paper and stills", "lab/stages/7-checks-v2.md"),
+    ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "lab/stages/7-checks-v2.md"),
+    ("v3_yes", "zaiyh approved the V3 final", "lab/stages/8-final-v3.md"),
 ]
 
 
@@ -25,7 +25,7 @@ def brief(root):
     files = glob.glob(os.path.join(root, "projects", "*", "gates.json"))
     if not files:
         return ("No video has a gates.json yet. New video: create projects/<video>/gates.json with the keys "
-                + ", ".join(k for k, _, _ in GATES) + " (empty strings) and read lab/MASTER-PROMPT.md.")
+                + ", ".join(k for k, _, _ in GATES) + " (empty strings) and \"sent\": {}, then read lab/MASTER-PROMPT.md and lab/stages/0-start.md.")
     gp = max(files, key=os.path.getmtime)
     video = os.path.basename(os.path.dirname(gp))
     try:
@@ -40,8 +40,9 @@ def brief(root):
         if not ok and nxt is None:
             nxt = (k, sec)
     if nxt:
-        lines.append(f"NEXT GATE: {nxt[0]}. Before any work, re-read the '{nxt[1]}' section of lab/MASTER-PROMPT.md "
-                     "and post its checklist to zaiyh. Change nothing zaiyh already approved without asking him first.")
+        lines.append(f"NEXT GATE: {nxt[0]}. Before any work, read lab/MASTER-PROMPT.md (the map) and {nxt[1]}, "
+                     "and post its checklist to zaiyh. Before sending anything: lab/stages/send-check.md. "
+                     "Change nothing zaiyh already approved without asking him first.")
     else:
         lines.append("Every gate is done: this video is finished. Update notes.md, Vault/Videos.md, lab/lessons.md.")
     lines.append("Rejections go in lab/lessons.md at the top: what I did, what zaiyh wanted, the rule, the check that catches it.")
@@ -56,7 +57,7 @@ def _selfcheck():
         os.makedirs(os.path.join(d, "projects", v)); json.dump(g, open(os.path.join(d, "projects", v, "gates.json"), "w"))
         time.sleep(0.05)
     out = brief(d)
-    assert "LIVE VIDEO: new" in out and "NEXT GATE: look_gate" in out and "STAGE 4a" in out, out
+    assert "LIVE VIDEO: new" in out and "NEXT GATE: look_gate" in out and "3-sets-look" in out, out
 
 
 if __name__ == "__main__":

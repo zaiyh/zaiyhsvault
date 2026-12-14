@@ -28,7 +28,7 @@ def decide(files, root):
     miss = [v for v in vids if v not in ok]
     if miss:
         return ("Send blocked: no SEND CHECK recorded for " + ", ".join(miss) + ". Run video_check / look_check / "
-                "overlap_check and the SEND CHECK list in lab/MASTER-PROMPT.md, then add the results under "
+                "overlap_check and lab/stages/send-check.md, then add the results under "
                 '"sent": {"<file name>": "<what passed>"} in projects/<video>/gates.json. Never send a known fault.')
     return None
 

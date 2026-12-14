@@ -1,0 +1,44 @@
+# Stage 8: final recording, post, sound, V3
+
+Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
+
+## Recording
+- ONE final recording with `studio_rec.py` (frame by frame, ~1 s a frame; it runs unattended, applies each set's lift,
+  and cannot drop or drift). Tell zaiyh the ETA before starting.
+- studio_vrec live recording is for drafts only (The Well: 10% frozen frames, 1.4 s drift, smeared textures).
+- Faults after that: re-record only those frame ranges.
+
+## Watch gate (before zaiyh gets it)
+- `video_check.py` on the final frames: every line PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls, median
+  shot <= 1.3 s, none over 3 s, running time <= 180 s).
+- `look_check.py` PASS.
+- I read 1-fps contact sheets of the WHOLE video (shot codes on them) plus the first and last frame of every shot.
+  Stills passing is not a video passing.
+- Any fault: fix, re-record that range, run the gate again.
+
+## Post and sound
+- `post_frames.py --k 0 --shutter 0` (no motion blur, no smoothing).
+- Captions 'oldsouls'. Sound effects that fit. Music mix audible on a phone (350 Hz high-pass check).
+
+## V3
+- Run the send check, record it in gates.json `"sent"`, send zaiyh the phone copy (HEVC, ~29 MB). The master stays in `out/`.
+- Sound-only notes: re-mix and copy the picture. Picture notes: re-record only those shots.
+- After his yes: update `projects/<name>/notes.md`, `Vault/Videos.md`, `00 Start Here.md`, and add the video's lessons
+  to `lab/lessons.md` and the stage files. Show zaiyh where the usage went.
+
+## Checklist
+- [ ] One studio_rec final recording
+- [ ] video_check + look_check PASS on final frames
+- [ ] Whole video read on 1-fps sheets
+- [ ] post with no blur; captions; mix checked on phone
+- [ ] Send check recorded; V3 sent
+
+## From past videos (lessons.md line refs)
+- Never risers, transition sounds or dings. (134)
+- Use zaiyh's labelled and meme sounds per `sfx/usage.md`: pops, whooshes, ambience layers. Many effects, matched to what's on screen (rain-liars went 17 -> 120). (351, 590, 385)
+- The hero gets a signature sound on first appearance; it returns quietly only in the callback. (186, 525)
+- Supporting characters' one-shot sounds ~-8 dB; a sound repeated 10+ times starts at -8. (158)
+- Measure the reference's voice-to-music ratio first (approved `--bed-db 5`; `--bed-tilt` for a bassy bed). Peaks ~-1 dBFS. (743, 763, 188)
+- Rebuild the mix whenever sounds.json is newer than the mixed wav. (311)
+- Ask for the licence of every music track when it's added (Undertale "Fallen Down" = claim risk). (751, 782)
+- Delivery: two-pass libx265 with `-tag:v hvc1`, sent in the chat (30 MB max); signed links failed on his phone. (753)
