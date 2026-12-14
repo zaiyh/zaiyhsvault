@@ -20,6 +20,10 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
   action in every shot, does the shot fit its line, repeated setups. Fill `reviewer_run`.
 - Later rounds see ONLY the changed shots. At most 3 rounds; then fix what's left myself.
 - Check a claim cheaply before spending a fix round on it (the Well's "see-through" sleeve was solid).
+- DONE CORRECTLY BEFORE RECORDING (zaiyh 2026-12-14, Star Gap: 8 shots re-recorded after the final recording: "we
+  shouldn't have to fix or re record it should be done correctly"). A recording starts only once the reviewer has
+  FINISHED on stills of every shot AND every fault it found is fixed and re-checked on stills. Never start a recording
+  with known faults planned for a re-record later. Never run the reviewer in parallel with a recording.
 - First video with the reviewer: calibrate it once with real Old Souls frames mixed in. If it fails Old Souls it is too
   harsh; if it can't tell them apart, don't trust it on picture quality.
 
@@ -35,6 +39,14 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - [ ] Framing sheet look_check PASS; shot_mix PASS on real sizes
 - [ ] Storyboard sent; reviewer run (<= 3 rounds)
 - [ ] V2 video_check PASS; sheets read; send check recorded
+
+## Gate plan (to build after Star Gap V3; the hook enforces it, not memory)
+- `scripts/hooks/rec_gate.py`: studio_rec.py (any run over 450 frames) is blocked unless, all NEWER than Shots.lua:
+  shot_mix PASS, look_check on the current framing sheet logged, overlap_check 0 LENS / 0 FIX in view, and gates.json
+  `reviewer_clear` = the reviewer finished on stills of every shot with 0 open faults (each fixed and re-checked).
+- The hook refuses while a reviewer run is still open (no reviewer in parallel with a recording).
+- build_shots.py fails on a person shot with a hand-placed camera and no written reason.
+- A time budget per stage is posted at the start; say at once when a stage runs over.
 
 ## From past videos (lessons.md line refs)
 - After a patch, verify the changed line actually saved before recording. (369)

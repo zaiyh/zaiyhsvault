@@ -5,6 +5,12 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 ## Recording
 - ONE final recording with `studio_rec.py` (frame by frame, ~1 s a frame; it runs unattended, applies each set's lift,
   and cannot drop or drift). Tell zaiyh the ETA before starting.
+- DONE CORRECTLY BEFORE RECORDING (zaiyh 2026-12-14, Star Gap: 8 shots re-recorded after the final recording: "we
+  shouldn't have to fix or re record it should be done correctly"). A recording starts only once the reviewer has
+  FINISHED on stills of every shot AND every fault it found is fixed and re-checked on stills. Never start a recording
+  with known faults planned for a re-record later. Never run the reviewer in parallel with a recording.
+- Re-recording a range is for faults found WATCHING the recording that stills could not show (motion, pops), never
+  the plan for faults the stills already showed.
 - studio_vrec live recording is for drafts only (The Well: 10% frozen frames, 1.4 s drift, smeared textures).
 - Faults after that: re-record only those frame ranges.
 
