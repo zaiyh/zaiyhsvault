@@ -13,7 +13,7 @@ Every call is `(key, o, u, d, T) -> CFrame, vfov, focus`. `key` is the shot code
 
 | move | use it for | Old Souls clip | what it does |
 |---|---|---|---|
-| `OSCam.push(key, o, u, d, T)` | the default: anyone doing something | 049, 010, 052 | lens low (hip for `full`, chest for `waist`), looking slightly up, eased push-in at 17%/s (about 19% closer on a 1.1 s shot), a small drift and tilt down, optional roll (max 1.5 deg). `o = { sub = rig, size = "full"/"waist"/"close", yaw = 25, roll, push, pan, dist, lens, aim, fov, to = Vector3 (subject moves), fg = "Barrel", avoid = {rigs}, profile = true (side-on face allowed), faceR (0 for a hug), still = true (held shot) }` |
+| `OSCam.push(key, o, u, d, T)` | the default: anyone doing something | 049, 010, 052 | lens at chest for `full`, neck for `waist`, eyes for `close`, nearly level, eased push-in at 17%/s (about 19% closer on a 1.1 s shot), a small drift and tilt down, optional roll (max 1.5 deg). `o = { sub = rig, size = "full"/"waist"/"close", yaw = 25, roll, push, pan, dist, lens, aim, fov, to = Vector3 (subject moves), fg = "Barrel", avoid = {rigs}, profile = true (side-on face allowed), faceR (0 for a hug), still = true (held shot) }` |
 | `OSCam.travel(key, o, u, d, T)` | walkers | 087, 119 | the lens keeps pace with a walker, in front walking backwards (`side = 0`), beside (`90`/`-90`) or 3/4 (`35`); the walker gains about 15% on it. `o = { a, b = the walker's HRP at u 0 and 1, scale, side, gain, size }` |
 | `OSCam.jump(key, o, k, n, u, d, T)` | a long line: one setup cut into word-long pieces | 091, 014 | piece k of n, each about 22% closer than the last and pushing on its own, the aim rising to the next size down (full to waist); all pieces share one key and are checked as one path |
 | `OSCam.ots(key, o, u, d, T)` | dialogue | 010 | behind and beside the listener's head, aimed at the speaker's face, a slow push; the listener's shoulder is foreground and never covers the face. `o = { speaker, listener, side = 1/-1, back, off, fov }` |
@@ -23,8 +23,8 @@ Level camera (from lab/old-souls-deep-look.md): every move is held to roll <= `O
 <= `OSCam.MAXPITCH` (6 deg), so verticals stay upright like his. `still = true` on a push makes a held shot that only
 breathes (3% push): his median zoom over all frames is 3.8%/s, so about half his shots hardly move. Mix them in.
 
-Shot sizes (`OSCam.SIZES`): `full` frames 8.6 studs (whole body in the set), `waist` 3.6 (dialogue), `close` 2.2
-(peaks only, 3-5 per video).
+Shot sizes (`OSCam.SIZES`, 2026-12-14): `wide` frames 19 studs (a person small in the set), `full` 11 (whole body
+with the set round it), `waist` 3.6 (dialogue), `close` 2.2 (peaks only, 3-5 per video). Recipes: "Shot cookbook" below.
 
 ## The lens never touches a part, first frame to last
 
@@ -84,6 +84,87 @@ Rules that came out of testing:
   video_check PASS (0 frozen, 0 pops, motion 6.07 = 110% of Old Souls, median shot 1.1 s, 0 blown);
   look_check PASS on every 10th frame (sharpness 1.03x, detail 1.10x, brightness 1.04x, black 6.4 vs 8.5).
 - phone copy beside the Old Souls clips: `renders/prep_kit_vs_oldsouls.mp4` (`library/test/side_by_side.py`).
+
+## Shot cookbook (2026-12-14)
+
+One recipe per shot type: his frame, ours, the call, what went wrong before. His frames are the middle frame of
+the clip, half size, in `cookbook/` (all 8 on one sheet: `cookbook/os_sheet.png`). Heights are % of frame height
+from the top; moves are measured (`out/ref/os_clips/index.md`). Lens heights on his frames are read by eye.
+Distances below are what the code computes at scale 1 (`distFor(h, fov) x 1.1`), before the solver shortens them.
+Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-souls-numbers.md`).
+
+**1. Wide / establishing** (`cookbook/os_wide.png`, clip 044, 1.2 s)
+- His: Space Center front, sign and logo across 30-45%; one small figure walking (man in a hat), ~20% of the frame tall,
+  feet at ~78%; lens low and level, empty paving as the bottom quarter. Push 19%, pan R 0.10w, tilt down 0.13h, roll +3.
+- Ours: from back-row samples, pending.
+- Call: `OSCam.push("A1", { sub = rig, size = "wide", yaw = 30, fg = "Bush" }, u, d, T)` (lens 3.4, aim 3.4, fov 40,
+  frame 19 studs at ~28.7 away; person ~0.28 of the frame). For a set with no one to hang it on:
+  `OSCam.wide("A1", { center = groundPos, yaw = 0, dist = 24, lens = 2.6, push = 0.12, pan = 0.15, fg = "Crate", avoid = { rigs } }, u, d, T)`
+  (fov 62; roll is clamped to +-1.5).
+- Avoid: cameras through walls; a big set needs a real wide that stops short of the wall, not a "wide" that is
+  really a full (Star Gap V3b pulled 19 of them back). One wide opens every set.
+
+**2. Full figure in the set** (`cookbook/os_full.png`, clip 091, 0.9 s)
+- His: man standing behind his desk, head at ~40%, cut at the shins (~55% of the frame tall); desk edge as
+  foreground on the right; window blinds and rocket models behind. Lens about his chest, level. Push 37%, pan R
+  0.15w, tilt down 0.16h.
+- Ours: from back-row samples, pending.
+- Call: `OSCam.push("A4", { sub = rig, size = "full", yaw = 35, fg = "Crate", avoid = { other } }, u, d, T)`
+  (lens 3.6 = chest, aim 2.9, fov 38, frame 11 studs at ~17.6 away; push 17%/s x d, clamped 12-35%).
+  Add `still = true` on about half of them (3% breathe): his median zoom over all frames is 3.8%/s.
+- Avoid: sets hidden behind the actor (V2: the solver's pull-ins made half the "full" shots waist-up; run
+  `shot_mix` on the real camera). Actors face the open side of the set, not a wall.
+
+**3. Waist-up (dialogue)** (`cookbook/os_waist.png`, clip 052, 0.8 s)
+- His: angry boy, head and chest fill ~70% of the width, eyes at ~40%, frame cut at the belt; the building and
+  its red lamps readable behind. Lens just under his eyes. Push 21%, pan R 0.09w, tilt down 0.07h.
+- Ours: from back-row samples, pending.
+- Call: `OSCam.push("A10", { sub = rig, size = "waist", yaw = -30, avoid = { other } }, u, d, T)` (lens 4.0 = neck,
+  aim 3.9, fov 36, frame 3.6 studs at ~6.1 away). A line over 2 s: `OSCam.jump("A73", { sub = rig, size = "waist", yaw = 15 }, k, n, u, d, T)`, n pieces each ~22% closer.
+- Avoid: a table between two people with the lens side-on (use 4 instead). No view repeated within 3 shots.
+
+**4. Over the shoulder** (`cookbook/os_ots.png`, clip 113, 3.5 s)
+- His: the listener's sweater shoulder is the bottom-right ~25% of the frame, the speaker's face at ~47%, centre,
+  framed by a round porthole, the red lever at left. Lens at the listener's shoulder. Push 64%, pan R 0.20w, tilt
+  down 0.25h. (He has few true OTS shots; 010, which the kit names, is a two-shot behind crib rails.)
+- Ours: from back-row samples, pending.
+- Call: `OSCam.ots("O1", { speaker = a, listener = b, side = 1 }, u, d, T)` (back 3.0, off 1.8, lens 0.45 below
+  the listener's head, push 12% + 0.3 slide, fov 50). Speaker shorter than the listener: `off = 3.0`, ~4 studs apart.
+- Avoid: the listener's shoulder or flung arm covering the face (listener keeps arms down); the back of a head.
+
+**5. Insert (prop)** (`cookbook/os_insert.png`, clip 056, 1.5 s)
+- His: the watch (the line is "4:12") held up to the lens at ~44%, middle right; the boy's face behind it, upper left,
+  so the insert still has a face. Push 30%, pan R 0.10w, tilt down 0.11h.
+- Ours: from back-row samples, pending.
+- Call (no insert move in the kit; push takes a CFrame as the subject): `OSCam.push("I1", { sub = CFrame.lookAt(propPos, propPos + towardLens), size = "close", aim = 3, lens = 3.4, push = 0.27 }, u, d, T)`
+  (the kit puts "feet" 3 below `sub`, so aim 3 lands on propPos and lens 3.4 sits 0.4 above it; frame 2.2 studs;
+  no face test on a CFrame subject, so check the frame by eye).
+- Avoid: no-face inserts over 1 s, and only one that names its line; frame the prop AND who it acts on.
+
+**6. Close-up (peaks only, 3-5 per video)** (`cookbook/os_closeup.png`, clip 136, 2.8 s)
+- His: crying face fills ~75% of the width, hair top ~11%, eyes ~39%, beard/chin ~61%, caption at ~67%; jacket and
+  red-lit wall behind. Barely moves: push 7%, roll +5.
+- Ours: from back-row samples, pending.
+- Call: `OSCam.push("A5", { sub = rig, size = "close", yaw = 10 }, u, d, T)` (lens 4.4 = eyes, aim 4.5, fov 32,
+  frame 2.2 studs at ~4.2 away). Use `still = true` for a held peak like his.
+- Avoid: too many close-ups (Bell); a chin below 62% of the frame height (check the LAST frame, the push lowers it).
+
+**7. Travel / walk-with** (`cookbook/os_travel.png`, clip 087, 0.9 s)
+- His: boy walking through a doorway toward the lens, head at ~33%, feet at ~78%; the door frame dark at both
+  edges as foreground; lens at his chest. Push 12%, pan R 0.10w, shake 2.7.
+- Ours: from back-row samples, pending.
+- Call: `OSCam.travel("A18", { a = hrpStart, b = hrpEnd, scale = s, side = 35 }, u, d, T)` (side 0 = in front walking
+  backwards, 90/-90 beside; full size at ~16.8 away; the walker gains 15%; linear, handheld 0.45).
+- Avoid: matching the walker's speed exactly (let them gain/pass); a 3/4 behind that shows two backs for 1.5 s
+  (Star Gap A36 went side-on, `side = -90`).
+
+**8. Whip (real reveals and action only)** (`cookbook/os_whip.png`, clip 033, 2.7 s)
+- His: an astronaut tumbling past the lens on a spinning ring, motion-blurred, stars behind. Pull 8%, tilt up
+  0.18h, roll -10, small shake.
+- Ours: from back-row samples, pending.
+- Call: no whip move in the kit, and roll is capped at 1.5 deg (`MAXROLL`). Closest: a fast push,
+  `OSCam.push("W1", { sub = rig, size = "full", push = 0.35, pan = 0.25, roll = 1.5 }, u, d, T)`.
+- Avoid: whips anywhere but real reveals, and keep them small; look at one mid-whip frame per whip.
 
 ## Camera height and lens (2026-12-13)
 Old Souls uses the same classic R6 bodies and sizes we do. What made ours look chunky was the camera. Measured on
