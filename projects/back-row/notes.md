@@ -72,3 +72,8 @@ Decisions (zaiyh, 2026-12-14):
 - Light faces TEST (zaiyh 2026-12-14, "not putting that in stone yet"): scripts/roblox/light_faces.py redraws the mouth/brows
   in his head texture. sad = rbxassetid://122161202453247, happy (with Hana) = rbxassetid://121264171641227; set
   MC Head.TextureID per shot. Brows sit under his fringe, so the mouth carries it. Not wired into shots yet.
+- zaiyh 2026-12-14 on the Light face test: "I like it. It looks great. Make sure you focus on the facial emotions ...
+  This one will be more of an emotional one for the characters, so don't just have still faces going forward."
+  -> every named character (Light, Hana, Ryo, RyoA, RyoB, Teacher) gets per-shot emotion faces (sad / happy / worried /
+  shocked ...) + talking mouths; the shot table gets an EMOTION column; faceLevel learns MeshPart.TextureID (face
+  accessories + Light's head). Light: sad + happy textures approved as a start.

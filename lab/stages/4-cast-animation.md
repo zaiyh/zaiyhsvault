@@ -50,3 +50,6 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Vehicles turn so the front points along the path. Props tied to something vanish with it. (499, 206)
 - Robots or costumes go over the same body as the cast. Clothes chosen per video say who each character is. (779, 76)
 - One of zaiyh's main characters appears in every video; all others are new. zaiyh confirmed 2026-12-14. (80)
+- Faces act (zaiyh 2026-12-14, Back Row: "focus on the facial emotions ... don't just have still faces"): every named
+  character has emotion faces (at least neutral, sad, happy, worried/shocked) and talking mouths, chosen per shot in
+  the shot table's EMOTION column; a face held unchanged through an emotional beat is a fault.
