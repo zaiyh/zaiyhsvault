@@ -44,7 +44,6 @@ def curve(x0, x1, y, bend, n=24):   # bend > 0: corners up (smile); < 0: corners
 # sad: flat mouth, corners a touch down; brows lifted at the inner ends
 brows = box(35, 436, 375, 471, 165) & ~box(35, 466, 375, 471, 999)
 sad = inpaint(base, brows, 9)
-sad = ink(sad, [curve(165, 245, 640, -2.5)], col, 3.2)
 
 
 def taper(img, pts, w0, w1, c):   # brush stroke, thick end w0 -> thin end w1
@@ -64,7 +63,14 @@ def arc(x0, y0, x1, y1, sag, n=16):
 bc = (40, 26, 20)   # inner ends thick and raised: worried, not angry
 sad = taper(sad, arc(170, 451, 50, 474, 6), 6, 1, bc)
 sad = taper(sad, arc(242, 451, 362, 474, 6), 6, 1, bc)
+nomouth = sad   # worried brows, no mouth: base for sad / worried / shocked
+sad = ink(nomouth, [curve(165, 245, 640, -2.5)], col, 3.2)
 happy = ink(base, [curve(160, 252, 640, 7)], col, 3.2)
 os.makedirs(out, exist_ok=True)
+worried = ink(nomouth, [[(170 + 70 * t, 641 + 2.2 * np.sin(t * 3 * np.pi)) for t in np.linspace(0, 1, 30)]], col, 3.0)
+big = Image.fromarray(nomouth).resize((W * K, H * K), Image.LANCZOS); dd = ImageDraw.Draw(big)
+dd.ellipse([(193 * s * K, 628 * s * K), (219 * s * K, 662 * s * K)], fill=(70, 34, 34), outline=col, width=int(3 * s * K))
+shocked = np.array(big.resize((W, H), Image.LANCZOS))
+Image.fromarray(worried).save(os.path.join(out, "worried.png")); Image.fromarray(shocked).save(os.path.join(out, "shocked.png"))
 Image.fromarray(sad).save(os.path.join(out, "sad.png")); Image.fromarray(happy).save(os.path.join(out, "happy.png"))
 print("ink", col)

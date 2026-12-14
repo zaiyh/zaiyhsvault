@@ -32,7 +32,7 @@ base = sub(base, 'if A and A:GetAttribute("WL") then return end\n  if A then A.N
 # a face per character; MC swaps his head texture, everyone else the face accessory's (scripts/roblox/cast_emotions.py,
 # light_faces.py, uploads in assets/roblox/talkfaces/light + backrow)
 BRFACE = r'''local BRFACE = {
-  MC = { sad = "rbxassetid://122161202453247", happy = "rbxassetid://121264171641227" },
+  MC = { sad = "rbxassetid://122161202453247", happy = "rbxassetid://121264171641227", worried = "rbxassetid://136239952610540", shocked = "rbxassetid://102573245634485" },
   Hana = { sad = "rbxassetid://85688451557460", happy = "rbxassetid://124212583552936", worried = "rbxassetid://133418905438943", shocked = "rbxassetid://73330427315678" },
   Ryo = { sad = "rbxassetid://109485874763334", happy = "rbxassetid://100947397069561", worried = "rbxassetid://86571920168037", shocked = "rbxassetid://79647048664937" },
   RyoA = { sad = "rbxassetid://92746242837075", happy = "rbxassetid://138345375287177", worried = "rbxassetid://112243073032191", shocked = "rbxassetid://91418204910802" },
