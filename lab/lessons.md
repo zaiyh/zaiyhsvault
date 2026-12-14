@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row girls: shorts rejected, Hana's hair two-tone (zaiyh: "why is her hair multicolored? This shorts
+look terrible ... just give her the same pants as the men").** What I did: (1) offered flat brown shorts over tights;
+(2) gave Hana catalog hair 15742909574, which is two-tone by design (blonde fringe with clips in front, brown at the
+back), and didn't catch it because the lineup was front-only. What he wanted: girls in the same trousers as the boys; one hair colour. Rule: girls
+wear the uniform trousers; hair is one colour unless the script says otherwise: check every character from front AND
+side (a two-tone hair only shows from the side). Check: lineup front + side. (stage 4)
+
 **2026-12-14 Back Row girls: skirt rejected (zaiyh: "I'm not a fan of the skirt at all").** What I did: picked one
 3D skirt (brown pleated 18561580337) myself and sent it as the fix. What he wanted: to choose the look. Rule: a cast/
 wardrobe change goes to him as a side-by-side of 3-4 options on the character, never one pick. Check: options sheet. (stage 4)

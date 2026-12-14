@@ -18,8 +18,9 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Seated people sit ON the seat with legs hanging; feet on real ground; nothing through a body, chair or wall.
 - Held props are attached to the hand and read as the object (a lit lantern, not a black block).
 
-- Skirts are 3D (a catalog waist-accessory skirt over sock/tights leg paint), never a flat classic Pants texture alone:
-  on R6 that reads as bare legs (zaiyh 2026-12-14: "Why do the females have no pants make a skirt").
+- Back Row girls wear the same uniform trousers as the boys (zaiyh 2026-12-14, after a flat skirt, a 3D skirt and
+  shorts were all rejected). Never a flat classic skirt texture alone: on R6 it reads as bare legs.
+- Hair is one colour; check front AND side (Hana's catalog hair was blonde in front, brown behind: seen only from the side).
 
 ## Faces
 - Bold decals that change with the beat (EMO table: scared, worried, angry...).
