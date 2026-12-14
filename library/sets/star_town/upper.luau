@@ -317,15 +317,50 @@ flush()
 -- avenues, cone and spiral topiary, lily ponds, marble gazebos with gold domes, flower urns, lit path lamps
 local FLOWERS = { C(196, 64, 82), C(224, 186, 84), C(232, 226, 232), C(140, 90, 170), C(226, 128, 156), C(110, 130, 200) }
 local GRAVEL = C(214, 206, 188)
+local STEM, LEAF = C(56, 104, 52), C(70, 124, 60)
+local function fp(name, size, cf, col, shape) local p = P(name, size, cf, col, M.SmoothPlastic, shape); p.CastShadow = false; p.CanQuery = false; return p end
+-- a flower: stem, two leaves, and a head made of petals (tulip / rose / daisy / lavender)
+local function flower(x, y, z, kind, col)
+  local hgt = rng:NextNumber(0.55, 0.85)
+  local yaw = CFrame.Angles(0, rng:NextNumber(0, 6.28), 0)
+  local base = at(x, y, z) * yaw
+  if kind ~= "lavender" then
+    fp("Stem", V(0.06, hgt, 0.06), base * CF(0, hgt / 2, 0), STEM)
+    for _, s in { -1, 1 } do fp("Leaf", V(0.26, 0.04, 0.12), base * CF(s * 0.12, hgt * 0.3, 0) * CFrame.Angles(0, 0, s * rad(30)), LEAF) end
+  end
+  local top = base * CF(0, hgt, 0)
+  if kind == "tulip" then
+    fp("TulipCup", V(0.24, 0.32, 0.24), top * CF(0, 0.1, 0), col, Enum.PartType.Ball)
+    for a = 0, 2 do fp("TulipPetal", V(0.1, 0.26, 0.05), top * CFrame.Angles(0, a * 2.09, 0) * CF(0, 0.2, 0.1) * CFrame.Angles(rad(-12), 0, 0), col) end
+  elseif kind == "rose" then
+    fp("RoseHead", V(0.3, 0.24, 0.3), top * CF(0, 0.08, 0), col, Enum.PartType.Ball)
+    fp("RoseHeart", V(0.16, 0.14, 0.16), top * CF(0, 0.2, 0), col:Lerp(C(60, 10, 20), 0.35), Enum.PartType.Ball)
+    for a = 0, 4 do fp("RosePetal", V(0.16, 0.04, 0.12), top * CFrame.Angles(0, a * 1.257, 0) * CF(0, 0.1, 0.15) * CFrame.Angles(rad(25), 0, 0), col:Lerp(C(255, 255, 255), 0.12)) end
+  elseif kind == "daisy" then
+    for a = 0, 5 do fp("DaisyPetal", V(0.07, 0.03, 0.22), top * CFrame.Angles(0, a * 1.047, 0) * CF(0, 0.02, 0.13) * CFrame.Angles(rad(-10), 0, 0), col) end
+    fp("DaisyEye", V(0.12, 0.08, 0.12), top * CF(0, 0.04, 0), C(240, 196, 60), Enum.PartType.Ball)
+  else -- lavender: a tuft of thin spikes
+    for k = 0, 2 do
+      local sp = base * CFrame.Angles(rad(rng:NextNumber(-12, 12)), k * 2.09, 0) * CF(0.06, 0, 0)
+      fp("LavStem", V(0.04, hgt, 0.04), sp * CF(0, hgt / 2, 0), STEM)
+      for b = 0, 3 do fp("LavBud", V(0.09, 0.11, 0.09), sp * CF(0, hgt + 0.02 + b * 0.1, 0), C(150, 110, 200):Lerp(col, 0.25), Enum.PartType.Ball) end
+    end
+  end
+end
+local FKINDS = { "tulip", "rose", "daisy", "lavender" }
 local function bed(x, z, w, d, col)
   P("BedEdge", V(w + 0.8, 0.9, d + 0.8), at(x, 0.45, z), C(40, 78, 46), M.Grass)
   for _, s in { -1, 1 } do -- a thin gold kerb round the bed, not a lid
     P("BedEdgeGold", V(w + 0.9, 0.14, 0.14), at(x, 0.92, z + s * (d / 2 + 0.4)), GOLD, M.Foil)
     P("BedEdgeGold", V(0.14, 0.14, d + 0.9), at(x + s * (w / 2 + 0.4), 0.92, z), GOLD, M.Foil)
   end
-  P("BedLeaves", V(w, 0.6, d), at(x, 0.55, z), C(40, 74, 42), M.Grass)
-  for i = 0, math.floor(w / 0.55) - 1 do for j = 0, math.floor(d / 0.55) - 1 do
-    if rng:NextNumber() < 0.7 then P("Flower", V(0.32, 0.32, 0.32), at(x - w / 2 + 0.28 + i * 0.55, 0.92 + rng:NextNumber(0, 0.12), z - d / 2 + 0.28 + j * 0.55), col or FLOWERS[rng:NextInteger(1, #FLOWERS)], M.Fabric, Enum.PartType.Ball).CastShadow = false end
+  P("BedLeaves", V(w, 0.6, d), at(x, 0.55, z), C(58, 104, 54), M.Grass)
+  for i = 1, math.floor(w * d / 1.2) do fp("LeafMound", V(0.5, 0.3, 0.5), at(x + rng:NextNumber(-w / 2 + 0.3, w / 2 - 0.3), 0.9, z + rng:NextNumber(-d / 2 + 0.3, d / 2 - 0.3)), C(62, 116, 58), Enum.PartType.Ball) end
+  -- one kind per bed, planted in rows like a real formal garden (zaiyh: "more detail on the flowers")
+  local kind = FKINDS[rng:NextInteger(1, #FKINDS)]
+  local sp = 0.75
+  for i = 0, math.floor(w / sp) - 1 do for j = 0, math.floor(d / sp) - 1 do
+    if rng:NextNumber() < 0.85 then flower(x - w / 2 + sp / 2 + i * sp + rng:NextNumber(-0.08, 0.08), 0.85, z - d / 2 + sp / 2 + j * sp + rng:NextNumber(-0.08, 0.08), kind, col or FLOWERS[rng:NextInteger(1, #FLOWERS)]) end
   end end
 end
 local function cypress(x, z, s)
@@ -355,7 +390,9 @@ end
 local function urn(x, z)
   P("UrnPlinth", V(1.4, 1.4, 1.4), at(x, 0.7, z), C(236, 232, 224), M.Marble)
   P("FlowerUrn", V(1.4, 1.2, 1.4), at(x, 2, z), GOLD, M.Foil, Enum.PartType.Ball)
-  for i = 1, 5 do P("UrnFlower", V(0.5, 0.5, 0.5), at(x + rng:NextNumber(-0.5, 0.5), 2.8 + rng:NextNumber(0, 0.4), z + rng:NextNumber(-0.5, 0.5)), FLOWERS[rng:NextInteger(1, #FLOWERS)], M.Fabric, Enum.PartType.Ball) end
+  local uc = FLOWERS[rng:NextInteger(1, #FLOWERS)]
+  for i = 1, 7 do flower(x + rng:NextNumber(-0.45, 0.45), 2.4, z + rng:NextNumber(-0.45, 0.45), "rose", uc) end
+  for i = 1, 4 do fp("UrnTrail", V(0.25, 0.9, 0.18), at(x, 2.2, z) * CFrame.Angles(0, i * 1.57, 0) * CF(0, -0.2, 0.7) * CFrame.Angles(rad(20), 0, 0), LEAF) end
 end
 local function pathLamp(x, z)
   P("PathLampPost", V(0.25, 2, 0.25), at(x, 1, z), C(40, 36, 30), M.Metal)
