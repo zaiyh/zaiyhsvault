@@ -69,3 +69,6 @@ Decisions (zaiyh, 2026-12-14):
   Faces: anime face accessories (cast.luau). Stairs lenses still too alike; genkan shows backs.
 - Cast (zaiyh 2026-12-14): everyone rebuilt on Light's body ("Everyone looks perfect except for Hana"); Hana = option C:
   long black hair 15742900777 + red-eye face 72585260411631 (zaiyh: "C"). Girls wear the boys' uniform trousers.
+- Light faces TEST (zaiyh 2026-12-14, "not putting that in stone yet"): scripts/roblox/light_faces.py redraws the mouth/brows
+  in his head texture. sad = rbxassetid://122161202453247, happy (with Hana) = rbxassetid://121264171641227; set
+  MC Head.TextureID per shot. Brows sit under his fringe, so the mouth carries it. Not wired into shots yet.
