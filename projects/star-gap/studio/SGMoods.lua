@@ -14,7 +14,7 @@ M.moods = {
   -- the kid's room: candle and tin lanterns
   home    = { ClockTime = 0, Brightness = 0, Ambient = {120,100,84}, OutdoorAmbient = {50,56,84}, Exposure = 0.25, Tint = {255,242,226}, Contrast = 0.14, Sat = 0.06, Haze = 0, Clouds = 0 },
   -- the mayor's bedroom: rich gold
-  mayor   = { ClockTime = 21, Brightness = 0.6, Ambient = {140,118,86}, OutdoorAmbient = {70,70,110}, Exposure = 0.2, Tint = {255,240,214}, Contrast = 0.14, Sat = 0.12, Haze = 0, Clouds = 0 },
+  mayor   = { ClockTime = 21, Brightness = 0.6, Ambient = {140,118,86}, OutdoorAmbient = {70,70,110}, Exposure = -0.25, Tint = {255,240,214}, Contrast = 0.14, Sat = 0.12, Haze = 0, Clouds = 0 },
 }
 local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
 function M.apply(name)

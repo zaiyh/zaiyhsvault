@@ -158,14 +158,19 @@ local function mansion(name, cx, cz, w, d, h, col, face, o)
   -- rich look (zaiyh 2026-12-14: "they look too much like the ones under"): white marble, gold trim, blue slate
   -- mansard roofs and turrets, a columned portico with a pediment, balconies, gold uplights washing the facade
   col = MARBLE
-  P("Plinth", V(w + 1.6, 1.4, d + 1.6), at(cx, 0.7, cz), C(120, 116, 112), M.Granite)
+  -- a hollow house gets its plinth and gold bands as rings: solid slabs filled the mayor's bedroom floor
+  local function ring(name, ww, dd, t, hh, y, c, mat)
+    if not o.hollow then return P(name, V(ww, hh, dd), at(cx, y, cz), c, mat) end
+    for _, s in { { V(ww, hh, t), 0, -dd / 2 + t / 2 }, { V(ww, hh, t), 0, dd / 2 - t / 2 }, { V(t, hh, dd - 2 * t), -ww / 2 + t / 2, 0 }, { V(t, hh, dd - 2 * t), ww / 2 - t / 2, 0 } } do P(name, s[1], at(cx + s[2], y, cz + s[3]), c, mat) end
+  end
+  ring("Plinth", w + 1.6, d + 1.6, 1.6, 1.4, 0.7, C(120, 116, 112), M.Granite)
   for k = 0, 2 do P("Steps", V(10 - k, 0.45, 1.2), at(cx, 0.22 + k * 0.45, cz + face * (d / 2 + 4.6 - k * 1.1)), C(220, 214, 204), M.SmoothPlastic) end
   if o.hollow then -- a marble skin round a room that is already built (the mayor's bedroom); the back wall lifts out for filming
     for _, s in { { V(w, h, 0.6), V(0, 0, -d / 2 + 0.3), "Skin" }, { V(w, h, 0.6), V(0, 0, d / 2 - 0.3), "FilmFlatSkin" }, { V(0.6, h, d), V(-w / 2 + 0.3, 0, 0), "Skin" }, { V(0.6, h, d), V(w / 2 - 0.3, 0, 0), "Skin" } } do
       P(s[3], s[1], at(cx, h / 2 + 1, cz) + s[2], col, M.SmoothPlastic)
     end
   else P("Body", V(w, h, d), at(cx, h / 2 + 1, cz), col, M.SmoothPlastic) end
-  for _, by in { 1.6, h / 2 + 1 } do P("Band", V(w + 0.5, 0.6, d + 0.5), at(cx, by, cz), GOLD, M.Foil) end
+  for _, by in { 1.6, h / 2 + 1 } do ring("Band", w + 0.5, d + 0.5, 0.85, 0.6, by, GOLD, M.Foil) end
   P("Cornice", V(w + 1.2, 0.8, d + 1.2), at(cx, h + 1.2, cz), C(226, 220, 208), M.SmoothPlastic)
   P("CorniceGold", V(w + 1.3, 0.25, d + 1.3), at(cx, h + 0.7, cz), GOLD, M.Foil)
   P("RoofDeck", V(w - 1, 0.3, d - 1), at(cx, h + 1.3, cz), C(120, 84, 60), M.WoodPlanks)
@@ -324,7 +329,10 @@ end
 local function wall(name, size, x, z) return P(name, size, at(x, MH / 2 + 0.4, z), C(196, 160, 96), M.Plaster) end
 wall("BWallN", V(MW, MH, 1), 0, -MD / 2); wall("BWallW", V(1, MH, MD), -MW / 2, 0); wall("BWallE", V(1, MH, MD), MW / 2, 0)
 local front = wall("BWallS", V(MW, MH, 1), 0, MD / 2); front.Name = "FilmFlat"
-P("BedCeiling", V(MW, 1, MD), at(0, MH + 0.9, 0), C(214, 190, 140), M.Plaster)
+-- the ceiling, with the patch over the bed left out: that patch is the CeilingCave model below (it falls in A94)
+for _, s in { { V(1.5, 1, MD), -14.25, 0 }, { V(21.5, 1, MD), 4.25, 0 }, { V(7, 1, 8.5), -10, -8.75 }, { V(7, 1, 8.5), -10, 8.75 } } do
+  P("BedCeiling", s[1], at(s[2], MH + 0.9, s[3]), C(214, 190, 140), M.Plaster)
+end
 -- the outside: the grandest mansion in town, hollow round the bedroom, front (-Z) to the fountain; dome instead of a mansard
 local MHT = 25
 flush()
@@ -361,6 +369,83 @@ P("Rug", V(8, 0.1, 6), at(6, 0.45, 8), C(60, 70, 120), M.Fabric)
 P("Painting", V(0.2, 4, 6), at(14.4, 7, 4), C(196, 156, 74), M.Metal)
 local pn = P("PaintingCanvas", V(0.1, 3.2, 5.2), at(14.3, 7, 4), C(70, 90, 120), M.SmoothPlastic)
 text(pn, Enum.NormalId.Left, "OUR STARS", GOLDL, 40, Enum.Font.Fondamento)
+-- dressing, Old Souls rich interior: wainscot, gold rails, red damask panels, crown, coffers, a night window with
+-- velvet curtains, fireplace, wardrobe, headboard and nightstands, and a glass cabinet of caught stars
+local PAN, WAIN, VEL = C(140, 36, 46), C(110, 66, 40), C(120, 28, 40)
+local function trimRun(name, y, h, col, mat)
+  P(name, V(MW - 1.2, h, 0.25), at(0, y, -MD / 2 + 0.62), col, mat)
+  for _, s in { -1, 1 } do P(name, V(0.25, h, MD - 1.2), at(s * (MW / 2 - 0.62), y, 0), col, mat) end
+end
+trimRun("BWainscot", 2.2, 3.6, WAIN, M.Wood); trimRun("BChairRail", 4.1, 0.3, GOLD, M.Foil); trimRun("BCrown", MH + 0.15, 0.5, GOLD, M.Foil)
+for _, x in { -11, -6 } do
+  P("DamaskPanel", V(3.6, 5.4, 0.1), at(x, 7.6, -MD / 2 + 0.56), PAN, M.Fabric)
+  for _, s in { { V(3.9, 0.18, 0.14), 0, 2.8 }, { V(3.9, 0.18, 0.14), 0, -2.8 }, { V(0.18, 5.6, 0.14), 1.9, 0 }, { V(0.18, 5.6, 0.14), -1.9, 0 } } do P("PanelFrame", s[1], at(x + s[2], 7.6 + s[3], -MD / 2 + 0.6), GOLD, M.Foil) end
+end
+for x = -10, 10, 5 do P("Coffer", V(0.5, 0.5, MD - 1), at(x, MH - 0.05, 0), GOLD, M.Foil).CanQuery = false end
+for z = -10, 10, 5 do if math.abs(z) > 5 then P("Coffer", V(MW - 1, 0.5, 0.5), at(0, MH - 0.05, z), GOLD, M.Foil).CanQuery = false end end
+-- the night window (north wall) with velvet curtains and a gold tie
+P("BedWindow", V(5, 6, 0.1), at(7, 7.4, -MD / 2 + 0.55), C(34, 44, 96), M.Glass)
+for _, s in { { V(5.6, 0.4, 0.3), 0, 3.1 }, { V(5.6, 0.4, 0.3), 0, -3.1 }, { V(0.4, 6.4, 0.3), 2.7, 0 }, { V(0.4, 6.4, 0.3), -2.7, 0 }, { V(0.2, 6, 0.2), 0, 0 } } do P("BedWinFrame", s[1], at(7 + s[2], 7.4 + s[3], -MD / 2 + 0.65), GOLD, M.Foil) end
+for _, s in { -1, 1 } do P("VelvetCurtain", V(1.6, 7.6, 0.4), at(7 + s * 3.6, 7, -MD / 2 + 0.9), VEL, M.Fabric); P("CurtainTie", V(1.7, 0.25, 0.5), at(7 + s * 3.6, 5.4, -MD / 2 + 0.95), GOLD, M.Foil) end
+P("CurtainPelmet", V(9.4, 0.8, 0.6), at(7, 11.2, -MD / 2 + 0.9), GOLD, M.Foil)
+-- fireplace on the east wall: marble surround, a real fire, a gold mirror over it
+P("Fireplace", V(1.4, 4.4, 5), at(14.2, 2.6, 9.5), MARBLE, M.Marble)
+P("FireMantel", V(2, 0.4, 5.8), at(13.9, 4.9, 9.5), MARBLE, M.Marble)
+P("FireBox", V(0.3, 2.4, 3), at(13.5, 1.6, 9.5), C(24, 18, 16))
+local fire = P("Fire", V(0.6, 1.2, 2), at(13.4, 1.2, 9.5), C(255, 150, 60), M.Neon); fire.CanQuery = false
+lamp(fire, C(255, 150, 70), 1.8, 14, true)
+P("FireMirror", V(0.2, 3.2, 4), at(14.4, 7.6, 9.5), C(180, 190, 200), M.Glass); P("FireMirrorFrame", V(0.15, 3.6, 4.4), at(14.5, 7.6, 9.5), GOLD, M.Foil)
+-- wardrobe on the north wall
+P("Wardrobe", V(5, 8.4, 2), at(-0.5, 4.6, -MD / 2 + 1.6), WAIN, M.Wood)
+for _, s in { -1.2, 1.2 } do P("WardrobeDoor", V(2.2, 7.4, 0.1), at(-0.5 + s, 4.6, -MD / 2 + 2.65), C(124, 76, 46), M.Wood); P("WardrobeKnob", V(0.25, 0.25, 0.25), at(-0.5 + s * 0.2, 4.6, -MD / 2 + 2.75), GOLD, M.Foil, Enum.PartType.Ball) end
+P("WardrobeCrest", V(5.4, 0.6, 2.2), at(-0.5, 9.1, -MD / 2 + 1.6), GOLD, M.Foil)
+-- headboard and nightstands with lamps, at the head of the bed (-Z end)
+P("Headboard", V(7, 5, 0.5), at(-10, 4.4, -4.6), C(96, 56, 36), M.Wood, nil, bed)
+P("HeadboardPad", V(5.6, 3.2, 0.2), at(-10, 4.8, -4.3), VEL, M.Fabric, nil, bed)
+for _, x in { -14.1, -5.6 } do
+  P("Nightstand", V(1.6, 2.4, 1.6), at(x, 1.6, -4.2), WAIN, M.Wood)
+  cylY("LampBase", 0.5, 1, at(x, 3.3, -4.2), GOLD, M.Foil)
+  local sh = cylY("LampShade", 1.2, 0.9, at(x, 4.2, -4.2), C(255, 226, 170), M.Neon); sh.CanQuery = false
+  lamp(sh, C(255, 206, 140), 0.9, 10)
+end
+-- the glass cabinet of caught stars (north wall, by the bed): the rich keep them in jars
+-- (on the east wall by the dresser, facing the room: behind the bed the headboard hid it)
+local CX, CZ = MW / 2 - 1.3, -10.8
+P("StarCabinet", V(0.3, 7, 3.2), at(CX + 0.65, 4, CZ), WAIN, M.Wood)   -- back; open box so the stars show through the glass
+for _, s in { { V(1.6, 0.3, 3.2), 0, 3.35, 0 }, { V(1.6, 0.4, 3.2), 0, -3.3, 0 }, { V(1.6, 7, 0.3), 0, 0, 1.45 }, { V(1.6, 7, 0.3), 0, 0, -1.45 } } do P("StarCabinet", s[1], at(CX + s[2], 4 + s[3], CZ + s[4]), WAIN, M.Wood) end
+P("StarCabinetCrest", V(1.8, 0.4, 3.4), at(CX, 7.7, CZ), GOLD, M.Foil)
+P("StarCabinetGlass", V(0.1, 6.2, 2.6), at(CX - 0.85, 4.1, CZ), C(200, 220, 240), M.Glass).Transparency = 0.6
+for r = 0, 2 do
+  P("StarShelf", V(1.2, 0.15, 2.6), at(CX - 0.1, 1.9 + r * 2, CZ), GOLD, M.Foil)
+  for c = -1, 1 do local st = P("CaughtStar", V(0.5, 0.5, 0.5), at(CX - 0.1, 2.35 + r * 2, CZ + c * 0.8), C(255, 226, 150), M.Neon, Enum.PartType.Ball); st.CanQuery = false end
+end
+light(P("StarCabinetGlow", V(0.2, 0.2, 0.2), at(CX - 0.7, 4, CZ), C(255, 220, 150), M.Neon), C(255, 214, 140), 1.2, 9)
+P("Chaise", V(5, 1.6, 2.4), at(6, 1.2, 11.2), VEL, M.Fabric); P("ChaiseBack", V(5, 1.8, 0.5), at(6, 2.6, 12.2), VEL, M.Fabric)
+
+-- the ceiling that comes down on his bed (A94): pieces fill the hole over the bed, each with EndCF (where it lands)
+-- and Delay; above the hole, the dark floor void and broken joists show once they fall. CaveDust emitters are off.
+local cave = Instance.new("Model"); cave.Name = "CeilingCave"; cave.Parent = chunk
+local crng = Random.new(94)
+for i = 0, 2 do for k = 0, 2 do
+  local x, z = -10 + (i - 1) * 7 / 3, (k - 1) * 3
+  local p = P("CavePlaster", V(7 / 3 - 0.04, 1, 2.96), at(x, MH + 0.9, z), C(214, 190, 140), M.Plaster, nil, cave)
+  p:SetAttribute("EndCF", at(-10 + crng:NextNumber(-2.4, 2.4), 3.6 + crng:NextNumber(0, 1.4), crng:NextNumber(-3.4, 3.4)) * CFrame.Angles(rad(crng:NextNumber(-40, 40)), rad(crng:NextNumber(0, 360)), rad(crng:NextNumber(-40, 40))))
+  p:SetAttribute("Delay", crng:NextNumber(0, 0.35))
+end end
+for _, x in { -12, -8 } do
+  local j = P("CaveJoist", V(0.8, 0.9, 9), at(x, MH + 1.9, 0), C(110, 76, 50), M.Wood, nil, cave)
+  j:SetAttribute("EndCF", at(x + 1, 4.2, 0.5) * CFrame.Angles(rad(18), rad(x * 2), rad(25))); j:SetAttribute("Delay", 0.15)
+end
+P("CaveVoid", V(7.4, 0.3, 9.4), at(-10, MH + 3.2, 0), C(18, 14, 12))
+for _, z in { -4.2, 4.2 } do P("BrokenJoistStub", V(0.8, 0.9, 1.6), at(-10, MH + 1.9, z) * CFrame.Angles(rad(z > 0 and 14 or -14), 0, 0), C(110, 76, 50), M.Wood) end
+local cnp = bed:FindFirstChild("Canopy"); if cnp then cnp.Parent = cave; cnp:SetAttribute("EndCF", at(-10, 3.8, 0.6) * CFrame.Angles(rad(10), 0, rad(-14))); cnp:SetAttribute("Delay", 0.25) end
+for _, p in { V(-11, MH + 0.2, -2), V(-9, MH + 0.2, 2) } do
+  local a = P("CaveDust", V(3, 0.2, 3), CF(O + V(p.X, Y + p.Y, p.Z)), C(0, 0, 0)); a.Transparency = 1; a.CanQuery = false
+  local e = Instance.new("ParticleEmitter"); e.Enabled = false; e.Rate = 0; e.Lifetime = NumberRange.new(1.5, 3); e.Speed = NumberRange.new(1, 4)
+  e.SpreadAngle = Vector2.new(60, 60); e.EmissionDirection = Enum.NormalId.Bottom; e.Acceleration = V(0, -3, 0); e.Drag = 1.5
+  e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 2.4) }); e.Color = ColorSequence.new(C(220, 206, 180))
+  e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 1) }); e.Parent = a
+end
 flush()
 
 ---------------------------------------------------------------- premium landscaping (zaiyh 2026-12-14: "better landscaping", "needs to be premium")
