@@ -1,7 +1,5 @@
 # Star Gap V3b re-cut plan (rules: lab/old-souls-pacing.md), 2026-12-14
 
-zaiyh approved this plan 2026-12-14: "I approve the shot plan. No need to re-record V3." Use it as the model cut plan for the next video.
-
 V3: 117 shots, median 1.10 s, 21 shots under 0.7 s, 5 unrelated shots in the first 3.4 s.
 V3b: about 99 shots, median about 1.35 s (our 205 wpm = his 4-5 words per shot), every cut stays on a word start.
 

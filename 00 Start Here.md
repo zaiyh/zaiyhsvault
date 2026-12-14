@@ -25,7 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 
 ## Right now
 - **Starting a new video:** zaiyh sends a rough story idea, the length, references, music and musts in one message; I write the script and title; follow [[lab/MASTER-PROMPT|the master prompt]].
-- **Finished (2026-12-14): "Stars Fall On The Rich" (`projects/star-gap`)**, V3b uploaded to YouTube. zaiyh approved the re-cut plan ([[projects/star-gap/recut_plan|recut_plan]]) as the model for cut plans; no V3 re-record.
+- **Finished (2026-12-14): "Stars Fall On The Rich" (`projects/star-gap`)**, V3b uploaded to YouTube. zaiyh: "I approve gap. Do not re-record it."
 - **Prep done (2026-12-13):** [[lab/prep-done|prep-done]]: Old Souls camera kit (library/camera/OSCam.lua), 19 R6 actions (library/actions), frozen recorder look 11/14 vs his 1080p videos (reference videos/os-ghost, os-hexed, os-skins), his-style faces, set recipe.
 - Scrapped 2026-12-13: The Well Is Never Wrong (`well`). Its faults and fixes are the table in lab/stages/well-v1-dont.md.
 - Finished: [[Vault/Videos#Nobody Goes Above Ground|Nobody Goes Above Ground]] (sky-drill): approved by zaiyh 2026-12-12 as v4b (out/Sky Drill v4b.mp4, new phone mix); v4 rendered 2026-12-12 (out/Sky Drill v4.mp4: king seated properly, Anti-Spiral glides in with drill-spinning spiral eyes and the painted space backdrop, stereo mix like Old Souls, music bed 5 dB under the voice: motion blur + smoothing via scripts/roblox/post_frames.py, new opening, corded drill, robots on clear ground, heroes standing on the head, Welcome To My Mind from 76.7 s). Next: build the QA reviewer agent at the start of the next video. Start with [[projects/sky-drill/HANDOFF|its handoff]].
