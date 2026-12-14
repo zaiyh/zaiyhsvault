@@ -1,0 +1,64 @@
+{
+ "victorian suit": [],
+ "tuxedo shirt": [
+  {
+   "id": 7395913680,
+   "name": "Tuxedo Shirt",
+   "fav": 1429
+  },
+  {
+   "id": 8134692014,
+   "name": "Tuxedo Shirt",
+   "fav": 167
+  },
+  {
+   "id": 43396679,
+   "name": "Tuxedo Shirt",
+   "fav": 104
+  },
+  {
+   "id": 122417994836930,
+   "name": "Tuxedo Shirt",
+   "fav": 4
+  },
+  {
+   "id": 16846894656,
+   "name": "Tuxedo Shirt [+]",
+   "fav": 3
+  },
+  {
+   "id": 1202960461,
+   "name": "Tuxedo Shirt",
+   "fav": 3
+  },
+  {
+   "id": 71030567,
+   "name": "Tuxedo Shirt",
+   "fav": 2
+  },
+  {
+   "id": 104012512761523,
+   "name": "[+] Tuxedo Shirt",
+   "fav": 2
+  },
+  {
+   "id": 101279724212408,
+   "name": "Tuxedo shirt",
+   "fav": 1
+  },
+  {
+   "id": 13570493750,
+   "name": "Tuxedo (shirt)",
+   "fav": 1
+  },
+  {
+   "id": 425241104,
+   "name": "Tuxedo Shirt",
+   "fav": 0
+  }
+ ],
+ "royal dress": [],
+ "princess dress": [],
+ "butler suit": [],
+ "noble coat": []
+}

@@ -1,0 +1,47 @@
+{
+ "suit pants": [],
+ "dress skirt": [],
+ "royal pants": [
+  {
+   "id": 113063655446463,
+   "name": "Royal Pants",
+   "fav": 5
+  },
+  {
+   "id": 10075382242,
+   "name": "Royal pants",
+   "fav": 4
+  },
+  {
+   "id": 12323299417,
+   "name": "Royal Pants",
+   "fav": 3
+  },
+  {
+   "id": 127236412575206,
+   "name": "Royal Pants",
+   "fav": 2
+  },
+  {
+   "id": 8388884301,
+   "name": "Royal Pants",
+   "fav": 2
+  },
+  {
+   "id": 16669886548,
+   "name": "Royal Pants",
+   "fav": 1
+  },
+  {
+   "id": 100338711219206,
+   "name": "Royal Pants",
+   "fav": 0
+  },
+  {
+   "id": 13815932428,
+   "name": "\ud83d\udc51 (royal pants)",
+   "fav": 0
+  }
+ ],
+ "black pants": []
+}

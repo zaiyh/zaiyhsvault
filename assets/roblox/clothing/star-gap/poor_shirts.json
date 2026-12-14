@@ -1,0 +1,38 @@
+{
+ "peasant shirt": [
+  {
+   "id": 2554375126,
+   "name": "Peasant Shirt",
+   "fav": 5
+  },
+  {
+   "id": 543091184,
+   "name": "Peasant Shirt",
+   "fav": 1
+  }
+ ],
+ "ragged shirt": [],
+ "patched shirt": [],
+ "worker shirt": [
+  {
+   "id": 13171333772,
+   "name": "Worker Shirt",
+   "fav": 2
+  },
+  {
+   "id": 109519290545581,
+   "name": "Worker Shirt",
+   "fav": 1
+  },
+  {
+   "id": 15248587923,
+   "name": "Worker Shirt",
+   "fav": 1
+  },
+  {
+   "id": 12708260756,
+   "name": "worker shirt",
+   "fav": 0
+  }
+ ]
+}
