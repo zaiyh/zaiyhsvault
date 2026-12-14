@@ -480,6 +480,43 @@ for i, mm in MANS do
   for _, sx in { -2.6, 2.6 } do pathLamp(cx + sx, fz0 + face * 3.8) end
   flush()
 end
+-- zaiyh 2026-12-14: "nice luxury type of car, not many, fit them where you can". Vintage limousines (the town is
+-- lamp-lit, so 1930s grand tourers): long bonnet, chrome grille, whitewalls, running boards, gold trim. Parked on walks.
+newChunk("Cars")
+local CHROME = C(210, 214, 220)
+local function car(x, z, yaw, body, roof)
+  local base = at(x, 0, z) * CFrame.Angles(0, rad(yaw), 0)   -- local +Z = front
+  local function q(n, s, px, py, pz, col, mat, shape) return P(n, s, base * CF(px, py, pz), col, mat, shape) end
+  q("CarChassis", V(3.4, 0.5, 9.6), 0, 1.1, 0, C(30, 30, 34), M.Metal)
+  q("CarBody", V(3.4, 1.3, 8.4), 0, 1.95, -0.2, body, M.SmoothPlastic).Reflectance = 0.15
+  q("CarBonnet", V(2.6, 0.9, 3.6), 0, 2.9, 2.0, body, M.SmoothPlastic).Reflectance = 0.12
+  q("CarCabin", V(3.2, 1.6, 3.6), 0, 3.4, -1.6, roof, M.SmoothPlastic)
+  local gl = q("CarGlass", V(3.26, 1.0, 3.0), 0, 3.5, -1.5, C(40, 56, 80), M.Glass); gl.Transparency = 0.25
+  local ws = q("CarWindscreen", V(2.9, 1.1, 0.15), 0, 3.55, 0.25, C(60, 80, 110), M.Glass); ws.Transparency = 0.35
+  q("CarBoot", V(3.0, 1.0, 1.4), 0, 2.6, -4.2, body, M.SmoothPlastic)
+  q("CarGrille", V(1.8, 1.5, 0.2), 0, 2.6, 4.0, CHROME, M.Metal)
+  q("CarOrnament", V(0.3, 0.6, 0.4), 0, 3.6, 3.75, GOLD, M.Foil)
+  q("CarBumperF", V(3.8, 0.3, 0.3), 0, 1.25, 4.9, CHROME, M.Metal); q("CarBumperR", V(3.8, 0.3, 0.3), 0, 1.25, -4.9, CHROME, M.Metal)
+  for _, sx in { -1, 1 } do
+    q("CarTrim", V(0.06, 0.18, 8.0), sx * 1.72, 2.4, -0.2, GOLD, M.Foil)
+    q("CarRunBoard", V(0.7, 0.15, 3.0), sx * 1.95, 1.2, 0, C(30, 30, 34), M.Metal)
+    for _, fz in { 2.9, -2.9 } do
+      P("CarFender", V(0.9, 2.9, 2.9), base * CF(sx * 1.6, 1.5, fz), body, M.SmoothPlastic, Enum.PartType.Cylinder).Reflectance = 0.15   -- round arch over the wheel
+      local w = P("CarTyre", V(0.7, 2.2, 2.2), base * CF(sx * 2.0, 1.1, fz), C(24, 24, 26), M.Rubber, Enum.PartType.Cylinder)
+      P("CarWhitewall", V(0.72, 1.5, 1.5), base * CF(sx * 2.03, 1.1, fz), C(236, 232, 224), M.SmoothPlastic, Enum.PartType.Cylinder)
+      P("CarHub", V(0.76, 0.8, 0.8), base * CF(sx * 2.06, 1.1, fz), CHROME, M.Metal, Enum.PartType.Cylinder)
+    end
+    local hl = q("CarHeadlamp", V(0.7, 0.7, 0.3), sx * 1.25, 2.9, 4.1, C(255, 220, 160), M.Neon, Enum.PartType.Ball); hl.CanQuery = false
+    q("CarHeadRim", V(0.85, 0.85, 0.25), sx * 1.25, 2.9, 4.0, CHROME, M.Metal, Enum.PartType.Ball)
+    q("CarTail", V(0.35, 0.35, 0.15), sx * 1.2, 2.3, -4.95, C(150, 30, 30), M.Neon).CanQuery = false
+  end
+end
+-- spots checked clear with GetPartBoundsInBox (beds, hedges, festoon posts)
+car(-64, -40, 90, C(34, 38, 52), C(234, 228, 214))    -- midnight blue and cream, by the NW mansion
+car(64, 40, -90, C(140, 28, 40), C(40, 34, 34))       -- burgundy, by the SE mansion
+car(40, -28, 0, C(40, 84, 62), C(230, 224, 210))      -- racing green, side walk east
+car(-40, -24, 180, C(236, 232, 224), C(206, 160, 64)) -- white with a gold roof: the richest
+flush()
 -- the grand avenue from the gate to the fountain: cypress rows, flower urns, flower beds, path lamps
 newChunk("Avenue")
 for z = -90, -34, 7 do
