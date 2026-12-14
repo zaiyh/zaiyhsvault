@@ -256,6 +256,12 @@ RECORDING GATE (zaiyh 2026-12-14, after Star Gap V2 was recorded at full quality
 a hook (.claude/settings.json -> scripts/hooks/rec_gate.py) blocks studio_rec.py until projects/<video>/gates.json has
 "storyboard_sent" and "reviewer_run" filled in, and blocks full-quality --tiles runs over 15 s until "v2_yes" holds
 zaiyh's own words. Fill each gate only when it really happened. At the start of every stage, re-read its section here.
+Two more hooks (zaiyh 2026-12-14, "make the workflow structured"):
+- scripts/hooks/session_brief.py runs at every session start AND after compaction: it prints the live video's gates
+  (script_yes, voice_yes, look_gate, plan_yes, v1_yes, storyboard_sent, reviewer_run, v2_yes, v3_yes) and which
+  MASTER-PROMPT section to re-read next. New video: create projects/<video>/gates.json with those keys and "sent": {}.
+- scripts/hooks/send_gate.py blocks sending any video file until gates.json "sent" has that file name with what passed
+  ("video_check PASS, look_check PASS, overlap 0 LENS, sheets read").
 
 SEND CHECK: run it on every still, sheet and clip before you send it
 [ ] tune_check.py PASS on the set's 6 stills (all 14 targets) before any full recording
