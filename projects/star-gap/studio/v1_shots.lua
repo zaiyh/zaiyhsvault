@@ -1,4 +1,4 @@
-﻿-- Stars Fall On The Rich: V1 = shots A1-A13 (projects/star-gap/shots.md), cut on the word starts of words.json.
+-- Stars Fall On The Rich: V1 = shots A1-A13 (projects/star-gap/shots.md), cut on the word starts of words.json.
 -- Places: Upper Town lawn top y 31.3 (U, x from 12000), Lower Town street y 0.4 under the deck (L, same x/z),
 -- HOME film set at x 13000 (HM: back wall z -9, window x 2..10, table (-3, -1)).
 local CUR = ""
@@ -91,7 +91,12 @@ local function sweeper(t, look)
   local kid = rig("Kid"); at(kid, KS, KF); clip(kid, "breathing_idle", t)
   local sw = look and 0 or math.sin(t * 6)
   bend(kid, look and 0 or 18); bothArms(kid, look and 30 or 45 + 8 * sw, 4); head(kid, look and 38 or -10, 0); solve(kid)
-  prop(P.Broom, Act.handsCF(kid) * CFrame.Angles(rad(-25 + 18 * sw), 0, 0))
+  -- broom pivot = top of the handle at the hands; tilt it FORWARD until the bristles reach the floor ahead of the feet
+  -- (the old -25 deg tilt sent them backward between the legs: zaiyh 2026-12-14), and sweep side to side
+  local hr, hp = kid.HumanoidRootPart.CFrame, Act.handsCF(kid).Position
+  local lift = hp.Y - (hr.Y - 3 * kid:GetScale())
+  prop(P.Broom, CFrame.new(hp) * (hr - hr.Position) * CFrame.Angles(0, rad(16 * sw), 0)
+    * CFrame.Angles(math.acos(math.clamp(lift / 4.95, 0, 1)), 0, 0))
   local f1 = rig("L1"); walk(f1, L(-8, 38), L(8, 37), t + 0.6, { speed = 3 })
   local f2 = rig("L2"); at(f2, L(7, 25), L(3, 30)); Act.play(f2, "talk", t)
   return kid

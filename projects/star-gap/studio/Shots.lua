@@ -1114,7 +1114,12 @@ local function sweeper(t, look)
   local kid = rig("Kid"); at(kid, KS, KF); clip(kid, "breathing_idle", t)
   local sw = look and 0 or math.sin(t * 6)
   bend(kid, look and 0 or 18); bothArms(kid, look and 30 or 45 + 8 * sw, 4); head(kid, look and 38 or -10, 0); solve(kid)
-  prop(P.Broom, Act.handsCF(kid) * CFrame.Angles(rad(-25 + 18 * sw), 0, 0))
+  -- broom pivot = top of the handle at the hands; tilt it FORWARD until the bristles reach the floor ahead of the feet
+  -- (the old -25 deg tilt sent them backward between the legs: zaiyh 2026-12-14), and sweep side to side
+  local hr, hp = kid.HumanoidRootPart.CFrame, Act.handsCF(kid).Position
+  local lift = hp.Y - (hr.Y - 3 * kid:GetScale())
+  prop(P.Broom, CFrame.new(hp) * (hr - hr.Position) * CFrame.Angles(0, rad(16 * sw), 0)
+    * CFrame.Angles(math.acos(math.clamp(lift / 4.95, 0, 1)), 0, 0))
   local f1 = rig("L1"); walk(f1, L(-8, 38), L(8, 37), t + 0.6, { speed = 3 })
   local f2 = rig("L2"); at(f2, L(7, 25), L(3, 30)); Act.play(f2, "talk", t)
   return kid
@@ -1350,7 +1355,12 @@ local function sweep(kid, t, pos, face, look)
   at(kid, pos, face); clip(kid, "breathing_idle", t)
   local sw = look and 0 or math.sin(t * 6)
   bend(kid, look and 0 or 18); bothArms(kid, look and 30 or 45 + 8 * sw, 4); head(kid, look and 38 or -10, 0); solve(kid)
-  prop(P.Broom, Act.handsCF(kid) * CFrame.Angles(rad(-25 + 18 * sw), 0, 0))
+  -- broom pivot = top of the handle at the hands; tilt it FORWARD until the bristles reach the floor ahead of the feet
+  -- (the old -25 deg tilt sent them backward between the legs: zaiyh 2026-12-14), and sweep side to side
+  local hr, hp = kid.HumanoidRootPart.CFrame, Act.handsCF(kid).Position
+  local lift = hp.Y - (hr.Y - 3 * kid:GetScale())
+  prop(P.Broom, CFrame.new(hp) * (hr - hr.Position) * CFrame.Angles(0, rad(16 * sw), 0)
+    * CFrame.Angles(math.acos(math.clamp(lift / 4.95, 0, 1)), 0, 0))
 end
 local function emptySquare(k, t, u, d, T)
   local kid = rig("Kid"); sweep(kid, t, L(-9, 10), L(-6, 12), false)
