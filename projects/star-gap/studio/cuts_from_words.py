@@ -1,4 +1,4 @@
-﻿"""Cut times for every shot in shots.md: each row's first word, matched in order against words.json (the locked voice).
+"""Cut times for every shot in shots.md: each row's first word, matched in order against words.json (the locked voice).
 "(cont.)" rows split their line's words in half. Prints a Lua CUTS table (shot starts + the end) for v1/v2_shots.lua.
 usage: python projects/star-gap/studio/cuts_from_words.py [first_shot] [last_shot]"""
 import json, os, re, sys
@@ -9,7 +9,7 @@ norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 toks = [norm(w["w"]) for w in words]
 rows = []
 for l in open(os.path.join(proj, "shots.md"), encoding="utf-8"):
-    m = re.match(r"\| (A\d+) \| ([^|]+) \|", l)
+    m = re.match(r"\| (A\d+b?) \| ([^|]+) \|", l)
     if m:
         rows.append((m.group(1), re.sub(r"\(L\d+[^)]*\)", "", m.group(2)).strip()))
 starts, i = [], 0

@@ -141,6 +141,7 @@ move: push (default, ~17%/s), pull, travel, jump kN (piece k of N), ots, still, 
 | A99 | It takes it. | 1.0 | I | through window | - | the mansion's underside right over their roof | push | window frame | 004 |
 | A100 | From whoever is closest. | 1.5 | M | chest | kid | (closer) | jump 2/2 | candle | 052 |
 | A101 | And up there, nobody lives close to anybody. (L40) | 1.4 | W | low | gardener | UPPER garden: callback framing of A17 | wide push | hedge | 044 |
+| A101b | (cont.) | 1.4 | F | low 3/4 | gardener | callback: clipping his hedge, alone in the big garden (A101 ran 3.3 s; a second angle) | push | hedge | 044 |
 | A102 | Except us. (L41) | 0.9 | W | high to low | kid on roof | pull from the kid's roof to show the mansion standing right on it | pull | stilt | 000 |
 | A103 | They didn't build Upper Town to be near the stars. (L42) | 1.5 | W | low | rich couple | callback of A14: the UPPER TOWN arch | wide push | gate post | 130 |
 | A104 | They built it on top of us. (L43) | 1.4 | W | street level up | Lower folk | stilts driven right through Lower houses, people under them | push | cart | 044 |

@@ -104,7 +104,7 @@ end)
 add("A16 reveal underside", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 40), L(0, 32)); clip(kid, "breathing_idle", t); head(kid, 30 * u, 0); solve(kid)
   local h = hrp(kid).Position
-  return move(h + V(1.5, 1.0, -5), h + V(2.5, 4.5, -16), h + V(0, 1.2, 0), h + V(0, 14, 10), u, T), 66, 10
+  return move(h + V(1.5, 1.0, -5), h + V(2.1, 2.6, -9.2), h + V(0, 1.2, 0), h + V(0, 5.8, 3), u * u * (3 - 2 * u), T), 66, 10   -- eased start: V2 jumped in its first frames (pop 429-432)
 end)
 -- L6 every house sits in its own big garden; nobody lives close
 local function gardenWide(key, t, u, d, T)
@@ -425,7 +425,7 @@ local function rainStars(t, u, seed)
 end
 add("A63 long night", "reveal", function(t, u, d, T)
   rainStars(t, u, "ln"); local kid = rig("Kid"); at(kid, L(3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
-  return move(V(12001, 6, 174), V(11996, 8, 156), V(12000, 40, 40), V(11996, 46, 40), u, T), 64, 20
+  return move(V(12001, 6, 184), V(11998, 7, 172), V(12000, 40, 40), V(11997, 44, 40), u, T), 64, 20   -- V2 passed under a clothesline: a shirt swept the top of frame (pop 1958)
 end)
 add("A64 starlight on face", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 42), L(0, 50)); clip(kid, "breathing_idle", t); head(kid, 40, 10 * math.sin(t)); solve(kid)
@@ -605,7 +605,7 @@ local function hugPair(t)
 end
 add("A91 you got tall", "homeday", function(t, u, d, T)
   local dad, kid = hugPair(t)
-  if u < 0.55 then clip(dad, "breathing_idle", t); bothArms(dad, 70, -12); flap(dad, T); head(dad, -14, 0); solve(dad); clip(kid, "breathing_idle", t); head(kid, 20, 0); solve(kid)
+  if u < 0.55 then Act.play(dad, "hug", 0); flap(dad, T); head(dad, -14, 0); solve(dad); Act.play(kid, "hug", 0); head(kid, 20, 0); solve(kid)   -- hold the hug's first pose: V2 snapped into it (pop 2889)
   else local h = (u - 0.55) * d; Act.play(dad, "hug", h); Act.play(kid, "hug", h) end
   return OSCam.push("A91", { sub = dad, size = "waist", yaw = 70, dist = 8, avoid = { kid } }, u, d, T)
 end)
@@ -620,7 +620,7 @@ add("A93 crack", "homeday", function(t, u, d, T)
   return shake(dolly(V(12998, 4.4, 5), V(12998, 4.2, 4.6), V(12997, 10, -2), V(12997, 10, -2), u, LIN), T, 0.5), 60, 8
 end)
 add("A94 ceiling falls", "mayor", function(t, u, d, T)
-  cave(ease5(u * 1.2))
+  local cu = clamp(u * 1.2); cave(cu * cu * (3 - 2 * cu))   -- smooth start: the V2 crash jumped (pop 2970)
   local m = rig("Mayor"); local k = clamp(u * 1.4 - 0.3)
   at(m, MR(-3.4 + 1.6 * k, 1.6), MR(4, 2.4), { tilt = CFrame.Angles(rad(-75), 0, 0), dy = -1.8 * m:GetScale() }); clip(m, "breathing_idle", t)
   local w = math.sin(t * 8); arm(m, "R", 150 + 20 * w, 10); arm(m, "L", 150 - 20 * w, 10); head(m, 50, 0); solve(m); m:SetAttribute("QA_Air", true)
@@ -652,6 +652,11 @@ add("A99 underside over roof", "homeday", function(t, u, d, T)
 end)
 add("A100 from whoever is closest", "homeday", function(t, u, d, T) return realise(2, t + 2, u, d, T) end, SC)
 add("A101 garden callback", "upper", function(t, u, d, T) return gardenWide("A101", t, u, d, T) end)
+add("A101b gardener alone", "upper", function(t, u, d, T)   -- A101 ran 3.3 s (over 3): a second angle on the same line
+  local g = rig("Gardener"); at(g, U(35, 6), U(39, 6)); clip(g, "breathing_idle", t)
+  local w = math.sin(t * 9); bothArms(g, 70 + 10 * w, 4 - 14 * w); head(g, -8, 0); solve(g)
+  return OSCam.push("A101b", { sub = g, size = "full", yaw = -40, fg = "Bush" }, u, d, T)
+end)
 add("A102 except us", "reveal", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(4, 88), L(4, 80)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
   local h = hrp(kid).Position

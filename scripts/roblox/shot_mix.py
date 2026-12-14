@@ -19,7 +19,7 @@ def size(v, paper):
 
 
 def main(md, mix, *code):
-    paper = dict(re.findall(r"^\| (A\d+) \|[^|]*\|[^|]*\| (\w) \|", open(md, encoding="utf-8").read(), re.M))
+    paper = dict(re.findall(r"^\| (A\d+b?) \|[^|]*\|[^|]*\| (\w) \|", open(md, encoding="utf-8").read(), re.M))
     src = "".join(open(c, encoding="utf-8").read() for c in code)
     rows, tally, closer = [], dict.fromkeys("WFMCI", 0), []
     for line in open(mix, encoding="utf-8").read().splitlines()[1:]:

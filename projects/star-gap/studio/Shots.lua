@@ -1039,7 +1039,7 @@ local function U(x, z) return Vector2.new(12000 + x, z) end
 local L = U
 local function HM(x, z) return Vector2.new(13000 + x, z) end
 -- A1-A13 cut by hand on the word starts; A14 on from cuts_from_words.py (the last shot holds 1.5 s after the voice)
-local CUTS = { 0, 1.276, 1.836, 2.356, 2.884, 3.452, 4.548, 5.216, 6.128, 7.112, 7.8, 8.832, 10.192, 11.288, 12.928, 14.24, 15.464, 18.208, 18.896, 19.608, 20.6, 21.544, 23.008, 23.728, 24.48, 25.304, 26.248, 27.032, 28.072, 29.248, 31.032, 31.712, 32.28, 33.408, 34.496, 35.304, 36.904, 37.528, 38.416, 39.04, 39.848, 40.704, 42.256, 42.736, 43.512, 45.192, 46.8, 47.248, 48.856, 49.32, 50.752, 51.216, 52.848, 53.816, 55.28, 56.232, 56.712, 58.056, 60.24, 61.592, 62.272, 63.568, 64.712, 66.136, 67.968, 69.8, 70.432, 71.096, 72.208, 73.312, 74.36, 75.184, 76.568, 77.24, 78.016, 78.832, 80.04, 80.936, 82.688, 83.296, 83.92, 85.336, 86.192, 87.88, 89.176, 90.368, 91.12, 92.008, 92.96, 94.352, 95.352, 97.016, 98.336, 98.86, 100.578, 102.312, 103.928, 106.029, 107.766, 108.877, 110.635, 113.887, 115.18, 118.029, 120.15, 122.635, 124.191, 125.019, 126.029, 127.37, 128.779, 130.243, 132.731, 134.443, 136.371, 138.287, 140.47 }
+local CUTS = { 0, 1.276, 1.836, 2.356, 2.884, 3.452, 4.548, 5.216, 6.128, 7.112, 7.8, 8.832, 10.192, 11.288, 12.928, 14.24, 15.464, 18.208, 18.896, 19.608, 20.6, 21.544, 23.008, 23.728, 24.48, 25.304, 26.248, 27.032, 28.072, 29.248, 31.032, 31.712, 32.28, 33.408, 34.496, 35.304, 36.904, 37.528, 38.416, 39.04, 39.848, 40.704, 42.256, 42.736, 43.512, 45.192, 46.8, 47.248, 48.856, 49.32, 50.752, 51.216, 52.848, 53.816, 55.28, 56.232, 56.712, 58.056, 60.24, 61.592, 62.272, 63.568, 64.712, 66.136, 67.968, 69.8, 70.432, 71.096, 72.208, 73.312, 74.36, 75.184, 76.568, 77.24, 78.016, 78.832, 80.04, 80.936, 82.688, 83.296, 83.92, 85.336, 86.192, 87.88, 89.176, 90.368, 91.12, 92.008, 92.96, 94.352, 95.352, 97.016, 98.336, 98.86, 100.578, 102.312, 103.928, 106.029, 107.766, 108.877, 110.635, 112.069, 113.887, 115.18, 118.029, 120.15, 122.635, 124.191, 125.019, 126.029, 127.37, 128.779, 130.243, 132.731, 134.443, 136.371, 138.287, 140.47 }
 local n = 0
 local function add(name, set, fn, emo) n += 1; shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, fn, emo) end
 local SC = { Kid = "scared" }
@@ -1299,7 +1299,7 @@ end)
 add("A16 reveal underside", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 40), L(0, 32)); clip(kid, "breathing_idle", t); head(kid, 30 * u, 0); solve(kid)
   local h = hrp(kid).Position
-  return move(h + V(1.5, 1.0, -5), h + V(2.5, 4.5, -16), h + V(0, 1.2, 0), h + V(0, 14, 10), u, T), 66, 10
+  return move(h + V(1.5, 1.0, -5), h + V(2.1, 2.6, -9.2), h + V(0, 1.2, 0), h + V(0, 5.8, 3), u * u * (3 - 2 * u), T), 66, 10   -- eased start: V2 jumped in its first frames (pop 429-432)
 end)
 -- L6 every house sits in its own big garden; nobody lives close
 local function gardenWide(key, t, u, d, T)
@@ -1620,7 +1620,7 @@ local function rainStars(t, u, seed)
 end
 add("A63 long night", "reveal", function(t, u, d, T)
   rainStars(t, u, "ln"); local kid = rig("Kid"); at(kid, L(3, 160), L(0, 60)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
-  return move(V(12001, 6, 174), V(11996, 8, 156), V(12000, 40, 40), V(11996, 46, 40), u, T), 64, 20
+  return move(V(12001, 6, 184), V(11998, 7, 172), V(12000, 40, 40), V(11997, 44, 40), u, T), 64, 20   -- V2 passed under a clothesline: a shirt swept the top of frame (pop 1958)
 end)
 add("A64 starlight on face", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 42), L(0, 50)); clip(kid, "breathing_idle", t); head(kid, 40, 10 * math.sin(t)); solve(kid)
@@ -1800,7 +1800,7 @@ local function hugPair(t)
 end
 add("A91 you got tall", "homeday", function(t, u, d, T)
   local dad, kid = hugPair(t)
-  if u < 0.55 then clip(dad, "breathing_idle", t); bothArms(dad, 70, -12); flap(dad, T); head(dad, -14, 0); solve(dad); clip(kid, "breathing_idle", t); head(kid, 20, 0); solve(kid)
+  if u < 0.55 then Act.play(dad, "hug", 0); flap(dad, T); head(dad, -14, 0); solve(dad); Act.play(kid, "hug", 0); head(kid, 20, 0); solve(kid)   -- hold the hug's first pose: V2 snapped into it (pop 2889)
   else local h = (u - 0.55) * d; Act.play(dad, "hug", h); Act.play(kid, "hug", h) end
   return OSCam.push("A91", { sub = dad, size = "waist", yaw = 70, dist = 8, avoid = { kid } }, u, d, T)
 end)
@@ -1815,7 +1815,7 @@ add("A93 crack", "homeday", function(t, u, d, T)
   return shake(dolly(V(12998, 4.4, 5), V(12998, 4.2, 4.6), V(12997, 10, -2), V(12997, 10, -2), u, LIN), T, 0.5), 60, 8
 end)
 add("A94 ceiling falls", "mayor", function(t, u, d, T)
-  cave(ease5(u * 1.2))
+  local cu = clamp(u * 1.2); cave(cu * cu * (3 - 2 * cu))   -- smooth start: the V2 crash jumped (pop 2970)
   local m = rig("Mayor"); local k = clamp(u * 1.4 - 0.3)
   at(m, MR(-3.4 + 1.6 * k, 1.6), MR(4, 2.4), { tilt = CFrame.Angles(rad(-75), 0, 0), dy = -1.8 * m:GetScale() }); clip(m, "breathing_idle", t)
   local w = math.sin(t * 8); arm(m, "R", 150 + 20 * w, 10); arm(m, "L", 150 - 20 * w, 10); head(m, 50, 0); solve(m); m:SetAttribute("QA_Air", true)
@@ -1847,6 +1847,11 @@ add("A99 underside over roof", "homeday", function(t, u, d, T)
 end)
 add("A100 from whoever is closest", "homeday", function(t, u, d, T) return realise(2, t + 2, u, d, T) end, SC)
 add("A101 garden callback", "upper", function(t, u, d, T) return gardenWide("A101", t, u, d, T) end)
+add("A101b gardener alone", "upper", function(t, u, d, T)   -- A101 ran 3.3 s (over 3): a second angle on the same line
+  local g = rig("Gardener"); at(g, U(35, 6), U(39, 6)); clip(g, "breathing_idle", t)
+  local w = math.sin(t * 9); bothArms(g, 70 + 10 * w, 4 - 14 * w); head(g, -8, 0); solve(g)
+  return OSCam.push("A101b", { sub = g, size = "full", yaw = -40, fg = "Bush" }, u, d, T)
+end)
 add("A102 except us", "reveal", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(4, 88), L(4, 80)); clip(kid, "breathing_idle", t); head(kid, 40, 0); solve(kid)
   local h = hrp(kid).Position
