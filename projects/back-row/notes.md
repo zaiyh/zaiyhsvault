@@ -44,3 +44,14 @@ Decisions (zaiyh, 2026-12-14):
   red ribbon/tie and a dark pleated skirt. MC keeps model #2's own outfit (no swap). Delinquents: same uniform worn
   badly (blazer open, tie loose, shirt untucked), bleached hair. Teacher: suit, older man.
 - Plan ok'd 2026-12-14 WITH conditions: (1) samples first: send sample stills of every set + cast and a short test clip before V1; (2) cuts not too fast: no shot under 0.6 s except the sound-word hits (Ghost/Bang/Rip/Thud); merged s4+5, s7+8, s17+18, s93+94, s99+100 -> 105 shots, median 1.12 s (Old Souls 1.07). Recheck on the real recording.
+- Stage 3/4 started 2026-12-14 15:05 (session "Back Row stage 3"). Built in the shared place at x 16000 (every video lives
+  in one place; Star Gap at 12000): classroom 2-A `library/sets/classroom/build.luau` (1016 parts, 36 desks, window wall
+  -X with the sakura outside, board/platform/podium, cubby lockers, 2-A plate, tubes), school front + genkan + back
+  stairs `library/sets/school/build.luau`. Moods `studio/BRMoods.lua` (sun angles found by GetSunDirection search:
+  class sun ClockTime 16 lat -10; after the twist ClockTime 17 lat 55). Cast `studio/build/cast.luau` -> ServerStorage.BR_Cast:
+  MC = the clean R6 version of the Light model (Neck + Left Shoulder motors were missing: rebuilt), whole class in his
+  Shirt 105502918876731 + Pants 123719032544220, girls' skirts 7152900178 / 6929138450, bleached hair for Ryo
+  14610424896 + friends 15519715774 / 16103497571, Hana's pink hair tie on her right wrist. Shot base
+  `studio/build_shots.py` (Well plumbing like Star Gap, lighting-reference fixes built in); gate stills `studio/gate_shots.lua`.
+- Studio is shared with the shot-cookbook chat: two recorders at once overwrite ServerStorage.Shots (my first stills
+  came out with its village frames). Record only when no python recorder runs (scratchpad rec_when_free.sh).
