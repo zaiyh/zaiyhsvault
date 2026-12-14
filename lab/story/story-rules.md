@@ -1,3 +1,5 @@
+> OLDER RULES (background only). zaiyh 2026-12-14: the newest rules win. The current merged list is `skills/script-rewrite/SKILL.md`; where this file disagrees, the skill wins.
+
 # Story rules: mystery, twist and retention
 
 zaiyh set these rules on 2026-12-08, and they apply to every new story. Earlier videos read as a premise explained: an unusual concept, how it works, examples, a small problem, then solved. They felt "too straightforward, predictable, and pleasant". The direction from now on is **mystery-driven stories with dark comedy, unexpected consequences, and endings that recontextualize the whole story.**

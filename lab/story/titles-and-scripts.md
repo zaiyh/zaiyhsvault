@@ -1,3 +1,5 @@
+> OLDER RULES (background only). zaiyh 2026-12-14: the newest rules win. The current merged list is `skills/script-rewrite/SKILL.md`; where this file disagrees, the skill wins.
+
 # Titles and scripts
 
 Titles and scripts must match the user's 10 sample videos in shape and quality while being new. The analysis of

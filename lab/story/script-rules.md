@@ -1,3 +1,5 @@
+> OLDER RULES (background only). zaiyh 2026-12-14: the newest rules win. The current merged list is `skills/script-rewrite/SKILL.md`; where this file disagrees, the skill wins.
+
 # Script, pacing and caption rules
 
 Shot, caption and sound numbers were measured on the reference short (the first 61 s of sample 1: 188 words, 37 shots).
