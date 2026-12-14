@@ -28,6 +28,14 @@ One row per shot:
 - Cut on words: a line of 2+ s becomes 2-3 angles or a jump-cut push. Crowds packed tight and moving.
 - Turn actors to face into the room, not into a wall, so the lens has space.
 
+## Pacing (measured, `lab/old-souls-pacing.md`; zaiyh 2026-12-14: V3's cuts were too quick, a slideshow at the start)
+- [ ] Shots grouped by sentence: same place/subject inside a sentence, a new place only at a sentence end
+- [ ] Cuts on word starts
+- [ ] Shots 0.8-2.0 s (our 205 wpm: ~1.2-1.4 s typical); under 0.6 s only as a jump-cut burst on one subject, 3 at most
+- [ ] Hook: 0-3 s is ONE sentence in ONE place, camera moving and motion/VFX from frame 0; 3-10 s slows to 1.2-2.3 s, one shot per clause
+- [ ] Holds of 2-2.8 s on the 6-10 story-turning lines; last third median ~1.0-1.3 s, only the final 2-3 lines hold long
+- [ ] 10 fps sheet of our first 3.4 s beside his, sent to zaiyh before recording
+
 ## Count it on paper (fix the mix here, not after recording)
 - [ ] Median shot <= 1.3 s, none over 3 s
 - [ ] An action in every shot
