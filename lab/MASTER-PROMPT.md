@@ -89,6 +89,8 @@ the video's Shots.lua.
 - Honest numbers and ETAs. If a check failed or a number was wrong, say so plainly.
 - Render on his PC only. Never launch Studio from the Start menu (it runs the installer and closes the open place).
 - Commit and push every script, rule or note change, and save it in Graphify with `remember`.
+- Before adding a rule (zaiyh 2026-12-14): read the stages it touches, check it against the existing rules and the time
+  budget, tell zaiyh in one line if it's better or worse, and save only the version that helps.
 
 ## 5b. Time budget: set per video by its length (zaiyh 2026-12-14: "1-2 days isn't gonna work"; "it just depends on per video time")
 Pick the column for the length his script times to (words / 205 wpm). Between lengths, scale between the columns.
