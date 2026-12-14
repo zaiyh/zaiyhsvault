@@ -124,12 +124,12 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `group_laugh_mock` | 2.5 s | single event | Crowd laugh.wav. back-row: the class laughing at him; Hana's laugh on top |
 | `classroom_chatter` | 24.6 s | background layer (give it `dur`) | People talking (Adults & Children), Breviceps. back-row: full classroom murmur, far under (-18) |
 | `paper_rip` | 2.0 s | single event | Paper Tear.wav, Marissrar. back-row: "Rip." Hana tearing the letter |
-| `papers_throw` | 2.5 s | single event | crumbling Paper.mp3, Bash360. back-row: homework ripped and thrown in the air (crumple, not a flutter) |
+| `papers_throw` | 3.4 s | single event | Papers Tossed into Air; falling 1.wav, RossBell. back-row: homework ripped and thrown in the air like snow |
 | `locker_slam` | 1.5 s | single event | Casillero.wav, JDax88. back-row: "Bang." Ryo slamming him into the lockers |
 | `marker_write` | 2.73 s | single event | scribble.mp3, indigosierra. back-row: words written on his desk |
 | `chalk_board` | 15.7 s | background layer (give it `dur`) | writing_charcoal_board.wav, rui_aires. back-row: the teacher writing on the board, ignoring it |
-| `school_chime` | 1.6 s | single event | School Bell Tone 2, MysteryPancake. back-row: class start / after school |
-| `book_thud` | 1.2 s | single event | take book.ogg, Kneeling. back-row: "Thud." the notebook landing (check it reads as a drop) |
+| `school_chime` | 5.0 s | single event | 4-tone chime WESTMINSTER, mpaol2023. back-row: the Japanese school chime (class start / after school) |
+| `book_thud` | 0.37 s | single event | book hits floor.wav, buzbe20. back-row: "Thud." the notebook landing under the tree |
 | `page_turn` | 0.7 s | single event | turnPage.mp3, partheeban. back-row: opening the notebook to the first page |
 | `footsteps_hall` | 12.5 s | background layer (give it `dur`) | Japan_Matsudo_Hotel_Stairwell_Footsteps.wav, RutgerMuller. back-row: walking down to the schoolyard |
 | `dark_drone` | 30.0 s | background layer (give it `dur`) | spacedrone3.wav, Elektrocell. back-row: the low hum under the notebook ending |

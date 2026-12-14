@@ -1,0 +1,5 @@
+[
+ {"name": "papers_throw", "query": "paper sheets falling flutter", "kind": "oneshot", "min": 0.5, "max": 10},
+ {"name": "book_thud", "query": "dropping a book", "kind": "oneshot", "min": 0.2, "max": 6},
+ {"name": "school_chime", "query": "westminster chimes", "kind": "oneshot", "min": 4, "max": 40}
+]

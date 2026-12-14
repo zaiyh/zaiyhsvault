@@ -1214,26 +1214,26 @@
   "check": "loudness spread 4.4 dB"
  },
  "school_chime": {
-  "title": "School Bell Tone 2",
-  "creator": "MysteryPancake",
+  "title": "4-tone chime WESTMINSTER",
+  "creator": "mpaol2023",
   "licence": "CC0 1.0 (public domain)",
-  "page": "https://freesound.org/people/MysteryPancake/sounds/592560",
+  "page": "https://freesound.org/people/mpaol2023/sounds/370178",
   "source": "freesound",
-  "query": "school bell chime",
+  "query": "picked by title (back-row)",
   "kind": "oneshot",
-  "seconds": 1.59,
-  "check": "event stands 57 dB above the quiet parts, at 2.59 s"
+  "seconds": 5.0,
+  "check": "picked by name; whole"
  },
  "book_thud": {
-  "title": "take book.ogg",
-  "creator": "Kneeling",
+  "title": "book hits floor.wav",
+  "creator": "buzbe20",
   "licence": "CC0 1.0 (public domain)",
-  "page": "https://freesound.org/people/Kneeling/sounds/643872",
+  "page": "https://freesound.org/people/buzbe20/sounds/389757",
   "source": "freesound",
-  "query": "book drop thud",
+  "query": "picked by title (back-row)",
   "kind": "oneshot",
-  "seconds": 1.2,
-  "check": "event stands 63 dB above the quiet parts, at 2.15 s"
+  "seconds": 0.37,
+  "check": "picked by name; event"
  },
  "page_turn": {
   "title": "turnPage.mp3",
@@ -1291,14 +1291,14 @@
   "check": "loudness spread 1.7 dB"
  },
  "papers_throw": {
-  "title": "crumbling Paper.mp3",
-  "creator": "Bash360",
+  "title": "Papers Tossed into Air; falling 1.wav",
+  "creator": "RossBell",
   "licence": "CC0 1.0 (public domain)",
-  "page": "https://freesound.org/people/Bash360/sounds/214854",
+  "page": "https://freesound.org/people/RossBell/sounds/389437",
   "source": "freesound",
-  "query": "paper rustle",
+  "query": "picked by title (back-row)",
   "kind": "oneshot",
-  "seconds": 2.5,
-  "check": "event stands 37 dB above the quiet parts, at 0.09 s"
+  "seconds": 3.44,
+  "check": "picked by name; whole"
  }
 }
