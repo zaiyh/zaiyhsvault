@@ -2,12 +2,14 @@
 MASTER-PROMPT section to re-read now. (zaiyh 2026-12-14: rules were written down but drifted mid-session.)
 The live video = the projects/<video>/gates.json changed most recently. Stdout becomes session context."""
 import glob, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
+from checklog import missing
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
 GATES = [
     ("script_yes", "zaiyh approved the script (N words = M:SS)", "lab/stages/1-story-script.md"),
     ("voice_yes", "zaiyh approved the timed voice", "lab/stages/2-voice.md"),
-    ("look_gate", "tune_check + look_check PASS on every set's stills", "lab/stages/3-sets-look.md + 4-cast-animation.md"),
+    ("look_gate", "tune_check + look_check PASS (ticked by the checks themselves, from checks.json)", "lab/stages/3-sets-look.md + 4-cast-animation.md"),
     ("plan_yes", "zaiyh approved the shot plan (table: who does what, camera, reference clip, what must not change)", "lab/stages/5-shot-plan.md"),
     ("v1_yes", "zaiyh said yes to the V1 first-scene clip", "lab/stages/6-v1-first-scene.md"),
     ("storyboard_sent", "storyboard + shot list sent to zaiyh", "lab/stages/7-checks-v2.md"),
@@ -35,10 +37,15 @@ def brief(root):
     lines = [f"LIVE VIDEO: {video} (projects/{video}/gates.json)"]
     nxt = None
     for k, what, sec in GATES:
-        ok = done(g, k)
+        ok = not missing(video, ["tune_check", "look_check"], root, fresh=False) if k == "look_gate" else done(g, k)
         lines.append(f"  [{'x' if ok else ' '}] {k}: {what}")
         if not ok and nxt is None:
             nxt = (k, sec)
+    try:
+        ck = json.load(open(os.path.join(root, "projects", video, "checks.json"), encoding="utf-8-sig"))
+        lines.append("CHECKS (written by the scripts): " + ", ".join(f"{c} {e['result']} {e['at']}" for c, e in ck.items()))
+    except (OSError, ValueError):
+        lines.append("CHECKS: none recorded yet (projects/<video>/checks.json is written only by the check scripts).")
     if nxt:
         lines.append(f"NEXT GATE: {nxt[0]}. Before any work, read lab/MASTER-PROMPT.md (the map) and {nxt[1]}, "
                      "and post its checklist to zaiyh. Before sending anything: lab/stages/send-check.md. "
@@ -56,7 +63,7 @@ def _selfcheck():
     import tempfile, time
     d = tempfile.mkdtemp()
     assert "No video" in brief(d)
-    for v, g in (("old", {}), ("new", {"script_yes": "ok", "voice_yes": "ok"})):
+    for v, g in (("old", {}), ("new", {"script_yes": "ok", "voice_yes": "ok", "look_gate": "I say so"})):
         os.makedirs(os.path.join(d, "projects", v)); json.dump(g, open(os.path.join(d, "projects", v, "gates.json"), "w"))
         time.sleep(0.05)
     out = brief(d)

@@ -4,6 +4,7 @@ Bands (lab/MASTER-PROMPT.md, measured on The Well 2026-12-13): sharpness, detail
 (median ratio), black% within 3 points, blown whites (pixels with min RGB >= 235) median <= 1% and no frame over 8%.
 Prints one line per measure and PASS/FAIL; exit code 1 on any FAIL. Look at images only for what fails."""
 import argparse, glob, os, sys
+import checklog  # the check ticks its own box in projects/<video>/checks.json
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from look_metrics import prep, metrics
@@ -33,6 +34,7 @@ def main():
     good = hm <= 1 and not worst; ok &= good
     print(f"blown white median {hm:.2f}% (Old Souls 0.1-0.5%)  over 8%: {worst or 'none'}   {'PASS' if good else 'FAIL'}")
     print("RESULT:", "PASS" if ok else "FAIL")
+    checklog.record("look_check", ok, f"blown {hm:.2f}%", " ".join(sys.argv[1:]))
     sys.exit(0 if ok else 1)
 
 if __name__ == "__main__":

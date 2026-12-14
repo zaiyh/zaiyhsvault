@@ -7,6 +7,7 @@ import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from look_deep import stills, load, table
 from look_metrics import prep, metrics
+import checklog  # the check ticks its own box in projects/<video>/checks.json
 
 # measure: (low, high)  -- the 1080p videos' own range, a little widened
 T = {"crushed (maxRGB<=0.05) %": (5.5, 8.5), "warmth R-B": (0.08, 0.15), "luma p50": (0.25, 0.48),
@@ -27,4 +28,5 @@ if __name__ == "__main__":
     for k in ("sharpness", "detail"):
         r = np.median([x[k] for x in F]) / np.median([x[k] for x in R]); ok = 0.85 <= r <= 1.15; bad += not ok
         print(f"{k:40s} {r:8.2f}x  target 0.85-1.15x   {'PASS' if ok else 'FAIL'}")
-    print("RESULT:", "PASS" if not bad else f"FAIL ({bad})"); sys.exit(1 if bad else 0)
+    print("RESULT:", "PASS" if not bad else f"FAIL ({bad})")
+    checklog.record("tune_check", not bad, f"{bad} targets failed", " ".join(sys.argv[1:])); sys.exit(1 if bad else 0)

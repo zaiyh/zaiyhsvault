@@ -1,14 +1,17 @@
-"""PreToolUse hook: no studio_rec.py recording runs before the MASTER-PROMPT gates for it are done.
-(zaiyh 2026-12-14: Star Gap V2 was recorded at full quality before the storyboard was sent or reviewed.)
+"""PreToolUse hook: no studio_rec.py recording runs before its stage allows it (zaiyh 2026-12-14: Star Gap V2 was
+recorded at full quality before the storyboard was sent; then "take the pen away": results come from the checks).
 
-The gates live in projects/<video>/gates.json (the video = the folder of the Shots.lua being recorded):
-  {"storyboard_sent": "<when/what>", "reviewer_run": "<when/verdict>", "v2_yes": "<zaiyh's words>"}
-A gate is done when its value is a non-empty string. Rules:
+zaiyh's yeses live in projects/<video>/gates.json; check results in projects/<video>/checks.json (written only by the
+check scripts, see scripts/roblox/checklog.py). The video = the projects/<video>/ folder of the Shots.lua recorded.
   - test stills (--frames, --sheet, --push-only) always run
-  - any other run (a draft or a clip) needs storyboard_sent and reviewer_run
-  - a full-quality --tiles run longer than 450 frames (15 s) also needs v2_yes
+  - a short run (<= 450 frames: the V1 first scene, a test clip) needs plan_yes, and fresh PASSes of overlap_check
+    and tech_check (newer than Shots.lua)
+  - a longer run (the V2 draft) also needs v1_yes, storyboard_sent and reviewer_run
+  - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes
 Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
+from checklog import missing
 
 
 def decide(cmd, root):
@@ -20,34 +23,42 @@ def decide(cmd, root):
     if not m:
         return "studio_rec.py: can't tell which video this records (no projects/<video>/ path in the command)."
     video = m.group(1)
-    gp = os.path.join(root, "projects", video, "gates.json")
     try:
-        g = json.load(open(gp, encoding="utf-8-sig"))
+        g = json.load(open(os.path.join(root, "projects", video, "gates.json"), encoding="utf-8-sig"))
     except (OSError, ValueError):
         g = {}
     ok = lambda k: isinstance(g.get(k), str) and g[k].strip() != ""
-    miss = [k for k in ("storyboard_sent", "reviewer_run") if not ok(k)]
-    if miss:
-        return (f"Recording blocked: MASTER-PROMPT Stage 6 not done for {video} ({', '.join(miss)} missing in "
-                f"projects/{video}/gates.json). Send zaiyh the storyboard and run the reviewer first.")
-    if "--tiles" in cmd and not ok("v2_yes"):
-        a = re.search(r"--from\s+(\d+)", cmd); b = re.search(r"--to\s+(\d+)", cmd)
-        if not (b and int(b.group(1)) - (int(a.group(1)) if a else 0) <= 450):
-            return (f"Full-quality (--tiles) recording blocked for {video}: no v2_yes in gates.json. "
-                    "MASTER-PROMPT: 'the final recording starts only after his yes'. Record the V2 draft without --tiles.")
+    a = re.search(r"--from\s+(\d+)", cmd); b = re.search(r"--to\s+(\d+)", cmd)
+    short = bool(b) and int(b.group(1)) - (int(a.group(1)) if a else 0) <= 450
+    need = ["plan_yes"] + ([] if short else ["v1_yes", "storyboard_sent", "reviewer_run"])
+    if "--tiles" in cmd and not short:
+        need.append("v2_yes")
+    gone = [k for k in need if not ok(k)]
+    if gone:
+        return (f"Recording blocked for {video}: zaiyh's {', '.join(gone)} missing in projects/{video}/gates.json. "
+                "See lab/MASTER-PROMPT.md section 3 for the stage order.")
+    bad = missing(video, ["overlap_check", "tech_check"], root)
+    if bad:
+        return (f"Recording blocked for {video}: checks not passed: {'; '.join(bad)}. Run them (lab/stages/send-check.md); "
+                "they record their own results.")
     return None
 
 
 def _selfcheck():
-    import tempfile
+    import tempfile, time
     d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "projects", "v", "studio"))
     c = "python scripts/roblox/studio_rec.py projects/v/studio/Shots.lua out"
-    assert decide("git status", d) is None
-    assert decide(c + " --frames 1,2", d) is None
-    assert "Stage 6" in decide(c, d)
-    json.dump({"storyboard_sent": "x", "reviewer_run": "y"}, open(os.path.join(d, "projects", "v", "gates.json"), "w"))
-    assert decide(c, d) is None
-    assert "v2_yes" in decide(c + " --tiles --from 0", d)
+    gp, cp = os.path.join(d, "projects", "v", "gates.json"), os.path.join(d, "projects", "v", "checks.json")
+    assert decide("git status", d) is None and decide(c + " --frames 1,2", d) is None
+    assert "plan_yes" in decide(c + " --to 300", d)
+    json.dump({"plan_yes": "x"}, open(gp, "w"))
+    assert "never run" in decide(c + " --to 300", d)
+    P = {"result": "PASS", "unix": time.time() + 5}
+    json.dump({"overlap_check": P, "tech_check": P}, open(cp, "w"))
+    assert decide(c + " --to 300", d) is None
+    assert "v1_yes" in decide(c, d)
+    json.dump({"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x", "reviewer_run": "x"}, open(gp, "w"))
+    assert decide(c, d) is None and "v2_yes" in decide(c + " --tiles", d)
     assert decide(c + " --tiles --from 0 --to 300", d) is None
 
 
@@ -56,8 +67,7 @@ if __name__ == "__main__":
         _selfcheck(); print("ok"); sys.exit(0)
     data = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))   # PowerShell pipes add a BOM
     cmd = (data.get("tool_input") or {}).get("command", "")
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-    why = decide(cmd, root)
+    why = decide(cmd, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
     if why:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
                                                  "permissionDecisionReason": why}}))

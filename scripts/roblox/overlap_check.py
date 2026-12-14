@@ -3,6 +3,7 @@ actor or inside a solid set part (walls, furniture, the well), ranked by how clo
 zaiyh 2026-12-13: "check for characters passing through each other and running through objects ... make everything right".
 usage: python scripts/roblox/overlap_check.py <Shots.lua> [--step 6] [--from F] [--to F]   (pushes Shots first)"""
 import argparse, os, sys
+import checklog  # the check ticks its own box in projects/<video>/checks.json
 sys.path.insert(0, os.path.dirname(__file__))
 from studio_mcp import Studio
 from studio_rec import push
@@ -118,7 +119,11 @@ def main():
     for (code, actor, hit), e in items:
         sev = "FIX " if e["vis"] and e["dist"] < 25 else ("far " if e["vis"] else "off ")
         print(f"{sev}{code:4} {actor:7} in {hit:24} {','.join(sorted(e['parts'])):28} frames {e['frames'][0]}-{e['frames'][-1]} (x{len(e['frames'])}) dist {e['dist']:.0f} depth {e['dp']}/27")
-    print(f"{sum(1 for _, e in items if e['vis'] and e['dist'] < 25)} to fix in view, {len(items)} total")
+    nfix = sum(1 for _, e in items if e['vis'] and e['dist'] < 25); nlens = sum(1 for (c, k) in la if k != 'no face in view')
+    print(f"{nfix} to fix in view, {len(items)} total")
+    ok = nfix == 0 and nlens == 0; print("RESULT:", "PASS" if ok else "FAIL")
+    if not (a.f0 or a.f1): checklog.record("overlap_check", ok, f"{nlens} LENS shots, {nfix} to fix", a.shots)   # whole timeline only
+    sys.exit(0 if ok else 1)
 
 if __name__ == "__main__":
     main()

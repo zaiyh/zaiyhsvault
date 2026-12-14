@@ -1,15 +1,20 @@
-"""PreToolUse hook on SendUserFile: no video reaches zaiyh until its SEND CHECK is written down.
-(MASTER-PROMPT: "Never send a known fault." Before this, the check was a memory, and videos went out unchecked.)
+"""PreToolUse hook on SendUserFile: no video reaches zaiyh until it has passed (MASTER-PROMPT: "Never send a known fault").
 
-A video (.mp4/.mov/.webm) may be sent only when some projects/<video>/gates.json has
-  "sent": {"<file name>": "video_check PASS, look_check PASS, overlap 0 LENS, sheets read, ..."}
-with a non-empty note for that exact file name. Stills and documents pass freely."""
+For a video file (.mp4/.mov/.webm), the video it belongs to (a projects/<v> or renders/<v> folder in its path, else the
+live video) needs:
+  1. fresh PASSes, written by the checks themselves into projects/<v>/checks.json: look_check, video_check,
+     overlap_check, tech_check, shot_mix (fresh = newer than Shots.lua);
+  2. the eyes half of the send check written down: gates.json "sent": {"<file name>": "<what I looked at>"}.
+Stills and documents pass freely."""
 import glob, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
+from checklog import missing, video_for
 
 VIDEO = (".mp4", ".mov", ".webm")
+NEED = ["look_check", "video_check", "overlap_check", "tech_check", "shot_mix"]
 
 
-def checked_names(root):
+def eyes_noted(root):
     names = set()
     for gp in glob.glob(os.path.join(root, "projects", "*", "gates.json")):
         try:
@@ -21,26 +26,33 @@ def checked_names(root):
 
 
 def decide(files, root):
-    vids = [os.path.basename(f) for f in files if f.lower().endswith(VIDEO)]
+    vids = [f for f in files if f.lower().endswith(VIDEO)]
     if not vids:
         return None
-    ok = checked_names(root)
-    miss = [v for v in vids if v not in ok]
-    if miss:
-        return ("Send blocked: no SEND CHECK recorded for " + ", ".join(miss) + ". Run video_check / look_check / "
-                "overlap_check and lab/stages/send-check.md, then add the results under "
-                '"sent": {"<file name>": "<what passed>"} in projects/<video>/gates.json. Never send a known fault.')
+    why, noted = [], eyes_noted(root)
+    for f in vids:
+        v = video_for(f, root)
+        bad = missing(v, NEED, root) if v else ["no video folder with a gates.json"]
+        if bad:
+            why.append(f"{os.path.basename(f)} ({v}): checks not passed: " + "; ".join(bad))
+        if os.path.basename(f) not in noted:
+            why.append(f"{os.path.basename(f)}: the eyes half of lab/stages/send-check.md isn't written down "
+                       '(gates.json "sent": {"<file name>": "<what I looked at>"})')
+    if why:
+        return "Send blocked. " + " | ".join(why) + ". Never send a known fault."
     return None
 
 
 def _selfcheck():
-    import tempfile
+    import tempfile, time
     d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "projects", "v"))
+    json.dump({}, open(os.path.join(d, "projects", "v", "gates.json"), "w"))
     assert decide(["a.png"], d) is None
-    assert "a.mp4" in decide(["out/a.mp4"], d)
-    json.dump({"sent": {"a.mp4": "video_check PASS"}}, open(os.path.join(d, "projects", "v", "gates.json"), "w"))
-    assert decide(["C:/x/out/a.mp4"], d) is None
-    assert "b.mp4" in decide(["a.mp4", "b.mp4"], d)
+    r = decide(["renders/v/a.mp4"], d); assert "never run" in r and "eyes" in r, r
+    json.dump({k: {"result": "PASS", "unix": time.time()} for k in NEED}, open(os.path.join(d, "projects", "v", "checks.json"), "w"))
+    assert "eyes" in decide(["renders/v/a.mp4"], d)
+    json.dump({"sent": {"a.mp4": "sheets read"}}, open(os.path.join(d, "projects", "v", "gates.json"), "w"))
+    assert decide(["C:/x/renders/v/a.mp4"], d) is None
 
 
 if __name__ == "__main__":

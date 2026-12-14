@@ -9,6 +9,7 @@ Sizes from that share (R6 ~5.4 studs; OSCam: full 0.63, waist 1.5, close 2.45):
 FAIL when: wide < 20%, full+wide < 45%, close > 12%, or any shot is a size larger (closer) than its paper size.
 """
 import re, sys
+import checklog  # the check ticks its own box in projects/<video>/checks.json
 
 ORDER = "WFMC"   # wider to closer; I sits apart
 
@@ -36,6 +37,7 @@ def main(md, mix, *code):
     ok = pc["W"] >= 20 and pc["W"] + pc["F"] >= 45 and pc["C"] <= 12 and not closer
     print(f"CLOSER THAN PAPER: {len(closer)}"); [print("  " + r) for r in closer]
     print("RESULT", "PASS" if ok else "FAIL")
+    checklog.record("shot_mix", ok, f"W{pc['W']} F{pc['F']} M{pc['M']} C{pc['C']} I{pc['I']}, {len(closer)} closer", md)
     return 0 if ok else 1
 
 

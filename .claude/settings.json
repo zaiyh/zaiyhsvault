@@ -26,6 +26,17 @@
         ]
       },
       {
+        "matcher": "PowerShell|Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$env:CLAUDE_PROJECT_DIR/scripts/hooks/guard.py\"",
+            "shell": "powershell",
+            "timeout": 15
+          }
+        ]
+      },
+      {
         "matcher": "SendUserFile",
         "hooks": [
           {

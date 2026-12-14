@@ -58,12 +58,18 @@ Each stage ends with a gate in `projects/<video>/gates.json`. Fill a gate only w
 Before sending ANY still, sheet or clip: run `stages/send-check.md`. Never send a known fault.
 
 ## 4. The hooks (they run whether I remember or not)
-- **Session brief** (`scripts/hooks/session_brief.py`): at every chat start and after compaction, it prints the live
-  video's gates and which stage file to read next.
-- **Recording gate** (`rec_gate.py`): studio_rec is blocked until `storyboard_sent` + `reviewer_run`; a full-quality
-  `--tiles` run over 15 s is blocked until `v2_yes`.
-- **Send gate** (`send_gate.py`): a video file can't be sent until `gates.json` → `"sent"` has that file name and what passed.
-- New video: create `projects/<video>/gates.json` first, with every gate key as `""` and `"sent": {}`.
+Two files per video. `gates.json` holds zaiyh's yeses (his words). `checks.json` holds the check results, and ONLY the
+check scripts write it (look_check, tune_check, video_check, overlap_check, shot_mix, tech_check via run_luau).
+I can't tick a check's box: the guard blocks me from writing that file. A result is "fresh" when it is newer than
+the video's Shots.lua.
+- **Session brief** (`scripts/hooks/session_brief.py`): at every chat start and after compaction, prints the live
+  video's gates, its check results, and which stage file to read next. `look_gate` opens only from the checks.
+- **Guard** (`guard.py`): blocks any write to `checks.json`; blocks shot/camera code (`*shots*.lua`) before `plan_yes`.
+- **Recording gate** (`rec_gate.py`): any studio_rec clip needs `plan_yes` + fresh overlap_check and tech_check PASSes;
+  over 15 s also needs `v1_yes`, `storyboard_sent`, `reviewer_run`; a full-quality `--tiles` run over 15 s needs `v2_yes`.
+- **Send gate** (`send_gate.py`): a video file needs fresh PASSes of look_check, video_check, overlap_check, tech_check
+  and shot_mix, plus the eyes half of the send check written in `gates.json` → `"sent": {"<file name>": "..."}`.
+- New video: create `projects/<video>/gates.json` first (see `stages/0-start.md`).
 
 ## 5. How to work with zaiyh
 - Do the work; don't over-ask. Ask only for real choices (titles, a look, a reference) and anything unclear.

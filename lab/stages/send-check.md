@@ -1,8 +1,9 @@
 # Send check
 
 Run on every still, sheet and clip before it goes to zaiyh. If any box fails, fix it first. Never send a known fault.
-For a video: write what passed into `projects/<video>/gates.json` -> `"sent": {"<file name>": "..."}`
-(the send hook blocks the file until it's there).
+The number checks record their own results in `projects/<video>/checks.json`; the send hook blocks a video until
+they're all fresh PASSes. The eyes half is mine: write what I looked at into `gates.json` ->
+`"sent": {"<file name>": "..."}` (the send hook also needs that).
 
 ## Numbers (scripts; run them with the vault's Python: `.venv\Scripts\python.exe`)
 - [ ] tech_check PASS (`run_luau.py scripts/roblox/tech_check.luau 600`): every actor R6 with its 6 joints connected,

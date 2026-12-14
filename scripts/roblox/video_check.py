@@ -7,6 +7,7 @@ Bands (Old Souls, measured 2026-12-13 on 60 s of it): frozen frames <= 2%; no po
 median motion inside shots >= 70% of Old Souls; median shot <= 1.3 s; running time <= 180 s; no frame over 8% blown white.
 Prints PASS/FAIL per line and the worst shots; exit 1 on any FAIL."""
 import argparse, glob, os, re, subprocess, sys
+import checklog  # the check ticks its own box in projects/<video>/checks.json
 import numpy as np
 from PIL import Image
 
@@ -64,7 +65,8 @@ def main():
         m = d[f + 1:e]; m = m[m < 25]
         if len(m) and np.median(m) < 0.5 * OS_MOTION: still.append(c)
     if still: print(f"  near-static shots ({len(still)}):", " ".join(still[:40]))
-    print("RESULT:", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    print("RESULT:", "PASS" if ok else "FAIL")
+    checklog.record("video_check", ok, "", " ".join(sys.argv[1:])); sys.exit(0 if ok else 1)
 
 if __name__ == "__main__":
     main()
