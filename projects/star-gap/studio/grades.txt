@@ -1,0 +1,2 @@
+﻿# Star Gap set grades: REC_* env for studio_rec.py, passed the set gate 14/14 (2026-12-13)
+under: REC_GAIN=1.158 REC_COOL=0.056 REC_LIFT=0.23 REC_BP=0.012 REC_GAMMA=0.426 REC_GBP=0.044 REC_GMID=1.250 REC_GWARM=0.052 REC_GSAT=0.10 REC_GSOFT=0.81
