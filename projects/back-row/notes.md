@@ -15,4 +15,7 @@ Decisions (zaiyh, 2026-12-14):
 - Light Yagami candidates (free, Creator Store, found 2026-12-14; compare in a back-row place, NOT Star Gap's):
   10285660004 (spewbikles, clothes by Natuzakiz), 121668746979782 (L3ap's Lab), 95579583589621 (XandersUltimate),
   4836343631 (lagotholis). Paid one skipped: 124363504556832 ($2.99). Must be R6 like the rest of the cast.
+- zaiyh 2026-12-14 picked #2 (121668746979782, L3ap's Lab): "2 you should be able to alter the face and all".
+  Remove its apple + logo-lettered notebook; keep its face/hair; adjust as needed. Outfit: class uniform by default
+  (asked; suit if he says so). Check rig type on insert (R6 needed); if R15, carry its head/hair/face onto an R6.
 - Order: Star Gap keeps Studio; back-row's Studio work starts once Star Gap's heavy recordings are done.
