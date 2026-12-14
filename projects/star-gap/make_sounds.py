@@ -4,6 +4,9 @@ Writes projects/star-gap/sounds.json. usage: python projects/star-gap/make_sound
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 start = {c: int(f) / 30 for c, f in (l.split() for l in open(sys.argv[1], encoding="utf-8-sig") if l.strip())}
+# V3b joined shots: a cue on a removed shot stays at its V3 time (on its word); A2/A3 now play inside the one-take A1
+v3 = {c: int(f) / 30 for c, f in (l.split() for l in open("projects/star-gap/sg_starts_v3.txt", encoding="utf-8-sig") if l.strip())}
+start = {**v3, **start, "A2": 0.65, "A3": 1.0}
 # shot, offset s, sound, gain dB, [dur for layers]
 CUES = [
     ("A1", 0.0, "night_market", -32, 17.0),   # Upper Town party murmur under the opening
