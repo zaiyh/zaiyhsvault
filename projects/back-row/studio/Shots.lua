@@ -1003,7 +1003,8 @@ local function classFull(t, skip)
     end
   end end
 end
-local function still(cfP, cfL, vfov) return function() return CFrame.lookAt(cfP, cfL), vfov or 44, (cfL - cfP).Magnitude end end
+-- focus: distance to the nearest person (the face fill sits 5 studs short of it, lighting the people, not the ceiling)
+local function still(cfP, cfL, vfov, focus) return function() return CFrame.lookAt(cfP, cfL), vfov or 44, focus or math.min(8, (cfL - cfP).Magnitude) end end
 
 ---------------------------------------------------------------- shots
 local S = {}
@@ -1016,35 +1017,35 @@ local function ct(x, y, z) return V(16000 + x, y, z) end
 shot(0 * F, F, "G1", "class", function(t)
   classFull(t, { ["1,6"] = true }); seatAt(rig("MC"), 1, 6, t)
   put(rig("Teacher"), 16000, -13.2, 16000, 10, { y = 0.6 }); clip(rig("Teacher"), "breathing_idle", t)
-  return still(ct(8.8, 5.2, 16.5), ct(-3, 3.2, -14), 46)()
+  return still(ct(8.8, 4.4, 16.2), ct(-3, 3.6, -14), 46, 7)()
 end)
 -- 2. MC at his window desk, low 3/4 from the front, the sakura through the window behind him
 shot(1 * F, F, "G2", "class", function(t)
-  classFull(t, { ["1,6"] = true }); seatAt(rig("MC"), 1, 6, t)
+  classFull(t, { ["1,6"] = true, ["1,5"] = true, ["2,4"] = true, ["2,5"] = true }); seatAt(rig("MC"), 1, 6, t)
   return still(ct(-8.8, 3.8, 5.9), ct(-11.2, 4.2, 13), 46)()
 end)
 -- 3. the teacher's view from the platform: rows of students, the back lockers and cork board
 shot(2 * F, F, "G3", "class", function(t)
   classFull(t, { ["1,6"] = true }); seatAt(rig("MC"), 1, 6, t)
-  return still(ct(3, 5.4, -15.5), ct(-3, 3.2, 10), 48)()
+  return still(ct(3, 4.4, -15.6), ct(-3, 3.6, 10), 48, 7)()
 end)
 -- 4. along the window wall: the window column of desks back to MC, the yard and sakura outside
 shot(3 * F, F, "G4", "class", function(t)
   classFull(t, { ["1,6"] = true }); seatAt(rig("MC"), 1, 6, t)
-  return still(ct(-14, 4.2, -12), ct(-11, 3.6, 12), 44)()
+  return still(ct(-14.2, 4.3, -13.5), ct(-11, 4, 12), 44, 7)()
 end)
 -- 5. Hana at the front door, the class behind (her pink hair tie on the wrist)
 shot(4 * F, F, "G5", "class", function(t)
   classFull(t, { ["1,6"] = true }); seatAt(rig("MC"), 1, 6, t)
   local h = rig("Hana"); put(h, 16013.6, -12.2, 16000, -6); clip(h, "breathing_idle", t)
-  return still(ct(4.4, 4.2, -6.5), ct(13.4, 4.4, -12), 42)()
+  return still(ct(8.6, 4.6, -10.7), ct(13.4, 4.4, -12.2), 46, 5)()
 end)
 -- 6. the delinquents' corner by the back door, the cold after-twist light (classcold)
 shot(5 * F, F, "G6", "classcold", function(t)
-  classFull(t, { ["1,6"] = true, ["5,6"] = true, ["6,6"] = true, ["6,5"] = true }); seatAt(rig("MC"), 1, 6, t)
+  classFull(t, { ["1,6"] = true, ["5,6"] = true, ["6,6"] = true, ["6,5"] = true, ["5,5"] = true, ["6,4"] = true }); seatAt(rig("MC"), 1, 6, t)
   seatAt(rig("Ryo"), 6, 6, t, -6); seatAt(rig("RyoA"), 5, 6, t, 6)
   local b = rig("RyoB"); put(b, 16013.2, 9, 16006, 12); clip(b, "breathing_idle", t)
-  return still(ct(4.4, 3.8, 3.5), ct(11, 4, 12.5), 44)()
+  return still(ct(8.8, 4.2, 5.85), ct(11, 4, 12.5), 46, 6.5)()
 end)
 -- ===== GENKAN (frames 6..11): school floor y -12, getabako rows x 15996 / 16000.6 / 16005.2 / 16009.8, z 46..62;
 -- MC's locker: row 2, aisle side (x 15999.67), z 54.0, y -7.07
@@ -1056,11 +1057,11 @@ local function genkanPeople(t)
 end
 shot(6 * F, F, "G7", "genkan", function(t)
   genkanPeople(t); local r = rig("MC"); put(r, 15998.2, 50, 15999.7, 50); clip(r, "breathing_idle", t)
-  return still(gk(16012, -6, 64.5), gk(15986, -8.5, 50), 46)()
+  return still(gk(16010.6, -7.6, 64.8), gk(15986, -8.5, 50), 46, 14)()
 end)
 shot(7 * F, F, "G8", "genkan", function(t)
   local r = rig("Ryo"); put(r, 15998.3, 54, 15999.7, 54); clip(r, "breathing_idle", t)
-  return still(gk(15998.3, -7.4, 60.8), gk(15999.2, -8, 53.5), 44)()
+  return still(gk(15998.3, -7.8, 60.2), gk(15999.2, -8, 53.5), 44, 6)()
 end)
 shot(8 * F, F, "G9", "genkan", function(t)
   genkanPeople(t); local h = rig("Hana"); put(h, 15992, 53, 15984, 53); clip(h, "breathing_idle", t)
@@ -1068,7 +1069,7 @@ shot(8 * F, F, "G9", "genkan", function(t)
 end)
 shot(9 * F, F, "G10", "genkan", function(t)
   genkanPeople(t)
-  return still(gk(15990.5, -10.6, 49.5), gk(15998, -9, 56), 46)()
+  return still(gk(15991.6, -10.6, 47.4), gk(15998, -9, 56), 46)()
 end)
 shot(10 * F, F, "G11", "genkan", function(t)
   local r = rig("MC"); put(r, 15998.2, 53.6, 15999.7, 53.6); clip(r, "breathing_idle", t)
@@ -1076,7 +1077,7 @@ shot(10 * F, F, "G11", "genkan", function(t)
 end)
 shot(11 * F, F, "G12", "genkan", function(t)
   genkanPeople(t)
-  return still(gk(16013, -6.8, 43.5), gk(15990, -9, 60), 48)()
+  return still(gk(15990, -7.6, 43.2), gk(16008, -8.6, 64), 48, 8)()
 end)
 -- ===== STAIRS (frames 12..17): landing x 15984..15988 top y -6 at the window; flight 2 (z -37.5..-31.5) rises +X
 -- from the landing to the 2F arrival; MC and Hana sit on its third step facing the window (-X)
@@ -1085,9 +1086,9 @@ local function sitStep(r, k, z, t)
   put(r, x + 0.3, z, x - 10, z, { y = top, dy = -1.5 * s }); clip(r, "breathing_idle", t); hips(r, 90); r:SetAttribute("QA_Air", true)
 end
 local function pair(t) sitStep(rig("MC"), 2, -33.2, t); sitStep(rig("Hana"), 2, -35.8, t) end
-for i, c in { { "stairs", gk(15985.5, -3.4, -33), gk(15991, -3.4, -34.5), 46 }, { "stairs", gk(15999, -2.5, -34.5), gk(15988, -4.4, -34.5), 44 },
-              { "stairs", gk(15985.4, -1.5, -44), gk(15992, -4, -34), 46 }, { "stairsset", gk(15985.5, -3.4, -33), gk(15991, -3.4, -34.5), 46 },
-              { "stairsset", gk(15999, -2.5, -34.5), gk(15988, -4.4, -34.5), 44 }, { "stairsset", gk(15985.4, -1.5, -44), gk(15992, -4, -34), 46 } } do
+for i, c in { { "stairs", gk(15985.4, -1.6, -33.4), gk(15990.2, -1.8, -34.5), 46 }, { "stairs", gk(15998, 2.6, -33.4), gk(15990, -2.6, -34.5), 44 },
+              { "stairs", gk(15985.2, -2.2, -37), gk(15991, -2.2, -34.5), 44 }, { "stairsset", gk(15985.4, -1.6, -33.4), gk(15990.2, -1.8, -34.5), 46 },
+              { "stairsset", gk(15998, 2.6, -33.4), gk(15990, -2.6, -34.5), 44 }, { "stairsset", gk(15985.2, -2.2, -37), gk(15991, -2.2, -34.5), 44 } } do
   shot((11 + i) * F, F, "G" .. (12 + i), c[1], function(t) pair(t); return still(c[2], c[3], c[4])() end)
 end
 -- ===== YARD (frames 18..23): yard ground y -12, building front x 15983, sakura trunk (15975, 9)
@@ -1104,14 +1105,14 @@ shot(19 * F, F, "G20", "yard", function(t)
 end)
 shot(20 * F, F, "G21", "yard", function(t)
   local r = rig("MC"); put(r, 15986, 12, 15975, 12, { y = 0 }); clip(r, "breathing_idle", t)
-  return still(gk(15955, -9, 20), gk(15984, 4, 12), 40)()
+  return still(gk(15979, 1, 40), gk(15985, 4.5, 12), 40, 28)()
 end)
 shot(21 * F, F, "G22", "yard", function(t)
   yardKids(t); return still(gk(15940, -8.5, -30), gk(15975, -6, 0), 46)()
 end)
 shot(22 * F, F, "G23", "yarddusk", function(t)
-  local r = rig("MC"); put(r, 15971, 5, 15983, 9); clip(r, "breathing_idle", t); head(r, 24)
-  return still(gk(15959, -9, -3), gk(15973, -7.5, 6), 46)()
+  local r = rig("MC"); put(r, 15968.5, 4, 15983, 9); clip(r, "breathing_idle", t); head(r, 24)
+  return still(gk(15958, -8.6, 0), gk(15971, -7.6, 5), 46, 9)()
 end)
 shot(23 * F, F, "G24", "yarddusk", function(t)
   return still(gk(15910, -8, -10), gk(15983, 2, 5), 46)()

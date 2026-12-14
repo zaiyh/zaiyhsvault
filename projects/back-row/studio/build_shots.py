@@ -73,7 +73,8 @@ local function classFull(t, skip)
     end
   end end
 end
-local function still(cfP, cfL, vfov) return function() return CFrame.lookAt(cfP, cfL), vfov or 44, (cfL - cfP).Magnitude end end
+-- focus: distance to the nearest person (the face fill sits 5 studs short of it, lighting the people, not the ceiling)
+local function still(cfP, cfL, vfov, focus) return function() return CFrame.lookAt(cfP, cfL), vfov or 44, focus or math.min(8, (cfL - cfP).Magnitude) end end
 '''
 kit = rd("library/test/build_kit_test.py")
 DRIVER = re.search(r"DRIVER = r'''(.*?)'''", kit, re.S).group(1)

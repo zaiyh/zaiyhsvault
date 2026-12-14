@@ -292,31 +292,70 @@ P(out, "Hills", V(40, 60, 400), CF(at(X0 - 300, 0, GY + 10)), C(110, 140, 100), 
 -- sakura: trunk + spreading branches + layered blossom clusters, petals drifting past the windows
 local sk = G("Sakura", out)
 local base = at(X0 - 9, 9, GY)
-cyl(sk, "Trunk", 2.6, 15, CF(base + V(0, 7.5, 0)) * CFrame.Angles(0, 0, rad(4)), C(84, 62, 52), M.Wood)
-local tips = {}
-for k = 0, 6 do
-  local a = rad(100 + k * 27); local len = rnd:NextNumber(8, 12)   -- spread away from the building (+X is the classroom wall)
-  local from = base + V(0, 13 + rnd:NextNumber(-1, 2), 0)
-  local dir = V(math.cos(a), rnd:NextNumber(0.35, 0.7), math.sin(a)).Unit
-  local to = from + dir * len
-  local b = P(sk, "Branch", V(0.9, 0.9, len), CFrame.lookAt((from + to) / 2, to), C(84, 62, 52), M.Wood)
-  tips[#tips + 1] = to
-end
-local pinks = { C(244, 184, 204), C(250, 206, 220), C(238, 164, 190), C(252, 222, 230) }
-for _, tp in tips do
-  for k = 1, 6 do
-    local s = rnd:NextNumber(4, 7)
-    local c = tp + V(rnd:NextNumber(-3, 3), rnd:NextNumber(-1.5, 2), rnd:NextNumber(-3, 3))
-    c = V(math.min(c.X, O.X + X0 - 2.6 - s / 2), c.Y, c.Z)   -- never through the window wall
-    P(sk, "Blossom", V(s, s * 0.8, s), CF(c), pinks[rnd:NextInteger(1, #pinks)], M.Fabric, Enum.PartType.Ball).CastShadow = true
+local bark, barkDark = C(92, 66, 56), C(66, 48, 42)
+-- an old tree: a thick tapered trunk that leans a little, then 5 main limbs that each fork twice; a dense, low, rounded
+-- crown of blossom clusters on every twig end (Old Souls trees are round blob crowns, not sticks with balls on top)
+local function limb(a, b, d0, d1, col)
+  local n = 3
+  for k = 0, n - 1 do
+    local p0, p1 = a:Lerp(b, k / n), a:Lerp(b, (k + 1) / n)
+    local d = d0 + (d1 - d0) * (k + 0.5) / n
+    P(sk, "Limb", V(d, d, (p1 - p0).Magnitude + d * 0.6), CFrame.lookAt((p0 + p1) / 2, p1), col or bark, M.Wood)
   end
 end
-local em = P(sk, "PetalSource", V(16, 1, 22), CF(base + V(4, 22, -2)), C(0, 0, 0)); em.Transparency = 1; em.CanQuery = false; em.CanCollide = false
+local top = base + V(-0.8, 9, 0.4)
+limb(base, top, 3.0, 2.2, barkDark)
+P(sk, "Roots", V(4.4, 1, 4.4), CF(base + V(0, 0.4, 0)), barkDark, M.Wood, Enum.PartType.Ball)
+local ends = {}
+for k = 0, 4 do
+  local a = rad(95 + k * 42 + rnd:NextNumber(-8, 8))   -- away from the building (+X is the classroom wall)
+  local dir = V(math.cos(a), rnd:NextNumber(0.45, 0.8), math.sin(a)).Unit
+  local m1 = top + dir * rnd:NextNumber(5, 7)
+  limb(top, m1, 1.6, 1.1)
+  for f = -1, 1, 2 do
+    local a2 = a + f * rad(rnd:NextNumber(20, 35))
+    local d2 = V(math.cos(a2), rnd:NextNumber(0.2, 0.6), math.sin(a2)).Unit
+    local m2 = m1 + d2 * rnd:NextNumber(4, 6)
+    limb(m1, m2, 1.0, 0.6)
+    ends[#ends + 1] = m2
+    local tw = m2 + V(math.cos(a2 + f * 0.5), 0.5, math.sin(a2 + f * 0.5)).Unit * 3
+    limb(m2, tw, 0.5, 0.3); ends[#ends + 1] = tw
+  end
+end
+local pinks = { C(244, 184, 204), C(250, 206, 220), C(236, 160, 188), C(252, 224, 232), C(240, 176, 200) }
+local function blossom(c, s)
+  c = V(math.min(c.X, O.X + X0 - 2.2 - s / 2), c.Y, c.Z)   -- never through the window wall
+  P(sk, "Blossom", V(s, s * 0.78, s), CF(c) * CFrame.Angles(0, rad(rnd:NextNumber(0, 90)), 0), pinks[rnd:NextInteger(1, #pinks)], M.Fabric, Enum.PartType.Ball)
+end
+for _, e in ends do for k = 1, 5 do blossom(e + V(rnd:NextNumber(-2.2, 2.2), rnd:NextNumber(-1, 1.6), rnd:NextNumber(-2.2, 2.2)), rnd:NextNumber(3, 5.5)) end end
+-- the crown body: an ellipsoid shell of clusters round the limbs so no sky shows through the middle
+local cc = top + V(-2, 5, 0)
+for k = 1, 60 do
+  local u, v = rnd:NextNumber(0, 2 * math.pi), rnd:NextNumber(-0.35, 1)
+  local r = math.sqrt(1 - v * v)
+  blossom(cc + V(math.cos(u) * r * 10, v * 5.5, math.sin(u) * r * 10), rnd:NextNumber(3.5, 6))
+end
+-- a few low hanging clusters and fallen petals on the ground
+for k = 1, 8 do blossom(cc + V(rnd:NextNumber(-9, 6), rnd:NextNumber(-6.5, -4), rnd:NextNumber(-9, 9)), rnd:NextNumber(2, 3.2)) end
+for k = 1, 40 do
+  local a, r = rnd:NextNumber(0, 2 * math.pi), rnd:NextNumber(1, 12)
+  P(sk, "Fallen", V(0.5, 0.04, 0.4), CF(base + V(math.cos(a) * r, 0.03, math.sin(a) * r)) * CFrame.Angles(0, a, 0), pinks[rnd:NextInteger(1, #pinks)])
+end
+local em = P(sk, "PetalSource", V(16, 1, 22), CF(base + V(-2, 16, 0)), C(0, 0, 0)); em.Transparency = 1; em.CanQuery = false; em.CanCollide = false
 local pe = Instance.new("ParticleEmitter"); pe.Color = ColorSequence.new(C(250, 200, 216)); pe.Size = NumberSequence.new(0.18)
 pe.Rate = 14; pe.Lifetime = NumberRange.new(6, 9); pe.Speed = NumberRange.new(0.5, 1.5); pe.Acceleration = V(1.2, -1.4, 0)
 pe.Rotation = NumberRange.new(0, 360); pe.RotSpeed = NumberRange.new(-90, 90); pe.SpreadAngle = Vector2.new(60, 60)
 pe.Shape = Enum.ParticleEmitterShape.Box; pe.LightInfluence = 1; pe.Parent = em
 
+-- stage-3 rule: smooth parts, texture only on big surfaces (busy small textures failed edges/detail on tune_check)
+local KEEP = { [M.Glass] = true, [M.Neon] = true, [M.SmoothPlastic] = true, [M.Grass] = true, [M.Ground] = true }
+for _, d in root:GetDescendants() do
+  if d:IsA("BasePart") and not KEEP[d.Material] then
+    local s = d.Size; local a, b, c = math.max(s.X, s.Y, s.Z), s.X + s.Y + s.Z, 0
+    c = b - a - math.min(s.X, s.Y, s.Z)   -- middle dimension
+    if a * c < 120 then d.Material = M.SmoothPlastic end
+  end
+end
 root.Parent = workspace
 local parts, lights = 0, 0
 for _, d in root:GetDescendants() do if d:IsA("BasePart") then parts += 1 elseif d:IsA("Light") then lights += 1 end end

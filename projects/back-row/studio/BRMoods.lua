@@ -6,19 +6,19 @@
 local M = {}
 M.moods = {
   -- classroom morning: low warm sun through the windows, pale blue-grey walls stay cool in the shade
-  class     = { ClockTime = 16, Lat = -10, Brightness = 3.2, Ambient = { 132, 128, 124 }, OutdoorAmbient = { 150, 146, 150 }, Exposure = 0.15, Tint = { 255, 240, 222 }, Contrast = 0.12, Sat = 0.06, Haze = 0.6, AtmCol = { 230, 200, 170 }, Decay = { 200, 150, 120 }, Clouds = 0.25, SunCol = { 255, 214, 160 } },
+  class     = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 132, 128, 124 }, OutdoorAmbient = { 150, 146, 150 }, Exposure = 0.0, Tint = { 255, 240, 222 }, Contrast = 0.06, Sat = 0.28, Haze = 0.6, AtmCol = { 230, 200, 170 }, Decay = { 200, 150, 120 }, Clouds = 0.25, SunCol = { 255, 214, 160 } },
   -- classroom after the twist: sun low and behind, colder light, more shade in the room
-  classcold = { ClockTime = 17, Lat = 55, Brightness = 2.0, Ambient = { 112, 120, 136 }, OutdoorAmbient = { 120, 132, 160 }, Exposure = 0.05, Tint = { 222, 232, 255 }, Contrast = 0.14, Sat = -0.06, Haze = 0.8, AtmCol = { 150, 164, 196 }, Decay = { 110, 120, 160 }, Clouds = 0.5, SunCol = { 214, 222, 255 } },
+  classcold = { ClockTime = 17, Lat = 55, Brightness = 2.0, Ambient = { 112, 120, 136 }, OutdoorAmbient = { 120, 132, 160 }, Exposure = 0.05, Tint = { 222, 232, 255 }, Contrast = 0.08, Sat = 0.12, Haze = 0.8, AtmCol = { 150, 164, 196 }, Decay = { 110, 120, 160 }, Clouds = 0.5, SunCol = { 214, 222, 255 } },
   -- genkan: cool daylight through the glass doors, the sun on the yard outside
-  genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 124, 130, 140 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = 0.2, Tint = { 236, 242, 255 }, Contrast = 0.12, Sat = 0.0, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
+  genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 124, 130, 140 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = 0.2, Tint = { 236, 242, 255 }, Contrast = 0.06, Sat = 0.22, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
   -- back stairs at midday: warm light down through the landing window
-  stairs    = { ClockTime = 14.5, Lat = -10, Brightness = 3.0, Ambient = { 136, 128, 118 }, OutdoorAmbient = { 150, 144, 136 }, Exposure = 0.25, Tint = { 255, 242, 224 }, Contrast = 0.12, Sat = 0.05, Haze = 0.5, AtmCol = { 230, 210, 180 }, Decay = { 200, 160, 130 }, Clouds = 0.25, SunCol = { 255, 226, 186 } },
+  stairs    = { ClockTime = 14.5, Lat = -10, Brightness = 3.0, Ambient = { 136, 128, 118 }, OutdoorAmbient = { 150, 144, 136 }, Exposure = 0.25, Tint = { 255, 242, 224 }, Contrast = 0.06, Sat = 0.25, Haze = 0.5, AtmCol = { 230, 210, 180 }, Decay = { 200, 160, 130 }, Clouds = 0.25, SunCol = { 255, 226, 186 } },
   -- the secret (s47-s57): orange sunset straight through the landing window
-  stairsset = { ClockTime = 17.6, Lat = -10, Brightness = 2.6, Ambient = { 140, 112, 96 }, OutdoorAmbient = { 160, 120, 100 }, Exposure = 0.25, Tint = { 255, 226, 196 }, Contrast = 0.14, Sat = 0.12, Haze = 1.0, AtmCol = { 255, 170, 120 }, Decay = { 220, 120, 90 }, Clouds = 0.3, SunCol = { 255, 176, 110 } },
+  stairsset = { ClockTime = 17.6, Lat = -10, Brightness = 2.6, Ambient = { 140, 112, 96 }, OutdoorAmbient = { 160, 120, 100 }, Exposure = 0.25, Tint = { 255, 226, 196 }, Contrast = 0.08, Sat = 0.3, Haze = 1.0, AtmCol = { 255, 170, 120 }, Decay = { 220, 120, 90 }, Clouds = 0.3, SunCol = { 255, 176, 110 } },
   -- yard by day: the sun on the building front and the sakura
-  yard      = { ClockTime = 16, Lat = -10, Brightness = 3.0, Ambient = { 130, 128, 126 }, OutdoorAmbient = { 150, 150, 156 }, Exposure = 0.1, Tint = { 255, 244, 230 }, Contrast = 0.12, Sat = 0.06, Haze = 0.7, AtmCol = { 210, 214, 230 }, Decay = { 180, 170, 190 }, Clouds = 0.35, SunCol = { 255, 222, 176 } },
+  yard      = { ClockTime = 16, Lat = -10, Brightness = 3.0, Ambient = { 130, 128, 126 }, OutdoorAmbient = { 150, 150, 156 }, Exposure = 0.1, Tint = { 255, 244, 230 }, Contrast = 0.06, Sat = 0.28, Haze = 0.7, AtmCol = { 210, 214, 230 }, Decay = { 180, 170, 190 }, Clouds = 0.35, SunCol = { 255, 222, 176 } },
   -- yard at dusk (the ending): sun gone under, purple-blue sky, the 2-A windows dark, cold
-  yarddusk  = { ClockTime = 18.3, Lat = -10, Brightness = 0.8, Ambient = { 96, 96, 124 }, OutdoorAmbient = { 116, 110, 150 }, Exposure = 0.6, Tint = { 230, 226, 255 }, Contrast = 0.14, Sat = 0.02, Haze = 1.2, AtmCol = { 140, 120, 180 }, Decay = { 200, 120, 130 }, Clouds = 0.4, SunCol = { 255, 170, 140 } },
+  yarddusk  = { ClockTime = 18.3, Lat = -10, Brightness = 0.8, Ambient = { 96, 96, 124 }, OutdoorAmbient = { 116, 110, 150 }, Exposure = 0.6, Tint = { 230, 226, 255 }, Contrast = 0.08, Sat = 0.15, Haze = 1.2, AtmCol = { 140, 120, 180 }, Decay = { 200, 120, 130 }, Clouds = 0.4, SunCol = { 255, 170, 140 } },
 }
 local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
 function M.apply(name)

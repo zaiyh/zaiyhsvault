@@ -127,7 +127,10 @@ P(gk, "FrontTop", V(1, H - 8, 15), CF(FX - 0.5, GY + 8 + (H - 8) / 2, 53.5), wal
 for k = 0, 3 do
   local zc = 47.75 + k * 3.75
   local d = G("Door" .. (k + 1), gk)
-  P(d, "Frame", V(0.4, 8, 3.7), CF(FX - 0.5, GY + 4, zc), alu, M.Metal).Transparency = 0
+  for _, f in { { V(0.4, 8, 0.3), CF(FX - 0.5, GY + 4, zc - 1.7) }, { V(0.4, 8, 0.3), CF(FX - 0.5, GY + 4, zc + 1.7) },
+                { V(0.4, 0.4, 3.7), CF(FX - 0.5, GY + 7.8, zc) }, { V(0.4, 0.6, 3.7), CF(FX - 0.5, GY + 0.3, zc) } } do
+    P(d, "Frame", f[1], f[2], alu, M.Metal)   -- a thin frame round the glass (was one solid slab)
+  end
   local g = P(d, "Glass", V(0.45, 7.2, 3.1), CF(FX - 0.5, GY + 4, zc), C(210, 230, 240), M.Glass); g.Transparency = 0.82; g.CastShadow = false
   P(d, "Push", V(0.6, 0.2, 1.6), CF(FX - 0.5, GY + 3.6, zc), alu, M.Metal)
 end
@@ -221,6 +224,15 @@ local lamp = P(st, "Lamp", V(1.2, 0.3, 1.2), CF(FX + 8, GY + 23.6, -38), C(240, 
 local pl = Instance.new("PointLight"); pl.Color = C(255, 236, 214); pl.Brightness = 0.6; pl.Range = 14; pl.Parent = lamp
 
 local ow = workspace:FindFirstChild("SetClass") and workspace.SetClass:FindFirstChild("OuterWall", true); if ow then ow:Destroy() end   -- the front replaces it
+-- stage-3 rule: smooth parts, texture only on big surfaces (busy small textures failed edges/detail on tune_check)
+local KEEP = { [M.Glass] = true, [M.Neon] = true, [M.SmoothPlastic] = true, [M.Grass] = true, [M.Ground] = true }
+for _, d in root:GetDescendants() do
+  if d:IsA("BasePart") and not KEEP[d.Material] then
+    local s = d.Size; local a, b, c = math.max(s.X, s.Y, s.Z), s.X + s.Y + s.Z, 0
+    c = b - a - math.min(s.X, s.Y, s.Z)   -- middle dimension
+    if a * c < 120 then d.Material = M.SmoothPlastic end
+  end
+end
 root.Parent = workspace
 local parts = 0; for _, d in root:GetDescendants() do if d:IsA("BasePart") then parts += 1 end end
 return "SetSchool built: " .. parts .. " parts"
