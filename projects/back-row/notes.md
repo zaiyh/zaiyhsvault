@@ -30,3 +30,14 @@ Decisions (zaiyh, 2026-12-14):
   glossy floor reflecting the window light. Ref 1's Chinese board text + flag: NOT copied (Japanese school): board
   gets Japanese chalk writing, no flag. MC's seat = last row against the window wall, sakura tree outside it.
   Light: warm golden morning/afternoon sun for most; colder and darker toward the twist/ending.
+- JAPANESE school, every detail (zaiyh 2026-12-14: "Remember it's a Japanese school"):
+  classroom: sliding wooden doors front + back with small windows, class plate "2-A" sticking out above the door,
+  raised teacher's platform (kyoudan) + podium, board with the date and the day-duty names written down the right
+  edge in chalk, Japanese kanji/kana only (no Chinese, no flag), class timetable + notice board, school bags hung on
+  the desk-side hooks, bentos at lunch, curtains half-drawn, PA speaker over the board.
+  genkan: rows of metal shoe lockers (getabako) with little doors, indoor shoes (uwabaki) inside = where the glue goes
+  ("filled my shoes with glue") AND the "Bang" shot (slammed into the getabako, a little door bends).
+  hallway: long windowed corridor; back stairs = concrete stairwell.
+  outside: concrete school building with a clock on the front, dirt sports ground, fence, the sakura tree in bloom.
+  Uniforms: boys black gakuran (stand collar, gold buttons); girls navy sailor uniforms with red scarf; delinquents
+  wear the gakuran open, shirts untucked, bleached hair. Teacher: suit, older man.
