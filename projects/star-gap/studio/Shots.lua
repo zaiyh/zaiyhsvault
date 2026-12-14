@@ -1447,7 +1447,7 @@ add("A36 leads dad", "home", function(t, u, d, T)
   local dir = (b - a).Unit; walk(dad, a - dir * 2.4, b - dir * 2.4, t, { speed = 2.2 / 1.04 }); Act.play(dad, "pulled", t, { walking = true })
   local s = kid:GetScale(); local y = 3 * s
   local pa, pb = pace(a, b, 2.2, kid, d, y)
-  return OSCam.travel("A36", { a = pa, b = pb, scale = s, side = 35, avoid = { dad } }, u, d, T)
+  return OSCam.travel("A36", { a = pa, b = pb, scale = s, side = -90, avoid = { dad } }, u, d, T)   -- side-on: both faces in profile (was 35, backs for 1.5 s)
 end)
 local SEAT = HM(1, -6.6)   -- sideways under the window (facing +X): the window behind him in profile
 local function dadSat(t, k)
@@ -1819,7 +1819,7 @@ add("A94 ceiling falls", "mayor", function(t, u, d, T)
   local m = rig("Mayor"); local k = clamp(u * 1.4 - 0.3)
   at(m, MR(-3.4 + 1.6 * k, 1.6), MR(4, 2.4), { tilt = CFrame.Angles(rad(-75), 0, 0), dy = -1.8 * m:GetScale() }); clip(m, "breathing_idle", t)
   local w = math.sin(t * 8); arm(m, "R", 150 + 20 * w, 10); arm(m, "L", 150 - 20 * w, 10); head(m, 50, 0); solve(m); m:SetAttribute("QA_Air", true)
-  return shotM(move(V(12004, 34.5, 8), V(12001, 34.2, 9.6), V(11990, 35, 0), V(11991, 35, 1), u, T, 3), 62, 12)
+  return shotM(move(V(12004.5, 33.4, 4.5), V(12004, 33.35, 4.2), H(m), H(m) + V(0, 0.1, 0), u, T, 3), 58, 10)   -- in front of him as he crawls out (was aimed at the rubble: no face 1.5 s)
 end)
 add("A95 on his bed", "mayor", function(t, u, d, T)
   cave(1)
@@ -1956,6 +1956,15 @@ local DARK = {
   A41 = { exp = 0.5, fill = 1.0 },  -- 65%
   A9 = { exp = 0.4, fill = 1.0 },   -- 65%
   A23 = { exp = 0.5, fill = 1.0 },  -- 63%
+  -- second tier (V2 black 50-60%): exposure + fill; sky/street wides exposure only
+  A15 = { exp = 0.5 }, A68 = { exp = 0.5, fill = 1.0 }, A111 = { exp = 0.5 }, A100 = { exp = 0.5, fill = 1.0 },
+  A75 = { exp = 0.5, fill = 1.0 }, A98 = { exp = 0.5, fill = 1.0 }, A113 = { exp = 0.5, fill = 1.0 }, A16 = { exp = 0.5 },
+  A104 = { exp = 0.5 },
+  -- third tier (40-50%): a small exposure lift
+  A115 = { exp = 0.3 }, A65 = { exp = 0.3 }, A103 = { exp = 0.3 }, A14 = { exp = 0.3 }, A10 = { exp = 0.3 }, A4 = { exp = 0.3 },
+  A36 = { exp = 0.3 }, A27 = { exp = 0.3 }, A112 = { exp = 0.3 }, A29 = { exp = 0.3 }, A22 = { exp = 0.3 }, A50 = { exp = 0.3 },
+  A33 = { exp = 0.3 }, A55 = { exp = 0.3 }, A48 = { exp = 0.3 }, A58 = { exp = 0.3 }, A80 = { exp = 0.3 }, A109 = { exp = 0.3 },
+  A34 = { exp = 0.3 },
 }
 for _, s in S do local k = DARK[s.name:match("^(%S+)")]; if k then s.exp = (s.exp or 0) + k.exp; s.fill = k.fill or s.fill end end
 
