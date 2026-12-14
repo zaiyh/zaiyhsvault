@@ -37,3 +37,11 @@
 - Pass-through scan 0 to fix (kid moved off the Gap's trash sacks; mayor lunges with bend, not a tilt, at the rail).
 
 - 2026-12-14 (V2 feedback, props were coloured blocks): clock tower rebuilt (library/sets/clock_tower/build.luau, old in ServerStorage.TowerOld); star, flash and comet rebuilt (build/props.luau + build_shots.py, PROPS_V 5); 633 windows, 154 lanterns, 341 bulbs dressed with library/sets/dress_lights/dress.luau, window glow set to rgb(150,88,40). Place saved (v421).
+
+## Final (2026-12-14)
+- Video: renders/star-gap/Star Gap v3b (phone).mp4 (in the vault). Full-quality master: out/Star Gap v3b.mp4 on the PC only (221 MB, over GitHub's 100 MB limit).
+- Thumbnail: renders/star-gap/Star Gap thumbnail.jpg (no words, zaiyh). Title: Stars Fall On The Rich.
+- zaiyh's verdict: "a step in the right direction, just still not as good". Old Souls feels a lot sharper and more inviting.
+  Someone will compare this video with Old Souls (reference videos/old-souls.mp4) side by side to close the quality gap.
+- Measured gap at the end: sharpness 0.71x Old Souls, brightness 0.70x, dark area 31% vs 18% (look_check, mid-frames).
+  +0.4 EV test: brightness 0.87x, dark area 23%, sharpness 0.78x (renders/star-gap/lighting_before_after.jpg, not used).
