@@ -8,7 +8,7 @@ M.moods = {
   -- Lower Town by day, still in shadow: grey-blue, flat, no sun on the stones
   underday = { ClockTime = 10, Brightness = 1.1, Ambient = {96,104,124}, OutdoorAmbient = {110,120,146}, Exposure = 0.1, Tint = {226,234,250}, Contrast = 0.12, Sat = -0.08, Haze = 1.0, AtmCol = {150,164,190}, Decay = {110,120,150}, Clouds = 0.5 },
   -- Upper Town at night: gold lamps and marble against a deep blue starry sky
-  upper   = { ClockTime = 21, Brightness = 1.8, Ambient = {160,148,156}, OutdoorAmbient = {176,170,204}, Exposure = 0.25, Tint = {255,236,214}, Contrast = 0.08, Sat = -0.05, Haze = 2.2, AtmCol = {110,116,186}, Decay = {70,56,120}, Clouds = 0 },
+  upper   = { ClockTime = 21, Brightness = 1.8, Ambient = {126,116,128}, OutdoorAmbient = {140,134,170}, Exposure = 0.25, Tint = {255,236,214}, Contrast = 0.16, Sat = -0.05, Haze = 0.7, AtmCol = {96,100,160}, Decay = {70,56,120}, Clouds = 0 },
   -- the big two-level wides: purple night, so the gold deck and the yellow windows below both pop
   reveal  = { ClockTime = 21, Brightness = 1.2, Ambient = {64,60,100}, OutdoorAmbient = {92,90,150}, Exposure = 0.45, Tint = {236,230,255}, Contrast = 0.16, Sat = 0.12, Haze = 1.1, AtmCol = {104,96,170}, Decay = {84,60,130}, Clouds = 0 },
   -- the kid's room: candle and tin lanterns

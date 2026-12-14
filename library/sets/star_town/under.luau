@@ -41,8 +41,8 @@ local rng = Random.new(7)
 ---------------------------------------------------------------- ground
 newChunk("Ground")
 P("Ground", V(420, 2, 420), at(0, -0.95, 0), C(64, 62, 58), M.Ground)
-P("Street", V(20, 0.4, 400), at(0, 0.2, 0), C(100, 96, 90), M.Plastic) -- set gate: concrete grain 1.05 (too much), smooth 0.40 (too little); plastic between -- set gate: cobbles doubled the edge count
-P("Square", V(48, 0.42, 44), at(0, 0.21, 0), C(112, 108, 100), M.SmoothPlastic)
+P("Street", V(20, 0.4, 400), at(0, 0.2, 0), C(100, 96, 90), M.Concrete) -- set gate: cobbles doubled the edge count
+P("Square", V(48, 0.42, 44), at(0, 0.21, 0), C(112, 108, 100), M.Concrete)
 cylY("GapCircle", 12, 0.44, at(0, 0.22, 0), C(88, 92, 96), M.Slate)
 for _, x in { -10.4, 10.4 } do P("Kerb", V(0.8, 0.6, 400), at(x, 0.3, 0), stone, M.Concrete) end
 for _, x in { -11.6, 11.6 } do P("Walk", V(2.2, 0.5, 400), at(x, 0.25, 0), C(118, 112, 104), M.Pavement) end
@@ -64,7 +64,7 @@ local function dress(m, xf, z, w, h, side, dz, o)
   -- dirt: a grime band at the base and rain streaks down from the cornice and the sills
   wb("GrimeBand", V(0.08, 3.2, w), at(fx - side * 0.03, 2.4, z), o.burned and SOOT or GRIME, M.Slate, nil, m).Transparency = 0.15
   wb("DampMoss", V(0.1, 0.9, w * 0.7), at(fx + out * 0.01, 1.4, z + rng:NextNumber(-w * 0.15, w * 0.15)), C(56, 74, 46), M.Grass, nil, m)
-  for i = 1, rng:NextInteger(2, 3) do
+  for i = 1, rng:NextInteger(4, 7) do
     local sl = rng:NextNumber(2, h * 0.6)
     local st = wb("Streak", V(0.06, sl, rng:NextNumber(0.5, 1.2)), at(fx + out * 0.02, h - sl / 2, z + rng:NextNumber(-w / 2 + 0.5, w / 2 - 0.5)), o.burned and SOOT or GRIME, M.Slate, nil, m); st.Transparency = 0.2
   end
@@ -362,7 +362,7 @@ for z = -190, 190, 7 do
     local pd = P("Puddle", V(pw, 0.05, pw * rng:NextNumber(0.5, 1)), at(rng:NextNumber(-8, 8), 0.43, z) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), C(84, 92, 96), M.SmoothPlastic); pd.Reflectance = 0.35; pd.Transparency = 0.35; pd.CanQuery = false
   end
 end
-for i = 1, 45 do
+for i = 1, 90 do
   local x, z = rng:NextNumber(-9, 9), rng:NextNumber(-195, 195)
   if math.abs(z) > 24 then
     local r = rng:NextNumber()
@@ -420,8 +420,8 @@ local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Bottom; sl.Angle =
 flush()
 
 -- lanterns hung from the underside beams: the dark deck reads as a ceiling full of small warm lights
-for x = -63, 63, 27 do
-  for z = -90, 90, 27 do
+for x = -63, 63, 18 do
+  for z = -90, 90, 18 do
     if not (math.abs(x) < 8 and math.abs(z) < 8) then
       P("HangCord", V(0.08, 3, 0.08), at(x, DB - 2.5, z), C(30, 30, 30)).CanQuery = false
       local g = P("HangLantern", V(0.6, 0.8, 0.6), at(x, DB - 4.3, z), BULB, M.Neon); g.CanQuery = false; g.CastShadow = false
@@ -481,7 +481,9 @@ local function stringRun(a, b, sag, step)
     prev = p
   end
 end
--- set gate round 3: the main-street bulb runs are off (festive, not broke); the square keeps its strings
+for z = -180, 180, 52 do
+  if math.abs(z) > 26 then stringRun(O + V(-12.8, 12.5, z), O + V(12.8, 12.5, z + 6), 1.8, 2.2) end
+end
 stringRun(O + V(-24, 14, -22), O + V(24, 14, -22), 1.6); stringRun(O + V(-24, 14, 22), O + V(24, 14, 22), 1.6)
 flush()
 
