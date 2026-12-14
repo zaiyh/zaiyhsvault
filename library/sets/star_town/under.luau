@@ -30,7 +30,7 @@ local function text(part, face, s, color, ppu, font)
 end
 local function cylY(name, d, h, cf, color, mat) return P(name, V(h, d, d), cf * CFrame.Angles(0, 0, rad(90)), color, mat, Enum.PartType.Cylinder) end
 
-local WARM, BULB, WIN = C(255, 206, 150), C(255, 168, 84), C(255, 184, 104)
+local WARM, BULB, WIN = C(255, 206, 150), C(230, 120, 44), C(214, 120, 52)
 local stone, stoneDark, woodC, woodD = C(104, 112, 118), C(70, 76, 82), C(118, 84, 58), C(78, 56, 40)
 local ROOFS = { { C(118, 70, 56), M.ClayRoofTiles }, { C(134, 84, 62), M.ClayRoofTiles }, { C(96, 62, 52), M.ClayRoofTiles }, { C(104, 84, 64), M.WoodPlanks }, { C(84, 86, 90), M.Slate }, { C(120, 100, 80), M.WoodPlanks } }
 local CLOTH = { C(176, 72, 64), C(70, 96, 150), C(214, 204, 180), C(196, 160, 70), C(92, 130, 96), C(150, 110, 150) }
@@ -46,6 +46,56 @@ cylY("GapCircle", 12, 0.44, at(0, 0.22, 0), C(88, 92, 96), M.Slate)
 for _, x in { -10.4, 10.4 } do P("Kerb", V(0.8, 0.6, 400), at(x, 0.3, 0), stone, M.Concrete) end
 for _, x in { -11.6, 11.6 } do P("Walk", V(2.2, 0.5, 400), at(x, 0.25, 0), C(118, 112, 104), M.Pavement) end
 flush()
+
+---------------------------------------------------------------- street dressing (zaiyh 2026-12-14: Lower Town needs the same
+-- detail pass Upper Town got, poor instead of rich; Old Souls night streets: lived-in, props at every door)
+local SHUT = { C(96, 132, 112), C(132, 104, 84), C(98, 120, 150), C(150, 116, 80), C(128, 140, 118) }
+local function wb(name, size, cf, col, mat, shape, m) local p = P(name, size, cf, col, mat, shape, m); p.CanQuery = false; return p end
+local function dress(m, xf, z, w, h, side, dz, o)
+  local out = -side -- toward the street
+  local fx = xf + out * 0.15
+  -- half-timber beams and a drainpipe on the facade
+  wb("Beam", V(0.3, 0.5, w), at(fx, h * 0.5, z), woodD, M.Wood, nil, m)
+  for _, bz in { z - w / 2 + 0.3, z + w / 2 - 0.3 } do wb("Post", V(0.3, h, 0.5), at(fx, h / 2, bz), woodD, M.Wood, nil, m) end
+  local pz = z + w / 2 - 1
+  cylY("Drainpipe", 0.35, h - 1, at(fx + out * 0.2, (h - 1) / 2 + 0.5, pz), C(70, 74, 78), M.CorrodedMetal).Parent = m
+  wb("DrainShoe", V(0.6, 0.3, 0.6), at(fx + out * 0.35, 0.65, pz), C(70, 74, 78), M.CorrodedMetal, nil, m)
+  -- crumbling plaster: bare brick patches
+  for i = 1, rng:NextInteger(1, 3) do
+    wb("BrickPatch", V(0.1, rng:NextNumber(0.8, 2), rng:NextNumber(1, 2.4)), at(fx, rng:NextNumber(1.5, h - 2), z + rng:NextNumber(-w / 2 + 1.5, w / 2 - 1.5)), C(132, 82, 64), M.Brick, nil, m)
+  end
+  -- awning over the door (cloth, some torn) on about half the houses
+  if not o.dark and rng:NextNumber() < 0.5 then
+    local ac = CLOTH[rng:NextInteger(1, #CLOTH)]
+    wb("Awning", V(1.8, 0.12, 4.2), at(fx + out * 0.9, 7.6, dz) * CFrame.Angles(0, 0, out * rad(-22)), ac, M.Fabric, nil, m)
+    for k = -1, 1 do wb("AwningStripe", V(1.82, 0.13, 0.4), at(fx + out * 0.9, 7.61, dz + k * 1.4) * CFrame.Angles(0, 0, out * rad(-22)), ac:Lerp(C(240, 230, 210), 0.5), M.Fabric, nil, m) end
+  end
+  -- doorstep life: barrels, crates, sacks, buckets, brooms, a bench, firewood, pots, a cart now and then
+  local slots = {}
+  for s = z - w / 2 + 1.2, z + w / 2 - 1.2, 1.6 do if math.abs(s - dz) > 2.4 then slots[#slots + 1] = s end end
+  for _, s in slots do
+    local r = rng:NextNumber()
+    local x0 = xf + out * rng:NextNumber(0.7, 1.4)
+    if r < 0.14 then cylY("Barrel", 1.3, 1.7, at(x0, 1.35, s), C(96, 66, 44), M.Wood).Parent = m; cylY("Hoop", 1.36, 0.12, at(x0, 1.8, s), C(60, 60, 60), M.Metal).Parent = m
+    elseif r < 0.26 then wb("Crate", V(1.2, 1.1, 1.2), at(x0, 1.05, s) * CFrame.Angles(0, rng:NextNumber(-0.3, 0.3), 0), C(138, 106, 70), M.WoodPlanks, nil, m)
+      if rng:NextNumber() < 0.5 then wb("Crate", V(0.9, 0.8, 0.9), at(x0, 2, s) * CFrame.Angles(0, rng:NextNumber(-0.5, 0.5), 0), C(126, 96, 64), M.WoodPlanks, nil, m) end
+    elseif r < 0.36 then wb("Sack", V(1, 1.1, 0.8), at(x0, 1, s) * CFrame.Angles(rad(rng:NextNumber(-10, 10)), rng:NextNumber(0, 3), 0), C(170, 150, 112), M.Fabric, Enum.PartType.Ball, m)
+    elseif r < 0.44 then cylY("Bucket", 0.7, 0.7, at(x0, 0.85, s), C(110, 112, 116), M.CorrodedMetal).Parent = m
+      wb("Broom", V(0.12, 3, 0.12), at(xf + out * 0.45, 2, s) * CFrame.Angles(0, 0, out * rad(12)), woodC, M.Wood, nil, m)
+    elseif r < 0.52 then wb("BenchSeat", V(0.9, 0.2, 2.8), at(xf + out * 0.9, 1.4, s), woodC, M.WoodPlanks, nil, m)
+      for _, k in { -1.1, 1.1 } do wb("BenchLeg", V(0.7, 0.9, 0.2), at(xf + out * 0.9, 0.95, s + k), woodD, M.Wood, nil, m) end
+    elseif r < 0.60 then for k = 0, 2 do for j = 0, 2 - k do cylY("Log", 0.45, 1.6, at(xf + out * 0.7, 0.75 + k * 0.4, s - 0.5 + j * 0.48 + k * 0.24) * CFrame.Angles(0, 0, rad(90)), C(110, 80, 56), M.Wood).Parent = m end end
+    elseif r < 0.70 then wb("Pot", V(0.8, 0.7, 0.8), at(x0, 0.85, s), C(150, 84, 60), M.Brick, nil, m); wb("PotPlant", V(1, 1, 1), at(x0, 1.6, s), C(70, 110, 64), M.Grass, Enum.PartType.Ball, m)
+    elseif r < 0.73 then
+      -- a hand cart with a broken wheel
+      wb("CartBed", V(1.8, 0.3, 3.2), at(xf + out * 2.0, 1.4, s) * CFrame.Angles(0, 0, out * rad(6)), woodC, M.WoodPlanks, nil, m)
+      cylY("CartWheel", 1.6, 0.2, at(xf + out * 2.0, 0.9, s) * CFrame.Angles(0, rad(90), 0), woodD, M.Wood).Parent = m
+      wb("CartHandle", V(0.15, 0.15, 2.6), at(xf + out * 2.0, 1.4, s + 2.6), woodD, M.Wood, nil, m)
+    end
+  end
+  -- litter in the gutter
+  for i = 1, rng:NextInteger(1, 3) do wb("Litter", V(rng:NextNumber(0.3, 0.7), 0.06, rng:NextNumber(0.3, 0.6)), at(xf + out * rng:NextNumber(1.6, 2.4), 0.55, z + rng:NextNumber(-w / 2, w / 2)) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), ({ C(200, 190, 170), C(120, 100, 80), C(90, 110, 90) })[rng:NextInteger(1, 3)], M.Fabric, nil, m) end
+end
 
 ---------------------------------------------------------------- houses
 -- house(x0 = street-side face x, z centre, width along z, depth, height, side = -1 west row / +1 east row)
@@ -77,17 +127,30 @@ local function house(name, xf, z, w, d, h, side, col, o)
         local pane = P("Window", V(0.2, 2.6, 2.0), at(fx - side * 0.12, wy, wz), (o.dark or (rng:NextNumber() < 0.25)) and C(34, 40, 46) or WIN, (o.dark and M.SmoothPlastic) or M.Neon, nil, m)
         pane.CanQuery = false
         P("WinFrame", V(0.3, 3.0, 2.4), at(fx + side * 0.1, wy, wz), woodD, M.Wood, nil, m)
+        if not o.dark then
+          local sc = SHUT[rng:NextInteger(1, #SHUT)]
+          for _, k in { -1, 1 } do
+            -- the two windows sit 0.2w apart: on narrow houses a shutter between them would cover the other window
+            local first = wz < z + w * 0.28
+            if w * 0.2 < 4.6 and ((first and k == 1) or (not first and k == -1)) then continue end
+            local broken = rng:NextNumber() < 0.12
+            local sh = P("Shutter", V(0.12, 2.8, 1.05), at(fx - side * 0.3, wy - (broken and 0.35 or 0), wz + k * 1.75) * CFrame.Angles(broken and rad(12) or 0, k * side * rad(6), 0), sc, M.WoodPlanks, nil, m); sh.CanQuery = false
+            P("ShutterSlat", V(0.13, 0.12, 0.9), sh.CFrame * CF(0, 0.5, 0), sc:Lerp(C(0, 0, 0), 0.25), M.Wood, nil, m).CanQuery = false
+            P("ShutterSlat", V(0.13, 0.12, 0.9), sh.CFrame * CF(0, -0.5, 0), sc:Lerp(C(0, 0, 0), 0.25), M.Wood, nil, m).CanQuery = false
+          end
+        end
         P("Sill", V(0.7, 0.25, 2.6), at(fx - side * 0.3, wy - 1.55, wz), woodC, M.Wood, nil, m)
         if o.dark then
           P("Board", V(0.2, 0.5, 3.2), at(fx - side * 0.25, wy, wz) * CFrame.Angles(rad(35), 0, 0), C(120, 96, 70), M.WoodPlanks, nil, m)
           P("Board", V(0.2, 0.5, 3.2), at(fx - side * 0.25, wy, wz) * CFrame.Angles(rad(-35), 0, 0), C(112, 90, 66), M.WoodPlanks, nil, m)
-        elseif not o.simple and rng:NextNumber() < 0.5 then
+        elseif rng:NextNumber() < 0.5 then
           P("FlowerBox", V(0.8, 0.6, 2.2), at(fx - side * 0.45, wy - 1.95, wz), C(96, 70, 50), M.Wood, nil, m)
           for k = -1, 1 do P("Flower", V(0.4, 0.4, 0.4), at(fx - side * 0.45, wy - 1.45, wz + k * 0.7), ({ C(176, 92, 84), C(196, 170, 96), C(120, 150, 110) })[k + 2], M.Fabric, Enum.PartType.Ball, m) end
         end
       end
     end
   end
+  dress(m, xf, z, w, h, side, dz, o) -- every street, side streets too (bare side streets read as the rejected first draft)
   if o.roof then
     local a = rad(32); local half = d / 2 + 0.6
     local sl = half / math.cos(a)
@@ -174,15 +237,21 @@ for _, s in { -1, 1 } do
         P("StreetLine", V(15, 0.08, 0.08), at(sx, ly, z + w / 2), C(40, 36, 30), M.SmoothPlastic).CanQuery = false
         for k = 1, rng:NextInteger(4, 8) do P("Washing", V(rng:NextNumber(0.8, 1.6), rng:NextNumber(1, 1.8), 0.1), at(sx - 6 + k * 1.5, ly - 0.7, z + w / 2), CLOTH[rng:NextInteger(1, #CLOTH)], M.Fabric).CanQuery = false end
       end
-      if rng:NextNumber() < 0.55 then local g = P("SprawlLamp", V(0.5, 0.7, 0.5), at(sx + 6, 7, z), C(255, 168, 84), M.Neon); g.CanQuery = false; if rng:NextNumber() < 0.4 then light(g, WARM, 0.8, 12) end end
+      if rng:NextNumber() < 0.6 then
+        local lx = sx + (rng:NextNumber() < 0.5 and 6 or -6)
+        P("SprawlBracket", V(0.9, 0.15, 0.15), at(lx + (lx > sx and 0.45 or -0.45), 7.6, z), C(40, 36, 30), M.Metal)
+        local g = P("SprawlLamp", V(0.5, 0.7, 0.5), at(lx, 7, z), BULB, M.Neon); g.CanQuery = false; light(g, WARM, 1.0, 13)
+      end
       z += w + 1
       n += 1; if n % 8 == 0 then flush(); newChunk("Houses") end
     end
   end
 end
 -- outside the town: grass, crop fields with fences, scattered trees (the aerial must not end on a flat plane)
-workspace.Terrain:FillBlock(CFrame.new(O + V(0, -2, 0)), V(1100, 4, 1100), Enum.Material.Grass)
-workspace.Terrain:FillBlock(CFrame.new(O + V(0, -2, 0)), V(424, 4, 424), Enum.Material.Ground) -- no grass blades through the streets
+-- terrain voxels are 4 studs: a block filled to y 0 shows its surface at y 2 (through the streets). Fill to y -2: surface at 0.
+workspace.Terrain:FillBlock(CFrame.new(O + V(0, 2, 0)), V(1100, 12, 1100), Enum.Material.Air)
+workspace.Terrain:FillBlock(CFrame.new(O + V(0, -6, 0)), V(1100, 8, 1100), Enum.Material.Grass)
+workspace.Terrain:FillBlock(CFrame.new(O + V(0, -6, 0)), V(424, 8, 424), Enum.Material.Ground) -- no grass blades through the streets
 flush(); newChunk("Fields")
 for i = 1, 14 do
   local fx, fz = rng:NextInteger(-300, 300), rng:NextInteger(-300, 300)
@@ -192,6 +261,20 @@ for i = 1, 14 do
     for _, s in { -1, 1 } do P("Fence", V(fw, 1.4, 0.2), at(fx, 0.7, fz + s * fd / 2), C(110, 86, 60), M.Wood); P("Fence", V(0.2, 1.4, fd), at(fx + s * fw / 2, 0.7, fz), C(110, 86, 60), M.Wood) end
   end
 end
+flush(); newChunk("Outskirts")
+for i = 1, 70 do
+  local a, r = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(205, 270)
+  local x, z = math.cos(a) * r, math.sin(a) * r
+  if math.abs(x) > 196 or math.abs(z) > 200 then
+    local w, h = rng:NextInteger(8, 12), rng:NextInteger(7, 10)
+    local side = (x > 0) and -1 or 1
+    house("Cottage", x, z, w, 9, h, side, PLASTER[rng:NextInteger(1, #PLASTER)], { roof = true, simple = true })
+    for _, s in { -1, 1 } do P("YardFence", V(0.2, 1.2, 14), at(x - side * 6, 0.6, z + s * 0), C(110, 86, 60), M.Wood) end
+    P("Yard", V(10, 0.15, 14), at(x - side * 5, 0.08, z), C(70, 64, 50), M.Ground)
+    if rng:NextNumber() < 0.5 then P("Shed", V(3, 3, 3), at(x - side * 8, 1.5, z + 4), C(104, 84, 64), M.WoodPlanks) end
+    n += 1; if n % 8 == 0 then flush(); newChunk("Outskirts") end
+  end
+end
 flush(); newChunk("Trees")
 for i = 1, 120 do
   local a, r = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(220, 380)
@@ -199,6 +282,38 @@ for i = 1, 120 do
   local s = rng:NextNumber(1.2, 2.2)
   cylY("Trunk", 1.2 * s, 5 * s, at(tx, 2.5 * s, tz), C(80, 60, 44), M.Wood)
   P("Leaves", V(6, 6, 6) * s, at(tx, 6.5 * s, tz), Color3.fromHSV(0.3 + rng:NextNumber(-0.03, 0.03), 0.45, 0.28), M.LeafyGrass, Enum.PartType.Ball)
+end
+flush(); newChunk("Sky")
+newChunk("Damp")
+for i = 1, 260 do
+  local x, z = rng:NextNumber(-78, 78), rng:NextNumber(-98, 98)
+  if not (math.abs(x) < 7 and math.abs(z) < 7) then
+    local len = rng:NextNumber(0.8, 3)
+    wb("Moss", V(0.25, len, 0.25), at(x, 28 - len / 2, z), C(52, 78, 50), M.Grass)
+  end
+end
+for z = -190, 190, 7 do
+  if rng:NextNumber() < 0.5 and math.abs(z) > 26 then
+    local pw = rng:NextNumber(1.5, 4)
+    local pd = P("Puddle", V(pw, 0.05, pw * rng:NextNumber(0.5, 1)), at(rng:NextNumber(-8, 8), 0.43, z) * CFrame.Angles(0, rng:NextNumber(0, 3), 0), C(84, 92, 96), M.SmoothPlastic); pd.Reflectance = 0.35; pd.Transparency = 0.35; pd.CanQuery = false
+  end
+end
+for z = -186, 186, 9 do
+  if rng:NextNumber() < 0.55 and math.abs(z) > 28 then
+    local ly = rng:NextNumber(9, 11)
+    wb("StreetLine", V(25.6, 0.08, 0.08), at(0, ly, z), C(40, 36, 30), M.SmoothPlastic)
+    for k = 1, rng:NextInteger(4, 9) do
+      local cx, c = -11 + k * 2.4, CLOTH[rng:NextInteger(1, #CLOTH)]
+      local kind = rng:NextNumber()
+      if kind < 0.45 then -- shirt
+        wb("Shirt", V(0.9, 1.1, 0.08), at(cx, ly - 0.6, z), c, M.Fabric); for _, s in { -1, 1 } do wb("Sleeve", V(0.45, 0.35, 0.08), at(cx + s * 0.6, ly - 0.25, z) * CFrame.Angles(0, 0, s * rad(-25)), c, M.Fabric) end
+      elseif kind < 0.75 then -- trousers
+        for _, s in { -1, 1 } do wb("TrouserLeg", V(0.35, 1.3, 0.08), at(cx + s * 0.22, ly - 0.7, z), c:Lerp(C(40, 40, 50), 0.3), M.Fabric) end
+        wb("Waist", V(0.85, 0.2, 0.08), at(cx, ly - 0.1, z), c:Lerp(C(40, 40, 50), 0.3), M.Fabric)
+      else wb("Sheet", V(1.4, 1.6, 0.06), at(cx, ly - 0.8, z), C(220, 214, 196), M.Fabric) end
+      wb("Peg", V(0.1, 0.2, 0.1), at(cx, ly, z), woodC, M.Wood)
+    end
+  end
 end
 flush(); newChunk("Sky")
 -- far hills and the moon
@@ -236,7 +351,7 @@ for x = -63, 63, 18 do
   for z = -90, 90, 18 do
     if not (math.abs(x) < 8 and math.abs(z) < 8) then
       P("HangCord", V(0.08, 3, 0.08), at(x, DB - 2.5, z), C(30, 30, 30)).CanQuery = false
-      local g = P("HangLantern", V(0.6, 0.8, 0.6), at(x, DB - 4.3, z), C(255, 168, 84), M.Neon); g.CanQuery = false; g.CastShadow = false
+      local g = P("HangLantern", V(0.6, 0.8, 0.6), at(x, DB - 4.3, z), BULB, M.Neon); g.CanQuery = false; g.CastShadow = false
       if (x + z) % 36 == 0 then light(g, WARM, 0.6, 14) end
     end
   end

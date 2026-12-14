@@ -208,7 +208,7 @@ local function mansion(name, cx, cz, w, d, h, col, face, o)
   -- party string lights over the terrace
   for k = 0, 10 do
     local u = k / 10
-    local b = P("TerraceBulb", V(0.35, 0.35, 0.35), at(cx - w / 2 + 1 + u * (w - 2), h + 5.2 - 1.2 * 4 * u * (1 - u), cz + face * (d / 4)), C(255, 168, 84), M.Neon, Enum.PartType.Ball)
+    local b = P("TerraceBulb", V(0.35, 0.35, 0.35), at(cx - w / 2 + 1 + u * (w - 2), h + 5.2 - 1.2 * 4 * u * (1 - u), cz + face * (d / 4)), C(255, 140, 56), M.Neon, Enum.PartType.Ball)
     b.CanQuery = false; b.CastShadow = false
   end
   -- door and porch on the face side
