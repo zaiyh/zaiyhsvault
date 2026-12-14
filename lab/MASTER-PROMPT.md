@@ -22,6 +22,23 @@ AND it holds up next to his frames by eye. Take his techniques only, never his s
   A script passing is necessary, not enough: a video still has to look right to zaiyh.
 - If something is unclear, ask. Don't guess and don't invent a movement or look the plan didn't ask for.
 
+## 2b. Working alone (so zaiyh can spend his time elsewhere)
+Each yes from zaiyh hands me a batch. Inside it I work without asking:
+| His yes | The batch I then own, start to finish |
+|---|---|
+| `script_yes` + `voice_yes` | sets, look gate, cast, animation, and the shot plan on paper |
+| `plan_yes` | cameras, first scene recorded and checked, V1 clip sent |
+| `v1_yes` | every other scene, all checks, reviewer, storyboard, V2 draft sent |
+| `v2_yes` | final recording, post, captions, mix, V3 sent |
+
+Inside a batch:
+- Keep everything outside it exactly as approved. A fix never breaks an approved shot, set, face or timing.
+- Run each stage's checks before moving on. A failed check is mine to fix, not his to see.
+- Only stop for him when: a choice changes the story, the look or the cast; something he approved would have to
+  change; a check still fails after two honest fixes; or it will take much longer or cost much more than I said.
+  Then send a push notification with the question and keep working on anything that doesn't depend on the answer.
+- At the end of a batch: send the clip or plan, its numbers, and one line on what to look at. Push-notify him.
+
 ## 3. The stages
 Do them in order. **Before each stage, open its file, read it, and post its checklist to zaiyh.**
 Each stage ends with a gate in `projects/<video>/gates.json`. Fill a gate only with zaiyh's real words or a real result.
@@ -68,8 +85,9 @@ Before sending ANY still, sheet or clip: run `stages/send-check.md`. Never send 
 - After the video, show zaiyh where the usage went.
 
 ## 7. When zaiyh rejects something
-Add it at the top of `lab/lessons.md`: what I did, what he wanted, the rule, and the check that catches it next time.
-Then put the rule into the stage file it belongs to, so the next chat reads it where it applies.
+Immediately, before fixing anything: add it at the top of `lab/lessons.md` (what I did, what he wanted, why it
+failed, the rule, and the check that catches it next time). Then put the rule into the stage file it belongs to, so
+the next chat reads it where it applies. Then fix it.
 `lab/lessons.md` is history: it doesn't have to be read before starting.
 
 ## Reference (open when a stage needs it, not up front)

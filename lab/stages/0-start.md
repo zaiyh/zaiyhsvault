@@ -3,6 +3,7 @@
 ## Do
 1. `git pull`. Check that no blender.exe, Roblox Studio recording or remotion render is running from another chat.
    If one is, wait or ask zaiyh.
+   Python: every script runs with the vault's own `.venv\Scripts\python.exe` (the system Pythons have no Pillow).
 2. Read `lab/MASTER-PROMPT.md` (the map) and this file. Read the other stage files only when you reach them.
 3. Create `projects/<video>/gates.json`:
    `{"script_yes":"","voice_yes":"","look_gate":"","plan_yes":"","v1_yes":"","storyboard_sent":"","reviewer_run":"","v2_yes":"","v3_yes":"","sent":{}}`

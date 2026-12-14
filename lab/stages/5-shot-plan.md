@@ -6,11 +6,17 @@ gets asked first.
 ## The plan table (`projects/<video>/shots.md`)
 One row per shot:
 
-| shot | words | seconds | size | lens height + angle | who | WHAT THEY DO | camera move | foreground | Old Souls clip it copies | must not change |
-|---|---|---|---|---|---|---|---|---|---|---|
+| shot | words | seconds | size | lens height + angle | who | WHAT THEY DO | camera move | foreground | Old Souls clip it copies | what that clip does | must not change |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 
-The last two columns matter most: every row names its reference clip (`out/ref/os_clips/index.md`), and "must not
-change" lists what zaiyh has already approved in that shot.
+- **Old Souls clip it copies**: a clip from `out/ref/os_clips/index.md`.
+- **What that clip does**: what I actually see in it, with times and numbers, never just "watched it". Example:
+  "0.0-0.4 s lens at chest height, 3/4 front; pushes in ~20%; he turns and points left; cut on 'gone'".
+  Open the clip's frames to write it (first, middle, last frame at least). If the clip doesn't show what I wrote,
+  zaiyh catches the misread here, on paper.
+- **Must not change**: what zaiyh already approved in that shot.
+- Any reference zaiyh sends (a fight, a VFX clip): the same treatment. Before using it, write its beats with times
+  (wind-up, contact, flash, hold) and what to copy from it, and send that with the plan.
 
 ## Old Souls camera grammar (build every row from this)
 - Lens LOW (hip to chest height) and CLOSE, wide-ish lens, a foreground object near the lens (rail, table edge, bush,

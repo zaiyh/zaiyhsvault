@@ -3,7 +3,7 @@
 Ends with `v1_yes`. As soon as the first set, its cast and its shots work, before building the rest.
 
 ## Do
-1. `overlap_check.py`: zero LENS lines.
+1. `overlap_check.py`: zero LENS lines. `tech_check.luau`: PASS (rigs, joints, accessories, faces, clips).
 2. Record that scene (10-15 s) frame by frame with `studio_rec.py`.
 3. `video_check` (motion, frozen, pops) and `look_check` on it. `shot_mix` on the real camera sizes.
 4. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls

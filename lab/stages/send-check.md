@@ -4,7 +4,10 @@ Run on every still, sheet and clip before it goes to zaiyh. If any box fails, fi
 For a video: write what passed into `projects/<video>/gates.json` -> `"sent": {"<file name>": "..."}`
 (the send hook blocks the file until it's there).
 
-## Numbers (scripts)
+## Numbers (scripts; run them with the vault's Python: `.venv\Scripts\python.exe`)
+- [ ] tech_check PASS (`run_luau.py scripts/roblox/tech_check.luau 600`): every actor R6 with its 6 joints connected,
+      accessories welded, a face on every head, the Mixamo clips in Studio. Read its WARN images: any on a face or
+      sign that looks blank in a recorded frame is a fault.
 - [ ] tune_check PASS on the set's 6 stills (14 targets), before any full recording
 - [ ] look_check PASS (sharpness, detail, brightness, black share, blown whites)
 - [ ] video_check PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls, median shot <= 1.3 s, none over 3 s, <= 180 s)

@@ -45,7 +45,10 @@ def brief(root):
                      "Change nothing zaiyh already approved without asking him first.")
     else:
         lines.append("Every gate is done: this video is finished. Update notes.md, Vault/Videos.md, lab/lessons.md.")
-    lines.append("Rejections go in lab/lessons.md at the top: what I did, what zaiyh wanted, the rule, the check that catches it.")
+    lines.append("Work alone inside the batch zaiyh's last yes opened (MASTER-PROMPT 2b); stop only for a story/look/cast "
+                 "choice, a change to something approved, a check failing after two fixes, or a big overrun. "
+                 "Scripts run with .venv\\Scripts\\python.exe.")
+    lines.append("Rejections go in lab/lessons.md at the top IMMEDIATELY, before the fix: what I did, what zaiyh wanted, the rule, the check that catches it.")
     return "\n".join(lines)
 
 
