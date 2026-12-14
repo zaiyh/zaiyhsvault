@@ -96,6 +96,32 @@ from the top; moves are measured (`out/ref/os_clips/index.md`). Lens heights on 
 Distances below are what the code computes at scale 1 (`distFor(h, fov) x 1.1`), before the solver shortens them.
 Mix: ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up (`lab/stages/old-souls-numbers.md`).
 
+### The targets: all 139 of his shots, not one frame per type (2026-12-14, zaiyh: "within 5%")
+Every one of his shots labelled on its middle frame over a 10% grid: `cookbook/os_shots_labelled.csv` (shot, start,
+length, type, face height, measured zoom and pan). Read by eye on 270x480 frames, about +-3 points.
+
+| type | his share | face centre (% from top), median [middle half] | push per shot (median) | held |
+|---|---|---|---|---|
+| wide | 22% | 50 [48-51] | 5% | 13% |
+| full figure | 19% | 47 [45-50] | 12% | 19% |
+| waist-up | 28% | 47 [43-50] | 18% | 5% |
+| close-up | 2% (3 shots) | 46 [45-52] | 35% | 0% |
+| insert | 16% | 47.5 [43-57] (with a face) | 9% | 18% |
+| over the shoulder | 5% | 47 [40-48] | 9% | 0% |
+| crowd / action | 8% | 52 | 1% | 64% |
+
+**His faces sit at ~47% in every type**, just above the middle, so the word under them (caption at ~67%) never
+covers them. The per-type "his" lines below were read off one frame and are kept as examples; the targets are this table.
+Gate: each shot's face within 5% of its type's number, measured exactly with `M.faces(i)` in the test driver
+(`library/test/build_kit_test.py`: projects every posed head through the shot's camera). Movement: `look_deep.py`
+camera pan, zoom and roll within 5% of his (pan 0.564 px/frame, zoom 3.82%/s).
+
+Aims that hit it on the test bed (`library/test/random_shots.lua`; the kit defaults put faces at 33-42%):
+wide `aim = 5.0` (push size "wide") or 3.35 (`OSCam.wide` in a room); full 4.45; travel 4.1; waist 4.2-4.4 (taller
+or shorter cast); insert with face 4.5 (waist size); close 4.3 with `dist = 5`. Pass the push from the table
+(`push = 0.05` wide, 0.12 full, 0.18 waist, 0.09 insert) and `still = true` on ~1 in 6. A subject in a cramped corner
+can pin the lens at the 6 deg tilt cap (the aim then does nothing): restage into open floor.
+
 Four kit facts every recipe below already allows for (checked in `OSCam.lua`, 2026-12-14):
 - Roll is capped at 1.5 deg (`MAXROLL`): his +3/+5/-10 rolls can't be copied; never pass `roll` above 1.5.
 - `OSCam.wide` ignores `people = {...}`. Put the people in `avoid` (keeps the lens out of them), then look at the

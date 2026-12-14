@@ -208,7 +208,8 @@ local function placeFG(key, mv, o, fg)
 end
 local function fgOf(key) return tonumber((M.LOG[key] or ""):match("fg (%d+)")) or 0 end
 
--- handheld: a slow drift and a little shake, like his camera (never a static frame)
+-- handheld: a slow drift and a little shake, like his camera (never a static frame). Every move takes o.hand (amp, deg)
+-- to set it per shot; defaults unchanged. 2026-12-14 measured: his |roll| 0.45 deg/s; ours at the defaults 1.06.
 function M.handheld(cf, T, amp)
   amp = amp or 0.35
   return cf * CFrame.Angles(rad(math.noise(T * 0.9, 11) * amp), rad(math.noise(T * 0.9, 23) * amp), rad(math.noise(T * 0.6, 37) * amp * 0.6))
@@ -259,7 +260,7 @@ function M.push(key, o, u, d, T)
       r0 = 0, r1 = o.roll or 0, fov = fov }
   end, o.avoid, o)
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- JUMP-CUT PUSH: piece k of n of one setup, each piece a step closer (~22%) and pushing on its own (~10%).
@@ -286,7 +287,7 @@ function M.jump(key, o, k, n, u, d, T)
   local f0 = (1 - step) ^ (k - 1); local f1 = f0 * 0.9
   local function fu(f) return (1 - f) / (1 - dEnd) end
   local uu = lerp(fu(f0), fu(f1), M.ease(u))
-  return M.handheld(at(mv, uu), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
+  return M.handheld(at(mv, uu), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
 end
 
 -- TRAVEL WITH A WALKER: o = { a = Vector3, b = Vector3 (the walker's HRP at u = 0 and u = 1), scale,
@@ -306,7 +307,7 @@ function M.travel(key, o, u, d, T)
     return { p0 = feetA + dir * d0 * ds + lens, p1 = feetB + dir * d0 * ds * (1 - gain) + lens, l0 = feetA + aim, l1 = feetB + aim,
       r0 = 0, r1 = o.roll or 0, fov = fov, ease = function(x) return x end }   -- linear: the lens keeps the walker's pace
   end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85, 0.72, 0.6 }, heights = { 1, 1.25 } })
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.45), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.45), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- OVER THE SHOULDER: o = { speaker = rig, listener = rig, side = 1 (listener's right shoulder) | -1, back, off (sideways, 1.8; wider for a speaker shorter than the listener), fov }
@@ -326,7 +327,7 @@ function M.ots(key, o, u, d, T)
     local aim = sh + V(0, -0.15, 0)   -- the lens pushes 12% and slides outward 0.3 (his OTS pans ~0.2w)
     return { face = sh, faceDir = sp.Head.CFrame.LookVector, own = sp, p0 = p, p1 = p + (aim - p).Unit * 0.12 * (aim - p).Magnitude + right * side * 0.3 * s, l0 = aim, l1 = aim - V(0, 0.1, 0), fov = fov }
   end, avoid, { yaws = { 0, -1, 15, -15, 30, -30, 45, -45 }, dists = { 1, 1.25, 0.8 }, heights = { 1, 0.6, 1.3, 1.6 } })   -- lower for a short speaker, higher to clear a tall listener's shoulder
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- ESTABLISHING WIDE: o = { center = Vector3 (what the set is about, on the ground), yaw = world deg of the view
@@ -349,7 +350,7 @@ function M.wide(key, o, u, d, T)
       l0 = a - right * panW * 0.5, l1 = a + right * panW * 0.5, r0 = -(o.roll or 3) * 0.5, r1 = (o.roll or 3) * 0.5, fov = fov }
   end, o.avoid, { dists = { 1, 0.8, 0.65, 1.25 }, heights = { 1, 1.6, 2.4 } })
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 return M

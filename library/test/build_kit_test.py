@@ -98,6 +98,22 @@ function M.frame(i)
   if look and LOOKS[look] and s.set ~= "home" then LOOKS[look](s, cf) end
   return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")
 end
+-- where each posed head lands in the 9:16 frame (% from the top, % from the left): the shot cookbook's face gate
+function M.faces(i)
+  M.frame(i)
+  local cf, tv = M.view.cf, math.tan(math.rad(M.view.vfov) / 2); local o = {}
+  for _, r in A:GetChildren() do
+    local h = used[r] and r:FindFirstChild("Head")
+    if h then
+      local p = cf:PointToObjectSpace(h.Position)
+      if p.Z < 0 then
+        local y, x = 0.5 - p.Y / -p.Z / (2 * tv), 0.5 + p.X / -p.Z / (2 * tv * 9 / 16)
+        if x > 0 and x < 1 and y > 0 and y < 1 then o[#o + 1] = string.format("%s %.1f %.1f", r.Name, y * 100, x * 100) end
+      end
+    end
+  end
+  return table.concat(o, ", ")
+end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(math.rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
 function M.finish() cam.CameraType = Enum.CameraType.Fixed; settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic end
 return M

@@ -685,7 +685,8 @@ local function placeFG(key, mv, o, fg)
 end
 local function fgOf(key) return tonumber((M.LOG[key] or ""):match("fg (%d+)")) or 0 end
 
--- handheld: a slow drift and a little shake, like his camera (never a static frame)
+-- handheld: a slow drift and a little shake, like his camera (never a static frame). Every move takes o.hand (amp, deg)
+-- to set it per shot; defaults unchanged. 2026-12-14 measured: his |roll| 0.45 deg/s; ours at the defaults 1.06.
 function M.handheld(cf, T, amp)
   amp = amp or 0.35
   return cf * CFrame.Angles(rad(math.noise(T * 0.9, 11) * amp), rad(math.noise(T * 0.9, 23) * amp), rad(math.noise(T * 0.6, 37) * amp * 0.6))
@@ -736,7 +737,7 @@ function M.push(key, o, u, d, T)
       r0 = 0, r1 = o.roll or 0, fov = fov }
   end, o.avoid, o)
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- JUMP-CUT PUSH: piece k of n of one setup, each piece a step closer (~22%) and pushing on its own (~10%).
@@ -763,7 +764,7 @@ function M.jump(key, o, k, n, u, d, T)
   local f0 = (1 - step) ^ (k - 1); local f1 = f0 * 0.9
   local function fu(f) return (1 - f) / (1 - dEnd) end
   local uu = lerp(fu(f0), fu(f1), M.ease(u))
-  return M.handheld(at(mv, uu), T or u * (d or 1)), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
+  return M.handheld(at(mv, uu), T or u * (d or 1), o.hand), fov, (mv.l0 - mv.p0).Magnitude * (1 - (1 - dEnd) * uu)
 end
 
 -- TRAVEL WITH A WALKER: o = { a = Vector3, b = Vector3 (the walker's HRP at u = 0 and u = 1), scale,
@@ -783,7 +784,7 @@ function M.travel(key, o, u, d, T)
     return { p0 = feetA + dir * d0 * ds + lens, p1 = feetB + dir * d0 * ds * (1 - gain) + lens, l0 = feetA + aim, l1 = feetB + aim,
       r0 = 0, r1 = o.roll or 0, fov = fov, ease = function(x) return x end }   -- linear: the lens keeps the walker's pace
   end, o.avoid, { yaws = { 0, 10, -10, 20, -20, 30, -30, 45, -45 }, dists = { 1, 0.85, 0.72, 0.6 }, heights = { 1, 1.25 } })
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.45), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.45), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- OVER THE SHOULDER: o = { speaker = rig, listener = rig, side = 1 (listener's right shoulder) | -1, back, off (sideways, 1.8; wider for a speaker shorter than the listener), fov }
@@ -803,7 +804,7 @@ function M.ots(key, o, u, d, T)
     local aim = sh + V(0, -0.15, 0)   -- the lens pushes 12% and slides outward 0.3 (his OTS pans ~0.2w)
     return { face = sh, faceDir = sp.Head.CFrame.LookVector, own = sp, p0 = p, p1 = p + (aim - p).Unit * 0.12 * (aim - p).Magnitude + right * side * 0.3 * s, l0 = aim, l1 = aim - V(0, 0.1, 0), fov = fov }
   end, avoid, { yaws = { 0, -1, 15, -15, 30, -30, 45, -45 }, dists = { 1, 1.25, 0.8 }, heights = { 1, 0.6, 1.3, 1.6 } })   -- lower for a short speaker, higher to clear a tall listener's shoulder
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 -- ESTABLISHING WIDE: o = { center = Vector3 (what the set is about, on the ground), yaw = world deg of the view
@@ -826,7 +827,7 @@ function M.wide(key, o, u, d, T)
       l0 = a - right * panW * 0.5, l1 = a + right * panW * 0.5, r0 = -(o.roll or 3) * 0.5, r1 = (o.roll or 3) * 0.5, fov = fov }
   end, o.avoid, { dists = { 1, 0.8, 0.65, 1.25 }, heights = { 1, 1.6, 2.4 } })
   placeFG(key, mv, o, fgOf(key))
-  return M.handheld(at(mv, u), T or u * (d or 1), 0.3), fov, (mv.l0 - mv.p0).Magnitude
+  return M.handheld(at(mv, u), T or u * (d or 1), o.hand or 0.3), fov, (mv.l0 - mv.p0).Magnitude
 end
 
 return M
@@ -1010,57 +1011,56 @@ add(1.4, "R1 wide green", "day", function(t, u, d, T)
   P.Basket:PivotTo(Act.handsCF(v3)); used[P.Basket] = true
   local v4 = rig("V4"); at(v4, vg(5.2, 6.2), vg(3, 8)); Act.play(v4, "talk", t)
   local v6 = rig("V6"); at(v6, vg(3, 8), vg(5.2, 6.2)); Act.play(v6, "nod", t, { ph = 0.6 })
-  return OSCam.push("R1", { sub = v1, size = "wide", yaw = 20, fg = "Bush", avoid = { v3, v4, v6 } }, u, d, T)
+  return OSCam.push("R1", { hand = 0.15, sub = v1, size = "wide", yaw = 20, aim = 5.0, push = 0.05, pan = 0.06, fg = "Bush", avoid = { v3, v4, v6 } }, u, d, T)
 end)
 -- R2 full (cookbook 2): Me kneels at the flowerbed
 add(1.1, "R2 full kneel", "day", function(t, u, d, T)
   local me = rig("Me"); at(me, vg(3.2, -16.6), vg(6, -21)); Act.play(me, "kneel", t + 0.3)
-  return OSCam.push("R2", { sub = me, size = "full", yaw = -40, fg = "Bush" }, u, d, T)
+  return OSCam.push("R2", { hand = 0.15, sub = me, size = "full", yaw = -40, aim = 4.45, push = 0.12, fg = "Bush" }, u, d, T)
 end, SC)
 -- R3 travel (cookbook 7): Me walks up the lane toward the lens
 add(1.3, "R3 travel lane", "day", function(t, u, d, T)
   local me = rig("Me"); local s = me:GetScale(); local sp = 2.9
   local a, b = vg(-12, 27), vg(-12, 27 - sp * d)
   wk(me, a, b, t, sp); head(me, -4, 10 * math.sin(t * 2))
-  return OSCam.travel("R3", { a = V(a.X, 3 * s, a.Y), b = V(b.X, 3 * s, b.Y), scale = s, side = 0 }, u, d, T)
+  return OSCam.travel("R3", { hand = 0.15, a = V(a.X, 3 * s, a.Y), b = V(b.X, 3 * s, b.Y), scale = s, side = 0, aim = 4.1 }, u, d, T)
 end, SC)
 -- R4 over the shoulder (cookbook 4): Gran shouts at Me
 add(1.0, "R4 ots Gran", "day", function(t, u, d, T)
   local g, me = rig("Gran"), rig("Me")
   at(g, GSPOT, MSPOT); Act.play(g, "shout", t); mouth(g, 2)
   at(me, MSPOT, GSPOT); Act.play(me, "turnLook", 0)
-  return OSCam.ots("R4", { speaker = g, listener = me, side = 1, fov = 38 }, u, d, T)
+  return OSCam.ots("R4", { hand = 0.15, speaker = g, listener = me, side = 1, fov = 38 }, u, d, T)
 end); S[#S].exp = -0.5
 -- R5 waist (cookbook 3): Me answers back
 add(0.9, "R5 waist Me", "day", function(t, u, d, T)
   local g, me = rig("Gran"), rig("Me")
   at(g, GSPOT, MSPOT); Act.play(g, "nod", t)
   at(me, MSPOT, GSPOT); Act.play(me, "talk", t); mouth(me, 2)
-  return OSCam.push("R5", { sub = me, size = "waist", yaw = 25, avoid = { g } }, u, d, T)
+  return OSCam.push("R5", { hand = 0.15, sub = me, size = "waist", yaw = 25, aim = 4.4, push = 0.18, avoid = { g } }, u, d, T)
 end, SC)
 -- R6 wide home (cookbook 1, small room): Gran reaches to the shelf, Me carries the book in
 add(1.2, "R6 wide home", "home", function(t, u, d, T)
   local g = rig("Gran"); at(g, hm(-10.4, -1.2), hm(-14, -1.2)); Act.play(g, "reach", t + 0.1)
   local me = rig("Me"); wk(me, hm(-2, 6), hm(-2, 6) + V2(-1.2, -3.0), t, 2.4, "carry")
   P.Book:PivotTo(Act.handsCF(me, 0.1)); used[P.Book] = true
-  return OSCam.wide("R6", { center = V(9596, 0.5, -1), yaw = -60, dist = 14, lens = 3.4, fov = 40, aim = 3, push = 0.14, pan = 0.12, avoid = { g, me } }, u, d, T)
+  return OSCam.wide("R6", { hand = 0.15, center = V(9596, 0.5, -1), yaw = -60, dist = 14, lens = 3.4, fov = 40, aim = 3.35, push = 0.05, pan = 0.06, avoid = { g, me } }, u, d, T)
 end)
 -- R7 insert with the face (cookbook 5): the book in Me's hands
 add(0.9, "R7 insert book", "home", function(t, u, d, T)
   local me = rig("Me"); at(me, hm(-2, 4), hm(-2, 0)); Act.play(me, "carry", t); solve(me)
   P.Book:PivotTo(Act.handsCF(me, 0.1)); used[P.Book] = true
-  return OSCam.push("R7", { sub = me, size = "waist", yaw = 20, aim = 3.4, push = 0.27 }, u, d, T)
+  return OSCam.push("R7", { hand = 0.15, sub = me, size = "waist", yaw = 20, aim = 4.5, push = 0.09 }, u, d, T)
 end, SC)
--- R8 full (cookbook 2): Gran sits down in the rocking chair
-add(1.1, "R8 full sit", "home", function(t, u, d, T)
-  local g = rig("Gran"); local s = g:GetScale()
-  local F = CHAIR + (hm(10, -0.85) - CHAIR).Unit * 1.8 * s; at(g, F, F + (hm(10, -0.85) - CHAIR).Unit * 5); Act.play(g, "sitDown", t, { seat = 1.75, back = 1.8 })
-  return OSCam.push("R8", { sub = g, size = "full", yaw = 15, dist = 9, fg = "Crate", to = V(CHAIR.X, 2.05 + 1.5 * s, CHAIR.Y) }, u, d, T)
+-- R8 waist (cookbook 3): Gran talks in the open middle of the room (her chair corner pins the lens at the 6 deg tilt cap; at the shelf she faces the wall)
+add(1.1, "R8 waist talk", "home", function(t, u, d, T)
+  local g = rig("Gran"); at(g, hm(1.25, 4), hm(-0.5, 4)); Act.play(g, "talk", t); mouth(g, 2)
+  return OSCam.push("R8", { hand = 0.15, sub = g, size = "waist", yaw = 25, aim = 4.2, push = 0.18 }, u, d, T)
 end)
 -- R9 close-up peak (cookbook 6): Me, held
 add(1.1, "R9 close Me", "home", function(t, u, d, T)
   local me = rig("Me"); at(me, hm(4, 3.5), hm(9, -1)); Act.play(me, "talk", t); mouth(me, 2)
-  return OSCam.push("R9", { sub = me, size = "close", yaw = 10, aim = 4.2, dist = 5, still = true }, u, d, T)
+  return OSCam.push("R9", { hand = 0.15, sub = me, size = "close", yaw = 10, aim = 4.3, dist = 5, push = 0.2 }, u, d, T)
 end, SC)
 
 ---------------------------------------------------------------- frame driver (kit test)
@@ -1145,6 +1145,22 @@ function M.frame(i)
   local look = workspace:GetAttribute("LookVariant")   -- look tests (lab/old-souls-deep-look.md): same shots, another mood
   if look and LOOKS[look] and s.set ~= "home" then LOOKS[look](s, cf) end
   return string.format("%d %s %.2f", i, s.name, t) .. (SETS[s.set].lift and (" lift=" .. SETS[s.set].lift) or "")
+end
+-- where each posed head lands in the 9:16 frame (% from the top, % from the left): the shot cookbook's face gate
+function M.faces(i)
+  M.frame(i)
+  local cf, tv = M.view.cf, math.tan(math.rad(M.view.vfov) / 2); local o = {}
+  for _, r in A:GetChildren() do
+    local h = used[r] and r:FindFirstChild("Head")
+    if h then
+      local p = cf:PointToObjectSpace(h.Position)
+      if p.Z < 0 then
+        local y, x = 0.5 - p.Y / -p.Z / (2 * tv), 0.5 + p.X / -p.Z / (2 * tv * 9 / 16)
+        if x > 0 and x < 1 and y > 0 and y < 1 then o[#o + 1] = string.format("%s %.1f %.1f", r.Name, y * 100, x * 100) end
+      end
+    end
+  end
+  return table.concat(o, ", ")
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(math.rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
 function M.finish() cam.CameraType = Enum.CameraType.Fixed; settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic end
