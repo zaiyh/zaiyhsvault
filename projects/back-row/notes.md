@@ -12,4 +12,7 @@ Decisions (zaiyh, 2026-12-14):
 - Bullying: cruel but not gory (writing on desk, papers thrown, glue in shoes, shoving into lockers). No blood.
 - Music: "In this town - Dreamcore (Roblox Nostalgia)" (same as Star Gap). Silence at the twist, low hum at the notebook.
 - Ending: hold on MC's face as he picks up the notebook (blank stare turning into a smile). Cliffhanger.
+- Light Yagami candidates (free, Creator Store, found 2026-12-14; compare in a back-row place, NOT Star Gap's):
+  10285660004 (spewbikles, clothes by Natuzakiz), 121668746979782 (L3ap's Lab), 95579583589621 (XandersUltimate),
+  4836343631 (lagotholis). Paid one skipped: 124363504556832 ($2.99). Must be R6 like the rest of the cast.
 - Order: Star Gap keeps Studio; back-row's Studio work starts once Star Gap's heavy recordings are done.
