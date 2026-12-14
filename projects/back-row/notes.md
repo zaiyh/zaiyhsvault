@@ -55,3 +55,11 @@ Decisions (zaiyh, 2026-12-14):
   `studio/build_shots.py` (Well plumbing like Star Gap, lighting-reference fixes built in); gate stills `studio/gate_shots.lua`.
 - Studio is shared with the shot-cookbook chat: two recorders at once overwrite ServerStorage.Shots (my first stills
   came out with its village frames). Record only when no python recorder runs (scratchpad rec_when_free.sh).
+
+## Look pass 2026-12-14 ~16:00 (look_gate work)
+- Round 1 tune_check per set (out/back-row/set_*): class FAIL 7, genkan FAIL 12, stairs FAIL 10, yard FAIL 8.
+- Eye faults fixed before the numbers: white getabako washed out (now grey steel 160,170,172); stairs lenses
+  point-blank (pair moved to step 6, lenses 6-8 studs back); sakura balls read as balloons (now chunky blocks in
+  deeper pinks); genkan/yard-21 lenses moved off walls (lens_probe clean).
+- Sets end with a smoothing pass (small parts -> SmoothPlastic); moods Sat up, Contrast down; genkan Exposure -0.15.
+- Next: raw frames (REC_POLISH=0) + tune_search.py for blacks/p95/grain/sharpness (grade numbers).

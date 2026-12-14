@@ -322,10 +322,14 @@ for k = 0, 4 do
     limb(m2, tw, 0.5, 0.3); ends[#ends + 1] = tw
   end
 end
-local pinks = { C(244, 184, 204), C(250, 206, 220), C(236, 160, 188), C(252, 224, 232), C(240, 176, 200) }
+local pinks = { C(232, 150, 182), C(240, 172, 198), C(222, 132, 170), C(246, 190, 210), C(236, 160, 190) }
 local function blossom(c, s)
   c = V(math.min(c.X, O.X + X0 - 2.2 - s / 2), c.Y, c.Z)   -- never through the window wall
-  P(sk, "Blossom", V(s, s * 0.78, s), CF(c) * CFrame.Angles(0, rad(rnd:NextNumber(0, 90)), 0), pinks[rnd:NextInteger(1, #pinks)], M.Fabric, Enum.PartType.Ball)
+  for k = 1, 3 do   -- chunky blocky clump (balls read as balloons)
+    local q = s * rnd:NextNumber(0.55, 0.8)
+    P(sk, "Blossom", V(q, q * 0.7, q), CF(c + V(rnd:NextNumber(-0.3, 0.3), rnd:NextNumber(-0.2, 0.2), rnd:NextNumber(-0.3, 0.3)) * s)
+      * CFrame.Angles(rad(rnd:NextNumber(-25, 25)), rad(rnd:NextNumber(0, 90)), rad(rnd:NextNumber(-25, 25))), pinks[rnd:NextInteger(1, #pinks)], M.Fabric)
+  end
 end
 for _, e in ends do for k = 1, 5 do blossom(e + V(rnd:NextNumber(-2.2, 2.2), rnd:NextNumber(-1, 1.6), rnd:NextNumber(-2.2, 2.2)), rnd:NextNumber(3, 5.5)) end end
 -- the crown body: an ellipsoid shell of clusters round the limbs so no sky shows through the middle

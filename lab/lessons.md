@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row gate stills: boring faces (zaiyh: "the faces are boring especially on Hana").** What I did:
+gave the cast plain classic catalog faces (Hana a round-eyed line face, ":|"-type mouths), picked by id without a
+lineup. What he wanted: faces with character, Hana most of all (the lead girl). Rule: pick every named character's
+face from a lineup sheet of expressive catalog faces (bold anime eyes, highlights, brows, blush for girls), show the
+lineup with the cast stills, never a default/line face on a named character; extras vary too. Check: a face lineup
+sheet (head close-ups) goes with the cast samples. (stage 4)
+
 **2026-12-14 shot cookbook test clip: sent knowing it was off (zaiyh: "you knew it was off, and you just sent, 'Is
 this okay?' ... these numbers got to get a lot closer ... in between 5% of those numbers").** What I did: sent a 10 s
 camera-kit test (The Well test bed) as "works as in the cookbook" without measuring it; look_deep afterwards: 25 of 40

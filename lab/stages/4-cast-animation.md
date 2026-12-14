@@ -20,6 +20,8 @@ Checked by zaiyh in the V1 clip (stage 6).
 
 ## Faces
 - Bold decals that change with the beat (EMO table: scared, worried, angry...).
+- Named characters get faces with character (bold anime eyes, highlights, brows; blush for girls), chosen from a
+  lineup sheet of catalog faces, never a plain line face (zaiyh 2026-12-14: "the faces are boring especially on Hana").
 - Every speaker's mouth moves and stays inside the face, including closed-mouth frames (they still wear the shot's
   emotion: the Well's default-grin bug).
 - Eyes visible when the line needs them (catalog fringe over the eyes: put the lens a little under eye level).

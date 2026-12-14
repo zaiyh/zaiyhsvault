@@ -46,11 +46,11 @@ local function genkanPeople(t)
 end
 shot(6 * F, F, "G7", "genkan", function(t)
   genkanPeople(t); local r = rig("MC"); put(r, 15998.2, 50, 15999.7, 50); clip(r, "breathing_idle", t)
-  return still(gk(16010.6, -7.6, 64.8), gk(15986, -8.5, 50), 46, 14)()
+  return still(gk(15986, -7.5, 64.5), gk(16004, -9, 47), 46, 12)()
 end)
 shot(7 * F, F, "G8", "genkan", function(t)
   local r = rig("Ryo"); put(r, 15998.3, 54, 15999.7, 54); clip(r, "breathing_idle", t)
-  return still(gk(15998.3, -7.8, 60.2), gk(15999.2, -8, 53.5), 44, 6)()
+  return still(gk(15998.3, -7.6, 63.5), gk(15998.8, -8, 54), 40, 9.5)()
 end)
 shot(8 * F, F, "G9", "genkan", function(t)
   genkanPeople(t); local h = rig("Hana"); put(h, 15992, 53, 15984, 53); clip(h, "breathing_idle", t)
@@ -58,15 +58,15 @@ shot(8 * F, F, "G9", "genkan", function(t)
 end)
 shot(9 * F, F, "G10", "genkan", function(t)
   genkanPeople(t)
-  return still(gk(15991.6, -10.6, 47.4), gk(15998, -9, 56), 46)()
+  return still(gk(15992.2, -10.2, 43.5), gk(15994.4, -9.4, 62), 46, 8)()
 end)
 shot(10 * F, F, "G11", "genkan", function(t)
   local r = rig("MC"); put(r, 15998.2, 53.6, 15999.7, 53.6); clip(r, "breathing_idle", t)
-  return still(gk(15998.3, -7.6, 47.2), gk(15999.4, -7.6, 54), 44)()
+  return still(gk(15998.3, -7.6, 44.5), gk(15999, -7.8, 53.6), 40, 9)()
 end)
 shot(11 * F, F, "G12", "genkan", function(t)
   genkanPeople(t)
-  return still(gk(15990, -7.6, 43.2), gk(16008, -8.6, 64), 48, 8)()
+  return still(gk(16012.5, -7.2, 43), gk(15990, -8.6, 49), 48, 12)()
 end)
 -- ===== STAIRS (frames 12..17): landing x 15984..15988 top y -6 at the window; flight 2 (z -37.5..-31.5) rises +X
 -- from the landing to the 2F arrival; MC and Hana sit on its third step facing the window (-X)
@@ -74,10 +74,10 @@ local function sitStep(r, k, z, t)
   local s = r:GetScale(); local x = 15988 + 7 * (k + 0.5) / 9; local top = -6 + 6 * (k + 1) / 9
   put(r, x + 0.3, z, x - 10, z, { y = top, dy = -1.5 * s }); clip(r, "breathing_idle", t); hips(r, 90); r:SetAttribute("QA_Air", true)
 end
-local function pair(t) sitStep(rig("MC"), 2, -33.2, t); sitStep(rig("Hana"), 2, -35.8, t) end
-for i, c in { { "stairs", gk(15985.4, -1.6, -33.4), gk(15990.2, -1.8, -34.5), 46 }, { "stairs", gk(15998, 2.6, -33.4), gk(15990, -2.6, -34.5), 44 },
-              { "stairs", gk(15985.2, -2.2, -37), gk(15991, -2.2, -34.5), 44 }, { "stairsset", gk(15985.4, -1.6, -33.4), gk(15990.2, -1.8, -34.5), 46 },
-              { "stairsset", gk(15998, 2.6, -33.4), gk(15990, -2.6, -34.5), 44 }, { "stairsset", gk(15985.2, -2.2, -37), gk(15991, -2.2, -34.5), 44 } } do
+local function pair(t) sitStep(rig("MC"), 6, -33.4, t); sitStep(rig("Hana"), 6, -35.6, t) end
+for i, c in { { "stairs", gk(15984.6, -1.4, -34.5), gk(15993, -0.6, -34.5), 44 }, { "stairs", gk(15985, -1.2, -32.1), gk(15993, -0.6, -35.4), 46 },
+              { "stairs", gk(15984.6, -2.4, -37.2), gk(15993, -0.6, -34), 44 }, { "stairsset", gk(15984.6, -1.4, -34.5), gk(15993, -0.6, -34.5), 44 },
+              { "stairsset", gk(15985, -1.2, -32.1), gk(15993, -0.6, -35.4), 46 }, { "stairsset", gk(15984.6, -2.4, -37.2), gk(15993, -0.6, -34), 44 } } do
   shot((11 + i) * F, F, "G" .. (12 + i), c[1], function(t) pair(t); return still(c[2], c[3], c[4])() end)
 end
 -- ===== YARD (frames 18..23): yard ground y -12, building front x 15983, sakura trunk (15975, 9)
@@ -93,15 +93,14 @@ shot(19 * F, F, "G20", "yard", function(t)
   yardKids(t); return still(gk(15900, -8, 10), gk(15983, 4, 0), 46)()
 end)
 shot(20 * F, F, "G21", "yard", function(t)
-  local r = rig("MC"); put(r, 15986, 12, 15975, 12, { y = 0 }); clip(r, "breathing_idle", t)
-  return still(gk(15979, 1, 40), gk(15985, 4.5, 12), 40, 28)()
+  yardKids(t); return still(gk(15950, -8.5, -46), gk(15983, -2, -20), 46)()
 end)
 shot(21 * F, F, "G22", "yard", function(t)
   yardKids(t); return still(gk(15940, -8.5, -30), gk(15975, -6, 0), 46)()
 end)
 shot(22 * F, F, "G23", "yarddusk", function(t)
   local r = rig("MC"); put(r, 15968.5, 4, 15983, 9); clip(r, "breathing_idle", t); head(r, 24)
-  return still(gk(15958, -8.6, 0), gk(15971, -7.6, 5), 46, 9)()
+  return still(gk(15977.5, -8.4, 7.5), gk(15968.5, -7.4, 4), 44, 9)()
 end)
 shot(23 * F, F, "G24", "yarddusk", function(t)
   return still(gk(15910, -8, -10), gk(15983, 2, 5), 46)()

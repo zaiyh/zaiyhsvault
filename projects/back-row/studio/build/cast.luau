@@ -10,18 +10,21 @@ local SKIN = { a = C(240, 200, 166), b = C(226, 182, 146), c = C(204, 150, 112),
 local FACE = { "106784400879270", "4635943840", "629933140", "150070305", "209715003" }
 local SKIRT = { 7152900178, 6929138450 }
 -- name = { hair ids, face, skin, scale, girl?, shirt/pants override }
+-- faces: catalog anime face accessories (zaiyh 2026-12-14: "the faces are boring especially on Hana"; he likes the MC's
+-- Light face, which is painted on his mesh head). Picked from assets/roblox/clothing/back-row/faces.jpg; skin set to
+-- match each face's own skin tone.
 local CAST = {
-  Hana = { { 15742909574 }, "629933140", SKIN.e, 0.98, true },
-  Ryo  = { { 14610424896 }, "150070305", SKIN.b, 1.04 },
-  RyoA = { { 15519715774 }, "4635943840", SKIN.c, 1.0 },
-  RyoB = { { 16103497571 }, "106784400879270", SKIN.a, 1.02 },
-  Teacher = { { 14500811039 }, "209715003", SKIN.b, 1.04, false, { 101279724212408, 10075382242 } },
-  S1 = { { 12868076121 }, FACE[1], SKIN.a, 1.0 }, S2 = { { 14569349472 }, FACE[2], SKIN.b, 1.0 },
-  S3 = { { 14513397567 }, FACE[4], SKIN.e, 0.98 }, S4 = { { 15013143437 }, FACE[5], SKIN.c, 1.02 },
-  S5 = { { 15210231639 }, FACE[1], SKIN.b, 1.0 }, S6 = { { 14574281050 }, FACE[4], SKIN.a, 1.0 },
-  G1 = { { 15742900777 }, FACE[3], SKIN.e, 0.97, true }, G2 = { { 16004976961 }, FACE[3], SKIN.a, 0.97, true },
-  G3 = { { 14596901216 }, FACE[2], SKIN.b, 0.96, true }, G4 = { { 15579107392 }, FACE[3], SKIN.e, 0.97, true },
-  G5 = { { 14608011867 }, FACE[1], SKIN.a, 0.97, true },
+  Hana = { { 15742909574 }, 127172845434228, SKIN.e, 0.98, true },
+  Ryo  = { { 14610424896 }, 15986197604, SKIN.b, 1.04 },
+  RyoA = { { 15519715774 }, 125006124328177, SKIN.b, 1.0 },
+  RyoB = { { 16103497571 }, 72034962962368, SKIN.b, 1.02 },
+  Teacher = { { 14500811039 }, 103384475871823, SKIN.b, 1.04, false, { 101279724212408, 10075382242 } },
+  S1 = { { 12868076121 }, 17090575533, SKIN.b, 1.0 }, S2 = { { 14569349472 }, 16430891736, SKIN.c, 1.0 },
+  S3 = { { 14513397567 }, 104892814120322, SKIN.b, 0.98 }, S4 = { { 15013143437 }, 128335015218133, SKIN.b, 1.02 },
+  S5 = { { 15210231639 }, 100885757399628, SKIN.b, 1.0 }, S6 = { { 14574281050 }, 17090575533, SKIN.b, 1.0 },
+  G1 = { { 15742900777 }, 16201565856, SKIN.b, 0.97, true }, G2 = { { 16004976961 }, 121310485804040, SKIN.b, 0.97, true },
+  G3 = { { 14596901216 }, 15977249665, SKIN.b, 0.96, true }, G4 = { { 15579107392 }, 72585260411631, SKIN.a, 0.97, true },
+  G5 = { { 14608011867 }, 16201565856, SKIN.b, 0.97, true },
 }
 local cache = {}
 local function load(id)
@@ -100,7 +103,10 @@ for name, s in CAST do
     if not (a and a:IsA("Accessory") and wear(r, a)) then report[#report + 1] = name .. " hair " .. id .. " failed" end
   end
   local d = r.Head:FindFirstChildOfClass("Decal") or Instance.new("Decal", r.Head)
-  d.Name = "face"; d.Face = Enum.NormalId.Front; d.Texture = "rbxassetid://" .. s[2]; d:SetAttribute("Face0", nil)
+  d.Name = "face"; d.Face = Enum.NormalId.Front; d:SetAttribute("Face0", nil)
+  local fa = load(s[2])
+  if fa and fa:IsA("Accessory") and wear(r, fa) then d.Texture = ""; d.Transparency = 1   -- the face accessory is the face
+  else d.Texture = "rbxassetid://" .. s[2]; report[#report + 1] = name .. " face acc " .. s[2] .. " failed" end
   local bc = r:FindFirstChildOfClass("BodyColors")
   for _, k in { "HeadColor3", "LeftArmColor3", "RightArmColor3", "LeftLegColor3", "RightLegColor3", "TorsoColor3" } do bc[k] = s[3] end
   r:ScaleTo(s[4])

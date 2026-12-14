@@ -139,8 +139,8 @@ local lk = G("Lockers", gk)
 local MCROW, MCCOL, MCLEV = 2, 5, 3
 for row = 1, 4 do
   local x = FX + 12 + (row - 1) * 4.6
-  P(lk, "Body", V(1.8, 6.2, 16), CF(x, GY + 0.5 + 3.1, 54), C(196, 192, 178), M.Metal)
-  P(lk, "Top", V(1.9, 0.12, 16.1), CF(x, GY + 6.66, 54), C(176, 172, 160), M.Metal)
+  P(lk, "Body", V(1.8, 6.2, 16), CF(x, GY + 0.5 + 3.1, 54), C(128, 138, 140), M.Metal)
+  P(lk, "Top", V(1.9, 0.12, 16.1), CF(x, GY + 6.66, 54), C(108, 116, 118), M.Metal)
   for side = -1, 1, 2 do
     for col = 0, 10 do
       for lev = 0, 4 do
@@ -151,7 +151,7 @@ for row = 1, 4 do
           local m = G("MCLocker", gk)
           P(m, "Cubby", V(0.1, 1.0, 1.3), CF(x + side * 0.95, y, z), C(60, 58, 54), M.Metal).Transparency = 1
           local dm = G("Door", m)
-          local dr = P(dm, "Panel", V(0.06, 1.0, 1.3), CF(x + side * 0.93, y, z), C(214, 210, 196), M.Metal); dm.PrimaryPart = dr
+          local dr = P(dm, "Panel", V(0.06, 1.0, 1.3), CF(x + side * 0.93, y, z), C(160, 170, 172), M.Metal); dm.PrimaryPart = dr
           P(dm, "Tag", V(0.03, 0.22, 0.8), CF(x + side * 0.98, y + 0.3, z), C(246, 244, 236))
           P(dm, "Pull", V(0.08, 0.12, 0.4), CF(x + side * 0.99, y - 0.25, z), metalDark, M.Metal)
           dm.WorldPivot = dr.CFrame * CF(0, 0, -0.65)   -- hinge on its left edge (seen from the aisle)
@@ -161,7 +161,7 @@ for row = 1, 4 do
             P(sl, "Toe", V(0.3, 0.2, 0.34), CF(x + side * 0.7, y - 0.3, z + s2 * 0.2), C(60, 120, 200))
           end
         else
-          P(lk, "Door", V(0.06, 1.0, 1.3), CF(x + side * 0.93, y, z), C(214, 210, 196), M.Metal)
+          P(lk, "Door", V(0.06, 1.0, 1.3), CF(x + side * 0.93, y, z), C(160, 170, 172), M.Metal)
           if rnd:NextNumber() < 0.7 then P(lk, "Tag", V(0.03, 0.22, 0.8), CF(x + side * 0.97, y + 0.3, z), C(246, 244, 236)) end
           P(lk, "Pull", V(0.08, 0.12, 0.4), CF(x + side * 0.98, y - 0.25, z), metalDark, M.Metal)
         end
@@ -191,7 +191,7 @@ task.wait()
 -- ===== back stairwell: ground (y -12) to 2-A's floor (y 0), landing at y -6 by the yard-side window =====
 local st = G("Stairs")
 local sz0, sz1, sx1 = -45, -31, FX + 16
-local sw = C(222, 218, 206)
+local sw = C(196, 192, 180)
 P(st, "Floor", V(sx1 - FX, 1, sz1 - sz0), CF((FX + sx1) / 2, GY - 0.5, (sz0 + sz1) / 2), C(150, 160, 150), M.Concrete)
 P(st, "WallN", V(sx1 - FX, 24, 1), CF((FX + sx1) / 2, GY + 12, sz0 - 0.5), sw, M.Concrete)
 P(st, "WallS", V(sx1 - FX, 24, 1), CF((FX + sx1) / 2, GY + 12, sz1 + 0.5), sw, M.Concrete)
@@ -205,7 +205,7 @@ local function flight(zc, fromX, toX, y0, y1, name)
   for k = 0, n - 1 do
     local x = fromX + (toX - fromX) * (k + 0.5) / n
     local y = y0 + (y1 - y0) * (k + 1) / n
-    P(st, name, V(math.abs(toX - fromX) / n + 0.02, y - GY, 6), CF(x, (y + GY) / 2, zc), C(160, 168, 158), M.Concrete)
+    P(st, name, V(math.abs(toX - fromX) / n + 0.02, y - GY, 6), CF(x, (y + GY) / 2, zc), C(126, 132, 126), M.Concrete)
     P(st, "Nosing", V(0.2, 0.1, 6), CF(x - (toX - fromX) / n / 2 * (toX > fromX and -1 or 1) * 0 , y + 0.03, zc), C(110, 116, 110), M.Rubber)
   end
   -- handrail along the open side
