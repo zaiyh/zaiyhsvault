@@ -10,7 +10,7 @@ M.moods = {
   -- classroom after the twist: sun low and behind, colder light, more shade in the room
   classcold = { ClockTime = 17, Lat = 55, Brightness = 2.0, Ambient = { 112, 120, 136 }, OutdoorAmbient = { 120, 132, 160 }, Exposure = 0.05, Tint = { 222, 232, 255 }, Contrast = 0.08, Sat = 0.12, Haze = 0.8, AtmCol = { 150, 164, 196 }, Decay = { 110, 120, 160 }, Clouds = 0.5, SunCol = { 214, 222, 255 } },
   -- genkan: cool daylight through the glass doors, the sun on the yard outside
-  genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 124, 130, 140 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = -0.15, Tint = { 248, 244, 240 }, Contrast = 0.14, Sat = 0.38, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
+  genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 140, 146, 156 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = -0.15, Tint = { 248, 244, 240 }, Contrast = 0.04, Sat = 0.5, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
   -- back stairs at midday: warm light down through the landing window
   stairs    = { ClockTime = 14.5, Lat = -10, Brightness = 3.0, Ambient = { 136, 128, 118 }, OutdoorAmbient = { 150, 144, 136 }, Exposure = -0.35, Tint = { 255, 248, 240 }, Contrast = 0.12, Sat = 0.5, Haze = 0.5, AtmCol = { 230, 210, 180 }, Decay = { 200, 160, 130 }, Clouds = 0.25, SunCol = { 255, 236, 214 } },
   -- the secret (s47-s57): orange sunset straight through the landing window

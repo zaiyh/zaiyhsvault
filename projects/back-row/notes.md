@@ -90,3 +90,7 @@ Decisions (zaiyh, 2026-12-14):
   on Hana, Ryo, RyoA, RyoB, Teacher face textures (assets/roblox/talkfaces/backrow, uploaded); Light sad/happy
   (light_faces.py). build_shots.py BRFACE: shot(..., { Hana = "sad", MC = "happy" }) swaps the face per shot (MC head
   texture, others the face accessory). Mouth-only: eyes stay as drawn. Talking mouths per emotion not built yet.
+- ~20:25 board v8 (gate15, new cast on Light's body, Hana C, relaxed stair sit, wider stairs): look_check PASS class +
+  genkan, FAIL stairs (brightness 1.26x, black 12.6) + yard (brightness 1.19x). tune_check misses class 2 (blobs 29.5,
+  flat 62.9%), genkan 2 (sat 0.459, local contrast 0.116), stairs 4, yard 3. Genkan mood Contrast 0.14->0.04, Ambient up,
+  Sat 0.38->0.5; yard mood tried softer, reverted. Remaining misses are content-bound (grade searches flat).
