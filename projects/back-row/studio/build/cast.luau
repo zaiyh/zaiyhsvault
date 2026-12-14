@@ -118,5 +118,35 @@ for name, s in CAST do
   r.Parent = out
   task.wait()
 end
+-- Head scale (zaiyh 2026-12-14: "the characters heads ... are so big"): the Light model's head is 1.69 studs tall
+-- (0.92 of torso width; R6 / Old Souls ~0.62) and anime hair adds volume on everyone. Scale head + everything on it
+-- about the neck point, so the head stays on the shoulders: parts, meshes, attachments, welds and Neck.C1.
+local HEADSCALE = { MC = 0.74, default = 0.88 }
+local function headScale(r, f)
+  local head, T = r.Head, r.Torso; local neck = T:FindFirstChild("Neck")
+  if not neck or math.abs(f - 1) < 1e-3 then return end
+  local np = head.CFrame * neck.C1.Position
+  local set = { [head] = true }
+  for _, a in r:GetChildren() do
+    if a:IsA("Accessory") and a:FindFirstChild("Handle") then
+      for _, w in a.Handle:GetChildren() do if w:IsA("JointInstance") and w.Part0 == head then set[a.Handle] = true end end
+    end
+  end
+  local function sc(cf) return CFrame.new(cf.Position * f) * cf.Rotation end
+  for p in set do
+    p.CFrame = CFrame.new(np + (p.Position - np) * f) * p.CFrame.Rotation
+    local m = p:FindFirstChildOfClass("SpecialMesh")
+    if m then m.Scale = m.Scale * f; if m.MeshType ~= Enum.MeshType.Head then p.Size = p.Size * f end
+    else p.Size = p.Size * f end
+    for _, at in p:GetChildren() do if at:IsA("Attachment") then at.CFrame = sc(at.CFrame) end end
+    for _, w in p:GetChildren() do if w:IsA("JointInstance") and set[w.Part0] and set[w.Part1] then w.C0 = sc(w.C0); w.C1 = sc(w.C1) end end
+  end
+  neck.C1 = sc(neck.C1)
+end
+for _, r in out:GetChildren() do headScale(r, HEADSCALE[r.Name] or HEADSCALE.default) end
+-- the template carries RestC0 attributes stamped at an old 0.75 scale: Shots' resetJoints pulled every head 0.25+ into
+-- the shoulders (found 2026-12-14). Clear them so Shots stamps rest C0s from these rigs' real joints.
+for _, d in out:GetDescendants() do if d:IsA("Motor6D") then d:SetAttribute("RestC0", nil) end end
+
 out.Parent = SS
 return (#report == 0 and "all items loaded" or table.concat(report, "\n")) .. " | " .. #out:GetChildren() .. " cast"

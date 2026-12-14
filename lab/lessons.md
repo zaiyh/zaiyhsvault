@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Back Row cast: heads too big (zaiyh: "What's wrong with the characters heads they are so big").** What I
+found: (1) the Light model's head is 1.69 studs (0.92 of torso width; R6/Old Souls ~0.62); (2) the cast template
+NB_Cast.Me carried RestC0 attributes stamped at an old 0.75 scale, so Shots' resetJoints sank every head ~0.25 into
+the shoulders and pulled the limbs in, on every frame so far. Fix: cast.luau scales head + hair/face about the neck
+(MC 0.74, others 0.88) and clears RestC0 on every Motor6D after building. Rule: after building a cast, clear RestC0
+and check head/torso ratio (~0.62-0.68) in a full-figure lineup next to an Old Souls frame. (stage 4)
+
 **2026-12-14 Back Row girls: shorts rejected, Hana's hair two-tone (zaiyh: "why is her hair multicolored? This shorts
 look terrible ... just give her the same pants as the men").** What I did: (1) offered flat brown shorts over tights;
 (2) gave Hana catalog hair 15742909574, which is two-tone by design (blonde fringe with clips in front, brown at the
