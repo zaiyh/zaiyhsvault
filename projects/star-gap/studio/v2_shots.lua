@@ -46,6 +46,7 @@ add = function(name, set, fn, emo)
   add0(name, set, function(t, u, d, T)
     if swapped then swapped[1].Texture = swapped[2]; swapped = nil end
     tally(31); cave(0); P.Star:ScaleTo(1); LAMP.Enabled = false
+    P.Comet.Head.PointLight.Brightness = 4; P.Comet.Head.BillboardGui.ImageLabel.ImageTransparency = 0   -- A68/A75 fade them
     WATER.Color = i >= nA50 and Color3.fromRGB(104, 78, 46) or WATER0
     return fn(t, u, d, T)
   end, emo)
@@ -104,7 +105,7 @@ end)
 add("A16 reveal underside", "under", function(t, u, d, T)
   local kid = rig("Kid"); at(kid, L(0, 40), L(0, 32)); clip(kid, "breathing_idle", t); head(kid, 30 * u, 0); solve(kid)
   local h = hrp(kid).Position
-  return move(h + V(1.5, 1.0, -5), h + V(2.1, 2.6, -9.2), h + V(0, 1.2, 0), h + V(0, 5.8, 3), u * u * (3 - 2 * u), T), 66, 10   -- eased start: V2 jumped in its first frames (pop 429-432)
+  return move(h + V(1.5, 1.0, -5), h + V(2.1, 2.6, -9.2), h + V(0, 1.2, 0), h + V(0, 4.6, 2.2), u * u * (3 - 2 * u), T), 66, 10   -- eased start: V2 jumped in its first frames (pop 429-432)
 end)
 -- L6 every house sits in its own big garden; nobody lives close
 local function gardenWide(key, t, u, d, T)
@@ -456,7 +457,8 @@ add("A67 fireworks", "upper", function(t, u, d, T)
   local ppl = party(t, true); local g = rig("Daughter")
   burst(CFrame.new(hrp(g).Position + V(-4, 18, -30)), clamp(u * 1.2), 7)
   twinkle(hrp(g).Position + V(6, 14, -26), 8, u)
-  return OSCam.push("A67", { sub = g, size = "full", yaw = 10, lens = 1.2, avoid = ppl }, u, d, T)
+  local lv = hrp(g).LookVector
+  return OSCam.wide("A67", { center = hrp(g).Position - V(0, 3 * g:GetScale(), 0), yaw = math.deg(math.atan2(lv.X, lv.Z)), dist = 20, lens = 6.5, aim = 4, avoid = ppl }, u, d, T)   -- the party wide, fireworks above (a guest's robe filled the push)
 end)
 local function netMen(t, k, missed)
   local a, b = rig("RichMan"), rig("Gardener")
@@ -470,7 +472,10 @@ end
 add("A68 silver nets", "upper", function(t, u, d, T)
   local a, b = netMen(t, u, false); local hoop = (netCF(a) * CFrame.new(0, 6.8, 0)).Position
   local k = math.min(1, u / 0.6); local from = hoop + V(14, 26, -30)
-  if k < 1 then comet(P.Comet, from:Lerp(hoop, ease(k)), (hoop - from).Unit, 24 * (1 - k) + 4) else star(P.Star, CFrame.new(hoop - V(0, 0.9, 0)), 3) end
+  if k < 1 then comet(P.Comet, from:Lerp(hoop, ease(k)), (hoop - from).Unit, 24 * (1 - k) + 4) else   -- the comet's light and glow fade out as the star's fades in: switching them in one frame popped the lawn (2153)
+    local fk = clamp((u - 0.6) / 0.15); star(P.Star, CFrame.new(hoop - V(0, 0.9, 0)), 3 * fk)
+    if fk < 1 then comet(P.Comet, hoop, (hoop - from).Unit, 4 * (1 - fk)); P.Comet.Head.PointLight.Brightness = 4 * (1 - fk); P.Comet.Head.BillboardGui.ImageLabel.ImageTransparency = fk end
+  end
   local h = hrp(a)
   return move((h * CFrame.new(-9, -1.4, -14)).Position, (h * CFrame.new(-5, -1.2, -13)).Position, h.Position + V(2, 4.5, 0), h.Position + V(2.5, 5, 0), u, T), 64, 14
 end)
@@ -501,7 +506,7 @@ add("A74 went white", "under", function(t, u, d, T) return whiteSky(2, t + 0.7, 
 ---------------------------------------------------------------- L28-L30 the star's fall
 add("A75 nets miss", "upper", function(t, u, d, T)
   local a, b = netMen(t, u, true)
-  local from, to = V(11990, 70, -40), V(12060, 38, 10); comet(P.Comet, from:Lerp(to, u), (to - from).Unit, 30)
+  local from, to = V(11990, 70, -40), V(12060, 38, 10); comet(P.Comet, from:Lerp(to, u), (to - from).Unit, 30); P.Comet.Head.PointLight.Brightness = 2   -- dimmer: its light swept the mansion (pop 2352)
   local h = hrp(a)
   return move((h * CFrame.new(-11, -1, -12)).Position, (h * CFrame.new(-4, -1, -14)).Position, h.Position + V(3, 4, 0), h.Position + V(5, 4.5, 0), u, T, 3), 64, 14
 end)
@@ -515,11 +520,11 @@ end)
 local ROOF
 add("A77 roof bounce", "upper", function(t, u, d, T)
   ROOF = ROOF or V(12056, ground(12056, 4, 95), 4)
-  local from, hit, out = ROOF + V(-14, 14, -6), ROOF + V(0, 0.6, 0), ROOF + V(8, 6, 4)
+  local from, hit, out = ROOF + V(-14, 14, -6), ROOF + V(0, 0.6, 0), ROOF + V(3, 3, -6)   -- bounces away from the lens: flying at it, its glow filled the frame (pops 2415-2427)
   local p
-  if u < 0.45 then p = from:Lerp(hit, u / 0.45) else local k = (u - 0.45) / 0.55; p = hit:Lerp(out, k) + V(0, 6 * math.sin(k * math.pi), 0) end
-  comet(P.Comet, p, (u < 0.45 and (hit - from) or (out - hit)).Unit, 6)
-  if u > 0.45 then burst(CFrame.new(hit), clamp((u - 0.45) * 2.5), 1.2) end
+  if u < 0.45 then p = from:Lerp(hit, u / 0.45) else local k = (u - 0.45) / 0.55; p = hit:Lerp(out, k) + V(0, 3 * math.sin(k * math.pi), 0) end
+  comet(P.Comet, p, (u < 0.45 and (hit - from) or (out - hit)).Unit, 6); P.Comet.Head.PointLight.Brightness = 0   -- the gold roof flickered with any moving light (pops 2415-2427); the glow image stays
+  if u > 0.45 then local bk = clamp((u - 0.45) * 2.5); burst(CFrame.new(hit), bk, 1.2 * clamp(bk * 1.5)); P.Burst.BurstCore.PointLight.Brightness = 0 end   -- grows in: it lit the gold roof in one frame (pops 2415-2418)
   return move(ROOF + V(9, 3, 10), ROOF + V(8, 3.2, 8.6), ROOF + V(0, 1, 0), ROOF + V(1, 1.4, 0), u, T, 3), 56, 12
 end)
 local function mayorBed(t)
@@ -529,7 +534,7 @@ local function mayorBed(t)
 end
 add("A78 star rolls", "mayor", function(t, u, d, T)
   local m = mayorBed(t); Act.play(m, "startled", t); hips(m, 90); head(m, -10, -40); solve(m)
-  local a, b = V(11993, 31.9, 7), V(11999, 31.9, 1); star(P.Star, CFrame.new(a:Lerp(b, u)) * CFrame.Angles(0, 0, -u * 12), 3)
+  local a, b = V(11993, 32.7, 7), V(11999, 32.7, 1); star(P.Star, CFrame.new(a:Lerp(b, u)) * CFrame.Angles(0, 0, -u * 12), 3)
   return shotM(OSCam.push("A78", { sub = m, size = "full", yaw = -30 }, u, d, T))   -- reviewer r2: from +30 his body hid the rolling star
 end)
 add("A79 dives too late", "mayor", function(t, u, d, T)
@@ -774,3 +779,17 @@ local DARK = {
   A2 = { exp = -0.3 }, A81 = { exp = -0.3 }, A83 = { exp = -0.3 }, A84 = { exp = -0.3 },
 }
 for _, s in S do local k = DARK[s.name:match("^(%S+)")]; if k then s.exp = (s.exp or 0) + k.exp; s.fill = k.fill or s.fill end end
+
+-- WIDES THAT SHOW THE SET (zaiyh: "you didn't show the scenery"): shot_mix measured these paper-W shots as full figures
+-- (person 0.30-0.53 of frame height). Each camera backs straight out along its view by k so the person is < 0.26 tall.
+local WIDEN = { A1=1.62, A6=1.69, A13=1.38, A16=1.42, A20=1.69, A22=2, A29=1.42, A30=1.58, A45=2, A46=1.77, A48=1.46, A50=1.19, A55=1.5, A69=1.15, A72=1.5, A80=1.38, A88=1.5, A104=1.35, A111=1.65,
+  A53=1.15, A89=1.15, A106=1.15 }   -- closer than their paper size
+for _, s in S do
+  local k = WIDEN[s.name:match("^(%S+)")]
+  if k then local f = s.fn; s.fn = function(...)
+    local cf, fov, focus = f(...); local want = (k - 1) * (focus or 10)
+    local hit = workspace:Raycast(cf.Position, -cf.LookVector * (want + 1.5))   -- stop short of a wall behind the lens (A20/A67/A72/A104 backed into one)
+    local back = hit and math.max(0, hit.Distance - 1.5) or want
+    return cf * CFrame.new(0, 0, back), fov, (focus or 10) + back
+  end end
+end
