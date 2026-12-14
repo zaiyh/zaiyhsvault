@@ -16,7 +16,8 @@ def main():
     a = ap.parse_args()
     # the whole video (344 frames, out/ref/deep) by default: the 30 picked stills in out/ref/q are 58% sharper and less
     # black than Old Souls as a whole, which pushed us to over-sharpen (lab/old-souls-deep-look.md, 2026-12-13)
-    ref = sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")) or sorted(glob.glob("out/ref/q/os_*.png")); fs = sorted(glob.glob(os.path.join(a.dir, a.glob)))
+    # picture quality from his three 1080p videos (Old Souls is only a compressed 360p copy; ref_compare.py, 2026-12-13)
+    ref = sorted(f for d in ("ghost", "hexed", "skins") for f in glob.glob(f"out/ref/deep_{d}/os_2fps/*.jpg"))[::3] or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")); fs = sorted(glob.glob(os.path.join(a.dir, a.glob)))
     assert ref, "no Old Souls reference frames in out/ref/q/"
     assert fs, f"no frames in {a.dir}: check the folder is the CURRENT sheet (a stale folder fooled us on The Well)"
     R = [metrics(prep(p)) for p in ref]; F = [metrics(prep(p)) for p in fs]

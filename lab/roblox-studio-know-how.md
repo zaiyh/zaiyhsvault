@@ -256,3 +256,20 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 - Then the reviewer agent (`.claude/agents/qa-reviewer.md`, Agent subagent_type "qa-reviewer") reads the sheet and the
   report against the SEND CHECK and answers PASS or a fault list. Fix every fault, re-record those frames, re-check.
 - First test (Sky Drill 880-920): the feet check flagged kids hidden behind Big Bro until it learned to skip unseen feet.
+
+## Lighting and atmosphere (2026-12-13)
+From a Roblox lighting tutorial zaiyh sent (reference videos/lighting-atmosphere-tutorial.mp4 + .txt). Old Souls stays
+the bar; these are the Studio moves that serve it.
+- Pick ONE mood per set first. The same set reads sunny or eerie from lighting alone.
+- ClockTime places the sun and the shadows: aim for light-to-dark across the subject, not flat light.
+- Day: Lighting.Brightness higher, LightingStyle Realistic + PrioritizeLightingQuality (our place already has both;
+  Technology is renamed and unreadable from scripts), Ambient with a yellow undertone.
+- Atmosphere density, haze and glare tinted to complement the set's main colours. Skybox that matches the build.
+  Bloom only for sun and lamp glow. SunRays mild. Depth of field mostly off.
+- ColorCorrection: small tweaks only. A little warmth by day; at night reset the warmth and tint slightly blue.
+- Night: night ClockTime, a very dark Ambient, low Brightness, no glare. Clouds with higher Cover and Density for a heavy sky.
+- **Two PointLights per lamp the eye should catch:** a bright short-range one and a dim long-range one (about 0.3x
+  brightness, 3x range). The room fills and corners stop going dead black, while the lamp keeps its pool. Built into
+  library/sets/living_room as `lamp()`.
+- Ambient sound loops (room tone, rain, forest) are part of the atmosphere: list them for the mix.
+- Studio quality: Edit Quality Level was Automatic (drops shadows when busy); studio_rec now pins Level 21 per recording.

@@ -1,0 +1,30 @@
+"""Tuning gate for a set's still frames: every picture target at once, from his three 1080p videos (2026-12-13).
+  python scripts/roblox/tune_check.py <frames_dir>     -> one line per target, PASS/FAIL, exit 1 on any FAIL
+Ranges = the spread of ghost/hexed/skins (scripts/roblox/ref_compare.py), warmth for a warm mood (hexed/skins).
+No full recording until this passes on the set's test frames."""
+import glob, os, sys
+import numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from look_deep import stills, load, table
+from look_metrics import prep, metrics
+
+# measure: (low, high)  -- the 1080p videos' own range, a little widened
+T = {"crushed (maxRGB<=0.05) %": (5.5, 8.5), "warmth R-B": (0.08, 0.15), "luma p50": (0.25, 0.48),
+     "luma p95": (0.69, 0.87), "luma p99": (0.84, 0.96), "contrast (luma std)": (0.21, 0.26),
+     "saturation mean": (0.49, 0.62), "small bright blobs (sparks/lights)": (40, 70),
+     "grain in flat areas (x1000)": (0.5, 0.95), "edge density % (Canny)": (3.5, 6.0), "flat area %": (40, 58),
+     "local contrast (tile std)": (0.075, 0.115)}
+REF = sorted(f for d in ("ghost", "hexed", "skins") for f in glob.glob(f"out/ref/deep_{d}/os_2fps/*.jpg"))[::3]
+
+if __name__ == "__main__":
+    fs = sorted(glob.glob(os.path.join(sys.argv[1], "*.jpg")))
+    assert fs and REF, "no frames"
+    t = table([stills(load(f)) for f in fs]); bad = 0
+    for k, (lo, hi) in T.items():
+        ok = lo <= t[k] <= hi; bad += not ok
+        print(f"{k:40s} {t[k]:8.3f}   target {lo}-{hi}   {'PASS' if ok else 'FAIL'}")
+    R = [metrics(prep(p)) for p in REF]; F = [metrics(prep(p)) for p in fs]
+    for k in ("sharpness", "detail"):
+        r = np.median([x[k] for x in F]) / np.median([x[k] for x in R]); ok = 0.85 <= r <= 1.15; bad += not ok
+        print(f"{k:40s} {r:8.2f}x  target 0.85-1.15x   {'PASS' if ok else 'FAIL'}")
+    print("RESULT:", "PASS" if not bad else f"FAIL ({bad})"); sys.exit(1 if bad else 0)

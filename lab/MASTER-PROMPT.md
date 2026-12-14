@@ -50,8 +50,11 @@ recording failed, you have him check it? No, have me check it.")
   A "no" with notes means fix exactly those notes and resend only what changed.
 
 OLD SOULS IN NUMBERS (the targets; every one is checked)
-- Picture (scripts/roblox/look_check.py <frames dir>, vs out/ref/q/os_*.png): sharpness, detail, brightness within 15%
-  of Old Souls; black share within 3 points; blown whites (pixels with min RGB >= 235) median <= 1%, no frame over 8%.
+- Picture targets come from his three 1080p videos (reference videos/os-ghost/hexed/skins-1080.mp4), NOT from
+  old-souls.mp4: that copy is 360p and its compression softens detail, kills grain and invents little lights
+  (scripts/roblox/ref_compare.py, 2026-12-13). Old Souls (and os-stitched-360) = pacing, camera, shot mix and by eye only.
+- Picture (scripts/roblox/look_check.py <frames dir>, vs the 1080p videos): sharpness, detail, brightness within 15%;
+  black share within 3 points; blown whites (pixels with min RGB >= 235) median <= 1%, no frame over 8%.
   White hair, white shirts and white arms keep their shading. No black rooms, no milky frames, no halos.
 - Shot mix (of all shots): wide/establishing ~25%, full figure in the set ~30%, waist-up for dialogue ~20%, prop inserts
   ~15%, true close-ups ~10% ON PEAKS ONLY. Blocky heads read as close-ups below ~6 body-studs of frame height.
@@ -107,10 +110,12 @@ STAGE 4a: SETS AND THE LOOK GATE (before a single shot is written)
   within a few studs of a white surface (handheld lantern, candle, lens fill, moon glow): it clips whites in Studio and no
   grade can bring them back. Studio bloom low (Intensity ~0.08, Threshold ~2.2). Dark interiors: expose under in Studio and
   give the set lift= (the recorder's shadow lift), never a gamma lift (it flattens white hair).
-- The recorder's look pass is already tuned to Old Souls (studio_rec.py polish v3: soften, shadow lift, black point): keep
-  it, change nothing in it without re-measuring the whole sheet.
-- GATE: record 2-3 stills per set with the cast standing in them, run look_check.py. Every measure PASS before you write
-  shots. Picture fault? Record ONE raw frame (REC_POLISH=0) first to see whether Studio or the grade causes it.
+- Sets use real Roblox materials (plaster, fabric, carpet, wood, brick, slate), like his 1080p sets: no all-smooth-plastic.
+- TUNING GATE (zaiyh, 2026-12-13: "why are you not making sure they're correct before doing this"): record 6 stills per set
+  with the cast in them and run scripts/roblox/tune_check.py (14 targets: blacks, warmth, brightness, contrast, colour,
+  little lights, grain, edges, flat area, sharpness, detail). Find the recorder settings with tune_search.py on raw frames
+  (REC_POLISH=0). EVERY target PASS before any full recording or any clip goes to zaiyh.
+- GATE: then run look_check.py on the same stills. Every measure PASS before you write shots. Picture fault? Record ONE raw frame (REC_POLISH=0) first to see whether Studio or the grade causes it.
 
 STAGE 4b: CAST AND ANIMATION
 - Real Roblox avatars only. Catalog hair, clothes and accessories go on exactly as Studio wears them (AddAccessory, no
@@ -248,6 +253,7 @@ HOW TO WORK WITH ME
 - Never launch Studio from the Start menu (it runs the installer and closes the open place). Render on my PC only.
 
 SEND CHECK: run it on every still, sheet and clip before you send it
+[ ] tune_check.py PASS on the set's 6 stills (all 14 targets) before any full recording
 [ ] look_check.py PASS (sharpness, detail, brightness, black share, blown whites)
 [ ] video_check.py PASS on the final frames (frozen <= 2%, no pops, motion >= 70% of Old Souls, median shot <= 1.3 s, none
     over 3 s, running time <= 180 s)

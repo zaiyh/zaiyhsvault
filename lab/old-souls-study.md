@@ -2,6 +2,11 @@
 
 **Measured in depth 2026-12-13: see lab/old-souls-deep-look.md (40 measures, ranked fixes; tool scripts/roblox/look_deep.py).**
 
+**Picture-quality targets now come from three 1080p videos by the same creator (2026-12-13, "1080p references" in
+lab/old-souls-deep-look.md).** old-souls.mp4 is 360p: its compression made it look softer, less grainy and fuller of
+little lights than his real picture, and that pushed us to blur frames and use smooth plastic. Old Souls still sets
+pacing, camera, shot mix and the eye check. His sets use real Roblox materials (slate, brick, fabric, metal).
+
 The bar for every Roblox Studio video (zaiyh): sets, props, animation and camera must hold up next to Old Souls.
 Measured from `reference videos/old-souls.mp4` (171.9 s, 178 shots) with a shot-by-shot camera tracker
 (LK features + similarity fit per shot) and contact sheets of every shot. Techniques only, never his story or characters.

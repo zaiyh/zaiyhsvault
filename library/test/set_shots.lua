@@ -1,14 +1,15 @@
 -- New-look set test (lab/old-souls-deep-look.md): library/sets/living_room (workspace.SetLiving), night, warm.
 -- Gran on the sofa, a kid comes in from the hall. Every shot is lit by the room's own lamps plus a warm face key.
 local CUR = ""
-SETS.living = { mood = "home", y0 = 8, floor = 0, fill = 0.8, exp = -0.9 }
+SETS.living = { mood = "home", y0 = 8, floor = 0, fill = 0.8, exp = -1.4 }
 local t0 = 0
 local function add(d, name, set, fn, emo) shot(t0, d, name, set, fn, emo); t0 += d end
 local function lv(x, z) return Vector2.new(10400 + x, z) end
-local WARM = Color3.fromRGB(255, 196, 140)
+local WARM = Color3.fromRGB(255, 228, 204)
 local function warmKey()   -- low ambient: the lamps light the room in pools, like his (flat ambient washed the walls white)
   P.Fill.PointLight.Color = WARM
-  Lighting.Ambient = Color3.fromRGB(52, 44, 40); Lighting.OutdoorAmbient = Color3.fromRGB(40, 38, 48)
+  Lighting.Ambient = Color3.fromRGB(48, 46, 46); Lighting.OutdoorAmbient = Color3.fromRGB(40, 40, 48)
+  local cc = Lighting:FindFirstChildWhichIsA("ColorCorrectionEffect"); if cc then cc.TintColor = Color3.new(1, 1, 1); cc.Contrast = 0 end
 end
 local function gran(t)   -- Gran seated on the middle cushion (seat top y 2.0)
   local g = rig("Gran"); local s = g:GetScale()

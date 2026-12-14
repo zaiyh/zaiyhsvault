@@ -129,3 +129,27 @@ What the test could NOT fix, so it is set building, not grading:
 
 Defaults for the next video: grade_os on, OSCam level, smooth materials on every set we build (texture on big floors
 only), a mood per set with a warm key on faces (C2 for day, D2 at +0.5 exposure for night), practicals in every shot.
+
+## 1080p references (2026-12-13)
+zaiyh supplied three more videos by the same creator at full quality (reference videos/os-ghost-1080, os-hexed-1080,
+os-skins-1080; os-stitched-360 is 360p like Old Souls). scripts/roblox/ref_compare.py measures all five; the full table
+is out/logs/ref_compare.csv. Picture targets now come from the three 1080p videos (look_deep, look_check, tune_check).
+
+What the 360p copy got wrong (compression artefacts, not his style):
+- grain in flat areas: 0.47 in 360p, 0.53-0.93 in 1080p. His picture is NOT smooth.
+- detail falloff: spectrum slope -3.3 in 360p, -2.5 to -3.0 in 1080p, so his picture is sharper. Our frames measured 0.39x
+  his sharpness against 1080p after we had blurred them to match the 360p copy.
+- little lights: 70 in 360p (ringing around edges counts as dots), 41-54 in 1080p.
+- edges: 3.7% in 360p, 4.2-4.4% in 1080p (hexed 10.9%, a busy town). Flat area 48% vs 52%.
+
+His style, steady across every video:
+- crushed blacks 6.7-7.6% in all five videos (ours were 20%: a real fault, not compression).
+- contrast 0.22-0.24, saturation 0.49-0.62, p95 0.69-0.87, p99 0.84-0.96 (whites never clip), bloom 1.16-1.29.
+- shots centred (interest x 0.50), the camera mostly pans and zooms slowly (pan 0.56-0.62 px/frame).
+
+Changes from video to video (it depends on the story's mood):
+- warmth: ghost -0.10 (cold blue night), hexed 0.10, skins 0.13. Pick per set; warm interiors 0.08-0.15.
+- brightness p50 0.25-0.48, sky share, top-vs-bottom brightness.
+
+Sets: his 1080p frames are built from real Roblox materials (slate floors, brick, concrete, fabric, metal), crisp, with
+strong coloured mood light. Our all-smooth-plastic sets were a reaction to the 360p copy and are dropped.

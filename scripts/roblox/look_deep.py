@@ -149,11 +149,15 @@ def table(rows):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("ours"); ap.add_argument("--os", default="out/ref/deep")
+    ap = argparse.ArgumentParser(); ap.add_argument("ours")
+    # picture-quality targets from his three 1080p videos; Old Souls exists only as a 360p copy whose compression
+    # crushes grain, sharpness and adds fake little lights (scripts/roblox/ref_compare.py, 2026-12-13). Camera motion still from Old Souls.
+    ap.add_argument("--os", default="out/ref/deep_ghost,out/ref/deep_hexed,out/ref/deep_skins"); ap.add_argument("--osmotion", default="out/ref/deep")
     ap.add_argument("--csv", default="out/logs/look_deep.csv"); ap.add_argument("--every", type=int, default=15)
     ap.add_argument("--stills", action="store_true", help="skip the motion measures (grade tuning)")
     a = ap.parse_args()
-    osS = sorted(glob.glob(os.path.join(a.os, "os_2fps", "*.jpg"))); osM = sorted(glob.glob(os.path.join(a.os, "os_30", "*.jpg")))
+    osS = sorted(f for d in a.os.split(",") for f in glob.glob(os.path.join(d, "os_2fps", "*.jpg")))[::max(1, len(a.os.split(",")))]
+    osM = sorted(glob.glob(os.path.join(a.osmotion, "os_30", "*.jpg")))
     ours = sorted(glob.glob(os.path.join(a.ours, "*.jpg")) + glob.glob(os.path.join(a.ours, "*.png")))
     if not osS or not ours: sys.exit("no frames")
     print(f"Old Souls {len(osS)} stills, {len(osM)} motion frames | ours {len(ours)} frames from {a.ours}", file=sys.stderr)

@@ -21,6 +21,9 @@ local function P(parent, name, size, cf, color, mat, shape)
 end
 local function at(x, z, y) return O + V(x, y or 0, z) end
 local function light(part, col, b, r, sh) local l = Instance.new("PointLight"); l.Color = col; l.Brightness = b; l.Range = r; l.Shadows = sh or false; l.Parent = part; return l end
+-- a lamp the eye should catch: a bright short light plus a dim long one, so the room fills without dead-black corners
+-- and without flattening the pool (lab/roblox-studio-know-how.md, "Lighting and atmosphere", 2026-12-13)
+local function lamp(part, col, b, r, sh) light(part, col, b, r, sh); return light(part, col, b * 0.3, math.min(60, r * 3)) end
 local function text(part, face, s, color, font, ppu)
   local g = Instance.new("SurfaceGui"); g.Face = face; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = ppu or 60
   g.LightInfluence = 0.8; g.Parent = part
@@ -32,9 +35,9 @@ local function cyl(parent, name, d, h, cf, color, mat)   -- an upright cylinder 
 end
 
 -- palette: one warm gold mood (Old Souls: one colour per set), small teal and red accents
-local wall, wainscot, trim, ceil = C(212, 186, 150), C(138, 96, 66), C(92, 58, 34), C(200, 178, 146)
+local wall, wainscot, trim, ceil = C(204, 192, 172), C(128, 96, 72), C(84, 60, 42), C(196, 186, 168)
 local wood, woodDark, mustard, mustardHi = C(150, 98, 58), C(104, 66, 38), C(206, 136, 50), C(224, 158, 70)
-local cream, red, teal, warmLight = C(244, 228, 200), C(158, 58, 44), C(58, 128, 136), C(255, 236, 214)
+local cream, red, teal, warmLight = C(244, 228, 200), C(158, 58, 44), C(58, 128, 136), C(255, 238, 222)
 local W, D, H = 34, 22, 12
 
 -- shell
@@ -61,11 +64,12 @@ for _, y in { 3.7, 0.35 } do
 end
 P(root, "Crown", V(W - 1, 0.5, 0.5), CF(at(0, -D / 2 + 0.75, H - 0.25)), trim)
 -- striped wallpaper above the rail (wall detail: the first build measured 70% flat area vs his 52%)
-local stripe = C(196, 168, 132)
-for x = -16, 16, 1.4 do
+local stripe = C(186, 172, 150)
+-- wallpaper stripes taken out 2026-12-13: their fine lines made the frame busier than his (edges 6.5% vs his 3.5-6)
+for x = -16, -17, 1.4 do
   if not (x > 3.6 and x < 12.4) and not (x > -15.4 and x < -10.6) then P(root, "Stripe", V(0.5, H - 4.6, 0.06), CF(at(x, -D / 2 + 0.53, 3.85 + (H - 4.6) / 2)), stripe).CanQuery = false end
 end
-for z = -10, 10, 1.4 do
+for z = -10, -11, 1.4 do
   for _, x in { -W / 2 + 0.53, W / 2 - 0.53 } do P(root, "Stripe", V(0.06, H - 4.6, 0.5), CF(at(x, z, 3.85 + (H - 4.6) / 2)), stripe).CanQuery = false end
 end
 -- the wainscot and rail stop at the doorway and window: cut them there with wall-coloured fills
@@ -95,7 +99,7 @@ local rad0 = P(win, "Radiator", V(6, 2, 0.5), CF(at(8, -D / 2 + 0.85, 1.6)), cre
 for x = -2.6, 2.6, 0.65 do P(win, "Fin", V(0.2, 1.9, 0.6), CF(rad0.Position + V(x, 0, 0.1)), C(232, 216, 190)) end
 -- a lantern on the sill: the window corner gets its own practical (a dark corner went to silhouette in the test)
 cyl(win, "SillLantern", 0.7, 0.9, CF(at(10.6, -D / 2 + 0.7, 3.9)), C(60, 44, 32))
-light(P(win, "SillFlame", V(0.35, 0.45, 0.35), CF(at(10.6, -D / 2 + 0.7, 4.55)), C(255, 196, 110), M.Neon, Enum.PartType.Ball), warmLight, 1.2, 11)
+lamp(P(win, "SillFlame", V(0.35, 0.45, 0.35), CF(at(10.6, -D / 2 + 0.7, 4.55)), C(255, 196, 110), M.Neon, Enum.PartType.Ball), warmLight, 1.2, 11)
 -- the street outside: a building across the road whose lit windows are the "little lights" Old Souls is full of
 local out = Instance.new("Model"); out.Name = "Outside"; out.Parent = root
 P(out, "Road", V(60, 0.5, 30), CF(at(8, -D / 2 - 16, -1.2)), C(28, 28, 36))
@@ -111,19 +115,25 @@ for cx = -9, 9 do
 end
 local moon = P(out, "Moon", V(5, 5, 5), CF(at(22, -D / 2 - 40, 36)), C(255, 244, 214), M.Neon, Enum.PartType.Ball)
 local post = P(out, "StreetLampPost", V(0.4, 9, 0.4), CF(at(1, -D / 2 - 8, 4.5)), C(30, 30, 34))
-light(P(out, "StreetLamp", V(1.1, 0.7, 1.1), CF(at(1, -D / 2 - 8, 9)), warmLight, M.Neon), warmLight, 1.2, 14)
+lamp(P(out, "StreetLamp", V(1.1, 0.7, 1.1), CF(at(1, -D / 2 - 8, 9)), warmLight, M.Neon), warmLight, 1.2, 14)
 
 -- string lights over the window and along the bookshelf: small warm bulbs, every fourth one lights the wall
 local function stringLights(a, b, n, sag)
   for i = 0, n do
     local u = i / n; local p = a:Lerp(b, u) - V(0, sag * 4 * u * (1 - u), 0)
-    local bulb = P(root, "Bulb", V(0.42, 0.42, 0.42), CF(p), C(255, 226, 170), M.Neon, Enum.PartType.Ball)
+    local bulb = P(root, "Bulb", V(0.6, 0.6, 0.6), CF(p), C(255, 246, 220), M.Neon, Enum.PartType.Ball)
     bulb.CanQuery = false; bulb.CastShadow = false
     if i % 4 == 0 then light(bulb, warmLight, 0.35, 5) end
   end
 end
 stringLights(at(2.2, -D / 2 + 1, 10.2), at(13.8, -D / 2 + 1, 10.2), 18, 0.7)
 stringLights(at(-16, -6.8, 9.6), at(-16, -1.2, 9.6), 10, 0.4)
+-- head-height runs behind where people stand and sit: lights in frame behind faces, like his rooms
+stringLights(at(-11, -D / 2 + 0.9, 6.9), at(2.5, -D / 2 + 0.9, 6.9), 44, 0.5)
+stringLights(at(-11, -D / 2 + 0.9, 5.3), at(2.5, -D / 2 + 0.9, 5.3), 44, 0.4)
+stringLights(at(-16, -9, 6.6), at(-16, 6, 6.6), 44, 0.5)
+stringLights(at(16, -9, 7.2), at(16, 6, 7.2), 44, 0.5)
+stringLights(at(4, -D / 2 + 0.9, 2.9), at(12, -D / 2 + 0.9, 2.9), 26, 0.2)
 -- fairy lights along the ceiling edges: the "little lights" Old Souls rooms are full of
 stringLights(at(-16, -10, 11.3), at(-16, 9, 11.3), 22, 0.5)
 stringLights(at(16, -10, 11.3), at(16, 9, 11.3), 22, 0.5)
@@ -172,7 +182,7 @@ local fl = Instance.new("Model"); fl.Name = "FloorLamp"; fl.Parent = root
 cyl(fl, "Base", 1.4, 0.3, CF(at(-9.6, -9, 0.15)), C(60, 44, 32))
 P(fl, "Pole", V(0.22, 6.6, 0.22), CF(at(-9.6, -9, 3.4)), C(190, 150, 70), M.Metal)
 local shade = cyl(fl, "Shade", 2.0, 1.5, CF(at(-9.6, -9, 7.2)), cream); shade.Transparency = 0.1
-light(P(fl, "Bulb", V(0.6, 0.6, 0.6), CF(at(-9.6, -9, 6.9)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 1.6, 18, true)
+lamp(P(fl, "Bulb", V(0.6, 0.6, 0.6), CF(at(-9.6, -9, 6.9)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 1.6, 18, true)
 
 -- side table + table lamp (right of the sofa)
 local st = Instance.new("Model"); st.Name = "SideTable"; st.Parent = root
@@ -180,12 +190,12 @@ P(st, "Top", V(2.4, 0.3, 2.4), CF(at(5.2, -8.8, 2.3)), wood)
 P(st, "Body", V(2.0, 2.2, 2.0), CF(at(5.2, -8.8, 1.1)), woodDark)
 P(st, "LampBase", V(0.9, 1.2, 0.9), CF(at(5.2, -8.8, 3.05)), C(190, 120, 60), nil, Enum.PartType.Ball)
 local tshade = cyl(st, "LampShade", 1.5, 1.0, CF(at(5.2, -8.8, 4.15)), cream); tshade.Transparency = 0.1
-light(P(st, "LampBulb", V(0.4, 0.4, 0.4), CF(at(5.2, -8.8, 3.95)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 1.0, 12)
+lamp(P(st, "LampBulb", V(0.4, 0.4, 0.4), CF(at(5.2, -8.8, 3.95)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 1.0, 12)
 
 -- ceiling pendant over the coffee table
 P(root, "Cord", V(0.08, 3, 0.08), CF(at(-2, -3.4, H - 1.5)), C(30, 30, 30))
 local dome = cyl(root, "Pendant", 1.8, 0.8, CF(at(-2, -3.4, H - 3.3)), C(200, 150, 70), M.Metal)
-light(P(root, "PendantBulb", V(0.5, 0.5, 0.5), CF(at(-2, -3.4, H - 3.8)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 0.9, 14)
+lamp(P(root, "PendantBulb", V(0.5, 0.5, 0.5), CF(at(-2, -3.4, H - 3.8)), C(255, 214, 150), M.Neon, Enum.PartType.Ball), warmLight, 0.9, 14)
 
 -- bookshelf on the left wall (books in the palette), photos, a plant on top
 local bs = Instance.new("Model"); bs.Name = "Bookshelf"; bs.Parent = root
@@ -259,6 +269,25 @@ for k = 0, 6 do P(root, "Leaf", V(1.3, 1.3, 1.3), CF(at(14.2 + math.cos(k) * 0.6
 cyl(root, "Basket", 2.0, 1.4, CF(at(-13.5, 6.5, 0.7)), C(196, 150, 96))
 P(root, "Blanket", V(1.6, 0.6, 1.6), CF(at(-13.5, 6.5, 1.6)) * CFrame.Angles(0, rad(20), rad(6)), teal)
 
+-- real Roblox materials, the way his 1080p sets are built (slate, brick, fabric, wood): the smooth-plastic look came
+-- from measuring a blurry 360p copy of Old Souls (scripts/roblox/ref_compare.py, 2026-12-13)
+local function mat(name) local ok, m = pcall(function() return Enum.Material[name] end); return ok and m or M.SmoothPlastic end
+local BY = {
+  -- walls stay smooth paint: plaster on every wall made the frame busier than his (flat area 34% vs his 40-58%)
+  Plaster = { "Hall" },
+  Fabric = { "Seat", "BackCushion", "Pillow", "Throw", "ThrowDrop", "Curtain", "Blanket", "Coat", "Bag" },
+  Carpet = { "Rug", "RugInner", "RugCentre" },
+  Wood = { "TableTop", "TableShelf", "TableLeg", "Shelf", "Side", "Trim", "Crown", "DoorFrameL", "DoorFrameR", "DoorFrameT", "Wainscot", "Top", "Body", "Stand", "GalleryFrame", "PhotoFrame", "WallSign", "ClockRim", "HallFloor", "Leg" },
+  Brick = { "Building" }, Asphalt = { "Road" }, Metal = { "Radiator", "Fin", "StreetLampPost" },
+}
+local want = {}; for m, names in BY do for _, n in names do want[n] = mat(m) end end
+for _, d in root:GetDescendants() do
+  if d:IsA("BasePart") and d.Material ~= M.Neon and d.Material ~= M.Glass and want[d.Name] then
+    local pm = d.Parent and d.Parent.Name or ""
+    if not (d.Name == "Body" and pm == "TV") then d.Material = want[d.Name] end
+  end
+end
+for _, n in { "Sofa", "Armchair" } do for _, d in root[n]:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Leg" then d.Material = mat("Fabric") end end end
 root.Parent = workspace
 local n, lights = 0, 0
 for _, d in root:GetDescendants() do if d:IsA("BasePart") then n += 1 elseif d:IsA("Light") then lights += 1 end end
