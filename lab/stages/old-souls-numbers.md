@@ -36,7 +36,7 @@ Blocky heads read as close-ups below ~6 body-studs of frame height.
 
 ## Voice, captions, sound
 - Voice ~205 wpm overall, the reveal slower (~163 wpm), median pause ~0.3 s.
-- Length: his video is 2:52. Ours 2:30-3:00 = at most ~600 words.
+- Length: his video is 2:52. Ours: set per video by zaiyh's target (words = minutes x 205), never over ~600 words.
 - Captions: one white word, hard switch on the word's first frame, same spot, never blank, no pop/fade/slide
   (captionStyle 'oldsouls', `src/remotion/Captions.tsx` CAPTION_OLD_SOULS). Other text lives IN the world.
 - Sound: voice on top; music clearly audible on a PHONE speaker (check through a 350 Hz high-pass); stereo; effects fit.

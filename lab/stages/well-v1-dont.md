@@ -12,7 +12,7 @@ gate in the stage files. Post-mortem: `lab/lessons.md`. The reviewer checks ever
 | 4 | Nobody moved: 80 of 123 shots near-static, people facing the lens arms out (A-pose). Motion 31% of Old Souls. | Every shot has an action. No idle A-pose ever. Background people move too. video_check: motion >= 70% of Old Souls. |
 | 5 | Camera nothing like Old Souls: slow, eye level, waist-up, centred, the close()/facing() helpers everywhere. | Shot plan built from the grammar before any code; our frames placed next to his at the same beat. Helpers are tools, not a style. |
 | 6 | Shots 1.8 s median, up to 3.8 s (OS ~0.8 s); 32 cuts/min vs 78. | Cut on words: a line of 2+ s is 2-3 angles or a jump-cut push. Median <= 1.3 s, none over 3 s. |
-| 7 | 3:48 long (OS 2:52): 772-word script. | Script <= ~600 words; running time stated before approval. Target 2:30-3:00. |
+| 7 | 3:48 long (OS 2:52): 772-word script. | Script <= ~600 words; running time stated before approval. Target length set per video. |
 | 8 | Shots with nobody in them for 2-4 s: empty room, pipes, a note macro, jars, a facade. | No-face shots max 1 s, only as inserts that name the line. |
 | 9 | The same setup over and over: Gran facing the lens ~20 times; the same head-from-below for 7 s; 12 shaft POVs. | No setup more than 2 shots in a row; each set gets wide, full, low 3/4, over-shoulder, insert. |
 | 10 | Shaft and rim POVs: tunnels of blown-white rings, half the frame stone, tiny figures. | Max 2 POVs per video. No surface within 3 studs of a light. A POV frames a FACE. |

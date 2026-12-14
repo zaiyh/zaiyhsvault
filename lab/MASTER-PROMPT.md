@@ -75,7 +75,7 @@ the video's Shots.lua.
 - New video: create `projects/<video>/gates.json` first (see `stages/0-start.md`).
 
 ## 5. How to work with zaiyh
-- Do the work; don't over-ask. Ask only for real choices (titles, a look, a reference) and anything unclear.
+- Do the work; don't over-ask. Ask only for real choices (a look, a reference) and anything unclear.
 - He gives all his notes in one message. Fix exactly those notes and resend only what changed.
 - Change only what he named. Small fixes are spliced in (re-render only those frames; sound-only notes re-mix and copy
   the picture).
@@ -106,7 +106,7 @@ Pick the column for the length his script times to (words / 205 wpm). Between le
 - Set the look before the shots; fix the shot mix on paper; use the angle solver.
 - Numbers before pictures: run the scripts; look at images only where a number fails.
 - Reviewer: one full round, then changed shots only, at most 3 rounds.
-- Helper agents only where they pay back (the reviewer, a whole set in Blender). Small fixes: do them myself.
+- Helper agents only where they pay back (the reviewer, a big library prop in Blender). Small fixes: do them myself.
 - After the video, show zaiyh where the usage went.
 
 ## 7. When zaiyh rejects something
@@ -118,7 +118,7 @@ the next chat reads it where it applies. Then fix it.
 ## Reference (open when a stage needs it, not up front)
 - `lab/stages/old-souls-numbers.md`: every target number.
 - `lab/stages/well-v1-dont.md`: the 15 faults of the scrapped Well v1 and the gate that stops each one.
-- `lab/story/`: story rules (the 10/10 gates), script rules, titles.
+- `skills/script-rewrite/SKILL.md`: all script rules (newest), the 10/10 gates. `lab/story/` is the older version.
 - `lab/old-souls-study.md`: his story, camera and world, studied.
 - `lab/roblox-studio-know-how.md`: rendering, animation, faces, light, camera maths, kits, traps.
 - `out/ref/os_clips/index.md`: 23 Old Souls reference clips; every shot-plan row names one.

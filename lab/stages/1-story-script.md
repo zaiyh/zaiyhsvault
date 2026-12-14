@@ -18,11 +18,11 @@ The notes below are the older version of the same rules; where they differ, the 
   nothing, anything that reads as machine-written.
 
 ## Length
-- At most ~600 words (2:30-3:00 at 205 wpm). Always show "N words = M:SS" with the script.
+- Length is set per video (zaiyh 2026-12-14): words = target minutes x 205, never over ~600. Always show "N words = M:SS".
 - The Well's 772 words gave 3:48: "extremely long".
 
 ## Gates
-- Score every gate in `lab/story/story-rules.md` (also there: script-rules, titles-and-scripts, title-script-style). Show zaiyh the table only when every
+- Score every gate in `skills/script-rewrite/SKILL.md` (step 4). Send zaiyh the table only when every
   gate is honestly 10/10. Name the weak gate and fix it first.
 
 ## Checklist

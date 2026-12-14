@@ -1,4 +1,4 @@
-> OLDER RULES (background only). zaiyh 2026-12-14: the newest rules win. The current merged list is `skills/script-rewrite/SKILL.md`; where this file disagrees, the skill wins.
+> OLDER RULES (background only). zaiyh 2026-12-14: the newest rules win. The current merged list is `skills/script-rewrite/SKILL.md`; where this file disagrees, the skill, `lab/MASTER-PROMPT.md` and `lab/stages/` win (e.g. this file's 188 wpm, 370-435 words, "In this world" openers, nicknames, ~1.4 s shots and silent 1 s end hold are all replaced).
 
 # Script, pacing and caption rules
 
