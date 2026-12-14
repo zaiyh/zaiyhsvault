@@ -41,8 +41,8 @@ local rng = Random.new(7)
 ---------------------------------------------------------------- ground
 newChunk("Ground")
 P("Ground", V(420, 2, 420), at(0, -0.95, 0), C(64, 62, 58), M.Ground)
-P("Street", V(20, 0.4, 400), at(0, 0.2, 0), C(98, 96, 92), M.Cobblestone)
-P("Square", V(48, 0.42, 44), at(0, 0.21, 0), C(112, 108, 100), M.Pavement)
+P("Street", V(20, 0.4, 400), at(0, 0.2, 0), C(100, 96, 90), M.Concrete) -- set gate: cobbles doubled the edge count
+P("Square", V(48, 0.42, 44), at(0, 0.21, 0), C(112, 108, 100), M.Concrete)
 cylY("GapCircle", 12, 0.44, at(0, 0.22, 0), C(88, 92, 96), M.Slate)
 for _, x in { -10.4, 10.4 } do P("Kerb", V(0.8, 0.6, 400), at(x, 0.3, 0), stone, M.Concrete) end
 for _, x in { -11.6, 11.6 } do P("Walk", V(2.2, 0.5, 400), at(x, 0.25, 0), C(118, 112, 104), M.Pavement) end
@@ -481,10 +481,9 @@ local function stringRun(a, b, sag, step)
     prev = p
   end
 end
-for z = -180, 180, 26 do
-  if math.abs(z) > 26 then stringRun(O + V(-12.8, 12.5, z), O + V(12.8, 12.5, z + 6), 1.8, 1.5) end
+for z = -180, 180, 52 do
+  if math.abs(z) > 26 then stringRun(O + V(-12.8, 12.5, z), O + V(12.8, 12.5, z + 6), 1.8, 2.2) end
 end
-stringRun(O + V(-24, 14, -22), O + V(24, 14, 22), 2.2); stringRun(O + V(-24, 14, 22), O + V(24, 14, -22), 2.2)
 stringRun(O + V(-24, 14, -22), O + V(24, 14, -22), 1.6); stringRun(O + V(-24, 14, 22), O + V(24, 14, 22), 1.6)
 flush()
 

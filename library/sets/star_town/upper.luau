@@ -90,6 +90,25 @@ for _, x in { -9, 9 } do
 end
 flush()
 
+---------------------------------------------------------------- party festoons (set gate: 12 small lights vs his 40-70; the party is in the script)
+newChunk("Festoons")
+local function festoon(a, b, sag)
+  local n = math.floor((b - a).Magnitude / 1.3)
+  for i = 0, n do
+    local u = i / n; local p = a:Lerp(b, u) - V(0, sag * 4 * u * (1 - u), 0)
+    local bl = P("Festoon", V(0.38, 0.38, 0.38), CF(p), ({ C(255, 176, 84), C(255, 206, 130), C(255, 150, 70) })[i % 3 + 1], M.Neon, Enum.PartType.Ball); bl.CanQuery = false; bl.CastShadow = false
+    if i % 6 == 3 then light(bl, C(255, 200, 140), 0.6, 10) end
+  end
+  P("FestoonWire", V(0.06, 0.06, (b - a).Magnitude), CFrame.lookAt((a + b) / 2, b), C(40, 34, 28), M.SmoothPlastic).CanQuery = false
+end
+local function fpost(x, z) P("FestoonPost", V(0.4, 9, 0.4), at(x, 4.5, z), GOLD, M.Foil); P("FestoonCap", V(0.7, 0.7, 0.7), at(x, 9.1, z), GOLD, M.Foil, Enum.PartType.Ball) end
+for z = -92, 92, 14 do if math.abs(z) > 14 then fpost(-6.5, z); fpost(6.5, z)
+  festoon(O + V(-6.5, Y + 8.6, z), O + V(6.5, Y + 8.6, z), 1.4)
+  if z + 14 <= 92 and math.abs(z + 14) > 14 then for _, x in { -6.5, 6.5 } do festoon(O + V(x, Y + 8.6, z), O + V(x, Y + 8.6, z + 14), 1.0) end end end end
+for x = -72, 72, 16 do if math.abs(x) > 10 then for _, z in { -40, 40 } do fpost(x, z + 3) end end end
+for x = -72, 56, 16 do if math.abs(x) > 10 and math.abs(x + 16) > 10 then for _, z in { -40, 40 } do festoon(O + V(x, Y + 8.6, z + 3), O + V(x + 16, Y + 8.6, z + 3), 1.2) end end end
+flush()
+
 ---------------------------------------------------------------- the UPPER TOWN gate and the fountain
 newChunk("Gate")
 for _, x in { -6, 6 } do P("GatePillar", V(2.4, 14, 2.4), at(x, 7, -96), C(214, 200, 176), M.Marble); P("PillarCap", V(3.2, 1, 3.2), at(x, 14.5, -96), GOLD, M.Foil) end
