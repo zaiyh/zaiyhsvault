@@ -1,4 +1,4 @@
-# Stage 3: sets and the look
+﻿# Stage 3: sets and the look
 
 Before a single shot is written. Ends with `look_gate` (tune_check + look_check PASS on every set).
 
@@ -43,7 +43,7 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Detail edges and corners, not just the actors' spot; check stills from several angles. (688)
 - Towns are lived in: ordinary people outnumber the main cast, plus stalls, carts, animals; extras do jobs. (710, 62)
 - Model what the script names properly, never as a plain shape (a cake is not a white cylinder). (105, 706)
-- Colour arc: open brighter and cooler, end darker and warmer (golden hour for a finale). (90, 131, 289)
+- Colour arc: open brighter and cooler, end darker and warmer (golden hour for a finale). zaiyh confirmed 2026-12-14. (90, 131, 289)
 - Change lighting in small steps: one change, one still. (778)
 - Effects sized for a phone; VFX bursts moderate; a light pillar never starts at a character's feet. (129, 723)
 - A story colour change must contrast with the outfit (a lavender sweater hid blue skin). (92)

@@ -18,8 +18,10 @@ copying them. After each video: update its row in `Vault/Videos.md` and "Right n
   at its top AND into the stage file they belong to.
 - Reference when a stage needs it: `lab/old-souls-study.md`, `lab/roblox-studio-know-how.md` (rendering, animation,
   faces, light, camera maths, kits, traps).
-- Older pipelines (Three.js `src/`, Blender `scripts/blender/`, `skills/blocky-3d-story-video/SKILL.md`, `lab/TEMPLATE.md`)
-  made the earlier videos: use them only if zaiyh asks.
+- Roblox Studio is the only engine (zaiyh, 2026-12-14). The Three.js engine, the old story-video skill, TEMPLATE.md and
+  the old-engine projects were deleted that day (they're in git history before that commit). What stays outside
+  `scripts/roblox/`: Remotion (`src/remotion`, only the BlenderFinal composition: frames + captions + audio),
+  `scripts/blender/props/` (builds library props) and `scripts/blender/mixamo_to_r6.py` (converts Mixamo clips).
 - Finished videos: Star Gap is in progress; The Well v1 was scrapped; Sky Drill (2026-12-12), Royals (2026-12-11) and
   Liars Blue (2026-12-09) are approved.
 - Fights and action beats: follow `skills/fight-scenes-animations-vfx/SKILL.md` ("Fight scenes / animations with VFX").

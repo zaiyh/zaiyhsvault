@@ -1,4 +1,4 @@
-# Stage 4: cast and animation
+﻿# Stage 4: cast and animation
 
 Checked by zaiyh in the V1 clip (stage 6).
 
@@ -43,4 +43,4 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Keep crowds out of a walker's lane. Climbers follow the step under the foot and tilt with the slope. (357, 328)
 - Vehicles turn so the front points along the path. Props tied to something vanish with it. (499, 206)
 - Robots or costumes go over the same body as the cast. Clothes chosen per video say who each character is. (779, 76)
-- One of zaiyh's main characters appears in every video; all others are new. (80)
+- One of zaiyh's main characters appears in every video; all others are new. zaiyh confirmed 2026-12-14. (80)

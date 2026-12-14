@@ -19,7 +19,7 @@ Ends with `script_yes` (zaiyh's words). It only reaches him at 10/10.
 - The Well's 772 words gave 3:48: "extremely long".
 
 ## Gates
-- Score every gate in `skills/blocky-3d-story-video/references/story-rules.md`. Show zaiyh the table only when every
+- Score every gate in `lab/story/story-rules.md` (also there: script-rules, titles-and-scripts, title-script-style). Show zaiyh the table only when every
   gate is honestly 10/10. Name the weak gate and fix it first.
 
 ## Checklist

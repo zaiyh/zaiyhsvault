@@ -75,6 +75,7 @@ Then put the rule into the stage file it belongs to, so the next chat reads it w
 ## Reference (open when a stage needs it, not up front)
 - `lab/stages/old-souls-numbers.md`: every target number.
 - `lab/stages/well-v1-dont.md`: the 15 faults of the scrapped Well v1 and the gate that stops each one.
+- `lab/story/`: story rules (the 10/10 gates), script rules, titles.
 - `lab/old-souls-study.md`: his story, camera and world, studied.
 - `lab/roblox-studio-know-how.md`: rendering, animation, faces, light, camera maths, kits, traps.
 - `out/ref/os_clips/index.md`: 23 Old Souls reference clips; every shot-plan row names one.

@@ -8,6 +8,9 @@ Take his techniques only, never his story, characters or sets.
 - `old-souls.mp4` is 360p: its compression softens detail, kills grain and invents little lights. Use it (and
   os-stitched-360) for pacing, camera and shot mix, and by eye only.
 
+## Frame
+- Every video is 1080x1920, vertical (9:16), 30 fps (zaiyh confirmed 2026-12-14).
+
 ## Picture (`scripts/roblox/look_check.py <frames dir>`)
 - Sharpness, detail, brightness: within 15% of his.
 - Black share: within 3 points.
