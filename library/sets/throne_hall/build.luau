@@ -42,6 +42,35 @@ local function label(parent, s, x, y, w, h, col, font)
   t.BackgroundTransparency = 1; t.Text = s; t.TextScaled = true; t.Font = font or Enum.Font.Fantasy; t.TextColor3 = col; t.Parent = parent; return t
 end
 local rnd = Random.new(1215)
+-- fire and smoke are ParticleEmitters with Studio's own flame/smoke textures, never balls (zaiyh 2026-12-15: the ball
+-- fire and smoke "looks horrible"). s scales sizes and speeds: 1 = a brazier, ~10 = a burning house seen from the hall.
+local FIRE_TEX, SMOKE_TEX = "rbxasset://textures/particles/fire_main.dds", "rbxasset://textures/particles/smoke_main.dds"
+local function NS(a, b, c) return NumberSequence.new({ NumberSequenceKeypoint.new(0, a), NumberSequenceKeypoint.new(0.5, b), NumberSequenceKeypoint.new(1, c) }) end
+local function emitter(parent, name, cf, size)
+  local a = P(parent, name, size, cf, C(0, 0, 0)); a.Transparency = 1; a.CastShadow = false; a.CanQuery = false; a.CanCollide = false
+  return a
+end
+local function fire(parent, cf, s, w)
+  local a = emitter(parent, "Fire", cf, V(w or s, 0.2, w or s))
+  local e = Instance.new("ParticleEmitter"); e.Name = "Flame"; e.Texture = FIRE_TEX
+  e.Rate = 24; e.Lifetime = NumberRange.new(0.6, 1.1); e.Speed = NumberRange.new(2 * s, 4 * s)
+  e.SpreadAngle = Vector2.new(12, 12); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-60, 60)
+  e.Size = NS(1.1 * s, 0.9 * s, 0.2 * s); e.Transparency = NS(0.25, 0.35, 1)
+  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(255, 214, 120)), ColorSequenceKeypoint.new(0.4, C(255, 128, 40)), ColorSequenceKeypoint.new(1, C(190, 50, 20)) })
+  e.LightEmission = 0.7; e.LightInfluence = 0; e.Brightness = 1.3; e.Parent = a
+  return a, e
+end
+local function smoke(parent, cf, s, wind)
+  local a = emitter(parent, "Smoke", cf, V(s, 0.2, s))
+  local e = Instance.new("ParticleEmitter"); e.Name = "Smoke"; e.Texture = SMOKE_TEX
+  e.Rate = 10; e.Lifetime = NumberRange.new(8, 11); e.Speed = NumberRange.new(2.4 * s, 3.2 * s)
+  e.SpreadAngle = Vector2.new(6, 6); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-8, 8)
+  e.Acceleration = wind or V(-0.25 * s, 0, 0); e.Drag = 0.15
+  e.Size = NS(0.7 * s, 1.8 * s, 3.2 * s); e.Transparency = NS(0.15, 0.3, 1)
+  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(34, 30, 30)), ColorSequenceKeypoint.new(1, C(70, 64, 62)) })
+  e.LightInfluence = 0.4; e.Parent = a
+  return a, e
+end
 
 -- palette: warm cream stone, honey limestone trim, royal red + gold, dark oak, black iron, cool marble
 local stone, stoneLow, trim = C(190, 172, 146), C(156, 138, 114), C(176, 150, 110)
@@ -185,8 +214,10 @@ for _, s in { -1, 1 } do
     P(sco, "Plate", V(0.3, 1.6, 0.9), CF(at(s * (XA - 0.15), z, 11)), iron, M.Metal)
     P(sco, "Arm", V(1.2, 0.25, 0.25), CF(at(s * (XA - 0.8), z, 10.6)), iron, M.Metal)
     local t = cyl(sco, "Torch", 0.45, 1.8, CF(at(s * (XA - 1.35), z, 11.2)), oakDark, M.Wood)
-    local f = ball(sco, "Flame", 0.7, CF(at(s * (XA - 1.35), z, 12.35)), flame, M.Neon); f.CastShadow = false
-    light(f, C(255, 170, 90), 0.9, 12)
+    -- torch head: small glowing wrap + particle flame (no ball flames, lessons 2026-12-15)
+    local f = cyl(sco, "Head", 0.55, 0.35, CF(at(s * (XA - 1.35), z, 12.2)), C(255, 120, 50), M.Neon); f.CastShadow = false
+    fire(sco, CF(at(s * (XA - 1.35), z, 12.3)), 0.55, 0.6)
+    light(f, C(255, 196, 140), 0.4, 12)   -- low + pale: 22 orange torches turned the cream stone orange
   end
   -- aisle ceiling (= gallery floor) and gallery roof
   P(wl, "AisleCeil", V(XA - XN, 1, L * 2), CF(at(s * (XN + XA) / 2, 0, HA + 0.5)), stoneLow)
@@ -269,7 +300,7 @@ for _, z in { -48, -14, 14, 44 } do
     P(ch, "Spoke", V(0.25, 0.25, 4), CF(at(math.cos(a) * 2, z + math.sin(a) * 2, y + 0.2)) * CFrame.Angles(0, -a + math.pi / 2, 0), gold, M.Metal) end
   ball(ch, "Hub", 1.2, CF(at(0, z, y + 0.2)), gold, M.Metal)
   local hub = P(ch, "LightCore", V(0.4, 0.4, 0.4), CF(at(0, z, y - 1.5)), gold, M.Metal); hub.Transparency = 1
-  light(hub, C(255, 196, 130), 1.1, 26)
+  light(hub, C(255, 236, 214), 0.45, 26)   -- near-white: 1.1 orange lit the galleries yellow
 end
 task.wait()
 
@@ -337,35 +368,6 @@ P(can, "Valance", V(13.2, 1.6, 0.25), CF(at(0, -L + 7.5, 23.2)), red, M.Fabric)
 for _, s in { -1, 1 } do P(can, "ValanceSide", V(0.25, 1.6, 7), CF(at(s * 6.6, -L + 4, 23.2)), red, M.Fabric) end
 P(can, "Fringe", V(13.4, 0.25, 0.3), CF(at(0, -L + 7.6, 22.3)), gold, M.Fabric)
 for x = -6, 6, 1 do ball(can, "Tassel", 0.35, CF(at(x, -L + 7.65, 22)), gold, M.Fabric) end
--- fire and smoke are ParticleEmitters with Studio's own flame/smoke textures, never balls (zaiyh 2026-12-15: the ball
--- fire and smoke "looks horrible"). s scales sizes and speeds: 1 = a brazier, ~10 = a burning house seen from the hall.
-local FIRE_TEX, SMOKE_TEX = "rbxasset://textures/particles/fire_main.dds", "rbxasset://textures/particles/smoke_main.dds"
-local function NS(a, b, c) return NumberSequence.new({ NumberSequenceKeypoint.new(0, a), NumberSequenceKeypoint.new(0.5, b), NumberSequenceKeypoint.new(1, c) }) end
-local function emitter(parent, name, cf, size)
-  local a = P(parent, name, size, cf, C(0, 0, 0)); a.Transparency = 1; a.CastShadow = false; a.CanQuery = false; a.CanCollide = false
-  return a
-end
-local function fire(parent, cf, s, w)
-  local a = emitter(parent, "Fire", cf, V(w or s, 0.2, w or s))
-  local e = Instance.new("ParticleEmitter"); e.Name = "Flame"; e.Texture = FIRE_TEX
-  e.Rate = 24; e.Lifetime = NumberRange.new(0.6, 1.1); e.Speed = NumberRange.new(2 * s, 4 * s)
-  e.SpreadAngle = Vector2.new(12, 12); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-60, 60)
-  e.Size = NS(1.1 * s, 0.9 * s, 0.2 * s); e.Transparency = NS(0.25, 0.35, 1)
-  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(255, 214, 120)), ColorSequenceKeypoint.new(0.4, C(255, 128, 40)), ColorSequenceKeypoint.new(1, C(190, 50, 20)) })
-  e.LightEmission = 0.7; e.LightInfluence = 0; e.Brightness = 1.3; e.Parent = a
-  return a, e
-end
-local function smoke(parent, cf, s, wind)
-  local a = emitter(parent, "Smoke", cf, V(s, 0.2, s))
-  local e = Instance.new("ParticleEmitter"); e.Name = "Smoke"; e.Texture = SMOKE_TEX
-  e.Rate = 10; e.Lifetime = NumberRange.new(8, 11); e.Speed = NumberRange.new(2.4 * s, 3.2 * s)
-  e.SpreadAngle = Vector2.new(6, 6); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-8, 8)
-  e.Acceleration = wind or V(-0.25 * s, 0, 0); e.Drag = 0.15
-  e.Size = NS(0.7 * s, 1.8 * s, 3.2 * s); e.Transparency = NS(0.15, 0.3, 1)
-  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(34, 30, 30)), ColorSequenceKeypoint.new(1, C(70, 64, 62)) })
-  e.LightInfluence = 0.4; e.Parent = a
-  return a, e
-end
 
 -- braziers at the dais corners and in front of the circle
 for _, p in { V(-11.5, 0, -51), V(11.5, 0, -51), V(-9, 0, -18), V(9, 0, -18) } do
@@ -376,8 +378,8 @@ for _, p in { V(-11.5, 0, -51), V(11.5, 0, -51), V(-9, 0, -18), V(9, 0, -18) } d
   cyl(br, "Bowl", 2.6, 0.9, CF(at(x, z, 4.3)), iron, M.Metal)
   cyl(br, "Rim", 2.9, 0.25, CF(at(x, z, 4.8)), gold, M.Metal)
   local coals = cyl(br, "Coals", 2.2, 0.2, CF(at(x, z, 4.85)), C(255, 110, 40), M.Neon); coals.CastShadow = false
-  fire(br, CF(at(x, z, 4.95)), 1.7, 1.8)
-  light(coals, C(255, 150, 70), 1.2, 14)
+  fire(br, CF(at(x, z, 4.95)), 1.3, 1.8)   -- 1.7 read too tall next to the cast
+  light(coals, C(255, 170, 100), 0.8, 14)
 end
 task.wait()
 
@@ -551,7 +553,7 @@ for _, v in { V(-46, 0, -270), V(46, 0, -266), V(-14, 0, -282), V(-120, 0, -276)
     fire(vg, CF(at(x, z, 36.2)), rnd:NextNumber(4.5, 6.5), 5)
   end
   local core = emitter(vg, "Glow", CF(at(v.X, v.Z + 6, 38)), V(1, 1, 1))   -- light only: a visible glow ball read as a blob
-  light(core, C(255, 120, 50), 5, 50)
+  light(core, C(255, 120, 50), 2.5, 50)   -- 5 lit the smoke orange; the columns must read dark
   smoke(vg, CF(at(v.X, v.Z, 40)), 16, V(-2.2, 0, 0.6))   -- one tall column drifting left in the wind
 end
 -- Studio stops drawing particles ~250 studs from the camera: the fire and smoke vanished from the hall (2026-12-15).

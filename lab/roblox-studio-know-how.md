@@ -59,6 +59,11 @@ end
 - Story lights `Shadows = false` unless the shadow matters (render speed). Too many lamps blow out a room.
 - One colour world per place; neon mixed with pastels reads shrill.
 
+- Many practical lights tint the whole set (Shield Summon throne hall 2026-12-15): 22 orange torch PointLights
+  (0.9) + chandeliers (1.1, range 26) turned cream stone orange and lit the window smoke orange. Find it with a still
+  with every set light off; then keep practicals low (0.4-0.8) and near-white for big-range ones (chandeliers).
+  look_deep warmth R-B 2.69x -> 1.65x Old Souls.
+
 ## Camera (maths only; framing and pacing = Old Souls)
 - Blend look directions as yaw/pitch, never as vectors (opposites cancel and the view tips into sky/floor):
 ```lua
