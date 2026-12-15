@@ -33,11 +33,11 @@ base = sub(base, 'if A and A:GetAttribute("WL") then return end\n  if A then A.N
 # light_faces.py, uploads in assets/roblox/talkfaces/light + backrow)
 BRFACE = r'''local BRFACE = {
   MC = { sad = "rbxassetid://87921117710959", happy = "rbxassetid://121264171641227", worried = "rbxassetid://106675218285257", shocked = "rbxassetid://139645673561003" },   -- v2: eye-led (heavy lids / small irises), zaiyh "emotion ... expressed on their face"
-  Hana = { sad = "rbxassetid://85688451557460", happy = "rbxassetid://124212583552936", worried = "rbxassetid://133418905438943", shocked = "rbxassetid://73330427315678" },
-  Ryo = { sad = "rbxassetid://109485874763334", happy = "rbxassetid://100947397069561", worried = "rbxassetid://86571920168037", shocked = "rbxassetid://79647048664937" },
-  RyoA = { sad = "rbxassetid://92746242837075", happy = "rbxassetid://138345375287177", worried = "rbxassetid://112243073032191", shocked = "rbxassetid://91418204910802" },
-  RyoB = { sad = "rbxassetid://123914441563150", happy = "rbxassetid://124405805040827", worried = "rbxassetid://95810456590909", shocked = "rbxassetid://105632230327842" },
-  Teacher = { sad = "rbxassetid://95557763558021", happy = "rbxassetid://134379236416148", worried = "rbxassetid://96853933454595", shocked = "rbxassetid://136091744508236" },
+  Hana = { sad = "rbxassetid://130071040290433", happy = "rbxassetid://124212583552936", worried = "rbxassetid://125979547237860", shocked = "rbxassetid://115831801520917" },
+  Ryo = { sad = "rbxassetid://108604988441056", happy = "rbxassetid://100947397069561", worried = "rbxassetid://99399154057792", shocked = "rbxassetid://126864842164663" },
+  RyoA = { sad = "rbxassetid://107025807654339", happy = "rbxassetid://138345375287177", worried = "rbxassetid://135467362769371", shocked = "rbxassetid://135196913976886" },
+  RyoB = { sad = "rbxassetid://85138090704801", happy = "rbxassetid://124405805040827", worried = "rbxassetid://129782824189550", shocked = "rbxassetid://94142053224395" },
+  Teacher = { sad = "rbxassetid://106166678852614", happy = "rbxassetid://134379236416148", worried = "rbxassetid://119844894436299", shocked = "rbxassetid://97405086954325" },
 }
 local function brFacePart(r)
   if r.Name == "MC" then return r.Head:IsA("MeshPart") and r.Head or nil end
