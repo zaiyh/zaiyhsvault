@@ -543,6 +543,13 @@ local hz = G("Horizon", out)   -- ridge + villages, scaled toward the hall at th
 for x = -420, 420, 80 do
   ball(hz, "Ridge", 240, CF(at(x, -345 + rnd:NextNumber(-25, 25), -78 + rnd:NextNumber(-10, 6))), hillC[math.floor((x + 420) / 80) % 3 + 1])
 end
+-- a dark scorched ridge line just in front of the villages, so the ruins stand on a hilltop instead of floating over
+-- the pale hazed ground (2026-12-15 still: "orange boxes floating"); wedges give it a broken silhouette
+P(hz, "RidgeBand", V(900, 30, 30), CF(at(0, -258, 16)), C(82, 88, 62), M.Grass)
+for x = -440, 440, 40 do
+  local h = rnd:NextNumber(1.5, 3.5)
+  Wd(hz, "RidgeBump", V(rnd:NextNumber(30, 60), h, 14), CF(at(x, -258, 31 + h / 2)) * CFrame.Angles(0, (x // 40) % 2 == 0 and 0 or math.pi, 0), C(70, 72, 54), M.Grass)
+end
 for _, v in { V(-46, 0, -270), V(46, 0, -266), V(-14, 0, -282), V(-120, 0, -276), V(124, 0, -272) } do   -- first two sit in the throne windows' sightlines
   local vg = G("BurningVillage", hz)
   for k = 1, 7 do
