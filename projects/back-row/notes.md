@@ -115,3 +115,9 @@ Decisions (zaiyh, 2026-12-14):
 - Two Back Row check results were logged under shield-summon by mistake (another session opened that video, and checks
   with no target go to the newest one): tech_check PASS ~20:22 and look_check FAIL ~20:47. Fixed: run_luau.py takes
   projects/<video>, and checklog matches out/<video>.
+- 2026-12-14 ~21:25 all 105 shots built (b4 s57-s82 twist, b5 s83-s110 ending). overlap_check PASS (0 LENS, 0 in view),
+  tech_check PASS, shot_mix PASS (W25 F30 M27 C5 I13 of 105, 0 closer than paper). Process slip noted: blocks 2-3 were
+  recorded before the storyboard; recordings stopped, rec_gate now gates --frames lists over 450 frames.
+  Open look question for zaiyh: the sakura crown covers the 2-A window from the ground, so the yard-to-window shots
+  (s86, s89-s93, s97) look DOWN from above the tree, not up from the grass as the paper said.
+  Crowd round MC's desk stands on free floor found by a Studio box test (12 spots). Flashbacks: classfb / stairsfb moods.

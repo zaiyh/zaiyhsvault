@@ -4,7 +4,15 @@
 -- top y 0.6 at z -16.75. Faces: the "face" column of shots.md (zaiyh 2026-12-14: faces must act).
 local CUTS = { 0, 1.12, 2.15, 3.04, 4.22, 4.75, 6.92, 8.30, 9.92, 11.04, 11.96 }
 local n = 0
-local function add(name, set, fn, emo) n += 1; shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, fn, emo) end
+-- PULL[code] = k: that shot's lens backs off along its own axis to k x its focus distance (framing sheet 2026-12-14:
+-- close inserts of flat paper/blossom measured detail 0.13-0.4x Old Souls; their surroundings carry the detail). V1 has none.
+local PULL = { s27 = 1.6, s28 = 1.5, s32 = 1.4, s50 = 1.7, s51 = 1.7, s52 = 1.7, s61 = 1.5, s68 = 1.25, s74 = 1.25,
+  s77 = 1.2, s81 = 1.4, s86 = 1.4, s87 = 1.35, s90 = 1.5, s91 = 1.4,  s95 = 1.8, }
+local function add(name, set, fn, emo)
+  n += 1; local k = PULL[name:match("^(%S+)")]
+  local f = k and function(...) local cf, vf, foc = fn(...); return cf * CFrame.new(0, 0, foc * (k - 1)), vf, foc * k end or fn
+  shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, f, emo)
+end
 local MCS, TN = { MC = "sad" }, { Teacher = "neutral" }
 
 -- hand-set lenses never stop (half eased, half linear) and drift a little by hand (video_check: frozen tails)
@@ -752,7 +760,7 @@ CUTS = { 95.481, 95.973, 97.164, 98.114, 98.939, 100.614, 101.831, 102.681, 104.
 n = 0
 local WIN = V(15983.5, 6.0, 11.9)
 local TREE = Vector2.new(15975.0, 9.0)
-local BOOKAT = V(15971.2, -11.86, 12.2)   -- where the notebook lands, in the grass under the tree
+local BOOKAT = V(15962.8, -11.93, 12.6)   -- where the notebook lands, in the grass (off the concrete path) under the tree
 
 local function halves(r, k)   -- the blue letter in two halves, one per hand, pulled k (0..1) apart
   for i, side in { "L", "R" } do
@@ -781,9 +789,9 @@ end
 local function mcWindow(t, look)   -- MC at the open window, hands on the sill
   local r = rig("MC"); put(r, 15985.3, 11.9, 15970, 11.9, { y = 0 }); clip(r, "breathing_idle", t); arm(r, "L", 34, 8); arm(r, "R", 34, -8); head(r, look or -20, 0); return r
 end
-local function fallY(k) return 6.5 - 18.36 * k * k end   -- from the window (y 6.5) to the grass (-11.86)
+local function fallY(k) return 6.5 - 18.43 * k * k end   -- from the window (y 6.5) to the grass (-11.93)
 local function fallCF(k, t)
-  local p = V(15982.2 - 9.5 * k, fallY(k), 11.9 + 0.3 * k)
+  local p = V(15982.2 - 19.4 * k, fallY(k), 11.9 + 0.7 * k)
   if k >= 1 then return CFrame.new(BOOKAT) * CFrame.Angles(0, 0.4 + math.pi, 0) end
   return CFrame.new(p) * CFrame.Angles(t * 5, t * 3.1, t * 4.2)
 end
@@ -823,7 +831,7 @@ end, { Teacher = "neutral" })
 add("s88 didn't turn around", "classcold", function(t, u, d, T)
   door(1); classFull(t, NOFRONT)
   local r = rig("Teacher"); put(r, 16000.6, -17.3, 16000.6, -30, { y = 0.6 }); clip(r, "breathing_idle", t); arm(r, "R", 150 + 8 * math.sin(t * 7), -10 + 12 * math.sin(t * 3)); head(r, 6, 0)
-  return move(V(16004.2, 5.4, -13.8), V(16004.0, 5.35, -14.1), V(16000.6, 5.2, -17.3), V(16000.6, 5.2, -17.3), u, T), 56, 5
+  return move(V(16004.4, 6.4, -16.2), V(16004.2, 6.35, -16.4), V(16000.0, 6.2, -18.6), V(16000.0, 6.2, -18.6), u, T), 52, 4.8
 end, { Teacher = "neutral" })
 -- s89 W YARD: MC small at the 2-A window, cold light
 add("s89 I watched", "yard", function(t, u, d, T)
@@ -842,8 +850,8 @@ add("s91 something else", "yard", function(t, u, d, T)
 end)
 -- s92 I: the black notebook tumbling through the petals
 add("s92 fell with them", "yard", function(t, u, d, T)
-  local k = 0.25 + 0.2 * u; local b = notebook(fallCF(k, t))
-  return look(V(15978.6, 8.6, 16.6), b.Position), 34, (b.Position - V(15978.6, 8.6, 16.6)).Magnitude
+  local k = 0.05 + 0.1 * u; local b = notebook(fallCF(k, t))
+  return look(V(15981.4, 7.6, 16.0), b.Position), 40, (b.Position - V(15981.4, 7.6, 16.0)).Magnitude
 end)
 -- s93 W: the notebook falls past the building; MC tiny at the window above
 add("s93 black heavy", "yard", function(t, u, d, T)
@@ -863,7 +871,7 @@ end)
 -- s96 W: the notebook in the grass, tree and building behind
 add("s96 lying in the grass", "yard", function(t, u, d, T)
   notebook(fallCF(1, t))
-  return move(V(15964.5, -10.9, 12.4), V(15965.0, -10.85, 12.3), V(15973.0, -9.6, 11.8), V(15973.0, -9.2, 11.8), u, T), 64, 6.8
+  return move(BOOKAT + V(-6.0, 1.0, 2.2), BOOKAT + V(-5.5, 1.05, 1.9), BOOKAT + V(4, 3.0, -1.2), BOOKAT + V(4, 3.4, -1.2), u, T), 64, 6.4
 end)
 -- s97 F: MC at the window above, looking down, shocked
 add("s97 under the tree", "yard", function(t, u, d, T)
@@ -877,10 +885,10 @@ add("s98 after school", "yarddusk", function(t, u, d, T)
 end)
 -- s99 F: MC walks across the yard to the tree, crouches, picks up the notebook
 add("s99 picked it up", "yarddusk", function(t, u, d, T)
-  local r = rig("MC"); local stop = Vector2.new(15970.4, 12.2)
+  local r = rig("MC"); local stop = Vector2.new(15964.0, 13.0)
   local k = clamp(u / 0.6)
   local p = stop
-  if k < 1 then p = walk(r, Vector2.new(15961.0, 17.0), stop, t, { speed = 3.4 })
+  if k < 1 then p = walk(r, Vector2.new(15956.0, 18.6), stop, t, { speed = 3.4 })
   else put(r, stop.X, stop.Y, BOOKAT.X + 3, BOOKAT.Z); clip(r, "breathing_idle", t) end
   local c = ease(clamp((u - 0.6) / 0.25)) * (1 - ease(clamp((u - 0.9) / 0.1)) * 0.6)
   bend(r, 42 * c); arm(r, "R", 70 * c, 0); head(r, -24 * c, 0)
@@ -922,7 +930,7 @@ add("s104 the first page", "yarddusk", function(t, u, d, T)
   gui(pg, Enum.NormalId.Top, function(g) for i = 1, 14 do box(g, 0.08, 0.1 + i * 0.058, 0.84, 0.004, Color3.fromRGB(176, 186, 206)) end; box(g, 0.16, 0.06, 0.004, 0.9, Color3.fromRGB(214, 150, 150)) end)
   pg.CFrame = cf * CFrame.new(0, 0.09, -1.42)
   local c = pg.Position
-  return move(c + cf.UpVector * 1.7 + cf.RightVector * -0.5, c + cf.UpVector * 1.55 + cf.RightVector * -0.45, c, c, u, T), 50, 1.75
+  return move(c + cf.UpVector * 1.9 + cf.LookVector * 0.25, c + cf.UpVector * 1.75 + cf.LookVector * 0.22, c, c, u, T), 50, 1.9
 end)
 -- s105 C: blank stare (peak 4)
 add("s105 and I thought", "yarddusk", function(t, u, d, T)

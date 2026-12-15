@@ -4,7 +4,15 @@
 -- top y 0.6 at z -16.75. Faces: the "face" column of shots.md (zaiyh 2026-12-14: faces must act).
 local CUTS = { 0, 1.12, 2.15, 3.04, 4.22, 4.75, 6.92, 8.30, 9.92, 11.04, 11.96 }
 local n = 0
-local function add(name, set, fn, emo) n += 1; shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, fn, emo) end
+-- PULL[code] = k: that shot's lens backs off along its own axis to k x its focus distance (framing sheet 2026-12-14:
+-- close inserts of flat paper/blossom measured detail 0.13-0.4x Old Souls; their surroundings carry the detail). V1 has none.
+local PULL = { s27 = 1.6, s28 = 1.5, s32 = 1.4, s50 = 1.7, s51 = 1.7, s52 = 1.7, s61 = 1.5, s68 = 1.25, s74 = 1.25,
+  s77 = 1.2, s81 = 1.4, s86 = 1.4, s87 = 1.35, s90 = 1.5, s91 = 1.4,  s95 = 1.8, }
+local function add(name, set, fn, emo)
+  n += 1; local k = PULL[name:match("^(%S+)")]
+  local f = k and function(...) local cf, vf, foc = fn(...); return cf * CFrame.new(0, 0, foc * (k - 1)), vf, foc * k end or fn
+  shot(CUTS[n], CUTS[n + 1] - CUTS[n], name, set, f, emo)
+end
 local MCS, TN = { MC = "sad" }, { Teacher = "neutral" }
 
 -- hand-set lenses never stop (half eased, half linear) and drift a little by hand (video_check: frozen tails)

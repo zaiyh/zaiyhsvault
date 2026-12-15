@@ -199,7 +199,7 @@ P(st, "WallBack", V(1, 24, sz1 - sz0), CF(sx1 + 0.5, GY + 12, (sz0 + sz1) / 2), 
 P(st, "Ceiling", V(sx1 - FX, 1, sz1 - sz0), CF((FX + sx1) / 2, GY + 24.5, (sz0 + sz1) / 2), C(226, 224, 216))
 P(st, "Upper", V(5, 1, sz1 - sz0), CF(sx1 - 2.5, -0.5, (sz0 + sz1) / 2), C(150, 160, 150), M.Concrete)   -- 2F arrival at the top of flight 2
 -- landing along the window (x FX..FX+5), flight 1 up along -Z side from the back, flight 2 back along +Z side
-P(st, "Landing", V(4, 1, sz1 - sz0), CF(FX + 2, GY + 5.5, (sz0 + sz1) / 2), C(150, 160, 150), M.Concrete)
+P(st, "Landing", V(4, 1, sz1 - sz0), CF(FX + 2, GY + 5.5, (sz0 + sz1) / 2), C(150, 160, 150), M.Concrete)   -- keep Concrete (not smoothed): detail under the s50-s52 inserts; Granite measured 3.6x, too noisy
 local function flight(zc, fromX, toX, y0, y1, name)
   local n = 9
   for k = 0, n - 1 do
