@@ -173,3 +173,8 @@ Decisions (zaiyh, 2026-12-14):
   ankle; shoe = ServerStorage.BR_Shoe (catalog 119368418319091 at 1.55x, place saved v660); s35-s38 use it too.
   Re-recorded 200 frames; checks unchanged (motion 71%, s103 page flip, sharpness 1.25x). Phone link updated.
 - ~12:30 zaiyh: "Approved, it's final". Rendered frames may now be cleaned up only if he asks.
+- 2026-12-15 project closed (zaiyh: "this project is finished upload everything to the vault"). In git: Shots + notes,
+  checks, clothing jsons, storyboards/test sheets, phone copy, thumbnail, all back-row audio (narration, takes, mixes).
+  Full-quality final (229 MB, over GitHub's 100 MB file limit) is a release asset:
+  https://github.com/zaiyh/zaiyhsvault/releases/tag/back-row-final (public). Shoe model lives in the place (v660,
+  ServerStorage.BR_Shoe). Recorded frames (out/back-row, ignored) kept until zaiyh says to delete them.

@@ -1,0 +1,381 @@
+2026-12-14 11:15:32 look_check FAIL out/final_1fps | blown 0.00%
+2026-12-14 15:56:22 tune_check FAIL out/back-row/early_class | 8 targets failed
+2026-12-14 16:00:29 tune_check FAIL out/back-row/set_class | 7 targets failed
+2026-12-14 16:00:32 tune_check FAIL out/back-row/set_genkan | 12 targets failed
+2026-12-14 16:00:34 tune_check FAIL out/back-row/set_stairs | 10 targets failed
+2026-12-14 16:00:36 tune_check FAIL out/back-row/set_yard | 8 targets failed
+2026-12-14 16:07:56 tune_check FAIL out/back-row/set3_class | 8 targets failed
+2026-12-14 16:07:59 tune_check FAIL out/back-row/set3_genkan | 9 targets failed
+2026-12-14 16:08:01 tune_check FAIL out/back-row/set3_stairs | 10 targets failed
+2026-12-14 16:08:04 tune_check FAIL out/back-row/set3_yard | 7 targets failed
+2026-12-14 16:31:50 tune_check FAIL out/back-row/set4_class | 6 targets failed
+2026-12-14 16:31:53 tune_check FAIL out/back-row/set4_genkan | 6 targets failed
+2026-12-14 16:31:55 tune_check FAIL out/back-row/set4_stairs | 7 targets failed
+2026-12-14 16:31:57 tune_check FAIL out/back-row/set4_yard | 6 targets failed
+2026-12-14 16:33:59 tune_check FAIL out/back-row/g5a\class | 2 targets failed
+2026-12-14 16:34:01 tune_check FAIL out/back-row/g5a\genkan | 6 targets failed
+2026-12-14 16:34:03 tune_check FAIL out/back-row/g5a\stairs | 9 targets failed
+2026-12-14 16:34:05 tune_check FAIL out/back-row/g5a\yard | 7 targets failed
+2026-12-14 16:34:34 tune_check FAIL out/back-row/g5_0.005\class | 4 targets failed
+2026-12-14 16:34:36 tune_check FAIL out/back-row/g5_0.005\genkan | 7 targets failed
+2026-12-14 16:34:38 tune_check FAIL out/back-row/g5_0.005\stairs | 6 targets failed
+2026-12-14 16:34:40 tune_check FAIL out/back-row/g5_0.005\yard | 5 targets failed
+2026-12-14 16:35:01 tune_check FAIL out/back-row/g5_0.008\class | 3 targets failed
+2026-12-14 16:35:04 tune_check FAIL out/back-row/g5_0.008\genkan | 7 targets failed
+2026-12-14 16:35:06 tune_check FAIL out/back-row/g5_0.008\stairs | 6 targets failed
+2026-12-14 16:35:08 tune_check FAIL out/back-row/g5_0.008\yard | 5 targets failed
+2026-12-14 16:35:39 tune_check FAIL out/back-row/g5_best\class | 3 targets failed
+2026-12-14 16:35:41 tune_check FAIL out/back-row/g5_best\genkan | 7 targets failed
+2026-12-14 16:35:43 tune_check FAIL out/back-row/g5_best\stairs | 6 targets failed
+2026-12-14 16:35:45 tune_check FAIL out/back-row/g5_best\yard | 4 targets failed
+2026-12-14 16:35:47 look_check FAIL out/back-row/g5_best/class | blown 0.00%
+2026-12-14 16:35:49 look_check FAIL out/back-row/g5_best/genkan | blown 0.00%
+2026-12-14 16:35:50 look_check FAIL out/back-row/g5_best/stairs | blown 0.00%
+2026-12-14 16:35:52 look_check FAIL out/back-row/g5_best/yard | blown 0.00%
+2026-12-14 16:35:58 look_check FAIL out/back-row/g5_best/class | blown 0.00%
+2026-12-14 16:52:19 tune_check FAIL out/back-row/g6a\class | 4 targets failed
+2026-12-14 16:52:21 tune_check FAIL out/back-row/g6a\genkan | 5 targets failed
+2026-12-14 16:52:23 tune_check FAIL out/back-row/g6a\stairs | 7 targets failed
+2026-12-14 16:52:25 tune_check FAIL out/back-row/g6a\yard | 2 targets failed
+2026-12-14 16:53:01 tune_check FAIL out/back-row/g6b\class | 2 targets failed
+2026-12-14 16:53:03 tune_check FAIL out/back-row/g6b\genkan | 4 targets failed
+2026-12-14 16:53:05 tune_check FAIL out/back-row/g6b\stairs | 5 targets failed
+2026-12-14 16:53:07 tune_check FAIL out/back-row/g6b\yard | 1 targets failed
+2026-12-14 16:55:13 tune_check FAIL out/back-row/set7_class | 2 targets failed
+2026-12-14 16:55:15 look_check PASS out/back-row/set7_class | blown 0.00%
+2026-12-14 16:55:18 tune_check FAIL out/back-row/set7_genkan | 4 targets failed
+2026-12-14 16:55:19 look_check FAIL out/back-row/set7_genkan | blown 0.00%
+2026-12-14 16:55:22 tune_check FAIL out/back-row/set7_stairs | 6 targets failed
+2026-12-14 16:55:24 look_check FAIL out/back-row/set7_stairs | blown 0.00%
+2026-12-14 16:55:26 tune_check FAIL out/back-row/set7_yard | 1 targets failed
+2026-12-14 16:55:28 look_check FAIL out/back-row/set7_yard | blown 0.00%
+2026-12-14 16:56:45 tune_check FAIL out/back-row/set7_genkan | 5 targets failed
+2026-12-14 16:56:47 look_check FAIL out/back-row/set7_genkan | blown 0.00%
+2026-12-14 17:23:37 tune_check FAIL out/back-row/g8_class --project back-row | 2 targets failed
+2026-12-14 17:23:39 tune_check FAIL out/back-row/g8_genkan --project back-row | 4 targets failed
+2026-12-14 17:23:42 tune_check FAIL out/back-row/g8_stairs --project back-row | 6 targets failed
+2026-12-14 17:23:44 tune_check FAIL out/back-row/g8_yard --project back-row | 2 targets failed
+2026-12-14 17:28:44 tune_check FAIL out/back-row/g8_genkan --project back-row | 4 targets failed
+2026-12-14 17:28:46 tune_check FAIL out/back-row/g8_stairs --project back-row | 6 targets failed
+2026-12-14 17:30:47 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:30:47 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 17:30:55 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 17:30:55 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:31:03 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:31:03 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 17:31:11 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 17:31:11 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:31:18 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:31:19 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 17:31:26 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:31:26 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 17:31:34 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 17:31:34 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:31:42 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 17:31:42 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:31:50 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 17:31:50 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:31:56 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:32:03 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:33:03 tune_check FAIL out/back-row/g9_stairs | 7 targets failed
+2026-12-14 17:41:21 tune_check FAIL out/back-row/g10_stairs | 7 targets failed
+2026-12-14 17:42:47 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:42:54 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:43:01 tune_check FAIL out/back-row/gs_stairs | 8 targets failed
+2026-12-14 17:43:08 tune_check FAIL out/back-row/gs_stairs | 9 targets failed
+2026-12-14 17:43:15 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:43:22 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:43:29 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:43:36 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:43:42 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:43:49 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:43:56 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:44:03 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:44:10 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:44:17 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:44:31 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:44:38 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:44:45 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:44:52 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:44:59 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:45:05 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:45:12 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:45:19 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:45:26 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:45:33 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:45:40 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:45:47 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:45:54 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:46:10 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:46:17 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:46:24 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 17:46:31 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:46:38 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:46:45 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:46:51 tune_check FAIL out/back-row/gs_stairs | 3 targets failed
+2026-12-14 17:46:58 tune_check FAIL out/back-row/gs_stairs | 3 targets failed
+2026-12-14 17:47:31 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:47:38 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:47:44 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:47:51 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:47:58 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:48:05 tune_check FAIL out/back-row/gs_stairs | 7 targets failed
+2026-12-14 17:48:12 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:48:19 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:48:48 tune_check FAIL out/back-row/gs_stairs | 7 targets failed
+2026-12-14 17:48:55 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:01 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:08 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:15 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:49:22 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:29 tune_check FAIL out/back-row/gs_stairs | 7 targets failed
+2026-12-14 17:49:36 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:42 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:49:49 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:50:21 tune_check FAIL out/back-row/g13_stairs | 4 targets failed
+2026-12-14 17:50:23 look_check FAIL out/back-row/g13_stairs | blown 0.00%
+2026-12-14 17:50:53 tune_check FAIL out/back-row/gs_stairs | 3 targets failed
+2026-12-14 17:50:59 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:51:06 tune_check FAIL out/back-row/gs_stairs | 3 targets failed
+2026-12-14 17:51:13 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:51:20 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:51:27 tune_check FAIL out/back-row/gs_stairs | 6 targets failed
+2026-12-14 17:51:34 tune_check FAIL out/back-row/gs_stairs | 5 targets failed
+2026-12-14 17:51:41 tune_check FAIL out/back-row/gs_stairs | 4 targets failed
+2026-12-14 18:34:43 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:34:43 tune_check FAIL out/back-row/gs_genkan | 5 targets failed
+2026-12-14 18:34:43 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:34:51 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:34:52 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 18:34:52 tune_check FAIL out/back-row/gs_class | 3 targets failed
+2026-12-14 18:35:00 tune_check FAIL out/back-row/gs_yard | 3 targets failed
+2026-12-14 18:35:00 tune_check FAIL out/back-row/gs_class | 3 targets failed
+2026-12-14 18:35:00 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 18:35:09 tune_check FAIL out/back-row/gs_yard | 3 targets failed
+2026-12-14 18:35:09 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:35:09 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:35:17 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:35:18 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:35:18 tune_check FAIL out/back-row/gs_class | 3 targets failed
+2026-12-14 18:35:26 tune_check FAIL out/back-row/gs_yard | 1 targets failed
+2026-12-14 18:35:26 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:35:26 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:35:34 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:35:35 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:35:35 tune_check FAIL out/back-row/gs_class | 3 targets failed
+2026-12-14 18:35:43 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:35:43 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:35:44 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:35:51 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:35:52 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:35:52 tune_check FAIL out/back-row/gs_class | 3 targets failed
+2026-12-14 18:36:00 tune_check FAIL out/back-row/gs_yard | 1 targets failed
+2026-12-14 18:36:00 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:36:01 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:36:08 tune_check FAIL out/back-row/gs_yard | 1 targets failed
+2026-12-14 18:36:09 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 18:36:09 tune_check FAIL out/back-row/gs_class | 2 targets failed
+2026-12-14 18:36:16 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:36:36 tune_check FAIL out/back-row/gs_yard | 1 targets failed
+2026-12-14 18:36:36 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:36:44 tune_check FAIL out/back-row/gs_yard | 2 targets failed
+2026-12-14 18:36:44 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:36:52 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:36:52 tune_check FAIL out/back-row/gs_yard | 4 targets failed
+2026-12-14 18:36:59 tune_check FAIL out/back-row/gs_yard | 3 targets failed
+2026-12-14 18:36:59 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 18:37:07 tune_check FAIL out/back-row/gs_yard | 1 targets failed
+2026-12-14 18:37:07 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:37:14 tune_check FAIL out/back-row/gs_genkan | 4 targets failed
+2026-12-14 18:38:35 tune_check FAIL out/back-row/gate14\class | 2 targets failed
+2026-12-14 18:38:37 tune_check FAIL out/back-row/gate14\genkan | 3 targets failed
+2026-12-14 18:38:39 tune_check FAIL out/back-row/gate14\stairs | 4 targets failed
+2026-12-14 18:38:41 tune_check FAIL out/back-row/gate14\yard | 5 targets failed
+2026-12-14 18:39:06 tune_check FAIL out/back-row/gate14\class | 2 targets failed
+2026-12-14 18:39:08 tune_check FAIL out/back-row/gate14\genkan | 3 targets failed
+2026-12-14 18:39:11 tune_check FAIL out/back-row/gate14\stairs | 4 targets failed
+2026-12-14 18:39:13 tune_check FAIL out/back-row/gate14\yard | 5 targets failed
+2026-12-14 18:39:28 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:39:34 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:39:41 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:39:48 tune_check FAIL out/back-row/gs_genkan | 2 targets failed
+2026-12-14 18:39:55 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:40:02 tune_check FAIL out/back-row/gs_genkan | 1 targets failed
+2026-12-14 18:40:09 tune_check FAIL out/back-row/gs_genkan | 3 targets failed
+2026-12-14 18:40:16 tune_check FAIL out/back-row/gs_genkan | 1 targets failed
+2026-12-14 18:41:29 tune_check FAIL out/back-row/g15_class | 2 targets failed
+2026-12-14 18:41:31 look_check PASS out/back-row/g15_class | blown 0.00%
+2026-12-14 18:41:33 tune_check FAIL out/back-row/g15_genkan | 2 targets failed
+2026-12-14 18:41:35 look_check PASS out/back-row/g15_genkan | blown 0.00%
+2026-12-14 18:41:38 tune_check FAIL out/back-row/g15_stairs | 4 targets failed
+2026-12-14 18:41:39 look_check FAIL out/back-row/g15_stairs | blown 0.00%
+2026-12-14 18:41:42 tune_check FAIL out/back-row/g15_yard | 3 targets failed
+2026-12-14 18:41:44 look_check FAIL out/back-row/g15_yard | blown 0.00%
+2026-12-14 18:49:19 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 5 to fix
+2026-12-14 18:49:20 tech_check FAIL  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 27 faults
+2026-12-14 18:49:47 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 3 to fix
+2026-12-14 18:49:48 tech_check FAIL  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 9 faults
+2026-12-14 18:50:15 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 3 to fix
+2026-12-14 18:50:16 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 18:50:43 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-14 18:50:51 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 18:50:52 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:02:10 video_check FAIL out/back-row/v1 --cuts out/back-row/v1_cuts.txt | 
+2026-12-14 19:02:28 look_check FAIL out/back-row/v1 | blown 0.00%
+2026-12-14 19:02:29 shot_mix FAIL projects/back-row/shots.md | W0 F30 M60 C0 I10, 7 closer
+2026-12-14 19:03:18 overlap_check FAIL projects/back-row/studio/Shots.lua | 4 LENS shots, 0 to fix
+2026-12-14 19:03:19 shot_mix FAIL projects/back-row/shots.md | W0 F80 M10 C0 I10, 3 closer
+2026-12-14 19:04:32 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:04:33 shot_mix FAIL projects/back-row/shots.md | W0 F80 M10 C0 I10, 3 closer
+2026-12-14 19:05:17 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:05:18 shot_mix FAIL projects/back-row/shots.md | W0 F80 M10 C0 I10, 3 closer
+2026-12-14 19:05:53 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:05:54 shot_mix FAIL projects/back-row/shots.md | W10 F60 M20 C0 I10, 2 closer
+2026-12-14 19:06:33 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-14 19:06:34 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:06:35 shot_mix PASS projects/back-row/shots.md | W20 F50 M10 C0 I20, 0 closer
+2026-12-14 19:06:57 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:06:58 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:06:59 shot_mix PASS projects/back-row/shots.md | W20 F50 M10 C0 I20, 0 closer
+2026-12-14 19:07:28 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-14 19:07:28 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:07:29 shot_mix PASS projects/back-row/shots.md | W20 F60 M10 C0 I10, 0 closer
+2026-12-14 19:07:48 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:07:49 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:07:50 shot_mix PASS projects/back-row/shots.md | W20 F60 M10 C0 I10, 0 closer
+2026-12-14 19:19:02 video_check FAIL out/back-row/v1b --cuts out/back-row/v1_cuts.txt | 
+2026-12-14 19:19:21 look_check FAIL out/back-row/v1b | blown 0.00%
+2026-12-14 19:19:56 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:19:57 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:19:58 shot_mix PASS projects/back-row/shots.md | W20 F60 M10 C0 I10, 0 closer
+2026-12-14 19:31:19 video_check PASS out/back-row/v1c --cuts out/back-row/v1_cuts.txt | 
+2026-12-14 19:31:38 look_check FAIL out/back-row/v1c | blown 0.00%
+2026-12-14 19:32:00 look_check FAIL out/back-row/v1d_s1 | blown 0.00%
+2026-12-14 19:32:02 look_check FAIL out/back-row/v1d_s2 | blown 0.00%
+2026-12-14 19:32:04 look_check FAIL out/back-row/v1d_s3 | blown 0.00%
+2026-12-14 19:32:06 look_check FAIL out/back-row/v1d_s4 | blown 0.00%
+2026-12-14 19:32:07 look_check FAIL out/back-row/v1d_s6 | blown 0.00%
+2026-12-14 19:32:09 look_check FAIL out/back-row/v1d_s7 | blown 0.00%
+2026-12-14 19:32:11 look_check FAIL out/back-row/v1d_s9 | blown 0.00%
+2026-12-14 19:32:13 look_check FAIL out/back-row/v1d_s10 | blown 0.00%
+2026-12-14 19:32:15 look_check FAIL out/back-row/v1d_s11 | blown 0.00%
+2026-12-14 19:32:16 look_check FAIL out/back-row/v1d_s12 | blown 0.00%
+2026-12-14 19:32:41 look_check FAIL out/back-row/v1c | blown 0.00%
+2026-12-14 19:42:12 look_check FAIL C:/Users/isaia/AppData/Local/Temp/claude/s/811198969946/det_s2 | blown 0.00%
+2026-12-14 19:42:14 look_check FAIL C:/Users/isaia/AppData/Local/Temp/claude/s/811198969946/det_s3 | blown 0.00%
+2026-12-14 19:42:16 look_check FAIL C:/Users/isaia/AppData/Local/Temp/claude/s/811198969946/det_s10 | blown 0.00%
+2026-12-14 19:42:53 look_check FAIL C:/Users/isaia/AppData/Local/Temp/claude/s/811198969946/est0 | blown 0.00%
+2026-12-14 19:42:58 look_check FAIL C:/Users/isaia/AppData/Local/Temp/claude/s/811198969946/est | blown 0.00%
+2026-12-14 19:47:52 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 19:47:53 tech_check PASS  | tech_check: 10 shots, 27 actors, 44 images (31 warned), 0 faults
+2026-12-14 19:47:54 shot_mix PASS projects/back-row/shots.md | W20 F60 M10 C0 I10, 0 closer
+2026-12-14 19:59:04 video_check PASS out/back-row/v1e --cuts out/back-row/v1_cuts.txt | 
+2026-12-14 19:59:23 look_check FAIL out/back-row/v1e | blown 0.00%
+2026-12-14 20:16:00 overlap_check FAIL projects/back-row/studio/Shots.lua | 3 LENS shots, 4 to fix
+2026-12-14 20:16:01 tech_check PASS  | tech_check: 31 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 20:16:29 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 2 to fix
+2026-12-14 20:16:46 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 20:16:51 shot_mix FAIL projects/back-row/shots.md | W10 F42 M32 C0 I16, 11 closer
+2026-12-14 20:17:36 overlap_check FAIL projects/back-row/studio/Shots.lua | 3 LENS shots, 1 to fix
+2026-12-14 20:17:37 shot_mix FAIL projects/back-row/shots.md | W16 F55 M13 C0 I16, 2 closer
+2026-12-14 20:21:37 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 1 to fix
+2026-12-14 20:21:38 shot_mix PASS projects/back-row/shots.md | W23 F52 M10 C0 I16, 0 closer
+2026-12-14 20:21:53 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 20:21:59 shot_mix PASS projects/back-row/shots.md | W23 F52 M10 C0 I16, 0 closer
+2026-12-14 20:22:21 tech_check PASS projects/back-row | tech_check: 31 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 20:43:44 video_check FAIL out/back-row/b2rec --cuts out/back-row/b2_cuts.txt | 
+2026-12-14 20:44:18 look_check FAIL out/back-row/b2rec | blown 0.00%
+2026-12-14 20:53:05 overlap_check FAIL projects/back-row/studio/Shots.lua | 2 LENS shots, 25 to fix
+2026-12-14 20:53:06 shot_mix FAIL projects/back-row/shots.md | W23 F36 M25 C4 I13, 1 closer
+2026-12-14 20:53:52 overlap_check FAIL projects/back-row/studio/Shots.lua | 0 LENS shots, 3 to fix
+2026-12-14 20:54:12 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 20:54:17 shot_mix PASS projects/back-row/shots.md | W23 F38 M23 C2 I15, 0 closer
+2026-12-14 20:54:18 tech_check PASS projects/back-row | tech_check: 53 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 21:06:42 tech_check PASS projects/back-row | tech_check: 79 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 21:06:44 shot_mix FAIL projects/back-row/shots.md | W23 F30 M29 C5 I13, 3 closer
+2026-12-14 21:08:55 shot_mix FAIL projects/back-row/shots.md | W23 F28 M30 C6 I13, 6 closer
+2026-12-14 21:09:34 shot_mix FAIL projects/back-row/shots.md | W23 F28 M30 C6 I13, 6 closer
+2026-12-14 21:09:55 shot_mix FAIL projects/back-row/shots.md | W23 F30 M30 C4 I13, 2 closer
+2026-12-14 21:10:06 shot_mix PASS projects/back-row/shots.md | W23 F33 M28 C4 I13, 0 closer
+2026-12-14 21:10:26 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 21:10:27 tech_check PASS projects/back-row | tech_check: 79 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 21:20:19 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 21:20:21 shot_mix FAIL projects/back-row/shots.md | W24 F29 M28 C7 I13, 6 closer
+2026-12-14 21:20:34 shot_mix PASS projects/back-row/shots.md | W25 F30 M27 C5 I13, 0 closer
+2026-12-14 21:21:00 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 21:21:02 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 21:32:14 look_check FAIL out/back-row/sheet | blown 0.00%
+2026-12-14 21:33:44 overlap_check FAIL projects/back-row/studio/Shots.lua | 2 LENS shots, 0 to fix
+2026-12-14 21:34:16 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 21:36:40 look_check FAIL out/back-row/sheet2 | blown 0.00%
+2026-12-14 21:38:41 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 21:40:14 look_check FAIL out/back-row/sheet3 | blown 0.00%
+2026-12-14 21:41:12 look_check FAIL out/back-row/sheet3 | blown 0.00%
+2026-12-14 22:01:55 overlap_check FAIL projects/back-row/studio/Shots.lua | 3 LENS shots, 13 to fix
+2026-12-14 22:07:28 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:07:31 shot_mix FAIL projects/back-row/shots.md | W23 F30 M30 C5 I11, 6 closer
+2026-12-14 22:08:01 shot_mix FAIL projects/back-row/shots.md | W23 F30 M30 C5 I11, 6 closer
+2026-12-14 22:08:14 shot_mix FAIL projects/back-row/shots.md | W23 F32 M30 C4 I11, 3 closer
+2026-12-14 22:08:33 shot_mix FAIL projects/back-row/shots.md | W24 F32 M29 C4 I11, 1 closer
+2026-12-14 22:08:42 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-14 22:09:10 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 22:09:12 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:20:20 look_check FAIL out/back-row/sheet4 | blown 0.00%
+2026-12-14 22:24:32 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-14 22:24:34 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:24:36 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-14 22:25:13 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-14 22:25:15 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:25:17 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-14 22:25:54 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-14 22:25:56 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:25:58 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-14 22:26:39 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-14 22:26:42 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-14 22:26:44 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-14 22:27:53 look_check FAIL out/back-row/sheet5 | blown 0.00%
+2026-12-15 04:08:13 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 04:52:17 video_check FAIL out/back-row/v2 --cuts out/back-row/all_cuts.txt | 
+2026-12-15 05:02:07 video_check PASS out/back-row/v2r_part --cuts out/back-row/part_cuts.txt | 
+2026-12-15 06:49:51 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 06:56:52 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 06:59:37 overlap_check FAIL projects/back-row/studio/Shots.lua | 2 LENS shots, 1 to fix
+2026-12-15 06:59:39 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 07:00:06 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 07:00:16 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 07:02:34 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 07:03:33 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 07:09:06 look_check FAIL out/back-row/v2r | blown 0.00%
+2026-12-15 07:12:34 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 1 to fix
+2026-12-15 07:12:56 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 07:13:00 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 07:13:57 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 07:14:01 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 08:34:58 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 08:51:42 look_check FAIL out/back-row/v2r | blown 0.00%
+2026-12-15 08:59:30 shot_mix FAIL projects/back-row/shots.md | W23 F32 M28 C6 I11, 5 closer
+2026-12-15 08:59:33 shot_mix FAIL projects/back-row/shots.md | W23 F32 M28 C6 I11, 5 closer
+2026-12-15 08:59:55 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-15 09:00:12 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-15 09:00:14 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 09:00:26 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-15 09:00:39 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 09:00:41 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 09:08:15 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 09:09:26 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 09:09:37 shot_mix PASS projects/back-row/shots.md | W25 F31 M29 C4 I11, 0 closer
+2026-12-15 09:09:51 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 09:09:53 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 09:16:48 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 09:20:16 look_check FAIL out/back-row/v2r | blown 0.00%
+2026-12-15 11:50:26 shot_mix FAIL projects/back-row/shots.md | W25 F30 M30 C4 I11, 1 closer
+2026-12-15 11:50:40 overlap_check FAIL projects/back-row/studio/Shots.lua | 1 LENS shots, 0 to fix
+2026-12-15 11:50:42 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 11:51:05 shot_mix PASS projects/back-row/shots.md | W25 F30 M30 C4 I11, 0 closer
+2026-12-15 11:51:19 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 11:51:21 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 11:54:24 shot_mix PASS projects/back-row/shots.md | W25 F30 M30 C4 I11, 0 closer
+2026-12-15 11:54:37 overlap_check PASS projects/back-row/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 11:54:40 tech_check PASS projects/back-row | tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults
+2026-12-15 12:02:07 video_check FAIL out/back-row/v2r --cuts out/back-row/all_cuts.txt | 
+2026-12-15 12:05:30 look_check FAIL out/back-row/v2r | blown 0.00%

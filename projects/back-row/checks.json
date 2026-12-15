@@ -1,0 +1,44 @@
+{
+ "tune_check": {
+  "result": "FAIL",
+  "unix": 1797291702.2483566,
+  "at": "2026-12-14 18:41:42",
+  "target": "out/back-row/g15_yard",
+  "summary": "3 targets failed"
+ },
+ "look_check": {
+  "result": "FAIL",
+  "unix": 1797354330.4640834,
+  "at": "2026-12-15 12:05:30",
+  "target": "out/back-row/v2r",
+  "summary": "blown 0.00%"
+ },
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1797353677.991151,
+  "at": "2026-12-15 11:54:37",
+  "target": "projects/back-row/studio/Shots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "tech_check": {
+  "result": "PASS",
+  "unix": 1797353680.2925735,
+  "at": "2026-12-15 11:54:40",
+  "target": "projects/back-row",
+  "summary": "tech_check: 105 shots, 30 actors, 44 images (31 warned), 0 faults"
+ },
+ "video_check": {
+  "result": "FAIL",
+  "unix": 1797354127.4239197,
+  "at": "2026-12-15 12:02:07",
+  "target": "out/back-row/v2r --cuts out/back-row/all_cuts.txt",
+  "summary": ""
+ },
+ "shot_mix": {
+  "result": "PASS",
+  "unix": 1797353664.0830178,
+  "at": "2026-12-15 11:54:24",
+  "target": "projects/back-row/shots.md",
+  "summary": "W25 F30 M30 C4 I11, 0 closer"
+ }
+}
