@@ -1349,7 +1349,7 @@ add("s34 she sits beside him", "class", function(t, u, d, T)
   local h = rig("Hana"); local k = 0.55 + 0.45 * smooth(clamp(u / 0.6)); local s = h:GetScale()
   put(h, 15993.4, 12.95, 15993.4, 2.95, { y = 2.0, dy = -1.5 * s * k + 0.9 * (1 - k) }); clip(h, "breathing_idle", t); hips(h, 90 * k); h:SetAttribute("QA_Air", true)
   head(h, 0, -22 * k)
-  return move(V(15986.0, 4.6, 7.6), V(15986.3, 4.55, 8.1), V(15991.2, 4.0, 12.9), V(15991.2, 4.0, 12.9), u, T), 60, 7.2
+  return move(V(15986.0, 4.6, 7.6), V(15986.3, 4.55, 8.1), V(15990.6, 4.0, 12.4), V(15990.6, 4.0, 12.4), u, T), 70, 7.2
 end, { Hana = "happy", MC = "worried" })
 -- Never Sit By The Window: block 3 = s35-s56 (shots.md), appended after b2_shots.lua.
 -- Genkan: raised floor y -11.5, MC's locker row 2 face x 15999.67, z 54; the aisle is only x 15996.93..15999.67.
@@ -1431,7 +1431,7 @@ end, { Hana = "worried", MC = "sad" })
 -- s37 over MC's shoulder: "They're animals," frowning toward the class
 add("s37 they're animals", "genkan", function(t, u, d, T)
   local h = genkanScrape(t, u); head(h, 8, 34 - 8 * smooth(clamp(u / 0.5)))
-  return move(V(15997.9, -6.7, 57.8), V(15997.92, -6.72, 57.6), V(15998.1, -7.9, 52.6), V(15998.1, -7.9, 52.6), u, T), 50, 5
+  return move(V(15997.45, -7.3, 57.6), V(15997.47, -7.32, 57.4), V(15998.0, -7.9, 52.6), V(15998.0, -7.9, 52.6), u, T), 52, 5
 end, { Hana = "worried" })
 -- s38 "Just ignore them.": she smiles and hands his slipper back up
 add("s38 slipper handed back", "genkan", function(t, u, d, T)
@@ -1545,7 +1545,7 @@ add("s52 the envelopes", "stairsset", function(t, u, d, T)
     e.CFrame = CFrame.new(STEP3 + V((hash("x" .. i) - 0.5) * 0.14, 0.03 + i * 0.065, (hash("z" .. i) - 0.5) * 0.14)) * CFrame.Angles(0, math.rad(90 + (hash("e" .. i) - 0.5) * 16), 0)
   end
   local s1 = pr("Twine1", function() return mk(P, "Twine1", V(0.05, 0.66, 0.7), CFrame.new(), Color3.fromRGB(120, 84, 52)) end); s1.CFrame = CFrame.new(STEP3 + V(0, 0.33, 0))
-  local s2 = pr("Twine2", function() return mk(P, "Twine2", V(1.08, 0.66, 0.05), CFrame.new(), Color3.fromRGB(120, 84, 52)) end); s2.CFrame = CFrame.new(STEP3 + V(0, 0.33, 0)) * CFrame.Angles(0, math.rad(90), 0)
+  local s2 = pr("Twine2", function() return mk(P, "Twine2", V(1.08, 0.66, 0.05), CFrame.new(), Color3.fromRGB(120, 84, 52)) end); s2.CFrame = CFrame.new(STEP3 + V(0, 0.33, 0))
   return move(STEP3 + V(-1.6, 1.1, -1.0), STEP3 + V(-1.4, 0.95, -0.85), STEP3 + V(0, 0.25, 0), STEP3 + V(0, 0.25, 0), u, T), 44, 2.1
 end)
 -- s53 F: the empty classroom in late light: he slides the stack into his desk
@@ -1739,11 +1739,11 @@ add("s73 fb not scaring them", "classfb", function(t, u, d, T)
 end, { MC = "sad", Hana = "happy" })
 -- s74 C (peak 3): now: she uncaps the purple pen, smirks at MC
 add("s74 just her turn", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
-  local h = hanaFront(t); head(h, -2, 6); arm(h, "R", 112, -44); arm(h, "L", 40, 16)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15999.6, 8.8), Vector2.new(16000.4, 10.8) }); ryoOnDesk(t)
+  local h = hanaFront(t); head(h, -2, 6); arm(h, "R", 118, -8); arm(h, "L", 40, 16)
   local pen = purplePen(h, "R"); local cap = pr("PenCap", function() return mk(P, "PenCap", V(0.1, 0.1, 0.24), CFrame.new(), Color3.fromRGB(90, 30, 150)) end)
   cap.CFrame = pen.CFrame * CFrame.new(0, 0, -0.45 - 0.5 * ease(clamp((u - 0.3) / 0.3)))
-  return move(V(15997.9, 4.0, 11.0), V(15997.7, 4.02, 11.15), V(15995.1, 3.9, 12.6), V(15995.1, 3.9, 12.6), u, T), 50, 3.2
+  return move(V(15998.3, 4.1, 10.6), V(15998.1, 4.12, 10.75), V(15995.7, 4.1, 13.4), V(15995.7, 4.1, 13.4), u, T), 62, 3.4
 end, { Hana = "happy" })
 -- s75 F: Hana plucks the letter from Ryo on the desk
 add("s75 took the letter", "classcold", function(t, u, d, T)
@@ -1766,9 +1766,9 @@ add("s77 she sneers", "classcold", function(t, u, d, T)
 end, { Hana = "happy" })
 -- s78 M over Hana's shoulder: MC's face
 add("s78 the best joke", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.4, 10.4) }); ryoOnDesk(t); local m = mcStop(t); head(m, -6, 0)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.4, 10.4) }); ryoOnDesk(t); local m = mcStop(t); head(m, 8, 0)
   local h = hanaFront(t); bend(h, 12)
-  return move(V(15993.4, 4.7, 10.4), V(15993.5, 4.68, 10.5), V(15996.6, 4.5, 12.6), V(15996.6, 4.5, 12.6), u, T), 50, 3.9
+  return move(V(15993.4, 4.2, 10.4), V(15993.5, 4.18, 10.5), V(15996.6, 4.6, 12.6), V(15996.6, 4.6, 12.6), u, T), 50, 3.9
 end, { MC = "sad" })
 -- s79 W: the class roars; Ryo claps
 add("s79 the class roars", "classcold", function(t, u, d, T)
@@ -1791,8 +1791,8 @@ add("s81 fb the same hand", "stairsfb", function(t, u, d, T)
 end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { Vector2.new(15994.9, 10.7) }); local m = mcStop(t); arm(m, "L", 64, 18); head(m, -30, 10)
-  return move(V(15995.3, 3.6, 10.4), V(15995.4, 3.62, 10.5), V(15996.6, 4.2, 12.6), V(15996.6, 4.2, 12.6), u, T), 70, 2.6
+  door(1); crowdAround(t, "laugh", { Vector2.new(15994.9, 10.7) }); local m = mcStop(t); arm(m, "L", 108, 46); head(m, -16, 20)
+  return move(V(15994.8, 3.6, 10.0), V(15994.9, 3.62, 10.1), V(15996.4, 3.9, 12.6), V(15996.4, 3.9, 12.6), u, T), 70, 3
 end, { MC = "sad" })
 -- Never Sit By The Window: block 5 = s83-s110 (shots.md), the letter torn, the notebook falls, the ending.
 -- The 2-A window is open between the mullions at z 9.5 and 14.25 (x 15983.5, sill ~y 3); the yard floor is y -12; the
