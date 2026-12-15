@@ -1,0 +1,130 @@
+[
+ {
+  "type": "magic_shimmer",
+  "t": 0.0,
+  "gain": -4
+ },
+ {
+  "type": "riser",
+  "t": 0.0,
+  "gain": -12
+ },
+ {
+  "type": "fire",
+  "t": 0.0,
+  "dur": 5.85,
+  "gain": -22
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 3.81,
+  "gain": -8
+ },
+ {
+  "type": "whoosh_air",
+  "t": 5.9,
+  "gain": -6
+ },
+ {
+  "type": "sword_shing",
+  "t": 9.81,
+  "gain": -8
+ },
+ {
+  "type": "bow_string",
+  "t": 11.09,
+  "gain": -8
+ },
+ {
+  "type": "magic_shimmer",
+  "t": 15.96,
+  "gain": -14
+ },
+ {
+  "type": "fire",
+  "t": 19.65,
+  "dur": 3.5,
+  "gain": -12
+ },
+ {
+  "type": "metal_clatter",
+  "t": 26.23,
+  "gain": -10
+ },
+ {
+  "type": "footsteps_stairs",
+  "t": 38.36,
+  "dur": 2.5,
+  "gain": -16
+ },
+ {
+  "type": "metal_clatter",
+  "t": 43.59,
+  "gain": -6
+ },
+ {
+  "type": "woman_scream",
+  "t": 47.75,
+  "gain": -6
+ },
+ {
+  "type": "armored_run",
+  "t": 48.52,
+  "dur": 2.0,
+  "gain": -10
+ },
+ {
+  "type": "crowd_boo",
+  "t": 59.11,
+  "dur": 3.0,
+  "gain": -10
+ },
+ {
+  "type": "splat",
+  "t": 60.15,
+  "gain": -8
+ },
+ {
+  "type": "cell_door",
+  "t": 62.1,
+  "gain": -4
+ },
+ {
+  "type": "drip",
+  "t": 63.4,
+  "dur": 9.2,
+  "gain": -20
+ },
+ {
+  "type": "torch_crackle",
+  "t": 72.6,
+  "dur": 3.29,
+  "gain": -18
+ },
+ {
+  "type": "magic_shimmer",
+  "t": 75.28,
+  "gain": -8
+ },
+ {
+  "type": "crystal_crack",
+  "t": 76.59,
+  "gain": -4
+ },
+ {
+  "type": "stone_crumble",
+  "t": 78.26,
+  "gain": -4
+ },
+ {
+  "type": "wind_soft",
+  "t": 78.88,
+  "dur": 12.93,
+  "gain": -18
+ },
+ {
+  "type": "boom_deep",
+  "t": 91.76,
+  "gain": -6
+ }
+]

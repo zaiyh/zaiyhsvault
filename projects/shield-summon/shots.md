@@ -123,4 +123,4 @@ Every row's `clip` points here. Frames at 30 fps; "cut" = the last frame is alre
 | s64 | Her laugh. | 0.65 | C | chest | Vera | flash: Vera laughing | push | - | 014 | Vera laughing |
 | s65 | Her scream. | 0.69 | C | chest | Vera | flash: Vera screaming | push | - | 014 | Vera screaming |
 | s66 | I picked up my shield. | 2.06 | F | low, looking up | Theo | stands, grips the shield, the cracked gem blazes | pull | rubble | 029 | Theo angry |
-| s67 | "Yes." | 1.12 | C | eye level | Theo | close: angry, determined eyes, gem light on his face (hold to the end) | push | - | 136 | Theo angry-determined, talking |
+| s67 | "Yes." | 2.32 | C | eye level | Theo | close: angry, determined eyes, gem light on his face (hold to the end) | push | - | 136 | Theo angry-determined, talking |
