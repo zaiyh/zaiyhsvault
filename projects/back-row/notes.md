@@ -144,3 +144,4 @@ Decisions (zaiyh, 2026-12-14):
 - V2 draft: studio_vrec, all 3770 frames -> out/back-row/v2; mix = voice + Dreamcore bed (audio/back-row/v2_mix.wav), no
   sfx yet (twist silence / notebook hum are for the final mix).
 - zaiyh 2026-12-15 ~04:20: "Nope let's see it at full quality" -> final recording uses studio_rec --tiles (no fast-recorder final). Deadline: done within 6 h (~10:15).
+- zaiyh 2026-12-15 ~05:05: "All right, just record it with DSR, but you can record V2 as the final." -> the frame-by-frame DSR recording out/back-row/v2r (no --tiles) is the final picture; post + captions + mix go on it. He asked whether I read MASTER-PROMPT before each stage: I had read stage 7 (its old "studio_vrec is fine for a draft" line), not posted the checklist, and missed stage 8 + the Well lesson that rule it out.
