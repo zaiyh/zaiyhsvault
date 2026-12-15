@@ -79,6 +79,9 @@ the video's Shots.lua.
 - New video: create `projects/<video>/gates.json` first (see `stages/0-start.md`).
 
 ## 5. How to work with zaiyh
+- Re-read this file and the stage file before ANY creative task (script, voice, set, cast, prop, shot, sound), never
+  from memory. Every prompt I hand a tool or agent is detailed (zaiyh 2026-12-14: "Do not slump"): the goal, the beat and
+  emotion, the Old Souls bar, size/materials/colours, what must not change, the checks it must pass, what to return.
 - Do the work; don't over-ask. Ask only for real choices (a look, a reference) and anything unclear.
 - He gives all his notes in one message. Fix exactly those notes and resend only what changed.
 - Change only what he named. Small fixes are spliced in (re-render only those frames; sound-only notes re-mix and copy
