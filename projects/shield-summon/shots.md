@@ -64,7 +64,8 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s34 | For one second, she smiled up at me. | 2.22 | C | over Theo's shoulder | Vera | in his arms she smiles up, small and sly (hold) | push | Theo's arm | 014 | Vera sly smile |
 | s35 | Then she screamed. | 1.14 | F | chest | Vera, Theo | she shoves away from him, screaming | push | - | 052 | Vera screaming, Theo shocked |
 | s36 | Guards came running. | 0.96 | W | low, up the hall | guards | guards pour round the corner toward them | push | pillar | 047 | guards angry |
-| s37 | She was crying, holding her ripped sleeve. | 2.02 | M | chest | Vera | kneels, crying, clutching her ripped sleeve (clue 3) | push | guard's leg | 052 | Vera crying |
+| s37 | She was crying, | 0.73 | M | chest | Vera | kneels, crying into her hands | push | guard's leg | 052 | Vera crying |
+| s37b | holding her ripped sleeve. | 1.29 | I | over hands | - | her hand clutching the ripped sleeve (clue 3) | push | gown fold | 056 | - |
 | s38 | "He grabbed me!" | 1.19 | F | chest, low | Vera | points at Theo, sobbing, talking | push | guard's arm | 052 | Vera crying, talking |
 | s39 | "I caught you. | 0.95 | M | chest | Theo | hands up, pleading, talking | push | guard's spear | 052 | Theo shocked, talking |
 | s40 | You fell." | 0.67 | C | eye level | Theo | close: desperate, talking | push | - | 014 | Theo desperate, talking |
@@ -73,7 +74,8 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s43 | They dragged me out the gate | 1.1 | W | low, gatehouse | guards, Theo | GATE: guards drag Theo under the portcullis | track | portcullis | 087 | Theo sad |
 | s44 | and through the town. | 1.09 | W | hip, street | crowd, Theo | TOWN street packed with people jeering, stalls, carts | track | market stall | 044 | crowd angry |
 | s45 | People threw rotten fruit at me. | 1.7 | F | chest, 3/4 | Theo, crowd | fruit splats on his hoodie, he flinches | push | thrown tomato | 020 | Theo crying |
-| s46 | Then they locked me in a cell. | 2.0 | F | low, through bars | Theo, guard | CELL: shoved in, the barred door slams | push | bars | 087 | Theo sad |
+| s46 | Then they locked me | 0.72 | F | low, through bars | Theo, guard | CELL: shoved in, stumbles onto the straw | push | bars | 087 | Theo sad |
+| s46b | in a cell. | 1.28 | I | lock height | - | the barred door slams, the key turns | push | bars | 013 | - |
 | s47 | That's when I got it. | 1.6 | M | chest, low | Theo | sitting against the wall, eyes widen | push | straw | 102 | Theo shocked |
 | s48 | She checked that hall | 1.26 | M | chest | Vera | replay: Vera looking both ways (cold blue tint) | push | torch bracket | 052 | Vera cold |
 | s49 | before she fell. | 1.44 | F | low, 3/4 | Vera | replay: the 'trip' | push | stair edge | 047 | Vera fake-scared |
