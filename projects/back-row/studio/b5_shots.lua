@@ -76,7 +76,7 @@ end, { Teacher = "neutral" })
 add("s88 didn't turn around", "classcold", function(t, u, d, T)
   door(1); classFull(t, NOFRONT)
   local r = rig("Teacher"); put(r, 16000.6, -17.3, 16000.6, -30, { y = 0.6 }); clip(r, "breathing_idle", t); arm(r, "R", 150 + 8 * math.sin(t * 7), -10 + 12 * math.sin(t * 3)); head(r, 6, 0)
-  return move(V(16004.4, 6.4, -16.2), V(16004.2, 6.35, -16.4), V(16000.0, 6.2, -18.6), V(16000.0, 6.2, -18.6), u, T), 52, 4.8
+  return move(V(16005.4, 6.2, -12.2), V(16005.2, 6.15, -12.6), V(16000.4, 5.4, -17.8), V(16000.4, 5.4, -17.8), u, T), 48, 7.4
 end, { Teacher = "neutral" })
 -- s89 W YARD: MC small at the 2-A window, cold light
 add("s89 I watched", "yard", function(t, u, d, T)
@@ -175,7 +175,7 @@ add("s104 the first page", "yarddusk", function(t, u, d, T)
   gui(pg, Enum.NormalId.Top, function(g) for i = 1, 14 do box(g, 0.08, 0.1 + i * 0.058, 0.84, 0.004, Color3.fromRGB(176, 186, 206)) end; box(g, 0.16, 0.06, 0.004, 0.9, Color3.fromRGB(214, 150, 150)) end)
   pg.CFrame = cf * CFrame.new(0, 0.09, -1.42)
   local c = pg.Position
-  return move(c + cf.UpVector * 1.9 + cf.LookVector * 0.25, c + cf.UpVector * 1.75 + cf.LookVector * 0.22, c, c, u, T), 50, 1.9
+  return move(c + cf.UpVector * 1.75 - cf.LookVector * 0.3, c + cf.UpVector * 1.62 - cf.LookVector * 0.28, c + cf.LookVector * 0.08, c + cf.LookVector * 0.08, u, T), 46, 1.75
 end)
 -- s105 C: blank stare (peak 4)
 add("s105 and I thought", "yarddusk", function(t, u, d, T)
@@ -185,7 +185,7 @@ add("s105 and I thought", "yarddusk", function(t, u, d, T)
 end, { MC = "neutral" })
 -- s106 M fb of s69: Hana twirling the purple pen, smirking
 add("s106 fb grape candy", "classfb", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15998.2, 13.6), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
   local h = hanaFront(t); head(h, 8 + 3 * math.sin(t * 11), 0); arm(h, "R", 128, -30)
   local pen = purplePen(h, "R"); pen.CFrame = pen.CFrame * CFrame.Angles(0, t * 9, 0)
   return look(V(15998.4, 4.3, 13.5), V(15995.1, 4.0, 12.6)), 56, 3.5
@@ -193,10 +193,11 @@ end, { Hana = "happy" })
 -- s107 I fb of s1: the hand writing FREAK
 add("s107 fb every morning", "classfb", function(t, u, d, T)
   door(0)
-  local g = rig("Hana"); put(g, 15991.2, 11.6, 15980, 11.6); clip(g, "breathing_idle", t)
-  bend(g, 28); arm(g, "R", 62 + 6 * math.sin(t * 9), -8); arm(g, "L", 30, 0); head(g, -20, 0)
-  local hand = (limbCF(g, "Right Arm") * CFrame.new(0, -1.1, 0)).Position
-  return look(V(15990.4, 5.6, 12.8), V(15989.4, 3.55, 11.1)), 46, 2.6
+  local g = rig("Hana"); put(g, 15987.25, 12.9, 15987.25, 0); clip(g, "breathing_idle", t)
+  bend(g, 28); arm(g, "R", 76 + 6 * math.sin(t * 9), -8); arm(g, "L", 30, 0); head(g, -20, 0)
+  local pen = pr("PurplePen", function() return mk(P, "PurplePen", V(0.08, 0.08, 0.7), CFrame.new(), Color3.fromRGB(120, 40, 190)) end)
+  hold(g, pen, "R", CFrame.Angles(math.rad(-90), 0, 0))
+  return look(V(15991.2, 6.4, 12.2), V(15988.4, 3.6, 11.6)), 54, 3.3
 end)
 -- s108 F: under the tree he takes out a pen and uncaps it
 add("s108 someone wrote", "yarddusk", function(t, u, d, T)

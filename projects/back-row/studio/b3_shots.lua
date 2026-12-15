@@ -57,35 +57,35 @@ local function ruler(r, side)
 end
 -- Hana on one knee in the aisle facing MC (his back to his locker), scraping the slipper she holds with her ruler
 local function genkanScrape(t, u)
-  local h = rig("Hana"); put(h, 15997.55, 53.0, 16010, 53.0); clip(h, "breathing_idle", t); Act.play(h, "kneel", 1); bend(h, 8); head(h, -16, 0)
+  local h = rig("Hana"); put(h, 15998.2, 52.6, 15998.2 + 4.2, 52.6 + 9); clip(h, "breathing_idle", t); Act.play(h, "kneel", 1); bend(h, 4); head(h, -16, 30)
   local sc = math.sin(t * 9); arm(h, "L", 62, 22); arm(h, "R", 66 + 6 * sc, -18 - 6 * sc)
   slipper(limbCF(h, "Left Arm") * CFrame.new(0.15, -1.25, -0.25) * CFrame.Angles(math.rad(-90), math.rad(-70), 0))
   ruler(h, "R")
-  local m = rig("MC"); put(m, 15999.15, 53.0, 15980, 53.0); clip(m, "breathing_idle", t); head(m, -12, 0)
+  local m = rig("MC"); put(m, 15999.0, 55.4, 15990, 52.0); clip(m, "breathing_idle", t); head(m, -12, 0)
   return h, m
 end
 
 -- s35 GENKAN: Hana crouched, scraping his slipper with a ruler
 add("s35 Hana scrapes the glue", "genkan", function(t, u, d, T)
   genkanScrape(t, u)
-  return move(V(15998.0, -8.9, 43.4), V(15998.0, -8.95, 44.4), V(15998.0, -8.7, 53.0), V(15998.0, -8.75, 53.0), u, T), 50, 9
+  return move(V(15997.4, -8.3, 58.8), V(15997.42, -8.35, 58.4), V(15998.1, -8.8, 52.6), V(15998.1, -8.8, 52.6), u, T), 52, 6
 end, { Hana = "worried", MC = "sad" })
 -- s36 waist-up on her: scraping, pink hair tie on the wrist, looking up at him
 add("s36 the ruler and the tie", "genkan", function(t, u, d, T)
   local h = genkanScrape(t, u); head(h, 8, -6); arm(h, "L", 42, 26); arm(h, "R", 46 + 6 * math.sin(t * 9), -24)
-  return move(V(15998.6, -7.6, 55.4), V(15998.5, -7.62, 55.2), V(15997.3, -7.9, 53.0), V(15997.3, -7.9, 53.0), u, T), 50, 2.7
+  return move(V(15997.6, -7.6, 55.0), V(15997.62, -7.62, 54.85), V(15998.0, -7.9, 52.6), V(15998.0, -7.9, 52.6), u, T), 50, 2.7
 end, { Hana = "worried", MC = "sad" })
 -- s37 over MC's shoulder: "They're animals," frowning toward the class
 add("s37 they're animals", "genkan", function(t, u, d, T)
   local h = genkanScrape(t, u); head(h, 8, 34 - 8 * smooth(clamp(u / 0.5)))
-  return move(V(15998.6, -7.0, 48.4), V(15998.55, -7.02, 48.8), V(15997.8, -7.6, 53.0), V(15997.8, -7.6, 53.0), u, T), 52, 4.5
+  return move(V(15997.9, -6.7, 57.8), V(15997.92, -6.72, 57.6), V(15998.1, -7.9, 52.6), V(15998.1, -7.9, 52.6), u, T), 50, 5
 end, { Hana = "worried" })
 -- s38 "Just ignore them.": she smiles and hands his slipper back up
 add("s38 slipper handed back", "genkan", function(t, u, d, T)
   local h, m = genkanScrape(t, u); local k = ease(clamp(u / 0.6))
   arm(h, "L", 62 + 26 * k, 22 - 20 * k); arm(h, "R", 20, -8); head(h, 8, -32); arm(m, "R", 30 + 40 * k, 8)
   slipper(limbCF(h, "Left Arm") * CFrame.new(0.15, -1.25, -0.25) * CFrame.Angles(math.rad(-90), math.rad(-70), 0))
-  return move(V(15998.6, -8.0, 57.6), V(15998.55, -7.98, 57.3), V(15997.9, -7.7, 53.0), V(15997.9, -7.7, 53.0), u, T), 52, 4.5
+  return move(V(15997.5, -7.6, 57.6), V(15997.52, -7.6, 57.3), V(15998.1, -7.8, 52.6), V(15998.1, -7.8, 52.6), u, T), 52, 4.8
 end, { Hana = "happy", MC = "sad" })
 -- s39 CLASS: Hana comes in through the back door
 add("s39 Hana walks in", "class", function(t, u, d, T)
@@ -189,10 +189,10 @@ end)
 add("s52 the envelopes", "stairsset", function(t, u, d, T)
   for i = 1, 9 do
     local e = pr("Env" .. i, function() return mk(P, "Env" .. i, V(1.0, 0.05, 0.62), CFrame.new(), Color3.fromRGB(150 + i * 3, 186 + i * 2, 232)) end)
-    e.CFrame = CFrame.new(STEP3 + V(0, 0.03 + i * 0.05, 0)) * CFrame.Angles(0, math.rad(90 + (hash("e" .. i) - 0.5) * 8), 0)
+    e.CFrame = CFrame.new(STEP3 + V((hash("x" .. i) - 0.5) * 0.14, 0.03 + i * 0.065, (hash("z" .. i) - 0.5) * 0.14)) * CFrame.Angles(0, math.rad(90 + (hash("e" .. i) - 0.5) * 16), 0)
   end
-  local s1 = pr("String1", function() return mk(P, "String1", V(0.04, 0.5, 0.66), CFrame.new(), Color3.fromRGB(232, 222, 200)) end); s1.CFrame = CFrame.new(STEP3 + V(0, 0.27, 0))
-  local s2 = pr("String2", function() return mk(P, "String2", V(1.04, 0.5, 0.04), CFrame.new(), Color3.fromRGB(232, 222, 200)) end); s2.CFrame = CFrame.new(STEP3 + V(0, 0.27, 0)) * CFrame.Angles(0, math.rad(90), 0)
+  local s1 = pr("Twine1", function() return mk(P, "Twine1", V(0.05, 0.66, 0.7), CFrame.new(), Color3.fromRGB(120, 84, 52)) end); s1.CFrame = CFrame.new(STEP3 + V(0, 0.33, 0))
+  local s2 = pr("Twine2", function() return mk(P, "Twine2", V(1.08, 0.66, 0.05), CFrame.new(), Color3.fromRGB(120, 84, 52)) end); s2.CFrame = CFrame.new(STEP3 + V(0, 0.33, 0)) * CFrame.Angles(0, math.rad(90), 0)
   return move(STEP3 + V(-1.6, 1.1, -1.0), STEP3 + V(-1.4, 0.95, -0.85), STEP3 + V(0, 0.25, 0), STEP3 + V(0, 0.25, 0), u, T), 44, 2.1
 end)
 -- s53 F: the empty classroom in late light: he slides the stack into his desk

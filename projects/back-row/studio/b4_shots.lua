@@ -107,7 +107,7 @@ add("s64 I miss you", "class", function(t, u, d, T)
 end, { Ryo = "happy" })
 -- s65 W: the whole class laughing, pointing
 add("s65 everyone laughed", "class", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh"); local r = ryoOnDesk(t); laugh(r, t)
+  door(1); crowdAround(t, "laugh", { Vector2.new(16000.4, 10.8) }); local r = ryoOnDesk(t); laugh(r, t)
   return move(V(16001.0, 4.6, -13.0), V(16000.4, 4.5, -11.8), V(15992.0, 4.0, 11.6), V(15992.0, 4.0, 11.6), u, T), 60, 25
 end)
 -- s66 M (cold light from here): MC scans the crowd
@@ -145,7 +145,7 @@ add("s71 fb she walks in", "classfb", function(t, u, d, T)
   door(1); classFull(t, { ["1,6"] = true, ["1,5"] = true, ["5,6"] = true, ["6,6"] = true }); mcSeat(rig("MC"), t)
   local h = rig("Hana"); walk(h, Vector2.new(16019.5, 13.2), Vector2.new(16010.5, 13.2), t, { speed = 3.4 })
   for i, nm in { "Ryo", "RyoA", "RyoB" } do local r = rig(nm); put(r, 15990.0 + i * 0.9, 10.6 + i * 1.3, 15989, 11); clip(r, "breathing_idle", t); head(r, 0, -40) end
-  return move(V(16002.4, 4.9, 8.2), V(16003.4, 4.7, 9.0), V(16013.4, 4.2, 13.2), V(16012.6, 4.2, 13.2), u, T), 50, 10.6
+  return move(V(16004.6, 4.7, 13.0), V(16005.0, 4.65, 13.05), V(16016.0, 4.3, 13.2), V(16011.0, 4.3, 13.2), u, T), 50, 9
 end, { Hana = "happy" })
 -- s72 M fb: Ryo's nod to Hana as he leaves, now clear
 add("s72 fb the nod", "classfb", function(t, u, d, T)
@@ -209,12 +209,10 @@ add("s80 wiped her hand", "classcold", function(t, u, d, T)
 end, { Hana = "neutral" })
 -- s81 I fb (of s54): her hand squeezing his, on the stairs at sunset
 add("s81 fb the same hand", "stairsfb", function(t, u, d, T)
-  local m, h = rig("MC"), rig("Hana")
-  local function sit(r, z) local s = r:GetScale(); local x = 15988 + 7 * 4.5 / 9; put(r, x + 0.3, z, 15981.5, z, { y = -6 + 6 * 5 / 9, dy = -1.5 * s }); clip(r, "breathing_idle", t); r:SetAttribute("QA_Air", true); hips(r, 58); bend(r, 6) end
-  sit(m, -33.4); sit(h, -35.6); arm(m, "R", 40, -26); arm(h, "L", 40, 26)
+  local m, h = pair(t, -6, 6); arm(m, "R", 40, -26); arm(h, "L", 44, 30); head(h, -6, -14); head(m, -10, 10)
   local a = (limbCF(m, "Right Arm") * CFrame.new(0, -1.05, 0)).Position; local b = (limbCF(h, "Left Arm") * CFrame.new(0, -1.05, 0)).Position
   local c = (a + b) / 2
-  return look(c + V(-2.6, 1.1, 0), c + V(0, 0.4, 0)), 50, 2.8
+  return look(c + V(-3.4, 1.4, 0), c + V(0, 0.9, 0)), 46, 3.6
 end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)

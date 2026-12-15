@@ -64,11 +64,11 @@ end, { Ryo = "happy", RyoA = "happy", RyoB = "happy" })
 add("s19 high-five", "class", function(t, u, d, T)
   door(1); classFull(t, { ["1,6"] = true, ["1,5"] = true, ["5,6"] = true, ["6,6"] = true })
   local a, b = rig("RyoA"), rig("RyoB")
-  put(a, 15998.2, 15.4, 16002, 15.4); put(b, 16000.4, 15.4, 15996, 15.4); clip(a, "breathing_idle", t); clip(b, "breathing_idle", t)
+  put(a, 15997.9, 15.4, 16002, 15.4); put(b, 16000.7, 15.4, 15996, 15.4); clip(a, "breathing_idle", t); clip(b, "breathing_idle", t)
   local k = math.sin(math.pi * clamp(u / 0.45)); local after = clamp((u - 0.45) / 0.55)
   arm(a, "R", 60 + 110 * k, 8); arm(b, "L", 60 + 110 * k, 8)
   if after > 0 then laugh(a, t); laugh(b, t + 0.3) end
-  return move(V(15995.0, 4.7, 7.0), V(15996.4, 4.5, 8.2), V(15999.3, 4.4, 15.4), V(15999.3, 4.4, 15.4), u, T), 50, 8
+  return move(V(15998.8, 4.7, 7.4), V(15999.1, 4.6, 8.4), V(15999.3, 4.4, 15.4), V(15999.3, 4.4, 15.4), u, T), 50, 7.6
 end, { RyoA = "happy", RyoB = "happy" })
 -- s20 GENKAN: Ryo squeezes glue into MC's slippers in his shoe locker
 add("s20 glue in the slippers", "genkan", function(t, u, d, T)
@@ -83,8 +83,8 @@ add("s21 foot in the glue", "genkan", function(t, u, d, T)
   local r = rig("MC"); put(r, 15998.1, 50.9, 15998.1, 40, { dy = -0.08 * ease(u) }); clip(r, "breathing_idle", t)
   local sl = pr("Slipper", function() return mk(P, "Slipper", V(0.9, 0.3, 1.5), CFrame.new(), Color3.fromRGB(70, 120, 200)) end)
   sl.CFrame = CFrame.new(15998.55, -11.35, 50.7)
-  local ooze = pr("Ooze", function() return mk(P, "Ooze", V(1, 0.1, 1), CFrame.new(), Color3.fromRGB(240, 240, 232), Enum.Material.Glass) end)
-  local k = ease(clamp(u / 0.8)); ooze.Size = V(0.95 + 0.5 * k, 0.08, 1.4 + 0.5 * k); ooze.CFrame = CFrame.new(15998.55, -11.18, 50.7); ooze.Transparency = 0.15
+  local ooze = pr("Glue", function() return mk(P, "Glue", V(1, 0.1, 1), CFrame.new(), Color3.fromRGB(250, 246, 226), Enum.Material.SmoothPlastic) end); ooze.Reflectance = 0.12
+  local k = ease(clamp(u / 0.8)); ooze.Size = V(1.3 + 0.7 * k, 0.12, 1.9 + 0.7 * k); ooze.CFrame = CFrame.new(15998.55, -11.44, 50.7); ooze.Transparency = 0
   return move(V(15997.45, -9.1, 48.2), V(15997.6, -9.5, 48.7), V(15998.55, -11.3, 50.9), V(15998.55, -11.35, 50.9), u, T), 52, 3.2
 end)
 -- s22 Ryo rips a worksheet in half over MC's desk
@@ -118,9 +118,9 @@ end, { MC = "sad" })
 add("s25 Ryo shoves MC", "class", function(t, u, d, T)
   door(1); classFull(t, NOFRONT)
   local m = rig("MC"); local k = ease(clamp((u - 0.45) / 0.3))
-  put(m, 15992.8, 15.6 + 0.9 * k, 15992.8, 0); clip(m, "breathing_idle", t); bend(m, -14 * k); arm(m, "R", 30 + 30 * k, 20); arm(m, "L", 30 + 30 * k, 20); head(m, 10 * k, 0)
+  put(m, 15992.8, 16.0 + 0.5 * k, 15992.8, 0); clip(m, "breathing_idle", t); bend(m, -14 * k); arm(m, "R", 30 + 30 * k, 20); arm(m, "L", 30 + 30 * k, 20); head(m, 10 * k, 0)
   local r = rig("Ryo"); put(r, 15992.8, 14.0 + 0.6 * k, 15992.8, 30); clip(r, "breathing_idle", t); arm(r, "R", 92, -6); arm(r, "L", 92, -6); bend(r, 3 * k)
-  return move(V(15999.54, 5.41, 8.33), V(15997.65, 5.04, 10.21), V(15992.80, 4.60, 14.80), V(15992.80, 4.50, 15.60), u, T), 56, 7.5
+  return move(V(15999.8, 5.0, 10.0), V(15999.5, 4.95, 10.4), V(15992.8, 4.5, 14.6), V(15992.8, 4.5, 15.2), u, T), 56, 8
 end, { Ryo = "happy", MC = "shocked" })
 -- s26 MC hits the metal cubby lockers
 add("s26 into the lockers", "class", function(t, u, d, T)
@@ -189,7 +189,7 @@ add("s32 P.40 on the board", "class", function(t, u, d, T)
   end)
   p.CFrame = CFrame.new(16003.2, 5.6, -18.55) * CFrame.Angles(0, math.pi, 0)
   p.SurfaceGui.T.MaxVisibleGraphemes = math.floor(clamp(u / 0.8) * 4 + 0.5)
-  return move(V(16005.60, 5.40, -14.80), V(16004.52, 5.22, -15.88), V(16002.60, 5.80, -18.20), V(16002.43, 5.77, -18.57), u, T), 52, 4.6
+  return move(V(16004.8, 5.1, -13.0), V(16004.5, 5.08, -13.4), V(16001.4, 5.2, -18.4), V(16001.4, 5.2, -18.4), u, T), 52, 6.2
 end, { Teacher = "neutral" })
 -- s33 Hana walks down the aisle toward the lens (travel)
 add("s33 Hana down the aisle", "class", function(t, u, d, T)
