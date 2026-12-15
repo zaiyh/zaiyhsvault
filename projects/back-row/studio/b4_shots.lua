@@ -66,8 +66,8 @@ add("s58 the door opens", "class", function(t, u, d, T)
 end, { MC = "shocked" })
 -- s59 W: packed, phones up, pushing (from the doorway)
 add("s59 around my desk", "class", function(t, u, d, T)
-  door(1); crowdAround(t, "phones"); ryoOnDesk(t)
-  return move(V(16016.0, 5.6, 13.2), V(16014.2, 5.4, 13.0), V(15990, 4.8, 11.6), V(15990, 4.8, 11.6), u, T), 60, 22
+  door(1); crowdAround(t, "phones", { Vector2.new(16000.4, 14.8), Vector2.new(16000.4, 10.8), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
+  return move(V(16016.0, 5.6, 13.2), V(16014.2, 5.4, 13.0), V(15990, 4.8, 11.6), V(15990, 4.8, 11.6), u, T), 66, 22
 end)
 -- s60 F: Ryo standing on top of MC's desk
 add("s60 Ryo on the desk", "class", function(t, u, d, T)
@@ -197,13 +197,13 @@ add("s78 the best joke", "classcold", function(t, u, d, T)
 end, { MC = "sad" })
 -- s79 W: the class roars; Ryo claps
 add("s79 the class roars", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh"); local r = ryoOnDesk(t); local c = math.abs(math.sin(t * 8)); arm(r, "R", 80, -30 * c); arm(r, "L", 80, 30 * c); head(r, 12, 0)
+  door(1); crowdAround(t, "laugh", { Vector2.new(15986.4, 2.0), Vector2.new(15986.8, 4.4), Vector2.new(15986.6, 6.8) }); local r = ryoOnDesk(t); local c = math.abs(math.sin(t * 8)); arm(r, "R", 80, -30 * c); arm(r, "L", 80, 30 * c); head(r, 12, 0)
   mcStop(t); hanaFront(t)
-  return move(V(15985.6, 5.0, -7.0), V(15985.8, 4.9, -5.6), V(15991.0, 4.0, 11.6), V(15991.0, 4.0, 11.6), u, T), 62, 18
+  return move(V(15985.6, 5.0, -7.0), V(15985.8, 4.9, -5.6), V(15991.0, 4.0, 11.6), V(15991.0, 4.0, 11.6), u, T), 72, 18
 end)
 -- s80 F: she wipes her hand on her skirt, disgusted
 add("s80 wiped her hand", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.2, 15.2) }); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.2, 15.2), Vector2.new(16000.4, 14.8), Vector2.new(16000.4, 10.8), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
   local h = hanaFront(t); local w = math.sin(t * 10); arm(h, "R", 12 + 8 * w, -6); head(h, -14, 0); bend(h, 6)
   return move(V(16003.0, 4.4, 14.0), V(16002.4, 4.3, 13.9), V(15995.1, 3.0, 12.6), V(15995.1, 3.0, 12.6), u, T), 64, 8
 end, { Hana = "neutral" })

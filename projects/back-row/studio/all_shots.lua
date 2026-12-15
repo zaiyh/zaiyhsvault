@@ -382,12 +382,12 @@ end
 -- s35 GENKAN: Hana crouched, scraping his slipper with a ruler
 add("s35 Hana scrapes the glue", "genkan", function(t, u, d, T)
   genkanScrape(t, u)
-  return move(V(15997.4, -8.3, 58.8), V(15997.42, -8.35, 58.4), V(15998.1, -8.8, 52.6), V(15998.1, -8.8, 52.6), u, T), 52, 6
+  return move(V(15997.4, -8.3, 58.8), V(15997.42, -8.35, 58.4), V(15998.1, -8.8, 52.6), V(15998.1, -8.8, 52.6), u, T), 60, 6
 end, { Hana = "worried", MC = "sad" })
 -- s36 waist-up on her: scraping, pink hair tie on the wrist, looking up at him
 add("s36 the ruler and the tie", "genkan", function(t, u, d, T)
   local h = genkanScrape(t, u); head(h, 8, -6); arm(h, "L", 42, 26); arm(h, "R", 46 + 6 * math.sin(t * 9), -24)
-  return move(V(15997.6, -7.6, 55.0), V(15997.62, -7.62, 54.85), V(15998.0, -7.9, 52.6), V(15998.0, -7.9, 52.6), u, T), 50, 2.7
+  return move(V(15997.6, -7.6, 55.4), V(15997.62, -7.62, 55.3), V(15998.0, -8.1, 52.6), V(15998.0, -8.1, 52.6), u, T), 66, 2.9
 end, { Hana = "worried", MC = "sad" })
 -- s37 over MC's shoulder: "They're animals," frowning toward the class
 add("s37 they're animals", "genkan", function(t, u, d, T)
@@ -602,8 +602,8 @@ add("s58 the door opens", "class", function(t, u, d, T)
 end, { MC = "shocked" })
 -- s59 W: packed, phones up, pushing (from the doorway)
 add("s59 around my desk", "class", function(t, u, d, T)
-  door(1); crowdAround(t, "phones"); ryoOnDesk(t)
-  return move(V(16016.0, 5.6, 13.2), V(16014.2, 5.4, 13.0), V(15990, 4.8, 11.6), V(15990, 4.8, 11.6), u, T), 60, 22
+  door(1); crowdAround(t, "phones", { Vector2.new(16000.4, 14.8), Vector2.new(16000.4, 10.8), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
+  return move(V(16016.0, 5.6, 13.2), V(16014.2, 5.4, 13.0), V(15990, 4.8, 11.6), V(15990, 4.8, 11.6), u, T), 66, 22
 end)
 -- s60 F: Ryo standing on top of MC's desk
 add("s60 Ryo on the desk", "class", function(t, u, d, T)
@@ -733,13 +733,13 @@ add("s78 the best joke", "classcold", function(t, u, d, T)
 end, { MC = "sad" })
 -- s79 W: the class roars; Ryo claps
 add("s79 the class roars", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh"); local r = ryoOnDesk(t); local c = math.abs(math.sin(t * 8)); arm(r, "R", 80, -30 * c); arm(r, "L", 80, 30 * c); head(r, 12, 0)
+  door(1); crowdAround(t, "laugh", { Vector2.new(15986.4, 2.0), Vector2.new(15986.8, 4.4), Vector2.new(15986.6, 6.8) }); local r = ryoOnDesk(t); local c = math.abs(math.sin(t * 8)); arm(r, "R", 80, -30 * c); arm(r, "L", 80, 30 * c); head(r, 12, 0)
   mcStop(t); hanaFront(t)
-  return move(V(15985.6, 5.0, -7.0), V(15985.8, 4.9, -5.6), V(15991.0, 4.0, 11.6), V(15991.0, 4.0, 11.6), u, T), 62, 18
+  return move(V(15985.6, 5.0, -7.0), V(15985.8, 4.9, -5.6), V(15991.0, 4.0, 11.6), V(15991.0, 4.0, 11.6), u, T), 72, 18
 end)
 -- s80 F: she wipes her hand on her skirt, disgusted
 add("s80 wiped her hand", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.2, 15.2) }); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15993.2, 15.2), Vector2.new(16000.4, 14.8), Vector2.new(16000.4, 10.8), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
   local h = hanaFront(t); local w = math.sin(t * 10); arm(h, "R", 12 + 8 * w, -6); head(h, -14, 0); bend(h, 6)
   return move(V(16003.0, 4.4, 14.0), V(16002.4, 4.3, 13.9), V(15995.1, 3.0, 12.6), V(15995.1, 3.0, 12.6), u, T), 64, 8
 end, { Hana = "neutral" })
@@ -806,9 +806,9 @@ add("s83 rip", "classcold", function(t, u, d, T)
 end)
 -- s84 F: she tears it in half, grinning
 add("s84 tore it in half", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15999.2, 16.4) }); ryoOnDesk(t); mcStop(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15999.2, 16.4), Vector2.new(16000.4, 14.8), Vector2.new(16000.4, 10.8), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t); mcStop(t)
   local h = hanaFront(t); local k = ease(clamp(u / 0.4)); arm(h, "R", 96, -16 - 26 * k); arm(h, "L", 96, 16 + 26 * k); halves(h, k); head(h, 6, 0)
-  return move(V(15999.2, 4.4, 16.4), V(15999.0, 4.35, 16.2), V(15995.1, 3.8, 12.6), V(15995.1, 3.8, 12.6), u, T), 72, 5.6
+  return move(V(16001.8, 4.6, 16.0), V(16001.6, 4.55, 15.8), V(15995.1, 3.8, 12.6), V(15995.1, 3.8, 12.6), u, T), 66, 7.6
 end, { Hana = "happy" })
 -- s85 F: at the open window she throws the pieces
 add("s85 tossed the pieces", "classcold", function(t, u, d, T)

@@ -68,12 +68,12 @@ end
 -- s35 GENKAN: Hana crouched, scraping his slipper with a ruler
 add("s35 Hana scrapes the glue", "genkan", function(t, u, d, T)
   genkanScrape(t, u)
-  return move(V(15997.4, -8.3, 58.8), V(15997.42, -8.35, 58.4), V(15998.1, -8.8, 52.6), V(15998.1, -8.8, 52.6), u, T), 52, 6
+  return move(V(15997.4, -8.3, 58.8), V(15997.42, -8.35, 58.4), V(15998.1, -8.8, 52.6), V(15998.1, -8.8, 52.6), u, T), 60, 6
 end, { Hana = "worried", MC = "sad" })
 -- s36 waist-up on her: scraping, pink hair tie on the wrist, looking up at him
 add("s36 the ruler and the tie", "genkan", function(t, u, d, T)
   local h = genkanScrape(t, u); head(h, 8, -6); arm(h, "L", 42, 26); arm(h, "R", 46 + 6 * math.sin(t * 9), -24)
-  return move(V(15997.6, -7.6, 55.0), V(15997.62, -7.62, 54.85), V(15998.0, -7.9, 52.6), V(15998.0, -7.9, 52.6), u, T), 50, 2.7
+  return move(V(15997.6, -7.6, 55.4), V(15997.62, -7.62, 55.3), V(15998.0, -8.1, 52.6), V(15998.0, -8.1, 52.6), u, T), 66, 2.9
 end, { Hana = "worried", MC = "sad" })
 -- s37 over MC's shoulder: "They're animals," frowning toward the class
 add("s37 they're animals", "genkan", function(t, u, d, T)
