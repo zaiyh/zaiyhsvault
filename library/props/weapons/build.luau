@@ -67,11 +67,15 @@ do
 	end
 	for _, p in ps do p.CanQuery = false end
 	-- the gem, set into the boss (clue 1: it hums and glows; GateStills drives GemCore.GemLight)
-	local g = Instance.new("Part"); g.Name = "Gem"; g.Shape = Enum.PartType.Ball; g.Size = Vector3.one * 0.42
-	g.Material = Enum.Material.Glass; g.Color = Color3.fromRGB(40, 200, 90); g.Transparency = 0.15; g.Reflectance = 0.15
-	g.CFrame = CFrame.new(ctr.X, ctr.Y, zNeg + 0.06); g.Anchored = true; g.CanCollide = false; g.CanQuery = false; g.Massless = true; g.Parent = m
-	local core = g:Clone(); core.Name = "GemCore"; core.Size = Vector3.one * 0.22; core.Material = Enum.Material.Neon
+	local g = Instance.new("Part"); g.Name = "Gem"; g.Shape = Enum.PartType.Ball; g.Size = Vector3.one * 0.58
+	g.Material = Enum.Material.Glass; g.Color = Color3.fromRGB(20, 210, 95); g.Transparency = 0.05; g.Reflectance = 0.25
+	g.CFrame = CFrame.new(ctr.X, ctr.Y, zNeg - 0.08); g.Anchored = true; g.CanCollide = false; g.CanQuery = false; g.Massless = true; g.Parent = m
+	local core = g:Clone(); core.Name = "GemCore"; core.Size = Vector3.one * 0.32; core.Material = Enum.Material.Neon
 	core.Color = Color3.fromRGB(60, 255, 120); core.Transparency = 0; core.Reflectance = 0; core.Parent = m
+	-- gold setting round the gem so it reads as a jewel in the boss, even in a wide (zaiyh: "make sure you put a gem in the shield")
+	local ring = Instance.new("Part"); ring.Name = "GemSetting"; ring.Shape = Enum.PartType.Cylinder; ring.Size = Vector3.new(0.12, 0.82, 0.82)
+	ring.Material = Enum.Material.Metal; ring.Color = Color3.fromRGB(212, 168, 60); ring.CFrame = CFrame.new(ctr.X, ctr.Y, zNeg + 0.02) * CFrame.Angles(0, math.rad(90), 0)
+	ring.Anchored = true; ring.CanCollide = false; ring.CanQuery = false; ring.Massless = true; ring.Parent = m
 	local L = Instance.new("PointLight"); L.Name = "GemLight"; L.Color = Color3.fromRGB(80, 255, 140); L.Range = 6; L.Brightness = 0; L.Shadows = false; L.Parent = core
 	m.WorldPivot = CFrame.new(ctr + Vector3.new(0, -0.2, 0.55)) -- v1 frame: disc centre at pivot * CF(0, 0.2, -0.55)
 	m.Parent = root

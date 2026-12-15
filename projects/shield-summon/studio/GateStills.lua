@@ -116,7 +116,7 @@ local function shieldArm(r, k, glow)   -- forearm raised in front, shield face a
   arm(r, "L", 60, -6)   -- forearm a little below level so the rim stays under his chin; face tilted back up to the lens
   local m = hold(r, "Shield", "L", CFrame.new(0, 0.45, 0) * CFrame.Angles(rad(-60), 0, 0), k)
   m.GemCore.GemLight.Brightness = glow or 0
-  m.GemCore.Material = (glow or 0) > 0 and Enum.Material.Neon or Enum.Material.Glass   -- dull until it hums (clue 1)
+  m.GemCore.Color = (glow or 0) > 0 and Color3.fromRGB(60, 255, 120) or Color3.fromRGB(25, 140, 60)   -- a deep green glint until it hums (clue 1)
 end
 
 ---------------------------------------------------------------- sets
