@@ -13,6 +13,9 @@ voice looking for revenge. Rule: never stretch a section below 1.0x (slow the re
 tags, and longer pauses only); write delivery tags for every emotional line (the closing line above all) in the
 ElevenLabs prompt; listen to the joins. Check: section_speed >= 0.95; no digital-zero gaps inside speech
 (room tone, not silence); the last line's tag matches the beat (anger, threat), named in notes.md.
+Take 2 (tags inside the full read) still gave an enthusiastic "Yes." (zaiyh: "rage and hateful and angry, not yeah, in
+a happy way"). Fix: voice the closing word ALONE in 3 takes with stacked tags ([furious] [through gritted teeth] [low
+hateful voice]), pick the darkest by numbers + ear, keep it at natural (unraised) pitch, splice it in.
 
 **2026-12-14 Shield Summon script: "Three days later, I was in a cell" hook rejected; "gold for three" motive cut.**
 What I did: opened on a time-jump to the ending ("Three days later, I was in a cell") over the summoning shot, and
