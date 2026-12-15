@@ -14,3 +14,13 @@ layered clothing). Bodies: everyone on Light's body (Back Row rule). Faces: anim
 | Maids (4-6) | headband 11928895183 | - | maid 84514717583538 | curtsy |
 | Guards / townsfolk | varied | - | (Back Row/town extras reuse) | |
 Still to pick: pants for each, the 3 heroes' hair + bow hero shirt, townsfolk. Weapons/shield = library props.
+
+## Built (2026-12-15)
+- `studio/build/cast.luau` builds `ServerStorage.SS_Cast`: Theo, Vera, King, Sword, Spear, Bow, Knight, Maid1, Maid2 on
+  Light's body, with 3D shoes on everyone (sneaker 8924757886; boots = the same shoe in leather, tinted per character).
+  Hair changes after the lineup: Sword uses blond messy hair 14318713535, Spear uses black/white 15303555087 plus a
+  ponytail, and Vera adds the red tuft 18658496754.
+- Faces act: `assets/roblox/talkfaces/shield/` (cast_emotions + eye_emotions + talk_faces). Uploaded ids are in `ids.json`.
+  Swap the face accessory Handle.TextureID ("Accessory (Face)"; Vera's is "Accessory (Blue Girl)").
+  Sets: happy / sad2 / worried2 / shocked2, plus talk_0/1/2 on neutral, and talking variants of the main emotions
+  (Theo sad2 + worried2, Vera sad2 + shocked2).
