@@ -16,6 +16,10 @@ He hears it first in V1. If he dislikes the voice there, that's a rejection: les
 
 From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3).
 
+- Direction tags (zaiyh 2026-12-14, Shield Summon): write eleven_v4 delivery tags on every emotional line, the closing
+  line above all ("Yes." had to be mad and menacing, not happy). Slow the reveal with the read + pauses, never a
+  section speed below 0.95 (0.85 warbled at ~1:00 and was rejected).
+
 ## Checklist
 - [ ] ~205 wpm overall, reveal ~163 wpm, median pause ~0.3 s
 - [ ] voice_check: no problems

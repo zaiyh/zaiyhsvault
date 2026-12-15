@@ -5,6 +5,15 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Shield Summon voice: "around 1 minute it messes up, doesn't do good at all"; "Yes" sounded happy-go-lucky.**
+What I did: one plain v4 read with no direction, then slow_section with the reveal stretched to 0.85x speed (time-stretched
+BELOW natural pace, plus the pitch shift) and hard digital-silence joins at the section edges (~1:00, 1:10). The closing
+"Yes." was read flat/cheerful. What he wanted: a clean read through the reveal, and the last "Yes." mad and menacing, a
+voice looking for revenge. Rule: never stretch a section below 1.0x (slow the reveal with the read itself, via direction
+tags, and longer pauses only); write delivery tags for every emotional line (the closing line above all) in the
+ElevenLabs prompt; listen to the joins. Check: section_speed >= 0.95; no digital-zero gaps inside speech
+(room tone, not silence); the last line's tag matches the beat (anger, threat), named in notes.md.
+
 **2026-12-14 Shield Summon script: "Three days later, I was in a cell" hook rejected; "gold for three" motive cut.**
 What I did: opened on a time-jump to the ending ("Three days later, I was in a cell") over the summoning shot, and
 explained the princess's motive (the king "only has gold for three"). What he wanted: a hook that stays in the moment
