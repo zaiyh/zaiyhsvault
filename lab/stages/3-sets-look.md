@@ -14,6 +14,11 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Machines and story props are rigged and really move.
 
 ## Lighting
+- Every set has its OWN lighting settings (zaiyh 2026-12-14/15, found on Back Row: sets are lit differently by their
+  natural light, so one setting can't serve them all): a Studio mood per set (`<Video>Moods.lua`: ClockTime, sun
+  angle, Brightness, Ambient, Exposure, tint, contrast, haze; see projects/back-row/studio/BRMoods.lua) AND a recorder
+  grade per set (`setgrade.json` via REC_SETGRADE, each tuned with tune_search on that set's raw frames).
+  Mood variants for story beats (flashback, cold after the twist) are their own entries.
 - Warm and readable, one colour mood per set, key light at 3/4 from above and to the side.
 - NEVER a strong light within a few studs of a white surface (handheld lantern, candle, lens fill, moon glow): it clips
   whites in Studio and no grade brings them back.
@@ -32,6 +37,7 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 
 ## Checklist
 - [ ] Every set dressed, signed, lit, walls + ceiling
+- [ ] Each set has its own mood (Moods.lua) and its own grade (setgrade.json)
 - [ ] No strong light near white surfaces
 - [ ] tune_check PASS (14/14) on every set
 - [ ] look_check PASS on every set

@@ -18,6 +18,9 @@ One row per shot:
 - Any reference zaiyh sends (a fight, a VFX clip): the same treatment. Before using it, write its beats with times
   (wind-up, contact, flash, hold) and what to copy from it, and send that with the plan.
 
+- Every row names its shot cookbook recipe (zaiyh 2026-12-15: "use the shot cookbook"; cookbook recipe column):
+  `library/camera/README.md` "Shot cookbook" type, its OSCam call, aim and push from the targets table.
+
 ## Old Souls camera grammar (build every row from this)
 - Lens LOW (hip to chest height) and CLOSE, wide-ish lens, a foreground object near the lens (rail, table edge, bush,
   door frame, a shoulder). Looking slightly UP at people. Never a lens in a ceiling corner looking down.
