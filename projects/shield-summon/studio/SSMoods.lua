@@ -9,6 +9,12 @@ M.moods = {
   throne     = { ClockTime = 15.2, Lat = -10, Brightness = 2.8, Ambient = { 128, 128, 132 }, OutdoorAmbient = { 140, 140, 148 }, Exposure = -0.1, Tint = { 244, 246, 255 }, Contrast = 0.08, Sat = 0.05, Haze = 1.4, AtmCol = { 170, 160, 150 }, Decay = { 120, 96, 84 }, Clouds = 0.55, SunCol = { 236, 238, 250 } },
   -- the replays in the cell: the throne hall drained and flatter
   thronecold = { ClockTime = 15.2, Lat = -10, Brightness = 2.2, Ambient = { 120, 124, 134 }, OutdoorAmbient = { 130, 136, 150 }, Exposure = -0.2, Tint = { 226, 232, 248 }, Contrast = 0.04, Sat = -0.55, Haze = 1.4, AtmCol = { 160, 162, 170 }, Decay = { 110, 112, 124 }, Clouds = 0.55, SunCol = { 220, 228, 250 } },
+  -- modern street, s4-s5: grey overcast afternoon, soft shadows, neutral-cool; the white flash is an effect, not the mood
+  street     = { ClockTime = 15.0, Lat = 35, Brightness = 1.7, Ambient = { 138, 140, 146 }, OutdoorAmbient = { 150, 152, 160 }, Exposure = 0.0, Tint = { 246, 248, 255 }, Contrast = 0.06, Sat = -0.05, Haze = 1.0, AtmCol = { 200, 204, 212 }, Decay = { 150, 156, 168 }, Clouds = 0.85, SunCol = { 230, 232, 240 } },
+  -- guest room by day (s22): warm late-afternoon sun through the big window, the fire low; plaster stays cream
+  guestroom  = { ClockTime = 16.4, Lat = -10, Brightness = 2.4, Ambient = { 132, 124, 116 }, OutdoorAmbient = { 146, 140, 136 }, Exposure = -0.1, Tint = { 255, 246, 236 }, Contrast = 0.08, Sat = 0.1, Haze = 0.8, AtmCol = { 220, 200, 176 }, Decay = { 170, 140, 120 }, Clouds = 0.3, SunCol = { 255, 226, 190 } },
+  -- guest room at night (s12 alone with the shield): blue moonlight through the window, the fire and the oil lamp warm
+  guestnight = { ClockTime = 0.5, Lat = -10, Brightness = 0.6, Ambient = { 70, 76, 96 }, OutdoorAmbient = { 80, 88, 118 }, Exposure = 0.4, Tint = { 236, 238, 255 }, Contrast = 0.1, Sat = 0.0, Haze = 0.6, AtmCol = { 90, 100, 140 }, Decay = { 60, 70, 110 }, Clouds = 0.2, SunCol = { 190, 206, 255 } },
 }
 local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
 function M.apply(name)

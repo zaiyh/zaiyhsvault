@@ -40,3 +40,8 @@ Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
 - "Yes." re-voiced alone (zaiyh: take 2 "Yes" too enthusiastic; wants rage, hateful, angry): 3 takes [furious] [through gritted teeth] [low hateful voice], natural pitch, loudness matched, spliced 1 s after "shield.": narration_yesA/B/C.wav; ending clips sent. zaiyh picked C ("C works"): audio/shield-summon/narration.wav = take 2 + Yes C.
 - PARKED 2026-12-14 ~20:45 (zaiyh: "You need to wait till Back Row is finished"). Next when Back Row is done: stage 3 sets in Studio, throne room first; then cast, look gate, plan to zaiyh for plan_yes.
 - Paper review (reviewer agent, 2026-12-14): 12 faults (sleeve rip unseen, torn sleeve unplanted, shield continuity, no-face s16/s61, GUESTROOM/CELL openers, too few pulls, too many close-ups, repeated setups, s8 0.5 s, s1 heroes 'appear', s63 bread in VOID, Vera missing at s14). All fixed on paper: 69 shots, median 1.29 s, W26 F35 M26 I4 C9. Inserts low (4%): add 1 s inserts at cameras stage where the set shows them. Not the stage-7 reviewer_run gate.
+
+## Sets (2026-12-15 15:40, zaiyh "I need to see the rest of them")
+Built from parts like the throne hall (SetKit gatehouse/stalls are toy-plain, below the bar). Shared helpers in
+library/sets/_lib/helpers.luau, run with scripts/roblox/run_set.py. Origins: GATE 21000, STREET 22000, GUESTROOM 23000,
+STAIRS 24000, CELL+VOID 25000 (x), floor y 0 unless noted.
