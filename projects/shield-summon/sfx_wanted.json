@@ -1,0 +1,11 @@
+[
+ {"name": "armor_clank", "query": "armor clank chainmail", "kind": "oneshot", "min": 0.3, "max": 8},
+ {"name": "woman_scream", "query": "woman scream", "kind": "oneshot", "min": 0.5, "max": 6},
+ {"name": "crowd_boo", "query": "crowd booing", "kind": "loop", "min": 3, "max": 60},
+ {"name": "iron_gate", "query": "iron gate slam", "kind": "oneshot", "min": 0.5, "max": 8},
+ {"name": "cell_door", "query": "prison cell door slam", "kind": "oneshot", "min": 0.5, "max": 8},
+ {"name": "stone_crumble", "query": "stone rocks crumbling falling", "kind": "oneshot", "min": 0.5, "max": 10},
+ {"name": "armored_run", "query": "armored footsteps running", "kind": "loop", "min": 2, "max": 30},
+ {"name": "bow_string", "query": "bow string draw", "kind": "oneshot", "min": 0.3, "max": 5},
+ {"name": "torch_crackle", "query": "torch fire crackle", "kind": "loop", "min": 4, "max": 120}
+]
