@@ -9,7 +9,7 @@ layered clothing). Bodies: everyone on Light's body (Back Row rule). Faces: anim
 | King | white beard 118404329146629 | red crown 118122602262348 | red royal robe 1586347940 | |
 | Sword hero | (catalog hair TBD) | - | plate armour 14380567615 | sword |
 | Spear hero | (TBD) | - | dark armour 99443638495865 | spear |
-| Bow hero | (TBD) | - | (ranger green TBD) | bow |
+| Bow hero | long straight pale blonde 13919119206 (was bangs-only 18899397922: bald behind) | - | (ranger green TBD) | bow |
 | Knights (8-12) | - | helmet 18541092359 | armour 10628480430 | kneel on cue |
 | Maids (4-6) | headband 11928895183 | - | maid 84514717583538 | curtsy |
 | Guards / townsfolk | varied | - | (Back Row/town extras reuse) | |

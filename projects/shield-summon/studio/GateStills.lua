@@ -111,7 +111,7 @@ end
 ---------------------------------------------------------------- weapon poses
 local function swordUp(r, k) arm(r, "R", 25, 6); hold(r, "Sword", "R", CFrame.Angles(rad(-30), 0, 0), k) end   -- held low, blade up and a little forward (-90 about X = blade straight forward)
 local function spearUp(r, k) arm(r, "R", 18, 8); hold(r, "Spear", "R", CFrame.identity, k) end   -- upright beside him
-local function bowHeld(r, k) arm(r, "L", 20, 8); hold(r, "Bow", "L", CFrame.Angles(0, rad(90), 0), k); onBack(r, "Quiver", CFrame.new(0.3, 1.3, 0.55) * CFrame.Angles(0, 0, rad(-20)), k) end
+local function bowHeld(r, k) arm(r, "L", 20, 8); hold(r, "Bow", "L", CFrame.Angles(0, rad(90), 0), k); onBack(r, "Quiver", CFrame.new(0.55, 1.2, 0.85) * CFrame.Angles(0, 0, rad(-28)), k) end   -- quiver off the shoulder, clear of the long hair
 local function shieldArm(r, k, glow)   -- forearm raised in front, shield face and gem toward the lens (side-on it read as a plank)
   arm(r, "L", 60, -6)   -- forearm a little below level so the rim stays under his chin; face tilted back up to the lens
   local m = hold(r, "Shield", "L", CFrame.new(0, 0.45, 0) * CFrame.Angles(rad(-60), 0, 0), k)
