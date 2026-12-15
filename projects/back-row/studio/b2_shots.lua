@@ -204,5 +204,5 @@ add("s34 she sits beside him", "class", function(t, u, d, T)
   local h = rig("Hana"); local k = 0.55 + 0.45 * smooth(clamp(u / 0.6)); local s = h:GetScale()
   put(h, 15993.4, 12.95, 15993.4, 2.95, { y = 2.0, dy = -1.5 * s * k + 0.9 * (1 - k) }); clip(h, "breathing_idle", t); hips(h, 90 * k); h:SetAttribute("QA_Air", true)
   head(h, 0, -22 * k)
-  return move(V(15991.20, 4.80, 4.90), V(15991.20, 4.53, 6.70), V(15991.20, 4.30, 13.00), V(15991.20, 4.26, 13.28), u, T), 58, 7.4
+  return move(V(15986.0, 4.6, 7.6), V(15986.3, 4.55, 8.1), V(15991.2, 4.0, 12.9), V(15991.2, 4.0, 12.9), u, T), 60, 7.2
 end, { Hana = "happy", MC = "worried" })

@@ -220,5 +220,5 @@ add("s110 I'm the one writing", "yarddusk", function(t, u, d, T)
   local r = rig("MC"); put(r, 15971.6, 12.6, 15960, 12.6); clip(r, "breathing_idle", t); head(r, 2, 0); arm(r, "L", 40, 10)
   notebook(limbCF(r, "Left Arm") * CFrame.new(0, -1.1, -0.3) * CFrame.Angles(math.rad(90), 0, 0))
   local f = r.Head.Position
-  return move(f + V(-4.6, 0.1, 0.5), f + V(-2.8, 0.05, 0.3), f, f, u, T), 40, 3.6
+  return move(f + V(-4.8, 0.1, 0.5), f + V(-3.5, 0.06, 0.36), f, f, u, T), 40, 3.9
 end, { MC = "neutral" })

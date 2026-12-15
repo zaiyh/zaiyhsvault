@@ -161,10 +161,10 @@ end, { MC = "sad", Hana = "happy" })
 -- s74 C (peak 3): now: she uncaps the purple pen, smirks at MC
 add("s74 just her turn", "classcold", function(t, u, d, T)
   door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
-  local h = hanaFront(t); head(h, -4, 6); arm(h, "R", 96, -20); arm(h, "L", 96, 20)
+  local h = hanaFront(t); head(h, -2, 6); arm(h, "R", 112, -44); arm(h, "L", 40, 16)
   local pen = purplePen(h, "R"); local cap = pr("PenCap", function() return mk(P, "PenCap", V(0.1, 0.1, 0.24), CFrame.new(), Color3.fromRGB(90, 30, 150)) end)
   cap.CFrame = pen.CFrame * CFrame.new(0, 0, -0.45 - 0.5 * ease(clamp((u - 0.3) / 0.3)))
-  return move(V(15997.6, 4.1, 11.0), V(15997.4, 4.12, 11.15), V(15994.8, 4.2, 12.6), V(15994.8, 4.2, 12.6), u, T), 46, 3.1
+  return move(V(15997.9, 4.0, 11.0), V(15997.7, 4.02, 11.15), V(15995.1, 3.9, 12.6), V(15995.1, 3.9, 12.6), u, T), 50, 3.2
 end, { Hana = "happy" })
 -- s75 F: Hana plucks the letter from Ryo on the desk
 add("s75 took the letter", "classcold", function(t, u, d, T)
@@ -214,6 +214,6 @@ add("s81 fb the same hand", "stairsfb", function(t, u, d, T)
 end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", { Vector2.new(15997.6, 14.8) }); local m = mcStop(t); arm(m, "L", 64, 18); head(m, -30, 10)
-  return move(V(15997.6, 4.0, 14.8), V(15997.5, 4.02, 14.65), V(15996.6, 4.1, 12.6), V(15996.6, 4.1, 12.6), u, T), 70, 2.4
+  door(1); crowdAround(t, "laugh", { Vector2.new(15994.9, 10.7) }); local m = mcStop(t); arm(m, "L", 64, 18); head(m, -30, 10)
+  return move(V(15994.9, 3.4, 10.7), V(15995.0, 3.42, 10.8), V(15996.6, 4.2, 12.6), V(15996.6, 4.2, 12.6), u, T), 70, 2.6
 end, { MC = "sad" })

@@ -4,7 +4,7 @@
  "plan_yes": "zaiyh 2026-12-14: \"I ok it for now but we will need samples and make sure the cuts aren't too fast\" (plan v1 -> merged flash shots: 105 shots, median 1.12 s, 4 sound-word hits under 0.6 s)",
  "v1_yes": "zaiyh 2026-12-14: \"V1 is approved. Don't slack on the fine details in the next projects, though. By projects, I mean the rest of this project.\" (V1b: video_check PASS motion 78%, look detail 0.81x FAIL accepted)",
  "storyboard_sent": "2026-12-14 21:50 sent: Back Row storyboard p1 s1-s58 + p2 s59-s110 (mid frame per shot) with honest numbers: look FAIL detail 0.83 black 14.1 vs 18 sharp 1.16; overlap/tech/shot_mix PASS. Two questions asked (sakura window shots, look gap).",
- "reviewer_run": "",
+ "reviewer_run": "2026-12-14 21:50 round 1 on stills (all 105 shots, first/mid/last): FAIL, ~20 must-fix faults (yard block s86-s93, backs of heads s78/s82/s37/s97, s34/s35 staging vs paper, crowd lines s57/s63/s65/s79, s110 end push, inserts). Fixing before any recording; round 2 sees changed shots only.",
  "v2_yes": "",
  "v3_yes": "",
  "sent": {
