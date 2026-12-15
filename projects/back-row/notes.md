@@ -158,3 +158,8 @@ Decisions (zaiyh, 2026-12-14):
   2 pops left in s103 (3467-3468): the notebook page flipping over, a real action, kept. look_check: sharpness 1.25x
   FAIL (accepted gap), detail 0.85x PASS. 1-fps sheet of the final watched: no black/milky frames, nothing broken.
 - Final: Remotion BlenderFinal -> renders/back-row/Back Row V3 final.mp4 + HEVC phone copy.
+- 09:00 shot_mix had gone stale and then FAILED: the pushes made s40/s60/s76/s79/s101 a size closer than paper. Those 5
+  now pull out (DRIFT -0.10, s40 -0.08 because -0.10 put the lens in FrontWall). Motion fell to 70% (3.87, FAIL by a
+  hair), so the inserts s50/s51/s52/s90/s107 and the wide s93 push 0.18 (no faces to crop). Now: motion 71% PASS,
+  shot_mix PASS (W25 F31 M29 C4 I11), overlap PASS, tech PASS; video_check FAILS only on the s103 page flip.
+- Send hook blocks V3 (look_check sharpness 1.25x + s103 page-flip pops). Pushed zaiyh to ask "send as is?".
