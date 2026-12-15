@@ -36,7 +36,7 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s6 | with three other guys. | 1.16 | F | chest, 3/4 | Sword, Spear, Bow | the three stand tall, confident, look round | push | banner | 049 | heroes proud |
 | s7 | They held a sword, | 0.96 | I | over the weapon | Sword | Sword hero lifts the sword to the light | push | - | 029 | proud |
 | s8 | a spear | 0.5 | I | over the weapon | Spear | Spear hero spins the spear once | push | - | 029 | proud |
-| s9 | and a bow. | 1.11 | I | over the weapon | Bow | Bow hero draws the string, tests it | push | - | 029 | proud |
+| s9 | and a bow. | 1.11 | M | chest | Bow | Bow hero draws the string, smirks | push | - | 029 | proud |
 | s10 | I held a shield. | 1.24 | M | chest, slightly low | Theo | lifts a small round wooden shield, green gem in the middle | push | Bow hero's shoulder | 052 | Theo unsure |
 | s11 | Just a shield. | 0.88 | I | over shield | - | the plain shield in his hands, gem dull | push | his fingers | 013 | - |
 | s12 | Sometimes, when I was alone, | 1.76 | F | hip, 3/4 | Theo | GUESTROOM night: sits alone on the bed, shield on his knees | push | bedpost | 102 | Theo sad |
@@ -65,7 +65,7 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s35 | Then she screamed. | 1.14 | F | chest | Vera, Theo | she shoves away from him, screaming | push | - | 052 | Vera screaming, Theo shocked |
 | s36 | Guards came running. | 0.96 | W | low, up the hall | guards | guards pour round the corner toward them | push | pillar | 047 | guards angry |
 | s37 | She was crying, | 0.73 | M | chest | Vera | kneels, crying into her hands | push | guard's leg | 052 | Vera crying |
-| s37b | holding her ripped sleeve. | 1.29 | I | over hands | - | her hand clutching the ripped sleeve (clue 3) | push | gown fold | 056 | - |
+| s37b | holding her ripped sleeve. | 1.29 | M | chest, low | Vera | lifts her face, crying, clutching the ripped sleeve to her chest (clue 3) | push | gown fold | 056 | Vera crying |
 | s38 | "He grabbed me!" | 1.19 | F | chest, low | Vera | points at Theo, sobbing, talking | push | guard's arm | 052 | Vera crying, talking |
 | s39 | "I caught you. | 0.95 | M | chest | Theo | hands up, pleading, talking | push | guard's spear | 052 | Theo shocked, talking |
 | s40 | You fell." | 0.67 | C | eye level | Theo | close: desperate, talking | push | - | 014 | Theo desperate, talking |
@@ -75,7 +75,7 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s44 | and through the town. | 1.09 | W | hip, street | crowd, Theo | TOWN street packed with people jeering, stalls, carts | track | market stall | 044 | crowd angry |
 | s45 | People threw rotten fruit at me. | 1.7 | F | chest, 3/4 | Theo, crowd | fruit splats on his hoodie, he flinches | push | thrown tomato | 020 | Theo crying |
 | s46 | Then they locked me | 0.72 | F | low, through bars | Theo, guard | CELL: shoved in, stumbles onto the straw | push | bars | 087 | Theo sad |
-| s46b | in a cell. | 1.28 | I | lock height | - | the barred door slams, the key turns | push | bars | 013 | - |
+| s46b | in a cell. | 1.28 | F | outside the bars | Theo | the barred door slams in front of his face, the key turns | push | bars | 013 | Theo sad |
 | s47 | That's when I got it. | 1.6 | M | chest, low | Theo | sitting against the wall, eyes widen | push | straw | 102 | Theo shocked |
 | s48 | She checked that hall | 1.26 | M | chest | Vera | replay: Vera looking both ways (cold blue tint) | push | torch bracket | 052 | Vera cold |
 | s49 | before she fell. | 1.44 | F | low, 3/4 | Vera | replay: the 'trip' | push | stair edge | 047 | Vera fake-scared |
