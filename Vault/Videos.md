@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Never Sit By The Window 📓 (`back-row`) | finished, approved by zaiyh 2026-12-15 (V3, 105 shots, 126 s, motion 71% of OS). Open: shoes/clothes have no detail (3D shoe test 8924757886 works, not used), no talking mouths | renders/back-row/Back Row V3 final.mp4 | [[projects/back-row/notes\|notes]], [[projects/back-row/shots\|shots]] |
+| Never Sit By The Window 📓 (`back-row`) | final, approved by zaiyh 2026-12-15 ("Approved, it's final"; V3 with real-shoe glue shots, 105 shots, 126 s, motion 71% of OS). Open for next time: cast shoes/clothes detail, talking mouths | renders/back-row/Back Row V3 final.mp4 | [[projects/back-row/notes\|notes]], [[projects/back-row/shots\|shots]] |
 | Stars Fall On The Rich 🌠 (`star-gap`) | finished and uploaded to YouTube 2026-12-14 (V3b, 96 shots, 140 s; zaiyh: "it's finished"). Took far too long: lessons.md 2026-12-14. Lighting/sharpness still below Old Souls | – | [[projects/star-gap/shots\|shots]], [[lab/prep-done\|prep done]] |
 | The Well Is Never Wrong 🪣 (`well`) | scrapped by zaiyh 2026-12-13 (laggy, camera through walls, nobody moving, 3:48) | out/The Well Is Never Wrong v1.mp4 | [[lab/stages/well-v1-dont\|what not to do]], [[projects/well/notes\|notes]] |
 | Nobody Goes Above Ground (`sky-drill`) | finished, approved by zaiyh 2026-12-12 | out/Sky Drill v4b.mp4 (YouTube copy: out/Sky Drill v4b (YouTube upload).mp4) | [[projects/sky-drill/HANDOFF\|handoff]], [[projects/sky-drill/notes\|notes]] |

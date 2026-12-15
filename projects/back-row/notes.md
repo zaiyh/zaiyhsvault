@@ -172,3 +172,4 @@ Decisions (zaiyh, 2026-12-14):
   s20 restaged (Ryo faces the lens, glue tube + stream into the shoe, M in shots.md), s21 glue beads ooze round MC's
   ankle; shoe = ServerStorage.BR_Shoe (catalog 119368418319091 at 1.55x, place saved v660); s35-s38 use it too.
   Re-recorded 200 frames; checks unchanged (motion 71%, s103 page flip, sharpness 1.25x). Phone link updated.
+- ~12:30 zaiyh: "Approved, it's final". Rendered frames may now be cleaned up only if he asks.
