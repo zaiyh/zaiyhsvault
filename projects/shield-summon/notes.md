@@ -25,3 +25,4 @@ Sets (each a whole world, Old Souls lived-in):
 Cast: Theo (modern hoodie, round shield with a gem), Princess Vera (red hair, gown; torn-sleeve detail), the King,
 Sword / Spear / Bow heroes, guards, townsfolk. Anime faces that act (sad, worried, shocked, angry).
 Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
+- Save-the-world stakes (zaiyh 2026-12-14): the king says why they're summoned (monsters, only they can save the world); every knight kneels.
