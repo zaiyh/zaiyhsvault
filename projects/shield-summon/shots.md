@@ -25,6 +25,33 @@ Script words; title; opens on the summoning: 4 heroes lined up, weapons in hand,
 and maids; save-the-world stakes in the King's line AND in the background; music "Fallen Down (but more comforting)";
 her motive left open; last word his "Yes." with angry, determined eyes.
 
+## What each Old Souls clip does (first / middle / last frame read from out/shield-summon/clipsheet/, moves from index.md)
+Every row's `clip` points here. Frames at 30 fps; "cut" = the last frame is already the next shot.
+| clip | what I see | measured move | what we copy |
+|---|---|---|---|
+| 000 | 0.0 s lens low among crib rails, tilted (roll -11), moves through the nursery to two babies under a glow; 1.6 s | pull 12%, pan R 0.28w | THRONE s1/s5: lens low behind knights/carpet, moving through a packed room to the heroes |
+| 004 | 0-1.5 s glowing ring + sparkles over one crib, push straight in on the baby | push 27%, tilt down 0.11h | the gem/space inserts s13, s54b, s61: one glowing subject, push |
+| 010 | 0-1.0 s two kids waist-up behind the cribs, lens at crib height, wall frames behind; last frame cuts to a dad | push 53%, pan R 0.20w | two-shots s18, s21, s24, s42: chest-height pair, foreground object low |
+| 013 | 0-1.1 s a clock + birth card fill the frame, nearly static; cut to the girl | push 11% | prop inserts s11, s46b, s32: the object big and readable |
+| 014 | 0.0-0.8 s girl big in frame, shocked mouth, party lights + cake behind, hair edge in foreground | push 35%, pan R 0.13w | close-ups s25, s34, s40, s50, s51, s64, s65: face big, set lit behind |
+| 020 | 0.4 s crowd of reporters packed tight, heads + raised arms, all moving | push 11% | s19 knights kneeling, s45 crowd throwing fruit: packed bodies moving |
+| 023 | 0.9 s rocket on the pad, lens low, it begins to lift with smoke | push 12%, tilt up 0.09h | s16 window view of burning villages, s57 the star field: one wide that says where |
+| 029 | 1.1 s astronaut full figure among machine parts, foreground clutter | push 8% | weapon shots s7-s9, s66: busy hands with the object, clutter near lens |
+| 033 | 2.7 s astronaut tumbling by a ship in space, fast move with roll | pull 8%, tilt up 0.18h, roll -10 | s33 the catch, s56 the wall opening: a fast move on the action |
+| 044 | 1.2 s plaza with SPACE CENTER sign + small figures, ends inside on a ring | push 19%, pan R 0.10w | s14, s41 the King on the dais, s44 the town: place + people, lens low |
+| 047 | 1.0 s two characters jostled under a spinning ring, faces mid-shout | pull 13% | s31 the trip, s36 guards running: chaos framed full figure |
+| 049 | 1.8 s man full figure in a park, push to his face, cut to the building | push 58%, pan R 0.22w | s2, s4, s6: full figure, set behind, strong push |
+| 052 | 0.8 s angry boy waist-up, building behind, lens slightly under his eyes | push 21% | every M emotion shot (s3, s17, s28, s37, s60, s62...) |
+| 055 | 2.0 s boy goes onto a night roof past a lit door, blue night | pull 26%, pan R 0.36w | s52 Theo alone in the cell, s58 silhouette in the opening |
+| 056 | 1.5 s a watch held up to the lens, face behind it, then cut | push 30% | s22/s37b hands + sleeve: the object with the face behind |
+| 087 | 0.9 s boy walks through a doorway toward the lens, light behind | push 12%, pan R 0.10w | s20 Vera down the steps, s43 the gate, s46 into the cell |
+| 091 | 0.9 s man behind a desk waist-up, window + rocket model behind | push 37% | s15 the King talking |
+| 102 | 1.6 s boy seated, desk + office props crowding the frame edge | push 9% | s12, s23, s47, s53, s54: seated Theo, props at the frame edge |
+| 113 | 3.5 s a man pulls a lever by a round door, cold steel; cut to a corridor | push 64%, tilt down 0.25h | s27 climbing the tower stairs: strong push up a tight space |
+| 119 | 1.0 s two characters through a round door, depth through the frame | push 21%, shake 2.1 | s26 walking the castle hall |
+| 130 | 1.6 s CHAMBER 1 sign over the set, a figure turns; cut to a door | push 14%, pan R 0.17w | s30 the empty hall (torches/banner carry the wide) |
+| 136 | 2.8 s crying man fills the frame, tears, red light behind | push 7%, roll +5 | s67 "Yes.": the one peak close-up, held |
+
 ## Shot table
 | shot | words | s | size | lens / angle | who | WHAT THEY DO | move | foreground | clip | face |
 |---|---|---|---|---|---|---|---|---|---|---|
