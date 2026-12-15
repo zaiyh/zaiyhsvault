@@ -49,7 +49,7 @@ add("s83 rip", "classcold", function(t, u, d, T)
 end)
 -- s84 F: she tears it in half, grinning
 add("s84 tore it in half", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t); mcStop(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15999.2, 16.4) }); ryoOnDesk(t); mcStop(t)
   local h = hanaFront(t); local k = ease(clamp(u / 0.4)); arm(h, "R", 96, -16 - 26 * k); arm(h, "L", 96, 16 + 26 * k); halves(h, k); head(h, 6, 0)
   return move(V(15999.2, 4.4, 16.4), V(15999.0, 4.35, 16.2), V(15995.1, 3.8, 12.6), V(15995.1, 3.8, 12.6), u, T), 72, 5.6
 end, { Hana = "happy" })

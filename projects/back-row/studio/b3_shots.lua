@@ -128,10 +128,10 @@ end, { MC = "happy", Hana = "happy" })
 -- s44 M two-shot: she passes him a PURPLE pen (clue 2), he takes it
 add("s44 the purple pen", "stairs", function(t, u, d, T)
   local m, h = pair(t, -6, 6); local k = ease(clamp(u / 0.5))
-  arm(h, "R", 40 + 40 * k, -36 * k); arm(m, "L", 30 + 40 * k, 30 * k)
+  arm(h, "L", 40 + 40 * k, 30 * k); arm(m, "R", 30 + 40 * k, -30 * k)
   local pen = pr("PurplePen", function() return mk(P, "PurplePen", V(0.08, 0.08, 0.7), CFrame.new(), Color3.fromRGB(120, 40, 190)) end)
-  hold(u < 0.55 and h or m, pen, u < 0.55 and "R" or "L", CFrame.Angles(math.rad(-90), 0, 0))
-  return move(V(15986.6, -0.4, -34.6), V(15987.1, -0.5, -34.5), V(15991.6, -0.8, -34.5), V(15991.6, -0.8, -34.5), u, T), 44, 4.8
+  hold(u < 0.55 and h or m, pen, u < 0.55 and "L" or "R", CFrame.Angles(math.rad(-90), 0, 0))
+  return move(V(15985.4, 0.0, -34.6), V(15985.9, -0.05, -34.5), V(15991.6, -0.3, -34.5), V(15991.6, -0.3, -34.5), u, T), 46, 6.1
 end, { MC = "happy", Hana = "happy" })
 -- s45 W: Hana laughs behind her hand, MC grins (from the yard, low)
 add("s45 she laughed", "stairs", function(t, u, d, T)
@@ -206,9 +206,9 @@ add("s53 into the desk", "classcold", function(t, u, d, T)
 end, { MC = "sad" })
 -- s54 M two-shot: Hana (pink tie) squeezes his hand, hands in frame
 add("s54 she squeezed my hand", "stairsset", function(t, u, d, T)
-  local m, h = pair(t, -6, 6); arm(m, "L", 36, 24); arm(h, "R", 40, -30)
-  local sq = 0.5 + 0.5 * math.sin(math.pi * clamp((u - 0.3) / 0.4)); arm(h, "R", 40 + 4 * sq, -30 - 4 * sq); head(h, -6, -14); head(m, -10, 10)
-  return move(V(15986.3, -0.7, -34.6), V(15986.8, -0.8, -34.5), V(15991.3, -0.9, -34.5), V(15991.3, -0.9, -34.5), u, T), 48, 5
+  local m, h = pair(t, -6, 6); arm(m, "R", 40, -26)
+  local sq = 0.5 + 0.5 * math.sin(math.pi * clamp((u - 0.3) / 0.4)); arm(h, "L", 40 + 4 * sq, 26 + 4 * sq); head(h, -6, -14); head(m, -10, 10)
+  return move(V(15985.3, -0.2, -34.5), V(15985.8, -0.25, -34.5), V(15991.3, -0.5, -34.5), V(15991.3, -0.5, -34.5), u, T), 48, 6
 end, { Hana = "worried", MC = "sad" })
 -- s55 M: "That's the sweetest thing": her soft smile, sunset on her face
 add("s55 sweetest thing", "stairsset", function(t, u, d, T)
@@ -218,5 +218,5 @@ end, { Hana = "happy" })
 -- s56 M two-shot on the stairs: "I've ever heard."
 add("s56 ever heard", "stairsset", function(t, u, d, T)
   local m, h = pair(t, -6, 6); head(h, 4, -14); head(m, 4, 14)
-  return move(V(15985.9, -0.5, -34.3), V(15986.6, -0.6, -34.4), V(15991.5, -0.9, -34.5), V(15991.5, -0.9, -34.5), u, T), 46, 5.8
+  return move(V(15985.0, 0.0, -34.3), V(15985.6, -0.05, -34.4), V(15991.5, -0.2, -34.5), V(15991.5, -0.2, -34.5), u, T), 48, 6.5
 end, { Hana = "happy", MC = "happy" })

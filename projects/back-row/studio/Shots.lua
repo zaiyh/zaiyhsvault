@@ -1481,10 +1481,10 @@ end, { MC = "happy", Hana = "happy" })
 -- s44 M two-shot: she passes him a PURPLE pen (clue 2), he takes it
 add("s44 the purple pen", "stairs", function(t, u, d, T)
   local m, h = pair(t, -6, 6); local k = ease(clamp(u / 0.5))
-  arm(h, "R", 40 + 40 * k, -36 * k); arm(m, "L", 30 + 40 * k, 30 * k)
+  arm(h, "L", 40 + 40 * k, 30 * k); arm(m, "R", 30 + 40 * k, -30 * k)
   local pen = pr("PurplePen", function() return mk(P, "PurplePen", V(0.08, 0.08, 0.7), CFrame.new(), Color3.fromRGB(120, 40, 190)) end)
-  hold(u < 0.55 and h or m, pen, u < 0.55 and "R" or "L", CFrame.Angles(math.rad(-90), 0, 0))
-  return move(V(15986.6, -0.4, -34.6), V(15987.1, -0.5, -34.5), V(15991.6, -0.8, -34.5), V(15991.6, -0.8, -34.5), u, T), 44, 4.8
+  hold(u < 0.55 and h or m, pen, u < 0.55 and "L" or "R", CFrame.Angles(math.rad(-90), 0, 0))
+  return move(V(15985.4, 0.0, -34.6), V(15985.9, -0.05, -34.5), V(15991.6, -0.3, -34.5), V(15991.6, -0.3, -34.5), u, T), 46, 6.1
 end, { MC = "happy", Hana = "happy" })
 -- s45 W: Hana laughs behind her hand, MC grins (from the yard, low)
 add("s45 she laughed", "stairs", function(t, u, d, T)
@@ -1559,9 +1559,9 @@ add("s53 into the desk", "classcold", function(t, u, d, T)
 end, { MC = "sad" })
 -- s54 M two-shot: Hana (pink tie) squeezes his hand, hands in frame
 add("s54 she squeezed my hand", "stairsset", function(t, u, d, T)
-  local m, h = pair(t, -6, 6); arm(m, "L", 36, 24); arm(h, "R", 40, -30)
-  local sq = 0.5 + 0.5 * math.sin(math.pi * clamp((u - 0.3) / 0.4)); arm(h, "R", 40 + 4 * sq, -30 - 4 * sq); head(h, -6, -14); head(m, -10, 10)
-  return move(V(15986.3, -0.7, -34.6), V(15986.8, -0.8, -34.5), V(15991.3, -0.9, -34.5), V(15991.3, -0.9, -34.5), u, T), 48, 5
+  local m, h = pair(t, -6, 6); arm(m, "R", 40, -26)
+  local sq = 0.5 + 0.5 * math.sin(math.pi * clamp((u - 0.3) / 0.4)); arm(h, "L", 40 + 4 * sq, 26 + 4 * sq); head(h, -6, -14); head(m, -10, 10)
+  return move(V(15985.3, -0.2, -34.5), V(15985.8, -0.25, -34.5), V(15991.3, -0.5, -34.5), V(15991.3, -0.5, -34.5), u, T), 48, 6
 end, { Hana = "worried", MC = "sad" })
 -- s55 M: "That's the sweetest thing": her soft smile, sunset on her face
 add("s55 sweetest thing", "stairsset", function(t, u, d, T)
@@ -1571,7 +1571,7 @@ end, { Hana = "happy" })
 -- s56 M two-shot on the stairs: "I've ever heard."
 add("s56 ever heard", "stairsset", function(t, u, d, T)
   local m, h = pair(t, -6, 6); head(h, 4, -14); head(m, 4, 14)
-  return move(V(15985.9, -0.5, -34.3), V(15986.6, -0.6, -34.4), V(15991.5, -0.9, -34.5), V(15991.5, -0.9, -34.5), u, T), 46, 5.8
+  return move(V(15985.0, 0.0, -34.3), V(15985.6, -0.05, -34.4), V(15991.5, -0.2, -34.5), V(15991.5, -0.2, -34.5), u, T), 48, 6.5
 end, { Hana = "happy", MC = "happy" })
 -- Never Sit By The Window: block 4 = s57-s82 (shots.md), the twist. Appended after b3_shots.lua.
 -- The crowd rings MC's desk (desk top y 3.53 at 15989, 11); Ryo stands ON the desk; MC stops in the aisle at
@@ -1592,6 +1592,10 @@ end
 local RING = { Vector2.new(15991.0, 12.8), Vector2.new(15987.0, 11.6), Vector2.new(15991.0, 9.6), Vector2.new(15989.4, 14.4),
   Vector2.new(15987.0, 14.0), Vector2.new(15986.6, 9.2), Vector2.new(15991.8, 14.8), Vector2.new(15987.8, 16.0),
   Vector2.new(15990.2, 16.4), Vector2.new(15986.6, 6.8), Vector2.new(15994.2, 14.8), Vector2.new(15995.4, 9.6) }
+-- the outer crowd (reviewer round 1: "everyone laughed" showed a near-empty room): 11 more on free floor 5-13 studs out
+for _, q in { Vector2.new(15991.2, 5.6), Vector2.new(15986.8, 4.4), Vector2.new(15996.4, 14.8), Vector2.new(15995.6, 5.6),
+  Vector2.new(15998.4, 15.6), Vector2.new(15986.4, 2.0), Vector2.new(15999.6, 12.8), Vector2.new(15999.6, 8.8),
+  Vector2.new(16000.4, 10.8), Vector2.new(16000.4, 14.8), Vector2.new(16000.0, 6.4) } do RING[#RING + 1] = q end
 local function crowdAround(t, mode, skipNear)
   for i, p in RING do
     local near = false
@@ -1679,7 +1683,7 @@ end, { Ryo = "happy" })
 -- s65 W: the whole class laughing, pointing
 add("s65 everyone laughed", "class", function(t, u, d, T)
   door(1); crowdAround(t, "laugh"); local r = ryoOnDesk(t); laugh(r, t)
-  return move(V(16025.4, 5.6, 14.6), V(16023.8, 5.4, 13.8), V(15991, 4.8, 11.8), V(15991, 4.8, 11.8), u, T), 60, 34
+  return move(V(16001.0, 4.6, -13.0), V(16000.4, 4.5, -11.8), V(15992.0, 4.0, 11.6), V(15992.0, 4.0, 11.6), u, T), 60, 25
 end)
 -- s66 M (cold light from here): MC scans the crowd
 add("s66 I looked for Hana", "classcold", function(t, u, d, T)
@@ -1689,19 +1693,19 @@ add("s66 I looked for Hana", "classcold", function(t, u, d, T)
 end, { MC = "shocked" })
 -- s67 F: the crowd parts: Hana at the front, laughing (his eyes)
 add("s67 she was laughing", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(16001.2, 13.6) }); ryoOnDesk(t)
   local h = hanaFront(t); laugh(h, t); arm(h, "R", 30, 10)
   return move(V(16001.2, 4.4, 13.6), V(16000.4, 4.35, 13.4), V(15994.8, 3.6, 12.6), V(15994.8, 3.6, 12.6), u, T), 60, 6.4
 end, { Hana = "happy" })
 -- s68 C (peak 2): head back, laughing hardest
 add("s68 the loudest", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15997.7, 12.0), Vector2.new(15999.6, 12.8) }); ryoOnDesk(t)
   local h = hanaFront(t); laugh(h, t); head(h, 12 + 5 * math.sin(t * 13), 0)
   return move(V(15997.7, 4.2, 12.0), V(15997.5, 4.2, 12.1), V(15994.8, 4.2, 12.6), V(15994.8, 4.2, 12.6), u, T), 44, 3
 end, { Hana = "happy" })
 -- s69 M: twirls a purple pen by her face, still laughing; pink tie on the wrist (clue 1+2 pay off)
 add("s69 the purple pen", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15998.2, 13.6) }); ryoOnDesk(t)
   local h = hanaFront(t); head(h, 8 + 3 * math.sin(t * 11), 0); arm(h, "R", 128, -30)
   local pen = purplePen(h, "R"); pen.CFrame = pen.CFrame * CFrame.Angles(0, t * 9, 0)
   return move(V(15998.2, 4.3, 13.6), V(15998.0, 4.3, 13.4), V(15994.8, 4.0, 12.6), V(15994.8, 4.0, 12.6), u, T), 56, 3.5
@@ -1770,7 +1774,7 @@ end, { MC = "sad" })
 add("s79 the class roars", "classcold", function(t, u, d, T)
   door(1); crowdAround(t, "laugh"); local r = ryoOnDesk(t); local c = math.abs(math.sin(t * 8)); arm(r, "R", 80, -30 * c); arm(r, "L", 80, 30 * c); head(r, 12, 0)
   mcStop(t); hanaFront(t)
-  return move(V(16012.2, 9.4, -17.0), V(16011.0, 8.9, -15.2), V(15992, 4.2, 12), V(15992, 4.0, 12.2), u, T), 74, 31
+  return move(V(15985.6, 5.0, -7.0), V(15985.8, 4.9, -5.6), V(15991.0, 4.0, 11.6), V(15991.0, 4.0, 11.6), u, T), 62, 18
 end)
 -- s80 F: she wipes her hand on her skirt, disgusted
 add("s80 wiped her hand", "classcold", function(t, u, d, T)
@@ -1790,7 +1794,7 @@ end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)
   door(1); crowdAround(t, "laugh", { Vector2.new(15994.9, 10.7) }); local m = mcStop(t); arm(m, "L", 64, 18); head(m, -30, 10)
-  return move(V(15994.9, 3.4, 10.7), V(15995.0, 3.42, 10.8), V(15996.6, 4.2, 12.6), V(15996.6, 4.2, 12.6), u, T), 70, 2.6
+  return move(V(15995.3, 3.6, 10.4), V(15995.4, 3.62, 10.5), V(15996.6, 4.2, 12.6), V(15996.6, 4.2, 12.6), u, T), 70, 2.6
 end, { MC = "sad" })
 -- Never Sit By The Window: block 5 = s83-s110 (shots.md), the letter torn, the notebook falls, the ending.
 -- The 2-A window is open between the mullions at z 9.5 and 14.25 (x 15983.5, sill ~y 3); the yard floor is y -12; the
@@ -1843,7 +1847,7 @@ add("s83 rip", "classcold", function(t, u, d, T)
 end)
 -- s84 F: she tears it in half, grinning
 add("s84 tore it in half", "classcold", function(t, u, d, T)
-  door(1); crowdAround(t, "laugh", HP); ryoOnDesk(t); mcStop(t)
+  door(1); crowdAround(t, "laugh", { HP, Vector2.new(15999.2, 16.4) }); ryoOnDesk(t); mcStop(t)
   local h = hanaFront(t); local k = ease(clamp(u / 0.4)); arm(h, "R", 96, -16 - 26 * k); arm(h, "L", 96, 16 + 26 * k); halves(h, k); head(h, 6, 0)
   return move(V(15999.2, 4.4, 16.4), V(15999.0, 4.35, 16.2), V(15995.1, 3.8, 12.6), V(15995.1, 3.8, 12.6), u, T), 72, 5.6
 end, { Hana = "happy" })
