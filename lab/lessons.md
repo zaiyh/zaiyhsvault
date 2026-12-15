@@ -13,6 +13,13 @@ those win. New rejections: add here AND to the stage file they belong to.
   storyboard, then the reviewer, then the small V2 recording. The gate now treats a --frames list over 450 frames as a
   recording (scripts/hooks/rec_gate.py).
 
+
+**2026-12-15 Back Row V2 draft (zaiyh: "Whatever happened to using DSR ... I thought we came up with a fix for the white
+flash frames ... And frozen frames still").** What I did: recorded V2 with studio_vrec (the fast live recorder): it
+skips DSR, put a white sync-flash frame at the end of every batch (57 pops) and repeated 18.7% of frames; it had already
+failed The Well the same way. Rule: V2 drafts are recorded with studio_rec.py (frame by frame, DSR viewport, no flash
+cards); studio_vrec is not used for any whole-video recording. Check: video_check frozen <= 2% and 0 pops on the draft.
+
 **2026-12-14 Shield Summon voice: "around 1 minute it messes up, doesn't do good at all"; "Yes" sounded happy-go-lucky.**
 What I did: one plain v4 read with no direction, then slow_section with the reveal stretched to 0.85x speed (time-stretched
 BELOW natural pace, plus the pitch shift) and hard digital-silence joins at the section edges (~1:00, 1:10). The closing

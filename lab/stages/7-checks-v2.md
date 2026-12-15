@@ -28,7 +28,8 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
   harsh; if it can't tell them apart, don't trust it on picture quality.
 
 ## 4. V2 draft cut
-- Record the whole video fast and small (studio_vrec is fine for a draft; no `--tiles`), with the voice and music.
+- Record the whole video with `studio_rec.py` (frame by frame on the DSR viewport, no `--tiles`), with the voice and
+  music. NOT studio_vrec (Back Row 2026-12-15: 57 white sync-flash frames, 18.7% frozen; The Well: 10% frozen).
 - `video_check.py <dir> --cuts <starts.txt>`: motion, shot length, pops, running time (its frozen line only counts on
   final frames). Fails are design faults: fix the shot list, not the grade.
 - Read the 1-fps contact sheets myself. Run the send check. Send zaiyh the phone copy.
