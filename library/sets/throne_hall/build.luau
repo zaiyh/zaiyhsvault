@@ -78,7 +78,7 @@ end
 -- a gothic window filling a hole: stone frame, centre mullion, transoms, a pointed head of two leaning bars, glass
 local function window(parent, cf, w, h, thick)
   local g = G("Window", parent)
-  local gl = P(g, "Glass", V(w, h, 0.15), cf * CF(0, h / 2, 0), glassCol, M.Glass); gl.Transparency = 1; gl.CastShadow = false  -- clear: see-through parts (fire, smoke) vanish behind tinted glass
+  -- no glass part: any part, even at Transparency 1, hides particles (fire, smoke) behind it (2026-12-15)
   for _, s in { -1, 1 } do P(g, "Jamb", V(0.7, h, thick + 0.4), cf * CF(s * (w / 2 - 0.35), h / 2, 0), trim) end
   P(g, "Sill", V(w + 1.2, 0.6, thick + 1), cf * CF(0, 0.3, 0), trim)
   P(g, "Head", V(w, 0.7, thick + 0.4), cf * CF(0, h - 0.35, 0), trim)
@@ -337,6 +337,36 @@ P(can, "Valance", V(13.2, 1.6, 0.25), CF(at(0, -L + 7.5, 23.2)), red, M.Fabric)
 for _, s in { -1, 1 } do P(can, "ValanceSide", V(0.25, 1.6, 7), CF(at(s * 6.6, -L + 4, 23.2)), red, M.Fabric) end
 P(can, "Fringe", V(13.4, 0.25, 0.3), CF(at(0, -L + 7.6, 22.3)), gold, M.Fabric)
 for x = -6, 6, 1 do ball(can, "Tassel", 0.35, CF(at(x, -L + 7.65, 22)), gold, M.Fabric) end
+-- fire and smoke are ParticleEmitters with Studio's own flame/smoke textures, never balls (zaiyh 2026-12-15: the ball
+-- fire and smoke "looks horrible"). s scales sizes and speeds: 1 = a brazier, ~10 = a burning house seen from the hall.
+local FIRE_TEX, SMOKE_TEX = "rbxasset://textures/particles/fire_main.dds", "rbxasset://textures/particles/smoke_main.dds"
+local function NS(a, b, c) return NumberSequence.new({ NumberSequenceKeypoint.new(0, a), NumberSequenceKeypoint.new(0.5, b), NumberSequenceKeypoint.new(1, c) }) end
+local function emitter(parent, name, cf, size)
+  local a = P(parent, name, size, cf, C(0, 0, 0)); a.Transparency = 1; a.CastShadow = false; a.CanQuery = false; a.CanCollide = false
+  return a
+end
+local function fire(parent, cf, s, w)
+  local a = emitter(parent, "Fire", cf, V(w or s, 0.2, w or s))
+  local e = Instance.new("ParticleEmitter"); e.Name = "Flame"; e.Texture = FIRE_TEX
+  e.Rate = 24; e.Lifetime = NumberRange.new(0.6, 1.1); e.Speed = NumberRange.new(2 * s, 4 * s)
+  e.SpreadAngle = Vector2.new(12, 12); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-60, 60)
+  e.Size = NS(1.1 * s, 0.9 * s, 0.2 * s); e.Transparency = NS(0.25, 0.35, 1)
+  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(255, 214, 120)), ColorSequenceKeypoint.new(0.4, C(255, 128, 40)), ColorSequenceKeypoint.new(1, C(190, 50, 20)) })
+  e.LightEmission = 0.7; e.LightInfluence = 0; e.Brightness = 1.3; e.Parent = a
+  return a, e
+end
+local function smoke(parent, cf, s, wind)
+  local a = emitter(parent, "Smoke", cf, V(s, 0.2, s))
+  local e = Instance.new("ParticleEmitter"); e.Name = "Smoke"; e.Texture = SMOKE_TEX
+  e.Rate = 10; e.Lifetime = NumberRange.new(8, 11); e.Speed = NumberRange.new(2.4 * s, 3.2 * s)
+  e.SpreadAngle = Vector2.new(6, 6); e.Rotation = NumberRange.new(-180, 180); e.RotSpeed = NumberRange.new(-8, 8)
+  e.Acceleration = wind or V(-0.25 * s, 0, 0); e.Drag = 0.15
+  e.Size = NS(0.7 * s, 1.8 * s, 3.2 * s); e.Transparency = NS(0.15, 0.3, 1)
+  e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, C(34, 30, 30)), ColorSequenceKeypoint.new(1, C(70, 64, 62)) })
+  e.LightInfluence = 0.4; e.Parent = a
+  return a, e
+end
+
 -- braziers at the dais corners and in front of the circle
 for _, p in { V(-11.5, 0, -51), V(11.5, 0, -51), V(-9, 0, -18), V(9, 0, -18) } do
   local br = G("Brazier", dz)
@@ -346,10 +376,7 @@ for _, p in { V(-11.5, 0, -51), V(11.5, 0, -51), V(-9, 0, -18), V(9, 0, -18) } d
   cyl(br, "Bowl", 2.6, 0.9, CF(at(x, z, 4.3)), iron, M.Metal)
   cyl(br, "Rim", 2.9, 0.25, CF(at(x, z, 4.8)), gold, M.Metal)
   local coals = cyl(br, "Coals", 2.2, 0.2, CF(at(x, z, 4.85)), C(255, 110, 40), M.Neon); coals.CastShadow = false
-  for k = 0, 4 do local a = k / 5 * math.pi * 2
-    local f = ball(br, "Flame", 0.9 - (k % 3) * 0.15, CF(at(x + math.cos(a) * 0.55, z + math.sin(a) * 0.55, 5.2 + (k % 3) * 0.35)), k % 2 == 0 and flame or C(255, 90, 30), M.Neon)
-    f.CastShadow = false; f.Transparency = 0.2
-  end
+  fire(br, CF(at(x, z, 4.95)), 1.7, 1.8)
   light(coals, C(255, 150, 70), 1.2, 14)
 end
 task.wait()
@@ -510,29 +537,28 @@ for _, s in { -1, 1 } do
     P(out, "TowerRoof", V(14, 14, 14), CF(at(s * 70, -150 + k * 80, 18)) * CFrame.Angles(0, rad(45), 0), C(70, 64, 80), M.Slate) end
 end
 -- burning villages on a ridge right behind the throne windows (in the low lens's line of sight), smoke drifting left
+local hz = G("Horizon", out)   -- ridge + villages, scaled toward the hall at the end (particles cull past ~250 studs)
 for x = -420, 420, 80 do
-  ball(out, "Ridge", 240, CF(at(x, -345 + rnd:NextNumber(-25, 25), -78 + rnd:NextNumber(-10, 6))), hillC[math.floor((x + 420) / 80) % 3 + 1])
+  ball(hz, "Ridge", 240, CF(at(x, -345 + rnd:NextNumber(-25, 25), -78 + rnd:NextNumber(-10, 6))), hillC[math.floor((x + 420) / 80) % 3 + 1])
 end
-local smokeC = { C(62, 56, 54), C(78, 70, 66), C(50, 46, 46) }
-for _, v in { V(-62, 0, -268), V(-14, 0, -282), V(48, 0, -266), V(150, 0, -276), V(-180, 0, -270) } do
-  local vg = G("BurningVillage", out)
+for _, v in { V(-46, 0, -270), V(46, 0, -266), V(-14, 0, -282), V(-120, 0, -276), V(124, 0, -272) } do   -- first two sit in the throne windows' sightlines
+  local vg = G("BurningVillage", hz)
   for k = 1, 7 do
     local x, z = v.X + rnd:NextNumber(-16, 16), v.Z + rnd:NextNumber(-8, 8)
-    P(vg, "Ruin", V(6, 4, 5), CF(at(x, z, 34)) * CFrame.Angles(0, rnd:NextNumber(0, 3), 0), C(52, 44, 40))
-    for j = 0, 2 do
-      local f = ball(vg, "Fire", rnd:NextNumber(3, 6) - j, CF(at(x + rnd:NextNumber(-2, 2), z, 37 + j * 2.4)), j == 0 and C(255, 96, 30) or C(255, 140, 50), M.Neon)
-      f.CastShadow = false; f.Transparency = 0.15 + j * 0.2
-    end
+    local rc = CF(at(x, z, 34)) * CFrame.Angles(0, rnd:NextNumber(0, 3), 0)
+    P(vg, "Ruin", V(6, 4, 5), rc, C(52, 44, 40))
+    Wd(vg, "Roof", V(6.4, 2.6, 2.8), rc * CF(0, 3.3, 1.3) * CFrame.Angles(rad(-8), math.pi, rad(6)), C(36, 28, 26))   -- half a charred roof, the rest fallen in
+    fire(vg, CF(at(x, z, 36.2)), rnd:NextNumber(4.5, 6.5), 5)
   end
-  local core = ball(vg, "Glow", 18, CF(at(v.X, v.Z + 6, 36)), C(255, 90, 30), M.Neon); core.Transparency = 0.85; core.CastShadow = false
+  local core = emitter(vg, "Glow", CF(at(v.X, v.Z + 6, 38)), V(1, 1, 1))   -- light only: a visible glow ball read as a blob
   light(core, C(255, 120, 50), 5, 50)
-  for k = 0, 22 do   -- one tall column of overlapping puffs, growing and leaning in the wind
-    local h = k * 7
-    local d = 10 + k * 2.2 + rnd:NextNumber(-3, 3)
-    local p = ball(vg, "Smoke", d, CF(at(v.X - (h / 10) ^ 2 * 1.1 + rnd:NextNumber(-4, 4), v.Z - h * 0.2, 42 + h)), smokeC[k % 3 + 1], M.Fabric)
-    p.Transparency = math.min(0.75, 0.08 + k * 0.03); p.CastShadow = false
-  end
+  smoke(vg, CF(at(v.X, v.Z, 40)), 16, V(-2.2, 0, 0.6))   -- one tall column drifting left in the wind
 end
+-- Studio stops drawing particles ~250 studs from the camera: the fire and smoke vanished from the hall (2026-12-15).
+-- Shrink the whole horizon toward a throne-end camera (0, 5, -12): same picture through the windows, half the distance.
+hz.WorldPivot = CF(at(0, -12, 5)); hz:ScaleTo(0.52)
+-- Particles only run near the REAL editor camera (screen_capture moves it for one frame only): before a still, set
+-- workspace.CurrentCamera to the shot and wait ~12 s for the smoke to fill; the recorder already moves that camera.
 
 local n = 0; for _, d in root:GetDescendants() do if d:IsA("BasePart") then n += 1 end end
 return "SetThroneHall built: " .. n .. " parts"

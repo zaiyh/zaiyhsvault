@@ -5,6 +5,14 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Shield Summon throne hall: fire and smoke outside the windows (zaiyh: "the one with the smoke and the fire that looks horrible")
+- What I did: built the burning villages from parts. The fire was stacked neon balls and the smoke was a column of 23
+  grey Fabric balls. Both read as blobs and bubbles, not fire or smoke. zaiyh also wants room to line the 4 heroes up side by side.
+- Rule: fire, smoke, dust and magic are never solid parts. Use ParticleEmitters with real flame and smoke textures
+  (the Old Souls look: soft, moving, see-through), with a small part-built glow under them at most. Check a still
+  through the window at shot size before showing it.
+- Check: a test still of every effect at the real camera distance; look for hard outlines (if you can count the balls, it's wrong).
+
 ## 2026-12-15 Back Row V3: the glue-in-the-shoe shots (zaiyh: "if that looks like a shoe. And if it didn't, why didn't you make the model for a shoe?")
 - What I did: s21's "slipper" was a blue box; s20 hid the glue behind Ryo's back and MC's slippers sat inside the solid
   locker block. My first fix built a slipper from boxes + cylinders in code: it read as a cake.

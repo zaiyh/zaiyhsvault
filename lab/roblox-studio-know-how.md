@@ -92,6 +92,12 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - BillboardGui does not show in `screen_capture`: use camera-facing parts with a SurfaceGui, or 2D overlays in post.
 - `TextScaled` stops at 100 px: lower `PixelsPerStud` until the longest word fits. Signs: `LightInfluence = 0`, check the front face in a still.
 - Particles frozen per frame: `TimeScale = 0`, emit manually.
+- Particles vanish behind ANY part between them and the camera, even window glass at Transparency 1: leave windows
+  open (no glass part). Studio also stops drawing particles ~250 studs from the camera: scale a far backdrop with
+  fire or smoke toward the set (Model:ScaleTo about the camera point scales the emitters too). Particles also only
+  spawn and move near the REAL editor camera; screen_capture's camera is a one-frame move, so far fire looked empty or
+  frozen. For a still: set workspace.CurrentCamera to the shot, wait one smoke lifetime (~12 s), then capture.
+  (Shield Summon, 2026-12-15)
 
 ## Studio and MCP traps
 - A `--` comment before `end` on the same line breaks a whole chunk ("Failed to parse").

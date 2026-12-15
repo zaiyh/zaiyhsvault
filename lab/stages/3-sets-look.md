@@ -13,6 +13,9 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
   is outside it (the Well: lenses inside saw earth and sky through missing walls).
 - Machines and story props are rigged and really move.
 
+- Fire, smoke, dust and magic are ParticleEmitters with real textures, never stacked parts or balls (they read as
+  blobs; lessons 2026-12-15 Shield Summon). Check each one in a still at shot distance.
+
 ## Lighting
 - Every set has its OWN lighting settings (zaiyh 2026-12-14/15, found on Back Row: sets are lit differently by their
   natural light, so one setting can't serve them all): a Studio mood per set (`<Video>Moods.lua`: ClockTime, sun
