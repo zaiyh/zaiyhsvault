@@ -102,3 +102,5 @@ Decisions (zaiyh, 2026-12-14):
   zaiyh: "Make sure he's not standing on top of the chair" -> s6 now opens with his seat on the chair. s11 paper W->F
   (every lens over the front desks lost him behind column 1); the desk in front of him is empty. Corridor built outside
   2-A's doors (doorway showed sky). tech_check now accepts face accessories / painted heads.
+- 2026-12-14 ~20:05 V1 APPROVED: "V1 is approved. Don't slack on the fine details in the next projects, though. By
+  projects, I mean the rest of this project." -> every later shot: detail >= 0.85x measured per shot before recording.

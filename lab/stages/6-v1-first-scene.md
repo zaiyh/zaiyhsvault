@@ -9,6 +9,9 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
 4. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls
    clip of a similar beat. Say what to look at and the numbers.
 5. Build the rest only after his yes. His notes on this clip apply to every later scene: add them to the stage files.
+   Back Row V1 notes (zaiyh 2026-12-14), for every later scene: "Don't slack on the fine details" -> every set a shot
+   sees is dressed where the lens looks (board writing, wall notices, props on desks: look_check detail >= 0.85x per
+   shot, measured per shot, not only per clip); no actor perched on a chair; emotions read on the face at shot size.
 
 ## Checklist
 - [ ] Zero LENS lines
