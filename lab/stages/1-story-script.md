@@ -17,6 +17,10 @@ The notes below are the older version of the same rules; where they differ, the 
 - Never: filler, nickname or stock lines ("They call me Gray Boy."), whimsical lists, clever-sounding lines that say
   nothing, anything that reads as machine-written.
 
+- The hook never jumps ahead in time ("Three days later, I was in a cell" was rejected 2026-12-14): it is the cost
+  or shock of what frame 0 shows. Ask in the questions round whether the villain's motive is explained or left open
+  for comments (Shield Summon: left open).
+
 ## Length
 - Length is set per video (zaiyh 2026-12-14): words = target minutes x 205, never over ~600. Always show "N words = M:SS".
 - The Well's 772 words gave 3:48: "extremely long".

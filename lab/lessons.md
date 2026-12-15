@@ -5,6 +5,15 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+**2026-12-14 Shield Summon script: "Three days later, I was in a cell" hook rejected; "gold for three" motive cut.**
+What I did: opened on a time-jump to the ending ("Three days later, I was in a cell") over the summoning shot, and
+explained the princess's motive (the king "only has gold for three"). What he wanted: a hook that stays in the moment
+on screen (the summoning) without jumping ahead to where it ends, and the villain's WHY left unsolved so viewers argue
+in the comments. Rule: the hook is the cost/shock of what's on screen at frame 0, never "X days later" spoiling the
+ending; if zaiyh wants comment engagement, prove the twist (she did it on purpose) but leave the motive open.
+Check: in the questions round, ask "explain the villain's motive, or leave it open for comments?"; read line 1 against
+the frame-0 shot: does it jump ahead in time?
+
 **2026-12-14 Back Row cast: bodies wrong, too slow, getting worse (zaiyh: "The body sizing other than light looks
 wrong and this is taking way too much time ... Not impressed at all ... we are just making everything worse again").**
 What I did: patched the cast one complaint at a time (faces, skirt, shorts, hair, head scale), each a new lineup,

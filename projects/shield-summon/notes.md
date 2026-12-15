@@ -7,7 +7,7 @@ Started 2026-12-14 20:20. Back Row stays live in Studio: nothing here touches St
   (one folder above the vault, 251 s, 48 MB). Kept there, not copied into the vault (storage rule); trimmed at mix time.
 - Throne room (zaiyh 2026-12-14): HUGE and very, very detailed: it is the hook. A decent crowd in attendance: a few
   knights and maids. The video opens on the summoning there: all 4 heroes lined up, weapons in their hands, frame 0.
-  Script opening changed to match: "I got summoned to this world as a hero. Three days later, I was in a cell."
+  Script opening changed to match: "Four of us got summoned to save this kingdom. Only I got thrown away." (zaiyh rejected "Three days later, I was in a cell")
 - Her motive stays UNSOLVED (zaiyh 2026-12-14): a mystery for comment engagement. The "gold for three" motive was cut.
   The script proves she did it on purpose (checked the hall) but never says why: "I still don't know why."
 - Last line: his "Yes." after the voice asks "Do you want revenge?"; angry, determined eyes.
