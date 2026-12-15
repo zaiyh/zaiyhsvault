@@ -5,6 +5,9 @@ Started 2026-12-14 20:20. Back Row stays live in Studio: nothing here touches St
 ## zaiyh's musts
 - Music (zaiyh 2026-12-14, "Who's falling down"): `..\..\undertale-fallen_down_but_more_comforting.wav`
   (one folder above the vault, 251 s, 48 MB). Kept there, not copied into the vault (storage rule); trimmed at mix time.
+- Throne room (zaiyh 2026-12-14): HUGE and very, very detailed: it is the hook. A decent crowd in attendance: a few
+  knights and maids. The video opens on the summoning there: all 4 heroes lined up, weapons in their hands, frame 0.
+  Script opening changed to match: "I got summoned to this world as a hero. Three days later, I was in a cell."
 - Last line: his "Yes." after the voice asks "Do you want revenge?"; angry, determined eyes.
 - 4 heroes summoned; the shield hero is the main one; timid, caring, kind; princess fakes an assault; jail; open space.
 
@@ -13,7 +16,7 @@ Started 2026-12-14 20:20. Back Row stays live in Studio: nothing here touches St
 
 ## Prep (no Studio needed)
 Sets (each a whole world, Old Souls lived-in):
-1. Summoning hall / throne room: glowing floor circle, throne, banners, columns. Reuse library/sets/throne, banner, column.
+1. Throne room (THE hook set, biggest + most detailed): glowing summoning circle, 4 heroes in a row, throne on a dais, knights lining the aisle, maids, banners, columns, chandeliers, tall windows. Reuse library/sets/throne, banner, column.
 2. Tower stairs + castle hall (the fall): torches, rugs, window onto the town. Reuse library/sets/column, banner, props/lantern.
 3. Castle gate + town street (the walk of shame): reuse library/town/gatehouse, castle_wall, townhouse_b/c, market_stall, fountain, lamp_post, props/barrel, crate, wheelbarrow.
 4. Dungeon cell: stone, bars, straw, one torch; the wall opens onto a star field (reuse star_prop / sky look from star-gap).
