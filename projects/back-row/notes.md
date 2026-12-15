@@ -143,3 +143,4 @@ Decisions (zaiyh, 2026-12-14):
 - studio_vrec.py now applies the per-set grade (REC_SETGRADE) like studio_rec: set names come from qa.jsonl.
 - V2 draft: studio_vrec, all 3770 frames -> out/back-row/v2; mix = voice + Dreamcore bed (audio/back-row/v2_mix.wav), no
   sfx yet (twist silence / notebook hum are for the final mix).
+- zaiyh 2026-12-15 ~04:20: "Nope let's see it at full quality" -> final recording uses studio_rec --tiles (no fast-recorder final). Deadline: done within 6 h (~10:15).
