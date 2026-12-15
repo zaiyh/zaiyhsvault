@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Back Row V3: models "have 0 detail", shoes first (zaiyh: "I like it but the models like the shoes and other models have 0 detail to them")
+- What I did: every student wears one classic shirt+pants picture (105502918876731 / 123719032544220); feet are the
+  pants picture's dark ends, no 3D shoes; the teacher wears the plain flat suit I swapped in. look_check detail 0.85x PASSED: it averages the whole frame, so flat clothes slipped by.
+- Rule: every cast member wears 3D shoes (rigid accessories on the feet) and clothes with folds and seams; check a
+  full-figure frame of every named character at 100% before recording (stage 4).
+- Check: a full-body still of each cast member (feet in frame) in the storyboard, read at full size.
+
 ## 2026-12-15 Back Row: still cameras left motion at 52% of Old Souls (caught by video_check on the final recording)
 - What I did: 70 of 105 shots had a locked camera on seated actors; the full DSR recording measured motion 2.85 (52% of OS).
 - What zaiyh chose ("B"): a slow push-in on the still shots rather than re-staging them.

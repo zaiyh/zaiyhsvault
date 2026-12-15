@@ -163,3 +163,8 @@ Decisions (zaiyh, 2026-12-14):
   hair), so the inserts s50/s51/s52/s90/s107 and the wide s93 push 0.18 (no faces to crop). Now: motion 71% PASS,
   shot_mix PASS (W25 F31 M29 C4 I11), overlap PASS, tech PASS; video_check FAILS only on the s103 page flip.
 - Send hook blocks V3 (look_check sharpness 1.25x + s103 page-flip pops). Pushed zaiyh to ask "send as is?".
+
+## 2026-12-15 ~11:50 V3 approved
+- zaiyh watched V3 (private artifact link) : "I like it but the models like the shoes and other models have 0 detail".
+  3D shoe test (red sneaker 8924757886, welded to each leg, before/after in renders/back-row) worked; fixing needs a
+  full re-record (~2.5 h), so he approved V3 as is. Shoes removed again in the place (not saved). Lesson in lessons.md.
