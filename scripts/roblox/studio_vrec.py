@@ -15,7 +15,7 @@ from studio_mcp import Studio
 import studio_rec
 from studio_rec import STUDIO, push, polish
 
-HOLD, SEG, WARM = 0.1, 60, 1.5   # hold per pose (0.1 proven exact on 174 frames incl. fast motion, 2026-12-12; was 0.2), poses per batch, settle after a cut
+HOLD, SEG, WARM = 0.1, 30, 1.5   # SEG 30: a 60-pose batch in a crowd scene returned >100 KB and the MCP reply was cut (Back Row 2026-12-15); hold per pose (0.1 proven exact on 174 frames incl. fast motion, 2026-12-12; was 0.2), poses per batch, settle after a cut
 FF = os.path.join(os.path.dirname(__file__), "..", "..", "node_modules", "@remotion", "compositor-win32-x64-msvc")
 VID = os.path.expandvars(r"%USERPROFILE%\Videos\Roblox")
 DEVICE = "Video 1080x1920"
