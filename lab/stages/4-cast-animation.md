@@ -53,3 +53,9 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Faces act (zaiyh 2026-12-14, Back Row: "focus on the facial emotions ... don't just have still faces"): every named
   character has emotion faces (at least neutral, sad, happy, worried/shocked) and talking mouths, chosen per shot in
   the shot table's EMOTION column; a face held unchanged through an emotional beat is a fault.
+  The emotion must READ AT SHOT SIZE (zaiyh 2026-12-14: "I want the emotion ... expressed on their face when they're
+  being shown. That's what makes people want to watch"): a mouth-only change is a few pixels in a full shot and hair
+  hides the brows, so the eyes carry it (sad = heavy lids drooping + wet lower lid; shocked = small irises in wide
+  whites; scripts/roblox/light_faces.py v2) and the body backs it (head down, slumped, hands). Check: crop the face
+  from a recorded frame of each emotional shot and compare with the neutral face; if you can't tell which is which,
+  it's a fault.

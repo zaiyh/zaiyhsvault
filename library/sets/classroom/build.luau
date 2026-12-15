@@ -351,6 +351,49 @@ pe.Rate = 14; pe.Lifetime = NumberRange.new(6, 9); pe.Speed = NumberRange.new(0.
 pe.Rotation = NumberRange.new(0, 360); pe.RotSpeed = NumberRange.new(-90, 90); pe.SpreadAngle = Vector2.new(60, 60)
 pe.Shape = Enum.ParticleEmitterShape.Box; pe.LightInfluence = 1; pe.Parent = em
 
+-- ===== V1 detail pass (Back Row V1 look_check detail 0.79x: the teacher stood at a blank stretch of board, the back
+-- door had a bare wall, the desk insert was one flat slab). Revert this block if it reads busier than Old Souls. =====
+local dz = G("DetailV1")
+-- 1. board behind the teacher's spot (x 0..6): a worked example, a sketched parabola, homework
+local function chalkAt(s, x, y, w, h, sz, col)
+  local p = P(dz, "ChalkText", V(w, h, 0.02), CF(at(x, Z0 + 0.19, y)), board); p.Transparency = 1; p.CanQuery = false
+  local t = text(p, Enum.NormalId.Back, s, col or chalk, Enum.Font.PatrickHand, 80); t.TextScaled = false; t.TextSize = sz
+  t.TextXAlignment = Enum.TextXAlignment.Left; t.TextYAlignment = Enum.TextYAlignment.Top; t.TextTransparency = 0.1
+end
+chalkAt("例題 1\ny = 2x² − 4x + 1\n  = 2(x − 1)² − 1\n頂点 (1, −1)", 3.2, 7.2, 5.4, 2.6, 46)
+chalkAt("宿題  p.38  ① 〜 ⑤", 3.0, 4.4, 5, 0.7, 40, C(240, 220, 110))
+for i = -6, 6 do   -- a chalk parabola: short dashes along y = x²
+  local x0, x1 = i * 0.18, (i + 1) * 0.18
+  local a0, a1 = V(x0, x0 * x0 * 2.2, 0), V(x1, x1 * x1 * 2.2, 0)
+  local mid, len = (a0 + a1) / 2, (a1 - a0).Magnitude
+  P(dz, "ChalkLine", V(len, 0.05, 0.02), CF(at(5.9 + mid.X, Z0 + 0.18, 4.9 + mid.Y)) * CFrame.Angles(0, 0, math.atan2(a1.Y - a0.Y, a1.X - a0.X)), chalk)
+end
+P(dz, "ChalkAxisX", V(3, 0.04, 0.02), CF(at(5.9, Z0 + 0.18, 4.9)), chalk)
+P(dz, "ChalkAxisY", V(0.04, 2.6, 0.02), CF(at(5.9, Z0 + 0.18, 5.9)), chalk)
+-- 2. back door, class side (wall x = X1, door z 11..15, right of it as the s2 lens sees it): class notice board, timetable, switch, posters
+P(dz, "DoorBoard", V(0.12, 2.6, 3.4), CF(at(X1 - 0.08, 16.8, 5.2)), cork, M.Fabric)
+P(dz, "DoorBoardFrame", V(0.14, 2.8, 3.6), CF(at(X1 - 0.06, 16.8, 5.2)), C(120, 96, 70), M.Wood)
+local pc = { C(246, 244, 236), C(196, 224, 244), C(246, 200, 210), C(250, 236, 170), C(214, 236, 200) }
+for k, q in { { 15.8, 5.8, 0.8, 1.0 }, { 16.8, 5.9, 0.9, 0.7 }, { 17.7, 5.6, 0.7, 1.1 }, { 16.0, 4.6, 1.0, 0.8 }, { 17.2, 4.5, 1.2, 0.9 } } do
+  P(dz, "Notice", V(0.04, q[4], q[3]), CF(at(X1 - 0.16, q[1], q[2])) * CFrame.Angles(math.rad((k % 3 - 1) * 3), 0, 0), pc[k])
+  P(dz, "Pin", V(0.08, 0.1, 0.1), CF(at(X1 - 0.2, q[1], q[2] + q[4] / 2 - 0.1)), C(200, 40, 40))
+end
+P(dz, "Timetable", V(0.04, 1.6, 1.2), CF(at(X1 - 0.1, 18.2, 7.4)), C(248, 248, 240))
+for r = 0, 5 do P(dz, "TTLine", V(0.02, 0.03, 1.1), CF(at(X1 - 0.13, 18.2, 6.8 + r * 0.25)), C(90, 110, 150)) end
+P(dz, "Switch", V(0.08, 0.5, 0.35), CF(at(X1 - 0.06, 18.6, 4.0)), C(236, 234, 226))
+P(dz, "Clock", V(0.1, 1, 1), CF(at(X1 - 0.08, 17.8, 8.6)), C(240, 240, 236), M.SmoothPlastic, Enum.PartType.Cylinder)
+-- 3. MC's desk top (desk (1,6): x -11, z 11, top 3.525): pencil, eraser and its crumbs, a ruler, old pencil scribbles
+local top = 3.53
+P(dz, "Pencil", V(1.1, 0.07, 0.07), CF(at(-11.6, 10.45, top + 0.035)) * CFrame.Angles(0, math.rad(18), 0), C(236, 196, 60))
+P(dz, "PencilTip", V(0.12, 0.05, 0.05), CF(at(-12.12, 10.62, top + 0.035)) * CFrame.Angles(0, math.rad(18), 0), C(60, 50, 44))
+P(dz, "Eraser", V(0.35, 0.12, 0.2), CF(at(-10.2, 11.6, top + 0.06)) * CFrame.Angles(0, math.rad(-12), 0), C(246, 246, 240))
+P(dz, "EraserSleeve", V(0.2, 0.13, 0.21), CF(at(-10.24, 11.6, top + 0.065)) * CFrame.Angles(0, math.rad(-12), 0), C(60, 110, 200))
+for i = 1, 7 do P(dz, "Crumb", V(0.06, 0.03, 0.04), CF(at(-10.6 + (i % 4) * 0.09, 11.35 + (i % 3) * 0.08, top + 0.015)) * CFrame.Angles(0, i, 0), C(150, 140, 150)) end
+P(dz, "Ruler", V(0.25, 0.02, 1.5), CF(at(-10.15, 10.7, top + 0.01)) * CFrame.Angles(0, math.rad(6), 0), C(200, 230, 240))
+local sc = P(dz, "Scribbles", V(2.1, 0.01, 1.5), CF(at(-11, 11, top + 0.004)), cream); sc.Transparency = 1; sc.CanQuery = false
+local st = text(sc, Enum.NormalId.Top, "  2-A          ♡\n                 |||| |||| |\n 田中           ☆  ", C(120, 116, 112), Enum.Font.PatrickHand, 60)
+st.TextScaled = false; st.TextSize = 26; st.TextTransparency = 0.45; st.TextXAlignment = Enum.TextXAlignment.Left
+
 -- stage-3 rule: smooth parts, texture only on big surfaces (busy small textures failed edges/detail on tune_check)
 local KEEP = { [M.Glass] = true, [M.Neon] = true, [M.SmoothPlastic] = true, [M.Grass] = true, [M.Ground] = true }
 for _, d in root:GetDescendants() do

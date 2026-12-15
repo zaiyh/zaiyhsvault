@@ -239,6 +239,21 @@ local fl2 = Instance.new("SurfaceLight"); fl2.Face = Enum.NormalId.Bottom; fl2.C
 local lamp = P(st, "Lamp", V(1.2, 0.3, 1.2), CF(FX + 8, GY + 23.6, -38), C(240, 240, 230), M.Neon)
 local pl = Instance.new("PointLight"); pl.Color = C(255, 236, 214); pl.Brightness = 0.6; pl.Range = 14; pl.Parent = lamp
 
+-- ===== 2F corridor outside 2-A's sliding doors (x 16017..16026): the doorway showed sky in V1 s2 =====
+local co = G("Corridor")
+P(co, "Floor", V(9.5, 1, 44), CF(16021.75, -0.5, 0), C(150, 156, 150), M.SmoothPlastic)
+P(co, "FarWall", V(1, 10, 44), CF(16026.5, 5, 0), C(214, 212, 202), M.SmoothPlastic)
+P(co, "Ceiling", V(9.5, 1, 44), CF(16021.75, 10, 0), C(226, 224, 216), M.SmoothPlastic)
+P(co, "Skirting", V(0.2, 0.5, 44), CF(16025.9, 0.25, 0), C(110, 116, 110), M.SmoothPlastic)
+for _, z in { -14, -4, 6, 16 } do
+  local t = P(co, "Tube", V(0.3, 0.2, 5), CF(16021.5, 9.4, z), C(240, 240, 232), M.Neon)
+  local l = Instance.new("SurfaceLight"); l.Face = Enum.NormalId.Bottom; l.Color = C(240, 244, 248); l.Brightness = 0.6; l.Range = 12; l.Parent = t
+end
+for k, z in { -8, 2, 10 } do   -- notice boards + a window to the courtyard on the far wall
+  P(co, "Board" .. k, V(0.15, 2.6, 3.6), CF(16025.9, 4.6, z), C(176, 136, 92), M.Wood)
+  for j = 1, 3 do P(co, "Paper", V(0.05, 0.9, 0.8), CF(16025.8, 4.4 + (j % 2) * 0.5, z - 1.3 + j * 0.75), ({ C(246, 244, 236), C(196, 224, 244), C(246, 200, 210) })[j], M.SmoothPlastic) end
+end
+local wg = P(co, "Window", V(0.2, 3.2, 6), CF(16026, 5.4, -17), C(200, 220, 230), M.Glass); wg.Transparency = 0.5
 local ow = workspace:FindFirstChild("SetClass") and workspace.SetClass:FindFirstChild("OuterWall", true); if ow then ow:Destroy() end   -- the front replaces it
 -- stage-3 rule: smooth parts, texture only on big surfaces (busy small textures failed edges/detail on tune_check)
 local KEEP = { [M.Glass] = true, [M.Neon] = true, [M.SmoothPlastic] = true, [M.Grass] = true, [M.Ground] = true }

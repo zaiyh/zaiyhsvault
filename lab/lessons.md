@@ -83,6 +83,14 @@ new lessons at the top of "Open" (newest first). A lesson must name the thing to
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.
 
+
+## 2026-12-14 Back Row V1: emotions too faint to see (zaiyh)
+- What I did: emotion faces changed only the mouth (and brows Light's hair hides); in V1's full shots the change was a
+  few pixels. zaiyh: "I want the emotion the characters ... are having to be expressed on their face when they're
+  being shown. That's what makes people want to watch."
+- Rule: the eyes carry the emotion (heavy lids / wet line for sad, small irises for shock), the body backs it.
+  Stage file: 4-cast-animation.md "Faces act". Check: face crops from recorded frames, emotional vs neutral.
+
 ## 2026-12-14 Star Gap: too much time (zaiyh: "way too much time", might swap)
 - What I did: measured pacing, shot sizes and lighting against Old Souls only AFTER the full recording, then planned fix rounds (V3b ETA 15:00).
 - What zaiyh wanted: the references and rules are set in stone; the video right the first time, inside the budget.

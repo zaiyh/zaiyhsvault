@@ -73,4 +73,64 @@ dd.ellipse([(193 * s * K, 628 * s * K), (219 * s * K, 662 * s * K)], fill=(70, 3
 shocked = np.array(big.resize((W, H), Image.LANCZOS))
 Image.fromarray(worried).save(os.path.join(out, "worried.png")); Image.fromarray(shocked).save(os.path.join(out, "shocked.png"))
 Image.fromarray(sad).save(os.path.join(out, "sad.png")); Image.fromarray(happy).save(os.path.join(out, "happy.png"))
+
+# --- v2 (zaiyh 2026-12-14: "I want the emotion ... expressed on their face when they're being shown"): at shot size the
+# mouth is a few pixels and his hair hides the brows, so the eyes carry it. sad = heavy lids drooping at the outer
+# corners + a wet line on the lower lid; shocked = small irises in wide whites.
+skin = tuple(int(v) for v in a[int(560 * s), int(200 * s)])
+lid = (30, 20, 18)
+EYES = [  # (outer corner, inner corner, iris centre) on the 700 px face
+    ((58, 489), (170, 497), (120, 496)),
+    ((354, 489), (240, 497), (290, 496)),
+]
+
+
+def opening(img, ox, ix):
+    # the open eye as one mask: the convex hull of the eye-white pixels in this eye's box (an almond, iris included)
+    x0, x1, y0, y1 = int(min(ox, ix) * s), int(max(ox, ix) * s), int(474 * s), int(516 * s)
+    sub = img[y0:y1, x0:x1].astype(int); mn, mx = sub.min(2), sub.max(2)
+    ys, xs = np.nonzero((mn > 120) & (mx - mn < 40))
+    m = np.zeros(img.shape[:2], np.uint8)
+    hull = cv2.convexHull(np.stack([xs + x0, ys + y0], 1).astype(np.int32))
+    cv2.fillPoly(m, [hull], 1)
+    return m.astype(bool)
+
+
+def droop(img, k):
+    # heavy lids: the open eye above a new, lower lid line turns lid-coloured; ink the lid on top
+    img = img.copy().astype(int); lines = []; yy, xx = np.mgrid[0:H, 0:W]
+    for (ox, oy), (ix, iy), (cx, cy) in EYES:
+        f = lambda t: oy + (iy - oy) * t + 3 * k - 1.5 * np.sin(np.pi * t)
+        t = np.clip((xx / s - ox) / (ix - ox), 0, 1); ly = f(t) * s
+        m = opening(img, ox, ix) & (yy < ly)
+        g = np.clip((yy - (ly - 12 * s)) / (12 * s), 0, 1)[m]
+        img[m] = np.stack([214 - 22 * g, 160 - 20 * g, 130 - 18 * g], 1).astype(int)
+        lines.append(([(ox + (ix - ox) * u, f(u)) for u in np.linspace(0.03, 0.97, 20)], ox, ix, iy))
+    big = Image.fromarray(img.astype(np.uint8)).resize((W * K, H * K), Image.LANCZOS); d = ImageDraw.Draw(big)
+    S = lambda p: (p[0] * s * K, p[1] * s * K)
+    for new, ox, ix, iy in lines:
+        d.line([S(p) for p in new], fill=lid, width=int(3.6 * s * K), joint="curve")
+        wet = [(ix + (ox - ix) * t, iy + 9 * np.sin(np.pi * t)) for t in np.linspace(0.1, 0.45, 8)]
+        d.line([S(p) for p in wet], fill=(236, 244, 252), width=int(1.3 * s * K), joint="curve")   # wet lower lid
+    return np.array(big.resize((W, H), Image.LANCZOS))
+
+
+def wide(img):
+    # small irises: the open eye is repainted eye-white (shadow under the lid kept), then a smaller iris + pupil + light
+    img = img.copy().astype(int); yy = np.mgrid[0:H, 0:W][0]
+    for (ox, oy), (ix, iy), (cx, cy) in EYES:
+        m = opening(img, ox, ix)
+        g = np.clip((yy[m] / s - (cy - 14)) / 20, 0, 1)
+        img[m] = np.stack([196 + 36 * g, 204 + 32 * g, 208 + 30 * g], 1).astype(int)
+    big = Image.fromarray(img.astype(np.uint8)).resize((W * K, H * K), Image.LANCZOS); d = ImageDraw.Draw(big)
+    for _, _, (cx, cy) in EYES:
+        R = lambda r, dx=0, dy=0: [((cx + dx - r) * s * K, (cy + dy - r) * s * K), ((cx + dx + r) * s * K, (cy + dy + r) * s * K)]
+        d.ellipse(R(9.5), fill=(118, 72, 40)); d.ellipse(R(3.8), fill=(20, 14, 12)); d.ellipse(R(2.1, 3, -4), fill=(255, 255, 255))
+    return np.array(big.resize((W, H), Image.LANCZOS))
+
+
+sad2 = droop(sad, 1.0)
+worried2 = droop(worried, 0.5)
+shocked2 = wide(shocked)
+for n, im in (("sad2", sad2), ("worried2", worried2), ("shocked2", shocked2)): Image.fromarray(im).save(os.path.join(out, n + ".png"))
 print("ink", col)

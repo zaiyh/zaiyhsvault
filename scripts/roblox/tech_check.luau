@@ -35,7 +35,15 @@ local function checkRig(r, shot)
   end
   local head = r:FindFirstChild("Head")
   local face = head and head:FindFirstChildWhichIsA("Decal")
-  if head and not (face and face.Texture ~= "") then bad(shot .. " " .. r.Name .. ": no face decal") end
+  -- a face may also be a face accessory (a textured MeshPart on the face attachment) or painted into a MeshPart head
+  local faceAcc = false
+  for _, a in r:GetChildren() do
+    local h = a:IsA("Accessory") and a:FindFirstChild("Handle")
+    local onFace = h and (a.Name:lower():find("face") or h:FindFirstChild("FaceFrontAttachment") or h:FindFirstChild("FaceCenterAttachment"))
+    if onFace and h:IsA("MeshPart") and h.TextureID ~= "" then faceAcc = true end
+  end
+  local painted = head and head:IsA("MeshPart") and head.TextureID ~= ""
+  if head and not (face and face.Texture ~= "") and not faceAcc and not painted then bad(shot .. " " .. r.Name .. ": no face (decal, face accessory or painted head)") end
   seenRig[key] = true
 end
 

@@ -8,7 +8,7 @@ M.moods = {
   -- classroom morning: low warm sun through the windows, pale blue-grey walls stay cool in the shade
   class     = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 132, 128, 124 }, OutdoorAmbient = { 150, 146, 150 }, Exposure = 0.0, Tint = { 255, 244, 232 }, Contrast = 0.06, Sat = 0.28, Haze = 0.6, AtmCol = { 230, 200, 170 }, Decay = { 200, 150, 120 }, Clouds = 0.25, SunCol = { 255, 214, 160 } },
   -- classroom after the twist: sun low and behind, colder light, more shade in the room
-  classcold = { ClockTime = 17, Lat = 55, Brightness = 2.0, Ambient = { 112, 120, 136 }, OutdoorAmbient = { 120, 132, 160 }, Exposure = 0.05, Tint = { 222, 232, 255 }, Contrast = 0.08, Sat = 0.12, Haze = 0.8, AtmCol = { 150, 164, 196 }, Decay = { 110, 120, 160 }, Clouds = 0.5, SunCol = { 214, 222, 255 } },
+  classcold = { ClockTime = 17, Lat = 55, Brightness = 1.6, Ambient = { 112, 120, 136 }, OutdoorAmbient = { 120, 132, 160 }, Exposure = -0.35, Tint = { 222, 232, 255 }, Contrast = 0.08, Sat = 0.12, Haze = 0.8, AtmCol = { 150, 164, 196 }, Decay = { 110, 120, 160 }, Clouds = 0.5, SunCol = { 214, 222, 255 } },
   -- genkan: cool daylight through the glass doors, the sun on the yard outside
   genkan    = { ClockTime = 16, Lat = -10, Brightness = 2.6, Ambient = { 140, 146, 156 }, OutdoorAmbient = { 140, 148, 162 }, Exposure = -0.15, Tint = { 248, 244, 240 }, Contrast = 0.04, Sat = 0.5, Haze = 0.6, AtmCol = { 200, 210, 230 }, Decay = { 150, 160, 190 }, Clouds = 0.3, SunCol = { 250, 236, 214 } },
   -- back stairs at midday: warm light down through the landing window

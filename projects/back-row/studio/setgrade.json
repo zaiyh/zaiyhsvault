@@ -1,7 +1,7 @@
 {
  "class": {
   "GRAIN": 0.0018,
-  "SHARP": 0.5,
+  "SHARP": 0.75,
   "GAIN": 0.91,
   "COOL": 0.0,
   "LIFT": 0.412,
@@ -57,7 +57,7 @@
  },
  "classcold": {
   "GRAIN": 0.0018,
-  "SHARP": 0.5,
+  "SHARP": 0.75,
   "GAIN": 0.91,
   "COOL": 0.0,
   "LIFT": 0.412,

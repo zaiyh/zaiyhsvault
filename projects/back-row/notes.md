@@ -96,3 +96,9 @@ Decisions (zaiyh, 2026-12-14):
   Sat 0.38->0.5; yard mood tried softer, reverted. Remaining misses are content-bound (grade searches flat).
 - zaiyh 2026-12-14 ~20:30: "I want to judge it by eye." -> look_gate is his eye on board v8 (renders/back-row/look board
   v8 ...), not the tune_check numbers. Waiting for his verdict. V1 = the classroom scene, which passes look_check.
+- 2026-12-14 ~19:45 V1 (s1-s12, 12.0 s) take 3 (out/back-row/v1c): video_check PASS (motion 76% of OS, 0 frozen, 0 pops),
+  shot_mix PASS (W20 F50 M10 I20), overlap 0, tech PASS; look_check FAIL on detail only (0.79x; per shot s2 door 0.55,
+  s3 insert 0.49, s10 teacher at the blank blackboard 0.36). Fixes so far: wider/moving cameras, SHARP 0.5->0.75.
+  zaiyh: "Make sure he's not standing on top of the chair" -> s6 now opens with his seat on the chair. s11 paper W->F
+  (every lens over the front desks lost him behind column 1); the desk in front of him is empty. Corridor built outside
+  2-A's doors (doorway showed sky). tech_check now accepts face accessories / painted heads.

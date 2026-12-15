@@ -42,7 +42,7 @@ move: push (default), pull, travel, jump kN, ots, still, whip. fb = flashback (d
 | s7 | Written in marker that smelled like grape candy. | 2.17 | F | low 3/4 | MC | rubs the word with his thumb, purple smears; sniffs his thumb, frowns | push | chair | 029 | MC sad |
 | s9 | And every morning, our teacher | 1.37 | W | chest, back of room | class, teacher | the full class 2-A, sun beams, teacher on the platform | push | desks | 000 | - |
 | s10 | took attendance right over it. | 1.62 | F | low 3/4 | teacher | reads the register, glances at MC's desk, reads on | push | front desks | 029 | Teacher neutral (looks away) |
-| s11 | I sit in the last row, | 1.12 | W | low, front row | MC far | lens over the front desks to MC at the back by the window | push | front desk | 000 | MC sad |
+| s11 | I sit in the last row, | 1.12 | F | chest, aisle 3/4 | MC | MC alone at the back by the window, the desk in front of him empty | push | front desk | 000 | MC sad |
 | s12 | by the window. | 0.93 | F | chest | MC | sits, hangs his bag on the desk hook | push | chair | 102 | MC sad |
 | s13 | Right next to the old sakura tree. | 1.69 | W | ground, looking up | - | YARD: the sakura in bloom under the 2-A window, petals | push | branch | 023 | - |
 | s14 | Honestly, that tree | 0.96 | W | chest, side | MC, class | CLASS from the side: MC chin on hand by the window, petals drifting past, class busy | push | desks | 000 | MC sad |
