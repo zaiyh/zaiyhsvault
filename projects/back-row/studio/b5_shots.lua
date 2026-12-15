@@ -134,8 +134,8 @@ add("s99 picked it up", "yarddusk", function(t, u, d, T)
   local k = clamp(u / 0.6)
   local p = stop
   if k < 1 then p = walk(r, Vector2.new(15956.0, 18.6), stop, t, { speed = 3.4 })
-  else put(r, stop.X, stop.Y, BOOKAT.X + 3, BOOKAT.Z); clip(r, "breathing_idle", t) end
-  local c = ease(clamp((u - 0.6) / 0.25)) * (1 - ease(clamp((u - 0.9) / 0.1)) * 0.6)
+  else p = walk(r, Vector2.new(15956.0, 18.6), stop, t * 0.6 / u, { speed = 3.4 }) end  -- 2026-12-15: hold the last walk pose (idle snapped the arm at 3362)
+  local c = ease(clamp((u - 0.6) / 0.25))  -- 2026-12-15: no fast rise at the end (book flipped dark at 3375)
   bend(r, 42 * c); arm(r, "R", 70 * c, 0); head(r, -24 * c, 0)
   if u > 0.82 then notebook(limbCF(r, "Right Arm") * CFrame.new(0, -1.1, -0.2)) else notebook(fallCF(1, t)) end
   local at = V(p.X, -9.6, p.Y)
@@ -175,7 +175,8 @@ add("s104 the first page", "yarddusk", function(t, u, d, T)
   gui(pg, Enum.NormalId.Top, function(g) for i = 1, 14 do box(g, 0.08, 0.1 + i * 0.058, 0.84, 0.004, Color3.fromRGB(176, 186, 206)) end; box(g, 0.16, 0.06, 0.004, 0.9, Color3.fromRGB(214, 150, 150)) end)
   pg.CFrame = cf * CFrame.new(0, 0.09, -1.42)
   local c = pg.Position
-  return move(c + cf.UpVector * 1.75 - cf.LookVector * 0.3, c + cf.UpVector * 1.62 - cf.LookVector * 0.28, c + cf.LookVector * 0.08, c + cf.LookVector * 0.08, u, T), 46, 1.75
+  return move(c + cf.UpVector * 1.75 - cf.LookVector * 0.3, c + cf.UpVector * 1.4 - cf.LookVector * 0.2,  -- 2026-12-15: bigger push (was 15 frozen frames)
+    c + cf.LookVector * 0.08, c + cf.LookVector * 0.08, u, T), 46, 1.75
 end)
 -- s105 C: blank stare (peak 4)
 add("s105 and I thought", "yarddusk", function(t, u, d, T)

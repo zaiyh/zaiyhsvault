@@ -1726,10 +1726,10 @@ end, { Hana = "happy" })
 add("s72 fb the nod", "classfb", function(t, u, d, T)
   door(1); classFull(t, { ["1,6"] = true, ["1,5"] = true, ["5,6"] = true, ["6,6"] = true, ["4,6"] = true, ["3,6"] = true })
   local h = rig("Hana"); put(h, 16012.8, 13.2, 15990, 13); clip(h, "breathing_idle", t)
-  local r = rig("Ryo"); local p = walk(r, Vector2.new(15999.0, 15.2), Vector2.new(16004.0, 15.2), t, { speed = 3.0 })
+  local r = rig("Ryo"); local p = walk(r, Vector2.new(15999.0, 15.2), Vector2.new(16008.0, 15.2), t, { speed = 3.0 })  -- 2026-12-15: walks the whole shot (arrival snapped at 2450)
   head(r, -16 * math.sin(math.pi * clamp((u - 0.25) / 0.5)), 34)
   local at = V(p.X, 4.1, p.Y)
-  return handheld(look(at + V(3.0, -0.3, -2.0), at), T, 0.8), 50, 3.6
+  return handheld(look(at + V(3.8, 0.6, -2.6), at), T, 0.8), 50, 4.6  -- 2026-12-15: medium, not a tight close-up (arm swings popped through the lens)
 end, { Ryo = "neutral" })
 -- s73 W fb: MC at his desk, Hana behind him; her smile drops, cold
 add("s73 fb not scaring them", "classfb", function(t, u, d, T)
@@ -1787,7 +1787,7 @@ add("s81 fb the same hand", "stairsfb", function(t, u, d, T)
   local m, h = pair(t, -6, 6); arm(m, "R", 40, -26); arm(h, "L", 44, 30); head(h, -6, -14); head(m, -10, 10)
   local a = (limbCF(m, "Right Arm") * CFrame.new(0, -1.05, 0)).Position; local b = (limbCF(h, "Left Arm") * CFrame.new(0, -1.05, 0)).Position
   local c = (a + b) / 2
-  return look(c + V(-3.4, 1.4, 0), c + V(0, 0.9, 0)), 46, 3.6
+  return move(c + V(-3.4, 1.4, 0), c + V(-2.9, 1.25, 0.15), c + V(0, 0.9, 0), c + V(0, 0.9, 0), u, T), 46, 3.6  -- 2026-12-15: slow push-in (was 17 frozen frames)
 end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)
@@ -1930,8 +1930,8 @@ add("s99 picked it up", "yarddusk", function(t, u, d, T)
   local k = clamp(u / 0.6)
   local p = stop
   if k < 1 then p = walk(r, Vector2.new(15956.0, 18.6), stop, t, { speed = 3.4 })
-  else put(r, stop.X, stop.Y, BOOKAT.X + 3, BOOKAT.Z); clip(r, "breathing_idle", t) end
-  local c = ease(clamp((u - 0.6) / 0.25)) * (1 - ease(clamp((u - 0.9) / 0.1)) * 0.6)
+  else p = walk(r, Vector2.new(15956.0, 18.6), stop, t * 0.6 / u, { speed = 3.4 }) end  -- 2026-12-15: hold the last walk pose (idle snapped the arm at 3362)
+  local c = ease(clamp((u - 0.6) / 0.25))  -- 2026-12-15: no fast rise at the end (book flipped dark at 3375)
   bend(r, 42 * c); arm(r, "R", 70 * c, 0); head(r, -24 * c, 0)
   if u > 0.82 then notebook(limbCF(r, "Right Arm") * CFrame.new(0, -1.1, -0.2)) else notebook(fallCF(1, t)) end
   local at = V(p.X, -9.6, p.Y)
@@ -1971,7 +1971,8 @@ add("s104 the first page", "yarddusk", function(t, u, d, T)
   gui(pg, Enum.NormalId.Top, function(g) for i = 1, 14 do box(g, 0.08, 0.1 + i * 0.058, 0.84, 0.004, Color3.fromRGB(176, 186, 206)) end; box(g, 0.16, 0.06, 0.004, 0.9, Color3.fromRGB(214, 150, 150)) end)
   pg.CFrame = cf * CFrame.new(0, 0.09, -1.42)
   local c = pg.Position
-  return move(c + cf.UpVector * 1.75 - cf.LookVector * 0.3, c + cf.UpVector * 1.62 - cf.LookVector * 0.28, c + cf.LookVector * 0.08, c + cf.LookVector * 0.08, u, T), 46, 1.75
+  return move(c + cf.UpVector * 1.75 - cf.LookVector * 0.3, c + cf.UpVector * 1.4 - cf.LookVector * 0.2,  -- 2026-12-15: bigger push (was 15 frozen frames)
+    c + cf.LookVector * 0.08, c + cf.LookVector * 0.08, u, T), 46, 1.75
 end)
 -- s105 C: blank stare (peak 4)
 add("s105 and I thought", "yarddusk", function(t, u, d, T)
@@ -2069,6 +2070,9 @@ LOOKS = {
     KEY(cf, Color3.fromRGB(255, 160, 80), 2.2)
   end,
 }
+-- 2026-12-15 camera drift per near-static shot (V1 shots s1-s11 left as approved)
+local DRIFT = {  -- zaiyh chose B 2026-12-15; cap 0.10 (0.16 cropped s44 faces)
+ s12=0.059, s13=0.100, s20=0.054, s21=0.100, s25=0.100, s27=0.100, s29=0.100, s30=0.100, s31=0.100, s32=0.100, s34=0.100, s36=0.100, s37=0.100, s39=0.100, s40=0.100, s41=0.100, s42=0.100, s43=0.100, s44=0.050, s45=0.100, s46=0.100, s47=0.080, s48=0.100, s49=0.100, s50=0.100, s51=0.100, s52=0.100, s53=0.100, s54=0.100, s55=0.100, s56=0.100, s57=0.100, s58=0.100, s59=0.100, s60=0.100, s61=0.066, s62=0.100, s65=0.100, s71=0.100, s73=0.100, s74=0.100, s75=0.100, s76=0.100, s77=0.100, s78=0.100, s79=0.100, s80=0.100, s82=0.100, s84=0.100, s86=0.100, s87=0.100, s88=0.100, s89=0.100, s90=0.100, s91=0.100, s92=0.100, s93=0.100, s95=0.100, s96=0.100, s97=0.100, s98=0.100, s101=0.100, s102=0.100, s103=0.100, s104=0.100, s105=0.100, s107=0.100, s108=0.100, s109=0.100, s110=0.100 }
 function M.frame(i)
   ensureActors(); ensureProps()
   OSCam.SKIP = { P }; OSCam.ACTORS = A; OSCam.FG = ensureFG(); OSCam.frame(); OSCam.prep = solve
@@ -2088,6 +2092,8 @@ function M.frame(i)
   -- the kit solves each shot once, on the pose it first sees: always let that be the shot's first frame (a resumed render too)
   if not s.warm then s.warm = true; if t > 0 then s.fn(0, 0, s.d, s.t0); for _, r in A:GetChildren() do resetJoints(r); park(r) end; table.clear(used) end end
   local cf, vfov, focus = s.fn(t, u, s.d, T)
+  -- 2026-12-15 V2 motion 51% of OS: shots that barely moved push in a little and turn a touch (starts on the planned frame)
+  local dr = DRIFT[CUR]; if dr then cf = cf * CFrame.new(0, 0, -(focus or 6) * dr * LIN(u)) end  -- push only: a turn dragged heads out (s44 test)
   for name in CUR_EMO do local r = A:FindFirstChild(name); if r and used[r] and not talkers[r] then faceLevel(r, 0); talkers[r] = true end end
   for _, r in A:GetChildren() do if not used[r] then park(r) else solve(r) end end
   if SETS[s.set].fill then used[P.Fill] = true end

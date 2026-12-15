@@ -151,10 +151,10 @@ end, { Hana = "happy" })
 add("s72 fb the nod", "classfb", function(t, u, d, T)
   door(1); classFull(t, { ["1,6"] = true, ["1,5"] = true, ["5,6"] = true, ["6,6"] = true, ["4,6"] = true, ["3,6"] = true })
   local h = rig("Hana"); put(h, 16012.8, 13.2, 15990, 13); clip(h, "breathing_idle", t)
-  local r = rig("Ryo"); local p = walk(r, Vector2.new(15999.0, 15.2), Vector2.new(16004.0, 15.2), t, { speed = 3.0 })
+  local r = rig("Ryo"); local p = walk(r, Vector2.new(15999.0, 15.2), Vector2.new(16008.0, 15.2), t, { speed = 3.0 })  -- 2026-12-15: walks the whole shot (arrival snapped at 2450)
   head(r, -16 * math.sin(math.pi * clamp((u - 0.25) / 0.5)), 34)
   local at = V(p.X, 4.1, p.Y)
-  return handheld(look(at + V(3.0, -0.3, -2.0), at), T, 0.8), 50, 3.6
+  return handheld(look(at + V(3.8, 0.6, -2.6), at), T, 0.8), 50, 4.6  -- 2026-12-15: medium, not a tight close-up (arm swings popped through the lens)
 end, { Ryo = "neutral" })
 -- s73 W fb: MC at his desk, Hana behind him; her smile drops, cold
 add("s73 fb not scaring them", "classfb", function(t, u, d, T)
@@ -212,7 +212,7 @@ add("s81 fb the same hand", "stairsfb", function(t, u, d, T)
   local m, h = pair(t, -6, 6); arm(m, "R", 40, -26); arm(h, "L", 44, 30); head(h, -6, -14); head(m, -10, 10)
   local a = (limbCF(m, "Right Arm") * CFrame.new(0, -1.05, 0)).Position; local b = (limbCF(h, "Left Arm") * CFrame.new(0, -1.05, 0)).Position
   local c = (a + b) / 2
-  return look(c + V(-3.4, 1.4, 0), c + V(0, 0.9, 0)), 46, 3.6
+  return move(c + V(-3.4, 1.4, 0), c + V(-2.9, 1.25, 0.15), c + V(0, 0.9, 0), c + V(0, 0.9, 0), u, T), 46, 3.6  -- 2026-12-15: slow push-in (was 17 frozen frames)
 end)
 -- s82 M: MC stares at his hand
 add("s82 held mine with", "classcold", function(t, u, d, T)

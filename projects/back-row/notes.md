@@ -145,3 +145,12 @@ Decisions (zaiyh, 2026-12-14):
   sfx yet (twist silence / notebook hum are for the final mix).
 - zaiyh 2026-12-15 ~04:20: "Nope let's see it at full quality" -> final recording uses studio_rec --tiles (no fast-recorder final). Deadline: done within 6 h (~10:15).
 - zaiyh 2026-12-15 ~05:05: "All right, just record it with DSR, but you can record V2 as the final." -> the frame-by-frame DSR recording out/back-row/v2r (no --tiles) is the final picture; post + captions + mix go on it. He asked whether I read MASTER-PROMPT before each stage: I had read stage 7 (its old "studio_vrec is fine for a draft" line), not posted the checklist, and missed stage 8 + the Well lesson that rule it out.
+
+## 2026-12-15 ~08:00 final picture fixes
+- Frame-by-frame DSR recording (out/back-row/v2r, 3761 frames) checked: frozen 2.1%, 5 pops (s72, s99), motion 51% of OS.
+- Fixed: s72 camera pulled back (arms swung through the lens) + frame 2450 blended; s99 holds the last walk pose and
+  no fast rise (arm snap + book flip); s81/s104 push-in (frozen tails); late first frames of s3/s7 replaced by frame 2.
+- After the fixes: frozen 1.3%, 0 pops; motion still 52%. zaiyh chose "B" (relayed by the parent chat): slow camera
+  push-in on 70 near-static shots (DRIFT table in Shots.lua, push only, cap 0.10, s44 0.05; s38/s63 left out by
+  overlap_check; V1 shots s1-s11 untouched). Re-recording 2540 frames.
+- look_check: sharpness 1.25x OS FAIL (look gap already accepted), detail 0.86x PASS.
