@@ -394,6 +394,42 @@ local sc = P(dz, "Scribbles", V(2.1, 0.01, 1.5), CF(at(-11, 11, top + 0.004)), c
 local st = text(sc, Enum.NormalId.Top, "  2-A          ♡\n                 |||| |||| |\n 田中           ☆  ", C(120, 116, 112), Enum.Font.PatrickHand, 60)
 st.TextScaled = false; st.TextSize = 26; st.TextTransparency = 0.45; st.TextXAlignment = Enum.TextXAlignment.Left
 
+-- ===== Back Row block-2 detail pass (per-shot detail 0.17-0.77x on the cubby inserts s26-s28, the through-door
+-- wides s17/s29 and the back-corner shots): names on the cubby tags, stickers and scuffs on the doors, notices on the
+-- corridor side of the class wall by both doors. Revert this block if it reads busier than Old Souls. =====
+local d2 = G("DetailB2")
+local NAMES = { "佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺", "山本", "中村", "小林", "加藤", "吉田", "山田", "佐々木",
+  "山口", "松本", "井上", "木村", "林", "清水", "斎藤", "山崎", "森", "池田", "橋本", "阿部", "石川" }
+local STICK = { C(236, 92, 110), C(92, 170, 230), C(250, 206, 70), C(120, 200, 120), C(190, 120, 220), C(250, 150, 70) }
+local k = 0
+for _, tg in bk:GetChildren() do
+  if tg.Name == "NameTag" then
+    k += 1
+    local t = text(tg, Enum.NormalId.Front, NAMES[(k - 1) % #NAMES + 1], C(40, 44, 60), Enum.Font.GothamBold, 80)
+  elseif tg.Name == "LockerDoor" then
+    local cf = tg.CFrame
+    for j = 1, rnd:NextInteger(0, 3) do   -- stickers
+      local sz = rnd:NextNumber(0.18, 0.4)
+      local st = P(d2, "Sticker", V(sz, sz * rnd:NextNumber(0.7, 1.2), 0.02), cf * CF(rnd:NextNumber(-0.6, 0.6), rnd:NextNumber(-0.55, 0.25), -0.07) * CFrame.Angles(0, 0, rnd:NextNumber(-0.4, 0.4)), STICK[rnd:NextInteger(1, #STICK)])
+      if rnd:NextNumber() < 0.5 then st.Shape = Enum.PartType.Cylinder; st.Size = V(0.02, sz, sz); st.CFrame = st.CFrame * CFrame.Angles(0, rad(90), 0) end
+    end
+    for j = 1, rnd:NextInteger(1, 4) do   -- scuffs and scratches
+      P(d2, "Scuff", V(rnd:NextNumber(0.2, 0.7), 0.025, 0.02), cf * CF(rnd:NextNumber(-0.6, 0.6), rnd:NextNumber(-0.7, 0.3), -0.065) * CFrame.Angles(0, 0, rnd:NextNumber(-0.5, 0.5)), C(170, 166, 156))
+    end
+    for j = 0, 2 do P(d2, "Vent", V(0.9, 0.05, 0.02), cf * CF(0, -0.55 + j * 0.12, -0.065), C(150, 146, 138)) end
+  end
+end
+-- corridor side of the class wall (x X1 + 0.6, facing +X): notices, a club poster, a duty chart by each door
+local NOTE = { { "保健だより", C(250, 250, 240), C(200, 60, 60) }, { "図書室 新着", C(236, 246, 252), C(40, 90, 160) }, { "美術部 部員募集!", C(255, 236, 214), C(200, 100, 40) },
+  { "掃除当番表", C(246, 246, 238), C(40, 40, 40) }, { "文化祭 まで 12日", C(250, 226, 236), C(190, 40, 100) }, { "落とし物", C(240, 248, 232), C(60, 120, 60) } }
+for i, z in { -19.2, -8.6, 8.2, 18.4, -6.4, 6.0 } do
+  local nt = NOTE[i]; local w, h = rnd:NextNumber(1.6, 2.4), rnd:NextNumber(2.0, 2.8)
+  local bd = P(d2, "CorrNotice", V(0.04, h, w), CF(at(X1 + 1.14, z, rnd:NextNumber(4.2, 5.6))) * CFrame.Angles(0, 0, rnd:NextNumber(-0.03, 0.03)), nt[2])
+  local t = text(bd, Enum.NormalId.Right, nt[1], nt[3], Enum.Font.GothamBold, 60); t.Size = UDim2.fromScale(1, 0.3)
+  for j = 1, 4 do P(d2, "CorrLine", V(0.02, 0.06, w * 0.8), bd.CFrame * CF(0.03, h * 0.15 - j * h * 0.13, 0), C(150, 150, 150)) end
+  P(d2, "Pin", V(0.08, 0.12, 0.12), bd.CFrame * CF(0.05, h / 2 - 0.15, 0), STICK[i])
+end
+
 -- stage-3 rule: smooth parts, texture only on big surfaces (busy small textures failed edges/detail on tune_check)
 local KEEP = { [M.Glass] = true, [M.Neon] = true, [M.SmoothPlastic] = true, [M.Grass] = true, [M.Ground] = true }
 for _, d in root:GetDescendants() do

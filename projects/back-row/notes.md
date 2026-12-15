@@ -104,3 +104,14 @@ Decisions (zaiyh, 2026-12-14):
   2-A's doors (doorway showed sky). tech_check now accepts face accessories / painted heads.
 - 2026-12-14 ~20:05 V1 APPROVED: "V1 is approved. Don't slack on the fine details in the next projects, though. By
   projects, I mean the rest of this project." -> every later shot: detail >= 0.85x measured per shot before recording.
+- 2026-12-14 ~20:55 Block 2 (s13-s34) + block 3 (s35-s56) built (b2_shots.lua, b3_shots.lua). First block-2 take: video_check
+  FAIL (motion 59%, 2 pops, s29 frozen), look_check FAIL (detail 0.83x; per shot under 0.85x: s16 s19 s21 s23 s26-s32).
+  Fixes: classroom DetailB2 pass (names on cubby tags, stickers/scuffs/vents, corridor notices by both doors), a key light
+  on the teacher (s30-s32 were 0.4x bright), s16 in the open front doorway, s19 in front of the cubbies, longer camera
+  travel on 10 near-static shots. Interior wides (W) only measure as W when the nearest person is ~14+ studs away: s17/s29
+  shot through the classroom doors from the corridor, s24/s40 from the high front corner, stairs wides from the yard
+  through the landing window. Genkan aisle is only 2.7 studs wide; the scrape is played standing. Pre-record checks on
+  s1-s56: overlap PASS, tech PASS, shot_mix PASS (W23 F38 M23 C2 I15).
+- Two Back Row check results were logged under shield-summon by mistake (another session opened that video, and checks
+  with no target go to the newest one): tech_check PASS ~20:22 and look_check FAIL ~20:47. Fixed: run_luau.py takes
+  projects/<video>, and checklog matches out/<video>.

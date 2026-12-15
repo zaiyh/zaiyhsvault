@@ -24,10 +24,10 @@ def live_gates(root=ROOT):
 
 
 def video_for(target, root=ROOT):
-    """the video a check is about: a projects/<v> or renders/<v> folder named in its target, else the live video
+    """the video a check is about: a projects/<v>, renders/<v> or out/<v> folder named in its target, else the live video
     (the gates.json changed most recently, as the session brief picks it)"""
     names = {os.path.basename(os.path.dirname(g)) for g in glob.glob(os.path.join(root, "projects", "*", "gates.json"))}
-    m = re.search(r"(?:projects|renders)[\\/]+([\w.-]+)", str(target or "").replace(os.sep, "/"))
+    m = re.search(r"(?:projects|renders|out)[\\/]+([\w.-]+)", str(target or "").replace(os.sep, "/"))
     if m and m.group(1) in names:
         return m.group(1)
     files = live_gates(root)
