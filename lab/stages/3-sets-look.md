@@ -58,3 +58,6 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Subject light (Star Gap 2026-12-14, zaiyh's pick "STRONG ON CHARACTER"): a strong fill 5 studs in front of the subject,
   range 9, so faces read and the walls behind keep their mood. Never cut a set's ambient after its mood. Grade
   REC_GAIN=1.0 REC_GMID=1.0 (0.815/1.206 halved the mids: every Studio brightening was capped, the old loop).
+- Story objects (Back Row 2026-12-15, zaiyh: "why didn't you make the model for a shoe?"): any object a line names (shoe,
+  glue, phone, knife) is a real detailed model (catalog mesh scaled to the R6, or a Blender library prop), never boxes
+  and cylinders; a test still of its silhouette before recording. Cast: 3D shoes on every character. (lessons 2026-12-15)

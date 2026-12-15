@@ -1215,22 +1215,78 @@ add("s19 high-five", "class", function(t, u, d, T)
   if after > 0 then laugh(a, t); laugh(b, t + 0.3) end
   return move(V(15998.8, 4.7, 7.4), V(15999.1, 4.6, 8.4), V(15999.3, 4.4, 15.4), V(15999.3, 4.4, 15.4), u, T), 50, 7.6
 end, { RyoA = "happy", RyoB = "happy" })
--- s20 GENKAN: Ryo squeezes glue into MC's slippers in his shoe locker
+-- MC's shoe: the 3D sneaker kept in ServerStorage.BR_Shoe (Creator Store 119368418319091, scaled 1.55 to an R6 leg;
+-- pivot = sole bottom under the ankle opening, toe toward -Z). zaiyh V3: my box-built slipper "doesn't look like a shoe": use a real shoe model.
+local GOO = Color3.fromRGB(246, 243, 226)
+local SHOE_TOP = 0.64   -- height of the shoe's opening above the sole
+local function uwabaki(name)
+  return pr(name, function() return SS.BR_Shoe:Clone() end)
+end
+-- glossy white glue blobs; shape and place each one per frame
+local function goo(name, n)
+  return pr(name, function()
+    local m = Instance.new("Model")
+    for i = 1, n do   -- a block with a sphere mesh stretches into an ellipsoid (a Ball part stays round)
+      local p = mk(m, "B" .. i, V(0.2, 0.2, 0.2), CFrame.new(), GOO, Enum.Material.SmoothPlastic); p.Reflectance = 0.28
+      local sm = Instance.new("SpecialMesh"); sm.MeshType = Enum.MeshType.Sphere; sm.Parent = p end
+    m.WorldPivot = CFrame.new(); return m
+  end)
+end
+-- glue tube: white body, red label band, orange nozzle; pivot at the nozzle tip, body up +Y
+local function glueTube()
+  return pr("GlueTube", function()
+    local m = Instance.new("Model")
+    mk(m, "Body", V(0.62, 0.26, 0.26), CFrame.new(0, 0.5, 0) * CFrame.Angles(0, 0, rad(90)), Color3.fromRGB(240, 240, 236), nil, Enum.PartType.Cylinder)
+    mk(m, "Label", V(0.3, 0.27, 0.27), CFrame.new(0, 0.52, 0) * CFrame.Angles(0, 0, rad(90)), Color3.fromRGB(200, 40, 40), nil, Enum.PartType.Cylinder)
+    mk(m, "Crimp", V(0.05, 0.3, 0.06), CFrame.new(0, 0.83, 0), Color3.fromRGB(220, 220, 214))
+    mk(m, "Nozzle", V(0.2, 0.1, 0.1), CFrame.new(0, 0.1, 0) * CFrame.Angles(0, 0, rad(90)), Color3.fromRGB(240, 150, 30), nil, Enum.PartType.Cylinder)
+    m.WorldPivot = CFrame.new(); return m
+  end)
+end
+
+-- s20 GENKAN: Ryo, smug, squeezes a stream of glue into MC's slipper in front of his locker
 add("s20 glue in the slippers", "genkan", function(t, u, d, T)
-  local r = rig("Ryo"); put(r, 15998.3, 54.6, 15999.7, 54.6); clip(r, "breathing_idle", t)
-  local sq = math.sin(t * 7); arm(r, "R", 86 + 4 * sq, 6); arm(r, "L", 60, -10); head(r, -16, 12); bend(r, 8)
-  local g = pr("Glue", function() local p = mk(P, "Glue", V(0.5, 0.22, 0.22), CFrame.new(), Color3.fromRGB(236, 236, 228), nil, Enum.PartType.Cylinder); return p end)
-  hold(r, g, "R", CFrame.Angles(0, 0, rad(-60)))
-  return move(V(15998.2, -6.8, 45.2), V(15998.3, -7.0, 46.6), V(15998.7, -7.7, 54.6), V(15998.7, -7.8, 54.6), u, T), 46, 8.6
+  local r = rig("Ryo"); put(r, 15998.4, 54.6, 15997.2, 47.0); clip(r, "breathing_idle", t)
+  arm(r, "L", 58, -22); arm(r, "R", 84, 24); head(r, -14, 8); bend(r, 10)
+  local lh = limbCF(r, "Left Arm") * CFrame.new(0, -1.05, 0)
+  local rh = limbCF(r, "Right Arm") * CFrame.new(0, -1.05, 0)
+  local yaw = CFrame.lookAt(V(0, 0, 0), V(-1.2, 0, -7.6))
+  local sp = (lh.Position + rh.Position) / 2
+  local slCF = CFrame.new(sp.X, lh.Position.Y - 0.75, sp.Z) * yaw.Rotation * CFrame.Angles(0, rad(70), 0)
+  local sl = uwabaki("Uwabaki"); sl:PivotTo(slCF)
+  local tip = slCF * CFrame.new(0.0, SHOE_TOP + 0.45 + 0.03 * math.sin(t * 8), 0.0)
+  local tb = glueTube(); tb:PivotTo(CFrame.new(tip.Position) * yaw.Rotation * CFrame.Angles(0, 0, rad(-12)))
+  local k = ease(clamp(u / 0.85))
+  local st = pr("GlueStream", function() local p = mk(P, "GlueStream", V(0.6, 0.06, 0.06), CFrame.new(), GOO, nil, Enum.PartType.Cylinder); p.Reflectance = 0.28; return p end)
+  local top, bot = tip.Position, (slCF * CFrame.new(0.0, SHOE_TOP - 0.06 + 0.06 * k, 0.0)).Position
+  st.Size = V((top - bot).Magnitude, 0.06, 0.06); st.CFrame = CFrame.lookAt((top + bot) / 2, bot) * CFrame.Angles(0, rad(90), 0)
+  local g = goo("GlueBlobs20", 7)
+  for i = 1, 7 do local b = g["B" .. i]; local a = i * 2.4; local s = (0.12 + 0.22 * k) * (0.7 + 0.3 * math.sin(i * 3.1))
+    b.Size = V(s * 1.6, s * 0.5, s * 1.6); b.CFrame = slCF * CFrame.new(math.cos(a) * 0.2 * k, SHOE_TOP - 0.06 + 0.05 * k, math.sin(a) * 0.2 * k) end
+  g.WorldPivot = slCF   -- parts were placed one by one: keep the pivot with them so park() moves them away
+  return move(V(15997.3, -7.05, 50.7), V(15997.32, -7.1, 51.0), V(15998.3, -8.0, 54.3), V(15998.3, -8.0, 54.3), u, T), 56, 3.9
 end, { Ryo = "happy" })
--- s21 insert: his foot sinks into the slipper, glue oozes
+-- s21 insert: his foot sinks into the slipper, thick glue squeezes up round it and drips over the sides
 add("s21 foot in the glue", "genkan", function(t, u, d, T)
-  local r = rig("MC"); put(r, 15998.1, 50.9, 15998.1, 40, { dy = -0.08 * ease(u) }); clip(r, "breathing_idle", t)
-  local sl = pr("Slipper", function() return mk(P, "Slipper", V(0.9, 0.3, 1.5), CFrame.new(), Color3.fromRGB(70, 120, 200)) end)
-  sl.CFrame = CFrame.new(15998.55, -11.35, 50.7)
-  local ooze = pr("Glue", function() return mk(P, "Glue", V(1, 0.1, 1), CFrame.new(), Color3.fromRGB(250, 246, 226), Enum.Material.SmoothPlastic) end); ooze.Reflectance = 0.12
-  local k = ease(clamp(u / 0.8)); ooze.Size = V(1.3 + 0.7 * k, 0.12, 1.9 + 0.7 * k); ooze.CFrame = CFrame.new(15998.55, -11.44, 50.7); ooze.Transparency = 0
-  return move(V(15997.45, -9.1, 48.2), V(15997.6, -9.5, 48.7), V(15998.55, -11.3, 50.9), V(15998.55, -11.35, 50.9), u, T), 52, 3.2
+  local k = ease(clamp(u / 0.8))
+  local r = rig("MC"); put(r, 15998.1, 50.9, 15998.1, 40, { dy = -0.1 * k }); clip(r, "breathing_idle", t)
+  local base = CFrame.new(15998.6, -11.5, 50.85)
+  uwabaki("Uwabaki"):PivotTo(base)
+  local g = goo("GlueBlobs21", 16)
+  for i = 1, 16 do local b = g["B" .. i]; local a = (i / 16) * math.pi * 2 + 0.3
+    local s = (0.12 + 0.26 * k) * (0.8 + 0.2 * math.sin(i * 2.7))   -- overlapping flat beads merge into one glue rim
+    local rx, rz = 0.5 + 0.05 * k, 0.5 + 0.06 * k
+    b.Size = V(s * 2.2, s * 0.6, s * 2.2); b.CFrame = base * CFrame.new(math.cos(a) * rx, SHOE_TOP + 0.02 + 0.06 * k + 0.02 * math.sin(i * 1.7), math.sin(a) * rz) * CFrame.Angles(0, -a, 0) end
+  g.WorldPivot = base
+  for i = 1, 3 do   -- drips sliding down the canvas
+    local dr = pr("GlueDrip" .. i, function() local p = mk(P, "GlueDrip" .. i, V(0.08, 0.3, 0.08), CFrame.new(), GOO); p.Reflectance = 0.28; return p end)
+    local len = 0.05 + 0.32 * ease(clamp((u - 0.15 * i) / 0.6))
+    local x = ({ -0.53, -0.53, 0.53 })[i]; local z = ({ -0.15, 0.25, 0.05 })[i]
+    dr.Size = V(0.08, len, 0.09); dr.CFrame = base * CFrame.new(x, SHOE_TOP - len / 2, z)
+    local tipb = pr("GlueDripTip" .. i, function() local p = mk(P, "GlueDripTip" .. i, V(0.13, 0.13, 0.13), CFrame.new(), GOO, nil, Enum.PartType.Ball); p.Reflectance = 0.28; return p end)
+    tipb.CFrame = base * CFrame.new(x, SHOE_TOP - len, z)
+  end
+  return move(V(15997.45, -9.1, 48.2), V(15997.6, -9.5, 48.7), V(15998.6, -11.2, 50.85), V(15998.6, -11.25, 50.85), u, T), 52, 3.2
 end)
 -- s22 Ryo rips a worksheet in half over MC's desk
 add("s22 homework ripped", "class", function(t, u, d, T)
@@ -1400,9 +1456,9 @@ local function bento(name, r, side)
   return b
 end
 local function slipper(cf)
-  local sl = pr("Slipper", function() return mk(P, "Slipper", V(0.9, 0.3, 1.5), CFrame.new(), Color3.fromRGB(70, 120, 200)) end); sl.CFrame = cf
-  local gl = pr("GlueSmear", function() return mk(P, "GlueSmear", V(0.6, 0.04, 0.9), CFrame.new(), Color3.fromRGB(240, 240, 232), Enum.Material.Glass) end)
-  gl.CFrame = cf * CFrame.new(0, 0.16, 0.1); return sl, gl
+  local sl = uwabaki("Uwabaki"); sl:PivotTo(cf * CFrame.new(0, -0.15, 0))
+  local gl = pr("GlueSmear2", function() local p = mk(P, "GlueSmear2", V(0.7, 0.05, 0.95), CFrame.new(), GOO); p.Reflectance = 0.28; return p end)
+  gl.CFrame = cf * CFrame.new(0, 0.0, 0.1); return sl, gl
 end
 local function ruler(r, side)
   local ru = pr("Ruler", function() return mk(P, "Ruler", V(0.12, 0.03, 1.4), CFrame.new(), Color3.fromRGB(190, 220, 240), Enum.Material.Glass) end)

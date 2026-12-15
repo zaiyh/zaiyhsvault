@@ -50,7 +50,7 @@ move: push (default), pull, travel, jump kN, ots, still, whip. fb = flashback (d
 | s16 | Until Hana. | 0.96 | M | chest | Hana | at the front door, smiling, sun behind, pink tie on wrist | push | door frame | 052 | Hana happy |
 | s17 | The bullies were Ryo | 0.87 | W | low | bullies | back corner: three delinquents sprawled on desks, feet up; Ryo cracks his knuckles, grins | push | chair | 044 | Ryo + friends happy (smug) |
 | s19 | and his two friends. | 1.09 | F | chest | 2 friends | high-five, laughing | push | desk | 029 | Ryo + friends happy (smug) |
-| s20 | They filled my shoes | 0.83 | F | low 3/4 | Ryo, friends | GENKAN: Ryo squeezes glue into MC's slippers in his shoe locker | push | locker door | 029 | Ryo + friends happy (smug) |
+| s20 | They filled my shoes | 0.83 | M | low 3/4 | Ryo, friends | GENKAN: Ryo squeezes glue into MC's slipper (tube, stream; M so the glue reads, zaiyh 2026-12-15) | push | locker door | 029 | Ryo + friends happy (smug) |
 | s21 | with glue. | 0.79 | I | floor | MC's foot | foot sinks into the slipper, glue oozes (goo_squelch) | push | - | 004 | - |
 | s22 | They ripped up my homework | 0.98 | F | chest | Ryo | rips a worksheet in half over MC's desk | push | MC's shoulder | 029 | Ryo + friends happy (smug) |
 | s23 | and threw it in the air | 0.88 | F | low | friends | fling handfuls of paper up (papers_throw) | whip | desk | 033 | Ryo + friends happy (smug) |

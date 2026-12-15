@@ -5,6 +5,16 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Back Row V3: the glue-in-the-shoe shots (zaiyh: "if that looks like a shoe. And if it didn't, why didn't you make the model for a shoe?")
+- What I did: s21's "slipper" was a blue box; s20 hid the glue behind Ryo's back and MC's slippers sat inside the solid
+  locker block. My first fix built a slipper from boxes + cylinders in code: it read as a cake.
+- Rule: a story object the line names (shoe, glue, phone, knife) is a REAL model (catalog mesh with detail, scaled to
+  the R6), never primitives; check its silhouette in a test still before showing anyone. The object and the action on
+  it must be in view and facing the lens in the shot that names it.
+- Fix: ServerStorage.BR_Shoe (Creator Store 119368418319091 at 1.55x), glue tube + stream in s20, ellipsoid glue
+  beads (SpecialMesh sphere; Ball parts stay round) in s21. Props placed part by part need their WorldPivot moved too,
+  or park() leaves them in later shots.
+
 ## 2026-12-15 Back Row V3: models "have 0 detail", shoes first (zaiyh: "I like it but the models like the shoes and other models have 0 detail to them")
 - What I did: every student wears one classic shirt+pants picture (105502918876731 / 123719032544220); feet are the
   pants picture's dark ends, no 3D shoes; the teacher wears the plain flat suit I swapped in. look_check detail 0.85x PASSED: it averages the whole frame, so flat clothes slipped by.

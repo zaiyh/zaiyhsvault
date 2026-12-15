@@ -168,3 +168,7 @@ Decisions (zaiyh, 2026-12-14):
 - zaiyh watched V3 (private artifact link) : "I like it but the models like the shoes and other models have 0 detail".
   3D shoe test (red sneaker 8924757886, welded to each leg, before/after in renders/back-row) worked; fixing needs a
   full re-record (~2.5 h), so he approved V3 as is. Shoes removed again in the place (not saved). Lesson in lessons.md.
+- ~12:00 zaiyh meant the glue-in-the-shoe shots ("if that looks like a shoe ... why didn't you make the model for a shoe?").
+  s20 restaged (Ryo faces the lens, glue tube + stream into the shoe, M in shots.md), s21 glue beads ooze round MC's
+  ankle; shoe = ServerStorage.BR_Shoe (catalog 119368418319091 at 1.55x, place saved v660); s35-s38 use it too.
+  Re-recorded 200 frames; checks unchanged (motion 71%, s103 page flip, sharpness 1.25x). Phone link updated.
