@@ -1,4 +1,4 @@
-# Never Catch The Princess 👑 : shot plan v0 (paper, 2026-12-14, in progress)
+# Never Catch The Princess 👑 : shot plan v1 (paper, 2026-12-15, for plan_yes)
 
 Script approved ("That is the final script."). Voice: Adam - Dominant, Firm (v4), locked C2 pitch. Seconds come from
 words.json by plan_count once the voice is aligned. Camera: library/camera/OSCam.lua. Actions: library/actions/R6Actions.lua.
@@ -83,7 +83,7 @@ roll capped at 1.5, `still = true` on ~1 in 6 shots, OTS at fov 38, people in `a
 | s20 | His daughter, Princess Vera, | 1.35 | F | chest, 3/4 | Vera | walks down the dais steps in her gown past the kneeling knights | track | kneeling knight | 087 | Vera happy | travel: OSCam travel, aim 4.1 |
 | s21 | came straight to me. | 1.07 | F | chest, two-shot | Vera, Theo | stops in front of Theo, smiles; he looks away, shy | push | Spear hero's arm | 010 | Vera happy, Theo shy | full: OSCam.push size "full", aim 4.45, push 0.12 |
 | s22 | She fixed my torn sleeve. | 1.43 | M | chest, two-shot | Vera, Theo | GUESTROOM: Vera sews the tear in his hoodie sleeve, he watches her (clue 3) | push | sewing basket | 056 | Vera happy, Theo shy | waist: OSCam.push size "waist", aim 4.3, push 0.18 |
-| s23 | She brought me soup. | 0.93 | F | table height | Vera, Theo | sets a steaming bowl on the table in front of him | push | table edge + bread | 102 | Vera happy, Theo shy | full: OSCam.push size "full", aim 4.45, push 0.12 |
+| s23 | She brought me soup. | 0.93 | I | table height | Vera's hands | her hands set a steaming bowl down on the table (the soup he remembers in s63) | push | table edge + bread | 013 | - | insert: CFrame subject, aim 4.5, push 0.09 (check by eye) |
 | s24 | She laughed at my bad jokes. | 1.61 | M | chest, two-shot | Vera, Theo | Vera laughs, hand to mouth; Theo grins | push | bowl | 010 | Vera laughing, Theo happy | waist: OSCam.push size "waist", aim 4.3, push 0.18 |
 | s25 | Honestly, nobody had been that nice to me in years. | 2.7 | C | eye level, slightly low | Theo | close: soft smile, wet eyes (hold) | push | - | 014 | Theo happy-sad | close: OSCam.push size "close", aim 4.3, dist 5, push 0.35 |
 | s26 | On the third night, she showed me the castle. | 2.09 | W | hip, tracking | Vera, Theo | STAIRS hall at dusk: they walk past portraits, Vera points | pull | pillar | 119 | Vera happy, Theo happy | wide: OSCam.wide / push size "wide", aim 5.0 (3.35 in a room), push 0.05 (as pull) |
