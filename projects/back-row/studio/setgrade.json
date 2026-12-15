@@ -96,5 +96,33 @@
   "GWARM": 0.075,
   "GSAT": 0.25,
   "GSOFT": 0.3
+ },
+ "classfb": {
+  "GRAIN": 0.0018,
+  "SHARP": 0.75,
+  "GAIN": 0.91,
+  "COOL": 0.0,
+  "LIFT": 0.412,
+  "BP": 0.048,
+  "GAMMA": 0.058,
+  "GBP": 0.1,
+  "GMID": 1.187,
+  "GWARM": 0.02,
+  "GSAT": -0.4,
+  "GSOFT": 0.0
+ },
+ "stairsfb": {
+  "GRAIN": 0.001,
+  "SHARP": 0.35,
+  "GAIN": 0.9,
+  "COOL": 0.14,
+  "LIFT": 0.2,
+  "BP": 0.028,
+  "GAMMA": 0.0,
+  "GBP": 0.057,
+  "GMID": 1.154,
+  "GWARM": 0.02,
+  "GSAT": -0.4,
+  "GSOFT": 0.0
  }
 }

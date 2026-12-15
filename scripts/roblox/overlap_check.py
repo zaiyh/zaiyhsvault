@@ -99,7 +99,10 @@ def main():
     rows = []
     for f in range(a.f0, total, 150):
         txt = s.luau(SCAN % (f, min(f + 149, total - 1), a.step))
-        rows += [l.split("|") for l in txt.splitlines() if l.strip()]
+        new = [l.split("|") for l in txt.splitlines() if l.strip()]
+        bad = [r for r in new if len(r) < 5]
+        if bad: sys.exit(f"overlap_check: Studio returned a non-row for frames {f}-{f + 149}: {len(bad)} bad of {len(new)}: {txt[:400]!r}")
+        rows += new
     s.close()
     # one line per (shot, actor, what it is inside), worst first: in view and near
     agg = {}

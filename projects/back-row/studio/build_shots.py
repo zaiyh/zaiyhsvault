@@ -78,6 +78,8 @@ base = base[:a] + '''local SETS = {
   genkan = { mood = "genkan", y0 = -2, fill = 0.5 },
   stairs = { mood = "stairs", y0 = -1.5, fill = 0.5 },
   stairsset = { mood = "stairsset", y0 = -1.5, fill = 0.5 },
+  classfb = { mood = "classfb", floor = 0, fill = 0.5 },
+  stairsfb = { mood = "stairsfb", y0 = -1.5, fill = 0.5 },
   yard = { mood = "yard", floor = -12, fill = 0.5 },
   yarddusk = { mood = "yarddusk", floor = -12, fill = 0.6 },
 }
