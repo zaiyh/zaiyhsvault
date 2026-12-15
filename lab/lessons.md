@@ -11,6 +11,7 @@ explained the princess's motive (the king "only has gold for three"). What he wa
 on screen (the summoning) without jumping ahead to where it ends, and the villain's WHY left unsolved so viewers argue
 in the comments. Rule: the hook is the cost/shock of what's on screen at frame 0, never "X days later" spoiling the
 ending; if zaiyh wants comment engagement, prove the twist (she did it on purpose) but leave the motive open.
+His fix: "I got summoned to this world as a hero. Or so I thought." (the doubt, not the destination).
 Check: in the questions round, ask "explain the villain's motive, or leave it open for comments?"; read line 1 against
 the frame-0 shot: does it jump ahead in time?
 
