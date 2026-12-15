@@ -14,7 +14,12 @@ Started 2026-12-14 20:20. Back Row stays live in Studio: nothing here touches St
 - 4 heroes summoned; the shield hero is the main one; timid, caring, kind; princess fakes an assault; jail; open space.
 
 ## Status
-- Script draft sent (298 words = 1:27); waiting on script_yes. Answers to the 15 setup questions: my suggestions stand unless he changes them.
+- script_yes 2026-12-14 (309 words). The 15 setup answers: my suggestions stand (he changed: hook line, throne room, motive open, stakes).
+- Voice: ElevenLabs Adam - Dominant, Firm (premade pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, flow nYWs2cOWLGuCjc90eJTZ.
+  raw 115.1 s / 161 wpm / 129.7 Hz, 309/309 words aligned. VOICE_PITCH_ST=3.5 (locked C2) +
+  `slow_section.py raw words_v1.json narration.wav words.json 224 246 1.2 0.35 0.85 0.6` (reveal "That's when I got it."
+  .. "I still don't know why." at 170 wpm) + 0.8 s breath before "Yes." + 1.5 s silent tail.
+  Result 206 wpm, 92.8 s file, 160.0 Hz, voice_check no problems. audio/shield-summon/ (gitignored); words.json committed.
 
 ## Prep (no Studio needed)
 Sets (each a whole world, Old Souls lived-in):
@@ -26,3 +31,4 @@ Cast: Theo (modern hoodie, round shield with a gem), Princess Vera (red hair, go
 Sword / Spear / Bow heroes, guards, townsfolk. Anime faces that act (sad, worried, shocked, angry).
 Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
 - Save-the-world stakes (zaiyh 2026-12-14): the king says why they're summoned (monsters, only they can save the world); every knight kneels.
+- Background stakes (zaiyh at script_yes): show the danger behind the throne room too, e.g. tall windows with burning villages / smoke on the horizon.
