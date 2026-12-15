@@ -43,5 +43,9 @@ Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
 
 ## Sets (2026-12-15 15:40, zaiyh "I need to see the rest of them")
 Built from parts like the throne hall (SetKit gatehouse/stalls are toy-plain, below the bar). Shared helpers in
-library/sets/_lib/helpers.luau, run with scripts/roblox/run_set.py. Origins: GATE 21000, STREET 22000, GUESTROOM 23000,
+library/sets/_lib/helpers.luau, run with scripts/roblox/run_set.py. Origins: GATE 26000 (21000 has an old Ground part at y -60), STREET 22000, GUESTROOM 23000,
 STAIRS 24000, CELL+VOID 25000 (x), floor y 0 unless noted.
+- All 6 sets built 2026-12-15; moods in SSMoods.lua: throne/thronecold, street, guestroom/guestnight, stairs/stairsfb,
+  gate, cell/cellvoid. Wall open = hide every part in SetCellVoid.CellTheo.Crack.Plug (Transparency 1) and turn on
+  Plug.Leak.LeakLight for the first crack glow. Puddles and fruit splats were tried at the gate and cut (they read as
+  coins/confetti); the fruit-throw shot adds its own mess.
