@@ -5,5 +5,12 @@
   "at": "2026-12-14 20:22:00",
   "target": "",
   "summary": "tech_check: 31 shots, 30 actors, 44 images (31 warned), 0 faults"
+ },
+ "look_check": {
+  "result": "FAIL",
+  "unix": 1797299004.9286246,
+  "at": "2026-12-14 20:43:24",
+  "target": "out/back-row/b2rec",
+  "summary": "blown 0.00%"
  }
 }

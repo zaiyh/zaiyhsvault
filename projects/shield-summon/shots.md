@@ -94,5 +94,5 @@ her motive left open; last word his "Yes." with angry, determined eyes.
 | s63 | I thought about her soup. | 1.39 | M | chest | Theo | eyes down, remembering; soup steam faintly over the shot | push | bread | 013 | Theo sad |
 | s64 | Her laugh. | 0.65 | C | chest | Vera | flash: Vera laughing | push | - | 014 | Vera laughing |
 | s65 | Her scream. | 0.69 | C | chest | Vera | flash: Vera screaming | push | - | 014 | Vera screaming |
-| s66 | I picked up my shield. | 2.05 | F | low, looking up | Theo | stands, grips the shield, the cracked gem blazes | push | rubble | 029 | Theo angry |
+| s66 | I picked up my shield. | 2.06 | F | low, looking up | Theo | stands, grips the shield, the cracked gem blazes | push | rubble | 029 | Theo angry |
 | s67 | "Yes." | 1.12 | C | eye level | Theo | close: angry, determined eyes, gem light on his face (hold to the end) | push | - | 136 | Theo angry-determined, talking |
