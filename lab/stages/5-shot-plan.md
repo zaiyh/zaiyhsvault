@@ -42,6 +42,8 @@ One row per shot:
 ## Count it on paper (fix the mix here, not after recording)
 - [ ] Median shot <= 1.3 s, none over 3 s
 - [ ] An action in every shot
+- [ ] Every camera moves: seated talk and inserts get a slow push-in (Back Row 2026-12-15: 70 still shots left motion at
+      52% of Old Souls; a push of 10% of the focus distance, push only, no turn, lifted it to 72%; a turn cropped faces) (lessons 2026-12-15)
 - [ ] Mix ~25 wide / 30 full / 20 waist / 15 insert / 10 close-up; close-ups only on the 3-5 peak lines, eyes-to-chin, head whole
 - [ ] <= 2 POV shots; a POV frames a FACE, never a ring of wall
 - [ ] No setup used more than 2 shots in a row

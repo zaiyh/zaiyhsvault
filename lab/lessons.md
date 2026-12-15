@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Back Row: still cameras left motion at 52% of Old Souls (caught by video_check on the final recording)
+- What I did: 70 of 105 shots had a locked camera on seated actors; the full DSR recording measured motion 2.85 (52% of OS).
+- What zaiyh chose ("B"): a slow push-in on the still shots rather than re-staging them.
+- Rule: plan a camera move for every shot (stage 5). Push only (`cf * CFrame.new(0,0,-focus*0.10*u)`); a yaw/pitch drift
+  cropped faces in s44. Re-run overlap_check after adding pushes: two pushes put the lens in an arm or a leg (s38, s63).
+- Check: video_check motion >= 70% (now 72%).
+
 ## 2026-12-14 Back Row: block recordings before the storyboard (my slip, caught by the gate)
 - What I did: after V1 I built s13-s56 and recorded them block by block at full size with `--frames $(seq ...)`
   (22 s, then a 47 s run that I stopped). Stage 7 says no recording over 15 s before storyboard_sent + reviewer_run.

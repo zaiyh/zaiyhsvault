@@ -154,3 +154,7 @@ Decisions (zaiyh, 2026-12-14):
   push-in on 70 near-static shots (DRIFT table in Shots.lua, push only, cap 0.10, s44 0.05; s38/s63 left out by
   overlap_check; V1 shots s1-s11 untouched). Re-recording 2540 frames.
 - look_check: sharpness 1.25x OS FAIL (look gap already accepted), detail 0.86x PASS.
+- 08:33 pushed shots re-recorded (2540 frames, 1.88 s/frame). video_check: frozen 0.1%, motion 3.97 = 72% of OS PASS,
+  2 pops left in s103 (3467-3468): the notebook page flipping over, a real action, kept. look_check: sharpness 1.25x
+  FAIL (accepted gap), detail 0.85x PASS. 1-fps sheet of the final watched: no black/milky frames, nothing broken.
+- Final: Remotion BlenderFinal -> renders/back-row/Back Row V3 final.mp4 + HEVC phone copy.
