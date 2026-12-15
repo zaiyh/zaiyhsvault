@@ -5,6 +5,11 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Shield Summon hair: "Fix the hair on the bow hero" / "Fix the princess hairstyle"
+- What I did: bow hero wore a bangs-only accessory; Vera's main hair failed to load (LoadAsset warning missed), leaving her bald under a side tuft. I only ever looked from the front.
+- Rule: every cast member is checked close from the back and side before stills go out; hair must cover the whole head.
+- Check: back + side close-up per character in the cast step (stage 4 checklist).
+
 ## 2026-12-15 Shield Summon weapons: "Those models aren't detailed enough"
 - What I did: built the shield, sword, spear, bow and quiver from parts in code (91 parts total). Up close they read as
   blocks: flat planks, box blade, stick bow. The same mistake as Back Row's box shoe, made again a day later.

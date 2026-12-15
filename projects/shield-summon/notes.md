@@ -49,3 +49,6 @@ STAIRS 24000, CELL+VOID 25000 (x), floor y 0 unless noted.
   gate, cell/cellvoid. Wall open = hide every part in SetCellVoid.CellTheo.Crack.Plug (Transparency 1) and turn on
   Plug.Leak.LeakLight for the first crack glow. Puddles and fruit splats were tried at the gate and cut (they read as
   coins/confetti); the fruit-throw shot adds its own mess.
+
+## Look gate (2026-12-15 17:20)
+zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_check/look_check still FAIL on detail/sharpness (sets busier than Old Souls), darkness from costumes in throne/guestroom, and cell/void dark on purpose. Grades in studio/setgrade.json; street ungraded.

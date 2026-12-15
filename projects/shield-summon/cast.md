@@ -5,7 +5,7 @@ layered clothing). Bodies: everyone on Light's body (Back Row rule). Faces: anim
 | who | hair / head | hat | shirt (classic) | notes |
 |---|---|---|---|---|
 | Theo (shield hero) | messy black 15474881355 | - | grey hoodie 11787932121 | jeans pants TBD; hoodie sleeve torn at the elbow (clue 3); round wooden shield, green gem |
-| Princess Vera | long red 77905273046950 | tiara 16893508059 | red/black royal dress 119112521732920 | sleeve ripped later (swap texture or torn-sleeve decal) |
+| Princess Vera | red half-up wavy with bangs 112676134239992 (77905273046950 never loaded) | tiara 16893508059 | red/black royal dress 119112521732920 | sleeve ripped later (swap texture or torn-sleeve decal) |
 | King | white beard 118404329146629 | red crown 118122602262348 | red royal robe 1586347940 | |
 | Sword hero | (catalog hair TBD) | - | plate armour 14380567615 | sword |
 | Spear hero | (TBD) | - | dark armour 99443638495865 | spear |

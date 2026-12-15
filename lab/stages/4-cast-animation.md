@@ -39,6 +39,7 @@ Checked by zaiyh in the V1 clip (stage 6).
 - [ ] Every actor has an action; no A-pose
 - [ ] Mouths move inside faces; faces match the beat
 - [ ] Sitting, feet, held props correct
+- [ ] Every cast member seen from the back and side at close range: hair covers the whole head (Shield Summon 2026-12-15: bow hero wore bangs only; Vera's main hair never loaded, bald under a tuft). A failed LoadAsset only warns, so check the hair accessory is actually there
 - [ ] Held/named props are detailed catalog meshes, never part-built (Shield Summon 2026-12-15: "Those models aren't detailed enough"); a close still of each beside an Old Souls close-up; held props face the lens (a shield side-on reads as a plank)
 
 ## From past videos (lessons.md line refs)
