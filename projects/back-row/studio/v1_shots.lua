@@ -12,7 +12,9 @@ local function LIN(x) return 0.5 * ease(x) + 0.5 * clamp(x) end
 local function move(p0, p1, l0, l1, u, T) return handheld(dolly(p0, p1, l0, l1, u, LIN), T, 1.0) end
 local SL = workspace.SetClass.Doors.BackDoor.Slide
 local SL0 = SL:GetAttribute("CF0") or SL:GetPivot(); SL:SetAttribute("CF0", SL0)
-local function door(k) SL:PivotTo(SL0 * CFrame.new(0, 0, 0) + V(0, 0, 3.6 * k)) end   -- 0 shut .. 1 open (+Z)
+local FS = workspace.SetClass.Doors.FrontDoor.Slide
+function frontDoor(k) FS:PivotTo(FS:GetPivot() + V(0, 0, (-13 - 3.6 * k) - FS.Panel.Position.Z)) end   -- 0 shut (panel z -13) .. 1 open (-Z)
+local function door(k) SL:PivotTo(SL0 * CFrame.new(0, 0, 0) + V(0, 0, 3.6 * k)); frontDoor(0) end   -- 0 shut .. 1 open (+Z); the front door shuts unless a shot opens it after
 -- MC at his desk: seated (k 1) or standing beside it in the aisle (k 0)
 local function mcSeat(r, t, lean)
   local s = r:GetScale()   -- Light is a size up on the extras: his seat sits 0.4 further back so his knees clear the tray
