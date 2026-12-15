@@ -38,3 +38,4 @@ Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
   309/309 aligned. VOICE_PITCH_ST=3.5 + slow_section 224 246 1.2 0.35 1.0 0.6 (no stretch below 1.0; reveal reads 169 wpm
   on its own) + 1.0 s gap before "Yes." + 1.5 s tail. 203 wpm, 94.1 s, voice_check no problems. Take 1 kept as *_take1.
 - "Yes." re-voiced alone (zaiyh: take 2 "Yes" too enthusiastic; wants rage, hateful, angry): 3 takes [furious] [through gritted teeth] [low hateful voice], natural pitch, loudness matched, spliced 1 s after "shield.": narration_yesA/B/C.wav; ending clips sent. zaiyh picked C ("C works"): audio/shield-summon/narration.wav = take 2 + Yes C.
+- PARKED 2026-12-14 ~20:45 (zaiyh: "You need to wait till Back Row is finished"). Next when Back Row is done: stage 3 sets in Studio, throne room first; then cast, look gate, plan to zaiyh for plan_yes.
