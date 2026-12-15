@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
+import studio_rec
 from studio_rec import STUDIO, push, polish
 
 HOLD, SEG, WARM = 0.1, 60, 1.5   # hold per pose (0.1 proven exact on 174 frames incl. fast motion, 2026-12-12; was 0.2), poses per batch, settle after a cut
@@ -53,7 +54,7 @@ local function pose(i)                         -- unrolled: the viewport is port
   local info = S.frame(i); cam.CFrame = S.view.cf; cam.FieldOfView = S.view.vfov
   local sh = info:match("^%%d+ (%%S+)")
   local w, q = Q.loaded()                       -- c: every image, mesh and decal in view has loaded
-  local o = Q.sample(i, A, P); o.shot = sh; o.wait = w; o.queue = q; qa[#qa + 1] = HS:JSONEncode(o)
+  local o = Q.sample(i, A, P); o.shot = sh; o.set = info:match("set=(%%S+)"); o.wait = w; o.queue = q; qa[#qa + 1] = HS:JSONEncode(o)
   return sh
 end
 local shot = pose(%d); task.wait(%f); f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(0.5)
@@ -245,8 +246,18 @@ def extract(a, video, batches, t0):
     errs, got, busy = [], 0, []
     pool = ThreadPoolExecutor(6)   # polish is OpenCV, which lets threads run in parallel: one thread took 0.36 s a frame
 
+    # per-set grade (REC_SETGRADE, as studio_rec): set names come from qa.jsonl; the pool drains at each set change,
+    # since setgrade() swaps module globals that polish() reads
+    sets, cur = {}, [None]
+    for l in open(os.path.join(a.out, "qa.jsonl"), encoding="utf-8"):
+        o = json.loads(l)
+        if "i" in o and o.get("set"): sets[o["i"]] = o["set"]
+
     def save(i, fr):   # saved as found (at most 24 waiting): a whole video's frames in memory would need ~17 GB
         nonlocal got; got += 1
+        if sets.get(i) != cur[0]:
+            for f in busy: f.result()
+            busy.clear(); cur[0] = sets.get(i); studio_rec.setgrade("set=%s" % cur[0])
         busy.append(pool.submit(save1, i, fr))
         while len(busy) > 24: busy.pop(0).result()
 

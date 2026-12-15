@@ -134,3 +134,12 @@ Decisions (zaiyh, 2026-12-14):
   print shows in s32/s88 (cast choice: zaiyh's); yard window block s86-s93/s97 waits on zaiyh's sakura answer.
 - Checks after the fixes: overlap PASS (all 105), tech PASS, shot_mix PASS (W25 F31 M29 C4 I11).
 - Correction owed to zaiyh: s102 never had a doubled title; the storyboard tile next to it (s101) did.
+
+## 2026-12-15 04:10 zaiyh: "Do the fixes you have to do, then get finished."
+- Open choices taken by default (he did not pick): sakura yard shots keep the high angle (they pass overlap/shot_mix and
+  reviewer r3); look gap accepted as V1 was (black 14.7 vs 18, sharp 1.21x); teacher's printed shirt (asset
+  130294734271649, "...Is king" text) swapped for a plain suit with a red tie (template 10185005443, from catalog shirt
+  10185005450) in the place, saved v590. This also changes the teacher in V1 s10 (print gone, same black suit).
+- studio_vrec.py now applies the per-set grade (REC_SETGRADE) like studio_rec: set names come from qa.jsonl.
+- V2 draft: studio_vrec, all 3770 frames -> out/back-row/v2; mix = voice + Dreamcore bed (audio/back-row/v2_mix.wav), no
+  sfx yet (twist silence / notebook hum are for the final mix).
