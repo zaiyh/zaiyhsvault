@@ -1,0 +1,540 @@
+[
+{
+"type": "room_tone",
+"t": 0.0,
+"gain": -32,
+"dur": 6.93
+},
+{
+"type": "marker_write",
+"t": 0.15,
+"gain": -12,
+"dur": 0.95
+},
+{
+"type": "door_creak",
+"t": 1.2,
+"gain": -18
+},
+{
+"type": "footsteps_hall",
+"t": 1.6,
+"gain": -16,
+"dur": 0.53
+},
+{
+"type": "pop_soft",
+"t": 2.13,
+"gain": -14
+},
+{
+"type": "hit",
+"t": 4.25,
+"gain": -12
+},
+{
+"type": "classroom_chatter",
+"t": 6.93,
+"gain": -30,
+"dur": 12.24
+},
+{
+"type": "page_turn",
+"t": 8.4,
+"gain": -16
+},
+{
+"type": "hit",
+"t": 11.4,
+"gain": -20
+},
+{
+"type": "forest_birds",
+"t": 11.97,
+"gain": -30,
+"dur": 1.7
+},
+{
+"type": "pop_soft_in",
+"t": 14.9,
+"gain": -16
+},
+{
+"type": "whoosh_quick",
+"t": 15.3,
+"gain": -20
+},
+{
+"type": "pop_c",
+"t": 16.35,
+"gain": -14
+},
+{
+"type": "plastic_snap",
+"t": 17.6,
+"gain": -18
+},
+{
+"type": "splat",
+"t": 18.15,
+"gain": -20
+},
+{
+"type": "group_laugh_mock",
+"t": 18.25,
+"gain": -22
+},
+{
+"type": "school_hall",
+"t": 19.17,
+"gain": -34,
+"dur": 1.63
+},
+{
+"type": "metal_clatter",
+"t": 19.3,
+"gain": -20
+},
+{
+"type": "goo_squelch",
+"t": 19.75,
+"gain": -18
+},
+{
+"type": "goo_squelch",
+"t": 20.25,
+"gain": -12
+},
+{
+"type": "classroom_chatter",
+"t": 20.8,
+"gain": -30,
+"dur": 13.23
+},
+{
+"type": "paper_rip",
+"t": 21.0,
+"gain": -12
+},
+{
+"type": "whoosh_quick",
+"t": 21.77,
+"gain": -16
+},
+{
+"type": "papers_throw",
+"t": 21.9,
+"gain": -12
+},
+{
+"type": "whoosh_air",
+"t": 23.4,
+"gain": -12
+},
+{
+"type": "hit",
+"t": 24.0,
+"gain": -14
+},
+{
+"type": "metal_clatter",
+"t": 25.0,
+"gain": -12
+},
+{
+"type": "locker_slam",
+"t": 25.83,
+"gain": -6
+},
+{
+"type": "crowd_gasp",
+"t": 25.9,
+"gain": -22
+},
+{
+"type": "door_creak",
+"t": 26.5,
+"gain": -20
+},
+{
+"type": "book_thud",
+"t": 27.0,
+"gain": -14
+},
+{
+"type": "chalk_board",
+"t": 31.1,
+"gain": -10,
+"dur": 1.0
+},
+{
+"type": "footsteps_hall",
+"t": 32.1,
+"gain": -18,
+"dur": 0.73
+},
+{
+"type": "hit",
+"t": 33.4,
+"gain": -20
+},
+{
+"type": "school_hall",
+"t": 34.03,
+"gain": -34,
+"dur": 5.04
+},
+{
+"type": "goo_squelch",
+"t": 34.3,
+"gain": -16
+},
+{
+"type": "goo_squelch",
+"t": 35.4,
+"gain": -18
+},
+{
+"type": "goo_squelch",
+"t": 36.1,
+"gain": -20
+},
+{
+"type": "hit",
+"t": 38.5,
+"gain": -20
+},
+{
+"type": "classroom_chatter",
+"t": 39.07,
+"gain": -30,
+"dur": 3.86
+},
+{
+"type": "door_creak",
+"t": 39.2,
+"gain": -18
+},
+{
+"type": "footsteps_hall",
+"t": 39.8,
+"gain": -18,
+"dur": 0.8
+},
+{
+"type": "hit",
+"t": 40.75,
+"gain": -20
+},
+{
+"type": "footsteps_hall",
+"t": 40.85,
+"gain": -16,
+"dur": 0.78
+},
+{
+"type": "pop_soft_in",
+"t": 42.0,
+"gain": -18
+},
+{
+"type": "room_tone",
+"t": 42.93,
+"gain": -32,
+"dur": 16.57
+},
+{
+"type": "school_hall",
+"t": 42.93,
+"gain": -38,
+"dur": 6.1
+},
+{
+"type": "click",
+"t": 43.9,
+"gain": -16
+},
+{
+"type": "chomp",
+"t": 44.6,
+"gain": -18
+},
+{
+"type": "click",
+"t": 45.9,
+"gain": -14
+},
+{
+"type": "kids_laugh",
+"t": 46.7,
+"gain": -24
+},
+{
+"type": "wind_soft",
+"t": 48.17,
+"gain": -36,
+"dur": 11.33
+},
+{
+"type": "page_turn",
+"t": 52.85,
+"gain": -18
+},
+{
+"type": "page_turn",
+"t": 53.75,
+"gain": -22
+},
+{
+"type": "whoosh_quick",
+"t": 54.8,
+"gain": -20
+},
+{
+"type": "hit",
+"t": 55.2,
+"gain": -22
+},
+{
+"type": "classroom_chatter",
+"t": 59.5,
+"gain": -27,
+"dur": 13.2
+},
+{
+"type": "door_creak",
+"t": 60.7,
+"gain": -16
+},
+{
+"type": "camera_shutter",
+"t": 62.0,
+"gain": -16
+},
+{
+"type": "camera_shutter",
+"t": 62.6,
+"gain": -18
+},
+{
+"type": "hit",
+"t": 62.9,
+"gain": -16
+},
+{
+"type": "page_turn",
+"t": 64.4,
+"gain": -16
+},
+{
+"type": "page_turn",
+"t": 65.35,
+"gain": -20
+},
+{
+"type": "crowd_laugh",
+"t": 66.9,
+"gain": -18
+},
+{
+"type": "crowd_laugh",
+"t": 69.67,
+"gain": -2,
+"dur": 2.93
+},
+{
+"type": "group_laugh_mock",
+"t": 69.9,
+"gain": -16
+},
+{
+"type": "bed",
+"t": 72.7,
+"level": -99,
+"fade": 0.25
+},
+{
+"type": "room_tone",
+"t": 78.6,
+"gain": -34,
+"dur": 4.83
+},
+{
+"type": "bed",
+"t": 78.6,
+"level": 0,
+"fade": 1.5
+},
+{
+"type": "door_creak",
+"t": 78.7,
+"gain": -22
+},
+{
+"type": "footsteps_hall",
+"t": 80.5,
+"gain": -22,
+"dur": 0.9
+},
+{
+"type": "classroom_chatter",
+"t": 83.43,
+"gain": -32,
+"dur": 14.67
+},
+{
+"type": "click",
+"t": 83.9,
+"gain": -10
+},
+{
+"type": "page_turn",
+"t": 85.5,
+"gain": -16
+},
+{
+"type": "crowd_laugh",
+"t": 90.3,
+"gain": -12
+},
+{
+"type": "group_laugh_mock",
+"t": 90.5,
+"gain": -16
+},
+{
+"type": "whoosh_quick",
+"t": 92.1,
+"gain": -22
+},
+{
+"type": "paper_rip",
+"t": 95.47,
+"gain": -6
+},
+{
+"type": "paper_rip",
+"t": 96.4,
+"gain": -14
+},
+{
+"type": "whoosh_air",
+"t": 97.17,
+"gain": -12
+},
+{
+"type": "wind_soft",
+"t": 98.1,
+"gain": -30,
+"dur": 0.83
+},
+{
+"type": "papers_throw",
+"t": 98.15,
+"gain": -16
+},
+{
+"type": "classroom_chatter",
+"t": 98.93,
+"gain": -34,
+"dur": 2.9
+},
+{
+"type": "chalk_board",
+"t": 98.95,
+"gain": -10,
+"dur": 2.88
+},
+{
+"type": "wind_soft",
+"t": 101.83,
+"gain": -30,
+"dur": 8.6
+},
+{
+"type": "forest_birds",
+"t": 101.83,
+"gain": -36,
+"dur": 8.6
+},
+{
+"type": "papers_throw",
+"t": 102.8,
+"gain": -20
+},
+{
+"type": "whoosh_air",
+"t": 104.6,
+"gain": -14
+},
+{
+"type": "whoosh_quick",
+"t": 105.4,
+"gain": -16
+},
+{
+"type": "whoosh",
+"t": 106.6,
+"gain": -16
+},
+{
+"type": "dark_drone",
+"t": 107.43,
+"gain": -34,
+"dur": 18.24
+},
+{
+"type": "book_thud",
+"t": 107.43,
+"gain": -4
+},
+{
+"type": "hit",
+"t": 107.43,
+"gain": -10
+},
+{
+"type": "wind_soft",
+"t": 110.43,
+"gain": -32,
+"dur": 15.24
+},
+{
+"type": "school_chime",
+"t": 110.5,
+"gain": -16
+},
+{
+"type": "footsteps_hall",
+"t": 111.3,
+"gain": -16,
+"dur": 1.1
+},
+{
+"type": "hit",
+"t": 112.5,
+"gain": -22
+},
+{
+"type": "dark_drone",
+"t": 114.23,
+"gain": -30,
+"dur": 11.44
+},
+{
+"type": "page_turn",
+"t": 115.55,
+"gain": -10
+},
+{
+"type": "marker_write",
+"t": 119.63,
+"gain": -14,
+"dur": 0.87
+},
+{
+"type": "click",
+"t": 121.6,
+"gain": -10
+}
+]
