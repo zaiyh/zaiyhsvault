@@ -32,3 +32,8 @@ Sword / Spear / Bow heroes, guards, townsfolk. Anime faces that act (sad, worrie
 Must-show clues on screen: Vera checking the hall both ways; the shield's gem.
 - Save-the-world stakes (zaiyh 2026-12-14): the king says why they're summoned (monsters, only they can save the world); every knight kneels.
 - Background stakes (zaiyh at script_yes): show the danger behind the throne room too, e.g. tall windows with burning villages / smoke on the horizon.
+
+- Voice take 2 (zaiyh rejected take 1: "around 1 minute it messes up"; "Yes" must be mad, menacing, looking for revenge):
+  same voice + flow, eleven_v4 with delivery tags (ending: [long pause] [deep voice] [angry] [menacing] "Yes."), raw 117.5 s / 158 wpm,
+  309/309 aligned. VOICE_PITCH_ST=3.5 + slow_section 224 246 1.2 0.35 1.0 0.6 (no stretch below 1.0; reveal reads 169 wpm
+  on its own) + 1.0 s gap before "Yes." + 1.5 s tail. 203 wpm, 94.1 s, voice_check no problems. Take 1 kept as *_take1.
