@@ -777,10 +777,10 @@ local function flutter(prefix, k, origin, t, spread)   -- k torn scraps drifting
   end
 end
 local function notebook(cf)   -- the black notebook, DEATH NOTE in plain white letters on the cover (+Y face)
-  local b = pr("Notebook", function()
-    local p = mk(P, "Notebook", V(1.05, 0.14, 1.45), CFrame.new(), Color3.fromRGB(18, 18, 20))
+  local b = pr("NotebookC", function()
+    local p = mk(P, "NotebookC", V(1.05, 0.14, 1.45), CFrame.new(), Color3.fromRGB(18, 18, 20))
     local g = Instance.new("SurfaceGui"); g.Name = "G"; g.Face = Enum.NormalId.Top; g.LightInfluence = 1; g.CanvasSize = Vector2.new(300, 420); g.Parent = p
-    local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Size = UDim2.fromScale(0.9, 0.2); l.Position = UDim2.fromScale(0.05, 0.12)
+    local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Size = UDim2.fromScale(0.66, 0.12); l.Position = UDim2.fromScale(0.17, 0.44)
     l.Text = "DEATH NOTE"; l.TextColor3 = Color3.fromRGB(238, 238, 238); l.Font = Enum.Font.Garamond; l.TextScaled = true; l.Parent = g
     return p
   end)
@@ -912,7 +912,7 @@ end, { MC = "shocked" })
 add("s102 death note", "yarddusk", function(t, u, d, T)
   local r, cf = mcBook(t, 70); local b = notebook(cf)
   local f = r.Head.Position
-  return move(b.Position + V(-1.6, -0.3, 0.1), b.Position + V(-1.45, -0.25, 0.1), (b.Position + f) / 2, (b.Position + f) / 2, u, T), 62, 2.0
+  return move(b.Position + V(-2.0, -0.3, -0.16), b.Position + V(-1.85, -0.25, -0.15), (b.Position + f) / 2 + V(0, 0, -0.14), (b.Position + f) / 2 + V(0, 0, -0.14), u, T), 62, 2.0
 end, { MC = "shocked" })
 -- s103 M: he opens it
 add("s103 I opened it", "yarddusk", function(t, u, d, T)
