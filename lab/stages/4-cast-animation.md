@@ -39,6 +39,7 @@ Checked by zaiyh in the V1 clip (stage 6).
 - [ ] Every actor has an action; no A-pose
 - [ ] Mouths move inside faces; faces match the beat
 - [ ] Sitting, feet, held props correct
+- [ ] Held/named props are detailed catalog meshes, never part-built (Shield Summon 2026-12-15: "Those models aren't detailed enough"); a close still of each beside an Old Souls close-up; held props face the lens (a shield side-on reads as a plank)
 
 ## From past videos (lessons.md line refs)
 - Narration is the narrator's inner voice: no mouths move on narration lines. (234)

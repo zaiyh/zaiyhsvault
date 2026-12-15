@@ -112,10 +112,11 @@ end
 local function swordUp(r, k) arm(r, "R", 25, 6); hold(r, "Sword", "R", CFrame.Angles(rad(-30), 0, 0), k) end   -- held low, blade up and a little forward (-90 about X = blade straight forward)
 local function spearUp(r, k) arm(r, "R", 18, 8); hold(r, "Spear", "R", CFrame.identity, k) end   -- upright beside him
 local function bowHeld(r, k) arm(r, "L", 20, 8); hold(r, "Bow", "L", CFrame.Angles(0, rad(90), 0), k); onBack(r, "Quiver", CFrame.new(0.3, 1.3, 0.55) * CFrame.Angles(0, 0, rad(-20)), k) end
-local function shieldArm(r, k, glow)   -- strapped to the left forearm, face out to his left-front
-  arm(r, "L", 45, 10)
-  local m = hold(r, "Shield", "L", CFrame.new(0, 0.6, 0) * CFrame.Angles(rad(-90), 0, 0) * CFrame.Angles(0, rad(90), 0), k)
+local function shieldArm(r, k, glow)   -- forearm raised in front, shield face and gem toward the lens (side-on it read as a plank)
+  arm(r, "L", 60, -6)   -- forearm a little below level so the rim stays under his chin; face tilted back up to the lens
+  local m = hold(r, "Shield", "L", CFrame.new(0, 0.45, 0) * CFrame.Angles(rad(-60), 0, 0), k)
   m.GemCore.GemLight.Brightness = glow or 0
+  m.GemCore.Material = (glow or 0) > 0 and Enum.Material.Neon or Enum.Material.Glass   -- dull until it hums (clue 1)
 end
 
 ---------------------------------------------------------------- sets
@@ -252,7 +253,7 @@ function M.frame(i)
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
   M.view = { cf = cf, vfov = vf }
-  return string.format("%d %s %s", i, name, s.mood)
+  return string.format("%d %s set=%s", i, name, s.mood)   -- set= picks the REC_SETGRADE entry
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
 function M.finish() cam.CameraType = Enum.CameraType.Fixed end

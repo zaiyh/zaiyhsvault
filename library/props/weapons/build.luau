@@ -1,119 +1,124 @@
--- Hero weapons (Shield Summon 2026-12-15): Theo's round wooden shield with the green gem (clue 1: it glows faintly when
--- he is alone; Gem.GemLight brightness 0 -> 0.6), a knight's sword, a spear, a recurve bow. Sized for the R6 cast
--- (arm = 1x2x1). Each is a Model in ServerStorage.SS_Weapons whose PIVOT IS THE GRIP: pivot it to the hand
--- (limbCF(arm) * CFrame.new(0, -1.05, 0)) and +Y points out of the fist (blade up), -Z is the side facing away.
--- Shield: pivot = the arm strap at its back centre, face toward -Z (strap it to the forearm, face out).
-local old = game.ServerStorage:FindFirstChild("SS_Weapons"); if old then old:Destroy() end
+-- Shield Summon hero weapons, v2 (2026-12-15): detailed Creator Store meshes, not parts.
+-- v1 built them from blocks; zaiyh: "Those models aren't detailed enough" (lab/lessons.md 2026-12-15).
+-- Each is a Model in ServerStorage.SS_Weapons whose PIVOT IS THE GRIP, +Y = up the weapon, shield face toward -Z
+-- (same frame as v1, so GateStills' hold()/onBack() offsets still apply). Shield.GemCore.GemLight: brightness 0 -> 0.6.
+--
+-- Step 1 (InsertService is blocked in edit scripts): insert these with the Studio MCP insert_asset tool into
+-- workspace.WeaponCand, named as here:
+--   shield_c 15888685608     "Shield PBR" (weathered planks, iron rim, boss in front, leather strap behind)
+--   sword_a  18659105569     "Medieval Sword by xdyTokyou" (4 meshes, baked textures)
+--   spear_a  5659342504      "Spear PBR" (ornate etched head, gold bands)
+--   bow_c    82137658715480  recurve bow + string (2 meshes)
+--   quiver_b 102279787785763 "Quiver with arrows" (stitched leather tube, fletched arrows)
+-- Step 2: run this file (scripts/roblox/run_luau.py). It orients, scales and pivots them, adds the shield's green
+-- gem and writes ServerStorage.SS_Weapons. Then delete workspace.WeaponCand.
+local SS = game:GetService("ServerStorage")
+local C = workspace:FindFirstChild("WeaponCand")
+assert(C, "insert the candidates into workspace.WeaponCand first (see header)")
+local old = SS:FindFirstChild("SS_Weapons"); if old then old:Destroy() end
 local root = Instance.new("Folder"); root.Name = "SS_Weapons"
-local V, C, CF, rad = Vector3.new, Color3.fromRGB, CFrame.new, math.rad
-local M = Enum.Material
-local function P(parent, name, size, cf, col, mat, shape)
-  local p = Instance.new("Part"); p.Name = name; p.Size = size; p.CFrame = cf; p.Color = col; p.Material = mat or M.SmoothPlastic
-  p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
-  if shape then p.Shape = shape end; p.Parent = parent; return p
-end
-local function Wd(parent, name, size, cf, col, mat)
-  local w = Instance.new("WedgePart"); w.Name = name; w.Size = size; w.CFrame = cf; w.Color = col; w.Material = mat or M.SmoothPlastic
-  w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.Parent = parent; return w
-end
-local function model(name) local m = Instance.new("Model"); m.Name = name; m.Parent = root; return m end
-local steel, steelDk, gold, leather, oak, oakDk = C(196, 200, 206), C(120, 124, 130), C(200, 160, 70), C(92, 60, 40), C(140, 98, 58), C(96, 64, 38)
-local GRIP = CF(0, 0, 0)   -- every model is built around the origin = the grip
 
--- ===== Theo's shield: planks in a disc, iron rim of segments, a domed boss with the green gem =====
-do
-  local m = model("Shield")
-  local R, T = 1.75, 0.22   -- radius, thickness (diameter 3.5: covers the R6 torso width)
-  local face = CF(0, 0.2, -0.55)   -- the disc's centre: a little above the grip, in front of the forearm
-  -- planks: vertical strips clipped to the circle (each one a slab whose height follows the circle)
-  for k = -3, 3 do
-    local x = k * 0.5
-    local h = 2 * math.sqrt(math.max(R * R - x * x, 0)) - 0.06
-    P(m, "Plank", V(0.48, h, T), face * CF(x, 0, 0), (k % 2 == 0) and oak or C(128, 88, 52), M.WoodPlanks)
-  end
-  -- iron rim: 24 short segments round the edge, and two iron bands across the planks
-  for i = 0, 23 do
-    local a = i / 24 * math.pi * 2
-    P(m, "Rim", V(0.5, 0.18, T + 0.08), face * CF(math.cos(a) * (R - 0.02), math.sin(a) * (R - 0.02), 0) * CFrame.Angles(0, 0, a + math.pi / 2), steelDk, M.Metal)
-  end
-  for _, y in { -0.9, 0.9 } do
-    local w = 2 * math.sqrt(R * R - y * y) - 0.1
-    P(m, "Band", V(w, 0.16, 0.06), face * CF(0, y, -T / 2 - 0.02), steelDk, M.Metal)
-    for _, x in { -w / 2 + 0.2, w / 2 - 0.2 } do P(m, "Rivet", V(0.1, 0.1, 0.1), face * CF(x, y, -T / 2 - 0.06), steel, M.Metal, Enum.PartType.Ball) end
-  end
-  -- boss: a steel dome (ball half sunk) with a gold ring, and the green gem in its centre
-  P(m, "Boss", V(0.9, 0.9, 0.9), face * CF(0, 0, -T / 2), steel, M.Metal, Enum.PartType.Ball)
-  P(m, "BossRing", V(0.08, 1.05, 1.05), face * CF(0, 0, -T / 2 - 0.02) * CFrame.Angles(0, rad(90), 0), gold, M.Metal, Enum.PartType.Cylinder)
-  local gem = P(m, "Gem", V(0.42, 0.42, 0.42), face * CF(0, 0, -T / 2 - 0.42), C(40, 200, 90), M.Glass, Enum.PartType.Ball)
-  gem.Transparency = 0.15; gem.Reflectance = 0.2
-  local core = P(m, "GemCore", V(0.24, 0.24, 0.24), face * CF(0, 0, -T / 2 - 0.42), C(90, 255, 140), M.Neon, Enum.PartType.Ball)
-  local gl = Instance.new("PointLight"); gl.Name = "GemLight"; gl.Color = C(90, 255, 140); gl.Brightness = 0; gl.Range = 6; gl.Parent = core
-  -- the back: arm strap + hand grip (leather), so the side view reads as a real shield
-  P(m, "Strap", V(0.9, 0.22, 0.2), face * CF(0, -0.2, T / 2 + 0.1), leather, M.Leather)
-  P(m, "HandGrip", V(0.2, 0.7, 0.2), face * CF(0, -0.2, T / 2 + 0.25), leather, M.Leather)
-  m.WorldPivot = GRIP
+local function parts(m) local t = {} for _, p in m:GetDescendants() do if p:IsA("BasePart") and p.Name ~= "LblAnchor" then t[#t + 1] = p end end return t end
+local function box(ps) -- world bbox of parts
+	local mn, mx = Vector3.one * 1e9, -Vector3.one * 1e9
+	for _, p in ps do local s = p.Size / 2
+		for _, a in { -1, 1 } do for _, b in { -1, 1 } do for _, c in { -1, 1 } do
+			local w = p.CFrame * Vector3.new(s.X * a, s.Y * b, s.Z * c); mn = mn:Min(w); mx = mx:Max(w)
+		end end end end
+	return mx - mn, mn, mx
 end
+local function take(name, keep) -- clone a candidate's parts (meshes + their looks), anchored, no collisions
+	local src = C:FindFirstChild(name); assert(src, name .. " missing in WeaponCand")
+	local m = Instance.new("Model")
+	for _, p in parts(src) do if not keep or keep(p) then local q = p:Clone()
+		for _, d in q:GetChildren() do if not (d:IsA("SurfaceAppearance") or d:IsA("Decal") or d:IsA("Texture") or d:IsA("SpecialMesh")) then d:Destroy() end end
+		q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false; q.Massless = true; q.Parent = m end end
+	return m
+end
+-- turn m about its bbox centre to the rotation with the lowest score(parts)
+local ROTS = {}
+for _, a in { 0, 90, 180, 270 } do for _, b in { 0, 90, 180, 270 } do for _, c in { 0, 90, 180, 270 } do ROTS[#ROTS + 1] = CFrame.Angles(math.rad(a), math.rad(b), math.rad(c)) end end end
+local function orient(m, score)
+	local ps = parts(m); local _, mn, mx = box(ps); local ctr = (mn + mx) / 2
+	local base = {} for i, p in ps do base[i] = p.CFrame end
+	local function put(r) for i, p in ps do p.CFrame = CFrame.new(ctr) * r * CFrame.new(-ctr) * base[i] end end
+	local best, bs
+	for _, r in ROTS do put(r); local s = score(ps); if not bs or s < bs - 1e-4 then bs = s; best = r end end
+	put(best)
+end
+local function fit(m, longest) local s = box(parts(m)); m:ScaleTo(m:GetScale() * longest / math.max(s.X, s.Y, s.Z)) end
+local function centre(ps) local _, mn, mx = box(ps) return (mn + mx) / 2 end
 
--- ===== sword: blade with a fuller, crossguard, leather grip, pommel =====
+-- SHIELD: thin axis on Z, the boss (front) toward -Z, 3.6 across
 do
-  local m = model("Sword")
-  P(m, "Grip", V(0.22, 0.8, 0.22), CF(0, 0, 0), leather, M.Leather)
-  P(m, "Pommel", V(0.34, 0.34, 0.34), CF(0, -0.5, 0), gold, M.Metal, Enum.PartType.Ball)
-  P(m, "Guard", V(1.3, 0.18, 0.26), CF(0, 0.48, 0), gold, M.Metal)
-  for _, s in { -1, 1 } do P(m, "GuardEnd", V(0.22, 0.22, 0.22), CF(s * 0.68, 0.48, 0), gold, M.Metal, Enum.PartType.Ball) end
-  P(m, "Blade", V(0.36, 3.0, 0.08), CF(0, 2.07, 0), steel, M.Metal)
-  P(m, "Fuller", V(0.08, 2.4, 0.1), CF(0, 1.85, 0), steelDk, M.Metal)
-  P(m, "Tip", V(0.255, 0.255, 0.08), CF(0, 3.57, 0) * CFrame.Angles(0, 0, rad(45)), steel, M.Metal)   -- a turned square: its top corner is the point
-  m.WorldPivot = GRIP
+	local m = take("shield_c"); m.Name = "Shield"
+	orient(m, function(ps) return (box(ps)).Z end)
+	fit(m, 3.6)
+	local ps = parts(m); local _, mn, mx = box(ps); local ctr = (mn + mx) / 2
+	-- the boss bulges past the planks: cast at the centre from both sides; the side whose hit is further out is the front
+	m.Parent = workspace; for _, p in ps do p.CanQuery = true end   -- rays skip CanQuery=false parts
+	local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = ps
+	local function hit(fromZ) local r = workspace:Raycast(Vector3.new(ctr.X, ctr.Y, fromZ), Vector3.new(0, 0, ctr.Z - fromZ) * 2, rp) return r and r.Position.Z end
+	local zNeg, zPos = hit(ctr.Z - 5), hit(ctr.Z + 5)
+	assert(zNeg and zPos, "shield ray missed")
+	if (zPos - ctr.Z) > (ctr.Z - zNeg) then -- boss faces +Z: turn it round
+		for _, p in ps do p.CFrame = CFrame.new(ctr) * CFrame.Angles(0, math.pi, 0) * CFrame.new(-ctr) * p.CFrame end
+		zNeg = hit(ctr.Z - 5)
+	end
+	for _, p in ps do p.CanQuery = false end
+	-- the gem, set into the boss (clue 1: it hums and glows; GateStills drives GemCore.GemLight)
+	local g = Instance.new("Part"); g.Name = "Gem"; g.Shape = Enum.PartType.Ball; g.Size = Vector3.one * 0.42
+	g.Material = Enum.Material.Glass; g.Color = Color3.fromRGB(40, 200, 90); g.Transparency = 0.15; g.Reflectance = 0.15
+	g.CFrame = CFrame.new(ctr.X, ctr.Y, zNeg + 0.06); g.Anchored = true; g.CanCollide = false; g.CanQuery = false; g.Massless = true; g.Parent = m
+	local core = g:Clone(); core.Name = "GemCore"; core.Size = Vector3.one * 0.22; core.Material = Enum.Material.Neon
+	core.Color = Color3.fromRGB(60, 255, 120); core.Transparency = 0; core.Reflectance = 0; core.Parent = m
+	local L = Instance.new("PointLight"); L.Name = "GemLight"; L.Color = Color3.fromRGB(80, 255, 140); L.Range = 6; L.Brightness = 0; L.Shadows = false; L.Parent = core
+	m.WorldPivot = CFrame.new(ctr + Vector3.new(0, -0.2, 0.55)) -- v1 frame: disc centre at pivot * CF(0, 0.2, -0.55)
+	m.Parent = root
 end
 
--- ===== spear: long oak shaft held a third of the way up, iron leaf head, binding, butt cap, red tassel =====
+-- SWORD: blade up (+Y), 4.2 long; pivot = middle of the grip
 do
-  local m = model("Spear")
-  P(m, "Shaft", V(0.2, 7.4, 0.2), CF(0, 1.3, 0), oakDk, M.Wood)
-  P(m, "Binding", V(0.26, 0.7, 0.26), CF(0, 0, 0), leather, M.Leather)
-  P(m, "Socket", V(0.26, 0.5, 0.26), CF(0, 5.2, 0), steelDk, M.Metal)
-  P(m, "Head", V(0.42, 1.2, 0.08), CF(0, 5.95, 0), steel, M.Metal)
-  P(m, "HeadTip", V(0.3, 0.3, 0.08), CF(0, 6.55, 0) * CFrame.Angles(0, 0, rad(45)), steel, M.Metal)
-  P(m, "Tassel", V(0.3, 0.6, 0.3), CF(0, 4.75, 0), C(170, 36, 40), M.Fabric)
-  P(m, "ButtCap", V(0.26, 0.3, 0.26), CF(0, -2.3, 0), steelDk, M.Metal)
-  m.WorldPivot = GRIP
+	local m = take("sword_a"); m.Name = "Sword"
+	orient(m, function(ps) local s = box(ps); local b, h
+		for _, p in ps do if p.Name == "Blade" then b = p.Position elseif p.Name == "Handle" then h = p.Position end end
+		return -s.Y + (b.Y < h.Y and 100 or 0) + s.Z end)
+	fit(m, 4.2)
+	m.WorldPivot = CFrame.new(m:FindFirstChild("Handle").Position)
+	m.Parent = root
 end
 
--- ===== recurve bow: limbs as a chain of short segments on an arc, tips flicking forward, a taut string =====
+-- SPEAR: head up, 7.5 long; pivot at v1's grip height (0.35 of the length from the butt)
 do
-  local m = model("Bow")
-  P(m, "Handle", V(0.26, 0.7, 0.3), CF(0, 0, 0), leather, M.Leather)
-  local pts = {}
-  for i = -10, 10 do
-    local u = i / 10   -- -1 bottom tip .. 1 top tip
-    local y = u * 2.4
-    local z = -0.55 * (1 - u * u) + ((math.abs(u) > 0.85) and (math.abs(u) - 0.85) * 1.6 or 0)   -- bow bends away (-Z), recurve tips back
-    pts[#pts + 1] = V(0, y, z)
-  end
-  for i = 1, #pts - 1 do
-    local a, b = pts[i], pts[i + 1]
-    local mid, len = (a + b) / 2, (b - a).Magnitude
-    local t = 0.2 - math.abs(i - #pts / 2) / #pts * 0.12
-    P(m, "Limb", V(t, len + 0.04, 0.26), CFrame.lookAt(mid, mid + (b - a)) * CFrame.Angles(rad(-90), 0, 0), oakDk, M.Wood)
-  end
-  local top, bot = pts[#pts], pts[1]
-  local smid = (top + bot) / 2
-  P(m, "String", V(0.03, (top - bot).Magnitude, 0.03), CF(smid), C(230, 226, 210), M.Fabric)
-  m.WorldPivot = GRIP
+	local m = take("spear_a"); m.Name = "Spear"
+	-- one mesh, so "head up" is checked by eye in the test still: it was inserted head up and orient() keeps the
+	-- first rotation that wins (identity is tried first)
+	orient(m, function(ps) local s = box(ps) return -s.Y + s.Z end)
+	fit(m, 7.5)
+	local _, mn, mx = box(parts(m))
+	m.WorldPivot = CFrame.new((mn.X + mx.X) / 2, mn.Y + 0.35 * (mx.Y - mn.Y), (mn.Z + mx.Z) / 2)
+	m.Parent = root
 end
 
--- ===== quiver for the bow hero's back (pivot = top centre; strap it to the torso back) =====
+-- BOW: limbs on Y, the arc's depth on Z (v1 frame), 4.4 tall; pivot = the grip at its middle
 do
-  local m = model("Quiver")
-  P(m, "Tube", V(2.0, 0.6, 0.6), CF(0, -1, 0) * CFrame.Angles(0, 0, rad(90)), leather, M.Leather, Enum.PartType.Cylinder)   -- cylinders lie along X
-  for k = 0, 4 do
-    local x = (k - 2) * 0.12
-    P(m, "Arrow", V(0.06, 1.2, 0.06), CF(x, 0.4, (k % 2) * 0.1 - 0.05), oak, M.Wood)
-    P(m, "Fletch", V(0.04, 0.3, 0.16), CF(x, 0.85, (k % 2) * 0.1 - 0.05), C(220, 220, 214), M.Fabric)
-  end
-  m.WorldPivot = CF(0, 0, 0)
+	local m = take("bow_c"); m.Name = "Bow"
+	orient(m, function(ps) local s = box(ps) return -s.Y * 10 + s.X end)
+	fit(m, 4.4)
+	m.WorldPivot = CFrame.new(centre(parts(m)))
+	m.Parent = root
 end
-root.Parent = game.ServerStorage
-local n = 0; for _, d in root:GetDescendants() do if d:IsA("BasePart") then n += 1 end end
-return "SS_Weapons built: " .. n .. " parts"
+
+-- QUIVER: stitched leather tube, arrows up, 2.6 tall; pivot = its centre (onBack() places it)
+do
+	local m = take("quiver_b"); m.Name = "Quiver"
+	orient(m, function(ps) local s = box(ps) return -s.Y end)
+	fit(m, 2.6)
+	m.WorldPivot = CFrame.new(centre(parts(m)))
+	m.Parent = root
+end
+
+for _, m in root:GetChildren() do m:PivotTo(CFrame.new()) end
+root.Parent = SS
+local n = 0 for _, d in root:GetDescendants() do if d:IsA("BasePart") then n += 1 end end
+return "SS_Weapons v2 built: " .. n .. " parts in " .. #root:GetChildren() .. " models"

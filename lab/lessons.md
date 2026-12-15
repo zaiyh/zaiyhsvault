@@ -5,6 +5,14 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-15 Shield Summon weapons: "Those models aren't detailed enough"
+- What I did: built the shield, sword, spear, bow and quiver from parts in code (91 parts total). Up close they read as
+  blocks: flat planks, box blade, stick bow. The same mistake as Back Row's box shoe, made again a day later.
+- Rule: any prop held in hand or named by a line (weapons above all; the shield IS the story) is a detailed catalog
+  mesh (MeshPart with its own texture), scaled to the R6, never primitives. Search the Creator Store first and only
+  build from parts when nothing fits, then say so before showing it.
+- Check: a close still of each prop at insert size next to an Old Souls close-up; if you can see box edges, it's wrong.
+
 ## 2026-12-15 Shield Summon throne hall: fire and smoke outside the windows (zaiyh: "the one with the smoke and the fire that looks horrible")
 - What I did: built the burning villages from parts. The fire was stacked neon balls and the smoke was a column of 23
   grey Fabric balls. Both read as blobs and bubbles, not fire or smoke. zaiyh also wants room to line the 4 heroes up side by side.
