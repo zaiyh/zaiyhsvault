@@ -121,3 +121,16 @@ Decisions (zaiyh, 2026-12-14):
   Open look question for zaiyh: the sakura crown covers the 2-A window from the ground, so the yard-to-window shots
   (s86, s89-s93, s97) look DOWN from above the tree, not up from the grass as the paper said.
   Crowd round MC's desk stands on free floor found by a Studio box test (12 spots). Flashbacks: classfb / stairsfb moods.
+
+## 2026-12-14 22:10 reviewer round 1 fixes (stills only)
+- Fixed and re-checked on stills: s34 seated two-shot at the desks; s35-s38 Hana kneels along the genkan aisle (a kneel
+  facing MC does not fit the 3.1-stud aisle: legs went into lockers and MC), faces readable, MC moved to z 55.4;
+  s44/s54/s56 heads whole + held hands in frame; s57/s63/s65/s79 packed crowd (11 extra free floor spots, skipped near
+  lenses); s71 Hana walks toward the lens; s74 pen raised off her mouth; s78 MC's face; s81 flashback hands two-shot;
+  s82 MC's sad face from his other side; s88 teacher chest-up at the board; s104 page centred; s107 her hand + purple
+  pen on FREAK; s110 push stops before the face is cut; s19 high-five apart; s32 teacher writing P.40; s52 twine.
+- Still open: s25 heads still overlap (6 angles tried; R6 hair hides profiles; a frontal angle puts Ryo in front of MC);
+  s21 glue part sits in place in Studio but does not show in the render (cause not found); the teacher's avatar shirt
+  print shows in s32/s88 (cast choice: zaiyh's); yard window block s86-s93/s97 waits on zaiyh's sakura answer.
+- Checks after the fixes: overlap PASS (all 105), tech PASS, shot_mix PASS (W25 F31 M29 C4 I11).
+- Correction owed to zaiyh: s102 never had a doubled title; the storyboard tile next to it (s101) did.
