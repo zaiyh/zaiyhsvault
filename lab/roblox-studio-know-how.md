@@ -1,4 +1,4 @@
-﻿# Roblox Studio know-how
+# Roblox Studio know-how
 
 How to make video in Roblox Studio without it breaking. Look and pacing come from Old Souls (`lab/old-souls-study.md`), never from here.
 Distilled 2026-12-11 from github.com/laSenu/roblox-in-this-town (MIT); only the technical parts were kept, plus our own finds.
@@ -108,6 +108,12 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - A `--` comment before `end` on the same line breaks a whole chunk ("Failed to parse").
 - `_G` state dies with Studio: keep one "load everything" command; save the place regularly. "Device removed" = driver reset: let the user press OK.
 - Catalog HTTP 429: wait, search less at once.
+
+- Checks and the actor folder (2026-12-15, Shield Summon): overlap_check and tech_check scanned a hard-coded `workspace.Actors`, so a
+  shot module keeping its cast elsewhere got a hollow PASS on another video's stale actors. A shot module sets `M.ACTORS`, `M.PROPS`,
+  `M.total`. A PASS where every shot says "no face in view" = the check isn't looking at your actors. After a Studio restart update
+  only `studio_rec.STUDIO` (overlap_check and run_luau read it).
+- Faint painted mouths (maids): `talk_faces.py ... grin 120` (6th arg = darkness cut-off). A mouth under ~15 px draws dots: draw it by hand.
 
 ## Found 2026-12-11
 - Studio was on EditQualityLevel Automatic: materials rendered flat and untextured in every still. Set Level21 before ANY still or capture, not only renders. This alone was most of the gap to Old Souls detail.
