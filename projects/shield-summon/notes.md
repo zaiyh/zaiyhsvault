@@ -52,3 +52,17 @@ STAIRS 24000, CELL+VOID 25000 (x), floor y 0 unless noted.
 
 ## Look gate (2026-12-15 17:20)
 zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_check/look_check still FAIL on detail/sharpness (sets busier than Old Souls), darkness from costumes in throne/guestroom, and cell/void dark on purpose. Grades in studio/setgrade.json; street ungraded.
+
+## V1 take 1 (2026-12-15 20:35, out/shield-summon/v1, 422 frames, 14.07 s)
+- Built: hero emotion + talk faces, maid talk faces (ids.json, 69 faces); V1Shots.lua = GateStills helpers + v1_body.lua
+  (build_v1.py). Everyone moves (knights weight/helmets/re-grip, maids whisper in pairs, King/Vera look round, circle
+  flare + shimmer, students on the street, pavement flash). overlap_check PASS, tech_check PASS (both fixed to read
+  the module's SSActors; before that they passed on stale workspace.Actors).
+- video_check FAIL: 0 frozen, 6 pops (s7 whip, frames 301-306), motion 66% of OS, s5 + s9 near-static.
+- look_check FAIL: sharp 1.22x, detail 1.54x, brightness 0.72x, black 29.8 vs 18.
+- Eyes: s1 Theo's shield blocks the row and the flare barely reads; s4 student meets Theo nose to nose; s7 lands on the
+  back of Spear's head; s9 draw = stiff straight arms; s10 shield covers his face; whole scene dark.
+- Not sent (checks fail). shot_mix not run: zaiyh needs the PC, "no more studio till I say so" (20:35).
+- Code fixes made without Studio (untested): s1 lens front-centred, s4 student walks ahead of him, s5 real pull,
+  s7 pan instead of snap, s9 push-in. Still to do in Studio: Spear's face in s7, Bow draw pose, s10 face, brightness
+  (before/after for zaiyh first: he approved the look by eye; memory "gate numbers vs the eye").

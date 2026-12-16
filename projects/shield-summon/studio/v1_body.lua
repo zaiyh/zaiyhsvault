@@ -96,7 +96,7 @@ local function throne(T, o) circle(T); hall(T, o and o.hall); return heroes(T, o
 -- s1 I got summoned: the flare under the four; low front three-quarter, knights and the hall behind them
 shot(0, 1.15, "s1 summoned", "throne", function(t, u, d, T)
   throne(T, { theoClip = "surprised", theoFace = "shocked2" })
-  return lens(O, V(-8.6, 3.1, -46.0), V(-8.2, 3.2, -45.2), V(0.8, 4.2, -29), V(0.7, 4.2, -29), u, T), 48
+  return lens(O, V(-2.2, 3.9, -47.5), V(-2.0, 3.9, -46.4), V(-0.2, 3.7, -30), V(-0.2, 3.7, -30), u, T), 50
 end)
 -- s2 to this world as a hero: Theo at the end of the row looks round the hall
 shot(1.15, 2.72, "s2 Theo looks round", "throne", function(t, u, d, T)
@@ -113,7 +113,7 @@ end)
 shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
   local x = 2 + 3.2 * t
   local r = actor("Theo"); put(r, ST.X + x, 5, 9.5, ST.X + x + 20, 9.5); clip(r, "walk_in_place", t); face(r, "Theo", nil)
-  for k, w in { { "S2", -1, 11, 11.3 }, { "G3", 1, -2, 7.9 }, { "S5", 1, -7, 9.8 }, { "G1", 1, 2, -9.5 }, { "S4", -1, 21, -10.4 } } do
+  for k, w in { { "S2", 1, 13, 10.6 }, { "G3", 1, -2, 7.9 }, { "S5", 1, -7, 9.8 }, { "G1", 1, 2, -9.5 }, { "S4", -1, 21, -10.4 } } do
     local wx = w[3] + w[2] * 3.0 * t
     local e = extra("BR_Cast", w[1], "Walker" .. k); put(e, ST.X + wx, 5, w[4], ST.X + wx + w[2] * 20, w[4]); clip(e, "walk_in_place", t + k)
   end
@@ -131,7 +131,7 @@ end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
   throne(T)
-  return lens(O, V(0.6, 3.2, 6), V(0.6, 3.5, 11), V(0, 6.5, -50), V(0, 6.6, -50), u, T), 52
+  return lens(O, V(0.6, 3.0, 2), V(0.6, 4.4, 14), V(0, 6.2, -50), V(0, 6.8, -50), u, T), 52
 end)
 -- s6 with three other guys: the three chat and grin, taking turns
 shot(8.22, 9.38, "s6 three heroes", "throne", function(t, u, d, T)
@@ -149,7 +149,7 @@ shot(9.38, 10.84, "s7 sword, spear", "throne", function(t, u, d, T)
   arm(s, "R", 25 + 120 * k, 6); hold(s, "Sword", "R", CFrame.Angles(rad(-30 + 25 * k), 0, 0)); talk(s, "Sword", "happy", t); head(s, 10 * k, 0)
   local f = ease((u - 0.5) / 0.4)
   arm(p, "R", 18 + 40 * f, 8 + 10 * f); hold(p, "Spear", "R", CFrame.Angles(rad(35 * f * math.sin(t * 9)), 0, 0)); face(p, "Spear", "happy")
-  local w = ease((u - 0.42) / 0.16)   -- the whip
+  local w = ease((u - 0.38) / 0.32)   -- the pan across
   return lens(O, V(-7.6, 4.5, -37.8), V(-6.5, 4.5, -37.3), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.9, -30), w), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.8, -30), w), u, T), 40
 end)
 -- s9 and a bow: Bow draws the string and smirks, the others behind him
@@ -157,7 +157,7 @@ shot(10.84, 11.95, "s9 bow", "throne", function(t, u, d, T)
   local _, _, b = throne(T, { bowClip = "breathing_idle" })
   local k = ease(u / 0.55); arm(b, "L", 20 + 65 * k, 8); arm(b, "R", 20 + 70 * k, -25 * k)
   hold(b, "Bow", "L", CFrame.Angles(0, rad(90), 0)); head(b, 0, -20 * k); face(b, "Bow", "happy")
-  return lens(O, V(8.8, 4.4, -39.6), V(8.3, 4.4, -38.8), V(4.5, 3.8, -30), V(4.4, 3.9, -30), u, T), 40
+  return lens(O, V(9.6, 4.3, -40.8), V(7.9, 4.4, -37.9), V(4.5, 3.9, -30), V(4.4, 4.0, -30), u, T), 40
 end)
 -- s10 I held a shield: Theo lifts the small round shield, gem in the middle; torn sleeve at his elbow
 shot(11.95, 13.19, "s10 Theo lifts the shield", "throne", function(t, u, d, T)
