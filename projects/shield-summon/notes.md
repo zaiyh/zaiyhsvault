@@ -108,3 +108,9 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
 - Sewing (s22): Vera now stands at the bedside; two seated did not fit between the bed posts.
 - s20 Vera walks on the floor below the dais steps; s21 is a high wide from the dais (every closer angle was blocked by the hero line).
 - s44 town: the two far crowd members are left out (they stood beside the lens).
+
+## For V3 (zaiyh 2026-12-16)
+- "Fix the s63b steam too for V3": the bowl's steam ParticleEmitter (on Bowl2.Soup) doesn't show on the stills. Make it
+  denser and less see-through (transparency ~0.45, rate ~14, bigger puffs) and check it renders in the frame-by-frame
+  recorder (particles need real time between frames: check s23 and s63b frames by eye). Do it after the V2 recording
+  (no Studio changes while it records).
