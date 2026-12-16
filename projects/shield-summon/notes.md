@@ -74,3 +74,10 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   with the pan so Spear ends clear of Sword's raised arm; s9 bow draw filmed ~50 deg off the aim (from the front the arm
   hid her face). R6 has no elbow, so the draw arm still reads straight: told zaiyh.
 - overlap_check PASS (1 off-camera: Walker4 trunk), tech_check PASS. Recording out/shield-summon/v1b.
+- Take 2 (v1b): video_check FAIL (12 pops on the s7 pan, motion 64%). Take 3 (v1c): s7 split at "spear" -> s8 (hard cut),
+  stronger dollies; s1 + s4 pulled back to the paper W (shot_mix had them closer). video_check PASS (0 pops, motion 84%),
+  shot_mix PASS (W27 F36 M36), overlap + tech PASS.
+- Grade candidate (post, no Studio change): lift 0.035, gamma 0.78, highlight shoulder 170-240, blur 0.6 ->
+  out/shield-summon/v1c_graded: brightness 0.97x, black 17.3%, sharpness 1.00x PASS; detail 1.57x FAIL (busy sets).
+  Asked zaiyh to choose the grade + accept the detail fail (send gate needs a look_check PASS). Clips built:
+  renders/shield-summon/Shield Summon V1 take 3*.mp4, sheet stills/v1_take3_graded_sheet.jpg.

@@ -222,7 +222,7 @@ local function throne(T, o) circle(T); hall(T, o and o.hall); return heroes(T, o
 -- s1 I got summoned: the flare under the four; low front three-quarter, knights and the hall behind them
 shot(0, 1.15, "s1 summoned", "throne", function(t, u, d, T)
   throne(T, { theoClip = "surprised", theoFace = "shocked2" })
-  return lens(O, V(-2.2, 3.9, -47.5), V(-2.0, 3.9, -46.4), V(-0.2, 3.7, -30), V(-0.2, 3.7, -30), u, T), 50
+  return lens(O, V(-2.4, 5.2, -56.5), V(-2.0, 5.0, -54.5), V(-0.2, 3.4, -30), V(-0.2, 3.4, -30), u, T), 50   -- paper W: the flare in the whole hall
 end)
 -- s2 to this world as a hero: Theo at the end of the row looks round the hall
 shot(1.15, 2.72, "s2 Theo looks round", "throne", function(t, u, d, T)
@@ -252,7 +252,7 @@ shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
   fl.Size = V(0.05, 0.5 + 5 * k, 0.5 + 5 * k); fl.CFrame = CFrame.new(ST.X + x, g + 0.03, 9.5) * CFrame.Angles(0, 0, rad(90))
   fl.Transparency = k > 0 and 0.15 or 1; fl.PointLight.Brightness = 6 * k; fl.PointLight.Range = 4 + 12 * k
   -- three-quarter front, leading him down the pavement (straight across read as a flat side profile)
-  return lens(ST, V(x + 5.4, 4.2, 1.2), V(x + 4.6, 4.2, 1.6), V(x + 0.3, 3.5, 9.5), V(x + 0.5, 3.5, 9.5), u, T), 50
+  return lens(ST, V(x + 15.5, 6.0, -8.0), V(x + 14.0, 5.8, -7.0), V(x + 1.0, 3.6, 9.5), V(x + 1.2, 3.6, 9.5), u, T), 50   -- paper W: the street
 end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
