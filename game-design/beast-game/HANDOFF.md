@@ -44,14 +44,16 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 | Test | Result |
 |---|---|
 | 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
-| 2. Beast chases and catches | written, played 2026-12-16: spawns at the stop every lap, but does NOT move. Every `NavigateTo` returns `invalid` (20 of 20 calls, 0 cm moved). Not fixed yet, see "Beast does not move" |
-| 3. Beast at 2x and 4x | set up: BT_Beast 1.0, BT_Beast_2x 2.0, BT_Beast_4x 4.0 (Scale Modifier), 3 NPC Spawners in device order 1x, 2x, 4x. All three spawn in play; sizes not yet judged in game because none can move |
+| 2. Beast chases and catches | passes for 1 idle player (played 2026-12-16 after a UEFN restart): caught at 1x after 12.0 s, 2x after 11.4 s, 4x after 10.3 s; avg 1.3 m/s; 0 stuck. Running player and 2 players not run |
+| 3. Beast at 2x and 4x | FAILS on size: in play the 2x and 4x beasts look normal size (the 4x one is shorter than a 4 m block, shots/beast-4x-lap3-2026-12-16.jpg). The editor preview shows them big, so the Scale Modifier is not reaching the spawned NPC. Catch radius scales (code), body does not |
 | 7. Caught, 30 s revive, back at next stop, drops half their seeds | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
 | 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
 | 6. Memory and private version | not run |
 
-## Beast does not move (open, 2026-12-16)
+## Beast does not move (FIXED 2026-12-16: restarting UEFN)
+Fix: after UEFN was closed and reopened, the navmesh showed green (shots/navmesh-green-2026-12-16.jpg) and every walk worked. Cause unknown; the session had been running for hours with many pushes. If NavigateTo says `invalid` again, restart UEFN first.
+Old notes:
 Setup in the level: 3 NPC Spawners (BT Beast, 2x, 4x), each with Enabled at Game Start OFF. The device calls Enable() then SpawnAt() each stop, and Disable() after. Island Settings: Debug + Navigation ON. One Guard Spawner placed, switched OFF.
 What was ruled out, by playing:
 - SpawnAt on a switched-off spawner returns nothing. Fixed: Enable() first. Beast now spawns at the stop in 0.1-0.2 s.
