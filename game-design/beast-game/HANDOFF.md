@@ -91,6 +91,15 @@ The beast is now a Blender giant walked by Verse, with no NPC. zaiyh's call: bui
 - Played: the giant spawns 15 m from the players, walks at 1.2 m/s and caught the idle player after 12.7 s at 3.4 m (catch radius 3.5 m). Frame: `test/shots/giant-greybox-ingame-2026-12-16.jpg`.
 - Known: it walks through blocks (the legs pass through them), the colours import washed out, and the feet slide a little. Not tested yet: a running player, 2 players, and speeding up on sprint or noise.
 
+### Giant model spec from zaiyh's references (2026-12-16)
+Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-video-01-screenrecording.mp4` (frames in `refs/frames-video-01/`; a Roblox "giant spider escape" short, used for the movement only). The model must be our own original creature in this style, not a copy of that game's spider.
+- Body: a hunched, ribby torso held high, about 4x player height (zaiyh's size cap for now).
+- Head: a skull with big dark eye sockets, a long open jaw and long fangs. In the video the head is long and narrow and drops down to the player's level to look at them.
+- Limbs: six long, thin, many-jointed limbs (4 legs plus 2 front "arms" ending in claws), with knees arching high above the body.
+- Surface: ropey, stringy tendon strands running along the limbs, pale blue-grey bone, with a slightly wet sheen. It needs real textures (colour, bumpy surface detail, roughness), not the washed-out FBX default material.
+- Mood: fog, flat grey-blue light, a cold palette.
+- Movement: slow and deliberate, with long high-stepping strides. Near the player it lowers its body and head to peer at them, then rises and stalks off into the fog. The parts stay rigid (custom animation blocks publishing), so the creature is posed by Verse.
+
 ## Sprint and noise speed-up (played 2026-12-16)
 The giant walks at 1.2 m/s. A "loud" player within 40 m makes it hurry at 4 m/s: sprinting (`SprintedEvent`) or a jump in the last 3 s (`JumpedEvent`). Jumping stands in for noise, because Fortnite has no player noise event. It chases the loud player first. Log lines are `BT|LOUD`, `BT|GIANT hurry=on/off` and `BT|CHASE` (once a second).
 - Noise (stand still, then jump): hurry came on 0.1 s after the jump. Caught 1.7 s later (from 10 m). PASS.
