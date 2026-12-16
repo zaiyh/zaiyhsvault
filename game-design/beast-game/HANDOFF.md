@@ -82,3 +82,16 @@ Next to try, in order:
 
 ## References zaiyh may send
 Survive The Hulk clips (for feel only), creature and texture pictures, train style, ideas for three worlds, roar or chase music moods. None are needed for the test.
+
+### Beast look references (zaiyh, 2026-12-16), in `refs/`
+Five pictures: skull walker over a highway, skull-faced spider over a crowd, cable-and-hair giant over a house, legs hanging from clouds, hairy spider giant over a city.
+What they share:
+- Huge: the body towers far above people, often 10x to 50x a player's height, not 2x to 4x.
+- Very long, thin, many-jointed limbs (4 to 8), with a small body or head held high.
+- A skull or eyeless face with an open, toothy mouth.
+- Grey, bone or wet-dark skin; some wear hair, roots or cables hanging down.
+- Fog, dust and storm skies; it looms more than it runs.
+What this means for the game (to decide with zaiyh, not yet decided):
+- Test 3 sizes may need to go higher (8x to 10x+) to get this look; check whether an NPC that big can still path and catch.
+- A giant this tall may suit a "stalker that steps over things" more than a fast runner. Catching could be a grab or a foot slam with a big radius.
+- A custom long-legged model needs its own mesh and animation (Blender, then import); NPC custom outfits are Experimental and block publishing (see Beast test plan).
