@@ -10,7 +10,7 @@ do local ids = {}; for _, id in FACES do ids[#ids + 1] = id end; pcall(function(
 -- shot_mix 2026-12-16: 21 shots measured a size closer than the approved paper size; each is pulled back from its
 -- subject by this factor (lens: the camera path moves out along the line to the look point; near: the distance grows)
 local PULLS = { s12 = 1.75, s20 = 1.55, s26 = 1.9, s31 = 1.4, s32 = 1.5, s33 = 2.1, s35 = 1.5, s38 = 1.8, s40 = 1.35,
-   s46 = 1.45,  s49 = 1.45, s52 = 1.45, s53 = 1.9, s60 = 1.95, s62 = 1.35, s66b = 1.8 }
+   s46 = 1.45,  s49 = 1.45, s53 = 1.9, s60 = 1.95, s62 = 1.35, s66b = 1.8 }
 local PULL = 1
 local lens0 = lens
 local function lens(base, p0, p1, l0, l1, u, T)
@@ -377,35 +377,35 @@ shot(53.63, 54.30, "s40 you fell", "stairs", function(t, u, d, T) return plead(t
 
 ---------------------------------------------------------------- THRONE again: the judgement
 -- s14 An old king stood over us: low, looking up at the King on the dais, Vera beside the throne
-shot(16.67, 18.36, "s14 old king", "throne", function(t, u, d, T)
+shot(16.67, 18.36, "s14 old king", "thronelit", function(t, u, d, T)
   throne(T)
   return lens(O, V(-3.2, 2.4, -48.6), V(-3.0, 2.6, -50.0), V(1.2, 9.2, -68), V(1.2, 9.4, -68), 1 - u, T), 46
 end)
 -- s15 "Welcome, heroes.": spreads his arms, talking
-shot(18.36, 19.66, "s15 welcome heroes", "throne", function(t, u, d, T)
+shot(18.36, 19.66, "s15 welcome heroes", "thronelit", function(t, u, d, T)
   throne(T); local king = A.King
   local k = ease(u / 0.5); arm(king, "R", 20 + 55 * k, 38 * k); arm(king, "L", 20 + 55 * k, -38 * k); head(king, 4, 0); talk(king, "King", nil, t)
   return lens(O, V(1.2, 8.6, -60.4), V(0.9, 8.7, -61.6), V(0, 9.7, -69.3), V(0, 9.7, -69.3), u, T), 40
 end)
 -- s16 "Monsters burn a new village every night.": over the King's shoulder out of the tall window
-shot(19.66, 21.64, "s16 villages burn", "throne", function(t, u, d, T)
+shot(19.66, 21.64, "s16 villages burn", "thronelit", function(t, u, d, T)
   throne(T); local king = A.King; talk(king, "King", nil, t); head(king, 0, -40)
   return lens(O, V(1.4, 10.4, -63.2), V(0.6, 10.6, -64.6), V(-9.0, 12.5, -80), V(-9.0, 13.0, -80), u, T), 44   -- the left window (Vera's chair blocks the right)
 end)
 -- s17 You four are the only ones: he points down at the four, grave
-shot(21.64, 23.42, "s17 you four", "throne", function(t, u, d, T)
+shot(21.64, 23.42, "s17 you four", "thronelit", function(t, u, d, T)
   throne(T); local king = A.King
   local k = ease(u / 0.4); arm(king, "R", 20 + 62 * k, -6); head(king, -10, 0); bend(king, 6 * k, 0); talk(king, "King", nil, t)
   return lens(O, V(4.6, 8.4, -62.4), V(4.0, 8.5, -63.4), V(0, 9.6, -69.3), V(0, 9.6, -69.3), u, T), 40
 end)
 -- s18 who can save our world.": over his shoulder, the four look up at him, the circle at their feet
-shot(23.42, 24.93, "s18 save our world", "throne", function(t, u, d, T)
+shot(23.42, 24.93, "s18 save our world", "thronelit", function(t, u, d, T)
   throne(T, { theoFace = "shocked2", swordFace = "shocked2", spearFace = "shocked2", bowFace = "shocked2" }); talk(A.King, "King", nil, t)
   for _, n in { "Sword", "Spear", "Bow", "Theo" } do head(A[n], 14, 0) end
   return lens(O, V(-1.4, 10.4, -66.0), V(-1.4, 10.2, -65.0), V(0, 4.6, -30), V(0, 4.6, -30), u, T), 38
 end)
 -- s19 Then every knight in the room knelt to us: a wave down the aisle, from the far end toward the lens
-shot(24.93, 27.19, "s19 knights knelt", "throne", function(t, u, d, T)
+shot(24.93, 27.19, "s19 knights knelt", "thronelit", function(t, u, d, T)
   throne(T)
   for i, z in { -12, -2, 8, 18, 28, 38 } do
     for _, s in { -1, 1 } do local r = A["Knight" .. i .. s]
@@ -421,7 +421,7 @@ local function knelt(T)   -- the knights after s19: all down on one knee
   end
 end
 -- s20 His daughter, Princess Vera: she walks down the dais steps
-shot(27.19, 28.54, "s20 princess Vera", "throne", function(t, u, d, T)
+shot(27.19, 28.54, "s20 princess Vera", "thronelit", function(t, u, d, T)
   throne(T); knelt(T)
   local z = -51.0 + 3.2 * t   -- on the floor below the dais steps (they reach z -52) (on the steps her feet went through them)
   local v = A.Vera; put(v, O.X + 3.2, 10, z, O.X + 1.5, 0); clip(v, "walk_in_place", t); face(v, "Vera", "happy"); head(v, 0, 0)
@@ -429,14 +429,14 @@ shot(27.19, 28.54, "s20 princess Vera", "throne", function(t, u, d, T)
   return near(v, 25, 6.5, -0.6, u, T, 42)
 end)
 -- s21 came straight to me: she stops in front of Theo and smiles; he looks away, shy
-shot(28.54, 29.61, "s21 straight to me", "throne", function(t, u, d, T)
+shot(28.54, 29.61, "s21 straight to me", "thronelit", function(t, u, d, T)
   throne(T, { theoFace = "happy" }); knelt(T)
   local v = A.Vera; put(v, O.X + 1.5, 10, -32.4, O.X + 1.5, 0); clip(v, "breathing_idle", T); talk(v, "Vera", nil, t)
   head(A.Theo, -10, 30 * ease(u / 0.5))
   return lens(O, V(-1.6, 9.0, -45.0), V(-1.0, 9.0, -44.6), V(1.0, 4.2, -30.8), V(1.0, 4.2, -30.8), u, T), 40   -- from the throne side, past her shoulder to his face: the heroes stand in a line at z -30.2, so both sides and his back were blocked
 end)
 -- s41 The king didn't even ask: Theo on his knees held by two guards below the dais; the King turns his back
-shot(54.30, 55.74, "s41 the king didn't ask", "throne", function(t, u, d, T)
+shot(54.30, 55.74, "s41 the king didn't ask", "thronelit", function(t, u, d, T)
   throne(T, { noTheo = true, swordFace = "sad2", spearFace = "sad2", bowFace = "sad2" }); knelt(T)
   local th = actor("Theo"); put(th, O.X, 6, -48, O.X, -80); Act.play(th, "kneel", 2, { ph = T }); face(th, "Theo", "shocked2"); head(th, 18, 0)
   arm(th, "R", 30, 30); arm(th, "L", 30, 30)
@@ -446,7 +446,7 @@ shot(54.30, 55.74, "s41 the king didn't ask", "throne", function(t, u, d, T)
   return lens(O, V(-3.0, 6.8, -39.0), V(-2.6, 6.8, -40.0), V(0.5, 7.6, -60), V(0, 8.0, -60), u, T), 46
 end)
 -- s42 The other three heroes looked at the floor
-shot(55.74, 57.50, "s42 looked at the floor", "throne", function(t, u, d, T)
+shot(55.74, 57.50, "s42 looked at the floor", "thronelit", function(t, u, d, T)
   local s, p, b = throne(T, { noTheo = true, swordFace = "sad2", spearFace = "sad2", bowFace = "sad2" }); knelt(T)
   local k = ease(u / 0.5)
   head(s, -22 * k, 18 * k); head(p, -26 * k, -10 * k); head(b, -20 * k, -24 * k)
@@ -588,7 +588,7 @@ shot(69.11, 70.56, "s51 she picked me", "stairsfb", function(t, u, d, T) return 
 shot(70.56, 72.44, "s52 don't know why", "cell", function(t, u, d, T)
   cellFx(T); door(0); plug(0)
   local th = cot(T); head(th, -24, 0); bend(th, 16, 0)
-  return lens(CO, V(-1.6, 2.8, 7.4), V(-1.3, 2.8, 7.0), V(4.4, 3.0, -10.2), V(4.4, 3.0, -10.2), u, T), 48
+  return lens(CO, V(-1.6, 2.8, 7.4), V(-1.3, 2.8, 7.0), V(4.4, 3.0, -10.2), V(4.4, 3.0, -10.2), u, T), 56   -- wider lens, not pulled (pulled, it went through the corridor wall)
 end)
 -- s53 I sat in the dark for hours: he hugs his knees, torch flicker
 local function hug(th, T) arm(th, "R", 48, -16); arm(th, "L", 48, -16); bend(th, 26, 0); head(th, -24 + 2 * math.sin(T * 0.6), 0) end

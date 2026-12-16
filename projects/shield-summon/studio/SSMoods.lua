@@ -7,6 +7,7 @@ M.moods = {
   -- throne hall, the summoning: cool afternoon daylight through the aisle windows, cream stone reads cream (not orange);
   -- smoky haze outside so the burning villages sit in a grey-brown sky
   throne     = { ClockTime = 15.2, Lat = -10, Brightness = 2.8, Ambient = { 128, 128, 132 }, OutdoorAmbient = { 140, 140, 148 }, Exposure = 0.35, Tint = { 244, 246, 255 }, Contrast = 0.08, Sat = 0.05, Haze = 1.4, AtmCol = { 170, 160, 150 }, Decay = { 120, 96, 84 }, Clouds = 0.55, SunCol = { 236, 238, 250 } },
+  thronelit = { ClockTime = 15.2, Lat = -10, Brightness = 2.8, Ambient = { 128, 128, 132 }, OutdoorAmbient = { 140, 140, 148 }, Exposure = 0.35, Tint = { 244, 246, 255 }, Contrast = 0.08, Sat = 0.05, Haze = 1.4, AtmCol = { 170, 160, 150 }, Decay = { 120, 96, 84 }, Clouds = 0.55, SunCol = { 236, 238, 250 } },   -- the throne after V1 (s14-s42): same light, its own brighter grade
   -- the replays in the cell: the throne hall drained and flatter
   thronecold = { ClockTime = 15.2, Lat = -10, Brightness = 2.2, Ambient = { 120, 124, 134 }, OutdoorAmbient = { 130, 136, 150 }, Exposure = -0.2, Tint = { 226, 232, 248 }, Contrast = 0.04, Sat = -0.55, Haze = 1.4, AtmCol = { 160, 162, 170 }, Decay = { 110, 112, 124 }, Clouds = 0.55, SunCol = { 220, 228, 250 } },
   -- modern street, s4-s5: grey overcast afternoon, soft shadows, neutral-cool; the white flash is an effect, not the mood
