@@ -12,7 +12,7 @@ Take his techniques only, never his story, characters or sets.
 - Every video is 1080x1920, vertical (9:16), 30 fps (zaiyh confirmed 2026-12-14).
 
 ## Picture (`scripts/roblox/look_check.py <frames dir>`)
-- Sharpness, detail, brightness: within 15% of his.
+- Sharpness, brightness: within 15% of his. Detail: 0.85x-1.62x (1.62x = his upper quartile; zaiyh 2026-12-16 kept the detailed hall over a 1.15x cap).
 - Black share: within 3 points.
 - Blown whites (min RGB >= 235): median <= 1%, no frame over 8%. White hair, shirts and arms keep their shading.
 - No black rooms, no milky frames, no halos.

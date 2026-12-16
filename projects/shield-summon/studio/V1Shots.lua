@@ -252,7 +252,7 @@ shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
   fl.Size = V(0.05, 0.5 + 5 * k, 0.5 + 5 * k); fl.CFrame = CFrame.new(ST.X + x, g + 0.03, 9.5) * CFrame.Angles(0, 0, rad(90))
   fl.Transparency = k > 0 and 0.15 or 1; fl.PointLight.Brightness = 6 * k; fl.PointLight.Range = 4 + 12 * k
   -- three-quarter front, leading him down the pavement (straight across read as a flat side profile)
-  return lens(ST, V(x + 15.5, 3.6, -8.0), V(x + 14.0, 3.6, -7.0), V(x + 1.0, 5.6, 9.5), V(x + 1.2, 5.6, 9.5), u, T), 50   -- paper W: the street
+  return lens(ST, V(x + 15.5, 3.6, -8.0), V(x + 14.0, 3.6, -7.0), V(x + 1.0, 6.4, 9.5), V(x + 1.2, 6.4, 9.5), u, T), 50   -- paper W: the street
 end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
