@@ -764,7 +764,8 @@ train_test_device := class(creative_device):
         if (InStop?, not R.Held?, R.Bottles > 0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
             set R.Bottles -= 1
             Print("BT|THROW left={R.Bottles}")
-            Aim := V(1.0, 0.0, 0.0) * (/UnrealEngine.com/Temporary/SpatialMath:)FromRotation(C.GetViewRotation())
+            Look := ViewDirection(C)
+            Aim := V(Look(0), Look(1), Look(2))
             spawn{ FlyBottle(Sim, Here + V(0.0, 0.0, 70.0), Aim) }
 
     # A simple arc: 15 m/s and gravity. It shatters on the ground or on cover, and he runs to the sound.
@@ -960,9 +961,57 @@ train_test_device := class(creative_device):
         for (H : Huds):
             H.HideResult()
 
-    SetUpSound():void = {}
-    Sfx(Key:string, Where:vector3):void = {}
-    SfxFor(Key:string, P:player):void = {}
-    SfxAll(Key:string):void = {}
-    Music(Key:string, On:logic):void = {}
+    # ------------------------------------------------------------------ sound
+    # Every sound is an Audio Player device (label SND_*), found by its tag. 3D ones are moved to where the noise is.
+    var Sounds:[string]audio_player_device = map{}
+    var Playing:[string]logic = map{}
+
+    SetUpSound():void =
+        FindSound("scream", snd_scream_tag{})
+        FindSound("growl1", snd_growl1_tag{})
+        FindSound("growl2", snd_growl2_tag{})
+        FindSound("breath", snd_breath_tag{})
+        FindSound("step", snd_step_tag{})
+        FindSound("glass", snd_glass_tag{})
+        FindSound("seedin", snd_seedin_tag{})
+        FindSound("jumpscare", snd_jumpscare_tag{})
+        FindSound("pick", snd_pick_tag{})
+        FindSound("whistle", snd_whistle_tag{})
+        FindSound("spotted", snd_spotted_tag{})
+        FindSound("heart", snd_heart_tag{})
+        FindSound("train", snd_train_tag{})
+        FindSound("suspense", snd_suspense_tag{})
+        FindSound("chase", snd_chase_tag{})
+        Print("BT|SOUND found={Sounds.Length} of 15")
+
+    FindSound(Key:string, Marker:tag):void =
+        for (O : GetCreativeObjectsWithTag(Marker), D := audio_player_device[O]):
+            if (set Sounds[Key] = D) {}
+
+    # At a place in the world.
+    Sfx(Key:string, Where:vector3):void =
+        Name := if (Key = "growl") then (if (GetRandomInt(0, 1) = 0) then "growl1" else "growl2") else Key
+        if (D := Sounds[Name]):
+            MoveDevice(D, Where.Forward, Where.Left, Where.Up + 150.0)
+            D.Play()
+
+    # Only for one player, at full volume.
+    SfxFor(Key:string, P:player):void =
+        if (D := Sounds[Key]):
+            D.Play(P)
+
+    SfxAll(Key:string):void =
+        if (D := Sounds[Key]):
+            for (P : Players()):
+                D.Play(P)
+
+    # Loops: starting one that already plays does nothing.
+    Music(Key:string, On:logic):void =
+        Was := Playing[Key] or false
+        if (On <> Was, D := Sounds[Key]):
+            if (set Playing[Key] = On) {}
+            for (P : Players()):
+                if (On?) then D.Play(P) else D.Stop(P)
+            if (Key = "chase", On?, InStop?):
+                SfxAll("spotted")
 

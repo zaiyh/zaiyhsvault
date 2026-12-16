@@ -764,7 +764,8 @@ train_test_device := class(creative_device):
         if (InStop?, not R.Held?, R.Bottles > 0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
             set R.Bottles -= 1
             Print("BT|THROW left={R.Bottles}")
-            Aim := V(1.0, 0.0, 0.0) * (/UnrealEngine.com/Temporary/SpatialMath:)FromRotation(C.GetViewRotation())
+            Look := ViewDirection(C)
+            Aim := V(Look(0), Look(1), Look(2))
             spawn{ FlyBottle(Sim, Here + V(0.0, 0.0, 70.0), Aim) }
 
     # A simple arc: 15 m/s and gravity. It shatters on the ground or on cover, and he runs to the sound.

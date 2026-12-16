@@ -329,3 +329,13 @@ He tests when he's back and says what to fix. No approval needed between rounds.
 - Make ALL the maps. Build the train, inside and outside. Jump scare (may look up references).
 - Bottles: found on the ground, thrown, the beast runs to the noise so you can escape. Start with: Easy 2, Medium 1, Hard 0 (find one).
 - Target: 12 stop maps (Easy uses 3, Medium 6, Hard 12), one per 5120 cm tile.
+
+## Round 2 code (2026-12-16 evening): compiles, NOT played
+- Game file is built: Saved/bt/game.verse.in + lobby_parts.json + sound.verse.in -> `python build_game.py` -> Content/train_test_device.verse (cubes stand in for seed/bottle/tunnel until the Train meshes exist).
+- Beast moods: wander -> investigate (noise) -> chase (sight) -> search -> wander; lured 7 s by a bottle. Standing still = unseen unless he is already chasing you. Cover boxes block sight, he walks around anything over 2.5 m.
+- Seeds needed: Easy 3, Medium 4, Hard 5 (+1 per extra player). Put into the hopper by the train door. No seeds at 0:00 = train stays, he knows where you are ("frenzy"). Everyone aboard with the seeds in = leaves early.
+- Bottles at the start: Easy 2, Medium 1, Hard 0. Throw = fire button (GetPlayerInput WeaponPrimary).
+- Missed the train: jump scare, solo starts the next stop with one life fewer (none left = over), co-op sits out the next stop.
+- Ride: RideCamera device (tag ride_camera_tag, AddToPlayersOnStart MUST stay False). Tunnel at x 1000..11000, y 0.
+- Sounds: 15 own synthesised WAVs (sound/make_sounds.py) on Audio Player devices SND_BT_*, tagged snd_*_tag (tagsounds.py).
+- Workflow "beast-train-maps" builds 12 stops (stops/*.json), train meshes, sounds. After it: gen_stops.py, trains.py, build_game.py, save, push.
