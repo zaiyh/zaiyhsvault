@@ -56,8 +56,37 @@ train_test_device := class(creative_device):
     @editable EasyPad:trigger_device = trigger_device{}
     @editable MediumPad:trigger_device = trigger_device{}
     @editable HardPad:trigger_device = trigger_device{}
-    ModePickSeconds:float = 60.0
+    # zaiyh 2026-12-16: pick a mode on its pad (you can change your mind), then step on START. Labels float over each pad.
+    @editable StartPad:trigger_device = trigger_device{}
+    @editable EasyLabel:billboard_device = billboard_device{}
+    @editable MediumLabel:billboard_device = billboard_device{}
+    @editable HardLabel:billboard_device = billboard_device{}
+    @editable StartLabel:billboard_device = billboard_device{}
+    var Mode:int = 1
     var StopsToWin:int = 3
+    # Hearing (zaiyh): Easy hears only sprinting (and jumps); Medium and Hard also hear normal running.
+    # Judged by real speed: Fortnite's sprint flag stays "on" even while crouch-walking (played 21:00).
+    # Measured: crouch-walk ~250 cm/s, sprint (holding W) ~550, run ~450. Crouch-walking is always quiet.
+    var HearsRunning:logic = false
+    RunCm:float = 330.0
+    SprintCm:float = 500.0
+    var Speeds:[player]float = map{}
+    var LastAt:[player]vector3 = map{}
+    # One run: seeds picked up this run (banked into BTSeeds at the end), who got caught, stops survived.
+    var RunSeeds:[player]int = map{}
+    var CaughtInRun:[player]logic = map{}
+    var CaughtInStop:[player]logic = map{}
+    var StopsSurvived:[player]int = map{}
+    var AchAtStart:[player]int = map{}
+    var HurriedThisStop:logic = false
+    # A solo player who loses a life goes back to the stop's landing spot and the beast back to its start,
+    # so the next catch is never a cheap one ~13 s later.
+    var ResetBeast:logic = false
+    var LivesLeft:int = 2
+    var CurLap:int = 0
+    var Huds:[player]bt_hud = map{}
+    # Test aid: positions and speeds in the log. Turn off before publishing.
+    DebugLogs:logic = true
     @editable EndGame:end_game_device = end_game_device{}
     # Horror sting for the caught player (Fortnite's MX_SurvivalHorror_DBNO_Victim_PickedUp cue on an Audio Player).
     @editable CaughtMusic:audio_player_device = audio_player_device{}
@@ -84,27 +113,43 @@ train_test_device := class(creative_device):
             BuildStop(Sim)
             LoadSeeds()
             ListenLoud()
-            PickMode()
-            var Lap:int = 0
+            spawn{ WatchPad(EasyPad, "Easy") }
+            spawn{ WatchPad(MediumPad, "Medium") }
+            spawn{ WatchPad(HardPad, "Hard") }
+            spawn{ WatchPad(StartPad, "Start") }
             loop:
-                set Lap += 1
-                set Held = map{}
-                MoveAll("TRAIN", Lap, V(TrainForward, TrainLeft, TrainUp + 120.0))
-                WatchRide(Lap)
-                MoveAll("STOP", Lap, V(-1500.0, StopLeft, 120.0))
-                AddSeed()
-                RunBeast(Lap)
-                if (GameOver?):
-                    Print("BT|RUNEND laps={Lap}")
-                    break
-                if (Lap >= StopsToWin):
-                    Print("BT|WIN stops={Lap}")
-                    set GameOver = true
-                    if (First := GetPlayspace().GetPlayers()[0]):
-                        EndGame.Activate(First)
-                    break
+                Lobby()
+                Lap := RunGame()
+                Results(Lap)
         else:
             Print("BT|FAIL no simulation entity")
+
+    RunGame()<suspends>:int =
+        set GameOver = false
+        for (P : GetPlayspace().GetPlayers()):
+            if (set RunSeeds[P] = 0, set CaughtInRun[P] = false, set StopsSurvived[P] = 0, set AchAtStart[P] = GetProfile(P).Unlocked.Length) {}
+        var Lap:int = 0
+        loop:
+            set Lap += 1
+            set CurLap = Lap
+            set Held = map{}
+            set LivesLeft = SoloLives
+            UpdateBars()
+            MoveAll("TRAIN", Lap, V(TrainForward, TrainLeft, TrainUp + 120.0))
+            WatchRide(Lap)
+            MoveAll("STOP", Lap, V(-1500.0, StopLeft, 120.0))
+            AddSeed()
+            set HurriedThisStop = false
+            set CaughtInStop = map{}
+            RunBeast(Lap)
+            if (GameOver?):
+                Print("BT|RUNEND laps={Lap}")
+                break
+            StopDone()
+            if (Lap >= StopsToWin):
+                Print("BT|WIN stops={Lap}")
+                break
+        Lap
 
     BuildTrain(Sim:entity):void =
         AddCube(Sim, V(TrainForward, TrainLeft, TrainUp - 10.0), V(1600.0, 500.0, 20.0))
@@ -175,8 +220,10 @@ train_test_device := class(creative_device):
         if (A := Char.GetAgent[], P := player[A], set JumpedAt[P] = GetSimulationElapsedTime()):
             Print("BT|LOUD jump t={GetSimulationElapsedTime()}")
 
+    # Loud = sprinting, a jump in the last LoudSeconds, or moving faster than this mode lets you (see HearsRunning).
     IsLoud(P:player)<transacts><decides>:void =
-        (Sprinting[P]?) or (GetSimulationElapsedTime() - (JumpedAt[P] or -100.0) < LoudSeconds)
+        Limit := if (HearsRunning?) then RunCm else SprintCm
+        (GetSimulationElapsedTime() - (JumpedAt[P] or -100.0) < LoudSeconds) or ((Speeds[P] or 0.0) > Limit)
 
     OnOff(L:logic)<computes>:string = if (L?) then "on" else "off"
 
@@ -188,47 +235,154 @@ train_test_device := class(creative_device):
                 Print("BT|SEEDS new player")
                 if (set BTSeeds[P] = 0) {}
 
-    PickMode()<suspends>:void =
-        # Test aid: log every pad step with where the player stood.
-        spawn{ WatchPad(EasyPad, "Easy") }
-        spawn{ WatchPad(MediumPad, "Medium") }
-        spawn{ WatchPad(HardPad, "Hard") }
-        for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
-            At := Body.GetGlobalTransform().Translation
-            Print("BT|SPAWNPOS fwd={At.Forward} left={At.Left} up={At.Up}")
-        Mode := race:
-            block:
-                EasyPad.TriggeredEvent.Await()
-                1
-            block:
-                MediumPad.TriggeredEvent.Await()
-                2
-            block:
-                HardPad.TriggeredEvent.Await()
-                3
-            block:
-                Sleep(ModePickSeconds)
-                0
-            block:
-                # Test aid: where each player stands while picking (pads: Easy fwd -300, Medium 0, Hard 300; all left -450).
-                loop:
-                    Sleep(1.0)
-                    for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
-                        At := Body.GetGlobalTransform().Translation
-                        Print("BT|PICKPOS fwd={At.Forward} left={At.Left}")
-                -1
-        if (Mode = 2):
-            set StopsToWin = 6
-            set GiantSpeed = 150.0
-            set GiantFastSpeed = 450.0
-        else if (Mode = 3):
+    # Lobby: the board shows the chosen mode, your saved stats and achievements. Pads change the mode, START begins.
+    Lobby()<suspends>:void =
+        for (P : GetPlayspace().GetPlayers()):
+            GetHud(P)
+        for (B : array{EasyPad, MediumPad, HardPad, StartPad}):
+            B.Enable()
+        ShowLabels()
+        UpdateLobby()
+        loop:
+            Picked := race:
+                block:
+                    EasyPad.TriggeredEvent.Await()
+                    1
+                block:
+                    MediumPad.TriggeredEvent.Await()
+                    2
+                block:
+                    HardPad.TriggeredEvent.Await()
+                    3
+                block:
+                    StartPad.TriggeredEvent.Await()
+                    0
+                block:
+                    loop:
+                        Sleep(1.0)
+                        if (DebugLogs?):
+                            for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
+                                At := Body.GetGlobalTransform().Translation
+                                Print("BT|PICKPOS fwd={At.Forward} left={At.Left}")
+                    -1
+            if (Picked = 0):
+                break
+            set Mode = Picked
+            Print("BT|MODE selected={ModeName(Mode)}")
+            ShowLabels()
+            UpdateLobby()
+        ApplyMode()
+        for (B : array{EasyPad, MediumPad, HardPad, StartPad}):
+            B.Disable()
+        StartLabel.SetText(BTMsg("{ModeName(Mode)} - GOOD LUCK"))
+        for (H : Huds):
+            H.HideLobby()
+
+    ApplyMode():void =
+        if (Mode = 3):
             set StopsToWin = 12
             set GiantSpeed = 170.0
             set GiantFastSpeed = 480.0
             set SoloLives = 1
-        Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives}")
-        for (B : array{EasyPad, MediumPad, HardPad}):
-            B.Disable()
+            set HearsRunning = true
+        else if (Mode = 2):
+            set StopsToWin = 6
+            set GiantSpeed = 150.0
+            set GiantFastSpeed = 450.0
+            set SoloLives = 2
+            set HearsRunning = true
+        else:
+            set StopsToWin = 3
+            set GiantSpeed = 120.0
+            set GiantFastSpeed = 400.0
+            set SoloLives = 2
+            set HearsRunning = false
+        Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives} hears_running={OnOff(HearsRunning)}")
+
+    ModeName(M:int)<computes>:string = if (M = 3) then "HARD" else if (M = 2) then "MEDIUM" else "EASY"
+
+    ModeRule(M:int)<computes>:string =
+        if (M = 3) then "12 stops. Fastest beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. ONLY 1 LIFE."
+        else if (M = 2) then "6 stops. Faster beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. 2 lives each stop."
+        else "3 stops. Slow beast. Only hears SPRINTING and jumping.\nRunning and crouch-walking are quiet. 2 lives each stop."
+
+    ShowLabels():void =
+        for (L : array{EasyLabel, MediumLabel, HardLabel, StartLabel}):
+            L.SetTextSize(40)
+        for (I -> L : array{EasyLabel, MediumLabel, HardLabel}, M := I + 1):
+            Stops := if (M = 3) then 12 else if (M = 2) then 6 else 3
+            L.SetText(BTMsg(if (M = Mode) then ">> {ModeName(M)} <<\n{Stops} stops - PICKED" else "{ModeName(M)}\n{Stops} stops"))
+        StartLabel.SetText(BTMsg("START\nstep here to play {ModeName(Mode)}"))
+
+    GetHud(P:player):bt_hud =
+        if (H := Huds[P]) then H else:
+            H := bt_hud{}
+            H.Attach(P)
+            if (set Huds[P] = H) {}
+            H
+
+    UpdateLobby():void =
+        for (P -> H : Huds):
+            Pr := GetProfile(P)
+            Bank := BTSeeds[P] or 0
+            var Lines:string = ""
+            for (A : BTAchievements):
+                Mark := if (HasAch[Pr, A.Id]) then "[X] " else "[   ] "
+                set Lines += Mark + A.Name + " - " + A.How + "\n"
+            H.ShowLobby("BEAST TRAIN\n\nMODE: {ModeName(Mode)}\n{ModeRule(Mode)}\n\n1. Stand on EASY, MEDIUM or HARD\n2. Step on START (behind you) to play\n\nSeeds banked: {Bank}     Runs: {Pr.Runs}     Best: {Pr.BestStops} stops\nWins:  Easy {Pr.WinsEasy}   Medium {Pr.WinsMedium}   Hard {Pr.WinsHard}\n\nACHIEVEMENTS  {Pr.Unlocked.Length} / {BTAchievements.Length}\n" + Lines)
+
+    UpdateBars():void =
+        Solo := if (GetPlayspace().GetPlayers().Length = 1) then true else false
+        for (P -> H : Huds):
+            Lives := if (Solo?) then "Lives {LivesLeft}" else "Free caught friends!"
+            H.SetBar("{ModeName(Mode)}   |   Stop {CurLap} of {StopsToWin}   |   {Lives}   |   Seeds {RunSeeds[P] or 0}")
+
+    Unlock(P:player, Id:string):void =
+        Pr := GetProfile(P)
+        if (not HasAch[Pr, Id]):
+            if (set BTProfile[P] = bt_profile{Unlocked := Pr.Unlocked + array{Id}, WinsEasy := Pr.WinsEasy, WinsMedium := Pr.WinsMedium, WinsHard := Pr.WinsHard, BestStops := Pr.BestStops, TotalStops := Pr.TotalStops, Runs := Pr.Runs}):
+                Print("BT|ACH {Id}")
+                for (A : BTAchievements, A.Id = Id, H := Huds[P]):
+                    spawn{ H.ShowToast("ACHIEVEMENT UNLOCKED\n{A.Name} - {A.How}") }
+
+    # After a stop: everyone still free who was not caught this stop survived it.
+    StopDone():void =
+        for (P : GetPlayspace().GetPlayers(), not Held[P]?):
+            if (Old := StopsSurvived[P], set StopsSurvived[P] = Old + 1) {}
+            Unlock(P, "first_stop")
+            if (not CaughtInStop[P]?, not HurriedThisStop?):
+                Unlock(P, "quiet")
+
+    Results(Lap:int)<suspends>:void =
+        Won := if (GameOver?) then false else true
+        for (P : GetPlayspace().GetPlayers()):
+            Pr := GetProfile(P)
+            Stops := StopsSurvived[P] or 0
+            Got := RunSeeds[P] or 0
+            Bank := (BTSeeds[P] or 0) + Got
+            if (set BTSeeds[P] = Bank) {}
+            WE := Pr.WinsEasy + (if (Won?, Mode = 1) then 1 else 0)
+            WM := Pr.WinsMedium + (if (Won?, Mode = 2) then 1 else 0)
+            WH := Pr.WinsHard + (if (Won?, Mode = 3) then 1 else 0)
+            Total := Pr.TotalStops + Stops
+            if (set BTProfile[P] = bt_profile{Unlocked := Pr.Unlocked, WinsEasy := WE, WinsMedium := WM, WinsHard := WH, BestStops := Max(Pr.BestStops, Stops), TotalStops := Total, Runs := Pr.Runs + 1}) {}
+            Print("BT|RESULT won={OnOff(Won)} mode={Mode} stops={Stops} seeds={Got} bank={Bank} runs={Pr.Runs + 1}")
+            if (Won?):
+                Unlock(P, if (Mode = 3) then "hard_win" else if (Mode = 2) then "medium_win" else "easy_win")
+                if (CaughtInRun[P]?) then Unlock(P, "close_call") else Unlock(P, "untouched")
+                if (WE > 0, WM > 0, WH > 0):
+                    Unlock(P, "all_modes")
+            if (Bank >= 50):
+                Unlock(P, "bank50")
+            if (Total >= 25):
+                Unlock(P, "stops25")
+            New := GetProfile(P).Unlocked.Length - (AchAtStart[P] or 0)
+            if (H := Huds[P]):
+                H.ShowResult(Won, "{ModeName(Mode)}  -  survived {Stops} of {StopsToWin} stops\n\nSeeds this run: {Got}     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the lobby in a moment...")
+        MoveAll("LOBBY", Lap, V(-75.0, 0.0, 120.0))
+        Sleep(8.0)
+        for (H : Huds):
+            H.HideResult()
 
     WatchPad(Pad:trigger_device, Name:string)<suspends>:void =
         loop:
@@ -242,10 +396,9 @@ train_test_device := class(creative_device):
     EndRun(P:player, Why:string):void =
         set GameOver = true
         Print("BT|GAMEOVER reason={Why}")
-        EndGame.Activate(P)
 
     DropHalfSeeds(P:player):void =
-        if (Old := BTSeeds[P], Dropped := Quotient[Old, 2], set BTSeeds[P] = Old - Dropped):
+        if (Old := RunSeeds[P], Dropped := Quotient[Old, 2], set RunSeeds[P] = Old - Dropped):
             Print("BT|DROP seeds_before={Old} dropped={Dropped} now={Old - Dropped}")
 
     # Frees P if a teammate who is not being held walks up within ReviveSeconds.
@@ -263,19 +416,26 @@ train_test_device := class(creative_device):
                 Print("BT|REVIVE moved_off_hold (next lap started)")
                 break
             var Saver:?vector3 = false
+            var SaverP:?player = false
             for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QB := QC.GetEntity[]):
                 QPos := QB.GetGlobalTransform().Translation
                 if (Flat(QPos, Hold) < ReviveCm):
                     set Saver = option{QPos}
+                    set SaverP = option{Q}
             if (At := Saver?):
                 if (Char := P.GetFortCharacter[], Char.TeleportTo[At + V(0.0, 150.0, 50.0), IdentityRotation()], set Held[P] = false):
                     Print("BT|REVIVED after_s={GetSimulationElapsedTime() - T0} (can be caught again)")
+                if (Q := SaverP?):
+                    Unlock(Q, "revive")
                 break
 
     AddSeed():void =
         for (P : GetPlayspace().GetPlayers()):
-            if (Old := BTSeeds[P], set BTSeeds[P] = Old + 1):
+            if (Old := RunSeeds[P], set RunSeeds[P] = Old + 1):
                 Print("BT|SEEDS now={Old + 1}")
+                if (Old + 1 >= 10):
+                    Unlock(P, "seeds10")
+        UpdateBars()
 
     # Tests 2 and 3: one beast per stop. It is removed when the stop ends.
     RunBeast(Lap:int)<suspends>:void =
@@ -289,13 +449,18 @@ train_test_device := class(creative_device):
         Start := GetSimulationElapsedTime()
         if (Sim := GetSimulationEntity[]):
             G := MakeWalkerGiant(Sim, V(-3000.0, StopLeft, 0.0))
+            set LastAt = map{}
+            set Speeds = map{}
+            set ResetBeast = false
             Print("BT|GIANT lap={Lap} spawned=yes yaw_sign={G.YawSign} pitch_sign={G.PitchSign}")
             race:
                 WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
                 WalkGiant(G)
             G.Remove()
+            for (H : Huds):
+                H.SetWarning(false)
         Remaining := StopSeconds - (GetSimulationElapsedTime() - Start)
-        if (Remaining > 0.0):
+        if (Remaining > 0.0, not GameOver?):
             Sleep(Remaining)
 
     WalkGiant(G:walker_giant)<suspends>:void =
@@ -304,11 +469,20 @@ train_test_device := class(creative_device):
         var LastLog:float = PrevT
         var WasHurry:logic = false
         var Moved:float = 0.0
+        # Right after a teleport the game reports a speed spike for a frame or two (played 21:14): not noise.
+        var DeafUntil:float = T0 + 1.0
         loop:
             Sleep(0.0)
             Now := GetSimulationElapsedTime()
             Dt := Now - PrevT
             set PrevT = Now
+            if (ResetBeast?):
+                set ResetBeast = false
+                set G.Pos = V(-3000.0, StopLeft, 0.0)
+                set LastAt = map{}
+                set Speeds = map{}
+                set DeafUntil = Now + 1.0
+                Print("BT|GIANT reset to start (player lost a life)")
             # Chase the nearest player within 60 m; a loud player within HearCm wins and makes it hurry.
             var Target:vector3 = G.Pos
             var Best:float = 6000.0
@@ -316,7 +490,13 @@ train_test_device := class(creative_device):
             for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PB := Char.GetEntity[]):
                 At := PB.GetGlobalTransform().Translation
                 D := Flat(At, G.Pos)
-                Loud := logic{IsLoud[P]}
+                # Horizontal speed, smoothed; a jump of over 3 m in one frame is a teleport, not movement.
+                if (Prev := LastAt[P], Stepped := Flat(At, Prev), Stepped < 300.0, Dt > 0.0):
+                    if (set Speeds[P] = (Speeds[P] or 0.0) * 0.85 + (Stepped / Dt) * 0.15) {}
+                if (set LastAt[P] = At) {}
+                Loud := if (Now >= DeafUntil, IsLoud[P]) then true else false
+                if (H := Huds[P]):
+                    H.SetWarning(if (Loud?, D < HearCm) then true else false)
                 if (Loud? and D < HearCm and not Hurry?):
                     set Hurry = true
                     set Best = D
@@ -324,6 +504,8 @@ train_test_device := class(creative_device):
                 else if (not Hurry? and D < Best):
                     set Best = D
                     set Target = At
+            if (Hurry?):
+                set HurriedThisStop = true
             if (Hurry <> WasHurry):
                 Print("BT|GIANT hurry={OnOff(Hurry)} t={Now - T0} dist_cm={Best}")
                 set WasHurry = Hurry
@@ -331,6 +513,9 @@ train_test_device := class(creative_device):
             if (Now - LastLog >= 1.0):
                 set LastLog = Now
                 Print("BT|CHASE t={Now - T0} dist_cm={Best} hurry={OnOff(Hurry)} walked_cm={Moved}")
+                if (DebugLogs?):
+                    for (P : GetPlayspace().GetPlayers()):
+                        Print("BT|SPEED cm_s={Speeds[P] or 0.0} loud={OnOff(logic{IsLoud[P]})}")
 
     RunNpcBeast(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
@@ -374,7 +559,6 @@ train_test_device := class(creative_device):
         Radius := CatchRadius * Size
         var CaughtCount:int = 0
         Solo := if (GetPlayspace().GetPlayers().Length = 1) then true else false
-        var Lives:int = SoloLives
         var GraceUntil:float = 0.0
         var Path:float = 0.0
         var PrevPos:vector3 = Body.GetGlobalTransform().Translation
@@ -398,12 +582,17 @@ train_test_device := class(creative_device):
                     Print("BT|CAUGHT lap={Lap} size={Size} after_s={GetSimulationElapsedTime() - T0} dist_cm={D} radius_cm={Radius}")
                     DropHalfSeeds(P)
                     CaughtMusic.Play(P)
+                    if (set CaughtInRun[P] = true, set CaughtInStop[P] = true) {}
                     if (Solo?):
-                        set Lives -= 1
-                        if (Lives > 0):
-                            Print("BT|LIFE lost lives_left={Lives}")
-                            if (Char.TeleportTo[V(500.0, StopLeft, 120.0), IdentityRotation()]) {}
+                        set LivesLeft -= 1
+                        UpdateBars()
+                        if (LivesLeft > 0):
+                            Print("BT|LIFE lost lives_left={LivesLeft}")
+                            if (Char.TeleportTo[V(-1500.0, StopLeft, 120.0), IdentityRotation()]) {}
+                            set ResetBeast = true
                             set GraceUntil = GetSimulationElapsedTime() + 4.0
+                            if (H := Huds[P]):
+                                spawn{ H.ShowToast("CAUGHT!  {LivesLeft} life left\nYou dropped half your seeds") }
                         else:
                             EndRun(P, "solo_out_of_lives")
                     else:

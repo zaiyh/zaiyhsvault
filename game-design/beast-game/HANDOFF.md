@@ -232,3 +232,11 @@ Python `set_actor_location` changes are not on disk until that dialog is saved.
 
 ## Achievements (zaiyh 2026-12-16, later)
 zaiyh wants achievements for the game modes. Not designed yet; do after the mode fixes.
+
+## Lobby v1 + fixes (2026-12-16, work in progress)
+- Done and played: mode pads + START pad (pick, change your mind, then START), floating labels over each pad (billboards; text widget faces actor yaw - 90),
+  hearing by measured speed (crouch-walk ~250 quiet; Easy hears > 500 = sprint; Medium/Hard hear > 330 = running), sprint flag ignored (it stays on while crouching),
+  beast + player reset after a lost life, loss screen right away, run bar, "beast hears you" warning, catch toast, 12 saved achievements, lobby -> run -> results -> lobby loop.
+- Played: Easy loss (standing still), Medium (quiet crouch, loud sprint, catch + reset, loss screen), Easy win (log only: win screen not seen on screen yet).
+- Not yet: win screen seen, Hard with new code, Quiet Feet after the 1 s teleport-deaf fix, pads only fire within ~1 m (make them bigger).
+- zaiyh rejected the HUD lobby board ("just shows them on the left"): wants a WALK-IN lobby. Asked about "Force GUI".
