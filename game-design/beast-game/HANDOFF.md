@@ -242,3 +242,14 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
 - zaiyh rejected the HUD lobby board ("just shows them on the left"): wants a WALK-IN lobby. Asked about "Force GUI".
 - Lobby reference (zaiyh 2026-12-16): `refs/lobby-01-the-pit-walkin.jpg` (Fortnite island "The Pit"). Walk-in hall, huge title sign over the
   floor, glowing in-world screens on the walls (stats/leaderboard), booths around the edge. Use the layout idea only, our own look.
+
+## UEFN MCP is on (2026-12-16) - use it instead of clicking the editor
+- Project Settings > Beta Access > Enable Project Python Scripts = ticked by me (zaiyh said do the MCP). Server: Editor Preferences > Agentic Workflows > Model Context Protocol,
+  auto-start on, http://127.0.0.1:8000/mcp. `.mcp.json` is in the studio folder and the vault (new chats load it; this chat used `test/mcp.py` / `test/ue.py`).
+- Can: place/move/delete actors, device options and event bindings, Verse read/write/build + diagnostics, start/push/stop session, read Verse output, render level views, import meshes.
+- Coordinates are engine XYZ (x fwd, y right, z up), not LUF.
+- Asset search lists things that are not placeable: always check `Exists` first (77 of 107 Grand Station pieces exist, the curved arches do not). Grid is 512 cm.
+- Lobby plan: walk-in night train station from Fortnite's own Grand Station set (RRails_Comp): 3 mode doors, START = train door at the platform, trophy wall, stats screen, 4 players. No HUD panel.
+- `ref-dreambot/` = 39 written guides copied from UEFN-dream-bot-team. No scripts, no hooks. Nothing from that repo is installed.
+- Dream-bot and Epic skill plugin reviews: `research-lobby-tools.md`.
+- train_test_device.verse has the 1 s "deaf after teleport" fix; compiled and pushed, Quiet Feet not yet seen unlocking.
