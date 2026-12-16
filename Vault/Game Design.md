@@ -24,7 +24,7 @@ Playable games, built in Unreal Editor for Fortnite (UEFN) and published to Fort
 ## Games
 | Game | Status | Notes |
 |---|---|---|
-| Beast game (no final name) | Choosing the idea | [[game-design/beast-game/ideas\|Ideas]], [[game-design/beast-game/can-it-be-built\|Can it be built?]] |
+| Beast train (no final name) | Grey-block proof test, not played yet | **[[game-design/beast-game/HANDOFF\|Handoff: start here]]**, [[game-design/beast-game/ideas\|Ideas]], [[game-design/beast-game/can-it-be-built\|Can it be built?]] |
 
 ## Where things go
 - Each game gets its own folder: `game-design/<game>/`.
