@@ -19,7 +19,7 @@ Checked 2026-12-16. Recheck before publishing: Epic changes these often. Not leg
 - Penalties run from reduced visibility to a permanent ban.
 
 ## Money
-- Engagement payouts: islands published after 2026-12-02 that PERMANENTLY replace the player's outfit don't qualify. Temporary changes and NPCs still do ([GamesBeat](https://gamesbeat.com/epic-games-draws-creator-criticism-over-monetization-restrictions-for-custom-fortnite-characters/)). Epic's detailed guidelines were still pending; read rule 1.23 first.
+- Engagement payouts: islands published on or after 2026-12-05 ([Epic](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative)) that PERMANENTLY replace the player's outfit don't qualify. Temporary changes and NPCs still do ([GamesBeat](https://gamesbeat.com/epic-games-draws-creator-criticism-over-monetization-restrictions-for-custom-fortnite-characters/)). Epic's detailed guidelines were still pending; read rule 1.23 first.
 - In-island sales: 100% of V-Bucks value through 2027-01-31, then 50%.
 
 ## Discover ([How Discover works](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite))

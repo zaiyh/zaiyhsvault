@@ -20,6 +20,7 @@ Playable games, built in Unreal Editor for Fortnite (UEFN) and published to Fort
 - [[game-design/uefn-rules|UEFN rules]]: publishing, copying, payouts, Discover
 - [[game-design/popular-2026-12|What is popular, December 2026]]
 - [[game-design/roblox-to-fortnite-gaps|Roblox hits missing from Fortnite]]
+- [[game-design/davhy-course-vs-beast-train|Davhy course vs our beast train]]: what to use, what to ignore
 
 ## Games
 | Game | Status | Notes |
