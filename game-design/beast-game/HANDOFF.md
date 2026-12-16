@@ -45,7 +45,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 |---|---|
 | 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
 | 2. Beast chases and catches | passes for 1 idle player (played 2026-12-16 after a UEFN restart): caught at 1x after 12.0 s, 2x after 11.4 s, 4x after 10.3 s; avg 1.3 m/s; 0 stuck. Running player and 2 players not run |
-| 3. Beast at 2x and 4x | FAILS on size, blocked by an Epic bug. Chase and catch work at all three. See "Beast size bug" |
+| 3. Beast at 2x and 4x | NPC sizes blocked by Epic bug; replaced by the Blender giant at 4x, which spawns, walks and catches (see "Blender giant") |
 | 7. Caught, 30 s revive, back at next stop, drops half their seeds | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
 | 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
@@ -81,6 +81,15 @@ Next to try, in order:
 - Code can build shapes with `/UnrealEngine.com/BasicShapes` cubes. `/Verse.org/SpatialMath` uses Forward, Left and Up, not X, Y and Z.
 - UEFN has a Python box at the bottom that runs `"path/to/script.py"`. Our script could not place the Verse device with `spawn_actor_from_class`, so drag it in.
 - The project also has `Saved/bt/` with two leftover helper scripts. Safe to ignore.
+
+## Blender giant (works, 2026-12-16)
+The beast is now a Blender giant walked by Verse, with no NPC. zaiyh's call: build in Blender whatever is easier there.
+- `blender/giant.py` builds the greybox giant (skull body, 4 legs of thigh + shin; about 7.8 m tall, 4x a player) as 3 FBX parts in `blender/out/`, plus `preview.png`. Run it with `blender.exe -b -P giant.py -- <out_dir>`.
+- `blender/import_giant.py` imports them into UEFN (paste its path in the Python box). The project content root is `/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e`, not `/MyProjectBeastTrainTest`. Verse sees them as `Giant.SM_Giant_Body` etc. (mesh_component).
+- `test/walker_giant.verse` builds the parts as Scene Graph entities and walks them: turns toward the nearest player within 60 m, moves at `GiantSpeed`, and swings the legs procedurally. Static meshes and Scene Graph transforms are production features, so it can be published.
+- `train_test_device` has `UseGiant` (on). The old NPC path is kept as `RunNpcBeast`.
+- Played: the giant spawns 15 m from the players, walks at 1.2 m/s and caught the idle player after 12.7 s at 3.4 m (catch radius 3.5 m). Frame: `test/shots/giant-greybox-ingame-2026-12-16.jpg`.
+- Known: it walks through blocks (the legs pass through them), the colours import washed out, and the feet slide a little. Not tested yet: a running player, 2 players, and speeding up on sprint or noise.
 
 ## Beast size bug (open, 2026-12-16)
 The definition's Scale Modifier shows big in the editor but the NPC spawns at 1x in play. This is Epic bug FORT-1143931 (forum, Aug 2026, "To Do", no fix). A related bug, FORT-1154906, says scaled custom NPCs can lose their behaviour.

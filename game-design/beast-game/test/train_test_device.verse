@@ -32,6 +32,12 @@ train_test_device := class(creative_device):
     CatchRadius:float = 200.0
     # The beast appears this far down the stop from the players (they land at Forward -1500).
     BeastForward:float = 1500.0
+    # Use the Blender giant instead of the NPC spawners (the NPC Scale Modifier is broken in play).
+    @editable UseGiant:logic = true
+    # Slow giant walk, cm/s (a player runs ~450). Kept easy for younger players.
+    GiantSpeed:float = 120.0
+    # Caught when this close to the giant's centre (under its head), cm.
+    GiantCatchCm:float = 350.0
 
     V(F:float, L:float, U:float)<computes>:vector3 = vector3{Forward := F, Left := L, Up := U}
 
@@ -132,6 +138,44 @@ train_test_device := class(creative_device):
 
     # Tests 2 and 3: one beast per stop. It is removed when the stop ends.
     RunBeast(Lap:int)<suspends>:void =
+        if (UseGiant?):
+            RunGiant(Lap)
+        else:
+            RunNpcBeast(Lap)
+
+    # The Blender giant (walker_giant.verse): walks to the nearest player, catches within GiantCatchCm.
+    RunGiant(Lap:int)<suspends>:void =
+        Start := GetSimulationElapsedTime()
+        if (Sim := GetSimulationEntity[]):
+            G := MakeWalkerGiant(Sim, V(0.0, StopLeft, 0.0))
+            Print("BT|GIANT lap={Lap} spawned=yes yaw_sign={G.YawSign} pitch_sign={G.PitchSign}")
+            race:
+                WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
+                WalkGiant(G)
+            G.Remove()
+        Remaining := StopSeconds - (GetSimulationElapsedTime() - Start)
+        if (Remaining > 0.0):
+            Sleep(Remaining)
+
+    WalkGiant(G:walker_giant)<suspends>:void =
+        var PrevT:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            Dt := Now - PrevT
+            set PrevT = Now
+            # Chase the nearest player within 60 m; caught players are back on the train, far away.
+            var Target:vector3 = G.Pos
+            var Best:float = 6000.0
+            for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PB := Char.GetEntity[]):
+                At := PB.GetGlobalTransform().Translation
+                D := Flat(At, G.Pos)
+                if (D < Best):
+                    set Best = D
+                    set Target = At
+            G.Step(Target, GiantSpeed, Dt)
+
+    RunNpcBeast(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
         if (I := Mod[Lap - 1, BeastSpawners.Length], Spawner := BeastSpawners[I]):
             Size := BeastSizes[I] or 0.0
