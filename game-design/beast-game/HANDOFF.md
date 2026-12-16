@@ -46,7 +46,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 | 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
 | 2. Beast chases and catches | written, played 2026-12-16: spawns at the stop every lap, but does NOT move. Every `NavigateTo` returns `invalid` (20 of 20 calls, 0 cm moved). Not fixed yet, see "Beast does not move" |
 | 3. Beast at 2x and 4x | set up: BT_Beast 1.0, BT_Beast_2x 2.0, BT_Beast_4x 4.0 (Scale Modifier), 3 NPC Spawners in device order 1x, 2x, 4x. All three spawn in play; sizes not yet judged in game because none can move |
-| 7. Caught, 30 s revive, back at next stop | not written |
+| 7. Caught, 30 s revive, back at next stop, drops half their seeds | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
 | 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
 | 6. Memory and private version | not run |
@@ -91,7 +91,12 @@ What they share:
 - A skull or eyeless face with an open, toothy mouth.
 - Grey, bone or wet-dark skin; some wear hair, roots or cables hanging down.
 - Fog, dust and storm skies; it looms more than it runs.
-What this means for the game (to decide with zaiyh, not yet decided):
+Decided by zaiyh (2026-12-16):
+- The beast is a slow giant. It moves fast when a player does something loud: a big noise or sprinting.
+- Test sizes stay 1x, 2x, 4x for now. No 8x or 10x: "I don't want it to be too big".
+- A caught player drops half their seeds.
+- He will find a reference island where a custom NPC chases players.
+Earlier notes (before his answers):
 - Test 3 sizes may need to go higher (8x to 10x+) to get this look; check whether an NPC that big can still path and catch.
 - A giant this tall may suit a "stalker that steps over things" more than a fast runner. Catching could be a grab or a foot slam with a big radius.
 - A custom long-legged model needs its own mesh and animation (Blender, then import); NPC custom outfits are Experimental and block publishing (see Beast test plan).
