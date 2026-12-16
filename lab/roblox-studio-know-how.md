@@ -115,6 +115,14 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
   only `studio_rec.STUDIO` (overlap_check and run_luau read it).
 - Faint painted mouths (maids): `talk_faces.py ... grin 120` (6th arg = darkness cut-off). A mouth under ~15 px draws dots: draw it by hand.
 
+- After a Studio restart, face images (uploaded talk/emotion faces) draw blank on the first render of a shot, as plain
+  skin-coloured heads that look like the backs of heads. Render a few warm-up frames (any --frames list) before judging
+  stills or starting a recording. (Shield Summon V1, 2026-12-15.)
+- Switching to the DSR resolution (2880x1620) while Studio is open: Studio may survive, but don't call
+  open_application("Roblox Studio") to bring it forward: that starts a second copy and the first one closed. Close or
+  minimise the NVIDIA Control Panel instead (the recorder grabs whatever window is on top: a covered Studio records flat
+  blue frames).
+
 ## Found 2026-12-11
 - Studio was on EditQualityLevel Automatic: materials rendered flat and untextured in every still. Set Level21 before ANY still or capture, not only renders. This alone was most of the gap to Old Souls detail.
 - The viewport was 1736x586 (panels eat the height): FOV 70 vertical is ~128 deg across, so stills look warped and a 9:16 crop is only ~330 px wide. Give the viewport a tall window (close bottom panels) before judging or rendering.

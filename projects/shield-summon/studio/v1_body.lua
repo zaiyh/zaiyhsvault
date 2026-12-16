@@ -125,8 +125,8 @@ shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
   local g = ground(ST.X + x, 9.5, 5)
   fl.Size = V(0.05, 0.5 + 5 * k, 0.5 + 5 * k); fl.CFrame = CFrame.new(ST.X + x, g + 0.03, 9.5) * CFrame.Angles(0, 0, rad(90))
   fl.Transparency = k > 0 and 0.15 or 1; fl.PointLight.Brightness = 6 * k; fl.PointLight.Range = 4 + 12 * k
-  local px = x + 0.6
-  return lens(ST, V(px - 0.4, 3.9, -2.2), V(px + 0.4, 3.9, -2.2), V(x + 0.4, 3.6, 9.5), V(x + 0.6, 3.6, 9.5), u, T), 46
+  -- three-quarter front, leading him down the pavement (straight across read as a flat side profile)
+  return lens(ST, V(x + 5.4, 4.2, 1.2), V(x + 4.6, 4.2, 1.6), V(x + 0.3, 3.5, 9.5), V(x + 0.5, 3.5, 9.5), u, T), 50
 end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
@@ -150,14 +150,19 @@ shot(9.38, 10.84, "s7 sword, spear", "throne", function(t, u, d, T)
   local f = ease((u - 0.5) / 0.4)
   arm(p, "R", 18 + 40 * f, 8 + 10 * f); hold(p, "Spear", "R", CFrame.Angles(rad(35 * f * math.sin(t * 9)), 0, 0)); face(p, "Spear", "happy")
   local w = ease((u - 0.38) / 0.32)   -- the pan across
-  return lens(O, V(-7.6, 4.5, -37.8), V(-6.5, 4.5, -37.3), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.9, -30), w), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.8, -30), w), u, T), 40
+  -- the lens travels with the pan so Spear ends square to it, clear of Sword's raised arm
+  local c = V(-7.0, 4.5, -37.6):Lerp(V(-0.4, 4.5, -37.6), w)
+  return CFrame.lookAt(O + c, O + V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.8, -30), w)), 40
 end)
 -- s9 and a bow: Bow draws the string and smirks, the others behind him
 shot(10.84, 11.95, "s9 bow", "throne", function(t, u, d, T)
   local _, _, b = throne(T, { bowClip = "breathing_idle" })
-  local k = ease(u / 0.55); arm(b, "L", 20 + 65 * k, 8); arm(b, "R", 20 + 70 * k, -25 * k)
-  hold(b, "Bow", "L", CFrame.Angles(0, rad(90), 0)); head(b, 0, -20 * k); face(b, "Bow", "happy")
-  return lens(O, V(9.6, 4.3, -40.8), V(7.9, 4.4, -37.9), V(4.5, 3.9, -30), V(4.4, 4.0, -30), u, T), 40
+  -- the draw: bow arm straight at the throne, draw hand back to her cheek, head sighting down the arrow;
+  -- filmed ~50 deg off the aim (from the front the arm pointed into the lens and hid her face)
+  local k = ease(u / 0.55); bend(b, 0, 12 * k); head(b, -4 * k, -18 * k)
+  arm(b, "L", 20 + 70 * k, 0); arm(b, "R", 20 + 78 * k, -42 * k)
+  hold(b, "Bow", "L", CFrame.Angles(0, rad(90), 0)); face(b, "Bow", "happy")
+  return lens(O, V(11.5, 4.3, -38.5), V(10.2, 4.4, -36.8), V(5.0, 4.2, -31), V(5.0, 4.2, -31), u, T), 42
 end)
 -- s10 I held a shield: Theo lifts the small round shield, gem in the middle; torn sleeve at his elbow
 shot(11.95, 13.19, "s10 Theo lifts the shield", "throne", function(t, u, d, T)

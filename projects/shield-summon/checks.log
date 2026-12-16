@@ -1,2 +1,30 @@
 2026-12-14 20:22:00 tech_check PASS  | tech_check: 31 shots, 30 actors, 44 images (31 warned), 0 faults
 2026-12-14 20:43:24 look_check FAIL out/back-row/b2rec | blown 0.00%
+2026-12-15 17:07:00 tune_check FAIL out/shield-summon/gate/throne_graded | 7 targets failed
+2026-12-15 17:07:02 look_check FAIL out/shield-summon/gate/throne_graded | blown 0.00%
+2026-12-15 17:07:04 tune_check FAIL out/shield-summon/gate/street_graded | 9 targets failed
+2026-12-15 17:07:06 look_check FAIL out/shield-summon/gate/street_graded | blown 0.00%
+2026-12-15 17:07:08 tune_check FAIL out/shield-summon/gate/guestroom_graded | 7 targets failed
+2026-12-15 17:07:10 look_check FAIL out/shield-summon/gate/guestroom_graded | blown 0.00%
+2026-12-15 17:07:12 tune_check FAIL out/shield-summon/gate/stairs_graded | 11 targets failed
+2026-12-15 17:07:14 look_check FAIL out/shield-summon/gate/stairs_graded | blown 0.00%
+2026-12-15 17:07:16 tune_check FAIL out/shield-summon/gate/gate_graded | 11 targets failed
+2026-12-15 17:07:18 look_check FAIL out/shield-summon/gate/gate_graded | blown 0.00%
+2026-12-15 17:07:20 tune_check FAIL out/shield-summon/gate/cell_graded | 10 targets failed
+2026-12-15 17:07:22 look_check FAIL out/shield-summon/gate/cell_graded | blown 0.00%
+2026-12-15 17:07:24 tune_check FAIL out/shield-summon/gate/void_graded | 12 targets failed
+2026-12-15 17:07:26 look_check FAIL out/shield-summon/gate/void_graded | blown 0.00%
+2026-12-15 17:09:00 look_check FAIL out/shield-summon/gate/throne_raw | blown 0.36%
+2026-12-15 17:09:02 look_check FAIL out/shield-summon/gate/street_raw | blown 0.00%
+2026-12-15 17:09:04 look_check FAIL out/shield-summon/gate/guestroom_raw | blown 0.00%
+2026-12-15 17:09:06 look_check FAIL out/shield-summon/gate/stairs_raw | blown 0.00%
+2026-12-15 20:19:57 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 20:20:22 overlap_check FAIL projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-15 20:20:36 overlap_check FAIL projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 1 to fix
+2026-12-15 20:20:53 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 20:20:58 tech_check PASS  | tech_check: 10 shots, 2 actors, 44 images (31 warned), 0 faults
+2026-12-15 20:21:07 tech_check PASS  | tech_check: 10 shots, 22 actors, 44 images (31 warned), 0 faults
+2026-12-15 20:35:42 video_check FAIL out/shield-summon/v1 --cuts out/shield-summon/v1_cuts.txt | 
+2026-12-15 20:36:04 look_check FAIL out/shield-summon/v1 | blown 0.01%
+2026-12-15 22:55:24 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 22:55:24 tech_check PASS projects/shield-summon | tech_check: 10 shots, 22 actors, 44 images (31 warned), 0 faults

@@ -66,3 +66,11 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
 - Code fixes made without Studio (untested): s1 lens front-centred, s4 student walks ahead of him, s5 real pull,
   s7 pan instead of snap, s9 push-in. Still to do in Studio: Spear's face in s7, Bow draw pose, s10 face, brightness
   (before/after for zaiyh first: he approved the look by eye; memory "gate numbers vs the eye").
+
+## V1 take 2 prep (2026-12-15 ~23:00)
+- zaiyh: "enable DSR with the resolution before you do anything on Studio": DSR 2880x1620 on, Studio viewport 2412x1185.
+  Studio closed during the switch; reopened, new id 673e4df6-d419-485e-a843-465fb40f8b54 (studio_rec.py, setgate.py).
+- Stills of the fixed shots: s1/s5/s10 better; s4 now a 3/4 front tracking shot (side profile before); s7 lens travels
+  with the pan so Spear ends clear of Sword's raised arm; s9 bow draw filmed ~50 deg off the aim (from the front the arm
+  hid her face). R6 has no elbow, so the draw arm still reads straight: told zaiyh.
+- overlap_check PASS (1 off-camera: Walker4 trunk), tech_check PASS. Recording out/shield-summon/v1b.
