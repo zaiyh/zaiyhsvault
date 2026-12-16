@@ -43,7 +43,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 
 | Test | Result |
 |---|---|
-| 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 2 laps. Scenery not seen yet, 2 players not run |
+| 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
 | 2. Beast chases and catches | not written |
 | 3. Beast at 2x and 4x | not written |
 | 7. Caught, 30 s revive, back at next stop | not written |
