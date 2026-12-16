@@ -619,8 +619,14 @@ shot(30.21, 31.03, "s22b torn sleeve", "guestroom", function(t, u, d, T)
   local th = sewing(t, T, true)
   local e = limbCF(th, "Left Arm") * V(0, -0.35, 0) - G
   local tear = block("Tear", V(0.05, 0.6, 0.45), Color3.fromRGB(28, 26, 30))
-  tear.CFrame = limbCF(th, "Left Arm") * CFrame.new(-0.51, -0.35, 0)
-  return lens(G, e + V(-2.0, 1.4, -1.4), e + V(-1.7, 1.2, -1.2), e, e, u, T), 40
+  local L = limbCF(th, "Left Arm"); tear.CFrame = L * CFrame.new(-0.51, -0.35, 0)
+  local nd = block("Needle", V(0.1, 0.1, 0.9), Color3.fromRGB(220, 220, 228), Enum.Material.Metal); local pull = 0.5 + 0.5 * math.sin(t * 5.2)
+  nd.CFrame = L * CFrame.new(-1.05 - 0.4 * pull, -0.3, -0.05) * CFrame.Angles(0, rad(90), 0)
+  local thr = block("Thread", V(0.06, 0.06, 1.4), Color3.fromRGB(240, 236, 230))
+  local a, b = nd.Position + L.RightVector * 0.45, (L * CFrame.new(-0.53, -0.35, 0)).Position
+  thr.Size = V(0.06, 0.06, math.max(0.05, (a - b).Magnitude)); thr.CFrame = CFrame.lookAt((a + b) / 2, b)
+  local cam = (L * CFrame.new(-2.4, 0.7, -1.2)).Position; local at = (L * CFrame.new(-0.8, -0.35, 0)).Position
+  return lens(V(0, 0, 0), cam, cam + V(0, -0.1, 0), at, at, u, T), 44
 end)
 -- at the table: Theo on the near chair (x -7.7), Vera across (x -1.3); the bowl in front of him
 local TB = 3.33   -- table top (relative to G)
@@ -688,9 +694,10 @@ shot(38.36, 39.78, "s27 tower stairs", "stairs", function(t, u, d, T)
   hallFx(T)
   local kv = 19 + 1.1 * t
   local v = actor("Vera"); local pv = onStairs(v, kv, 5.4, t); face(v, "Vera", nil)
-  local th = actor("Theo"); onStairs(th, kv - 1.6, 5.4, t + 0.5); face(th, "Theo", "happy"); head(th, 10, 0)
-  local cp = stairPos(kv - 4.4, 5.2); local cy = 4 + kv - 4.4 + 3.4
-  return lens(V(0, 0, 0), V(cp.X, cy, cp.Z), V(cp.X, cy + 0.3, cp.Z), pv + V(0, 4.6, 0), pv + V(0, 4.8, 0), u, T), 46
+  local th = actor("Theo"); local pt = onStairs(th, kv - 1.6, 5.4, t + 0.5); face(th, "Theo", "happy"); head(th, 10, 0)
+  local cp = stairPos(kv + 3.0, 5.0); local cy = 4 + kv + 3.0 + 2.6   -- ahead of them up the stairs: they climb toward the lens
+  local mid = (pv + pt) / 2
+  return lens(V(0, 0, 0), V(cp.X, cy, cp.Z), V(cp.X, cy + 0.3, cp.Z), mid + V(0, 3.4, 0), mid + V(0, 3.6, 0), u, T), 60
 end)
 -- Vera at the top of the stairs, on the hall's tower end (z -33), looking down the hall: s28-s31, s48, s49
 local VZ = -27   -- 8 studs inside the hall's tower arch (z -35): at -33 Theo stood in the arch wall
@@ -737,7 +744,8 @@ local function trip31(t, u, d, T)
   hallFx(T)
   local v = vTurned(T); trip(v, ease(u / 0.75)); face(v, "Vera", "shocked2")
   local th = actor("Theo"); put(th, SO.X + 1.6, HF + 6, VZ - 4.2, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2"); shieldHold(th, 22)
-  return near(v, 180, 7.5, 1.0, u, T, 50)   -- from behind her: she pitches toward him, his face reacts past her
+  local kt = ease((u - 0.2) / 0.5); arm(th, "R", 20 + 60 * kt, -10); bend(th, 10 * kt, 0)
+  return lens(V(0, 0, 0), V(SO.X + 0.6, HF + 3.8, VZ - 7.6), V(SO.X + 0.5, HF + 3.6, VZ - 7.2), V(SO.X - 0.8, HF + 3.2, VZ - 0.8), V(SO.X - 0.8, HF + 2.9, VZ - 1.4), u, T), 62   -- past his shoulder: she falls toward the lens
 end
 shot(42.48, 43.15, "s31 she tripped", "stairs", trip31)
 -- s32 I dropped my shield: he lets it fall and lunges forward
@@ -767,12 +775,13 @@ end
 local function catch33(t, u, d, T)
   hallFx(T)
   local th, v = caught(T, "shocked2")
+  v:PivotTo(v:GetPivot() + V(0, 0, -0.5)); th:PivotTo(th:GetPivot() + V(0, 0, -0.4)); arm(th, "R", 68, -38); arm(th, "L", 68, -38); bend(th, 8, 0)
   local k = ease((u - 0.35) / 0.3)
   arm(v, "L", 40 + 70 * k, 60 * k)
-  local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 170, 230), Enum.Material.Fabric)
+  local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 20, 32), Enum.Material.Fabric)
   local hcf = limbCF(v, "Left Arm") * CFrame.new(0, -1.1, 0)
   rip.CFrame = hcf * CFrame.new(0, -0.3 * k, 0) * CFrame.Angles(0, 0, rad(30 * k)); rip.Transparency = u > 0.4 and 0 or 1
-  return near(th, -20, 7.0 - 1.0 * ease(u / 0.5), 1.8, u, T, 54)
+  return near(th, -40, 9.0 - 1.0 * ease(u / 0.5), 1.4, u, T, 60)   -- side on: both faces, his arms round her
 end
 shot(44.28, 45.15, "s33 caught her", "stairs", catch33)
 -- s34 For one second, she smiled up at me: over his shoulder, small and sly (hold)
@@ -788,9 +797,9 @@ shot(47.37, 48.51, "s35 she screamed", "stairs", function(t, u, d, T)
   local k = ease(u / 0.35)
   local th = actor("Theo"); put(th, SO.X + 0.4, HF + 6, VZ - 3.1, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
   arm(th, "R", 80 - 50 * k, -16); arm(th, "L", 80 - 50 * k, -16); bend(th, 18 - 18 * k, 0)
-  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 0.7 + 1.4 * k, SO.X + 0.4, -80); clip(v, "breathing_idle", T)
+  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 0.7 + 0.8 * k, SO.X + 0.4, -80); clip(v, "breathing_idle", T)
   arm(v, "R", 90 - 40 * k, 10); arm(v, "L", 90 - 40 * k, 10); bend(v, -8 * k, 0); talk(v, "Vera", "shocked2", t)
-  return near(v, 32, 7.0, 0.3, u, T, 50)
+  return lens(V(0, 0, 0), V(SO.X - 3.5, HF + 4.4, VZ - 2.6), V(SO.X - 3.4, HF + 4.4, VZ - 2.4), V(SO.X, HF + 3.6, VZ - 1.4), V(SO.X, HF + 3.6, VZ - 1.4), u, T), 70   -- side on: both full, her shove reads
 end)
 -- guards: knights running up the hall (from the far door) toward them
 local function guards(t, z0, spd, stop)
@@ -826,7 +835,7 @@ end)
 shot(50.20, 51.49, "s37b ripped sleeve", "stairs", function(t, u, d, T)
   hallFx(T)
   local v = veraKneel(t, T, true)
-  local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 170, 230), Enum.Material.Fabric)
+  local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 20, 32), Enum.Material.Fabric)
   rip.Color = Color3.fromRGB(120, 20, 32)   -- her own red sleeve, torn: a hanging flap and bare arm through the gap
   rip.CFrame = limbCF(v, "Left Arm") * CFrame.new(-0.55, -0.2, 0) * CFrame.Angles(0, 0, rad(25))
   local gap = block("RipGap", V(0.05, 0.5, 0.55), Color3.fromRGB(234, 196, 160), Enum.Material.SmoothPlastic)
@@ -868,7 +877,7 @@ end)
 -- s16 "Monsters burn a new village every night.": over the King's shoulder out of the tall window
 shot(19.66, 21.64, "s16 villages burn", "thronelit", function(t, u, d, T)
   throne(T); local king = A.King; talk(king, "King", nil, t); head(king, 0, -40)
-  return lens(O, V(3.2, 11.2, -60.6), V(2.6, 11.2, -61.6), V(-9.0, 8.0, -72), V(-9.0, 8.4, -72), u, T), 46   -- the left window (Vera's chair blocks the right)
+  return lens(O, V(6.4, 13.0, -70.8), V(6.6, 13.0, -71.3), V(64, 24, -146), V(64, 25, -146), u, T), 40   -- behind the throne, out of the right window onto the burning village   -- the left window (Vera's chair blocks the right)
 end)
 -- s17 You four are the only ones: he points down at the four, grave
 shot(21.64, 23.42, "s17 you four", "thronelit", function(t, u, d, T)
@@ -921,7 +930,7 @@ shot(54.30, 55.74, "s41 the king didn't ask", "thronelit", function(t, u, d, T)
   for _, s in { -1, 1 } do local g = actor("Knight", "Hold" .. s); put(g, O.X + s * 1.9, 6, -47.2, O.X + s * 1.9, -80); clip(g, "breathing_idle", T); arm(g, s < 0 and "L" or "R", 40, -40) end
   local king = A.King; local k = ease((u - 0.25) / 0.5)
   put(king, O.X, 10, -66.5, O.X + 60 * math.sin(math.pi * k), -66.5 + 60 * math.cos(math.pi * k)); clip(king, "breathing_idle", T); face(king, "King", "sad2")
-  return lens(O, V(-2.0, 9.4, -39.5), V(-1.7, 9.4, -40.4), V(0.2, 6.4, -60), V(0, 8.0, -60), u, T), 46
+  return lens(O, V(0.3, 5.4, -38.5), V(0.2, 5.4, -39.2), V(0, 8.0, -60), V(0, 8.3, -60), u, T), 50   -- low behind him, between the guards
 end)
 -- s42 The other three heroes looked at the floor
 shot(55.74, 57.50, "s42 looked at the floor", "thronelit", function(t, u, d, T)
@@ -932,11 +941,11 @@ shot(55.74, 57.50, "s42 looked at the floor", "thronelit", function(t, u, d, T)
 end)
 
 ---------------------------------------------------------------- GATE + TOWN
-local function crowd(T, zc, fruit, maxOff)
+local function crowd(T, zc, fruit, maxOff, minOff)
   local C = { { "Maid1", -5.6, -6, "TownA" }, { "Maid2", 4.6, -4, "TownB" }, { "Knight", -6.4, 4, "TownC" }, { "Maid1", 6.2, 6, "TownD" },
     { "Maid2", -5.2, 12, "TownE" }, { "Knight", 5.6, 14, "TownF" }, { "Maid1", -6.8, 20, "TownG" }, { "Maid2", 6.6, 22, "TownH" },
     { "Knight", -4.8, -12, "TownI" }, { "Maid1", 4.8, -13, "TownJ" } }
-  for i, c in C do if maxOff and c[3] > maxOff then continue end; local r = actor(c[1], c[4]); put(r, GO.X + c[2], 5, zc + c[3], GO.X, zc + c[3] * 0.4); clip(r, i % 2 == 0 and "yelling" or "standing_arguing", T + i)
+  for i, c in C do if (maxOff and c[3] > maxOff) or (minOff and c[3] < minOff) then continue end; local r = actor(c[1], c[4]); put(r, GO.X + c[2], 5, zc + c[3], GO.X, zc + c[3] * 0.4); clip(r, i % 2 == 0 and "yelling" or "standing_arguing", T + i)
     if c[1] ~= "Knight" then talk(r, c[1], nil, T + i) end end
 end
 local function dragged(T, z, walkT)
@@ -949,7 +958,7 @@ end
 -- s43 They dragged me out the gate: low, outside the gatehouse; the guards drag him under the portcullis
 shot(57.50, 58.60, "s43 out the gate", "gate", function(t, u, d, T)
   flicker(workspace.SetGateTown.Gatehouse, T)
-  dragged(T, 1.5 + 3.4 * t, t); crowd(T, 30)
+  local th = dragged(T, 1.5 + 3.4 * t, t); shieldHold(th, 12); head(th, -6, 0); crowd(T, 30, nil, nil, -3)
   return lens(GO, V(2.6, 2.2, 23.5), V(2.4, 2.3, 22.0), V(0, 7.0, 3), V(0, 7.0, 4.5), u, T), 62
 end)
 -- s44 and through the town: the street packed, stalls, everyone jeering
