@@ -15,7 +15,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 - **While riding:** the giant outside is scripted and can't catch anyone.
 - **At stops:** he is a real computer-controlled enemy who can catch you.
 - **Late stops, if a giant can't walk properly:** he reaches in and smashes marked spots, with a warning first.
-- **Caught:** Claude suggested you drop your seeds and are out until the next stop, unless a teammate rescues you. zaiyh liked the overall idea but did not pick between this and "out for the whole run". Ask him.
+- **Caught (zaiyh decided 2026-12-16):** a caught player can be revived by a teammate within about 30 seconds. If no one revives them, they are out until the next stop or checkpoint, then come back. Not decided yet: whether a caught player drops their seeds.
 - Original beast, name, worlds and art. No Hulk name, look or stand-in. No final name yet.
 
 ## Done
@@ -30,7 +30,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 3. Read the log lines that start with `BT|`: `TELEPORT` (moved should equal of), `RIDE` (biggest_drift_cm near 0 only if the player stands still), `SEEDS`. If they aren't in `UnrealEditorFortnite.log`, check UEFN's Output Log and the Fortnite client log.
 4. Look at it too: is the scenery smooth, does the train feel like it moves, any shaking? zaiyh judges the feel.
 5. Seeds: leave, rejoin, and check `SEEDS loaded=` is not 0. Playtest settings may reset saved data, so confirm on a private version.
-6. Two players on the train. zaiyh was asked for a friend with Fortnite and has not answered yet.
+6. Two players on the train. zaiyh can probably find someone to play (2026-12-16); waiting on a time.
 7. Write the beast test (below), at 1x, 2x and 4x size.
 8. Memory calculation under 300 MiB, then a private version code on a second device. Making a private version uploads the project to Epic: ask zaiyh first. Never publish publicly without his yes.
 9. Fill in the results table. The pass rules are in [[game-design/beast-game/can-it-be-built|Can it be built?]].
@@ -40,6 +40,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 | 1. Still train, moving scenery, 2 players | not run |
 | 2. Beast chases and catches | not written |
 | 3. Beast at 2x and 4x | not written |
+| 7. Caught, 30 s revive, back at next stop | not written |
 | 4. Teleport everyone | not run |
 | 5. Seeds saved | not run |
 | 6. Memory and private version | not run |
