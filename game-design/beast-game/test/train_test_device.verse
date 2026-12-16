@@ -43,6 +43,11 @@ train_test_device := class(creative_device):
     GiantFastSpeed:float = 400.0
     HearCm:float = 4000.0
     LoudSeconds:float = 3.0
+    # Caught rule (zaiyh): drop half your seeds (rounded in your favour), wait at the hold spot; a teammate who
+    # reaches you within ReviveSeconds frees you, otherwise you ride the train on to the next stop.
+    ReviveSeconds:float = 30.0
+    ReviveCm:float = 300.0
+    HoldLeft:float = 2500.0
     var Sprinting:[player]logic = map{}
     var JumpedAt:[player]float = map{}
 
@@ -158,6 +163,32 @@ train_test_device := class(creative_device):
                 Print("BT|SEEDS new player")
                 if (set BTSeeds[P] = 0) {}
 
+    DropHalfSeeds(P:player):void =
+        if (Old := BTSeeds[P], Dropped := Quotient[Old, 2], set BTSeeds[P] = Old - Dropped):
+            Print("BT|DROP seeds_before={Old} dropped={Dropped} now={Old - Dropped}")
+
+    # Frees P if a teammate who is not being held walks up within ReviveSeconds.
+    WaitForRevive(P:player, Hold:vector3)<suspends>:void =
+        T0 := GetSimulationElapsedTime()
+        Print("BT|HELD wait_s={ReviveSeconds}")
+        loop:
+            Sleep(0.25)
+            if (GetSimulationElapsedTime() - T0 > ReviveSeconds):
+                Print("BT|REVIVE none: rides the train to the next stop")
+                break
+            if (Mine := P.GetFortCharacter[], Me := Mine.GetEntity[], Flat(Me.GetGlobalTransform().Translation, Hold) > 600.0):
+                Print("BT|REVIVE moved_off_hold (next lap started)")
+                break
+            var Saver:?vector3 = false
+            for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QB := QC.GetEntity[]):
+                QPos := QB.GetGlobalTransform().Translation
+                if (Flat(QPos, Hold) < ReviveCm):
+                    set Saver = option{QPos}
+            if (At := Saver?):
+                if (Char := P.GetFortCharacter[], Char.TeleportTo[At + V(0.0, 150.0, 50.0), IdentityRotation()]):
+                    Print("BT|REVIVED after_s={GetSimulationElapsedTime() - T0}")
+                break
+
     AddSeed():void =
         for (P : GetPlayspace().GetPlayers()):
             if (Old := BTSeeds[P], set BTSeeds[P] = Old + 1):
@@ -174,7 +205,7 @@ train_test_device := class(creative_device):
     RunGiant(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
         if (Sim := GetSimulationEntity[]):
-            G := MakeWalkerGiant(Sim, V(500.0, StopLeft, 0.0))
+            G := MakeWalkerGiant(Sim, V(-3000.0, StopLeft, 0.0))
             Print("BT|GIANT lap={Lap} spawned=yes yaw_sign={G.YawSign} pitch_sign={G.PitchSign}")
             race:
                 WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
@@ -281,7 +312,10 @@ train_test_device := class(creative_device):
                     if (set Caught[P] = true) {}
                     set CaughtCount += 1
                     Print("BT|CAUGHT lap={Lap} size={Size} after_s={GetSimulationElapsedTime() - T0} dist_cm={D} radius_cm={Radius}")
-                    if (Char.TeleportTo[V(TrainForward, TrainLeft, TrainUp + 120.0), IdentityRotation()]) {}
+                    DropHalfSeeds(P)
+                    Hold := V(-1500.0, StopLeft + HoldLeft, 120.0)
+                    if (Char.TeleportTo[Hold, IdentityRotation()]):
+                        spawn{ WaitForRevive(P, Hold) }
             # Stuck: under 50 cm/s for 3 s while someone it could chase is out of reach.
             if (Step < 5.0, Closest > Radius, Closest < 6000.0):
                 set StillTicks += 1

@@ -100,6 +100,21 @@ Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-vid
 - Mood (zaiyh, 2026-12-16): dark nighttime. Moonlit, cold, with low mist, not the grey daytime fog of the video.
 - Movement: slow and deliberate, with long high-stepping strides. Near the player it lowers its body and head to peer at them, then rises and stalks off into the fog. The parts stay rigid (custom animation blocks publishing), so the creature is posed by Verse.
 
+## Caught rule: drop half the seeds, hold, revive (played solo, 2026-12-16)
+`train_test_device.verse`:
+- `DropHalfSeeds`: when caught you drop half your seeds, rounded down, so you keep the bigger half. 1 seed: drop 0; 2: drop 1; 5: drop 2.
+- You are then moved to the hold spot (25 m to the side of the stop), and `WaitForRevive` runs for up to 30 s. A teammate who comes within 3 m frees you next to them (`BT|REVIVED`).
+- If no one comes, you stay at the hold spot until the train leaves, and the lap start moves everyone onto the train, so you rejoin at the next stop.
+- A stop lasts 25 s, so in practice the revive window is the rest of that stop.
+
+Played solo, 3 stops idle:
+- Stop 1: `DROP seeds_before=1 dropped=0 now=1`.
+- Stops 2 and 3: `seeds_before=2 dropped=1 now=1`.
+- Each time `HELD`, then moved on at the next lap. PASS.
+- With the spawn back behind the players (-3000), a normal lap catches an idle player at 9.6 s.
+- **Revive is NOT tested yet**: it needs a second player (the console friend).
+- A revived player can't be caught again during that stop (kind for younger players). Change it if zaiyh wants.
+
 ## Beast model v2 (in game, 2026-12-16)
 - Built by `blender/giant2.py` (run: `blender -b -P giant2.py -- <out>`; add `--fast` for a 30 s test). Output goes to `blender/out2/`, which is not in git: the script rebuilds it with the same result (fixed seeds). It makes 6 parts:
   - **Torso**: hunched 28° up, with ribs, spine spikes and back tendons.
@@ -112,7 +127,7 @@ Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-vid
   - Diagonal gait, 420 cm per step cycle, turning at 45°/s.
   - Within 6 m it lowers its body 1.4 m and tips the skull down up to 38° to peer; walking away, it rises again.
 - Played: it spawns, walks, reaches and catches an idle player (9.6 s from 14 m). Screenshots: `test/shots/beast2-ingame-*.jpg`.
-- Look-test setting (temporary): the spawn is `V(500, StopLeft, 0)` (in front of the player) so the camera sees it. Put it back to `V(-3000, ...)` (behind) for chase tests.
+- Spawn is back to `V(-3000, StopLeft, 0)`, behind the players (the look tests used 500, in front).
 - Open:
   1. Night mood: DONE (2026-12-16), with a Day Sequence device (Fortnite > Devices > Environment). It is a production device and works with the island's default "Day Night Cycle - Chapter 5" time-of-day manager, so there was no one-way switch. Settings:
      - Day / Night Cycle = Fixed Time 23 hr; Trigger Volume off, so it covers the whole island.
