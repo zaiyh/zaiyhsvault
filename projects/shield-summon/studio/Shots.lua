@@ -781,7 +781,7 @@ local function catch33(t, u, d, T)
   local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 20, 32), Enum.Material.Fabric)
   local hcf = limbCF(v, "Left Arm") * CFrame.new(0, -1.1, 0)
   rip.CFrame = hcf * CFrame.new(0, -0.3 * k, 0) * CFrame.Angles(0, 0, rad(30 * k)); rip.Transparency = u > 0.4 and 0 or 1
-  return near(th, -40, 9.0 - 0.6 * ease(u / 0.5), 1.4, u, T, 70)   -- side on: both faces, his arms round her
+  return near(th, -40, 10.0 - 0.6 * ease(u / 0.5), 2.0, u, T, 70)   -- side on: both faces, his arms round her
 end
 shot(44.28, 45.15, "s33 caught her", "stairs", catch33)
 -- s34 For one second, she smiled up at me: over his shoulder, small and sly (hold)
@@ -1137,7 +1137,7 @@ end)
 -- s58 Silence: Theo silhouetted in the opening
 shot(79.63, 80.37, "s58 silence", "cellvoid", function(t, u, d, T)
   edge(T)
-  return lens(CO, V(3.6, 3.6, -0.6), V(3.4, 3.6, -1.4), V(2.0, 5.8, -13), V(2.0, 5.8, -13), u, T), 40
+  return lens(CO, V(4.0, 2.8, -0.6), V(3.8, 2.8, -1.2), V(1.6, 6.6, -14), V(1.6, 6.6, -14), u, T), 60   -- low and wide: him small in the opening
 end)
 -- s59 Nothing but space: deep space, the cell a tiny box of light behind him
 shot(80.37, 81.61, "s59 nothing but space", "cellvoid", function(t, u, d, T)
