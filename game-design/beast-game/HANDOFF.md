@@ -91,6 +91,14 @@ The beast is now a Blender giant walked by Verse, with no NPC. zaiyh's call: bui
 - Played: the giant spawns 15 m from the players, walks at 1.2 m/s and caught the idle player after 12.7 s at 3.4 m (catch radius 3.5 m). Frame: `test/shots/giant-greybox-ingame-2026-12-16.jpg`.
 - Known: it walks through blocks (the legs pass through them), the colours import washed out, and the feet slide a little. Not tested yet: a running player, 2 players, and speeding up on sprint or noise.
 
+## Sprint and noise speed-up (played 2026-12-16)
+The giant walks at 1.2 m/s. A "loud" player within 40 m makes it hurry at 4 m/s: sprinting (`SprintedEvent`) or a jump in the last 3 s (`JumpedEvent`). Jumping stands in for noise, because Fortnite has no player noise event. It chases the loud player first. Log lines are `BT|LOUD`, `BT|GIANT hurry=on/off` and `BT|CHASE` (once a second).
+- Noise (stand still, then jump): hurry came on 0.1 s after the jump. Caught 1.7 s later (from 10 m). PASS.
+- Sprint away (W): hurry on at once. The player still pulled away from 14.6 m to 27.6 m in 10 s. Hurry turned off when the sprint stopped. PASS: sprinting draws it, but you can outrun it.
+- Shift+W: a faster sprint, gaining about 3.7 m/s. Hurry turned off at 40 m (out of hearing). PASS.
+- Crouch (Ctrl) then W: still reported as sprinting, so it hurried and caught the player after 7.6 s. INCONCLUSIVE.
+- Problem: zaiyh's Fortnite has sprint-by-default, so plain W already counts as sprinting and any movement is "loud". Decide with zaiyh: use the player's real speed as "loud" (faster than about 5 m/s) instead of the sprint flag, or keep the flag.
+
 ## Beast size bug (open, 2026-12-16)
 The definition's Scale Modifier shows big in the editor but the NPC spawns at 1x in play. This is Epic bug FORT-1143931 (forum, Aug 2026, "To Do", no fix). A related bug, FORT-1154906, says scaled custom NPCs can lose their behaviour.
 Tried and failed:

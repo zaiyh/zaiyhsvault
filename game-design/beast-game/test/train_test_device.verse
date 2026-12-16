@@ -38,6 +38,13 @@ train_test_device := class(creative_device):
     GiantSpeed:float = 120.0
     # Caught when this close to the giant's centre (under its head), cm.
     GiantCatchCm:float = 350.0
+    # Loud players (sprinting, or jumped in the last LoudSeconds) within HearCm make the giant hurry.
+    # GiantFastSpeed stays under a sprinting player (~650 cm/s), so sprinting away still works: easy for kids.
+    GiantFastSpeed:float = 400.0
+    HearCm:float = 4000.0
+    LoudSeconds:float = 3.0
+    var Sprinting:[player]logic = map{}
+    var JumpedAt:[player]float = map{}
 
     V(F:float, L:float, U:float)<computes>:vector3 = vector3{Forward := F, Left := L, Up := U}
 
@@ -56,6 +63,7 @@ train_test_device := class(creative_device):
             BuildScenery(Sim)
             BuildStop(Sim)
             LoadSeeds()
+            ListenLoud()
             Sleep(3.0)
             var Lap:int = 0
             loop:
@@ -123,6 +131,25 @@ train_test_device := class(creative_device):
                     set Worst = D
         Print("BT|RIDE lap={Lap} biggest_drift_cm={Worst}")
 
+    # Sprint and jump are the "loud" actions for now (Fortnite has no general noise event for players).
+    ListenLoud():void =
+        for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[]):
+            Char.SprintedEvent().Subscribe(OnSprinted)
+            Char.JumpedEvent().Subscribe(OnJumped)
+
+    OnSprinted(Arg:tuple(fort_character, logic)):void =
+        if (A := Arg(0).GetAgent[], P := player[A], set Sprinting[P] = Arg(1)):
+            Print("BT|LOUD sprint={OnOff(Arg(1))} t={GetSimulationElapsedTime()}")
+
+    OnJumped(Char:fort_character):void =
+        if (A := Char.GetAgent[], P := player[A], set JumpedAt[P] = GetSimulationElapsedTime()):
+            Print("BT|LOUD jump t={GetSimulationElapsedTime()}")
+
+    IsLoud(P:player)<transacts><decides>:void =
+        (Sprinting[P]?) or (GetSimulationElapsedTime() - (JumpedAt[P] or -100.0) < LoudSeconds)
+
+    OnOff(L:logic)<computes>:string = if (L?) then "on" else "off"
+
     LoadSeeds():void =
         for (P : GetPlayspace().GetPlayers()):
             if (Old := BTSeeds[P]):
@@ -147,7 +174,7 @@ train_test_device := class(creative_device):
     RunGiant(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
         if (Sim := GetSimulationEntity[]):
-            G := MakeWalkerGiant(Sim, V(0.0, StopLeft, 0.0))
+            G := MakeWalkerGiant(Sim, V(-3000.0, StopLeft, 0.0))
             Print("BT|GIANT lap={Lap} spawned=yes yaw_sign={G.YawSign} pitch_sign={G.PitchSign}")
             race:
                 WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
@@ -159,21 +186,37 @@ train_test_device := class(creative_device):
 
     WalkGiant(G:walker_giant)<suspends>:void =
         var PrevT:float = GetSimulationElapsedTime()
+        T0 := PrevT
+        var LastLog:float = PrevT
+        var WasHurry:logic = false
+        var Moved:float = 0.0
         loop:
             Sleep(0.0)
             Now := GetSimulationElapsedTime()
             Dt := Now - PrevT
             set PrevT = Now
-            # Chase the nearest player within 60 m; caught players are back on the train, far away.
+            # Chase the nearest player within 60 m; a loud player within HearCm wins and makes it hurry.
             var Target:vector3 = G.Pos
             var Best:float = 6000.0
+            var Hurry:logic = false
             for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PB := Char.GetEntity[]):
                 At := PB.GetGlobalTransform().Translation
                 D := Flat(At, G.Pos)
-                if (D < Best):
+                Loud := logic{IsLoud[P]}
+                if (Loud? and D < HearCm and not Hurry?):
+                    set Hurry = true
                     set Best = D
                     set Target = At
-            G.Step(Target, GiantSpeed, Dt)
+                else if (not Hurry? and D < Best):
+                    set Best = D
+                    set Target = At
+            if (Hurry <> WasHurry):
+                Print("BT|GIANT hurry={OnOff(Hurry)} t={Now - T0} dist_cm={Best}")
+                set WasHurry = Hurry
+            set Moved += G.Step(Target, if (Hurry?) then GiantFastSpeed else GiantSpeed, Dt)
+            if (Now - LastLog >= 1.0):
+                set LastLog = Now
+                Print("BT|CHASE t={Now - T0} dist_cm={Best} hurry={OnOff(Hurry)} walked_cm={Moved}")
 
     RunNpcBeast(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
