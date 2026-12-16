@@ -317,3 +317,15 @@ Stray folder from a wrong path, not deleted (safety check): C:\out_scare (4 PNGs
 - States to build: WANDER (doesn't know where players are) -> INVESTIGATE the spot of a noise -> CHASE (sight or noise) -> SEARCH last seen spot -> WANDER.
   Needs line-of-sight checks and real cover at the stops.
 - Risk raised with him: standing still for the whole stop would win. Proposed: the train needs seeds picked up at each stop before it can leave. Not confirmed.
+
+### ROUND 1 STARTED on his "start" (2026-12-16)
+- Confirmed by zaiyh: the train CANNOT leave until it has its seeds (round 2).
+- New (round 3, with pick-up seeds): items to find: bottles you throw, they shatter and the beast runs to the sound; something that cloaks you.
+
+## FREE REIN (zaiyh 2026-12-16): "create a mass workflow right now and just keep doing everything. Don't stop."
+He tests when he's back and says what to fix. No approval needed between rounds. Still: never publish/upload, never touch the Fortnite client.
+- Lobby lighting (lights.py: K=0.6, intensity 2.0) is APPROVED: "Keep it the way you just sent". Don't change it.
+- START GAME: button with a sign and an arrow above it, no automatic start, so players can read (done: SM_Start + buttons.py).
+- Make ALL the maps. Build the train, inside and outside. Jump scare (may look up references).
+- Bottles: found on the ground, thrown, the beast runs to the noise so you can escape. Start with: Easy 2, Medium 1, Hard 0 (find one).
+- Target: 12 stop maps (Easy uses 3, Medium 6, Hard 12), one per 5120 cm tile.
