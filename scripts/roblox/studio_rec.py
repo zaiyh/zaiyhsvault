@@ -8,7 +8,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio
 
-STUDIO = os.environ.get("REC_STUDIO", "95e92725-c9d3-4c12-9217-abc3d4712305")   # changes when Studio restarts: list_roblox_studios
+STUDIO = os.environ.get("REC_STUDIO", "0d48faf6-50fe-4335-a86d-80ee6463e129")   # changes when Studio restarts: list_roblox_studios
 
 def push(s, path):
     src = open(path, encoding="utf-8-sig").read()  # PowerShell writes a BOM; Luau chokes on it
