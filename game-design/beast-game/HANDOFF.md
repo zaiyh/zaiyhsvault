@@ -240,3 +240,5 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
 - Played: Easy loss (standing still), Medium (quiet crouch, loud sprint, catch + reset, loss screen), Easy win (log only: win screen not seen on screen yet).
 - Not yet: win screen seen, Hard with new code, Quiet Feet after the 1 s teleport-deaf fix, pads only fire within ~1 m (make them bigger).
 - zaiyh rejected the HUD lobby board ("just shows them on the left"): wants a WALK-IN lobby. Asked about "Force GUI".
+- Lobby reference (zaiyh 2026-12-16): `refs/lobby-01-the-pit-walkin.jpg` (Fortnite island "The Pit"). Walk-in hall, huge title sign over the
+  floor, glowing in-world screens on the walls (stats/leaderboard), booths around the edge. Use the layout idea only, our own look.
