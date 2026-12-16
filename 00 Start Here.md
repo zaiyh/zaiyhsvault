@@ -15,12 +15,13 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 > - Every change to a script, rule, lesson or note is committed and pushed to GitHub **and** saved in Graphify.
 > - Save work to the vault, not elsewhere on the PC. Big sound files stay out of the PC's storage.
 > - Render on the PC only, never online.
-> - **Roblox Studio is the only engine** (zaiyh, 2026-12-14). Three.js and the Blender video renderer are deleted.
+> - **Roblox Studio is the only engine for videos** (zaiyh, 2026-12-14). Games are separate: see [[Vault/Game Design|Game Design]]. Three.js and the Blender video renderer are deleted.
 
 ## Where things are
 - [[Vault/Videos|Videos]]: every video, its status and score, and links to its notes
 - [[Vault/Studio|Studio]]: pipeline, style rules, engine and sound
 - [[Vault/Characters|Characters]]: casts and the Roblox wardrobe
+- [[Vault/Game Design|Game Design]]: playable games in Fortnite / Unreal Engine (UEFN), separate from the videos
 - [[lab/lessons|Lessons]]: history of past mistakes. The rules now live in [[lab/MASTER-PROMPT|MASTER-PROMPT]] and `lab/stages/`, which win.
 
 ## Right now

@@ -1,0 +1,30 @@
+---
+title: Game Design
+tags:
+  - index
+  - game-design
+aliases:
+  - Fortnite
+  - UEFN
+  - Unreal Engine
+---
+
+# Game Design (Fortnite / Unreal Engine)
+
+Playable games, built in Unreal Editor for Fortnite (UEFN) and published to Fortnite Creative. Back to [[00 Start Here|Start Here]].
+
+> [!important] This is not the video studio
+> These are games people play, not Roblox Studio animations. The video rules (`lab/MASTER-PROMPT`, `lab/stages/`, shot lists, voice-overs, gates) do not apply here, and nothing here changes them.
+
+## Notes
+- [[game-design/uefn-rules|UEFN rules]]: publishing, copying, payouts, Discover
+- [[game-design/popular-2026-12|What is popular, December 2026]]
+
+## Games
+| Game | Status | Notes |
+|---|---|---|
+| Beast game (no final name) | Choosing the idea | [[game-design/beast-game/ideas\|Ideas]] |
+
+## Where things go
+- Each game gets its own folder: `game-design/<game>/`.
+- Rules and research shared by every game sit directly in `game-design/`.

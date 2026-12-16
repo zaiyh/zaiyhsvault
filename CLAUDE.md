@@ -8,6 +8,10 @@ This repo is also an Obsidian vault (zaiyh, 2026-12-11). Start every task with `
 the links the task needs. Hub notes live in `Vault/` (Videos, Studio, Characters) and link to the real files rather than
 copying them. After each video: update its row in `Vault/Videos.md` and "Right now" in `00 Start Here.md`.
 
+## Making a game (Fortnite / Unreal Engine)
+Game design is its own category (zaiyh, 2026-12-16), not Roblox Studio animation. Start at `Vault/Game Design.md`; files
+live in `game-design/`. The video pipeline below (MASTER-PROMPT, stages, gates, "only engine") does not apply to games.
+
 ## Making a video (current pipeline: Roblox Studio, Old Souls style)
 - **`lab/MASTER-PROMPT.md` is the rulebook and the map.** Each stage has one short file in `lab/stages/`; read the
   stage file before doing that stage, and `lab/stages/send-check.md` before sending anything. Where any other file
