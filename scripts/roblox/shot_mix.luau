@@ -21,7 +21,8 @@ for k, c in cuts do
   local cf = cam.CFrame * CFrame.Angles(0, 0, -math.rad(90))   -- frame() rolls 90 for the tiled recorder; undo
   local vf = math.rad(M.view.vfov)
   local best = 0
-  for _, r in workspace:FindFirstChild("Actors") and workspace.Actors:GetChildren() or {} do
+  local AF = M.ACTORS or workspace:FindFirstChild("Actors")   -- a shot module may name its own actor folder
+  for _, r in AF and AF:GetChildren() or {} do
     local h, hrp = r:FindFirstChild("Head"), r:FindFirstChild("HumanoidRootPart")
     if h and hrp and hrp.Position.Y > -500 then
       local top, foot = h.Position + Vector3.new(0, 0.6, 0), hrp.Position - Vector3.new(0, 3, 0)
