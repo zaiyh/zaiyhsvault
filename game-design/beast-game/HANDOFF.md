@@ -301,3 +301,10 @@ Stray folder from a wrong path, not deleted (safety check): C:\out_scare (4 PNGs
 - Models: posts at the side of the walkway look cut off, "they should be connected instead of nothing over there" (platform support arches end in mid-air).
 - Seeds you physically pick up. Start detailing the maps.
 - More replayability, "something funny". His message ended mid-sentence ("So"). Overall: "a good step up", "doing not too bad".
+
+### Decisions (zaiyh 2026-12-16, after the playtest)
+- NO mode hears regular running (Hard too): only mega sprint, jump, slide. Hard: the beast moves VERY fast instead.
+  Proposed Hard speeds: 300 walking, 650 when it hears you (run 547, mega sprint 775). Not confirmed by him.
+- Train ride = a CUTSCENE: dark tunnel, the beast running behind the train after the players, camera looking back at it.
+- Plan given to him: round 1 hearing/signs/platform roof/trophy wall; round 2 jump scares/spotted music/tunnel cutscene/beast walk;
+  round 3 UI/pick-up seeds/detailed stop; round 4 funny changes/shop. Still waiting for his "go" (he said don't start yet).
