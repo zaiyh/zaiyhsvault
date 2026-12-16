@@ -35,12 +35,12 @@ train_test_device := class(creative_device):
     # Use the Blender giant instead of the NPC spawners (the NPC Scale Modifier is broken in play).
     @editable UseGiant:logic = true
     # Slow giant walk, cm/s (a player runs ~450). Kept easy for younger players.
-    GiantSpeed:float = 120.0
+    var GiantSpeed:float = 120.0
     # Caught when this close to the giant's centre (under its head), cm.
     GiantCatchCm:float = 350.0
     # Loud players (sprinting, or jumped in the last LoudSeconds) within HearCm make the giant hurry.
     # GiantFastSpeed stays under a sprinting player (~650 cm/s), so sprinting away still works: easy for kids.
-    GiantFastSpeed:float = 400.0
+    var GiantFastSpeed:float = 400.0
     HearCm:float = 4000.0
     LoudSeconds:float = 3.0
     # Caught rule (zaiyh): drop half your seeds (rounded in your favour), wait at the hold spot; a teammate who
@@ -49,8 +49,18 @@ train_test_device := class(creative_device):
     ReviveCm:float = 300.0
     HoldLeft:float = 2500.0
     # zaiyh: a revived player can be caught again; everyone caught at once ends the game; solo has SoloLives per stop.
-    SoloLives:int = 2
+    var SoloLives:int = 2
+    # Modes (zaiyh 2026-12-16): Easy 3 stops; Medium 6 stops, beast a little faster; Hard 12 stops, beast faster, 1 life.
+    # Players pick by stepping on one of three pads at spawn (kids can't miss a pad; buttons need exact aim).
+    # Nobody picks within ModePickSeconds -> Easy.
+    @editable EasyPad:trigger_device = trigger_device{}
+    @editable MediumPad:trigger_device = trigger_device{}
+    @editable HardPad:trigger_device = trigger_device{}
+    ModePickSeconds:float = 60.0
+    var StopsToWin:int = 3
     @editable EndGame:end_game_device = end_game_device{}
+    # Horror sting for the caught player (Fortnite's MX_SurvivalHorror_DBNO_Victim_PickedUp cue on an Audio Player).
+    @editable CaughtMusic:audio_player_device = audio_player_device{}
     var Held:[player]logic = map{}
     var GameOver:logic = false
     var Sprinting:[player]logic = map{}
@@ -74,7 +84,7 @@ train_test_device := class(creative_device):
             BuildStop(Sim)
             LoadSeeds()
             ListenLoud()
-            Sleep(3.0)
+            PickMode()
             var Lap:int = 0
             loop:
                 set Lap += 1
@@ -86,6 +96,12 @@ train_test_device := class(creative_device):
                 RunBeast(Lap)
                 if (GameOver?):
                     Print("BT|RUNEND laps={Lap}")
+                    break
+                if (Lap >= StopsToWin):
+                    Print("BT|WIN stops={Lap}")
+                    set GameOver = true
+                    if (First := GetPlayspace().GetPlayers()[0]):
+                        EndGame.Activate(First)
                     break
         else:
             Print("BT|FAIL no simulation entity")
@@ -171,6 +187,36 @@ train_test_device := class(creative_device):
             else:
                 Print("BT|SEEDS new player")
                 if (set BTSeeds[P] = 0) {}
+
+    PickMode()<suspends>:void =
+        for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
+            At := Body.GetGlobalTransform().Translation
+            Print("BT|SPAWNPOS fwd={At.Forward} left={At.Left} up={At.Up}")
+        Mode := race:
+            block:
+                EasyPad.TriggeredEvent.Await()
+                1
+            block:
+                MediumPad.TriggeredEvent.Await()
+                2
+            block:
+                HardPad.TriggeredEvent.Await()
+                3
+            block:
+                Sleep(ModePickSeconds)
+                0
+        if (Mode = 2):
+            set StopsToWin = 6
+            set GiantSpeed = 150.0
+            set GiantFastSpeed = 450.0
+        else if (Mode = 3):
+            set StopsToWin = 12
+            set GiantSpeed = 170.0
+            set GiantFastSpeed = 480.0
+            set SoloLives = 1
+        Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives}")
+        for (B : array{EasyPad, MediumPad, HardPad}):
+            B.Disable()
 
     EndRun(P:player, Why:string):void =
         set GameOver = true
@@ -330,6 +376,7 @@ train_test_device := class(creative_device):
                     set CaughtCount += 1
                     Print("BT|CAUGHT lap={Lap} size={Size} after_s={GetSimulationElapsedTime() - T0} dist_cm={D} radius_cm={Radius}")
                     DropHalfSeeds(P)
+                    CaughtMusic.Play(P)
                     if (Solo?):
                         set Lives -= 1
                         if (Lives > 0):

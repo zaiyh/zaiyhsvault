@@ -188,3 +188,31 @@ Earlier notes (before his answers):
 - Test 3 sizes may need to go higher (8x to 10x+) to get this look; check whether an NPC that big can still path and catch.
 - A giant this tall may suit a "stalker that steps over things" more than a fast runner. Catching could be a grab or a foot slam with a big radius.
 - A custom long-legged model needs its own mesh and animation (Blender, then import); NPC custom outfits are Experimental and block publishing (see Beast test plan).
+
+## Game modes + caught music (zaiyh 2026-12-16)
+zaiyh's modes: **Easy** 3 stops. **Medium** 6 stops, beast a little faster. **Hard** 12 stops, beast faster, only 1 life.
+**Endless** comes later (zaiyh: "we'll do that afterwards").
+
+Built in `train_test_device.verse` (`PickMode`):
+- Players pick by stepping on one of 3 Trigger pads by the spawn (EasyPad / MediumPad / HardPad, at x -300 / 0 / 300, y 450).
+  Buttons were tried first and dropped: Fortnite buttons need the aim right on them, too fiddly for young kids.
+- Nobody picks within 60 s -> Easy. The first pad stepped on wins; all pads switch off after.
+- Speeds (cm/s, normal / loud): Easy 120 / 400, Medium 150 / 450, Hard 170 / 480 (a sprinting player is ~650, so sprinting away still works).
+- Solo lives per stop: Easy/Medium 2, Hard 1. A team still ends on everyone caught.
+- After the last stop: `BT|WIN stops=N`, then the End Game device ends the round.
+- Log line: `BT|MODE picked=0 (nobody, Easy) / 1 Easy / 2 Medium / 3 Hard`.
+- Open: the pads have no words on them yet. The map pass must add a sign over each one (Billboard device or a prop sign).
+
+Caught music: Audio Player device -> `MX_SurvivalHorror_DBNO_Victim_PickedUp_Cue` (Fortnite survival-horror pack, 6 s).
+Heard by the caught player only, not spatialized, no distance fade. Linked to the `CaughtMusic` slot; `CaughtMusic.Play(P)` runs on every catch.
+
+Played 2026-12-16:
+- Easy (no pick, 60 s auto): 3 stops, caught + life lost each stop, `BT|WIN stops=3`. PASS.
+- Medium (stepped on its pad): `BT|MODE picked=2 stops=6 speed=150 fast=450`. Caught at 7.7 s (Easy: 9.6 s).
+  Standing still after losing a life, the beast walked back and caught me again 13 s later: `GAMEOVER solo_out_of_lives` in stop 1.
+  On Easy (120 cm/s) it never got back within the 25 s stop. Question for zaiyh: keep (you must run after a catch) or respawn further away.
+- Hard: NOT played yet. The Hard pad did not fire the first time I stood on its edge. Needs a test.
+- Caught music: Play() runs on every catch, but I can't hear the game. Not confirmed until zaiyh hears it.
+
+Gotcha: when UEFN shows a "Save Content" dialog (it appears after a new device is placed), Compile and Push wait silently behind it.
+Python `set_actor_location` changes are not on disk until that dialog is saved.
