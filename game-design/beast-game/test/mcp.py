@@ -6,7 +6,7 @@ URL = "http://127.0.0.1:8000/mcp"
 def post(body, sid=None):
     h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
     if sid: h["Mcp-Session-Id"] = sid
-    r = urllib.request.urlopen(urllib.request.Request(URL, json.dumps(body).encode(), h), timeout=180)
+    r = urllib.request.urlopen(urllib.request.Request(URL, json.dumps(body).encode(), h), timeout=60)
     t = r.read().decode("utf-8", "replace")
     if t.lstrip().startswith(("event:", "data:")):
         t = [l[5:] for l in t.splitlines() if l.startswith("data:")][-1]

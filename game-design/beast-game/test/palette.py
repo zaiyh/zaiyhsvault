@@ -6,7 +6,7 @@ A="EditorToolset.AssetToolset"; SE="SemanticSearchToolset.SemanticSearchToolset"
 short=lambda p: re.sub(r"^PPID_[A-Za-z]+_?[A-Za-z]*_(?=BP_|CP_|FNEC|Apollo|Asteria|Athena)|_[0-9a-f]{8}$","",p.split(".")[-1])
 want=[l.split("|")[0] for l in open("rrails.txt",encoding="utf-8") if re.search(r"GrandStation_(Wall|Pillar|Roof|Floor|Ceiling|Support|Window)|TrainStation|Outdoor_Bench_|ReceptionDesk|HangingSign|Luggage_[ABC]_",l.split("|")[0],re.I)]
 for q,k in [("subway train passenger car",6),("steam locomotive train engine",6),("stone archway large",8),("castle gate door",6),("giant skull",6),("old wall clock",4),("train track straight rails",6),("torch wall sconce fire",5),("red carpet rug",4),("wooden picture frame",5)]:
-    want+=[x["path"]["refPath"] for x in t(SE,"Search",{"query":q,"classFilter":[],"pathRegexes":[".*PPID_.*"],"k":k})[0]]
+    want+=[x["path"]["refPath"] for x in t(SE,"Search",{"query":q,"classFilter":[],"pathRegexes":[],"k":k*3})[0] if "PPID_" in x["path"]["refPath"]][:k]
 pick={}
 for p in want: pick.setdefault(short(p),p)
 out=[]; i=0
@@ -15,7 +15,8 @@ for n,p in pick.items():
         if not t(A,"Exists",{"path":p.split(".")[0]})[0]: continue
         a,_=t(LEVEL,"AddToSceneFromAsset",{"assetPath":p,"name":f"TEMP_palette_{i}","xform":xf((i%12)*4000,40000+(i//12)*4000,2000)}); i+=1
         b=t(ACTOR,"GetActorBounds",{"actor":a})[0]; out.append({"name":n,"path":p,"actor":a,"size":[round(b["max"][c]-b["min"][c]) for c in "xyz"],"min":[round(b["min"][c]-[((i-1)%12)*4000,40000+((i-1)//12)*4000,2000][j]) for j,c in enumerate("xyz")]})
-    except Exception as e: print("skip",n,str(e)[:110])
+    except Exception as e: print("skip",n,str(e)[:110],flush=True)
+    if i%20==0: print("placed",i,flush=True)
 S,C=230,8; sh=Image.new("RGB",(C*S,-(-len(out)//C)*(S+28)),"black"); d=ImageDraw.Draw(sh)
 try:
     for j,o in enumerate(out):

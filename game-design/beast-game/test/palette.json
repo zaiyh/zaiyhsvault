@@ -1,0 +1,1458 @@
+[
+ {
+  "name": "PPID_RRails_Comp_Artemis_Outdoor_Bench_Swing_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_Artemis_Outdoor_Bench_Swing_A_194a1591.PPID_RRails_Comp_Artemis_Outdoor_Bench_Swing_A_194a1591",
+  "size": [
+   283,
+   184,
+   207
+  ],
+  "min": [
+   -142,
+   -91,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_HangingSign_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_HangingSign_A_82a8a0fb.PPID_RRails_Comp_BP_Commerce_HangingSign_A_82a8a0fb",
+  "size": [
+   104,
+   9,
+   102
+  ],
+  "min": [
+   -10,
+   -4,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_HangingSign_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_HangingSign_B_47a77e62.PPID_RRails_Comp_BP_Commerce_HangingSign_B_47a77e62",
+  "size": [
+   99,
+   7,
+   84
+  ],
+  "min": [
+   -10,
+   -3,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_HangingSign_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_HangingSign_C_25f757b2.PPID_RRails_Comp_BP_Commerce_HangingSign_C_25f757b2",
+  "size": [
+   86,
+   8,
+   60
+  ],
+  "min": [
+   -10,
+   -4,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_A_A_1293c248.PPID_RRails_Comp_BP_Commerce_Luggage_A_A_1293c248",
+  "size": [
+   61,
+   29,
+   80
+  ],
+  "min": [
+   -30,
+   -15,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_A_B_260a7493.PPID_RRails_Comp_BP_Commerce_Luggage_A_B_260a7493",
+  "size": [
+   49,
+   27,
+   62
+  ],
+  "min": [
+   -24,
+   -14,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_A_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_A_C_5770f216.PPID_RRails_Comp_BP_Commerce_Luggage_A_C_5770f216",
+  "size": [
+   62,
+   36,
+   80
+  ],
+  "min": [
+   -30,
+   -15,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_A_E",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_A_E_4f96b111.PPID_RRails_Comp_BP_Commerce_Luggage_A_E_4f96b111",
+  "size": [
+   56,
+   35,
+   48
+  ],
+  "min": [
+   -28,
+   -18,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_A_F",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_A_F_78639f7f.PPID_RRails_Comp_BP_Commerce_Luggage_A_F_78639f7f",
+  "size": [
+   77,
+   36,
+   49
+  ],
+  "min": [
+   -39,
+   -18,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_B_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_B_B_2a8197aa.PPID_RRails_Comp_BP_Commerce_Luggage_B_B_2a8197aa",
+  "size": [
+   62,
+   110,
+   156
+  ],
+  "min": [
+   -33,
+   -54,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_Luggage_B_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Luggage_B_C_45e60a19.PPID_RRails_Comp_BP_Commerce_Luggage_B_C_45e60a19",
+  "size": [
+   87,
+   122,
+   173
+  ],
+  "min": [
+   -40,
+   -68,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_ReceptionDesk_B_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_ReceptionDesk_B_B_2223587f.PPID_RRails_Comp_BP_Commerce_ReceptionDesk_B_B_2223587f",
+  "size": [
+   122,
+   119,
+   114
+  ],
+  "min": [
+   0,
+   -2,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_ReceptionDesk_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_ReceptionDesk_C_132a5e8a.PPID_RRails_Comp_BP_Commerce_ReceptionDesk_C_132a5e8a",
+  "size": [
+   68,
+   190,
+   114
+  ],
+  "min": [
+   0,
+   -74,
+   0
+  ]
+ },
+ {
+  "name": "BP_Commerce_ReceptionDesk_C_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_ReceptionDesk_C_B_1f01aa73.PPID_RRails_Comp_BP_Commerce_ReceptionDesk_C_B_1f01aa73",
+  "size": [
+   68,
+   190,
+   114
+  ],
+  "min": [
+   0,
+   -74,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_A_B_17d715db.PPID_RRails_Comp_BP_GrandStation_Floor_A_B_17d715db",
+  "size": [
+   536,
+   536,
+   24
+  ],
+  "min": [
+   -268,
+   -12,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_A_80363fe3.PPID_RRails_Comp_BP_GrandStation_Floor_C_A_80363fe3",
+  "size": [
+   512,
+   544,
+   44
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_B_bfef0d9e.PPID_RRails_Comp_BP_GrandStation_Floor_C_B_bfef0d9e",
+  "size": [
+   512,
+   544,
+   67
+  ],
+  "min": [
+   -256,
+   0,
+   -35
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_C_1bb642fe.PPID_RRails_Comp_BP_GrandStation_Floor_C_C_1bb642fe",
+  "size": [
+   512,
+   558,
+   68
+  ],
+  "min": [
+   -256,
+   -14,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_D",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_D_7d32ac96.PPID_RRails_Comp_BP_GrandStation_Floor_C_D_7d32ac96",
+  "size": [
+   512,
+   512,
+   47
+  ],
+  "min": [
+   -256,
+   0,
+   -35
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_E",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_E_b0c3888f.PPID_RRails_Comp_BP_GrandStation_Floor_C_E_b0c3888f",
+  "size": [
+   524,
+   512,
+   24
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_C_F",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_C_F_a107a74f.PPID_RRails_Comp_BP_GrandStation_Floor_C_F_a107a74f",
+  "size": [
+   512,
+   512,
+   24
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Floor_Curved_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Floor_Curved_A_B_a3c3fb5a.PPID_RRails_Comp_BP_GrandStation_Floor_Curved_A_B_a3c3fb5a",
+  "size": [
+   512,
+   512,
+   24
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_RoofWall_B_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_RoofWall_B_A_02c79d8c.PPID_RRails_Comp_BP_GrandStation_RoofWall_B_A_02c79d8c",
+  "size": [
+   576,
+   76,
+   396
+  ],
+  "min": [
+   -320,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_A_A_2c3ac833.PPID_RRails_Comp_BP_GrandStation_Roof_A_A_2c3ac833",
+  "size": [
+   512,
+   576,
+   396
+  ],
+  "min": [
+   -256,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_A_B_de720f27.PPID_RRails_Comp_BP_GrandStation_Roof_A_B_de720f27",
+  "size": [
+   536,
+   576,
+   396
+  ],
+  "min": [
+   -268,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_A_B_30320dc6.PPID_RRails_Comp_BP_GrandStation_Roof_C_A_B_30320dc6",
+  "size": [
+   512,
+   512,
+   386
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_A_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_A_C_4074a456.PPID_RRails_Comp_BP_GrandStation_Roof_C_A_C_4074a456",
+  "size": [
+   512,
+   512,
+   386
+  ],
+  "min": [
+   -256,
+   0,
+   -12
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_A_d44a70d6.PPID_RRails_Comp_BP_GrandStation_Roof_C_A_d44a70d6",
+  "size": [
+   544,
+   512,
+   410
+  ],
+  "min": [
+   -288,
+   0,
+   -15
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_B_15577b89.PPID_RRails_Comp_BP_GrandStation_Roof_C_B_15577b89",
+  "size": [
+   549,
+   512,
+   424
+  ],
+  "min": [
+   -288,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_B_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_B_B_40d7b253.PPID_RRails_Comp_BP_GrandStation_Roof_C_B_B_40d7b253",
+  "size": [
+   523,
+   524,
+   396
+  ],
+  "min": [
+   -267,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_C_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_C_C_ef72a093.PPID_RRails_Comp_BP_GrandStation_Roof_C_C_ef72a093",
+  "size": [
+   556,
+   544,
+   416
+  ],
+  "min": [
+   -288,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_Center_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_Center_A_A_8b5cbd64.PPID_RRails_Comp_BP_GrandStation_Roof_Center_A_A_8b5cbd64",
+  "size": [
+   640,
+   640,
+   346
+  ],
+  "min": [
+   -320,
+   -64,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_Crn_D_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_Crn_D_A_0e618d06.PPID_RRails_Comp_BP_GrandStation_Roof_Crn_D_A_0e618d06",
+  "size": [
+   273,
+   512,
+   46
+  ],
+  "min": [
+   -256,
+   0,
+   -21
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_D_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_D_A_7355fb9f.PPID_RRails_Comp_BP_GrandStation_Roof_D_A_7355fb9f",
+  "size": [
+   512,
+   546,
+   46
+  ],
+  "min": [
+   -256,
+   -17,
+   -21
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_Half_D_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_Half_D_A_5ea3aa11.PPID_RRails_Comp_BP_GrandStation_Roof_Half_D_A_5ea3aa11",
+  "size": [
+   512,
+   273,
+   46
+  ],
+  "min": [
+   -256,
+   -273,
+   -21
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_InnerCrn_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_InnerCrn_A_A_9b6b9239.PPID_RRails_Comp_BP_GrandStation_Roof_InnerCrn_A_A_9b6b9239",
+  "size": [
+   512,
+   512,
+   396
+  ],
+  "min": [
+   -256,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Roof_OuterCrn_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Roof_OuterCrn_A_A_d875584f.PPID_RRails_Comp_BP_GrandStation_Roof_OuterCrn_A_A_d875584f",
+  "size": [
+   576,
+   576,
+   396
+  ],
+  "min": [
+   -320,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Support_Arch_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_A_0b056760.PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_A_0b056760",
+  "size": [
+   512,
+   97,
+   388
+  ],
+  "min": [
+   -256,
+   -9,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Support_Arch_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_B_091e549d.PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_B_091e549d",
+  "size": [
+   256,
+   104,
+   384
+  ],
+  "min": [
+   -256,
+   -13,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Support_Arch_A_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_C_2cbd354e.PPID_RRails_Comp_BP_GrandStation_Support_Arch_A_C_2cbd354e",
+  "size": [
+   512,
+   62,
+   384
+  ],
+  "min": [
+   -256,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Support_QuarterWall_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Support_QuarterWall_A_A_389e63d8.PPID_RRails_Comp_BP_GrandStation_Support_QuarterWall_A_A_389e63d8",
+  "size": [
+   512,
+   40,
+   90
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Support_Wall_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Support_Wall_A_A_15346584.PPID_RRails_Comp_BP_GrandStation_Support_Wall_A_A_15346584",
+  "size": [
+   525,
+   80,
+   404
+  ],
+  "min": [
+   -269,
+   -40,
+   -20
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_A_Window_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_A_Window_A_65e32d20.PPID_RRails_Comp_BP_GrandStation_Wall_A_Window_A_65e32d20",
+  "size": [
+   524,
+   24,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_A_Window_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_A_Window_B_641b38c6.PPID_RRails_Comp_BP_GrandStation_Wall_A_Window_B_641b38c6",
+  "size": [
+   524,
+   24,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_B_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_B_A_3335ba5a.PPID_RRails_Comp_BP_GrandStation_Wall_B_A_3335ba5a",
+  "size": [
+   560,
+   52,
+   384
+  ],
+  "min": [
+   -268,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_B_Window_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_A_22640d69.PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_A_22640d69",
+  "size": [
+   560,
+   52,
+   384
+  ],
+  "min": [
+   -268,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_B_Window_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_B_6b05d9ae.PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_B_6b05d9ae",
+  "size": [
+   560,
+   52,
+   384
+  ],
+  "min": [
+   -268,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_B_Window_C",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_C_9867cc28.PPID_RRails_Comp_BP_GrandStation_Wall_B_Window_C_9867cc28",
+  "size": [
+   536,
+   24,
+   384
+  ],
+  "min": [
+   -268,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_BusStop_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_BusStop_A_A_7a057621.PPID_RRails_Comp_BP_GrandStation_Wall_BusStop_A_A_7a057621",
+  "size": [
+   458,
+   21,
+   384
+  ],
+  "min": [
+   -229,
+   -11,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_A_6c2f16a8.PPID_RRails_Comp_BP_GrandStation_Wall_C_A_6c2f16a8",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_B_a06d09c2.PPID_RRails_Comp_BP_GrandStation_Wall_C_B_a06d09c2",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_D",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_D_062fb374.PPID_RRails_Comp_BP_GrandStation_Wall_C_D_062fb374",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_E",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_E_46da2deb.PPID_RRails_Comp_BP_GrandStation_Wall_C_E_46da2deb",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_F",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_F_56bf02c3.PPID_RRails_Comp_BP_GrandStation_Wall_C_F_56bf02c3",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_G",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_G_dc0604f0.PPID_RRails_Comp_BP_GrandStation_Wall_C_G_dc0604f0",
+  "size": [
+   512,
+   44,
+   406
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_H",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_H_4c3b5a0e.PPID_RRails_Comp_BP_GrandStation_Wall_C_H_4c3b5a0e",
+  "size": [
+   512,
+   44,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_C_I",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_C_I_5fcda058.PPID_RRails_Comp_BP_GrandStation_Wall_C_I_5fcda058",
+  "size": [
+   556,
+   44,
+   384
+  ],
+  "min": [
+   -288,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_D_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_D_A_c0981645.PPID_RRails_Comp_BP_GrandStation_Wall_D_A_c0981645",
+  "size": [
+   512,
+   24,
+   384
+  ],
+  "min": [
+   -256,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_GrandStation_Wall_Trim_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_Wall_Trim_A_A_659129b7.PPID_RRails_Comp_BP_GrandStation_Wall_Trim_A_A_659129b7",
+  "size": [
+   512,
+   47,
+   81
+  ],
+  "min": [
+   -256,
+   -47,
+   -6
+  ]
+ },
+ {
+  "name": "BP_GrandStation_WindowPanel_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_GrandStation_WindowPanel_A_A_207bb7ce.PPID_RRails_Comp_BP_GrandStation_WindowPanel_A_A_207bb7ce",
+  "size": [
+   468,
+   23,
+   483
+  ],
+  "min": [
+   -256,
+   -23,
+   -233
+  ]
+ },
+ {
+  "name": "BP_Grandstation_Wall_A_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Grandstation_Wall_A_A_16f9f8b8.PPID_RRails_Comp_BP_Grandstation_Wall_A_A_16f9f8b8",
+  "size": [
+   536,
+   24,
+   384
+  ],
+  "min": [
+   -268,
+   -12,
+   0
+  ]
+ },
+ {
+  "name": "BP_LightSource_Chandelier_TrainStation",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_LightSource_Chandelier_TrainStation_488e3b20.PPID_RRails_Comp_BP_LightSource_Chandelier_TrainStation_488e3b20",
+  "size": [
+   256,
+   256,
+   311
+  ],
+  "min": [
+   -128,
+   -128,
+   -300
+  ]
+ },
+ {
+  "name": "BP_LightSource_HangingLightLong_TrainStation",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_LightSource_HangingLightLong_TrainStation_6f325ed6.PPID_RRails_Comp_BP_LightSource_HangingLightLong_TrainStation_6f325ed6",
+  "size": [
+   256,
+   256,
+   489
+  ],
+  "min": [
+   -127,
+   -128,
+   -479
+  ]
+ },
+ {
+  "name": "BP_Outdoor_Bench_A",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Outdoor_Bench_A_1a204687.PPID_RRails_Comp_BP_Outdoor_Bench_A_1a204687",
+  "size": [
+   258,
+   101,
+   110
+  ],
+  "min": [
+   -129,
+   -51,
+   0
+  ]
+ },
+ {
+  "name": "BP_Outdoor_Bench_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Outdoor_Bench_B_e33abe0f.PPID_RRails_Comp_BP_Outdoor_Bench_B_e33abe0f",
+  "size": [
+   257,
+   99,
+   111
+  ],
+  "min": [
+   -128,
+   -49,
+   0
+  ]
+ },
+ {
+  "name": "PPID_RRails_Comp_Lawn_Light_TrainStation",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_Lawn_Light_TrainStation_1be3dc5a.PPID_RRails_Comp_Lawn_Light_TrainStation_1be3dc5a",
+  "size": [
+   256,
+   362,
+   267
+  ],
+  "min": [
+   -128,
+   -108,
+   -72
+  ]
+ },
+ {
+  "name": "CP_BP_Transit_Car_Passenger_A",
+  "path": "/CRP_TheUnderground/SetupAssets/Maps/PPIDs/PPID_CRP_TheUnderground_CP_BP_Transit_Car_Passenger_A_020a262b.PPID_CRP_TheUnderground_CP_BP_Transit_Car_Passenger_A_020a262b",
+  "size": [
+   2105,
+   447,
+   427
+  ],
+  "min": [
+   -1072,
+   -224,
+   0
+  ]
+ },
+ {
+  "name": "PPID_THills_Comp_BSG_TrolleyHills_TrolleyTrack_A_C",
+  "path": "/THills_Comp/SetupAssets/Maps/PPIDs/PPID_THills_Comp_BSG_TrolleyHills_TrolleyTrack_A_C_3ea8d148.PPID_THills_Comp_BSG_TrolleyHills_TrolleyTrack_A_C_3ea8d148",
+  "size": [
+   1024,
+   1024,
+   20
+  ],
+  "min": [
+   -512,
+   -1024,
+   -20
+  ]
+ },
+ {
+  "name": "BP_UtopiaCity_Train_Roof_B_A",
+  "path": "/Utopia_Comp/SetupAssets/Maps/PPIDs/PPID_Utopia_Comp_BP_UtopiaCity_Train_Roof_B_A_8b1cd49f.PPID_Utopia_Comp_BP_UtopiaCity_Train_Roof_B_A_8b1cd49f",
+  "size": [
+   601,
+   512,
+   364
+  ],
+  "min": [
+   -345,
+   0,
+   -346
+  ]
+ },
+ {
+  "name": "CP_BP_Transit_Track_Straight",
+  "path": "/CRP_TheUnderground/SetupAssets/Maps/PPIDs/PPID_CRP_TheUnderground_CP_BP_Transit_Track_Straight_bacd5864.PPID_CRP_TheUnderground_CP_BP_Transit_Track_Straight_bacd5864",
+  "size": [
+   379,
+   1025,
+   30
+  ],
+  "min": [
+   -189,
+   -1025,
+   -1
+  ]
+ },
+ {
+  "name": "BP_Transit_Track_Straight_Destructible",
+  "path": "/SStudio_Comp/SetupAssets/Maps/PPIDs/PPID_SStudio_Comp_BP_Transit_Track_Straight_Destructible_e15a3099.PPID_SStudio_Comp_BP_Transit_Track_Straight_Destructible_e15a3099",
+  "size": [
+   379,
+   1025,
+   30
+  ],
+  "min": [
+   -189,
+   -1025,
+   -1
+  ]
+ },
+ {
+  "name": "Apollo_ChopShop_EngineLift_01",
+  "path": "/LACity_Comp/SetupAssets/Maps/PPIDs/PPID_LACity_Comp_Apollo_ChopShop_EngineLift_01_52cce7b8.PPID_LACity_Comp_Apollo_ChopShop_EngineLift_01_52cce7b8",
+  "size": [
+   111,
+   155,
+   153
+  ],
+  "min": [
+   -55,
+   -85,
+   0
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_NeoTilted_Semi_Tractor",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_NeoTilted_Semi_Tractor_ecba9774.PPID_CR_Legacy_NeoTilted_Semi_Tractor_ecba9774",
+  "size": [
+   704,
+   295,
+   384
+  ],
+  "min": [
+   -528,
+   -147,
+   0
+  ]
+ },
+ {
+  "name": "PPID_CRP_7Village_Artemis_Seven_Village_ArchLarge_01A",
+  "path": "/CRP_7Village/SetupAssets/PlaysetProps/PPID_CRP_7Village_Artemis_Seven_Village_ArchLarge_01A.PPID_CRP_7Village_Artemis_Seven_Village_ArchLarge_01A",
+  "size": [
+   542,
+   73,
+   384
+  ],
+  "min": [
+   -256,
+   -37,
+   0
+  ]
+ },
+ {
+  "name": "PPID_CRP_Tilted_Business_Wall_A_Archway_A",
+  "path": "/CRP_Tilted/SetupAssets/Maps/PPIDs/PPID_CRP_Tilted_Business_Wall_A_Archway_A_fdcc388b.PPID_CRP_Tilted_Business_Wall_A_Archway_A_fdcc388b",
+  "size": [
+   534,
+   35,
+   384
+  ],
+  "min": [
+   -267,
+   -18,
+   0
+  ]
+ },
+ {
+  "name": "Apollo_DarkVillage_Wall_Archway_Large_Support_01",
+  "path": "/CRP_Spire/SetupAssets/PPIDs/PPID_CRP_Spire_Apollo_DarkVillage_Wall_Archway_Large_Support_01_db7969d5.PPID_CRP_Spire_Apollo_DarkVillage_Wall_Archway_Large_Support_01_db7969d5",
+  "size": [
+   280,
+   48,
+   385
+  ],
+  "min": [
+   0,
+   -24,
+   -1
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_AD_Bank_Archway_Large_Support",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_AD_Bank_Archway_Large_Support_d45a261b.PPID_CR_Legacy_AD_Bank_Archway_Large_Support_d45a261b",
+  "size": [
+   256,
+   48,
+   384
+  ],
+  "min": [
+   0,
+   -24,
+   0
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_BrickSimple_Archway01",
+  "path": "/CR_Legacy/Creative/Maps/Prefabs/Kevin/Large/PPIDs/PPID_CR_Legacy_BrickSimple_Archway01_6151d167.PPID_CR_Legacy_BrickSimple_Archway01_6151d167",
+  "size": [
+   512,
+   48,
+   384
+  ],
+  "min": [
+   -256,
+   -24,
+   0
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_PCastle_Door_C_01",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_PCastle_Door_C_01_f4bff5da.PPID_CR_Legacy_PCastle_Door_C_01_f4bff5da",
+  "size": [
+   512,
+   121,
+   385
+  ],
+  "min": [
+   -256,
+   -56,
+   -1
+  ]
+ },
+ {
+  "name": "BP_TRV_CAS_Outside_Walls_02_Doors_B",
+  "path": "/CRG_TRV/SetupAssets/PlaysetProps/PPID_CRG_TRV_BP_TRV_CAS_Outside_Walls_02_Doors_B_c1a91da5.PPID_CRG_TRV_BP_TRV_CAS_Outside_Walls_02_Doors_B_c1a91da5",
+  "size": [
+   512,
+   83,
+   384
+  ],
+  "min": [
+   -256,
+   -38,
+   0
+  ]
+ },
+ {
+  "name": "BP_Merc_DoorBarricade_A",
+  "path": "/LavishL_Comp/SetupAssets/Maps/PPIDs/PPID_LavishL_Comp_BP_Merc_DoorBarricade_A_fa857fd9.PPID_LavishL_Comp_BP_Merc_DoorBarricade_A_fa857fd9",
+  "size": [
+   250,
+   600,
+   281
+  ],
+  "min": [
+   -125,
+   -300,
+   -7
+  ]
+ },
+ {
+  "name": "BP_TRV_CAS_Outside_Walls_02_Doors_A",
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_BP_TRV_CAS_Outside_Walls_02_Doors_A_fad3b89d.PPID_CRP_TRV_BP_TRV_CAS_Outside_Walls_02_Doors_A_fad3b89d",
+  "size": [
+   512,
+   83,
+   384
+  ],
+  "min": [
+   -256,
+   -38,
+   0
+  ]
+ },
+ {
+  "name": "BP_TRV_Mansion_Entrance_2",
+  "path": "/CRG_TRV/SetupAssets/PlaysetProps/PPID_CRG_TRV_BP_TRV_Mansion_Entrance_2_112adc88.PPID_CRG_TRV_BP_TRV_Mansion_Entrance_2_112adc88",
+  "size": [
+   512,
+   93,
+   384
+  ],
+  "min": [
+   -256,
+   -37,
+   0
+  ]
+ },
+ {
+  "name": "BP_Estate_DoubleDoor_A_A_A",
+  "path": "/RRoost_Comp/SetupAssets/Maps/PPIDs/PPID_RRoost_Comp_BP_Estate_DoubleDoor_A_A_A_5efdeb97.PPID_RRoost_Comp_BP_Estate_DoubleDoor_A_A_A_5efdeb97",
+  "size": [
+   536,
+   58,
+   384
+  ],
+  "min": [
+   -268,
+   -29,
+   0
+  ]
+ },
+ {
+  "name": "BP_Oak_Prop_Bone_Skag_Jaw_Large",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_BP_Oak_Prop_Bone_Skag_Jaw_Large.PPID_CR_Legacy_BP_Oak_Prop_Bone_Skag_Jaw_Large",
+  "size": [
+   4624,
+   2176,
+   2882
+  ],
+  "min": [
+   -2312,
+   -1088,
+   -1441
+  ]
+ },
+ {
+  "name": "CP_Cattus_Jaw_NoDestroy_02",
+  "path": "/Cattus_Bound/SetupAssets/PPID/PPID_CR_Legacy_CP_Cattus_Jaw_NoDestroy_02_441d87fb.PPID_CR_Legacy_CP_Cattus_Jaw_NoDestroy_02_441d87fb",
+  "size": [
+   2499,
+   4915,
+   2059
+  ],
+  "min": [
+   -2472,
+   -1016,
+   -1044
+  ]
+ },
+ {
+  "name": "CP_Cattus_Skull_NoDestroy",
+  "path": "/Cattus_Bound/SetupAssets/PPID/PPID_CR_Legacy_CP_Cattus_Skull_NoDestroy_23a911e9.PPID_CR_Legacy_CP_Cattus_Skull_NoDestroy_23a911e9",
+  "size": [
+   2511,
+   4985,
+   2953
+  ],
+  "min": [
+   -56,
+   -2451,
+   0
+  ]
+ },
+ {
+  "name": "CP_Cattus_Palate_NoDestroy",
+  "path": "/Cattus_Bound/SetupAssets/PPID/PPID_CR_Legacy_CP_Cattus_Palate_NoDestroy_a09cd320.PPID_CR_Legacy_CP_Cattus_Palate_NoDestroy_a09cd320",
+  "size": [
+   1636,
+   3831,
+   1732
+  ],
+  "min": [
+   -36,
+   -1722,
+   0
+  ]
+ },
+ {
+  "name": "Athena_Prop_WildWest_WallClock_01",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_WildWest_WallClock_01.PPID_CR_Legacy_Athena_Prop_WildWest_WallClock_01",
+  "size": [
+   112,
+   32,
+   178
+  ],
+  "min": [
+   -57,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "PPID_IceCastle_Comp_Artemis_BigClock",
+  "path": "/IceCastle_Comp/SetupAssets/Maps/PPIDs/PPID_IceCastle_Comp_Artemis_BigClock_84aa71ce.PPID_IceCastle_Comp_Artemis_BigClock_84aa71ce",
+  "size": [
+   415,
+   256,
+   415
+  ],
+  "min": [
+   -208,
+   -128,
+   -208
+  ]
+ },
+ {
+  "name": "Athena_Prop_WildWest_WallClock_03",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_WildWest_WallClock_03.PPID_CR_Legacy_Athena_Prop_WildWest_WallClock_03",
+  "size": [
+   86,
+   59,
+   118
+  ],
+  "min": [
+   -45,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "CP_Prop_BigClock_01_NoCollision",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_CP_Prop_BigClock_01_NoCollision_b575b67a.PPID_CR_Legacy_CP_Prop_BigClock_01_NoCollision_b575b67a",
+  "size": [
+   412,
+   73,
+   412
+  ],
+  "min": [
+   -206,
+   0,
+   -205
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_Mine_Track_Straight_01",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Mine_Track_Straight_01.PPID_CR_Legacy_Mine_Track_Straight_01",
+  "size": [
+   166,
+   512,
+   32
+  ],
+  "min": [
+   -87,
+   0,
+   -3
+  ]
+ },
+ {
+  "name": "PPID_CR_Legacy_Mine_Track_Straight_02",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Mine_Track_Straight_02.PPID_CR_Legacy_Mine_Track_Straight_02",
+  "size": [
+   166,
+   256,
+   32
+  ],
+  "min": [
+   -86,
+   0,
+   -3
+  ]
+ },
+ {
+  "name": "CP_Rails_Straight_2x1_a",
+  "path": "/CRG_Racetrack/SetupAssets/PPIDs/PPID_CRG_Racetrack_CP_Rails_Straight_2x1_a.PPID_CRG_Racetrack_CP_Rails_Straight_2x1_a",
+  "size": [
+   1036,
+   2048,
+   105
+  ],
+  "min": [
+   -480,
+   -1024,
+   0
+  ]
+ },
+ {
+  "name": "CP_Rails_S_Straight_1x1_L_b",
+  "path": "/CRG_Racetrack/SetupAssets/PPIDs/PPID_CRG_Racetrack_CP_Rails_S_Straight_1x1_L_b.PPID_CRG_Racetrack_CP_Rails_S_Straight_1x1_L_b",
+  "size": [
+   4119,
+   6144,
+   105
+  ],
+  "min": [
+   -3627,
+   -4608,
+   0
+  ]
+ },
+ {
+  "name": "CP_Road_Straight_4x1_Rails_Single",
+  "path": "/CRG_Racetrack/SetupAssets/PPIDs/PPID_CRG_Racetrack_CP_Road_Straight_4x1_Rails_Single.PPID_CRG_Racetrack_CP_Road_Straight_4x1_Rails_Single",
+  "size": [
+   2162,
+   8308,
+   167
+  ],
+  "min": [
+   -1081,
+   -8250,
+   -62
+  ]
+ },
+ {
+  "name": "CP_Asteria_LightCastle_LightSource_Wall_A",
+  "path": "/CRP_Knights/SetupAssets/Maps/PPIDs/PPID_CRP_Knights_CP_Asteria_LightCastle_LightSource_Wall_A_2336dbe8.PPID_CRP_Knights_CP_Asteria_LightCastle_LightSource_Wall_A_2336dbe8",
+  "size": [
+   257,
+   292,
+   290
+  ],
+  "min": [
+   -129,
+   -110,
+   -101
+  ]
+ },
+ {
+  "name": "BP_TRV_CAS_GothicD_CarpetFloor_01",
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739.PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739",
+  "size": [
+   512,
+   512,
+   37
+  ],
+  "min": [
+   -256,
+   0,
+   -22
+  ]
+ },
+ {
+  "name": "BP_Commerce_Rug_A_B",
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Commerce_Rug_A_B_bb7fc910.PPID_RRails_Comp_BP_Commerce_Rug_A_B_bb7fc910",
+  "size": [
+   274,
+   396,
+   3
+  ],
+  "min": [
+   -137,
+   -198,
+   0
+  ]
+ },
+ {
+  "name": "PPID_Plumpton_Comp_Mansion_Rug_01",
+  "path": "/Plumpton_Comp/SetupAssets/Maps/PPIDs/PPID_Plumpton_Comp_Mansion_Rug_01_d7415520.PPID_Plumpton_Comp_Mansion_Rug_01_d7415520",
+  "size": [
+   511,
+   354,
+   14
+  ],
+  "min": [
+   -260,
+   -178,
+   -3
+  ]
+ },
+ {
+  "name": "CP_Agency_Picture_Frame_02",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_CP_Agency_Picture_Frame_02.PPID_CR_Legacy_CP_Agency_Picture_Frame_02",
+  "size": [
+   108,
+   14,
+   261
+  ],
+  "min": [
+   -54,
+   0,
+   -130
+  ]
+ },
+ {
+  "name": "Apollo_Suburban_Picture_Frame_04_Wood",
+  "path": "/CRP_SlappyShores/SetupAssets/Maps/PPIDs/PPID_CRP_SlappyShores_Apollo_Suburban_Picture_Frame_04_Wood.PPID_CRP_SlappyShores_Apollo_Suburban_Picture_Frame_04_Wood",
+  "size": [
+   180,
+   12,
+   115
+  ],
+  "min": [
+   -90,
+   0,
+   -59
+  ]
+ },
+ {
+  "name": "CP_Agency_Picture_Frame_06",
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_CP_Agency_Picture_Frame_06.PPID_CR_Legacy_CP_Agency_Picture_Frame_06",
+  "size": [
+   259,
+   14,
+   108
+  ],
+  "min": [
+   -129,
+   0,
+   -54
+  ]
+ }
+]

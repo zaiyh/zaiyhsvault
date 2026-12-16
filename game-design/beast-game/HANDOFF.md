@@ -253,3 +253,13 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
 - `ref-dreambot/` = 39 written guides copied from UEFN-dream-bot-team. No scripts, no hooks. Nothing from that repo is installed.
 - Dream-bot and Epic skill plugin reviews: `research-lobby-tools.md`.
 - train_test_device.verse has the 1 s "deaf after teleport" fix; compiled and pushed, Quiet Feet not yet seen unlocking.
+
+## Station lobby, step 2 of 7 (2026-12-16): empty room built, waiting for zaiyh's yes
+- Order zaiyh was given: 1 pick pieces (done) 2 empty room 3 decorate 4 make it work 5 I playtest 6 he plays 7 train + one stop (only on his OK).
+- `test/station.py` builds it (186 pieces, labels STN_*, folder Station/) at x -11264..-7200, y +-2048. Hall -> 3 arches (EASY/MEDIUM/HARD) -> platform -> train = START.
+- It builds the new version first, then removes the old: a Fortnite piece nothing uses disappears from UEFN until the project is reloaded (ReloadProject over MCP; StopSession first).
+- Semantic search with pathRegexes hangs the editor: filter results yourself.
+- The old test lobby pads at the origin still run the game; the station is not wired yet.
+- Speeds measured 21:49: crouch-walk 245, regular run (W) 547, tactical sprint (Shift+W) 775 cm/s. The earlier "holding W = sprint" note was WRONG.
+  zaiyh: Easy hears only mega sprint + jumping -> SprintCm = 660 (compiled, not played yet). Medium/Hard hear running (RunCm 330).
+- zaiyh wants a push notification whenever something is up to him.

@@ -64,12 +64,12 @@ train_test_device := class(creative_device):
     @editable StartLabel:billboard_device = billboard_device{}
     var Mode:int = 1
     var StopsToWin:int = 3
-    # Hearing (zaiyh): Easy hears only sprinting (and jumps); Medium and Hard also hear normal running.
+    # Hearing (zaiyh): Easy hears only the tactical sprint (and jumps); Medium and Hard also hear normal running.
     # Judged by real speed: Fortnite's sprint flag stays "on" even while crouch-walking (played 21:00).
-    # Measured: crouch-walk ~250 cm/s, sprint (holding W) ~550, run ~450. Crouch-walking is always quiet.
+    # Measured 21:49: crouch-walk ~245 cm/s, regular run (W) 547, tactical sprint (Shift+W) 775. Crouch-walking is always quiet.
     var HearsRunning:logic = false
     RunCm:float = 330.0
-    SprintCm:float = 500.0
+    SprintCm:float = 660.0
     var Speeds:[player]float = map{}
     var LastAt:[player]vector3 = map{}
     # One run: seeds picked up this run (banked into BTSeeds at the end), who got caught, stops survived.
