@@ -45,7 +45,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 |---|---|
 | 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
 | 2. Beast chases and catches | passes for 1 idle player (played 2026-12-16 after a UEFN restart): caught at 1x after 12.0 s, 2x after 11.4 s, 4x after 10.3 s; avg 1.3 m/s; 0 stuck. Running player and 2 players not run |
-| 3. Beast at 2x and 4x | FAILS on size: in play the 2x and 4x beasts look normal size (the 4x one is shorter than a 4 m block, shots/beast-4x-lap3-2026-12-16.jpg). The editor preview shows them big, so the Scale Modifier is not reaching the spawned NPC. Catch radius scales (code), body does not |
+| 3. Beast at 2x and 4x | FAILS on size, blocked by an Epic bug. Chase and catch work at all three. See "Beast size bug" |
 | 7. Caught, 30 s revive, back at next stop, drops half their seeds | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
 | 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
@@ -81,6 +81,16 @@ Next to try, in order:
 - Code can build shapes with `/UnrealEngine.com/BasicShapes` cubes. `/Verse.org/SpatialMath` uses Forward, Left and Up, not X, Y and Z.
 - UEFN has a Python box at the bottom that runs `"path/to/script.py"`. Our script could not place the Verse device with `spawn_actor_from_class`, so drag it in.
 - The project also has `Saved/bt/` with two leftover helper scripts. Safe to ignore.
+
+## Beast size bug (open, 2026-12-16)
+The definition's Scale Modifier shows big in the editor but the NPC spawns at 1x in play. This is Epic bug FORT-1143931 (forum, Aug 2026, "To Do", no fix). A related bug, FORT-1154906, says scaled custom NPCs can lose their behaviour.
+Tried and failed:
+- Spawner's own "Additional NPC Character Modifiers" + Scale Modifier: the field is locked and UEFN errors "Can't find the Character Definition of CharacterModifier_Scale_C_0". Removed again.
+- Verse `Body.SetGlobalTransform` with Scale 2/4: the transform reads 2.0/4.0 and stays, but only the collision capsule grows. The visible body stays 1x and floats ~2 m up (shots/beast-4x-code-scale-floats-2026-12-16.jpg). Reverted.
+Ways left (need zaiyh's choice):
+1. Build the giant model at its real size in Blender and use it as the NPC's look, so no scale is needed. This is also needed for his long-legged giant references. Check first whether a custom NPC mesh is still Experimental (blocks publishing).
+2. Wait for Epic to fix FORT-1143931; keep testing at 1x meanwhile.
+3. Fake size: the 1x NPC drives an invisible chase, and a big prop/mesh follows it each frame. Hacky; likely jitters.
 
 ## References zaiyh may send
 Survive The Hulk clips (for feel only), creature and texture pictures, train style, ideas for three worlds, roar or chase music moods. None are needed for the test.
