@@ -60,10 +60,10 @@ What was ruled out, by playing:
 - Navigation Modifier added to all three definitions (Always Generate Navigation on, 50 m radius): still `invalid`.
 - A Guard Spawner on the island (Epic: navmesh only builds with a creature, wildlife or guard spawner): still `invalid`.
 - No green navmesh shown in play with Island Settings Debug + Navigation on.
+- Project Settings > Experimental Access has no navigation toggle (only animal meshes and sense components), so that is not it. Nothing was ticked there: any tick makes the project unpublishable.
 Next to try, in order:
-1. Project settings: an Experimental "Scene Graph Navigation" (or similar) toggle. `npc_actions_component` is the Scene Graph API (this file already says Scene Graph Navigation is Experimental).
-2. Read the probe lines `BT|PROBE point_nav` (walk 3 m to a fixed point) and `BT|PROBE old_nav` (old `navigatable` API): already in beast_behavior.verse, not yet played because UEFN logged out.
-3. Type the definition as Guard instead of Custom to see if a stock NPC walks here.
+1. Read the probe lines `BT|PROBE point_nav` (walk 3 m to a fixed point) and `BT|PROBE old_nav` (old `navigatable` API): already in beast_behavior.verse, not yet played because UEFN logged out.
+2. Type the definition as Guard instead of Custom to see if a stock NPC walks here.
 
 ## Beast test plan
 - NPC Character Definition: type Custom, Cosmetic Modifier > Character Look > Custom Character, our own Blueprint with a Skeletal Mesh, plus an Anim Preset.
