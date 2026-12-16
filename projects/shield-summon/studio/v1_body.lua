@@ -101,13 +101,13 @@ end)
 -- s2 to this world as a hero: Theo at the end of the row looks round the hall
 shot(1.15, 2.72, "s2 Theo looks round", "throne", function(t, u, d, T)
   throne(T, { theoFace = "shocked2" })
-  return lens(O, V(5.4, 4.3, -41), V(4.9, 4.3, -40.0), V(1.5, 3.6, -30), V(1.5, 3.6, -30), u, T), 40
+  return lens(O, V(5.6, 4.3, -41.4), V(4.5, 4.3, -39.2), V(1.5, 3.6, -30), V(1.5, 3.6, -30), u, T), 40
 end)
 -- s3 Or so I thought: he glances down at the small shield and swallows
 shot(2.72, 3.91, "s3 Theo glances down", "throne", function(t, u, d, T)
   local _, _, _, th = throne(T, { theoClip = "breathing_idle", theo = true })
   shieldHold(th, 30 + 12 * ease(u / 0.5)); head(th, -6 - 14 * ease(u / 0.4), 6)
-  return lens(O, V(4.4, 4.3, -38.4), V(4.0, 4.3, -37.5), V(1.5, 4.0, -30), V(1.5, 4.0, -30), u, T), 38
+  return lens(O, V(4.6, 4.3, -38.8), V(3.6, 4.3, -36.8), V(1.5, 4.0, -30), V(1.5, 4.0, -30), u, T), 38
 end)
 -- s4 One second I was walking home from school: STREET, students pass both ways, the pavement flashes white under him
 shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
@@ -131,7 +131,7 @@ end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
   throne(T)
-  return lens(O, V(0.6, 3.0, 2), V(0.6, 4.4, 14), V(0, 6.2, -50), V(0, 6.8, -50), u, T), 52
+  return lens(O, V(0.6, 3.0, -2), V(0.6, 4.6, 16), V(0, 6.2, -50), V(0, 6.8, -50), u, T), 52
 end)
 -- s6 with three other guys: the three chat and grin, taking turns
 shot(8.22, 9.38, "s6 three heroes", "throne", function(t, u, d, T)
@@ -140,19 +140,21 @@ shot(8.22, 9.38, "s6 three heroes", "throne", function(t, u, d, T)
   if u > 0.3 and u < 0.75 then talk(p, "Spear", "happy", t) end
   if u > 0.6 then talk(b, "Bow", "happy", t) end
   head(s, 0, -25); head(p, 0, 20)   -- Sword and Spear turned to each other
-  return lens(O, V(-12.6, 4.4, -36.2), V(-12.0, 4.4, -35.4), V(-2.6, 3.9, -30), V(-2.5, 3.9, -30), u, T), 42
+  return lens(O, V(-12.8, 4.4, -36.6), V(-10.6, 4.4, -34.4), V(-2.6, 3.9, -30), V(-2.5, 3.9, -30), u, T), 42
 end)
--- s7 They held a sword, a spear: Sword lifts his sword laughing, whip across to Spear flourishing his spear
-shot(9.38, 10.84, "s7 sword, spear", "throne", function(t, u, d, T)
-  local s, p = throne(T, { sword = true, spear = true, swordClip = "breathing_idle", spearClip = "breathing_idle" })
-  local k = ease(u / 0.4)
+-- s7 They held a sword: Sword lifts his sword laughing (cut at "spear": a pan across popped 12 frames)
+shot(9.38, 10.33, "s7 sword", "throne", function(t, u, d, T)
+  local s = throne(T, { sword = true, swordClip = "breathing_idle" })
+  local k = ease(u / 0.5)
   arm(s, "R", 25 + 120 * k, 6); hold(s, "Sword", "R", CFrame.Angles(rad(-30 + 25 * k), 0, 0)); talk(s, "Sword", "happy", t); head(s, 10 * k, 0)
-  local f = ease((u - 0.5) / 0.4)
+  return lens(O, V(-7.8, 4.4, -38.2), V(-6.2, 4.6, -36.6), V(-4.5, 4.9, -30), V(-4.5, 5.1, -30), u, T), 40
+end)
+-- s8 a spear: Spear twirls his spear and grins
+shot(10.33, 10.84, "s8 spear", "throne", function(t, u, d, T)
+  local _, p = throne(T, { spear = true, spearClip = "breathing_idle" })
+  local f = ease(u / 0.6)
   arm(p, "R", 18 + 40 * f, 8 + 10 * f); hold(p, "Spear", "R", CFrame.Angles(rad(35 * f * math.sin(t * 9)), 0, 0)); face(p, "Spear", "happy")
-  local w = ease((u - 0.38) / 0.32)   -- the pan across
-  -- the lens travels with the pan so Spear ends square to it, clear of Sword's raised arm
-  local c = V(-7.0, 4.5, -37.6):Lerp(V(-0.4, 4.5, -37.6), w)
-  return CFrame.lookAt(O + c, O + V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.8, -30), w)), 40
+  return lens(O, V(0.6, 4.4, -37.4), V(-0.4, 4.6, -36.2), V(-1.5, 4.8, -30), V(-1.5, 4.8, -30), u, T), 40
 end)
 -- s9 and a bow: Bow draws the string and smirks, the others behind him
 shot(10.84, 11.95, "s9 bow", "throne", function(t, u, d, T)
@@ -168,7 +170,7 @@ end)
 shot(11.95, 13.19, "s10 Theo lifts the shield", "throne", function(t, u, d, T)
   local _, _, _, th = throne(T, { theo = true, theoClip = "breathing_idle" })
   shieldHold(th, 30 + 32 * ease(u / 0.6)); head(th, -14, 0)
-  return lens(O, V(5.6, 4.1, -38.2), V(5.2, 4.2, -37.4), V(1.6, 4.3, -30), V(1.6, 4.2, -30), u, T), 40
+  return lens(O, V(5.8, 4.1, -38.6), V(4.7, 4.2, -36.6), V(1.6, 4.3, -30), V(1.6, 4.2, -30), u, T), 40
 end)
 -- s11 Just a shield: over the plain shield in his hands, the gem dull
 shot(13.19, END, "s11 just a shield", "throne", function(t, u, d, T)

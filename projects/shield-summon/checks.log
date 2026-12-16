@@ -28,3 +28,8 @@
 2026-12-15 20:36:04 look_check FAIL out/shield-summon/v1 | blown 0.01%
 2026-12-15 22:55:24 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-15 22:55:24 tech_check PASS projects/shield-summon | tech_check: 10 shots, 22 actors, 44 images (31 warned), 0 faults
+2026-12-15 23:09:35 video_check FAIL out/shield-summon/v1b --cuts out/shield-summon/v1_cuts.txt | 
+2026-12-15 23:09:57 look_check FAIL out/shield-summon/v1b | blown 0.01%
+2026-12-15 23:10:10 video_check FAIL out/shield-summon/v1b --cuts out/shield-summon/v1_cuts.txt | 
+2026-12-15 23:11:17 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-15 23:11:18 tech_check PASS projects/shield-summon | tech_check: 11 shots, 22 actors, 44 images (31 warned), 0 faults
