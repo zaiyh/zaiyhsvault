@@ -96,5 +96,47 @@
   "GSOFT": 0.0,
   "GRAIN": 0.0015,
   "SHARP": 1.0
+ },
+ "guestnight": {
+  "GAIN": 1.2,
+  "COOL": 0.095,
+  "LIFT": 0.5,
+  "BP": 0.042,
+  "GAMMA": 0.458,
+  "GBP": 0.005,
+  "GMID": 0.958,
+  "GWARM": 0.014,
+  "GSAT": -0.054,
+  "GSOFT": 0.249,
+  "GRAIN": 0.0015,
+  "SHARP": 1.0
+ },
+ "stairsfb": {
+  "GAIN": 1.2,
+  "COOL": 0.108,
+  "LIFT": 0.085,
+  "BP": 0.013,
+  "GAMMA": 0.482,
+  "GBP": 0.019,
+  "GMID": 1.212,
+  "GWARM": 0.052,
+  "GSAT": -0.1,
+  "GSOFT": 1.0,
+  "GRAIN": 0.0015,
+  "SHARP": 1.0
+ },
+ "thronecold": {
+  "GAIN": 1.2,
+  "COOL": 0.101,
+  "LIFT": 0.239,
+  "BP": 0.006,
+  "GAMMA": 0.46,
+  "GBP": 0.009,
+  "GMID": 1.196,
+  "GWARM": 0.049,
+  "GSAT": 0.095,
+  "GSOFT": 1.0,
+  "GRAIN": 0.0015,
+  "SHARP": 1.0
  }
 }

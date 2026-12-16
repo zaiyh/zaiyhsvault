@@ -86,9 +86,10 @@ local function heroes(T, o)
   local s = hero("Sword", o.swordClip, T); if not o.sword then swordUp(s) end
   local p = hero("Spear", o.spearClip, T + 1.3); if not o.spear then spearUp(p) end
   local b = hero("Bow", o.bowClip, T + 2.6); if not o.bow then bowHeld(b) end
-  local t = hero("Theo", o.theoClip or "nervously_look_around", T); if not o.theo then shieldHold(t, 30) end
+  local t = not o.noTheo and hero("Theo", o.theoClip or "nervously_look_around", T)
+  if t and not o.theo then shieldHold(t, 30) end
   face(s, "Sword", o.swordFace or "happy"); face(p, "Spear", o.spearFace or "happy"); face(b, "Bow", o.bowFace or "happy")
-  face(t, "Theo", o.theoFace or "worried2")
+  if t then face(t, "Theo", o.theoFace or "worried2") end
   return s, p, b, t
 end
 local function throne(T, o) circle(T); hall(T, o and o.hall); return heroes(T, o) end
@@ -173,7 +174,7 @@ shot(11.95, 13.19, "s10 Theo lifts the shield", "throne", function(t, u, d, T)
   return lens(O, V(5.8, 4.1, -38.6), V(4.7, 4.2, -36.6), V(1.6, 4.3, -30), V(1.6, 4.2, -30), u, T), 40
 end)
 -- s11 Just a shield: over the plain shield in his hands, the gem dull
-shot(13.19, END, "s11 just a shield", "throne", function(t, u, d, T)
+shot(13.19, 14.07, "s11 just a shield", "throne", function(t, u, d, T)
   local _, _, _, th = throne(T, { theo = true, theoClip = "breathing_idle" })
   local m = shieldHold(th, 62); head(th, -20, 0)
   local c = m:GetPivot().Position - O

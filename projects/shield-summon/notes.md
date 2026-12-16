@@ -89,3 +89,13 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   s7 1.50 s8 1.38 s9 1.43 s10 1.44 s11 1.58 (Old Souls p25-p75 0.73-1.62x of his median). Two fixes tried for detail:
   edge-preserving smooth (best 1.34x, then the picture blurs) and reframing (s1 3.15->2.72). Remaining route = empty
   the approved hall: stopped and asked zaiyh (MASTER-PROMPT 2b: check fails after two honest fixes).
+
+## After v1_yes (2026-12-16 07:05, zaiyh: "Yes")
+- Whole video built: rest_body.lua (s12-s67) + v1_body.lua -> Shots.lua (build_shots.py; R6Actions inlined), 75 shots,
+  2824 frames, 94.12 s, cuts out/shield-summon/cuts.txt. Every shot's mid frame runs without error.
+- Theo had no angry face for the last "Yes." (a must): scripts/roblox/theo_angry.py paints it on Theo.png (glaring lids,
+  brows down hard at the inner ends, scowl / gritted talk frames); uploaded, in ids.json (Theo_angry, Theo_angry_talk_0-2).
+- Small staging changes from the paper plan: Vera sews his sleeve side by side on the bed edge (the chairs are 6.4
+  studs apart); the check/trip/catch happen at the hall's tower end (z -33); in s55b the gem lights his face from the
+  wall beside him (it stays where s54b showed it) instead of on his knees; the cell door is 4 bars swinging on x -0.3.
+- Grades for the story moods guestnight / stairsfb / thronecold start as copies of their sets' grades.
