@@ -125,6 +125,7 @@ Decided by zaiyh (2026-12-16):
 - Test sizes stay 1x, 2x, 4x for now. No 8x or 10x: "I don't want it to be too big".
 - A caught player drops half their seeds.
 - He will find a reference island where a custom NPC chases players.
+- The proper giant model follows `refs/beast-01-skull-walker-highway.jpg` (zaiyh, 2026-12-16). He is sending more reference pictures and video first: do not start the model until they arrive.
 - Not too hard: the game must stay replayable for younger players. Tune catch radius, beast speed and revive time on the easy side.
 Earlier notes (before his answers):
 - Test 3 sizes may need to go higher (8x to 10x+) to get this look; check whether an NPC that big can still path and catch.
