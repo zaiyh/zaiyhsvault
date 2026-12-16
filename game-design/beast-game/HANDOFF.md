@@ -30,7 +30,9 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 
 ## Next steps
 1. DONE: device in the level, session launched.
-2. Next: end the game (red stop button in the UEFN toolbar), start it again, and look for `BT|SEEDS loaded=2` (test 5 inside an edit session).
+2. DONE 2026-12-16: ended the session (session menu ⋮ > End Session) and launched again. Run 1 reached `SEEDS now=5`; run 2 printed `SEEDS new player`. Saved seeds do NOT survive a restart of a UEFN edit session. Next: check on a private version (uploads to Epic: ask zaiyh first).
+   - Fortnite is now windowed: `%LOCALAPPDATA%\FortniteGame\Saved\Config\WindowsClient\GameUserSettings.ini` `FullscreenMode=2` (backup `GameUserSettings.ini.bak-fullscreen`). Fortnite reset the resolution to 1920 but kept windowed.
+   - Don't kill the Fortnite process during a session: the editor then fails with "Failed to Generate Exchange Token" and the session must be ended and launched again.
 3. Read the log lines that start with `BT|`: `TELEPORT` (moved should equal of), `RIDE` (biggest_drift_cm near 0 only if the player stands still), `SEEDS`. If they aren't in `UnrealEditorFortnite.log`, check UEFN's Output Log and the Fortnite client log.
 4. Look at it too: is the scenery smooth, does the train feel like it moves, any shaking? zaiyh judges the feel.
 5. Seeds: leave, rejoin, and check `SEEDS loaded=` is not 0. Playtest settings may reset saved data, so confirm on a private version.
@@ -46,7 +48,7 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 | 3. Beast at 2x and 4x | not written |
 | 7. Caught, 30 s revive, back at next stop | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
-| 5. Seeds saved | counting works (now=1, now=2). Saving across a restart not checked yet |
+| 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
 | 6. Memory and private version | not run |
 
 ## Beast test plan
