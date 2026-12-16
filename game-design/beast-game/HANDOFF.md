@@ -97,7 +97,7 @@ Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-vid
 - Head: a skull with big dark eye sockets, a long open jaw and long fangs. In the video the head is long and narrow and drops down to the player's level to look at them.
 - Limbs: six long, thin, many-jointed limbs (4 legs plus 2 front "arms" ending in claws), with knees arching high above the body.
 - Surface: ropey, stringy tendon strands running along the limbs, pale blue-grey bone, with a slightly wet sheen. It needs real textures (colour, bumpy surface detail, roughness), not the washed-out FBX default material.
-- Mood: fog, flat grey-blue light, a cold palette.
+- Mood (zaiyh, 2026-12-16): dark nighttime. Moonlit, cold, with low mist, not the grey daytime fog of the video.
 - Movement: slow and deliberate, with long high-stepping strides. Near the player it lowers its body and head to peer at them, then rises and stalks off into the fog. The parts stay rigid (custom animation blocks publishing), so the creature is posed by Verse.
 
 ## Sprint and noise speed-up (played 2026-12-16)
@@ -106,7 +106,7 @@ The giant walks at 1.2 m/s. A "loud" player within 40 m makes it hurry at 4 m/s:
 - Sprint away (W): hurry on at once. The player still pulled away from 14.6 m to 27.6 m in 10 s. Hurry turned off when the sprint stopped. PASS: sprinting draws it, but you can outrun it.
 - Shift+W: a faster sprint, gaining about 3.7 m/s. Hurry turned off at 40 m (out of hearing). PASS.
 - Crouch (Ctrl) then W: still reported as sprinting, so it hurried and caught the player after 7.6 s. INCONCLUSIVE.
-- Problem: zaiyh's Fortnite has sprint-by-default, so plain W already counts as sprinting and any movement is "loud". Decide with zaiyh: use the player's real speed as "loud" (faster than about 5 m/s) instead of the sprint flag, or keep the flag.
+- Decided (zaiyh, 2026-12-16): keep the sprint flag. Sprinting is loud in Fortnite, so sprinting and jumping (and later other noises) make the giant hurry. This holds even with sprint-by-default on.
 
 ## Beast size bug (open, 2026-12-16)
 The definition's Scale Modifier shows big in the editor but the NPC spawns at 1x in play. This is Epic bug FORT-1143931 (forum, Aug 2026, "To Do", no fix). A related bug, FORT-1154906, says scaled custom NPCs can lose their behaviour.
