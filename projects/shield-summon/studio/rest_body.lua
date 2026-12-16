@@ -314,7 +314,7 @@ local function catch33(t, u, d, T)
   local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 20, 32), Enum.Material.Fabric)
   local hcf = limbCF(v, "Left Arm") * CFrame.new(0, -1.1, 0)
   rip.CFrame = hcf * CFrame.new(0, -0.3 * k, 0) * CFrame.Angles(0, 0, rad(30 * k)); rip.Transparency = u > 0.4 and 0 or 1
-  return near(th, -40, 9.0 - 1.0 * ease(u / 0.5), 1.4, u, T, 60)   -- side on: both faces, his arms round her
+  return near(th, -40, 9.0 - 0.6 * ease(u / 0.5), 1.4, u, T, 70)   -- side on: both faces, his arms round her
 end
 shot(44.28, 45.15, "s33 caught her", "stairs", catch33)
 -- s34 For one second, she smiled up at me: over his shoulder, small and sly (hold)
