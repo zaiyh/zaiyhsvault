@@ -273,3 +273,9 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
 - Fixed, compiled, NOT played: the beast froze when every player was over 60 m away (Best started at 6000).
 - Open question to zaiyh: what happens if you are not on the train at 0:00?
 - Step 4 to do: door triggers pick the mode, train door = countdown + start, text on boards/frames (Verse billboards; shared by all players, so per-player stats need a HUD pop-up near the wall), 4 spawn pads + max players 4, remove the HUD panel and old pads.
+
+## Step 4 (2026-12-16 22:56 UTC): station wired, session launched, zaiyh testing
+- zaiyh approved the decorated lobby. Doors and train use player POSITIONS in Verse (no trigger pads; the 4 old pads were deleted): crossing Forward -8704 picks EASY (Left > 512) / MEDIUM / HARD (Left < -512);
+  standing at the train (Forward -7890..-7540) runs a 5 s countdown, cancelled when nobody is there. Logs: BT|DOOR, BT|BOARD.
+- HUD panel only shows beside the side walls (|Left| > 1300). 4 spawn pads in the hall (hidden in game), max players 4, results return to LobbySpot.
+- Session launched with no disallowed assets. Nothing of step 4 has been played yet.

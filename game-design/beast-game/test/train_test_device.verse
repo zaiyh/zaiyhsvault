@@ -53,13 +53,13 @@ train_test_device := class(creative_device):
     # zaiyh: a revived player can be caught again; everyone caught at once ends the game; solo has SoloLives per stop.
     var SoloLives:int = 2
     # Modes (zaiyh 2026-12-16): Easy 3 stops; Medium 6 stops, beast a little faster; Hard 12 stops, beast faster, 1 life.
-    # Players pick by stepping on one of three pads at spawn (kids can't miss a pad; buttons need exact aim).
-    # Nobody picks within ModePickSeconds -> Easy.
-    @editable EasyPad:trigger_device = trigger_device{}
-    @editable MediumPad:trigger_device = trigger_device{}
-    @editable HardPad:trigger_device = trigger_device{}
-    # zaiyh 2026-12-16: pick a mode on its pad (you can change your mind), then step on START. Labels float over each pad.
-    @editable StartPad:trigger_device = trigger_device{}
+    # Station lobby (zaiyh 2026-12-16): walk through a door to pick the mode, stand at the train to start. No pads:
+    # the code checks where players are. Numbers come from test/station.py (Verse Left = -UE y).
+    LobbySpot:vector3 = vector3{Forward := -10950.0, Left := 0.0, Up := 220.0}
+    DoorForward:float = -8704.0
+    BoardForward:float = -7890.0
+    WallLeft:float = 1300.0
+    BoardSeconds:int = 5
     @editable EasyLabel:billboard_device = billboard_device{}
     @editable MediumLabel:billboard_device = billboard_device{}
     @editable HardLabel:billboard_device = billboard_device{}
@@ -115,10 +115,6 @@ train_test_device := class(creative_device):
             BuildStop(Sim)
             LoadSeeds()
             ListenLoud()
-            spawn{ WatchPad(EasyPad, "Easy") }
-            spawn{ WatchPad(MediumPad, "Medium") }
-            spawn{ WatchPad(HardPad, "Hard") }
-            spawn{ WatchPad(StartPad, "Start") }
             loop:
                 Lobby()
                 Lap := RunGame()
@@ -239,46 +235,55 @@ train_test_device := class(creative_device):
 
     # Lobby: the board shows the chosen mode, your saved stats and achievements. Pads change the mode, START begins.
     Lobby()<suspends>:void =
-        for (P : GetPlayspace().GetPlayers()):
-            GetHud(P)
-        for (B : array{EasyPad, MediumPad, HardPad, StartPad}):
-            B.Enable()
+        set Mode = 0
         ShowLabels()
-        UpdateLobby()
+        var PanelOn:[player]logic = map{}
+        var Boarding:float = 0.0
+        var Shown:int = 0
         loop:
-            Picked := race:
-                block:
-                    EasyPad.TriggeredEvent.Await()
-                    1
-                block:
-                    MediumPad.TriggeredEvent.Await()
-                    2
-                block:
-                    HardPad.TriggeredEvent.Await()
-                    3
-                block:
-                    StartPad.TriggeredEvent.Await()
-                    0
-                block:
-                    loop:
-                        Sleep(1.0)
-                        if (DebugLogs?):
-                            for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
-                                At := Body.GetGlobalTransform().Translation
-                                Print("BT|PICKPOS fwd={At.Forward} left={At.Left}")
-                    -1
-            if (Picked = 0):
-                break
-            set Mode = Picked
-            Print("BT|MODE selected={ModeName(Mode)}")
-            ShowLabels()
-            UpdateLobby()
+            Sleep(0.1)
+            var Picked:int = 0
+            var Aboard:int = 0
+            for (P : GetPlayspace().GetPlayers()):
+                H := GetHud(P)
+                if (C := P.GetFortCharacter[], Body := C.GetEntity[]):
+                    At := Body.GetGlobalTransform().Translation
+                    InStation := if (At.Forward < DoorForward, At.Forward > DoorForward - 2600.0) then true else false
+                    if (Abs(At.Forward - DoorForward) < 130.0, Abs(At.Left) < 1536.0):
+                        set Picked = if (At.Left > 512.0) then 1 else if (At.Left < -512.0) then 3 else 2
+                    if (At.Forward > BoardForward, At.Forward < BoardForward + 350.0, Abs(At.Left) < 2050.0):
+                        set Aboard += 1
+                    # Stats and achievements pop up only beside the side walls (trophies left, stats right).
+                    Near := if (InStation?, Abs(At.Left) > WallLeft) then true else false
+                    if (Near <> (PanelOn[P] or false), set PanelOn[P] = Near):
+                        if (Near?) then ShowPanel(P, H) else H.HideLobby()
+            if (Picked > 0, Picked <> Mode):
+                set Mode = Picked
+                Print("BT|DOOR picked={ModeName(Mode)}")
+                ShowLabels()
+                for (H : Huds):
+                    spawn{ H.ShowToast("{ModeName(Mode)} PICKED\nGet to the train!") }
+            if (Aboard > 0, Mode > 0):
+                set Boarding += 0.1
+                if (Secs := Ceil[Int2F(BoardSeconds) - Boarding], Secs <> Shown):
+                    set Shown = Secs
+                    for (H : Huds):
+                        H.SetBar("{ModeName(Mode)}   |   Train leaves in {Max(Secs, 0)}")
+                if (Boarding >= Int2F(BoardSeconds)):
+                    Print("BT|BOARD aboard={Aboard} of={GetPlayspace().GetPlayers().Length}")
+                    break
+            else if (Boarding > 0.0):
+                set Boarding = 0.0
+                set Shown = 0
+                Print("BT|BOARD cancelled")
+                for (H : Huds):
+                    H.SetBar("")
         ApplyMode()
-        for (B : array{EasyPad, MediumPad, HardPad, StartPad}):
-            B.Disable()
         StartLabel.SetText(BTMsg("{ModeName(Mode)} - GOOD LUCK"))
         for (H : Huds):
             H.HideLobby()
+
+    Int2F(I:int)<transacts>:float = I * 1.0
 
     ApplyMode():void =
         if (Mode = 3):
@@ -306,18 +311,13 @@ train_test_device := class(creative_device):
 
     ModeName(M:int)<computes>:string = if (M = 3) then "HARD" else if (M = 2) then "MEDIUM" else "EASY"
 
-    ModeRule(M:int)<computes>:string =
-        if (M = 3) then "12 stops, 1:00 each. Fastest beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. ONLY 1 LIFE."
-        else if (M = 2) then "6 stops, 1:15 each. Faster beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. 2 lives each stop."
-        else "3 stops, 1:30 each. Slow beast. Only hears SPRINTING and jumping.\nRunning and crouch-walking are quiet. 2 lives each stop."
-
     ShowLabels():void =
         for (L : array{EasyLabel, MediumLabel, HardLabel, StartLabel}):
-            L.SetTextSize(40)
+            L.SetTextSize(26)
         for (I -> L : array{EasyLabel, MediumLabel, HardLabel}, M := I + 1):
-            Stops := if (M = 3) then 12 else if (M = 2) then 6 else 3
-            L.SetText(BTMsg(if (M = Mode) then ">> {ModeName(M)} <<\n{Stops} stops - PICKED" else "{ModeName(M)}\n{Stops} stops"))
-        StartLabel.SetText(BTMsg("START\nstep here to play {ModeName(Mode)}"))
+            Info := if (M = 3) then "12 stops, 1:00 each\nHears running\n1 LIFE" else if (M = 2) then "6 stops, 1:15 each\nHears running\n2 lives" else "3 stops, 1:30 each\nHears sprint + jump\n2 lives"
+            L.SetText(BTMsg(if (M = Mode) then ">> {ModeName(M)} <<\n{Info}" else "{ModeName(M)}\n{Info}"))
+        StartLabel.SetText(BTMsg(if (Mode > 0) then "BOARD HERE\nto play {ModeName(Mode)}" else "Walk through\na door first"))
 
     GetHud(P:player):bt_hud =
         if (H := Huds[P]) then H else:
@@ -326,15 +326,14 @@ train_test_device := class(creative_device):
             if (set Huds[P] = H) {}
             H
 
-    UpdateLobby():void =
-        for (P -> H : Huds):
-            Pr := GetProfile(P)
-            Bank := BTSeeds[P] or 0
-            var Lines:string = ""
-            for (A : BTAchievements):
-                Mark := if (HasAch[Pr, A.Id]) then "[X] " else "[   ] "
-                set Lines += Mark + A.Name + " - " + A.How + "\n"
-            H.ShowLobby("BEAST TRAIN\n\nMODE: {ModeName(Mode)}\n{ModeRule(Mode)}\n\n1. Stand on EASY, MEDIUM or HARD\n2. Step on START (behind you) to play\n\nSeeds banked: {Bank}     Runs: {Pr.Runs}     Best: {Pr.BestStops} stops\nWins:  Easy {Pr.WinsEasy}   Medium {Pr.WinsMedium}   Hard {Pr.WinsHard}\n\nACHIEVEMENTS  {Pr.Unlocked.Length} / {BTAchievements.Length}\n" + Lines)
+    ShowPanel(P:player, H:bt_hud):void =
+        Pr := GetProfile(P)
+        Bank := BTSeeds[P] or 0
+        var Lines:string = ""
+        for (A : BTAchievements):
+            Mark := if (HasAch[Pr, A.Id]) then "[X] " else "[   ] "
+            set Lines += Mark + A.Name + " - " + A.How + "\n"
+        H.ShowLobby("BEAST TRAIN\n\nSeeds banked: {Bank}     Runs: {Pr.Runs}     Best: {Pr.BestStops} stops\nWins:  Easy {Pr.WinsEasy}   Medium {Pr.WinsMedium}   Hard {Pr.WinsHard}\n\nACHIEVEMENTS  {Pr.Unlocked.Length} / {BTAchievements.Length}\n" + Lines)
 
     UpdateBars():void =
         Solo := if (GetPlayspace().GetPlayers().Length = 1) then true else false
@@ -384,19 +383,10 @@ train_test_device := class(creative_device):
             New := GetProfile(P).Unlocked.Length - (AchAtStart[P] or 0)
             if (H := Huds[P]):
                 H.ShowResult(Won, "{ModeName(Mode)}  -  survived {Stops} of {StopsToWin} stops\n\nSeeds this run: {Got}     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the lobby in a moment...")
-        MoveAll("LOBBY", Lap, V(-75.0, 0.0, 120.0))
+        MoveAll("LOBBY", Lap, LobbySpot)
         Sleep(8.0)
         for (H : Huds):
             H.HideResult()
-
-    WatchPad(Pad:trigger_device, Name:string)<suspends>:void =
-        loop:
-            Who := Pad.TriggeredEvent.Await()
-            if (A := Who?, C := A.GetFortCharacter[], Body := C.GetEntity[]):
-                At := Body.GetGlobalTransform().Translation
-                Print("BT|PAD {Name} at fwd={At.Forward} left={At.Left}")
-            else:
-                Print("BT|PAD {Name} (no agent)")
 
     EndRun(P:player, Why:string):void =
         set GameOver = true
