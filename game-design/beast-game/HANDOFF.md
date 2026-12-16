@@ -211,8 +211,24 @@ Played 2026-12-16:
 - Medium (stepped on its pad): `BT|MODE picked=2 stops=6 speed=150 fast=450`. Caught at 7.7 s (Easy: 9.6 s).
   Standing still after losing a life, the beast walked back and caught me again 13 s later: `GAMEOVER solo_out_of_lives` in stop 1.
   On Easy (120 cm/s) it never got back within the 25 s stop. Question for zaiyh: keep (you must run after a catch) or respawn further away.
-- Hard: NOT played yet. The Hard pad did not fire the first time I stood on its edge. Needs a test.
+- Hard (pad): 1 life, first catch -> `GAMEOVER solo_out_of_lives`. Full run, running at every stop: 12 stops, 0 catches, `BT|WIN stops=12`. PASS.
+- Easy (pad): `BT|PAD Easy` -> 3 stops; standing still the whole run, caught once per stop, still `BT|WIN stops=3`. PASS.
+- Medium (pad), full run: 6 stops, caught once at stop 3 then ran away, `BT|WIN stops=6`. PASS.
+- Pads fire on entering their edge (~1 m from centre). Once, standing on Easy's centre after arriving from the side, it did not fire.
 - Caught music: Play() runs on every catch, but I can't hear the game. Not confirmed until zaiyh hears it.
 
 Gotcha: when UEFN shows a "Save Content" dialog (it appears after a new device is placed), Compile and Push wait silently behind it.
 Python `set_actor_location` changes are not on disk until that dialog is saved.
+
+## Fix list from the 3-mode test (for zaiyh, 2026-12-16)
+1. No win or lose screen: both end straight in the lobby, so you can't tell a win from a loss.
+2. Pads have no labels, and from one spawn Hard is nearest, from the other Easy is nearest.
+3. Easy can be won standing still (beast never gets back within a stop). Maybe too easy even for kids.
+4. Medium/Hard: standing still after a lost life -> caught again ~13 s later.
+5. Holding W counts as loud (Fortnite runs = sprint), so any running makes the beast fast. No quiet way to move except walking slowly.
+6. Caught music: not heard yet (I can't hear the game).
+7. Test aids to remove before publishing: BT|PICKPOS (1/s during the pick) and BT|PAD logs.
+8. Seeds carry over between rounds (Hard started with 2). Check this is wanted.
+
+## Achievements (zaiyh 2026-12-16, later)
+zaiyh wants achievements for the game modes. Not designed yet; do after the mode fixes.

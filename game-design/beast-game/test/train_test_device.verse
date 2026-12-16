@@ -189,6 +189,10 @@ train_test_device := class(creative_device):
                 if (set BTSeeds[P] = 0) {}
 
     PickMode()<suspends>:void =
+        # Test aid: log every pad step with where the player stood.
+        spawn{ WatchPad(EasyPad, "Easy") }
+        spawn{ WatchPad(MediumPad, "Medium") }
+        spawn{ WatchPad(HardPad, "Hard") }
         for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
             At := Body.GetGlobalTransform().Translation
             Print("BT|SPAWNPOS fwd={At.Forward} left={At.Left} up={At.Up}")
@@ -205,6 +209,14 @@ train_test_device := class(creative_device):
             block:
                 Sleep(ModePickSeconds)
                 0
+            block:
+                # Test aid: where each player stands while picking (pads: Easy fwd -300, Medium 0, Hard 300; all left -450).
+                loop:
+                    Sleep(1.0)
+                    for (P : GetPlayspace().GetPlayers(), C := P.GetFortCharacter[], Body := C.GetEntity[]):
+                        At := Body.GetGlobalTransform().Translation
+                        Print("BT|PICKPOS fwd={At.Forward} left={At.Left}")
+                -1
         if (Mode = 2):
             set StopsToWin = 6
             set GiantSpeed = 150.0
@@ -217,6 +229,15 @@ train_test_device := class(creative_device):
         Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives}")
         for (B : array{EasyPad, MediumPad, HardPad}):
             B.Disable()
+
+    WatchPad(Pad:trigger_device, Name:string)<suspends>:void =
+        loop:
+            Who := Pad.TriggeredEvent.Await()
+            if (A := Who?, C := A.GetFortCharacter[], Body := C.GetEntity[]):
+                At := Body.GetGlobalTransform().Translation
+                Print("BT|PAD {Name} at fwd={At.Forward} left={At.Left}")
+            else:
+                Print("BT|PAD {Name} (no agent)")
 
     EndRun(P:player, Why:string):void =
         set GameOver = true
