@@ -114,8 +114,13 @@ Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-vid
 - Played: it spawns, walks, reaches and catches an idle player (9.6 s from 14 m). Screenshots: `test/shots/beast2-ingame-*.jpg`.
 - Look-test setting (temporary): the spawn is `V(500, StopLeft, 0)` (in front of the player) so the camera sees it. Put it back to `V(-3000, ...)` (behind) for chase tests.
 - Open:
-  1. **Night mood is not done yet.** The island is still daylight (warm sunset tint), so the bone colour reads brown-tan. Next: island time of day set to night, moonlight and fog.
-  2. Thin blue and purple lines hang in the air near the cubes. They show up in both laps and are not part of the beast. They are probably the island debug/navigation drawing I turned on earlier; check, and switch it off when testing is finished.
+  1. Night mood: DONE (2026-12-16), with a Day Sequence device (Fortnite > Devices > Environment). It is a production device and works with the island's default "Day Night Cycle - Chapter 5" time-of-day manager, so there was no one-way switch. Settings:
+     - Day / Night Cycle = Fixed Time 23 hr; Trigger Volume off, so it covers the whole island.
+     - Fog on: Density 0.04, Height Falloff 0.3, Max Opacity 0.8.
+     - Skylight on: Intensity 0.25.
+     - Sky and sun left at the night defaults.
+     - Result: a dark starry sky with cold blue light; the beast reads as a looming silhouette (`test/shots/beast2-night-*.jpg`).
+  2. The blue and purple lines and the green grid floor were the island debug drawing. Island Settings: Debug and Navigation are now OFF (they were only needed for the old NPC navmesh tests).
   3. The peer only half shows, because the catch (3.5 m) comes about 2 s after the peer starts (6 m). Decide whether a catch should wait for the full peer.
 
 ## Sprint and noise speed-up (played 2026-12-16)
