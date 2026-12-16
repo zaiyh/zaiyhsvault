@@ -291,3 +291,13 @@ To fix (his words, sorted):
 Asked before the playtest, in progress (paused): jump scare every time the beast catches you; missing the train = jump scare + lose a life + out for that round.
   Scare frames: blender/scare.py + scare_post.py -> blender/out_scare/T_Scare_1..4.png (draft, not in the game).
 Stray folder from a wrong path, not deleted (safety check): C:\out_scare (4 PNGs, safe to delete by hand).
+
+### Playtest feedback, part 2 (zaiyh 2026-12-16; not started, waiting for his go)
+- Caught music: heard it. Add music/sting for when the beast SPOTS you.
+- Nothing too ugly. Likes that the game shows when the beast can find you (keep the warning).
+- Needs real UI: "there's no UI".
+- In-game purchases: "jump scare all", more lives, a game restart, "stuff like that".
+- Jump scares (again). Beast needs a better walking animation. Slide counts as noise.
+- Models: posts at the side of the walkway look cut off, "they should be connected instead of nothing over there" (platform support arches end in mid-air).
+- Seeds you physically pick up. Start detailing the maps.
+- More replayability, "something funny". His message ended mid-sentence ("So"). Overall: "a good step up", "doing not too bad".
