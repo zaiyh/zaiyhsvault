@@ -22,11 +22,15 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 - UEFN 44.00 is installed (Fortnite lives in `D:\Fortnite`). zaiyh accepted Epic's terms himself.
 - Project: `C:\Users\isaia\Documents\Fortnite Projects\MyProjectBeastTrainTest` (Blank template).
 - `Content/train_test_device.verse` compiled: "Built successfully". Copy: `game-design/beast-game/test/train_test_device.verse`.
-- NOTHING HAS BEEN PLAYED. No test has passed yet.
+- 2026-12-16 11:04: device placed in the level (saved) and the session launched. First played run, 1 player, nobody at the keys. Log lines (UnrealEditorFortnite.log, `LogVerseFramework: : BT|...`; the Fortnite client log has none):
+  - `BT|TELEPORT lap=1/2 to=TRAIN moved=1 of=1` and `to=STOP moved=1 of=1`
+  - `BT|RIDE lap=1/2 biggest_drift_cm=0.000000` (an idle player stood on the code-built floor without falling or sliding)
+  - `BT|SEEDS new player`, then `now=1`, `now=2`
+- Nobody has looked at the scenery moving yet: the Fortnite window needs its own computer-use grant (`fortniteclient-win64-shipping.exe`), and that card was not answered. Fortnite also steals focus from the editor, so the editor can't be clicked without that grant.
 
 ## Next steps
-1. In UEFN, open the Content Drawer, find `train_test_device` and drag it into the level (near X 0, Y 600). Save.
-2. Press Launch Session and play. The code loops: train for 20 s, stop for 25 s.
+1. DONE: device in the level, session launched.
+2. Next: end the game (red stop button in the UEFN toolbar), start it again, and look for `BT|SEEDS loaded=2` (test 5 inside an edit session).
 3. Read the log lines that start with `BT|`: `TELEPORT` (moved should equal of), `RIDE` (biggest_drift_cm near 0 only if the player stands still), `SEEDS`. If they aren't in `UnrealEditorFortnite.log`, check UEFN's Output Log and the Fortnite client log.
 4. Look at it too: is the scenery smooth, does the train feel like it moves, any shaking? zaiyh judges the feel.
 5. Seeds: leave, rejoin, and check `SEEDS loaded=` is not 0. Playtest settings may reset saved data, so confirm on a private version.
@@ -37,12 +41,12 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 
 | Test | Result |
 |---|---|
-| 1. Still train, moving scenery, 2 players | not run |
+| 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 2 laps. Scenery not seen yet, 2 players not run |
 | 2. Beast chases and catches | not written |
 | 3. Beast at 2x and 4x | not written |
 | 7. Caught, 30 s revive, back at next stop | not written |
-| 4. Teleport everyone | not run |
-| 5. Seeds saved | not run |
+| 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
+| 5. Seeds saved | counting works (now=1, now=2). Saving across a restart not checked yet |
 | 6. Memory and private version | not run |
 
 ## Beast test plan
