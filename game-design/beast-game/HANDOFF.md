@@ -308,3 +308,12 @@ Stray folder from a wrong path, not deleted (safety check): C:\out_scare (4 PNGs
 - Train ride = a CUTSCENE: dark tunnel, the beast running behind the train after the players, camera looking back at it.
 - Plan given to him: round 1 hearing/signs/platform roof/trophy wall; round 2 jump scares/spotted music/tunnel cutscene/beast walk;
   round 3 UI/pick-up seeds/detailed stop; round 4 funny changes/shop. Still waiting for his "go" (he said don't start yet).
+
+### Beast brain + sound (zaiyh 2026-12-16) - replaces "the beast always walks at you"
+- Sounds: a scream, plus scary monster sounds while he walks around (footsteps, breathing, growls).
+- Music: scary suspense music during normal play -> high-energy chase music when he finds you -> back to suspense when he loses you.
+- Stand completely still and he can't find you (while he isn't chasing). Once he has spotted you, he knows where you are.
+- To end a chase: outrun him, or hide behind something until he can't see or hear you.
+- States to build: WANDER (doesn't know where players are) -> INVESTIGATE the spot of a noise -> CHASE (sight or noise) -> SEARCH last seen spot -> WANDER.
+  Needs line-of-sight checks and real cover at the stops.
+- Risk raised with him: standing still for the whole stop would win. Proposed: the train needs seeds picked up at each stop before it can leave. Not confirmed.
