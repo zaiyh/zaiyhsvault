@@ -113,7 +113,17 @@ Played solo, 3 stops idle:
 - Each time `HELD`, then moved on at the next lap. PASS.
 - With the spawn back behind the players (-3000), a normal lap catches an idle player at 9.6 s.
 - **Revive is NOT tested yet**: it needs a second player (the console friend).
-- A revived player can't be caught again during that stop (kind for younger players). Change it if zaiyh wants.
+- zaiyh decided (2026-12-16):
+  - A revived player CAN be caught again.
+  - If all players are caught at the same time, the game ends.
+  - Solo: 2 lives at each stop.
+  - Built and played (solo) 2026-12-16:
+    - Solo, caught once: `BT|LIFE lost lives_left=1`. You drop half your seeds and are put 20 m ahead of the stop start (a head start); 4 s of grace.
+    - Lives reset each stop.
+    - Solo, caught twice in one stop (walked back into the beast): `BT|GAMEOVER reason=solo_out_of_lives`. The End Game device ends the round and players return to the pre-game lobby (`test/shots/solo-gameover-lobby.jpg`). PASS.
+    - Multiplayer: a caught player is held (Held map). When no un-held player is left, `GAMEOVER reason=all_caught`. A revived player is un-held and can be caught again. **Needs 2 players to test.**
+    - Level: an End Game Device is placed and linked to the train test device's `EndGame` slot.
+  - Gotcha: a Push Changes after placing a new device hung on "Loading Island" for 9 minutes. Fix: options menu (the dots next to Refresh Session) > Exit Session, then Launch Session (about 40 s).
 
 ## Beast model v2 (in game, 2026-12-16)
 - Built by `blender/giant2.py` (run: `blender -b -P giant2.py -- <out>`; add `--fast` for a 30 s test). Output goes to `blender/out2/`, which is not in git: the script rebuilds it with the same result (fixed seeds). It makes 6 parts:

@@ -48,6 +48,11 @@ train_test_device := class(creative_device):
     ReviveSeconds:float = 30.0
     ReviveCm:float = 300.0
     HoldLeft:float = 2500.0
+    # zaiyh: a revived player can be caught again; everyone caught at once ends the game; solo has SoloLives per stop.
+    SoloLives:int = 2
+    @editable EndGame:end_game_device = end_game_device{}
+    var Held:[player]logic = map{}
+    var GameOver:logic = false
     var Sprinting:[player]logic = map{}
     var JumpedAt:[player]float = map{}
 
@@ -73,11 +78,15 @@ train_test_device := class(creative_device):
             var Lap:int = 0
             loop:
                 set Lap += 1
+                set Held = map{}
                 MoveAll("TRAIN", Lap, V(TrainForward, TrainLeft, TrainUp + 120.0))
                 WatchRide(Lap)
                 MoveAll("STOP", Lap, V(-1500.0, StopLeft, 120.0))
                 AddSeed()
                 RunBeast(Lap)
+                if (GameOver?):
+                    Print("BT|RUNEND laps={Lap}")
+                    break
         else:
             Print("BT|FAIL no simulation entity")
 
@@ -163,6 +172,11 @@ train_test_device := class(creative_device):
                 Print("BT|SEEDS new player")
                 if (set BTSeeds[P] = 0) {}
 
+    EndRun(P:player, Why:string):void =
+        set GameOver = true
+        Print("BT|GAMEOVER reason={Why}")
+        EndGame.Activate(P)
+
     DropHalfSeeds(P:player):void =
         if (Old := BTSeeds[P], Dropped := Quotient[Old, 2], set BTSeeds[P] = Old - Dropped):
             Print("BT|DROP seeds_before={Old} dropped={Dropped} now={Old - Dropped}")
@@ -173,6 +187,8 @@ train_test_device := class(creative_device):
         Print("BT|HELD wait_s={ReviveSeconds}")
         loop:
             Sleep(0.25)
+            if (GameOver?):
+                break
             if (GetSimulationElapsedTime() - T0 > ReviveSeconds):
                 Print("BT|REVIVE none: rides the train to the next stop")
                 break
@@ -185,8 +201,8 @@ train_test_device := class(creative_device):
                 if (Flat(QPos, Hold) < ReviveCm):
                     set Saver = option{QPos}
             if (At := Saver?):
-                if (Char := P.GetFortCharacter[], Char.TeleportTo[At + V(0.0, 150.0, 50.0), IdentityRotation()]):
-                    Print("BT|REVIVED after_s={GetSimulationElapsedTime() - T0}")
+                if (Char := P.GetFortCharacter[], Char.TeleportTo[At + V(0.0, 150.0, 50.0), IdentityRotation()], set Held[P] = false):
+                    Print("BT|REVIVED after_s={GetSimulationElapsedTime() - T0} (can be caught again)")
                 break
 
     AddSeed():void =
@@ -289,14 +305,16 @@ train_test_device := class(creative_device):
     WatchBeast(Lap:int, Size:float, Body:entity, Seconds:float)<suspends>:void =
         T0 := GetSimulationElapsedTime()
         Radius := CatchRadius * Size
-        var Caught:[player]logic = map{}
         var CaughtCount:int = 0
+        Solo := if (GetPlayspace().GetPlayers().Length = 1) then true else false
+        var Lives:int = SoloLives
+        var GraceUntil:float = 0.0
         var Path:float = 0.0
         var PrevPos:vector3 = Body.GetGlobalTransform().Translation
         var StillTicks:int = 0
         var StuckCount:int = 0
         loop:
-            if (GetSimulationElapsedTime() - T0 >= Seconds):
+            if (GameOver? or GetSimulationElapsedTime() - T0 >= Seconds):
                 break
             Sleep(0.1)
             Pos := Body.GetGlobalTransform().Translation
@@ -304,18 +322,29 @@ train_test_device := class(creative_device):
             set Path += Step
             set PrevPos = Pos
             var Closest:float = 100000.0
-            for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PlayerBody := Char.GetEntity[], not Caught[P]):
+            for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PlayerBody := Char.GetEntity[], not Held[P]?, GetSimulationElapsedTime() >= GraceUntil, not GameOver?):
                 D := Flat(Pos, PlayerBody.GetGlobalTransform().Translation)
                 if (D < Closest):
                     set Closest = D
                 if (D <= Radius):
-                    if (set Caught[P] = true) {}
                     set CaughtCount += 1
                     Print("BT|CAUGHT lap={Lap} size={Size} after_s={GetSimulationElapsedTime() - T0} dist_cm={D} radius_cm={Radius}")
                     DropHalfSeeds(P)
-                    Hold := V(-1500.0, StopLeft + HoldLeft, 120.0)
-                    if (Char.TeleportTo[Hold, IdentityRotation()]):
-                        spawn{ WaitForRevive(P, Hold) }
+                    if (Solo?):
+                        set Lives -= 1
+                        if (Lives > 0):
+                            Print("BT|LIFE lost lives_left={Lives}")
+                            if (Char.TeleportTo[V(500.0, StopLeft, 120.0), IdentityRotation()]) {}
+                            set GraceUntil = GetSimulationElapsedTime() + 4.0
+                        else:
+                            EndRun(P, "solo_out_of_lives")
+                    else:
+                        Hold := V(-1500.0, StopLeft + HoldLeft, 120.0)
+                        if (set Held[P] = true, Char.TeleportTo[Hold, IdentityRotation()]):
+                            spawn{ WaitForRevive(P, Hold) }
+                        Free := for (Q : GetPlayspace().GetPlayers(), not Held[Q]?) do Q
+                        if (Free.Length = 0):
+                            EndRun(P, "all_caught")
             # Stuck: under 50 cm/s for 3 s while someone it could chase is out of reach.
             if (Step < 5.0, Closest > Radius, Closest < 6000.0):
                 set StillTicks += 1
