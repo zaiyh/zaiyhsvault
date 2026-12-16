@@ -174,7 +174,7 @@ train_test_device := class(creative_device):
     RunGiant(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
         if (Sim := GetSimulationEntity[]):
-            G := MakeWalkerGiant(Sim, V(-3000.0, StopLeft, 0.0))
+            G := MakeWalkerGiant(Sim, V(500.0, StopLeft, 0.0))
             Print("BT|GIANT lap={Lap} spawned=yes yaw_sign={G.YawSign} pitch_sign={G.PitchSign}")
             race:
                 WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
@@ -238,7 +238,7 @@ train_test_device := class(creative_device):
                     else:
                         Sleep(10.0)
                         false
-            if (Beast := MaybeBeast?, Char := Beast.GetFortCharacter[], Body := Char.GetEntity[]):
+            if (NpcAgent := MaybeBeast?, Char := NpcAgent.GetFortCharacter[], Body := Char.GetEntity[]):
                 # Teleporting an NPC can break its pathing (Epic bug FORT-914617), so only move it when
                 # it spawned at the device instead of the stop.
                 Moved := if (Flat(Body.GetGlobalTransform().Translation, V(BeastForward, StopLeft, 0.0)) < 300.0) then "spawned_there" else if (Char.TeleportTo[V(BeastForward, StopLeft, 100.0), IdentityRotation()]) then "teleported" else "NO"

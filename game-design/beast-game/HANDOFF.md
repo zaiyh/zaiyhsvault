@@ -100,6 +100,24 @@ Sources: `refs/beast-01-skull-walker-highway.jpg` (the look) and `refs/beast-vid
 - Mood (zaiyh, 2026-12-16): dark nighttime. Moonlit, cold, with low mist, not the grey daytime fog of the video.
 - Movement: slow and deliberate, with long high-stepping strides. Near the player it lowers its body and head to peer at them, then rises and stalks off into the fog. The parts stay rigid (custom animation blocks publishing), so the creature is posed by Verse.
 
+## Beast model v2 (in game, 2026-12-16)
+- Built by `blender/giant2.py` (run: `blender -b -P giant2.py -- <out>`; add `--fast` for a 30 s test). Output goes to `blender/out2/`, which is not in git: the script rebuilds it with the same result (fixed seeds). It makes 6 parts:
+  - **Torso**: hunched 28° up, with ribs, spine spikes and back tendons.
+  - **Head**: tall skull with sunken sockets, brow, cheekbones, a hanging open jaw and uneven long fangs. Its second material slot is the dark sockets and throat.
+  - **Thigh, Shin, UpperArm, Forearm**: ropey limbs, a bone core wrapped in twisting tendon strands, ending in claws or long fingers.
+  - Size: about 34k triangles in total. Textures (colour with baked occlusion, roughness, normal) are baked from a procedural bone material at 2048 px for the torso and head and 1024 px for the limbs. `attach.json` gives the joint points.
+- Import: `blender/import_beast.py` (a copy of `Saved/bt/import_beast.py`), run from UEFN's Python box. It imports textures and meshes into `Beast/`, builds `M_Beast_Master` (Colour, Roughness and Normal texture parameters), one `MI_Beast_<Part>` per part and `M_Beast_Dark`, and assigns them. Imported sizes match: the shin is 7.0 m and the thigh 3.4 m.
+- Walker: `walker_giant.verse` (same class names; `train_test_device` needed only a rename of the local `Beast` to `NpcAgent`, because of the new `Beast` module).
+  - Six limbs. Each knee angle is solved every frame so every foot stays on the ground, and knees arch above the body.
+  - Diagonal gait, 420 cm per step cycle, turning at 45°/s.
+  - Within 6 m it lowers its body 1.4 m and tips the skull down up to 38° to peer; walking away, it rises again.
+- Played: it spawns, walks, reaches and catches an idle player (9.6 s from 14 m). Screenshots: `test/shots/beast2-ingame-*.jpg`.
+- Look-test setting (temporary): the spawn is `V(500, StopLeft, 0)` (in front of the player) so the camera sees it. Put it back to `V(-3000, ...)` (behind) for chase tests.
+- Open:
+  1. **Night mood is not done yet.** The island is still daylight (warm sunset tint), so the bone colour reads brown-tan. Next: island time of day set to night, moonlight and fog.
+  2. Thin blue and purple lines hang in the air near the cubes. They show up in both laps and are not part of the beast. They are probably the island debug/navigation drawing I turned on earlier; check, and switch it off when testing is finished.
+  3. The peer only half shows, because the catch (3.5 m) comes about 2 s after the peer starts (6 m). Decide whether a catch should wait for the full peer.
+
 ## Sprint and noise speed-up (played 2026-12-16)
 The giant walks at 1.2 m/s. A "loud" player within 40 m makes it hurry at 4 m/s: sprinting (`SprintedEvent`) or a jump in the last 3 s (`JumpedEvent`). Jumping stands in for noise, because Fortnite has no player noise event. It chases the loud player first. Log lines are `BT|LOUD`, `BT|GIANT hurry=on/off` and `BT|CHASE` (once a second).
 - Noise (stand still, then jump): hurry came on 0.1 s after the jump. Caught 1.7 s later (from 10 m). PASS.
