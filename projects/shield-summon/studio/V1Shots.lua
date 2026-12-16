@@ -222,7 +222,7 @@ local function throne(T, o) circle(T); hall(T, o and o.hall); return heroes(T, o
 -- s1 I got summoned: the flare under the four; low front three-quarter, knights and the hall behind them
 shot(0, 1.15, "s1 summoned", "throne", function(t, u, d, T)
   throne(T, { theoClip = "surprised", theoFace = "shocked2" })
-  return lens(O, V(-2.4, 5.2, -56.5), V(-2.0, 5.0, -54.5), V(-0.2, 3.4, -30), V(-0.2, 3.4, -30), u, T), 50   -- paper W: the flare in the whole hall
+  return lens(O, V(-2.4, 4.2, -56.5), V(-2.0, 4.2, -54.5), V(-0.2, 6.0, -30), V(-0.2, 6.0, -30), u, T), 50   -- paper W: the flare in the whole hall
 end)
 -- s2 to this world as a hero: Theo at the end of the row looks round the hall
 shot(1.15, 2.72, "s2 Theo looks round", "throne", function(t, u, d, T)
@@ -252,7 +252,7 @@ shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
   fl.Size = V(0.05, 0.5 + 5 * k, 0.5 + 5 * k); fl.CFrame = CFrame.new(ST.X + x, g + 0.03, 9.5) * CFrame.Angles(0, 0, rad(90))
   fl.Transparency = k > 0 and 0.15 or 1; fl.PointLight.Brightness = 6 * k; fl.PointLight.Range = 4 + 12 * k
   -- three-quarter front, leading him down the pavement (straight across read as a flat side profile)
-  return lens(ST, V(x + 15.5, 6.0, -8.0), V(x + 14.0, 5.8, -7.0), V(x + 1.0, 3.6, 9.5), V(x + 1.2, 3.6, 9.5), u, T), 50   -- paper W: the street
+  return lens(ST, V(x + 15.5, 3.6, -8.0), V(x + 14.0, 3.6, -7.0), V(x + 1.0, 5.6, 9.5), V(x + 1.2, 5.6, 9.5), u, T), 50   -- paper W: the street
 end)
 -- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
 shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
@@ -266,7 +266,7 @@ shot(8.22, 9.38, "s6 three heroes", "throne", function(t, u, d, T)
   if u > 0.3 and u < 0.75 then talk(p, "Spear", "happy", t) end
   if u > 0.6 then talk(b, "Bow", "happy", t) end
   head(s, 0, -25); head(p, 0, 20)   -- Sword and Spear turned to each other
-  return lens(O, V(-12.8, 4.4, -36.6), V(-10.6, 4.4, -34.4), V(-2.6, 3.9, -30), V(-2.5, 3.9, -30), u, T), 42
+  return lens(O, V(-15.0, 4.4, -43.0), V(-14.0, 4.4, -41.6), V(-2.0, 3.8, -30), V(-2.0, 3.8, -30), u, T), 40   -- paper F, front-left 3/4: the three spread out (from the side they overlapped)
 end)
 -- s7 They held a sword: Sword lifts his sword laughing (cut at "spear": a pan across popped 12 frames)
 shot(9.38, 10.33, "s7 sword", "throne", function(t, u, d, T)

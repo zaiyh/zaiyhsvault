@@ -81,3 +81,11 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   out/shield-summon/v1c_graded: brightness 0.97x, black 17.3%, sharpness 1.00x PASS; detail 1.57x FAIL (busy sets).
   Asked zaiyh to choose the grade + accept the detail fail (send gate needs a look_check PASS). Clips built:
   renders/shield-summon/Shield Summon V1 take 3*.mp4, sheet stills/v1_take3_graded_sheet.jpg.
+- 2026-12-16 zaiyh: "Fix what you need to fix without ruining the video." -> graded take 3 (out/shield-summon/v1c_graded,
+  grade lift .035 / gamma .78 / shoulder 170-240 / blur .6); s1 tilted up (less floor), s4 lens lowered (house fronts,
+  less asphalt), s6 front-left 3/4 full (Sword + Spear clear; Bow mostly behind Theo). s1/s4/s6 re-recorded only.
+  video_check PASS (motion 82%, 0 pops), shot_mix PASS (W27 F36 M36), overlap + tech PASS; look_check brightness 1.01x,
+  black 16.2%, sharpness 1.05x PASS, detail 1.60x FAIL. Per shot: s1 2.72 s2 1.94 s3 1.58 s4 0.82 s5 1.61 s6 2.00
+  s7 1.50 s8 1.38 s9 1.43 s10 1.44 s11 1.58 (Old Souls p25-p75 0.73-1.62x of his median). Two fixes tried for detail:
+  edge-preserving smooth (best 1.34x, then the picture blurs) and reframing (s1 3.15->2.72). Remaining route = empty
+  the approved hall: stopped and asked zaiyh (MASTER-PROMPT 2b: check fails after two honest fixes).
