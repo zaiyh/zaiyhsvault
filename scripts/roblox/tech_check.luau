@@ -55,7 +55,8 @@ for l in M.cuts():gmatch("[^\n]+") do local c, f = l:match("^(%S+) (%d+)"); cuts
 for _, c in cuts do
   local ok, err = pcall(M.frame, c[2])
   if not ok then bad(c[1] .. ": frame() error " .. tostring(err)); continue end
-  for _, r in workspace:FindFirstChild("Actors") and workspace.Actors:GetChildren() or {} do
+  local AF = M.ACTORS or workspace:FindFirstChild("Actors")   -- a shot module may name its own actor folder (Shield Summon: SSActors)
+  for _, r in AF and AF:GetChildren() or {} do
     local hrp = r:FindFirstChild("HumanoidRootPart")
     if r:IsA("Model") and (not hrp or hrp.Position.Y > -500) and not seenRig[r:GetFullName()] then checkRig(r, c[1]) end
   end

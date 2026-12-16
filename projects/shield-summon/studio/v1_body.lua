@@ -1,0 +1,203 @@
+---------------------------------------------------------------- V1: shots s1-s11 (projects/shield-summon/shots.md v2), 30 fps
+-- Cuts are the plan's word starts (words.json): s1 0, s2 1.15, s3 2.72, s4 3.91, s5 5.92, s6 8.22, s7 9.38, s9 10.84,
+-- s10 11.95, s11 13.19, end 14.07. zaiyh 2026-12-15: "we need talking faces and no still characters" -> every person
+-- in frame has a motion (background included) and every speaker's mouth moves; Theo's mouth stays shut (narration).
+local FPS, END = 30, 14.07
+local O, ST = V(20000, 0, 0), V(22000, 0, 0)
+local function clamp(x) return math.clamp(x, 0, 1) end
+local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
+local SH = {}
+local function shot(t0, t1, name, set, fn) SH[#SH + 1] = { t0 = t0, d = t1 - t0, name = name, set = set, fn = fn } end
+-- a hand-held lens that never stops: half eased, half linear, plus a small drift (video_check: frozen tails)
+local function lens(base, p0, p1, l0, l1, u, T)
+  local k = 0.5 * ease(u) + 0.5 * clamp(u)
+  local dr = V(math.sin(T * 1.3) * 0.03, math.sin(T * 1.7 + 1) * 0.025, math.sin(T * 1.1 + 2) * 0.02)
+  return CFrame.lookAt(base + p0:Lerp(p1, k) + dr, base + l0:Lerp(l1, k))
+end
+
+-- faces: a speaker's mouth cycles closed / mid / wide / mid at ~9 Hz, with a per-person phase and short pauses
+local function mouth(key, t) local ph = hash(key) * 7; if math.sin((t + ph) * 2.6) < -0.75 then return 0 end; return ({ 0, 1, 2, 1 })[math.floor((t + ph) * 9) % 4 + 1] end
+local function talk(r, who, emo, t) face(r, who, (emo and emo .. "_" or "") .. "talk_" .. mouth(r.Name, t)) end
+
+-- an extra from another cast folder (Back Row students walk the modern street)
+local function extra(folder, who, key)
+  local r = A:FindFirstChild(key)
+  if not r then r = SS[folder][who]:Clone(); r.Name = key; r.Parent = A end
+  used[r] = true; resetJoints(r); return r
+end
+
+-- the circle: a white flare on the summon (s1), then a slow shimmer for the rest of the scene
+local SC = workspace.SetThroneHall.SummonCircle
+local function circle(T)
+  local flare = 1 - clamp(T / 0.7)
+  local sh = 0.5 + 0.5 * math.sin(T * 5.3) * math.sin(T * 2.1 + 1)
+  for _, p in SC:GetDescendants() do
+    if p:IsA("BasePart") and p.Name ~= "Core" then
+      local c0 = p:GetAttribute("C0"); if not c0 then c0 = p.Color; p:SetAttribute("C0", c0) end
+      p.Color = c0:Lerp(Color3.new(1, 1, 1), 0.85 * flare + 0.12 * sh)
+    elseif p:IsA("PointLight") then
+      p.Brightness = 1.6 + 9 * flare + 0.5 * sh; p.Range = 16 + 14 * flare
+    end
+  end
+end
+
+-- everyone in the hall who isn't the subject: knights shift weight, turn helmets and re-grip; maids whisper in pairs;
+-- the King and Vera look round from the dais
+local function hall(T, skip)
+  skip = skip or {}
+  local king = actor("King"); put(king, O.X, 10, -69.3, O.X, 0, { y = 6.5, dy = -1.1 }); clip(king, "breathing_idle", T); hips(king, 90)
+  head(king, -4, 14 * math.sin(T * 0.7)); arm(king, "R", 12 + 4 * math.sin(T * 1.1), 10); face(king, "King", "worried2")
+  local vera = actor("Vera"); put(vera, O.X + 4.5, 10, -66, O.X + 1 + 3 * math.sin(T * 0.5), -30); clip(vera, "breathing_idle", T)
+  head(vera, -6, 18 * math.sin(T * 0.8 + 1)); bend(vera, 0, 3 * math.sin(T * 0.9)); face(vera, "Vera", "happy")
+  for i, z in { -12, -2, 8, 18, 28, 38 } do
+    for _, s in { -1, 1 } do
+      local r = actor("Knight", "Knight" .. i .. s); put(r, O.X + s * 6.5, 6, z, O.X, z); clip(r, "breathing_idle", T)
+      local ph = i * 1.7 + s
+      bend(r, 0, 4 * math.sin(T * 0.9 + ph))   -- weight shift
+      local look = math.sin(T * 0.6 + ph); head(r, -3, 30 * look * math.abs(look))   -- helmet turns, held at each end
+      arm(r, "R", 15 + 6 * math.max(0, math.sin(T * 1.4 + ph)), 6)   -- re-grip
+      hold(r, "Spear", "R", CFrame.identity, "K" .. i .. s)
+    end
+  end
+  -- two whispering pairs behind the heroes: one whispers behind her hand (mouth moving), the other listens and nods
+  for j, m in { { "Maid1", "MaidA", -11, -48, "Maid2", "MaidB", -9.4, -49.2 }, { "Maid2", "MaidC", 11, -48, "Maid1", "MaidD", 9.4, -49.2 } } do
+    if not skip.maids then
+      local a = actor(m[1], m[2]); put(a, O.X + m[3], 6, m[4], O.X + m[7], m[8]); clip(a, "telling_a_secret", T + j)
+      local b = actor(m[5], m[6]); put(b, O.X + m[7], 6, m[8], O.X + m[3], m[4]); clip(b, "thoughtful_head_nod", T + j)
+      talk(a, m[1], nil, T * 0.8); face(b, m[5], "talk_0")
+    end
+  end
+end
+
+-- the four heroes on the circle, facing the throne; "idle" = each looks round the hall in his own time
+local HX = { Sword = -4.5, Spear = -1.5, Theo = 1.5, Bow = 4.5 }
+local function hero(who, clipName, T)
+  local r = actor(who); put(r, O.X + HX[who], 6, -30, O.X + HX[who] * 0.6, -69); clip(r, clipName or "looking_around", T); return r
+end
+local function shieldHold(r, up, glow)
+  arm(r, "L", up, -6)
+  local m = hold(r, "Shield", "L", CFrame.new(0, 0.45, 0) * CFrame.Angles(rad(-60), 0, 0))
+  m.GemCore.GemLight.Brightness = glow or 0
+  m.GemCore.Color = (glow or 0) > 0 and Color3.fromRGB(60, 255, 120) or Color3.fromRGB(25, 140, 60)
+  return m
+end
+local function heroes(T, o)
+  o = o or {}
+  local s = hero("Sword", o.swordClip, T); if not o.sword then swordUp(s) end
+  local p = hero("Spear", o.spearClip, T + 1.3); if not o.spear then spearUp(p) end
+  local b = hero("Bow", o.bowClip, T + 2.6); if not o.bow then bowHeld(b) end
+  local t = hero("Theo", o.theoClip or "nervously_look_around", T); if not o.theo then shieldHold(t, 30) end
+  face(s, "Sword", o.swordFace or "happy"); face(p, "Spear", o.spearFace or "happy"); face(b, "Bow", o.bowFace or "happy")
+  face(t, "Theo", o.theoFace or "worried2")
+  return s, p, b, t
+end
+local function throne(T, o) circle(T); hall(T, o and o.hall); return heroes(T, o) end
+
+-- s1 I got summoned: the flare under the four; low front three-quarter, knights and the hall behind them
+shot(0, 1.15, "s1 summoned", "throne", function(t, u, d, T)
+  throne(T, { theoClip = "surprised", theoFace = "shocked2" })
+  return lens(O, V(-8.6, 3.1, -46.0), V(-8.2, 3.2, -45.2), V(0.8, 4.2, -29), V(0.7, 4.2, -29), u, T), 48
+end)
+-- s2 to this world as a hero: Theo at the end of the row looks round the hall
+shot(1.15, 2.72, "s2 Theo looks round", "throne", function(t, u, d, T)
+  throne(T, { theoFace = "shocked2" })
+  return lens(O, V(5.4, 4.3, -41), V(4.9, 4.3, -40.0), V(1.5, 3.6, -30), V(1.5, 3.6, -30), u, T), 40
+end)
+-- s3 Or so I thought: he glances down at the small shield and swallows
+shot(2.72, 3.91, "s3 Theo glances down", "throne", function(t, u, d, T)
+  local _, _, _, th = throne(T, { theoClip = "breathing_idle", theo = true })
+  shieldHold(th, 30 + 12 * ease(u / 0.5)); head(th, -6 - 14 * ease(u / 0.4), 6)
+  return lens(O, V(4.4, 4.3, -38.4), V(4.0, 4.3, -37.5), V(1.5, 4.0, -30), V(1.5, 4.0, -30), u, T), 38
+end)
+-- s4 One second I was walking home from school: STREET, students pass both ways, the pavement flashes white under him
+shot(3.91, 5.92, "s4 walking home", "street", function(t, u, d, T)
+  local x = 2 + 3.2 * t
+  local r = actor("Theo"); put(r, ST.X + x, 5, 9.5, ST.X + x + 20, 9.5); clip(r, "walk_in_place", t); face(r, "Theo", nil)
+  for k, w in { { "S2", -1, 11, 11.3 }, { "G3", 1, -2, 7.9 }, { "S5", 1, -7, 9.8 }, { "G1", 1, 2, -9.5 }, { "S4", -1, 21, -10.4 } } do
+    local wx = w[3] + w[2] * 3.0 * t
+    local e = extra("BR_Cast", w[1], "Walker" .. k); put(e, ST.X + wx, 5, w[4], ST.X + wx + w[2] * 20, w[4]); clip(e, "walk_in_place", t + k)
+  end
+  local fl = P:FindFirstChild("Flash")
+  if not fl then fl = Instance.new("Part"); fl.Name = "Flash"; fl.Shape = Enum.PartType.Cylinder; fl.Anchored = true; fl.CanCollide = false
+    fl.CanQuery = false; fl.Material = Enum.Material.Neon; fl.Color = Color3.new(1, 1, 1); fl.Parent = P; Instance.new("PointLight", fl).Color = Color3.new(1, 1, 1) end
+  used[fl] = true
+  local k = clamp((u - 0.7) / 0.3)
+  local g = ground(ST.X + x, 9.5, 5)
+  fl.Size = V(0.05, 0.5 + 5 * k, 0.5 + 5 * k); fl.CFrame = CFrame.new(ST.X + x, g + 0.03, 9.5) * CFrame.Angles(0, 0, rad(90))
+  fl.Transparency = k > 0 and 0.15 or 1; fl.PointLight.Brightness = 6 * k; fl.PointLight.Range = 4 + 12 * k
+  local px = x + 0.6
+  return lens(ST, V(px - 0.4, 3.9, -2.2), V(px + 0.4, 3.9, -2.2), V(x + 0.4, 3.6, 9.5), V(x + 0.6, 3.6, 9.5), u, T), 46
+end)
+-- s5 The next, I was standing in a giant throne room: the hall from the centre aisle, low, pulling back past the knights
+shot(5.92, 8.22, "s5 the hall", "throne", function(t, u, d, T)
+  throne(T)
+  return lens(O, V(0.6, 3.2, 6), V(0.6, 3.5, 11), V(0, 6.5, -50), V(0, 6.6, -50), u, T), 52
+end)
+-- s6 with three other guys: the three chat and grin, taking turns
+shot(8.22, 9.38, "s6 three heroes", "throne", function(t, u, d, T)
+  local s, p, b = throne(T, { swordClip = "talking_general", spearClip = "talking_question_one_hand", bowClip = "looking_around" })
+  if u < 0.45 then talk(s, "Sword", "happy", t) end
+  if u > 0.3 and u < 0.75 then talk(p, "Spear", "happy", t) end
+  if u > 0.6 then talk(b, "Bow", "happy", t) end
+  head(s, 0, -25); head(p, 0, 20)   -- Sword and Spear turned to each other
+  return lens(O, V(-12.6, 4.4, -36.2), V(-12.0, 4.4, -35.4), V(-2.6, 3.9, -30), V(-2.5, 3.9, -30), u, T), 42
+end)
+-- s7 They held a sword, a spear: Sword lifts his sword laughing, whip across to Spear flourishing his spear
+shot(9.38, 10.84, "s7 sword, spear", "throne", function(t, u, d, T)
+  local s, p = throne(T, { sword = true, spear = true, swordClip = "breathing_idle", spearClip = "breathing_idle" })
+  local k = ease(u / 0.4)
+  arm(s, "R", 25 + 120 * k, 6); hold(s, "Sword", "R", CFrame.Angles(rad(-30 + 25 * k), 0, 0)); talk(s, "Sword", "happy", t); head(s, 10 * k, 0)
+  local f = ease((u - 0.5) / 0.4)
+  arm(p, "R", 18 + 40 * f, 8 + 10 * f); hold(p, "Spear", "R", CFrame.Angles(rad(35 * f * math.sin(t * 9)), 0, 0)); face(p, "Spear", "happy")
+  local w = ease((u - 0.42) / 0.16)   -- the whip
+  return lens(O, V(-7.6, 4.5, -37.8), V(-6.5, 4.5, -37.3), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.9, -30), w), V(-4.5, 4.9, -30):Lerp(V(-1.5, 4.8, -30), w), u, T), 40
+end)
+-- s9 and a bow: Bow draws the string and smirks, the others behind him
+shot(10.84, 11.95, "s9 bow", "throne", function(t, u, d, T)
+  local _, _, b = throne(T, { bowClip = "breathing_idle" })
+  local k = ease(u / 0.55); arm(b, "L", 20 + 65 * k, 8); arm(b, "R", 20 + 70 * k, -25 * k)
+  hold(b, "Bow", "L", CFrame.Angles(0, rad(90), 0)); head(b, 0, -20 * k); face(b, "Bow", "happy")
+  return lens(O, V(8.8, 4.4, -39.6), V(8.3, 4.4, -38.8), V(4.5, 3.8, -30), V(4.4, 3.9, -30), u, T), 40
+end)
+-- s10 I held a shield: Theo lifts the small round shield, gem in the middle; torn sleeve at his elbow
+shot(11.95, 13.19, "s10 Theo lifts the shield", "throne", function(t, u, d, T)
+  local _, _, _, th = throne(T, { theo = true, theoClip = "breathing_idle" })
+  shieldHold(th, 30 + 32 * ease(u / 0.6)); head(th, -14, 0)
+  return lens(O, V(5.6, 4.1, -38.2), V(5.2, 4.2, -37.4), V(1.6, 4.3, -30), V(1.6, 4.2, -30), u, T), 40
+end)
+-- s11 Just a shield: over the plain shield in his hands, the gem dull
+shot(13.19, END, "s11 just a shield", "throne", function(t, u, d, T)
+  local _, _, _, th = throne(T, { theo = true, theoClip = "breathing_idle" })
+  local m = shieldHold(th, 62); head(th, -20, 0)
+  local c = m:GetPivot().Position - O
+  return lens(O, c + V(2.2, 3.0, -6.6), c + V(1.9, 2.8, -6.0), c + V(-0.3, 0.6, 0), c + V(-0.3, 0.55, 0), u, T), 44
+end)
+
+---------------------------------------------------------------- driver (studio_rec.py: count / frame / finish)
+local M = {}
+function M.count() return math.floor(END * FPS + 0.5) end
+M.total, M.ACTORS, M.PROPS = M.count(), A, P   -- overlap_check reads these
+function M.cuts() local o = {}; for _, s in SH do o[#o + 1] = s.name:match("^%S+") .. " " .. math.floor(s.t0 * FPS + 0.5) end; return table.concat(o, "\n") end
+function M.frame(i)
+  local T = i / FPS
+  local k = 1; for j, s in SH do if s.t0 <= T + 1e-6 then k = j end end
+  local s = SH[k]; local t = T - s.t0; local u = t / s.d
+  Moods.apply(s.set)
+  local lu = workspace:FindFirstChild("SS_Lineup"); if lu then lu.Parent = SS end
+  local cf, vf
+  for _ = 1, 2 do   -- twice: the second pass poses held props on the solved hands
+    table.clear(used)
+    cf, vf = s.fn(t, u, s.d, T)
+    for r in used do if r:IsA("Model") and r:FindFirstChild("HumanoidRootPart") then solve(r) end end
+  end
+  for _, r in A:GetChildren() do if not used[r] then r:PivotTo(CFrame.new(0, -900, 0)) end end
+  for _, m in P:GetChildren() do if not used[m] then m:PivotTo(CFrame.new(0, -900, 0)) end end
+  cam.CameraType = Enum.CameraType.Scriptable
+  cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
+  cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
+  M.view = { cf = cf, vfov = vf }
+  return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.set)   -- set= picks the REC_SETGRADE entry
+end
+function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
+function M.finish() cam.CameraType = Enum.CameraType.Fixed end
+return M

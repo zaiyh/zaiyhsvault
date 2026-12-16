@@ -6,14 +6,15 @@ import argparse, os, sys
 import checklog  # the check ticks its own box in projects/<video>/checks.json
 sys.path.insert(0, os.path.dirname(__file__))
 from studio_mcp import Studio
-from studio_rec import push
+from studio_rec import push, STUDIO
 
-SID = os.environ.get("STUDIO_ID", "3d1b6c90-5281-44a0-945d-9d8aae713e1a")
+SID = os.environ.get("STUDIO_ID", STUDIO)   # one id for every script: studio_rec.STUDIO
 SCAN = r'''
 local S = require(game.ServerStorage.Shots:Clone())
 local F0, F1, STEP = %d, %d, %d
 local BODY = { Torso = true, Head = true, ["Left Leg"] = true, ["Right Leg"] = true }
-local SKIP = { workspace.ShotProps }   -- held props (lantern, stones) are meant to touch hands
+local AF = S.ACTORS or workspace.Actors   -- a shot module may name its own folders (Shield Summon: SSActors / SSProps)
+local SKIP = { S.PROPS or workspace:FindFirstChild("ShotProps") }   -- held props (lantern, stones) are meant to touch hands
 local out = {}
 -- how deep: share of 27 points through the limb (0.8 of its box) that lie inside the other part; a touch scores 0-2
 local function depth(b, h)
@@ -36,11 +37,11 @@ for f = F0, F1, STEP do
     end
     local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = SKIP
     local hit = workspace:Raycast(cf.Position, cf.LookVector * 2.2, rp)
-    if hit and hit.Instance.Transparency < 0.6 and not hit.Instance:IsDescendantOf(workspace.Actors) then
+    if hit and hit.Instance.Transparency < 0.6 and not hit.Instance:IsDescendantOf(AF) then
       table.insert(out, string.format("%%d|%%s|LENS|wall %%.1f studs ahead|%%s|0|V|27", f, code, hit.Distance, hit.Instance.Name))
     end
     local seen = 0
-    for _, r in workspace.Actors:GetChildren() do
+    for _, r in AF:GetChildren() do
       local hd = r:FindFirstChild("Head")
       if hd and hd.Position.Y > -100 then
         local rel = hd.Position - cf.Position; local along = rel:Dot(cf.LookVector)
@@ -53,7 +54,7 @@ for f = F0, F1, STEP do
     end
     if seen == 0 then table.insert(out, string.format("%%d|%%s|LENS|no face in view|-|0|V|0", f, code)) end
   end
-  for _, r in workspace.Actors:GetChildren() do
+  for _, r in AF:GetChildren() do
     local hd = r:FindFirstChild("Head")
     if hd and hd.Position.Y > -100 then
       local rel = hd.Position - cf.Position; local along = rel:Dot(cf.LookVector)
@@ -66,7 +67,7 @@ for f = F0, F1, STEP do
           local footY = b.Position.Y - b.Size.Y / 2
           for _, h in workspace:GetPartsInPart(b, op) do
             local other = h:FindFirstAncestorOfClass("Model")
-            local isActor = h:IsDescendantOf(workspace.Actors)
+            local isActor = h:IsDescendantOf(AF)
             local hit
             if isActor then
               if BODY[h.Name] then hit = "actor:" .. other.Name end
@@ -95,7 +96,7 @@ def main():
     ap.add_argument("--from", dest="f0", type=int, default=0); ap.add_argument("--to", dest="f1", type=int, default=0)
     a = ap.parse_args()
     s = Studio(SID); push(s, a.shots)
-    total = a.f1 or int(s.luau("local S = require(game.ServerStorage.Shots:Clone()); return S.total or S.frames or 0") or 0) or 6840
+    total = a.f1 or int(s.luau("local S = require(game.ServerStorage.Shots:Clone()); return S.total or S.frames or (S.count and S.count()) or 0") or 0) or 6840
     rows = []
     for f in range(a.f0, total, 150):
         txt = s.luau(SCAN % (f, min(f + 149, total - 1), a.step))
