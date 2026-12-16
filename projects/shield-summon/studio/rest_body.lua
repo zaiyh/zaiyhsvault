@@ -3,7 +3,22 @@
 -- GO gate/town, CO cell (bars on z 0, back wall z -12, cot x 1.3-5.9 z -11.5..-9.3 top 1.6). Same helpers as V1.
 local G, SO, GO, CO = V(23000, 40, 0), V(24000, 0, 0), V(26000, 0, 0), V(25000, 0, 0)
 local HF = 30   -- upper hall floor (top)
+-- every face texture loaded before the first frame (unloaded ones drew grey: Vera in s28/s31/s37 on the first sheet)
+do local ids = {}; for _, id in FACES do ids[#ids + 1] = id end; pcall(function() game:GetService("ContentProvider"):PreloadAsync(ids) end) end
 
+
+-- solver camera: from the rig's real head, `ang` degrees off the way it faces, `dist` studs out, `dy` up; pulled in
+-- in front of any wall on the way (hand-placed cameras in the narrow hall kept ending inside hair, heads and walls)
+local function near(rig, ang, dist, dy, u, T, fov, drift)
+  local h = rig.Head.Position + V(0, -0.35, 0)
+  local f = rig:GetPivot().LookVector * V(1, 0, 1); f = f.Magnitude > 0.01 and f.Unit or V(0, 0, 1)
+  local dir = (CFrame.Angles(0, rad(ang), 0):VectorToWorldSpace(f) * dist + V(0, dy, 0))
+  local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = { rig.Parent, P }
+  local hit = workspace:Raycast(h, dir, rp)
+  local p = hit and (hit.Position - dir.Unit * 0.7) or (h + dir)
+  local side = dir:Cross(V(0, 1, 0)).Unit * (drift or 0.35)
+  return lens(V(0, 0, 0), p - side, p + side, h, h, u, T), fov or 40
+end
 -- a part made once and reused (kept by `used` each frame)
 local function part(key, make)
   local m = P:FindFirstChild(key)
@@ -26,16 +41,16 @@ local function bowl(key)
     b.Material = Enum.Material.Wood; b.Anchored = true; b.CanCollide = false; b.CanQuery = false; b.CFrame = CFrame.new(0, 0.28, 0) * CFrame.Angles(0, 0, rad(90)); b.Parent = m
     local s = Instance.new("Part"); s.Name = "Soup"; s.Shape = Enum.PartType.Cylinder; s.Size = V(0.05, 1.1, 1.1); s.Color = Color3.fromRGB(214, 140, 60)
     s.Material = Enum.Material.SmoothPlastic; s.Anchored = true; s.CanCollide = false; s.CanQuery = false; s.CFrame = CFrame.new(0, 0.53, 0) * CFrame.Angles(0, 0, rad(90)); s.Parent = m
-    for i = 1, 3 do   -- steam: faint white puffs, moved by steam()
+    for i = 1, 0 do   -- steam puffs read as bubbles: off
       local p = Instance.new("Part"); p.Name = "Steam" .. i; p.Shape = Enum.PartType.Ball; p.Size = V(0.35, 0.35, 0.35); p.Color = Color3.new(1, 1, 1)
       p.Material = Enum.Material.SmoothPlastic; p.Transparency = 0.8; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CastShadow = false; p.Parent = m
     end
-    m.PrimaryPart = b; m.WorldPivot = CFrame.new(); return m
+    m.WorldPivot = CFrame.new(); return m   -- no PrimaryPart: PivotTo would take the cylinder's own turn and lay the bowl on its side
   end)
 end
 local function placeBowl(m, cf, t)
   m:PivotTo(cf)
-  for i = 1, 3 do local k = (t * 0.45 + i / 3) % 1; local p = m["Steam" .. i]
+  for i = 1, 0 do local k = (t * 0.45 + i / 3) % 1; local p = m["Steam" .. i]
     p.CFrame = cf * CFrame.new(0.25 * math.sin(i * 2 + t * 1.3), 0.6 + 1.3 * k, 0.2 * math.cos(i * 3 + t)); p.Size = V(1, 1, 1) * (0.25 + 0.4 * k); p.Transparency = 0.72 + 0.26 * k end
 end
 -- lights flicker (fire, torches): every PointLight/fire light under a model, round its own base brightness
@@ -51,14 +66,21 @@ end
 local function gem(sh, glow)
   sh.GemCore.GemLight.Brightness = glow; sh.GemCore.Color = glow > 0.05 and Color3.fromRGB(60, 255, 120):Lerp(Color3.new(1, 1, 1), math.clamp(glow - 2, 0, 1) * 0.5) or Color3.fromRGB(25, 140, 60)
   sh.GemCore.Material = glow > 0.05 and Enum.Material.Neon or Enum.Material.Glass
-  sh.GemCore.GemLight.Range = 6 + 4 * math.min(glow, 3)
+  sh.GemCore.GemLight.Brightness = math.min(glow, 3) * 0.35; sh.GemCore.GemLight.Range = 4 + 2 * math.min(glow, 3)   -- light kept soft: at full it blew out his face
+end
+local function crack(sh, k)
+  local cr = block("GemCrack", V(0.06, 0.05, 0.05), Color3.new(1, 1, 1), Enum.Material.Neon)
+  local g = sh.GemCore
+  cr.Size = V(0.06, 0.05, math.max(0.05, g.Size.X * 1.1 * k)); cr.Transparency = k > 0 and 0 or 1
+  cr.CFrame = CFrame.lookAt(g.Position, g.Position + V(1, 1, 0)) * CFrame.new(0, 0, 0)
+  cr.CFrame = CFrame.new(g.Position) * (sh:GetPivot() - sh:GetPivot().Position) * CFrame.new(0, 0, -g.Size.Z * 0.55) * CFrame.Angles(0, 0, rad(50)) * CFrame.Angles(0, rad(90), 0)
 end
 local function seat(r, x, y, z, tx, tz, hipA) put(r, x, y + 6, z, tx, tz, { y = y, dy = -1.5 }); hips(r, hipA or 90) end
 
 ---------------------------------------------------------------- GUEST ROOM
 -- s12 Sometimes, when I was alone: night, the whole room, Theo small on the bed edge, the shield on his knees
 local function bedTheo(t, T, faceEmo)
-  local th = actor("Theo"); seat(th, G.X + 4.4, G.Y + 3.1, 2.0, G.X - 20, 1.4, 72); clip(th, "breathing_idle", T)
+  local th = actor("Theo"); seat(th, G.X + 4.0, G.Y + 3.2, 3.2, G.X - 20, 3.2, 72)   -- between the bed posts (x 5, z 1.0 and 5.4); clip(th, "breathing_idle", T)
   bend(th, 10, 0); head(th, -20 + 3 * math.sin(T * 0.7), 4 * math.sin(T * 0.4)); arm(th, "L", 38, -8); arm(th, "R", 38, -8)
   face(th, "Theo", faceEmo or "sad2")
   local sh = prop("Shield", "Knees")
@@ -82,9 +104,9 @@ end)
 
 -- day: Theo and Vera side by side on the bed edge, she sews his left sleeve
 local function sewing(t, T, talking)
-  local th = actor("Theo"); seat(th, G.X + 4.4, G.Y + 3.1, 0.9, G.X - 20, 4.5, 72); clip(th, "breathing_idle", T)
-  arm(th, "L", 62, 8); head(th, -14, -22 + 4 * math.sin(T)); face(th, "Theo", "happy")
-  local v = actor("Vera"); seat(v, G.X + 4.4, G.Y + 3.1, 3.3, G.X - 20, -5, 72); clip(v, "breathing_idle", T + 1)
+  local th = actor("Theo"); seat(th, G.X + 4.0, G.Y + 3.2, 3.2, G.X - 20, 3.2, 72)   -- between the bed posts; she stands at the bedside (two seated did not fit between the posts); clip(th, "breathing_idle", T)
+  Act.apply(th, { LA = { 55, 55 } }); head(th, -14, -22 + 4 * math.sin(T)); face(th, "Theo", "happy")
+  local v = actor("Vera"); put(v, G.X + 1.5, G.Y + 6, 4.0, G.X + 4.0, 3.2); clip(v, "breathing_idle", T + 1)
   local k = math.sin(t * 5.2)
   arm(v, "R", 60 + 14 * k, -14); arm(v, "L", 52, -22); head(v, -18, 8); bend(v, 8, 0)
   if talking then talk(v, "Vera", nil, t) else face(v, "Vera", "happy") end
@@ -98,7 +120,7 @@ end
 -- s22a She fixed my: GUESTROOM day, Vera sews the tear in his sleeve, he watches her
 shot(29.61, 30.21, "s22a she fixed my", "guestroom", function(t, u, d, T)
   sewing(t, T, true)
-  return lens(G, V(-1.6, 4.6, 0.8), V(-0.9, 4.6, 1.2), V(4.4, 4.9, 2.1), V(4.4, 4.9, 2.1), u, T), 40
+  return lens(G, V(-4.0, 5.0, 1.6), V(-3.2, 5.0, 1.8), V(3.2, 4.7, 4.0), V(3.2, 4.7, 4.0), u, T), 42
 end)
 -- s22b torn sleeve: the needle pulls thread through the torn elbow
 shot(30.21, 31.03, "s22b torn sleeve", "guestroom", function(t, u, d, T)
@@ -106,22 +128,22 @@ shot(30.21, 31.03, "s22b torn sleeve", "guestroom", function(t, u, d, T)
   local e = limbCF(th, "Left Arm") * V(0, -0.35, 0) - G
   local tear = block("Tear", V(0.05, 0.42, 0.3), Color3.fromRGB(70, 72, 80))
   tear.CFrame = limbCF(th, "Left Arm") * CFrame.new(-0.51, -0.35, 0)
-  return lens(G, e + V(-2.3, 1.2, 0.5), e + V(-1.9, 1.0, 0.4), e, e, u, T), 40
+  return lens(G, e + V(-2.0, 1.4, -1.4), e + V(-1.7, 1.2, -1.2), e, e, u, T), 40
 end)
 -- at the table: Theo on the near chair (x -7.7), Vera across (x -1.3); the bowl in front of him
 local TB = 3.33   -- table top (relative to G)
 local function table2(t, T, o)
   o = o or {}
-  local th = actor("Theo"); seat(th, G.X - 7.7, G.Y + 2.05, -5, G.X, -5); clip(th, "breathing_idle", T)
-  local v = actor("Vera"); seat(v, G.X - 1.3, G.Y + 2.05, -5, G.X - 9, -5); clip(v, "breathing_idle", T + 0.7)
+  local th = actor("Theo"); seat(th, G.X - 7.7, G.Y + 2.05, -5, G.X, -5, 58); clip(th, "breathing_idle", T)
+  local v = actor("Vera"); seat(v, G.X - 0.8, G.Y + 2.3, -5, G.X - 9, -5, 72)   -- her chair sits 0.5 back from the table (moved 2026-12-16: R6 legs did not fit under the top); clip(v, "breathing_idle", T + 0.7)
   if not o.noBowl then placeBowl(bowl("Bowl"), CFrame.new(G + V(-5.9, TB, -5.1)), t) end
   local br = block("Bread", V(0.9, 0.45, 0.6), Color3.fromRGB(196, 140, 74), Enum.Material.Sand); br.CFrame = CFrame.new(G + V(-4.4, TB + 0.22, -5.9)) * CFrame.Angles(0, 0.5, 0)
   return th, v
 end
 -- s23 She brought me soup: her hands set a steaming bowl down on the table
 shot(31.03, 31.96, "s23 soup", "guestroom", function(t, u, d, T)
-  local th = actor("Theo"); seat(th, G.X - 7.7, G.Y + 2.05, -5, G.X, -5); clip(th, "breathing_idle", T); face(th, "Theo", "happy")
-  local v = actor("Vera"); put(v, G.X - 5.6, G.Y + 6, -2.6, G.X - 5.6, -20); clip(v, "breathing_idle", T)
+  local th = actor("Theo"); seat(th, G.X - 7.7, G.Y + 2.05, -5, G.X, -5, 58); clip(th, "breathing_idle", T); face(th, "Theo", "happy")
+  local v = actor("Vera"); put(v, G.X - 5.6, G.Y + 6, -2.1, G.X - 5.6, -20); clip(v, "breathing_idle", T)
   local k = ease(u / 0.6)
   bend(v, 10 + 16 * k, 0); arm(v, "R", 60 - 6 * k, -18); arm(v, "L", 60 - 6 * k, 18); head(v, -18, 0); face(v, "Vera", "happy")
   local y = TB + 0.9 * (1 - k)
@@ -136,13 +158,14 @@ shot(31.96, 33.57, "s24 she laughed", "guestroom", function(t, u, d, T)
   arm(th, "R", 40 + 20 * math.sin(t * 4), 10)
   local k = ease((u - 0.3) / 0.25)
   if u > 0.3 then talk(v, "Vera", nil, t * 1.3) else face(v, "Vera", "happy") end
-  arm(v, "R", 20 + 110 * k, -20 * k); bend(v, -6 * k + 4 * k * math.sin(t * 11), 0); head(v, 8 * k, 0)
-  return lens(G, V(-10.6, 4.8, -2.4), V(-10.1, 4.8, -2.7), V(-1.3, 4.6, -5), V(-1.3, 4.6, -5), u, T), 40
+  arm(v, "R", 20 + 110 * k, -20 * k); bend(v, -2 * k + 2 * k * math.sin(t * 11), 0)   -- laughs leaning back: forward put her legs into the table; head(v, 8 * k, 0)
+  return lens(G, V(-9.8, 5.6, -1.0), V(-9.4, 5.6, -1.3), V(-1.3, 4.8, -5), V(-1.3, 4.8, -5), u, T), 40
 end)
 -- s25 Honestly, nobody had been that nice to me in years: close, soft smile (hold)
 shot(33.57, 36.27, "s25 nobody that nice", "guestroom", function(t, u, d, T)
   local th = table2(t, T); face(th, "Theo", "happy"); head(th, -6 + 2 * math.sin(T * 0.8), 6 * math.sin(T * 0.5))
-  return lens(G, V(-4.3, 5.0, -4.2), V(-5.1, 5.0, -4.5), V(-7.7, 5.0, -5), V(-7.7, 5.0, -5), u, T), 34
+  local e = th.Head.Position - G
+  return lens(G, e + V(3.4, -0.3, 0.8), e + V(2.6, -0.3, 0.6), e + V(0, -0.3, 0), e + V(0, -0.3, 0), u, T), 36
 end)
 
 ---------------------------------------------------------------- STAIRS + UPPER HALL
@@ -164,7 +187,7 @@ local function stairPos(k, rr)
 end
 local function onStairs(r, k, rr, t)
   local p, f = stairPos(k, rr)
-  local y = ground(p.X, p.Z, 4 + k + 3)
+  local y = ground(p.X, p.Z, 4 + k + 3) + 0.45   -- feet just above the step edge (walking legs dipped into the next step)
   r:PivotTo(CFrame.lookAt(V(p.X, y + 3, p.Z), V(p.X, y + 3, p.Z) + f)); clip(r, "walk_in_place", t)
   return V(p.X, y, p.Z)
 end
@@ -178,7 +201,7 @@ shot(38.36, 39.78, "s27 tower stairs", "stairs", function(t, u, d, T)
   return lens(V(0, 0, 0), V(cp.X, cy, cp.Z), V(cp.X, cy + 0.3, cp.Z), pv + V(0, 4.6, 0), pv + V(0, 4.8, 0), u, T), 46
 end)
 -- Vera at the top of the stairs, on the hall's tower end (z -33), looking down the hall: s28-s31, s48, s49
-local VZ = -33
+local VZ = -27   -- 8 studs inside the hall's tower arch (z -35): at -33 Theo stood in the arch wall
 local function veraTop(T, turn)
   local v = actor("Vera"); put(v, SO.X - 0.8, HF + 6, VZ, SO.X - 0.8, 60); clip(v, "breathing_idle", T)
   head(v, -2, turn); bend(v, 0, turn * 0.25); face(v, "Vera", nil)
@@ -193,7 +216,7 @@ local function check28(t, u, d, T)
   hallFx(T)
   local v = veraTop(T, 62 * ease(u / 0.45)); face(v, "Vera", "worried2")
   theoBehind(T)
-  return lens(SO, V(-3.6, HF + 4.7, VZ + 6.2), V(-3.2, HF + 4.7, VZ + 5.3), V(-0.8, HF + 4.8, VZ), V(-0.8, HF + 4.8, VZ), u, T), 40
+  return lens(SO, V(3.6, HF + 4.6, VZ + 6.0), V(3.2, HF + 4.6, VZ + 5.2), V(-0.8, HF + 4.6, VZ), V(-0.8, HF + 4.6, VZ), u, T), 40
 end
 shot(39.78, 41.20, "s28 checked the hall", "stairs", check28)
 -- s29 Both ways: small at the top of the long hall, she turns her head right
@@ -222,7 +245,7 @@ local function trip31(t, u, d, T)
   hallFx(T)
   local v = vTurned(T); trip(v, ease(u / 0.75)); face(v, "Vera", "shocked2")
   local th = actor("Theo"); put(th, SO.X + 1.6, HF + 6, VZ - 4.2, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2"); shieldHold(th, 22)
-  return lens(SO, V(-4.4, HF + 2.6, VZ - 5.4), V(-4.1, HF + 2.6, VZ - 4.4), V(-0.8, HF + 3.8, VZ - 1.2), V(-0.8, HF + 3.4, VZ - 1.6), u, T), 42
+  return near(th, 28, 7.5, 0.2, u, T, 44)
 end
 shot(42.48, 43.15, "s31 she tripped", "stairs", trip31)
 -- s32 I dropped my shield: he lets it fall and lunges forward
@@ -236,13 +259,13 @@ shot(43.15, 44.28, "s32 dropped my shield", "stairs", function(t, u, d, T)
   local f = clamp((u - 0.2) / 0.35)
   local c0 = th:GetPivot() * CFrame.new(-1.2, -0.6, -0.6)
   sh:PivotTo(CFrame.new(c0.Position.X + 0.4 * f, math.max(HF + 0.15, c0.Position.Y - 3.4 * f * f), c0.Position.Z - 0.3 * f) * CFrame.Angles(-rad(80 * f), rad(20), 0))
-  return lens(SO, V(4.8, HF + 2.4, VZ - 9.6), V(4.4, HF + 2.5, VZ - 8.8), V(1.0, HF + 2.4, VZ - 3.8), V(0.6, HF + 3.0, VZ - 3.2), u, T), 42
+  return near(th, 30, 7.0, 0.3, u, T, 44)
 end)
 -- the catch: he has her in both arms, she lies back across them looking up at him
 local function caught(T, emo)
   local th = actor("Theo"); put(th, SO.X + 0.4, HF + 6, VZ - 3.1, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
   bend(th, 18, 0); arm(th, "R", 80, -16); arm(th, "L", 80, -16); head(th, -20, 0)
-  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 1.4, SO.X - 0.5, -80); clip(v, "breathing_idle", T)
+  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 0.2, SO.X - 0.5, -80); clip(v, "breathing_idle", T)
   v:PivotTo(v:GetPivot() * CFrame.new(0, -0.7, 0) * CFrame.Angles(rad(28), 0, 0)); head(v, 22, 0)
   face(v, "Vera", emo or "happy")
   local sh = prop("Shield", "Drop"); sh:PivotTo(CFrame.new(SO.X + 0.7, HF + 0.15, VZ - 3.4 + 1.3) * CFrame.Angles(-rad(80), rad(20), 0))
@@ -257,16 +280,14 @@ local function catch33(t, u, d, T)
   local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 170, 230), Enum.Material.Fabric)
   local hcf = limbCF(v, "Left Arm") * CFrame.new(0, -1.1, 0)
   rip.CFrame = hcf * CFrame.new(0, -0.3 * k, 0) * CFrame.Angles(0, 0, rad(30 * k)); rip.Transparency = u > 0.4 and 0 or 1
-  local w = ease(u / 0.5)
-  return lens(SO, V(-6.2 + 2.4 * w, HF + 4.2, VZ - 7.0 + 1.6 * w), V(-3.6, HF + 4.2, VZ - 5.4), V(-0.2, HF + 3.8, VZ - 2.2), V(-0.2, HF + 3.8, VZ - 2.2), 0, T), 40
+  return near(th, 34, 6.5 - 1.2 * ease(u / 0.5), 0.4, u, T, 40)
 end
 shot(44.28, 45.15, "s33 caught her", "stairs", catch33)
 -- s34 For one second, she smiled up at me: over his shoulder, small and sly (hold)
 local function smile34(t, u, d, T)
   hallFx(T)
   local th, v = caught(T, "happy"); head(v, 22, 4 * math.sin(T))
-  local hp = v.Head.Position - SO
-  return lens(SO, V(1.4, HF + 6.4, VZ - 4.4), V(1.2, HF + 6.2, VZ - 4.0), hp, hp, u, T), 38
+  return near(v, 62, 4.4, 1.6, u, T, 38, 0.15)   -- from her side, high, down onto her face (behind his shoulder sat inside his arm)
 end
 shot(45.15, 47.37, "s34 she smiled", "stairs", smile34)
 -- s35 Then she screamed: she shoves away from him, screaming
@@ -275,9 +296,9 @@ shot(47.37, 48.51, "s35 she screamed", "stairs", function(t, u, d, T)
   local k = ease(u / 0.35)
   local th = actor("Theo"); put(th, SO.X + 0.4, HF + 6, VZ - 3.1, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
   arm(th, "R", 80 - 50 * k, -16); arm(th, "L", 80 - 50 * k, -16); bend(th, 18 - 18 * k, 0)
-  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 1.4 + 1.8 * k, SO.X + 0.4, -80); clip(v, "breathing_idle", T)
+  local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ - 0.7 + 1.4 * k, SO.X + 0.4, -80); clip(v, "breathing_idle", T)
   arm(v, "R", 90 - 40 * k, 10); arm(v, "L", 90 - 40 * k, 10); bend(v, -8 * k, 0); talk(v, "Vera", "shocked2", t)
-  return lens(SO, V(-5.2, HF + 4.5, VZ - 6.6), V(-4.8, HF + 4.5, VZ - 6.0), V(0, HF + 4.2, VZ - 1.6), V(0, HF + 4.2, VZ - 1.0), u, T), 40
+  return near(v, 32, 7.0, 0.2, u, T, 42)
 end)
 -- guards: knights running up the hall (from the far door) toward them
 local function guards(t, z0, spd, stop)
@@ -293,7 +314,7 @@ shot(48.51, 49.47, "s36 guards running", "stairs", function(t, u, d, T)
   guards(t, 16, 9)
   local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ + 0.4, SO.X + 0.4, 60); clip(v, "breathing_idle", T); talk(v, "Vera", "shocked2", t)
   local th = actor("Theo"); put(th, SO.X + 0.8, HF + 6, VZ - 3.1, SO.X + 0.8, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
-  return lens(SO, V(2.4, HF + 2.2, VZ - 5.6), V(2.3, HF + 2.3, VZ - 4.8), V(0, HF + 4.0, 10), V(0, HF + 4.0, 8), u, T), 46
+  return lens(SO, V(4.6, HF + 4.6, VZ - 5.0), V(4.4, HF + 4.6, VZ - 4.2), V(0, HF + 4.0, 10), V(0, HF + 4.0, 8), u, T), 46
 end)
 -- Vera down on her knees crying, the guards round her
 local function veraKneel(t, T, up)
@@ -307,7 +328,7 @@ end
 shot(49.47, 50.20, "s37 she was crying", "stairs", function(t, u, d, T)
   hallFx(T)
   local v = veraKneel(t, T)
-  return lens(SO, V(3.4, HF + 3.4, VZ - 3.2), V(3.0, HF + 3.4, VZ - 2.7), V(-0.5, HF + 3.0, VZ + 0.4), V(-0.5, HF + 3.0, VZ + 0.4), u, T), 40
+  return near(v, 24, 6.0, 0.8, u, T, 40)
 end)
 -- s37b holding her ripped sleeve: she lifts her face, the torn sleeve clutched to her chest (clue 3)
 shot(50.20, 51.49, "s37b ripped sleeve", "stairs", function(t, u, d, T)
@@ -315,7 +336,7 @@ shot(50.20, 51.49, "s37b ripped sleeve", "stairs", function(t, u, d, T)
   local v = veraKneel(t, T, true)
   local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 170, 230), Enum.Material.Fabric)
   rip.CFrame = limbCF(v, "Torso") * CFrame.new(0.1, 0.2, -0.75) * CFrame.Angles(0, 0, rad(20))
-  return lens(SO, V(2.4, HF + 2.6, VZ - 3.6), V(2.1, HF + 2.7, VZ - 3.0), V(-0.5, HF + 3.4, VZ + 0.4), V(-0.5, HF + 3.4, VZ + 0.4), u, T), 40
+  return near(v, -20, 5.0, 0.4, u, T, 40)
 end)
 -- s38 "He grabbed me!": past a guard, Vera points at Theo, sobbing; Theo frozen between two guards
 shot(51.49, 52.68, "s38 he grabbed me", "stairs", function(t, u, d, T)
@@ -323,7 +344,7 @@ shot(51.49, 52.68, "s38 he grabbed me", "stairs", function(t, u, d, T)
   local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ + 0.4, SO.X + 1.2, VZ - 3.4); Act.play(v, "point", t, { ph = T }); talk(v, "Vera", "sad2", t)
   local th = actor("Theo"); put(th, SO.X + 1.2, HF + 6, VZ - 3.4, SO.X - 0.5, VZ + 0.4); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
   guards(0, VZ + 6.5, 0)
-  return lens(SO, V(-3.2, HF + 4.6, VZ + 8.2), V(-3.0, HF + 4.6, VZ + 7.4), V(0.2, HF + 4.4, VZ - 1.4), V(0.2, HF + 4.4, VZ - 1.4), u, T), 40
+  return near(v, -30, 6.0, 0.3, u, T, 42)
 end)
 -- s39/s40 "I caught you. You fell.": hands up, pleading, talking
 local function plead(t, u, T, close)
@@ -332,9 +353,7 @@ local function plead(t, u, T, close)
   arm(th, "R", 95 + 8 * math.sin(t * 6), 18); arm(th, "L", 95 + 8 * math.sin(t * 6 + 1), 18); talk(th, "Theo", "worried2", t)
   local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ + 0.4, SO.X + 1.2, VZ - 3.4); Act.play(v, "cry", 1 + t, { ph = T }); face(v, "Vera", "sad2")
   guards(0, VZ + 6.5, 0)
-  local e = th.Head.Position - SO
-  local dd = close and 3.6 or 5.6
-  return lens(SO, e + V(-1.6, -0.3, dd), e + V(-1.4, -0.3, dd - 0.8), e + V(0, -0.4, 0), e + V(0, -0.4, 0), u, T), close and 36 or 40
+  return near(th, close and 40 or 26, close and 4.2 or 7.0, 0.2, u, T, close and 36 or 40)
 end
 shot(52.68, 53.63, "s39 I caught you", "stairs", function(t, u, d, T) return plead(t, u, T, false) end)
 shot(53.63, 54.30, "s40 you fell", "stairs", function(t, u, d, T) return plead(t, u, T, true) end)
@@ -354,7 +373,7 @@ end)
 -- s16 "Monsters burn a new village every night.": over the King's shoulder out of the tall window
 shot(19.66, 21.64, "s16 villages burn", "throne", function(t, u, d, T)
   throne(T); local king = A.King; talk(king, "King", nil, t); head(king, 0, -40)
-  return lens(O, V(-1.6, 10.6, -63.6), V(-1.0, 10.8, -64.8), V(9.0, 13, -80), V(9.0, 13.4, -80), u, T), 44
+  return lens(O, V(1.4, 10.4, -63.2), V(0.6, 10.6, -64.6), V(-9.0, 12.5, -80), V(-9.0, 13.0, -80), u, T), 44   -- the left window (Vera's chair blocks the right)
 end)
 -- s17 You four are the only ones: he points down at the four, grave
 shot(21.64, 23.42, "s17 you four", "throne", function(t, u, d, T)
@@ -387,16 +406,17 @@ end
 -- s20 His daughter, Princess Vera: she walks down the dais steps
 shot(27.19, 28.54, "s20 princess Vera", "throne", function(t, u, d, T)
   throne(T); knelt(T)
-  local z = -62.5 + 3.2 * t
+  local z = -51.0 + 3.2 * t   -- on the floor below the dais steps (they reach z -52) (on the steps her feet went through them)
   local v = A.Vera; put(v, O.X + 3.2, 10, z, O.X + 1.5, 0); clip(v, "walk_in_place", t); face(v, "Vera", "happy"); head(v, 0, 0)
-  return lens(O, V(9.0, 5.6, z + 7.0), V(8.6, 5.6, z + 6.2), V(3.2, 5.0, z), V(3.2, 4.6, z), u, T), 40
+  local hp = v.Head.Position - O
+  return near(v, 25, 6.5, -0.6, u, T, 42)
 end)
 -- s21 came straight to me: she stops in front of Theo and smiles; he looks away, shy
 shot(28.54, 29.61, "s21 straight to me", "throne", function(t, u, d, T)
   throne(T, { theoFace = "happy" }); knelt(T)
   local v = A.Vera; put(v, O.X + 1.5, 10, -32.4, O.X + 1.5, 0); clip(v, "breathing_idle", T); talk(v, "Vera", nil, t)
   head(A.Theo, -10, 30 * ease(u / 0.5))
-  return lens(O, V(-5.4, 4.6, -34.0), V(-4.9, 4.6, -33.4), V(1.5, 4.6, -31.2), V(1.5, 4.6, -31.2), u, T), 40
+  return lens(O, V(-1.6, 9.0, -45.0), V(-1.0, 9.0, -44.6), V(1.0, 4.2, -30.8), V(1.0, 4.2, -30.8), u, T), 40   -- from the throne side, past her shoulder to his face: the heroes stand in a line at z -30.2, so both sides and his back were blocked
 end)
 -- s41 The king didn't even ask: Theo on his knees held by two guards below the dais; the King turns his back
 shot(54.30, 55.74, "s41 the king didn't ask", "throne", function(t, u, d, T)
@@ -406,7 +426,7 @@ shot(54.30, 55.74, "s41 the king didn't ask", "throne", function(t, u, d, T)
   for _, s in { -1, 1 } do local g = actor("Knight", "Hold" .. s); put(g, O.X + s * 1.9, 6, -47.2, O.X + s * 1.9, -80); clip(g, "breathing_idle", T); arm(g, s < 0 and "L" or "R", 40, -40) end
   local king = A.King; local k = ease((u - 0.25) / 0.5)
   put(king, O.X, 10, -66.5, O.X + 60 * math.sin(math.pi * k), -66.5 + 60 * math.cos(math.pi * k)); clip(king, "breathing_idle", T); face(king, "King", "sad2")
-  return lens(O, V(1.6, 2.4, -42.0), V(1.4, 2.5, -43.2), V(0, 8.0, -62), V(0, 8.4, -62), u, T), 46
+  return lens(O, V(-3.0, 6.8, -39.0), V(-2.6, 6.8, -40.0), V(0.5, 7.6, -60), V(0, 8.0, -60), u, T), 46
 end)
 -- s42 The other three heroes looked at the floor
 shot(55.74, 57.50, "s42 looked at the floor", "throne", function(t, u, d, T)
@@ -427,7 +447,7 @@ end
 local function dragged(T, z, walkT)
   local th = actor("Theo"); put(th, GO.X, 5, z, GO.X, z + 40); clip(th, "walk_in_place", walkT); bend(th, 12, 0); head(th, -18, 0); face(th, "Theo", "sad2")
   shieldHold(th, 44)
-  for _, s in { -1, 1 } do local g = actor("Knight", "Drag" .. s); put(g, GO.X + s * 1.9, 5, z - 0.4, GO.X + s * 1.9, z + 40); clip(g, "walk_in_place", walkT + 0.2 * s)
+  for _, s in { -1, 1 } do local g = actor("Knight", "Drag" .. s); put(g, GO.X + s * 2.5, 5, z - 0.4, GO.X + s * 2.5, z + 40); clip(g, "walk_in_place", walkT + 0.2 * s)
     arm(g, s < 0 and "L" or "R", 55, -30) end
   return th
 end
@@ -439,8 +459,8 @@ shot(57.50, 58.60, "s43 out the gate", "gate", function(t, u, d, T)
 end)
 -- s44 and through the town: the street packed, stalls, everyone jeering
 shot(58.60, 59.69, "s44 through the town", "gate", function(t, u, d, T)
-  local z = 46 + 3.4 * t; dragged(T, z, t); crowd(T, 52)
-  return lens(GO, V(-3.6, 3.8, 66.5), V(-3.4, 3.8, 65.0), V(0, 4.4, z), V(0, 4.4, z + 1), u, T), 46
+  local z = 31 + 3.4 * t; dragged(T, z, t); crowd(T, 36)   -- the fountain (z 50-66) behind the lens's subject, not in his path
+  return lens(GO, V(2.2, 4.2, 46.5), V(2.0, 4.2, 45.0), V(0, 4.4, z), V(0, 4.4, z + 1), u, T), 46
 end)
 -- fruit: from a thrower in the crowd to his right shoulder, splat from u = hit
 local function fruit(th, from, k, key)
@@ -454,14 +474,14 @@ local function fruit(th, from, k, key)
 end
 -- s45a People threw rotten: fruit splats on his hoodie, he flinches
 shot(59.69, 60.44, "s45a rotten fruit", "gate", function(t, u, d, T)
-  local z = 50; local th = dragged(T, z, t * 0.5); crowd(T, 52)
+  local z = 35; local th = dragged(T, z, t * 0.5); crowd(T, 36)
   local k = clamp(u / 0.55); fruit(th, GO + V(-5.6, 5.5, z + 6), k, "A")
   if k >= 1 then local fl = ease((u - 0.55) / 0.2); head(th, -10, 40 * fl); bend(th, 12 - 10 * fl, -10 * fl); face(th, "Theo", "shocked2") end
   return lens(GO, V(-4.0, 4.6, z + 6.2), V(-3.6, 4.6, z + 5.4), V(0, 4.4, z), V(0, 4.4, z), u, T), 40
 end)
 -- s45b fruit at me: close, low: the splat on his hoodie shoulder
 shot(60.44, 61.39, "s45b splat", "gate", function(t, u, d, T)
-  local z = 50; local th = dragged(T, z, t * 0.5); crowd(T, 52); head(th, -10, 40); face(th, "Theo", "shocked2")
+  local z = 35; local th = dragged(T, z, t * 0.5); crowd(T, 36); head(th, -10, 40); face(th, "Theo", "shocked2")
   local tg = fruit(th, V(0, 0, 0), 1, "A") - GO
   local f2 = clamp((u - 0.4) / 0.4); fruit(th, GO + V(5.8, 5.6, z + 7), f2, "B")
   return lens(GO, tg + V(-2.0, 0.2, 2.6), tg + V(-1.7, 0.2, 2.2), tg, tg, u, T), 42
@@ -481,12 +501,16 @@ local function door(ang)
   end
 end
 local function cellFx(T) flicker(workspace.SetCellVoid.Corridor, T) end
-local function plug(open)   -- the back wall's crack plug: 0 shut, 1 gone (stones fall away into the void)
+local function plug(open, leakB)   -- the back wall's crack plug: 0 shut, 1 gone (stones fall away into the void)
+  -- the Leak light is set every frame: left at 8 after the wall opened it blew Theo out white in every later cell shot
+  local lk = workspace.SetCellVoid.CellTheo.Crack.Plug:FindFirstChild("Leak", true)
+  local ll = lk and lk:FindFirstChildWhichIsA("PointLight", true); if ll then ll.Brightness = leakB or (open >= 1 and 0.6 or 0) end
   for i, p in workspace.SetCellVoid.CellTheo.Crack.Plug:GetDescendants() do
     if p:IsA("BasePart") and p.Name ~= "Leak" then
       local c0 = p:GetAttribute("CF0"); if not c0 then c0 = p.CFrame; p:SetAttribute("CF0", c0) end
       local dl = hash(p:GetFullName()) * 0.35; local f = clamp((open - dl) / (1 - dl))
       p.CFrame = c0 * CFrame.new(0, -9 * f * f, 0) + V(0, 0, -6 * f); p.Transparency = f >= 1 and 1 or 0
+    elseif p:IsA("BasePart") then local t0 = p:GetAttribute("T0"); if not t0 then t0 = p.Transparency; p:SetAttribute("T0", t0) end; p.Transparency = open >= 1 and 1 or t0
     end
   end
 end
@@ -494,7 +518,7 @@ end
 local function cot(T, emo)
   local th = actor("Theo"); seat(th, CO.X + 5.1, CO.Y + 1.6, -10.4, CO.X - 20, -10.4); clip(th, "breathing_idle", T)
   face(th, "Theo", emo or "sad2")
-  local sh = prop("Shield", "Cell"); sh:PivotTo(CFrame.lookAt(CO + V(2.6, 2.9, -11.35), CO + V(2.6, 3.2, -6)))
+  local sh = prop("Shield", "Cell"); sh:PivotTo(CFrame.lookAt(CO + V(2.6, 2.9, -11.35), CO + V(2.6, 3.2, -6))); gem(sh, 0.12); crack(sh, 0)
   return th, sh
 end
 -- s46 Then they locked me: the corridor, guards shove Theo through the open door into the last cell
@@ -514,7 +538,7 @@ shot(62.11, 63.39, "s46b in a cell", "cell", function(t, u, d, T)
   local g = actor("Knight", "Drag1"); put(g, CO.X + 3.4, 3, 2.6, CO.X + 1, -20); clip(g, "breathing_idle", T)
   local k = ease(u / 0.25); arm(g, "R", 40 + 60 * k, 0)
   local f = clamp((u - 0.15) / 0.3)
-  local sh = prop("Shield", "Cell")
+  local sh = prop("Shield", "Cell"); gem(sh, 0.1)
   local a, b = CO + V(3.0, 5.0, 1.6), CO + V(3.6, 0.9, -5.4)
   sh:PivotTo(CFrame.new(a:Lerp(b, f) + V(0, 1.5 * math.sin(math.pi * f), 0)) * CFrame.Angles(rad(-90 * f), rad(200 * f), 0))
   return lens(CO, V(1.6, 4.6, 6.4), V(1.5, 4.6, 5.4), V(1.2, 4.6, -2.2), V(1.2, 4.6, -2.2), u, T), 40
@@ -532,7 +556,7 @@ shot(66.25, 67.69, "s49 replay trip", "stairsfb", function(t, u, d, T)
   hallFx(T)
   local v = vTurned(T); trip(v, ease(u / 0.6)); face(v, "Vera", "shocked2")
   local th = actor("Theo"); put(th, SO.X + 1.6, HF + 6, VZ - 4.2, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2"); shieldHold(th, 22)
-  return lens(SO, V(-4.2, HF + 2.4, VZ + 3.6), V(-3.8, HF + 2.6, VZ + 2.6), V(-0.6, HF + 3.6, VZ - 1.2), V(-0.6, HF + 3.4, VZ - 1.4), u, T), 42
+  return near(th, -26, 7.5, 0.2, u, T, 44)
 end)
 -- s50 She didn't trip: close, realisation, jaw tight
 shot(67.69, 69.11, "s50 she didn't trip", "cell", function(t, u, d, T)
@@ -547,21 +571,21 @@ shot(69.11, 70.56, "s51 she picked me", "stairsfb", function(t, u, d, T) return 
 shot(70.56, 72.44, "s52 don't know why", "cell", function(t, u, d, T)
   cellFx(T); door(0); plug(0)
   local th = cot(T); head(th, -24, 0); bend(th, 16, 0)
-  return lens(CO, V(-11.5, 2.6, 6.4), V(-11.0, 2.6, 6.1), V(3.6, 3.0, -8.0), V(3.6, 3.0, -8.0), u, T), 42
+  return lens(CO, V(-1.6, 2.8, 7.4), V(-1.3, 2.8, 7.0), V(4.4, 3.0, -10.2), V(4.4, 3.0, -10.2), u, T), 48
 end)
 -- s53 I sat in the dark for hours: he hugs his knees, torch flicker
 local function hug(th, T) arm(th, "R", 48, -16); arm(th, "L", 48, -16); bend(th, 26, 0); head(th, -24 + 2 * math.sin(T * 0.6), 0) end
 shot(72.44, 73.81, "s53 sat in the dark", "cell", function(t, u, d, T)
   cellFx(T); door(0); plug(0)
   local th, sh = cot(T); hug(th, T); gem(sh, 0.12)
-  return lens(CO, V(1.6, 1.6, -6.0), V(1.9, 1.7, -6.5), V(4.6, 3.0, -10.4), V(4.6, 3.0, -10.4), u, T), 42
+  return lens(CO, V(3.6, 4.8, -5.4), V(3.8, 4.8, -5.9), V(4.8, 3.6, -10.4), V(4.8, 3.4, -10.4), u, T), 44
 end)
 -- s54 until my shield: he lifts his head toward the shield beside him
 shot(73.81, 74.76, "s54 until my shield", "cell", function(t, u, d, T)
   cellFx(T); door(0); plug(0)
   local th, sh = cot(T, "worried2"); hug(th, T); local k = ease(u / 0.6); head(th, -24 + 18 * k, 38 * k); bend(th, 26 - 12 * k, 0)
   gem(sh, 0.2 + 0.8 * k)
-  return lens(CO, V(1.2, 2.2, -6.4), V(1.4, 2.4, -6.9), V(4.2, 3.2, -10.6), V(4.2, 3.2, -10.6), u, T), 42
+  return lens(CO, V(3.2, 4.6, -5.8), V(3.4, 4.6, -6.3), V(4.2, 3.6, -10.6), V(4.0, 3.4, -10.8), u, T), 44
 end)
 -- s54b started to hum: over the shield, the gem brighter each pulse (clue 1 paid)
 shot(74.76, 75.77, "s54b started to hum", "cell", function(t, u, d, T)
@@ -569,22 +593,15 @@ shot(74.76, 75.77, "s54b started to hum", "cell", function(t, u, d, T)
   local th, sh = cot(T, "worried2"); hug(th, T); head(th, -6, 38)
   local pulse = math.max(0, math.sin(t * 9)); gem(sh, 0.8 + (1 + 2.2 * u) * pulse)
   local c = sh.GemCore.Position - CO
-  return lens(CO, c + V(0.5, 0.5, 2.6), c + V(0.4, 0.4, 2.1), c, c, u, T), 44
+  return lens(CO, c + V(-0.6, 1.2, 2.4), c + V(-0.5, 1.0, 2.0), c, c, u, T), 44
 end)
 -- s55a The gem in: close, the gem cracks, light leaks through the crack
-local function crack(sh, k)
-  local cr = block("GemCrack", V(0.06, 0.05, 0.05), Color3.new(1, 1, 1), Enum.Material.Neon)
-  local g = sh.GemCore
-  cr.Size = V(0.06, 0.05, math.max(0.05, g.Size.X * 1.1 * k)); cr.Transparency = k > 0 and 0 or 1
-  cr.CFrame = CFrame.lookAt(g.Position, g.Position + V(1, 1, 0)) * CFrame.new(0, 0, 0)
-  cr.CFrame = CFrame.new(g.Position) * (sh:GetPivot() - sh:GetPivot().Position) * CFrame.new(0, 0, -g.Size.Z * 0.55) * CFrame.Angles(0, 0, rad(50)) * CFrame.Angles(0, rad(90), 0)
-end
 shot(75.77, 76.32, "s55a gem cracks", "cell", function(t, u, d, T)
   cellFx(T); door(0); plug(0)
   local th, sh = cot(T, "shocked2"); hug(th, T); head(th, -6, 38)
   local k = ease(u / 0.5); gem(sh, 2 + 1.5 * k); crack(sh, k)
   local c = sh.GemCore.Position - CO
-  return lens(CO, c + V(0.3, 0.3, 1.5), c + V(0.25, 0.25, 1.2), c, c, u, T), 40
+  return lens(CO, c + V(-0.6, 0.9, 1.4), c + V(-0.5, 0.8, 1.1), c, c, u, T), 40
 end)
 -- s55b the middle cracked: light spills up over his face
 shot(76.32, 76.95, "s55b light on his face", "cell", function(t, u, d, T)
@@ -596,12 +613,10 @@ end)
 -- s56 and the wall behind me opened: low behind Theo, the back wall splits, stones fall away, starlight floods in
 shot(76.95, 78.87, "s56 the wall opened", "cellvoid", function(t, u, d, T)
   cellFx(T); door(0)
-  local k = ease(u / 0.8); plug(k)
-  local leak = workspace.SetCellVoid.CellTheo.Crack.Plug:FindFirstChild("Leak", true)
-  if leak then local l = leak:FindFirstChildWhichIsA("PointLight", true); if l then l.Brightness = 2 + 6 * k end end
+  local k = ease(u / 0.8); plug(k, 0.4 + 1.6 * math.sin(math.pi * math.min(k, 1)) + 0.6 * k)
   local th = actor("Theo"); put(th, CO.X + 2.8, 3, -7.8, CO.X + 2.4, -40); Act.play(th, "startled", t, { ph = T }); face(th, "Theo", "shocked2")
   local sh = prop("Shield", "Cell"); sh:PivotTo(CFrame.lookAt(CO + V(4.6, 2.9, -11.35), CO + V(4.6, 3.2, -6))); gem(sh, 3.6); crack(sh, 1)
-  return lens(CO, V(5.6, 2.6, -1.8), V(5.2, 2.7, -2.6), V(2.0, 5.0, -12), V(2.0, 5.4, -12), u, T), 46
+  return lens(CO, V(3.8, 3.4, -0.8), V(3.6, 3.5, -1.6), V(2.0, 5.2, -12), V(2.0, 5.6, -12), u, T), 46
 end)
 -- the opening done: Theo at the edge, the void beyond
 local function edge(T, z, emo)
@@ -618,7 +633,7 @@ end)
 -- s58 Silence: Theo silhouetted in the opening
 shot(79.63, 80.37, "s58 silence", "cellvoid", function(t, u, d, T)
   edge(T)
-  return lens(CO, V(3.4, 4.4, -3.6), V(3.2, 4.4, -4.4), V(2.0, 5.0, -12), V(2.0, 5.0, -12), u, T), 40
+  return lens(CO, V(3.6, 3.6, -0.6), V(3.4, 3.6, -1.4), V(2.0, 5.8, -13), V(2.0, 5.8, -13), u, T), 40
 end)
 -- s59 Nothing but space: deep space, the cell a tiny box of light behind him
 shot(80.37, 81.61, "s59 nothing but space", "cellvoid", function(t, u, d, T)
@@ -638,7 +653,7 @@ end
 -- s61 "They took everything from you.: past Theo's back, a faint glow gathers in the stars
 shot(83.77, 85.63, "s61 took everything", "cellvoid", function(t, u, d, T)
   edge(T); glow(ease(u) * (0.8 + 0.2 * math.sin(T * 6)))
-  return lens(CO, V(3.0, 4.8, -6.0), V(2.8, 4.9, -6.8), V(2.0, 7.0, -60), V(2.0, 8.0, -60), u, T), 42
+  return lens(CO, V(3.6, 3.4, -0.6), V(3.4, 3.5, -1.4), V(2.0, 6.4, -30), V(2.0, 7.0, -30), u, T), 46
 end)
 -- s62 Do you want revenge?": his face hardens (hold)
 shot(85.63, 87.01, "s62 revenge", "cellvoid", function(t, u, d, T)
@@ -687,14 +702,14 @@ shot(89.74, 90.41, "s66a I picked up my", "cellvoid", function(t, u, d, T)
 end)
 -- s66b shield.: low, looking up: he stands, grips it, the gem blazes
 shot(90.41, 91.80, "s66b shield", "cellvoid", function(t, u, d, T)
-  local th = armed(T, 40 + 20 * ease(u / 0.5)); head(th, 4, 0)
-  return lens(CO, V(3.0, 1.8, -16.4), V(2.8, 1.9, -15.6), V(2.0, 6.0, -10.8), V(2.0, 6.0, -10.8), u, T), 44
+  local th = armed(T, 22 + 12 * ease(u / 0.5)); head(th, 4, 0)
+  return lens(CO, V(5.6, 3.4, -16.0), V(5.2, 3.5, -15.4), V(2.0, 5.6, -10.8), V(2.0, 6.0, -10.8), u, T), 44
 end)
 -- s67 "Yes.": close, angry, determined eyes, the gem light on his face (hold to the end)
 shot(91.80, END, "s67 yes", "cellvoid", function(t, u, d, T)
-  local th = armed(T, 55); head(th, 2, 0)
+  local th = armed(T, 30); head(th, 2, 0)
   if t > 1.0 and t < 1.6 then talk(th, "Theo", "angry", t) end
   local e = th.Head.Position - CO
-  return lens(CO, e + V(0.3, -0.25, -3.8), e + V(0.25, -0.2, -3.1), e, e, u, T), 34
+  return lens(CO, e + V(0.6, -0.3, -4.6), e + V(0.5, -0.25, -3.9), e + V(0, -0.2, 0), e + V(0, -0.2, 0), u, T), 34
 end)
 table.sort(SH, function(a, b) return a.t0 < b.t0 end)
