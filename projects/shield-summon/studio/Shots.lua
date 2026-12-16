@@ -474,17 +474,34 @@ local HF = 30   -- upper hall floor (top)
 do local ids = {}; for _, id in FACES do ids[#ids + 1] = id end; pcall(function() game:GetService("ContentProvider"):PreloadAsync(ids) end) end
 
 
+-- shot_mix 2026-12-16: 21 shots measured a size closer than the approved paper size; each is pulled back from its
+-- subject by this factor (lens: the camera path moves out along the line to the look point; near: the distance grows)
+local PULLS = { s12 = 1.75, s20 = 1.55, s26 = 1.9, s31 = 1.4, s32 = 1.5, s33 = 2.1, s35 = 1.5, s38 = 1.8, s40 = 1.35,
+   s46 = 1.45,  s49 = 1.45, s52 = 1.45, s53 = 1.9, s60 = 1.95, s62 = 1.35, s66b = 1.8 }
+local PULL = 1
+local lens0 = lens
+local function lens(base, p0, p1, l0, l1, u, T)
+  if PULL ~= 1 then p0 = l0 + (p0 - l0) * PULL; p1 = l1 + (p1 - l1) * PULL end
+  return lens0(base, p0, p1, l0, l1, u, T)
+end
+local shot0 = shot
+local function shot(t0, t1, name, set, fn)
+  local k = PULLS[name:match("^(%S+)")]
+  if not k then return shot0(t0, t1, name, set, fn) end
+  return shot0(t0, t1, name, set, function(...) PULL = k; local a, b = fn(...); PULL = 1; return a, b end)
+end
+
 -- solver camera: from the rig's real head, `ang` degrees off the way it faces, `dist` studs out, `dy` up; pulled in
 -- in front of any wall on the way (hand-placed cameras in the narrow hall kept ending inside hair, heads and walls)
 local function near(rig, ang, dist, dy, u, T, fov, drift)
   local h = rig.Head.Position + V(0, -0.35, 0)
   local f = rig:GetPivot().LookVector * V(1, 0, 1); f = f.Magnitude > 0.01 and f.Unit or V(0, 0, 1)
-  local dir = (CFrame.Angles(0, rad(ang), 0):VectorToWorldSpace(f) * dist + V(0, dy, 0))
+  local dir = (CFrame.Angles(0, rad(ang), 0):VectorToWorldSpace(f) * dist * PULL + V(0, dy, 0))
   local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = { rig.Parent, P }
-  local hit = workspace:Raycast(h, dir, rp)
-  local p = hit and (hit.Position - dir.Unit * 0.7) or (h + dir)
+  local hit = workspace:Spherecast(h, 0.9, dir, rp)
+  local p = hit and (h + dir.Unit * math.max(1.5, hit.Distance - 0.4)) or (h + dir)
   local side = dir:Cross(V(0, 1, 0)).Unit * (drift or 0.35)
-  return lens(V(0, 0, 0), p - side, p + side, h, h, u, T), fov or 40
+  return lens0(V(0, 0, 0), p - side, p + side, h, h, u, T), fov or 40
 end
 -- a part made once and reused (kept by `used` each frame)
 local function part(key, make)
@@ -712,7 +729,7 @@ local function trip31(t, u, d, T)
   hallFx(T)
   local v = vTurned(T); trip(v, ease(u / 0.75)); face(v, "Vera", "shocked2")
   local th = actor("Theo"); put(th, SO.X + 1.6, HF + 6, VZ - 4.2, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2"); shieldHold(th, 22)
-  return near(th, 28, 7.5, 0.2, u, T, 44)
+  return near(th, 28, 7.5, 0.2, u, T, 50)   -- the hall walls stop the pull: wider lens
 end
 shot(42.48, 43.15, "s31 she tripped", "stairs", trip31)
 -- s32 I dropped my shield: he lets it fall and lunges forward
@@ -726,7 +743,7 @@ shot(43.15, 44.28, "s32 dropped my shield", "stairs", function(t, u, d, T)
   local f = clamp((u - 0.2) / 0.35)
   local c0 = th:GetPivot() * CFrame.new(-1.2, -0.6, -0.6)
   sh:PivotTo(CFrame.new(c0.Position.X + 0.4 * f, math.max(HF + 0.15, c0.Position.Y - 3.4 * f * f), c0.Position.Z - 0.3 * f) * CFrame.Angles(-rad(80 * f), rad(20), 0))
-  return near(th, 30, 7.0, 0.3, u, T, 44)
+  return near(th, 30, 7.0, 0.3, u, T, 50)
 end)
 -- the catch: he has her in both arms, she lies back across them looking up at him
 local function caught(T, emo)
@@ -747,7 +764,7 @@ local function catch33(t, u, d, T)
   local rip = block("Rip", V(0.5, 0.9, 0.05), Color3.fromRGB(120, 170, 230), Enum.Material.Fabric)
   local hcf = limbCF(v, "Left Arm") * CFrame.new(0, -1.1, 0)
   rip.CFrame = hcf * CFrame.new(0, -0.3 * k, 0) * CFrame.Angles(0, 0, rad(30 * k)); rip.Transparency = u > 0.4 and 0 or 1
-  return near(th, 34, 6.5 - 1.2 * ease(u / 0.5), 0.4, u, T, 40)
+  return near(th, 34, 6.5 - 1.2 * ease(u / 0.5), 0.4, u, T, 50)
 end
 shot(44.28, 45.15, "s33 caught her", "stairs", catch33)
 -- s34 For one second, she smiled up at me: over his shoulder, small and sly (hold)
@@ -811,7 +828,7 @@ shot(51.49, 52.68, "s38 he grabbed me", "stairs", function(t, u, d, T)
   local v = actor("Vera"); put(v, SO.X - 0.5, HF + 6, VZ + 0.4, SO.X + 1.2, VZ - 3.4); Act.play(v, "point", t, { ph = T }); talk(v, "Vera", "sad2", t)
   local th = actor("Theo"); put(th, SO.X + 1.2, HF + 6, VZ - 3.4, SO.X - 0.5, VZ + 0.4); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2")
   guards(0, VZ + 6.5, 0)
-  return near(v, -30, 6.0, 0.3, u, T, 42)
+  return near(v, -30, 6.0, 0.3, u, T, 62)
 end)
 -- s39/s40 "I caught you. You fell.": hands up, pleading, talking
 local function plead(t, u, T, close)
@@ -904,11 +921,11 @@ shot(55.74, 57.50, "s42 looked at the floor", "throne", function(t, u, d, T)
 end)
 
 ---------------------------------------------------------------- GATE + TOWN
-local function crowd(T, zc, fruit)
-  local C = { { "Maid1", -5.6, -6, "TownA" }, { "Maid2", 5.8, -4, "TownB" }, { "Knight", -6.4, 4, "TownC" }, { "Maid1", 6.2, 6, "TownD" },
+local function crowd(T, zc, fruit, maxOff)
+  local C = { { "Maid1", -5.6, -6, "TownA" }, { "Maid2", 4.6, -4, "TownB" }, { "Knight", -6.4, 4, "TownC" }, { "Maid1", 6.2, 6, "TownD" },
     { "Maid2", -5.2, 12, "TownE" }, { "Knight", 5.6, 14, "TownF" }, { "Maid1", -6.8, 20, "TownG" }, { "Maid2", 6.6, 22, "TownH" },
     { "Knight", -4.8, -12, "TownI" }, { "Maid1", 4.8, -13, "TownJ" } }
-  for i, c in C do local r = actor(c[1], c[4]); put(r, GO.X + c[2], 5, zc + c[3], GO.X, zc + c[3] * 0.4); clip(r, i % 2 == 0 and "yelling" or "standing_arguing", T + i)
+  for i, c in C do if maxOff and c[3] > maxOff then continue end; local r = actor(c[1], c[4]); put(r, GO.X + c[2], 5, zc + c[3], GO.X, zc + c[3] * 0.4); clip(r, i % 2 == 0 and "yelling" or "standing_arguing", T + i)
     if c[1] ~= "Knight" then talk(r, c[1], nil, T + i) end end
 end
 local function dragged(T, z, walkT)
@@ -922,12 +939,12 @@ end
 shot(57.50, 58.60, "s43 out the gate", "gate", function(t, u, d, T)
   flicker(workspace.SetGateTown.Gatehouse, T)
   dragged(T, 1.5 + 3.4 * t, t); crowd(T, 30)
-  return lens(GO, V(2.6, 2.2, 23.5), V(2.4, 2.3, 22.0), V(0, 7.0, 3), V(0, 7.0, 4.5), u, T), 46
+  return lens(GO, V(2.6, 2.2, 23.5), V(2.4, 2.3, 22.0), V(0, 7.0, 3), V(0, 7.0, 4.5), u, T), 62
 end)
 -- s44 and through the town: the street packed, stalls, everyone jeering
 shot(58.60, 59.69, "s44 through the town", "gate", function(t, u, d, T)
-  local z = 31 + 3.4 * t; dragged(T, z, t); crowd(T, 36)   -- the fountain (z 50-66) behind the lens's subject, not in his path
-  return lens(GO, V(2.2, 4.2, 46.5), V(2.0, 4.2, 45.0), V(0, 4.4, z), V(0, 4.4, z + 1), u, T), 46
+  local z = 31 + 3.4 * t; dragged(T, z, t); crowd(T, 36, nil, 15)   -- the two far ones stood beside the lens   -- the fountain (z 50-66) behind the lens's subject, not in his path
+  return lens(GO, V(-10.0, 9.0, 63.0), V(-9.6, 8.8, 61.6), V(0, 4.4, z), V(0, 4.4, z + 1), u, T), 62   -- high, past the fountain
 end)
 -- fruit: from a thrower in the crowd to his right shoulder, splat from u = hit
 local function fruit(th, from, k, key)
@@ -1008,7 +1025,7 @@ shot(62.11, 63.39, "s46b in a cell", "cell", function(t, u, d, T)
   local sh = prop("Shield", "Cell"); gem(sh, 0.1)
   local a, b = CO + V(3.0, 5.0, 1.6), CO + V(3.6, 0.9, -5.4)
   sh:PivotTo(CFrame.new(a:Lerp(b, f) + V(0, 1.5 * math.sin(math.pi * f), 0)) * CFrame.Angles(rad(-90 * f), rad(200 * f), 0))
-  return lens(CO, V(1.6, 4.6, 6.4), V(1.5, 4.6, 5.4), V(1.2, 4.6, -2.2), V(1.2, 4.6, -2.2), u, T), 40
+  return lens(CO, V(1.6, 4.6, 6.4), V(1.5, 4.6, 5.4), V(1.2, 4.6, -2.2), V(1.2, 4.6, -2.2), u, T), 48
 end)
 -- s47 That's when I got it: sitting on the cot, eyes widen
 shot(63.39, 64.99, "s47 I got it", "cell", function(t, u, d, T)
@@ -1023,7 +1040,7 @@ shot(66.25, 67.69, "s49 replay trip", "stairsfb", function(t, u, d, T)
   hallFx(T)
   local v = vTurned(T); trip(v, ease(u / 0.6)); face(v, "Vera", "shocked2")
   local th = actor("Theo"); put(th, SO.X + 1.6, HF + 6, VZ - 4.2, SO.X - 0.6, 60); clip(th, "breathing_idle", T); face(th, "Theo", "shocked2"); shieldHold(th, 22)
-  return near(th, -26, 7.5, 0.2, u, T, 44)
+  return near(th, -26, 7.5, 0.2, u, T, 50)
 end)
 -- s50 She didn't trip: close, realisation, jaw tight
 shot(67.69, 69.11, "s50 she didn't trip", "cell", function(t, u, d, T)
@@ -1083,7 +1100,7 @@ shot(76.95, 78.87, "s56 the wall opened", "cellvoid", function(t, u, d, T)
   local k = ease(u / 0.8); plug(k, 0.4 + 1.6 * math.sin(math.pi * math.min(k, 1)) + 0.6 * k)
   local th = actor("Theo"); put(th, CO.X + 2.8, 3, -7.8, CO.X + 2.4, -40); Act.play(th, "startled", t, { ph = T }); face(th, "Theo", "shocked2")
   local sh = prop("Shield", "Cell"); sh:PivotTo(CFrame.lookAt(CO + V(4.6, 2.9, -11.35), CO + V(4.6, 3.2, -6))); gem(sh, 3.6); crack(sh, 1)
-  return lens(CO, V(3.8, 3.4, -0.8), V(3.6, 3.5, -1.6), V(2.0, 5.2, -12), V(2.0, 5.6, -12), u, T), 46
+  return lens(CO, V(-2.0, 4.2, 7.4), V(-1.7, 4.3, 6.8), V(2.0, 5.2, -12), V(2.0, 5.6, -12), u, T), 64   -- wide from the corridor, through the bars
 end)
 -- the opening done: Theo at the edge, the void beyond
 local function edge(T, z, emo)
@@ -1120,7 +1137,7 @@ end
 -- s61 "They took everything from you.: past Theo's back, a faint glow gathers in the stars
 shot(83.77, 85.63, "s61 took everything", "cellvoid", function(t, u, d, T)
   edge(T); glow(ease(u) * (0.8 + 0.2 * math.sin(T * 6)))
-  return lens(CO, V(3.6, 3.4, -0.6), V(3.4, 3.5, -1.4), V(2.0, 6.4, -30), V(2.0, 7.0, -30), u, T), 46
+  return lens(CO, V(-1.6, 4.4, 7.4), V(-1.3, 4.5, 6.8), V(2.0, 6.6, -30), V(2.0, 7.2, -30), u, T), 54
 end)
 -- s62 Do you want revenge?": his face hardens (hold)
 shot(85.63, 87.01, "s62 revenge", "cellvoid", function(t, u, d, T)
