@@ -99,3 +99,12 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   studs apart); the check/trip/catch happen at the hall's tower end (z -33); in s55b the gem lights his face from the
   wall beside him (it stays where s54b showed it) instead of on his knees; the cell door is 4 bars swinging on x -0.3.
 - Grades for the story moods guestnight / stairsfb / thronecold start as copies of their sets' grades.
+
+## Framing fixes (2026-12-16, stage 7)
+- Hall shots use the solver `near(rig, ang, dist, dy, ...)`: aims from the rig's real head, a spherecast stops it before walls.
+- Gem and Leak lights blew Theo out white in the cell/void: gem brightness 0.35 per glow step, Leak set every frame.
+- Shot sizes pulled to the paper sizes with PULLS (shot_mix PASS W27 F29 M28 C8 I8); hall shots widen the lens instead (walls).
+- Small set change: Vera's guest-room table chair moved 0.5 back from the table (R6 legs can't fit under the top). Place saved v723.
+- Sewing (s22): Vera now stands at the bedside; two seated did not fit between the bed posts.
+- s20 Vera walks on the floor below the dais steps; s21 is a high wide from the dais (every closer angle was blocked by the hero line).
+- s44 town: the two far crowd members are left out (they stood beside the lens).
