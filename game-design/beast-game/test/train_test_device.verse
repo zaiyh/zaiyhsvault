@@ -1,6 +1,8 @@
 # Grey-block proof test for the beast train. Throwaway code.
-# Tests: 1) still train with scenery looping past, 4) teleporting, 5) saved seeds.
+# Tests: 1) still train with scenery looping past, 2) beast chases and catches,
+# 3) beast at 1x, 2x and 4x size, 4) teleporting, 5) saved seeds.
 using { /Fortnite.com/Devices }
+using { /Fortnite.com/AI }
 using { /Fortnite.com/Characters }
 using { /Fortnite.com/Playspaces }
 using { /Verse.org/Simulation }
@@ -21,6 +23,15 @@ train_test_device := class(creative_device):
     PillarGap:float = 800.0
     RideSeconds:float = 20.0
     StopSeconds:float = 25.0
+
+    # One NPC Spawner per beast size, in the same order as BeastSizes. Each stop uses the next one.
+    @editable BeastSpawners:[]npc_spawner_device = array{}
+    # Labels for the log only: the real size is the Scale set on each spawner's character.
+    @editable BeastSizes:[]float = array{1.0, 2.0, 4.0}
+    # Catch distance at 1x, in cm, multiplied by the size.
+    CatchRadius:float = 200.0
+    # The beast appears this far down the stop from the players (they land at Forward -1500).
+    BeastForward:float = 1500.0
 
     V(F:float, L:float, U:float)<computes>:vector3 = vector3{Forward := F, Left := L, Up := U}
 
@@ -47,7 +58,7 @@ train_test_device := class(creative_device):
                 WatchRide(Lap)
                 MoveAll("STOP", Lap, V(-1500.0, StopLeft, 120.0))
                 AddSeed()
-                Sleep(StopSeconds)
+                RunBeast(Lap)
         else:
             Print("BT|FAIL no simulation entity")
 
@@ -118,3 +129,85 @@ train_test_device := class(creative_device):
         for (P : GetPlayspace().GetPlayers()):
             if (Old := BTSeeds[P], set BTSeeds[P] = Old + 1):
                 Print("BT|SEEDS now={Old + 1}")
+
+    # Tests 2 and 3: one beast per stop. It is removed when the stop ends.
+    RunBeast(Lap:int)<suspends>:void =
+        Start := GetSimulationElapsedTime()
+        if (I := Mod[Lap - 1, BeastSpawners.Length], Spawner := BeastSpawners[I]):
+            Size := BeastSizes[I] or 0.0
+            # SpawnAt gave nothing with the spawner off (played 16:31), so switch it on first. Take the
+            # beast from SpawnAt or, if switching on spawned one at the device, from SpawnedEvent;
+            # either way it is moved to the stop below.
+            Spawner.Reset()
+            MaybeBeast:?agent = race:
+                block:
+                    Spawned := Spawner.SpawnedEvent.Await()
+                    option{Spawned}
+                block:
+                    Spawner.Enable()
+                    Got := Spawner.SpawnAt(V(BeastForward, StopLeft, 50.0))
+                    if (Got?):
+                        Got
+                    else:
+                        Sleep(10.0)
+                        false
+            if (Beast := MaybeBeast?, Char := Beast.GetFortCharacter[], Body := Char.GetEntity[]):
+                # Teleporting an NPC can break its pathing (Epic bug FORT-914617), so only move it when
+                # it spawned at the device instead of the stop.
+                Moved := if (Flat(Body.GetGlobalTransform().Translation, V(BeastForward, StopLeft, 0.0)) < 300.0) then "spawned_there" else if (Char.TeleportTo[V(BeastForward, StopLeft, 100.0), IdentityRotation()]) then "teleported" else "NO"
+                Print("BT|BEAST lap={Lap} size={Size} spawned=yes moved_to_stop={Moved} spawn_s={GetSimulationElapsedTime() - Start}")
+                WatchBeast(Lap, Size, Body, StopSeconds - (GetSimulationElapsedTime() - Start))
+            else:
+                Print("BT|BEAST lap={Lap} size={Size} spawned=NO within 10 s of Enable")
+            Spawner.DespawnAll(false)
+            Spawner.Disable()
+        else:
+            Print("BT|BEAST FAIL no spawners set on the device")
+        Remaining := StopSeconds - (GetSimulationElapsedTime() - Start)
+        if (Remaining > 0.0):
+            Sleep(Remaining)
+
+    # Catches anyone inside the catch radius and sends them back to the train (out until the next stop).
+    WatchBeast(Lap:int, Size:float, Body:entity, Seconds:float)<suspends>:void =
+        T0 := GetSimulationElapsedTime()
+        Radius := CatchRadius * Size
+        var Caught:[player]logic = map{}
+        var CaughtCount:int = 0
+        var Path:float = 0.0
+        var PrevPos:vector3 = Body.GetGlobalTransform().Translation
+        var StillTicks:int = 0
+        var StuckCount:int = 0
+        loop:
+            if (GetSimulationElapsedTime() - T0 >= Seconds):
+                break
+            Sleep(0.1)
+            Pos := Body.GetGlobalTransform().Translation
+            Step := Flat(Pos, PrevPos)
+            set Path += Step
+            set PrevPos = Pos
+            var Closest:float = 100000.0
+            for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PlayerBody := Char.GetEntity[], not Caught[P]):
+                D := Flat(Pos, PlayerBody.GetGlobalTransform().Translation)
+                if (D < Closest):
+                    set Closest = D
+                if (D <= Radius):
+                    if (set Caught[P] = true) {}
+                    set CaughtCount += 1
+                    Print("BT|CAUGHT lap={Lap} size={Size} after_s={GetSimulationElapsedTime() - T0} dist_cm={D} radius_cm={Radius}")
+                    if (Char.TeleportTo[V(TrainForward, TrainLeft, TrainUp + 120.0), IdentityRotation()]) {}
+            # Stuck: under 50 cm/s for 3 s while someone it could chase is out of reach.
+            if (Step < 5.0, Closest > Radius, Closest < 6000.0):
+                set StillTicks += 1
+            else:
+                set StillTicks = 0
+            if (StillTicks = 30):
+                set StuckCount += 1
+                Print("BT|STUCK lap={Lap} size={Size} at_s={GetSimulationElapsedTime() - T0} closest_cm={Closest}")
+        Took := GetSimulationElapsedTime() - T0
+        Speed := if (Took > 0.0) then Path / Took else 0.0
+        Print("BT|BEASTEND lap={Lap} size={Size} caught={CaughtCount} avg_speed_cm_s={Speed} stuck={StuckCount}")
+
+    Flat(A:vector3, B:vector3)<reads>:float =
+        DF := A.Forward - B.Forward
+        DL := A.Left - B.Left
+        Sqrt(DF * DF + DL * DL)

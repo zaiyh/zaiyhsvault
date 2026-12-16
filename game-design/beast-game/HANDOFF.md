@@ -44,12 +44,26 @@ zaiyh wants proof the game CAN be built in Fortnite before anything real is made
 | Test | Result |
 |---|---|
 | 1. Still train, moving scenery, 2 players | partly: 1 idle player stood on the floor, 0 cm drift over 7 laps. Scenery seen moving past the train in frames 6 s apart, and it keeps looping (test/shots/ride-2026-12-16.jpg). Smoothness/feel: zaiyh to judge live. 2 players not run |
-| 2. Beast chases and catches | not written |
-| 3. Beast at 2x and 4x | not written |
+| 2. Beast chases and catches | written, played 2026-12-16: spawns at the stop every lap, but does NOT move. Every `NavigateTo` returns `invalid` (20 of 20 calls, 0 cm moved). Not fixed yet, see "Beast does not move" |
+| 3. Beast at 2x and 4x | set up: BT_Beast 1.0, BT_Beast_2x 2.0, BT_Beast_4x 4.0 (Scale Modifier), 3 NPC Spawners in device order 1x, 2x, 4x. All three spawn in play; sizes not yet judged in game because none can move |
 | 7. Caught, 30 s revive, back at next stop | not written |
 | 4. Teleport everyone | passes for 1 player (moved 1 of 1, 4 teleports). Recheck with 2 |
 | 5. Seeds saved | counting works (up to 5). Restarting the edit session reset them to new player. Must recheck on a private version |
 | 6. Memory and private version | not run |
+
+## Beast does not move (open, 2026-12-16)
+Setup in the level: 3 NPC Spawners (BT Beast, 2x, 4x), each with Enabled at Game Start OFF. The device calls Enable() then SpawnAt() each stop, and Disable() after. Island Settings: Debug + Navigation ON. One Guard Spawner placed, switched OFF.
+What was ruled out, by playing:
+- SpawnAt on a switched-off spawner returns nothing. Fixed: Enable() first. Beast now spawns at the stop in 0.1-0.2 s.
+- Teleporting the beast (Epic bug FORT-914617): it is no longer teleported, still `invalid`.
+- No floor: the 4 Grid Planes cover +-128 m, Use Auto Navmesh Flags on.
+- Navigation Modifier added to all three definitions (Always Generate Navigation on, 50 m radius): still `invalid`.
+- A Guard Spawner on the island (Epic: navmesh only builds with a creature, wildlife or guard spawner): still `invalid`.
+- No green navmesh shown in play with Island Settings Debug + Navigation on.
+Next to try, in order:
+1. Project settings: an Experimental "Scene Graph Navigation" (or similar) toggle. `npc_actions_component` is the Scene Graph API (this file already says Scene Graph Navigation is Experimental).
+2. Read the probe lines `BT|PROBE point_nav` (walk 3 m to a fixed point) and `BT|PROBE old_nav` (old `navigatable` API): already in beast_behavior.verse, not yet played because UEFN logged out.
+3. Type the definition as Guard instead of Custom to see if a stock NPC walks here.
 
 ## Beast test plan
 - NPC Character Definition: type Custom, Cosmetic Modifier > Character Look > Custom Character, our own Blueprint with a Skeletal Mesh, plus an Anim Preset.
