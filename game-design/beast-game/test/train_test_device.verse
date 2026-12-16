@@ -22,7 +22,9 @@ train_test_device := class(creative_device):
     StopLeft:float = -6000.0
     PillarGap:float = 800.0
     RideSeconds:float = 20.0
-    StopSeconds:float = 25.0
+    # Time limit per stop (zaiyh 2026-12-16), set per mode in ApplyMode and shown as a countdown.
+    var StopSeconds:float = 90.0
+    var ClockText:string = ""
 
     # One NPC Spawner per beast size, in the same order as BeastSizes. Each stop uses the next one.
     @editable BeastSpawners:[]npc_spawner_device = array{}
@@ -281,30 +283,33 @@ train_test_device := class(creative_device):
     ApplyMode():void =
         if (Mode = 3):
             set StopsToWin = 12
+            set StopSeconds = 60.0
             set GiantSpeed = 170.0
             set GiantFastSpeed = 480.0
             set SoloLives = 1
             set HearsRunning = true
         else if (Mode = 2):
             set StopsToWin = 6
+            set StopSeconds = 75.0
             set GiantSpeed = 150.0
             set GiantFastSpeed = 450.0
             set SoloLives = 2
             set HearsRunning = true
         else:
             set StopsToWin = 3
+            set StopSeconds = 90.0
             set GiantSpeed = 120.0
             set GiantFastSpeed = 400.0
             set SoloLives = 2
             set HearsRunning = false
-        Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives} hears_running={OnOff(HearsRunning)}")
+        Print("BT|MODE picked={Mode} stops={StopsToWin} speed={GiantSpeed} fast={GiantFastSpeed} solo_lives={SoloLives} stop_seconds={StopSeconds} hears_running={OnOff(HearsRunning)}")
 
     ModeName(M:int)<computes>:string = if (M = 3) then "HARD" else if (M = 2) then "MEDIUM" else "EASY"
 
     ModeRule(M:int)<computes>:string =
-        if (M = 3) then "12 stops. Fastest beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. ONLY 1 LIFE."
-        else if (M = 2) then "6 stops. Faster beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. 2 lives each stop."
-        else "3 stops. Slow beast. Only hears SPRINTING and jumping.\nRunning and crouch-walking are quiet. 2 lives each stop."
+        if (M = 3) then "12 stops, 1:00 each. Fastest beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. ONLY 1 LIFE."
+        else if (M = 2) then "6 stops, 1:15 each. Faster beast. Hears running, sprinting and jumping.\nCrouch-walk to sneak. Sprint only to escape. 2 lives each stop."
+        else "3 stops, 1:30 each. Slow beast. Only hears SPRINTING and jumping.\nRunning and crouch-walking are quiet. 2 lives each stop."
 
     ShowLabels():void =
         for (L : array{EasyLabel, MediumLabel, HardLabel, StartLabel}):
@@ -335,7 +340,7 @@ train_test_device := class(creative_device):
         Solo := if (GetPlayspace().GetPlayers().Length = 1) then true else false
         for (P -> H : Huds):
             Lives := if (Solo?) then "Lives {LivesLeft}" else "Free caught friends!"
-            H.SetBar("{ModeName(Mode)}   |   Stop {CurLap} of {StopsToWin}   |   {Lives}   |   Seeds {RunSeeds[P] or 0}")
+            H.SetBar("{ModeName(Mode)}   |   Stop {CurLap} of {StopsToWin}{ClockText}   |   {Lives}   |   Seeds {RunSeeds[P] or 0}")
 
     Unlock(P:player, Id:string):void =
         Pr := GetProfile(P)
@@ -445,6 +450,22 @@ train_test_device := class(creative_device):
             RunNpcBeast(Lap)
 
     # The Blender giant (walker_giant.verse): walks to the nearest player, catches within GiantCatchCm.
+    # Counts the stop down in the top bar and warns everyone when the train is about to leave.
+    StopClock(Start:float)<suspends>:void =
+        var Warned:logic = false
+        loop:
+            Left := Max(StopSeconds - (GetSimulationElapsedTime() - Start), 0.0)
+            if (S := Ceil[Left], M := Quotient[S, 60], Sec := Mod[S, 60]):
+                Pad := if (Sec < 10) then "0" else ""
+                set ClockText = "   |   Train leaves in {M}:{Pad}{Sec}"
+                if (S <= 10, not Warned?):
+                    set Warned = true
+                    Print("BT|CLOCK ten_seconds_left")
+                    for (H : Huds):
+                        spawn{ H.ShowToast("TRAIN LEAVES IN 10 SECONDS!") }
+            UpdateBars()
+            Sleep(1.0)
+
     RunGiant(Lap:int)<suspends>:void =
         Start := GetSimulationElapsedTime()
         if (Sim := GetSimulationEntity[]):
@@ -456,6 +477,8 @@ train_test_device := class(creative_device):
             race:
                 WatchBeast(Lap, GiantCatchCm / CatchRadius, G.Root, StopSeconds - 1.0)
                 WalkGiant(G)
+                StopClock(Start)
+            set ClockText = ""
             G.Remove()
             for (H : Huds):
                 H.SetWarning(false)
@@ -485,7 +508,7 @@ train_test_device := class(creative_device):
                 Print("BT|GIANT reset to start (player lost a life)")
             # Chase the nearest player within 60 m; a loud player within HearCm wins and makes it hurry.
             var Target:vector3 = G.Pos
-            var Best:float = 6000.0
+            var Best:float = 100000.0   # chase from any distance: at 6000 the beast froze when players ran 60 m off (played 22:26)
             var Hurry:logic = false
             for (P : GetPlayspace().GetPlayers(), Char := P.GetFortCharacter[], PB := Char.GetEntity[]):
                 At := PB.GetGlobalTransform().Translation

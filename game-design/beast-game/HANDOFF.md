@@ -263,3 +263,13 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
 - Speeds measured 21:49: crouch-walk 245, regular run (W) 547, tactical sprint (Shift+W) 775 cm/s. The earlier "holding W = sprint" note was WRONG.
   zaiyh: Easy hears only mega sprint + jumping -> SprintCm = 660 (compiled, not played yet). Medium/Hard hear running (RunCm 330).
 - zaiyh wants a push notification whenever something is up to him.
+
+## Step 3 of 7 (2026-12-16): station decorated, waiting for zaiyh's yes on the pictures
+- RULE (zaiyh 2026-12-16): he does ALL testing inside Fortnite so his account isn't banned. Never send keys/clicks to the Fortnite client. I build, push, read logs, and give him a numbered test list + push notification.
+- `test/decorate.py` places 80-odd pieces (labels STD_*, folder Station/Decor/): BEAST TRAIN title, EASY/MEDIUM/HARD, hanging jaw, 8 pillars, carpet, ropes, braziers, door boards, 12 trophy frames, 3 stats boards, benches, luggage, desks, clock, vending machine, plants, platform fog. `decor.json` = asset paths.
+- Some pieces can only be placed once per project load; `ue.t` waits out autosave ("slow task"). Wrap new tools the same way.
+- Time limit per stop (zaiyh): Easy 1:30, Medium 1:15, Hard 1:00 (my numbers), countdown in the top bar, "TRAIN LEAVES IN 10 SECONDS!". Played on Easy stop 1: clock and warning show.
+- Easy hearing played: run ~545 quiet, mega sprint ~780 loud.
+- Fixed, compiled, NOT played: the beast froze when every player was over 60 m away (Best started at 6000).
+- Open question to zaiyh: what happens if you are not on the train at 0:00?
+- Step 4 to do: door triggers pick the mode, train door = countdown + start, text on boards/frames (Verse billboards; shared by all players, so per-player stats need a HUD pop-up near the wall), 4 spawn pads + max players 4, remove the HUD panel and old pads.
