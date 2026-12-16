@@ -279,3 +279,15 @@ zaiyh wants achievements for the game modes. Not designed yet; do after the mode
   standing at the train (Forward -7890..-7540) runs a 5 s countdown, cancelled when nobody is there. Logs: BT|DOOR, BT|BOARD.
 - HUD panel only shows beside the side walls (|Left| > 1300). 4 spawn pads in the hall (hidden in game), max players 4, results return to LobbySpot.
 - Session launched with no disallowed assets. Nothing of step 4 has been played yet.
+
+## zaiyh's first playtest of the station (2026-12-16) - HE SAID DON'T START YET, more feedback coming
+Works: each door says the right mode; countdown starts at the train.
+To fix (his words, sorted):
+1. Signs: more detailed; some text is cut off; the "walk through a door" sign at the train is inside a pillar.
+2. Trophy wall (left): "looks horrible", redo it.
+3. Medium heard regular running. He now wants: not regular running, only sprinting, jumping and SLIDING (new). Ask: Hard too?
+4. Couldn't see the monster behind him.
+5. Train ride shows the whole map: cut it off. His idea: the train goes into a tunnel with just the monster chasing you.
+Asked before the playtest, in progress (paused): jump scare every time the beast catches you; missing the train = jump scare + lose a life + out for that round.
+  Scare frames: blender/scare.py + scare_post.py -> blender/out_scare/T_Scare_1..4.png (draft, not in the game).
+Stray folder from a wrong path, not deleted (safety check): C:\out_scare (4 PNGs, safe to delete by hand).
