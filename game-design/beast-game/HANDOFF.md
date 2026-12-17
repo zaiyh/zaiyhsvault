@@ -339,3 +339,18 @@ He tests when he's back and says what to fix. No approval needed between rounds.
 - Ride: RideCamera device (tag ride_camera_tag, AddToPlayersOnStart MUST stay False). Tunnel at x 1000..11000, y 0.
 - Sounds: 15 own synthesised WAVs (sound/make_sounds.py) on Audio Player devices SND_BT_*, tagged snd_*_tag (tagsounds.py).
 - Workflow "beast-train-maps" builds 12 stops (stops/*.json), train meshes, sounds. After it: gen_stops.py, trains.py, build_game.py, save, push.
+
+## Round 3: 12 stop maps + train in the level (2026-12-17), NOT played
+- Train: the failed run HAD finished it (blender/train_mesh.py -> out_train, imported to /Train by Saved/bt/imp_train.py). Car, engine, tunnel, track, seed, hopper, bottle, sack all in. Checked one render.
+- Maps: one generic builder `Saved/bt/build_stop.py <name>` + one JSON spec per stop in `Saved/bt/stops/spec/` (copies in `test/maps/`). Pieces are catalogue names or "?search words" (semantic search, first placeable hit).
+  It clears the old build FIRST (some Fortnite pieces have a per-island count limit), lays ground, border (backs every gap the check finds), houses, single pieces, scatter, lights, then picks 16 seeds / 10 bottles on open ground and runs finish().
+  `bash run_maps.sh a b c` builds in a row (~8 min a map), summaries in stops/all.log. `palcheck.py <name>` lists oversized pieces.
+- Cemetery and main_street are the older hand-written builders (stops/cemetery.py, main_street.py), fixed to pass.
+- ALL 12 PASS finish(): farm, gas_station, camp, main_street, snow_yard, mine, cemetery, scrapyard, carnival, hospital, mansion, nest (16-20 seeds, 9-11 bottles, 15-23 cover, 107-257 pieces). Tiles: see each spec's "tile".
+- stoplib fix: finish() no longer counts unused size probes as pieces.
+- gen_stops (12 stops) -> trains.py (86 pieces: car + engine + hopper + 4 track at every stop, ride train; raised to z 6 to sit on the new ground) -> build_game: 0 errors, real meshes for tunnel/seed/bottle.
+- Saved with `save_maps.py` (MAP*, TRS_*).
+- Known / check in the playtest:
+  - Editor renders of some maps (gas_station, scrapyard, mine, snow_yard, hospital) show big plank-like shapes and "ceilings" that nothing in the map explains and traces don't hit. Best guess: stale World Partition HLOD proxies from earlier builds. If they show in game, rebuild HLODs (Build > World Partition HLODs) or tell me.
+  - Deleted old map actors: SaveActor can't save a deletion. Press Save All (Ctrl+Shift+S) in UEFN once so they don't come back.
+  - Maps are greybox-plus quality from Fortnite pieces: lived-in props, but no interiors except barn/cabins. Main street, cemetery and mansion are the most detailed.

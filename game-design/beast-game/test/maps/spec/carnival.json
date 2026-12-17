@@ -1,0 +1,12 @@
+{"tile":[2,2],"rng":15,
+"pal":{"grass":"CR_Legacy_BP_Grass_Temp_Solid","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","board":"CR_Legacy_BP_Gravel_Solid","fence":"?wooden farm fence","post":"?string lights pole","dead":"?dead tree","pine":"Asteria_DarkPine_Tree",
+ "tent":"?circus tent","ferris":"?ferris wheel","carousel":"?carousel","booth":"?carnival game booth","ticket":"?ticket booth","pop":"_Comp_BP_Commerce_PopcornMachine_A","coaster":"RustedTrack_RollerCoasterSign_A",
+ "clown":"?clown statue","balloon":"?balloons","cart":"?food cart","bench":"?bench","trash":"?trash can","stage":"?wooden stage","teacup":"?teacup ride","duck":"?rubber duck","lamp":"?string lights","crate":"?wooden crate","sign":"?carnival sign"},
+"ground":"grass",
+"patches":[["dirt",-850,-300,1900,300],["board",200,-1500,1100,-600],["dirt",300,600,1600,1600]],
+"border":{"wall":"fence","h":260,"post":"post","trees":["dead","pine"]},
+"place":[["Rides","ferris",1700,-1500,0,1200,true],["Rides","carousel",800,1100,0,null,true],["Rides","tent",-200,1300,0,800,true],["Rides","teacup",1600,600,0,null,true],
+ ["Rides","coaster",-600,-600,90,null],["Rides","stage",1800,1700,270,null,true],["Rides","ticket",-600,350,90,null,true],["Rides","sign",-650,-350,90,null]],
+"scatter":[["Booths",["booth","cart","pop"],9,[-600,-1900,1950,1950],null,true],
+ ["Props",["clown","balloon","bench","trash","duck","crate","lamp"],18,[-800,-1900,1950,1950],null]],
+"lights":[[1700,-1500,900,"red",2,50,"Flicker"],[800,1100,400,"warm",2,50],[-200,1300,600,"green",1.5,50,"ShortCircuit"],[600,-200,600,"blue",2,70],[1600,600,400,"warm",1.5,40,"Flicker"]]}

@@ -1,0 +1,13 @@
+{"tile":[0,3],"rng":17,
+"pal":{"conc":"?concrete floor tile","tile":"?white tile floor","grass":"CR_Legacy_BP_Grass_Temp_Solid","fence":"?brick wall","post":"?brick pillar","dead":"?dead tree","pine":"Asteria_DarkPine_Tree",
+ "wall":"?hospital wall","door":"?hospital entrance door wall","win":"?hospital window wall","roof":"?concrete roof floor",
+ "amb":"?ambulance","bed":"?hospital bed","wheel":"?wheelchair","gurney":"?stretcher gurney","cab":"?medical cabinet","screen":"?hospital curtain divider","sign":"?hospital sign",
+ "bench":"?bench","car":"?abandoned car","trash":"?trash bags pile","bin":"?dumpster","lamp":"?street light pole","plant":"?dead potted plant","bush":"?overgrown bush"},
+"ground":"conc",
+"patches":[["grass",300,600,1900,1900],["tile",-850,-250,1500,250],["grass",-600,-1900,500,-900]],
+"border":{"wall":"fence","h":320,"post":"post","trees":["dead","pine"]},
+"houses":[{"x":1300,"y":-1200,"nx":3,"ny":2,"wall":"wall","door":"door","win":"win","roof":"roof","h":450}],
+"place":[["Hosp","amb",300,-700,20,null,true],["Hosp","amb",-300,900,200,null,true],["Hosp","sign",-650,-500,90,null],["Hosp","bin",1900,500,90,null,true]],
+"scatter":[["Ward",["bed","gurney","screen","cab"],10,[-600,-1900,1950,1950],null,true],["Cars",["car"],3,[-600,600,1900,1900],null,true],
+ ["Props",["wheel","bench","trash","plant","bush"],16,[-800,-1900,1950,1950],null],["Lamps",["lamp"],4,[-700,-1500,1800,1500],null]],
+"lights":[[1300,-1200,500,"white",2,60,"ShortCircuit"],[300,-700,300,"red",2,40,"Flicker"],[-300,900,300,"blue",2,40,"Flicker"],[900,1200,600,"cold",2,70],[600,0,500,"green",1.2,50,"ShortCircuit"]]}

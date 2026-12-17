@@ -1,0 +1,13 @@
+{"tile":[2,0],"rng":7,
+"pal":{"grass":"CR_Legacy_BP_Grass_Temp_Solid","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","mud":"CR_Legacy_BP_Grass_Temp_Mud_c","fence":"?wooden log fence","post":"?log post","pine":"CR_Legacy_Athena_LargePine_01","pine2":"Asteria_DarkPine_Tree",
+ "wall":"CR_Legacy_LogCabin_Wall_594b8bc3","door":"CR_Legacy_LogCabin_Wall_Door_Center","win":"CR_Legacy_LogCabin_Wall_Windows","roof":"?wooden floor tile",
+ "tent":"?camping tent","fire":"?campfire","canoe":"?canoe","log":"?fallen log","stump":"?tree stump","sign":"?camp sign","table":"?picnic table","bag":"?sleeping bag",
+ "rock":"?big boulder rock","lantern":"?camping lantern","tower":"?wooden lookout tower","outhouse":"?outhouse","crate":"?wooden crate","bus":"?abandoned school bus"},
+"ground":"grass",
+"patches":[["dirt",-850,-200,1700,200],["dirt",300,-1300,600,1300],["mud",900,700,1700,1500]],
+"border":{"wall":"fence","h":260,"post":"post","trees":["pine","pine2"]},
+"houses":[{"x":1400,"y":1300,"nx":2,"ny":2,"wall":"wall","door":"door","win":"win","roof":"roof"},{"x":-300,"y":-1500,"nx":2,"ny":1,"wall":"wall","door":"door","win":"win","roof":"roof"}],
+"place":[["Camp","fire",700,-300,0,null],["Camp","tower",1800,-1700,0,1000,true],["Camp","sign",-700,350,90,null],["Camp","outhouse",1900,300,270,null,true],["Camp","bus",-300,1300,20,null,true]],
+"scatter":[["Tents",["tent"],8,[-700,-1900,1950,1950],null,true],["Rocks",["rock","log"],8,[-700,-1900,1950,1950],null,true],
+ ["Props",["canoe","stump","table","bag","crate","lantern"],16,[-800,-1900,1950,1950],null],["Trees",["pine2"],5,[-500,-1900,1900,1900],null,true]],
+"lights":[[700,-300,150,"warm",2.5,50,"Flicker"],[1400,1300,350,"warm",1.5,40],[-300,-1500,350,"warm",1.5,40,"Flicker"],[1500,-1000,700,"cold",2,70],[-500,500,600,"blue",1.5,60]]}

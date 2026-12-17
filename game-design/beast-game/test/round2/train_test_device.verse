@@ -260,7 +260,7 @@ train_test_device := class(creative_device):
         for (I := -5..5):
             E := entity{}
             Mover.AddEntities(array{E})
-            E.AddComponents(array{transform_component{Entity := E}, cube{Entity := E}})
+            E.AddComponents(array{transform_component{Entity := E}, Train.SM_Train_Tunnel{Entity := E}})
             E.SetLocalTransform(transform{Translation := V(I * TunnelLength, 0.0, 0.0), Rotation := IdentityRotation(), Scale := V(1.0, 1.0, 1.0)})
         Step := keyframed_movement_delta{Transform := transform{Translation := V(-TunnelLength, 0.0, 0.0), Rotation := IdentityRotation(), Scale := V(0.0, 0.0, 0.0)}, Duration := 0.62, Easing := linear_easing_function{}}
         Slide.SetKeyframes(array{Step}, loop_keyframed_movement_playback_mode{})
@@ -724,9 +724,9 @@ train_test_device := class(creative_device):
         Sim.AddEntities(array{E})
         T := transform_component{Entity := E}
         if (IsSeed?):
-            E.AddComponents(array{T, cube{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Seed{Entity := E}})
         else:
-            E.AddComponents(array{T, cube{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Bottle{Entity := E}})
         E.SetGlobalTransform(transform{Translation := Where + V(0.0, 0.0, if (IsSeed?) then 35.0 else 3.0), Rotation := MakeRotationFromYawPitchRollDegrees(GetRandomFloat(0.0, 360.0), 0.0, 0.0), Scale := V(1.0, 1.0, 1.0)})
         set Pickups += array{bt_pickup{Root := E, Spot := Where, IsSeed := IsSeed}}
 
@@ -772,7 +772,7 @@ train_test_device := class(creative_device):
     FlyBottle(Sim:entity, From:vector3, Dir:vector3)<suspends>:void =
         E := entity{}
         Sim.AddEntities(array{E})
-        E.AddComponents(array{transform_component{Entity := E}, cube{Entity := E}})
+        E.AddComponents(array{transform_component{Entity := E}, Train.SM_Bottle{Entity := E}})
         var Here:vector3 = From + Dir * 60.0
         var Vel:vector3 = Dir * 1500.0 + V(0.0, 0.0, 260.0)
         var Prev:float = Now()

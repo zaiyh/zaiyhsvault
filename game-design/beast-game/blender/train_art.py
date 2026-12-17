@@ -58,8 +58,8 @@ def black_plate(w,h):
     Y,X=yx(w,h); c=shade(flat(w,h,(44,46,50)),fbm(w,h,80,.35)+noise(w,h,3,3,.08)); m=22; H=np.where((X<m)|(Y<m),3.0,0)
     H+=rivs(w,h,[(11,y) for y in range(11,h,36)]+[(x,11) for x in range(47,w,36)],7,6); s,t=streaks(w,h,.6,(70,44,26)); return rust(mix(c,t,s),w,h,.2),H
 def iron(w,h): return rust(shade(flat(w,h,(40,41,44)),fbm(w,h,40,.35)+noise(w,h,3,3,.1)),w,h,.15,24),noise(w,h,4,4,.6)
-def steel(w,h): return shade(flat(w,h,(150,150,148)),noise(w,h,w,2,.18)+fbm(w,h,30,.25)),noise(w,h,w,3,.5)
-def brass(w,h): c=shade(flat(w,h,(196,142,52)),noise(w,h,60,4,.16)+fbm(w,h,40,.35)); return mix(c,(52,40,22),np.clip(fbm(w,h,22)*1.6-.45,0,.75)),noise(w,h,6,6,.5)
+def steel(w,h): return shade(flat(w,h,(112,110,108)),noise(w,h,w,2,.18)+fbm(w,h,30,.25)),noise(w,h,w,3,.5)
+def brass(w,h): c=shade(flat(w,h,(196,142,52)),noise(w,h,90,3,.10)+fbm(w,h,60,.28)); return mix(c,(84,58,24),np.clip(fbm(w,h,34)*1.3-.45,0,.45)),noise(w,h,40,4,.35)
 def planks(n,col,var,nail=True,gapd=5.0,wear=0.0):
     def f(w,h):                                            # boards run along u
         Y,X=yx(w,h); b=h/n; k=(Y//b).astype(int); tone=rng.random(n)[k]; g=np.zeros((h,w))
@@ -84,7 +84,7 @@ def velvet(w,h):                                           # tufted seat
 def curtain(w,h):
     Y,X=yx(w,h); f=np.sin(X/w*2*np.pi*6+.6*np.sin(Y/h*5)); c=shade(flat(w,h,(146,20,24)),f*.28+fbm(w,h,60,.2)); b=(Y>h*.90)&(Y<h*.94); c=mix(c,(206,160,70),b*.9); fr=(Y>h*.94)&(np.sin(X*.8)>0); return mix(c,(190,140,56),fr*.9),f*7
 def ceiling(w,h):
-    Y,X=yx(w,h); b=w/6; d=np.minimum(X%b,b-X%b); c=shade(flat(w,h,(176,158,120)),fbm(w,h,90,.22)+noise(w,h,4,60,.06)); H=-5*np.exp(-(d/3)**2); return mix(c,(54,38,24),np.clip(fbm(w,h,80)*1.8-.5,0,.8)),H
+    Y,X=yx(w,h); b=w/6; d=np.minimum(X%b,b-X%b); c=shade(flat(w,h,(176,158,120)),fbm(w,h,90,.22)+noise(w,h,4,60,.06)); H=-5*np.exp(-(d/3)**2); return mix(c,(74,54,34),np.clip(fbm(w,h,80)*1.5-.5,0,.5)),H
 def frame_art(w,h,bg,rows,icon=None):
     c=shade(flat(w,h,bg),fbm(w,h,60,.2)); Y,X=yx(w,h); d=np.minimum.reduce([X,Y,w-1-X,h-1-Y]); ink=(34,22,18); c=mix(c,ink,((d>7)&(d<11))|((d>14)&(d<16)))
     if icon=="skull":
@@ -118,11 +118,10 @@ def gauge(w,h):
     Y,X=yx(w,h); dx,dy=X-w/2,h/2-Y; r=np.hypot(dx,dy)/(w/2); a=np.degrees(np.arctan2(dx,dy)); c=flat(w,h,(236,224,190)); arc=(r>.62)&(r<.78); g=np.clip((a+130)/260,0,1); c=mix(c,(70,170,60),arc&(g>.66)); c=mix(c,(226,160,40),arc&(g<=.66)&(g>.33)); c=mix(c,(190,34,24),arc&(g<=.33)&(a>-130)); c=mix(c,flat(w,h,(236,224,190)),arc&(np.abs(a)>130))
     c=mix(c,(26,20,18),(r>.55)&(r<.85)&(np.abs((a+130)%32.5-0)<2.6)&(np.abs(a)<134)); c=mix(c,(26,20,18),text(w,h,[(w/2,h*.76,"SEEDS","impact.ttf",int(h*.13))])); c=mix(c,(186,136,54),r>.88); return c,6.0*(r>.88),c*.30*(r<.88)[...,None]
 def plate(txt,bg,fg):
-    def f(w,h): Y,X=yx(w,h); d=np.minimum.reduce([X,Y,w-1-X,h-1-Y]); c=flat(w,h,bg); size=int(h*.62)
     def f(w,h):
         Y,X=yx(w,h); d=np.minimum.reduce([X,Y,w-1-X,h-1-Y]); size=int(h*.60)
         while font("impact.ttf",size).getlength(txt)>w-44: size-=1
-        c=mix(shade(flat(w,h,bg),fbm(w,h,40,.2)),fg,text(w,h,[(w/2,h/2,txt,"impact.ttf",size)])); c=mix(c,fg,(d>6)&(d<10)); c=mix(c,(50,36,24),np.clip(fbm(w,h,20)*3-1.3,0,.8)); return c,3*(d<5)+rivs(w,h,[(14,14),(w-14,14),(14,h-14),(w-14,h-14)],5,4)
+        c=mix(shade(flat(w,h,bg),fbm(w,h,40,.2)),fg,text(w,h,[(w/2,h/2,txt,"impact.ttf",size)])); c=mix(c,fg,(d>6)&(d<10)); c=mix(c,(50,36,24),np.clip(fbm(w,h,20)*3-1.7,0,.55)); return c,3*(d<5)+rivs(w,h,[(14,14),(w-14,14),(14,h-14),(w-14,h-14)],5,4)
     return f
 def suitcase(w,h):
     Y,X=yx(w,h); c=shade(flat(w,h,(128,78,40)),fbm(w,h,40,.35)); st=(np.abs(np.abs(X-w/2)-w*.27)<11); c=mix(c,(58,32,18),st); H=4.0*st; d=np.minimum.reduce([X,Y,w-1-X,h-1-Y]); c=mix(c,(214,180,120),(np.abs(d-8)<1.4)&((X+Y)%12<7)); b=st&(np.abs(Y-h*.35)<9); return mix(c,(204,156,62),b),H+3*b
@@ -141,7 +140,7 @@ def gash(w,h): Y,X=yx(w,h); return shade(flat(w,h,(176,170,160)),noise(w,h,w,3,.
 # ---------------------------------------------------------------- tunnel regions
 def brick(w,h):
     bh,bw=32,80; Y,X=yx(w,h); r=(Y//bh).astype(int); Xo=(X+(r%2)*bw/2)%w; k=(Xo//bw).astype(int); nx=np.minimum(Xo%bw,bw-Xo%bw); ny=np.minimum(Y%bh,bh-Y%bh); d=np.minimum(nx,ny)+noise(w,h,9,9,1.2); t=rng.random((h//bh+1,w//bw+1))
-    T=t[r,k]; c=shade(flat(w,h,(98,52,42)),(T-.5)*.75+noise(w,h,5,5,.16)+fbm(w,h,120,.25)); c=mix(c,(58,56,60),(T>.82)*.6); m=np.clip((4.2-d)/2.2,0,1); c=mix(c,(66,62,56),m); H=np.clip(d,0,6)*1.2+(T-.5)*2.5+noise(w,h,6,6,.8); miss=(T<.045); c=mix(c,(26,20,18),miss*.85); H-=7*miss
+    T=t[r,k]; c=shade(flat(w,h,(74,40,34)),(T-.5)*.75+noise(w,h,5,5,.16)+fbm(w,h,120,.25)); c=mix(c,(58,56,60),(T>.82)*.6); m=np.clip((4.2-d)/2.2,0,1); c=mix(c,(66,62,56),m); H=np.clip(d,0,6)*1.2+(T-.5)*2.5+noise(w,h,6,6,.8); miss=(T<.045); c=mix(c,(26,20,18),miss*.85); H-=7*miss
     c=mix(c,(16,14,16),np.clip(fbm(w,h,260)*1.5-.2,0,.72)); s,_=streaks(w,h,.5); c=mix(c,(150,146,130),s*.35); return mix(c,(44,66,34),np.clip(fbm(w,h,90)*2.4-1.2,0,.6)),H
 def rock(w,h): H=fbm(w,h,150,16)+np.abs(fbm(w,h,70,14))+noise(w,h,5,5,.8); H=H-H.min(); c=shade(flat(w,h,(78,74,78)),(H/H.max()-.5)*.8+noise(w,h,4,4,.12)); return mix(c,(44,62,38),np.clip(fbm(w,h,80)*2.2-.9,0,.6)),H
 def gravel(w,h):
@@ -157,11 +156,10 @@ def cable(w,h): return shade(flat(w,h,(26,26,28)),noise(w,h,w,4,.3)),noise(w,h,w
 def wallsign(t1,t2):
     def f(w,h): Y,X=yx(w,h); d=np.minimum.reduce([X,Y,w-1-X,h-1-Y]); c=shade(flat(w,h,(222,178,48)),fbm(w,h,50,.2)); c=mix(c,(24,20,18),(d>8)&(d<14)); c=mix(c,(24,20,18),text(w,h,[(w/2,h*.34,t1,"impact.ttf",int(h*.36)),(w/2,h*.71,t2,"impact.ttf",int(h*.22))])); return rust(c,w,h,.42,36),3.0*(d<6),c*.05
     return f
-G=dict(amb=.07)
 # name: (w px, h px, metres w, metres h, painter, ambient emission)
 TRAIN=dict(green_plate=(512,512,1.5,1.5,green_plate),black_plate=(512,512,1.5,1.5,black_plate),floor=(512,512,1.6,1.6,planks(8,(104,66,38),.55,wear=.5)),wain=(256,256,.75,.75,wain),
  green=(256,512,.8,1.6,green_plain),wallpaper=(256,512,.8,1.6,wallpaper),curtain=(256,512,.6,1.2,curtain),ceiling=(512,256,1.6,.8,ceiling),rug=(512,256,1.8,.9,rug),
- posterA=(192,272,.5,.7,posterA),posterB=(192,272,.5,.7,posterB),posterC=(192,272,.5,.7,posterC),posterD=(192,272,.5,.7,posterD),emblem=(256,256,.8,.8,emblem),bone=(256,256,1,1,bone),
+ posterA=(192,272,.5,.7,posterA),posterB=(192,272,.5,.7,posterB),posterC=(192,272,.5,.7,posterC),posterD=(192,272,.5,.7,posterD),emblem=(384,384,.8,.8,emblem),bone=(512,512,1,1,bone),
  velvet=(256,256,.8,.8,velvet),board=(256,256,.8,.8,planks(3,(132,104,74),.5)),varnish=(256,128,.9,.45,planks(1,(104,48,24),0,False,0)),wood=(256,128,.9,.45,planks(2,(86,56,36),.4)),brass=(256,128,.6,.3,brass),
  name1=(1024,128,5.6,.7,name("BEAST  TRAIN","impact.ttf",104)),name2=(512,96,2.6,.49,name("NIGHT LINE","georgiab.ttf",64)),plate1=(256,80,.8,.25,plate("MIND THE BEAST",(150,24,20),(236,222,186))),plate2=(256,80,.8,.25,plate("FEED ME SEEDS",(28,60,44),(240,200,96))),plate3=(128,96,.4,.3,plate("13",(24,22,22),(236,190,84))),
  iron=(256,256,.8,.8,iron),steel=(128,128,.4,.4,steel),suitcase=(256,160,.75,.47,suitcase),burlap=(256,256,.5,.5,burlap),patch=(96,96,.15,.15,patch),bottle=(192,256,.5,.45,bottle),label=(160,128,.2,.16,label),cork=(64,64,.1,.1,cork),seed=(96,256,.1,.4,seed),leaf=(96,96,.1,.1,leaf),
@@ -179,12 +177,12 @@ def pack(regs,name,S=2048):
         cav=blur(H,5)-H; c=shade(c,-np.clip(cav*.085,-.22,.6)); c=mix(c,(168,158,138),np.clip((H-blur(H,2.0))*.10-.10,0,.28)) if e is None else c
         gy,gx=np.gradient(blur(H,.6)); n=np.stack([-gx*.55,gy*.55,np.ones_like(H)],-1); n/=np.linalg.norm(n,axis=-1,keepdims=True)
         c=np.clip(c,0,255); em=np.zeros_like(c) if e is None else np.clip(e,0,255)
-        em=np.maximum(em,255*(AMB*(c/255)**2.2)**(1/2.2))                  # faint self-light so nothing goes pitch black at night
+        em=np.maximum(em,255*(AMB*(c/255)**2.2)**(1/2.2))                  # optional self-light (0 = off: tiny values turn blocky when the texture is compressed)
         pad=lambda a: cv2.copyMakeBorder(a,G//2,G//2,G//2,G//2,cv2.BORDER_REPLICATE); sl=(slice(y,y+h+G),slice(x,x+w+G))
         BC[sl]=pad(c); N[sl]=pad((n*.5+.5)*255); E[sl]=pad(em); x+=G//2; y+=G//2
         out[k]=[(x+1.5)/S,1-(y+h-1.5)/S,(x+w-1.5)/S,1-(y+1.5)/S,mw,mh]
     sv=lambda a,n: Image.fromarray(np.clip(a,0,255).astype("uint8")).save(f"{OUT}/T_{name}_{n}.png")
     sv(BC,"BC"); sv(E,"E"); sv(N,"Ngl"); D=N.copy(); D[...,1]=255-D[...,1]; sv(D,"N"); return out          # N = DirectX green for Unreal, Ngl = Blender preview
-AMB=.06
+AMB=0
 json.dump({"Train":pack(TRAIN,"Train"),"Tunnel":pack(TUN,"Tunnel")},open(f"{OUT}/regions.json","w"))
 s=Image.new("RGB",(2048,1024)); s.paste(Image.open(f"{OUT}/T_Train_BC.png").resize((1024,1024)),(0,0)); s.paste(Image.open(f"{OUT}/T_Tunnel_BC.png").resize((1024,1024)),(1024,0)); s.save(f"{OUT}/sheet.png"); print("ok")
