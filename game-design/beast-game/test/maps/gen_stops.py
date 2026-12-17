@@ -3,7 +3,7 @@ import glob, json, os
 H=os.path.dirname(os.path.abspath(__file__)); ORDER=[("farm","FOGGY FARM"),("gas_station","LAST GAS"),("camp","CAMP NO-SLEEP"),("main_street","MAIN STREET"),("snow_yard","FROZEN YARD"),("mine","THE OLD MINE"),("cemetery","GRAVEYARD"),("scrapyard","SCRAPYARD"),("carnival","DEAD CARNIVAL"),("hospital","THE HOSPITAL"),("mansion","THE MANSION"),("nest","HIS NEST")]
 # Hiding places (lockers 0 / tables 1) by map theme, cycled.
 KINDS=dict(farm=[1,0],gas_station=[0,1],camp=[1,1,0],main_street=[0,1],snow_yard=[0,1],mine=[0],cemetery=[1,0],scrapyard=[0],carnival=[0,1],hospital=[0,0,1],mansion=[1,0],nest=[0,1])
-HALF={0:(35,50),1:(50,85)}          # prop half depth / half width (cm): locker 70x100, table 100x170
+HALF={0:(40,55),1:(57,120)}         # prop half depth / half width (cm): locker 80x110, table 114x240 with its chair
 LAND=(-1150,0); NHIDE=6
 def inside(x,y,b,m): return abs(x-b[0])<b[2]+m and abs(y-b[1])<b[3]+m
 def hides(d,kinds):

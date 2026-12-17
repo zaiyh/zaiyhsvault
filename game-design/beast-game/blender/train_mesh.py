@@ -366,38 +366,85 @@ def bottle():
     n=8; b.surf([[(.0975*math.cos(a),.0975*math.sin(a),z) for z in (.06,.205)] for a in [math.radians(-62+124*k/n) for k in range(n+1)]],[k/n for k in range(n+1)],[0,1],"label",True)
     with b.at(T(0,0,.335)): b.lathe([(.034,-.012),(.046,0),(.034,.012)],"cork",12)
     b.tube([(.04,.01,.335),(.062,.02,.30),(.066,.015,.27)],.006,"cork",4); return b.finish("SM_Bottle")
-def locker():                                              # hiding place: dented steel wardrobe, door faces +X, 1.0 w x .7 d x 2.05 m
-    b=B("Train"); W,D,H=.5,.35,2.05
-    b.box(-D,D,-W,W,.08,H,"green_plate",b=.02,faces="xyYzZ"); b.box(-D-.01,D-.02,-W-.01,W+.01,H,H+.04,"black_plate",b=.01)
-    for y in (-W+.05,W-.05):
-        for x in (-D+.05,D-.05): b.box(x-.04,x+.04,y-.04,y+.04,0,.08,"iron")
-    for s_,y0,y1 in ((0,-W+.02,-.01),(1,.01,W-.02)):           # two doors, the left one hangs a little open
-        with b.at(T(D,y0 if s_ else y0,0),R(-7 if s_==0 else 0,"Z")):
-            b.box(0,.03,0,y1-y0,.12,H-.04,"green",b=.008,alt={"x":"black_plate"})
-            for k in range(6): z=H-.30-.06*k; b.box(.03,.045,.06,y1-y0-.06,z,z+.025,"black_plate")       # vent slats you peek through
-            for k in range(6): z=.30+.06*k; b.box(.03,.045,.06,y1-y0-.06,z,z+.025,"black_plate")
-            yh=.04 if s_ else y1-y0-.04; b.box(.03,.07,yh-.015,yh+.015,1.0,1.18,"steel",b=.006)
-            b.box(.03,.04,.08,y1-y0-.08,1.32,1.46,"plate3" if s_ else "plate2",fit="X",b=.004)
-    b.rivets((D+.01,-W+.03,.15),(D+.01,-W+.03,H-.1),.25,(1,0,0),"steel",.012)
-    b.gash((D+.04,.25,1.7),(.0,.5,-.8),(1,0,0),.7,4,.10,.03)
-    with b.at(T(-.05,.1,H+.04)): case(b,.5,.32,.22)
+def locker():                                              # hiding place: battered double steel locker, door faces +X, 1.0 w x .7 d x 2.05 m
+    b=B("Train"); W,D,H=.5,.35,2.0
+    # carcass: back, sides with pressed ribs, top hat, plinth
+    b.box(-D,-D+.03,-W,W,.10,H,"black_plate"); b.box(-D,D-.04,-.006,.006,.10,H,"black_plate",faces="xX")
+    for sy in (-1,1):
+        b.box(-D,D,sy*W-.015,sy*W+.015,.10,H,"green_plate",b=.006,faces="xXyYzZ")
+        for k in range(4): z=.35+.42*k; b.box(-D+.06,D-.06,sy*(W+.015),sy*(W+.03),z,z+.05,"green",b=.01)                 # pressed ribs
+        b.rivets((-D+.03,sy*(W+.016),.18),(-D+.03,sy*(W+.016),H-.06),.22,(0,sy,0),"steel",.011); b.rivets((D-.03,sy*(W+.016),.18),(D-.03,sy*(W+.016),H-.06),.22,(0,sy,0),"steel",.011)
+    b.box(-D-.015,D+.035,-W-.035,W+.035,H,H+.05,"black_plate",b=.012); b.box(-D-.01,D+.05,-W-.045,W+.045,H+.05,H+.075,"green",b=.01)        # top hat with lip
+    b.box(-D,D-.02,-W,W,.04,.10,"soot",b=.01); [b.box(x-.035,x+.035,y-.035,y+.035,0,.045,"iron",b=.008) for x in (-D+.06,D-.07) for y in (-W+.06,W-.06)]
+    b.box(-D+.03,D-.05,-W+.02,W-.02,H-.42,H-.40,"steel")                                                       # inner shelf (seen through the gap)
+    b.tube([(D-.12,-.05,H-.55),(D-.10,-.05,H-.62),(D-.13,-.05,H-.66)],.01,"brass",5)                           # coat hook
+    # front frame
+    for y0,y1 in ((-W,-W+.035),(W-.035,W),(-.02,.02)): b.box(D-.04,D,y0,y1,.10,H,"green",b=.006)
+    for z0,z1 in ((.10,.16),(H-.05,H)): b.box(D-.04,D,-W,W,z0,z1,"green",b=.006)
+    def door(y0,y1,ajar,plate,lock):
+        w=y1-y0; hy=0 if ajar>0 else w                         # hinge on the outer edge
+        with b.at(T(D-.02,y0+hy,0),R(ajar,"Z"),T(0,-hy,0)):
+            b.box(0,.022,.005,w-.005,.17,H-.06,"green",b=.006,alt={"x":"black_plate"})
+            b.box(.022,.03,.03,w-.03,.19,H-.08,"green_plate",fit="X",b=.004)                                  # pressed panel
+            for zz in (H-.36,.26):
+                for k in range(7): z=zz+.035*k; b.box(.022,.04,.07,w-.07,z,z+.018,"black_plate",b=.003)          # louvres
+            b.box(.028,.036,.10,w-.10,1.36,1.50,plate,fit="X",b=.003); [b.dome((.036,y,1.43),(1,0,0),.007,"brass",6) for y in (.11,w-.11)]
+            hx=w-.05 if hy==0 else .05
+            b.box(.03,.05,hx-.03,hx+.03,.98,1.20,"steel",b=.006); b.tube([(.05,hx,1.04),(.075,hx,1.06),(.075,hx,1.14),(.05,hx,1.16)],.011,"steel",6)        # handle
+            if lock:                                           # hasp with a hanging open padlock
+                b.box(.03,.045,hx-.10,hx-.06,1.06,1.12,"iron"); 
+                with b.at(T(.06,hx-.08,1.0),R(12,"X")): b.box(-.015,.015,-.03,.03,-.07,0,"brass",b=.008); b.tube([(0,-.02,0),(0,-.025,.04),(0,.02,.05),(0,.022,.0)],.006,"steel",5)
+            for z in (.32,H-.32): b.cyl((.01,hy*(1)+(.0 if hy else 0),z-.06),(.01,hy,z+.06),.012,"steel",n=8)                        # hinge pins
+            b.rivets((.03,.03,.22),(.03,.03,H-.12),.3,(1,0,0),"steel",.008)
+    door(-W+.035,-.022,0,"plate2",True); door(.022,W-.035,-11,"plate3",False)
+    # a torn shirt sleeve caught in the open door, a note taped on, scratches and rust
+    P=[[(D+.01+.06*k/4+.02*math.sin(k+t), .05+.02*t, 1.55-.32*k/4) for t in (0,1,2)] for k in range(5)]; b.surf(P,[0,.25,.5,.75,1],[0,.5,1],"curtain",True); b.surf([[(x-.004,y,z) for x,y,z in r[::-1]] for r in P],[0,.25,.5,.75,1],[0,.5,1],"curtain",True)
+    with b.at(T(D+.04,-.26,1.74),R(4,"X")): b.box(0,.004,-.09,.09,-.12,.12,"posterB",fit="X"); b.box(.004,.006,-.03,.03,.10,.125,"boneplain")
+    with b.at(T(-.12,.12,H+.075)): case(b,.46,.30,.20)
+    with b.at(T(-.1,-.30,H+.075),R(25,"Z")): b.box(-.12,.12,-.1,.1,0,.18,"wood",b=.012); b.box(-.13,.13,-.11,.11,.18,.2,"wood",b=.006)
+    with b.at(T(-.12,.12,H+.275)): lantern(b,.7)
     return b.finish("SM_Locker")
-def table():                                               # hiding place: long table, cloth hangs almost to the floor, faces +X, 1.0 d x 1.7 w x .8 m
+def table():                                               # hiding place: abandoned dinner table, cloth to the floor, faces +X, 1.0 d x 1.7 w x .8 m
     b=B("Train"); D,W,H=.5,.85,.80
-    for x in (-D+.08,D-.08):
-        for y in (-W+.1,W-.1): b.cyl((x,y,0),(x,y,H-.05),.045,"varnish",n=10)
-    b.box(-D,D,-W,W,H-.05,H,"wood",b=.012)
-    n=10; drop=lambda t,k: .72-.05*abs(math.sin(t*7+k))           # hem height above the floor = .08 .. .13
-    for k,(p0,p1,o) in enumerate((((D+.02,-W-.02),(D+.02,W+.02),(1,0)),((D+.02,W+.02),(-D-.02,W+.02),(0,1)),((-D-.02,W+.02),(-D-.02,-W-.02),(-1,0)),((-D-.02,-W-.02),(D+.02,-W-.02),(0,-1)))):
-        P=[[(p0[0]+(p1[0]-p0[0])*i/n+o[0]*.025*math.sin(i*2.1+k)*(z>0), p0[1]+(p1[1]-p0[1])*i/n+o[1]*.025*math.sin(i*2.1+k)*(z>0), H-drop(i/n,k)*z) for z in (0,.5,1)] for i in range(n+1)]
-        b.surf(P,[i/n*3 for i in range(n+1)],[0,.5,1],"curtain",True)
-    b.box(-D-.02,D+.02,-W-.02,W+.02,H,H+.01,"curtain",faces="Z")
-    with b.at(T(.1,-.45,H+.01)): lantern(b,.9)
-    with b.at(T(-.15,.35,H+.01),R(80,"Z")): b.lathe([(0,0),(.12,.0),(.14,.02),(.13,.025),(0,.015)],"boneplain",16)
-    with b.at(T(.2,.3,H+.01),R(-90,"X"),R(30,"Z")): b.lathe([(0,.02),(.06,.0),(.085,.006),(.095,.03),(.095,.22),(.085,.26),(.045,.31),(.034,.35),(.034,.395),(0,.4)],"bottle",16,tu=1,tv=1)
-    b.gash((D+.03,-.3,.45),(0,.6,-.6),(1,0,0),.3,3,.06,.018)
+    for x in (-D+.09,D-.09):                               # turned legs (only the feet show under the hem)
+        for y in (-W+.1,W-.1):
+            with b.at(T(x,y,0)): b.lathe([(.035,0),(.05,.02),(.04,.06),(.03,.1),(.045,.3),(.03,.55),(.045,.7),(.045,H-.05)],"varnish",10)
+    b.box(-D,D,-W,W,H-.06,H,"wood",b=.014)
+    n=14; hem=lambda t,k: .09+.045*abs(math.sin(t*9+k*2))
+    sides=(((D+.02,-W-.02),(D+.02,W+.02),(1,0)),((D+.02,W+.02),(-D-.02,W+.02),(0,1)),((-D-.02,W+.02),(-D-.02,-W-.02),(-1,0)),((-D-.02,-W-.02),(D+.02,-W-.02),(0,-1)))
+    for k,(p0,p1,o) in enumerate(sides):
+        P=[]
+        for i in range(n+1):
+            t=i/n; f=.035*math.sin(t*pi*7+k)*(1 if 0<i<n else 0)            # folds, flat at the corners
+            P.append([(p0[0]+(p1[0]-p0[0])*t+o[0]*(f*zz+.004), p0[1]+(p1[1]-p0[1])*t+o[1]*(f*zz+.004), H+.005-(H+.005-hem(t,k))*zz) for zz in (0,.15,.6,1)])
+        b.surf(P,[i/n*4 for i in range(n+1)],[0,.15,.6,1],"curtain",True)
+        Q=[[(x+o[0]*.006,y+o[1]*.006,z) for x,y,z in (r[2],r[3])] for r in P]; b.surf([[q[0],(q[1][0],q[1][1],q[1][2]+.05)] for q in Q] and [[r[3],(r[3][0]+o[0]*.003,r[3][1]+o[1]*.003,r[3][2]+.05)] for r in P],[i/n*4 for i in range(n+1)],[0,1],"brass",True)    # gold hem braid
+    b.box(-D-.02,D+.02,-W-.02,W+.02,H+.005,H+.012,"curtain",faces="Z"); b.box(-.18,.18,-W-.03,W+.03,H+.012,H+.016,"velvet",faces="Z",fit="Z")      # runner
+    T0=H+.016
+    with b.at(T(0,0,T0)):                                  # candelabra, three dripping candles
+        b.lathe([(.0,0),(.09,0),(.07,.03),(.025,.06),(.02,.22),(.03,.24),(.0,.25)],"brass",14)
+        for a in (-1,0,1):
+            y=a*.13; zt=.30 if a==0 else .26
+            if a: b.tube([(0,0,.20),(0,y*.6,.21),(0,y,.24)],.011,"brass",6)
+            with b.at(T(0,y,zt-.03)): b.lathe([(0,0),(.035,0),(.04,.02),(.02,.03)],"brass",10); b.lathe([(.016,.02),(.016,.12-.03*abs(a)),(.0,.125-.03*abs(a))],"boneplain",8); b.lathe([(.0,.125-.03*abs(a)),(.006,.135-.03*abs(a)),(.0,.16-.03*abs(a))],"warm",6)
+    for x,y,rot,food in ((.3,-.55,0,1),(-.3,-.5,40,0),(.3,.5,10,2),(-.3,.55,0,1)):                # four places: plate, cup, cutlery
+        with b.at(T(x,y,T0),R(rot,"Z")):
+            b.lathe([(0,0),(.10,.0),(.13,.012),(.14,.02),(.125,.02),(.09,.008),(0,.008)],"boneplain",18)
+            if food==1:
+                with b.at(T(.0,.0,.01),R(70,"Y"),S(.035,.05,.05)): b.skull(14,.8,"bone")
+            elif food==2:
+                for q in range(4): b.dome((.03*math.cos(q*1.7),.03*math.sin(q*1.7),.012),(0,0,1),.03,"seed",8,1.4)
+            b.box(-.01,.01,.15,.17,.0,.004,"steel"); b.box(-.01,.01,-.17,-.15,.0,.004,"steel")
+            with b.at(T(-.16 if x>0 else .16,.12,0)): b.lathe([(0,0),(.035,0),(.04,.01),(.012,.02),(.01,.08),(.04,.1),(.045,.16),(.0,.155)],"brass",12)
+    with b.at(T(.05,.22,T0+.045),R(-90,"X"),R(30,"Z")): b.lathe([(0,.02),(.06,.0),(.085,.006),(.095,.03),(.095,.22),(.085,.26),(.045,.31),(.034,.35),(.034,.395),(0,.4)],"bottle",16,tu=1,tv=1)
+    with b.at(T(.1,-.15,T0)): b.lathe([(0,0),(.14,0),(.17,.05),(.18,.09),(0,.09)],"wood",16); [b.dome((.06*math.cos(q),.06*math.sin(q),.09),(0,0,1),.04,"seed",8,1.2) for q in (0,2.1,4.2)]      # bowl of seeds
+    for x,y in ((.45,.15),(.62,.3),(.7,-.2)): b.dome((x,y,0),(0,0,1),.025,"seed",8,1.0)                   # spilled on the floor
+    with b.at(T(-.05,W+.30,0),R(-80,"Z")):                    # a chair pushed back from the end of the table
+        for x in (.05,.4):
+            for y in (-.18,.18): b.cyl((x,y,0),(x,y,.45),.02,"varnish",n=8)
+        b.box(0,.45,-.21,.21,.45,.49,"wood",b=.01); b.box(0,.04,-.21,.21,.49,.95,"wood",b=.01); b.box(.01,.035,-.16,.16,.6,.88,"velvet",fit="x")
     return b.finish("SM_Table")
-ALL=dict(car=car,engine=engine,tunnel=tunnel,track=track,seed=seed,sack=sack,hopper=hopper,bottle=bottle,locker=locker,table=table); LIM=dict(car=60000,engine=60000,tunnel=15000,track=15000)
+ALL=dict(car=car,engine=engine,tunnel=tunnel,track=track,seed=seed,sack=sack,hopper=hopper,bottle=bottle,locker=locker,table=table); LIM=dict(car=60000,engine=60000,tunnel=15000,track=15000,locker=8000,table=8000)
 pick=REN.split(":")[1].split(",") if REN and ":" in REN else list(ALL); O={k:ALL[k]() for k in pick}
 for k,o in O.items():
     if len(o.data.loop_triangles)>LIM.get(k,4000): print("TOO MANY TRIANGLES",k,len(o.data.loop_triangles))
@@ -429,5 +476,6 @@ if REN:                                                    # night preview
     shot("eng_front",n,c,(11.0,3.0,2.4),(4.5,0,2.1),30,ew); shot("eng_side",n,c,(2.5,12.5,3.2),(-.2,0,1.9),24,ew); shot("eng_cab",n,c,(-2.6,.5,3.2),(.2,-.2,2.3),18,ew)
     tw=[("POINT",(-1.7,-3.3,4.3),260,(1,.35,.12),.15),("POINT",(4,0,5),300,(.7,.8,1),.5),("POINT",(-4,1,3),200,(1,.8,.6),.5)]; c={"tunnel":Z,"track":Z}; n=["tunnel"]
     shot("tunnel",n,c,(-5.0,-1.2,1.8),(4,1.0,2.9),17,tw); shot("tunnel2",n,c,(4.6,1.6,1.8),(-3,-2.5,2.4),17,tw)
+    shot("hide_close",["locker"],{"locker":Z},(1.6,-.7,1.5),(.2,0,1.2),24,[sun,("AREA",(2,1.5,2.5),80,(1,.85,.7),1.5,(-.3,.9,0)),("POINT",(.8,0,1.9),8,warm,.1)]); shot("table_close",["table"],{"table":Z},(1.6,-1.2,1.5),(0,0,.7),26,[sun,("AREA",(2,1.5,2.5),80,(1,.85,.7),1.5,(-.3,.9,0)),("POINT",(0,0,1.15),12,warm,.05)])
     shot("hide",["locker","table"],{"locker":(0,-.9,0),"table":(.2,1.1,0)},(4.2,-.6,1.7),(0,.1,.9),30,[sun,("AREA",(3,2,3),120,(1,.85,.7),2,(-.3,.9,0)),("AREA",(3,-3,2),60,(.6,.75,1),2,(-.3,-.9,0))])
     go.location.z=.45; shot("props",["seed","sack","hopper","bottle"],{"seed":(0,-.75,0),"sack":(-.3,0,0),"hopper":(-.6,1.1,0),"bottle":(.15,-.35,0)},(2.6,-.2,1.25),(-.3,.15,.5),32,[sun,("AREA",(3,2,3),60,(1,.85,.7),2,(-.3,.9,0))])
