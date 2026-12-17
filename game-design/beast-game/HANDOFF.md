@@ -369,3 +369,9 @@ He tests when he's back and says what to fix. No approval needed between rounds.
   7. Sounds and music: suspense, chase music when spotted, back to suspense; beast footsteps and growls.
   8. HUD: countdown, seeds, bottles.
   9. Maps: each stop looks right in game (no giant planks or floating ceilings), you can't walk out, train door is clear.
+
+### 2026-12-17 afternoon: why Launch Session said "disconnected"
+- Fortnite v44.10 shipped that morning; the editor was still v44.00, so sessions could not connect ("UEFN services unavailable" toast; EOS PlayerLease 36002 every 3 min). Fix: close the editor, let the launcher update Fortnite AND Unreal Editor for Fortnite (two separate updates), reopen.
+- Launch the editor from a shell with: `Start-Process "com.epicgames.launcher://apps/fn%3A1e8bda5cfbb641b9a9aea8bd62285f73%3AFortnite_Studio?action=launch&silent=true"` (the editor exe alone exits: it needs the launcher's one-time login).
+- The editor's start screen (project list) ignored computer-use clicks; zaiyh double-clicks the project himself.
+- Horror research + ranked upgrade list: `HORROR-RESEARCH.md`.
