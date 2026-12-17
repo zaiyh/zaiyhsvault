@@ -376,7 +376,8 @@ train_test_device := class(creative_device):
         Slide := keyframed_movement_component{Entity := Mover}
         Mover.AddComponents(array{transform_component{Entity := Mover}, Slide})
         Mover.SetGlobalTransform(transform{Translation := RideAt, Rotation := IdentityRotation(), Scale := V(1.0, 1.0, 1.0)})
-        for (I := -5..5):
+        # 25 pieces (25 m each side of the car): you never see out of the ends (zaiyh saw the island grid there).
+        for (I := -12..12):
             E := entity{}
             Mover.AddEntities(array{E})
             E.AddComponents(array{transform_component{Entity := E}, @@TUNNEL@@})

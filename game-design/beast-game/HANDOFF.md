@@ -440,3 +440,5 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
   lobby. All removed; test/maps/walls.py places 21 m invisible walls (hidden ward wall pieces) round every stop and the lobby.
 - New ground + indoor kit meshes had no player collision: UCX boxes added in Blender, reimported (test/maps/recollide.py).
 - Building turned off (IslandSettings AllowBuilding = None).
+
+- Round 2: train showroom (old test pieces in the ride row) deleted; ride tunnel 25 pieces; dirt ground under it; mantling/vaulting/hurdling off; ground_check.py found 0 floating props on 1076 map props.
