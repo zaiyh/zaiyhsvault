@@ -398,3 +398,8 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 - Hiding: you look out from INSIDE through a hide camera (6 fixed-point cameras HideCamera0-5, tag hide_camera_tag, placed by Saved/bt/hidecams.py; game moves one to the locker's top vent at 1.75 m or under the table at 16 cm, the tablecloth's front is lifted so you see out). Your body waits invisible + frozen 40 m above the spot. E gets you out (the Interact mapping is only added while hiding).
 - Imported SM_Locker / SM_Table (imp_train.py). build_game.py: errors 0. Cameras saved.
 - To check in play (logs): BT|HIDECAMS found=6, BT|HIDE in=.. camera=on parked=on, BT|QUIET ok/fail, BT|HIDE found, BT|GREED, heartbeat heard, stop 1 beast hidden until close.
+
+### 2026-12-17 night: lobby fixes from zaiyh's first 44.10 play
+- No START prompt: SM_Start was imported with an auto collision hull around the whole sign, enclosing the button device. Now CTF_UseComplexAsSimple (simple collision removed). Logs showed the 3 buttons were found and subscribed, and the doors work (BT|DOOR picked).
+- Blurry signs and trophy wall: textures had LODBias 1-2 (the trophy wall was showing at 1024 px). sharp.py sets LODBias 0 on every game texture; station and HUD art go in TEXTUREGROUP_UI, never streamed.
+- Stop maps visible from the lobby: station.py now uses solid walls instead of arched windows, plus a wall behind the tracks (Backdrop). 225 STN_ pieces placed and saved.
