@@ -20,8 +20,19 @@ def mat(name, key):
     nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(tex("nor", "Non-Color").outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
     return m
 
+COLL = []    # every box is also a UCX_ collision box: the render mesh alone gave no player collision in game (2026-12-17)
+def ucx(name, boxes):
+    objs = []
+    for k, (x0, y0, z0, x1, y1, z1) in enumerate(boxes):
+        me = bpy.data.meshes.new(f"UCX_{name}_{k:02d}"); bm = bmesh.new()
+        v = [bm.verts.new((x, y, z)) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+        for idx in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)): bm.faces.new([v[i] for i in idx])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(me.name, me); bpy.context.scene.collection.objects.link(o); objs.append(o)
+    return objs
 def box(bm, x0, y0, z0, x1, y1, z1, mi_side, mi_top=None, mi_bot=None):
     """Axis box; faces get world-scaled UVs (box projection) and a material index by side."""
+    COLL.append((x0, y0, z0, x1, y1, z1))
     uv = bm.loops.layers.uv.verify()
     v = [bm.verts.new((x, y, z)) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
     F = [((0, 1, 3, 2), "bot"), ((4, 6, 7, 5), "top"), ((0, 4, 5, 1), "y"), ((2, 3, 7, 6), "y"), ((0, 2, 6, 4), "x"), ((1, 5, 7, 3), "x")]
@@ -34,14 +45,15 @@ def box(bm, x0, y0, z0, x1, y1, z1, mi_side, mi_top=None, mi_bot=None):
             l[uv].uv = (c.x / rep, c.y / rep) if ax in ("top", "bot") else (c.y / rep, c.z / rep) if ax == "x" else (c.x / rep, c.z / rep)
 
 def piece(name, theme, build):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True); COLL.clear()
     me = bpy.data.meshes.new(name); bm = bmesh.new(); build(bm); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     for m in (mat(f"M_In_{theme}_Wall", f"{theme}_wall"), mat(f"M_In_{theme}_Floor", f"{theme}_floor"), mat("M_In_Ceiling", "ceiling")): me.materials.append(m)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
-    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+    cols = ucx(name, COLL)
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); [c.select_set(True) for c in cols]; bpy.context.view_layer.objects.active = o
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, name + ".fbx"), use_selection=True, apply_unit_scale=True, apply_scale_options="FBX_SCALE_UNITS", axis_forward="X", axis_up="Z",
                              bake_space_transform=True, object_types={"MESH"}, mesh_smooth_type="FACE", add_leaf_bones=False, path_mode="COPY", embed_textures=True)
-    print("KIT", name, len(me.polygons), flush=True)
+    print("KIT", name, len(me.polygons), "collision boxes", len(cols), flush=True)
 
 S = .01   # blender metres
 for th in ("mansion", "hospital", "ward"):

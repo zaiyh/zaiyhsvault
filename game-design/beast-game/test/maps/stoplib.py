@@ -90,7 +90,7 @@ class Stop:
     def finish(s):
         s.n -= len(s.probes)                                            # unused size probes are deleted, they are not part of the map
         for a in s.probes: t(LEVEL, "RemoveFromScene", {"actor": a})
-        s.probes = []; s.ground_all(); s.barrier(); old = [a for a in label_list(s.pre) if f"{s.pre}{s.run}_" not in a["label"]]
+        s.probes = []; s.ground_all(); old = [a for a in label_list(s.pre) if f"{s.pre}{s.run}_" not in a["label"]]
         for a in old: t(LEVEL, "RemoveFromScene", {"actor": ref(a["actorPath"])})
         P = []
         for what, L, need in (("seed", s.seeds, 20), ("bottle", s.bottles, 12)):

@@ -21,7 +21,12 @@ for kind in ("grass", "dirt", "snow", "asphalt", "concrete"):
     nt.links.new(tex("diff").outputs[0], b.inputs["Base Color"]); nt.links.new(tex("rough", "Non-Color").outputs[0], b.inputs["Roughness"])
     nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(tex("nor", "Non-Color").outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
     me.materials.append(m)
-    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+    cm = bpy.data.meshes.new(f"UCX_{me.name}_00"); cb = bmesh.new()           # a 1 m slab under the top: the player stands on this, not the render plane
+    v = [cb.verts.new((x, y, z)) for z in (-1.0, 0.0) for y in (Y0, Y1) for x in (X0, X1)]
+    for idx in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)): cb.faces.new([v[i] for i in idx])
+    bmesh.ops.recalc_face_normals(cb, faces=cb.faces); cb.to_mesh(cm); cb.free()
+    co = bpy.data.objects.new(cm.name, cm); bpy.context.scene.collection.objects.link(co)
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); co.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, o.name + ".fbx"), use_selection=True, apply_unit_scale=True, apply_scale_options="FBX_SCALE_UNITS", axis_forward="X", axis_up="Z",
                              bake_space_transform=True, object_types={"MESH"}, mesh_smooth_type="FACE", add_leaf_bones=False, path_mode="COPY", embed_textures=True)
     print("GROUND", kind, len(me.polygons), "faces", flush=True)

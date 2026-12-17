@@ -433,3 +433,10 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
   footsteps heard 12 m through walls; campers (25 s still) get visited; blackouts in long chases (stop_light_tag lights).
 - Not played yet. Watch in the log: BT|VIEW fpcams/flash/lights counts, BT|ORDER, BT|CAMP, BT|BLACKOUT.
 - Possible clash: left click throws a bottle and may also be the flashlight's button.
+
+## 2026-12-17 night: first playtest fixes
+- Validation failed: NeverStream on the 36 photo textures (UEFN requires streaming). Turned off.
+- Players stayed in the lobby: the stop Barrier devices measured 304 m wide (not ~100 m), overlapped every stop and the
+  lobby. All removed; test/maps/walls.py places 21 m invisible walls (hidden ward wall pieces) round every stop and the lobby.
+- New ground + indoor kit meshes had no player collision: UCX boxes added in Blender, reimported (test/maps/recollide.py).
+- Building turned off (IslandSettings AllowBuilding = None).
