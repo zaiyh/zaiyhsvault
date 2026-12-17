@@ -43,6 +43,10 @@ bt_runner := class:
     var CaughtInStop:logic = false
     var Stops:int = 0
     var AchAtStart:int = 0
+    # Hiding: index into the stop's Hides (-1 = not hiding); the keep-quiet prompt start (-1 = none) and the next one.
+    var HideAt:int = -1
+    var QuietFrom:float = -1.0
+    var QuietNext:float = 0.0
 
 # A seed or a bottle lying at a stop.
 bt_pickup := class<unique>:
@@ -84,6 +88,15 @@ train_test_device := class(creative_device):
     ReviveSeconds:float = 30.0
     ReviveCm:float = 300.0
     PickCm:float = 170.0
+    # --- Hiding (lockers and tables). Press E near one; while he is close, click inside the green to keep quiet.
+    HideCm:float = 230.0
+    QuietCm:float = 1600.0
+    # He remembers a noise from a hiding place this long; reaching it in time, he rips it open.
+    NoisyFor:float = 12.0
+    var QuietWindow:float = 1.5
+    var Hides:[]tuple(float, float, float, float, float) = array{}
+    var HideProps:[]entity = array{}
+    var NoisyAt:[int]float = map{}
     # --- Set by the mode (ApplyMode)
     var Mode:int = 0
     var StopsToWin:int = 3
@@ -172,6 +185,8 @@ train_test_device := class(creative_device):
         if (Keys := GetPlayerInput[P]):
             Keys.AddInputMapping(Character.RangedWeaponMapping)
             Keys.GetInputEvents(Character.WeaponPrimary).TriggerActivationEvent.Subscribe(OnThrow)
+            Keys.AddInputMapping(Character.InteractMapping)
+            Keys.GetInputEvents(Character.Interact).TriggerActivationEvent.Subscribe(OnInteract)
         else:
             Print("BT|FAIL no player input")
         spawn{ HookCharacter(P) }
@@ -330,6 +345,10 @@ train_test_device := class(creative_device):
         set Greed = 0
         set ChasedThisStop = false
         set Pickups = array{}
+        set Hides = S.Hides
+        set NoisyAt = map{}
+        for (H : Hides):
+            AddHideProp(Sim, H)
         Extra := Max(Players().Length - 1, 0)
         Need := SeedsNeeded + Extra
         for (I -> Q : Shuffle(S.Seeds)):
@@ -341,6 +360,8 @@ train_test_device := class(creative_device):
         for (I -> P : Players()):
             R := Runner(P)
             set R.Carry = 0
+            set R.HideAt = -1
+            set R.QuietFrom = -1.0
             set R.Held = R.SitsOut
             set R.CaughtInStop = false
             Place(P, if (R.SitsOut?) then AtStop(S, TrainForward, I * 90.0, 230.0) else AtStop(S, LandForward, -225.0 + I * 150.0, 120.0), 0.0)
@@ -363,6 +384,11 @@ train_test_device := class(creative_device):
         for (K : Pickups):
             K.Root.RemoveFromParent()
         set Pickups = array{}
+        for (P : Players(), R := Runner(P), R.HideAt >= 0):
+            LeaveHide(P, R)
+        for (E : HideProps):
+            E.RemoveFromParent()
+        set HideProps = array{}
         Music("suspense", false)
         Music("chase", false)
         for (P : Players()):
@@ -421,6 +447,7 @@ train_test_device := class(creative_device):
                 set Ticks += 1
                 PickUp(S, Need)
                 Heartbeat(G)
+                Quiet(Sim, S, G, Frenzy)
                 Full := if (SeedsIn >= Need) then true else false
                 # Out of time without the seeds: the train can't leave and he knows exactly where you are.
                 if (TimeLeft <= 0.0, not Full?, not Frenzy?):
@@ -505,7 +532,7 @@ train_test_device := class(creative_device):
         var SeenD:float = 1000000.0
         var Noise:?vector3 = false
         var NoiseD:float = HearCm
-        for (P : Players(), R := Runner(P), not R.Held?, Here := Spot[P]):
+        for (P : Players(), R := Runner(P), not R.Held?, R.HideAt < 0, Here := Spot[P]):
             D := Flat(Here, G.Pos)
             Inside := if (Aboard[P, S]) then true else false
             Loud := if (IsLoud[P, R], D < HearCm) then true else false
@@ -553,15 +580,15 @@ train_test_device := class(creative_device):
                 SetMood(beast_mood.Investigate, To)
             set Goal = To
         else if (Mood = beast_mood.Lured):
-            SetMood(beast_mood.Search, NearSpot(S, G.Pos, 700.0))
+            SetMood(beast_mood.Search, Prowl(S, G.Pos))
         else if (Mood = beast_mood.Investigate):
             if (Arrived? or Since > 9.0):
-                SetMood(beast_mood.Search, NearSpot(S, G.Pos, 700.0))
+                SetMood(beast_mood.Search, Prowl(S, G.Pos))
         else if (Mood = beast_mood.Search):
             if (Since > 8.0):
                 SetMood(beast_mood.Wander, NextSpot(S, G.Pos))
             else if (Arrived?):
-                set Goal = NearSpot(S, G.Pos, 700.0)
+                set Goal = Prowl(S, G.Pos)
         else if (Arrived? or Since > 14.0):
             SetMood(beast_mood.Wander, NextSpot(S, G.Pos))
             if (GetRandomInt(0, 1) = 0):
@@ -648,8 +675,12 @@ train_test_device := class(creative_device):
     # ------------------------------------------------------------------ caught
     Catch(Sim:entity, S:stop_data, G:walker_giant):void =
         if (Now() >= Graces):
-            Near := for (P : Players(), not Runner(P).Held?, Here := Spot[P], Flat(Here, G.Pos) <= CatchCm, not Aboard[P, S]) do P
-            if (P := Near[0], Here := Spot[P]):
+            Near := for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P], Flat(Here, G.Pos) <= CatchCm, not Aboard[P, S]) do P
+            if (P := Near[0]):
+                CatchPlayer(Sim, S, G, P)
+
+    CatchPlayer(Sim:entity, S:stop_data, G:walker_giant, P:player):void =
+        if (Here := Spot[P]):
                 R := Runner(P)
                 Print("BT|CAUGHT mood={MoodName()} speed={R.Speed}")
                 set R.CaughtInRun = true
@@ -795,10 +826,144 @@ train_test_device := class(creative_device):
             if (Every > 0.0, Now() - Last >= Every, set HeartAt[P] = Now()):
                 SfxFor("heart", P)
 
+    # ------------------------------------------------------------------ hiding
+    HidePos(I:int)<transacts>:vector3 = if (H := Hides[I]) then V(H(0), H(1), 0.0) else BeastAt + V(100000.0, 0.0, 0.0)
+
+    # Yaw that faces (DF, DL), with this engine's yaw direction (measured like the beast's).
+    FaceYaw(DF:float, DL:float)<transacts>:float =
+        Test := V(1.0, 0.0, 0.0) * MakeRotationFromYawPitchRollDegrees(90.0, 0.0, 0.0)
+        (if (Test.Left > 0.0) then 1.0 else -1.0) * ArcTan(DL, DF) * 180.0 / PiFloat
+
+    AddHideProp(Sim:entity, H:tuple(float, float, float, float, float)):void =
+        E := entity{}
+        Sim.AddEntities(array{E})
+        T := transform_component{Entity := E}
+        if (H(4) > 0.5):
+            E.AddComponents(array{T, cube{Entity := E}})
+        else:
+            E.AddComponents(array{T, cube{Entity := E}})
+        E.SetGlobalTransform(transform{Translation := V(H(0), H(1), 0.0), Rotation := MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0), Scale := V(1.0, 1.0, 1.0)})
+        set HideProps += array{E}
+
+    Taken(I:int)<transacts><decides>:void =
+        (for (P : Players(), Runner(P).HideAt = I) do P).Length > 0
+
+    # The closest free hiding place within reach.
+    NearHide(Here:vector3)<transacts><decides>:int =
+        var Best:int = -1
+        var BestD:float = HideCm
+        for (I -> H : Hides, not Taken[I]):
+            D := Flat(Here, V(H(0), H(1), 0.0))
+            if (D < BestD):
+                set Best = I
+                set BestD = D
+        Best >= 0
+        Best
+
+    OnInteract(Arg:tuple(player, logic)):void =
+        P := Arg(0)
+        R := Runner(P)
+        if (InStop?, not R.Held?):
+            if (R.HideAt >= 0):
+                LeaveHide(P, R)
+            else if (Here := Spot[P], I := NearHide[Here]):
+                EnterHide(P, R, I)
+
+    EnterHide(P:player, R:bt_runner, I:int):void =
+        if (H := Hides[I], C := P.GetFortCharacter[]):
+            set R.HideAt = I
+            set R.QuietFrom = -1.0
+            set R.QuietNext = Now() + GetRandomFloat(1.5, 3.0)
+            set R.DeafUntil = Now() + 1.0
+            set R.LastAt = false
+            set R.Speed = 0.0
+            Rot := MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0)
+            In := if (C.TeleportTo[V(H(0), H(1), 60.0), Rot]) then true else false
+            if (not In?, C.TeleportTo[V(H(0) + H(2) * 75.0, H(1) + H(3) * 75.0, 60.0), Rot]) {}
+            C.Hide()
+            Freeze(P, true)
+            Print("BT|HIDE in={I} kind={H(4)} inside={OnOff(In)}")
+            # He saw you get in: hiding does not work, he comes straight for it.
+            if (Mood = beast_mood.Chase, Who := Prey?, Who = P):
+                Print("BT|HIDE seen")
+                if (set NoisyAt[I] = Now()) {}
+                set Prey = false
+                SetMood(beast_mood.Investigate, V(H(0), H(1), 0.0))
+            spawn{ GetHud(P).ShowToast("HIDING\nWhen he is close, click inside the GREEN to stay quiet.\nPress E to get out.") }
+
+    LeaveHide(P:player, R:bt_runner):void =
+        if (H := Hides[R.HideAt], C := P.GetFortCharacter[]):
+            C.Show()
+            Freeze(P, false)
+            Place(P, V(H(0) + H(2) * 120.0, H(1) + H(3) * 120.0, 120.0), FaceYaw(H(2), H(3)))
+            Print("BT|HIDE out={R.HideAt}")
+        set R.HideAt = -1
+        set R.QuietFrom = -1.0
+        GetHud(P).SetQuiet(false, 0.0, false)
+
+    # Ten times a second for everyone hiding: the keep-quiet bar while he is close, and is he opening your hiding place?
+    Quiet(Sim:entity, S:stop_data, G:walker_giant, Frenzy:logic):void =
+        for (P : Players(), R := Runner(P), R.HideAt >= 0):
+            At := HidePos(R.HideAt)
+            Close := if (Flat(At, G.Pos) < QuietCm) then true else false
+            if (R.QuietFrom >= 0.0):
+                T := (Now() - R.QuietFrom) / QuietWindow
+                if (T >= 1.0):
+                    MadeNoise(P, R, "missed")
+                else:
+                    GetHud(P).SetQuiet(true, T, if (T >= 1.0 - BTQuietGreen) then true else false)
+            else if (Close?, Now() >= R.QuietNext):
+                set R.QuietFrom = Now()
+                GetHud(P).SetQuiet(true, 0.0, false)
+            if (Frenzy?, set NoisyAt[R.HideAt] = Now()) {}
+            if (Heard := NoisyAt[R.HideAt], Now() - Heard < NoisyFor, Flat(At, G.Pos) < CatchCm + 80.0, Now() >= Graces):
+                Print("BT|HIDE found")
+                LeaveHide(P, R)
+                CatchPlayer(Sim, S, G, P)
+
+    QuietClick(P:player, R:bt_runner):void =
+        if (R.QuietFrom >= 0.0):
+            T := (Now() - R.QuietFrom) / QuietWindow
+            if (T >= 1.0 - BTQuietGreen):
+                set R.QuietFrom = -1.0
+                set R.QuietNext = Now() + GetRandomFloat(2.5, 4.5)
+                GetHud(P).SetQuiet(false, 0.0, false)
+                Print("BT|QUIET ok")
+            else:
+                MadeNoise(P, R, "early")
+
+    # A rattle from your hiding place: he goes to look, and if he gets there in time he finds you.
+    MadeNoise(P:player, R:bt_runner, Why:string):void =
+        set R.QuietFrom = -1.0
+        set R.QuietNext = Now() + GetRandomFloat(2.5, 4.5)
+        GetHud(P).SetQuiet(false, 0.0, false)
+        At := HidePos(R.HideAt)
+        if (set NoisyAt[R.HideAt] = Now()) {}
+        Sfx("step", At)
+        Print("BT|QUIET fail={Why}")
+        spawn{ GetHud(P).ShowToast("You made a noise!") }
+        if (InStop?, Flat(At, BeastAt) < HearCm):
+            set Prey = false
+            if (Mood <> beast_mood.Investigate):
+                Sfx("growl", BeastAt)
+            SetMood(beast_mood.Investigate, At)
+
+    # Searching: one time in three he checks a nearby hiding place, otherwise a spot around him.
+    Prowl(S:stop_data, From:vector3)<transacts>:vector3 =
+        var Pick:vector3 = NearSpot(S, From, 700.0)
+        if (GetRandomInt(0, 2) = 0):
+            var Best:float = 1600.0
+            for (I -> H : Hides, D := Flat(From, V(H(0), H(1), 0.0)), D < Best, D > 300.0):
+                set Best = D
+                set Pick = V(H(0) + H(2) * 160.0, H(1) + H(3) * 160.0, 0.0)
+        Pick
+
     OnThrow(Arg:tuple(player, logic)):void =
         P := Arg(0)
         R := Runner(P)
-        if (InStop?, not R.Held?, R.Bottles > 0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
+        if (R.HideAt >= 0):
+            QuietClick(P, R)
+        else if (InStop?, not R.Held?, R.Bottles > 0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
             set R.Bottles -= 1
             Print("BT|THROW left={R.Bottles}")
             Look := ViewDirection(C)
@@ -848,8 +1013,12 @@ train_test_device := class(creative_device):
             Loud := if (IsLoud[P, R]) then true else false
             H.SetNoise(if (Loud?) then 1.0 else R.Speed / 900.0, Loud)
             Hunted := if (Mood = beast_mood.Chase, Who := Prey?, Who = P) then true else false
+            H.SetHint(if (R.Held?) then "" else if (R.HideAt >= 0) then "E: GET OUT" else if (Here := Spot[P], NearHide[Here]) then "E: HIDE" else "")
             if (R.Held?):
                 H.SetEye(0, "")
+            else if (R.HideAt >= 0):
+                Close := if (Flat(BeastAt, HidePos(R.HideAt)) < QuietCm) then true else false
+                if (Close?) then H.SetEye(1, "He is close... stay quiet") else H.SetEye(0, "")
             else if (Frenzy? or Hunted?):
                 H.SetEye(2, "RUN!  HE SEES YOU!")
             else if (Heard[P]?):
@@ -922,6 +1091,7 @@ train_test_device := class(creative_device):
             set SoloLives = 1
             set SeedsNeeded = 5
             set StartBottles = 0
+            set QuietWindow = 0.9
         else if (Mode = 2):
             set StopsToWin = 6
             set StopSeconds = 75.0
@@ -931,6 +1101,7 @@ train_test_device := class(creative_device):
             set SoloLives = 2
             set SeedsNeeded = 4
             set StartBottles = 1
+            set QuietWindow = 1.2
         else:
             set StopsToWin = 3
             set StopSeconds = 90.0
@@ -940,6 +1111,7 @@ train_test_device := class(creative_device):
             set SoloLives = 2
             set SeedsNeeded = 3
             set StartBottles = 2
+            set QuietWindow = 1.5
         Print("BT|MODE picked={Mode} stops={StopsToWin} walk={WalkCm} chase={ChaseCm} lives={SoloLives} seconds={StopSeconds} seeds={SeedsNeeded} bottles={StartBottles}")
 
     ModeName(M:int)<computes>:string = if (M = 3) then "HARD" else if (M = 2) then "MEDIUM" else "EASY"

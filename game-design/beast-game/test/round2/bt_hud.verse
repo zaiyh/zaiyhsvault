@@ -45,6 +45,9 @@ GetProfile<internal>(P:player)<transacts>:bt_profile =
 HasAch<internal>(Pr:bt_profile, Id:string)<transacts><decides>:void =
     for (U : Pr.Unlocked, U = Id) {}.Length > 0
 
+# Keep-quiet bar: the last part of the bar is green; click while the fill is in it.
+BTQuietGreen<internal>:float = 0.35
+
 bt_hud := class:
     Lobby:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 18.0}
     LobbyBack:color_block = color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.65, DefaultDesiredSize := vector2{X := 560.0, Y := 440.0}}
@@ -70,6 +73,11 @@ bt_hud := class:
     Title:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 72.0, DefaultJustification := text_justification.Center}
     Sub:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 26.0, DefaultJustification := text_justification.Center}
     Scare:texture_block = texture_block{DefaultImage := HudArt.T_Scare_1, DefaultDesiredSize := vector2{X := 1920.0, Y := 1080.0}}
+    Hint:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 26.0, DefaultJustification := text_justification.Center}
+    QuietText:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 30.0, DefaultJustification := text_justification.Center}
+    QuietBack:color_block = color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.75, DefaultDesiredSize := vector2{X := 420.0, Y := 34.0}}
+    QuietGreen:color_block = color_block{DefaultColor := NamedColors.LimeGreen, DefaultOpacity := 0.45, DefaultDesiredSize := vector2{X := 420.0 * BTQuietGreen, Y := 34.0}}
+    QuietFill:color_block = color_block{DefaultColor := NamedColors.Gold, DefaultOpacity := 0.95, DefaultDesiredSize := vector2{X := 2.0, Y := 24.0}}
     var ToastId:int = 0
     var EyeNow:int = -1
 
@@ -102,10 +110,12 @@ bt_hud := class:
                 Pin(EarIcon, 0.5, 1.0, -132.0, -70.0, 1.0, 0.5), Pin(NoiseBack, 0.5, 1.0, -124.0, -70.0, 0.0, 0.5), Pin(NoiseFill, 0.5, 1.0, -120.0, -70.0, 0.0, 0.5),
                 Pin(Eye, 0.5, 0.22, 0.0, 0.0, 0.5, 0.0), Pin(Warn, 0.5, 0.22, 0.0, 88.0, 0.5, 0.0), Pin(Toast, 0.5, 0.72, 0.0, 0.0, 0.5, 0.0),
                 Fill(BarTop, 0.0, 0.12), Fill(BarBottom, 0.88, 1.0), Pin(Caption, 0.5, 0.94, 0.0, 0.0, 0.5, 0.5),
+                Pin(Hint, 0.5, 0.80, 0.0, 0.0, 0.5, 0.5),
+                Pin(QuietText, 0.5, 0.6, 0.0, -48.0, 0.5, 0.5), Pin(QuietBack, 0.5, 0.6, -210.0, 0.0, 0.0, 0.5), Pin(QuietGreen, 0.5, 0.6, 210.0, 0.0, 1.0, 0.5), Pin(QuietFill, 0.5, 0.6, -205.0, 0.0, 0.0, 0.5),
                 Fill(Shade, 0.0, 1.0), Pin(Title, 0.5, 0.3, 0.0, 0.0, 0.5, 0.5), Pin(Sub, 0.5, 0.42, 0.0, 0.0, 0.5, 0.0), Fill(Scare, 0.0, 1.0)}
         if (UI := GetPlayerUI[P]):
             UI.AddWidget(Root, player_ui_slot{ZOrder := 5})
-        for (W : array{Shade, Title, Sub, Warn, Toast, Lobby, LobbyBack, Eye, BarTop, BarBottom, Caption, Scare}):
+        for (W : array{Shade, Title, Sub, Warn, Toast, Lobby, LobbyBack, Eye, BarTop, BarBottom, Caption, Scare, Hint, QuietText, QuietBack, QuietGreen, QuietFill}):
             Show(W, false)
         ShowGame(false)
 
@@ -165,6 +175,19 @@ bt_hud := class:
             Warn.SetText(BTMsg(Text))
             Show(Eye, if (Level > 0) then true else false)
             Show(Warn, if (Level > 0) then true else false)
+
+    # A line near the bottom: "E: HIDE". Empty hides it.
+    SetHint(Text:string):void =
+        Hint.SetText(BTMsg(Text))
+        Show(Hint, if (Text.Length > 0) then true else false)
+
+    # The keep-quiet bar. Amount 0..1 of the time gone; InGreen = click now.
+    SetQuiet(On:logic, Amount:float, InGreen:logic):void =
+        for (W : array{QuietText, QuietBack, QuietGreen, QuietFill}):
+            Show(W, On)
+        QuietFill.SetDesiredSize(vector2{X := 2.0 + 408.0 * Clamp(Amount, 0.0, 1.0), Y := 24.0})
+        QuietFill.SetColor(if (InGreen?) then NamedColors.LimeGreen else NamedColors.Gold)
+        QuietText.SetText(BTMsg(if (InGreen?) then "CLICK NOW!" else "HOLD YOUR BREATH...  click in the green"))
 
     ShowToast(Text:string)<suspends>:void =
         set ToastId += 1

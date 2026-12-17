@@ -384,3 +384,11 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
   - Shown(G): stop 1 the beast is parked 60 m underground unless a player is within 9 m; stop 2 within 22 m or chasing; stop 3+ always.
   - Greed: seeds past Need -> GreedBonus: +1 bottle per 2 extra (max 3) to the bringer, whistle + growl, beast pace x(1 + 0.07 per extra), max x1.35.
 - Next: open the project, `python build_game.py` (must be 0 errors), save, Launch Session, playtest. Backups: game.verse.in.bak, walker_giant.verse.bak.
+
+### 2026-12-17: lockers + tables to hide in (written, NOT compiled; editor still on its start screen)
+- Models: blender/train_mesh.py `locker()` / `table()` -> out_train/SM_Locker.fbx, SM_Table.fbx (preview out_train/r_hide.png).
+- Spots: Saved/bt/gen_stops.py picks 6 per stop (Hospital 4) into bt_stops.verse `Hides` (F, L, door dir F, L, kind).
+- Code: game.verse.in (EnterHide/LeaveHide/Quiet/QuietClick/MadeNoise/Prowl, CatchPlayer split out of Catch), bt_hud.verse (SetHint, SetQuiet, BTQuietGreen).
+- When the project is open: `python imp_train.py SM_Locker SM_Table`, then `python build_game.py` TWICE (the first build refreshes the digest so the meshes replace the cube stand-ins), must be 0 errors.
+- Test in play: does E (Interact mapping) fire, does the BT|HIDE log say inside=on (teleport into the mesh) or off (stands invisible in front), does the rattle sound ("step" for now) read as a rattle.
+- Backups: Saved/bt/*.bak, *.bak2.

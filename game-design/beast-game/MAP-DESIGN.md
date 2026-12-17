@@ -35,3 +35,33 @@ Dead = share of the map more than 7 m from anything taller than 2.5 m (nowhere t
 5. **Camp No-Sleep is too covered (63%).** It may be a maze where he gets stuck. Open one lane through the middle.
 6. **Safe start.** No seed within 8 m of where you land; the first 4 s grace already exist.
 7. **Light paths.** A few lamps along the main routes; dark corners hold seeds (risk).
+
+## Hiding, measured (2026-12-17)
+Before: no hiding places at all; the only "hiding" was crouching behind tall cover (dead-zone column above).
+After (gen_stops.py picks them: back against tall cover, door facing out, spread out, never within 9 m of the landing):
+
+| Map | spots | lockers | tables | map within 8 m of a hiding place | median seed -> hiding place |
+|---|---|---|---|---|---|
+| Foggy Farm | 6 | 3 | 3 | 67% | 7 m |
+| Last Gas | 6 | 3 | 3 | 59% | 6 m |
+| Camp No-Sleep | 6 | 2 | 4 | 57% | 9 m |
+| Main Street | 6 | 3 | 3 | 61% | 7 m |
+| Frozen Yard | 6 | 3 | 3 | 60% | 6 m |
+| The Old Mine | 6 | 6 | 0 | 51% | 9 m |
+| Graveyard | 6 | 3 | 3 | 54% | 7 m |
+| Scrapyard | 6 | 6 | 0 | 56% | 5 m |
+| Dead Carnival | 6 | 3 | 3 | 59% | 6 m |
+| **The Hospital** | **4** | 3 | 1 | **36%** | **12 m** |
+| The Mansion | 6 | 3 | 3 | 58% | 8 m |
+| His Nest | 6 | 3 | 3 | 60% | 6 m |
+
+The Hospital gets too few because it has almost no tall cover; fixing its dead zones (change #1 above) fixes this too.
+
+## How hiding plays
+- E near a locker or table: you get in (invisible, can't move, he can't see or hear you). E again: out.
+- While he is within 16 m a bar fills; click inside the green last 35% to stay quiet. Too early or too late = a rattle.
+  Bar time: Easy 1.5 s, Medium 1.2 s, Hard 0.9 s.
+- A rattle sends him to your hiding place; if he gets there within 12 s he rips it open and you're caught.
+- If he was chasing you and saw you get in, hiding fails: he goes straight to it.
+- Searching, one time in three he walks up to a nearby hiding place and peers at it. If you keep quiet he walks on.
+- If the train leaves while you hide, you missed it.

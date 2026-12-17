@@ -366,7 +366,38 @@ def bottle():
     n=8; b.surf([[(.0975*math.cos(a),.0975*math.sin(a),z) for z in (.06,.205)] for a in [math.radians(-62+124*k/n) for k in range(n+1)]],[k/n for k in range(n+1)],[0,1],"label",True)
     with b.at(T(0,0,.335)): b.lathe([(.034,-.012),(.046,0),(.034,.012)],"cork",12)
     b.tube([(.04,.01,.335),(.062,.02,.30),(.066,.015,.27)],.006,"cork",4); return b.finish("SM_Bottle")
-ALL=dict(car=car,engine=engine,tunnel=tunnel,track=track,seed=seed,sack=sack,hopper=hopper,bottle=bottle); LIM=dict(car=60000,engine=60000,tunnel=15000,track=15000)
+def locker():                                              # hiding place: dented steel wardrobe, door faces +X, 1.0 w x .7 d x 2.05 m
+    b=B("Train"); W,D,H=.5,.35,2.05
+    b.box(-D,D,-W,W,.08,H,"green_plate",b=.02,faces="xyYzZ"); b.box(-D-.01,D-.02,-W-.01,W+.01,H,H+.04,"black_plate",b=.01)
+    for y in (-W+.05,W-.05):
+        for x in (-D+.05,D-.05): b.box(x-.04,x+.04,y-.04,y+.04,0,.08,"iron")
+    for s_,y0,y1 in ((0,-W+.02,-.01),(1,.01,W-.02)):           # two doors, the left one hangs a little open
+        with b.at(T(D,y0 if s_ else y0,0),R(-7 if s_==0 else 0,"Z")):
+            b.box(0,.03,0,y1-y0,.12,H-.04,"green",b=.008,alt={"x":"black_plate"})
+            for k in range(6): z=H-.30-.06*k; b.box(.03,.045,.06,y1-y0-.06,z,z+.025,"black_plate")       # vent slats you peek through
+            for k in range(6): z=.30+.06*k; b.box(.03,.045,.06,y1-y0-.06,z,z+.025,"black_plate")
+            yh=.04 if s_ else y1-y0-.04; b.box(.03,.07,yh-.015,yh+.015,1.0,1.18,"steel",b=.006)
+            b.box(.03,.04,.08,y1-y0-.08,1.32,1.46,"plate3" if s_ else "plate2",fit="X",b=.004)
+    b.rivets((D+.01,-W+.03,.15),(D+.01,-W+.03,H-.1),.25,(1,0,0),"steel",.012)
+    b.gash((D+.04,.25,1.7),(.0,.5,-.8),(1,0,0),.7,4,.10,.03)
+    with b.at(T(-.05,.1,H+.04)): case(b,.5,.32,.22)
+    return b.finish("SM_Locker")
+def table():                                               # hiding place: long table, cloth hangs almost to the floor, faces +X, 1.0 d x 1.7 w x .8 m
+    b=B("Train"); D,W,H=.5,.85,.80
+    for x in (-D+.08,D-.08):
+        for y in (-W+.1,W-.1): b.cyl((x,y,0),(x,y,H-.05),.045,"varnish",n=10)
+    b.box(-D,D,-W,W,H-.05,H,"wood",b=.012)
+    n=10; drop=lambda t,k: .72-.05*abs(math.sin(t*7+k))           # hem height above the floor = .08 .. .13
+    for k,(p0,p1,o) in enumerate((((D+.02,-W-.02),(D+.02,W+.02),(1,0)),((D+.02,W+.02),(-D-.02,W+.02),(0,1)),((-D-.02,W+.02),(-D-.02,-W-.02),(-1,0)),((-D-.02,-W-.02),(D+.02,-W-.02),(0,-1)))):
+        P=[[(p0[0]+(p1[0]-p0[0])*i/n+o[0]*.025*math.sin(i*2.1+k)*(z>0), p0[1]+(p1[1]-p0[1])*i/n+o[1]*.025*math.sin(i*2.1+k)*(z>0), H-drop(i/n,k)*z) for z in (0,.5,1)] for i in range(n+1)]
+        b.surf(P,[i/n*3 for i in range(n+1)],[0,.5,1],"curtain",True)
+    b.box(-D-.02,D+.02,-W-.02,W+.02,H,H+.01,"curtain",faces="Z")
+    with b.at(T(.1,-.45,H+.01)): lantern(b,.9)
+    with b.at(T(-.15,.35,H+.01),R(80,"Z")): b.lathe([(0,0),(.12,.0),(.14,.02),(.13,.025),(0,.015)],"boneplain",16)
+    with b.at(T(.2,.3,H+.01),R(-90,"X"),R(30,"Z")): b.lathe([(0,.02),(.06,.0),(.085,.006),(.095,.03),(.095,.22),(.085,.26),(.045,.31),(.034,.35),(.034,.395),(0,.4)],"bottle",16,tu=1,tv=1)
+    b.gash((D+.03,-.3,.45),(0,.6,-.6),(1,0,0),.3,3,.06,.018)
+    return b.finish("SM_Table")
+ALL=dict(car=car,engine=engine,tunnel=tunnel,track=track,seed=seed,sack=sack,hopper=hopper,bottle=bottle,locker=locker,table=table); LIM=dict(car=60000,engine=60000,tunnel=15000,track=15000)
 pick=REN.split(":")[1].split(",") if REN and ":" in REN else list(ALL); O={k:ALL[k]() for k in pick}
 for k,o in O.items():
     if len(o.data.loop_triangles)>LIM.get(k,4000): print("TOO MANY TRIANGLES",k,len(o.data.loop_triangles))
@@ -398,4 +429,5 @@ if REN:                                                    # night preview
     shot("eng_front",n,c,(11.0,3.0,2.4),(4.5,0,2.1),30,ew); shot("eng_side",n,c,(2.5,12.5,3.2),(-.2,0,1.9),24,ew); shot("eng_cab",n,c,(-2.6,.5,3.2),(.2,-.2,2.3),18,ew)
     tw=[("POINT",(-1.7,-3.3,4.3),260,(1,.35,.12),.15),("POINT",(4,0,5),300,(.7,.8,1),.5),("POINT",(-4,1,3),200,(1,.8,.6),.5)]; c={"tunnel":Z,"track":Z}; n=["tunnel"]
     shot("tunnel",n,c,(-5.0,-1.2,1.8),(4,1.0,2.9),17,tw); shot("tunnel2",n,c,(4.6,1.6,1.8),(-3,-2.5,2.4),17,tw)
+    shot("hide",["locker","table"],{"locker":(0,-.9,0),"table":(.2,1.1,0)},(4.2,-.6,1.7),(0,.1,.9),30,[sun,("AREA",(3,2,3),120,(1,.85,.7),2,(-.3,.9,0)),("AREA",(3,-3,2),60,(.6,.75,1),2,(-.3,-.9,0))])
     go.location.z=.45; shot("props",["seed","sack","hopper","bottle"],{"seed":(0,-.75,0),"sack":(-.3,0,0),"hopper":(-.6,1.1,0),"bottle":(.15,-.35,0)},(2.6,-.2,1.25),(-.3,.15,.5),32,[sun,("AREA",(3,2,3),60,(1,.85,.7),2,(-.3,.9,0))])
