@@ -359,3 +359,13 @@ He tests when he's back and says what to fix. No approval needed between rounds.
   - Editor renders of some maps (gas_station, scrapyard, mine, snow_yard, hospital) show big plank-like shapes and "ceilings" that nothing in the map explains and traces don't hit. Best guess: stale World Partition HLOD proxies from earlier builds. If they show in game, rebuild HLODs (Build > World Partition HLODs) or tell me.
   - Deleted old map actors: SaveActor can't save a deletion. Press Save All (Ctrl+Shift+S) in UEFN once so they don't come back.
   - Maps are greybox-plus quality from Fortnite pieces: lived-in props, but no interiors except barn/cabins. Main street, cemetery and mansion are the most detailed.
+- Test list for zaiyh (after Launch Session):
+  1. START button starts the game (no auto start).
+  2. Starting bottles: Easy 2, Medium 1, Hard 0.
+  3. Seeds: walk over to pick up, hopper by the car door takes them; train leaves early when all aboard with enough seeds.
+  4. Bottle throw (fire button) shatters and lures the beast for ~7 s.
+  5. Jump scare when caught and when you miss the train.
+  6. Ride cutscene: tunnel, beast chasing, camera looking back.
+  7. Sounds and music: suspense, chase music when spotted, back to suspense; beast footsteps and growls.
+  8. HUD: countdown, seeds, bottles.
+  9. Maps: each stop looks right in game (no giant planks or floating ceilings), you can't walk out, train door is clear.
