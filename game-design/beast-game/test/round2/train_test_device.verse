@@ -21,6 +21,7 @@ var BTSeeds<internal>:weak_map(player, int) = map{}
 # Tags put on devices in the level, so the code finds them without hand-made links.
 start_button_tag := class(tag){}
 ride_camera_tag := class(tag){}
+hide_camera_tag := class(tag){}
 
 # What the beast is doing.
 beast_mood := enum{Wander, Investigate, Chase, Search, Lured}
@@ -47,12 +48,24 @@ bt_runner := class:
     var HideAt:int = -1
     var QuietFrom:float = -1.0
     var QuietNext:float = 0.0
+    var HidSince:float = 0.0
 
 # A seed or a bottle lying at a stop.
 bt_pickup := class<unique>:
     Root:entity
     Spot:vector3
     IsSeed:logic
+
+# Fortnite's own interact prompt (E) on a seed or bottle, and on a locker or table.
+bt_pickup_use := class:
+    Dev:train_test_device
+    K:bt_pickup
+    OnUse(A:agent):void = Dev.TakePickup(K, A)
+
+bt_hide_use := class:
+    Dev:train_test_device
+    I:int
+    OnUse(A:agent):void = Dev.UseHide(I, A)
 
 train_test_device := class(creative_device):
 
@@ -88,8 +101,12 @@ train_test_device := class(creative_device):
     ReviveSeconds:float = 30.0
     ReviveCm:float = 300.0
     PickCm:float = 170.0
-    # --- Hiding (lockers and tables). Press E near one; while he is close, click inside the green to keep quiet.
-    HideCm:float = 230.0
+    # --- Hiding (lockers and tables). Press E at one: you are inside (view from a camera in it); while he is close, click inside the green.
+    # Your body waits invisible and frozen this high above the hiding place.
+    ParkUp:float = 4000.0
+    var HideCams:[]gameplay_camera_fixed_point_device = array{}
+    # Which hide camera each player is looking through (index into HideCams, -1 = none).
+    var CamOf:[player]int = map{}
     QuietCm:float = 1600.0
     # He remembers a noise from a hiding place this long; reaching it in time, he rips it open.
     NoisyFor:float = 12.0
@@ -168,6 +185,8 @@ train_test_device := class(creative_device):
                 AddPlayer(P)
             GetPlayspace().PlayerAddedEvent().Subscribe(AddPlayer)
             SetUpSound()
+            set HideCams = for (O : GetCreativeObjectsWithTag(hide_camera_tag{}), C := gameplay_camera_fixed_point_device[O]) do C
+            Print("BT|HIDECAMS found={HideCams.Length}")
             ListenStart()
             BuildTunnel(Sim)
             loop:
@@ -185,7 +204,6 @@ train_test_device := class(creative_device):
         if (Keys := GetPlayerInput[P]):
             Keys.AddInputMapping(Character.RangedWeaponMapping)
             Keys.GetInputEvents(Character.WeaponPrimary).TriggerActivationEvent.Subscribe(OnThrow)
-            Keys.AddInputMapping(Character.InteractMapping)
             Keys.GetInputEvents(Character.Interact).TriggerActivationEvent.Subscribe(OnInteract)
         else:
             Print("BT|FAIL no player input")
@@ -747,7 +765,7 @@ train_test_device := class(creative_device):
                 Print("BT|REVIVE none")
                 spawn{ GetHud(P).ShowToast("Nobody came. You are back at the next stop") }
                 break
-            Savers := for (Q : Players(), Q <> P, not Runner(Q).Held?, There := Spot[Q], Flat(There, Where) < ReviveCm) do Q
+            Savers := for (Q : Players(), Q <> P, not Runner(Q).Held?, Runner(Q).HideAt < 0, There := Spot[Q], Flat(There, Where) < ReviveCm) do Q
             if (Friend := Savers[0]):
                 Freeze(P, false)
                 set R.Held = false
@@ -762,29 +780,36 @@ train_test_device := class(creative_device):
         E := entity{}
         Sim.AddEntities(array{E})
         T := transform_component{Entity := E}
+        Use := basic_interactable_component{Entity := E, CanInteractMessage := BTMsg(if (IsSeed?) then "Pick up seed" else "Pick up bottle")}
         if (IsSeed?):
-            E.AddComponents(array{T, Train.SM_Seed{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Seed{Entity := E}, Use})
         else:
-            E.AddComponents(array{T, Train.SM_Bottle{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Bottle{Entity := E}, Use})
         E.SetGlobalTransform(transform{Translation := Where + V(0.0, 0.0, if (IsSeed?) then 35.0 else 3.0), Rotation := MakeRotationFromYawPitchRollDegrees(GetRandomFloat(0.0, 360.0), 0.0, 0.0), Scale := V(1.0, 1.0, 1.0)})
-        set Pickups += array{bt_pickup{Root := E, Spot := Where, IsSeed := IsSeed}}
+        K := bt_pickup{Root := E, Spot := Where, IsSeed := IsSeed}
+        set Pickups += array{K}
+        Use.SucceededEvent.Subscribe(bt_pickup_use{Dev := Self, K := K}.OnUse)
 
-    # Walk over a seed or bottle to take it, walk up to the hopper by the train door to put your seeds in.
+    # Press E at a seed or bottle to take it.
+    TakePickup(K:bt_pickup, A:agent):void =
+        if (P := player[A], InStop?, R := Runner(P), not R.Held?, R.HideAt < 0, (for (O : Pickups, O = K) do O).Length > 0):
+            if (K.IsSeed? or R.Bottles < 3):
+                set Pickups = for (Other : Pickups, Other <> K) do Other
+                K.Root.RemoveFromParent()
+                SfxFor("pick", P)
+                if (K.IsSeed?):
+                    set R.Carry += 1
+                else:
+                    set R.Bottles += 1
+                    spawn{ GetHud(P).ShowToast("BOTTLE!  Press fire to throw it. He runs to the noise.") }
+            else:
+                spawn{ GetHud(P).ShowToast("You can only carry 3 bottles") }
+
+    # Walk up to the hopper by the train door to put your seeds in.
     PickUp(S:stop_data, Need:int):void =
         Hopper := AtStop(S, HopperForward, HopperLeft, 0.0)
-        for (P : Players(), not Runner(P).Held?, Here := Spot[P]):
+        for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P]):
             R := Runner(P)
-            Close := for (K : Pickups, Flat(K.Spot, Here) < PickCm) do K
-            for (K : Close):
-                if (K.IsSeed? or R.Bottles < 3):
-                    set Pickups = for (Other : Pickups, Other <> K) do Other
-                    K.Root.RemoveFromParent()
-                    SfxFor("pick", P)
-                    if (K.IsSeed?):
-                        set R.Carry += 1
-                    else:
-                        set R.Bottles += 1
-                        spawn{ GetHud(P).ShowToast("BOTTLE!  Press fire to throw it. He runs to the noise.") }
             if (R.Carry > 0, Flat(Here, Hopper) < 330.0):
                 WasFull := if (SeedsIn >= Need) then true else false
                 Over := Max(SeedsIn + R.Carry - Max(SeedsIn, Need), 0)
@@ -822,8 +847,8 @@ train_test_device := class(creative_device):
         for (P : Players(), not Runner(P).Held?, Here := Spot[P]):
             D := Flat(Here, G.Pos)
             Every := if (D < 800.0) then 2.0 else if (D < 1600.0) then 4.0 else if (D < 2800.0) then 8.0 else 0.0
-            Last := HeartAt[P] or -100.0
-            if (Every > 0.0, Now() - Last >= Every, set HeartAt[P] = Now()):
+            Beat := HeartAt[P] or -100.0
+            if (Every > 0.0, Now() - Beat >= Every, set HeartAt[P] = Now()):
                 SfxFor("heart", P)
 
     # ------------------------------------------------------------------ hiding
@@ -838,35 +863,30 @@ train_test_device := class(creative_device):
         E := entity{}
         Sim.AddEntities(array{E})
         T := transform_component{Entity := E}
+        Use := basic_interactable_component{Entity := E, CanInteractMessage := BTMsg(if (H(4) > 0.5) then "Hide under the table" else "Hide in the locker")}
         if (H(4) > 0.5):
-            E.AddComponents(array{T, cube{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Table{Entity := E}, Use})
         else:
-            E.AddComponents(array{T, cube{Entity := E}})
+            E.AddComponents(array{T, Train.SM_Locker{Entity := E}, Use})
         E.SetGlobalTransform(transform{Translation := V(H(0), H(1), 0.0), Rotation := MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0), Scale := V(1.0, 1.0, 1.0)})
+        Use.SucceededEvent.Subscribe(bt_hide_use{Dev := Self, I := HideProps.Length}.OnUse)
         set HideProps += array{E}
 
     Taken(I:int)<transacts><decides>:void =
         (for (P : Players(), Runner(P).HideAt = I) do P).Length > 0
 
-    # The closest free hiding place within reach.
-    NearHide(Here:vector3)<transacts><decides>:int =
-        var Best:int = -1
-        var BestD:float = HideCm
-        for (I -> H : Hides, not Taken[I]):
-            D := Flat(Here, V(H(0), H(1), 0.0))
-            if (D < BestD):
-                set Best = I
-                set BestD = D
-        Best >= 0
-        Best
-
+    # E while hiding = get out (the E mapping is only on while you hide).
     OnInteract(Arg:tuple(player, logic)):void =
         P := Arg(0)
         R := Runner(P)
-        if (InStop?, not R.Held?):
-            if (R.HideAt >= 0):
-                LeaveHide(P, R)
-            else if (Here := Spot[P], I := NearHide[Here]):
+        if (R.HideAt >= 0, Now() - R.HidSince > 0.5):
+            LeaveHide(P, R)
+
+    UseHide(I:int, A:agent):void =
+        if (P := player[A], InStop?, R := Runner(P), not R.Held?, R.HideAt < 0):
+            if (Taken[I]):
+                spawn{ GetHud(P).ShowToast("Someone is already hiding there") }
+            else:
                 EnterHide(P, R, I)
 
     EnterHide(P:player, R:bt_runner, I:int):void =
@@ -877,12 +897,20 @@ train_test_device := class(creative_device):
             set R.DeafUntil = Now() + 1.0
             set R.LastAt = false
             set R.Speed = 0.0
-            Rot := MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0)
-            In := if (C.TeleportTo[V(H(0), H(1), 60.0), Rot]) then true else false
-            if (not In?, C.TeleportTo[V(H(0) + H(2) * 75.0, H(1) + H(3) * 75.0, 60.0), Rot]) {}
+            set R.HidSince = Now()
+            # You look out from inside: through the top vent of the locker, or under the lifted front of the tablecloth.
+            Eye := if (H(4) > 0.5) then V(H(0), H(1), 16.0) else V(H(0) - H(3) * 24.0 + H(2) * 24.0, H(1) + H(2) * 24.0 + H(3) * 24.0, 175.0)
+            var Cam:logic = false
+            if (K := (for (J -> Q : HideCams, not CamUsed[J]) do J)[0], Free := HideCams[K], set CamOf[P] = K):
+                MoveCamera(Free, Eye.Forward, Eye.Left, Eye.Up, H(2), H(3))
+                Free.AddTo(P)
+                set Cam = true
+            Parked := if (C.TeleportTo[V(H(0), H(1), ParkUp), MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0)]) then true else false
             C.Hide()
-            Freeze(P, true)
-            Print("BT|HIDE in={I} kind={H(4)} inside={OnOff(In)}")
+            C.PutInStasis(stasis_args{AllowTurning := false, AllowFalling := false, AllowEmotes := false})
+            if (Keys := GetPlayerInput[P]):
+                Keys.AddInputMapping(Character.InteractMapping)
+            Print("BT|HIDE in={I} kind={H(4)} camera={OnOff(Cam)} parked={OnOff(Parked)}")
             # He saw you get in: hiding does not work, he comes straight for it.
             if (Mood = beast_mood.Chase, Who := Prey?, Who = P):
                 Print("BT|HIDE seen")
@@ -891,10 +919,18 @@ train_test_device := class(creative_device):
                 SetMood(beast_mood.Investigate, V(H(0), H(1), 0.0))
             spawn{ GetHud(P).ShowToast("HIDING\nWhen he is close, click inside the GREEN to stay quiet.\nPress E to get out.") }
 
+    CamUsed(J:int)<transacts><decides>:void =
+        (for (P -> C : CamOf, C = J) do P).Length > 0
+
     LeaveHide(P:player, R:bt_runner):void =
+        if (K := CamOf[P], K >= 0, Cam := HideCams[K]):
+            Cam.RemoveFrom(P)
+        if (set CamOf[P] = -1) {}
+        if (Keys := GetPlayerInput[P]):
+            Keys.RemoveInputMapping(Character.InteractMapping)
         if (H := Hides[R.HideAt], C := P.GetFortCharacter[]):
             C.Show()
-            Freeze(P, false)
+            C.ReleaseFromStasis()
             Place(P, V(H(0) + H(2) * 120.0, H(1) + H(3) * 120.0, 120.0), FaceYaw(H(2), H(3)))
             Print("BT|HIDE out={R.HideAt}")
         set R.HideAt = -1
@@ -916,7 +952,7 @@ train_test_device := class(creative_device):
                 set R.QuietFrom = Now()
                 GetHud(P).SetQuiet(true, 0.0, false)
             if (Frenzy?, set NoisyAt[R.HideAt] = Now()) {}
-            if (Heard := NoisyAt[R.HideAt], Now() - Heard < NoisyFor, Flat(At, G.Pos) < CatchCm + 80.0, Now() >= Graces):
+            if (NoiseAt := NoisyAt[R.HideAt], Now() - NoiseAt < NoisyFor, Flat(At, G.Pos) < CatchCm + 80.0, Now() >= Graces):
                 Print("BT|HIDE found")
                 LeaveHide(P, R)
                 CatchPlayer(Sim, S, G, P)
@@ -949,7 +985,7 @@ train_test_device := class(creative_device):
             SetMood(beast_mood.Investigate, At)
 
     # Searching: one time in three he checks a nearby hiding place, otherwise a spot around him.
-    Prowl(S:stop_data, From:vector3)<transacts>:vector3 =
+    Prowl(S:stop_data, From:vector3):vector3 =
         var Pick:vector3 = NearSpot(S, From, 700.0)
         if (GetRandomInt(0, 2) = 0):
             var Best:float = 1600.0
@@ -1013,7 +1049,7 @@ train_test_device := class(creative_device):
             Loud := if (IsLoud[P, R]) then true else false
             H.SetNoise(if (Loud?) then 1.0 else R.Speed / 900.0, Loud)
             Hunted := if (Mood = beast_mood.Chase, Who := Prey?, Who = P) then true else false
-            H.SetHint(if (R.Held?) then "" else if (R.HideAt >= 0) then "E: GET OUT" else if (Here := Spot[P], NearHide[Here]) then "E: HIDE" else "")
+            H.SetHint(if (R.HideAt >= 0) then "E: GET OUT" else "")
             if (R.Held?):
                 H.SetEye(0, "")
             else if (R.HideAt >= 0):

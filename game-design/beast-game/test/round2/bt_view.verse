@@ -9,3 +9,8 @@ ViewDirection<internal>(C:fort_character)<transacts>:tuple(float, float, float) 
 
 MoveDevice<internal>(D:creative_object, Forward:float, Left:float, Up:float):void =
     if (D.TeleportTo[vector3{X := Forward, Y := -Left, Z := Up}, IdentityRotation()]) {}
+
+# A camera device to (Forward, Left, Up), looking along (DF, DL), level.
+MoveCamera<internal>(D:creative_object, Forward:float, Left:float, Up:float, DF:float, DL:float):void =
+    Yaw := ArcTan(-DL, DF) * 180.0 / PiFloat
+    if (D.TeleportTo[vector3{X := Forward, Y := -Left, Z := Up}, MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)]) {}

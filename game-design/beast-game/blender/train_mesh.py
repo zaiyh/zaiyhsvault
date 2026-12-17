@@ -384,10 +384,12 @@ def locker():                                              # hiding place: batte
     def door(y0,y1,ajar,plate,lock):
         w=y1-y0; hy=0 if ajar>0 else w                         # hinge on the outer edge
         with b.at(T(D-.02,y0+hy,0),R(ajar,"Z"),T(0,-hy,0)):
-            b.box(0,.022,.005,w-.005,.17,H-.06,"green",b=.006,alt={"x":"black_plate"})
-            b.box(.022,.03,.03,w-.03,.19,H-.08,"green_plate",fit="X",b=.004)                                  # pressed panel
-            for zz in (H-.36,.26):
-                for k in range(7): z=zz+.035*k; b.box(.022,.04,.07,w-.07,z,z+.018,"black_plate",b=.003)          # louvres
+            V0,V1,L0,L1=H-.38,H-.12,.26,.50                    # top vent (eye height, you see out through it), bottom vent
+            for z0,z1 in ((.17,L0),(L1,V0),(V1,H-.06)): b.box(0,.022,.005,w-.005,z0,z1,"green",b=.004,alt={"x":"black_plate"})
+            for z0,z1 in ((V0,V1),(L0,L1)):
+                for y0_,y1_ in ((.005,.07),(w-.07,w-.005)): b.box(0,.022,y0_,y1_,z0,z1,"green",alt={"x":"black_plate"})
+                for k in range(8): z=z0+.012+(z1-z0-.024)*k/7; b.box(-.004,.03,.07,w-.07,z-.004,z+.004,"black_plate")           # thin slats with gaps
+            b.box(.022,.028,.03,w-.03,L1+.03,V0-.03,"green_plate",fit="X",b=.004)                             # pressed panel
             b.box(.028,.036,.10,w-.10,1.36,1.50,plate,fit="X",b=.003); [b.dome((.036,y,1.43),(1,0,0),.007,"brass",6) for y in (.11,w-.11)]
             hx=w-.05 if hy==0 else .05
             b.box(.03,.05,hx-.03,hx+.03,.98,1.20,"steel",b=.006); b.tube([(.05,hx,1.04),(.075,hx,1.06),(.075,hx,1.14),(.05,hx,1.16)],.011,"steel",6)        # handle
@@ -399,7 +401,7 @@ def locker():                                              # hiding place: batte
     door(-W+.035,-.022,0,"plate2",True); door(.022,W-.035,-11,"plate3",False)
     # a torn shirt sleeve caught in the open door, a note taped on, scratches and rust
     P=[[(D+.01+.06*k/4+.02*math.sin(k+t), .05+.02*t, 1.55-.32*k/4) for t in (0,1,2)] for k in range(5)]; b.surf(P,[0,.25,.5,.75,1],[0,.5,1],"curtain",True); b.surf([[(x-.004,y,z) for x,y,z in r[::-1]] for r in P],[0,.25,.5,.75,1],[0,.5,1],"curtain",True)
-    with b.at(T(D+.04,-.26,1.74),R(4,"X")): b.box(0,.004,-.09,.09,-.12,.12,"posterB",fit="X"); b.box(.004,.006,-.03,.03,.10,.125,"boneplain")
+    with b.at(T(D+.04,-.33,1.16),R(4,"X")): b.box(0,.004,-.09,.09,-.12,.12,"posterB",fit="X"); b.box(.004,.006,-.03,.03,.10,.125,"boneplain")
     with b.at(T(-.12,.12,H+.075)): case(b,.46,.30,.20)
     with b.at(T(-.1,-.30,H+.075),R(25,"Z")): b.box(-.12,.12,-.1,.1,0,.18,"wood",b=.012); b.box(-.13,.13,-.11,.11,.18,.2,"wood",b=.006)
     with b.at(T(-.12,.12,H+.275)): lantern(b,.7)
@@ -410,7 +412,7 @@ def table():                                               # hiding place: aband
         for y in (-W+.1,W-.1):
             with b.at(T(x,y,0)): b.lathe([(.035,0),(.05,.02),(.04,.06),(.03,.1),(.045,.3),(.03,.55),(.045,.7),(.045,H-.05)],"varnish",10)
     b.box(-D,D,-W,W,H-.06,H,"wood",b=.014)
-    n=14; hem=lambda t,k: .09+.045*abs(math.sin(t*9+k*2))
+    n=14; hem=lambda t,k: (.30+.035*abs(math.sin(t*9))) if k==0 else .09+.045*abs(math.sin(t*9+k*2))
     sides=(((D+.02,-W-.02),(D+.02,W+.02),(1,0)),((D+.02,W+.02),(-D-.02,W+.02),(0,1)),((-D-.02,W+.02),(-D-.02,-W-.02),(-1,0)),((-D-.02,-W-.02),(D+.02,-W-.02),(0,-1)))
     for k,(p0,p1,o) in enumerate(sides):
         P=[]
@@ -477,5 +479,7 @@ if REN:                                                    # night preview
     tw=[("POINT",(-1.7,-3.3,4.3),260,(1,.35,.12),.15),("POINT",(4,0,5),300,(.7,.8,1),.5),("POINT",(-4,1,3),200,(1,.8,.6),.5)]; c={"tunnel":Z,"track":Z}; n=["tunnel"]
     shot("tunnel",n,c,(-5.0,-1.2,1.8),(4,1.0,2.9),17,tw); shot("tunnel2",n,c,(4.6,1.6,1.8),(-3,-2.5,2.4),17,tw)
     shot("hide_close",["locker"],{"locker":Z},(1.6,-.7,1.5),(.2,0,1.2),24,[sun,("AREA",(2,1.5,2.5),80,(1,.85,.7),1.5,(-.3,.9,0)),("POINT",(.8,0,1.9),8,warm,.1)]); shot("table_close",["table"],{"table":Z},(1.6,-1.2,1.5),(0,0,.7),26,[sun,("AREA",(2,1.5,2.5),80,(1,.85,.7),1.5,(-.3,.9,0)),("POINT",(0,0,1.15),12,warm,.05)])
+    view=[sun,("AREA",(3,2,3),300,(1,.85,.7),2,(-.3,.9,0)),("AREA",(5,-3,2),200,(.6,.75,1),2,(-.3,-.9,0))]
+    shot("in_locker",["locker","table"],{"locker":Z,"table":(3.0,.6,0)},(.24,-.24,1.75),(5,-.24,1.6),20,view); shot("in_table",["locker","table"],{"table":Z,"locker":(3.2,-.5,0)},(0,0,.16),(5,0,.25),20,view)
     shot("hide",["locker","table"],{"locker":(0,-.9,0),"table":(.2,1.1,0)},(4.2,-.6,1.7),(0,.1,.9),30,[sun,("AREA",(3,2,3),120,(1,.85,.7),2,(-.3,.9,0)),("AREA",(3,-3,2),60,(.6,.75,1),2,(-.3,-.9,0))])
     go.location.z=.45; shot("props",["seed","sack","hopper","bottle"],{"seed":(0,-.75,0),"sack":(-.3,0,0),"hopper":(-.6,1.1,0),"bottle":(.15,-.35,0)},(2.6,-.2,1.25),(-.3,.15,.5),32,[sun,("AREA",(3,2,3),60,(1,.85,.7),2,(-.3,.9,0))])

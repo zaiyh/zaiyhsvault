@@ -392,3 +392,9 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 - When the project is open: `python imp_train.py SM_Locker SM_Table`, then `python build_game.py` TWICE (the first build refreshes the digest so the meshes replace the cube stand-ins), must be 0 errors.
 - Test in play: does E (Interact mapping) fire, does the BT|HIDE log say inside=on (teleport into the mesh) or off (stands invisible in front), does the rattle sound ("step" for now) read as a rattle.
 - Backups: Saved/bt/*.bak, *.bak2.
+
+### 2026-12-17 evening: compiled, 0 errors (project open again)
+- Seeds, bottles, lockers and tables use Fortnite's own interact prompt (basic_interactable_component on the spawned entity): "Pick up seed", "Hide in the locker", "Hide under the table". Walk-over pickup removed; the hopper is still automatic.
+- Hiding: you look out from INSIDE through a hide camera (6 fixed-point cameras HideCamera0-5, tag hide_camera_tag, placed by Saved/bt/hidecams.py; game moves one to the locker's top vent at 1.75 m or under the table at 16 cm, the tablecloth's front is lifted so you see out). Your body waits invisible + frozen 40 m above the spot. E gets you out (the Interact mapping is only added while hiding).
+- Imported SM_Locker / SM_Table (imp_train.py). build_game.py: errors 0. Cameras saved.
+- To check in play (logs): BT|HIDECAMS found=6, BT|HIDE in=.. camera=on parked=on, BT|QUIET ok/fail, BT|HIDE found, BT|GREED, heartbeat heard, stop 1 beast hidden until close.
