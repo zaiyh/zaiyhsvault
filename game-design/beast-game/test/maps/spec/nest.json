@@ -1,5 +1,5 @@
 {"tile":[2,3],"rng":21,
-"pal":{"palisade":"?wooden log palisade wall","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","mud":"CR_Legacy_BP_Grass_Temp_Mud_c","ash":"CR_Legacy_BP_Grass_Temp_Mud_d2","cliff":"?large rock cliff","cliff2":"?canyon rock wall","dead":"?dead tree","stump":"?burnt tree stump",
+"pal":{"palisade":"CR_Legacy_LogCabin_Wall_594b8bc3","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","mud":"CR_Legacy_BP_Grass_Temp_Mud_c","ash":"CR_Legacy_BP_Grass_Temp_Mud_d2","cliff":"?large rock cliff","cliff2":"?canyon rock wall","dead":"?dead tree","stump":"?burnt tree stump",
  "bones":"?bones pile","skull":"?giant skull","rib":"?giant ribcage bones","rock":"?big boulder rock","egg":"?giant egg","root":"?giant tree roots","log":"?fallen log",
  "cage":"?iron cage","wagon":"?broken wooden wagon","torch":"?torch","crystal":"?glowing crystal","bush":"?thorny bush","totem":"?wooden totem","bigtree":"?giant dead tree","web":"?spider web"},
 "ground":"dirt",

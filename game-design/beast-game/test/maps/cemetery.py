@@ -27,7 +27,7 @@ for i in range(6):
     if i in (0, 2, 4): s.fit("Border", PIL, e, 2170, 0, 640); s.fit("Border", PIL, e, -2170, 0, 640); s.fit("Border", PIL, 2170, e, 0, 640)
 PINE, PINE2 = P("Asteria_DarkPine_Tree"), P("DarkPine_2_Tree1")
 for i, c in enumerate((-1900, -950, 0, 950, 1900)):
-    for x, y in ((c, 2420), (c + 200, -2420), (2420, c)): s.put("Pines", (PINE, PINE2)[i % 2], x, y, -60, i * 70, (1.05, .72)[i % 2] + .1 * (i % 3))
+    for x, y in ((c, 2280), (c + 200, -2280), (2280, c)): s.fit("Pines", (PINE, PINE2)[i % 2], x, y, -15, 1000 + 120 * (i % 3), i % 4 * 90)
 # ---- chapel: tower x -512..0, y 550..1062; nave x 0..1536, y 550..1574
 for i in range(3):
     x = 256 + 512 * i

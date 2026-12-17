@@ -1,5 +1,5 @@
 {"tile":[1,1],"rng":11,
-"pal":{"palisade":"?wooden log palisade wall","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","mud":"CR_Legacy_BP_Grass_Temp_Mud_c","gravel":"?gravel ground floor","cliff":"?large rock cliff","cliff2":"?canyon rock wall","post":"?wooden mine support beam","dead":"?dead tree",
+"pal":{"palisade":"CR_Legacy_LogCabin_Wall_594b8bc3","dirt":"CR_Legacy_BP_Grass_Temp_Dirt_a","mud":"CR_Legacy_BP_Grass_Temp_Mud_c","gravel":"?gravel ground floor","cliff":"?large rock cliff","cliff2":"?canyon rock wall","post":"?wooden mine support beam","dead":"?dead tree",
  "wall":"?wooden plank shack wall","door":"?wooden shack door wall","win":"?wooden shack window wall","roof":"?wooden floor tile",
  "entrance":"?mine entrance","cart":"?mine cart","rail":"?mine cart rail track","rock":"?big boulder rock","ore":"?ore rocks pile","dyn":"?dynamite crate","barrel":"?barrel",
  "lantern":"?hanging lantern","crate":"?wooden crate","pick":"?pickaxe","scaff":"?wooden scaffolding","tower":"?wooden water tower","wagon":"?wooden wagon","drill":"?mining drill machine"},

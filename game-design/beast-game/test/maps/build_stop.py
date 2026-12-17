@@ -11,11 +11,21 @@ Spec keys (all coords LOCAL cm, x east away from the train, y north; the train s
 Seeds (16) and bottles (10) are picked automatically on open ground unless the spec gives "seeds"/"bottles"."""
 import json, math, os, random, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from stoplib import Stop
+from stoplib import Stop, label_list, ref, t, LEVEL
 N = sys.argv[1]; S = json.load(open(f"{H}/stops/spec/{N}.json")); R = random.Random(S.get("rng", 1))
 s = Stop(N, *S["tile"])
-CAMS = [(-1150, 0, 190, 4, 0), (0, -2600, 3600, -58, 90), (1450, 1450, 190, 3, -135), (1450, -1450, 190, 3, 135)]
-def sheet(): s.shots(f"{H}/stops/{N}.png", CAMS, res=512)
+CAMS = [(-1150, 0, 190, 4, 0), (0, -2400, 2800, -50, 90), (1300, 1300, 190, 3, -135), (1300, -1300, 190, 3, 135)]
+def clear(x, y, yaw):
+    g = s.ground(x, y); dx, dy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    up = t(LEVEL, "TraceWorld", {"start": {"x": s.cx + x, "y": s.cy + y, "z": 200}, "end": {"x": s.cx + x, "y": s.cy + y, "z": 3000}})[0]
+    roofed = isinstance(up, (int, float)) and up >= 0
+    return g is not None and g <= 50 and not roofed and not s.blocked(x, y, x + 900 * dx, y + 900 * dy, 190)
+def sheet():
+    cams = []
+    for x, y, z, p, w in CAMS:
+        if z < 1000: x, y = next(((x + a, y + b) for a, b in ((0, 0), (-250, 0), (0, -250), (0, 250), (-500, -300), (-500, 300), (-800, 0), (-800, -600), (-800, 600)) if clear(x + a, y + b, w)), (x, y))
+        cams.append((x, y, z, p, w))
+    s.shots(f"{H}/stops/{N}.png", cams, res=512)
 if "shots" in sys.argv: sheet(); sys.exit()
 from stoplib import label_list, ref, t, LEVEL
 _old = label_list(s.pre)                                               # some pieces have a per-island limit: clear the last build first
@@ -41,18 +51,20 @@ def fitted(kind, a, x, y, yaw=0, h=None, cover=False, z=0):
     b = s._probe(p, yaw)
     if not b: return None
     k = (h / b[5]) if h and b[5] > 1 else 1
+    if max(b[3], b[4]) * k > 2500: BAD.append(a + " too big"); return None      # search sometimes finds whole forts or giant trees
     act = s.fit(kind, p, x, y, z, h, yaw, cover)
     if act and b[3] * k < 1500 and b[4] * k < 1500: OCC.append((x - b[3] * k / 2, y - b[4] * k / 2, x + b[3] * k / 2, y + b[4] * k / 2))
     return act
 def stretch(kind, a, x0, y0, x1, y1, top=0):
     p = pal(a)
     if not p: return
-    b = s._probe(p, 0); kx, ky = (x1 - x0) / b[3], (y1 - y0) / b[4]
-    s.put(kind, p, (x0 + x1) / 2 - b[0] * kx, (y0 + y1) / 2 - b[1] * ky, top - (b[2] + b[5]), 0, (kx, ky, 1))
+    b = s._probe(p, 0); nx, ny = math.ceil((x1 - x0) / (b[3] * 2)), math.ceil((y1 - y0) / (b[4] * 2))   # tile, never stretch past 2x (stretching smears the texture)
+    kx, ky = (x1 - x0) / nx / b[3], (y1 - y0) / ny / b[4]
+    for i in range(nx):
+        for j in range(ny): s.put(kind, p, x0 + (i + .5) * b[3] * kx - b[0] * kx, y0 + (j + .5) * b[4] * ky - b[1] * ky, top - (b[2] + b[5]), 0, (kx, ky, 1))
 # ---- ground
 if "ground" in S:
-    for i in range(4):
-        for j in range(4): stretch("Ground", S["ground"], -2304 + 1152 * i, -2304 + 1152 * j, -1152 + 1152 * i, -1152 + 1152 * j, top=4)
+    stretch("Ground", S["ground"], -2560, -2560, 2560, 2560, top=4)
 for k, (a, *r) in enumerate(S.get("patches", [])): stretch("Path", a, *r, top=7 + k % 3)
 # ---- border
 B = S.get("border")
@@ -71,8 +83,8 @@ if B:
             if not s.blocked(*ln, z=120): fitted("Border", B["wall"], *at, B["h"])
     T = B.get("trees", [])
     for i, c in enumerate(range(-2000, 2001, 1000)):
-        for x, y in ((c, 2480), (c + 300, -2480), (2480, c + 150)):
-            if T: s.put("Trees", pal(T[i % len(T)]), x, y, -40, R.randint(0, 359), 1 + .15 * (i % 3))
+        for x, y in ((c, 2420), (c + 300, -2420), (2420, c + 150)):
+            if T and pal(T[i % len(T)]): s.fit("Trees", pal(T[i % len(T)]), x, y, -15, 1000 + 150 * (i % 3), R.choice((0, 90, 180, 270)))
 # ---- houses
 for hs in S.get("houses", []):
     wp = pal(hs["wall"]); b = s._probe(wp, 0); along_x = b[3] >= b[4]; hh = hs.get("h", b[5]); k = hh / b[5]; w = max(b[3], b[4]) * k
