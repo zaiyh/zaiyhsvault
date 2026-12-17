@@ -104,6 +104,10 @@ train_test_device := class(creative_device):
     var LivesNext:int = 2
     var GameOver:logic = false
     var SeedsIn:int = 0
+    # Seeds put in after the train was ready: bonus for the team, but every one makes him faster this stop.
+    var Greed:int = 0
+    # When each player last heard a heartbeat.
+    var HeartAt:[player]float = map{}
     var ChasedThisStop:logic = false
     var Pickups:[]bt_pickup = array{}
     var Graces:float = 0.0
@@ -323,6 +327,7 @@ train_test_device := class(creative_device):
     RunStop(Sim:entity, S:stop_data)<suspends>:void =
         set Cover = S.Cover
         set SeedsIn = 0
+        set Greed = 0
         set ChasedThisStop = false
         set Pickups = array{}
         Extra := Max(Players().Length - 1, 0)
@@ -415,6 +420,7 @@ train_test_device := class(creative_device):
                 set Think = 0.0
                 set Ticks += 1
                 PickUp(S, Need)
+                Heartbeat(G)
                 Full := if (SeedsIn >= Need) then true else false
                 # Out of time without the seeds: the train can't leave and he knows exactly where you are.
                 if (TimeLeft <= 0.0, not Full?, not Frenzy?):
@@ -443,7 +449,9 @@ train_test_device := class(creative_device):
                 Catch(Sim, S, G)
             Fast := if (Mood = beast_mood.Chase or Mood = beast_mood.Lured or Frenzy?) then true else false
             set G.WantRun = if (Fast?) then 1.0 else 0.0
-            Pace := if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0
+            Angry := Min(1.0 + Greed * 0.07, 1.35)
+            Pace := Angry * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
+            set G.Hidden = if (Shown[G]) then false else true
             G.Step(Around(G.Pos, Goal), Pace, Dt)
             set BeastAt = G.Pos
             if (G.Steps <> StepsHeard):
@@ -747,6 +755,8 @@ train_test_device := class(creative_device):
                         set R.Bottles += 1
                         spawn{ GetHud(P).ShowToast("BOTTLE!  Press fire to throw it. He runs to the noise.") }
             if (R.Carry > 0, Flat(Here, Hopper) < 330.0):
+                WasFull := if (SeedsIn >= Need) then true else false
+                Over := Max(SeedsIn + R.Carry - Max(SeedsIn, Need), 0)
                 set SeedsIn += R.Carry
                 set R.Seeds += R.Carry
                 Print("BT|HOPPER +{R.Carry} now={SeedsIn}/{Need}")
@@ -754,9 +764,36 @@ train_test_device := class(creative_device):
                 Sfx("seedin", Hopper)
                 if (R.Seeds >= 10):
                     Unlock(P, "seeds10")
-                Line := if (SeedsIn >= Need) then "THE TRAIN IS READY!\nGet inside to leave" else "{Need - SeedsIn} more to go"
+                Line := if (Over > 0) then GreedBonus(P, Over) else if (SeedsIn >= Need, not WasFull?) then "THE TRAIN IS READY!\nGet inside, or grab extra seeds for a bonus...\nbut every extra seed makes him faster" else if (SeedsIn >= Need) then "THE TRAIN IS READY!" else "{Need - SeedsIn} more to go"
                 for (H : Huds):
                     spawn{ H.ShowToast(Line) }
+
+    # Every 2 extra seeds = one more bottle for the player who brought them (max 3), and he gets angrier.
+    GreedBonus(P:player, Over:int):string =
+        R := Runner(P)
+        Before := Greed
+        set Greed += Over
+        Bonus := (if (X := Quotient[Greed, 2]) then X else 0) - (if (X := Quotient[Before, 2]) then X else 0)
+        set R.Bottles = Min(R.Bottles + Bonus, 3)
+        Print("BT|GREED extra={Greed} bottles+{Bonus}")
+        SfxAll("whistle")
+        Sfx("growl", BeastAt)
+        Got := if (Bonus > 0) then "  +{Bonus} BOTTLE" else ""
+        "BONUS SEEDS: {Greed}{Got}\nHe heard that. He is getting FASTER..."
+
+    # Slow reveal: stop 1 you only hear him (he shows himself when he is on you), stop 2 a bit more, then always.
+    Shown(G:walker_giant)<transacts><decides>:void =
+        Near := for (P : Players(), Here := Spot[P], Flat(Here, G.Pos) < (if (CurLap <= 1) then 900.0 else 2200.0)) do P
+        CurLap >= 3 or Near.Length > 0 or (CurLap = 2 and Mood = beast_mood.Chase)
+
+    # Heartbeat for each free player: starts at 28 m, every 8 s; under 16 m every 4 s; under 8 m every 2 s.
+    Heartbeat(G:walker_giant):void =
+        for (P : Players(), not Runner(P).Held?, Here := Spot[P]):
+            D := Flat(Here, G.Pos)
+            Every := if (D < 800.0) then 2.0 else if (D < 1600.0) then 4.0 else if (D < 2800.0) then 8.0 else 0.0
+            Last := HeartAt[P] or -100.0
+            if (Every > 0.0, Now() - Last >= Every, set HeartAt[P] = Now()):
+                SfxFor("heart", P)
 
     OnThrow(Arg:tuple(player, logic)):void =
         P := Arg(0)

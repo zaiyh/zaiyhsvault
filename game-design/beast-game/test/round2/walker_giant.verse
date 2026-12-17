@@ -42,6 +42,8 @@ walker_giant := class:
     # Goes up by one each time a pair of feet lands (for footstep sounds).
     var Steps:int = 0
     var Clock:float = 0.0
+    # Hidden = parked deep under the map (slow reveal); Pos and the brain keep working.
+    var Hidden:logic = false
 
     # Turns toward Target, walks at Speed (cm/s) for Dt seconds and poses the body. Returns the distance moved.
     Step(Target:vector3, Speed:float, Dt:float):float =
@@ -63,7 +65,7 @@ walker_giant := class:
     Pose(Move:float, Dt:float, ?WantCrouch:float = 0.0):void =
         set Clock += Dt
         Facing := MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)
-        Root.SetGlobalTransform(transform{Translation := Pos, Rotation := Facing, Scale := One()})
+        Root.SetGlobalTransform(transform{Translation := Pos + V(0.0, 0.0, if (Hidden?) then -6000.0 else 0.0), Rotation := Facing, Scale := One()})
         # Close to its target it sinks down to peer; walking away it rises again (about 1.5 s either way).
         set Crouch = Crouch + Clamp(WantCrouch - Crouch, -0.7 * Dt, 0.7 * Dt)
         # One full step cycle per 420 cm walked.

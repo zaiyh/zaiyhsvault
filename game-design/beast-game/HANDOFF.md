@@ -375,3 +375,12 @@ He tests when he's back and says what to fix. No approval needed between rounds.
 - Launch the editor from a shell with: `Start-Process "com.epicgames.launcher://apps/fn%3A1e8bda5cfbb641b9a9aea8bd62285f73%3AFortnite_Studio?action=launch&silent=true"` (the editor exe alone exits: it needs the launcher's one-time login).
 - The editor's start screen (project list) ignored computer-use clicks; zaiyh double-clicks the project himself.
 - Horror research + ranked upgrade list: `HORROR-RESEARCH.md`.
+
+### 2026-12-17: horror upgrades written, NOT compiled yet (editor stuck on its start screen)
+zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, random stops, random pickups.
+- Random stops and random pickups were already in the game (PickStops shuffles the line; RunStop shuffles seed/bottle spots).
+- New in `Saved/bt/game.verse.in` (copy `test/maps/game.verse.in`) + `Content/walker_giant.verse` (`Hidden`):
+  - Heartbeat(G): BT_Heart (4 s, 5 beats) per player, every 8 s under 28 m, 4 s under 16 m, 2 s under 8 m.
+  - Shown(G): stop 1 the beast is parked 60 m underground unless a player is within 9 m; stop 2 within 22 m or chasing; stop 3+ always.
+  - Greed: seeds past Need -> GreedBonus: +1 bottle per 2 extra (max 3) to the bringer, whistle + growl, beast pace x(1 + 0.07 per extra), max x1.35.
+- Next: open the project, `python build_game.py` (must be 0 errors), save, Launch Session, playtest. Backups: game.verse.in.bak, walker_giant.verse.bak.
