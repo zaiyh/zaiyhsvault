@@ -16,16 +16,16 @@ import json, math, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ue import t, xf, LEVEL, ACTOR, RENDER
 HERE = os.path.dirname(os.path.abspath(__file__)); SE = "SemanticSearchToolset.SemanticSearchToolset"; CD = "CreativeDeviceTools.CreativeDeviceSubsystem"
-COLS, ROWS, HALF = (-2000, 14000, 30000), (-28000, -10000, 10000, 28000), 2304   # zaiyh 2026-12-17: maps 3x, spread out (ride tunnel keeps the y=0 row)
+COLS, ROWS, HALF = (-2000, 14000, 30000, 46000), (-28000, -10000, 10000, 28000), 2304   # zaiyh 2026-12-17: maps 3x, spread out (ride tunnel keeps the y=0 row)
 XMIN, XMAX, YMAX = -1250, 7650, 7400      # play area, local cm (the train lane is x < -850); sized to the 20 x 30 tile barrier
 WX, WY = 7850, 7600                       # walls: east at WX, north/south at +-WY; west edge is the train side at -HALF
-GROUNDED = ("Ground", "Path", "Border", "Roof", "House", "Light", "Barrier", "probe", "Sidewalk", "Alley", "Street")
+GROUNDED = ("Floor", "Station", "Ground", "Path", "Border", "Roof", "House", "Light", "Barrier", "probe", "Sidewalk", "Alley", "Street")
 ref = lambda p: p if isinstance(p, dict) else {"refPath": p}
 def label_list(prefix): return t(LEVEL, "FindActors", {"filter": {"name": prefix}})[0]
 class Stop:
     def __init__(s, name, col, row):
         s.name, s.cx, s.cy = name, COLS[col], ROWS[row]; s.pre = f"MAP{col}{row}_"; s.run = str(int(time.time()))[-5:]
-        s.n = 0; s.sz = {}; s.seeds = []; s.bottles = []; s.cover = []; s.skipped = []; s.kinds = {}; s.paths = set(); s.probes = []; s.spare = {}; s.houses = []
+        s.n = 0; s.sz = {}; s.seeds = []; s.bottles = []; s.cover = []; s.skipped = []; s.kinds = {}; s.paths = set(); s.probes = []; s.spare = {}; s.houses = []; s.nav = ([], [])
     def find(s, q, k=12, want="PPID"):
         r = t(SE, "Search", {"query": q, "classFilter": [], "pathRegexes": [], "k": max(k * 2, 20)})[0]
         return [(x["path"]["refPath"], (x["caption"] or "")[:110]) for x in r if want in x["path"]["refPath"]][:k]
@@ -75,6 +75,7 @@ class Stop:
         if a:
             for o, v in (("LightColor", color), ("LightIntensityPercentage", str(float(max(1, intensity)))), ("LightSizePercentage", str(float(size))), ("RhythmPreset", rhythm), ("LightReflectionIntensity", "20")):
                 t(CD, "SetClassicDeviceOption", {"devicePath": a, "optionName": o, "value": v})
+            t("VerseTagsEditor.VerseTagsEditorSubsystem", "AddActorTags", {"actor": a, "tags": ["/InvalidDomain/MyProjectBeastTrainTest/stop_light_tag"]})  # blackouts
         return a
     def seed(s, x, y): s.seeds.append([x, y])
     def bottle(s, x, y): s.bottles.append([x, y])
@@ -107,11 +108,23 @@ class Stop:
         if gaps: P.append("gaps players can walk out of: " + ", ".join(gaps))
         for v in (-900, -450, 0, 450, 900):
             if s.blocked(-1300, v, -1000, v, 100): P.append(f"the way off the train is blocked at y={v}")
+        sl = s.sightlines(); print("sightlines: median", sl[0], "m, longer than 25 m", sl[1], "%", flush=True)
+        if sl[0] > 14: P.append(f"median sightline {sl[0]} m: too open, want under 14 m")
         if len(s.paths) > 80: P.append(f"{len(s.paths)} different pieces: too much memory, stay under 80")
         if s.n > 1600: P.append(f"{s.n} pieces placed, stay under 1600")
         if s.floating: P.append(f"{len(s.floating)} pieces float: {s.floating[:6]}")
-        json.dump({"name": s.name, "cx": s.cx, "cy": s.cy, "seeds": s.seeds, "bottles": s.bottles, "cover": s.cover, "houses": s.houses, "pieces": s.n, "problems": P}, open(os.path.join(HERE, "stops", s.name + ".json"), "w"), indent=1)
+        json.dump({"name": s.name, "cx": s.cx, "cy": s.cy, "seeds": s.seeds, "bottles": s.bottles, "cover": s.cover, "houses": s.houses, "nav": s.nav, "pieces": s.n, "problems": P}, open(os.path.join(HERE, "stops", s.name + ".json"), "w"), indent=1)
         print(f"{s.name}: {s.n} pieces {s.kinds}; removed old {len(old)}; cover {len(s.cover)}; skipped {s.skipped[:8]}"); print("PROBLEMS:" if P else "ALL CHECKS PASS"); [print(" -", p) for p in P]; return P
+    def sightlines(s):
+        """From a grid over the play area at eye height, how far you see in 8 directions (capped at 40 m): median m, % over 25 m."""
+        D = []
+        for x in range(XMIN + 400, XMAX, 1200):
+            for y in range(-YMAX + 400, YMAX, 1200):
+                for k in range(8):
+                    a = k * math.pi / 4; ex, ey = x + 4000 * math.cos(a), y + 4000 * math.sin(a)
+                    d = t(LEVEL, "TraceWorld", {"start": {"x": s.cx + x, "y": s.cy + y, "z": 170}, "end": {"x": s.cx + ex, "y": s.cy + ey, "z": 170}})[0]
+                    D.append(d if isinstance(d, (int, float)) and d >= 0 else 4000)
+        D.sort(); return round(D[len(D) // 2] / 100, 1), round(100 * sum(d > 2500 for d in D) / len(D))
     def barrier(s):
         """One invisible hollow-box Barrier device round the whole map (512 cm units, centred), so nobody climbs out to another stop."""
         a = s._add("Barrier", "/CRD_VolumetricRegion/SetupAssets/PID_Device_Barrier.PID_Device_Barrier", -HALF + 20 * 256, 0, 0, 0, 1)   # sizes come in whole steps: 20 x 30 tiles

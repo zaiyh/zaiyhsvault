@@ -1,8 +1,8 @@
 """stops/*.json (made by the map builders) -> Content/bt_stops.verse. Verse Left = -UE y."""
 import glob, json, os
-H=os.path.dirname(os.path.abspath(__file__)); ORDER=[("farm","FOGGY FARM"),("gas_station","LAST GAS"),("camp","CAMP NO-SLEEP"),("main_street","MAIN STREET"),("snow_yard","FROZEN YARD"),("mine","THE OLD MINE"),("cemetery","GRAVEYARD"),("scrapyard","SCRAPYARD"),("carnival","DEAD CARNIVAL"),("hospital","THE HOSPITAL"),("mansion","THE MANSION"),("nest","HIS NEST")]
+H=os.path.dirname(os.path.abspath(__file__)); ORDER=[("farm","FOGGY FARM"),("gas_station","LAST GAS"),("camp","CAMP NO-SLEEP"),("main_street","MAIN STREET"),("mansion","THE MANSION"),("snow_yard","FROZEN YARD"),("mine","THE OLD MINE"),("hospital","THE HOSPITAL"),("cemetery","GRAVEYARD"),("scrapyard","SCRAPYARD"),("carnival","DEAD CARNIVAL"),("ward","INSANE WARD"),("nest","HIS NEST")]  # zaiyh 2026-12-17: indoor maps in every pool: mansion in Easy (first 6), hospital in Medium (first 9)
 # Hiding places (lockers 0 / tables 1) by map theme, cycled.
-KINDS=dict(farm=[1,0],gas_station=[0,1],camp=[1,1,0],main_street=[0,1],snow_yard=[0,1],mine=[0],cemetery=[1,0],scrapyard=[0],carnival=[0,1],hospital=[0,0,1],mansion=[1,0],nest=[0,1])
+KINDS=dict(farm=[1,0],gas_station=[0,1],camp=[1,1,0],main_street=[0,1],snow_yard=[0,1],mine=[0],cemetery=[1,0],scrapyard=[0],carnival=[0,1],hospital=[0,0,1],mansion=[1,0],nest=[0,1],ward=[0,0,1])
 HALF={0:(40,55),1:(57,120)}         # prop half depth / half width (cm): locker 80x110, table 114x240 with its chair
 LAND=(-1150,0); NHIDE=30                  # zaiyh 2026-12-17: maps 3x, so many more places to hide
 def inside(x,y,b,m): return abs(x-b[0])<b[2]+m and abs(y-b[1])<b[3]+m
@@ -10,7 +10,7 @@ def hides(d,kinds):
     """Back against a tall piece of cover, door facing out, spread out over the map (farthest-point), never near the landing."""
     cand=[]
     for b in d["cover"]:
-        if b[4]<200: continue
+        if b[4]<200 or max(b[2],b[3])<100: continue      # not beside a door jamb: it would stand in the doorway
         for ax,sg in ((0,1),(0,-1),(1,1),(1,-1)):
             for t in (-.5,0,.5):
                 k=kinds[len(cand)%len(kinds)]; hd,hw=HALF[k]
@@ -31,6 +31,35 @@ def hides(d,kinds):
         got.append(best); cand.remove(best)
     for i,g in enumerate(got): got[i]=g[:4]+(g[4] if len(g)>5 else kinds[i%len(kinds)],)
     return got
+def nav(d):
+    """The beast's route graph: waypoints pushed out of any tall cover they landed in; links as one neighbour list per node."""
+    P=[list(p) for p in d.get("nav",[[],[]])[0]]; E=d.get("nav",[[],[]])[1]
+    for p in P:
+        for c in d["cover"]:
+            if c[4]>250 and inside(p[0],p[1],c,120):
+                dx,dy=p[0]-c[0],p[1]-c[1]
+                if abs(dx)/max(c[2],1)>abs(dy)/max(c[3],1): p[0]=c[0]+(1 if dx>=0 else -1)*(c[2]+180)
+                else: p[1]=c[1]+(1 if dy>=0 else -1)*(c[3]+180)
+    L=[[] for _ in P]
+    for a,b in E: L[a].append(b); L[b].append(a)
+    return P,L
+def merged(cov):
+    """Wall pieces in a straight touching run become one box: fewer boxes for the beast's sight and route checks."""
+    out=[]; thin=[c for c in cov if min(c[2],c[3])<=15]; rest=[c for c in cov if min(c[2],c[3])>15]
+    for ax in (0,1):                                     # ax 0: thin in x, runs along y
+        g={}
+        for c in thin:
+            if (c[2]<=15)==(ax==0): g.setdefault((round(c[ax]),c[4]),[]).append(c)
+        for (k,top),cs in g.items():
+            o=1-ax; cs.sort(key=lambda c:c[o]); cur=None
+            for c in cs:
+                lo,hi=c[o]-c[3-ax],c[o]+c[3-ax]
+                if cur and lo<=cur[1]+30: cur[1]=max(cur[1],hi)
+                else:
+                    if cur: out.append(cur[2](cur))
+                    cur=[lo,hi,lambda q,k=k,top=top,c=c,ax=ax:[k,(q[0]+q[1])/2,c[2],(q[1]-q[0])/2,top] if ax==0 else [(q[0]+q[1])/2,k,(q[1]-q[0])/2,c[3],top]]
+            if cur: out.append(cur[2](cur))
+    return out+rest
 def measure(d,hs):
     """Share of the play area within 8 m of a hiding place; median seed -> nearest hiding place (m)."""
     near=tot=0
@@ -44,15 +73,17 @@ for k,title in ORDER:
     p=f"{H}/stops/{k}.json"
     if not os.path.exists(p): print("missing",k); continue
     d=json.load(open(p)); cx,cy=d["cx"],d["cy"]; pt=lambda q:f"({cx+q[0]:.1f}, {-(cy+q[1]):.1f})"
-    cov=[c for c in d["cover"] if c[4]>=170]
-    hs=hides(d,KINDS[k]); m=measure(d,hs); print(f"HIDE {title:15s} spots {len(hs)} lockers {sum(h[4]==0 for h in hs)} tables {sum(h[4]==1 for h in hs)} map_within_8m {m[0]}% seed_to_hide_median {m[1]:.0f} m")
+    cov=merged([c for c in d["cover"] if c[4]>=170]); print(f"COVER {title:15s} {len([c for c in d['cover'] if c[4]>=170])} -> {len(cov)} boxes")
+    hs=hides(d,KINDS[k]); m=measure(d,hs); NP,NL=nav(d); print(f"NAV {title:15s} nodes {len(NP)} isolated {sum(not l for l in NL)}"); print(f"HIDE {title:15s} spots {len(hs)} lockers {sum(h[4]==0 for h in hs)} tables {sum(h[4]==1 for h in hs)} map_within_8m {m[0]}% seed_to_hide_median {m[1]:.0f} m")
     rows.append(f'''    stop_data:
         Name := "{title}"
         Centre := ({cx:.1f}, {-cy:.1f})
         Seeds := array{{{", ".join(pt(q) for q in d["seeds"])}}}
         Bottles := array{{{", ".join(pt(q) for q in d["bottles"])}}}
         Cover := array{{{", ".join(f"({cx+c[0]:.1f}, {-(cy+c[1]):.1f}, {max(c[2],20):.1f}, {max(c[3],20):.1f}, {c[4]:.1f})" for c in cov)}}}
-        Hides := array{{{", ".join(f"({cx+h[0]:.1f}, {-(cy+h[1]):.1f}, {h[2]:.1f}, {-h[3]:.1f}, {h[4]:.1f})" for h in hs)}}}''')
+        Hides := array{{{", ".join(f"({cx+h[0]:.1f}, {-(cy+h[1]):.1f}, {h[2]:.1f}, {-h[3]:.1f}, {h[4]:.1f})" for h in hs)}}}
+        Nav := array{{{", ".join(pt(q) for q in NP)}}}
+        Links := array{{{", ".join("array{"+", ".join(map(str,l))+"}" for l in NL)}}}''')
 open(f"{H}/../../Content/bt_stops.verse","w",encoding="utf-8",newline="\n").write('''# Generated by Saved/bt/gen_stops.py from the map builders' stops/*.json. Do not edit by hand.
 # The stop maps, easiest first. Points are (Forward, Left) in cm; cover is (Forward, Left, half depth, half width, height).
 stop_data := struct<computes>:
@@ -63,6 +94,9 @@ stop_data := struct<computes>:
     Cover:[]tuple(float, float, float, float, float)
     # Hiding places: (Forward, Left, door facing Forward, door facing Left, kind 0 locker / 1 table)
     Hides:[]tuple(float, float, float, float, float)
+    # The beast's route graph: waypoints (Forward, Left) and, per waypoint, the waypoints it links to.
+    Nav:[]tuple(float, float)
+    Links:[][]int
 
 BTStops<internal>:[]stop_data = array:
 '''+"\n".join(rows)+"\n"); print("stops",len(rows))

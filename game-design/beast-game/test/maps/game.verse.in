@@ -22,6 +22,10 @@ var BTSeeds<internal>:weak_map(player, int) = map{}
 start_button_tag := class(tag){}
 ride_camera_tag := class(tag){}
 hide_camera_tag := class(tag){}
+view_button_tag := class(tag){}
+first_person_tag := class(tag){}
+flash_granter_tag := class(tag){}
+stop_light_tag := class(tag){}
 
 # What the beast is doing.
 beast_mood := enum{Wander, Investigate, Chase, Search, Lured}
@@ -49,6 +53,11 @@ bt_runner := class:
     var QuietFrom:float = -1.0
     var QuietNext:float = 0.0
     var HidSince:float = 0.0
+    # Where he has been standing and since when: 25 s in one spot (not hiding) and the beast comes to look.
+    var CampAt:vector3 = vector3{}
+    var CampSince:float = 0.0
+    # First person view (lobby button), on by default.
+    var FirstPerson:logic = true
 
 # A seed or a bottle lying at a stop.
 bt_pickup := class<unique>:
@@ -86,7 +95,7 @@ train_test_device := class(creative_device):
     HopperLeft:float = -330.0
     BeastStart:float = 4500.0      # maps are 3x since 2026-12-17: he starts deep in the map, 56 m from the train
     PlayMin:float = -1200.0
-    PlayMax:float = 2000.0
+    PlayMax:float = 7400.0      # 3x maps (2026-12-17); was 2000, which kept his search spots near the train
     # --- Beast senses. Measured: crouch-walk 245 cm/s, run 547, mega sprint 775 (energy runs out).
     SprintCm:float = 660.0
     SlideCm:float = 380.0
@@ -142,6 +151,21 @@ train_test_device := class(creative_device):
     var Pickups:[]bt_pickup = array{}
     var Graces:float = 0.0
     var Cover:[]tuple(float, float, float, float, float) = array{}
+    # The stop's route graph (walls, mazes, rooms) and the steps-to-goal count for each waypoint, worked out for NavTo.
+    var Nav:[]tuple(float, float) = array{}
+    var Links:[][]int = array{}
+    var NavDist:[]int = array{}
+    var NavTo:int = -1
+    # Maps played last run go to the back of the line, so the next run starts somewhere new.
+    var LastRun:[]int = array{}
+    var FPCams:[]gameplay_camera_first_person_device = array{}
+    var Flash:[]item_granter_device = array{}
+    var Lights:[]customizable_light_device = array{}
+    var ChaseFrom:float = 0.0
+    var NextDark:float = 0.0
+    CampSeconds:float = 25.0
+    # Walking (not crouched, not sprinting) is heard this close, through walls: he comes to look, he does not chase.
+    StepHearCm:float = 1200.0
     # --- Beast state
     var Mood:beast_mood = beast_mood.Wander
     var MoodSince:float = 0.0
@@ -187,7 +211,12 @@ train_test_device := class(creative_device):
             SetUpSound()
             set HideCams = for (O : GetCreativeObjectsWithTag(hide_camera_tag{}), C := gameplay_camera_fixed_point_device[O]) do C
             Print("BT|HIDECAMS found={HideCams.Length}")
+            set FPCams = for (O : GetCreativeObjectsWithTag(first_person_tag{}), C := gameplay_camera_first_person_device[O]) do C
+            set Flash = for (O : GetCreativeObjectsWithTag(flash_granter_tag{}), G := item_granter_device[O]) do G
+            set Lights = for (O : GetCreativeObjectsWithTag(stop_light_tag{}), L := customizable_light_device[O]) do L
+            Print("BT|VIEW fpcams={FPCams.Length} flash={Flash.Length} lights={Lights.Length}")
             ListenStart()
+            ListenView()
             BuildTunnel(Sim)
             loop:
                 Lobby()
@@ -233,6 +262,8 @@ train_test_device := class(creative_device):
             set R.CaughtInRun = false
             set R.SitsOut = false
             set R.AchAtStart = GetProfile(P).Unlocked.Length
+            FPOn(P)
+            GiveFlashlight(P)
         Order := PickStops()
         set LivesNext = SoloLives
         var Lap:int = 0
@@ -254,12 +285,61 @@ train_test_device := class(creative_device):
                 Print("BT|WIN stops={Lap}")
                 break
 
-    # A different line of stops every run: the easy maps on Easy, everything on Hard, his nest always last on Hard.
+    # Every map in a random order, never the same one twice in a run; last run's maps go to the back.
+    # His nest (the last stop) is only ever the finale on Hard.
     PickStops()<transacts>:[]int =
         N := BTStops.Length
-        Pool := if (Mode = 1) then Min(N, 6) else if (Mode = 2) then Min(N, 9) else Max(N - 1, 1)
-        Mixed := Shuffle(for (I := 0..Pool - 1) do I)
-        if (Mode = 3, N > 1) then Mixed + array{N - 1} else Mixed
+        Fresh := Shuffle(for (I := 0..N - 2, not Played[I]) do I)
+        Old := Shuffle(for (I := 0..N - 2, Played[I]) do I)
+        Mixed := Fresh + Old
+        Want := if (Mode = 3) then StopsToWin - 1 else StopsToWin
+        Line := (for (I -> K : Mixed, I < Want) do K) + (if (Mode = 3, N > 1) then array{N - 1} else array{})
+        set LastRun = Line
+        Print("BT|ORDER {Line.Length} stops")
+        Line
+
+    Played(I:int)<transacts><decides>:void =
+        (for (K : LastRun, K = I) do K).Length > 0
+
+    # --- First person and the flashlight
+    ListenView():void =
+        for (O : GetCreativeObjectsWithTag(view_button_tag{}), B := button_device[O]):
+            B.SetInteractionText(BTMsg("FIRST PERSON  ON / OFF"))
+            B.InteractedWithEvent.Subscribe(OnView)
+            Print("BT|VIEW button found")
+
+    OnView(Who:agent):void =
+        if (P := player[Who]):
+            R := Runner(P)
+            set R.FirstPerson = if (R.FirstPerson?) then false else true
+            if (R.FirstPerson?) then FPOn(P) else FPOff(P)
+            spawn{ GetHud(P).ShowToast(if (R.FirstPerson?) then "FIRST PERSON ON" else "FIRST PERSON OFF") }
+
+    FPOn(P:player):void =
+        if (Runner(P).FirstPerson?):
+            for (C : FPCams):
+                C.AddTo(P)
+
+    FPOff(P:player):void =
+        for (C : FPCams):
+            C.RemoveFrom(P)
+
+    GiveFlashlight(P:player):void =
+        for (G : Flash):
+            G.GrantItem(P)
+
+    # Long chases cut the lights: the longer he has been after you, the likelier.
+    Blackout()<suspends>:void =
+        Print("BT|BLACKOUT")
+        for (I := 0..5):
+            for (L : Lights):
+                if (Mod[I, 2] = 0) then L.TurnOff() else L.TurnOn()
+            Sleep(0.12)
+        for (L : Lights):
+            L.TurnOff()
+        Sleep(6.0)
+        for (L : Lights):
+            L.TurnOn()
 
     StopDone():void =
         for (P : Players()):
@@ -275,6 +355,8 @@ train_test_device := class(creative_device):
         set R.DeafUntil = Now() + 1.0
         set R.LastAt = false
         set R.Speed = 0.0
+        set R.CampAt = Where
+        set R.CampSince = Now()
         if (C := P.GetFortCharacter[]):
             if (not C.TeleportTo[Where, MakeRotationFromYawPitchRollDegrees(YawDeg, 0.0, 0.0)]):
                 Print("BT|TELEPORT FAILED")
@@ -314,6 +396,7 @@ train_test_device := class(creative_device):
             H := GetHud(P)
             H.ShowGame(false)
             H.Cinema(true, "HE IS COMING AFTER US...")
+            FPOff(P)
             for (C : Cams):
                 C.AddTo(P)
         Music("suspense", false)
@@ -343,6 +426,7 @@ train_test_device := class(creative_device):
                 for (P : Players()):
                     for (C : Cams):
                         C.RemoveFrom(P)
+                    FPOn(P)
                     GetHud(P).Cinema(true, "NEXT STOP: {S.Name}")
             if (T > 11.5, not Screamed?):
                 set Screamed = true
@@ -359,6 +443,9 @@ train_test_device := class(creative_device):
 
     RunStop(Sim:entity, S:stop_data)<suspends>:void =
         set Cover = S.Cover
+        set Nav = S.Nav
+        set Links = S.Links
+        set NavTo = -1
         set SeedsIn = 0
         set Greed = 0
         set ChasedThisStop = false
@@ -497,7 +584,7 @@ train_test_device := class(creative_device):
             Angry := Min(1.0 + Greed * 0.07, 1.35)
             Pace := Angry * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
             set G.Hidden = if (Shown[G]) then false else true
-            G.Step(Around(G.Pos, Goal), Pace, Dt)
+            G.Step(Around(G.Pos, Route(G.Pos, Goal)), Pace, Dt)
             set BeastAt = G.Pos
             if (G.Steps <> StepsHeard):
                 set StepsHeard = G.Steps
@@ -558,6 +645,13 @@ train_test_device := class(creative_device):
             if (Loud?, D < NoiseD):
                 set Noise = option{Here}
                 set NoiseD = D
+            if (Flat(Here, R.CampAt) > 600.0):
+                set R.CampAt = Here
+                set R.CampSince = Now()
+            WalkCrouched := if (C := P.GetFortCharacter[], C.IsCrouching[]) then true else false
+            if (not Loud?, not WalkCrouched?, not Inside?, Now() >= R.DeafUntil, R.Speed > MovingCm, D < StepHearCm, D < NoiseD, Mood <> beast_mood.Chase):
+                set Noise = option{Here}
+                set NoiseD = D
             # Sight. Not chasing: only moving players in front of him, nearer when they crouch. Chasing: standing still no longer helps.
             Hunted := if (Mood = beast_mood.Chase, Who := Prey?, Who = P) then true else false
             Crouched := if (C := P.GetFortCharacter[], C.IsCrouching[]) then true else false
@@ -580,10 +674,14 @@ train_test_device := class(creative_device):
             if (Mood <> beast_mood.Chase):
                 SetMood(beast_mood.Chase, SeenAt)
                 set ChasedThisStop = true
+                set ChaseFrom = Now()
                 Sfx("scream", G.Pos)
                 Music("suspense", false)
                 Music("chase", true)
             set Goal = SeenAt
+            if (Mood = beast_mood.Chase, Now() > NextDark, Lights.Length > 0, GetRandomFloat(0.0, 1.0) < Min((Now() - ChaseFrom - 8.0) / 400.0, 0.04)):
+                set NextDark = Now() + 30.0
+                spawn{ Blackout() }
         else if (Mood = beast_mood.Chase):
             # Lost sight: a noise still gives you away, otherwise he gives up after a while.
             if (To := Noise?):
@@ -622,6 +720,10 @@ train_test_device := class(creative_device):
 
     # Wandering: seed spots, and every third time one near a player, so he never disappears for long.
     NextSpot(S:stop_data, From:vector3):vector3 =
+        for (P : Players(), R := Runner(P), not R.Held?, R.HideAt < 0, not Aboard[P, S], Now() - R.CampSince > CampSeconds, Here := Spot[P]):
+            set R.CampSince = Now()
+            Print("BT|CAMP found")
+            return V(Here.Forward, Here.Left, 0.0)
         var Near:?vector3 = false
         if (GetRandomInt(0, 2) = 0, Who := Shuffle(Players())[0], Here := Spot[Who]):
             set Near = option{Here}
@@ -661,6 +763,61 @@ train_test_device := class(creative_device):
     Blocked(A:vector3, B:vector3)<transacts><decides>:void =
         Hits := for (Box : Cover, HitBox[A, B, Box, 0.0]) do 1
         Hits.Length > 0
+
+    # A wall taller than 2.5 m between the two points.
+    Walled(A:vector3, B:vector3)<transacts><decides>:void =
+        Hits := for (Box : Cover, Box(4) > 250.0, HitBox[A, B, Box, 60.0]) do 1
+        Hits.Length > 0
+
+    NavAt(I:int)<transacts>:vector3 =
+        if (N := Nav[I]) then V(N(0), N(1), 0.0) else V(0.0, 0.0, 0.0)
+
+    NearNode(P:vector3)<transacts>:int =
+        var Best:int = -1
+        var BestD:float = 100000000.0
+        for (I -> N : Nav, D := Flat(P, V(N(0), N(1), 0.0)), D < BestD):
+            set Best = I
+            set BestD = D
+        Best
+
+    # Steps from every waypoint to waypoint B (breadth first over Links); -1 = can't get there.
+    NavFill(B:int)<transacts>:void =
+        var D:[]int = for (I := 0..Nav.Length - 1) do -1
+        if (set D[B] = 0) {}
+        var Q:[]int = array{B}
+        var H:int = 0
+        loop:
+            if (H >= Q.Length):
+                break
+            if (N := Q[H], Ls := Links[N], DN := D[N]):
+                for (M : Ls, DM := D[M], DM < 0):
+                    if (set D[M] = DN + 1) {}
+                    set Q += array{M}
+            set H += 1
+        set NavDist = D
+        set NavTo = B
+
+    # Where to head next on the way to To: straight there when no wall is between, else the waypoint he can see
+    # (within 16 m) that is fewest steps from To. Mazes and rooms would trap a beast that only steers round one box.
+    Route(From:vector3, To:vector3)<transacts>:vector3 =
+        if (Nav.Length = 0 or not Walled[From, To]):
+            To
+        else:
+            B := NearNode(To)
+            if (B <> NavTo):
+                NavFill(B)
+            if (Flat(From, NavAt(B)) < 300.0):
+                To
+            else:
+                var Best:int = -1
+                var BestD:int = 1000000
+                var BestF:float = 100000000.0
+                for (I -> N : Nav, P := V(N(0), N(1), 0.0), F := Flat(From, P), F < 1600.0, F > 150.0, DI := NavDist[I], DI >= 0, not Walled[From, P]):
+                    if (DI < BestD or (DI = BestD and F < BestF)):
+                        set Best = I
+                        set BestD = DI
+                        set BestF = F
+                if (Best >= 0) then NavAt(Best) else NavAt(NearNode(From))
 
     # He steps over low things but walks around anything taller than 2.5 m: aims for the best corner of the first one in the way.
     Around(From:vector3, To:vector3)<transacts>:vector3 =
@@ -903,6 +1060,7 @@ train_test_device := class(creative_device):
             var Cam:logic = false
             if (K := (for (J -> Q : HideCams, not CamUsed[J]) do J)[0], Free := HideCams[K], set CamOf[P] = K):
                 MoveCamera(Free, Eye.Forward, Eye.Left, Eye.Up, H(2), H(3))
+                FPOff(P)
                 Free.AddTo(P)
                 set Cam = true
             Parked := if (C.TeleportTo[V(H(0), H(1), ParkUp), MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0)]) then true else false
@@ -925,6 +1083,7 @@ train_test_device := class(creative_device):
     LeaveHide(P:player, R:bt_runner):void =
         if (K := CamOf[P], K >= 0, Cam := HideCams[K]):
             Cam.RemoveFrom(P)
+        FPOn(P)
         if (set CamOf[P] = -1) {}
         if (Keys := GetPlayerInput[P]):
             Keys.RemoveInputMapping(Character.InteractMapping)
@@ -933,6 +1092,7 @@ train_test_device := class(creative_device):
             C.ReleaseFromStasis()
             Place(P, V(H(0) + H(2) * 120.0, H(1) + H(3) * 120.0, 120.0), FaceYaw(H(2), H(3)))
             Print("BT|HIDE out={R.HideAt}")
+        set R.CampSince = Now()
         set R.HideAt = -1
         set R.QuietFrom = -1.0
         GetHud(P).SetQuiet(false, 0.0, false)

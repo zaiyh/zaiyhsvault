@@ -1,0 +1,8 @@
+All textures from Poly Haven (polyhaven.com), CC0 public domain.
+{
+ "grass": "leafy_grass",
+ "dirt": "forest_ground_04",
+ "snow": "snow_02",
+ "asphalt": "worn_asphalt",
+ "concrete": "dirty_concrete"
+}

@@ -1,0 +1,10 @@
+All textures from Poly Haven (polyhaven.com), CC0 public domain.
+{
+ "mansion_wall": "decrepit_wallpaper",
+ "mansion_floor": "old_wood_floor",
+ "hospital_wall": "painted_plaster_wall",
+ "hospital_floor": "dirty_tiles",
+ "ward_wall": "peeling_painted_wall",
+ "ward_floor": "damaged_concrete_floor",
+ "ceiling": "ceiling_interior"
+}

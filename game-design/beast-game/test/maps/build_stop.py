@@ -70,8 +70,30 @@ def stretch(kind, a, x0, y0, x1, y1, top=0):
         for j in range(ny): s.put(kind, p, x0 + (i + .5) * b[3] * kx - b[0] * kx, y0 + (j + .5) * b[4] * ky - b[1] * ky, top - (b[2] + b[5]), 0, (kx, ky, 1))
 # ---- ground
 if "ground" in S:
-    stretch("Ground", S["ground"], -HALF - 256, -WY - 700, WX + 700, WY + 700, top=4)
+    GT = {"grass": "grass", "dirt": "dirt", "conc": "concrete", "road": "asphalt", "snow": "snow"}.get(S["ground"])
+    if GT: s.put("Ground", f"/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Ground/SM_Ground_{GT}.SM_Ground_{GT}", 0, 0, 0)   # CC0 photo ground, sharp (zaiyh 2026-12-17)
+    else: stretch("Ground", S["ground"], -HALF - 256, -WY - 700, WX + 700, WY + 700, top=4)
 for k, (a, *r) in enumerate(S.get("patches", [])): stretch("Path", a, *RECT(*r), top=7 + k % 3)
+# ---- station (zaiyh 2026-12-17: every stop has a train station): low platform along the train, arches, flat roof, benches, lamps, signs
+def station():
+    PP = {o["name"]: o["path"] for o in json.load(open(f"{H}/palette.json"))}
+    g = lambda n: next(v for k, v in PP.items() if k.startswith(n))
+    FL, AR, RF, BN, SG, HL = map(g, ("BP_GrandStation_Floor_A_B", "BP_GrandStation_Support_Arch_A_A", "BP_GrandStation_Roof_Half_D_A", "BP_Outdoor_Bench_A", "BP_Commerce_HangingSign_A", "BP_LightSource_HangingLightLong"))
+    X0, X1, YS, TOP = -1750, -726, 2600, 8                                     # platform: from the train's side to 7 m in front of the maze
+    for i in range(2):
+        for j in range(10): s.put("Station", FL, X0 + 268 + 512 * i, -YS + 260 + 520 * j, TOP - 12, 0, (512 / 536, 520 / 536, 1))
+    kx = (X1 - X0) / 512
+    for y in (-2500, -1350, 1350, 2500):                                       # arches across the platform, none where players land (|y| < 900)
+        s.put("Station", AR, X0 + 256 * kx, y, 0, 0, (kx, 1, 1.4))
+    for i in range(2):
+        for j in range(10): s.put("Station", RF, X0 + (256 + 512 * i) * kx / 2, -YS + 520 * (j + 1), 1.4 * 388 + 21, 0, (kx / 2, 520 / 273, 1))
+    for y in (-1900, -700, 700, 1900):
+        s.put("Station", BN, X1 - 80, y, TOP, 90)                              # benches along the back, facing the train
+        s.put("Station", HL, -1240, y, 1.4 * 388, 0, .55)
+        s.light(-1240, y, 300, COL["warm"], 2.5, 70)
+    for y in (-900, 900): s.put("Station", SG, -1240, y, 360, 90, 1.6)
+    OCC.append((X0, -YS, X1 + 150, YS))
+station()
 # ---- border
 B = S.get("border")
 if B:
@@ -92,6 +114,161 @@ if B:
     for i, c in enumerate(range(-6000, 6001, 900)):                      # a dark tree line outside the walls, then fog
         for x, y in ((c + 3000, WY + 260), (c + 3300, -WY - 260), (WX + 260, c + 150)):
             if T and pal(T[i % len(T)]) and x < WX + 400: s.fit("Trees", pal(T[i % len(T)]), x, y, -15, 1000 + 150 * (i % 3), R.choice((0, 90, 180, 270)))
+# ---- maze layer (zaiyh 2026-12-17: no open fields; horror maps hide what is ahead)
+# A braided maze over the map: 14 m yards walled off with solid pieces taller than a player. Every wall run has a
+# doorway placed off-centre (blind corners, no straight sightline through two yards), dead ends get a second way out
+# (never cornered), and 30% of the walls are left out so there are loops and a few bigger yards.
+def maze():
+    al = S.get("maze") or (S["houses"][0]["wall"] if S.get("houses") else (B or {}).get("wall"))
+    p = pal(al) if al else None
+    if not p: print("no maze wall"); return
+    b = s._probe(p, 0); along_x = b[3] >= b[4]; h = S.get("maze_h", 420); k = h / b[5]; w = max(b[3], b[4]) * k * .97
+    if w > 900: k *= 900 / w; w = 900                                        # long pieces (containers) shrink to fit the runs
+    C, x0 = 1100, XMIN + 1100                                                 # cell size; leave 11 m of open ground in front of the train
+    nx, ny = int((XMAX - x0) // C), int(2 * YMAX // C); y0 = -ny * C / 2
+    seen, walls, st = {(0, ny // 2)}, set(), [(0, ny // 2)]
+    for i in range(nx):
+        for j in range(ny):
+            if i + 1 < nx: walls.add(((i, j), (i + 1, j)))
+            if j + 1 < ny: walls.add(((i, j), (i, j + 1)))
+    while st:                                                                 # depth-first maze, then braid
+        c = st[-1]; nb = [(c[0] + dx, c[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= c[0] + dx < nx and 0 <= c[1] + dy < ny and (c[0] + dx, c[1] + dy) not in seen]
+        if not nb: st.pop(); continue
+        n = R.choice(nb); seen.add(n); st.append(n); walls.discard((min(c, n), max(c, n)))
+    for wl in list(walls):
+        if R.random() < .08: walls.discard(wl)
+    deg = lambda c: 4 - sum(1 for wl in walls if c in wl) - (c[0] in (0, nx - 1)) - (c[1] in (0, ny - 1))
+    for i in range(nx):
+        for j in range(ny):
+            if deg((i, j)) < 2:
+                for wl in [wl for wl in walls if (i, j) in wl]: walls.discard(wl); break
+    n = 0
+    for (a1, a2) in walls:
+        vert = a1[1] == a2[1]                                                 # cells side by side along x: the wall runs along y
+        if vert: X0, Y0 = x0 + (a1[0] + 1) * C, y0 + a1[1] * C
+        else: X0, Y0 = x0 + a1[0] * C, y0 + (a1[1] + 1) * C
+        gw = 380; lo = gw if R.random() < .5 else 0; span = C - gw            # doorway at one end of the wall: a blind corner, rest solid
+        gc = gw / 2 if lo else C - gw / 2; DOORS[(a1, a2)] = (X0, Y0 + gc) if vert else (X0 + gc, Y0)
+        m = max(1, math.ceil(span / (w * .92)))
+        for q in range(m):
+            c0 = lo + (q + .5) * span / m
+            x, y = (X0, Y0 + c0) if vert else (X0 + c0, Y0)
+            yaw = (90 if along_x else 0) if vert else (0 if along_x else 90)
+            if s.fit("Maze", p, x, y, 0, h, yaw, True): n += 1
+            OCC.append((x - (60 if vert else w / 2), y - (w / 2 if vert else 60), x + (60 if vert else w / 2), y + (w / 2 if vert else 60)))
+    print("maze", nx, "x", ny, "yards,", len(walls), "walls,", n, "pieces", flush=True)
+    grid_nav(nx, ny, x0, y0, C, DOORS)
+def grid_nav(nx, ny, x0, y0, C, doors, solid=(), outer=None):
+    """Route graph for the beast (Verse plans a path on it): yard centres, the doorway in every wall, an open ring round the
+    maze (front strip by the train, north and south lanes). Pairs with no wall are joined directly, solid pairs not at all.
+    outer None: every edge yard opens onto the ring (outdoor maze); else only the entrances in outer {(i, j, side): (x, y)}."""
+    P, E = s.nav
+    def node(x, y): P.append([round(x), round(y)]); return len(P) - 1
+    def link(a, b): E.append([a, b])
+    cell = {(i, j): node(x0 + (i + .5) * C, y0 + (j + .5) * C) for i in range(nx) for j in range(ny)}
+    for i in range(nx):
+        for j in range(ny):
+            for n2 in ((i + 1, j), (i, j + 1)):
+                if n2 not in cell or ((i, j), n2) in solid: continue
+                d = doors.get(((i, j), n2))
+                if d: k = node(*d); link(cell[(i, j)], k); link(k, cell[n2])
+                else: link(cell[(i, j)], cell[n2])
+    front = [node(x0 - 550, y0 + (j + .5) * C) for j in range(ny)]
+    for j in range(ny): j and link(front[j - 1], front[j])
+    lanes = {}
+    for sg, jj, f in ((-1, 0, front[0]), (1, ny - 1, front[-1])):
+        lane = lanes[sg] = [node(x0 + (i + .5) * C, sg * (YMAX - 150)) for i in range(nx)]
+        link(f, lane[0])
+        for i in range(nx): i and link(lane[i - 1], lane[i])
+    if outer is None:
+        for j in range(ny): link(front[j], cell[(0, j)])
+        for sg, jj in ((-1, 0), (1, ny - 1)):
+            for i in range(nx): link(lanes[sg][i], cell[(i, jj)])
+    else:
+        for (i, j, side), d in outer.items():
+            k = node(*d); link(k, cell[(i, j)])
+            link(k, front[j] if side == "W" else lanes[-1][i] if side == "S" else lanes[1][i] if side == "N" else lanes[1][-1])
+# ---- indoor maps (zaiyh 2026-12-17: 4-5 maps are one big building), laid out like Lethal Company / Resident Evil
+# (indoor_layout.py, MAP-DESIGN.md): main hall from the entrance foyer, jogging cross corridors with partitions, wing
+# corridors closing loops, rooms off them, a 20 m hall, a mini maze, a dead-end closet and a bricked door at the foyer,
+# fire exits far away. Photo floors, 7 m ceiling (the beast is 6.5 m), main hall lit, side corridors mostly dark.
+def building():
+    from indoor_layout import layout
+    I = S["indoor"]; th = I["theme"]; K = "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Indoor/SM_In_"
+    WALL, DOOR, FLOOR = (f"{K}{th}_{p}.SM_In_{th}_{p}" for p in ("Wall", "Door", "Floor"))
+    U, x0 = 400, -100
+    NX, NY = int((XMAX - 300 - x0) // U), int((2 * YMAX - 600) // U); y0 = -NY * U / 2
+    L = layout(NX, NY, R); reg, kind = L["reg"], L["kind"]
+    cx = lambda u: x0 + u * U; cy = lambda v: y0 + v * U
+    for i in range(0, NX, 2):
+        for j in range(0, NY, 2):
+            a, b = min(2, NX - i), min(2, NY - j); s.put("Floor", FLOOR, cx(i + a / 2), cy(j + b / 2), 6, 0, (a, b, 1))
+    for i in range(0, NX, 4):
+        for j in range(0, NY, 4):
+            a, b = min(4, NX - i), min(4, NY - j); s.put("Roof", FLOOR, cx(i + a / 2), cy(j + b / 2), 720, 0, (a, b, 1))
+    def piece(path, x, y, vert, solid):
+        s.put("House", path, x, y, 0, 90 if vert else 0, 1)
+        segs = [(0, 200)] if solid else [(-180, 20), (170, 30)]                  # a doorway's two jambs are cover, its opening is not
+        for o, h in segs:
+            px, py = (x, y + o) if vert else (x + o, y)
+            s.cover.append([round(px), round(py), 12 if vert else h, h if vert else 12, 700])
+            OCC.append((px - (40 if vert else h), py - (h if vert else 40), px + (40 if vert else h), py + (h if vert else 40)))
+    def edge_at(a, b):
+        return (cx(b[0]), cy(a[1] + .5), True) if a[1] == b[1] else (cx(a[0] + .5), cy(b[1]), False)
+    for (a, b), v in L["edges"].items():
+        if v == "O": continue
+        x, y, vert = edge_at(a, b)
+        piece(DOOR if v in "DB" else WALL, x, y, vert, v == "W")
+        if v == "B":                                                            # bricked: a doorway with a wall right behind it
+            side = 1 if reg[b[0]][b[1]] == L["brick"] else -1
+            piece(WALL, x + (25 * side if vert else 0), y + (0 if vert else 25 * side), vert, True)
+    for i in range(NX):
+        for j in range(NY):
+            for side, (ok, x, y, vert) in (("W", (i == 0, cx(0), cy(j + .5), True)), ("E", (i == NX - 1, cx(NX), cy(j + .5), True)),
+                                           ("S", (j == 0, cx(i + .5), cy(0), False)), ("N", (j == NY - 1, cx(i + .5), cy(NY), False))):
+                if ok: piece(DOOR if (i, j, side) in L["out"] else WALL, x, y, vert, (i, j, side) not in L["out"])
+    P, Lk = L["nav"]; base = len(s.nav[0])
+    s.nav[0].extend([round(cx(u)), round(cy(v))] for u, v in P); s.nav[1].extend([a + base, b + base] for a, b in Lk)
+    cells = {}
+    for i in range(NX):
+        for j in range(NY): cells.setdefault(reg[i][j], []).append((i, j))
+    rooms = [r for r, k in kind.items() if k in ("room", "hall") and r in cells]
+    def north_solid(r, i0, i1, j1):
+        """The hiding place stands against the room's north wall, middle: that wall must be solid, not a doorway or a fire exit."""
+        mid = (i0 + i1) / 2; cols = [i for i in range(i0, i1) if abs(i + .5 - mid) < 1]
+        return all(L["edges"].get(((i, j1 - 1), (i, j1))) == "W" if j1 < NY else (i, NY - 1, "N") not in L["out"] for i in cols)
+    for r in rooms:                                                             # hiding places go inside the rooms
+        cs = cells[r]; i0, j0, i1, j1 = min(c[0] for c in cs), min(c[1] for c in cs), max(c[0] for c in cs) + 1, max(c[1] for c in cs) + 1
+        if not north_solid(r, i0, i1, j1): continue
+        s.houses.append([round(cx((i0 + i1) / 2)), round(cy((j0 + j1) / 2)), round((i1 - i0) * U / 2 - 30), round((j1 - j0) * U / 2 - 30)])
+    R.shuffle(s.houses)
+    lit = 0
+    for r, cs in cells.items():                                                 # light: main hall and foyer bright, side corridors patchy, a third of the rooms
+        k = kind.get(r)
+        if k == "foyer" or (k == "corridor" and len(cs) == 2 * (NX - 2)):
+            pts = cs[::6]
+        elif k == "corridor": pts = [c for c in cs[::5] if R.random() < .45]
+        elif k in ("room", "hall") and R.random() < .35: pts = [cs[len(cs) // 2]]
+        else: pts = []
+        for i, j in pts:
+            s.light(cx(i + .5), cy(j + .5), 560, COL.get(R.choice(I["lights"]), COL["warm"]), 2.0, 50, R.choice(("Constant", "Constant", "Flicker", "ShortCircuit"))); lit += 1
+    for kd, al, n, h, cover in I["furn"]:
+        ok = [a for a in al if pal(a)]; put = 0
+        for _ in range(n * 40):
+            if put >= n or not ok: break
+            r = R.choice(rooms); i, j = R.choice(cells[r]); side = R.randrange(4); u = R.uniform(-120, 120)
+            x, y = cx(i + .5) + (u if side < 2 else (-1 if side == 2 else 1) * 120), cy(j + .5) + (u if side >= 2 else (-1 if side == 0 else 1) * 120)
+            if free(x, y, 100) and fitted(kd, R.choice(ok), x, y, (0, 180, 90, 270)[side] + R.randint(-6, 6), h * R.uniform(.9, 1.1) if h else None, cover, 6): put += 1
+    clut = [a for a in I.get("corridor", []) if pal(a)]; put = 0                # clutter along the corridor walls: cover, and corners to peer round
+    cor = [c for r, cs in cells.items() if kind.get(r) == "corridor" for c in cs]
+    for i, j in R.sample(cor, min(len(cor), 60)):
+        if put >= len(cor) // 4 or not clut: break
+        horiz = (i + 1, j) in cor or (i - 1, j) in cor; sd = R.choice((-1, 1))
+        x, y = cx(i + .5) + (0 if horiz else sd * 140), cy(j + .5) + (sd * 140 if horiz else 0)
+        if free(x, y, 90) and fitted("Clutter", R.choice(clut), x, y, (90 if horiz else 0) + (180 if sd < 0 else 0), None, True, 6): put += 1
+    print("building", th, NX, "x", NY, "units,", len(rooms), "rooms,", sum(v == "D" for v in L["edges"].values()), "doorways,", lit, "lights,", len(P), "route nodes", flush=True)
+DOORS = {}
+building() if S.get("indoor") else maze()
 # ---- houses
 def house(hs):
     wp = pal(hs["wall"]); b = s._probe(wp, 0); along_x = b[3] >= b[4]; hh = hs.get("h", b[5]); k = hh / b[5]; w = max(b[3], b[4]) * k
@@ -154,7 +331,13 @@ def spots(n, taken, gap=260):
         g = s.ground(x, y)
         if g is not None and g <= 50: got.append([x, y])
     return got if len(got) >= n or gap < 150 else got + spots(n - len(got), taken + got, gap - 60)
+def deep(n, taken):
+    """Risk by depth (Lethal Company): spots farther from the train are likelier, so the best haul is the longest walk back."""
+    got = []
+    for p in spots(n * 3, taken):
+        if len(got) < n and R.random() < .2 + .8 * (p[0] - XMIN) / (XMAX - XMIN): got.append(p)
+    return got + spots(n - len(got), taken + got) if len(got) < n else got
 for k, n in (("seeds", 24), ("bottles", 14)):
-    for p in [[X(a), Y(b)] for a, b in S[k]] if S.get(k) else spots(n, s.seeds): getattr(s, k[:-1])(*p)
+    for p in [[X(a), Y(b)] for a, b in S[k]] if S.get(k) else deep(n, s.seeds) if k == "seeds" else spots(n, s.seeds): getattr(s, k[:-1])(*p)
 if BAD: print("unresolved pieces:", BAD)
 s.finish(); sheet()

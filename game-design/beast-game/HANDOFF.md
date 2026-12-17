@@ -417,3 +417,19 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 - Save: LevelToolset.SaveCurrentLevel saves everything in one call (it times out the 60 s client but finishes); per-actor SaveActor is ~24/min.
 - Compiled: 0 errors. Not played yet.
 - Next: own sharp ground textures (waiting on zaiyh: CC0 download from Poly Haven or Blender procedural).
+
+## 2026-12-17 evening: suspense maps, indoor buildings, stations, smarter beast, first person
+- Research (Lethal Company, RE Spencer Mansion, DOORS, UEFN horror build-along): MAP-DESIGN.md "How other horror games build their maps".
+- Every stop has a small station (platform + arched roof + benches + lamps). Outdoor maps have a maze of the map's own wall
+  piece (11 m cells, doorway at one end of each wall); median sightline 9-14 m (carnival 14.9 m, slightly open).
+- Indoor maps THE MANSION / THE HOSPITAL / INSANE WARD (one building each, Poly Haven CC0 textures, kit from
+  blender/indoor_kit.py, layout from test/maps/indoor_layout.py): foyer with a decoy closet + bricked door, 8 m main hall with
+  baffles, jogging cross corridors with partitions, wing corridors (loops), ~80 rooms, a 20 m hall, a mini maze, fire exits.
+  Median sightline 6.2 m. Not yet 2 floors (needs floor-aware catching).
+- Beast follows a route graph (Nav/Links in bt_stops.verse) through doors; Route() in game.verse.in.
+- Seeds richer deeper in (risk by depth). Ground = photo textures (blender/ground_src, CC0), tinted to night colours.
+- game.verse.in: all maps random order, no repeats, last run's maps last (nest = Hard finale); first person on by default,
+  lobby button ViewButton toggles; flashlight from FlashGranter (zaiyh must drag the Flashlight item onto it once);
+  footsteps heard 12 m through walls; campers (25 s still) get visited; blackouts in long chases (stop_light_tag lights).
+- Not played yet. Watch in the log: BT|VIEW fpcams/flash/lights counts, BT|ORDER, BT|CAMP, BT|BLACKOUT.
+- Possible clash: left click throws a bottle and may also be the flashlight's button.

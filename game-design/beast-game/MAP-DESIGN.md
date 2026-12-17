@@ -65,3 +65,52 @@ The Hospital gets too few because it has almost no tall cover; fixing its dead z
 - If he was chasing you and saw you get in, hiding fails: he goes straight to it.
 - Searching, one time in three he walks up to a nearby hiding place and peers at it. If you keep quiet he walks on.
 - If the train leaves while you hide, you missed it.
+
+## Suspense, not open fields (zaiyh 2026-12-17: "there shouldn't just be open areas where you see everything")
+Research (Resident Evil Requiem level team, Alien: Isolation team, Dead by Daylight maps, horror design theses):
+1. **Hide what is ahead.** RE Requiem's team adds corners where real buildings would have none and puts partitions just ahead of the player so the threat stays hidden until you step past. Suspense = you know he is near but not where.
+2. **Short sightlines.** Players fill unseen space with their imagination; a field where you see everything has no fear. Target: median sightline at eye height under 14 m (measured, see below).
+3. **Never cornered.** Alien: Isolation's designers made sure the player is never trapped with no way out: loops, side rooms, second exits. Every yard in our maze has 2+ ways out.
+4. **Off-centre doorways = blind corners.** A doorway in the middle of a wall lines up with the next one and gives a long view; we put each one at 20/35/65/80% along the wall so you can never see through two yards.
+5. **Sound tells you he is near, sight doesn't.** Isolation's hiss and directional sound carry the fear (we already have the heartbeat + footsteps; keep them).
+6. **Mix tight and open.** Isolation 2 adds open ground to its corridors for contrast: 30% of maze walls are left out, giving some bigger yards between the tight ones, and 11 m stays open in front of the train.
+
+### How it's built (build_stop.py maze())
+- The play area becomes a grid of 14 m yards. A depth-first maze is carved, then braided: 30% more walls removed and every dead end opened, so there are loops.
+- Walls: each map's own solid piece (farm barn walls, cemetery crypt walls, mansion hedges, mine palisade, scrapyard fence...), 4.2 m tall so you can't see over.
+- stoplib.sightlines() traces 8 directions from a 12 m grid at eye height (cap 40 m). Check fails if the median is over 14 m.
+
+Sources: domusweb.it (RE Requiem architecture), pcgamer.com (making of Alien: Isolation), deadbydaylight.wiki.gg (maze tiles), gamedeveloper.com (horror level design: tension and chase).
+
+## How other horror games build their maps (studied 2026-12-17, YouTube transcripts read in the browser)
+**Lethal Company** ("How Lethal Company Mastered Multiplayer Horror", randomfireisbad):
+- The interior is a branching tree of rooms and corridors that grows from the main entrance; branches merge into loops (modders resize tiles to one grid so branches can join).
+- First junction: three doors, two of them decoys (bricked up, an empty office, a dead end). Hallways curve and branch: corners and choke points everywhere, you can't see into the next room until you're in it.
+- Special rooms between the plain ones: small mazes, big open halls. No windows; only artificial light.
+- First loot is near the entrance; the deeper you go, the easier you get lost and the further the walk back (risk by depth). Fire exits are a second, far-off way out.
+- Random layout every visit, so nobody can memorise it; the group drifts apart because people move at different speeds, and alone is when the scares land.
+
+**Resident Evil, Spencer Mansion** ("Art of the Level"):
+- A hub with two mirrored wings, looping paths, shortcuts; one corridor is used 8 times in a perfect run. The playable area keeps widening and rarely cuts you off.
+- Familiarity is the weapon: the second time through a known hallway, something changes (dogs through the window on the second pass, a broken door knob forces the long way round). The remake moved items and routes so veterans couldn't rely on memory.
+
+**Roblox DOORS** ("Studying the Game Design of DOORS"):
+- A random line of handmade rooms with gimmicks (levers, locks). Monsters only spawn when the room has somewhere to hide: random but never unfair.
+- Fixed set pieces at the same rooms every run (room 50, room 100) between random ones. Lights flicker and noise rises before a monster arrives. A blind monster hunts by sound. A lit path during chases so the player isn't lost.
+
+**Fortnite/UEFN horror** ("Designing Horror Islands w/ ItsBlind", UEFN build along):
+- Cramped hallways with lots of cross-sections: a long hall with ten side openings says "it could come from any side".
+- Light guides the eye: light the hallway, leave the corner dark so turning it feels nervous; keep the main hall bright, the side halls dark. Exponential height fog on the lights.
+- Blackout events, more likely the longer a chase lasts; lights flicker near the player.
+- Monster hearing: a medium radius (about 25 m) draws him over, loud noise starts a chase; a memory heat map so players camping in one corner get found.
+- Sound pulls players into the dark (a ringing phone, a radio at the end of an unlit hall).
+- Level streaming keeps several big environments from tanking performance.
+
+### What this means for Beast Train
+1. **Indoor maps: corridors + rooms, not a grid of equal rooms.** A main hall from the entrance, side corridors with many doorways, rooms off them, a few special rooms (big hall, mini maze, dead-end closets). Branches join back into loops; fire exits (side entrances) far from the main one.
+2. **Decoy doors at the start**: the entrance junction offers three ways, one bricked, one a dead end.
+3. **Risk by depth**: few seeds near the train/entrance, more and better ones deep inside (golden seeds at the far end).
+4. **Lights**: main halls lit, side halls and corners dark; flicker near the beast; blackout chance rising with chase length (Verse).
+5. **Replayability (our maps are built once, so the layout itself can't reshuffle)**: per run, Verse picks which doors are barricaded (props moved in/out), where seeds, bottles and hiding places go, and where the beast starts. Same building, different routes each run, the RE "door knob breaks" trick.
+6. **Beast**: hearing radius that draws him to noise through walls, plus a memory of where players have been so campers get found (we have Search/Prowl; add the heat map).
+7. **Fixed set pieces**: one scripted scare per map at the same spot every run (the Figure's room 50), between the random parts.

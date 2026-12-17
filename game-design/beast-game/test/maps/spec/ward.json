@@ -1,0 +1,102 @@
+{
+ "tile": [
+  3,
+  0
+ ],
+ "rng": 23,
+ "ground": "conc",
+ "border": {
+  "wall": "fence",
+  "h": 320,
+  "post": "post",
+  "trees": [
+   "dead",
+   "pine"
+  ]
+ },
+ "pal": {
+  "conc": "?concrete floor tile",
+  "fence": "?brick wall",
+  "post": "?brick pillar",
+  "dead": "?dead tree",
+  "pine": "Asteria_DarkPine_Tree",
+  "bed": "?hospital bed",
+  "wheel": "?wheelchair",
+  "gurney": "?stretcher gurney",
+  "cab": "?medical cabinet",
+  "screen": "?hospital curtain divider",
+  "trash": "?trash bags pile",
+  "lamp": "?street light pole",
+  "bunk": "Apollo_SharkPrison_BunkBed_01",
+  "toilet": "Athena_Prop_Bathroom_PrisonToilet",
+  "chair": "DarkVillage_Chair_01",
+  "cage": "?metal cage",
+  "desk": "?old desk",
+  "barrel": "DarkVillage_Barrel_01",
+  "bars": "?prison bars wall"
+ },
+ "indoor": {
+  "theme": "ward",
+  "lights": [
+   "cold",
+   "white",
+   "red",
+   "green"
+  ],
+  "furn": [
+   [
+    "Cells",
+    [
+     "bunk",
+     "bed",
+     "cage",
+     "bars",
+     "cab",
+     "desk"
+    ],
+    80,
+    null,
+    true
+   ],
+   [
+    "Props",
+    [
+     "toilet",
+     "wheel",
+     "chair",
+     "trash",
+     "barrel",
+     "gurney"
+    ],
+    90,
+    null,
+    false
+   ]
+  ],
+  "corridor": [
+   "cab",
+   "gurney",
+   "wheel",
+   "cage",
+   "barrel",
+   "trash"
+  ]
+ },
+ "scatter": [
+  [
+   "Props",
+   [
+    "lamp",
+    "trash"
+   ],
+   2,
+   [
+    -800,
+    -1900,
+    -650,
+    1900
+   ],
+   null
+  ]
+ ]
+}
