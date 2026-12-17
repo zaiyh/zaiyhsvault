@@ -349,7 +349,12 @@ He tests when he's back and says what to fix. No approval needed between rounds.
 - ALL 12 PASS finish(): farm, gas_station, camp, main_street, snow_yard, mine, cemetery, scrapyard, carnival, hospital, mansion, nest (16-20 seeds, 9-11 bottles, 15-23 cover, 107-257 pieces). Tiles: see each spec's "tile".
 - stoplib fix: finish() no longer counts unused size probes as pieces.
 - gen_stops (12 stops) -> trains.py (86 pieces: car + engine + hopper + 4 track at every stop, ride train; raised to z 6 to sit on the new ground) -> build_game: 0 errors, real meshes for tunnel/seed/bottle.
-- Saved with `save_maps.py` (MAP*, TRS_*).
+- Saved with `save_maps.py`: 1998 actors (MAP*, TRS_*), 0 failed. Each save shows a harmless "Unable to check out from revision control" dialog that closes itself.
+- Session launch (session.py) NOT done yet:
+  1. First try: validation failed because the game device's saved file still pointed at 5 deleted actors (old @editable billboards EasyLabel/MediumLabel/HardLabel/StartLabel and the EndGame device from round 1 code). Re-saving the device fixed it (0 stale references).
+  2. Second try: validation passed, then "Failed to find a server through matchmaking" (Epic side / client).
+  3. Third try: "The Play command is not currently available."
+  So zaiyh launches it himself: Launch Session in UEFN. Then `python session.py logs` reads the BT| lines.
 - Known / check in the playtest:
   - Editor renders of some maps (gas_station, scrapyard, mine, snow_yard, hospital) show big plank-like shapes and "ceilings" that nothing in the map explains and traces don't hit. Best guess: stale World Partition HLOD proxies from earlier builds. If they show in game, rebuild HLODs (Build > World Partition HLODs) or tell me.
   - Deleted old map actors: SaveActor can't save a deletion. Press Save All (Ctrl+Shift+S) in UEFN once so they don't come back.
