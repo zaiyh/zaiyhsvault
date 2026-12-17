@@ -403,3 +403,17 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 - No START prompt: SM_Start was imported with an auto collision hull around the whole sign, enclosing the button device. Now CTF_UseComplexAsSimple (simple collision removed). Logs showed the 3 buttons were found and subscribed, and the doors work (BT|DOOR picked).
 - Blurry signs and trophy wall: textures had LODBias 1-2 (the trophy wall was showing at 1024 px). sharp.py sets LODBias 0 on every game texture; station and HUD art go in TEXTUREGROUP_UI, never streamed.
 - Stop maps visible from the lobby: station.py now uses solid walls instead of arched windows, plus a wall behind the tracks (Backdrop). 225 STN_ pieces placed and saved.
+
+### 2026-12-17 night: maps 3x, barriers, fog (zaiyh ran off his map into others)
+- Grid moved: COLS (-2000, 14000, 30000), ROWS (-28000, -10000, 10000, 28000); the y=0 row stays free for the ride tunnel.
+- Play area per map: x -1250..7650, y +-7400, about 10x the old area. Walls at x 7850 and y +-7600, a tree line outside them.
+- Barrier: one Barrier device per map, HOLLOW BOX, 20 x 30 x 40 tiles (1 tile = 512 cm, centred, sizes come in whole steps up to 20, then 30, 40...), Always on, invisible.
+- build_stop.py scales the old specs (KX 2.7, KY 3.6), adds 3 more buildings per spec house, 2 more of every landmark, 14 tree clumps, scatter x7, lights x2.
+- stoplib.ground_all() drops every prop onto what is under it; 0 floating on all 12 maps (it can't see a mesh whose bounds hang below its wheels: check close-ups in play).
+- main_street and cemetery are now specs (stops/spec/*.json), the old hand scripts are retired.
+- Hides: 30 per map (one inside each building first); 39-44% of every map is within 8 m of one. Plus 100-180 cover pieces per map.
+- BeastStart 4500 (he starts 56 m from the train).
+- Fog: Day Sequence device, FogDensity 0.25, Secondary 0.25, MaxOpacity 1.0, dark blue-black colour (fog.py). Not visible in editor renders: judge in play.
+- Save: LevelToolset.SaveCurrentLevel saves everything in one call (it times out the 60 s client but finishes); per-actor SaveActor is ~24/min.
+- Compiled: 0 errors. Not played yet.
+- Next: own sharp ground textures (waiting on zaiyh: CC0 download from Poly Haven or Blender procedural).

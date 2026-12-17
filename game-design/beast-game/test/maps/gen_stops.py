@@ -4,7 +4,7 @@ H=os.path.dirname(os.path.abspath(__file__)); ORDER=[("farm","FOGGY FARM"),("gas
 # Hiding places (lockers 0 / tables 1) by map theme, cycled.
 KINDS=dict(farm=[1,0],gas_station=[0,1],camp=[1,1,0],main_street=[0,1],snow_yard=[0,1],mine=[0],cemetery=[1,0],scrapyard=[0],carnival=[0,1],hospital=[0,0,1],mansion=[1,0],nest=[0,1])
 HALF={0:(40,55),1:(57,120)}         # prop half depth / half width (cm): locker 80x110, table 114x240 with its chair
-LAND=(-1150,0); NHIDE=6
+LAND=(-1150,0); NHIDE=30                  # zaiyh 2026-12-17: maps 3x, so many more places to hide
 def inside(x,y,b,m): return abs(x-b[0])<b[2]+m and abs(y-b[1])<b[3]+m
 def hides(d,kinds):
     """Back against a tall piece of cover, door facing out, spread out over the map (farthest-point), never near the landing."""
@@ -16,23 +16,26 @@ def hides(d,kinds):
                 k=kinds[len(cand)%len(kinds)]; hd,hw=HALF[k]
                 if ax==0: x,y,dx,dy=b[0]+sg*(b[2]+hd+15),b[1]+t*b[3],sg,0
                 else: x,y,dx,dy=b[0]+t*b[2],b[1]+sg*(b[3]+hd+15),0,sg
-                if not(-1100<x<1900 and -1900<y<1900) or ((x-LAND[0])**2+(y-LAND[1])**2)**.5<900: continue
+                if not(-1100<x<7500 and -7250<y<7250) or ((x-LAND[0])**2+(y-LAND[1])**2)**.5<900: continue
                 ex,ey=(hd,hw) if ax==0 else (hw,hd)                 # footprint half sizes along x / y
                 if any(abs(x-c[0])<c[2]+ex+10 and abs(y-c[1])<c[3]+ey+10 for c in d["cover"]): continue
                 cand.append((x,y,dx,dy,k))
     got=[]
+    for hx,hy,ex,ey in d.get("houses",[])[:NHIDE//2]:          # one inside every building first, back to the north wall, facing the door side
+        k=kinds[len(got)%len(kinds)]; hd,hw=HALF[k]
+        if ey>hd+60 and ex>hw+60: got.append((hx,hy+ey-hd-40,0,-1,k,"in"))
     while cand and len(got)<NHIDE:
         far=lambda c: min([((c[0]-g[0])**2+(c[1]-g[1])**2)**.5 for g in got]+[((c[0]-LAND[0])**2+(c[1]-LAND[1])**2)**.5*.6])
         best=max(cand,key=far)
         if far(best)<700: break
         got.append(best); cand.remove(best)
-    for i,g in enumerate(got): got[i]=g[:4]+(kinds[i%len(kinds)],)
+    for i,g in enumerate(got): got[i]=g[:4]+(g[4] if len(g)>5 else kinds[i%len(kinds)],)
     return got
 def measure(d,hs):
     """Share of the play area within 8 m of a hiding place; median seed -> nearest hiding place (m)."""
     near=tot=0
-    for x in range(-1200,2000,200):
-        for y in range(-2000,2000,200):
+    for x in range(-1200,7600,400):
+        for y in range(-7400,7400,400):
             tot+=1; near+=any(((x-h[0])**2+(y-h[1])**2)**.5<800 for h in hs)
     sd=sorted(min([((q[0]-h[0])**2+(q[1]-h[1])**2)**.5 for h in hs] or [9999]) for q in d["seeds"])
     return near*100//tot, sd[len(sd)//2]/100 if sd else 0

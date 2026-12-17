@@ -84,7 +84,7 @@ train_test_device := class(creative_device):
     LandForward:float = -1150.0
     HopperForward:float = -1480.0
     HopperLeft:float = -330.0
-    BeastStart:float = 1750.0
+    BeastStart:float = 4500.0      # maps are 3x since 2026-12-17: he starts deep in the map, 56 m from the train
     PlayMin:float = -1200.0
     PlayMax:float = 2000.0
     # --- Beast senses. Measured: crouch-walk 245 cm/s, run 547, mega sprint 775 (energy runs out).
