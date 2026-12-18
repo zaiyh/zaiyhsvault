@@ -112,3 +112,20 @@ The frames are in `fx/`. They are for study only and are never copied.
   - `PreSkinnedPosition`, which makes a pattern stick to the body while it animates, only exists in the vertex shader. Pass it through a `VertexInterpolator`, otherwise the material fails and shows grey.
   - The `Frac` node didn't compile when connected from Python: use x - floor(x).
   - Compile errors show up in `%LOCALAPPDATA%/UnrealEditorFortnite/Saved/Logs/UnrealEditorFortnite.log`.
+
+## Batch 2 (2026-12-18, evening): pictures `uefn_mutations_v3.jpg`, `uefn_tier_presence_v2.jpg`
+- The materials are now rebuilt by script: `uefn/mat_helpers.py` (node helpers + test scene + daylight shots) and `uefn/mutations_b.py`.
+- **Mutations, all good in daylight:**
+  - Cosmic: purple with twinkling stars (fixed)
+  - Glitch: jumping cyan and pink bands plus scanlines (fixed)
+  - Candy: pink and blue swirl stripes (new)
+  - Radiant: gold with sparkles (new; close to Gold, so keep only one of the two)
+  - Crimson: dark red with pulsing veins (new)
+- **13 mutation looks in total:** Gold, Crystal, Shadow, Toxic, Molten, Prism, Frozen, Ghost, Cosmic, Glitch, Candy, Radiant, Crimson.
+- **Tier presence:**
+  - `MI_Ring_Epic/Legendary/Mythic/Secret`: a glowing disc underneath in purple, gold, pink or cyan, bigger and brighter by tier. Reads well on a mid-grey floor; on a white floor it disappears, so the lab floors must not be white.
+  - Edge glow: `M_MonsterTex` gained EdgeGlow (colour, black by default) and EdgePower (7). `MI_Edge_<Tier>` set the colour.
+  - Epic, Legendary and Mythic look right. Secret is still too cyan all over and needs a lower strength.
+- **Verse:** `verse/jar_roll.verse` holds the rarity table (from DESIGN.md), a mutation table with weights and multipliers (starting numbers, about 1 jar in 6 mutated), RollJar, JarIncome and JarLabel, plus `jar_roll_test_device`, which logs a 10,000-roll tally and one jar every 2 s. It compiles clean in UEFN as `/…/StealTycoon/jar_roll.verse`. Not wired to visuals yet.
+- **Crash:** UEFN crashed (access violation) while saving the StealTycoon folder, right after validating `FX/NS_Sparkle_Test`, the copy of a stock Niagara template. The file is moved out of the project (scratchpad quarantine). Don't duplicate stock Niagara templates by script; save single assets with `save_loaded_asset`.
+- **Reopening a project with no clicks:** `ValkyrieProjectManager.open_project(get_project(path), True)` (an editor subsystem). Launching the exe with a project path only opens an empty Untitled world.
