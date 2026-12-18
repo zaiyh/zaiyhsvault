@@ -4,7 +4,7 @@ bevelled edges, turned legs (lathe), soft cushions (subdivided), its own collisi
 blender -b -P furniture_kit.py -- <out dir> [preview] [names...]
   preview: renders a contact sheet <out>/preview.png instead of exporting FBX"""
 import bpy, bmesh, math, os, random, sys
-from mathutils import Vector
+from mathutils import Vector, Matrix
 A = sys.argv[sys.argv.index("--") + 1:]; OUT = A[0]; PREVIEW = "preview" in A; ONLY = [a for a in A[1:] if a != "preview"]
 S = .01                                                                   # cm -> blender metres
 os.makedirs(OUT, exist_ok=True)
@@ -44,7 +44,9 @@ def mats():
     M.update(wood=tmat("M_F_OldWood", "oldwood", 110), wood2=tmat("M_F_Walnut", "walnut", 90), velvet=tmat("M_F_Velvet", "velvet", 45),
              leather=tmat("M_F_Leather", "leather", 70), linen=tmat("M_F_Linen", "linen", 45), marble=tmat("M_F_Stone", "stone", 120),
              rust=tmat("M_F_Rust", "rust", 90), enamel=tmat("M_F_Enamel", "enamel", 80), vinyl=tmat("M_F_Vinyl", "vinyl", 60), steel=tmat("M_F_Steel", "steel", 80),
-             stained=tmat("M_F_Stained", "stained", 60), screen=mat("M_F_Screen", (.05, .5, .2), .2),
+             stained=tmat("M_F_Stained", "stained", 60), red2=tmat("M_F_PaintRed", "paintred", 120), blue2=tmat("M_F_PaintBlue", "paintblue", 120),
+             green2=tmat("M_F_PaintGreen", "paintgreen", 120), cream2=tmat("M_F_PaintCream", "paintcream", 120), yellow2=tmat("M_F_PaintYellow", "paintyellow", 120),
+             tin=tmat("M_F_Tin", "tin", 100), rubber=tmat("M_F_Rubber", "rubber", 40), screen=mat("M_F_Screen", (.05, .5, .2), .2),
              brass=mat("M_F_Brass", (.75, .52, .2), .3, 1), iron=mat("M_F_Iron", (.05, .05, .05), .5, 1), black=mat("M_F_Soot", (.02, .02, .02), .9),
              leaf=mat("M_F_Leaf", (.04, .09, .03), .6, kind="fabric"), soil=mat("M_F_Soil", (.06, .04, .025), .95, kind="stone"),
              red=mat("M_F_Red", (.35, .03, .03), .4), ivory=mat("M_F_Ivory", (.75, .72, .62), .3),
@@ -492,13 +494,196 @@ def cafbench():
         cube(x - 2, -72, 0, x + 2, 72, 4, M["steel"], .5); cube(x - 2, -2, 0, x + 2, 2, 72, M["steel"], .5); cube(x - 2, -72, 38, x + 2, 72, 42, M["steel"], .5)
     for k in range(3): cube(-70 + k * 50, -20, 76, -40 + k * 50, 0, 78, M["steel"], .5)          # trays
 
+
+# ---------------------------------------------------------------- junkyard (zaiyh 2026-12-18: "the junkyard map has no design ... horrible textures")
+PAINTS = ("red2", "blue2", "green2", "cream2")
+def slab(x0, y0, z0, x1, y1, z1, m, R, amt=6, cuts=6):
+    """A box beaten out of shape: subdivided, every point pushed in or out, the top caved in more than the sides."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
+    cx, cy, cz = (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2
+    for v in bm.verts:
+        x, y, z = cx + v.co.x * (x1 - x0), cy + v.co.y * (y1 - y0), cz + v.co.z * (z1 - z0)
+        k = 1.6 if v.co.z > .4 else 1.0
+        v.co = Vector((x + R.uniform(-amt, amt), y + R.uniform(-amt, amt) * k, z + R.uniform(-amt, amt) * .6 * k - (amt * .8 if v.co.z > .4 and abs(v.co.x) < .3 else 0))) * S
+    return _obj("s", bm, m)
+def tyre(x, y, z, r=36, w=24, axis="Y"):
+    """A tyre with a hub hole, standing on edge (axis Y or X) or lying flat (axis Z), centred on x, y, z."""
+    p = [(r * .55, -w / 2), (r * .9, -w / 2), (r, -w * .3), (r, w * .3), (r * .9, w / 2), (r * .55, w / 2), (r * .6, 0), (r * .55, -w / 2)]
+    o = lathe(0, 0, [(a, b) for a, b in p], M["rubber"], 18)
+    o.rotation_euler = {"Y": (math.pi / 2, 0, 0), "X": (0, math.pi / 2, 0), "Z": (0, 0, 0)}[axis]; o.location = (x * S, y * S, z * S); return o
+def crushed(x, y, z, L=300, W=150, H=90, seed=1, paint=None):
+    """One car flattened into a bale: rusty floor pan, one thick crumpled body in its paint, a squashed roof, a dark band of
+    broken glass between them, a wheel and a bumper hanging out. A dark gap under it separates it from the bale below."""
+    R = random.Random(seed); m = M[paint or R.choice(PAINTS)]
+    slab(x - L / 2 + 6, y - W / 2 + 6, z, x + L / 2 - 6, y + W / 2 - 6, z + H * .14, M["black"], R, 3, 3)          # shadow gap
+    slab(x - L / 2 + R.uniform(-6, 6), y - W / 2, z + H * .08, x + L / 2 + R.uniform(-6, 6), y + W / 2, z + H * .25, M["rust"], R, 5)
+    dx = R.uniform(-8, 8); slab(x - L / 2 + dx, y - W / 2 - 2, z + H * .22, x + L / 2 + dx, y + W / 2 + 2, z + H * .72, m, R, 6)   # body
+    rx = R.uniform(-30, 30); slab(x - L * .36 + rx, y - W / 2 + 8, z + H * .7, x + L * .3 + rx, y + W / 2 - 8, z + H, m, R, 6)   # roof
+    for sy in (-1, 1): cube(x - L * .3 + rx, y + sy * (W / 2 - 4) - 3, z + H * .68, x + L * .24 + rx, y + sy * (W / 2 - 4) + 3, z + H * .8, M["glass"], .5)
+    for fx in (-.12, .18): cube(x + L * fx - 1, y + W / 2 + 1, z + H * .3, x + L * fx + 1, y + W / 2 + 3.5, z + H * .66, M["black"], 0)  # door seams
+    o = tyre(x + R.choice((-1, 1)) * L * .33, y + W / 2 + 2, z + H * .42, 30, 12); o.scale = (1, 1, .6)            # a squashed wheel
+    if R.random() < .6: cyl(x - L / 2 + dx, y - W / 2 + 10, z + H * .3, x - L / 2 + dx - 12, y + W / 2 - 10, z + H * .1, 4, M["steel"], 8)
+def crushcar(): crushed(0, 0, 0, seed=3); COLL.append((-155, -80, 0, 155, 80, 92))
+def carstack():
+    R = random.Random(7)
+    for k in range(4): crushed(R.uniform(-12, 12), R.uniform(-6, 6), k * 100, 300, 150, 98, seed=20 + k, paint=PAINTS[(k + 1) % 4])
+    COLL.append((-165, -85, 0, 165, 85, 400))
+def carstack2():
+    R = random.Random(9)
+    for k in range(3): crushed(R.uniform(-15, 15), R.uniform(-8, 8), k * 100, 300, 150, 98, seed=40 + k, paint=PAINTS[(k + 3) % 4])
+    crushed(-40, 0, 300, 220, 140, 80, seed=50, paint="red2")                                             # a smaller one tipped on top
+    COLL.append((-165, -85, 0, 165, 85, 380))
+def wreck():
+    """An old sedan left to rot: no glass on one side, a door gone, sitting low on three flat tyres and a brake drum."""
+    m = M["blue2"]; L, W = 440, 176
+    cube(-L / 2, -W / 2, 28, L / 2, W / 2, 82, m, 6, 3, col=True)                                       # body
+    cube(-L / 2 + 10, -W / 2 + 6, 82, -L / 2 + 120, W / 2 - 6, 92, m, 8, 3)                             # boot lid
+    cube(L / 2 - 135, -W / 2 + 6, 82, L / 2 - 10, W / 2 - 6, 96, m, 8, 3)                               # bonnet, sprung up at the front
+    cube(-L / 2 + 120, -W / 2 + 12, 82, L / 2 - 135, W / 2 - 12, 88, M["rust"], 2)                       # sill under the cabin
+    for x0, x1 in ((-L / 2 + 125, -L / 2 + 135), (-10, 0), (L / 2 - 150, L / 2 - 140)):                  # pillars
+        for sy in (-1, 1): cube(x0, sy * (W / 2 - 16) - 4, 88, x1, sy * (W / 2 - 16) + 4, 140, m, 1.5)
+    cube(-L / 2 + 120, -W / 2 + 14, 140, L / 2 - 135, W / 2 - 14, 148, m, 5, 3)                          # roof
+    cube(-L / 2 + 135, W / 2 - 19, 92, -12, W / 2 - 15, 136, M["glass"], .3)                              # the one window left
+    cube(-L / 2 + 140, -W / 2 + 20, 60, L / 2 - 150, W / 2 - 20, 88, M["black"], 1)                       # dark inside
+    cube(-30, -40, 82, 40, 40, 110, M["vinyl"], 6, 2)                                                    # a seat back
+    for sx in (-1, 1): cube(sx * L / 2 - (12 if sx > 0 else -2), -W / 2 + 4, 30, sx * L / 2 + (2 if sx > 0 else 12) - (10 if sx > 0 else 0), W / 2 - 4, 48, M["steel"], 3)  # bumpers
+    for k, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
+        x, y = sx * (L / 2 - 75), sy * (W / 2 - 10)
+        if k == 3: cyl(x, y - 6, 22, x, y + 6, 22, 16, M["rust"], 14)                                     # wheel gone: brake drum on the ground
+        else: o = tyre(x, y, 30, 32, 20); o.scale = (1, 1, .85)                                          # flat tyres
+def scrapheap():
+    """A mound of scrap 2.6 m high: a rusty core with torn sheet lying along its slopes, beams, pipes, tyres and an old washer."""
+    R = random.Random(11); mats_ = ("rust", "rust", "rust", "tin", "red2", "blue2", "cream2", "green2")
+    hgt = lambda d: 260 * max(0, 1 - (d / 330) ** 1.6)
+    prof = [(r, hgt(r) * R.uniform(.9, 1.0)) for r in range(330, -1, -30)]
+    core = lathe(0, 0, [(330, 0)] + prof + [(0, hgt(0))], M["rust"], 28)
+    for v in core.data.vertices: v.co.z += R.uniform(-.12, .12) * (v.co.z > .05); v.co.x += R.uniform(-.1, .1); v.co.y += R.uniform(-.1, .1)
+    for k in range(260):
+        a, d = R.uniform(0, math.tau), R.uniform(0, 1) ** .6 * 320; x, y = math.cos(a) * d, math.sin(a) * d; z = hgt(d) - R.uniform(2, 10)
+        slope = math.atan(260 * 1.6 * (d / 330) ** .6 / 330) if d > 1 else 0           # tilt each piece to lie on the mound
+        kind = R.random()
+        if kind < .6:
+            o = cube(x - R.uniform(12, 40), y - R.uniform(10, 30), z, x + R.uniform(12, 40), y + R.uniform(10, 30), z + R.uniform(1.5, 4), M[R.choice(mats_)], .6)
+            c = Vector((x, y, z)) * S; o.data.transform(Matrix.Translation(-c)); o.location = c
+            o.rotation_mode = "ZXY"; o.rotation_euler = (0, -slope + R.uniform(-.25, .25), a + R.uniform(-.3, .3)); o.rotation_euler.x = R.uniform(-.2, .2)
+            o.rotation_mode = "XYZ"
+        elif kind < .82:
+            L2 = R.uniform(40, 110); b = a + math.pi / 2 + R.uniform(-.6, .6)
+            cyl(x - math.cos(b) * L2, y - math.sin(b) * L2, z + 4, x + math.cos(b) * L2, y + math.sin(b) * L2, z + 4 + R.uniform(-15, 15), R.uniform(3, 7), M[R.choice(("rust", "rust", "tin"))], 8)
+        elif kind < .97: tyre(x, y, z + 10, R.uniform(28, 36), 20, R.choice("XYZ"))
+        else: cube(x - 30, y - 28, z - 25, x + 30, y + 28, z + R.uniform(30, 60), M[R.choice(("cream2", "rust", "green2"))], 4)
+    COLL.extend([(-300, -300, 0, 300, 300, 90), (-210, -210, 0, 210, 210, 180), (-110, -110, 0, 110, 110, 255)])
+def tirepile():
+    R = random.Random(13)
+    for sx, sy, n in ((-90, -60, 6), (0, 50, 4), (90, -40, 7), (-40, 120, 3), (120, 110, 5)):
+        for k in range(n): tyre(sx + R.uniform(-4, 4), sy + R.uniform(-4, 4), 12 + k * 24, 38, 24, "Z")
+    for k in range(4): tyre(-150 + k * 55, -150, 38, 38, 24, "Y")                                         # a row leaning on edge
+    COLL.extend([(-140, -110, 0, 170, 170, 170)])
+def fence():
+    """Corrugated tin panel, 4 m x 3 m: one rippled sheet (7.6 cm waves), dented, ragged top, on two posts with rails behind. Front +Y."""
+    W, H = 400, 300; R = random.Random(17); bm = bmesh.new(); nx, nz = 160, 12; rows = []
+    for i in range(nx + 1):
+        x = -W / 2 + W * i / nx; col = []
+        top = H - 6 * abs(math.sin(i * .37)) - (14 if 96 < i < 108 else 0)
+        for j in range(nz + 1):
+            z = 8 + (top - 8) * j / nz; dent = -10 * math.exp(-((x - 60) ** 2 + (z - 120) ** 2) / 900)
+            col.append(bm.verts.new((x * S, (2.6 * math.sin(i * math.pi / 2) + dent) * S, z * S)))
+        rows.append(col)
+    for i in range(nx):
+        for j in range(nz): bm.faces.new((rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]))
+    o = _obj("f", bm, M["tin"]); sm = o.modifiers.new("t", "SOLIDIFY"); sm.thickness = .006
+    for z in (60, H - 50): cube(-W / 2, -14, z, W / 2, -6, z + 8, M["steel"], .8)                           # rails
+    for x in (-W / 2, W / 2): cube(x - 6, -18, 0, x + 6, -6, H + 20, M["rust"], 1)                           # posts
+    COLL.append((-W / 2, -18, 0, W / 2, 8, H))
+def crusher():
+    """Car baler: yellow steel bed, three walls, a press lid lifted on four rams, control box, a flattened car waiting in it."""
+    Y = M["yellow2"]
+    cube(-320, -140, 0, 320, 140, 90, Y, 4, 2, col=True)                                                   # bed
+    for sy in (-1, 1): cube(-320, sy * 140 - (20 if sy > 0 else 0), 90, 320, sy * 140 + (0 if sy > 0 else 20), 240, Y, 4, 2, col=True)
+    cube(300, -140, 90, 320, 140, 240, Y, 4, 2, col=True)
+    for x in (-260, 0, 260):                                                                                # ribs
+        for sy in (-1, 1): cube(x - 10, sy * 145 - 6, 0, x + 10, sy * 145 + 6, 245, M["steel"], 1)
+    for x in (-250, 250):
+        for y in (-110, 110): cyl(x, y, 240, x, y, 380, 14, M["steel"], 12); cyl(x, y, 240, x, y, 300, 20, M["iron"], 12)
+    cube(-300, -130, 380, 300, 130, 420, Y, 4, 2)                                                          # press lid, raised
+    cube(-298, -128, 370, 298, 128, 380, M["rust"], 1)
+    crushed(-60, 0, 90, 300, 150, 70, seed=61, paint="cream2")
+    cube(340, 60, 0, 420, 140, 170, M["steel"], 3, col=True); cube(345, 140, 100, 415, 143, 150, M["black"], .5)   # control box
+    cube(360, 141, 120, 375, 146, 135, M["red"], .5)
+def junkcrane():
+    """Scrapyard crane: tracked base, cab, a lattice boom raised at 55 degrees with a cable down to the magnet."""
+    Y = M["yellow2"]
+    for sy in (-1, 1):
+        cube(-240, sy * 150 - 40, 0, 240, sy * 150 + 40, 80, M["black"], 20, 4, col=True)                 # tracks
+        for k in range(7): cyl(-200 + k * 66, sy * 150 - 42, 40, -200 + k * 66, sy * 150 + 42, 40, 30, M["steel"], 12)
+    cube(-200, -170, 80, 200, 170, 120, M["steel"], 3, col=True)
+    cube(-200, -150, 120, 160, 150, 300, Y, 8, 3, col=True)                                               # body
+    cube(40, 60, 300, 180, 150, 440, Y, 8, 3); cube(176, 66, 330, 182, 144, 430, M["glass"], .5)           # cab
+    cube(-260, -140, 120, -200, 140, 260, M["iron"], 4)                                                     # counterweight
+    a = math.radians(55); L = 1400; bx, bz = 120, 300
+    ex, ez = bx + L * math.cos(a), bz + L * math.sin(a)
+    for sy in (-45, 45):
+        cyl(bx, sy, bz, ex, sy * .5, ez, 7, Y, 8)
+        for k in range(12):                                                                                 # lattice
+            t0, t1 = k / 12, (k + 1) / 12
+            cyl(bx + L * math.cos(a) * t0, sy * (1 - .5 * t0), bz + L * math.sin(a) * t0, bx + L * math.cos(a) * t1, -sy * (1 - .5 * t1), bz + L * math.sin(a) * t1, 3, Y, 6)
+    cyl(ex, 0, ez, ex, 0, 180, 2, M["iron"], 6)                                                             # cable
+    lathe(ex, 0, [(0, 120), (90, 120), (95, 135), (90, 175), (20, 180), (0, 180)], M["rust"], 24)          # magnet
+    crushed(ex, 0, 0, 300, 150, 90, seed=71, paint="blue2")                                                 # a car it just dropped
+
+
+# ---------------------------------------------------------------- lobby START lever (zaiyh 2026-12-18: replace the Fortnite button)
+def label(txt, x, y, z, size, m, depth=.6):
+    """Raised letters on a plate facing +Y."""
+    cu = bpy.data.curves.new("t", "FONT"); cu.body = txt; cu.size = size * S; cu.extrude = depth * S; cu.align_x = "CENTER"; cu.align_y = "CENTER"
+    o = bpy.data.objects.new("t", cu); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m)
+    o.rotation_euler = (math.pi / 2, 0, math.pi); o.location = (x * S, y * S, z * S)          # reads from +Y
+    bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target="MESH"); o.select_set(False)
+    PARTS.append(o); return o
+def lever_base(word):
+    """Railway signal-box lever frame: cast-iron stand with a notched quadrant, and a brass plate with the word."""
+    I = M["iron"]
+    cube(-45, -35, 0, 45, 35, 12, I, 2, 2, col=True)                                    # floor plate
+    for bx in (-40, 40): [cube(bx - 3, by - 3, 12, bx + 3, by + 3, 15, M["brass"], 1) for by in (-28, 28)]   # bolts
+    for sx in (-1, 1):                                                                 # two cheeks: a slab up to the pivot, then the toothed quadrant on top
+        cube(sx * 12 - 3, -20, 12, sx * 12 + 3, 20, 40, I, 1.5)
+        for k in range(10):
+            a0, a1 = math.radians(-45 + 90 * k / 10), math.radians(-45 + 90 * (k + 1) / 10); r0, r1 = 30, (44 if k % 2 else 40)   # stepped edge = the notches
+            q = [(math.sin(a0) * r0, 20 + math.cos(a0) * r0), (math.sin(a1) * r0, 20 + math.cos(a1) * r0), (math.sin(a1) * r1, 20 + math.cos(a1) * r1), (math.sin(a0) * r1, 20 + math.cos(a0) * r1)]
+            bm = bmesh.new(); vs = [bm.verts.new(((sx * 12 + dx) * S, y * S, z * S)) for dx in (-3, 3) for y, z in q]
+            for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)): bm.faces.new([vs[i] for i in f])
+            _obj("q", bm, I)
+    cyl(-17, 0, 20, 17, 0, 20, 4, M["brass"], 14)                                      # pivot pin through both cheeks
+    cube(-34, 36, 8, 34, 39, 34, M["brass"], 1.2)                                       # brass plate on the front edge
+    cube(-31, 39, 11, 31, 39.6, 31, M["black"], 0)
+    label(word, 0, 40.2, 21, min(13, 95 / len(word)), M["brass"])
+def lever_arm():
+    """The lever itself, pivot at the origin (put it at the base's pivot, 20 cm up): 1.3 m iron bar, sprung catch, worn grip."""
+    I = M["iron"]
+    cyl(0, 0, 0, 0, 0, 130, 4, I, 12); cube(-5, -5, -8, 5, 5, 30, I, 1)                 # bar, thick root
+    lathe(0, 0, [(0, 130), (4, 130), (4.5, 132), (4.5, 150), (5, 152), (3, 156), (0, 156)], M["wood"], 16)   # grip
+    cube(-2, 3, 95, 2, 8, 125, M["steel"], .6); cube(-3, 3, 120, 3, 14, 125, M["steel"], .6)   # catch handle along the front
+    cyl(-6, 0, 0, 6, 0, 0, 6, M["brass"], 14)                                           # pivot boss
+def lever(): lever_base("START"); lever_arm_parts(18)
+def lever_arm_parts(tilt):
+    n0 = len(PARTS); lever_arm(); bpy.context.view_layer.update()                     # matrix_world is stale until the scene updates
+    for o in PARTS[n0:]:
+        o.matrix_world = Matrix.Translation(Vector((0, 0, .2))) @ Matrix.Rotation(math.radians(-tilt), 4, "X") @ o.matrix_world
+def leverbase(): lever_base("START")
+def leverbase_fp(): lever_base("1ST PERSON")
+def leverarm(): lever_arm(); COLL.append((-6, -6, -8, 6, 6, 156))
+
 MODELS = {"bed": bed, "nightstand": nightstand, "wardrobe": wardrobe, "sofa": sofa, "armchair": armchair, "coffee": coffee, "fireplace": fireplace,
           "bookshelf": bookshelf, "dining": dining, "chair": chair, "desk": desk, "clock": clock,
           "hbed": hbed, "iv": iv, "monitor": monitor, "curtain": curtain, "gurney": gurney, "optable": optable, "bench": bench, "reception": reception,
           "filecab": filecab, "odesk": odesk, "ochair": ochair, "shelves": shelves, "wheelchair": wheelchair,
           "pbed": pbed, "bunk": bunk, "restraintchair": restraintchair, "toilet": toilet, "sink": sink, "foldtable": foldtable, "mattress": mattress,
           "dresser": dresser, "trunk": trunk, "covered": covered, "sideboard": sideboard, "piano": piano, "rug": rug, "lobbychair": lobbychair,
-          "vending": vending, "plant": plant, "cafbench": cafbench}
+          "vending": vending, "plant": plant, "cafbench": cafbench,
+          "crushcar": crushcar, "carstack": carstack, "carstack2": carstack2, "wreck": wreck, "scrapheap": scrapheap, "tirepile": tirepile,
+          "fence": fence, "crusher": crusher, "junkcrane": junkcrane,
+          "lever": lever, "leverbase": leverbase, "leverbase_fp": leverbase_fp, "leverarm": leverarm}
 
 def build(name):
     bpy.ops.wm.read_factory_settings(use_empty=True); PARTS.clear(); COLL.clear(); M.clear(); mats(); MODELS[name]()
@@ -513,7 +698,9 @@ def build(name):
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.context.view_layer.objects.active = PARTS[0]; bpy.ops.object.join(); o = bpy.context.active_object; o.name = o.data.name = "SM_F_" + name
     for p in o.data.polygons: p.use_smooth = True
+    if hasattr(o.data, "set_sharp_from_angle"): o.data.set_sharp_from_angle(angle=math.radians(50))   # hard edges stay hard, bevels and lathes stay round
     bm = bmesh.new(); bm.from_mesh(o.data); uv = bm.loops.layers.uv.verify()       # box UVs in world cm, scaled per material
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)                              # lathes (tyres) spin out inside-out: UEFN culls their fronts
     for f in bm.faces:
         r = REP.get(o.data.materials[f.material_index].name, 100) * S; n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
         for l in f.loops:

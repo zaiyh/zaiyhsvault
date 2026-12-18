@@ -1,0 +1,33 @@
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\beast-game\blender\signs_mesh.py:7: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new("M_"+name[3:]); m.use_nodes=True; N,L=m.node_tree.nodes,m.node_tree.links; b=N["Principled BSDF"]; t=N.new("ShaderNodeTexImage"); t.image=bpy.data.images.load(os.path.join(OUT,tex))
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Start.fbx'
+export finished in 0.0039 sec.
+EXPORTED SM_Start [0.6, 2.6, 3.85]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Sign_Easy.fbx'
+export finished in 0.0036 sec.
+EXPORTED SM_Sign_Easy [0.6, 1.94, 3.56]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Sign_Medium.fbx'
+export finished in 0.0037 sec.
+EXPORTED SM_Sign_Medium [0.6, 1.94, 3.56]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Sign_Hard.fbx'
+export finished in 0.0038 sec.
+EXPORTED SM_Sign_Hard [0.6, 1.94, 3.56]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Sign_Board.fbx'
+export finished in 0.0036 sec.
+EXPORTED SM_Sign_Board [0.6, 1.94, 3.56]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_Sign_Rules.fbx'
+export finished in 0.0036 sec.
+EXPORTED SM_Sign_Rules [0.6, 1.94, 3.56]
+
+FBX export starting... 'C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\game-design\\beast-game\\blender\\out_signs\\SM_TrophyWall.fbx'
+export finished in 0.0049 sec.
+EXPORTED SM_TrophyWall [0.24, 19.36, 4.07]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

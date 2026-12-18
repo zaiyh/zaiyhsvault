@@ -5,8 +5,14 @@ import glob, json, os
 from ue import *
 TX = "EditorToolset.TextureToolset"; OB = "EditorToolset.ObjectToolset"; RT = "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e"
 FT = "C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/beast-game/blender/furniture_tex/"
+# The FBX import wires *_rough into FBXLegacyPhongSurfaceMaterial's ShininessMap: shininess is the OPPOSITE of roughness, so rust
+# and rubber came out glossy, mirroring the sky in blue streaks (2026-12-18). UEFN gets an inverted copy of every roughness map.
+from PIL import Image, ImageOps
+GL = FT.rstrip("/") + "_gloss/"; os.makedirs(GL, exist_ok=True)
+for f in glob.glob(FT + "*_rough.jpg"): ImageOps.invert(Image.open(f).convert("L")).save(GL + os.path.basename(f), quality=92)
 for f in sorted(glob.glob(FT + "*.jpg")):
     n = os.path.basename(f)[:-4]; ref = {"refPath": f"{RT}/Furniture/{n}.{n}"}
+    if n.endswith("_rough"): f = GL + os.path.basename(f)
     try: t(TX, "GetSize", {"texture": ref})
     except Exception: print("not in UEFN, skip", n); continue
     t(TX, "ImportFile", {"folderPath": f"{RT}/Furniture", "assetName": n, "sourceFile": f, "bReplaceExisting": True, "bSave": False})

@@ -39,6 +39,15 @@ for k, title in TITLES.items():
         a, b = px(x, -7300), px(x, 7300); g.line((a, b), fill=(48, 55, 48), width=2)
     for y in range(-7000, 7400, 1000):
         a, b = px(7600, y), px(-2000, y); g.line((a, b), fill=(48, 55, 48), width=2)
+    top = os.path.join(STOPS, k + "_top.png")                       # board_render.py: the real map seen from straight above
+    if os.path.exists(top):
+        from PIL import ImageOps, ImageEnhance
+        tp = Image.open(top).convert("RGB")                             # night render -> a printed survey map: lift it, warm it, keep every detail
+        tp = ImageOps.autocontrast(tp, cutoff=1.5); g2 = ImageOps.grayscale(tp)
+        tp = Image.blend(ImageOps.colorize(ImageOps.autocontrast(g2, cutoff=1), (22, 24, 20), (236, 226, 196)), tp, .35)
+        tp = ImageEnhance.Contrast(tp).enhance(1.15)
+        a0 = px(7600, -7300); im.paste(tp.resize((X1 - X0, round(9600 * S))), (round(a0[0]), round(a0[1])))
+        d = dict(d, houses=[], cover=[])                                # the picture already shows them
     for hx, hy, ex, ey in d.get("houses", []):
         a = px(hx + ex, hy - ey); b = px(hx - ex, hy + ey); g.rectangle((a, b), fill=(58, 62, 56))
     for c in sorted(d["cover"], key=lambda c: c[4]):

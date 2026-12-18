@@ -43,7 +43,8 @@ PAL, BAD = {}, []
 def pal(a):
     if a in PAL: return PAL[a]
     q = S["pal"][a]; cands = []
-    if not q.startswith("?"): cands = [p for n, p in CAT.items() if q.lower() in n.lower()][:3]
+    if q.startswith("/"): cands = [q]                                    # our own Blender meshes, by asset path
+    elif not q.startswith("?"): cands = [p for n, p in CAT.items() if q.lower() in n.lower()][:3]
     if not cands: cands = [p for p, _ in s.find(q.lstrip("?"), 6)]
     for p in cands:
         if s._probe(p, 0): PAL[a] = p; return p
@@ -120,6 +121,8 @@ if B:
 # (never cornered), and 30% of the walls are left out so there are loops and a few bigger yards.
 def maze():
     al = S.get("maze") or (S["houses"][0]["wall"] if S.get("houses") else (B or {}).get("wall"))
+    alts = [pal(a) for a in al if pal(a)] if isinstance(al, list) else []        # a list: walls built from mixed pieces (car stacks)
+    if alts: al = al[0]
     p = pal(al) if al else None
     if not p: print("no maze wall"); return
     b = s._probe(p, 0); along_x = b[3] >= b[4]; h = S.get("maze_h", 420); k = h / b[5]; w = max(b[3], b[4]) * k * .97
@@ -154,7 +157,9 @@ def maze():
             c0 = lo + (q + .5) * span / m
             x, y = (X0, Y0 + c0) if vert else (X0 + c0, Y0)
             yaw = (90 if along_x else 0) if vert else (0 if along_x else 90)
-            if s.fit("Maze", p, x, y, 0, h, yaw, True): n += 1
+            if alts: pp, yy, hh = R.choice(alts), yaw + R.choice((0, 180)) + R.choice((-4, 0, 4)), h * R.choice((.9, 1, 1))   # stacks never line up exactly
+            else: pp, yy, hh = p, yaw, h
+            if s.fit("Maze", pp, x, y, 0, hh, yy, True): n += 1
             OCC.append((x - (60 if vert else w / 2), y - (w / 2 if vert else 60), x + (60 if vert else w / 2), y + (w / 2 if vert else 60)))
     print("maze", nx, "x", ny, "yards,", len(walls), "walls,", n, "pieces", flush=True)
     grid_nav(nx, ny, x0, y0, C, DOORS)
@@ -296,12 +301,12 @@ for i in range(max(3, 3 * len(HS)) if HS else 0):                       # more b
 # ---- single pieces, then scatter
 for kind, a, x, y, yaw, h, *rest in S.get("place", []):
     fitted(kind, a, X(x), Y(y), yaw, h, bool(rest and rest[0]), rest[1] if len(rest) > 1 else 0)
-    if rest and rest[0]:                                                # big landmarks twice more over the bigger map
+    if rest and rest[0] and S.get("dup", True):                         # big landmarks twice more over the bigger map
         for _ in range(2):
             p = spot(400)
             if p: fitted(kind, a, *p, R.choice((0, 90, 180, 270)), h, True)
 TR = [a for a in (B or {}).get("trees", []) if pal(a)]
-for _ in range(14 if TR else 0):                                        # tree clumps: tall cover the beast has to walk round
+for _ in range(S.get("clumps", 14) if TR else 0):                                        # tree clumps: tall cover the beast has to walk round
     p = spot(500)
     if not p: break
     for j in range(R.randint(3, 6)):

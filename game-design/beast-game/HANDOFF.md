@@ -582,3 +582,22 @@ Train), but he stayed in the lobby, BT|RESCUE fired every tick, and the beast wa
   "SURVIVE" poster is now HOW TO PLAY (signs_art.py, reimported with reimport_tex.py).
 - **Ride:** the tunnel now spawns SM_Train_Track under every section. RideGround dirt slabs moved to x -25600..-59200, and
   the editor ride car (TRS_ride_85/86) moved -46000 with them.
+
+## 2026-12-18 afternoon: junkyard rebuilt, trains at every stop, START lever (NOT PLAYED)
+- **No train behind the stations:** the stop trains (TRS_ folder stop00..stop12) were still at the pre-3x grid. trains.py now
+  reads the 13 Centres from Content/bt_stops.verse and puts a car, engine, hopper and 4 track pieces behind each platform.
+- **Junkyard (zaiyh: "no design ... horrible textures"):** 9 new Blender models in furniture_kit.py (crushcar, carstack,
+  carstack2, wreck, scrapheap, tirepile, fence, crusher, junkcrane) with photo textures from furniture_tex.py (car paint
+  fading to rust in 5 colours, galvanized tin with rust runs, tyre rubber). scrapyard.json is now a salvage yard: aisles of
+  stacked crushed cars are the maze walls (maze accepts a list of pieces; stacks are jittered so they never line up), the
+  tin fence is the border, a crusher + crane yard south, a second crane and scrap heap north, office trailer and dog by
+  the gate, heaps/tyres/wrecks in the yards. No trees inside (spec "clumps": 0), no duplicated landmarks ("dup": false),
+  no green "asphalt"/mud patches. build_stop.py: a pal entry starting with "/" is an asset path. Checks pass (13.8 m sightline).
+- **Two kit bugs that hit EVERY Blender model, fixed:** (1) the FBX import wires *_rough into the Phong material's
+  ShininessMap, which is the opposite of roughness, so rust and rubber were glossy. fix_tex_pow2.py now imports an
+  inverted copy (blender/furniture_tex_gloss/). (2) Lathe pieces (tyres, turned legs, pots) were inside out, so UEFN culled
+  their fronts. build() now recalculates normals. All 42 furniture models plus the junk kit were re-exported and re-imported.
+- **Station boards:** board_render.py renders each map straight down in 28 tiles (fov 10 from 137 m) and stitches them to
+  stops/<map>_top.png. board_maps.py pastes that in as a printed survey map (cream tones), with the train, hopper and labels on top.
+- **START lever** (furniture_kit.py lever / leverbase / leverbase_fp / leverarm, out_lever/): an iron railway lever, a notched
+  arc and a brass plate. The arm is a separate mesh so it can swing. Sent to zaiyh. NOT wired in until he says yes.

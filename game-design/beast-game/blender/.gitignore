@@ -1,1 +1,7 @@
 out_furn/
+out_junk/*.fbx
+out_junk/pv_*.png
+out_lever/*.fbx
+out_lever/pv_*.png
+furniture_tex_gloss/
+*.bak_*
