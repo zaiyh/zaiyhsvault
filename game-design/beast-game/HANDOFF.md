@@ -515,3 +515,17 @@ Open for zaiyh:
 - **Not done (needs zaiyh's eye):** the Hospital still has about 140 prop lights + 49 devices and the Ward about
   70 + 63. Hiding more (for example every second hotel ceiling light) would make the rooms darker. Measure it first in
   a playtest with UEFN's Spatial Profiler (frame time per location).
+
+## Indoor mini beast (2026-12-18, NOT PLAYED YET)
+- zaiyh: he shrinks inside buildings. `blender/mini_beast.py` reuses giant2.py's builders, adds detail (teeth rows,
+  gums, jointed fingers/toes with horn claws, veins, stitched scars, skin pores, red eye glints) and shrinks every part
+  by 0.38828 about its own pivot. The mini beast is 2.8 m tall; the big one is 7.2 m.
+- 132k triangles for the whole posed beast (big beast: 67k); UEFN made 3 LODs per part. Head, torso and hands have
+  2048 textures, the rest 1024. Pictures: blender/MiniBeast_views.jpg and MiniBeast_size.jpg. Zip for zaiyh:
+  blender/out_mini/MiniBeast_models.zip (not committed, 24 MB).
+- Import: `blender/import_mini_beast.py`, run through the editor's execute_python. It reuses M_Beast_Master and
+  M_Beast_Dark and adds M_MiniBeast_Eye (emissive red).
+- Game: stop_data.BeastSize (gen_stops INDOOR = mansion, hospital, ward). walker_giant `Size` scales every length,
+  stride and bob, and Size < 1 uses the SM_MiniBeast meshes. Indoors: catch reach 2.3 m instead of 3.3 m, no leap,
+  and a step sound every other step. Walk and chase speeds are unchanged.
+- Stray empty folder `C:\out_mini_fast` (a Blender relative-path slip): delete it by hand.

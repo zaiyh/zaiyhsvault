@@ -105,6 +105,8 @@ train_test_device := class(creative_device):
     SeeCrouchedCm:float = 1100.0
     LoudSeconds:float = 1.5
     CatchCm:float = 330.0
+    # This stop's beast size (stop_data.BeastSize): 1 = big, ~0.39 = the indoor mini beast.
+    var BeastSize:float = 1.0
     BottleHearCm:float = 6000.0
     LureSeconds:float = 7.0
     ReviveSeconds:float = 30.0
@@ -514,7 +516,8 @@ train_test_device := class(creative_device):
             H := GetHud(P)
             H.ShowGame(true)
             spawn{ H.ShowToast(if (R.SitsOut?) then "You missed the train. You sit this stop out!" else "{S.Name}\nBring {Need} seeds to the train. Stay quiet.") }
-        G := MakeWalkerGiant(Sim, AtStop(S, BeastStart, 0.0, 0.0))
+        set BeastSize = S.BeastSize
+        G := MakeWalkerGiant(Sim, AtStop(S, BeastStart, 0.0, 0.0), ?Size := S.BeastSize)
         set G.Climb = if (S.NavZ.Length > 0) then true else false
         set G.Yaw = 180.0
         set BeastAt = G.Pos
@@ -664,7 +667,9 @@ train_test_device := class(creative_device):
                 set BeastAt = G.Pos
             if (G.Steps <> StepsHeard):
                 set StepsHeard = G.Steps
-                Sfx("step", G.Pos)
+                # The mini beast takes ~2.6x the steps: sound every other one, so it's a quick thud-thud, not a drum roll.
+                if (BeastSize >= 1.0 or Mod[G.Steps, 2] = 0):
+                    Sfx("step", G.Pos)
 
     # zaiyh 2026-12-17 was sent back to the lobby mid-stop (fell through the ground, respawned at the lobby spawn) and the
     # round went on without him. Anyone free who ends up off the stop's map is put back at its landing.
@@ -769,7 +774,7 @@ train_test_device := class(creative_device):
                 Music("chase", true)
             set Goal = SeenAt
             Land := G.Pos + (SeenAt - G.Pos) * ((SeenD - 650.0) / Max(SeenD, 1.0))
-            if (not LeaptThisChase?, not Leaping?, not Frenzy?, Now() - ChaseFrom > 4.0, SeenD > 1800.0, SeenD < 3600.0,
+            if (BeastSize >= 1.0, not LeaptThisChase?, not Leaping?, not Frenzy?,      # no leaps indoors: 7 m ceilings Now() - ChaseFrom > 4.0, SeenD > 1800.0, SeenD < 3600.0,
                 not Walled[G.Pos, SeenAt], SameFloor[G.Pos, SeenAt], Flat(Land, AtStop(S, TrainForward, 0.0, 0.0)) > 1300.0,
                 (for (Box : Cover, Abs(Land.Forward - Box(0)) < Box(2) + 120.0, Abs(Land.Left - Box(1)) < Box(3) + 120.0) do 1).Length = 0,
                 GetRandomFloat(0.0, 1.0) < 0.15):
@@ -954,6 +959,9 @@ train_test_device := class(creative_device):
     WallsFor(A:vector3, B:vector3)<transacts>:[]tuple(float, float, float, float, float) =
         if (Flat(A, LocalAt) < 3400.0, Flat(B, LocalAt) < 3400.0) then Local else Cover
 
+    # Catch reach from his centre: 3.3 m for the big beast; the mini beast's arms are shorter (about 2.3 m).
+    CatchR()<transacts>:float = CatchCm * (0.5 + 0.5 * BeastSize)
+
     # Something solid between him and you.
     Blocked(A:vector3, B:vector3)<transacts><decides>:void =
         Hits := for (Box : WallsFor(A, B), HitBox[A, B, Box, 0.0]) do 1
@@ -1054,7 +1062,7 @@ train_test_device := class(creative_device):
     # ------------------------------------------------------------------ caught
     Catch(Sim:entity, S:stop_data, G:walker_giant):void =
         if (Now() >= Graces):
-            Near := for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P], Flat(Here, G.Pos) <= CatchCm, not Aboard[P, S]) do P
+            Near := for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P], Flat(Here, G.Pos) <= CatchR(), not Aboard[P, S]) do P
             if (P := Near[0]):
                 CatchPlayer(Sim, S, G, P)
 
@@ -1322,7 +1330,7 @@ train_test_device := class(creative_device):
                 set R.QuietFrom = Now()
                 GetHud(P).SetQuiet(true, 0.0, false)
             if (Frenzy?, set NoisyAt[R.HideAt] = Now()) {}
-            if (NoiseAt := NoisyAt[R.HideAt], Now() - NoiseAt < NoisyFor, Flat(At, G.Pos) < CatchCm + 80.0, Now() >= Graces):
+            if (NoiseAt := NoisyAt[R.HideAt], Now() - NoiseAt < NoisyFor, Flat(At, G.Pos) < CatchR() + 80.0, Now() >= Graces):
                 Print("BT|HIDE found")
                 LeaveHide(P, R)
                 CatchPlayer(Sim, S, G, P)

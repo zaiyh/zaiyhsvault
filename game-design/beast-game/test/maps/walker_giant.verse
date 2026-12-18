@@ -31,6 +31,9 @@ walker_giant := class:
     # +1 or -1: which way this engine turns for a positive yaw / pitch (measured, not assumed).
     YawSign:float
     PitchSign:float
+    # 1.0 = the big beast; under 1 = the indoor mini beast (SM_MiniBeast_*, modelled at exactly this scale). Every length,
+    # stride and bob below is multiplied by it, so he walks the same way, just smaller (zaiyh 2026-12-18).
+    Size:float = 1.0
     var Pos:vector3 = vector3{}
     var Yaw:float = 0.0
     var Gait:float = 0.0
@@ -74,12 +77,12 @@ walker_giant := class:
         set Crouch = Crouch + Clamp(WantCrouch - Crouch, -0.7 * Dt, 0.7 * Dt)
         # One full step cycle per 420 cm walked.
         Before := Gait
-        set Gait += Move / (420.0 + 300.0 * Run) * 2.0 * PiFloat
+        set Gait += Move / ((420.0 + 300.0 * Run) * Size) * 2.0 * PiFloat
         if (Floor[Gait / PiFloat] <> Floor[Before / PiFloat]):
             set Steps += 1
         # The body drops on each landing and rises between steps, breathes when still, rolls toward the loaded side.
-        Bob := (14.0 + 26.0 * Run) * Abs(Sin(Gait)) + 5.0 * Sin(Clock * 1.6)
-        BodyZ := BeastBodyZ - BeastCrouchCm * Crouch - 70.0 * Run + Bob
+        Bob := Size * ((14.0 + 26.0 * Run) * Abs(Sin(Gait)) + 5.0 * Sin(Clock * 1.6))
+        BodyZ := Size * (BeastBodyZ - BeastCrouchCm * Crouch - 70.0 * Run) + Bob
         BodyRot := MakeRotationFromYawPitchRollDegrees(YawSign * 4.0 * Sin(Gait), -PitchSign * (3.0 + 11.0 * Run + 5.0 * Crouch), (3.0 + 4.0 * Run) * Sin(Gait))
         # Hidden 60 m under the map nobody can see the limbs: skip their 14 moves (server + network work, 2026-12-18).
         if (not Hidden?):
@@ -90,22 +93,22 @@ walker_giant := class:
             Look := (1.0 - Run) * (16.0 * Sin(Clock * 0.7) + 7.0 * Sin(Clock * 1.9)) + Run * 4.0 * Sin(Clock * 23.0)
             Tilt := (1.0 - Run) * 9.0 * Sin(Clock * 0.45) + Run * 5.0 * Sin(Clock * 17.0)
             HeadRot := MakeRotationFromYawPitchRollDegrees(YawSign * Look, -PitchSign * (8.0 + 30.0 * Crouch + 6.0 * Run), Tilt)
-            Head.SetLocalTransform(transform{Translation := BodyAt + V(BeastNeckF, 0.0, BeastNeckU) * BodyRot, Rotation := HeadRot, Scale := One()})
+            Head.SetLocalTransform(transform{Translation := BodyAt + V(BeastNeckF * Size, 0.0, BeastNeckU * Size) * BodyRot, Rotation := HeadRot, Scale := One()})
             for (I -> Upper : Uppers, Lower := Lowers[I], SF := BeastSockF[I], SL := BeastSockL[I], SU := BeastSockU[I], BaseYaw := BeastYaw[I], Ph := BeastPhase[I], Len := BeastUpper[I], Reach := BeastReach[I]):
                 P := Gait + Ph
                 Fwd := if (BaseYaw > 0.0) then -1.0 else 1.0
                 Reaching := if (I >= 4) then Run else 0.0
                 LimbYaw := YawSign * (BaseYaw * (1.0 - 0.6 * Reaching) + Fwd * (14.0 + 12.0 * Run) * Sin(P))
-                Hip := BodyAt + V(SF, SL, SU) * BodyRot
+                Hip := BodyAt + V(SF * Size, SL * Size, SU * Size) * BodyRot
                 # Knee angle that puts the foot on the ground, plus a lift while the foot swings forward.
-                S := Clamp((Reach - Hip.Up) / Len, -0.95, 0.95)
+                S := Clamp((Reach - Hip.Up / Size) / Len, -0.95, 0.95)
                 Plant := ArcTan(S, Sqrt(1.0 - S * S)) * 180.0 / PiFloat
                 OnFoot := Plant + (9.0 + 17.0 * Run) * Max(0.0, Cos(P))
                 Grab := 12.0 + 14.0 * Sin(P)
                 Lift := PitchSign * (OnFoot * (1.0 - Reaching) + Grab * Reaching)
                 UpperRot := MakeRotationFromYawPitchRollDegrees(LimbYaw, Lift, 0.0)
                 Upper.SetLocalTransform(transform{Translation := Hip, Rotation := UpperRot, Scale := One()})
-                Knee := Hip + V(Len, 0.0, 0.0) * UpperRot
+                Knee := Hip + V(Len * Size, 0.0, 0.0) * UpperRot
                 Lower.SetLocalTransform(transform{Translation := Knee, Rotation := MakeRotationFromYawPitchRollDegrees(LimbYaw, PitchSign * (Reaching * (48.0 + 10.0 * Sin(P)) - (1.0 - Reaching) * (4.0 + 12.0 * Run) * Max(0.0, Cos(P))), 0.0), Scale := One()})
 
     One()<computes>:vector3 = vector3{Forward := 1.0, Left := 1.0, Up := 1.0}
@@ -116,14 +119,15 @@ walker_giant := class:
 
     Remove():void = Root.RemoveFromParent()
 
-MakeWalkerGiant<internal>(Parent:entity, At:vector3):walker_giant =
+MakeWalkerGiant<internal>(Parent:entity, At:vector3, ?Size:float = 1.0):walker_giant =
     Root := entity{}
     Parent.AddEntities(array{Root})
     Root.AddComponents(array{transform_component{Entity := Root}})
-    Body := AddBeastPart(Root, 0)
-    Head := AddBeastPart(Root, 1)
-    Uppers := for (I := 0..5) do AddBeastPart(Root, if (I < 4) then 2 else 4)
-    Lowers := for (I := 0..5) do AddBeastPart(Root, if (I < 4) then 3 else 5)
+    Mini := if (Size < 1.0) then true else false
+    Body := AddBeastPart(Root, 0, Mini)
+    Head := AddBeastPart(Root, 1, Mini)
+    Uppers := for (I := 0..5) do AddBeastPart(Root, if (I < 4) then 2 else 4, Mini)
+    Lowers := for (I := 0..5) do AddBeastPart(Root, if (I < 4) then 3 else 5, Mini)
     YawTest := vector3{Forward := 1.0, Left := 0.0, Up := 0.0} * MakeRotationFromYawPitchRollDegrees(90.0, 0.0, 0.0)
     PitchTest := vector3{Forward := 1.0, Left := 0.0, Up := 0.0} * MakeRotationFromYawPitchRollDegrees(0.0, 20.0, 0.0)
     G := walker_giant:
@@ -134,16 +138,24 @@ MakeWalkerGiant<internal>(Parent:entity, At:vector3):walker_giant =
         Lowers := Lowers
         YawSign := if (YawTest.Left > 0.0) then 1.0 else -1.0
         PitchSign := if (PitchTest.Up > 0.0) then 1.0 else -1.0
+        Size := Size
     set G.Pos = At
     G.Step(At, 0.0, 0.0)
     G
 
 # 0 torso, 1 head, 2 thigh, 3 shin, 4 upper arm, 5 forearm.
-AddBeastPart<internal>(Root:entity, Kind:int):entity =
+AddBeastPart<internal>(Root:entity, Kind:int, Mini:logic):entity =
     E := entity{}
     Root.AddEntities(array{E})
     T := transform_component{Entity := E}
-    if (Kind = 0):
+    if (Mini?):
+        if (Kind = 0) then E.AddComponents(array{T, Beast.SM_MiniBeast_Torso{Entity := E}})
+        else if (Kind = 1) then E.AddComponents(array{T, Beast.SM_MiniBeast_Head{Entity := E}})
+        else if (Kind = 2) then E.AddComponents(array{T, Beast.SM_MiniBeast_Thigh{Entity := E}})
+        else if (Kind = 3) then E.AddComponents(array{T, Beast.SM_MiniBeast_Shin{Entity := E}})
+        else if (Kind = 4) then E.AddComponents(array{T, Beast.SM_MiniBeast_UpperArm{Entity := E}})
+        else E.AddComponents(array{T, Beast.SM_MiniBeast_Forearm{Entity := E}})
+    else if (Kind = 0):
         E.AddComponents(array{T, Beast.SM_Beast_Torso{Entity := E}})
     else if (Kind = 1):
         E.AddComponents(array{T, Beast.SM_Beast_Head{Entity := E}})
