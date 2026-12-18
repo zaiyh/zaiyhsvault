@@ -6,6 +6,7 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
+using { /Verse.org/Random }
 
 # Limbs 0-3 legs (front L/R, back L/R), 4-5 arms. Sockets in the torso's frame (cm), from blender/out2/attach.json.
 BeastSockF<internal>:[]float = array{-48.28, -48.28, -132.44, -132.44, 81.81, 81.81}
@@ -49,6 +50,22 @@ walker_giant := class:
     var Hidden:logic = false
     # Multi-floor maps: he follows his target's height (up and down stairs). Off = stays on the ground as before.
     var Climb:logic = false
+    # Scary-not-goofy pass (zaiyh 2026-12-18, research-scary-animation.md):
+    # the head holds still, then snaps (fast) to a new spot or to LookAt; the body turns after it.
+    var LookAt:?vector3 = false
+    var HeadLook:float = 0.0
+    var HeadRoll:float = 0.0
+    var AimLook:float = 0.0
+    var AimRoll:float = 0.0
+    var NextGlance:float = 0.0
+    # Grab wind-up: 1 = reared back, chest up, arms high (the game sets WantRear for ~0.3 s before a catch).
+    var Rear:float = 0.0
+    var WantRear:float = 0.0
+
+    # Snap the head to this spot now (a noise, a player).
+    Glance(At:vector3):void =
+        set LookAt = option{At}
+        set NextGlance = 0.0
 
     # Turns toward Target, walks at Speed (cm/s) for Dt seconds and poses the body. Returns the distance moved.
     Step(Target:vector3, Speed:float, Dt:float):float =
@@ -80,24 +97,40 @@ walker_giant := class:
         set Gait += Move / ((420.0 + 300.0 * Run) * Size) * 2.0 * PiFloat
         if (Floor[Gait / PiFloat] <> Floor[Before / PiFloat]):
             set Steps += 1
-        # The body drops on each landing and rises between steps, breathes when still, rolls toward the loaded side.
-        Bob := Size * ((14.0 + 26.0 * Run) * Abs(Sin(Gait)) + 5.0 * Sin(Clock * 1.6))
+        # Heavy footfalls, no bounce: on each landing the body sinks fast (first 15% of the step), then rises slowly.
+        # T = 0..1 through the current step; it restarts exactly when Steps counts a landing.
+        T := (ArcTan(-Sin(2.0 * Gait), -Cos(2.0 * Gait)) + PiFloat) / (2.0 * PiFloat)
+        Sink := if (T < 0.15) then T / 0.15 else (1.0 - (T - 0.15) / 0.85) * (1.0 - (T - 0.15) / 0.85)
+        Bob := Size * (-(10.0 + 18.0 * Run) * Sink + 3.0 * Sin(Clock * 1.1))
+        set Rear = Rear + Clamp(WantRear - Rear, -6.0 * Dt, 4.0 * Dt)
         BodyZ := Size * (BeastBodyZ - BeastCrouchCm * Crouch - 70.0 * Run) + Bob
-        BodyRot := MakeRotationFromYawPitchRollDegrees(YawSign * 4.0 * Sin(Gait), -PitchSign * (3.0 + 11.0 * Run + 5.0 * Crouch), (3.0 + 4.0 * Run) * Sin(Gait))
+        BodyRot := MakeRotationFromYawPitchRollDegrees(YawSign * 4.0 * Sin(Gait), -PitchSign * (3.0 + 11.0 * Run + 5.0 * Crouch - 18.0 * Rear), (3.0 + 4.0 * Run) * Sin(Gait))
         # Hidden 60 m under the map nobody can see the limbs: skip their 14 moves (server + network work, 2026-12-18).
         if (not Hidden?):
             BodyAt := V(0.0, 0.0, BodyZ)
             Body.SetLocalTransform(transform{Translation := BodyAt, Rotation := BodyRot, Scale := One()})
             # Skull: tipped down more as it lowers, with a slow sway while it walks.
             # Standing still it looks around; running it locks on and shakes.
-            Look := (1.0 - Run) * (16.0 * Sin(Clock * 0.7) + 7.0 * Sin(Clock * 1.9)) + Run * 4.0 * Sin(Clock * 23.0)
-            Tilt := (1.0 - Run) * 9.0 * Sin(Clock * 0.45) + Run * 5.0 * Sin(Clock * 17.0)
+            # Held glances: pick a spot, hold 1-3 s (0.3-0.6 s chasing), snap there at ~450 deg/s. Peering tips the skull
+            # sideways (up to 55 deg). Running adds the old locked-on shake.
+            if (Clock >= NextGlance):
+                set NextGlance = Clock + (if (Run > 0.5) then GetRandomFloat(0.3, 0.6) else GetRandomFloat(1.0, 3.0))
+                if (At := LookAt?):
+                    Want := YawSign * ArcTan(At.Left - Pos.Left, At.Forward - Pos.Forward) * 180.0 / PiFloat
+                    set AimLook = Clamp(YawSign * WrapDeg(Want - Yaw), -70.0, 70.0)
+                else:
+                    set AimLook = (1.0 - Run) * GetRandomFloat(-35.0, 35.0)
+                set AimRoll = (1.0 - Run) * (GetRandomFloat(-12.0, 12.0) + Crouch * (if (GetRandomInt(0, 1) = 0) then -43.0 else 43.0))
+            set HeadLook = HeadLook + Clamp(AimLook - HeadLook, -450.0 * Dt, 450.0 * Dt)
+            set HeadRoll = HeadRoll + Clamp(AimRoll - HeadRoll, -300.0 * Dt, 300.0 * Dt)
+            Look := HeadLook + Run * 4.0 * Sin(Clock * 23.0)
+            Tilt := HeadRoll + Run * 5.0 * Sin(Clock * 17.0)
             HeadRot := MakeRotationFromYawPitchRollDegrees(YawSign * Look, -PitchSign * (8.0 + 30.0 * Crouch + 6.0 * Run), Tilt)
             Head.SetLocalTransform(transform{Translation := BodyAt + V(BeastNeckF * Size, 0.0, BeastNeckU * Size) * BodyRot, Rotation := HeadRot, Scale := One()})
             for (I -> Upper : Uppers, Lower := Lowers[I], SF := BeastSockF[I], SL := BeastSockL[I], SU := BeastSockU[I], BaseYaw := BeastYaw[I], Ph := BeastPhase[I], Len := BeastUpper[I], Reach := BeastReach[I]):
                 P := Gait + Ph
                 Fwd := if (BaseYaw > 0.0) then -1.0 else 1.0
-                Reaching := if (I >= 4) then Run else 0.0
+                Reaching := if (I >= 4) then Max(Run, Rear) else 0.0
                 LimbYaw := YawSign * (BaseYaw * (1.0 - 0.6 * Reaching) + Fwd * (14.0 + 12.0 * Run) * Sin(P))
                 Hip := BodyAt + V(SF * Size, SL * Size, SU * Size) * BodyRot
                 # Knee angle that puts the foot on the ground, plus a lift while the foot swings forward.
@@ -105,7 +138,7 @@ walker_giant := class:
                 Plant := ArcTan(S, Sqrt(1.0 - S * S)) * 180.0 / PiFloat
                 OnFoot := Plant + (9.0 + 17.0 * Run) * Max(0.0, Cos(P))
                 Grab := 12.0 + 14.0 * Sin(P)
-                Lift := PitchSign * (OnFoot * (1.0 - Reaching) + Grab * Reaching)
+                Lift := PitchSign * (OnFoot * (1.0 - Reaching) + Grab * Reaching + (if (I >= 4) then 35.0 * Rear else 0.0))   # wind-up: arms high
                 UpperRot := MakeRotationFromYawPitchRollDegrees(LimbYaw, Lift, 0.0)
                 Upper.SetLocalTransform(transform{Translation := Hip, Rotation := UpperRot, Scale := One()})
                 Knee := Hip + V(Len * Size, 0.0, 0.0) * UpperRot

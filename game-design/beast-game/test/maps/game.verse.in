@@ -196,6 +196,13 @@ train_test_device := class(creative_device):
     var LeaptThisChase:logic = false
     # A bottle that hits him stuns him for a few seconds; the first stun each stop shakes a seed loose.
     var StunUntil:float = 0.0
+    # Scary-not-goofy pass (zaiyh 2026-12-18): when he spots you he freezes stiff, then screams and bolts (Explode);
+    # before a catch he rears back for 0.3 s (GrabWho), which you can still escape; his head snaps to what he's after.
+    var FreezeUntil:float = 0.0
+    var Explode:logic = false
+    var GrabWho:?player = false
+    var GrabFrom:float = 0.0
+    var GlanceAt:?vector3 = false
     var StunSeed:logic = false
     # Sound of him moving through the map: a door when he walks into a room, a far-off growl now and then.
     var InRoom:int = -1
@@ -530,6 +537,10 @@ train_test_device := class(creative_device):
         set Leaping = false
         set LeaptThisChase = false
         set StunUntil = 0.0
+        set FreezeUntil = 0.0
+        set Explode = false
+        set GrabWho = false
+        set GlanceAt = false
         set StunSeed = false
         set InRoom = -1
         set NextRoar = Now() + 20.0
@@ -657,13 +668,22 @@ train_test_device := class(creative_device):
             Angry := Min(1.0 + Greed * 0.07, 1.35)
             Pace := Angry * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
             set G.Hidden = if (Shown[G]) then false else true
+            if (A := GlanceAt?):
+                G.Glance(A)
+                set GlanceAt = false
+            set G.LookAt = if (Mood = beast_mood.Wander) then false else option{Goal}
             if (Leaping?) {}                                 # Leap() moves and poses him
+            else if (Now() < FreezeUntil) {}                 # frozen stiff: no step, no breath
             else if (Now() < StunUntil):
                 G.Pose(0.0, Dt, ?WantCrouch := 1.0)          # stunned: doubled over where he stands
             else:
+                if (Explode?):                               # ...then the scream, and straight to full speed
+                    set Explode = false
+                    Sfx("scream", G.Pos)
+                    set G.Run = 1.0
                 if (Flat(G.Pos, Aim) < 220.0):              # reached this leg (Step stops 150 cm short): plan the next one now
                     set Aim = Around(G.Pos, Route(G.Pos, Goal))
-                G.Step(Aim, Pace, Dt)
+                G.Step(Aim, if (GrabWho?) then Pace * 0.35 else Pace, Dt)
                 set BeastAt = G.Pos
             if (G.Steps <> StepsHeard):
                 set StepsHeard = G.Steps
@@ -718,6 +738,8 @@ train_test_device := class(creative_device):
             set LeaptThisChase = false
         if (M <> Was):
             Print("BT|BEAST {MoodName()}")
+            if (M <> beast_mood.Wander):
+                set GlanceAt = option{To}
 
     CalmMusic():void =
         Music("chase", false)
@@ -769,12 +791,17 @@ train_test_device := class(creative_device):
                 SetMood(beast_mood.Chase, SeenAt)
                 set ChasedThisStop = true
                 set ChaseFrom = Now()
-                Sfx("scream", G.Pos)
+                if (not Leaping?):
+                    set FreezeUntil = Now() + 0.45         # stiff and silent... (the scream comes when he bolts)
+                    set Explode = true
+                else:
+                    Sfx("scream", G.Pos)
                 Music("suspense", false)
                 Music("chase", true)
             set Goal = SeenAt
             Land := G.Pos + (SeenAt - G.Pos) * ((SeenD - 650.0) / Max(SeenD, 1.0))
-            if (BeastSize >= 1.0, not LeaptThisChase?, not Leaping?, not Frenzy?,      # no leaps indoors: 7 m ceilings Now() - ChaseFrom > 4.0, SeenD > 1800.0, SeenD < 3600.0,
+            # No leaps indoors (BeastSize < 1): the 7 m ceilings.
+            if (BeastSize >= 1.0, not LeaptThisChase?, not Leaping?, not Frenzy?, Now() - ChaseFrom > 4.0, SeenD > 1800.0, SeenD < 3600.0,
                 not Walled[G.Pos, SeenAt], SameFloor[G.Pos, SeenAt], Flat(Land, AtStop(S, TrainForward, 0.0, 0.0)) > 1300.0,
                 (for (Box : Cover, Abs(Land.Forward - Box(0)) < Box(2) + 120.0, Abs(Land.Left - Box(1)) < Box(3) + 120.0) do 1).Length = 0,
                 GetRandomFloat(0.0, 1.0) < 0.15):
@@ -1060,11 +1087,24 @@ train_test_device := class(creative_device):
             Sfx("growl", BeastAt)
 
     # ------------------------------------------------------------------ caught
+    # In reach (+80 cm): he rears back for 0.3 s, then grabs if you're still within reach (+90 cm). A clear wind-up you can
+    # read and sometimes escape; the wider trigger keeps him as dangerous as the old instant catch.
     Catch(Sim:entity, S:stop_data, G:walker_giant):void =
-        if (Now() >= Graces):
-            Near := for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P], Flat(Here, G.Pos) <= CatchR(), not Aboard[P, S]) do P
+        if (Who := GrabWho?):
+            if (Now() - GrabFrom >= 0.3):
+                set GrabWho = false
+                set G.WantRear = 0.0
+                if (Now() >= Graces, not Runner(Who).Held?, Runner(Who).HideAt < 0, Here := Spot[Who], Flat(Here, G.Pos) <= CatchR() + 90.0, not Aboard[Who, S]):
+                    CatchPlayer(Sim, S, G, Who)
+                else:
+                    Print("BT|GRAB missed")
+        else if (Now() >= Graces):
+            Near := for (P : Players(), not Runner(P).Held?, Runner(P).HideAt < 0, Here := Spot[P], Flat(Here, G.Pos) <= CatchR() + 80.0, not Aboard[P, S]) do P
             if (P := Near[0]):
-                CatchPlayer(Sim, S, G, P)
+                set GrabWho = option{P}
+                set GrabFrom = Now()
+                set G.WantRear = 1.0
+                Sfx("growl", G.Pos)
 
     CatchPlayer(Sim:entity, S:stop_data, G:walker_giant, P:player):void =
         if (Here := Spot[P]):

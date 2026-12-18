@@ -41,3 +41,15 @@ spots you, (4) a grab wind-up. All are code-only in Pose/Step/Decide, about 1–
 - Game Developer, Designing the uncanny: https://www.gamedeveloper.com/design/designing-the-uncanny
 - RMCAD, Animating non-human characters: https://www.rmcad.edu/blog/animating-non-human-characters-challenges-and-techniques/
 - Theseus thesis, Designing unnerving animations for enemy characters in a 3D horror game: https://www.theseus.fi/handle/10024/859522
+
+## Built (2026-12-18, zaiyh: "do all 4"; compiles 0 errors, NOT PLAYED YET)
+1. **Heavy footfalls:** the body sinks over the first 15% of each step, then rises slowly. The bounce is gone (Bob in Pose).
+2. **Held head glances + snaps:** he holds a glance for 1–3 s (0.3–0.6 s chasing), then snaps at 450°/s. While
+   investigating, searching or chasing he aims at the goal (LookAt). A mood change snaps the head at once (Glance).
+   Peering tips the skull up to 55° sideways. The body turns at 45–120°/s, so the head always leads.
+3. **Freeze, then explode:** on spotting you he stands dead still for 0.45 s (no step, no breath), then screams and is
+   at full run at once (G.Run = 1). The chase music still starts on the spot.
+4. **Grab wind-up:** within catch reach + 80 cm he rears back for 0.3 s (chest up 18°, arms raised 35°, slowed to 35%
+   speed) with a growl. The catch lands only if you are still within reach + 90 cm. Log: BT|GRAB missed when you escape.
+Pictures: blender/MiniBeast_new_moves.jpg (blender/pose_preview.py poses the mesh with the same maths as the game).
+Also fixed: the "no leaps indoors" comment had swallowed part of the leap condition (the 4 s wait and the 18–36 m range).
