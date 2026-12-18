@@ -37,12 +37,12 @@ def poster(name,title,col,skulls,rows,foot):
     d.rectangle((70,PH-165,W-70,PH-75),fill=INK); ctext(d,W/2,PH-120,foot,fit(foot,body,46,820),CREAM)
     full=Image.new("RGB",(W,H)); full.paste(age(im),(0,0)); full.paste(wood(W,H-PH),(0,PH)); full.save(f"{OUT}/T_Sign_{name}.png")
 hear=("♪","HE HEARS YOU","when you sprint, jump or slide")
-poster("Easy","EASY",(38,104,58),1,[("⚑","3 STOPS","get through all of them to win"),("⌚","1:30 PER STOP","then the train leaves"),("♥","2 LIVES","at every stop"),("☣","SLOW BEAST","you can outrun him"),hear],"WALK THROUGH THIS DOOR")
-poster("Medium","MEDIUM",(176,104,20),2,[("⚑","6 STOPS","get through all of them to win"),("⌚","1:15 PER STOP","then the train leaves"),("♥","2 LIVES","at every stop"),("☣","FASTER BEAST","keep something between you"),hear],"WALK THROUGH THIS DOOR")
-poster("Hard","HARD",(138,22,20),3,[("⚑","12 STOPS","get through all of them to win"),("⌚","1:00 PER STOP","then the train leaves"),("♥","1 LIFE","no second chance"),("☣","VERY FAST BEAST","running will not save you"),hear],"WALK THROUGH THIS DOOR")
-poster("Board","ALL ABOARD",(30,58,92),0,[("1","PICK A DOOR","Easy, Medium or Hard"),("2","READ THE RULES","take all the time you need"),("3","PRESS START","the train leaves in 5 seconds")],"THE BEAST IS NEVER LATE")
-poster("Rules","SURVIVE",(84,36,92),0,[("☾","STAY QUIET","walking, running, crouching"),("♪","DON'T BE LOUD","no sprinting, jumping, sliding"),("⌚","WATCH THE CLOCK","the train will not wait"),("♥","SAVE FRIENDS","reach them within 30 seconds")],"GOOD LUCK DOWN THERE")
-ACH=[("⚑","FIRST STOP","Survive your first stop"),("♘","EASY RIDER","Win on Easy"),("☾","NIGHT SHIFT","Win on Medium"),("☠","LAST PASSENGER","Win on Hard"),("♛","UNTOUCHABLE","Win without being caught"),("⚡","CLOSE CALL","Get caught and still win"),
+poster("Easy","DAY TRAIN",(38,104,58),1,[("⚑","13 STOPS","every map, his nest last"),("⌚","2+ MIN PER STOP","more on the big maps"),("♥","3 LIVES","at every stop"),("☣","SLEEPY BEAST","you can outrun him"),hear],"WALK THROUGH THIS DOOR")
+poster("Medium","NIGHT TRAIN",(176,104,20),2,[("⚑","13 STOPS","every map, his nest last"),("⌚","2+ MIN PER STOP","more on the big maps"),("♥","2 LIVES","at every stop"),("☣","HUNGRY BEAST","keep something between you"),hear],"WALK THROUGH THIS DOOR")
+poster("Hard","LAST TRAIN",(138,22,20),3,[("⚑","13 STOPS","every map, his nest last"),("⌚","ABOUT 2 MIN","per stop, no warnings"),("♥","1 LIFE","seeds count x3"),("☣","AS FAST AS YOU","lose him at corners"),hear],"WALK THROUGH THIS DOOR")
+poster("Board","ALL ABOARD",(30,58,92),0,[("1","PICK A DOOR","Day, Night or Last Train"),("2","READ THE RULES","take all the time you need"),("3","PRESS START","the train leaves in 5 seconds")],"THE BEAST IS NEVER LATE")
+poster("Rules","SURVIVE",(84,36,92),0,[("☾","STAY QUIET","walking, running, crouching"),("♪","DON'T BE LOUD","no sprinting, jumping, sliding"),("✿","SPARE SEEDS","extra seeds buy back a player"),("♥","SAVE FRIENDS","reach them within 30 seconds")],"GOOD LUCK DOWN THERE")
+ACH=[("⚑","FIRST STOP","Survive your first stop"),("♘","EASY RIDER","Win the Day Train"),("☾","NIGHT SHIFT","Win the Night Train"),("☠","LAST PASSENGER","Win the Last Train"),("♛","UNTOUCHABLE","Win without being caught"),("⚡","CLOSE CALL","Get caught and still win"),
      ("♪","QUIET FEET","A stop with no hurrying beast"),("✿","SEED POCKET","Carry 10 seeds in one run"),("⚖","SEED HOARD","Bank 50 seeds"),("⌚","TRAIN REGULAR","Survive 25 stops"),("♥","HELPING HAND","Free a caught friend"),("★","BEAST MASTER","Win all three modes")]
 TW,TH,BH=4096,1024,800                                   # trophy wall: 19 m x 3.7 m; 2 rows of 6 plaques; wood strip below
 im=wood(TW,BH).resize((TW,BH)); d=ImageDraw.Draw(im); cw=TW/6

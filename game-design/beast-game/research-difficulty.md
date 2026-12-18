@@ -122,3 +122,14 @@ hide once or twice; Hard still forces some running.
 - Log: BT|STOPRESULT per stop (mode, lap, need, got, seconds, caught, lives) and BT|SPAREREVIVE.
 - **Not done:** the Station Tour mode (needs a 4th door in the lobby), and the in-world door signs still say EASY /
   MEDIUM / HARD (the HUD shows both names).
+
+## Lobby + Station Tour (2026-12-18, compiles 0 errors / 21 warnings, NOT PLAYED)
+- **Door signs:** now read DAY TRAIN, NIGHT TRAIN and LAST TRAIN (test/lobby_signs.py). decorate.py must NOT be rerun
+  whole: its cleanup deletes every STD_ piece, including posters and the start button that it doesn't rebuild.
+- **Rule boards and trophy wall** redrawn for the new modes (blender/signs_art.py). The textures had to be reimported
+  directly; importing the FBX kept the old ones.
+- **STATION TOUR door:** a small archway in the end bay left of DAY TRAIN (UE y -1792, Verse Left > 1536), with a TOUR
+  sign above it. Mode 4: no beast (parked under the map, no brain, no catches), the timer is the trip x 4, and it
+  banks no seeds or wins. The plant that stood in that doorway is removed. A pillar partly hides the door from the
+  middle of the hall.
+- Not saved yet when this was written: UEFN had a dialog open. Save the level before the next build.

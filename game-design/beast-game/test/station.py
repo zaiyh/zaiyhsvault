@@ -40,7 +40,8 @@ def build():
     for j in range(WIDE):                                   # back wall, then the door wall
         y=OY+G*j+256
         put("Walls",WALL,OX,y,ZF,-90); put("Walls",WINARCH,OX,y,H2,-90)
-        if j in (0,WIDE-1): put("Walls",WALL,XD,y,ZF,90); put("Walls",WINARCH,XD,y,H2,90)
+        if j==0: put("Doors",ARCH,XD,y,ZF,90,1); put("Walls",WINARCH,XD,y,H2,90)    # small STATION TOUR door (zaiyh 2026-12-18)
+        if j==WIDE-1: put("Walls",WALL,XD,y,ZF,90); put("Walls",WINARCH,XD,y,H2,90)
         for x,yaw in ((OX,-90),(XD,90)): put("Walls",WALL,x,y,H3,yaw)      # gables: close front and back up to the ceiling
     for y in (-1024,0,1024): put("Doors",ARCH,XD,y,ZF,90,2)                 # three grand mode doors, side by side
     for i in range(DEEP):                                   # ceiling: curved edges, flat middle

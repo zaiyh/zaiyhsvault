@@ -450,7 +450,7 @@ train_test_device := class(creative_device):
             Freeze(P, true)
             H := GetHud(P)
             H.ShowGame(false)
-            H.Cinema(true, if (CurLap <= 1) then "HE IS COMING AFTER US..." else "HE'S GETTING HUNGRIER...")
+            H.Cinema(true, if (Mode = 4) then "STATION TOUR: NO BEAST. LOOK AROUND." else if (CurLap <= 1) then "HE IS COMING AFTER US..." else "HE'S GETTING HUNGRIER...")
             FPOff(P)
             for (C : Cams):
                 C.AddTo(P)
@@ -655,14 +655,14 @@ train_test_device := class(creative_device):
                     Print("BT|FRENZY seeds={SeedsIn} need={Need}")
                     for (H : Huds):
                         spawn{ H.ShowToast("NO SEEDS, NO TRAIN!\nHe knows where you are. Get those seeds!") }
-                if (Now() >= StunUntil, not Leaping?):
+                if (Mode <> 4, Now() >= StunUntil, not Leaping?):
                     Decide(S, G, Frenzy)
                 Room := RoomAt(S, G.Pos)
                 if (Room <> InRoom):
                     if (Room >= 0):
                         Sfx("door", G.Pos)                       # walked into a room: the door gives him away
                     set InRoom = Room
-                if (Now() > NextRoar, Mood <> beast_mood.Chase):
+                if (Mode <> 4, Now() > NextRoar, Mood <> beast_mood.Chase):
                     set NextRoar = Now() + GetRandomFloat(18.0, 30.0)
                     Close := for (P : Players(), Here := Spot[P], Flat(Here, G.Pos) < 2500.0) do P
                     if (Close.Length = 0):
@@ -684,18 +684,20 @@ train_test_device := class(creative_device):
                     Draw(S, TimeLeft, Need, Frenzy)
                 if (DebugLogs?, Mod[Ticks, 20] = 0):
                     Print("BT|MOOD {MoodName()} at={G.Pos.Forward},{G.Pos.Left} left_s={TimeLeft} seeds={SeedsIn}/{Need} keen={Keen()}")
-                Catch(Sim, S, G)
+                if (Mode <> 4):
+                    Catch(Sim, S, G)
                 set Aim = Around(G.Pos, Route(G.Pos, Goal))
             Fast := if (Mood = beast_mood.Chase or Mood = beast_mood.Lured or Frenzy? or Now() < RushUntil) then true else false
             set G.WantRun = if (Fast?) then 1.0 else 0.0
             Angry := Min(1.0 + Greed * 0.07, 1.35)
             Pace := Angry * (1.0 + 0.2 * Hunger()) * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
-            set G.Hidden = if (Shown[G]) then false else true
+            set G.Hidden = if (Mode <> 4, Shown[G]) then false else true      # the tour has no beast: parked under the map
             if (A := GlanceAt?):
                 G.Glance(A)
                 set GlanceAt = false
             set G.LookAt = if (Mood = beast_mood.Wander) then false else option{Goal}
-            if (Leaping?) {}                                 # Leap() moves and poses him
+            if (Mode = 4) {}                                 # STATION TOUR: he never moves
+            else if (Leaping?) {}                            # Leap() moves and poses him
             else if (Now() < FreezeUntil) {}                 # frozen stiff: no step, no breath
             else if (Now() < StunUntil):
                 G.Pose(0.0, Dt, ?WantCrouch := 1.0)          # stunned: doubled over where he stands
@@ -1585,7 +1587,16 @@ train_test_device := class(creative_device):
     # The stop timer comes from each map (crouching round trip x TimeFactor), and he gets hungrier stop by stop.
     ApplyMode():void =
         set StopsToWin = BTStops.Length
-        if (Mode = 3):                    # LAST TRAIN: he runs as fast as you (547): lose him at corners, not on a straight
+        if (Mode = 4):                    # STATION TOUR: no beast, lots of time; learn the maps, lockers and seed spots
+            set WalkCm = 160.0
+            set ChaseCm = 420.0
+            set GiveUpSeconds = 3.0
+            set SoloLives = 3
+            set SeedsNeeded = 3
+            set StartBottles = 2
+            set QuietWindow = 1.5
+            set TimeFactor = 4.0
+        else if (Mode = 3):                    # LAST TRAIN: he runs as fast as you (547): lose him at corners, not on a straight
             set WalkCm = 260.0
             set ChaseCm = 550.0
             set GiveUpSeconds = 6.0
@@ -1614,7 +1625,7 @@ train_test_device := class(creative_device):
             set TimeFactor = 1.5
         Print("BT|MODE picked={Mode} stops={StopsToWin} walk={WalkCm} chase={ChaseCm} lives={SoloLives} timex={TimeFactor} seeds={SeedsNeeded} bottles={StartBottles}")
 
-    ModeName(M:int)<computes>:string = if (M = 3) then "LAST TRAIN (HARD)" else if (M = 2) then "NIGHT TRAIN (MEDIUM)" else "DAY TRAIN (EASY)"
+    ModeName(M:int)<computes>:string = if (M = 4) then "STATION TOUR (NO BEAST)" else if (M = 3) then "LAST TRAIN (HARD)" else if (M = 2) then "NIGHT TRAIN (MEDIUM)" else "DAY TRAIN (EASY)"
 
 @@GETHUD@@
 @@PANEL@@
@@ -1624,7 +1635,7 @@ train_test_device := class(creative_device):
         for (I -> P : Players()):
             R := Runner(P)
             Pr := GetProfile(P)
-            Bank := (BTSeeds[P] or 0) + R.Seeds * Max(Mode, 1)      # harder trains bank x2 / x3
+            Bank := (BTSeeds[P] or 0) + (if (Mode = 4) then 0 else R.Seeds * Max(Mode, 1))      # harder trains bank x2 / x3; the tour banks nothing
             if (set BTSeeds[P] = Bank) {}
             WE := Pr.WinsEasy + (if (Won?, Mode = 1) then 1 else 0)
             WM := Pr.WinsMedium + (if (Won?, Mode = 2) then 1 else 0)
@@ -1632,7 +1643,7 @@ train_test_device := class(creative_device):
             Total := Pr.TotalStops + R.Stops
             if (set BTProfile[P] = bt_profile{Unlocked := Pr.Unlocked, WinsEasy := WE, WinsMedium := WM, WinsHard := WH, BestStops := Max(Pr.BestStops, R.Stops), TotalStops := Total, Runs := Pr.Runs + 1}) {}
             Print("BT|RESULT won={OnOff(Won)} mode={Mode} stops={R.Stops} seeds={R.Seeds} bank={Bank} runs={Pr.Runs + 1}")
-            if (Won?):
+            if (Won?, Mode <> 4):
                 Unlock(P, if (Mode = 3) then "hard_win" else if (Mode = 2) then "medium_win" else "easy_win")
                 if (R.CaughtInRun?) then Unlock(P, "close_call") else Unlock(P, "untouched")
                 if (WE > 0, WM > 0, WH > 0):
@@ -1643,7 +1654,7 @@ train_test_device := class(creative_device):
                 Unlock(P, "stops25")
             New := GetProfile(P).Unlocked.Length - R.AchAtStart
             Freeze(P, false)
-            GetHud(P).ShowResult(Won, "{ModeName(Mode)}  -  survived {R.Stops} of {StopsToWin} stops\n\nSeeds this run: {R.Seeds} (banked x{Max(Mode, 1)})     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the station in a moment...")
+            GetHud(P).ShowResult(Won, "{ModeName(Mode)}  -  survived {R.Stops} of {StopsToWin} stops\n\nSeeds this run: {R.Seeds} (banked x{if (Mode = 4) then 0 else Max(Mode, 1)})     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the station in a moment...")
             Place(P, LobbySpot + V(I * 150.0, 0.0, 0.0), 0.0)
         Sleep(8.0)
         for (H : Huds):

@@ -25,12 +25,15 @@ def fit(kind,key,cx,cy,bottom,h,yaw=0):
     return put(kind,D[key],cx-ox*s,cy-oy*s,bottom-oz*s,yaw,s)
 PROBES=[]
 def word(kind,txt,x,y0,mid,h,gap,yaw):                # plain white block letters, h tall, centred on height mid, evenly spaced
-    for ch in txt: probe("W_"+ch,yaw)
-    W=[SZ[("W_"+ch,yaw)][5]*h/SZ[("W_"+ch,yaw)][2+1] for ch in txt]; y=y0-(sum(W)+gap*(len(txt)-1))/2
-    for ch,w in zip(txt,W): fit(kind,"W_"+ch,x,y+w/2,mid-h/2,h,yaw); y+=w+gap
+    for ch in txt.replace(" ",""): probe("W_"+ch,yaw)
+    W=[h*.45 if ch==" " else SZ[("W_"+ch,yaw)][5]*h/SZ[("W_"+ch,yaw)][2+1] for ch in txt]; y=y0-(sum(W)+gap*(len(txt)-1))/2
+    for ch,w in zip(txt,W):
+        if ch!=" ": fit(kind,"W_"+ch,x,y+w/2,mid-h/2,h,yaw)
+        y+=w+gap
 def build(LY=90):
     word("Title","BEAST",XD-80,-960,1125,190,60,LY); word("Title","TRAIN",XD-80,960,1125,190,60,LY)
-    for txt,y in (("EASY",-1024),("MEDIUM",0),("HARD",1024)): word("DoorSign",txt,XD-60,y,935,100,32,LY)
+    for txt,y in (("DAY TRAIN",-1024),("NIGHT TRAIN",0),("LAST TRAIN",1024)): word("DoorSign",txt,XD-60,y,935,78,24,LY)   # zaiyh 2026-12-18
+    word("DoorSign","TOUR",XD-60,-1792,700,70,22,LY)                                           # small no-beast door
     fit("Skull","jaw",-9950,0,800,430,180)
     for k in (1,2,3,4):
         for y in (-1480,1480): fit("Pillars","pillar",BACK+512*k,y,ZF,1150,0)
@@ -46,7 +49,7 @@ def build(LY=90):
     for x,y,yaw in ((BACK+620,SIDE-420,180),(BACK+1260,SIDE-420,180),(BACK+620,-SIDE+420,0),(BACK+1260,-SIDE+420,0)): fit("Seats","BP_Outdoor_Bench_A",x,y,ZF,110,yaw)
     fit("Bags","BP_Commerce_Luggage_B_B",BACK+900,SIDE-430,ZF,150,20); fit("Bags","BP_Commerce_Luggage_B_C",BACK+900,-SIDE+430,ZF,165,200)
     for y in (-900,900): fit("Desk","BP_Commerce_ReceptionDesk_C",BACK+170,y,ZF,120,0); fit("Desk","kiosk",BACK+120,y+330,ZF,200,0)
-    for x,y in ((BACK+110,-SIDE+640),(BACK+110,SIDE-130),(XD-150,-SIDE+130),(XD-150,SIDE-130)): fit("Plants","plant",x,y,ZF,230,0)
+    for x,y in ((BACK+110,-SIDE+640),(BACK+110,SIDE-130),(XD-150,SIDE-130)): fit("Plants","plant",x,y,ZF,230,0)   # the 4th stood in the TOUR door
     fit("Clock","towerclock",BACK+60,0,880,330,-90); fit("Clock","vend",BACK+90,SIDE-560,ZF,230,-90)
     for y in (-1500,-500,500,1500): put("Fog",D["fog"],XD+820,y,ZF)
     for a in PROBES: t(LEVEL,"RemoveFromScene",{"actor":a})
