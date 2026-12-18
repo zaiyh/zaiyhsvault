@@ -56,3 +56,20 @@ zaiyh, 2026-12-18: "Don't just rebuild off brain." Every monster is built from t
    - Wings are solidified to 0.13 and bevelled, with finger bones and knuckles.
    - `M_Monster` adds a soft Fresnel rim light (Rim 0.5).
 - Before/after: `uefn_grinbat_before_after.jpg`.
+
+## Meshy pipeline (2026-12-18): concept -> Meshy -> game model -> UEFN
+1. Concept image: ElevenLabs gpt-image-2.5-sunburst, one character, full body, front 3/4, plain grey background (refs/concepts/).
+2. Meshy (zaiyh's Pro account): Image to 3D, Meshy 7.5, Ultra 2K, texture on, licence Private. Download the FBX into meshy/raw/<name>/ (gitignored, about 70 MB, 1.85M faces).
+3. `blender/meshy_to_game.py <raw.fbx> <raw_texture_prefix> <out_dir> <Name> [tris] [rot]` takes about 30 s. It:
+   - decimates to 12K triangles
+   - smart-UVs the result
+   - bakes colour and a tangent normal map from the high-poly (selected-to-active, cage 0.01, 2048 px)
+   - rigs a body bone plus two wing bones (wing weights only where |x| > 0.34 H at wing height, so the ears and feet stay still)
+   - adds a 48-frame bob plus flap idle
+   - exports to meshy/game/<name>/ (committed)
+4. UEFN:
+   - import with SkeletalMeshToolset.ImportFile (materials off)
+   - colour texture as sRGB; normal texture as TC_NORMALMAP, sRGB off, **flip_green_channel=True** (Blender bakes OpenGL normals)
+   - material: `Materials/M_MonsterTex` (Color and Normal texture parameters, Roughness 0.6, Fresnel rim 0.35, used_with_skeletal_mesh), assigned with SetMaterial
+5. Test renders right after an import show a low-res texture mip (blurry eyes). Set never_stream on for the render, then off again.
+- Result: `uefn_grinbat_meshy_vs_blender.jpg`, `uefn_grinbat_meshy_closeup.jpg`. At 12K triangles the silhouette, face, fur painting, torn ear and wings all survived. The 3D fur clumps are flattened into painted fur, which is visible at the edges in close-ups.
