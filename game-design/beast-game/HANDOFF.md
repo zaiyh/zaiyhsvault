@@ -502,3 +502,16 @@ Open for zaiyh:
 - **Carnival:** 3 ferris wheels with 6 working ziplines. Players can ride them away from the beast. Keep them or swap
   them for static wheels?
 - Remaining compile warnings are the 21 known deprecations.
+
+## Lag pass 2 (2026-12-18)
+- **Beast's wall checks (server CPU):** sight, route and corner checks now test only the walls within 44 m of the
+  beast (refreshed when he moves 10 m) when both ends are within 34 m. That is about 40–50% of each map's walls
+  (Mansion 187 of 472). Proof: test/maps/local_walls_check.py, 234,000 random checks on all 13 maps, 0 different
+  answers. Thrown bottles only test walls within 30 m of the thrower.
+- **Doubled lamps on indoor maps:** a lamp within 4 m of another (same floor) keeps its glowing mesh, but its light
+  is hidden (test/maps/cull_lights.py). 35 lights were hidden across Hospital, Mansion and Ward; the renders look the
+  same (perf2_compare_mansion.jpg).
+- **Rebuild order now:** build_stop.py, then perf_fix.py, then cull_lights.py.
+- **Not done (needs zaiyh's eye):** the Hospital still has about 140 prop lights + 49 devices and the Ward about
+  70 + 63. Hiding more (for example every second hotel ceiling light) would make the rooms darker. Measure it first in
+  a playtest with UEFN's Spatial Profiler (frame time per location).

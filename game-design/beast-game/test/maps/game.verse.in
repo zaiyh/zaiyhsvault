@@ -151,6 +151,10 @@ train_test_device := class(creative_device):
     var Pickups:[]bt_pickup = array{}
     var Graces:float = 0.0
     var Cover:[]tuple(float, float, float, float, float) = array{}
+    # Server cost (console/mobile lag pass 2026-12-18): the walls within 44 m of where he was last refreshed. Sight and route
+    # checks whose two ends are both within 34 m of that spot only test these (~150) instead of every wall on the map (~1100).
+    var Local:[]tuple(float, float, float, float, float) = array{}
+    var LocalAt:vector3 = vector3{Forward := 100000000.0, Left := 0.0, Up := 0.0}
     # The stop's route graph (walls, mazes, rooms) and the steps-to-goal count for each waypoint, worked out for NavTo.
     var Nav:[]tuple(float, float) = array{}
     var Links:[][]int = array{}
@@ -478,6 +482,7 @@ train_test_device := class(creative_device):
 
     RunStop(Sim:entity, S:stop_data)<suspends>:void =
         set Cover = S.Cover
+        set LocalAt = V(100000000.0, 0.0, 0.0)
         set Nav = S.Nav
         set Links = S.Links
         set NavZ = S.NavZ
@@ -601,6 +606,7 @@ train_test_device := class(creative_device):
             if (Think >= 0.1):
                 set Think = 0.0
                 set Ticks += 1
+                RefreshLocal(G.Pos)
                 Rescue(S)
                 PickUp(S, Need)
                 Heartbeat(G)
@@ -940,14 +946,22 @@ train_test_device := class(creative_device):
         Enter < 1.0
         Enter
 
+    RefreshLocal(P:vector3):void =
+        if (Flat(P, LocalAt) > 1000.0):
+            set LocalAt = P
+            set Local = for (Box : Cover, Abs(Box(0) - P.Forward) < 4400.0 + Box(2), Abs(Box(1) - P.Left) < 4400.0 + Box(3)) do Box
+
+    WallsFor(A:vector3, B:vector3)<transacts>:[]tuple(float, float, float, float, float) =
+        if (Flat(A, LocalAt) < 3400.0, Flat(B, LocalAt) < 3400.0) then Local else Cover
+
     # Something solid between him and you.
     Blocked(A:vector3, B:vector3)<transacts><decides>:void =
-        Hits := for (Box : Cover, HitBox[A, B, Box, 0.0]) do 1
+        Hits := for (Box : WallsFor(A, B), HitBox[A, B, Box, 0.0]) do 1
         Hits.Length > 0
 
     # A wall taller than 2.5 m between the two points.
     Walled(A:vector3, B:vector3)<transacts><decides>:void =
-        Hits := for (Box : Cover, Box(4) > 250.0, HitBox[A, B, Box, 60.0]) do 1
+        Hits := for (Box : WallsFor(A, B), Box(4) > 250.0, HitBox[A, B, Box, 60.0]) do 1
         Hits.Length > 0
 
     NavAt(I:int)<transacts>:vector3 =
@@ -1014,7 +1028,7 @@ train_test_device := class(creative_device):
         Grow := 150.0
         var First:float = 2.0
         var Aim:vector3 = To
-        for (Box : Cover, Box(4) > 250.0, T := HitBox[From, To, Box, Grow], T > 0.0, T < First):
+        for (Box : WallsFor(From, To), Box(4) > 250.0, T := HitBox[From, To, Box, Grow], T > 0.0, T < First):
             # Not when the target itself is in the box's margin: then he goes as close as he can.
             if (Abs(To.Forward - Box(0)) > Box(2) + Grow or Abs(To.Left - Box(1)) > Box(3) + Grow):
                 set First = T
@@ -1372,6 +1386,7 @@ train_test_device := class(creative_device):
         var Prev:float = Now()
         var Spin:float = 0.0
         var Hit:logic = false
+        Near := for (Box : Cover, Abs(Box(0) - From.Forward) < 3000.0 + Box(2), Abs(Box(1) - From.Left) < 3000.0 + Box(3)) do Box
         loop:
             E.SetGlobalTransform(transform{Translation := Here, Rotation := MakeRotationFromYawPitchRollDegrees(0.0, Spin, 0.0), Scale := V(1.0, 1.0, 1.0)})
             Sleep(0.0)
@@ -1380,7 +1395,7 @@ train_test_device := class(creative_device):
             set Vel = Vel - V(0.0, 0.0, 980.0 * Dt)
             set Here = Here + Vel * Dt
             set Spin += 720.0 * Dt
-            Walls := for (Box : Cover, Abs(Here.Forward - Box(0)) < Box(2), Abs(Here.Left - Box(1)) < Box(3), Here.Up < Box(4)) do 1
+            Walls := for (Box : Near, Abs(Here.Forward - Box(0)) < Box(2), Abs(Here.Left - Box(1)) < Box(3), Here.Up < Box(4)) do 1
             if (InStop?, not Leaping?, Flat(Here, BeastAt) < 230.0, Here.Up - BeastAt.Up < 650.0):
                 set Hit = true
                 break
