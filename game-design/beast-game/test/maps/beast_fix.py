@@ -26,8 +26,8 @@ for k, title in gs["ORDER"]:
     for i, p in enumerate(P):
         if clear(W(p)): continue
         got = None
-        for r in (200, 350, 500, 650, 800):
-            for a in range(0, 360, 45):
+        for r in (200, 350, 500, 650, 800, 1000, 1200, 1500):                # wider ring last: a node deep inside a big object (nest 103)
+            for a in range(0, 360, 45 if r <= 800 else 22):
                 q = (p[0] + r * math.cos(math.radians(a)), p[1] + r * math.sin(math.radians(a)))
                 if abs(q[1]) < 7500 and -2200 < q[0] < 7800 and clear(W(q)) and not any(gs["inside"](q[0], q[1], c, 120) for c in cov): got = q; break
             if got: break

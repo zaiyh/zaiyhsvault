@@ -79,6 +79,8 @@ for k,title in ORDER:
     p=f"{H}/stops/{k}.json"
     if not os.path.exists(p): print("missing",k); continue
     d=json.load(open(p)); d["_key"]=k; cx,cy=d["cx"],d["cy"]; pt=lambda q:f"({cx+q[0]:.1f}, {-(cy+q[1]):.1f})"
+    sdp=f"{H}/stops/{k}_seeddrop.json"                                # seeds seed_reach.py found no way to (boxed in by furniture)
+    if os.path.exists(sdp): drop=json.load(open(sdp)); d["seeds"]=[q for q in d["seeds"] if [round(q[0]),round(q[1])] not in drop]
     cov=merged([c for c in d["cover"] if c[4]>=170]); print(f"COVER {title:15s} {len([c for c in d['cover'] if c[4]>=170])} -> {len(cov)} boxes")
     hs=hides(d,KINDS[k]); m=measure(d,hs); NP,NL=nav(d); print(f"NAV {title:15s} nodes {len(NP)} isolated {sum(not l for l in NL)}"); print(f"HIDE {title:15s} spots {len(hs)} lockers {sum(h[4]==0 for h in hs)} tables {sum(h[4]==1 for h in hs)} map_within_8m {m[0]}% seed_to_hide_median {m[1]:.0f} m")
     rows.append(f'''    stop_data:
