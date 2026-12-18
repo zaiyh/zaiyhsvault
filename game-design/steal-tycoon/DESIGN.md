@@ -18,7 +18,7 @@ Your lab makes money from monsters kept in glowing jars. Buy jars off the factor
 - The risk is the genre itself: it's full of copies. Ours has to be better made and better themed, and it has to update every few days.
 
 ## Theme: a monster lab
-- The whole map is a **monster factory town at night**: cosy-creepy, lanterns, green jar glow. It fits zaiyh's channel style and shows off well in videos.
+- The map is a **bright, colourful monster lab town**. Changed 2026-12-18 after the video study: every winning steal game is bright and flat, so the creepiness lives in the monsters and the event nights. Monster style: creepy (zaiyh, 2026-12-18).
 - **The Machine** sits at one end of the main street. Every few seconds it spits a jar onto the **belt**, which runs down the street.
 - Each player owns a **lab**: a small two-floor building facing the belt, with shelves (pedestals) for jars.
 - **The monsters are our own.** Each one is a small character in a jar with a name, a face and an idle animation, for example:
