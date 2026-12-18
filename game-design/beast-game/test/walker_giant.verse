@@ -36,6 +36,16 @@ walker_giant := class:
     var Gait:float = 0.0
     # 0 = standing tall, 1 = lowered to peer at a player.
     var Crouch:float = 0.0
+    # 0 = slow stalk, 1 = full chase: leans in, longer and higher steps, arms out to grab. Eased, never a snap.
+    var Run:float = 0.0
+    var WantRun:float = 0.0
+    # Goes up by one each time a pair of feet lands (for footstep sounds).
+    var Steps:int = 0
+    var Clock:float = 0.0
+    # Hidden = parked deep under the map (slow reveal); Pos and the brain keep working.
+    var Hidden:logic = false
+    # Multi-floor maps: he follows his target's height (up and down stairs). Off = stays on the ground as before.
+    var Climb:logic = false
 
     # Turns toward Target, walks at Speed (cm/s) for Dt seconds and poses the body. Returns the distance moved.
     Step(Target:vector3, Speed:float, Dt:float):float =
@@ -43,38 +53,58 @@ walker_giant := class:
         DL := Target.Left - Pos.Left
         Dist := Sqrt(DF * DF + DL * DL)
         Want := YawSign * ArcTan(DL, DF) * 180.0 / PiFloat
-        Turn := Clamp(WrapDeg(Want - Yaw), -45.0 * Dt, 45.0 * Dt)
+        set Run = Run + Clamp(WantRun - Run, -0.8 * Dt, 1.6 * Dt)
+        TurnRate := 45.0 + 75.0 * Run
+        Turn := Clamp(WrapDeg(Want - Yaw), -TurnRate * Dt, TurnRate * Dt)
         set Yaw = WrapDeg(Yaw + Turn)
         Facing := MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)
         Move := if (Dist > 150.0) then Min(Speed * Dt, Dist - 150.0) else 0.0
         set Pos = Pos + vector3{Forward := 1.0, Left := 0.0, Up := 0.0} * Facing * Move
-        Root.SetGlobalTransform(transform{Translation := Pos, Rotation := Facing, Scale := One()})
+        if (Climb?, Dist > 1.0):                                         # rise or drop in step with the distance walked (stairs)
+            set Pos = Pos + vector3{Forward := 0.0, Left := 0.0, Up := (Target.Up - Pos.Up) * Min(1.0, Move / Dist)}
+        Pose(Move, Dt, ?WantCrouch := if (Dist < 600.0, WantRun < 0.5) then 1.0 else 0.0)
+        Move
+
+    # Poses every part for a step of Move cm at the current Pos and Yaw. WantCrouch 1 = sinks down to peer at something.
+    Pose(Move:float, Dt:float, ?WantCrouch:float = 0.0):void =
+        set Clock += Dt
+        Facing := MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)
+        Root.SetGlobalTransform(transform{Translation := Pos + V(0.0, 0.0, if (Hidden?) then -6000.0 else 0.0), Rotation := Facing, Scale := One()})
         # Close to its target it sinks down to peer; walking away it rises again (about 1.5 s either way).
-        WantCrouch := if (Dist < 600.0) then 1.0 else 0.0
         set Crouch = Crouch + Clamp(WantCrouch - Crouch, -0.7 * Dt, 0.7 * Dt)
         # One full step cycle per 420 cm walked.
-        set Gait += Move / 420.0 * 2.0 * PiFloat
-        Bob := 12.0 * Abs(Sin(2.0 * Gait))
-        BodyZ := BeastBodyZ - BeastCrouchCm * Crouch + Bob
-        Body.SetLocalTransform(transform{Translation := V(0.0, 0.0, BodyZ), Rotation := IdentityRotation(), Scale := One()})
+        Before := Gait
+        set Gait += Move / (420.0 + 300.0 * Run) * 2.0 * PiFloat
+        if (Floor[Gait / PiFloat] <> Floor[Before / PiFloat]):
+            set Steps += 1
+        # The body drops on each landing and rises between steps, breathes when still, rolls toward the loaded side.
+        Bob := (14.0 + 26.0 * Run) * Abs(Sin(Gait)) + 5.0 * Sin(Clock * 1.6)
+        BodyZ := BeastBodyZ - BeastCrouchCm * Crouch - 70.0 * Run + Bob
+        BodyRot := MakeRotationFromYawPitchRollDegrees(YawSign * 4.0 * Sin(Gait), -PitchSign * (3.0 + 11.0 * Run + 5.0 * Crouch), (3.0 + 4.0 * Run) * Sin(Gait))
+        BodyAt := V(0.0, 0.0, BodyZ)
+        Body.SetLocalTransform(transform{Translation := BodyAt, Rotation := BodyRot, Scale := One()})
         # Skull: tipped down more as it lowers, with a slow sway while it walks.
-        HeadRot := MakeRotationFromYawPitchRollDegrees(YawSign * 6.0 * Sin(Gait), -PitchSign * (8.0 + 30.0 * Crouch), 0.0)
-        Head.SetLocalTransform(transform{Translation := V(BeastNeckF, 0.0, BodyZ + BeastNeckU), Rotation := HeadRot, Scale := One()})
+        # Standing still it looks around; running it locks on and shakes.
+        Look := (1.0 - Run) * (16.0 * Sin(Clock * 0.7) + 7.0 * Sin(Clock * 1.9)) + Run * 4.0 * Sin(Clock * 23.0)
+        Tilt := (1.0 - Run) * 9.0 * Sin(Clock * 0.45) + Run * 5.0 * Sin(Clock * 17.0)
+        HeadRot := MakeRotationFromYawPitchRollDegrees(YawSign * Look, -PitchSign * (8.0 + 30.0 * Crouch + 6.0 * Run), Tilt)
+        Head.SetLocalTransform(transform{Translation := BodyAt + V(BeastNeckF, 0.0, BeastNeckU) * BodyRot, Rotation := HeadRot, Scale := One()})
         for (I -> Upper : Uppers, Lower := Lowers[I], SF := BeastSockF[I], SL := BeastSockL[I], SU := BeastSockU[I], BaseYaw := BeastYaw[I], Ph := BeastPhase[I], Len := BeastUpper[I], Reach := BeastReach[I]):
             P := Gait + Ph
             Fwd := if (BaseYaw > 0.0) then -1.0 else 1.0
-            LimbYaw := YawSign * (BaseYaw + Fwd * 14.0 * Sin(P))
-            Hip := V(SF, SL, BodyZ + SU)
+            Reaching := if (I >= 4) then Run else 0.0
+            LimbYaw := YawSign * (BaseYaw * (1.0 - 0.6 * Reaching) + Fwd * (14.0 + 12.0 * Run) * Sin(P))
+            Hip := BodyAt + V(SF, SL, SU) * BodyRot
             # Knee angle that puts the foot on the ground, plus a lift while the foot swings forward.
             S := Clamp((Reach - Hip.Up) / Len, -0.95, 0.95)
             Plant := ArcTan(S, Sqrt(1.0 - S * S)) * 180.0 / PiFloat
-            Lift := PitchSign * (Plant + 9.0 * Max(0.0, Cos(P)))
+            OnFoot := Plant + (9.0 + 17.0 * Run) * Max(0.0, Cos(P))
+            Grab := 12.0 + 14.0 * Sin(P)
+            Lift := PitchSign * (OnFoot * (1.0 - Reaching) + Grab * Reaching)
             UpperRot := MakeRotationFromYawPitchRollDegrees(LimbYaw, Lift, 0.0)
             Upper.SetLocalTransform(transform{Translation := Hip, Rotation := UpperRot, Scale := One()})
             Knee := Hip + V(Len, 0.0, 0.0) * UpperRot
-            Lower.SetLocalTransform(transform{Translation := Knee, Rotation := MakeRotationFromYawPitchRollDegrees(LimbYaw, 0.0, 0.0), Scale := One()})
-        Move
-
+            Lower.SetLocalTransform(transform{Translation := Knee, Rotation := MakeRotationFromYawPitchRollDegrees(LimbYaw, PitchSign * (Reaching * (48.0 + 10.0 * Sin(P)) - (1.0 - Reaching) * (4.0 + 12.0 * Run) * Max(0.0, Cos(P))), 0.0), Scale := One()})
     One()<computes>:vector3 = vector3{Forward := 1.0, Left := 1.0, Up := 1.0}
     V(F:float, L:float, U:float)<computes>:vector3 = vector3{Forward := F, Left := L, Up := U}
 

@@ -155,6 +155,9 @@ train_test_device := class(creative_device):
     var Nav:[]tuple(float, float) = array{}
     var Links:[][]int = array{}
     var NavDist:[]int = array{}
+    var NavZ:[]float = array{}
+    # A storey is 7 m; within 3.5 m of height counts as the same floor (stair waypoints sit in between).
+    FloorGapCm:float = 350.0
     var NavTo:int = -1
     # Maps played last run go to the back of the line, so the next run starts somewhere new.
     var LastRun:[]int = array{}
@@ -446,6 +449,7 @@ train_test_device := class(creative_device):
         set Cover = S.Cover
         set Nav = S.Nav
         set Links = S.Links
+        set NavZ = S.NavZ
         set NavTo = -1
         set SeedsIn = 0
         set Greed = 0
@@ -475,6 +479,7 @@ train_test_device := class(creative_device):
             H.ShowGame(true)
             spawn{ H.ShowToast(if (R.SitsOut?) then "You missed the train. You sit this stop out!" else "{S.Name}\nBring {Need} seeds to the train. Stay quiet.") }
         G := MakeWalkerGiant(Sim, AtStop(S, BeastStart, 0.0, 0.0))
+        set G.Climb = if (S.NavZ.Length > 0) then true else false
         set G.Yaw = 180.0
         set BeastAt = G.Pos
         set Prey = false
@@ -668,7 +673,7 @@ train_test_device := class(creative_device):
             Crouched := if (C := P.GetFortCharacter[], C.IsCrouching[]) then true else false
             Reach := if (Hunted?) then SeeCm * 1.5 else if (Crouched?) then SeeCrouchedCm else SeeCm
             Noticed := if (Hunted?) then true else if (R.Speed > MovingCm, InFront[G, Here]) then true else false
-            Clear := if (Blocked[G.Pos, Here]) then false else true
+            Clear := if (Blocked[G.Pos, Here] or not SameFloor[G.Pos, Here]) then false else true
             Visible := if (Frenzy?) then true else if (Noticed?, Clear?, D < Reach, not Inside?) then true else false
             if (Visible?, D < SeenD):
                 set Seen = option{P}
@@ -783,12 +788,21 @@ train_test_device := class(creative_device):
         Hits.Length > 0
 
     NavAt(I:int)<transacts>:vector3 =
-        if (N := Nav[I]) then V(N(0), N(1), 0.0) else V(0.0, 0.0, 0.0)
+        if (N := Nav[I]) then V(N(0), N(1), if (Z := NavZ[I]) then Z else 0.0) else V(0.0, 0.0, 0.0)
+
+    # Same floor (always true on flat maps).
+    SameFloor(A:vector3, B:vector3)<transacts><decides>:void =
+        NavZ.Length = 0 or Abs(A.Up - B.Up) < FloorGapCm
+
+    # Flat distance, plus a big cost for each metre of height on multi-floor maps (the nearest waypoint is on your floor).
+    NavCost(P:vector3, I:int)<transacts>:float =
+        N := NavAt(I)
+        Flat(P, N) + (if (NavZ.Length > 0) then 4.0 * Abs(P.Up - N.Up) else 0.0)
 
     NearNode(P:vector3)<transacts>:int =
         var Best:int = -1
         var BestD:float = 100000000.0
-        for (I -> N : Nav, D := Flat(P, V(N(0), N(1), 0.0)), D < BestD):
+        for (I -> N : Nav, D := NavCost(P, I), D < BestD):
             set Best = I
             set BestD = D
         Best
@@ -813,19 +827,19 @@ train_test_device := class(creative_device):
     # Where to head next on the way to To: straight there when no wall is between, else the waypoint he can see
     # (within 16 m) that is fewest steps from To. Mazes and rooms would trap a beast that only steers round one box.
     Route(From:vector3, To:vector3)<transacts>:vector3 =
-        if (Nav.Length = 0 or not Walled[From, To]):
+        if (Nav.Length = 0 or (SameFloor[From, To] and not Walled[From, To])):
             To
         else:
             B := NearNode(To)
             if (B <> NavTo):
                 NavFill(B)
-            if (Flat(From, NavAt(B)) < 300.0):
+            if (Flat(From, NavAt(B)) < 300.0, SameFloor[From, NavAt(B)]):
                 To
             else:
                 var Best:int = -1
                 var BestD:int = 1000000
                 var BestF:float = 100000000.0
-                for (I -> N : Nav, P := V(N(0), N(1), 0.0), F := Flat(From, P), F < 1600.0, F > 150.0, DI := NavDist[I], DI >= 0, not Walled[From, P]):
+                for (I -> N : Nav, P := NavAt(I), F := Flat(From, P), F < 1600.0, F > 150.0, DI := NavDist[I], DI >= 0, SameFloor[From, P], not Walled[From, P]):
                     if (DI < BestD or (DI = BestD and F < BestF)):
                         set Best = I
                         set BestD = DI

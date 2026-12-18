@@ -105,6 +105,8 @@ stop_data := struct<computes>:
     # The beast's route graph: waypoints (Forward, Left) and, per waypoint, the waypoints it links to.
     Nav:[]tuple(float, float)
     Links:[][]int
+    # Height (cm) of each waypoint, for maps with more than one floor; empty = every waypoint on the ground.
+    NavZ:[]float = array{}
 
 BTStops<internal>:[]stop_data = array:
 '''+"\n".join(rows)+"\n"); print("stops",len(rows))
