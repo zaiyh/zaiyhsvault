@@ -40,3 +40,25 @@
 5. **Co-op gun roguelikes keep players well**, with 23% back after a week and 50-minute sessions. But they're small and need good level design, which is my weakness.
 
 Not checked: every map in a format, Epic's own maps, and how much the paid items earn.
+
+## First person (added same day)
+- **Epic's Battle Royale First-Person** launched with v44.00 on Dec 1 2026. It's a limited-time Zero Build mode with sliding and ledge climbing. It peaked at **360,770 players at once on Dec 6**, with 1.8M uniques. Press says players like it and want it kept.
+- **The creator tool isn't new.** The First Person Camera device has existed since Dec 2024 and is still in UEFN's `Devices > !Beta` folder. Beta maps can be published. Limits from 2024: dual-wielding switches to third person, and new weapons need hand-made first-person animations.
+- **Creator first-person maps:** 8,229 maps carry the tag. Most of the busy ones today are horror (The Hob, Pick a Door, Scream and Run).
+- **First-person shooters were tried in a wave when the tool came out (Dec 11 2024).** All of them spiked and died:
+
+| Map | Peak | Day 1 / Day 7 |
+|---|---|---|
+| Crazy FP Gun Game | 13,621 | 20% / 5% |
+| FP Gun Game One Shot | 10,465 | 7% / 1% |
+| FP Gun Game | 8,471 | 11% / 5% |
+| Infinite Gun Game FP | 6,488 | 12% / 2% |
+| FP Red vs Blue | 5,605 | 7% / - |
+| Red vs Blue FP | 3,154 | 23% / 13% |
+
+- The biggest first-person maps ever were role-play/survival: 100 Days in Military FP (73,954) and Realistic Hood FP (44,585). Both keep only 5-6% of players the next day.
+- **New this month:** PILLARS FIRST PERSON 1V1 (Dec 10, peak 1,080, 20K a day, 11% back the next day) and Realistic First Person (713).
+- **Takeaway:**
+  - First person is a camera, not a hook. The shooters that relied on it alone lost 95-99% of players within a week.
+  - The demand is real (360K on Epic's mode), and the mode is limited-time, so players who want first person may go looking for creator maps when it ends.
+  - No creator first-person map has the saved progress or depth that keeps players.
