@@ -96,3 +96,19 @@ The frames are in `fx/`. They are for study only and are never copied.
 - Materials (mutation patterns, ground discs, edge glow) are fully scripted from Python, as already done.
 - Check every effect in daylight next to a monster, using a viewport `HighResShot`. The render tool shows no particles.
 - Cost check: one playtest by zaiyh with about 30 monsters carrying effects on screen, before building them all.
+
+## Mutation materials built in UEFN (2026-12-18), picture `uefn_mutations_v2.jpg`
+`StealTycoon/Materials/M_Mut_<Name>`, all built from Python, with Color/Normal texture parameters so any monster can use them:
+- **Good:**
+  - Toxic: acid green with glowing stripes that crawl
+  - Molten: dark crust with glowing orange cracks that pulse
+  - Prism: rainbow bands that scroll up the body
+  - Frozen: ice with frosted patches
+  - Ghost: see-through with drifting wisps
+- **Needs another pass:**
+  - Cosmic: stars show now, but the body is still too pale lilac
+  - Glitch: comes out as fine speckles instead of chunky pixel blocks
+- **Gotchas:**
+  - `PreSkinnedPosition`, which makes a pattern stick to the body while it animates, only exists in the vertex shader. Pass it through a `VertexInterpolator`, otherwise the material fails and shows grey.
+  - The `Frac` node didn't compile when connected from Python: use x - floor(x).
+  - Compile errors show up in `%LOCALAPPDATA%/UnrealEditorFortnite/Saved/Logs/UnrealEditorFortnite.log`.
