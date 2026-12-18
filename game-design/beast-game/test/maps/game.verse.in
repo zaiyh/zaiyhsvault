@@ -36,6 +36,8 @@ bt_runner := class:
     var LastAt:?vector3 = false
     # Right after a teleport the game reports a speed spike: not noise.
     var DeafUntil:float = 0.0
+    # When the last teleport check ran (one check at a time, or Rescue would spawn one every tick).
+    var CheckAt:float = -100.0
     var JumpedAt:float = -100.0
     # Seeds in hand, seeds put in the hopper this run, bottles in hand.
     var Carry:int = 0
@@ -85,7 +87,7 @@ train_test_device := class(creative_device):
     BoardSeconds:int = 5
     var StartPressed:logic = false
     # --- Ride: the tunnel lies in the empty middle row of the island, travel direction = Forward
-    RideAt:vector3 = vector3{Forward := 6000.0, Left := 0.0, Up := 0.0}
+    RideAt:vector3 = vector3{Forward := -40000.0, Left := 0.0, Up := 0.0}
     RideSeconds:float = 15.0
     TunnelLength:float = 1024.0
     # --- A stop, relative to its centre (see stoplib.py: the train stands at -1850, players get off at -1150)
@@ -273,7 +275,7 @@ train_test_device := class(creative_device):
     AddPlayer(P:player):void =
         GetHud(P)
         Runner(P)
-        GetPlayspace().GetHUDController().HideElementsForPlayer(P, array{creative_hud_identifier_build_menu{}, creative_hud_identifier_crafting_resources{}, creative_hud_identifier_mimimap{}, creative_hud_identifier_equipped_item{}, creative_hud_identifier_elimination_counter{}, creative_hud_identifier_map_prompts{}})
+        GetPlayspace().GetHUDController().HideElementsForPlayer(P, array{creative_hud_identifier_build_menu{}, creative_hud_identifier_crafting_resources{}, creative_hud_identifier_mimimap{}, creative_hud_identifier_equipped_item{}, creative_hud_identifier_elimination_counter{}, creative_hud_identifier_map_prompts{}, creative_hud_identifier_health{}, creative_hud_identifier_health_numbers{}, creative_hud_identifier_shields{}, creative_hud_identifier_shield_numbers{}})
         if (Keys := GetPlayerInput[P]):
             Keys.AddInputMapping(Character.RangedWeaponMapping)
             Keys.GetInputEvents(Character.WeaponPrimary).TriggerActivationEvent.Subscribe(OnThrow)
@@ -411,8 +413,30 @@ train_test_device := class(creative_device):
         set R.CampAt = Where
         set R.CampSince = Now()
         if (C := P.GetFortCharacter[]):
-            if (not C.TeleportTo[Where, MakeRotationFromYawPitchRollDegrees(YawDeg, 0.0, 0.0)]):
-                Print("BT|TELEPORT FAILED")
+            Rot := MakeRotationFromYawPitchRollDegrees(YawDeg, 0.0, 0.0)
+            if (not Tp[C, Where, YawDeg]):
+                Print("BT|TELEPORT FAILED at={Where.Forward},{Where.Left},{Where.Up}")
+            if (Now() > R.CheckAt + 1.0):
+                set R.CheckAt = Now()
+                spawn{ CheckPlaced(P, Where, Rot) }
+
+    # zaiyh 2026-12-18: players never left the lobby (he climbed over to the maps). The /Verse.org TeleportTo overload is new in
+    # FN 44.00 and reported success without moving anyone, so use the long-standing /UnrealEngine.com one first.
+    Tp(C:fort_character, Where:vector3, YawDeg:float)<transacts><decides>:void =
+        if (BTTeleport[C, Where.Forward, Where.Left, Where.Up, YawDeg]) {}
+        else:
+            C.TeleportTo[Where, MakeRotationFromYawPitchRollDegrees(YawDeg, 0.0, 0.0)]
+
+    # Prove the move happened; if not, move the body's scene-graph transform instead, and say so in the log.
+    CheckPlaced(P:player, Where:vector3, Rot:rotation)<suspends>:void =
+        Sleep(0.4)
+        if (Here := Spot[P], Flat(Here, Where) > 500.0):
+            Print("BT|TELEPORT stuck at={Here.Forward},{Here.Left} want={Where.Forward},{Where.Left}: trying the body transform")
+            if (C := P.GetFortCharacter[], Body := C.GetEntity[]):
+                Body.SetGlobalTransform(transform{Translation := Where, Rotation := Rot, Scale := V(1.0, 1.0, 1.0)})
+            Sleep(0.4)
+            Moved := if (There := Spot[P], Flat(There, Where) < 500.0) then "yes" else "NO"
+            Print("BT|TELEPORT body_moved={Moved}")
 
     Freeze(P:player, On:logic):void =
         if (C := P.GetFortCharacter[]):
@@ -1412,7 +1436,7 @@ train_test_device := class(creative_device):
                 FPOff(P)
                 Free.AddTo(P)
                 set Cam = true
-            Parked := if (C.TeleportTo[V(H(0), H(1), ParkUp), MakeRotationFromYawPitchRollDegrees(FaceYaw(H(2), H(3)), 0.0, 0.0)]) then true else false
+            Parked := if (Tp[C, V(H(0), H(1), ParkUp), FaceYaw(H(2), H(3))]) then true else false
             C.Hide()
             C.PutInStasis(stasis_args{AllowTurning := false, AllowFalling := false, AllowEmotes := false})
             if (Keys := GetPlayerInput[P]):

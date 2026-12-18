@@ -56,6 +56,18 @@ def build():
     xt=XP+240
     for y in (-1060,1050): put("Train",CAR,xt,y,ZF-70,90)
     for k in range(6): put("Train",TRACK,xt,-2050+1025*k,ZF-100)
+    enclose()
     print("placed",n[0],flush=True)
+def enclose():
+    # zaiyh 2026-12-18: he climbed the train and the low platform ends and saw every map. Box the platform in to the hall's
+    # roof line: solid brick (no windows) on the far side and both ends, gap fillers at the door wall, and a flat ceiling.
+    XD=OX+DEEP*G; XE=XD+4*G; YS=2304; H2,H3=ZF+384,ZF+768
+    for z in (ZF,H2,H3):
+        for j in range(10): put("Encl",WALL,XE,-YS+G*j+256,z,90)                  # far wall behind the train
+        for i in range(4):
+            x=XD+G*i+256; put("Encl",WALL,x,-YS,z,0); put("Encl",WALL,x,YS,z,180)  # both ends, full height
+        for y in (-YS,YS): put("Encl",WALL,XD,y,z,90)                              # fillers where the ends meet the door wall
+    for i in range(4):
+        for j in range(-5,6): put("Encl",CEIL,XD+G*i+256,G*j,H3+384)
 if __name__=="__main__":
     L=old(); build(); clear(L)   # new first: a piece nothing uses vanishes from UEFN until the project reloads

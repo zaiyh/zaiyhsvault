@@ -544,3 +544,20 @@ Open for zaiyh:
   (a TextureSampleParameter2D sampler type doesn't match its default texture). That error has existed since at least
   13:03. The Launch Session check (ValkyrieValidator_*) has never flagged it: its last failure was only the 3 furniture
   textures, which now pass. Fix the samplers if a launch ever names M_Beast_Master.
+
+## 2026-12-18 evening: zaiyh's playtest fixes (compiles 0/21, saved, NOT PLAYED)
+zaiyh: "The teleport code never worked I was just able to climb over". The stop started (in every mode, not just Night
+Train), but he stayed in the lobby, BT|RESCUE fired every tick, and the beast walked into the lobby and caught him.
+- **Teleport:** TeleportTo through the /Verse.org overload (new in FN 44.00) returned success without moving anyone.
+  Place() now goes through Tp(), which calls test/maps/bt_teleport.verse (the /UnrealEngine.com overload, in its own
+  file because that SpatialMath clashes with /Verse.org's). CheckPlaced() then checks 0.4 s later. If the player didn't
+  move, it sets the body's scene-graph transform and prints `BT|TELEPORT stuck ...` and `BT|TELEPORT body_moved=yes/NO`.
+  **First thing to read after the next playtest.**
+- **Lobby sealed:** station.py enclose() adds 104 STN_Encl_ pieces: solid brick (no windows) at both platform ends, full
+  height, a wall behind the train, fillers at the door wall, and a ceiling over the platform. The hall already had a roof.
+- **Climbing off:** island settings Wall Scramble and Wall Kick are now off. Mantling, vaulting and hurdling were already
+  off: Wall Scramble is what let him climb walls.
+- **Ride moved:** RideAt went from forward 6000 to -40000, 300 m behind the lobby. Its 25 x 10 m tunnel used to end 9 m from
+  the platform and ran between the maps. The RideCamera device moved with it (UE x -39550).
+- **HUD:** Fortnite's health, shields and their numbers are hidden; our hearts stay. Fortnite's own sprint bar can't be
+  moved from Verse or the settings, so it stays bottom-left.
