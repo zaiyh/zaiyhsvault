@@ -30,3 +30,15 @@ zaiyh, 2026-12-18: "Don't just rebuild off brain." Every monster is built from t
 - `style_test_v3.png`: built from these rules.
 - `style_test_v3_idle.jpg`: idle loop, rest pose and peak.
 - Builder script: `blender/monsters.py`. Earlier version: `blender/monsters_v2.py`.
+
+## UEFN import test (2026-12-18)
+- Grinbat FBX imported with `SkeletalMeshToolset.ImportFile` into `<project>/StealTycoon/Grinbat/` and saved. This was the Beast Train project, because that's what is open in the editor. It produced:
+  - SK_Grinbat
+  - its skeleton
+  - SK_Grinbat_Anim (the idle loop)
+  - 14 materials, one per colour slot
+- Size: 2.8 m tall with a 5 m wingspan at scale 1. Scale 0.75 is about 2.1 m, a bit taller than the Fortnite mannequin. Picture: `uefn_grinbat_v3.png`.
+- **Works:** shape, eyes, teeth, tongue, colours and skeleton.
+- **Missing:** the speckle/shading paint (vertex colour 'Col') is ignored, because the imported materials don't read vertex colour. Fix: one master material, BaseColor x VertexColor, with an instance per slot.
+- The wings read as flat paper: thicken them and bevel the edges.
+- The editor test used temporary lights, because Beast Train's level is a night map. Real look tests need a bright daytime test level.
