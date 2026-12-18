@@ -7,14 +7,15 @@ API = 'https://api.meshy.ai/openapi/v1/image-to-3d'
 
 
 def key():
-    k = os.environ.get('MESHY_API_KEY')
-    if not k and os.name == 'nt':
-        import winreg  # set after this process started: read the User env var straight from the registry
+    k = None
+    if os.name == 'nt':
+        import winreg  # registry first: a process started before the key was re-saved inherits a stale value
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as h:
                 k = winreg.QueryValueEx(h, 'MESHY_API_KEY')[0]
         except OSError:
             pass
+    k = k or os.environ.get('MESHY_API_KEY')
     if not k:
         sys.exit('MESHY_API_KEY not set')
     return k

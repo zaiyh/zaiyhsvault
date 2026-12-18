@@ -18,6 +18,11 @@ S = bpy.context.scene
 bpy.ops.import_scene.fbx(filepath=RAW)
 hi = [o for o in bpy.data.objects if o.type == 'MESH'][0]
 hi.name = 'high'
+# bake the FBX import's parent/axis transform into the mesh first (API FBX is Y-up; the rotation below would discard it)
+bpy.context.view_layer.objects.active = hi
+hi.select_set(True)
+bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
 # normalise: feet on z=0, centred, height H, facing -Y
 z0 = min((hi.matrix_world @ v.co).z for v in hi.data.vertices)

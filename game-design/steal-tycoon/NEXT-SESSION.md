@@ -176,3 +176,10 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - **The Claude app window can never be controlled** by computer use, and `file_upload` is refused in these sessions. Get downloads from network requests (signed URLs) plus curl. Send images to Meshy as base64 data URIs through the API, not uploads.
 - **Built-in browser:** while a page-opened popup (Google sign-in, Apple Pay) is open, JS and navigation pause. Ask zaiyh to close it.
 - **A background watcher** that polls for something zaiyh must do wastes an hour if he's away. Instead, verify once when he says it's done.
+
+## Update 2026-12-18 18:50 (Gloop + Stitchy done)
+- Meshy key fixed (saved via `save-meshy-key.ps1`-style Read-Host prompt; balance was 1,040). API `meshy-7.1` costs **35 credits/model**, same as the website.
+- Gloop and Stitchy: Meshy -> `meshy_to_game.py` (slime / bear idles both run) -> UEFN `StealTycoon/Gloop_Meshy`, `Stitchy_Meshy` (SK, skeleton, idle anim, textures, `MI_<Name>Meshy` on `M_MonsterTex`). Picture: `refs/uefn_gloop_stitchy_v1.jpg`; raw-vs-concept: `refs/meshy_gloop_stitchy_raw.jpg`.
+- Fixes: `meshy_gen.py` reads the key from the registry first (a shell started before the key was saved holds the stale value); `meshy_to_game.py` now bakes the FBX import transform first (API FBX came in lying down). Pass absolute paths to Blender.
+- UEFN MCP: python runs via toolset `editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python` (arg `script: {content, language: "Python"}`; returns the last expression, `print` goes to the log). Pictures: `SceneCaptureToolset.CaptureEditorViewport` with `captureTransform`, image comes back base64. Open the project with `ValkyrieProjectManager.GetProject` + `OpenProject(bLoadLevel=true)`.
+- Open: zaiyh to judge Gloop/Stitchy (Stitchy's fur is smoother than the concept). Then B (effects), Fungo/Wraplet pick.
