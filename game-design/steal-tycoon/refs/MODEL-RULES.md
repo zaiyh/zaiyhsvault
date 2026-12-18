@@ -1,0 +1,32 @@
+# Monster model rules (from the reference study, 2026-12-18)
+
+zaiyh, 2026-12-18: "Don't just rebuild off brain." Every monster is built from these rules, which come from reference models, not from my head.
+
+## References
+- **Steal the Brainrot** (`fn04_avxry_models_billboards_fullres.jpg`, `rb03_caylus_models_fullres.jpg`):
+  - Chunky silhouettes that read from far away.
+  - Big simple faces on the front.
+  - Flat bright colours plus painted detail such as sprinkles, drips and patterns.
+  - Floating name, rarity and money labels.
+- **The most-liked cute-creepy models on Sketchfab** (`sf_cute_creepy_grid16.jpg`, `sf_cute_creepy_top4.jpg`): "Cute monsters", "Cute scared monsters", "Animated Game-Ready Scary Bat", "Cute Monsters Gangs", "Cute ghost". Searched with api.sketchfab.com sorted by likes.
+
+## The rules
+1. **Big bulging eyes.** Head and eyes take up about 40-60% of the height. Every eye gets a catchlight.
+2. **Droopy upper lids** on at least one eye. A half-closed lid over a big eye is what makes cute turn creepy.
+3. **Lopsided faces.** Eyes are different sizes, one ear is torn or bent, the mouth sits crooked. Never perfectly symmetric.
+4. **Teeth:** few (3-6), big, uneven, yellowish (#F2E6B8), with gaps. Add a dark gum and a pink tongue. Never neat rows of white spikes.
+5. **Body shape:** pear or egg, with stubby arms and feet. Head can be bigger than the body.
+6. **One odd extra feature:** an eye on a stalk, a real eye behind a torn seam, a folded ear, an arm hanging by a thread.
+7. **Paint:** lit from the top, darker at the feet, speckles on the body. Belly or inner parts in a lighter tone.
+8. **Readable in game:** the face points at the camera and its colours stand out from the body. Read it at in-game distance.
+9. **Game-ready:**
+   - 3-10K triangles
+   - one skeleton (body, plus wings or other limbs)
+   - a 48-frame looping idle
+   - FBX with vertex colours ("Col"). In UEFN the material multiplies base colour by a VertexColor node.
+
+## Results
+- `style_test_v1.png`: built from my head; smooth blobs, symmetric, neat teeth.
+- `style_test_v3.png`: built from these rules.
+- `style_test_v3_idle.jpg`: idle loop, rest pose and peak.
+- Builder script: `blender/monsters.py`. Earlier version: `blender/monsters_v2.py`.
