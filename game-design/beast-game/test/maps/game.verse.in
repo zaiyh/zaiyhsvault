@@ -164,6 +164,7 @@ train_test_device := class(creative_device):
     var FPCams:[]gameplay_camera_first_person_device = array{}
     var Flash:[]item_granter_device = array{}
     var Lights:[]customizable_light_device = array{}
+    var StopLights:[]customizable_light_device = array{}    # the lights of the stop in play; every other stop's are off (console/mobile)
     var ChaseFrom:float = 0.0
     var NextDark:float = 0.0
     CampSeconds:float = 25.0
@@ -218,6 +219,8 @@ train_test_device := class(creative_device):
             set Flash = for (O : GetCreativeObjectsWithTag(flash_granter_tag{}), G := item_granter_device[O]) do G
             set Lights = for (O : GetCreativeObjectsWithTag(stop_light_tag{}), L := customizable_light_device[O]) do L
             Print("BT|VIEW fpcams={FPCams.Length} flash={Flash.Length} lights={Lights.Length}")
+            for (L : Lights):
+                L.TurnOff()
             ListenStart()
             ListenView()
             BuildTunnel(Sim)
@@ -335,14 +338,23 @@ train_test_device := class(creative_device):
     Blackout()<suspends>:void =
         Print("BT|BLACKOUT")
         for (I := 0..5):
-            for (L : Lights):
+            for (L : StopLights):
                 if (Mod[I, 2] = 0) then L.TurnOff() else L.TurnOn()
             Sleep(0.12)
-        for (L : Lights):
+        for (L : StopLights):
             L.TurnOff()
         Sleep(6.0)
-        for (L : Lights):
+        for (L : StopLights):                                # empty once the stop is over, so a late blackout relights nothing
             L.TurnOn()
+
+    # Lights on at the stop the train is heading to (stops are 16 m x 18 m apart on a grid), off everywhere else.
+    LightStop(S:stop_data):void =
+        for (L : StopLights):
+            L.TurnOff()
+        set StopLights = for (L : Lights, T := L.GetTransform().Translation, F := T.X - S.Centre(0), F > -4000.0, F < 9500.0, Abs(-T.Y - S.Centre(1)) < 8900.0) do L
+        for (L : StopLights):
+            L.TurnOn()
+        Print("BT|LIGHTS on={StopLights.Length} of {Lights.Length} at {S.Name}")
 
     StopDone():void =
         for (P : Players()):
@@ -392,6 +404,7 @@ train_test_device := class(creative_device):
     # The beast runs after the train: camera on him first, then back in the car, and he lunges at the balcony.
     Ride(Sim:entity, S:stop_data)<suspends>:void =
         Print("BT|RIDE lap={CurLap} next={S.Name}")
+        LightStop(S)
         Cams := for (O : GetCreativeObjectsWithTag(ride_camera_tag{}), C := gameplay_camera_fixed_point_device[O]) do C
         for (I -> P : Players()):
             Side := if (Mod[I, 2] = 0) then 30.0 else -30.0
@@ -500,6 +513,9 @@ train_test_device := class(creative_device):
         for (E : HideProps):
             E.RemoveFromParent()
         set HideProps = array{}
+        for (L : StopLights):
+            L.TurnOff()
+        set StopLights = array{}
         Music("suspense", false)
         Music("chase", false)
         for (P : Players()):
@@ -543,6 +559,7 @@ train_test_device := class(creative_device):
         var StepsHeard:int = 0
         var Warned:logic = false
         var Frenzy:logic = false
+        var Aim:vector3 = G.Pos
         loop:
             Sleep(0.0)
             if (GameOver?):
@@ -586,12 +603,15 @@ train_test_device := class(creative_device):
                 if (DebugLogs?, Mod[Ticks, 20] = 0):
                     Print("BT|MOOD {MoodName()} at={G.Pos.Forward},{G.Pos.Left} left_s={TimeLeft} seeds={SeedsIn}/{Need}")
                 Catch(Sim, S, G)
+                set Aim = Around(G.Pos, Route(G.Pos, Goal))
             Fast := if (Mood = beast_mood.Chase or Mood = beast_mood.Lured or Frenzy?) then true else false
             set G.WantRun = if (Fast?) then 1.0 else 0.0
             Angry := Min(1.0 + Greed * 0.07, 1.35)
             Pace := Angry * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
             set G.Hidden = if (Shown[G]) then false else true
-            G.Step(Around(G.Pos, Route(G.Pos, Goal)), Pace, Dt)
+            if (Flat(G.Pos, Aim) < 220.0):                  # reached this leg (Step stops 150 cm short): plan the next one now
+                set Aim = Around(G.Pos, Route(G.Pos, Goal))
+            G.Step(Aim, Pace, Dt)
             set BeastAt = G.Pos
             if (G.Steps <> StepsHeard):
                 set StepsHeard = G.Steps

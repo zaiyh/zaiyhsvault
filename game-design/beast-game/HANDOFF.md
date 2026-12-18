@@ -481,3 +481,24 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
   - Decision needed: which to sell, prices, and whether each can also be earned in play. Building needs the island published with transactions turned on, so it waits for your OK (no publishing tonight).
   Sources: fortnite.com/news/tools-for-in-island-transactions-now-available-to-fortnite-developers, dev.epicgames.com/documentation/fortnite/in-island-transactions-overview-in-fortnite
 - 2026-12-18 "Unable to play: Validation failed": 8 furniture textures were not power-of-2 (Poly Haven rough_linen 1k is 1024x1026, velour_velvet 1024x985). furniture_tex.py now resizes everything to 1024x1024; test/maps/fix_tex_pow2.py re-imported them over the UEFN assets (normal maps TC_Normalmap, rough TC_Masks). Rule: check every new texture is a power of 2 before import (the UEFN log line "UEFNValidation: Error" names the asset).
+
+## Lag audit for console and mobile (2026-12-18, zaiyh asked while out)
+Measured first. Memory: 127 MB of the 300 MB publishing budget. Files: 14,839 of 20,480. Our 84 Blender meshes all have
+3 LODs. Exact duplicate actors: 0. Fixed:
+- **Real-time shadows:** 497 shadow-casting lights inside Fortnite's lit props (hotel lights, sconces, string lights,
+  candles, street lamps) were turned off with test/maps/perf_fix.py. This was the biggest GPU cost on console and mobile.
+  The room renders look the same (perf_compare_hospital.jpg: top is before, bottom after).
+  **Rerun perf_fix.py after every build_stop.py**, because a rebuilt map brings shadowed props back.
+- **Stop lights:** the 318 light devices were all on in every stop. Now only the lights of the stop in play are on
+  (LightStop in game.verse.in). The others turn off at start, and the blackout flickers only the current stop.
+- **Beast pathfinding:** Route + Around (about 1,100 wall boxes on the indoor maps) ran every frame. They now run 10
+  times a second, plus right away when he reaches a leg.
+- **Stray test pieces:** 133 PALGS_* props, a leftover palette grid about 30 m up west of the maps, were removed
+  (test/maps/remove_strays.py).
+Checked and left alone:
+- Frenzy running past 0 s (left_s=-51 in the log) is by design: no seeds means no train.
+- Train car mesh is 60k tris, but it has LODs and only 13 are placed.
+Open for zaiyh:
+- **Carnival:** 3 ferris wheels with 6 working ziplines. Players can ride them away from the beast. Keep them or swap
+  them for static wheels?
+- Remaining compile warnings are the 21 known deprecations.
