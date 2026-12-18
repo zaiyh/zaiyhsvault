@@ -22,9 +22,10 @@ Your lab makes money from monsters kept in glowing jars. Buy jars off the factor
 - **The Machine** sits at one end of the main street. Every few seconds it spits a jar onto the **belt**, which runs down the street.
 - Each player owns a **lab**: a small two-floor building facing the belt, with shelves (pedestals) for jars.
 - **The monsters are our own.** Each one is a small character in a jar with a name, a face and an idle animation, for example:
-  - Common: Blinky, Gloop
-  - Rare: Sir Fang, Mothra-Lite (rename)
-  - Mythic: The Night Mother
+  - Common: Grinbat, Gloop, Stitchy (zaiyh, 2026-12-18; Meshy-made, refs/concepts/)
+  - Legendary, Secret and boss monsters get designed separately later (zaiyh, 2026-12-18), and must look clearly grander than commons at a glance: bigger, glowing or special materials, a particle effect.
+  - Old placeholder names: Blinky (Common), Sir Fang and Mothra-Lite (Rare), The Night Mother (Mythic)
+  - Launch target: about 35 monsters (8 Common, 7 Uncommon, 6 Rare, 5 Epic, 4 Legendary, 3 Mythic, 2 Secret), then 3-6 new monsters per weekly update
   - Each has a sound when you grab its jar.
   - These monsters can show up in zaiyh's story videos, which is our free advertising and something copy maps can't do.
 
