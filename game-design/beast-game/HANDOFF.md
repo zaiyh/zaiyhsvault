@@ -534,3 +534,13 @@ Open for zaiyh:
   stride and bob, and Size < 1 uses the SM_MiniBeast meshes. Indoors: catch reach 2.3 m instead of 3.3 m, no leap,
   and a step sound every other step. Walk and chase speeds are unchanged.
 - Stray empty folder `C:\out_mini_fast` (a Blender relative-path slip): delete it by hand.
+
+## 2026-12-18 evening: ready to launch (NOT PLAYED)
+- Every level and asset change is saved (dirty maps 0, content 0). The Verse compiles with 0 errors and 21 warnings.
+- **FlashGranter now holds the Flashlight.** It's in `WID_Ranged_Flashlight` (/Game/Athena/Items/Weapons/Creative/Ranged).
+  How it was set: ObjectToolset.SetProperties on `<granter>.PickupItemList` with
+  `{"itemListData":[{"itemDefinition":"<path>","itemQuantity":1}]}`, then read back. SetClassicDeviceOption can't do it.
+- **Validation:** AssetToolset.ValidateAssets on all 447 project assets gives 2 errors, both on Beast/M_Beast_Master
+  (a TextureSampleParameter2D sampler type doesn't match its default texture). That error has existed since at least
+  13:03. The Launch Session check (ValkyrieValidator_*) has never flagged it: its last failure was only the 3 furniture
+  textures, which now pass. Fix the samplers if a launch ever names M_Beast_Master.
