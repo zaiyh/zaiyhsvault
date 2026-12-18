@@ -52,3 +52,15 @@ Plus the **mutation layer** on any tier: material swaps (Gold, Crystal, Shadow, 
 - Niagara particle effects on our monsters in UEFN: auras, sparks, and how much they cost the frame rate with many on screen.
 - A glow mask per monster. Meshy 7.1 gives no emission map, so we paint the eye and vein masks ourselves.
 - The tier sizes: put them side by side next to the mannequin and on a lab shelf.
+
+## Particle / effect test in UEFN (2026-12-18), picture `uefn_tier_fx_test.jpg`
+- **The render tool can't show particles:** RenderLevelPOVs renders without letting time pass, so Niagara always comes out empty. Test effects with the viewport `HighResShot` instead, after setting the viewport camera from Python. The test exposure also needs `apply_physical_camera_exposure` off.
+- **Fortnite's ready-made effects don't work for us in daylight.** I tried chest aura, fireflies, SunBurst aura, stinky, glowy smoke and cosmos glow. Five were invisible next to a monster on a bright map; SunBurst only gave a tiny spark. They're made for night scenes or other uses, and their colour and size can't be changed from a script.
+- **Niagara's starter templates** (`/Niagara/DefaultAssets/Templates`) won't spawn as level actors. Building our own particle effects (rising sparkles, orbiting stars) means making them by hand in the Niagara editor's UI, which can't be scripted from Python.
+- **Material effects, which I can fully script:**
+  - **Ground ring** (`M_FX_Ring` + `MI_FX_Ring_*`, an additive plane): **works.** It reads clearly in daylight, costs almost nothing, and the colour is set per tier.
+  - **Glow shell** (a 6% bigger copy of the monster with additive edge glow): **rejected.** It turns the whole body milky, even with a sharp edge setting.
+    - Fix: put the edge glow inside the monster's own material, the way the Shadow mutation's purple rim does.
+  - **Light pillar** (an additive cylinder): **rejected** as an always-on effect. It looks like a glass tube and hides the monster. At most a 1-second flash when a monster spawns.
+- **Size, mutation material and ring together** already make clear tiers: see the Legendary and Secret tiles in the picture.
+- **Not measured: frame-rate cost.** That needs an in-game playtest with about 30 monsters plus their effects on screen, run by zaiyh.
