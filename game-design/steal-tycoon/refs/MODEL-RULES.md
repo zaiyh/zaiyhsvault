@@ -42,3 +42,17 @@ zaiyh, 2026-12-18: "Don't just rebuild off brain." Every monster is built from t
 - **Missing:** the speckle/shading paint (vertex colour 'Col') is ignored, because the imported materials don't read vertex colour. Fix: one master material, BaseColor x VertexColor, with an instance per slot.
 - The wings read as flat paper: thicken them and bevel the edges.
 - The editor test used temporary lights, because Beast Train's level is a night map. Real look tests need a bright daytime test level.
+
+## UEFN fix (2026-12-18, round 2): what made Grinbat look bad in Fortnite, and the fixes
+1. **The paint was lost.** The UEFN import keeps vertex colours (`has_vertex_colors` is true), but they render flat white, so the speckles and shading vanished. I didn't find the cause.
+   - **Fix:** `bake_paint()` in monsters.py does a fresh smart-UV atlas, then a Cycles DIFFUSE colour bake (base colour x paint) into `<Name>_paint.png` at 1024 px.
+   - In UEFN, `M_Monster` reads the BaseColor from a `Paint` texture parameter. This is how textured Fortnite models normally work.
+2. **The material must be flagged `used_with_skeletal_mesh = True`**, or the in-game model shows the grey default material.
+3. **Material slot changes:** use `SkeletalMeshToolset.SetMaterial` per slot. Setting `mesh.materials` from Python does not stick.
+4. **Renders taken right after a material change show grey** stand-in materials while shaders compile. Wait 45-60 s before rendering.
+5. **Night map auto-exposure washes colours out.** For look tests use a temporary DirectionalLight (intensity 3) plus an unbound PostProcessVolume with manual exposure, bias 0. Delete them after.
+6. **Detail:**
+   - Main bodies use 40x20 sphere segments and eyes 28x14; small parts 18x9. Keeps each monster under 10K tris.
+   - Wings are solidified to 0.13 and bevelled, with finger bones and knuckles.
+   - `M_Monster` adds a soft Fresnel rim light (Rim 0.5).
+- Before/after: `uefn_grinbat_before_after.jpg`.

@@ -1,7 +1,7 @@
 # Style test: 3 creepy-but-bright chunky monsters for the steal tycoon.
 # Run: blender.exe -b -P monsters.py -- <out_dir>
 # Writes <out_dir>/style_test.png (all 3 on pedestals with floating labels) and <out_dir>/fbx/<name>.fbx
-import bpy, bmesh, math, sys, os
+import bpy, bmesh, math, sys, os, json
 from mathutils import Vector, Quaternion, noise
 
 OUT = sys.argv[sys.argv.index('--') + 1]
@@ -16,6 +16,7 @@ def hexc(h):  # sRGB hex -> linear rgb
 
 
 _mats = {}
+MATINFO = {}  # name -> linear rgb, roughness, emission; UEFN material instances are made from this
 PAINT = True
 def mat(name, hx, rough=0.5, emit=0.0):
     if name in _mats:
@@ -39,6 +40,8 @@ def mat(name, hx, rough=0.5, emit=0.0):
         b.inputs['Emission Color'].default_value = c
         b.inputs['Emission Strength'].default_value = emit
     _mats[name] = m
+    if PAINT:
+        MATINFO[name] = {'rgb': c[:3], 'rough': rough, 'emit': emit}
     return m
 
 
@@ -50,7 +53,7 @@ def done(o, m, smooth=True):
     return o
 
 
-def sphere(loc, r, m, scale=(1, 1, 1), rot=(0, 0, 0), seg=20, rings=10):
+def sphere(loc, r, m, scale=(1, 1, 1), rot=(0, 0, 0), seg=18, rings=9):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=rings, radius=r, location=loc, rotation=rot)
     o = bpy.context.object
     o.scale = scale
@@ -103,8 +106,9 @@ def paint(o, spotty):
             v = me.vertices[me.loops[li].vertex_index].co
             k = 0.62 + 0.45 * (v.z - z0) / (z1 - z0)
             if sp:
-                k *= 0.78 if noise.noise(v * 2.4) > 0.28 else 1.0
-                k *= 1 + 0.07 * noise.noise(v * 8)
+                k *= 0.66 if noise.noise(v * 3.2) > 0.22 else 1.0  # spots, strong enough to read at game distance
+                k *= 0.85 if noise.noise(v * 9 + Vector((5, 5, 5))) > 0.45 else 1.0  # small freckles
+                k *= 1 + 0.08 * noise.noise(v * 8)
             k = min(k, 1.0)
             ca.data[li].color = (k, k, k, 1)
 
@@ -116,6 +120,33 @@ def shine(loc, r=0.045):  # painted catchlight
 def wq(arm, bn, qworld):  # world-space rotation -> pose-bone local quaternion
     R = arm.data.bones[bn].matrix_local.to_3x3()
     return (R.inverted() @ qworld.to_matrix() @ R).to_quaternion()
+
+
+def bake_paint(o, name, res=1024):
+    # UEFN drops the vertex-colour paint on import, so bake base colour x paint into one texture on a fresh UV atlas
+    bpy.ops.object.select_all(action='DESELECT')
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    me = o.data
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
+    me.uv_layers.new(name='UVMap')
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(island_margin=0.004)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    img = bpy.data.images.new(name + '_paint', res, res)
+    for m in me.materials:
+        nt = m.node_tree
+        n = nt.nodes.get('BakeTarget') or nt.nodes.new('ShaderNodeTexImage')
+        n.name, n.image = 'BakeTarget', img
+        nt.nodes.active = n
+    S.render.engine = 'CYCLES'
+    S.cycles.samples = 1
+    bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, margin=6)
+    img.filepath_raw = os.path.join(OUT, 'fbx', name + '_paint.png')
+    img.file_format = 'PNG'
+    img.save()
 
 
 def rig(o, name, kind):
@@ -179,7 +210,7 @@ def lid(center, r, m, close=0.45, tilt=0.0):
 def eye(P, c, r, sclera, iris, close=0.0, tilt=0.0, lidm=None, look=(0, 0)):
     """Bulging eye: white ball, iris + pupil on the front, catchlight, optional droopy lid."""
     x, y, z = c
-    P.append(sphere(c, r, sclera, seg=20, rings=10))
+    P.append(sphere(c, r, sclera, seg=28, rings=14))
     ix, iz = x + look[0] * r, z + look[1] * r
     P.append(sphere((ix, y - r * 0.82, iz), r * 0.55, iris, scale=(1, 0.42, 1)))
     P.append(sphere((ix, y - r * 0.98, iz), r * 0.26, mat('pupil', '#111111', 0.3), scale=(1, 0.4, 1)))
@@ -202,8 +233,8 @@ def gloop():
     red = mat('iris_red', '#FF2A3D', 0.3, emit=1.0)
     vein = mat('vein_red', '#E0263A', 0.5)
     drool = mat('drool', '#C6FF8A', 0.1)
-    P = [sphere((0, 0, 1.0), 1.0, g, scale=(0.95, 0.9, 0.95), seg=24, rings=12),  # pear: rounder top...
-         sphere((0, 0, 0.45), 1.0, g, scale=(1.25, 0.95, 0.5), seg=24, rings=12)]  # ...wide melting bottom
+    P = [sphere((0, 0, 1.0), 1.0, g, scale=(0.95, 0.9, 0.95), seg=40, rings=20),  # pear: rounder top...
+         sphere((0, 0, 0.45), 1.0, g, scale=(1.25, 0.95, 0.5), seg=40, rings=20)]  # ...wide melting bottom
     for i in range(7):  # drips around the base
         a = i / 7 * 2 * math.pi + 0.3
         P.append(sphere((math.cos(a) * 1.18, math.sin(a) * 1.08, 0.18), 0.22 + 0.07 * (i % 3), g, scale=(1, 1, 0.75)))
@@ -238,7 +269,7 @@ def stitchy():
     red = mat('iris_red', '#FF2A3D', 0.3, emit=1.0)
     P = [sphere((0, 0, 0.72), 0.7, f, scale=(1, 0.9, 1.05)),
          sphere((0, -0.48, 0.68), 0.44, f2, scale=(1, 0.35, 1.05)),
-         sphere((0, 0, 1.95), 1.0, f, scale=(1.1, 0.95, 0.92), seg=24, rings=12)]  # head bigger than body
+         sphere((0, 0, 1.95), 1.0, f, scale=(1.1, 0.95, 0.92), seg=40, rings=20)]  # head bigger than body
     P.append(sphere((-0.75, 0.05, 2.78), 0.33, f, scale=(1, 0.55, 1)))  # ear
     P.append(sphere((0.82, 0.08, 2.6), 0.25, f, scale=(1, 0.55, 0.75), rot=(0, 0.6, 0)))  # torn ear
     for loc, r in (((0.98, 0.0, 2.72), 0.09), ((0.9, -0.06, 2.8), 0.07), ((1.02, 0.05, 2.62), 0.06)):
@@ -288,10 +319,24 @@ def wing(side, m):
     o = bpy.data.objects.new('wing', me)
     bpy.context.collection.objects.link(o)
     mod = o.modifiers.new('s', 'SOLIDIFY')
-    mod.thickness = 0.08
+    mod.thickness = 0.13
+    mod.offset = 0
+    bv = o.modifiers.new('b', 'BEVEL')
+    bv.width, bv.segments = 0.035, 2
     bpy.context.view_layer.objects.active = o
     bpy.ops.object.modifier_apply(modifier='s')
+    bpy.ops.object.modifier_apply(modifier='b')
     return done(o, m, smooth=False)
+
+
+def rod(a, b, r, m):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=d.length, location=(a + b) / 2)
+    o = bpy.context.object
+    o.rotation_mode = 'QUATERNION'
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
+    return done(o, m)
 
 
 def grinbat():
@@ -305,7 +350,7 @@ def grinbat():
     red = mat('iris_red', '#FF2A3D', 0.3, emit=1.0)
     blush = mat('blush', '#FF8FB8', 0.6)
     claw = mat('claw', '#F2E6B8', 0.4)
-    P = [sphere((0, 0, 1.15), 0.9, b, scale=(0.95, 0.9, 1.12), seg=24, rings=12),  # egg body
+    P = [sphere((0, 0, 1.15), 0.9, b, scale=(0.95, 0.9, 1.12), seg=40, rings=20),  # egg body
          sphere((0, -0.52, 0.95), 0.55, belly, scale=(1, 0.3, 1.0))]
     P.append(cone((-0.48, 0, 2.35), 0.33, 1.05, b, rot=(0, 0.3, 0)))  # tall ear
     P.append(cone((-0.46, -0.1, 2.3), 0.18, 0.7, inner, rot=(0, 0.3, 0)))
@@ -319,6 +364,14 @@ def grinbat():
         w = wing(sx, wingm)
         w['grp'] = 'wing_R' if sx > 0 else 'wing_L'
         P.append(w)
+        root = (sx * 0.75, 0.06, 1.25)
+        for tx, tz in ((1.15, 0.85), (1.75, 0.6), (1.0, -0.25)):  # finger bones on the membrane
+            f = rod(root, (sx * (0.75 + tx), 0.06, 1.25 + tz), 0.045, b)
+            f['grp'] = w['grp']
+            P.append(f)
+            k = sphere((sx * (0.75 + tx), 0.06, 1.25 + tz), 0.06, mat('claw', '#F2E6B8', 0.4))
+            k['grp'] = w['grp']
+            P.append(k)
         P.append(sphere((sx * 0.33, -0.15, 0.15), 0.18, inner, scale=(1, 1.3, 0.6)))  # feet
         for t in (-0.09, 0, 0.09):
             P.append(cone((sx * 0.33 + t, -0.38, 0.12), 0.035, 0.12, claw, rot=(math.pi / 2, 0, 0), verts=6))
@@ -340,6 +393,7 @@ for fn, name, kind, x, rar, col, inc in ((gloop, 'Gloop', 'slime', -3.4, 'Common
     o = fn()
     tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
     print(f'TRIS {name} {tris}')
+    bake_paint(o, name)
     arm = rig(o, name, kind)
     bpy.ops.object.select_all(action='DESELECT')
     o.select_set(True)
@@ -351,6 +405,7 @@ for fn, name, kind, x, rar, col, inc in ((gloop, 'Gloop', 'slime', -3.4, 'Common
     arm.location = (x, 0, 0.15)
     mons.append((o, name, rar, col, inc))
 PAINT = False
+json.dump(MATINFO, open(os.path.join(OUT, 'fbx', 'materials.json'), 'w'), indent=1)
 
 # ---------- preview set: grey base, pedestals with green pads, floating labels ----------
 grey = mat('base_grey', '#8E9096', 0.8)
