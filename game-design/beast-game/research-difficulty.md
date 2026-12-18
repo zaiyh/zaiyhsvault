@@ -102,3 +102,23 @@ Fastest maps: hospital and farm. Slowest: ward, mine, mansion, cemetery.
 Proposal: the time = crouching round trip for that map and seed count x a mode factor, rounded to 10 s.
 Day Train x1.5 (about 120–170 s), Night Train x1.3 (about 130–170 s), Last Train x1.1 (about 110–140 s). That leaves time to
 hide once or twice; Hard still forces some running.
+
+## Built (2026-12-18, zaiyh: "we'll go with that"; compiles 0 errors, NOT PLAYED YET)
+- **Every mode rides all 13 maps**, with His Nest always last (zaiyh: same number of maps in every mode; only the
+  beast changes). A full run is now about 13 stops x 2–3 min, roughly 30–40 min.
+- **Modes:** DAY TRAIN (EASY): chase 420, 3 lives, 3 seeds, 2 bottles, time x1.5. NIGHT TRAIN (MEDIUM): 500, 2 lives,
+  4 seeds, 1 bottle, x1.3. LAST TRAIN (HARD): 550, 1 life, 4 seeds, 1 bottle, x1.1, no eye-warning text, 9 s
+  blackouts, and his sweeps check the hiding places used earlier in the stop first. Banked seeds count x1, x2 or x3.
+- **Hunger:** across the run he gets up to +20% speed and +30% hearing, and needs +2 seeds by the end. The ride says
+  "HE'S GETTING HUNGRIER...".
+- **Timer per map:** gen_stops measures each map's crouching round trip for 0–9 seeds (Trip). The stop timer is that x
+  the mode's factor, rounded up to 10 s, minimum 60 s.
+- **Station map board** at every stop by the landing (blender/board_maps.py, station_board.py, import_board.py ->
+  Board/SM_Board_<map>). It shows the stop's map, you-are-here, the train, the hopper and the directions. Each round a
+  glowing yellow ring 13 m across goes around each dropped seed, shifted up to 7 m so it shows the area, not the spot.
+- **Spare-seed revive (zaiyh's idea):** bonus seeds go into a run-long SPARE pot (shown on the HUD). Whenever someone
+  would be out for good (solo: last life or missed the train; team: nobody freed you in 30 s, or everyone caught),
+  the pot pays ReviveCost = 5 (placeholder; zaiyh sets the price) and they come back at the train door.
+- Log: BT|STOPRESULT per stop (mode, lap, need, got, seconds, caught, lives) and BT|SPAREREVIVE.
+- **Not done:** the Station Tour mode (needs a 4th door in the lobby), and the in-world door signs still say EASY /
+  MEDIUM / HARD (the HUD shows both names).

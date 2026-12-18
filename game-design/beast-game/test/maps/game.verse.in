@@ -110,6 +110,10 @@ train_test_device := class(creative_device):
     BottleHearCm:float = 6000.0
     LureSeconds:float = 7.0
     ReviveSeconds:float = 30.0
+    # Spare seeds (zaiyh 2026-12-18): every bonus seed past the need goes in a pot that lasts the whole run. When someone
+    # is out for good (solo: last life; team: nobody came, or everyone caught) the pot pays ReviveCost to bring them back.
+    ReviveCost:int = 5                    # placeholder: zaiyh picks the real price after playtests
+    var Spare:int = 0
     ReviveCm:float = 300.0
     PickCm:float = 170.0
     # --- Hiding (lockers and tables). Press E at one: you are inside (view from a camera in it); while he is close, click inside the green.
@@ -147,6 +151,9 @@ train_test_device := class(creative_device):
     var SeedsIn:int = 0
     # Seeds put in after the train was ready: bonus for the team, but every one makes him faster this stop.
     var Greed:int = 0
+    var TimeFactor:float = 1.5
+    var UsedHides:[]int = array{}         # hiding places used this stop (LAST TRAIN: he checks them when he sweeps)
+    var BoardParts:[]entity = array{}     # the station map board and its yellow rings
     # When each player last heard a heartbeat.
     var HeartAt:[player]float = map{}
     var ChasedThisStop:logic = false
@@ -301,6 +308,7 @@ train_test_device := class(creative_device):
             set R.AchAtStart = GetProfile(P).Unlocked.Length
             FPOn(P)
             GiveFlashlight(P)
+        set Spare = 0
         Order := PickStops()
         set LivesNext = SoloLives
         var Lap:int = 0
@@ -329,8 +337,7 @@ train_test_device := class(creative_device):
         Fresh := Shuffle(for (I := 0..N - 2, not Played[I]) do I)
         Old := Shuffle(for (I := 0..N - 2, Played[I]) do I)
         Mixed := Fresh + Old
-        Want := if (Mode = 3) then StopsToWin - 1 else StopsToWin
-        Line := (for (I -> K : Mixed, I < Want) do K) + (if (Mode = 3, N > 1) then array{N - 1} else array{})
+        Line := Mixed + (if (N > 1) then array{N - 1} else array{})
         set LastRun = Line
         Print("BT|ORDER {Line.Length} stops")
         Line
@@ -374,7 +381,7 @@ train_test_device := class(creative_device):
             Sleep(0.12)
         for (L : StopLights):
             L.TurnOff()
-        Sleep(6.0)
+        Sleep(if (Mode = 3) then 9.0 else 6.0)
         for (L : StopLights):                                # empty once the stop is over, so a late blackout relights nothing
             L.TurnOn()
 
@@ -443,7 +450,7 @@ train_test_device := class(creative_device):
             Freeze(P, true)
             H := GetHud(P)
             H.ShowGame(false)
-            H.Cinema(true, "HE IS COMING AFTER US...")
+            H.Cinema(true, if (CurLap <= 1) then "HE IS COMING AFTER US..." else "HE'S GETTING HUNGRIER...")
             FPOff(P)
             for (C : Cams):
                 C.AddTo(P)
@@ -505,10 +512,18 @@ train_test_device := class(creative_device):
         for (H : Hides):
             AddHideProp(Sim, H)
         Extra := Max(Players().Length - 1, 0)
-        Need := SeedsNeeded + Extra
+        Base := SeedsNeeded + HungerSeeds()
+        Need := Base + Extra
+        # Timer = this map's crouching round trip for the seeds x the mode's factor, in whole 10 s, at least 60 s.
+        Trip := if (T := S.Trip[Base]) then T else 90.0
+        set StopSeconds = Max(60.0, (if (X := Ceil[Trip * TimeFactor / 10.0]) then X else 9) * 10.0)
+        set UsedHides = array{}
+        var Dropped:[]vector3 = array{}
         for (I -> Q : Shuffle(S.Seeds)):
             if (I < Need + 4):
                 DropPickup(Sim, V(Q(0), Q(1), 0.0), true)
+                set Dropped += array{V(Q(0), Q(1), 0.0)}
+        AddBoard(Sim, S, Dropped)
         for (I -> Q : Shuffle(S.Bottles)):
             if (I < 3 + Extra):
                 DropPickup(Sim, V(Q(0), Q(1), 0.0), false)
@@ -550,6 +565,7 @@ train_test_device := class(creative_device):
         Print("BT|STOP lap={CurLap} name={S.Name} need={Need} seconds={StopSeconds}")
         set InStop = true
         StopLoop(Sim, S, G, Need)
+        Print("BT|STOPRESULT mode={Mode} lap={CurLap} name={S.Name} need={Need} got={SeedsIn} seconds={StopSeconds} caught={(for (P : Players(), Runner(P).CaughtInStop?) do P).Length} lives={LivesLeft}")
         set InStop = false
         G.Remove()
         for (K : Pickups):
@@ -560,6 +576,9 @@ train_test_device := class(creative_device):
         for (E : HideProps):
             E.RemoveFromParent()
         set HideProps = array{}
+        for (E : BoardParts):
+            E.RemoveFromParent()
+        set BoardParts = array{}
         for (L : StopLights):
             L.TurnOff()
         set StopLights = array{}
@@ -585,7 +604,11 @@ train_test_device := class(creative_device):
             Sleep(1.6)
             if (Solo[]):
                 set LivesNext = LivesLeft - 1
-                if (LivesNext <= 0):
+                if (LivesNext <= 0, PaySpare[]):
+                    set LivesNext = 1
+                    for (P : Players()):
+                        spawn{ Revived(P) }
+                else if (LivesNext <= 0):
                     EndRun("missed_train")
             else if (Missed.Length = Players().Length):
                 EndRun("all_missed")
@@ -666,7 +689,7 @@ train_test_device := class(creative_device):
             Fast := if (Mood = beast_mood.Chase or Mood = beast_mood.Lured or Frenzy? or Now() < RushUntil) then true else false
             set G.WantRun = if (Fast?) then 1.0 else 0.0
             Angry := Min(1.0 + Greed * 0.07, 1.35)
-            Pace := Angry * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
+            Pace := Angry * (1.0 + 0.2 * Hunger()) * (if (Fast?) then ChaseCm else if (Mood = beast_mood.Wander) then WalkCm else (WalkCm + ChaseCm) / 2.0)
             set G.Hidden = if (Shown[G]) then false else true
             if (A := GlanceAt?):
                 G.Glance(A)
@@ -852,11 +875,18 @@ train_test_device := class(creative_device):
                 Sfx("breath", G.Pos)
 
     # Mr. X: the longer nobody has been seen, the sharper he gets. +0 for 20 s, then up to +50% at 100 s; a sighting resets it.
-    Keen()<transacts>:float = 1.0 + Min(0.5, Max(0.0, (Now() - LastSeen - 20.0) / 160.0))
+    Keen()<transacts>:float = (1.0 + Min(0.5, Max(0.0, (Now() - LastSeen - 20.0) / 160.0))) * (1.0 + 0.3 * Hunger())
+
+    # 0 at the first stop -> 1 at His Nest. He gets faster (+20%), hears further (+30%) and wants up to 2 more seeds.
+    Hunger()<transacts>:float = if (StopsToWin > 1) then Clamp((CurLap - 1) * 1.0 / ((StopsToWin - 1) * 1.0), 0.0, 1.0) else 0.0
+    HungerSeeds()<transacts>:int = if (X := Floor[2.0 * Hunger()]) then X else 0
 
     # The spot he lost you, then the (up to) 4 nearest rooms within 35 m, nearest first.
     StartSweep(S:stop_data, From:vector3):void =
         var Picked:[]vector3 = array{V(From.Forward, From.Left, 0.0)}
+        if (Mode = 3):                                       # LAST TRAIN: he remembers where people hid and checks there first
+            for (I : UsedHides, C := HidePos(I), Flat(C, From) < 3500.0, (for (X : Picked, Flat(X, C) < 1.0) do X).Length = 0, Picked.Length < 4):
+                set Picked += array{C}
         for (Pass := 1..4):
             var Best:float = 3500.0
             var Pick:?vector3 = false
@@ -1122,14 +1152,20 @@ train_test_device := class(creative_device):
                 set Graces = Now() + 2.0
                 if (Solo[]):
                     set LivesLeft -= 1
-                    if (LivesLeft <= 0):
+                    if (LivesLeft <= 0, PaySpare[]):
+                        set LivesLeft = 1
+                        spawn{ SoloRestart(P, S, G) }
+                        spawn{ Revived(P) }
+                    else if (LivesLeft <= 0):
                         spawn{ EndAfterScare("solo_out_of_lives") }
                     else:
                         spawn{ SoloRestart(P, S, G) }
                 else:
-                    spawn{ WaitForRevive(P, Here) }
+                    spawn{ WaitForRevive(P, Here, S) }
                     Free := for (Q : Players(), not Runner(Q).Held?) do Q
-                    if (Free.Length = 0):
+                    if (Free.Length = 0, PaySpare[]):
+                        spawn{ FreeAtTrain(P, S) }
+                    else if (Free.Length = 0):
                         spawn{ EndAfterScare("all_caught") }
                 set Prey = false
                 SetMood(beast_mood.Search, NearSpot(S, G.Pos, 900.0))
@@ -1160,8 +1196,31 @@ train_test_device := class(creative_device):
             set Runner(P).Held = false
             GetHud(P).ShowToast("CAUGHT!  {LivesLeft} life left")
 
+    # The spare-seed pot pays for a revive, if it can.
+    PaySpare()<transacts><decides>:void =
+        Spare >= ReviveCost
+        set Spare -= ReviveCost
+        Print("BT|SPAREREVIVE spare_left={Spare}")
+
+    Revived(P:player)<suspends>:void =
+        Sleep(3.0)
+        GetHud(P).ShowToast("SPARE SEEDS SAVED YOU!  -{ReviveCost} seeds  ({Spare} left)")
+
+    # Bought back with spare seeds: back at the train door, free.
+    FreeAtTrain(P:player, S:stop_data)<suspends>:void =
+        Sleep(1.4)
+        R := Runner(P)
+        if (InStop?, R.Held?):
+            Freeze(P, false)
+            Place(P, AtStop(S, LandForward, 0.0, 120.0), 0.0)
+            set R.Held = false
+            set R.DeafUntil = Now() + 1.0
+            set Graces = Now() + 4.0
+            for (H : Huds):
+                spawn{ H.ShowToast("SPARE SEEDS REVIVED A PLAYER!  -{ReviveCost} seeds  ({Spare} left)") }
+
     # Held where he got you. A friend who reaches you within ReviveSeconds frees you, otherwise you wait for the next stop.
-    WaitForRevive(P:player, Where:vector3)<suspends>:void =
+    WaitForRevive(P:player, Where:vector3, S:stop_data)<suspends>:void =
         T0 := Now()
         R := Runner(P)
         Sleep(1.4)
@@ -1169,6 +1228,9 @@ train_test_device := class(creative_device):
         loop:
             Sleep(0.25)
             if (not InStop? or GameOver? or not R.Held?):
+                break
+            if (Now() - T0 > ReviveSeconds, PaySpare[]):
+                FreeAtTrain(P, S)
                 break
             if (Now() - T0 > ReviveSeconds):
                 Print("BT|REVIVE none")
@@ -1246,11 +1308,12 @@ train_test_device := class(creative_device):
         set Greed += Over
         Bonus := (if (X := Quotient[Greed, 2]) then X else 0) - (if (X := Quotient[Before, 2]) then X else 0)
         set R.Bottles = Min(R.Bottles + Bonus, 3)
-        Print("BT|GREED extra={Greed} bottles+{Bonus}")
+        set Spare += Over
+        Print("BT|GREED extra={Greed} bottles+{Bonus} spare={Spare}")
         SfxAll("whistle")
         Sfx("growl", BeastAt)
         Got := if (Bonus > 0) then "  +{Bonus} BOTTLE" else ""
-        "BONUS SEEDS: {Greed}{Got}\nHe heard that. He is getting FASTER..."
+        "BONUS SEEDS: {Greed}{Got}   SPARE: {Spare} (a revive costs {ReviveCost})\nHe heard that. He is getting FASTER..."
 
     # Slow reveal: stop 1 you only hear him (he shows himself when he is on you), stop 2 a bit more, then always.
     Shown(G:walker_giant)<transacts><decides>:void =
@@ -1273,6 +1336,31 @@ train_test_device := class(creative_device):
     FaceYaw(DF:float, DL:float)<transacts>:float =
         Test := V(1.0, 0.0, 0.0) * MakeRotationFromYawPitchRollDegrees(90.0, 0.0, 0.0)
         (if (Test.Left > 0.0) then 1.0 else -1.0) * ArcTan(DL, DF) * 180.0 / PiFloat
+
+    # The station map (zaiyh 2026-12-18): this stop's map on a board by the landing, facing it, and a wide yellow ring
+    # roughly where each seed lies (the ring's centre is shifted up to 7 m, so it shows the area, not the spot).
+    # Board/SM_Board_<map> (blender/station_board.py): face = local -X, the map is 293.75 cm wide for 14600 cm, centre 2800 cm deep at 242.2 cm up.
+    AddBoard(Sim:entity, S:stop_data, Seeds:[]vector3):void =
+        Rot := MakeRotationFromYawPitchRollDegrees(FaceYaw(-S.MapBoard(2), -S.MapBoard(3)), 0.0, 0.0)
+        At := V(S.MapBoard(0), S.MapBoard(1), 0.0)
+        I := if (F := (for (K -> X : BTStops, X.Name = S.Name) do K)[0]) then F else 0
+        E := entity{}
+        Sim.AddEntities(array{E})
+        E.AddComponents(array{transform_component{Entity := E}, BoardMesh(E, I)})
+        E.SetGlobalTransform(transform{Translation := At, Rotation := Rot, Scale := V(1.0, 1.0, 1.0)})
+        set BoardParts = array{E}
+        Px := 0.020120                                       # board cm per map cm
+        for (Q : Seeds):
+            C := Q + V(GetRandomFloat(-700.0, 700.0), GetRandomFloat(-700.0, 700.0), 0.0)
+            Ring := entity{}
+            Sim.AddEntities(array{Ring})
+            Ring.AddComponents(array{transform_component{Entity := Ring}, RingMesh(Ring)})
+            OnBoard := V(-5.0, Clamp((C.Left - S.Centre(1)) * Px, -135.0, 135.0), 242.2 + Clamp((C.Forward - S.Centre(0) - 2800.0) * Px, -96.0, 96.0))
+            Ring.SetGlobalTransform(transform{Translation := At + OnBoard * Rot, Rotation := Rot, Scale := V(1.0, 0.52, 0.52)})   # 13 m across on the map
+            set BoardParts += array{Ring}
+
+    BoardMesh(E:entity, I:int):mesh_component = @@BOARDMESH@@
+    RingMesh(E:entity):mesh_component = @@RING@@
 
     AddHideProp(Sim:entity, H:tuple(float, float, float, float, float)):void =
         E := entity{}
@@ -1307,6 +1395,7 @@ train_test_device := class(creative_device):
     EnterHide(P:player, R:bt_runner, I:int):void =
         if (H := Hides[I], C := P.GetFortCharacter[]):
             set R.HideAt = I
+            set UsedHides += array{I}
             set R.QuietFrom = -1.0
             set R.QuietNext = Now() + GetRandomFloat(1.5, 3.0)
             set R.DeafUntil = Now() + 1.0
@@ -1468,12 +1557,12 @@ train_test_device := class(creative_device):
             H.SetClock(Text, Hot, "{ModeName(Mode)}  -  STOP {CurLap} OF {StopsToWin}  -  {S.Name}")
             Mine := if (R.Carry > 0) then "   (+{R.Carry})" else ""
             Hearts := if (Alone?) then LivesLeft else if (R.Held?) then 0 else 1
-            H.SetCounts(Hearts, if (Alone?) then SoloLives else 1, "{SeedsIn} / {Need}{Mine}", R.Bottles)
+            H.SetCounts(Hearts, if (Alone?) then SoloLives else 1, "{SeedsIn} / {Need}{Mine}{if (Spare > 0) then "   SPARE {Spare}" else ""}", R.Bottles)
             Loud := if (IsLoud[P, R]) then true else false
             H.SetNoise(if (Loud?) then 1.0 else R.Speed / 900.0, Loud)
             Hunted := if (Mood = beast_mood.Chase, Who := Prey?, Who = P) then true else false
             H.SetHint(if (R.HideAt >= 0) then "E: GET OUT" else "")
-            if (R.Held?):
+            if (R.Held? or Mode = 3):          # LAST TRAIN: no warnings, you read him yourself
                 H.SetEye(0, "")
             else if (R.HideAt >= 0):
                 Close := if (Flat(BeastAt, HidePos(R.HideAt)) < QuietCm) then true else false
@@ -1492,21 +1581,20 @@ train_test_device := class(creative_device):
                 H.SetEye(0, "")
 
 @@LOBBY@@
+    # Modes (zaiyh 2026-12-18, research-difficulty.md): every mode rides every map (His Nest last); only he changes.
+    # The stop timer comes from each map (crouching round trip x TimeFactor), and he gets hungrier stop by stop.
     ApplyMode():void =
-        if (Mode = 3):
-            set StopsToWin = 12
-            set StopSeconds = 60.0
-            # zaiyh: Hard = the beast moves very fast. 650 beats a run (547); a mega sprint (775) beats him.
-            set WalkCm = 300.0
-            set ChaseCm = 650.0
+        set StopsToWin = BTStops.Length
+        if (Mode = 3):                    # LAST TRAIN: he runs as fast as you (547): lose him at corners, not on a straight
+            set WalkCm = 260.0
+            set ChaseCm = 550.0
             set GiveUpSeconds = 6.0
             set SoloLives = 1
-            set SeedsNeeded = 5
-            set StartBottles = 0
+            set SeedsNeeded = 4
+            set StartBottles = 1
             set QuietWindow = 0.9
-        else if (Mode = 2):
-            set StopsToWin = 6
-            set StopSeconds = 75.0
+            set TimeFactor = 1.1
+        else if (Mode = 2):               # NIGHT TRAIN
             set WalkCm = 210.0
             set ChaseCm = 500.0
             set GiveUpSeconds = 4.5
@@ -1514,19 +1602,19 @@ train_test_device := class(creative_device):
             set SeedsNeeded = 4
             set StartBottles = 1
             set QuietWindow = 1.2
-        else:
-            set StopsToWin = 3
-            set StopSeconds = 90.0
+            set TimeFactor = 1.3
+        else:                             # DAY TRAIN
             set WalkCm = 160.0
             set ChaseCm = 420.0
             set GiveUpSeconds = 3.0
-            set SoloLives = 2
+            set SoloLives = 3
             set SeedsNeeded = 3
             set StartBottles = 2
             set QuietWindow = 1.5
-        Print("BT|MODE picked={Mode} stops={StopsToWin} walk={WalkCm} chase={ChaseCm} lives={SoloLives} seconds={StopSeconds} seeds={SeedsNeeded} bottles={StartBottles}")
+            set TimeFactor = 1.5
+        Print("BT|MODE picked={Mode} stops={StopsToWin} walk={WalkCm} chase={ChaseCm} lives={SoloLives} timex={TimeFactor} seeds={SeedsNeeded} bottles={StartBottles}")
 
-    ModeName(M:int)<computes>:string = if (M = 3) then "HARD" else if (M = 2) then "MEDIUM" else "EASY"
+    ModeName(M:int)<computes>:string = if (M = 3) then "LAST TRAIN (HARD)" else if (M = 2) then "NIGHT TRAIN (MEDIUM)" else "DAY TRAIN (EASY)"
 
 @@GETHUD@@
 @@PANEL@@
@@ -1536,7 +1624,7 @@ train_test_device := class(creative_device):
         for (I -> P : Players()):
             R := Runner(P)
             Pr := GetProfile(P)
-            Bank := (BTSeeds[P] or 0) + R.Seeds
+            Bank := (BTSeeds[P] or 0) + R.Seeds * Max(Mode, 1)      # harder trains bank x2 / x3
             if (set BTSeeds[P] = Bank) {}
             WE := Pr.WinsEasy + (if (Won?, Mode = 1) then 1 else 0)
             WM := Pr.WinsMedium + (if (Won?, Mode = 2) then 1 else 0)
@@ -1555,7 +1643,7 @@ train_test_device := class(creative_device):
                 Unlock(P, "stops25")
             New := GetProfile(P).Unlocked.Length - R.AchAtStart
             Freeze(P, false)
-            GetHud(P).ShowResult(Won, "{ModeName(Mode)}  -  survived {R.Stops} of {StopsToWin} stops\n\nSeeds this run: {R.Seeds}     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the station in a moment...")
+            GetHud(P).ShowResult(Won, "{ModeName(Mode)}  -  survived {R.Stops} of {StopsToWin} stops\n\nSeeds this run: {R.Seeds} (banked x{Max(Mode, 1)})     Seeds banked: {Bank}\nNew achievements: {New}\n\nBack to the station in a moment...")
             Place(P, LobbySpot + V(I * 150.0, 0.0, 0.0), 0.0)
         Sleep(8.0)
         for (H : Huds):

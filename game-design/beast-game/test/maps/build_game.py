@@ -16,6 +16,10 @@ parts = json.load(open(KEEP))
 D = os.environ["LOCALAPPDATA"] + "/UnrealEditorFortnite/Saved/VerseProject/MyProjectBeastTrainTest/Digests/"
 dig = "".join(rd(os.path.join(r, f)) for r, _, fs in os.walk(D) if "BuiltIn" not in r for f in fs if f.endswith(".verse"))
 mesh = lambda n: f"Train.{n}{{Entity := E}}" if re.search(rf"\b{n}<", dig) else "cube{Entity := E}"      # cubes until the models are imported
+bmesh = lambda n: f"Board.{n}{{Entity := E}}" if re.search(rf"\b{n}<", dig) else "cube{Entity := E}"   # station map boards (zaiyh 2026-12-18)
+keys = json.load(open(H + "/stops/order.json"))
+parts["BOARDMESH"] = "".join(f"if (I = {i}) then {bmesh('SM_Board_' + k)} else " for i, k in enumerate(keys)) + "cube{Entity := E}"
+parts["RING"] = bmesh("SM_Board_Ring")
 parts.update(TUNNEL=mesh("SM_Train_Tunnel"), SEED=mesh("SM_Seed"), BOTTLE=mesh("SM_Bottle"), LOCKER=mesh("SM_Locker"), TABLE=mesh("SM_Table"))
 snd = H + "/sound.verse.in"
 parts["SOUND"] = rd(snd) if os.path.exists(snd) else '''    SetUpSound():void = {}
