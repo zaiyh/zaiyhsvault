@@ -83,3 +83,22 @@ numbers so each mode lands where we want: Day Train ~80% wins, Night ~50%, Last 
 - Speedrun.com, Granny all-difficulties guide: https://www.speedrun.com/granny/guides/2sk4o
 - Thunderstore, Lethal Company QuotaBasedDeadline (deadline from quota): https://thunderstore.io/c/lethal-company/p/Hibyhii/QuotaBasedDeadline/
 - Thunderstore, Lethal Company ProgressiveDeadline: https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline
+
+## Are the time limits too short? (measured 2026-12-18)
+Average round trip from the train to the nearest seeds and back. Straight lines x1.4 for walls, doors and stairs,
+300 random seed drops per map, no hiding time:
+| Seeds | Running (547 cm/s) | Crouching, quiet (245 cm/s) |
+|---|---|---|
+| 3 (Easy) | 35–49 s | 79–110 s |
+| 4 (Medium) | 44–57 s | 98–127 s |
+| 5 (Hard) | 50–62 s | 112–138 s |
+Fastest maps: hospital and farm. Slowest: ward, mine, mansion, cemetery.
+
+- **Easy, 90 s:** OK if you run. Playing quietly, which is what the game asks for, it runs out on about half the maps.
+- **Medium, 75 s:** can't be done quietly on any map (98+ s needed). You have to run the whole way, so he always hears you.
+- **Hard, 60 s:** even running non-stop it is too short on most maps (50–62 s), with no time left to hide.
+**Yes, too short.** The timer forces running, which works against the stealth game.
+
+Proposal: the time = crouching round trip for that map and seed count x a mode factor, rounded to 10 s.
+Day Train x1.5 (about 120–170 s), Night Train x1.3 (about 130–170 s), Last Train x1.1 (about 110–140 s). That leaves time to
+hide once or twice; Hard still forces some running.
