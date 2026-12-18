@@ -78,6 +78,11 @@ bt_hud := class:
     QuietBack:color_block = color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.75, DefaultDesiredSize := vector2{X := 420.0, Y := 34.0}}
     QuietGreen:color_block = color_block{DefaultColor := NamedColors.LimeGreen, DefaultOpacity := 0.45, DefaultDesiredSize := vector2{X := 420.0 * BTQuietGreen, Y := 34.0}}
     QuietFill:color_block = color_block{DefaultColor := NamedColors.Gold, DefaultOpacity := 0.95, DefaultDesiredSize := vector2{X := 2.0, Y := 24.0}}
+    # HOW TO PLAY (zaiyh 2026-12-18 asked for an instructions tab): toggled in game, a small key reminder under the counts.
+    HelpBack:color_block = color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.82, DefaultDesiredSize := vector2{X := 760.0, Y := 470.0}}
+    HelpText:text_block = text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 22.0}
+    HelpTag:text_block = text_block{DefaultTextColor := NamedColors.Gold, DefaultTextSize := 18.0, DefaultJustification := text_justification.Center}
+    var HelpOn:logic = false
     var ToastId:int = 0
     var EyeNow:int = -1
     # Input-delay pass (2026-12-18): Draw runs 5x a second per player and every widget call is a network message to
@@ -107,7 +112,7 @@ bt_hud := class:
         Anchors := anchors{Minimum := vector2{X := 0.0, Y := Y0}, Maximum := vector2{X := 1.0, Y := Y1}}
         Offsets := margin{}
 
-    GameParts()<transacts>:[]widget = array{Plate, Clock, Bar, SeedIcon, SeedText, BottleIcon, BottleText, EarIcon, NoiseBack, NoiseFill}
+    GameParts()<transacts>:[]widget = array{Plate, Clock, Bar, SeedIcon, SeedText, BottleIcon, BottleText, EarIcon, NoiseBack, NoiseFill, HelpTag}
 
     Attach(P:player):void =
         HeartSlots := for (I -> H : Hearts()) do Pin(H, 0.5, 0.0, -330.0 + I * 48.0, 142.0, 0.0, 0.0)
@@ -120,14 +125,24 @@ bt_hud := class:
                 Pin(EarIcon, 0.5, 1.0, -132.0, -70.0, 1.0, 0.5), Pin(NoiseBack, 0.5, 1.0, -124.0, -70.0, 0.0, 0.5), Pin(NoiseFill, 0.5, 1.0, -120.0, -70.0, 0.0, 0.5),
                 Pin(Eye, 0.5, 0.22, 0.0, 0.0, 0.5, 0.0), Pin(Warn, 0.5, 0.22, 0.0, 88.0, 0.5, 0.0), Pin(Toast, 0.5, 0.72, 0.0, 0.0, 0.5, 0.0),
                 Fill(BarTop, 0.0, 0.12), Fill(BarBottom, 0.88, 1.0), Pin(Caption, 0.5, 0.94, 0.0, 0.0, 0.5, 0.5),
-                Pin(Hint, 0.5, 0.80, 0.0, 0.0, 0.5, 0.5),
+                Pin(Hint, 0.5, 0.80, 0.0, 0.0, 0.5, 0.5), Pin(HelpTag, 0.5, 0.0, 0.0, 196.0, 0.5, 0.0),
+                Pin(HelpBack, 0.5, 0.5, 0.0, 0.0, 0.5, 0.5), Pin(HelpText, 0.5, 0.5, -350.0, -215.0, 0.0, 0.0),
                 Pin(QuietText, 0.5, 0.6, 0.0, -48.0, 0.5, 0.5), Pin(QuietBack, 0.5, 0.6, -210.0, 0.0, 0.0, 0.5), Pin(QuietGreen, 0.5, 0.6, 210.0, 0.0, 1.0, 0.5), Pin(QuietFill, 0.5, 0.6, -205.0, 0.0, 0.0, 0.5),
                 Fill(Shade, 0.0, 1.0), Pin(Title, 0.5, 0.3, 0.0, 0.0, 0.5, 0.5), Pin(Sub, 0.5, 0.42, 0.0, 0.0, 0.5, 0.0), Fill(Scare, 0.0, 1.0)}
         if (UI := GetPlayerUI[P]):
             UI.AddWidget(Root, player_ui_slot{ZOrder := 5})
-        for (W : array{Shade, Title, Sub, Warn, Toast, Lobby, LobbyBack, Eye, BarTop, BarBottom, Caption, Scare, Hint, QuietText, QuietBack, QuietGreen, QuietFill}):
+        for (W : array{Shade, Title, Sub, Warn, Toast, Lobby, LobbyBack, Eye, BarTop, BarBottom, Caption, Scare, Hint, QuietText, QuietBack, QuietGreen, QuietFill, HelpBack, HelpText}):
             Show(W, false)
         ShowGame(false)
+
+    ToggleHelp(Text:string):void =
+        set HelpOn = if (HelpOn?) then false else true
+        HelpText.SetText(BTMsg(Text))
+        Show(HelpBack, HelpOn)
+        Show(HelpText, HelpOn)
+
+    SetHelpTag(Text:string):void =
+        HelpTag.SetText(BTMsg(Text))
 
     Show(W:widget, On:logic):void =
         W.SetVisibility(if (On?) then widget_visibility.Visible else widget_visibility.Collapsed)
@@ -170,15 +185,15 @@ bt_hud := class:
             Clock.SetTextColor(if (Urgent?) then NamedColors.Red else NamedColors.White)
             Bar.SetText(BTMsg(Line))
 
-    SetCounts(Lives:int, MaxLives:int, Seeds:string, Bottles:int):void =
-        Key := "{Lives}|{MaxLives}|{Seeds}|{Bottles}"
+    SetCounts(Lives:int, MaxLives:int, Seeds:string, Bottles:int, ThrowKey:string):void =
+        Key := "{Lives}|{MaxLives}|{Seeds}|{Bottles}|{ThrowKey}"
         if (Key <> SentCounts):
             set SentCounts = Key
             for (I -> H : Hearts()):
                 H.SetImage(if (I < Lives) then HudArt.T_Heart else HudArt.T_HeartOff)
                 Show(H, if (I < MaxLives) then true else false)
             SeedText.SetText(BTMsg(Seeds))
-            BottleText.SetText(BTMsg("x{Bottles}"))
+            BottleText.SetText(BTMsg(if (Bottles > 0) then "x{Bottles}   [{ThrowKey}] THROW" else "x0"))
 
     # Amount 0..1; loud = the beast can hear it.
     SetNoise(Amount:float, Loud:logic):void =

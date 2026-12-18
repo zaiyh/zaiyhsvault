@@ -561,3 +561,24 @@ Train), but he stayed in the lobby, BT|RESCUE fired every tick, and the beast wa
   the platform and ran between the maps. The RideCamera device moved with it (UE x -39550).
 - **HUD:** Fortnite's health, shields and their numbers are hidden; our hearts stay. Fortnite's own sprint bar can't be
   moved from Verse or the settings, so it stays bottom-left.
+
+## 2026-12-18 late: second playtest round (compiles 0/21, validate 0 errors on 447, saved, NOT PLAYED)
+- **Teleport works** in zaiyh's 17:10 session: the move failed every time (`TELEPORT stuck`), and the body-transform
+  backup moved him each time (`body_moved=yes`). Keep CheckPlaced.
+- **Beast had no textures:** every SM_Beast_*/SM_MiniBeast_* slot (and every SM_Board_*) pointed at WorldGridMaterial.
+  All 29 slots now point at their MI_ (boards: MI_Board_<map>). Use `StaticMesh.set_material(i, m)`, because setting
+  static_materials on the array copy doesn't stick. M_Beast_Master also failed to compile (its param defaults were
+  DefaultTexture with Normal/Masks samplers): its defaults are now the torso textures, and validation is 0 errors.
+- **Hopping beast:** all 60 leaps came in frenzy, every ~0.9 s, from 0 to 400 m, though the one-line condition forbids
+  that. The condition is now split into nested ifs, and Leap() itself refuses (logs `BT|LEAP refused`) under 10 m, over
+  30 m, in frenzy, out of chase, or within 25 s of the last leap. The walk cycle follows the real distance moved (Gait += Move).
+- **Vaulting** still happened with every island climb switch off: HookCharacter now disables fort_mantle_component and
+  fort_hurdle_component on the character every 2 s (`BT|NOCLIMB parts_off=N of 2`).
+- **Bottles:** AddPlayer ran twice (OnBegin + PlayerAddedEvent), so every press threw 2. Runner.Hooked guards it.
+  Throw is now WeaponSecondary (right click / LT / L2) with a 1 s cooldown. Fire is only the hiding click bar, so the
+  flashlight is no longer tied to throwing.
+- **How to play:** R (Reload; tap X/Square on pad) toggles a HOW TO PLAY panel. Under the counts: "[R] HOW TO PLAY" and
+  "x2 [RIGHT CLICK] THROW", with key names from PreferredInputMethod. The first stop toast names the throw key. The lobby
+  "SURVIVE" poster is now HOW TO PLAY (signs_art.py, reimported with reimport_tex.py).
+- **Ride:** the tunnel now spawns SM_Train_Track under every section. RideGround dirt slabs moved to x -25600..-59200, and
+  the editor ride car (TRS_ride_85/86) moved -46000 with them.

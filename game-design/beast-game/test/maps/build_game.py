@@ -20,7 +20,7 @@ bmesh = lambda n: f"Board.{n}{{Entity := E}}" if re.search(rf"\b{n}<", dig) else
 keys = json.load(open(H + "/stops/order.json"))
 parts["BOARDMESH"] = "".join(f"if (I = {i}) then {bmesh('SM_Board_' + k)} else " for i, k in enumerate(keys)) + "cube{Entity := E}"
 parts["RING"] = bmesh("SM_Board_Ring")
-parts.update(TUNNEL=mesh("SM_Train_Tunnel"), SEED=mesh("SM_Seed"), BOTTLE=mesh("SM_Bottle"), LOCKER=mesh("SM_Locker"), TABLE=mesh("SM_Table"))
+parts.update(TRACK=mesh("SM_Train_Track"), TUNNEL=mesh("SM_Train_Tunnel"), SEED=mesh("SM_Seed"), BOTTLE=mesh("SM_Bottle"), LOCKER=mesh("SM_Locker"), TABLE=mesh("SM_Table"))
 snd = H + "/sound.verse.in"
 parts["SOUND"] = rd(snd) if os.path.exists(snd) else '''    SetUpSound():void = {}
     Sfx(Key:string, Where:vector3):void = {}

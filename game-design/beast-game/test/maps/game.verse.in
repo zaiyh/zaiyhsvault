@@ -38,6 +38,10 @@ bt_runner := class:
     var DeafUntil:float = 0.0
     # When the last teleport check ran (one check at a time, or Rescue would spawn one every tick).
     var CheckAt:float = -100.0
+    # zaiyh 2026-12-18 threw every bottle with one press: AddPlayer ran twice (start + PlayerAddedEvent) = two listeners.
+    var Hooked:logic = false
+    var ThrowAt:float = -100.0
+    var Tipped:logic = false
     var JumpedAt:float = -100.0
     # Seeds in hand, seeds put in the hopper this run, bottles in hand.
     var Carry:int = 0
@@ -203,6 +207,7 @@ train_test_device := class(creative_device):
     # Nemesis: one leap per chase to cut off a runner who is getting away.
     var Leaping:logic = false
     var LeaptThisChase:logic = false
+    var NextLeapAt:float = 0.0
     # A bottle that hits him stuns him for a few seconds; the first stun each stop shakes a seed loose.
     var StunUntil:float = 0.0
     # Scary-not-goofy pass (zaiyh 2026-12-18): when he spots you he freezes stiff, then screams and bolts (Explode);
@@ -273,12 +278,18 @@ train_test_device := class(creative_device):
 
     # Once per player: screens, Fortnite's own HUD parts we don't use off, jump and throw listeners.
     AddPlayer(P:player):void =
+        R := Runner(P)
+        if (R.Hooked?):
+            return
+        set R.Hooked = true
         GetHud(P)
         Runner(P)
         GetPlayspace().GetHUDController().HideElementsForPlayer(P, array{creative_hud_identifier_build_menu{}, creative_hud_identifier_crafting_resources{}, creative_hud_identifier_mimimap{}, creative_hud_identifier_equipped_item{}, creative_hud_identifier_elimination_counter{}, creative_hud_identifier_map_prompts{}, creative_hud_identifier_health{}, creative_hud_identifier_health_numbers{}, creative_hud_identifier_shields{}, creative_hud_identifier_shield_numbers{}})
         if (Keys := GetPlayerInput[P]):
             Keys.AddInputMapping(Character.RangedWeaponMapping)
-            Keys.GetInputEvents(Character.WeaponPrimary).TriggerActivationEvent.Subscribe(OnThrow)
+            Keys.GetInputEvents(Character.WeaponPrimary).TriggerActivationEvent.Subscribe(OnClick)      # fire: the click bar while hiding
+            Keys.GetInputEvents(Character.WeaponSecondary).TriggerActivationEvent.Subscribe(OnThrow)   # aim (right click / LT / L2): throw
+            Keys.GetInputEvents(Character.Reload).TriggerActivationEvent.Subscribe(OnHelp)             # reload (R / tap X, Square): how to play
             Keys.GetInputEvents(Character.Interact).TriggerActivationEvent.Subscribe(OnInteract)
         else:
             Print("BT|FAIL no player input")
@@ -291,6 +302,17 @@ train_test_device := class(creative_device):
                 C.JumpedEvent().Subscribe(OnJumped)
                 break
             Sleep(0.5)
+        # zaiyh 2026-12-18: "I can still vault" with every island climb setting off. Switch the character's own mantle and
+        # hurdle parts off, and again every 2 s (a respawn makes a new character).
+        var Told:logic = false
+        loop:
+            if (C := P.GetFortCharacter[], E := C.GetEntity[]):
+                Off := (if (M := E.GetComponent[fort_mantle_component]) then (M.Disable(); M.SetMinLedgeHeight(100000.0); 1) else 0) +
+                       (if (H := E.GetComponent[fort_hurdle_component]) then (H.Disable(); H.SetAutoHurdle(false); H.SetHurdleOverJumpableObjects(false); 1) else 0)
+                if (Told = false):
+                    set Told = true
+                    Print("BT|NOCLIMB parts_off={Off} of 2")
+            Sleep(2.0)
 
     OnJumped(C:fort_character):void =
         if (A := C.GetAgent[], P := player[A]):
@@ -454,14 +476,22 @@ train_test_device := class(creative_device):
         Mover.AddComponents(array{transform_component{Entity := Mover}, Slide})
         Mover.SetGlobalTransform(transform{Translation := RideAt, Rotation := IdentityRotation(), Scale := V(1.0, 1.0, 1.0)})
         # 25 pieces (25 m each side of the car): you never see out of the ends (zaiyh saw the island grid there).
+        # zaiyh 2026-12-18 saw only the island grid under the car: rails and sleepers ride along with every section.
         for (I := -12..12):
-            E := entity{}
-            Mover.AddEntities(array{E})
-            E.AddComponents(array{transform_component{Entity := E}, @@TUNNEL@@})
-            E.SetLocalTransform(transform{Translation := V(I * TunnelLength, 0.0, 0.0), Rotation := IdentityRotation(), Scale := V(1.0, 1.0, 1.0)})
+            TunnelPiece(Mover, I, false)
+            TunnelPiece(Mover, I, true)
         Step := keyframed_movement_delta{Transform := transform{Translation := V(-TunnelLength, 0.0, 0.0), Rotation := IdentityRotation(), Scale := V(0.0, 0.0, 0.0)}, Duration := 0.62, Easing := linear_easing_function{}}
         Slide.SetKeyframes(array{Step}, loop_keyframed_movement_playback_mode{})
         Slide.Play()
+
+    TunnelPiece(Mover:entity, I:int, Rail:logic):void =
+        E := entity{}
+        Mover.AddEntities(array{E})
+        if (Rail?):
+            E.AddComponents(array{transform_component{Entity := E}, @@TRACK@@})
+        else:
+            E.AddComponents(array{transform_component{Entity := E}, @@TUNNEL@@})
+        E.SetLocalTransform(transform{Translation := V(I * TunnelLength, 0.0, 0.0), Rotation := IdentityRotation(), Scale := V(1.0, 1.0, 1.0)})
 
     # The beast runs after the train: camera on him first, then back in the car, and he lunges at the balcony.
     Ride(Sim:entity, S:stop_data)<suspends>:void =
@@ -561,7 +591,10 @@ train_test_device := class(creative_device):
             Place(P, if (R.SitsOut?) then AtStop(S, TrainForward, I * 90.0, 230.0) else AtStop(S, LandForward, -225.0 + I * 150.0, 120.0), 0.0)
             H := GetHud(P)
             H.ShowGame(true)
-            spawn{ H.ShowToast(if (R.SitsOut?) then "You missed the train. You sit this stop out!" else "{S.Name}\nBring {Need} seeds to the train. Stay quiet.") }
+            H.SetHelpTag("[{HelpKey(P)}] HOW TO PLAY")
+            Tip := if (R.Tipped = false, R.Bottles > 0) then "\nPress [{ThrowKey(P)}] to throw a bottle. He runs to the noise.  [{HelpKey(P)}] how to play" else ""
+            set R.Tipped = true
+            spawn{ H.ShowToast(if (R.SitsOut?) then "You missed the train. You sit this stop out!" else "{S.Name}\nBring {Need} seeds to the train. Stay quiet.{Tip}") }
         set BeastSize = S.BeastSize
         G := MakeWalkerGiant(Sim, AtStop(S, BeastStart, 0.0, 0.0), ?Size := S.BeastSize)
         set G.Climb = if (S.NavZ.Length > 0) then true else false
@@ -850,12 +883,16 @@ train_test_device := class(creative_device):
             set Goal = SeenAt
             Land := G.Pos + (SeenAt - G.Pos) * ((SeenD - 650.0) / Max(SeenD, 1.0))
             # No leaps indoors (BeastSize < 1): the 7 m ceilings.
-            if (BeastSize >= 1.0, not LeaptThisChase?, not Leaping?, not Frenzy?, Now() - ChaseFrom > 4.0, SeenD > 1800.0, SeenD < 3600.0,
-                not Walled[G.Pos, SeenAt], SameFloor[G.Pos, SeenAt], Flat(Land, AtStop(S, TrainForward, 0.0, 0.0)) > 1300.0,
-                (for (Box : Cover, Abs(Land.Forward - Box(0)) < Box(2) + 120.0, Abs(Land.Left - Box(1)) < Box(3) + 120.0) do 1).Length = 0,
-                GetRandomFloat(0.0, 1.0) < 0.15):
-                set LeaptThisChase = true
-                spawn{ Leap(G, V(Land.Forward, Land.Left, G.Pos.Up)) }
+            # zaiyh 2026-12-18: "all he was doing was jumping up and down". In frenzy this fired every second, from 0 to 380 m,
+            # though the old one-line rule forbade frenzy, the first 4 s, a 2nd leap and those distances. One test per line now,
+            # and LeapOk() inside Leap() checks again, so a leap can never repeat or land on his own spot.
+            if (BeastSize >= 1.0, Frenzy = false, Leaping = false, LeaptThisChase = false):
+                if (Now() - ChaseFrom > 4.0, Now() > NextLeapAt, SeenD > 1800.0, SeenD < 3600.0):
+                    if (not Walled[G.Pos, SeenAt], SameFloor[G.Pos, SeenAt], Flat(Land, AtStop(S, TrainForward, 0.0, 0.0)) > 1300.0):
+                        if ((for (Box : Cover, Abs(Land.Forward - Box(0)) < Box(2) + 120.0, Abs(Land.Left - Box(1)) < Box(3) + 120.0) do 1).Length = 0):
+                            if (GetRandomFloat(0.0, 1.0) < 0.15):
+                                set LeaptThisChase = true
+                                spawn{ Leap(G, V(Land.Forward, Land.Left, G.Pos.Up), Frenzy) }
             if (Mood = beast_mood.Chase, Now() > NextDark, Lights.Length > 0, GetRandomFloat(0.0, 1.0) < Min((Now() - ChaseFrom - 8.0) / 400.0, 0.04)):
                 set NextDark = Now() + 30.0
                 spawn{ Blackout() }
@@ -945,10 +982,15 @@ train_test_device := class(creative_device):
             Print("BT|BEAT {Why}")
 
     # Nemesis: a 0.9 s jump over the gap, landing 6.5 m short of you.
-    Leap(G:walker_giant, To:vector3)<suspends>:void =
-        set Leaping = true
+    Leap(G:walker_giant, To:vector3, Frenzy:logic)<suspends>:void =
         From := G.Pos
-        Print("BT|LEAP from={Flat(From, To)}")
+        Far := Flat(From, To)
+        if (Leaping = true or Frenzy = true or Far < 1000.0 or Far > 3000.0 or Now() < NextLeapAt or Mood <> beast_mood.Chase):
+            Print("BT|LEAP refused dist={Far} frenzy={if (Frenzy?) then 1 else 0}")
+            return
+        set Leaping = true
+        set NextLeapAt = Now() + 25.0
+        Print("BT|LEAP from={Far}")
         Sfx("growl", From)
         T0 := Now()
         loop:
@@ -1301,7 +1343,7 @@ train_test_device := class(creative_device):
                         ForceBeat(K.Spot, 15.0, false, "first_seed")
                 else:
                     set R.Bottles += 1
-                    spawn{ GetHud(P).ShowToast("BOTTLE!  Press fire to throw it. He runs to the noise.\nHit him with it to stun him!") }
+                    spawn{ GetHud(P).ShowToast("BOTTLE!  Press [{ThrowKey(P)}] to throw it. He runs to the noise.\nHit him with it to stun him!") }
             else:
                 spawn{ GetHud(P).ShowToast("You can only carry 3 bottles") }
 
@@ -1527,12 +1569,48 @@ train_test_device := class(creative_device):
                 set Pick = V(H(0) + H(2) * 160.0, H(1) + H(3) * 160.0, 0.0)
         Pick
 
-    OnThrow(Arg:tuple(player, logic)):void =
+    OnClick(Arg:tuple(player, logic)):void =
         P := Arg(0)
         R := Runner(P)
         if (R.HideAt >= 0):
             QuietClick(P, R)
-        else if (InStop?, not R.Held?, R.Bottles > 0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
+
+    OnHelp(Arg:tuple(player, logic)):void =
+        P := Arg(0)
+        GetHud(P).ToggleHelp(HowToPlay(P))
+
+    HelpKey(P:player)<transacts>:string =
+        if (Keys := GetPlayerInput[P], Keys.PreferredInputMethod = input_method.Gamepad) then "X / SQUARE" else "R"
+
+    HowToPlay(P:player)<transacts>:string =
+        Pad := if (Keys := GetPlayerInput[P], Keys.PreferredInputMethod = input_method.Gamepad) then true else false
+        Use := if (Pad?) then "HOLD X / SQUARE" else "E"
+        Duck := if (Pad?) then "PRESS RIGHT STICK" else "CTRL"
+        "HOW TO PLAY                                        [{HelpKey(P)}] close\n\n" +
+        "Find SEEDS on the map and put them in the HOPPER by the train.\n" +
+        "Get back on the train before it leaves. Don't let the beast catch you.\n\n" +
+        "[{Use}]  pick up seeds and bottles, hide in a locker, get out\n" +
+        "[{ThrowKey(P)}]  throw a bottle: he runs to the noise. Hit him to stun him\n" +
+        "[{Duck}]  crouch: quieter, and harder for him to see\n" +
+        "Sprinting, jumping and sliding are LOUD. Watch the ear meter.\n" +
+        "Hiding: when he is close, click inside the GREEN to stay quiet.\n" +
+        "Caught? Spare seeds in the hopper can save you, or a friend can free you."
+
+    # The aim button the player's controls use, for the HUD and tips.
+    ThrowKey(P:player)<transacts>:string =
+        if (Keys := GetPlayerInput[P]):
+            case (Keys.PreferredInputMethod):
+                input_method.Gamepad => "LT / L2"
+                input_method.Touch => "AIM"
+                _ => "RIGHT CLICK"
+        else:
+            "RIGHT CLICK"
+
+    OnThrow(Arg:tuple(player, logic)):void =
+        P := Arg(0)
+        R := Runner(P)
+        if (R.HideAt < 0, InStop?, not R.Held?, R.Bottles > 0, Now() > R.ThrowAt + 1.0, C := P.GetFortCharacter[], Sim := GetSimulationEntity[], Here := Spot[P]):
+            set R.ThrowAt = Now()
             set R.Bottles -= 1
             Print("BT|THROW left={R.Bottles}")
             Look := ViewDirection(C)
@@ -1583,7 +1661,7 @@ train_test_device := class(creative_device):
             H.SetClock(Text, Hot, "{ModeName(Mode)}  -  STOP {CurLap} OF {StopsToWin}  -  {S.Name}")
             Mine := if (R.Carry > 0) then "   (+{R.Carry})" else ""
             Hearts := if (Alone?) then LivesLeft else if (R.Held?) then 0 else 1
-            H.SetCounts(Hearts, if (Alone?) then SoloLives else 1, "{SeedsIn} / {Need}{Mine}{if (Spare > 0) then "   SPARE {Spare}" else ""}", R.Bottles)
+            H.SetCounts(Hearts, if (Alone?) then SoloLives else 1, "{SeedsIn} / {Need}{Mine}{if (Spare > 0) then "   SPARE {Spare}" else ""}", R.Bottles, ThrowKey(P))
             Loud := if (IsLoud[P, R]) then true else false
             H.SetNoise(if (Loud?) then 1.0 else R.Speed / 900.0, Loud)
             Hunted := if (Mood = beast_mood.Chase, Who := Prey?, Who = P) then true else false
