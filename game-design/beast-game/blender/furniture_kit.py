@@ -44,11 +44,14 @@ def mats():
     M.update(wood=tmat("M_F_OldWood", "oldwood", 110), wood2=tmat("M_F_Walnut", "walnut", 90), velvet=tmat("M_F_Velvet", "velvet", 45),
              leather=tmat("M_F_Leather", "leather", 70), linen=tmat("M_F_Linen", "linen", 45), marble=tmat("M_F_Stone", "stone", 120),
              rust=tmat("M_F_Rust", "rust", 90), enamel=tmat("M_F_Enamel", "enamel", 80), vinyl=tmat("M_F_Vinyl", "vinyl", 60), steel=tmat("M_F_Steel", "steel", 80),
+             stained=tmat("M_F_Stained", "stained", 60), screen=mat("M_F_Screen", (.05, .5, .2), .2),
              brass=mat("M_F_Brass", (.75, .52, .2), .3, 1), iron=mat("M_F_Iron", (.05, .05, .05), .5, 1), black=mat("M_F_Soot", (.02, .02, .02), .9),
              glass=mat("M_F_Glass", (.05, .07, .08), .05, .2), paper=mat("M_F_Paper", (.85, .8, .68), .8), ember=mat("M_F_Ember", (1, .25, .03), .5),
              **{f"book{i}": mat(f"M_F_Book{i}", c, .7, kind="fabric") for i, c in enumerate([(.25, .03, .03), (.03, .1, .05), (.05, .06, .2), (.3, .2, .08), (.12, .08, .06), (.4, .32, .2)])})
     M["ember"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, .3, .05, 1)
     M["ember"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6
+    M["screen"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (.1, .9, .35, 1)
+    M["screen"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3
 
 # ---------------------------------------------------------------- shape helpers (all in cm)
 PARTS = []; COLL = []
@@ -234,8 +237,172 @@ def clock():
     cube(-.6, 20, 192, .6, 20.5, 206, M["iron"], 0); cube(0, 20, 191.4, 11, 20.5, 192.6, M["iron"], 0)
     for x in (-24, 0, 24): lathe(x, 0, [(0, 232), (3, 232), (1.5, 236), (2.5, 240), (0, 246)], M["brass"])
 
+# ---------------------------------------------------------------- hospital (long pieces: head at -Y, foot at +Y = front)
+def caster(x, y, m=None):
+    cyl(x - 1.5, y, 5, x + 1.5, y, 5, 5, M["iron"], 14); cyl(x, y, 5, x, y, 14, 1.2, m or M["steel"], 8)
+def tube_rect(x0, y0, x1, y1, z, r, m):
+    cyl(x0, y0, z, x1, y0, z, r, m, 10); cyl(x0, y1, z, x1, y1, z, r, m, 10); cyl(x0, y0, z, x0, y1, z, r, m, 10); cyl(x1, y0, z, x1, y1, z, r, m, 10)
+def hbed():
+    W, Lg = 100, 215
+    cube(-W / 2, -Lg / 2, 38, W / 2, Lg / 2, 46, M["steel"], 1, col=True)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cube(sx * (W / 2 - 6) - 2.5, sy * (Lg / 2 - 8) - 2.5, 14, sx * (W / 2 - 6) + 2.5, sy * (Lg / 2 - 8) + 2.5, 38, M["steel"], .6); caster(sx * (W / 2 - 6), sy * (Lg / 2 - 8))
+    cube(-W / 2 + 2, -Lg / 2 - 4, 30, W / 2 - 2, -Lg / 2 + 2, 110, M["enamel"], 3, col=True)                     # headboard
+    cube(-W / 2 + 2, Lg / 2 - 2, 30, W / 2 - 2, Lg / 2 + 4, 88, M["enamel"], 3, col=True); cube(-20, Lg / 2 + 4, 70, 20, Lg / 2 + 5, 80, M["paper"], .3)  # footboard + chart
+    for sx in (-1, 1):                                                                                          # side rails
+        x = sx * (W / 2 + 1); cyl(x, -Lg / 2 + 20, 80, x, Lg / 2 - 70, 80, 1.6, M["steel"], 10); cyl(x, -Lg / 2 + 20, 62, x, Lg / 2 - 70, 62, 1.6, M["steel"], 10)
+        for y in (-Lg / 2 + 20, -10, Lg / 2 - 70): cyl(x, y, 46, x, y, 80, 1.6, M["steel"], 10)
+    cushion(-W / 2 + 4, -Lg / 2 + 4, 46, W / 2 - 4, Lg / 2 - 4, 60, M["vinyl"], .3)
+    cushion(-W / 2 + 6, -Lg / 2 + 60, 58, W / 2 - 6, Lg / 2 - 6, 64, M["linen"], .3, sag=1)                      # sheet
+    cushion(-30, -Lg / 2 + 8, 60, 30, -Lg / 2 + 40, 74, M["linen"], .5)
+def iv():
+    for a in range(5):
+        r = math.radians(a * 72); cyl(0, 0, 10, math.cos(r) * 30, math.sin(r) * 30, 8, 1.5, M["steel"], 8); caster(math.cos(r) * 30, math.sin(r) * 30)
+    cyl(0, 0, 8, 0, 0, 200, 1.4, M["steel"], 10); cyl(-18, 0, 196, 18, 0, 196, .9, M["steel"], 8)
+    cushion(8, -3, 160, 22, 3, 188, M["glass"], .3); cyl(15, 0, 160, 15, 0, 120, .4, M["glass"], 6)
+    cushion(-22, -3, 166, -10, 3, 186, M["ember"], .3)                                                          # a red bag
+def monitor():
+    for a in range(5):
+        r = math.radians(a * 72 + 36); cyl(0, 0, 10, math.cos(r) * 28, math.sin(r) * 28, 8, 1.5, M["steel"], 8); caster(math.cos(r) * 28, math.sin(r) * 28)
+    cyl(0, 0, 8, 0, 0, 110, 2.5, M["steel"], 12); cube(-10, -8, 98, 10, 8, 102, M["steel"], .5)
+    cube(-24, -10, 102, 24, 10, 140, M["enamel"], 2, col=True); cube(-19, 10, 108, 13, 11, 135, M["black"], .3); cube(-17, 11, 110, 11, 11.5, 133, M["screen"], 0)
+    for k in range(3): cube(15, 10, 112 + k * 8, 20, 11.5, 117 + k * 8, M["iron"], .5)
+def curtain():
+    cyl(0, -125, 212, 0, 125, 212, 1.5, M["steel"], 10)
+    for y in (-125, 125): cyl(0, y, 212, 0, y, 240, 1.2, M["steel"], 8)
+    n = 28
+    for k in range(n):                                                         # pleats: alternating panels
+        y0 = -120 + k * 240 / n; cube((-3 if k % 2 else 1), y0, 20, (-1 if k % 2 else 3), y0 + 240 / n + .4, 208, M["vinyl"], 0)
+    COLL.append((-4, -122, 20, 4, 122, 208))
+def gurney():
+    W, Lg = 66, 200
+    tube_rect(-W / 2, -Lg / 2, W / 2, Lg / 2, 62, 1.8, M["steel"]); tube_rect(-W / 2 + 4, -Lg / 2 + 10, W / 2 - 4, Lg / 2 - 10, 22, 1.8, M["steel"])
+    for sx in (-1, 1):
+        for sy in (-1, 1): cyl(sx * (W / 2 - 4), sy * (Lg / 2 - 10), 14, sx * (W / 2 - 2), sy * (Lg / 2 - 2), 62, 1.8, M["steel"], 8); caster(sx * (W / 2 - 4), sy * (Lg / 2 - 10))
+    cushion(-W / 2 + 2, -Lg / 2 + 2, 62, W / 2 - 2, Lg / 2 - 2, 72, M["vinyl"], .3); COLL.append((-W / 2, -Lg / 2, 0, W / 2, Lg / 2, 72))
+    for sy in (-1, 1): cyl(-W / 2 + 6, sy * (Lg / 2 + 6), 80, W / 2 - 6, sy * (Lg / 2 + 6), 80, 1.6, M["steel"], 8); [cyl(sx * (W / 2 - 6), sy * (Lg / 2 + 6), 62, sx * (W / 2 - 6), sy * (Lg / 2 + 6), 80, 1.6, M["steel"], 8) for sx in (-1, 1)]
+    for k in range(3): cyl(-W / 2 + 4, -40 + k * 40, 72, W / 2 - 4, -40 + k * 40, 72, 2.4, M["leather"], 8)   # straps
+def optable():
+    cube(-30, -45, 0, 30, 45, 8, M["steel"], 2, col=True); cyl(0, 0, 8, 0, 0, 80, 10, M["enamel"], 20)
+    cube(-26, -95, 80, 26, 95, 86, M["steel"], 1, col=True)
+    for y in (-95, -30, 30): cushion(-28, y + 1, 86, 28, y + 64, 96, M["black"], .25)
+    cushion(-14, -108, 86, 14, -95, 94, M["black"], .3)
+    for sx in (-1, 1): cube(sx * 28, -20, 84, sx * 70, -6, 88, M["steel"], .8); cushion(sx * 30 if sx > 0 else -70, -21, 88, 70 if sx > 0 else -30, -5, 92, M["black"], .4)
+    cyl(80, 20, 0, 80, 20, 95, 1.4, M["steel"], 8); cube(60, 5, 95, 100, 35, 97, M["steel"], .8)            # instrument tray
+    for k in range(4): cube(66 + k * 7, 12, 97, 68 + k * 7, 28, 97.6, M["brass"], .2)
+def bench():
+    W = 200; cube(-W / 2, -4, 30, W / 2, 4, 36, M["steel"], .8)
+    for x in (-W / 2 + 15, W / 2 - 15): cube(x - 3, -25, 0, x + 3, 25, 4, M["steel"], .8); cube(x - 3, -3, 4, x + 3, 3, 32, M["steel"], .8)
+    for k in (-1, 0, 1):
+        x = k * 64; cushion(x - 28, -24, 38, x + 28, 22, 46, M["vinyl"], .3); cube(x - 28, -27, 42, x + 28, -22, 82, M["steel"], .8)
+        cushion(x - 26, -24, 52, x + 26, -19, 82, M["vinyl"], .3); cube(x + 30, -20, 36, x + 33, 20, 62, M["steel"], .5); cube(x + 29, -20, 62, x + 34, 22, 65, M["walnut"] if "walnut" in M else M["wood2"], .5)
+    COLL.append((-W / 2, -27, 0, W / 2, 24, 82))
+def reception():
+    W = 300; cube(-W / 2, -35, 0, W / 2, 35, 76, M["enamel"], 1.5, col=True); cube(-W / 2 - 2, -37, 76, W / 2 + 2, 37, 80, M["wood2"], 1)
+    cube(-W / 2, 30, 80, W / 2, 42, 110, M["enamel"], 1.5, col=True); cube(-W / 2 - 2, 26, 110, W / 2 + 2, 46, 114, M["wood2"], 1)
+    for k in range(5): cube(-W / 2 + 10 + k * 58, 35, 8, -W / 2 + 60 + k * 58, 36, 70, M["enamel"], .6)
+    cube(-60, -15, 80, -20, -5, 112, M["enamel"], 1); cube(-58, -5, 84, -22, -4.5, 108, M["screen"], 0)        # old monitor
+    for k in range(5): cube(20 + k * 3, -10 + k * 2, 80 + k * .2, 50 + k * 3, 12 + k * 2, 80.2 + k * .2, M["paper"], 0)
+    lathe(-100, 0, [(0, 80), (5, 80), (5, 88), (0, 88)], M["steel"])
+def filecab():
+    cube(-24, -32, 0, 24, 32, 132, M["steel"], .8, col=True)
+    for k in range(4):
+        z = 6 + k * 31; o = 14 if k == 1 else 0                              # one drawer pulled out
+        cube(-22, 32, z, 22, 33.5 + o, z + 28, M["steel"], .6); cube(-8, 33.5 + o, z + 18, 8, 36 + o, z + 21, M["brass"], .3); cube(-5, 33.5 + o, z + 22, 5, 34 + o, z + 25, M["paper"], 0)
+        if o: [cube(-20, 33.5 + q * 3, z + 22, 20, 34.5 + q * 3, z + 34, M["paper"], 0) for q in range(4)]
+def odesk():
+    W, D = 150, 75
+    cube(-W / 2, -D / 2, 72, W / 2, D / 2, 76, M["wood2"], 1, col=True); cube(W / 2 - 42, -D / 2 + 2, 0, W / 2 - 2, D / 2 - 2, 72, M["steel"], .8, col=True)
+    for k in range(3): z = 4 + k * 22; cube(W / 2 - 40, D / 2 - 2, z, W / 2 - 4, D / 2 - .5, z + 20, M["steel"], .5); cube(W / 2 - 28, D / 2 - .5, z + 13, W / 2 - 16, D / 2 + 1.5, z + 15, M["brass"], .3)
+    cube(-W / 2 + 2, -D / 2 + 2, 0, -W / 2 + 6, D / 2 - 2, 72, M["steel"], .5); cube(-W / 2 + 2, -D / 2 + 2, 0, W / 2 - 42, -D / 2 + 4, 60, M["steel"], .5)
+    cube(-35, -30, 76, 5, 5, 112, M["enamel"], 3); cube(-31, 5, 82, 1, 6, 106, M["black"], .5)                # CRT
+    for k in range(6): cube(15 + k * 2, -12 + k * 3, 76 + k * .2, 41 + k * 2, 14 + k * 3, 76.2 + k * .2, M["paper"], 0)
+def ochair():
+    for a in range(5):
+        r = math.radians(a * 72); cyl(0, 0, 9, math.cos(r) * 30, math.sin(r) * 30, 7, 1.8, M["iron"], 8); caster(math.cos(r) * 30, math.sin(r) * 30, M["iron"])
+    cyl(0, 0, 8, 0, 0, 42, 2.5, M["steel"], 12); cushion(-24, -22, 42, 24, 24, 52, M["leather"], .3)
+    cube(-3, -24, 46, 3, -20, 70, M["iron"], .5); cushion(-22, -28, 62, 22, -20, 100, M["leather"], .3); COLL.append((-30, -30, 0, 30, 30, 100))
+def shelves():
+    W, D, H = 120, 45, 200
+    for sx in (-1, 1):
+        for sy in (-1, 1): cube(sx * W / 2 - 2, sy * D / 2 - 2, 0, sx * W / 2 + 2, sy * D / 2 + 2, H, M["steel"], .4)
+    R = random.Random(9)
+    for k in range(5):
+        z = 8 + k * 46; cube(-W / 2, -D / 2, z, W / 2, D / 2, z + 2, M["steel"], .4)
+        x = -W / 2 + 4
+        while x < W / 2 - 20 and k < 4:
+            if R.random() < .5: w = R.uniform(20, 34); cube(x, -D / 2 + 4, z + 2, x + w, D / 2 - 4, z + 2 + R.uniform(16, 30), M["paper"], 1); x += w + 3
+            else:
+                for q in range(R.randint(2, 4)): lathe(x + 5 + q * 9, R.uniform(-8, 8), [(0, z + 2), (4, z + 2), (4, z + 16), (1.5, z + 20), (1.5, z + 23), (0, z + 23)], R.choice([M["glass"], M["enamel"], M["vinyl"]]), 10)
+                x += 40
+    COLL.append((-W / 2, -D / 2, 0, W / 2, D / 2, H))
+def wheelchair():
+    for sx in (-1, 1):
+        x = sx * 30
+        lathe(0, 0, [(0, -1.5), (29, -1.5), (30, 0), (29, 1.5), (0, 1.5)], M["iron"], 32, rot=(0, math.pi / 2, 0)).location = (x * S, -8 * S, 30 * S)
+        lathe(0, 0, [(26, -1), (27.5, 0), (26, 1)], M["steel"], 32, rot=(0, math.pi / 2, 0)).location = ((x + sx * 2.5) * S, -8 * S, 30 * S)
+        cyl(x - 1, 26, 7, x + 1, 26, 7, 7, M["iron"], 12)                # front caster
+        cyl(x * .8, 26, 14, x * .8, 26, 50, 1.3, M["steel"], 8); cyl(x * .8, -10, 50, x * .8, 26, 50, 1.3, M["steel"], 8)
+        cyl(x * .8, -12, 50, x * .8, -16, 96, 1.3, M["steel"], 8); cyl(x * .8, -16, 96, x * .8, -24, 96, 1.6, M["black"], 8)
+        cyl(x * .8, -10, 66, x * .8, 18, 66, 1.3, M["steel"], 8); cube(x * .8 - 3, -6, 66, x * .8 + 3, 16, 70, M["leather"], 1)
+        cyl(x * .5, 26, 14, x * .4, 40, 10, 1.2, M["steel"], 8); cube(x * .4 - 8, 36, 9, x * .4 + 8, 44, 11, M["iron"], .5)
+    cushion(-24, -10, 46, 24, 26, 52, M["leather"], .2); cube(-24, -14, 52, 24, -11, 92, M["leather"], .8)
+    COLL.append((-33, -20, 0, 33, 44, 96))
+# ---------------------------------------------------------------- ward
+def cot(z0=0, m=None, posts=True):
+    W, Lg = 90, 200; m = m or M["rust"]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            if posts: cyl(sx * W / 2, sy * Lg / 2, z0, sx * W / 2, sy * Lg / 2, z0 + (100 if sy < 0 else 80), 2.2, m, 10)
+        cyl(sx * W / 2, -Lg / 2, z0 + 40, sx * W / 2, Lg / 2, z0 + 40, 2, m, 10)
+    for sy, h in ((-1, 100), (1, 80)):
+        cyl(-W / 2, sy * Lg / 2, z0 + h - 4, W / 2, sy * Lg / 2, z0 + h - 4, 1.8, m, 10); cyl(-W / 2, sy * Lg / 2, z0 + 40, W / 2, sy * Lg / 2, z0 + 40, 1.8, m, 10)
+        for k in range(1, 6): x = -W / 2 + k * W / 6; cyl(x, sy * Lg / 2, z0 + 40, x, sy * Lg / 2, z0 + h - 4, 1, m, 8)
+    for k in range(9): cyl(-W / 2, -Lg / 2 + 10 + k * 22.5, z0 + 40, W / 2, -Lg / 2 + 10 + k * 22.5, z0 + 40, .6, m, 6)   # springs
+    cushion(-W / 2 + 3, -Lg / 2 + 3, z0 + 41, W / 2 - 3, Lg / 2 - 3, z0 + 52, M["stained"], .3, sag=2)
+    COLL.append((-W / 2 - 2, -Lg / 2 - 2, z0, W / 2 + 2, Lg / 2 + 2, z0 + 52))
+def pbed():
+    cot(); cushion(-28, -96, 52, 28, -70, 62, M["stained"], .5)
+    for y in (-40, 20, 70):                                                    # restraint straps hanging over the sides
+        cube(-47, y - 4, 50, 47, y + 4, 53, M["leather"], .5)
+        for sx in (-1, 1): cube(sx * 46 - .6, y - 4, 22, sx * 46 + .6, y + 4, 52, M["leather"], .3); cube(sx * 46 - 1.2, y - 3, 30, sx * 46 + 1.2, y + 3, 35, M["brass"], .3)
+def bunk():
+    cot(0, posts=False); cot(140, posts=False)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cyl(sx * 45, sy * 100, 0, sx * 45, sy * 100, 240, 2.4, M["rust"], 10)
+    for k in range(5): cyl(45, 60, 20 + k * 30, 45, 90, 20 + k * 30, 1.4, M["rust"], 8)                        # ladder
+    COLL.append((-48, -102, 0, 48, 102, 240))
+def restraintchair():
+    cube(-32, -30, 0, 32, 30, 46, M["wood"], 1.5, col=True); cube(-32, -34, 46, 32, -26, 150, M["wood"], 1.5, col=True)
+    cube(-10, -36, 150, 10, -26, 176, M["wood"], 1.5)                                                         # head block
+    for sx in (-1, 1):
+        cube(sx * 32 - 5 * sx, -30, 46, sx * 32 + (1 if sx > 0 else -1) * 3, 30, 72, M["wood"], 1.2); cube(sx * 34 - 6, -30, 72, sx * 34 + 6, 32, 78, M["wood"], 1.2)
+        cube(sx * 34 - 7, 0, 70, sx * 34 + 7, 8, 80, M["leather"], .5); cube(sx * 34 - 2, 2, 80, sx * 34 + 2, 6, 81, M["brass"], .3)   # wrist straps
+        cube(sx * 16 - 9, 26, 10, sx * 16 + 9, 33, 18, M["leather"], .5)                                      # ankle straps
+    cube(-34, -27, 100, 34, -20, 108, M["leather"], .5); cube(-12, -27, 158, 12, -21, 164, M["leather"], .5)
+    cushion(-28, -26, 46, 28, 26, 52, M["stained"], .3)
+def toilet():
+    cube(-22, -30, 0, 22, -10, 72, M["steel"], 1.5, col=True)
+    lathe(0, 8, [(0, 0), (14, 0), (15, 20), (19, 38), (20, 42), (14, 42), (13, 36), (0, 30)], M["steel"], 24)
+    COLL.append((-20, -12, 0, 20, 28, 42)); cube(-6, -12, 58, 6, -9, 64, M["iron"], .5)
+def sink():
+    cube(-25, -22, 0, 25, -18, 40, M["steel"], .8, col=True)
+    lathe(0, 2, [(0, 22), (16, 22), (20, 34), (21, 38), (17, 38), (14, 26), (0, 26)], M["steel"], 24); cube(-16, -18, 22, 16, -12, 38, M["steel"], .8)
+    cyl(0, -16, 40, 0, -4, 46, 1.2, M["steel"], 8); cyl(0, -16, 0, 0, -16, 22, 2, M["iron"], 8)
+def foldtable():
+    W, D = 180, 75; cube(-W / 2, -D / 2, 70, W / 2, D / 2, 74, M["enamel"], 1, col=True)
+    for sx in (-1, 1):
+        x = sx * (W / 2 - 20); cyl(x, -D / 2 + 6, 0, x, D / 2 - 6, 70, 1.6, M["steel"], 8); cyl(x, D / 2 - 6, 0, x, -D / 2 + 6, 70, 1.6, M["steel"], 8)
+        cyl(x, -D / 2 + 8, 70, x, D / 2 - 8, 70, 1.4, M["steel"], 8)
+    for k in range(3): cube(-60 + k * 45, -10, 74, -40 + k * 45, 10, 76, M["steel"], .5)                        # trays
+def mattress():
+    cushion(-45, -95, 0, 45, 95, 14, M["stained"], .4, sag=3); cushion(-30, -92, 12, 30, -68, 20, M["stained"], .5)
+
 MODELS = {"bed": bed, "nightstand": nightstand, "wardrobe": wardrobe, "sofa": sofa, "armchair": armchair, "coffee": coffee, "fireplace": fireplace,
-          "bookshelf": bookshelf, "dining": dining, "chair": chair, "desk": desk, "clock": clock}
+          "bookshelf": bookshelf, "dining": dining, "chair": chair, "desk": desk, "clock": clock,
+          "hbed": hbed, "iv": iv, "monitor": monitor, "curtain": curtain, "gurney": gurney, "optable": optable, "bench": bench, "reception": reception,
+          "filecab": filecab, "odesk": odesk, "ochair": ochair, "shelves": shelves, "wheelchair": wheelchair,
+          "pbed": pbed, "bunk": bunk, "restraintchair": restraintchair, "toilet": toilet, "sink": sink, "foldtable": foldtable, "mattress": mattress}
 
 def build(name):
     bpy.ops.wm.read_factory_settings(use_empty=True); PARTS.clear(); COLL.clear(); M.clear(); mats(); MODELS[name]()
@@ -244,7 +411,9 @@ def build(name):
     bpy.context.view_layer.objects.active = PARTS[0]
     for o in PARTS:
         bpy.context.view_layer.objects.active = o
-        for md in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
+        for md in list(o.modifiers):
+            try: bpy.ops.object.modifier_apply(modifier=md.name)
+            except RuntimeError: o.modifiers.remove(md)                       # bevel on a sliver part: keep it unbevelled
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.context.view_layer.objects.active = PARTS[0]; bpy.ops.object.join(); o = bpy.context.active_object; o.name = o.data.name = "SM_F_" + name
     for p in o.data.polygons: p.use_smooth = True

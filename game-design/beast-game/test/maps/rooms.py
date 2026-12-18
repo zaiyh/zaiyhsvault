@@ -56,7 +56,7 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
             sx, sy = CAL[key]["size"][:2]; c, sn = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
             return sx * c + sy * sn, sx * sn + sy * c
         def yaw_for(key, ix, iy):
-            fx, fy = FRONT_BL if CAL.get(key, {}).get("blender") else FRONT.get(key, (0, 1)); return round(math.degrees(math.atan2(iy, ix) - math.atan2(fy, fx))) % 360
+            fx, fy = CAL.get(key, {}).get("front") or (FRONT_BL if CAL.get(key, {}).get("blender") else FRONT.get(key, (0, 1))); return round(math.degrees(math.atan2(iy, ix) - math.atan2(fy, fx))) % 360
         def put(key, x, y, yaw, z=0, pad=0, reserve=True):
             fw, fd = foot(key, yaw); rect = (x - fw / 2 - pad, y - fd / 2 - pad, x + fw / 2 + pad, y + fd / 2 + pad)
             if key == "rug":                                              # rugs go under furniture: only stay inside the room
@@ -196,9 +196,9 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
                 for sd in sides[1:]:
                     if against(k, sd, [.15, .85], z=z): break
         elif typ == "dorm":
-            for sd in sides[:2]: row(R.choice(("pbed", "bunk")), sd, 110, 6)
+            for sd in sides[:2]: row(R.choice(("pbed", "bunk")), sd, 130, 4)
             for sd in sides[2:]:
-                if against("toilet", sd, [.15, .85]): against("sink", sd, [.35, .65], z=45); break
+                if against("toilet", sd, [.15, .85]): break
         elif typ == "dayroom":
             for q in (-.5, .5):
                 for p in (-.5, .5):                                        # folding table, a bench each side
@@ -207,7 +207,7 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
             row("lobbychair", long_side, 40, 4); against("vending", sides[1], [.5])
         elif typ == "treatment":
             put("optable", *cen, 0 if W >= D else 90); put("iv", cen[0] + 140, cen[1] + 100, 0)
-            against("gurney", long_side, [.3, .7]); row("filecab", sides[1], 6, 3); against("sink", sides[2] if len(sides) > 2 else long_side, [.5], z=45)
+            against("gurney", long_side, [.3, .7]); row("filecab", sides[1], 6, 1); against("sink", sides[2] if len(sides) > 2 else long_side, [.5], z=45)
         count["room:" + typ] = count.get("room:" + typ, 0) + 1
         for k in R.sample(clutter, min(len(clutter), 1)):                  # a little mess by the walls, never mid-floor
             sd = R.choice(sides); dx, dy, w, cl = SIDES[sd]; t = R.uniform(.1, .9)

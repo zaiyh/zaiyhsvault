@@ -14,3 +14,10 @@ for n, (src, grad, k) in T.items():
     im.save(os.path.join(OUT, f"{n}_diff.jpg"), quality=92)
     for m in ("nor", "rough"): Image.open(os.path.join(SRC, f"{src}_{m}.jpg")).save(os.path.join(OUT, f"{n}_{m}.jpg"), quality=92)
     print(n, flush=True)
+# stained ticking for the asylum mattresses: linen with the rust map's blotches multiplied in
+lin = Image.open(os.path.join(OUT, "linen_diff.jpg")).convert("RGB"); ru = ImageOps.grayscale(Image.open(os.path.join(SRC, "rusty_metal_02_diff.jpg")))
+st = ImageOps.colorize(ImageOps.autocontrast(ru), (110, 85, 50), (255, 255, 255))
+from PIL import ImageChops
+ImageChops.multiply(lin, st).save(os.path.join(OUT, "stained_diff.jpg"), quality=92)
+for m in ("nor", "rough"): Image.open(os.path.join(OUT, f"linen_{m}.jpg")).save(os.path.join(OUT, f"stained_{m}.jpg"), quality=92)
+print("stained")

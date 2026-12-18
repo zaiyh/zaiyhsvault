@@ -164,52 +164,62 @@
   ]
  },
  "hbed": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Bed.PPID_CR_Legacy_Hospital_Bed",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_hbed.SM_F_hbed",
   "size": [
-   240,
-   108,
-   111
-  ]
+   105,
+   224,
+   110
+  ],
+  "blender": true
  },
  "iv": {
-  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Hospital_IVDrip_b13c5cb1.PPID_CR_Legacy_Hospital_IVDrip_b13c5cb1",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_iv.SM_F_iv",
   "size": [
-   96,
-   96,
-   230
-  ]
+   57,
+   67,
+   200
+  ],
+  "blender": true
  },
  "monitor": {
-  "path": "/SStudio_Comp/SetupAssets/Maps/PPIDs/PPID_SStudio_Comp_BP_CrewCut_VitalSignsMonitor_A_539078b4.PPID_SStudio_Comp_BP_CrewCut_VitalSignsMonitor_A_539078b4",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_monitor.SM_F_monitor",
   "size": [
-   51,
-   40,
-   137
-  ]
+   54,
+   63,
+   140
+  ],
+  "blender": true
  },
  "curtain": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Curtain_S_03_4e2dbf49.PPID_CR_Legacy_Hospital_Curtain_S_03_4e2dbf49",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_curtain.SM_F_curtain",
   "size": [
-   9,
-   258,
-   368
+   6,
+   252,
+   240
+  ],
+  "blender": true,
+  "front": [
+   1,
+   0
   ]
  },
  "gurney": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Gurney.PPID_CR_Legacy_Hospital_Gurney",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_gurney.SM_F_gurney",
   "size": [
-   251,
-   113,
-   111
-  ]
+   69,
+   215,
+   82
+  ],
+  "blender": true
  },
  "optable": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_OperatingTable.PPID_CR_Legacy_Hospital_OperatingTable",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_optable.SM_F_optable",
   "size": [
-   243,
-   131,
-   108
-  ]
+   170,
+   203,
+   98
+  ],
+  "blender": true
  },
  "lobbychair": {
   "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Chair_Lobby02_21906f62.PPID_CR_Legacy_Chair_Lobby02_21906f62",
@@ -220,20 +230,22 @@
   ]
  },
  "bench": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_HotelBench_02_f4774ade.PPID_CR_Legacy_HotelBench_02_f4774ade",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_bench.SM_F_bench",
   "size": [
-   221,
-   71,
-   63
-  ]
+   200,
+   52,
+   82
+  ],
+  "blender": true
  },
  "reception": {
-  "path": "/RWood_Comp/SetupAssets/Maps/PPIDs/PPID_RWood_Comp_BP_Academy_ReceptionDesk_A_df98a469.PPID_RWood_Comp_BP_Academy_ReceptionDesk_A_df98a469",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_reception.SM_F_reception",
   "size": [
-   461,
-   212,
-   98
-  ]
+   304,
+   83,
+   114
+  ],
+  "blender": true
  },
  "vending": {
   "path": "/Harbor_Comp/SetupAssets/Maps/PPIDs/PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e.PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e",
@@ -252,68 +264,76 @@
   ]
  },
  "odesk": {
-  "path": "/Latte_Comp/SetupAssets/Maps/PPIDs/PPID_Latte_Comp_Apollo_Office_Desk_01_29f09ebf.PPID_Latte_Comp_Apollo_Office_Desk_01_29f09ebf",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_odesk.SM_F_odesk",
   "size": [
-   232,
-   146,
-   138
-  ]
+   150,
+   76,
+   112
+  ],
+  "blender": true
  },
  "ochair": {
-  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Chair_Office02_3ee17110.PPID_CR_Legacy_Chair_Office02_3ee17110",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_ochair.SM_F_ochair",
   "size": [
-   97,
-   83,
-   127
-  ]
+   57,
+   67,
+   100
+  ],
+  "blender": true
  },
  "filecab": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Agency_FileCabinet_01.PPID_CR_Legacy_Apollo_Agency_FileCabinet_01",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_filecab.SM_F_filecab",
   "size": [
-   59,
-   70,
-   145
-  ]
+   48,
+   82,
+   132
+  ],
+  "blender": true
  },
  "shelves": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_WarehouseShelves_03_07769b52.PPID_CR_Legacy_WarehouseShelves_03_07769b52",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_shelves.SM_F_shelves",
   "size": [
-   177,
-   80,
-   285
-  ]
+   124,
+   49,
+   200
+  ],
+  "blender": true
  },
  "pbed": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_BP_TRV_CAS_bed_Prison_b46a84d7.PPID_CR_Legacy_BP_TRV_CAS_bed_Prison_b46a84d7",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_pbed.SM_F_pbed",
   "size": [
-   241,
-   140,
-   146
-  ]
+   94,
+   204,
+   100
+  ],
+  "blender": true
  },
  "toilet": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Bathroom_PrisonToilet_9d3eea6f.PPID_CR_Legacy_Athena_Prop_Bathroom_PrisonToilet_9d3eea6f",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_toilet.SM_F_toilet",
   "size": [
-   87,
-   117,
-   94
-  ]
+   44,
+   58,
+   72
+  ],
+  "blender": true
  },
  "mattress": {
-  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_Shelters_Matress04_adaa1e5c.PPID_Harrowville_Comp_Shelters_Matress04_adaa1e5c",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_mattress.SM_F_mattress",
   "size": [
-   181,
-   138,
-   102
-  ]
+   90,
+   190,
+   20
+  ],
+  "blender": true
  },
  "bunk": {
-  "path": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Apollo_SharkPrison_BunkBed_01_0b47599f.PPID_CCamp_Comp_Apollo_SharkPrison_BunkBed_01_0b47599f",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_bunk.SM_F_bunk",
   "size": [
-   117,
-   229,
-   182
-  ]
+   95,
+   205,
+   240
+  ],
+  "blender": true
  },
  "cafbench": {
   "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01.PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01",
@@ -324,19 +344,21 @@
   ]
  },
  "foldtable": {
-  "path": "/HHamlet_Comp/SetupAssets/Maps/PPIDs/PPID_HHamlet_Comp_Shelters_FoldingTable01_0b5c7a79.PPID_HHamlet_Comp_Shelters_FoldingTable01_0b5c7a79",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_foldtable.SM_F_foldtable",
   "size": [
-   261,
-   101,
-   94
-  ]
+   180,
+   75,
+   77
+  ],
+  "blender": true
  },
  "sink": {
-  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2.PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_sink.SM_F_sink",
   "size": [
    50,
-   55,
-   54
-  ]
+   45,
+   47
+  ],
+  "blender": true
  }
 }
