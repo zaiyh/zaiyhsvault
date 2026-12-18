@@ -185,3 +185,4 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - zaiyh APPROVED Gloop and Stitchy as they are (2026-12-18). Open: B (effects), Fungo/Wraplet pick.
 - 19:10 Secret edge fixed: `MI_Edge_Secret` EdgeGlow (0.3, 1.5, 1.45), EdgePower 9 (was 0.7/3.5/3.325, power 7). Picture `refs/uefn_tier_presence_v3.jpg`.
 - Lava: the game's mutation table (`jar_roll.verse`) uses **Molten**, which already has the crust-and-cracks pattern. `MI_Mut_Lava` is a leftover from the first batch, used nowhere; it can be deleted. Picture `refs/uefn_lava_vs_molten.jpg`.
+- zaiyh picked **Radiant** over Gold (2026-12-18). `jar_roll.verse` (vault + UEFN copy) now rolls Radiant (weight 5, x2) instead of Gold; DESIGN.md updated. Verse builds with 0 errors (21 old Beast Train deprecation warnings). `MI_Mut_Gold` asset still in UEFN, unused.

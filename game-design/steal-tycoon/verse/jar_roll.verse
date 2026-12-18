@@ -32,7 +32,7 @@ Rarities:[]rarity_info = array:
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 Mutations:[]mutation_info = array:
     mutation_info{Name := "",       Weight := 83.0, Mult := 1.0}
-    mutation_info{Name := "Gold",   Weight := 5.0,  Mult := 2.0}
+    mutation_info{Name := "Radiant", Weight := 5.0,  Mult := 2.0}
     mutation_info{Name := "Toxic",  Weight := 3.0,  Mult := 2.5}
     mutation_info{Name := "Frozen", Weight := 3.0,  Mult := 2.5}
     mutation_info{Name := "Molten", Weight := 2.0,  Mult := 3.0}

@@ -56,7 +56,7 @@ Payback = cost / income per second. It grows with rarity so the climb never ends
 | Mythic | 0.45% | $2.5M | $9K | 278 s |
 | Secret | 0.05% | can't be bought, only stolen or dropped by events | $60K | - |
 
-**Mutations** (Gold x2, Shadow x3, Rainbow x10) can appear on any jar. A Rainbow Common is worth stealing, which keeps low-level players interesting to raid.
+**Mutations** (Radiant x2, Shadow x3, Rainbow x10) can appear on any jar. A Rainbow Common is worth stealing, which keeps low-level players interesting to raid.
 
 ## Map (floor plan first, hand-placed, no code-generated layout)
 ```
