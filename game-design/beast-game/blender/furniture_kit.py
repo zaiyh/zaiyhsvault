@@ -46,6 +46,8 @@ def mats():
              rust=tmat("M_F_Rust", "rust", 90), enamel=tmat("M_F_Enamel", "enamel", 80), vinyl=tmat("M_F_Vinyl", "vinyl", 60), steel=tmat("M_F_Steel", "steel", 80),
              stained=tmat("M_F_Stained", "stained", 60), screen=mat("M_F_Screen", (.05, .5, .2), .2),
              brass=mat("M_F_Brass", (.75, .52, .2), .3, 1), iron=mat("M_F_Iron", (.05, .05, .05), .5, 1), black=mat("M_F_Soot", (.02, .02, .02), .9),
+             leaf=mat("M_F_Leaf", (.04, .09, .03), .6, kind="fabric"), soil=mat("M_F_Soil", (.06, .04, .025), .95, kind="stone"),
+             red=mat("M_F_Red", (.35, .03, .03), .4), ivory=mat("M_F_Ivory", (.75, .72, .62), .3),
              glass=mat("M_F_Glass", (.05, .07, .08), .05, .2), paper=mat("M_F_Paper", (.85, .8, .68), .8), ember=mat("M_F_Ember", (1, .25, .03), .5),
              **{f"book{i}": mat(f"M_F_Book{i}", c, .7, kind="fabric") for i, c in enumerate([(.25, .03, .03), (.03, .1, .05), (.05, .06, .2), (.3, .2, .08), (.12, .08, .06), (.4, .32, .2)])})
     M["ember"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, .3, .05, 1)
@@ -398,11 +400,105 @@ def foldtable():
 def mattress():
     cushion(-45, -95, 0, 45, 95, 14, M["stained"], .4, sag=3); cushion(-30, -92, 12, 30, -68, 20, M["stained"], .5)
 
+# ---------------------------------------------------------------- the rest (replace the last Fortnite library pieces)
+def dresser():
+    W, D, H = 120, 50, 84
+    cube(-W / 2, -D / 2, 10, W / 2, D / 2, H, M["wood"], 1, col=True); cube(-W / 2 - 3, -D / 2 - 3, H, W / 2 + 3, D / 2 + 3, H + 4, M["wood2"], 1)
+    for x in (-W / 2 + 6, W / 2 - 6): leg(x, D / 2 - 6, 10, 4, M["wood"], "bun"); leg(x, -D / 2 + 6, 10, 4, M["wood"], "bun")
+    for k in range(4):
+        z = 14 + k * 17
+        if k == 3: [cube(sx * 2 + (-W / 2 + 4 if sx < 0 else 0), D / 2, z, (0 if sx < 0 else W / 2 - 4) - sx * 2, D / 2 + 1.5, z + 15, M["wood"], .6) for sx in (-1, 1)]
+        else: cube(-W / 2 + 4, D / 2, z, W / 2 - 4, D / 2 + 1.5, z + 15, M["wood"], .6)
+        for x in ((-30, 30) if k < 3 else (-30, 30)): knob(x, D / 2 + 1.5, z + 7.5)
+    cube(-40, -D / 2 + 2, H + 4, 40, -D / 2 + 6, H + 90, M["wood2"], 1); cube(-35, -D / 2 + 6, H + 9, 35, -D / 2 + 6.5, H + 85, M["glass"], 0)   # mirror
+    lathe(30, 5, [(0, H + 4), (5, H + 4), (4, H + 8), (1, H + 14), (1, H + 22), (0, H + 22)], M["brass"], 14)
+def trunk():
+    W, D, H = 100, 55, 52
+    cube(-W / 2, -D / 2, 0, W / 2, D / 2, H - 14, M["leather"], 1, col=True)
+    lathe(0, 0, [(0, -W / 2), (D / 2, -W / 2), (D / 2, W / 2), (0, W / 2)], M["leather"], 24, rot=(0, math.pi / 2, 0)).location = (0, 0, (H - 14) * S)
+    COLL.append((-W / 2, -D / 2, H - 14, W / 2, D / 2, H))
+    for x in (-W / 2 + 15, -12, 12, W / 2 - 15): cube(x - 2.5, -D / 2 - .8, 0, x + 2.5, D / 2 + .8, H - 14, M["wood2"], .4)   # slats
+    for sx in (-1, 1):
+        for sy in (-1, 1): cube(sx * W / 2 - (6 if sx > 0 else -1) - 0, sy * D / 2 - (6 if sy > 0 else -1), 0, sx * W / 2 + (1 if sx > 0 else 6) - 0, sy * D / 2 + (1 if sy > 0 else 6), 8, M["brass"], .4)
+    cube(-6, D / 2, H - 22, 6, D / 2 + 2, H - 10, M["brass"], .5); cube(-W / 2 - 3, -6, 25, -W / 2, 6, 29, M["leather"], .5); cube(W / 2, -6, 25, W / 2 + 3, 6, 29, M["leather"], .5)
+def covered():
+    """Furniture under a dust sheet: a sofa shape with the sheet hanging to the floor."""
+    W, D = 210, 90
+    cushion(-W / 2, -D / 2, 0, W / 2, D / 2, 48, M["linen"], .6, sag=2); cushion(-W / 2, -D / 2, 40, W / 2, -D / 2 + 30, 95, M["linen"], .7)
+    for sx in (-1, 1): cushion(sx * W / 2 - (24 if sx > 0 else 0), -D / 2, 40, sx * W / 2 + (0 if sx > 0 else 24), D / 2, 70, M["linen"], .8)
+    for k in range(9): x = -W / 2 + 12 + k * (W - 24) / 8; cushion(x - 7, D / 2 - 2, 0, x + 7, D / 2 + 4, 46, M["linen"], .9)   # folds
+    COLL.append((-W / 2, -D / 2, 0, W / 2, D / 2 + 4, 95))
+def sideboard():
+    W, D, H = 200, 50, 90
+    cube(-W / 2, -D / 2, 14, W / 2, D / 2, H, M["wood2"], 1, col=True); cube(-W / 2 - 4, -D / 2 - 4, H, W / 2 + 4, D / 2 + 4, H + 4, M["wood2"], 1)
+    for x in (-W / 2 + 6, W / 2 - 6):
+        for y in (-D / 2 + 6, D / 2 - 6): leg(x, y, 14, 3.5, M["wood2"], "turned")
+    for k in range(3):
+        a = -W / 2 + 4 + k * (W - 8) / 3; b = a + (W - 8) / 3 - 2
+        cube(a, D / 2, 66, b, D / 2 + 1.5, 84, M["wood2"], .6); knob((a + b) / 2, D / 2 + 1.5, 75)
+        panel(a, b, 18, 62, D / 2, M["wood2"], 5, 1.4); knob(b - 8, D / 2 + 3, 40)
+    cube(-W / 2 + 10, -D / 2 + 2, H + 4, W / 2 - 10, -D / 2 + 5, H + 30, M["wood2"], 1)
+    for x in (-60, 60): lathe(x, 0, [(0, H + 4), (6, H + 4), (5, H + 7), (2, H + 10), (2, H + 26), (5, H + 30), (0, H + 30)], M["brass"], 14)
+    for k in range(3): lathe(-10 + k * 14, 5, [(0, H + 4), (8, H + 4), (8, H + 5), (0, H + 5)], M["ivory"], 18)          # plates
+def piano():
+    """Upright piano: case, keyboard shelf, keys, music stand, stool in front."""
+    W, D, H = 150, 62, 130
+    cube(-W / 2, -D / 2, 0, W / 2, D / 2 - 20, H, M["wood2"], 1, col=True); cube(-W / 2 - 2, -D / 2 - 2, H, W / 2 + 2, D / 2 - 18, H + 4, M["wood2"], 1)
+    for sx in (-1, 1): cube(sx * W / 2 - (6 if sx > 0 else 0), D / 2 - 20, 0, sx * W / 2 + (0 if sx > 0 else 6), D / 2, 76, M["wood2"], 1)
+    cube(-W / 2 + 6, D / 2 - 20, 66, W / 2 - 6, D / 2 - 2, 72, M["wood2"], .8); COLL.append((-W / 2, D / 2 - 20, 0, W / 2, D / 2, 76))
+    cube(-W / 2 + 7, D / 2 - 18, 72, W / 2 - 7, D / 2 - 3, 74, M["ivory"], .2)
+    for k in range(36):
+        if k % 7 not in (2, 6): x = -W / 2 + 12 + k * (W - 24) / 36; cube(x, D / 2 - 18, 74, x + 1.6, D / 2 - 8, 75.5, M["black"], .2)
+    panel(-W / 2 + 10, W / 2 - 10, 80, H - 8, D / 2 - 20, M["wood2"], 5, 1.4); cube(-30, D / 2 - 22, 84, 30, D / 2 - 19, 104, M["paper"], 0)
+    for x in (-40, 40): lathe(x, D / 2 - 26, [(0, H + 4), (4, H + 4), (3, H + 12), (1, H + 14), (1, H + 26), (0, H + 26)], M["brass"], 12)
+    cube(-25, D / 2 + 25, 44, 25, D / 2 + 55, 50, M["velvet"], 1.5); [leg(x, y, 44, 2.6, M["wood2"]) for x in (-21, 21) for y in (D / 2 + 29, D / 2 + 51)]
+def rug():
+    W, D = 300, 200
+    cube(-W / 2, -D / 2, 0, W / 2, D / 2, .8, M["book0"], .2); cube(-W / 2 + 18, -D / 2 + 18, .8, W / 2 - 18, D / 2 - 18, 1.2, M["velvet"], .2)
+    cube(-W / 2 + 30, -D / 2 + 30, 1.2, W / 2 - 30, D / 2 - 30, 1.4, M["book4"], .2); cube(-50, -35, 1.4, 50, 35, 1.6, M["velvet"], .2)
+    for sx in (-1, 1):
+        for k in range(20): y = -D / 2 + 5 + k * (D - 10) / 19; cube(sx * W / 2 - (0 if sx > 0 else 8), y - .6, 0, sx * W / 2 + (8 if sx > 0 else 0), y + .6, .5, M["linen"], 0)   # fringe
+def lobbychair():
+    cushion(-28, -26, 40, 28, 24, 50, M["vinyl"], .3); cushion(-26, -30, 50, 26, -22, 90, M["vinyl"], .3)
+    for sx in (-1, 1):
+        cyl(sx * 28, -24, 0, sx * 28, 22, 0, 1.6, M["steel"], 8); cyl(sx * 28, -24, 0, sx * 28, -26, 88, 1.6, M["steel"], 8); cyl(sx * 28, 22, 0, sx * 28, 22, 62, 1.6, M["steel"], 8)
+        cyl(sx * 28, -26, 62, sx * 28, 22, 62, 1.6, M["steel"], 8); cube(sx * 28 - 3, -20, 62, sx * 28 + 3, 22, 66, M["wood2"], .8)
+    COLL.append((-31, -30, 0, 31, 26, 90))
+def vending():
+    W, D, H = 100, 80, 190
+    cube(-W / 2, -D / 2, 0, W / 2, D / 2, H, M["red"], 2, col=True); cube(-W / 2 + 6, D / 2, 30, W / 2 - 28, D / 2 + 1, H - 10, M["black"], .5)
+    for r in range(5):
+        for c in range(5):
+            z = 42 + r * 26; x = -W / 2 + 12 + c * 12
+            lathe(x, D / 2 - 4, [(0, z), (3, z), (3, z + 10), (0, z + 10)], [M["red"], M["leaf"], M["ivory"], M["book2"], M["brass"]][(r + c) % 5], 10)
+        cube(-W / 2 + 7, D / 2 - 8, 40 + r * 26, W / 2 - 29, D / 2, 41 + r * 26, M["steel"], .2)
+    cube(W / 2 - 24, D / 2, 120, W / 2 - 6, D / 2 + 1.5, 140, M["screen"], .3); [cube(W / 2 - 22 + (q % 3) * 5, D / 2, 90 + (q // 3) * 6, W / 2 - 19 + (q % 3) * 5, D / 2 + 2, 94 + (q // 3) * 6, M["steel"], .3) for q in range(9)]
+    cube(-W / 2 + 10, D / 2, 8, W / 2 - 30, D / 2 + 2, 24, M["black"], .8)
+def plant():
+    lathe(0, 0, [(0, 0), (14, 0), (19, 30), (21, 33), (21, 36), (17, 36), (0, 34)], M["enamel"], 24); cube(-16, -16, 33, 16, 16, 34, M["soil"], 0)
+    R = random.Random(4)
+    for k in range(16):                                                   # arching leaves on stalks
+        a = k * 2.4; L = R.uniform(35, 60); h = R.uniform(30, 75); dx, dy = math.cos(a), math.sin(a)
+        cyl(0, 0, 34, dx * L * .5, dy * L * .5, 34 + h, .7, M["leaf"], 6)
+        o = cushion(-6, -18, -1, 6, 18, 1, M["leaf"], .9); o.location = (dx * L * .55 * S, dy * L * .55 * S, (34 + h) * S); o.rotation_euler = (R.uniform(-.6, .6), .9, a + math.pi / 2)
+    COLL.append((-20, -20, 0, 20, 20, 36))
+def cafbench():
+    W, D = 240, 170
+    cube(-W / 2, -38, 72, W / 2, 38, 76, M["enamel"], 1, col=True)
+    for sy in (-1, 1):
+        cube(-W / 2 + 10, sy * 70 - 15, 42, W / 2 - 10, sy * 70 + 15, 46, M["vinyl"], 1, col=True)
+        for x in (-W / 2 + 30, W / 2 - 30): cube(x - 2, sy * 70 - 2, 0, x + 2, sy * 70 + 2, 42, M["steel"], .5)
+    for x in (-W / 2 + 30, W / 2 - 30):
+        cube(x - 2, -72, 0, x + 2, 72, 4, M["steel"], .5); cube(x - 2, -2, 0, x + 2, 2, 72, M["steel"], .5); cube(x - 2, -72, 38, x + 2, 72, 42, M["steel"], .5)
+    for k in range(3): cube(-70 + k * 50, -20, 76, -40 + k * 50, 0, 78, M["steel"], .5)          # trays
+
 MODELS = {"bed": bed, "nightstand": nightstand, "wardrobe": wardrobe, "sofa": sofa, "armchair": armchair, "coffee": coffee, "fireplace": fireplace,
           "bookshelf": bookshelf, "dining": dining, "chair": chair, "desk": desk, "clock": clock,
           "hbed": hbed, "iv": iv, "monitor": monitor, "curtain": curtain, "gurney": gurney, "optable": optable, "bench": bench, "reception": reception,
           "filecab": filecab, "odesk": odesk, "ochair": ochair, "shelves": shelves, "wheelchair": wheelchair,
-          "pbed": pbed, "bunk": bunk, "restraintchair": restraintchair, "toilet": toilet, "sink": sink, "foldtable": foldtable, "mattress": mattress}
+          "pbed": pbed, "bunk": bunk, "restraintchair": restraintchair, "toilet": toilet, "sink": sink, "foldtable": foldtable, "mattress": mattress,
+          "dresser": dresser, "trunk": trunk, "covered": covered, "sideboard": sideboard, "piano": piano, "rug": rug, "lobbychair": lobbychair,
+          "vending": vending, "plant": plant, "cafbench": cafbench}
 
 def build(name):
     bpy.ops.wm.read_factory_settings(use_empty=True); PARTS.clear(); COLL.clear(); M.clear(); mats(); MODELS[name]()

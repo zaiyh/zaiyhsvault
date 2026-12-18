@@ -46,12 +46,12 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
         hx = cx((i0 + i1) / 2); busy.append((hx - 170, Y1 - 190, hx + 170, Y1))
 
         def src(key):
-            if key in CAL and key != "rug": return CAL[key]["path"]
+            if key in CAL: return CAL[key]["path"]
             try: return pal(key)
             except KeyError: return None                                  # this theme has no such piece
         def foot(key, yaw):
             if FOOT.get(key): return FOOT[key]
-            if key not in CAL or key == "rug":
+            if key not in CAL:
                 b = src(key) and s._probe(src(key), yaw); return (b[3], b[4]) if b else (9999, 9999)
             sx, sy = CAL[key]["size"][:2]; c, sn = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
             return sx * c + sy * sn, sx * sn + sy * c

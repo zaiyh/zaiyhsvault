@@ -27,20 +27,22 @@
   "blender": true
  },
  "dresser": {
-  "path": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc.PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_dresser.SM_F_dresser",
   "size": [
-   104,
-   75,
-   76
-  ]
+   126,
+   58,
+   174
+  ],
+  "blender": true
  },
  "trunk": {
-  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_BP_TRV_CAS_Chest_Wooden_bedroom_f9b49ee3.PPID_CRP_TRV_Athena_Prop_BP_TRV_CAS_Chest_Wooden_bedroom_f9b49ee3",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_trunk.SM_F_trunk",
   "size": [
-   143,
-   85,
-   72
-  ]
+   106,
+   58,
+   66
+  ],
+  "blender": true
  },
  "sofa": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_sofa.SM_F_sofa",
@@ -52,12 +54,13 @@
   "blender": true
  },
  "covered": {
-  "path": "/Wolf_Comp/SetupAssets/Maps/PPIDs/PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2.PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_covered.SM_F_covered",
   "size": [
-   295,
-   129,
-   96
-  ]
+   210,
+   94,
+   95
+  ],
+  "blender": true
  },
  "armchair": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_armchair.SM_F_armchair",
@@ -105,20 +108,22 @@
   "blender": true
  },
  "sideboard": {
-  "path": "/THills_Comp/SetupAssets/Maps/PPIDs/PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90.PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_sideboard.SM_F_sideboard",
   "size": [
-   209,
-   92,
-   95
-  ]
+   208,
+   60,
+   120
+  ],
+  "blender": true
  },
  "piano": {
-  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_BP_Furniture_GrandPiano_B_14f48972.PPID_Harrowville_Comp_BP_Furniture_GrandPiano_B_14f48972",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_piano.SM_F_piano",
   "size": [
-   230,
-   252,
-   260
-  ]
+   154,
+   119,
+   156
+  ],
+  "blender": true
  },
  "desk": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_desk.SM_F_desk",
@@ -139,12 +144,13 @@
   "blender": true
  },
  "rug": {
-  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739.PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_rug.SM_F_rug",
   "size": [
-   512,
-   512,
-   37
-  ]
+   316,
+   200,
+   2
+  ],
+  "blender": true
  },
  "clock": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_clock.SM_F_clock",
@@ -222,12 +228,13 @@
   "blender": true
  },
  "lobbychair": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Chair_Lobby02_21906f62.PPID_CR_Legacy_Chair_Lobby02_21906f62",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_lobbychair.SM_F_lobbychair",
   "size": [
-   114,
-   77,
-   101
-  ]
+   62,
+   54,
+   92
+  ],
+  "blender": true
  },
  "bench": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_bench.SM_F_bench",
@@ -248,20 +255,22 @@
   "blender": true
  },
  "vending": {
-  "path": "/Harbor_Comp/SetupAssets/Maps/PPIDs/PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e.PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_vending.SM_F_vending",
   "size": [
-   209,
-   79,
-   212
-  ]
+   100,
+   82,
+   190
+  ],
+  "blender": true
  },
  "plant": {
-  "path": "/Fencing_Comp/SetupAssets/Maps/PPIDs/PPID_Fencing_Comp_BP_Outdoor_SmallPottedPlant_D_a7a773b3.PPID_Fencing_Comp_BP_Outdoor_SmallPottedPlant_D_a7a773b3",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_plant.SM_F_plant",
   "size": [
-   57,
-   55,
-   78
-  ]
+   95,
+   98,
+   111
+  ],
+  "blender": true
  },
  "odesk": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_odesk.SM_F_odesk",
@@ -336,12 +345,13 @@
   "blender": true
  },
  "cafbench": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01.PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_cafbench.SM_F_cafbench",
   "size": [
-   287,
-   189,
-   98
-  ]
+   240,
+   170,
+   78
+  ],
+  "blender": true
  },
  "foldtable": {
   "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_foldtable.SM_F_foldtable",
