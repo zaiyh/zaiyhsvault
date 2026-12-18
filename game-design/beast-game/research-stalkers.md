@@ -53,3 +53,17 @@ Keep out: making him appear by script only. Reviews of the RE3 remake say that m
 - Game Informer, Nemesis design: https://gameinformer.com/2020/03/05/how-resident-evil-3-made-nemesis-scarier-than-mr-x
 - GamingBolt, Nemesis vs Mr. X: https://gamingbolt.com/nemesis-vs-mr-x-in-remakes-whos-the-better-stalker
 - NPR review of the RE3 remake: https://www.npr.org/2020/04/09/830199371/remade-resident-evil-3-looks-great-plays-well-its-just-not-quite-as-scary
+
+## Built (2026-12-18, game.verse.in; compiles 0 errors, NOT PLAYED YET)
+1. **Sharper senses:** Keen() goes 1.0 to 1.5 from 20 s to 100 s since anyone was last seen. It scales hearing,
+   footstep hearing and sight. The MOOD log line shows keen=.
+2. **Room sweep:** after losing a chase he goes to the last known spot, then the 4 nearest rooms (stop_data.Rooms,
+   from the houses list in each stop's json), up to 10 s each. Log: BT|SWEEP. Maps with no rooms keep the old prowl.
+3. **Forced beats:** the first seed taken sends him to investigate it for up to 15 s (BT|BEAT first_seed). The seed
+   that fills the hopper makes him scream and run to 9 m in front of the train for 12 s (BT|BEAT hopper_full).
+4. **Sounds from his real spot:** a new door bang (BT_Door, SND_BT_Door, snd_door_tag) when he walks into a room, and
+   a growl every 18–30 s while nobody is within 25 m.
+5. **Leap:** once per chase, after 4 s of chasing, 15% per check while you are 18–36 m away in clear sight on the same
+   floor. He jumps 0.9 s and lands 6.5 m short, never in cover and never within 13 m of the train. Log: BT|LEAP.
+6. **Stun:** a bottle that hits him stuns him for 5 s (he can't catch anyone). The first stun each stop drops a seed.
+   Log: BT|STUN. The bottle pickup message now says so.

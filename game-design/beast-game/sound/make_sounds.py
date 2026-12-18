@@ -88,6 +88,15 @@ def glass():
         c = modes(((f, 1), (f * 1.47, .6), (f * 2.09, .4)), .22, i, r.uniform(.015, .06), .7)
         if s < .9: put(b, c, s, r.uniform(.05, .22) * np.exp(-s * 1.3), r.uniform(-.7, .7))
     return rev(b, ir(.6, "yard", 7000), .14)
+def door():                                                 # he shoulders a door open: short creak, heavy wooden bang, the room rings (2026-12-18)
+    L = 1.6; n = N(L); b = np.zeros((n, 2))
+    cr = fit(speed(src("door_creak", .1, .9), .8), N(.45)) * env(N(.45), (0, 0), (.05, 1), (.35, .7), (.45, 0))
+    put(b, cr, 0, .45)
+    bang = fit(speed(src("locker_slam"), .62), N(1.0)) + .8 * fit(speed(src("book_thud"), .55), N(1.0))
+    put(b, bp(sat(unit(bang), 1.6), 60, 7000) * env(N(1.0), (0, 1), (.4, .5), (1.0, 0)), .38, 1.0)
+    put(b, drop(95, 42, .05, .9, .3), .38, .3)                                                     # the frame and floor take the weight
+    put(b, modes(((118, 1), (243, .7), (391, .5), (655, .3)), 1.0, "dr", .18, .5), .38, .5)       # wooden panel ring
+    return sat(unit(rev(b, ir(1.1, "hall", 3500), .35)), 1.4)
 def bell(f, dur, k, dec=.35): return modes(((f, 1), (f * 2.0, .25), (f * 3.93, .35), (f * 9.2, .08)), dur, k, dec, .8)
 def seedpick():
     L = .62; b = np.zeros((N(L), 2))
@@ -223,9 +232,9 @@ def spotted():
     return sat(unit(rev(b, ir(1.4, "str", 6000), .22)), 1.8)
 
 ALL = {"BT_Scream": scream, "BT_Jumpscare": jumpscare, "BT_Growl1": growl1, "BT_Growl2": growl2, "BT_Breath": breath, "BT_Step": step, "BT_Glass": glass, "BT_SeedPick": seedpick, "BT_SeedIn": seedin,
-       "BT_Whistle": whistle, "BT_TrainLoop": trainloop, "BT_Heart": heart, "BT_Music_Suspense": suspense, "BT_Music_Chase": chase, "BT_Music_Spotted": spotted}
+       "BT_Whistle": whistle, "BT_TrainLoop": trainloop, "BT_Heart": heart, "BT_Music_Suspense": suspense, "BT_Music_Chase": chase, "BT_Music_Spotted": spotted, "BT_Door": door}
 LOOPS = ("BT_TrainLoop", "BT_Heart", "BT_Music_Suspense", "BT_Music_Chase")
-MONO = ("BT_Scream", "BT_Growl1", "BT_Growl2", "BT_Breath", "BT_Step", "BT_Glass")    # played in 3D from the monster / the bottle
+MONO = ("BT_Scream", "BT_Growl1", "BT_Growl2", "BT_Breath", "BT_Step", "BT_Glass", "BT_Door")    # played in 3D from the monster / the bottle
 def finish(name, x):
     circ = name in LOOPS; x = bp(st(x), 25, 0, 2, circ)
     if name in MONO: x = x.mean(1)
