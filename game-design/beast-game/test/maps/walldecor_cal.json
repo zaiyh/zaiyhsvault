@@ -1,0 +1,287 @@
+{
+ "Mansion_Art_Painting_03": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Mansion_Art_Painting_03_9fa19d06.PPID_CR_Legacy_Athena_Prop_Mansion_Art_Painting_03_9fa19d06",
+  "x": [
+   -32,
+   32
+  ],
+  "y": [
+   0,
+   8
+  ],
+  "z": [
+   -41,
+   41
+  ]
+ },
+ "OrnateFrame_D": {
+  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_FNEC_BP_FineArt_OrnateFrame_D_3948732f.PPID_Harrowville_Comp_FNEC_BP_FineArt_OrnateFrame_D_3948732f",
+  "x": [
+   -46,
+   46
+  ],
+  "y": [
+   0,
+   11
+  ],
+  "z": [
+   -67,
+   67
+  ]
+ },
+ "Harrowville_Comp_Mansion_DeerHead": {
+  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_Mansion_DeerHead_c343749c.PPID_Harrowville_Comp_Mansion_DeerHead_c343749c",
+  "x": [
+   -55,
+   63
+  ],
+  "y": [
+   -43,
+   48
+  ],
+  "z": [
+   -77,
+   78
+  ]
+ },
+ "ArmSconce_A_Manor": {
+  "path": "/THills_Comp/SetupAssets/Maps/PPIDs/PPID_THills_Comp_BP_Lightsource_ArmSconce_A_Manor_5ad246c3.PPID_THills_Comp_BP_Lightsource_ArmSconce_A_Manor_5ad246c3",
+  "x": [
+   -128,
+   128
+  ],
+  "y": [
+   -103,
+   153
+  ],
+  "z": [
+   -124,
+   132
+  ]
+ },
+ "IceCastle_Comp_Artemis_BigClock": {
+  "path": "/IceCastle_Comp/SetupAssets/Maps/PPIDs/PPID_IceCastle_Comp_Artemis_BigClock_84aa71ce.PPID_IceCastle_Comp_Artemis_BigClock_84aa71ce",
+  "x": [
+   -208,
+   208
+  ],
+  "y": [
+   -128,
+   128
+  ],
+  "z": [
+   -208,
+   208
+  ]
+ },
+ "Manor_Curtains_B": {
+  "path": "/Squibbly_Comp/SetupAssets/Maps/PPIDs/PPID_Squibbly_Comp_BP_Manor_Curtains_B_ab3d7df4.PPID_Squibbly_Comp_BP_Manor_Curtains_B_ab3d7df4",
+  "x": [
+   -235,
+   234
+  ],
+  "y": [
+   0,
+   60
+  ],
+  "z": [
+   -3,
+   363
+  ]
+ },
+ "WildWest_Mirror": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Prop_WildWest_Mirror.PPID_CR_Legacy_Prop_WildWest_Mirror",
+  "x": [
+   -24,
+   24
+  ],
+  "y": [
+   -3,
+   3
+  ],
+  "z": [
+   0,
+   87
+  ]
+ },
+ "CobWebs01": {
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_CobWebs01.PPID_CRP_TRV_CobWebs01",
+  "x": [
+   -129,
+   129
+  ],
+  "y": [
+   -10,
+   10
+  ],
+  "z": [
+   -131,
+   131
+  ]
+ },
+ "Suburban_MedicineCabinet_01": {
+  "path": "/FrenzyF_Comp/SetupAssets/Maps/PPIDs/PPID_FrenzyF_Comp_Apollo_Suburban_MedicineCabinet_01_d63eb193.PPID_FrenzyF_Comp_Apollo_Suburban_MedicineCabinet_01_d63eb193",
+  "x": [
+   -33,
+   33
+  ],
+  "y": [
+   0,
+   19
+  ],
+  "z": [
+   0,
+   81
+  ]
+ },
+ "LightBeam_WallMountedExtinguisher": {
+  "path": "/SecretF_Comp/SetupAssets/Maps/PPIDs/PPID_SecretF_Comp_BP_LightBeam_WallMountedExtinguisher_A_882cf08c.PPID_SecretF_Comp_BP_LightBeam_WallMountedExtinguisher_A_882cf08c",
+  "x": [
+   -18,
+   18
+  ],
+  "y": [
+   0,
+   30
+  ],
+  "z": [
+   0,
+   57
+  ]
+ },
+ "Prison_Bathroom_Sink": {
+  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2.PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2",
+  "x": [
+   -25,
+   25
+  ],
+  "y": [
+   0,
+   55
+  ],
+  "z": [
+   0,
+   54
+  ]
+ },
+ "Apollo_AirDuct_Grate": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_AirDuct_Grate.PPID_CR_Legacy_Apollo_AirDuct_Grate",
+  "x": [
+   0,
+   180
+  ],
+  "y": [
+   -19,
+   19
+  ],
+  "z": [
+   0,
+   144
+  ]
+ },
+ "Wall_Pipes_04": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_OilRig_Wall_Pipes_04.PPID_CR_Legacy_Apollo_OilRig_Wall_Pipes_04",
+  "x": [
+   -257,
+   257
+  ],
+  "y": [
+   0,
+   80
+  ],
+  "z": [
+   0,
+   363
+  ]
+ },
+ "Tinfoil_ElectricalBox_04": {
+  "path": "/CRP_Covert/SetupAssets/Maps/PPIDs/PPID_CRP_Covert_Apollo_Tinfoil_ElectricalBox_04_b5e22c7a.PPID_CRP_Covert_Apollo_Tinfoil_ElectricalBox_04_b5e22c7a",
+  "x": [
+   -28,
+   45
+  ],
+  "y": [
+   -4,
+   54
+  ],
+  "z": [
+   -68,
+   121
+  ]
+ },
+ "WarningSignHorizontal": {
+  "path": "/OXR_Playsets_Bound/SetupAssets/PPID/PPID_OXR_Comp_BP_CrewCut_WarningSignHorizontal_A_7e143cc3.PPID_OXR_Comp_BP_CrewCut_WarningSignHorizontal_A_7e143cc3",
+  "x": [
+   -29,
+   29
+  ],
+  "y": [
+   0,
+   2
+  ],
+  "z": [
+   -20,
+   20
+  ]
+ },
+ "Lawn_Light_HotelInterior": {
+  "path": "/ClusterC_Comp/SetupAssets/Maps/PPIDs/PPID_ClusterC_Comp_Lawn_Light_HotelInterior_ba1d4f35.PPID_ClusterC_Comp_Lawn_Light_HotelInterior_ba1d4f35",
+  "x": [
+   -128,
+   128
+  ],
+  "y": [
+   -108,
+   254
+  ],
+  "z": [
+   -72,
+   195
+  ]
+ },
+ "Port_Wall_Chains_A": {
+  "path": "/AlleyT_Comp/SetupAssets/Maps/PPIDs/PPID_AlleyT_Comp_BP_CozyTea_Port_Wall_Chains_A_fc9c184f.PPID_AlleyT_Comp_BP_CozyTea_Port_Wall_Chains_A_fc9c184f",
+  "x": [
+   0,
+   105
+  ],
+  "y": [
+   -417,
+   417
+  ],
+  "z": [
+   -343,
+   33
+  ]
+ },
+ "NeonCity_Artemis_PPR_Window_A": {
+  "path": "/CRP_NeonCity/SetupAssets/Maps/PPIDs/PPID_CRP_NeonCity_Artemis_PPR_Window_A_af241f91.PPID_CRP_NeonCity_Artemis_PPR_Window_A_af241f91",
+  "x": [
+   -267,
+   267
+  ],
+  "y": [
+   -12,
+   12
+  ],
+  "z": [
+   0,
+   384
+  ]
+ },
+ "WarningSignVertical": {
+  "path": "/Shogun_Comp/SetupAssets/Maps/PPIDs/PPID_Shogun_Comp_BP_Academy_WarningSignVertical_A_f54617ac.PPID_Shogun_Comp_BP_Academy_WarningSignVertical_A_f54617ac",
+  "x": [
+   -17,
+   17
+  ],
+  "y": [
+   0,
+   2
+  ],
+  "z": [
+   -25,
+   25
+  ]
+ }
+}

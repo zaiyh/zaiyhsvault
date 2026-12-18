@@ -2,11 +2,12 @@
 Wall, floor, ground and light pieces are left alone. Prints the props with nothing under them at all."""
 from ue import *
 from stoplib import GROUNDED, ref
+ONLY = __import__("sys").argv[1:]
 acts = t(LEVEL, "FindActors", {"filter": {"name": "MAP"}})[0]
 moved, none, seen = 0, [], 0
 for a in acts:
     lab = a["label"]; kind = lab.split("_")[2] if lab.count("_") >= 3 else ""
-    if kind in GROUNDED or kind == "Maze": continue
+    if kind in GROUNDED or kind in ("Maze", "Decor", "Light", "Roof") or (ONLY and lab[:5] not in ONLY): continue
     seen += 1; r = ref(a["actorPath"]); b = t(ACTOR, "GetActorBounds", {"actor": r})[0]; mn, mx = b["min"], b["max"]
     if mn["z"] < 12: continue
     best = None
