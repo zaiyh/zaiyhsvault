@@ -11,6 +11,8 @@ for f in sorted(glob.glob(FT + "*.jpg")):
     except Exception: print("not in UEFN, skip", n); continue
     t(TX, "ImportFile", {"folderPath": f"{RT}/Furniture", "assetName": n, "sourceFile": f, "bReplaceExisting": True, "bSave": False})
     props = {"SRGB": False, "CompressionSettings": "TC_Normalmap" if n.endswith("_nor") else "TC_Masks"} if not n.endswith("_diff") else {}
-    if props: t(OB, "SetProperties", {"instance": ref, "values": json.dumps(props)})
+    # streaming on (2026-12-18 Launch Session: "Texture needs to support streaming" on linen/velvet/stained_nor)
+    props.update(NeverStream=False, MipGenSettings="TMGS_FromTextureGroup", PowerOfTwoMode="StretchToPowerOfTwo")
+    t(OB, "SetProperties", {"instance": ref, "values": json.dumps(props)})
     t("EditorToolset.AssetToolset", "SaveAsset", {"assetPath": f"{RT}/Furniture/{n}"})
     s = t(TX, "GetSize", {"texture": ref})[0]; print(n, s["x"], s["y"], flush=True)

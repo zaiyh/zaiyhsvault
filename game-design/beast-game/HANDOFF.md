@@ -436,6 +436,11 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 
 ## 2026-12-17 night: first playtest fixes
 - Validation failed: NeverStream on the 36 photo textures (UEFN requires streaming). Turned off.
+- 2026-12-18 Launch Session failed again: linen_nor, velvet_nor and stained_nor in /Furniture said "Texture needs to
+  support streaming". They had come in from the FBX .fbm folders at odd sizes (1024x1026, 1024x985), so UEFN set NoMipmaps.
+  Fixed by Saved/bt/fixstream.py (PowerOfTwoMode=StretchToPowerOfTwo, MipGenSettings=FromTextureGroup, NeverStream=False).
+  import_furn.py now always runs fix_tex_pow2.py afterwards, which puts the 1024x1024 blender/furniture_tex versions back
+  with those settings, so a re-import can't bring the error back.
 - Players stayed in the lobby: the stop Barrier devices measured 304 m wide (not ~100 m), overlapped every stop and the
   lobby. All removed; test/maps/walls.py places 21 m invisible walls (hidden ward wall pieces) round every stop and the lobby.
 - New ground + indoor kit meshes had no player collision: UCX boxes added in Blender, reimported (test/maps/recollide.py).

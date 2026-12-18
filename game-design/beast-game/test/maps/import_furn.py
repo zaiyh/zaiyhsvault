@@ -11,3 +11,6 @@ for n in names:
     t(SM, "SetCollisionComplexity", {"mesh": m, "complexity": "CTF_UseDefault"})
     t("EditorToolset.AssetToolset", "SaveAsset", {"assetPath": f"{RT}/Furniture/{n}"})
     print(n, t(SM, "GetMaterialSlots", {"mesh": m})[0], flush=True)
+# The FBX brings its textures in from .fbm folders at odd sizes (1024x1026, 1024x985) -> NoMipmaps -> Launch Session fails
+# with "Texture needs to support streaming". Always put the 1024x1024 blender/furniture_tex versions back over them, streaming on.
+import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix_tex_pow2.py"))
