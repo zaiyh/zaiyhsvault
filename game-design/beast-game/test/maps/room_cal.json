@@ -1,27 +1,30 @@
 {
  "bed": {
-  "path": "/Plumpton_Comp/SetupAssets/Maps/PPIDs/PPID_Plumpton_Comp_Apollo_Suburban_Bed_01_48b57e15.PPID_Plumpton_Comp_Apollo_Suburban_Bed_01_48b57e15",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_bed.SM_F_bed",
   "size": [
-   194,
-   247,
-   151
-  ]
+   181,
+   226,
+   168
+  ],
+  "blender": true
  },
  "nightstand": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Bedroom_Nightstand_02_7020e00e.PPID_CR_Legacy_Athena_Prop_Bedroom_Nightstand_02_7020e00e",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_nightstand.SM_F_nightstand",
   "size": [
-   98,
-   71,
-   86
-  ]
+   48,
+   44,
+   92
+  ],
+  "blender": true
  },
  "wardrobe": {
-  "path": "/RRoost_Comp/SetupAssets/Maps/PPIDs/PPID_RRoost_Comp_BP_Furniture_OrnateWardrobe_A_C_91ed04ee.PPID_RRoost_Comp_BP_Furniture_OrnateWardrobe_A_C_91ed04ee",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_wardrobe.SM_F_wardrobe",
   "size": [
-   176,
-   89,
-   276
-  ]
+   158,
+   68,
+   223
+  ],
+  "blender": true
  },
  "dresser": {
   "path": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc.PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc",
@@ -40,12 +43,13 @@
   ]
  },
  "sofa": {
-  "path": "/SecretF_Comp/SetupAssets/Maps/PPIDs/PPID_SecretF_Comp_BP_Furniture_OrnateSofa_B_C_5654d2c5.PPID_SecretF_Comp_BP_Furniture_OrnateSofa_B_C_5654d2c5",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_sofa.SM_F_sofa",
   "size": [
-   293,
-   97,
-   131
-  ]
+   224,
+   91,
+   98
+  ],
+  "blender": true
  },
  "covered": {
   "path": "/Wolf_Comp/SetupAssets/Maps/PPIDs/PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2.PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2",
@@ -56,44 +60,49 @@
   ]
  },
  "armchair": {
-  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Mansion_Couch_Comfortable_02_edc3091d.PPID_CR_Legacy_Mansion_Couch_Comfortable_02_edc3091d",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_armchair.SM_F_armchair",
   "size": [
-   153,
-   115,
-   125
-  ]
+   94,
+   88,
+   118
+  ],
+  "blender": true
  },
  "coffee": {
-  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Furniture_RusticCoffeeTable_A_A_23e9222f.PPID_RRails_Comp_BP_Furniture_RusticCoffeeTable_A_A_23e9222f",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_coffee.SM_F_coffee",
   "size": [
-   143,
-   86,
-   44
-  ]
+   124,
+   72,
+   60
+  ],
+  "blender": true
  },
  "fireplace": {
-  "path": "/Squibbly_Comp/SetupAssets/Maps/PPIDs/PPID_Squibbly_Comp_BP_GlacierHotel_FireplaceBase_A_C_dfa14ca8.PPID_Squibbly_Comp_BP_GlacierHotel_FireplaceBase_A_C_dfa14ca8",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_fireplace.SM_F_fireplace",
   "size": [
-   336,
-   202,
-   278
-  ]
+   214,
+   86,
+   162
+  ],
+  "blender": true
  },
  "bookshelf": {
-  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_Mansion_Bookshelf_Tall_02.PPID_CRP_TRV_Athena_Prop_Mansion_Bookshelf_Tall_02",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_bookshelf.SM_F_bookshelf",
   "size": [
-   240,
-   63,
-   366
-  ]
+   128,
+   46,
+   231
+  ],
+  "blender": true
  },
  "dining": {
-  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_BP_Furniture_OrnateDiningTableSet_A_6b8506b9.PPID_Harrowville_Comp_BP_Furniture_OrnateDiningTableSet_A_6b8506b9",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_dining.SM_F_dining",
   "size": [
-   407,
-   211,
-   123
-  ]
+   240,
+   105,
+   124
+  ],
+  "blender": true
  },
  "sideboard": {
   "path": "/THills_Comp/SetupAssets/Maps/PPIDs/PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90.PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90",
@@ -112,20 +121,22 @@
   ]
  },
  "desk": {
-  "path": "/AlleyT_Comp/SetupAssets/Maps/PPIDs/PPID_AlleyT_Comp_BP_Furniture_RusticDesk_B_c2c6a47a.PPID_AlleyT_Comp_BP_Furniture_RusticDesk_B_c2c6a47a",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_desk.SM_F_desk",
   "size": [
-   193,
-   101,
-   87
-  ]
+   150,
+   75,
+   116
+  ],
+  "blender": true
  },
  "chair": {
-  "path": "/CRP_Tilted/SetupAssets/Maps/PPIDs/PPID_CRP_Tilted_Apollo_Suburban_DiningChair_01.PPID_CRP_Tilted_Apollo_Suburban_DiningChair_01",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_chair.SM_F_chair",
   "size": [
-   53,
-   61,
-   119
-  ]
+   46,
+   45,
+   104
+  ],
+  "blender": true
  },
  "rug": {
   "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739.PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739",
@@ -136,12 +147,13 @@
   ]
  },
  "clock": {
-  "path": "/Wolf_Comp/SetupAssets/Maps/PPIDs/PPID_Wolf_Comp_BP_Suburban_GrandfatherClock_A_3bd33dfd.PPID_Wolf_Comp_BP_Suburban_GrandfatherClock_A_3bd33dfd",
+  "path": "/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/Furniture/SM_F_clock.SM_F_clock",
   "size": [
-   69,
-   53,
-   240
-  ]
+   68,
+   44,
+   246
+  ],
+  "blender": true
  },
  "floorlamp": {
   "path": "/LavishL_Comp/SetupAssets/Maps/PPIDs/PPID_LavishL_Comp_BP_Lightsource_SuburbanLamp_B_f521c3d2.PPID_LavishL_Comp_BP_Lightsource_SuburbanLamp_B_f521c3d2",

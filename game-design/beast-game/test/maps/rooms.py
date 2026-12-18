@@ -7,6 +7,7 @@ keeps the north wall middle, 90 cm walkways stay open. Every piece sits on the f
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAL = json.load(open(os.path.join(HERE, "room_cal.json")))
+FRONT_BL = (0, -1)                                                       # Blender-built pieces (furniture_kit.py) face -Y in UEFN
 FRONT = {"hbed": (1, 0), "gurney": (1, 0), "optable": (1, 0), "trunk": (1, 0), "curtain": (1, 0), "cafbench": (0, 1), "foldtable": (0, 1)}   # default (0, 1): faces +Y at yaw 0
 FOOT = {"floorlamp": (50, 50), "rug": None}                              # bounds that are not the body (light radius)
 TALL = 100                                                               # pieces this tall count as cover
@@ -55,7 +56,7 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
             sx, sy = CAL[key]["size"][:2]; c, sn = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
             return sx * c + sy * sn, sx * sn + sy * c
         def yaw_for(key, ix, iy):
-            fx, fy = FRONT.get(key, (0, 1)); return round(math.degrees(math.atan2(iy, ix) - math.atan2(fy, fx))) % 360
+            fx, fy = FRONT_BL if CAL.get(key, {}).get("blender") else FRONT.get(key, (0, 1)); return round(math.degrees(math.atan2(iy, ix) - math.atan2(fy, fx))) % 360
         def put(key, x, y, yaw, z=0, pad=0, reserve=True):
             fw, fd = foot(key, yaw); rect = (x - fw / 2 - pad, y - fd / 2 - pad, x + fw / 2 + pad, y + fd / 2 + pad)
             if key == "rug":                                              # rugs go under furniture: only stay inside the room
@@ -144,7 +145,12 @@ def furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, clutter):
                 against("bookshelf", sd, [.5]) or against("clock", sd, [.5])
             if R.random() < .5: corner("plant")
         elif typ == "dining":
-            put("dining", *cen, 0 if W >= D else 90) or put("dining", *cen, 90 if W >= D else 0)
+            dy_ = 0 if W >= D else 90
+            if put("dining", *cen, dy_):                                      # three chairs down each long side, one at each end, all turned to the table
+                ax, ay = (1, 0) if dy_ == 0 else (0, 1); px, py = ay, ax
+                for k in (-80, 0, 80):
+                    for sg in (-1, 1): put("chair", cen[0] + ax * k + px * sg * 75, cen[1] + ay * k + py * sg * 75, yaw_for("chair", -px * sg, -py * sg), reserve=False)
+                for sg in (-1, 1): put("chair", cen[0] + ax * sg * 145, cen[1] + ay * sg * 145, yaw_for("chair", -ax * sg, -ay * sg), reserve=False)
             against("sideboard", long_side, [.5, .3, .7]); against("clock", sides[1], [.2, .8])
             put("rug", *cen, 0 if W >= D else 90, reserve=False)
         elif typ == "study":
