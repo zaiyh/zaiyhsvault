@@ -43,8 +43,8 @@ train as the safe room; "NO SEEDS, NO TRAIN" frenzy.
 5. **Nemesis leap.** If he is far behind in a chase and loses sight for 3 s or more, he leaps (big jump animation +
    landing shake) to a waypoint near the player but out of sight, so players can't simply outrun him. Must be rare
    (one per chase) or it feels unfair. About 3 h.
-6. **Fight or flight.** A rare item (flare or firecracker) stuns him for 5 s; stunning him drops a bonus seed.
-   Fits the planned shop. About 3 h.
+6. **Fight or flight:** the bottle is the stun (zaiyh 2026-12-18: no separate stun items, because the bottle
+   exists). A direct hit stuns him for 5 s and shakes a seed loose.
 Keep out: making him appear by script only. Reviews of the RE3 remake say that made Nemesis predictable.
 
 ## Sources
