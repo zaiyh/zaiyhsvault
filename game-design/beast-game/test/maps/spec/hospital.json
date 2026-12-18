@@ -33,7 +33,13 @@
   "desk": "?reception desk",
   "chair": "?waiting room chair",
   "xray": "?medical machine",
-  "vend": "?vending machine"
+  "vend": "?vending machine",
+  "boxes": "?old cardboard boxes",
+  "papers": "?scattered papers",
+  "debris": "?broken ceiling debris",
+  "bucket": "?mop bucket",
+  "iv": "?iv drip stand",
+  "cart": "?medical cart trolley"
  },
  "indoor": {
   "theme": "hospital",
@@ -54,9 +60,10 @@
      "cab",
      "desk",
      "vend",
-     "xray"
+     "xray",
+     "cart"
     ],
-    80,
+    160,
     null,
     true
    ],
@@ -67,9 +74,14 @@
      "chair",
      "trash",
      "plant",
-     "bench"
+     "bench",
+     "boxes",
+     "papers",
+     "debris",
+     "bucket",
+     "iv"
     ],
-    90,
+    230,
     null,
     false
    ]
@@ -80,7 +92,10 @@
    "bed",
    "wheel",
    "vend",
-   "trash"
+   "trash",
+   "boxes",
+   "debris",
+   "bucket"
   ]
  },
  "scatter": [

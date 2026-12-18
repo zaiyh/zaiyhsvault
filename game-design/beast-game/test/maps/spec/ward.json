@@ -33,7 +33,13 @@
   "cage": "?metal cage",
   "desk": "?old desk",
   "barrel": "DarkVillage_Barrel_01",
-  "bars": "?prison bars wall"
+  "bars": "?prison bars wall",
+  "boxes": "?old cardboard boxes",
+  "papers": "?scattered papers",
+  "debris": "?broken ceiling debris",
+  "bucket": "?mop bucket",
+  "mattress": "?dirty old mattress",
+  "iv": "?iv drip stand"
  },
  "indoor": {
   "theme": "ward",
@@ -52,9 +58,10 @@
      "cage",
      "bars",
      "cab",
-     "desk"
+     "desk",
+     "mattress"
     ],
-    80,
+    160,
     null,
     true
    ],
@@ -66,9 +73,14 @@
      "chair",
      "trash",
      "barrel",
-     "gurney"
+     "gurney",
+     "boxes",
+     "papers",
+     "debris",
+     "bucket",
+     "iv"
     ],
-    90,
+    230,
     null,
     false
    ]
@@ -79,7 +91,10 @@
    "wheel",
    "cage",
    "barrel",
-   "trash"
+   "trash",
+   "boxes",
+   "debris",
+   "bucket"
   ]
  },
  "scatter": [

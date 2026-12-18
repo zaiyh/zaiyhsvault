@@ -15,7 +15,9 @@ def linked(L, cut):
         for j in L[i]:
             if j not in seen and (min(i, j), max(i, j)) not in cut: seen.add(j); st.append(j)
     return len(seen) == len(L)
+ONLY = __import__("sys").argv[1:]
 for k, title in gs["ORDER"]:
+    if ONLY and k not in ONLY: continue
     pf = f"stops/{k}_probe.json"
     if os.path.exists(pf): os.remove(pf)                                   # probe the map as built, not as last fixed
     d = json.load(open(f"stops/{k}.json")); d["_key"] = k; cx, cy = d["cx"], d["cy"]; W = lambda q: (cx + q[0], cy + q[1])

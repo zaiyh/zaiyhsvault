@@ -36,7 +36,13 @@
   "crate": "?wooden crate",
   "rug": "Plumpton_Comp_Mansion_Rug_01",
   "armor": "?suit of armor",
-  "sofa": "?old sofa"
+  "sofa": "?old sofa",
+  "books": "?pile of old books",
+  "boxes": "?old cardboard boxes",
+  "paint": "?old framed painting",
+  "debris": "?broken wooden planks",
+  "lantern": "?old oil lantern",
+  "trunk": "?old wooden chest trunk"
  },
  "indoor": {
   "theme": "mansion",
@@ -57,9 +63,10 @@
      "piano",
      "clock",
      "sofa",
-     "armor"
+     "armor",
+     "trunk"
     ],
-    70,
+    150,
     null,
     true
    ],
@@ -71,9 +78,15 @@
      "statue",
      "statue2",
      "candles",
-     "crate"
+     "crate",
+     "books",
+     "boxes",
+     "paint",
+     "debris",
+     "lantern",
+     "rug"
     ],
-    90,
+    230,
     null,
     false
    ]
@@ -84,7 +97,9 @@
    "clock",
    "statue",
    "urn",
-   "crate"
+   "crate",
+   "boxes",
+   "debris"
   ]
  },
  "scatter": [

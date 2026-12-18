@@ -551,6 +551,7 @@ train_test_device := class(creative_device):
             if (Think >= 0.1):
                 set Think = 0.0
                 set Ticks += 1
+                Rescue(S)
                 PickUp(S, Need)
                 Heartbeat(G)
                 Quiet(Sim, S, G, Frenzy)
@@ -590,6 +591,15 @@ train_test_device := class(creative_device):
             if (G.Steps <> StepsHeard):
                 set StepsHeard = G.Steps
                 Sfx("step", G.Pos)
+
+    # zaiyh 2026-12-17 was sent back to the lobby mid-stop (fell through the ground, respawned at the lobby spawn) and the
+    # round went on without him. Anyone free who ends up off the stop's map is put back at its landing.
+    Rescue(S:stop_data):void =
+        for (P : Players(), R := Runner(P), not R.Held?, R.HideAt < 0, Here := Spot[P]):
+            F := Here.Forward - S.Centre(0)
+            if (F < -3000.0 or F > 8500.0 or Abs(Here.Left - S.Centre(1)) > 8300.0 or Here.Up < -300.0):
+                Print("BT|RESCUE at={Here.Forward},{Here.Left},{Here.Up}")
+                Place(P, AtStop(S, LandForward, 0.0, 120.0), 0.0)
 
     # Speed of one player, smoothed; a jump of over 3 m in one frame is a teleport, not movement.
     Track(P:player, Dt:float):void =
@@ -726,7 +736,9 @@ train_test_device := class(creative_device):
             Print("BT|CAMP found")
             return V(Here.Forward, Here.Left, 0.0)
         var Near:?vector3 = false
-        if (GetRandomInt(0, 2) = 0, Who := Shuffle(Players())[0], Here := Spot[Who]):
+        # Only players out in the open: a hiding player's body waits above the hiding place, which led him straight to it.
+        Open := for (P : Players(), R := Runner(P), not R.Held?, R.HideAt < 0) do P
+        if (GetRandomInt(0, 2) = 0, Who := Shuffle(Open)[0], Here := Spot[Who]):
             set Near = option{Here}
         var Best:float = 1000000.0
         var Pick:vector3 = From

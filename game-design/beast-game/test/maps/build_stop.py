@@ -200,6 +200,9 @@ def building():
     NX, NY = int((XMAX - 300 - x0) // U), int((2 * YMAX - 600) // U); y0 = -NY * U / 2
     L = layout(NX, NY, R); reg, kind = L["reg"], L["kind"]
     cx = lambda u: x0 + u * U; cy = lambda v: y0 + v * U
+    for i in range(NX):                                                          # the bricked room can't be entered: no seeds/bottles in it (ward seed, 2026-12-17)
+        for j in range(NY):
+            if reg[i][j] == L["brick"]: OCC.append((cx(i) - 50, cy(j) - 50, cx(i + 1) + 50, cy(j + 1) + 50))
     for i in range(0, NX, 2):
         for j in range(0, NY, 2):
             a, b = min(2, NX - i), min(2, NY - j); s.put("Floor", FLOOR, cx(i + a / 2), cy(j + b / 2), 6, 0, (a, b, 1))
@@ -261,8 +264,8 @@ def building():
             if free(x, y, 100) and fitted(kd, R.choice(ok), x, y, (0, 180, 90, 270)[side] + R.randint(-6, 6), h * R.uniform(.9, 1.1) if h else None, cover, 6): put += 1
     clut = [a for a in I.get("corridor", []) if pal(a)]; put = 0                # clutter along the corridor walls: cover, and corners to peer round
     cor = [c for r, cs in cells.items() if kind.get(r) == "corridor" for c in cs]
-    for i, j in R.sample(cor, min(len(cor), 60)):
-        if put >= len(cor) // 4 or not clut: break
+    for i, j in R.sample(cor, min(len(cor), 140)):
+        if put >= len(cor) // 2 or not clut: break
         horiz = (i + 1, j) in cor or (i - 1, j) in cor; sd = R.choice((-1, 1))
         x, y = cx(i + .5) + (0 if horiz else sd * 140), cy(j + .5) + (sd * 140 if horiz else 0)
         if free(x, y, 90) and fitted("Clutter", R.choice(clut), x, y, (90 if horiz else 0) + (180 if sd < 0 else 0), None, True, 6): put += 1
