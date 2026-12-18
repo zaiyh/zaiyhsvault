@@ -7,7 +7,7 @@ blender -b -P indoor_kit.py -- <out dir>   -> SM_In_<theme>_{Wall,Door,Floor}.fb
 import bpy, bmesh, os, sys
 OUT = sys.argv[sys.argv.index("--") + 1]; SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indoor_src")
 L, T, H, DW, DH, D0 = 400.0, 20.0, 700.0, 300.0, 600.0, -160.0
-REP = {"wall": 250.0, "floor": 200.0, "ceiling": 300.0}                    # cm per texture repeat
+REP = {"wall": 250.0, "floor": 200.0, "ceiling": 300.0, "tile": 120.0}                    # cm per texture repeat
 os.makedirs(OUT, exist_ok=True)
 
 def mat(name, key):
@@ -39,7 +39,7 @@ def box(bm, x0, y0, z0, x1, y1, z1, mi_side, mi_top=None, mi_bot=None):
     for idx, ax in F:
         f = bm.faces.new([v[i] for i in idx])
         f.material_index = mi_top if ax == "top" and mi_top is not None else mi_bot if ax == "bot" and mi_bot is not None else mi_side
-        rep = REP["floor"] if f.material_index == 1 else REP["ceiling"] if f.material_index == 2 else REP["wall"]
+        rep = REP["floor"] if f.material_index == 1 else REP["ceiling"] if f.material_index == 2 else REP["tile"] if f.material_index == 3 else REP["wall"]
         for l in f.loops:
             c = l.vert.co * 100                                                      # metres -> cm
             l[uv].uv = (c.x / rep, c.y / rep) if ax in ("top", "bot") else (c.y / rep, c.z / rep) if ax == "x" else (c.x / rep, c.z / rep)
@@ -47,7 +47,9 @@ def box(bm, x0, y0, z0, x1, y1, z1, mi_side, mi_top=None, mi_bot=None):
 def piece(name, theme, build):
     bpy.ops.wm.read_factory_settings(use_empty=True); COLL.clear()
     me = bpy.data.meshes.new(name); bm = bmesh.new(); build(bm); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
-    for m in (mat(f"M_In_{theme}_Wall", f"{theme}_wall"), mat(f"M_In_{theme}_Floor", f"{theme}_floor"), mat("M_In_Ceiling", "ceiling")): me.materials.append(m)
+    ms = (mat(f"M_In_{theme}_Wall2", f"{theme}_wall2"), mat(f"M_In_{theme}_Floor", f"{theme}_floor"), mat("M_In_Ceiling", "ceiling"), mat(f"M_In_{theme}_Tile", f"{theme}_tile")) \
+        if theme == "hospital" and "Floor" not in name else (mat(f"M_In_{theme}_Wall", f"{theme}_wall"), mat(f"M_In_{theme}_Floor", f"{theme}_floor"), mat("M_In_Ceiling", "ceiling"))
+    for m in ms: me.materials.append(m)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     cols = ucx(name, COLL)
     bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); [c.select_set(True) for c in cols]; bpy.context.view_layer.objects.active = o
@@ -56,11 +58,17 @@ def piece(name, theme, build):
     print("KIT", name, len(me.polygons), "collision boxes", len(cols), flush=True)
 
 S = .01   # blender metres
-for th in ("mansion", "hospital", "ward"):
-    piece(f"SM_In_{th}_Wall", th, lambda bm: box(bm, -L/2*S, -T/2*S, 0, L/2*S, T/2*S, H*S, 0))
+ONLY = sys.argv[sys.argv.index("--") + 2:]                                   # optional theme filter
+for th in [t for t in ("mansion", "hospital", "ward") if not ONLY or t in ONLY]:
+    def wall(bm, x0, x1):
+        if th != "hospital": box(bm, x0*S, -T/2*S, 0, x1*S, T/2*S, H*S, 0); return
+        box(bm, x0*S, -(T/2+1)*S, 0, x1*S, (T/2+1)*S, 120*S, 3)              # waist-high tile (2026-12-18)
+        box(bm, x0*S, -(T/2+2.5)*S, 118*S, x1*S, (T/2+2.5)*S, 126*S, 3)      # rail
+        box(bm, x0*S, -T/2*S, 120*S, x1*S, T/2*S, H*S, 0)                    # stained paint above
+    piece(f"SM_In_{th}_Wall", th, lambda bm: wall(bm, -L/2, L/2))
     def door(bm):
-        box(bm, -L/2*S, -T/2*S, 0, D0*S, T/2*S, H*S, 0)                      # left of the opening
-        box(bm, (D0+DW)*S, -T/2*S, 0, L/2*S, T/2*S, H*S, 0)                  # right
+        wall(bm, -L/2, D0)                                                   # left of the opening
+        wall(bm, D0+DW, L/2)                                                 # right
         box(bm, D0*S, -T/2*S, DH*S, (D0+DW)*S, T/2*S, H*S, 0)                # lintel
     piece(f"SM_In_{th}_Door", th, door)
     piece(f"SM_In_{th}_Floor", th, lambda bm: box(bm, -L/2*S, -L/2*S, -T*S, L/2*S, L/2*S, 0, 0, mi_top=1, mi_bot=2))
