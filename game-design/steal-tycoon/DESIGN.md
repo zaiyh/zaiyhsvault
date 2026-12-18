@@ -25,7 +25,7 @@ Your lab makes money from monsters kept in glowing jars. Buy jars off the factor
   - Common: Grinbat, Gloop, Stitchy (zaiyh, 2026-12-18; Meshy-made, refs/concepts/)
   - Legendary, Secret and boss monsters get designed separately later (zaiyh, 2026-12-18), and must look clearly grander than commons at a glance: bigger, glowing or special materials, a particle effect.
   - Old placeholder names: Blinky (Common), Sir Fang and Mothra-Lite (Rare), The Night Mother (Mythic)
-  - Launch target: about 35 monsters (8 Common, 7 Uncommon, 6 Rare, 5 Epic, 4 Legendary, 3 Mythic, 2 Secret), then 3-6 new monsters per weekly update
+  - Launch target: about 35 monsters, 5 per tier, then 3-6 new monsters per weekly update, mostly in the top tiers (STB's roster is top-heavy: 12 Common vs 200+ Secret). How each tier looks different: refs/RARITY-STUDY.md
   - Each has a sound when you grab its jar.
   - These monsters can show up in zaiyh's story videos, which is our free advertising and something copy maps can't do.
 
