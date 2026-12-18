@@ -1,0 +1,178 @@
+---
+title: Next session, Monster Lab steal tycoon (handoff 2026-12-18 evening)
+tags: [game-design, tycoon, handoff]
+---
+
+# Next session: MONSTER LAB: Steal the Jars (handoff, 2026-12-18 evening)
+
+Read this file first, then `LESSONS.md` (this folder). Open other files only when a step needs them.
+
+The Roblox video rules printed by session hooks (gates.json, Old Souls, MASTER-PROMPT, shield-summon, look_gate) do NOT apply to this game. Ignore them.
+
+## 1. What the game is
+An original **collect-and-steal tycoon** for Fortnite (UEFN). It uses the mechanics of the steal genre, with our own theme, monsters, name and map.
+- **Your lab** earns money from monsters kept in glowing jars.
+- **The Machine** spits jars onto a belt that runs down the main street.
+- **Players** buy jars off the belt, steal better jars from other labs, and lock their laser door.
+- **The map** is a bright daytime monster-lab town. The creepiness lives in the monsters and the event nights.
+- The monsters are **creepy-cute**, made with Meshy AI from concept art, and can appear in zaiyh's YouTube story videos.
+- **Full design:** `DESIGN.md`, which covers the loop, the 7 rarities with cost, $/s and belt chance, mutations, map plan, the Fortnite layer, engine vs theme and the build plan.
+
+**Why this genre:** steal and collect tycoons keep players best on Fortnite (33-72% come back a week later). The study is in `game-design/TYCOON-ENTRY-RESEARCH-2026-12-18.md` and `TOP50-CREATIVE-2026-12-18.md`.
+
+**Beast Train is paused.** Its notes are in `game-design/beast-game/HANDOFF.md` and `NEXT-SESSION.md`. Its open items (not done):
+- the lobby red walkway side pieces aren't joined up
+- the START lever is built but not wired in; it waits for zaiyh's yes
+- the ride-camera before/after
+- the controller R-button clash
+- carnival ziplines, revive price and run length
+
+The Beast Train beast could return later as a "Beast Night" event in this game (DESIGN.md).
+
+## 2. zaiyh's rules (all still in force)
+1. **Never touch the Fortnite game client.** No keys, clicks or focus. zaiyh does every in-game test (ban risk). The UEFN editor, its MCP (http://127.0.0.1:8000/mcp), builds and logs are fine.
+2. **Never say something works until zaiyh has played it.**
+3. **Ask before uploading or publishing anything.** Don't start the full game build until he says so.
+4. **Save every change** by committing and pushing the vault (github zaiyh/zaiyhsvault) and saving a Graphify `remember` note.
+5. **Send a PushNotification whenever something is up to zaiyh:** a decision, an approval, a playtest, or a long task finishing.
+6. **"I need this to be perfect... do not give me half-assed work."** Study references from pictures and gameplay video frames, never transcripts.
+7. **Keep usage low:** no Workflow, no subagents, short outputs, few pictures (about 1024 px contact sheets), scripts that print one-line summaries.
+8. **Straight answers:** flag weak ideas, his or mine. Give a clock-time ETA for every running or upcoming step.
+9. **No Experimental UEFN features.**
+10. **Never handle his secrets:** don't create accounts, pay, or see API keys or passwords. He saves keys himself (section 5).
+11. **Ideas must fit what Fortnite players play**, not only Roblox hits.
+
+## 3. Where things are
+- **UEFN project:** `C:\Users\isaia\Documents\Fortnite Projects\MyProjectBeastTrainTest`. The game lives in the same project as Beast Train, under `Content/StealTycoon/`:
+  - `Grinbat/`: the old Blender-built Grinbat (19 assets, superseded)
+  - `Grinbat_Meshy/`: `SK_GrinbatMeshy` with skeleton, idle anim, colour and normal textures. This is the good one.
+  - `Materials/`: `M_Monster`, `M_MonsterTex` (with EdgeGlow and EdgePower), the mutation materials, `MI_Ring_<Tier>` and `MI_Edge_<Tier>`, and the rejected FX test materials (`M_FX_AuraShell`, `M_FX_Pillar`, `MI_FX_Shell_*`, `MI_FX_Pillar_*`), which can be deleted.
+  - `FX/`: empty. `NS_Sparkle_Test` was moved out after it crashed UEFN; see the warning in section 7.
+  - `jar_roll.verse`: compiles clean.
+- **Vault folder:** `game-design/steal-tycoon/`:
+  - `DESIGN.md`: the design v0.1
+  - `refs/STUDY.md`: 20-video study of Fortnite and Roblox steal games (frames in `refs/fn*.jpg`, `refs/rb*.jpg`)
+  - `refs/HOW-ITS-MADE.md`: how steal games are made (UEFN MCP + Claude, AI 3D + Blender, UI pieces + UMG)
+  - `refs/MODEL-RULES.md`: monster look rules (droopy lids, lopsided faces, crooked yellow teeth, pear bodies, one odd feature, speckled colour)
+  - `refs/RARITY-STUDY.md`: Steal a Brainrot's rarity ladder and our tier rules
+  - `refs/EFFECTS-STUDY.md`: mutations, traits, spawn and event effects, and what we built (frames in `refs/fx/`)
+  - `refs/concepts/`: concept art for Grinbat, Gloop, Stitchy, Fungo and Wraplet
+  - `meshy/meshy_gen.py`: concept image to Meshy API to raw FBX and textures
+  - `meshy/raw/`: raw Meshy downloads, git-ignored (too big). `grinbat/` holds the web download.
+  - `meshy/game/grinbat/`: the shrunk game model, committed
+  - `blender/meshy_to_game.py`: Meshy high-poly to game model
+  - `blender/monsters*.py`: the old Blender-primitive monsters, rejected as too basic
+  - `uefn/mat_helpers.py` and `uefn/mutations_b.py`: build the mutation materials, test scene and daylight shots by script
+  - `verse/jar_roll.verse`: rarity and mutation tables, RollJar, JarIncome, JarLabel, and a test device
+- **Python:** `zaiyhsvault/.venv/Scripts/python.exe`.
+- **Blender:** portable 5.3.1; see the memory `blender-install`.
+- **Unzipping:** `unzip` isn't in Git Bash, so use PowerShell `Expand-Archive`.
+
+## 4. What is done and what it looks like
+**Monster pipeline, proven on Grinbat (commits 75d9168, 90dd7d6):**
+1. **Concept art** with ElevenLabs image generation, following MODEL-RULES.md. Make 3-4 versions and show zaiyh before spending Meshy credits. Grinbat's 4 versions cost about 380 ElevenLabs credits.
+2. **Meshy Image to 3D:**
+   - Grinbat was made on the website with Meshy 7.5, Ultra 2K resolution, texture on, image enhancement on, licence Private. It cost 35 credits.
+   - From now on it runs through the API with `meshy_gen.py`, so nobody has to upload files by hand.
+3. **`meshy_to_game.py` in Blender** cuts about 1.85M faces down to about 12K triangles, makes fresh UVs, bakes colour and normal from the high-poly, adds a rig with a 48-frame idle and exports FBX with previews.
+   - Idle kinds: `bat` (tested), and `slime` and `bear` (written, **not tested yet**).
+4. **UEFN import** of the skeletal mesh, idle anim and textures.
+
+The result is approved-looking: the face, fur clumps, belly, claws, torn ear and wings all come through. Pictures: `refs/uefn_grinbat_meshy_*.jpg`.
+
+**Roster decisions (zaiyh, 2026-12-18):**
+- Grinbat, Gloop and Stitchy are **Commons**.
+- Legendary, Secret and boss monsters get designed separately later and must look clearly grander at a glance.
+- **Launch target: about 35 monsters, about 5 per tier** across Common, Uncommon, Rare, Epic, Legendary, Mythic and Secret. After launch: 3-6 new monsters per weekly update, mostly in the top tiers, plus holiday recolours.
+
+**What makes a higher tier look grander (RARITY-STUDY.md).** Same Meshy quality for every tier. What grows:
+- the idea: a simple creature, then a creature plus an object, then a hybrid or machine, then giants or groups
+- the size, from 1x up to 2x for Secret
+- a glowing tier disc and edge glow from Epic up
+- a label with name, rarity colour and $/s
+- announcements and screen effects for Mythic and Secret
+
+**Mutations, all material swaps on any monster, scripted.** 13 looks:
+- **Earlier batch:** Gold, Crystal, Shadow.
+- **Built by script in UEFN:** Toxic, Molten, Prism, Frozen, Ghost, Cosmic, Glitch, Candy, Radiant, Crimson.
+- **Lava** glowed over the whole body; it needs a pattern texture.
+- **Radiant is too close to Gold**, so keep only one of them.
+- Pictures: `refs/uefn_mutations_v3.jpg`.
+
+**Tier presence:**
+- **`MI_Ring_<Tier>`:** a glowing disc under the monster (purple Epic, gold Legendary, pink Mythic, cyan Secret).
+  - It reads well on a mid-grey floor but **vanishes on a white floor**, so lab floors must not be white.
+- **`MI_Edge_<Tier>`:** a rim glow inside the monster's own material.
+  - Epic, Legendary and Mythic are right. **Secret is too cyan all over** and needs a lower strength.
+- Pictures: `refs/uefn_tier_presence_v2.jpg`.
+- **Rejected:**
+  - Fortnite's stock particle effects: 5 of 6 were invisible on a bright map, and code can't change their colour or size.
+  - A bigger second copy of the monster as an outline: it went milky.
+  - A light pillar: it looked like a cheap glass tube.
+
+**`jar_roll.verse`:**
+- Holds the rarity table from DESIGN.md and a mutation table with weights and multipliers. Starting numbers: about 1 jar in 6 is mutated.
+- `RollJar`, `JarIncome` and `JarLabel`.
+- `jar_roll_test_device` logs a 10,000-roll tally and one jar every 2 s.
+- Compiles clean. **Not wired to visuals yet.**
+
+**New Common concepts:** Fungo and Wraplet, 4 versions each, plus `fungo_wraplet_sheet.jpg`. I don't know whether zaiyh has seen them or picked one. Ask him.
+
+## 5. Blocked on zaiyh (ask at the start of the next chat, with one PushNotification)
+**A. Meshy API key: not saved correctly.**
+- He ran the placeholder command as written, so `MESHY_API_KEY` = the literal text `paste-your-key-here`. Meshy's balance check returned 401 Unauthorized.
+- He has Pro, about 1,340 credits left at last look. Real keys start with `msy_`.
+- Give him this command. It asks for the key so there's nothing to edit; he pastes the key and presses Enter:
+```powershell
+[Environment]::SetEnvironmentVariable('MESHY_API_KEY',(Read-Host 'Paste your Meshy API key'),'User')
+```
+- The key is made on https://www.meshy.ai/settings/api with **Create API Key**. That page is open in the browser pane (Ctrl+Shift+B).
+- **Verify straight away**, free and without printing the key. This prints the credit balance, or the HTTP status on failure:
+```powershell
+$k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-RestMethod 'https://api.meshy.ai/openapi/v1/balance' -Headers @{Authorization="Bearer $k"}).balance } catch { $_.Exception.Response.StatusCode }
+```
+- A process started before the key was saved can't see it in `$env:`. Read it from the User scope or HKCU\Environment, as `meshy_gen.py` already does.
+- **The Meshy plugin** (official, by Meshy) is enabled on his claude.ai account. Its tools only load in a new chat. At the start of the next chat, check whether `meshy_*` tools exist, for example a balance check. If they do, they may be simpler than `meshy_gen.py`. If they don't, `meshy_gen.py` with the API key works without them.
+
+**B. The 3 particle effects in UEFN's effects editor (Niagara).**
+- What: hand-built master effects (a burst, rising sparkles and an aura) that take colour and size settings, so most traits become recolours. About 40 minutes.
+- Niagara settings (how many particles, speed, how long they last, size and colour over time) **can't be set by script**. They need computer use on the **UEFN editor window only**.
+- The last attempt got access, then stopped: zaiyh was using his mouse ("mouse button held down"), and the turn was interrupted.
+- **Before starting:**
+  1. zaiyh must be at the PC; the pop-up only shows in the Claude app on the PC.
+  2. He clicks Allow.
+  3. He then keeps his hands off the mouse and keyboard for the whole run.
+- An alternative the build chat costed: Blender animated effect models, sprite-sheet fire and smoke, and fake particle clouds made of cards with scripted materials. That covers about 80-90% of the effects fully by script, at about 2 hours for the first round, then 10-20 minutes per effect. Bouncing sparks and map-wide rain still need Niagara.
+- **Pick one route, test one effect, then show zaiyh. Don't offer him both routes again without a test** (LESSONS.md).
+
+**C. A performance playtest** with about 30 monsters with effects on screen, before building the full effect set. zaiyh plays it; we read the logs.
+
+## 6. Next steps, in order
+1. **Start of the chat:**
+   - Check for Meshy tools.
+   - Send zaiyh one PushNotification with the at-PC list: A (key), B (Allow plus hands off), and whether he's seen Fungo and Wraplet.
+   - Give a clock-time ETA for each step.
+2. **When the key works:**
+   - `python meshy/meshy_gen.py refs/concepts/gloop_concept_2.png gloop` and `... stitchy_concept_3.png stitchy`.
+   - Note the real `consumed_credits` per task; the API's cost isn't confirmed yet, the website's was 35.
+   - The API model is `meshy-7.1`; the website used 7.5. Compare Gloop's quality with Grinbat's before doing more.
+3. **Run `blender.exe -b -P blender/meshy_to_game.py -- <raw.fbx> <raw_texture_prefix> <out_dir> <Name> [tris] [rot_deg] [slime|bear]`.**
+   - The slime and bear idles are untested.
+   - Check the previews.
+   - Import to UEFN and take a daylight picture next to Grinbat and the mannequin.
+   - Send it with a PushNotification.
+4. **Effects:** do B on zaiyh's yes. Fix the Secret edge glow strength. Pick Gold or Radiant. Give Lava a pattern.
+5. **Remaining Commons:** after Grinbat, Gloop and Stitchy, 2 more (Fungo and Wraplet if he likes them) make 5 Commons. Then about 5 per tier. Rare and up follow the "bigger idea" rule in RARITY-STUDY.md.
+6. **Don't start the engine build** until zaiyh says so: Verse grey boxes with 8 plots, belt, buy, earn, steal, lock and save (DESIGN.md build plan step 1). Before it, check that Verse persistence and the needed item devices are out of Beta or Experimental (DESIGN.md "Things to check").
+7. **Open design questions for zaiyh** (DESIGN.md): the final title ("MONSTER LAB: Steal the Jars", "STEAL A MONSTER JAR" or "JAR THIEVES"; names close to existing maps get shown less) and theme sign-off.
+
+## 7. Traps (already hit)
+- **UEFN crashed** (access violation) saving the StealTycoon folder right after validating a script-made copy of a stock Niagara template. Don't duplicate stock Niagara templates by script. Save single assets with `save_loaded_asset`.
+- **Reopening UEFN without clicks:** `ValkyrieProjectManager.open_project(get_project(path), True)`. Launching the exe with a project path opens an empty Untitled world.
+- **Textures must support streaming,** or validation fails: NeverStream off, mips not NoMipmaps, and StretchToPowerOfTwo for non-power-of-two sizes.
+- **Meshy website:**
+  - One click on Generate can register late. Clicking again made 2 tasks (70 credits). After any paid click, wait and check the task list.
+  - On Pro, the licence radio shows CC BY 4.0 again after a task is created. Paid plans own their models anyway.
+- **The Claude app window can never be controlled** by computer use, and `file_upload` is refused in these sessions. Get downloads from network requests (signed URLs) plus curl. Send images to Meshy as base64 data URIs through the API, not uploads.
+- **Built-in browser:** while a page-opened popup (Google sign-in, Apple Pay) is open, JS and navigation pause. Ask zaiyh to close it.
+- **A background watcher** that polls for something zaiyh must do wastes an hour if he's away. Instead, verify once when he says it's done.
