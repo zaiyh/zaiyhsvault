@@ -465,3 +465,18 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
   4. Game: seeds/bottles/hides get a z too (tuples gain a 3rd value) and the player landing stays on floor 1. Pickups and lockers on floor 2 need their z in RunStop.
   5. Tests: beast follows you upstairs, loses you when you go up the small stair, hears a bottle through the floor.
   Estimate: about 1 day of build + 1 playtest. Pick which map gets it first (Mansion fits best: bedrooms upstairs).
+### Night item 6: plans only, choices for zaiyh (nothing built)
+**Cloak item** (pick one):
+  A. Smoke cloak (Recommended): found like bottles, 1 per stop. 8 s where he can't see you (Visible = false for you) but still hears you; a hiss + grey particle puff gives you away if you're within 3 m. Code size: small (one more pickup kind, a CloakUntil time per runner checked in Decide).
+  B. Hide-anywhere sheet: you crouch and become a "covered furniture" prop for as long as you don't move; he sniffs it if he walks within 2 m.
+  C. Mirror: he loses you for 5 s and walks to a fake copy of you placed 10 m away.
+**Funny replayability** (pick one):
+  A. "Snack run" (Recommended): every run one random player is secretly "the snack", whom he smells from 2x further. Revealed at the end with a big SNACK banner. Friends blame each other; changes every run.
+  B. Silly mutators chosen by a lobby slot machine: tiny beast, huge beast, beast in a party hat that honks every step, everyone has squeaky shoes, bottles are rubber chickens.
+  C. Beast learns: he remembers the hiding place you used most last run and checks it first, with a taunt line on screen.
+**Shop** (Epic in-island transactions, checked tonight): items must be digital gameplay items (durable = buy once, consumable = used up), no outfits/emotes/standard cosmetics; prices 50 to 5,000 V-Bucks in steps of 50; names max 50 characters, descriptions 500; no resale/trading; creators get 100% of the V-Bucks value until 2027-01-31, then 50%. Read the In-Island Transactions Restrictions doc before building (Epic's own list of what can't be sold).
+  - Jump-scare-all (consumable, ~100 V-Bucks): a scream + flash on every other player's screen, 1 per run, not during the last 30 s. Fun, no advantage.
+  - Extra life (consumable, ~200): one revive when caught. Gives an advantage: consider limiting to Easy/Medium, or make it earnable too so the game isn't pay-to-win.
+  - Restart (consumable, ~100): restart the current stop for your whole team; needs a team vote so one buyer can't reset everyone.
+  - Decision needed: which to sell, prices, and whether each can also be earned in play. Building needs the island published with transactions turned on, so it waits for your OK (no publishing tonight).
+  Sources: fortnite.com/news/tools-for-in-island-transactions-now-available-to-fortnite-developers, dev.epicgames.com/documentation/fortnite/in-island-transactions-overview-in-fortnite
