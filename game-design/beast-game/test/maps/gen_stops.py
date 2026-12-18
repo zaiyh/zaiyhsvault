@@ -40,8 +40,14 @@ def nav(d):
                 dx,dy=p[0]-c[0],p[1]-c[1]
                 if abs(dx)/max(c[2],1)>abs(dy)/max(c[3],1): p[0]=c[0]+(1 if dx>=0 else -1)*(c[2]+180)
                 else: p[1]=c[1]+(1 if dy>=0 else -1)*(c[3]+180)
+    pf=os.path.join(H,"stops",d.get("_key","")+"_probe.json")   # world-probed fixes from beast_fix.py (nodes on objects, links through walls)
+    pr=json.load(open(pf)) if d.get("_key") and os.path.exists(pf) else {"move":{},"cut":[]}
+    for i,q in pr["move"].items(): P[int(i)]=list(q)
+    cut={tuple(c) for c in pr["cut"]}
     L=[[] for _ in P]
-    for a,b in E: L[a].append(b); L[b].append(a)
+    for a,b in E:
+        if (min(a,b),max(a,b)) in cut: continue
+        L[a].append(b); L[b].append(a)
     return P,L
 def merged(cov):
     """Wall pieces in a straight touching run become one box: fewer boxes for the beast's sight and route checks."""
@@ -72,7 +78,7 @@ rows=[]
 for k,title in ORDER:
     p=f"{H}/stops/{k}.json"
     if not os.path.exists(p): print("missing",k); continue
-    d=json.load(open(p)); cx,cy=d["cx"],d["cy"]; pt=lambda q:f"({cx+q[0]:.1f}, {-(cy+q[1]):.1f})"
+    d=json.load(open(p)); d["_key"]=k; cx,cy=d["cx"],d["cy"]; pt=lambda q:f"({cx+q[0]:.1f}, {-(cy+q[1]):.1f})"
     cov=merged([c for c in d["cover"] if c[4]>=170]); print(f"COVER {title:15s} {len([c for c in d['cover'] if c[4]>=170])} -> {len(cov)} boxes")
     hs=hides(d,KINDS[k]); m=measure(d,hs); NP,NL=nav(d); print(f"NAV {title:15s} nodes {len(NP)} isolated {sum(not l for l in NL)}"); print(f"HIDE {title:15s} spots {len(hs)} lockers {sum(h[4]==0 for h in hs)} tables {sum(h[4]==1 for h in hs)} map_within_8m {m[0]}% seed_to_hide_median {m[1]:.0f} m")
     rows.append(f'''    stop_data:

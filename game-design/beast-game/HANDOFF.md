@@ -442,3 +442,4 @@ zaiyh picked from HORROR-RESEARCH.md: heartbeat, slow reveal, greed choice, rand
 - Building turned off (IslandSettings AllowBuilding = None).
 
 - Round 2: train showroom (old test pieces in the ride row) deleted; ride tunnel 25 pieces; dirt ground under it; mantling/vaulting/hurdling off; ground_check.py found 0 floating props on 1076 map props.
+- Beast check vs real collision (beast_check2/beast_fix): 139 problems -> 1 (23 links through tall walls the beast could not see, 116 route points on/inside objects; nest node 21 still inside something). Fixes in stops/*_probe.json, read by gen_stops.nav.
