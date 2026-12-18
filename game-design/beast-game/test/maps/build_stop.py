@@ -255,13 +255,9 @@ def building():
         else: pts = []
         for i, j in pts:
             s.light(cx(i + .5), cy(j + .5), 560, COL.get(R.choice(I["lights"]), COL["warm"]), 2.0, 50, R.choice(("Constant", "Constant", "Flicker", "ShortCircuit"))); lit += 1
-    for kd, al, n, h, cover in I["furn"]:
-        ok = [a for a in al if pal(a)]; put = 0
-        for _ in range(n * 40):
-            if put >= n or not ok: break
-            r = R.choice(rooms); i, j = R.choice(cells[r]); side = R.randrange(4); u = R.uniform(-120, 120)
-            x, y = cx(i + .5) + (u if side < 2 else (-1 if side == 2 else 1) * 120), cy(j + .5) + (u if side >= 2 else (-1 if side == 0 else 1) * 120)
-            if free(x, y, 100) and fitted(kd, R.choice(ok), x, y, (0, 180, 90, 270)[side] + R.randint(-6, 6), h * R.uniform(.9, 1.1) if h else None, cover, 6): put += 1
+    from rooms import furnish                                                  # real-room layouts per room type (zaiyh 2026-12-17)
+    mess = [a for a in ("books", "boxes", "papers", "debris", "bucket", "candles", "trash", "crate", "lantern") if a in S["pal"] and pal(a)]
+    furnish(s, L, cells, kind, rooms, cx, cy, U, th, R, OCC, pal, mess)
     clut = [a for a in I.get("corridor", []) if pal(a)]; put = 0                # clutter along the corridor walls: cover, and corners to peer round
     cor = [c for r, cs in cells.items() if kind.get(r) == "corridor" for c in cs]
     for i, j in R.sample(cor, min(len(cor), 140)):
@@ -311,7 +307,7 @@ for _ in range(14 if TR else 0):                                        # tree c
     for j in range(R.randint(3, 6)):
         x, y = p[0] + R.uniform(-500, 500), p[1] + R.uniform(-500, 500)
         if free(x, y, 120) and fitted("Trees", R.choice(TR), x, y, R.choice((0, 90, 180, 270)), R.uniform(900, 1400), True): pass
-for kind, al, n, rect, h, *rest in S.get("scatter", []):
+for kind, al, n, rect, h, *rest in ([] if S.get("indoor") else S.get("scatter", [])):          # never street lamps inside the building
     n = n * 7; x0, y0, x1, y1 = RECT(*rect); x0, y0, x1, y1 = max(x0, AREA[0]), max(y0, AREA[1]), min(x1, AREA[2]), min(y1, AREA[3])
     put = 0
     for _ in range(n * 30):

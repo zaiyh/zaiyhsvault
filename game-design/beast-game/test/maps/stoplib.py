@@ -111,7 +111,8 @@ class Stop:
         sl = s.sightlines(); print("sightlines: median", sl[0], "m, longer than 25 m", sl[1], "%", flush=True)
         if sl[0] > 14: P.append(f"median sightline {sl[0]} m: too open, want under 14 m")
         if len(s.paths) > 80: P.append(f"{len(s.paths)} different pieces: too much memory, stay under 80")
-        if s.n > 1600: P.append(f"{s.n} pieces placed, stay under 1600")
+        kept = s.n - s.kinds.get("probe", 0)                                     # probes are removed above
+        if kept > 1600: P.append(f"{kept} pieces placed, stay under 1600")
         if s.floating: P.append(f"{len(s.floating)} pieces float: {s.floating[:6]}")
         json.dump({"name": s.name, "cx": s.cx, "cy": s.cy, "seeds": s.seeds, "bottles": s.bottles, "cover": s.cover, "houses": s.houses, "nav": s.nav, "pieces": s.n, "problems": P}, open(os.path.join(HERE, "stops", s.name + ".json"), "w"), indent=1)
         print(f"{s.name}: {s.n} pieces {s.kinds}; removed old {len(old)}; cover {len(s.cover)}; skipped {s.skipped[:8]}"); print("PROBLEMS:" if P else "ALL CHECKS PASS"); [print(" -", p) for p in P]; return P

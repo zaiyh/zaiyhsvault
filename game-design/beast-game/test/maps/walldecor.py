@@ -6,14 +6,12 @@ from ue import *
 from stoplib import Stop, ref
 K = sys.argv[1]; S = json.load(open(f"stops/spec/{K}.json")); CAL = json.load(open("walldecor_cal.json")); R = random.Random(7)
 # name part, bottom z, weight, scale, facing axis ("y" = mesh front is +Y, "x" = +X)
-SET = {"mansion": [("Mansion_Art_Painting_03", 130, 5, 2.2, "y"), ("OrnateFrame_D", 120, 5, 1.7, "y"), ("ArmSconce_A_Manor", 190, 4, 1.0, "y"),
-                   ("Manor_Curtains_B", 6, 2, .8, "y"), ("WildWest_Mirror", 110, 2, 1.8, "y"), ("CobWebs01", 470, 3, 1.0, "y")],
-       "hospital": [("Suburban_MedicineCabinet_01", 120, 3, 1.0, "y"), ("LightBeam_WallMountedExtinguisher", 80, 2, 1.0, "y"), ("Prison_Bathroom_Sink", 6, 2, 1.0, "y"),
-                    ("Apollo_AirDuct_Grate", 430, 2, .8, "y"), ("Wall_Pipes_04", 160, 2, .75, "y"), ("Tinfoil_ElectricalBox_04", 90, 2, 1.0, "y"),
-                    ("WarningSignHorizontal", 170, 3, 2.0, "y"), ("Lawn_Light_HotelInterior", 230, 3, 1.0, "y")],
-       "ward": [("Port_Wall_Chains_A", 170, 4, .45, "x"), ("NeonCity_Artemis_PPR_Window_A", 100, 2, .7, "y"), ("Prison_Bathroom_Sink", 6, 2, 1.0, "y"),
-                ("Apollo_AirDuct_Grate", 430, 2, .8, "y"), ("Wall_Pipes_04", 160, 2, .75, "y"), ("WarningSignVertical", 140, 3, 2.0, "y"),
-                ("Tinfoil_ElectricalBox_04", 90, 1, 1.0, "y"), ("CobWebs01", 470, 3, 1.0, "y"), ("Lawn_Light_HotelInterior", 230, 2, 1.0, "y")]}[S["indoor"]["theme"]]
+SET = {"mansion": [("Mansion_Art_Painting_03", 130, 5, 2.2, "y"), ("OrnateFrame_D", 120, 5, 1.7, "y"), ("ArmSconce_A_Manor", 190, 3, 1.0, "y"),
+                   ("WildWest_Mirror", 110, 1, 1.8, "y")],
+       "hospital": [("Suburban_MedicineCabinet_01", 120, 2, 1.0, "y"), ("LightBeam_WallMountedExtinguisher", 80, 1, 1.0, "y"),
+                    ("Apollo_AirDuct_Grate", 430, 2, .8, "y"), ("WarningSignHorizontal", 170, 2, 2.0, "y"), ("Lawn_Light_HotelInterior", 230, 3, 1.0, "y")],
+       "ward": [("NeonCity_Artemis_PPR_Window_A", 100, 3, .7, "y"), ("Apollo_AirDuct_Grate", 430, 2, .8, "y"), ("WarningSignVertical", 140, 2, 2.0, "y"),
+                ("Lawn_Light_HotelInterior", 230, 2, 1.0, "y"), ("Port_Wall_Chains_A", 170, 1, .45, "x")]}[S["indoor"]["theme"]]
 col, row = S["tile"]; s = Stop(K, col, row)
 for a in t(LEVEL, "FindActors", {"filter": {"name": f"{s.pre}"}})[0]:
     if "_Decor_" in a["label"]: t(LEVEL, "RemoveFromScene", {"actor": ref(a["actorPath"])})

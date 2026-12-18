@@ -1,0 +1,22 @@
+# name part -> exact library piece (picked from furn_search.txt). front = world direction the piece faces at yaw 0, filled by room_cal.py
+NAMES = {
+ "bed": "Plumpton_Comp_Apollo_Suburban_Bed_01_48b57e15", "nightstand": "CR_Legacy_Athena_Prop_Bedroom_Nightstand_02",
+ "wardrobe": "RRoost_Comp_BP_Furniture_OrnateWardrobe_A_C_91ed04ee", "dresser": "CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc",
+ "trunk": "CRP_TRV_Athena_Prop_BP_TRV_CAS_Chest_Wooden_bedroom_f9b49ee3", "sofa": "SecretF_Comp_BP_Furniture_OrnateSofa_B_C_5654d2c5",
+ "covered": "Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2", "armchair": "CR_Legacy_Mansion_Couch_Comfortable_02_edc3091d",
+ "coffee": "RRails_Comp_BP_Furniture_RusticCoffeeTable_A_A_23e9222f", "fireplace": "Squibbly_Comp_BP_GlacierHotel_FireplaceBase_A_C_dfa14ca8",
+ "bookshelf": "CRP_TRV_Athena_Prop_Mansion_Bookshelf_Tall_02", "dining": "Harrowville_Comp_BP_Furniture_OrnateDiningTableSet_A_6b8506b9",
+ "sideboard": "THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90", "piano": "Harrowville_Comp_BP_Furniture_GrandPiano_B_14f48972",
+ "desk": "AlleyT_Comp_BP_Furniture_RusticDesk_B_c2c6a47a", "chair": "CRP_Tilted_Apollo_Suburban_DiningChair_01",
+ "rug": "CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739", "clock": "Wolf_Comp_BP_Suburban_GrandfatherClock_A_3bd33dfd",
+ "floorlamp": "LavishL_Comp_BP_Lightsource_SuburbanLamp_B_f521c3d2",
+ "hbed": "CR_Legacy_Hospital_Bed", "iv": "CR_Legacy_Hospital_IVDrip", "monitor": "SStudio_Comp_BP_CrewCut_VitalSignsMonitor_A_539078b4",
+ "curtain": "CR_Legacy_Hospital_Curtain_S_03_4e2dbf49", "gurney": "CR_Legacy_Hospital_Gurney", "optable": "CR_Legacy_Hospital_OperatingTable",
+ "lobbychair": "CR_Legacy_Chair_Lobby02_21906f62", "bench": "CR_Legacy_HotelBench_02_f4774ade", "reception": "RWood_Comp_BP_Academy_ReceptionDesk_A_df98a469",
+ "vending": "Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e", "plant": "Fencing_Comp_BP_Outdoor_SmallPottedPlant_D_a7a773b3",
+ "odesk": "Latte_Comp_Apollo_Office_Desk_01_29f09ebf", "ochair": "CR_Legacy_Chair_Office02_3ee17110", "filecab": "CR_Legacy_Apollo_Agency_FileCabinet_01",
+ "shelves": "CR_Legacy_WarehouseShelves_03_07769b52",
+ "pbed": "CR_Legacy_BP_TRV_CAS_bed_Prison_b46a84d7", "toilet": "CR_Legacy_Athena_Prop_Bathroom_PrisonToilet", "mattress": "Harrowville_Comp_Shelters_Matress04_adaa1e5c",
+ "bunk": "CCamp_Comp_Apollo_SharkPrison_BunkBed_01_0b47599f", "cafbench": "CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01",
+ "foldtable": "HHamlet_Comp_Shelters_FoldingTable01_0b5c7a79", "sink": "CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2",
+}

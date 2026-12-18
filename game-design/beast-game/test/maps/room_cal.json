@@ -1,0 +1,330 @@
+{
+ "bed": {
+  "path": "/Plumpton_Comp/SetupAssets/Maps/PPIDs/PPID_Plumpton_Comp_Apollo_Suburban_Bed_01_48b57e15.PPID_Plumpton_Comp_Apollo_Suburban_Bed_01_48b57e15",
+  "size": [
+   194,
+   247,
+   151
+  ]
+ },
+ "nightstand": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Bedroom_Nightstand_02_7020e00e.PPID_CR_Legacy_Athena_Prop_Bedroom_Nightstand_02_7020e00e",
+  "size": [
+   98,
+   71,
+   86
+  ]
+ },
+ "wardrobe": {
+  "path": "/RRoost_Comp/SetupAssets/Maps/PPIDs/PPID_RRoost_Comp_BP_Furniture_OrnateWardrobe_A_C_91ed04ee.PPID_RRoost_Comp_BP_Furniture_OrnateWardrobe_A_C_91ed04ee",
+  "size": [
+   176,
+   89,
+   276
+  ]
+ },
+ "dresser": {
+  "path": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc.PPID_CCamp_Comp_Athena_Prop_Bedroom_HopeChest_03_2a4b2afc",
+  "size": [
+   104,
+   75,
+   76
+  ]
+ },
+ "trunk": {
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_BP_TRV_CAS_Chest_Wooden_bedroom_f9b49ee3.PPID_CRP_TRV_Athena_Prop_BP_TRV_CAS_Chest_Wooden_bedroom_f9b49ee3",
+  "size": [
+   143,
+   85,
+   72
+  ]
+ },
+ "sofa": {
+  "path": "/SecretF_Comp/SetupAssets/Maps/PPIDs/PPID_SecretF_Comp_BP_Furniture_OrnateSofa_B_C_5654d2c5.PPID_SecretF_Comp_BP_Furniture_OrnateSofa_B_C_5654d2c5",
+  "size": [
+   293,
+   97,
+   131
+  ]
+ },
+ "covered": {
+  "path": "/Wolf_Comp/SetupAssets/Maps/PPIDs/PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2.PPID_Wolf_Comp_BP_Commerce_CoveredProp_A_F_db44b8a2",
+  "size": [
+   295,
+   129,
+   96
+  ]
+ },
+ "armchair": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Mansion_Couch_Comfortable_02_edc3091d.PPID_CR_Legacy_Mansion_Couch_Comfortable_02_edc3091d",
+  "size": [
+   153,
+   115,
+   125
+  ]
+ },
+ "coffee": {
+  "path": "/RRails_Comp/SetupAssets/Maps/PPIDs/PPID_RRails_Comp_BP_Furniture_RusticCoffeeTable_A_A_23e9222f.PPID_RRails_Comp_BP_Furniture_RusticCoffeeTable_A_A_23e9222f",
+  "size": [
+   143,
+   86,
+   44
+  ]
+ },
+ "fireplace": {
+  "path": "/Squibbly_Comp/SetupAssets/Maps/PPIDs/PPID_Squibbly_Comp_BP_GlacierHotel_FireplaceBase_A_C_dfa14ca8.PPID_Squibbly_Comp_BP_GlacierHotel_FireplaceBase_A_C_dfa14ca8",
+  "size": [
+   336,
+   202,
+   278
+  ]
+ },
+ "bookshelf": {
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_Mansion_Bookshelf_Tall_02.PPID_CRP_TRV_Athena_Prop_Mansion_Bookshelf_Tall_02",
+  "size": [
+   240,
+   63,
+   366
+  ]
+ },
+ "dining": {
+  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_BP_Furniture_OrnateDiningTableSet_A_6b8506b9.PPID_Harrowville_Comp_BP_Furniture_OrnateDiningTableSet_A_6b8506b9",
+  "size": [
+   407,
+   211,
+   123
+  ]
+ },
+ "sideboard": {
+  "path": "/THills_Comp/SetupAssets/Maps/PPIDs/PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90.PPID_THills_Comp_BP_Furniture_OrnateServer_A_C_1d7b9f90",
+  "size": [
+   209,
+   92,
+   95
+  ]
+ },
+ "piano": {
+  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_BP_Furniture_GrandPiano_B_14f48972.PPID_Harrowville_Comp_BP_Furniture_GrandPiano_B_14f48972",
+  "size": [
+   230,
+   252,
+   260
+  ]
+ },
+ "desk": {
+  "path": "/AlleyT_Comp/SetupAssets/Maps/PPIDs/PPID_AlleyT_Comp_BP_Furniture_RusticDesk_B_c2c6a47a.PPID_AlleyT_Comp_BP_Furniture_RusticDesk_B_c2c6a47a",
+  "size": [
+   193,
+   101,
+   87
+  ]
+ },
+ "chair": {
+  "path": "/CRP_Tilted/SetupAssets/Maps/PPIDs/PPID_CRP_Tilted_Apollo_Suburban_DiningChair_01.PPID_CRP_Tilted_Apollo_Suburban_DiningChair_01",
+  "size": [
+   53,
+   61,
+   119
+  ]
+ },
+ "rug": {
+  "path": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739.PPID_CRP_TRV_BP_TRV_CAS_GothicD_CarpetFloor_01_6be72739",
+  "size": [
+   512,
+   512,
+   37
+  ]
+ },
+ "clock": {
+  "path": "/Wolf_Comp/SetupAssets/Maps/PPIDs/PPID_Wolf_Comp_BP_Suburban_GrandfatherClock_A_3bd33dfd.PPID_Wolf_Comp_BP_Suburban_GrandfatherClock_A_3bd33dfd",
+  "size": [
+   69,
+   53,
+   240
+  ]
+ },
+ "floorlamp": {
+  "path": "/LavishL_Comp/SetupAssets/Maps/PPIDs/PPID_LavishL_Comp_BP_Lightsource_SuburbanLamp_B_f521c3d2.PPID_LavishL_Comp_BP_Lightsource_SuburbanLamp_B_f521c3d2",
+  "size": [
+   256,
+   256,
+   264
+  ]
+ },
+ "hbed": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Bed.PPID_CR_Legacy_Hospital_Bed",
+  "size": [
+   240,
+   108,
+   111
+  ]
+ },
+ "iv": {
+  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Hospital_IVDrip_b13c5cb1.PPID_CR_Legacy_Hospital_IVDrip_b13c5cb1",
+  "size": [
+   96,
+   96,
+   230
+  ]
+ },
+ "monitor": {
+  "path": "/SStudio_Comp/SetupAssets/Maps/PPIDs/PPID_SStudio_Comp_BP_CrewCut_VitalSignsMonitor_A_539078b4.PPID_SStudio_Comp_BP_CrewCut_VitalSignsMonitor_A_539078b4",
+  "size": [
+   51,
+   40,
+   137
+  ]
+ },
+ "curtain": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Curtain_S_03_4e2dbf49.PPID_CR_Legacy_Hospital_Curtain_S_03_4e2dbf49",
+  "size": [
+   9,
+   258,
+   368
+  ]
+ },
+ "gurney": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_Gurney.PPID_CR_Legacy_Hospital_Gurney",
+  "size": [
+   251,
+   113,
+   111
+  ]
+ },
+ "optable": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Hospital_OperatingTable.PPID_CR_Legacy_Hospital_OperatingTable",
+  "size": [
+   243,
+   131,
+   108
+  ]
+ },
+ "lobbychair": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Chair_Lobby02_21906f62.PPID_CR_Legacy_Chair_Lobby02_21906f62",
+  "size": [
+   114,
+   77,
+   101
+  ]
+ },
+ "bench": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_HotelBench_02_f4774ade.PPID_CR_Legacy_HotelBench_02_f4774ade",
+  "size": [
+   221,
+   71,
+   63
+  ]
+ },
+ "reception": {
+  "path": "/RWood_Comp/SetupAssets/Maps/PPIDs/PPID_RWood_Comp_BP_Academy_ReceptionDesk_A_df98a469.PPID_RWood_Comp_BP_Academy_ReceptionDesk_A_df98a469",
+  "size": [
+   461,
+   212,
+   98
+  ]
+ },
+ "vending": {
+  "path": "/Harbor_Comp/SetupAssets/Maps/PPIDs/PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e.PPID_Harbor_Comp_BP_Commerce_VendingMachine_A_704c383e",
+  "size": [
+   209,
+   79,
+   212
+  ]
+ },
+ "plant": {
+  "path": "/Fencing_Comp/SetupAssets/Maps/PPIDs/PPID_Fencing_Comp_BP_Outdoor_SmallPottedPlant_D_a7a773b3.PPID_Fencing_Comp_BP_Outdoor_SmallPottedPlant_D_a7a773b3",
+  "size": [
+   57,
+   55,
+   78
+  ]
+ },
+ "odesk": {
+  "path": "/Latte_Comp/SetupAssets/Maps/PPIDs/PPID_Latte_Comp_Apollo_Office_Desk_01_29f09ebf.PPID_Latte_Comp_Apollo_Office_Desk_01_29f09ebf",
+  "size": [
+   232,
+   146,
+   138
+  ]
+ },
+ "ochair": {
+  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Chair_Office02_3ee17110.PPID_CR_Legacy_Chair_Office02_3ee17110",
+  "size": [
+   97,
+   83,
+   127
+  ]
+ },
+ "filecab": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Agency_FileCabinet_01.PPID_CR_Legacy_Apollo_Agency_FileCabinet_01",
+  "size": [
+   59,
+   70,
+   145
+  ]
+ },
+ "shelves": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_WarehouseShelves_03_07769b52.PPID_CR_Legacy_WarehouseShelves_03_07769b52",
+  "size": [
+   177,
+   80,
+   285
+  ]
+ },
+ "pbed": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_BP_TRV_CAS_bed_Prison_b46a84d7.PPID_CR_Legacy_BP_TRV_CAS_bed_Prison_b46a84d7",
+  "size": [
+   241,
+   140,
+   146
+  ]
+ },
+ "toilet": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Bathroom_PrisonToilet_9d3eea6f.PPID_CR_Legacy_Athena_Prop_Bathroom_PrisonToilet_9d3eea6f",
+  "size": [
+   87,
+   117,
+   94
+  ]
+ },
+ "mattress": {
+  "path": "/Harrowville_Comp/SetupAssets/Maps/PPIDs/PPID_Harrowville_Comp_Shelters_Matress04_adaa1e5c.PPID_Harrowville_Comp_Shelters_Matress04_adaa1e5c",
+  "size": [
+   181,
+   138,
+   102
+  ]
+ },
+ "bunk": {
+  "path": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Apollo_SharkPrison_BunkBed_01_0b47599f.PPID_CCamp_Comp_Apollo_SharkPrison_BunkBed_01_0b47599f",
+  "size": [
+   117,
+   229,
+   182
+  ]
+ },
+ "cafbench": {
+  "path": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01.PPID_CR_Legacy_Athena_Prop_ElementarySchool_CafeteriaBench_01",
+  "size": [
+   287,
+   189,
+   98
+  ]
+ },
+ "foldtable": {
+  "path": "/HHamlet_Comp/SetupAssets/Maps/PPIDs/PPID_HHamlet_Comp_Shelters_FoldingTable01_0b5c7a79.PPID_HHamlet_Comp_Shelters_FoldingTable01_0b5c7a79",
+  "size": [
+   261,
+   101,
+   94
+  ]
+ },
+ "sink": {
+  "path": "/CR_Legacy/Creative/Maps/Prefabs/Props/PPIDs/PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2.PPID_CR_Legacy_Athena_Prop_Prison_Bathroom_Sink_6609d5c2",
+  "size": [
+   50,
+   55,
+   54
+  ]
+ }
+}
