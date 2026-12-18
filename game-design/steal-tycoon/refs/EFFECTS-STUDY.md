@@ -1,0 +1,98 @@
+# Effects study: Steal a Brainrot (Roblox) and Steal the Brainrot (Fortnite), 2026-12-18
+**How:** pictures and video frames only, no transcripts.
+- Wiki pictures: every mutation and every trait on the same monster.
+- Gameplay frames: the videos played in the browser and seeked to set times, with the frames drawn into grids.
+  - Fortnite: Hexsona ×2 (JFAq3tbAt5A, lNXhd5lbAig).
+  - Roblox: ufkHgcjM5Vw, 64i82Ol_S0Q.
+
+The frames are in `fx/`. They are for study only and are never copied.
+
+## What they do, in 6 layers
+1. **Mutation = a whole-body material swap** (`fx/stb_mutations_wiki.jpg`):
+   - Plain colour swaps: Gold, Diamond, Rainbow, Bloodrot, Candy, Lava, Galaxy.
+   - The higher ones add a **pattern**:
+     - Radioactive: hazard stripes
+     - Cursed: black cracks
+     - Divine: glowing symbols
+     - Hacker: binary code
+     - Eclipse: dark body with glowing gold spots and an orb
+     - Phantom: black body with cyan edges
+     - Crystal: see-through
+   - In-game, mutated monsters also glow neon along their feet or edges and sit on a glowing disc of their colour. Example: Galaxy is a dark purple body with pink neon feet (`fx/rb_sab_galaxy_closeup_sky_trails.jpg`).
+2. **Trait = one small effect or prop added on top** (`fx/stb_traits_wiki.jpg`). The trait icon also floats above the name label.
+   - Particle traits: Fire burst, Lightning sparks, Disco white flash, Bubblegum pink bubbles, Galactic purple swirl, Explosive fireball, Paint splats on the floor, Sleepy floating Z's, Rose petals.
+   - Prop traits: Halo, witch hat, sunglasses, UFO with a green beam, bees, a burger or skeleton pet floating nearby.
+   - So half the "effects" are just small floating props.
+3. **The label stack over each monster:**
+   1. mutation name in its colour
+   2. trait icons
+   3. name
+   4. rarity in its colour
+   5. $/s
+   6. price
+4. **Spawn moments for rare monsters:**
+   - Golden light beams strike the belt from the sky.
+   - Rainbow sparkle bursts.
+   - In Fortnite, a Secret spawn sets off a giant cyan crystal eruption around it and a white flash. Every admin spawn is announced in big yellow text ("Admin: Secret ... SPAWNED").
+5. **World and event effects (screen-wide):**
+   - The whole screen goes grey, purple or white for events.
+   - Lightning strikes.
+   - Lasers sweep the sky.
+   - Rainbow-trail cats and shooting stars fly across the sky.
+   - Glowing orbs float along the belt.
+   - Bases get neon outline skins.
+6. **The style rule:** every effect is **big, bright, saturated, chunky and short**. A burst is 2-3× the monster's size, with heavy glow. Nothing is subtle. That's why they still read on a bright daytime map, and why Fortnite's subtle stock effects disappeared in our test.
+
+## Our version for MONSTER LAB: original, lab-themed, same layers
+**Mutations** (material + pattern + edge glow, plus at most one small particle). Done so far: Gold, Crystal, Shadow.
+
+| Ours | Look | Pattern / particle |
+|---|---|---|
+| Toxic | acid green | hazard stripes + rising green bubbles |
+| Molten | black crust | glowing orange cracks + ember sparks |
+| Cosmic | deep blue | scrolling star field + twinkles |
+| Prism | hue scrolls across the body | small rainbow sparkles |
+| Frozen | icy blue | frost edge + falling snow bits |
+| Ghost | see-through pale | wisps trailing upward |
+| Glitch | pixel blocks | scanlines + jittering pixel cubes |
+
+**Traits** (one each, lab-themed, our own):
+- Sparking: electric arcs jump around the body
+- Bubbling: beaker bubbles rise and pop
+- Spores: glowing motes drift
+- Dripping: slime drips fall and splat
+- Smoking: puffs from the head
+- Burning: flame jets
+- Orbiting eyeballs: 3 small eyes circle the monster
+- Stitched halo: a ring of stitches floats above
+- Jar pet: a tiny jar with a creature inside floats beside it
+- Zzz: sleepy
+- Lab goggles prop
+
+**Tier presence**, always on:
+- Ground disc in the tier colour, already working (`M_FX_Ring`).
+- Edge glow on the monster's own material from Rare up.
+- A constant sparkle from Legendary up.
+- An aura from Mythic up.
+
+**Spawn moments:**
+
+| Tier | Spawn effect |
+|---|---|
+| Epic | a puff |
+| Legendary | a gold beam from the sky + sparkles |
+| Mythic | a lightning strike + shockwave ring |
+| Secret | the sky tints green, a slime geyser erupts, a banner shows its name and the announcer calls it out |
+
+**Events:**
+- Blood Moon: red tint
+- Toxic Rain: green tint and falling drops
+- Bats cross the sky
+- Jar meteor shower
+
+## How to build them
+- Particles need the **Niagara editor**, built by hand through UEFN's window (screen control, never the Fortnite client). Python can't set a module's colour or spawn rate.
+- Build **2-3 master effects with parameters for colour and size**: burst, rising motes and aura. Then most variants become a colour change, not a new effect.
+- Materials (mutation patterns, ground discs, edge glow) are fully scripted from Python, as already done.
+- Check every effect in daylight next to a monster, using a viewport `HighResShot`. The render tool shows no particles.
+- Cost check: one playtest by zaiyh with about 30 monsters carrying effects on screen, before building them all.
