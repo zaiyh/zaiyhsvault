@@ -1,0 +1,3 @@
+# raw Meshy downloads are too big for git; the shrunk game models are committed instead
+*
+!.gitignore
