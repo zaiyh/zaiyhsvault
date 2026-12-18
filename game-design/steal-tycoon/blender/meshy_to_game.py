@@ -1,6 +1,6 @@
 """Meshy high-poly -> Fortnite game model: decimate, fresh UVs, bake colour + normal from the high-poly,
 bat rig with a 48-frame bob/flap idle, FBX export, preview renders.
-blender.exe -b -P meshy_to_game.py -- <raw.fbx> <raw_texture_prefix> <out_dir> <Name> [tris] [rot_deg]"""
+blender.exe -b -P meshy_to_game.py -- <raw.fbx> <raw_texture_prefix> <out_dir> <Name> [tris] [rot_deg] [bat|slime|bear]"""
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Quaternion
 
@@ -8,6 +8,7 @@ a = sys.argv[sys.argv.index('--') + 1:]
 RAW, TEX, OUT, NAME = a[:4]
 TRIS = int(a[4]) if len(a) > 4 else 12000
 ROT = math.radians(float(a[5])) if len(a) > 5 else 0.0
+KIND = a[6] if len(a) > 6 else 'bat'
 H = 2.3  # model height in Blender units (same size class as the Blender-built Grinbat)
 RES = 2048
 os.makedirs(OUT, exist_ok=True)
@@ -144,7 +145,7 @@ bpy.ops.object.mode_set(mode='EDIT')
 eb = arm.data.edit_bones
 b = eb[0]
 b.name, b.head, b.tail = 'body', (0, 0, 0.05 * H), (0, 0, 0.6 * H)
-for sx, n in ((1, 'wing_R'), (-1, 'wing_L')):
+for sx, n in (((1, 'wing_R'), (-1, 'wing_L')) if KIND == 'bat' else ()):
     w = eb.new(n)
     w.head, w.tail, w.parent = (sx * W0, 0, zr), (sx * 0.4 * H, 0, zr + 0.05 * H), b
 bpy.ops.object.mode_set(mode='OBJECT')
@@ -153,7 +154,7 @@ gR = lo.vertex_groups.new(name='wing_R')
 gL = lo.vertex_groups.new(name='wing_L')
 for v in me.vertices:
     t = min(1.0, max(0.0, (abs(v.co.x) - W0) / (W1 - W0)))
-    t = t * t * (3 - 2 * t) * (Z0 < v.co.z < Z1)
+    t = t * t * (3 - 2 * t) * (Z0 < v.co.z < Z1) * (KIND == 'bat')
     gb.add([v.index], 1 - t, 'REPLACE')
     if t > 0:
         (gR if v.co.x > 0 else gL).add([v.index], t, 'REPLACE')
@@ -170,6 +171,14 @@ pb = arm.pose.bones
 for p in pb:
     p.rotation_mode = 'QUATERNION'
 for f, sn in zip((1, 13, 25, 37, 49), (0, 1, 0, -1, 0)):
+    if KIND == 'slime':  # squish breathe
+        pb['body'].scale = (1 + 0.05 * sn, 1 - 0.07 * sn, 1 + 0.05 * sn)
+        pb['body'].keyframe_insert('scale', frame=f)
+        continue
+    if KIND == 'bear':  # creepy slow side sway
+        pb['body'].rotation_quaternion = wq('body', Quaternion((0, 1, 0), 0.08 * sn))
+        pb['body'].keyframe_insert('rotation_quaternion', frame=f)
+        continue
     pb['body'].location = (0, 0.05 * H * sn, 0)
     pb['body'].keyframe_insert('location', frame=f)
     for sx, n in ((1, 'wing_R'), (-1, 'wing_L')):

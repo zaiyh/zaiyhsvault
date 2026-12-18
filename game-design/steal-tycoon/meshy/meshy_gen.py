@@ -1,0 +1,53 @@
+"""Concept image -> Meshy Image-to-3D (API) -> raw FBX + PBR textures in meshy/raw/<name>/.
+python meshy_gen.py <concept.png> <name>
+Key: MESHY_API_KEY (User env var). Never printed or written anywhere."""
+import base64, json, os, sys, time, urllib.request
+
+API = 'https://api.meshy.ai/openapi/v1/image-to-3d'
+
+
+def key():
+    k = os.environ.get('MESHY_API_KEY')
+    if not k and os.name == 'nt':
+        import winreg  # set after this process started: read the User env var straight from the registry
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as h:
+                k = winreg.QueryValueEx(h, 'MESHY_API_KEY')[0]
+        except OSError:
+            pass
+    if not k:
+        sys.exit('MESHY_API_KEY not set')
+    return k
+
+
+def call(url, body=None):
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+                                 headers={'Authorization': 'Bearer ' + key(), 'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+
+img, name = sys.argv[1], sys.argv[2]
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raw', name)
+os.makedirs(out, exist_ok=True)
+uri = 'data:image/png;base64,' + base64.b64encode(open(img, 'rb').read()).decode()
+tid = call(API, {'image_url': uri, 'ai_model': 'meshy-7.1', 'geometry_resolution': '2k', 'should_texture': True,
+                 'enable_pbr': True, 'texture_resolution': '2k', 'target_formats': ['fbx'], 'should_remesh': False,
+                 'multi_view_thumbnails': True})['result']
+print('TASK', name, tid, flush=True)
+while True:
+    t = call(API + '/' + tid)
+    print('STATUS', t['status'], t.get('progress'), 'credits', t.get('consumed_credits'), flush=True)
+    if t['status'] in ('SUCCEEDED', 'FAILED', 'CANCELED'):
+        break
+    time.sleep(20)
+if t['status'] != 'SUCCEEDED':
+    sys.exit('FAILED ' + json.dumps(t.get('task_error')))
+files = {name + '.fbx': t['model_urls']['fbx']}
+for k, u in t['texture_urls'][0].items():
+    files[name + ('.png' if k == 'base_color' else '_' + k + '.png')] = u
+for k, u in (t.get('thumbnail_urls') or {}).items():
+    files['thumb_' + k + '.png'] = u
+for f, u in files.items():
+    urllib.request.urlretrieve(u, os.path.join(out, f))
+print('DONE', name, out, sorted(files))
