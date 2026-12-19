@@ -304,3 +304,16 @@ the bar; these are the Studio moves that serve it.
   library/sets/living_room as `lamp()`.
 - Ambient sound loops (room tone, rain, forest) are part of the atmosphere: list them for the mix.
 - Studio quality: Edit Quality Level was Automatic (drops shadows when busy); studio_rec now pins Level 21 per recording.
+
+## Found 2026-12-19 (Eyes Down look gate)
+- screen_capture's Edit view runs at automatic quality: Marble floors showed blue "pool water" and far SurfaceGui signs
+  showed blank, while studio_rec (EditQualityLevel 21) recorded grey marble and readable signs. Judge looks on recorder
+  frames only.
+- Portrait frames (camera rolled 90) are only ~23 deg wide at a 40 deg story fov: a face-to-face two-shot needs ~18 studs
+  of distance, else both people fall off the edges. Over-the-shoulder: lens 2 studs behind and 1 to the side of the
+  near shoulder, aimed at the far face.
+- Future-lighting sun shadows are soft: a 0.3-stud window bar throws a blurry band, not a crisp line. A shadow clue needs
+  bare surface under it (props on a desk hid it) and ambient low enough (96 read, 136 washed it out).
+- A face TextureID set right before a capture can render blank in the first frame: PreloadAsync the ids first.
+- A Mixamo clip with root turns (nervously_look_around) can face a rig away from its lookAt: check stills of who faces whom.
+- studio_rec skips frames already on disk; re-record with --force.
