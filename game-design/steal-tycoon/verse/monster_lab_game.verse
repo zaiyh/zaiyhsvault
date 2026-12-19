@@ -819,7 +819,7 @@ monster_lab_game := class(creative_device):
             set W.RebText = MakeMsg("REBIRTHS {Rb}")
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
-                    SetRow(W, I, true, (if (Q = P) then true else false), "#{I + 1}  LAB {QL + 1}   ${Short(QC)}")
+                    SetRow(W, I, true, (if (Q = P) then true else false), "#{I + 1} LAB {QL + 1} ${Short(QC)}")
                 else:
                     SetRow(W, I, false, false, "")
 
