@@ -117,7 +117,7 @@ monster_lab_game := class(creative_device):
     @editable Spawners:[]player_spawner_device = array{}  # first 8 = in front of each lab (index = lab), rest = hub
     @editable Granters:[]item_granter_device = array{}    # weapon tier 1..4
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
-    @editable TierPrices:[]float = array{500.0, 5000.0, 50000.0}
+    @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
     @editable BeltButtons:[]button_device = array{}
     @editable BeltJars:[]creative_prop = array{}
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
