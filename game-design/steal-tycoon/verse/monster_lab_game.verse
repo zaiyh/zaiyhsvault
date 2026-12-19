@@ -13,6 +13,7 @@ using { /Verse.org/Colors }
 using { /Verse.org/Assets }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
+using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
 
 MakeMsg<localizes>(S:string):message = "{S}"
 
@@ -105,47 +106,6 @@ hit_handler := class:
     OnDamaged(R:damage_result):void = Game.OnHit(Who, R)
     OnEliminated(R:elimination_result):void = Game.DropCarry(Who)
 
-# One player's on-screen widgets (built in MakeHud, refreshed every second).
-hud := class:
-    Cash:text_block
-    Rate:text_block
-    Pad:text_block
-    DoorBg:color_block
-    Door:text_block
-    Tier:text_block
-    Reb:text_block
-    Notice:text_block
-    Rows:[]text_block
-    RowBgs:[]color_block
-    RowBoxes:[]widget
-
-# Kid-friendly palette
-Gold:color = MakeColorFromHex("FFC83D")
-Silver:color = MakeColorFromHex("C9D6E3")
-Bronze:color = MakeColorFromHex("E08A4F")
-Grape:color = MakeColorFromHex("5B2A9E")
-Lime:color = MakeColorFromHex("7CFF4F")
-Sky:color = MakeColorFromHex("4FD8FF")
-Hot:color = MakeColorFromHex("FF4F6E")
-Mint:color = MakeColorFromHex("2ECC71")
-Ink:color = MakeColorFromHex("1B1035")
-
-Txt(C:color, Size:float):text_block = text_block{DefaultTextColor := C, DefaultTextSize := Size}
-
-# Coloured rounded-looking chip: a colour block behind padded text.
-Chip(Bg:color_block, T:widget, Pad:float):overlay =
-    overlay:
-        Slots := array:
-            overlay_slot{Widget := Bg, HorizontalAlignment := horizontal_alignment.Fill, VerticalAlignment := vertical_alignment.Fill}
-            overlay_slot{Widget := T, HorizontalAlignment := horizontal_alignment.Center, VerticalAlignment := vertical_alignment.Center, Padding := margin{Left := Pad, Right := Pad, Top := Pad * 0.5, Bottom := Pad * 0.5}}
-
-RankColor(R:int):color =
-    case (R):
-        0 => Gold
-        1 => Silver
-        2 => Bronze
-        _ => Grape
-
 upgrade_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.UpgradePressed(A)
@@ -204,7 +164,8 @@ monster_lab_game := class(creative_device):
     var Cash:[player]float = map{}
     var Rebirths:[player]int = map{}
     var Carrying:[agent]carry = map{}
-    var Huds:[player]hud = map{}
+    var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
+    var MenuOpen:[player]logic = map{}
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
     var Stunned:[agent]logic = map{}
@@ -433,7 +394,7 @@ monster_lab_game := class(creative_device):
     UpgradePressed(A:agent):void =
         if (P := player[A], Have := Tiers[P]):
             if (Have >= Granters.Length) then Notify(P, "Your weapon is maxed out!")
-            else BuyTier(A, Have + 1)
+            else ShowUpgrade(P)
 
     # The station at your lab shows your next tier and its price.
     RefreshUpgrade(P:player):void =
@@ -802,70 +763,101 @@ monster_lab_game := class(creative_device):
             creative_hud_identifier_build_menu{}, creative_hud_identifier_pickup_stream{},
             creative_hud_identifier_hud_info{}, creative_hud_identifier_map_prompts{}})
 
+    # The HUD is a HypeHUD Widget Blueprint (design "MonsterLabHUD"); Verse only sets its fields.
     MakeHud(P:player):void =
-        CashT := Txt(Lime, 54.0)
-        RateT := Txt(Gold, 30.0)
-        PadT := Txt(Sky, 30.0)
-        DoorBg := color_block{DefaultColor := Mint, DefaultOpacity := 0.95}
-        DoorT := Txt(NamedColors.White, 26.0)
-        TierT := Txt(NamedColors.White, 26.0)
-        RebT := Txt(NamedColors.White, 26.0)
-        NoticeT := Txt(Gold, 44.0)
-        Rows := for (I := 0..7) do Txt(Ink, 24.0)
-        RowBgs := for (I := 0..7) do color_block{DefaultColor := RankColor(I), DefaultOpacity := 0.92}
-        RowBoxes:[]widget = for (I := 0..7, T := Rows[I], Bg := RowBgs[I]) do Chip(Bg, T, 12.0)
-        Money := stack_box:
-            Orientation := orientation.Horizontal
-            Slots := array:
-                stack_box_slot{Widget := CashT, VerticalAlignment := vertical_alignment.Center, Padding := margin{Right := 36.0}}
-                stack_box_slot{Widget := RateT, VerticalAlignment := vertical_alignment.Center, Padding := margin{Right := 36.0}}
-                stack_box_slot{Widget := PadT, VerticalAlignment := vertical_alignment.Center}
-        Bottom := Chip(color_block{DefaultColor := Ink, DefaultOpacity := 0.85}, Money, 28.0)
-        Top := stack_box:
-            Orientation := orientation.Horizontal
-            Slots := array:
-                stack_box_slot{Widget := Chip(DoorBg, DoorT, 20.0), Padding := margin{Right := 14.0}}
-                stack_box_slot{Widget := Chip(color_block{DefaultColor := MakeColorFromHex("FF8A1F"), DefaultOpacity := 0.95}, TierT, 20.0), Padding := margin{Right := 14.0}}
-                stack_box_slot{Widget := Chip(color_block{DefaultColor := MakeColorFromHex("B04FFF"), DefaultOpacity := 0.95}, RebT, 20.0)}
-        BoardTitle := Txt(NamedColors.White, 30.0)
-        BoardTitle.SetText(MakeMsg("TOP LABS"))
-        Board := stack_box:
-            Orientation := orientation.Vertical
-            Slots := array:
-                stack_box_slot{Widget := Chip(color_block{DefaultColor := Hot, DefaultOpacity := 0.95}, BoardTitle, 14.0), HorizontalAlignment := horizontal_alignment.Fill, Padding := margin{Bottom := 6.0}}
-        for (Box : RowBoxes) do Board.AddWidget(stack_box_slot{Widget := Box, HorizontalAlignment := horizontal_alignment.Fill, Padding := margin{Bottom := 4.0}})
-        Ui := canvas:
-            Slots := array:
-                canvas_slot{Widget := Top, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.0}, Maximum := vector2{X := 0.5, Y := 0.0}}, Offsets := margin{Top := 24.0}, Alignment := vector2{X := 0.5, Y := 0.0}, SizeToContent := true}
-                canvas_slot{Widget := NoticeT, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.22}, Maximum := vector2{X := 0.5, Y := 0.22}}, Alignment := vector2{X := 0.5, Y := 0.5}, SizeToContent := true}
-                canvas_slot{Widget := Bottom, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 1.0}, Maximum := vector2{X := 0.5, Y := 1.0}}, Offsets := margin{Top := -150.0}, Alignment := vector2{X := 0.5, Y := 1.0}, SizeToContent := true}
-                canvas_slot{Widget := Board, Anchors := anchors{Minimum := vector2{X := 1.0, Y := 0.2}, Maximum := vector2{X := 1.0, Y := 0.2}}, Offsets := margin{Left := -24.0}, Alignment := vector2{X := 1.0, Y := 0.0}, SizeToContent := true}
+        W := WBP_MonsterLabHUD{}
+        set W.NoticeOn = false
+        set W.UpgradeOn = false
+        for (I := 0..7) do SetRow(W, I, false, false, "")
         if (PUI := GetPlayerUI[P]):
-            PUI.AddWidget(Ui)
-            if (set Huds[P] = hud{Cash := CashT, Rate := RateT, Pad := PadT, DoorBg := DoorBg, Door := DoorT, Tier := TierT, Reb := RebT, Notice := NoticeT, Rows := Rows, RowBgs := RowBgs, RowBoxes := RowBoxes}) {}
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
+            if (set Huds[P] = W) {}
+            spawn{ MenuLoop(P, W) }
+
+    # Upgrade popup: BUY buys the next tier, EXIT closes. Re-adding the widget switches mouse input on/off.
+    MenuLoop(P:player, W:WBP_MonsterLabHUD)<suspends>:void =
+        loop:
+            race:
+                block:
+                    W.BuyBtnClick.Await()
+                    BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
+                    ShowUpgrade(P)
+                block:
+                    W.ExitBtnClick.Await()
+                    CloseUpgrade(P)
+
+    ShowUpgrade(P:player):void =
+        if (W := Huds[P], Have := Tiers[P]):
+            if (Price := TierPrices[Have - 1], Have < Granters.Length):
+                set W.UpTierText = MakeMsg("TIER {Have + 1}")
+                set W.UpPriceText = MakeMsg("${Short(Price)}")
+                set W.UpgradeOn = true
+                if (not MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = true):
+                    PUI.RemoveWidget(W)
+                    PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            else:
+                CloseUpgrade(P)
+                Notify(P, "Your weapon is maxed out!")
+
+    CloseUpgrade(P:player):void =
+        if (W := Huds[P]):
+            set W.UpgradeOn = false
+            if (MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = false):
+                PUI.RemoveWidget(W)
+                PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
 
     UpdateHud(P:player, Lab:lab, Order:[]player):void =
-        if (H := Huds[P], C := Cash[P]):
-            H.Cash.SetText(MakeMsg("${Short(C)}"))
-            H.Rate.SetText(MakeMsg("+${Short(LabRate(Lab))}/s"))
-            H.Pad.SetText(MakeMsg("PAD ${Short(Lab.Pending)}"))
-            if (Lab.Locked?):
-                H.DoorBg.SetColor(Hot)
-                H.Door.SetText(MakeMsg("DOOR LOCKED {Lab.LockLeft}s"))
-            else:
-                H.DoorBg.SetColor(Mint)
-                H.Door.SetText(MakeMsg("DOOR OPEN"))
-            Tr := if (W := Tiers[P]) then W else 1
-            H.Tier.SetText(MakeMsg("WEAPON TIER {Tr}"))
+        if (W := Huds[P], C := Cash[P]):
+            set W.CashText = MakeMsg("${Short(C)}")
+            set W.RateText = MakeMsg("+${Short(LabRate(Lab))}/s")
+            set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}")
+            set W.DoorLocked = if (Lab.Locked?) then true else false
+            set W.DoorText = MakeMsg(if (Lab.Locked?) then "DOOR LOCKED {Lab.LockLeft}s" else "DOOR OPEN")
+            Tr := if (T := Tiers[P]) then T else 1
+            set W.TierText = MakeMsg("WEAPON TIER {Tr}")
             Rb := if (R := Rebirths[P]) then R else 0
-            H.Reb.SetText(MakeMsg("REBIRTHS {Rb}"))
-            for (I -> Row : H.Rows, Box := H.RowBoxes[I]):
+            set W.RebText = MakeMsg("REBIRTHS {Rb}")
+            for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
-                    Me := if (Q = P) then "   << YOU" else ""
-                    Row.SetText(MakeMsg("#{I + 1}   LAB {QL + 1}   ${Short(QC)}{Me}"))
-                    Box.SetVisibility(widget_visibility.Visible)
+                    SetRow(W, I, true, (if (Q = P) then true else false), "#{I + 1}  LAB {QL + 1}   ${Short(QC)}")
                 else:
-                    Box.SetVisibility(widget_visibility.Collapsed)
+                    SetRow(W, I, false, false, "")
+
+    # Verse can't index widget fields, so one case per leaderboard row.
+    SetRow(W:WBP_MonsterLabHUD, I:int, On:logic, Me:logic, S:string):void =
+        M := MakeMsg(S)
+        if (I = 0):
+            set W.Row0On = On
+            set W.Row0Me = Me
+            set W.Row0Text = M
+        else if (I = 1):
+            set W.Row1On = On
+            set W.Row1Me = Me
+            set W.Row1Text = M
+        else if (I = 2):
+            set W.Row2On = On
+            set W.Row2Me = Me
+            set W.Row2Text = M
+        else if (I = 3):
+            set W.Row3On = On
+            set W.Row3Me = Me
+            set W.Row3Text = M
+        else if (I = 4):
+            set W.Row4On = On
+            set W.Row4Me = Me
+            set W.Row4Text = M
+        else if (I = 5):
+            set W.Row5On = On
+            set W.Row5Me = Me
+            set W.Row5Text = M
+        else if (I = 6):
+            set W.Row6On = On
+            set W.Row6Me = Me
+            set W.Row6Text = M
+        else:
+            set W.Row7On = On
+            set W.Row7Me = Me
+            set W.Row7Text = M
 
     # Players with a lab, richest first (n <= 8, so a simple pick-the-max loop).
     Ranked():[]player =
@@ -884,13 +876,15 @@ monster_lab_game := class(creative_device):
 
     Notify(P:player, Text:string):void =
         if (set Notices[P] = Text) {}
-        if (H := Huds[P]) then H.Notice.SetText(MakeMsg(Text))
+        if (W := Huds[P]):
+            set W.NoticeText = MakeMsg(Text)
+            set W.NoticeOn = true
         spawn{ ClearNotice(P, Text) }
 
     ClearNotice(P:player, Text:string)<suspends>:void =
         Sleep(3.0)
         if (Now := Notices[P], Now = Text, set Notices[P] = ""):
-            if (H := Huds[P]) then H.Notice.SetText(MakeMsg(""))
+            if (W := Huds[P]) then set W.NoticeOn = false
 
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):

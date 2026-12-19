@@ -90,3 +90,10 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - Lock: plate + new press-E ML2_LockBtn* (LockButtons); Verse prints "ML lock: ..." to the client log - check FortniteGame.log after his test.
 - Open: walking monsters "lose colours" + some "lying down" on belt - not visible in editor; waiting on which monsters/screenshot.
 - Melee weapons: deferred by zaiyh. Melee Designer is Creative 1.0 only (not placeable in UEFN); custom weapons = guns only.
+
+## UI (HypeHUD, 2026-12-19), built, untested in game
+- HypeHUD design "MonsterLabHUD" -> UEFN /<proj>/HypeHUD/MonsterLabHUD/WBP_MonsterLabHUD (+ MLBuyButton/MLExitButton WBPs, 14 shared textures). Previews in ui/.
+- Layout: bottom-left tier pill + big green cash + $/s + PAD; top-centre MONSTER LAB logo + door chip (red when locked, timer) + rebirths; top-right TOP LABS (8 rows, your row gold); centre notice banner (Notify, 3 s); weapon upgrade popup (TIER n, price, BUY/EXIT).
+- Verse: MakeHud adds the widget (InputMode None); UpdateHud sets fields every second; SetRow per row; the upgrade station now opens the popup (ShowUpgrade re-adds the widget with InputMode All, CloseUpgrade back to None); MenuLoop awaits BuyBtnClick/ExitBtnClick. The old canvas HUD, palette and Chip helpers are gone.
+- To change the look: edit the HypeHUD design and re-export (same WBP, field names stay). Free plan: 2 UEFN sends/day; re-sending the same design that day is free.
+- GOTCHA: HypeHUD is a Store (MSIX) app, so its files are in %LOCALAPPDATA%\Packages\WiToArTe.HypeHUD-UIEditor_adf5qyt4pdnq6\LocalCache\Roaming\WitoUI, but UEFN looks in %APPDATA%\WitoUI ("No module named hypehud_import"). Fix: a junction %APPDATA%\WitoUI -> that package folder (made 2026-12-19, from UEFN Python since this app's own AppData is virtualized too), then clear sys.path_importer_cache in UEFN once.
