@@ -18,7 +18,7 @@ MakeMsg<localizes>(S:string):message = "{S}"
 
 ShelvesPerLab:int = 8
 
-# Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else Rarity * 100 + Mutation.
+# Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else (Species + 1) * 10000 + Rarity * 100 + Mutation.
 lab_save := class<final><persistable>:
     Version:int = 1
     Cash:float = 100.0
@@ -48,6 +48,8 @@ RarityMaterial(R:int):material =
         4 => Materials.MI_Rarity_Legendary{}
         5 => Materials.MI_Rarity_Mythic{}
         _ => Materials.MI_Rarity_Secret{}
+
+NoProp()<transacts>:?creative_prop = false
 
 JarCost(J:jar_roll):float =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult else 0.0
@@ -119,7 +121,8 @@ monster_lab_game := class(creative_device):
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
     @editable BeltButtons:[]button_device = array{}
-    @editable BeltJars:[]creative_prop = array{}
+    @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
+    @editable MonsterAssets:[]creative_prop_asset = array{}   # PB_Mon_<Name>, same order as MonsterNames
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
     @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
@@ -144,6 +147,34 @@ monster_lab_game := class(creative_device):
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
     var Stunned:[agent]logic = map{}
+    var ShelfMon:[]?creative_prop = array{}   # monster prop standing on each plinth
+    var BeltMon:[]?creative_prop = array{}
+
+    # ---------- monster props ----------
+    # The old jar prop is flattened into a glowing disc in the rarity colour; the monster stands on it.
+    RingAt(Pos:vector3, Rot:rotation)<transacts>:transform =
+        transform{Translation := Pos - vector3{X := 0.0, Y := 0.0, Z := 33.0}, Rotation := Rot, Scale := vector3{X := 0.9, Y := 0.9, Z := 0.04}}
+    FeetAt(Pos:vector3)<transacts>:vector3 = Pos - vector3{X := 0.0, Y := 0.0, Z := 35.0}
+    # Models face +Y at yaw 0: labs on the -Y side face their door (+Y), the others turn around.
+    ShelfRot(Idx:int)<transacts>:rotation =
+        Yaw := if (Quotient[Idx, ShelvesPerLab] < 4) then 0.0 else 180.0
+        MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)
+    BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
+
+    SpawnMon(Roll:jar_roll, Pos:vector3, Rot:rotation)<transacts>:?creative_prop =
+        if (Asset := MonsterAssets[SpeciesOf(Roll)]):
+            Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
+            Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
+            Result(0)
+        else false   # MonsterAssets not wired
+
+    ClearShelfMon(Idx:int):void =
+        if (M := ShelfMon[Idx]?) then M.Dispose()
+        if (set ShelfMon[Idx] = false) {}
+
+    ClearBeltMon(I:int):void =
+        if (M := BeltMon[I]?) then M.Dispose()
+        if (set BeltMon[I] = false) {}
 
     OnBegin<override>()<suspends>:void =
         set Labs = for (L := 0..Doors.Length - 1):
@@ -151,6 +182,8 @@ monster_lab_game := class(creative_device):
         set ShelfHome = for (J : ShelfJars) do J.GetTransform()
         set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
         for (J : ShelfJars) do J.Hide()
+        set ShelfMon = for (J : ShelfJars) do NoProp()
+        set BeltMon = for (J : BeltJars) do NoProp()
         for (D : Doors) do D.Disable()
         for (L -> Z : LockPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
         for (Sign : LockSigns) do Sign.SetText(MakeMsg("EMPTY LAB"))
@@ -186,8 +219,8 @@ monster_lab_game := class(creative_device):
             if (set Rebirths[P] = Save.Rebirths) {}
             if (set Tiers[P] = Save.Tier) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
-            for (S -> Code : Save.Jars, Code >= 0, Rar := Quotient[Code, 100], Mut := Mod[Code, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
-                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut}, Home)
+            for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home)
             MakeHud(P)
         else:
             Print("[MonsterLab] no free lab for a player")
@@ -200,7 +233,9 @@ monster_lab_game := class(creative_device):
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
             for (S -> Slot : Lab.Slots):
                 set Slot.Roll = false
-                if (Jar := ShelfJars[L * ShelvesPerLab + S], not Slot.Busy?) then Jar.Hide()
+                if (Jar := ShelfJars[L * ShelvesPerLab + S], not Slot.Busy?):
+                    Jar.Hide()
+                    ClearShelfMon(L * ShelvesPerLab + S)
 
     OnSpawned(A:agent):void =
         if (FC := A.GetFortCharacter[]):
@@ -266,6 +301,7 @@ monster_lab_game := class(creative_device):
         if (Jar := BeltJars[I], B := BeltButtons[I], Item := BeltItems[I]):
             set Item.Active = false
             Jar.Hide()
+            ClearBeltMon(I)
             B.Disable()
             Under := BeltStart() - vector3{X := 0.0, Y := 0.0, Z := 2000.0}
             if (Jar.TeleportTo[Under, IdentityRotation()]) {}
@@ -286,9 +322,12 @@ monster_lab_game := class(creative_device):
             End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
             Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
             Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
-            if (Jar.TeleportTo[Start, IdentityRotation()]) {}
+            if (Jar.TeleportTo[RingAt(Start, IdentityRotation())]) {}
             if (B.TeleportTo[Start - Low, IdentityRotation()]) {}
             Jar.Show()
+            ClearBeltMon(Item.Index)
+            NewMon := SpawnMon(Item.Roll, Start, BeltRot())
+            if (set BeltMon[Item.Index] = NewMon) {}
             B.Enable()
             Buyable := if (R := Rarities[Item.Roll.Rarity], R.Buyable?) then true else false
             if (Buyable?):
@@ -298,8 +337,10 @@ monster_lab_game := class(creative_device):
             race:
                 Item.Bought.Await()
                 sync:
-                    Jar.MoveTo(End, IdentityRotation(), BeltSeconds)
+                    Jar.MoveTo(RingAt(End, IdentityRotation()), BeltSeconds)
                     B.MoveTo(End - Low, IdentityRotation(), BeltSeconds)
+                    block:
+                        if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(End), BeltRot(), BeltSeconds)
             Park(Item.Index)
 
     BeltPressed(A:agent, I:int):void =
@@ -332,13 +373,21 @@ monster_lab_game := class(creative_device):
         if (Lab := Labs[L], Slot := Lab.Slots[S], Jar := ShelfJars[L * ShelvesPerLab + S], Home := ShelfHome[L * ShelvesPerLab + S]):
             set Slot.Roll = option{Roll}
             set Slot.Busy = false
+            Idx := L * ShelvesPerLab + S
             Jar.SetMaterial(RarityMaterial(Roll.Rarity))
-            if (Jar.TeleportTo[From.Translation, IdentityRotation()]) {}
+            if (Jar.TeleportTo[RingAt(From.Translation, Home.Rotation)]) {}
             Jar.Show()
-            spawn{ GlideHome(Jar, Home) }
+            ClearShelfMon(Idx)
+            NewMon := SpawnMon(Roll, From.Translation, ShelfRot(Idx))
+            if (set ShelfMon[Idx] = NewMon) {}
+            spawn{ GlideHome(Idx, Home) }
 
-    GlideHome(Jar:creative_prop, Home:transform)<suspends>:void =
-        Jar.MoveTo(Home.Translation, Home.Rotation, 0.8)
+    GlideHome(Idx:int, Home:transform)<suspends>:void =
+        if (Jar := ShelfJars[Idx]):
+            sync:
+                Jar.MoveTo(RingAt(Home.Translation, Home.Rotation), 0.8)
+                block:
+                    if (M := ShelfMon[Idx]?) then M.MoveTo(FeetAt(Home.Translation), ShelfRot(Idx), 0.8)
 
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
@@ -355,6 +404,7 @@ monster_lab_game := class(creative_device):
             set Slot.Roll = false
             set Slot.Busy = true
             C := carry{Roll := Roll, FromLab := L, FromShelf := S}
+            if (Ring := ShelfJars[L * ShelvesPerLab + S]) then Ring.Hide()
             if (set Carrying[A] = C) {}
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
@@ -367,7 +417,13 @@ monster_lab_game := class(creative_device):
                 C.Stop.Await()
                 loop:
                     if (FC := A.GetFortCharacter[]):
-                        Jar.MoveTo(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, IdentityRotation(), 0.1)
+                        Above := FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}
+                        if (M := ShelfMon[C.FromLab * ShelvesPerLab + C.FromShelf]?):
+                            sync:
+                                Jar.MoveTo(RingAt(Above, IdentityRotation()), 0.1)
+                                M.MoveTo(FeetAt(Above), FC.GetTransform().Rotation, 0.1)
+                        else:
+                            Jar.MoveTo(RingAt(Above, IdentityRotation()), 0.1)
                     else:
                         Sleep(0.1)
 
@@ -384,11 +440,14 @@ monster_lab_game := class(creative_device):
             EndCarry(A, C)
             if (Lab := Labs[C.FromLab], Slot := Lab.Slots[C.FromShelf], Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf], Home := ShelfHome[C.FromLab * ShelvesPerLab + C.FromShelf]):
                 set Slot.Busy = false
+                Idx := C.FromLab * ShelvesPerLab + C.FromShelf
                 if (Lab.Owner?):
                     set Slot.Roll = option{C.Roll}
-                    spawn{ GlideHome(Jar, Home) }
+                    Jar.Show()
+                    spawn{ GlideHome(Idx, Home) }
                 else:
                     Jar.Hide()
+                    ClearShelfMon(Idx)
             if (P := player[A]) then Notify(P, "Dropped it!")
 
     HomeEntered(A:agent, L:int):void =
@@ -400,7 +459,8 @@ monster_lab_game := class(creative_device):
                     From := J.GetTransform()
                     set Slot.Busy = false
                     J.Hide()
-                    if (J.TeleportTo[Home.Translation, Home.Rotation]) {}
+                    ClearShelfMon(Idx)
+                    if (J.TeleportTo[RingAt(Home.Translation, Home.Rotation)]) {}
                     if (VP := Victim.Owner?) then SavePlayer(VP)
                     PlaceJar(L, S, C.Roll, From)
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!")
@@ -485,7 +545,7 @@ monster_lab_game := class(creative_device):
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (Slot : Lab.Slots):
-                if (J := Slot.Roll?) then J.Rarity * 100 + J.Mutation else -1
+                if (J := Slot.Roll?) then (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr}) {}
 

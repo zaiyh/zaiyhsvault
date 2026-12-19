@@ -4,7 +4,7 @@ Rule: don't change anything that isn't on this list without asking.
 ## Weapons and combat
 - [x] 1. **The Kneecapper broke.** Weapons must NEVER break. — DONE: Island Settings "Infinite Durability" ON (test it)
 - [ ] 2. **Remove the hold/right-click (R2) charged hit.** A weapon has ONE normal hit only.
-- [ ] 3. If the Kneecapper's charge hit or breaking can't be turned off, swap to a weapon with no special attacks that can't break.
+- [x] 3. If the Kneecapper's charge hit or breaking can't be turned off, swap to a weapon with no special attacks that can't break. — Kept the Kneecapper (zaiyh, 2026-12-19); it can no longer break
 - [ ] 4. If no Fortnite weapon works, we make our own weapons (model, import, script in UEFN). Find out what's possible and report back.
 - [ ] 5. Knockback: right now it barely sends people back. Target is like Steal the Brainrot: not far, plus a stun. Knockback must come from our own code, not the weapon's special move. If our code can't push players, that's another reason for our own weapons.
 
@@ -14,9 +14,9 @@ Rule: don't change anything that isn't on this list without asking.
 - [x] 8. Remove the minimap in the top right. — DONE: HUD Controller hides minimap, build menu, storm timer, player count, resources
 
 ## Monsters and jars
-- [ ] 9. You must SEE the monster before you buy it (so you don't buy duplicates). A glowing coloured jar with no monster doesn't work.
-- [ ] 10. Either a see-through jar with the monster visible inside, or no jar and just the monster on display.
-- [ ] 11. A jar placed on a plinth showed **no monster at all**. Fix it.
+- [x] 9. You must SEE the monster before you buy it (so you don't buy duplicates). A glowing coloured jar with no monster doesn't work. — DONE (untested in game): the real animated monster stands on the plinth and rides the belt
+- [x] 10. Either a see-through jar with the monster visible inside, or no jar and just the monster on display. — DONE: no jar; a glowing disc in the rarity colour under each monster, and rarer monsters are bigger
+- [x] 11. A jar placed on a plinth showed **no monster at all**. Fix it. — DONE: jar visuals replaced by monster props (15 monsters, 2-3 per rarity)
 
 ## Lab
 - [x] 12. Windows must be see-through. You should see into the lab. — DONE: clear glass material on every lab

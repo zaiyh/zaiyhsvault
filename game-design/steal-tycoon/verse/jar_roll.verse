@@ -1,7 +1,6 @@
 # Monster Lab: what the Machine spits out next. Pure roll logic + a test device that logs rolls.
 # Tables are starting numbers from DESIGN.md (rarity) and EFFECTS-STUDY.md (mutations); tune in playtests.
-# shortcut: the visual hook-up (spawn the monster, swap to M_Mut_<name>, add the tier ring) is not here yet,
-# it needs the monster entities/prefabs placed in the level first.
+# Each rarity has its own monsters (Pool = indexes into MonsterNames / the game device's MonsterAssets).
 using { /Fortnite.com/Devices }
 using { /Verse.org/Random }
 using { /Verse.org/Simulation }
@@ -14,6 +13,7 @@ rarity_info := struct<computes>:
     Scale:float       # monster size vs Common (RARITY-STUDY.md)
     Ring:logic        # glowing tier disc underneath (Epic and up)
     Buyable:logic
+    Pool:[]int        # which monsters can roll at this rarity
 
 mutation_info := struct<computes>:
     Name:string       # matches the material M_Mut_<Name>; "" = none
@@ -21,13 +21,16 @@ mutation_info := struct<computes>:
     Mult:float        # income multiplier
 
 Rarities:[]rarity_info = array:
-    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 1.0,     Scale := 1.0,  Ring := false, Buyable := true}
-    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 6.0,     Scale := 1.0,  Ring := false, Buyable := true}
-    rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true}
-    rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true}
-    rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true}
-    rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true}
-    rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 0.0,       Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := false}
+    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 1.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12}}
+    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 6.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3}}
+    rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0}}
+    rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6}}
+    rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8}}
+    rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10}}
+    rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 0.0,       Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := false, Pool := array{1, 13}}
+
+# Same order as the game device's MonsterAssets (PB_Mon_<Name>).
+MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet"}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 Mutations:[]mutation_info = array:
@@ -59,18 +62,26 @@ PickWeighted(Weights:[]float, Boost:float):int =
 jar_roll := struct:
     Rarity:int
     Mutation:int
+    Species:int = -1  # index into MonsterNames; -1 = first of the rarity's pool
 
 RollJar(RareBoost:float, MutationBoost:float):jar_roll =
-    jar_roll{
-        Rarity := PickWeighted(for (R : Rarities) do R.Weight, RareBoost)
-        Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost)}
+    Rar := PickWeighted(for (R : Rarities) do R.Weight, RareBoost)
+    Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
+    jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost), Species := Sp}
+
+# The monster this roll shows (falls back to the rarity's first monster for old saves).
+SpeciesOf(J:jar_roll)<transacts>:int =
+    if (J.Species >= 0) then J.Species
+    else if (R := Rarities[J.Rarity], S := R.Pool[0]) then S
+    else 0
 
 JarIncome(J:jar_roll):float =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Income * M.Mult else 0.0
 
 JarLabel(J:jar_roll):string =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):
-        if (M.Name = "") then R.Name else "{M.Name} {R.Name}"
+        Mon := if (N := MonsterNames[SpeciesOf(J)]) then N else "Monster"
+        if (M.Name = "") then "{R.Name} {Mon}" else "{M.Name} {R.Name} {Mon}"
     else "?"
 
 # Drop in the level, press play: logs a jar every 2 s plus a 10,000-roll tally once, so the odds can be checked in the log.
