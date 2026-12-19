@@ -26,11 +26,11 @@ P(cor, "EndW", V(1.4, H, CW + CD + 2), CF(at(CX0 - 0.7, (CW - CD) / 2, H / 2)), 
 -- the +X end: stairs going up out of the dungeon (the way they brought him in)
 for k = 0, 7 do P(cor, "Stair", V(1.4, 1, CW - 1), CF(at(CX1 + 0.7 + k * 1.4, CW / 2, 0.5 + k)), stone, M.Slate) end
 P(cor, "StairWallA", V(12, H + 8, 1), CF(at(CX1 + 6, -0.5, (H + 8) / 2)), stone, M.Cobblestone)
-P(cor, "StairCeil", V(12, 1, CW + 2), CF(at(CX1 + 6, CW / 2, H + 7.5)), stoneDark, M.Slate)
+P(cor, "StairCeil", V(11.96, 1, CW + 1.96), CF(at(CX1 + 6, CW / 2, H + 7.5)), stoneDark, M.Slate)
 P(cor, "StairEnd", V(1, H + 8, CW + 2), CF(at(CX1 + 12, CW / 2, (H + 8) / 2)), stone, M.Cobblestone)
 -- damp stains + moss at the wall feet
 for k = 1, 14 do
-  P(cor, "Moss", V(rnd:NextNumber(1, 3), rnd:NextNumber(0.4, 1.2), 0.1), CF(at(rnd:NextNumber(CX0 + 1, CX1 - 1), CW - 0.02, rnd:NextNumber(0.2, 0.8))), C(70, 86, 60), M.Grass)
+  P(cor, "Moss", V(rnd:NextNumber(1, 3), rnd:NextNumber(0.4, 1.2), 0.1), CF(at(rnd:NextNumber(CX0 + 1, CX1 - 1), CW - 0.02 - k * 0.004, rnd:NextNumber(0.2, 0.8))), C(70, 86, 60), M.Grass)
 end
 -- the torch (the only light): on the north wall, two cells down from Theo's
 local tx = -18
@@ -123,7 +123,8 @@ local function cell(x0, x1, theo)
 end
 cell(-40, -28, false); cell(-28, -16, false); cell(-16, -4, false); cell(-4, 8, true)
 P(root, "CellsEnd", V(4, H, CD + 1), CF(at(10, -CD / 2, H / 2)), stone, M.Cobblestone)
-P(root, "CellsBack", V(46, H, 1.4), CF(at(-23, -CD - 0.7, H / 2)), stone, M.Cobblestone)
+-- 0.1 behind the cell back walls: in the same plane they z-fought (zaiyh 2026-12-19: "back wall keeps glitching")
+P(root, "CellsBack", V(46, H, 1.4), CF(at(-23, -CD - 0.8, H / 2)), stone, M.Cobblestone)
 task.wait()
 
 -- ===== the void: beyond Theo's back wall (-Z), stars on a shell all round, nebula, drifting stones =====

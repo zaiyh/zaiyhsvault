@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-19 Shield Summon V2 (fixed): "in the cell fix the back wall that keeps glitching"
+- What I did: blamed the wall flicker on Studio's detail settings, re-recorded flagged frames and called the walls
+  steady from a few crops; the cell back wall still glitched.
+- Rule: a wall that flickers in place is z-fighting until proved otherwise: find coplanar overlapping parts on that
+  set and fix the geometry, then check every frame of every shot on the set, not samples.
+- Check: Studio scan for parts whose faces share a plane and overlap on each set used (cell first).
+
 ## 2026-12-18 Shield Summon V2 notes: "the king's beard is covering his eyes, some models are coming off the characters, some walls are glitching"
 - What I did: sent V2 after reading 1-fps sheets at 135x240; at that size a beard over eyes, loose accessories and
   flickering walls (z-fighting) don't show, and flicker never shows on a still.

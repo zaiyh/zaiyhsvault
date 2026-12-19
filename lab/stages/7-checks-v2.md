@@ -59,3 +59,7 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - After retiming, list each shot's action range: only forward, no moment shown twice; check voice sync on every line. (745, 749)
 - Reviewer scores vary ~4 points between runs: compare item by item, not totals. (367)
 - Keep all frames until zaiyh says final; fixes re-render only changed shots. (729)
+
+- Z-fighting (zaiyh 2026-12-19, Shield Summon cell back wall): before recording, scan each set used for two parts
+  whose faces lie in the same plane and overlap (axis-aligned Parts, face coords within 0.003). Fix by moving the
+  hidden one back 0.1 or shrinking it 0.04; fix the library builder too.
