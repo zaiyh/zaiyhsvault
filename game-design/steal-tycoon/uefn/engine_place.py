@@ -62,9 +62,11 @@ for L, (side, cx) in enumerate([(-1, x) for x in LAB_X] + [(1, x) for x in LAB_X
         out['ShelfButtons'].append(b)
         out['ShelfJars'].append(put('jar', f'{n}Jar{k}', x, y, 92, 0, (0.5, 0.5, 0.7)))
     d = put('bar', n + 'Door', cx, oy, 0); opt(d, 'bar', BarrierWidth=1.0, BarrierDepth=0.05, BarrierHeight=1.0); out['Doors'].append(d)
-    x, y = W(-820, 200); z = put('mut', n + 'LockPad', x, y, 30); opt(z, 'mut', ZoneWidth=0.5, ZoneDepth=0.5, ZoneHeight=0.5, bAllowWeaponFire='True'); out['LockPads'].append(z)
+    x, y = W(0, 1440); z = put('mut', n + 'LockPad', x, y, 30); opt(z, 'mut', ZoneWidth=0.5, ZoneDepth=0.5, ZoneHeight=0.5, bAllowWeaponFire='True'); out['LockPads'].append(z)
     x, y = W(0, 800); z = put('mut', n + 'Home', x, y, 0); opt(z, 'mut', ZoneWidth=4.0, ZoneDepth=3.0, ZoneHeight=2.0, bAllowWeaponFire='True'); out['HomeZones'].append(z)
     x, y = W(0, 160); z = put('mut', n + 'Collect', x, y, 30); opt(z, 'mut', ZoneWidth=1.0, ZoneDepth=0.5, ZoneHeight=0.5, bAllowWeaponFire='True'); out['CollectPads'].append(z)
+    hb = put('bill', n + 'LockHint', cx, side * (F + 1540), 330, 90 if side < 0 else -90)
+    opt(hb, 'bill', Text='STEP HERE TO LOCK YOUR DOOR', TextSize=24, ShowBorder='True')
     sp = put('spawn', n + 'Spawn', cx + 320, side * (F - 220), 0, -90 if side < 0 else 90); opt(sp, 'spawn', VisibleInGame='False'); out['Spawners'].append(sp)
     bb = put('bill', n + 'Sign', cx, side * (F - 60), 520, 90 if side < 0 else -90); opt(bb, 'bill', TextSize=48, ShowBorder='True'); out['LockSigns'].append(bb)
 for k, y in enumerate((-1200, -400, 400, 1200)):                       # hub spawns, facing the belt

@@ -1,0 +1,40 @@
+# Playtest 1 — zaiyh's notes (2026-12-19), as a checklist
+Rule: don't change anything that isn't on this list without asking.
+
+## Weapons and combat
+- [x] 1. **The Kneecapper broke.** Weapons must NEVER break. — DONE: Island Settings "Infinite Durability" ON (test it)
+- [ ] 2. **Remove the hold/right-click (R2) charged hit.** A weapon has ONE normal hit only.
+- [ ] 3. If the Kneecapper's charge hit or breaking can't be turned off, swap to a weapon with no special attacks that can't break.
+- [ ] 4. If no Fortnite weapon works, we make our own weapons (model, import, script in UEFN). Find out what's possible and report back.
+- [ ] 5. Knockback: right now it barely sends people back. Target is like Steal the Brainrot: not far, plus a stun. Knockback must come from our own code, not the weapon's special move. If our code can't push players, that's another reason for our own weapons.
+
+## Movement and island settings
+- [x] 6. No building at all. — DONE: Allow Building = None
+- [x] 7. No mounting at all. (I read this as **mantling**, climbing up ledges. Confirm, or tell me if you meant vehicles or mounts.) — DONE: mantling + wall scramble OFF (Locomotion preset now Custom)
+- [x] 8. Remove the minimap in the top right. — DONE: HUD Controller hides minimap, build menu, storm timer, player count, resources
+
+## Monsters and jars
+- [ ] 9. You must SEE the monster before you buy it (so you don't buy duplicates). A glowing coloured jar with no monster doesn't work.
+- [ ] 10. Either a see-through jar with the monster visible inside, or no jar and just the monster on display.
+- [ ] 11. A jar placed on a plinth showed **no monster at all**. Fix it.
+
+## Lab
+- [x] 12. Windows must be see-through. You should see into the lab. — DONE: clear glass material on every lab
+- [x] 13. **Door lock is missing:** you couldn't find where to lock the door. Add a visible lock button/pad in the **middle back** of the lab, clearly marked. — DONE: lock pad moved to middle back, 1.6x bigger, sign "STEP HERE TO LOCK YOUR DOOR"; rebirth plinth moved to the front-left corner
+- [ ] 14. More customization: buy more floors, customize the lab. (Plan it, then build after the fixes.)
+
+## UI (for a younger audience, more eye-catching)
+- [ ] 15. The bottom-right HUD looks good: make it **bigger and centred at the bottom**.
+- [ ] 16. Make the top UI more eye-grabbing; it's a bit bland now.
+- [ ] 17. Add more UI around the screen.
+- [ ] 18. **Lobby list:** ranks all 8 players 1–8 by money (most money = #1), colourful and detailed, appealing to kids.
+- [ ] 19. Overall: more UI and detail; make kids want to play it and watch it.
+
+## Kept from before
+- Weapon prices 100K / 10M / 250M stay unless you say otherwise.
+- Rebirth, events and the rest of STB-STUDY-AND-PLAN.md come after this list.
+
+## Findings (2026-12-19)
+- Melee Designer (custom melee weapons) is NOT available in UEFN (Epic forum: "UEFN doesn't support Melee Designer"). No way to build our own melee weapon from scratch.
+- Kneecapper (ElectroBat) and Scythe have a charged secondary attack. Basic Sword and Basic Hammer have one primary hit; right-click is a BLOCK, not an attack. The pickaxe is one hit and never breaks.
+- Monsters: 15 animated monsters already in the project (Bootcrab, Brainstalker, Coatrat, Fungo, Gloop, Gogtoad, Grinbat, Hexhound, Kraklaw, Lampgrub, Mothrax, Pogoblin, Stitchy, Voltjaw, Wraplet). Jars only change colour; no monster inside.

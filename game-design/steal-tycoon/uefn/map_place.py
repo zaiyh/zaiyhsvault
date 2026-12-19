@@ -49,8 +49,8 @@ def lab(i, side, cx):
         px, py = W(bx * 0.55, by)       # collect pad toward the runner
         put(f'{n}Collect{k}', 'SM_CollectPad', px, py, G + F1, yaw + 90, folder=fold)
     x, y = W(0, 160); put(n + 'CollectZone', 'SM_CollectPad', x, y, G + F1, yaw, (3.6, 2.2, 1), folder=fold, mats={slot_index('SM_CollectPad', 'Accent'): acc})
-    x, y = W(-820, 200); put(n + 'LockPad', 'SM_LockPad', x, y, G + F1, yaw, folder=fold)
-    x, y = W(0, 1440); put(n + 'RebirthPlinth', 'SM_SpecimenPlinth', x, y, G + F1, yaw, (1.2, 1.2, 1.6), folder=fold, mats={slot_index('SM_SpecimenPlinth', 'Accent'): acc})
+    x, y = W(0, 1440); put(n + 'LockPad', 'SM_LockPad', x, y, G + F1, yaw, (1.6, 1.6, 1.0), folder=fold)   # middle back, playtest 1
+    x, y = W(-820, 200); put(n + 'RebirthPlinth', 'SM_SpecimenPlinth', x, y, G + F1, yaw, (1.2, 1.2, 1.6), folder=fold, mats={slot_index('SM_SpecimenPlinth', 'Accent'): acc})
     # lane: 5 tiles from the belt edge to the door, arrows pointing at the door
     for k in range(5):
         put(f'{n}Lane{k}', 'SM_LaneTile', cx, side * (412 + 200 * k), G, yaw, folder=fold,
