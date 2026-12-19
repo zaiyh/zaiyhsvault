@@ -139,7 +139,6 @@ monster_lab_game := class(creative_device):
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
-    @editable UpgradeSigns:[]billboard_device = array{}   # sign over each upgrade station
     @editable ShopButtons:[]button_device = array{}       # hub: opens the Monster Shop (demo, no real V-Bucks)
     @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
@@ -304,7 +303,6 @@ monster_lab_game := class(creative_device):
         for (B : UpgradeButtons):
             B.SetInteractionText(MakeMsg("Upgrade weapon"))
             B.InteractedWithEvent.Subscribe(upgrade_handler{Game := Self}.OnPress)
-        for (Sign : UpgradeSigns) do Sign.SetText(MakeMsg("WEAPON UPGRADE"))
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
             B.SetInteractionText(MakeMsg("Open Monster Shop"))
@@ -327,6 +325,7 @@ monster_lab_game := class(creative_device):
 
     # ---------- players ----------
     OnPlayerAdded(P:player):void =
+        spawn{ EnsureBar(P) }
         var Free:int = -1
         for (L -> Lab : Labs, Free < 0, not Lab.Owner?) do set Free = L
         if (Lab := Labs[Free]):
@@ -353,7 +352,6 @@ monster_lab_game := class(creative_device):
             set Lab.Owner = false
             set Lab.Pending = 0.0
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
-            if (Sign := UpgradeSigns[L]) then Sign.SetText(MakeMsg("WEAPON UPGRADE"))
             for (S -> Slot : Lab.Slots):
                 set Slot.Roll = false
                 set Slot.Walking = false
@@ -374,12 +372,18 @@ monster_lab_game := class(creative_device):
             if (P := player[A]):
                 T := if (Have := Tiers[P]) then Have else 1
                 if (G := Granters[T - 1]) then G.GrantItem(A)
-                if (not (Have := BarItems[P], StillHeld[Have])):
-                    NewBar := GiveBarItems(P)
-                    if (set BarItems[P] = NewBar) {}
+                spawn{ EnsureBar(P) }
                 if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
                     X := Sp.GetTransform()
                     if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]) {}
+
+    # Gives the item bar, retrying for ~10 s while the character's inventory is still being set up.
+    EnsureBar(P:player)<suspends>:void =
+        for (Try := 1..20):
+            if (Have := BarItems[P], StillHeld[Have]) then return
+            NewBar := GiveBarItems(P)
+            if (NewBar.Length > 0, set BarItems[P] = NewBar) then return
+            Sleep(0.5)
 
     # ---------- combat ----------
     OnHit(Who:agent, R:damage_result):void =
@@ -420,9 +424,7 @@ monster_lab_game := class(creative_device):
     # The station at your lab shows your next tier and its price.
     RefreshUpgrade(P:player):void =
         if (L := LabOf[P], Have := Tiers[P]):
-            Text := if (Price := TierPrices[Have - 1], Have < Granters.Length) then "UPGRADE WEAPON\nTier {Have + 1}  ${Short(Price)}" else "WEAPON MAXED"
             if (B := UpgradeButtons[L]) then B.SetInteractionText(MakeMsg(if (Have < Granters.Length) then "Upgrade weapon" else "Weapon maxed"))
-            if (Sign := UpgradeSigns[L]) then Sign.SetText(MakeMsg(Text))
 
     BuyTier(A:agent, T:int):void =
         if (P := player[A], Have := Tiers[P], C := Cash[P], Price := TierPrices[T - 2]):
