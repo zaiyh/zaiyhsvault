@@ -7,6 +7,9 @@ tags: [game-design, tycoon, lessons]
 
 Newest at the top. Each lesson says what happened, the rule, and how to apply it.
 
+## Validation failed (2026-12-19)
+- I placed `/Game/Creative/Environments/Meshes/Grass/*` meshes directly as actors. UEFN validation blocks direct references to /Game/... content, so the push failed. Rule: before placing any engine mesh by script, check that it isn't under /Game/ (use project, FNEC_*, CRG_* or Fab content, or the Creative device/prop it ships in), then run the project validation from the editor before telling zaiyh it's ready.
+
 ## Playtest 2 (2026-12-19)
 
 **UI: replace Fortnite's base HUD, don't add to it.**

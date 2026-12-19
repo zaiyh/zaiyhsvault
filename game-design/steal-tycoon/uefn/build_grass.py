@@ -40,24 +40,5 @@ for a in S.get_all_level_actors():
                 c.set_material(0, m); n += 1
 OUT.append(('grid planes', n))
 
-# blade patches: open ground around the labs, kept off the belt strip, the lab boxes and the walkways
-for a in S.get_all_level_actors():
-    if a.get_actor_label().startswith('ML2_Grass'): S.destroy_actor(a)
-labs = [a.get_actor_location() for a in S.get_all_level_actors() if a.get_actor_label().endswith('_Door') and a.get_actor_label().startswith('ML2_L')]
-patches = [f'/Game/Creative/Environments/Meshes/Grass/Creative_SM_IslandGrass_GrassPatch_0{i}' for i in range(1, 10)]
-random.seed(11)
-placed = 0
-for _ in range(900):
-    x, y = random.uniform(-6000, 14500), random.uniform(-5200, 5200)
-    if abs(y) < 700: continue                                   # belt + its walkway
-    if any(abs(x - d.x) < 1500 and (abs(y) > 1250 and abs(y) < 3300) for d in labs): continue   # lab boxes
-    if any(abs(x - d.x) < 260 and abs(y) < 1500 for d in labs): continue                       # door walkways
-    if -4200 < x < -1800 and abs(y) < 2300: continue            # hub spawn / upgrade corner
-    p = S.spawn_actor_from_object(X.load_asset(random.choice(patches)), X.Vector(x, y, 1152), X.Rotator(0, 0, random.uniform(0, 360)))
-    s = random.uniform(0.9, 1.5); p.set_actor_scale3d(X.Vector(s, s, s))
-    p.set_actor_label(f'ML2_Grass{placed}')
-    for c in p.get_components_by_class(X.StaticMeshComponent):
-        c.set_collision_enabled(X.CollisionEnabled.NO_COLLISION)
-    placed += 1
-    if placed >= 260: break
-OUT.append(('patches', placed))
+# Blade patches REMOVED 2026-12-19: /Game/Creative/.../GrassPatch meshes fail UEFN validation (disallowed /Game reference).
+# If tufts come back, use /FortniteFoliage/Meshes/CP_CH4_GrassPlants_0x (made for UEFN) and validate before telling zaiyh.
