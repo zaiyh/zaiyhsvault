@@ -57,6 +57,8 @@ JarCost(J:jar_roll):float =
 shelf_slot := class:
     var Roll:?jar_roll = false
     var Busy:logic = false          # its jar is being carried by a thief
+    var Walking:logic = false       # walking home to its plinth: can't be stolen, earns nothing yet
+    var WalkId:int = 0              # bumped to cancel a walk in progress
 
 lab := class:
     Index:int
@@ -169,6 +171,7 @@ monster_lab_game := class(creative_device):
     @editable BeltSeconds:float = 30.0
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
+    @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
     @editable LockSeconds:float = 60.0
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -261,7 +264,7 @@ monster_lab_game := class(creative_device):
             if (set Tiers[P] = Save.Tier) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
-                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home)
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
             MakeHud(P)
         else:
             Print("[MonsterLab] no free lab for a player")
@@ -274,6 +277,8 @@ monster_lab_game := class(creative_device):
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
             for (S -> Slot : Lab.Slots):
                 set Slot.Roll = false
+                set Slot.Walking = false
+                set Slot.WalkId += 1
                 if (Jar := ShelfJars[L * ShelvesPerLab + S], not Slot.Busy?):
                     Jar.Hide()
                     ClearShelfMon(L * ShelvesPerLab + S)
@@ -393,10 +398,10 @@ monster_lab_game := class(creative_device):
                 Notify(P, "Need ${Short(Cost)}")
             else if (S := FreeShelf[Lab], C := Cash[P], Jar := BeltJars[I]):
                 if (set Cash[P] = C - Cost) {}
-                From := Jar.GetTransform()
+                From := MonPos(BeltMon, I, Jar)
                 set Item.Active = false
                 Item.Bought.Signal()
-                PlaceJar(L, S, Item.Roll, From)
+                PlaceJar(L, S, Item.Roll, From, -1)
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
                 SavePlayer(P)
             else:
@@ -409,26 +414,87 @@ monster_lab_game := class(creative_device):
         Found >= 0
         Found
 
-    # Shows the shelf's jar with this roll; it glides from From to the shelf.
-    PlaceJar(L:int, S:int, Roll:jar_roll, From:transform):void =
+    # Positions below are "home coords": the plinth-top point the jar used; the monster's feet are 35 cm lower.
+    MonPos(Mons:[]?creative_prop, Idx:int, Ring:creative_prop):vector3 =
+        if (M := Mons[Idx]?) then M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
+        else Ring.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 33.0}
+
+    # Shows the shelf's monster with this roll. From = Home: appears at once (loading a save); else it walks home from From.
+    # InLab: the lab whose inside From is in (-1 = outside every lab), so the walk leaves through that lab's door.
+    PlaceJar(L:int, S:int, Roll:jar_roll, From:vector3, InLab:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Jar := ShelfJars[L * ShelvesPerLab + S], Home := ShelfHome[L * ShelvesPerLab + S]):
             set Slot.Roll = option{Roll}
             set Slot.Busy = false
             Idx := L * ShelvesPerLab + S
             Jar.SetMaterial(RarityMaterial(Roll.Rarity))
-            if (Jar.TeleportTo[RingAt(From.Translation, Home.Rotation)]) {}
+            if (Jar.TeleportTo[RingAt(From, Home.Rotation)]) {}
             Jar.Show()
             ClearShelfMon(Idx)
-            NewMon := SpawnMon(Roll, From.Translation, ShelfRot(Idx))
+            NewMon := SpawnMon(Roll, From, ShelfRot(Idx))
             if (set ShelfMon[Idx] = NewMon) {}
-            spawn{ GlideHome(Idx, Home) }
+            if (DistanceXY(From, Home.Translation) > 5.0 or Abs(From.Z - Home.Translation.Z) > 5.0):
+                StartWalk(L, S, From, InLab)
 
-    GlideHome(Idx:int, Home:transform)<suspends>:void =
-        if (Jar := ShelfJars[Idx]):
-            sync:
-                Jar.MoveTo(RingAt(Home.Translation, Home.Rotation), 0.8)
-                block:
-                    if (M := ShelfMon[Idx]?) then M.MoveTo(FeetAt(Home.Translation), ShelfRot(Idx), 0.8)
+    # ---------- walking home ----------
+    # Models face +Y at yaw 0, so facing direction D needs yaw = atan2(-D.X, D.Y).
+    FaceTo(From:vector3, To:vector3)<transacts>:rotation =
+        MakeRotationFromYawPitchRollDegrees(RadiansToDegrees(ArcTan(From.X - To.X, To.Y - From.Y)), 0.0, 0.0)
+
+    # +1 if lab L's door is on the +Y side of its plinths, else -1.
+    DoorSide(L:int):float =
+        if (D := Doors[L], H := ShelfHome[L * ShelvesPerLab], D.GetTransform().Translation.Y < H.Translation.Y) then -1.0 else 1.0
+
+    # Door waypoints in home coords on the floor (barrier origin = floor): Out = in front of the door, In = just inside.
+    DoorPoint(L:int, Offset:float):vector3 =
+        if (D := Doors[L]):
+            P := D.GetTransform().Translation
+            vector3{X := P.X, Y := P.Y + DoorSide(L) * Offset, Z := P.Z + 35.0}
+        else vector3{}
+
+    StartWalk(L:int, S:int, From:vector3, InLab:int):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Home := ShelfHome[L * ShelvesPerLab + S]):
+            set Slot.Walking = true
+            set Slot.WalkId += 1
+            FloorZ := DoorPoint(L, 0.0).Z
+            H := Home.Translation
+            Front := vector3{X := H.X, Y := H.Y + DoorSide(L) * 110.0, Z := FloorZ}
+            var Rest:[]vector3 = array{}
+            if (InLab >= 0, InLab <> L) then set Rest += array{DoorPoint(InLab, -150.0), DoorPoint(InLab, 300.0)}
+            if (InLab <> L) then set Rest += array{DoorPoint(L, 300.0), DoorPoint(L, -150.0)}
+            set Rest += array{vector3{X := DoorPoint(L, 0.0).X, Y := Front.Y, Z := FloorZ}, Front}   # centre aisle, then sideways: no plinth clipping
+            # first: hop down to the floor a little way toward the next point (clears the belt edge)
+            Next := if (R0 := Rest[0]) then R0 else Front
+            Dir := vector3{X := Next.X - From.X, Y := Next.Y - From.Y, Z := 0.0}
+            Len := Max(Dir.Length(), 1.0)
+            Hop := Min(120.0, Len)
+            Down := vector3{X := From.X + Dir.X / Len * Hop, Y := From.Y + Dir.Y / Len * Hop, Z := FloorZ}
+            spawn{ WalkPath(L, S, Slot.WalkId, array{Down} + Rest, H) }
+
+    WalkPath(L:int, S:int, Id:int, Path:[]vector3, Home:vector3)<suspends>:void =
+        Idx := L * ShelvesPerLab + S
+        for (N -> To : Path):
+            if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
+                Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
+                if (N = 0):   # drop / hop down to the floor, already facing the way it will walk
+                    Fall := Abs(Cur.Z - To.Z)
+                    StepTo(M, Ring, To, FaceTo(Cur, To), Clamp(Fall / 600.0, 0.25, 0.6))
+                else if (DistanceXY(Cur, To) > 5.0):
+                    Face := FaceTo(Cur, To)
+                    M.MoveTo(M.GetTransform().Translation, Face, 0.2)   # turn first, then walk
+                    StepTo(M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
+        # hop up onto the plinth and turn to face out
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
+            Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
+            Peak := vector3{X := (Cur.X + Home.X) * 0.5, Y := (Cur.Y + Home.Y) * 0.5, Z := Max(Cur.Z, Home.Z) + 50.0}
+            Face := FaceTo(Cur, Home)
+            StepTo(M, Ring, Peak, Face, 0.2)
+            StepTo(M, Ring, Home, ShelfRot(Idx), 0.2)
+            if (Slot.WalkId = Id) then set Slot.Walking = false
+
+    StepTo(M:creative_prop, Ring:creative_prop, To:vector3, Rot:rotation, Time:float)<suspends>:void =
+        sync:
+            M.MoveTo(FeetAt(To), Rot, Time)
+            Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
 
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
@@ -436,6 +502,8 @@ monster_lab_game := class(creative_device):
                 Notify(P, "That's yours. Steal from other labs!")
             else if (Carrying[A]):
                 Notify(P, "You're already carrying a jar")
+            else if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.Walking?):
+                Notify(P, "It's still walking home!")
             else if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?):
                 StartCarry(A, L, S, Roll)
 
@@ -452,21 +520,32 @@ monster_lab_game := class(creative_device):
             if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
             spawn{ FollowCarrier(A, C) }
 
+    # Facing for a carried monster: the way the thief faces.
+    CarryRot(FC:fort_character)<transacts>:rotation =
+        F := FC.GetTransform().Rotation.GetLocalForward()
+        FaceTo(vector3{}, vector3{X := F.X, Y := F.Y, Z := 0.0})
+
+    # Lift: straight up off the plinth, then an arc over the thief's head. Then it rides there, bobbing a little.
     FollowCarrier(A:agent, C:carry)<suspends>:void =
-        if (Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf]):
+        Idx := C.FromLab * ShelvesPerLab + C.FromShelf
+        if (M := ShelfMon[Idx]?, FC := A.GetFortCharacter[]):
             race:
                 C.Stop.Await()
-                loop:
-                    if (FC := A.GetFortCharacter[]):
-                        Above := FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}
-                        if (M := ShelfMon[C.FromLab * ShelvesPerLab + C.FromShelf]?):
-                            sync:
-                                Jar.MoveTo(RingAt(Above, IdentityRotation()), 0.1)
-                                M.MoveTo(FeetAt(Above), FC.GetTransform().Rotation, 0.1)
+                block:
+                    Start := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
+                    M.MoveTo(FeetAt(Start + vector3{X := 0.0, Y := 0.0, Z := 70.0}), M.GetTransform().Rotation, 0.2)
+                    Head := FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}
+                    Mid := vector3{X := (Start.X + Head.X) * 0.5, Y := (Start.Y + Head.Y) * 0.5, Z := Max(Start.Z + 70.0, Head.Z) + 40.0}
+                    M.MoveTo(FeetAt(Mid), CarryRot(FC), 0.15)
+                    M.MoveTo(FeetAt(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}), CarryRot(FC), 0.15)
+                    var T:float = 0.0
+                    loop:
+                        if (Ch := A.GetFortCharacter[], Mon := ShelfMon[Idx]?):
+                            set T += 0.1
+                            Above := Ch.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight + 8.0 * Sin(T * 6.0)}
+                            Mon.MoveTo(FeetAt(Above), CarryRot(Ch), 0.1)
                         else:
-                            Jar.MoveTo(RingAt(Above, IdentityRotation()), 0.1)
-                    else:
-                        Sleep(0.1)
+                            Sleep(0.1)
 
     EndCarry(A:agent, C:carry):void =
         C.Stop.Signal()
@@ -475,17 +554,26 @@ monster_lab_game := class(creative_device):
         for (K -> V : Carrying, K <> A) do set Kept = ConcatenateMaps(Kept, map{K => V})
         set Carrying = Kept
 
-    # Hit, eliminated or left while carrying: the jar flies back to its shelf.
+    # The lab whose home zone holds this agent, or -1.
+    LabAt(A:agent):int =
+        var Found:int = -1
+        for (K -> Z : HomeZones, Found < 0, Z.IsInVolume[A]) do set Found = K
+        Found
+
+    # Hit, eliminated or left while carrying: the monster drops to the floor and walks back to its plinth.
     DropCarry(A:agent):void =
         if (C := Carrying[A]):
+            InLab := LabAt(A)
             EndCarry(A, C)
-            if (Lab := Labs[C.FromLab], Slot := Lab.Slots[C.FromShelf], Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf], Home := ShelfHome[C.FromLab * ShelvesPerLab + C.FromShelf]):
+            if (Lab := Labs[C.FromLab], Slot := Lab.Slots[C.FromShelf], Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf]):
                 set Slot.Busy = false
                 Idx := C.FromLab * ShelvesPerLab + C.FromShelf
                 if (Lab.Owner?):
                     set Slot.Roll = option{C.Roll}
+                    From := MonPos(ShelfMon, Idx, Jar)
+                    if (Jar.TeleportTo[RingAt(From, IdentityRotation())]) {}
                     Jar.Show()
-                    spawn{ GlideHome(Idx, Home) }
+                    StartWalk(C.FromLab, C.FromShelf, From, InLab)
                 else:
                     Jar.Hide()
                     ClearShelfMon(Idx)
@@ -497,13 +585,13 @@ monster_lab_game := class(creative_device):
                 Idx := C.FromLab * ShelvesPerLab + C.FromShelf
                 EndCarry(A, C)
                 if (Victim := Labs[C.FromLab], Slot := Victim.Slots[C.FromShelf], J := ShelfJars[Idx], Home := ShelfHome[Idx]):
-                    From := J.GetTransform()
+                    From := MonPos(ShelfMon, Idx, J)
                     set Slot.Busy = false
                     J.Hide()
                     ClearShelfMon(Idx)
                     if (J.TeleportTo[RingAt(Home.Translation, Home.Rotation)]) {}
                     if (VP := Victim.Owner?) then SavePlayer(VP)
-                    PlaceJar(L, S, C.Roll, From)
+                    PlaceJar(L, S, C.Roll, From, L)
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!")
                 SavePlayer(P)
             else:
@@ -512,7 +600,7 @@ monster_lab_game := class(creative_device):
     # ---------- money ----------
     LabRate(Lab:lab):float =
         var Total:float = 0.0
-        for (Slot : Lab.Slots, J := Slot.Roll?) do set Total += JarIncome(J)
+        for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J)
         Mult := if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
         Total * Mult
 
