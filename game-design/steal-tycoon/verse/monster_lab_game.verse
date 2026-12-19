@@ -1004,7 +1004,7 @@ monster_lab_game := class(creative_device):
         spawn{ ClearNotice(P, Text) }
 
     ClearNotice(P:player, Text:string)<suspends>:void =
-        Sleep(3.0)
+        Sleep(2.0)
         if (Now := Notices[P], Now = Text, set Notices[P] = ""):
             if (W := Huds[P]) then set W.NoticeOn = false
 
