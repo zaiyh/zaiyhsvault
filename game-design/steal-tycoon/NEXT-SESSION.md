@@ -221,3 +221,10 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - Glow textures: blender/glowmask.py (hue rules from the colour texture) -> meshy/game/<n>/<N>_Meshy_emissive.png -> T_<N>Meshy_Emissive. Material script: uefn/make_glow_material.py.
 - WARNING: re-running import_monsters.py on a Legendary resets its MI parent to M_MonsterTex; afterwards re-run the glow MI step.
 - Shot: refs/uefn_legendaries_glow_v1.jpg.
+
+## Engine stage 1 (2026-12-19)
+- Island project: MonsterLab (Documents/Fortnite Projects/MonsterLab, mount /501b7e32-197f-4918-85fb-e556f28c8ee5), from the Akita_FlatGrid template; 166 StealTycoon assets migrated from Beast Train (old copy still there, don't delete without zaiyh's yes).
+- verse/monster_lab_game.verse: the stage-1 engine (belt, buy, income, collect pad, steal/carry/drop-on-hit, deliver home, lock 60s/cooldown 30s, HUD text, persistent save). Copied into MonsterLab Content/StealTycoon; builds with 0 diagnostics.
+- uefn/build_labs.py places everything (ground z 1152; 8 labs, 4 per side of a belt along +X, labs at x 900+1800i, y ±400..±1424; walls are always-on barriers). Run it ONCE: a second run duplicates every device (delete labels starting ML_ first). Barrier/zone sizes snap to allowed tile values.
+- uefn/wire2.py fills the game device's @editable arrays from layout_refs.json. uefn/cap.py renders offscreen (works with UEFN minimized).
+- Not yet: real monsters on shelves, nameplates, rebirth, events, map art, lighting. Nothing tested in-game yet.

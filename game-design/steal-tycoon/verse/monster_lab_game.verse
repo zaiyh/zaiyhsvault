@@ -1,0 +1,414 @@
+# Monster Lab engine, stage 1 (grey boxes): 8 labs, the belt, buy, earn, collect, steal, carry, drop, lock, save.
+# Every jar is a pre-placed prop from a pool (ShelfJars: 6 per lab, BeltJars: one per belt button); Verse shows,
+# hides, moves and recolours them. Rarity/mutation tables and RollJar live in jar_roll.verse (same module).
+# shortcut: rebirth, events, shop items, leaderboard and real monster models come in later stages (DESIGN.md).
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Game }
+using { /Fortnite.com/UI }
+using { /Verse.org/Simulation }
+using { /Verse.org/Colors }
+using { /Verse.org/Assets }
+using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /UnrealEngine.com/Temporary/UI }
+
+MakeMsg<localizes>(S:string):message = "{S}"
+
+ShelvesPerLab:int = 6
+
+# Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else Rarity * 100 + Mutation.
+lab_save := class<final><persistable>:
+    Version:int = 1
+    Cash:float = 100.0
+    Rebirths:int = 0
+    Jars:[]int = array{}
+
+var Saves:weak_map(player, lab_save) = map{}
+
+# 1234 -> "1.2K", 5600000 -> "5.6M"
+Short(V:float):string =
+    if (V >= 1000000000.0) then OneDecimal(V / 1000000000.0, "B")
+    else if (V >= 1000000.0) then OneDecimal(V / 1000000.0, "M")
+    else if (V >= 1000.0) then OneDecimal(V / 1000.0, "K")
+    else if (I := Floor[V]) then "{I}"
+    else "0"
+
+OneDecimal(V:float, Suffix:string):string =
+    if (W := Floor[V], T := Floor[V * 10.0]) then "{W}.{T - W * 10}{Suffix}" else "?{Suffix}"
+
+RarityMaterial(R:int):material =
+    case (R):
+        0 => Materials.MI_Rarity_Common{}
+        1 => Materials.MI_Rarity_Uncommon{}
+        2 => Materials.MI_Rarity_Rare{}
+        3 => Materials.MI_Rarity_Epic{}
+        4 => Materials.MI_Rarity_Legendary{}
+        5 => Materials.MI_Rarity_Mythic{}
+        _ => Materials.MI_Rarity_Secret{}
+
+JarCost(J:jar_roll):float =
+    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult else 0.0
+
+shelf_slot := class:
+    var Roll:?jar_roll = false
+    var Busy:logic = false          # its jar is being carried by a thief
+
+lab := class:
+    Index:int
+    var Owner:?player = false
+    var Pending:float = 0.0         # money waiting on the collect pad
+    var Slots:[]shelf_slot = array{}
+    var Locking:logic = false
+
+belt_item := class:
+    Index:int
+    Bought:event() = event(){}
+    var Roll:jar_roll = jar_roll{Rarity := 0, Mutation := 0}
+    var Active:logic = false
+
+carry := class:
+    Roll:jar_roll
+    FromLab:int
+    FromShelf:int
+    Stop:event() = event(){}
+
+# Event handlers that need to remember which lab / shelf / belt slot / player they belong to.
+shelf_handler := class:
+    Game:monster_lab_game
+    Lab:int
+    Shelf:int
+    OnPress(A:agent):void = Game.ShelfPressed(A, Lab, Shelf)
+
+lab_handler := class:
+    Game:monster_lab_game
+    Lab:int
+    OnHome(A:agent):void = Game.HomeEntered(A, Lab)
+    OnCollect(A:agent):void = Game.CollectEntered(A, Lab)
+    OnLock(A:agent):void = Game.LockPressed(A, Lab)
+
+belt_handler := class:
+    Game:monster_lab_game
+    Index:int
+    OnPress(A:agent):void = Game.BeltPressed(A, Index)
+
+hit_handler := class:
+    Game:monster_lab_game
+    Who:agent
+    OnDamaged(R:damage_result):void = Game.DropCarry(Who)
+    OnEliminated(R:elimination_result):void = Game.DropCarry(Who)
+
+monster_lab_game := class(creative_device):
+    @editable ShelfButtons:[]button_device = array{}     # 8 labs x 6, lab-major
+    @editable ShelfJars:[]creative_prop = array{}        # same order as ShelfButtons
+    @editable Doors:[]barrier_device = array{}           # one per lab
+    @editable LockButtons:[]button_device = array{}
+    @editable HomeZones:[]mutator_zone_device = array{}  # covers the lab: deliver stolen jars here
+    @editable CollectPads:[]mutator_zone_device = array{}
+    @editable Spawners:[]player_spawner_device = array{}
+    @editable BeltButtons:[]button_device = array{}
+    @editable BeltJars:[]creative_prop = array{}
+    @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
+    @editable BeltLength:float = 6000.0                  # the belt runs from this device along +X
+    @editable BeltSeconds:float = 30.0
+    @editable SpawnEvery:float = 3.0
+    @editable CarryHeight:float = 150.0
+    @editable LockSeconds:float = 60.0
+    @editable LockCooldown:float = 30.0
+
+    var Labs:[]lab = array{}
+    var BeltItems:[]belt_item = array{}
+    var ShelfHome:[]transform = array{}
+    var LabOf:[player]int = map{}
+    var Cash:[player]float = map{}
+    var Rebirths:[player]int = map{}
+    var Carrying:[agent]carry = map{}
+    var Huds:[player]text_block = map{}
+    var Notices:[player]string = map{}
+
+    OnBegin<override>()<suspends>:void =
+        set Labs = for (L := 0..Doors.Length - 1):
+            lab{Index := L, Slots := for (S := 0..ShelvesPerLab - 1) do shelf_slot{}}
+        set ShelfHome = for (J : ShelfJars) do J.GetTransform()
+        set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
+        for (J : ShelfJars) do J.Hide()
+        for (D : Doors) do D.Disable()
+        for (L -> B : LockButtons):
+            B.SetInteractionText(MakeMsg("Lock door"))
+            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        for (L -> Z : HomeZones) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnHome)
+        for (L -> Z : CollectPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnCollect)
+        for (L := 0..Doors.Length - 1, S := 0..ShelvesPerLab - 1, B := ShelfButtons[L * ShelvesPerLab + S]):
+            B.SetInteractionText(MakeMsg("Steal jar"))
+            B.InteractedWithEvent.Subscribe(shelf_handler{Game := Self, Lab := L, Shelf := S}.OnPress)
+        for (I -> B : BeltButtons):
+            B.InteractedWithEvent.Subscribe(belt_handler{Game := Self, Index := I}.OnPress)
+            Park(I)
+        for (Sp : Spawners) do Sp.SpawnedEvent.Subscribe(OnSpawned)
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
+        spawn{ RunBelt() }
+        spawn{ SaveLoop() }
+        IncomeLoop()
+
+    # ---------- players ----------
+    OnPlayerAdded(P:player):void =
+        var Free:int = -1
+        for (L -> Lab : Labs, Free < 0, not Lab.Owner?) do set Free = L
+        if (Lab := Labs[Free]):
+            set Lab.Owner = option{P}
+            set Lab.Pending = 0.0
+            if (set LabOf[P] = Free) {}
+            Save := if (S := Saves[P]) then S else lab_save{}
+            if (set Cash[P] = Save.Cash) {}
+            if (set Rebirths[P] = Save.Rebirths) {}
+            for (S -> Code : Save.Jars, Code >= 0, Rar := Quotient[Code, 100], Mut := Mod[Code, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut}, Home)
+            MakeHud(P)
+        else:
+            Print("[MonsterLab] no free lab for a player")
+
+    OnPlayerRemoved(P:player):void =
+        DropCarry(P)
+        if (L := LabOf[P], Lab := Labs[L]):
+            set Lab.Owner = false
+            set Lab.Pending = 0.0
+            for (S -> Slot : Lab.Slots):
+                set Slot.Roll = false
+                if (Jar := ShelfJars[L * ShelvesPerLab + S], not Slot.Busy?) then Jar.Hide()
+
+    OnSpawned(A:agent):void =
+        if (FC := A.GetFortCharacter[]):
+            H := hit_handler{Game := Self, Who := A}
+            FC.DamagedEvent().Subscribe(H.OnDamaged)
+            FC.EliminatedEvent().Subscribe(H.OnEliminated)
+            if (P := player[A], L := LabOf[P], Z := HomeZones[L]):
+                if (FC.TeleportTo[Z.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}, IdentityRotation()]) {}
+
+    # ---------- belt ----------
+    BeltStart():vector3 = GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}
+
+    Park(I:int):void =
+        if (Jar := BeltJars[I], B := BeltButtons[I], Item := BeltItems[I]):
+            set Item.Active = false
+            Jar.Hide()
+            B.Disable()
+            Under := BeltStart() - vector3{X := 0.0, Y := 0.0, Z := 2000.0}
+            if (Jar.TeleportTo[Under, IdentityRotation()]) {}
+            if (B.TeleportTo[Under, IdentityRotation()]) {}
+
+    RunBelt()<suspends>:void =
+        loop:
+            Sleep(SpawnEvery)
+            var Free:int = -1
+            for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
+            if (Item := BeltItems[Free]) then spawn{ RideBelt(Item) }
+
+    RideBelt(Item:belt_item)<suspends>:void =
+        if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
+            set Item.Roll = RollJar(1.0, 1.0)
+            set Item.Active = true
+            Start := BeltStart()
+            End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
+            Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
+            Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
+            if (Jar.TeleportTo[Start, IdentityRotation()]) {}
+            if (B.TeleportTo[Start - Low, IdentityRotation()]) {}
+            Jar.Show()
+            B.Enable()
+            Buyable := if (R := Rarities[Item.Roll.Rarity], R.Buyable?) then true else false
+            if (Buyable?):
+                B.SetInteractionText(MakeMsg("Buy {JarLabel(Item.Roll)} ${Short(JarCost(Item.Roll))}"))
+            else:
+                B.SetInteractionText(MakeMsg("{JarLabel(Item.Roll)} (steal only)"))
+            race:
+                Item.Bought.Await()
+                sync:
+                    Jar.MoveTo(End, IdentityRotation(), BeltSeconds)
+                    B.MoveTo(End - Low, IdentityRotation(), BeltSeconds)
+            Park(Item.Index)
+
+    BeltPressed(A:agent, I:int):void =
+        if (P := player[A], Item := BeltItems[I], Item.Active?, L := LabOf[P], Lab := Labs[L]):
+            Cost := JarCost(Item.Roll)
+            if (not (R := Rarities[Item.Roll.Rarity], R.Buyable?)):
+                Notify(P, "Secret jars can't be bought, only stolen")
+            else if (C := Cash[P], C < Cost):
+                Notify(P, "Need ${Short(Cost)}")
+            else if (S := FreeShelf[Lab], C := Cash[P], Jar := BeltJars[I]):
+                if (set Cash[P] = C - Cost) {}
+                From := Jar.GetTransform()
+                set Item.Active = false
+                Item.Bought.Signal()
+                PlaceJar(L, S, Item.Roll, From)
+                Notify(P, "Bought {JarLabel(Item.Roll)}!")
+                SavePlayer(P)
+            else:
+                Notify(P, "Your shelves are full")
+
+    # ---------- shelves ----------
+    FreeShelf(Lab:lab)<decides><transacts>:int =
+        var Found:int = -1
+        for (S -> Slot : Lab.Slots, Found < 0, not Slot.Roll?, not Slot.Busy?) do set Found = S
+        Found >= 0
+        Found
+
+    # Shows the shelf's jar with this roll; it glides from From to the shelf.
+    PlaceJar(L:int, S:int, Roll:jar_roll, From:transform):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Jar := ShelfJars[L * ShelvesPerLab + S], Home := ShelfHome[L * ShelvesPerLab + S]):
+            set Slot.Roll = option{Roll}
+            set Slot.Busy = false
+            Jar.SetMaterial(RarityMaterial(Roll.Rarity))
+            if (Jar.TeleportTo[From.Translation, IdentityRotation()]) {}
+            Jar.Show()
+            spawn{ GlideHome(Jar, Home) }
+
+    GlideHome(Jar:creative_prop, Home:transform)<suspends>:void =
+        Jar.MoveTo(Home.Translation, Home.Rotation, 0.8)
+
+    ShelfPressed(A:agent, L:int, S:int):void =
+        if (P := player[A]):
+            if (Own := LabOf[P], Own = L):
+                Notify(P, "That's yours. Steal from other labs!")
+            else if (Carrying[A]):
+                Notify(P, "You're already carrying a jar")
+            else if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?):
+                StartCarry(A, L, S, Roll)
+
+    # ---------- stealing ----------
+    StartCarry(A:agent, L:int, S:int, Roll:jar_roll):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S]):
+            set Slot.Roll = false
+            set Slot.Busy = true
+            C := carry{Roll := Roll, FromLab := L, FromShelf := S}
+            if (set Carrying[A] = C) {}
+            CarrySlow.Activate(A)
+            if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
+            if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
+            spawn{ FollowCarrier(A, C) }
+
+    FollowCarrier(A:agent, C:carry)<suspends>:void =
+        if (Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf]):
+            race:
+                C.Stop.Await()
+                loop:
+                    if (FC := A.GetFortCharacter[]):
+                        Jar.MoveTo(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, IdentityRotation(), 0.1)
+                    else:
+                        Sleep(0.1)
+
+    EndCarry(A:agent, C:carry):void =
+        C.Stop.Signal()
+        CarrySlow.Deactivate(A)
+        var Kept:[agent]carry = map{}
+        for (K -> V : Carrying, K <> A) do set Kept = ConcatenateMaps(Kept, map{K => V})
+        set Carrying = Kept
+
+    # Hit, eliminated or left while carrying: the jar flies back to its shelf.
+    DropCarry(A:agent):void =
+        if (C := Carrying[A]):
+            EndCarry(A, C)
+            if (Lab := Labs[C.FromLab], Slot := Lab.Slots[C.FromShelf], Jar := ShelfJars[C.FromLab * ShelvesPerLab + C.FromShelf], Home := ShelfHome[C.FromLab * ShelvesPerLab + C.FromShelf]):
+                set Slot.Busy = false
+                if (Lab.Owner?):
+                    set Slot.Roll = option{C.Roll}
+                    spawn{ GlideHome(Jar, Home) }
+                else:
+                    Jar.Hide()
+            if (P := player[A]) then Notify(P, "Dropped it!")
+
+    HomeEntered(A:agent, L:int):void =
+        if (P := player[A], Own := LabOf[P], Own = L, C := Carrying[A], Lab := Labs[L]):
+            if (S := FreeShelf[Lab]):
+                Idx := C.FromLab * ShelvesPerLab + C.FromShelf
+                EndCarry(A, C)
+                if (Victim := Labs[C.FromLab], Slot := Victim.Slots[C.FromShelf], J := ShelfJars[Idx], Home := ShelfHome[Idx]):
+                    From := J.GetTransform()
+                    set Slot.Busy = false
+                    J.Hide()
+                    if (J.TeleportTo[Home.Translation, Home.Rotation]) {}
+                    if (VP := Victim.Owner?) then SavePlayer(VP)
+                    PlaceJar(L, S, C.Roll, From)
+                Notify(P, "Stolen: {JarLabel(C.Roll)}!")
+                SavePlayer(P)
+            else:
+                Notify(P, "Your shelves are full")
+
+    # ---------- money ----------
+    LabRate(Lab:lab):float =
+        var Total:float = 0.0
+        for (Slot : Lab.Slots, J := Slot.Roll?) do set Total += JarIncome(J)
+        Mult := if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
+        Total * Mult
+
+    IncomeLoop()<suspends>:void =
+        loop:
+            Sleep(1.0)
+            for (Lab : Labs, Lab.Owner?) do set Lab.Pending += LabRate(Lab)
+            for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab)
+
+    CollectEntered(A:agent, L:int):void =
+        if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L], Lab.Pending > 0.0, C := Cash[P]):
+            Got := Lab.Pending
+            if (set Cash[P] = C + Got) {}
+            set Lab.Pending = 0.0
+            Notify(P, "+${Short(Got)}")
+            SavePlayer(P)
+
+    # ---------- lock ----------
+    LockPressed(A:agent, L:int):void =
+        if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L]):
+            if (Lab.Locking?) then Notify(P, "Lock is cooling down")
+            else spawn{ LockLab(L, P) }
+
+    LockLab(L:int, P:player)<suspends>:void =
+        if (Lab := Labs[L], Door := Doors[L]):
+            set Lab.Locking = true
+            Door.AddToIgnoreList(P)
+            Door.Enable()
+            Notify(P, "Door locked")
+            Sleep(LockSeconds)
+            Door.Disable()
+            Door.RemoveAllFromIgnoreList()
+            Notify(P, "Door open!")
+            Sleep(LockCooldown)
+            set Lab.Locking = false
+
+    # ---------- HUD and saving ----------
+    MakeHud(P:player):void =
+        T := text_block{DefaultTextColor := NamedColors.White}
+        Ui := canvas:
+            Slots := array:
+                canvas_slot:
+                    Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.0}, Maximum := vector2{X := 0.5, Y := 0.0}}
+                    Offsets := margin{Top := 90.0, Left := 0.0, Right := 0.0, Bottom := 0.0}
+                    Alignment := vector2{X := 0.5, Y := 0.0}
+                    SizeToContent := true
+                    Widget := T
+        if (PUI := GetPlayerUI[P]):
+            PUI.AddWidget(Ui)
+            if (set Huds[P] = T) {}
+
+    UpdateHud(P:player, Lab:lab):void =
+        if (T := Huds[P], C := Cash[P]):
+            N := if (S := Notices[P], S <> "") then "      {S}" else ""
+            T.SetText(MakeMsg("CASH ${Short(C)}    +${Short(LabRate(Lab))}/s    ON PAD ${Short(Lab.Pending)}{N}"))
+
+    Notify(P:player, Text:string):void =
+        if (set Notices[P] = Text) {}
+        spawn{ ClearNotice(P, Text) }
+
+    ClearNotice(P:player, Text:string)<suspends>:void =
+        Sleep(3.0)
+        if (Now := Notices[P], Now = Text, set Notices[P] = "") {}
+
+    SavePlayer(P:player):void =
+        if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
+            Jars := for (Slot : Lab.Slots):
+                if (J := Slot.Roll?) then J.Rarity * 100 + J.Mutation else -1
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars}) {}
+
+    SaveLoop()<suspends>:void =
+        loop:
+            Sleep(30.0)
+            for (P -> L : LabOf) do SavePlayer(P)

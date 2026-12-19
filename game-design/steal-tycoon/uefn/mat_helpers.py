@@ -2,7 +2,7 @@
 #   exec(open(r'<vault>/game-design/steal-tycoon/uefn/mat_helpers.py').read())
 # Gotchas: PreSkinnedPosition only via VertexInterpolator; Frac node fails from Python -> x - floor(x).
 import unreal as X
-ROOT = '/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/StealTycoon'
+ROOT = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'
 mel = X.MaterialEditingLibrary
 at = X.AssetToolsHelpers.get_asset_tools()
 G = {}

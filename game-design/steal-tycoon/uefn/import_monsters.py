@@ -1,7 +1,7 @@
 # Import Blender game models into UEFN (run via the MCP execute_python tool; P = output collector).
 # Set NAMES first, e.g. NAMES=[('fungo','Fungo')]. Imports SK + idle anim + textures (normal: TC_NORMALMAP, sRGB off, green flipped) and makes MI_<Name>Meshy on M_MonsterTex.
 X=unreal
-R='/2c5cb15c-15b3-487f-a6c5-0e3a346f9c6e/StealTycoon'
+R='/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'
 SRC='C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/'
 at=X.AssetToolsHelpers.get_asset_tools()
 def task(f, dest, name, opts=None):
