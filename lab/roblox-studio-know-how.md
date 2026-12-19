@@ -128,6 +128,12 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - The viewport was 1736x586 (panels eat the height): FOV 70 vertical is ~128 deg across, so stills look warped and a 9:16 crop is only ~330 px wide. Give the viewport a tall window (close bottom panels) before judging or rendering.
 - Creator Store search hits are mostly keyword-stuffed spam uploads; rank by toolbox API votes + verified + scriptCount 0 + meshPart count, then look.
 - Never start Roblox Studio from the Start menu while it is open: that entry runs RobloxStudioInstaller, which closes the open Studio (it happened 2026-12-11; cloud autosave kept the work). Reach the open window through the taskbar instead. The studio_id changes after a restart: call list_roblox_studios again.
+- Opening Studio when it is NOT running (2026-12-19): run the exe itself, never the Start menu/installer:
+  `%LOCALAPPDATA%\Roblox\Versions\version-*\RobloxStudioBeta.exe -task EditPlace -placeId 115403878921302 -universeId 10783049335`
+  (opens 3newwwww straight away, MCP connects in ~40 s; new studio_id -> set REC_STUDIO for run_luau/run_set).
+- Blank grey screen_capture = Studio window minimized (it renders nothing). Restore it BEHIND zaiyh's windows without
+  focus: user32 ShowWindow(h, 4) then SetWindowPos(h, HWND_BOTTOM=1, flags 0x13). Also check CurrentCamera.FieldOfView
+  before judging a capture: a past video left it at 20.5 (looked like the camera was 5 studs from everything).
 - Viewport set up 2026-12-11: Avatar Settings and Terrain Editor closed, ribbon collapsed (double-click a ribbon tab) -> 1452x823.
 - **Roblox Studio videos are 30 fps** like Old Souls (zaiyh, 2026-12-11; briefly 60, changed back the same day): frame(t) at t = i/30, ffmpeg -r 30.
 
