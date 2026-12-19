@@ -49,7 +49,7 @@ class Studio:
         return self.text(r)
 
     def capture(self, cid="rec"):
-        r = self.call("screen_capture", {"capture_id": cid})
+        r = self.call("screen_capture", {"capture_id": cid, "datamodel_type": "Edit"})   # required since the 2026-12 Studio MCP update
         for c in r.get("content", []):
             if c.get("type") == "image": return base64.b64decode(c["data"])
         raise RuntimeError("no image: " + self.text(r)[:300])

@@ -18,10 +18,16 @@ local function lens(base, p0, p1, l0, l1, u, T)
   return lens0(base, p0, p1, l0, l1, u, T)
 end
 local shot0 = shot
+-- near-static shots get a slow zoom-in (a push without moving the lens into anything; Back Row lesson, video_check motion)
+local ZOOM = {}
+for id in ("s28 s29 s30 s31 s32 s33 s34 s35 s36 s37 s37b s56 s57 s58 s59 s60 s61 s63a s63b s64 s65 s66a s67"):gmatch("%S+") do ZOOM[id] = true end
 local function shot(t0, t1, name, set, fn)
-  local k = PULLS[name:match("^(%S+)")]
-  if not k then return shot0(t0, t1, name, set, fn) end
-  return shot0(t0, t1, name, set, function(...) PULL = k; local a, b = fn(...); PULL = 1; return a, b end)
+  local id = name:match("^(%S+)"); local k = PULLS[id] or 1
+  return shot0(t0, t1, name, set, function(t, u, ...)
+    PULL = k; local a, b = fn(t, u, ...); PULL = 1
+    if ZOOM[id] and b then b = b * (1.05 - 0.10 * u) end   -- mid-shot size unchanged (shot_mix)
+    return a, b
+  end)
 end
 
 -- solver camera: from the rig's real head, `ang` degrees off the way it faces, `dist` studs out, `dy` up; pulled in
@@ -229,7 +235,7 @@ shot(38.36, 39.78, "s27 tower stairs", "stairs", function(t, u, d, T)
   local v = actor("Vera"); local pv = onStairs(v, kv, 5.4, t); face(v, "Vera", nil)
   local th = actor("Theo"); local pt = onStairs(th, kv - 1.6, 5.4, t + 0.5); face(th, "Theo", "happy"); head(th, 10, 0)
   local cp = stairPos(kv + 3.0, 5.0); local cy = 4 + kv + 3.0 + 2.6   -- ahead of them up the stairs: they climb toward the lens
-  local mid = (pv + pt) / 2
+  local mid = (pv + pt) / 2; mid = V(mid.X, 4 + kv - 0.8 + 3.45, mid.Z)   -- smooth height: the step-snapped feet made the look jump (video_check pops)
   return lens(V(0, 0, 0), V(cp.X, cy, cp.Z), V(cp.X, cy + 0.3, cp.Z), mid + V(0, 3.4, 0), mid + V(0, 3.6, 0), u, T), 60
 end)
 -- Vera at the top of the stairs, on the hall's tower end (z -33), looking down the hall: s28-s31, s48, s49
@@ -570,7 +576,7 @@ end)
 -- s46b in a cell: outside the bars, a guard tosses his shield in, then the door slams in front of his face
 shot(62.11, 63.39, "s46b in a cell", "cell", function(t, u, d, T)
   cellFx(T); plug(0)
-  door(100 * (1 - ease((u - 0.45) / 0.2)))
+  door(100 * (1 - ease((u - 0.4) / 0.4)))   -- slower slam: a 0.2 swing read as pops
   local th = actor("Theo"); put(th, CO.X + 1.2, 3, -2.2, CO.X + 1.2, 20); clip(th, "breathing_idle", T); face(th, "Theo", u > 0.6 and "sad2" or "shocked2")
   local g = actor("Knight", "Drag1"); put(g, CO.X + 3.4, 3, 2.6, CO.X + 1, -20); clip(g, "breathing_idle", T)
   local k = ease(u / 0.25); arm(g, "R", 40 + 60 * k, 0)
