@@ -7,6 +7,17 @@ tags: [game-design, tycoon, lessons]
 
 Newest at the top. Each lesson says what happened, the rule, and how to apply it.
 
+## Playtest 2 (2026-12-19)
+
+**UI: replace Fortnite's base HUD, don't add to it.**
+- **What happened:** the new HUD added Verse panels, but Fortnite's own health and shield bars stayed. zaiyh: "you were supposed to make a better UI. Instead, you just kept the Fortnite base UI." He also found the panels bland next to Steal the Brainrot.
+- **Rule:** a UI pass hides every base element he didn't ask to keep (he keeps only the sprint bar) and is judged against STB's UI from pictures before he sees it.
+- **Check:** before sending UI, list each base HUD element as hidden or kept, and put a side-by-side with an STB frame.
+
+**Jars: when he says the look doesn't work, remove it; don't shrink it.**
+- **What happened:** jars were flattened into a glowing disc under each monster. He wants no jar at all, and rarity shown as colour around the monster, plus rarity, income and price readable over its head from a distance.
+- **Rule:** when zaiyh rejects a visual, take it out. Don't keep a smaller leftover version of it.
+
 ## How we work with zaiyh
 
 **1. One working chat, not a relay.**

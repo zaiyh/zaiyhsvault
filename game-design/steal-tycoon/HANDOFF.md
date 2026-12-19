@@ -25,6 +25,16 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
+## Playtest 2 notes (2026-12-19), built, untested in game
+1. Jars gone. PB_Jar now shows SM_Aura (blender/aura_mesh.py + uefn/build_aura.py): a rarity-coloured glow pad with streaks fading up (Fortnite loot style), MI_Aura_<Rarity>. A creative prop takes its mesh from the class default `static_mesh` (CDO), not from the component template. Every PB_Mon_* prop also had a hidden jar Cylinder, now cleared.
+2. Floating tags: 64 shelf + 10 belt billboards (uefn/place_tags.py, ShelfTags/BeltTags): name + income, plus COST on the belt. They follow walks and carries. Billboard text can't be seen in editor renders; check it in game.
+3. Base HUD hidden per player (HideBaseHud): health, shields, minimap, XP, and more. Sprint bar and interaction prompts are kept.
+4. Weapon upgrade station at every lab beside its spawn (uefn/place_upgrades.py): the sign shows the next tier and its price.
+5. Kneecapper: Class Designer slot 1, sprint 1.2x (ML2_ClassDesigner/ML2_ClassSelector, SlowSprint), plus HitCooldown 0.8 s per victim. UEFN can't change the charge boost or swing speed.
+6. Grass: M_GrassGround (uefn/make_grass_tex.py + build_grass.py) on all 16 BuilderGridPlanes, plus 260 Creative grass patches.
+7. Music: Radio device ML2_Music, "SPOOKY GOOD TUTORIAL LOOP", volume 0.35, heard everywhere.
+8. Next: UI study vs Steal the Brainrot, then a plan for zaiyh's OK before building.
+
 ## NEW REQUESTS: built 2026-12-19, untested in game (zaiyh's playtest 2 checks them)
 - Lift: the monster rises off the plinth, arcs over the thief's head, then rides there facing forward with a small bob (FollowCarrier).
 - Walk home: bought, dropped and delivered monsters land on the floor and walk at WalkSpeed 250 cm/s. Route: the lab door they're in, then the owner's door, the centre aisle, sideways to the plinth, and a hop up (StartWalk/WalkPath). While walking they can't be stolen and earn nothing (slot.Walking).
