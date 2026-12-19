@@ -8,7 +8,7 @@ runpy.run_path(os.path.join(here, "build_v1.py"))   # refreshes V1Shots.lua: hea
 v1 = open(os.path.join(here, "V1Shots.lua"), encoding="utf-8").read()
 cut = "---------------------------------------------------------------- driver"
 shots, driver = v1.split(cut)
-shots, n = re.subn(r"local FPS, END = 30, 14\.07", "local FPS, END = 30, 94.12", shots); assert n == 1
+shots, n = re.subn(r"local FPS, END = 30, 14\.07", "local FPS, END = 30, 94.78", shots); assert n == 1   # s67 hold 2.15 s after "Yes." (stage 8 ~2.5 s) but under the 3 s longest-shot limit
 act = open(os.path.join(root, "library/actions/R6Actions.lua"), encoding="utf-8").read()
 mark = "---------------------------------------------------------------- V1:"
 i = shots.index(mark)

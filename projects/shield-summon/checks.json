@@ -1,15 +1,15 @@
 {
  "tech_check": {
   "result": "PASS",
-  "unix": 1797647863.47867,
-  "at": "2026-12-18 21:37:43",
+  "unix": 1797683599.0586178,
+  "at": "2026-12-19 07:33:19",
   "target": "",
   "summary": "tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults"
  },
  "look_check": {
   "result": "PASS",
-  "unix": 1797647875.2931938,
-  "at": "2026-12-18 21:37:55",
+  "unix": 1797683610.6808712,
+  "at": "2026-12-19 07:33:30",
   "target": "out/shield-summon/sb",
   "summary": "blown 0.00%"
  },
@@ -22,22 +22,22 @@
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1797647859.4039183,
-  "at": "2026-12-18 21:37:39",
+  "unix": 1797683595.1040375,
+  "at": "2026-12-19 07:33:15",
   "target": "projects/shield-summon/studio/Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1797680646.2655332,
-  "at": "2026-12-19 06:44:06",
+  "unix": 1797683564.3386285,
+  "at": "2026-12-19 07:32:44",
   "target": "out/shield-summon/v2 --cuts out/shield-summon/cuts.txt",
   "summary": ""
  },
  "shot_mix": {
   "result": "PASS",
-  "unix": 1797647861.4612908,
-  "at": "2026-12-18 21:37:41",
+  "unix": 1797683597.054764,
+  "at": "2026-12-19 07:33:17",
   "target": "projects/shield-summon/shots.md",
   "summary": "W27 F31 M28 C8 I7, 0 closer"
  }

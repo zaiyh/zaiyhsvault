@@ -114,3 +114,15 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   denser and less see-through (transparency ~0.45, rate ~14, bigger puffs) and check it renders in the frame-by-frame
   recorder (particles need real time between frames: check s23 and s63b frames by eye). Do it after the V2 recording
   (no Studio changes while it records).
+
+## V3 (2026-12-19, after v2_yes "Yes")
+- cut_scan found 62 "late cut" faults: out/shield-summon/cuts.txt (the plan's word starts) was a frame early on ~30 cuts;
+  the Shots module rounds up. cuts.txt now comes from the module (frame -> shot); old list kept as cuts_plan.txt. 0 faults.
+- s63b steam: the ParticleEmitter ran in real time between recorder frames (empty or jumping). Replaced by 7 smoke
+  BillboardGuis driven by the video clock in placeBowl (peak opacity 0.85). Re-recorded s23-s25, s63b-s64.
+- End hold: END 94.78 (s67 2.98 s, under the 3 s limit), music fades 2.15 s after "Yes." (mix --tail 2.14).
+- Motion fell to 68% (the detail-flicker fix took away fake motion): ZOOM2 firmer zoom-in (fov x 1.08 -> 0.92) on
+  s12 s14 s17 s18 s19 s47 s48 s50 s51 s52 s53. video_check 71% PASS, but look_deep camera zoom 1.58x / pan 1.34x of Old
+  Souls (V2 1.02x / 1.06x): told zaiyh, offered to take it back.
+- Sound pass: 55 cues (was 24; riser + magic_shimmer removed per sfx/usage.md), sounds_v2.json kept. Mix: Fallen Down,
+  --bed-db 2 --bed-tilt 6 --duck-db 3; phone band voice 3.8 dB over the music in pauses, peak -1.45 dBFS.

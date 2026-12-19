@@ -290,7 +290,7 @@ Act.setClip(function(r, c, t) R.clip(r, c, t) end)
 -- Cuts are the plan's word starts (words.json): s1 0, s2 1.15, s3 2.72, s4 3.91, s5 5.92, s6 8.22, s7 9.38, s9 10.84,
 -- s10 11.95, s11 13.19, end 14.07. zaiyh 2026-12-15: "we need talking faces and no still characters" -> every person
 -- in frame has a motion (background included) and every speaker's mouth moves; Theo's mouth stays shut (narration).
-local FPS, END = 30, 94.12
+local FPS, END = 30, 94.78
 local O, ST = V(20000, 0, 0), V(22000, 0, 0)
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
@@ -492,11 +492,14 @@ local shot0 = shot
 -- near-static shots get a slow zoom-in (a push without moving the lens into anything; Back Row lesson, video_check motion)
 local ZOOM = {}
 for id in ("s28 s29 s30 s31 s32 s33 s34 s35 s36 s37 s37b s56 s57 s58 s59 s60 s61 s63a s63b s64 s65 s66a s67"):gmatch("%S+") do ZOOM[id] = true end
+local ZOOM2 = { s12 = true, s14 = true, s17 = true, s18 = true, s19 = true, s47 = true, s48 = true, s50 = true, s51 = true, s52 = true, s53 = true }
 local function shot(t0, t1, name, set, fn)
   local id = name:match("^(%S+)"); local k = PULLS[id] or 1
   return shot0(t0, t1, name, set, function(t, u, ...)
     PULL = k; local a, b = fn(t, u, ...); PULL = 1
     if ZOOM[id] and b then b = b * (1.05 - 0.10 * u) end   -- mid-shot size unchanged (shot_mix)
+    -- the stillest held shots (V3 video_check motion 68%): a firmer zoom-in, same mid-shot size
+    if ZOOM2[id] and b then b = b * (1.08 - 0.16 * u) end
     return a, b
   end)
 end
@@ -552,8 +555,25 @@ local function bowl(key)
 end
 local function placeBowl(m, cf, t)
   m:PivotTo(cf)
-  for i = 1, 0 do local k = (t * 0.45 + i / 3) % 1; local p = m["Steam" .. i]
-    p.CFrame = cf * CFrame.new(0.25 * math.sin(i * 2 + t * 1.3), 0.6 + 1.3 * k, 0.2 * math.cos(i * 3 + t)); p.Size = V(1, 1, 1) * (0.25 + 0.4 * k); p.Transparency = 0.72 + 0.26 * k end
+  -- steam (zaiyh V3 note "fix the s63b steam"): soft smoke wisps driven by the video clock t; the ParticleEmitter
+  -- simulated in real time between recorder frames, so it was empty or jumped
+  local root = m:FindFirstChild("SteamRoot")
+  if not root then
+    local pe = m:FindFirstChild("Steam", true); if pe then pe.Enabled = false; pe:Clear() end
+    root = Instance.new("Part"); root.Name = "SteamRoot"; root.Size = V(0.1, 0.1, 0.1); root.Transparency = 1
+    root.Anchored = true; root.CanCollide = false; root.CanQuery = false; root.Parent = m
+    for i = 1, 7 do
+      local g = Instance.new("BillboardGui"); g.Name = "W" .. i; g.LightInfluence = 0; g.Adornee = root; g.Parent = root
+      local im = Instance.new("ImageLabel"); im.Size = UDim2.fromScale(1, 1); im.BackgroundTransparency = 1
+      im.Image = "rbxasset://textures/particles/smoke_main.dds"; im.ImageColor3 = Color3.fromRGB(250, 248, 242); im.Parent = g
+    end
+  end
+  root.CFrame = cf
+  for i = 1, 7 do local k = (t * 0.32 + i / 7) % 1; local g = root["W" .. i]
+    g.StudsOffsetWorldSpace = V(0.2 * math.sin(i * 2.1 + t * 1.1 + k * 3), 0.5 + 1.9 * k, 0.16 * math.cos(i * 1.7 + t * 0.9))
+    local s = 0.55 + 1.2 * k; g.Size = UDim2.fromScale(s, s)
+    g.ImageLabel.ImageColor3 = Color3.fromRGB(250, 248, 242); g.ImageLabel.ImageTransparency = 1 - 0.85 * math.sin(math.pi * k)   -- smoke_main is faint: 0.55 peak was invisible on stills; g.ImageLabel.Rotation = i * 51 + k * 50
+  end
 end
 -- lights flicker (fire, torches): every PointLight/fire light under a model, round its own base brightness
 local function flicker(model, T)

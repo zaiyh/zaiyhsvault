@@ -1,19 +1,20 @@
 [
  {
-  "type": "magic_shimmer",
+  "type": "fire_whoosh",
   "t": 0.0,
-  "gain": -4
- },
- {
-  "type": "riser",
-  "t": 0.0,
-  "gain": -12
+  "gain": -8
  },
  {
   "type": "fire",
   "t": 0.0,
-  "dur": 5.85,
-  "gain": -22
+  "gain": -22,
+  "dur": 5.85
+ },
+ {
+  "type": "room_tone",
+  "t": 0.0,
+  "gain": -14,
+  "dur": 3.93
  },
  {
   "type": "whoosh_quick",
@@ -21,9 +22,32 @@
   "gain": -8
  },
  {
+  "type": "city_traffic",
+  "t": 3.93,
+  "gain": -16,
+  "dur": 2.0
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 4.03,
+  "gain": -12,
+  "dur": 1.8
+ },
+ {
   "type": "whoosh_air",
-  "t": 5.9,
+  "t": 5.93,
   "gain": -6
+ },
+ {
+  "type": "room_tone",
+  "t": 5.93,
+  "gain": -14,
+  "dur": 8.17
+ },
+ {
+  "type": "whoosh_air",
+  "t": 9.65,
+  "gain": -8
  },
  {
   "type": "sword_shing",
@@ -36,31 +60,103 @@
   "gain": -8
  },
  {
-  "type": "magic_shimmer",
-  "t": 15.96,
-  "gain": -14
+  "type": "pop_soft_in",
+  "t": 12.17,
+  "gain": -6
+ },
+ {
+  "type": "pop_soft",
+  "t": 13.3,
+  "gain": -8
+ },
+ {
+  "type": "fire",
+  "t": 14.1,
+  "gain": -18,
+  "dur": 2.6
+ },
+ {
+  "type": "loading_soft",
+  "t": 15.88,
+  "gain": -8
+ },
+ {
+  "type": "room_tone",
+  "t": 16.7,
+  "gain": -14,
+  "dur": 12.93
  },
  {
   "type": "fire",
   "t": 19.65,
-  "dur": 3.5,
-  "gain": -12
+  "gain": -12,
+  "dur": 3.5
+ },
+ {
+  "type": "armored_run",
+  "t": 25.13,
+  "gain": -14,
+  "dur": 1.2
  },
  {
   "type": "metal_clatter",
   "t": 26.23,
-  "gain": -10
+  "gain": -8
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 27.2,
+  "gain": -14,
+  "dur": 1.97
+ },
+ {
+  "type": "fire",
+  "t": 29.63,
+  "gain": -20,
+  "dur": 6.67
+ },
+ {
+  "type": "book_thud",
+  "t": 31.38,
+  "gain": -14
+ },
+ {
+  "type": "torch_crackle",
+  "t": 36.3,
+  "gain": -18,
+  "dur": 18.0
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 36.3,
+  "gain": -12,
+  "dur": 2.0
  },
  {
   "type": "footsteps_stairs",
   "t": 38.36,
-  "dur": 2.5,
-  "gain": -16
+  "gain": -8,
+  "dur": 2.5
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 42.6,
+  "gain": -8
  },
  {
   "type": "metal_clatter",
   "t": 43.59,
-  "gain": -6
+  "gain": -8
+ },
+ {
+  "type": "whoosh_short",
+  "t": 44.3,
+  "gain": -8
+ },
+ {
+  "type": "cloth_rip",
+  "t": 44.75,
+  "gain": -8
  },
  {
   "type": "woman_scream",
@@ -70,19 +166,53 @@
  {
   "type": "armored_run",
   "t": 48.52,
-  "dur": 2.0,
-  "gain": -10
+  "gain": -6,
+  "dur": 2.0
+ },
+ {
+  "type": "room_tone",
+  "t": 54.3,
+  "gain": -14,
+  "dur": 3.2
+ },
+ {
+  "type": "iron_gate",
+  "t": 57.6,
+  "gain": -8
+ },
+ {
+  "type": "town_crowd",
+  "t": 58.6,
+  "gain": -10,
+  "dur": 2.8
  },
  {
   "type": "crowd_boo",
   "t": 59.11,
-  "dur": 3.0,
-  "gain": -10
+  "gain": -6,
+  "dur": 3.0
  },
  {
   "type": "splat",
   "t": 60.15,
-  "gain": -8
+  "gain": -4
+ },
+ {
+  "type": "splat",
+  "t": 60.67,
+  "gain": -6
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 61.4,
+  "gain": -12,
+  "dur": 0.7
+ },
+ {
+  "type": "torch_crackle",
+  "t": 61.4,
+  "gain": -20,
+  "dur": 15.57
  },
  {
   "type": "cell_door",
@@ -90,41 +220,83 @@
   "gain": -4
  },
  {
+  "type": "metal_clatter",
+  "t": 62.93,
+  "gain": -10
+ },
+ {
   "type": "drip",
   "t": 63.4,
-  "dur": 9.2,
-  "gain": -20
+  "gain": -6,
+  "dur": 9.2
  },
  {
-  "type": "torch_crackle",
-  "t": 72.6,
-  "dur": 3.29,
-  "gain": -18
- },
- {
-  "type": "magic_shimmer",
-  "t": 75.28,
-  "gain": -8
+  "type": "dark_drone",
+  "t": 74.77,
+  "gain": -10,
+  "dur": 2.2
  },
  {
   "type": "crystal_crack",
-  "t": 76.59,
+  "t": 75.9,
   "gain": -4
  },
  {
+  "type": "whoosh_air",
+  "t": 76.97,
+  "gain": -6
+ },
+ {
   "type": "stone_crumble",
-  "t": 78.26,
+  "t": 77.07,
   "gain": -4
+ },
+ {
+  "type": "thud_pile",
+  "t": 77.67,
+  "gain": -8
  },
  {
   "type": "wind_soft",
   "t": 78.88,
-  "dur": 12.93,
-  "gain": -18
+  "gain": -6,
+  "dur": 12.93
+ },
+ {
+  "type": "dark_drone",
+  "t": 82.03,
+  "gain": -14,
+  "dur": 5.5
+ },
+ {
+  "type": "fire",
+  "t": 87.67,
+  "gain": -16,
+  "dur": 1.4
+ },
+ {
+  "type": "hiss",
+  "t": 87.77,
+  "gain": -16
+ },
+ {
+  "type": "woman_scream",
+  "t": 89.12,
+  "gain": -12
+ },
+ {
+  "type": "click",
+  "t": 90.07,
+  "gain": -6
+ },
+ {
+  "type": "electric_crackle",
+  "t": 90.63,
+  "gain": -12
  },
  {
   "type": "boom_deep",
   "t": 91.76,
-  "gain": -6
+  "gain": 0
  }
 ]
