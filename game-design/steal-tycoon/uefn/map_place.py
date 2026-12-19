@@ -4,12 +4,12 @@
 # Lab-local coords (bx, by) are Blender metres x100: bx across (right = +), by depth from the front face into the lab.
 X = unreal
 G = 1152.0
-F = 1100.0                                  # |y| of every lab's front face
-LAB_X = [1000.0, 3200.0, 5400.0, 7600.0]       # 2200 pitch: ~6.6 m of grass between 1536-wide pods
+F = 1412.0                                  # |y| of every lab's front face: belt edge 412 + 5 lane tiles of 200
+LAB_X = [1300.0, 4500.0, 7700.0, 10900.0]      # 3200 pitch: ~11 m between 2048-wide pods
 F1, F2 = 30.0, 430.0                        # lab floor-1 / floor-2 top above ground
 M = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Map/'
 CUBE = '/Engine/BasicShapes/Cube'           # 100 cm cube, pivot at centre (validation-safe)
-SLOTS_B = [(-400, 400), (400, 400), (-400, 670), (400, 670), (-400, 940), (400, 940), (-400, 1210), (400, 1210)]  # plinths (bx, by)
+SLOTS_B = [(-650, 400), (650, 400), (-650, 700), (650, 700), (-650, 1000), (650, 1000), (-650, 1300), (650, 1300)]  # plinths (bx, by)
 S = X.get_editor_subsystem(X.EditorActorSubsystem)
 _c = {}
 def load(p):
@@ -46,26 +46,24 @@ def lab(i, side, cx):
     for k, (bx, by) in enumerate(SLOTS_B):
         x, y = W(bx, by); put(f'{n}Plinth{k}', 'SM_SpecimenPlinth', x, y, G + F1, yaw, folder=fold,
                               mats={slot_index('SM_SpecimenPlinth', 'Accent'): acc})
-        px, py = W(bx * 0.45, by)       # collect pad toward the runner
+        px, py = W(bx * 0.55, by)       # collect pad toward the runner
         put(f'{n}Collect{k}', 'SM_CollectPad', px, py, G + F1, yaw + 90, folder=fold)
     x, y = W(0, 160); put(n + 'CollectZone', 'SM_CollectPad', x, y, G + F1, yaw, (3.6, 2.2, 1), folder=fold, mats={slot_index('SM_CollectPad', 'Accent'): acc})
-    x, y = W(-560, 170); put(n + 'LockPad', 'SM_LockPad', x, y, G + F1, yaw, folder=fold)
-    x, y = W(0, 1420); put(n + 'RebirthPlinth', 'SM_SpecimenPlinth', x, y, G + F1, yaw, (1.2, 1.2, 1.6), folder=fold, mats={slot_index('SM_SpecimenPlinth', 'Accent'): acc})
-    # lane from the belt edge to the door: 300 wide, glowing edge strips
-    y_belt, y_door = side * 403, oy
-    ly = (y_belt + y_door) / 2; L = abs(y_door - y_belt)
-    put(n + 'Lane', CUBE, cx, ly, G + 1.5, 0, (3.0, L / 100, 0.03), folder=fold, mats={0: acc})
-    for ex in (-160, 160):
-        put(f'{n}LaneEdge{ex}', CUBE, cx + ex, ly, G + 2.5, 0, (0.2, L / 100, 0.05), folder=fold, mats={0: glw})
+    x, y = W(-820, 200); put(n + 'LockPad', 'SM_LockPad', x, y, G + F1, yaw, folder=fold)
+    x, y = W(0, 1440); put(n + 'RebirthPlinth', 'SM_SpecimenPlinth', x, y, G + F1, yaw, (1.2, 1.2, 1.6), folder=fold, mats={slot_index('SM_SpecimenPlinth', 'Accent'): acc})
+    # lane: 5 tiles from the belt edge to the door, arrows pointing at the door
+    for k in range(5):
+        put(f'{n}Lane{k}', 'SM_LaneTile', cx, side * (412 + 200 * k), G, yaw, folder=fold,
+            mats={slot_index('SM_LaneTile', 'Glow'): glw, slot_index('SM_LaneTile', 'Accent'): acc})
 
 def run():
     removed = clear()
     for i, (side, cx) in enumerate([(-1, x) for x in LAB_X] + [(1, x) for x in LAB_X]):
         lab(i, side, cx)
     # belt: 7 conveyor segments from x=-512 (just past the Machine's chute) to x=6656
-    for k in range(9):
+    for k in range(13):
         put(f'MLm_Belt{k}'.replace('MLm','MLM'), 'SM_ConveyorSeg', -512 + 1024 * k, 0, G, 0, folder='MonsterLab/Map/Belt')
-    put('MLM_BeltEndCap', CUBE, -512 + 1024 * 9 + 60, 0, G + 120, 0, (1.2, 8.2, 2.4), folder='MonsterLab/Map/Belt', mats={0: M + 'MI_Lab_Trim'})
+    put('MLM_BeltEndCap', CUBE, -512 + 1024 * 13 + 60, 0, G + 120, 0, (1.2, 8.2, 2.4), folder='MonsterLab/Map/Belt', mats={0: M + 'MI_Lab_Trim'})
     # The Machine: chute mouth (+635) lands on the belt start
     put('MLM_TheMachine', 'SM_TheMachine', -512 - 640 * 1.5, 0, G, 0, (1.5, 1.5, 1.5), folder='MonsterLab/Map/Hub')
     return f'removed {removed} placed {n_placed[0]}'

@@ -246,3 +246,20 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
   - Layout: 8 pods at x 1000/3200/5400/7600 with front faces at |y| = 1100; 9 belt segments along y = 0; Machine at x ≈ -1470.
   - Render: refs/map_v1_render.jpg.
 - NOTE: the stage-1 grey-box devices and its game device were removed. The island has no game logic until engine v2 is wired.
+- 12:16 local: MAP v2, after zaiyh's walk-through feedback ("labs wider, more space, textures, rough windows/doors/road, too bright inside").
+  - Pod: now 20.48 wide x 16 deep.
+  - Windows: frame, accent lip, reveal, tinted glass, sill, inner trim.
+  - Door: awning, pillars, hazard threshold, reveal.
+  - Side pipes added; walls and ceilings inside get a darker MI_Lab_Interior; dark runner with accent edges.
+  - Textures: blender/lab_textures.py makes seamless Panel/Metal/Floor/Slime detail and normal maps.
+  - M_LabSurface: Color x Detail, NormalMap, Tile (UVs are metres), PanU/PanV (the slime belt scrolls).
+  - Belt: skirts, ribs, bolts, rail caps with hazard stripes, light strips, slime lumps.
+  - Lanes: SM_LaneTile, 5 tiles with chevrons per lab.
+  - Spacing: labs at x 1300/4500/7700/10900, front face |y| = 1412, 13 belt segments.
+- UEFN mesh gotchas (all handled in import_map.py; rmlod.py removes auto LODs):
+  1. Imported meshes get a Nanite fallback that performance-mode and mobile players see. Auto target cut the pod from 74k to 5.6k tris. Set fallback_target = PERCENT_TRIANGLES at 1.0.
+  2. UE mis-fills concave boolean n-gons. Triangulate in Blender before export.
+  3. Shiny curved trim mirrors the sky and reads as octagons in renders. Keep trim matte (rough 0.6, metal 0.1). Check geometry with a wireframe capture (shots2.py, MODE=Wireframe).
+- Pod is 44k tris (x8 = 352k). Watch performance on mobile.
+- Machine's goo tank is hidden inside its tube; give it glass windows later.
+- Render: refs/map_v2_render.jpg. Validation 278/278.
