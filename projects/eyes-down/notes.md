@@ -19,7 +19,26 @@ Started 2026-12-19 11:25. Length target ~2:00 after the speed-up (205 wpm) -> 5.
 - Must-show on screen: people walking eyes-down in every street wide; the shadow line across Eli's desk in every
   classroom shot; the sun always in the same spot of the street wides.
 
+## zaiyh's answers (2026-12-19 11:40), script_yes
+- Title: Keep Your Eyes Down ☀️ (my pick, not objected). Script unchanged (425 words).
+- THE SUN: "a scary toothy grin, kind of menacing, otherworldly horror type of smile" (NOT my cute-creepy pick).
+- What the sun is: left open, "I want people to argue."
+- Music: he finds the track and adds it later (mix with a placeholder bed until then).
+- Voice: "the same exact settings as Shield Summon" (Adam premade pNInz6obpgDQGcFmaJgB, eleven_v4, 1 take, flow
+  nYWs2cOWLGuCjc90eJTZ, VOICE_PITCH_ST=3.5, slow_section speed 1.2 keep 0.35, reveal section speed 1.0 keep 0.6, 1.5 s tail).
+- References: Old Souls is the quality bar, BUT this is a sunny bright video: pick DAYTIME Old Souls clips for
+  light/colour; never copy his night grade.
+- Budget: "as quick as possible without losing any quality." Cut time with reuse + parallel prep, not quality.
+- Unanswered questions -> my picks stand: Eli catalog avatar (hoodie, backpack), cast as listed, new American
+  suburban school reusing Back Row desks/props, 3 sets (street world, classroom, cafeteria), same bright morning
+  every day, Eli's fate open, no on-screen day counter.
+
 ## Prep while script is with zaiyh
 - Sets (proposed): street (whole suburban block: Eli's porch, corner grocery + the orange man, crosswalk, school front,
   yard, behind the gym), classroom, cafeteria. Ending VFX (smiling sun, sky cracking, falling sky pieces, street split)
   is new: build and test it first in the sets stage.
+
+## Voice (2026-12-19 12:05)
+- ElevenLabs Adam premade pNInz6obpgDQGcFmaJgB, eleven_v4, 1 take, flow nYWs2cOWLGuCjc90eJTZ node WTTrR4otkU0oMJPBp2jA, direction tags on emotional lines (prompt in the flow). raw 155.4 s / 164 wpm, 425/425 aligned (nine fourteen interpolated).
+- VOICE_PITCH_ST=3.5 + `slow_section.py raw words_v1.json narration_pre.wav words_pre.json 348 424 1.2 0.35 1.0 0.6` (section = 'I stopped dead' .. end, 160 wpm) + 0.5 s added before 'Mrs. Kemp was wrong.' (1.1 s breath) + 1.5 s tail.
+- Result 203 wpm, 127.5 s file, voice_check no problems. Pitch (numpy autocorr): raw 140.8 Hz -> 164.9 Hz (Shield final reads 180.5 on the same measure: calmer delivery, same settings). audio/eyes-down/ (gitignored); words.json committed. Listen copy: eyes-down_voice_203wpm.mp3.
