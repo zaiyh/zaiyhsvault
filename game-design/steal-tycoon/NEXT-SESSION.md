@@ -195,3 +195,16 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
   - `StealTycoon/FX/NS_FX_Burst`: from `/Niagara/DefaultAssets/Templates/Systems/RadialBurst`; 40 sparks (size 10-22) + 6 ribbon trails (width 6), life 0.5-1 s, gravity -500, all colours linked to user var `User.Color` (HDR, default green 0.6/3/0.8). Compiles clean, saved with save_asset (no crash). Set colour per actor: `niagara_component.set_variable_linear_color('Color', c)`. Picture `refs/uefn_burst_v1.jpg` (green / Radiant gold / Secret cyan). Sparks are soft orbs (stock sprite, no texture yet).
   - Captures fail if UEFN is minimised: restore with user32 ShowWindowAsync(hwnd, 9) from PowerShell.
 - Legendary ideas proposed (not approved): Voltjaw, Mothrax, Brainstalker, Hexhound, Kraklaw.
+
+## Update 2026-12-19 15:55
+- FX done (all saved in UEFN /FX, colour = User.Color per actor): NS_FX_Burst (one-shot), NS_FX_Sparkles (looping, HangingParticulates emitter, rate 32, wind z+110, box 110x110x30 centred), NS_FX_Aura (looping, rate 20, box 140x140x150). Shot: refs/uefn_sparkles_aura_v1.jpg.
+  - Gotchas: the Fountain emitter rendered nothing in this setup, so Sparkles was rebuilt on HangingParticulates. Set Box Midpoint to 0,0,0 or the particles drift to one side. Spawn Sparkles at actor z+10.
+- Concepts collected (512px previews in refs/concepts/*_concept_N.jpg). Sheets: refs/coatrat_v2_sheet.jpg and refs/legendary_sheet.jpg. Full-res only for the picks, from flow a608UFb9fnxxdhgjRrf7 via creative_get_generations, generation ids in order 1-4:
+  - coatrat_v2: OhpH8Bf080NsVBbBoZ26 Ky3lvaflH9eOiZxfBiQp u66cLTNG20WTTLTKiHM3 rhmOBIoRvsqOp8U1LirU
+  - voltjaw: DnVS52qz5C4YFl7GDPZn KfatHs3EeKzYfpAAnDI5 5QeLVnwF9QimIBUYusHD IkMtgI3dHrYZe9epnLKU
+  - mothrax: 4kPd603kIlkz1TLt52tC 4x1B3M8Qtliour9079GH aN3xlEHxOKcmuOd3n7E6 KWwc75NiqHM1brTEM7Ot
+  - brainstalker: QyCqElaoTaKYKVFjeAol iyXzEleHj8PAobl9jkkc GshOPg5Z9m4DxY9iccVw 7SHIs6MzcAFAdCNCSkME
+  - hexhound: wMPhv1aqAW2T93fE18nJ 207aNpTxLkVDRXM6cDLK WUF5laPXFh83PCjUBuzK A30IlkgmtbRzP1oEE58z
+  - kraklaw: aR585jvrZH3Z7SaHUCQr O0wPgkjfGFuVdEPJFXZu h7zCB7tCQ6syuGsGtq9W sPR0uHgxLQTppDoPfYGk
+- Claude's picks: Coatrat 2, Voltjaw 4, Mothrax 3, Brainstalker 4, Hexhound 4, Kraklaw 3. Meshy risks: fur (Mothrax, Voltjaw) melted Coatrat v1; thin legs and scythes (Brainstalker, Coatrat v2 tail).
+- The batch cost about 3,610 ElevenLabs credits (some images were charged 190, not 95). No Meshy credits spent; about 725 left. Waiting on zaiyh's picks.
