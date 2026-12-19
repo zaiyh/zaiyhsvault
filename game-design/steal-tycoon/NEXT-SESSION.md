@@ -208,3 +208,9 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
   - kraklaw: aR585jvrZH3Z7SaHUCQr O0wPgkjfGFuVdEPJFXZu h7zCB7tCQ6syuGsGtq9W sPR0uHgxLQTppDoPfYGk
 - Claude's picks: Coatrat 2, Voltjaw 4, Mothrax 3, Brainstalker 4, Hexhound 4, Kraklaw 3. Meshy risks: fur (Mothrax, Voltjaw) melted Coatrat v1; thin legs and scythes (Brainstalker, Coatrat v2 tail).
 - The batch cost about 3,610 ElevenLabs credits (some images were charged 190, not 95). No Meshy credits spent; about 725 left. Waiting on zaiyh's picks.
+
+## Update 2026-12-19 11:10 (local)
+- zaiyh approved all six picks. Meshy ran all six (about 210 credits; about 515 left). The raw models are clean, fur included: refs/meshy_legendaries_raw.jpg.
+- Baked with meshy_to_game.py (Legendaries 15K tris; Coatrat 12K). Idles: Mothrax bat, Kraklaw slime, the rest bear. GOTCHA: pass the Name arg as `<Cap>_Meshy` (I passed `<Cap>` and had to rename the files to `<Cap>_Meshy*`, because import_monsters.py expects that).
+- Imported to UEFN <Cap>_Meshy folders and saved. Coatrat v2 REPLACED v1 (raw v1 is still in meshy/raw/coatrat). Shot: refs/uefn_legendaries_v1.jpg.
+- Open: all are 230 tall like the Commons (suggest a bigger in-game scale for Legendaries). Emissive glow (Voltjaw lightning, Mothrax wing eyes, Brainstalker brain, Hexhound lava, Kraklaw tail) is flat because M_MonsterTex has no emissive; the brain came out pale.
