@@ -43,7 +43,7 @@ for L in range(8):
     part(CUBE, x + 0, y, F + 66, 8, 118, 128, SHELL)
     part(CUBE, x + 6, y, F + 80, 6, 24, 60, gold)                   # arrow shaft
     for d in (-1, 1):                                                # arrow head: two bars at 45 degrees
-        part(CUBE, x + 6, y + d * 20, F + 140, 6, 16, 62, gold, roll=d * 45)
+        part(CUBE, x + 6, y + d * 20, F + 140, 6, 16, 62, gold, roll=-d * 45)
     # move the button onto the console front and the sign above it
     if f'ML2_Upg{L}' in A:
         A[f'ML2_Upg{L}'].set_actor_location(X.Vector(x + 40, y, F), False, False)
