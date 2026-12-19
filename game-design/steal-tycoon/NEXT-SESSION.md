@@ -239,3 +239,10 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
   3. Deleted two stale EntityPrefabs (Grinbat/Grinbat, Grinbat_Meshy/Grinbat_Meshy). They still pointed at the Beast Train mount after migration and nothing referenced them.
   4. Re-imported Coatrat v2 with a fresh skeleton (v2 had been imported over v1's skeleton).
 - Run validation yourself: EditorValidatorSubsystem.validate_assets_with_settings over the /501b7e32... package path (script: scratchpad val2.py, copy in uefn/validate.py).
+- 13:40 local: MAP v1 placed from our own meshes. Pieces:
+  - blender/lab_props.py: plinth, collect pad, lock pad, conveyor segment, The Machine, laser frame and bar.
+  - uefn/import_map.py: StealTycoon/Map meshes, M_LabSurface, and one accent/glow MI per lab.
+  - uefn/map_place.py: idempotent; clears MLM_* and the obsolete ML_* stage-1 devices.
+  - Layout: 8 pods at x 1000/3200/5400/7600 with front faces at |y| = 1100; 9 belt segments along y = 0; Machine at x ≈ -1470.
+  - Render: refs/map_v1_render.jpg.
+- NOTE: the stage-1 grey-box devices and its game device were removed. The island has no game logic until engine v2 is wired.
