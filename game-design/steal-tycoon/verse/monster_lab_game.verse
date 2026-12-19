@@ -11,6 +11,8 @@ using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 using { /Verse.org/Colors }
 using { /Verse.org/Assets }
+using { /Verse.org/Input }
+using { /Fortnite.com/Input/Character }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
 using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
@@ -173,6 +175,7 @@ monster_lab_game := class(creative_device):
     var Carrying:[agent]carry = map{}
     var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
     var MenuOpen:[player]logic = map{}
+    var BarItems:[player][]monster_bar_item = map{}
     var Shops:[player]WBP_MonsterShop = map{}
     var ShopOpen:[player]logic = map{}
     var Steals:[player]int = map{}   # shortcut: not saved yet; add to lab_save if zaiyh wants it kept
@@ -338,6 +341,7 @@ monster_lab_game := class(creative_device):
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
             MakeHud(P)
+            ListenBar(P)
             HideBaseHud(P)
             RefreshUpgrade(P)
         else:
@@ -370,6 +374,9 @@ monster_lab_game := class(creative_device):
             if (P := player[A]):
                 T := if (Have := Tiers[P]) then Have else 1
                 if (G := Granters[T - 1]) then G.GrantItem(A)
+                if (not (Have := BarItems[P], StillHeld[Have])):
+                    NewBar := GiveBarItems(P)
+                    if (set BarItems[P] = NewBar) {}
                 if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
                     X := Sp.GetTransform()
                     if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]) {}
@@ -895,6 +902,30 @@ monster_lab_game := class(creative_device):
             set W.Row7Reb = MakeMsg(Reb)
             set W.Row7Steals = MakeMsg(St)
             set W.Row7Cash = MakeMsg(C)
+
+    # ---------- bottom item bar ----------
+    # Fire (left click / RT / mobile fire button) while holding a bar item uses it. shortcut: relies on WeaponPrimary
+    # firing for held custom items once RangedWeaponMapping is added; untested in game.
+    ListenBar(P:player):void =
+        if (PI := GetPlayerInput[P]):
+            PI.AddInputMapping(RangedWeaponMapping)
+            PI.GetInputEvents(WeaponPrimary).TriggerActivationEvent.Subscribe(OnBarFire)
+
+    OnBarFire(Ev:tuple(player, logic)):void =
+        P := Ev(0)
+        if (Have := BarItems[P]):
+            for (C : Have, C.IsEquipped[]) do UseBarItem(P, C.Slot)
+
+    UseBarItem(P:player, Slot:int):void =
+        if (Slot = 0) then OpenShop(P)
+        else if (Slot = 1) then Notify(P, "Weapons are coming soon")
+        else if (Slot = 2) then Notify(P, "Speed boost: coming soon")
+        else if (Slot = 3) then Notify(P, "Game passes: coming soon")
+        else if (Slot = 4):
+            if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
+                X := Sp.GetTransform()
+                if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
+                    Notify(P, "Back home!")
 
     # ---------- Monster Shop (demo) ----------
     # shortcut: the purchase is SIMULATED (no V-Bucks). Real V-Bucks = /UnrealEngine.com/Marketplace entitlement_offer +

@@ -111,3 +111,14 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
   but needs Epic's in-island transactions setup + a published island; nothing wired yet.
 - Untested in game. Known: Back key is mapped on both CLOSE and BACK (only one is ever visible); controller focus starts on BUY,
   the confirm screen may need a d-pad press to focus CONFIRM.
+
+## Bottom item bar, option 1 (2026-12-19, untested in game)
+- Custom items (Scene Graph, Beta). Prefabs `StealTycoon/Items/Item_Bar{Shop,Weapon,Speed,Passes,Home}`: monster_bar_item (Slot 0-4),
+  icon_component (T_Bar_<Name> from HypeHUD design MonsterHotbarIcons), description_component (name/description EMPTY: message
+  fields can't be set from Python, set them in the prefab editor), BasicShapes_plane mesh.
+- verse/bar_items.verse: monster_bar_item, GiveBarItems (AddItem into fort_inventory_weapon_hotbar_component), StillHeld.
+- monster_lab_game: BarItems map; OnSpawned re-gives the items if gone; ListenBar adds RangedWeaponMapping + WeaponPrimary
+  TriggerActivationEvent -> UseBarItem: 0 OpenShop, 1-3 "coming soon" notices, 4 HOME teleports to the player's lab spawner.
+- Risks: (1) forum bug, 44.00: runtime-made custom items show a plain torch in PUBLISHED islands -> needs a private publish test;
+  (2) WeaponPrimary firing while holding a non-weapon item is unproven; (3) Project Settings > Beta Access "Custom Items and Inventory"
+  not found in MonsterLab.uefnproject, zaiyh to confirm it's ticked.
