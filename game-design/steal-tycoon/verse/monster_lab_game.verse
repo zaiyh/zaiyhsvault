@@ -139,6 +139,7 @@ monster_lab_game := class(creative_device):
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
+    @editable UpgradeSigns:[]billboard_device = array{}   # unused: kept so the level data can be emptied
     @editable ShopButtons:[]button_device = array{}       # hub: opens the Monster Shop (demo, no real V-Bucks)
     @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
