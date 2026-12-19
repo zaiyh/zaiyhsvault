@@ -48,3 +48,7 @@ Started 2026-12-19 11:25. Length target ~2:00 after the speed-up (205 wpm) -> 5.
 - Look gate: daytime targets judged by eye (measure targets from daytime Old Souls clips only; never push to his night numbers; dark faces must stay readable).
 - Storyboard after V1, per the stages.
 - Eli is the recurring main character from now on (spec to assets/main_character/).
+
+## Street light (zaiyh 2026-12-19 ~15:12)
+Shown `out/eyes-down/street_light_before_after.jpg` (current vs exposure 0.7 / ambient +20%): "it looks good" -> keep the
+CURRENT street light. V1 recorded with it (`out/eyes-down/v1`). Break taken; handoff in NEXT-SESSION.md.

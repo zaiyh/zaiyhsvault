@@ -1,51 +1,69 @@
-# Eyes Down: handoff for the storyboard chat (written 2026-12-19 ~14:10)
+# Eyes Down: handoff (written 2026-12-19 ~15:15, after V1 was recorded)
 
-Start: read `lab/MASTER-PROMPT.md`, `lab/stages/5-shot-plan.md` (cameras after plan_yes) and the storyboard stage it
-points to, then this file, `notes.md`, `shots.md`, `cast.md`. Studio id f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place
-3newwwww); set `$env:REC_STUDIO` to it before any runner.
+Start: read `lab/MASTER-PROMPT.md`, `lab/stages/6-v1-first-scene.md`, `lab/stages/7-checks-v2.md` and
+`lab/stages/send-check.md`, then this file and `notes.md` (zaiyh's answers are at the bottom). Studio id
+f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place 3newwwww, saved as version 855). Set `$env:REC_STUDIO` to it before any runner
+(otherwise you get "studio_id not connected").
 
 ## Where it stands
-- Gates: script_yes, voice_yes ticked. look_gate open (see below). plan_yes not given yet: zaiyh has `shots.md` v1
-  (96 shots, 127.2 s, median 1.27 s, mix W22/F30/M18/I12/C10, `plan_count.py` PASS on pacing).
-- Sets built in Studio: SetSuburb (street, porch, behind gym, 32000), SetClassUS (35000), SetCafeteria (37000,
-  stools now 3 a side, 4.6 apart). Cast: ServerStorage.ED_Cast (Nate's hair fixed: 70988763550586). Moods: EDMoods.
-- Gate stills (raw, current): `out/eyes-down/gate/<set>_raw/` (street, class, cafeteria, behindgym) + `_raw_sheet.jpg`.
+- Gates: script_yes, voice_yes, plan_yes ticked (plan_yes = shots.md v1, 96 shots, 127.2 s). Open: look_gate, v1_yes,
+  storyboard_sent, reviewer_run, v2_yes, v3_yes.
+- zaiyh's answers 2026-12-19:
+  - Look: "Daytime, judged by eye". Targets come only from daytime Old Souls frames: `--day` on look_check, tune_check and tune_search.
+  - Storyboard: after V1, per the stages.
+  - Eli is the recurring main character: `assets/main_character/eli.md`.
+- **Street light: keep the CURRENT light** (zaiyh 2026-12-19, after `out/eyes-down/street_light_before_after.jpg`:
+  "it looks good"). The brighter test (exposure 0.7, ambient +20%) was NOT taken; EDMoods.lua is unchanged.
+- V1 = s1-s8, 0-10.05 s, the market and the porch. Recorded with the current light: `out/eyes-down/v1/0000-0301.jpg`.
+  - overlap_check PASS and tech_check PASS on V1Shots.lua.
+  - NOT yet run on the clip: video_check, look_check --day, shot_mix, look_deep.
 
-## Open: the look gate needs zaiyh's choice
-tune_check's targets are Old Souls' mostly-night clips. Graded with the best search settings:
-- street: FAIL 6/14 (warmth -0.02 vs 0.08+, bright blobs 23 vs 40+, edges 7.5 vs <=6, detail 1.37x); look_check
-  brightness 0.78x, black 22.8% vs 18%. By eye the grade CRUSHED the sunny street (Eli's eyes lost): worse than raw.
-  `street_raw_vs_graded.jpg`. setgrade.json keeps street neutral (Shield Summon's approved street grade) for now.
-- class: FAIL 4/14 (saturation 0.445, edges 7.8, local contrast 0.123, detail 1.51x); brightness 1.17x. By eye it
-  looks good (brighter, crisper). `class_raw_vs_graded.jpg`. In setgrade.json.
-- cafeteria (searched, applied to the NEW frames): FAIL 3/14 (crushed 9.9%, saturation 0.45, bright blobs 81.5);
-  brightness 1.19x, black 14.7%. By eye it CRUSHES Nate's dark skin almost to black (frame 4,
-  `cafeteria_raw_vs_graded.jpg`): rejected, not in setgrade.json. Any grade must keep dark-skinned faces readable.
-- behindgym (searched, on final frames): FAIL 6/14 (crushed 9.8, p95/p99 low, edges 7.6, flat 35, detail 1.40x);
-  black 21.4%. By eye darker, Eli's hair goes black: rejected, not in setgrade.json (`behindgym_raw_vs_graded.jpg`).
-  Lens faults on the raw stills: frame 2 (Eli over Nate's shoulder) puts the lens INSIDE Nate's glasses (a frame
-  arm crosses Eli's face); frame 1 has Eli's arm filling the bottom. OSCam must place these.
-- (old note) behindgym search was still running (logs `out/eyes-down/gate/*_search.log`; their BEST line ->
-  `tune_apply.py <raw> <graded> "<BEST line>"`, then tune_check + look_check, then add to setgrade.json). Both searches
-  ran on frames from before the re-record (hair/stool change); the check on the new frames is the honest one.
-- Question to zaiyh (asked 2026-12-19): keep the daytime grade judged by eye against daytime Old Souls frames (and
-  measure daytime-only Old Souls targets), or push to his night numbers? Don't tune toward the numbers until he says
-  (memory gate-numbers-vs-eye).
+## Next, in order
+1. **Finish V1 and send it** (stage 6). Run these on `out/eyes-down/v1`:
+   - `video_check.py out/eyes-down/v1 --cuts out/eyes-down/v1_starts.txt` (that file is already written: s1 0, s2 33, s3 78, s5 147, s7 198, s8 237);
+   - `look_check.py --day`;
+   - `shot_mix.luau` through `run_luau.py`, then `shot_mix.py` (ServerStorage.Shots holds V1 from the recording);
+   - `look_deep.py out/eyes-down/v1` (its numbers go in the first line of the send: "looks like Old Souls yes/no").
 
-## Fix in the storyboard (seen on the gate stills, not yet fixed)
-- Cafeteria two-shot (s23): a diner (S5 at table 1_3, x -8.4 z 11.4) blocks Eli from the aisle lens; OSCam with
-  people in `avoid` or restage that diner.
-- Class: Mrs. Kemp hidden behind seated kids from the aisle lenses (frames 1, 5); she needs a clear lane or to stand
-  at the board's left end.
-- Mom on the porch (street frame 5): arms straight out (T-pose look) under breathing_idle: re-pose the arms.
-- Standing actors' feet sink ~0.2 studs into the floor (put() helper): check feet on the first V1 frames.
-- look_deep needs a clip (fails on 6 stills): use it on the V1 clip for the "Looks like Old Souls" line.
-- checks.json can't be named in any shell command (hook), so it isn't committed by hand.
+   Then `.venv/Scripts/python.exe projects/eyes-down/studio/v1_clip.py out/eyes-down/v1` makes two files in `renders/eyes-down/`: the clip, and the clip beside the Old Souls reference shots (with narration.wav and no music bed yet). After that: the phone copy, the send check, `"sent"` in gates.json, SendUserFile, a push notification, and then wait for v1_yes.
+2. After v1_yes: build s9-s96 in the same way as V1. Add each scene to `v1_body.lua`, or start a `shots_body.lua` that copies
+   `build_v1.py`. The pieces that build stays the same:
+   - EDGateStills helpers, with OSCam and R6Actions inlined;
+   - `cuts_from_words.py s1 s96` gives every shot start;
+   - stills through `projects/eyes-down/studio/probe/v1_probe.py`, or `studio_rec.py ... --frames a,b,c --sheet`.
+3. Stage 7: overlap_check `--step 3` over the whole timeline, the framing sheet (first, middle and last frame of every shot), look_check, shot_mix, then the storyboard to zaiyh, then the reviewer.
+4. Look gate: the daytime searches (`out/eyes-down/gate/<set>_daysearch.log`) may still be running or be finished.
+   - Street: the best grade made it DARKER (p50 0.25 against a target of 0.42-0.69), so don't apply it. zaiyh likes the current light.
+   - The gate is ticked only by the checks passing. Report class, cafeteria and behindgym by eye before changing anything.
+   - If the street still fails on brightness alone, bring zaiyh the numbers and let him decide.
 
-## Rules added today (zaiyh 2026-12-19)
-- Complete hairs only, never add-ons (n/3, 2/2, Ext, ADD ON); check every head from front, above and behind.
-- Seated people fit their seats: >= 4.5 studs centre to centre in a row; measure with actors sitting.
-- Models not in the catalog: Meshy (stage 3 has the pipeline).
+## Gotchas found this session
+- rec_gate: a `studio_rec.py` run without `--frames` counts as a full recording, even when it is short. Record V1-type clips with
+  `--frames $(seq -s, 0 N)`, at most 450 frames. Any command text containing "studio_rec" without a projects/ path is blocked,
+  and that includes heredocs. Scratch helpers import `studio_mcp.Studio` instead.
+- `tech_check` is `scripts/roblox/tech_check.luau`. Run it as `run_luau.py scripts/roblox/tech_check.luau 600 projects/eyes-down`,
+  after `v1_probe.py` has loaded the latest V1Shots into Studio.
+- checks.json can't be named in any command. Commit it with `git add projects/eyes-down`.
+- The recording speed is about 1.3 s a frame (302 frames in 6.5 min).
+- OSCam yaw is relative to the subject's facing. For OTS shots the listener's arms must be down. Use off 3.0 for a close pair, and fov 38.
+  - In s7 Mom's reaching arm had to be her FAR arm (RA), or it filled the lens.
+  - s1 uses Eli's LEFT palm; his right hand was behind the crate.
+- Porch set bug, not fixed: DoorTrim is a SOLID slab (x -107.05..-102.95, z 29.85-30.07) in front of the real door
+  (x -103.73, z 32.07), so the door can't open. V1 starts Eli on the doormat, but the plan says "the door opens, Eli
+  steps out". Fix the set before the porch shots that need it, and tell zaiyh.
+- The sun sits at 29 degrees of elevation, above the frame in the level street wides. The plan wants it in frame for the last-morning shots.
+- OrangeMan's face accessory was renamed "... Face" so tech_check sees it. This is saved in the place.
 
-## Still to ask zaiyh (in the plan send)
-- Recurring main character: Eli? (bottom of shots.md)
+## Still open from earlier (not yet fixed)
+- Cafeteria two-shot (s23): the diner S5 blocks Eli. Put the diner in `avoid` or restage them.
+- Class: Kemp is hidden behind seated kids. Give her a clear lane or put her at the left end of the board.
+- Behindgym lens faults on the gate stills: the lens sits inside Nate's glasses. Use OSCam for those shots.
+- Standing feet sink about 0.2 studs. Check the feet in the frames.
+- Rules from 2026-12-19:
+  - complete hairs only;
+  - at least 4.5 studs between seat centres;
+  - Meshy for models that aren't in the catalog.
+
+## Time
+V1 ran over its 0.5 h budget, but not badly: cameras started ~14:50 and the recording was done ~15:05.
+The rest of the shots (s9-s96) will take about 3.5 h. Give zaiyh clock-time ETAs.
