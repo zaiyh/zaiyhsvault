@@ -14,6 +14,7 @@ using { /Verse.org/Assets }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
 using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
+using { HypeHUD.MonsterShop }     # WBP_MonsterShop (shop demo), exported by HypeHUD
 
 MakeMsg<localizes>(S:string):message = "{S}"
 
@@ -106,6 +107,10 @@ hit_handler := class:
     OnDamaged(R:damage_result):void = Game.OnHit(Who, R)
     OnEliminated(R:elimination_result):void = Game.DropCarry(Who)
 
+shop_open_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenShop(A)
+
 upgrade_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.UpgradePressed(A)
@@ -133,6 +138,8 @@ monster_lab_game := class(creative_device):
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
     @editable UpgradeSigns:[]billboard_device = array{}   # sign over each upgrade station
+    @editable ShopButtons:[]button_device = array{}       # hub: opens the Monster Shop (demo, no real V-Bucks)
+    @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
     @editable BeltButtons:[]button_device = array{}
     @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
@@ -166,6 +173,8 @@ monster_lab_game := class(creative_device):
     var Carrying:[agent]carry = map{}
     var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
     var MenuOpen:[player]logic = map{}
+    var Shops:[player]WBP_MonsterShop = map{}
+    var ShopOpen:[player]logic = map{}
     var Steals:[player]int = map{}   # shortcut: not saved yet; add to lab_save if zaiyh wants it kept
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
@@ -293,6 +302,10 @@ monster_lab_game := class(creative_device):
             B.SetInteractionText(MakeMsg("Upgrade weapon"))
             B.InteractedWithEvent.Subscribe(upgrade_handler{Game := Self}.OnPress)
         for (Sign : UpgradeSigns) do Sign.SetText(MakeMsg("WEAPON UPGRADE"))
+        for (B : ShopButtons):
+            B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
+            B.SetInteractionText(MakeMsg("Open Monster Shop"))
+        for (Sign : ShopSigns) do Sign.SetText(MakeMsg("MONSTER SHOP"))
         for (L -> Z : HomeZones) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnHome)
         for (L -> Z : CollectPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnCollect)
         for (L := 0..Doors.Length - 1, S := 0..ShelvesPerLab - 1, B := ShelfButtons[L * ShelvesPerLab + S]):
@@ -882,6 +895,60 @@ monster_lab_game := class(creative_device):
             set W.Row7Reb = MakeMsg(Reb)
             set W.Row7Steals = MakeMsg(St)
             set W.Row7Cash = MakeMsg(C)
+
+    # ---------- Monster Shop (demo) ----------
+    # shortcut: the purchase is SIMULATED (no V-Bucks). Real V-Bucks = /UnrealEngine.com/Marketplace entitlement_offer +
+    # BuyOffer; needs zaiyh's yes and Epic's in-island transaction rules before wiring.
+    ShopMythic:jar_roll = jar_roll{Rarity := 5, Mutation := 0, Species := 7}   # Mythic Hexhound
+
+    OpenShop(A:agent):void =
+        if (P := player[A], not ShopOpen[P]?, PUI := GetPlayerUI[P], set ShopOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := Shops[P]) then Old else WBP_MonsterShop{}
+            if (set Shops[P] = W) {}
+            set W.MainOn = true
+            set W.ConfirmOn = false
+            set W.StatusText = MakeMsg("")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ ShopLoop(P, W) }
+
+    # One shop visit: Buy -> confirm screen -> Confirm (adds the monster) or Back; Close ends the visit.
+    ShopLoop(P:player, W:WBP_MonsterShop)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            race:
+                block:
+                    W.BuyBtnClick.Await()
+                    set W.MainOn = false
+                    set W.ConfirmOn = true
+                block:
+                    W.BackBtnClick.Await()
+                    set W.ConfirmOn = false
+                    set W.MainOn = true
+                block:
+                    W.ConfirmBtnClick.Await()
+                    Bought := DemoBuy(P)
+                    if (Bought?) then set Open = false
+                    else:
+                        set W.ConfirmOn = false
+                        set W.MainOn = true
+                        set W.StatusText = MakeMsg("Your shelves are full - free a plinth first")
+                block:
+                    W.CloseBtnClick.Await()
+                    set Open = false
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set ShopOpen[P] = false) {}
+
+    # Adds the Mythic to a free plinth in the buyer's lab; no cash or V-Bucks change hands.
+    DemoBuy(P:player):logic =
+        if (L := LabOf[P], Lab := Labs[L], S := FreeShelf[Lab], Home := ShelfHome[L * ShelvesPerLab + S]):
+            PlaceJar(L, S, ShopMythic, Home.Translation, -1)
+            Notify(P, "DEMO PURCHASE: {JarLabel(ShopMythic)} added (no V-Bucks charged)")
+            SavePlayer(P)
+            true
+        else:
+            false
 
     # Players with a lab, richest first (n <= 8, so a simple pick-the-max loop).
     Ranked():[]player =

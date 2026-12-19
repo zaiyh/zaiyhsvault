@@ -99,3 +99,15 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - GOTCHA: HypeHUD is a Store (MSIX) app, so its files are in %LOCALAPPDATA%\Packages\WiToArTe.HypeHUD-UIEditor_adf5qyt4pdnq6\LocalCache\Roaming\WitoUI, but UEFN looks in %APPDATA%\WitoUI ("No module named hypehud_import"). Fix: a junction %APPDATA%\WitoUI -> that package folder (made 2026-12-19, from UEFN Python since this app's own AppData is virtualized too), then clear sys.path_importer_cache in UEFN once.
 - 2026-12-19: cash shrunk to 80 px (zaiyh). The free daily sends ran out (the failed first send counted), so this change was made straight in WBP_MonsterLabHUD with Python (Cash font 60 pt = 80 px x 0.75; the *_Scroll canvas slots moved). The HypeHUD design has the same change, so the next export matches. Each HypeHUD text is TextBlock > <Name>_Box (SizeBox) > <Name>_Scroll (ScrollBox, the CanvasPanelSlot), padded around the text.
 - 2026-12-19 v2 (zaiyh: "compare with STB on Fortnite"): smaller 2-line logo, no pills, TOP LABS table (LAB / REBIRTHS / STEALS / CASH, fields RowN Lab/Reb/Steals/Cash + On/Me), door as right-side timer text, small TIER-n + cash bottom-left. Preview ui/hud_v2_stb_style.png. SENT 2026-12-19 after zaiyh got HypeHUD Premium (EUR 9.50/mo, no daily send limit). Live Verse updated, BuildAll clean, saved. Steals counter is not saved yet.
+
+## Monster Shop demo (2026-12-19)
+- HypeHUD design "MonsterShop" (dmxuzk27t1rsc60) -> UEFN `HypeHUD/MonsterShop/WBP_MonsterShop` + 4 button WBPs (MLShopBuy/Close/Confirm/Back).
+  Fields: MainOn, ConfirmOn (bool), StatusText (message); events BuyBtnClick, CloseBtnClick, ConfirmBtnClick, BackBtnClick.
+- One card: Mythic HEXHOUND, "150 V-BUCKS", plus 2 "STARTER PACK COMING SOON" slots. Flow: BUY -> CONFIRM PURCHASE -> CONFIRM (monster walks to a free plinth) / BACK; CLOSE ends.
+- SIMULATED: a red "DEMO: SIMULATED PURCHASE, NO V-BUCKS CHARGED" pill on the shop + "DEMO: nothing is charged" on the confirm. No cash or V-Bucks change hands.
+- Verse (monster_lab_game.verse): ShopButtons/ShopSigns @editables, OpenShop/ShopLoop/DemoBuy, `ShopMythic` = jar_roll{Rarity 5, Species 7}. Widget added with ui_input_mode.All (mouse/touch), removed on close.
+- Level: ML2_ShopSt0 (pad) + ML2_Shop0 (button) + ML2_ShopSign0 at hub (-2850,-1850), beside the spawns (first try at -2600,0 was inside MLM_TheMachine).
+- Real V-Bucks later: `/UnrealEngine.com/Marketplace` (entitlement_offer, MakePriceVBucks, BuyOffer) is not @experimental in the digest,
+  but needs Epic's in-island transactions setup + a published island; nothing wired yet.
+- Untested in game. Known: Back key is mapped on both CLOSE and BACK (only one is ever visible); controller focus starts on BUY,
+  the confirm screen may need a d-pad press to focus CONFIRM.
