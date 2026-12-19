@@ -126,3 +126,6 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   Souls (V2 1.02x / 1.06x): told zaiyh, offered to take it back.
 - Sound pass: 55 cues (was 24; riser + magic_shimmer removed per sfx/usage.md), sounds_v2.json kept. Mix: Fallen Down,
   --bed-db 2 --bed-tilt 6 --duck-db 3; phone band voice 3.8 dB over the music in pauses, peak -1.45 dBFS.
+
+## Final (2026-12-19)
+zaiyh: "Nope this is final" to V3 as sent (zoom-ins on 11 held shots kept). Rendered frames in out/shield-summon/v2 and public/blender/shieldsummon kept until he OKs cleanup.

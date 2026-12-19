@@ -5,6 +5,11 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-19 Shield Summon final: what to carry forward
+- Fixing detail flicker removed fake "motion": motion fell 72% -> 68%, and camera zooms were the only quick way back (look_deep zoom 1.58x OS). Rule: plan an acting beat (gesture, turn, step) in every shot held > 1.5 s at the shot-plan stage, so motion passes on actors, not camera.
+- cuts.txt must be generated from the Shots module, never typed from the plan (62 false cut faults).
+- ParticleEmitters do not show in the frame recorder: use clock-driven BillboardGui wisps for steam/smoke.
+
 ## 2026-12-19 Shield Summon V2 (fixed): "in the cell fix the back wall that keeps glitching"
 - What I did: blamed the wall flicker on Studio's detail settings, re-recorded flagged frames and called the walls
   steady from a few crops; the cell back wall still glitched.

@@ -10,6 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
+| Never Catch The Princess 👑 (`shield-summon`) | final, approved by zaiyh 2026-12-19 ("Nope this is final"; V3, 67 shots, 94.8 s, motion 71% of OS, 55-cue sound pass, steam wisps, cell z-fighting fixed). Open for next time: acting motion 0.61x OS (zooms filled the motion gap), colour 0.74x, warmth 1.42x | renders/shield-summon/Shield Summon V3 final.mp4 | [[projects/shield-summon/notes\|notes]], [[projects/shield-summon/shots\|shots]] |
 | Never Sit By The Window 📓 (`back-row`) | final, approved by zaiyh 2026-12-15 ("Approved, it's final"; V3 with real-shoe glue shots, 105 shots, 126 s, motion 71% of OS). Open for next time: cast shoes/clothes detail, talking mouths | renders/back-row/Back Row V3 final.mp4 | [[projects/back-row/notes\|notes]], [[projects/back-row/shots\|shots]] |
 | Stars Fall On The Rich 🌠 (`star-gap`) | finished and uploaded to YouTube 2026-12-14 (V3b, 96 shots, 140 s; zaiyh: "it's finished"). Took far too long: lessons.md 2026-12-14. Lighting/sharpness still below Old Souls | – | [[projects/star-gap/shots\|shots]], [[lab/prep-done\|prep done]] |
 | The Well Is Never Wrong 🪣 (`well`) | scrapped by zaiyh 2026-12-13 (laggy, camera through walls, nobody moving, 3:48) | out/The Well Is Never Wrong v1.mp4 | [[lab/stages/well-v1-dont\|what not to do]], [[projects/well/notes\|notes]] |

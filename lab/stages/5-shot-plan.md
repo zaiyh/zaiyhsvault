@@ -78,3 +78,4 @@ within 5% of Old Souls (ours/his 0.95-1.05), his number taken over all his shots
 - Tracking: let the subject pass the camera instead of matching its speed. (442)
 - Keep chins above ~62% of frame height, clear of the caption spot; check the last frame of each close-up. (365, 91)
 - No view repeated within 3 shots (stricter than "no setup 3 in a row": use this one). (728)
+- Every shot held longer than 1.5 s gets an acting beat in the plan (gesture, turn, step), so the motion check passes on actors and not on camera zooms. (lessons 2026-12-19, Shield Summon: zooms pushed camera zoom to 1.58x Old Souls)
