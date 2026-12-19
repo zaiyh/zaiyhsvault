@@ -224,7 +224,10 @@ local function stairPos(k, rr)
 end
 local function onStairs(r, k, rr, t)
   local p, f = stairPos(k, rr)
-  local y = ground(p.X, p.Z, 4 + k + 3) + 0.45   -- feet just above the step edge (walking legs dipped into the next step)
+  -- feet glide from this step's height to the next one's (step-snapped heights read as pops in video_check)
+  local function g(kk) local q = stairPos(kk, rr); return ground(q.X, q.Z, 4 + kk + 3) end
+  local k0 = math.floor(k)
+  local y = g(k0 + 0.5) + (g(k0 + 1.5) - g(k0 + 0.5)) * (k - k0) + 0.45
   r:PivotTo(CFrame.lookAt(V(p.X, y + 3, p.Z), V(p.X, y + 3, p.Z) + f)); clip(r, "walk_in_place", t)
   return V(p.X, y, p.Z)
 end
@@ -576,7 +579,7 @@ end)
 -- s46b in a cell: outside the bars, a guard tosses his shield in, then the door slams in front of his face
 shot(62.11, 63.39, "s46b in a cell", "cell", function(t, u, d, T)
   cellFx(T); plug(0)
-  door(100 * (1 - ease((u - 0.4) / 0.4)))   -- slower slam: a 0.2 swing read as pops
+  door(40 * (1 - ease((u - 0.1) / 0.8)))   -- starts 40 deg open: a 100 deg swing in one shot crossed the lens in 3 frames (video_check pops)
   local th = actor("Theo"); put(th, CO.X + 1.2, 3, -2.2, CO.X + 1.2, 20); clip(th, "breathing_idle", T); face(th, "Theo", u > 0.6 and "sad2" or "shocked2")
   local g = actor("Knight", "Drag1"); put(g, CO.X + 3.4, 3, 2.6, CO.X + 1, -20); clip(g, "breathing_idle", T)
   local k = ease(u / 0.25); arm(g, "R", 40 + 60 * k, 0)
@@ -584,7 +587,7 @@ shot(62.11, 63.39, "s46b in a cell", "cell", function(t, u, d, T)
   local sh = prop("Shield", "Cell"); gem(sh, 0.1)
   local a, b = CO + V(3.0, 5.0, 1.6), CO + V(3.6, 0.9, -5.4)
   sh:PivotTo(CFrame.new(a:Lerp(b, f) + V(0, 1.5 * math.sin(math.pi * f), 0)) * CFrame.Angles(rad(-90 * f), rad(200 * f), 0))
-  return lens(CO, V(1.6, 4.6, 6.4), V(1.5, 4.6, 5.4), V(1.2, 4.6, -2.2), V(1.2, 4.6, -2.2), u, T), 48
+  return lens(CO, V(1.6, 4.6, 6.4), V(1.56, 4.6, 6.0), V(1.2, 4.6, -2.2), V(1.2, 4.6, -2.2), u, T), 48   -- short push: the bars near the lens made a 1-stud push read as pops
 end)
 -- s47 That's when I got it: sitting on the cot, eyes widen
 shot(63.39, 64.99, "s47 I got it", "cell", function(t, u, d, T)
