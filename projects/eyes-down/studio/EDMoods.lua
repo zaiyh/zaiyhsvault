@@ -10,7 +10,8 @@ M.moods = {
   -- the last morning (Mom's red eyes -> he looks up -> the sky breaks): same sun, warmer and harsher, heavier haze
   streetlast = { ClockTime = 8.0, Lat = 10, Brightness = 3.2, Ambient = { 130, 120, 112 }, OutdoorAmbient = { 160, 146, 132 }, Exposure = 0.15, Tint = { 255, 238, 216 }, Contrast = 0.14, Sat = 0.04, Haze = 1.1, AtmCol = { 236, 204, 168 }, Decay = { 210, 160, 120 }, Clouds = 0.15, SunCol = { 255, 216, 172 } },
   -- classroom: bright morning sun through the -X windows, the mullion shadow across Eli's desk; plaster stays cream
-  class      = { ClockTime = 16.0, Lat = 10, Brightness = 2.6, Ambient = { 136, 132, 126 }, OutdoorAmbient = { 150, 150, 156 }, Exposure = 0.45, Tint = { 255, 250, 242 }, Contrast = 0.08, Sat = 0.05, Haze = 0.6, AtmCol = { 196, 212, 230 }, Decay = { 168, 188, 214 }, Clouds = 0.25, SunCol = { 255, 242, 220 } },
+  -- class: sun 4.2 so the window's shadow reads on Eli's desk and ambient 96 (136 washed the soft sun band out, 2026-12-19); Eli's desk middle stays bare so the band reads
+  class      = { ClockTime = 16.0, Lat = 10, Brightness = 4.2, Ambient = { 96, 92, 88 }, OutdoorAmbient = { 110, 110, 116 }, Exposure = 0.35, Tint = { 255, 250, 242 }, Contrast = 0.08, Sat = 0.05, Haze = 0.6, AtmCol = { 196, 212, 230 }, Decay = { 168, 188, 214 }, Clouds = 0.25, SunCol = { 255, 242, 220 } },
   -- cafeteria at lunch: flatter fluorescent feel, the window light on +Z tables, a touch cooler and greener
   cafeteria  = { ClockTime = 16.0, Lat = 10, Brightness = 2.2, Ambient = { 140, 142, 138 }, OutdoorAmbient = { 150, 152, 156 }, Exposure = 0.45, Tint = { 248, 252, 246 }, Contrast = 0.06, Sat = -0.02, Haze = 0.6, AtmCol = { 196, 212, 230 }, Decay = { 168, 188, 214 }, Clouds = 0.25, SunCol = { 250, 246, 236 } },
   -- behind the gym (Nate's confession): the gym's shadow over the pad, cooler and quieter than the street
