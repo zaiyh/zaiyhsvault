@@ -25,7 +25,17 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
-## NEW REQUESTS from zaiyh (do these first)
+## NEW REQUESTS: built 2026-12-19, untested in game (zaiyh's playtest 2 checks them)
+- Lift: the monster rises off the plinth, arcs over the thief's head, then rides there facing forward with a small bob (FollowCarrier).
+- Walk home: bought, dropped and delivered monsters land on the floor and walk at WalkSpeed 250 cm/s. Route: the lab door they're in, then the owner's door, the centre aisle, sideways to the plinth, and a hop up (StartWalk/WalkPath). While walking they can't be stolen and earn nothing (slot.Walking).
+- Walk anims: a PB_Mon_<Name>_Walk prop per monster, swapped in after landing and back to idle before the hop (SwapShelfMon; WalkAssets wired).
+  - Meshy auto-rig + its free walk (5 credits each, 35 spent incl. Wraplet/Hexhound/Brainstalker tries): Stitchy, Coatrat, Voltjaw, Fungo.
+  - Blender 4-leg trot (blender/quad_walk.py): Hexhound, Brainstalker. Meshy rigged them as humans; the API has no 4-legged option.
+  - Blender 1-bone loops (blender/walk_anims.py): hop (Gloop, Gogtoad), pogo (Pogoblin), crawl (Lampgrub), glide (Kraklaw), waddle (Bootcrab, Wraplet), fly (Grinbat, Mothrax).
+  - Pipeline: blender/game_to_glb.py -> meshy/meshy_rig.py -> uefn/import_walks.py -> uefn/build_walk_props.py.
+- Possible next: a hands-up carry pose on the thief through fort_character.GetPlayAnimationController (not Experimental). It needs an anim on the Fortnite skeleton.
+
+## NEW REQUESTS from zaiyh (original notes)
 1. **Stealing must look like LIFTING the monster.** Right now, pressing steal snaps the monster above the thief's head (FollowCarrier MoveTo every 0.1 s).
    - Want: a visible lift, the monster raised up and carried.
    - Options to test:

@@ -166,6 +166,7 @@ monster_lab_game := class(creative_device):
     @editable BeltButtons:[]button_device = array{}
     @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
     @editable MonsterAssets:[]creative_prop_asset = array{}   # PB_Mon_<Name>, same order as MonsterNames
+    @editable WalkAssets:[]creative_prop_asset = array{}      # PB_Mon_<Name>_Walk, same order
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
     @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
@@ -211,6 +212,14 @@ monster_lab_game := class(creative_device):
             Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
             Result(0)
         else false   # MonsterAssets not wired
+
+    # A creative_prop plays one anim, so walking = swap to the PB_Mon_<Name>_Walk prop at the same spot, and back.
+    SwapShelfMon(Idx:int, Roll:jar_roll, Walk:logic):void =
+        if (M := ShelfMon[Idx]?, Asset := (if (Walk?) then WalkAssets else MonsterAssets)[SpeciesOf(Roll)]):
+            X := M.GetTransform()
+            M.Dispose()
+            Result := SpawnProp(Asset, X)
+            if (set ShelfMon[Idx] = Result(0)) {}
 
     ClearShelfMon(Idx:int):void =
         if (M := ShelfMon[Idx]?) then M.Dispose()
@@ -473,6 +482,7 @@ monster_lab_game := class(creative_device):
     WalkPath(L:int, S:int, Id:int, Path:[]vector3, Home:vector3)<suspends>:void =
         Idx := L * ShelvesPerLab + S
         for (N -> To : Path):
+            if (N = 1, Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, Roll := Slot.Roll?) then SwapShelfMon(Idx, Roll, true)   # landed: start the walk loop
             if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
                 Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
                 if (N = 0):   # drop / hop down to the floor, already facing the way it will walk
@@ -482,7 +492,8 @@ monster_lab_game := class(creative_device):
                     Face := FaceTo(Cur, To)
                     M.MoveTo(M.GetTransform().Translation, Face, 0.2)   # turn first, then walk
                     StepTo(M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
-        # hop up onto the plinth and turn to face out
+        # back to the idle loop, hop up onto the plinth and turn to face out
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, Roll := Slot.Roll?) then SwapShelfMon(Idx, Roll, false)
         if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
             Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
             Peak := vector3{X := (Cur.X + Home.X) * 0.5, Y := (Cur.Y + Home.Y) * 0.5, Z := Max(Cur.Z, Home.Z) + 50.0}
