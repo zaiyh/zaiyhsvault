@@ -24,11 +24,11 @@ Rule: don't change anything that isn't on this list without asking.
 - [ ] 14. More customization: buy more floors, customize the lab. (Plan it, then build after the fixes.)
 
 ## UI (for a younger audience, more eye-catching)
-- [ ] 15. The bottom-right HUD looks good: make it **bigger and centred at the bottom**.
-- [ ] 16. Make the top UI more eye-grabbing; it's a bit bland now.
-- [ ] 17. Add more UI around the screen.
-- [ ] 18. **Lobby list:** ranks all 8 players 1–8 by money (most money = #1), colourful and detailed, appealing to kids.
-- [ ] 19. Overall: more UI and detail; make kids want to play it and watch it.
+- [x] 15. The bottom-right HUD looks good: make it **bigger and centred at the bottom**. — DONE (untested): big cash panel bottom-centre (cash, income/s, pad money)
+- [x] 16. Make the top UI more eye-grabbing; it's a bit bland now. — DONE: coloured chips at the top: DOOR OPEN (green) / LOCKED 42s (red), WEAPON TIER (orange), REBIRTHS (purple)
+- [x] 17. Add more UI around the screen. — DONE: big yellow pop-up messages in the upper middle
+- [x] 18. **Lobby list:** ranks all 8 players 1–8 by money (most money = #1), colourful and detailed, appealing to kids. — DONE: TOP LABS board on the right, #1 gold, #2 silver, #3 bronze, "<< YOU" on your row. Fortnite code cannot read player names, so rows say LAB 1-8
+- [x] 19. Overall: more UI and detail; make kids want to play it and watch it. — first pass done; judge it in game
 
 ## Kept from before
 - Weapon prices 100K / 10M / 250M stay unless you say otherwise.
@@ -38,3 +38,9 @@ Rule: don't change anything that isn't on this list without asking.
 - Melee Designer (custom melee weapons) is NOT available in UEFN (Epic forum: "UEFN doesn't support Melee Designer"). No way to build our own melee weapon from scratch.
 - Kneecapper (ElectroBat) and Scythe have a charged secondary attack. Basic Sword and Basic Hammer have one primary hit; right-click is a BLOCK, not an attack. The pickaxe is one hit and never breaks.
 - Monsters: 15 animated monsters already in the project (Bootcrab, Brainstalker, Coatrat, Fungo, Gloop, Gogtoad, Grinbat, Hexhound, Kraklaw, Lampgrub, Mothrax, Pogoblin, Stitchy, Voltjaw, Wraplet). Jars only change colour; no monster inside.
+
+## Lab customization plan (item 14, build after playtest 2)
+1. **Floor 2 upgrade** ($ price ~ the tier-2 weapon level): a stair + second plinth ring inside the pod, +8 plinths. Floor 3 later for rebirth players. Same Verse slot system, ShelvesPerLab becomes per-floor.
+2. **Lab colour picker**: 6 paint buttons by the lock pad (free) swap the pod's Accent/Glow material (MI_ per colour), saved per player.
+3. **Decorations shop** (cash): 3-4 props (neon sign with your lab number, lava lamp, trophy for #1 on the board), placed on fixed spots.
+4. Later, with V-Bucks rules from STB-STUDY-AND-PLAN.md: premium lab skins.

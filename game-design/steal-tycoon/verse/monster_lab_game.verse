@@ -103,6 +103,47 @@ hit_handler := class:
     OnDamaged(R:damage_result):void = Game.OnHit(Who, R)
     OnEliminated(R:elimination_result):void = Game.DropCarry(Who)
 
+# One player's on-screen widgets (built in MakeHud, refreshed every second).
+hud := class:
+    Cash:text_block
+    Rate:text_block
+    Pad:text_block
+    DoorBg:color_block
+    Door:text_block
+    Tier:text_block
+    Reb:text_block
+    Notice:text_block
+    Rows:[]text_block
+    RowBgs:[]color_block
+    RowBoxes:[]widget
+
+# Kid-friendly palette
+Gold:color = MakeColorFromHex("FFC83D")
+Silver:color = MakeColorFromHex("C9D6E3")
+Bronze:color = MakeColorFromHex("E08A4F")
+Grape:color = MakeColorFromHex("5B2A9E")
+Lime:color = MakeColorFromHex("7CFF4F")
+Sky:color = MakeColorFromHex("4FD8FF")
+Hot:color = MakeColorFromHex("FF4F6E")
+Mint:color = MakeColorFromHex("2ECC71")
+Ink:color = MakeColorFromHex("1B1035")
+
+Txt(C:color, Size:float):text_block = text_block{DefaultTextColor := C, DefaultTextSize := Size}
+
+# Coloured rounded-looking chip: a colour block behind padded text.
+Chip(Bg:color_block, T:widget, Pad:float):overlay =
+    overlay:
+        Slots := array:
+            overlay_slot{Widget := Bg, HorizontalAlignment := horizontal_alignment.Fill, VerticalAlignment := vertical_alignment.Fill}
+            overlay_slot{Widget := T, HorizontalAlignment := horizontal_alignment.Center, VerticalAlignment := vertical_alignment.Center, Padding := margin{Left := Pad, Right := Pad, Top := Pad * 0.5, Bottom := Pad * 0.5}}
+
+RankColor(R:int):color =
+    case (R):
+        0 => Gold
+        1 => Silver
+        2 => Bronze
+        _ => Grape
+
 shop_handler := class:
     Game:monster_lab_game
     Tier:int
@@ -143,7 +184,7 @@ monster_lab_game := class(creative_device):
     var Cash:[player]float = map{}
     var Rebirths:[player]int = map{}
     var Carrying:[agent]carry = map{}
-    var Huds:[player]text_block = map{}
+    var Huds:[player]hud = map{}
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
     var Stunned:[agent]logic = map{}
@@ -479,7 +520,8 @@ monster_lab_game := class(creative_device):
         loop:
             Sleep(1.0)
             for (Lab : Labs, Lab.Owner?) do set Lab.Pending += LabRate(Lab)
-            for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab)
+            Order := Ranked()
+            for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab, Order)
 
     CollectEntered(A:agent, L:int):void =
         if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L], Lab.Pending > 0.0, C := Cash[P]):
@@ -514,33 +556,94 @@ monster_lab_game := class(creative_device):
 
     # ---------- HUD and saving ----------
     MakeHud(P:player):void =
-        T := text_block{DefaultTextColor := NamedColors.White}
+        CashT := Txt(Lime, 54.0)
+        RateT := Txt(Gold, 30.0)
+        PadT := Txt(Sky, 30.0)
+        DoorBg := color_block{DefaultColor := Mint, DefaultOpacity := 0.95}
+        DoorT := Txt(NamedColors.White, 26.0)
+        TierT := Txt(NamedColors.White, 26.0)
+        RebT := Txt(NamedColors.White, 26.0)
+        NoticeT := Txt(Gold, 44.0)
+        Rows := for (I := 0..7) do Txt(Ink, 24.0)
+        RowBgs := for (I := 0..7) do color_block{DefaultColor := RankColor(I), DefaultOpacity := 0.92}
+        RowBoxes:[]widget = for (I := 0..7, T := Rows[I], Bg := RowBgs[I]) do Chip(Bg, T, 12.0)
+        Money := stack_box:
+            Orientation := orientation.Horizontal
+            Slots := array:
+                stack_box_slot{Widget := CashT, VerticalAlignment := vertical_alignment.Center, Padding := margin{Right := 36.0}}
+                stack_box_slot{Widget := RateT, VerticalAlignment := vertical_alignment.Center, Padding := margin{Right := 36.0}}
+                stack_box_slot{Widget := PadT, VerticalAlignment := vertical_alignment.Center}
+        Bottom := Chip(color_block{DefaultColor := Ink, DefaultOpacity := 0.85}, Money, 28.0)
+        Top := stack_box:
+            Orientation := orientation.Horizontal
+            Slots := array:
+                stack_box_slot{Widget := Chip(DoorBg, DoorT, 20.0), Padding := margin{Right := 14.0}}
+                stack_box_slot{Widget := Chip(color_block{DefaultColor := MakeColorFromHex("FF8A1F"), DefaultOpacity := 0.95}, TierT, 20.0), Padding := margin{Right := 14.0}}
+                stack_box_slot{Widget := Chip(color_block{DefaultColor := MakeColorFromHex("B04FFF"), DefaultOpacity := 0.95}, RebT, 20.0)}
+        BoardTitle := Txt(NamedColors.White, 30.0)
+        BoardTitle.SetText(MakeMsg("TOP LABS"))
+        Board := stack_box:
+            Orientation := orientation.Vertical
+            Slots := array:
+                stack_box_slot{Widget := Chip(color_block{DefaultColor := Hot, DefaultOpacity := 0.95}, BoardTitle, 14.0), HorizontalAlignment := horizontal_alignment.Fill, Padding := margin{Bottom := 6.0}}
+        for (Box : RowBoxes) do Board.AddWidget(stack_box_slot{Widget := Box, HorizontalAlignment := horizontal_alignment.Fill, Padding := margin{Bottom := 4.0}})
         Ui := canvas:
             Slots := array:
-                canvas_slot:
-                    Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.0}, Maximum := vector2{X := 0.5, Y := 0.0}}
-                    Offsets := margin{Top := 90.0, Left := 0.0, Right := 0.0, Bottom := 0.0}
-                    Alignment := vector2{X := 0.5, Y := 0.0}
-                    SizeToContent := true
-                    Widget := T
+                canvas_slot{Widget := Top, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.0}, Maximum := vector2{X := 0.5, Y := 0.0}}, Offsets := margin{Top := 24.0}, Alignment := vector2{X := 0.5, Y := 0.0}, SizeToContent := true}
+                canvas_slot{Widget := NoticeT, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.22}, Maximum := vector2{X := 0.5, Y := 0.22}}, Alignment := vector2{X := 0.5, Y := 0.5}, SizeToContent := true}
+                canvas_slot{Widget := Bottom, Anchors := anchors{Minimum := vector2{X := 0.5, Y := 1.0}, Maximum := vector2{X := 0.5, Y := 1.0}}, Offsets := margin{Top := -150.0}, Alignment := vector2{X := 0.5, Y := 1.0}, SizeToContent := true}
+                canvas_slot{Widget := Board, Anchors := anchors{Minimum := vector2{X := 1.0, Y := 0.2}, Maximum := vector2{X := 1.0, Y := 0.2}}, Offsets := margin{Left := -24.0}, Alignment := vector2{X := 1.0, Y := 0.0}, SizeToContent := true}
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(Ui)
-            if (set Huds[P] = T) {}
+            if (set Huds[P] = hud{Cash := CashT, Rate := RateT, Pad := PadT, DoorBg := DoorBg, Door := DoorT, Tier := TierT, Reb := RebT, Notice := NoticeT, Rows := Rows, RowBgs := RowBgs, RowBoxes := RowBoxes}) {}
 
-    UpdateHud(P:player, Lab:lab):void =
-        if (T := Huds[P], C := Cash[P]):
-            N := if (S := Notices[P], S <> "") then "      {S}" else ""
-            Lk := if (Lab.Locked?) then "LOCKED {Lab.LockLeft}s" else "DOOR OPEN"
+    UpdateHud(P:player, Lab:lab, Order:[]player):void =
+        if (H := Huds[P], C := Cash[P]):
+            H.Cash.SetText(MakeMsg("${Short(C)}"))
+            H.Rate.SetText(MakeMsg("+${Short(LabRate(Lab))}/s"))
+            H.Pad.SetText(MakeMsg("PAD ${Short(Lab.Pending)}"))
+            if (Lab.Locked?):
+                H.DoorBg.SetColor(Hot)
+                H.Door.SetText(MakeMsg("DOOR LOCKED {Lab.LockLeft}s"))
+            else:
+                H.DoorBg.SetColor(Mint)
+                H.Door.SetText(MakeMsg("DOOR OPEN"))
             Tr := if (W := Tiers[P]) then W else 1
-            T.SetText(MakeMsg("CASH ${Short(C)}    +${Short(LabRate(Lab))}/s    ON PAD ${Short(Lab.Pending)}    {Lk}    WEAPON T{Tr}{N}"))
+            H.Tier.SetText(MakeMsg("WEAPON TIER {Tr}"))
+            Rb := if (R := Rebirths[P]) then R else 0
+            H.Reb.SetText(MakeMsg("REBIRTHS {Rb}"))
+            for (I -> Row : H.Rows, Box := H.RowBoxes[I]):
+                if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
+                    Me := if (Q = P) then "   << YOU" else ""
+                    Row.SetText(MakeMsg("#{I + 1}   LAB {QL + 1}   ${Short(QC)}{Me}"))
+                    Box.SetVisibility(widget_visibility.Visible)
+                else:
+                    Box.SetVisibility(widget_visibility.Collapsed)
+
+    # Players with a lab, richest first (n <= 8, so a simple pick-the-max loop).
+    Ranked():[]player =
+        var Left:[]player = for (P -> L : LabOf) do P
+        var Out:[]player = array{}
+        for (N := 1..Left.Length):
+            var Best:int = -1
+            var BestC:float = -1.0
+            for (I -> P : Left, C := Cash[P], C > BestC):
+                set Best = I
+                set BestC = C
+            if (B := Left[Best], Rest := Left.RemoveElement[Best]):
+                set Out += array{B}
+                set Left = Rest
+        Out
 
     Notify(P:player, Text:string):void =
         if (set Notices[P] = Text) {}
+        if (H := Huds[P]) then H.Notice.SetText(MakeMsg(Text))
         spawn{ ClearNotice(P, Text) }
 
     ClearNotice(P:player, Text:string)<suspends>:void =
         Sleep(3.0)
-        if (Now := Notices[P], Now = Text, set Notices[P] = "") {}
+        if (Now := Notices[P], Now = Text, set Notices[P] = ""):
+            if (H := Huds[P]) then H.Notice.SetText(MakeMsg(""))
 
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
