@@ -28,9 +28,9 @@
   "summary": "0 LENS shots, 0 to fix"
  },
  "video_check": {
-  "result": "FAIL",
-  "unix": 1797647715.7128491,
-  "at": "2026-12-18 21:35:15",
+  "result": "PASS",
+  "unix": 1797654084.01996,
+  "at": "2026-12-18 23:21:24",
   "target": "out/shield-summon/v2 --cuts out/shield-summon/cuts.txt",
   "summary": ""
  },

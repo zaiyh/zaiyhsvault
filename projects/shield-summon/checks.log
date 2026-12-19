@@ -139,3 +139,4 @@
 2026-12-18 21:37:41 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
 2026-12-18 21:37:43 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
 2026-12-18 21:37:55 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 23:21:24 video_check PASS out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
