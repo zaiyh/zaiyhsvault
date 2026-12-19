@@ -82,3 +82,11 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
   - Helpers called inside `if (...)` need <transacts>.
   - Use FromVector3 for SetLinearVelocity.
   - Item Granter lists can only be filled by screen control (see NEXT-SESSION.md).
+
+## Playtest 3 fixes (2026-12-19, commits 990c00a, 399c888)
+- Music (ML2_AudioMusic, Music_Lab, loops), a cry per monster (ML2_AudioCry*, MonsterCries), rare-spawn alert (RareAlert) + notice to all. build_audio.py.
+- Tags in rarity colour: pooled billboards ML2_TagC* (build_colortags.py); Secret + empty pool -> white ML2_Tag*.
+- Upgrade station inside each lab, front corner (build_upgradestation.py); hub BuyTier buttons hidden.
+- Lock: plate + new press-E ML2_LockBtn* (LockButtons); Verse prints "ML lock: ..." to the client log - check FortniteGame.log after his test.
+- Open: walking monsters "lose colours" + some "lying down" on belt - not visible in editor; waiting on which monsters/screenshot.
+- Melee weapons: deferred by zaiyh. Melee Designer is Creative 1.0 only (not placeable in UEFN); custom weapons = guns only.
