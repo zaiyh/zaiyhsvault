@@ -166,6 +166,8 @@ monster_lab_game := class(creative_device):
     @editable Spawners:[]player_spawner_device = array{}  # first 8 = in front of each lab (index = lab), rest = hub
     @editable Granters:[]item_granter_device = array{}    # weapon tier 1..4
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
+    @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
+    @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
     @editable UpgradeSigns:[]billboard_device = array{}   # sign over each upgrade station
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
@@ -234,6 +236,18 @@ monster_lab_game := class(creative_device):
         T.SetText(MakeMsg(TagText(Roll, Price)))
         if (T.TeleportTo[TagAt(Pos, Roll), T.GetTransform().Rotation]) {}
         T.ShowText()
+    # Each species' own cry, played where the monster is (buy, grab to steal, stolen home).
+    Cry(Roll:jar_roll, Pos:vector3):void =
+        if (D := MonsterCries[SpeciesOf(Roll)]):
+            if (D.TeleportTo[Pos, IdentityRotation()]) {}
+            D.Play()
+    # Worth fighting over: Legendary+, an Epic with a big mutation (x4+), or any Prism (x10).
+    IsHype(Roll:jar_roll)<transacts>:logic =
+        Mult := if (M := Mutations[Roll.Mutation]) then M.Mult else 1.0
+        if (Roll.Rarity >= 4 or (Roll.Rarity >= 3 and Mult >= 4.0) or Mult >= 10.0) then true else false
+    AnnounceRare(Roll:jar_roll):void =
+        RareAlert.Play()
+        for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
     HideShelfTag(Idx:int):void =
         if (T := ShelfTags[Idx]) then T.HideText()
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
@@ -440,6 +454,7 @@ monster_lab_game := class(creative_device):
             NewMon := SpawnMon(Item.Roll, Start, BeltRot())
             if (set BeltMon[Item.Index] = NewMon) {}
             if (T := BeltTags[Item.Index]) then ShowTag(T, Item.Roll, Start, true)
+            if (IsHype(Item.Roll)?) then AnnounceRare(Item.Roll)
             B.Enable()
             Buyable := if (R := Rarities[Item.Roll.Rarity], R.Buyable?) then true else false
             if (Buyable?):
@@ -470,6 +485,7 @@ monster_lab_game := class(creative_device):
                 set Item.Active = false
                 Item.Bought.Signal()
                 PlaceJar(L, S, Item.Roll, From, -1)
+                Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
                 SavePlayer(P)
             else:
@@ -596,6 +612,7 @@ monster_lab_game := class(creative_device):
             if (set Carrying[A] = C) {}
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
+            if (FC := A.GetFortCharacter[]) then Cry(Roll, FC.GetTransform().Translation)
             if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
             spawn{ FollowCarrier(A, C) }
 
@@ -677,6 +694,7 @@ monster_lab_game := class(creative_device):
                     if (J.TeleportTo[RingAt(Home.Translation, Home.Rotation)]) {}
                     if (VP := Victim.Owner?) then SavePlayer(VP)
                     PlaceJar(L, S, C.Roll, From, L)
+                    Cry(C.Roll, From)
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!")
                 SavePlayer(P)
             else:
