@@ -166,6 +166,7 @@ monster_lab_game := class(creative_device):
     var Carrying:[agent]carry = map{}
     var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
     var MenuOpen:[player]logic = map{}
+    var Steals:[player]int = map{}   # shortcut: not saved yet; add to lab_save if zaiyh wants it kept
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
     var Stunned:[agent]logic = map{}
@@ -694,6 +695,7 @@ monster_lab_game := class(creative_device):
                     PlaceJar(L, S, C.Roll, From, L)
                     Cry(C.Roll, From)
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!")
+                if (set Steals[P] = (if (N := Steals[P]) then N + 1 else 1)) {}
                 SavePlayer(P)
             else:
                 Notify(P, "Your shelves are full")
@@ -768,7 +770,7 @@ monster_lab_game := class(creative_device):
         W := WBP_MonsterLabHUD{}
         set W.NoticeOn = false
         set W.UpgradeOn = false
-        for (I := 0..7) do SetRow(W, I, false, false, "")
+        for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
             if (set Huds[P] = W) {}
@@ -811,53 +813,75 @@ monster_lab_game := class(creative_device):
             set W.CashText = MakeMsg("${Short(C)}")
             set W.RateText = MakeMsg("+${Short(LabRate(Lab))}/s")
             set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}")
-            set W.DoorLocked = if (Lab.Locked?) then true else false
-            set W.DoorText = MakeMsg(if (Lab.Locked?) then "DOOR LOCKED {Lab.LockLeft}s" else "DOOR OPEN")
+            set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
             Tr := if (T := Tiers[P]) then T else 1
-            set W.TierText = MakeMsg("WEAPON TIER {Tr}")
-            Rb := if (R := Rebirths[P]) then R else 0
-            set W.RebText = MakeMsg("REBIRTHS {Rb}")
+            set W.TierText = MakeMsg("TIER-{Tr}")
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
-                    SetRow(W, I, true, (if (Q = P) then true else false), "#{I + 1} LAB {QL + 1} ${Short(QC)}")
+                    Rb := if (R := Rebirths[Q]) then R else 0
+                    St := if (N := Steals[Q]) then N else 0
+                    SetRow(W, I, true, (if (Q = P) then true else false), "LAB {QL + 1}", "{Rb}", "{St}", "${Short(QC)}")
                 else:
-                    SetRow(W, I, false, false, "")
+                    SetRow(W, I, false, false, "", "", "", "")
 
-    # Verse can't index widget fields, so one case per leaderboard row.
-    SetRow(W:WBP_MonsterLabHUD, I:int, On:logic, Me:logic, S:string):void =
-        M := MakeMsg(S)
+    # Verse can't index widget fields, so one branch per leaderboard row.
+    SetRow(W:WBP_MonsterLabHUD, I:int, On:logic, Me:logic, Lab:string, Reb:string, St:string, C:string):void =
         if (I = 0):
             set W.Row0On = On
             set W.Row0Me = Me
-            set W.Row0Text = M
+            set W.Row0Lab = MakeMsg(Lab)
+            set W.Row0Reb = MakeMsg(Reb)
+            set W.Row0Steals = MakeMsg(St)
+            set W.Row0Cash = MakeMsg(C)
         else if (I = 1):
             set W.Row1On = On
             set W.Row1Me = Me
-            set W.Row1Text = M
+            set W.Row1Lab = MakeMsg(Lab)
+            set W.Row1Reb = MakeMsg(Reb)
+            set W.Row1Steals = MakeMsg(St)
+            set W.Row1Cash = MakeMsg(C)
         else if (I = 2):
             set W.Row2On = On
             set W.Row2Me = Me
-            set W.Row2Text = M
+            set W.Row2Lab = MakeMsg(Lab)
+            set W.Row2Reb = MakeMsg(Reb)
+            set W.Row2Steals = MakeMsg(St)
+            set W.Row2Cash = MakeMsg(C)
         else if (I = 3):
             set W.Row3On = On
             set W.Row3Me = Me
-            set W.Row3Text = M
+            set W.Row3Lab = MakeMsg(Lab)
+            set W.Row3Reb = MakeMsg(Reb)
+            set W.Row3Steals = MakeMsg(St)
+            set W.Row3Cash = MakeMsg(C)
         else if (I = 4):
             set W.Row4On = On
             set W.Row4Me = Me
-            set W.Row4Text = M
+            set W.Row4Lab = MakeMsg(Lab)
+            set W.Row4Reb = MakeMsg(Reb)
+            set W.Row4Steals = MakeMsg(St)
+            set W.Row4Cash = MakeMsg(C)
         else if (I = 5):
             set W.Row5On = On
             set W.Row5Me = Me
-            set W.Row5Text = M
+            set W.Row5Lab = MakeMsg(Lab)
+            set W.Row5Reb = MakeMsg(Reb)
+            set W.Row5Steals = MakeMsg(St)
+            set W.Row5Cash = MakeMsg(C)
         else if (I = 6):
             set W.Row6On = On
             set W.Row6Me = Me
-            set W.Row6Text = M
+            set W.Row6Lab = MakeMsg(Lab)
+            set W.Row6Reb = MakeMsg(Reb)
+            set W.Row6Steals = MakeMsg(St)
+            set W.Row6Cash = MakeMsg(C)
         else:
             set W.Row7On = On
             set W.Row7Me = Me
-            set W.Row7Text = M
+            set W.Row7Lab = MakeMsg(Lab)
+            set W.Row7Reb = MakeMsg(Reb)
+            set W.Row7Steals = MakeMsg(St)
+            set W.Row7Cash = MakeMsg(C)
 
     # Players with a lab, richest first (n <= 8, so a simple pick-the-max loop).
     Ranked():[]player =
