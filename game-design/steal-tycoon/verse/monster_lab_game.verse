@@ -725,7 +725,7 @@ monster_lab_game := class(creative_device):
             Door.RemoveAllFromIgnoreList()
             set Lab.Locked = false
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg(if (Lab.Owner?) then "OPEN" else "EMPTY LAB"))
-            if (Lab.Owner?) then Notify(P, "Your door is OPEN! Step on the lock pad")
+            if (Lab.Owner?) then Notify(P, "Your door is OPEN! Step on the red lock plate at the back")
 
     # ---------- HUD and saving ----------
     # zaiyh: replace Fortnite's base HUD, keep only the sprint bar (not a listed element, so it stays) and the
