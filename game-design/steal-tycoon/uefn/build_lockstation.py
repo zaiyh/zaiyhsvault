@@ -9,8 +9,8 @@ EAL = X.EditorAssetLibrary; at = X.AssetToolsHelpers.get_asset_tools(); ML = X.M
 TRIM, SHELL = X.load_asset(R + 'MI_Lab_Trim'), X.load_asset(R + 'MI_Lab_Shell')
 red = X.load_asset(R + 'MI_Lock_Red') or at.create_asset('MI_Lock_Red', R[:-1], X.MaterialInstanceConstant, X.MaterialInstanceConstantFactoryNew())
 ML.set_material_instance_parent(red, X.load_asset(R + 'M_LabSurface'))
-ML.set_material_instance_vector_parameter_value(red, 'Color', X.LinearColor(1.0, 0.08, 0.05, 1))
-ML.set_material_instance_scalar_parameter_value(red, 'Emit', 6.0)
+ML.set_material_instance_vector_parameter_value(red, 'Color', X.LinearColor(1.0, 0.0, 0.0, 1))   # tuned by eye 2026-12-19
+ML.set_material_instance_scalar_parameter_value(red, 'Emit', 0.35)
 EAL.save_loaded_asset(red)
 CUBE, CYL = X.load_asset('/Engine/BasicShapes/Cube'), X.load_asset('/Engine/BasicShapes/Cylinder')
 OUT = []
@@ -58,3 +58,27 @@ for L in range(8):
         h.set_actor_location(X.Vector(x, wy - side * 30, F + 340), False, False)
     OUT.append((L, round(back), round(py)))
 OUT.append(('parts', n[0]))
+
+# Press-E lock button at the foot of each panel (zaiyh 2026-12-19: "the door lock doesn't work at all"), wired to
+# LockButtons. Same lock as the plate. Run after the part above: `await buttons()`.
+async def buttons():
+    import json
+    J = lambda r: json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r
+    for a in S.get_all_level_actors():
+        if a.get_actor_label().startswith('ML2_LockBtn'): S.destroy_actor(a)
+    refs = []
+    for L in range(8):
+        pod = [a for a in S.get_all_level_actors() if a.get_actor_label() == f'MLM_L{L}_Pod'][0]
+        o, e = pod.get_actor_bounds(False)
+        side = -1 if o.y < 0 else 1
+        wy = o.y + side * e.y - side * 70
+        x = pod.get_actor_location().x
+        r = J(await call_tool('EditorToolset.LevelToolset.AddToSceneFromAsset', assetPath='/CreativeCoreDevices/SetupAssets/PID_Device_Button.PID_Device_Button',
+                              name=f'ML2_LockBtn{L}', xform={'translation': {'x': x + 230, 'y': wy - side * 60, 'z': F}, 'rotation': {'pitch': 0, 'yaw': 0, 'roll': 0},
+                                                              'scale3D': {'x': 1, 'y': 1, 'z': 1}}))
+        refs.append({'refPath': r['refPath']})
+    dev = [a for a in S.get_all_level_actors() if 'VerseDevice_C' in a.get_path_name() and 'monster_lab' in str(a.get_editor_property('Script'))][0]
+    g = J(await call_tool('EditorToolset.ObjectToolset.GetProperties', instance={'refPath': dev.get_path_name()}, properties=['Script']))
+    await call_tool('EditorToolset.ObjectToolset.SetProperties', instance={'refPath': g['Script']['refPath']},
+                    values=json.dumps({'LockButtons': refs}), bOverrideUnchangedValues=True)
+    return len(refs)

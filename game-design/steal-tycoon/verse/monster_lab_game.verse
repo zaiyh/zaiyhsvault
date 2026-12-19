@@ -160,6 +160,9 @@ monster_lab_game := class(creative_device):
     @editable ShelfJars:[]creative_prop = array{}        # same order as ShelfButtons
     @editable Doors:[]barrier_device = array{}           # one per lab
     @editable LockPads:[]mutator_zone_device = array{}   # step on it to lock your door
+    @editable LockButtons:[]button_device = array{}      # or press E at the lock panel (same lock)
+    @editable ColorTags:[]billboard_device = array{}     # build_colortags.py: rarity-coloured tag pools, Common..Mythic
+    @editable TagPoolSizes:[]int = array{50, 40, 30, 20, 14, 10}   # ColorTags per rarity, same order; others use the white tags
     @editable LockSigns:[]billboard_device = array{}     # over each door: OPEN / LOCKED 42s
     @editable HomeZones:[]mutator_zone_device = array{}  # covers the lab: deliver stolen jars here
     @editable CollectPads:[]mutator_zone_device = array{}
@@ -207,6 +210,8 @@ monster_lab_game := class(creative_device):
     var Stunned:[agent]logic = map{}
     var LastHit:[agent]float = map{}
     var ShelfMon:[]?creative_prop = array{}   # monster prop standing on each plinth
+    var PoolUser:[]int = array{}   # per ColorTags entry: the tag key using it, -1 = free
+    var KeyPool:[]int = array{}    # per tag key: its ColorTags index, -1 = its white tag
     var BeltMon:[]?creative_prop = array{}
 
     # ---------- monster props ----------
@@ -227,15 +232,40 @@ monster_lab_game := class(creative_device):
     TagAt(Pos:vector3, Roll:jar_roll)<transacts>:vector3 =
         Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
         FeetAt(Pos) + vector3{X := 0.0, Y := 0.0, Z := TagHeight * Sz}
+    # Tag keys: shelf index, then ShelfTags.Length + belt slot. A key shows its rarity's coloured tag when the pool has
+    # one free, else its own white tag (ShelfTags/BeltTags). Secret has no pool: white.
+    BeltKey(I:int)<transacts>:int = ShelfTags.Length + I
+    WhiteTag(Key:int)<transacts>:?billboard_device =
+        if (T := ShelfTags[Key]) then option{T}
+        else if (T := BeltTags[Key - ShelfTags.Length]) then option{T}
+        else false
+    TagOf(Key:int)<transacts>:?billboard_device =
+        if (I := KeyPool[Key], I >= 0, T := ColorTags[I]) then option{T} else WhiteTag(Key)
+    ReleaseTag(Key:int):void =
+        if (T := TagOf(Key)?) then T.HideText()
+        if (I := KeyPool[Key], I >= 0, set PoolUser[I] = -1, set KeyPool[Key] = -1) {}
+    TakeTag(Key:int, Rarity:int):?billboard_device =
+        var Start:int = 0
+        for (I := 0..Rarity - 1, N := TagPoolSizes[I]) do set Start += N
+        End := if (N := TagPoolSizes[Rarity]) then Start + N else Start
+        if (I := KeyPool[Key], I >= Start, I < End) then TagOf(Key)
+        else:
+            ReleaseTag(Key)
+            var Got:int = -1
+            for (I := Start..End - 1, Got < 0, U := PoolUser[I], U < 0) do set Got = I
+            if (Got >= 0, set PoolUser[Got] = Key, set KeyPool[Key] = Got) {}
+            TagOf(Key)
     TagText(Roll:jar_roll, Price:logic):string =
         Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll))}/s"
         if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
         else if (R := Rarities[Roll.Rarity], R.Buyable?) then "{Head}\nCOST ${Short(JarCost(Roll))}"
         else "{Head}\nSTEAL ONLY"
-    ShowTag(T:billboard_device, Roll:jar_roll, Pos:vector3, Price:logic):void =
-        T.SetText(MakeMsg(TagText(Roll, Price)))
-        if (T.TeleportTo[TagAt(Pos, Roll), T.GetTransform().Rotation]) {}
-        T.ShowText()
+    ShowTag(Key:int, Roll:jar_roll, Pos:vector3, Price:logic):void =
+        Lent := TakeTag(Key, Roll.Rarity)
+        if (T := Lent?):
+            T.SetText(MakeMsg(TagText(Roll, Price)))
+            if (T.TeleportTo[TagAt(Pos, Roll), T.GetTransform().Rotation]) {}
+            T.ShowText()
     # Each species' own cry, played where the monster is (buy, grab to steal, stolen home).
     Cry(Roll:jar_roll, Pos:vector3):void =
         if (D := MonsterCries[SpeciesOf(Roll)]):
@@ -249,7 +279,7 @@ monster_lab_game := class(creative_device):
         RareAlert.Play()
         for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
     HideShelfTag(Idx:int):void =
-        if (T := ShelfTags[Idx]) then T.HideText()
+        ReleaseTag(Idx)
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
 
     SpawnMon(Roll:jar_roll, Pos:vector3, Rot:rotation)<transacts>:?creative_prop =
@@ -282,10 +312,17 @@ monster_lab_game := class(creative_device):
         set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
         for (J : ShelfJars) do J.Hide()
         for (T : ShelfTags) do T.HideText()
+        for (T : ColorTags) do T.HideText()
+        set PoolUser = for (T : ColorTags) do -1
+        set KeyPool = for (K := 0..ShelfTags.Length + BeltTags.Length - 1) do -1
         set ShelfMon = for (J : ShelfJars) do NoProp()
         set BeltMon = for (J : BeltJars) do NoProp()
         for (D : Doors) do D.Disable()
         for (L -> Z : LockPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        for (L -> B : LockButtons):
+            B.SetInteractionText(MakeMsg("Lock door"))
+            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        Print("ML lock: {LockPads.Length} pads, {LockButtons.Length} buttons, {Doors.Length} doors")
         for (Sign : LockSigns) do Sign.SetText(MakeMsg("EMPTY LAB"))
         for (K -> B : TierButtons, Price := TierPrices[K]):
             B.SetInteractionText(MakeMsg("Buy weapon tier {K + 2}  ${Short(Price)}"))
@@ -425,7 +462,7 @@ monster_lab_game := class(creative_device):
         if (Jar := BeltJars[I], B := BeltButtons[I], Item := BeltItems[I]):
             set Item.Active = false
             Jar.Hide()
-            if (T := BeltTags[I]) then T.HideText()
+            ReleaseTag(BeltKey(I))
             ClearBeltMon(I)
             B.Disable()
             Under := BeltStart() - vector3{X := 0.0, Y := 0.0, Z := 2000.0}
@@ -453,7 +490,7 @@ monster_lab_game := class(creative_device):
             ClearBeltMon(Item.Index)
             NewMon := SpawnMon(Item.Roll, Start, BeltRot())
             if (set BeltMon[Item.Index] = NewMon) {}
-            if (T := BeltTags[Item.Index]) then ShowTag(T, Item.Roll, Start, true)
+            ShowTag(BeltKey(Item.Index), Item.Roll, Start, true)
             if (IsHype(Item.Roll)?) then AnnounceRare(Item.Roll)
             B.Enable()
             Buyable := if (R := Rarities[Item.Roll.Rarity], R.Buyable?) then true else false
@@ -469,7 +506,7 @@ monster_lab_game := class(creative_device):
                     block:
                         if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(End), BeltRot(), BeltSeconds)
                     block:
-                        if (T := BeltTags[Item.Index]) then T.MoveTo(TagAt(End, Item.Roll), T.GetTransform().Rotation, BeltSeconds)
+                        if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(End, Item.Roll), T.GetTransform().Rotation, BeltSeconds)
             Park(Item.Index)
 
     BeltPressed(A:agent, I:int):void =
@@ -513,7 +550,7 @@ monster_lab_game := class(creative_device):
             Jar.SetMaterial(RarityMaterial(Roll.Rarity))
             if (Jar.TeleportTo[RingAt(From, Home.Rotation, ?Sc := AuraScale(Roll))]) {}
             Jar.Show()
-            if (T := ShelfTags[Idx]) then ShowTag(T, Roll, From, false)
+            ShowTag(Idx, Roll, From, false)
             ClearShelfMon(Idx)
             NewMon := SpawnMon(Roll, From, ShelfRot(Idx))
             if (set ShelfMon[Idx] = NewMon) {}
@@ -587,7 +624,7 @@ monster_lab_game := class(creative_device):
                 else:
                     Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
             block:
-                if (T := ShelfTags[Idx], Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
+                if (T := TagOf(Idx)?, Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
                     T.MoveTo(TagAt(To, Roll), T.GetTransform().Rotation, Time)
 
     ShelfPressed(A:agent, L:int, S:int):void =
@@ -634,7 +671,7 @@ monster_lab_game := class(creative_device):
                     Mid := vector3{X := (Start.X + Head.X) * 0.5, Y := (Start.Y + Head.Y) * 0.5, Z := Max(Start.Z + 70.0, Head.Z) + 40.0}
                     M.MoveTo(FeetAt(Mid), CarryRot(FC), 0.15)
                     M.MoveTo(FeetAt(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}), CarryRot(FC), 0.15)
-                    if (Tag := ShelfTags[Idx]) then ShowTag(Tag, C.Roll, FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, false)
+                    ShowTag(Idx, C.Roll, FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, false)
                     var T:float = 0.0
                     loop:
                         if (Ch := A.GetFortCharacter[], Mon := ShelfMon[Idx]?):
@@ -643,7 +680,7 @@ monster_lab_game := class(creative_device):
                             sync:
                                 Mon.MoveTo(FeetAt(Above), CarryRot(Ch), 0.1)
                                 block:
-                                    if (Tag := ShelfTags[Idx]) then Tag.MoveTo(TagAt(Above, C.Roll), Tag.GetTransform().Rotation, 0.1)
+                                    if (Tag := TagOf(Idx)?) then Tag.MoveTo(TagAt(Above, C.Roll), Tag.GetTransform().Rotation, 0.1)
                         else:
                             Sleep(0.1)
 
@@ -724,8 +761,12 @@ monster_lab_game := class(creative_device):
 
     # ---------- lock ----------
     LockPressed(A:agent, L:int):void =
-        if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L]):
+        Own := if (P := player[A], O := LabOf[P]) then O else -1
+        Print("ML lock: lab {L} pressed by owner of lab {Own}")
+        if (P := player[A], Own = L, Lab := Labs[L]):
             if (not Lab.Locked?) then spawn{ LockLab(L, P) }
+            else Notify(P, "Already locked")
+        else if (P := player[A]) then Notify(P, "That's not your lab")
 
     LockLab(L:int, P:player)<suspends>:void =
         if (Lab := Labs[L], Door := Doors[L]):
