@@ -214,3 +214,10 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - Baked with meshy_to_game.py (Legendaries 15K tris; Coatrat 12K). Idles: Mothrax bat, Kraklaw slime, the rest bear. GOTCHA: pass the Name arg as `<Cap>_Meshy` (I passed `<Cap>` and had to rename the files to `<Cap>_Meshy*`, because import_monsters.py expects that).
 - Imported to UEFN <Cap>_Meshy folders and saved. Coatrat v2 REPLACED v1 (raw v1 is still in meshy/raw/coatrat). Shot: refs/uefn_legendaries_v1.jpg.
 - Open: all are 230 tall like the Commons (suggest a bigger in-game scale for Legendaries). Emissive glow (Voltjaw lightning, Mothrax wing eyes, Brainstalker brain, Hexhound lava, Kraklaw tail) is flat because M_MonsterTex has no emissive; the brain came out pale.
+
+## Update 2026-12-19 12:05 (local)
+- zaiyh: Legendaries need glow (done); NO size-up yet (he wants to see them in-game first); study Steal the Brainrot rarity (done: rarity-look.md).
+- M_MonsterGlow = a copy of M_MonsterTex plus: `Glow` texture * GlowStrength * pulse (GlowSpeed 3), and a height glow (HeightGlowColor above HeightGlowStart=175, black = off). The 5 Legendary MIs use it. Brainstalker uses the height glow in pink (4, 0.6, 2.2); Mothrax uses an amber-painted glow texture at strength 4.5; the others are at 6.
+- Glow textures: blender/glowmask.py (hue rules from the colour texture) -> meshy/game/<n>/<N>_Meshy_emissive.png -> T_<N>Meshy_Emissive. Material script: uefn/make_glow_material.py.
+- WARNING: re-running import_monsters.py on a Legendary resets its MI parent to M_MonsterTex; afterwards re-run the glow MI step.
+- Shot: refs/uefn_legendaries_glow_v1.jpg.
