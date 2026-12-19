@@ -129,3 +129,35 @@ Each step ends with a playtest by you. Times are build time on my side.
 
 ## 7. After launch (first updates)
 Weekly Saturday event, trading, a pass with quests, base skins, growing specimens, more rebirth levels.
+
+## 8. Why the copies failed (fortnite.gg data, 2026-12-19)
+| Island | Released | Last update | Versions | Max players | Players now | All-time peak | Avg playtime | Day-1 | Day-7 |
+|---|---|---|---|---|---|---|---|---|---|
+| Steal the Brainrot (original) | Jul 2025 | today | 667 | 8 | 38,151 | 1,087,974 | 118 min | 56% | 49% |
+| Steal an Egg | Sep 2026 | Dec 18 | 116 | 7 | 7,608 | 73,770 | 57 min | 40% | 32% |
+| Steal the Dino | Jul 2025 | Dec 17 | 174 | 8 | 941 | 6,802 | 47 min | 54% | – |
+| Steal a PC (1 week old) | Dec 13 | Dec 19 | 5 | 6 | 748 | 4,807 | 40 min | 24% | – |
+| Steal a Grinch (1 day old) | Dec 18 | Dec 19 | 2 | 5 | 269 | 432 | 24 min | – | – |
+| Steal an Egg [Brainrots] | Nov 2026 | Dec 11 | 8 | 4 | 123 | 519 | 28 min | 19% | 4% |
+| Super Steal the Brainrot | Aug 2025 | Jan 2026 | 12 | 8 | 3 | 733 | 23 min | 17% | 1% |
+| Steal a Brainrot Fortnite | Sep 2025 | Dec 2025 | 6 | 8 | 8 | 899 | 13 min | 9% | 1% |
+| Steal Brainrots [Tycoon] | Dec 2025 | Mar 2026 | 24 | 8 | 5 | 226 | 17 min | 10% | 2% |
+About 20 more "Steal the Brainrot" clones sit at 0–3 players.
+
+**What the failures share**
+1. **Same theme as the #5 game.** Every "Brainrot" clone is under 1K players at its all-time peak. A player who wants brainrots plays the original. The copies that worked changed the theme (eggs, dinos, PCs).
+2. **They stopped updating.** 6–24 versions, then dead for 9–12 months. The winners have 116–667 versions, updated several times a week. Their descriptions claim "Weekly Updates!" and they didn't deliver.
+3. **Players quit in the first session.** Average playtime was 13–28 min (winners 47–118), and only 9–19% came back the next day (winners 40–56%). Their descriptions list the same features as the original (offline cash, rebirth, events, secrets), so the problem is how it feels to play, not the feature list.
+4. **Small lobbies.** Some run 4–5 players. Stealing needs a full server of targets; all the winners run 7–8.
+5. **No scheduled reason to come back.** Steal the Dino promotes a Saturday admin event, a hunting night mode, fusion and trading. The dead clones promote nothing with a date on it.
+
+**What the winners added (one new twist each)**
+- Steal an Egg: **hatching** (eggs open into a random pet, size and mutation) and **treadmill speed training** (getting faster makes stealing and escaping easier). Also launched as a collab between three creator studios with promotion behind it.
+- Steal the Dino: dinosaur theme, Saturday admin event, night hunting mode, fusion machine, trading, 174 updates.
+
+**What this means for Monster Lab**
+- Our theme (monster jars and a lab) is already our own. Keep "Brainrot" out of the title.
+- Our twist candidates: traps you place, weapon tiers and the heist alarm. Pick one to lead the thumbnail and description.
+- **Updates are the real product:** plan 2 updates a week for the first month, plus a Saturday event from launch day.
+- **First 10 minutes:** a new player should buy a monster, earn, steal once and see a rare one within 10 minutes. Target: average playtime 45+ min and day-1 retention 30%+ in the first week; anything under 20% means fix the start before adding features.
+- Launch with 8 players, never fewer.
