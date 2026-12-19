@@ -1,0 +1,55 @@
+# Border wall around the play area (just behind the labs' back walls) in the lab style, then one grass floor that ends
+# at the wall instead of the 16 huge grid plates. Rebuildable: deletes its own ML2_Border* first.
+# Run with the MCP execute_python tool: exec(open(<this file>).read()); OUT
+X = unreal
+S = X.get_editor_subsystem(X.EditorActorSubsystem)
+M = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Map/'
+SHELL, TRIM, ACC, GLOW = (X.load_asset(M + n) for n in ('MI_Lab_Shell', 'MI_Lab_Trim', 'MI_Lab_Accent', 'MI_Lab_Glow'))
+CUBE = X.load_asset('/Engine/BasicShapes/Cube')
+X0, X1, YB = -4600.0, 13900.0, 4150.0          # rectangle: hub end, belt end, labs' back walls at |y| 3750
+Z = 1152.0; H = 450.0; T = 60.0; SEG = 1000.0
+OUT = []
+for a in S.get_all_level_actors():
+    if a.get_actor_label().startswith('ML2_Border'): S.destroy_actor(a)
+
+n = [0]
+def box(cx, cy, z0, sx, sy, sz, mat):
+    a = S.spawn_actor_from_object(CUBE, X.Vector(cx, cy, z0 + sz / 2))
+    a.set_actor_scale3d(X.Vector(sx / 100, sy / 100, sz / 100))
+    a.static_mesh_component.set_material(0, mat)
+    a.set_actor_label(f'ML2_Border{n[0]}'); a.set_folder_path('ML2_Border'); n[0] += 1
+
+def side(ax, ay, bx, by):
+    L = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5; k = max(1, round(L / SEG)); along_x = abs(bx - ax) > 1
+    for i in range(k):
+        cx, cy = ax + (bx - ax) * (i + .5) / k, ay + (by - ay) * (i + .5) / k
+        sl = L / k
+        sx, sy = (sl, T) if along_x else (T, sl)
+        bx_, by_ = (sl, T + 16) if along_x else (T + 16, sl)
+        box(cx, cy, Z, bx_, by_, 50, TRIM)                 # dark base
+        box(cx, cy, Z + 50, sx, sy, H - 80, SHELL)          # white tile body
+        box(cx, cy, Z + H - 30, bx_, by_, 30, ACC)          # teal cap
+    for i in range(k + 1):                                   # pillars at every joint
+        px, py = ax + (bx - ax) * i / k, ay + (by - ay) * i / k
+        box(px, py, Z, 120, 120, H + 70, TRIM)
+        box(px, py, Z + H + 70, 90, 90, 18, GLOW)
+
+side(X0, -YB, X1, -YB); side(X0, YB, X1, YB); side(X0, -YB, X0, YB); side(X1, -YB, X1, YB)
+OUT.append(('border pieces', n[0]))
+
+# one grass floor to the wall (+3 m under it), replacing the 16 grid plates
+grids = [a for a in S.get_all_level_actors() if a.get_actor_label().startswith('BuilderGridPlane')]
+if grids:
+    f = S.duplicate_actor(grids[0])
+    pad = 300.0
+    f.set_actor_label('ML2_BorderFloor'); f.set_folder_path('ML2_Border')
+    f.set_actor_location(X.Vector(X1 + pad, -YB - pad, Z), False, False)    # plate extends -X/+Y from its origin
+    f.set_actor_scale3d(X.Vector((X1 - X0 + 2 * pad) / 512, (2 * YB + 2 * pad) / 512, 10))
+    for g in grids: S.destroy_actor(g)
+    OUT.append(('grid plates removed', len(grids)))
+gone = 0
+for a in S.get_all_level_actors():
+    if a.get_actor_label().startswith('ML2_Grass'):
+        p = a.get_actor_location()
+        if not (X0 + 150 < p.x < X1 - 150 and abs(p.y) < YB - 150): S.destroy_actor(a); gone += 1
+OUT.append(('grass patches outside removed', gone))
