@@ -129,3 +129,4 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
 
 ## Final (2026-12-19)
 zaiyh: "Nope this is final" to V3 as sent (zoom-ins on 11 held shots kept). Rendered frames in out/shield-summon/v2 and public/blender/shieldsummon kept until he OKs cleanup.
+- Thumbnail: renders/shield-summon/Never Catch The Princess thumbnail.jpg (frame 1395, s34 Vera sly smile, no words like Star Gap/Back Row). Title: Never Catch The Princess 👑.
