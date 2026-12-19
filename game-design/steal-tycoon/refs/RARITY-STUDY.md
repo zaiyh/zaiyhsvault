@@ -64,3 +64,20 @@ Plus the **mutation layer** on any tier: material swaps (Gold, Crystal, Shadow, 
   - **Light pillar** (an additive cylinder): **rejected** as an always-on effect. It looks like a glass tube and hides the monster. At most a 1-second flash when a monster spawns.
 - **Size, mutation material and ring together** already make clear tiers: see the Legendary and Secret tiles in the picture.
 - **Not measured: frame-rate cost.** That needs an in-game playtest with about 30 monsters plus their effects on screen, run by zaiyh.
+
+## Their tier 2 vs our Uncommon (study 2026-12-18 evening)
+Steal a Brainrot has **no Uncommon**: its ladder is Common, Rare, Epic. Their **Rare** (13 monsters, wiki API pictures, sheet `stb_rare_tier_study.jpg`, study only) is the tier our Uncommon replaces.
+
+What their Rares look like:
+1. **One formula, repeated:** an animal head on an object body with legs (teapot, tyre, cactus, cupcake, avocado), or an animal in a costume (pinstripe suit, elf outfit). About 8 of 13 are "a thing with human legs".
+2. **Same body plan:** nearly all stand tall and upright on two legs. No crawlers, no squat or wide shapes, nothing in the air.
+3. **Blank faces:** small dot eyes, a flat line mouth, one expression. The face isn't what sells them; the meme name is.
+4. **Food and plants dominate** the costumes (avocado, cactus, pineapple, cupcake), and the colours cluster in browns, oranges and greens.
+5. **The prop is a skin, not an action.** Nobody is doing anything with their object.
+
+Our rules for Uncommon (so the tier doesn't all look the same):
+- **Each of the 5 gets a different body plan:** crawler, squat-wide, tall-thin, low-and-peeking, airborne.
+- **The prop changes the pose:** hugging it, peering through it, tripping in it, hiding in it, riding it. It tells a tiny story.
+- **Each has its own emotion**, using our face rules (droopy lid, lopsided, gappy teeth).
+- **Each has its own main colour**, also distinct from the 5 Commons.
+- **No "object body with legs" and no food costumes:** that's their signature. Lab objects (jars, beakers, lamps, TVs) stay reserved for our Rare tier.
