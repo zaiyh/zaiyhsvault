@@ -30,6 +30,8 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 ## 4. V2 draft cut
 - Record the whole video with `studio_rec.py` (frame by frame on the DSR viewport, no `--tiles`), with the voice and
   music. NOT studio_vrec (Back Row 2026-12-15: 57 white sync-flash frames, 18.7% frozen; The Well: 10% frozen).
+- Before recording: Studio in front, nothing full-screen over it (Roblox Player, NVIDIA panel), 3 test frames looked at
+  (Shield Summon 2026-12-18: 731 blank frames). The recorder stops on a blank frame.
 - `video_check.py <dir> --cuts <starts.txt>`: motion, shot length, pops, running time (its frozen line only counts on
   final frames). Fails are design faults: fix the shot list, not the grade.
 - Read the 1-fps contact sheets myself. Run the send check. Send zaiyh the phone copy.

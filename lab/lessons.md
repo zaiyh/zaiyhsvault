@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-18 Shield Summon V2: 731 blank frames
+- What I did: recorded V2 while a full-screen Roblox Player (and the NVIDIA panel) sat in front of Studio; the
+  capture saved flat blue/grey frames for 4 ranges and video_check failed (24% frozen).
+- Rule: before any recording, bring Studio to the front and minimize full-screen windows (Roblox Player, games);
+  test 3 frames first. The recorder now refuses a blank frame (std < 4) and stops after 5 tries.
+- Check: studio_rec.py blank-frame guard; video_check frozen line.
+
 ## 2026-12-15 Shield Summon hair: "Fix the hair on the bow hero" / "Fix the princess hairstyle"
 - What I did: bow hero wore a bangs-only accessory; Vera's main hair failed to load (LoadAsset warning missed), leaving her bald under a side tuft. I only ever looked from the front.
 - Rule: every cast member is checked close from the back and side before stills go out; hair must cover the whole head.

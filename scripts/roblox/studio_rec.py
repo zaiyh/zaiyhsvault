@@ -217,7 +217,10 @@ def main():
                 try:
                     info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
                     settle(s, info)
-                    img = capture_tiled(s, *VP) if a.tiles else post(s.capture()); break
+                    img = capture_tiled(s, *VP) if a.tiles else post(s.capture())
+                    # a window over Studio (full-screen Roblox Player, NVIDIA panel) records flat frames: stop, don't save them
+                    if np.asarray(img.convert("L").resize((108, 192))).std() < 4: raise RuntimeError("blank frame: is a window covering Studio?")
+                    break
                 except Exception as e:
                     print("retry", i, str(e)[:200], flush=True); time.sleep(2)
             else:
