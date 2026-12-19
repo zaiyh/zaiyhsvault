@@ -29,8 +29,8 @@
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1797654084.01996,
-  "at": "2026-12-18 23:21:24",
+  "unix": 1797680646.2655332,
+  "at": "2026-12-19 06:44:06",
   "target": "out/shield-summon/v2 --cuts out/shield-summon/cuts.txt",
   "summary": ""
  },
