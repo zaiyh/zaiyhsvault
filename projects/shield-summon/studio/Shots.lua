@@ -61,7 +61,11 @@ local function solve(r)
     if (j:IsA("JointInstance") or j:IsA("WeldConstraint")) and j.Part0 and j.Part1 and j.Part0:IsDescendantOf(r) and j.Part1:IsDescendantOf(r) then js[#js + 1] = j end
   end
   local wo = {}
-  for _, j in js do if j:IsA("WeldConstraint") then wo[j] = j.Part0.CFrame:ToObjectSpace(j.Part1.CFrame) end end
+  -- weld offsets are taken ONCE (fresh clone = rest pose) and kept: re-reading them every frame let one bad frame
+  -- stick, and shoes drifted off the legs (zaiyh V2: "models coming off the characters")
+  for _, j in js do if j:IsA("WeldConstraint") then
+    local o = j:GetAttribute("Off"); if not o then o = j.Part0.CFrame:ToObjectSpace(j.Part1.CFrame); j:SetAttribute("Off", o) end
+    wo[j] = o end end
   local done, changed = { [root] = true }, true
   while changed do
     changed = false

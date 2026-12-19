@@ -56,3 +56,86 @@
 2026-12-16 06:53:12 overlap_check PASS projects/shield-summon/studio/V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-16 06:55:27 video_check PASS out/shield-summon/v1c_graded --cuts out/shield-summon/v1_cuts.txt | 
 2026-12-16 06:55:47 look_check PASS out/shield-summon/v1c_graded | blown 0.01%
+2026-12-16 07:46:42 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 4 LENS shots, 19 to fix
+2026-12-16 07:47:24 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 12 to fix
+2026-12-16 07:47:48 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 1 LENS shots, 10 to fix
+2026-12-16 07:48:38 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 1 LENS shots, 8 to fix
+2026-12-16 07:49:08 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 4 to fix
+2026-12-16 07:49:26 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 3 to fix
+2026-12-16 07:49:41 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 1 LENS shots, 2 to fix
+2026-12-16 07:50:19 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 2 to fix
+2026-12-16 07:50:35 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 07:50:50 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 2 to fix
+2026-12-16 07:51:05 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 07:51:20 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 1 LENS shots, 2 to fix
+2026-12-16 07:51:39 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 07:51:58 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 2 to fix
+2026-12-16 07:52:19 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 07:52:33 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 07:52:58 shot_mix FAIL projects/shield-summon/shots.md | W16 F24 M40 C11 I9, 21 closer
+2026-12-16 07:53:59 shot_mix FAIL projects/shield-summon/shots.md | W24 F25 M33 C8 I9, 7 closer
+2026-12-16 07:54:12 shot_mix PASS projects/shield-summon/shots.md | W27 F29 M27 C8 I9, 0 closer
+2026-12-16 07:54:25 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 7 LENS shots, 2 to fix
+2026-12-16 07:54:53 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 07:54:57 shot_mix FAIL projects/shield-summon/shots.md | W25 F29 M29 C8 I8, 2 closer
+2026-12-16 07:55:14 shot_mix FAIL projects/shield-summon/shots.md | W25 F31 M28 C8 I8, 1 closer
+2026-12-16 07:55:24 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 07:55:33 shot_mix PASS projects/shield-summon/shots.md | W27 F29 M28 C8 I8, 0 closer
+2026-12-16 08:02:25 look_check FAIL out/shield-summon/sb | blown 0.00%
+2026-12-16 08:10:17 look_check FAIL out/shield-summon/sb | blown 0.00%
+2026-12-16 08:17:32 look_check FAIL out/shield-summon/sb | blown 0.00%
+2026-12-16 08:30:11 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-16 08:39:30 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 08:39:31 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 08:39:38 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 08:39:48 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 08:39:54 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-16 08:47:12 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-16 09:32:32 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 1 LENS shots, 1 to fix
+2026-12-16 09:32:34 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 09:32:52 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 09:32:53 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 09:33:10 overlap_check FAIL projects/shield-summon/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-16 09:33:12 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-16 09:33:27 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 09:33:38 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 09:40:49 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-16 09:40:55 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 09:41:02 shot_mix FAIL projects/shield-summon/shots.md | W27 F29 M29 C8 I7, 1 closer
+2026-12-16 09:41:10 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-16 09:41:27 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 09:43:30 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-16 09:43:32 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-16 09:43:43 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-16 09:44:14 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-16 11:10:05 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 19:59:45 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 19:59:46 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 19:59:48 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 20:00:05 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 20:31:28 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 20:32:11 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 20:32:13 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 20:32:14 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 20:32:26 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 20:36:38 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 20:37:06 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 20:37:08 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 20:37:09 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 20:37:21 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 20:39:35 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 20:40:01 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 20:40:02 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 20:40:03 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 20:40:15 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 20:42:24 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 20:42:44 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 20:42:45 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 20:42:46 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 20:42:58 look_check PASS out/shield-summon/sb | blown 0.00%
+2026-12-18 20:45:04 video_check PASS out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 21:35:15 video_check FAIL out/shield-summon/v2 --cuts out/shield-summon/cuts.txt | 
+2026-12-18 21:37:39 overlap_check PASS projects/shield-summon/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-18 21:37:41 shot_mix PASS projects/shield-summon/shots.md | W27 F31 M28 C8 I7, 0 closer
+2026-12-18 21:37:43 tech_check PASS  | tech_check: 75 shots, 40 actors, 44 images (31 warned), 0 faults
+2026-12-18 21:37:55 look_check PASS out/shield-summon/sb | blown 0.00%

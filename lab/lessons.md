@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-18 Shield Summon V2 notes: "the king's beard is covering his eyes, some models are coming off the characters, some walls are glitching"
+- What I did: sent V2 after reading 1-fps sheets at 135x240; at that size a beard over eyes, loose accessories and
+  flickering walls (z-fighting) don't show, and flicker never shows on a still.
+- Rule: check every named face at full size (eyes visible), every accessory still on its body part through the
+  shot, and the sets for flicker on consecutive frames, before sending V2.
+- Check: (filled in after the fix)
+
 ## 2026-12-18 Shield Summon V2: 731 blank frames
 - What I did: recorded V2 while a full-screen Roblox Player (and the NVIDIA panel) sat in front of Studio; the
   capture saved flat blue/grey frames for 4 ranges and video_check failed (24% frozen).
