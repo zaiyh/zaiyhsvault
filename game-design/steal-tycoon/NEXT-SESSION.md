@@ -267,5 +267,5 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 ## Engine v2 (2026-12-19)
 - monster_lab_game.verse v2 compiles clean: 8 plinths/lab, step-on lock pad (60 s, relock only from home pad), billboard lock countdown, spawn at own lab (Spawners[0..7] = lab fronts, 8..11 hub), non-lethal combat (300 HP, knockback via SetLinearVelocity(FromVector3), stun via PutInStasis, KO at <=60 HP drops jars + heals), weapon tiers 1-4 via item granters + 3 buy buttons, tier saved.
 - uefn/engine_place.py places 209 ML2_* devices; uefn/engine_wire.py wires them. Validation 285/285.
-- GOTCHA: item granter item list can't be set from Python ("cannot be edited on instances"). Fill ML2_Granter1..4 by hand in Details: ElectroBat, Sledge, Ninja sword, Scythe.
+- Item granter weapons: Python cannot set them, but Claude fills them in the UEFN Details panel: select the granter via Python, sync_browser_to_objects([weapon]), click Item List +, then "Use selected asset". Done for ML2_Granter1-4 (Kneecapper/ElectroBat, Basic Hammer/Sledge, Basic Sword/Ninja, Sideways Scythe). The Python item_list reads back empty even when set; check in Details instead.
 - Untested in game: does SetLinearVelocity knock players (physics may be off) -> fallback TeleportTo arc.
