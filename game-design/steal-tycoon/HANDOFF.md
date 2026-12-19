@@ -1,0 +1,63 @@
+# HANDOFF — Monster Lab: Steal the Jars (UEFN) — written 2026-12-19
+
+Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/steal-tycoon. Last commit before this file: 7cd04bd.
+
+## Standing rules (zaiyh)
+- NEVER touch the Fortnite game client (no keys/clicks/focus; ban risk). zaiyh does every in-game test. UEFN editor, its MCP, builds and logs are fine.
+- Never claim something works until zaiyh has played it.
+- Ask before uploading or publishing anything. Never handle his secrets (accounts, payments, API keys, passwords; never print the Meshy key).
+- Save every change: commit and push the vault, plus a Graphify `remember` note (repository_id "zaiyh/zaiyhsvault"). PushNotification when something is ready for him.
+- "Perfect, no half-assed work." Study references from pictures and video frames, not transcripts.
+- Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
+- No Experimental UEFN features. Ideas must fit what Fortnite players play.
+
+## State now (all untested in game: zaiyh's playtest 2 is next)
+See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
+- Island settings: no building, no mantling or wall-climbing, infinite durability. The HUD Controller hides the minimap and other clutter.
+- Weapons: zaiyh chose to KEEP the Kneecapper; its charged hit stays. UEFN has no Melee Designer, so custom melee weapons aren't possible.
+- Lab glass is clear (M_LabGlassClear on SM_LabPod slot 5).
+- The lock pad is in the middle back of each lab, 1.6x bigger, with a billboard "STEP HERE TO LOCK YOUR DOOR". The rebirth plinth moved to the front-left corner.
+- Monsters replace jars:
+  - 15 animated monster props, Props/Monsters/PB_Mon_<Name>, built by uefn/build_monster_props.py.
+  - Verse SpawnProp places them on plinths and the belt. The old jar prop is flattened into a rarity-colour ring under each monster.
+  - Rarity pools and names are in jar_roll.verse. The save code is (Species+1)*10000 + Rarity*100 + Mutation.
+  - MonsterAssets is wired by uefn/engine_wire.py.
+- New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
+- Weapon tier prices: 100K / 10M / 250M.
+
+## NEW REQUESTS from zaiyh (do these first)
+1. **Stealing must look like LIFTING the monster.** Right now, pressing steal snaps the monster above the thief's head (FollowCarrier MoveTo every 0.1 s).
+   - Want: a visible lift, the monster raised up and carried.
+   - Options to test:
+     - (a) A short MoveTo arc from the plinth up over the head (~0.4 s) before following.
+     - (b) Better: a carry/hold-overhead animation on the monster, or Fortnite's own carry if a prop can be attached. Research what UEFN allows: no Experimental features.
+2. **No teleporting when a monster comes back.** When a stolen monster is dropped (thief hit) or a bought monster goes to its plinth, it must WALK there slowly, not teleport or glide.
+   - Code involved: GlideHome (0.8 s MoveTo), PlaceJar (TeleportTo the start point, then glide), DropCarry, HomeEntered.
+   - Make it walk at a walking speed along the floor (path: belt -> lab door -> plinth, or carrier -> plinth), facing where it walks.
+3. **Monsters need walk animations.** Each PB_Mon_ prop has ONE looping anim (SK_<Name>Meshy_Anim). A creative_prop can't switch animations from Verse.
+   - Options to research, then pick with zaiyh:
+     - (a) Re-rig/animate via Meshy (the meshy skill) to get a WALK loop, and use the walk anim on the prop for the whole trip.
+     - (b) Two prop variants per monster (PB_Mon_<Name>_Idle and _Walk): spawn the walk variant while moving, swap to idle on arrival (Dispose + SpawnProp; the prop limit is 100 per device, so watch counts).
+     - (c) An NPC/character approach only if it's not Experimental.
+   - zaiyh: "we might have to change those monsters with animations that can walk, because no one's going to want to sit here and watch just jars that teleport." Changing which monsters are used is allowed.
+   - Check each anim first: what are the current _Anim clips (idle? walk?). Render a few frames to see.
+
+## Then
+- Wait for zaiyh's playtest 2 notes. Likely issues to look at: monster facing/height on plinths (facing was worked out from a single test render: models face +Y at yaw 0), HUD size and placement.
+- After that: lab customization plan (end of PLAYTEST-1-FIXES.md), rebirth (STB-style, see STB-STUDY-AND-PLAN.md), and the rest of that plan's dated checklist.
+- Older leftovers: delete MI_Mut_Gold/Lava and old FX only with his yes. Don't delete the Beast Train copy. Graphify notes need his acceptance in the review UI.
+
+## How to drive UEFN (helpers live in the session scratchpad; recreate if gone)
+- Run Python inside UEFN: `PYTHONIOENCODING=utf-8 MAXC=N <vault>/.venv/Scripts/python.exe mcp.py py file.py` (`P()` prints). Editor scripts can't read scratchpad files.
+- Other helpers:
+  - mc.py: call(tool, args) and place(asset, name, x, y, z, yaw, (sx, sy, sz)).
+  - build.py: compiles Verse and prints errors.
+  - val2.py: validates the level.
+  - shots.py: offscreen renders.
+  - savelvl.py: saves the level.
+- Opening the project: ValkyrieProjectManager.open_project(project object whose name contains 'MonsterLab'). It takes about 10 min. The level is /501b7e32-197f-4918-85fb-e556f28c8ee5/MonsterLab.
+- Live Verse folder: C:/Users/isaia/Documents/Fortnite Projects/MonsterLab/Content/StealTycoon/. Edit the vault copy in verse/, copy it to the live folder, then compile.
+- Verse gotchas:
+  - Helpers called inside `if (...)` need <transacts>.
+  - Use FromVector3 for SetLinearVelocity.
+  - Item Granter lists can only be filled by screen control (see NEXT-SESSION.md).
