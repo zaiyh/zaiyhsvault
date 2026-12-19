@@ -128,5 +128,5 @@ zaiyh approved the look by eye ("everything looks good") on grades_v2.jpg. tune_
   --bed-db 2 --bed-tilt 6 --duck-db 3; phone band voice 3.8 dB over the music in pauses, peak -1.45 dBFS.
 
 ## Final (2026-12-19)
-zaiyh: "Nope this is final" to V3 as sent (zoom-ins on 11 held shots kept). Rendered frames in out/shield-summon/v2 and public/blender/shieldsummon kept until he OKs cleanup.
+zaiyh: "Nope this is final" to V3 as sent (zoom-ins on 11 held shots kept). Rendered frames (out/shield-summon, public/blender/shieldsummon, 5.7 GB) deleted 2026-12-19 on zaiyh's yes; finals + thumbnail stay in renders/shield-summon.
 - Thumbnail: renders/shield-summon/Never Catch The Princess thumbnail.jpg (frame 1395, s34 Vera sly smile, no words like Star Gap/Back Row). Title: Never Catch The Princess 👑.
