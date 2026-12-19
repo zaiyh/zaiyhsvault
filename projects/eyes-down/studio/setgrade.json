@@ -1,0 +1,30 @@
+{
+ "class": {
+  "GAIN": 1.098,
+  "COOL": 0.036,
+  "LIFT": 0.455,
+  "BP": 0.032,
+  "GAMMA": 0.399,
+  "GBP": 0.0,
+  "GMID": 1.106,
+  "GWARM": 0.044,
+  "GSAT": 0.25,
+  "GSOFT": 1.0,
+  "GRAIN": 0.0015,
+  "SHARP": 1.0
+ },
+ "street": {
+  "GAIN": 1.0,
+  "COOL": 0.0,
+  "LIFT": 0.0,
+  "BP": 0.0,
+  "GAMMA": 0.0,
+  "GBP": 0.0,
+  "GMID": 1.0,
+  "GWARM": 0.03,
+  "GSAT": 0.0,
+  "GSOFT": 0.0,
+  "GRAIN": 0.0015,
+  "SHARP": 1.0
+ }
+}
