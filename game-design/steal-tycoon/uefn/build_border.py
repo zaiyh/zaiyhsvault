@@ -6,11 +6,13 @@ S = X.get_editor_subsystem(X.EditorActorSubsystem)
 M = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Map/'
 SHELL, TRIM, ACC, GLOW = (X.load_asset(M + n) for n in ('MI_Lab_Shell', 'MI_Lab_Trim', 'MI_Lab_Accent', 'MI_Lab_Glow'))
 CUBE = X.load_asset('/Engine/BasicShapes/Cube')
-X0, X1, YB = -4600.0, 13900.0, 4150.0          # rectangle: hub end, belt end, labs' back walls at |y| 3750
+X0, X1, YB = -4600.0, 13900.0, 4150.0          # floor rectangle: hub end, belt end, labs' back walls at |y| 3750
+XH, YH, XL = -3700.0, 2300.0, -300.0           # hub notch: wall 3 m behind the spawns, |y| 2300 beside the machine, steps out just before the labs
+PATH = [(XH, -YH), (XH, YH), (XL, YH), (XL, YB), (X1, YB), (X1, -YB), (XL, -YB), (XL, -YH)]
 Z = 1152.0; H = 450.0; T = 60.0; SEG = 1000.0
 OUT = []
 for a in S.get_all_level_actors():
-    if a.get_actor_label().startswith('ML2_Border'): S.destroy_actor(a)
+    if a.get_actor_label().startswith('ML2_Border') and a.get_actor_label() != 'ML2_BorderFloor': S.destroy_actor(a)
 
 n = [0]
 def box(cx, cy, z0, sx, sy, sz, mat):
@@ -34,7 +36,7 @@ def side(ax, ay, bx, by):
         box(px, py, Z, 120, 120, H + 70, TRIM)
         box(px, py, Z + H + 70, 90, 90, 18, GLOW)
 
-side(X0, -YB, X1, -YB); side(X0, YB, X1, YB); side(X0, -YB, X0, YB); side(X1, -YB, X1, YB)
+for i in range(len(PATH)): side(*PATH[i], *PATH[(i + 1) % len(PATH)])
 OUT.append(('border pieces', n[0]))
 
 # one grass floor to the wall (+3 m under it), replacing the 16 grid plates
@@ -47,9 +49,17 @@ if grids:
     f.set_actor_scale3d(X.Vector((X1 - X0 + 2 * pad) / 512, (2 * YB + 2 * pad) / 512, 10))
     for g in grids: S.destroy_actor(g)
     OUT.append(('grid plates removed', len(grids)))
+# Then (by hand, 2026-12-19): ML2_BorderFloor rescaled to x -600..14200, plus ML2_BorderFloorHub (x -4000..-500, |y| 2600) for the hub notch.
 gone = 0
 for a in S.get_all_level_actors():
     if a.get_actor_label().startswith('ML2_Grass'):
         p = a.get_actor_location()
-        if not (X0 + 150 < p.x < X1 - 150 and abs(p.y) < YB - 150): S.destroy_actor(a); gone += 1
+        inside = (XH + 150 < p.x and abs(p.y) < YH - 150) or (XL + 150 < p.x < X1 - 150 and abs(p.y) < YB - 150)
+        if not inside: S.destroy_actor(a); gone += 1
 OUT.append(('grass patches outside removed', gone))
+
+# bigger dispenser (zaiyh 2026-12-19): 1.5 -> 2.4, still clear of labs 0/4 (machine |y| <= 1200, x <= +70)
+m = [a for a in S.get_all_level_actors() if a.get_actor_label() == 'MLM_TheMachine'][0]
+m.set_actor_scale3d(X.Vector(2.4, 2.4, 2.4))
+o, e = m.get_actor_bounds(False)
+OUT.append(('machine bounds', [round(v) for v in (o.x - e.x, o.x + e.x, o.y - e.y, o.y + e.y, o.z + e.z)]))

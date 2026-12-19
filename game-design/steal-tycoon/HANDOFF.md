@@ -33,7 +33,7 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 5. Kneecapper: Class Designer slot 1, sprint 1.2x (ML2_ClassDesigner/ML2_ClassSelector, SlowSprint), plus HitCooldown 0.8 s per victim. UEFN can't change the charge boost or swing speed.
 6. Grass: M_GrassGround (uefn/make_grass_tex.py + build_grass.py) on all 16 BuilderGridPlanes, plus 260 Creative grass patches.
 7. Music: Radio device ML2_Music, "SPOOKY GOOD TUTORIAL LOOP", volume 0.35, heard everywhere.
-8. Border: uefn/build_border.py, lab-style wall 4.5 m tall around x -4600..13900, |y| 4150 (just behind the labs). The 16 grid plates were replaced by one grass floor (ML2_BorderFloor) that ends 3 m past the wall.
+8. Border: uefn/build_border.py, a lab-style wall 4.5 m tall hugging the play area: 3 m behind the hub spawns (x -3700), |y| 2300 beside the dispenser, stepping out at x -300 to the labs' back walls (|y| 4150), and x 13900 at the belt end. Floor: 2 grass plates (ML2_BorderFloor + ML2_BorderFloorHub) replace the 16 grid plates. MLM_TheMachine (the dispenser) scaled 1.5 -> 2.4.
 9. Next: UI study vs Steal the Brainrot, then a plan for zaiyh's OK before building.
 
 ## NEW REQUESTS: built 2026-12-19, untested in game (zaiyh's playtest 2 checks them)
