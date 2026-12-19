@@ -1,0 +1,175 @@
+"""Monster Lab base ("lab pod"), built headless. Metres (FBX -> UE x100 cm).
+blender.exe -b -P lab_pod.py -- <out_dir>
+Origin = centre of the FRONT face at ground level. +Y runs into the lab, so the door faces -Y (the carpet).
+Footprint 15.36 x 15.36 (3 x 3 Fortnite tiles). Floor 1 top z=0.30, floor 2 top z=4.30, roof top z=8.50.
+Material slots: Shell, Trim, Accent (per-lab colour in UE), Glow, Floor.
+"""
+import bpy, bmesh, sys, os, math
+from mathutils import Vector
+
+OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.dirname(__file__)
+os.makedirs(OUT, exist_ok=True)
+W = 15.36; D = 15.36; T = 0.40; R = 1.6          # outer width/depth, wall thickness, corner radius
+H = 9.0                                            # wall top (parapet top)
+F1, F2, RF = 0.30, 4.30, 8.50                      # floor-1 top, floor-2 top, roof top
+HOLE = (5.0, 7.28, 9.4, 15.0)                      # stair hole x0,x1,y0,y1 on floor 2 (back-right)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+MATS = {}
+def mat(name, rgb, emit=0.0):
+    m = bpy.data.materials.new(name); m.diffuse_color = (*rgb, 1)
+    m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*rgb, 1)
+    if emit: b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = emit
+    MATS[name] = m; return m
+mat('Shell', (0.86, 0.88, 0.90)); mat('Trim', (0.16, 0.18, 0.21)); mat('Accent', (0.10, 0.75, 0.30))
+mat('Glow', (0.2, 1.0, 0.55), 4.0); mat('Floor', (0.30, 0.32, 0.35))
+
+def obj_from_bm(name, bm, material):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
+    me.materials.append(MATS[material]); return o
+
+def box(name, x0, x1, y0, y1, z0, z1, material, round_axis=None, r=0.0, seg=8, round_edges=None):
+    """Axis-aligned box; optionally round the 4 edges parallel to round_axis ('X','Y','Z') with radius r."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector(((x0 + x1) / 2 + v.co.x * (x1 - x0), (y0 + y1) / 2 + v.co.y * (y1 - y0), (z0 + z1) / 2 + v.co.z * (z1 - z0)))
+    if round_axis and r > 0:
+        ax = 'XYZ'.index(round_axis)
+        es = [e for e in bm.edges if abs((e.verts[0].co - e.verts[1].co)[ax]) > 1e-4]
+        if round_edges == 'top':   # only the upper two edges (arch top)
+            zmax = max(v.co.z for v in bm.verts); es = [e for e in es if all(abs(v.co.z - zmax) < 1e-4 for v in e.verts)]
+        bmesh.ops.bevel(bm, geom=es, offset=r, segments=seg, affect='EDGES', profile=0.5, clamp_overlap=True)
+    return obj_from_bm(name, bm, material)
+
+def boolean(target, cutter, op='DIFFERENCE', keep=False):
+    m = target.modifiers.new('b', 'BOOLEAN'); m.object = cutter; m.operation = op; m.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = target; bpy.ops.object.modifier_apply(modifier=m.name)
+    if not keep: bpy.data.objects.remove(cutter, do_unlink=True)
+
+def ring(name, z0, z1, grow, material):
+    """Band hugging the outside of the shell."""
+    o = box(name, -W / 2 - grow, W / 2 + grow, -grow, D + grow, z0, z1, material, 'Z', R + grow)
+    boolean(o, box('c', -W / 2 + 0.05, W / 2 - 0.05, 0.05, D - 0.05, z0 - 1, z1 + 1, material, 'Z', R))
+    return o
+
+def stadium(name, cx, cy, cz, w, h, depth, axis, material):
+    """Pill-shaped solid: w wide, h tall, 'depth' through the wall along axis ('X' or 'Y')."""
+    if axis == 'Y': return box(name, cx - w / 2, cx + w / 2, cy - depth / 2, cy + depth / 2, cz - h / 2, cz + h / 2, material, 'Y', min(w, h) / 2 * 0.98)
+    return box(name, cx - depth / 2, cx + depth / 2, cy - w / 2, cy + w / 2, cz - h / 2, cz + h / 2, material, 'X', min(w, h) / 2 * 0.98)
+
+# ---- windows: (face, along, z_centre, w, h) ; face F=front(y=0) B=back(y=D) L=x-  R=x+
+WIN = [('F', -4.7, 2.2, 2.6, 1.5), ('F', 4.7, 2.2, 2.6, 1.5), ('F', -4.7, 6.3, 2.6, 1.5), ('F', 0.0, 6.3, 4.4, 1.5), ('F', 4.7, 6.3, 2.6, 1.5),
+       ('B', -3.5, 2.2, 3.4, 1.5), ('B', 3.5, 6.3, 3.4, 1.5), ('B', -3.5, 6.3, 3.4, 1.5)]
+for f in 'LR':
+    for y in (3.4, 7.7, 12.0):
+        WIN.append((f, y, 2.2, 2.6, 1.5)); WIN.append((f, y, 6.3, 2.6, 1.5))
+def win_pos(face, a):
+    if face == 'F': return (a, 0.0, 'Y')
+    if face == 'B': return (a, D, 'Y')
+    return ((-W / 2 if face == 'L' else W / 2), a, 'X')
+
+# ---- shell
+shell = box('Shell', -W / 2, W / 2, 0, D, 0, H, 'Shell', 'Z', R)
+boolean(shell, box('c', -W / 2 + T, W / 2 - T, T, D - T, F1, H + 1, 'Shell', 'Z', R - T))
+boolean(shell, box('door', -2.1, 2.1, -1, 1, F1, F1 + 3.7, 'Shell', 'Y', 1.2, round_edges='top'))
+for face, a, z, w, h in WIN:
+    x, y, ax = win_pos(face, a); boolean(shell, stadium('w', x, y, z, w, h, 2.0, ax, 'Shell'))
+
+parts = [shell]
+# window frames (stick out 8 cm both sides of the wall)
+for i, (face, a, z, w, h) in enumerate(WIN):
+    x, y, ax = win_pos(face, a)
+    fr = stadium(f'Frame{i}', x, y, z, w + 0.36, h + 0.36, T + 0.16, ax, 'Trim')
+    boolean(fr, stadium('h', x, y, z, w, h, 2.0, ax, 'Trim')); parts.append(fr)
+# door frame: chunky arch surround
+df = box('DoorFrame', -2.6, 2.6, -0.22, 0.30, F1, F1 + 4.25, 'Trim', 'Y', 1.6, round_edges='top')
+boolean(df, box('c', -2.1, 2.1, -1, 1, F1 - 0.5, F1 + 3.7, 'Trim', 'Y', 1.2, round_edges='top')); parts.append(df)
+dg = box('DoorGlow', -2.75, 2.75, -0.26, -0.18, F1, F1 + 4.40, 'Glow', 'Y', 1.75, round_edges='top')
+boolean(dg, box('c', -2.6, 2.6, -1, 1, F1 - 0.5, F1 + 4.25, 'Glow', 'Y', 1.6, round_edges='top')); parts.append(dg)
+# bands: base plinth, mid accent band, roof glow line, parapet cap
+parts.append(ring('BasePlinth', 0.0, 0.45, 0.10, 'Trim'))
+mid = ring('MidBand', 3.95, 4.55, 0.06, 'Accent')
+for face, a, z, w, h in WIN:
+    x, y, ax = win_pos(face, a); boolean(mid, stadium('w', x, y, z, w + 0.4, h + 0.4, 2.0, ax, 'Accent'))
+parts.append(mid)
+parts.append(ring('RoofGlow', 8.62, 8.72, 0.04, 'Glow'))
+cap = box('ParapetCap', -W / 2 - 0.12, W / 2 + 0.12, -0.12, D + 0.12, H, H + 0.18, 'Trim', 'Z', R + 0.12)
+boolean(cap, box('c', -W / 2 + T + 0.05, W / 2 - T - 0.05, T + 0.05, D - T - 0.05, H - 1, H + 1, 'Trim', 'Z', R - T)); parts.append(cap)
+# a door cut through the base plinth too
+boolean(parts[-4], box('d', -2.1, 2.1, -1, 1, -0.1, F1 + 3.7, 'Trim'))
+
+# ---- floors
+parts.append(box('Floor1', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, 0.0, F1, 'Floor', 'Z', R - 0.2))
+f2 = box('Floor2', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, F2 - 0.30, F2, 'Floor', 'Z', R - 0.2)
+boolean(f2, box('hole', HOLE[0], HOLE[1] + 1, HOLE[2], HOLE[3] + 1, F2 - 1, F2 + 1, 'Floor')); parts.append(f2)
+parts.append(box('Roof', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, RF - 0.30, RF, 'Trim', 'Z', R - 0.2))
+# runner carpet from the door to the back wall
+parts.append(box('Runner', -1.0, 1.0, 0.3, D - 1.2, F1, F1 + 0.02, 'Accent'))
+# ceiling light panels (glow) under floor 2 and under the roof
+for zc in (F2 - 0.32, RF - 0.32):
+    for x in (-4.0, 0.0, 4.0):
+        for y in (3.5, 8.0, 12.5):
+            if zc < 5 and x == 4.0 and y == 12.5: continue
+            parts.append(box('Lamp', x - 0.9, x + 0.9, y - 0.25, y + 0.25, zc - 0.05, zc, 'Glow'))
+
+# ---- stairs: rise from the back wall (z=F1) toward the front (z=F2) inside the hole strip
+n = 16; x0, x1 = HOLE[0] + 0.25, HOLE[1]; ys, ye = HOLE[3], HOLE[2]
+run = (ys - ye) / n; rise = (F2 - F1) / n
+for k in range(n):
+    yb = ys - (k + 1) * run
+    parts.append(box(f'Step{k}', x0, x1, yb, yb + run + 0.02, F1, F1 + (k + 1) * rise, 'Trim' if k % 2 else 'Floor'))
+# railing along the hole's inner edge on floor 2 and along the stairs' open side
+parts.append(box('Rail', HOLE[0], HOLE[0] + 0.15, HOLE[2], HOLE[3], F2, F2 + 1.05, 'Trim'))
+parts.append(box('RailGlow', HOLE[0] - 0.02, HOLE[0] + 0.17, HOLE[2], HOLE[3], F2 + 1.05, F2 + 1.12, 'Glow'))
+
+# ---- roof dressing: dome, vents, antenna, front sign board
+bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=2.2, location=(-3.8, 10.0, RF))
+dome = bpy.context.active_object; dome.name = 'Dome'
+boolean(dome, box('half', -7, 0, 6, 14, RF - 3, RF, 'Shell')); dome.data.materials.append(MATS['Shell']); parts.append(dome)
+parts.append(ring_d := box('DomeRing', -6.1, -1.5, 7.7, 12.3, RF, RF + 0.25, 'Glow', 'Z', 2.3))
+boolean(ring_d, box('c', -5.95, -1.65, 7.85, 12.15, RF - 1, RF + 1, 'Glow', 'Z', 2.15))
+for x, y in ((3.0, 11.5), (5.0, 11.5), (3.0, 5.0)):
+    parts.append(box('Vent', x - 0.7, x + 0.7, y - 0.7, y + 0.7, RF, RF + 1.0, 'Trim', 'Z', 0.2))
+    parts.append(box('VentTop', x - 0.8, x + 0.8, y - 0.8, y + 0.8, RF + 1.0, RF + 1.15, 'Shell', 'Z', 0.25))
+parts.append(box('Antenna', -6.0, -5.85, 13.6, 13.75, RF, RF + 3.2, 'Trim'))
+parts.append(box('AntennaTip', -6.05, -5.8, 13.55, 13.8, RF + 3.2, RF + 3.45, 'Glow'))
+sign = box('Sign', -3.6, 3.6, -0.35, 0.05, H - 0.2, H + 1.6, 'Trim', 'Y', 0.5)
+parts.append(sign)
+sg = box('SignFace', -3.35, 3.35, -0.40, -0.30, H + 0.05, H + 1.35, 'Accent', 'Y', 0.35); parts.append(sg)
+
+# ---- join, clean, UV, export
+for o in bpy.data.objects: o.select_set(o in parts or o.name.startswith(('Step', 'Lamp', 'Vent', 'Frame')))
+bpy.context.view_layer.objects.active = shell
+bpy.ops.object.join()
+lab = bpy.context.active_object; lab.name = 'SM_LabPod'
+bpy.ops.object.material_slot_remove_unused()
+for i in reversed(range(len(lab.material_slots))):
+    if lab.material_slots[i].material is None: lab.active_material_index = i; bpy.ops.object.material_slot_remove()
+bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+bpy.ops.mesh.remove_doubles(threshold=0.001); bpy.ops.mesh.normals_make_consistent(inside=False)
+bpy.ops.uv.cube_project(cube_size=4.0)
+bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.object.shade_auto_smooth(angle=math.radians(35)) if hasattr(bpy.ops.object, 'shade_auto_smooth') else None
+bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, 'SM_LabPod.fbx'), use_selection=True, apply_unit_scale=True,
+                         bake_space_transform=False, mesh_smooth_type='FACE', add_leaf_bones=False)
+print('LABPOD tris', sum(len(p.vertices) - 2 for p in lab.data.polygons), 'mats', [m.name if m else None for m in lab.data.materials])
+
+# ---- previews (workbench, material colours)
+sc.render.engine = 'BLENDER_WORKBENCH'; sc.display.shading.color_type = 'MATERIAL'; sc.display.shading.light = 'STUDIO'
+sc.display.shading.show_cavity = True; sc.display.shading.show_shadows = True
+sc.render.resolution_x, sc.render.resolution_y = 640, 400
+bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 7, 0)); g = bpy.context.active_object
+gm = bpy.data.materials.new('G'); gm.diffuse_color = (0.35, 0.6, 0.3, 1); g.data.materials.append(gm)
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
+def look(loc, tgt, lens=24):
+    cam.location = loc; cam.data.lens = lens
+    cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+views = [((-14, -22, 9), (0, 7, 4)), ((18, 28, 16), (0, 7, 4)), ((0, -1.0, 2.0), (0, 12, 2.0)), ((6.5, 1.5, 6.0), (0, 10, 4.3))]
+for i, (l, t) in enumerate(views):
+    look(l, t, 24 if i < 2 else 14); sc.render.filepath = os.path.join(OUT, f'labpod_view{i}.png'); bpy.ops.render.render(write_still=True)
+print('LABPOD done', OUT)

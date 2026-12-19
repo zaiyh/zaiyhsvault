@@ -228,3 +228,8 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - uefn/build_labs.py places everything (ground z 1152; 8 labs, 4 per side of a belt along +X, labs at x 900+1800i, y ±400..±1424; walls are always-on barriers). Run it ONCE: a second run duplicates every device (delete labels starting ML_ first). Barrier/zone sizes snap to allowed tile values.
 - uefn/wire2.py fills the game device's @editable arrays from layout_refs.json. uefn/cap.py renders offscreen (works with UEFN minimized).
 - Not yet: real monsters on shelves, nameplates, rebirth, events, map art, lighting. Nothing tested in-game yet.
+
+## Map pass (2026-12-19 afternoon)
+- map-design.md: frame study of real Steal the Brainrot plus the spec for our map. Sheets are in refs/map-study/.
+- VALIDATION RULE: raw Fortnite meshes under /Game/Environments/... (e.g. the MilitaryBase kit) are "Disallowed reference" and fail UEFN upload/launch validation. Only use the Fortnite content-browser gallery/prefab assets, or our own imported meshes. uefn/map_build.py (kit prototype) is therefore dead. Its MLM_* actors must be deleted (blocked by a modal dialog at the time of writing).
+- blender/lab_pod.py: our own lab-pod base (3x3 tiles, 2 storeys, pill windows, arched door, stairs, roof dome/sign), 13.4K tris, slots Shell/Trim/Glow/Accent/Floor. Preview: refs/labpod_v1_blender.jpg. Not imported yet.
