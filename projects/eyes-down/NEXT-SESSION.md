@@ -67,3 +67,10 @@ f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place 3newwwww, saved as version 855). Set
 ## Time
 V1 ran over its 0.5 h budget, but not badly: cameras started ~14:50 and the recording was done ~15:05.
 The rest of the shots (s9-s96) will take about 3.5 h. Give zaiyh clock-time ETAs.
+
+## Day grade searches: finished 2026-12-19 ~15:20 (logs `out/eyes-down/gate/<set>_daysearch.log`, BEST line in each)
+- cafeteria: 0 FAILs. All of tune_check --day passes. Apply it with tune_apply, then check by eye that Nate's dark face stays readable.
+- class: 3 FAILs (best score 5.66), p50 0.48 PASS.
+- behindgym: 4 FAILs (best score 2.44), p50 0.416, just under the 0.424 target.
+- street: 8 FAILs and darker. Keep the current light (zaiyh).
+None is applied yet. Judge each one by eye against the raw frames before it goes into setgrade.json.
