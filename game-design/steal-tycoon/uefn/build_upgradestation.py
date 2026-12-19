@@ -1,5 +1,5 @@
 # Weapon upgrade station INSIDE every lab (zaiyh 2026-12-19: "the weapon upgrader inside the building, not outside").
-# Front corner beside the door, inside: gold-glow plinth + console with a big gold up-arrow; moves the lab's upgrade
+# Front-RIGHT corner inside (front-left holds the Rebirth plinth); console faces the centre aisle: gold-glow plinth + console with a big gold up-arrow; moves the lab's upgrade
 # button (ML2_Upg{L}) onto the console and its sign (ML2_UpgSign{L}) above it. Hides the old hub tier buttons.
 # Rebuildable: deletes ML2_UpgSt* first. Run with MCP execute_python: exec(open(<this file>).read()); OUT
 X = unreal
@@ -32,24 +32,28 @@ for L in range(8):
     side = -1 if o.y < 0 else 1                       # +1: lab interior is +Y of its door
     front = o.y - side * e.y                           # outer face of the front (door) wall
     cx = pod.get_actor_location().x
-    x, y = cx - 780, front + side * 290                # front-left corner inside, clear of the first shelf row
+    x, y = cx + 820, front + side * 265                # front-right corner inside, clear of the Rebirth plinth + shelf 1
+    f = -1                                             # console faces -X, toward the aisle
     # plinth: dark disc, gold glow ring, white top
     part(CYL, x, y, F, 260, 260, 16, TRIM)
     part(CYL, x, y, F + 16, 230, 230, 8, gold)
     part(CYL, x, y, F + 24, 200, 200, 6, SHELL)
     # console facing the lab's centre aisle (+X): body, gold frame, dark screen, big gold up-arrow
-    part(CUBE, x - 40, y, F + 30, 60, 150, 170, TRIM)
-    part(CUBE, x - 6, y, F + 60, 10, 130, 140, gold)
-    part(CUBE, x + 0, y, F + 66, 8, 118, 128, SHELL)
-    part(CUBE, x + 6, y, F + 80, 6, 24, 60, gold)                   # arrow shaft
+    part(CUBE, x - 40 * f, y, F + 30, 60, 150, 170, TRIM)
+    part(CUBE, x - 6 * f, y, F + 60, 10, 130, 140, gold)
+    part(CUBE, x + 0 * f, y, F + 66, 8, 118, 128, SHELL)
+    part(CUBE, x + 6 * f, y, F + 80, 6, 24, 60, gold)               # arrow shaft
     for d in (-1, 1):                                                # arrow head: two bars at 45 degrees
-        part(CUBE, x + 6, y + d * 20, F + 140, 6, 16, 62, gold, roll=-d * 45)
+        part(CUBE, x + 6 * f, y + d * 20, F + 140, 6, 16, 62, gold, roll=-d * 45)
     # move the button onto the console front and the sign above it
     if f'ML2_Upg{L}' in A:
-        A[f'ML2_Upg{L}'].set_actor_location(X.Vector(x + 40, y, F), False, False)
+        A[f'ML2_Upg{L}'].set_actor_location(X.Vector(x + 40 * f, y, F), False, False)
         A[f'ML2_Upg{L}'].set_actor_rotation(X.Rotator(0, 0, 0), False)
     if f'ML2_UpgSign{L}' in A:
-        A[f'ML2_UpgSign{L}'].set_actor_location(X.Vector(x, y, F + 290), False, False)
+        # low over the console, facing the aisle: edge-on to the front windows, so it can't be read from outside
+        A[f'ML2_UpgSign{L}'].set_actor_location(X.Vector(x - 30 * f, y + side * 100, F + 240), False, False)
+        A[f'ML2_UpgSign{L}'].set_actor_scale3d(X.Vector(0.75, 0.75, 0.75))   # the board must not poke through the front wall
+        A[f'ML2_UpgSign{L}'].set_actor_rotation(X.Rotator(roll=0, pitch=0, yaw=90), False)   # faces the aisle (yaw 0 faces the front wall)
     OUT.append((L, round(x), round(y)))
 # the old hub tier buttons are replaced by the in-lab stations: park them with the other hidden devices
 for i, k in enumerate(('ML2_BuyTier2', 'ML2_BuyTier3', 'ML2_BuyTier4')):

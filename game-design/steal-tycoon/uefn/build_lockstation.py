@@ -59,7 +59,7 @@ for L in range(8):
     OUT.append((L, round(back), round(py)))
 OUT.append(('parts', n[0]))
 
-# Press-E lock button at the foot of each panel (zaiyh 2026-12-19: "the door lock doesn't work at all"), wired to
+# Press-E lock button at the foot of each panel, centred under the padlock (zaiyh 2026-12-19: "the door lock doesn't work at all"), wired to
 # LockButtons. Same lock as the plate. Run after the part above: `await buttons()`.
 async def buttons():
     import json
@@ -74,7 +74,7 @@ async def buttons():
         wy = o.y + side * e.y - side * 70
         x = pod.get_actor_location().x
         r = J(await call_tool('EditorToolset.LevelToolset.AddToSceneFromAsset', assetPath='/CreativeCoreDevices/SetupAssets/PID_Device_Button.PID_Device_Button',
-                              name=f'ML2_LockBtn{L}', xform={'translation': {'x': x + 230, 'y': wy - side * 60, 'z': F}, 'rotation': {'pitch': 0, 'yaw': 0, 'roll': 0},
+                              name=f'ML2_LockBtn{L}', xform={'translation': {'x': x, 'y': wy - side * 45, 'z': F}, 'rotation': {'pitch': 0, 'yaw': 0, 'roll': 0},
                                                               'scale3D': {'x': 1, 'y': 1, 'z': 1}}))
         refs.append({'refPath': r['refPath']})
     dev = [a for a in S.get_all_level_actors() if 'VerseDevice_C' in a.get_path_name() and 'monster_lab' in str(a.get_editor_property('Script'))][0]
