@@ -1,5 +1,5 @@
 """Old Souls look gate: compare a folder of recorded frames with the Old Souls reference frames (out/ref/q/os_*.png).
-usage: python scripts/roblox/look_check.py <frames_dir> [--glob "[0-9]*.jpg"]
+usage: python scripts/roblox/look_check.py <frames_dir> [--glob "[0-9]*.jpg"] [--day]  (--day: daytime Old Souls frames only)
 Bands (lab/MASTER-PROMPT.md, measured on The Well 2026-12-13): sharpness, brightness within 15% of Old Souls, detail 0.85-1.62x
 (median ratio), black% within 3 points, blown whites (pixels with min RGB >= 235) median <= 1% and no frame over 8%.
 Prints one line per measure and PASS/FAIL; exit code 1 on any FAIL. Look at images only for what fails."""
@@ -7,24 +7,24 @@ import argparse, glob, os, sys
 import checklog  # the check ticks its own box in projects/<video>/checks.json
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from look_metrics import prep, metrics
+from look_metrics import prep, metrics, ref_frames
 
 def hot(p):
     return 100 * float((cv2.imread(p).min(2) >= 235).mean())
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--glob", default="[0-9]*.jpg")
+    ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--glob", default="[0-9]*.jpg"); ap.add_argument("--day", action="store_true")
     a = ap.parse_args()
     # the whole video (344 frames, out/ref/deep) by default: the 30 picked stills in out/ref/q are 58% sharper and less
     # black than Old Souls as a whole, which pushed us to over-sharpen (lab/old-souls-deep-look.md, 2026-12-13)
     # picture quality from his three 1080p videos (Old Souls is only a compressed 360p copy; ref_compare.py, 2026-12-13)
-    ref = sorted(f for d in ("ghost", "hexed", "skins") for f in glob.glob(f"out/ref/deep_{d}/os_2fps/*.jpg"))[::3] or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")); fs = sorted(glob.glob(os.path.join(a.dir, a.glob)))
+    ref = ref_frames(a.day) or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")); fs = sorted(glob.glob(os.path.join(a.dir, a.glob)))
     assert ref, "no Old Souls reference frames in out/ref/q/"
     assert fs, f"no frames in {a.dir}: check the folder is the CURRENT sheet (a stale folder fooled us on The Well)"
     R = [metrics(prep(p)) for p in ref]; F = [metrics(prep(p)) for p in fs]
     med = lambda L, k: float(np.median([m[k] for m in L]))
     ok = True
-    print(f"{len(fs)} frames vs {len(ref)} Old Souls frames")
+    print(f"{len(fs)} frames vs {len(ref)} Old Souls frames{' (daytime only)' if a.day else ''}")
     for k in ("sharpness", "detail", "brightness"):
         # detail may reach Old Souls' own upper quartile (1.62x his median): a ceiling of 1.15x punished the detailed
         # sets zaiyh asks for (Shield Summon V1, 2026-12-16: "Dress the s4 clip only and head on the next step")

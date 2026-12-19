@@ -42,3 +42,9 @@ Started 2026-12-19 11:25. Length target ~2:00 after the speed-up (205 wpm) -> 5.
 - ElevenLabs Adam premade pNInz6obpgDQGcFmaJgB, eleven_v4, 1 take, flow nYWs2cOWLGuCjc90eJTZ node WTTrR4otkU0oMJPBp2jA, direction tags on emotional lines (prompt in the flow). raw 155.4 s / 164 wpm, 425/425 aligned (nine fourteen interpolated).
 - VOICE_PITCH_ST=3.5 + `slow_section.py raw words_v1.json narration_pre.wav words_pre.json 348 424 1.2 0.35 1.0 0.6` (section = 'I stopped dead' .. end, 160 wpm) + 0.5 s added before 'Mrs. Kemp was wrong.' (1.1 s breath) + 1.5 s tail.
 - Result 203 wpm, 127.5 s file, voice_check no problems. Pitch (numpy autocorr): raw 140.8 Hz -> 164.9 Hz (Shield final reads 180.5 on the same measure: calmer delivery, same settings). audio/eyes-down/ (gitignored); words.json committed. Listen copy: eyes-down_voice_203wpm.mp3.
+
+## zaiyh's answers (2026-12-19 ~14:35)
+- plan_yes: shots.md v1 approved as is.
+- Look gate: daytime targets judged by eye (measure targets from daytime Old Souls clips only; never push to his night numbers; dark faces must stay readable).
+- Storyboard after V1, per the stages.
+- Eli is the recurring main character from now on (spec to assets/main_character/).

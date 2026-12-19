@@ -1,5 +1,5 @@
 """Search the recorder's look settings offline against every tune_check target at once (2026-12-13).
-  python scripts/roblox/tune_search.py <raw_frames_dir> [--n 160]
+  python scripts/roblox/tune_search.py <raw_frames_dir> [--n 160] [--day]
 raw frames = studio_rec with REC_POLISH=0. Each try runs studio_rec's own polish() + grade_os() on half-size copies,
 scores how far every measure sits outside its target, and prints the best settings as env lines plus their table.
 gain/cool are a pre-polish exposure and white balance: put them back into Studio (exposure, light colours) once found."""
@@ -14,6 +14,7 @@ from tune_check import T, REF
 
 ap = argparse.ArgumentParser(); ap.add_argument("raw"); ap.add_argument("--n", type=int, default=160)
 ap.add_argument("--start", default="", help="refine around these settings: the BEST line of an earlier run")
+ap.add_argument("--day", action="store_true", help="daytime targets (tune_check --day)")
 ap.add_argument("--half", action="store_true", help="half-size frames: 4x faster but lights/sharpness do not hold at full size (2026-12-13)"); a = ap.parse_args()
 SZ = (540, 960) if a.half else (1080, 1920)
 raws = [cv2.resize(np.asarray(Image.open(f).convert("RGB"), np.float32) / 255, SZ, interpolation=cv2.INTER_AREA)

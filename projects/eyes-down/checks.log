@@ -1,0 +1,33 @@
+2026-12-19 13:30:40 tune_check FAIL out\eyes-down\gate\street_raw | 7 targets failed
+2026-12-19 13:30:42 look_check FAIL out\eyes-down\gate\street_raw | blown 0.36%
+2026-12-19 14:00:58 tune_check FAIL out\eyes-down\gate\street_graded | 6 targets failed
+2026-12-19 14:01:02 look_check FAIL out\eyes-down\gate\street_graded | blown 0.00%
+2026-12-19 14:06:19 tune_check FAIL out\eyes-down\gate\class_graded | 4 targets failed
+2026-12-19 14:06:22 look_check FAIL out\eyes-down\gate\class_graded | blown 0.01%
+2026-12-19 14:09:53 tune_check FAIL out\eyes-down\gate\cafeteria_graded | 3 targets failed
+2026-12-19 14:09:55 look_check FAIL out\eyes-down\gate\cafeteria_graded | blown 0.00%
+2026-12-19 14:15:11 tune_check FAIL out\eyes-down\gate\behindgym_graded | 6 targets failed
+2026-12-19 14:15:13 look_check FAIL out\eyes-down\gate\behindgym_graded | blown 0.00%
+2026-12-19 14:35:43 tune_check FAIL out/eyes-down/gate/street_raw --day | 3 targets failed
+2026-12-19 14:36:22 tune_check FAIL out/eyes-down/gate/street_raw --day | 3 targets failed
+2026-12-19 14:36:26 look_check FAIL out/eyes-down/gate/street_raw --glob *.jpg --day | blown 0.36%
+2026-12-19 14:36:50 tune_check FAIL out/eyes-down/gate/class_raw --day | 3 targets failed
+2026-12-19 14:36:54 look_check FAIL out/eyes-down/gate/class_raw --glob *.jpg --day | blown 0.56%
+2026-12-19 14:37:18 tune_check FAIL out/eyes-down/gate/cafeteria_raw --day | 3 targets failed
+2026-12-19 14:37:22 look_check FAIL out/eyes-down/gate/cafeteria_raw --glob *.jpg --day | blown 0.00%
+2026-12-19 14:37:45 tune_check FAIL out/eyes-down/gate/behindgym_raw --day | 5 targets failed
+2026-12-19 14:37:49 look_check FAIL out/eyes-down/gate/behindgym_raw --glob *.jpg --day | blown 0.09%
+2026-12-19 14:38:11 tune_check FAIL out/eyes-down/gate/class_graded --day | 4 targets failed
+2026-12-19 14:38:15 look_check FAIL out/eyes-down/gate/class_graded --glob *.jpg --day | blown 0.01%
+2026-12-19 14:48:01 overlap_check FAIL projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 8 to fix
+2026-12-19 14:48:47 tech_check FAIL projects/eyes-down | tech_check: 6 shots, 9 actors, 44 images (31 warned), 1 faults
+2026-12-19 14:48:52 tech_check FAIL projects/eyes-down | tech_check: 6 shots, 9 actors, 44 images (31 warned), 1 faults
+2026-12-19 14:49:10 tech_check PASS projects/eyes-down | tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults
+2026-12-19 14:49:33 overlap_check PASS projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-19 14:50:37 overlap_check FAIL projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 7 to fix
+2026-12-19 14:52:08 overlap_check PASS projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-19 14:53:07 overlap_check FAIL projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-19 14:54:01 overlap_check FAIL projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-19 14:56:09 overlap_check FAIL projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-19 14:56:21 overlap_check PASS projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-19 14:56:44 tech_check PASS projects/eyes-down | tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults

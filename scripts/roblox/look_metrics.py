@@ -5,6 +5,15 @@ Each metric must be within ~15% of the Old Souls mean (master prompt); out-of-ba
 import glob, sys
 import cv2, numpy as np
 
+def ref_frames(day=False, every=3):
+    """His three 1080p videos' 2 fps frames. day=True keeps only daylight-lit frames (median luma 0.38-0.9, no white
+    flashes): the targets for a sunny video, never his night grade (zaiyh 2026-12-19, Eyes Down: "Daytime, judged by eye")."""
+    fs = sorted(f for d in ("ghost", "hexed", "skins") for f in glob.glob(f"out/ref/deep_{d}/os_2fps/*.jpg"))
+    if day:
+        fs = [f for f in fs if 0.38 < np.median(cv2.imread(f, 0)) / 255 < 0.9]
+    return fs[::every]
+
+
 def prep(path):
     im = cv2.imread(path)
     h, w = im.shape[:2]

@@ -1,0 +1,30 @@
+{
+ "tune_check": {
+  "result": "FAIL",
+  "unix": 1797709091.8041058,
+  "at": "2026-12-19 14:38:11",
+  "target": "out/eyes-down/gate/class_graded --day",
+  "summary": "4 targets failed"
+ },
+ "look_check": {
+  "result": "FAIL",
+  "unix": 1797709095.4205337,
+  "at": "2026-12-19 14:38:15",
+  "target": "out/eyes-down/gate/class_graded --glob *.jpg --day",
+  "summary": "blown 0.01%"
+ },
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1797710181.9939554,
+  "at": "2026-12-19 14:56:21",
+  "target": "projects/eyes-down/studio/V1Shots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "tech_check": {
+  "result": "PASS",
+  "unix": 1797710204.9344392,
+  "at": "2026-12-19 14:56:44",
+  "target": "projects/eyes-down",
+  "summary": "tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults"
+ }
+}
