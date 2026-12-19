@@ -201,6 +201,8 @@ def main():
         push(s, a.shots)
         # Automatic quality drops shadows/detail when Studio is busy (found 2026-12-13): pin it to max for every recording
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
+        # the automatic frame-rate manager and distance mesh LOD flipped wall/cloth detail frame to frame (Shield Summon V2 "walls glitching")
+        s.luau("local r = settings().Rendering; pcall(function() r.FrameRateManager = Enum.FramerateManagerMode.Off end); pcall(function() r.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04 end); return 1")
         if a.push_only: print("pushed"); return
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
         frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n), a.step))

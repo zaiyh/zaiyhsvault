@@ -5,5 +5,33 @@
   "at": "2026-12-14 09:58:32",
   "target": "",
   "summary": "tech_check: 117 shots, 10 actors, 44 images (31 warned), 0 faults"
+ },
+ "video_check": {
+  "result": "FAIL",
+  "unix": 1797273923.8740394,
+  "at": "2026-12-14 13:45:23",
+  "target": "renders\\star-gap\\final --cuts out\\logs\\sg_starts.txt",
+  "summary": ""
+ },
+ "shot_mix": {
+  "result": "FAIL",
+  "unix": 1797268052.1683042,
+  "at": "2026-12-14 12:07:32",
+  "target": "projects/star-gap/shots.md",
+  "summary": "W27 F35 M21 C4 I13, 1 closer"
+ },
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1797268058.1795397,
+  "at": "2026-12-14 12:07:38",
+  "target": "projects/star-gap/studio/Shots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "look_check": {
+  "result": "FAIL",
+  "unix": 1797268592.8521385,
+  "at": "2026-12-14 12:16:32",
+  "target": "renders/star-gap/look_ev4",
+  "summary": "blown 0.00%"
  }
 }

@@ -1300,5 +1300,93 @@
   "kind": "oneshot",
   "seconds": 3.44,
   "check": "picked by name; whole"
+ },
+ "woman_scream": {
+  "title": "Woman Scream",
+  "creator": "courtneyeck",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/courtneyeck/sounds/673306",
+  "source": "freesound",
+  "query": "woman scream",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 55 dB above the quiet parts, at 0.39 s"
+ },
+ "crowd_boo": {
+  "title": "R07-02-Large Crowd Booing and Cheering.wav",
+  "creator": "craigsmith",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/craigsmith/sounds/486203",
+  "source": "freesound",
+  "query": "crowd booing",
+  "kind": "loop",
+  "seconds": 23.37,
+  "check": "loudness spread 1.6 dB"
+ },
+ "cell_door": {
+  "title": "Cell door 3.aiff",
+  "creator": "kd_jack",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/kd_jack/sounds/214231",
+  "source": "freesound",
+  "query": "prison cell door slam",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 45 dB above the quiet parts, at 2.06 s"
+ },
+ "torch_crackle": {
+  "title": "maple fire",
+  "creator": "Nivatius",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Nivatius/sounds/519520",
+  "source": "freesound",
+  "query": "torch fire crackle",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.6 dB"
+ },
+ "iron_gate": {
+  "title": "Squeaking Metal Closet Door in Basement 2.aif",
+  "creator": "RutgerMuller",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/104366",
+  "source": "freesound",
+  "query": "metal gate close",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 62 dB above the quiet parts, at 2.49 s"
+ },
+ "stone_crumble": {
+  "title": "PiedraDesmoronandose.wav",
+  "creator": "Trancox",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Trancox/sounds/391919",
+  "source": "freesound",
+  "query": "rock crumble",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 83 dB above the quiet parts, at 0.02 s"
+ },
+ "armored_run": {
+  "title": "Footsteps; running; wood; sneakers; consistently close.wav",
+  "creator": "TylerAM",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/TylerAM/sounds/389658",
+  "source": "freesound",
+  "query": "footsteps running",
+  "kind": "loop",
+  "seconds": 7.9,
+  "check": "loudness spread 2.9 dB"
+ },
+ "bow_string": {
+  "title": "FX_bow&arrow.wav",
+  "creator": "Lydmakeren",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Lydmakeren/sounds/511490",
+  "source": "freesound",
+  "query": "bow arrow",
+  "kind": "oneshot",
+  "seconds": 0.39,
+  "check": "event stands 97 dB above the quiet parts, at 0.16 s"
  }
 }

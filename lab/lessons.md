@@ -10,7 +10,8 @@ those win. New rejections: add here AND to the stage file they belong to.
   flickering walls (z-fighting) don't show, and flicker never shows on a still.
 - Rule: check every named face at full size (eyes visible), every accessory still on its body part through the
   shot, and the sets for flicker on consecutive frames, before sending V2.
-- Check: (filled in after the fix)
+- Cause: the pose solver re-read weld offsets every frame, so shoes (anchored, WeldConstraint) drifted off the legs.
+- Check: Studio scan of every non-limb part vs its nearest limb (> 2 studs = loose) over all frames; King face at full size.
 
 ## 2026-12-18 Shield Summon V2: 731 blank frames
 - What I did: recorded V2 while a full-screen Roblox Player (and the NVIDIA panel) sat in front of Studio; the
