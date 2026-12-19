@@ -6,7 +6,7 @@ X = unreal
 BILL = '/CreativeCoreDevices/SetupAssets/PID_Device_Billboard.PID_Device_Billboard'
 OPTS = {'Font': 'Burbank', 'Show Border': 'OFF', 'Display Mode': 'TWO SIDED', 'Text Justification': 'CENTER',
         'View Distance': 'INIFINITE', 'Outline': 'THICK', 'Shadow': 'LOWERRIGHT'}
-VALS = {'Text Size': '24', 'Resolution Multiplier': '3.0', 'Text Color': '(R=1.0,G=1.0,B=1.0,A=1.0)'}
+VALS = {'Text Size': '18', 'Resolution Multiplier': '3.0', 'Text Color': '(R=1.0,G=1.0,B=1.0,A=1.0)'}
 
 def J(r):
     return json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r
@@ -29,7 +29,7 @@ async def main():
             yaw = 90 if t.y < 0 or key == 'BeltTags' else -90
             r = J(await call_tool('EditorToolset.LevelToolset.AddToSceneFromAsset', assetPath=BILL, name=f'ML2_Tag{key[0]}{i}',
                                 xform={'translation': {'x': t.x, 'y': t.y, 'z': t.z + 200}, 'rotation': {'pitch': 0, 'yaw': yaw, 'roll': 0},
-                                       'scale3D': {'x': 1, 'y': 1, 'z': 1}}))
+                                       'scale3D': {'x': 1.4, 'y': 1.4, 'z': 1.4}}))
             ref2 = r['refPath'] if isinstance(r, dict) and 'refPath' in r else None
             if not ref2: errs.append(str(r)[:120]); continue
             if not out[key] and not errs:   # first tag: resolve option labels to values once

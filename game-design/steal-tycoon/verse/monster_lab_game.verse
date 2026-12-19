@@ -175,7 +175,7 @@ monster_lab_game := class(creative_device):
     @editable WalkAssets:[]creative_prop_asset = array{}      # PB_Mon_<Name>_Walk, same order
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
-    @editable TagHeight:float = 190.0                     # cm above the feet, times the rarity scale
+    @editable TagHeight:float = 230.0                     # cm above the feet, times the rarity scale
     @editable SlowSprint:class_and_team_selector_device = class_and_team_selector_device{}   # puts players in Class 1 (sprint 1.2x)
     @editable HitCooldown:float = 0.8                     # s: a player can only be knocked back/stunned once per this
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
@@ -209,8 +209,13 @@ monster_lab_game := class(creative_device):
 
     # ---------- monster props ----------
     # The old jar prop now shows SM_Aura: a rarity-coloured glow column around the monster, fading upward.
-    RingAt(Pos:vector3, Rot:rotation)<transacts>:transform =
-        transform{Translation := Pos - vector3{X := 0.0, Y := 0.0, Z := 34.0}, Rotation := Rot, Scale := vector3{X := 0.75, Y := 0.75, Z := 0.8}}
+    RingAt(Pos:vector3, Rot:rotation, ?Sc:vector3 = vector3{X := 0.75, Y := 0.75, Z := 0.8})<transacts>:transform =
+        transform{Translation := Pos - vector3{X := 0.0, Y := 0.0, Z := 34.0}, Rotation := Rot, Scale := Sc}
+    # Aura size per roll: as wide as the monster; Legendary+ tall enough to wrap the whole body (moving aura, M_Aura).
+    AuraScale(Roll:jar_roll)<transacts>:vector3 =
+        Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
+        H := if (Roll.Rarity >= 6) then 2.0 else if (Roll.Rarity = 5) then 1.8 else if (Roll.Rarity = 4) then 1.4 else 0.8
+        vector3{X := 0.75 * Sz, Y := 0.75 * Sz, Z := H * Sz}
     FeetAt(Pos:vector3)<transacts>:vector3 = Pos - vector3{X := 0.0, Y := 0.0, Z := 35.0}
     # Models face +Y at yaw 0: labs on the -Y side face their door (+Y), the others turn around.
     ShelfRot(Idx:int)<transacts>:rotation =
@@ -222,7 +227,7 @@ monster_lab_game := class(creative_device):
         FeetAt(Pos) + vector3{X := 0.0, Y := 0.0, Z := TagHeight * Sz}
     TagText(Roll:jar_roll, Price:logic):string =
         Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll))}/s"
-        if (not Price?) then Head
+        if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
         else if (R := Rarities[Roll.Rarity], R.Buyable?) then "{Head}\nCOST ${Short(JarCost(Roll))}"
         else "{Head}\nSTEAL ONLY"
     ShowTag(T:billboard_device, Roll:jar_roll, Pos:vector3, Price:logic):void =
@@ -428,7 +433,7 @@ monster_lab_game := class(creative_device):
             End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
             Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
             Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
-            if (Jar.TeleportTo[RingAt(Start, IdentityRotation())]) {}
+            if (Jar.TeleportTo[RingAt(Start, IdentityRotation(), ?Sc := AuraScale(Item.Roll))]) {}
             if (B.TeleportTo[Start - Low, IdentityRotation()]) {}
             Jar.Show()
             ClearBeltMon(Item.Index)
@@ -444,7 +449,7 @@ monster_lab_game := class(creative_device):
             race:
                 Item.Bought.Await()
                 sync:
-                    Jar.MoveTo(RingAt(End, IdentityRotation()), BeltSeconds)
+                    Jar.MoveTo(RingAt(End, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), BeltSeconds)
                     B.MoveTo(End - Low, IdentityRotation(), BeltSeconds)
                     block:
                         if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(End), BeltRot(), BeltSeconds)
@@ -490,7 +495,7 @@ monster_lab_game := class(creative_device):
             set Slot.Busy = false
             Idx := L * ShelvesPerLab + S
             Jar.SetMaterial(RarityMaterial(Roll.Rarity))
-            if (Jar.TeleportTo[RingAt(From, Home.Rotation)]) {}
+            if (Jar.TeleportTo[RingAt(From, Home.Rotation, ?Sc := AuraScale(Roll))]) {}
             Jar.Show()
             if (T := ShelfTags[Idx]) then ShowTag(T, Roll, From, false)
             ClearShelfMon(Idx)
@@ -560,7 +565,11 @@ monster_lab_game := class(creative_device):
     StepTo(Idx:int, M:creative_prop, Ring:creative_prop, To:vector3, Rot:rotation, Time:float)<suspends>:void =
         sync:
             M.MoveTo(FeetAt(To), Rot, Time)
-            Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
+            block:
+                if (Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
+                    Ring.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Roll)), Time)
+                else:
+                    Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
             block:
                 if (T := ShelfTags[Idx], Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
                     T.MoveTo(TagAt(To, Roll), T.GetTransform().Rotation, Time)
@@ -645,7 +654,7 @@ monster_lab_game := class(creative_device):
                 if (Lab.Owner?):
                     set Slot.Roll = option{C.Roll}
                     From := MonPos(ShelfMon, Idx, Jar)
-                    if (Jar.TeleportTo[RingAt(From, IdentityRotation())]) {}
+                    if (Jar.TeleportTo[RingAt(From, IdentityRotation(), ?Sc := AuraScale(C.Roll))]) {}
                     Jar.Show()
                     StartWalk(C.FromLab, C.FromShelf, From, InLab)
                 else:

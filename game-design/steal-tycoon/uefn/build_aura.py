@@ -24,48 +24,69 @@ else:
 m.set_editor_property('blend_mode', X.BlendMode.BLEND_TRANSLUCENT)
 m.set_editor_property('shading_model', X.MaterialShadingModel.MSM_UNLIT)
 m.set_editor_property('two_sided', True)
-E = lambda cls, x, y: ML.create_material_expression(m, cls, x, y)
-col = E(X.MaterialExpressionVectorParameter, -900, 0); col.set_editor_property('parameter_name', 'Color')
-glow = E(X.MaterialExpressionScalarParameter, -900, 200); glow.set_editor_property('parameter_name', 'Glow'); glow.set_editor_property('default_value', 0.2)
-k8 = E(X.MaterialExpressionMultiply, -700, 200); k8.set_editor_property('const_b', 1.0)
-ML.connect_material_expressions(glow, '', k8, 'A')
-add2 = E(X.MaterialExpressionAdd, -550, 200); add2.set_editor_property('const_b', 1.5)
-ML.connect_material_expressions(k8, '', add2, 'A')
-emis = E(X.MaterialExpressionMultiply, -350, 0)
-ML.connect_material_expressions(col, '', emis, 'A'); ML.connect_material_expressions(add2, '', emis, 'B')
-uvx = E(X.MaterialExpressionTextureCoordinate, -900, 400)
-mask = E(X.MaterialExpressionComponentMask, -750, 400); mask.set_editor_property('r', False); mask.set_editor_property('g', True)
-ML.connect_material_expressions(uvx, '', mask, '')
-# UE flips V on FBX import, so V is already 1 at the floor, 0 at the top: alpha = V^2
-sq = E(X.MaterialExpressionMultiply, -450, 400)
-ML.connect_material_expressions(mask, '', sq, 'A'); sq.set_editor_property('const_b', 1.0)   # linear fade: stays solid colour low down
-# vertical streaks like Fortnite's loot beams: 0.35..1 from a sine around the column (U)
-ux = E(X.MaterialExpressionComponentMask, -900, 700); ux.set_editor_property('r', True); ux.set_editor_property('g', False)
-ML.connect_material_expressions(uvx, '', ux, '')
-u12 = E(X.MaterialExpressionMultiply, -750, 700); u12.set_editor_property('const_b', 10.0)
-ML.connect_material_expressions(ux, '', u12, 'A')
-sn = E(X.MaterialExpressionSine, -600, 700); sn.set_editor_property('period', 1.0)
-ML.connect_material_expressions(u12, '', sn, '')
-s1 = E(X.MaterialExpressionMultiply, -450, 700); s1.set_editor_property('const_b', 0.325)
-ML.connect_material_expressions(sn, '', s1, 'A')
-s2 = E(X.MaterialExpressionAdd, -300, 700); s2.set_editor_property('const_b', 0.675)
-ML.connect_material_expressions(s1, '', s2, 'A')
-sqs = E(X.MaterialExpressionMultiply, -300, 500)
-ML.connect_material_expressions(sq, '', sqs, 'A'); ML.connect_material_expressions(s2, '', sqs, 'B')
-sq = sqs
-op = E(X.MaterialExpressionScalarParameter, -450, 560); op.set_editor_property('parameter_name', 'Opacity'); op.set_editor_property('default_value', 1.0)
-fade = E(X.MaterialExpressionMultiply, -300, 400)
-ML.connect_material_expressions(sq, '', fade, 'A'); ML.connect_material_expressions(op, '', fade, 'B')
-v3 = E(X.MaterialExpressionMultiply, -200, 300); v3.set_editor_property('const_b', 3.0)
-ML.connect_material_expressions(sq, '', v3, 'A')
-v4 = E(X.MaterialExpressionAdd, -100, 300); v4.set_editor_property('const_b', 1.0)
-ML.connect_material_expressions(v3, '', v4, 'A')
-emis2 = E(X.MaterialExpressionMultiply, -50, 100)
-ML.connect_material_expressions(emis, '', emis2, 'A'); ML.connect_material_expressions(v4, '', emis2, 'B')
-ML.connect_material_property(emis2, '', X.MaterialProperty.MP_EMISSIVE_COLOR)
-ML.connect_material_property(fade, '', X.MaterialProperty.MP_OPACITY)
+# --- v2 (2026-12-19): every aura pulses; Speed > 0 (Legendary+) swirls + rising flame bands; Bolts > 0 (Mythic/Secret)
+# adds flickering lightning arcs (tex/T_AuraBolts.png, make_bolt_tex.py) that jump around the column.
+t2 = X.AssetImportTask(); t2.filename = FBX.replace('blender/out/SM_Aura.fbx', 'uefn/tex/T_AuraBolts.png')
+t2.destination_path = R + '/Materials'; t2.destination_name = 'T_AuraBolts'; t2.automated = True; t2.replace_existing = True; t2.save = True
+at.import_asset_tasks([t2])
+bolt_tex = X.load_asset(R + '/Materials/T_AuraBolts')
+gy = [0]
+def E(cls, **props):
+    gy[0] += 120
+    e = ML.create_material_expression(m, cls, -1400 + (gy[0] // 1500) * 300, gy[0] % 1500)
+    for k, v in props.items(): e.set_editor_property(k, v)
+    return e
+def W(a, b, pin=''): ML.connect_material_expressions(a, '', b, pin)
+def P(name, d):
+    e = E(X.MaterialExpressionScalarParameter, parameter_name=name, default_value=d); return e
+def op(cls, a, b=None, cb=None):
+    e = E(cls) if cb is None else E(cls, const_b=cb)
+    W(a, e, 'A')
+    if b is not None: W(b, e, 'B')
+    return e
+def fn(cls, a, **pr):
+    e = E(cls, **pr); W(a, e); return e
+Mul, Add, Sub = X.MaterialExpressionMultiply, X.MaterialExpressionAdd, X.MaterialExpressionSubtract
+col = E(X.MaterialExpressionVectorParameter, parameter_name='Color')
+glow, opac, speed, bolts = P('Glow', 0.2), P('Opacity', 1.0), P('Speed', 0.0), P('Bolts', 0.0)
+uv = E(X.MaterialExpressionTextureCoordinate)
+U = fn(X.MaterialExpressionComponentMask, uv, r=True, g=False)
+V = fn(X.MaterialExpressionComponentMask, uv, r=False, g=True)     # V = 1 at the floor, 0 at the top (UE flips V)
+T = E(X.MaterialExpressionTime)
+sat = lambda a: fn(X.MaterialExpressionSaturate, a)
+TS = op(Mul, T, speed)
+# streaks around the column, rotating with Speed
+swirl = op(Add, U, op(Mul, TS, cb=0.12))
+streak = op(Add, op(Mul, fn(X.MaterialExpressionSine, op(Mul, swirl, cb=10.0), period=1.0), cb=0.325), cb=0.675)
+# rising flame bands, only where Speed > 0
+fl_in = op(Add, op(Add, op(Mul, U, cb=7.0), op(Mul, V, cb=1.5)), op(Mul, TS, cb=0.6))
+flame = op(Add, op(Mul, fn(X.MaterialExpressionSine, fl_in, period=1.0), cb=0.65), cb=1.0)   # 0.35..1.65
+on = sat(op(Mul, speed, cb=10.0))
+lerp = E(X.MaterialExpressionLinearInterpolate, const_a=1.0)
+W(flame, lerp, 'B'); W(on, lerp, 'Alpha')
+pulse = op(Add, op(Mul, fn(X.MaterialExpressionSine, op(Mul, T, cb=0.8), period=1.0), cb=0.18), cb=1.0)
+# edge glow: the side facing the camera is see-through so the monster shows, the silhouette edges glow (fresnel)
+rim = op(Add, op(Mul, E(X.MaterialExpressionFresnel, exponent=1.6, base_reflect_fraction=0.0), cb=0.85), cb=0.15)
+alpha = op(Mul, op(Mul, op(Mul, op(Mul, op(Mul, V, streak), lerp), pulse), opac), rim)
+# lightning: texture jumps to a new spot ~7 times a second and flickers on/off
+step = fn(X.MaterialExpressionFloor, op(Mul, T, cb=7.0))
+bu = op(Add, op(Mul, U, cb=2.0), op(Mul, step, cb=0.37))
+buv = E(X.MaterialExpressionAppendVector); W(bu, buv, 'A'); W(V, buv, 'B')
+ts = E(X.MaterialExpressionTextureSample, texture=bolt_tex); W(buv, ts, 'UVs')
+rnd = fn(X.MaterialExpressionFrac, op(Mul, fn(X.MaterialExpressionSine, op(Mul, step, cb=0.731), period=1.0), cb=437.585))
+flick = sat(op(Mul, op(Sub, rnd, cb=0.3), cb=5.0))
+boltR = E(X.MaterialExpressionComponentMask, r=True, g=False, b=False); ML.connect_material_expressions(ts, 'RGB', boltR, '')
+boltA = op(Mul, op(Mul, op(Mul, boltR, bolts), flick), op(Add, op(Mul, V, cb=0.6), cb=0.4))
+# colour: rarity colour, brighter where denser, white-hot bolts tinted by the rarity
+base = op(Mul, col, op(Add, glow, cb=1.5))
+emis = op(Mul, base, op(Add, op(Mul, alpha, cb=1.5), cb=1.0))
+boltCol = op(Add, op(Mul, col, cb=4.0), E(X.MaterialExpressionConstant3Vector, constant=X.LinearColor(6, 6, 6, 1)))
+emis = op(Add, emis, op(Mul, boltCol, boltA))
+ML.connect_material_property(emis, '', X.MaterialProperty.MP_EMISSIVE_COLOR)
+ML.connect_material_property(sat(op(Add, alpha, boltA)), '', X.MaterialProperty.MP_OPACITY)
 ML.recompile_material(m); EAL.save_loaded_asset(m)
 
+MOVE = {'Legendary': (1.0, 0.0), 'Mythic': (1.6, 1.0), 'Secret': (2.2, 1.5)}   # (Speed, Bolts)
 for r in ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Secret']:
     src = X.load_asset(f'{R}/Materials/MI_Rarity_{r}')
     p = f'{R}/Materials/MI_Aura_{r}'
@@ -75,6 +96,8 @@ for r in ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Secret']
     g = [v.parameter_value for v in src.get_editor_property('scalar_parameter_values') if str(v.parameter_info.name) == 'Glow']
     if c: ML.set_material_instance_vector_parameter_value(mi, 'Color', c[0])
     if g: ML.set_material_instance_scalar_parameter_value(mi, 'Glow', g[0])
+    sp, bo = MOVE.get(r, (0.0, 0.0))
+    ML.set_material_instance_scalar_parameter_value(mi, 'Speed', sp); ML.set_material_instance_scalar_parameter_value(mi, 'Bolts', bo)
     EAL.save_loaded_asset(mi)
     OUT.append((r, [round(x, 2) for x in (c[0].r, c[0].g, c[0].b)] if c else None, round(g[0], 2) if g else None))
 
