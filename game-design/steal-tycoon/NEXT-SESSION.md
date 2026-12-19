@@ -263,3 +263,9 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - Pod is 44k tris (x8 = 352k). Watch performance on mobile.
 - Machine's goo tank is hidden inside its tube; give it glass windows later.
 - Render: refs/map_v2_render.jpg. Validation 278/278.
+
+## Engine v2 (2026-12-19)
+- monster_lab_game.verse v2 compiles clean: 8 plinths/lab, step-on lock pad (60 s, relock only from home pad), billboard lock countdown, spawn at own lab (Spawners[0..7] = lab fronts, 8..11 hub), non-lethal combat (300 HP, knockback via SetLinearVelocity(FromVector3), stun via PutInStasis, KO at <=60 HP drops jars + heals), weapon tiers 1-4 via item granters + 3 buy buttons, tier saved.
+- uefn/engine_place.py places 209 ML2_* devices; uefn/engine_wire.py wires them. Validation 285/285.
+- GOTCHA: item granter item list can't be set from Python ("cannot be edited on instances"). Fill ML2_Granter1..4 by hand in Details: ElectroBat, Sledge, Ninja sword, Scythe.
+- Untested in game: does SetLinearVelocity knock players (physics may be off) -> fallback TeleportTo arc.

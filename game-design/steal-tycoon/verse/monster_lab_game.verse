@@ -1,4 +1,6 @@
-# Monster Lab engine, stage 1 (grey boxes): 8 labs, the belt, buy, earn, collect, steal, carry, drop, lock, save.
+# Monster Lab engine v2: 8 labs on the Blender map, the slime belt, buy, earn, collect, steal, carry, drop, save,
+# step-on lock pad (60 s, relock only from home), spawn at your own lab, non-lethal combat (knockback + stun +
+# knock-out that drops carried jars) with 4 weapon tiers from item granters.
 # Every jar is a pre-placed prop from a pool (ShelfJars: 6 per lab, BeltJars: one per belt button); Verse shows,
 # hides, moves and recolours them. Rarity/mutation tables and RollJar live in jar_roll.verse (same module).
 # shortcut: rebirth, events, shop items, leaderboard and real monster models come in later stages (DESIGN.md).
@@ -14,7 +16,7 @@ using { /UnrealEngine.com/Temporary/UI }
 
 MakeMsg<localizes>(S:string):message = "{S}"
 
-ShelvesPerLab:int = 6
+ShelvesPerLab:int = 8
 
 # Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else Rarity * 100 + Mutation.
 lab_save := class<final><persistable>:
@@ -22,6 +24,7 @@ lab_save := class<final><persistable>:
     Cash:float = 100.0
     Rebirths:int = 0
     Jars:[]int = array{}
+    Tier:int = 1
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -58,7 +61,8 @@ lab := class:
     var Owner:?player = false
     var Pending:float = 0.0         # money waiting on the collect pad
     var Slots:[]shelf_slot = array{}
-    var Locking:logic = false
+    var Locked:logic = false
+    var LockLeft:int = 0
 
 belt_item := class:
     Index:int
@@ -94,26 +98,40 @@ belt_handler := class:
 hit_handler := class:
     Game:monster_lab_game
     Who:agent
-    OnDamaged(R:damage_result):void = Game.DropCarry(Who)
+    OnDamaged(R:damage_result):void = Game.OnHit(Who, R)
     OnEliminated(R:elimination_result):void = Game.DropCarry(Who)
 
+shop_handler := class:
+    Game:monster_lab_game
+    Tier:int
+    OnPress(A:agent):void = Game.BuyTier(A, Tier)
+
 monster_lab_game := class(creative_device):
-    @editable ShelfButtons:[]button_device = array{}     # 8 labs x 6, lab-major
+    @editable ShelfButtons:[]button_device = array{}     # 8 labs x 8 plinths, lab-major
     @editable ShelfJars:[]creative_prop = array{}        # same order as ShelfButtons
     @editable Doors:[]barrier_device = array{}           # one per lab
-    @editable LockButtons:[]button_device = array{}
+    @editable LockPads:[]mutator_zone_device = array{}   # step on it to lock your door
+    @editable LockSigns:[]billboard_device = array{}     # over each door: OPEN / LOCKED 42s
     @editable HomeZones:[]mutator_zone_device = array{}  # covers the lab: deliver stolen jars here
     @editable CollectPads:[]mutator_zone_device = array{}
-    @editable Spawners:[]player_spawner_device = array{}
+    @editable Spawners:[]player_spawner_device = array{}  # first 8 = in front of each lab (index = lab), rest = hub
+    @editable Granters:[]item_granter_device = array{}    # weapon tier 1..4
+    @editable TierButtons:[]button_device = array{}       # buy tier 2..4
+    @editable TierPrices:[]float = array{500.0, 5000.0, 50000.0}
     @editable BeltButtons:[]button_device = array{}
     @editable BeltJars:[]creative_prop = array{}
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
-    @editable BeltLength:float = 6000.0                  # the belt runs from this device along +X
+    @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
     @editable LockSeconds:float = 60.0
-    @editable LockCooldown:float = 30.0
+    @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
+    @editable KnockAt:float = 60.0                       # health at or below this = knocked out
+    @editable KnockOutSeconds:float = 2.5
+    @editable TierPush:[]float = array{9.0, 14.0, 20.0, 28.0}   # horizontal knockback, m/s
+    @editable TierStun:[]float = array{0.5, 0.8, 1.1, 1.4}      # seconds
+    @editable PushLift:float = 6.0                              # upward m/s added to every knockback
 
     var Labs:[]lab = array{}
     var BeltItems:[]belt_item = array{}
@@ -124,6 +142,8 @@ monster_lab_game := class(creative_device):
     var Carrying:[agent]carry = map{}
     var Huds:[player]text_block = map{}
     var Notices:[player]string = map{}
+    var Tiers:[player]int = map{}
+    var Stunned:[agent]logic = map{}
 
     OnBegin<override>()<suspends>:void =
         set Labs = for (L := 0..Doors.Length - 1):
@@ -132,9 +152,11 @@ monster_lab_game := class(creative_device):
         set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
         for (J : ShelfJars) do J.Hide()
         for (D : Doors) do D.Disable()
-        for (L -> B : LockButtons):
-            B.SetInteractionText(MakeMsg("Lock door"))
-            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        for (L -> Z : LockPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        for (Sign : LockSigns) do Sign.SetText(MakeMsg("EMPTY LAB"))
+        for (K -> B : TierButtons, Price := TierPrices[K]):
+            B.SetInteractionText(MakeMsg("Buy weapon tier {K + 2}  ${Short(Price)}"))
+            B.InteractedWithEvent.Subscribe(shop_handler{Game := Self, Tier := K + 2}.OnPress)
         for (L -> Z : HomeZones) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnHome)
         for (L -> Z : CollectPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnCollect)
         for (L := 0..Doors.Length - 1, S := 0..ShelvesPerLab - 1, B := ShelfButtons[L * ShelvesPerLab + S]):
@@ -162,6 +184,8 @@ monster_lab_game := class(creative_device):
             Save := if (S := Saves[P]) then S else lab_save{}
             if (set Cash[P] = Save.Cash) {}
             if (set Rebirths[P] = Save.Rebirths) {}
+            if (set Tiers[P] = Save.Tier) {}
+            if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
             for (S -> Code : Save.Jars, Code >= 0, Rar := Quotient[Code, 100], Mut := Mod[Code, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut}, Home)
             MakeHud(P)
@@ -173,6 +197,7 @@ monster_lab_game := class(creative_device):
         if (L := LabOf[P], Lab := Labs[L]):
             set Lab.Owner = false
             set Lab.Pending = 0.0
+            if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
             for (S -> Slot : Lab.Slots):
                 set Slot.Roll = false
                 if (Jar := ShelfJars[L * ShelvesPerLab + S], not Slot.Busy?) then Jar.Hide()
@@ -182,8 +207,57 @@ monster_lab_game := class(creative_device):
             H := hit_handler{Game := Self, Who := A}
             FC.DamagedEvent().Subscribe(H.OnDamaged)
             FC.EliminatedEvent().Subscribe(H.OnEliminated)
-            if (P := player[A], L := LabOf[P], Z := HomeZones[L]):
-                if (FC.TeleportTo[Z.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}, IdentityRotation()]) {}
+            FC.SetMaxHealth(MaxHealth)
+            FC.SetHealth(MaxHealth)
+            if (P := player[A]):
+                T := if (Have := Tiers[P]) then Have else 1
+                if (G := Granters[T - 1]) then G.GrantItem(A)
+                if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
+                    X := Sp.GetTransform()
+                    if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]) {}
+
+    # ---------- combat ----------
+    OnHit(Who:agent, R:damage_result):void =
+        DropCarry(Who)
+        if (FC := Who.GetFortCharacter[]):
+            if (FC.GetHealth() <= KnockAt):
+                FC.SetHealth(MaxHealth)
+                if (P := player[Who]) then Notify(P, "KNOCKED OUT!")
+                spawn{ Stun(Who, FC, KnockOutSeconds, 0.0) }
+            else if (Inst := R.Instigator?, Hitter := Inst.GetInstigatorAgent[], Hitter <> Who, HFC := Hitter.GetFortCharacter[]):
+                T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
+                Push := if (V := TierPush[T - 1]) then V else 9.0
+                Secs := if (V := TierStun[T - 1]) then V else 0.5
+                D := FC.GetTransform().Translation - HFC.GetTransform().Translation
+                Len := Sqrt(D.X * D.X + D.Y * D.Y)
+                DX := if (Len > 1.0) then D.X / Len else 1.0
+                DY := if (Len > 1.0) then D.Y / Len else 0.0
+                FC.SetLinearVelocity(FromVector3(vector3{X := DX * Push, Y := DY * Push, Z := PushLift}))   # axis remap only
+                spawn{ Stun(Who, FC, Secs, 0.3) }
+
+    # Freezes in place after the knockback has had Delay seconds to carry them.
+    Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
+        if (Stunned[Who]) then return
+        if (set Stunned[Who] = true) {}
+        Sleep(Delay)
+        FC.PutInStasis(stasis_args{AllowTurning := true, AllowFalling := true, AllowEmotes := false})
+        Sleep(Secs)
+        FC.ReleaseFromStasis()
+        var Kept:[agent]logic = map{}
+        for (K -> V : Stunned, K <> Who) do set Kept = ConcatenateMaps(Kept, map{K => V})
+        set Stunned = Kept
+
+    BuyTier(A:agent, T:int):void =
+        if (P := player[A], Have := Tiers[P], C := Cash[P], Price := TierPrices[T - 2]):
+            if (Have >= T):
+                Notify(P, "You already have tier {T}")
+            else if (C < Price):
+                Notify(P, "Need ${Short(Price)}")
+            else if (G := Granters[T - 1]):
+                if (set Cash[P] = C - Price, set Tiers[P] = T) {}
+                G.GrantItem(A)
+                Notify(P, "Weapon tier {T}!")
+                SavePlayer(P)
 
     # ---------- belt ----------
     BeltStart():vector3 = GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}
@@ -358,21 +432,25 @@ monster_lab_game := class(creative_device):
     # ---------- lock ----------
     LockPressed(A:agent, L:int):void =
         if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L]):
-            if (Lab.Locking?) then Notify(P, "Lock is cooling down")
-            else spawn{ LockLab(L, P) }
+            if (not Lab.Locked?) then spawn{ LockLab(L, P) }
 
     LockLab(L:int, P:player)<suspends>:void =
         if (Lab := Labs[L], Door := Doors[L]):
-            set Lab.Locking = true
+            set Lab.Locked = true
             Door.AddToIgnoreList(P)
             Door.Enable()
-            Notify(P, "Door locked")
-            Sleep(LockSeconds)
+            Notify(P, "Door locked!")
+            Secs := if (I := Floor[LockSeconds]) then I else 60
+            for (Left := 0..Secs - 1):
+                set Lab.LockLeft = Secs - Left
+                if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("LOCKED {Secs - Left}s"))
+                Sleep(1.0)
+            set Lab.LockLeft = 0
             Door.Disable()
             Door.RemoveAllFromIgnoreList()
-            Notify(P, "Door open!")
-            Sleep(LockCooldown)
-            set Lab.Locking = false
+            set Lab.Locked = false
+            if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg(if (Lab.Owner?) then "OPEN" else "EMPTY LAB"))
+            if (Lab.Owner?) then Notify(P, "Your door is OPEN! Step on the lock pad")
 
     # ---------- HUD and saving ----------
     MakeHud(P:player):void =
@@ -392,7 +470,9 @@ monster_lab_game := class(creative_device):
     UpdateHud(P:player, Lab:lab):void =
         if (T := Huds[P], C := Cash[P]):
             N := if (S := Notices[P], S <> "") then "      {S}" else ""
-            T.SetText(MakeMsg("CASH ${Short(C)}    +${Short(LabRate(Lab))}/s    ON PAD ${Short(Lab.Pending)}{N}"))
+            Lk := if (Lab.Locked?) then "LOCKED {Lab.LockLeft}s" else "DOOR OPEN"
+            Tr := if (W := Tiers[P]) then W else 1
+            T.SetText(MakeMsg("CASH ${Short(C)}    +${Short(LabRate(Lab))}/s    ON PAD ${Short(Lab.Pending)}    {Lk}    WEAPON T{Tr}{N}"))
 
     Notify(P:player, Text:string):void =
         if (set Notices[P] = Text) {}
@@ -406,7 +486,8 @@ monster_lab_game := class(creative_device):
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (Slot : Lab.Slots):
                 if (J := Slot.Roll?) then J.Rarity * 100 + J.Mutation else -1
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars}) {}
+            Tr := if (W := Tiers[P]) then W else 1
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr}) {}
 
     SaveLoop()<suspends>:void =
         loop:
