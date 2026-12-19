@@ -233,3 +233,9 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - map-design.md: frame study of real Steal the Brainrot plus the spec for our map. Sheets are in refs/map-study/.
 - VALIDATION RULE: raw Fortnite meshes under /Game/Environments/... (e.g. the MilitaryBase kit) are "Disallowed reference" and fail UEFN upload/launch validation. Only use the Fortnite content-browser gallery/prefab assets, or our own imported meshes. uefn/map_build.py (kit prototype) is therefore dead. Its MLM_* actors must be deleted (blocked by a modal dialog at the time of writing).
 - blender/lab_pod.py: our own lab-pod base (3x3 tiles, 2 storeys, pill windows, arched door, stairs, roof dome/sign), 13.4K tris, slots Shell/Trim/Glow/Accent/Floor. Preview: refs/labpod_v1_blender.jpg. Not imported yet.
+- 12:55 local: validation FIXED. 230/230 assets valid. Steps taken:
+  1. Closed the "Unable to Play" dialog (Win32 WM_CLOSE on that window only).
+  2. Deleted the 63 MLM_* MilitaryBase actors.
+  3. Deleted two stale EntityPrefabs (Grinbat/Grinbat, Grinbat_Meshy/Grinbat_Meshy). They still pointed at the Beast Train mount after migration and nothing referenced them.
+  4. Re-imported Coatrat v2 with a fresh skeleton (v2 had been imported over v1's skeleton).
+- Run validation yourself: EditorValidatorSubsystem.validate_assets_with_settings over the /501b7e32... package path (script: scratchpad val2.py, copy in uefn/validate.py).
