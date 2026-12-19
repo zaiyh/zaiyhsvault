@@ -13,7 +13,7 @@ local SKIN = { light = C(232, 186, 150), mid = C(206, 160, 124), tan = C(178, 13
 local KID, ADULT = 0.92, 1.04
 local CAST = {
   Eli       = { { 15013035996, 16214901994 }, 18498700816, SKIN.light, KID, { 6735152185, 5367086289 } },         -- red hoodie, jeans, backpack; face 11118618773 hid its eyes under the fringe
-  Nate      = { { 15960396332, 116154558995840 }, 14226193665, SKIN.deep, KID, { 138990463, 5625876316 } },       -- curly hair, round glasses, stripes
+  Nate      = { { 70988763550586, 116154558995840 }, 14226193665, SKIN.deep, KID, { 138990463, 5625876316 } },    -- short curly top + taper fade, round glasses, stripes (zaiyh 2026-12-19 "fix his hair": 15960396332 was curly 2/3, an add-on, bald crown)
   Kemp      = { { 14610674726, 85774643817076 }, 17813982336, SKIN.light, ADULT, { 8388976547, 6865353176 } },   -- the teacher: bun, cardigan
   Mom       = { { 14618896278 }, 11118612057, SKIN.light, 1.0, { 10972211009, 9715920598 } },                    -- Eli's face family
   LunchLady = { { 14354590833, 98919359991193 }, 14017352049, SKIN.mid, ADULT, { 7467445048, 4128128295 } },   -- bun + hairnet, apron

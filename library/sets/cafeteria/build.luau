@@ -13,15 +13,15 @@
 --   Peas (-10.1), Corn (-7.3), Mashed (-4.5), MilkCooler (x 1.6), Register (x 5.4), condiment cart (x 9.5, z -13.2).
 --   Counter top y 3.0. The fish-stick pan's front-row (+Z, customer side) LEFT-END stick (-X) is the burnt one.
 -- Tables: 8 fold-out tables with attached stools, long axis X, columns x = -13 and 13, rows z = -6 1.5 9 16.5. Tops y 3.22,
---   stool tops y 1.9 (same as the classroom desks, so seated R6 legs fit under). Stools at table-local x -4.6 -1.6 1.6 4.6,
+--   stool tops y 1.9 (same as the classroom desks, so seated R6 legs fit under). Stools at table-local x -4.6 0 4.6 (4.6 apart, zaiyh 2026-12-19),
 --   z +-2.4. Eli + Nate share "EliTable" (column x -13, last row, by the windows).
 -- Attributes on the SetCafeteria model (Vector3, world space):
 --   LunchLadySpot (36984.3, 0, -18.5)    floor behind the fish-stick pan; she can lean over the counter toward +Z
 --   CounterTop    (36984.3, 3, -16)      counter top at the fish-stick pan
---   EliSeat       (36985.4, 1.9, 14.1)   Eli's stool top; he faces +Z (the windows, the sun)
---   NateSeat      (36985.4, 1.9, 18.9)   Nate's stool top, opposite; back to the windows, faces -Z
---   EliTray       (36985.4, 3.22, 15.7)  Eli's tray (4 fish sticks; his LEFT one = the +X end, at x 36986.09, is burnt)
---   NateTray      (36985.4, 3.22, 17.3)  Nate's tray (4 fish sticks, chocolate milk)
+--   EliSeat       (36987, 1.9, 14.1)     Eli's stool top; he faces +Z (the windows, the sun)
+--   NateSeat      (36987, 1.9, 18.9)     Nate's stool top, opposite; back to the windows, faces -Z
+--   EliTray       (36987, 3.22, 15.7)    Eli's tray (4 fish sticks; his LEFT one = the +X end, at x 36987.69, is burnt)
+--   NateTray      (36987, 3.22, 17.3)    Nate's tray (4 fish sticks, chocolate milk)
 --   DoorOut       (37032, 0, 0)          corridor floor just outside the double doors
 -- Story props are named models: ServingLine.FishSticks (BurntFishStick inside), EliTable.EliTray / EliTable.NateTray,
 --   ServingLine.MenuBoard / WeeklyMenu / DaySign, EastWall clock at 12:05.
@@ -656,7 +656,7 @@ task.wait()
 -- ===== tables: two columns of four fold-out tables with attached stools; trays, lunchboxes, the hero table =====
 local tb = G("Tables")
 local TX, TZ = { -13, 13 }, { -6, 1.5, 9, 16.5 }
-local SX, SZ = { -4.6, -1.6, 1.6, 4.6 }, 2.4
+local SX, SZ = { -4.6, 0, 4.6 }, 2.4   -- 3 stools a side, 4.6 apart: seated R6 kids (~4 studs with arms) never touch (zaiyh 2026-12-19: "fit in the chairs without being squished")
 do
   local TOPC, EDGE = C(226, 200, 150), C(70, 112, 170)
   local STOOLC = { BLUE, RED, GRN, YEL }

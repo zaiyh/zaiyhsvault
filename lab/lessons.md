@@ -5,6 +5,18 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-19 Eyes Down look gate: "Fix his best friend's hair" (+ "characters fit in the chairs", "use Meshy")
+- What I did: gave Nate "Medium curly Hair Black 2/3" (15960396332), one piece of a three-piece set: thin ringlets
+  round the sides and back, the top of his head bare. I judged the lineup from the front only.
+- Rule: a catalog hair named "n/3", "2/2", "Ext", "Extensions" or "ADD ON" (mostly asset type 8, hat) is an add-on made
+  to sit over a base: wear a complete hair (asset type 41, hair accessory) or the whole set. Nate now wears
+  70988763550586 (short curly top, taper fade). The fluffy fros (80889041220252) were too big for a kid in a classroom
+  and hid his glasses.
+- Check: every named cast member captured from the front, from above and from behind before the lineup is called done
+  (stage 4 checklist).
+- Same message: seated people must fit their chairs/stools with room between them (space the furniture out if not),
+  and models that aren't in the catalog can be made with Meshy (stage 3).
+
 ## 2026-12-19 Shield Summon final: what to carry forward
 - Fixing detail flicker removed fake "motion": motion fell 72% -> 68%, and camera zooms were the only quick way back (look_deep zoom 1.58x OS). Rule: plan an acting beat (gesture, turn, step) in every shot held > 1.5 s at the shot-plan stage, so motion passes on actors, not camera.
 - cuts.txt must be generated from the Shots module, never typed from the plan (62 false cut faults).

@@ -64,3 +64,9 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Story objects (Back Row 2026-12-15, zaiyh: "why didn't you make the model for a shoe?"): any object a line names (shoe,
   glue, phone, knife) is a real detailed model (catalog mesh scaled to the R6, or a Blender library prop), never boxes
   and cylinders; a test still of its silhouette before recording. Cast: 3D shoes on every character. (lessons 2026-12-15)
+- Models the catalog doesn't have: make them with Meshy (zaiyh 2026-12-19: "for certain models that aren't on the
+  catalog"). Pipeline: game-design/steal-tycoon/meshy/meshy_gen.py (image to 3D; key from the MESHY_API_KEY user env
+  var, never printed; ~35 credits a textured model, so search the catalog first) -> Blender clean/shrink -> import to
+  Studio -> library/. Concept image first; show zaiyh before spending credits on a hero model.
+- Seats: chairs, stools and benches spaced so seated R6 kids don't touch (>= 4.5 studs centre to centre in a row);
+  measure with the actors sitting, and space the furniture out where they would be squished (zaiyh 2026-12-19).

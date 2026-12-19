@@ -21,6 +21,12 @@ Checked by zaiyh in the V1 clip (stage 6).
 - Back Row girls wear the same uniform trousers as the boys (zaiyh 2026-12-14, after a flat skirt, a 3D skirt and
   shorts were all rejected). Never a flat classic skirt texture alone: on R6 it reads as bare legs.
 - Hair is one colour; check front AND side (Hana's catalog hair was blonde in front, brown behind: seen only from the side).
+- A complete hair, never an add-on: names with "n/3", "2/2", "Ext", "Extensions", "ADD ON" (mostly asset type 8) sit
+  over a base and leave the top of the head bare. Pick a type-41 hair accessory or wear the whole set (zaiyh 2026-12-19:
+  "Fix his best friend's hair", Nate wore curly 2/3 of 3).
+- Seated people fit their seat and have room each side: shoulders (arms out) are ~4 studs wide on our R6, so seats in
+  a row sit >= 4.5 studs apart centre to centre; if a set's chairs/stools are closer, space the furniture out
+  (zaiyh 2026-12-19: "make sure the characters will fit in the chairs without being squished").
 
 ## Faces
 - Bold decals that change with the beat (EMO table: scared, worried, angry...).
@@ -39,7 +45,8 @@ Checked by zaiyh in the V1 clip (stage 6).
 - [ ] Every actor has an action; no A-pose
 - [ ] Mouths move inside faces; faces match the beat
 - [ ] Sitting, feet, held props correct
-- [ ] Every cast member seen from the back and side at close range: hair covers the whole head (Shield Summon 2026-12-15: bow hero wore bangs only; Vera's main hair never loaded, bald under a tuft). A failed LoadAsset only warns, so check the hair accessory is actually there
+- [ ] Every seated actor measured in Studio: no part inside another actor, a neighbour's seat or desk (Eyes Down 2026-12-19)
+- [ ] Every cast member seen from the front, from ABOVE, from the back and side at close range: hair covers the whole head (Eyes Down 2026-12-19: Nate's add-on curls left his crown bare) (Shield Summon 2026-12-15: bow hero wore bangs only; Vera's main hair never loaded, bald under a tuft). A failed LoadAsset only warns, so check the hair accessory is actually there
 - [ ] Held/named props are detailed catalog meshes, never part-built (Shield Summon 2026-12-15: "Those models aren't detailed enough"); a close still of each beside an Old Souls close-up; held props face the lens (a shield side-on reads as a plank)
 
 ## From past videos (lessons.md line refs)

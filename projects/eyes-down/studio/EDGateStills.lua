@@ -139,18 +139,19 @@ SETS.cafeteria = { base = V(37000, 0, 0), mood = "cafeteria", stage = function()
   local O = V(37000, 0, 0)
   local ll = actor("LunchLady"); put(ll, O.X - 15.7, 3, -18.5, O.X - 15.7, 0); clip(ll, "talking_general", 0.3); face(ll, "LunchLady", "worried_talk_1")
   for i, x in { -11, -7.5, -4 } do local r = actor("S" .. i); put(r, O.X + x, 3, -12.6, O.X + x, -40); clip(r, "breathing_idle", i * 0.5) end
-  local e = actor("Eli"); sit(e, O.X - 14.6, 1.9, 14.1, O.X - 14.6, 40, 0.2); head(e, 8, 0); face(e, "Eli", "worried2")
-  local n = actor("Nate"); sit(n, O.X - 14.6, 1.9, 18.9, O.X - 14.6, -40, 0.6); face(n, "Nate", "happy_talk_2")
-  for i, d in { { -13, 9, -1.6, -1 }, { -13, 9, 4.6, 1 }, { -13, 1.5, 1.6, -1 }, { 13, 9, -1.6, 1 }, { 13, 1.5, 4.6, -1 }, { 13, 16.5, 1.6, -1 }, { -13, -6, -4.6, 1 } } do
+  local es, ns = workspace.SetCafeteria:GetAttribute("EliSeat"), workspace.SetCafeteria:GetAttribute("NateSeat")   -- stools 4.6 apart since 2026-12-19
+  local e = actor("Eli"); sit(e, es.X, es.Y, es.Z, es.X, 40, 0.2); head(e, 8, 0); face(e, "Eli", "worried2")
+  local n = actor("Nate"); sit(n, ns.X, ns.Y, ns.Z, ns.X, -40, 0.6); face(n, "Nate", "happy_talk_2")
+  for i, d in { { -13, 9, 0, -1 }, { -13, 9, 4.6, 1 }, { -13, 1.5, 0, -1 }, { 13, 9, 0, 1 }, { 13, 1.5, 4.6, -1 }, { 13, 16.5, 0, -1 }, { -13, -6, -4.6, 1 } } do
     local r = actor(i <= 4 and ("S" .. (i + 3)) or ("A" .. (i - 4))); local z = d[2] + 2.4 * d[4]
     sit(r, O.X + d[1] + d[3], 1.9, z, O.X + d[1] + d[3], d[2] + O.Z, i * 0.37)
   end
 end, cams = {
   { V = { 24, 8, 18 }, L = { -10, 3, -12 } },                     -- the whole hall from the +X corner
   { V = { -21, 4.8, -11 }, L = { -15.7, 4.6, -18.5 }, f = 40 },  -- the lunch lady from the tray end, the line to her left
-  { V = { 2, 7, 10 }, L = { -14.6, 3.6, 16.5 }, f = 40 },          -- Eli and Nate face to face at their table, 3/4 from the aisle (portrait is 23 deg wide: 2-shots need ~18 studs)
-  { V = { -12.4, 4.1, 17.4 }, L = { -14.6, 4.2, 14.1 }, f = 36 }, -- Eli over the trays, windows behind the lens
-  { V = { -12.6, 4.3, 15.2 }, L = { -14.6, 4.2, 18.9 }, f = 36 }, -- Nate from Eli's side, windows behind him
+  { V = { -1, 5.4, 8 }, L = { -13, 4.1, 16.5 }, f = 40 },          -- Eli and Nate face to face, 3/4 from the aisle, ~15 studs back (portrait is 23 deg wide)
+  { V = { -10.8, 4.1, 17.4 }, L = { -13, 4.2, 14.1 }, f = 36 },   -- Eli over the trays, windows behind the lens
+  { V = { -11, 4.3, 15.2 }, L = { -13, 4.2, 18.9 }, f = 36 },     -- Nate from Eli's side, windows behind him
   { V = { 0, 6, 20 }, L = { -8, 4, -16 } },                       -- from the window end back to the line
 } }
 -- BEHIND THE GYM (32000,0,0) pad x 190..212: Nate shaking, Eli asking one more time
