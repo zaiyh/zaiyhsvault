@@ -21,7 +21,11 @@ tune_check's targets are Old Souls' mostly-night clips. Graded with the best sea
 - cafeteria (searched, applied to the NEW frames): FAIL 3/14 (crushed 9.9%, saturation 0.45, bright blobs 81.5);
   brightness 1.19x, black 14.7%. By eye it CRUSHES Nate's dark skin almost to black (frame 4,
   `cafeteria_raw_vs_graded.jpg`): rejected, not in setgrade.json. Any grade must keep dark-skinned faces readable.
-- behindgym search was still running (logs `out/eyes-down/gate/*_search.log`; their BEST line ->
+- behindgym (searched, on final frames): FAIL 6/14 (crushed 9.8, p95/p99 low, edges 7.6, flat 35, detail 1.40x);
+  black 21.4%. By eye darker, Eli's hair goes black: rejected, not in setgrade.json (`behindgym_raw_vs_graded.jpg`).
+  Lens faults on the raw stills: frame 2 (Eli over Nate's shoulder) puts the lens INSIDE Nate's glasses (a frame
+  arm crosses Eli's face); frame 1 has Eli's arm filling the bottom. OSCam must place these.
+- (old note) behindgym search was still running (logs `out/eyes-down/gate/*_search.log`; their BEST line ->
   `tune_apply.py <raw> <graded> "<BEST line>"`, then tune_check + look_check, then add to setgrade.json). Both searches
   ran on frames from before the re-record (hair/stool change); the check on the new frames is the honest one.
 - Question to zaiyh (asked 2026-12-19): keep the daytime grade judged by eye against daytime Old Souls frames (and
