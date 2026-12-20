@@ -262,6 +262,8 @@ monster_lab_game := class(creative_device):
     @editable SlowSprint:class_and_team_selector_device = class_and_team_selector_device{}   # puts players in Class 1 (sprint 1.2x)
     @editable HitCooldown:float = 0.8                     # s: a player can only be knocked back/stunned once per this
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
+    @editable SpeedBoost:movement_modulator_device = movement_modulator_device{}   # ML2_SpeedBoost: 1.6x for 8 s (hotbar Speed item)
+    @editable BoostCooldown:float = 25.0                  # s between Speed item uses
     @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
     # Star Side (zaiyh 2026-12-20): a star gate beside the belt; its path joins the main belt. Only traited monsters
@@ -316,6 +318,7 @@ monster_lab_game := class(creative_device):
     var Cash:[player]float = map{}
     var Rebirths:[player]int = map{}
     var Carrying:[agent]carry = map{}
+    var BoostReady:[player]float = map{}                  # sim time the Speed item can be used again
     var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
     var MenuOpen:[player]logic = map{}
     var BarItems:[player][]monster_bar_item = map{}
@@ -667,6 +670,17 @@ monster_lab_game := class(creative_device):
         var Kept:[agent]logic = map{}
         for (K -> V : Stunned, K <> Who) do set Kept = ConcatenateMaps(Kept, map{K => V})
         set Stunned = Kept
+
+    # Speed item: a short sprint burst, not while carrying a monster (thieves must stay catchable).
+    UseSpeed(P:player):void =
+        Now := GetSimulationElapsedTime()
+        if (Carrying[P]) then Notify(P, "No speed boost while carrying a monster")
+        else if (R := BoostReady[P], Now < R):
+            Left := if (C := Ceil[R - Now]) then C else 1
+            Notify(P, "Speed boost ready in {Left}s")
+        else if (set BoostReady[P] = Now + BoostCooldown):
+            SpeedBoost.Activate(P)
+            Notify(P, "SPEED BOOST!")
 
     UpgradePressed(A:agent):void =
         if (P := player[A], Have := Tiers[P]):
@@ -2088,6 +2102,7 @@ monster_lab_game := class(creative_device):
             if (Ring := ShelfJars[L * ShelvesPerLab + S]) then Ring.Hide()
             HideShelfTag(L * ShelvesPerLab + S)
             if (set Carrying[A] = C) {}
+            SpeedBoost.Deactivate(A)                       # no boosting away with a stolen monster
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
             if (FC := A.GetFortCharacter[]) then Cry(Roll, FC.GetTransform().Translation)
@@ -2392,8 +2407,8 @@ monster_lab_game := class(creative_device):
 
     UseBarItem(P:player, Slot:int):void =
         if (Slot = 0) then OpenLabStore(P, 0)
-        else if (Slot = 1) then Notify(P, "Weapons are coming soon")
-        else if (Slot = 2) then Notify(P, "Speed boost: coming soon")
+        else if (Slot = 1) then UpgradePressed(P)
+        else if (Slot = 2) then UseSpeed(P)
         else if (Slot = 3) then OpenLabStore(P, 3)
         else if (Slot = 4):
             if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
