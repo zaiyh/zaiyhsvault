@@ -516,8 +516,8 @@ monster_lab_game := class(creative_device):
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
-            for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
-                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
+            for (S -> Full : Save.Jars, Full >= 0, Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
             if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
             MakeHud(P)
@@ -1999,7 +1999,7 @@ monster_lab_game := class(creative_device):
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (Slot : Lab.Slots):
-                if (J := Slot.Roll?) then (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
+                if (J := Slot.Roll?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1
