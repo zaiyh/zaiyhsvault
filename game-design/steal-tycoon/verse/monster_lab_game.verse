@@ -258,7 +258,8 @@ monster_lab_game := class(creative_device):
     @editable LookKits:[]creative_prop = array{}
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
-    @editable TagHeight:float = 230.0                     # cm above the feet, times the rarity scale
+    @editable TagHeight:float = 55.0                      # cm from the monster's head to the tag text centre
+    @editable TagLift:float = 113.0                       # billboard text offset: 81 cm x the tag actors' 1.4 scale
     @editable SlowSprint:class_and_team_selector_device = class_and_team_selector_device{}   # puts players in Class 1 (sprint 1.2x)
     @editable HitCooldown:float = 0.8                     # s: a player can only be knocked back/stunned once per this
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
@@ -394,9 +395,12 @@ monster_lab_game := class(creative_device):
         Yaw := if (Quotient[Idx, ShelvesPerLab] < 4) then 0.0 else 180.0
         MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0)
     # Floating tag over a monster's head: name, income, and price on the belt.
+    # The billboard draws its text TagLift cm above the device (81 cm x its 1.4 scale), so subtract that: the text
+    # centre sits TagHeight cm over this monster's own head (MonsterHeights), not near the ceiling (playtest 2026-12-20).
     TagAt(Pos:vector3, Roll:jar_roll)<transacts>:vector3 =
-        Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
-        FeetAt(Pos) + vector3{X := 0.0, Y := 0.0, Z := TagHeight * Sz}
+        Sz := (if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0) * (if (Roll.Trait = 8) then 1.6 else 1.0)
+        Head := (if (H := MonsterHeights[SpeciesOf(Roll)]) then H else 120.0) * Sz
+        FeetAt(Pos) + vector3{X := 0.0, Y := 0.0, Z := Head + TagHeight - TagLift}
     # Tag keys: shelf index, then ShelfTags.Length + belt slot. A key shows its rarity's coloured tag when the pool has
     # one free, else its own white tag (ShelfTags/BeltTags). Secret has no pool: white.
     BeltKey(I:int)<transacts>:int = ShelfTags.Length + I
@@ -2266,7 +2270,7 @@ monster_lab_game := class(creative_device):
             creative_hud_identifier_storm_notifications{}, creative_hud_identifier_storm_timer{},
             creative_hud_identifier_team_info{}, creative_hud_identifier_crafting_resources{},
             creative_hud_identifier_build_menu{}, creative_hud_identifier_pickup_stream{},
-            creative_hud_identifier_hud_info{}, creative_hud_identifier_map_prompts{}})
+            creative_hud_identifier_map_prompts{}})   # NOT hud_info: it is the bottom-right box that holds the quickbar (bar items vanished, playtest 2026-12-20)
 
     # The HUD is a HypeHUD Widget Blueprint (design "MonsterLabHUD"); Verse only sets its fields.
     MakeHud(P:player):void =
