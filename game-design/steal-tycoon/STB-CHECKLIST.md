@@ -7,8 +7,8 @@ Rule: take the idea from Steal the Brainrot (STB), never its names, numbers or l
 1. **Item bar (hotbar)**: switch with mouse scroll or right click on PC, L1/R1 on controller; use with click or R2.
    Slots: SHOP, WEAPON/ATTACK, SPEED, PASSES, HOME (respawn). This is Fortnite's real hotbar holding only our items (option 1).
    Blocker: the character has no inventory to put items into. Find the setting first.
-2. **Pop-up screens**: click a bar item and a full screen opens that you scroll through (HypeHUD). STB's stop your movement;
-   we can block input while it's open.
+2. **Pop-up screens**: click a bar item and a full screen opens that you scroll through (HypeHUD). "Pause" = your character
+   can't move while most screens are open (some screens let you move; zaiyh will show which).
 3. **Attack / slap**: a custom hand item that knocks players back (reuses our knockback code). Better hands come with rebirth.
 4. **Map**: much more detail, like STB's world. Easier to get around the base. More space between bases (later).
 
@@ -24,6 +24,7 @@ Rule: take the idea from Steal the Brainrot (STB), never its names, numbers or l
 11. **Effects grow with rarity and luck**: rarer monsters get bigger auras and effects.
 
 ## Progression
+12a. **New floor after ~3 rebirths**: unlocks a second floor with its own conveyors up top, carrying newer monsters.
 12. **Rebirth**: resets you, and gives an extra slot, better hands (stronger slap), a bit more run speed and more money per second.
 13. **Base upgrades**: unlock bigger bases.
 14. **Monster collection ("vault")**: buy monsters and send them to a collection. They can't be used, but they count.
@@ -42,6 +43,7 @@ Rule: take the idea from Steal the Brainrot (STB), never its names, numbers or l
 22. **More rarity tiers before launch** (zaiyh: later, but before the game drops).
 
 ## Waiting on zaiyh
+- A full gameplay video of STB (everything in the game).
 - The video of how STB's UI and buttons work.
 - A picture of the side book.
 
