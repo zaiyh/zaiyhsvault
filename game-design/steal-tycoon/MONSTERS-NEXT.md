@@ -1,0 +1,61 @@
+# Monster Lab: next monster batch + traits (draft for zaiyh, 2026-12-20)
+
+## Where we are (24 monsters)
+| Tier | Now | Monsters |
+|---|---|---|
+| Common | 3 | Gloop, Coatrat, Stitchy |
+| Uncommon | 2 | Pogoblin, Fungo |
+| Rare | 2 | Lampgrub, Bootcrab |
+| Epic | 2 | Gogtoad, Grinbat |
+| Legendary | 2 | Wraplet, Kraklaw |
+| Mythic | 2 | Hexhound, Mothrax |
+| Secret | 2 | Brainstalker, Voltjaw |
+| Extraordinary | 6 | Cogwraith, Flaskmaw, Hexeye, Pyrowyrm, Fangrave, Howlgrim |
+| ??? | 3 | Spiralord, Voidling, Hydragoo |
+
+The low tiers are what players see most, and they only have 2-3 monsters each. That's why it feels thin.
+
+## Proposed batch: 14 new (all original, lab theme)
+| Tier | New | Idea |
+|---|---|---|
+| Common (+4) | **Beakerbug** | beetle whose shell is a cracked glass beaker with green slime inside |
+| | **Sludgepup** | puppy made of dripping purple sludge, a lab tag collar |
+| | **Boltmouse** | mouse with a battery on its back and a plug tail |
+| | **Petriblob** | jelly blob living in a petri dish, with lots of tiny eyes |
+| Uncommon (+4) | **Syringler** | mosquito with a syringe nose and glowing vials for wings |
+| | **Coilsnake** | snake coiled like a tesla coil, with sparks at its tail |
+| | **Moldmunch** | hamster covered in glowing mushrooms |
+| | **Gaugeowl** | owl with two pressure gauges for eyes and copper pipe feathers |
+| Rare (+3) | **Vatgator** | alligator half-sunk in a bubbling vat it carries around |
+| | **Clonekin** | two-headed little creature, one head a copy of the other |
+| | **Magnetmaw** | big-jawed beast with a horseshoe magnet head that pulls bolts |
+| Legendary (+3) | **Reactor Rex** | dinosaur with a glowing reactor core in its chest |
+| | **Hazmat Hulk** | humanoid in a torn hazmat suit, muscles bursting out, a gas-mask face |
+| | **Plasmaray** | manta ray made of plasma, floating, with a crackling tail |
+
+- **Cost:** about 35 Meshy credits each (~490), plus 5 for each humanoid rig (Hazmat Hulk). That's about 500 of your ~1,725 credits.
+- **Process:** I make concept pictures first and send them to you. Nothing goes to Meshy until you OK the pictures.
+
+## "More things that make them different": TRAITS
+We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Cosmic, Glitch, Prism, Candy, Diamond, Crimson), which change the monster's whole colour.
+**Traits** would be a second layer that **stacks on top**, like STB's traits. A monster can be "Frozen Gloop" **and** "Crowned".
+
+| Trait | What you see | Income | Chance |
+|---|---|---|---|
+| Crowned | small gold crown on its head | x1.5 | 4% |
+| Sparkly | glitter particles around it | x2 | 3% |
+| Bubbling | toxic bubbles rising off it | x2 | 3% |
+| Haunted | ghost wisps circling it | x2.5 | 2% |
+| Electrified | sparks jumping across its body | x2.5 | 2% |
+| Burning | small flames on its back | x3 | 1.5% |
+| Starry | tiny stars orbiting its head | x3 | 1% |
+| Giant | 1.5x bigger | x4 | 0.5% |
+
+- Traits show on the monster's floating tag ("Crowned Frozen Gloop") and count in the Monster Book.
+- Events can boost a trait. For example, a "Storm" event makes Electrified 10x more likely.
+- The effects are particle systems (no ball fire, per the rule).
+- **Paid-random rule:** if a V-Bucks item ever boosts traits, it needs its odds shown too. The table above is the one the screen would show.
+
+## Questions for zaiyh
+1. Are these 14 OK, or do you want to swap any? (Do you want more humanoids in the low tiers?)
+2. Traits: yes to the 8 above?

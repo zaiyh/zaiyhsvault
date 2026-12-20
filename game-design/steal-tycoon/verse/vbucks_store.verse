@@ -1,0 +1,245 @@
+# Monster Lab: the V-Bucks Lab Store (VBUCKS-PLAN.md v2). Items + offers + the purchase router.
+# Epic rules baked in: purchases apply only from GetEntitlementsChangedEvent; random items carry PaidRandomItem
+# and show exact odds first; RestrictPaidRandomItems / RestrictDirectPromptsToPurchase are checked per player.
+# NOT BUILT YET (UEFN closed during a recording, 2026-12-20): icon paths and override syntax get checked on first build.
+using { /UnrealEngine.com/Marketplace }
+using { /Verse.org/Assets }
+using { /Verse.org/Simulation }
+using { /Fortnite.com/Devices }
+
+# ---------- text (Epic: name <= 50, short <= 100, description <= 500; no "Buy now", no Item Shop words) ----------
+StoreTxt<public> := module:
+    Luck1<public><localizes>:message = "+1 Luck"
+    Luck5<public><localizes>:message = "+5 Luck"
+    Luck10<public><localizes>:message = "+10 Luck"
+    Luck100<public><localizes>:message = "+100 Luck"
+    LuckInfo<public><localizes>:message = "Raises your Luck Level in Monster Lab, which makes rarer monsters more likely. Odds for every rarity are shown in the Lab Store before you get it. Only works in Monster Lab."
+    Spin<public><localizes>:message = "Lucky Wheel Spin"
+    SpinInfo<public><localizes>:message = "One spin of the Lucky Wheel in Monster Lab. Odds: x2 money 5 min 35%, x2 money 10 min 25%, +5 Luck 15%, cash bag 12%, x2 money 30 min 8%, +15 Luck 5%."
+    Rebirth<public><localizes>:message = "Premium Rebirth"
+    RebirthInfo<public><localizes>:message = "Rebirth in Monster Lab and keep your Luck Level. You still need the Luck the rebirth asks for."
+    Level<public><localizes>:message = "Monster Level +1"
+    LevelInfo<public><localizes>:message = "Raises the monster you picked in Monster Lab by 1 level."
+    Vip<public><localizes>:message = "VIP Lab Pass"
+    VipInfo<public><localizes>:message = "Monster Lab VIP: +100% cash from your lab, a VIP tag and +10 seconds of lab lock. Lasts forever, only in Monster Lab."
+    Wave<public><localizes>:message = "Mutation Wave"
+    WaveInfo<public><localizes>:message = "Starts the mutation wave you picked in Monster Lab right away (3x chance for that mutation). Odds are shown in the Lab Store before you get it."
+    Fuse<public><localizes>:message = "Fusion Luck Boost"
+    FuseInfo<public><localizes>:message = "Your next 2 fusions in Monster Lab get x2 chance for the better result. Odds are shown on the Fusion Machine first."
+    Spiral<public><localizes>:message = "Spiral Lab"
+    Blood<public><localizes>:message = "Blood Moon Lab"
+    Dragon<public><localizes>:message = "Dragon Forge Lab"
+    LabInfo<public><localizes>:message = "A new look for your lab in Monster Lab. Looks only, no bonus. Switch looks any time at your lab."
+
+# ---------- items ----------
+ml_item<public> := class<abstract><castable>(entitlement){}
+
+# Consumables: applied then consumed (MaxCount high so several can be bought before they're used).
+luck_1<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Luck1
+    var Description<override>:message = StoreTxt.LuckInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+luck_5<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Luck5
+    var Description<override>:message = StoreTxt.LuckInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+luck_10<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Luck10
+    var Description<override>:message = StoreTxt.LuckInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+luck_100<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Luck100
+    var Description<override>:message = StoreTxt.LuckInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+wheel_spin<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Spin
+    var Description<override>:message = StoreTxt.SpinInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Spin
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+premium_rebirth<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Rebirth
+    var Description<override>:message = StoreTxt.RebirthInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Rebirth
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 100
+    ConsequentialToGameplay<override>:logic = true
+level_up<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Level
+    var Description<override>:message = StoreTxt.LevelInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Level
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 1000
+    ConsequentialToGameplay<override>:logic = true
+wave_now<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Wave
+    var Description<override>:message = StoreTxt.WaveInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 100
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+fuse_boost<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Fuse
+    var Description<override>:message = StoreTxt.FuseInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Fuse
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 100
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+
+# Durables: owned forever (MaxCount 1), read back on every join.
+vip_pass<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Vip
+    var Description<override>:message = StoreTxt.VipInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Vip
+    ConsequentialToGameplay<override>:logic = true
+spiral_lab<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Spiral
+    var Description<override>:message = StoreTxt.LabInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabSpiral
+blood_lab<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Blood
+    var Description<override>:message = StoreTxt.LabInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabBlood
+dragon_lab<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.Dragon
+    var Description<override>:message = StoreTxt.LabInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabDragon
+
+# ---------- offers (price in V-Bucks: 50..5000, multiples of 50) ----------
+MakeOffer(Item:concrete_subtype(entitlement), Name:message, Info:message, Pic:texture, VBucks:float):entitlement_offer =
+    entitlement_offer:
+        EntitlementType := Item
+        Price := MakePriceVBucks(VBucks)
+        Name := Name
+        Description := Info
+        Icon := Pic
+
+# One row of the store: its offer, the screen text and whether it's a paid random item.
+store_row := struct:
+    Offer:entitlement_offer
+    Title:string
+    Info:string
+    VBucks:int
+    Random:logic
+
+# ---------- the store: lives inside monster_lab_game (Game.Store), one per island ----------
+lab_store := class:
+    Game:monster_lab_game
+    var Subs:[player]cancelable = map{}
+
+    # Call from OnPlayerAdded: re-apply owned durables, apply any consumables bought while away, then listen.
+    Join(P:player)<suspends>:void =
+        ApplyOwned(P)
+        if (S := GetEntitlementsChangedEvent(P, ml_item).Subscribe(OnChanged), set Subs[P] = S) {}
+
+    Leave(P:player):void =
+        if (S := Subs[P]) then S.Cancel()
+
+    OnChanged(Info:tuple(player, []entitlement_change(ml_item))):void =
+        spawn{ ApplyOwned(Info(0)) }
+
+    # Owned counts are the truth: durables switch on, each unconsumed consumable is applied once then consumed.
+    ApplyOwned(P:player)<suspends>:void =
+        for (Owned : GetPurchasedEntitlements(P, ml_item)):
+            Item := Owned(0)
+            N := Owned(1)
+            if (N > 0):
+                if (vip_pass[Item]) then Game.SetVip(P)
+                else if (spiral_lab[Item]) then Game.OwnTheme(P, 1)
+                else if (blood_lab[Item]) then Game.OwnTheme(P, 2)
+                else if (dragon_lab[Item]) then Game.OwnTheme(P, 3)
+                else ApplyConsumable(P, Item, N)
+
+    # Consume first, then apply: if consuming fails nothing is given twice; the next ApplyOwned retries.
+    ApplyConsumable(P:player, Item:ml_item, N:int)<suspends>:void =
+        if (luck_1[Item], ConsumeEntitlement(P, luck_1, ?Count := N)?) then Game.GiveLuck(P, N * 1)
+        else if (luck_5[Item], ConsumeEntitlement(P, luck_5, ?Count := N)?) then Game.GiveLuck(P, N * 5)
+        else if (luck_10[Item], ConsumeEntitlement(P, luck_10, ?Count := N)?) then Game.GiveLuck(P, N * 10)
+        else if (luck_100[Item], ConsumeEntitlement(P, luck_100, ?Count := N)?) then Game.GiveLuck(P, N * 100)
+        else if (wheel_spin[Item], ConsumeEntitlement(P, wheel_spin, ?Count := N)?) then Game.AddPaidSpins(P, N)
+        else if (premium_rebirth[Item], ConsumeEntitlement(P, premium_rebirth, ?Count := N)?) then Game.AddPremiumRebirths(P, N)
+        else if (level_up[Item], ConsumeEntitlement(P, level_up, ?Count := N)?) then Game.AddPaidLevels(P, N)
+        else if (wave_now[Item], ConsumeEntitlement(P, wave_now, ?Count := N)?) then Game.AddPaidWaves(P, N)
+        else if (fuse_boost[Item], ConsumeEntitlement(P, fuse_boost, ?Count := N)?) then Game.AddFuseBoosts(P, N * 2)
+
+    # The rows each tab shows (tab 0 Luck, 1 Labs, 2 Spins, 3 Passes, 4 Waves).
+    Rows(Tab:int):[]store_row =
+        if (Tab = 0) then array:
+            store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 50.0), Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
+            store_row{Offer := MakeOffer(luck_5, StoreTxt.Luck5, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 200.0), Title := "+5 LUCK", Info := "Luck level +5", VBucks := 200, Random := true}
+            store_row{Offer := MakeOffer(luck_10, StoreTxt.Luck10, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 350.0), Title := "+10 LUCK", Info := "Luck level +10", VBucks := 350, Random := true}
+            store_row{Offer := MakeOffer(luck_100, StoreTxt.Luck100, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 3500.0), Title := "+100 LUCK", Info := "Luck level +100", VBucks := 3500, Random := true}
+        else if (Tab = 1) then array:
+            store_row{Offer := MakeOffer(spiral_lab, StoreTxt.Spiral, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabSpiral, 800.0), Title := "SPIRAL LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+            store_row{Offer := MakeOffer(blood_lab, StoreTxt.Blood, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabBlood, 800.0), Title := "BLOOD MOON LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+            store_row{Offer := MakeOffer(dragon_lab, StoreTxt.Dragon, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabDragon, 800.0), Title := "DRAGON FORGE LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+        else if (Tab = 2) then array:
+            store_row{Offer := MakeOffer(wheel_spin, StoreTxt.Spin, StoreTxt.SpinInfo, StealTycoon.UI.Icons.T_Store_Spin, 100.0), Title := "LUCKY WHEEL SPIN", Info := "One spin of the Lucky Wheel", VBucks := 100, Random := true}
+        else if (Tab = 3) then array:
+            store_row{Offer := MakeOffer(vip_pass, StoreTxt.Vip, StoreTxt.VipInfo, StealTycoon.UI.Icons.T_Store_Vip, 500.0), Title := "VIP LAB PASS", Info := "+100% cash, VIP tag, +10 s lock", VBucks := 500, Random := false}
+            store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Title := "PREMIUM REBIRTH", Info := "Rebirth and keep your luck", VBucks := 300, Random := false}
+            store_row{Offer := MakeOffer(level_up, StoreTxt.Level, StoreTxt.LevelInfo, StealTycoon.UI.Icons.T_Store_Level, 50.0), Title := "MONSTER LEVEL +1", Info := "Use it from a monster's card", VBucks := 50, Random := false}
+            store_row{Offer := MakeOffer(fuse_boost, StoreTxt.Fuse, StoreTxt.FuseInfo, StealTycoon.UI.Icons.T_Store_Fuse, 500.0), Title := "FUSION LUCK BOOST", Info := "x2 chance on your next 2 fusions", VBucks := 500, Random := true}
+        else array:
+            store_row{Offer := MakeOffer(wave_now, StoreTxt.Wave, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 250.0), Title := "MUTATION WAVE", Info := "Start a wave you picked right away", VBucks := 250, Random := true}
+
+    # Opens Epic's own purchase window for one row. Random items are refused where the law or a parent says so.
+    Buy(P:player, Row:store_row)<suspends>:string =
+        if (Row.Random?, RestrictPaidRandomItems[P]):
+            "Random items aren't available for your account or region"
+        else if (BuyOffer(P, Row.Offer)?):
+            "Thanks! It's being added to your lab"
+        else:
+            ""
+
+    # Players we may not show purchase nudges to (no V-Bucks pop-ups or "available!" signs for them).
+    NoPrompts(P:player)<transacts>:logic =
+        if (RestrictDirectPromptsToPurchase[P]) then true else false
+
+# ---------- exact odds for the store screen (same maths as RollLucky in jar_roll.verse) ----------
+# Chance of each rarity per jar at a luck level, in %, rounded to 2 decimals by the caller.
+RarityOdds(Luck:int):[]float =
+    F := 1.0 + Luck * 1.0 / 200.0
+    W := for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0)
+    var Total:float = 0.0
+    for (X : W) do set Total += X
+    for (X : W) do (if (Total > 0.0) then X * 100.0 / Total else 0.0)
+
+# "Common  55.00% -> 54.10%" lines for Luck rows: now vs after +Add luck.
+LuckOddsText(Luck:int, Add:int):string =
+    Now := RarityOdds(Luck)
+    After := RarityOdds(Luck + Add)
+    var Out:string = ""
+    for (I -> R : Rarities, A := Now[I], B := After[I]):
+        set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}\n"
+    Out
+
+Pct(V:float):string =
+    if (H := Round[V * 100.0]):
+        W := Quotient[H, 100] or 0
+        D := H - W * 100
+        if (D < 10) then "{W}.0{D}%" else "{W}.{D}%"
+    else "?%"
+
+# The Lucky Wheel's prizes and their exact % (WheelWeights in monster_lab_game.verse sum to 100).
+SpinOddsText:string = "x2 money 5 min  35%\nx2 money 10 min  25%\n+5 Luck  15%\nCash bag  12%\nx2 money 30 min  8%\n+15 Luck  5%"
