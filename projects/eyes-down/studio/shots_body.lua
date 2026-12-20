@@ -23,13 +23,15 @@ local AFTER = {}   -- run after the rigs are solved: held props go on the solved
 local function after(f) AFTER[#AFTER + 1] = f end
 
 -- faces: a missing key puts the drawn face back (the head's face() left the last emotion on)
+local FACESEEN = setmetatable({}, { __mode = "k" })   -- head -> texture already waited for
 local FACEWAIT = {}   -- face meshes whose texture changed this frame: the driver waits for them to load (grey heads in stills)
 local function face(r, who, emo)
   local a = r:FindFirstChild(FACEACC[who] or ""); local h = a and a:FindFirstChild("Handle")
   if not (h and h:IsA("MeshPart")) then return end
   local base = h:GetAttribute("Tex0"); if not base then base = h.TextureID; h:SetAttribute("Tex0", base) end
   local id = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")] or base
-  if h.TextureID ~= id then h.TextureID = id; FACEWAIT[#FACEWAIT + 1] = h end
+  if h.TextureID ~= id then h.TextureID = id end
+  if not FACESEEN[h] or FACESEEN[h] ~= id then FACESEEN[h] = id; FACEWAIT[#FACEWAIT + 1] = h end
 end
 local function mouth(key, t) local ph = hash(key) * 7; if math.sin((t + ph) * 2.6) < -0.75 then return 0 end; return ({ 0, 1, 2, 1 })[math.floor((t + ph) * 9) % 4 + 1] end
 local function talk(r, who, emo, t) face(r, who, (emo and emo .. "_" or "") .. "talk_" .. mouth(r.Name, t)) end
@@ -749,7 +751,7 @@ sh("s38", "grabs Nate", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T, { emo = "worried2" }); local n = cafNate(T)
   local g = ease(u / 0.3); pose(e, { RA = { 30 + 62 * g, -6 }, BF = 8 + 16 * g, HU = -4 })
   pose(n, { RA = { 60, 8 }, LA = { 30, 4 }, BF = 10, HU = -8 + 12 * g }); face(n, "Nate", g > 0.5 and "worried2" or "happy")
-  return fix("s38", FA, { 2.5, 4.8, 16.5 }, { -13, 4.2, 16.5 }, { fov = 40, push = 0.12 }, u, d, T)
+  return fix("s38", FA, { 5.0, 4.7, 16.5 }, { -13, 3.4, 16.5 }, { fov = 44, push = 0.12 }, u, d, T)
 end)
 sh("s39", "why", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); local n = cafNate(T)
@@ -1136,7 +1138,7 @@ function M.frame(i)
   if not s.warm then s.warm = true; if t > 0 then run(s, 0, 0, s.t0) end end
   table.clear(FACEWAIT)
   local cf, vf = run(s, t, u, T)
-  if #FACEWAIT > 0 then game:GetService("ContentProvider"):PreloadAsync(FACEWAIT); task.wait(0.15) end
+  if #FACEWAIT > 0 then game:GetService("ContentProvider"):PreloadAsync(FACEWAIT); task.wait(0.5) end
   local sun = workspace:FindFirstChild("EDSun")   -- the skybox sun rides the lens: plain face, grin hidden until s83
   if sun then local g = sun.Anchor.SunGui; sun.Anchor.Position = cf.Position + (SUNOVR or SUNDIR) * SUNDIST; g.Grin.ImageTransparency = 1 - GRIN; g.Plain.ImageTransparency = GRIN; g.Grin.Size = UDim2.fromScale(0.3333 * GRINW, 0.3333); g.Size = UDim2.fromScale(SUNSIZE, SUNSIZE)
     for _, im in g:GetChildren() do if im:IsA("ImageLabel") then im.Rotation = SUNROT end end end   -- the recorder rolls the camera 90: billboards turn with it
