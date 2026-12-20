@@ -28,9 +28,12 @@ Rarities:[]rarity_info = array:
     rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8}}
     rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10}}
     rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 0.0,       Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := false, Pool := array{1, 13}}
+    # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
+    rarity_info{Name := "Extraordinary", Weight := 0.02, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16}}
+    rarity_info{Name := "???",       Weight := 0.006, Cost := 0.0,       Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := false, Pool := array{17, 18}}
 
 # Same order as the game device's MonsterAssets (PB_Mon_<Name>).
-MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet"}
+MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo"}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).

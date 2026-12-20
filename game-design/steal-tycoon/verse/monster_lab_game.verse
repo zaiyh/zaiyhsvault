@@ -23,6 +23,8 @@ using { HypeHUD.Rebirth }         # WBP_Rebirth: rebirth stand screen
 using { HypeHUD.Settings }        # WBP_Settings: settings stand screen (stats; toggles not wired yet)
 using { HypeHUD.MonsterCard }     # WBP_MonsterCard: level up / sell a shelf monster
 using { HypeHUD.Collection }      # WBP_Collection: monster book, one page per mutation
+using { HypeHUD.WaveShop }        # WBP_WaveShop: buy a mutation wave for the belt
+using { HypeHUD.FuseMachine }     # WBP_FuseMachine: fuse 3 monsters of a tier
 using { HypeHUD.LuckySpin }       # WBP_LuckySpin: LUCKY SPIN panel (SPIN / BACK) under the 3D wheel
 
 MakeMsg<localizes>(S:string):message = "{S}"
@@ -83,6 +85,8 @@ RarityMaterial(R:int):material =
         3 => Materials.MI_Aura_Epic{}
         4 => Materials.MI_Aura_Legendary{}
         5 => Materials.MI_Aura_Mythic{}
+        7 => Materials.MI_Aura_Extraordinary{}
+        8 => Materials.MI_Aura_Unknown{}
         _ => Materials.MI_Aura_Secret{}
 
 NoProp()<transacts>:?creative_prop = false
@@ -153,6 +157,14 @@ shop_open_handler := class:
 upgrade_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.UpgradePressed(A)
+
+wave_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenWaves(A)
+
+fuse_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenFuse(A)
 
 spin_handler := class:
     Game:monster_lab_game
@@ -238,6 +250,10 @@ monster_lab_game := class(creative_device):
     @editable SpinButtons:[]button_device = array{}      # Lucky Wheel in the hub
     @editable SpinSign:billboard_device = billboard_device{}
     @editable RebirthButtons:[]button_device = array{}   # ML2_StandRebirth<L>Btn
+    @editable WaveButtons:[]button_device = array{}      # wave portal in the hub
+    @editable FuseButtons:[]button_device = array{}      # fusion machine in the hub
+    @editable WaveMinutes:float = 5.0        # how long a bought wave lasts
+    @editable WaveRefreshMinutes:float = 30.0
     @editable SettingsButtons:[]button_device = array{}  # ML2_StandSettings<L>Btn
     @editable CollectButtons:[]button_device = array{}   # ML2_StandCollect<L>Btn
     @editable RebirthLuck:int = 150          # luck needed for rebirth 1; +RebirthLuckStep per rebirth after
@@ -285,6 +301,13 @@ monster_lab_game := class(creative_device):
     var RebirthScreens:[player]WBP_Rebirth = map{}
     var SettingsScreens:[player]WBP_Settings = map{}
     var StandOpen:[player]logic = map{}      # one stand screen at a time
+    var WaveScreens:[player]WBP_WaveShop = map{}
+    var FuseScreens:[player]WBP_FuseMachine = map{}
+    var FuseTier:[player]int = map{}
+    var WaveChoices:[]int = array{1, 2, 3}   # mutation indexes on sale
+    var WaveRefreshAt:float = 0.0
+    var WaveMut:int = -1                     # active wave's mutation, -1 = none (the belt is shared: everyone gets it)
+    var WaveEnds:float = 0.0
     var CardScreens:[player]WBP_MonsterCard = map{}
     var BookScreens:[player]WBP_Collection = map{}
     var BookPage:[player]int = map{}
@@ -432,6 +455,13 @@ monster_lab_game := class(creative_device):
             B.SetInteractionText(MakeMsg("Spin the Lucky Wheel"))
             B.InteractedWithEvent.Subscribe(spin_handler{Game := Self}.OnPress)
         SpinSign.SetText(MakeMsg("LUCKY WHEEL\nfree spin every 15 min"))
+        for (B : WaveButtons):
+            B.SetInteractionText(MakeMsg("Mutation Waves"))
+            B.InteractedWithEvent.Subscribe(wave_handler{Game := Self}.OnPress)
+        for (B : FuseButtons):
+            B.SetInteractionText(MakeMsg("Fusion Machine"))
+            B.InteractedWithEvent.Subscribe(fuse_handler{Game := Self}.OnPress)
+        spawn{ WaveRefreshLoop() }
         for (B : RebirthButtons):
             B.SetInteractionText(MakeMsg("Rebirth"))
             B.InteractedWithEvent.Subscribe(rebirth_handler{Game := Self}.OnPress)
@@ -1007,6 +1037,207 @@ monster_lab_game := class(creative_device):
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
 
+    # ---------- mutation waves ----------
+    MutName(M:int):string = if (X := Mutations[M], X.Name <> "") then X.Name else "Normal"
+
+    WaveRefreshLoop()<suspends>:void =
+        loop:
+            # three different real mutations (index 0 = none is never on sale)
+            var Picks:[]int = array{}
+            for (Try := 0..40, Picks.Length < 3):
+                M := GetRandomInt(1, Mutations.Length - 1)
+                if (not Picks.Find[M]) then set Picks += array{M}
+            set WaveChoices = Picks
+            set WaveRefreshAt = GetSimulationElapsedTime() + WaveRefreshMinutes * 60.0
+            Sleep(WaveRefreshMinutes * 60.0)
+
+    WavePrice(P:player, M:int):float =
+        Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
+        Mult := if (X := Mutations[M]) then X.Mult else 1.0
+        Max(2000.0, Rate * 240.0 * Mult)
+
+    MinSec(Secs:float):string =
+        T := if (I := Floor[Secs]) then Max(0, I) else 0
+        Sec := Mod[T, 60] or 0
+        Pad := if (Sec < 10) then "0" else ""
+        "{Quotient[T, 60] or 0}:{Pad}{Sec}"
+
+    OpenWaves(A:agent):void =
+        if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := WaveScreens[P]) then Old else WBP_WaveShop{}
+            if (set WaveScreens[P] = W) {}
+            FillWaves(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ WaveLoop(P, W) }
+
+    FillWaves(P:player, W:WBP_WaveShop, Msg:string):void =
+        Info := "3X chance, {Floor[WaveMinutes] or 5} min"
+        if (M := WaveChoices[0]):
+            set W.Wave0Name = MakeMsg(MutName(M))
+            set W.Wave0Price = MakeMsg("${Short(WavePrice(P, M))}")
+            set W.Wave0Info = MakeMsg(Info)
+        if (M := WaveChoices[1]):
+            set W.Wave1Name = MakeMsg(MutName(M))
+            set W.Wave1Price = MakeMsg("${Short(WavePrice(P, M))}")
+            set W.Wave1Info = MakeMsg(Info)
+        if (M := WaveChoices[2]):
+            set W.Wave2Name = MakeMsg(MutName(M))
+            set W.Wave2Price = MakeMsg("${Short(WavePrice(P, M))}")
+            set W.Wave2Info = MakeMsg(Info)
+        Now := GetSimulationElapsedTime()
+        set W.RefreshText = MakeMsg("NEW WAVES IN: {MinSec(WaveRefreshAt - Now)}")
+        set W.ActiveText = MakeMsg(if (WaveMut >= 0, Now < WaveEnds) then "Active: {MutName(WaveMut)} wave {MinSec(WaveEnds - Now)}" else "No wave running")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "A wave makes that mutation 3x more likely on the belt")
+
+    WaveLoop(P:player, W:WBP_WaveShop)<suspends>:void =
+        var Open:logic = true
+        var Msg:string = ""
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    -1
+                block:
+                    W.Buy0BtnClick.Await()
+                    0
+                block:
+                    W.Buy1BtnClick.Await()
+                    1
+                block:
+                    W.Buy2BtnClick.Await()
+                    2
+                block:
+                    Sleep(1.0)
+                    9
+            if (Pick < 0) then set Open = false
+            else if (Pick < 3) then set Msg = BuyWave(P, Pick)
+            FillWaves(P, W, Msg)
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
+    BuyWave(P:player, Slot:int):string =
+        if (M := WaveChoices[Slot], C := Cash[P]):
+            Price := WavePrice(P, M)
+            Now := GetSimulationElapsedTime()
+            if (WaveMut >= 0, Now < WaveEnds, WaveMut <> M) then "A {MutName(WaveMut)} wave is running. Wait for it to end"
+            else if (C < Price) then "Need ${Short(Price)}"
+            else if (set Cash[P] = C - Price):
+                set WaveMut = M
+                set WaveEnds = Max(WaveEnds, Now) + WaveMinutes * 60.0
+                for (Q : GetPlayspace().GetPlayers()) do Notify(Q, "{MutName(M)} WAVE! {MutName(M)} monsters 3x more likely for {Floor[WaveMinutes] or 5} min")
+                SavePlayer(P)
+                "{MutName(M)} wave started!"
+            else ""
+        else ""
+
+    # ---------- fusion machine ----------
+    # Feed 3 monsters of one tier (Mythic and up). Odds: same tier 60%, next tier 30%, next tier + mutation 10%.
+    FuseTiers:[]int = array{5, 6, 7}
+
+    # Your home monsters of rarity T, weakest first (the ones a fuse eats).
+    FuseCandidates(P:player, T:int):[]int =
+        var Left:[]int = array{}
+        if (L := LabOf[P], Lab := Labs[L]):
+            for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Rarity = T, not Slot.Busy?, not Slot.Walking?) do set Left += array{S}
+            var Sorted:[]int = array{}
+            for (Pass := 0..Left.Length - 1):
+                var Best:int = -1
+                var BestInc:float = 0.0
+                for (S : Left, not Sorted.Find[S], Slot := Lab.Slots[S], Roll := Slot.Roll?, Inc := JarIncome(Roll) * LevelMult(Slot.Level), Best < 0 or Inc < BestInc):
+                    set Best = S
+                    set BestInc = Inc
+                if (Best >= 0) then set Sorted += array{Best}
+            set Left = Sorted
+        Left
+
+    TierName(T:int):string = if (R := Rarities[T]) then R.Name else "?"
+
+    OpenFuse(A:agent):void =
+        if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := FuseScreens[P]) then Old else WBP_FuseMachine{}
+            if (set FuseScreens[P] = W) {}
+            FillFuse(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ FuseLoop(P, W) }
+
+    FillFuse(P:player, W:WBP_FuseMachine, Msg:string):void =
+        Ti := if (X := FuseTier[P]) then X else 0
+        T := if (X := FuseTiers[Ti]) then X else 5
+        Next := Min(T + 1, Rarities.Length - 1)
+        Have := FuseCandidates(P, T)
+        Names := for (I := 0..4) do (if (S := Have[I], L := LabOf[P], Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?) then "{JarLabel(Roll)}\nLVL {Slot.Level}" else "EMPTY")
+        if (X := Names[0]) then set W.Slot0Text = MakeMsg(X)
+        if (X := Names[1]) then set W.Slot1Text = MakeMsg(X)
+        if (X := Names[2]) then set W.Slot2Text = MakeMsg(X)
+        if (X := Names[3]) then set W.Slot3Text = MakeMsg(X)
+        if (X := Names[4]) then set W.Slot4Text = MakeMsg(X)
+        set W.TierText = MakeMsg("Feed it 3 {TierName(T)} monsters")
+        set W.Out0Text = MakeMsg("New {TierName(T)}\n60%")
+        set W.Out1Text = MakeMsg("{TierName(Next)}!\n30%")
+        set W.Out2Text = MakeMsg("Mutated {TierName(Next)}!\n10%")
+        set W.OddsText = MakeMsg("Same tier 60%\nNext tier 30%\nNext tier + mutation 10%")
+        set W.FuseInfo = MakeMsg("Uses your 3 weakest {TierName(T)} monsters ({Have.Length} home)")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else if (Have.Length >= 3) then "Ready to fuse!" else "You need 3 {TierName(T)} monsters at home")
+
+    FuseLoop(P:player, W:WBP_FuseMachine)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    0
+                block:
+                    W.PrevTierBtnClick.Await()
+                    -1
+                block:
+                    W.NextTierBtnClick.Await()
+                    1
+                block:
+                    W.FuseBtnClick.Await()
+                    2
+            if (Pick = 0):
+                set Open = false
+            else if (Pick = 2):
+                FillFuse(P, W, DoFuse(P))
+            else:
+                Ti := if (X := FuseTier[P]) then X else 0
+                N := FuseTiers.Length
+                if (New := Mod[Ti + Pick + N, N], set FuseTier[P] = New) {}
+                FillFuse(P, W, "")
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
+    DoFuse(P:player):string =
+        Ti := if (X := FuseTier[P]) then X else 0
+        T := if (X := FuseTiers[Ti]) then X else 5
+        Have := FuseCandidates(P, T)
+        if (Have.Length < 3):
+            "You need 3 {TierName(T)} monsters at home"
+        else if (L := LabOf[P], Lab := Labs[L], S0 := Have[0], S1 := Have[1], S2 := Have[2]):
+            for (S : array{S0, S1, S2}, Slot := Lab.Slots[S]):
+                Idx := L * ShelvesPerLab + S
+                set Slot.Roll = false
+                set Slot.Level = 1
+                set Slot.WalkId += 1
+                if (Jar := ShelfJars[Idx]) then Jar.Hide()
+                HideShelfTag(Idx)
+                ClearShelfMon(Idx)
+            Dice := GetRandomFloat(0.0, 100.0)
+            Rar := if (Dice < 60.0) then T else Min(T + 1, Rarities.Length - 1)
+            Mut := if (Dice >= 90.0) then GetRandomInt(1, Mutations.Length - 1) else (if (Dice < 60.0) then RollJar(1.0, 1.0).Mutation else 0)
+            Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, X := R.Pool[GetRandomInt(0, N - 1)]) then X else -1
+            Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}
+            if (Home := ShelfHome[L * ShelvesPerLab + S0]) then PlaceJar(L, S0, Roll, Home.Translation, -1)
+            Milestone(P, Rar)
+            SavePlayer(P)
+            Notify(P, "FUSION: you made {JarLabel(Roll)}!")
+            if (Rar > T) then "JACKPOT! {JarLabel(Roll)}" else "You got {JarLabel(Roll)}"
+        else ""
+
     GiveLuck(P:player, N:int):void =
         L := if (H := Luck[P]) then H else 0
         if (set Luck[P] = L + N) then Notify(P, "Lucky Wheel: +{N} LUCK!")
@@ -1157,7 +1388,10 @@ monster_lab_game := class(creative_device):
     RideBelt(Item:belt_item)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := if (E := Events[EventNow]) then E else event_info{Name := "", Sky := -1, Luck := 0, MutBoost := 1.0, Featured := -1, Pitch := ""}
-            set Item.Roll = RollLucky(BeltLuck() + Ev.Luck, Ev.MutBoost, Ev.Featured)
+            WaveOn := if (WaveMut >= 0, GetSimulationElapsedTime() < WaveEnds) then true else false
+            Feat := if (WaveOn?) then WaveMut else Ev.Featured
+            MutB := if (WaveOn?) then Max(Ev.MutBoost, 3.0) else Ev.MutBoost
+            set Item.Roll = RollLucky(BeltLuck() + Ev.Luck, MutB, Feat)
             set Item.Active = true
             Start := BeltStart()
             End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
