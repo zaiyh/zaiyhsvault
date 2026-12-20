@@ -1075,6 +1075,19 @@ monster_lab_game := class(creative_device):
         N := PageFound(P, Page)
         Total := MonsterNames.Length
         set W.PageTitle = MakeMsg(if (M := Mutations[Page], M.Name <> "") then M.Name else "Normal")
+        # Variant pages show the monsters in that variant's colour (tint groups in the Collection design).
+        set W.TintRadiantOn = logic{Page = 1}
+        set W.TintToxicOn = logic{Page = 2}
+        set W.TintFrozenOn = logic{Page = 3}
+        set W.TintMoltenOn = logic{Page = 4}
+        set W.TintShadowOn = logic{Page = 5}
+        set W.TintGhostOn = logic{Page = 6}
+        set W.TintCosmicOn = logic{Page = 7}
+        set W.TintGlitchOn = logic{Page = 8}
+        set W.TintPrismOn = logic{Page = 9}
+        set W.TintCandyOn = logic{Page = 10}
+        set W.TintDiamondOn = logic{Page = 11}
+        set W.TintCrimsonOn = logic{Page = 12}
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
         set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
