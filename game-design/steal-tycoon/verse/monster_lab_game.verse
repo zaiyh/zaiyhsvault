@@ -2182,8 +2182,8 @@ monster_lab_game := class(creative_device):
     LabRate(Lab:lab):float =
         var Total:float = 0.0
         for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J) * LevelMult(Slot.Level)
-        Book := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
-        Mult := Book * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
+        BookMult := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
+        Mult := BookMult * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
         V := if (P := Lab.Owner?, Vip[P]?) then 2.0 else 1.0
         Total * Mult * X2 * V
