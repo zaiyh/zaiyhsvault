@@ -117,3 +117,18 @@
 2026-12-20 12:10:42 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
 2026-12-20 12:11:03 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (49 warned), 0 faults
 2026-12-20 12:15:47 video_check FAIL out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 
+2026-12-20 12:34:01 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 4 LENS shots, 0 to fix
+2026-12-20 12:34:22 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (49 warned), 0 faults
+2026-12-20 12:38:22 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 3 LENS shots, 0 to fix
+2026-12-20 12:38:44 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (37 warned), 0 faults
+2026-12-20 12:42:42 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-20 12:43:03 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (35 warned), 0 faults
+2026-12-20 13:10:44 video_check PASS out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 
+2026-12-20 13:11:24 shot_mix FAIL projects/eyes-down/shots.md | W20 F36 M21 C8 I14, 1 closer
+2026-12-20 13:13:58 look_check FAIL out/eyes-down/v2_full --day | blown 0.00%
+2026-12-20 13:14:17 look_check PASS out/eyes-down/v2_board6 --day | blown 0.00%
+2026-12-20 13:18:17 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-20 13:18:38 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (49 warned), 0 faults
+2026-12-20 13:20:11 shot_mix PASS projects/eyes-down/shots.md | W21 F36 M21 C7 I14, 0 closer
+2026-12-20 13:20:19 look_check PASS out/eyes-down/v2_board6 --day | blown 0.00%
+2026-12-20 13:21:04 video_check PASS out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 

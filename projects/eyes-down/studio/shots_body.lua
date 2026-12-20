@@ -360,6 +360,9 @@ end
 local WIDEN = { s10 = 1.95, s17 = 1.31, s18 = 1.52, s19 = 1.6, s20 = 1.62, s29 = 1.3, s95 = 1.4, s31 = 2.0, s37 = 1.88, s47 = 1.38, s49 = 2.96, s49b = 1.27,
   s55 = 1.16, s59 = 1.51, s62 = 1.58, s64 = 2.39, s69 = 1.6, s70 = 1.57, s77 = 1.48, }
 local LCAP = { s95 = 1.4, s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51, s19 = 1.6, s31 = 2.0 }   -- pulling back put these lenses in a wall / a kid: more lens instead
+-- video_check 2026-12-20: these measured near-static (motion 63% of Old Souls): a sideways truck of MOVE studs (lens and aim together)
+local MOVE = { s13 = 1.6, s23 = 1.6, s29 = 1.6, s32 = 1.6, s34 = 1.6, s37 = 2.4, s38 = 1.6, s47 = 2.0, s80 = 3.0,
+  s86 = 4.0, s87 = -4.0, s88 = 4.0, s89 = 4.0, s91 = 1.0, s92 = 3.0, s93 = 4.0, s95 = 3.0, s96 = 3.0, s97 = 4.0 }
 local function fix(key, B, p, l, o, u, d, T)
   o = o or {}; local P0, L0 = B + V(unpack(p)), B + V(unpack(l))
   local k = WIDEN[key]
@@ -369,6 +372,8 @@ local function fix(key, B, p, l, o, u, d, T)
   end
   local right = (L0 - P0):Cross(Vector3.yAxis).Unit * (o.pan or 0.3) * 0.5
   local mv = { p0 = P0, p1 = P0:Lerp(L0, o.push or 0.12), l0 = L0 - right, l1 = L0 + right - V(0, o.tilt or 0, 0), fov = o.fov or 40 }
+  if MOVE[key] then local r = (L0 - P0):Cross(Vector3.yAxis).Unit * MOVE[key] * 0.5
+    mv.p0 -= r; mv.p1 += r; mv.l0 -= r; mv.l1 += r end
   OSCam.LOG[key] = "fixed"
   local cf = o.free and CFrame.lookAt(mv.p0:Lerp(mv.p1, OSCam.ease(u)), mv.l0:Lerp(mv.l1, OSCam.ease(u))) or OSCam.at(mv, u)   -- o.free: a look-up shot past the level-camera pitch limit
   return OSCam.handheld(cf, T, o.hand or 0.3), mv.fov, (L0 - P0).Magnitude
