@@ -88,3 +88,16 @@ The rest of the shots (s9-s96) will take about 3.5 h. Give zaiyh clock-time ETAs
 - behindgym: 4 FAILs (best score 2.44), p50 0.416, just under the 0.424 target.
 - street: 8 FAILs and darker. Keep the current light (zaiyh).
 None is applied yet. Judge each one by eye against the raw frames before it goes into setgrade.json.
+
+## 2026-12-20 ~06:20: zaiyh "Go ahead ... use DSR to record anything" (yes to 1, 2, 3)
+- DSR: switched the desktop to 2880x1620 with ChangeDisplaySettings (DSR 2.25x was already enabled in NVIDIA); Studio
+  survived, then ShowWindow maximize -> viewport 2696x1185. Record everything on DSR from now on.
+- Street grade (recorder only, set untouched), env for every Eyes Down street recording:
+  `REC_GAIN=1.0 REC_BP=0.0 REC_GAMMA=0.25 REC_SHARP=0 REC_GSOFT=1.2` -> look_check --day PASS on stills (sharp 1.11x,
+  detail 1.57x, bright 0.89x, black 7.0%). On DSR the default grade measured sharpness 1.17-1.71x: GSOFT is very
+  sensitive (1.5 -> 0.79x, 2.2 -> 0.33x). Before/after sent: out/eyes-down/v1_grade_before_after.jpg.
+- Cuts now 0, 1.067, 2.592, 3.74 (s3b "on"), 4.896, 6.579, 7.888, 8.96 (s8b "the sun's"), 10.05; starts file
+  out/eyes-down/v1e_starts.txt. s3b = TUESDAY paper insert from the road; s8b = 3/4 front of Mom from her left,
+  lens 4.8 (over Eli's head) for the chin tip + Eli turning; s7/s8 OTS fov 50 back 3.6.
+- Prop fix: EDTuesday was turned 180 and sat INSIDE the solid NewsBox (only its blank back showed). Now faces the road.
+- OSCam gotcha: push/insert lenses within 2.8 studs of a solid fail "wall ahead" (the push end counts): keep dist*(1-push) > 2.8.

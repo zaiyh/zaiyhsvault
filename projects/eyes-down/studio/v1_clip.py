@@ -9,7 +9,7 @@ root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 frames, label = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else ""
 END = 10.05
 # shot starts (s) and the Old Souls clip each one copies (shots.md v1, s1-s8; s4/s6 have no frames of their own)
-SHOTS = [(0, "052"), (1.067, "029"), (2.592, "044"), (4.896, "049"), (6.579, "052"), (7.888, "010")]
+SHOTS = [(0, "052"), (1.067, "029"), (2.592, "044"), (3.74, "013"), (4.896, "049"), (6.579, "052"), (7.888, "010"), (8.96, "049")]
 out = os.path.join(root, "renders", "eyes-down"); os.makedirs(out, exist_ok=True)
 clip = os.path.join(out, f"Eyes Down V1{label} - first scene, 10s.mp4")
 run = lambda *a: subprocess.run([FF, "-y", "-loglevel", "error", *a], check=True)

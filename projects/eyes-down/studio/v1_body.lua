@@ -3,7 +3,7 @@
 -- s7 6.579, s8 7.888, end 10.05 (s10 "At school" starts there). Cameras: OSCam (library/camera/OSCam.lua), the cookbook
 -- recipe per row. Everyone in frame moves; only Mom's quoted line moves a mouth (Eli's narration is inner voice).
 local FPS = 30
-local CUTS = { 0, 1.067, 2.592, 4.896, 6.579, 7.888, 10.05 }
+local CUTS = { 0, 1.067, 2.592, 3.74, 4.896, 6.579, 7.888, 8.96, 10.05 }   -- s3b at "on", s8b at "the sun's" (zaiyh 2026-12-20: split s3/s8, median shot 1.6 -> 1.15 s)
 local END = CUTS[#CUTS]
 local O = V(32000, 0, 0)
 local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Name = "ShotProps"; P.Parent = workspace
@@ -144,16 +144,28 @@ shot(2, "s2 tossed back", function(t, u, d, T)
 end)
 -- s3 That was forty-one times on the same Tuesday: the morning block from across the road; Eli walks on to school past
 -- the news box (TUESDAY); every walker eyes down
-shot(3, "s3 the block", function(t, u, d, T)
+local function block(T)
+  local t = T - CUTS[3]
   local x = -8.3 + 2.8 * t   -- in frame from frame 0 (probe: x -8.3 lands ~90% across), W1 ahead + W5 behind him, same way (crossing walkers clipped through him)
   local e = actor("Eli"); put(e, O.X + x, 4, 14.4, O.X + x + 20, 14.4); clip(e, "walk_in_place", t); head(e, 6, 0); face(e, "Eli")
   local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x, 30); clip(m, "breathing_idle", T)
   pose(m, { RA = { 78 + 14 * math.sin(T * 5), 6 }, LA = { 70, 10 }, BF = 10, HU = -14 })
   local ws = walkers(T)
-  local np = P.EDTuesday; used[np] = true; np.CFrame = CFrame.new(O.X - 5.6, 2.55, 10.66) * CFrame.Angles(0, rad(180), 0)
+  local np = P.EDTuesday; used[np] = true; np.CFrame = CFrame.new(O.X - 5.6, 2.55, 10.66)   -- front page faces the road (-z), on the NewsBox's road face (z 10.7): turned 180 it sat inside the solid box
   local avoid = { m }; for _, w in ws do avoid[#avoid + 1] = w end
+  return e, avoid, function(tt) return V(O.X - 8.3 + 2.8 * tt, 4, 14.4) end
+end
+shot(3, "s3 the block", function(t, u, d, T)
+  local e, avoid = block(T)
   avoid[#avoid + 1] = e   -- across the road looking north (yaw 180): the market, the TUESDAY box and the block; nobody in front of the lens
   return OSCam.wide("s3", { center = V(O.X - 4, 0.5, 14), yaw = 180, dist = 24, lens = 3.4, fov = 40, aim = 3.35, push = 0.05, pan = 0.12, avoid = avoid }, u, d, T)
+end)
+-- s3b on the same Tuesday: insert (cookbook 013) on the TUESDAY front page in the news box; it faces the sidewalk (+z),
+-- the lens on the road side, low, pushing in
+shot(4, "s3b Tuesday box", function(t, u, d, T)
+  local e, avoid = block(T); avoid[#avoid + 1] = e
+  local pp = V(O.X - 5.6, 1.05, 10.66)   -- push aims at sub + 1.5 (close size): the paper centre, y 2.55
+  return OSCam.push("s3b", { sub = CFrame.lookAt(pp, pp - V(0, 0, 1)), size = "close", yaw = -12, dist = 4.0, fov = 40, push = 0.22, avoid = avoid }, u, d, T)   -- from the road; Eli walks on behind the box
 end)
 
 -- the porch, along its depth: Mom by the door (the DoorTrim slab, z 29.85-30.07, x -107..-103 is a solid panel in front
@@ -178,7 +190,7 @@ local function porch(T, o)
 end
 -- s5 Every morning, Mom fixes my collar: Eli steps out onto the porch and turns back to Mom; she bends and straightens his
 -- hoodie collar with both hands; the sprinkler sweeps the lawn
-shot(4, "s5 collar", function(t, u, d, T)
+shot(5, "s5 collar", function(t, u, d, T)
   local e, m, nb = porch(T, { step = u / 0.45 })
   local k = ease((u - 0.45) / 0.3)
   pose(m, { RA = { 20 + 72 * k, -14 * k }, LA = { 20 + 72 * k, -14 * k }, BF = 14 * k, HU = -10 * k + 3 * math.sin(T * 3) * k })
@@ -186,24 +198,36 @@ shot(4, "s5 collar", function(t, u, d, T)
   return OSCam.push("s5", { sub = m, size = "full", yaw = 65, dist = 11, aim = 4.45, push = 0.12, avoid = { e, nb }, fg = "Bush" }, u, d, T)
 end)
 -- s7 and says the same thing: she smiles, about to say it, hands still on his collar
-shot(5, "s7 Mom smiles", function(t, u, d, T)
+shot(6, "s7 Mom smiles", function(t, u, d, T)
   local e, m, nb = porch(T)
   pose(m, { RA = { 80 + 10 * math.sin(T * 5), -14 + 6 * math.sin(T * 3) }, LA = { 30 + 10 * math.sin(T * 1.7), 4 }, BF = 5, BT = 4 * math.sin(T * 1.1), HU = -6 + 4 * math.sin(T * 2), HT = 12 * math.sin(T * 1.2) })   -- smoothing the collar, head tilting: s7 measured near-static   -- nearly upright: a bent head filmed from above showed only floor
   pose(e, { HU = 6 + 2 * math.sin(T * 1.6) }); face(m, "Mom", "happy"); face(e, "Eli")
   -- over Eli's left shoulder (s8 takes the right): her hands land on his collar in frame, not on an empty lens
-  return OSCam.ots("s7", { speaker = m, listener = e, side = -1, fov = 38, off = 3.0, push = 0.18, avoid = { nb } }, u, d, T)
+  return OSCam.ots("s7", { speaker = m, listener = e, side = -1, fov = 50, back = 3.6, off = 3.0, push = 0.18, avoid = { nb } }, u, d, T)   -- wider (zaiyh 2026-12-20): her hands and body act in view
 end)
 -- s8 Eyes down, Eli, the sun's bright today: over Eli's shoulder; she says it warmly, glances once at the sky and back,
 -- tips his chin down with one finger; he turns to go
-shot(6, "s8 Eyes down", function(t, u, d, T)
+local function eyesDown(T)
+  local u = (T - CUTS[7]) / (CUTS[9] - CUTS[7])   -- one action over both angles
   local e, m, nb = porch(T)
   local look = math.sin(clamp((u - 0.3) / 0.25) * math.pi)   -- up to the sky and back
   local tip = ease((u - 0.6) / 0.15) * (1 - ease((u - 0.82) / 0.1))
   local go = ease((u - 0.84) / 0.16)   -- Eli turns to go (the plan's last beat)
   pose(m, { RA = { 28 + 82 * tip, -10 }, LA = { 22 + 8 * math.sin(T * 2), 0 }, BF = 5, BT = 3 * math.sin(T * 1.3), HU = -8 + 34 * look, HT = 18 * look + 6 * go })
   pose(e, { HU = 6 - 20 * tip, HT = -40 * go, BT = -20 * go })   -- arms down: an OTS listener's arms must not cross the face line
-  talk(m, "Mom", "happy", t); face(e, "Eli")
-  return OSCam.ots("s8", { speaker = m, listener = e, side = 1, fov = 38, off = 3.0 }, u, d, T)
+  talk(m, "Mom", "happy", T - CUTS[7]); face(e, "Eli")
+  return e, m, nb
+end
+-- s8 Eyes down, Eli: over Eli's shoulder, wider (her body in view); she says it warmly and glances at the sky
+shot(7, "s8 Eyes down", function(t, u, d, T)
+  local e, m, nb = eyesDown(T)
+  return OSCam.ots("s8", { speaker = m, listener = e, side = 1, fov = 50, back = 3.6, off = 3.0, avoid = { nb } }, u, d, T)
+end)
+-- s8b the sun's bright today: side-on two-shot from the lawn, so the chin tip reads (from behind Eli her arm hid her
+-- face) and Eli turns to go
+shot(8, "s8b chin tip", function(t, u, d, T)
+  local e, m, nb = eyesDown(T)   -- 3/4 front of Mom from her left, s5's side: her face and the tipping finger both read
+  return OSCam.push("s8b", { sub = m, size = "full", yaw = 50, lens = 4.8, aim = 4.45, push = 0.14, avoid = { e, nb }, fg = "Bush" }, u, d, T)
 end)
 
 ---------------------------------------------------------------- driver (studio_rec.py: count / frame / finish; overlap_check: ACTORS/PROPS)
