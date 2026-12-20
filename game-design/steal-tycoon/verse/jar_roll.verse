@@ -21,8 +21,8 @@ mutation_info := struct<computes>:
     Mult:float        # income multiplier
 
 Rarities:[]rarity_info = array:
-    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 1.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12}}
-    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 6.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3}}
+    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12}}
+    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3}}
     rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0}}
     rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6}}
     rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8}}
@@ -75,7 +75,7 @@ SpeciesOf(J:jar_roll)<transacts>:int =
     else if (R := Rarities[J.Rarity], S := R.Pool[0]) then S
     else 0
 
-JarIncome(J:jar_roll):float =
+JarIncome(J:jar_roll)<transacts>:float =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Income * M.Mult else 0.0
 
 JarLabel(J:jar_roll):string =

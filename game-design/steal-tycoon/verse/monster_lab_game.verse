@@ -25,7 +25,7 @@ ShelvesPerLab:int = 8
 # Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else (Species + 1) * 10000 + Rarity * 100 + Mutation.
 lab_save := class<final><persistable>:
     Version:int = 1
-    Cash:float = 100.0
+    Cash:float = 500.0
     Rebirths:int = 0
     Jars:[]int = array{}
     Tier:int = 1
@@ -159,6 +159,7 @@ monster_lab_game := class(creative_device):
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
     @editable LockSeconds:float = 60.0
+    @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
     @editable KnockOutSeconds:float = 2.5
@@ -510,13 +511,36 @@ monster_lab_game := class(creative_device):
                 Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
                 SavePlayer(P)
+            # Full shelves: the new monster replaces your weakest, which sells back for half its price (solo progression).
+            else if (S := WeakestShelf[Lab], Slot := Lab.Slots[S], Old := Slot.Roll?, JarIncome(Item.Roll) > JarIncome(Old) * 1.2, C := Cash[P], Jar := BeltJars[I]):
+                Back := JarCost(Old) * SellBack
+                if (set Cash[P] = C - Cost + Back) {}
+                From := MonPos(BeltMon, I, Jar)
+                set Item.Active = false
+                Item.Bought.Signal()
+                set Slot.WalkId += 1
+                set Slot.Walking = false
+                PlaceJar(L, S, Item.Roll, From, -1)
+                Cry(Item.Roll, From)
+                Notify(P, "Bought {JarLabel(Item.Roll)}! Sold {JarLabel(Old)} for ${Short(Back)}")
+                SavePlayer(P)
             else:
-                Notify(P, "Your shelves are full")
+                Notify(P, "Shelves full: nothing weaker to swap out")
 
     # ---------- shelves ----------
     FreeShelf(Lab:lab)<decides><transacts>:int =
         var Found:int = -1
         for (S -> Slot : Lab.Slots, Found < 0, not Slot.Roll?, not Slot.Busy?) do set Found = S
+        Found >= 0
+        Found
+
+    # Your lowest-earning monster that is home (not being stolen or walking): what a better buy replaces.
+    WeakestShelf(Lab:lab)<decides><transacts>:int =
+        var Found:int = -1
+        var Low:float = 0.0
+        for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, Found < 0 or JarIncome(Roll) < Low):
+            set Found = S
+            set Low = JarIncome(Roll)
         Found >= 0
         Found
 
