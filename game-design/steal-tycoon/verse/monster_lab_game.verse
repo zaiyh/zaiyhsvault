@@ -50,6 +50,7 @@ lab_save := class<final><persistable>:
     PaidSpins:int = 0
     PaidLevels:int = 0
     FuseUses:int = 0        # free fusions (Lucky Wheel or bought for 200 V-Bucks)
+    Look:int = 0            # lab look in use: 0 plain, 1 Spiral, 2 Blood Moon, 3 Dragon Forge, 4 Toxic
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -116,6 +117,10 @@ shelf_slot := class:
     var Walking:logic = false       # walking home to its plinth: can't be stolen, earns nothing yet
     var WalkId:int = 0              # bumped to cancel a walk in progress
     var Level:int = 1               # level-up card; back to 1 when a new monster lands here
+
+# The dressing props of one look in one lab (walls, lights, pipes...). Only the props of the look in use are shown.
+lab_look := class<concrete>:
+    @editable Props:[]creative_prop = array{}
 
 lab := class:
     Index:int
@@ -242,6 +247,12 @@ monster_lab_game := class(creative_device):
     @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
     @editable MonsterAssets:[]creative_prop_asset = array{}   # PB_Mon_<Name>, same order as MonsterNames
     @editable WalkAssets:[]creative_prop_asset = array{}      # PB_Mon_<Name>_Walk, same order
+    # Trait effects (zaiyh 2026-12-20): PB_Trait_<Name> = a particle-only prop (crown, sparkles, bubbles, ghost wisps,
+    # sparks, flames, stars, Giant puff, Demon red aura + eyes), same order as Traits; index 0 (no trait) unused.
+    @editable TraitFx:[]creative_prop_asset = array{}
+    # Lab looks: entry Lab * LookCount + Look. Look 0 = plain, 1-3 = the 800 V-Bucks labs, 4 = Toxic (free: finish the
+    # Toxic page of the Monster Book). An empty list = every lab keeps its plain look.
+    @editable LabLooks:[]lab_look = array{}
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
     @editable TagHeight:float = 230.0                     # cm above the feet, times the rarity scale
@@ -343,6 +354,7 @@ monster_lab_game := class(creative_device):
     var Store:?lab_store = false
     var Vip:[player]logic = map{}
     var OwnedThemes:[player][]int = map{}    # 1 Spiral, 2 Blood Moon, 3 Dragon Forge
+    var LookOf:[player]int = map{}
     var PaidSpins:[player]int = map{}
     var PaidLevels:[player]int = map{}
     var FuseUses:[player]int = map{}
@@ -429,7 +441,7 @@ monster_lab_game := class(creative_device):
 
     SpawnMon(Roll:jar_roll, Pos:vector3, Rot:rotation)<transacts>:?creative_prop =
         if (Asset := MonsterAssets[SpeciesOf(Roll)]):
-            Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
+            Sz := (if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0) * (if (Roll.Trait = 8) then 1.6 else 1.0)   # 8 = Giant
             Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
             if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             Result(0)
@@ -443,6 +455,20 @@ monster_lab_game := class(creative_device):
             Result := SpawnProp(Asset, X)
             if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             if (set ShelfMon[Idx] = Result(0)) {}
+            AddFx(Roll, Result(0))
+
+    # The trait effect rides along with its monster and goes away when the monster prop does (swap, sold, stolen).
+    AddFx(Roll:jar_roll, Mon:?creative_prop):void =
+        if (M := Mon?, Asset := TraitFx[Roll.Trait], Roll.Trait > 0):
+            Result := SpawnProp(Asset, M.GetTransform())
+            if (Fx := Result(0)?) then spawn{ FollowFx(M, Fx) }
+
+    FollowFx(M:creative_prop, Fx:creative_prop)<suspends>:void =
+        loop:
+            if (not M.IsValid[]) then break
+            X := M.GetTransform()
+            Fx.MoveTo(X.Translation, X.Rotation, 0.1)
+        Fx.Dispose()
 
     ClearShelfMon(Idx:int):void =
         if (M := ShelfMon[Idx]?) then M.Dispose()
@@ -536,6 +562,8 @@ monster_lab_game := class(creative_device):
             set Lab.Pending = 0.0
             if (set LabOf[P] = Free) {}
             Save := if (S := Saves[P]) then S else lab_save{}
+            if (set LookOf[P] = Save.Look) {}
+            spawn{ LookWhenReady(P, Free, Save.Look) }
             if (set Cash[P] = Save.Cash) {}
             if (set Rebirths[P] = Save.Rebirths) {}
             if (set JoinedAt[P] = GetSimulationElapsedTime()) {}
@@ -566,6 +594,7 @@ monster_lab_game := class(creative_device):
         if (L := LabOf[P], Lab := Labs[L]):
             set Lab.Owner = false
             set Lab.Pending = 0.0
+            ShowLook(L, 0)
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
             for (S -> Slot : Lab.Slots):
                 set Slot.Roll = false
@@ -1449,6 +1478,30 @@ monster_lab_game := class(creative_device):
         if (not Vip[P]?, set Vip[P] = true) then Notify(P, "VIP Lab Pass active: x2 lab cash, +10 s lock")
 
     # shortcut: records ownership only; the look swap (SetMaterial on the lab props) comes with the theme materials in UEFN.
+    LookCount:int = 5
+    LookNames:[]string = array{"Plain", "Spiral", "Blood Moon", "Dragon Forge", "Toxic"}
+
+    OwnsLook(P:player, K:int):logic =
+        if (K = 0) then true
+        else if (K = 4) then logic{PageFound(P, 2) >= MonsterNames.Length}   # page 2 = Toxic
+        else if (Have := OwnedThemes[P], Have.Find[K]) then true
+        else false
+
+    ShowLook(L:int, K:int):void =
+        for (J := 0..LookCount - 1, Look := LabLooks[L * LookCount + J], Pr : Look.Props):
+            if (J = K) then Pr.Show() else Pr.Hide()
+
+    UseLook(P:player, K:int):void =
+        if (OwnsLook(P, K)?, L := LabOf[P], set LookOf[P] = K):
+            ShowLook(L, K)
+            SavePlayer(P)
+
+    # V-Bucks looks are only known once the store has read the player's entitlements, so wait a moment first.
+    LookWhenReady(P:player, L:int, K:int)<suspends>:void =
+        ShowLook(L, 0)
+        Sleep(3.0)
+        if (LabOf[P] = L) then ShowLook(L, if (OwnsLook(P, K)?) then K else 0)
+
     OwnTheme(P:player, T:int):void =
         Have := if (H := OwnedThemes[P]) then H else array{}
         if (not Have.Find[T], set OwnedThemes[P] = Have + array{T}) then Notify(P, "New lab look unlocked!")
@@ -1671,6 +1724,7 @@ monster_lab_game := class(creative_device):
             ClearBeltMon(Item.Index)
             NewMon := SpawnMon(Item.Roll, Start, BeltRot())
             if (set BeltMon[Item.Index] = NewMon) {}
+            AddFx(Item.Roll, NewMon)
             ShowTag(BeltKey(Item.Index), Item.Roll, Start, true)
             if (IsHype(Item.Roll)?) then AnnounceRare(Item.Roll)
             B.Enable()
@@ -1768,6 +1822,7 @@ monster_lab_game := class(creative_device):
             ClearShelfMon(Idx)
             NewMon := SpawnMon(Roll, From, ShelfRot(Idx))
             if (set ShelfMon[Idx] = NewMon) {}
+            AddFx(Roll, NewMon)
             if (DistanceXY(From, Home.Translation) > 5.0 or Abs(From.Z - Home.Translation.Z) > 5.0):
                 StartWalk(L, S, From, InLab)
 
@@ -2225,7 +2280,8 @@ monster_lab_game := class(creative_device):
 
     # Second line of a row: what you have now.
     StoreInfo(P:player, Tab:int, I:int, R:store_row):string =
-        if (Tab = 1, Have := OwnedThemes[P], Have.Find[I + 1]) then "Owned"
+        if (Tab = 1, LookOf[P] = I + 1) then "In use. Press to take it off"
+        else if (Tab = 1, Have := OwnedThemes[P], Have.Find[I + 1]) then "Owned. Press to use it"
         else if (Tab = 3, I = 0, Vip[P]?) then "Owned"
         else if (Tab = 2) then "{R.Info} (you have {Bank(PaidSpins, P)})"
         else R.Info
@@ -2290,7 +2346,11 @@ monster_lab_game := class(creative_device):
             else:
                 Tab := if (X := StoreTab[P]) then X else 0
                 Sel := if (X := StoreSel[P]) then X else -1
-                if (Row := S.Rows(Tab)[Pick]):
+                if (Tab = 1, OwnsLook(P, Pick + 1)?):
+                    K := if (LookOf[P] = Pick + 1) then (if (OwnsLook(P, 4)?) then 4 else 0) else Pick + 1
+                    UseLook(P, K)
+                    FillStore(P, W, S, "Lab look: {LookNames[K] or ""}")
+                else if (Row := S.Rows(Tab)[Pick]):
                     if (Row.Random?, Sel <> Pick):
                         if (set StoreSel[P] = Pick) {}
                         FillStore(P, W, S, "Exact odds are shown. Press again to continue")
@@ -2392,7 +2452,7 @@ monster_lab_game := class(creative_device):
             Lvs := for (Slot : Lab.Slots) do Slot.Level
             Fd := if (F := BookFound[P]) then F else array{}
             if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch(),
-                PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P)}) {}
+                PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
     SignLoop()<suspends>:void =
