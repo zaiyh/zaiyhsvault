@@ -33,9 +33,9 @@ Rarities:[]rarity_info = array:
 MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet"}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
-# Order = save format (jars store the index): only ever append. About 1 in 3 belt monsters is a variant.
+# Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).
 Mutations:[]mutation_info = array:
-    mutation_info{Name := "",        Weight := 64.0, Mult := 1.0}
+    mutation_info{Name := "",        Weight := 35.0, Mult := 1.0}
     mutation_info{Name := "Radiant", Weight := 9.0,  Mult := 2.0}    # gold
     mutation_info{Name := "Toxic",   Weight := 6.0,  Mult := 2.5}
     mutation_info{Name := "Frozen",  Weight := 6.0,  Mult := 2.5}

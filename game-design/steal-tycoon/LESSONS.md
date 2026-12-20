@@ -7,6 +7,14 @@ tags: [game-design, tycoon, lessons]
 
 Newest at the top. Each lesson says what happened, the rule, and how to apply it.
 
+## One button opens one screen (2026-12-19)
+- I built the Luck Lab as 4 world buttons (+1/+5/+10/+100), each opening the old weapon popup with one option. zaiyh: "the way you did it before is no good". The rebuild is "good": one button opens one HypeHUD screen (`LuckShop`) with all 4 rows, each showing from > to, the price and a BUY button; D-pad moves between rows, X/back closes, the player is frozen while it's open.
+- Rule: every shop or station (Lucky Wheel, rebirth, settings, collection book, gear) is one interact button plus one screen, laid out from a frame of zaiyh's STB video and styled like `MonsterShop`/`LuckShop`.
+- Rule: follow STB's layout, never its exact art or names. zaiyh swapped STB's clover for our shooting star.
+
+## A hidden HUD Controller broke the item bar (2026-12-19)
+- A second "HUD Controller" device in the level swapped the quickbar, player info and equipped-item widgets for Star Wars sample widgets (`/FNE_SW_UI_Assets/PlayerHUD/...`), so custom bar items never drew. Rule: before debugging inventory code, list every HUD Controller in the level and its non-default options.
+
 ## Validation failed (2026-12-19)
 - I placed `/Game/Creative/Environments/Meshes/Grass/*` meshes directly as actors. UEFN validation blocks direct references to /Game/... content, so the push failed. Rule: before placing any engine mesh by script, check that it isn't under /Game/ (use project, FNEC_*, CRG_* or Fab content, or the Creative device/prop it ships in), then run the project validation from the editor before telling zaiyh it's ready.
 
