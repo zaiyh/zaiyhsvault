@@ -121,8 +121,6 @@ shelf_slot := class:
     var Level:int = 1               # level-up card; back to 1 when a new monster lands here
 
 # The dressing props of one look in one lab (walls, lights, pipes...). Only the props of the look in use are shown.
-lab_look := class<concrete>:
-    @editable LookProps:[]creative_prop = array{}
 
 lab := class:
     Index:int
@@ -255,9 +253,9 @@ monster_lab_game := class(creative_device):
     # Trait effects (zaiyh 2026-12-20): PB_Trait_<Name> = a particle-only prop (crown, sparkles, bubbles, ghost wisps,
     # sparks, flames, stars, Giant puff, Demon red aura + eyes), same order as Traits; index 0 (no trait) unused.
     @editable TraitFx:[]creative_prop_asset = array{}
-    # Lab looks: entry Lab * LookCount + Look. Look 0 = plain, 1-3 = the 800 V-Bucks labs, 4 = Toxic (free: finish the
-    # Toxic page of the Monster Book). An empty list = every lab keeps its plain look.
-    @editable LabLooks:[]lab_look = array{}
+    # Lab looks: one PB_Look_<Theme> prop per lab per themed look, entry Lab * 4 + (Look - 1): Spiral, Blood Moon,
+    # Dragon Forge, Toxic. Look 0 = plain (all hidden). Toxic is free (finish the Toxic page of the Monster Book).
+    @editable LookKits:[]creative_prop = array{}
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
     @editable TagHeight:float = 230.0                     # cm above the feet, times the rarity scale
@@ -493,6 +491,7 @@ monster_lab_game := class(creative_device):
         set ShelfHome = for (J : ShelfJars) do J.GetTransform()
         set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
         for (J : ShelfJars) do J.Hide()
+        for (L := 0..Doors.Length - 1) do ShowLook(L, 0)   # every theme kit starts hidden
         for (T : ShelfTags) do T.HideText()
         for (T : ColorTags) do T.HideText()
         set PoolUser = for (T : ColorTags) do -1
@@ -1649,7 +1648,7 @@ monster_lab_game := class(creative_device):
     SetVip(P:player):void =
         if (not Vip[P]?, set Vip[P] = true) then Notify(P, "VIP Lab Pass active: x2 lab cash, +10 s lock")
 
-    # shortcut: records ownership only; the look swap (SetMaterial on the lab props) comes with the theme materials in UEFN.
+    # Each look = one PB_Look_<Theme> prop per lab (floor, walls, outside trim, Meshy hero props), shown only for its owner.
     LookCount:int = 5
     LookNames:[]string = array{"Plain", "Spiral", "Blood Moon", "Dragon Forge", "Toxic"}
 
@@ -1660,7 +1659,7 @@ monster_lab_game := class(creative_device):
         else false
 
     ShowLook(L:int, K:int):void =
-        for (J := 0..LookCount - 1, Look := LabLooks[L * LookCount + J], Pr : Look.LookProps):
+        for (J := 1..LookCount - 1, Pr := LookKits[L * (LookCount - 1) + J - 1]):
             if (J = K) then Pr.Show() else Pr.Hide()
 
     UseLook(P:player, K:int):void =
