@@ -739,7 +739,7 @@ shot(2, "s2 tossed back", function(t, u, d, T)
   put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x + 20 * math.sin(yaw), MAN.z + 20 * math.cos(yaw)); clip(m, "breathing_idle", T)
   local catch = ease((u - 0.72) / 0.18)
   pose(m, { RA = { 70 + 15 * turn - 10 * catch, -10 }, LA = { 30 * (1 - turn), 0 }, BF = 4, HU = -6 + 8 * turn, BT = -6 * (1 - catch) }); face(m, "OrangeMan")
-  local ws = walkers(T)
+  local ws = walkers(T, { W5 = true })   -- W5 crossed the lens in front of the man (v1b)
   local o = P.EDOrange; used[o] = true
   after(function()
     local a, b = palm(e, "L"), palm(m)

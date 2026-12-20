@@ -37,7 +37,14 @@ f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place 3newwwww, saved as version 855). Set
    - The gate is ticked only by the checks passing. Report class, cafeteria and behindgym by eye before changing anything.
    - If the street still fails on brightness alone, bring zaiyh the numbers and let him decide.
 
-## Gotchas found this session
+## Gotchas found 2026-12-20
+- The approved street light = studio_rec's DEFAULT grade (no REC_SETGRADE). Passing setgrade.json's `street` entry
+  gives a whiter, 3x sharper picture with Mom blown out (v1b, look_check: sharpness 3.08x, blown 9-11% in s8). Don't.
+- Walkers on the market sidewalk must all walk the same way as Eli (z 13.7, +x): opposite-way walkers clip through him
+  and the news box (z ~12) at that width. W5 is skipped in s2 (it crossed the lens in front of the man).
+- overlap_check doesn't catch a walker blocking the subject: look at the sheet.
+
+## Gotchas found 2026-12-19
 - rec_gate: a `studio_rec.py` run without `--frames` counts as a full recording, even when it is short. Record V1-type clips with
   `--frames $(seq -s, 0 N)`, at most 450 frames. Any command text containing "studio_rec" without a projects/ path is blocked,
   and that includes heredocs. Scratch helpers import `studio_mcp.Studio` instead.

@@ -8,30 +8,30 @@
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1797759672.8542447,
-  "at": "2026-12-20 04:41:12",
-  "target": "out/eyes-down/v1 --day",
-  "summary": "blown 0.00%"
+  "unix": 1797760391.1591372,
+  "at": "2026-12-20 04:53:11",
+  "target": "out/eyes-down/v1b --day",
+  "summary": "blown 0.04%"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1797759901.8780537,
-  "at": "2026-12-20 04:45:01",
+  "unix": 1797760422.8557189,
+  "at": "2026-12-20 04:53:42",
   "target": "projects/eyes-down/studio/V1Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1797759913.3545547,
-  "at": "2026-12-20 04:45:13",
+  "unix": 1797760426.4636672,
+  "at": "2026-12-20 04:53:46",
   "target": "projects/eyes-down",
   "summary": "tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults"
  },
  "video_check": {
   "result": "FAIL",
-  "unix": 1797759650.306929,
-  "at": "2026-12-20 04:40:50",
-  "target": "out/eyes-down/v1 --cuts out/eyes-down/v1_starts.txt",
+  "unix": 1797760369.480462,
+  "at": "2026-12-20 04:52:49",
+  "target": "out/eyes-down/v1b --cuts out/eyes-down/v1_starts.txt",
   "summary": ""
  }
 }
