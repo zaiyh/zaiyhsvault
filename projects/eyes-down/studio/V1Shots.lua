@@ -682,8 +682,8 @@ end
 
 -- the town walks with heads bowed (every street shot): continuous in global time T, so shots cut into the same walk
 local WALKERS = {   -- { who, key, x at T=0, z, dir (+1 = toward the school), speed }
-  { "A1", "W1", 12, 12.9, -1, 2.6 }, { "S1", "W2", -40, 13.0, 1, 2.9 }, { "A2", "W3", 60, -12.4, -1, 2.7 },
-  { "A3", "W4", -60, -13.6, 1, 2.8 }, { "S3", "W5", 16, 11.8, -1, 2.5 },
+  { "A1", "W1", -10.8, 13.7, 1, 2.6 }, { "S1", "W2", -40, 13.0, 1, 2.9 }, { "A2", "W3", 60, -12.4, -1, 2.7 },
+  { "A3", "W4", -60, -13.6, 1, 2.8 }, { "S3", "W5", -19.5, 13.7, 1, 2.5 },
 }
 local function walkers(T, skip)
   local list = {}
@@ -753,7 +753,7 @@ end)
 -- s3 That was forty-one times on the same Tuesday: the morning block from across the road; Eli walks on to school past
 -- the news box (TUESDAY); every walker eyes down
 shot(3, "s3 the block", function(t, u, d, T)
-  local x = -14 + 3.0 * t
+  local x = -8.3 + 2.8 * t   -- in frame from frame 0 (probe: x -8.3 lands ~90% across), W1 ahead + W5 behind him, same way (crossing walkers clipped through him)
   local e = actor("Eli"); put(e, O.X + x, 4, 14.4, O.X + x + 20, 14.4); clip(e, "walk_in_place", t); head(e, 6, 0); face(e, "Eli")
   local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x, 30); clip(m, "breathing_idle", T)
   pose(m, { RA = { 78 + 14 * math.sin(T * 5), 6 }, LA = { 70, 10 }, BF = 10, HU = -14 })
@@ -796,8 +796,8 @@ end)
 -- s7 and says the same thing: she smiles, about to say it, hands still on his collar
 shot(5, "s7 Mom smiles", function(t, u, d, T)
   local e, m, nb = porch(T)
-  pose(m, { RA = { 80 + 4 * math.sin(T * 4), -14 }, LA = { 12 + 4 * math.sin(T * 1.3), 4 }, BF = 5, HU = -6, HT = 6 * math.sin(T * 0.9) })   -- nearly upright: a bent head filmed from above showed only floor
-  pose(e, { HU = 6 }); face(m, "Mom", "happy"); face(e, "Eli")
+  pose(m, { RA = { 80 + 10 * math.sin(T * 5), -14 + 6 * math.sin(T * 3) }, LA = { 30 + 10 * math.sin(T * 1.7), 4 }, BF = 5, BT = 4 * math.sin(T * 1.1), HU = -6 + 4 * math.sin(T * 2), HT = 12 * math.sin(T * 1.2) })   -- smoothing the collar, head tilting: s7 measured near-static   -- nearly upright: a bent head filmed from above showed only floor
+  pose(e, { HU = 6 + 2 * math.sin(T * 1.6) }); face(m, "Mom", "happy"); face(e, "Eli")
   -- over Eli's left shoulder (s8 takes the right): her hands land on his collar in frame, not on an empty lens
   return OSCam.ots("s7", { speaker = m, listener = e, side = -1, fov = 38, off = 3.0, push = 0.18, avoid = { nb } }, u, d, T)
 end)
@@ -807,8 +807,9 @@ shot(6, "s8 Eyes down", function(t, u, d, T)
   local e, m, nb = porch(T)
   local look = math.sin(clamp((u - 0.3) / 0.25) * math.pi)   -- up to the sky and back
   local tip = ease((u - 0.6) / 0.15) * (1 - ease((u - 0.82) / 0.1))
-  pose(m, { RA = { 28 + 82 * tip, -10 }, LA = { 22, 0 }, BF = 5, HU = -8 + 34 * look, HT = 10 * look })
-  pose(e, { HU = 6 - 20 * tip })   -- arms down: an OTS listener's arms must not cross the face line
+  local go = ease((u - 0.84) / 0.16)   -- Eli turns to go (the plan's last beat)
+  pose(m, { RA = { 28 + 82 * tip, -10 }, LA = { 22 + 8 * math.sin(T * 2), 0 }, BF = 5, BT = 3 * math.sin(T * 1.3), HU = -8 + 34 * look, HT = 18 * look + 6 * go })
+  pose(e, { HU = 6 - 20 * tip, HT = -40 * go, BT = -20 * go })   -- arms down: an OTS listener's arms must not cross the face line
   talk(m, "Mom", "happy", t); face(e, "Eli")
   return OSCam.ots("s8", { speaker = m, listener = e, side = 1, fov = 38, off = 3.0 }, u, d, T)
 end)

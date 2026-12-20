@@ -8,23 +8,30 @@
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1797709095.4205337,
-  "at": "2026-12-19 14:38:15",
-  "target": "out/eyes-down/gate/class_graded --glob *.jpg --day",
-  "summary": "blown 0.01%"
+  "unix": 1797759672.8542447,
+  "at": "2026-12-20 04:41:12",
+  "target": "out/eyes-down/v1 --day",
+  "summary": "blown 0.00%"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1797710181.9939554,
-  "at": "2026-12-19 14:56:21",
+  "unix": 1797759901.8780537,
+  "at": "2026-12-20 04:45:01",
   "target": "projects/eyes-down/studio/V1Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1797710204.9344392,
-  "at": "2026-12-19 14:56:44",
+  "unix": 1797759913.3545547,
+  "at": "2026-12-20 04:45:13",
   "target": "projects/eyes-down",
   "summary": "tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults"
+ },
+ "video_check": {
+  "result": "FAIL",
+  "unix": 1797759650.306929,
+  "at": "2026-12-20 04:40:50",
+  "target": "out/eyes-down/v1 --cuts out/eyes-down/v1_starts.txt",
+  "summary": ""
  }
 }
