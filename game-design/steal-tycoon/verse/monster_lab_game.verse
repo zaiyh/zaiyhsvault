@@ -290,8 +290,8 @@ monster_lab_game := class(creative_device):
     @editable WaveRefreshMinutes:float = 30.0
     @editable SettingsButtons:[]button_device = array{}  # ML2_StandSettings<L>Btn
     @editable CollectButtons:[]button_device = array{}   # ML2_StandCollect<L>Btn
-    @editable RebirthLuck:int = 150          # luck needed for rebirth 1; +RebirthLuckStep per rebirth after
-    @editable RebirthLuckStep:int = 100
+    @editable RebirthLuck:int = 10           # luck needed for rebirth 1; +RebirthLuckStep per rebirth after (zaiyh 2026-12-20)
+    @editable RebirthLuckStep:int = 10
     @editable RebirthLockBonus:float = 10.0  # seconds of door lock added per rebirth
     @editable OfflineShare:float = 0.25      # share of base income paid for time away
     @editable OfflineMaxHours:float = 6.0
@@ -299,7 +299,8 @@ monster_lab_game := class(creative_device):
     @editable WheelDir:float = -1.0                        # editor test: +45 deg about the axle moves wedge 7 to the pointer, so -1 lands wedge K
     @editable SpinSeconds:float = 6.0
     @editable SpinEvery:float = 1800.0                   # seconds of play between free spins (zaiyh: 30 min)
-    @editable FirstSpin:float = 900.0                    # first free spin after this long (zaiyh: 15 min)
+    @editable FirstSpin:float = 0.0                      # first spin is free on join (zaiyh 2026-12-20)
+    @editable SecondSpin:float = 900.0                   # then 15 min to the 2nd, then SpinEvery (30 min) each
     @editable EventSkies:[]day_sequence_device = array{} # one sky per event, faded in while it runs
     @editable FirstEvent:float = 360.0                   # first event 6 min after the server starts
     @editable EventSeconds:float = 720.0                 # each event lasts 12 min
@@ -331,6 +332,7 @@ monster_lab_game := class(creative_device):
     var Luck:[player]int = map{}
     var Boost:[player]float = map{}      # seconds of x2 money left
     var SpinWait:[player]float = map{}   # seconds until the next free spin
+    var FreeSpinsTaken:[player]int = map{}
     var WheelBusy:logic = false
     var SpinScreens:[player]WBP_LuckySpin = map{}
     var RebirthScreens:[player]WBP_Rebirth = map{}
@@ -424,8 +426,8 @@ monster_lab_game := class(creative_device):
             for (I := Start..End - 1, Got < 0, U := PoolUser[I], U < 0) do set Got = I
             if (Got >= 0, set PoolUser[Got] = Key, set KeyPool[Key] = Got) {}
             TagOf(Key)
-    TagText(Roll:jar_roll, Price:logic):string =
-        Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll))}/s"
+    TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1):string =
+        Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
         if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
         else if (R := Rarities[Roll.Rarity], R.Buyable?) then "{Head}\nCOST ${Short(JarCost(Roll))}"
         else "{Head}\nSTEAL ONLY"
@@ -447,6 +449,10 @@ monster_lab_game := class(creative_device):
     AnnounceRare(Roll:jar_roll):void =
         RareAlert.Play()
         for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
+    # A shelf tag shows the monster's levelled income (playtest 2026-12-20: it stayed at the level-1 figure).
+    RefreshShelfTag(L:int, S:int):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, T := TagOf(L * ShelvesPerLab + S)?):
+            T.SetText(MakeMsg(TagText(Roll, false, ?Lv := Slot.Level)))
     HideShelfTag(Idx:int):void =
         ReleaseTag(Idx)
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
@@ -594,6 +600,7 @@ monster_lab_game := class(creative_device):
             for (S -> Full : Save.Jars, Full >= 0, Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
+                RefreshShelfTag(Free, S)
             if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
             MakeHud(P)
             ListenBar(P)
@@ -759,7 +766,7 @@ monster_lab_game := class(creative_device):
             set WheelBusy = true
             spawn{ SpinWheel(P, PickWedge()) }
             "Spinning... ({Paid - 1} bought spins left)"
-        else if (set SpinWait[P] = SpinEvery):
+        else if (Taken := Bank(FreeSpinsTaken, P), set FreeSpinsTaken[P] = Taken + 1, set SpinWait[P] = (if (Taken = 0) then SecondSpin else SpinEvery)):
             set WheelBusy = true
             spawn{ SpinWheel(P, PickWedge()) }
             "Spinning..."
@@ -991,6 +998,20 @@ monster_lab_game := class(creative_device):
             set W.Pic21 = (if (Sp = 21) then true else false)
             set W.Pic22 = (if (Sp = 22) then true else false)
             set W.Pic23 = (if (Sp = 23) then true else false)
+            set W.Pic24 = (if (Sp = 24) then true else false)
+            set W.Pic25 = (if (Sp = 25) then true else false)
+            set W.Pic26 = (if (Sp = 26) then true else false)
+            set W.Pic27 = (if (Sp = 27) then true else false)
+            set W.Pic28 = (if (Sp = 28) then true else false)
+            set W.Pic29 = (if (Sp = 29) then true else false)
+            set W.Pic30 = (if (Sp = 30) then true else false)
+            set W.Pic31 = (if (Sp = 31) then true else false)
+            set W.Pic32 = (if (Sp = 32) then true else false)
+            set W.Pic33 = (if (Sp = 33) then true else false)
+            set W.Pic34 = (if (Sp = 34) then true else false)
+            set W.Pic35 = (if (Sp = 35) then true else false)
+            set W.Pic36 = (if (Sp = 36) then true else false)
+            set W.Pic37 = (if (Sp = 37) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
             set W.MonLevel = MakeMsg(if (Lv >= MaxLevel) then "LVL {Lv} MAX" else "LVL {Lv}")
@@ -1034,6 +1055,7 @@ monster_lab_game := class(creative_device):
                 if (Msg = "") then set Open = false else FillCard(P, W, L, S, Msg)
             else:
                 FillCard(P, W, L, S, LevelUp(P, L, S, Pick))
+                RefreshShelfTag(L, S)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
 
@@ -1726,6 +1748,7 @@ monster_lab_game := class(creative_device):
                 ClearShelfMon(Idx)
                 PlaceJar(L, Pick, New, Home.Translation, -1)
                 if (Again := Lab.Slots[Pick]) then set Again.Level = Lv
+                RefreshShelfTag(L, Pick)
                 SavePlayer(P)
                 Notify(P, "FREE MUTATION: you now have {JarLabel(New)}!")
             else:
@@ -2270,7 +2293,7 @@ monster_lab_game := class(creative_device):
             creative_hud_identifier_storm_notifications{}, creative_hud_identifier_storm_timer{},
             creative_hud_identifier_team_info{}, creative_hud_identifier_crafting_resources{},
             creative_hud_identifier_build_menu{}, creative_hud_identifier_pickup_stream{},
-            creative_hud_identifier_map_prompts{}})   # NOT hud_info: it is the bottom-right box that holds the quickbar (bar items vanished, playtest 2026-12-20)
+            creative_hud_identifier_hud_info{}, creative_hud_identifier_map_prompts{}})   # hud_info = the bottom-right weapon box: zaiyh wants it gone (said many times)
 
     # The HUD is a HypeHUD Widget Blueprint (design "MonsterLabHUD"); Verse only sets its fields.
     MakeHud(P:player):void =
