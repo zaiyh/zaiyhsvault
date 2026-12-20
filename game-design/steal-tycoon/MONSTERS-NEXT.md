@@ -50,6 +50,7 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 | Burning | small flames on its back | x3 | 1.5% |
 | Starry | tiny stars orbiting its head | x3 | 1% |
 | Giant | 1.5x bigger | x4 | 0.5% |
+| Demon | ominous dark-red aura swirling around it, glowing red eyes | x5 | 0.5% |
 
 - Traits show on the monster's floating tag ("Crowned Frozen Gloop") and count in the Monster Book.
 - Events can boost a trait. For example, a "Storm" event makes Electrified 10x more likely.
@@ -58,4 +59,4 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 
 ## Questions for zaiyh
 1. Are these 14 OK, or do you want to swap any? (Do you want more humanoids in the low tiers?)
-2. Traits: yes to the 8 above?
+2. Traits: zaiyh approved all 9 (added Demon), 2026-12-20.
