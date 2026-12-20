@@ -43,6 +43,10 @@ MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "G
     "Beakerbug", "Sludgepup", "Boltmouse", "Petriblob", "Syringler", "Coilsnake", "Moldmunch", "Gaugeowl",
     "Vatgator", "Clonekin", "Magnetmaw", "Reactor Rex", "Hazbrute", "Plasmaray"}
 
+# Height in cm of each monster's prop at rarity scale 1 (same order as MonsterNames), measured from the PB_Mon_ props in UEFN.
+# Trait effects are built for a 120 cm monster and scaled by Height / 120 so crowns sit on the head (2026-12-20).
+MonsterHeights:[]float = array{69.0, 149.0, 149.0, 142.0, 149.0, 96.0, 91.0, 90.0, 108.0, 83.0, 78.0, 149.0, 150.0, 146.0, 97.0, 150.0, 139.0, 138.0, 135.0, 150.0, 138.0, 133.0, 149.0, 150.0, 114.0, 141.0, 112.0, 95.0, 85.0, 130.0, 149.0, 149.0, 117.0, 149.0, 115.0, 92.0, 141.0, 74.0}
+
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).
 Mutations:[]mutation_info = array:

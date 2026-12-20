@@ -466,8 +466,10 @@ monster_lab_game := class(creative_device):
 
     # The trait effect rides along with its monster and goes away when the monster prop does (swap, sold, stolen).
     AddFx(Roll:jar_roll, Mon:?creative_prop):void =
-        if (M := Mon?, Asset := TraitFx[Roll.Trait], Roll.Trait > 0):
-            Result := SpawnProp(Asset, M.GetTransform())
+        if (M := Mon?, Roll.Trait > 0, Roll.Trait <> 8, Asset := TraitFx[Roll.Trait]):   # 8 = Giant: its look is the 1.6x size
+            X := M.GetTransform()
+            K := (if (H := MonsterHeights[SpeciesOf(Roll)]) then H else 120.0) / 120.0
+            Result := SpawnProp(Asset, transform{Translation := X.Translation, Rotation := X.Rotation, Scale := X.Scale * K})
             if (Fx := Result(0)?) then spawn{ FollowFx(M, Fx) }
 
     FollowFx(M:creative_prop, Fx:creative_prop)<suspends>:void =

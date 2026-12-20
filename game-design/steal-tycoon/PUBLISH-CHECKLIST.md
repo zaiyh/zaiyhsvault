@@ -9,7 +9,8 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 - [ ] Export the new LabLooks screen too (opened from the Monster Book LAB LOOKS button).
 - [x] 14 new monsters imported (idle + walk props, MonsterAssets/WalkAssets 24-37), NewMonstersLive = true.
 - [x] Star gate (PB_StarGate by the belt start, StarMergeAt 250) + Lab Store stall on the hub path (store button moved to its counter).
-- [ ] Trait effect props PB_Trait_* (particles) into TraitFx. Lab looks dressed per lab into LabLooks.
+- [x] Trait effects: PB_Trait_* (7 particle NS_Trait_* + crown) wired in TraitFx, scaled per monster by MonsterHeights. Giant = 1.6x size only.
+- [ ] Lab looks dressed per lab into LabLooks (Spiral, Blood Moon, Dragon Forge, Toxic): still empty.
 - [ ] Book pictures: blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
 - [x] FirstSpin 900, SpinEvery 1800 (already set). New wheel face imported. Demon Night sky = ML2_EventSky2 (EventSkies[2]).
 - [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
