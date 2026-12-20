@@ -11,6 +11,7 @@ OUT = os.path.abspath(sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv els
 os.makedirs(OUT, exist_ok=True)
 W, D, T, R, H = 20.48, 16.0, 0.40, 1.6, 9.0
 F1, F2 = 0.30, 4.30
+RF = 8.5
 HOLE = (7.0, 9.84, 9.6, 15.6)
 CX, CY = 0.0, 8.5                     # floor pattern centre (middle of the plinth rows)
 RUG = 0.035                           # rug thickness over the real floor
@@ -107,20 +108,22 @@ def common(parts, wall_glow=True):
             if o and door: cut(o, box('d', -2.15, 2.15, -1, T + 0.5, zf - 1, zf + 3, 'Wall'))
             if o: parts.append(o)
     # outside: themed band over the mid accent band, parapet glow, door arch glow
-    parts.append(shell_band('OutBand', 3.90, 4.62, 0.10, 'Band'))
-    parts.append(shell_band('OutBandGlow', 3.86, 3.92, 0.13, 'Glow'))
-    parts.append(shell_band('ParapetGlow', H + 0.18, H + 0.26, 0.16, 'Glow'))
+    parts.append(shell_band('OutBand', 3.90, 4.62, 0.12, 'Band'))
+    parts.append(shell_band('OutBandGlow', 3.86, 3.92, 0.15, 'Glow'))
+    parts.append(shell_band('ParapetGlow', H + 0.18, H + 0.26, 0.18, 'Glow'))
     arch = box('Arch', -2.95, 2.95, -0.36, -0.27, F1, F1 + 4.60, 'Glow')
     bm_r = 1.9
     for o in (arch,):
         m = bmesh.new(); m.from_mesh(o.data)
         es = [e for e in m.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-4 and all(abs(v.co.z - (F1 + 4.60)) < 1e-4 for v in e.verts)]
         bmesh.ops.bevel(m, geom=es, offset=bm_r, segments=10, affect='EDGES', profile=0.5, clamp_overlap=True); m.to_mesh(o.data); m.free()
-    a2 = box('ArchCut', -2.75, 2.75, -1, 1, F1 - 1, F1 + 4.40, 'Glow')
+    a2 = box('ArchCut', -2.55, 2.55, -1, 1, F1 - 1, F1 + 4.20, 'Glow')   # wide enough to hide the pod's own DoorGlow
     m = bmesh.new(); m.from_mesh(a2.data)
-    es = [e for e in m.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-4 and all(abs(v.co.z - (F1 + 4.40)) < 1e-4 for v in e.verts)]
-    bmesh.ops.bevel(m, geom=es, offset=1.75, segments=10, affect='EDGES', profile=0.5, clamp_overlap=True); m.to_mesh(a2.data); m.free()
+    es = [e for e in m.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-4 and all(abs(v.co.z - (F1 + 4.20)) < 1e-4 for v in e.verts)]
+    bmesh.ops.bevel(m, geom=es, offset=1.55, segments=10, affect='EDGES', profile=0.5, clamp_overlap=True); m.to_mesh(a2.data); m.free()
     parts.append(cut(arch, a2))
+    parts.append(box('AwningGlow', -3.06, 3.06, -1.26, -0.99, F1 + 4.37, F1 + 4.395, 'Glow'))   # under the pod's own awning strip
+    for sx in (-1, 1): parts.append(box('PillarGlow', sx * 3.05 - 0.09, sx * 3.05 + 0.09, -0.53, -0.43, 0.56, F1 + 4.24, 'Glow'))
 
 
 WIN = [('F', -6.4, 2.2, 3.0, 1.5), ('F', 6.4, 2.2, 3.0, 1.5), ('F', -6.4, 6.3, 3.0, 1.5), ('F', 0.0, 6.3, 5.0, 1.5), ('F', 6.4, 6.3, 3.0, 1.5),
@@ -129,7 +132,7 @@ for _f in 'LR':
     for _y in (3.6, 8.0, 12.4): WIN += [(_f, _y, 2.2, 2.6, 1.5), (_f, _y, 6.3, 2.6, 1.5)]   # same list as lab_pod.py
 
 
-def pill(cx, cy, cz, w, h, depth, axis):
+def pill(cx, cy, cz, w, h, depth, axis, material='Rug'):
     """Pill cutter through a wall: axis 'Y' (front/back walls) or 'X' (side walls)."""
     if axis == 'Y': x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - depth / 2, cy + depth / 2
     else: x0, x1, y0, y1 = cx - depth / 2, cx + depth / 2, cy - w / 2, cy + w / 2
@@ -139,12 +142,12 @@ def pill(cx, cy, cz, w, h, depth, axis):
     ax = 1 if axis == 'Y' else 0
     es = [e for e in bm.edges if abs((e.verts[0].co - e.verts[1].co)[ax]) > 1e-4]
     bmesh.ops.bevel(bm, geom=es, offset=min(w, h) / 2 * 0.98, segments=10, affect='EDGES', profile=0.5, clamp_overlap=True)
-    return obj('pill', bm, 'Rug')
+    return obj('pill', bm, material)
 
 
 def skin(parts):
     """Themed outer skin over the pod's walls, windows + door cut out, so the whole building changes colour."""
-    sk = shell_band('Skin', 0.45, H, 0.015, 'Skin')
+    sk = shell_band('Skin', 0.45, H, 0.09, 'Skin')   # pod corners bulge ~6 cm past a true R arc
     cutters = []
     for face, a, z, w, h in WIN:
         if face in 'FB': cutters.append(pill(a, 0.0 if face == 'F' else D, z, w + 0.40, h + 0.40, 2.0, 'Y'))
@@ -154,6 +157,29 @@ def skin(parts):
     for o in bpy.data.objects: o.select_set(o in cutters)
     bpy.context.view_layer.objects.active = cutters[0]; bpy.ops.object.join()
     parts.append(cut(sk, bpy.context.active_object))
+
+
+NRM = {'F': (0, -1), 'B': (0, 1), 'L': (-1, 0), 'R': (1, 0)}
+
+
+def accents(parts, pedestal):
+    """Cover every per-lab Accent piece of the pod (window lips, side pipes, sign face) so no lab colour shows through."""
+    for face, a, z, w, h in WIN:
+        nx, ny = NRM[face]; off = 0.10
+        x, y = (a, 0.0 if face == 'F' else D) if face in 'FB' else (-W / 2 if face == 'L' else W / 2, a)
+        x, y, ax = x + nx * off, y + ny * off, ('Y' if face in 'FB' else 'X')
+        lip = pill(x, y, z, w + 0.18, h + 0.18, 0.11, ax, 'Band')
+        parts.append(cut(lip, pill(x, y, z, w - 0.06, h - 0.06, 1.0, ax, 'Band')))
+    for sx in (-1, 1):
+        for py in (5.8, 10.2):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.135, depth=8.44, location=(sx * (W / 2 + 0.22), py, 4.5))
+            pp = bpy.context.active_object; pp.name = 'PipeSleeve'; pp.data.materials.append(MATS['Band']); parts.append(pp)
+    parts.append(box('SignFace', -4.18, 4.18, -0.44, -0.29, H + 0.03, H + 1.37, 'Band', 0.35))
+    parts.append(box('SignGlow', -4.25, 4.25, -0.47, -0.43, H + 1.40, H + 1.47, 'Glow'))
+    parts.append(box('SignGlowB', -4.25, 4.25, -0.47, -0.43, H - 0.07, H, 'Glow'))
+    if pedestal:   # raises the roof crown clear of the front sign (crown sits on top at RF + 2.2)
+        parts.append(box('Pedestal', -3.6, 3.6, 1.0, 3.5, H - 0.5, RF + 2.2, 'Skin', 0.3))
+        parts.append(box('PedGlow', -3.7, 3.7, 0.9, 3.6, RF + 2.1, RF + 2.2, 'Glow', 0.35))
 
 
 def spiral(parts):
@@ -222,11 +248,19 @@ THEMES = {'Spiral': spiral, 'BloodMoon': bloodmoon, 'DragonForge': dragon, 'Toxi
 
 def build(name, fn):
     reset(); parts = []
-    common(parts); skin(parts); fn(parts)
+    common(parts); skin(parts); accents(parts, name != 'DragonForge'); fn(parts)
     for o in bpy.data.objects: o.select_set(o.type == 'MESH')
     bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join()
     k = bpy.context.active_object; k.name = 'SM_Look_' + name
     bm = bmesh.new(); bm.from_mesh(k.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); uv = bm.loops.layers.uv.verify()
+    outer = {i for i, m in enumerate(k.data.materials) if m.name.split('.')[0] in ('Skin', 'Band', 'Glow')}
+    nflip = 0
+    for f in bm.faces:   # recalc flips open bands' corners inward (invisible from outside): outside wall faces must face out
+        n, c = f.normal, f.calc_center_median()
+        if f.material_index not in outer or abs(n.z) > 0.3: continue
+        q = Vector((max(-(W / 2 - R), min(W / 2 - R, c.x)), max(R, min(D - R, c.y)), c.z)); d = c - q
+        if R - 0.3 < d.length < R + 0.6 and n.dot(d.normalized()) < -0.3: f.normal_flip(); nflip += 1
+    print('FLIPPED', name, nflip)
     for f in bm.faces:
         n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
         for l in f.loops:
