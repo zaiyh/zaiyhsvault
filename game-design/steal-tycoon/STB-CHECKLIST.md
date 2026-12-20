@@ -49,5 +49,4 @@ Rule: take the idea from Steal the Brainrot (STB), never its names, numbers or l
 
 ## My flags (straight answers)
 - 1 is blocked until I find why the character has no inventory. If the setting doesn't exist, I'll tell you before falling back to a HypeHUD bar.
-- 2: Fortnite can't truly pause a live game. We can freeze your movement while a screen is open, which feels the same.
 - 7-11 change the economy together: odds, prices and income need one balance pass, not one at a time.
