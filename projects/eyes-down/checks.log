@@ -105,3 +105,6 @@
 2026-12-20 09:30:15 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
 2026-12-20 09:30:33 shot_mix PASS projects/eyes-down/shots.md | W21 F36 M20 C8 I14, 0 closer
 2026-12-20 09:30:48 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (31 warned), 0 faults
+2026-12-20 09:34:52 look_check FAIL out/eyes-down/v2_board3 --day | blown 0.00%
+2026-12-20 09:37:22 look_check PASS out/eyes-down/v2_board4 --day | blown 0.00%
+2026-12-20 09:42:51 look_check PASS out/eyes-down/v2_board5 --day | blown 0.00%

@@ -7,10 +7,10 @@
   "summary": "4 targets failed"
  },
  "look_check": {
-  "result": "FAIL",
-  "unix": 1797775650.6490014,
-  "at": "2026-12-20 09:07:30",
-  "target": "out/eyes-down/v2_board2 --day",
+  "result": "PASS",
+  "unix": 1797777771.4106338,
+  "at": "2026-12-20 09:42:51",
+  "target": "out/eyes-down/v2_board5 --day",
   "summary": "blown 0.00%"
  },
  "overlap_check": {

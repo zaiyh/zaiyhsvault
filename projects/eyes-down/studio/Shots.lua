@@ -631,11 +631,13 @@ local AFTER = {}   -- run after the rigs are solved: held props go on the solved
 local function after(f) AFTER[#AFTER + 1] = f end
 
 -- faces: a missing key puts the drawn face back (the head's face() left the last emotion on)
+local FACEWAIT = {}   -- face meshes whose texture changed this frame: the driver waits for them to load (grey heads in stills)
 local function face(r, who, emo)
   local a = r:FindFirstChild(FACEACC[who] or ""); local h = a and a:FindFirstChild("Handle")
   if not (h and h:IsA("MeshPart")) then return end
   local base = h:GetAttribute("Tex0"); if not base then base = h.TextureID; h:SetAttribute("Tex0", base) end
-  h.TextureID = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")] or base
+  local id = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")] or base
+  if h.TextureID ~= id then h.TextureID = id; FACEWAIT[#FACEWAIT + 1] = h end
 end
 local function mouth(key, t) local ph = hash(key) * 7; if math.sin((t + ph) * 2.6) < -0.75 then return 0 end; return ({ 0, 1, 2, 1 })[math.floor((t + ph) * 9) % 4 + 1] end
 local function talk(r, who, emo, t) face(r, who, (emo and emo .. "_" or "") .. "talk_" .. mouth(r.Name, t)) end
@@ -1740,7 +1742,9 @@ function M.frame(i)
   Moods.apply(s.mood)
   -- OSCam solves a shot on the pose it first sees: always its first frame (a resumed or --frames render too)
   if not s.warm then s.warm = true; if t > 0 then run(s, 0, 0, s.t0) end end
+  table.clear(FACEWAIT)
   local cf, vf = run(s, t, u, T)
+  if #FACEWAIT > 0 then game:GetService("ContentProvider"):PreloadAsync(FACEWAIT); task.wait(0.15) end
   local sun = workspace:FindFirstChild("EDSun")   -- the skybox sun rides the lens: plain face, grin hidden until s83
   if sun then local g = sun.Anchor.SunGui; sun.Anchor.Position = cf.Position + (SUNOVR or SUNDIR) * SUNDIST; g.Grin.ImageTransparency = 1 - GRIN; g.Plain.ImageTransparency = GRIN; g.Grin.Size = UDim2.fromScale(0.3333 * GRINW, 0.3333); g.Size = UDim2.fromScale(SUNSIZE, SUNSIZE)
     for _, im in g:GetChildren() do if im:IsA("ImageLabel") then im.Rotation = SUNROT end end end   -- the recorder rolls the camera 90: billboards turn with it
