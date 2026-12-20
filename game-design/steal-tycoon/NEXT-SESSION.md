@@ -279,3 +279,7 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
    render every monster x 13 looks (normal + 12 mutation materials) in UEFN, 128 px, imported as COMPRESSED textures
    (not HypeHUD's uncompressed UI import); Collection portraits become texture fields set from Verse per page; then delete the Tint* groups.
    38 monsters x 13 = 494 pictures; the book needs 2 sub-pages per variant (24 + 14) once the new monsters are in.
+6. Trait pages too (zaiyh 2026-12-20: real pictures, option B): 9 trait pages, each monster rendered WITH that trait's effect
+   (crown, sparkles, bubbles, ghost wisps, sparks, flames, stars, Giant = scaled, Demon = red aura + red eyes). 38 x 9 = 342 more.
+   Book total: 13 mutation looks + 9 traits = 22 looks x 38 monsters = 836 pictures (128 px, compressed: ~13 MB).
+   Needs the trait effects built first (they are also what players see on belt monsters).
