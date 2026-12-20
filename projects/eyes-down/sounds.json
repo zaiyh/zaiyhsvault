@@ -1,0 +1,349 @@
+[
+{
+"type": "room_tone",
+"t": 0,
+"gain": -32,
+"dur": 10.07
+},
+{
+"type": "pop_soft",
+"t": 0.35,
+"gain": -14
+},
+{
+"type": "pop_c",
+"t": 3.8,
+"gain": -16
+},
+{
+"type": "door_creak",
+"t": 4.95,
+"gain": -18
+},
+{
+"type": "school_hall",
+"t": 10.07,
+"gain": -36,
+"dur": 13.23
+},
+{
+"type": "click",
+"t": 11.6,
+"gain": -14
+},
+{
+"type": "marker_write",
+"t": 12.9,
+"gain": -14
+},
+{
+"type": "clock_tick",
+"t": 16.0,
+"gain": -10
+},
+{
+"type": "splash",
+"t": 17.25,
+"gain": -16
+},
+{
+"type": "whoosh_quick",
+"t": 18.1,
+"gain": -18
+},
+{
+"type": "pop_c",
+"t": 19.2,
+"gain": -14
+},
+{
+"type": "classroom_chatter",
+"t": 23.3,
+"gain": -32,
+"dur": 6.87
+},
+{
+"type": "splat",
+"t": 24.5,
+"gain": -18
+},
+{
+"type": "pop_soft",
+"t": 25.9,
+"gain": -16
+},
+{
+"type": "metal_clatter",
+"t": 26.5,
+"gain": -20
+},
+{
+"type": "kids_laugh",
+"t": 28.7,
+"gain": -22
+},
+{
+"type": "hit",
+"t": 29.0,
+"gain": -14
+},
+{
+"type": "room_tone",
+"t": 30.17,
+"gain": -32,
+"dur": 3.16
+},
+{
+"type": "school_hall",
+"t": 33.33,
+"gain": -36,
+"dur": 13.07
+},
+{
+"type": "whoosh_quick",
+"t": 34.9,
+"gain": -16
+},
+{
+"type": "click",
+"t": 35.05,
+"gain": -14
+},
+{
+"type": "whoosh_air",
+"t": 36.8,
+"gain": -16
+},
+{
+"type": "whoosh_quick",
+"t": 41.3,
+"gain": -18
+},
+{
+"type": "splash",
+"t": 42.8,
+"gain": -14
+},
+{
+"type": "classroom_chatter",
+"t": 46.4,
+"gain": -38,
+"dur": 10.37
+},
+{
+"type": "whoosh_quick",
+"t": 46.5,
+"gain": -16
+},
+{
+"type": "whoosh_quick",
+"t": 53.3,
+"gain": -18
+},
+{
+"type": "heartbeat",
+"t": 55.75,
+"gain": -10
+},
+{
+"type": "school_hall",
+"t": 56.77,
+"gain": -36,
+"dur": 13.3
+},
+{
+"type": "whoosh_short",
+"t": 56.8,
+"gain": -18
+},
+{
+"type": "thud_pile",
+"t": 60.0,
+"gain": -18
+},
+{
+"type": "metal_clatter",
+"t": 60.15,
+"gain": -18
+},
+{
+"type": "clock_tick",
+"t": 64.6,
+"gain": -8
+},
+{
+"type": "camera_shutter",
+"t": 65.13,
+"gain": -14
+},
+{
+"type": "camera_shutter",
+"t": 65.6,
+"gain": -14
+},
+{
+"type": "heartbeat",
+"t": 66.5,
+"gain": -10
+},
+{
+"type": "room_tone",
+"t": 70.07,
+"gain": -32,
+"dur": 4.46
+},
+{
+"type": "heartbeat",
+"t": 73.7,
+"gain": -12
+},
+{
+"type": "wind_soft",
+"t": 74.53,
+"gain": -30,
+"dur": 11.27
+},
+{
+"type": "heartbeat",
+"t": 83.2,
+"gain": -10
+},
+{
+"type": "hiss",
+"t": 84.3,
+"gain": -18
+},
+{
+"type": "room_tone",
+"t": 85.8,
+"gain": -32,
+"dur": 41.4
+},
+{
+"type": "door_creak",
+"t": 85.85,
+"gain": -18
+},
+{
+"type": "pop_soft",
+"t": 92.95,
+"gain": -14
+},
+{
+"type": "pop_c",
+"t": 94.6,
+"gain": -16
+},
+{
+"type": "wind_gust",
+"t": 98.0,
+"gain": -16
+},
+{
+"type": "heartbeat",
+"t": 100.8,
+"gain": -10
+},
+{
+"type": "electric_crackle",
+"t": 102.65,
+"gain": -22,
+"dur": 1.4
+},
+{
+"type": "heartbeat",
+"t": 104.2,
+"gain": -8
+},
+{
+"type": "hit",
+"t": 105.23,
+"gain": -10
+},
+{
+"type": "heartbeat",
+"t": 105.9,
+"gain": -8
+},
+{
+"type": "wind_soft",
+"t": 107.8,
+"gain": -28,
+"dur": 19.4
+},
+{
+"type": "crystal_crack",
+"t": 107.85,
+"gain": -8
+},
+{
+"type": "crystal_crack",
+"t": 108.7,
+"gain": -10
+},
+{
+"type": "crystal_crack",
+"t": 110.25,
+"gain": -6
+},
+{
+"type": "boom_deep",
+"t": 110.3,
+"gain": -10
+},
+{
+"type": "wind_gust",
+"t": 112.1,
+"gain": -12
+},
+{
+"type": "crystal_crack",
+"t": 113.6,
+"gain": -4
+},
+{
+"type": "thud_pile",
+"t": 113.65,
+"gain": -12
+},
+{
+"type": "crunch",
+"t": 115.0,
+"gain": -8
+},
+{
+"type": "boom_deep",
+"t": 115.0,
+"gain": -12
+},
+{
+"type": "wood_collapse",
+"t": 115.9,
+"gain": -12
+},
+{
+"type": "crowd_gasp",
+"t": 117.3,
+"gain": -14
+},
+{
+"type": "crowd_gasp",
+"t": 117.55,
+"gain": -16
+},
+{
+"type": "pop_soft",
+"t": 121.5,
+"gain": -14
+},
+{
+"type": "heartbeat",
+"t": 123.5,
+"gain": -6
+},
+{
+"type": "boom_deep",
+"t": 124.7,
+"gain": -8
+}
+]
