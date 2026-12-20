@@ -16,7 +16,13 @@ os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 bpy.ops.import_scene.fbx(filepath=RAW)
-hi = [o for o in bpy.data.objects if o.type == 'MESH'][0]
+meshes = [o for o in bpy.data.objects if o.type == 'MESH']
+hi = meshes[0]
+if len(meshes) > 1:  # e.g. Clonekin came out as two bodies: join them, or only the first was kept
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in meshes: o.select_set(True)
+    bpy.context.view_layer.objects.active = hi
+    bpy.ops.object.join()
 hi.name = 'high'
 # bake the FBX import's parent/axis transform into the mesh first (API FBX is Y-up; the rotation below would discard it)
 bpy.context.view_layer.objects.active = hi

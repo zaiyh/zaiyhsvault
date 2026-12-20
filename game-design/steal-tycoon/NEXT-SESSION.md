@@ -293,3 +293,9 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
   below). Ours for now: Labs tab of the Lab Store, press an owned look to use it (LabLooks / UseLook).
   Idea for later (ask zaiyh): a Lab Looks screen like that, with Toxic + future collection labs.
 - theme_base_130: a themed base in use (whole base re-dressed, not just a colour).
+
+## Two odd monsters (2026-12-20, for the import step)
+- **Plasmaray** (flat manta, floats): convert with rig kind `bat` (the wing split flaps its fins, bob = float).
+  Spawn it 80 cm above the belt/shelf; no walk anim, it glides (use the idle for walking too).
+- **Clonekin** (Meshy gave two bodies): meshy_to_game.py now joins every mesh in the FBX before baking, so both
+  heads stay. Rig kind `slime` (squish) until a real walk is made; check the front render has both heads.
