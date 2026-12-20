@@ -946,8 +946,18 @@ local function nateDesk(T, o)
 end
 -- a hand-placed move (dense rooms, where the solver lands behind desks and heads): lens p -> aim l in set coords (base B),
 -- pushed o.push of the way in, panned o.pan studs sideways, Old Souls handheld; logged like OSCam so the checks see it
+-- shot_mix 2026-12-20: these hand cameras framed closer than the paper size; k = measured / target height share.
+-- Up to 1.4x comes from the lens, the rest from pulling the camera back along its line (keeps the lens tight like Old Souls).
+local WIDEN = { s10 = 1.95, s17 = 1.31, s18 = 1.52, s19 = 2.35, s20 = 1.62, s31 = 3.0, s37 = 1.88, s47 = 1.38, s49 = 2.96, s49b = 1.27,
+  s55 = 1.16, s59 = 1.51, s62 = 1.58, s64 = 2.39, s69 = 1.6, s70 = 1.57, s77 = 1.48, s86 = 2.19 }
+local LCAP = { s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51 }   -- pulling back put these lenses in a wall / a kid: more lens instead
 local function fix(key, B, p, l, o, u, d, T)
   o = o or {}; local P0, L0 = B + V(unpack(p)), B + V(unpack(l))
+  local k = WIDEN[key]
+  if k then
+    local kf = math.min(k, LCAP[key] or 1.4); o = table.clone(o)
+    o.fov = math.deg(2 * math.atan(math.tan(math.rad(o.fov or 40) / 2) * kf)); P0 = L0 + (P0 - L0) * (k / kf)
+  end
   local right = (L0 - P0):Cross(Vector3.yAxis).Unit * (o.pan or 0.3) * 0.5
   local mv = { p0 = P0, p1 = P0:Lerp(L0, o.push or 0.12), l0 = L0 - right, l1 = L0 + right - V(0, o.tilt or 0, 0), fov = o.fov or 40 }
   OSCam.LOG[key] = "fixed"
@@ -1038,7 +1048,7 @@ end)
 -- s17 hits the same kid: the plane bonks the back of S5's head; he does not even turn
 sh("s17", "plane hits", "class", function(t, u, d, T)
   clockAt(14, 4 + T - CUTS[IDX.s15]); local ks = classKids(T, { S5 = true })
-  local p = seatOf("S5"); local r = actor("S5", "CS5"); sit(r, p.X, p.Y, p.Z, p.X, -40, T)
+  local p = seatOf("S5"); local r = actor("S5", "CS5"); sit(r, p.X, p.Y, p.Z - 0.35, p.X, -40, T)   -- -0.35: his shins sat in the basket
   local f = plane(T)
   local bonk = (f >= 1) and math.max(0, 1 - (T - (CUTS[IDX.s16] + 1.5)) / 0.25) or 0
   pose(r, { RA = { 38 + 4 * math.sin(T * 7), -8 }, LA = { 30, 6 }, BF = 14 + 8 * bonk, HU = -22 - 10 * bonk })
@@ -1180,7 +1190,7 @@ end)
 sh("s49", "desks slide", "class", function(t, u, d, T)
   local e = eliDesk(T, { emo = "sad2" }); pose(e, { RA = { 30, -6 }, BF = 8, HU = -12 })
   local kk = slide(ease(u / 0.7)); local ks = classKids(T, { S4 = true, S9 = true })
-  return fix("s49", CO, { -5.2, 2.5, 5.2 }, { -15, 2.3, 5.6 }, { fov = 44, push = 0.08 }, u, d, T)
+  return fix("s49", CO, { -6.4, 2.5, 5.4 }, { -15, 2.3, 5.6 }, { fov = 44, push = 0.08 }, u, d, T)
 end)
 sh("s49b", "last foot", "class", function(t, u, d, T)
   local e = eliDesk(T, { emo = "sad2" }); pose(e, { RA = { 30, -6 }, BF = 8, HU = -16 })
@@ -1307,7 +1317,7 @@ end)
 sh("s23", "Nate sits", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); pose(e, { RA = { 30, -4 }, BF = 8, HU = -10 })
   local ns = workspace.SetCafeteria:GetAttribute("NateSeat")
-  local n = actor("Nate"); put(n, ns.X, 4, ns.Z, ns.X, -40); Act.play(n, "sitDown", t, { seat = ns.Y, back = 0 })
+  local n = actor("Nate"); put(n, ns.X, 4, ns.Z + 0.5, ns.X, -40); Act.play(n, "sitDown", t, { seat = ns.Y, back = 0 })
   face(n, "Nate", "happy"); fill(n)
   return fix("s23", FA, { 5.5, 4.9, 16.5 }, { -13, 4.0, 16.5 }, { fov = 40, push = 0.12 }, u, d, T)
 end)
@@ -1316,7 +1326,7 @@ sh("s24", "cow joke", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); local n = cafNate(T)
   pose(n, { RA = { 78 + 10 * math.sin(T * 3), 26 }, LA = { 78 + 10 * math.sin(T * 3 + 1), 26 }, BF = 14, HU = 6, HT = 8 * math.sin(T * 1.5) })
   talk(n, "Nate", "happy", T)
-  return fix("s24", FA, { -9.2, 4.6, 12.4 }, { -13, 4.3, 18.9 }, { fov = 36, push = 0.18 }, u, d, T)
+  return fix("s24", FA, { -9.4, 4.6, 13.0 }, { -13, 4.3, 18.9 }, { fov = 36, push = 0.18 }, u, d, T)
 end)
 -- s25 and laughs before the punchline: over Eli's shoulder, Nate cracks up and slaps the table; Eli does not laugh
 sh("s25", "Nate laughs", "cafeteria", function(t, u, d, T)
@@ -1342,7 +1352,7 @@ end)
 sh("s40", "floor", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); local n = cafNate(T)
   pose(n, { RA = { 30, 4 }, LA = { 30, 4 }, BF = 10, HU = -30 * ease(u / 0.4) }); face(n, "Nate", "worried2")
-  return fix("s40", FA, { -9.2, 4.6, 12.4 }, { -13, 4.2, 18.9 }, { fov = 36, push = 0.14 }, u, d, T)
+  return fix("s40", FA, { -9.4, 4.6, 13.0 }, { -13, 4.2, 18.9 }, { fov = 36, push = 0.14 }, u, d, T)
 end)
 sh("s41", "please", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); local n = cafNate(T)
@@ -1463,7 +1473,7 @@ sh("s66", "do it right", "behindgym", function(t, u, d, T)
 end)
 sh("s67", "the kid", "behindgym", function(t, u, d, T)
   local e = gymEli(T); pose(e, { BF = 8 * ease(u), HU = 2 }); talk(e, "Eli", "worried", T); local n = gymNate(T, { shake = 0.6 })
-  return fix("s67", G, { 190.0, 5.0, 92.4 }, { 195, 4.3, 91 }, { fov = 36, push = 0.14 }, u, d, T)
+  return fix("s67", G, { 191.0, 5.3, 88.7 }, { 195, 4.3, 91 }, { fov = 36, push = 0.14 }, u, d, T)
 end)
 sh("s68", "he looked up", "behindgym", function(t, u, d, T)
   local e = gymEli(T); local n = gymNate(T, { shake = 1, emo = "sad2", hu = -6 }); talk(n, "Nate", "sad", T)
@@ -1485,6 +1495,7 @@ end)
 ---------------------------------------------------------------- PORCH, next morning (s71-s75): the same morning, Mom is scared now
 sh("s71", "next morning", "street", function(t, u, d, T)
   local e, m, nb = porch(T, { step = u / 0.45 })
+  put(m, O.X + MOM.x - 0.5, 4, MOM.z - 0.1, O.X + ELIP.x, ELIP.z)   -- half a step back: his walking legs crossed hers
   local k = ease((u - 0.45) / 0.3)
   pose(m, { RA = { 20 + 56 * k, -14 * k }, LA = { 20 + 56 * k, -14 * k }, BF = 14 * k, HU = -10 * k })
   face(m, "Mom", "sad2"); face(e, "Eli", "worried2")
@@ -1575,7 +1586,7 @@ end
 sh("s77", "let it roll", "street", function(t, u, d, T)
   local ws = walkers(T); local m = manAt(T); local e = actor("Eli"); put(e, O.X - 10.4, 4, 14.4, O.X - 10.4, 0); clip(e, "breathing_idle", T); face(e, "Eli", "worried2")
   rollingOrange(T)
-  return fix("s77", V(O.X, 0, 0), { -8.4, 0.9, 8.2 }, { -10.6, 1.4, 14.0 }, { fov = 44, push = 0.1, free = true }, u, d, T)
+  return fix("s77", V(O.X, 0, 0), { -8.4, 1.5, 8.2 }, { -10.6, 1.3, 14.0 }, { fov = 44, push = 0.1, free = true }, u, d, T)
 end)
 sh("s78", "stops in the road", "street", function(t, u, d, T)
   local ws = walkers(T); rollingOrange(T); local k = ease(u / 0.75)
@@ -1623,7 +1634,7 @@ sh("s89", "pieces of sky", "street", function(t, u, d, T)
 end)
 sh("s90", "like glass", "street", function(t, u, d, T)
   GRIN = 1; local ws = frozen(0); local m = manAt(T); local duck = ease((u - 0.3) / 0.25)
-  pose(m, { BF = 45 * duck, DY = -1.0 * duck, RA = { 150 * duck, 20 }, LA = { 150 * duck, 20 }, HU = 10 }); face(m, "OrangeMan")
+  pose(m, { BF = 45 * duck, DY = -0.3 * duck, RA = { 150 * duck, 20 }, LA = { 150 * duck, 20 }, HU = 10 }); face(m, "OrangeMan")
   cracks(1, 1); shards(T)
   local sp = P.EDShards.Shard; local land = V(O.X - 14.6, ground(O.X - 14.6, 13.2, 6) + 0.1, 13.2)   -- one shard smashes beside him
   local fz = clamp((u - 0.15) / 0.2); sp.CFrame = CFrame.new(land + V(0, 16 * (1 - fz) ^ 2, 0)) * CFrame.Angles(fz * 4, 0, fz * 2)
