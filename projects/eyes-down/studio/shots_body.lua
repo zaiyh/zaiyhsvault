@@ -13,6 +13,11 @@ local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Nam
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
 local function park(m) m:PivotTo(CFrame.new(0, -900, 0)) end
+local SUNSIZE = 63   -- billboard studs; s57 pulls the sun inside the window (Glass hides billboards behind it)
+local GRIN, GRINW, SUNDIST = 0, 1, 300   -- the sun: grin shown 0..1, grin width x, distance from the lens (closer = bigger)
+local SUNOVR   -- a shot may put the skybox sun where its lens can see it (s57 the class window, s59 above the guard)
+local MOVED = {}   -- set models a shot moves: put back every frame
+local function movePiv(m, cf) if not m:GetAttribute("Home") then m:SetAttribute("Home", m:GetPivot()) end; MOVED[m] = true; m:PivotTo(cf(m:GetAttribute("Home"))) end
 local AFTER = {}   -- run after the rigs are solved: held props go on the solved hands
 local function after(f) AFTER[#AFTER + 1] = f end
 
@@ -34,10 +39,10 @@ local function mk(parent, name, size, color, mat, shape)
   p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CastShadow = false; p.TopSurface = Enum.SurfaceType.Smooth; p.Parent = parent
   return p
 end
-local ED_V = 6
+local ED_V = 9
 local function ensureProps()
   if P:GetAttribute("ED_V") == ED_V then return end
-  for _, n in { "EDOrange", "EDSprinkler", "EDTuesday", "EDPlane", "EDCoffee", "EDTrayHeld", "EDTongs", "EDFill", "EDTally", "EDStream" } do local x = P:FindFirstChild(n); if x then x:Destroy() end end
+  for _, n in { "EDOrange", "EDSprinkler", "EDTuesday", "EDPlane", "EDCoffee", "EDTrayHeld", "EDTongs", "EDFill", "EDTally", "EDStream", "EDBand", "EDCracks", "EDShards", "EDSplit" } do local x = P:FindFirstChild(n); if x then x:Destroy() end end
   local o = mk(P, "EDOrange", V(0.62, 0.62, 0.62), Color3.fromRGB(240, 132, 30), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
   o.CastShadow = true
   -- the sprinkler: a green base, a brass head, and 28 droplets the frame places along the sweeping arc
@@ -69,6 +74,45 @@ local function ensureProps()
   local tl = Instance.new("TextLabel"); tl.Name = "L"; tl.BackgroundTransparency = 1; tl.Size = UDim2.fromScale(0.92, 0.9); tl.Position = UDim2.fromScale(0.04, 0.05)
   tl.RichText = true; tl.TextWrapped = true; tl.TextScaled = true; tl.Font = Enum.Font.PermanentMarker; tl.TextColor3 = Color3.fromRGB(40, 40, 46); tl.Parent = tg
   mk(P, "EDStream", V(0.08, 1, 0.08), Color3.fromRGB(92, 56, 30), Enum.Material.Glass).Transparency = 0.1
+  local bd = mk(P, "EDBand", V(2.6, 0.02, 0.9), Color3.fromRGB(255, 236, 170), Enum.Material.Neon); bd.Transparency = 0.72   -- the window's sun band on Eli's desk
+  -- the ending: sky cracks (white jagged lines in a plane facing the street), glass shards, the road splitting
+  local rng = Random.new(42)
+  local ck = Instance.new("Model"); ck.Name = "EDCracks"
+  for c = 1, 2 do
+    local pos, ang = Vector2.new(c == 1 and 26 or -18, c == 1 and 6 or -10), c == 1 and 0.15 or 3.0
+    local n = 26
+    for i = 1, n do
+      local len = rng:NextNumber(7, 14); ang += rng:NextNumber(-0.7, 0.7)
+      local nxt = pos + Vector2.new(math.cos(ang), math.sin(ang)) * len
+      local sg = mk(ck, "C" .. c, V(0.9 - 0.5 * i / n, 0.9 - 0.5 * i / n, len), Color3.fromRGB(255, 255, 255), Enum.Material.Neon)
+      sg:SetAttribute("a", pos); sg:SetAttribute("b", nxt); sg:SetAttribute("k", i / n)
+      if i % 7 == 3 then   -- a side branch
+        local bang = ang + (rng:NextNumber() > 0.5 and 1 or -1) * rng:NextNumber(0.7, 1.2); local bp = pos
+        for j = 1, 4 do
+          local bl = rng:NextNumber(5, 9); local bn = bp + Vector2.new(math.cos(bang), math.sin(bang)) * bl; bang += rng:NextNumber(-0.5, 0.5)
+          local b = mk(ck, "C" .. c, V(0.5, 0.5, bl), Color3.fromRGB(255, 255, 255), Enum.Material.Neon)
+          b:SetAttribute("a", bp); b:SetAttribute("b", bn); b:SetAttribute("k", (i + j) / n); bp = bn
+        end
+      end
+      pos = nxt
+    end
+  end
+  ck.WorldPivot = CFrame.new(); ck.Parent = P
+  local sh3 = Instance.new("Model"); sh3.Name = "EDShards"
+  for i = 1, 44 do
+    local w = mk(sh3, "Shard", V(rng:NextNumber(0.6, 1.6), 0.12, rng:NextNumber(0.9, 2.2)), Color3.fromRGB(150, 205, 255), Enum.Material.Glass)
+    w.Transparency = 0.2; local m2 = Instance.new("SpecialMesh"); m2.MeshType = Enum.MeshType.Wedge; m2.Parent = w
+    w:SetAttribute("x", rng:NextNumber(-34, 30)); w:SetAttribute("z", rng:NextNumber(-12, 16)); w:SetAttribute("y", rng:NextNumber(60, 110)); w:SetAttribute("t", rng:NextNumber(0, 1.6)); w:SetAttribute("r", rng:NextNumber(0, 6))
+  end
+  sh3.WorldPivot = CFrame.new(); sh3.Parent = P
+  local sp2 = Instance.new("Model"); sp2.Name = "EDSplit"
+  local zz = 0.0
+  for i = 1, 40 do
+    local x0 = -8 - (i - 1) * 2.2; local z1 = zz + rng:NextNumber(-0.9, 0.9)
+    local sg = mk(sp2, "Gap", V(1.4 * (1 - i / 55), 0.06, 2.4), Color3.fromRGB(8, 7, 6), Enum.Material.Slate)
+    sg:SetAttribute("a", Vector2.new(x0, zz)); sg:SetAttribute("b", Vector2.new(x0 - 2.2, z1)); sg:SetAttribute("k", i / 40); zz = z1
+  end
+  sp2.WorldPivot = CFrame.new(); sp2.Parent = P
   P:SetAttribute("ED_V", ED_V)
 end
 
@@ -299,15 +343,16 @@ local function fix(key, B, p, l, o, u, d, T)
   local right = (L0 - P0):Cross(Vector3.yAxis).Unit * (o.pan or 0.3) * 0.5
   local mv = { p0 = P0, p1 = P0:Lerp(L0, o.push or 0.12), l0 = L0 - right, l1 = L0 + right - V(0, o.tilt or 0, 0), fov = o.fov or 40 }
   OSCam.LOG[key] = "fixed"
-  return OSCam.handheld(OSCam.at(mv, u), T, o.hand or 0.3), mv.fov, (L0 - P0).Magnitude
+  local cf = o.free and CFrame.lookAt(mv.p0:Lerp(mv.p1, OSCam.ease(u)), mv.l0:Lerp(mv.l1, OSCam.ease(u))) or OSCam.at(mv, u)   -- o.free: a look-up shot past the level-camera pitch limit
+  return OSCam.handheld(cf, T, o.hand or 0.3), mv.fov, (L0 - P0).Magnitude
 end
 local function kemp(T, x, z, tx, tz) local k = actor("Kemp"); put(k, CO.X + x, 4, z, CO.X + tx, tz); clip(k, "breathing_idle", T); return k end
 local function avoidAll(...) local l = {}; for _, x in { ... } do if typeof(x) == "table" then for _, r in x do l[#l + 1] = r end else l[#l + 1] = x end end; return l end
-local function clockAt(minute, second)   -- the wall clock's hands (set parts, posed every class frame)
+local function clockAt(minute, second, hour)   -- the wall clock's hands (set parts, posed every class frame)
   local c = CFrame.new(CO + V(0, 12.4, -17.62)); local hs = {}
   for _, h in workspace.SetClassUS.Front:GetChildren() do if h.Name == "Hand" then hs[#hs + 1] = h end end
   table.sort(hs, function(a, b) return a.Size.X > b.Size.X end)   -- hour (widest), minute, second
-  local ang = { -(9 * 30 + minute * 0.5), -(minute * 6), -(second * 6) }
+  local ang = { -((hour or 9) * 30 + minute * 0.5), -(minute * 6), -(second * 6) }
   for k, h in hs do h.CFrame = c * CFrame.Angles(0, 0, rad(ang[k])) * CFrame.new(0, h.Size.Y / 2 - 0.06, 0.02 * k) end
 end
 
@@ -492,6 +537,77 @@ sh("s37", "they knew", "class", function(t, u, d, T)
   local ks = classKids(T, nil, CO + V(-14.2, 4.5, -10.1), 1); local n = nateDesk(T)
   local k = kempDesk(T); pose(k, { RA = { 18, 6 }, HU = -4 })
   return fix("s37", CO, { 15.5, 5.4, 14.0 }, { -12, 4.0, -11 }, { fov = 44, push = 0.06, pan = 0.6 }, u, d, T)
+end)
+
+-- the weird days (s47-s57): the class avoids Eli; the window's sun band never moves on his desk
+local function band() local b = P.EDBand; used[b] = true; b.CFrame = CFrame.new(CO + V(-15.4, 3.245, 4.2)) * CFrame.Angles(0, rad(-28), 0) end
+local AWAY = { D2_1 = V(0, 0, -2.6), D4_1 = V(0, 0, 2.6), D4_2 = V(2.4, 0, 1.6) }
+local function slide(k)   -- the desks round Eli scrape away (k 0..1), their kids with them
+  for n, dv in AWAY do movePiv(workspace.SetClassUS.Desks[n], function(h) return h + dv * k end) end
+  local list = {}
+  for _, w in { { "S4", "CS4", -14.5, 0.45, "D2_1" }, { "S2", "CG", -14.5, 11.45, "D4_1" }, { "S9", "CS9", -9.5, 11.45, "D4_2" } } do
+    local o = AWAY[w[5]] * k; local r = actor(w[1], w[2]); local x, z = CO.X + w[3] + o.X, w[4] + o.Z
+    sit(r, x, 1.9, z, x, -40, k * 3); pose(r, { RA = { 34, -8 }, LA = { 28, 6 }, BF = 16, HU = -26 }); list[#list + 1] = r
+  end
+  return list
+end
+local AWAYPT = CO + V(30, 4, 20)   -- the kids look away from Eli: the back-right corner
+sh("s47", "walks in", "class", function(t, u, d, T)
+  local x = 25.2 - 2.8 * t
+  local e = actor("Eli"); put(e, CO.X + x, 4, -9.6, CO.X + x - 20, -8.6, { y = 0 }); clip(e, "walk_in_place", t); face(e, "Eli", "worried2")
+  local ks = classKids(T, nil, AWAYPT, ease((u - 0.15) / 0.6)); local n = nateDesk(T)
+  return fix("s47", CO, { 11.6, 5.0, 6.4 }, { 22, 4.2, -9.6 }, { fov = 44, push = 0.08, pan = 0.8 }, u, d, T)
+end)
+sh("s48", "teachers quiet", "class", function(t, u, d, T)
+  local x = 24.6 - 2.9 * t
+  local e = actor("Eli"); put(e, CO.X + x, 4, -9.7, CO.X + x - 20, -9.7, { y = 0 }); clip(e, "walk_in_place", t); face(e, "Eli", "worried2")
+  local stop = ease((u - 0.3) / 0.2)
+  local k = actor("Kemp"); put(k, CO.X + 19.6, 4, -12.6, CO.X + 19.6, 0, { y = 0 }); clip(k, stop < 0.5 and "talking_general" or "breathing_idle", T)
+  local a = actor("A4", "Teacher"); put(a, CO.X + 19.6, 4, -6.6, CO.X + 19.6, -20, { y = 0 }); clip(a, stop < 0.5 and "talking_general" or "breathing_idle", T + 1)
+  local look = math.deg(math.atan2(-(e.HumanoidRootPart.Position.X - (CO.X + 19.6)), 1)) * stop
+  pose(k, { HT = -50 * stop, HU = -4 }); pose(a, { HT = 50 * stop, HU = -4 })
+  face(k, "Kemp", stop > 0.5 and "shocked" or "happy_talk_1")
+  return fix("s48", CO, { 13.4, 4.8, -15.4 }, { 20.6, 4.4, -9.6 }, { fov = 40, push = 0.1, pan = 1.6 }, u, d, T)
+end)
+sh("s49", "desks slide", "class", function(t, u, d, T)
+  local e = eliDesk(T, { emo = "sad2" }); pose(e, { RA = { 30, -6 }, BF = 8, HU = -12 })
+  local kk = slide(ease(u / 0.7)); local ks = classKids(T, { S4 = true, S9 = true })
+  return fix("s49", CO, { -5.2, 2.5, 5.2 }, { -15, 2.3, 5.6 }, { fov = 44, push = 0.08 }, u, d, T)
+end)
+sh("s49b", "last foot", "class", function(t, u, d, T)
+  local e = eliDesk(T, { emo = "sad2" }); pose(e, { RA = { 30, -6 }, BF = 8, HU = -16 })
+  local kk = slide(0.8 + 0.2 * ease(u / 0.6)); local ks = classKids(T, { S4 = true, S9 = true })
+  return fix("s49b", CO, { -8.6, 4.8, 2.6 }, { -15.2, 4.0, 7.6 }, { fov = 42, push = 0.12 }, u, d, T)
+end)
+local function alone(T) local kk = slide(1); local ks = classKids(T, { S4 = true, S9 = true }); return kk, ks end
+sh("s50", "the shadow", "class", function(t, u, d, T)
+  local kk, ks = alone(T); band(); local e = eliDesk(T, { emo = "worried2" }); pose(e, { RA = { 34, -6 }, BF = 8, HU = -6 - 18 * ease((u - 0.3) / 0.4) })
+  return fix("s50", CO, { -12.2, 3.9, 1.4 }, { -15.5, 4.3, 6.4 }, { fov = 36, push = 0.15 }, u, d, T)
+end)
+sh("s51", "band on desk", "class", function(t, u, d, T)
+  band(); local e = eliDesk(T, { emo = "worried2" }); pose(e, { RA = { 66, -16 }, LA = { 30, 4 }, BF = 14, HU = -24 })
+  return fix("s51", CO, { -13.7, 4.1, 2.7 }, { -15.4, 3.3, 4.3 }, { fov = 40, push = 0.12, hand = 0.2 }, u, d, T)
+end)
+local function burst(T, hour, minute)   -- s52-s54: one frame, jump cuts, only the clock moves
+  band(); clockAt(minute, (T * 30) % 60, hour)
+  return fix("s52", CO, { -16.0, 3.75, 6.3 }, { 0, 12.3, -17.9 }, { fov = 24, push = 0.0, pan = 0.0, hand = 0.12, free = true }, 0, 1, T)
+end
+sh("s52", "morning", "class", function(t, u, d, T) local kk, ks = alone(T); return burst(T, 9, 14) end)
+sh("s53", "lunch", "class", function(t, u, d, T) return burst(T, 12, 5) end)
+sh("s54", "last bell", "class", function(t, u, d, T) return burst(T, 3, 0) end)
+sh("s55", "never moved", "class", function(t, u, d, T)
+  band(); slide(1); local e = eliDesk(T, { emo = "shocked2" }); pose(e, { RA = { 30, -4 }, LA = { 30, 4 }, BF = 10, HU = -20 })
+  return fix("s55", CO, { -13.2, 3.6, 2.4 }, { -15.5, 4.6, 6.4 }, { fov = 36, push = 0.12 }, u, d, T)
+end)
+sh("s56", "forty-two days", "class", function(t, u, d, T)
+  band(); tally(T, 42); local e = eliDesk(T, { emo = "shocked2" })
+  pose(e, { RA = { 58 + 3 * math.sin(u * 20), -14 + 16 * u }, LA = { 30, 4 }, BF = 16, HU = -26 })
+  return fix("s56", CO, { -13.9, 4.3, 2.9 }, { -15.3, 3.3, 4.3 }, { fov = 40, push = 0.14, hand = 0.2 }, u, d, T)
+end)
+sh("s57", "sun hasn't moved", "class", function(t, u, d, T)
+  band(); slide(1); local e = eliDesk(T, { emo = "shocked2" }); pose(e, { RA = { 30, -4 }, BF = 0, HU = 12, HT = 62 })
+  SUNOVR = (V(-22.5, 8.6, 2.6) - V(-12.6, 5.0, 9.4)).Unit; SUNDIST = 9.2; SUNSIZE = 1.9
+  return fix("s57", CO, { -12.6, 5.0, 9.4 }, { -22.5, 8.6, 2.6 }, { fov = 44, push = 0.1, free = true }, u, d, T)
 end)
 
 ---------------------------------------------------------------- CAFETERIA (SetCafeteria, 37000): s20-s25, s38-s46
@@ -679,6 +795,270 @@ sh("s27", "only I knew", "street", function(t, u, d, T)
   return OSCam.push("s27", { sub = e, size = "full", yaw = 30, push = 0.14, avoid = ws }, u, d, T)
 end)
 
+-- the town is scared (s58-s61)
+sh("s58", "nobody looked up", "street", function(t, u, d, T)
+  local ws = walkers(T); local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x, 30); clip(m, "breathing_idle", T); pose(m, { HU = -20, BF = 8 })
+  return OSCam.wide("s58", { center = V(O.X + 6, 0.5, 14), yaw = 200, dist = 34, lens = 3.4, fov = 42, aim = 3.6, push = 0.06, pan = 0.12, avoid = ws }, u, d, T)
+end)
+sh("s59", "guard", "street", function(t, u, d, T)
+  local z = 16 - 0.9 * ease(u)
+  local g = actor("Guard"); put(g, O.X + 101, 4, z, O.X + 101, -20); clip(g, u > 0.2 and "walk_in_place" or "breathing_idle", T); pose(g, { RA = { 150, 6 }, HU = -26 })
+  local lens = V(O.X + 100.2, 1.0, 9.2); SUNOVR = ((V(O.X + 101, 10.5, 16.6) - lens).Unit)
+  return fix("s59", V(O.X, 0, 0), { 100.2, 1.0, 9.2 }, { 101, 6.8, 16.2 }, { fov = 46, push = 0.06, free = true }, u, d, T)
+end)
+sh("s60", "Mom scared", "street", function(t, u, d, T)
+  local e, m, nb = porch(T); park(e); used[e] = nil
+  put(m, O.X + MOM.x + 1.2, 4, MOM.z - 1.6, O.X + MOM.x + 1.2, 0); clip(m, "breathing_idle", T + 1)
+  pose(m, { RA = { 50 + 4 * math.sin(T * 2), 6 }, LA = { 46, 6 }, BF = 12, HU = -24 }); face(m, "Mom", "sad2")
+  return OSCam.push("s60", { sub = m, size = "waist", yaw = 34, push = 0.14, avoid = { nb } }, u, d, T)
+end, "porch")
+sh("s61", "orange man scared", "street", function(t, u, d, T)
+  local ws = walkers(T); local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x - 2, 30); clip(m, "breathing_idle", T)
+  local fl = math.sin(clamp((u - 0.25) / 0.3) * math.pi)
+  pose(m, { RA = { 60 + 4 * math.sin(T * 40), 8 }, LA = { 60 + 4 * math.sin(T * 37), 8 }, BF = 8, HU = -18 + 44 * fl })
+  return OSCam.push("s61", { sub = m, size = "full", yaw = 10, push = 0.14, avoid = ws }, u, d, T)
+end)
+
+---------------------------------------------------------------- BEHIND THE GYM (SetSuburb pad x 190..212): s62-s70
+-- Nate's back to the gym wall by the back door (191.6, 90.2), Eli in front of him (195, 91)
+local G = V(O.X, 0, 0)
+local function gymNate(T, o)
+  o = o or {}
+  local n = actor("Nate"); put(n, O.X + 191.6, 4, 90.2, O.X + 195, 91); clip(n, "breathing_idle", T)
+  local sh2 = (o.shake or 0)
+  pose(n, { RA = { 10 + 4 * math.sin(T * 31) * sh2, -6 }, LA = { 10 + 4 * math.sin(T * 29) * sh2, -6 }, HU = (o.hu or -12) + 2 * math.sin(T * 27) * sh2, HT = 2 * math.sin(T * 23) * sh2 })
+  face(n, "Nate", o.emo or "worried2"); return n
+end
+local function gymEli(T, x, z) local e = actor("Eli"); put(e, O.X + (x or 195), 4, z or 91, O.X + 191.6, 90.2); clip(e, "breathing_idle", T); face(e, "Eli", "worried2"); return e end
+sh("s62", "behind the gym", "behindgym", function(t, u, d, T)
+  local n = gymNate(T, { hu = -20 }); pose(n, { RL = 18 * math.max(0, math.sin(T * 5)), HU = -20 })
+  return fix("s62", G, { 207, 5.2, 100 }, { 193, 4, 90 }, { fov = 42, push = 0.1, pan = 0.8 }, u, d, T)
+end)
+sh("s63", "walks up", "behindgym", function(t, u, d, T)
+  local k = ease(u / 0.75); local e = actor("Eli"); local x, z = 201 - 6 * k, 96 - 5 * k
+  put(e, O.X + x, 4, z, O.X + 191.6, 90.2); clip(e, k < 1 and "walk_in_place" or "breathing_idle", T); face(e, "Eli", "worried2")
+  local n = gymNate(T, { shake = 0.4 })
+  return fix("s63", G, { 198, 4.4, 84 }, { 193.3, 4.2, 91 }, { fov = 42, push = 0.1 }, u, d, T)
+end)
+sh("s64", "shaking", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); local n = gymNate(T, { shake = 1 }); pose(n, { RA = { 14 + 5 * math.sin(T * 31), -16 }, LA = { 14 + 5 * math.sin(T * 29), -16 } })
+  return fix("s64", G, { 195.6, 4.5, 88.4 }, { 191.6, 4.2, 90.2 }, { fov = 40, push = 0.12 }, u, d, T)
+end)
+sh("s65", "it likes this day", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); local n = gymNate(T, { shake = 0.8, hu = -18 }); talk(n, "Nate", "worried", T)
+  return fix("s65", G, { 197.2, 4.9, 89.9 }, { 191.6, 4.4, 90.2 }, { fov = 36, push = 0.14 }, u, d, T)
+end)
+sh("s66", "do it right", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); local dart = math.sin(clamp((u - 0.4) / 0.25) * math.pi)
+  local n = gymNate(T, { shake = 0.8, hu = -10 + 30 * dart }); talk(n, "Nate", "worried", T)
+  return fix("s66", G, { 194.4, 4.3, 89.0 }, { 191.6, 4.6, 90.2 }, { fov = 34, push = 0.1, hand = 0.2 }, u, d, T)
+end)
+sh("s67", "the kid", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); pose(e, { BF = 8 * ease(u), HU = 2 }); talk(e, "Eli", "worried", T); local n = gymNate(T, { shake = 0.6 })
+  return fix("s67", G, { 190.0, 5.0, 92.4 }, { 195, 4.3, 91 }, { fov = 36, push = 0.14 }, u, d, T)
+end)
+sh("s68", "he looked up", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); local n = gymNate(T, { shake = 1, emo = "sad2", hu = -6 }); talk(n, "Nate", "sad", T)
+  return fix("s68", G, { 195.2, 4.4, 88.6 }, { 191.6, 4.5, 90.2 }, { fov = 34, push = 0.1, hand = 0.2 }, u, d, T)
+end)
+sh("s69", "points up", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); pose(e, { HU = 30 * ease((u - 0.4) / 0.4) })
+  local n = gymNate(T, { shake = 0.5, emo = "sad2" }); local up = ease(u / 0.8)
+  pose(n, { RA = { 20 + 155 * up, 4 }, HU = -10 + 10 * up })
+  return fix("s69", G, { 197.4, 1.8, 88.0 }, { 192, 5.6, 90.4 }, { fov = 46, push = 0.08, free = true }, u, d, T)
+end)
+sh("s70", "hand back", "behindgym", function(t, u, d, T)
+  local e = gymEli(T); local fl = ease((u - 0.12) / 0.1); pose(e, { BF = -8 * fl, HU = 6 })
+  local n = gymNate(T, { shake = 1, emo = "shocked2" }); local back = ease(u / 0.15)
+  pose(n, { RA = { 175 - 105 * back, 4 - 40 * back }, LA = { 60 * back, -30 * back }, BF = 10 * back, HU = -14 })
+  return fix("s70", G, { 197.4, 4.6, 86.8 }, { 192.4, 4.4, 90.6 }, { fov = 40, push = 0.12 }, u, d, T)
+end)
+
+---------------------------------------------------------------- PORCH, next morning (s71-s75): the same morning, Mom is scared now
+sh("s71", "next morning", "street", function(t, u, d, T)
+  local e, m, nb = porch(T, { step = u / 0.45 })
+  local k = ease((u - 0.45) / 0.3)
+  pose(m, { RA = { 20 + 56 * k, -14 * k }, LA = { 20 + 56 * k, -14 * k }, BF = 14 * k, HU = -10 * k })
+  face(m, "Mom", "sad2"); face(e, "Eli", "worried2")
+  return OSCam.push("s71", { sub = m, size = "full", yaw = 38, dist = 11, aim = 4.45, push = 0.12, avoid = { e, nb }, fg = "Bush" }, u, d, T)
+end, "porch")
+local function shaky(m, T) pose(m, { RA = { 76 + 3 * math.sin(T * 33), -14 + 2 * math.sin(T * 29) }, LA = { 76 + 3 * math.sin(T * 31), -14 }, BF = 14, HU = -10 }) end
+sh("s72", "hands shook", "street", function(t, u, d, T)
+  local e, m, nb = porch(T); shaky(m, T); face(m, "Mom", "sad2"); face(e, "Eli", "sad2"); pose(e, { HU = -4 })
+  return OSCam.push("s72", { sub = e, size = "waist", yaw = -60, push = 0.12, avoid = { m, nb } }, u, d, T)
+end, "porch")
+sh("s73", "eyes red", "street", function(t, u, d, T)
+  local e, m, nb = porch(T); shaky(m, T); pose(m, { HU = -2 + 2 * math.sin(T * 2) }); face(m, "Mom", "sad2")
+  return OSCam.push("s73", { sub = m, size = "close", yaw = -25, push = 0.1, avoid = { e, nb } }, u, d, T)
+end, "porch")
+sh("s74", "longer than me", "street", function(t, u, d, T)
+  local e, m, nb = porch(T); pose(m, { RA = { 70 + 4 * math.sin(T * 2), -10 }, LA = { 70, -10 }, BF = 12, HU = -14 }); face(m, "Mom", "sad2"); face(e, "Eli", "sad2")
+  return OSCam.push("s74", { sub = e, size = "waist", yaw = -40, push = 0.12, avoid = { m, nb } }, u, d, T)
+end, "porch")
+sh("s75", "eyes down Eli", "street", function(t, u, d, T)
+  local e, m, nb = porch(T); local drop = ease((u - 0.6) / 0.3)
+  pose(m, { RA = { 70 - 50 * drop, -10 }, LA = { 70 - 50 * drop, -10 }, BF = 10, HU = -8 }); talk(m, "Mom", "sad", T); face(e, "Eli", "sad2")
+  return OSCam.push("s75", { sub = m, size = "waist", yaw = 28, push = 0.14, avoid = { e, nb } }, u, d, T)
+end, "porch")
+
+---------------------------------------------------------------- THE ENDING (SetSuburb street): s76-s98
+-- Eli lets the orange roll, walks into the road (ER), stops dead and looks up; the sun grins; the sky cracks and falls
+local ER = V(O.X - 8, 0, 0.6)
+local FREEZE = CUTS[IDX.s79]   -- the town stops mid-step when he looks up
+local function crackPlane() local f = SUNDIR; local r = f:Cross(Vector3.yAxis).Unit; local up = r:Cross(f).Unit; return ER + V(0, 8, 0) + f * 260, r, up end
+local function cracks(p1, p2)
+  local c0, r, up = crackPlane(); local m = P.EDCracks; used[m] = true; m:PivotTo(CFrame.new())
+  for _, sg in m:GetChildren() do
+    local pr = sg.Name == "C1" and p1 or p2; local k = sg:GetAttribute("k")
+    local a, b = sg:GetAttribute("a"), sg:GetAttribute("b")
+    if k <= pr then
+      local A, B = c0 + r * a.X + up * a.Y, c0 + r * b.X + up * b.Y
+      sg.CFrame = CFrame.lookAt((A + B) / 2, B); sg.Transparency = 0
+    else sg.CFrame = CFrame.new(0, -950, 0) end
+  end
+end
+local function shards(T)
+  local t0 = CUTS[IDX.s89]; local m = P.EDShards; used[m] = true; m:PivotTo(CFrame.new())
+  for _, w in m:GetChildren() do
+    local tt = T - t0 - w:GetAttribute("t"); local y = w:GetAttribute("y") - 30 * math.max(tt, 0) ^ 2 - 18 * math.max(tt, 0)
+    local x, z = ER.X + w:GetAttribute("x"), w:GetAttribute("z")
+    if tt < -0.8 or y < ground(x, z, 40) then w.CFrame = CFrame.new(0, -950, 0)
+    else w.CFrame = CFrame.new(x, math.max(y, 1), z) * CFrame.Angles(tt * 3 + w:GetAttribute("r"), tt * 2, tt * 4) end
+  end
+end
+local function split(k)
+  local m = P.EDSplit; used[m] = true; m:PivotTo(CFrame.new())
+  for _, sg in m:GetChildren() do
+    local a, b = sg:GetAttribute("a"), sg:GetAttribute("b")
+    if sg:GetAttribute("k") <= k then
+      local A, B = V(O.X + a.X, 0, a.Y), V(O.X + b.X, 0, b.Y); local g = ground(A.X, A.Z, 6) + 0.04
+      sg.CFrame = CFrame.lookAt(V((A.X + B.X) / 2, g, (A.Z + B.Z) / 2), V(B.X, g, B.Z)); sg.Size = V(sg.Size.X, 0.06, (B - A).Magnitude + 0.1)
+    else sg.CFrame = CFrame.new(0, -950, 0) end
+  end
+end
+local function frozen(up01)   -- the walkers stopped mid-step; up01 lifts their faces to the sky
+  local ws = walkers(FREEZE)
+  for i, r in ws do pose(r, { HU = -18 + 60 * clamp(up01 * 1.6 - i * 0.12) }) end
+  return ws
+end
+local function roadEli(T, hu, emo)
+  local e = actor("Eli"); put(e, ER.X, 4, ER.Z, ER.X + 20, ER.Z); clip(e, "breathing_idle", T)
+  pose(e, { HU = hu or 0, RA = { 4, 4 }, LA = { 4, 4 } }); face(e, "Eli", emo or "worried2"); return e
+end
+local function manAt(T) local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x - 2, 8); clip(m, "breathing_idle", T); return m end
+local function skyCam(key, fov, u, d, T, from, push)   -- straight at the sun from where Eli stands
+  local p = from or (ER + V(-0.6, 4.6, 0)); local a = p + SUNDIR * 60
+  return fix(key, V(0, 0, 0), { p.X, p.Y, p.Z }, { a.X, a.Y, a.Z }, { fov = fov, push = push or 0.0, free = true, hand = 0.15 }, u, d, T)
+end
+sh("s76", "orange drops", "street", function(t, u, d, T)
+  local ws = walkers(T); local m = manAt(T); local e = actor("Eli"); put(e, O.X - 10.4, 4, 14.4, O.X - 12.4, 16.3); clip(e, "breathing_idle", T); face(e, "Eli", "worried2")
+  pose(m, { RA = { 70 - 30 * ease((u - 0.3) / 0.3), 6 }, HU = -16 }); face(m, "OrangeMan")
+  local o = P.EDOrange; used[o] = true
+  after(function()
+    local h = palm(m, "R"); local f = clamp((u - 0.35) / 0.25); local g = ground(h.X, h.Z, 6) + 0.31
+    o.CFrame = CFrame.new(h.X + 0.6 * f, h.Y + (g - h.Y) * f * f, h.Z - 1.2 * f) * CFrame.Angles(u * 9, 0, 0)
+  end)
+  return OSCam.push("s76", { sub = m, size = "full", yaw = -40, push = 0.14, avoid = { e, table.unpack(ws) } }, u, d, T)
+end)
+local function rollingOrange(T)   -- off the curb, past his sneakers, into the road
+  local f = clamp((T - CUTS[IDX.s77]) / 3.2); local o = P.EDOrange; used[o] = true
+  local x, z = O.X - 11.4 + 2.2 * f, 13.6 - 11 * f; o.CFrame = CFrame.new(x, ground(x, z, 6) + 0.31, z) * CFrame.Angles(-T * 9, 0, 0)
+end
+sh("s77", "let it roll", "street", function(t, u, d, T)
+  local ws = walkers(T); local m = manAt(T); local e = actor("Eli"); put(e, O.X - 10.4, 4, 14.4, O.X - 10.4, 0); clip(e, "breathing_idle", T); face(e, "Eli", "worried2")
+  rollingOrange(T)
+  return fix("s77", V(O.X, 0, 0), { -8.4, 0.9, 8.2 }, { -10.6, 1.4, 14.0 }, { fov = 44, push = 0.1, free = true }, u, d, T)
+end)
+sh("s78", "stops in the road", "street", function(t, u, d, T)
+  local ws = walkers(T); rollingOrange(T); local k = ease(u / 0.75)
+  local p = V(O.X - 10.4, 0, 14.4):Lerp(ER, k); local e = actor("Eli"); put(e, p.X, 4, p.Z, p.X + 2, p.Z - 13 * (1 - k)); clip(e, k < 1 and "walk_in_place" or "breathing_idle", T); face(e, "Eli", "worried2")
+  return fix("s78", V(O.X, 0, 0), { 4.0, 4.4, 1.4 }, { -9, 4.0, 4.0 }, { fov = 40, push = 0.1, pan = 0.6 }, u, d, T)
+end)
+sh("s79", "looks up", "street", function(t, u, d, T)
+  local ws = frozen(0); local e = roadEli(T, 55 * ease(u / 0.8), "worried2"); fill(e, 0.3 + 0.8 * ease(u))
+  return fix("s79", V(0, 0, 0), { ER.X + 2.4, 7.2, ER.Z + 0.5 }, { ER.X, 4.9, ER.Z }, { fov = 40, push = 0.08, free = true }, u, d, T)
+end)
+sh("s80", "sun POV", "street", function(t, u, d, T)
+  local ws = frozen(0); local e = roadEli(T, 55, "shocked2")
+  local p = ER + V(-3.6, 3.2, -0.5); local a = p + SUNDIR * 30
+  return fix("s80", V(0, 0, 0), { p.X, p.Y, p.Z }, { a.X, a.Y, a.Z }, { fov = 50, push = 0.05, free = true }, u, d, T)
+end)
+sh("s81", "always was", "street", function(t, u, d, T) local ws = frozen(0); return skyCam("s81", 22 - 6 * u, u, d, T) end)
+sh("s82", "then slowly", "street", function(t, u, d, T)
+  local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); fill(e, 1.0 + 0.5 * math.sin(T * 23) * math.sin(T * 7))
+  return fix("s82", V(0, 0, 0), { ER.X + 2.6, 7.0, ER.Z - 0.9 }, { ER.X, 4.9, ER.Z }, { fov = 38, push = 0.08, free = true }, u, d, T)
+end)
+sh("s83", "it smiled", "street", function(t, u, d, T) local ws = frozen(0); GRIN = ease(u / 0.55); return skyCam("s83", 15 - 2 * u, u, d, T) end)
+sh("s84", "wide", "street", function(t, u, d, T) GRIN = 1; GRINW = 1.12 + 0.1 * u; return skyCam("s84", 10, u, d, T) end)
+sh("s85", "waiting for me", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); fill(e, 1.2 + 0.4 * math.sin(T * 19))
+  pose(e, { HU = 55, BF = -2 * math.sin(T * 9) })
+  return fix("s85", V(0, 0, 0), { ER.X + 1.7, 6.9, ER.Z - 0.3 }, { ER.X, 5.1, ER.Z }, { fov = 34, push = 0.06, free = true }, u, d, T)
+end)
+local function streetSky(key, p, a, fov, u, d, T, push) return fix(key, V(O.X, 0, 0), p, a, { fov = fov, push = push or 0.06, free = true }, u, d, T) end
+sh("s86", "crack", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); cracks(0.35 * ease(u / 0.5), 0)
+  return streetSky("s86", { -20, 2.2, 6 }, { 20, 26, -6 }, 52, u, d, T)
+end)
+sh("s87", "line across", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); cracks(0.35 + 0.6 * ease(u), 0)
+  return streetSky("s87", { -36, 3.0, 10 }, { 14, 18, -4 }, 54, u, d, T)
+end)
+sh("s88", "broken window", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); cracks(1, ease(u / 0.8))
+  return streetSky("s88", { -14, 1.6, 4 }, { 20, 34, -8 }, 56, u, d, T)
+end)
+sh("s89", "pieces of sky", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); for _, r in ws do pose(r, { BF = 30, HU = -30, DY = -0.5 }) end
+  local e = roadEli(T, 55, "shocked2"); cracks(1, 1); shards(T)
+  return streetSky("s89", { -30, 2.6, 8 }, { 4, 12, 0 }, 52, u, d, T)
+end)
+sh("s90", "like glass", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local m = manAt(T); local duck = ease((u - 0.3) / 0.25)
+  pose(m, { BF = 45 * duck, DY = -1.0 * duck, RA = { 150 * duck, 20 }, LA = { 150 * duck, 20 }, HU = 10 }); face(m, "OrangeMan")
+  cracks(1, 1); shards(T)
+  local sp = P.EDShards.Shard; local land = V(O.X - 14.6, ground(O.X - 14.6, 13.2, 6) + 0.1, 13.2)   -- one shard smashes beside him
+  local fz = clamp((u - 0.15) / 0.2); sp.CFrame = CFrame.new(land + V(0, 16 * (1 - fz) ^ 2, 0)) * CFrame.Angles(fz * 4, 0, fz * 2)
+  return OSCam.push("s90", { sub = m, size = "full", yaw = -30, push = 0.12, avoid = ws }, u, d, T)
+end)
+sh("s91", "street split", "street", function(t, u, d, T)
+  GRIN = 1; local e = roadEli(T, 30, "shocked2"); split(0.12 * ease(u)); cracks(1, 1)
+  return fix("s91", V(0, 0, 0), { ER.X - 2.6, 1.0, ER.Z - 1.8 }, { ER.X, 0.3, ER.Z }, { fov = 44, push = 0.1, free = true }, u, d, T)
+end)
+sh("s92", "under my feet", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 20, "shocked2"); split(0.12 + 0.88 * ease(u)); cracks(1, 1); shards(T)
+  return streetSky("s92", { -3.0, 3.2, -2.2 }, { -34, 0.4, 0.6 }, 46, u, d, T)
+end)
+sh("s93", "all down the block", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(ease((u - 0.6) / 0.4) * 0.3); local e = roadEli(T, 50, "shocked2"); split(1); cracks(1, 1); shards(T)
+  return streetSky("s93", { -34, 3.4, 4.0 }, { 6, 11, 2 }, 50, u, d, T)
+end)
+sh("s94", "Mom looks up", "street", function(t, u, d, T)
+  GRIN = 1; local e, m, nb = porch(T); park(e); used[e] = nil
+  put(m, O.X + MOM.x + 1.2, 4, MOM.z - 1.6, O.X + MOM.x + 1.2, 0); clip(m, "breathing_idle", T); local up = ease(u / 0.6)
+  pose(m, { HU = -20 + 60 * up, RA = { 46 * (1 - up), 6 }, LA = { 20, 6 } }); face(m, "Mom", "worried2"); pose(nb, { HU = 30 * up })
+  return OSCam.push("s94", { sub = m, size = "full", yaw = 20, push = 0.12, avoid = { nb } }, u, d, T)
+end, "porch")
+sh("s95", "first time", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(0.3 + 0.7 * ease(u)); local e = roadEli(T, 50, "shocked2"); split(1); cracks(1, 1)
+  return streetSky("s95", { -20, 3.0, 15.6 }, { 4, 9, 6 }, 48, u, d, T, 0.05)
+end)
+sh("s96", "Kemp wrong", "street", function(t, u, d, T)
+  GRIN = 1; cracks(1, 1)
+  local k = actor("Kemp"); put(k, O.X + 131.8, 4, 0.4, O.X + 110, 0.4); clip(k, "breathing_idle", T)
+  pose(k, { HU = 40 * ease(u / 0.4), RA = { 30 - 26 * ease((u - 0.3) / 0.2), 8 } }); face(k, "Kemp", "shocked")
+  return streetSky("s96", { 122.6, 2.2, 4.6 }, { 131.8, 5.4, 0.4 }, 44, u, d, T)
+end)
+sh("s97", "ninety-three", "street", function(t, u, d, T)
+  GRIN = 1; local ws = frozen(1); local e = roadEli(T, 40, "shocked2"); split(1); cracks(1, 1); shards(T)
+  SUNOVR = V(1, 0.22, 0.05).Unit; SUNDIST = 110
+  return streetSky("s97", { -50, 1.0, 1.8 }, { 0, 6.5, 0.4 }, 50, u, d, T, 0.04)
+end)
+sh("s98", "million miles", "street", function(t, u, d, T)
+  GRIN = 1; GRINW = 1.2; cracks(1, 1); SUNDIST = 300 - 200 * ease(u)
+  return skyCam("s98", 22 - 8 * u, u, d, T)
+end)
+
 table.sort(S, function(a, b) return a.t0 < b.t0 end)   -- sets are written in blocks, not in time order
 
 ---------------------------------------------------------------- driver (studio_rec.py: count / frame / finish; overlap_check: ACTORS/PROPS)
@@ -694,6 +1074,7 @@ local function run(s, t, u, T)
   for _, r in A:GetChildren() do park(r) end
   for _, p in P:GetChildren() do park(p) end
   local mug = workspace.SetClassUS.TeacherDesk:FindFirstChild("CoffeeMug"); if mug and mug:GetAttribute("Home") then mug:PivotTo(mug:GetAttribute("Home")) end   -- upright unless a shot tips it
+  for m in MOVED do m:PivotTo(m:GetAttribute("Home")) end; table.clear(MOVED); SUNOVR = nil; GRIN, GRINW, SUNDIST, SUNSIZE = 0, 1, 300, 63
   local sk = workspace.SetCafeteria.Tables.EliTable.EliTray.Spork; if sk:GetAttribute("Home") then sk.CFrame = sk:GetAttribute("Home") end
   local cf, vf, focus = s.fn(t, u, s.d, T)
   for r in used do if r:IsA("Model") and r:FindFirstChild("HumanoidRootPart") then solve(r) end end
@@ -707,8 +1088,11 @@ function M.frame(i)
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   local lu = workspace:FindFirstChild("ED_Lineup"); if lu then lu.Parent = SS end
   if not loaded then
-    local ids = {}; for _, v in FACES do ids[#ids + 1] = v end
-    game:GetService("ContentProvider"):PreloadAsync(ids); task.wait(1); loaded = true
+    -- preload through real instances: PreloadAsync on bare id strings fails in Edit mode (a new face then rendered as a grey head)
+    local f = SS:FindFirstChild("EDFacePreload") or Instance.new("Folder"); f.Name = "EDFacePreload"; f.Parent = SS
+    local list = {}
+    for k, v in FACES do local dc = f:FindFirstChild(k) or Instance.new("Decal"); dc.Name = k; dc.Texture = v; dc.Parent = f; list[#list + 1] = dc end
+    game:GetService("ContentProvider"):PreloadAsync(list); task.wait(1); loaded = true
   end
   local T = i / FPS
   local s = S[shotAt(T)]; local t = T - s.t0; local u = t / s.d
@@ -717,7 +1101,7 @@ function M.frame(i)
   if not s.warm then s.warm = true; if t > 0 then run(s, 0, 0, s.t0) end end
   local cf, vf = run(s, t, u, T)
   local sun = workspace:FindFirstChild("EDSun")   -- the skybox sun rides the lens: plain face, grin hidden until s83
-  if sun then sun.Anchor.Position = cf.Position + SUNDIR * 300; sun.Anchor.SunGui.Grin.ImageTransparency = 1 end
+  if sun then local g = sun.Anchor.SunGui; sun.Anchor.Position = cf.Position + (SUNOVR or SUNDIR) * SUNDIST; g.Grin.ImageTransparency = 1 - GRIN; g.Plain.ImageTransparency = GRIN; g.Grin.Size = UDim2.fromScale(0.3333 * GRINW, 0.3333); g.Size = UDim2.fromScale(SUNSIZE, SUNSIZE) end
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
