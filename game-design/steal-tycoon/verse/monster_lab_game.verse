@@ -531,7 +531,7 @@ monster_lab_game := class(creative_device):
         for (B : SpinButtons):
             B.SetInteractionText(MakeMsg("Spin the Lucky Wheel"))
             B.InteractedWithEvent.Subscribe(spin_handler{Game := Self}.OnPress)
-        SpinSign.SetText(MakeMsg("LUCKY WHEEL\nfree spin every 15 min"))
+        SpinSign.SetText(MakeMsg("LUCKY WHEEL\nfirst spin FREE"))
         for (B : WaveButtons):
             B.SetInteractionText(MakeMsg("Mutation Waves"))
             B.InteractedWithEvent.Subscribe(wave_handler{Game := Self}.OnPress)
