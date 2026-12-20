@@ -46,6 +46,12 @@ lab_save := class<final><persistable>:
     Levels:[]int = array{}  # level per shelf, same order as Jars
     Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned
     SavedAt:float = 0.0     # Unix time of the last save (offline earnings)
+    # V-Bucks credits bought but not used yet (the entitlement is consumed on purchase, so these must persist).
+    PaidSpins:int = 0
+    PaidRebirths:int = 0
+    PaidLevels:int = 0
+    PaidWaves:int = 0
+    FuseBoosts:int = 0
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -152,7 +158,7 @@ hit_handler := class:
 
 shop_open_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.OpenShop(A)
+    OnPress(A:agent):void = Game.StoreAgent(A)   # hub-middle store stall -> real V-Bucks Lab Store
 
 upgrade_handler := class:
     Game:monster_lab_game
@@ -320,6 +326,18 @@ monster_lab_game := class(creative_device):
     var BestRarity:[player]int = map{}
     var LuckShops:[player]WBP_LuckShop = map{}
     var LuckOpen:[player]logic = map{}
+    # V-Bucks Lab Store (vbucks_store.verse). Durables (VIP, lab looks) come back from Epic on every join.
+    var Store:?lab_store = false
+    var Vip:[player]logic = map{}
+    var OwnedThemes:[player][]int = map{}    # 1 Spiral, 2 Blood Moon, 3 Dragon Forge
+    var PaidSpins:[player]int = map{}
+    var PaidRebirths:[player]int = map{}
+    var PaidLevels:[player]int = map{}
+    var PaidWaves:[player]int = map{}
+    var FuseBoosts:[player]int = map{}
+    var StoreScreens:[player]WBP_LabStore = map{}
+    var StoreTab:[player]int = map{}
+    var StoreSel:[player]int = map{}     # row whose odds are on screen (random items need 2 presses)
     var EventNow:int = -1                # index into Events, -1 = none
     var EventLeft:float = 0.0    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
@@ -485,6 +503,7 @@ monster_lab_game := class(creative_device):
             B.InteractedWithEvent.Subscribe(belt_handler{Game := Self, Index := I}.OnPress)
             Park(I)
         for (Sp : Spawners) do Sp.SpawnedEvent.Subscribe(OnSpawned)
+        set Store = option{lab_store{Game := Self}}
         GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
         GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
@@ -513,6 +532,7 @@ monster_lab_game := class(creative_device):
             if (set Boost[P] = Save.Boost) {}
             if (set BestRarity[P] = Save.Best) {}
             if (set SpinWait[P] = FirstSpin) {}
+            if (set PaidSpins[P] = Save.PaidSpins, set PaidRebirths[P] = Save.PaidRebirths, set PaidLevels[P] = Save.PaidLevels, set PaidWaves[P] = Save.PaidWaves, set FuseBoosts[P] = Save.FuseBoosts) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
@@ -524,11 +544,13 @@ monster_lab_game := class(creative_device):
             ListenBar(P)
             HideBaseHud(P)
             RefreshUpgrade(P)
+            if (S := Store?) then spawn{ S.Join(P) }
         else:
             Print("[MonsterLab] no free lab for a player")
 
     OnPlayerRemoved(P:player):void =
         DropCarry(P)
+        if (S := Store?) then S.Leave(P)
         if (L := LabOf[P], Lab := Labs[L]):
             set Lab.Owner = false
             set Lab.Pending = 0.0
@@ -633,7 +655,9 @@ monster_lab_game := class(creative_device):
         Secs := Left - Mins * 60
         Pad := if (Secs < 10) then "0" else ""
         set W.SpinInfo = MakeMsg(if (Wait > 0.0) then "Free spin in {Mins}:{Pad}{Secs}" else "FREE SPIN READY!")
-        set W.SpinReady = if (Wait > 0.0) then false else true
+        Paid := Bank(PaidSpins, P)
+        set W.SpinReady = if (Wait > 0.0 and Paid <= 0) then false else true
+        if (Wait > 0.0, Paid > 0) then set W.SpinInfo = MakeMsg("{Paid} bought spin(s) ready")
         if (Msg <> "") then set W.SpinResult = MakeMsg(Msg)
 
     SpinLoop(P:player, W:WBP_LuckySpin)<suspends>:void =
@@ -659,10 +683,15 @@ monster_lab_game := class(creative_device):
 
     SpinPressed(P:player):string =
         Wait := if (X := SpinWait[P]) then X else 0.0
-        if (Wait > 0.0):
+        Paid := Bank(PaidSpins, P)
+        if (Wait > 0.0 and Paid <= 0):
             "Not ready yet - come back when the timer hits 0"
         else if (WheelBusy?):
             "The wheel is already spinning, wait a moment!"
+        else if (Wait > 0.0, set PaidSpins[P] = Paid - 1):
+            set WheelBusy = true
+            spawn{ SpinWheel(P, PickWedge()) }
+            "Spinning... ({Paid - 1} bought spins left)"
         else if (set SpinWait[P] = SpinEvery):
             set WheelBusy = true
             spawn{ SpinWheel(P, PickWedge()) }
@@ -710,8 +739,8 @@ monster_lab_game := class(creative_device):
         if (K = 0 or K = 4) then AddBoost(P, 300.0, "Lucky Wheel")
         else if (K = 2 or K = 6) then AddBoost(P, 600.0, "Lucky Wheel")
         else if (K = 7) then AddBoost(P, 1800.0, "Lucky Wheel JACKPOT")
-        else if (K = 3) then GiveLuck(P, 5)
-        else if (K = 5) then GiveLuck(P, 15)
+        else if (K = 3) then GiveLuck(P, 5, "Lucky Wheel")
+        else if (K = 5) then GiveLuck(P, 15, "Lucky Wheel")
         else if (L := LabOf[P], Lab := Labs[L], C := Cash[P]):
             Bag := Max(500.0, LabRate(Lab) * 180.0)
             if (set Cash[P] = C + Bag) then Notify(P, "Lucky Wheel: +${Short(Bag)} cash!")
@@ -766,7 +795,8 @@ monster_lab_game := class(creative_device):
         Need := RebirthNeed(R)
         if (Lk < Need):
             "Need {Need} luck (you have {Lk})"
-        else if (set Rebirths[P] = R + 1, set Luck[P] = 0):
+        else if (Keep := logic{Bank(PaidRebirths, P) > 0}, set Rebirths[P] = R + 1, set Luck[P] = (if (Keep?) then Lk else 0)):
+            if (Keep?, set PaidRebirths[P] = Bank(PaidRebirths, P) - 1) then Notify(P, "Premium Rebirth: your Luck stays at {Lk}")
             T := if (X := Tiers[P]) then X else 1
             NextT := Min(Granters.Length, Max(T, R + 2))
             if (NextT > T, G := Granters[NextT - 1], set Tiers[P] = NextT):
@@ -935,7 +965,13 @@ monster_lab_game := class(creative_device):
         if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?, C := Cash[P]):
             Lv := Slot.Level
             Cost := LevelsCost(Roll, Lv, N)
+            Free := Bank(PaidLevels, P)
             if (Cost(1) = 0) then "Already max level!"
+            else if (N = 1, Free > 0, set PaidLevels[P] = Free - 1):
+                set Slot.Level = Lv + 1
+                if (Quotient[Slot.Level, 10] > Quotient[Lv, 10]) then AddBoost(P, 300.0, "monster level {Slot.Level}")
+                SavePlayer(P)
+                "Level {Slot.Level}! ({Free - 1} bought levels left)"
             else if (C < Cost(0)) then "Need ${Short(Cost(0))}"
             else if (set Cash[P] = C - Cost(0)):
                 set Slot.Level = Lv + Cost(1)
@@ -1140,8 +1176,8 @@ monster_lab_game := class(creative_device):
             Price := WavePrice(P, M)
             Now := GetSimulationElapsedTime()
             if (WaveMut >= 0, Now < WaveEnds, WaveMut <> M) then "A {MutName(WaveMut)} wave is running. Wait for it to end"
-            else if (C < Price) then "Need ${Short(Price)}"
-            else if (set Cash[P] = C - Price):
+            else if (C < Price and Bank(PaidWaves, P) <= 0) then "Need ${Short(Price)}"
+            else if (Free := Bank(PaidWaves, P), set Cash[P] = (if (Free > 0) then C else C - Price), set PaidWaves[P] = Max(0, Free - 1)):
                 set WaveMut = M
                 set WaveEnds = Max(WaveEnds, Now) + WaveMinutes * 60.0
                 for (Q : GetPlayspace().GetPlayers()) do Notify(Q, "{MutName(M)} WAVE! {MutName(M)} monsters 3x more likely for {Floor[WaveMinutes] or 5} min")
@@ -1193,10 +1229,15 @@ monster_lab_game := class(creative_device):
         if (X := Names[3]) then set W.Slot3Text = MakeMsg(X)
         if (X := Names[4]) then set W.Slot4Text = MakeMsg(X)
         set W.TierText = MakeMsg("Feed it 3 {TierName(T)} monsters")
-        set W.Out0Text = MakeMsg("New {TierName(T)}\n60%")
-        set W.Out1Text = MakeMsg("{TierName(Next)}!\n30%")
-        set W.Out2Text = MakeMsg("Mutated {TierName(Next)}!\n10%")
-        set W.OddsText = MakeMsg("Same tier 60%\nNext tier 30%\nNext tier + mutation 10%")
+        Fb := Bank(FuseBoosts, P)
+        O := if (Fb > 0) then array{20, 60, 20} else array{60, 30, 10}
+        A := O[0] or 60
+        B := O[1] or 30
+        C := O[2] or 10
+        set W.Out0Text = MakeMsg("New {TierName(T)}\n{A}%")
+        set W.Out1Text = MakeMsg("{TierName(Next)}!\n{B}%")
+        set W.Out2Text = MakeMsg("Mutated {TierName(Next)}!\n{C}%")
+        set W.OddsText = MakeMsg("Same tier {A}%\nNext tier {B}%\nNext tier + mutation {C}%" + (if (Fb > 0) then "\nLuck boost on ({Fb} left)" else ""))
         set W.FuseInfo = MakeMsg("Uses your 3 weakest {TierName(T)} monsters ({Have.Length} home)")
         set W.StatusText = MakeMsg(if (Msg <> "") then Msg else if (Have.Length >= 3) then "Ready to fuse!" else "You need 3 {TierName(T)} monsters at home")
 
@@ -1245,8 +1286,12 @@ monster_lab_game := class(creative_device):
                 HideShelfTag(Idx)
                 ClearShelfMon(Idx)
             Dice := GetRandomFloat(0.0, 100.0)
-            Rar := if (Dice < 60.0) then T else Min(T + 1, Rarities.Length - 1)
-            Mut := if (Dice >= 90.0) then GetRandomInt(1, Mutations.Length - 1) else (if (Dice < 60.0) then RollJar(1.0, 1.0).Mutation else 0)
+            Fb := Bank(FuseBoosts, P)
+            # Boosted: better result x2 (same 20%, next tier 60%, next + mutation 20%); normal: 60 / 30 / 10.
+            Odds := if (Fb > 0) then (20.0, 80.0) else (60.0, 90.0)
+            if (Fb > 0, set FuseBoosts[P] = Fb - 1) {}
+            Rar := if (Dice < Odds(0)) then T else Min(T + 1, Rarities.Length - 1)
+            Mut := if (Dice >= Odds(1)) then GetRandomInt(1, Mutations.Length - 1) else (if (Dice < Odds(0)) then RollJar(1.0, 1.0).Mutation else 0)
             Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, X := R.Pool[GetRandomInt(0, N - 1)]) then X else -1
             Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}
             if (Home := ShelfHome[L * ShelvesPerLab + S0]) then PlaceJar(L, S0, Roll, Home.Translation, -1)
@@ -1256,9 +1301,38 @@ monster_lab_game := class(creative_device):
             if (Rar > T) then "JACKPOT! {JarLabel(Roll)}" else "You got {JarLabel(Roll)}"
         else ""
 
-    GiveLuck(P:player, N:int):void =
+    # ---------- V-Bucks Lab Store hooks (called by lab_store in vbucks_store.verse) ----------
+    Bank(M:[player]int, P:player)<transacts>:int = if (N := M[P]) then N else 0
+
+    SetVip(P:player):void =
+        if (not Vip[P]?, set Vip[P] = true) then Notify(P, "VIP Lab Pass active: x2 lab cash, +10 s lock")
+
+    # shortcut: records ownership only; the look swap (SetMaterial on the lab props) comes with the theme materials in UEFN.
+    OwnTheme(P:player, T:int):void =
+        Have := if (H := OwnedThemes[P]) then H else array{}
+        if (not Have.Find[T], set OwnedThemes[P] = Have + array{T}) then Notify(P, "New lab look unlocked!")
+
+    AddPaidSpins(P:player, N:int):void =
+        if (set PaidSpins[P] = Bank(PaidSpins, P) + N) then Notify(P, "+{N} Lucky Wheel spin(s): use them at the wheel")
+        SavePlayer(P)
+    AddPremiumRebirths(P:player, N:int):void =
+        if (set PaidRebirths[P] = Bank(PaidRebirths, P) + N) then Notify(P, "Premium Rebirth ready: your next rebirth keeps your Luck")
+        SavePlayer(P)
+    AddPaidLevels(P:player, N:int):void =
+        if (set PaidLevels[P] = Bank(PaidLevels, P) + N) then Notify(P, "+{N} monster level(s): press +1 on any monster's card")
+        SavePlayer(P)
+    AddPaidWaves(P:player, N:int):void =
+        if (set PaidWaves[P] = Bank(PaidWaves, P) + N) then Notify(P, "+{N} mutation wave(s): pick one at the Wave Shop")
+        SavePlayer(P)
+    AddFuseBoosts(P:player, N:int):void =
+        if (set FuseBoosts[P] = Bank(FuseBoosts, P) + N) then Notify(P, "Fusion Luck Boost: your next {N} fusions get x2 better odds")
+        SavePlayer(P)
+
+    GiveLuck(P:player, N:int, Why:string):void =
         L := if (H := Luck[P]) then H else 0
-        if (set Luck[P] = L + N) then Notify(P, "Lucky Wheel: +{N} LUCK!")
+        if (set Luck[P] = L + N):
+            Notify(P, "{Why}: +{N} LUCK!")
+            SavePlayer(P)
 
     # ---------- events ----------
     EventMins(Secs:float)<transacts>:int = if (F := Floor[Secs / 60.0]) then F else 0
@@ -1703,7 +1777,8 @@ monster_lab_game := class(creative_device):
         Book := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
         Mult := Book * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
-        Total * Mult * X2
+        V := if (P := Lab.Owner?, Vip[P]?) then 2.0 else 1.0
+        Total * Mult * X2 * V
 
     IncomeLoop()<suspends>:void =
         loop:
@@ -1739,7 +1814,8 @@ monster_lab_game := class(creative_device):
             Door.Enable()
             Notify(P, "Door locked!")
             Rb := if (R := Rebirths[P]) then R * 1.0 else 0.0
-            Secs := if (I := Floor[LockSeconds + RebirthLockBonus * Rb]) then I else 60
+            VipAdd := if (Vip[P]?) then 10.0 else 0.0
+            Secs := if (I := Floor[LockSeconds + RebirthLockBonus * Rb + VipAdd]) then I else 60
             for (Left := 0..Secs - 1):
                 set Lab.LockLeft = Secs - Left
                 if (Sign := LockSigns[L]) then Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "LOCKED {Secs - Left}s") else MakeMsg("LOCKED {Secs - Left}s"))
@@ -1905,15 +1981,147 @@ monster_lab_game := class(creative_device):
             for (C : Have, C.IsEquipped[]) do UseBarItem(P, C.Slot)
 
     UseBarItem(P:player, Slot:int):void =
-        if (Slot = 0) then OpenShop(P)
+        if (Slot = 0) then OpenLabStore(P, 0)
         else if (Slot = 1) then Notify(P, "Weapons are coming soon")
         else if (Slot = 2) then Notify(P, "Speed boost: coming soon")
-        else if (Slot = 3) then Notify(P, "Game passes: coming soon")
+        else if (Slot = 3) then OpenLabStore(P, 3)
         else if (Slot = 4):
             if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
                 X := Sp.GetTransform()
                 if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
                     Notify(P, "Back home!")
+
+    # ---------- V-Bucks Lab Store screen (WBP_LabStore) ----------
+    # Opened only by the player (hotbar SHOP/PASSES or the stall in the hub middle). Random items: the first Buy press
+    # shows that item's exact odds, the second opens Epic's purchase window (odds always seen before paying).
+    OpenLabStore(P:player, Tab:int):void =
+        if (not StandOpen[P]?, PUI := GetPlayerUI[P], S := Store?, set StandOpen[P] = true, set StoreTab[P] = Tab, set StoreSel[P] = -1):
+            CloseUpgrade(P)
+            W := if (Old := StoreScreens[P]) then Old else WBP_LabStore{}
+            if (set StoreScreens[P] = W) {}
+            FillStore(P, W, S, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ StoreLoop(P, W, S) }
+
+    StoreAgent(A:agent):void = if (P := player[A]) then OpenLabStore(P, 0)
+
+    FillStore(P:player, W:WBP_LabStore, S:lab_store, Msg:string):void =
+        Tab := if (X := StoreTab[P]) then X else 0
+        Sel := if (X := StoreSel[P]) then X else -1
+        Rows := S.Rows(Tab)
+        set W.TabLuckOn = logic{Tab = 0}
+        set W.TabLabsOn = logic{Tab = 1}
+        set W.TabSpinOn = logic{Tab = 2}
+        set W.TabPassOn = logic{Tab = 3}
+        set W.TabWaveOn = logic{Tab = 4}
+        Names := for (I := 0..3) do (if (R := Rows[I]) then R.Title else "")
+        Infos := for (I := 0..3) do (if (R := Rows[I]) then StoreInfo(P, Tab, I, R) else "")
+        Prices := for (I := 0..3) do (if (R := Rows[I]) then "{R.VBucks} V-Bucks" else "")
+        set W.Item0Show = logic{Rows.Length > 0}
+        set W.Item1Show = logic{Rows.Length > 1}
+        set W.Item2Show = logic{Rows.Length > 2}
+        set W.Item3Show = logic{Rows.Length > 3}
+        set W.Item0Name = MakeMsg(Names[0] or "")
+        set W.Item1Name = MakeMsg(Names[1] or "")
+        set W.Item2Name = MakeMsg(Names[2] or "")
+        set W.Item3Name = MakeMsg(Names[3] or "")
+        set W.Item0Info = MakeMsg(Infos[0] or "")
+        set W.Item1Info = MakeMsg(Infos[1] or "")
+        set W.Item2Info = MakeMsg(Infos[2] or "")
+        set W.Item3Info = MakeMsg(Infos[3] or "")
+        set W.Item0Price = MakeMsg(Prices[0] or "")
+        set W.Item1Price = MakeMsg(Prices[1] or "")
+        set W.Item2Price = MakeMsg(Prices[2] or "")
+        set W.Item3Price = MakeMsg(Prices[3] or "")
+        Odds := StoreOdds(P, Tab, Sel)
+        set W.OddsShow = logic{Odds(1) <> ""}
+        set W.OddsTitle = MakeMsg(Odds(0))
+        set W.OddsText = MakeMsg(Odds(1))
+        set W.RegionNote = MakeMsg(if (RestrictPaidRandomItems[P]) then "Random items aren't available for your account or region" else "")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "All sales are final. Items only work in Monster Lab.")
+
+    # Second line of a row: what you have now.
+    StoreInfo(P:player, Tab:int, I:int, R:store_row):string =
+        if (Tab = 1, Have := OwnedThemes[P], Have.Find[I + 1]) then "Owned"
+        else if (Tab = 3, I = 0, Vip[P]?) then "Owned"
+        else if (Tab = 2) then "{R.Info} (you have {Bank(PaidSpins, P)})"
+        else R.Info
+
+    # (title, exact odds) for the selected row; ("", "") when nothing random is selected.
+    StoreOdds(P:player, Tab:int, Sel:int):tuple(string, string) =
+        Lk := if (X := Luck[P]) then X else 0
+        Adds := array{1, 5, 10, 100}
+        if (Tab = 0, Add := Adds[Sel]) then ("Rarity odds per monster: now -> with +{Add} Luck", LuckOddsText(Lk, Add))
+        else if (Tab = 2, Sel = 0) then ("Lucky Wheel prizes", SpinOddsText)
+        else if (Tab = 3, Sel = 3) then ("Fusion results with the boost", "Same tier 20%  (normally 60%)\nNext tier 60%  (normally 30%)\nNext tier + mutation 20%  (normally 10%)")
+        else if (Tab = 4, Sel = 0) then ("Mutation chance per monster: normal -> during its wave", WaveOddsText())
+        else ("", "")
+
+    # Same maths as RollLucky's Featured mutation (weight x10, at least 12), MutBoost 1.
+    WaveOddsText():string =
+        var Out:string = ""
+        for (M : WaveChoices, Mu := Mutations[M]):
+            set Out += "{Mu.Name}  {Pct(MutChance(M, -1))} -> {Pct(MutChance(M, M))}\n"
+        Out
+
+    MutChance(M:int, Featured:int):float =
+        W := for (I -> X : Mutations) do (if (I = Featured) then Max(X.Weight * 10.0, 12.0) else X.Weight)
+        var Total:float = 0.0
+        for (X : W) do set Total += X
+        if (Mine := W[M], Total > 0.0) then Mine * 100.0 / Total else 0.0
+
+    StoreLoop(P:player, W:WBP_LabStore, S:lab_store)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    -1
+                block:
+                    W.TabLuckBtnClick.Await()
+                    10
+                block:
+                    W.TabLabsBtnClick.Await()
+                    11
+                block:
+                    W.TabSpinBtnClick.Await()
+                    12
+                block:
+                    W.TabPassBtnClick.Await()
+                    13
+                block:
+                    W.TabWaveBtnClick.Await()
+                    14
+                block:
+                    W.Buy0BtnClick.Await()
+                    0
+                block:
+                    W.Buy1BtnClick.Await()
+                    1
+                block:
+                    W.Buy2BtnClick.Await()
+                    2
+                block:
+                    W.Buy3BtnClick.Await()
+                    3
+            if (Pick < 0):
+                set Open = false
+            else if (Pick >= 10):
+                if (set StoreTab[P] = Pick - 10, set StoreSel[P] = -1) {}
+                FillStore(P, W, S, "")
+            else:
+                Tab := if (X := StoreTab[P]) then X else 0
+                Sel := if (X := StoreSel[P]) then X else -1
+                if (Row := S.Rows(Tab)[Pick]):
+                    if (Row.Random?, Sel <> Pick):
+                        if (set StoreSel[P] = Pick) {}
+                        FillStore(P, W, S, "Exact odds are shown. Press again to continue")
+                    else:
+                        Msg := S.Buy(P, Row)
+                        FillStore(P, W, S, Msg)
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
 
     # ---------- Monster Shop (demo) ----------
     # shortcut: the purchase is SIMULATED (no V-Bucks). Real V-Bucks = /UnrealEngine.com/Marketplace entitlement_offer +
@@ -2006,7 +2214,8 @@ monster_lab_game := class(creative_device):
             Bo := if (N := Boost[P]) then N else 0.0
             Lvs := for (Slot : Lab.Slots) do Slot.Level
             Fd := if (F := BookFound[P]) then F else array{}
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch()}) {}
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch(),
+                PaidSpins := Bank(PaidSpins, P), PaidRebirths := Bank(PaidRebirths, P), PaidLevels := Bank(PaidLevels, P), PaidWaves := Bank(PaidWaves, P), FuseBoosts := Bank(FuseBoosts, P)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
     SignLoop()<suspends>:void =

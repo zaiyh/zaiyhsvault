@@ -25,7 +25,7 @@ StoreTxt<public> := module:
     Wave<public><localizes>:message = "Mutation Wave"
     WaveInfo<public><localizes>:message = "Starts the mutation wave you picked in Monster Lab right away (3x chance for that mutation). Odds are shown in the Lab Store before you get it."
     Fuse<public><localizes>:message = "Fusion Luck Boost"
-    FuseInfo<public><localizes>:message = "Your next 2 fusions in Monster Lab get x2 chance for the better result. Odds are shown on the Fusion Machine first."
+    FuseInfo<public><localizes>:message = "Your next 2 fusions in Monster Lab get x2 chance for the better result: same tier 20%, next tier 60%, next tier + mutation 20% (normally 60/30/10)."
     Spiral<public><localizes>:message = "Spiral Lab"
     Blood<public><localizes>:message = "Blood Moon Lab"
     Dragon<public><localizes>:message = "Dragon Forge Lab"
@@ -170,17 +170,30 @@ lab_store := class:
                 else if (dragon_lab[Item]) then Game.OwnTheme(P, 3)
                 else ApplyConsumable(P, Item, N)
 
-    # Consume first, then apply: if consuming fails nothing is given twice; the next ApplyOwned retries.
+    # Consume first, then apply: if consuming fails nothing is given; the next ApplyOwned retries.
+    # (A suspending call can't sit in an if-condition, so each branch consumes in its body.)
     ApplyConsumable(P:player, Item:ml_item, N:int)<suspends>:void =
-        if (luck_1[Item], ConsumeEntitlement(P, luck_1, ?Count := N)?) then Game.GiveLuck(P, N * 1)
-        else if (luck_5[Item], ConsumeEntitlement(P, luck_5, ?Count := N)?) then Game.GiveLuck(P, N * 5)
-        else if (luck_10[Item], ConsumeEntitlement(P, luck_10, ?Count := N)?) then Game.GiveLuck(P, N * 10)
-        else if (luck_100[Item], ConsumeEntitlement(P, luck_100, ?Count := N)?) then Game.GiveLuck(P, N * 100)
-        else if (wheel_spin[Item], ConsumeEntitlement(P, wheel_spin, ?Count := N)?) then Game.AddPaidSpins(P, N)
-        else if (premium_rebirth[Item], ConsumeEntitlement(P, premium_rebirth, ?Count := N)?) then Game.AddPremiumRebirths(P, N)
-        else if (level_up[Item], ConsumeEntitlement(P, level_up, ?Count := N)?) then Game.AddPaidLevels(P, N)
-        else if (wave_now[Item], ConsumeEntitlement(P, wave_now, ?Count := N)?) then Game.AddPaidWaves(P, N)
-        else if (fuse_boost[Item], ConsumeEntitlement(P, fuse_boost, ?Count := N)?) then Game.AddFuseBoosts(P, N * 2)
+        if (luck_1[Item]):
+            if (Take(P, luck_1, N)?) then Game.GiveLuck(P, N * 1, "Lab Store")
+        else if (luck_5[Item]):
+            if (Take(P, luck_5, N)?) then Game.GiveLuck(P, N * 5, "Lab Store")
+        else if (luck_10[Item]):
+            if (Take(P, luck_10, N)?) then Game.GiveLuck(P, N * 10, "Lab Store")
+        else if (luck_100[Item]):
+            if (Take(P, luck_100, N)?) then Game.GiveLuck(P, N * 100, "Lab Store")
+        else if (wheel_spin[Item]):
+            if (Take(P, wheel_spin, N)?) then Game.AddPaidSpins(P, N)
+        else if (premium_rebirth[Item]):
+            if (Take(P, premium_rebirth, N)?) then Game.AddPremiumRebirths(P, N)
+        else if (level_up[Item]):
+            if (Take(P, level_up, N)?) then Game.AddPaidLevels(P, N)
+        else if (wave_now[Item]):
+            if (Take(P, wave_now, N)?) then Game.AddPaidWaves(P, N)
+        else if (fuse_boost[Item]):
+            if (Take(P, fuse_boost, N)?) then Game.AddFuseBoosts(P, N * 2)
+
+    Take(P:player, Type:concrete_subtype(ml_item), N:int)<suspends>:logic =
+        ConsumeEntitlement(P, Type, ?Count := N)
 
     # The rows each tab shows (tab 0 Luck, 1 Labs, 2 Spins, 3 Passes, 4 Waves).
     Rows(Tab:int):[]store_row =
