@@ -122,7 +122,7 @@ shelf_slot := class:
 
 # The dressing props of one look in one lab (walls, lights, pipes...). Only the props of the look in use are shown.
 lab_look := class<concrete>:
-    @editable Props:[]creative_prop = array{}
+    @editable LookProps:[]creative_prop = array{}
 
 lab := class:
     Index:int
@@ -1094,7 +1094,9 @@ monster_lab_game := class(creative_device):
     OpenBook(A:agent):void =
         if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
             CloseUpgrade(P)
-            W := if (Old := BookScreens[P]) then Old else WBP_Collection{}
+            # Card art until the real Book pictures are in (the portrait HypeHUD baked for the design).
+            DefaultPic := HypeHUD._Shared.Textures.T_HH_17b7edb1d3ced0c1
+            W := if (Old := BookScreens[P]) then Old else WBP_Collection{Pic0 := DefaultPic, Pic1 := DefaultPic, Pic2 := DefaultPic, Pic3 := DefaultPic, Pic4 := DefaultPic, Pic5 := DefaultPic, Pic6 := DefaultPic, Pic7 := DefaultPic, Pic8 := DefaultPic, Pic9 := DefaultPic, Pic10 := DefaultPic, Pic11 := DefaultPic, Pic12 := DefaultPic, Pic13 := DefaultPic, Pic14 := DefaultPic, Pic15 := DefaultPic, Pic16 := DefaultPic, Pic17 := DefaultPic, Pic18 := DefaultPic, Pic19 := DefaultPic, Pic20 := DefaultPic, Pic21 := DefaultPic, Pic22 := DefaultPic, Pic23 := DefaultPic}
             if (set BookScreens[P] = W) {}
             FillBook(P, W)
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
@@ -1112,7 +1114,7 @@ monster_lab_game := class(creative_device):
                 Got := logic{Have.Find[LookCode(Sp, Page)]}
                 (true, (if (Got?) then false else true), Nm, BookPic(Sp, Page))
             else:
-                (false, true, "", false)
+                (false, true, "", BookPic(-1, 0))
         if (C := Cards[0]):
             set W.Card0Show = C(0)
             set W.Lock0 = C(1)
@@ -1656,7 +1658,7 @@ monster_lab_game := class(creative_device):
         else false
 
     ShowLook(L:int, K:int):void =
-        for (J := 0..LookCount - 1, Look := LabLooks[L * LookCount + J], Pr : Look.Props):
+        for (J := 0..LookCount - 1, Look := LabLooks[L * LookCount + J], Pr : Look.LookProps):
             if (J = K) then Pr.Show() else Pr.Hide()
 
     UseLook(P:player, K:int):void =
@@ -2404,7 +2406,8 @@ monster_lab_game := class(creative_device):
     OpenLabStore(P:player, Tab:int):void =
         if (not StandOpen[P]?, PUI := GetPlayerUI[P], S := Store?, set StandOpen[P] = true, set StoreTab[P] = Tab, set StoreSel[P] = -1):
             CloseUpgrade(P)
-            W := if (Old := StoreScreens[P]) then Old else WBP_LabStore{}
+            Ic := StealTycoon.UI.Icons.T_Store_Star
+            W := if (Old := StoreScreens[P]) then Old else WBP_LabStore{Icon0 := Ic, Icon1 := Ic, Icon2 := Ic, Icon3 := Ic}
             if (set StoreScreens[P] = W) {}
             FillStore(P, W, S, "")
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})

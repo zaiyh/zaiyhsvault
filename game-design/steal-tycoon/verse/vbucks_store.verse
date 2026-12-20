@@ -184,7 +184,8 @@ lab_store := class:
     # Call from OnPlayerAdded: re-apply owned durables, apply any consumables bought while away, then listen.
     Join(P:player)<suspends>:void =
         ApplyOwned(P)
-        if (S := GetEntitlementsChangedEvent(P, ml_item).Subscribe(OnChanged), set Subs[P] = S) {}
+        S := GetEntitlementsChangedEvent(P, ml_item).Subscribe(OnChanged)
+        if (set Subs[P] = S) {}
 
     Leave(P:player):void =
         if (S := Subs[P]) then S.Cancel()

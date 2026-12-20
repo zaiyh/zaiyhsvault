@@ -7,6 +7,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
+using { /UnrealEngine.com/Temporary/SpatialMath }
 
 per_player_test := class(creative_device):
     var NextOffset:float = 0.0
@@ -20,13 +21,10 @@ per_player_test := class(creative_device):
 
     Make(Who:?[]player):void =
         if (Root := GetSimulationEntity[]):
-            T := (/UnrealEngine.com/Temporary/SpatialMath:)FromTransform(GetTransform())
+            T := FromTransform(GetTransform())
             E := entity{}
             E.AddComponents(array{transform_component{Entity := E}, Brainstalker_Meshy.SK_BrainstalkerWalk{Entity := E}})
             Root.AddEntities(array{E})
-            E.SetGlobalTransform(transform:
-                Translation := T.Translation + vector3{Left := NextOffset, Up := 0.0, Forward := 0.0}
-                Rotation := T.Rotation
-                Scale := T.Scale)
+            E.SetGlobalTransform((/Verse.org/SpatialMath:)transform{Translation := T.Translation + (/Verse.org/SpatialMath:)vector3{Left := NextOffset, Up := 0.0, Forward := 0.0}, Rotation := T.Rotation, Scale := T.Scale})
             E.SetPresentableToPlayers(Who)
             set NextOffset += 300.0
