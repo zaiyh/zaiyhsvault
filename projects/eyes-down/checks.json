@@ -7,38 +7,38 @@
   "summary": "4 targets failed"
  },
  "look_check": {
-  "result": "FAIL",
-  "unix": 1797766846.2082744,
-  "at": "2026-12-20 06:40:46",
-  "target": "out/eyes-down/v1_g2 --day",
+  "result": "PASS",
+  "unix": 1797769856.0390809,
+  "at": "2026-12-20 07:30:56",
+  "target": "out/eyes-down/v1h --day",
   "summary": "blown 0.00%"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1797766870.2590542,
-  "at": "2026-12-20 06:41:10",
+  "unix": 1797769863.2147624,
+  "at": "2026-12-20 07:31:03",
   "target": "projects/eyes-down/studio/V1Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1797766872.4476557,
-  "at": "2026-12-20 06:41:12",
+  "unix": 1797769865.3865848,
+  "at": "2026-12-20 07:31:05",
   "target": "projects/eyes-down",
   "summary": "tech_check: 8 shots, 9 actors, 44 images (31 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1797766640.9833074,
-  "at": "2026-12-20 06:37:20",
-  "target": "out/eyes-down/v1f --cuts out/eyes-down/v1e_starts.txt",
+  "unix": 1797769839.2648427,
+  "at": "2026-12-20 07:30:39",
+  "target": "out/eyes-down/v1h --cuts out/eyes-down/v1e_starts.txt",
   "summary": ""
  },
  "shot_mix": {
-  "result": "FAIL",
-  "unix": 1797766874.7693417,
-  "at": "2026-12-20 06:41:14",
+  "result": "PASS",
+  "unix": 1797769888.7184887,
+  "at": "2026-12-20 07:31:28",
   "target": "projects/eyes-down/shots.md",
-  "summary": "W0 F50 M38 C0 I12, 1 closer"
+  "summary": "W12 F38 M38 C0 I12, 0 closer, part"
  }
 }

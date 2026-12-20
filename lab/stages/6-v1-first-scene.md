@@ -5,7 +5,7 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
 ## Do
 1. `overlap_check.py`: zero LENS lines. `tech_check.luau`: PASS (rigs, joints, accessories, faces, clips).
 2. Record that scene (10-15 s) frame by frame with `studio_rec.py`.
-3. `video_check` (motion, frozen, pops) and `look_check` on it. `shot_mix` on the real camera sizes.
+3. `video_check` (motion, frozen, pops) and `look_check` on it. `shot_mix` on the real camera sizes, with `--part` (a V1 slice: every shot at its paper size; the W/F/C shares are judged on the whole video, zaiyh 2026-12-20).
 4. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls
    clip of a similar beat. Say what to look at and the numbers.
 5. Build the rest only after his yes. His notes on this clip apply to every later scene: add them to the stage files.
