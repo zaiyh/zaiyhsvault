@@ -21,6 +21,8 @@ using { HypeHUD.MonsterShop }     # WBP_MonsterShop (shop demo), exported by Hyp
 using { HypeHUD.LuckShop }        # WBP_LuckShop: UPGRADE LUCK screen (4 rows, click or D-pad)
 using { HypeHUD.Rebirth }         # WBP_Rebirth: rebirth stand screen
 using { HypeHUD.Settings }        # WBP_Settings: settings stand screen (stats; toggles not wired yet)
+using { HypeHUD.MonsterCard }     # WBP_MonsterCard: level up / sell a shelf monster
+using { HypeHUD.Collection }      # WBP_Collection: monster book, one page per mutation
 using { HypeHUD.LuckySpin }       # WBP_LuckySpin: LUCKY SPIN panel (SPIN / BACK) under the 3D wheel
 
 MakeMsg<localizes>(S:string):message = "{S}"
@@ -37,6 +39,8 @@ lab_save := class<final><persistable>:
     Luck:int = 0
     Best:int = -1          # highest rarity ever bought (x2 milestone rewards)
     Boost:float = 0.0      # seconds of x2 money left
+    Levels:[]int = array{}  # level per shelf, same order as Jars
+    Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -92,6 +96,7 @@ shelf_slot := class:
     var Busy:logic = false          # its jar is being carried by a thief
     var Walking:logic = false       # walking home to its plinth: can't be stolen, earns nothing yet
     var WalkId:int = 0              # bumped to cancel a walk in progress
+    var Level:int = 1               # level-up card; back to 1 when a new monster lands here
 
 lab := class:
     Index:int
@@ -161,7 +166,7 @@ settings_handler := class:
 
 collect_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = if (P := player[A]) then Game.Notify(P, "Collection book: coming next update!")
+    OnPress(A:agent):void = Game.OpenBook(A)
 
 # A timed event: new sky, extra belt luck, more mutations and one featured mutation.
 event_info := struct<computes>:
@@ -275,6 +280,11 @@ monster_lab_game := class(creative_device):
     var RebirthScreens:[player]WBP_Rebirth = map{}
     var SettingsScreens:[player]WBP_Settings = map{}
     var StandOpen:[player]logic = map{}      # one stand screen at a time
+    var CardScreens:[player]WBP_MonsterCard = map{}
+    var BookScreens:[player]WBP_Collection = map{}
+    var BookPage:[player]int = map{}
+    var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
+    var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
     var SpinOpen:[player]logic = map{}
     var WheelAngle:float = 0.0           # degrees the disc has turned from WheelBase
@@ -468,8 +478,11 @@ monster_lab_game := class(creative_device):
             if (set BestRarity[P] = Save.Best) {}
             if (set SpinWait[P] = FirstSpin) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
+            if (set BookFound[P] = Save.Found) {}
+            CountPages(P)
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
+                if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
@@ -748,7 +761,11 @@ monster_lab_game := class(creative_device):
         St := if (X := Steals[P]) then X else 0
         Lk := if (X := Luck[P]) then X else 0
         Bst := if (B := BestRarity[P], Rr := Rarities[B]) then Rr.Name else "none yet"
-        set W.StatsText = MakeMsg("Time this session  {Mins} min\nRebirths  {R}\nLuck  {Lk}\nSteals this session  {St}\nBest monster  {Bst}")
+        C := if (X := Cash[P]) then X else 0.0
+        Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
+        Got := if (F := BookFound[P]) then F.Length else 0
+        All := MonsterNames.Length * Mutations.Length
+        set W.StatsText = MakeMsg("Playtime  {Mins} min\nRebirths  {R}\nCash  ${Short(C)}\nMoney/s  ${Short(Rate)}\nLuck  {Lk}\nSteals  {St}\nBest monster  {Bst}\nMonster Book  {Got} / {All}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
         var Open:logic = true
@@ -772,6 +789,214 @@ monster_lab_game := class(creative_device):
                     2
             if (Pick = 0) then set Open = false
             else FillSettings(P, W)
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
+    # ---------- monster card: level up / sell ----------
+    MaxLevel:int = 100
+    LevelMult(Lv:int)<transacts>:float = 1.0 + 0.15 * ((Lv - 1) * 1.0)
+    # Price of going from level Lv to Lv+1: a quarter of the monster's price, +12% per level.
+    LevelCost(Roll:jar_roll, Lv:int):float =
+        var C:float = JarCost(Roll) * 0.25
+        for (I := 2..Lv) do set C *= 1.12
+        C
+    # Price of N levels from Lv (fewer if it hits MaxLevel), and how many that is.
+    LevelsCost(Roll:jar_roll, Lv:int, N:int):tuple(float, int) =
+        var Total:float = 0.0
+        var Got:int = 0
+        for (I := 0..N - 1, Lv + I < MaxLevel):
+            set Total += LevelCost(Roll, Lv + I)
+            set Got += 1
+        (Total, Got)
+    SellValue(Roll:jar_roll, Lv:int):float = JarCost(Roll) * SellBack + LevelsCost(Roll, 1, Lv - 1)(0) * 0.5
+
+    OpenCard(P:player, L:int, S:int):void =
+        if (not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := CardScreens[P]) then Old else WBP_MonsterCard{}
+            if (set CardScreens[P] = W) {}
+            FillCard(P, W, L, S, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ CardLoop(P, W, L, S) }
+
+    FillCard(P:player, W:WBP_MonsterCard, L:int, S:int, Msg:string):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?):
+            Lv := Slot.Level
+            Base := JarIncome(Roll)
+            Sp := SpeciesOf(Roll)
+            set W.Pic0 = (if (Sp = 0) then true else false)
+            set W.Pic1 = (if (Sp = 1) then true else false)
+            set W.Pic2 = (if (Sp = 2) then true else false)
+            set W.Pic3 = (if (Sp = 3) then true else false)
+            set W.Pic4 = (if (Sp = 4) then true else false)
+            set W.Pic5 = (if (Sp = 5) then true else false)
+            set W.Pic6 = (if (Sp = 6) then true else false)
+            set W.Pic7 = (if (Sp = 7) then true else false)
+            set W.Pic8 = (if (Sp = 8) then true else false)
+            set W.Pic9 = (if (Sp = 9) then true else false)
+            set W.Pic10 = (if (Sp = 10) then true else false)
+            set W.Pic11 = (if (Sp = 11) then true else false)
+            set W.Pic12 = (if (Sp = 12) then true else false)
+            set W.Pic13 = (if (Sp = 13) then true else false)
+            set W.Pic14 = (if (Sp = 14) then true else false)
+            set W.MonName = MakeMsg(JarLabel(Roll))
+            set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
+            set W.MonLevel = MakeMsg(if (Lv >= MaxLevel) then "LVL {Lv} MAX" else "LVL {Lv}")
+            set W.MonIncome = MakeMsg(if (Lv >= MaxLevel) then "${Short(Base * LevelMult(Lv))}/s" else "${Short(Base * LevelMult(Lv))}/s  >  ${Short(Base * LevelMult(Lv + 1))}/s")
+            set W.Up1Price = MakeMsg(PriceText(Roll, Lv, 1))
+            set W.Up10Price = MakeMsg(PriceText(Roll, Lv, 10))
+            set W.Up100Price = MakeMsg(PriceText(Roll, Lv, 100))
+            set W.SellPrice = MakeMsg("SELL  +${Short(SellValue(Roll, Lv))}")
+            set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "+15% money per level. Every 10 levels: x2 money for 5 min!")
+        else:
+            set W.StatusText = MakeMsg("This monster is gone!")
+
+    PriceText(Roll:jar_roll, Lv:int, N:int):string =
+        Cost := LevelsCost(Roll, Lv, N)
+        if (Cost(1) = 0) then "MAX" else "${Short(Cost(0))}"
+
+    CardLoop(P:player, W:WBP_MonsterCard, L:int, S:int)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    0
+                block:
+                    W.Up1BtnClick.Await()
+                    1
+                block:
+                    W.Up10BtnClick.Await()
+                    10
+                block:
+                    W.Up100BtnClick.Await()
+                    100
+                block:
+                    W.SellBtnClick.Await()
+                    -1
+            if (Pick = 0):
+                set Open = false
+            else if (Pick < 0):
+                Msg := SellShelf(P, L, S)
+                if (Msg = "") then set Open = false else FillCard(P, W, L, S, Msg)
+            else:
+                FillCard(P, W, L, S, LevelUp(P, L, S, Pick))
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
+    LevelUp(P:player, L:int, S:int, N:int):string =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?, C := Cash[P]):
+            Lv := Slot.Level
+            Cost := LevelsCost(Roll, Lv, N)
+            if (Cost(1) = 0) then "Already max level!"
+            else if (C < Cost(0)) then "Need ${Short(Cost(0))}"
+            else if (set Cash[P] = C - Cost(0)):
+                set Slot.Level = Lv + Cost(1)
+                if (Quotient[Slot.Level, 10] > Quotient[Lv, 10]) then AddBoost(P, 300.0, "monster level {Slot.Level}")
+                SavePlayer(P)
+                "Level {Slot.Level}!"
+            else ""
+        else "It's being stolen!"
+
+    # "" = sold (the card closes).
+    SellShelf(P:player, L:int, S:int):string =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?, C := Cash[P]):
+            Back := SellValue(Roll, Slot.Level)
+            Idx := L * ShelvesPerLab + S
+            if (set Cash[P] = C + Back) {}
+            set Slot.Roll = false
+            set Slot.Level = 1
+            set Slot.Walking = false
+            set Slot.WalkId += 1
+            if (Jar := ShelfJars[Idx]) then Jar.Hide()
+            HideShelfTag(Idx)
+            ClearShelfMon(Idx)
+            Notify(P, "Sold {JarLabel(Roll)} for ${Short(Back)}")
+            SavePlayer(P)
+            ""
+        else "It's being stolen!"
+
+    # ---------- collection book ----------
+    LogFound(P:player, Roll:jar_roll):void =
+        Code := SpeciesOf(Roll) * 100 + Roll.Mutation
+        Have := if (F := BookFound[P]) then F else array{}
+        if (not Have.Find[Code], set BookFound[P] = Have + array{Code}):
+            Notify(P, "NEW in your Monster Book: {JarLabel(Roll)}!")
+            Before := if (D := PagesDone[P]) then D else 0
+            CountPages(P)
+            if (After := PagesDone[P], After > Before) then Notify(P, "BOOK PAGE COMPLETE! +10% money forever")
+
+    PageFound(P:player, Page:int)<transacts>:int =
+        Have := if (F := BookFound[P]) then F else array{}
+        var N:int = 0
+        for (Code : Have, Mod[Code, 100] = Page) do set N += 1
+        N
+
+    CountPages(P:player):void =
+        var Done:int = 0
+        for (Page := 0..Mutations.Length - 1, PageFound(P, Page) >= MonsterNames.Length) do set Done += 1
+        if (set PagesDone[P] = Done) {}
+
+    OpenBook(A:agent):void =
+        if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := BookScreens[P]) then Old else WBP_Collection{}
+            if (set BookScreens[P] = W) {}
+            FillBook(P, W)
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ BookLoop(P, W) }
+
+    FillBook(P:player, W:WBP_Collection):void =
+        Page := if (B := BookPage[P]) then B else 0
+        Have := if (F := BookFound[P]) then F else array{}
+        Got := for (Sp := 0..MonsterNames.Length - 1) do (if (Have.Find[Sp * 100 + Page]) then true else false)
+        Lock := for (G : Got) do (if (G?) then false else true)
+        if (X := Lock[0]) then set W.Lock0 = X
+        if (X := Lock[1]) then set W.Lock1 = X
+        if (X := Lock[2]) then set W.Lock2 = X
+        if (X := Lock[3]) then set W.Lock3 = X
+        if (X := Lock[4]) then set W.Lock4 = X
+        if (X := Lock[5]) then set W.Lock5 = X
+        if (X := Lock[6]) then set W.Lock6 = X
+        if (X := Lock[7]) then set W.Lock7 = X
+        if (X := Lock[8]) then set W.Lock8 = X
+        if (X := Lock[9]) then set W.Lock9 = X
+        if (X := Lock[10]) then set W.Lock10 = X
+        if (X := Lock[11]) then set W.Lock11 = X
+        if (X := Lock[12]) then set W.Lock12 = X
+        if (X := Lock[13]) then set W.Lock13 = X
+        if (X := Lock[14]) then set W.Lock14 = X
+        N := PageFound(P, Page)
+        Total := MonsterNames.Length
+        set W.PageTitle = MakeMsg(if (M := Mutations[Page], M.Name <> "") then M.Name else "Normal")
+        set W.PageCount = MakeMsg("{N} / {Total}")
+        set W.PageProgress = (N * 1.0) / (Total * 1.0)
+        set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
+        Done := if (D := PagesDone[P]) then D else 0
+        set W.StatusText = MakeMsg("Page {Page + 1} of {Mutations.Length}   |   Pages complete: {Done} (+{Done * 10}% money)")
+
+    BookLoop(P:player, W:WBP_Collection)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    0
+                block:
+                    W.PrevBtnClick.Await()
+                    -1
+                block:
+                    W.NextBtnClick.Await()
+                    1
+            if (Pick = 0):
+                set Open = false
+            else:
+                Page := if (B := BookPage[P]) then B else 0
+                Pages := Mutations.Length
+                if (Next := Mod[Page + Pick + Pages, Pages], set BookPage[P] = Next) {}
+                FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
 
@@ -1018,6 +1243,8 @@ monster_lab_game := class(creative_device):
         if (Lab := Labs[L], Slot := Lab.Slots[S], Jar := ShelfJars[L * ShelvesPerLab + S], Home := ShelfHome[L * ShelvesPerLab + S]):
             set Slot.Roll = option{Roll}
             set Slot.Busy = false
+            set Slot.Level = 1
+            if (Owner := Lab.Owner?) then LogFound(Owner, Roll)
             Idx := L * ShelvesPerLab + S
             Jar.SetMaterial(RarityMaterial(Roll.Rarity))
             if (Jar.TeleportTo[RingAt(From, Home.Rotation, ?Sc := AuraScale(Roll))]) {}
@@ -1102,7 +1329,7 @@ monster_lab_game := class(creative_device):
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
             if (Own := LabOf[P], Own = L):
-                Notify(P, "That's yours. Steal from other labs!")
+                if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.Roll?, not Slot.Busy?) then OpenCard(P, L, S)
             else if (Carrying[A]):
                 Notify(P, "You're already carrying one")
             else if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.Walking?):
@@ -1213,8 +1440,9 @@ monster_lab_game := class(creative_device):
     # ---------- money ----------
     LabRate(Lab:lab):float =
         var Total:float = 0.0
-        for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J)
-        Mult := if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
+        for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J) * LevelMult(Slot.Level)
+        Book := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
+        Mult := Book * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
         Total * Mult * X2
 
@@ -1517,7 +1745,9 @@ monster_lab_game := class(creative_device):
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1
             Bo := if (N := Boost[P]) then N else 0.0
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo}) {}
+            Lvs := for (Slot : Lab.Slots) do Slot.Level
+            Fd := if (F := BookFound[P]) then F else array{}
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd}) {}
 
     SaveLoop()<suspends>:void =
         loop:
