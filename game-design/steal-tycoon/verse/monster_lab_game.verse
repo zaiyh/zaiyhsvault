@@ -9,6 +9,7 @@ using { /Fortnite.com/Characters }
 using { /Fortnite.com/Game }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
+using { /Verse.org/Random }
 using { /Verse.org/Colors }
 using { /Verse.org/Assets }
 using { /Verse.org/Input }
@@ -30,6 +31,8 @@ lab_save := class<final><persistable>:
     Jars:[]int = array{}
     Tier:int = 1
     Luck:int = 0
+    Best:int = -1          # highest rarity ever bought (x2 milestone rewards)
+    Boost:float = 0.0      # seconds of x2 money left
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -118,6 +121,10 @@ upgrade_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.UpgradePressed(A)
 
+spin_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.SpinPressed(A)
+
 luck_handler := class:
     Game:monster_lab_game
     Amount:int
@@ -170,6 +177,10 @@ monster_lab_game := class(creative_device):
     @editable LuckAmounts:[]int = array{1, 5, 10, 100}
     @editable LuckBase:float = 100.0                     # price of luck point L = LuckBase * LuckGrowth^L
     @editable LuckGrowth:float = 1.06
+    @editable SpinButtons:[]button_device = array{}      # Lucky Wheel in the hub
+    @editable SpinSign:billboard_device = billboard_device{}
+    @editable SpinEvery:float = 900.0                    # seconds of play between free spins
+    @editable FirstSpin:float = 180.0                    # first free spin after this long
     @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -194,6 +205,9 @@ monster_lab_game := class(creative_device):
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
     var Luck:[player]int = map{}
+    var Boost:[player]float = map{}      # seconds of x2 money left
+    var SpinWait:[player]float = map{}   # seconds until the next free spin
+    var BestRarity:[player]int = map{}
     var LuckMenu:[player]int = map{}    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
     var LastHit:[agent]float = map{}
@@ -322,6 +336,10 @@ monster_lab_game := class(creative_device):
             B.SetInteractionText(MakeMsg("Buy +{N} Luck"))
             B.InteractedWithEvent.Subscribe(luck_handler{Game := Self, Amount := N}.OnPress)
         LuckSign.SetText(MakeMsg("LUCK LAB"))
+        for (B : SpinButtons):
+            B.SetInteractionText(MakeMsg("Spin the Lucky Wheel"))
+            B.InteractedWithEvent.Subscribe(spin_handler{Game := Self}.OnPress)
+        SpinSign.SetText(MakeMsg("LUCKY WHEEL\nfree spin every 15 min"))
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
             B.SetInteractionText(MakeMsg("Open Monster Shop"))
@@ -356,6 +374,9 @@ monster_lab_game := class(creative_device):
             if (set Rebirths[P] = Save.Rebirths) {}
             if (set Tiers[P] = Save.Tier) {}
             if (set Luck[P] = Save.Luck) {}
+            if (set Boost[P] = Save.Boost) {}
+            if (set BestRarity[P] = Save.Best) {}
+            if (set SpinWait[P] = FirstSpin) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
@@ -440,6 +461,43 @@ monster_lab_game := class(creative_device):
         if (P := player[A], Have := Tiers[P]):
             if (Have >= Granters.Length) then Notify(P, "Your weapon is maxed out!")
             else ShowUpgrade(P)
+
+    # ---------- x2 money ----------
+    # Boost time stacks: two 10-minute boosts = 20 minutes of x2.
+    AddBoost(P:player, Secs:float, Why:string):void =
+        Have := if (B := Boost[P]) then B else 0.0
+        if (set Boost[P] = Have + Secs):
+            Mins := if (F := Floor[Secs / 60.0]) then F else 0
+            Notify(P, "x2 MONEY +{Mins} min! ({Why})")
+
+    # First Epic, Legendary, Mythic... you ever buy: 10 minutes of x2.
+    Milestone(P:player, Rarity:int):void =
+        Had := if (B := BestRarity[P]) then B else -1
+        if (Rarity > Had, set BestRarity[P] = Rarity):
+            if (Rarity >= 3, R := Rarities[Rarity]) then AddBoost(P, 600.0, "first {R.Name}")
+
+    SpinPressed(A:agent):void =
+        if (P := player[A]):
+            Wait := if (W := SpinWait[P]) then W else 0.0
+            if (Wait > 0.0):
+                Left := if (F := Floor[Wait]) then F else 0
+                Mins := if (Q := Quotient[Left, 60]) then Q else 0
+                Notify(P, "Next free spin in {Mins + 1} min")
+            else if (set SpinWait[P] = SpinEvery):
+                Roll := GetRandomInt(1, 100)
+                if (Roll <= 35) then AddBoost(P, 300.0, "Lucky Wheel")
+                else if (Roll <= 60) then AddBoost(P, 600.0, "Lucky Wheel")
+                else if (Roll <= 68) then AddBoost(P, 1800.0, "Lucky Wheel JACKPOT")
+                else if (Roll <= 83) then GiveLuck(P, 5)
+                else if (Roll <= 88) then GiveLuck(P, 15)
+                else if (L := LabOf[P], Lab := Labs[L], C := Cash[P]):
+                    Bag := Max(500.0, LabRate(Lab) * 180.0)
+                    if (set Cash[P] = C + Bag) then Notify(P, "Lucky Wheel: +${Short(Bag)} cash!")
+                SavePlayer(P)
+
+    GiveLuck(P:player, N:int):void =
+        L := if (H := Luck[P]) then H else 0
+        if (set Luck[P] = L + N) then Notify(P, "Lucky Wheel: +{N} LUCK!")
 
     # ---------- luck ----------
     # The belt is shared, so it rolls with the best luck in the server (solo: yours).
@@ -566,6 +624,7 @@ monster_lab_game := class(creative_device):
                 PlaceJar(L, S, Item.Roll, From, -1)
                 Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
+                Milestone(P, Item.Roll.Rarity)
                 SavePlayer(P)
             # Full shelves: the new monster replaces your weakest, which sells back for half its price (solo progression).
             else if (S := WeakestShelf[Lab], Slot := Lab.Slots[S], Old := Slot.Roll?, JarIncome(Item.Roll) > JarIncome(Old) * 1.2, C := Cash[P], Jar := BeltJars[I]):
@@ -579,6 +638,7 @@ monster_lab_game := class(creative_device):
                 PlaceJar(L, S, Item.Roll, From, -1)
                 Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}! Sold {JarLabel(Old)} for ${Short(Back)}")
+                Milestone(P, Item.Roll.Rarity)
                 SavePlayer(P)
             else:
                 Notify(P, "Shelves full: nothing weaker to swap out")
@@ -808,12 +868,16 @@ monster_lab_game := class(creative_device):
         var Total:float = 0.0
         for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J)
         Mult := if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
-        Total * Mult
+        X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
+        Total * Mult * X2
 
     IncomeLoop()<suspends>:void =
         loop:
             Sleep(1.0)
             for (Lab : Labs, Lab.Owner?) do set Lab.Pending += LabRate(Lab)
+            for (P -> B : Boost, B > 0.0) do if (set Boost[P] = Max(0.0, B - 1.0)) {}
+            for (P -> W : SpinWait, W > 0.0, set SpinWait[P] = W - 1.0):
+                if (W <= 1.0) then Notify(P, "FREE SPIN ready at the Lucky Wheel!")
             Order := Ranked()
             for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab, Order)
 
@@ -918,7 +982,11 @@ monster_lab_game := class(creative_device):
     UpdateHud(P:player, Lab:lab, Order:[]player):void =
         if (W := Huds[P], C := Cash[P]):
             set W.CashText = MakeMsg("${Short(C)}")
-            set W.RateText = MakeMsg("+${Short(LabRate(Lab))}/s")
+            Bst := if (B := Boost[P], F := Floor[B]) then F else 0
+            Mins := if (Q := Quotient[Bst, 60]) then Q else 0
+            Secs := if (R := Mod[Bst, 60]) then R else 0
+            Clock := if (Secs < 10) then "{Mins}:0{Secs}" else "{Mins}:{Secs}"
+            set W.RateText = MakeMsg(if (Bst > 0) then "+${Short(LabRate(Lab))}/s  x2 {Clock}" else "+${Short(LabRate(Lab))}/s")
             set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}")
             set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
             Tr := if (T := Tiers[P]) then T else 1
@@ -1102,7 +1170,9 @@ monster_lab_game := class(creative_device):
                 if (J := Slot.Roll?) then (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk}) {}
+            Bs := if (N := BestRarity[P]) then N else -1
+            Bo := if (N := Boost[P]) then N else 0.0
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo}) {}
 
     SaveLoop()<suspends>:void =
         loop:
