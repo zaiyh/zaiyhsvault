@@ -341,6 +341,7 @@ monster_lab_game := class(creative_device):
     var BookScreens:[player]WBP_Collection = map{}
     var BookPage:[player]int = map{}
     var BookSub:[player]int = map{}
+    var BookList:[player]int = map{}   # which 6 variant tabs show on the left
     var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
     var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
@@ -1230,6 +1231,19 @@ monster_lab_game := class(creative_device):
         Total := MonsterNames.Length
         set W.PageTitle = MakeMsg(LookName(Page))
         set W.SubPageText = MakeMsg("{Sub + 1} / {Subs}")
+        # Left column: 4 list pages of 6 variant tabs; the yellow outline sits on the open variant if it's on this list page.
+        List := if (B := BookList[P]) then B else 0
+        set W.ListPage0On = logic{List = 0}
+        set W.ListPage1On = logic{List = 1}
+        set W.ListPage2On = logic{List = 2}
+        set W.ListPage3On = logic{List = 3}
+        set W.ListPageText = MakeMsg("Variants {List + 1} / {Quotient[BookLooks() + 5, 6] or 1}")
+        set W.Sel0On = logic{Page = List * 6}
+        set W.Sel1On = logic{Page = List * 6 + 1}
+        set W.Sel2On = logic{Page = List * 6 + 2}
+        set W.Sel3On = logic{Page = List * 6 + 3}
+        set W.Sel4On = logic{Page = List * 6 + 4}
+        set W.Sel5On = logic{Page = List * 6 + 5}
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
         set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
@@ -1256,6 +1270,72 @@ monster_lab_game := class(creative_device):
                 block:
                     W.SubNextBtnClick.Await()
                     2
+                block:
+                    W.Var0BtnClick.Await()
+                    100
+                block:
+                    W.Var1BtnClick.Await()
+                    101
+                block:
+                    W.Var2BtnClick.Await()
+                    102
+                block:
+                    W.Var3BtnClick.Await()
+                    103
+                block:
+                    W.Var4BtnClick.Await()
+                    104
+                block:
+                    W.Var5BtnClick.Await()
+                    105
+                block:
+                    W.Var6BtnClick.Await()
+                    106
+                block:
+                    W.Var7BtnClick.Await()
+                    107
+                block:
+                    W.Var8BtnClick.Await()
+                    108
+                block:
+                    W.Var9BtnClick.Await()
+                    109
+                block:
+                    W.Var10BtnClick.Await()
+                    110
+                block:
+                    W.Var11BtnClick.Await()
+                    111
+                block:
+                    W.Var12BtnClick.Await()
+                    112
+                block:
+                    W.Var13BtnClick.Await()
+                    113
+                block:
+                    W.Var14BtnClick.Await()
+                    114
+                block:
+                    W.Var15BtnClick.Await()
+                    115
+                block:
+                    W.Var16BtnClick.Await()
+                    116
+                block:
+                    W.Var17BtnClick.Await()
+                    117
+                block:
+                    W.Var18BtnClick.Await()
+                    118
+                block:
+                    W.Var19BtnClick.Await()
+                    119
+                block:
+                    W.Var20BtnClick.Await()
+                    120
+                block:
+                    W.Var21BtnClick.Await()
+                    121
             if (Pick = 0):
                 set Open = false
             else if (Pick = -2 or Pick = 2):
@@ -1264,10 +1344,13 @@ monster_lab_game := class(creative_device):
                 Step := if (Pick > 0) then 1 else -1
                 if (Next := Mod[Sub + Step + Subs, Subs], set BookSub[P] = Next) {}
                 FillBook(P, W)
-            else:
-                Page := if (B := BookPage[P]) then B else 0
-                Pages := BookLooks()
-                if (Next := Mod[Page + Pick + Pages, Pages], set BookPage[P] = Next, set BookSub[P] = 0) {}
+            else if (Pick >= 100):   # a variant tab on the left
+                if (set BookPage[P] = Pick - 100, set BookSub[P] = 0) {}
+                FillBook(P, W)
+            else:   # PREV / NEXT flip the variant list, 6 tabs per list page (like STB)
+                List := if (B := BookList[P]) then B else 0
+                Lists := Quotient[BookLooks() + 5, 6] or 1
+                if (Next := Mod[List + Pick + Lists, Lists], set BookList[P] = Next) {}
                 FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
