@@ -1,62 +1,60 @@
-# Monster Lab: V-Bucks plan (draft for zaiyh, 2026-12-19)
+# Monster Lab: V-Bucks plan v2 (matched to zaiyh's STB video, 2026-12-20)
 
-Nothing here is built yet. This plan waits for zaiyh's OK on the offers, prices and the 3 questions at the end.
+Nothing here is built yet. It waits for zaiyh's OK on the open questions at the end.
 
-## What Epic allows (checked 2026-12-19)
-- **Who can sell:** you must be 18+, enrolled in the Fortnite Developer Program (create.fortnite.com/enroll), and answer "Digital Purchases" in the IARC questionnaire when publishing.
-- **Prices:** 50 to 5,000 V-Bucks, in multiples of 50. All sales are final. Items work only on our island. Players can't gift them.
-- **Revenue share:** 100% of the V-Bucks value from **Jan 9 2026 to Jan 31 2027**, then 50%. That is roughly 74% of the store price now, and roughly 37% later.
-- **Labelling:** anything that gives a real advantage must be flagged `ConsequentialToGameplay` (a label, not a ban).
-- **Paid random items:** anything random you pay for counts as a paid random item. That includes a luck boost, a paid wheel spin, and a paid mutation wave, since each makes rare drops more likely. Each one must:
-  - show exact % odds before purchase;
-  - be blocked for players where `RestrictPaidRandomItems` says so (Belgium, Netherlands, Australia, Singapore, Qatar, and under-18s in the UK and Brazil);
-  - be something parents can turn off.
-- **Sales language:**
-  - No "Buy Now!", "Grab it!" or "Unlock!" style text. "Available now" is fine.
-  - No pop-up prompts for players where `RestrictDirectPromptsToPurchase` applies (much of the EU, plus minors).
-  - The store must open only when the player chooses to open it. That matches our one-button-one-screen rule.
-- **Testing:** in UEFN sessions (Live Edit or private playtest), no V-Bucks are charged and items vanish when the session ends. The Esc menu has Debug Commands: Open Storefront, Grant All, Remove, Print Owned.
+## Where the store goes
+- **Lab Store stall in the middle of the hub**, at the spot where STB has its shop. That is next to our jar shop (ShopSt0, around x -2600, y 0). Same rule as everywhere else: one button opens one screen.
+- **Hotbar item "Lab Store"**: opens the same screen from anywhere.
+- The store has tabs on the left, like STB's Premium Shop: Luck, Labs, Spins, Passes, Waves.
 
-## API we'd use (from UEFN's installed digest, `/UnrealEngine.com/Marketplace`)
-`entitlement` (MaxCount, Consumable, PaidRandomItem, PaidArea, ConsequentialToGameplay, Name, Description, Icon), `entitlement_offer` (Price = MakePriceVBucks(N), EntitlementType), `bundle_offer`, `BuyOffer`, `ShowOffersDialog` (Epic's own purchase window), `GetPurchasedEntitlements`, `GetEntitlementsChangedEvent` (the only correct place to apply a purchase), `ConsumeEntitlement`, `RestrictPaidRandomItems`, `RestrictDirectPromptsToPurchase`.
-Every item needs a square icon texture (power of two), which we make from our own art.
+## Offers (everything that sells for V-Bucks in your video, plus your Spiral Lab and spin price)
+| Where in the video | Our item | V-Bucks | Type | Random? |
+|---|---|---|---|---|
+| Luck Shop 4:52 | +1 / +5 / +10 / +100 Luck (cash price stays too) | 50 / 200 / 350 / 3,500 | one-use | **yes: odds shown** |
+| Bases menu 2:36 | **Spiral Lab** theme, more premium labs later | **800** each | permanent | no (cosmetic) |
+| Spin wheel 5:04 | Lucky Wheel spin (free spin every 15 min stays) | **100** | one-use | **yes: odds shown** |
+| Rebirth 2:28 | Premium Rebirth: keep your luck | 300 | one-use | no |
+| Level-up 6:00 | Monster level +1 (button on the monster card) | 50 | one-use | no |
+| Premium Shop 3:38 | VIP Pass: +100% cash, VIP tag, +10 s lock | 500 | permanent | no |
+| Premium Shop 3:38 | Mutation Wave now (3x chance) | 150-400 | one-use | **yes: odds shown** |
+| Fusion 4:02 | Fusion Luck Boost x2 | 500 | one-use | **yes: odds shown** |
 
-## Proposed offers: phase 1 (nothing random, so no odds UI needed)
-| # | Item | Type | What it does | V-Bucks |
-|---|------|------|--------------|---------|
-| 1 | **2x Money** | one-time (forever) | All lab income x2, stacks with rebirth and book bonuses | 400 |
-| 2 | **VIP Lab Pass** | one-time | +50% income, VIP tag over your name, gold lab sign | 600 |
-| 3 | **Auto-Collect** | one-time | Lab money flows straight to you, no walking to the pad | 300 |
-| 4 | **Extra Shelves** | one-time | +5 shelf slots in your lab | 350 |
-| 5 | **Cash Crate** (S/M/L) | consumable | 15 / 60 / 240 minutes of your current income, minimum $10K | 100 / 300 / 900 |
-| 6 | **Money Boost 30 min** | consumable | x2 income for 30 min; time adds up if you buy more | 150 |
-| 7 | **Rebirth Token** | consumable | Rebirth without losing your luck level (the "premium rebirth" idea) | 250 |
-| 8 | **Starter Bundle** | bundle | Cash Crate M + Money Boost + 1 Epic monster (fixed species) | 400 |
+- **Collection labs stay free.** For example, the Toxic Lab unlocks when you finish all the Toxic monsters, like STB's Collection Bases. Premium labs are the 800 V-Bucks row, like STB's Premium Bases.
+- A lab theme swaps the colours and materials of your lab building, sign and pads. Only the look changes; it gives no bonus. That keeps it a cosmetic item.
 
-Phase 1 needs:
-- 1 new Verse file (`vbucks_shop.verse`) with entitlements, offers and the purchase handler;
-- one in-world **SHOP stall** button that opens one shop screen (HypeHUD, from the STB shop frames), which then calls Epic's `ShowOffersDialog` / `BuyOffer`;
-- the durable perks re-applied on every join from `GetPurchasedEntitlements`;
-- 8 icons.
+## Exact odds (shown in the store before anyone buys)
+**Lucky Wheel spin** (the weights already in our code add up to 100):
+| Prize | Chance |
+|---|---|
+| x2 money 5 min | 35% |
+| x2 money 10 min | 25% |
+| +5 Luck | 15% |
+| Cash bag | 12% |
+| JACKPOT x2 money 30 min | 8% |
+| +15 Luck | 5% |
 
-Estimate: one working session, then zaiyh tests in a UEFN session (free, nothing charged).
+**Luck, Waves and Fusion boost:** the store shows a table of each rarity's chance per jar **now** and **after you buy**, worked out live from the real roll code (jar_roll.verse), so the numbers are always exact.
 
-## Phase 2 (random, needs an odds screen and region blocks)
-- **Luck Boost 15 min** (x2 luck), **Mutation Wave now** (skip the cash price), **Lucky Wheel spins** (3 / 10 packs).
-- These are STB's biggest sellers, but each must show the full % table on the offer and be hidden where restricted. That's more UI and more moderation risk, so I recommend launching phase 1 first.
+## Rules I'll build in, so it passes Epic's checks
+1. Each random item is flagged `PaidRandomItem` and shows the % table on its page before purchase.
+2. `RestrictPaidRandomItems`: players in Belgium, the Netherlands, Australia, Singapore and Qatar, plus under-18s in the UK and Brazil, and kids whose parents turned paid random items off, see those items greyed out with "Not available in your region". Everything else still works for them.
+3. `RestrictDirectPromptsToPurchase`: no V-Bucks pop-ups or "x2 available!" signs for those players. The store opens only when you press it.
+4. No "Buy Now!" or "Grab it!". Buttons show just the price ("800 V-Bucks"), and the store is called "Lab Store", never "Item Shop".
+5. `ConsequentialToGameplay` is on for luck, VIP, rebirth, level and waves (Epic requires this label), and off for lab themes.
+6. Every item has its own icon from our art. Text says the items only work in Monster Lab.
+7. Purchases are applied only through Epic's "entitlements changed" event, which is the safe way. Permanent items are re-applied every time you join.
+8. No bundles for now, which avoids Brazil's bundle rule.
 
-## What I'd NOT sell (my straight opinion)
-- **Steal shield / base lock for V-Bucks:** this blocks other players and makes the game feel pay-to-win. It's not clearly banned, but it is the kind of thing that hurts retention and draws complaints.
-- **A guaranteed ???-tier monster:** this kills the chase. The book's rarest pages should stay earned.
+## Needed from zaiyh before publishing (I can't do these)
+- Be 18+ and enrolled in the Fortnite Developer Program (create.fortnite.com/enroll).
+- Tick "Digital Purchases" on the age-rating questionnaire when publishing.
+- Test in a UEFN session: purchases are free there, nothing is charged, and items reset after the session.
 
-## Questions for zaiyh
-1. Are these offers and prices OK, or do you want changes?
-2. Phase 2 (paid luck, waves and spins with odds shown): now or later?
-3. Do you want the shop stall in the hub (next to the Lucky Wheel), or the item in the hotbar?
+## Build steps (after zaiyh's OK, after the recording)
+1. `vbucks_store.verse`: items, offers, the purchase handler and region checks.
+2. HypeHUD WBP_LabStore: tabs plus an odds table, matched to the STB Premium Shop and Luck Shop frames.
+3. A Meshy model for the Lab Store stall (~35 credits), placed in the middle; plus the hotbar item.
+4. The lab theme system plus the Spiral Lab theme. The Toxic collection lab uses the same system.
+5. Build, validate (0 invalid), then zaiyh tests.
 
-Sources:
-- https://dev.epicgames.com/documentation/fortnite/in-island-transactions-overview-in-fortnite
-- https://dev.epicgames.com/documentation/fortnite/creating-items-and-offers-in-fortnite
-- https://dev.epicgames.com/documentation/fortnite/in-island-transactions-restrictions-in-fortnite
-- https://dev.epicgames.com/documentation/fortnite/in-island-transactions-best-practices-and-debugging-in-fortnite
-- Local: UnrealEngine.digest.verse, Marketplace module
+Sources: dev.epicgames.com IIT overview, creating items and offers, restrictions, best practices; UEFN digest Marketplace module.
