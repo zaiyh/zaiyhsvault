@@ -876,6 +876,15 @@ monster_lab_game := class(creative_device):
             set W.Pic12 = (if (Sp = 12) then true else false)
             set W.Pic13 = (if (Sp = 13) then true else false)
             set W.Pic14 = (if (Sp = 14) then true else false)
+            set W.Pic15 = (if (Sp = 15) then true else false)
+            set W.Pic16 = (if (Sp = 16) then true else false)
+            set W.Pic17 = (if (Sp = 17) then true else false)
+            set W.Pic18 = (if (Sp = 18) then true else false)
+            set W.Pic19 = (if (Sp = 19) then true else false)
+            set W.Pic20 = (if (Sp = 20) then true else false)
+            set W.Pic21 = (if (Sp = 21) then true else false)
+            set W.Pic22 = (if (Sp = 22) then true else false)
+            set W.Pic23 = (if (Sp = 23) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
             set W.MonLevel = MakeMsg(if (Lv >= MaxLevel) then "LVL {Lv} MAX" else "LVL {Lv}")
@@ -1004,6 +1013,15 @@ monster_lab_game := class(creative_device):
         if (X := Lock[12]) then set W.Lock12 = X
         if (X := Lock[13]) then set W.Lock13 = X
         if (X := Lock[14]) then set W.Lock14 = X
+        if (X := Lock[15]) then set W.Lock15 = X
+        if (X := Lock[16]) then set W.Lock16 = X
+        if (X := Lock[17]) then set W.Lock17 = X
+        if (X := Lock[18]) then set W.Lock18 = X
+        if (X := Lock[19]) then set W.Lock19 = X
+        if (X := Lock[20]) then set W.Lock20 = X
+        if (X := Lock[21]) then set W.Lock21 = X
+        if (X := Lock[22]) then set W.Lock22 = X
+        if (X := Lock[23]) then set W.Lock23 = X
         N := PageFound(P, Page)
         Total := MonsterNames.Length
         set W.PageTitle = MakeMsg(if (M := Mutations[Page], M.Name <> "") then M.Name else "Normal")
