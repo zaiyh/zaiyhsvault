@@ -21,19 +21,26 @@ mutation_info := struct<computes>:
     Mult:float        # income multiplier
 
 Rarities:[]rarity_info = array:
-    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12}}
-    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3}}
-    rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0}}
+    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12} + New(array{24, 25, 26, 27})}
+    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3} + New(array{28, 29, 30, 31})}
+    rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0} + New(array{32, 33, 34})}
     rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6}}
-    rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8}}
+    rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8} + New(array{35, 36, 37})}
     rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10}}
     rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 0.0,       Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := false, Pool := array{1, 13}}
     # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
     rarity_info{Name := "Extraordinary", Weight := 0.02, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16, 20, 21, 22, 23}}
     rarity_info{Name := "???",       Weight := 0.006, Cost := 0.0,       Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := false, Pool := array{19, 17, 18}}
 
+# The 14 monsters approved 2026-12-20 (MONSTERS-NEXT.md) drop only once their models are imported and wired into
+# MonsterAssets/WalkAssets (indexes 24-37). Flip this to true in the same change as that import.
+NewMonstersLive:logic = false
+New(Ids:[]int):[]int = if (NewMonstersLive?) then Ids else array{}
+
 # Same order as the game device's MonsterAssets (PB_Mon_<Name>).
-MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim"}
+MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
+    "Beakerbug", "Sludgepup", "Boltmouse", "Petriblob", "Syringler", "Coilsnake", "Moldmunch", "Gaugeowl",
+    "Vatgator", "Clonekin", "Magnetmaw", "Reactor Rex", "Hazbrute", "Plasmaray"}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).

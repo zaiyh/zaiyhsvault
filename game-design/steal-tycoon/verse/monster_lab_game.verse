@@ -324,6 +324,7 @@ monster_lab_game := class(creative_device):
     var CardScreens:[player]WBP_MonsterCard = map{}
     var BookScreens:[player]WBP_Collection = map{}
     var BookPage:[player]int = map{}
+    var BookSub:[player]int = map{}
     var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
     var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
@@ -1014,8 +1015,22 @@ monster_lab_game := class(creative_device):
         else "It's being stolen!"
 
     # ---------- collection book ----------
+    # Book pages ("looks"): 0 Normal, 1..12 the mutations, then one page per trait (13 = Crowned ... 21 = Demon).
+    # Found codes: Species * 100 + Mutation; traits 1000000 + Species * 100 + Trait (saved in lab_save.Found).
+    BookLooks()<transacts>:int = Mutations.Length + Traits.Length - 1
+    LookCode(Sp:int, Look:int)<transacts>:int =
+        if (Look < Mutations.Length) then Sp * 100 + Look else 1000000 + Sp * 100 + (Look - Mutations.Length + 1)
+    LookName(Look:int):string =
+        if (Look = 0) then "Normal"
+        else if (M := Mutations[Look]) then M.Name
+        else if (T := Traits[Look - Mutations.Length + 1]) then T.Name
+        else "?"
+
     LogFound(P:player, Roll:jar_roll):void =
-        Code := SpeciesOf(Roll) * 100 + Roll.Mutation
+        if (Roll.Trait > 0) then LogCode(P, Roll, 1000000 + SpeciesOf(Roll) * 100 + Roll.Trait)
+        LogCode(P, Roll, SpeciesOf(Roll) * 100 + Roll.Mutation)
+
+    LogCode(P:player, Roll:jar_roll, Code:int):void =
         Have := if (F := BookFound[P]) then F else array{}
         if (not Have.Find[Code], set BookFound[P] = Have + array{Code}):
             Notify(P, "NEW in your Monster Book: {JarLabel(Roll)}!")
@@ -1026,12 +1041,12 @@ monster_lab_game := class(creative_device):
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
         var N:int = 0
-        for (Code : Have, Mod[Code, 100] = Page) do set N += 1
+        for (Sp := 0..MonsterNames.Length - 1, Have.Find[LookCode(Sp, Page)]) do set N += 1
         N
 
     CountPages(P:player):void =
         var Done:int = 0
-        for (Page := 0..Mutations.Length - 1, PageFound(P, Page) >= MonsterNames.Length) do set Done += 1
+        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= MonsterNames.Length) do set Done += 1
         if (set PagesDone[P] = Done) {}
 
     OpenBook(A:agent):void =
@@ -1043,56 +1058,148 @@ monster_lab_game := class(creative_device):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
             spawn{ BookLoop(P, W) }
 
+    # 24 cards per sub-page: sub-page 0 = monsters 0-23, sub-page 1 = 24 and up.
     FillBook(P:player, W:WBP_Collection):void =
         Page := if (B := BookPage[P]) then B else 0
+        Sub := if (B := BookSub[P]) then B else 0
         Have := if (F := BookFound[P]) then F else array{}
-        Got := for (Sp := 0..MonsterNames.Length - 1) do (if (Have.Find[Sp * 100 + Page]) then true else false)
-        Lock := for (G : Got) do (if (G?) then false else true)
-        if (X := Lock[0]) then set W.Lock0 = X
-        if (X := Lock[1]) then set W.Lock1 = X
-        if (X := Lock[2]) then set W.Lock2 = X
-        if (X := Lock[3]) then set W.Lock3 = X
-        if (X := Lock[4]) then set W.Lock4 = X
-        if (X := Lock[5]) then set W.Lock5 = X
-        if (X := Lock[6]) then set W.Lock6 = X
-        if (X := Lock[7]) then set W.Lock7 = X
-        if (X := Lock[8]) then set W.Lock8 = X
-        if (X := Lock[9]) then set W.Lock9 = X
-        if (X := Lock[10]) then set W.Lock10 = X
-        if (X := Lock[11]) then set W.Lock11 = X
-        if (X := Lock[12]) then set W.Lock12 = X
-        if (X := Lock[13]) then set W.Lock13 = X
-        if (X := Lock[14]) then set W.Lock14 = X
-        if (X := Lock[15]) then set W.Lock15 = X
-        if (X := Lock[16]) then set W.Lock16 = X
-        if (X := Lock[17]) then set W.Lock17 = X
-        if (X := Lock[18]) then set W.Lock18 = X
-        if (X := Lock[19]) then set W.Lock19 = X
-        if (X := Lock[20]) then set W.Lock20 = X
-        if (X := Lock[21]) then set W.Lock21 = X
-        if (X := Lock[22]) then set W.Lock22 = X
-        if (X := Lock[23]) then set W.Lock23 = X
+        Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+        Cards := for (K := 0..23):
+            Sp := Sub * 24 + K
+            if (Nm := MonsterNames[Sp]):
+                Got := logic{Have.Find[LookCode(Sp, Page)]}
+                (true, (if (Got?) then false else true), Nm, BookPic(Sp, Page))
+            else:
+                (false, true, "", false)
+        if (C := Cards[0]):
+            set W.Card0Show = C(0)
+            set W.Lock0 = C(1)
+            set W.Name0 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic0 = Pic
+        if (C := Cards[1]):
+            set W.Card1Show = C(0)
+            set W.Lock1 = C(1)
+            set W.Name1 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic1 = Pic
+        if (C := Cards[2]):
+            set W.Card2Show = C(0)
+            set W.Lock2 = C(1)
+            set W.Name2 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic2 = Pic
+        if (C := Cards[3]):
+            set W.Card3Show = C(0)
+            set W.Lock3 = C(1)
+            set W.Name3 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic3 = Pic
+        if (C := Cards[4]):
+            set W.Card4Show = C(0)
+            set W.Lock4 = C(1)
+            set W.Name4 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic4 = Pic
+        if (C := Cards[5]):
+            set W.Card5Show = C(0)
+            set W.Lock5 = C(1)
+            set W.Name5 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic5 = Pic
+        if (C := Cards[6]):
+            set W.Card6Show = C(0)
+            set W.Lock6 = C(1)
+            set W.Name6 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic6 = Pic
+        if (C := Cards[7]):
+            set W.Card7Show = C(0)
+            set W.Lock7 = C(1)
+            set W.Name7 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic7 = Pic
+        if (C := Cards[8]):
+            set W.Card8Show = C(0)
+            set W.Lock8 = C(1)
+            set W.Name8 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic8 = Pic
+        if (C := Cards[9]):
+            set W.Card9Show = C(0)
+            set W.Lock9 = C(1)
+            set W.Name9 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic9 = Pic
+        if (C := Cards[10]):
+            set W.Card10Show = C(0)
+            set W.Lock10 = C(1)
+            set W.Name10 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic10 = Pic
+        if (C := Cards[11]):
+            set W.Card11Show = C(0)
+            set W.Lock11 = C(1)
+            set W.Name11 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic11 = Pic
+        if (C := Cards[12]):
+            set W.Card12Show = C(0)
+            set W.Lock12 = C(1)
+            set W.Name12 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic12 = Pic
+        if (C := Cards[13]):
+            set W.Card13Show = C(0)
+            set W.Lock13 = C(1)
+            set W.Name13 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic13 = Pic
+        if (C := Cards[14]):
+            set W.Card14Show = C(0)
+            set W.Lock14 = C(1)
+            set W.Name14 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic14 = Pic
+        if (C := Cards[15]):
+            set W.Card15Show = C(0)
+            set W.Lock15 = C(1)
+            set W.Name15 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic15 = Pic
+        if (C := Cards[16]):
+            set W.Card16Show = C(0)
+            set W.Lock16 = C(1)
+            set W.Name16 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic16 = Pic
+        if (C := Cards[17]):
+            set W.Card17Show = C(0)
+            set W.Lock17 = C(1)
+            set W.Name17 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic17 = Pic
+        if (C := Cards[18]):
+            set W.Card18Show = C(0)
+            set W.Lock18 = C(1)
+            set W.Name18 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic18 = Pic
+        if (C := Cards[19]):
+            set W.Card19Show = C(0)
+            set W.Lock19 = C(1)
+            set W.Name19 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic19 = Pic
+        if (C := Cards[20]):
+            set W.Card20Show = C(0)
+            set W.Lock20 = C(1)
+            set W.Name20 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic20 = Pic
+        if (C := Cards[21]):
+            set W.Card21Show = C(0)
+            set W.Lock21 = C(1)
+            set W.Name21 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic21 = Pic
+        if (C := Cards[22]):
+            set W.Card22Show = C(0)
+            set W.Lock22 = C(1)
+            set W.Name22 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic22 = Pic
+        if (C := Cards[23]):
+            set W.Card23Show = C(0)
+            set W.Lock23 = C(1)
+            set W.Name23 = MakeMsg(C(2))
+            if (Pic := C(3)?) then set W.Pic23 = Pic
         N := PageFound(P, Page)
         Total := MonsterNames.Length
-        set W.PageTitle = MakeMsg(if (M := Mutations[Page], M.Name <> "") then M.Name else "Normal")
-        # Variant pages show the monsters in that variant's colour (tint groups in the Collection design).
-        set W.TintRadiantOn = logic{Page = 1}
-        set W.TintToxicOn = logic{Page = 2}
-        set W.TintFrozenOn = logic{Page = 3}
-        set W.TintMoltenOn = logic{Page = 4}
-        set W.TintShadowOn = logic{Page = 5}
-        set W.TintGhostOn = logic{Page = 6}
-        set W.TintCosmicOn = logic{Page = 7}
-        set W.TintGlitchOn = logic{Page = 8}
-        set W.TintPrismOn = logic{Page = 9}
-        set W.TintCandyOn = logic{Page = 10}
-        set W.TintDiamondOn = logic{Page = 11}
-        set W.TintCrimsonOn = logic{Page = 12}
+        set W.PageTitle = MakeMsg(LookName(Page))
+        set W.SubPageText = MakeMsg("{Sub + 1} / {Subs}")
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
         set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
         Done := if (D := PagesDone[P]) then D else 0
-        set W.StatusText = MakeMsg("Page {Page + 1} of {Mutations.Length}   |   Pages complete: {Done} (+{Done * 10}% money)")
+        set W.StatusText = MakeMsg("Page {Page + 1} of {BookLooks()}   |   Pages complete: {Done} (+{Done * 10}% money)")
 
     BookLoop(P:player, W:WBP_Collection)<suspends>:void =
         var Open:logic = true
@@ -1108,12 +1215,24 @@ monster_lab_game := class(creative_device):
                 block:
                     W.NextBtnClick.Await()
                     1
+                block:
+                    W.SubPrevBtnClick.Await()
+                    -2
+                block:
+                    W.SubNextBtnClick.Await()
+                    2
             if (Pick = 0):
                 set Open = false
+            else if (Pick = -2 or Pick = 2):
+                Sub := if (B := BookSub[P]) then B else 0
+                Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+                Step := if (Pick > 0) then 1 else -1
+                if (Next := Mod[Sub + Step + Subs, Subs], set BookSub[P] = Next) {}
+                FillBook(P, W)
             else:
                 Page := if (B := BookPage[P]) then B else 0
-                Pages := Mutations.Length
-                if (Next := Mod[Page + Pick + Pages, Pages], set BookPage[P] = Next) {}
+                Pages := BookLooks()
+                if (Next := Mod[Page + Pick + Pages, Pages], set BookPage[P] = Next, set BookSub[P] = 0) {}
                 FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
