@@ -102,8 +102,8 @@ def common(parts, wall_glow=True):
         parts.append(cut(b, box('c', -W / 2 + T + 0.42, W / 2 - T - 0.42, T + 0.42, D - T - 0.42, zf - 1, zf + 1, 'Glow', R - T - 0.42)))
     # inner wainscot + glow strip on both floors, door gap on floor 1
     for zf, door in ((F1, True), (F2, False)):
-        wa = shell_band('Wainscot', zf, zf + 1.1, 0.05, 'Wall', inner=True)
-        ws = shell_band('WallGlow', zf + 1.1, zf + 1.18, 0.07, 'Glow', inner=True) if wall_glow else None
+        wa = shell_band('Wainscot', zf, zf + 0.65, 0.05, 'Wall', inner=True)   # stays under the big windows
+        ws = shell_band('WallGlow', zf + 0.65, zf + 0.73, 0.07, 'Glow', inner=True) if wall_glow else None
         for o in (wa, ws):
             if o and door: cut(o, box('d', -2.15, 2.15, -1, T + 0.5, zf - 1, zf + 3, 'Wall'))
             if o: parts.append(o)
@@ -126,10 +126,10 @@ def common(parts, wall_glow=True):
     for sx in (-1, 1): parts.append(box('PillarGlow', sx * 3.05 - 0.09, sx * 3.05 + 0.09, -0.53, -0.43, 0.56, F1 + 4.24, 'Glow'))
 
 
-WIN = [('F', -6.4, 2.2, 3.0, 1.5), ('F', 6.4, 2.2, 3.0, 1.5), ('F', -6.4, 6.3, 3.0, 1.5), ('F', 0.0, 6.3, 5.0, 1.5), ('F', 6.4, 6.3, 3.0, 1.5),
-       ('B', -5.0, 2.2, 3.4, 1.5), ('B', 5.0, 6.3, 3.4, 1.5), ('B', -5.0, 6.3, 3.4, 1.5)]
+WIN = [('F', -6.4, 2.25, 4.4, 2.4), ('F', 6.4, 2.25, 4.4, 2.4), ('F', -6.4, 6.4, 4.4, 2.4), ('F', 0.0, 6.4, 5.6, 2.4), ('F', 6.4, 6.4, 4.4, 2.4),
+       ('B', -5.0, 2.25, 4.6, 2.4), ('B', 5.0, 6.4, 4.6, 2.4), ('B', -5.0, 6.4, 4.6, 2.4)]   # big windows: rivals can see in to steal
 for _f in 'LR':
-    for _y in (3.6, 8.0, 12.4): WIN += [(_f, _y, 2.2, 2.6, 1.5), (_f, _y, 6.3, 2.6, 1.5)]   # same list as lab_pod.py
+    for _y in (3.6, 8.0, 12.4): WIN += [(_f, _y, 2.25, 3.4, 2.4), (_f, _y, 6.4, 3.4, 2.4)]   # same list as lab_pod.py
 
 
 def pill(cx, cy, cz, w, h, depth, axis, material='Rug'):

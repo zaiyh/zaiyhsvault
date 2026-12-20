@@ -65,11 +65,11 @@ def stadium(name, cx, cy, cz, w, h, depth, axis, material):
     return box(name, cx - depth / 2, cx + depth / 2, cy - w / 2, cy + w / 2, cz - h / 2, cz + h / 2, material, 'X', min(w, h) / 2 * 0.98)
 
 # ---- windows: (face, along, z_centre, w, h) ; face F=front(y=0) B=back(y=D) L=x-  R=x+
-WIN = [('F', -6.4, 2.2, 3.0, 1.5), ('F', 6.4, 2.2, 3.0, 1.5), ('F', -6.4, 6.3, 3.0, 1.5), ('F', 0.0, 6.3, 5.0, 1.5), ('F', 6.4, 6.3, 3.0, 1.5),
-       ('B', -5.0, 2.2, 3.4, 1.5), ('B', 5.0, 6.3, 3.4, 1.5), ('B', -5.0, 6.3, 3.4, 1.5)]
+WIN = [('F', -6.4, 2.25, 4.4, 2.4), ('F', 6.4, 2.25, 4.4, 2.4), ('F', -6.4, 6.4, 4.4, 2.4), ('F', 0.0, 6.4, 5.6, 2.4), ('F', 6.4, 6.4, 4.4, 2.4),
+       ('B', -5.0, 2.25, 4.6, 2.4), ('B', 5.0, 6.4, 4.6, 2.4), ('B', -5.0, 6.4, 4.6, 2.4)]   # big windows: rivals can see in to steal
 for f in 'LR':
     for y in (3.6, 8.0, 12.4):
-        WIN.append((f, y, 2.2, 2.6, 1.5)); WIN.append((f, y, 6.3, 2.6, 1.5))
+        WIN.append((f, y, 2.25, 3.4, 2.4)); WIN.append((f, y, 6.4, 3.4, 2.4))
 def win_pos(face, a):
     if face == 'F': return (a, 0.0, 'Y')
     if face == 'B': return (a, D, 'Y')
