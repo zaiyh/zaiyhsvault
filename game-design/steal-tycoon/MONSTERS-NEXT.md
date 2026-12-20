@@ -65,5 +65,5 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 - Like the "luck side" in his STB video: a **second belt in the hub, the Star Side**, beside the main belt.
 - **Traits only come off the Star Side.** Monsters on the main belt never have traits.
 - **Luck multiplies the trait rate** on the Star Side. The more Luck you have, the more often a trait (Crowned ... Demon) spawns. The odds table in the Lab Store's Luck tab then also shows trait chances now -> after.
-- Map work: belt path + Star Side sign/arch in the hub, styled from his video frames (pull matching frames before building).
+- Map work: belt path + a STAR-style gate (star shape, not a clover; zaiyh 2026-12-20) where the Star Side path starts, joining the main belt, styled from his video frames (pull matching frames before building).
 - Open for zaiyh when we build it: should the Star Side's monsters cost more, or only be open above some Luck level?
