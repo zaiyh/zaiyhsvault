@@ -19,6 +19,9 @@ using { /UnrealEngine.com/Temporary/UI }
 using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
 using { HypeHUD.MonsterShop }     # WBP_MonsterShop (shop demo), exported by HypeHUD
 using { HypeHUD.LuckShop }        # WBP_LuckShop: UPGRADE LUCK screen (4 rows, click or D-pad)
+using { HypeHUD.Rebirth }         # WBP_Rebirth: rebirth stand screen
+using { HypeHUD.Settings }        # WBP_Settings: settings stand screen (stats; toggles not wired yet)
+using { HypeHUD.LuckySpin }       # WBP_LuckySpin: LUCKY SPIN panel (SPIN / BACK) under the 3D wheel
 
 MakeMsg<localizes>(S:string):message = "{S}"
 
@@ -76,6 +79,10 @@ RarityMaterial(R:int):material =
         _ => Materials.MI_Aura_Secret{}
 
 NoProp()<transacts>:?creative_prop = false
+
+# Lucky Wheel wedge weights, clockwise from the pointer (x2 5m, cash, x2 10m, +5 luck, x2 5m, +15 luck, x2 10m, x2 30m)
+WheelWeights:[]int = array{18, 12, 12, 15, 17, 5, 13, 8}
+WheelNames:[]string = array{"x2 money for 5 min!", "a CASH BAG!", "x2 money for 10 min!", "+5 LUCK!", "x2 money for 5 min!", "+15 LUCK!", "x2 money for 10 min!", "JACKPOT: x2 money for 30 min!"}
 
 JarCost(J:jar_roll):float =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult else 0.0
@@ -141,7 +148,20 @@ upgrade_handler := class:
 
 spin_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.SpinPressed(A)
+    OnPress(A:agent):void = Game.OpenSpin(A)
+
+# Back-wall stands in every lab (build: ML2_Stand<Kind><Lab>). Any lab's stand works for any player.
+rebirth_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenRebirth(A)
+
+settings_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenSettings(A)
+
+collect_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = if (P := player[A]) then Game.Notify(P, "Collection book: coming next update!")
 
 # A timed event: new sky, extra belt luck, more mutations and one featured mutation.
 event_info := struct<computes>:
@@ -209,6 +229,15 @@ monster_lab_game := class(creative_device):
     @editable LuckGrowth:float = 1.06
     @editable SpinButtons:[]button_device = array{}      # Lucky Wheel in the hub
     @editable SpinSign:billboard_device = billboard_device{}
+    @editable RebirthButtons:[]button_device = array{}   # ML2_StandRebirth<L>Btn
+    @editable SettingsButtons:[]button_device = array{}  # ML2_StandSettings<L>Btn
+    @editable CollectButtons:[]button_device = array{}   # ML2_StandCollect<L>Btn
+    @editable RebirthLuck:int = 150          # luck needed for rebirth 1; +RebirthLuckStep per rebirth after
+    @editable RebirthLuckStep:int = 100
+    @editable RebirthLockBonus:float = 10.0  # seconds of door lock added per rebirth
+    @editable WheelDisc:creative_prop = creative_prop{}   # SM_LuckyWheel disc on the Meshy stand; spins on its axle
+    @editable WheelDir:float = -1.0                        # editor test: +45 deg about the axle moves wedge 7 to the pointer, so -1 lands wedge K
+    @editable SpinSeconds:float = 6.0
     @editable SpinEvery:float = 900.0                    # seconds of play between free spins
     @editable FirstSpin:float = 180.0                    # first free spin after this long
     @editable EventSkies:[]day_sequence_device = array{} # one sky per event, faded in while it runs
@@ -241,6 +270,15 @@ monster_lab_game := class(creative_device):
     var Luck:[player]int = map{}
     var Boost:[player]float = map{}      # seconds of x2 money left
     var SpinWait:[player]float = map{}   # seconds until the next free spin
+    var WheelBusy:logic = false
+    var SpinScreens:[player]WBP_LuckySpin = map{}
+    var RebirthScreens:[player]WBP_Rebirth = map{}
+    var SettingsScreens:[player]WBP_Settings = map{}
+    var StandOpen:[player]logic = map{}      # one stand screen at a time
+    var JoinedAt:[player]float = map{}       # session clock for the stats page
+    var SpinOpen:[player]logic = map{}
+    var WheelAngle:float = 0.0           # degrees the disc has turned from WheelBase
+    var WheelBase:rotation = IdentityRotation()
     var BestRarity:[player]int = map{}
     var LuckShops:[player]WBP_LuckShop = map{}
     var LuckOpen:[player]logic = map{}
@@ -379,6 +417,16 @@ monster_lab_game := class(creative_device):
             B.SetInteractionText(MakeMsg("Spin the Lucky Wheel"))
             B.InteractedWithEvent.Subscribe(spin_handler{Game := Self}.OnPress)
         SpinSign.SetText(MakeMsg("LUCKY WHEEL\nfree spin every 15 min"))
+        for (B : RebirthButtons):
+            B.SetInteractionText(MakeMsg("Rebirth"))
+            B.InteractedWithEvent.Subscribe(rebirth_handler{Game := Self}.OnPress)
+        for (B : SettingsButtons):
+            B.SetInteractionText(MakeMsg("Settings"))
+            B.InteractedWithEvent.Subscribe(settings_handler{Game := Self}.OnPress)
+        for (B : CollectButtons):
+            B.SetInteractionText(MakeMsg("Collection"))
+            B.InteractedWithEvent.Subscribe(collect_handler{Game := Self}.OnPress)
+        set WheelBase = WheelDisc.GetTransform().Rotation
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
             B.SetInteractionText(MakeMsg("Open Monster Shop"))
@@ -413,6 +461,7 @@ monster_lab_game := class(creative_device):
             Save := if (S := Saves[P]) then S else lab_save{}
             if (set Cash[P] = Save.Cash) {}
             if (set Rebirths[P] = Save.Rebirths) {}
+            if (set JoinedAt[P] = GetSimulationElapsedTime()) {}
             if (set Tiers[P] = Save.Tier) {}
             if (set Luck[P] = Save.Luck) {}
             if (set Boost[P] = Save.Boost) {}
@@ -517,24 +566,214 @@ monster_lab_game := class(creative_device):
         if (Rarity > Had, set BestRarity[P] = Rarity):
             if (Rarity >= 3, R := Rarities[Rarity]) then AddBoost(P, 600.0, "first {R.Name}")
 
-    SpinPressed(A:agent):void =
-        if (P := player[A]):
-            Wait := if (W := SpinWait[P]) then W else 0.0
-            if (Wait > 0.0):
-                Left := if (F := Floor[Wait]) then F else 0
-                Mins := if (Q := Quotient[Left, 60]) then Q else 0
-                Notify(P, "Next free spin in {Mins + 1} min")
-            else if (set SpinWait[P] = SpinEvery):
-                Roll := GetRandomInt(1, 100)
-                if (Roll <= 35) then AddBoost(P, 300.0, "Lucky Wheel")
-                else if (Roll <= 60) then AddBoost(P, 600.0, "Lucky Wheel")
-                else if (Roll <= 68) then AddBoost(P, 1800.0, "Lucky Wheel JACKPOT")
-                else if (Roll <= 83) then GiveLuck(P, 5)
-                else if (Roll <= 88) then GiveLuck(P, 15)
-                else if (L := LabOf[P], Lab := Labs[L], C := Cash[P]):
-                    Bag := Max(500.0, LabRate(Lab) * 180.0)
-                    if (set Cash[P] = C + Bag) then Notify(P, "Lucky Wheel: +${Short(Bag)} cash!")
-                SavePlayer(P)
+    # One button opens one screen (LESSONS.md): the panel sits low so the 3D wheel above stays in view.
+    OpenSpin(A:agent):void =
+        if (P := player[A], not SpinOpen[P]?, PUI := GetPlayerUI[P], set SpinOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := SpinScreens[P]) then Old else WBP_LuckySpin{}
+            if (set SpinScreens[P] = W) {}
+            FillSpin(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ SpinLoop(P, W) }
+
+    FillSpin(P:player, W:WBP_LuckySpin, Msg:string):void =
+        Wait := if (X := SpinWait[P]) then X else 0.0
+        Left := if (F := Ceil[Wait]) then F else 0
+        Mins := if (Q := Quotient[Left, 60]) then Q else 0
+        Secs := Left - Mins * 60
+        Pad := if (Secs < 10) then "0" else ""
+        set W.SpinInfo = MakeMsg(if (Wait > 0.0) then "Free spin in {Mins}:{Pad}{Secs}" else "FREE SPIN READY!")
+        set W.SpinReady = if (Wait > 0.0) then false else true
+        if (Msg <> "") then set W.SpinResult = MakeMsg(Msg)
+
+    SpinLoop(P:player, W:WBP_LuckySpin)<suspends>:void =
+        set W.SpinResult = MakeMsg("Spin for x2 money, luck or cash!")
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.SpinBtnClick.Await()
+                    1
+                block:
+                    W.BackBtnClick.Await()
+                    0
+                block:
+                    Sleep(1.0)      # keeps the countdown ticking
+                    2
+            if (Pick = 0) then set Open = false
+            else if (Pick = 1) then FillSpin(P, W, SpinPressed(P))
+            else FillSpin(P, W, "")
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set SpinOpen[P] = false) {}
+
+    SpinPressed(P:player):string =
+        Wait := if (X := SpinWait[P]) then X else 0.0
+        if (Wait > 0.0):
+            "Not ready yet - come back when the timer hits 0"
+        else if (WheelBusy?):
+            "The wheel is already spinning, wait a moment!"
+        else if (set SpinWait[P] = SpinEvery):
+            set WheelBusy = true
+            spawn{ SpinWheel(P, PickWedge()) }
+            "Spinning..."
+        else:
+            ""
+
+    # Wedge K is centred K*45 deg clockwise from the pointer (see blender/wheel_face.py). Weights sum to 100.
+    PickWedge()<transacts>:int =
+        var Roll:int = GetRandomInt(1, 100)
+        var Pick:int = 7
+        var Found:logic = false
+        for (I -> W : WheelWeights):
+            if (not Found?):
+                set Roll -= W
+                if (Roll <= 0):
+                    set Pick = I
+                    set Found = true
+        Pick
+
+    # The disc turns on its own axle (mesh local Y) with an ease-out over SpinSeconds and stops inside wedge K.
+    # Steps stay under 180 deg so MoveTo never takes the short way round.
+    SpinWheel(P:player, K:int)<suspends>:void =
+        Base := WheelBase
+        Pos := WheelDisc.GetTransform().Translation
+        Axis := Base.GetLocalRight()
+        Jitter := GetRandomFloat(-14.0, 14.0)
+        Target := 45.0 * (K * 1.0) + Jitter
+        Have := WheelAngle - 360.0 * (if (F := Floor[WheelAngle / 360.0]) then F * 1.0 else 0.0)
+        Gap := Target - Have
+        Delta := 360.0 * 5.0 + (if (Gap < 0.0) then Gap + 360.0 else Gap)
+        Steps := 60
+        for (I := 1..Steps):
+            T := (I * 1.0) / (Steps * 1.0)
+            Ease := 1.0 - (1.0 - T) * (1.0 - T) * (1.0 - T)
+            A := Have + Delta * Ease
+            WheelDisc.MoveTo(Pos, Base.RotateBy(MakeRotation(Axis, DegreesToRadians(A * WheelDir))), SpinSeconds / (Steps * 1.0))
+        set WheelAngle = Have + Delta
+        set WheelBusy = false
+        GiveWedge(P, K)
+        SavePlayer(P)
+        if (SpinOpen[P]?, W := SpinScreens[P], Name := WheelNames[K]) then FillSpin(P, W, "You won {Name}")
+
+    GiveWedge(P:player, K:int):void =
+        if (K = 0 or K = 4) then AddBoost(P, 300.0, "Lucky Wheel")
+        else if (K = 2 or K = 6) then AddBoost(P, 600.0, "Lucky Wheel")
+        else if (K = 7) then AddBoost(P, 1800.0, "Lucky Wheel JACKPOT")
+        else if (K = 3) then GiveLuck(P, 5)
+        else if (K = 5) then GiveLuck(P, 15)
+        else if (L := LabOf[P], Lab := Labs[L], C := Cash[P]):
+            Bag := Max(500.0, LabRate(Lab) * 180.0)
+            if (set Cash[P] = C + Bag) then Notify(P, "Lucky Wheel: +${Short(Bag)} cash!")
+
+    # ---------- rebirth stand ----------
+    RebirthNeed(R:int)<transacts>:int = RebirthLuck + RebirthLuckStep * R
+
+    OpenRebirth(A:agent):void =
+        if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := RebirthScreens[P]) then Old else WBP_Rebirth{}
+            if (set RebirthScreens[P] = W) {}
+            FillRebirth(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ RebirthLoop(P, W) }
+
+    FillRebirth(P:player, W:WBP_Rebirth, Msg:string):void =
+        R := if (X := Rebirths[P]) then X else 0
+        Lk := if (X := Luck[P]) then X else 0
+        Need := RebirthNeed(R)
+        T := if (X := Tiers[P]) then X else 1
+        NextT := Min(Granters.Length, Max(T, R + 2))
+        set W.RewardMulti = MakeMsg("x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}")
+        LockAdd := if (F := Floor[RebirthLockBonus]) then F else 10
+        set W.RewardLock = MakeMsg("+{LockAdd} s")
+        set W.RewardWeapon = MakeMsg(if (NextT > T) then "Tier {NextT}" else "Maxed")
+        set W.LuckProgress = Min(1.0, (Lk * 1.0) / (Need * 1.0))
+        set W.LuckReqText = MakeMsg("LUCK {Lk} / {Need}")
+        set W.RebirthCount = MakeMsg("Rebirths: {R}")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else if (Lk >= Need) then "Ready to rebirth!" else "Buy luck at the Luck Lab to reach {Need}")
+
+    RebirthLoop(P:player, W:WBP_Rebirth)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.RebirthBtnClick.Await()
+                    1
+                block:
+                    W.CloseBtnClick.Await()
+                    0
+            if (Pick = 0) then set Open = false
+            else FillRebirth(P, W, DoRebirth(P))
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
+    # Resets luck only; cash, monsters and the weapon stay. Gives more income, longer lock and a free weapon tier.
+    DoRebirth(P:player):string =
+        R := if (X := Rebirths[P]) then X else 0
+        Lk := if (X := Luck[P]) then X else 0
+        Need := RebirthNeed(R)
+        if (Lk < Need):
+            "Need {Need} luck (you have {Lk})"
+        else if (set Rebirths[P] = R + 1, set Luck[P] = 0):
+            T := if (X := Tiers[P]) then X else 1
+            NextT := Min(Granters.Length, Max(T, R + 2))
+            if (NextT > T, G := Granters[NextT - 1], set Tiers[P] = NextT):
+                G.GrantItem(P)
+                RefreshUpgrade(P)
+            SavePlayer(P)
+            Notify(P, "REBIRTH {R + 1}! Money x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}")
+            "Rebirth {R + 1} done! Luck is back to 0"
+        else:
+            ""
+
+    # ---------- settings stand ----------
+    OpenSettings(A:agent):void =
+        if (P := player[A], not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := SettingsScreens[P]) then Old else WBP_Settings{}
+            if (set SettingsScreens[P] = W) {}
+            FillSettings(P, W)
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ SettingsLoop(P, W) }
+
+    # shortcut: toggles show SOON - no music track in the game yet, and monster tags are shared billboards (can't hide per player).
+    FillSettings(P:player, W:WBP_Settings):void =
+        set W.MusicText = MakeMsg("SOON")
+        set W.SfxText = MakeMsg("SOON")
+        set W.TagsText = MakeMsg("SOON")
+        Mins := if (T := JoinedAt[P], F := Floor[(GetSimulationElapsedTime() - T) / 60.0]) then F else 0
+        R := if (X := Rebirths[P]) then X else 0
+        St := if (X := Steals[P]) then X else 0
+        Lk := if (X := Luck[P]) then X else 0
+        Bst := if (B := BestRarity[P], Rr := Rarities[B]) then Rr.Name else "none yet"
+        set W.StatsText = MakeMsg("Time this session  {Mins} min\nRebirths  {R}\nLuck  {Lk}\nSteals this session  {St}\nBest monster  {Bst}")
+
+    SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    0
+                block:
+                    W.MusicBtnClick.Await()
+                    1
+                block:
+                    W.SfxBtnClick.Await()
+                    1
+                block:
+                    W.TagsBtnClick.Await()
+                    1
+                block:
+                    Sleep(5.0)
+                    2
+            if (Pick = 0) then set Open = false
+            else FillSettings(P, W)
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
 
     GiveLuck(P:player, N:int):void =
         L := if (H := Luck[P]) then H else 0
@@ -1012,7 +1251,8 @@ monster_lab_game := class(creative_device):
             Door.AddToIgnoreList(P)
             Door.Enable()
             Notify(P, "Door locked!")
-            Secs := if (I := Floor[LockSeconds]) then I else 60
+            Rb := if (R := Rebirths[P]) then R * 1.0 else 0.0
+            Secs := if (I := Floor[LockSeconds + RebirthLockBonus * Rb]) then I else 60
             for (Left := 0..Secs - 1):
                 set Lab.LockLeft = Secs - Left
                 if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("LOCKED {Secs - Left}s"))
