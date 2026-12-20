@@ -283,3 +283,13 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
    (crown, sparkles, bubbles, ghost wisps, sparks, flames, stars, Giant = scaled, Demon = red aura + red eyes). 38 x 9 = 342 more.
    Book total: 13 mutation looks + 9 traits = 22 looks x 38 monsters = 836 pictures (128 px, compressed: ~13 MB).
    Needs the trait effects built first (they are also what players see on belt monsters).
+
+## Reference frames 2026-12-20 (refs/stb-2026-12-20/)
+- luck_gate_540/544: STB's luck side = square gold-trim gate, clover badge on top, glowing green portal, right next to the
+  Wave Shop, its path joins the red carpet. Ours: star gate (meshy/raw/star_gate) at the same spot, StarGates[0].
+- premium_shop_340/530: small striped-awning stall by the Eternal Machine. Ours: meshy/raw/labstore_stall, hooks to
+  shop_open_handler (StoreAgent).
+- bases_menu_240: STB picks base looks in ONE "Bases" screen (Collection Bases free on top, Premium Bases 800 V-Bucks
+  below). Ours for now: Labs tab of the Lab Store, press an owned look to use it (LabLooks / UseLook).
+  Idea for later (ask zaiyh): a Lab Looks screen like that, with Toxic + future collection labs.
+- theme_base_130: a themed base in use (whole base re-dressed, not just a colour).
