@@ -14,18 +14,18 @@
   "summary": "blown 0.00%"
  },
  "overlap_check": {
-  "result": "FAIL",
-  "unix": 1797774834.3823917,
-  "at": "2026-12-20 08:53:54",
+  "result": "PASS",
+  "unix": 1797777015.763028,
+  "at": "2026-12-20 09:30:15",
   "target": "projects/eyes-down/studio/Shots.lua",
-  "summary": "0 LENS shots, 1 to fix"
+  "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1797774063.0139043,
-  "at": "2026-12-20 08:41:03",
+  "unix": 1797777048.072675,
+  "at": "2026-12-20 09:30:48",
   "target": "projects/eyes-down",
-  "summary": "tech_check: 98 shots, 38 actors, 44 images (31 warned), 0 faults"
+  "summary": "tech_check: 98 shots, 41 actors, 83 images (31 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
@@ -36,9 +36,9 @@
  },
  "shot_mix": {
   "result": "PASS",
-  "unix": 1797774850.8746238,
-  "at": "2026-12-20 08:54:10",
+  "unix": 1797777033.5604541,
+  "at": "2026-12-20 09:30:33",
   "target": "projects/eyes-down/shots.md",
-  "summary": "W21 F35 M22 C7 I14, 0 closer"
+  "summary": "W21 F36 M20 C8 I14, 0 closer"
  }
 }

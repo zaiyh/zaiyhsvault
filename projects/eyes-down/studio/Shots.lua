@@ -621,7 +621,7 @@ local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Nam
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
 local function park(m) m:PivotTo(CFrame.new(0, -900, 0)) end
-local SUNROT = -90   -- cancels the recorder's 90 roll (zaiyh: "the sun is sideways")
+local SUNROT = 90   -- cancels the recorder's 90 roll (zaiyh: "the sun is sideways")
 local SUNSIZE = 63   -- billboard studs; s57 pulls the sun inside the window (Glass hides billboards behind it)
 local GRIN, GRINW, SUNDIST = 0, 1, 300   -- the sun: grin shown 0..1, grin width x, distance from the lens (closer = bigger)
 local SUNOVR   -- a shot may put the skybox sun where its lens can see it (s57 the class window, s59 above the guard)
@@ -648,7 +648,7 @@ local function mk(parent, name, size, color, mat, shape)
   p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CastShadow = false; p.TopSurface = Enum.SurfaceType.Smooth; p.Parent = parent
   return p
 end
-local ED_V = 9
+local ED_V = 10
 local function ensureProps()
   if P:GetAttribute("ED_V") == ED_V then return end
   for _, n in { "EDOrange", "EDSprinkler", "EDTuesday", "EDPlane", "EDCoffee", "EDTrayHeld", "EDTongs", "EDFill", "EDTally", "EDStream", "EDBand", "EDCracks", "EDShards", "EDSplit" } do local x = P:FindFirstChild(n); if x then x:Destroy() end end
@@ -709,7 +709,7 @@ local function ensureProps()
   ck.WorldPivot = CFrame.new(); ck.Parent = P
   local sh3 = Instance.new("Model"); sh3.Name = "EDShards"
   for i = 1, 44 do
-    local w = mk(sh3, "Shard", V(rng:NextNumber(0.6, 1.6), 0.12, rng:NextNumber(0.9, 2.2)), Color3.fromRGB(150, 205, 255), Enum.Material.Glass)
+    local w = mk(sh3, "Shard", V(rng:NextNumber(1.8, 4.2), 0.15, rng:NextNumber(2.6, 5.5)), Color3.fromRGB(150, 205, 255), Enum.Material.Glass)
     w.Transparency = 0.2; local m2 = Instance.new("SpecialMesh"); m2.MeshType = Enum.MeshType.Wedge; m2.Parent = w
     w:SetAttribute("x", rng:NextNumber(-34, 30)); w:SetAttribute("z", rng:NextNumber(-12, 16)); w:SetAttribute("y", rng:NextNumber(60, 110)); w:SetAttribute("t", rng:NextNumber(0, 1.6)); w:SetAttribute("r", rng:NextNumber(0, 6))
   end
@@ -747,6 +747,18 @@ local WALKERS = {   -- { who, key, x at T=0, z, dir (+1 = toward the school), sp
   { "A1", "W1", -10.8, 13.7, 1, 2.6 }, { "S1", "W2", -40, 13.0, 1, 2.9 }, { "A2", "W3", 60, -12.4, -1, 2.7 },
   { "A3", "W4", -60, -13.6, 1, 2.8 }, { "S3", "W5", -19.5, 13.7, 1, 2.5 },
 }
+-- the town crowd for s58 and the ending (WALKERS have walked hundreds of studs off by then: the reviewer saw an empty street)
+local TOWN = { { "A1", "W1", -2, 5.5, -1 }, { "S1", "W2", 6, 9.0, -1 }, { "A2", "W3", 4, -4.5, -1 }, { "A3", "W4", 13, -1.5, -1 },
+  { "S3", "W5", 16, 8, -1 }, { "S5", "W6", 20, 4, -1 }, { "S7", "W7", 24, -7, -1 }, { "S9", "W8", 9, -2.5, -1 } }   -- beyond Eli: small in the wides   -- crossing the road
+local function town(T, t0)   -- walks from its spots from t0 on; T == t0 holds them mid-step
+  local list = {}
+  for i, w in TOWN do
+    local x = w[3] + w[5] * 2.7 * (T - t0)
+    local r = actor(w[1], w[2]); put(r, O.X + x, 4, w[4], O.X + x + 20 * w[5], w[4]); clip(r, "walk_in_place", T + i * 0.37); eyesDown(r)
+    list[#list + 1] = r
+  end
+  return list
+end
 local function walkers(T, skip)
   local list = {}
   for _, w in WALKERS do
@@ -949,9 +961,9 @@ end
 -- pushed o.push of the way in, panned o.pan studs sideways, Old Souls handheld; logged like OSCam so the checks see it
 -- shot_mix 2026-12-20: these hand cameras framed closer than the paper size; k = measured / target height share.
 -- Up to 1.4x comes from the lens, the rest from pulling the camera back along its line (keeps the lens tight like Old Souls).
-local WIDEN = { s10 = 1.95, s17 = 1.31, s18 = 1.52, s19 = 2.35, s20 = 1.62, s31 = 3.0, s37 = 1.88, s47 = 1.38, s49 = 2.96, s49b = 1.27,
-  s55 = 1.16, s59 = 1.51, s62 = 1.58, s64 = 2.39, s69 = 1.6, s70 = 1.57, s77 = 1.48, s86 = 2.19 }
-local LCAP = { s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51, s19 = 1.75, s31 = 1.9, s86 = 1.8 }   -- pulling back put these lenses in a wall / a kid: more lens instead
+local WIDEN = { s10 = 1.95, s17 = 1.31, s18 = 1.52, s19 = 1.6, s20 = 1.62, s29 = 1.3, s95 = 1.4, s31 = 2.0, s37 = 1.88, s47 = 1.38, s49 = 2.96, s49b = 1.27,
+  s55 = 1.16, s59 = 1.51, s62 = 1.58, s64 = 2.39, s69 = 1.6, s70 = 1.57, s77 = 1.48, }
+local LCAP = { s95 = 1.4, s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51, s19 = 1.6, s31 = 2.0 }   -- pulling back put these lenses in a wall / a kid: more lens instead
 local function fix(key, B, p, l, o, u, d, T)
   o = o or {}; local P0, L0 = B + V(unpack(p)), B + V(unpack(l))
   local k = WIDEN[key]
@@ -984,7 +996,7 @@ end)
 -- s11 teaches the same sun lesson: she taps the chalk sun, turns to the class smiling, talking
 sh("s11", "Kemp turns", "class", function(t, u, d, T)
   clockAt(13, 20 + T); local ks = classKids(T)
-  local turn = ease((u - 0.35) / 0.3); local yaw = rad(180 * turn)
+  local turn = ease((u - 0.12) / 0.3); local yaw = rad(180 * turn)
   local k = actor("Kemp"); put(k, CO.X + 2.5, 4, -15.2, CO.X + 2.5 + 20 * math.sin(yaw), -15.2 - 20 * math.cos(yaw)); clip(k, "talking_general", T)
   local tap = 1 - turn
   pose(k, { RA = { 70 + 70 * tap + 8 * math.sin(T * 9) * tap, 8 }, HU = 6 * tap }); talk(k, "Kemp", "happy", T)
@@ -1066,7 +1078,7 @@ end)
 sh("s19", "class front", "class", function(t, u, d, T)
   clockAt(14, 8 + T - CUTS[IDX.s15]); local ks = classKids(T); local e = eliDesk(T); local n = nateDesk(T)
   pose(e, { RA = { 50 + 6 * math.sin(T * 6), -6 }, BF = 12, HU = -20 })
-  return fix("s19", CO, { 8.5, 4.6, -15.8 }, { -7, 3.4, 5 }, { fov = 44, push = 0.08, pan = 1.0 }, u, d, T)
+  return fix("s19", CO, { 20.6, 5.4, -14.0 }, { -7, 3.4, 5 }, { fov = 44, push = 0.08, pan = 1.0 }, u, d, T)
 end)
 
 -- the catch (s28-s37): Eli at Kemp's desk front, the mug in his hands; the class turns to stare
@@ -1097,7 +1109,7 @@ sh("s29", "the catch", "class", function(t, u, d, T)
   pose(k, { RA = { 30 + 40 * sw, 40 - 30 * sw }, BF = 10, HU = -16, BT = -8 * sw })
   local e = catcher(T, { emo = "worried2", hu = -8 })
   for _, r in ks do if r.Name == "CS1" or r.Name == "CS6" or r.Name == "CS3" then pose(r, { RA = { 34, -8 }, LA = { 28, 6 }, BF = 4, HU = 2 * ease((u - 0.4) / 0.3) }) end end
-  return fix("s29", CO, { -4.0, 5.2, -4.0 }, { -14.0, 4.3, -11.8 }, { fov = 42, push = 0.15 }, u, d, T)
+  return fix("s29", CO, { -20.4, 5.0, -4.6 }, { -14.0, 4.3, -11.8 }, { fov = 42, push = 0.15 }, u, d, T)
 end)
 sh("s30", "Kemp froze", "class", function(t, u, d, T)
   clockAt(14, 4 + T - CUTS[IDX.s29]); local k = kempDesk(T, "shocked"); pose(k, { RA = { 46, 20 }, HU = -10 })
@@ -1108,7 +1120,7 @@ sh("s31", "class stares", "class", function(t, u, d, T)
   clockAt(14, 5 + T - CUTS[IDX.s29]); local e = catcher(T)
   local ks = classKids(T, nil, CO + V(-14.2, 4.5, -10.1), ease(u / 0.22)); local n = nateDesk(T)
   local k = kempDesk(T, "shocked"); pose(k, { RA = { 46, 20 }, HU = -10 })
-  return fix("s31", CO, { -11.4, 4.6, -16.4 }, { -4, 3.6, 4 }, { fov = 44, push = 0.06, pan = 0.6 }, u, d, T)
+  return fix("s31", CO, { 20.0, 5.6, -14.5 }, { -4, 3.6, 4 }, { fov = 44, push = 0.06, pan = 0.6 }, u, d, T)
 end)
 sh("s32", "nobody blinked", "class", function(t, u, d, T)
   clockAt(14, 7 + T - CUTS[IDX.s29]); local e = catcher(T)
@@ -1209,7 +1221,7 @@ sh("s51", "band on desk", "class", function(t, u, d, T)
 end)
 local function burst(T, hour, minute)   -- s52-s54: one frame, jump cuts, only the clock moves
   band(); clockAt(minute, (T * 30) % 60, hour)
-  return fix("s52", CO, { -16.0, 3.75, 6.3 }, { 0, 12.3, -17.9 }, { fov = 24, push = 0.0, pan = 0.0, hand = 0.12, free = true }, 0, 1, T)
+  return fix("s52", CO, { -16.9, 4.9, 7.6 }, { -6.8, 2.0, -20 }, { fov = 52, push = 0.0, pan = 0.0, hand = 0.12, free = true }, 0, 1, T)
 end
 sh("s52", "morning", "class", function(t, u, d, T) local kk, ks = alone(T); return burst(T, 9, 14) end)
 sh("s53", "lunch", "class", function(t, u, d, T) return burst(T, 12, 5) end)
@@ -1318,7 +1330,7 @@ end)
 sh("s23", "Nate sits", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); pose(e, { RA = { 30, -4 }, BF = 8, HU = -10 })
   local ns = workspace.SetCafeteria:GetAttribute("NateSeat")
-  local n = actor("Nate"); put(n, ns.X, 4, ns.Z + 0.5, ns.X, -40); Act.play(n, "sitDown", t, { seat = ns.Y, back = 0 })
+  local n = actor("Nate"); put(n, ns.X, 4, ns.Z + 0.9, ns.X, -40); Act.play(n, "sitDown", t, { seat = ns.Y, back = 0 })
   face(n, "Nate", "happy"); fill(n)
   return fix("s23", FA, { 5.5, 4.9, 16.5 }, { -13, 4.0, 16.5 }, { fov = 40, push = 0.12 }, u, d, T)
 end)
@@ -1335,7 +1347,7 @@ sh("s25", "Nate laughs", "cafeteria", function(t, u, d, T)
   local slap = math.abs(math.sin(u * math.pi * 3)) * ease((u - 0.3) / 0.1)
   pose(n, { RA = { 70 - 40 * slap, 10 }, LA = { 50, 20 }, BF = 18 + 6 * math.sin(T * 9), HU = 14 })
   talk(n, "Nate", "happy", T)
-  return OSCam.ots("s25", { speaker = n, listener = e, side = -1, fov = 46, back = 3.2, off = 2.6, push = 0.15, avoid = dn }, u, d, T)
+  return OSCam.ots("s25", { speaker = n, listener = e, side = 1, fov = 46, back = 3.2, off = 2.6, push = 0.15, avoid = dn }, u, d, T)
 end)
 
 -- the question (s38-s46): Eli grabs Nate's sleeve; the lunch lady comes down the aisle and whispers to Eli
@@ -1343,7 +1355,7 @@ sh("s38", "grabs Nate", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T, { emo = "worried2" }); local n = cafNate(T)
   local g = ease(u / 0.3); pose(e, { RA = { 30 + 62 * g, -6 }, BF = 8 + 16 * g, HU = -4 })
   pose(n, { RA = { 60, 8 }, LA = { 30, 4 }, BF = 10, HU = -8 + 12 * g }); face(n, "Nate", g > 0.5 and "worried2" or "happy")
-  return fix("s38", FA, { 4.5, 5.0, 13.4 }, { -13, 4.0, 16.5 }, { fov = 40, push = 0.12 }, u, d, T)
+  return fix("s38", FA, { 2.5, 4.8, 16.5 }, { -13, 4.2, 16.5 }, { fov = 40, push = 0.12 }, u, d, T)
 end)
 sh("s39", "why", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T); local n = cafNate(T)
@@ -1385,7 +1397,7 @@ end
 sh("s44", "leans in", "cafeteria", function(t, u, d, T)
   local dn = diners(T); local e = cafEli(T, { emo = "worried2" }); local n = cafNate(T)
   local ll = ladyBend(T, ease(u / 0.5)); pose(n, { RA = { 30, 4 }, BF = -6, HU = -6 }); face(n, "Nate", "worried2")
-  return fix("s44", FA, { -4.4, 4.8, 11.2 }, { -12, 4.3, 15.0 }, { fov = 40, push = 0.12 }, u, d, T)
+  return OSCam.push("s44", { sub = ll, size = "waist", yaw = 25, push = 0.12, avoid = avoidAll(dn, n) }, u, d, T)
 end)
 sh("s45", "eyes down sugar", "cafeteria", function(t, u, d, T)
   local e = cafEli(T, { emo = "worried2" }); local n = cafNate(T)
@@ -1416,7 +1428,7 @@ end)
 
 -- the town is scared (s58-s61)
 sh("s58", "nobody looked up", "street", function(t, u, d, T)
-  local ws = walkers(T); local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x, 30); clip(m, "breathing_idle", T); pose(m, { HU = -20, BF = 8 })
+  local ws = walkers(T - 62); local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x, 30); clip(m, "breathing_idle", T); pose(m, { HU = -20, BF = 8 })
   return OSCam.wide("s58", { center = V(O.X + 6, 0.5, 14), yaw = 200, dist = 34, lens = 3.4, fov = 42, aim = 3.6, push = 0.06, pan = 0.12, avoid = ws }, u, d, T)
 end)
 sh("s59", "guard", "street", function(t, u, d, T)
@@ -1513,7 +1525,7 @@ sh("s73", "eyes red", "street", function(t, u, d, T)
 end, "porch")
 sh("s74", "longer than me", "street", function(t, u, d, T)
   local e, m, nb = porch(T); pose(m, { RA = { 70 + 4 * math.sin(T * 2), -10 }, LA = { 70, -10 }, BF = 12, HU = -14 }); face(m, "Mom", "sad2"); face(e, "Eli", "sad2")
-  return OSCam.push("s74", { sub = e, size = "waist", yaw = -40, push = 0.12, avoid = { m, nb } }, u, d, T)
+  return OSCam.push("s74", { sub = e, size = "waist", yaw = 150, push = 0.12, avoid = { m, nb } }, u, d, T)
 end, "porch")
 sh("s75", "eyes down Eli", "street", function(t, u, d, T)
   local e, m, nb = porch(T); local drop = ease((u - 0.6) / 0.3)
@@ -1540,7 +1552,7 @@ end
 local function shards(T)
   local t0 = CUTS[IDX.s89]; local m = P.EDShards; used[m] = true; m:PivotTo(CFrame.new())
   for _, w in m:GetChildren() do
-    local tt = T - t0 - w:GetAttribute("t"); local y = w:GetAttribute("y") - 30 * math.max(tt, 0) ^ 2 - 18 * math.max(tt, 0)
+    local tt = T - t0 - w:GetAttribute("t"); local y = w:GetAttribute("y") * 0.32 - 22 * math.max(tt, 0) ^ 2 - 10 * math.max(tt, 0)   -- starts 19-35 up: in the low street lens
     local x, z = ER.X + w:GetAttribute("x"), w:GetAttribute("z")
     if tt < -0.8 or y < ground(x, z, 40) then w.CFrame = CFrame.new(0, -950, 0)
     else w.CFrame = CFrame.new(x, math.max(y, 1), z) * CFrame.Angles(tt * 3 + w:GetAttribute("r"), tt * 2, tt * 4) end
@@ -1556,9 +1568,9 @@ local function split(k)
     else sg.CFrame = CFrame.new(0, -950, 0) end
   end
 end
-local function frozen(up01)   -- the walkers stopped mid-step; up01 lifts their faces to the sky
-  local ws = walkers(FREEZE)
-  for i, r in ws do pose(r, { HU = -18 + 60 * clamp(up01 * 1.6 - i * 0.12) }) end
+local function frozen(up01)   -- the town crowd stopped mid-step round Eli; up01 lifts their faces to the sky one after another
+  local ws = town(FREEZE, FREEZE)
+  for i, r in ws do pose(r, { HU = -18 + 62 * clamp(up01 * 1.6 - i * 0.1) }) end
   return ws
 end
 local function roadEli(T, hu, emo)
@@ -1567,7 +1579,7 @@ local function roadEli(T, hu, emo)
 end
 local function manAt(T) local m = actor("OrangeMan"); put(m, O.X + MAN.x, 4, MAN.z, O.X + MAN.x - 2, 8); clip(m, "breathing_idle", T); return m end
 local function skyCam(key, fov, u, d, T, from, push)   -- straight at the sun from where Eli stands
-  local p = from or (ER + V(-0.6, 4.6, 0)); local a = p + SUNDIR * 60
+  local p = from or (ER + V(-0.6, 4.6, 3.5)); local a = p + SUNDIR * 60
   return fix(key, V(0, 0, 0), { p.X, p.Y, p.Z }, { a.X, a.Y, a.Z }, { fov = fov, push = push or 0.0, free = true, hand = 0.15 }, u, d, T)
 end
 sh("s76", "orange drops", "street", function(t, u, d, T)
@@ -1600,7 +1612,7 @@ sh("s79", "looks up", "street", function(t, u, d, T)
 end)
 sh("s80", "sun POV", "street", function(t, u, d, T)
   local ws = frozen(0); local e = roadEli(T, 55, "shocked2")
-  local p = ER + V(-3.6, 3.2, -0.5); local a = p + SUNDIR * 30
+  local p = ER + V(-7.5, 4.4, -0.5); local a = p + SUNDIR * 30
   return fix("s80", V(0, 0, 0), { p.X, p.Y, p.Z }, { a.X, a.Y, a.Z }, { fov = 50, push = 0.05, free = true }, u, d, T)
 end)
 sh("s81", "always was", "street", function(t, u, d, T) local ws = frozen(0); return skyCam("s81", 22 - 6 * u, u, d, T) end)
@@ -1617,8 +1629,8 @@ sh("s85", "waiting for me", "street", function(t, u, d, T)
 end)
 local function streetSky(key, p, a, fov, u, d, T, push) return fix(key, V(O.X, 0, 0), p, a, { fov = fov, push = push or 0.06, free = true }, u, d, T) end
 sh("s86", "crack", "street", function(t, u, d, T)
-  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); cracks(0.35 * ease(u / 0.5), 0)
-  return streetSky("s86", { -20, 2.2, 6 }, { 20, 26, -6 }, 52, u, d, T)
+  GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); park(e); used[e] = nil; cracks(0.35 * ease(u / 0.5), 0)   -- sky only
+  return streetSky("s86", { -20, 3.2, 1.5 }, { 20, 26, -6 }, 52, u, d, T)
 end)
 sh("s87", "line across", "street", function(t, u, d, T)
   GRIN = 1; local ws = frozen(0); local e = roadEli(T, 55, "shocked2"); cracks(0.35 + 0.6 * ease(u), 0)
@@ -1661,7 +1673,7 @@ sh("s94", "Mom looks up", "street", function(t, u, d, T)
 end, "porch")
 sh("s95", "first time", "street", function(t, u, d, T)
   GRIN = 1; local ws = frozen(0.3 + 0.7 * ease(u)); local e = roadEli(T, 50, "shocked2"); split(1); cracks(1, 1)
-  return streetSky("s95", { -20, 3.0, 15.6 }, { 4, 9, 6 }, 48, u, d, T, 0.05)
+  return streetSky("s95", { -12, 1.4, -7 }, { 16, 6, 2 }, 50, u, d, T, 0.05)
 end)
 sh("s96", "Kemp wrong", "street", function(t, u, d, T)
   GRIN = 1; cracks(1, 1)
@@ -1709,9 +1721,18 @@ function M.frame(i)
   local lu = workspace:FindFirstChild("ED_Lineup"); if lu then lu.Parent = SS end
   if not loaded then
     -- preload through real instances: PreloadAsync on bare id strings fails in Edit mode (a new face then rendered as a grey head)
-    local f = SS:FindFirstChild("EDFacePreload") or Instance.new("Folder"); f.Name = "EDFacePreload"; f.Parent = SS
-    local list = {}
-    for k, v in FACES do local dc = f:FindFirstChild(k) or Instance.new("Decal"); dc.Name = k; dc.Texture = v; dc.Parent = f; list[#list + 1] = dc end
+    -- and keep them resident: one tiny part per face far under the world, in Workspace (a texture first used in a still
+    -- otherwise loads after the capture: grey faceless heads in s36 s42 s45 s46 s65 s69 s70 s75, reviewer 2026-12-20)
+    local old = SS:FindFirstChild("EDFacePreload"); if old then old:Destroy() end
+    local f = workspace:FindFirstChild("EDFaceWarm") or Instance.new("Folder"); f.Name = "EDFaceWarm"; f.Parent = workspace
+    local list, i = {}, 0
+    for k, v in FACES do
+      i += 1
+      local pt = f:FindFirstChild(k) or Instance.new("Part"); pt.Name = k; pt.Size = Vector3.new(1, 1, 1); pt.Anchored = true
+      pt.CanCollide = false; pt.CanQuery = false; pt.CastShadow = false; pt.Position = Vector3.new(i * 2, -480, 0); pt.Parent = f
+      local dc = pt:FindFirstChildOfClass("Decal") or Instance.new("Decal"); dc.Texture = v; dc.Face = Enum.NormalId.Top; dc.Parent = pt
+      list[#list + 1] = dc
+    end
     game:GetService("ContentProvider"):PreloadAsync(list); task.wait(1); loaded = true
   end
   local T = i / FPS
