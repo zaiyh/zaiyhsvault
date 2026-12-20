@@ -76,7 +76,7 @@ Traits:[]trait_info = array:
     trait_info{Name := "Burning",     Chance := 1.5, Mult := 3.0}
     trait_info{Name := "Starry",      Chance := 1.0, Mult := 3.0}
     trait_info{Name := "Giant",       Chance := 0.5, Mult := 4.0}
-    trait_info{Name := "Demon",       Chance := 0.5, Mult := 5.0}
+    trait_info{Name := "Demon",       Chance := 0.02, Mult := 5.0}   # ~0.1% of Star Side spawns; mostly from the DEMON NIGHT event (zaiyh 2026-12-20)
 
 # Trait weights after luck: trait i's chance grows by (1 + Luck/400)^i, so luck helps Giant/Demon most
 # (luck 100: Demon x7.5, Crowned x1.25). Index 0 is never picked: every Star Side spawn has a trait.
@@ -119,9 +119,11 @@ RollLucky(Luck:int, MutBoost:float, Featured:int):jar_roll =
     jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
 
 # Star Side: a normal lucky roll plus a trait (PickWeighted with Boost 0 never picks index 0 = none).
-RollStar(Luck:int, MutBoost:float, Featured:int):jar_roll =
+# FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x200, so Demon goes from ~0.1% to ~20% of Star Side spawns.
+RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0):jar_roll =
     J := RollLucky(Luck, MutBoost, Featured)
-    T := Max(1, PickWeighted(TraitWeights(Luck), 1.0))
+    W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 200.0 else X)
+    T := Max(1, PickWeighted(W, 1.0))
     jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T}
 
 # The monster this roll shows (falls back to the rarity's first monster for old saves).

@@ -50,7 +50,7 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 | Burning | small flames on its back | x3 | 1.5% |
 | Starry | tiny stars orbiting its head | x3 | 1% |
 | Giant | 1.5x bigger | x4 | 0.5% |
-| Demon | ominous dark-red aura swirling around it, glowing red eyes | x5 | 0.5% |
+| Demon | ominous dark-red aura swirling around it, glowing red eyes | x5 | ~0.1% of Star Side; ~20% during the DEMON NIGHT event (Star Side 3x faster) |
 
 - Traits show on the monster's floating tag ("Crowned Frozen Gloop") and count in the Monster Book.
 - Events can boost a trait. For example, a "Storm" event makes Electrified 10x more likely.

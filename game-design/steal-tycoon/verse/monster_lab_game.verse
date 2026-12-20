@@ -208,10 +208,13 @@ event_info := struct<computes>:
     MutBoost:float
     Featured:int       # index into Mutations
     Pitch:string
+    FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 3x as fast
 
 Events:[]event_info = array:
     event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 12, Pitch := "CRIMSON monsters only appear now!"}
     event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "TOXIC monsters everywhere!"}
+    # Demon is the special one: almost never on a normal day, the Star Side pours them out tonight. Sky 2 = a red sky (to add).
+    event_info{Name := "DEMON NIGHT", Sky := 2, Luck := 0, MutBoost := 1.0, Featured := -1, FeaturedTrait := 9, Pitch := "DEMON monsters crawl out of the Star Side!"}
 
 luck_handler := class:
     Game:monster_lab_game
@@ -1778,7 +1781,8 @@ monster_lab_game := class(creative_device):
     RunStarSide()<suspends>:void =
         if (Gate := StarGates[0]):
             loop:
-                Sleep(StarEvery)
+                Demon := if (E := Events[EventNow], E.FeaturedTrait > 0) then true else false
+                Sleep(if (Demon?) then StarEvery / 3.0 else StarEvery)
                 var Free:int = -1
                 for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
                 if (Item := BeltItems[Free]) then spawn{ RideBelt(Item, option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
@@ -1789,7 +1793,7 @@ monster_lab_game := class(creative_device):
             WaveOn := if (WaveMut >= 0, GetSimulationElapsedTime() < WaveEnds) then true else false
             Feat := if (WaveOn?) then WaveMut else Ev.Featured
             MutB := if (WaveOn?) then Max(Ev.MutBoost, 3.0) else Ev.MutBoost
-            set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat)
+            set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat, ?FeaturedTrait := Ev.FeaturedTrait) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat)
             set Item.Active = true
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
             Start := if (G := FromGate?) then G else BeltStart()
