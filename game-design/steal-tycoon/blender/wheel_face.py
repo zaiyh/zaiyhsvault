@@ -10,16 +10,19 @@ SHEET, OUT = sys.argv[1], sys.argv[2]
 S = 2048
 C = S // 2
 # (icon index in the 3x2 sheet, line1, line2, colour top, colour bottom)
+# Order = WheelNames in monster_lab_game.verse (zaiyh 2026-12-20: free rebirth, fusion, mutation added).
+# Icons 6-8 are the store icons (ui/store_icons): Rebirth, Fuse, WaveToxic (stands for a mutation).
 WEDGES = [
     (0, "x2", "5 MIN", (150, 60, 235), (70, 20, 140)),
     (5, "CASH", "BAG", (40, 200, 90), (10, 110, 50)),
     (1, "x2", "10 MIN", (255, 140, 30), (190, 60, 10)),
     (3, "+5", "LUCK", (30, 190, 230), (10, 100, 160)),
-    (0, "x2", "5 MIN", (150, 60, 235), (70, 20, 140)),
-    (4, "+15", "LUCK", (40, 110, 245), (20, 40, 160)),
-    (1, "x2", "10 MIN", (255, 140, 30), (190, 60, 10)),
+    (6, "FREE", "REBIRTH", (220, 60, 220), (120, 20, 140)),
+    (7, "FREE", "FUSION", (40, 110, 245), (20, 40, 160)),
+    (8, "FREE", "MUTATION", (255, 70, 110), (170, 20, 50)),
     (2, "x2", "30 MIN", (255, 210, 40), (210, 120, 10)),
 ]
+EXTRA = ["T_Store_Rebirth", "T_Store_Fuse", "T_Store_WaveToxic"]
 
 
 def icons():
@@ -43,7 +46,8 @@ def icons():
     return out
 
 
-ICONS = icons()
+import os
+ICONS = icons() + [Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ui", "store_icons", n + ".png")).convert("RGBA") for n in EXTRA]
 img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
 # wedges: per-wedge radial gradient (bright centre-out), drawn as pieslices of shrinking radius
