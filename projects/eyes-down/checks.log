@@ -42,3 +42,5 @@
 2026-12-20 04:53:11 look_check FAIL out/eyes-down/v1b --day | blown 0.04%
 2026-12-20 04:53:42 overlap_check PASS projects/eyes-down/studio/V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-20 04:53:46 tech_check PASS projects/eyes-down | tech_check: 6 shots, 9 actors, 44 images (31 warned), 0 faults
+2026-12-20 05:01:06 video_check FAIL out/eyes-down/v1c --cuts out/eyes-down/v1_starts.txt | 
+2026-12-20 05:01:27 look_check FAIL out/eyes-down/v1c --day | blown 0.00%

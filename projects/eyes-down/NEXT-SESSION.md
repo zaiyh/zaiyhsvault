@@ -37,6 +37,13 @@ f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place 3newwwww, saved as version 855). Set
    - The gate is ticked only by the checks passing. Report class, cafeteria and behindgym by eye before changing anything.
    - If the street still fails on brightness alone, bring zaiyh the numbers and let him decide.
 
+## 2026-12-20 ~05:40: V1 stopped for zaiyh (latest frames: out/eyes-down/v1c, approved default grade)
+- v1c: video_check FAIL (motion 51% of OS, s3 s7 s8 near-static; median shot 1.60 s), look_check --day FAIL
+  (brightness 0.76x, black 18.8%). overlap_check + tech_check PASS. Two honest motion fixes done; stop rule hit.
+- Asked zaiyh: (1) brighten street in the recorder grade only? (2) split s3 + s8 into two angles each (median ~1.15 s)?
+  (3) s7/s8 are framed closer than paper (M/O read as close faces) with little room to move: re-frame wider so
+  hands/bodies act in view? Also seen: s8 Mom's chin-tip arm covers her face for ~0.3 s (fault, fix with the re-frame).
+
 ## Gotchas found 2026-12-20
 - The approved street light = studio_rec's DEFAULT grade (no REC_SETGRADE). Passing setgrade.json's `street` entry
   gives a whiter, 3x sharper picture with Mom blown out (v1b, look_check: sharpness 3.08x, blown 9-11% in s8). Don't.

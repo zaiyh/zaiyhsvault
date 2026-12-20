@@ -8,10 +8,10 @@
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1797760391.1591372,
-  "at": "2026-12-20 04:53:11",
-  "target": "out/eyes-down/v1b --day",
-  "summary": "blown 0.04%"
+  "unix": 1797760887.379545,
+  "at": "2026-12-20 05:01:27",
+  "target": "out/eyes-down/v1c --day",
+  "summary": "blown 0.00%"
  },
  "overlap_check": {
   "result": "PASS",
@@ -29,9 +29,9 @@
  },
  "video_check": {
   "result": "FAIL",
-  "unix": 1797760369.480462,
-  "at": "2026-12-20 04:52:49",
-  "target": "out/eyes-down/v1b --cuts out/eyes-down/v1_starts.txt",
+  "unix": 1797760866.7596283,
+  "at": "2026-12-20 05:01:06",
+  "target": "out/eyes-down/v1c --cuts out/eyes-down/v1_starts.txt",
   "summary": ""
  }
 }
