@@ -39,6 +39,7 @@ ml_item<public> := class<abstract><castable>(entitlement){}
 # Consumables: applied then consumed (MaxCount high so several can be bought before they're used).
 luck_1<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck1
+    var ShortDescription<override>:message = StoreTxt.Luck1
     var Description<override>:message = StoreTxt.LuckInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck1
     Consumable<override>:logic = true
@@ -47,6 +48,7 @@ luck_1<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 luck_5<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck5
+    var ShortDescription<override>:message = StoreTxt.Luck5
     var Description<override>:message = StoreTxt.LuckInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck5
     Consumable<override>:logic = true
@@ -55,6 +57,7 @@ luck_5<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 luck_10<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck10
+    var ShortDescription<override>:message = StoreTxt.Luck10
     var Description<override>:message = StoreTxt.LuckInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck10
     Consumable<override>:logic = true
@@ -63,6 +66,7 @@ luck_10<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 luck_100<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck100
+    var ShortDescription<override>:message = StoreTxt.Luck100
     var Description<override>:message = StoreTxt.LuckInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck100
     Consumable<override>:logic = true
@@ -71,6 +75,7 @@ luck_100<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 wheel_spin<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Spin
+    var ShortDescription<override>:message = StoreTxt.Spin
     var Description<override>:message = StoreTxt.SpinInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Spin
     Consumable<override>:logic = true
@@ -79,6 +84,7 @@ wheel_spin<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 premium_rebirth<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Rebirth
+    var ShortDescription<override>:message = StoreTxt.Rebirth
     var Description<override>:message = StoreTxt.RebirthInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Rebirth
     Consumable<override>:logic = true
@@ -86,6 +92,7 @@ premium_rebirth<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 level_up<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Level
+    var ShortDescription<override>:message = StoreTxt.Level
     var Description<override>:message = StoreTxt.LevelInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Level
     Consumable<override>:logic = true
@@ -93,6 +100,7 @@ level_up<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 wave_toxic<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveToxic
+    var ShortDescription<override>:message = StoreTxt.WaveToxic
     var Description<override>:message = StoreTxt.WaveInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveToxic
     Consumable<override>:logic = true
@@ -101,6 +109,7 @@ wave_toxic<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 wave_frost<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveFrost
+    var ShortDescription<override>:message = StoreTxt.WaveFrost
     var Description<override>:message = StoreTxt.WaveInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveFrost
     Consumable<override>:logic = true
@@ -109,6 +118,7 @@ wave_frost<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 wave_void<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveVoid
+    var ShortDescription<override>:message = StoreTxt.WaveVoid
     var Description<override>:message = StoreTxt.WaveInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveVoid
     Consumable<override>:logic = true
@@ -117,6 +127,7 @@ wave_void<public> := class<concrete>(ml_item):
     ConsequentialToGameplay<override>:logic = true
 fuse_use<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Fuse
+    var ShortDescription<override>:message = StoreTxt.Fuse
     var Description<override>:message = StoreTxt.FuseInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Fuse
     Consumable<override>:logic = true
@@ -126,29 +137,34 @@ fuse_use<public> := class<concrete>(ml_item):
 
 vip_pass<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Vip
+    var ShortDescription<override>:message = StoreTxt.Vip
     var Description<override>:message = StoreTxt.VipInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Vip
     ConsequentialToGameplay<override>:logic = true
 spiral_lab<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Spiral
+    var ShortDescription<override>:message = StoreTxt.Spiral
     var Description<override>:message = StoreTxt.LabInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabSpiral
 blood_lab<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Blood
+    var ShortDescription<override>:message = StoreTxt.Blood
     var Description<override>:message = StoreTxt.LabInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabBlood
 dragon_lab<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Dragon
+    var ShortDescription<override>:message = StoreTxt.Dragon
     var Description<override>:message = StoreTxt.LabInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_LabDragon
 
 # ---------- offers (price in V-Bucks: 50..5000, multiples of 50) ----------
-MakeOffer(Item:concrete_subtype(entitlement), Name:message, Info:message, Pic:texture, VBucks:float):entitlement_offer =
+MakeOffer(Item:concrete_subtype(entitlement), Name:message, Info:message, Pic:texture, VBucks:float)<transacts>:entitlement_offer =
     entitlement_offer:
         EntitlementType := Item
         Price := MakePriceVBucks(VBucks)
         Name := Name
         Description := Info
+        ShortDescription := Name
         Icon := Pic
 
 # One row of the store: its offer, the screen text and whether it's a paid random item.
@@ -178,7 +194,8 @@ lab_store := class:
 
     # Owned counts are the truth: durables switch on, each unconsumed consumable is applied once then consumed.
     ApplyOwned(P:player)<suspends>:void =
-        for (Owned : GetPurchasedEntitlements(P, ml_item)):
+        Ents := GetPurchasedEntitlements(P, ml_item)
+        for (Owned : Ents):
             Item := Owned(0)
             N := Owned(1)
             if (N > 0):
@@ -192,33 +209,44 @@ lab_store := class:
     # (A suspending call can't sit in an if-condition, so each branch consumes in its body.)
     ApplyConsumable(P:player, Item:ml_item, N:int)<suspends>:void =
         if (luck_1[Item]):
-            if (Take(P, luck_1, N)?) then Game.GiveLuck(P, N * 1, "Lab Store")
+            Ok := Take(P, luck_1, N)
+            if (Ok?) then Game.GiveLuck(P, N * 1, "Lab Store")
         else if (luck_5[Item]):
-            if (Take(P, luck_5, N)?) then Game.GiveLuck(P, N * 5, "Lab Store")
+            Ok := Take(P, luck_5, N)
+            if (Ok?) then Game.GiveLuck(P, N * 5, "Lab Store")
         else if (luck_10[Item]):
-            if (Take(P, luck_10, N)?) then Game.GiveLuck(P, N * 10, "Lab Store")
+            Ok := Take(P, luck_10, N)
+            if (Ok?) then Game.GiveLuck(P, N * 10, "Lab Store")
         else if (luck_100[Item]):
-            if (Take(P, luck_100, N)?) then Game.GiveLuck(P, N * 100, "Lab Store")
+            Ok := Take(P, luck_100, N)
+            if (Ok?) then Game.GiveLuck(P, N * 100, "Lab Store")
         else if (wheel_spin[Item]):
-            if (Take(P, wheel_spin, N)?) then Game.AddPaidSpins(P, N)
+            Ok := Take(P, wheel_spin, N)
+            if (Ok?) then Game.AddPaidSpins(P, N)
         else if (premium_rebirth[Item]):
-            if (Take(P, premium_rebirth, N)?) then Game.AddPremiumRebirths(P, N)
+            Ok := Take(P, premium_rebirth, N)
+            if (Ok?) then Game.AddPremiumRebirths(P, N)
         else if (level_up[Item]):
-            if (Take(P, level_up, N)?) then Game.AddPaidLevels(P, N)
+            Ok := Take(P, level_up, N)
+            if (Ok?) then Game.AddPaidLevels(P, N)
         else if (wave_toxic[Item]):
-            if (Take(P, wave_toxic, N)?) then for (I := 1..N, M := Game.WaveChoices[0]) do Game.QueueWave(P, M)
+            Ok := Take(P, wave_toxic, N)
+            if (Ok?) then for (I := 1..N, M := Game.WaveChoices[0]) do Game.QueueWave(P, M)
         else if (wave_frost[Item]):
-            if (Take(P, wave_frost, N)?) then for (I := 1..N, M := Game.WaveChoices[1]) do Game.QueueWave(P, M)
+            Ok := Take(P, wave_frost, N)
+            if (Ok?) then for (I := 1..N, M := Game.WaveChoices[1]) do Game.QueueWave(P, M)
         else if (wave_void[Item]):
-            if (Take(P, wave_void, N)?) then for (I := 1..N, M := Game.WaveChoices[2]) do Game.QueueWave(P, M)
+            Ok := Take(P, wave_void, N)
+            if (Ok?) then for (I := 1..N, M := Game.WaveChoices[2]) do Game.QueueWave(P, M)
         else if (fuse_use[Item]):
-            if (Take(P, fuse_use, N)?) then Game.AddFuseUses(P, N)
+            Ok := Take(P, fuse_use, N)
+            if (Ok?) then Game.AddFuseUses(P, N)
 
     Take(P:player, Type:concrete_subtype(ml_item), N:int)<suspends>:logic =
         ConsumeEntitlement(P, Type, ?Count := N)
 
     # The rows each tab shows (tab 0 Luck, 1 Labs, 2 Spins, 3 Passes, 4 Waves).
-    Rows(Tab:int):[]store_row =
+    Rows(Tab:int)<transacts>:[]store_row =
         if (Tab = 0) then array:
             store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck1, 50.0), Icon := StealTycoon.UI.Icons.T_Store_Luck1, Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
             store_row{Offer := MakeOffer(luck_5, StoreTxt.Luck5, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck5, 200.0), Icon := StealTycoon.UI.Icons.T_Store_Luck5, Title := "+5 LUCK", Info := "Luck level +5", VBucks := 200, Random := true}
@@ -244,10 +272,13 @@ lab_store := class:
     Buy(P:player, Row:store_row)<suspends>:string =
         if (Row.Random?, RestrictPaidRandomItems[P]):
             "Random items aren't available for your account or region"
-        else if (BuyOffer(P, Row.Offer)?):
-            "Thanks! It's being added to your lab"
         else:
-            ""
+            Bought := BuyOffer(P, Row.Offer)
+            if (Bought?) then "Thanks! It's being added to your lab" else ""
+
+    # For the game file (no Marketplace import there): random items blocked for this player?
+    NoRandom(P:player)<transacts>:logic =
+        if (RestrictPaidRandomItems[P]) then true else false
 
     # Players we may not show purchase nudges to (no V-Bucks pop-ups or "available!" signs for them).
     NoPrompts(P:player)<transacts>:logic =

@@ -25,6 +25,8 @@ using { HypeHUD.MonsterCard }     # WBP_MonsterCard: level up / sell a shelf mon
 using { HypeHUD.Collection }      # WBP_Collection: monster book, one page per mutation
 using { HypeHUD.WaveShop }        # WBP_WaveShop: buy a mutation wave for the belt
 using { HypeHUD.FuseMachine }     # WBP_FuseMachine: fuse 3 monsters of a tier
+using { HypeHUD.LabStore }        # WBP_LabStore: the V-Bucks Lab Store
+using { HypeHUD.LabLooks }        # WBP_LabLooks: pick your lab look (opened from the Monster Book)
 using { HypeHUD.LuckySpin }       # WBP_LuckySpin: LUCKY SPIN panel (SPIN / BACK) under the 3D wheel
 
 MakeMsg<localizes>(S:string):message = "{S}"
@@ -1425,7 +1427,8 @@ monster_lab_game := class(creative_device):
             else if (K := LookCards[Pick]):
                 if (OwnsLook(P, K)?):
                     UseLook(P, K)
-                    FillLooks(P, W, "Lab look: {LookNames[K] or ""}")
+                    Nm := LookNames[K] or ""
+                    FillLooks(P, W, "Lab look: {Nm}")
                 else if (K = 4):
                     FillLooks(P, W, "Finish every monster on the Toxic page of the Monster Book to unlock the Toxic Lab")
                 else if (S := Store?, S.NoPrompts(P)?):
@@ -1646,7 +1649,7 @@ monster_lab_game := class(creative_device):
     LookCount:int = 5
     LookNames:[]string = array{"Plain", "Spiral", "Blood Moon", "Dragon Forge", "Toxic"}
 
-    OwnsLook(P:player, K:int):logic =
+    OwnsLook(P:player, K:int)<transacts>:logic =
         if (K = 0) then true
         else if (K = 4) then logic{PageFound(P, 2) >= MonsterNames.Length}   # page 2 = Toxic
         else if (Have := OwnedThemes[P], Have.Find[K]) then true
@@ -1864,7 +1867,7 @@ monster_lab_game := class(creative_device):
                 Sleep(if (Demon?) then StarEvery / 3.0 else StarEvery)
                 var Free:int = -1
                 for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
-                if (Item := BeltItems[Free]) then spawn{ RideBelt(Item, option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
+                if (Item := BeltItems[Free]) then spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
 
     RideBelt(Item:belt_item, ?FromGate:?vector3 = false)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
@@ -2445,7 +2448,7 @@ monster_lab_game := class(creative_device):
         set W.OddsShow = logic{Odds(1) <> ""}
         set W.OddsTitle = MakeMsg(Odds(0))
         set W.OddsText = MakeMsg(Odds(1))
-        set W.RegionNote = MakeMsg(if (RestrictPaidRandomItems[P]) then "Random items aren't available for your account or region" else "")
+        set W.RegionNote = MakeMsg(if (S.NoRandom(P)?) then "Random items aren't available for your account or region" else "")
         set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "All sales are final. Items only work in Monster Lab.")
 
     # Second line of a row: what you have now.
@@ -2519,7 +2522,8 @@ monster_lab_game := class(creative_device):
                 if (Tab = 1, OwnsLook(P, Pick + 1)?):
                     K := if (LookOf[P] = Pick + 1) then (if (OwnsLook(P, 4)?) then 4 else 0) else Pick + 1
                     UseLook(P, K)
-                    FillStore(P, W, S, "Lab look: {LookNames[K] or ""}")
+                    Nm := LookNames[K] or ""
+                    FillStore(P, W, S, "Lab look: {Nm}")
                 else if (Row := S.Rows(Tab)[Pick]):
                     if (Row.Random?, Sel <> Pick):
                         if (set StoreSel[P] = Pick) {}

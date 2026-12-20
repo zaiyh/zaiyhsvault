@@ -35,7 +35,7 @@ Rarities:[]rarity_info = array:
 # The 14 monsters approved 2026-12-20 (MONSTERS-NEXT.md) drop only once their models are imported and wired into
 # MonsterAssets/WalkAssets (indexes 24-37). Flip this to true in the same change as that import.
 NewMonstersLive:logic = false
-New(Ids:[]int):[]int = if (NewMonstersLive?) then Ids else array{}
+New(Ids:[]int)<computes>:[]int = if (NewMonstersLive?) then Ids else array{}
 
 # Same order as the game device's MonsterAssets (PB_Mon_<Name>).
 MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
@@ -155,7 +155,9 @@ jar_roll_test_device := class(creative_device):
         for (I -> R : Rarities, C := RCount[I]) do Print("[JarRoll] {R.Name}: {C} / 10000 (expected {R.Weight * 100.0})")
         Print("[JarRoll] mutated: {MCount} / 10000 (expected 1700)")
         var TCount:[]int = for (T : Traits) do 0
-        for (N := 1..10000, J := RollStar(0, 1.0, -1), C := TCount[J.Trait], set TCount[J.Trait] = C + 1) {}
+        for (N := 1..10000):
+            J := RollStar(0, 1.0, -1)
+            if (C := TCount[J.Trait], set TCount[J.Trait] = C + 1) {}
         for (I -> T : Traits, I > 0, C := TCount[I]) do Print("[JarRoll] Star Side {T.Name}: {C} / 10000 (expected {T.Chance * 10000.0 / 17.5})")
         loop:
             J := RollJar(1.0, 1.0)
