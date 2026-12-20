@@ -2,6 +2,14 @@
 
 Nothing here is built yet. It waits for zaiyh's OK on the open questions at the end.
 
+
+## Changes from zaiyh, 2026-12-20 (these win over the tables below)
+- Fusion Machine: each fusion costs 200 V-Bucks (`fuse_use`, paid random item) or a free fusion from the Lucky Wheel. The Fusion Luck Boost item is gone.
+- Mutation waves are V-Bucks only, three fixed waves: Toxic 150, Frostbite 200 (Frozen mutation), Void 400 (Shadow mutation). A bought wave starts now or right after the running one. Exact chance (now -> during the wave) is on each card.
+- Rebirth: a small, quiet "or 300 V-Bucks" button on the Rebirth screen (hidden for players Epic says we can't prompt). It rebirths without the Luck requirement; Luck still resets.
+- Lucky Wheel: first free spin after 15 min, then every 30 min. Prizes and exact odds: x2 money 5 min 30%, cash bag 16%, x2 money 10 min 20%, +5 Luck 15%, free rebirth 2%, free fusion 6%, free mutation 6% (each of 12 mutations equally likely), x2 money 30 min 5%.
+- Guidelines kept: every paid random item (luck, spin, fusion, waves) shows exact odds before Epic's purchase window, is refused where RestrictPaidRandomItems says so, and no screen pushes a purchase at players RestrictDirectPromptsToPurchase covers.
+
 ## Where the store goes
 - **Lab Store stall in the middle of the hub**, at the spot where STB has its shop. That is next to our jar shop (ShopSt0, around x -2600, y 0). Same rule as everywhere else: one button opens one screen.
 - **Hotbar item "Lab Store"**: opens the same screen from anywhere.
