@@ -33,17 +33,21 @@ Rarities:[]rarity_info = array:
 MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet"}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
+# Order = save format (jars store the index): only ever append. About 1 in 3 belt monsters is a variant.
 Mutations:[]mutation_info = array:
-    mutation_info{Name := "",       Weight := 83.0, Mult := 1.0}
-    mutation_info{Name := "Radiant", Weight := 5.0,  Mult := 2.0}
-    mutation_info{Name := "Toxic",  Weight := 3.0,  Mult := 2.5}
-    mutation_info{Name := "Frozen", Weight := 3.0,  Mult := 2.5}
-    mutation_info{Name := "Molten", Weight := 2.0,  Mult := 3.0}
-    mutation_info{Name := "Shadow", Weight := 2.0,  Mult := 3.0}
-    mutation_info{Name := "Ghost",  Weight := 1.0,  Mult := 4.0}
-    mutation_info{Name := "Cosmic", Weight := 0.5,  Mult := 5.0}
-    mutation_info{Name := "Glitch", Weight := 0.3,  Mult := 6.0}
-    mutation_info{Name := "Prism",  Weight := 0.2,  Mult := 10.0}
+    mutation_info{Name := "",        Weight := 64.0, Mult := 1.0}
+    mutation_info{Name := "Radiant", Weight := 9.0,  Mult := 2.0}    # gold
+    mutation_info{Name := "Toxic",   Weight := 6.0,  Mult := 2.5}
+    mutation_info{Name := "Frozen",  Weight := 6.0,  Mult := 2.5}
+    mutation_info{Name := "Molten",  Weight := 4.0,  Mult := 3.0}    # lava
+    mutation_info{Name := "Shadow",  Weight := 3.0,  Mult := 3.0}
+    mutation_info{Name := "Ghost",   Weight := 1.5,  Mult := 4.0}
+    mutation_info{Name := "Cosmic",  Weight := 0.8,  Mult := 5.0}
+    mutation_info{Name := "Glitch",  Weight := 0.4,  Mult := 6.0}
+    mutation_info{Name := "Prism",   Weight := 0.2,  Mult := 10.0}
+    mutation_info{Name := "Candy",   Weight := 3.0,  Mult := 3.0}
+    mutation_info{Name := "Diamond", Weight := 1.5,  Mult := 4.0}
+    mutation_info{Name := "Crimson", Weight := 0.0,  Mult := 5.0}    # Blood Moon only
 
 # Index into a weighted list; Boost multiplies every weight after the first (events like Gold Rush).
 PickWeighted(Weights:[]float, Boost:float):int =
@@ -70,12 +74,12 @@ RollJar(RareBoost:float, MutationBoost:float):jar_roll =
     jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost), Species := Sp}
 
 # Luck: rarity i's weight grows by (1 + Luck/200)^i, so luck helps the rarest tiers most (luck 100: Mythic x7.6).
-# MutBoost multiplies every real mutation's weight; Featured (an event's mutation, -1 = none) gets x10 on top.
+# MutBoost multiplies every real mutation's weight; Featured (an event's mutation, -1 = none) gets x10, at least 12.
 RollLucky(Luck:int, MutBoost:float, Featured:int):jar_roll =
     F := 1.0 + Luck * 1.0 / 200.0
     Rar := PickWeighted(for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0), 1.0)
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
-    MutW := for (I -> M : Mutations) do (if (I = Featured) then M.Weight * 10.0 else M.Weight)
+    MutW := for (I -> M : Mutations) do (if (I = Featured) then Max(M.Weight * 10.0, 12.0) else M.Weight)
     jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
 
 # The monster this roll shows (falls back to the rarity's first monster for old saves).

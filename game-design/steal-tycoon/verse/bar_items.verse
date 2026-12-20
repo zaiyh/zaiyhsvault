@@ -11,20 +11,30 @@ monster_bar_item := class(item_component):
 
 # Puts one of each bar item in P's hotbar and returns their monster_bar_item parts.
 # The player's inventory (Epic: the "Inventory Root") hangs off the player entity itself, not the character.
-# AddItemDistribute on the root lets its subinventories (the hotbar, from Island Settings > Custom Inventory
-# Configuration) claim each item.
+# AddItemDistribute on the root put the items in a hidden subinventory (log said "items given 5", bar empty), so
+# each item goes straight into the weapon hotbar (fort_inventory_weapon_hotbar_component), the one the BR HUD draws.
 GiveBarItems(P:player):[]monster_bar_item =
     var Got:[]monster_bar_item = array{}
     var Roots:[]inventory_component = array{}
     for (Child : P.GetEntities(), Inv := Child.GetComponent[inventory_component]) do set Roots += array{Inv}
     if (Own := P.GetComponent[inventory_component]) then set Roots += array{Own}
-    var Subs:int = 0
-    for (R : Roots) do set Subs += R.GetInventories().Length
-    for (Root : Roots, Got.Length = 0):
+    var Bars:[]fort_inventory_weapon_hotbar_component = array{}
+    for (R : Roots, Sub : R.FindInventories()):
+        Slots := if (F := fort_inventory_component[Sub], N := F.GetMaxSlots[]) then N else -1
+        IsBar := if (fort_inventory_weapon_hotbar_component[Sub]) then "HOTBAR" else ""
+        Print("ML bar: sub slots {Slots} items {Sub.GetItems().Length} {IsBar}")
+        if (H := fort_inventory_weapon_hotbar_component[Sub]) then set Bars += array{H}
+    for (H : Bars, Got.Length = 0):
+        H.SetMaxSlots(6)   # pickaxe + our 5
         Made:[]entity = array{Items.Item_BarShop{}, Items.Item_BarWeapon{}, Items.Item_BarSpeed{}, Items.Item_BarPasses{}, Items.Item_BarHome{}}
-        for (Item : Made, Root.AddItemDistribute(Item).GetSuccess[], C := Item.GetComponent[monster_bar_item]):
+        for (Item : Made, H.AddItem(Item).GetSuccess[], C := Item.GetComponent[monster_bar_item]):
             set Got += array{C}
-    Print("ML bar: roots {Roots.Length}, subinventories {Subs}, items given {Got.Length}")
+    if (Got.Length = 0):
+        for (Root : Roots, Got.Length = 0):
+            Made:[]entity = array{Items.Item_BarShop{}, Items.Item_BarWeapon{}, Items.Item_BarSpeed{}, Items.Item_BarPasses{}, Items.Item_BarHome{}}
+            for (Item : Made, Root.AddItemDistribute(Item).GetSuccess[], C := Item.GetComponent[monster_bar_item]):
+                set Got += array{C}
+    Print("ML bar: roots {Roots.Length}, hotbars {Bars.Length}, items given {Got.Length}")
     Got
 
 # Still in an inventory (the hotbar empties when a player is eliminated).

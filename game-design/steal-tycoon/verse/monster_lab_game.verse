@@ -47,6 +47,23 @@ Short(V:float):string =
 OneDecimal(V:float, Suffix:string):string =
     if (W := Floor[V], T := Floor[V * 10.0]) then "{W}.{T - W * 10}{Suffix}" else "?{Suffix}"
 
+# The variant skin for mutation index M (jar_roll Mutations order); false for plain.
+MutationMaterial(M:int)<transacts>:?material =
+    case (M):
+        1 => option{Materials.M_Mut_Radiant{}}
+        2 => option{Materials.M_Mut_Toxic{}}
+        3 => option{Materials.M_Mut_Frozen{}}
+        4 => option{Materials.M_Mut_Molten{}}
+        5 => option{Materials.MI_Mut_Shadow{}}
+        6 => option{Materials.M_Mut_Ghost{}}
+        7 => option{Materials.M_Mut_Cosmic{}}
+        8 => option{Materials.M_Mut_Glitch{}}
+        9 => option{Materials.M_Mut_Prism{}}
+        10 => option{Materials.M_Mut_Candy{}}
+        11 => option{Materials.MI_Mut_Crystal{}}
+        12 => option{Materials.M_Mut_Crimson{}}
+        _ => false
+
 RarityMaterial(R:int):material =
     case (R):
         0 => Materials.MI_Aura_Common{}
@@ -135,8 +152,8 @@ event_info := struct<computes>:
     Pitch:string
 
 Events:[]event_info = array:
-    event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 5, Pitch := "Shadow monsters and rare tiers on the belt"}
-    event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "Toxic monsters everywhere"}
+    event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 12, Pitch := "CRIMSON monsters only appear now!"}
+    event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "TOXIC monsters everywhere!"}
 
 luck_handler := class:
     Game:monster_lab_game
@@ -307,6 +324,7 @@ monster_lab_game := class(creative_device):
         if (Asset := MonsterAssets[SpeciesOf(Roll)]):
             Sz := if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0
             Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
+            if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             Result(0)
         else false   # MonsterAssets not wired
 
@@ -316,6 +334,7 @@ monster_lab_game := class(creative_device):
             X := M.GetTransform()
             M.Dispose()
             Result := SpawnProp(Asset, X)
+            if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             if (set ShelfMon[Idx] = Result(0)) {}
 
     ClearShelfMon(Idx:int):void =
