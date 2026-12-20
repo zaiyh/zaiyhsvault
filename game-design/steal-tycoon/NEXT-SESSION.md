@@ -269,3 +269,13 @@ $k=[Environment]::GetEnvironmentVariable('MESHY_API_KEY','User'); try { (Invoke-
 - uefn/engine_place.py places 209 ML2_* devices; uefn/engine_wire.py wires them. Validation 285/285.
 - Item granter weapons: Python cannot set them, but Claude fills them in the UEFN Details panel: select the granter via Python, sync_browser_to_objects([weapon]), click Item List +, then "Use selected asset". Done for ML2_Granter1-4 (Kneecapper/ElectroBat, Basic Hammer/Sledge, Basic Sword/Ninja, Sideways Scythe). The Python item_list reads back empty even when set; check in Details instead.
 - Untested in game: does SetLinearVelocity knock players (physics may be off) -> fallback TeleportTo arc.
+
+## Queue for when UEFN reopens (after the recording, 2026-12-20)
+1. Export WBP_LabStore + the 5 edited screens (Collection, LuckySpin, Rebirth, FuseMachine, WaveShop); make the 12 T_Store_* icons; build, fix errors (vbucks_store.verse, per_player_test.verse, traits) until 0 diagnostics.
+2. Set the spin device editables in the level: FirstSpin 900, SpinEvery 1800. Repaint the wheel face (blender/wheel_face.py) with the 8 new prizes.
+3. Per-player test device near the belt; zaiyh tests with a 2nd player.
+4. Import the 14 new monsters (Blender cleanup + walk anims first), add to MonsterNames/pools/MonsterAssets.
+5. Monster Book REAL variant pictures (zaiyh 2026-12-20: "real picture of each monster and its variant", not the tint layer):
+   render every monster x 13 looks (normal + 12 mutation materials) in UEFN, 128 px, imported as COMPRESSED textures
+   (not HypeHUD's uncompressed UI import); Collection portraits become texture fields set from Verse per page; then delete the Tint* groups.
+   38 monsters x 13 = 494 pictures; the book needs 2 sub-pages per variant (24 + 14) once the new monsters are in.
