@@ -50,3 +50,59 @@ Rule: take the idea from Steal the Brainrot (STB), never its names, numbers or l
 ## My flags (straight answers)
 - 1 is blocked until I find why the character has no inventory. If the setting doesn't exist, I'll tell you before falling back to a HypeHUD bar.
 - 7-11 change the economy together: odds, prices and income need one balance pass, not one at a time.
+
+## From zaiyh's STB video (studied frame by frame every 4 s, 2026-12-19)
+What their game actually does. Our version takes the idea, with our own names, numbers and look.
+
+**HUD (always on screen)**
+- Bottom left: luck number with a clover (202), "TIER-8" (luck tier), cash ($52 Qa).
+- Bottom centre: 8-slot item bar. Slap glove, collection book, magnifier, pickaxe, purple orb, speed shoe,
+  tennis turret, skull "RESPAWN". Fortnite's own hints on the left: I open inventory, use, Q premium shop, next item.
+- Top right: small scoreboard with Rebirths, Steals, Luck, Cash, Luck Tier and base slots.
+- Right side: event timers (Christmas event, Chill Hour, Rave event, Void event).
+- Chat-line notices: "Secret Brainrot Spawned!", "added to your Collection! Sold for $X", "You locked your base for 140 s".
+
+**Luck (the core loop)**
+- Luck is a level you BUY with cash at a Luck Shop: +1 / +5 / +10 / +100 luck, price climbs with each buy.
+- Luck level gives a luck tier (Tier 8 at 202).
+- Rebirth NEEDS a luck level (150/150 shown). It resets luck to 0 but keeps cash and monsters.
+  A paid premium rebirth keeps your luck.
+- Rebirth unlocks: cash multiplier, +10 s base lock, +1 slot, a new slap and items.
+
+**Base**
+- Collect zone pad showing "CASH MULTI x16"; each monster podium shows Collect $ and LVL.
+- Stands in the base: Rebirth, Friends (allow friends in; trading off), Lock Base, plus another button.
+- Lock gives a big "Locked: 140s" countdown and red bars across the door.
+- Click a monster: LEVEL UP x1 / x10 / x100 (cost grows), income per second, base value / max value, SELL.
+
+**Collection book (item 14 confirmed)**
+- 41 pages, filtered by variant: Default, Gold, Diamond, Rainbow, Gingerbread, Dreamy, Aqua, Neon, Darkness,
+  Heaven, Gothic, Rave, Void, Magical, Chocolate, Jungle, Bee, Spooky, Muertos, Summer, Galaxy, Zombie, Ice&Fire, Football.
+- Each variant has a goal: "Get 188 Gold to unlock +0.5x cash and the Gold base". Missing ones show as black shapes.
+- Buttons: Show missing, Missing callout, Bases menu (bases unlocked by collection, plus premium bases), Sprites.
+- Sprite collection: small pets with their own rarity and a boost.
+
+**Gear shop (slaps and tools), 14 pages, many locked behind rebirths (9, 12, 13, 21)**
+- Slaps that push harder or add effects (gold, diamond, crystal, crimson, fire, toxic, void "confuses", freeze "frozen").
+- Tools: speed+jump shoes, Ghost (invisible and faster), Bouncer pad, X-ray (see through walls),
+  SlotChanger (protect monsters), Tennis Turret (shoots players).
+
+**Map (one big themed hub, not just bases)**
+- Middle area with a red carpet path, a Shop, Premium Shop, Luck Shop, Wave Shop, spin wheel,
+  "Eternal Machine" (fuse: put in Secret-or-better monsters for a chance at a better one, odds shown),
+  "Admin Machine" with event timer, a "What's new" update board, Discord board with a community goal bar,
+  a Top 10 board, and lots of props (trees, snowmen, gifts, crystals, rocks).
+- Seasonal dressing (Christmas) and timed events.
+
+**Premium shop (V-Bucks)**: VIP pass (+100% cash, VIP tag, +10 s lock), buy top monsters, gear, "waves" (3x chance), premium rebirth.
+
+**Stats panel**: playtime, rebirths, cash, steals, money/s, base income/s, collected X / total.
+
+**Not seen in the video**: the conveyor itself, offline earnings, the second floor. If those matter, a clip of each helps.
+
+## My read: what matters most for "addicting"
+1. Luck you buy with cash, so every minute of money visibly raises your odds. This is the loop.
+2. Rebirth gated by luck, so luck pays off twice.
+3. Collection book with goals per variant, which drives you to keep rolling.
+4. Level-up on each monster (x1/x10/x100), so there's always something to spend on.
+Lock, slaps and events are flavour on top of these.
