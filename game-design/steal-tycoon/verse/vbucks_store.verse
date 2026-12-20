@@ -15,17 +15,19 @@ StoreTxt<public> := module:
     Luck100<public><localizes>:message = "+100 Luck"
     LuckInfo<public><localizes>:message = "Raises your Luck Level in Monster Lab, which makes rarer monsters more likely. Odds for every rarity are shown in the Lab Store before you get it. Only works in Monster Lab."
     Spin<public><localizes>:message = "Lucky Wheel Spin"
-    SpinInfo<public><localizes>:message = "One spin of the Lucky Wheel in Monster Lab. Odds: x2 money 5 min 35%, x2 money 10 min 25%, +5 Luck 15%, cash bag 12%, x2 money 30 min 8%, +15 Luck 5%."
+    SpinInfo<public><localizes>:message = "One spin of the Lucky Wheel in Monster Lab. Odds: x2 money 5 min 30%, cash bag 16%, x2 money 10 min 20%, +5 Luck 15%, free rebirth 2%, free fusion 6%, free mutation 6% (each of the 12 mutations equally likely), x2 money 30 min 5%."
     Rebirth<public><localizes>:message = "Premium Rebirth"
-    RebirthInfo<public><localizes>:message = "Rebirth in Monster Lab and keep your Luck Level. You still need the Luck the rebirth asks for."
+    RebirthInfo<public><localizes>:message = "Rebirth in Monster Lab right away without the Luck it asks for. Your Luck resets like a normal rebirth."
     Level<public><localizes>:message = "Monster Level +1"
     LevelInfo<public><localizes>:message = "Raises the monster you picked in Monster Lab by 1 level."
     Vip<public><localizes>:message = "VIP Lab Pass"
     VipInfo<public><localizes>:message = "Monster Lab VIP: +100% cash from your lab, a VIP tag and +10 seconds of lab lock. Lasts forever, only in Monster Lab."
-    Wave<public><localizes>:message = "Mutation Wave"
-    WaveInfo<public><localizes>:message = "Starts the mutation wave you picked in Monster Lab right away (3x chance for that mutation). Odds are shown in the Lab Store before you get it."
-    Fuse<public><localizes>:message = "Fusion Luck Boost"
-    FuseInfo<public><localizes>:message = "Your next 2 fusions in Monster Lab get x2 chance for the better result: same tier 20%, next tier 60%, next tier + mutation 20% (normally 60/30/10)."
+    WaveToxic<public><localizes>:message = "Toxic Wave"
+    WaveFrost<public><localizes>:message = "Frostbite Wave"
+    WaveVoid<public><localizes>:message = "Void Wave"
+    WaveInfo<public><localizes>:message = "Starts a 5 minute mutation wave in Monster Lab for everyone in the server (or right after the running one). The exact chance is shown before you get it."
+    Fuse<public><localizes>:message = "Fusion"
+    FuseInfo<public><localizes>:message = "One use of the Fusion Machine in Monster Lab. Results: same tier 60%, next tier 30%, next tier + mutation 10% (each of the 12 mutations equally likely)."
     Spiral<public><localizes>:message = "Spiral Lab"
     Blood<public><localizes>:message = "Blood Moon Lab"
     Dragon<public><localizes>:message = "Dragon Forge Lab"
@@ -89,15 +91,31 @@ level_up<public> := class<concrete>(ml_item):
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     ConsequentialToGameplay<override>:logic = true
-wave_now<public> := class<concrete>(ml_item):
-    var Name<override>:message = StoreTxt.Wave
+wave_toxic<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.WaveToxic
     var Description<override>:message = StoreTxt.WaveInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
     Consumable<override>:logic = true
     MaxCount<override>:int = 100
     PaidRandomItem<override>:logic = true
     ConsequentialToGameplay<override>:logic = true
-fuse_boost<public> := class<concrete>(ml_item):
+wave_frost<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.WaveFrost
+    var Description<override>:message = StoreTxt.WaveInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 100
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+wave_void<public> := class<concrete>(ml_item):
+    var Name<override>:message = StoreTxt.WaveVoid
+    var Description<override>:message = StoreTxt.WaveInfo
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    Consumable<override>:logic = true
+    MaxCount<override>:int = 100
+    PaidRandomItem<override>:logic = true
+    ConsequentialToGameplay<override>:logic = true
+fuse_use<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Fuse
     var Description<override>:message = StoreTxt.FuseInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Fuse
@@ -106,7 +124,6 @@ fuse_boost<public> := class<concrete>(ml_item):
     PaidRandomItem<override>:logic = true
     ConsequentialToGameplay<override>:logic = true
 
-# Durables: owned forever (MaxCount 1), read back on every join.
 vip_pass<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Vip
     var Description<override>:message = StoreTxt.VipInfo
@@ -187,10 +204,14 @@ lab_store := class:
             if (Take(P, premium_rebirth, N)?) then Game.AddPremiumRebirths(P, N)
         else if (level_up[Item]):
             if (Take(P, level_up, N)?) then Game.AddPaidLevels(P, N)
-        else if (wave_now[Item]):
-            if (Take(P, wave_now, N)?) then Game.AddPaidWaves(P, N)
-        else if (fuse_boost[Item]):
-            if (Take(P, fuse_boost, N)?) then Game.AddFuseBoosts(P, N * 2)
+        else if (wave_toxic[Item]):
+            if (Take(P, wave_toxic, N)?) then for (I := 1..N, M := Game.WaveChoices[0]) do Game.QueueWave(P, M)
+        else if (wave_frost[Item]):
+            if (Take(P, wave_frost, N)?) then for (I := 1..N, M := Game.WaveChoices[1]) do Game.QueueWave(P, M)
+        else if (wave_void[Item]):
+            if (Take(P, wave_void, N)?) then for (I := 1..N, M := Game.WaveChoices[2]) do Game.QueueWave(P, M)
+        else if (fuse_use[Item]):
+            if (Take(P, fuse_use, N)?) then Game.AddFuseUses(P, N)
 
     Take(P:player, Type:concrete_subtype(ml_item), N:int)<suspends>:logic =
         ConsumeEntitlement(P, Type, ?Count := N)
@@ -210,11 +231,13 @@ lab_store := class:
             store_row{Offer := MakeOffer(wheel_spin, StoreTxt.Spin, StoreTxt.SpinInfo, StealTycoon.UI.Icons.T_Store_Spin, 100.0), Title := "LUCKY WHEEL SPIN", Info := "One spin of the Lucky Wheel", VBucks := 100, Random := true}
         else if (Tab = 3) then array:
             store_row{Offer := MakeOffer(vip_pass, StoreTxt.Vip, StoreTxt.VipInfo, StealTycoon.UI.Icons.T_Store_Vip, 500.0), Title := "VIP LAB PASS", Info := "+100% cash, VIP tag, +10 s lock", VBucks := 500, Random := false}
-            store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Title := "PREMIUM REBIRTH", Info := "Rebirth and keep your luck", VBucks := 300, Random := false}
+            store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Title := "REBIRTH NOW", Info := "Skip the Luck it asks for", VBucks := 300, Random := false}
             store_row{Offer := MakeOffer(level_up, StoreTxt.Level, StoreTxt.LevelInfo, StealTycoon.UI.Icons.T_Store_Level, 50.0), Title := "MONSTER LEVEL +1", Info := "Use it from a monster's card", VBucks := 50, Random := false}
-            store_row{Offer := MakeOffer(fuse_boost, StoreTxt.Fuse, StoreTxt.FuseInfo, StealTycoon.UI.Icons.T_Store_Fuse, 500.0), Title := "FUSION LUCK BOOST", Info := "x2 chance on your next 2 fusions", VBucks := 500, Random := true}
+            store_row{Offer := MakeOffer(fuse_use, StoreTxt.Fuse, StoreTxt.FuseInfo, StealTycoon.UI.Icons.T_Store_Fuse, 200.0), Title := "FUSION", Info := "One use of the Fusion Machine", VBucks := 200, Random := true}
         else array:
-            store_row{Offer := MakeOffer(wave_now, StoreTxt.Wave, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 250.0), Title := "MUTATION WAVE", Info := "Start a wave you picked right away", VBucks := 250, Random := true}
+            store_row{Offer := MakeOffer(wave_toxic, StoreTxt.WaveToxic, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 150.0), Title := "TOXIC WAVE", Info := "5 min, everyone in the server", VBucks := 150, Random := true}
+            store_row{Offer := MakeOffer(wave_frost, StoreTxt.WaveFrost, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 200.0), Title := "FROSTBITE WAVE", Info := "5 min, everyone in the server", VBucks := 200, Random := true}
+            store_row{Offer := MakeOffer(wave_void, StoreTxt.WaveVoid, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 400.0), Title := "VOID WAVE", Info := "5 min, everyone in the server", VBucks := 400, Random := true}
 
     # Opens Epic's own purchase window for one row. Random items are refused where the law or a parent says so.
     Buy(P:player, Row:store_row)<suspends>:string =
@@ -253,6 +276,3 @@ Pct(V:float):string =
         D := H - W * 100
         if (D < 10) then "{W}.0{D}%" else "{W}.{D}%"
     else "?%"
-
-# The Lucky Wheel's prizes and their exact % (WheelWeights in monster_lab_game.verse sum to 100).
-SpinOddsText:string = "x2 money 5 min  35%\nx2 money 10 min  25%\n+5 Luck  15%\nCash bag  12%\nx2 money 30 min  8%\n+15 Luck  5%"
