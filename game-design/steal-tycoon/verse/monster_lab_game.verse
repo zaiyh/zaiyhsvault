@@ -243,7 +243,7 @@ monster_lab_game := class(creative_device):
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
     @editable UpgradeSigns:[]billboard_device = array{}   # unused: kept so the level data can be emptied
-    @editable ShopButtons:[]button_device = array{}       # hub: opens the Monster Shop (demo, no real V-Bucks)
+    @editable ShopButtons:[]button_device = array{}       # store stall counter: opens the Lab Store (the old demo OpenShop has no caller)
     @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
     @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
     @editable BeltButtons:[]button_device = array{}
@@ -537,8 +537,8 @@ monster_lab_game := class(creative_device):
         set WheelBase = WheelDisc.GetTransform().Rotation
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
-            B.SetInteractionText(MakeMsg("Open Monster Shop"))
-        for (Sign : ShopSigns) do Sign.SetText(MakeMsg("MONSTER SHOP"))
+            B.SetInteractionText(MakeMsg("Open Lab Store"))
+        for (Sign : ShopSigns) do Sign.SetText(MakeMsg("LAB STORE"))
         for (L -> Z : HomeZones) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnHome)
         for (L -> Z : CollectPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnCollect)
         for (L := 0..Doors.Length - 1, S := 0..ShelvesPerLab - 1, B := ShelfButtons[L * ShelvesPerLab + S]):

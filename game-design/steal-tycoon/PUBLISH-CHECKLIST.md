@@ -4,14 +4,14 @@ The V-Bucks rules themselves live in VBUCKS-PLAN.md ("Rules I'll build in"). Thi
 published island. Steps marked (zaiyh) are his alone: account, money, playtests, the publish button.
 
 ## 1. Build (me, after the recording)
-- [ ] Export the edited screens from HypeHUD (LabStore, Collection, LuckySpin, Rebirth, FuseMachine, WaveShop).
+- [x] Export the edited screens from HypeHUD (LabStore, Collection, LuckySpin, Rebirth, FuseMachine, WaveShop): all current in UEFN (re-export = 0 changes, 2026-12-20).
 - [x] 16 store icons made: ui/store_icons/T_Store_*.png (256 px, transparent). Import to Content/StealTycoon/UI/Icons (UI texture group).
-- [ ] Export the new LabLooks screen too (opened from the Monster Book LAB LOOKS button).
+- [x] Export the new LabLooks screen too (opened from the Monster Book LAB LOOKS button).
 - [x] 14 new monsters imported (idle + walk props, MonsterAssets/WalkAssets 24-37), NewMonstersLive = true.
 - [x] Star gate (PB_StarGate by the belt start, StarMergeAt 250) + Lab Store stall on the hub path (store button moved to its counter).
 - [x] Trait effects: PB_Trait_* (7 particle NS_Trait_* + crown) wired in TraitFx, scaled per monster by MonsterHeights. Giant = 1.6x size only.
 - [x] Lab looks: PB_Look_{Spiral,BloodMoon,DragonForge,Toxic} (blender/lab_looks.py kit + 8 Meshy props) placed in all 8 labs, wired in LookKits (lab*4+look-1). All hidden at start.
-- [ ] Book pictures: blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
+- [x] Book pictures (836, commit d64b5f6): blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
 - [x] FirstSpin 900, SpinEvery 1800 (already set). New wheel face imported. Demon Night sky = ML2_EventSky2 (EventSkies[2]).
 - [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
 - [ ] Before publishing: delete TEST_PerPlayer (per_player_test device, placed by the belt).
@@ -27,10 +27,10 @@ Purchases are free in a session and reset after it.
 - [ ] Per-player test device with a 2nd player (decides per-player belts).
 
 ## 3. Content checks (me, before zaiyh publishes)
-- [ ] No trademarked or copied names, art or icons (Hulk -> Hazbrute done). Nothing says "Steal the Brainrot".
-- [ ] No "Buy now", countdown pressure or pop-up offers; the store only opens from the stall or the hotbar item.
-- [ ] Status line: "All sales are final. Items only work in Monster Lab." on the store screen.
-- [ ] Remove or keep unreachable: the old demo Monster Shop code (simulated purchase) must never be reachable.
+- [x] No trademarked or copied names, art or icons (Hulk -> Hazbrute done). Nothing says "Steal the Brainrot". (Checked 2026-12-20; only "Mothrax" is near Mothra: zaiyh to decide.)
+- [x] No "Buy now", countdown pressure or pop-up offers; the store only opens from the stall or the hotbar item (checked: StoreAgent + UseBarItem slots 0/3 only).
+- [x] Status line: "All sales are final. Items only work in Monster Lab." on the store screen.
+- [x] Remove or keep unreachable: the old demo Monster Shop code (simulated purchase) must never be reachable. (OpenShop has no caller; the stall button opens the Lab Store, text now "Open Lab Store".)
 - [ ] Per-player test device removed from the level (or kept only if its result is used).
 
 ## 4. Publish (zaiyh)
