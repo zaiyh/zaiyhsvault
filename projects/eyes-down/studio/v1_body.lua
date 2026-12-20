@@ -193,9 +193,10 @@ end
 shot(5, "s5 collar", function(t, u, d, T)
   local e, m, nb = porch(T, { step = u / 0.45 })
   local k = ease((u - 0.45) / 0.3)
-  pose(m, { RA = { 20 + 72 * k, -14 * k }, LA = { 20 + 72 * k, -14 * k }, BF = 14 * k, HU = -10 * k + 3 * math.sin(T * 3) * k })
+  pose(m, { RA = { 20 + 56 * k, -14 * k }, LA = { 20 + 56 * k, -14 * k }, BF = 14 * k,   -- 92 deg crossed her chin from the lens (v1f)
+  HU = -10 * k + 3 * math.sin(T * 3) * k })
   face(m, "Mom", "happy"); face(e, "Eli")
-  return OSCam.push("s5", { sub = m, size = "full", yaw = 65, dist = 11, aim = 4.45, push = 0.12, avoid = { e, nb }, fg = "Bush" }, u, d, T)
+  return OSCam.push("s5", { sub = m, size = "full", yaw = 38, dist = 11, aim = 4.45, push = 0.12, avoid = { e, nb }, fg = "Bush" }, u, d, T)
 end)
 -- s7 and says the same thing: she smiles, about to say it, hands still on his collar
 shot(6, "s7 Mom smiles", function(t, u, d, T)

@@ -52,3 +52,7 @@ Started 2026-12-19 11:25. Length target ~2:00 after the speed-up (205 wpm) -> 5.
 ## Street light (zaiyh 2026-12-19 ~15:12)
 Shown `out/eyes-down/street_light_before_after.jpg` (current vs exposure 0.7 / ambient +20%): "it looks good" -> keep the
 CURRENT street light. V1 recorded with it (`out/eyes-down/v1`). Break taken; handoff in NEXT-SESSION.md.
+- zaiyh 2026-12-20 ~07:00 ("if you think these changes are better go ahead and do em"): (1) suburb trim (DoorTrim,
+  Column, Beam, CornerBoard) painted: Wood -> SmoothPlastic in library/sets/suburb/build.luau and live (96 parts); the
+  Wood grain behind Mom made detail 1.68x. (2) shot_mix's W >= 20% is judged over the whole video, not the 8-shot V1
+  slice (its paper has one W). Also: s5 lens yaw 65 -> 38 and Mom's collar arms 92 -> 76 deg (they crossed her face).

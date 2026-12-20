@@ -157,8 +157,8 @@ local function house(F, w, lotW, i, spec)
       for _, seg in { { -w / 2, dx - 1.7 }, { dx + 1.7, w / 2 } } do P(h, "Lap", V(seg[2] - seg[1], 0.1, 0.14), F * CF((seg[1] + seg[2]) / 2, 1.2 + y, 0.03), sid:Lerp(C(0, 0, 0), 0.13), M.Wood) end
     else P(h, "Lap", V(w + 0.05, 0.1, 0.14), F * CF(0, 1.2 + y, 0.03), sid:Lerp(C(0, 0, 0), 0.13), M.Wood) end
   end
-  for _, s in { -1, 1 } do for _, zc in { 0, -D } do P(h, "CornerBoard", V(0.6, H, 0.6), F * CF(s * w / 2, 1.2 + H / 2, zc), TRIM, M.Wood) end end
-  P(h, "DoorTrim", V(4.1, 7.8, 0.22), F * CF(dx, 5.0, 0.04), TRIM, M.Wood)
+  for _, s in { -1, 1 } do for _, zc in { 0, -D } do P(h, "CornerBoard", V(0.6, H, 0.6), F * CF(s * w / 2, 1.2 + H / 2, zc), TRIM, M.SmoothPlastic) end end
+  P(h, "DoorTrim", V(4.1, 7.8, 0.22), F * CF(dx, 5.0, 0.04), TRIM, M.SmoothPlastic)   -- painted trim: Wood's bold grain behind Mom measured detail 2.5x Old Souls (Eyes Down V1, zaiyh 2026-12-20)
   -- roof: two sloped slabs, gable ends in siding, ridge, gutter, chimney
   local half = D / 2 + 1.2
   local ang = math.atan2(rh, half)
@@ -178,8 +178,8 @@ local function house(F, w, lotW, i, spec)
   local pc = TRIM
   P(h, "PorchFloor", V(10.5, 0.6, 6.2), F * CF(dx, 1.1, 3.1), C(196, 186, 168), M.WoodPlanks)
   P(h, "Step1", V(4.2, 0.45, 1.1), F * CF(dx, 0.62, 6.75), C(196, 186, 168), M.WoodPlanks)
-  for _, s in { -1, 1 } do P(h, "Column", V(0.7, 8.4, 0.7), F * CF(dx + s * 4.8, 5.6, 5.8), pc, M.Wood) end
-  P(h, "Beam", V(10.6, 0.7, 0.7), F * CF(dx, 9.9, 5.8), pc, M.Wood)
+  for _, s in { -1, 1 } do P(h, "Column", V(0.7, 8.4, 0.7), F * CF(dx + s * 4.8, 5.6, 5.8), pc, M.SmoothPlastic) end
+  P(h, "Beam", V(10.6, 0.7, 0.7), F * CF(dx, 9.9, 5.8), pc, M.SmoothPlastic)
   P(h, "PorchRoof", V(11.6, 0.5, 7), F * CF(dx, 10.5, 3.0) * CFrame.Angles(math.rad(8), 0, 0), rc, M.RoofShingles)
   railing(h, F, dx - 4.8, dx - 2.1, 5.8, 1.4); railing(h, F, dx + 2.1, dx + 4.8, 5.8, 1.4)
   P(h, "PorchLamp", V(0.6, 1, 0.6), F * CF(dx + 2.5, 7.2, 0.55), C(240, 224, 170), M.SmoothPlastic)
