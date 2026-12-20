@@ -5,7 +5,8 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 
 ## 1. Build (me, after the recording)
 - [ ] Export the edited screens from HypeHUD (LabStore, Collection, LuckySpin, Rebirth, FuseMachine, WaveShop).
-- [ ] 12 store icons T_Store_* (our own art), 128 px.
+- [x] 16 store icons made: ui/store_icons/T_Store_*.png (256 px, transparent). Import to Content/StealTycoon/UI/Icons (UI texture group).
+- [ ] Export the new LabLooks screen too (opened from the Monster Book LAB LOOKS button).
 - [ ] Import the 14 new monsters, wire MonsterAssets/WalkAssets 24-37, set NewMonstersLive = true (jar_roll.verse).
 - [ ] Star gate + Star Side path, StarGates[0], StarMergeAt measured on the map. Lab Store stall, hooked to the store.
 - [ ] Trait effect props PB_Trait_* (particles) into TraitFx. Lab looks dressed per lab into LabLooks.

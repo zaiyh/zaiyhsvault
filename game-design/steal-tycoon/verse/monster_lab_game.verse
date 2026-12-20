@@ -344,7 +344,8 @@ monster_lab_game := class(creative_device):
     var BookScreens:[player]WBP_Collection = map{}
     var BookPage:[player]int = map{}
     var BookSub:[player]int = map{}
-    var BookList:[player]int = map{}   # which 6 variant tabs show on the left
+    var BookList:[player]int = map{}
+    var LookScreens:[player]WBP_LabLooks = map{}   # which 6 variant tabs show on the left
     var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
     var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
@@ -1255,6 +1256,7 @@ monster_lab_game := class(creative_device):
 
     BookLoop(P:player, W:WBP_Collection)<suspends>:void =
         var Open:logic = true
+        var ToLooks:logic = false
         loop:
             if (not Open?) then break
             Pick := race:
@@ -1273,6 +1275,9 @@ monster_lab_game := class(creative_device):
                 block:
                     W.SubNextBtnClick.Await()
                     2
+                block:
+                    W.LooksBtnClick.Await()
+                    300
                 block:
                     W.Var0BtnClick.Await()
                     100
@@ -1339,8 +1344,9 @@ monster_lab_game := class(creative_device):
                 block:
                     W.Var21BtnClick.Await()
                     121
-            if (Pick = 0):
+            if (Pick = 0 or Pick = 300):
                 set Open = false
+                set ToLooks = logic{Pick = 300}
             else if (Pick = -2 or Pick = 2):
                 Sub := if (B := BookSub[P]) then B else 0
                 Subs := Quotient[MonsterNames.Length + 23, 24] or 1
@@ -1357,6 +1363,79 @@ monster_lab_game := class(creative_device):
                 FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
+        if (ToLooks?) then OpenLooks(P)
+
+    # ---------- Lab Looks screen (opened from the Monster Book, like STB's Bases menu) ----------
+    # Cards left to right: Plain, Toxic (free) | Spiral, Blood Moon, Dragon Forge (800 V-Bucks each). Value = look index.
+    LookCards:[]int = array{0, 4, 1, 2, 3}
+
+    OpenLooks(P:player):void =
+        if (not StandOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            W := if (Old := LookScreens[P]) then Old else WBP_LabLooks{}
+            if (set LookScreens[P] = W) {}
+            FillLooks(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ LooksLoop(P, W) }
+
+    LookInfo(P:player, K:int):string =
+        if (Bank(LookOf, P) = K) then "In use"
+        else if (OwnsLook(P, K)?) then "Owned. Press SELECT to use it"
+        else if (K = 4) then "Finish the Toxic page of the Monster Book ({PageFound(P, 2)} / {MonsterNames.Length})"
+        else "800 V-Bucks. Yours forever"
+
+    FillLooks(P:player, W:WBP_LabLooks, Msg:string):void =
+        Cur := Bank(LookOf, P)
+        set W.Look0Info = MakeMsg(LookInfo(P, 0))
+        set W.Look1Info = MakeMsg(LookInfo(P, 4))
+        set W.Look2Info = MakeMsg(LookInfo(P, 1))
+        set W.Look3Info = MakeMsg(LookInfo(P, 2))
+        set W.Look4Info = MakeMsg(LookInfo(P, 3))
+        set W.Look0On = logic{Cur = 0}
+        set W.Look1On = logic{Cur = 4}
+        set W.Look2On = logic{Cur = 1}
+        set W.Look3On = logic{Cur = 2}
+        set W.Look4On = logic{Cur = 3}
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "Your lab look is what everyone sees at your lab. Premium looks are yours forever.")
+
+    LooksLoop(P:player, W:WBP_LabLooks)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    W.CloseBtnClick.Await()
+                    -1
+                block:
+                    W.Look0BtnClick.Await()
+                    0
+                block:
+                    W.Look1BtnClick.Await()
+                    1
+                block:
+                    W.Look2BtnClick.Await()
+                    2
+                block:
+                    W.Look3BtnClick.Await()
+                    3
+                block:
+                    W.Look4BtnClick.Await()
+                    4
+            if (Pick < 0):
+                set Open = false
+            else if (K := LookCards[Pick]):
+                if (OwnsLook(P, K)?):
+                    UseLook(P, K)
+                    FillLooks(P, W, "Lab look: {LookNames[K] or ""}")
+                else if (K = 4):
+                    FillLooks(P, W, "Finish every monster on the Toxic page of the Monster Book to unlock the Toxic Lab")
+                else if (S := Store?, S.NoPrompts(P)?):
+                    FillLooks(P, W, "Premium looks are in the Lab Store")
+                else if (S := Store?, Row := S.Rows(1)[K - 1]):
+                    # The player pressed SELECT on a look they don't own: that's their own choice to open the purchase.
+                    FillLooks(P, W, S.Buy(P, Row))
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+
 
     # ---------- mutation waves ----------
     MutName(M:int):string = if (X := Mutations[M], X.Name <> "") then X.Name else "Normal"
@@ -2358,6 +2437,10 @@ monster_lab_game := class(creative_device):
         set W.Item1Price = MakeMsg(Prices[1] or "")
         set W.Item2Price = MakeMsg(Prices[2] or "")
         set W.Item3Price = MakeMsg(Prices[3] or "")
+        if (R := Rows[0]) then set W.Icon0 = R.Icon
+        if (R := Rows[1]) then set W.Icon1 = R.Icon
+        if (R := Rows[2]) then set W.Icon2 = R.Icon
+        if (R := Rows[3]) then set W.Icon3 = R.Icon
         Odds := StoreOdds(P, Tab, Sel)
         set W.OddsShow = logic{Odds(1) <> ""}
         set W.OddsTitle = MakeMsg(Odds(0))

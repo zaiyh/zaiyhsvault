@@ -40,7 +40,7 @@ ml_item<public> := class<abstract><castable>(entitlement){}
 luck_1<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck1
     var Description<override>:message = StoreTxt.LuckInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck1
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     PaidRandomItem<override>:logic = true
@@ -48,7 +48,7 @@ luck_1<public> := class<concrete>(ml_item):
 luck_5<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck5
     var Description<override>:message = StoreTxt.LuckInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck5
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     PaidRandomItem<override>:logic = true
@@ -56,7 +56,7 @@ luck_5<public> := class<concrete>(ml_item):
 luck_10<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck10
     var Description<override>:message = StoreTxt.LuckInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck10
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     PaidRandomItem<override>:logic = true
@@ -64,7 +64,7 @@ luck_10<public> := class<concrete>(ml_item):
 luck_100<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.Luck100
     var Description<override>:message = StoreTxt.LuckInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck100
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     PaidRandomItem<override>:logic = true
@@ -94,7 +94,7 @@ level_up<public> := class<concrete>(ml_item):
 wave_toxic<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveToxic
     var Description<override>:message = StoreTxt.WaveInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveToxic
     Consumable<override>:logic = true
     MaxCount<override>:int = 100
     PaidRandomItem<override>:logic = true
@@ -102,7 +102,7 @@ wave_toxic<public> := class<concrete>(ml_item):
 wave_frost<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveFrost
     var Description<override>:message = StoreTxt.WaveInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveFrost
     Consumable<override>:logic = true
     MaxCount<override>:int = 100
     PaidRandomItem<override>:logic = true
@@ -110,7 +110,7 @@ wave_frost<public> := class<concrete>(ml_item):
 wave_void<public> := class<concrete>(ml_item):
     var Name<override>:message = StoreTxt.WaveVoid
     var Description<override>:message = StoreTxt.WaveInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Wave
+    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_WaveVoid
     Consumable<override>:logic = true
     MaxCount<override>:int = 100
     PaidRandomItem<override>:logic = true
@@ -154,6 +154,7 @@ MakeOffer(Item:concrete_subtype(entitlement), Name:message, Info:message, Pic:te
 # One row of the store: its offer, the screen text and whether it's a paid random item.
 store_row := struct:
     Offer:entitlement_offer
+    Icon:texture
     Title:string
     Info:string
     VBucks:int
@@ -219,25 +220,25 @@ lab_store := class:
     # The rows each tab shows (tab 0 Luck, 1 Labs, 2 Spins, 3 Passes, 4 Waves).
     Rows(Tab:int):[]store_row =
         if (Tab = 0) then array:
-            store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 50.0), Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
-            store_row{Offer := MakeOffer(luck_5, StoreTxt.Luck5, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 200.0), Title := "+5 LUCK", Info := "Luck level +5", VBucks := 200, Random := true}
-            store_row{Offer := MakeOffer(luck_10, StoreTxt.Luck10, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 350.0), Title := "+10 LUCK", Info := "Luck level +10", VBucks := 350, Random := true}
-            store_row{Offer := MakeOffer(luck_100, StoreTxt.Luck100, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 2000.0), Title := "+100 LUCK", Info := "Luck level +100", VBucks := 2000, Random := true}
+            store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck1, 50.0), Icon := StealTycoon.UI.Icons.T_Store_Luck1, Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
+            store_row{Offer := MakeOffer(luck_5, StoreTxt.Luck5, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck5, 200.0), Icon := StealTycoon.UI.Icons.T_Store_Luck5, Title := "+5 LUCK", Info := "Luck level +5", VBucks := 200, Random := true}
+            store_row{Offer := MakeOffer(luck_10, StoreTxt.Luck10, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck10, 350.0), Icon := StealTycoon.UI.Icons.T_Store_Luck10, Title := "+10 LUCK", Info := "Luck level +10", VBucks := 350, Random := true}
+            store_row{Offer := MakeOffer(luck_100, StoreTxt.Luck100, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck100, 2000.0), Icon := StealTycoon.UI.Icons.T_Store_Luck100, Title := "+100 LUCK", Info := "Luck level +100", VBucks := 2000, Random := true}
         else if (Tab = 1) then array:
-            store_row{Offer := MakeOffer(spiral_lab, StoreTxt.Spiral, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabSpiral, 800.0), Title := "SPIRAL LAB", Info := "New look for your lab", VBucks := 800, Random := false}
-            store_row{Offer := MakeOffer(blood_lab, StoreTxt.Blood, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabBlood, 800.0), Title := "BLOOD MOON LAB", Info := "New look for your lab", VBucks := 800, Random := false}
-            store_row{Offer := MakeOffer(dragon_lab, StoreTxt.Dragon, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabDragon, 800.0), Title := "DRAGON FORGE LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+            store_row{Offer := MakeOffer(spiral_lab, StoreTxt.Spiral, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabSpiral, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabSpiral, Title := "SPIRAL LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+            store_row{Offer := MakeOffer(blood_lab, StoreTxt.Blood, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabBlood, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabBlood, Title := "BLOOD MOON LAB", Info := "New look for your lab", VBucks := 800, Random := false}
+            store_row{Offer := MakeOffer(dragon_lab, StoreTxt.Dragon, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabDragon, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabDragon, Title := "DRAGON FORGE LAB", Info := "New look for your lab", VBucks := 800, Random := false}
         else if (Tab = 2) then array:
-            store_row{Offer := MakeOffer(wheel_spin, StoreTxt.Spin, StoreTxt.SpinInfo, StealTycoon.UI.Icons.T_Store_Spin, 100.0), Title := "LUCKY WHEEL SPIN", Info := "One spin of the Lucky Wheel", VBucks := 100, Random := true}
+            store_row{Offer := MakeOffer(wheel_spin, StoreTxt.Spin, StoreTxt.SpinInfo, StealTycoon.UI.Icons.T_Store_Spin, 100.0), Icon := StealTycoon.UI.Icons.T_Store_Spin, Title := "LUCKY WHEEL SPIN", Info := "One spin of the Lucky Wheel", VBucks := 100, Random := true}
         else if (Tab = 3) then array:
-            store_row{Offer := MakeOffer(vip_pass, StoreTxt.Vip, StoreTxt.VipInfo, StealTycoon.UI.Icons.T_Store_Vip, 500.0), Title := "VIP LAB PASS", Info := "+100% cash, VIP tag, +10 s lock", VBucks := 500, Random := false}
-            store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Title := "REBIRTH NOW", Info := "Skip the Luck it asks for", VBucks := 300, Random := false}
-            store_row{Offer := MakeOffer(level_up, StoreTxt.Level, StoreTxt.LevelInfo, StealTycoon.UI.Icons.T_Store_Level, 50.0), Title := "MONSTER LEVEL +1", Info := "Use it from a monster's card", VBucks := 50, Random := false}
-            store_row{Offer := MakeOffer(fuse_use, StoreTxt.Fuse, StoreTxt.FuseInfo, StealTycoon.UI.Icons.T_Store_Fuse, 200.0), Title := "FUSION", Info := "One use of the Fusion Machine", VBucks := 200, Random := true}
+            store_row{Offer := MakeOffer(vip_pass, StoreTxt.Vip, StoreTxt.VipInfo, StealTycoon.UI.Icons.T_Store_Vip, 500.0), Icon := StealTycoon.UI.Icons.T_Store_Vip, Title := "VIP LAB PASS", Info := "+100% cash, VIP tag, +10 s lock", VBucks := 500, Random := false}
+            store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Icon := StealTycoon.UI.Icons.T_Store_Rebirth, Title := "REBIRTH NOW", Info := "Skip the Luck it asks for", VBucks := 300, Random := false}
+            store_row{Offer := MakeOffer(level_up, StoreTxt.Level, StoreTxt.LevelInfo, StealTycoon.UI.Icons.T_Store_Level, 50.0), Icon := StealTycoon.UI.Icons.T_Store_Level, Title := "MONSTER LEVEL +1", Info := "Use it from a monster's card", VBucks := 50, Random := false}
+            store_row{Offer := MakeOffer(fuse_use, StoreTxt.Fuse, StoreTxt.FuseInfo, StealTycoon.UI.Icons.T_Store_Fuse, 200.0), Icon := StealTycoon.UI.Icons.T_Store_Fuse, Title := "FUSION", Info := "One use of the Fusion Machine", VBucks := 200, Random := true}
         else array:
-            store_row{Offer := MakeOffer(wave_toxic, StoreTxt.WaveToxic, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 150.0), Title := "TOXIC WAVE", Info := "5 min, everyone in the server", VBucks := 150, Random := true}
-            store_row{Offer := MakeOffer(wave_frost, StoreTxt.WaveFrost, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 200.0), Title := "FROSTBITE WAVE", Info := "5 min, everyone in the server", VBucks := 200, Random := true}
-            store_row{Offer := MakeOffer(wave_void, StoreTxt.WaveVoid, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_Wave, 400.0), Title := "VOID WAVE", Info := "5 min, everyone in the server", VBucks := 400, Random := true}
+            store_row{Offer := MakeOffer(wave_toxic, StoreTxt.WaveToxic, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_WaveToxic, 150.0), Icon := StealTycoon.UI.Icons.T_Store_WaveToxic, Title := "TOXIC WAVE", Info := "5 min, everyone in the server", VBucks := 150, Random := true}
+            store_row{Offer := MakeOffer(wave_frost, StoreTxt.WaveFrost, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_WaveFrost, 200.0), Icon := StealTycoon.UI.Icons.T_Store_WaveFrost, Title := "FROSTBITE WAVE", Info := "5 min, everyone in the server", VBucks := 200, Random := true}
+            store_row{Offer := MakeOffer(wave_void, StoreTxt.WaveVoid, StoreTxt.WaveInfo, StealTycoon.UI.Icons.T_Store_WaveVoid, 400.0), Icon := StealTycoon.UI.Icons.T_Store_WaveVoid, Title := "VOID WAVE", Info := "5 min, everyone in the server", VBucks := 400, Random := true}
 
     # Opens Epic's own purchase window for one row. Random items are refused where the law or a parent says so.
     Buy(P:player, Row:store_row)<suspends>:string =
