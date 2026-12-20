@@ -1,0 +1,37 @@
+# Monster Lab: publish checklist (2026-12-20)
+
+The V-Bucks rules themselves live in VBUCKS-PLAN.md ("Rules I'll build in"). This is the order to get from now to a
+published island. Steps marked (zaiyh) are his alone: account, money, playtests, the publish button.
+
+## 1. Build (me, after the recording)
+- [ ] Export the edited screens from HypeHUD (LabStore, Collection, LuckySpin, Rebirth, FuseMachine, WaveShop).
+- [ ] 12 store icons T_Store_* (our own art), 128 px.
+- [ ] Import the 14 new monsters, wire MonsterAssets/WalkAssets 24-37, set NewMonstersLive = true (jar_roll.verse).
+- [ ] Star gate + Star Side path, StarGates[0], StarMergeAt measured on the map. Lab Store stall, hooked to the store.
+- [ ] Trait effect props PB_Trait_* (particles) into TraitFx. Lab looks dressed per lab into LabLooks.
+- [ ] Book pictures: blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
+- [ ] Level values: FirstSpin 900, SpinEvery 1800. Repaint the wheel face (blender/wheel_face.py, 8 prizes).
+- [ ] Verse build: 0 errors. Full project validation: 0 invalid.
+
+## 2. Test in a UEFN session (zaiyh plays; I read the logs)
+Purchases are free in a session and reset after it.
+- [ ] Each store row buys and applies once: luck +1/+5/+10/+100, 3 labs, spin, VIP, rebirth now, level, fusion, 3 waves.
+- [ ] Random rows need two presses; the odds panel shows before the second press.
+- [ ] Leave and rejoin: VIP and lab looks come back; bought spins/fusions/levels are kept (lab_save).
+- [ ] Lucky Wheel: first spin at 15 min, then every 30 min; all 8 prizes land (free rebirth, fusion, mutation too).
+- [ ] Monster Book: 22 pages, 2 sub-pages each, pictures show, trait monsters fill their trait page.
+- [ ] Star Side: traited monsters only, walk the path and merge onto the belt; much rarer than the belt.
+- [ ] Per-player test device with a 2nd player (decides per-player belts).
+
+## 3. Content checks (me, before zaiyh publishes)
+- [ ] No trademarked or copied names, art or icons (Hulk -> Hazbrute done). Nothing says "Steal the Brainrot".
+- [ ] No "Buy now", countdown pressure or pop-up offers; the store only opens from the stall or the hotbar item.
+- [ ] Status line: "All sales are final. Items only work in Monster Lab." on the store screen.
+- [ ] Remove or keep unreachable: the old demo Monster Shop code (simulated purchase) must never be reachable.
+- [ ] Per-player test device removed from the level (or kept only if its result is used).
+
+## 4. Publish (zaiyh)
+- [ ] 18+ and enrolled in the Fortnite Developer Program; in-island transactions turned on for the island.
+- [ ] Age-rating questionnaire: tick "Digital Purchases" (and paid random items).
+- [ ] Island page: title, description, thumbnail (our art), tags.
+- [ ] Publish a private version first, test purchases there with 2 accounts, then go public.
