@@ -69,6 +69,13 @@ RollJar(RareBoost:float, MutationBoost:float):jar_roll =
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
     jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost), Species := Sp}
 
+# Luck: rarity i's weight grows by (1 + Luck/200)^i, so luck helps the rarest tiers most (luck 100: Mythic x7.6).
+RollLucky(Luck:int):jar_roll =
+    F := 1.0 + Luck * 1.0 / 200.0
+    Rar := PickWeighted(for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0), 1.0)
+    Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
+    jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, 1.0), Species := Sp}
+
 # The monster this roll shows (falls back to the rarity's first monster for old saves).
 SpeciesOf(J:jar_roll)<transacts>:int =
     if (J.Species >= 0) then J.Species

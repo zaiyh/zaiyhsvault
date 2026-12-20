@@ -29,6 +29,7 @@ lab_save := class<final><persistable>:
     Rebirths:int = 0
     Jars:[]int = array{}
     Tier:int = 1
+    Luck:int = 0
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -117,6 +118,11 @@ upgrade_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.UpgradePressed(A)
 
+luck_handler := class:
+    Game:monster_lab_game
+    Amount:int
+    OnPress(A:agent):void = Game.LuckPressed(A, Amount)
+
 shop_handler := class:
     Game:monster_lab_game
     Tier:int
@@ -159,6 +165,11 @@ monster_lab_game := class(creative_device):
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
     @editable LockSeconds:float = 60.0
+    @editable LuckButtons:[]button_device = array{}      # Luck Lab in the hub: +1, +5, +10, +100
+    @editable LuckSign:billboard_device = billboard_device{}
+    @editable LuckAmounts:[]int = array{1, 5, 10, 100}
+    @editable LuckBase:float = 100.0                     # price of luck point L = LuckBase * LuckGrowth^L
+    @editable LuckGrowth:float = 1.06
     @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -182,6 +193,8 @@ monster_lab_game := class(creative_device):
     var Steals:[player]int = map{}   # shortcut: not saved yet; add to lab_save if zaiyh wants it kept
     var Notices:[player]string = map{}
     var Tiers:[player]int = map{}
+    var Luck:[player]int = map{}
+    var LuckMenu:[player]int = map{}    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
     var LastHit:[agent]float = map{}
     var ShelfMon:[]?creative_prop = array{}   # monster prop standing on each plinth
@@ -305,6 +318,10 @@ monster_lab_game := class(creative_device):
         for (B : UpgradeButtons):
             B.SetInteractionText(MakeMsg("Upgrade weapon"))
             B.InteractedWithEvent.Subscribe(upgrade_handler{Game := Self}.OnPress)
+        for (K -> B : LuckButtons, N := LuckAmounts[K]):
+            B.SetInteractionText(MakeMsg("Buy +{N} Luck"))
+            B.InteractedWithEvent.Subscribe(luck_handler{Game := Self, Amount := N}.OnPress)
+        LuckSign.SetText(MakeMsg("LUCK LAB"))
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
             B.SetInteractionText(MakeMsg("Open Monster Shop"))
@@ -338,6 +355,7 @@ monster_lab_game := class(creative_device):
             if (set Cash[P] = Save.Cash) {}
             if (set Rebirths[P] = Save.Rebirths) {}
             if (set Tiers[P] = Save.Tier) {}
+            if (set Luck[P] = Save.Luck) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
@@ -423,6 +441,44 @@ monster_lab_game := class(creative_device):
             if (Have >= Granters.Length) then Notify(P, "Your weapon is maxed out!")
             else ShowUpgrade(P)
 
+    # ---------- luck ----------
+    # The belt is shared, so it rolls with the best luck in the server (solo: yours).
+    BeltLuck()<transacts>:int =
+        var Best:int = 0
+        for (P -> L : Luck, P.IsActive[], L > Best) do set Best = L
+        Best
+
+    LuckTier(L:int)<transacts>:int = if (Q := Quotient[L, 25]) then Q + 1 else 1
+
+    # Price of the next N luck points starting from luck L.
+    LuckPrice(L:int, N:int)<transacts>:float =
+        var Sum:float = 0.0
+        for (K := L..L + N - 1) do set Sum += LuckBase * Pow(LuckGrowth, K * 1.0)
+        Sum
+
+    LuckPressed(A:agent, N:int):void =
+        if (P := player[A], set LuckMenu[P] = N) then ShowLuck(P, N)
+
+    ShowLuck(P:player, N:int):void =
+        if (W := Huds[P]):
+            L := if (H := Luck[P]) then H else 0
+            set W.UpTierText = MakeMsg("+{N} LUCK  ({L} > {L + N})")
+            set W.UpPriceText = MakeMsg("${Short(LuckPrice(L, N))}")
+            set W.UpgradeOn = true
+            if (not MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = true):
+                PUI.RemoveWidget(W)
+                PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+
+    BuyLuck(P:player, N:int):void =
+        L := if (H := Luck[P]) then H else 0
+        Price := LuckPrice(L, N)
+        if (C := Cash[P], C >= Price, set Cash[P] = C - Price, set Luck[P] = L + N):
+            Notify(P, "Luck {L + N}! Rarer monsters on the belt")
+            SavePlayer(P)
+            ShowLuck(P, N)
+        else:
+            Notify(P, "Need ${Short(Price)}")
+
     # The station at your lab shows your next tier and its price.
     RefreshUpgrade(P:player):void =
         if (L := LabOf[P], Have := Tiers[P]):
@@ -464,7 +520,7 @@ monster_lab_game := class(creative_device):
 
     RideBelt(Item:belt_item)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
-            set Item.Roll = RollJar(1.0, 1.0)
+            set Item.Roll = RollLucky(BeltLuck())
             set Item.Active = true
             Start := BeltStart()
             End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
@@ -829,10 +885,14 @@ monster_lab_game := class(creative_device):
             race:
                 block:
                     W.BuyBtnClick.Await()
-                    BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
-                    ShowUpgrade(P)
+                    if (N := LuckMenu[P], N > 0):
+                        BuyLuck(P, N)
+                    else:
+                        BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
+                        ShowUpgrade(P)
                 block:
                     W.ExitBtnClick.Await()
+                    if (set LuckMenu[P] = 0) {}
                     CloseUpgrade(P)
 
     ShowUpgrade(P:player):void =
@@ -862,7 +922,8 @@ monster_lab_game := class(creative_device):
             set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}")
             set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
             Tr := if (T := Tiers[P]) then T else 1
-            set W.TierText = MakeMsg("TIER-{Tr}")
+            Lk := if (N := Luck[P]) then N else 0
+            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)})")
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
                     Rb := if (R := Rebirths[Q]) then R else 0
@@ -1040,7 +1101,8 @@ monster_lab_game := class(creative_device):
             Jars := for (Slot : Lab.Slots):
                 if (J := Slot.Roll?) then (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr}) {}
+            Lk := if (N := Luck[P]) then N else 0
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk}) {}
 
     SaveLoop()<suspends>:void =
         loop:

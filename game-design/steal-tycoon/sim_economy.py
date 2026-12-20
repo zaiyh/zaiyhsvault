@@ -17,6 +17,7 @@ RAR = [  # name, weight %, cost, income/s   (keep in step with verse/jar_roll.ve
 ]
 MUT = [(83.0, 1.0), (5.0, 2.0), (3.0, 2.5), (3.0, 2.5), (2.0, 3.0), (2.0, 3.0), (1.0, 4.0), (0.5, 5.0), (0.3, 6.0), (0.2, 10.0)]
 SPAWN, BELT, SHELVES, START, COLLECT, SELL_BACK = 3.0, 30.0, 8, 500.0, 60.0, 0.5
+LUCK_BASE, LUCK_GROWTH, LUCK_SPEND = 100.0, 1.06, 0.25  # luck point L costs BASE*GROWTH^L; player spends up to 25% of cash on luck
 
 
 def pick(ws):
@@ -28,13 +29,13 @@ def pick(ws):
     return len(ws) - 1
 
 
-def run(mode, rar=RAR, minutes=60, seed=1):
+def run(mode, rar=RAR, minutes=60, seed=1, luck_on=False):
     random.seed(seed)
-    cash, pend, shelves, belt, out = START, 0.0, [], [], {}
-    marks = {60, 300, 600, 1200, 1800, 3600}
+    cash, pend, shelves, belt, out, luck = START, 0.0, [], [], {}, 0
+    marks = {60, 300, 600, 1200, 1800, 2700, 3600}
     for t in range(0, minutes * 60 + 1):
         if t % SPAWN == 0:
-            r = pick([x[1] for x in rar]); m = pick([x[0] for x in MUT])
+            r = pick([x[1] * (1 + luck / 200) ** i for i, x in enumerate(rar)]); m = pick([x[0] for x in MUT])
             name, _, cost, inc = rar[r]
             if cost is not None:
                 belt.append((t + BELT, r, cost * MUT[m][1], inc * MUT[m][1]))
@@ -53,14 +54,18 @@ def run(mode, rar=RAR, minutes=60, seed=1):
                 if inc > weak[2] * 1.2:
                     shelves.remove(weak); cash += weak[1] * SELL_BACK
                     cash -= cost; shelves.append((r, cost, inc)); belt.remove(b); break
+        if luck_on:
+            budget = cash * LUCK_SPEND
+            while LUCK_BASE * LUCK_GROWTH ** luck <= budget:
+                p = LUCK_BASE * LUCK_GROWTH ** luck; cash -= p; budget -= p; luck += 1
         if t in marks:
             best = max((s[0] for s in shelves), default=-1)
-            out[t // 60] = (cash, sum(s[2] for s in shelves), rar[best][0] if best >= 0 else "-")
+            out[t // 60] = (cash, sum(s[2] for s in shelves), rar[best][0] if best >= 0 else "-", luck)
     return out
 
 
 if __name__ == "__main__":
-    for mode in ("now", "replace"):
-        print(mode)
-        for m, (c, i, b) in run(mode).items():
-            print(f"  {m:>3} min  cash ${c:>14,.0f}  income ${i:>10,.0f}/s  best {b}")
+    for mode, lk in (("now", False), ("replace", False), ("replace", True)):
+        print(mode, "+ luck" if lk else "")
+        for m, (c, i, b, l) in run(mode, luck_on=lk).items():
+            print(f"  {m:>3} min  cash ${c:>14,.0f}  income ${i:>10,.0f}/s  best {b:<9}  luck {l}")
