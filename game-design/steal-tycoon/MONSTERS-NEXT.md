@@ -30,10 +30,10 @@ The low tiers are what players see most, and they only have 2-3 monsters each. T
 | | **Clonekin** | two-headed little creature, one head a copy of the other |
 | | **Magnetmaw** | big-jawed beast with a horseshoe magnet head that pulls bolts |
 | Legendary (+3) | **Reactor Rex** | dinosaur with a glowing reactor core in its chest |
-| | **Hazmat Hulk** | humanoid in a torn hazmat suit, muscles bursting out, a gas-mask face |
+| | **Hazbrute** | humanoid in a torn hazmat suit, muscles bursting out, a gas-mask face |
 | | **Plasmaray** | manta ray made of plasma, floating, with a crackling tail |
 
-- **Cost:** about 35 Meshy credits each (~490), plus 5 for each humanoid rig (Hazmat Hulk). That's about 500 of your ~1,725 credits.
+- **Cost:** about 35 Meshy credits each (~490), plus 5 for each humanoid rig (Hazbrute). That's about 500 of your ~1,725 credits.
 - **Process:** I make concept pictures first and send them to you. Nothing goes to Meshy until you OK the pictures.
 
 ## "More things that make them different": TRAITS
