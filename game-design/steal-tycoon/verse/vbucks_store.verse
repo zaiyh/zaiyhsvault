@@ -222,7 +222,7 @@ lab_store := class:
             store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 50.0), Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
             store_row{Offer := MakeOffer(luck_5, StoreTxt.Luck5, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 200.0), Title := "+5 LUCK", Info := "Luck level +5", VBucks := 200, Random := true}
             store_row{Offer := MakeOffer(luck_10, StoreTxt.Luck10, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 350.0), Title := "+10 LUCK", Info := "Luck level +10", VBucks := 350, Random := true}
-            store_row{Offer := MakeOffer(luck_100, StoreTxt.Luck100, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 3500.0), Title := "+100 LUCK", Info := "Luck level +100", VBucks := 3500, Random := true}
+            store_row{Offer := MakeOffer(luck_100, StoreTxt.Luck100, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck, 2000.0), Title := "+100 LUCK", Info := "Luck level +100", VBucks := 2000, Random := true}
         else if (Tab = 1) then array:
             store_row{Offer := MakeOffer(spiral_lab, StoreTxt.Spiral, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabSpiral, 800.0), Title := "SPIRAL LAB", Info := "New look for your lab", VBucks := 800, Random := false}
             store_row{Offer := MakeOffer(blood_lab, StoreTxt.Blood, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabBlood, 800.0), Title := "BLOOD MOON LAB", Info := "New look for your lab", VBucks := 800, Random := false}
