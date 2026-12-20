@@ -321,7 +321,13 @@ monster_lab_game := class(creative_device):
     var Rebirths:[player]int = map{}
     var Carrying:[agent]carry = map{}
     var BoostReady:[player]float = map{}                  # sim time the Speed item can be used again
-    var Huds:[player]WBP_MonsterLabHUD = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
+    var Huds:[player]WBP_MonsterLabHUD = map{}
+    # Bottom-right item bar (HUD ItemBar, playtest 2026-12-20): Input Trigger devices on Fortnite's Previous/Next Item
+    # inputs (scroll wheel, LB/RB) move the highlight; the Fire trigger uses the picked item. -1 = nothing picked.
+    @editable PrevItemTrigger:input_trigger_device = input_trigger_device{}   # Creative Input: Custom 9 (Previous Item)
+    @editable NextItemTrigger:input_trigger_device = input_trigger_device{}   # Creative Input: Custom 10 (Next Item)
+    @editable UseItemTrigger:input_trigger_device = input_trigger_device{}    # Creative Input: Custom 1 (Fire)
+    var BarSel:[player]int = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
     var MenuOpen:[player]logic = map{}
     var BarItems:[player][]monster_bar_item = map{}
     var Shops:[player]WBP_MonsterShop = map{}
@@ -507,6 +513,7 @@ monster_lab_game := class(creative_device):
         for (L := 0..Doors.Length - 1) do ShowLook(L, 0)   # every theme kit starts hidden
         for (T : ShelfTags) do T.HideText()
         for (T : ColorTags) do T.HideText()
+        ListenBarTriggers()
         set PoolUser = for (T : ColorTags) do -1
         set KeyPool = for (K := 0..ShelfTags.Length + BeltTags.Length - 1) do -1
         set ShelfMon = for (J : ShelfJars) do NoProp()
@@ -638,7 +645,6 @@ monster_lab_game := class(creative_device):
             if (P := player[A]):
                 T := if (Have := Tiers[P]) then Have else 1
                 if (G := Granters[T - 1]) then G.GrantItem(A)
-                spawn{ EnsureBar(P) }
                 if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
                     X := Sp.GetTransform()
                     if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]) {}
@@ -2304,6 +2310,7 @@ monster_lab_game := class(creative_device):
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
             if (set Huds[P] = W) {}
+            ShowBar(P)
             spawn{ MenuLoop(P, W) }
 
     # Upgrade popup: BUY buys the next tier, EXIT closes. Re-adding the widget switches mouse input on/off.
@@ -2423,14 +2430,36 @@ monster_lab_game := class(creative_device):
     # Fire (left click / RT / mobile fire button) while holding a bar item uses it. shortcut: relies on WeaponPrimary
     # firing for held custom items once RangedWeaponMapping is added; untested in game.
     ListenBar(P:player):void =
-        if (PI := GetPlayerInput[P]):
-            PI.AddInputMapping(RangedWeaponMapping)
-            PI.GetInputEvents(WeaponPrimary).TriggerActivationEvent.Subscribe(OnBarFire)
+        if (set BarSel[P] = -1) {}
+        ShowBar(P)
 
-    OnBarFire(Ev:tuple(player, logic)):void =
-        P := Ev(0)
-        if (Have := BarItems[P]):
-            for (C : Have, C.IsEquipped[]) do UseBarItem(P, C.Slot)
+    ListenBarTriggers():void =
+        PrevItemTrigger.PressedEvent.Subscribe(OnPrevItem)
+        NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
+        UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
+
+    # Scroll order: nothing -> SHOP -> WEAPON -> SPEED -> PASSES -> HOME -> nothing.
+    StepBar(A:agent, D:int):void =
+        if (P := player[A]):
+            Cur := if (S := BarSel[P]) then S else -1
+            Next := if (M := Mod[Cur + 1 + D, 6]) then M - 1 else -1
+            if (set BarSel[P] = Next) {}
+            ShowBar(P)
+    OnPrevItem(A:agent):void = StepBar(A, -1)
+    OnNextItem(A:agent):void = StepBar(A, 1)
+    OnUseItem(A:agent):void =
+        if (P := player[A], S := BarSel[P], S >= 0) then UseBarItem(P, S)
+
+    BarNames:[]string = array{"LAB STORE", "WEAPON UPGRADE", "SPEED BOOST", "PASSES", "HOME"}
+    ShowBar(P:player):void =
+        if (W := Huds[P]):
+            S := if (X := BarSel[P]) then X else -1
+            set W.Sel0On = (if (S = 0) then true else false)
+            set W.Sel1On = (if (S = 1) then true else false)
+            set W.Sel2On = (if (S = 2) then true else false)
+            set W.Sel3On = (if (S = 3) then true else false)
+            set W.Sel4On = (if (S = 4) then true else false)
+            set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "")
 
     UseBarItem(P:player, Slot:int):void =
         if (Slot = 0) then OpenLabStore(P, 0)
