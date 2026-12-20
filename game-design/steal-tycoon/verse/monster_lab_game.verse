@@ -250,6 +250,11 @@ monster_lab_game := class(creative_device):
     @editable CarrySlow:movement_modulator_device = movement_modulator_device{}
     @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
+    # Star Side (zaiyh 2026-12-20): a star gate beside the belt; its path joins the main belt. Only traited monsters
+    # (RollStar), much rarer than the main belt. Empty StarGates = no Star Side.
+    @editable StarGates:[]creative_prop = array{}         # the star gate mesh; monsters walk out of its front
+    @editable StarMergeAt:float = 3000.0                  # where the path joins: distance along the main belt
+    @editable StarEvery:float = 75.0                      # seconds between Star Side spawns (main belt: SpawnEvery)
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
@@ -515,6 +520,7 @@ monster_lab_game := class(creative_device):
         for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
         for (Sky : EventSkies) do Sky.Disable()
         spawn{ RunBelt() }
+        spawn{ RunStarSide() }
         spawn{ EventLoop() }
         spawn{ SaveLoop() }
         spawn{ SignLoop() }
@@ -1632,16 +1638,31 @@ monster_lab_game := class(creative_device):
             for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
             if (Item := BeltItems[Free]) then spawn{ RideBelt(Item) }
 
-    RideBelt(Item:belt_item)<suspends>:void =
+    # Star Side spawns use the same belt slots; they start at the gate and walk the path onto the main belt.
+    RunStarSide()<suspends>:void =
+        if (Gate := StarGates[0]):
+            loop:
+                Sleep(StarEvery)
+                var Free:int = -1
+                for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
+                if (Item := BeltItems[Free]) then spawn{ RideBelt(Item, option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
+
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := if (E := Events[EventNow]) then E else event_info{Name := "", Sky := -1, Luck := 0, MutBoost := 1.0, Featured := -1, Pitch := ""}
             WaveOn := if (WaveMut >= 0, GetSimulationElapsedTime() < WaveEnds) then true else false
             Feat := if (WaveOn?) then WaveMut else Ev.Featured
             MutB := if (WaveOn?) then Max(Ev.MutBoost, 3.0) else Ev.MutBoost
-            set Item.Roll = RollLucky(BeltLuck() + Ev.Luck, MutB, Feat)
+            set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat)
             set Item.Active = true
-            Start := BeltStart()
-            End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
+            Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
+            Start := if (G := FromGate?) then G else BeltStart()
+            End := BeltStart() + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
+            # Same walking speed on both legs: belt seconds per unit of length.
+            # shortcut: monsters keep facing down the belt on the gate path too; turn them per leg if it looks off.
+            PerCm := BeltSeconds / BeltLength
+            Leg1 := if (FromGate?) then Distance(Start, Merge) * PerCm else 0.0
+            Leg2 := if (FromGate?) then (BeltLength - StarMergeAt) * PerCm else BeltSeconds
             Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
             Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
             if (Jar.TeleportTo[RingAt(Start, IdentityRotation(), ?Sc := AuraScale(Item.Roll))]) {}
@@ -1660,14 +1681,20 @@ monster_lab_game := class(creative_device):
                 B.SetInteractionText(MakeMsg("{JarLabel(Item.Roll)} (steal only)"))
             race:
                 Item.Bought.Await()
-                sync:
-                    Jar.MoveTo(RingAt(End, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), BeltSeconds)
-                    B.MoveTo(End - Low, IdentityRotation(), BeltSeconds)
-                    block:
-                        if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(End), BeltRot(), BeltSeconds)
-                    block:
-                        if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(End, Item.Roll), T.GetTransform().Rotation, BeltSeconds)
+                block:
+                    if (Leg1 > 0.0) then RideLeg(Item, Merge, Low, Leg1)
+                    RideLeg(Item, End, Low, Leg2)
             Park(Item.Index)
+
+    RideLeg(Item:belt_item, To:vector3, Low:vector3, Secs:float)<suspends>:void =
+        if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
+            sync:
+                Jar.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), Secs)
+                B.MoveTo(To - Low, IdentityRotation(), Secs)
+                block:
+                    if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(To), BeltRot(), Secs)
+                block:
+                    if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(To, Item.Roll), T.GetTransform().Rotation, Secs)
 
     BeltPressed(A:agent, I:int):void =
         if (P := player[A], Item := BeltItems[I], Item.Active?, L := LabOf[P], Lab := Labs[L]):
