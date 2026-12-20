@@ -766,7 +766,7 @@ end
 shot(3, "s3 the block", function(t, u, d, T)
   local e, avoid = block(T)
   avoid[#avoid + 1] = e   -- across the road looking north (yaw 180): the market, the TUESDAY box and the block; nobody in front of the lens
-  return OSCam.wide("s3", { center = V(O.X - 4, 0.5, 14), yaw = 180, dist = 24, lens = 3.4, fov = 40, aim = 3.35, push = 0.05, pan = 0.12, avoid = avoid }, u, d, T)
+  return OSCam.wide("s3", { center = V(O.X - 4, 0.5, 14), yaw = 180, dist = 29, lens = 3.4, fov = 40, aim = 3.35, push = 0.05, pan = 0.12, avoid = avoid }, u, d, T)
 end)
 -- s3b on the same Tuesday: insert (cookbook 013) on the TUESDAY front page in the news box; it faces the sidewalk (+z),
 -- the lens on the road side, low, pushing in
@@ -829,7 +829,7 @@ end
 -- s8 Eyes down, Eli: over Eli's shoulder, wider (her body in view); she says it warmly and glances at the sky
 shot(7, "s8 Eyes down", function(t, u, d, T)
   local e, m, nb = eyesDown(T)
-  return OSCam.ots("s8", { speaker = m, listener = e, side = 1, fov = 50, back = 3.6, off = 3.0, avoid = { nb } }, u, d, T)
+  return OSCam.ots("s8", { speaker = m, listener = e, side = 1, fov = 50, back = 3.6, off = 3.0, push = 0.28, slide = 0.6, avoid = { nb } }, u, d, T)   -- push 0.28: measured near-static at 0.12 (v1e)
 end)
 -- s8b the sun's bright today: side-on two-shot from the lawn, so the chin tip reads (from behind Eli her arm hid her
 -- face) and Eli turns to go
@@ -877,7 +877,7 @@ function M.frame(i)
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
   M.view = { cf = cf, vfov = vf }
-  return string.format("%d %s set=street", i, s.name:match("^%S+"))   -- set= picks the REC_SETGRADE entry
+  return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.t0 >= CUTS[5] - 1e-6 and "porch" or "street")   -- set= picks the REC_SETGRADE entry (porch: softer, its wood grain measured detail 15-16 vs OS ~6)
 end
 -- where each posed head lands in the 9:16 frame (% from the top, % from the left): the cookbook's face gate (~47%)
 function M.faces(i)
