@@ -1,0 +1,21 @@
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm.use_nodes = True
+00:06.625  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:213: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True
+00:11.875  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\sludgepup\preview_front.png'
+00:12.250  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\sludgepup\preview_side.png'
+00:12.688  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\sludgepup\preview_back.png'
+00:13.000  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\sludgepup\preview_flap.png'
+FBX version: 7400
+TRIS Sludgepup_Meshy 12000
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+
+FBX export starting... 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/sludgepup\\Sludgepup_Meshy.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.0286 sec.
+DONE Sludgepup_Meshy
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

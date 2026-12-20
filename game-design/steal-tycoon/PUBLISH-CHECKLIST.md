@@ -7,12 +7,13 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 - [ ] Export the edited screens from HypeHUD (LabStore, Collection, LuckySpin, Rebirth, FuseMachine, WaveShop).
 - [x] 16 store icons made: ui/store_icons/T_Store_*.png (256 px, transparent). Import to Content/StealTycoon/UI/Icons (UI texture group).
 - [ ] Export the new LabLooks screen too (opened from the Monster Book LAB LOOKS button).
-- [ ] Import the 14 new monsters, wire MonsterAssets/WalkAssets 24-37, set NewMonstersLive = true (jar_roll.verse).
-- [ ] Star gate + Star Side path, StarGates[0], StarMergeAt measured on the map. Lab Store stall, hooked to the store.
+- [x] 14 new monsters imported (idle + walk props, MonsterAssets/WalkAssets 24-37), NewMonstersLive = true.
+- [x] Star gate (PB_StarGate by the belt start, StarMergeAt 250) + Lab Store stall on the hub path (store button moved to its counter).
 - [ ] Trait effect props PB_Trait_* (particles) into TraitFx. Lab looks dressed per lab into LabLooks.
 - [ ] Book pictures: blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
-- [ ] Level values: FirstSpin 900, SpinEvery 1800. Repaint the wheel face (blender/wheel_face.py, 8 prizes).
-- [ ] Verse build: 0 errors. Full project validation: 0 invalid.
+- [x] FirstSpin 900, SpinEvery 1800 (already set). New wheel face imported. Demon Night sky = ML2_EventSky2 (EventSkies[2]).
+- [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
+- [ ] Before publishing: delete TEST_PerPlayer (per_player_test device, placed by the belt).
 
 ## 2. Test in a UEFN session (zaiyh plays; I read the logs)
 Purchases are free in a session and reset after it.

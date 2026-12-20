@@ -21,7 +21,7 @@ mutation_info := struct<computes>:
     Mult:float        # income multiplier
 
 # Flip to true once the 14 new monsters are imported (adds them to the pools below).
-NewMonstersLive:logic = false
+NewMonstersLive:logic = true
 
 Rarities:[]rarity_info = array:
     rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12} + (if (NewMonstersLive?) then array{24, 25, 26, 27} else array{})}

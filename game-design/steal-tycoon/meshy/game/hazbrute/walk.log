@@ -1,0 +1,15 @@
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\walk_anims.py:87: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True
+00:01.140  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\hazbrute\Hazbrute_Meshy_Walk_0.png'
+00:01.281  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\hazbrute\Hazbrute_Meshy_Walk_1.png'
+00:01.437  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\hazbrute\Hazbrute_Meshy_Walk_2.png'
+00:01.578  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\hazbrute\Hazbrute_Meshy_Walk_3.png'
+FBX version: 7400
+
+FBX export starting... 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/hazbrute/Hazbrute_Meshy_Walk.fbx'
+(bpy.data.armatures['Hazbrute_Meshy_Rig'], 'POSE')
+export finished in 0.0326 sec.
+DONE C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/hazbrute/Hazbrute_Meshy_Walk.fbx frames 16
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
