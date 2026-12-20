@@ -5,7 +5,7 @@ Per theme: floor-1 + floor-2 rug, a glowing floor pattern, inner wainscot + glow
 door arch glow. Slots: Rug, Glow, Wall, Band, Stripe. Hero props (Meshy) are added as components in UE.
 """
 import bpy, bmesh, sys, os, math, random
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 OUT = os.path.abspath(sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.dirname(__file__))
 os.makedirs(OUT, exist_ok=True)
@@ -177,6 +177,16 @@ def accents(parts, pedestal):
     parts.append(box('SignFace', -4.18, 4.18, -0.44, -0.29, H + 0.03, H + 1.37, 'Band', 0.35))
     parts.append(box('SignGlow', -4.25, 4.25, -0.47, -0.43, H + 1.40, H + 1.47, 'Glow'))
     parts.append(box('SignGlowB', -4.25, 4.25, -0.47, -0.43, H - 0.07, H, 'Glow'))
+    # entry lane in front of the door (5 SM_LaneTile, 2 m each, Blender y -10..0): themed floor, arrows, edge glow
+    parts.append(box('LaneFloor', -1.31, 1.31, -10.0, 0.0, 0.076, 0.082, 'Rug'))
+    for sx in (-1, 1): parts.append(box('LaneEdge', sx * 1.41 - 0.05, sx * 1.41 + 0.05, -10.0, 0.0, 0.16, 0.168, 'Glow'))
+    for k in range(5):
+        yc = -9.0 + 2.0 * k
+        for sx in (-1, 1):   # chevron pointing +Y (into the lab), same shape as the tile's own arrow
+            ar = box('Arrow', -0.07, 0.07, -0.45, 0.45, 0.082, 0.092, 'Glow')
+            m = bmesh.new(); m.from_mesh(ar.data)
+            bmesh.ops.rotate(m, verts=m.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(sx * math.radians(50), 3, 'Z'))
+            bmesh.ops.translate(m, verts=m.verts, vec=(sx * 0.33, yc, 0)); m.to_mesh(ar.data); m.free(); parts.append(ar)
     if pedestal:   # raises the roof crown clear of the front sign (crown sits on top at RF + 2.2)
         parts.append(box('Pedestal', -3.6, 3.6, 1.0, 3.5, H - 0.5, RF + 2.2, 'Skin', 0.3))
         parts.append(box('PedGlow', -3.7, 3.7, 0.9, 3.6, RF + 2.1, RF + 2.2, 'Glow', 0.35))
