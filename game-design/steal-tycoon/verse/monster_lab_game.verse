@@ -26,6 +26,8 @@ using { HypeHUD.Collection }      # WBP_Collection: monster book, one page per m
 using { HypeHUD.LuckySpin }       # WBP_LuckySpin: LUCKY SPIN panel (SPIN / BACK) under the 3D wheel
 
 MakeMsg<localizes>(S:string):message = "{S}"
+# Lab front sign with the owner's Fortnite name, like the reference's name board over each base.
+LabSignMsg<localizes>(Who:agent, State:string):message = "{Who}'s LAB\n{State}"
 
 ShelvesPerLab:int = 8
 
@@ -41,6 +43,7 @@ lab_save := class<final><persistable>:
     Boost:float = 0.0      # seconds of x2 money left
     Levels:[]int = array{}  # level per shelf, same order as Jars
     Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned
+    SavedAt:float = 0.0     # Unix time of the last save (offline earnings)
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -240,6 +243,8 @@ monster_lab_game := class(creative_device):
     @editable RebirthLuck:int = 150          # luck needed for rebirth 1; +RebirthLuckStep per rebirth after
     @editable RebirthLuckStep:int = 100
     @editable RebirthLockBonus:float = 10.0  # seconds of door lock added per rebirth
+    @editable OfflineShare:float = 0.25      # share of base income paid for time away
+    @editable OfflineMaxHours:float = 6.0
     @editable WheelDisc:creative_prop = creative_prop{}   # SM_LuckyWheel disc on the Meshy stand; spins on its axle
     @editable WheelDir:float = -1.0                        # editor test: +45 deg about the axle moves wedge 7 to the pointer, so -1 lands wedge K
     @editable SpinSeconds:float = 6.0
@@ -457,6 +462,7 @@ monster_lab_game := class(creative_device):
         spawn{ RunBelt() }
         spawn{ EventLoop() }
         spawn{ SaveLoop() }
+        spawn{ SignLoop() }
         IncomeLoop()
 
     # ---------- players ----------
@@ -477,12 +483,13 @@ monster_lab_game := class(creative_device):
             if (set Boost[P] = Save.Boost) {}
             if (set BestRarity[P] = Save.Best) {}
             if (set SpinWait[P] = FirstSpin) {}
-            if (Sign := LockSigns[Free]) then Sign.SetText(MakeMsg("OPEN"))
+            if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
             for (S -> Code : Save.Jars, Code >= 0, Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
+            if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
@@ -1483,13 +1490,13 @@ monster_lab_game := class(creative_device):
             Secs := if (I := Floor[LockSeconds + RebirthLockBonus * Rb]) then I else 60
             for (Left := 0..Secs - 1):
                 set Lab.LockLeft = Secs - Left
-                if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("LOCKED {Secs - Left}s"))
+                if (Sign := LockSigns[L]) then Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "LOCKED {Secs - Left}s") else MakeMsg("LOCKED {Secs - Left}s"))
                 Sleep(1.0)
             set Lab.LockLeft = 0
             Door.Disable()
             Door.RemoveAllFromIgnoreList()
             set Lab.Locked = false
-            if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg(if (Lab.Owner?) then "OPEN" else "EMPTY LAB"))
+            if (Sign := LockSigns[L]) then Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s") else MakeMsg("EMPTY LAB"))
             if (Lab.Owner?) then Notify(P, "Your door is OPEN! Step on the red lock plate at the back")
 
     # ---------- HUD and saving ----------
@@ -1747,7 +1754,28 @@ monster_lab_game := class(creative_device):
             Bo := if (N := Boost[P]) then N else 0.0
             Lvs := for (Slot : Lab.Slots) do Slot.Level
             Fd := if (F := BookFound[P]) then F else array{}
-            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd}) {}
+            if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch()}) {}
+
+    # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
+    SignLoop()<suspends>:void =
+        loop:
+            Sleep(3.0)
+            for (L -> Lab : Labs, Who := Lab.Owner?, not Lab.Locked?, Sign := LockSigns[L]):
+                Sign.SetText(LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s"))
+
+    # Away time pays OfflineShare of base income (no x2 boost), up to OfflineMaxHours, onto the collect pad.
+    OfflineEarnings(P:player, Lab:lab, Away:float):void =
+        Secs := Min(Away, OfflineMaxHours * 3600.0)
+        if (Secs >= 60.0):
+            var Base:float = 0.0
+            for (Slot : Lab.Slots, J := Slot.Roll?) do set Base += JarIncome(J) * LevelMult(Slot.Level)
+            Rb := if (R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
+            Bk := if (D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
+            Earned := Base * Rb * Bk * OfflineShare * Secs
+            if (Earned > 0.0):
+                set Lab.Pending += Earned
+                Mins := if (F := Floor[Secs / 60.0]) then F else 0
+                Notify(P, "While you were away ({Mins} min) your monsters made ${Short(Earned)}! Grab it on your collect pad")
 
     SaveLoop()<suspends>:void =
         loop:
