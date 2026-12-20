@@ -65,3 +65,4 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - Z-fighting (zaiyh 2026-12-19, Shield Summon cell back wall): before recording, scan each set used for two parts
   whose faces lie in the same plane and overlap (axis-aligned Parts, face coords within 0.003). Fix by moving the
   hidden one back 0.1 or shrinking it 0.04; fix the library builder too.
+- Lens blocked: overlap_check misses a body right in front of the lens (Eyes Down s90). Look at the first/mid/last frame of every shot before the full recording.

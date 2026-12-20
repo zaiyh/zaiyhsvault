@@ -108,3 +108,12 @@
 2026-12-20 09:34:52 look_check FAIL out/eyes-down/v2_board3 --day | blown 0.00%
 2026-12-20 09:37:22 look_check PASS out/eyes-down/v2_board4 --day | blown 0.00%
 2026-12-20 09:42:51 look_check PASS out/eyes-down/v2_board5 --day | blown 0.00%
+2026-12-20 09:49:35 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-20 09:49:56 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (49 warned), 0 faults
+2026-12-20 11:52:42 video_check FAIL out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 
+2026-12-20 12:00:12 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-20 12:00:36 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (31 warned), 0 faults
+2026-12-20 12:06:20 video_check FAIL out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 
+2026-12-20 12:10:42 overlap_check PASS projects/eyes-down/studio/Shots.lua | 0 LENS shots, 0 to fix
+2026-12-20 12:11:03 tech_check PASS projects/eyes-down | tech_check: 98 shots, 41 actors, 83 images (49 warned), 0 faults
+2026-12-20 12:15:47 video_check FAIL out/eyes-down/v2_full --cuts out/eyes-down/v2_starts.txt | 

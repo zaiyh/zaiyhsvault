@@ -5,6 +5,10 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-20 Eyes Down V2: a walker's back over the lens passed every check
+Found by me on the 1-fps sheets, not by a check: s90 filled with a frozen walker's back for 1.6 s; s91 ground insert went dark; s66 close-up head turn swung the face out of frame. overlap_check only flags the lens INSIDE a part, not a body right in front of it; stills at one frame per shot missed it. Rule: before the full recording, render the first/mid/last frame of every shot (not one), and treat any frame where one actor fills >50% with no face as a fault. Also: cut starts are ceil(t*30), not round.
+
+
 
 ## 2026-12-20 Eyes Down V2: the sun's grin was sideways (zaiyh: "You can easily tell the sun is sideways")
 - What I did: the EDSun is a BillboardGui; studio_rec rolls the camera 90 deg for the 9:16 frame, so every billboard
