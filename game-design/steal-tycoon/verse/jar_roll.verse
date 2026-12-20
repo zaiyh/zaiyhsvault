@@ -70,11 +70,13 @@ RollJar(RareBoost:float, MutationBoost:float):jar_roll =
     jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost), Species := Sp}
 
 # Luck: rarity i's weight grows by (1 + Luck/200)^i, so luck helps the rarest tiers most (luck 100: Mythic x7.6).
-RollLucky(Luck:int):jar_roll =
+# MutBoost multiplies every real mutation's weight; Featured (an event's mutation, -1 = none) gets x10 on top.
+RollLucky(Luck:int, MutBoost:float, Featured:int):jar_roll =
     F := 1.0 + Luck * 1.0 / 200.0
     Rar := PickWeighted(for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0), 1.0)
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
-    jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, 1.0), Species := Sp}
+    MutW := for (I -> M : Mutations) do (if (I = Featured) then M.Weight * 10.0 else M.Weight)
+    jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
 
 # The monster this roll shows (falls back to the rarity's first monster for old saves).
 SpeciesOf(J:jar_roll)<transacts>:int =

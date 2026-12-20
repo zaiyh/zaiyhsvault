@@ -125,6 +125,19 @@ spin_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.SpinPressed(A)
 
+# A timed event: new sky, extra belt luck, more mutations and one featured mutation.
+event_info := struct<computes>:
+    Name:string
+    Sky:int            # index into EventSkies
+    Luck:int           # added to the belt's luck while it runs
+    MutBoost:float
+    Featured:int       # index into Mutations
+    Pitch:string
+
+Events:[]event_info = array:
+    event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 5, Pitch := "Shadow monsters and rare tiers on the belt"}
+    event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "Toxic monsters everywhere"}
+
 luck_handler := class:
     Game:monster_lab_game
     Amount:int
@@ -181,6 +194,10 @@ monster_lab_game := class(creative_device):
     @editable SpinSign:billboard_device = billboard_device{}
     @editable SpinEvery:float = 900.0                    # seconds of play between free spins
     @editable FirstSpin:float = 180.0                    # first free spin after this long
+    @editable EventSkies:[]day_sequence_device = array{} # one sky per event, faded in while it runs
+    @editable FirstEvent:float = 360.0                   # first event 6 min after the server starts
+    @editable EventSeconds:float = 720.0                 # each event lasts 12 min
+    @editable EventGap:float = 600.0                     # 10 min between events
     @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -208,7 +225,9 @@ monster_lab_game := class(creative_device):
     var Boost:[player]float = map{}      # seconds of x2 money left
     var SpinWait:[player]float = map{}   # seconds until the next free spin
     var BestRarity:[player]int = map{}
-    var LuckMenu:[player]int = map{}    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
+    var LuckMenu:[player]int = map{}
+    var EventNow:int = -1                # index into Events, -1 = none
+    var EventLeft:float = 0.0    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
     var LastHit:[agent]float = map{}
     var ShelfMon:[]?creative_prop = array{}   # monster prop standing on each plinth
@@ -356,7 +375,9 @@ monster_lab_game := class(creative_device):
         GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
         GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
+        for (Sky : EventSkies) do Sky.Disable()
         spawn{ RunBelt() }
+        spawn{ EventLoop() }
         spawn{ SaveLoop() }
         IncomeLoop()
 
@@ -499,6 +520,33 @@ monster_lab_game := class(creative_device):
         L := if (H := Luck[P]) then H else 0
         if (set Luck[P] = L + N) then Notify(P, "Lucky Wheel: +{N} LUCK!")
 
+    # ---------- events ----------
+    EventMins(Secs:float)<transacts>:int = if (F := Floor[Secs / 60.0]) then F else 0
+
+    EventLoop()<suspends>:void =
+        Sleep(FirstEvent)
+        var Next:int = 0
+        loop:
+            if (E := Events[Next]):
+                if (Sky := EventSkies[E.Sky]):
+                    Sky.Enable()
+                    Sky.FadeIn()
+                set EventNow = Next
+                set EventLeft = EventSeconds
+                for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(EventSeconds)} min! {E.Pitch}")
+                loop:
+                    Sleep(1.0)
+                    set EventLeft -= 1.0
+                    if (EventLeft <= 0.0) then break
+                set EventNow = -1
+                if (Sky := EventSkies[E.Sky]):
+                    Sky.FadeOut()
+                    Sleep(5.0)
+                    Sky.Disable()
+                for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
+            set Next = Mod[Next + 1, Events.Length] or 0
+            Sleep(EventGap)
+
     # ---------- luck ----------
     # The belt is shared, so it rolls with the best luck in the server (solo: yours).
     BeltLuck()<transacts>:int =
@@ -578,7 +626,8 @@ monster_lab_game := class(creative_device):
 
     RideBelt(Item:belt_item)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
-            set Item.Roll = RollLucky(BeltLuck())
+            Ev := if (E := Events[EventNow]) then E else event_info{Name := "", Sky := -1, Luck := 0, MutBoost := 1.0, Featured := -1, Pitch := ""}
+            set Item.Roll = RollLucky(BeltLuck() + Ev.Luck, Ev.MutBoost, Ev.Featured)
             set Item.Active = true
             Start := BeltStart()
             End := Start + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
@@ -991,7 +1040,8 @@ monster_lab_game := class(creative_device):
             set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
             Tr := if (T := Tiers[P]) then T else 1
             Lk := if (N := Luck[P]) then N else 0
-            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)})")
+            EvText := if (E := Events[EventNow], Left := Floor[EventLeft], Mn := Quotient[Left, 60], Sc := Mod[Left, 60]) then (if (Sc < 10) then "   {E.Name} {Mn}:0{Sc}" else "   {E.Name} {Mn}:{Sc}") else ""
+            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)}){EvText}")
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
                     Rb := if (R := Rebirths[Q]) then R else 0
