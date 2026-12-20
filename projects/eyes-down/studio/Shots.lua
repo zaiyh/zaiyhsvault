@@ -621,6 +621,7 @@ local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Nam
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
 local function park(m) m:PivotTo(CFrame.new(0, -900, 0)) end
+local SUNROT = -90   -- cancels the recorder's 90 roll (zaiyh: "the sun is sideways")
 local SUNSIZE = 63   -- billboard studs; s57 pulls the sun inside the window (Glass hides billboards behind it)
 local GRIN, GRINW, SUNDIST = 0, 1, 300   -- the sun: grin shown 0..1, grin width x, distance from the lens (closer = bigger)
 local SUNOVR   -- a shot may put the skybox sun where its lens can see it (s57 the class window, s59 above the guard)
@@ -950,7 +951,7 @@ end
 -- Up to 1.4x comes from the lens, the rest from pulling the camera back along its line (keeps the lens tight like Old Souls).
 local WIDEN = { s10 = 1.95, s17 = 1.31, s18 = 1.52, s19 = 2.35, s20 = 1.62, s31 = 3.0, s37 = 1.88, s47 = 1.38, s49 = 2.96, s49b = 1.27,
   s55 = 1.16, s59 = 1.51, s62 = 1.58, s64 = 2.39, s69 = 1.6, s70 = 1.57, s77 = 1.48, s86 = 2.19 }
-local LCAP = { s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51 }   -- pulling back put these lenses in a wall / a kid: more lens instead
+local LCAP = { s10 = 1.95, s37 = 1.88, s49 = 2.0, s59 = 1.51, s19 = 1.75, s31 = 1.9, s86 = 1.8 }   -- pulling back put these lenses in a wall / a kid: more lens instead
 local function fix(key, B, p, l, o, u, d, T)
   o = o or {}; local P0, L0 = B + V(unpack(p)), B + V(unpack(l))
   local k = WIDEN[key]
@@ -1720,7 +1721,8 @@ function M.frame(i)
   if not s.warm then s.warm = true; if t > 0 then run(s, 0, 0, s.t0) end end
   local cf, vf = run(s, t, u, T)
   local sun = workspace:FindFirstChild("EDSun")   -- the skybox sun rides the lens: plain face, grin hidden until s83
-  if sun then local g = sun.Anchor.SunGui; sun.Anchor.Position = cf.Position + (SUNOVR or SUNDIR) * SUNDIST; g.Grin.ImageTransparency = 1 - GRIN; g.Plain.ImageTransparency = GRIN; g.Grin.Size = UDim2.fromScale(0.3333 * GRINW, 0.3333); g.Size = UDim2.fromScale(SUNSIZE, SUNSIZE) end
+  if sun then local g = sun.Anchor.SunGui; sun.Anchor.Position = cf.Position + (SUNOVR or SUNDIR) * SUNDIST; g.Grin.ImageTransparency = 1 - GRIN; g.Plain.ImageTransparency = GRIN; g.Grin.Size = UDim2.fromScale(0.3333 * GRINW, 0.3333); g.Size = UDim2.fromScale(SUNSIZE, SUNSIZE)
+    for _, im in g:GetChildren() do if im:IsA("ImageLabel") then im.Rotation = SUNROT end end end   -- the recorder rolls the camera 90: billboards turn with it
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))

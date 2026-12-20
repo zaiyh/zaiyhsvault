@@ -5,6 +5,14 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+
+## 2026-12-20 Eyes Down V2: the sun's grin was sideways (zaiyh: "You can easily tell the sun is sideways")
+- What I did: the EDSun is a BillboardGui; studio_rec rolls the camera 90 deg for the 9:16 frame, so every billboard
+  image (sun face, grin) came out turned 90 deg in the final frames. I looked at the storyboard and missed it.
+- Rule: any BillboardGui/SurfaceGui-facing-camera image in a Studio recording gets ImageLabel.Rotation set to cancel
+  the recorder's roll; check the orientation of every face/text billboard on the first still.
+- Check: on every storyboard, name each billboard in view and confirm "upright" before sending.
+
 ## 2026-12-19 Eyes Down look gate: "Fix his best friend's hair" (+ "characters fit in the chairs", "use Meshy")
 - What I did: gave Nate "Medium curly Hair Black 2/3" (15960396332), one piece of a three-piece set: thin ringlets
   round the sides and back, the top of his head bare. I judged the lineup from the front only.

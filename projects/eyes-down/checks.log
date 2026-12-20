@@ -69,3 +69,29 @@
 2026-12-20 07:31:05 tech_check PASS projects/eyes-down | tech_check: 8 shots, 9 actors, 44 images (31 warned), 0 faults
 2026-12-20 07:31:07 shot_mix FAIL projects/eyes-down/shots.md | W12 F38 M38 C0 I12, 0 closer
 2026-12-20 07:31:28 shot_mix PASS projects/eyes-down/shots.md | W12 F38 M38 C0 I12, 0 closer, part
+2026-12-20 08:36:30 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 5 LENS shots, 14 to fix
+2026-12-20 08:40:48 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 0 LENS shots, 3 to fix
+2026-12-20 08:41:03 tech_check PASS projects/eyes-down | tech_check: 98 shots, 38 actors, 44 images (31 warned), 0 faults
+2026-12-20 08:43:18 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 0 LENS shots, 4 to fix
+2026-12-20 08:46:02 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 0 LENS shots, 2 to fix
+2026-12-20 08:48:31 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-20 08:48:48 shot_mix FAIL projects/eyes-down/shots.md | W12 F36 M30 C8 I14, 18 closer
+2026-12-20 08:51:19 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 5 LENS shots, 1 to fix
+2026-12-20 08:51:36 shot_mix FAIL projects/eyes-down/shots.md | W19 F37 M22 C7 I14, 2 closer
+2026-12-20 08:53:54 overlap_check FAIL projects/eyes-down/studio/Shots.lua | 0 LENS shots, 1 to fix
+2026-12-20 08:54:10 shot_mix PASS projects/eyes-down/shots.md | W21 F35 M22 C7 I14, 0 closer
+2026-12-20 08:58:20 look_check FAIL out/eyes-down/v2_board --day | blown 0.00%
+2026-12-20 08:58:53 look_check FAIL out/eyes-down/v2_set_street --day | blown 0.00%
+2026-12-20 08:58:58 look_check FAIL out/eyes-down/v2_set_class --day | blown 0.00%
+2026-12-20 08:59:02 look_check FAIL out/eyes-down/v2_set_cafeteria --day | blown 0.00%
+2026-12-20 08:59:06 look_check FAIL out/eyes-down/v2_set_behindgym --day | blown 0.00%
+2026-12-20 09:01:43 look_check FAIL out/eyes-down/v2_g1_class --day | blown 0.02%
+2026-12-20 09:01:47 look_check FAIL out/eyes-down/v2_g1_cafeteria --day | blown 0.00%
+2026-12-20 09:01:51 look_check FAIL out/eyes-down/v2_g1_behindgym --day | blown 0.04%
+2026-12-20 09:04:16 look_check FAIL out/eyes-down/v2_g2_class --day | blown 0.00%
+2026-12-20 09:04:20 look_check FAIL out/eyes-down/v2_g2_cafeteria --day | blown 0.00%
+2026-12-20 09:04:24 look_check FAIL out/eyes-down/v2_g2_behindgym --day | blown 0.12%
+2026-12-20 09:06:24 look_check PASS out/eyes-down/v2_g3_class --day | blown 0.00%
+2026-12-20 09:06:28 look_check FAIL out/eyes-down/v2_g3_cafeteria --day | blown 0.00%
+2026-12-20 09:07:12 look_check PASS out/eyes-down/v2_g4 --day | blown 0.00%
+2026-12-20 09:07:30 look_check FAIL out/eyes-down/v2_board2 --day | blown 0.00%

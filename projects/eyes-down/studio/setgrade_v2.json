@@ -1,0 +1,5 @@
+{
+ "class":     { "GAIN": 1.06, "LIFT": 0.55, "BP": 0.0, "GAMMA": 0.5, "GSOFT": 0.3, "SHARP": 0 },
+ "cafeteria": { "GAIN": 0.98, "LIFT": 0.42, "BP": 0.0, "GAMMA": 0.5, "GSOFT": 0.25, "SHARP": 0 },
+ "behindgym": { "GAIN": 1.2,  "LIFT": 0.1,  "BP": 0.0, "GAMMA": 0.25, "GSOFT": 1.6, "SHARP": 0 }
+}

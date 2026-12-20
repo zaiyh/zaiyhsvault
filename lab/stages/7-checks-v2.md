@@ -13,6 +13,8 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - `shot_mix.luau` + `shot_mix.py`: the REAL on-camera sizes hit the mix, every set opens with a wide, no shot closer
   than its paper size. (Star Gap V2: paper said 18% wides, the camera gave 9%.)
 - Send zaiyh the storyboard + shot list -> fill `storyboard_sent`.
+- Billboard images (BillboardGui faces, signs, the sun) come out turned 90 deg: the recorder rolls the camera for 9:16.
+  Set ImageLabel.Rotation to cancel the roll and confirm each one upright on the storyboard (Eyes Down sun, 2026-12-20).
 
 ## 3. Reviewer
 - Run it as a general-purpose agent told to read `.claude/agents/qa-reviewer.md` AND `lab/MASTER-PROMPT.md` + the
