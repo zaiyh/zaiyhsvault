@@ -18,6 +18,7 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
 using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
 using { HypeHUD.MonsterShop }     # WBP_MonsterShop (shop demo), exported by HypeHUD
+using { HypeHUD.LuckShop }        # WBP_LuckShop: UPGRADE LUCK screen (4 rows, click or D-pad)
 
 MakeMsg<localizes>(S:string):message = "{S}"
 
@@ -157,8 +158,7 @@ Events:[]event_info = array:
 
 luck_handler := class:
     Game:monster_lab_game
-    Amount:int
-    OnPress(A:agent):void = Game.LuckPressed(A, Amount)
+    OnPress(A:agent):void = Game.OpenLuckShop(A)
 
 shop_handler := class:
     Game:monster_lab_game
@@ -202,9 +202,9 @@ monster_lab_game := class(creative_device):
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
     @editable LockSeconds:float = 60.0
-    @editable LuckButtons:[]button_device = array{}      # Luck Lab in the hub: +1, +5, +10, +100
+    @editable LuckButtons:[]button_device = array{}      # Luck Lab in the hub: each opens the UPGRADE LUCK screen
     @editable LuckSign:billboard_device = billboard_device{}
-    @editable LuckAmounts:[]int = array{1, 5, 10, 100}
+    @editable LuckAmounts:[]int = array{1, 5, 10, 100}   # rows of the LuckShop screen, top to bottom
     @editable LuckBase:float = 100.0                     # price of luck point L = LuckBase * LuckGrowth^L
     @editable LuckGrowth:float = 1.06
     @editable SpinButtons:[]button_device = array{}      # Lucky Wheel in the hub
@@ -242,7 +242,8 @@ monster_lab_game := class(creative_device):
     var Boost:[player]float = map{}      # seconds of x2 money left
     var SpinWait:[player]float = map{}   # seconds until the next free spin
     var BestRarity:[player]int = map{}
-    var LuckMenu:[player]int = map{}
+    var LuckShops:[player]WBP_LuckShop = map{}
+    var LuckOpen:[player]logic = map{}
     var EventNow:int = -1                # index into Events, -1 = none
     var EventLeft:float = 0.0    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
@@ -370,9 +371,9 @@ monster_lab_game := class(creative_device):
         for (B : UpgradeButtons):
             B.SetInteractionText(MakeMsg("Upgrade weapon"))
             B.InteractedWithEvent.Subscribe(upgrade_handler{Game := Self}.OnPress)
-        for (K -> B : LuckButtons, N := LuckAmounts[K]):
-            B.SetInteractionText(MakeMsg("Buy +{N} Luck"))
-            B.InteractedWithEvent.Subscribe(luck_handler{Game := Self, Amount := N}.OnPress)
+        for (B : LuckButtons):
+            B.SetInteractionText(MakeMsg("Upgrade Luck"))
+            B.InteractedWithEvent.Subscribe(luck_handler{Game := Self}.OnPress)
         LuckSign.SetText(MakeMsg("LUCK LAB"))
         for (B : SpinButtons):
             B.SetInteractionText(MakeMsg("Spin the Lucky Wheel"))
@@ -581,28 +582,67 @@ monster_lab_game := class(creative_device):
         for (K := L..L + N - 1) do set Sum += LuckBase * Pow(LuckGrowth, K * 1.0)
         Sum
 
-    LuckPressed(A:agent, N:int):void =
-        if (P := player[A], set LuckMenu[P] = N) then ShowLuck(P, N)
+    # One button opens the UPGRADE LUCK screen; it stays open (and freezes you) until X / back.
+    OpenLuckShop(A:agent):void =
+        if (P := player[A], not LuckOpen[P]?, PUI := GetPlayerUI[P], set LuckOpen[P] = true):
+            CloseUpgrade(P)
+            W := if (Old := LuckShops[P]) then Old else WBP_LuckShop{}
+            if (set LuckShops[P] = W) {}
+            FillLuck(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ LuckLoop(P, W) }
 
-    ShowLuck(P:player, N:int):void =
-        if (W := Huds[P]):
-            L := if (H := Luck[P]) then H else 0
-            set W.UpTierText = MakeMsg("+{N} LUCK  ({L} > {L + N})")
-            set W.UpPriceText = MakeMsg("${Short(LuckPrice(L, N))}")
-            set W.UpgradeOn = true
-            if (not MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = true):
-                PUI.RemoveWidget(W)
-                PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+    FillLuck(P:player, W:WBP_LuckShop, Msg:string):void =
+        L := if (H := Luck[P]) then H else 0
+        N0 := if (N := LuckAmounts[0]) then N else 1
+        N1 := if (N := LuckAmounts[1]) then N else 5
+        N2 := if (N := LuckAmounts[2]) then N else 10
+        N3 := if (N := LuckAmounts[3]) then N else 100
+        set W.Row0To = MakeMsg("{L} > {L + N0}")
+        set W.Row1To = MakeMsg("{L} > {L + N1}")
+        set W.Row2To = MakeMsg("{L} > {L + N2}")
+        set W.Row3To = MakeMsg("{L} > {L + N3}")
+        set W.Row0Price = MakeMsg("${Short(LuckPrice(L, N0))}")
+        set W.Row1Price = MakeMsg("${Short(LuckPrice(L, N1))}")
+        set W.Row2Price = MakeMsg("${Short(LuckPrice(L, N2))}")
+        set W.Row3Price = MakeMsg("${Short(LuckPrice(L, N3))}")
+        set W.StatusText = MakeMsg(if (Msg = "") then "Luck {L}: rarer monsters on the belt" else Msg)
 
-    BuyLuck(P:player, N:int):void =
+    LuckLoop(P:player, W:WBP_LuckShop)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Row := race:
+                block:
+                    W.Buy0Click.Await()
+                    0
+                block:
+                    W.Buy1Click.Await()
+                    1
+                block:
+                    W.Buy2Click.Await()
+                    2
+                block:
+                    W.Buy3Click.Await()
+                    3
+                block:
+                    W.CloseBtnClick.Await()
+                    -1
+            if (Row < 0):
+                set Open = false
+            else if (N := LuckAmounts[Row]):
+                FillLuck(P, W, BuyLuck(P, N))
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set LuckOpen[P] = false) {}
+
+    BuyLuck(P:player, N:int):string =
         L := if (H := Luck[P]) then H else 0
         Price := LuckPrice(L, N)
         if (C := Cash[P], C >= Price, set Cash[P] = C - Price, set Luck[P] = L + N):
-            Notify(P, "Luck {L + N}! Rarer monsters on the belt")
             SavePlayer(P)
-            ShowLuck(P, N)
+            "LUCK {L + N}! Rarer monsters on the belt"
         else:
-            Notify(P, "Need ${Short(Price)}")
+            "Need ${Short(Price)} for +{N} luck"
 
     # The station at your lab shows your next tier and its price.
     RefreshUpgrade(P:player):void =
@@ -1017,14 +1057,10 @@ monster_lab_game := class(creative_device):
             race:
                 block:
                     W.BuyBtnClick.Await()
-                    if (N := LuckMenu[P], N > 0):
-                        BuyLuck(P, N)
-                    else:
-                        BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
-                        ShowUpgrade(P)
+                    BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
+                    ShowUpgrade(P)
                 block:
                     W.ExitBtnClick.Await()
-                    if (set LuckMenu[P] = 0) {}
                     CloseUpgrade(P)
 
     ShowUpgrade(P:player):void =
