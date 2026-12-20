@@ -119,10 +119,10 @@ RollLucky(Luck:int, MutBoost:float, Featured:int):jar_roll =
     jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
 
 # Star Side: a normal lucky roll plus a trait (PickWeighted with Boost 0 never picks index 0 = none).
-# FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x200, so Demon goes from ~0.1% to ~20% of Star Side spawns.
+# FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x95, so Demon goes from ~0.1% to ~10% of Star Side spawns (zaiyh: about 1 in 10).
 RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0):jar_roll =
     J := RollLucky(Luck, MutBoost, Featured)
-    W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 200.0 else X)
+    W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 95.0 else X)
     T := Max(1, PickWeighted(W, 1.0))
     jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T}
 

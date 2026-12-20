@@ -435,7 +435,7 @@ monster_lab_game := class(creative_device):
     # Worth fighting over: Legendary+, an Epic with a big mutation (x4+), or any Prism (x10).
     IsHype(Roll:jar_roll)<transacts>:logic =
         Mult := if (M := Mutations[Roll.Mutation]) then M.Mult else 1.0
-        if (Roll.Rarity >= 4 or (Roll.Rarity >= 3 and Mult >= 4.0) or Mult >= 10.0) then true else false
+        if (Roll.Trait = 9 or Roll.Rarity >= 4 or (Roll.Rarity >= 3 and Mult >= 4.0) or Mult >= 10.0) then true else false
     AnnounceRare(Roll:jar_roll):void =
         RareAlert.Play()
         for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
