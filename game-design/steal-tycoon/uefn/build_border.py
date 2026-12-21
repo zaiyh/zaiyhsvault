@@ -15,29 +15,20 @@ for a in S.get_all_level_actors():
     if a.get_actor_label().startswith('ML2_Border') and 'Floor' not in a.get_actor_label(): S.destroy_actor(a)   # keeps both floors
 
 n = [0]
-def box(cx, cy, z0, sx, sy, sz, mat):
-    a = S.spawn_actor_from_object(CUBE, X.Vector(cx, cy, z0 + sz / 2))
-    a.set_actor_scale3d(X.Vector(sx / 100, sy / 100, sz / 100))
-    a.static_mesh_component.set_material(0, mat)
+MAPD = M.rstrip('/')
+def put(mesh, cx, cy, yaw):
+    a = S.spawn_actor_from_object(X.load_asset(f'{MAPD}/{mesh}'), X.Vector(cx, cy, Z), X.Rotator(0, 0, yaw))
     a.set_actor_label(f'ML2_Border{n[0]}'); a.set_folder_path('ML2_Border'); n[0] += 1
 
+# Real-size meshes from blender/border_meshes.py (UVs in metres): no stretched textures (zaiyh 2026-12-21). One mesh per
+# segment length; sizes there must match H/T here.
 def side(ax, ay, bx, by):
     L = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5; k = max(1, round(L / SEG)); along_x = abs(bx - ax) > 1
     for i in range(k):
         cx, cy = ax + (bx - ax) * (i + .5) / k, ay + (by - ay) * (i + .5) / k
-        sl = L / k
-        sx, sy = (sl, T) if along_x else (T, sl)
-        bx_, by_ = (sl, T + 16) if along_x else (T + 16, sl)
-        box(cx, cy, Z, bx_, by_, 50, TRIM)                 # dark base
-        nb = max(1, round((H - 80) / 400.0)); hb = (H - 80) / nb   # stacked sections keep the tile texture at its 4 m scale (no stretch)
-        for j in range(nb):
-            box(cx, cy, Z + 50 + j * hb, sx, sy, hb, SHELL)  # white tile body
-            if j: box(cx, cy, Z + 50 + j * hb - 6, bx_ - 4, by_ - 4, 12, TRIM)   # thin trim line at each joint
-        box(cx, cy, Z + H - 30, bx_, by_, 30, ACC)          # teal cap
+        put(f'SM_BorderWall_{round(L / k)}', cx, cy, 0 if along_x else 90)
     for i in range(k):                                       # pillars at every joint (the next side places this side's end corner: no doubled corners)
-        px, py = ax + (bx - ax) * i / k, ay + (by - ay) * i / k
-        box(px, py, Z, 120, 120, H + 70, TRIM)
-        box(px, py, Z + H + 70, 90, 90, 18, GLOW)
+        put('SM_BorderPillar', ax + (bx - ax) * i / k, ay + (by - ay) * i / k, 0)
 
 for i in range(len(PATH)): side(*PATH[i], *PATH[(i + 1) % len(PATH)])
 OUT.append(('border pieces', n[0]))

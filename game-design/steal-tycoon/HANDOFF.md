@@ -25,6 +25,14 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
+## Texture glitch pass 2026-12-21 (untested in game)
+- Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
+  blender/border_meshes.py (UVs in metres) imported by uefn/import_border.py; build_border.py places them (102 pieces, was 561).
+- Dispenser (2.4x scale) got MI_Machine_* (Tile x2.4, uefn/machine_materials.py): the smeared brushed metal on its base is gone.
+- Hub grass ML2_BorderFloorHub sat at the same height as ML2_BorderFloor (z-fight): sunk 3 cm.
+- Stray ML2_L5_LockHint billboard overlapped lab 5's Collection sign: stored under the map (z -5000), reversible.
+- Scans: 0 exact duplicates, 0 coplanar floors; only default material is the sunk slab under the ground.
+
 ## Autopilot pass 2026-12-20 night (untested in game)
 - Outer wall 15 m (stacked 4 m sections so the tiles don't stretch), corner pillars no longer doubled (they z-fought).
 - 24 lab stand bodies (Rebirth/Collection/Settings) were outside the labs' back walls (|y| 3880, pushed out by the
