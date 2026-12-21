@@ -27,6 +27,10 @@ The game is on the fast TEST schedule:
 - [ ] No white haze over the screen, in and out of events (event fog cut to 30%, sun flare off).
 - [ ] Hub props look sharp up close (4K textures).
 
+## New (built while you were out)
+- [ ] Heist alarm: when someone carries a monster out of your lab, a siren goes off there and the sign flashes THIEF! (needs a 2nd player or a friend).
+- [ ] Daily streak: on your first join of the day, a "Day N login streak!" notice and cash on your collect pad. Joining again the same day gives nothing.
+
 ## Still waiting on you
 - Walking monsters "lose colours" / some "lie down" on the belt: which monster, and a screenshot.
 - Combat: one hit only (no charged R2), knockback + stun like STB (PLAYTEST-1 #2, #5).

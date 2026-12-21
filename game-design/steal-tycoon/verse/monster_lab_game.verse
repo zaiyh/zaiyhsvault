@@ -56,6 +56,8 @@ lab_save := class<final><persistable>:
     Pending:float = 0.0     # uncollected collect-pad money (a player can't be saved once they've left, so it's saved every SaveEvery s)
     SpinLeft:float = -1.0   # seconds until the next free spin; -1 = never saved (first join: FirstSpin)
     SpinsTaken:int = 0      # free spins taken (decides the 2nd-spin wait)
+    LoginDay:int = 0        # UTC day number of the last join (daily streak)
+    Streak:int = 0          # days in a row joined
     QueuedWaves:[]int = array{}   # bought mutation waves still waiting in a server queue (they follow you to the next server)
 
 var Saves:weak_map(player, lab_save) = map{}
@@ -134,6 +136,7 @@ lab := class:
     var Locked:logic = false
     var LockLeft:int = 0
     var LockGen:int = 0             # bumped to cancel a running lock (owner left)
+    var Thieves:int = 0             # monsters being carried out right now (heist alarm)
 
 belt_item := class:
     Index:int
@@ -260,6 +263,7 @@ monster_lab_game := class(creative_device):
     @editable Granters:[]item_granter_device = array{}    # weapon tier 1..4
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
+    @editable StealAlarm:audio_player_device = audio_player_device{}  # ML2_AudioAlarm: siren at a lab being robbed
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     # Settings toggles: every audio device is "Can Be Heard By: Non-Registered Players Only", so registering a player mutes it for them.
     @editable MusicPlayer:audio_player_device = audio_player_device{}   # ML2_AudioMusic, loops Music_Lab
@@ -404,6 +408,10 @@ monster_lab_game := class(creative_device):
     var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
     var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
+    var LoginDays:[player]int = map{}
+    var Streaks:[player]int = map{}
+    @editable StreakCash:float = 2000.0      # daily streak base reward, x day (capped at day 7), plus StreakMinutes of current income
+    @editable StreakMinutes:float = 5.0
     var SpinOpen:[player]logic = map{}
     var WheelAngle:float = 0.0           # degrees the disc has turned from WheelBase
     var WheelBase:rotation = IdentityRotation()
@@ -666,6 +674,7 @@ monster_lab_game := class(creative_device):
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
                 RefreshShelfTag(Free, S)
             if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
+            DailyStreak(P, Free, Save)
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
@@ -2382,6 +2391,27 @@ monster_lab_game := class(creative_device):
             if (FC := A.GetFortCharacter[]) then Cry(Roll, FC.GetTransform().Translation)
             if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
             spawn{ FollowCarrier(A, C) }
+            spawn{ Alarm(L, C) }
+
+    # Heist alarm (STB-STUDY plan): the robbed lab's sign flashes THIEF! and a siren sounds there until the carry ends
+    # (home, hit, dropped, left) or 12 s pass. shortcut: one siren device for all labs; two thefts at once share it.
+    Alarm(L:int, C:carry)<suspends>:void =
+        if (Lab := Labs[L]):
+            set Lab.Thieves += 1
+            race:
+                C.Stop.Await()
+                Sleep(12.0)
+                loop:
+                    if (Sign := LockSigns[L]):
+                        if (StealAlarm.TeleportTo[Sign.GetTransform().Translation, IdentityRotation()]) {}
+                        StealAlarm.Play()
+                        Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "!! THIEF !!") else MakeMsg("!! THIEF !!"))
+                    Sleep(1.25)
+                    if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("STOP THEM!"))
+                    Sleep(1.25)
+            set Lab.Thieves -= 1
+            if (Lab.Thieves = 0, not Lab.Locked?, Sign := LockSigns[L]):
+                Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s") else MakeMsg("EMPTY LAB"))
 
     # Facing for a carried monster: the way the thief faces.
     CarryRot(FC:fort_character)<transacts>:rotation =
@@ -3004,13 +3034,14 @@ monster_lab_game := class(creative_device):
             if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch(),
                 PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P),
                 Pending := Lab.Pending, SpinLeft := (if (W := SpinWait[P]) then W else 0.0), SpinsTaken := Bank(FreeSpinsTaken, P),
+                LoginDay := Bank(LoginDays, P), Streak := Bank(Streaks, P),
                 QueuedWaves := (for (Q : WaveQueue, Q.Who = P) do Q.M)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
     SignLoop()<suspends>:void =
         loop:
             Sleep(3.0)
-            for (L -> Lab : Labs, Who := Lab.Owner?, not Lab.Locked?, Sign := LockSigns[L]):
+            for (L -> Lab : Labs, Who := Lab.Owner?, not Lab.Locked?, Lab.Thieves = 0, Sign := LockSigns[L]):
                 Sign.SetText(LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s"))
 
     # Away time pays OfflineShare of base income (no x2 boost), up to OfflineMaxHours, onto the collect pad.
@@ -3026,6 +3057,22 @@ monster_lab_game := class(creative_device):
                 set Lab.Pending += Earned
                 Mins := if (F := Floor[Secs / 60.0]) then F else 0
                 Notify(P, "While you were away ({Mins} min) your monsters made ${Short(Earned)}! Grab it on your collect pad")
+
+    # Daily login streak (STB-STUDY plan): first join of a UTC day pays StreakCash x day (day 7 max) plus StreakMinutes of
+    # the lab's income onto the collect pad; missing a day starts again at day 1. Same day again: nothing.
+    DailyStreak(P:player, L:int, Save:lab_save):void =
+        Today := if (D := Floor[GetSecondsSinceEpoch() / 86400.0]) then D else 0
+        Streak := if (Save.LoginDay = Today) then Save.Streak else if (Save.LoginDay = Today - 1) then Save.Streak + 1 else 1
+        if (set LoginDays[P] = Today, set Streaks[P] = Streak) {}
+        if (Save.LoginDay <> Today, Lab := Labs[L]):
+            Day := Min(Streak, 7)
+            Pay := StreakCash * (Day * 1.0) + LabRate(Lab) * 60.0 * StreakMinutes
+            set Lab.Pending += Pay
+            spawn{ StreakNote(P, Streak, Pay) }
+
+    StreakNote(P:player, Streak:int, Pay:float)<suspends>:void =
+        Sleep(4.0)   # after the offline-earnings notice
+        Notify(P, "Day {Streak} login streak! +${Short(Pay)} on your collect pad. Come back tomorrow for more")
 
     SaveLoop()<suspends>:void =
         loop:

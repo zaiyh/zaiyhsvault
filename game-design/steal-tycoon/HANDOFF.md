@@ -44,6 +44,11 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
 - Lab lanes: the 1040 cm gap the wall move left between Lane0 (by the belt) and Lane1 is filled with 5 copies of Lane0 per lab
   (MLM_L#_LaneFill0-4, uefn/fill_lab_lanes.py; lane pivots sit on a tile edge). Map Memory: 45 MB of 300 MB (textures stream).
 - Next playtest list: PLAYTEST-4-CHECKLIST.md.
+- Heist alarm: Alarm(L, C) in monster_lab_game.verse. While a monster is carried out of a lab (max 12 s), the lab sign flashes
+  "!! THIEF !!" / "STOP THEM!" and ML2_AudioAlarm (Alarm_Steal, ElevenLabs SFX, spatial 2500/5000) plays at the sign every 2.5 s.
+  lab.Thieves keeps SignLoop off the sign meanwhile. uefn/build_alarm.py.
+- Daily login streak: DailyStreak() on join. First join of a UTC day pays StreakCash(2000) x day (max 7) + StreakMinutes(5) of
+  income onto the collect pad; a missed day resets to 1. Saved as lab_save.LoginDay/Streak.
 
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
