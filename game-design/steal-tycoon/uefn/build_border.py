@@ -9,7 +9,7 @@ CUBE = X.load_asset('/Engine/BasicShapes/Cube')
 X0, X1, YB = -4600.0, 13900.0, 4150.0          # floor rectangle: hub end, belt end, labs' back walls at |y| 3750
 XH, YH, XL = -3700.0, 2300.0, -300.0           # hub notch: wall 3 m behind the spawns, |y| 2300 beside the machine, steps out just before the labs
 PATH = [(XH, -YH), (XH, YH), (XL, YH), (XL, YB), (X1, YB), (X1, -YB), (XL, -YB), (XL, -YH)]
-Z = 1152.0; H = 900.0; T = 60.0; SEG = 1000.0
+Z = 1152.0; H = 1500.0; T = 60.0; SEG = 1000.0
 OUT = []
 for a in S.get_all_level_actors():
     if a.get_actor_label().startswith('ML2_Border') and 'Floor' not in a.get_actor_label(): S.destroy_actor(a)   # keeps both floors
