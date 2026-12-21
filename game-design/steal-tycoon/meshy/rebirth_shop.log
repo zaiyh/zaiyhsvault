@@ -1,0 +1,5 @@
+TASK preview 01a2988a-a012-7103-8afa-52a55b587b5e
+STATUS SUCCEEDED credits 20
+TASK refine 01a2988b-d242-7150-8bfd-a2786fb7b0fb
+STATUS SUCCEEDED credits 10
+DONE rebirth_shop ['rebirth_shop.fbx', 'rebirth_shop.png', 'rebirth_shop_metallic.png', 'rebirth_shop_normal.png', 'rebirth_shop_roughness.png', 'thumb_front.png']

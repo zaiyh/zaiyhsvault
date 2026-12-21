@@ -1,0 +1,3 @@
+TASK wave_portal 01a29888-26d3-71a6-a1ff-c001e62eb206
+STATUS SUCCEEDED credits 10
+DONE wave_portal ['wave_portal.png', 'wave_portal_metallic.png', 'wave_portal_normal.png', 'wave_portal_roughness.png']

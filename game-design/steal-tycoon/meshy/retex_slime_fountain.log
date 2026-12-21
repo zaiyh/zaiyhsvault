@@ -1,0 +1,3 @@
+TASK slime_fountain 01a29888-26e6-7787-9a79-3d55b9e3443b
+STATUS SUCCEEDED credits 10
+DONE slime_fountain ['slime_fountain.png', 'slime_fountain_metallic.png', 'slime_fountain_normal.png', 'slime_fountain_roughness.png']

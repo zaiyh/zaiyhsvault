@@ -1,0 +1,3 @@
+TASK wheel_stand 01a29888-2706-7560-838b-7319660285c3
+STATUS SUCCEEDED credits 10
+DONE wheel_stand ['wheel_stand.png', 'wheel_stand_metallic.png', 'wheel_stand_normal.png', 'wheel_stand_roughness.png']

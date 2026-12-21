@@ -1,0 +1,3 @@
+TASK lab_bench 01a29888-26c7-710f-a5d6-c98c533c470c
+STATUS SUCCEEDED credits 10
+DONE lab_bench ['lab_bench.png', 'lab_bench_metallic.png', 'lab_bench_normal.png', 'lab_bench_roughness.png']

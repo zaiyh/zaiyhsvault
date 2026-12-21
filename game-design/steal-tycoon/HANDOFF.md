@@ -37,6 +37,9 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   (-2520,1750) yaw 90 scale 0.7 with SM_StarGate restored (was showing the SM_Aura placeholder). Verse: Star monsters walk gate -> corner -> merge (StarMergeAt 932) -> end, turning per leg.
 - White haze: event skies fog density /4, max opacity 0.3 (was 0.55-0.7, and the test schedule keeps events on ~75% of the time); base sky sun flare off, light fog override.
 - Wheel disc + star gate: SM_Aura world-grid placeholder root hidden.
+- Models sharper: 13 hub props re-textured by Meshy Retexture at 4K on the same model + UVs (meshy/meshy_retex.py, uefn/import_retex4k.py; 130 credits),
+  styled by each model's own original front thumbnail. Rebirth Shop kiosk replaced by a real stall ML2_RebirthShop (meshy/meshy_text.py, 30 credits;
+  uefn/place_rebirth_shop.py); old kiosk + screen parked at z -5000. Luck Lab gear stall turned to face the belt (yaw 0). Meshy balance after: ~725.
 
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from

@@ -1,0 +1,3 @@
+TASK lab_lamp 01a29888-26fa-7657-b253-a44a6c685d9c
+STATUS SUCCEEDED credits 10
+DONE lab_lamp ['lab_lamp.png', 'lab_lamp_metallic.png', 'lab_lamp_normal.png', 'lab_lamp_roughness.png']

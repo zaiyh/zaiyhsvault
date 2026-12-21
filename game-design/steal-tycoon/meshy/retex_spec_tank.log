@@ -1,0 +1,3 @@
+TASK spec_tank 01a29888-26c4-7022-8642-077bf72ea81f
+STATUS SUCCEEDED credits 10
+DONE spec_tank ['spec_tank.png', 'spec_tank_metallic.png', 'spec_tank_normal.png', 'spec_tank_roughness.png']

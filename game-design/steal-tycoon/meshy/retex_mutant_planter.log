@@ -1,0 +1,3 @@
+TASK mutant_planter 01a29888-26a9-7015-9351-52011eee8171
+STATUS SUCCEEDED credits 10
+DONE mutant_planter ['mutant_planter.png', 'mutant_planter_metallic.png', 'mutant_planter_normal.png', 'mutant_planter_roughness.png']

@@ -1,0 +1,3 @@
+TASK labstore_stall 01a29888-26da-7051-97b1-15352940a2c2
+STATUS SUCCEEDED credits 10
+DONE labstore_stall ['labstore_stall.png', 'labstore_stall_metallic.png', 'labstore_stall_normal.png', 'labstore_stall_roughness.png']

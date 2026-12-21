@@ -1,0 +1,3 @@
+TASK star_gate 01a29888-26d6-7405-a97b-99a2a996cd1e
+STATUS SUCCEEDED credits 10
+DONE star_gate ['star_gate.png', 'star_gate_metallic.png', 'star_gate_normal.png', 'star_gate_roughness.png']

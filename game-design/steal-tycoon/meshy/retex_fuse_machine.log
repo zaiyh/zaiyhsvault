@@ -1,0 +1,3 @@
+TASK fuse_machine 01a29888-26d0-70fc-826f-af710be8a8ba
+STATUS SUCCEEDED credits 10
+DONE fuse_machine ['fuse_machine.png', 'fuse_machine_metallic.png', 'fuse_machine_normal.png', 'fuse_machine_roughness.png']

@@ -1,0 +1,3 @@
+TASK gear_stall 01a29888-26c1-7504-847b-8cc5cfe83b1c
+STATUS SUCCEEDED credits 10
+DONE gear_stall ['gear_stall.png', 'gear_stall_metallic.png', 'gear_stall_normal.png', 'gear_stall_roughness.png']
