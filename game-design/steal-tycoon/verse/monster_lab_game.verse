@@ -196,6 +196,10 @@ settings_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.OpenSettings(A)
 
+shop_kiosk_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenShop(A)
+
 collect_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.OpenBook(A)
@@ -302,6 +306,8 @@ monster_lab_game := class(creative_device):
     @editable WaveRefreshMinutes:float = 30.0
     @editable SettingsButtons:[]button_device = array{}  # ML2_StandSettings<L>Btn
     @editable CollectButtons:[]button_device = array{}   # ML2_StandCollect<L>Btn
+    @editable ShopKioskButtons:[]button_device = array{} # ML2_StandShop<L>Btn: Rebirth Shop
+    @editable ShopRebirths:int = 3
     @editable RebirthLuck:int = 10           # luck needed for rebirth 1; +RebirthLuckStep per rebirth after (zaiyh 2026-12-20)
     @editable RebirthLuckStep:int = 10
     @editable RebirthLockBonus:float = 10.0  # seconds of door lock added per rebirth
@@ -573,6 +579,9 @@ monster_lab_game := class(creative_device):
         for (B : CollectButtons):
             B.SetInteractionText(MakeMsg("Collection"))
             B.InteractedWithEvent.Subscribe(collect_handler{Game := Self}.OnPress)
+        for (B : ShopKioskButtons):
+            B.SetInteractionText(MakeMsg("Rebirth Shop"))
+            B.InteractedWithEvent.Subscribe(shop_kiosk_handler{Game := Self}.OnPress)
         set WheelBase = WheelDisc.GetTransform().Rotation
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
@@ -2653,59 +2662,87 @@ monster_lab_game := class(creative_device):
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
 
-    # ---------- Monster Shop (demo) ----------
-    # shortcut: the purchase is SIMULATED (no V-Bucks). Real V-Bucks = /UnrealEngine.com/Marketplace entitlement_offer +
-    # BuyOffer; needs zaiyh's yes and Epic's in-island transaction rules before wiring.
-    ShopMythic:jar_roll = jar_roll{Rarity := 5, Mutation := 0, Species := 7}   # Mythic Hexhound
+    # ---------- Rebirth Shop (zaiyh playtest 2, item 23) ----------
+    # Unlocks at ShopRebirths rebirths. Three fixed offers bought with cash; the monster walks to a free plinth.
+    ShopOffers:[]jar_roll = array{
+        jar_roll{Rarity := 5, Mutation := 0, Species := 10},   # Mythic Mothrax
+        jar_roll{Rarity := 6, Mutation := 0, Species := 13},   # Secret Voltjaw
+        jar_roll{Rarity := 7, Mutation := 0, Species := 21}}   # Extraordinary Pyrowyrm
 
     OpenShop(A:agent):void =
-        if (P := player[A], not ShopOpen[P]?, PUI := GetPlayerUI[P], set ShopOpen[P] = true):
-            CloseUpgrade(P)
-            W := if (Old := Shops[P]) then Old else WBP_MonsterShop{}
-            if (set Shops[P] = W) {}
-            set W.MainOn = true
-            set W.ConfirmOn = false
-            set W.StatusText = MakeMsg("")
-            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
-            spawn{ ShopLoop(P, W) }
+        if (P := player[A]):
+            R := if (X := Rebirths[P]) then X else 0
+            if (R < ShopRebirths) then Notify(P, "The Rebirth Shop opens at {ShopRebirths} rebirths (you have {R})")
+            else if (not ShopOpen[P]?, PUI := GetPlayerUI[P], set ShopOpen[P] = true):
+                CloseUpgrade(P)
+                W := if (Old := Shops[P]) then Old else WBP_MonsterShop{}
+                if (set Shops[P] = W) {}
+                if (O0 := ShopOffers[0], O1 := ShopOffers[1], O2 := ShopOffers[2]):
+                    set W.Price0 = MakeMsg("${Short(JarCost(O0))}")
+                    set W.Price1 = MakeMsg("${Short(JarCost(O1))}")
+                    set W.Price2 = MakeMsg("${Short(JarCost(O2))}")
+                set W.MainOn = true
+                set W.ConfirmOn = false
+                set W.StatusText = MakeMsg("")
+                PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+                spawn{ ShopLoop(P, W) }
 
-    # One shop visit: Buy -> confirm screen -> Confirm (adds the monster) or Back; Close ends the visit.
+    # One shop visit: Buy -> confirm screen -> Confirm (pays and adds the monster) or Back; Close ends the visit.
     ShopLoop(P:player, W:WBP_MonsterShop)<suspends>:void =
         var Open:logic = true
+        var Pick:int = 0
         loop:
             if (not Open?) then break
-            race:
+            Clicked := race:
                 block:
-                    W.BuyBtnClick.Await()
-                    set W.MainOn = false
-                    set W.ConfirmOn = true
+                    W.Buy0BtnClick.Await()
+                    0
+                block:
+                    W.Buy1BtnClick.Await()
+                    1
+                block:
+                    W.Buy2BtnClick.Await()
+                    2
                 block:
                     W.BackBtnClick.Await()
-                    set W.ConfirmOn = false
-                    set W.MainOn = true
+                    3
                 block:
                     W.ConfirmBtnClick.Await()
-                    Bought := DemoBuy(P)
-                    if (Bought?) then set Open = false
-                    else:
-                        set W.ConfirmOn = false
-                        set W.MainOn = true
-                        set W.StatusText = MakeMsg("Your shelves are full - free a plinth first")
+                    4
                 block:
                     W.CloseBtnClick.Await()
-                    set Open = false
+                    5
+            if (Clicked < 3, Roll := ShopOffers[Clicked]):
+                set Pick = Clicked
+                set W.ConfText = MakeMsg("Buy {JarLabel(Roll)} for ${Short(JarCost(Roll))}?")
+                set W.MainOn = false
+                set W.ConfirmOn = true
+            else if (Clicked = 3):
+                set W.ConfirmOn = false
+                set W.MainOn = true
+            else if (Clicked = 4):
+                set W.ConfirmOn = false
+                set W.MainOn = true
+                set W.StatusText = MakeMsg(ShopBuy(P, Pick))
+            else:
+                set Open = false
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set ShopOpen[P] = false) {}
 
-    # Adds the Mythic to a free plinth in the buyer's lab; no cash or V-Bucks change hands.
-    DemoBuy(P:player):logic =
-        if (L := LabOf[P], Lab := Labs[L], S := FreeShelf[Lab], Home := ShelfHome[L * ShelvesPerLab + S]):
-            PlaceJar(L, S, ShopMythic, Home.Translation, -1)
-            Notify(P, "DEMO PURCHASE: {JarLabel(ShopMythic)} added (no V-Bucks charged)")
-            SavePlayer(P)
-            true
-        else:
-            false
+    # Pays cash and puts the monster on a free plinth; returns the status line.
+    ShopBuy(P:player, Pick:int):string =
+        if (Roll := ShopOffers[Pick], L := LabOf[P], Lab := Labs[L]):
+            Cost := JarCost(Roll)
+            C := if (X := Cash[P]) then X else 0.0
+            if (C < Cost) then "Need ${Short(Cost)}"
+            else if (S := FreeShelf[Lab], Home := ShelfHome[L * ShelvesPerLab + S], set Cash[P] = C - Cost):
+                PlaceJar(L, S, Roll, Home.Translation, -1)
+                Notify(P, "Bought {JarLabel(Roll)}! It's in your lab")
+                Milestone(P, Roll.Rarity)
+                SavePlayer(P)
+                "Bought {JarLabel(Roll)}!"
+            else "Your plinths are full - sell one first"
+        else "No lab yet"
 
     # Players with a lab, richest first (n <= 8, so a simple pick-the-max loop).
     Ranked():[]player =
