@@ -224,3 +224,14 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
   LocalCache (...\Packages\WiToArTe.HypeHUD-UIEditor_adf5qyt4pdnq6\LocalCache\Roaming\WitoUI\data\exports\<Design>). push=true fails.
 - Any new button device: set InteractionRadius 1.5 (default 0 = the player must aim at the thin plate), hide the plate when
   there is a model, and turn it to the player otherwise (uefn/button_reach.py).
+
+## Slap glove (first weapon; researched 2026-12-21, NOT built, waiting for zaiyh's pick of the look)
+- zaiyh: a hit makes the thief drop the monster (DropCarry already walks it home). The glove floats beside the player, not in the hand.
+- STB video 1:24-1:31 (refs/stb_glove_floating.jpg): one glove about as wide as the torso, right of the player at chest height, arms free.
+  Slap = the glove spins about 100 degrees round its upright axis and back in about 0.27 s, staying in place. The green splash loops
+  round it on its own, it is not a slap effect. The book and pickaxe float the same way. No hit on a player is shown.
+- Outdated above: "custom weapons = guns only". Epic added held_item_template in 42.30 (no @experimental tag in the digest); its docs call custom
+  items Beta. bIsCustomInventoryAllowed is already true in MonsterLab.uefnproject and the 2026-12-21 playtest log says "items given 5".
+- Held items: a 42.30 forum report says they vanish while sprinting; the thread is tagged both Fixed and ByDesign. So not the first choice.
+- Plan: glove prefab added as a child of fort_character.GetEntity[] (AddEntities + SetLocalTransform), slap = animate its local yaw. No Epic
+  example of this found, so unproven until a session. Fallback: MoveTo every 0.1 s like FollowCarrier (works in game, slight lag).
