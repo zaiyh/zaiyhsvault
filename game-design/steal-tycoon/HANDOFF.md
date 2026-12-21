@@ -58,6 +58,19 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   ML2_CodeEnter checks it. Codes/CodeCash editable (default code 1000 = $25k), once per player (lab_save.Redeemed).
 - All built by uefn/build_traps_codes.py (idempotent). Untested in game.
 
+## Glass labs + sharp textures 2026-12-21 (untested in game)
+- zaiyh: "the lab should be almost all windows with pillars so people can kind of see in", plus more decorations.
+- blender/lab_pod.py --glass -> SM_LabPodGlass: full-height panes in bays between pillars on both floors (door bay and rounded
+  corners stay solid), a pillar with a light strip at every bay edge, no side pipes. uefn/import_labpod_glass.py swaps all 8
+  MLM_L#_Pod (per-lab colour overrides carried by slot name). Undo: MODE='old' in that script (SM_LabPod is still there).
+- blender/lab_looks.py --glass -> the 4 look kits re-cut for the new panes (uefn/import_looks_glass.py over the same assets).
+- Glass clearer (uefn/glass_clearer.py): M_LabGlassClear opacity 0.18 -> 0.10, darker tint, roughness 0.18. Some sky glare stays.
+- Decor (uefn/decorate_glass_labs.py, MLD_L#_*, 14 per lab): floor 2 becomes a specimen room (3 tanks + 2 benches on the back
+  wall, 4 benches on the side walls, 2 planters in the front corners, a small mutant tree), plus 2 planters outside the front windows.
+- Old inside sign boards ML2_L#_SignPanel/SignFrame (left behind when the sign went to the roof) poked through floor 2: parked at z -5000.
+- Texture audit: 30 textures (all 14 of the 4K hub props + Pyrowyrm) had LODBias 1-2, so the game showed the 4K props at 1024.
+  uefn/sharp_textures.py sets LODBias 0 on every texture. Monsters are 2048 (Meshy's own output size); 4K needs a paid retexture.
+
 ## Small fixes 2026-12-21 (untested in game)
 - Stats box (WBP_Settings StatsText, 650x136 px, 26 px font) holds 4 lines: stats repacked to 4 lines, quest line shortened
   ("Quests:  Buy 3/10  Steal 0/2  Collect 1/5"). Done in Verse, no HypeHUD export needed.

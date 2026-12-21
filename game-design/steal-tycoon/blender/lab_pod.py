@@ -8,7 +8,9 @@ UVs are planar per face in metres (1 UV = 1 m) so UE detail textures tile at rea
 import bpy, bmesh, sys, os, math
 from mathutils import Vector
 
-OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.dirname(__file__)
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+OUT = ARGS[0] if ARGS else os.path.dirname(__file__)
+GLASS = '--glass' in ARGS   # zaiyh 2026-12-21: lab almost all windows, pillars between, so people can see in
 os.makedirs(OUT, exist_ok=True)
 W = 20.48; D = 16.0; T = 0.40; R = 1.6          # outer width/depth, wall thickness, corner radius
 H = 9.0                                            # wall top (parapet top)
@@ -60,9 +62,10 @@ def ring(name, z0, z1, grow, material):
     return o
 
 def stadium(name, cx, cy, cz, w, h, depth, axis, material):
-    """Pill-shaped solid: w wide, h tall, 'depth' through the wall along axis ('X' or 'Y')."""
-    if axis == 'Y': return box(name, cx - w / 2, cx + w / 2, cy - depth / 2, cy + depth / 2, cz - h / 2, cz + h / 2, material, 'Y', min(w, h) / 2 * 0.98)
-    return box(name, cx - depth / 2, cx + depth / 2, cy - w / 2, cy + w / 2, cz - h / 2, cz + h / 2, material, 'X', min(w, h) / 2 * 0.98)
+    """Pill-shaped solid (glass lab: rectangle with small rounded corners): w wide, h tall, 'depth' through the wall."""
+    r = 0.16 if GLASS else min(w, h) / 2 * 0.98
+    if axis == 'Y': return box(name, cx - w / 2, cx + w / 2, cy - depth / 2, cy + depth / 2, cz - h / 2, cz + h / 2, material, 'Y', r)
+    return box(name, cx - depth / 2, cx + depth / 2, cy - w / 2, cy + w / 2, cz - h / 2, cz + h / 2, material, 'X', r)
 
 # ---- windows: (face, along, z_centre, w, h) ; face F=front(y=0) B=back(y=D) L=x-  R=x+
 WIN = [('F', -6.4, 2.25, 4.4, 2.4), ('F', 6.4, 2.25, 4.4, 2.4), ('F', -6.4, 6.4, 4.4, 2.4), ('F', 0.0, 6.4, 5.6, 2.4), ('F', 6.4, 6.4, 4.4, 2.4),
@@ -70,6 +73,22 @@ WIN = [('F', -6.4, 2.25, 4.4, 2.4), ('F', 6.4, 2.25, 4.4, 2.4), ('F', -6.4, 6.4,
 for f in 'LR':
     for y in (3.6, 8.0, 12.4):
         WIN.append((f, y, 2.25, 3.4, 2.4)); WIN.append((f, y, 6.4, 3.4, 2.4))
+# glass lab: full-height panes in bays between pillars, both floors (floor 1 z 0.65-3.85, floor 2 z 5.05-8.10)
+SX, SY = W / 2 - R, D - R                          # straight wall runs: x -8.64..8.64, y 1.6..14.4
+BAYS = {'F1': [-SX, -SX / 2 - 1.7, -3.4, 3.4, SX / 2 + 1.7, SX], 'F2': [-SX + k * SX * 2 / 5 for k in range(6)],
+        'B': [-SX + k * SX * 2 / 5 for k in range(6)], 'S': [R + k * (SY - R) / 4 for k in range(5)]}
+if GLASS:
+    WIN = []
+    def bays(face, edges, z, h, skip=()):
+        for a0, a1 in zip(edges, edges[1:]):
+            if (a0, a1) in skip: continue
+            WIN.append((face, (a0 + a1) / 2, z, a1 - a0 - 0.62, h))
+    bays('F', BAYS['F1'], 2.25, 3.2, skip=((-3.4, 3.4),))       # the door bay stays solid
+    bays('F', BAYS['F2'], 6.575, 3.05)
+    for z, h in ((2.25, 3.2), (6.575, 3.05)):
+        bays('B', BAYS['B'], z, h)
+        for f in 'LR':
+            bays(f, BAYS['S'], z, h)
 def win_pos(face, a):
     if face == 'F': return (a, 0.0, 'Y')
     if face == 'B': return (a, D, 'Y')
@@ -121,8 +140,24 @@ parts.append(aw); parts.append(box('AwningGlow', -3.0, 3.0, -1.2, -1.05, F1 + 4.
 for sx in (-1, 1):                                   # side pillars with light strips
     parts.append(box(f'Pillar{sx}', sx * 3.05 - 0.3, sx * 3.05 + 0.3, -0.45, 0.02, 0.0, F1 + 4.45, 'Trim', 'Z', 0.12))
     parts.append(box(f'PillarGlow{sx}', sx * 3.05 - 0.06, sx * 3.05 + 0.06, -0.48, -0.44, 0.6, F1 + 4.2, 'Glow'))
-# vertical pipe runs with brackets on both side walls
-for sx in (-1, 1):
+# glass lab: a pillar with a light strip at every bay edge (except the door pillars that already exist)
+if GLASS:
+    def pillar(face, a):
+        x, y, ax = win_pos(face, a); nx, ny = NRM[face]; o0, o1 = -0.02, 0.34
+        if ax == 'Y':
+            ya, yb = sorted((y + ny * o0, y + ny * o1))
+            parts.append(box('GPillar', x - 0.26, x + 0.26, ya, yb, 0.0, H + 0.05, 'Trim', 'Z', 0.08))
+            g0 = y + ny * (o1 + 0.005); parts.append(box('GPillarGlow', x - 0.06, x + 0.06, min(g0, g0 + ny * 0.04), max(g0, g0 + ny * 0.04), 0.7, H - 0.5, 'Glow'))
+        else:
+            xa, xb = sorted((x + nx * o0, x + nx * o1))
+            parts.append(box('GPillar', xa, xb, y - 0.26, y + 0.26, 0.0, H + 0.05, 'Trim', 'Z', 0.08))
+            g0 = x + nx * (o1 + 0.005); parts.append(box('GPillarGlow', min(g0, g0 + nx * 0.04), max(g0, g0 + nx * 0.04), y - 0.06, y + 0.06, 0.7, H - 0.5, 'Glow'))
+    for a in BAYS['F2']: pillar('F', a)
+    for a in BAYS['B']: pillar('B', a)
+    for f in 'LR':
+        for a in BAYS['S']: pillar(f, a)
+# vertical pipe runs with brackets on both side walls (pill-window lab only)
+for sx in ((-1, 1) if not GLASS else ()):
     for py in (5.8, 10.2):
         px = sx * (W / 2 + 0.22)
         bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.11, depth=8.4, location=(px, py, 4.5))
@@ -132,7 +167,7 @@ for sx in (-1, 1):
 # bands: base plinth, mid accent band, roof glow line, parapet cap
 parts.append(ring('BasePlinth', 0.0, 0.45, 0.10, 'Trim'))
 mid = ring('MidBand', 3.95, 4.55, 0.06, 'Accent')
-for face, a, z, w, h in WIN:
+for face, a, z, w, h in (WIN if not GLASS else ()):   # glass panes stop below the band
     x, y, ax = win_pos(face, a); boolean(mid, stadium('w', x, y, z, w + 0.4, h + 0.4, 2.0, ax, 'Accent'))
 parts.append(mid)
 parts.append(ring('RoofGlow', 8.62, 8.72, 0.04, 'Glow'))

@@ -7,7 +7,10 @@ door arch glow. Slots: Rug, Glow, Wall, Band, Stripe. Hero props (Meshy) are add
 import bpy, bmesh, sys, os, math, random
 from mathutils import Vector, Matrix
 
-OUT = os.path.abspath(sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.dirname(__file__))
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+GLASS = '--glass' in ARGS          # fits lab_pod.py --glass (full-height panes between pillars)
+ARGS = [a for a in ARGS if a != '--glass']
+OUT = os.path.abspath(ARGS[0] if ARGS else os.path.dirname(__file__))
 os.makedirs(OUT, exist_ok=True)
 W, D, T, R, H = 20.48, 16.0, 0.40, 1.6, 9.0
 F1, F2 = 0.30, 4.30
@@ -102,8 +105,9 @@ def common(parts, wall_glow=True):
         parts.append(cut(b, box('c', -W / 2 + T + 0.42, W / 2 - T - 0.42, T + 0.42, D - T - 0.42, zf - 1, zf + 1, 'Glow', R - T - 0.42)))
     # inner wainscot + glow strip on both floors, door gap on floor 1
     for zf, door in ((F1, True), (F2, False)):
-        wa = shell_band('Wainscot', zf, zf + 0.65, 0.05, 'Wall', inner=True)   # stays under the big windows
-        ws = shell_band('WallGlow', zf + 0.65, zf + 0.73, 0.07, 'Glow', inner=True) if wall_glow else None
+        wh = 0.25 if GLASS else 0.65   # stays under the windows (glass panes start 0.35 m over floor 1)
+        wa = shell_band('Wainscot', zf, zf + wh, 0.05, 'Wall', inner=True)
+        ws = shell_band('WallGlow', zf + wh, zf + wh + 0.06, 0.07, 'Glow', inner=True) if wall_glow else None
         for o in (wa, ws):
             if o and door: cut(o, box('d', -2.15, 2.15, -1, T + 0.5, zf - 1, zf + 3, 'Wall'))
             if o: parts.append(o)
@@ -130,6 +134,18 @@ WIN = [('F', -6.4, 2.25, 4.4, 2.4), ('F', 6.4, 2.25, 4.4, 2.4), ('F', -6.4, 6.4,
        ('B', -5.0, 2.25, 4.6, 2.4), ('B', 5.0, 6.4, 4.6, 2.4), ('B', -5.0, 6.4, 4.6, 2.4)]   # big windows: rivals can see in to steal
 for _f in 'LR':
     for _y in (3.6, 8.0, 12.4): WIN += [(_f, _y, 2.25, 3.4, 2.4), (_f, _y, 6.4, 3.4, 2.4)]   # same list as lab_pod.py
+if GLASS:   # same bays as lab_pod.py --glass
+    SX, SY = W / 2 - R, D - R
+    BAYS = {'F1': [-SX, -SX / 2 - 1.7, -3.4, 3.4, SX / 2 + 1.7, SX], 'F2': [-SX + k * SX * 2 / 5 for k in range(6)],
+            'B': [-SX + k * SX * 2 / 5 for k in range(6)], 'S': [R + k * (SY - R) / 4 for k in range(5)]}
+    WIN = []
+    def _bays(face, edges, z, h, skip=()):
+        for a0, a1 in zip(edges, edges[1:]):
+            if (a0, a1) not in skip: WIN.append((face, (a0 + a1) / 2, z, a1 - a0 - 0.62, h))
+    _bays('F', BAYS['F1'], 2.25, 3.2, skip=((-3.4, 3.4),)); _bays('F', BAYS['F2'], 6.575, 3.05)
+    for _z, _h in ((2.25, 3.2), (6.575, 3.05)):
+        _bays('B', BAYS['B'], _z, _h)
+        for _f in 'LR': _bays(_f, BAYS['S'], _z, _h)
 
 
 def pill(cx, cy, cz, w, h, depth, axis, material='Rug'):
@@ -141,7 +157,7 @@ def pill(cx, cy, cz, w, h, depth, axis, material='Rug'):
         v.co = Vector(((x0 + x1) / 2 + v.co.x * (x1 - x0), (y0 + y1) / 2 + v.co.y * (y1 - y0), cz + v.co.z * h))
     ax = 1 if axis == 'Y' else 0
     es = [e for e in bm.edges if abs((e.verts[0].co - e.verts[1].co)[ax]) > 1e-4]
-    bmesh.ops.bevel(bm, geom=es, offset=min(w, h) / 2 * 0.98, segments=10, affect='EDGES', profile=0.5, clamp_overlap=True)
+    bmesh.ops.bevel(bm, geom=es, offset=0.16 if GLASS else min(w, h) / 2 * 0.98, segments=4 if GLASS else 10, affect='EDGES', profile=0.5, clamp_overlap=True)
     return obj('pill', bm, material)
 
 
@@ -170,7 +186,7 @@ def accents(parts, pedestal):
         x, y, ax = x + nx * off, y + ny * off, ('Y' if face in 'FB' else 'X')
         lip = pill(x, y, z, w + 0.18, h + 0.18, 0.11, ax, 'Band')
         parts.append(cut(lip, pill(x, y, z, w - 0.06, h - 0.06, 1.0, ax, 'Band')))
-    for sx in (-1, 1):
+    for sx in ((-1, 1) if not GLASS else ()):   # the glass pod has no side pipes
         for py in (5.8, 10.2):
             bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.135, depth=8.44, location=(sx * (W / 2 + 0.22), py, 4.5))
             pp = bpy.context.active_object; pp.name = 'PipeSleeve'; pp.data.materials.append(MATS['Band']); parts.append(pp)
@@ -288,6 +304,6 @@ def build(name, fn):
     sc.render.filepath = os.path.join(OUT, f'look_{name}_top.png'); bpy.ops.render.render(write_still=True)
 
 
-only = sys.argv[sys.argv.index('--') + 2:] if '--' in sys.argv else []
+only = ARGS[1:]
 for n, f in THEMES.items():
     if not only or n in only: build(n, f)
