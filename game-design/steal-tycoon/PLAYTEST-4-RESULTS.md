@@ -52,3 +52,8 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
   All 115 buttons are within 37 cm of a model.
 - Row 3 (0:55) = a planter on the lab floor between the pads: old layout on disk.
 - Row 14 (4:44) = the plain dark block at the FAR END of the belt: extend the belt to that wall, replace the block.
+- Row 14 BUILT: the belt runs to the far wall (ML2_BeltSeg13, BeltLength 14072) into SM_BeltEnd, a small sibling of the main
+  machine (glowing mouth, strip curtain, slime tanks, beacons). STB reference: 5:33 in his video, the carpet runs into a dark
+  framed doorway in the wall. Old block MLM_BeltEndCap parked under the map. blender/belt_end_mesh.py, uefn/belt_to_wall.py,
+  picture refs/belt_end_2026-12-21.jpg. Validation 3122/0, on disk. Monsters move about 7 % faster (still 30 s end to end).
+- Row 12 (3:59) re-listened: "push these all the way back" = the labs, which zaiyh says already touch the wall. Nothing left.

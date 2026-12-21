@@ -61,3 +61,11 @@ The game is on the fast TEST schedule:
 - [ ] The whole Lucky Wheel (stand, wheel, spin button, sign) is between the first two labs; spinning works.
 - [ ] Rebirth Shop in the back-left corner of your lab; its button opens the Rebirth Shop. No Rebirth Shop in the hub.
 - [ ] The old Rebirth kiosk and old sign boards are gone from the hub.
+
+## Evening fixes 2026-12-21
+- [ ] No bat in your hands, no WEAPON slot (SHOP, SPEED, PASSES, HOME), no NEW WEAPON card on the Rebirth screen.
+- [ ] Scroll to a slot and press Fire with empty hands: does it still open? (Main risk of removing the weapon; try a phone too.)
+- [ ] Fortnite's own item box at the bottom right is gone.
+- [ ] Lab Store, Luck shop and Lucky Wheel: walk up, the prompt appears, it opens.
+- [ ] Trap button beside your door and the 5 keypad buttons face you.
+- [ ] Far end of the belt: it reaches the wall and monsters disappear behind the curtain.
