@@ -24,7 +24,7 @@ The game is on the fast TEST schedule:
 - [ ] The star carpet scrolls the same way the monster walks (if it scrolls backwards, tell me).
 
 ## Look
-- [ ] No white haze over the screen, in and out of events (event fog cut to 30%, sun flare off).
+- [ ] No white/cream haze over the screen from the moment you spawn (it was the HUD lightning layer stuck on, not fog). Say if anything is now too dark.
 - [ ] Hub props look sharp up close (4K textures).
 
 ## New (built while you were out)
@@ -68,7 +68,7 @@ The game is on the fast TEST schedule:
 ## Slap glove (new, needs 2 players for the hit)
 - [ ] The slimy paw floats at your right side at chest height, fingers pointing right, not on your hand.
 - [ ] It stays with you while you walk, sprint, jump and turn (no lag, no floating away). Also after HOME and after an elimination.
-- [ ] Fire swings it forward and back. Try PC, controller and phone.
+- [ ] Fire: the paw pulls back, shoots out about 2 m in front, whips across and springs back. Loose, not stiff? Far enough? Try PC, controller and phone.
 - [ ] Scroll to SHOP: the paw disappears. Scroll back to SLAP: it returns.
 - [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see green goo.
 - [ ] Slap a thief carrying a monster: the monster drops and walks home.

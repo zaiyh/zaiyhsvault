@@ -848,23 +848,29 @@ monster_lab_game := class(creative_device):
                 Notify(P, "Can't slap while carrying a monster")
             else:
                 G.Slap()
-                Me := FC.GetTransform()
-                F := Me.Rotation.GetLocalForward()
-                var Best:float = SlapReach
-                var Hit:?player = false
-                for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QC.IsActive[]):
-                    D := QC.GetTransform().Translation - Me.Translation
-                    Len := Sqrt(D.X * D.X + D.Y * D.Y)
-                    if (Len < Best, Abs(D.Z) < 200.0, D.X * F.X + D.Y * F.Y >= Len * 0.5):   # within 60 degrees of straight ahead
-                        set Best = Len
-                        set Hit = option{Q}
-                if (Q := Hit?, QC := Q.GetFortCharacter[]):
-                    At := QC.GetTransform().Translation
-                    DropCarry(Q)
-                    Knock(Q, QC, P, FC, SlapGrace)
-                    if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
-                    SlapSound.Play()
-                    spawn{ SlapSplat(P, FromVector3(At)) }
+                spawn{ SlapLand(P, FC) }
+
+    # The hit lands when the paw gets there, not when Fire is pressed.
+    SlapLand(P:player, FC:fort_character)<suspends>:void =
+        Sleep(SlapHitAt)
+        if (FC.IsActive[], not Stunned[P]?):
+            Me := FC.GetTransform()
+            F := Me.Rotation.GetLocalForward()
+            var Best:float = SlapReach
+            var Hit:?player = false
+            for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QC.IsActive[]):
+                D := QC.GetTransform().Translation - Me.Translation
+                Len := Sqrt(D.X * D.X + D.Y * D.Y)
+                if (Len < Best, Abs(D.Z) < 200.0, D.X * F.X + D.Y * F.Y >= Len * 0.5):   # within 60 degrees of straight ahead
+                    set Best = Len
+                    set Hit = option{Q}
+            if (Q := Hit?, QC := Q.GetFortCharacter[]):
+                At := QC.GetTransform().Translation
+                DropCarry(Q)
+                Knock(Q, QC, P, FC, SlapGrace)
+                if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
+                SlapSound.Play()
+                spawn{ SlapSplat(P, FromVector3(At)) }
 
     # Freezes in place after the knockback has had Delay seconds to carry them.
     Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
@@ -2719,6 +2725,7 @@ monster_lab_game := class(creative_device):
         W := WBP_MonsterLabHUD{}
         set W.NoticeOn = false
         set W.UpgradeOn = false
+        set W.FlashOn = false   # a field nobody set shows its layer: this cream full-screen flash WAS the "white haze"
         for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})

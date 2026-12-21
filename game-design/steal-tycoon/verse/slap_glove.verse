@@ -1,13 +1,40 @@
 # Floating slap glove (zaiyh 2026-12-21, like the glove at 1:24 of his Steal a Brainrot video): it rides in the air at
-# the player's right side, never on the hand. Slap() swings the fingers forward and back in SwingTime seconds.
+# the player's right side, never on the hand. Slap() winds up, shoots out in front, sweeps across and springs back.
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Colors }
 using { /Fortnite.com/Characters }
 
-SwingTime:float = 0.27    # measured on the video
-SwingDegrees:float = 100.0
+# The slap as poses the paw flows through (zaiyh 2026-12-21: the first version, a spin in place, was "too stiff and barely extends").
+# Preview any change with blender/slap_preview.py, which reads these rows. Row = seconds, then:
+# cm Right, cm Up, cm Forward, Turn (degrees forward from fingers-right), Tilt (fingers down), Twist (wrist), Size, Stretch (finger length)
+slap_key := struct<computes>{At:float, Pose:[]float}
+SlapKeys:[]slap_key = array{
+    slap_key{At := 0.00, Pose := array{75.0, -5.0, 10.0, 0.0, 0.0, 0.0, 1.0, 1.0}},
+    slap_key{At := 0.10, Pose := array{122.0, 28.0, -45.0, -45.0, -12.0, -18.0, 1.0, 0.85}},
+    slap_key{At := 0.19, Pose := array{95.0, 25.0, 175.0, 30.0, -14.0, -8.0, 1.65, 1.3}},
+    slap_key{At := 0.26, Pose := array{45.0, 18.0, 205.0, 115.0, -10.0, 8.0, 1.85, 1.1}},
+    slap_key{At := 0.34, Pose := array{20.0, 5.0, 195.0, 160.0, 4.0, 22.0, 1.8, 0.95}},
+    slap_key{At := 0.50, Pose := array{50.0, -28.0, 85.0, 60.0, 8.0, 10.0, 1.2, 0.92}},
+    slap_key{At := 0.64, Pose := array{90.0, 4.0, 0.0, -15.0, -5.0, -7.0, 0.96, 1.05}},
+    slap_key{At := 0.78, Pose := array{75.0, -5.0, 10.0, 0.0, 0.0, 0.0, 1.0, 1.0}}}
+SlapHitAt:float = 0.22    # when the paw reaches the other player
+
+KeySlope(I:int, N:int)<transacts>:float =
+    if (P := SlapKeys[I - 1], Q := SlapKeys[I + 1], A := P.Pose[N], B := Q.Pose[N]) then (B - A) / (Q.At - P.At) else 0.0
+# Smooth curve through the rows, so the paw never stops dead at a pose.
+SlapPose(Age:float)<transacts>:[]float =
+    var I:int = 0
+    for (K -> Key : SlapKeys, K < SlapKeys.Length - 1, Key.At <= Age) do set I = K
+    if (A := SlapKeys[I], B := SlapKeys[I + 1]):
+        H := B.At - A.At
+        U := Clamp((Age - A.At) / H, 0.0, 1.0)
+        V := 1.0 - U
+        for (N -> PA : A.Pose, PB := B.Pose[N]):
+            PA * (1.0 + 2.0 * U) * V * V + PB * (3.0 - 2.0 * U) * U * U + (KeySlope(I, N) * V - KeySlope(I + 1, N) * U) * H * U * V
+    else:
+        array{}
 
 slap_glove := class:
     Char:fort_character
@@ -53,11 +80,14 @@ slap_glove := class:
                 else if (Age > 10.0, not Told?):
                     set Told = true
                     Print("ML slap: glove attached, gap {Gap} cm")
-            Swing := if (SlapAge < SwingTime) then SwingDegrees * Sin(PiFloat * SlapAge / SwingTime) else 0.0
-            Paw.SetLocalTransform(transform{
-                Translation := vector3{Left := -75.0, Up := -5.0 + 5.0 * Sin(Age * 2.5), Forward := 10.0},
-                Rotation := MakeRotationFromEulerDegrees(0.0, Swing - 90.0, 0.0),   # rest: fingers point right
-                Scale := vector3{Left := 1.0, Up := 1.0, Forward := 1.0}})
+            K := SlapPose(SlapAge)
+            if (Right := K[0], Up := K[1], Fwd := K[2], Turn := K[3], Tilt := K[4], Twist := K[5], Size := K[6], Stretch := K[7]):
+                Paw.SetLocalTransform(transform{
+                    Translation := vector3{Left := -Right, Up := Up + 6.0 * Sin(Age * 2.5), Forward := Fwd},
+                    # wrist first, then the turn; the sines are a loose idle sway
+                    Rotation := MakeRotationFromEulerDegrees(Tilt + 5.0 * Sin(Age * 1.7), 0.0, Twist + 7.0 * Sin(Age * 2.1 + 1.0)) *
+                        MakeRotationFromEulerDegrees(0.0, Turn - 90.0 + 6.0 * Sin(Age * 1.3), 0.0),
+                    Scale := vector3{Left := Size, Up := Size, Forward := Size * Stretch}})
             Sleep(0.0)
         Anchor.RemoveFromParent()
 

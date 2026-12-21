@@ -39,7 +39,8 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   between lab 0 and lab 1 (uefn/wheel_to_gap.py); hub Rebirth Shop kiosk parked at x 3800 until zaiyh picks its in-lab spot.
 - Star lane v1: SM_StarLane (blender/star_lane_mesh.py, star_lane_tex.py, uefn/import_star_lane.py), MI_StarCarpet scrolling yellow stars, gate ML2_StarGate
   (-2520,1750) yaw 90 scale 0.7 with SM_StarGate restored (was showing the SM_Aura placeholder). Verse: Star monsters walk gate -> corner -> merge (StarMergeAt 932) -> end, turning per leg.
-- White haze: event skies fog density /4, max opacity 0.3 (was 0.55-0.7, and the test schedule keeps events on ~75% of the time); base sky sun flare off, light fog override.
+- WHITE HAZE, REAL CAUSE (found 2026-12-21 evening, zaiyh still saw it after the fog cuts): the HUD's full-screen lightning layer "Flash" (#FFF4D8 at 69%) was on from the start, because MakeHud never set FlashOn = false and a HypeHUD bool that Verse never sets shows its layer. Proof: refs/haze_cause_2026-12-21.jpg (darkest pixel in his video 173,168,141 = the layer over black). Fixed in MakeHud. RULE: every hidden HUD layer bound to a bool gets set at creation. It was never fog, so the fog cut below and the golden-hour revert were made for the wrong reason.
+- Earlier fog cut: event skies fog density /4, max opacity 0.3 (was 0.55-0.7, and the test schedule keeps events on ~75% of the time); base sky sun flare off, light fog override.
 - Wheel disc + star gate: SM_Aura world-grid placeholder root hidden.
 - Models sharper: 13 hub props re-textured by Meshy Retexture at 4K on the same model + UVs (meshy/meshy_retex.py, uefn/import_retex4k.py; 130 credits),
   styled by each model's own original front thumbnail. Rebirth Shop kiosk replaced by a real stall ML2_RebirthShop (meshy/meshy_text.py, 30 credits;
@@ -225,7 +226,8 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Any new button device: set InteractionRadius 1.5 (default 0 = the player must aim at the thin plate), hide the plate when
   there is a model, and turn it to the player otherwise (uefn/button_reach.py).
 
-## Slap glove (first weapon; built 2026-12-21, NOT played yet)
+## Slap glove (first weapon; built 2026-12-21)
+- First session (18:02): the glove attaches (log "ML slap: glove attached, gap 0.000000 cm") and Fire swings it. zaiyh: "too stiff and barely extends". New slap: poses in SlapKeys (slap_glove.verse), wind-up, 2 m reach at 1.85x size, whip across, spring back, 0.78 s; the hit lands at SlapHitAt 0.22 s. Preview: blender/slap_preview.py. New version NOT played yet; the hit on a second player is untested.
 - zaiyh: a hit makes the thief drop the monster; the glove floats beside the player like the one at 1:24-1:31 of his STB video
   (refs/stb_glove_floating.jpg); slimy monster paw, any of the 4 concepts, "good texture, high resolution, not goofy".
 - Code: verse/slap_glove.verse (the paw), char_place.verse (axis helper), monster_lab_game.verse Slap / Knock / WearGlove.
