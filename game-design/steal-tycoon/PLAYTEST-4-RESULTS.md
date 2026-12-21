@@ -26,4 +26,9 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
   session loaded the OLD labs, and during events the glass look shells appeared on top: two labs overlapping.
 - Fixed: the 8 lab files now use SM_LabPodGlass (checked on disk: 8 glass, 0 old). All 1270 actors were re-saved, so
   earlier moves (labs to the wall, hub shops, rebirth shop) should now be in the session too. Validation: 3121/0.
-- Still open: event/bought looks are full building shells, so they will still overlap the glass lab during events.
+- Checked: the event/bought looks only recolour the glass lab's trim (refs/lab_event_looks_2026-12-21.jpg), so with the
+  glass lab saved there is no second building during events.
+- Also now saved: the old Rebirth kiosk and old sign boards parked under the map (probably the "extra store" in the video).
+- Plan sent for his yes (refs/layout_plan_2026-12-21.jpg): luck machine beside the main machine facing down the belt with
+  its lane curving into the belt; whole wheel into the gap between lab 1 and lab 2 by the Lab Store (like STB's Luck Shop +
+  wheel); Rebirth Shop inside every lab.
