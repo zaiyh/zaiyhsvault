@@ -25,6 +25,19 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
+## Playtest 3 fixes 2026-12-21 (untested in game)
+zaiyh's answers: labs "all the way back" = OUT TO THE SIDE WALLS; "shops to the front" = hub shops to the belt start;
+star belt = like STB's clover lane (his video 5:30-5:45): starts at the back right of the dispenser, runs forward, turns into the main belt, yellow star theme.
+- Labs: all 632 lab pieces moved |y| +1040 (uefn/move_labs_to_wall.py); pod backs at |y| 4076, wall at 4090.
+- Lab name/status sign (ML2_L#_Sign): from inside the door top to the roof front edge, z 2600, |y| 2290, scale 2.2, yaw 0 (was yaw +-90 = facing sideways).
+- Hub shops (uefn/hub_shops_to_belt.py): right side y +1150..1300 facing the belt: Lab Store x 2000, Rebirth Shop x 2900, Lucky Wheel x 3800 (disc on its stand);
+  left side: Fusion x 2000, Mutation Waves x 2900, Luck Lab (gear stall + Luck0) x 3800. Every button at 1 m on its model's front face; signs yaw 0 above.
+- Buttons off the floor: 24 lab stand buttons z 1252, 64 plinth buttons z 1290; belt buy buttons ride 40 cm above the monster's centre (Verse BtnUp).
+- Star lane: SM_StarLane (blender/star_lane_mesh.py, star_lane_tex.py, uefn/import_star_lane.py), MI_StarCarpet scrolling yellow stars, gate ML2_StarGate
+  (-2520,1750) yaw 90 scale 0.7 with SM_StarGate restored (was showing the SM_Aura placeholder). Verse: Star monsters walk gate -> corner -> merge (StarMergeAt 932) -> end, turning per leg.
+- White haze: event skies fog density /4, max opacity 0.3 (was 0.55-0.7, and the test schedule keeps events on ~75% of the time); base sky sun flare off, light fog override.
+- Wheel disc + star gate: SM_Aura world-grid placeholder root hidden.
+
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
   blender/border_meshes.py (UVs in metres) imported by uefn/import_border.py; build_border.py places them (102 pieces, was 561).

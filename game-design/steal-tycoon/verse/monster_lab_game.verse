@@ -302,7 +302,7 @@ monster_lab_game := class(creative_device):
     # Star Side (zaiyh 2026-12-20): a star gate beside the belt; its path joins the main belt. Only traited monsters
     # (RollStar), much rarer than the main belt. Empty StarGates = no Star Side.
     @editable StarGates:[]creative_prop = array{}         # the star gate mesh; monsters walk out of its front
-    @editable StarMergeAt:float = 3000.0                  # where the path joins: distance along the main belt
+    @editable StarMergeAt:float = 932.0                   # where the star lane turns into the main belt: distance along the main belt
     @editable StarEvery:float = 75.0                      # seconds between Star Side spawns (main belt: SpawnEvery)
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
@@ -2157,18 +2157,20 @@ monster_lab_game := class(creative_device):
             if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
                 set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait}
             set Item.Active = true
+            # Star lane (zaiyh 2026-12-21, like STB's clover lane): gate -> forward along the lane -> turn -> onto the main belt.
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
-            Start := if (G := FromGate?) then G else BeltStart()
+            Start := if (G := FromGate?) then vector3{X := G.X, Y := G.Y, Z := BeltStart().Z} else BeltStart()
+            Corner := vector3{X := Merge.X, Y := Start.Y, Z := Merge.Z}
             End := BeltStart() + vector3{X := BeltLength, Y := 0.0, Z := 0.0}
-            # Same walking speed on both legs: belt seconds per unit of length.
-            # shortcut: monsters keep facing down the belt on the gate path too; turn them per leg if it looks off.
+            # Same walking speed on every leg: belt seconds per unit of length.
             PerCm := BeltSeconds / BeltLength
-            Leg1 := if (FromGate?) then Distance(Start, Merge) * PerCm else 0.0
+            Leg0 := if (FromGate?) then Distance(Start, Corner) * PerCm else 0.0
+            Leg1 := if (FromGate?) then Distance(Corner, Merge) * PerCm else 0.0
             Leg2 := if (FromGate?) then (BeltLength - StarMergeAt) * PerCm else BeltSeconds
             Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
             Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
             if (Jar.TeleportTo[RingAt(Start, IdentityRotation(), ?Sc := AuraScale(Item.Roll))]) {}
-            if (B.TeleportTo[Start - Low, IdentityRotation()]) {}
+            if (B.TeleportTo[Start + BtnUp, IdentityRotation()]) {}
             Jar.Show()
             ClearBeltMon(Item.Index)
             NewMon := SpawnMon(Item.Roll, Start, BeltRot())
@@ -2185,17 +2187,24 @@ monster_lab_game := class(creative_device):
             race:
                 Item.Bought.Await()
                 block:
-                    if (Leg1 > 0.0) then RideLeg(Item, Merge, Low, Leg1)
-                    RideLeg(Item, End, Low, Leg2)
+                    if (Leg0 > 0.0) then RideLeg(Item, Corner, Low, Leg0, ?Rot := BeltRot())
+                    if (Leg1 > 0.0) then RideLeg(Item, Merge, Low, Leg1, ?Rot := TurnRot())
+                    RideLeg(Item, End, Low, Leg2, ?Rot := BeltRot())
             Park(Item.Index)
 
-    RideLeg(Item:belt_item, To:vector3, Low:vector3, Secs:float)<suspends>:void =
+    # Buy prompt sits on the monster's body, not at its feet (zaiyh 2026-12-21).
+    BtnUp:vector3 = vector3{X := 0.0, Y := 0.0, Z := 40.0}
+    # Facing for the star lane's turn leg (walking toward the main belt, -Y).
+    TurnRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(180.0, 0.0, 0.0)
+
+    RideLeg(Item:belt_item, To:vector3, Low:vector3, Secs:float, ?Rot:rotation = BeltRot())<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
+            if (M := BeltMon[Item.Index]?, M.TeleportTo[M.GetTransform().Translation, Rot]) {}
             sync:
                 Jar.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), Secs)
-                B.MoveTo(To - Low, IdentityRotation(), Secs)
+                B.MoveTo(To + BtnUp, IdentityRotation(), Secs)
                 block:
-                    if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(To), BeltRot(), Secs)
+                    if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(To), Rot, Secs)
                 block:
                     if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(To, Item.Roll), T.GetTransform().Rotation, Secs)
 
