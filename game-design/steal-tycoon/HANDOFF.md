@@ -33,7 +33,11 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
 - Hub shops (uefn/hub_shops_to_belt.py): right side y +1150..1300 facing the belt: Lab Store x 2000, Rebirth Shop x 2900, Lucky Wheel x 3800 (disc on its stand);
   left side: Fusion x 2000, Mutation Waves x 2900, Luck Lab (gear stall + Luck0) x 3800. Every button at 1 m on its model's front face; signs yaw 0 above.
 - Buttons off the floor: 24 lab stand buttons z 1252, 64 plinth buttons z 1290; belt buy buttons ride 40 cm above the monster's centre (Verse BtnUp).
-- Star lane: SM_StarLane (blender/star_lane_mesh.py, star_lane_tex.py, uefn/import_star_lane.py), MI_StarCarpet scrolling yellow stars, gate ML2_StarGate
+- Star lane v2 (2026-12-21 playtest 4, zaiyh's yes): gate ML2_StarGate at (-300,1750) yaw -90 beside MLM_TheMachine, facing down the
+  belt; SM_StarGate + MI_StarGate overrides saved on the actor (in game it had been the SM_Aura placeholder); lane = rounded curve
+  (blender/star_lane_mesh.py GX=-300, uefn/luck_gate_beside_machine.py). Whole wheel (stand, disc, Spin0, SpinSign) at x 2900
+  between lab 0 and lab 1 (uefn/wheel_to_gap.py); hub Rebirth Shop kiosk parked at x 3800 until zaiyh picks its in-lab spot.
+- Star lane v1: SM_StarLane (blender/star_lane_mesh.py, star_lane_tex.py, uefn/import_star_lane.py), MI_StarCarpet scrolling yellow stars, gate ML2_StarGate
   (-2520,1750) yaw 90 scale 0.7 with SM_StarGate restored (was showing the SM_Aura placeholder). Verse: Star monsters walk gate -> corner -> merge (StarMergeAt 932) -> end, turning per leg.
 - White haze: event skies fog density /4, max opacity 0.3 (was 0.55-0.7, and the test schedule keeps events on ~75% of the time); base sky sun flare off, light fog override.
 - Wheel disc + star gate: SM_Aura world-grid placeholder root hidden.

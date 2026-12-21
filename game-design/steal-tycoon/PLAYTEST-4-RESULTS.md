@@ -32,3 +32,9 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 - Plan sent for his yes (refs/layout_plan_2026-12-21.jpg): luck machine beside the main machine facing down the belt with
   its lane curving into the belt; whole wheel into the gap between lab 1 and lab 2 by the Lab Store (like STB's Luck Shop +
   wheel); Rebirth Shop inside every lab.
+
+## Built 2026-12-21 after his "Yes, build it" (saved and checked on disk; not tested in game)
+- Luck machine: real star portal back on (it was a placeholder in game), beside the main machine facing down the belt,
+  lane curves into the belt. Gate file on disk: SM_StarGate + MI_StarGate, no SM_Aura.
+- Wheel: stand + disc + spin button + sign together at x 2900, between lab 0 and lab 1 (gap 2362..3437), facing the belt.
+- Rebirth Shop: waiting on his pick of spot A/B/C/D (refs/rebirth_shop_spots_2026-12-21.jpg); hub kiosk parked at x 3800.
