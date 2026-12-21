@@ -32,7 +32,7 @@ The game is on the fast TEST schedule:
 - [ ] Daily streak: on your first join of the day, a "Day N login streak!" notice and cash on your collect pad. Joining again the same day gives nothing.
 
 - [ ] Daily quests: Settings/Stats page shows "Daily quests: Buy x/10  Steal x/2  Collect x/5"; finishing one pays cash, all 3 give x2 money.
-- [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend stepping on one gets slowed, popped up and drops the monster.
+- [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend walking in empty-handed does NOT set it off; a friend carrying one of your monsters out gets slowed, popped up and drops it.
 - [ ] Codes: kiosk in the hub past the Luck Lab. Turn the 4 dials to 1 0 0 0, press ENTER: +$25k, once only.
 
 ## Glass labs + textures (built 2026-12-21, later)
@@ -43,6 +43,7 @@ The game is on the fast TEST schedule:
 - [ ] Monster name tags inside labs stay under the ceiling (Giant/tall monsters too), not poking into floor 2.
 - [ ] Hub props (shops, stalls, fountain, tanks) look sharp up close now (they were showing at 1/4 size before).
 - [ ] Monsters: do their textures look sharp enough? If not, the 4K upgrade is ~380 Meshy credits (on hold).
+- [ ] Collect quest: only collects worth 20+ s of income count (stepping on/off the pad fast does not). Swap-buys on full shelves count for Buy.
 - [ ] Stats page: 4 lines fit the box, last line is "Quests: Buy x/10 Steal x/2 Collect x/5".
 
 ## Still waiting on you

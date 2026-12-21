@@ -58,6 +58,14 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   ML2_CodeEnter checks it. Codes/CodeCash editable (default code 1000 = $25k), once per player (lab_save.Redeemed).
 - All built by uefn/build_traps_codes.py (idempotent). Untested in game.
 
+## Bug hunt 2026-12-21 (untested in game)
+- Traps fired on ANY non-owner, so an empty-handed thief used them up walking in. Now only a thief carrying a monster
+  from that lab sets one off (TrapLoop).
+- Full-shelf swap buys on the belt now count for the Buy quest. Collect quest: a collect counts only when it holds
+  QuestCollectSecs (20) s of income, so stepping on/off the pad 5x does not finish it.
+- Read and found sound: join/leave/saves (10 s save loop), steal/drop/home, sell/level-up/fuse vs a monster being stolen,
+  belt/shop/luck/tier buys (cash checked first), spin wheel, strikes and waves (skip busy/walking monsters).
+
 ## Glass labs + sharp textures 2026-12-21 (untested in game)
 - zaiyh: "the lab should be almost all windows with pillars so people can kind of see in", plus more decorations.
 - blender/lab_pod.py --glass -> SM_LabPodGlass: full-height panes in bays between pillars on both floors (door bay and rounded

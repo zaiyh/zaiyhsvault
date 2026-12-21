@@ -426,6 +426,7 @@ monster_lab_game := class(creative_device):
     var LoginDays:[player]int = map{}
     # Daily quests (2026-12-21): buy N belt monsters, steal N, collect your pad N times. Reset each UTC day.
     @editable QuestGoals:[]int = array{10, 2, 5}
+    @editable QuestCollectSecs:float = 20.0   # a collect counts for the Collect quest when it holds this many seconds of income
     @editable QuestCash:float = 5000.0        # per quest, plus QuestMinutes of current income
     @editable QuestMinutes:float = 3.0
     @editable QuestBonusBoost:float = 600.0   # all 3 done: seconds of x2 money
@@ -2300,6 +2301,7 @@ monster_lab_game := class(creative_device):
                 PlaceJar(L, S, Item.Roll, From, -1)
                 Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}! Sold {JarLabel(Old)} for ${Short(Back)}")
+                QuestStep(P, 0)
                 Milestone(P, Item.Roll.Rarity)
                 SavePlayer(P)
             else:
@@ -2599,7 +2601,8 @@ monster_lab_game := class(creative_device):
             if (set Cash[P] = C + Got) {}
             set Lab.Pending = 0.0
             Notify(P, "+${Short(Got)}")
-            QuestStep(P, 2)
+            Need := Max(1.0, LabRate(Lab) * QuestCollectSecs)
+            if (Got >= Need) then QuestStep(P, 2)   # no stepping on/off the pad 5x in 5 s
             SavePlayer(P)
 
     # ---------- lock ----------
@@ -3201,7 +3204,8 @@ monster_lab_game := class(creative_device):
         loop:
             Sleep(0.15)
             for (L -> Lab : Labs, Owner := Lab.Owner?, Lab.Traps.Length > 0):
-                for (P : GetPlayspace().GetPlayers(), P <> Owner, FC := P.GetFortCharacter[], FC.IsActive[]):
+                # only a thief carrying this lab's monster: an empty-handed visitor walking in must not use the trap up
+                for (P : GetPlayspace().GetPlayers(), P <> Owner, C := Carrying[P], C.FromLab = L, FC := P.GetFortCharacter[], FC.IsActive[]):
                     Pos := FC.GetTransform().Translation
                     Hit := for (I -> T : Lab.Traps, T.IsValid[], TP := T.GetTransform().Translation,
                                 Abs(Pos.X - TP.X) < 110.0, Abs(Pos.Y - TP.Y) < 110.0, Abs(Pos.Z - TP.Z) < 220.0) do I
@@ -3213,9 +3217,8 @@ monster_lab_game := class(creative_device):
             set Lab.Traps = Rest
             set Lab.TrapAt = RestAt
             TrapStun.Activate(P)
-            Had := if (Carrying[P]) then true else false
             DropCarry(P)
-            Notify(P, if (Had?) then "TRAPPED! You dropped the monster" else "TRAPPED!")
+            Notify(P, "TRAPPED! You dropped the monster")
             Notify(Owner, "Your trap caught a thief!")
             SavePlayer(Owner)
 
