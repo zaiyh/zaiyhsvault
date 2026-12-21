@@ -37,4 +37,6 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 - Luck machine: real star portal back on (it was a placeholder in game), beside the main machine facing down the belt,
   lane curves into the belt. Gate file on disk: SM_StarGate + MI_StarGate, no SM_Aura.
 - Wheel: stand + disc + spin button + sign together at x 2900, between lab 0 and lab 1 (gap 2362..3437), facing the belt.
-- Rebirth Shop: waiting on his pick of spot A/B/C/D (refs/rebirth_shop_spots_2026-12-21.jpg); hub kiosk parked at x 3800.
+- Rebirth Shop (he picked A, back-left): one stall per lab (0.8 scale, under the upper floor), button in front at 1 m,
+  "REBIRTH SHOP" sign; hub kiosk parked under the map; ShopKioskButtons = the 8 lab buttons (uefn/rebirth_shop_in_labs.py).
+  24 actors on disk, Verse device saved, validation 3121/0. Picture: refs/rebirth_shop_in_lab_2026-12-21.jpg.

@@ -53,3 +53,11 @@ The game is on the fast TEST schedule:
 
 ## Sky and light (2026-12-21)
 - [ ] Warm late-afternoon look outside events: golden sun, long shadows, a gradient sky (orange low, purple, deep blue high), light warm haze far away. Not washed white. Say if it's too dark, too orange or too foggy. Events still switch to their own skies.
+
+## Layout fixes 2026-12-21 (after playtest 4)
+- [ ] Each lab is ONE glass lab (no old round-window lab); during Toxic Storm / Blood Moon only the trim colour changes.
+- [ ] Luck (star) portal stands beside the main machine facing down the belt; star monsters come out of it and walk the
+      curved yellow lane onto the main belt.
+- [ ] The whole Lucky Wheel (stand, wheel, spin button, sign) is between the first two labs; spinning works.
+- [ ] Rebirth Shop in the back-left corner of your lab; its button opens the Rebirth Shop. No Rebirth Shop in the hub.
+- [ ] The old Rebirth kiosk and old sign boards are gone from the hub.
