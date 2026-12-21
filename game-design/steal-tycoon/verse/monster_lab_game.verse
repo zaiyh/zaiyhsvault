@@ -2799,11 +2799,11 @@ monster_lab_game := class(creative_device):
         NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
         UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
 
-    # Scroll order: nothing -> SHOP -> WEAPON -> SPEED -> PASSES -> HOME -> nothing.
+    # Scroll order: nothing -> SHOP -> SPEED -> PASSES -> HOME -> nothing. (Weapon slot removed 2026-12-21, zaiyh.)
     StepBar(A:agent, D:int):void =
         if (P := player[A]):
             Cur := if (S := BarSel[P]) then S else -1
-            Next := if (M := Mod[Cur + 1 + D, 6]) then M - 1 else -1
+            Next := if (M := Mod[Cur + 1 + D, 5]) then M - 1 else -1
             if (set BarSel[P] = Next) {}
             ShowBar(P)
     OnPrevItem(A:agent):void = StepBar(A, -1)
@@ -2811,7 +2811,7 @@ monster_lab_game := class(creative_device):
     OnUseItem(A:agent):void =
         if (P := player[A], S := BarSel[P], S >= 0) then UseBarItem(P, S)
 
-    BarNames:[]string = array{"LAB STORE", "WEAPON UPGRADE", "SPEED BOOST", "PASSES", "HOME"}
+    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME"}
     ShowBar(P:player):void =
         if (W := Huds[P]):
             S := if (X := BarSel[P]) then X else -1
@@ -2819,15 +2819,13 @@ monster_lab_game := class(creative_device):
             set W.Sel1On = (if (S = 1) then true else false)
             set W.Sel2On = (if (S = 2) then true else false)
             set W.Sel3On = (if (S = 3) then true else false)
-            set W.Sel4On = (if (S = 4) then true else false)
             set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "")
 
     UseBarItem(P:player, Slot:int):void =
         if (Slot = 0) then OpenLabStore(P, 0)
-        else if (Slot = 1) then UpgradePressed(P)
-        else if (Slot = 2) then UseSpeed(P)
-        else if (Slot = 3) then OpenLabStore(P, 3)
-        else if (Slot = 4):
+        else if (Slot = 1) then UseSpeed(P)
+        else if (Slot = 2) then OpenLabStore(P, 3)
+        else if (Slot = 3):
             if (Carrying[P]) then Notify(P, "Can't go HOME while carrying a monster - run it there!")
             else if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
                 X := Sp.GetTransform()

@@ -219,3 +219,8 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Risks: (1) forum bug, 44.00: runtime-made custom items show a plain torch in PUBLISHED islands -> needs a private publish test;
   (2) WeaponPrimary firing while holding a non-weapon item is unproven; (3) Project Settings > Beta Access "Custom Items and Inventory"
   not found in MonsterLab.uefnproject, zaiyh to confirm it's ticked.
+
+- 2026-12-21: HypeHUD push that works: export with push=false, then hh_push.py on the package folder in the Store app's
+  LocalCache (...\Packages\WiToArTe.HypeHUD-UIEditor_adf5qyt4pdnq6\LocalCache\Roaming\WitoUI\data\exports\<Design>). push=true fails.
+- Any new button device: set InteractionRadius 1.5 (default 0 = the player must aim at the thin plate), hide the plate when
+  there is a model, and turn it to the player otherwise (uefn/button_reach.py).

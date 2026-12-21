@@ -40,3 +40,15 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 - Rebirth Shop (he picked A, back-left): one stall per lab (0.8 scale, under the upper floor), button in front at 1 m,
   "REBIRTH SHOP" sign; hub kiosk parked under the map; ShopKioskButtons = the 8 lab buttons (uefn/rebirth_shop_in_labs.py).
   24 actors on disk, Verse device saved, validation 3121/0. Picture: refs/rebirth_shop_in_lab_2026-12-21.jpg.
+
+## Built 2026-12-21 evening ("Do the next fixes first"; saved, on disk, validation 3121/0; not tested in game)
+- Row 2, weapon: Granters list emptied (nobody gets the bat; the 4 granters stay in the level), WEAPON slot out of the item
+  bar (SHOP, SPEED, PASSES, HOME), NEW WEAPON card hidden on the Rebirth screen. Until the new weapons exist nobody can
+  knock out a thief (traps still work). Check in game: does Fire still use a bar item with empty hands, also on mobile?
+- Row 15, Fortnite's own item box bottom right: HUD controller ShowPlayerInventory + ShowEquippedItemInfo = NO.
+- Rows 4 + 8 ("can't open the shop", "can't use the wheel"): the Lab Store, Luck and wheel buttons were Fortnite's default
+  plate, edge-on to the player, radius 0. Now hidden with a 1.5 m radius like the buttons that worked. The 8 trap and 5
+  keypad buttons keep their plate (no model of their own) and turn to face the player. Script: uefn/button_reach.py.
+  All 115 buttons are within 37 cm of a model.
+- Row 3 (0:55) = a planter on the lab floor between the pads: old layout on disk.
+- Row 14 (4:44) = the plain dark block at the FAR END of the belt: extend the belt to that wall, replace the block.
