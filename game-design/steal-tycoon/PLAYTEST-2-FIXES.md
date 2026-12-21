@@ -40,7 +40,7 @@ Taken from your voiceover plus every frame (1 per second). The time is where it 
     - Remove the circle near the wheel (14:39).
     - The FUSION MACHINE / MUTATION WAVES / LUCK LAB labels float in the sky (7:36). I'll put them on their machines.
 16. **[done, untested] Shop can't be opened (5:23).** I'll check that the Lab Store button works and sits at the counter.
-17. **[done, untested] Map edge (9:01–9:12).** I'll move the hub pieces back toward the wall and make the outer wall 2x taller.
+17. **[walls actually raised 2026-12-20, untested] Map edge (9:01–9:12).** I'll move the hub pieces back toward the wall and make the outer wall 2x taller (it was still 4.5 m until 2026-12-20; now 9 m).
     The option you mentioned instead is making the map bigger.
 
 ## D. Looks
