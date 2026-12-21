@@ -225,13 +225,17 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Any new button device: set InteractionRadius 1.5 (default 0 = the player must aim at the thin plate), hide the plate when
   there is a model, and turn it to the player otherwise (uefn/button_reach.py).
 
-## Slap glove (first weapon; researched 2026-12-21, NOT built, waiting for zaiyh's pick of the look)
-- zaiyh: a hit makes the thief drop the monster (DropCarry already walks it home). The glove floats beside the player, not in the hand.
-- STB video 1:24-1:31 (refs/stb_glove_floating.jpg): one glove about as wide as the torso, right of the player at chest height, arms free.
-  Slap = the glove spins about 100 degrees round its upright axis and back in about 0.27 s, staying in place. The green splash loops
-  round it on its own, it is not a slap effect. The book and pickaxe float the same way. No hit on a player is shown.
-- Outdated above: "custom weapons = guns only". Epic added held_item_template in 42.30 (no @experimental tag in the digest); its docs call custom
-  items Beta. bIsCustomInventoryAllowed is already true in MonsterLab.uefnproject and the 2026-12-21 playtest log says "items given 5".
-- Held items: a 42.30 forum report says they vanish while sprinting; the thread is tagged both Fixed and ByDesign. So not the first choice.
-- Plan: glove prefab added as a child of fort_character.GetEntity[] (AddEntities + SetLocalTransform), slap = animate its local yaw. No Epic
-  example of this found, so unproven until a session. Fallback: MoveTo every 0.1 s like FollowCarrier (works in game, slight lag).
+## Slap glove (first weapon; built 2026-12-21, NOT played yet)
+- zaiyh: a hit makes the thief drop the monster; the glove floats beside the player like the one at 1:24-1:31 of his STB video
+  (refs/stb_glove_floating.jpg); slimy monster paw, any of the 4 concepts, "good texture, high resolution, not goofy".
+- Code: verse/slap_glove.verse (the paw), char_place.verse (axis helper), monster_lab_game.verse Slap / Knock / WearGlove.
+  Anchor entity = child of fort_character.GetEntity[], paw = child of the anchor. No Epic example of this, so Run() checks it every tick and
+  moves the anchor by hand if it doesn't follow. After a session grep the log for "ML slap:" to see which one happened.
+- Bar: BarSel -1 = SLAP (first slot, out by default). Fire = slap: closest player within SlapReach 300 cm and 60 degrees of straight ahead.
+- Claude's calls, easy to change: no slapping while carrying a monster; a slapped player can't be knocked again for SlapGrace 3 s;
+  0.8 s between slaps; knockback/stun levels 1-4 (TierPush, TierStun) rise with rebirths.
+- Model: meshy/raw/slap_paw (35 credits, texture_resolution 4k costs the same as 2k) -> blender/meshy_static.py (0.59 m high, 30000 tris, yaw 90)
+  -> blender/paw_fix.py (Meshy gave the thumb a second claw; this removes it) -> uefn/import_slap_paw.py. Check: blender/prop_closeups.py.
+- Sound: uefn/sfx/Slap_Hit.mp3 -> uefn/build_slap_sound.py (ML2_AudioSlap, wired to SlapSound). Icon: ui/make_slap_icon.py.
+- Not used: held_item_template (Beta since 42.30, so "custom weapons = guns only" above is outdated). A forum report says held items vanish
+  while sprinting; the thread is tagged both Fixed and ByDesign.

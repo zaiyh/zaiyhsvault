@@ -373,6 +373,12 @@ monster_lab_game := class(creative_device):
     @editable KnockOutSeconds:float = 2.5
     @editable TierPush:[]float = array{9.0, 14.0, 20.0, 28.0}   # horizontal knockback, m/s
     @editable TierStun:[]float = array{0.5, 0.8, 1.1, 1.4}      # seconds
+    @editable SlapReach:float = 300.0      # cm
+    @editable SlapCooldown:float = 0.8     # seconds between slaps
+    @editable SlapGrace:float = 3.0        # a slapped player can't be knocked again for this long (they still drop a monster)
+    @editable SlapSound:audio_player_device = audio_player_device{}   # ML2_AudioSlap, moved to the hit
+    var Gloves:[player]slap_glove = map{}
+    var SlapReady:[player]float = map{}
     @editable PushLift:float = 6.0                              # upward m/s added to every knockback
 
     var Labs:[]lab = array{}
@@ -385,7 +391,7 @@ monster_lab_game := class(creative_device):
     var BoostReady:[player]float = map{}                  # sim time the Speed item can be used again
     var Huds:[player]WBP_MonsterLabHUD = map{}
     # Bottom-right item bar (HUD ItemBar, playtest 2026-12-20): Input Trigger devices on Fortnite's Previous/Next Item
-    # inputs (scroll wheel, LB/RB) move the highlight; the Fire trigger uses the picked item. -1 = nothing picked.
+    # inputs (scroll wheel, LB/RB) move the highlight; the Fire trigger uses the picked item. -1 = the slap glove.
     @editable PrevItemTrigger:input_trigger_device = input_trigger_device{}   # Creative Input: Custom 9 (Previous Item)
     @editable NextItemTrigger:input_trigger_device = input_trigger_device{}   # Creative Input: Custom 10 (Next Item)
     @editable UseItemTrigger:input_trigger_device = input_trigger_device{}    # Creative Input: Custom 1 (Fire)
@@ -780,6 +786,7 @@ monster_lab_game := class(creative_device):
             FC.SetHealth(MaxHealth)
             if (P := player[A]):
                 spawn{ EnsureBar(P) }   # the hotbar empties on elimination
+                spawn{ WearGlove(P, FC) }
                 T := if (Have := Tiers[P]) then Have else 1
                 if (G := Granters[T - 1]) then G.GrantItem(A)
                 if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
@@ -802,16 +809,62 @@ monster_lab_game := class(creative_device):
                 FC.SetHealth(MaxHealth)
                 if (P := player[Who]) then Notify(P, "KNOCKED OUT!")
                 spawn{ Stun(Who, FC, KnockOutSeconds, 0.0) }
-            else if (Now := GetSimulationElapsedTime(), Prev := (if (L := LastHit[Who]) then L else -100.0), Now - Prev >= HitCooldown, Inst := R.Instigator?, Hitter := Inst.GetInstigatorAgent[], Hitter <> Who, HFC := Hitter.GetFortCharacter[], set LastHit[Who] = Now):
-                T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
-                Push := if (V := TierPush[T - 1]) then V else 9.0
-                Secs := if (V := TierStun[T - 1]) then V else 0.5
-                D := FC.GetTransform().Translation - HFC.GetTransform().Translation
-                Len := Sqrt(D.X * D.X + D.Y * D.Y)
-                DX := if (Len > 1.0) then D.X / Len else 1.0
-                DY := if (Len > 1.0) then D.Y / Len else 0.0
-                FC.SetLinearVelocity(FromVector3(vector3{X := DX * Push, Y := DY * Push, Z := PushLift}))   # axis remap only
-                spawn{ Stun(Who, FC, Secs, 0.3) }
+            else if (Inst := R.Instigator?, Hitter := Inst.GetInstigatorAgent[], Hitter <> Who, HFC := Hitter.GetFortCharacter[]):
+                Knock(Who, FC, Hitter, HFC, HitCooldown)
+
+    # Knockback plus a short stun, by the hitter's tier. Ignored if Who was knocked less than Gap seconds ago.
+    Knock(Who:agent, FC:fort_character, Hitter:agent, HFC:fort_character, Gap:float):void =
+        Now := GetSimulationElapsedTime()
+        Prev := if (L := LastHit[Who]) then L else -100.0
+        if (Now - Prev >= Gap, set LastHit[Who] = Now):
+            T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
+            Push := if (V := TierPush[T - 1]) then V else 9.0
+            Secs := if (V := TierStun[T - 1]) then V else 0.5
+            D := FC.GetTransform().Translation - HFC.GetTransform().Translation
+            Len := Sqrt(D.X * D.X + D.Y * D.Y)
+            DX := if (Len > 1.0) then D.X / Len else 1.0
+            DY := if (Len > 1.0) then D.Y / Len else 0.0
+            FC.SetLinearVelocity(FromVector3(vector3{X := DX * Push, Y := DY * Push, Z := PushLift}))   # axis remap only
+            spawn{ Stun(Who, FC, Secs, 0.3) }
+
+    # ---------- slap glove (slap_glove.verse) ----------
+    WearGlove(P:player, FC:fort_character)<suspends>:void =
+        if (Old := Gloves[P], Old.Char = FC) then return   # one glove per character
+        G := MakeSlapGlove(FC)
+        if (set Gloves[P] = G) {}
+        G.Show(SlapPicked(P))
+        G.Run(P)
+
+    SlapPicked(P:player):logic = if (S := BarSel[P], S >= 0) then false else true
+
+    # Fire with the glove out: it swings, and the closest player in front is knocked back and drops any monster.
+    # Not while carrying: a thief must stay catchable (same rule as the speed item).
+    # shortcut: no wall check, so a slap reaches through a lab wall within SlapReach; add one if players abuse it.
+    Slap(P:player):void =
+        Now := GetSimulationElapsedTime()
+        Ready := if (R := SlapReady[P]) then R else 0.0
+        if (Now >= Ready, not Stunned[P]?, not ShopOpen[P]?, not StandOpen[P]?, not SpinOpen[P]?, not LuckOpen[P]?, not MenuOpen[P]?, FC := P.GetFortCharacter[], G := Gloves[P], set SlapReady[P] = Now + SlapCooldown):
+            if (Carrying[P]):
+                Notify(P, "Can't slap while carrying a monster")
+            else:
+                G.Slap()
+                Me := FC.GetTransform()
+                F := Me.Rotation.GetLocalForward()
+                var Best:float = SlapReach
+                var Hit:?player = false
+                for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QC.IsActive[]):
+                    D := QC.GetTransform().Translation - Me.Translation
+                    Len := Sqrt(D.X * D.X + D.Y * D.Y)
+                    if (Len < Best, Abs(D.Z) < 200.0, D.X * F.X + D.Y * F.Y >= Len * 0.5):   # within 60 degrees of straight ahead
+                        set Best = Len
+                        set Hit = option{Q}
+                if (Q := Hit?, QC := Q.GetFortCharacter[]):
+                    At := QC.GetTransform().Translation
+                    DropCarry(Q)
+                    Knock(Q, QC, P, FC, SlapGrace)
+                    if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
+                    SlapSound.Play()
+                    spawn{ SlapSplat(P, FromVector3(At)) }
 
     # Freezes in place after the knockback has had Delay seconds to carry them.
     Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
@@ -981,7 +1034,7 @@ monster_lab_game := class(creative_device):
         Lk := if (X := Luck[P]) then X else 0
         Need := RebirthNeed(R)
         T := if (X := Tiers[P]) then X else 1
-        NextT := Min(Granters.Length, Max(T, R + 2))
+        NextT := Min(TierPush.Length, Max(T, R + 2))
         set W.RewardMulti = MakeMsg("x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}")
         LockAdd := if (F := Floor[RebirthLockBonus]) then F else 10
         set W.RewardLock = MakeMsg("+{LockAdd} s")
@@ -1024,12 +1077,11 @@ monster_lab_game := class(creative_device):
             "Need {Need} luck (you have {Lk})"
         else if (set Rebirths[P] = R + 1, set Luck[P] = 0):
             T := if (X := Tiers[P]) then X else 1
-            NextT := Min(Granters.Length, Max(T, R + 2))
-            if (NextT > T, G := Granters[NextT - 1], set Tiers[P] = NextT):
-                G.GrantItem(P)
-                RefreshUpgrade(P)
+            NextT := Min(TierPush.Length, Max(T, R + 2))
+            if (NextT > T, set Tiers[P] = NextT) {}   # a stronger slap
             SavePlayer(P)
-            Notify(P, "REBIRTH {R + 1}! Money x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}")
+            Slapper := if (NextT > T) then " + STRONGER SLAP" else ""
+            Notify(P, "REBIRTH {R + 1}! Money x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}{Slapper}")
             "Rebirth {R + 1} done! Luck is back to 0"
         else:
             ""
@@ -2799,7 +2851,7 @@ monster_lab_game := class(creative_device):
         NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
         UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
 
-    # Scroll order: nothing -> SHOP -> SPEED -> PASSES -> HOME -> nothing. (Weapon slot removed 2026-12-21, zaiyh.)
+    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> SLAP.
     StepBar(A:agent, D:int):void =
         if (P := player[A]):
             Cur := if (S := BarSel[P]) then S else -1
@@ -2809,7 +2861,8 @@ monster_lab_game := class(creative_device):
     OnPrevItem(A:agent):void = StepBar(A, -1)
     OnNextItem(A:agent):void = StepBar(A, 1)
     OnUseItem(A:agent):void =
-        if (P := player[A], S := BarSel[P], S >= 0) then UseBarItem(P, S)
+        if (P := player[A]):
+            if (S := BarSel[P], S >= 0) then UseBarItem(P, S) else Slap(P)
 
     BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME"}
     ShowBar(P:player):void =
@@ -2819,7 +2872,9 @@ monster_lab_game := class(creative_device):
             set W.Sel1On = (if (S = 1) then true else false)
             set W.Sel2On = (if (S = 2) then true else false)
             set W.Sel3On = (if (S = 3) then true else false)
-            set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "")
+            set W.Sel4On = SlapPicked(P)
+            set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "SLAP")
+        if (G := Gloves[P]) then G.Show(SlapPicked(P))
 
     UseBarItem(P:player, Slot:int):void =
         if (Slot = 0) then OpenLabStore(P, 0)

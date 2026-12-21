@@ -63,8 +63,21 @@ The game is on the fast TEST schedule:
 - [ ] The old Rebirth kiosk and old sign boards are gone from the hub.
 
 ## Evening fixes 2026-12-21
-- [ ] No bat in your hands, no WEAPON slot (SHOP, SPEED, PASSES, HOME), no NEW WEAPON card on the Rebirth screen.
-- [ ] Scroll to a slot and press Fire with empty hands: does it still open? (Main risk of removing the weapon; try a phone too.)
+- [ ] No bat in your hands, no NEW WEAPON card on the Rebirth screen. Bar order: SLAP, SHOP, SPEED, PASSES, HOME.
+
+## Slap glove (new, needs 2 players for the hit)
+- [ ] The slimy paw floats at your right side at chest height, fingers pointing right, not on your hand.
+- [ ] It stays with you while you walk, sprint, jump and turn (no lag, no floating away). Also after HOME and after an elimination.
+- [ ] Fire swings it forward and back. Try PC, controller and phone.
+- [ ] Scroll to SHOP: the paw disappears. Scroll back to SLAP: it returns.
+- [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see green goo.
+- [ ] Slap a thief carrying a monster: the monster drops and walks home.
+- [ ] The slapped player can't be knocked again for 3 seconds (still drops monsters).
+- [ ] With a stolen monster over your head you can't slap ("Can't slap while carrying a monster").
+- [ ] Clicking buttons in the shop screens does not swing the paw.
+- [ ] Rebirth: "+ STRONGER SLAP", and the next slap pushes further.
+
+- [ ] Scroll to a slot and press Fire with empty hands: does it still open? (The slap uses the same Fire button; try a phone too.)
 - [ ] Fortnite's own item box at the bottom right is gone.
 - [ ] Lab Store, Luck shop and Lucky Wheel: walk up, the prompt appears, it opens.
 - [ ] Trap button beside your door and the 5 keypad buttons face you.
