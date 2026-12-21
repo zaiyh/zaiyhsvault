@@ -41,6 +41,10 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   styled by each model's own original front thumbnail. Rebirth Shop kiosk replaced by a real stall ML2_RebirthShop (meshy/meshy_text.py, 30 credits;
   uefn/place_rebirth_shop.py); old kiosk + screen parked at z -5000. Luck Lab gear stall turned to face the belt (yaw 0). Meshy balance after: ~725.
 
+- Lab lanes: the 1040 cm gap the wall move left between Lane0 (by the belt) and Lane1 is filled with 5 copies of Lane0 per lab
+  (MLM_L#_LaneFill0-4, uefn/fill_lab_lanes.py; lane pivots sit on a tile edge). Map Memory: 45 MB of 300 MB (textures stream).
+- Next playtest list: PLAYTEST-4-CHECKLIST.md.
+
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
   blender/border_meshes.py (UVs in metres) imported by uefn/import_border.py; build_border.py places them (102 pieces, was 561).
