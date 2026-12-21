@@ -16,7 +16,7 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 - [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
 - [x] Hotbar Weapon item opens the weapon upgrade screen; Speed item = ML2_SpeedBoost (1.6x, 8 s, 25 s cooldown, not while carrying).
 - [ ] Before publishing: restore the real event timings on the game device (set to a fast TEST schedule 2026-12-20 for playtest 3): FirstEvent 360, EventSeconds 720, EventGap 600, StrikeEvery 45, MeltdownTestAt -1, MeltdownSeconds 1800.
-- [ ] Before publishing: delete TEST_PerPlayer (per_player_test device, placed by the belt).
+- [x] Before publishing: delete TEST_PerPlayer (deleted 2026-12-20, BUG-AUDIT #24).
 
 ## 2. Test in a UEFN session (zaiyh plays; I read the logs)
 Purchases are free in a session and reset after it.
@@ -40,5 +40,5 @@ Purchases are free in a session and reset after it.
 ## 4. Publish (zaiyh)
 - [ ] 18+ and enrolled in the Fortnite Developer Program; in-island transactions turned on for the island.
 - [ ] Age-rating questionnaire: tick "Digital Purchases" (and paid random items).
-- [ ] Island page: title, description, thumbnail (our art), tags.
+- [ ] Island page: title, description, thumbnail (our art), tags. Ready in publish/PUBLISH-PACK.md + publish/thumbnail_1920x1080.jpg.
 - [ ] Publish a private version first, test purchases there with 2 accounts, then go public.
