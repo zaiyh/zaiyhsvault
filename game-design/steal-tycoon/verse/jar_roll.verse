@@ -116,17 +116,17 @@ RollJar(RareBoost:float, MutationBoost:float):jar_roll =
 
 # Luck: rarity i's weight grows by (1 + Luck/200)^i, so luck helps the rarest tiers most (luck 100: Mythic x7.6).
 # MutBoost multiplies every real mutation's weight; Featured (an event's mutation, -1 = none) gets x10, at least 12.
-RollLucky(Luck:int, MutBoost:float, Featured:int):jar_roll =
+RollLucky(Luck:int, MutBoost:float, Featured:int, ?Featured2:int = -1):jar_roll =
     F := 1.0 + Luck * 1.0 / 200.0
     Rar := PickWeighted(for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0), 1.0)
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
-    MutW := for (I -> M : Mutations) do (if (I = Featured) then Max(M.Weight * 10.0, 12.0) else M.Weight)
+    MutW := for (I -> M : Mutations) do (if (I = Featured or I = Featured2) then Max(M.Weight * 10.0, 12.0) else M.Weight)
     jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
 
 # Star Side: a normal lucky roll plus a trait (PickWeighted with Boost 0 never picks index 0 = none).
 # FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x95, so Demon goes from ~0.1% to ~10% of Star Side spawns (zaiyh: about 1 in 10).
-RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0):jar_roll =
-    J := RollLucky(Luck, MutBoost, Featured)
+RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0, ?Featured2:int = -1):jar_roll =
+    J := RollLucky(Luck, MutBoost, Featured, ?Featured2 := Featured2)
     W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 95.0 else X)
     T := Max(1, PickWeighted(W, 1.0))
     jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T}
@@ -157,13 +157,20 @@ jar_roll_test_device := class(creative_device):
             J := RollJar(1.0, 1.0)
             if (C := RCount[J.Rarity], set RCount[J.Rarity] = C + 1) {}
             if (J.Mutation > 0) then set MCount += 1
-        for (I -> R : Rarities, C := RCount[I]) do Print("[JarRoll] {R.Name}: {C} / 10000 (expected {R.Weight * 100.0})")
-        Print("[JarRoll] mutated: {MCount} / 10000 (expected 1700)")
+        var RTotal:float = 0.0
+        for (R : Rarities) do set RTotal += R.Weight
+        for (I -> R : Rarities, C := RCount[I]) do Print("[JarRoll] {R.Name}: {C} / 10000 (expected {R.Weight * 10000.0 / RTotal})")
+        var MTotal:float = 0.0
+        for (M : Mutations) do set MTotal += M.Weight
+        Plain := if (M0 := Mutations[0]) then M0.Weight else 0.0
+        Print("[JarRoll] mutated: {MCount} / 10000 (expected {(MTotal - Plain) * 10000.0 / MTotal})")
         var TCount:[]int = for (T : Traits) do 0
         for (N := 1..10000):
             J := RollStar(0, 1.0, -1)
             if (C := TCount[J.Trait], set TCount[J.Trait] = C + 1) {}
-        for (I -> T : Traits, I > 0, C := TCount[I]) do Print("[JarRoll] Star Side {T.Name}: {C} / 10000 (expected {T.Chance * 10000.0 / 17.5})")
+        var TTotal:float = 0.0
+        for (I -> T : Traits, I > 0) do set TTotal += T.Chance
+        for (I -> T : Traits, I > 0, C := TCount[I]) do Print("[JarRoll] Star Side {T.Name}: {C} / 10000 (expected {T.Chance * 10000.0 / TTotal})")
         loop:
             J := RollJar(1.0, 1.0)
             Print("[JarRoll] Machine spits: {JarLabel(J)}  ${JarIncome(J)}/s")

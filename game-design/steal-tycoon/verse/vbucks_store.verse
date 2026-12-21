@@ -196,7 +196,9 @@ lab_store := class:
     # Owned counts are the truth: durables switch on, each unconsumed consumable is applied once then consumed.
     ApplyOwned(P:player)<suspends>:void =
         Ents := GetPurchasedEntitlements(P, ml_item)
-        for (Owned : Ents):
+        # Premium Rebirths first: a rebirth resets Luck, so Luck bought in the same batch must land after it.
+        for (Owned : Ents, Owned(1) > 0, premium_rebirth[Owned(0)]) do ApplyConsumable(P, Owned(0), Owned(1))
+        for (Owned : Ents, not premium_rebirth[Owned(0)]):
             Item := Owned(0)
             N := Owned(1)
             if (N > 0):
@@ -295,9 +297,9 @@ RarityOdds(Luck:int):[]float =
     for (X : W) do (if (Total > 0.0) then X * 100.0 / Total else 0.0)
 
 # "Common  55.00% -> 54.10%" lines for Luck rows: now vs after +Add luck.
-LuckOddsText(Luck:int, Add:int):string =
-    Now := RarityOdds(Luck)
-    After := RarityOdds(Luck + Add)
+LuckOddsText(NowLuck:int, AfterLuck:int):string =
+    Now := RarityOdds(NowLuck)
+    After := RarityOdds(AfterLuck)
     var Out:string = ""
     for (I -> R : Rarities, A := Now[I], B := After[I]):
         set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}\n"
