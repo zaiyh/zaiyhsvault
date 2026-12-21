@@ -241,6 +241,10 @@ monster_lab_game := class(creative_device):
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
+    # Settings toggles: every audio device is "Can Be Heard By: Non-Registered Players Only", so registering a player mutes it for them.
+    @editable MusicPlayer:audio_player_device = audio_player_device{}   # ML2_AudioMusic, loops Music_Lab
+    var MusicOff:[player]logic = map{}
+    var SfxOff:[player]logic = map{}
     @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
     @editable UpgradeSigns:[]billboard_device = array{}   # unused: kept so the level data can be emptied
     @editable ShopButtons:[]button_device = array{}       # store stall counter: opens the Lab Store (the old demo OpenShop has no caller)
@@ -907,11 +911,26 @@ monster_lab_game := class(creative_device):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
             spawn{ SettingsLoop(P, W) }
 
-    # shortcut: toggles show SOON - no music track in the game yet, and monster tags are shared billboards (can't hide per player).
+    ToggleMusic(P:player):void =
+        if (MusicOff[P]?):
+            if (set MusicOff[P] = false) {}
+            MusicPlayer.Unregister(P)
+            MusicPlayer.Play(P)
+        else:
+            if (set MusicOff[P] = true) {}
+            MusicPlayer.Register(P)
+            MusicPlayer.Stop(P)
+    ToggleSfx(P:player):void =
+        Off := if (SfxOff[P]?) then false else true
+        if (set SfxOff[P] = Off) {}
+        for (D : MonsterCries + array{RareAlert}):
+            if (Off?) then D.Register(P) else D.Unregister(P)
+
+    # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
     FillSettings(P:player, W:WBP_Settings):void =
-        set W.MusicText = MakeMsg("SOON")
-        set W.SfxText = MakeMsg("SOON")
-        set W.TagsText = MakeMsg("SOON")
+        set W.MusicText = MakeMsg(if (MusicOff[P]?) then "OFF" else "ON")
+        set W.SfxText = MakeMsg(if (SfxOff[P]?) then "OFF" else "ON")
+        set W.TagsText = MakeMsg("ALWAYS ON")
         Mins := if (T := JoinedAt[P], F := Floor[(GetSimulationElapsedTime() - T) / 60.0]) then F else 0
         R := if (X := Rebirths[P]) then X else 0
         St := if (X := Steals[P]) then X else 0
@@ -921,7 +940,7 @@ monster_lab_game := class(creative_device):
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
         Got := if (F := BookFound[P]) then F.Length else 0
         All := MonsterNames.Length * Mutations.Length
-        set W.StatsText = MakeMsg("Playtime  {Mins} min\nRebirths  {R}\nCash  ${Short(C)}\nMoney/s  ${Short(Rate)}\nLuck  {Lk}\nSteals  {St}\nBest monster  {Bst}\nMonster Book  {Got} / {All}")
+        set W.StatsText = MakeMsg("Playtime {Mins} min    Rebirths {R}\nCash ${Short(C)}    Money/s ${Short(Rate)}\nLuck {Lk}    Steals {St}    Book {Got}/{All}\nBest monster: {Bst}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
         var Open:logic = true
@@ -933,10 +952,10 @@ monster_lab_game := class(creative_device):
                     0
                 block:
                     W.MusicBtnClick.Await()
-                    1
+                    3
                 block:
                     W.SfxBtnClick.Await()
-                    1
+                    4
                 block:
                     W.TagsBtnClick.Await()
                     1
@@ -944,7 +963,10 @@ monster_lab_game := class(creative_device):
                     Sleep(5.0)
                     2
             if (Pick = 0) then set Open = false
-            else FillSettings(P, W)
+            else:
+                if (Pick = 3) then ToggleMusic(P)
+                if (Pick = 4) then ToggleSfx(P)
+                FillSettings(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
 
