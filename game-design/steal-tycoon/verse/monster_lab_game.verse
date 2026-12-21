@@ -276,6 +276,7 @@ monster_lab_game := class(creative_device):
     @editable TierButtons:[]button_device = array{}       # buy tier 2..4
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
     @editable StealAlarm:audio_player_device = audio_player_device{}  # ML2_AudioAlarm: siren at a lab being robbed
+    @editable StealAlarms:[]audio_player_device = array{}  # ML2_AudioAlarm0-7: one siren per lab (falls back to StealAlarm)
     @editable RareAlert:audio_player_device = audio_player_device{}   # heard by everyone when a hype monster spawns
     # Settings toggles: every audio device is "Can Be Heard By: Non-Registered Players Only", so registering a player mutes it for them.
     @editable MusicPlayer:audio_player_device = audio_player_device{}   # ML2_AudioMusic, loops Music_Lab
@@ -1068,7 +1069,7 @@ monster_lab_game := class(creative_device):
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
         Got := if (F := BookFound[P]) then F.Length else 0
         All := MonsterNames.Length * Mutations.Length
-        set W.StatsText = MakeMsg("Playtime {Mins} min    Rebirths {R}\nCash ${Short(C)}    Money/s ${Short(Rate)}\nLuck {Lk}    Steals {St}    Book {Got}/{All}\nBest monster: {Bst}\n{QuestLine(P)}")
+        set W.StatsText = MakeMsg("Playtime {Mins} min   Rebirths {R}   Luck {Lk}\nCash ${Short(C)}   Money/s ${Short(Rate)}   Steals {St}\nBook {Got}/{All}   Best: {Bst}\n{QuestLine(P)}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
         var Open:logic = true
@@ -2444,8 +2445,9 @@ monster_lab_game := class(creative_device):
             spawn{ Alarm(L, C) }
 
     # Heist alarm (STB-STUDY plan): the robbed lab's sign flashes THIEF! and a siren sounds there until the carry ends
-    # (home, hit, dropped, left) or 12 s pass. shortcut: one siren device for all labs; two thefts at once share it.
+    # (home, hit, dropped, left) or 12 s pass. Each lab has its own siren so two thefts at once don't share one.
     Alarm(L:int, C:carry)<suspends>:void =
+        Siren := if (S := StealAlarms[L]) then S else StealAlarm
         if (Lab := Labs[L]):
             set Lab.Thieves += 1
             race:
@@ -2453,8 +2455,8 @@ monster_lab_game := class(creative_device):
                 Sleep(12.0)
                 loop:
                     if (Sign := LockSigns[L]):
-                        if (StealAlarm.TeleportTo[Sign.GetTransform().Translation, IdentityRotation()]) {}
-                        StealAlarm.Play()
+                        if (Siren.TeleportTo[Sign.GetTransform().Translation, IdentityRotation()]) {}
+                        Siren.Play()
                         Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "!! THIEF !!") else MakeMsg("!! THIEF !!"))
                     Sleep(1.25)
                     if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("STOP THEM!"))
@@ -3160,8 +3162,9 @@ monster_lab_game := class(creative_device):
     QuestLine(P:player):string =
         Prog := if (Q := QuestProg[P]) then Q else array{}
         Parts := for (I -> G : QuestGoals, Name := QuestNames[I]) do "{Name} {if (V := Prog[I]) then Min(V, G) else 0}/{G}"
-        var Out:string = "Daily quests:"
-        for (T : Parts) do set Out += "   {T}"
+        # 4 lines x ~45 chars fit the 650x136 StatsText box (26 px font)
+        var Out:string = "Quests:"
+        for (T : Parts) do set Out += "  {T}"
         Out
 
     # ---------- lab traps ----------

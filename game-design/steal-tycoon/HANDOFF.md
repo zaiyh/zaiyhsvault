@@ -58,6 +58,12 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   ML2_CodeEnter checks it. Codes/CodeCash editable (default code 1000 = $25k), once per player (lab_save.Redeemed).
 - All built by uefn/build_traps_codes.py (idempotent). Untested in game.
 
+## Small fixes 2026-12-21 (untested in game)
+- Stats box (WBP_Settings StatsText, 650x136 px, 26 px font) holds 4 lines: stats repacked to 4 lines, quest line shortened
+  ("Quests:  Buy 3/10  Steal 0/2  Collect 1/5"). Done in Verse, no HypeHUD export needed.
+- One siren per lab: ML2_AudioAlarm0-7 (copies of ML2_AudioAlarm) wired to StealAlarms; uefn/build_lab_sirens.py.
+- Checked: no device in the level has editor event bindings (832 checked), so the copied Spin buttons (trap buttons) fire nothing by themselves.
+
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
   blender/border_meshes.py (UVs in metres) imported by uefn/import_border.py; build_border.py places them (102 pieces, was 561).
