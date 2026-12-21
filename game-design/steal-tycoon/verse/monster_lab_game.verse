@@ -649,6 +649,7 @@ monster_lab_game := class(creative_device):
         DropCarry(P)
         if (S := Store?) then S.Leave(P)
         if (L := LabOf[P], Lab := Labs[L]):
+            for (K -> C : Carrying, C.FromLab = L) do CancelCarry(K, C)   # else the next owner's monster gets overwritten, and the thief dupes it
             set Lab.Owner = false
             set Lab.Pending = 0.0
             ShowLook(L, 0)
@@ -2239,6 +2240,18 @@ monster_lab_game := class(creative_device):
         for (K -> Z : HomeZones, Found < 0, Z.IsInVolume[A]) do set Found = K
         Found
 
+    # The victim left mid-steal: the monster is gone (it stays in the victim's save, the thief gets nothing).
+    CancelCarry(A:agent, C:carry):void =
+        EndCarry(A, C)
+        if (Lab := Labs[C.FromLab], Slot := Lab.Slots[C.FromShelf]) then set Slot.Busy = false
+        if (P := player[A]) then Notify(P, "Its owner left - the monster ran off!")
+
+    # The monster being carried away from this shelf, if any (still the victim's until it reaches the thief's lab).
+    CarriedFrom(L:int, S:int)<transacts>:?jar_roll =
+        var Found:?jar_roll = false
+        for (K -> C : Carrying, C.FromLab = L, C.FromShelf = S) do set Found = option{C.Roll}
+        Found
+
     # Hit, eliminated or left while carrying: the monster drops to the floor and walks back to its plinth.
     DropCarry(A:agent):void =
         if (C := Carrying[A]):
@@ -2520,7 +2533,8 @@ monster_lab_game := class(creative_device):
         else if (Slot = 2) then UseSpeed(P)
         else if (Slot = 3) then OpenLabStore(P, 3)
         else if (Slot = 4):
-            if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
+            if (Carrying[P]) then Notify(P, "Can't go HOME while carrying a monster - run it there!")
+            else if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
                 X := Sp.GetTransform()
                 if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
                     Notify(P, "Back home!")
@@ -2773,8 +2787,8 @@ monster_lab_game := class(creative_device):
 
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
-            Jars := for (Slot : Lab.Slots):
-                if (J := Slot.Roll?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
+            Jars := for (S -> Slot : Lab.Slots):
+                if (J := (if (R := Slot.Roll?) then option{R} else CarriedFrom(L, S))?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1
