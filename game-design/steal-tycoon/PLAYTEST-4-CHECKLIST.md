@@ -31,6 +31,10 @@ The game is on the fast TEST schedule:
 - [ ] Heist alarm: when someone carries a monster out of your lab, a siren goes off there and the sign flashes THIEF! (needs a 2nd player or a friend).
 - [ ] Daily streak: on your first join of the day, a "Day N login streak!" notice and cash on your collect pad. Joining again the same day gives nothing.
 
+- [ ] Daily quests: Settings/Stats page shows "Daily quests: Buy x/10  Steal x/2  Collect x/5"; finishing one pays cash, all 3 give x2 money.
+- [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend stepping on one gets slowed, popped up and drops the monster.
+- [ ] Codes: kiosk in the hub past the Luck Lab. Turn the 4 dials to 1 0 0 0, press ENTER: +$25k, once only.
+
 ## Still waiting on you
 - Walking monsters "lose colours" / some "lie down" on the belt: which monster, and a screenshot.
 - Combat: one hit only (no charged R2), knockback + stun like STB (PLAYTEST-1 #2, #5).

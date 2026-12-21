@@ -58,6 +58,10 @@ lab_save := class<final><persistable>:
     SpinsTaken:int = 0      # free spins taken (decides the 2nd-spin wait)
     LoginDay:int = 0        # UTC day number of the last join (daily streak)
     Streak:int = 0          # days in a row joined
+    QuestDay:int = 0        # UTC day the quest progress belongs to
+    QuestProg:[]int = array{}   # progress per daily quest (QuestGoals order)
+    Traps:int = 0           # traps set at the lab door
+    Redeemed:[]int = array{}    # codes already used
     QueuedWaves:[]int = array{}   # bought mutation waves still waiting in a server queue (they follow you to the next server)
 
 var Saves:weak_map(player, lab_save) = map{}
@@ -137,6 +141,8 @@ lab := class:
     var LockLeft:int = 0
     var LockGen:int = 0             # bumped to cancel a running lock (owner left)
     var Thieves:int = 0             # monsters being carried out right now (heist alarm)
+    var Traps:[]creative_prop = array{}   # armed traps inside the door
+    var TrapAt:[]int = array{}            # spot index (0..TrapMax-1) of each trap
 
 belt_item := class:
     Index:int
@@ -167,6 +173,12 @@ lab_handler := class:
     OnHome(A:agent):void = Game.HomeEntered(A, Lab)
     OnCollect(A:agent):void = Game.CollectEntered(A, Lab)
     OnLock(A:agent):void = Game.LockPressed(A, Lab)
+    OnTrap(A:agent):void = Game.TrapPressed(A, Lab)
+
+code_handler := class:
+    Game:monster_lab_game
+    Dial:int
+    OnPress(A:agent):void = Game.CodeDial(A, Dial)
 
 belt_handler := class:
     Game:monster_lab_game
@@ -409,6 +421,29 @@ monster_lab_game := class(creative_device):
     var PagesDone:[player]int = map{}        # completed book pages: +10% money each
     var JoinedAt:[player]float = map{}       # session clock for the stats page
     var LoginDays:[player]int = map{}
+    # Daily quests (2026-12-21): buy N belt monsters, steal N, collect your pad N times. Reset each UTC day.
+    @editable QuestGoals:[]int = array{10, 2, 5}
+    @editable QuestCash:float = 5000.0        # per quest, plus QuestMinutes of current income
+    @editable QuestMinutes:float = 3.0
+    @editable QuestBonusBoost:float = 600.0   # all 3 done: seconds of x2 money
+    var QuestDay:[player]int = map{}
+    var QuestProg:[player][]int = map{}
+    # Lab traps (2026-12-21): the owner buys up to TrapMax at the lab's TRAP button; they sit just inside the door.
+    # A thief who steps on one is stunned (TrapStun) and drops what they carry; the trap is used up.
+    @editable TrapButtons:[]button_device = array{}   # one per lab, ML2_L#_TrapBtn
+    @editable TrapProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Trap
+    @editable TrapStun:movement_modulator_device = movement_modulator_device{}   # ML2_TrapStun
+    @editable TrapCost:float = 25000.0
+    @editable TrapMax:int = 3
+    @editable TrapInset:float = 260.0   # cm inside the door
+    # Code keypad (2026-12-21): 4 dials (each press turns its digit 0-9) + ENTER on the hub code kiosk. Each code once per player.
+    @editable CodeDials:[]button_device = array{}   # ML2_CodeDial0-3
+    @editable CodeEnter:button_device = button_device{}   # ML2_CodeEnter
+    @editable CodeSign:?billboard_device = false   # ML2_CodeSign on the kiosk screen
+    @editable Codes:[]int = array{1000}
+    @editable CodeCash:[]float = array{25000.0}   # same order as Codes
+    var CodeDigits:[player][]int = map{}
+    var Redeemed:[player][]int = map{}
     var Streaks:[player]int = map{}
     @editable StreakCash:float = 2000.0      # daily streak base reward, x day (capped at day 7), plus StreakMinutes of current income
     @editable StreakMinutes:float = 5.0
@@ -585,6 +620,15 @@ monster_lab_game := class(creative_device):
             B.SetInteractionText(MakeMsg("Lock door"))
             B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
         Print("ML lock: {LockPads.Length} pads, {LockButtons.Length} buttons, {Doors.Length} doors")
+        for (L -> B : TrapButtons):
+            B.SetInteractionText(MakeMsg("Set a trap  ${Short(TrapCost)}"))
+            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnTrap)
+        for (K -> B : CodeDials):
+            B.SetInteractionText(MakeMsg("Turn digit {K + 1}"))
+            B.InteractedWithEvent.Subscribe(code_handler{Game := Self, Dial := K}.OnPress)
+        CodeEnter.SetInteractionText(MakeMsg("Enter code"))
+        if (Cs := CodeSign?) then Cs.SetText(MakeMsg("CODES\nturn the 4 dials, then ENTER"))
+        CodeEnter.InteractedWithEvent.Subscribe(CodeEntered)
         for (Sign : LockSigns) do Sign.SetText(MakeMsg("EMPTY LAB"))
         for (K -> B : TierButtons, Price := TierPrices[K]):
             B.SetInteractionText(MakeMsg("Buy weapon tier {K + 2}  ${Short(Price)}"))
@@ -642,6 +686,7 @@ monster_lab_game := class(creative_device):
         spawn{ EventLoop() }
         spawn{ SaveLoop() }
         spawn{ SignLoop() }
+        spawn{ TrapLoop() }
         IncomeLoop()
 
     # ---------- players ----------
@@ -675,6 +720,9 @@ monster_lab_game := class(creative_device):
                 RefreshShelfTag(Free, S)
             if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
             DailyStreak(P, Free, Save)
+            if (set QuestDay[P] = Save.QuestDay, set QuestProg[P] = Save.QuestProg, set Redeemed[P] = Save.Redeemed) {}
+            QuestReset(P)
+            for (K := 1..Min(Save.Traps, TrapMax)) do ArmTrap(Free)
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
@@ -690,6 +738,7 @@ monster_lab_game := class(creative_device):
         if (L := LabOf[P], Lab := Labs[L]):
             for (K -> C : Carrying, C.FromLab = L) do CancelCarry(K, C)   # else the next owner's monster gets overwritten, and the thief dupes it
             UnlockLab(L)
+            ClearTraps(L)
             set Lab.Owner = false
             set Lab.Pending = 0.0
             RestoreLook(L)
@@ -1019,7 +1068,7 @@ monster_lab_game := class(creative_device):
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
         Got := if (F := BookFound[P]) then F.Length else 0
         All := MonsterNames.Length * Mutations.Length
-        set W.StatsText = MakeMsg("Playtime {Mins} min    Rebirths {R}\nCash ${Short(C)}    Money/s ${Short(Rate)}\nLuck {Lk}    Steals {St}    Book {Got}/{All}\nBest monster: {Bst}")
+        set W.StatsText = MakeMsg("Playtime {Mins} min    Rebirths {R}\nCash ${Short(C)}    Money/s ${Short(Rate)}\nLuck {Lk}    Steals {St}    Book {Got}/{All}\nBest monster: {Bst}\n{QuestLine(P)}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
         var Open:logic = true
@@ -2232,6 +2281,7 @@ monster_lab_game := class(creative_device):
                 PlaceJar(L, S, Item.Roll, From, -1)
                 Cry(Item.Roll, From)
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
+                QuestStep(P, 0)
                 Milestone(P, Item.Roll.Rarity)
                 SavePlayer(P)
             # Full shelves: the new monster replaces your weakest, which sells back for half its price (solo progression).
@@ -2510,6 +2560,7 @@ monster_lab_game := class(creative_device):
                     Cry(C.Roll, From)
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!")
                 if (set Steals[P] = (if (N := Steals[P]) then N + 1 else 1)) {}
+                QuestStep(P, 1)
                 SavePlayer(P)
             else:
                 Notify(P, "Your shelves are full")
@@ -2543,6 +2594,7 @@ monster_lab_game := class(creative_device):
             if (set Cash[P] = C + Got) {}
             set Lab.Pending = 0.0
             Notify(P, "+${Short(Got)}")
+            QuestStep(P, 2)
             SavePlayer(P)
 
     # ---------- lock ----------
@@ -3035,6 +3087,8 @@ monster_lab_game := class(creative_device):
                 PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P),
                 Pending := Lab.Pending, SpinLeft := (if (W := SpinWait[P]) then W else 0.0), SpinsTaken := Bank(FreeSpinsTaken, P),
                 LoginDay := Bank(LoginDays, P), Streak := Bank(Streaks, P),
+                QuestDay := Bank(QuestDay, P), QuestProg := (if (Q := QuestProg[P]) then Q else array{}), Traps := Lab.Traps.Length,
+                Redeemed := (if (Rd := Redeemed[P]) then Rd else array{}),
                 QueuedWaves := (for (Q : WaveQueue, Q.Who = P) do Q.M)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
@@ -3073,6 +3127,118 @@ monster_lab_game := class(creative_device):
     StreakNote(P:player, Streak:int, Pay:float)<suspends>:void =
         Sleep(4.0)   # after the offline-earnings notice
         Notify(P, "Day {Streak} login streak! +${Short(Pay)} on your collect pad. Come back tomorrow for more")
+
+    # ---------- daily quests ----------
+    QuestNames:[]string = array{"Buy", "Steal", "Collect"}
+    DayNow():int = if (D := Floor[GetSecondsSinceEpoch() / 86400.0]) then D else 0
+
+    QuestReset(P:player):void =
+        D := DayNow()
+        if (not (QuestDay[P] = D), set QuestDay[P] = D, set QuestProg[P] = for (G : QuestGoals) do 0) {}
+        if (Q := QuestProg[P], Q.Length <> QuestGoals.Length, set QuestProg[P] = for (G : QuestGoals) do 0) {}
+
+    QuestStep(P:player, Q:int):void =
+        QuestReset(P)
+        if (Prog := QuestProg[P], N := Prog[Q], Goal := QuestGoals[Q], N < Goal):
+            New := for (I -> V : Prog) do (if (I = Q) then N + 1 else V)
+            if (set QuestProg[P] = New) {}
+            if (N + 1 = Goal):
+                Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
+                Pay := QuestCash + Rate * 60.0 * QuestMinutes
+                if (C := Cash[P], set Cash[P] = C + Pay) {}
+                Name := if (X := QuestNames[Q]) then X else "Quest"
+                AllDone := if (for (I -> V : New, G := QuestGoals[I], V < G) do I = array{}) then true else false
+                spawn{ QuestNote(P, "DAILY QUEST DONE: {Name} {Goal}! +${Short(Pay)}", AllDone) }
+
+    QuestNote(P:player, Text:string, AllDone:logic)<suspends>:void =
+        Sleep(2.2)   # after the Bought / Stolen / + notice
+        Notify(P, Text)
+        if (AllDone?):
+            Sleep(2.2)
+            AddBoost(P, QuestBonusBoost, "all daily quests done")
+
+    QuestLine(P:player):string =
+        Prog := if (Q := QuestProg[P]) then Q else array{}
+        Parts := for (I -> G : QuestGoals, Name := QuestNames[I]) do "{Name} {if (V := Prog[I]) then Min(V, G) else 0}/{G}"
+        var Out:string = "Daily quests:"
+        for (T : Parts) do set Out += "   {T}"
+        Out
+
+    # ---------- lab traps ----------
+    TrapPressed(A:agent, L:int):void =
+        if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L]):
+            if (Lab.Traps.Length >= TrapMax) then Notify(P, "All {TrapMax} traps are set")
+            else if (C := Cash[P], C >= TrapCost, set Cash[P] = C - TrapCost):
+                ArmTrap(L)
+                Notify(P, "Trap set inside your door ({Lab.Traps.Length}/{TrapMax}). Thieves get stunned and drop what they carry")
+                SavePlayer(P)
+            else Notify(P, "A trap costs ${Short(TrapCost)}")
+        else if (P := player[A]) then Notify(P, "Only this lab's owner can set traps here")
+
+    ArmTrap(L:int):void =
+        if (Lab := Labs[L]):
+            Free := for (K := 0..TrapMax - 1, not Lab.TrapAt.Find[K]) do K
+            if (K := Free[0]):
+                Spot := DoorPoint(L, -TrapInset) + vector3{X := (K * 1.0 - 1.0) * 170.0, Y := 0.0, Z := -5.0}   # lab floor = door base + 30
+                Result := SpawnProp(TrapProp, transform{Translation := Spot, Rotation := IdentityRotation(), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}})
+                if (Pr := Result(0)?):
+                    set Lab.Traps += array{Pr}
+                    set Lab.TrapAt += array{K}
+
+    ClearTraps(L:int):void =
+        if (Lab := Labs[L]):
+            for (T : Lab.Traps) do T.Dispose()
+            set Lab.Traps = array{}
+            set Lab.TrapAt = array{}
+
+    TrapLoop()<suspends>:void =
+        loop:
+            Sleep(0.15)
+            for (L -> Lab : Labs, Owner := Lab.Owner?, Lab.Traps.Length > 0):
+                for (P : GetPlayspace().GetPlayers(), P <> Owner, FC := P.GetFortCharacter[], FC.IsActive[]):
+                    Pos := FC.GetTransform().Translation
+                    Hit := for (I -> T : Lab.Traps, T.IsValid[], TP := T.GetTransform().Translation,
+                                Abs(Pos.X - TP.X) < 110.0, Abs(Pos.Y - TP.Y) < 110.0, Abs(Pos.Z - TP.Z) < 220.0) do I
+                    if (I := Hit[0]) then SpringTrap(L, I, P, Owner)
+
+    SpringTrap(L:int, I:int, P:player, Owner:player):void =
+        if (Lab := Labs[L], T := Lab.Traps[I], Rest := Lab.Traps.RemoveElement[I], RestAt := Lab.TrapAt.RemoveElement[I]):
+            T.Dispose()
+            set Lab.Traps = Rest
+            set Lab.TrapAt = RestAt
+            TrapStun.Activate(P)
+            Had := if (Carrying[P]) then true else false
+            DropCarry(P)
+            Notify(P, if (Had?) then "TRAPPED! You dropped the monster" else "TRAPPED!")
+            Notify(Owner, "Your trap caught a thief!")
+            SavePlayer(Owner)
+
+    # ---------- code keypad ----------
+    CodeDial(A:agent, D:int):void =
+        if (P := player[A]):
+            Cur := if (X := CodeDigits[P], X.Length = 4) then X else array{0, 0, 0, 0}
+            New := for (I -> V : Cur) do (if (I = D, M := Mod[V + 1, 10]) then M else V)
+            if (set CodeDigits[P] = New) {}
+            Notify(P, "CODE  {CodeText(New)}   then ENTER")
+
+    CodeText(Ds:[]int):string = if (A := Ds[0], B := Ds[1], C := Ds[2], D := Ds[3]) then "{A} {B} {C} {D}" else "0 0 0 0"
+    CodeNum(Ds:[]int):int = if (A := Ds[0], B := Ds[1], C := Ds[2], D := Ds[3]) then A * 1000 + B * 100 + C * 10 + D else 0
+
+    CodeEntered(A:agent):void =
+        if (P := player[A]):
+            N := CodeNum(if (X := CodeDigits[P]) then X else array{})
+            if (set CodeDigits[P] = array{0, 0, 0, 0}) {}
+            Done := if (R := Redeemed[P]) then R else array{}
+            Hits := for (I -> C : Codes, C = N) do I
+            if (I := Hits[0]):
+                if (Done.Find[N]) then Notify(P, "You already used code {CodeText(Digits(N))}")
+                else if (Pay := CodeCash[I], C := Cash[P], set Cash[P] = C + Pay, set Redeemed[P] = Done + array{N}):
+                    Notify(P, "CODE {CodeText(Digits(N))}: +${Short(Pay)}!")
+                    SavePlayer(P)
+            else Notify(P, "Wrong code {CodeText(Digits(N))}")
+
+    Digits(N:int):[]int =
+        if (A := Quotient[N, 1000], B := Mod[Quotient[N, 100], 10], C := Mod[Quotient[N, 10], 10], D := Mod[N, 10]) then array{A, B, C, D} else array{0, 0, 0, 0}
 
     SaveLoop()<suspends>:void =
         loop:

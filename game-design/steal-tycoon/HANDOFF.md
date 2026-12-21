@@ -49,6 +49,14 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   lab.Thieves keeps SignLoop off the sign meanwhile. uefn/build_alarm.py.
 - Daily login streak: DailyStreak() on join. First join of a UTC day pays StreakCash(2000) x day (max 7) + StreakMinutes(5) of
   income onto the collect pad; a missed day resets to 1. Saved as lab_save.LoginDay/Streak.
+- Daily quests: buy 10 belt monsters / steal 2 / collect your pad 5 times (QuestGoals). Each pays QuestCash 5000 + 3 min of
+  income; all 3 = +10 min x2 money. Reset per UTC day, saved (QuestDay/QuestProg). Progress line on the Stats page.
+- Lab traps: ML2_L#_TrapBtn inside each door ($25k, TrapMax 3). PB_Trap (blender/trap_mesh.py) spawns 260 cm inside the door
+  (3 spots, 170 cm apart, z = lab floor = door base + 30). A non-owner stepping on one: ML2_TrapStun (speed 0.5, 3 s, upward pop
+  900) + DropCarry; trap used up. Traps saved per player and re-armed on join, cleared when the owner leaves.
+- Code keypad: the old small kiosk (ML2_StandShopHub, x2 scale, yaw 0) at (5100,-1250) in the hub; ML2_CodeDial0-3 turn a digit,
+  ML2_CodeEnter checks it. Codes/CodeCash editable (default code 1000 = $25k), once per player (lab_save.Redeemed).
+- All built by uefn/build_traps_codes.py (idempotent). Untested in game.
 
 ## Texture glitch pass 2026-12-21 (untested in game)
 - Border wall: engine cubes stretched one texture over 10 m x 3.5 m faces and 15.7 m pillars. Now real-size meshes from
