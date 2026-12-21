@@ -69,3 +69,9 @@ The game is on the fast TEST schedule:
 - [ ] Lab Store, Luck shop and Lucky Wheel: walk up, the prompt appears, it opens.
 - [ ] Trap button beside your door and the 5 keypad buttons face you.
 - [ ] Far end of the belt: it reaches the wall and monsters disappear behind the curtain.
+- [ ] You start on your lab's lane facing the belt and the MONSTER LAB sign (also after HOME and after an elimination).
+- [ ] Belt is deep teal, not white; monsters on it are easy to read. Grass calmer.
+- [ ] Walls are dark violet with the lab skyline behind them; nothing floats or pokes through.
+- [ ] Inside the lab: warm light at the stands, not green.
+- [ ] During an event: no thick haze (the second fog layer, 0.03, is now 0).
+- [ ] PC/controller: does Fire open the picked bar slot with empty hands? Mobile gets its own buttons (Epic's docs).

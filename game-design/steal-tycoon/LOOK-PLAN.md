@@ -41,4 +41,10 @@ needs a colour change (below). The test picture wasn't kept.
 ## Before starting
 - Pull frames from 2-3 top Fortnite tycoon islands (pictures, not transcripts) and measure them the same way, so the
   targets come from games players already pick.
-- Nothing above is applied yet. It needs zaiyh's OK, since it changes the approved look.
+- BUILT 2026-12-21 evening (zaiyh: "do what you can before I test"); every script has MODE='old' or a one-line undo:
+  2 skyline_walls.py (violet walls + 14 ML2_Sky_* pieces outside them, blender/skyline_mesh.py), 3+4 belt_grass_colours.py (belt gloss
+  0.1 mirrored the sky and went white: Rough 0.6 on all 7 belt materials), 5 title_sign_spawns.py (blender/title_sign_mesh.py; lab
+  spawns moved from 90 cm in front of their wall to the lane, facing belt + sign), 6 lab_warm_light.py (stand rings warm; the loud
+  floor emblem was only the 4 hidden theme kits overlapping in the editor). Pictures: refs/look_before_after_2026-12-21.jpg,
+  refs/lab_interior_warm_2026-12-21.jpg. Editor pictures only: the light in a session differs.
+- Not built: 1 (sky, he rejected it), 7 effects, 8 screens.

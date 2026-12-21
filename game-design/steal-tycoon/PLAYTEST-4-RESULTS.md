@@ -57,3 +57,4 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
   framed doorway in the wall. Old block MLM_BeltEndCap parked under the map. blender/belt_end_mesh.py, uefn/belt_to_wall.py,
   picture refs/belt_end_2026-12-21.jpg. Validation 3122/0, on disk. Monsters move about 7 % faster (still 30 s end to end).
 - Row 12 (3:59) re-listened: "push these all the way back" = the labs, which zaiyh says already touch the wall. Nothing left.
+- Row 1 fog: the earlier cut missed Secondary Fog Density (0.03 on all 6 ML2_EventSky*); set to 0. Look plan 2-6 built, see LOOK-PLAN.md.

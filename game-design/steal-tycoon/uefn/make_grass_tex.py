@@ -16,9 +16,9 @@ def tile_noise(cells, amp):
     return (a - 0.5) * amp
 
 m = tile_noise(6, 1.0) + tile_noise(16, 0.6) + tile_noise(48, 0.35)
-base = np.array([86, 168, 62], np.float32)     # bright cartoon grass
-dark = np.array([52, 122, 44], np.float32)
-light = np.array([128, 196, 80], np.float32)
+base = np.array([72, 126, 78], np.float32)     # calmer, cooler (2026-12-21): monsters must be the loudest thing
+dark = np.array([46, 92, 62], np.float32)
+light = np.array([104, 156, 98], np.float32)
 t = np.clip(m * 0.9 + 0.5, 0, 1)[..., None]
 img = np.where(t < 0.5, dark + (base - dark) * (t * 2), base + (light - base) * ((t - 0.5) * 2))
 im = Image.fromarray(img.clip(0, 255).astype(np.uint8))

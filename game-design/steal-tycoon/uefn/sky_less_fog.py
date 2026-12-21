@@ -18,7 +18,7 @@ async def main():
         except Exception: continue
         if l.startswith('ML2_EventSky'):
             d={'0':0.035,'1':0.05,'2':0.05,'3':0.02,'4':0.06,'5':0.045}[l[-1]]
-            P(l, await setopts(a, {'Fog Density': f'{round(d*0.25,4)}', 'Fog Max Opacity':'0.3'}))
+            P(l, await setopts(a, {'Fog Density': f'{round(d*0.25,4)}', 'Fog Max Opacity':'0.3', 'Secondary Fog Density':'0.0'}))   # the second layer (0.03) was missed until 2026-12-21 evening
         elif l=='ML2_BaseSky':
             P(l, await setopts(a, {'Enable Sun Flare':'False','Override Fog':'True','Fog Density':'0.004','Fog Max Opacity':'0.12','Secondary Fog Density':'0.0'}))
 await main()
