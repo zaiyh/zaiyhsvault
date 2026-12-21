@@ -2,7 +2,7 @@
 # Warm low sun + cool sky light (warm key / cool shadows), a rich gradient sky, light warm fog for depth (kept under the
 # 2026-12-21 "washed white" limit: max opacity <= 0.2). MODE='old' puts back the values this replaced.
 import json
-MODE = 'new'
+MODE = 'old'   # 2026-12-21 playtest: whole view washed yellow, monsters unreadable -> reverted
 NEW = {'Day Night Cycle Mode': 'FIXED TIME', 'Day Night Cycle Time': '17.25',
        'Sunlight Intensity': '7.5', 'Sunlight Color': '(R=1.0,G=0.80,B=0.58,A=1.0)',
        'Skylight Intensity': '1.0', 'Skylight Color': '(R=0.72,G=0.84,B=1.0,A=1.0)',
@@ -14,7 +14,7 @@ NEW = {'Day Night Cycle Mode': 'FIXED TIME', 'Day Night Cycle Time': '17.25',
        'Fog Density': '0.012', 'Fog Max Opacity': '0.2', 'Fog Height Falloff': '0.35',
        'Fog Color': '(R=0.42,G=0.40,B=0.62,A=1.0)',
        'Fog Directional Inscattering Color': '(R=1.0,G=0.62,B=0.32,A=1.0)'}
-OLD = {'Day Night Cycle Mode': 'DEFAULT', 'Day Night Cycle Time': '15.5',
+OLD = {'Day Night Cycle Time': '15.5', 'Day Night Cycle Mode': 'DEFAULT',   # time first: it greys out under DEFAULT
        'Sunlight Intensity': '6.5', 'Sunlight Color': '(R=1.0,G=1.0,B=1.0,A=0.0)',
        'Skylight Intensity': '0.8', 'Skylight Color': '(R=1.0,G=1.0,B=1.0,A=1.0)',
        'Override Sky': 'False', 'Sky Gradient Blend': '0.0',
@@ -34,7 +34,8 @@ async def setopts(a, want):
     for k, v in want.items():
         nm, vals, cur = meta[k]
         val = vals.get(str(v).lower(), v)
-        r = await call_tool('CreativeDeviceTools.CreativeDeviceSubsystem.SetClassicDeviceOption', devicePath={'refPath': a.get_path_name()}, optionName=nm, value=val)
+        try: r = await call_tool('CreativeDeviceTools.CreativeDeviceSubsystem.SetClassicDeviceOption', devicePath={'refPath': a.get_path_name()}, optionName=nm, value=val)
+        except Exception as e: r = 'error (inactive?) ' + str(e)[:60]   # e.g. the time is greyed out under DEFAULT mode
         out.append((k, 'ERR ' + str(r)[:80]) if isinstance(r, str) and 'rror' in r else None)
     return [o for o in out if o]
 for a in S.get_all_level_actors():

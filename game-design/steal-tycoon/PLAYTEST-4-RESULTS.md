@@ -1,0 +1,22 @@
+# Playtest 4 results (zaiyh's video 2026-12-21 14:35, 5 min, with voice)
+
+Source: `C:\Users\isaia\Videos\2026-12-21 14-35-50.mp4`, transcribed on this PC (faster-whisper). The times are in
+the video. A Toxic Storm event was running for most of it (fast test schedule).
+
+| # | Time | What zaiyh said / showed | Status |
+|---|---|---|---|
+| 1 | 0:01-0:07 | "The way it looks, it's not good at all; I can't really tell the models." The whole view is washed in a pale yellow haze. | Golden-hour sky REVERTED to the old one (uefn/sky_golden_hour.py MODE old). Event fog still to check. |
+| 2 | 0:33-0:45, 5:00 | Clicking the Weapon hotbar item opens the weapon upgrade screen; it shouldn't. Later: remove this weapon from the game, "we're gonna make weapons". | To do: remove the weapon + Weapon item. |
+| 3 | 0:54-1:00 | "Why is this right here? I told you to place them using a real engine, not code." (decor placed by script, e.g. planters outside the lab front) | To do: remove the script-placed props zaiyh doesn't want. |
+| 4 | 1:22, 3:08-3:14 | Can't use the Lucky Wheel; the spin isn't near the wheel. "Everything that has an interact should be right in front of it." | To do: every button in front of its model. |
+| 5 | 1:27-1:56 | Wanted them pushed all the way back, never done. Likes the ones without the podiums behind. | Unclear which: check frames. |
+| 6 | 2:12-2:18 | "Stupid stuff over here." The lab stays that size, back here. Likes those windows: make the whole building windows like that. | Needs a check: which windows. |
+| 7 | 2:30-3:03 | BIGGEST ISSUE: these models look bad and sit in the worst spot. Put the wave gate right here; the thing that puts out the luck (star) monsters goes right here, feeding the conveyor belt. | To do: move the star gate / wave gate where he pointed. |
+| 8 | 3:18 | Can't open the shop. | To do |
+| 9 | 3:28 | The Rebirth Shop goes inside everybody's lab. | To do |
+| 10 | 3:34 | Doesn't like how this looks (again). | Check the frame |
+| 11 | 3:46 | Waves: "we'll figure that out later". | Later |
+| 12 | 3:59 | Push the stores all the way back; get rid of the extra store. | To do |
+| 13 | 4:04-4:16 | "You made the lab the way I wanted, you just never deleted the old lab." Delete the old lab, move its assets over, and make sure it sits on the ground. | To do: find the old pill-window shell seen in game (not in the editor's mesh list). |
+| 14 | 4:20-4:48 | The wheel right in front of a lab is "kind of stupid". Put it by the conveyor belt, extend the conveyor, and give it better detail. | To do |
+| 15 | 4:56 | Remove the old Fortnite HUD at the bottom right. | To do |
