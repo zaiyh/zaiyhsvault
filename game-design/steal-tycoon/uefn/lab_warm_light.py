@@ -10,7 +10,7 @@ ML.update_material_instance(l); EAL.save_loaded_asset(l)
 s = X.load_asset(f'{D}/SM_SpecimenPlinth'); mats = s.static_materials
 for k, q in enumerate(mats):
     if str(q.material_slot_name).startswith('Glow'): q.material_interface = w if MODE == 'new' else X.load_asset(f'{D}/MI_Lab_Glow'); mats[k] = q
-s.static_materials = mats; EAL.save_loaded_asset(s); P([(str(q.material_slot_name), q.material_interface.get_name()) for q in mats])
+s.modify(); s.static_materials = mats; EAL.save_loaded_asset(s, False); P([(str(q.material_slot_name), q.material_interface.get_name()) for q in mats])
 P([(str(q.parameter_info.name), str(q.parameter_value)[-70:]) for q in w.vector_parameter_values], [(str(q.parameter_info.name), round(q.parameter_value, 2)) for q in w.scalar_parameter_values][:2])
 for a in X.get_editor_subsystem(X.EditorActorSubsystem).get_all_level_actors():     # the viewport keeps the old material until the component refreshes
     try: L = a.get_actor_label()

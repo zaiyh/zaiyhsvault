@@ -17,7 +17,7 @@ t.automated = True; t.save = True; t.replace_existing = True; t.options = ui; at
 s = X.load_asset(f'{D}/SM_TitleSign'); mats = s.static_materials
 MAP = {'Green': 'MI_Sign_Green', 'Pink': 'MI_Sign_Pink', 'Trim': 'MI_Lab_Trim', 'Glow': 'MI_Lab_Glow'}
 for k, q in enumerate(mats): q.material_interface = X.load_asset(f"{D}/{MAP[str(q.material_slot_name).split('_')[0]]}"); mats[k] = q
-s.static_materials = mats; EAL.save_loaded_asset(s)
+s.modify(); s.static_materials = mats; EAL.save_loaded_asset(s, False)
 A = {}
 for a in S.get_all_level_actors():
     try: A[a.get_actor_label()] = a

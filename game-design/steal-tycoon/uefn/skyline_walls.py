@@ -17,7 +17,7 @@ for c in (920, 925, 1014, 1038, 1133):
     s = X.load_asset(f'{D}/SM_BorderWall_{c}'); mats = s.static_materials
     for k, q in enumerate(mats):
         if str(q.material_slot_name).startswith('Shell'): q.material_interface = WALL if MODE == 'new' else X.load_asset(f'{D}/MI_Lab_Shell'); mats[k] = q
-    s.static_materials = mats; EAL.save_loaded_asset(s)
+    s.modify(); s.static_materials = mats; EAL.save_loaded_asset(s, False)
 for a in S.get_all_level_actors():
     try: l = a.get_actor_label()
     except Exception: continue
@@ -32,7 +32,7 @@ if MODE == 'new':
         t.automated = True; t.save = True; t.replace_existing = True; t.options = ui; at.import_asset_tasks([t])
         s = X.load_asset(f'{D}/SM_Skyline{n}'); mats = s.static_materials
         for k, q in enumerate(mats): q.material_interface = MAT[str(q.material_slot_name).split('_')[0]]; mats[k] = q
-        s.static_materials = mats; EAL.save_loaded_asset(s); mesh[n] = s
+        s.modify(); s.static_materials = mats; EAL.save_loaded_asset(s, False); mesh[n] = s
     # (piece, x, y, yaw), 10-14 m outside the wall. Blender -Y arrives as UE +Y, so +180 turns the lit fronts to the map
     P_ = [('A', 1700, 5400, 0), ('C', 5500, 5500, 0), ('B', 9300, 5400, 0), ('A', 13000, 5500, 0),
           ('B', 1700, -5400, 180), ('A', 5500, -5500, 180), ('C', 9300, -5400, 180), ('B', 13000, -5500, 180),

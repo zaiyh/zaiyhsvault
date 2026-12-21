@@ -16,7 +16,7 @@ s = X.load_asset(R + '/Map/SM_ConveyorSeg'); mats = s.static_materials
 for k, q in enumerate(mats):
     if q.material_interface and q.material_interface.get_name() in ('MI_Lab_Slime', 'MI_Belt_Normal'):
         q.material_interface = m if MODE == 'new' else X.load_asset(R + '/Map/MI_Lab_Slime'); mats[k] = q
-s.static_materials = mats; EAL.save_loaded_asset(s)
+s.modify(); s.static_materials = mats; EAL.save_loaded_asset(s, False)
 t = X.AssetImportTask(); t.filename = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/uefn/tex/T_GrassGround.png'
 t.destination_path = R + '/Materials'; t.destination_name = 'T_GrassGround'; t.automated = True; t.replace_existing = True; t.save = True
 X.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
