@@ -254,6 +254,14 @@ monster_lab_game := class(creative_device):
     @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
     @editable MonsterAssets:[]creative_prop_asset = array{}   # PB_Mon_<Name>, same order as MonsterNames
     @editable WalkAssets:[]creative_prop_asset = array{}      # PB_Mon_<Name>_Walk, same order
+    # Variant skins are baked into prefabs (Props/Monsters/Variants): creative_prop.SetMaterial only reaches static meshes,
+    # and the monsters are skeletal. Index = Species * 12 + Mutation - 1, mutation order as MutationMaterial.
+    @editable VariantAssets:[]creative_prop_asset = array{}      # PB_Mon_<Name>_<Mutation>
+    @editable VariantWalkAssets:[]creative_prop_asset = array{}  # PB_Mon_<Name>_Walk_<Mutation>
+    MonAsset(Roll:jar_roll, Walk:logic)<transacts><decides>:creative_prop_asset =
+        Sp := SpeciesOf(Roll)
+        if (Roll.Mutation > 0, V := (if (Walk?) then VariantWalkAssets else VariantAssets)[Sp * 12 + Roll.Mutation - 1]) then V
+        else (if (Walk?) then WalkAssets else MonsterAssets)[Sp]
     # Trait effects (zaiyh 2026-12-20): PB_Trait_<Name> = a particle-only prop (crown, sparkles, bubbles, ghost wisps,
     # sparks, flames, stars, Giant puff, Demon red aura + eyes), same order as Traits; index 0 (no trait) unused.
     @editable TraitFx:[]creative_prop_asset = array{}
@@ -468,26 +476,33 @@ monster_lab_game := class(creative_device):
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
 
     SpawnMon(Roll:jar_roll, Pos:vector3, Rot:rotation)<transacts>:?creative_prop =
-        if (Asset := MonsterAssets[SpeciesOf(Roll)]):
+        if (Asset := MonAsset[Roll, false]):
             Sz := (if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0) * (if (Roll.Trait = 8) then 1.6 else 1.0)   # 8 = Giant
             Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
-            if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             Result(0)
         else false   # MonsterAssets not wired
 
     # A creative_prop plays one anim, so walking = swap to the PB_Mon_<Name>_Walk prop at the same spot, and back.
     SwapShelfMon(Idx:int, Roll:jar_roll, Walk:logic):void =
-        if (M := ShelfMon[Idx]?, Asset := (if (Walk?) then WalkAssets else MonsterAssets)[SpeciesOf(Roll)]):
+        if (M := ShelfMon[Idx]?, Asset := MonAsset[Roll, Walk]):
             X := M.GetTransform()
             M.Dispose()
             Result := SpawnProp(Asset, X)
-            if (Prop := Result(0)?, Mat := MutationMaterial(Roll.Mutation)?) then Prop.SetMaterial(Mat)
             if (set ShelfMon[Idx] = Result(0)) {}
             AddFx(Roll, Result(0))
 
     # The trait effect rides along with its monster and goes away when the monster prop does (swap, sold, stolen).
     AddFx(Roll:jar_roll, Mon:?creative_prop):void =
-        if (M := Mon?, Roll.Trait > 0, Roll.Trait <> 8, Asset := TraitFx[Roll.Trait]):   # 8 = Giant: its look is the 1.6x size
+        if (Roll.Trait > 0, Roll.Trait <> 8) then SpawnFx(Roll, Mon, Roll.Trait)   # 8 = Giant: its look is the 1.6x size
+        # Variant particles reuse the closest trait effect (skin is the prefab); skipped when the trait already shows it.
+        MutFx := if (T := MutationFxTrait[Roll.Mutation]) then T else 0
+        if (MutFx > 0, MutFx <> Roll.Trait) then SpawnFx(Roll, Mon, MutFx)
+
+    # Mutation -> trait effect: Radiant/Prism/Crystal sparkles, Toxic bubbles, Molten embers, Ghost haunt, Cosmic stars, Glitch sparks.
+    MutationFxTrait:[]int = array{0, 2, 3, 0, 6, 0, 4, 7, 5, 2, 0, 2, 0}
+
+    SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
+        if (M := Mon?, Asset := TraitFx[Trait]):
             X := M.GetTransform()
             K := (if (H := MonsterHeights[SpeciesOf(Roll)]) then H else 120.0) / 120.0
             Result := SpawnProp(Asset, transform{Translation := X.Translation, Rotation := X.Rotation, Scale := X.Scale * K})
@@ -1730,6 +1745,10 @@ monster_lab_game := class(creative_device):
         for (J := 1..LookCount - 1, Pr := LookKits[L * (LookCount - 1) + J - 1]):
             if (J = K) then Pr.Show() else Pr.Hide()
 
+    RestoreLook(L:int):void =
+        K := if (Lab := Labs[L], P := Lab.Owner?, Lk := LookOf[P], OwnsLook(P, Lk)?) then Lk else 0
+        ShowLook(L, K)
+
     UseLook(P:player, K:int):void =
         if (OwnsLook(P, K)?, L := LabOf[P], set LookOf[P] = K):
             ShowLook(L, K)
@@ -1801,12 +1820,15 @@ monster_lab_game := class(creative_device):
                     Sky.FadeIn()
                 set EventNow = Next
                 set EventLeft = EventSeconds
+                EvLook := if (Next = 0) then 2 else if (Next = 1) then 4 else 0   # Blood Moon / Toxic lab looks
+                if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
                 for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(EventSeconds)} min! {E.Pitch}")
                 loop:
                     Sleep(1.0)
                     set EventLeft -= 1.0
                     if (EventLeft <= 0.0) then break
                 set EventNow = -1
+                for (L := 0..Doors.Length - 1) do RestoreLook(L)
                 if (Sky := EventSkies[E.Sky]):
                     Sky.FadeOut()
                     Sleep(5.0)
