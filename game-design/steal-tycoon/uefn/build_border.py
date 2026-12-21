@@ -29,9 +29,12 @@ def side(ax, ay, bx, by):
         sx, sy = (sl, T) if along_x else (T, sl)
         bx_, by_ = (sl, T + 16) if along_x else (T + 16, sl)
         box(cx, cy, Z, bx_, by_, 50, TRIM)                 # dark base
-        box(cx, cy, Z + 50, sx, sy, H - 80, SHELL)          # white tile body
+        nb = max(1, round((H - 80) / 400.0)); hb = (H - 80) / nb   # stacked sections keep the tile texture at its 4 m scale (no stretch)
+        for j in range(nb):
+            box(cx, cy, Z + 50 + j * hb, sx, sy, hb, SHELL)  # white tile body
+            if j: box(cx, cy, Z + 50 + j * hb - 6, bx_ - 4, by_ - 4, 12, TRIM)   # thin trim line at each joint
         box(cx, cy, Z + H - 30, bx_, by_, 30, ACC)          # teal cap
-    for i in range(k + 1):                                   # pillars at every joint
+    for i in range(k):                                       # pillars at every joint (the next side places this side's end corner: no doubled corners)
         px, py = ax + (bx - ax) * i / k, ay + (by - ay) * i / k
         box(px, py, Z, 120, 120, H + 70, TRIM)
         box(px, py, Z + H + 70, 90, 90, 18, GLOW)

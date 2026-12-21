@@ -25,6 +25,17 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
+## Autopilot pass 2026-12-20 night (untested in game)
+- Outer wall 15 m (stacked 4 m sections so the tiles don't stretch), corner pillars no longer doubled (they z-fought).
+- 24 lab stand bodies (Rebirth/Collection/Settings) were outside the labs' back walls (|y| 3880, pushed out by the
+  playtest-2 lab move); moved back to their buttons/screens at |y| 2880.
+- Hub: Fusion button sat on the Luck button (30 cm apart): moved to the fusion machine front with its label on top;
+  Mutation Waves button was behind the portal: moved to its front; LAB STORE button + sign moved from the dispenser
+  to the store stall counter (ML2_LabStoreStall). Reversible: old spots Fuse btn (-2330,-1750), Wave btn (-1100,-1800),
+  Shop0 (-2640,0), ShopSign0 (-2570,-100,1392).
+- Stray 5x5 m grey "Cube" slab poked 2 cm through the ground at the belt start: sunk under ground (ML2_OldSlab_UnderGround).
+- Game device on a FAST TEST event schedule for playtest 3 (see PUBLISH-CHECKLIST for the real values).
+
 ## Events v2 (2026-12-20), built, untested in game
 zaiyh asked for events that work like STB's (our own names/monsters/look) + the belt changing colour. Built:
 - Rotation: BLOOD MOON, TOXIC STORM, DEMON NIGHT, METEOR SHOWER, LAB LIGHTNING (12 min each, 10 min gap, first at 6 min).

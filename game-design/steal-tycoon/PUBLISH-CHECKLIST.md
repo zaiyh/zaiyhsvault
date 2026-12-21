@@ -15,7 +15,7 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 - [x] FirstSpin 900, SpinEvery 1800 (already set). New wheel face imported. Demon Night sky = ML2_EventSky2 (EventSkies[2]).
 - [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
 - [x] Hotbar Weapon item opens the weapon upgrade screen; Speed item = ML2_SpeedBoost (1.6x, 8 s, 25 s cooldown, not while carrying).
-- [ ] Before publishing: MeltdownTestAt = -1 on the game device (test meltdown off).
+- [ ] Before publishing: restore the real event timings on the game device (set to a fast TEST schedule 2026-12-20 for playtest 3): FirstEvent 360, EventSeconds 720, EventGap 600, StrikeEvery 45, MeltdownTestAt -1, MeltdownSeconds 1800.
 - [ ] Before publishing: delete TEST_PerPlayer (per_player_test device, placed by the belt).
 
 ## 2. Test in a UEFN session (zaiyh plays; I read the logs)
