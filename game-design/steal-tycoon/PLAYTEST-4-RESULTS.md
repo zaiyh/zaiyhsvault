@@ -20,3 +20,10 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 | 13 | 4:04-4:16 | "You made the lab the way I wanted, you just never deleted the old lab." Delete the old lab, move its assets over, and make sure it sits on the ground. | To do: find the old pill-window shell seen in game (not in the editor's mesh list). |
 | 14 | 4:20-4:48 | The wheel right in front of a lab is "kind of stupid". Put it by the conveyor belt, extend the conveyor, and give it better detail. | To do |
 | 15 | 4:56 | Remove the old Fortnite HUD at the bottom right. | To do |
+
+## Found 2026-12-21 (after zaiyh's explanation)
+- The glass lab swap was never written to disk (my script changed the editor copy without marking it modified). The
+  session loaded the OLD labs, and during events the glass look shells appeared on top: two labs overlapping.
+- Fixed: the 8 lab files now use SM_LabPodGlass (checked on disk: 8 glass, 0 old). All 1270 actors were re-saved, so
+  earlier moves (labs to the wall, hub shops, rebirth shop) should now be in the session too. Validation: 3121/0.
+- Still open: event/bought looks are full building shells, so they will still overlap the glass lab during events.
