@@ -35,6 +35,16 @@ The game is on the fast TEST schedule:
 - [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend stepping on one gets slowed, popped up and drops the monster.
 - [ ] Codes: kiosk in the hub past the Luck Lab. Turn the 4 dials to 1 0 0 0, press ENTER: +$25k, once only.
 
+## Glass labs + textures (built 2026-12-21, later)
+- [ ] Labs are almost all glass with lit pillars: can you see the monsters inside from the hub? Is the glass clear enough?
+- [ ] Each lab look (Dragon, Spiral, Blood Moon, Toxic) still fits the building (no rings or pipes floating on the glass).
+- [ ] Upstairs (floor 2) is a specimen room: tanks, benches, planters, a small tree. Nothing blocks the stairs.
+- [ ] Two planters outside each lab's front windows; nothing in the way of the door or the spawn.
+- [ ] Monster name tags inside labs stay under the ceiling (Giant/tall monsters too), not poking into floor 2.
+- [ ] Hub props (shops, stalls, fountain, tanks) look sharp up close now (they were showing at 1/4 size before).
+- [ ] Monsters: do their textures look sharp enough? If not, the 4K upgrade is ~380 Meshy credits (on hold).
+- [ ] Stats page: 4 lines fit the box, last line is "Quests: Buy x/10 Steal x/2 Collect x/5".
+
 ## Still waiting on you
 - Walking monsters "lose colours" / some "lie down" on the belt: which monster, and a screenshot.
 - Combat: one hit only (no charged R2), knockback + stun like STB (PLAYTEST-1 #2, #5).
