@@ -50,3 +50,6 @@ The game is on the fast TEST schedule:
 - Walking monsters "lose colours" / some "lie down" on the belt: which monster, and a screenshot.
 - Combat: one hit only (no charged R2), knockback + stun like STB (PLAYTEST-1 #2, #5).
 - When the testing is done: say so, and I put the real event timings back (PUBLISH-CHECKLIST).
+
+## Sky and light (2026-12-21)
+- [ ] Warm late-afternoon look outside events: golden sun, long shadows, a gradient sky (orange low, purple, deep blue high), light warm haze far away. Not washed white. Say if it's too dark, too orange or too foggy. Events still switch to their own skies.

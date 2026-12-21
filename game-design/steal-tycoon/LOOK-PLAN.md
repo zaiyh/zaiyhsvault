@@ -18,7 +18,7 @@ A quick paint-over test (dimming the belt in Photoshop style) made it grey and d
 needs a colour change (below). The test picture wasn't kept.
 
 ## Fixes, biggest first impression first
-1. **Light and sky (45 min).** Flat noon light, pale sky. Move to warm late-afternoon sun, a rich gradient sky, light
+1. **Light and sky (45 min). APPLIED 2026-12-21, untested:** uefn/sky_golden_hour.py on ML2_BaseSky (fixed time 17:15, warm sun 1.0/0.80/0.58 at 7.5, cool sky light, gradient sky, fog 0.012 max 0.2). The editor capture doesn't render Day Sequence devices, so only a session shows it. Undo: MODE='old'. Flat noon light, pale sky. Move to warm late-afternoon sun, a rich gradient sky, light
    fog for depth, warm key light / cool shadows. Biggest single change for "looks good".
 2. **Hide the grey walls (2-3 h).** Put a backdrop in front of the 15 m walls: lab towers, pipes, tanks, a distant
    skyline silhouette. Fog helps blend it into the sky.
