@@ -10,7 +10,8 @@ status: active
 # Roblox Shorts: handoff for ChatGPT
 
 You are joining a working studio. zaiyh is the director. You make the Roblox Shorts. Claude makes the Fortnite games
-in `game-design/`, which you can ignore. You share one vault (this repo), one PC and one Roblox Studio place.
+in `game-design/`, which you can ignore. You share one vault (this repo), but **you work on your own PC**, separate from Claude's (zaiyh,
+2026-12-21). In this file, "your PC" is ChatGPT's and "Claude's PC" is where every video so far was made.
 
 This file is a guide, not a rulebook. It points to the rules and adds what they don't say. If it disagrees with
 `lab/MASTER-PROMPT.md` or `lab/stages/`, they win, except for the approval rule in section 5, which zaiyh set for you.
@@ -133,36 +134,59 @@ Left as they are, because this handoff may not edit other files.
 |---|---|---|
 | Vault text and code | GitHub `zaiyh/zaiyhsvault`, branch `main` | Ask zaiyh for repo access |
 | Write access | Your own GitHub sign-in | Give zaiyh the text to save |
-| Windows shell on his PC | A local agent with his permission | You can write scripts and plans, but not record |
-| Roblox Studio + its MCP server | His PC only | Same. Nothing Studio-related runs in a cloud sandbox |
+| Windows shell on your PC | A local agent with zaiyh's permission | You can write scripts and plans, but not record |
+| Roblox Studio + its MCP server | Your PC, once installed | Same. Nothing Studio-related runs in a cloud sandbox |
 | ElevenLabs | His account | Ask him to generate the read, then process it |
 | Graphify | His account | Say which notes still need saving |
-| Meshy | Env variable `MESHY_API_KEY` on the PC | Search the catalog instead. Never print the key |
+| Meshy | Env variable `MESHY_API_KEY`, set on Claude's PC only | Search the catalog instead. Never print the key |
 
 Claude's tool names in the docs (SendUserFile, push notification, `Agent` subagents) are not yours. Do the same job with
 what you have, and tell zaiyh if there is no equivalent.
 
-**Only on the PC, not in git** [checked against `.gitignore` and the file list]: `out/` (recordings, logs, and
-`out/ref/`, which holds the Old Souls frames, clips and transcript that the look checks compare against), `public/`,
-`.venv/`, most narration audio, the 1080p reference videos and most final masters. If `out/ref/` is missing,
-`look_check`, `tune_check` and `look_deep` can't give a valid result. Don't work around that; ask for the PC copy.
+**Cloning the vault does not give you everything.** These are on Claude's PC and not in git [checked against
+`.gitignore` and the file list], so zaiyh has to copy them over (USB drive or cloud drive):
 
-The PC copy is probably `%USERPROFILE%\Downloads\roblox short soundtrack\blocky-3d-story-video` [inferred from folder
-names]. Confirm with `git remote -v`.
+| Copy | Why you need it |
+|---|---|
+| `out/ref/` | **Essential.** Old Souls frames, clips and transcript. Without it `look_check`, `tune_check` and `look_deep` can't give a valid result |
+| `reference videos/os-ghost-1080.mp4`, `os-hexed-1080.mp4`, `os-skins-1080.mp4` | The picture targets come from these |
+| `renders/eyes-down/` and `renders/shield-summon/` finals | Best benchmarks, and needed for test 5 |
+| `audio/` folders and the music tracks | Only to remix an old video or reuse its music |
 
-### Check your setup
+Don't copy `.venv/` or `node_modules/`; install them fresh. Don't rebuild `out/ref/` yourself: the script that made it
+isn't in the vault, and different frames would shift every target. Claude's copy is probably in
+`%USERPROFILE%\Downloads\roblox short soundtrack\blocky-3d-story-video` on Claude's PC [inferred from folder names].
 
-Run from the vault folder in PowerShell. Record results; don't assume.
+### Set up your PC
+
+Your PC starts from zero. None of this has been tested on it. Ask zaiyh before installing or signing in to anything; he
+types all passwords. Run commands from the vault folder in PowerShell.
+
+1. **Vault:** clone `https://github.com/zaiyh/zaiyhsvault` once and work in that clone. This is your working copy of the
+   same vault, not a second vault. GitHub is how you and Claude see each other's work.
+2. **Python:** `python -m venv .venv`, then
+   `.venv\Scripts\python.exe -m pip install -r requirements.txt pillow`. Pillow is needed but missing from
+   `requirements.txt` [checked].
+3. **ffmpeg:** put it on PATH. The voice scripts call it by name.
+4. **Node:** install it, then run `npm ci` for Remotion.
+5. **Roblox Studio:** install, sign in, then Assistant → Manage MCP Servers → enable Studio.
+6. **The place:** it is stored on Roblox, not in the vault. You need an account that can edit it. The place id is in
+   `lab/roblox-studio-know-how.md` (search `EditPlace`). Uploaded faces and models may not load for an account without
+   permission to use them [inferred]; blank faces are the sign.
+7. **Copied files:** put the folders from the table above at the same paths.
+
+Then check:
 
 - [ ] `git status` is clean and `git pull` works
-- [ ] `.venv\Scripts\python.exe --version` runs. The system Python lacks needed packages
-- [ ] `ffmpeg -version` works. It was not on PATH; a copy was kept in `%LOCALAPPDATA%\ffbin` [recorded]
-- [ ] `node_modules\` exists (Remotion); otherwise ask before running `npm ci`
+- [ ] `.venv\Scripts\python.exe -c "import cv2, numpy, PIL, imageio_ffmpeg, faster_whisper"` gives no error
+- [ ] `ffmpeg -version` works
 - [ ] `out\ref\os_clips\index.md` and `out\ref\old_souls_transcript.txt` exist
-- [ ] Studio is open on the shared place, and Assistant → Manage MCP Servers has Studio enabled
-- [ ] `list_roblox_studios` returns an id. Set it as `$env:REC_STUDIO`. **It changes at every Studio restart**
-- [ ] Desktop is on the DSR resolution. The last videos used 2880x1620, giving a viewport about 1185 px tall [recorded]
-- [ ] Nobody else is using Studio, rendering, or needs the PC
+- [ ] `list_roblox_studios` returns an id. Set it as `$env:REC_STUDIO`. The id saved in the scripts is from Claude's PC,
+      and it **changes at every Studio restart**
+- [ ] The viewport is big enough. Claude's PC used NVIDIA DSR at 2880x1620, giving a viewport about 1185 px tall
+      [recorded]. DSR needs an NVIDIA card. If yours differs, measure sharpness on test 5 before trusting old grades
+
+Recording speed, DSR and the grades were all measured on Claude's PC. Time yours before you give zaiyh an ETA.
 
 ### The pipeline in one view
 
@@ -355,7 +379,7 @@ Lengths and words [checked] from project files. Motion is `video_check`'s share 
 | Stars Fall On The Rich (`projects/star-gap`) | Set variety | 140 s / 470 | 79% | Too dark; "still not as good" as Old Souls |
 
 Watchable in git: `renders/back-row/Back Row V3 final - phone.mp4` and `renders/star-gap/Star Gap v3b (phone).mp4`. The
-other two finals are on the PC in `renders/`. The counter-example is The Well: `lab/stages/well-v1-dont.md`.
+other two finals are in `renders/` on Claude's PC, so ask zaiyh to copy them. The counter-example is The Well: `lab/stages/well-v1-dont.md`.
 
 **About passing the checks:** none of these four has a `tune_check` PASS on record [checked]. He approved the looks by
 eye. So report failures honestly, show before and after, and let him decide. Never quietly waive a check, and never
@@ -416,18 +440,24 @@ check that would catch it. Put it at the top, before you fix the fault. Label gu
 - **The repo is public, and Markdown is published to a website on every push.** No keys, tokens or private details.
 - GitHub refuses files over 100 MB. Videos and MP3s are ignored by git on purpose.
 
-### Sharing Studio and the PC
+### Two PCs, one Roblox place
 
-There is one place and one recorder slot, `ServerStorage.Shots`. Two recorders overwrite each other; it has happened.
+Your PC, screen and graphics card are yours, so you can record while Claude works on Fortnite. Two things are still
+shared: this repo, and the Roblox place if you both open the same one.
 
-- Ask before using Studio if Claude may be on the PC. Fortnite's editor competes for the same graphics card and screen
-  [inferred], and changing the DSR resolution affects everything open.
+- **The place is the risk.** Every video lives in one place with one recorder slot, `ServerStorage.Shots`. Two recorders
+  in it have overwritten each other before [recorded, on one PC]. With Team Create the same can happen across two PCs,
+  and lighting changes would clash too [inferred].
+- **Suggested fix, zaiyh's choice:** he saves a copy of the place for you to work in. Until he decides, use the shared
+  place only when he confirms Claude isn't in it, and don't save it.
 - Don't run `shot_mix.luau`, or any other script that poses the scene, during a recording.
 - Build new sets far from old ones. Taken x positions include 10400, 12000, 16000, 20000-26000, 32000, 35000 and 37000.
   Check the live place too.
 - Lighting is global. Apply your mood each time; never assume the last one.
 - Don't delete other videos' sets, casts or props from the place.
 - Don't delete recorded frames until he says so.
+- **Nothing in `out/` syncs between the PCs.** If Claude or zaiyh needs it, put it in `renders/<video>/` or say where it is.
+- Render on your PC, never online.
 
 ### Active and temporary files
 
@@ -439,8 +469,8 @@ the state, open questions, exact next command and Studio id.
 
 ## 6. Onboarding tests
 
-Do them in order and report each as pass, fail or can't run. Tests 1-3 need no Studio. Tests 4-6 need zaiyh's OK to use
-the PC. Put results in `out/onboarding-test/` and commit nothing.
+Do them in order and report each as pass, fail or can't run. Tests 1-3 need no Studio. Finish the setup in section 2 first.
+Tests 4-6 need zaiyh's OK to use the shared place or your own copy of it. Put results in `out/onboarding-test/` and commit nothing.
 
 ### Test 1: navigation (read only)
 
@@ -487,7 +517,8 @@ List the open Studios, set `REC_STUDIO`, and run a Luau line that only returns t
 
 ### Test 5: reproduce four approved frames
 
-This replaces `ServerStorage.Shots` and poses actors, so get his OK and **don't save the place**.
+This replaces `ServerStorage.Shots` and poses actors, so get his OK and **don't save the place**. It is also the best test
+of whether your PC matches Claude's: same code and grade, so any difference comes from the setup.
 
 ```powershell
 $env:REC_GAIN="0.96"; $env:REC_BP="0"; $env:REC_GAMMA="0.25"; $env:REC_SHARP="0"; $env:REC_GSOFT="0.8"
@@ -504,7 +535,7 @@ $env:REC_SETGRADE="projects/eyes-down/studio/setgrade_v2.json"
 | 524 | s15 | Mrs. Kemp spilling her coffee |
 | 1057 | s29 | Eli catching the coffee cup |
 
-**Verify by eye:** pull the same frames from `renders/eyes-down/Eyes Down V3 final.mp4` on the PC and put them side by
+**Verify by eye:** pull the same frames from `renders/eyes-down/Eyes Down V3 final.mp4` (copied from Claude's PC) and put them side by
 side. Same framing, faces, light and colour; upright; no blank faces. Captions appear only in the final. The grade and
 setup are [recorded], so a small difference is worth reporting, not hiding. Clear the `REC_` variables afterwards.
 
