@@ -7,7 +7,11 @@ X = unreal
 AP = '/CRD_AudioPlayer/SetupAssets/PID_CP_Devices_CRD_AudioPlayer.PID_CP_Devices_CRD_AudioPlayer'
 AUD = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Audio/'
 NAMES = ["Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw",
-         "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet"]
+         "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet",
+         # 2026-12-20: cries for the 23 newer monsters, pitch-shifted from the first 15 (uefn/sfx, see LESSONS/audit #21)
+         "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
+         "Beakerbug", "Sludgepup", "Boltmouse", "Petriblob", "Syringler", "Coilsnake", "Moldmunch", "Gaugeowl",
+         "Vatgator", "Clonekin", "Magnetmaw", "ReactorRex", "Hazbrute", "Plasmaray"]
 BASE = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Heard By': 'EVERYONE',
         'Restart Audio when Activated': 'ON', 'Sync Player Audio': 'OFF', 'Auto Play - Create': 'OFF',
         'Auto Play - Gameplay': 'OFF', 'Loop Audio': 'OFF', 'Enable Attenuation Visuals': 'OFF'}
@@ -49,6 +53,9 @@ async def main():
     dev = [a for a in S.get_all_level_actors() if 'VerseDevice_C' in a.get_path_name()
            and 'monster_lab' in str(a.get_editor_property('Script'))][0]
     g = J(await call_tool('EditorToolset.ObjectToolset.GetProperties', instance={'refPath': dev.get_path_name()}, properties=['Script']))
+    # A list that changes length must be emptied first (the tool won't replace a list of a different size).
+    await call_tool('EditorToolset.ObjectToolset.SetProperties', instance={'refPath': g['Script']['refPath']},
+                    values=json.dumps({'MonsterCries': []}), bOverrideUnchangedValues=True)
     await call_tool('EditorToolset.ObjectToolset.SetProperties', instance={'refPath': g['Script']['refPath']},
                     values=json.dumps({'MonsterCries': cries, 'RareAlert': alert}), bOverrideUnchangedValues=True)
     return len(cries), errs[:6]
