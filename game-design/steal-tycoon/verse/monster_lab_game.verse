@@ -2788,7 +2788,7 @@ monster_lab_game := class(creative_device):
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (S -> Slot : Lab.Slots):
-                if (J := (if (R := Slot.Roll?) then option{R} else CarriedFrom(L, S))?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
+                if (J := (if (Held := Slot.Roll?) then option{Held} else CarriedFrom(L, S))?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1
