@@ -25,6 +25,20 @@ See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - New HUD in monster_lab_game.verse (MakeHud/UpdateHud): bottom-centre cash panel, coloured chips at the top, big notices, and a TOP LABS board ranked by cash. Rows show LAB 1-8 because Verse has no player-name API.
 - Weapon tier prices: 100K / 10M / 250M.
 
+## Events v2 (2026-12-20), built, untested in game
+zaiyh asked for events that work like STB's (our own names/monsters/look) + the belt changing colour. Built:
+- Rotation: BLOOD MOON, TOXIC STORM, DEMON NIGHT, METEOR SHOWER, LAB LIGHTNING (12 min each, 10 min gap, first at 6 min).
+- Belt colour: belt = 13 PB_BeltSeg props (ML2_BeltSeg0-12, replaced the static MLM_Belt0-12); Verse SetBelt sets slot 4
+  (the slime, MI_Lab_Slime) to MI_Belt_<Event>. Picture: refs/belt_events_2026-12-20.jpg.
+- Strikes: METEOR SHOWER / LAB LIGHTNING drop a PB_Meteor / flash a PB_Bolt on a lab roof (StrikeRoofZ 2350) every
+  StrikeEvery (45 s) and give one trait-less monster Starry (7) / Electrified (5). Meshes: blender/strike_meshes.py.
+- Weekly LAB MELTDOWN: Saturdays 20:00-20:30 UTC (3:00-3:30 pm EST; MeltdownAt/MeltdownSeconds), cuts into any event:
+  pink belt, sky 5, screen flash (HUD FlashOn), one guaranteed Mythic (3 in 4) or Secret on the belt, income x2.
+  To test it now: set MeltdownTestAt on the game device to e.g. 120 (starts 2 min in); set it back to -1 before publishing.
+- HUD: EVENTS list on the right (EventsText: current event, next event, meltdown countdown). Sky sign ML2_SkySign over
+  the hub counts down (SkyText). New skies ML2_EventSky3-5 (meteor night, storm, meltdown). Scripts: uefn/build_events.py,
+  uefn/place_events.py. HypeHUD push needed hh_push.py run by hand (the app's own export failed on the WitoUI path).
+
 ## Playtest 2 notes (2026-12-19), built, untested in game
 1. Jars gone. PB_Jar now shows SM_Aura (blender/aura_mesh.py + uefn/build_aura.py): a rarity-coloured glow pad with streaks fading up (Fortnite loot style), MI_Aura_<Rarity>. A creative prop takes its mesh from the class default `static_mesh` (CDO), not from the component template. Every PB_Mon_* prop also had a hidden jar Cylinder, now cleared.
 2. Floating tags: 64 shelf + 10 belt billboards (uefn/place_tags.py, ShelfTags/BeltTags): name + income, plus COST on the belt. They follow walks and carries. Billboard text can't be seen in editor renders; check it in game.

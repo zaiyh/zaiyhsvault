@@ -222,12 +222,19 @@ event_info := struct<computes>:
     Featured:int       # index into Mutations
     Pitch:string
     FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 3x as fast
+    Belt:int = 0            # index into BeltMats: the belt's glow colour while it runs (0 = normal green)
+    Strike:int = 0          # index into Traits: strikes hit random lab monsters and give them this trait (0 = none)
 
 Events:[]event_info = array:
-    event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 12, Pitch := "CRIMSON monsters only appear now!"}
-    event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "TOXIC monsters everywhere!"}
+    event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 12, Pitch := "CRIMSON monsters only appear now!", Belt := 1}
+    event_info{Name := "TOXIC STORM", Sky := 1, Luck := 100, MutBoost := 4.0, Featured := 2, Pitch := "TOXIC monsters everywhere!", Belt := 2}
     # Demon is the special one: almost never on a normal day, the Star Side pours them out tonight. Sky 2 = a red sky (to add).
-    event_info{Name := "DEMON NIGHT", Sky := 2, Luck := 0, MutBoost := 1.0, Featured := -1, FeaturedTrait := 9, Pitch := "DEMON monsters crawl out of the Star Side!"}
+    event_info{Name := "DEMON NIGHT", Sky := 2, Luck := 0, MutBoost := 1.0, Featured := -1, FeaturedTrait := 9, Pitch := "DEMON monsters crawl out of the Star Side!", Belt := 3}
+    # Strike events (zaiyh 2026-12-20): falling meteors / lightning hit monsters in the labs and give them the trait.
+    event_info{Name := "METEOR SHOWER", Sky := 3, Luck := 50, MutBoost := 1.5, Featured := 7, Pitch := "Meteors make your monsters STARRY!", Belt := 4, Strike := 7}
+    event_info{Name := "LAB LIGHTNING", Sky := 4, Luck := 50, MutBoost := 1.5, Featured := 8, Pitch := "Lightning makes your monsters ELECTRIFIED!", Belt := 5, Strike := 5}
+    # Weekly, always last in the list (MeltIdx): never in the normal rotation.
+    event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
 
 luck_handler := class:
     Game:monster_lab_game
@@ -332,6 +339,15 @@ monster_lab_game := class(creative_device):
     @editable FirstEvent:float = 360.0                   # first event 6 min after the server starts
     @editable EventSeconds:float = 720.0                 # each event lasts 12 min
     @editable EventGap:float = 600.0                     # 10 min between events
+    @editable BeltSegs:[]creative_prop = array{}         # the 13 belt pieces (PB_BeltSeg): their glow takes the event's colour
+    @editable SkySign:?billboard_device = false          # giant countdown sign in the sky over the hub
+    @editable MeteorProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Meteor: falls on a monster in a METEOR SHOWER
+    @editable BoltProp:creative_prop_asset = DefaultCreativePropAsset     # PB_Bolt: flashes on a monster in LAB LIGHTNING
+    @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
+    @editable StrikeRoofZ:float = 2350.0                 # strikes land on the lab roof over the monster (the shelves are indoors)
+    @editable MeltdownAt:float = 72000.0                 # weekly LAB MELTDOWN: seconds after Saturday 00:00 UTC (72000 = 20:00 UTC = 3 pm EST)
+    @editable MeltdownSeconds:float = 1800.0             # it lasts 30 min
+    @editable MeltdownTestAt:float = -1.0                # test only: >= 0 starts one meltdown this many seconds after the server starts
     @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -407,6 +423,8 @@ monster_lab_game := class(creative_device):
     var StoreTab:[player]int = map{}
     var StoreSel:[player]int = map{}     # row whose odds are on screen (random items need 2 presses)
     var EventNow:int = -1                # index into Events, -1 = none
+    var NextEventAt:float = 0.0          # simulation time the next normal event starts
+    var TestMeltDone:logic = false
     var EventLeft:float = 0.0    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
     var Stunned:[agent]logic = map{}
     var HitSubs:[agent][]cancelable = map{}   # damage/elimination subscriptions, replaced on each spawn (not stacked)
@@ -1567,7 +1585,7 @@ monster_lab_game := class(creative_device):
     # ---------- mutation waves ----------
     MutName(M:int):string = if (X := Mutations[M], X.Name <> "") then X.Name else "Normal"
 
-    MinSec(Secs:float):string =
+    MinSec(Secs:float)<transacts>:string =
         T := if (I := Floor[Secs]) then Max(0, I) else 0
         Sec := Mod[T, 60] or 0
         Pad := if (Sec < 10) then "0" else ""
@@ -1832,16 +1850,7 @@ monster_lab_game := class(creative_device):
                 Rolled := GetRandomInt(1, Mutations.Length - 1)   # each equally likely: this exact rule is shown in the wheel odds
                 Mut := if (NewM := Mutations[Rolled], OldM := Mutations[Roll.Mutation], NewM.Mult < OldM.Mult) then Roll.Mutation else Rolled   # keeps the better one
                 New := jar_roll{Rarity := Roll.Rarity, Mutation := Mut, Species := Roll.Species, Trait := Roll.Trait}
-                Lv := Slot.Level
-                Idx := L * ShelvesPerLab + Pick
-                set Slot.Roll = false
-                set Slot.WalkId += 1
-                if (Jar := ShelfJars[Idx]) then Jar.Hide()
-                HideShelfTag(Idx)
-                ClearShelfMon(Idx)
-                PlaceJar(L, Pick, New, Home.Translation, -1)
-                if (Again := Lab.Slots[Pick]) then set Again.Level = Lv
-                RefreshShelfTag(L, Pick)
+                ReplaceShelfRoll(L, Pick, New)
                 SavePlayer(P)
                 Notify(P, "FREE MUTATION: you now have {JarLabel(New)}!")
             else:
@@ -1856,32 +1865,151 @@ monster_lab_game := class(creative_device):
     # ---------- events ----------
     EventMins(Secs:float)<transacts>:int = if (F := Floor[Secs / 60.0]) then F else 0
 
+    MeltIdx()<transacts>:int = Events.Length - 1
+    # Seconds into this week's meltdown (0..MeltdownSeconds) or -1 when it isn't on. Epoch day 0 was a Thursday.
+    MeltdownIn()<transacts>:float =
+        if (MeltdownTestAt >= 0.0, not TestMeltDone?, T := GetSimulationElapsedTime() - MeltdownTestAt, T >= 0.0, T < MeltdownSeconds) then T
+        else if (W := Floor[GetSecondsSinceEpoch() - 2.0 * 86400.0 - MeltdownAt], M := Mod[W, 604800], M * 1.0 < MeltdownSeconds) then M * 1.0
+        else -1.0
+    # Seconds until the next weekly meltdown starts.
+    MeltdownWait()<transacts>:float =
+        if (W := Floor[GetSecondsSinceEpoch() - 2.0 * 86400.0 - MeltdownAt], M := Mod[W, 604800]) then 604800.0 - M * 1.0 else 0.0
+
     EventLoop()<suspends>:void =
-        Sleep(FirstEvent)
+        set NextEventAt = GetSimulationElapsedTime() + FirstEvent
         var Next:int = 0
         loop:
-            if (E := Events[Next]):
-                if (Sky := EventSkies[E.Sky]):
-                    Sky.Enable()
-                    Sky.FadeIn()
-                set EventNow = Next
-                set EventLeft = EventSeconds
-                EvLook := EventLook(Next)   # Blood Moon / Toxic lab looks
-                if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
-                for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(EventSeconds)} min! {E.Pitch}")
-                loop:
-                    Sleep(1.0)
-                    set EventLeft -= 1.0
-                    if (EventLeft <= 0.0) then break
-                set EventNow = -1
-                for (L := 0..Doors.Length - 1) do RestoreLook(L)
-                if (Sky := EventSkies[E.Sky]):
-                    Sky.FadeOut()
-                    Sleep(5.0)
-                    Sky.Disable()
-                for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
-            set Next = Mod[Next + 1, Events.Length] or 0
-            Sleep(EventGap)
+            Sleep(1.0)
+            if (MeltdownIn() >= 0.0):
+                RunEvent(MeltIdx(), MeltdownSeconds - MeltdownIn())
+                if (MeltdownTestAt >= 0.0) then set TestMeltDone = true
+                set NextEventAt = GetSimulationElapsedTime() + EventGap
+            else if (GetSimulationElapsedTime() >= NextEventAt):
+                RunEvent(Next, EventSeconds)
+                set Next = Mod[Next + 1, MeltIdx()] or 0
+                set NextEventAt = GetSimulationElapsedTime() + EventGap
+
+    RunEvent(I:int, Secs:float)<suspends>:void =
+        if (E := Events[I]):
+            if (Sky := EventSkies[E.Sky]):
+                Sky.Enable()
+                Sky.FadeIn()
+            set EventNow = I
+            set EventLeft = Secs
+            SetBelt(E.Belt)
+            EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
+            if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
+            for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
+            if (I = MeltIdx()):
+                spawn{ FlashAll() }
+                spawn{ ForceBelt(if (GetRandomInt(1, 4) = 1) then 6 else 5) }   # 1 in 4 Secret, else Mythic
+            var Tick:float = 0.0
+            loop:
+                Sleep(1.0)
+                set EventLeft -= 1.0
+                set Tick += 1.0
+                if (E.Strike > 0, Tick >= StrikeEvery):
+                    set Tick = 0.0
+                    spawn{ Strike(E.Strike) }
+                if (EventLeft <= 0.0) then break
+                if (I <> MeltIdx(), MeltdownIn() >= 0.0) then break   # the meltdown cuts in
+            set EventNow = -1
+            SetBelt(0)
+            for (L := 0..Doors.Length - 1) do RestoreLook(L)
+            if (Sky := EventSkies[E.Sky]):
+                Sky.FadeOut()
+                Sleep(5.0)
+                Sky.Disable()
+            for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
+
+    SetBelt(K:int):void =
+        Mat := BeltMat(K)
+        for (Seg : BeltSegs) do Seg.SetMaterial(Mat, ?Index := 4)   # slot 4 = the slime on top (MI_Lab_Slime); edges stay
+    BeltMat(K:int):material =
+        if (K = 1) then Materials.MI_Belt_Blood{}
+        else if (K = 2) then Materials.MI_Belt_Toxic{}
+        else if (K = 3) then Materials.MI_Belt_Demon{}
+        else if (K = 4) then Materials.MI_Belt_Meteor{}
+        else if (K = 5) then Materials.MI_Belt_Storm{}
+        else if (K = 6) then Materials.MI_Belt_Meltdown{}
+        else Materials.MI_Belt_Normal{}
+
+    FlashAll()<suspends>:void =
+        for (N := 1..3):
+            for (P -> W : Huds) do set W.FlashOn = true
+            Sleep(0.15)
+            for (P -> W : Huds) do set W.FlashOn = false
+            Sleep(0.25)
+
+    # Meltdown: one guaranteed Mythic/Secret walks the belt.
+    ForceBelt(Rarity:int)<suspends>:void =
+        loop:
+            var Free:int = -1
+            for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
+            if (Item := BeltItems[Free]):
+                RideBelt(Item, ?ForceRarity := Rarity)
+                break
+            Sleep(1.0)
+
+    # A meteor / lightning bolt hits one random monster at home that doesn't have a trait yet.
+    Strike(Trait:int)<suspends>:void =
+        var Hits:[]tuple(int, int) = array{}
+        for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?):
+            set Hits += array{(L, S)}
+        if (Hit := Hits[GetRandomInt(0, Hits.Length - 1)], Home := ShelfHome[Hit(0) * ShelvesPerLab + Hit(1)]):
+            At := vector3{X := Home.Translation.X, Y := Home.Translation.Y, Z := StrikeRoofZ}
+            if (Trait = 7):
+                Up := vector3{X := 900.0, Y := 500.0, Z := 3000.0}
+                Rock := SpawnProp(MeteorProp, transform{Translation := At + Up, Rotation := IdentityRotation(), Scale := vector3{X := 3.0, Y := 3.0, Z := 3.0}})
+                if (M := Rock(0)?):
+                    M.MoveTo(At + vector3{X := 0.0, Y := 0.0, Z := 60.0}, IdentityRotation(), 0.9)
+                    M.Dispose()
+            else:
+                Flash := SpawnProp(BoltProp, transform{Translation := At, Rotation := IdentityRotation(), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}})
+                if (B := Flash(0)?):
+                    for (N := 1..3):
+                        B.Show()
+                        Sleep(0.08)
+                        B.Hide()
+                        Sleep(0.08)
+                    B.Dispose()
+            # re-check: it may have been sold, stolen or picked up while the strike fell
+            if (Lab := Labs[Hit(0)], Slot := Lab.Slots[Hit(1)], Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?, P := Lab.Owner?):
+                New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait}
+                ReplaceShelfRoll(Hit(0), Hit(1), New)
+                SavePlayer(P)
+                What := if (Trait = 7) then "A METEOR" else "LIGHTNING"
+                Notify(P, "{What} hit your lab: you now have {JarLabel(New)}!")
+
+    # Swap the monster on a shelf for a changed roll (new mutation / trait), keeping its level.
+    ReplaceShelfRoll(L:int, S:int, New:jar_roll):void =
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Home := ShelfHome[L * ShelvesPerLab + S]):
+            Lv := Slot.Level
+            Idx := L * ShelvesPerLab + S
+            set Slot.Roll = false
+            set Slot.WalkId += 1
+            if (Jar := ShelfJars[Idx]) then Jar.Hide()
+            HideShelfTag(Idx)
+            ClearShelfMon(Idx)
+            PlaceJar(L, S, New, Home.Translation, -1)
+            if (Again := Lab.Slots[S]) then set Again.Level = Lv
+            RefreshShelfTag(L, S)
+
+    # Right-side HUD list and the sky sign.
+    EventsText()<transacts>:string =
+        Now := if (E := Events[EventNow]) then "{E.Name}  {MinSec(EventLeft)}" else "NO EVENT"
+        Nxt := if (EventNow >= 0) then "" else "\nNEXT EVENT  {MinSec(NextEventAt - GetSimulationElapsedTime())}"
+        Melt := if (EventNow = MeltIdx()) then "" else "\nLAB MELTDOWN  {DayHour(MeltdownWait())}"
+        "{Now}{Nxt}{Melt}"
+    SkyText()<transacts>:string =
+        if (E := Events[EventNow]) then "{E.Name}\n{MinSec(EventLeft)}"
+        else if (MeltdownWait() < 3600.0) then "LAB MELTDOWN IN\n{MinSec(MeltdownWait())}"
+        else "NEXT EVENT\n{MinSec(NextEventAt - GetSimulationElapsedTime())}"
+    DayHour(Secs:float)<transacts>:string =
+        T := if (F := Floor[Secs]) then F else 0
+        D := Quotient[T, 86400] or 0
+        H := Quotient[Mod[T, 86400] or 0, 3600] or 0
+        if (D > 0) then "SAT  {D}d {H}h" else if (H > 0) then "{H}h {Quotient[Mod[T, 3600] or 0, 60] or 0}m" else MinSec(Secs)
 
     # ---------- luck ----------
     # The belt is shared, so it rolls with the best luck in the server (solo: yours).
@@ -2018,7 +2146,7 @@ monster_lab_game := class(creative_device):
                 for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
                 if (Item := BeltItems[Free]) then spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
 
-    RideBelt(Item:belt_item, ?FromGate:?vector3 = false)<suspends>:void =
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := CurEvent()
             Feat := BeltFeatured()
@@ -2026,6 +2154,8 @@ monster_lab_game := class(creative_device):
             Feat0 := if (F := Feat[0]) then F else -1
             Feat1 := if (F := Feat[1]) then F else -1
             set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat0, ?FeaturedTrait := Ev.FeaturedTrait, ?Featured2 := Feat1) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat0, ?Featured2 := Feat1)
+            if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
+                set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait}
             set Item.Active = true
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
             Start := if (G := FromGate?) then G else BeltStart()
@@ -2353,7 +2483,8 @@ monster_lab_game := class(creative_device):
         Mult := BookMult * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
         V := if (P := Lab.Owner?, Vip[P]?) then 2.0 else 1.0
-        Total * Mult * X2 * V
+        Melt := if (EventNow = MeltIdx()) then 2.0 else 1.0
+        Total * Mult * X2 * V * Melt
 
     IncomeLoop()<suspends>:void =
         loop:
@@ -2365,6 +2496,7 @@ monster_lab_game := class(creative_device):
                 if (W <= 1.0) then Notify(P, "FREE SPIN ready at the Lucky Wheel!")
             Order := Ranked()
             for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab, Order)
+            if (Sign := SkySign?) then Sign.SetText(MakeMsg(SkyText()))
 
     CollectEntered(A:agent, L:int):void =
         if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L], Lab.Pending > 0.0, C := Cash[P]):
@@ -2487,8 +2619,8 @@ monster_lab_game := class(creative_device):
             set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
             Tr := if (T := Tiers[P]) then T else 1
             Lk := if (N := Luck[P]) then N else 0
-            EvText := if (E := Events[EventNow], Left := Floor[EventLeft], Mn := Quotient[Left, 60], Sc := Mod[Left, 60]) then (if (Sc < 10) then "   {E.Name} {Mn}:0{Sc}" else "   {E.Name} {Mn}:{Sc}") else ""
-            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)}){EvText}")
+            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)})")
+            set W.EventsText = MakeMsg(EventsText())
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
                     Rb := if (R := Rebirths[Q]) then R else 0
