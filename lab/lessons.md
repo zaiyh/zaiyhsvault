@@ -5,6 +5,10 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## One More Second: a fresh Codex chat missed the vault workflow
+- What happened: I made a standalone animatic before opening the vault. Zay wanted a Roblox Studio short and independent script and Blender prop prep while another session was recording.
+- Check: open the vault and read Start Here, the master prompt, and the applicable stage. Recover existing approvals from project notes and gates. Check whether Studio is busy before using the desktop. See root `AGENTS.md` and stage 0.
+
 ## 2026-12-20 Eyes Down V2: a walker's back over the lens passed every check
 Found by me on the 1-fps sheets, not by a check: s90 filled with a frozen walker's back for 1.6 s; s91 ground insert went dark; s66 close-up head turn swung the face out of frame. overlap_check only flags the lens INSIDE a part, not a body right in front of it; stills at one frame per shot missed it. Rule: before the full recording, render the first/mid/last frame of every shot (not one), and treat any frame where one actor fills >50% with no face as a fault. Also: cut starts are ceil(t*30), not round.
 
