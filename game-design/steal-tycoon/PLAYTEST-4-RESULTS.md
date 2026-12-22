@@ -36,6 +36,9 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 ## Built 2026-12-21 after his "Yes, build it" (saved and checked on disk; not tested in game)
 - Luck machine: real star portal back on (it was a placeholder in game), beside the main machine facing down the belt,
   lane curves into the belt. Gate file on disk: SM_StarGate + MI_StarGate, no SM_Aura.
+  **Fell back to the placeholder again, fixed at the root 2026-12-21 8:11 PM:** PB_StarGate (copy of PB_Jar) had SM_Aura as its
+  own class mesh, so each rebuild undid the placed copy. uefn/fix_star_gate_default.py sets SM_StarGate on the class;
+  held after a Verse rebuild. Any new prop copied from PB_Jar needs its class static_mesh set the same way.
 - Wheel: stand + disc + spin button + sign together at x 2900, between lab 0 and lab 1 (gap 2362..3437), facing the belt.
 - Rebirth Shop (he picked A, back-left): one stall per lab (0.8 scale, under the upper floor), button in front at 1 m,
   "REBIRTH SHOP" sign; hub kiosk parked under the map; ShopKioskButtons = the 8 lab buttons (uefn/rebirth_shop_in_labs.py).
