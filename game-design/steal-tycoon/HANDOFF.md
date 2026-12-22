@@ -242,6 +242,18 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Not used: held_item_template (Beta since 42.30, so "custom weapons = guns only" above is outdated). A forum report says held items vanish
   while sprinting; the thread is tagged both Fixed and ByDesign.
 
+## Stun turret (2026-12-22, compiled, untested in game)
+- zaiyh asked for it ("Build it"). Bar item 4 TURRET -> PlaceTurret in monster_lab_game.verse ("stun turret" section); model and bolt entities in
+  verse/stun_turret.verse. Settings on the game device: TurretCost 100000 (Claude's guess), TurretSecs 60, ZapFreeze 1, ZapSafe 3.
+- It zaps anyone in the lab except the owner, through the slap's own DropCarry and Stun. Not saved if the owner leaves.
+- Landing zone: x within 260 of the door, 320-1150 deep. 2,016 spots over all 8 labs traced clear of shelves, stands and collect pads.
+- Simulated 3,000 robberies: first zap about 0.03 s after stepping in, 1.8 zaps each, none outside. So it is strong; watch the balance.
+- Countdown: ML2_TurretTimer0-7 (copies of shelf tags, 1.5 size). A billboard draws its text about 115 cm x its scale above itself.
+- Rebuild: blender/stun_turret.py <out> (6,288 + 22,200 tris, one 2048 texture) -> uefn/build_stun_turret.py with PART = 'assets', then 'devices'
+  (compile the Verse first). Sound uefn/sfx/Turret_Zap.wav (freesound electric crackle, AtevonHes, CC0, plus a synth sweep; not listened to).
+  Icon: ui/make_slap_icon.py. Picture: refs/stun_turret_2026-12-22.jpg.
+- Pass Blender a full path: a relative <out> once wrote the pictures to C:/blender and mixed two texture layouts.
+
 ## Effects + screens, look plan 7 and 8 (2026-12-21 night, untested in game)
 - Thief: `ThiefGlow` (verse/thief_glow.verse), started in StartCarry, ends on C.Stop or when the character is gone. SM_ThiefBeam + MI_Aura_Thief
   come from uefn/build_thief_beam.py. The light is a Scene Graph sphere_light_component, 60 cd, 7 m, no shadows.

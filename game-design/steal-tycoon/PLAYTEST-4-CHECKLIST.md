@@ -76,6 +76,19 @@ The game is on the fast TEST schedule:
 - [ ] Monster card: the rarity pill has the right colour, SELL is orange, EXIT grey. LEVEL UP is the button you see first.
 - [ ] Rebirth Shop, Wave Shop, Lucky Spin: Close/Exit/Back are grey. Wave bottles are green, blue and purple.
 
+## Stun turret (new 2026-12-22, zaps need 2 players)
+- [ ] The bottom bar has a sixth slot, TURRET. Scroll to it (one step back from SLAP): it lights up and says STUN TURRET.
+- [ ] Fire with it picked while outside your lab: "Stand inside your lab to place your turret", no cash taken.
+- [ ] Fire inside your lab with $100K: it drops near you, $100K is gone, "STUN TURRET ON!". It never lands in a shelf, stand or collect pad.
+- [ ] It looks sharp, its head swings side to side, and you can read the countdown on top from the door.
+- [ ] Fire again while it runs: "Your turret is still on (..s)", no cash taken.
+- [ ] It does not zap you.
+- [ ] 2 players: they walk in and get zapped: lightning, zap sound, freeze about 1 second. Then no zap for 3 seconds.
+- [ ] 2 players: they grab a monster and get zapped: it drops and walks back to its shelf.
+- [ ] 2 players: standing outside the lab, even right at the wall, they never get zapped.
+- [ ] After 60 seconds the turret and countdown are gone, and you can buy another.
+- [ ] Too strong, too weak, or wrong price? Every number is a setting.
+
 ## Slap glove (new, needs 2 players for the hit)
 - [ ] The slimy paw floats at your right side at chest height, fingers pointing right, not on your hand.
 - [ ] It stays with you while you walk, sprint, jump and turn (no lag, no floating away). Also after HOME and after an elimination.

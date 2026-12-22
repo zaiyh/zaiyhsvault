@@ -146,6 +146,7 @@ lab := class:
     var Thieves:int = 0             # monsters being carried out right now (heist alarm)
     var Traps:[]creative_prop = array{}   # armed traps inside the door
     var TrapAt:[]int = array{}            # spot index (0..TrapMax-1) of each trap
+    var TurretLeft:float = 0.0            # seconds left on this lab's stun turret, 0 = none
 
 belt_item := class:
     Index:int
@@ -451,6 +452,13 @@ monster_lab_game := class(creative_device):
     @editable TrapCost:float = 25000.0
     @editable TrapMax:int = 3
     @editable TrapInset:float = 260.0   # cm inside the door
+    @editable TurretCost:float = 100000.0
+    @editable TurretSecs:float = 60.0
+    @editable ZapFreeze:float = 1.0       # seconds frozen by a zap
+    @editable ZapSafe:float = 3.0         # then this long before the turret can zap them again
+    @editable TurretTimers:[]billboard_device = array{}   # ML2_TurretTimer0-7: the countdown over each lab's turret
+    @editable ZapSound:audio_player_device = audio_player_device{}   # ML2_AudioZap, moved to the hit
+    var ZapSafeUntil:[player]float = map{}
     # Code keypad (2026-12-21): 4 dials (each press turns its digit 0-9) + ENTER on the hub code kiosk. Each code once per player.
     @editable CodeDials:[]button_device = array{}   # ML2_CodeDial0-3
     @editable CodeEnter:button_device = button_device{}   # ML2_CodeEnter
@@ -633,6 +641,7 @@ monster_lab_game := class(creative_device):
         set BeltItems = for (I := 0..BeltButtons.Length - 1) do belt_item{Index := I}
         for (J : ShelfJars) do J.Hide()
         for (L := 0..Doors.Length - 1) do ShowLook(L, 0)   # every theme kit starts hidden
+        for (T : TurretTimers) do T.HideText()
         for (T : ShelfTags) do T.HideText()
         for (T : ColorTags) do T.HideText()
         ListenBarTriggers()
@@ -892,21 +901,139 @@ monster_lab_game := class(creative_device):
                 SlapSound.Play()
                 spawn{ SlapSplat(P, FromVector3(At)) }
 
-    # True when a lab's wall is between two spots. A lab is a closed box 20.5 m wide and 16 m deep behind its 2.9 m doorway (traced in the level).
+    # Lab L's inside: a closed box 20.5 m wide and 16 m deep behind its 2.9 m doorway (traced in the level).
+    Inside(L:int, At:vector3)<transacts>:logic =
+        Door := DoorPoint(L, 0.0)
+        Deep := (Door.Y - At.Y) * DoorSide(L)
+        if (Abs(At.X - Door.X) < 1004.0, Deep > 20.0, Deep < 1580.0) then true else false
+
+    # True when a lab's wall is between two spots.
     # shortcut: two players outside at a lab's corner count as clear; trace the wall if that ever matters.
     WallBetween(A:vector3, B:vector3):logic =
         var Wall:logic = false
-        for (L := 0..Doors.Length - 1):
+        for (L := 0..Doors.Length - 1, Inside(L, A) <> Inside(L, B)):
             Door := DoorPoint(L, 0.0)
-            Side := DoorSide(L)
-            DeepA := (Door.Y - A.Y) * Side
-            DeepB := (Door.Y - B.Y) * Side
-            InA := if (Abs(A.X - Door.X) < 1004.0, DeepA > 20.0, DeepA < 1580.0) then true else false
-            InB := if (Abs(B.X - Door.X) < 1004.0, DeepB > 20.0, DeepB < 1580.0) then true else false
-            if (InA <> InB):
-                CrossX := if (T := (DeepA - 20.0) / (DeepA - DeepB), T >= 0.0, T <= 1.0) then A.X + (B.X - A.X) * T else Door.X + 9999.0
-                if (Abs(CrossX - Door.X) > 145.0) then set Wall = true
+            DeepA := (Door.Y - A.Y) * DoorSide(L)
+            DeepB := (Door.Y - B.Y) * DoorSide(L)
+            CrossX := if (T := (DeepA - 20.0) / (DeepA - DeepB), T >= 0.0, T <= 1.0) then A.X + (B.X - A.X) * T else Door.X + 9999.0
+            if (Abs(CrossX - Door.X) > 145.0) then set Wall = true
         Wall
+
+    # ---------- stun turret (stun_turret.verse) ----------
+    # Bar item TURRET: stand in your own lab and press Fire. It drops in front of you, costs TurretCost and runs for TurretSecs.
+    # It turns to the closest intruder in the lab, carrying or not, and zaps: they drop their monster, freeze for ZapFreeze
+    # seconds, then can't be zapped for ZapSafe seconds.
+    PlaceTurret(P:player):void =
+        if (FC := P.GetFortCharacter[], L := LabOf[P], Lab := Labs[L], not Stunned[P]?):
+            Me := FC.GetTransform()
+            if (Lab.TurretLeft > 0.0):
+                Notify(P, "Your turret is still on ({SecsText(Lab.TurretLeft)})")
+            else if (not Inside(L, Me.Translation)?):
+                Notify(P, "Stand inside your lab to place your turret")
+            else if (C := Cash[P], C < TurretCost):
+                Notify(P, "A turret costs ${Short(TurretCost)}")
+            else:
+                Spot := TurretSpot(L, Me)
+                Made := MakeTurret(P, FromTransform(TurretAt(Spot, YawTo(Spot, DoorPoint(L, 0.0)))))
+                if (T := Made?, C := Cash[P], set Cash[P] = C - TurretCost):
+                    set Lab.TurretLeft = TurretSecs
+                    spawn{ RunTurret(L, P, T, Spot) }
+                    Notify(P, "STUN TURRET ON! It zaps anyone who enters your lab")
+                    SavePlayer(P)
+                else:
+                    Notify(P, "The turret didn't start, try again")
+
+    # 1.5 m in front of the player, kept in the clear middle of the lab: off the plinths, collect pads, back stands and doorway
+    # (traced in the level). If that lands on the player, the next direction round is used, so there is always a spot.
+    TurretSpot(L:int, Me:transform)<transacts>:vector3 =
+        Door := DoorPoint(L, 0.0)
+        Facing := YawTo(vector3{}, Me.Rotation.GetLocalForward())
+        var Spot:vector3 = Door
+        var Clear:logic = false
+        for (Turn : array{0.0, 45.0, -45.0, 90.0, -90.0, 135.0, -135.0, 180.0}, not Clear?):
+            Want := Me.Translation + MakeRotationFromYawPitchRollDegrees(Facing + Turn, 0.0, 0.0).GetLocalForward() * 150.0
+            Deep := Clamp((Door.Y - Want.Y) * DoorSide(L), 320.0, 1150.0)
+            set Spot = vector3{X := Clamp(Want.X, Door.X - 260.0, Door.X + 260.0), Y := Door.Y - Deep * DoorSide(L), Z := Door.Z - 1.5}   # lab floor
+            if (FlatGap(Spot, Me.Translation) > 100.0) then set Clear = true
+        Spot
+
+    FlatGap(A:vector3, B:vector3)<transacts>:float = Sqrt((A.X - B.X) * (A.X - B.X) + (A.Y - B.Y) * (A.Y - B.Y))
+    YawTo(A:vector3, B:vector3)<transacts>:float = RadiansToDegrees(ArcTan(B.Y - A.Y, B.X - A.X))
+    TurretAt(Spot:vector3, Yaw:float)<transacts>:transform =
+        transform{Translation := Spot, Rotation := MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}}
+    SecsText(Secs:float):string = if (N := Ceil[Secs]) then "{N}s" else "0s"
+
+    # Closest player in the lab it may zap now, or false. The height check skips anyone up on the roof.
+    TurretTarget(L:int, Owner:player, Spot:vector3):?player =
+        Now := GetSimulationElapsedTime()
+        var Best:float = 99999.0
+        var Found:?player = false
+        for (Q : GetPlayspace().GetPlayers(), Q <> Owner, QC := Q.GetFortCharacter[], QC.IsActive[]):
+            At := QC.GetTransform().Translation
+            Safe := if (S := ZapSafeUntil[Q]) then S else 0.0
+            Gap := FlatGap(At, Spot)
+            if (Now >= Safe, Gap < Best, Abs(At.Z - Spot.Z) < 400.0, Inside(L, At)?):
+                set Best = Gap
+                set Found = option{Q}
+        Found
+
+    RunTurret(L:int, P:player, T:stun_turret, Spot:vector3)<suspends>:void =
+        DoorYaw := YawTo(Spot, DoorPoint(L, 0.0))
+        End := GetSimulationElapsedTime() + TurretSecs
+        var Yaw:float = DoorYaw
+        var Prev:float = GetSimulationElapsedTime()
+        var Shown:string = ""
+        if (Sign := TurretTimers[L]):   # at 1.5 size it draws its text 1.7 m above itself, so this puts it just over the jar
+            if (Sign.TeleportTo[Spot + vector3{X := 0.0, Y := 0.0, Z := 35.0}, Sign.GetTransform().Rotation]) {}
+            Sign.ShowText()
+        loop:
+            Now := GetSimulationElapsedTime()
+            Dt := Now - Prev
+            set Prev = Now
+            if (Now < End, Lab := Labs[L], Lab.Owner? = P) then set Lab.TurretLeft = End - Now else break   # time's up, or the owner left
+            Text := SecsText(End - Now)
+            if (Text <> Shown, Sign := TurretTimers[L]):
+                set Shown = Text
+                Sign.SetText(MakeMsg(Text))
+            Target := TurretTarget(L, P, Spot)
+            if (Q := Target?, QC := Q.GetFortCharacter[]):
+                At := QC.GetTransform().Translation
+                Off := TurnGap(Yaw, YawTo(Spot, At))
+                set Yaw += Clamp(Off, -400.0 * Dt, 400.0 * Dt)
+                if (Abs(Off) < 12.0) then ZapPlayer(P, Q, QC, Spot, Yaw)
+            else:   # nobody to zap: it watches the door
+                set Yaw += Clamp(TurnGap(Yaw, DoorYaw + 35.0 * Sin(Now * 1.3)), -120.0 * Dt, 120.0 * Dt)
+            T.Aim(FromTransform(TurretAt(Spot, Yaw)))
+            Sleep(0.0)
+        T.Remove()
+        if (Sign := TurretTimers[L]) then Sign.HideText()
+        if (Lab := Labs[L]) then set Lab.TurretLeft = 0.0
+
+    # Degrees to turn from A to B the short way round.
+    TurnGap(A:float, B:float)<transacts>:float =
+        var D:float = B - A
+        loop:
+            if (D > 180.0) then set D -= 360.0
+            else if (D < -180.0) then set D += 360.0
+            else break
+        D
+
+    ZapPlayer(P:player, Q:player, QC:fort_character, Spot:vector3, Yaw:float):void =
+        if (set ZapSafeUntil[Q] = GetSimulationElapsedTime() + ZapFreeze + ZapSafe) {}
+        At := QC.GetTransform().Translation
+        From := Spot + MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0).GetLocalForward() * 80.0 + vector3{X := 0.0, Y := 0.0, Z := 80.0}   # the spark ball
+        Pitch := RadiansToDegrees(ArcTan(At.Z - From.Z, FlatGap(From, At)))
+        Long := Distance(From, At) / 100.0   # SM_ZapBolt is 1 m long
+        Frames := for (K := 0..4):
+            FromTransform(transform{Translation := From, Rotation := MakeRotationFromYawPitchRollDegrees(YawTo(From, At), Pitch, K * 73.0), Scale := vector3{X := Long, Y := 1.0, Z := 1.0}})
+        spawn{ ZapBolt(P, Frames) }
+        spawn{ SlapSplat(P, FromVector3(At), ?Tint := MakeColorFromSRGB(0.35, 0.9, 1.0)) }
+        if (ZapSound.TeleportTo[At, IdentityRotation()]) {}
+        ZapSound.Play()
+        DropCarry(Q)
+        spawn{ Stun(Q, QC, ZapFreeze, 0.0) }
+        Notify(Q, "ZAPPED by a stun turret!")
+        Notify(P, "Your turret zapped an intruder!")
 
     # Freezes in place after the knockback has had Delay seconds to carry them.
     Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
@@ -1153,7 +1280,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : MonsterCries + StealAlarms + array{RareAlert, StealAlarm, SlapSound}):
+        for (D : MonsterCries + StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound}):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
@@ -2469,11 +2596,11 @@ monster_lab_game := class(creative_device):
         MakeRotationFromYawPitchRollDegrees(RadiansToDegrees(ArcTan(From.X - To.X, To.Y - From.Y)), 0.0, 0.0)
 
     # +1 if lab L's door is on the +Y side of its plinths, else -1.
-    DoorSide(L:int):float =
+    DoorSide(L:int)<transacts>:float =
         if (D := Doors[L], H := ShelfHome[L * ShelvesPerLab], D.GetTransform().Translation.Y < H.Translation.Y) then -1.0 else 1.0
 
     # Door waypoints in home coords on the floor (barrier origin = floor): Out = in front of the door, In = just inside.
-    DoorPoint(L:int, Offset:float):vector3 =
+    DoorPoint(L:int, Offset:float)<transacts>:vector3 =
         if (D := Doors[L]):
             P := D.GetTransform().Translation
             vector3{X := P.X, Y := P.Y + DoorSide(L) * Offset, Z := P.Z + 35.0}
@@ -2928,11 +3055,11 @@ monster_lab_game := class(creative_device):
         NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
         UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
 
-    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> SLAP.
+    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> TURRET -> SLAP.
     StepBar(A:agent, D:int):void =
         if (P := player[A]):
             Cur := if (S := BarSel[P]) then S else -1
-            Next := if (M := Mod[Cur + 1 + D, 5]) then M - 1 else -1
+            Next := if (M := Mod[Cur + 1 + D, 6]) then M - 1 else -1
             if (set BarSel[P] = Next) {}
             ShowBar(P)
     OnPrevItem(A:agent):void = StepBar(A, -1)
@@ -2941,7 +3068,7 @@ monster_lab_game := class(creative_device):
         if (P := player[A]):
             if (S := BarSel[P], S >= 0) then UseBarItem(P, S) else Slap(P)
 
-    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME"}
+    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET"}
     ShowBar(P:player):void =
         if (W := Huds[P]):
             S := if (X := BarSel[P]) then X else -1
@@ -2950,6 +3077,7 @@ monster_lab_game := class(creative_device):
             set W.Sel2On = (if (S = 2) then true else false)
             set W.Sel3On = (if (S = 3) then true else false)
             set W.Sel4On = SlapPicked(P)
+            set W.Sel5On = (if (S = 4) then true else false)
             set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "SLAP")
         if (G := Gloves[P]) then G.Show(SlapPicked(P))
 
@@ -2963,6 +3091,7 @@ monster_lab_game := class(creative_device):
                 X := Sp.GetTransform()
                 if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
                     Notify(P, "Back home!")
+        else if (Slot = 4) then PlaceTurret(P)
 
     # ---------- V-Bucks Lab Store screen (WBP_LabStore) ----------
     # Opened only by the player (hotbar SHOP/PASSES or the stall in the hub middle). Random items: the first Buy press
