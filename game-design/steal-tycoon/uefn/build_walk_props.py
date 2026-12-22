@@ -5,9 +5,9 @@ X = unreal
 R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'
 EAL = X.EditorAssetLibrary
 sds = X.get_engine_subsystem(X.SubobjectDataSubsystem); L = X.SubobjectDataBlueprintFunctionLibrary
-NEW = ['Stitchy', 'Coatrat', 'Voltjaw', 'Fungo', 'Hexhound', 'Brainstalker', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan']
+NEW = ['Stitchy', 'Coatrat', 'Voltjaw', 'Fungo', 'Hexhound', 'Brainstalker', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Valerie']
 ALL = ['Bootcrab', 'Brainstalker', 'Coatrat', 'Fungo', 'Gloop', 'Gogtoad', 'Grinbat', 'Hexhound', 'Kraklaw', 'Lampgrub',
-       'Mothrax', 'Pogoblin', 'Stitchy', 'Voltjaw', 'Wraplet', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede']
+       'Mothrax', 'Pogoblin', 'Stitchy', 'Voltjaw', 'Wraplet', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede', 'Valerie']
 YAW = globals().get('YAW', {})
 ONLY = globals().get('ONLY')
 OUT = []

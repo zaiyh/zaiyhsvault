@@ -347,3 +347,14 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
   Always photograph the _Walk prop too; its measured size looked right while nothing was visible.
 - Older monsters over 2% on bake_check: Fangrave 7.6, Moldmunch 4.2, Syringler 2.5 (not fixed).
 - A slap is stopped by a LOCKED laser door both ways (WallBetween).
+
+## Valerie, Secret 47 (2026-12-22, compiled, untested in game)
+- zaiyh picked version 3 of refs/concepts/valerie_v2_sheet_2026-12-22.jpg. 48 monsters now (the Monster Book's 2 pages are now full; a 49th opens a
+  third page by itself). Pictures: refs/concepts/valerie_3d_2026-12-22.jpg, refs/valerie_in_uefn_2026-12-22.jpg. 40 Meshy credits.
+- Own aura: MI_Aura_Valerie (uefn/valerie_aura.py), picked by AuraMaterial() in monster_lab_game.verse. No extra props.
+- blender/valerie_fix.py: fangs (painted on the raw texture before baking); weights (hair to head and back, wings to spine, torso by height, eye glow, smudge).
+  Order: fangs -> batch_new9.sh -> rebake_sharp.py valerie valerie 0.002 -> rig_human.sh (5 credits) -> weights. After any new re-bake run weights again on
+  meshy/game/valerie/Valerie_Meshy_Walk_rig.fbx copied to meshy/sharp/valerie/Valerie_Meshy_Walk.fbx; it also copies the new texture layout over.
+- Texture scraps (white bits on a black wing) = two parts of the model sharing one texture spot. blender/uv_overlap.py measures it. Two causes, both fixed for
+  every future re-bake: rebake_sharp.py matched faces by their old texture spot (now by order), and uv_charts.py kept pieces that cover themselves
+  (now split; 2.2% -> 0.00%). Fangrave has 1.33%, so a free re-bake may also fix its bump map.

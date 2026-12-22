@@ -30,7 +30,7 @@ Rarities:[]rarity_info = array:
     rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6, 38, 39, 40}}
     rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8} + (if (NewMonstersLive?) then array{35, 36, 37} else array{})}
     rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10, 41, 42, 43}}
-    rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := true, Pool := array{1, 13, 44, 45, 46}}
+    rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := true, Pool := array{1, 13, 44, 45, 46, 47}}
     # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
     rarity_info{Name := "Extraordinary", Weight := 0.02, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16, 20, 21, 22, 23}}
     rarity_info{Name := "???",       Weight := 0.006, Cost := 500000000.0, Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := true, Pool := array{19, 17, 18}}
@@ -42,12 +42,12 @@ Rarities:[]rarity_info = array:
 MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
     "Beakerbug", "Sludgepup", "Boltmouse", "Petriblob", "Syringler", "Coilsnake", "Moldmunch", "Gaugeowl",
     "Vatgator", "Clonekin", "Magnetmaw", "Reactor Rex", "Hazbrute", "Plasmaray",
-    "Chompvine", "Shockfin", "Scalpede", "Vialwidow", "Shardhulk", "Dreadlure", "Plaguebeak", "Rustreaper", "Cryotitan"}   # batch 3, 2026-12-22
+    "Chompvine", "Shockfin", "Scalpede", "Vialwidow", "Shardhulk", "Dreadlure", "Plaguebeak", "Rustreaper", "Cryotitan", "Valerie"}   # batch 3, 2026-12-22
 
 # Height in cm of each monster's prop at rarity scale 1 (same order as MonsterNames), measured from the PB_Mon_ props in UEFN.
 # Trait effects are built for a 120 cm monster and scaled by Height / 120 so crowns sit on the head (2026-12-20).
 MonsterHeights:[]float = array{69.0, 149.0, 149.0, 142.0, 149.0, 96.0, 91.0, 90.0, 108.0, 83.0, 78.0, 149.0, 150.0, 146.0, 97.0, 150.0, 139.0, 138.0, 135.0, 150.0, 138.0, 133.0, 149.0, 150.0, 114.0, 141.0, 112.0, 95.0, 85.0, 130.0, 149.0, 149.0, 117.0, 149.0, 115.0, 92.0, 141.0, 74.0,
-    100.0, 85.0, 82.0, 96.0, 126.0, 102.0, 116.0, 114.0, 124.0}
+    100.0, 85.0, 82.0, 96.0, 126.0, 102.0, 116.0, 114.0, 124.0, 120.0}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).

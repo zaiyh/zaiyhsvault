@@ -75,7 +75,7 @@ def kid(e, i): return [c for c in e.elems if c is not None and c.id == i]
 
 
 def patch(src, dst):
-    root, ver = parse_fbx.parse(src); done = 0; err = 0.0
+    root, ver = parse_fbx.parse(src); done = 0; err = 0.0; far = 0
     for g in kid(kid(root, b'Objects')[0], b'Geometry'):
         for L in kid(g, b'LayerElementUV')[:1]:
             u, ix = kid(L, b'UV')[0], kid(L, b'UVIndex')
@@ -83,10 +83,13 @@ def patch(src, dst):
             pv = np.array(kid(g, b'PolygonVertexIndex')[0].props[0]); assert len(pv) == len(q) and (pv[2::3] < 0).all() and (pv < 0).sum() * 3 == len(pv)
             f = q.reshape(-1, 3, 2); r = np.empty_like(f)
             for k in range(len(f)):
-                c = f[k].mean(0); _, j, _ = kd.find((c[0], c[1], 0)); o, w = old[j * 3:j * 3 + 3], new[j * 3:j * 3 + 3]
+                # same place in the file first; the search by old UV mixes faces up where the old layout overlaps (Valerie's wing, 2026-12-22)
+                if len(f) == len(cen) and np.abs(f[k] - old[k * 3:k * 3 + 3]).max() < 1e-4: j = k
+                else: c = f[k].mean(0); _, j, _ = kd.find((c[0], c[1], 0)); far += 1
+                o, w = old[j * 3:j * 3 + 3], new[j * 3:j * 3 + 3]
                 D = np.abs(f[k][:, None] - o[None]).max(2); m = D.argmin(1); err = max(err, float(D.min(1).max())); r[k] = w[m]
             u.props[0] = r.reshape(-1); ix[0].props[0] = np.arange(len(q), dtype='i4'); done += len(f)
-    encode_bin.write(dst, conv(root), ver); print('UVERR', N, os.path.basename(src), 'faces', done, 'of', len(cen), 'err', round(err, 6), flush=True)
+    encode_bin.write(dst, conv(root), ver); print('UVERR', N, os.path.basename(src), 'faces', done, 'of', len(cen), 'err', round(err, 6), 'searched', far, flush=True)
 
 
 encode_orig = encode_bin.FBXElem.add_float64_array

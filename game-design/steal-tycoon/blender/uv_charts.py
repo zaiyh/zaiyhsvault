@@ -23,6 +23,37 @@ def root(p, a):
 def signed(t): return .5 * ((t[:, 1, 0] - t[:, 0, 0]) * (t[:, 2, 1] - t[:, 0, 1]) - (t[:, 2, 0] - t[:, 0, 0]) * (t[:, 1, 1] - t[:, 0, 1]))
 
 
+def split(tri, faces, near, cell):
+    """smart_project can lay a front layer over the layer behind it when they join somewhere (Valerie's wing on her hair, 2026-12-22): both then
+    share texels. Grows pieces face by face; a face that would cover its own piece starts another one. Returns {face: piece number}."""
+    left = set(faces); out = {}; n = 0
+    def cells(f):
+        t = tri[f] / cell; x0, y0 = np.floor(t.min(0)).astype(int); x1, y1 = np.ceil(t.max(0)).astype(int); gx, gy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); P = np.stack([gx.ravel(), gy.ravel()], 1) + .5
+        e = np.stack([(v[0] - u[0]) * (P[:, 1] - u[1]) - (v[1] - u[1]) * (P[:, 0] - u[0]) for u, v in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))]); return [tuple(c) for c in (P[(e > 0).all(0) | (e < 0).all(0)] - .5).astype(int)]
+    C = {f: cells(f) for f in faces}
+    while left:
+        go = [max(left, key=lambda f: len(C[f]))]; seen = set(go); used = set()
+        while go:
+            f = go.pop(0)
+            if sum(c in used for c in C[f]) > .03 * len(C[f]): continue
+            used.update(C[f]); out[f] = n; left.discard(f)
+            for g in near.get(f, ()):
+                if g in left and g not in seen: seen.add(g); go.append(g)
+        n += 1
+    return out
+
+
+def covered(q, R=2048):
+    """Faces that share texels with an earlier face: {face: shared texels}. The smaller face of each pair is the one named."""
+    t = q * R - .5; ar = abs(signed(t)); own = np.full((R, R), -1); out = {}
+    for f in np.argsort(-ar):
+        a, b, c = t[f]; x0, y0 = np.maximum(np.floor(t[f].min(0)).astype(int), 0); x1, y1 = np.minimum(np.ceil(t[f].max(0)).astype(int), R - 1); X, Y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        e = [(v[0] - u[0]) * (Y - u[1]) - (v[1] - u[1]) * (X - u[0]) for u, v in ((a, b), (b, c), (c, a))]; k = ((e[0] > 0) & (e[1] > 0) & (e[2] > 0)) | ((e[0] < 0) & (e[1] < 0) & (e[2] < 0)); X, Y = X[k], Y[k]; w = int((own[Y, X] >= 0).sum())
+        if w > 1: out[int(f)] = w
+        else: own[Y, X] = f
+    return out
+
+
 def layout(o, gap=0.003, small=0.0008, angle=66):
     m = o.data; n = len(m.polygons); assert len(m.loops) == n * 3
     edit(lambda: bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=0.0), lambda: bpy.ops.uv.average_islands_scale())
@@ -32,12 +63,12 @@ def layout(o, gap=0.003, small=0.0008, angle=66):
     by = {}
     for f in range(n):
         for k in range(3): by.setdefault(LE[f, k], []).append((f, k))
-    p = list(range(n)); link = []
+    p = list(range(n)); link = []; near = {}
     for e, w in by.items():
         if len(w) != 2: continue
         (f, k), (g, j) = w; a, b = first[f, k], first[f, (k + 1) % 3]; c, d = first[g, j], first[g, (j + 1) % 3]
         if V[f, k] != V[g, j]: c, d = d, c
-        if abs(a - c).max() + abs(b - d).max() < 1e-5: p[root(p, f)] = root(p, g)
+        if abs(a - c).max() + abs(b - d).max() < 1e-5: p[root(p, f)] = root(p, g); near.setdefault(f, []).append(g); near.setdefault(g, []).append(f)
         else: link.append((f, g, float(np.linalg.norm(co[V[f, k]] - co[V[f, (k + 1) % 3]]))))
     base = np.array([root(p, f) for f in range(n)]); A = {}; N = {}; nb = {}
     for f in range(n): r = base[f]; A[r] = A.get(r, 0) + ar[f]; N[r] = N.get(r, 0) + nor[f] * ar[f]
@@ -74,7 +105,17 @@ def layout(o, gap=0.003, small=0.0008, angle=66):
             f = lambda u, v: (v[0] - u[0]) * (P[:, 1] - u[1]) - (v[1] - u[1]) * (P[:, 0] - u[0]); e0, e1, e2 = f(a, b), f(b, c), f(c, a)
             for z in np.nonzero(((e0 >= 0) & (e1 >= 0) & (e2 >= 0)) | ((e0 <= 0) & (e1 <= 0) & (e2 <= 0)))[0]: key = (gx.ravel()[z], gy.ravel()[z]); cov[key] = cov.get(key, 0) + 1
         lap[i] = sum(1 for v in cov.values() if v > 1) / max(1, len(cov))
-    bad = (fold > .002) | (worst > .12) | (lap > .012); back = bad[ix]
-    sc = math.sqrt(k / (abs(signed(first)).sum() / ar.sum())); q[back] = first[back] * sc + 50; put(o, q)
+    bad = (fold > .002) | (worst > .12) | (lap > .002); back = bad[ix]
+    sc = math.sqrt(k / (abs(signed(first)).sum() / ar.sum())); q[back] = first[back] * sc + 50; cell = math.sqrt(abs(signed(first)).sum() / 2e6); cut = 0
+    for r in np.unique(base[back]):
+        w = split(first, np.nonzero(base == r)[0].tolist(), near, cell); cut += max(w.values())
+        for f, i in w.items(): q[f] += (i * 7, 0)
+    put(o, q)
     edit(lambda: bpy.ops.uv.average_islands_scale(), lambda: bpy.ops.uv.pack_islands(rotate=True, scale=True, shape_method='CONCAVE', margin_method='FRACTION', margin=gap))
-    z = get(o); return dict(smart=len(A), charts=len(ids), bad=int(bad.sum()), back=round(100 * ar[back].sum() / ar.sum(), 1), used=round(float(abs(signed(z)).sum()), 3))
+    laps = []
+    for _ in range(3):   # whatever still covers something else becomes its own little piece
+        z = get(o); c = covered(z); laps.append((len(c), sum(c.values())))
+        if len(c) < 20: break
+        for i, f in enumerate(c): z[f] += (3 + i % 50 * 2, 3 + i // 50 * 2)
+        put(o, z); edit(lambda: bpy.ops.uv.pack_islands(rotate=True, scale=True, shape_method='CONCAVE', margin_method='FRACTION', margin=gap * .5))
+    z = get(o); return dict(laps=laps, smart=len(A), charts=len(ids), bad=int(bad.sum()), cut=cut, back=round(100 * ar[back].sum() / ar.sum(), 1), used=round(float(abs(signed(z)).sum()), 3))

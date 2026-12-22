@@ -150,5 +150,7 @@ Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Se
 - [ ] Buy a few: they walk home (legs moving, not sliding or vanishing) and stand on the plinth facing out.
 - [ ] Each has its own cry near you, not too loud.
 - [ ] Open one's card: its own picture shows, plus the right name and price.
-- [ ] Monster Book: 47 monsters over 2 pages, and your old finds are still there.
+- [ ] Monster Book: 48 monsters over 2 pages, and your old finds are still there.
 - [ ] Still smooth with several on the belt and in the labs? They have more detail than most older ones.
+- [ ] **Valerie** (Secret vampire, white hair, sweater and overalls, small wings): deep blood-red aura, not black like the other Secrets and not
+      mixed up with the lighter red of Mythic. Walks home with her hair hanging still. Her bat squeak sounds right. Her card shows her.

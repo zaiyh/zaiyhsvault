@@ -110,6 +110,10 @@ RarityMaterial(R:int):material =
         8 => Materials.MI_Aura_Unknown{}
         _ => Materials.MI_Aura_Secret{}
 
+# Valerie (47) has her own blood-red aura.
+AuraMaterial(Roll:jar_roll):material =
+    if (SpeciesOf(Roll) = 47) then Materials.MI_Aura_Valerie{} else RarityMaterial(Roll.Rarity)
+
 NoProp()<transacts>:?creative_prop = false
 
 # Lucky Wheel wedge weights, clockwise from the pointer (x2 5m, cash, x2 10m, +5 luck, x2 5m, +15 luck, x2 10m, x2 30m)
@@ -1482,6 +1486,7 @@ monster_lab_game := class(creative_device):
             set W.Pic44 = (if (Sp = 44) then true else false)
             set W.Pic45 = (if (Sp = 45) then true else false)
             set W.Pic46 = (if (Sp = 46) then true else false)
+            set W.Pic47 = (if (Sp = 47) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
             set W.Rar0 = (if (Roll.Rarity = 0) then true else false)
@@ -2547,7 +2552,7 @@ monster_lab_game := class(creative_device):
             Leg1 := if (FromGate?) then Distance(Corner, Merge) * PerCm else 0.0
             Leg2 := if (FromGate?) then (BeltLength - StarMergeAt) * PerCm else BeltSeconds
             Low := vector3{X := 0.0, Y := 0.0, Z := 60.0}
-            Jar.SetMaterial(RarityMaterial(Item.Roll.Rarity))
+            Jar.SetMaterial(AuraMaterial(Item.Roll))
             if (Jar.TeleportTo[RingAt(Start, IdentityRotation(), ?Sc := AuraScale(Item.Roll))]) {}
             if (B.TeleportTo[Start + BtnUp, IdentityRotation()]) {}
             Jar.Show()
@@ -2664,7 +2669,7 @@ monster_lab_game := class(creative_device):
             set Slot.Level = 1
             if (Owner := Lab.Owner?) then LogFound(Owner, Roll)
             Idx := L * ShelvesPerLab + S
-            Jar.SetMaterial(RarityMaterial(Roll.Rarity))
+            Jar.SetMaterial(AuraMaterial(Roll))
             if (Jar.TeleportTo[RingAt(From, Home.Rotation, ?Sc := AuraScale(Roll))]) {}
             Jar.Show()
             ShowTag(Idx, Roll, From, false)
