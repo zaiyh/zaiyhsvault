@@ -265,7 +265,8 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - All 38 are done (2026-12-21 21:45 EST), each looked at in the editor: refs/monsters_sharp_2026-12-21.jpg. The 12 variants sit on top unchanged.
 - EDITOR PICTURES LIE ABOUT SHARPNESS: a scene capture gets small streamed copies of every texture. For pictures run uefn/full_res_pictures.py with
   `FULL = True` in front, take them, run it with `FULL = False`. Never save the project in between (38 always-loaded monsters cost phones memory).
-  How sharp the game shows them is NOT confirmed (his last video is 720p). If they still look blurry in game, never_stream is the next thing to try.
+  How sharp the game shows them is NOT confirmed (his last video is 720p). never_stream is NOT a way out: UEFN's own check refuses it
+  ("Texture needs to support streaming"), so nothing could be uploaded with it on.
 - Brainstalker's head was a flat pink ball: the "height glow" (4.0, 0.6, 2.2) drowned the brain. Now 0.2, 0.03, 0.11 with GlowStrength 1.5
   (make_glow_material.py). It still glows and pulses.
 - Idea, not done (his call): most variants (Cosmic, Molten, Gold...) hide the monster's face. Keeping the eyes visible would tell monsters apart.
