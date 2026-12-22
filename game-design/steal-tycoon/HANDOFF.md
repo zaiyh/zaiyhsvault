@@ -242,6 +242,18 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Not used: held_item_template (Beta since 42.30, so "custom weapons = guns only" above is outdated). A forum report says held items vanish
   while sprinting; the thread is tagged both Fixed and ByDesign.
 
+## Ghost Cloak (2026-12-22, compiled, untested in game)
+- zaiyh asked for it by name and said yes to: $50K per use, 10 s invisible, 45 s wait after it ends, 1.25x speed. Steal a Brainrot's Invisibility Cloak
+  (fan wiki): $300K once at 4 rebirths, 2x speed, no time limit, no gear while carrying.
+- Bar item 5 CLOAK -> UseCloak / RunCloak / EndCloak in monster_lab_game.verse ("ghost cloak" section). Settings: CloakCost, CloakSecs, CloakWait. If
+  CloakSecs goes above 10, raise ML2_CloakSpeed's Effect Duration too.
+- Ends early on a grab, a slap, hitting someone, or any hit taken: EndCloak sits in StartCarry, Slap, OnHit and at the top of DropCarry.
+- Hidden: body = fort_character.Hide(); paw = GloveOut; held weapon = PutAway (bar_items.verse), because Hide() leaves held items in the air (Epic forum
+  bug 2720161); name tag = ML2_GhostSelector -> class 2 (ML2_GhostClass: copy of class 1 with Always Show Name Plates = Always Hide).
+  After a session grep the log for "ML cloak:" (1 item put away = good, 0 = the weapon floats).
+- Smoke: GhostPuff in slap_glove.verse (NS_Trait_Demon in pale violet). Sound: uefn/make_ghost_sfx.py, made from scratch, not listened to.
+- Rebuild: blender/ghost_cloak_icon.py -> ui/make_slap_icon.py; compile, then uefn/build_ghost_cloak.py. Picture: refs/ghost_cloak_2026-12-22.jpg.
+
 ## Stun turret (2026-12-22, compiled, untested in game)
 - zaiyh asked for it ("Build it"). Bar item 4 TURRET -> PlaceTurret in monster_lab_game.verse ("stun turret" section); model and bolt entities in
   verse/stun_turret.verse. Settings on the game device: TurretCost 100000 (Claude's guess), TurretSecs 60, ZapFreeze 1, ZapSafe 3.

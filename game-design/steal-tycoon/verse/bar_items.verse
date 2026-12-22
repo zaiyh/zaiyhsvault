@@ -41,3 +41,11 @@ GiveBarItems(P:player):[]monster_bar_item =
 StillHeld(Have:[]monster_bar_item)<decides><transacts>:void =
     C := Have[0]
     C.GetParentInventory[]
+
+# Puts away anything P is holding and returns it, for the Ghost Cloak: fort_character.Hide() leaves held items floating in the air (Epic forum bug 2720161).
+PutAway(P:player):[]item_component =
+    var Put:[]item_component = array{}
+    for (Child : P.GetEntities(), Root := Child.GetComponent[inventory_component], Sub : Root.FindInventories()):
+        Holding := Sub.GetEquippedItems()
+        for (Held : Holding, Item := Held.GetComponent[item_component], Item.Unequip().GetSuccess[]) do set Put += array{Item}
+    Put

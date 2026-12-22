@@ -13,6 +13,7 @@ using { /Verse.org/Random }
 using { /Verse.org/Colors }
 using { /Verse.org/Assets }
 using { /Verse.org/Input }
+using { /UnrealEngine.com/Itemization }
 using { /Fortnite.com/Input/Character }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
@@ -459,6 +460,15 @@ monster_lab_game := class(creative_device):
     @editable TurretTimers:[]billboard_device = array{}   # ML2_TurretTimer0-7: the countdown over each lab's turret
     @editable ZapSound:audio_player_device = audio_player_device{}   # ML2_AudioZap, moved to the hit
     var ZapSafeUntil:[player]float = map{}
+    @editable CloakCost:float = 50000.0   # per use
+    @editable CloakSecs:float = 10.0
+    @editable CloakWait:float = 45.0      # from the moment it ends
+    @editable GhostClass:class_and_team_selector_device = class_and_team_selector_device{}   # ML2_GhostSelector: class 2 = class 1 without a name tag
+    @editable CloakSpeed:movement_modulator_device = movement_modulator_device{}   # ML2_CloakSpeed: 1.25x
+    @editable CloakSound:audio_player_device = audio_player_device{}   # ML2_AudioCloak, moved to the puff
+    var CloakEnd:[player]float = map{}      # sim time it runs out; 0 = visible
+    var CloakReady:[player]float = map{}
+    var CloakHeld:[player][]item_component = map{}   # what was put away, handed back at the end
     # Code keypad (2026-12-21): 4 dials (each press turns its digit 0-9) + ENTER on the hub code kiosk. Each code once per player.
     @editable CodeDials:[]button_device = array{}   # ML2_CodeDial0-3
     @editable CodeEnter:button_device = button_device{}   # ML2_CodeEnter
@@ -831,6 +841,7 @@ monster_lab_game := class(creative_device):
     # ---------- combat ----------
     OnHit(Who:agent, R:damage_result):void =
         DropCarry(Who)
+        if (By := R.Instigator?, Hitter := By.GetInstigatorAgent[]) then EndCloak(Hitter)
         if (FC := Who.GetFortCharacter[]):
             if (FC.GetHealth() <= KnockAt):
                 FC.SetHealth(MaxHealth)
@@ -859,10 +870,11 @@ monster_lab_game := class(creative_device):
         if (Old := Gloves[P], Old.Char = FC) then return   # one glove per character
         G := MakeSlapGlove(FC)
         if (set Gloves[P] = G) {}
-        G.Show(SlapPicked(P))
+        G.Show(GloveOut(P))
         G.Run(P)
 
     SlapPicked(P:player):logic = if (S := BarSel[P], S >= 0) then false else true
+    GloveOut(P:player):logic = if (Cloaked(P)?) then false else SlapPicked(P)
 
     # Fire with the glove out: it swings, and the closest player in front is knocked back and drops any monster.
     # Not while carrying: a thief must stay catchable (same rule as the speed item).
@@ -874,6 +886,7 @@ monster_lab_game := class(creative_device):
             if (Carrying[P]):
                 Notify(P, "Can't slap while carrying a monster")
             else:
+                EndCloak(P)
                 G.Slap()
                 spawn{ SlapLand(P, FC) }
 
@@ -1035,6 +1048,68 @@ monster_lab_game := class(creative_device):
         Notify(Q, "ZAPPED by a stun turret!")
         Notify(P, "Your turret zapped an intruder!")
 
+    # ---------- ghost cloak ----------
+    # Bar item CLOAK: invisible for CloakSecs. A grab, a slap or any hit ends it early (EndCloak in StartCarry, Slap and
+    # DropCarry). Turrets, slaps and locked doors work on an invisible player as on anyone else.
+    Cloaked(P:player)<transacts>:logic = if (E := CloakEnd[P], E > 0.0) then true else false
+
+    UseCloak(P:player):void =
+        Now := GetSimulationElapsedTime()
+        if (Cloaked(P)?) then Notify(P, "You're already invisible")
+        else if (Carrying[P]) then Notify(P, "Can't hide while carrying a monster")
+        else if (R := CloakReady[P], Now < R) then Notify(P, "Ghost Cloak ready in {SecsText(R - Now)}")
+        else if (C := Cash[P], C < CloakCost) then Notify(P, "The Ghost Cloak costs ${Short(CloakCost)} a use")
+        else if (not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[], C := Cash[P], set Cash[P] = C - CloakCost, set CloakEnd[P] = Now + CloakSecs):
+            spawn{ RunCloak(P, FC) }
+            SavePlayer(P)
+
+    RunCloak(P:player, FC:fort_character)<suspends>:void =
+        CloakPuff(P, FC)
+        FC.Hide()
+        SwitchClass(P, FC, GhostClass)
+        SpeedBoost.Deactivate(P)   # invisible at 1.6x can't be caught
+        CloakSpeed.Activate(P)
+        Held := PutAway(P)
+        Print("ML cloak: on, put {Held.Length} held items away")   # expect 1 (the weapon); 0 = it floats in the air
+        if (set CloakHeld[P] = Held) {}
+        Notify(P, "You're INVISIBLE! Grabbing or slapping ends it")
+        var Shown:string = ""
+        loop:
+            End := if (E := CloakEnd[P]) then E else 0.0
+            Left := End - GetSimulationElapsedTime()
+            if (Left <= 0.0 or not FC.IsActive[]) then break
+            PutAway(P)   # scrolling can pull a weapon out again
+            Text := SecsText(Left)
+            if (Text <> Shown):
+                set Shown = Text
+                ShowBar(P)
+            Sleep(0.1)
+        EndCloak(P)
+
+    EndCloak(A:agent):void =
+        if (P := player[A], Cloaked(P)?, set CloakEnd[P] = 0.0, set CloakReady[P] = GetSimulationElapsedTime() + CloakWait):
+            CloakSpeed.Deactivate(P)
+            if (FC := P.GetFortCharacter[], FC.IsActive[]):   # knocked out: OnSpawned sets the class and a new body is visible
+                SwitchClass(P, FC, SlowSprint)
+                FC.Show()
+                CloakPuff(P, FC)
+            if (Held := CloakHeld[P]) then for (I : Held) do I.Equip()
+            ShowBar(P)
+            Notify(P, "You're visible again")
+
+    # A class change may reset health to the class's own maximum, so put both back.
+    SwitchClass(P:player, FC:fort_character, To:class_and_team_selector_device):void =
+        Health := FC.GetHealth()
+        To.ChangeClass(P)
+        FC.SetMaxHealth(MaxHealth)
+        FC.SetHealth(Health)
+
+    CloakPuff(P:player, FC:fort_character):void =
+        At := FC.GetTransform().Translation
+        spawn{ GhostPuff(P, FromVector3(At)) }
+        if (CloakSound.TeleportTo[At, IdentityRotation()]) {}
+        CloakSound.Play()
+
     # Freezes in place after the knockback has had Delay seconds to carry them.
     Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
         if (Stunned[Who]) then return
@@ -1051,6 +1126,7 @@ monster_lab_game := class(creative_device):
     UseSpeed(P:player):void =
         Now := GetSimulationElapsedTime()
         if (Carrying[P]) then Notify(P, "No speed boost while carrying a monster")
+        else if (Cloaked(P)?) then Notify(P, "No speed boost while invisible")
         else if (R := BoostReady[P], Now < R):
             Left := if (C := Ceil[R - Now]) then C else 1
             Notify(P, "Speed boost ready in {Left}s")
@@ -2685,6 +2761,7 @@ monster_lab_game := class(creative_device):
             HideShelfTag(L * ShelvesPerLab + S)
             if (set Carrying[A] = C) {}
             SpeedBoost.Deactivate(A)                       # no boosting away with a stolen monster
+            EndCloak(A)
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
             if (FC := A.GetFortCharacter[]):
@@ -2777,6 +2854,7 @@ monster_lab_game := class(creative_device):
 
     # Hit, eliminated or left while carrying: the monster drops to the floor and walks back to its plinth.
     DropCarry(A:agent):void =
+        EndCloak(A)   # every hit, trap and knock-out comes through here
         if (C := Carrying[A]):
             InLab := LabAt(A)
             EndCarry(A, C)
@@ -3055,11 +3133,11 @@ monster_lab_game := class(creative_device):
         NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
         UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
 
-    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> TURRET -> SLAP.
+    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> TURRET -> CLOAK -> SLAP.
     StepBar(A:agent, D:int):void =
         if (P := player[A]):
             Cur := if (S := BarSel[P]) then S else -1
-            Next := if (M := Mod[Cur + 1 + D, 6]) then M - 1 else -1
+            Next := if (M := Mod[Cur + 1 + D, 7]) then M - 1 else -1
             if (set BarSel[P] = Next) {}
             ShowBar(P)
     OnPrevItem(A:agent):void = StepBar(A, -1)
@@ -3068,7 +3146,7 @@ monster_lab_game := class(creative_device):
         if (P := player[A]):
             if (S := BarSel[P], S >= 0) then UseBarItem(P, S) else Slap(P)
 
-    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET"}
+    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET", "GHOST CLOAK"}
     ShowBar(P:player):void =
         if (W := Huds[P]):
             S := if (X := BarSel[P]) then X else -1
@@ -3078,8 +3156,11 @@ monster_lab_game := class(creative_device):
             set W.Sel3On = (if (S = 3) then true else false)
             set W.Sel4On = SlapPicked(P)
             set W.Sel5On = (if (S = 4) then true else false)
-            set W.BarNameText = MakeMsg(if (N := BarNames[S]) then N else "SLAP")
-        if (G := Gloves[P]) then G.Show(SlapPicked(P))
+            set W.Sel6On = (if (S = 5) then true else false)
+            set W.BarNameText = MakeMsg(
+                if (E := CloakEnd[P], E > 0.0) then "INVISIBLE {SecsText(E - GetSimulationElapsedTime())}"
+                else if (N := BarNames[S]) then N else "SLAP")
+        if (G := Gloves[P]) then G.Show(GloveOut(P))
 
     UseBarItem(P:player, Slot:int):void =
         if (Slot = 0) then OpenLabStore(P, 0)
@@ -3092,6 +3173,7 @@ monster_lab_game := class(creative_device):
                 if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
                     Notify(P, "Back home!")
         else if (Slot = 4) then PlaceTurret(P)
+        else if (Slot = 5) then UseCloak(P)
 
     # ---------- V-Bucks Lab Store screen (WBP_LabStore) ----------
     # Opened only by the player (hotbar SHOP/PASSES or the stall in the hub middle). Random items: the first Buy press

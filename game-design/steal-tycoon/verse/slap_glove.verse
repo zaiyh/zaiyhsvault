@@ -108,3 +108,16 @@ SlapSplat(P:player, At:vector3, ?Tint:color = MakeColorFromSRGB(0.9, 1.0, 0.15))
         E.SetGlobalTransform(transform{Translation := At})
         Sleep(2.0)
         E.RemoveFromParent()
+
+# Pale smoke where a Ghost Cloak player vanishes or comes back.
+GhostPuff(P:player, At:vector3)<suspends>:void =
+    if (Sim := P.GetSimulationEntity[]):
+        E := entity{}
+        Smoke := FX.NS_Trait_Demon{Entity := E, Color := MakeColorFromSRGB(0.6, 0.55, 0.85)}
+        E.AddComponents(array{Smoke})
+        Sim.AddEntities(array{E})
+        E.SetGlobalTransform(transform{Translation := At})
+        Sleep(0.6)
+        Smoke.Stop()   # the puffs already out drift off by themselves
+        Sleep(2.0)
+        E.RemoveFromParent()

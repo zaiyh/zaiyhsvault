@@ -77,7 +77,7 @@ The game is on the fast TEST schedule:
 - [ ] Rebirth Shop, Wave Shop, Lucky Spin: Close/Exit/Back are grey. Wave bottles are green, blue and purple.
 
 ## Stun turret (new 2026-12-22, zaps need 2 players)
-- [ ] The bottom bar has a sixth slot, TURRET. Scroll to it (one step back from SLAP): it lights up and says STUN TURRET.
+- [ ] The bottom bar has a TURRET slot. Scroll to it (two steps back from SLAP): it lights up and says STUN TURRET.
 - [ ] Fire with it picked while outside your lab: "Stand inside your lab to place your turret", no cash taken.
 - [ ] Fire inside your lab with $100K: it drops near you, $100K is gone, "STUN TURRET ON!". It never lands in a shelf, stand or collect pad.
 - [ ] It looks sharp, its head swings side to side, and you can read the countdown on top from the door.
@@ -87,6 +87,21 @@ The game is on the fast TEST schedule:
 - [ ] 2 players: they grab a monster and get zapped: it drops and walks back to its shelf.
 - [ ] 2 players: standing outside the lab, even right at the wall, they never get zapped.
 - [ ] After 60 seconds the turret and countdown are gone, and you can buy another.
+- [ ] Too strong, too weak, or wrong price? Every number is a setting.
+
+## Ghost Cloak (new 2026-12-22, being hidden from others needs 2 players)
+- [ ] The bottom bar has a seventh slot, CLOAK. Scroll to it (one step back from SLAP): it lights up and says GHOST CLOAK.
+- [ ] Fire with less than $50K: "The Ghost Cloak costs $50K a use", no cash taken.
+- [ ] Fire with $50K: a puff of pale smoke and a ghostly whoosh, $50K is gone, you disappear, and the words over the bar count down INVISIBLE 10s, 9s...
+- [ ] Your weapon and the slimy paw disappear too. Scroll while invisible: nothing pops back into your hand.
+- [ ] You move a little faster. SPEED says "No speed boost while invisible".
+- [ ] After 10 seconds: smoke, you're visible, your weapon is back in your hand, normal speed.
+- [ ] Fire again right away: "Ghost Cloak ready in 45s", no cash taken.
+- [ ] Use it, then slap: you turn visible and the slap still happens.
+- [ ] Use it, then take a hit: you turn visible, and you are NOT knocked out by one small hit.
+- [ ] 2 players: they can't see you at all: no body, no weapon in the air, no paw, no name. Can they hear your footsteps?
+- [ ] 2 players: grab their monster while invisible: you turn visible at once, with the red light and the monster over your head.
+- [ ] 2 players: a locked door still stops you, and their turret still zaps you.
 - [ ] Too strong, too weak, or wrong price? Every number is a setting.
 
 ## Slap glove (new, needs 2 players for the hit)
