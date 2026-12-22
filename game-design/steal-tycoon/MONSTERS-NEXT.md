@@ -67,3 +67,8 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 - **Luck multiplies the trait rate** on the Star Side. The more Luck you have, the more often a trait (Crowned ... Demon) spawns. The odds table in the Lab Store's Luck tab then also shows trait chances now -> after.
 - Map work: belt path + a STAR-style gate (star shape, not a clover; zaiyh 2026-12-20) where the Star Side path starts, joining the main belt, styled from his video frames (pull matching frames before building).
 - Open for zaiyh when we build it: should the Star Side's monsters cost more, or only be open above some Luck level?
+
+## Batch 3 idea: 9 threats for Epic, Mythic, Secret (2026-12-22, zaiyh OK'd ~3,400 ElevenLabs credits for concepts)
+Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Secret: Plaguebeak, Rustreaper, Cryotitan.
+All 9 prompts sit ready in ElevenLabs flow Hs40kb5rE27dNjdwQhUg (nodes not run: their server rejected every run on 2026-12-22, nothing charged).
+Run them with creative_run_flow_nodes, 2 each. A quick web search found no game using these names. Nothing goes to Meshy until he picks.

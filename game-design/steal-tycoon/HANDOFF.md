@@ -272,6 +272,20 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Idea, not done (his call): most variants (Cosmic, Molten, Gold...) hide the monster's face. Keeping the eyes visible would tell monsters apart.
 - Thumbnail retaken sharp: publish/thumbnail_v2_1920x1080.jpg (the old one is untouched). Spiralord's face shows, the subtitle moved down, no cut-out holes.
 
+## Download size, measured (2026-12-22, saved and validated, untested in game)
+- uefn/size_report.py gives the real size of every file in the last upload. 2026-12-21 17:11 upload: 353 MB = monster textures 148, prop models 54,
+  prop and look textures ~100, the rest small.
+- UEFN ships textures at 2048 at most, whatever the source is: the 4K prop maps were the same size as the 2K ones (1.4-2.8 MB). So 4096 sources only help
+  when baking, and a cap of 2048 saves nothing. A cap of 1024 does (memory in the editor drops 75 -> 19 MB for 14 maps).
+- Unused files cost nothing: 90 leftovers (old Grinbat, old lab) were 0.08 MB of the upload. Left in place.
+- zaiyh's Fortnite runs in Performance mode (es31, Nanite off), like many players. There the FALLBACK mesh shows. The hub props had 200k Nanite
+  triangles nobody in that mode sees, and only 3-22k in the fallback: torn pipes on the Fuse Machine, crooked Star Gate edges. uefn/prop_detail.py:
+  Nanite 50k, fallback 8-30k, bump maps 1024. Before/after: refs/props_before_after_2026-12-22.jpg. The editor's scene capture shows the fallback too.
+- Estimate now: about 245-270 MB of 400 (monster bump maps ~65 MB less since that upload, props ~40 MB less). Only the next upload confirms it.
+- Still possible: the 8 lab-look bump maps to 1024 (~15 MB), SM_LabPodGlass (74k triangles, 3.6 MB). Not done.
+- UEFN froze 2026-12-22 00:54 EST (GPU timeout after hours idle, cause unknown). Restart: Start Menu shortcut, then open_project(p, True); without True the
+  project opens on an empty Untitled map and LevelEditorSubsystem.load_level('/501b7e32-.../MonsterLab') is needed.
+
 ## Bug hunt 2 (2026-12-21 night, compiled, untested in game)
 Read all the Verse and every device setting. Fixed in monster_lab_game.verse unless a file is named:
 - Fortnite allows 100 spawned props per device (200 per island; Fortnite.digest.verse). Monsters, traps and trait effects share it, so a full server could
