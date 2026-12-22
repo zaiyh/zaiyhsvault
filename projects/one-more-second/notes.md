@@ -17,8 +17,18 @@
 
 Zay approved the earlier script with “I like this And add boy at the end of the hooded figure sentence.” The supplied script includes that revision.
 
-## Current script and voice timing
+## Earlier 131-word timing pass
 
 Zay selected the existing [131-word revision](script-revised.md) and prefers roughly 38 seconds if it fits. Use its wording and cut to black at the wrist grab. Its scene headings came from the earlier 60-second timing pass. Re-time those beats against the recorded voice before planning shots.
 
 ElevenLabs timing take: Adam - Dominant, Firm (premade), eleven_v4, one take, 40.32 seconds raw. [Voice flow](https://elevenlabs.io/app/flows/EOe9YrGtt1KfotsoGzNH). This take has not passed the vault’s voice check. The timed picture cut is pending.
+
+## Dialogue pass and emotional timing
+
+Approved script: [dialogue pass](script-dialogue-pass.md), 86 spoken words. Voice: Adam - Dominant, Firm premade, eleven_v4, one take. [ElevenLabs flow](https://elevenlabs.io/app/flows/QfxvUnFLVvxUQRaDRNTR). Use the vault’s +3.5 semitone master treatment for the regular dialogue. The hooded figure is mastered separately at −2.5 semitones from source for a deep, stern delivery.
+
+- Mom speaks to him with genuine concern at 47.50–48.82. Hold on the boy first: he expects recognition, searches her face, then looks down when it never comes.
+- Give the photos across his sister’s ages and the boxes where his bed belonged the space from 48.82 to 56.20. His realization at 56.20–59.64 is quiet and hurt.
+- The figure speaks at 61.20–65.24. His line has a measured delivery. Keep the final cut to black on wrist contact, with the picture target at 1:08.
+
+The timed voice-only preview is 68 seconds. The 30.19-second dialogue master measured 171 wpm with 0.28-second median pauses. Level, clipping, and noise checks passed. The automated pace check flagged the slower dramatic read against its 190–220 wpm range, so the voice gate is still open. [Current alignment](words.json) uses picture-preview time.
