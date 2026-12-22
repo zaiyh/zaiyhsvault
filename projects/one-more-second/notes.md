@@ -47,3 +47,13 @@ Zay wants detailed scenery and polished VFX to be production priorities. Begin t
 - Set pieces: make the three rings and black button mechanically readable. Design the swap display, falling box, light-out cue and edge-lit mask as distinct beats. Keep the boy's face clear, confirm visible wrist contact, and cut to black on the grab.
 
 Check the scenery and effects together with the cast in frame at phone size. The shot plan is pending approval and the build is on hold for Astra.
+
+## Voice take 2 (2026-12-22, Claude Code chat)
+
+zaiyh, 2026-12-22: "Emphasize on the emotions going on in the script when you make the 11 Labs. Give Dr. Doom like a deep voice." He also confirmed the hooded figure is Dr. Doom (catalog avatar, unnamed on screen) and that nothing is built in Studio until he connects the new computer.
+
+- The approved first-person wav was never on this PC (it stayed in the Codex workspace), so the read was remade: Adam - Dominant, Firm (premade pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, flow WrfvzjGBCTF1ovz8L9Fw, a delivery tag on every line (prompt is in the flow). Same words as script-narration.txt.
+- Raw 97.5 s / 172 wpm, 279/279 words aligned (2 interpolated: lost-and-found, should've).
+- `slow_section.py raw.wav words_v1.json ... 234 278 1.14 0.35 1.0 0.6` (section = "Every time I'd pressed it" to the end, 177 wpm), run twice: VOICE_PITCH_ST=3.5 for the boy and VOICE_PITCH_ST=-2.5 for Doom's line (words 259-269, 74.86-78.44 s), spliced mid-gap, 1.5 s tail. Needs PYTHONUTF8=1 (curly quotes in words json) and ffmpeg on PATH.
+- Result: 207 wpm, median pause 0.31 s, file 82.82 s, "wrist" at 80.90-81.17 s, voice_check no problems. audio/one-more-second/narration.wav (gitignored); words.json here replaces the earlier take's timings. Pitch in Hz not measured.
+- shots.md seconds still come from the earlier take: re-time before plan_yes.
