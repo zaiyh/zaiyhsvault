@@ -16,3 +16,9 @@
 ## Approval
 
 Zay approved the earlier script with “I like this And add boy at the end of the hooded figure sentence.” The supplied script includes that revision.
+
+## Current script and voice timing
+
+Zay selected the existing [131-word revision](script-revised.md) and prefers roughly 38 seconds if it fits. Use its wording and cut to black at the wrist grab. Its scene headings came from the earlier 60-second timing pass. Re-time those beats against the recorded voice before planning shots.
+
+ElevenLabs timing take: Adam - Dominant, Firm (premade), eleven_v4, one take, 40.32 seconds raw. [Voice flow](https://elevenlabs.io/app/flows/EOe9YrGtt1KfotsoGzNH). This take has not passed the vault’s voice check. The timed picture cut is pending.
