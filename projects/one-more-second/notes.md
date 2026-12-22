@@ -57,3 +57,14 @@ zaiyh, 2026-12-22: "Emphasize on the emotions going on in the script when you ma
 - `slow_section.py raw.wav words_v1.json ... 234 278 1.14 0.35 1.0 0.6` (section = "Every time I'd pressed it" to the end, 177 wpm), run twice: VOICE_PITCH_ST=3.5 for the boy and VOICE_PITCH_ST=-2.5 for Doom's line (words 259-269, 74.86-78.44 s), spliced mid-gap, 1.5 s tail. Needs PYTHONUTF8=1 (curly quotes in words json) and ffmpeg on PATH.
 - Result: 207 wpm, median pause 0.31 s, file 82.82 s, "wrist" at 80.90-81.17 s, voice_check no problems. audio/one-more-second/narration.wav (gitignored); words.json here replaces the earlier take's timings. Pitch in Hz not measured.
 - shots.md seconds still come from the earlier take: re-time before plan_yes.
+
+## zaiyh's direction for the shot plan, props and animation (2026-12-22, his words; "old source" = Old Souls)
+
+"I really want you to emphasize on the shot plan. Please do a beautiful scenery. Props need to be A1. You can use Old Souls as a reference of everything you do. If it doesn't pass the Old Souls test on reference of what the prop should look like, [redo it]. Animations are going to be a big thing, especially when he grabs his wrist: it needs to look like it belongs there and worthy. Take your time, do everything correctly. Fluid animations, can't be super slow animations. The shot plan needs to convey what's going on in the story. Everyone should be moving, everyone should have a job. You can't just say 'he closed the door' and it's just him walking through the door. Stuff needs to happen."
+
+Checks this adds for this video:
+- Every shot shows the exact action its words name, by the person and with the prop named. No stand-in walks or looks.
+- Everyone in frame has a job, extras included.
+- Each action has timed beats (anticipation, action, follow-through) that fit the shot; fix the cut, never slow the action.
+- The wrist grab is the hero animation: its own section in the plan, test clip checked before V1.
+- Every story prop gets a test still beside an Old Souls frame of a comparable prop before it goes in a shot.
