@@ -83,6 +83,8 @@ The game is on the fast TEST schedule:
 - [ ] Scroll to SHOP: the paw disappears. Scroll back to SLAP: it returns.
 - [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see yellow-green goo.
 - [ ] Slap a thief carrying a monster: the monster drops and walks home.
+- [ ] One player inside a lab, one outside right behind the wall: the slap does NOT hit. Through the open door it does. (New 2026-12-22.)
+- [ ] Look at the Fuse Machine, Star Gate and stalls up close: clean edges, no torn pipes, and the game still runs smoothly. (New 2026-12-22.)
 - [ ] The slapped player can't be knocked again for 3 seconds (still drops monsters).
 - [ ] With a stolen monster over your head you can't slap ("Can't slap while carrying a monster").
 - [ ] Clicking buttons in the shop screens does not swing the paw.

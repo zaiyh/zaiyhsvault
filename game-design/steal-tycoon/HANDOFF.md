@@ -300,4 +300,5 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
 - "NEXT EVENT 0:00" for 5 s after each event. Star monsters and the Meltdown monster now wait for a free belt slot instead of being skipped.
 - Traps only charge when the trap really appeared. Steals are saved. Money over a trillion shows as T.
 - Checked and fine: trap spots (picture), strike height against the glass labs, no doubled props, no grey materials, all device links filled.
-- Left alone: the slap reaches through lab walls (a wall check would need testing).
+- 2026-12-22: lab walls stop the slap now (WallBetween in monster_lab_game.verse; compiled, untested in game). It matched line traces against the real
+  walls in 2,929 of 2,940 random slaps; the misses are door-frame edges. A slap still goes through a locked laser door.

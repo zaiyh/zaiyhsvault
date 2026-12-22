@@ -857,7 +857,7 @@ monster_lab_game := class(creative_device):
 
     # Fire with the glove out: it swings, and the closest player in front is knocked back and drops any monster.
     # Not while carrying: a thief must stay catchable (same rule as the speed item).
-    # shortcut: no wall check, so a slap reaches through a lab wall within SlapReach; add one if players abuse it.
+    # Lab walls stop it (WallBetween), open doorways don't.
     Slap(P:player):void =
         Now := GetSimulationElapsedTime()
         Ready := if (R := SlapReady[P]) then R else 0.0
@@ -880,8 +880,10 @@ monster_lab_game := class(creative_device):
                 D := QC.GetTransform().Translation - Me.Translation
                 Len := Sqrt(D.X * D.X + D.Y * D.Y)
                 if (Len < Best, Abs(D.Z) < 200.0, D.X * F.X + D.Y * F.Y >= Len * 0.5):   # within 60 degrees of straight ahead
-                    set Best = Len
-                    set Hit = option{Q}
+                    Blocked := WallBetween(Me.Translation, Me.Translation + D)
+                    if (not Blocked?):
+                        set Best = Len
+                        set Hit = option{Q}
             if (Q := Hit?, QC := Q.GetFortCharacter[]):
                 At := QC.GetTransform().Translation
                 DropCarry(Q)
@@ -889,6 +891,22 @@ monster_lab_game := class(creative_device):
                 if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
                 SlapSound.Play()
                 spawn{ SlapSplat(P, FromVector3(At)) }
+
+    # True when a lab's wall is between two spots. A lab is a closed box 20.5 m wide and 16 m deep behind its 2.9 m doorway (traced in the level).
+    # shortcut: two players outside at a lab's corner count as clear; trace the wall if that ever matters.
+    WallBetween(A:vector3, B:vector3):logic =
+        var Wall:logic = false
+        for (L := 0..Doors.Length - 1):
+            Door := DoorPoint(L, 0.0)
+            Side := DoorSide(L)
+            DeepA := (Door.Y - A.Y) * Side
+            DeepB := (Door.Y - B.Y) * Side
+            InA := if (Abs(A.X - Door.X) < 1004.0, DeepA > 20.0, DeepA < 1580.0) then true else false
+            InB := if (Abs(B.X - Door.X) < 1004.0, DeepB > 20.0, DeepB < 1580.0) then true else false
+            if (InA <> InB):
+                CrossX := if (T := (DeepA - 20.0) / (DeepA - DeepB), T >= 0.0, T <= 1.0) then A.X + (B.X - A.X) * T else Door.X + 9999.0
+                if (Abs(CrossX - Door.X) > 145.0) then set Wall = true
+        Wall
 
     # Freezes in place after the knockback has had Delay seconds to carry them.
     Stun(Who:agent, FC:fort_character, Secs:float, Delay:float)<suspends>:void =
