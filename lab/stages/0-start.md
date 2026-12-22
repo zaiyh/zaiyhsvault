@@ -1,5 +1,11 @@
 # Stage 0: start
 
+## Fresh Codex chats
+
+Open the vault and read `00 Start Here.md` and `lab/MASTER-PROMPT.md` before making assets or using the desktop. Root `AGENTS.md` points new chats to this sequence. For ongoing videos, recover decisions and approvals from the project's notes and gates.
+
+If another session is recording, leave its Studio session alone. When Zay explicitly authorizes parallel prep, keep it independent of that recording and within the approved stage. Script work and Blender prop preparation can be done separately.
+
 ## Do
 1. `git pull`. Check that no blender.exe, Roblox Studio recording or remotion render is running from another chat.
    If one is, wait or ask zaiyh.
