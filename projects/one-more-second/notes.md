@@ -32,3 +32,7 @@ Approved script: [dialogue pass](script-dialogue-pass.md), 86 spoken words. Voic
 - The figure speaks at 61.20–65.24. His line has a measured delivery. Keep the final cut to black on wrist contact, with the picture target at 1:08.
 
 The timed voice-only preview is 68 seconds. The 30.19-second dialogue master measured 171 wpm with 0.28-second median pauses. Level, clipping, and noise checks passed. The automated pace check flagged the slower dramatic read against its 190–220 wpm range, so the voice gate is still open. [Current alignment](words.json) uses picture-preview time.
+
+## Approved first-person voice
+
+Zay approved the re-recorded ending: “Good I like it”. Use [script-narration.txt](script-narration.txt) with the boy as the only narrator. The 279-word revised take is 82.64 seconds, 203 wpm, and passed the automated voice check. Its word timing is in [words.json](words.json). Local audio: project workspace, `one-more-second/audio/first-person/narration-ending-revised.wav`. The last line is at 81.43–82.45 seconds. Cut picture to black on wrist contact and let the final word finish. The shot plan is pending.
