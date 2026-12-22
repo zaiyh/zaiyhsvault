@@ -345,7 +345,7 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
 - Grey patches (Plaguebeak, 21.7%): thin layers poke through each other when simplified. SKIN=0.008 in front of batch_new9.sh melts them into one skin: 0.2%.
 - Leg-rig walks were invisible: an animation imported on its own loses the root bone's x100. import_walks.py puts it back (match_root_scale). All 47 checked.
   Always photograph the _Walk prop too; its measured size looked right while nothing was visible.
-- Older monsters over 2% on bake_check: Fangrave 7.6, Moldmunch 4.2, Syringler 2.5 (not fixed).
+- Older monsters over 2% on bake_check (Fangrave, Moldmunch, Syringler): handled 2026-12-22, see "Texture faults, all 48".
 - A slap is stopped by a LOCKED laser door both ways (WallBetween).
 
 ## Valerie, Secret 47 (2026-12-22, compiled, untested in game)
@@ -357,4 +357,14 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
   meshy/game/valerie/Valerie_Meshy_Walk_rig.fbx copied to meshy/sharp/valerie/Valerie_Meshy_Walk.fbx; it also copies the new texture layout over.
 - Texture scraps (white bits on a black wing) = two parts of the model sharing one texture spot. blender/uv_overlap.py measures it. Two causes, both fixed for
   every future re-bake: rebake_sharp.py matched faces by their old texture spot (now by order), and uv_charts.py kept pieces that cover themselves
-  (now split; 2.2% -> 0.00%). Fangrave has 1.33%, so a free re-bake may also fix its bump map.
+  (now split; 2.2% -> 0.00%).
+
+## Texture faults, all 48 (2026-12-22, imported, untested in game)
+- Measured all 48 (uv_overlap.py + bake_check.py), 12 were worth a try. Re-baked and imported: Cogwraith, Fangrave, Mothrax, Plasmaray, Pogoblin, ReactorRex,
+  Spiralord. Kept their old bake because the new one was no better: Moldmunch, Syringler, Hazbrute, Howlgrim, Shockfin. Picture: refs/texture_fixes_2026-12-22.jpg.
+- rebake_sharp.py takes several search distances (`-- cogwraith cogwraith 0.002,0.004,0.007,0.01,0.02,0.04`), keeps the cleanest, and prints SCRAPS
+  (% of the surface with the wrong colour) for the old and new bake. Fine patterns (fur, lightning) never reach 0: compare old with new only.
+- Backwards bump spots: no search distance removes them on thin layers. blender/flat_backwards.py makes just those spots flat. Run it LAST, after bake_check.py
+  (which reads 0% afterwards by design). Done on the 12 above plus Coatrat, Rustreaper, Wraplet. UEFN drops the blue channel, so in game they were a wrong tilt.
+- Known limit: re-baking Shockfin a second time stops with "faces in another order" (Blender drops 2 empty faces). Start again from the committed files.
+- A photo taken seconds after an import shows smeared textures: they are still loading. Take it again before judging.

@@ -45,6 +45,10 @@ def uvs(o, layer=None):
     q = np.empty(len(o.data.loops) * 2, 'f4'); (o.data.uv_layers[layer] if layer else o.data.uv_layers.active).data.foreach_get('uv', q); return q.reshape(-1, 2)
 
 
+def pixels(path):
+    im = bpy.data.images.load(path, check_existing=False); W, h = im.size; q = np.empty(W * h * 4, 'f4'); im.pixels.foreach_get(q); bpy.data.images.remove(im); return q.reshape(h, W, 4)[..., :3]
+
+
 def density(o, res):
     q = uvs(o); U = A = 0.0
     for p in o.data.polygons:
@@ -74,18 +78,18 @@ def conv(e):
 def kid(e, i): return [c for c in e.elems if c is not None and c.id == i]
 
 
-def patch(src, dst):
+def patch(src, dst, old=old, kd=kd):
     root, ver = parse_fbx.parse(src); done = 0; err = 0.0; far = 0
     for g in kid(kid(root, b'Objects')[0], b'Geometry'):
         for L in kid(g, b'LayerElementUV')[:1]:
             u, ix = kid(L, b'UV')[0], kid(L, b'UVIndex')
             q = np.array(u.props[0], 'f8').reshape(-1, 2); q = q[np.array(ix[0].props[0])] if ix else q
             pv = np.array(kid(g, b'PolygonVertexIndex')[0].props[0]); assert len(pv) == len(q) and (pv[2::3] < 0).all() and (pv < 0).sum() * 3 == len(pv)
-            f = q.reshape(-1, 3, 2); r = np.empty_like(f)
+            f = q.reshape(-1, 3, 2); r = np.empty_like(f); at = 0
             for k in range(len(f)):
                 # same place in the file first; the search by old UV mixes faces up where the old layout overlaps (Valerie's wing, 2026-12-22)
-                if len(f) == len(cen) and np.abs(f[k] - old[k * 3:k * 3 + 3]).max() < 1e-4: j = k
-                else: c = f[k].mean(0); _, j, _ = kd.find((c[0], c[1], 0)); far += 1
+                if at < len(cen) and np.abs(f[k] - old[at * 3:at * 3 + 3]).max() < 1e-4: j = at; at += 1   # Blender drops empty faces, so count its own
+                else: assert kd, f'{src}: faces in another order'; c = f[k].mean(0); _, j, _ = kd.find((c[0], c[1], 0)); far += 1
                 o, w = old[j * 3:j * 3 + 3], new[j * 3:j * 3 + 3]
                 D = np.abs(f[k][:, None] - o[None]).max(2); m = D.argmin(1); err = max(err, float(D.min(1).max())); r[k] = w[m]
             u.props[0] = r.reshape(-1); ix[0].props[0] = np.arange(len(q), dtype='i4'); done += len(f)
@@ -94,6 +98,11 @@ def patch(src, dst):
 
 encode_orig = encode_bin.FBXElem.add_float64_array
 encode_bin.FBXElem.add_float64_array = lambda s, d: encode_orig(s, np.asarray(d, 'f8').ravel()) if isinstance(d, np.ndarray) else encode_orig(s, d)
+PREV = f'{OUT}/{NAME}.fbx'; prev = None; w2 = f'{OUT}/{NAME}_Walk.fbx'
+if os.path.exists(PREV):   # the files this run replaces: scored below, and a walk rigged from them (Meshy rig) still has their layout
+    o = load(PREV, 'prev'); prev = uvs(o).copy() if len(o.data.polygons) == len(lo.data.polygons) else None; bpy.data.objects.remove(o)
+    if prev is not None: ppx = pixels(f'{OUT}/{NAME}_color.png')
+    if prev is not None and os.path.exists(w2) and not os.path.exists(f'{G}/{NAME}_Walk.fbx'): patch(w2, w2, prev, None)
 patch(GAME, f'{OUT}/{NAME}.fbx')
 w = f'{G}/{NAME}_Walk.fbx'
 if os.path.exists(w): patch(w, f'{OUT}/{NAME}_Walk.fbx')
@@ -137,7 +146,7 @@ for dt in ('OPTIX', 'CUDA'):
     try: pr.compute_device_type = dt; pr.get_devices(); [setattr(d, 'use', True) for d in pr.devices]; break
     except TypeError: pass
 S.render.engine = 'CYCLES'; S.cycles.device = 'GPU'; S.cycles.samples = 8; bk = S.render.bake; bk.margin = 16
-bk.cage_extrusion = float(a[2]) if len(a) > 2 else 0.01; bk.max_ray_distance = max(0.08, bk.cage_extrusion * 2.5)
+CAGES = [float(x) for x in str(a[2] if len(a) > 2 else 0.01).split(',')]
 
 
 def bake(kind, tag, **k):
@@ -147,8 +156,40 @@ def bake(kind, tag, **k):
     img.filepath_raw = f'{OUT}/{NAME}_{tag}.png'; img.file_format = 'PNG'; img.save()
 
 
-one(lo); hi.select_set(True); bk.use_selected_to_active = True
-bake('DIFFUSE', 'color', pass_filter={'COLOR'}); bake('NORMAL', 'normal', normal_space='TANGENT')
+
+
+def scraps(uv, px, n=20000):
+    """% of the surface whose colour is not the colour of the raw model's nearest surface (scraps from another part of the model)."""
+    rng = np.random.default_rng(1); V = np.array([v.co for v in lo.data.vertices]); F = np.array([p.vertices[:] for p in lo.data.polygons]); A = np.array([p.area for p in lo.data.polygons]); f = rng.choice(len(F), n, p=A / A.sum())
+    b = rng.dirichlet((2, 2, 2), n); P = np.einsum('ij,ijk->ik', b, V[F[f]]); t = np.einsum('ij,ijk->ik', b, uv.reshape(-1, 3, 2)[f]); at = lambda im, t: im[(t[:, 1] % 1 * im.shape[0]).astype(int) % im.shape[0], (t[:, 0] % 1 * im.shape[1]).astype(int) % im.shape[1]]
+    q = np.array([near(p) for p in P]); return round(100 * float((np.abs(at(px, t) - at(rpx, q)).max(1) > .3).mean()), 2)
+
+
+hi.data.calc_loop_triangles(); HT = np.array([t.loops[:] for t in hi.data.loop_triangles]); HV = np.array([t.vertices[:] for t in hi.data.loop_triangles]); hv = np.array([v.co for v in hi.data.vertices]); huv = uvs(hi); hb = BVHTree.FromPolygons(hv.tolist(), HV.tolist()); rpx = pixels(TEX + '.png')
+
+
+def near(p):
+    loc, _, f, _ = hb.find_nearest(Vector(p)); a, b, c = hv[HV[f]]; e0, e1, e2 = b - a, c - a, np.array(loc) - a; A, B, C, D, E = e0 @ e0, e0 @ e1, e1 @ e1, e2 @ e0, e2 @ e1; d = A * C - B * B
+    g, h = ((C * D - B * E) / d, (A * E - B * D) / d) if d > 1e-20 else (0., 0.); return (1 - g - h) * huv[HT[f, 0]] + g * huv[HT[f, 1]] + h * huv[HT[f, 2]]
+
+
+def backwards(px, n=60000):
+    """% of the surface whose bump points into the model (grey patches in game)."""
+    rng = np.random.default_rng(1); A = np.array([p.area for p in lo.data.polygons]); f = rng.choice(len(A), n, p=A / A.sum()); t = np.einsum('ij,ijk->ik', rng.dirichlet((2, 2, 2), n), uvs(lo, 'new').reshape(-1, 3, 2)[f])
+    return round(100 * float((px[(t[:, 1] % 1 * RES).astype(int) % RES, (t[:, 0] % 1 * RES).astype(int) % RES, 2] < .5).mean()), 2)
+
+
+# several search distances can be given (0.002,0.005,0.01): the one with the least wrong colour + backwards bump is kept
+tries = []
+for cage in CAGES + ([None] if len(CAGES) > 1 else []):
+    if cage is None: cage = min(tries, key=lambda t: t[1] + t[2])[0]; print('CAGES', N, tries, 'kept', cage, flush=True)
+    if cage != getattr(bk, 'cage_extrusion', None) or not tries or abs(tries[-1][0] - cage) > 1e-9:
+        bk.cage_extrusion = cage; bk.max_ray_distance = max(0.08, cage * 2.5); one(lo); hi.select_set(True); bk.use_selected_to_active = True
+        for k in ('color', 'normal'):
+            if f'{NAME}_{k}' in bpy.data.images: bpy.data.images.remove(bpy.data.images[f'{NAME}_{k}'])
+        bake('DIFFUSE', 'color', pass_filter={'COLOR'}); bake('NORMAL', 'normal', normal_space='TANGENT')
+    if len(tries) < len(CAGES): tries.append((cage, scraps(uvs(lo, 'new'), pixels(f'{OUT}/{NAME}_color.png')), backwards(pixels(f'{OUT}/{NAME}_normal.png'))))
+print('SCRAPS', N, 'before', scraps(prev, ppx) if prev is not None else None, 'after', min(tries, key=lambda t: t[1] + t[2]), flush=True)
 em = f'{G}/{NAME}_emissive.png'
 if os.path.exists(em):
     e = nt.nodes.new('ShaderNodeTexImage'); e.image = bpy.data.images.load(em); um = nt.nodes.new('ShaderNodeUVMap'); um.uv_map = 'old'

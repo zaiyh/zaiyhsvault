@@ -144,6 +144,9 @@ The game is on the fast TEST schedule:
 - [ ] Brainstalker: you can see the brain in its head, not a flat pink ball.
 - [ ] Full server, if you can get one: every monster is visible on every shelf (sparkle effects may be fewer).
 
+## Cleaner monster textures (new 2026-12-22, never played)
+- [ ] Cogwraith, Mothrax, Plasmaray, Fangrave, Spiralord, ReactorRex, Pogoblin: no stray coloured bits, and they still walk and glow normally.
+
 ## 9 new monsters (new 2026-12-22, never played)
 Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Secret: Plaguebeak, Rustreaper, Cryotitan.
 - [ ] They come down the belt, and the name, rarity and price over their heads look right.
