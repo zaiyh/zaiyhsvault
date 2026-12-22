@@ -37,4 +37,4 @@ for Cap in ONLY:
         run(f, d, n, ui); a = X.load_asset(f'{d}/{n}'); a.modify(); mats = a.materials
         for i, (sn, mi) in enumerate(slots): m = mats[i]; m.material_slot_name = sn; m.material_interface = mi; mats[i] = m
         a.materials = mats; EAL.save_loaded_asset(a, False); now = info(a)
-        P(n, 'SAME' if was[1:] == now[1:] and abs(was[0] - now[0]) < was[0] * .1 else 'DIFFERENT', was, now)
+        P(n, 'SAME' if was[1:] == now[1:] and now[0] < was[0] * 1.1 else 'DIFFERENT', was, now)

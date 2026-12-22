@@ -6,7 +6,7 @@ X = unreal
 AP = '/CRD_AudioPlayer/SetupAssets/PID_CP_Devices_CRD_AudioPlayer.PID_CP_Devices_CRD_AudioPlayer'
 AUD = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Audio'
 WAV = 'C:/Users/isaia/AppData/Local/Temp/claude/s/162848382622/Alarm_Steal.wav'
-OPTS = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Heard By': 'EVERYONE',
+OPTS = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Heard By': 'NON-REGISTERED PLAYERS ONLY',
         'Restart Audio when Activated': 'ON', 'Sync Player Audio': 'OFF', 'Auto Play - Create': 'OFF',
         'Auto Play - Gameplay': 'OFF', 'Loop Audio': 'OFF', 'Enable Attenuation Visuals': 'OFF',
         'Play Location': 'DEVICE', 'Enable Spatialization': 'ON', 'Enable Volume Attenuation': 'ON',

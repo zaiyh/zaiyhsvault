@@ -2,7 +2,7 @@
 the picture was used (Meshy's own uses ~75%), and it baked metal parts too dark (DIFFUSE pass of a metallic material).
 This packs the same mesh's UVs tightly, writes ONLY the new UVs into copies of the game + walk FBX (bones, weights and animation stay
 byte for byte), and bakes colour + normal (+ the old glow texture, moved to the new layout) again from the raw Meshy model.
-blender.exe -b -P rebake_sharp.py -- <monster> [raw_dir_name]   -> meshy/sharp/<monster>/
+blender.exe -b -P rebake_sharp.py -- <monster> [raw_dir_name] [search distance, default 0.01]   -> meshy/sharp/<monster>/
 Prints FIT (raw -> game distance / height, must be < 0.01), DENSITY (texels per unit) and UVERR (UV match, must be < 0.001)."""
 import bpy, glob, math, os, sys
 import numpy as np
@@ -10,8 +10,11 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 from io_scene_fbx import parse_fbx, encode_bin
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import uv_charts
 a = sys.argv[sys.argv.index('--') + 1:]
 M = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'meshy'); N = a[0]; RAWN = a[1] if len(a) > 1 else N
+SPECIAL = {'coatrat': ('coatrat2', .01), 'syringler': ('syringler', .04), 'moldmunch': ('moldmunch', .04), 'reactorrex': ('reactorrex', .03)}   # other raw model / wider search
+if len(a) == 1 and N in SPECIAL: a += [*SPECIAL[N]]; RAWN = a[1]
 G = f'{M}/game/{N}'; OUT = f'{M}/sharp/{N}'; RES = 2048; os.makedirs(OUT, exist_ok=True)
 GAME = [f for f in glob.glob(G + '/*_Meshy.fbx')][0].replace('\\', '/'); NAME = os.path.basename(GAME)[:-4]
 RAW = sorted(glob.glob(f'{M}/raw/{RAWN}/*.fbx') + glob.glob(f'{M}/raw/{RAWN}/*/*.fbx'))[0].replace('\\', '/'); TEX = RAW[:-4]
@@ -53,11 +56,7 @@ def density(o, res):
 # 1. new UV layout on the same mesh
 lo = load(GAME, 'game'); lo.data.uv_layers.active.name = 'old'; old = uvs(lo).copy(); d0 = density(lo, 2048)
 lo.data.uv_layers.new(name='new'); lo.data.uv_layers.active = lo.data.uv_layers['new']; lo.data.uv_layers['new'].active_render = True
-bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.0)
-bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale()
-bpy.ops.uv.pack_islands(rotate=True, scale=True, shape_method='CONCAVE', margin_method='FRACTION', margin=0.0012)
-bpy.ops.object.mode_set(mode='OBJECT'); new = uvs(lo, 'new').copy()
+print('CHARTS', N, uv_charts.layout(lo), flush=True); new = uvs(lo, 'new').copy()
 
 # 2. the new UVs into copies of the FBX files; faces are matched by their old UVs (no two faces share a spot in the old layout)
 tri = np.array([p.loop_start for p in lo.data.polygons]); assert all(p.loop_total == 3 for p in lo.data.polygons)
@@ -103,7 +102,16 @@ hi.data.transform(Matrix.Translation((0, 0, l0.z - h0.z * s)) @ Matrix.Scale(s, 
 tree = BVHTree.FromPolygons([v.co for v in lo.data.vertices], [p.vertices for p in lo.data.polygons])
 pts = [v.co.copy() for v in list(hi.data.vertices)[::max(1, len(hi.data.vertices) // 3000)]]
 fit = min((sum(tree.find_nearest(Matrix.Rotation(math.radians(d), 3, 'Z') @ p)[3] for p in pts) / len(pts) / H, d) for d in range(0, 360, 90))
-hi.data.transform(Matrix.Rotation(math.radians(fit[1]), 4, 'Z'))
+mv = Vector((0, 0, 0))
+if fit[0] > .01:   # turned by another angle (lampgrub): match the footprint centres, coarse search then 1 degree steps
+    c0 = (l0 + l1) / 2
+
+    def at(d):
+        q = [Matrix.Rotation(math.radians(d), 3, 'Z') @ p for p in pts]; t = Vector([c0[i] - (min(p[i] for p in q) + max(p[i] for p in q)) / 2 for i in (0, 1)] + [0])
+        return sum(tree.find_nearest(p + t)[3] for p in q) / len(q) / H, d, t
+    b = min((at(d) for d in range(0, 360, 6)), key=lambda q: q[0]); fit = min((at(b[1] + d) for d in range(-6, 7)), key=lambda q: q[0]); mv = fit[2]
+hi.data.transform(Matrix.Translation(mv) @ Matrix.Rotation(math.radians(fit[1]), 4, 'Z'))
+if fit[0] > .01: sys.exit(f'NOFIT {N} {fit[0]:.4f} rot {fit[1]}: this raw model is not the one the game model was made from')
 raw = bpy.data.images.load(TEX + '.png')
 print('FIT', N, round(fit[0], 4), 'rot', fit[1], '| DENSITY raw', density(hi, raw.size[0]), 'old', d0, 'new', density(lo, RES), flush=True)
 
@@ -126,7 +134,7 @@ for dt in ('OPTIX', 'CUDA'):
     try: pr.compute_device_type = dt; pr.get_devices(); [setattr(d, 'use', True) for d in pr.devices]; break
     except TypeError: pass
 S.render.engine = 'CYCLES'; S.cycles.device = 'GPU'; S.cycles.samples = 8; bk = S.render.bake; bk.margin = 16
-bk.cage_extrusion = 0.01; bk.max_ray_distance = 0.08
+bk.cage_extrusion = float(a[2]) if len(a) > 2 else 0.01; bk.max_ray_distance = max(0.08, bk.cage_extrusion * 2.5)
 
 
 def bake(kind, tag, **k):

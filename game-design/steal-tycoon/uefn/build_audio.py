@@ -1,6 +1,7 @@
 # Music + monster cries + rare-spawn alert. Sounds: uefn/sfx/*.mp3 (ElevenLabs, made 2026-12-19), converted to WAV
 # and imported to StealTycoon/Audio (Music_Lab loops). Places Audio Player devices (ML2_Audio*), wires MonsterCries
 # (same order as MonsterNames) and RareAlert on the game device, and deletes the old Radio ML2_Music.
+# NON-REGISTERED: Settings mutes a player by registering them (ToggleMusic, ToggleSfx); EVERYONE breaks the switches.
 # Idempotent. Run with the MCP execute_python tool: exec(open(<this file>).read()); `await main()` last.
 import json
 X = unreal
@@ -12,7 +13,7 @@ NAMES = ["Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Gr
          "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
          "Beakerbug", "Sludgepup", "Boltmouse", "Petriblob", "Syringler", "Coilsnake", "Moldmunch", "Gaugeowl",
          "Vatgator", "Clonekin", "Magnetmaw", "ReactorRex", "Hazbrute", "Plasmaray"]
-BASE = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Heard By': 'EVERYONE',
+BASE = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Heard By': 'NON-REGISTERED PLAYERS ONLY',
         'Restart Audio when Activated': 'ON', 'Sync Player Audio': 'OFF', 'Auto Play - Create': 'OFF',
         'Auto Play - Gameplay': 'OFF', 'Loop Audio': 'OFF', 'Enable Attenuation Visuals': 'OFF'}
 GLOBAL = {'Play Location': 'LOCAL PLAYER', 'Enable Spatialization': 'OFF', 'Enable Volume Attenuation': 'OFF'}
@@ -47,7 +48,7 @@ async def main():
         act = [a for a in S.get_all_level_actors() if a.get_path_name() == ref][0]
         act.set_editor_property('audio', X.load_asset(f'{AUD}{sound}'))
         return {'refPath': ref}
-    await place('ML2_AudioMusic', -800, 'Music_Lab', MUSIC)
+    music = await place('ML2_AudioMusic', -800, 'Music_Lab', MUSIC)
     alert = await place('ML2_AudioAlert', -1000, 'Alert_Rare', ALERT)
     cries = [await place(f'ML2_AudioCry{n}', -1200 - 150 * i, f'Cry_{n}', CRY) for i, n in enumerate(NAMES)]
     dev = [a for a in S.get_all_level_actors() if 'VerseDevice_C' in a.get_path_name()
@@ -57,5 +58,5 @@ async def main():
     await call_tool('EditorToolset.ObjectToolset.SetProperties', instance={'refPath': g['Script']['refPath']},
                     values=json.dumps({'MonsterCries': []}), bOverrideUnchangedValues=True)
     await call_tool('EditorToolset.ObjectToolset.SetProperties', instance={'refPath': g['Script']['refPath']},
-                    values=json.dumps({'MonsterCries': cries, 'RareAlert': alert}), bOverrideUnchangedValues=True)
+                    values=json.dumps({'MonsterCries': cries, 'RareAlert': alert, 'MusicPlayer': music}), bOverrideUnchangedValues=True)
     return len(cries), errs[:6]

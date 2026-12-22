@@ -99,3 +99,12 @@ The game is on the fast TEST schedule:
 - [ ] Inside the lab: warm light at the stands, not green.
 - [ ] During an event: no thick haze (the second fog layer, 0.03, is now 0).
 - [ ] PC/controller: does Fire open the picked bar slot with empty hands? Mobile gets its own buttons (Epic's docs).
+
+## Bug hunt fixes (2026-12-21 night)
+- [ ] Settings: MUSIC off stops the music, SFX off stops monster cries, sirens and the slap. On brings them back. (Neither did anything before.)
+- [ ] After an event the timer counts down from 1:00, not stuck on 0:00.
+- [ ] 2 players, your shelves full: stealing a better monster replaces your weakest and tells you what it sold for. A weaker one can't be grabbed.
+- [ ] 2 players: make a thief drop a monster right after the grab. Its name tag comes back with the right level.
+- [ ] Leave and rejoin: STEALS on the leaderboard is still there.
+- [ ] Monster fur up close: no blue or brown specks, no patchy glow.
+- [ ] Full server, if you can get one: every monster is visible on every shelf (sparkle effects may be fewer).

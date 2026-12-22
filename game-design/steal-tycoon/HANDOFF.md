@@ -253,8 +253,28 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Cause: blender/meshy_to_game.py packs the UVs loosely (about a quarter of the texture used) and bakes metal too dark (DIFFUSE of a metallic material).
 - Fix: blender/rebake_sharp.py <monster> packs tight and bakes again from meshy/raw, still 2048, into meshy/sharp/<monster>/. Only the UVs inside the
   FBX files change; bones, weights and animations stay. New monster = meshy_to_game.py, then rebake_sharp.py, then uefn/import_sharp.py (set ONLY).
+- First version bled colours in game (blue/brown specks in fur, patchy glow): smart_project leaves thousands of tiny UV pieces, and the smaller copies the
+  game shows mix neighbours together. blender/uv_charts.py merges them into a few hundred big pieces (Voltjaw 2,306 -> 293). A piece that folds, stretches
+  or overlaps goes back to its small ones ("back" % in the CHARTS line). Judge it in the UEFN editor from the same camera, not by numbers: no measure caught it.
+- Monsters with odd sources are listed in SPECIAL in rebake_sharp.py (Coatrat uses raw coatrat2; Syringler, Moldmunch, ReactorRex search further).
 - 9 walk meshes (SK_<Cap>Walk) were saved with WorldGridMaterial, so those monsters walked grey. Fixed in import_sharp.py and at the source in import_walks.py.
 - SIZE: read it in UEFN Python: s = get_editor_subsystem(ValkyrieProjectSize); s.fetch_project_size_stats(False) and s.fetch_project_limits() (async: read
   .value in a second call). Uploaded 2026-12-21 17:11 EST: 355.4 MB download. Limits from the same call: 400 MB download, 4 GB upload, 300 MB memory.
   Biggest parts then: props 158 MB, monster textures 148 MB. To stay under, monster bump maps are capped at 1024 (max_texture_size; the source stays
   2048): no visible difference with the camera almost touching Vatgator.
+
+## Bug hunt 2 (2026-12-21 night, compiled, untested in game)
+Read all the Verse and every device setting. Fixed in monster_lab_game.verse unless a file is named:
+- Fortnite allows 100 spawned props per device (200 per island; Fortnite.digest.verse). Monsters, traps and trait effects share it, so a full server could
+  leave monsters invisible. Effects now only get what a full set of monsters and traps leaves over (FxRoom, FxLive). A failed spawn prints "ML spawn FAILED".
+  With 8 full labs only about 1 effect is left; with 4 labs about 45.
+- Settings MUSIC and SFX could not mute anything: all 50 audio devices were heard by EVERYONE and MusicPlayer pointed at a deleted device. Now
+  NON-REGISTERED PLAYERS ONLY + the right link (uefn/fix_audio_mute.py; the three build scripts too). SFX also covers the sirens and the slap.
+- Stealing with full shelves got the thief stuck. Now the same rule as the belt: a better monster replaces your weakest (it sells back), else the grab is
+  refused. If the shelves fill up on the way, the monster runs home. SpotFor. Reversible.
+- A monster dropped right after the grab had no name tag, and stolen ones showed level-1 income.
+- A bought mutation wave could be replayed by leaving within 10 s of joining. Saved at once now. Same for a wheel prize lost by leaving mid-spin (SpinPrize).
+- "NEXT EVENT 0:00" for 5 s after each event. Star monsters and the Meltdown monster now wait for a free belt slot instead of being skipped.
+- Traps only charge when the trap really appeared. Steals are saved. Money over a trillion shows as T.
+- Checked and fine: trap spots (picture), strike height against the glass labs, no doubled props, no grey materials, all device links filled.
+- Left alone: the slap reaches through lab walls (a wall check would need testing).
