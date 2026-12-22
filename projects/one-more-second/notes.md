@@ -36,3 +36,14 @@ The timed voice-only preview is 68 seconds. The 30.19-second dialogue master mea
 ## Approved first-person voice
 
 Zay approved the re-recorded ending: “Good I like it”. Use [script-narration.txt](script-narration.txt) with the boy as the only narrator. The 279-word revised take is 82.64 seconds, 203 wpm, and passed the automated voice check. Its word timing is in [words.json](words.json). Local audio: project workspace, `one-more-second/audio/first-person/narration-ending-revised.wav`. The last line is at 81.43–82.45 seconds. Cut picture to black on wrist contact and let the final word finish. The shot plan is pending.
+
+## Scenery and VFX direction
+
+Zay wants detailed scenery and polished VFX to be production priorities. Begin the Studio build once Zay puts the session in Astra.
+
+- Street: give the neighborhood depth past the curb with porch lights, hedge layers and a visible sidewalk. Let headlights sweep across the boy and the road so his face and the rescue stay readable. Match the opening headlight direction in the rescue replay and on the device's street view.
+- School: dress the hallway with warm practical lights, worn locker paint and a believable lost-and-found. Match framing and lighting across the blue-to-green locker swap. Use a restrained rewind effect so the changed objects remain legible on a phone.
+- Home: make the entry and photo hall feel lived in and warm. Keep the sister's photos readable at each age. Let the boxes take up the familiar bed footprint while a sliver of hall light keeps the boy's reaction visible.
+- Set pieces: make the three rings and black button mechanically readable. Design the swap display, falling box, light-out cue and edge-lit mask as distinct beats. Keep the boy's face clear, confirm visible wrist contact, and cut to black on the grab.
+
+Check the scenery and effects together with the cast in frame at phone size. The shot plan is pending approval and the build is on hold for Astra.
