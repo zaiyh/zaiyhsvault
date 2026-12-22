@@ -12,7 +12,7 @@ norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower().replace("’", "").replace("
 lines = open(md, encoding="utf-8").read().split("\n")
 cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
 h = next(i for i, l in enumerate(lines) if l.startswith("|") and "words" in [c.lower() for c in cells(l)])
-head = [c.lower() for c in cells(lines[h])]; cw, cs = head.index("words"), next(i for i, c in enumerate(head) if c.startswith("seconds"))
+head = [c.lower() for c in cells(lines[h])]; cw, cs = head.index("words"), next(i for i, c in enumerate(head) if c.startswith("seconds") or c == "s")
 rows = []; i = h + 2
 while i < len(lines) and lines[i].startswith("|"): rows.append(i); i += 1
 k, starts = 0, []
