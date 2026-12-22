@@ -21,7 +21,7 @@ MUSIC = dict(BASE, **GLOBAL, **{'Auto Play - Gameplay': 'ON', 'Auto Play - Creat
                                 'Volume': '0.45', 'Fade in Duration': '3.0'})
 ALERT = dict(BASE, **GLOBAL, **{'Volume': '1.0'})
 CRY = dict(BASE, **{'Play Location': 'DEVICE', 'Enable Spatialization': 'ON', 'Enable Volume Attenuation': 'ON',
-                    'Attenuation Min Distance': '1500.0', 'Attenuation Falloff Distance': '5000.0', 'Volume': '1.0'})
+                    'Attenuation Min Distance': '15.0', 'Attenuation Falloff Distance': '50.0', 'Volume': '1.0'})
 
 def J(r):
     return json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r

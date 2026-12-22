@@ -92,3 +92,5 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **19.** A tier disc vanishes on a white floor, so lab floors must be mid-tone.
 
 **20.** Niagara can't be set up by script beyond swapping a template's texture and material. Copying a stock Niagara template by script then saving crashed UEFN. Either hand-build in the editor with computer use, or use Blender effect models, sprite sheets and card clouds.
+
+**21.** Device options that show METERS take meters (Audio Player default is 4 and 32), not cm. Read back the label after setting any distance and compare it with the default (2026-12-22: 50 sounds played map-wide).

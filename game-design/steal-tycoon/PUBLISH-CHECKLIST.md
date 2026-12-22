@@ -14,7 +14,7 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 - [x] Book pictures (836, commit d64b5f6): blender/book_pics.py, import to Content/StealTycoon/Book (compressed), book_pics_table.py.
 - [x] FirstSpin 900, SpinEvery 1800 (already set). New wheel face imported. Demon Night sky = ML2_EventSky2 (EventSkies[2]).
 - [x] Verse build: 0 errors. Full project validation: 0 invalid (1040/1040, 2026-12-20 14:20).
-- [x] Hotbar Weapon item opens the weapon upgrade screen; Speed item = ML2_SpeedBoost (1.6x, 8 s, 25 s cooldown, not while carrying).
+- [x] Weapon item removed 2026-12-21. Speed item = ML2_SpeedBoost (1.6x, 8 s, 25 s cooldown, not while carrying).
 - [ ] Before publishing: restore the real event timings on the game device (set to a fast TEST schedule 2026-12-20 for playtest 3): FirstEvent 360, EventSeconds 720, EventGap 600, StrikeEvery 45, MeltdownTestAt -1, MeltdownSeconds 1800.
 - [x] Before publishing: delete TEST_PerPlayer (deleted 2026-12-20, BUG-AUDIT #24).
 
@@ -27,7 +27,7 @@ Purchases are free in a session and reset after it.
 - [ ] Monster Book: 22 pages, 2 sub-pages each, pictures show, trait monsters fill their trait page.
 - [ ] Star Side: traited monsters only, walk the path and merge onto the belt; much rarer than the belt.
 - [ ] Events: belt changes colour per event; meteors/lightning hit roofs and give Starry/Electrified; EVENTS list + sky sign count down; meltdown (MeltdownTestAt 120) flashes, pink belt, Mythic/Secret on the belt, income x2.
-- [ ] Hotbar: Weapon item opens the upgrade screen; Speed item boosts, shows the cooldown, refuses while carrying.
+- [ ] Bottom bar: SLAP, SHOP, SPEED, PASSES, HOME, TURRET, CLOAK all work; SPEED shows the cooldown and refuses while carrying.
 - [ ] Per-player test device with a 2nd player (decides per-player belts).
 
 ## 3. Content checks (me, before zaiyh publishes)

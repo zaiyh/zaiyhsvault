@@ -10,7 +10,7 @@ OPTS = {'Enabled During Phase': 'ALWAYS', 'Visible in Game': 'OFF', 'Can be Hear
         'Restart Audio when Activated': 'ON', 'Sync Player Audio': 'OFF', 'Auto Play - Create': 'OFF',
         'Auto Play - Gameplay': 'OFF', 'Loop Audio': 'OFF', 'Enable Attenuation Visuals': 'OFF',
         'Play Location': 'DEVICE', 'Enable Spatialization': 'ON', 'Enable Volume Attenuation': 'ON',
-        'Attenuation Min Distance': '800.0', 'Attenuation Falloff Distance': '2500.0', 'Volume': '1.0'}
+        'Attenuation Min Distance': '8.0', 'Attenuation Falloff Distance': '25.0', 'Volume': '1.0'}
 J = lambda r: json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r
 t = X.AssetImportTask(); t.filename = WAV; t.destination_path = AUD; t.destination_name = 'Slap_Hit'
 t.automated = True; t.save = True; t.replace_existing = True; X.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])

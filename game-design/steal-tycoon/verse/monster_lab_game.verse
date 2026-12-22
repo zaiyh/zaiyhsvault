@@ -882,7 +882,7 @@ monster_lab_game := class(creative_device):
     Slap(P:player):void =
         Now := GetSimulationElapsedTime()
         Ready := if (R := SlapReady[P]) then R else 0.0
-        if (Now >= Ready, not Stunned[P]?, not ShopOpen[P]?, not StandOpen[P]?, not SpinOpen[P]?, not LuckOpen[P]?, not MenuOpen[P]?, FC := P.GetFortCharacter[], G := Gloves[P], set SlapReady[P] = Now + SlapCooldown):
+        if (Now >= Ready, FC := P.GetFortCharacter[], G := Gloves[P], set SlapReady[P] = Now + SlapCooldown):
             if (Carrying[P]):
                 Notify(P, "Can't slap while carrying a monster")
             else:
@@ -1070,7 +1070,7 @@ monster_lab_game := class(creative_device):
         SpeedBoost.Deactivate(P)   # invisible at 1.6x can't be caught
         CloakSpeed.Activate(P)
         Held := PutAway(P)
-        Print("ML cloak: on, put {Held.Length} held items away")   # expect 1 (the weapon); 0 = it floats in the air
+        Print("ML cloak: on, put {Held.Length} held items away")   # 0 with something still floating in the air = this failed
         if (set CloakHeld[P] = Held) {}
         Notify(P, "You're INVISIBLE! Grabbing or slapping ends it")
         var Shown:string = ""
@@ -1356,7 +1356,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : MonsterCries + StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound}):
+        for (D : MonsterCries + StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound}):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
@@ -3142,8 +3142,10 @@ monster_lab_game := class(creative_device):
             ShowBar(P)
     OnPrevItem(A:agent):void = StepBar(A, -1)
     OnNextItem(A:agent):void = StepBar(A, 1)
+    # Not while a screen is open or while stunned: a click on a menu button must never spend $100K on a turret, and HOME must
+    # not be a way out of a zap.
     OnUseItem(A:agent):void =
-        if (P := player[A]):
+        if (P := player[A], not Stunned[P]?, not ShopOpen[P]?, not StandOpen[P]?, not SpinOpen[P]?, not LuckOpen[P]?, not MenuOpen[P]?):
             if (S := BarSel[P], S >= 0) then UseBarItem(P, S) else Slap(P)
 
     BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET", "GHOST CLOAK"}

@@ -306,7 +306,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
   triangles nobody in that mode sees, and only 3-22k in the fallback: torn pipes on the Fuse Machine, crooked Star Gate edges. uefn/prop_detail.py:
   Nanite 50k, fallback 8-30k, bump maps 1024. Before/after: refs/props_before_after_2026-12-22.jpg. The editor's scene capture shows the fallback too.
 - Estimate now: about 245-270 MB of 400 (monster bump maps ~65 MB less since that upload, props ~40 MB less). Only the next upload confirms it.
-- Still possible: the 8 lab-look bump maps to 1024 (~15 MB), SM_LabPodGlass (74k triangles, 3.6 MB). Not done.
+- 2026-12-22: the 8 lab-look bump maps are 1024 too (~15 MB less, estimate; before/after picture showed no difference). Left: SM_LabPodGlass (3.6 MB).
 - UEFN froze 2026-12-22 00:54 EST (GPU timeout after hours idle, cause unknown). Restart: Start Menu shortcut, then open_project(p, True); without True the
   project opens on an empty Untitled map and LevelEditorSubsystem.load_level('/501b7e32-.../MonsterLab') is needed.
 
@@ -326,3 +326,11 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
 - Checked and fine: trap spots (picture), strike height against the glass labs, no doubled props, no grey materials, all device links filled.
 - 2026-12-22: lab walls stop the slap now (WallBetween in monster_lab_game.verse; compiled, untested in game). It matched line traces against the real
   walls in 2,929 of 2,940 random slaps; the misses are door-frame edges. A slap still goes through a locked laser door.
+
+## Bug hunt 3 (2026-12-22, compiled, untested in game)
+- Sound distances: Audio Player distances are in METERS, the build scripts wrote cm (800-5000), so every cry, siren, slap, zap and cloak sound played at
+  full volume across the whole map. 50 devices divided by 100 (uefn/fix_audio_distance.py; the build scripts too): cries 15 m full, silent at 50; slap,
+  zap, cloak 8/25; sirens 25/50. A robbed owner far away gets the text message, not the siren.
+- The SFX switch missed the Ghost Cloak sound (my miss when I built it).
+- Bar items are ignored while a screen is open or while stunned (OnUseItem). Before, only the slap was: a click on a menu button could have bought a
+  $100K turret if the menu let the click through, and HOME was a way out of a zap.

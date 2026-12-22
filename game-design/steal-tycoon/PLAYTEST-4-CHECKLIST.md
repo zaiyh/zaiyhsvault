@@ -66,7 +66,7 @@ The game is on the fast TEST schedule:
 - [ ] The old Rebirth kiosk and old sign boards are gone from the hub.
 
 ## Evening fixes 2026-12-21
-- [ ] No bat in your hands, no NEW WEAPON card on the Rebirth screen. Bar order: SLAP, SHOP, SPEED, PASSES, HOME.
+- [ ] No bat in your hands, no NEW WEAPON card on the Rebirth screen. Bar order: SLAP, SHOP, SPEED, PASSES, HOME, TURRET, CLOAK.
 
 ## Effects and screens (built 2026-12-21 night)
 - [ ] 2 players: grab a monster from the other lab. A red beam stands over the thief and the ground around them glows red; everyone sees it.
@@ -93,13 +93,13 @@ The game is on the fast TEST schedule:
 - [ ] The bottom bar has a seventh slot, CLOAK. Scroll to it (one step back from SLAP): it lights up and says GHOST CLOAK.
 - [ ] Fire with less than $50K: "The Ghost Cloak costs $50K a use", no cash taken.
 - [ ] Fire with $50K: a puff of pale smoke and a ghostly whoosh, $50K is gone, you disappear, and the words over the bar count down INVISIBLE 10s, 9s...
-- [ ] Your weapon and the slimy paw disappear too. Scroll while invisible: nothing pops back into your hand.
+- [ ] The slimy paw and anything in your hands disappear too. Scroll while invisible: nothing pops back into your hand.
 - [ ] You move a little faster. SPEED says "No speed boost while invisible".
-- [ ] After 10 seconds: smoke, you're visible, your weapon is back in your hand, normal speed.
+- [ ] After 10 seconds: smoke, you're visible, the paw is back, normal speed.
 - [ ] Fire again right away: "Ghost Cloak ready in 45s", no cash taken.
 - [ ] Use it, then slap: you turn visible and the slap still happens.
 - [ ] Use it, then take a hit: you turn visible, and you are NOT knocked out by one small hit.
-- [ ] 2 players: they can't see you at all: no body, no weapon in the air, no paw, no name. Can they hear your footsteps?
+- [ ] 2 players: they can't see you at all: no body, nothing floating in the air, no paw, no name. Can they hear your footsteps?
 - [ ] 2 players: grab their monster while invisible: you turn visible at once, with the red light and the monster over your head.
 - [ ] 2 players: a locked door still stops you, and their turret still zaps you.
 - [ ] Too strong, too weak, or wrong price? Every number is a setting.
@@ -131,7 +131,10 @@ The game is on the fast TEST schedule:
 - [ ] PC/controller: does Fire open the picked bar slot with empty hands? Mobile gets its own buttons (Epic's docs).
 
 ## Bug hunt fixes (2026-12-21 night)
-- [ ] Settings: MUSIC off stops the music, SFX off stops monster cries, sirens and the slap. On brings them back. (Neither did anything before.)
+- [ ] Settings: MUSIC off stops the music, SFX off stops monster cries, sirens, the slap, the zap and the cloak. On brings them back. (Neither did anything before.)
+- [ ] Sounds fade with distance now (before, every sound played at full volume everywhere): a monster cry is loud beside you and gone about 50 m away (roughly 4 labs).
+      Too quiet anywhere?
+- [ ] Click BUY or CLOSE in any screen with TURRET or CLOAK picked: nothing gets placed or used, no cash taken.
 - [ ] After an event the timer counts down from 1:00, not stuck on 0:00.
 - [ ] 2 players, your shelves full: stealing a better monster replaces your weakest and tells you what it sold for. A weaker one can't be grabbed.
 - [ ] 2 players: make a thief drop a monster right after the grab. Its name tag comes back with the right level.
