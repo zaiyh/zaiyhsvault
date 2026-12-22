@@ -1,5 +1,5 @@
 """Concept image -> Meshy Image-to-3D (API) -> raw FBX + PBR textures in meshy/raw/<name>/.
-python meshy_gen.py <concept.png> <name> [texture_resolution 2k|4k, same price]
+python meshy_gen.py <concept.png or https link> <name> [texture_resolution 2k|4k, same price]
 Key: MESHY_API_KEY (User env var). Never printed or written anywhere."""
 import base64, json, os, sys, time, urllib.request
 
@@ -32,7 +32,7 @@ img, name = sys.argv[1], sys.argv[2]
 texres = sys.argv[3] if len(sys.argv) > 3 else '2k'
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raw', name)
 os.makedirs(out, exist_ok=True)
-uri = 'data:image/png;base64,' + base64.b64encode(open(img, 'rb').read()).decode()
+uri = img if img.startswith('https://') else 'data:image/png;base64,' + base64.b64encode(open(img, 'rb').read()).decode()
 tid = call(API, {'image_url': uri, 'ai_model': 'meshy-7.1', 'geometry_resolution': '2k', 'should_texture': True,
                  'enable_pbr': True, 'texture_resolution': texres, 'target_formats': ['fbx'], 'should_remesh': False,
                  'multi_view_thumbnails': True})['result']

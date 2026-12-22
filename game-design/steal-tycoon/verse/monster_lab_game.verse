@@ -878,7 +878,7 @@ monster_lab_game := class(creative_device):
 
     # Fire with the glove out: it swings, and the closest player in front is knocked back and drops any monster.
     # Not while carrying: a thief must stay catchable (same rule as the speed item).
-    # Lab walls stop it (WallBetween), open doorways don't.
+    # Lab walls and a locked laser door stop it (WallBetween), open doorways don't.
     Slap(P:player):void =
         Now := GetSimulationElapsedTime()
         Ready := if (R := SlapReady[P]) then R else 0.0
@@ -920,16 +920,16 @@ monster_lab_game := class(creative_device):
         Deep := (Door.Y - At.Y) * DoorSide(L)
         if (Abs(At.X - Door.X) < 1004.0, Deep > 20.0, Deep < 1580.0) then true else false
 
-    # True when a lab's wall is between two spots.
+    # True when a lab's wall or its locked laser door is between two spots.
     # shortcut: two players outside at a lab's corner count as clear; trace the wall if that ever matters.
     WallBetween(A:vector3, B:vector3):logic =
         var Wall:logic = false
-        for (L := 0..Doors.Length - 1, Inside(L, A) <> Inside(L, B)):
+        for (L := 0..Doors.Length - 1, Lab := Labs[L], Inside(L, A) <> Inside(L, B)):
             Door := DoorPoint(L, 0.0)
             DeepA := (Door.Y - A.Y) * DoorSide(L)
             DeepB := (Door.Y - B.Y) * DoorSide(L)
             CrossX := if (T := (DeepA - 20.0) / (DeepA - DeepB), T >= 0.0, T <= 1.0) then A.X + (B.X - A.X) * T else Door.X + 9999.0
-            if (Abs(CrossX - Door.X) > 145.0) then set Wall = true
+            if (Lab.Locked? or Abs(CrossX - Door.X) > 145.0) then set Wall = true
         Wall
 
     # ---------- stun turret (stun_turret.verse) ----------
