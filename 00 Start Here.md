@@ -26,7 +26,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 
 ## Right now
 - **Finished (2026-12-19): "Never Catch The Princess" (`projects/shield-summon`)**, V3 approved by zaiyh ("Nope this is final"). Next video: more acting motion in held shots (0.61x OS), so camera zooms are not needed to pass motion; check coplanar walls before recording.
-- **Game in progress (2026-12-18): Monster Lab steal tycoon for Fortnite.** Start with [[game-design/steal-tycoon/NEXT-SESSION|its handoff]] and [[game-design/steal-tycoon/LESSONS|lessons]]. Beast train is paused ([[game-design/beast-game/HANDOFF|its handoff]]).
+- **Game in progress (2026-12-18): Monster Lab steal tycoon for Fortnite.** Start with [[game-design/steal-tycoon/HANDOFF|its handoff]] and [[game-design/steal-tycoon/LESSONS|lessons]]. Beast train is paused ([[game-design/beast-game/HANDOFF|its handoff]]).
 - **Finished (2026-12-15): "Never Sit By The Window" (`projects/back-row`)**, V3 approved by zaiyh ("If it's a long fix then I will just approve it"). Next video: give every cast member 3D shoes and detailed clothes (lessons.md 2026-12-15).
 - **Starting a new video:** zaiyh sends a rough story idea, the length, references, music and musts in one message; I write the script and title; follow [[lab/MASTER-PROMPT|the master prompt]].
 - **Finished (2026-12-14): "Stars Fall On The Rich" (`projects/star-gap`)**, V3b uploaded to YouTube. zaiyh: "I approve gap. Do not re-record it."

@@ -25,7 +25,7 @@ Playable games, built in Unreal Editor for Fortnite (UEFN) and published to Fort
 ## Games
 | Game | Status | Notes |
 |---|---|---|
-| Monster Lab: Steal the Jars (working title) | Monsters + mutations in progress (2026-12-18), engine not started | **[[game-design/steal-tycoon/NEXT-SESSION\|Handoff: start here]]**, [[game-design/steal-tycoon/LESSONS\|Lessons]], [[game-design/steal-tycoon/DESIGN\|Design]] |
+| Monster Lab: Steal the Jars (working title) | Playable; waiting on zaiyh's playtest 4 (2026-12-21) | **[[game-design/steal-tycoon/HANDOFF\|Handoff: start here]]**, [[game-design/steal-tycoon/LESSONS\|Lessons]], [[game-design/steal-tycoon/DESIGN\|Design]] |
 | Beast train (no final name) | Paused 2026-12-18 for the steal tycoon | **[[game-design/beast-game/HANDOFF\|Handoff: start here]]**, [[game-design/beast-game/ideas\|Ideas]], [[game-design/beast-game/can-it-be-built\|Can it be built?]] |
 
 ## Where things go

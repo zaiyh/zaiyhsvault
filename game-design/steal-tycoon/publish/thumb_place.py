@@ -2,6 +2,7 @@
 # Billboards ("Sample Text" in the editor) hidden for the capture. Undo with thumb_clean.py.
 X=unreal
 import math
+VAR=''        # 'Crimson' / 'Frozen' = same monsters in that look: extra captures so the cut-out has no holes (make_thumb.py)
 AURA=False   # True = in-game SM_Aura columns (they hide the monsters in a still; the thumbnail draws glows instead)
 R='/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/'
 acts=X.EditorLevelLibrary.get_all_level_actors()
@@ -18,7 +19,7 @@ mons=[('PB_Mon_Spiralord',3200,80,2.0,'Secret',2.0),('PB_Mon_Pyrowyrm',2640,0,1.
       ('PB_Mon_Plasmaray',3760,-20,2.0,'Mythic',1.8),('PB_Mon_ReactorRex',2900,380,1.5,'Legendary',1.4),('PB_Mon_Gloop',3520,380,1.3,'Mythic',1.8)]
 for n,x,y,s,tier,hm in mons:
     yw=math.degrees(math.atan2(cam[1]-y,cam[0]-x))-90
-    c=X.EditorAssetLibrary.load_blueprint_class(R+'Props/Monsters/'+n+'.'+n)
+    n2=n+'_'+VAR if VAR else n; c=X.EditorAssetLibrary.load_blueprint_class(R+'Props/Monsters/'+('Variants/' if VAR else '')+n2+'.'+n2)
     a=X.EditorLevelLibrary.spawn_actor_from_class(c,X.Vector(x,y,1182),X.Rotator(roll=0.0,pitch=0.0,yaw=yw))
     a.set_actor_label('THUMB_'+n); a.set_actor_scale3d(X.Vector(s,s,s))
     o,e=a.get_actor_bounds(False)   # in-game AuraScale: (0.75*Sz, 0.75*Sz, H*Sz)

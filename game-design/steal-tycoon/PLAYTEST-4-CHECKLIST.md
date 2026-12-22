@@ -106,5 +106,6 @@ The game is on the fast TEST schedule:
 - [ ] 2 players, your shelves full: stealing a better monster replaces your weakest and tells you what it sold for. A weaker one can't be grabbed.
 - [ ] 2 players: make a thief drop a monster right after the grab. Its name tag comes back with the right level.
 - [ ] Leave and rejoin: STEALS on the leaderboard is still there.
-- [ ] Monster fur up close: no blue or brown specks, no patchy glow.
+- [ ] Monsters up close: sharp, no blue or brown specks, no patchy glow. If they look blurry, say which one and send a picture (editor pictures can't show this).
+- [ ] Brainstalker: you can see the brain in its head, not a flat pink ball.
 - [ ] Full server, if you can get one: every monster is visible on every shelf (sparkle effects may be fewer).

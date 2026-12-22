@@ -262,6 +262,14 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
   .value in a second call). Uploaded 2026-12-21 17:11 EST: 355.4 MB download. Limits from the same call: 400 MB download, 4 GB upload, 300 MB memory.
   Biggest parts then: props 158 MB, monster textures 148 MB. To stay under, monster bump maps are capped at 1024 (max_texture_size; the source stays
   2048): no visible difference with the camera almost touching Vatgator.
+- All 38 are done (2026-12-21 21:45 EST), each looked at in the editor: refs/monsters_sharp_2026-12-21.jpg. The 12 variants sit on top unchanged.
+- EDITOR PICTURES LIE ABOUT SHARPNESS: a scene capture gets small streamed copies of every texture. For pictures run uefn/full_res_pictures.py with
+  `FULL = True` in front, take them, run it with `FULL = False`. Never save the project in between (38 always-loaded monsters cost phones memory).
+  How sharp the game shows them is NOT confirmed (his last video is 720p). If they still look blurry in game, never_stream is the next thing to try.
+- Brainstalker's head was a flat pink ball: the "height glow" (4.0, 0.6, 2.2) drowned the brain. Now 0.2, 0.03, 0.11 with GlowStrength 1.5
+  (make_glow_material.py). It still glows and pulses.
+- Idea, not done (his call): most variants (Cosmic, Molten, Gold...) hide the monster's face. Keeping the eyes visible would tell monsters apart.
+- Thumbnail retaken sharp: publish/thumbnail_v2_1920x1080.jpg (the old one is untouched). Spiralord's face shows, the subtitle moved down, no cut-out holes.
 
 ## Bug hunt 2 (2026-12-21 night, compiled, untested in game)
 Read all the Verse and every device setting. Fixed in monster_lab_game.verse unless a file is named:

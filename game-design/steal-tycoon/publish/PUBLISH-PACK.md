@@ -45,6 +45,7 @@ the 38 count change before launch, edit this.
 > shown before every random item.
 
 ## Thumbnail
+- NEW, waiting for zaiyh's pick: `thumbnail_v2_1920x1080.jpg` (811 KB): same line-up, sharp monsters, Spiralord's face visible.
 - `thumbnail_1920x1080.jpg` (692 KB; rule: at least 1920x1080, 16:9, under 5 MB).
 - Hero line-up on the hub belt (zaiyh 2026-12-21: best monsters, Spiralord in it, every monster in its aura):
   Spiralord (centre, Secret violet), Pyrowyrm (Extraordinary gold), Plasmaray and Gloop (Mythic pink),
@@ -52,9 +53,10 @@ the 38 count change before launch, edit this.
 - The in-game aura columns (SM_Aura) cover the monsters in a still picture, so the thumbnail draws each aura as a soft
   rarity-coloured glow behind the monster instead.
 - How it's made, in the UEFN editor:
+  0. `../uefn/full_res_pictures.py` with `FULL = True` (blurry monsters without it); `FULL = False` when done, before saving.
   1. `thumb_place.py` places the monsters, facing the camera, and hides the "Sample Text" billboards. Capture `thumb_A.png`.
   2. `belt_hide.py`, then capture with the monsters (`thumb_A2.png`).
-  3. `thumb_remove.py`, then capture without them (`thumb_B2.png`).
+  3. `thumb_place.py` with `VAR='Crimson'` and `VAR='Frozen'`, one capture each (`thumb_Crimson.png`, `thumb_Frozen.png`).
   4. `belt_show.py` and `thumb_clean.py` put the level back.
   5. `make_thumb.py` builds the masks and glows and adds the title.
 - Allowed per Epic's policy: no XP, AFK, "level up", V-Bucks or coin images, no button prompts, no Epic art, no blood
