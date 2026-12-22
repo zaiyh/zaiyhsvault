@@ -305,7 +305,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - zaiyh's Fortnite runs in Performance mode (es31, Nanite off), like many players. There the FALLBACK mesh shows. The hub props had 200k Nanite
   triangles nobody in that mode sees, and only 3-22k in the fallback: torn pipes on the Fuse Machine, crooked Star Gate edges. uefn/prop_detail.py:
   Nanite 50k, fallback 8-30k, bump maps 1024. Before/after: refs/props_before_after_2026-12-22.jpg. The editor's scene capture shows the fallback too.
-- Estimate now: about 245-270 MB of 400 (monster bump maps ~65 MB less since that upload, props ~40 MB less). Only the next upload confirms it.
+- Estimate now: about 245-270 MB of 400 (monster bump maps ~65 MB less since that upload, props ~40 MB less). Only the next upload confirms it. The 9 new monsters add about 27-32 MB (estimate), so about 275-300 MB.
 - 2026-12-22: the 8 lab-look bump maps are 1024 too (~15 MB less, estimate; before/after picture showed no difference). Left: SM_LabPodGlass (3.6 MB).
 - UEFN froze 2026-12-22 00:54 EST (GPU timeout after hours idle, cause unknown). Restart: Start Menu shortcut, then open_project(p, True); without True the
   project opens on an empty Untitled map and LevelEditorSubsystem.load_level('/501b7e32-.../MonsterLab') is needed.

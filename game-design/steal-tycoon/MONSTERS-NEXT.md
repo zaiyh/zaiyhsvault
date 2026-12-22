@@ -78,4 +78,4 @@ Plaguebeak 2, Rustreaper 1, Cryotitan 1. A quick web search found no game using 
 ## Vampire for Secret (zaiyh 2026-12-22, after batch 3; not started)
 He sent a picture of Moka (Rosario + Vampire). Not a copy: she is someone else's character (takedown risk) and a high schooler.
 His brief after that: PG-13, keep the white hair and red eyes, a different outfit, and a red aura. So: an original adult vampire, fully dressed,
-Monster Lab style. Concept pictures first, then his OK, then Meshy.
+Monster Lab style. Concept pictures first, then his OK, then Meshy. Quote: 2 pictures about 380 ElevenLabs credits, then about 40 Meshy credits (345 left).
