@@ -68,3 +68,9 @@ Checks this adds for this video:
 - Each action has timed beats (anticipation, action, follow-through) that fit the shot; fix the cut, never slow the action.
 - The wrist grab is the hero animation: its own section in the plan, test clip checked before V1.
 - Every story prop gets a test still beside an Old Souls frame of a comparable prop before it goes in a shot.
+
+## Voice pitch in Hz (2026-12-22, scripts/voice_pitch.py, median of voiced frames)
+
+- Raw read 124.0 Hz -> boy's narration after VOICE_PITCH_ST=3.5: 152.4 Hz. Same method on the approved videos: Eyes Down 156.9 Hz, Shield Summon 168.4 Hz. Old Souls is ~186 Hz.
+- Doom's line: raw 87.0 Hz (he read it low himself) -> 81.2 Hz after -2.5 st. The lines after it are back at 172 Hz.
+- Not remade: the boy is 0.5 semitone under Eyes Down with the locked +3.5 setting; changing it would need zaiyh's OK.
