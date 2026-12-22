@@ -70,5 +70,6 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 
 ## Batch 3 idea: 9 threats for Epic, Mythic, Secret (2026-12-22, zaiyh OK'd ~3,400 ElevenLabs credits for concepts)
 Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Secret: Plaguebeak, Rustreaper, Cryotitan.
-All 9 prompts sit ready in ElevenLabs flow Hs40kb5rE27dNjdwQhUg (nodes not run: their server rejected every run on 2026-12-22, nothing charged).
-Run them with creative_run_flow_nodes, 2 each. A quick web search found no game using these names. Nothing goes to Meshy until he picks.
+Pictures made 2026-12-22 3:16 PM (18, 3,420 credits): refs/concepts/new_monsters_sheet_2026-12-22.jpg, previews <name>_concept_1/2.jpg.
+Full size (1280x720) in ElevenLabs flow Hs40kb5rE27dNjdwQhUg. My picks: Chompvine 1, Shockfin 2, Scalpede 2, Vialwidow 2, Shardhulk 2, Dreadlure 1,
+Plaguebeak 2, Rustreaper 1, Cryotitan 1. A quick web search found no game using these names. Nothing goes to Meshy until he picks.
