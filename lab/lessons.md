@@ -5,6 +5,10 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## One More Second: the hooded figure and the final narration sounded wrong
+- Zay approved the script and rejected the delivery of the last beat. The first pass pitched down a quote in the boy’s continuous read. The handoff into the quote and back to the boy did not sound right to him.
+- Apply the existing Stage 2 re-voice procedure. Record the ending on its own with the locked voice, place the stern direction on the hooded figure’s exact line, and check the whole transition into the boy’s final two sentences before replacing the take.
+
 ## One More Second: a fresh Codex chat missed the vault workflow
 - What happened: I made a standalone animatic before opening the vault. Zay wanted a Roblox Studio short and independent script and Blender prop prep while another session was recording.
 - Check: open the vault and read Start Here, the master prompt, and the applicable stage. Recover existing approvals from project notes and gates. Check whether Studio is busy before using the desktop. See root `AGENTS.md` and stage 0.

@@ -1,0 +1,49 @@
+# One More Second
+
+60-second Roblox Studio short. [Script](script.txt) is the version Zay supplied on December 22, 2026. Preserve its school hallway opening and timestamps.
+
+## Production prep
+
+- Sets: school hallway and classroom threshold, residential curb and road, family hallway, bedroom turned storage room.
+- Cast: schoolboy, his matching double, his sister, his mother, a school friend, and the hooded figure. Zay requested a Doctor Doom catalog model in the earlier chat. Keep the figure unnamed on screen.
+- Props: handheld device with three interlocking rings, a pressable black button, and a two-view display; matching blue and green lockers; watch; drink and homework; paper ball and bin; street ball and backpack; family photos and boxes.
+- Readability checks: the locker changes color and the watch switches wrists across their cuts. The sister returns to the curb before the backpack grab. The photos exclude the boy. Both views on the device show the same face in different places.
+- Record the bell, click and brakes as distinct cues. Stage the three spoken lines within their scene timings. Music is pending.
+- The prior chat discussed a subtle background cameo behind the stairwell glass. Confirm whether to carry it into this script before adding it to the shot plan.
+- The earlier cloud Blender prep contains the device, two locker colors, stairwell door, street ball and storage box. The files still need to be brought over and checked against this script before import.
+- Keep Studio prep separate from the other video’s active recording. Character rigs, sets and recording checks are pending.
+
+## Approval
+
+Zay approved the earlier script with “I like this And add boy at the end of the hooded figure sentence.” The supplied script includes that revision.
+
+## Earlier 131-word timing pass
+
+Zay selected the existing [131-word revision](script-revised.md) and prefers roughly 38 seconds if it fits. Use its wording and cut to black at the wrist grab. Its scene headings came from the earlier 60-second timing pass. Re-time those beats against the recorded voice before planning shots.
+
+ElevenLabs timing take: Adam - Dominant, Firm (premade), eleven_v4, one take, 40.32 seconds raw. [Voice flow](https://elevenlabs.io/app/flows/EOe9YrGtt1KfotsoGzNH). This take has not passed the vault’s voice check. The timed picture cut is pending.
+
+## Dialogue pass and emotional timing
+
+Approved script: [dialogue pass](script-dialogue-pass.md), 86 spoken words. Voice: Adam - Dominant, Firm premade, eleven_v4, one take. [ElevenLabs flow](https://elevenlabs.io/app/flows/QfxvUnFLVvxUQRaDRNTR). Use the vault’s +3.5 semitone master treatment for the regular dialogue. The hooded figure is mastered separately at −2.5 semitones from source for a deep, stern delivery.
+
+- Mom speaks to him with genuine concern at 47.50–48.82. Hold on the boy first: he expects recognition, searches her face, then looks down when it never comes.
+- Give the photos across his sister’s ages and the boxes where his bed belonged the space from 48.82 to 56.20. His realization at 56.20–59.64 is quiet and hurt.
+- The figure speaks at 61.20–65.24. His line has a measured delivery. Keep the final cut to black on wrist contact, with the picture target at 1:08.
+
+The timed voice-only preview is 68 seconds. The 30.19-second dialogue master measured 171 wpm with 0.28-second median pauses. Level, clipping, and noise checks passed. The automated pace check flagged the slower dramatic read against its 190–220 wpm range, so the voice gate is still open. [Current alignment](words.json) uses picture-preview time.
+
+## Approved first-person voice
+
+Zay approved the re-recorded ending: “Good I like it”. Use [script-narration.txt](script-narration.txt) with the boy as the only narrator. The 279-word revised take is 82.64 seconds, 203 wpm, and passed the automated voice check. Its word timing is in [words.json](words.json). Local audio: project workspace, `one-more-second/audio/first-person/narration-ending-revised.wav`. The last line is at 81.43–82.45 seconds. Cut picture to black on wrist contact and let the final word finish. The shot plan is pending.
+
+## Scenery and VFX direction
+
+Zay wants detailed scenery and polished VFX to be production priorities. Begin the Studio build once Zay puts the session in Astra.
+
+- Street: give the neighborhood depth past the curb with porch lights, hedge layers and a visible sidewalk. Let headlights sweep across the boy and the road so his face and the rescue stay readable. Match the opening headlight direction in the rescue replay and on the device's street view.
+- School: dress the hallway with warm practical lights, worn locker paint and a believable lost-and-found. Match framing and lighting across the blue-to-green locker swap. Use a restrained rewind effect so the changed objects remain legible on a phone.
+- Home: make the entry and photo hall feel lived in and warm. Keep the sister's photos readable at each age. Let the boxes take up the familiar bed footprint while a sliver of hall light keeps the boy's reaction visible.
+- Set pieces: make the three rings and black button mechanically readable. Design the swap display, falling box, light-out cue and edge-lit mask as distinct beats. Keep the boy's face clear, confirm visible wrist contact, and cut to black on the grab.
+
+Check the scenery and effects together with the cast in frame at phone size. The shot plan is pending approval and the build is on hold for Astra.
