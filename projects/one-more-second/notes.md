@@ -1,5 +1,15 @@
 # One More Second
 
+## Where this stands (2026-12-22, 17:25) - read this first when resuming
+
+- Done and approved: script (script-narration.txt, 279 words), voice take 2 (audio/one-more-second/narration.wav, 84.02 s, words.json here), shot plan (shots.md, 59 shots) and production-plan.md, emotion-plan.md. Gates: script_yes, voice_yes, plan_yes filled.
+- Not started: anything in Studio or Blender. zaiyh: "Before you build anything though, I'm gonna connect you to a new computer to do the work on." Wait for him to say it is connected.
+- The new computer may not have the audio (audio/ is gitignored): copy audio/one-more-second/ over, or remake from ElevenLabs flow WrfvzjGBCTF1ovz8L9Fw with the steps under "Voice take 2" and "Two breaths".
+- First steps on the new PC: stage 0 checks (pull, venv, Studio MCP, nothing else recording), then the build order at the end of production-plan.md: button + car, street (V1 = s1-s3), wrist-grab test on grey, corridor + lockers, classroom, house, photos + screen pictures. Doom avatar: search the catalog inside Studio (a web search found nothing).
+- An Opus helper (high effort) wrote the two plans; zaiyh wants it kept for later help once the PC is free. A new chat has to start a fresh helper and point it at these files.
+- zaiyh's standing asks for this video are in the sections below: literal action in every shot, everyone has a job, fluid fast animation, the wrist grab as hero animation, A1 props tested beside Old Souls frames, a living beautiful world, emotion on faces without looking goofy.
+- Still owed: planned-frame side-by-side with Old Souls frames and the 10 fps opening sheet (both need Studio); time per stage vs budget at the end.
+
 60-second Roblox Studio short. [Script](script.txt) is the version Zay supplied on December 22, 2026. Preserve its school hallway opening and timestamps.
 
 ## Production prep

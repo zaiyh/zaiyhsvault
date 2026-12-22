@@ -25,6 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[lab/lessons|Lessons]]: history of past mistakes. The rules now live in [[lab/MASTER-PROMPT|MASTER-PROMPT]] and `lab/stages/`, which win.
 
 ## Right now
+- **Video in progress (2026-12-22): "One More Second" (`projects/one-more-second`)**: script, voice (take 2, 84.0 s) and the 59-shot plan are approved (`plan_yes`). Nothing is built yet: the Studio build waits for the new computer zaiyh is connecting. Resume from its notes.md ("Where this stands"), shots.md, production-plan.md and emotion-plan.md.
 - **Finished (2026-12-19): "Never Catch The Princess" (`projects/shield-summon`)**, V3 approved by zaiyh ("Nope this is final"). Next video: more acting motion in held shots (0.61x OS), so camera zooms are not needed to pass motion; check coplanar walls before recording.
 - **Game in progress (2026-12-18): Monster Lab steal tycoon for Fortnite.** Start with [[game-design/steal-tycoon/HANDOFF|its handoff]] and [[game-design/steal-tycoon/LESSONS|lessons]]. Beast train is paused ([[game-design/beast-game/HANDOFF|its handoff]]).
 - **Finished (2026-12-15): "Never Sit By The Window" (`projects/back-row`)**, V3 approved by zaiyh ("If it's a long fix then I will just approve it"). Next video: give every cast member 3D shoes and detailed clothes (lessons.md 2026-12-15).
