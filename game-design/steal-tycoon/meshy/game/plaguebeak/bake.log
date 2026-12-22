@@ -1,0 +1,22 @@
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm.use_nodes = True
+00:52.125  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:225: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True
+01:03.984  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\plaguebeak\preview_front.png'
+01:05.812  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\plaguebeak\preview_side.png'
+01:07.656  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\plaguebeak\preview_back.png'
+01:09.531  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\plaguebeak\preview_flap.png'
+FBX version: 7400
+SKIN pieces [1129760, 6, 6, 6, 6, 6, 6, 6] 39
+TRIS Plaguebeak_Meshy 24000
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+
+FBX export starting... 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/plaguebeak\\Plaguebeak_Meshy.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.0437 sec.
+DONE Plaguebeak_Meshy
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

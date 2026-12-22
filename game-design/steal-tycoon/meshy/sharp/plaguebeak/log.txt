@@ -1,0 +1,27 @@
+FBX version: 7400
+Warning: Unwrap failed to solve 3 of 321 island(s), edge seams may need to be added
+CHARTS plaguebeak {'smart': 4289, 'charts': 321, 'bad': 26, 'back': np.float64(21.9), 'used': 0.368}
+UVERR plaguebeak Plaguebeak_Meshy.fbx faces 24000 of 23999 err 0.000547
+FBX version: 7400
+FIT plaguebeak 0.0072 rot 0 | DENSITY raw (481, 0.57) old (103, 0.08) new (222, 0.37)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; o.data.materials.clear(); o.data.materials.append(m)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:129: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm = bpy.data.materials.new('lo'); lm.use_nodes = True; lo.data.materials.clear(); lo.data.materials.append(lm); nt = lm.node_tree
+01:22.828  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:161: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True; S.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.55, .57, .62, 1)
+01:37.313  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_full_raw.jpg'
+01:39.125  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_close_raw.jpg'
+01:39.438  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_full_old.jpg'
+01:39.641  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_close_old.jpg'
+01:39.891  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_full_new.jpg'
+01:40.063  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\plaguebeak\cmp_close_new.jpg'
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+FBX version: 7400
+FBX version: 7400
+DONE plaguebeak
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

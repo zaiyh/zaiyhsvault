@@ -112,6 +112,7 @@ The game is on the fast TEST schedule:
 - [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see yellow-green goo.
 - [ ] Slap a thief carrying a monster: the monster drops and walks home.
 - [ ] One player inside a lab, one outside right behind the wall: the slap does NOT hit. Through the open door it does. (New 2026-12-22.)
+- [ ] 2 players, laser door LOCKED, one on each side: the slap does NOT go through, either way. (New 2026-12-22.)
 - [ ] Look at the Fuse Machine, Star Gate and stalls up close: clean edges, no torn pipes, and the game still runs smoothly. (New 2026-12-22.)
 - [ ] The slapped player can't be knocked again for 3 seconds (still drops monsters).
 - [ ] With a stolen monster over your head you can't slap ("Can't slap while carrying a monster").
@@ -142,3 +143,12 @@ The game is on the fast TEST schedule:
 - [ ] Monsters up close: sharp, no blue or brown specks, no patchy glow. If they look blurry, say which one and send a picture (editor pictures can't show this).
 - [ ] Brainstalker: you can see the brain in its head, not a flat pink ball.
 - [ ] Full server, if you can get one: every monster is visible on every shelf (sparkle effects may be fewer).
+
+## 9 new monsters (new 2026-12-22, never played)
+Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Secret: Plaguebeak, Rustreaper, Cryotitan.
+- [ ] They come down the belt, and the name, rarity and price over their heads look right.
+- [ ] Buy a few: they walk home (legs moving, not sliding or vanishing) and stand on the plinth facing out.
+- [ ] Each has its own cry near you, not too loud.
+- [ ] Open one's card: its own picture shows, plus the right name and price.
+- [ ] Monster Book: 47 monsters over 2 pages, and your old finds are still there.
+- [ ] Still smooth with several on the belt and in the labs? They have more detail than most older ones.

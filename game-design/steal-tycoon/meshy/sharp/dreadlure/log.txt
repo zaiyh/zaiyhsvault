@@ -1,0 +1,27 @@
+FBX version: 7400
+Warning: Unwrap failed to solve 1 of 326 island(s), edge seams may need to be added
+CHARTS dreadlure {'smart': 3811, 'charts': 326, 'bad': 21, 'back': np.float64(18.6), 'used': 0.378}
+UVERR dreadlure Dreadlure_Meshy.fbx faces 15000 of 15000 err 0.0
+FBX version: 7400
+FIT dreadlure 0.0011 rot 0 | DENSITY raw (622, 0.72) old (109, 0.09) new (225, 0.38)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; o.data.materials.clear(); o.data.materials.append(m)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:129: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm = bpy.data.materials.new('lo'); lm.use_nodes = True; lo.data.materials.clear(); lo.data.materials.append(lm); nt = lm.node_tree
+00:49.000  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:161: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True; S.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.55, .57, .62, 1)
+01:00.469  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_full_raw.jpg'
+01:01.469  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_close_raw.jpg'
+01:01.750  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_full_old.jpg'
+01:01.953  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_close_old.jpg'
+01:02.281  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_full_new.jpg'
+01:02.484  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\dreadlure\cmp_close_new.jpg'
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+FBX version: 7400
+FBX version: 7400
+DONE dreadlure
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -334,3 +334,16 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
 - The SFX switch missed the Ghost Cloak sound (my miss when I built it).
 - Bar items are ignored while a screen is open or while stunned (OnUseItem). Before, only the slap was: a click on a menu button could have bought a
   $100K turret if the menu let the click through, and HOME was a way out of a zap.
+
+## 9 new monsters, batch 3 (2026-12-22, compiled, untested in game)
+- Epic 38-40 Chompvine, Shockfin, Scalpede; Mythic 41-43 Vialwidow, Shardhulk, Dreadlure; Secret 44-46 Plaguebeak, Rustreaper, Cryotitan.
+  Each has idle, walk, 12 variants (idle + walk), 22 book pictures, a card picture and a cry. 47 monsters now. Picture: refs/batch3_in_uefn_2026-12-22.jpg.
+- Steps for the next monster: meshy/meshy_gen.py -> blender/batch_new9.sh -> rebake_sharp.py -> bake_check.py (backwards bump map must be under ~2%) ->
+  glowmask.py new9 -> walk: rig_human.sh (two legs, 5 credits) or leg_rig.py (many legs, free) -> uefn/import_monsters.py, import_walks.py,
+  build_monster_props.py, build_walk_props.py, build_variants.py -> book_pics.py + book_pics_table.py -> jar_roll.verse -> card picture (HypeHUD + FillCard
+  + fix_ui_root.py) -> cry as WAV -> wire_batch3.py.
+- Grey patches (Plaguebeak, 21.7%): thin layers poke through each other when simplified. SKIN=0.008 in front of batch_new9.sh melts them into one skin: 0.2%.
+- Leg-rig walks were invisible: an animation imported on its own loses the root bone's x100. import_walks.py puts it back (match_root_scale). All 47 checked.
+  Always photograph the _Walk prop too; its measured size looked right while nothing was visible.
+- Older monsters over 2% on bake_check: Fangrave 7.6, Moldmunch 4.2, Syringler 2.5 (not fixed).
+- A slap is stopped by a LOCKED laser door both ways (WallBetween).

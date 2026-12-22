@@ -72,4 +72,10 @@ We already have **mutations** (Radiant, Toxic, Frozen, Molten, Shadow, Ghost, Co
 Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Secret: Plaguebeak, Rustreaper, Cryotitan.
 Pictures made 2026-12-22 3:16 PM (18, 3,420 credits): refs/concepts/new_monsters_sheet_2026-12-22.jpg, previews <name>_concept_1/2.jpg.
 Full size (1280x720) in ElevenLabs flow Hs40kb5rE27dNjdwQhUg. My picks: Chompvine 1, Shockfin 2, Scalpede 2, Vialwidow 2, Shardhulk 2, Dreadlure 1,
-Plaguebeak 2, Rustreaper 1, Cryotitan 1. A quick web search found no game using these names. Nothing goes to Meshy until he picks.
+Plaguebeak 2, Rustreaper 1, Cryotitan 1. A quick web search found no game using these names. zaiyh OK'd my picks 2026-12-22.
+**BUILT 2026-12-22, in UEFN, not played yet** (345 Meshy credits: 9 models, 6 rigs). How: HANDOFF.md, "9 new monsters".
+
+## Vampire for Secret (zaiyh 2026-12-22, after batch 3; not started)
+He sent a picture of Moka (Rosario + Vampire). Not a copy: she is someone else's character (takedown risk) and a high schooler.
+His brief after that: PG-13, keep the white hair and red eyes, a different outfit, and a red aura. So: an original adult vampire, fully dressed,
+Monster Lab style. Concept pictures first, then his OK, then Meshy.

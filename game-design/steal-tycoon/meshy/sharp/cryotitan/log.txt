@@ -1,0 +1,27 @@
+FBX version: 7400
+Warning: Unwrap failed to solve 3 of 342 island(s), edge seams may need to be added
+CHARTS cryotitan {'smart': 2848, 'charts': 342, 'bad': 18, 'back': np.float64(8.5), 'used': 0.392}
+UVERR cryotitan Cryotitan_Meshy.fbx faces 15000 of 15000 err 0.0
+FBX version: 7400
+FIT cryotitan 0.0008 rot 0 | DENSITY raw (678, 0.7) old (104, 0.07) new (255, 0.39)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; o.data.materials.clear(); o.data.materials.append(m)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:129: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm = bpy.data.materials.new('lo'); lm.use_nodes = True; lo.data.materials.clear(); lo.data.materials.append(lm); nt = lm.node_tree
+00:54.860  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:161: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True; S.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.55, .57, .62, 1)
+01:07.922  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_full_raw.jpg'
+01:09.000  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_close_raw.jpg'
+01:09.282  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_full_old.jpg'
+01:09.547  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_close_old.jpg'
+01:09.844  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_full_new.jpg'
+01:10.047  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\cryotitan\cmp_close_new.jpg'
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+FBX version: 7400
+FBX version: 7400
+DONE cryotitan
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

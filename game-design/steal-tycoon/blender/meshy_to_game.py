@@ -60,8 +60,20 @@ lo = hi.copy()
 lo.data = hi.data.copy()
 lo.name = NAME
 S.collection.objects.link(lo)
+if os.environ.get('SKIN'):
+    # layers of thin sheets (Plaguebeak's feathers and hat, 2026-12-22): simplifying pushes the inner side of each sheet through the outer one,
+    # which shows as grey patches. SKIN=0.008 puffs the copy out by that much and melts all layers into one outer skin first.
+    k = float(os.environ['SKIN']); q = lo.modifiers.new('puff', 'DISPLACE'); q.strength = k; q.mid_level = 0
+    q = lo.modifiers.new('melt', 'REMESH'); q.mode = 'VOXEL'; q.voxel_size = k * .8
+    bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = lo; lo.select_set(True)
+    for m0 in ('puff', 'melt'): bpy.ops.object.modifier_apply(modifier=m0)
+    # keep only the outside: drop closed pockets left between the layers
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='LOOSE'); bpy.ops.object.mode_set(mode='OBJECT')
+    ps = sorted(bpy.context.selected_objects, key=lambda o: -len(o.data.polygons)); print('SKIN pieces', [len(o.data.polygons) for o in ps[:8]], len(ps))
+    lo = ps[0]; lo.name = NAME
+    for o in ps[1:]: bpy.data.objects.remove(o)
 dec = lo.modifiers.new('dec', 'DECIMATE')
-dec.ratio = TRIS / len(hi.data.polygons)
+dec.ratio = TRIS / len(lo.data.polygons)
 bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active = lo
 lo.select_set(True)

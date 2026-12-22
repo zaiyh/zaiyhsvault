@@ -9,11 +9,13 @@ def task(f, dest, name, opts=None):
     t.automated=True; t.save=False; t.replace_existing=True
     if opts: t.options=opts
     return t
+GLOW=globals().get('GLOW',{})   # {'Name': strength}: also imports _emissive.png and uses M_MonsterGlow
 for low, Cap in NAMES:
-    d=f'{R}/{Cap}_Meshy'; src=SRC+low+'/'
+    d=f'{R}/{Cap}_Meshy'; src=globals().get('SRC2',SRC)+low+'/'
     ui=X.FbxImportUI(); ui.import_mesh=True; ui.import_as_skeletal=True; ui.import_animations=True
     ui.import_materials=False; ui.import_textures=False; ui.mesh_type_to_import=X.FBXImportType.FBXIT_SKELETAL_MESH
     ts=[task(src+f'{Cap}_Meshy.fbx', d, f'SK_{Cap}Meshy', ui), task(src+f'{Cap}_Meshy_color.png', d, f'T_{Cap}Meshy_Color'), task(src+f'{Cap}_Meshy_normal.png', d, f'T_{Cap}Meshy_Normal')]
+    if Cap in GLOW: ts.append(task(src+f'{Cap}_Meshy_emissive.png', d, f'T_{Cap}Meshy_Emissive'))
     at.import_asset_tasks(ts)
     for t in ts: P(Cap, 'imported', [p.split('.')[-1] for p in t.imported_object_paths])
     col=X.load_asset(f'{d}/T_{Cap}Meshy_Color'); nrm=X.load_asset(f'{d}/T_{Cap}Meshy_Normal')
@@ -24,6 +26,14 @@ for low, Cap in NAMES:
     L=X.MaterialEditingLibrary
     L.set_material_instance_parent(mi, X.load_asset(R+'/Materials/M_MonsterTex'))
     L.set_material_instance_texture_parameter_value(mi, 'Color', col); L.set_material_instance_texture_parameter_value(mi, 'Normal', nrm)
+    if Cap in GLOW:
+        em=X.load_asset(f'{d}/T_{Cap}Meshy_Emissive'); em.never_stream=False; em.set_editor_property('max_texture_size',1024)
+        L.set_material_instance_parent(mi, X.load_asset(R+'/Materials/M_MonsterGlow'))
+        for k,v in (('Color',col),('Normal',nrm),('Glow',em)): L.set_material_instance_texture_parameter_value(mi,k,v)
+        L.set_material_instance_scalar_parameter_value(mi,'GlowStrength',GLOW[Cap])
+        nrm.set_editor_property('max_texture_size',1024)   # same as import_sharp.py: keeps the download small
+        for a in (col,nrm,em): X.EditorAssetLibrary.save_loaded_asset(a,False)
     sk=X.load_asset(f'{d}/SK_{Cap}Meshy')
-    mats=sk.materials; m0=mats[0]; m0.material_interface=mi; mats[0]=m0; sk.materials=mats
+    mats=sk.materials; m0=mats[0]; m0.material_interface=mi; mats[0]=m0; sk.modify(); sk.materials=mats
+    for a in (mi,sk): X.EditorAssetLibrary.save_loaded_asset(a,False)
     P(Cap, 'bounds', sk.get_bounds().box_extent, 'assets', [a.split('.')[-1] for a in X.EditorAssetLibrary.list_assets(d)])

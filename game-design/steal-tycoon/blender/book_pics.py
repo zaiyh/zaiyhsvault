@@ -160,6 +160,8 @@ def setup_scene():
 
 def shoot(name, s, cam):
     path = os.path.join(ROOT, 'meshy', 'game', name.replace(' ', '').lower(), name.replace(' ', '') + '_Meshy.fbx')
+    sharp = path.replace(f'{os.sep}game{os.sep}', f'{os.sep}sharp{os.sep}')   # the version the game uses
+    if os.path.exists(sharp): path = sharp
     if not os.path.exists(path):
         print('SKIP', name, '(no game model yet)'); return 0
     before = set(bpy.data.objects)
