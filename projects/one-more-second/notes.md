@@ -78,3 +78,15 @@ Checks this adds for this video:
 ## Two breaths added to the voice (2026-12-22)
 
 For zaiyh's emotion note: 0.7 s of silence after "What's your name, sweetheart?" (gap 0.31 -> 1.01 s) and 0.5 s after "I wasn't in it." (0.31 -> 0.81 s), so the boy's reaction has room before the narration moves on. File 84.02 s, 204 wpm, voice_check no problems; "wrist" at 82.10 s. The version without them is kept as audio/one-more-second/narration_take2_nobreaths.wav + words_take2_nobreaths.json if he wants it back. Acting for every emotional beat: [emotion-plan.md](emotion-plan.md).
+
+## plan_yes (2026-12-22): "Yes those choices are fine"
+
+Approved: shots.md (59 shots) and production-plan.md, with these answers:
+1. The boy is Eli, the recurring character, in a navy school blazer (initials E.K.).
+2. Ending: the steel hand closes on "caught", 0.37 s of his face changing, black as "wrist" starts.
+3. Doom: best catalog avatar plus our own hinged steel gauntlets; ask before spending Meshy credits.
+4. Clues: blue 114 key tag against green locker 114; E.K. scratched in the same spot on both doors.
+5. Additions: second Eli in the bedroom window who doesn't copy him; device screen shows the boys left behind at each press; faint mask behind the stairwell glass in s21.
+6. Music: quiet placeholder until he sends the track.
+Known misses he saw: median shot 1.41 s (target 1.3); no Old Souls clip for the grab, rewind or photo beat; no planned-frame side-by-side yet (needs Studio).
+Build waits for the new computer. Estimate ~7.5 h of build (rulebook 4.75 h + gauntlets, grab test, prop tests, moving-world loops).
