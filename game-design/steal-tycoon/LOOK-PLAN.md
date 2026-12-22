@@ -18,7 +18,7 @@ A quick paint-over test (dimming the belt in Photoshop style) made it grey and d
 needs a colour change (below). The test picture wasn't kept.
 
 ## Fixes, biggest first impression first
-1. **Light and sky (45 min). TRIED and REVERTED 2026-12-21 (zaiyh's playtest: the whole view washed yellow, monsters unreadable):** uefn/sky_golden_hour.py on ML2_BaseSky (fixed time 17:15, warm sun 1.0/0.80/0.58 at 7.5, cool sky light, gradient sky, fog 0.012 max 0.2). The editor capture doesn't render Day Sequence devices, so only a session shows it. Undo: MODE='old'. Flat noon light, pale sky. Move to warm late-afternoon sun, a rich gradient sky, light
+1. **Light and sky (45 min). TRIED and REVERTED 2026-12-21. The yellow wash zaiyh saw was a stuck HUD layer, not this sky, so the sky itself was never judged fairly. Ask him before trying again:** uefn/sky_golden_hour.py on ML2_BaseSky (fixed time 17:15, warm sun 1.0/0.80/0.58 at 7.5, cool sky light, gradient sky, fog 0.012 max 0.2). The editor capture doesn't render Day Sequence devices, so only a session shows it. Undo: MODE='old'. Flat noon light, pale sky. Move to warm late-afternoon sun, a rich gradient sky, light
    fog for depth, warm key light / cool shadows. Biggest single change for "looks good".
 2. **Hide the grey walls (2-3 h).** Put a backdrop in front of the 15 m walls: lab towers, pipes, tanks, a distant
    skyline silhouette. Fog helps blend it into the sky.
@@ -47,4 +47,9 @@ needs a colour change (below). The test picture wasn't kept.
   spawns moved from 90 cm in front of their wall to the lane, facing belt + sign), 6 lab_warm_light.py (stand rings warm; the loud
   floor emblem was only the 4 hidden theme kits overlapping in the editor). Pictures: refs/look_before_after_2026-12-21.jpg,
   refs/lab_interior_warm_2026-12-21.jpg. Editor pictures only: the light in a session differs.
-- Not built: 1 (sky, he rejected it), 7 effects, 8 screens.
+- 7 BUILT 2026-12-21 night: uefn/aura_ladder.py (Common no aura, Uncommon/Rare/Epic faint, Extraordinary orange because it matched
+  Legendary's gold), verse/thief_glow.verse + uefn/build_thief_beam.py (red beam + red light on a thief), slap goo yellow-lime.
+- 8 BUILT 2026-12-21 night: Exit/Close/Back grey, SELL orange, rarity pill in the rarity's colour on the monster card, Rebirth Shop
+  labels match the auras. Prices: cash green, V-Bucks blue, income gold. Wave bottles green/blue/purple (ui/make_wave_icons.py).
+  HUD cash left as it is: it reads fine over the grass with the haze gone.
+- Not built: 1 (sky, needs his yes).

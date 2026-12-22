@@ -1233,6 +1233,15 @@ monster_lab_game := class(creative_device):
             set W.Pic37 = (if (Sp = 37) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
+            set W.Rar0 = (if (Roll.Rarity = 0) then true else false)
+            set W.Rar1 = (if (Roll.Rarity = 1) then true else false)
+            set W.Rar2 = (if (Roll.Rarity = 2) then true else false)
+            set W.Rar3 = (if (Roll.Rarity = 3) then true else false)
+            set W.Rar4 = (if (Roll.Rarity = 4) then true else false)
+            set W.Rar5 = (if (Roll.Rarity = 5) then true else false)
+            set W.Rar6 = (if (Roll.Rarity = 6) then true else false)
+            set W.Rar7 = (if (Roll.Rarity = 7) then true else false)
+            set W.Rar8 = (if (Roll.Rarity = 8) then true else false)
             set W.MonLevel = MakeMsg(if (Lv >= MaxLevel) then "LVL {Lv} MAX" else "LVL {Lv}")
             set W.MonIncome = MakeMsg(if (Lv >= MaxLevel) then "${Short(Base * LevelMult(Lv))}/s" else "${Short(Base * LevelMult(Lv))}/s  >  ${Short(Base * LevelMult(Lv + 1))}/s")
             set W.Up1Price = MakeMsg(PriceText(Roll, Lv, 1))
@@ -2502,7 +2511,10 @@ monster_lab_game := class(creative_device):
             SpeedBoost.Deactivate(A)                       # no boosting away with a stolen monster
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
-            if (FC := A.GetFortCharacter[]) then Cry(Roll, FC.GetTransform().Translation)
+            if (FC := A.GetFortCharacter[]):
+                Cry(Roll, FC.GetTransform().Translation)
+                BeamUp := TagAt(vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, Roll).Z + TagLift + 50.0   # just over its name tag
+                spawn{ ThiefGlow(FC, BeamUp, C.Stop) }
             if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
             spawn{ FollowCarrier(A, C) }
             spawn{ Alarm(L, C) }

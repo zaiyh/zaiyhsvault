@@ -99,11 +99,11 @@ MakeSlapGlove(FC:fort_character):slap_glove =
     Root.AddEntities(array{Hand})
     slap_glove{Char := FC, Anchor := Root, Paw := Hand, Mesh := M}
 
-# Green goo burst where a slap lands.
+# Goo burst where a slap lands: yellow-lime, because plain green vanished against the grass.
 SlapSplat(P:player, At:vector3)<suspends>:void =
     if (Sim := P.GetSimulationEntity[]):
         E := entity{}
-        E.AddComponents(array{FX.NS_FX_Burst{Entity := E, Color := MakeColorFromSRGB(0.45, 1.0, 0.1)}})
+        E.AddComponents(array{FX.NS_FX_Burst{Entity := E, Color := MakeColorFromSRGB(0.9, 1.0, 0.15)}})
         Sim.AddEntities(array{E})
         E.SetGlobalTransform(transform{Translation := At})
         Sleep(2.0)

@@ -5,7 +5,7 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 
 | # | Time | What zaiyh said / showed | Status |
 |---|---|---|---|
-| 1 | 0:01-0:07 | "The way it looks, it's not good at all; I can't really tell the models." The whole view is washed in a pale yellow haze. | Golden-hour sky REVERTED to the old one (uefn/sky_golden_hour.py MODE old). Event fog still to check. |
+| 1 | 0:01-0:07 | "The way it looks, it's not good at all; I can't really tell the models." The whole view is washed in a pale yellow haze. | REAL CAUSE (found 2026-12-21 evening): the HUD's full-screen Flash layer was on from spawn, not the sky or fog. Fixed in MakeHud. The golden-hour sky was reverted for the wrong reason. |
 | 2 | 0:33-0:45, 5:00 | Clicking the Weapon hotbar item opens the weapon upgrade screen; it shouldn't. Later: remove this weapon from the game, "we're gonna make weapons". | To do: remove the weapon + Weapon item. |
 | 3 | 0:54-1:00 | "Why is this right here? I told you to place them using a real engine, not code." (decor placed by script, e.g. planters outside the lab front) | To do: remove the script-placed props zaiyh doesn't want. |
 | 4 | 1:22, 3:08-3:14 | Can't use the Lucky Wheel; the spin isn't near the wheel. "Everything that has an interact should be right in front of it." | To do: every button in front of its model. |
@@ -43,7 +43,7 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
 
 ## Built 2026-12-21 evening ("Do the next fixes first"; saved, on disk, validation 3121/0; not tested in game)
 - Row 2, weapon: Granters list emptied (nobody gets the bat; the 4 granters stay in the level), WEAPON slot out of the item
-  bar (SHOP, SPEED, PASSES, HOME), NEW WEAPON card hidden on the Rebirth screen. Until the new weapons exist nobody can
+  bar (SHOP, SPEED, PASSES, HOME), NEW WEAPON card hidden on the Rebirth screen. Until the slap glove (built later the same day) nobody could
   knock out a thief (traps still work). Check in game: does Fire still use a bar item with empty hands, also on mobile?
 - Row 15, Fortnite's own item box bottom right: HUD controller ShowPlayerInventory + ShowEquippedItemInfo = NO.
 - Rows 4 + 8 ("can't open the shop", "can't use the wheel"): the Lab Store, Luck and wheel buttons were Fortnite's default
@@ -57,4 +57,4 @@ the video. A Toxic Storm event was running for most of it (fast test schedule).
   framed doorway in the wall. Old block MLM_BeltEndCap parked under the map. blender/belt_end_mesh.py, uefn/belt_to_wall.py,
   picture refs/belt_end_2026-12-21.jpg. Validation 3122/0, on disk. Monsters move about 7 % faster (still 30 s end to end).
 - Row 12 (3:59) re-listened: "push these all the way back" = the labs, which zaiyh says already touch the wall. Nothing left.
-- Row 1 fog: the earlier cut missed Secondary Fog Density (0.03 on all 6 ML2_EventSky*); set to 0. Look plan 2-6 built, see LOOK-PLAN.md.
+- Row 1 fog (not the cause of the haze, see row 1): the earlier cut missed Secondary Fog Density (0.03 on all 6 ML2_EventSky*); set to 0. Look plan 2-6 built, see LOOK-PLAN.md.

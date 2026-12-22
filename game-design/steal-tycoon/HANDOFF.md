@@ -241,3 +241,10 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Sound: uefn/sfx/Slap_Hit.mp3 -> uefn/build_slap_sound.py (ML2_AudioSlap, wired to SlapSound). Icon: ui/make_slap_icon.py.
 - Not used: held_item_template (Beta since 42.30, so "custom weapons = guns only" above is outdated). A forum report says held items vanish
   while sprinting; the thread is tagged both Fixed and ByDesign.
+
+## Effects + screens, look plan 7 and 8 (2026-12-21 night, untested in game)
+- Thief: `ThiefGlow` (verse/thief_glow.verse), started in StartCarry, ends on C.Stop or when the character is gone. SM_ThiefBeam + MI_Aura_Thief
+  come from uefn/build_thief_beam.py. The light is a Scene Graph sphere_light_component, 60 cd, 7 m, no shadows.
+- Auras: uefn/aura_ladder.py (MODE='old' undoes it). Rarity colours in the UI follow the auras.
+- Monster card has 9 new bools Rar0..Rar8 (one pill per rarity), all set in the card's fill code; a bool never set shows its layer.
+- Look plan is done except the sky, which needs zaiyh's yes.

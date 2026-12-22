@@ -65,12 +65,20 @@ The game is on the fast TEST schedule:
 ## Evening fixes 2026-12-21
 - [ ] No bat in your hands, no NEW WEAPON card on the Rebirth screen. Bar order: SLAP, SHOP, SPEED, PASSES, HOME.
 
+## Effects and screens (built 2026-12-21 night)
+- [ ] 2 players: grab a monster from the other lab. A red beam stands over the thief and the ground around them glows red; everyone sees it.
+- [ ] The beam starts above the monster's name tag and doesn't block the thief's own view.
+- [ ] It goes away when the thief is slapped, gets home, is eliminated or leaves.
+- [ ] Common monsters have no aura; Uncommon, Rare and Epic faint; Legendary and up strong. Extraordinary is orange, Legendary gold.
+- [ ] Monster card: the rarity pill has the right colour, SELL is orange, EXIT grey. LEVEL UP is the button you see first.
+- [ ] Rebirth Shop, Wave Shop, Lucky Spin: Close/Exit/Back are grey. Wave bottles are green, blue and purple.
+
 ## Slap glove (new, needs 2 players for the hit)
 - [ ] The slimy paw floats at your right side at chest height, fingers pointing right, not on your hand.
 - [ ] It stays with you while you walk, sprint, jump and turn (no lag, no floating away). Also after HOME and after an elimination.
 - [ ] Fire: the paw pulls back, shoots out about 2 m in front, whips across and springs back. Loose, not stiff? Far enough? Try PC, controller and phone.
 - [ ] Scroll to SHOP: the paw disappears. Scroll back to SLAP: it returns.
-- [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see green goo.
+- [ ] Slap another player close in front: they fly back, freeze about half a second, you hear the smack and see yellow-green goo.
 - [ ] Slap a thief carrying a monster: the monster drops and walks home.
 - [ ] The slapped player can't be knocked again for 3 seconds (still drops monsters).
 - [ ] With a stolen monster over your head you can't slap ("Can't slap while carrying a monster").
