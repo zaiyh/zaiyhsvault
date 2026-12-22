@@ -82,7 +82,7 @@ star belt = like STB's clover lane (his video 5:30-5:45): starts at the back rig
   wall, 4 benches on the side walls, 2 planters in the front corners, a small mutant tree), plus 2 planters outside the front windows.
 - Old inside sign boards ML2_L#_SignPanel/SignFrame (left behind when the sign went to the roof) poked through floor 2: parked at z -5000.
 - Texture audit: 30 textures (all 14 of the 4K hub props + Pyrowyrm) had LODBias 1-2, so the game showed the 4K props at 1024.
-  uefn/sharp_textures.py sets LODBias 0 on every texture. Monsters are 2048 (Meshy's own output size); 4K needs a paid retexture.
+  uefn/sharp_textures.py sets LODBias 0 on every texture. Monsters are 2048 (Meshy's own output size); see "Sharper monsters" at the end.
 
 ## Small fixes 2026-12-21 (untested in game)
 - Stats box (WBP_Settings StatsText, 650x136 px, 26 px font) holds 4 lines: stats repacked to 4 lines, quest line shortened
@@ -248,3 +248,13 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 - Auras: uefn/aura_ladder.py (MODE='old' undoes it). Rarity colours in the UI follow the auras.
 - Monster card has 9 new bools Rar0..Rar8 (one pill per rarity), all set in the card's fill code; a bool never set shows its layer.
 - Look plan is done except the sky, which needs zaiyh's yes.
+
+## Sharper monsters (2026-12-21 night, untested in game)
+- Cause: blender/meshy_to_game.py packs the UVs loosely (about a quarter of the texture used) and bakes metal too dark (DIFFUSE of a metallic material).
+- Fix: blender/rebake_sharp.py <monster> packs tight and bakes again from meshy/raw, still 2048, into meshy/sharp/<monster>/. Only the UVs inside the
+  FBX files change; bones, weights and animations stay. New monster = meshy_to_game.py, then rebake_sharp.py, then uefn/import_sharp.py (set ONLY).
+- 9 walk meshes (SK_<Cap>Walk) were saved with WorldGridMaterial, so those monsters walked grey. Fixed in import_sharp.py and at the source in import_walks.py.
+- SIZE: read it in UEFN Python: s = get_editor_subsystem(ValkyrieProjectSize); s.fetch_project_size_stats(False) and s.fetch_project_limits() (async: read
+  .value in a second call). Uploaded 2026-12-21 17:11 EST: 355.4 MB download. Limits from the same call: 400 MB download, 4 GB upload, 300 MB memory.
+  Biggest parts then: props 158 MB, monster textures 148 MB. To stay under, monster bump maps are capped at 1024 (max_texture_size; the source stays
+  2048): no visible difference with the camera almost touching Vatgator.

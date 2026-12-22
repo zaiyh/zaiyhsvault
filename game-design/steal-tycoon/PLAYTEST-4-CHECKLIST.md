@@ -42,7 +42,10 @@ The game is on the fast TEST schedule:
 - [ ] Two planters outside each lab's front windows; nothing in the way of the door or the spawn.
 - [ ] Monster name tags inside labs stay under the ceiling (Giant/tall monsters too), not poking into floor 2.
 - [ ] Hub props (shops, stalls, fountain, tanks) look sharp up close now (they were showing at 1/4 size before).
-- [ ] Monsters: do their textures look sharp enough? If not, the 4K upgrade is ~380 Meshy credits (on hold).
+- [ ] Monsters: all 38 have sharper textures now (no credits spent). Sharp enough on the belt and up close?
+- [ ] These 9 had no texture while walking; they should be in full colour now: Spiralord, Brainstalker, Coatrat, Fangrave, Fungo, Hexhound,
+  Howlgrim, Stitchy, Voltjaw.
+- [ ] Metal parts are brighter (brass, copper, steel, as Meshy made them; they had been baked too dark). Good, or too bright?
 - [ ] Collect quest: only collects worth 20+ s of income count (stepping on/off the pad fast does not). Swap-buys on full shelves count for Buy.
 - [ ] Stats page: 4 lines fit the box, last line is "Quests: Buy x/10 Steal x/2 Collect x/5".
 

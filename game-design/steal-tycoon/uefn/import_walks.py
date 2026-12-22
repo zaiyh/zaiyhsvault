@@ -42,7 +42,7 @@ for Cap in SAME + NEW:
             mats = sk.materials
             for i in range(len(mats)):
                 m = mats[i]; m.material_interface = mi; mats[i] = m
-            sk.materials = mats
+            sk.modify(); sk.materials = mats   # without modify() the material is not saved: 9 monsters walked grey until 2026-12-21
             EAL.save_loaded_asset(sk)
             got.append(('height', round(sk.get_bounds().box_extent.z * 2, 1), 'old', round(X.load_asset(f'{d}/SK_{Cap}Meshy').get_bounds().box_extent.z * 2, 1)))
     OUT.append((Cap, got))
