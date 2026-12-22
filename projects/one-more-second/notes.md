@@ -74,3 +74,7 @@ Checks this adds for this video:
 - Raw read 124.0 Hz -> boy's narration after VOICE_PITCH_ST=3.5: 152.4 Hz. Same method on the approved videos: Eyes Down 156.9 Hz, Shield Summon 168.4 Hz. Old Souls is ~186 Hz.
 - Doom's line: raw 87.0 Hz (he read it low himself) -> 81.2 Hz after -2.5 st. The lines after it are back at 172 Hz.
 - Not remade: the boy is 0.5 semitone under Eyes Down with the locked +3.5 setting; changing it would need zaiyh's OK.
+
+## Two breaths added to the voice (2026-12-22)
+
+For zaiyh's emotion note: 0.7 s of silence after "What's your name, sweetheart?" (gap 0.31 -> 1.01 s) and 0.5 s after "I wasn't in it." (0.31 -> 0.81 s), so the boy's reaction has room before the narration moves on. File 84.02 s, 204 wpm, voice_check no problems; "wrist" at 82.10 s. The version without them is kept as audio/one-more-second/narration_take2_nobreaths.wav + words_take2_nobreaths.json if he wants it back. Acting for every emotional beat: [emotion-plan.md](emotion-plan.md).
