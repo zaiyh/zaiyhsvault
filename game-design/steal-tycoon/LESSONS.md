@@ -121,3 +121,9 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **31.** Prove unused = no path from the level or the Verse code to it (asset registry), then check again in the live level. The registry keeps listing deleted actors until a restart; trust the files on disk.
 
 **32.** Before parking a prop under the map, measure how tall it is.
+
+**33.** Blender can order a mesh's faces differently on every run. Never save UVs by index and load them in the next run (the jar's eyes got triangle marks): save the painted mesh itself and reuse it.
+
+**34.** Test copies standing in the level during a re-import keep the old pose (the jars lay on their backs). Place fresh ones before judging.
+
+**35.** A new sound device also goes in the list in ToggleSfx, or "sound effects off" doesn't mute it.

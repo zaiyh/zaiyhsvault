@@ -155,12 +155,33 @@ RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0, ?Featur
     T := Max(1, PickWeighted(W, 1.0))
     jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T, Title := J.Title}
 
+# ---------- Mystery Jar (zaiyh 2026-12-23) ----------
+# A jar is a roll whose species is JarSpecies, so it rides the belt, walks home, gets stolen and is saved like a monster. It earns
+# nothing and opens on its plinth (OpenJar in monster_lab_game.verse). Its rarity is the least it can hold.
+# The odds never use Luck: Luck is sold for V-Bucks, and paid luck may not improve a random prize (Epic's monetization guidelines).
+JarSpecies:int = 900      # not in MonsterNames, so the Monster Book never asks for one. Saved: never change it.
+JarTiers:[]float = array{0.0, 0.0, 30.0, 30.0, 22.0, 12.0, 5.0, 1.0, 0.0}   # which rarity of jar comes out (parts of 100), same order as Rarities
+JarUp:float = 0.12        # chance the monster is one rarity better than its jar, and again for each step after that
+JarPrice:float = 3.0      # times the rarity's own price. Fairness check: uefn/odds_check.py
+IsJar(J:jar_roll)<decides><transacts>:void = J.Species = JarSpecies
+RollJarTier():jar_roll = jar_roll{Rarity := PickWeighted(JarTiers, 1.0), Mutation := 0, Species := JarSpecies}
+
+# What comes out: a normal star monster's mutation and trait at luck 0.
+OpenRoll(JarRarity:int):jar_roll =
+    var Rar:int = JarRarity
+    loop:
+        if (Rar < Rarities.Length - 1, GetRandomFloat(0.0, 1.0) < JarUp) then set Rar += 1 else break
+    J := RollStar(0, 1.0, -1)
+    Sp := if (R := Rarities[Rar], S := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]) then S else -1
+    jar_roll{Rarity := Rar, Mutation := J.Mutation, Species := Sp, Trait := J.Trait, Title := RollTitle(Rar)}
+
 # The monster this roll shows (falls back to the rarity's first monster for old saves).
 SpeciesOf(J:jar_roll)<transacts>:int =
     if (J.Species >= 0) then J.Species
     else if (R := Rarities[J.Rarity], S := R.Pool[0]) then S
     else 0
 
+# For a Mystery Jar: the least its monster will earn, so full shelves can compare it. LabRate skips jars.
 JarIncome(J:jar_roll)<transacts>:float =
     Tm := if (T := Traits[J.Trait]) then T.Mult else 1.0
     Ti := if (T := Titles[J.Title]) then T.Mult else 1.0
@@ -172,7 +193,8 @@ TitleName(J:jar_roll):string = if (T := Titles[J.Title]) then T.Name else ""
 JarLabel(J:jar_roll):string = if (J.Title > 0) then "{TitleName(J)} {JarName(J)}" else JarName(J)
 
 JarName(J:jar_roll):string =
-    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):
+    if (IsJar[J], R := Rarities[J.Rarity]) then "{R.Name} Mystery Jar"
+    else if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):
         Mon := if (N := MonsterNames[SpeciesOf(J)]) then N else "Monster"
         Base := if (M.Name = "") then "{R.Name} {Mon}" else "{M.Name} {R.Name} {Mon}"
         if (T := Traits[J.Trait], T.Name <> "") then "{T.Name} {Base}" else Base
