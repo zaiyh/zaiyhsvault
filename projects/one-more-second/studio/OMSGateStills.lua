@@ -12,7 +12,12 @@ local V, rad = Vector3.new, math.rad
 local cam = workspace.CurrentCamera
 local FACES = game:GetService("HttpService"):JSONDecode(SS.EDFaces.Value)   -- assets/roblox/talkfaces/eyesdown/ids.json
 local FACEACC = { Eli = "Accessory (seriousboyfaceAccessory)", Nate = "Cute Freckle Face", Kemp = "Accessory (Meshes/kawaiAccessory)",
-  Mom = "Anime Face Girl", LunchLady = "Anime Face" }
+  Mom = "Anime Face Girl", LunchLady = "Anime Face", Mia = "Accessory (Blue Girl)" }
+-- One More Second's own emotion faces (assets/roblox/talkfaces/oms/ids.json, drawn by oms_faces.py; zaiyh 2026-12-23:
+-- "the facial expressions need to match the scene"). The Eyes Down Eli_shocked2 / worried2 keep his half-shut eyes: not used here.
+for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_strain = "rbxassetid://88611801884295",
+  Eli_worry = "rbxassetid://100933023444794", Eli_grin = "rbxassetid://83250187734045", Eli_smile = "rbxassetid://80271333612496",
+  Mia_scared = "rbxassetid://115543414597410" } do FACES[k] = v end
 
 
 ---------------------------------------------------------------- rigs
@@ -83,6 +88,22 @@ local function face(r, who, emo)
   local id = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")]; if not id then return end
   local a = r:FindFirstChild(FACEACC[who]); local h = a and a:FindFirstChild("Handle")
   if h and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end
+end
+-- Every face texture is held by a Decal in the place and loaded before the first frame. Preloading the id strings
+-- alone left a face blank grey on the first frames that used it (2026-12-23: new emotion faces, s5-s7 stills).
+local function preFaces()
+  local CP = game:GetService("ContentProvider")
+  local f = workspace:FindFirstChild("OMSFacePre"); if f then f:Destroy() end
+  f = Instance.new("Part"); f.Name = "OMSFacePre"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.Size = V(1, 1, 1); f.Transparency = 1
+  f.CFrame = CFrame.new(0, -950, 0)
+  local list, bad = {}, {}
+  for k, v in FACES do local d = Instance.new("Decal"); d.Name = k; d.Texture = v; d.Parent = f; list[#list + 1] = d end
+  f.Parent = workspace
+  CP:PreloadAsync(list, function(id, st) if st ~= Enum.AssetFetchStatus.Success then bad[#bad + 1] = id .. " " .. st.Name end end)
+  local t = os.clock(); while CP.RequestQueueSize > 0 and os.clock() - t < 8 do task.wait() end
+  task.wait(1)
+  workspace:SetAttribute("OMSFaceBad", table.concat(bad, "; "))
+  if #bad > 0 then warn("faces not loaded: " .. table.concat(bad, "; ")) end
 end
 -- seated at a desk: seat top y, facing (tx, tz); hips 90, a breathing upper body (the Mixamo sitting clips slump)
 local function sit(r, x, seatY, z, tx, tz, t)

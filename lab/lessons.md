@@ -5,6 +5,19 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-23 One More Second V1: the run/walk and the faces were rejected
+- zaiyh: "that running / walk animation looks pretty bad ... It's not supposed to walk. Watch the whole entire Old
+  Souls video, see how they walk, see how they run, and copy it like that ... the facial expressions need to match the
+  scene." He liked the quality and the way it started; "the lighting may have been a little dark".
+- What I did: used the Mixamo `run_in_place` / `walk_in_place` clips as they were, checked them on stills and on
+  frame-change numbers only, and never laid a played run beside an Old Souls run. Eli wore a plain or wrong face
+  through beats that needed one (no grin face existed, Mia had no emotion faces).
+- Rule: a run is checked PLAYED, side by side with an Old Souls run of the same framing (contact sheet of 8+
+  consecutive frames each), before any shot uses it: knee lift, arm pump, forward lean, bounce, foot not sliding.
+  Every shot's face comes from the plan's emotion for that beat; a missing emotion face is made before the shot is
+  recorded, never replaced by the neutral face.
+- Check: the run sheet beside the Old Souls sheet in the send; a face crop per shot against the neutral face (stage 4).
+
 ## One More Second: the hooded figure and the final narration sounded wrong
 - Zay approved the script and rejected the delivery of the last beat. The first pass pitched down a quote in the boy’s continuous read. The handoff into the quote and back to the boy did not sound right to him.
 - Apply the existing Stage 2 re-voice procedure. Record the ending on its own with the locked voice, place the stern direction on the hooded figure’s exact line, and check the whole transition into the boy’s final two sentences before replacing the take.

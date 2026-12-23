@@ -1,4 +1,4 @@
-﻿# Stage 4: cast and animation
+# Stage 4: cast and animation
 
 Checked by zaiyh in the V1 clip (stage 6).
 
@@ -13,6 +13,9 @@ Checked by zaiyh in the V1 clip (stage 6).
   startled, cry).
 - Walks: stride widened so legs and arms swing ~35-45 deg; walk ~3.6 studs/s; run ~7 with a hard forward lean.
   Everyone who moves takes real steps (no gliding). Check a walk PLAYED, not as stills.
+- A run or walk is laid beside an Old Souls run/walk of the same framing as 8+ consecutive frames each BEFORE any
+  shot uses it (zaiyh 2026-12-23, One More Second V1: "that running / walk animation looks pretty bad ... It's not
+  supposed to walk"). Stills and frame-change numbers do not show a bad gait.
 - Every shot has an action. Nobody stands idle; never an idle A-pose. Background people move too.
 - Gestures are posed and held, never constant noodling. Characters touch when the story says so (a hug, a pull).
 - Seated people sit ON the seat with legs hanging; feet on real ground; nothing through a body, chair or wall.
@@ -30,6 +33,9 @@ Checked by zaiyh in the V1 clip (stage 6).
 
 ## Faces
 - Bold decals that change with the beat (EMO table: scared, worried, angry...).
+- An emotion face redraws the EYES and brows, not only the mouth, and is checked in a recorded close-up before any
+  shot uses it (zaiyh 2026-12-23, One More Second V1: "the facial expressions need to match the scene"; Eli dived at a
+  car with half-shut eyes). Every shot in the plan names its emotion; the neutral face is never the fallback.
 - Named characters get faces with character (bold anime eyes, highlights, brows; blush for girls), chosen from a
   lineup sheet of catalog faces, never a plain line face (zaiyh 2026-12-14: "the faces are boring especially on Hana").
 - Every speaker's mouth moves and stays inside the face, including closed-mouth frames (they still wear the shot's

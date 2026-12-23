@@ -142,9 +142,10 @@ local function mia(T)
   local x, z = miaAt(T); local f = miaDir(T)
   put(m, O.X + x, 3, z, O.X + x + f.X * 10, z + f.Z * 10)
   if T < T_STOP then
-    clip(m, "run_in_place", T * 1.5)
-    pose(m, { BF = 14, HU = 2 }, true)
+    gait(m, "run", T, { ph = 0.15, k = 1 - 0.6 * ease((T - (T_STOP - 0.22)) / 0.22) })   -- chasing her ball; she slows into the stop
+    face(m, "Mia", "")
   else
+    face(m, "Mia", T >= T_SEE and "scared" or "")
     clip(m, "breathing_idle", 0.3)
     -- the lamps hit her: head and shoulders snap round over her left shoulder (toward the lens side and the car), arms up
     local k = ease((T - T_SEE) / 0.13); local settle = ease((T - T_STOP) / 0.16)
@@ -199,16 +200,16 @@ local function eli(T)
   put(e, O.X + x, 3, z, O.X + tx, tz, { y = base + h })
   local s3 = T - CUTS[3]
   if T < T_LEAP then
-    clip(e, "run_in_place", T * 1.6)
-    pose(e, { BF = 22, HU = 10, RA = { 30 + 50 * ease((T - 0.7) / 0.35), 6 } }, true)
-    face(e, "Eli", "shocked2")
+    gait(e, "run", T, { ph = 0.05, lean = 4 })
+    face(e, "Eli", "alarm")
   elseif T < T_LAND then
-    clip(e, "run_in_place", 0.19)                                  -- one stride, held: legs split in the air
+    -- the leap: one stride held, legs split in the air, the body thrown forward (a bare BF tips these rigs BACK, so the lean is negative)
     local arm = ease((T - 1.6) / 0.33)                              -- s1 1.6-1.95: his arm comes out for her
     local s2 = T - CUTS[2]
     local drive = ease((s2 - 0.7) / 0.22)                           -- right shoulder drives into the reach
-    pose(e, { BF = 24 + 6 * drive, BT = 10 * drive, HU = 20, HT = -12, RA = { 12 + 26 * arm + 14 * drive, 6 }, LA = { -32, 12 } }, true)
-    face(e, "Eli", (T >= CUTS[2] + 0.57) and "worried2" or "shocked2")
+    local kick = 4 * math.sin(T * 5)                                -- the legs keep working in the air
+    Act.apply(e, { RL = 66 + kick, LL = -38 - kick, BF = -(14 + 6 * drive), BT = 10 * drive, HU = 46, HT = -12, RA = { 12 + 26 * arm + 14 * drive, 6 }, LA = { -32, 12 } }, false)
+    face(e, "Eli", (T >= CUTS[2] + 0.57) and "alarm" or "strain")
   else
     clip(e, "breathing_idle", 0.2)
     local reach = ease((T - (CUTS[3] - 0.3)) / (T_REACH - CUTS[3] + 0.3))   -- long ease: a fast reach popped in the tight insert (video_check)
@@ -218,7 +219,7 @@ local function eli(T)
     local sq = ease((s3 - 0.6) / 0.06)
     pose(e, { BF = 22 * reach - 8 * miss, BT = 14 * reach - 8 * look, HU = 10 - 30 * look, HT = -16 * look,
       RA = { 84 * reach - 26 * miss, -4 }, LA = { -20 + 48 * lift + 5 * sq, 10 * lift }, RL = -24 * reach * (1 - miss), LL = 30 * reach })
-    face(e, "Eli", (s3 >= 0.43) and "shocked2" or "worried2")
+    face(e, "Eli", (s3 >= 0.43) and "alarm" or "strain")
   end
   local dev = P.Device; used[dev] = true
   after(function()
@@ -250,10 +251,10 @@ local function street(T)
   local n2 = actor("Neighbour2")                                                       -- walks the pavement behind her, stops dead and turns
   local nx = -0.6 - 3.4 * math.min(T, 1.05)
   put(n2, O.X + nx, 3, 15.0, O.X + nx - 20, 15.0)
-  if T < 1.05 then clip(n2, "walk_in_place", T * 1.2) else clip(n2, "surprised", T - 1.05); pose(n2, { HT = 55 * ease((T - 1.05) / 0.2) }) end
+  if T < 1.05 then gait(n2, "walk", T) else clip(n2, "surprised", T - 1.05); pose(n2, { HT = 55 * ease((T - 1.05) / 0.2) }) end
   list[#list + 1] = n2
   local n1 = actor("Neighbour1"); local x1 = -52 - 3.2 * T                               -- far side pavement, walking away, looks back
-  put(n1, O.X + x1, 3, -20, O.X + x1 - 20, -20); clip(n1, "walk_in_place", T * 1.15 + 0.4); pose(n1, { HT = -50 * ease((T - 1.2) / 0.25) }, true)
+  put(n1, O.X + x1, 3, -20, O.X + x1 - 20, -20); gait(n1, "walk", T); pose(n1, { HT = -50 * ease((T - 1.2) / 0.25) }, true)
   list[#list + 1] = n1
   return list
 end
@@ -341,8 +342,7 @@ function M.frame(i)
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   Moods.apply("mapledusk")
   if not loaded then
-    local ids = {}; for _, v in FACES do ids[#ids + 1] = v end
-    game:GetService("ContentProvider"):PreloadAsync(ids); task.wait(1); loaded = true
+    preFaces(); loaded = true
   end
   local T = i / FPS
   local s = S[shotAt(T)]; local t = T - s.t0; local u = t / s.d
