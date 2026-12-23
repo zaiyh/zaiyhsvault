@@ -11,15 +11,18 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
-## 2026-12-23, 2 PM: FIVE SCARY MONSTERS (saved, 5,072 valid / 0 invalid, never played)
+## 2026-12-23, 3 PM: SIX SCARY MONSTERS (saved, 5,142 valid / 0 invalid, never played)
 - zaiyh: "not a fan of these monsters at all... enough goofy looking monsters... unique, like actually scary monsters", then "Yes continue". Picture: refs/scary_five_2026-12-23.jpg. Batch 4 was dropped.
 - Monsters 49-53: Gutterling (Common), Crickneck (Uncommon), Lockergeist (Rare), Gravelynx (Legendary), Hollowsuit (Secret). In the normal pools, so belt, Fusion, wheels and Mystery Jars all give them.
-  The rarity odds did not change. 54 monsters now. Each has 24 special versions, a walk, its own cry (mixed from older cries), a card picture and book pictures.
+  The rarity odds did not change. 55 monsters now, with Blinkless. Each has 24 special versions, a walk, its own cry (mixed from older cries), a card picture and book pictures.
 - Meshy lost the scary details, so they were put back by hand: blender/texel_map.py (where each texture pixel sits on the model) + blender/paint_details.py (crack, throat, X-ray bones and eyes, grin) + blender/add_eye.py (Lockergeist's eye).
 - Walks: blender/worm_rig.py is new (slither, for monsters with no legs). leg_rig.py got `solid` = parts that must never bend (the locker, ribs). Gravelynx's body was turned in line behind its face (spine).
+- Book photos: the white mask material had silently stopped being made (the editor refuses the name of a deleted material), so dark monsters got see-through patches. book_shoot.py makes a new name each run and reports "not white"; monsters 48-54 were redone, 0-47 were never affected.
 - Order for a next one: batch_new9.sh (last word is bear, slime or bat, not idle) -> rebake_sharp.py -> bake_check.py -> texel_map.py -> paint_details.py -> leg_rig.py or worm_rig.py on a fresh rebake.
-- Blinkless (Mythic, would be 54) is drawn, not modelled: refs/concepts/blinkless_concept_2.jpg waits for his yes to 35 Meshy credits. Meshy had 270, this used 175.
-- Size: about 15 MB more in the next upload, so roughly 345 of 400 MB (estimate, 3 MB per monster, not measured).
+- Blinkless, monster 54, Mythic, zaiyh: "Yes, build Blinkless" (35 Meshy credits, 60 left). Picture: refs/blinkless_2026-12-23.jpg. A beast of black cables whose head is a surgery lamp with seven eyes.
+  Its bulbs came back grey, so paint_details.py paints the seven eyes and tones the white metal down (or the housing outshines them). GlowStrength 6, the others are 2.5-4.
+  Its body was straightened behind the shoulders only: turning the shoulders too put the lamp over one hand.
+- Size: about 18 MB more in the next upload, so roughly 350 of 400 MB (estimate, 3 MB per monster, not measured).
 - Unknown: whether scary monsters change the island's age rating (nothing found on Epic's rating page). Answer the rating questions honestly when publishing.
 
 ## 2026-12-23, 10 AM: YETLING, the winter event's limited monster (saved, 4,722 valid / 0 invalid, never played)

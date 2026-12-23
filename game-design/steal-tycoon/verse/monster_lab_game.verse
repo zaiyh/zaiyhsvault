@@ -1778,6 +1778,7 @@ monster_lab_game := class(creative_device):
             set W.Pic51 = (if (Sp = 51) then true else false)
             set W.Pic52 = (if (Sp = 52) then true else false)
             set W.Pic53 = (if (Sp = 53) then true else false)
+            set W.Pic54 = (if (Sp = 54) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
             set W.Rar0 = (if (Roll.Rarity = 0) then true else false)

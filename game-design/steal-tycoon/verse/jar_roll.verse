@@ -25,7 +25,7 @@ Rarities:[]rarity_info = array:
     rarity_info{Name := "Rare",      Weight := 11.0, Star := 22.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Pool := array{9, 0, 32, 33, 34, 51}}
     rarity_info{Name := "Epic",      Weight := 2.6, Star := 15.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Pool := array{5, 6, 38, 39, 40}}
     rarity_info{Name := "Legendary", Weight := 0.35, Star := 9.0,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Pool := array{14, 8, 35, 36, 37, 52}}
-    rarity_info{Name := "Mythic",    Weight := 0.04, Star := 3.0,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Pool := array{7, 10, 41, 42, 43}}
+    rarity_info{Name := "Mythic",    Weight := 0.04, Star := 3.0,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Pool := array{7, 10, 41, 42, 43, 54}}
     rarity_info{Name := "Secret",    Weight := 0.008, Star := 0.7,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Pool := array{1, 13, 44, 45, 46, 47, 53}}
     # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
     rarity_info{Name := "Extraordinary", Weight := 0.002, Star := 0.25, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Pool := array{15, 16, 20, 21, 22, 23}}
@@ -37,7 +37,7 @@ MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "G
     "Vatgator", "Clonekin", "Magnetmaw", "Reactor Rex", "Hazbrute", "Plasmaray",
     "Chompvine", "Shockfin", "Scalpede", "Vialwidow", "Shardhulk", "Dreadlure", "Plaguebeak", "Rustreaper", "Cryotitan", "Valerie",   # batch 3, 2026-12-22
     "Yetling",   # DEEP FREEZE only, 2026-12-23
-    "Gutterling", "Crickneck", "Lockergeist", "Gravelynx", "Hollowsuit"}   # the scary ones, 2026-12-23
+    "Gutterling", "Crickneck", "Lockergeist", "Gravelynx", "Hollowsuit", "Blinkless"}   # the scary ones, 2026-12-23
 
 # Monsters of one event (event_info.Guest). No Pool holds them, so Fusion, wheels and Mystery Jars never make one, and a Monster Book
 # page is complete without them.
@@ -49,12 +49,12 @@ GuestShare:float = 0.5   # of the event's Legendaries. Only the monster changes,
 MonsterYaw:[]float = array{30.0, -12.0, -10.0, 8.0, 0.0, 0.0, -6.0, 0.0, 5.0, -30.0, 0.0, 6.0, -6.0, 18.0, -12.0, 22.0,
     5.0, 0.0, -6.0, 18.0, 0.0, -18.0, 12.0, 12.0, -6.0, -12.0, -30.0, 0.0, -6.0, 0.0, -12.0, -6.0,
     -12.0, 6.0, 8.0, 6.0, 18.0, 6.0, 0.0, -12.0, 0.0, -12.0, 18.0, -6.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-    0.0, 0.0, 0.0, 0.0, 0.0}
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
 # Height in cm of each monster's prop at rarity scale 1 (same order as MonsterNames), measured from the PB_Mon_ props in UEFN.
 # Trait effects are built for a 120 cm monster and scaled by Height / 120 so crowns sit on the head (2026-12-20).
 MonsterHeights:[]float = array{69.0, 149.0, 149.0, 142.0, 149.0, 96.0, 91.0, 90.0, 108.0, 83.0, 78.0, 149.0, 150.0, 146.0, 97.0, 150.0, 139.0, 138.0, 135.0, 150.0, 138.0, 133.0, 149.0, 150.0, 114.0, 141.0, 112.0, 95.0, 85.0, 130.0, 149.0, 149.0, 117.0, 149.0, 115.0, 92.0, 141.0, 74.0,
     100.0, 85.0, 82.0, 96.0, 126.0, 102.0, 116.0, 114.0, 124.0, 150.0, 143.0,
-    62.0, 57.0, 149.0, 73.0, 149.0}
+    62.0, 57.0, 149.0, 73.0, 149.0, 91.0}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).
