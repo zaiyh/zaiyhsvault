@@ -11,6 +11,18 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 8 AM: Mystery Jar (saved, 4,645 valid / 0 invalid, never played)
+- zaiyh: "Start off with the mystery jar" (STB's Lucky Block, but our own jar monster). Pictures: refs/mystery_jar_2026-12-23.jpg, refs/mystery_jar_in_level_2026-12-23.jpg.
+- About 1 in 10 Star Side spawns is a jar (JarChance 0.1, so about every 100 s), in 6 kinds: Rare 30%, Epic 30, Legendary 22, Mythic 12, Secret 5, Extraordinary 1.
+  Costs 3x that rarity's price, game cash only. Walks home, waits 60 s on the plinth (JarSecs) earning nothing, shakes, bursts, and the monster stands there.
+  88% the jar's own rarity, 12% one better (and again for each step). Can be stolen until it starts shaking; the countdown starts over in the thief's lab.
+- The odds are fixed and must NEVER use Luck: Luck is sold for V-Bucks, and Epic forbids paid luck on a random prize. The odds stand on the jar's tag.
+- uefn/odds_check.py: spending on jars usually pays back 0.63x what normal monsters would, on average 1.0x (Extraordinary) to 1.9x (Epic).
+- Code: jar_roll.verse (JarSpecies 900 is saved: never change it; OpenRoll), JarLoop/OpenJar in monster_lab_game.verse. A jar is left out of income, the book,
+  level up, sell, fusion, free mutations and event strikes.
+- Files: blender/mystery_jar.py, sfx/jar_sounds.py (no credits), uefn/build_mystery_jar.py (PART assets / place / wire).
+- Also fixed: Settings > sound effects off didn't mute the boss roar and the mini universe sound.
+
 ## 2026-12-23, 7 AM: fixes found by reading the boss and friends code (saved, 4,606 valid / 0 invalid, never played)
 - Dropped monsters walked through shops, trees and the belt's rail (3,270 and 9,740 of 19,480 routes). New WayTo in monster_lab_game.verse: round the shops,
   down a crosswalk, one leap over the belt. uefn/walk_path_check.py runs the same maths over the whole map (0 bad now); a shop, tree or tank that moves changes both.

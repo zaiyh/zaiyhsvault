@@ -13,7 +13,7 @@ bought Luck is fine there. Waiting for zaiyh's yes to remove the item. The free 
 
 ## Features, best first
 1. Saturday event with a countdown board: a guaranteed ??? at a set time. STB's biggest crowds come from its Saturday events.
-2. Mystery Jar (their Lucky Block): rides the star belt, breaks open into a random monster. Bought with game cash only.
+2. DONE 2026-12-23, not played: Mystery Jar (their Lucky Block): rides the star belt, breaks open into a random monster. Bought with game cash only.
 3. DONE 2026-12-23, not played: friends switch, +10% money per party friend, and the Spiral Man boss event. zaiyh said no to a new-player guide.
 4. Collection rewards: finish a rarity or a variant tab, get a permanent income boost.
 5. Codes that give luck or skip a machine's wait. The code pad works but has one code (1000).

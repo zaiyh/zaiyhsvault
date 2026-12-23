@@ -238,3 +238,14 @@ He is the first event on the test schedule, about 1 minute after the start.
 - [ ] When a party friend joins: "+10% money while they're here", and your money per second goes up. It goes back when they leave.
 - [ ] Settings > LET FRIENDS IN on: the friend walks through your locked door. Off: the door stops them.
 - [ ] The lab locks while a friend is inside with your monster: the lasers stop them. Once they drop it they can walk out.
+
+## Mystery Jar (new 2026-12-23, never played; picture: refs/mystery_jar_in_level_2026-12-23.jpg)
+About one every 100 s, from the star gate. The cheapest (Rare) costs $7.5K.
+- [ ] A winged jar with question-mark eyes comes out of the star gate. Its tag shows the odds ("88% Rare, 12% rarer") and the price.
+- [ ] Buy it: it hops home and stands on a plinth, and its tag counts down from 1 minute.
+- [ ] At 0 it shakes with a rattle, names flick past, it bursts, and a monster stands there. Does the burst look and sound good?
+- [ ] The monster earns money, can be levelled up and is in the Monster Book.
+- [ ] Pressing the jar before that says when it opens.
+- [ ] Is 1 minute right? Is one jar every 100 s too many or too few? Is 3x the price fair?
+- [ ] Two players: a jar can be stolen before it opens, and the countdown starts over in the thief's lab. While it shakes the thief sees "Too late, it's opening!".
+- [ ] Settings > sound effects off also mutes the jar and the boss.

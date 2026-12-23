@@ -146,7 +146,7 @@ FusionOddsText():string =
 
 JarCost(J:jar_roll):float =
     Ti := if (T := Titles[J.Title]) then T.CostMult else 1.0
-    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult * Ti else 0.0
+    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult * Ti * (if (IsJar[J]) then JarPrice else 1.0) else 0.0
 
 shelf_slot := class:
     var Roll:?jar_roll = false
@@ -154,6 +154,7 @@ shelf_slot := class:
     var Walking:logic = false       # walking home to its plinth: can't be stolen, earns nothing yet
     var WalkId:int = 0              # bumped to cancel a walk in progress
     var Level:int = 1               # level-up card; back to 1 when a new monster lands here
+    var OpensIn:float = 0.0         # a Mystery Jar's seconds left; starts over in a thief's lab
 
 lab := class:
     Index:int
@@ -326,11 +327,20 @@ monster_lab_game := class(creative_device):
     @editable VariantWalkAssets:[]creative_prop_asset = array{}  # PB_Mon_<Name>_Walk_<Mutation>
     MonAsset(Roll:jar_roll, Walk:logic)<transacts><decides>:creative_prop_asset =
         Sp := SpeciesOf(Roll)
-        if (Roll.Mutation > 0, V := (if (Walk?) then VariantWalkAssets else VariantAssets)[Sp * 12 + Roll.Mutation - 1]) then V
+        if (IsJar[Roll]) then JarProps[(Roll.Rarity - 2) * 3 + (if (Walk?) then 1 else 0)]
+        else if (Roll.Mutation > 0, V := (if (Walk?) then VariantWalkAssets else VariantAssets)[Sp * 12 + Roll.Mutation - 1]) then V
         else (if (Walk?) then WalkAssets else MonsterAssets)[Sp]
     # Trait effects (zaiyh 2026-12-20): PB_Trait_<Name> = a particle-only prop (crown, sparkles, bubbles, ghost wisps,
     # sparks, flames, stars, Giant puff, Demon red aura + eyes), same order as Traits; index 0 (no trait) unused.
     @editable TraitFx:[]creative_prop_asset = array{}
+    # Mystery Jar (blender/mystery_jar.py, uefn/build_mystery_jar.py): Rare..Extraordinary, three each: idle, walk, opening.
+    @editable JarProps:[]creative_prop_asset = array{}
+    @editable JarRattle:audio_player_device = audio_player_device{}   # ML2_AudioJarRattle, moved to the jar
+    @editable JarBurst:audio_player_device = audio_player_device{}    # ML2_AudioJarBurst
+    @editable JarChance:float = 0.1                       # share of Star Side spawns that are a jar: about one every 100 s
+    @editable JarSecs:float = 60.0                        # seconds on the plinth before it opens
+    JarBurstAt:float = 2.5                                # when the opening clip bursts (BURST in mystery_jar.py)
+    var JarsOpen:int = 0
     # Lab looks: one PB_Look_<Theme> prop per lab per themed look, entry Lab * 4 + (Look - 1): Spiral, Blood Moon,
     # Dragon Forge, Toxic. Look 0 = plain (all hidden). Toxic is free (finish the Toxic page of the Monster Book).
     @editable LookKits:[]creative_prop = array{}
@@ -683,8 +693,10 @@ monster_lab_game := class(creative_device):
     TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1, ?TitleLine:logic = false):string =
         Pay := "+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
         Head := "{JarLabel(Roll)}\n{Pay}"
+        Up := if (N := Floor[JarUp * 100.0 + 0.5]) then N else 0
         # a sign shows three lines at most: name, the empty line the title fills, money and price together
-        if (TitleLine?) then "{JarName(Roll)}\n \n{Pay}  {if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
+        if (IsJar[Roll], R := Rarities[Roll.Rarity]) then "{JarName(Roll)}\n{100 - Up}% {R.Name}, {Up}% rarer\n{if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
+        else if (TitleLine?) then "{JarName(Roll)}\n \n{Pay}  {if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
         else if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
         else "{Head}\nCOST ${Short(JarCost(Roll))}"
     ShowTag(Key:int, Roll:jar_roll, Pos:vector3, Price:logic, ?Lv:int = 1):void =
@@ -758,7 +770,7 @@ monster_lab_game := class(creative_device):
         Min(BeltButtons.Length, 99 - Owned.Length * (ShelvesPerLab + TrapMax))
     FxRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do 1
-        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax) - (if (BossLive?) then 2 else 0)
+        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax) - (if (BossLive?) then 2 else 0) - JarsOpen
 
     SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
         if (FxLive < FxRoom(), M := Mon?, Asset := TraitFx[Trait]):
@@ -871,6 +883,7 @@ monster_lab_game := class(creative_device):
         for (Sky : EventSkies + WaveSkies) do Sky.Disable()
         spawn{ RunBelt() }
         spawn{ RunStarSide() }
+        spawn{ JarLoop() }
         spawn{ EventLoop() }
         spawn{ FaceTags() }
         spawn{ ShowLoop() }
@@ -1587,7 +1600,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound} + RainSounds):
+        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound, BossRoar, MiniGrab, JarRattle, JarBurst} + RainSounds):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # ---------- friends ----------
@@ -1815,7 +1828,7 @@ monster_lab_game := class(creative_device):
         if (set StandOpen[P] = false) {}
 
     LevelUp(P:player, L:int, S:int, N:int):string =
-        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?, C := Cash[P]):
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not IsJar[Roll], not Slot.Busy?, C := Cash[P]):
             Lv := Slot.Level
             Cost := LevelsCost(Roll, Lv, N)
             Free := Bank(PaidLevels, P)
@@ -2367,7 +2380,7 @@ monster_lab_game := class(creative_device):
     FuseCandidates(P:player, T:int):[]int =
         var Left:[]int = array{}
         if (L := LabOf[P], Lab := Labs[L]):
-            for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Rarity = T, not Slot.Busy?, not Slot.Walking?) do set Left += array{S}
+            for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Rarity = T, not IsJar[Roll], not Slot.Busy?, not Slot.Walking?) do set Left += array{S}
             var Sorted:[]int = array{}
             for (Pass := 0..Left.Length - 1):
                 var Best:int = -1
@@ -2539,7 +2552,7 @@ monster_lab_game := class(creative_device):
         if (L := LabOf[P], Lab := Labs[L]):
             var Pick:int = -1
             var PickMult:float = 0.0
-            for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, M := Mutations[Roll.Mutation], Pick < 0 or M.Mult < PickMult):
+            for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, not IsJar[Roll], not Slot.Busy?, not Slot.Walking?, M := Mutations[Roll.Mutation], Pick < 0 or M.Mult < PickMult):
                 set Pick = S
                 set PickMult = M.Mult
             if (Slot := Lab.Slots[Pick], Roll := Slot.Roll?, Home := ShelfHome[L * ShelvesPerLab + Pick]):
@@ -2714,7 +2727,7 @@ monster_lab_game := class(creative_device):
     # A meteor / lightning bolt hits one random monster at home that doesn't have a trait yet.
     Strike(Trait:int)<suspends>:void =
         var Hits:[]tuple(int, int) = array{}
-        for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?):
+        for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, Roll.Trait = 0, not IsJar[Roll], not Slot.Busy?, not Slot.Walking?):
             set Hits += array{(L, S)}
         if (Hit := Hits[GetRandomInt(0, Hits.Length - 1)], Home := ShelfHome[Hit(0) * ShelvesPerLab + Hit(1)]):
             At := vector3{X := Home.Translation.X, Y := Home.Translation.Y, Z := StrikeRoofZ}
@@ -2736,7 +2749,7 @@ monster_lab_game := class(creative_device):
                         Sleep(0.08)
                     B.Dispose()
             # re-check: it may have been sold, stolen or picked up while the strike fell
-            if (Lab := Labs[Hit(0)], Slot := Lab.Slots[Hit(1)], Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?, P := Lab.Owner?):
+            if (Lab := Labs[Hit(0)], Slot := Lab.Slots[Hit(1)], Roll := Slot.Roll?, Roll.Trait = 0, not IsJar[Roll], not Slot.Busy?, not Slot.Walking?, P := Lab.Owner?):
                 New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait, Title := Roll.Title}
                 ReplaceShelfRoll(Hit(0), Hit(1), New)
                 SavePlayer(P)
@@ -2889,9 +2902,10 @@ monster_lab_game := class(creative_device):
                 Demon := if (E := Events[EventNow], E.FeaturedTrait > 0) then true else false
                 Sleep(if (Demon?) then StarEvery / 2.0 else StarEvery)
                 Item := FreeBelt()
-                spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
+                AsJar := if (JarProps.Length > 0, GetRandomFloat(0.0, 1.0) < JarChance) then true else false
+                spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}, ?AsJar := AsJar) }
 
-    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0)<suspends>:void =
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0, ?AsJar:logic = false)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := CurEvent()
             Feat := BeltFeatured()
@@ -2901,6 +2915,7 @@ monster_lab_game := class(creative_device):
             set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat0, ?FeaturedTrait := Ev.FeaturedTrait, ?Featured2 := Feat1) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat0, ?Featured2 := Feat1)
             if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
                 set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait, Title := if (ForceTitle > 0) then ForceTitle else RollTitle(ForceRarity)}
+            if (AsJar?) then set Item.Roll = RollJarTier()
             set Item.Active = true
             # Star lane (zaiyh 2026-12-21, like STB's clover lane): gate -> forward along the lane -> turn -> onto the main belt.
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
@@ -2986,7 +3001,7 @@ monster_lab_game := class(creative_device):
                 Item.Bought.Signal()
                 PlaceJar(L, S, Item.Roll, From, -1)
                 Cry(Item.Roll, array{P})
-                Notify(P, "Bought {JarLabel(Item.Roll)}!")
+                Notify(P, if (IsJar[Item.Roll]) then "Bought {JarLabel(Item.Roll)}! It opens in your lab" else "Bought {JarLabel(Item.Roll)}!")
                 QuestStep(P, 0)
                 Milestone(P, Item.Roll.Rarity)
                 SavePlayer(P)
@@ -3019,7 +3034,7 @@ monster_lab_game := class(creative_device):
     WeakestShelf(Lab:lab)<decides><transacts>:int =
         var Found:int = -1
         var Low:float = 0.0
-        for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, Found < 0 or JarIncome(Roll) * LevelMult(Slot.Level) < Low):
+        for (S -> Slot : Lab.Slots, Roll := Slot.Roll?, not IsJar[Roll], not Slot.Busy?, not Slot.Walking?, Found < 0 or JarIncome(Roll) * LevelMult(Slot.Level) < Low):
             set Found = S
             set Low = JarIncome(Roll) * LevelMult(Slot.Level)
         Found >= 0
@@ -3047,7 +3062,8 @@ monster_lab_game := class(creative_device):
             set Slot.Roll = option{Roll}
             set Slot.Busy = false
             set Slot.Level = 1
-            if (Owner := Lab.Owner?) then LogFound(Owner, Roll)
+            set Slot.OpensIn = JarSecs
+            if (Owner := Lab.Owner?, not IsJar[Roll]) then LogFound(Owner, Roll)
             Idx := L * ShelvesPerLab + S
             Jar.SetMaterial(AuraMaterial(Roll))
             if (Jar.TeleportTo[RingAt(From, Home.Rotation, ?Sc := AuraScale(Roll))]) {}
@@ -3059,6 +3075,54 @@ monster_lab_game := class(creative_device):
             AddFx(Roll, NewMon)
             if (DistanceXY(From, Home.Translation) > 5.0 or Abs(From.Z - Home.Translation.Z) > 5.0):
                 StartWalk(L, S, From, InLab)
+
+    # ---------- Mystery Jar ----------
+    # A jar at home counts down over its lid, then opens. Being stolen or walking pauses it; a thief's lab starts it over (PlaceJar).
+    JarLoop()<suspends>:void =
+        loop:
+            Sleep(1.0)
+            for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, IsJar[Roll], not Slot.Busy?, not Slot.Walking?):
+                set Slot.OpensIn -= 1.0
+                if (Slot.OpensIn <= 0.0) then spawn{ OpenJar(L, S, Roll.Rarity) }
+                else if (T := TagOf(L * ShelvesPerLab + S)?) then T.SetText(MakeMsg("{JarName(Roll)}\nOPENS IN\n{SecsText(Slot.OpensIn)}"))
+
+    # Shakes while names flick past, bursts, and the monster stands there. The roll happens at the burst and is saved right away.
+    OpenJar(L:int, S:int, Rarity:int)<suspends>:void =
+        Idx := L * ShelvesPerLab + S
+        if (Lab := Labs[L], P := Lab.Owner?, Slot := Lab.Slots[S], Home := ShelfHome[Idx], Asset := JarProps[(Rarity - 2) * 3 + 2]):
+            set Slot.Walking = true   # from here nobody can take it
+            set Slot.WalkId += 1
+            Id := Slot.WalkId
+            set JarsOpen += 1
+            X := if (Old := ShelfMon[Idx]?) then Old.GetTransform() else Home   # no prop (island full): it still opens
+            ClearShelfMon(Idx)
+            Shell := SpawnProp(Asset, X)(0)
+            if (set ShelfMon[Idx] = Shell) {}
+            if (JarRattle.TeleportTo[Home.Translation, IdentityRotation()]) {}
+            JarRattle.Play()
+            var T:float = 0.0
+            loop:
+                if (T >= JarBurstAt or Slot.WalkId <> Id) then break
+                if (R := Rarities[GetRandomInt(Rarity, Min(Rarity + 1, Rarities.Length - 1))], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)], Name := MonsterNames[Sp], Tag := TagOf(Idx)?):
+                    Tag.SetText(MakeMsg("{R.Name}\n{Name}?"))
+                Step := Min(0.1 + 0.1 * T, JarBurstAt - T)
+                set T += Max(0.02, Step)
+                Sleep(Max(0.02, Step))
+            if (Slot.WalkId = Id):   # the owner is still here
+                if (set ShelfMon[Idx] = false) {}   # the pieces keep flying while the monster appears
+                New := OpenRoll(Rarity)
+                set Slot.Walking = false
+                PlaceJar(L, S, New, Home.Translation, -1)
+                if (JarBurst.TeleportTo[Home.Translation, IdentityRotation()]) {}
+                JarBurst.Play()
+                Cry(New, array{P})
+                Milestone(P, New.Rarity)
+                SavePlayer(P)
+                Notify(P, if (New.Rarity > Rarity) then "LUCKY! Your jar had {JarLabel(New)}!" else "Your jar had {JarLabel(New)}!")
+                if (IsHype(New)?) then for (Q : GetPlayspace().GetPlayers(), Q <> P) do Notify(Q, "Someone's Mystery Jar had {JarLabel(New)}!")
+                Sleep(1.1)
+                if (Prop := Shell?) then Prop.Dispose()
+            set JarsOpen -= 1
 
     # ---------- walking home ----------
     # Models face +Y at yaw 0, so facing direction D needs yaw = atan2(-D.X, D.Y).
@@ -3174,13 +3238,14 @@ monster_lab_game := class(creative_device):
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
             if (Own := LabOf[P], Own = L):
-                if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.Roll?, not Slot.Busy?) then OpenCard(P, L, S)
+                if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?):
+                    if (IsJar[Roll]) then Notify(P, if (Slot.OpensIn > 0.0) then "Your jar opens in {SecsText(Slot.OpensIn)}" else "It's opening!") else OpenCard(P, L, S)
             else if (Carrying[A]):
                 Notify(P, "You're already carrying one")
             else if (Lab := Labs[L], Lab.Locked?):
                 Notify(P, "This lab is locked!")
             else if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.Walking?):
-                Notify(P, "It's still walking home!")
+                Notify(P, if (Slot.OpensIn <= 0.0, R := Slot.Roll?, IsJar[R]) then "Too late, it's opening!" else "It's still walking home!")
             else if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, not Slot.Busy?):
                 if (Mine := Labs[LabOf[P]], not SpotFor[Mine, JarIncome(Roll) * LevelMult(Slot.Level)]) then Notify(P, "Your shelves are full and nothing there is weaker")
                 else StartCarry(A, L, S, Roll)
@@ -3343,7 +3408,7 @@ monster_lab_game := class(creative_device):
     # ---------- money ----------
     LabRate(Lab:lab):float =
         var Total:float = 0.0
-        for (Slot : Lab.Slots, J := Slot.Roll?, not Slot.Walking?) do set Total += JarIncome(J) * LevelMult(Slot.Level)
+        for (Slot : Lab.Slots, J := Slot.Roll?, not IsJar[J], not Slot.Walking?) do set Total += JarIncome(J) * LevelMult(Slot.Level)
         BookMult := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
         Mult := BookMult * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
@@ -3884,7 +3949,7 @@ monster_lab_game := class(creative_device):
         Secs := Min(Away, OfflineMaxHours * 3600.0)
         if (Secs >= 60.0):
             var Base:float = 0.0
-            for (Slot : Lab.Slots, J := Slot.Roll?) do set Base += JarIncome(J) * LevelMult(Slot.Level)
+            for (Slot : Lab.Slots, J := Slot.Roll?, not IsJar[J]) do set Base += JarIncome(J) * LevelMult(Slot.Level)
             Rb := if (R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
             Bk := if (D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
             set Lab.Offline = Base * Rb * Bk * OfflineShare * Secs
