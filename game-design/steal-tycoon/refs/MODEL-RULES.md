@@ -11,6 +11,8 @@ zaiyh, 2026-12-18: "Don't just rebuild off brain." Every monster is built from t
 - **The most-liked cute-creepy models on Sketchfab** (`sf_cute_creepy_grid16.jpg`, `sf_cute_creepy_top4.jpg`): "Cute monsters", "Cute scared monsters", "Animated Game-Ready Scary Bat", "Cute Monsters Gangs", "Cute ghost". Searched with api.sketchfab.com sorted by likes.
 
 ## The rules
+**OLD STYLE, do not use for new monsters (zaiyh 2026-12-23: "enough goofy looking monsters").** Rules 1 to 3 made the shared googly face. New monsters follow "Batch 5 plan" in ../MONSTERS-NEXT.md: one scary idea, hidden or missing face, wrong proportions, one glow colour.
+
 1. **Big bulging eyes.** Head and eyes take up about 40-60% of the height. Every eye gets a catchlight.
 2. **Droopy upper lids** on at least one eye. A half-closed lid over a big eye is what makes cute turn creepy.
 3. **Lopsided faces.** Eyes are different sizes, one ear is torn or bent, the mouth sits crooked. Never perfectly symmetric.
