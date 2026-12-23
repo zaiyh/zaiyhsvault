@@ -24,6 +24,6 @@ Weak idea: trading. STB has it, but it needs safe two-sided confirming and savin
 ## Crisper look, best first
 1. zaiyh's own Fortnite settings: Performance Mode, 1080p, everything Low on an RTX 5070. DirectX 12 with High textures is the biggest jump, no work in the game.
    Many players also use Performance Mode, so keep checking the game in it.
-2. Shop and lab signs: text resolution 3 -> 5 (the maximum).
+2. DONE 2026-12-23: shop and lab signs at text resolution 5 (the maximum).
 3. Belt and grass textures: both are noisy up close; cleaner hand-painted ones would suit the monsters better.
 4. Screens: not re-checked one by one on 2026-12-22.

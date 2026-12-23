@@ -11,6 +11,14 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23 early: Book titles, sharper signs, map choices (saved, 4,540 valid / 0 invalid, never played)
+- Book: 4 title pages (TabLook, LookSpecies, BookLists; code 2000000 + Species*100 + Title). MISSING shapes = the card's own picture tinted black. Run
+  uefn/book_pages_check.py after adding monsters, mutations, traits or titles. HypeHUD's preview doesn't show image tints; UEFN does.
+- Big signs' text at 5 (the maximum): uefn/sign_sharpness.py. Monster tags stay at 3 for speed.
+- Map design is waiting for zaiyh's letters: refs/map_choices_2026-12-23.jpg. Mock-up spots (removed again, nothing placed): A = SK_SpiralordMeshy scale 22 at
+  (15300, -2300, 1000) yaw 90. B = SM_SpecTank scale 4.6 at x 13250, y +-1850 and +-3050, z 1152, yaw 90. C = SM_MutantTree scale 1 at x 2900 / 6100 / 9300,
+  y +-2350, z 1140. D = SM_LaneTile 5 x 3 under each of the six shops, z 1153 (the real one needs a proper square paving model).
+
 ## 2026-12-22 late: saving, offline cash, bug hunt, cleanup (saved, 4,558 valid / 0 invalid, never played)
 - Offline cash (OfflineEarnings, OfflineNote): OfflineShare 0.5 of normal income for up to OfflineMaxHours 12 (were 0.25 / 6), set in Verse AND on the device. It waits on the
   collect pad, the pad line says "(offline cash $X)" until collected, a 6 s welcome-back notice, VIP doubles it (SetVip). Copied from Steal a Brainrot on Roblox (frames: green
