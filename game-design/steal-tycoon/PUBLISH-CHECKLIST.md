@@ -20,11 +20,11 @@ published island. Steps marked (zaiyh) are his alone: account, money, playtests,
 
 ## 2. Test in a UEFN session (zaiyh plays; I read the logs)
 Purchases are free in a session and reset after it.
-- [ ] Each store row buys and applies once: luck +1/+5/+10/+100, 3 labs, spin, VIP, rebirth now, level, fusion, 3 waves.
+- [ ] Each store row buys and applies once: luck +1/+5/+10/+100, 3 labs, VIP, rebirth now, level, fusion, 3 waves.
 - [ ] Random rows need two presses; the odds panel shows before the second press.
-- [ ] Leave and rejoin: VIP and lab looks come back; bought spins/fusions/levels are kept (lab_save).
-- [ ] Lucky Wheel: first spin at 15 min, then every 30 min; all 8 prizes land (free rebirth, fusion, mutation too).
-- [ ] Monster Book: 22 pages, 2 sub-pages each, pictures show, trait monsters fill their trait page.
+- [ ] Leave and rejoin: VIP and lab looks come back; bought fusions/levels are kept (lab_save).
+- [ ] Lucky Wheel: first spin on join, the next after 15 min, then every 30 min; all 8 prizes land (free rebirth, fusion, mutation too).
+- [ ] Monster Book: 26 pages (the 4 title pages list only Secret and up), pictures show, trait monsters fill their trait page.
 - [ ] Star Side: traited monsters only, walk the path and merge onto the belt; much rarer than the belt.
 - [ ] Events: belt changes colour per event; meteors/lightning hit roofs and give Starry/Electrified; EVENTS list + sky sign count down; meltdown (MeltdownTestAt 120) flashes, pink belt, Mythic/Secret on the belt, income x2.
 - [ ] Bottom bar: SLAP, SHOP, SPEED, PASSES, HOME, TURRET, CLOAK all work; SPEED shows the cooldown and refuses while carrying.

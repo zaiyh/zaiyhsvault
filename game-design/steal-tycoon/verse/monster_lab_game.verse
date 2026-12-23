@@ -1601,6 +1601,7 @@ monster_lab_game := class(creative_device):
             else:
                 if (Pick = 3) then ToggleMusic(P)
                 if (Pick = 4) then ToggleSfx(P)
+                if (Pick >= 3) then SavePlayer(P)
                 FillSettings(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
@@ -2880,6 +2881,8 @@ monster_lab_game := class(creative_device):
                 if (SmoothBelt?) then Print("ML belt: smooth off, {Off} cm out")
                 set SmoothBelt = false
                 set Going = false
+                Anim.Stop()   # it would fight the move; it also puts the prop back at the start
+                if (Prop.TeleportTo[From + (To - From) * (1.0 / Secs), Rot]) {}
                 Prop.MoveTo(To, Rot, Secs - 1.0)
             else:
                 Sleep(Secs - 1.0)
@@ -2989,23 +2992,37 @@ monster_lab_game := class(creative_device):
             vector3{X := P.X, Y := P.Y + DoorSide(L) * Offset, Z := P.Z + 35.0}
         else vector3{}
 
+    WalkLane:float = 560.0   # cm from the middle of the belt: clear of its rail (412) and the shops (950)
+
     StartWalk(L:int, S:int, From:vector3, InLab:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Home := ShelfHome[L * ShelvesPerLab + S]):
             set Slot.Walking = true
             set Slot.WalkId += 1
-            FloorZ := DoorPoint(L, 0.0).Z
+            GroundZ := DoorPoint(L, 0.0).Z
+            LabFloor := vector3{X := 0.0, Y := 0.0, Z := 30.0}   # a lab's floor is this much higher than the grass
             H := Home.Translation
-            Front := vector3{X := H.X, Y := H.Y + DoorSide(L) * 110.0, Z := FloorZ}
+            Door := DoorPoint(L, 300.0)
+            Front := vector3{X := H.X, Y := H.Y + DoorSide(L) * 110.0, Z := GroundZ} + LabFloor
             var Rest:[]vector3 = array{}
-            if (InLab >= 0, InLab <> L) then set Rest += array{DoorPoint(InLab, -150.0), DoorPoint(InLab, 300.0)}
-            if (InLab <> L) then set Rest += array{DoorPoint(L, 300.0), DoorPoint(L, -150.0)}
-            set Rest += array{vector3{X := DoorPoint(L, 0.0).X, Y := Front.Y, Z := FloorZ}, Front}   # centre aisle, then sideways: no plinth clipping
+            if (InLab <> L):
+                var Out:vector3 = From
+                if (InLab >= 0):
+                    set Out = DoorPoint(InLab, 300.0)
+                    set Rest += array{DoorPoint(InLab, -150.0) + LabFloor, Out}
+                # Beside the belt, then down the crosswalk: straight to the door went through the shops (uefn/walk_path_check.py).
+                # shortcut: a monster dropped right behind a shop still cuts through it, add a waypoint if zaiyh sees it.
+                Side := if (Door.Y < 0.0) then -1.0 else 1.0
+                if (Out.Y * Side < 1600.0):
+                    Lane := vector3{X := Clamp(Out.X, 100.0, 13000.0), Y := Side * WalkLane, Z := GroundZ}
+                    set Rest += array{Lane, vector3{X := Door.X, Y := Lane.Y, Z := GroundZ}}
+                set Rest += array{Door, DoorPoint(L, -150.0) + LabFloor}
+            set Rest += array{vector3{X := Door.X, Y := Front.Y, Z := Front.Z}, Front}   # centre aisle, then sideways: no plinth clipping
             # first: hop down to the floor a little way toward the next point (clears the belt edge)
             Next := if (R0 := Rest[0]) then R0 else Front
             Dir := vector3{X := Next.X - From.X, Y := Next.Y - From.Y, Z := 0.0}
             Len := Max(Dir.Length(), 1.0)
-            Hop := Min(120.0, Len)
-            Down := vector3{X := From.X + Dir.X / Len * Hop, Y := From.Y + Dir.Y / Len * Hop, Z := FloorZ}
+            Hop := if (InLab < 0, Abs(From.Y) < 420.0) then Len else Min(120.0, Len)   # on the belt: all the way over its rail
+            Down := vector3{X := From.X + Dir.X / Len * Hop, Y := From.Y + Dir.Y / Len * Hop, Z := if (InLab >= 0) then Front.Z else GroundZ}
             spawn{ WalkPath(L, S, Slot.WalkId, array{Down} + Rest, H) }
 
     WalkPath(L:int, S:int, Id:int, Path:[]vector3, Home:vector3)<suspends>:void =
@@ -3015,8 +3032,13 @@ monster_lab_game := class(creative_device):
             if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
                 Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
                 if (N = 0):   # drop / hop down to the floor, already facing the way it will walk
-                    Fall := Abs(Cur.Z - To.Z)
-                    StepTo(Idx, M, Ring, To, FaceTo(Cur, To), Clamp(Fall / 600.0, 0.25, 0.6))
+                    if (DistanceXY(Cur, To) > 200.0):   # off the belt: a leap that clears its 63 cm rail
+                        Peak := Cur + (To - Cur) * 0.7
+                        StepTo(Idx, M, Ring, vector3{X := Peak.X, Y := Peak.Y, Z := Max(Cur.Z, To.Z) + 130.0}, FaceTo(Cur, To), 0.5)
+                        StepTo(Idx, M, Ring, To, FaceTo(Cur, To), 0.3)
+                    else:
+                        Fall := Abs(Cur.Z - To.Z)
+                        StepTo(Idx, M, Ring, To, FaceTo(Cur, To), Clamp(Fall / 600.0, 0.25, 0.6))
                 else if (DistanceXY(Cur, To) > 5.0):
                     Face := FaceTo(Cur, To)
                     M.MoveTo(M.GetTransform().Translation, (if (Roll := Slot.Roll?) then Aim(Roll, Face) else Face), 0.2)   # turn first, then walk
@@ -3863,8 +3885,9 @@ monster_lab_game := class(creative_device):
         set PlacedTraps = for (X : PlacedTraps, X <> T) do X
         T.Prop.Dispose()
         TrapStun.Activate(P)
-        if (Carrying[P]) then Notify(P, "TRAPPED! You dropped the monster") else Notify(P, "TRAPPED!")
-        DropCarry(P)
+        Line := if (Carrying[P]) then "TRAPPED! You dropped the monster" else "TRAPPED!"
+        DropCarry(P)   # says "Dropped it!" itself, so our line goes after it
+        Notify(P, Line)
         spawn{ SlapSplat(P, FromVector3(T.At + vector3{X := 0.0, Y := 0.0, Z := 60.0})) }
         Notify(T.Owner, "Your trap caught someone!")
         SavePlayer(T.Owner)

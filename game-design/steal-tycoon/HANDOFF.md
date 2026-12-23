@@ -11,6 +11,16 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23 morning: read through all code not played yet (saved, 4,540 valid / 0 invalid, never played)
+- Read every Verse line changed since his last session (Dec 22 7:35 PM EST). Fixed:
+  - Bought monsters walked straight through the shops (61% of belt spots and labs, more for wide monsters). StartWalk now goes beside the belt
+    (WalkLane 560), then down the crosswalk. Check: uefn/walk_path_check.py (0 through a shop). A shop that moves must be changed there too.
+  - They waded through the belt's 63 cm rail: now one leap over it (WalkPath, first step).
+  - Lab floors are 30 cm above the door's origin, so feet were sunk inside labs: LabFloor in StartWalk.
+  - Belt rides: if the smooth animation fails its check, it's stopped before MoveTo takes over (Stop puts a prop back at its start).
+  - "TRAPPED! You dropped the monster" was replaced at once by "Dropped it!"; sound switches save right away.
+- Known limit: a monster dropped right behind a shop, or crossing the belt to a lab on the other side, still cuts through.
+
 ## 2026-12-23 early: Book titles, sharper signs, map design built, paid spin removed (saved, 4,537 valid / 0 invalid, never played)
 - Book: 4 title pages (TabLook, LookSpecies, BookLists; code 2000000 + Species*100 + Title). MISSING shapes = the card's own picture tinted black. Run
   uefn/book_pages_check.py after adding monsters, mutations, traits or titles. HypeHUD's preview doesn't show image tints; UEFN does.

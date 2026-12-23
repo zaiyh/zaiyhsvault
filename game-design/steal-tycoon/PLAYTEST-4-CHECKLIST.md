@@ -213,3 +213,10 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] A trap placed on the paving or a crosswalk lies on top, not half under it.
 - [ ] Lab Store: only LUCK, LABS, PASSES and WAVES. The Lucky Wheel still gives its free spin.
 - [ ] No extra lag at the far end of the map.
+
+## Walking home (new 2026-12-23, never played; picture: refs/walk_routes_2026-12-23.jpg)
+- [ ] A monster you buy leaps off the belt over the rail, walks beside the belt, then down the crosswalk to your lab. It never goes through a shop.
+- [ ] Inside the lab its feet are on the floor, not sunk into it.
+- [ ] The walk doesn't feel too slow (about 5-6 seconds longer on average than before; it earns nothing until it's home).
+- [ ] Two players: a thief who steps on a trap sees "TRAPPED! You dropped the monster".
+- [ ] Settings: turn music off, leave right away, come back (link code, not an editor session): it's still off.
