@@ -11,6 +11,24 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23 later: Spiral Man boss event, universe sky, friends (saved, 4,602 valid / 0 invalid, never played)
+- zaiyh: "let's do a spiral boss event", "the whole sky should look like a universe", spot "C" (climbs over the end wall, fights at the end of the belt),
+  "give him some new animations", "he's droppin mini universes", friends switch, +10% per friend. NO new-player guide (he said no).
+- Fight: verse/boss_fight.verse (new). Settings on the game device: BossSpot, BossSize 16, BossSeconds 180, BossSlaps 90 (slaps one player needs), BossPush 16.
+  12 s loop: warning 3.8 s, slam + shockwave 5.1 s (out to 24 m, jump over it), cloak spin 9.25 s; 3-5 mini universes each time, 12 s to grab, 15 s of income each.
+  Win: 2 min of income, more for more damage, top slapper x2, and a Secret (1 in 4 Extraordinary) on the belt. Lose: he leaps back, 30 s of income.
+- TEST schedule: he is the FIRST event (1 min in). With MeltdownTestAt -1 (real schedule) he takes his normal turn, 6th in the row.
+- Three moves on his own skeleton: blender/boss_anims.py (Enter, Fight, Fall). A prop plays ONE animation, so each move set is its own prop (PB_Boss_*).
+  Smoother mesh for the fight: blender/boss_mesh.py (90,000 triangles, only one of him), in his own folder Spiralord_Boss
+  with his own skeleton: UEFN drops the root bone "Armature" from Blender files, so on the walk skeleton the mesh fails validation ("incompatible Skeleton").
+  Always start from meshy/SHARP/spiralord: meshy/game has older UVs and scrambles his skin.
+- uefn/build_boss.py (PART assets / place / wire). Skin M_BossSkin needs used_with_skeletal_mesh = True or he turns grey. The statue behind the wall is now a prop
+  (PB_BossStatue) the game hides during the fight. After re-running place_map_design.py, run place and wire again.
+- If a placed statue or prop doesn't show in the editor though every flag says visible: rebuild it with PART place. That fixed it once; cause not found.
+- Universe sky: uefn/build_universe.py (dome ML2_Universe + ML2_EventSky6). Hidden in the editor on purpose.
+- Friends = people in your Fortnite party (GetLocalParty); Verse can't read the friends list or open the invite menu. LET FRIENDS IN (Settings, off at the start)
+  lets them through a locked door; FriendBonus 0.1 = +10% money each while they're here (there is no XP in the game). Not added to offline cash.
+
 ## 2026-12-23 morning: read through all code not played yet (saved, 4,540 valid / 0 invalid, never played)
 - Read every Verse line changed since his last session (Dec 22 7:35 PM EST). Fixed:
   - Bought monsters walked straight through the shops (61% of belt spots and labs, more for wide monsters). StartWalk now goes beside the belt

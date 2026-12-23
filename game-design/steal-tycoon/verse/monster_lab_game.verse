@@ -14,6 +14,8 @@ using { /Verse.org/Colors }
 using { /Verse.org/Assets }
 using { /Verse.org/Input }
 using { /UnrealEngine.com/Itemization }
+using { /UnrealEngine.com/Social }      # who is in a player's party (friends)
+using { /Verse.org/AgentGroup }
 using { /Fortnite.com/Input/Character }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
@@ -76,6 +78,7 @@ lab_save := class<final><persistable>:
     Cloaks:int = 0          # Ghost Cloak uses left
     MusicOff:logic = false  # Settings switches (2026-12-23)
     SfxOff:logic = false
+    FriendsIn:logic = false # Settings switch: party friends walk through your locked door
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -266,6 +269,7 @@ event_info := struct<computes>:
     FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 2x as fast
     Belt:int = 0            # index into BeltMats: the belt's glow colour while it runs (0 = normal green)
     Strike:int = 0          # index into Traits: strikes hit random lab monsters and give them this trait (0 = none)
+    Boss:logic = false      # Spiral Man comes over the wall (boss_fight.verse); ends early when he is beaten
 
 Events:[]event_info = array:
     event_info{Name := "BLOOD MOON", Sky := 0, Luck := 150, MutBoost := 3.0, Featured := 12, Pitch := "CRIMSON monsters only appear now!", Belt := 1}
@@ -275,6 +279,7 @@ Events:[]event_info = array:
     # Strike events (zaiyh 2026-12-20): falling meteors / lightning hit monsters in the labs and give them the trait.
     event_info{Name := "METEOR SHOWER", Sky := 3, Luck := 50, MutBoost := 1.5, Featured := 7, Pitch := "Meteors make your monsters STARRY!", Belt := 4, Strike := 7}
     event_info{Name := "LAB LIGHTNING", Sky := 4, Luck := 50, MutBoost := 1.5, Featured := 8, Pitch := "Lightning makes your monsters ELECTRIFIED!", Belt := 5, Strike := 5}
+    event_info{Name := "SPIRAL MAN", Sky := 6, Luck := 100, MutBoost := 2.0, Featured := 7, Pitch := "Slap his feet, jump his shockwaves, grab the mini universes!", Belt := 8, Boss := true}
     # Weekly, always last in the list (MeltIdx): never in the normal rotation.
     event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
 
@@ -306,6 +311,9 @@ monster_lab_game := class(creative_device):
     @editable MusicPlayer:audio_player_device = audio_player_device{}   # ML2_AudioMusic, loops Music_Lab
     var MusicOff:[player]logic = map{}
     var SfxOff:[player]logic = map{}
+    @editable FriendBonus:float = 0.1     # extra money per party friend on the island (0.1 = +10% each), gone when they leave
+    var FriendsIn:[player]logic = map{}   # Settings switch
+    var FriendsHere:[player]int = map{}   # party friends on the island right now (FriendTick)
     @editable ShopButtons:[]button_device = array{}       # store stall counter: opens the Lab Store
     @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
     @editable BeltButtons:[]button_device = array{}
@@ -392,6 +400,20 @@ monster_lab_game := class(creative_device):
     @editable BoltProp:creative_prop_asset = DefaultCreativePropAsset     # PB_Bolt: flashes on a monster in LAB LIGHTNING
     @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
     # Waves and events (wave_show.verse): props waiting under the map, three wave skies (Toxic, Frozen, Shadow) and the sounds.
+    @editable BossSpot:vector3 = vector3{X := 12000.0, Y := 0.0, Z := 1152.0}   # where he fights (zaiyh picked C, 2026-12-23): over the end of the belt
+    @editable BossSize:float = 16.0                      # 37 m tall; the statue behind the wall is 22
+    @editable BossSeconds:float = 180.0                  # how long everyone has to beat him
+    @editable BossSlaps:float = 90.0                     # slaps he takes from one player
+    @editable BossPush:float = 16.0                      # his shockwave, m/s
+    @editable BossStatue:creative_prop = creative_prop{} # the giant behind the wall; hidden while he is out
+    @editable BossEnter:creative_prop_asset = DefaultCreativePropAsset
+    @editable BossFight:creative_prop_asset = DefaultCreativePropAsset
+    @editable BossFall:creative_prop_asset = DefaultCreativePropAsset
+    @editable BossRing:creative_prop = creative_prop{}
+    @editable UniverseDome:creative_prop = creative_prop{}   # the sky during his fight
+    @editable MiniUniverses:[]creative_prop = array{}
+    @editable BossRoar:audio_player_device = audio_player_device{}
+    @editable MiniGrab:audio_player_device = audio_player_device{}
     @editable WaveWall:creative_prop = creative_prop{}
     @editable Rain:creative_prop = creative_prop{}        # build_rain.py: blood, acid, fire, sparks, rain, slime, snow or ash, by look
     @editable RainSounds:[]audio_player_device = array{}  # rain, fire, wind loops
@@ -736,7 +758,7 @@ monster_lab_game := class(creative_device):
         Min(BeltButtons.Length, 99 - Owned.Length * (ShelvesPerLab + TrapMax))
     FxRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do 1
-        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax)
+        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax) - (if (BossLive?) then 2 else 0)
 
     SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
         if (FxLive < FxRoom(), M := Mon?, Asset := TraitFx[Trait]):
@@ -918,11 +940,13 @@ monster_lab_game := class(creative_device):
             if (G := Gloves[P]) then G.Wear(Save.Hand)   # the body can be there before the save is read
             if (Save.MusicOff?) then ToggleMusic(P)
             if (Save.SfxOff?) then ToggleSfx(P)
+            if (set FriendsIn[P] = Save.FriendsIn) {}
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
             if (GoHome[P]) {}   # the body can be there before the save is read
             if (S := Store?) then spawn{ S.Join(P) }
+            spawn{ InviteTip(P) }
             for (M : Save.QueuedWaves) do QueueWave(P, M)
             if (Save.SpinPrize >= 0) then GiveWedge(P, Save.SpinPrize)
             SavePlayer(P)   # now: leaving within 10 s must not replay the wave or the prize
@@ -952,7 +976,7 @@ monster_lab_game := class(creative_device):
         # screens left open would block that player forever if the same player object rejoins
         if (set StandOpen[P] = false) {}
         if (set ShopOpen[P] = false) {}
-        if (set Joined[P] = false, set Vip[P] = false, set MusicOff[P] = false, set SfxOff[P] = false) {}   # all read again on a rejoin
+        if (set Joined[P] = false, set Vip[P] = false, set MusicOff[P] = false, set SfxOff[P] = false, set FriendsIn[P] = false, set FriendsHere[P] = 0) {}   # all read again on a rejoin
         if (set SpinOpen[P] = false) {}
         if (set LuckOpen[P] = false) {}
         # their queued waves are in their save; they go with them
@@ -999,14 +1023,14 @@ monster_lab_game := class(creative_device):
                 spawn{ Stun(Who, FC, KnockOutSeconds, 0.0) }
             else if (Inst := R.Instigator?, Hitter := Inst.GetInstigatorAgent[], Hitter <> Who, HFC := Hitter.GetFortCharacter[]):
                 T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
-                Knock(Who, FC, HFC, TierPush[T - 1] or 9.0, TierStun[T - 1] or 0.5, HitCooldown)
+                KnockFrom(Who, FC, HFC.GetTransform().Translation, TierPush[T - 1] or 9.0, TierStun[T - 1] or 0.5, HitCooldown)
 
     # Knockback (m/s) plus a short stun. Ignored if Who was knocked less than Gap seconds ago.
-    Knock(Who:agent, FC:fort_character, HFC:fort_character, Push:float, Secs:float, Gap:float):void =
+    KnockFrom(Who:agent, FC:fort_character, From:vector3, Push:float, Secs:float, Gap:float):void =
         Now := GetSimulationElapsedTime()
         Prev := if (L := LastHit[Who]) then L else -100.0
         if (Now - Prev >= Gap, set LastHit[Who] = Now):
-            D := FC.GetTransform().Translation - HFC.GetTransform().Translation
+            D := FC.GetTransform().Translation - From
             Len := Sqrt(D.X * D.X + D.Y * D.Y)
             DX := if (Len > 1.0) then D.X / Len else 1.0
             DY := if (Len > 1.0) then D.Y / Len else 0.0
@@ -1038,12 +1062,20 @@ monster_lab_game := class(creative_device):
                 G.Slap()
                 spawn{ SlapLand(P, FC) }
 
+    # How hard P slaps: the hand, or the rebirth tier when that is stronger.
+    SlapPush(P:player):float =
+        T := if (Have := Tiers[P]) then Have else 1
+        Max(if (Row := ItemRows[Bank(HandOn, P)]) then Row.Push else 0.0, if (Tier := TierPush[T - 1]) then Tier else 0.0)
+
     # The hit lands when the paw gets there, not when Fire is pressed.
     SlapLand(P:player, FC:fort_character)<suspends>:void =
         Sleep(SlapHitAt)
         if (FC.IsActive[], not Stunned[P]?):
             Me := FC.GetTransform()
             F := Me.Rotation.GetLocalForward()
+            if (B := Boss?):
+                His := B.Slapped(P, Me)
+                if (His?) then return   # next to Spiral Man everyone slaps him, not each other
             var Best:float = SlapReach
             var Hit:?player = false
             for (Q : GetPlayspace().GetPlayers(), Q <> P, QC := Q.GetFortCharacter[], QC.IsActive[]):
@@ -1059,7 +1091,7 @@ monster_lab_game := class(creative_device):
                 DropCarry(Q)
                 Id := Bank(HandOn, P)
                 T := if (Have := Tiers[P]) then Have else 1
-                if (Row := ItemRows[Id]) then Knock(Q, QC, FC, Max(Row.Push, TierPush[T - 1] or 0.0), Max(Row.Stun, TierStun[T - 1] or 0.0), SlapGrace)   # rebirths make weak hands stronger
+                if (Row := ItemRows[Id]) then KnockFrom(Q, QC, FC.GetTransform().Translation, SlapPush(P), Max(Row.Stun, TierStun[T - 1] or 0.0), SlapGrace)   # rebirths make weak hands stronger
                 if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
                 SlapSound.Play()
                 spawn{ SlapSplat(P, FromVector3(At), ?Tint := HandTint(Id)) }
@@ -1132,7 +1164,7 @@ monster_lab_game := class(creative_device):
         Now := GetSimulationElapsedTime()
         var Best:float = 99999.0
         var Found:?player = false
-        for (Q : GetPlayspace().GetPlayers(), Q <> Owner, QC := Q.GetFortCharacter[], QC.IsActive[]):
+        for (Q : GetPlayspace().GetPlayers(), Q <> Owner, not Welcome(Owner, Q)?, QC := Q.GetFortCharacter[], QC.IsActive[]):
             At := QC.GetTransform().Translation
             Safe := if (S := ZapSafeUntil[Q]) then S else 0.0
             Gap := FlatGap(At, Spot)
@@ -1558,11 +1590,46 @@ monster_lab_game := class(creative_device):
         for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound} + RainSounds):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
-    # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
+    # ---------- friends ----------
+    # A friend = someone in your Fortnite party who is on this island. Verse can't read the friends list or open the invite menu.
+    FriendOf(P:player, Q:player)<transacts>:logic = if (Q <> P, P.GetLocalParty() = Q.GetLocalParty()) then true else false
+
+    # Let in by the friends switch, so the turret leaves them alone, until they carry a monster out.
+    Welcome(Owner:player, Q:player)<transacts>:logic = if (FriendsIn[Owner]?, not Carrying[Q], FriendOf(Owner, Q)?) then true else false
+
+    FriendPercent(P:player)<transacts>:int = Round[FriendBonus * (Bank(FriendsHere, P) * 1.0) * 100.0] or 0
+
+    # Once a second, so it also catches people who party up or split up while playing.
+    FriendTick():void =
+        All := GetPlayspace().GetPlayers()
+        for (P : All, L := LabOf[P]):
+            Old := Bank(FriendsHere, P)
+            var New:int = 0
+            for (Q : All, FriendOf(P, Q)?) do set New += 1
+            if (New <> Old, set FriendsHere[P] = New):
+                RefreshDoor(L, P)
+                if (T := JoinedAt[P], GetSimulationElapsedTime() - T > 10.0):   # just joined: don't cover the welcome back message
+                    Notify(P, if (New > Old) then "A friend joined! +{FriendPercent(P)}% money while they're here" else "A friend left. Friend bonus: +{FriendPercent(P)}% money", ?Secs := 4.0)
+
+    # The locked door ignores party friends while the switch is on.
+    RefreshDoor(L:int, P:player):void =
+        for (D : LabDoors(L), Q : GetPlayspace().GetPlayers(), Q <> P):
+            if (FriendsIn[P]?, FriendOf(P, Q)?) then D.AddToIgnoreList(Q) else D.RemoveFromIgnoreList(Q)
+
+    ToggleFriends(P:player):void =
+        On := if (FriendsIn[P]?) then false else true
+        if (set FriendsIn[P] = On, L := LabOf[P]) then RefreshDoor(L, P)
+
+    InviteTip(P:player)<suspends>:void =
+        Sleep(60.0)
+        if (P.IsActive[], Bank(FriendsHere, P) = 0) then Notify(P, "Invite friends to your party: more money for each friend here!", ?Secs := 5.0)
+
     FillSettings(P:player, W:WBP_Settings):void =
         set W.MusicText = MakeMsg(if (MusicOff[P]?) then "OFF" else "ON")
         set W.SfxText = MakeMsg(if (SfxOff[P]?) then "OFF" else "ON")
-        set W.TagsText = MakeMsg("ALWAYS ON")
+        set W.FriendsText = MakeMsg(if (FriendsIn[P]?) then "ON" else "OFF")
+        Fr := Bank(FriendsHere, P)
+        set W.FriendsInfo = MakeMsg(if (Fr > 0) then "{Fr} party friend{if (Fr = 1) then "" else "s"} here: +{FriendPercent(P)}% money" else "Party up with friends for more money")
         Mins := if (T := JoinedAt[P], F := Floor[(GetSimulationElapsedTime() - T) / 60.0]) then F else 0
         R := if (X := Rebirths[P]) then X else 0
         St := if (X := Steals[P]) then X else 0
@@ -1592,8 +1659,8 @@ monster_lab_game := class(creative_device):
                     W.SfxBtnClick.Await()
                     4
                 block:
-                    W.TagsBtnClick.Await()
-                    1
+                    W.FriendsBtnClick.Await()
+                    5
                 block:
                     Sleep(5.0)
                     2
@@ -1601,6 +1668,7 @@ monster_lab_game := class(creative_device):
             else:
                 if (Pick = 3) then ToggleMusic(P)
                 if (Pick = 4) then ToggleSfx(P)
+                if (Pick = 5) then ToggleFriends(P)
                 if (Pick >= 3) then SavePlayer(P)
                 FillSettings(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
@@ -2503,14 +2571,14 @@ monster_lab_game := class(creative_device):
 
     EventLoop()<suspends>:void =
         set NextEventAt = GetSimulationElapsedTime() + FirstEvent
-        var Next:int = 0
+        var Next:int = if (MeltdownTestAt >= 0.0) then BossIdx() else 0   # test schedule: Spiral Man first
         loop:
             Sleep(1.0)
             if (MeltdownIn() >= 0.0):
                 RunEvent(MeltIdx(), MeltdownSeconds - MeltdownIn())
                 if (MeltdownTestAt >= 0.0) then set TestMeltDone = true
             else if (GetSimulationElapsedTime() >= NextEventAt):
-                RunEvent(Next, EventSeconds)
+                RunEvent(Next, if (Next = BossIdx()) then BossSeconds else EventSeconds)
                 set Next = Mod[Next + 1, MeltIdx()] or 0
 
     RunEvent(I:int, Secs:float)<suspends>:void =
@@ -2526,6 +2594,7 @@ monster_lab_game := class(creative_device):
             EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
             if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
+            if (E.Boss?, B := Boss?) then spawn{ B.Run() }
             if (I = MeltIdx()):
                 spawn{ ForceBelt(if (GetRandomInt(1, 4) = 1) then 6 else 5) }   # 1 in 4 Secret, else Mythic
             var Tick:float = 0.0
@@ -2547,6 +2616,14 @@ monster_lab_game := class(creative_device):
                 Sky.Disable()
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
 
+    # ---------- Spiral Man (boss_fight.verse) ----------
+    var Boss:?boss_fight = false
+    var BossLive:logic = false
+    BossIdx()<transacts>:int = MeltIdx() - 1   # second to last in Events
+    RateOf(P:player):float = if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
+    PayCash(P:player, Sum:float, Why:string):void =
+        if (C := Cash[P], set Cash[P] = C + Sum) then Notify(P, "{Why} +${Short(Sum)}")
+
     # ---------- the wave and event show (wave_show.verse) ----------
     var Stage:?wave_show = false
 
@@ -2558,6 +2635,11 @@ monster_lab_game := class(creative_device):
             G := Seg.GetTransform().Translation
             New := wave_show{Wall := WaveWall, Rain := Rain, RainSounds := RainSounds, Geysers := ShowProps(Geysers), Rocks := ShowProps(ShowRocks), Bolts := ShowProps(ShowBolts), Rumble := RumbleSound, Thunder := ThunderSound, Boom := MeteorSound, Ground := vector3{X := 0.0, Y := G.Y, Z := G.Z}}
             New.HideAll()
+            BossRing.Hide()
+            UniverseDome.Hide()
+            for (O : MiniUniverses) do O.Hide()
+            Fight := boss_fight{Game := Self, Orbs := ShowProps(MiniUniverses)}
+            set Boss = option{Fight}
             set Stage = option{New}
             var Key:int = 0       # the look, +100 during an event (a Toxic Storm can end while a Toxic wave goes on)
             var SkyOn:int = -1    # index into WaveSkies
@@ -3243,11 +3325,13 @@ monster_lab_game := class(creative_device):
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
         V := if (P := Lab.Owner?, Vip[P]?) then 2.0 else 1.0
         Melt := if (EventNow = MeltIdx()) then 2.0 else 1.0
-        Total * Mult * X2 * V * Melt
+        Fr := if (P := Lab.Owner?) then 1.0 + FriendBonus * (Bank(FriendsHere, P) * 1.0) else 1.0
+        Total * Mult * X2 * V * Melt * Fr
 
     IncomeLoop()<suspends>:void =
         loop:
             Sleep(1.0)
+            FriendTick()
             for (Lab : Labs, Lab.Owner?) do set Lab.Pending += LabRate(Lab)
             for (P -> B : Boost, B > 0.0) do if (set Boost[P] = Max(0.0, B - 1.0)) {}
             WaveTick()
@@ -3285,6 +3369,7 @@ monster_lab_game := class(creative_device):
             for (D : LabDoors(L)):
                 D.AddToIgnoreList(P)
                 D.Enable()
+            RefreshDoor(L, P)
             Notify(P, "Both floors locked!")
             Rb := if (R := Rebirths[P]) then R * 1.0 else 0.0
             VipAdd := if (Vip[P]?) then 10.0 else 0.0
@@ -3333,6 +3418,7 @@ monster_lab_game := class(creative_device):
     MakeHud(P:player):void =
         W := WBP_MonsterLabHUD{}
         set W.NoticeOn = false
+        set W.BossOn = false
         set W.FlashOn = false   # a field nobody set shows its layer: this cream full-screen flash WAS the "white haze"
         for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
         if (PUI := GetPlayerUI[P]):
@@ -3347,7 +3433,8 @@ monster_lab_game := class(creative_device):
             Mins := if (Q := Quotient[Bst, 60]) then Q else 0
             Secs := if (R := Mod[Bst, 60]) then R else 0
             Clock := if (Secs < 10) then "{Mins}:0{Secs}" else "{Mins}:{Secs}"
-            set W.RateText = MakeMsg(if (Bst > 0) then "+${Short(LabRate(Lab))}/s  x2 {Clock}" else "+${Short(LabRate(Lab))}/s")
+            FrPct := FriendPercent(P)
+            set W.RateText = MakeMsg("+${Short(LabRate(Lab))}/s{if (Bst > 0) then "  x2 {Clock}" else ""}{if (FrPct > 0) then "  FRIENDS +{FrPct}%" else ""}")
             set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}{if (Lab.Offline > 0.0) then "  (offline cash ${Short(Lab.Offline)})" else ""}")
             set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - lock plate is at the back")
             Lk := if (N := Luck[P]) then N else 0
@@ -3756,7 +3843,7 @@ monster_lab_game := class(creative_device):
                 QueuedWaves := (for (Q : WaveQueue, Q.Who = P) do Q.M),
                 Hands := (if (Hs := OwnedHands[P]) then Hs else array{}), Hand := Bank(HandOn, P), Cloaks := Bank(Cloaks, P),
                 HasSpeed := (if (HasSpeed[P]?) then true else false), HasTurret := (if (HasTurret[P]?) then true else false),
-                MusicOff := (if (MusicOff[P]?) then true else false), SfxOff := (if (SfxOff[P]?) then true else false)}) {}
+                MusicOff := (if (MusicOff[P]?) then true else false), SfxOff := (if (SfxOff[P]?) then true else false), FriendsIn := (if (FriendsIn[P]?) then true else false)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
     SignLoop()<suspends>:void =

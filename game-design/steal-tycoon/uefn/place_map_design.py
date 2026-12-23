@@ -1,4 +1,5 @@
 # Map design A-D (zaiyh 2026-12-23, "let's do it"; picture: refs/map_choices_2026-12-23.jpg). Run inside UEFN. Idempotent: clears ML2_Design_* first.
+# AFTER running this: run uefn/build_boss.py PART place, then PART wire. The boss event needs its own statue prop, not the plain one built here.
 # A = giant Spiral Man behind the end wall, breathing slowly. B = four huge specimen tanks along the end wall. C = a mutant tree in every
 # gap between labs, on the side without the outside staircase. D = paving (blender/shop_pad.py) under the six hub shops.
 X = unreal; R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'; D = R + '/Map'; EAL = X.EditorAssetLibrary

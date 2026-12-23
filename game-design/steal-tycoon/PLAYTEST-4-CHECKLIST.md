@@ -220,3 +220,20 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] The walk doesn't feel too slow (about 5-6 seconds longer on average than before; it earns nothing until it's home).
 - [ ] Two players: a thief who steps on a trap sees "TRAPPED! You dropped the monster".
 - [ ] Settings: turn music off, leave right away, come back (link code, not an editor session): it's still off.
+
+## Spiral Man boss (new 2026-12-23, never played; pictures: refs/boss_event_2026-12-23.jpg, moves: refs/boss_moves_2026-12-23.mp4)
+He is the first event on the test schedule, about 1 minute after the start.
+- [ ] The sky turns into a universe, and back to normal after the fight.
+- [ ] The statue behind the wall is gone while he leaps over the wall and lands at the end of the belt. Is the leap smooth?
+- [ ] The health bar at the top goes down when you slap his feet. 3 minutes: too easy, too hard?
+- [ ] "JUMP OVER THE SHOCKWAVE!": jumping in time saves you; standing still knocks you back.
+- [ ] Mini universes drop around him. Walking into one gives cash. Do they land where you can reach them?
+- [ ] Beating him: he falls, you get cash, and a Secret or better comes down the belt.
+- [ ] Not beating him in time: he leaps back over the wall and the statue is there again.
+- [ ] Can you see him from the start of the belt? (At the very far end he may be too far away to show.)
+- [ ] No bad lag during the fight.
+
+## Friends (new 2026-12-23, never played; needs a second player in your Fortnite party)
+- [ ] When a party friend joins: "+10% money while they're here", and your money per second goes up. It goes back when they leave.
+- [ ] Settings > LET FRIENDS IN on: the friend walks through your locked door. Off: the door stops them.
+- [ ] A friend carrying one of your monsters can't use the locked door to get out.
