@@ -9,3 +9,6 @@ mk Vialwidow Brainstalker 0.9 Gloop 1.15; mk Shardhulk Stitchy 0.6 Kraklaw 0.7; 
 mk Plaguebeak Mothrax 0.7 Grinbat 0.62; mk Rustreaper Wraplet 0.6 Voltjaw 0.55; mk Cryotitan Hexhound 0.55 Stitchy 0.5
 mk Valerie Grinbat 1.25 Mothrax 1.4   # added 2026-12-22: a light bat squeak
 mk Yetling Hexhound 1.3 Stitchy 1.2   # added 2026-12-23: a small, high growl
+# the scary five, added 2026-12-23: wet gurgle, joint clicks, metal scrape, big cat, breath in a helmet
+mk Gutterling Gloop 0.55 Kraklaw 0.6; mk Crickneck Boltmouse 0.55 Coilsnake 0.7; mk Lockergeist Magnetmaw 0.6 Bootcrab 0.55
+mk Gravelynx Howlgrim 1.1 Hexhound 0.9; mk Hollowsuit Cogwraith 0.55 Wraplet 0.5
