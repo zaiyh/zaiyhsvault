@@ -2,6 +2,7 @@
 # and imported to StealTycoon/Audio (Music_Lab loops). Places Audio Player devices (ML2_Audio*), wires MonsterCries
 # (same order as MonsterNames) and RareAlert on the game device, and deletes the old Radio ML2_Music.
 # NON-REGISTERED: Settings mutes a player by registering them (ToggleMusic, ToggleSfx); EVERYONE breaks the switches.
+# Music is the exception (Verse Play / Stop per player): run uefn/music_per_player.py after this file.
 # Idempotent. Run with the MCP execute_python tool: exec(open(<this file>).read()); `await main()` last.
 import json
 X = unreal

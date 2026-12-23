@@ -11,6 +11,14 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 5:30 PM: PLAYTEST 5 FIXES (saved, 5,168 valid / 0 invalid, never played)
+- He played and sent a 15-minute video. Everything he said, what was done, and what to check next: PLAYTEST-5-RESULTS.md. Pictures: refs/playtest5/. Waiting on him: row 14 (A star machine or B big machine comes out, refs/playtest5_question_luck_machine.jpg).
+- Low settings load every picture at about 64-128 px (MipBias 16) and he sees each model's last LOD even up close. So: `uefn/full_detail.py` after EVERY model import, `uefn/always_sharp.py` after new pictures (ON = False undoes it).
+- Event light tints the whole map: never color it. Mood goes on the painted sky (uefn/event_sky_dome.py), light stays the normal day's (uefn/sky_events_calm.py).
+- Music: Verse Play / Stop per player only work on an Audio Player set to INSTIGATOR ONLY (uefn/music_per_player.py). The sound effects' Settings switch uses Register / Unregister on NON-REGISTERED devices, that is a different method.
+- Never leave photo settings or temporary actors in the editor between commands: he can press Launch any time and it saves them.
+- Still open from before: seams in the belt slime (Tile on MI_Belt_*), normal-map direction check, UEFN Memory Calculation (needs a look before publishing).
+
 ## 2026-12-23, 3 PM: SIX SCARY MONSTERS (saved, 5,142 valid / 0 invalid, never played)
 - zaiyh: "not a fan of these monsters at all... enough goofy looking monsters... unique, like actually scary monsters", then "Yes continue". Picture: refs/scary_five_2026-12-23.jpg. Batch 4 was dropped.
 - Monsters 49-53: Gutterling (Common), Crickneck (Uncommon), Lockergeist (Rare), Gravelynx (Legendary), Hollowsuit (Secret). In the normal pools, so belt, Fusion, wheels and Mystery Jars all give them.
