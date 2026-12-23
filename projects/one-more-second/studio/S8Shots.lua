@@ -978,7 +978,7 @@ end)
 -- s58 "for too long, boy." CLOSE on the mask, held: a breath lifts the shoulders; on 'boy' one step, the mask grows a
 -- third and the floor thuds; dead still; then his left gauntlet opens into the bottom of the frame
 shot(6, "s58 boy", function(t, u, d, T)
-  local step = ease(seg(t, 1.06, 1.3))
+  local step = ease(seg(t, 1.0, 1.5))
   local m = man(T, V(lerp(0.3, 1.2, step), 0, lerp(2.6, 3.7, step)), V(0.3, 0, 1), { walk = 0.2 + step * 0.55, k = math.sin(step * math.pi), hood = 6, DY = 0.06 * bump(t, 0.3, 0.12),
     LA = { 4 + 74 * ease(seg(t, 1.5, 1.95)), 5 + 8 * ease(seg(t, 1.5, 1.95)) } })
   room(T, { hop = 0.1 * bump(t, 1.3, 0.04) })
@@ -986,7 +986,7 @@ shot(6, "s58 boy", function(t, u, d, T)
   solve(m)
   local l0 = RW(0.3, m.Head.Position.Y - 0.25, 2.6)
   local p0 = l0 + rd(0.45, 1) * 5.0 + V(0, -0.35, 0)
-  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25 + 1.8 * bump(t, 1.3, 0.05))
+  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25 + 0.6 * bump(t, 1.4, 0.06))
   return cf, 36
 end)
 
@@ -1014,8 +1014,8 @@ shot(7, "s59 wrist", function(t, u, d, T)
   local wrist = handR(e)
   local l = wrist:Lerp(e.Head.Position, 0.5)
   local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(RW(2.6, 5.2, 6.0)); gh.Light.Brightness = 1.1; gh.Light.Range = 13
-  local p0 = RW(3.5, 4.4, 3.3); local stop = math.min(u, CATCH / d)   -- from the door side: the boy frame left, the man's arm in from frame right
-  local cf = shotCam(p0, p0 + (l - p0) * 0.09, l, l, stop / (CATCH / d), T, 0.5 + 2.5 * math.abs(jolt))
+  local p0 = RW(3.5, 4.4, 2.0); local stop = math.min(u, CATCH / d)   -- from the door side: the boy frame left, the man's arm in from frame right
+  local cf = shotCam(p0, p0 + (l - p0) * 0.09, l, l, stop / (CATCH / d), T, 0.5 + 0.8 * math.abs(jolt))
   return cf, 44
 end)
 
