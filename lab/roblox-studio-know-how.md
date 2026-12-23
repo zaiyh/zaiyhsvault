@@ -337,3 +337,11 @@ the bar; these are the Studio moves that serve it.
 - **Tight inserts pop from body travel, not from the hand.** A torso sliding 0.7 stud through a waist-size insert and stopping dead gave 25; arriving before the cut and settling with a slowing slide gave 17. Slowing the arm alone changed nothing.
 - **`Act.apply` BT / HT positive turn the body or head to its LEFT** (measured: BT 25 gave torso yaw -25).
 - **tune_search is slow on this PC** (160 tries on 6 full-size stills is about an hour). Use 6-30 tries with `--start`, and tune on frames from the real shots: the six gate stills and the shots scored differently (crushed blacks 4.5 on stills, 2.7 on the recording).
+
+## Found 2026-12-23 (One More Second scene 2, corridor)
+- 9:16 frame width is about 0.37 x distance at fov 36-40: a full body needs 12+ studs, a face plus a hand prop about 8, and a "wide" at 15 studs shows only 5.5 studs across. Check the room has that depth before writing the lens into the plan row.
+- A person holding a door that swings: place them from the hinge (hinge + leaf direction x 5 studs, plus a step into the room). A straight lerp between the open and shut spots walks them through the leaf.
+- Someone slipping through that doorway curves away from the door-holder and clears the frame post: ease the sideways move as the square of the forward move.
+- rec_gate accepts an older overlap_check PASS made on another shot file. Run overlap_check on the new file and read the log before the recorder starts.
+- A prop held for a press is laid face-up in the open hand and tilted about 40 degrees to a lens 1.5-2 studs above chest height; held upright facing the actor, the lens only sees its back.
+- PowerShell: [IO.File]::ReadAllText needs a full path (the .NET current folder is not the Set-Location folder).
