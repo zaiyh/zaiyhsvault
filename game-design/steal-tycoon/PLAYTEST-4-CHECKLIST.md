@@ -198,3 +198,9 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] Open any screen, then use the hotbar or another button: no second screen opens on top.
 - [ ] Long messages (daily streak, "Bought X! Sold Y") break into two lines instead of running off.
 - [ ] Nothing is missing from the map.
+
+## Monster Book (new 2026-12-23, never played)
+- [ ] Press NEXT until the left side says "Titles 5 / 5": tabs DESTROYER, DEMON, ANGEL, OMNIPOTENT. Each shows only the 15 monsters that can have a title (one page of cards, no second page).
+- [ ] Getting a monster with a title fills its card there. A full title page gives +10% money like the others.
+- [ ] Monsters page 2 (the > arrow): the black "MISSING" shapes now match the monster named on the card. Before, they showed the monsters of page 1.
+- [ ] Settings: "Book x/1116" counts everything (it could show more found than exist before).

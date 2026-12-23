@@ -1587,7 +1587,7 @@ monster_lab_game := class(creative_device):
         C := if (X := Cash[P]) then X else 0.0
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
         Got := if (F := BookFound[P]) then F.Length else 0
-        All := MonsterNames.Length * Mutations.Length
+        All := MonsterNames.Length * TitleLook() + LookSpecies(TitleLook()).Length * (Titles.Length - 1)
         set W.StatsText = MakeMsg("Playtime {Mins} min   Rebirths {R}   Luck {Lk}\nCash ${Short(C)}   Money/s ${Short(Rate)}   Steals {St}\nBook {Got}/{All}   Best: {Bst}\n{QuestLine(P)}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
@@ -1796,19 +1796,35 @@ monster_lab_game := class(creative_device):
         else "It's being stolen!"
 
     # ---------- collection book ----------
-    # Book pages ("looks"): 0 Normal, 1..12 the mutations, then one page per trait (13 = Crowned ... 21 = Demon).
-    # Found codes: Species * 100 + Mutation; traits 1000000 + Species * 100 + Trait (saved in lab_save.Found).
-    BookLooks()<transacts>:int = Mutations.Length + Traits.Length - 1
+    # Book pages ("looks"): 0 Normal, 1..12 the mutations, one page per trait (13 = Crowned ... 21 = Demon), then one per title
+    # (22 = Destroyer ... 25 = Omnipotent), which only list the monsters that can carry a title.
+    # Found codes: Species * 100 + Mutation; traits 1000000 + Species * 100 + Trait; titles 2000000 + Species * 100 + Title (saved in lab_save.Found).
+    TitleLook()<transacts>:int = Mutations.Length + Traits.Length - 1
+    BookLooks()<transacts>:int = TitleLook() + Titles.Length - 1
     LookCode(Sp:int, Look:int)<transacts>:int =
-        if (Look < Mutations.Length) then Sp * 100 + Look else 1000000 + Sp * 100 + (Look - Mutations.Length + 1)
+        if (Look < Mutations.Length) then Sp * 100 + Look
+        else if (Look < TitleLook()) then 1000000 + Sp * 100 + (Look - Mutations.Length + 1)
+        else 2000000 + Sp * 100 + (Look - TitleLook() + 1)
     LookName(Look:int):string =
         if (Look = 0) then "Normal"
         else if (M := Mutations[Look]) then M.Name
         else if (T := Traits[Look - Mutations.Length + 1]) then T.Name
+        else if (T := Titles[Look - TitleLook() + 1]) then T.Name
         else "?"
+    # The monsters on a page (indexes into MonsterNames).
+    LookSpecies(Look:int)<transacts>:[]int =
+        if (Look < TitleLook()) then (for (Sp := 0..MonsterNames.Length - 1) do Sp)
+        else (for (Rar -> R : Rarities, Rar >= TitleFrom, Sp : R.Pool) do Sp)
+    # The page on tab Slot of a list page: 6 tabs each, the titles have the last list page to themselves. -1 = no tab there.
+    BookLists()<transacts>:int = (Quotient[TitleLook() + 5, 6] or 1) + 1
+    TabLook(List:int, Slot:int)<transacts>:int =
+        if (List = BookLists() - 1) then TitleLook() + Slot
+        else if (List * 6 + Slot < TitleLook()) then List * 6 + Slot
+        else -1
 
     LogFound(P:player, Roll:jar_roll):void =
         if (Roll.Trait > 0) then LogCode(P, Roll, 1000000 + SpeciesOf(Roll) * 100 + Roll.Trait)
+        if (Roll.Title > 0) then LogCode(P, Roll, 2000000 + SpeciesOf(Roll) * 100 + Roll.Title)
         LogCode(P, Roll, SpeciesOf(Roll) * 100 + Roll.Mutation)
 
     LogCode(P:player, Roll:jar_roll, Code:int):void =
@@ -1822,12 +1838,12 @@ monster_lab_game := class(creative_device):
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
         var N:int = 0
-        for (Sp := 0..MonsterNames.Length - 1, Have.Find[LookCode(Sp, Page)]) do set N += 1
+        for (Sp : LookSpecies(Page), Have.Find[LookCode(Sp, Page)]) do set N += 1
         N
 
     CountPages(P:player):void =
         var Done:int = 0
-        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= MonsterNames.Length) do set Done += 1
+        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= LookSpecies(Page).Length) do set Done += 1
         if (set PagesDone[P] = Done) {}
 
     OpenBook(A:agent):void =
@@ -1845,12 +1861,13 @@ monster_lab_game := class(creative_device):
         Page := if (B := BookPage[P]) then B else 0
         Sub := if (B := BookSub[P]) then B else 0
         Have := if (F := BookFound[P]) then F else array{}
-        Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+        List0 := LookSpecies(Page)
+        Subs := Quotient[List0.Length + 23, 24] or 1
+        PicLook := if (Page < TitleLook()) then Page else 0   # a title doesn't change the model: Normal picture
         Cards := for (K := 0..23):
-            Sp := Sub * 24 + K
-            if (Nm := MonsterNames[Sp]):
+            if (Sp := List0[Sub * 24 + K], Nm := MonsterNames[Sp]):
                 Got := logic{Have.Find[LookCode(Sp, Page)]}
-                (true, (if (Got?) then false else true), Nm, BookPic(Sp, Page))
+                (true, (if (Got?) then false else true), Nm, BookPic(Sp, PicLook))
             else:
                 (false, true, "", BookPic(-1, 0))
         if (C := Cards[0]):
@@ -1974,22 +1991,23 @@ monster_lab_game := class(creative_device):
             set W.Name23 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic23 = Pic
         N := PageFound(P, Page)
-        Total := MonsterNames.Length
+        Total := List0.Length
         set W.PageTitle = MakeMsg(LookName(Page))
         set W.SubPageText = MakeMsg("{Sub + 1} / {Subs}")
-        # Left column: 4 list pages of 6 variant tabs; the yellow outline sits on the open variant if it's on this list page.
+        # Left column: 5 list pages of up to 6 tabs; the yellow outline sits on the open variant if it's on this list page.
         List := if (B := BookList[P]) then B else 0
         set W.ListPage0On = logic{List = 0}
         set W.ListPage1On = logic{List = 1}
         set W.ListPage2On = logic{List = 2}
         set W.ListPage3On = logic{List = 3}
-        set W.ListPageText = MakeMsg("Variants {List + 1} / {Quotient[BookLooks() + 5, 6] or 1}")
-        set W.Sel0On = logic{Page = List * 6}
-        set W.Sel1On = logic{Page = List * 6 + 1}
-        set W.Sel2On = logic{Page = List * 6 + 2}
-        set W.Sel3On = logic{Page = List * 6 + 3}
-        set W.Sel4On = logic{Page = List * 6 + 4}
-        set W.Sel5On = logic{Page = List * 6 + 5}
+        set W.ListPage4On = logic{List = 4}
+        set W.ListPageText = MakeMsg("{if (List = BookLists() - 1) then "Titles" else "Variants"}   {List + 1} / {BookLists()}")
+        set W.Sel0On = logic{Page = TabLook(List, 0)}
+        set W.Sel1On = logic{Page = TabLook(List, 1)}
+        set W.Sel2On = logic{Page = TabLook(List, 2)}
+        set W.Sel3On = logic{Page = TabLook(List, 3)}
+        set W.Sel4On = logic{Page = TabLook(List, 4)}
+        set W.Sel5On = logic{Page = TabLook(List, 5)}
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
         set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
@@ -2089,12 +2107,24 @@ monster_lab_game := class(creative_device):
                 block:
                     W.Var21BtnClick.Await()
                     121
+                block:
+                    W.Var22BtnClick.Await()
+                    122
+                block:
+                    W.Var23BtnClick.Await()
+                    123
+                block:
+                    W.Var24BtnClick.Await()
+                    124
+                block:
+                    W.Var25BtnClick.Await()
+                    125
             if (Pick = 0 or Pick = 300):
                 set Open = false
                 set ToLooks = logic{Pick = 300}
             else if (Pick = -2 or Pick = 2):
                 Sub := if (B := BookSub[P]) then B else 0
-                Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+                Subs := Quotient[LookSpecies(if (B := BookPage[P]) then B else 0).Length + 23, 24] or 1
                 Step := if (Pick > 0) then 1 else -1
                 if (Next := Mod[Sub + Step + Subs, Subs], set BookSub[P] = Next) {}
                 FillBook(P, W)
@@ -2103,7 +2133,7 @@ monster_lab_game := class(creative_device):
                 FillBook(P, W)
             else:   # PREV / NEXT flip the variant list, 6 tabs per list page (like STB)
                 List := if (B := BookList[P]) then B else 0
-                Lists := Quotient[BookLooks() + 5, 6] or 1
+                Lists := BookLists()
                 if (Next := Mod[List + Pick + Lists, Lists], set BookList[P] = Next) {}
                 FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
