@@ -58,7 +58,7 @@ local function wear(r, acc)   -- seat an accessory the way AddAccessory does (Ey
   acc.Parent = r
   return acc
 end
-local function isHair(a) return a:IsA("Accessory") and a.AccessoryType == Enum.AccessoryType.Hair end
+local function isHair(a) return a:IsA("Accessory") and (a.AccessoryType == Enum.AccessoryType.Hair or a.Name:lower():find("hair") ~= nil) end   -- these catalog items report AccessoryType Unknown: go by name
 local function isFace(a) return a:IsA("Accessory") and a.AccessoryType == Enum.AccessoryType.Face end
 
 local out = SS:FindFirstChild("OMS_Cast"); if out then out:Destroy() end
@@ -75,7 +75,7 @@ for _, name in order do
     if a and a:IsA(kind) then local o = r:FindFirstChildOfClass(kind); if o then o:Destroy() end; a:Clone().Parent = r
     elseif id then report[#report + 1] = name .. " " .. kind .. " " .. id .. " failed" end
   end
-  if s.hair then for _, a in r:GetChildren() do if isHair(a) or a.Name:lower():find("hair") and a:IsA("Accessory") then a:Destroy() end end end
+  if s.hair then for _, a in r:GetChildren() do if isHair(a) then a:Destroy() end end end
   if s.noface then
     for _, a in r:GetChildren() do if a:IsA("Accessory") then a:Destroy() end end   -- face accessory, glasses, hats: all off
     for _, d in r.Head:GetChildren() do if d:IsA("Decal") then d.Transparency = 1 end end
@@ -89,7 +89,7 @@ for _, name in order do
     for _, sa in h:GetChildren() do if sa:IsA("SurfaceAppearance") then sa:Destroy() end end
     if h:IsA("MeshPart") then h.TextureID = "" else local sm = h:FindFirstChildOfClass("SpecialMesh"); if sm then sm.TextureId = "" end end
     h.Color = s.tint end end end
-  if s.drop then for _, a in added do if not isHair(a) then a.Handle.CFrame = a.Handle.CFrame * CFrame.new(0, -s.drop, 0) end end end
+  if s.drop then for _, a in added do if a.Name == "Moustache" then a.Handle.CFrame = a.Handle.CFrame * CFrame.new(0, -s.drop, 0) end end end
   if s.shirt == BLAZER then   -- the blazer sheet stops above the waist: a white torso reads as the shirt tucked in, not bare skin
     local bc = r:FindFirstChildOfClass("BodyColors"); if bc then bc.TorsoColor3 = C(240, 240, 240) end
     r.Torso.Color = C(240, 240, 240)

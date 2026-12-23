@@ -50,7 +50,7 @@ local function frameOnWall(parent, name, cf, w, h, picCol, plate)   -- cf: wall 
   P(f, "Mat", V(w - 0.6, h - 0.6, 0.32), cf * CF(0, 0, 0.12), C(240, 232, 214))
   local pic = P(f, "Picture", V(w - 1.1, h - 1.1, 0.34), cf * CF(0, 0, 0.12), picCol or C(170, 160, 140)); pic.CastShadow = false
   local g = gui(pic, Enum.NormalId.Back, 80); g.LightInfluence = 1; local im = Instance.new("ImageLabel"); im.Name = "Img"; im.Size = UDim2.fromScale(1, 1); im.BackgroundTransparency = 1; im.ScaleType = Enum.ScaleType.Crop; im.Parent = g
-  local gl = P(f, "Glass", V(w - 0.6, h - 0.6, 0.04), cf * CF(0, 0, 0.31), C(200, 214, 224), M.Glass); gl.Transparency = 0.82; gl.Reflectance = 0.12; gl.CastShadow = false
+  local gl = P(f, "Glass", V(w - 0.6, h - 0.6, 0.04), cf * CF(0, 0, 0.31), C(200, 214, 224), M.SmoothPlastic); gl.Transparency = 0.9; gl.Reflectance = 0.1; gl.CastShadow = false   -- NOT Glass: the Glass material hides the SurfaceGui picture behind it
   if plate then local pl = P(f, "Plate", V(1.3, 0.34, 0.08), cf * CF(0, -h / 2 - 0.36, 0.05), BRASS, M.Metal); txt(pl, Enum.NormalId.Back, plate, C(40, 30, 20), Enum.Font.GothamBold, 90) end
   return f
 end

@@ -60,23 +60,23 @@ end
 
 -- ---------- The Man's left gauntlet ----------
 -- Wrist frame: origin at the wrist joint, -Y down the hand, +Z the palm side, fingers spread along X.
-local SLEEVE = 0.86   -- measured from Eli's rig when the cast is built (cast.luau prints it); the closed channel is 1.02 x this
+local SLEEVE = 0.78   -- Eli's right arm is 0.75 x 0.77 across (cast.luau prints it); the closed channel is 1.02 x this
 do
   local g = G("Gauntlet"); local Wc = W0 * CF(4, 3.2, 0)
   local function rel(p) p:SetAttribute("Rel", Wc:ToObjectSpace(p.CFrame)); return p end
   local wrist = rel(P(g, "Wrist", V(0.2, 0.2, 0.2), Wc, STEEL)); wrist.Transparency = 1
   -- forearm cuff: flared, two rims, rivets, a ridge down the back
-  rel(cyl(g, "Cuff", 1.3, 1.5, Wc * CF(0, 0.85, 0), STEEL, M.Metal)); rel(cyl(g, "CuffFlare", 1.56, 0.5, Wc * CF(0, 1.5, 0), STEELD, M.Metal))
-  rel(cyl(g, "CuffRim", 1.66, 0.14, Wc * CF(0, 1.78, 0), STEELL, M.Metal)); rel(cyl(g, "WristRim", 1.4, 0.16, Wc * CF(0, 0.12, 0), STEELL, M.Metal))
-  rel(P(g, "CuffRidge", V(0.2, 1.4, 0.2), Wc * CF(0, 0.9, -0.62), STEELL, M.Metal))
-  for k = 0, 5 do rel(ball(g, "Rivet", 0.13, Wc * CFrame.Angles(0, k * math.pi / 3, 0) * CF(0, 1.5, 0.79), STEELL, M.Metal)) end
+  rel(cyl(g, "Cuff", 1.04, 1.3, Wc * CF(0, 0.75, 0), STEEL, M.Metal)); rel(cyl(g, "CuffFlare", 1.22, 0.45, Wc * CF(0, 1.3, 0), STEELD, M.Metal))
+  rel(cyl(g, "CuffRim", 1.32, 0.12, Wc * CF(0, 1.56, 0), STEELL, M.Metal)); rel(cyl(g, "WristRim", 1.16, 0.14, Wc * CF(0, 0.12, 0), STEELL, M.Metal))
+  rel(P(g, "CuffRidge", V(0.18, 1.2, 0.18), Wc * CF(0, 0.8, -0.5), STEELL, M.Metal))
+  for k = 0, 5 do rel(ball(g, "Rivet", 0.13, Wc * CFrame.Angles(0, k * math.pi / 3, 0) * CF(0, 1.3, 0.62), STEELL, M.Metal)) end
   -- hand: back plate with a raised panel, palm, knuckle guard
   local PH = 1.05   -- palm height
-  rel(P(g, "Palm", V(1.34, PH, 0.36), Wc * CF(0, -PH / 2, 0), STEELD, M.Metal))
-  rel(P(g, "BackPlate", V(1.4, PH - 0.1, 0.14), Wc * CF(0, -PH / 2, -0.24), STEEL, M.Metal))
-  rel(P(g, "BackPanel", V(0.9, 0.5, 0.08), Wc * CF(0, -0.42, -0.34), STEELL, M.Metal))
-  rel(P(g, "KnuckleGuard", V(1.44, 0.26, 0.3), Wc * CF(0, -PH + 0.08, -0.2) * CFrame.Angles(rad(-18), 0, 0), STEELL, M.Metal))
-  for _, s in { -1, 1 } do rel(ball(g, "Rivet", 0.12, Wc * CF(s * 0.56, -0.16, -0.33), STEELL, M.Metal)) end
+  rel(P(g, "Palm", V(1.2, PH, 0.36), Wc * CF(0, -PH / 2, 0), STEELD, M.Metal))
+  rel(P(g, "BackPlate", V(1.26, PH - 0.1, 0.14), Wc * CF(0, -PH / 2, -0.24), STEEL, M.Metal))
+  rel(P(g, "BackPanel", V(0.8, 0.5, 0.08), Wc * CF(0, -0.42, -0.34), STEELL, M.Metal))
+  rel(P(g, "KnuckleGuard", V(1.3, 0.26, 0.3), Wc * CF(0, -PH + 0.08, -0.2) * CFrame.Angles(rad(-18), 0, 0), STEELL, M.Metal))
+  for _, s in { -1, 1 } do rel(ball(g, "Rivet", 0.12, Wc * CF(s * 0.5, -0.16, -0.33), STEELL, M.Metal)) end
   -- fingers: three plates each, hinged about the wrist frame's X axis
   local FT = 0.27
   local L1, L2, L3 = 0.36 / 2 + 1.02 * SLEEVE + FT / 2, SLEEVE * 0.62, 0.3
@@ -88,13 +88,13 @@ do
       cyl(f, "Knuckle" .. k, FT + 0.05, w + 0.03, CF(O), STEELD, M.Metal) end
     return f
   end
-  for i = 1, 4 do local x = -0.51 + (i - 1) * 0.34
+  for i = 1, 4 do local x = -0.45 + (i - 1) * 0.3
     local shut = CF(x, -PH + FT / 2 - 0.02, 0)
-    finger(i, "Finger" .. i, shut * CFrame.Angles(0, 0, rad((i - 2.5) * 8)), shut, V(-14, 10, 12), V(90, 90, 28), V(L1, L2, L3) * (i == 4 and 0.94 or 1), 0.3)
+    finger(i, "Finger" .. i, shut * CFrame.Angles(0, 0, rad((i - 2.5) * 8)), shut, V(-14, 10, 12), V(90, 90, 28), V(L1, L2, L3) * (i == 4 and 0.94 or 1), 0.27)
   end
   -- thumb: comes over the sleeve from the other side (the top of the channel), last
   local ty = -PH + FT - 0.02 + 1.02 * SLEEVE + FT / 2
-  finger(5, "Thumb", CF(0.78, -0.42, 0.06) * CFrame.Angles(0, 0, rad(62)), CF(0.3, math.min(ty, -0.06), 0), V(8, 12, 10), V(90, -78, -24), V(L1 * 0.78, 0.4, 0.26), 0.34)
+  finger(5, "Thumb", CF(0.7, -0.42, 0.06) * CFrame.Angles(0, 0, rad(62)), CF(0.3, math.min(ty, -0.06), 0), V(8, 12, 10), V(90, -78, -24), V(L1 * 0.78, 0.4, 0.26), 0.34)
   g.PrimaryPart = wrist; g.WorldPivot = Wc; g:SetAttribute("Sleeve", SLEEVE)
   Rig.gauntlet(g, Wc * CFrame.Angles(0, rad(180), 0), 0)   -- preview: palm toward the lens (lens looks from -Z... see snap)
   -- a second copy shut on a sleeve-sized dummy block, to judge the grip

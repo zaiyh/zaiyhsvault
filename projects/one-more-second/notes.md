@@ -1,5 +1,41 @@
 # One More Second
 
+## Build state (2026-12-22, night) - read this first when resuming
+
+Everything below is BUILT in the Studio place (3newwwww) but nothing has passed a gate: no tune_check, look_check, overlap_check or Old Souls side-by-side has run (references not cloned: needs zaiyh's GitHub sign-in), and zaiyh has seen none of it.
+
+| what | where in Studio | script | stills (`out/oms_stills/`) |
+|---|---|---|---|
+| Street, Maple Row (3,807 parts) | `SetMapleRow`, origin 48000,0,0 | `library/sets/maple_row/build.luau` | street_s1, street_s23b, street_east |
+| School corridor + lockers (1,280) | `SetSchoolOMS`, origin 49000,0,0 | `library/sets/school_oms/corridor.luau` | corr_s4b, corr_114b, corr_nook, corr_north |
+| Room 12 (824) | `SetSchoolOMS.Room12` (run after the corridor) | `library/sets/school_oms/classroom.luau` | room_s14, room_wide, room_back |
+| House: entry + kitchen, photo hall, storage room (1,078) | `SetHouseOMS`, origin 50000,0,0 | `library/sets/house_oms/build.luau` | entry_s34b, entry_kitchen, hall_s41, store_s46b, store_door |
+| Hall photos TWO / FIVE / SEVEN | `StarterGui.OMS_Photos` (ViewportFrames adorned to the frames) | `studio/photos.luau` | hall_photos, photo_two, photo_57 |
+| Cast, 23 rigs | `ServerStorage.OMS_Cast`; lineup at 46040,0,6040 | `studio/cast.luau` | cast_main, cast_left, cast_right, cast_man, cast_harlan, cast_mia |
+| Ball, Mia's bag, key tag 114, gauntlet, slate, tear | `ServerStorage.OMS_Kit`; preview at 46040,0,6000 | `studio/props.luau` | kit_all, kit_gaunt |
+| Rig drivers: gauntlet grip, locker repaint, doors | `ServerStorage.OMSRig` | `studio/OMSRig.lua` (push with push_module.py) | |
+| Wrist-grab pose test | `Workspace.OMS_Props.GrabTest` at 46040,0,6075 | `studio/grab_test.luau` | grab_wide, grab_side |
+| Moods per set | applied by snap.py | `studio/OMSMoods.lua` | |
+
+Build commands: sets with `scripts/roblox/run_set.py <file> 300`; cast, photos, grab test with `scripts/roblox/run_luau.py`; stills with `studio/snap.py <mood> name=x,y,z:tx,ty,tz:fov` and `OMS_ORIGIN`.
+
+**Cast picks (all need zaiyh's yes; Eli's new clothes were already flagged in the plan).** Rigs are the approved Eyes Down masters re-dressed, so heads are ones zaiyh has seen: Eli = ED Eli in navy blazer 10284374355 + grey trousers 108940879370917, backpack kept; Mia = ED S2's face, brown pigtails 14376846168, yellow raincoat 2095348570, grey skirt 12106010521, red boots, scale 0.78; Mom = ED Mom in rust knit 83876059747326, slippers; Owen = ED Nate (curly hair, round glasses) in uniform, no green hoodie under it; Mr. Harlan = ED A4, his hair tinted grey, moustache 14132579072, brown suit 12518463409 / 132016429; Driver = ED OrangeMan in bomber 10010400; nine pupils P1-P10 (no P2: that face is Mia's) in uniform; Janitor, Clerk, PumpkinWoman, three neighbours as their ED selves. **The Man** = catalog parts found on the first search, no Meshy credits spent: steel mask 130672902452291, dark green hood 130231890511771, green cloak with gold clasps 112221210385636, tunic with steel arms 124890819174532, plate legs 1022323352, scale 1.12, plus our own hinged left gauntlet. Sheets: `assets/roblox/clothing/one-more-second/`.
+
+**Changed from the plan while building (tell zaiyh):**
+- Street mood ClockTime 18.1 gave a black night sky; 17.85 is the blue hour the plan describes.
+- The plan asks for twelve pupils and a longer list of background people; nine pupils and seven adults exist. No cat, dog, cyclist or birds-as-rigs yet.
+- Photos are live ViewportFrames, not uploaded pictures. Eli's faint reflection in the glass is not built.
+- Locker repaint is `OMSRig.lockers(school, "green")`, by part name, not a property on a mesh.
+
+**Known faults, not fixed:**
+- Car: chrome strip crosses both wheel openings; coarse arch edge. Needs a Blender pass and a File > Import (takes over the screen). No headlamp lights, beam cones or driver in the car yet.
+- Wrist grab: the hand does close on the sleeve (channel = 1.02 x Eli's 0.78 sleeve; reach solve error under 0.01 stud; roots end 2.5 apart, not the planned 3.9, because R6 arms are short). But from the planned lens (yaw 40) The Man's back hides it; side-on it reads, and his forearm crosses near Eli's face. Staging is a look choice for the animation stage: nothing animated yet.
+- Corridor: pumpkin and mop lie loose until actors hold them; the yard horizon shows sea beyond the grass. Street: blank side wall on the corner shop. Classroom: bags on chair backs are plain boxes.
+- Mr. Harlan's face is a young anime face with red-brown eyes; he reads as a teacher only by suit, grey hair and moustache.
+- Device screen pictures (s48-s50), press flash, smoke/steam/leaf picture cards, tears, emotion faces for the new clothes: not built.
+- Not pushed to GitHub (no sign-in on this PC): commits are local.
+
+**Next, in order:** stills of each set WITH cast for the look gate (tune_check + look_check, 6 per set, setgrade.json), car fix + lights + driver, then cameras and s1-s3 for V1 (read stages 5, 6 and send-check first).
 ## New computer set up (2026-12-22, evening) - read this with "Where this stands"
 
 - The vault now lives at `D:\zaiyhsvault` on the new PC (GTX 1070, i7-6700, 16 GB; C: has only 20 GB free, D: is empty). Clone with `git clone -c core.longpaths=true`.

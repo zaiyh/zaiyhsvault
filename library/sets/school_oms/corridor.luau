@@ -1,6 +1,6 @@
 -- One More Second (2026-12-22): school corridor, lost-and-found nook, locker bay, Room 12 door. New set.
 -- Corridor runs along Z: z -48..48, x -8..8, floor top y 0, ceiling 13. Window wall +X (six windows, morning sun).
--- Locker wall -X: 24 lockers z -20.4..20.4 (1.7 each), numbers 106..129, locker 114 is the ninth (z -6.8). Bench opposite.
+-- Locker wall -X: 24 lockers z -20.4..20.4 (1.7 each), numbers 106..129, locker 114 is at z 5.95, numbers rise left to right (was: z -6.8). Bench opposite.
 -- South end (z -48): lost-and-found counter with a glass hatch to the office, the bin in front. Room 12 door in the -X
 -- wall at z 35 (the classroom, classroom.luau, sits behind it: x -48..-8, z 16..48). North end: stairwell double doors.
 -- Rigged, found by name: Model "Locker<n>" (child Model "Door", pivot = hinge; attribute Paint), Model "Room12Door",

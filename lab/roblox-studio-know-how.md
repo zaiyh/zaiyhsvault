@@ -317,3 +317,12 @@ the bar; these are the Studio moves that serve it.
 - A face TextureID set right before a capture can render blank in the first frame: PreloadAsync the ids first.
 - A Mixamo clip with root turns (nervously_look_around) can face a rig away from its lookAt: check stills of who faces whom.
 - studio_rec skips frames already on disk; re-record with --force.
+
+## Found 2026-12-22 (One More Second build)
+- **A ViewportFrame draws nothing in a SurfaceGui that is parented under a workspace part** (not even its background colour). Host the SurfaceGui in `StarterGui` with `Adornee` = the part: then it draws in Edit and in stills. Used for the hall photos (`projects/one-more-second/studio/photos.luau`): live picture-in-picture, no image upload.
+- **A `Glass`-material sheet in front of a SurfaceGui hides it.** Picture glass = SmoothPlastic, Transparency 0.9, a little Reflectance.
+- **Catalog accessories often report `AccessoryType` Unknown.** Tell hair from the rest by name ("hair" in the Accessory's Name), not by type.
+- **Recolouring catalog hair:** clear the handle's `TextureID` (and any SurfaceAppearance), then set `Color`.
+- **Blazer shirt sheets can stop above the waist** (bare skin band under the jacket). A white torso BodyColor reads as the shirt tucked in.
+- **`rec_gate.py` blocks any shell command that contains the recorder script's file name**, even a search of that file. Don't mention it in commands that are not recordings.
+- **Re-dressing an approved master:** `m:ScaleTo(1)`, swap Shirt/Pants/accessories, `m:ScaleTo(scale)`. Shoes and accessories scale with it.
