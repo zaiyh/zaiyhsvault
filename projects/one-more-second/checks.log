@@ -69,3 +69,21 @@
 2026-12-23 08:32:07 overlap_check FAIL projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 2 to fix
 2026-12-23 08:32:40 overlap_check FAIL projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 1 to fix
 2026-12-23 08:32:56 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:33:10 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:33:14 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 84 images (60 warned), 0 faults
+2026-12-23 08:44:11 video_check FAIL out\one-more-second\s2_raw --cuts out\one-more-second\s2_cuts.txt | 
+2026-12-23 08:45:19 overlap_check FAIL projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 2 to fix
+2026-12-23 08:45:35 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:45:47 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:45:51 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 84 images (60 warned), 0 faults
+2026-12-23 08:56:32 video_check FAIL out\one-more-second\s2_raw --cuts out\one-more-second\s2_cuts.txt | 
+2026-12-23 08:57:24 overlap_check FAIL projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 2 to fix
+2026-12-23 08:57:42 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:57:55 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 08:57:59 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 84 images (60 warned), 0 faults
+2026-12-23 09:08:40 video_check FAIL out\one-more-second\s2_raw --cuts out\one-more-second\s2_cuts.txt | 
+2026-12-23 09:09:30 overlap_check FAIL projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 2 to fix
+2026-12-23 09:09:46 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 09:09:59 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 09:10:03 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 84 images (60 warned), 0 faults
+2026-12-23 09:20:46 video_check FAIL out\one-more-second\s2_raw --cuts out\one-more-second\s2_cuts.txt | 
