@@ -1,5 +1,5 @@
 # The Spiral Man boss event (zaiyh 2026-12-23: option C, he climbs over the wall; new animations; universe sky; he drops mini universes).
-# Run inside UEFN, safe to run again. PART: 'assets' (clips from blender/boss_anims.py, mesh from blender/boss_mesh.py, props from blender/boss_props.py) | 'place' | 'wire'.
+# Run inside UEFN, safe to run again. PART: 'assets' (clips from blender/boss_anims.py, meshes from blender/boss_mesh_hd.py, props from blender/boss_props.py) | 'place' | 'wire'.
 # Needs build_universe.py and boss_sky.py first. The fight itself: verse/boss_fight.verse.
 import json
 X = unreal; R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'; EAL = X.EditorAssetLibrary; ML = X.MaterialEditingLibrary; at = X.AssetToolsHelpers.get_asset_tools(); S = X.get_editor_subsystem(X.EditorActorSubsystem)
@@ -18,7 +18,7 @@ if PART == 'assets':
         q = f'{R}/Props/{name}'; bp = X.load_asset(q) if EAL.does_asset_exist(q) else EAL.duplicate_asset(R + '/Props/Monsters/PB_Mon_Spiralord', q)   # deleting it would also delete the placed ones
         o = [o for o in (L.get_object(L.get_data(h)) for h in sds.k2_gather_subobject_data_for_blueprint(bp)) if o and o.get_name().startswith('Monster')][0]
         o.set_editor_property('skeletal_mesh_asset', sk); a = o.get_editor_property('animation_data'); a.set_editor_property('anim_to_play', anim); a.set_editor_property('saved_looping', loop); a.set_editor_property('saved_playing', True); o.set_editor_property('animation_data', a)
-        k = 1.0 if sk == idle else idle.get_bounds().box_extent.z / X.load_asset(D + '/SK_SpiralordWalk').get_bounds().box_extent.z; o.set_editor_property('relative_scale3d', X.Vector(k, k, k)); o.set_editor_property('bounds_scale', 1.6); o.set_collision_enabled(X.CollisionEnabled.NO_COLLISION)
+        k = idle.get_bounds().box_extent.z / sk.get_bounds().box_extent.z if 'Statue' in sk.get_name() else idle.get_bounds().box_extent.z / X.load_asset(D + '/SK_SpiralordWalk').get_bounds().box_extent.z; o.set_editor_property('relative_scale3d', X.Vector(k, k, k)); o.set_editor_property('bounds_scale', 1.6); o.set_collision_enabled(X.CollisionEnabled.NO_COLLISION)
         if dress: o.set_editor_property('override_materials', [dress])
         BP.compile_blueprint(bp); save(bp); return round(k, 3)
     # his skin for the fight: players stand at his feet, so sharp little stars (tiled) shine out of the dark galaxy parts, not the gold trim. No normal map: it was baked for the blocky mesh and brings its facets back
@@ -28,13 +28,17 @@ if PART == 'assets':
         for pin, n in ins: n, o = n if isinstance(n, tuple) else (n, ''); assert ML.connect_material_expressions(n, o, e, pin), (c, pin)
         return e
     COL, MSK = (getattr(X.MaterialSamplerType, 'SAMPLERTYPE_' + t) for t in ('COLOR', 'MASKS')); T = lambda t, kind, *i: E('TextureSample', *i, texture=X.load_asset(t), sampler_type=kind); mul = lambda a, b: E('Multiply', ('A', a), ('B', b)); num = lambda a, v: E('Multiply', ('A', a), const_b=v)
-    col = T(D + '/T_SpiralordMeshy_Color', COL); st = lambda tile, sx, sy: T(R + '/Map/Sky/T_UniStars', MSK, ('UVs', E('Panner', ('Coordinate', E('TextureCoordinate', u_tiling=tile, v_tiling=tile)), speed_x=sx, speed_y=sy)))
-    dark = E('Saturate', ('', num(E('Subtract', ('A', (col, 'B')), ('B', (col, 'R'))), 9.0))); s1, s2 = st(7.0, .004, .002), st(4.0, -.003, .003)
+    hd = imp('uefn/tex/T_SpiralordHD.png', R + '/Spiralord_Boss', 'T_SpiralordHD'); save(hd); col = T(R + '/Spiralord_Boss/T_SpiralordHD', COL); st = lambda tile, sx, sy: T(R + '/Map/Sky/T_UniStars', MSK, ('UVs', E('Panner', ('Coordinate', E('TextureCoordinate', u_tiling=tile, v_tiling=tile)), speed_x=sx, speed_y=sy)))
+    # playtest 5: gold trim (R), soft shadow (G) and galaxy brightness (B) are painted on the points of the model, so he stays sharp when the picture is blurry on Textures LOW
+    vc = E('VertexColor'); C3 = lambda *c: E('Constant3Vector', constant=X.LinearColor(*c, 1)); mix = lambda a, b, k: E('LinearInterpolate', ('A', a), ('B', b), ('Alpha', k)); sat = lambda a: E('Saturate', ('', a))
+    gold = sat(num(E('Subtract', ('A', (vc, 'R')), const_b=.38), 4.2)); dark = E('OneMinus', ('', gold)); ao = mix(E('Constant', r=.35), E('Constant', r=1.0), (vc, 'G'))
+    s1, s2 = st(7.0, .004, .002), st(4.0, -.003, .003)
     stars = mul(mul(E('Add', ('A', num((s1, 'R'), 2.6)), ('B', num((s2, 'G'), 5.0))), dark), E('Constant3Vector', constant=X.LinearColor(.85, .80, 1.25, 1)))
     rim = mul(E('Fresnel', exponent=3.2, base_reflect_fraction=.0), E('Constant3Vector', constant=X.LinearColor(.26, .08, .75, 1)))
-    ML.connect_material_property(E('Power', ('Base', (col, 'RGB')), const_exponent=1.35), '', X.MaterialProperty.MP_BASE_COLOR); ML.connect_material_property(E('Constant', r=.5), '', X.MaterialProperty.MP_ROUGHNESS)
-    ML.connect_material_property(E('Add', ('A', E('Add', ('A', num((col, 'RGB'), .10)), ('B', rim))), ('B', stars)), '', X.MaterialProperty.MP_EMISSIVE_COLOR); ML.recompile_material(m); save(m); skin = m; P('skin cost', ML.get_statistics(m).num_pixel_shader_instructions)
-    ui = X.FbxImportUI(); ui.import_materials = False; ui.import_textures = False; ui.import_animations = False; ui.import_mesh = True; ui.import_as_skeletal = True; ui.mesh_type_to_import = X.FBXImportType.FBXIT_SKELETAL_MESH
+    space = mul(E('Power', ('Base', (col, 'RGB')), const_exponent=1.25), C3(1.0, .85, 1.35)); swirl = mul(E('Power', ('Base', (vc, 'B')), const_exponent=2.2), C3(.55, .20, 1.25))
+    ML.connect_material_property(mul(mix(space, C3(1.0, .60, .17), gold), ao), '', X.MaterialProperty.MP_BASE_COLOR); ML.connect_material_property(num(gold, .55), '', X.MaterialProperty.MP_METALLIC); ML.connect_material_property(mix(E('Constant', r=.5), E('Constant', r=.27), gold), '', X.MaterialProperty.MP_ROUGHNESS)
+    ML.connect_material_property(E('Add', ('A', E('Add', ('A', mul(mix(E('Add', ('A', num(swirl, .10)), ('B', num(space, .30))), C3(.16, .085, .02), gold), ao)), ('B', rim))), ('B', stars)), '', X.MaterialProperty.MP_EMISSIVE_COLOR); ML.recompile_material(m); save(m); skin = m; P('skin cost', ML.get_statistics(m).num_pixel_shader_instructions)
+    ui = X.FbxImportUI(); ui.import_materials = False; ui.import_textures = False; ui.import_animations = False; ui.import_mesh = True; ui.import_as_skeletal = True; ui.mesh_type_to_import = X.FBXImportType.FBXIT_SKELETAL_MESH; ui.skeletal_mesh_import_data.vertex_color_import_option = X.VertexColorImportOption.REPLACE
     B = R + '/Spiralord_Boss'; own = B + '/SK_SpiralordBoss_Skeleton'                             # his own skeleton: UEFN drops the root bone 'Armature' from Blender files, so his mesh doesn't fit the walk's (Meshy's own file)
     if EAL.does_asset_exist(own): ui.skeleton = X.load_asset(own)
     mesh = imp('blender/out/boss/SK_SpiralordBoss.fbx', B, 'SK_SpiralordBoss', ui); ms = mesh.materials
@@ -48,7 +52,13 @@ if PART == 'assets':
         if abs(w.scale3d.x - m.scale3d.x) > .01:                       # an animation imported on its own loses the root bone's x100 (import_walks.py)
             ps = [AL.get_bone_pose_for_frame(a, root, i, False) for i in range(n + 1)]; a.modify(); a.controller.set_bone_track_keys(root, [p.translation for p in ps], [p.rotation for p in ps], [w.scale3d] * (n + 1)); fix = 'root scale fixed'
         save(a); P(c, n, 'frames', round(a.get_play_length(), 2), 's', root, len(names), 'tracks,', fix, 'prop', monster('PB_Boss_' + c, mesh, a, c == 'Fight'), 'root turn', [round(v) for v in w.rotation.rotator().to_tuple()], [round(v) for v in m.rotation.rotator().to_tuple()])
-    monster('PB_BossStatue', idle, X.load_asset(D + '/SK_SpiralordMeshy_Anim'), True, skin)       # same skin, so nobody sees the statue turn into the boss
+    ui = X.FbxImportUI(); ui.import_materials = False; ui.import_textures = False; ui.import_animations = True; ui.import_mesh = True; ui.import_as_skeletal = True; ui.mesh_type_to_import = X.FBXImportType.FBXIT_SKELETAL_MESH; ui.skeletal_mesh_import_data.vertex_color_import_option = X.VertexColorImportOption.REPLACE
+    if EAL.does_asset_exist(B + '/SK_SpiralordStatue_Skeleton'): ui.skeleton = X.load_asset(B + '/SK_SpiralordStatue_Skeleton')
+    st_ = imp('blender/out/boss/SK_SpiralordStatue.fbx', B, 'SK_SpiralordStatue', ui); an = X.load_asset(B + '/SK_SpiralordStatue_Anim'); [save(q) for q in (st_, st_.skeleton, an)]
+    P('statue', [round(v) for v in st_.get_bounds().box_extent.to_tuple()], 'was', [round(v) for v in idle.get_bounds().box_extent.to_tuple()], round(an.get_play_length(), 2), 's')
+    monster('PB_BossStatue', st_, an, True, skin)       # same skin, so nobody sees the statue turn into the boss
+    for g in find('ML2_Design_Giant').values():                                    # the placed one keeps its own copy of the clip setting
+        c = g.get_component_by_class(X.SkeletalMeshComponent); g.modify(); c.modify(); q = c.get_editor_property('animation_data'); q.set_editor_property('anim_to_play', an); q.set_editor_property('saved_looping', True); q.set_editor_property('saved_playing', True); c.set_editor_property('animation_data', q); P('placed statue', c.get_editor_property('skeletal_mesh_asset').get_name(), c.get_editor_property('animation_data').get_editor_property('anim_to_play').get_name())
     # the glass of a mini universe: almost clear in the middle, a bright violet rim that breathes
     p = R + '/Map/Sky/M_UniGlass'; m = X.load_asset(p) if EAL.does_asset_exist(p) else at.create_asset('M_UniGlass', R + '/Map/Sky', X.Material, X.MaterialFactoryNew()); m.modify(); ML.delete_all_material_expressions(m)
     m.set_editor_property('shading_model', X.MaterialShadingModel.MSM_UNLIT); m.set_editor_property('blend_mode', X.BlendMode.BLEND_ADDITIVE)
