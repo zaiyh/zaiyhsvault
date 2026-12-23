@@ -11,6 +11,17 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 2 PM: FIVE SCARY MONSTERS (saved, 5,072 valid / 0 invalid, never played)
+- zaiyh: "not a fan of these monsters at all... enough goofy looking monsters... unique, like actually scary monsters", then "Yes continue". Picture: refs/scary_five_2026-12-23.jpg. Batch 4 was dropped.
+- Monsters 49-53: Gutterling (Common), Crickneck (Uncommon), Lockergeist (Rare), Gravelynx (Legendary), Hollowsuit (Secret). In the normal pools, so belt, Fusion, wheels and Mystery Jars all give them.
+  The rarity odds did not change. 54 monsters now. Each has 24 special versions, a walk, its own cry (mixed from older cries), a card picture and book pictures.
+- Meshy lost the scary details, so they were put back by hand: blender/texel_map.py (where each texture pixel sits on the model) + blender/paint_details.py (crack, throat, X-ray bones and eyes, grin) + blender/add_eye.py (Lockergeist's eye).
+- Walks: blender/worm_rig.py is new (slither, for monsters with no legs). leg_rig.py got `solid` = parts that must never bend (the locker, ribs). Gravelynx's body was turned in line behind its face (spine).
+- Order for a next one: batch_new9.sh (last word is bear, slime or bat, not idle) -> rebake_sharp.py -> bake_check.py -> texel_map.py -> paint_details.py -> leg_rig.py or worm_rig.py on a fresh rebake.
+- Blinkless (Mythic, would be 54) is drawn, not modelled: refs/concepts/blinkless_concept_2.jpg waits for his yes to 35 Meshy credits. Meshy had 270, this used 175.
+- Size: about 15 MB more in the next upload, so roughly 345 of 400 MB (estimate, 3 MB per monster, not measured).
+- Unknown: whether scary monsters change the island's age rating (nothing found on Epic's rating page). Answer the rating questions honestly when publishing.
+
 ## 2026-12-23, 10 AM: YETLING, the winter event's limited monster (saved, 4,722 valid / 0 invalid, never played)
 - zaiyh: "Do what you think is right" (which of the four, and the Meshy credits). My pick: A, the yeti cub. 35 Meshy credits. Name and rarity (Legendary) are mine too. Picture: refs/yetling_2026-12-23.jpg.
 - Only comes during DEEP FREEZE: one as the event starts, then half of the event's Legendaries (GuestShare 0.5): about 1-2 more in a 3-minute test event, 5-8 in a 12-minute one (calculated).

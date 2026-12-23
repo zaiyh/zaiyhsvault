@@ -6,6 +6,7 @@ X = unreal; EAL = X.EditorAssetLibrary; ML = X.MaterialEditingLibrary; S = X.get
 import re, math
 V = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/'
 src = open(V + 'verse/jar_roll.verse', encoding='utf-8').read(); names = re.findall(r'"([^"]+)"', re.search(r'MonsterNames:\[\]string = array\{(.*?)\}', src, re.S).group(1)); yaws = [float(v) for v in re.findall(r'-?\d+\.\d+', re.search(r'MonsterYaw:\[\]float = array\{(.*?)\}', src, re.S).group(1))]
+TURNS = {'Lockergeist': -115}   # turned the other way, or its open door is out of sight
 CELL = 200.0; MID = X.Vector(5500, 0, 9000)   # CAM: 5500+4537 (looking back along -x), pitch 0, yaw 180, fov 20 -> 8 cells across
 def mat(n, c):
     p = f'{R}/Tmp/{n}'
@@ -26,7 +27,7 @@ else:
         n = names[i].replace(' ', ''); p = f'{R}/Props/Monsters/Variants/PB_Mon_{n}_{LOOK}' if LOOK != 'Normal' else f'{R}/Props/Monsters/PB_Mon_{n}'
         a = S.spawn_actor_from_object(X.load_asset(p), MID, X.Rotator(0, 0, 0))
         if not a: out.append(('missing', n)); continue
-        a.set_actor_label('THUMB_' + n); a.set_actor_rotation(X.Rotator(0, 0, yaws[i] + TURN), False); c, e = a.get_actor_bounds(False); s = CELL * .43 / max(e.y, e.z); a.set_actor_scale3d(X.Vector(s, s, s)); c, e = a.get_actor_bounds(False)
+        a.set_actor_label('THUMB_' + n); a.set_actor_rotation(X.Rotator(0, 0, yaws[i] + TURNS.get(n, TURN)), False); c, e = a.get_actor_bounds(False); s = CELL * .43 / max(e.y, e.z); a.set_actor_scale3d(X.Vector(s, s, s)); c, e = a.get_actor_bounds(False)
         to = X.Vector(MID.x, (3.5 - k % 8) * CELL, MID.z + (1 - k // 8) * CELL * 1.05); a.set_actor_location(a.get_actor_location() + (to - c), False, False)
         if MODE == 'mask':
             for m in a.get_components_by_class(X.MeshComponent): [m.set_material(q, mat('M_TmpWhite', (1, 1, 1))) for q in range(m.get_num_materials())]

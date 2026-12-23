@@ -12,3 +12,6 @@ mk Yetling Hexhound 1.3 Stitchy 1.2   # added 2026-12-23: a small, high growl
 # the scary five, added 2026-12-23: wet gurgle, joint clicks, metal scrape, big cat, breath in a helmet
 mk Gutterling Gloop 0.55 Kraklaw 0.6; mk Crickneck Boltmouse 0.55 Coilsnake 0.7; mk Lockergeist Magnetmaw 0.6 Bootcrab 0.55
 mk Gravelynx Howlgrim 1.1 Hexhound 0.9; mk Hollowsuit Cogwraith 0.55 Wraplet 0.5
+# same loudness as the others (about -25 dB)
+lv(){ "$FF" -y -loglevel error -i Cry_$1.mp3 -af "$2" lv_$1.mp3 && mv lv_$1.mp3 Cry_$1.mp3; }
+lv Hollowsuit volume=-5.6dB; lv Lockergeist volume=6dB,alimiter=limit=0.9:level=0

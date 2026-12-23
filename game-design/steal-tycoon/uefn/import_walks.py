@@ -5,7 +5,7 @@
 X = unreal
 R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'
 SRC = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/'
-SAME = ['Gloop', 'Gogtoad', 'Pogoblin', 'Lampgrub', 'Kraklaw', 'Bootcrab', 'Grinbat', 'Mothrax', 'Wraplet', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede', 'Yetling']
+SAME = ['Gloop', 'Gogtoad', 'Pogoblin', 'Lampgrub', 'Kraklaw', 'Bootcrab', 'Grinbat', 'Mothrax', 'Wraplet', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede', 'Yetling', 'Gutterling', 'Crickneck', 'Lockergeist', 'Gravelynx', 'Hollowsuit']
 NEW = ['Stitchy', 'Coatrat', 'Voltjaw', 'Fungo', 'Hexhound', 'Brainstalker', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Valerie']
 ONLY = globals().get('ONLY')   # optional subset
 EAL = X.EditorAssetLibrary

@@ -10,6 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(here,
 names = re.findall(r'"([^"]+)"', re.search(r'MonsterNames:\[\]string = array\{(.*?)\}', src, re.S).group(1)); os.makedirs(OUT, exist_ok=True); bad = []; n = 0
 C = 1920 / 8; dy = C * 1.05   # one cell in pixels (book_shoot.py: 200 cm cells, 8 across, rows 210 cm apart)
 Z = 512; TRAITS = ["Crowned", "Sparkly", "Bubbling", "Haunted", "Electrified", "Burning", "Starry", "Giant", "Demon"]
+HEAD = {'Crickneck': .33, 'Gravelynx': .24}   # the head is not the highest point: where it is, 0 = left edge
 def layer(): return Image.new('RGBA', (Z, Z), (0, 0, 0, 0))
 def glow(im, r, k=1.0): b = im.filter(ImageFilter.GaussianBlur(r)); b.putalpha(b.getchannel('A').point(lambda v: min(255, int(v * k)))); return Image.alpha_composite(b, im)
 def star(d, x, y, r, c, n=5, inner=.45, rot=0.0): d.polygon([(x + (r if q % 2 == 0 else r * inner) * math.sin(rot + math.pi * q / n), y - (r if q % 2 == 0 else r * inner) * math.cos(rot + math.pi * q / n)) for q in range(2 * n)], fill=c)
@@ -20,7 +21,9 @@ def trait(mon, look, seed):
     al = m.getchannel('A'); a = np.asarray(al) > 60; ys, xs = np.where(a); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); cx = (x0 + x1) / 2; W, H = x1 - x0, y1 - y0; back, front = layer(), layer(); b, f = ImageDraw.Draw(back), ImageDraw.Draw(front)
     ring = lambda: (cx + math.cos(q := rnd.uniform(0, math.tau)) * W * rnd.uniform(.34, .56), (y0 + y1) / 2 + math.sin(q) * H * rnd.uniform(.30, .54))
     if look == 'Crowned':
-        hx = xs[ys < y0 + max(14, H * .07)].mean(); r = min(74, max(48, W * .19)); y = y0 + r * .22; p = [(-1, 0), (-1.12, -.95), (-.5, -.42), (0, -1.2), (.5, -.42), (1.12, -.95), (1, 0)]; P_ = [(hx + u * r, y + v * r) for u, v in p]
+        hx = xs[ys < y0 + max(14, H * .07)].mean(); r = min(74, max(48, W * .19)); y = y0 + r * .22
+        if names[seed] in HEAD: hx = x0 + W * HEAD[names[seed]]; y = ys[abs(xs - hx) < r * .5].min() + r * .1
+        p = [(-1, 0), (-1.12, -.95), (-.5, -.42), (0, -1.2), (.5, -.42), (1.12, -.95), (1, 0)]; P_ = [(hx + u * r, y + v * r) for u, v in p]
         f.polygon(P_, fill=(255, 196, 40, 255), outline=(120, 66, 0, 255), width=7); f.rectangle((hx - r, y - r * .22, hx + r, y + r * .12), fill=(255, 160, 20, 255), outline=(120, 66, 0, 255), width=6)
         for u, v, c in ((-1.12, -.95, (90, 220, 255, 255)), (0, -1.2, (255, 70, 90, 255)), (1.12, -.95, (90, 220, 255, 255))): f.ellipse((hx + u * r - 11, y + v * r - 11, hx + u * r + 11, y + v * r + 11), fill=c, outline=(120, 66, 0, 255), width=4)
         back = aura(al, (255, 200, 60, 255), 8, 14, .55)
