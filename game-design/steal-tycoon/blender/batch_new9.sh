@@ -1,5 +1,5 @@
 #!/bin/bash
-# 9 threats of 2026-12-22: Meshy raw -> game model (idle). Usage: bash blender/batch_new9.sh low Cap tris rot idle [low Cap tris rot idle ...]
+# 9 threats of 2026-12-22: Meshy raw -> game model (idle). Usage: bash blender/batch_new9.sh low Cap tris rot bear [...] (bear, slime or bat)
 B="C:/Users/isaia/Downloads/roblox short soundtrack/blender/blender-5.3.1-windows-x64/blender.exe"
 D="$(cd "$(dirname "$0")/.." && pwd -W)"
 while [ $# -ge 5 ]; do
