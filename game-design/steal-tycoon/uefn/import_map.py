@@ -38,7 +38,8 @@ tc = E(X.MaterialExpressionTextureCoordinate, -1400, 0)
 uvm = E(X.MaterialExpressionMultiply, -1200, 50); C(tc, '', uvm, 'A'); C(S('Tile', 1.0, -1400, 100), '', uvm, 'B')
 sp = E(X.MaterialExpressionAppendVector, -1300, 300); C(S('PanU', 0.0, -1500, 300), '', sp, 'A'); C(S('PanV', 0.0, -1500, 400), '', sp, 'B')
 pm = E(X.MaterialExpressionMultiply, -1150, 250); C(E(X.MaterialExpressionTime, -1400, 250), '', pm, 'A'); C(sp, '', pm, 'B')
-uv = E(X.MaterialExpressionAdd, -1000, 100); C(uvm, '', uv, 'A'); C(pm, '', uv, 'B')
+uv = E(X.MaterialExpressionAdd, -1000, 100); fr = E(X.MaterialExpressionFrac, -1000, 250); C(pm, '', fr, '')   # or the scrolling picture turns blocky after hours
+C(uvm, '', uv, 'A'); C(fr, '', uv, 'B')
 det = E(X.MaterialExpressionTextureSampleParameter2D, -800, 0, parameter_name='Detail', texture=TX['T_White']); C(uv, '', det, 'UVs')
 nrm = E(X.MaterialExpressionTextureSampleParameter2D, -800, 300, parameter_name='NormalMap', texture=TX['T_Flat_N'],
         sampler_type=X.MaterialSamplerType.SAMPLERTYPE_NORMAL); C(uv, '', nrm, 'UVs')
@@ -63,7 +64,7 @@ def mi(name, rgb, emit=0.0, rough=0.55, metal=0.0, t=None, tile=1.0, pan=(0.0, 0
     EAL.save_asset(p, only_if_is_dirty=False); return i
 SLOT = {'Shell': mi('MI_Lab_Shell', (0.80, 0.83, 0.86), rough=0.5, t='Panel', tile=0.5),
         'Interior': mi('MI_Lab_Interior', (0.36, 0.40, 0.45), rough=0.65, t='Panel', tile=0.5),
-        'Trim': mi('MI_Lab_Trim', (0.13, 0.14, 0.16), rough=0.6, metal=0.1, t='Metal')   # matte: shiny curved trim mirrored the sky and read as octagons,
+        'Trim': mi('MI_Lab_Trim', (0.13, 0.14, 0.16), rough=0.6, metal=0.1, t='Metal'),   # matte: shiny curved trim mirrored the sky and read as octagons
         'Floor': mi('MI_Lab_Floor', (0.26, 0.28, 0.31), rough=0.7, t='Floor'),
         'Glow': mi('MI_Lab_Glow', (0.25, 1.0, 0.55), emit=2.0),
         'Lamp': mi('MI_Lab_Lamp', (1.0, 0.93, 0.82), emit=0.9),

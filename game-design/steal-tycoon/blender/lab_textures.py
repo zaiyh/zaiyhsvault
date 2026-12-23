@@ -93,14 +93,28 @@ for i in (0, 1):
 sc = scratches(110, 30, 200); A += .02 * noise(130) + .012 * noise(2) + .08 * sc * WEAR - .13 * np.clip(noise(46) - 1.1, 0, 1)
 save('Floor', A, H - .15 * sc, 4.0)
 
-# Slime: rolling blobs + bubble rings.
-b = noise(45) + 0.5 * noise(12)
-bub = np.zeros((N, N))
-for _ in range(60):
-    cx, cy, r = rng.integers(0, N), rng.integers(0, N), rng.integers(6, 22)
-    px = (xx - cx) % N; py = (yy - cy) % N; px = np.minimum(px, N - px); py = np.minimum(py, N - py)
-    d = np.hypot(px, py); bub = np.maximum(bub, np.clip(1 - np.abs(d - r) / 2.5, 0, 1))
-save('Slime', 0.72 + 0.12 * b + 0.25 * bub, 0.8 * b + 1.0 * bub, 2.5)
+# Slime: layers of ooze with crisp edges + glossy bubbles (redrawn 2026-12-23: it was soft cloud noise, a muddy blur up close).
+# Same average brightness as before (0.72), so the belt and tank colours don't change.
+def over(d, w): return np.clip(d / w + .5, 0, 1)   # soft step over w pixels
+hs = noise(70, 1.5, 1.0) + .35 * noise(26, 1.3, 1.0); gy, gx = np.gradient(hs); gl = np.maximum(np.hypot(gx, gy), .004)
+alb = np.full((N, N), .54); hgt = np.zeros((N, N))
+for t in (-.75, .15, 1.0):
+    d = (hs - t) / gl   # about the distance to this layer's edge, in pixels
+    alb -= .13 * np.exp(-np.clip(-d, 0, None) / 12) * (d < 0); alb += .11 * over(d, 3) + .20 * np.exp(-((d - 6) / 3.5) ** 2); hgt += 14 * over(d - 8, 26)
+taken = []
+for r in np.concatenate([rng.integers(26, 54, 16), rng.integers(12, 24, 46), rng.integers(4, 9, 170)]):
+    for _ in range(40):
+        cx, cy = rng.integers(0, N, 2)
+        if all(np.hypot(min(abs(cx - a), N - abs(cx - a)), min(abs(cy - b), N - abs(cy - b))) > r + q + 5 for a, b, q in taken): break
+    else: continue
+    taken.append((cx, cy, r)); k = r + 8; ix = np.arange(cx - k, cx + k + 1) % N; iy = np.arange(cy - k, cy + k + 1) % N; w = np.ix_(iy, ix)
+    v, u = np.mgrid[-k:k + 1, -k:k + 1] / r; d = np.hypot(u, v); inside = over((1 - d) * r, 2)
+    ball = .66 + .16 * np.clip(-(u + v) * .6, -1, 1) + .22 * np.exp(-((d - .84) / .09) ** 2) * (u + v > 0)   # lit from one side, light through the far rim
+    ball = np.where(np.hypot((u + .38) / .24, (v + .40) / .17) < 1, 1.0, ball)                               # the shine
+    alb[w] = (alb[w] - .22 * np.exp(-np.clip((d - 1) * r, 0, None) / 3) * (d > 1)) * (1 - inside) + ball * inside
+    hgt[w] = np.maximum(hgt[w], hgt[w] * (1 - inside) + (hgt[cy, cx] + r * .8 * np.sqrt(np.clip(1 - d * d, 0, 1))) * inside)
+alb += .72 - alb.mean()
+save('Slime', alb, hgt, 1.0)
 
 Image.new('RGB', (8, 8), (128, 128, 255)).save(f'{OUT}/T_Flat_N.png'); Image.new('RGB', (8, 8), (255, 255, 255)).save(f'{OUT}/T_White.png')
 sheet = Image.new('RGB', (1024, 512))
