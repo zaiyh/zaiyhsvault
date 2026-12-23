@@ -60,7 +60,8 @@ def trait(mon, look, seed):
 def small(im): p = np.asarray(im).astype(float); p[..., :3] *= p[..., 3:] / 255; r = np.asarray(Image.fromarray(p.astype('u1'), 'RGBA').resize((128, 128), Image.LANCZOS)).astype(float); q = r[..., 3:] / 255; r[..., :3] = np.where(q > .01, r[..., :3] / np.maximum(q, .01), 0); return Image.fromarray(r.clip(0, 255).astype('u1'), 'RGBA')
 def plain(pre): p = np.asarray(pre).astype(float); q = p[..., 3:] / 255; p[..., :3] = np.where(q > .01, p[..., :3] / np.maximum(q, .01), 0); return Image.fromarray(p.clip(0, 255).astype('u1'), 'RGBA')
 for look in LOOKS:
-    for half in (0, 1):
+    for half in range((len(names) + 23) // 24):
+        if not os.path.exists(f'{SRC}/c_{look}_{half}.png'): continue   # only some monsters photographed again
         im = np.asarray(Image.open(f'{SRC}/c_{look}_{half}.png').convert('RGB')).astype(float); mk = Image.open(f'{SRC}/m_{half}.png').convert('L').filter(ImageFilter.MinFilter(3)); a = np.clip((np.asarray(mk).astype(float) - 70) / 110, 0, 1)
         for k in range(24):
             i = half * 24 + k

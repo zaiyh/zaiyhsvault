@@ -32,6 +32,11 @@ CFG = {   # legs: (toe points, phase 0..1); sway: (tip points, degrees, phase); 
         core=[(-.23, .06, .11), (-.09, .18, .06), (.14, .25, .08), (.47, .37, .05), (.74, .35, 0), (.69, .54, 0), (.1, .25, .4), (-.1, .2, .4), (.35, .33, .35), (.6, .45, .3), (-.3, .1, .3), (-.3, .1, .5), (-.2, 0, .3)],
         # its picture was 3/4 view, so the body trailed off sideways: centre line head -> tail, straightened to run behind the head
         spine=[(-.32, -.50), (-.36, -.30), (-.36, -.12), (-.23, .06), (-.06, .18), (.14, .25), (.47, .37), (.76, .48)]),
+    # two legs + swinging arms. twist = its picture had the body turned from the face: (degrees, height where it starts, height where it ends)
+    'Yetling': dict(frames=20, stride=.2, lift=.05, r0=.62, step_up=1, roll=-5, idle_sway=.3, twist=(-20, .42, .62),
+        legs=[([(-.18, -.09, 0), (-.22, -.2, .02), (-.18, .04, .02)], 0), ([(.2, .05, 0), (.25, -.05, .02), (.14, .15, .02)], .5)],
+        sway=[([(-.46, -.12, .12), (-.4, -.19, .1), (-.32, -.19, .18)], 16, .25), ([(.44, .01, .08), (.43, .12, .1), (.36, -.02, .16)], 16, .75)],
+        core=[(0, -.24, .3), (-.12, -.24, .3), (.15, -.18, .3), (0, .25, .3), (-.15, .15, .3), (.15, .25, .3), (0, 0, .12), (0, -.25, .6), (0, .25, .6), (-.27, -.1, .62), (.3, 0, .62), (0, 0, 1)]),
 }[CAP]
 
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.fps = 30
@@ -41,6 +46,13 @@ w = me.matrix_world.copy(); me.modifiers.clear(); me.parent = None; me.matrix_wo
 for o in [o for o in bpy.data.objects if o is not me]: bpy.data.objects.remove(o)
 for x in list(bpy.data.actions): bpy.data.actions.remove(x)
 n = len(me.data.vertices); V = np.empty(n * 3, 'f4'); me.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3).astype(float); H = V[:, 2].max()
+if 'twist' in CFG:   # untwists mesh, normals and the points above; run it on a fresh rebake_sharp.py model, a second run would twist again
+    dg, z0, z1 = CFG['twist']
+    def turn(A, z): k = np.clip((z1 - z) / (z1 - z0), 0, 1); q = math.radians(dg) * k * k * (3 - 2 * k); return np.c_[A[:, 0] * np.cos(q) - A[:, 1] * np.sin(q), A[:, 0] * np.sin(q) + A[:, 1] * np.cos(q), A[:, 2]]
+    pts = lambda l: [tuple(x) for x in turn(np.array(l, float), np.array(l, float)[:, 2])]
+    CFG['legs'] = [(pts(p), f) for p, f in CFG['legs']]; CFG['sway'] = [(pts(p), k, f) for p, k, f in CFG['sway']]; CFG['core'] = pts(CFG['core'])
+    cn = np.empty(len(me.data.loops) * 3, 'f4'); me.data.corner_normals.foreach_get('vector', cn); lv = np.empty(len(me.data.loops), 'i4'); me.data.loops.foreach_get('vertex_index', lv)
+    cn = turn(cn.reshape(-1, 3), V[lv, 2] / H); V = turn(V, V[:, 2] / H); me.data.vertices.foreach_set('co', V.astype('f4').ravel()); me.data.update(); me.data.normals_split_custom_set(cn.tolist())
 
 # surface distance from a set of points; pieces that touch but aren't joined are bridged by their nearest neighbours
 E = np.empty(len(me.data.edges) * 2, 'i4'); me.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
@@ -144,11 +156,13 @@ def act(kind, N):
                     v = (u + ph) % 1; St = CFG['stride'] * H; L = toe[nm] - hip[nm]
                     if v < .6: dy, dz = St * (v / .6 - .5), 0.0                                              # on the ground: pushes back (+Y)
                     else: x = (v - .6) / .4; dy, dz = St * (.5 - x * x * (3 - 2 * x)), CFG['lift'] * H * math.sin(math.pi * x)   # in the air: forward
-                    q = L.rotation_difference(L + Vector((0, dy, dz)))
+                    q = L.rotation_difference(L + Vector((0, dy * .4, 0) if CFG.get('step_up') else (0, dy, dz)))
                 rot(nm, q, f + 1)
-            else: rot(nm, Quaternion((1, 0, 0), math.radians(k) * math.sin(2 * math.pi * (u + ph))), f + 1)
+                if CFG.get('step_up'):   # a short leg hanging straight down: turning lifts nothing and tips the sole into the floor, so it mostly slides under the fur
+                    pb[nm].location = arm.data.bones[nm].matrix_local.to_3x3().inverted() @ Vector((0, dy * .6, dz + .14 * H * math.sin(q.angle)) if kind == 'Walk' else (0, 0, 0)); pb[nm].keyframe_insert('location', frame=f + 1)
+            else: rot(nm, Quaternion((1, 0, 0), math.radians(k * (CFG.get('idle_sway', 1) if kind == 'Idle' else 1)) * math.sin(2 * math.pi * (u + ph))), f + 1)
         up = .012 * H * (s if kind == 'Idle' else math.cos(4 * math.pi * u)); pb['body'].location = (0, up, 0); pb['body'].keyframe_insert('location', frame=f + 1)
-        rot('body', Quaternion((1, 0, 0), math.radians(1.5) * s) if kind == 'Idle' else Quaternion((0, 1, 0), math.radians(2.5) * s) @ Quaternion((0, 0, 1), math.radians(2) * s), f + 1)
+        rot('body', Quaternion((1, 0, 0), math.radians(1.5) * s) if kind == 'Idle' else Quaternion((0, 1, 0), math.radians(CFG.get('roll', 2.5)) * s) @ Quaternion((0, 0, 1), math.radians(2) * s), f + 1)
     S.frame_start, S.frame_end = 1, N; arm.animation_data.action.name = kind
     bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); me.select_set(True)
     bpy.ops.export_scene.fbx(filepath=f'{D}/{CAP}_Meshy{"_Walk" if kind == "Walk" else ""}.fbx', use_selection=True, apply_unit_scale=True, object_types={'ARMATURE', 'MESH'},

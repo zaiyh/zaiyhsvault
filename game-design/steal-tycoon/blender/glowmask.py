@@ -8,7 +8,7 @@ RULES = {  # name: list of (hue_lo, hue_hi, sat_min, val_min) in 0..360 / 0..1
 # batch 3 (2026-12-22): made straight from the finished sharp texture. python glowmask.py <steal-tycoon dir> new9
 NEW9 = {
     'Chompvine': [(36, 52, .6, .72)], 'Shockfin': [(44, 66, .4, .6)], 'Scalpede': [(20, 45, .55, .75)], 'Vialwidow': [(70, 110, .5, .5), (295, 340, .3, .75)],
-    'Shardhulk': [(14, 48, .7, .7)], 'Dreadlure': [(150, 195, .15, .6)], 'Plaguebeak': [(75, 135, .5, .5)], 'Rustreaper': [(22, 55, .7, .85)], 'Cryotitan': [(168, 196, .4, .75)]}   # Valerie's glow: valerie_fix.py
+    'Shardhulk': [(14, 48, .7, .7)], 'Dreadlure': [(150, 195, .15, .6)], 'Plaguebeak': [(75, 135, .5, .5)], 'Rustreaper': [(22, 55, .7, .85)], 'Cryotitan': [(168, 196, .4, .75)], 'Yetling': [(170, 196, .35, .72)]}   # Valerie's glow: valerie_fix.py
 SUB = 'game'
 if len(sys.argv) > 2: RULES, SUB = {k: v for k, v in NEW9.items() if __import__('os').path.exists(f'{G}/meshy/sharp/{k.lower()}/{k}_Meshy_color.png')}, 'sharp'
 tiles = []

@@ -270,6 +270,7 @@ event_info := struct<computes>:
     FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 2x as fast
     Belt:int = 0            # index into BeltMats: the belt's glow colour while it runs (0 = normal green)
     Strike:int = 0          # index into Traits: strikes hit random lab monsters and give them this trait (0 = none)
+    Guest:int = -1          # a limited monster (EventOnly in jar_roll.verse): one as the event starts, then half of its Legendaries
     Boss:logic = false      # Spiral Man comes over the wall (boss_fight.verse); ends early when he is beaten
 
 Events:[]event_info = array:
@@ -281,7 +282,7 @@ Events:[]event_info = array:
     event_info{Name := "METEOR SHOWER", Sky := 3, Luck := 50, MutBoost := 1.5, Featured := 7, Pitch := "Meteors make your monsters STARRY!", Belt := 4, Strike := 7}
     event_info{Name := "LAB LIGHTNING", Sky := 4, Luck := 50, MutBoost := 1.5, Featured := 8, Pitch := "Lightning makes your monsters ELECTRIFIED!", Belt := 5, Strike := 5}
     # Winter (zaiyh 2026-12-23): snow on the whole map (SnowCover), snowfall, a frozen belt.
-    event_info{Name := "DEEP FREEZE", Sky := 7, Luck := 100, MutBoost := 4.0, Featured := 3, Pitch := "The whole map freezes and FROZEN monsters pour out!", Belt := 7}
+    event_info{Name := "DEEP FREEZE", Sky := 7, Luck := 100, MutBoost := 4.0, Featured := 3, Pitch := "FROZEN monsters pour out and YETLING only comes now!", Belt := 7, Guest := 48}
     event_info{Name := "SPIRAL MAN", Sky := 6, Luck := 100, MutBoost := 2.0, Featured := 7, Pitch := "Slap his feet, jump his shockwaves, grab the mini universes!", Belt := 8, Boss := true}
     # Weekly, always last in the list (MeltIdx): never in the normal rotation.
     event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
@@ -1771,6 +1772,7 @@ monster_lab_game := class(creative_device):
             set W.Pic45 = (if (Sp = 45) then true else false)
             set W.Pic46 = (if (Sp = 46) then true else false)
             set W.Pic47 = (if (Sp = 47) then true else false)
+            set W.Pic48 = (if (Sp = 48) then true else false)
             set W.MonName = MakeMsg(JarLabel(Roll))
             set W.MonRarity = MakeMsg(if (R := Rarities[Roll.Rarity]) then R.Name else "")
             set W.Rar0 = (if (Roll.Rarity = 0) then true else false)
@@ -1909,12 +1911,16 @@ monster_lab_game := class(creative_device):
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
         var N:int = 0
-        for (Sp : LookSpecies(Page), Have.Find[LookCode(Sp, Page)]) do set N += 1
+        for (Sp : LookSpecies(Page), not EventOnly.Find[Sp], Have.Find[LookCode(Sp, Page)]) do set N += 1
         N
+    # How many a page needs: limited monsters are on it but don't count.
+    PageSize(Page:int)<transacts>:int =
+        Need := for (Sp : LookSpecies(Page), not EventOnly.Find[Sp]) do Sp
+        Need.Length
 
     CountPages(P:player):void =
         var Done:int = 0
-        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= LookSpecies(Page).Length) do set Done += 1
+        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= PageSize(Page)) do set Done += 1
         if (set PagesDone[P] = Done) {}
 
     OpenBook(A:agent):void =
@@ -2062,7 +2068,7 @@ monster_lab_game := class(creative_device):
             set W.Name23 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic23 = Pic
         N := PageFound(P, Page)
-        Total := List0.Length
+        Total := PageSize(Page)
         set W.PageTitle = MakeMsg(LookName(Page))
         set W.SubPageText = MakeMsg("{Sub + 1} / {Subs}")
         # Left column: 5 list pages of up to 6 tabs; the yellow outline sits on the open variant if it's on this list page.
@@ -2226,7 +2232,7 @@ monster_lab_game := class(creative_device):
     LookInfo(P:player, K:int):string =
         if (Bank(LookOf, P) = K) then "In use"
         else if (OwnsLook(P, K)?) then "Owned. Press SELECT to use it"
-        else if (K = 4) then "Finish the Toxic page of the Monster Book ({PageFound(P, 2)} / {MonsterNames.Length})"
+        else if (K = 4) then "Finish the Toxic page of the Monster Book ({PageFound(P, 2)} / {PageSize(2)})"
         else "800 V-Bucks. Yours forever"
 
     FillLooks(P:player, W:WBP_LabLooks, Msg:string):void =
@@ -2510,7 +2516,7 @@ monster_lab_game := class(creative_device):
 
     OwnsLook(P:player, K:int)<transacts>:logic =
         if (K = 0) then true
-        else if (K = 4) then logic{PageFound(P, 2) >= MonsterNames.Length}   # page 2 = Toxic
+        else if (K = 4) then logic{PageFound(P, 2) >= PageSize(2)}   # page 2 = Toxic
         else if (Have := OwnedThemes[P], Have.Find[K]) then true
         else false
 
@@ -2609,6 +2615,7 @@ monster_lab_game := class(creative_device):
             EventSound.Play()
             BigWave(E.Belt)
             if (MeltdownTestAt >= 0.0) then spawn{ ForceBelt(6 + (Mod[I, 3] or 0), ?Title := 1 + (Mod[I, 4] or 0)) }   # test schedule only: each event shows off one title
+            if (E.Guest >= 0) then spawn{ ForceBelt(GuestRarity, ?Species := E.Guest) }
             EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
             if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
@@ -2720,8 +2727,8 @@ monster_lab_game := class(creative_device):
             Sleep(0.25)
 
     # Meltdown: one guaranteed Mythic/Secret walks the belt.
-    ForceBelt(Rarity:int, ?Title:int = 0)<suspends>:void =
-        RideBelt(FreeBelt(), ?ForceRarity := Rarity, ?ForceTitle := Title)
+    ForceBelt(Rarity:int, ?Title:int = 0, ?Species:int = -1)<suspends>:void =
+        RideBelt(FreeBelt(), ?ForceRarity := Rarity, ?ForceTitle := Title, ?ForceSpecies := Species)
 
     # The next free belt slot, waiting for one if all are out.
     FreeBelt()<suspends>:belt_item =
@@ -2910,7 +2917,7 @@ monster_lab_game := class(creative_device):
                 AsJar := if (JarProps.Length > 0, GetRandomFloat(0.0, 1.0) < JarChance) then true else false
                 spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}, ?AsJar := AsJar) }
 
-    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0, ?AsJar:logic = false)<suspends>:void =
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0, ?ForceSpecies:int = -1, ?AsJar:logic = false)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := CurEvent()
             Feat := BeltFeatured()
@@ -2918,7 +2925,9 @@ monster_lab_game := class(creative_device):
             Feat0 := if (F := Feat[0]) then F else -1
             Feat1 := if (F := Feat[1]) then F else -1
             set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat0, ?FeaturedTrait := Ev.FeaturedTrait, ?Featured2 := Feat1) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat0, ?Featured2 := Feat1)
-            if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
+            if (Ev.Guest >= 0, Item.Roll.Rarity = GuestRarity, GetRandomFloat(0.0, 1.0) < GuestShare):
+                set Item.Roll = jar_roll{Rarity := GuestRarity, Mutation := Item.Roll.Mutation, Species := Ev.Guest, Trait := Item.Roll.Trait, Title := Item.Roll.Title}
+            if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := (if (ForceSpecies >= 0) then ForceSpecies else R.Pool[GetRandomInt(0, R.Pool.Length - 1)])):
                 set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait, Title := if (ForceTitle > 0) then ForceTitle else RollTitle(ForceRarity)}
             if (AsJar?) then set Item.Roll = RollJarTier()
             set Item.Active = true

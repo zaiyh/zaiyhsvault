@@ -21,13 +21,14 @@ for low, Cap in NAMES:
     col=X.load_asset(f'{d}/T_{Cap}Meshy_Color'); nrm=X.load_asset(f'{d}/T_{Cap}Meshy_Normal')
     nrm.compression_settings=X.TextureCompressionSettings.TC_NORMALMAP; nrm.srgb=False; nrm.flip_green_channel=True
     for tx in (col, nrm):
+        tx.set_editor_property('lod_bias',0)   # UEFN imports with 1 = half size in game
         tx.never_stream=False; tx.mip_gen_settings=X.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP
     mi=X.load_asset(f'{d}/MI_{Cap}Meshy') or at.create_asset(f'MI_{Cap}Meshy', d, X.MaterialInstanceConstant, X.MaterialInstanceConstantFactoryNew())
     L=X.MaterialEditingLibrary
     L.set_material_instance_parent(mi, X.load_asset(R+'/Materials/M_MonsterTex'))
     L.set_material_instance_texture_parameter_value(mi, 'Color', col); L.set_material_instance_texture_parameter_value(mi, 'Normal', nrm)
     if Cap in GLOW:
-        em=X.load_asset(f'{d}/T_{Cap}Meshy_Emissive'); em.never_stream=False; em.set_editor_property('max_texture_size',1024)
+        em=X.load_asset(f'{d}/T_{Cap}Meshy_Emissive'); em.never_stream=False; em.set_editor_property('max_texture_size',1024); em.set_editor_property('lod_bias',0)
         L.set_material_instance_parent(mi, X.load_asset(R+'/Materials/M_MonsterGlow'))
         for k,v in (('Color',col),('Normal',nrm),('Glow',em)): L.set_material_instance_texture_parameter_value(mi,k,v)
         L.set_material_instance_scalar_parameter_value(mi,'GlowStrength',GLOW[Cap])
