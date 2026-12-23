@@ -947,7 +947,8 @@ monster_lab_game := class(creative_device):
             if (set OwnedHands[P] = Save.Hands, set HandOn[P] = Save.Hand, set Cloaks[P] = Save.Cloaks, set TrapStock[P] = Save.Traps) {}
             if (set HasSpeed[P] = Save.HasSpeed, set HasTurret[P] = Save.HasTurret) {}
             if (G := Gloves[P]) then G.Wear(Save.Hand)   # the body can be there before the save is read
-            if (Save.MusicOff?) then ToggleMusic(P)
+            if (set MusicOff[P] = Save.MusicOff) {}
+            spawn{ StartMusic(P) }
             if (Save.SfxOff?) then ToggleSfx(P)
             if (set FriendsIn[P] = Save.FriendsIn) {}
             MakeHud(P)
@@ -1587,12 +1588,17 @@ monster_lab_game := class(creative_device):
     ToggleMusic(P:player):void =
         if (MusicOff[P]?):
             if (set MusicOff[P] = false) {}
-            MusicPlayer.Unregister(P)
             MusicPlayer.Play(P)
         else:
             if (set MusicOff[P] = true) {}
-            MusicPlayer.Register(P)
             MusicPlayer.Stop(P)
+    # Play / Stop for one player only work on a device set to "Instigator Only" (Epic's notes in the digest), so ML2_AudioMusic is,
+    # with its own auto-play off: it was silent in playtest 5.
+    StartMusic(P:player)<suspends>:void =
+        Sleep(2.0)   # the game has just loaded for this player
+        if (P.IsActive[], not MusicOff[P]?):
+            MusicPlayer.Play(P)
+            Print("ML music: started for a player")
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
@@ -2324,7 +2330,7 @@ monster_lab_game := class(creative_device):
         Now := GetSimulationElapsedTime()
         set W.RefreshText = MakeMsg(if (WaveQueue.Length > 0) then "{WaveQueue.Length} wave(s) queued" else "")
         set W.ActiveText = MakeMsg(if (WaveMut >= 0, Now < WaveEnds) then "Active: {MutName(WaveMut)} wave {MinSec(WaveEnds - Now)}" else "No wave running")
-        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "For everyone here. Chances are per belt monster, plus {WaveGiftCount} Legendary monsters of the wave's kind for sure")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "{WaveGiftCount} Legendaries guaranteed. For everyone. Chances are per belt monster")
 
     WaveLoop(P:player, W:WBP_WaveShop)<suspends>:void =
         var Open:logic = true
