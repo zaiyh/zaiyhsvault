@@ -25,5 +25,5 @@ if PART == 'wire':
     OBJ = 'EditorToolset.ObjectToolset.'; ref = lambda n: {'refPath': A[n].get_path_name()}
     dev = [a for a in A.values() if 'VerseDevice_C' in a.get_path_name() and 'monster_lab' in str(a.get_editor_property('Script'))][0]; sp = J(await call_tool(OBJ + 'GetProperties', instance={'refPath': dev.get_path_name()}, properties=['Script']))['Script']['refPath']
     async def setp(v): await call_tool(OBJ + 'SetProperties', instance={'refPath': sp}, values=json.dumps(v), bOverrideUnchangedValues=True)
-    new = {'TitleTags': [ref(f'ML2_Title{t}{i}') for t, n, _ in TITLES for i in range(n)], 'BeltJars': [ref(f'ML2_BeltJar{i}') for i in range(13)], 'BeltButtons': [ref(f'ML2_BeltBtn{i}') for i in range(13)], 'BeltTags': [ref(f'ML2_TagB{i}') for i in range(13)]}
+    new = {'TitleTags': [ref(f'ML2_Title{t}{i}') for t, n, _ in TITLES for i in range(n)], 'BeltJars': [ref(f'ML2_BeltJar{i}') for i in range(21)], 'BeltButtons': [ref(f'ML2_BeltBtn{i}') for i in range(21)], 'BeltTags': [ref(f'ML2_TagB{i}') for i in range(13)]}
     await setp({k: [] for k in new}); await setp(new); got = J(await call_tool(OBJ + 'GetProperties', instance={'refPath': sp}, properties=list(new))); P({k: (len(v), all('ML2' in str(x) or 'refPath' in str(x) for x in v)) for k, v in got.items()})

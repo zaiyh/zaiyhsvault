@@ -36,7 +36,7 @@ def rivets(period, inset, r):
 def save(name, albedo, height, strength):
     a = np.clip(albedo, 0, 1); Image.fromarray((a * 255).astype(np.uint8)).convert('RGB').save(f'{OUT}/T_{name}.png')
     gx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength
-    gy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength      # +row = down = DirectX green
+    gy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength      # green points up (OpenGL): import with flip_green_channel on
     n = np.dstack([-gx, gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
     Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8)).save(f'{OUT}/T_{name}_N.png')
     print('TEX', name, round(float(a.mean()), 3), round(float(a.min()), 3), round(float(a.max()), 3))

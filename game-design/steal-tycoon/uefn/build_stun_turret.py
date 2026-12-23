@@ -21,7 +21,7 @@ def mi(name, parent, src=None):
     return m
 if PART == 'assets':
     c = imp('blender/out/stun_turret/StunTurret.png', 'T_StunTurret_C'); n = imp('blender/out/stun_turret/StunTurret_normal.png', 'T_StunTurret_N')
-    n.set_editor_property('compression_settings', X.TextureCompressionSettings.TC_NORMALMAP); n.set_editor_property('srgb', False); n.set_editor_property('max_texture_size', 1024)
+    n.set_editor_property('compression_settings', X.TextureCompressionSettings.TC_NORMALMAP); n.set_editor_property('srgb', False); n.set_editor_property('flip_green_channel', True); n.set_editor_property('max_texture_size', 1024)
     paint = mi('MI_StunTurret', R + '/Materials/M_MonsterTex')
     ML.set_material_instance_texture_parameter_value(paint, 'Color', c); ML.set_material_instance_texture_parameter_value(paint, 'Normal', n); ML.set_material_instance_scalar_parameter_value(paint, 'Roughness', 0.42); ML.update_material_instance(paint)
     glow = mi('MI_StunTurret_Glow', None, R + '/Map/MI_Lab_Glow')

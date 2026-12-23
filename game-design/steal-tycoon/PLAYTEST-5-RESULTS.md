@@ -28,7 +28,7 @@ UEFN's Memory Calculation before publishing.
 | 11 | 2:40, 10:20 | Nothing inside the labs: no benches, tanks, trees, planters. "It should just be the monsters." | Labs emptied; two pads, plinths and monsters only. Each lab look keeps 4 corner pieces |
 | 12 | 3:04, 3:16 | Mutation Waves: best-looking machine, still low resolution. Same for the Fusion Machine. | Same fix as 8 |
 | 13 | 3:24 | Fusion: "I don't see how I can feed it anything." (Seen: the odds text runs out of its box.) | Opens on the best tier you can fuse, shows how many you have; free fusions take Rare and up; text shortened |
-| 14 | 3:53 | "The luck machine needs to come out a bit more; I should move everything back there." | ASKED: refs/playtest5_question_luck_machine.jpg (A star machine or B big machine) |
+| 14 | 3:53 | "The luck machine needs to come out a bit more; I should move everything back there." | He explained: "I meant it needs to drop more." Star machine: a monster every 5 s (was 10). The belt had 13 spots and was full, now 21 |
 | 15 | 4:27 | Lucky Spin opened while he was on the belt; the wheel is "super undetailed". | Not a bug: the video shows the wheel's button prompt just before it opens. Wheel sharpened |
 | 16 | 5:04 | Boss textures: "an eyesore, something like this would make someone leave." | Same fix as 10 |
 | 17 | 6:02 | Boss should sometimes drop a spiral monster, around Rare to Mythic, not Legendary; a chance, not a guarantee. Likes the mini universes. | 35% chance per fighter: Rare 60, Epic 25, Mythic 15, never Legendary |
@@ -60,3 +60,11 @@ titles, Lockergeist ("that's a good looking monster"), the Blood Lab trees, the 
 7. Labs: only monsters, all facing the middle, a price on each belt monster, none stuck inside another.
 8. Upstairs: no bars while open, collect pad inside the door.
 9. Buy or test a paid wave: 2 Legendaries of its kind.
+10. Star machine: a monster about every 5 seconds, and the normal belt still full? Too many Legendaries is one number (StarEvery).
+
+## Extra fixes, 2026-12-23 evening ("And fix more")
+- Belt slime: the pattern broke at every joint, now it runs through (uefn/belt_seam_bumps.py).
+- Bump maps of the slime, wall panels, floor, metal and stun turret were lit upside down (dents looked like bumps). Fixed.
+- A wave bought while an event's wave was running lost its show: it now waits its turn.
+- The "is on the belt" alert: at most one per 45 s for Legendaries, always for Mythic and up and for a paid wave's Legendaries.
+- Limit to know: in a full 8-player server the belt has only 11 spots (Fortnite allows 100 spawned props per device), so more star monsters means fewer normal ones there.
