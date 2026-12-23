@@ -640,7 +640,7 @@ end
 local function move(i, cf) if i:IsA("Model") then i:PivotTo(cf) else i.CFrame = cf end end
 
 ---------------------------------------------------------------- props (ShotProps2). Bump S2_V when they change.
-local S2_V = 3
+local S2_V = 4
 local DEV_S = 0.65
 local function relStore(model)
   local pv = model:GetPivot()
@@ -658,7 +658,7 @@ local function ensureProps()
   local f = Instance.new("Frame"); f.Name = "Circle"; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(0.92, 0.92); f.BackgroundTransparency = 1; f.Parent = bb
   local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
   local st = Instance.new("UIStroke"); st.Name = "Stroke"; st.Color = Color3.fromRGB(236, 244, 255); st.Thickness = 3; st.Parent = f
-  local sp = Instance.new("BillboardGui"); sp.Name = "Spikes"; sp.Size = UDim2.fromScale(3, 3); sp.LightInfluence = 0; sp.Brightness = 3; sp.Parent = host
+  local sp = Instance.new("BillboardGui"); sp.Name = "Spikes"; sp.Size = UDim2.fromScale(1.5, 1.5); sp.LightInfluence = 0; sp.Brightness = 3; sp.Parent = host
   local im = Instance.new("ImageLabel"); im.Size = UDim2.fromScale(1, 1); im.BackgroundTransparency = 1; im.Image = "rbxasset://textures/particles/sparkles_main.dds"; im.ImageColor3 = Color3.fromRGB(255, 255, 255); im.Parent = sp
   -- loose sheets: the paper girl's eight, and two that Eli's run carries up to Room 12
   for k = 1, 10 do
@@ -850,7 +850,7 @@ shot(1, "s4 the bin", function(t, u, d, T)
     local sw = math.sin((t - 1.1) * 9) * 0.5 * math.exp(-(t - 1.1) * 2.2)           -- 1.42 'button': it swings out under the cables
     devAt(CFrame.new(hand.Position) * CFrame.Angles(0, rad(-60), sw) * CFrame.new(0, -1.5, 0) * CFrame.Angles(0, rad(40), 0))
     local glint = math.exp(-((t - 1.46) / 0.07) ^ 2)                               -- and flashes in the sun
-    pressFX(P.Device:GetPivot().Position, 0.8 * glint, 0, glint > 0.6)
+    pressFX(P.Device:GetPivot().Position, 0.25 * glint, 0, false)
   end)
   local p0 = W(-3.9, 3.6, -26.5); local l0 = W(0.7, 3.9, -42)
   local p1 = p0 + (l0 - p0) * 0.05
@@ -907,8 +907,8 @@ shot(3, "s6 the rings", function(t, u, d, T)
   local dir = (V(4.6, 0, -33) - V(EL.X, 0, EL.Z)).Unit; local right = V(-dir.Z, 0, dir.X)
   local aim = head + V(0, -0.9, 0) + dir * 0.9
   local p0 = aim + (dir * math.cos(rad(15)) + right * math.sin(rad(15))) * 8.6 + V(0, -0.1, 0)
-  local p1 = p0 + (aim - p0) * 0.09
-  return shotCam(p0, p1, aim, aim, u, T, 0.3), 36
+  local p1 = p0 + (aim - p0) * 0.16
+  return shotCam(p0, p1, aim, aim + V(0, 0.25, 0), u, T, 0.6), 36
 end)
 
 ---------------------------------------------------------------- the bell and the door (s7-s11)
@@ -955,12 +955,12 @@ shot(6, "s9 first press", function(t, u, d, T)
   put(e, O.X - 6.2, 3, 35.2, O.X + 4, 36.2); clip(e, "breathing_idle", T)
   local go = ease((t - 0.10) / 0.17)                                    -- 0.10 'pressed': the hand goes, 0.27 contact
   local sq = ease((t - 0.25) / 0.04)
-  local flinch = ease((t - 0.42) / 0.12)                                -- 0.45 'button': lit from below, he flinches back
+  local flinch = ease((t - 0.42) / 0.2)                                -- 0.45 'button': lit from below, he flinches back
   pose(e, { BF = 6 - 14 * flinch, HU = -16 + 22 * flinch, LA = { 66, -14 }, RA = { lerp(134, 84, go) + 30 * flinch, lerp(30, -58, go) + 40 * flinch } })
   face(e, "Eli", t >= 0.3 and "shocked2" or "worried2")
   after(function()
     local cf = devIn(e["Left Arm"], s, sq, 120 * ease((t - 0.3) / 0.12), 0, TILT9)
-    local a = t < 0.27 and 0 or math.exp(-(t - 0.3) * 4.5) * clamp((0.8 - t) / 0.1)
+    local a = 0.26 * ease((t - 0.24) / 0.22) * math.exp(-math.max(0, t - 0.4) * 4.5) * clamp((0.8 - t) / 0.1)   -- eased in: a one-frame jump of the light popped (89)
     pressFX((cf * CFrame.new(0, 1.2 * DEV_S, -0.3)).Position, a, clamp((t - 0.3) / 0.5), t >= 0.265 and t < 0.3)
   end)
   local chest = W(-6.2, 3.5, 35.2); local dir = V(10.5, 0, 1).Unit; local right = V(-dir.Z, 0, dir.X)
@@ -996,16 +996,16 @@ end)
 -- Mr. Harlan's hand on it, time catches, he pushes it shut again and Eli is already under his arm
 shot(8, "s11 inside", function(t, u, d, T)
   world(T); cablesHome(); bells(-1)
-  local open = ease((t - 0.6) / 0.32) * (1 - ease((t - 1.14) / 0.34))    -- 0.6 'opened' ... 0.95 'again' time catches ... shut by 1.46
+  local open = ease((t - 0.48) / 0.46) * (1 - ease((t - 1.2) / 0.3))    -- 0.6 'opened' ... 0.95 'again' time catches ... shut by 1.46
   local latch = t > 0.35 and t < 0.5 and 2 or 0
   local a = 80 * open; door(a, latch * math.sin(t * 80)); local h = harlan(a, T)
   local e = actor("Eli"); local s = e:GetScale()
-  local thru = ease((t - 0.9) / 0.5)                                  -- 1.0-1.3 drops his shoulder and slips under the arm
-  local upk = ease((t - 1.36) / 0.14)                                     -- 1.3-1.52 stands up inside, grinning
-  local x = lerp(-6.35, -14.5, thru); local z = lerp(35.3, 38.6, thru * thru)
+  local thru = ease((t - 0.84) / 0.66)                                  -- 1.0-1.3 drops his shoulder and slips under the arm
+  local upk = ease((t - 1.2) / 0.32)                                     -- 1.3-1.52 stands up inside, grinning
+  local x = lerp(-6.35, -15.8, thru); local z = lerp(35.3, 39.8, thru ^ 1.5)
   put(e, O.X + x, 3, z, O.X + x - 8, z + 3.2 * thru * thru + 6 * upk); clip(e, thru > 0 and thru < 1 and "run_in_place" or "breathing_idle", T * 1.5)
-  local low = math.sin(clamp((t - 0.9) / 0.5) * math.pi)
-  pose(e, { BF = 6 + 30 * low, HU = 6 + 10 * low, RA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 2 }, LA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 4 } })
+  local low = math.sin(clamp((t - 0.84) / 0.68) * math.pi)
+  pose(e, { BF = 6 + 20 * low, HU = 6 + 8 * low, RA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 2 }, LA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 4 } })
   face(e, "Eli", upk > 0.3 and "" or "shocked2")
   after(function() if t > 0.5 then devIn(e["Left Arm"], s, 0, 120, 0) end end)
   -- the class: Owen and four pupils at their desks; one un-points, one un-sits
@@ -1013,7 +1013,7 @@ shot(8, "s11 inside", function(t, u, d, T)
   local o = seat("Owen", "Seat3_2", T); local q = seat("P10", "Seat1_4", T + 1); pose(q, { RA = { 90 * (1 - ease((t - 0.3) / 0.4)), -50 }, HT = -60 })
   seat("P6", "Seat2_4", T + 2); seat("P7", "Seat2_3", T + 3); seat("P8", "Seat1_3", T + 0.5)
   local aim0, aim1 = W(-8.9, 4.2, 35.3), W(-12.0, 4.0, 36.6)
-  local p0 = W(-18.2, 5.3, 43.6); local p1 = p0 + V(1.0, 0, -1.2)
+  local p0 = W(-21.6, 5.9, 46.9); local p1 = p0 + V(0.7, 0, -0.8)
   return shotCam(p0, p1, aim0, aim1, u, T), 38
 end)
 
