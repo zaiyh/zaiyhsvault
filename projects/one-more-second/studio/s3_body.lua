@@ -68,9 +68,9 @@ end
 -- people passing along the lockers behind Eli (kind: "pumpkin" two girls carrying it, dir = +1 north, -1 south)
 local function pumpkin(t, dir, z0)
   local z = z0 + dir * 3.2 * t
-  local a = actor("P4"); put(a, O.X - 3.5, 3, z - 1.3, O.X - 3.5, z + dir * 60); gait(a, "walk", t, { rate = 0.9, RA = { 62, -8 }, LA = { 62, 8 } })
-  local b = actor("P6"); put(b, O.X - 3.5, 3, z + 1.3, O.X - 3.5, z + dir * 60); gait(b, "walk", t, { rate = 0.9, ph = 0.5, RA = { 62, -8 }, LA = { 62, 8 } })
-  local pk = P3.Pumpkin; used[pk] = true; pk:PivotTo(CFrame.new(W(-3.5, 3.5 + 0.06 * math.sin(t * 11), z)))
+  local a = actor("P4"); put(a, O.X - 4.5, 3, z - 1.8, O.X - 4.5, z + dir * 60); gait(a, "walk", t, { rate = 0.9, k = 0.7, RA = { 62, -8 }, LA = { 62, 8 } })
+  local b = actor("P6"); put(b, O.X - 4.5, 3, z + 1.8, O.X - 4.5, z + dir * 60); gait(b, "walk", t, { rate = 0.9, k = 0.7, ph = 0.5, RA = { 62, -8 }, LA = { 62, 8 } })
+  local pk = P3.Pumpkin; used[pk] = true; pk:PivotTo(CFrame.new(W(-4.5, 3.5 + 0.06 * math.sin(t * 11), z)))
   pk.Stem.CFrame = pk.Body.CFrame * CFrame.new(0, 1.3, 0)
 end
 local function shoeBoy(t)   -- on the bench's south end, tying a shoe
@@ -131,7 +131,7 @@ local function handR(e, s) return (e["Right Arm"].CFrame * CFrame.new(0, -1.0 * 
 local function handL(e, s) return (e["Left Arm"].CFrame * CFrame.new(0, -1.0 * s, 0)) end
 -- MATCH-A: the one lens of s12 and s17 (camera, light, furniture identical; only the paint differs)
 local MA_P, MA_L = V(1.5, 3.8, -9.0), V(-5.6, 4.2, 6.5)   -- diagonal from south of the bench: the locker wall fills the frame behind Eli, the bench end is the foreground
-local function matchA(u, T) local p0, l = W(MA_P.X, MA_P.Y, MA_P.Z), W(MA_L.X, MA_L.Y, MA_L.Z); return shotCam(p0, p0 + (l - p0) * 0.03, l, l, u, T, 0.5), 40 end
+local function matchA(u, T) local p0, l = W(MA_P.X, MA_P.Y, MA_P.Z), W(MA_L.X, MA_L.Y, MA_L.Z); return shotCam(p0, p0 + (l - p0) * 0.10, l, l, u, T, 0.8), 40 end
 local function talk(r, who, emo, T, a, b)   -- mouth open on the syllables of a quote (a..b in video time)
   local n = (T >= a and T < b) and (math.floor((T - a) / 0.09) % 4) or -1
   if who == "Owen" then face(r, who, n < 0 and "" or ("worried_talk_" .. ({ 0, 1, 2, 1 })[n + 1]))
@@ -140,7 +140,7 @@ end
 
 -- s12 "After that, I kept" WIDE MATCH-A, held: he shuts 114 with his hip, flips the device, opens his blazer
 shot(1, "s12 blue", "corridor", function(t, u, d, T)
-  world(T); paint("blue"); bench(0); owen(T, 1, 0); pumpkin(t, -1, 14.5)
+  world(T); paint("blue"); bench(0); owen(T, 1, 0); pumpkin(t, -1, 17.5)
   local e = actor("Eli"); local s = e:GetScale()
   local bump = math.sin(clamp(t / 0.25) * math.pi)                      -- 0.0 hip-bumps the door shut
   local turn = ease((t - 0.74) / 0.24)                                  -- 0.84 'kept': turns to us
@@ -199,7 +199,7 @@ shot(3, "s14 spill", "room12", function(t, u, d, T)
   juice(math.min(1, tip + rock), spill, clamp((t - 1.2) / 0.38), clamp((t - 1.15) / 0.43), nil, clamp((t - 0.67) / 0.3))
   local h = stand("Harlan", -27.5, 44.6, -27.5, 60, "breathing_idle", T); pose(h, { RA = { 118 + 8 * math.sin(T * 7), 8 } })   -- writes 7 x 8 on the board
   local aim = W(JX - 0.2, 3.75, JZ - 1.2)
-  local p0 = W(-35.2, 4.9, 33.4); local p1 = p0 + (aim - p0) * 0.05
+  local p0 = W(-35.2, 4.9, 33.4); local p1 = p0 + (aim - p0) * 0.12
   return shotCam(p0, p1, aim, aim, u, T), 40
 end)
 
@@ -239,9 +239,9 @@ shot(5, "s16 leans", "corridor", function(t, u, d, T)
   local drop = ease(t / 0.1)                                            -- 0.0 drops his shoulders on the door, metal booms
   local heel = ease((t - 0.1) / 0.1)                                    -- 0.14 'locker': hooks a heel on it
   local palm = ease((t - 0.3) / 0.1)                                    -- 0.38 'behind': his palm touches the paint, he glances at it
-  local off = ease((t - 0.66) / 0.24)                                   -- 0.7 'me': pushes off
-  local x = lerp(-5.15, -5.42, drop) + 1.5 * off; local z = 5.95 + 1.7 * off
-  put(e, O.X + x, 3, z, O.X + x + lerp(8, -5, off), z - 1.0 - 6 * off); clip(e, "breathing_idle", T)
+  local off = ease((t - 0.58) / 0.36)                                   -- 0.7 'me': pushes off
+  local x = lerp(-5.15, -5.42, drop) + 0.9 * off; local z = 5.95 + 0.8 * off
+  put(e, O.X + x, 3, z, O.X + x + lerp(8, 4, off), z - 1.0 - 4 * off); clip(e, "breathing_idle", T)
   pose(e, { BF = -6 * drop * (1 - off), HU = 8 * drop - 10 * palm, HT = 50 * palm * (1 - off),
     RL = 0, LL = 32 * heel * (1 - off), RA = { -14 * palm, 30 * palm }, LA = { 10, 8 } })
   face(e, "Eli", (t < 0.34 and "smile") or (t < 0.7 and "") or "worry")
@@ -252,7 +252,7 @@ end)
 
 -- s17 "was green." WIDE MATCH-A, held: every door down the corridor is green; he backs into the bench
 shot(6, "s17 green", "corridor", function(t, u, d, T)
-  world(T); paint("green"); owen(T, 1, 0); pumpkin(t, 1, 15.5); locker114(0)
+  world(T); paint("green"); owen(T, 1, 0); pumpkin(t, 1, 13.0); locker114(0)
   local e = actor("Eli"); local s = e:GetScale()
   local st1 = ease(t / 0.16); local st2 = ease((t - 0.16) / 0.14)       -- 0.0 cut on his step back; 0.18 second step, he bumps the bench
   local x = lerp(-4.4, -2.55, (st1 + st2) / 2)
@@ -274,14 +274,14 @@ shot(7, "s18 asks", "corridor", function(t, u, d, T)
   local rub = (t > 0.55 and t < 0.85) and math.sin((t - 0.55) * 30) or 0   -- 0.55 'these': rubs the paint
   local look = ease((t - 0.8) / 0.12)                                   -- 0.85 looks at his palm: clean
   local show = ease((t - 1.05) / 0.2)                                   -- 1.09-1.55 turns the clean palm to Owen and waits
-  local fx, fz = lerp(-20, 14, show), lerp(6.2, 4.6, show)
-  put(e, O.X - 4.75, 3, 6.9, O.X - 4.75 + fx, 6.9 + (fz - 6.9) * 3); clip(e, "breathing_idle", T)
-  pose(e, { BF = 4, HU = lerp(0, -22, look) * (1 - show), HT = lerp(-70, 0, ease((t - 0.2) / 0.2)) * (1 - show),
-    RA = { lerp(lerp(20, 86 - 8 * knock + 4 * rub, reach), 64, look) + 10 * show, lerp(6, 4 * rub, reach) - 20 * look * (1 - show) }, LA = { 12, 8 } })
+  local fx, fz = lerp(9, 14, show), lerp(10.5, 6.3, show)
+  put(e, O.X - 4.75, 3, 6.9, O.X - 4.75 + fx, fz); clip(e, "breathing_idle", T)
+  pose(e, { BF = 4, HU = lerp(0, -22, look) * (1 - show), HT = 0,
+    RA = { lerp(lerp(20, 84 - 10 * knock + 5 * rub, reach), 64, look) + 10 * show, lerp(6, 46 + 5 * rub, reach) * (1 - look) - 20 * look * (1 - show) }, LA = { 12, 8 } })
   talk(e, "Eli", "worry", T, 22.42, 23.3)
   local g = actor("P5"); put(g, O.X - 4.9, 3, 12.4, O.X - 20, 12.4); clip(g, "breathing_idle", T); pose(g, { RA = { 80, 0 }, HU = 4 })   -- opens a green locker as if normal
   local aim = W(-4.75, 4.0 * s, 6.75)
-  local p0 = W(3.2, 5.2, 7.0); local p1 = p0 + (aim - p0) * 0.09
+  local p0 = W(3.2, 5.2, 7.0); local p1 = p0 + (aim - p0) * 0.16
   return shotCam(p0, p1, aim, aim, u, T, 0.6), 38
 end)
 
@@ -297,7 +297,7 @@ shot(8, "s19 owen", "corridor", function(t, u, d, T)
   put(e, O.X - 4.3, 3, 5.4, O.X + 2, 5.0); clip(e, "breathing_idle", T); pose(e, { RA = { 66, 10 }, LA = { 12, 8 }, HT = 0 })   -- palm still out, frame edge
   local b = actor("P8"); local z = 2.6 - 3.4 * t; put(b, O.X - 0.2, 3, z, O.X - 0.2, -60); gait(b, "walk", t)                 -- the shoe boy leaves
   local aim = W(OW.X - 0.4, 4.25, OW.Z)
-  local p0 = W(-5.6, 4.1, 0.6); local p1 = p0 + (aim - p0) * 0.03
+  local p0 = W(-5.6, 4.1, 0.6); local p1 = p0 + (aim - p0) * 0.10
   return shotCam(p0, p1, aim, aim, u, T, 0.5), 38
 end)
 
@@ -335,9 +335,9 @@ shot(10, "s21 tag", "corridor", function(t, u, d, T)
     if slap < 1 then keyAt(handR(e, s) * CFrame.Angles(spin, 0, rad(90)))
     else keyAt(CFrame.new(W(-6.12, 5.0, 6.75)) * CFrame.Angles(0, rad(90), 0)) end
   end)
-  for i, who in { "P1", "P3" } do local r = actor(who); local z = 15 - 4 * t - i * 1.6; put(r, O.X + 1.6 + i * 1.5, 3, z, O.X + 1.6 + i * 1.5, -60); gait(r, "walk", t, { ph = i * 0.3 }) end   -- two kids walk by laughing
+  for i, who in { "P1", "P3" } do local r = actor(who); local z = 21 - 4 * t - i * 2.4; put(r, O.X - 4.9 + i * 1.3, 3, z, O.X - 4.9 + i * 1.3, -60); gait(r, "walk", t, { ph = i * 0.3 }) end   -- two kids walk by laughing
   local aim = W(-5.75, 4.55, 6.5)
-  local p0 = W(-3.3, 4.3, 1.6); local p1 = p0 + (aim - p0) * 0.18
+  local p0 = W(-3.3, 4.3, 1.6); local p1 = p0 + (aim - p0) * 0.26
   return shotCam(p0, p1, aim, aim, u, T, 0.6), 36
 end)
 
@@ -360,8 +360,9 @@ shot(11, "s22 initials", "corridor", function(t, u, d, T)
     elseif palm <= 0 and jerk <= 0 then keyAt(handR(e, s) * CFrame.Angles(0, 0, rad(90))) end
   end)
   local g = actor("P5"); put(g, O.X - 4.9, 3, 12.6, O.X - 20, 12.6); clip(g, "breathing_idle", T); pose(g, { RA = { 110 + 10 * math.sin(t * 4), 0 }, LA = { 100, 0 } })   -- hangs a coat in a green locker
+  for i, who in { "P1", "P3" } do local r = actor(who); local z = 14 + 3.6 * t + i * 2.4; put(r, O.X - 4.9 + i * 1.3, 3, z, O.X - 4.9 + i * 1.3, 60); gait(r, "walk", t, { ph = i * 0.3 }) end   -- the two kids, walking on
   local aim = W(-5.85, 4.3, 6.6)
-  local p0 = W(-4.3, 4.35, 2.4); local p1 = p0 + (aim - p0) * 0.09
+  local p0 = W(-4.3, 4.35, 2.4); local p1 = p0 + (aim - p0) * 0.18
   return shotCam(p0, p1, aim, aim, u, T, 0.5), 36
 end)
 

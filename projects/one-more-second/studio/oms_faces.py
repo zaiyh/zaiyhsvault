@@ -89,7 +89,7 @@ def eli(emo):
     elif emo == "worry":
         for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 166, 112, 36, look=(0, 4), side=sd)
         line(d, [(98, 262), (190, 244), (288, 216)], 15); line(d, [(412, 216), (510, 244), (602, 262)], 15)   # inner ends up
-        line(d, arc(322, 524, 378, 524, -9), 7)
+        line(d, arc(320, 530, 380, 530, 11), 8)   # a frown (bend > 0 bows upward); the first one bowed down and read as a smile
         d.ellipse(S(604, 300, 626, 334), fill=(150, 205, 240)); d.polygon(S(604, 312, 615, 284, 626, 312), fill=(150, 205, 240))
     elif emo == "grin":
         line(d, arc(84, 252, 286, 240, 22), 15); line(d, arc(414, 240, 616, 252, 22), 15)
@@ -125,6 +125,11 @@ def mia(emo):
         d.pieslice(S(326, 506, 374, 556), 180, 360, fill=(240, 138, 140))
         d.rectangle(S(328, 470, 372, 481), fill=(250, 250, 250))
         d.ellipse(S(96, 300, 116, 332), fill=(150, 205, 240)); d.polygon(S(96, 312, 106, 286, 116, 312), fill=(150, 205, 240))
+    if emo == "talk":   # her own eyes, the mouth open on a syllable (s31 "You can let go now", s36 "That boy saved me")
+        d.rectangle(S(286, 462, 414, 524), fill=skin)
+        d.ellipse(S(316, 468, 384, 522), fill=(92, 22, 30)); d.ellipse(S(322, 474, 378, 516), fill=(150, 44, 56))
+        d.pieslice(S(330, 494, 370, 530), 180, 360, fill=(240, 138, 140))
+        d.rectangle(S(330, 474, 370, 483), fill=(250, 250, 250))
     return down(big)
 
 
@@ -132,7 +137,7 @@ if __name__ == "__main__":
     made = []
     for e in ("alarm", "awe", "strain", "worry", "grin", "smile", "worry_talk"):
         im = eli(e); im.save(os.path.join(D, f"Eli_{e}.png")); made.append(im)
-    for e in ("scared",):
+    for e in ("scared", "talk"):
         im = mia(e); im.save(os.path.join(D, f"Mia_{e}.png")); made.append(im)
     made.append(Image.open(os.path.join(D, "Eli_src.png")).convert("RGB")); made.append(Image.open(os.path.join(D, "Mia_src.png")).convert("RGB"))
     T = 300; sh = Image.new("RGB", (T * 5, T * 3))
