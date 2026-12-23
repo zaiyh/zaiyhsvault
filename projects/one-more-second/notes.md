@@ -1,6 +1,25 @@
 # One More Second
 
-## Build state (2026-12-22, night) - read this first when resuming
+## V1 (s1-s3) built (2026-12-23, morning) - read this first when resuming
+
+zaiyh is away (his words 2026-12-23: "won't be able to respond to anything. Just keep going for the next like 8 hours"). He has NOT seen V1; `v1_yes` is empty and only his words fill it.
+
+**Files.** `studio/v1_body.lua` is the shot code (30 fps, 113 frames, cuts at frames 0 / 59 / 87). `studio/build_v1.py` joins it with the helpers above the "sets" line of `OMSGateStills.lua`, `library/camera/OSCam.lua` and `library/actions/R6Actions.lua` into `studio/V1Shots.lua`. `studio/v1_test.ps1 "<frames>"` records raw test stills and a sheet; `studio/v1_run.ps1 <name> [raw]` does the whole pass (build, overlap_check, tech_check, record 0-112, video_check, look_check, strip); `studio/v1_clip.py <frames> <label>` cuts the clip and the Old Souls side-by-side (refs 047, 014, 056). Frames go under `out/one-more-second/` so the checks log to this video. tech_check takes the video as a third argument: `run_luau.py scripts/roblox/tech_check.luau 600 projects/one-more-second` (without it the result is written to whichever gates.json was touched last, which on this PC is shield-summon).
+
+**Staging, and where it differs from the plan row (tell zaiyh):**
+- s1 (full, lens on the far side of the road looking at the houses, push 12%): Mia runs off the curb after the ball, swings down the lane after it so her BACK is to the car, the lamps hit her, she looks back over her left shoulder with her right arm up (the arm on the lens side stays low so her face shows). The car's nose slides in at frame right. Eli runs the pavement and leaves the curb behind her. Plan said "arms up": only the far arm is up, because the near one covered her face.
+- s2 (close, 3/4 from his right, lens 1.9 above his head): Eli hangs in the air, shocked2 then worried2 on "second". The kerb-side headlamp and its glow rise over his shoulder at frame right. The plan's glance at the lamp is dropped (turning his head left hid his face from this side). The car is placed for this lens (about 2 studs nearer the kerb than in s1): the stretched second is filmed from a new angle, so its position is a film cheat.
+- s3 (insert from high over Eli's left side, where the car is coming from): bag and orange loop at the top, his right hand reaches it (0.15-0.3 stud from the loop at full stretch), the bag swings 38 degrees away, his arm drops; at the bottom the left hand brings the device up and the plunger sinks, rings snap a third of a turn, a white light pulse grows from the device. The plan's side-on waist insert could not show loop, hand and device together: Eli's leaning body covered the bag from every low angle tried (six stagings, stills in `out/one-more-second/v1_test*`).
+- The fade to full white on the cut is done in the edit (`v1_clip.py`, last 0.14 s): a flat white frame trips the recorder's "window covering Studio" guard.
+- Bag and device are scaled for the kids in these shots (bag 0.7, device 0.65 of the kit models, which are built big for their close-ups).
+- Car: headlamps are Neon discs with a SpotLight (42 degrees, range 60) and a soft glow billboard each; wheels turn until the brakes lock at 0.9 s, brake lamps go red, the nose dips 2.8 degrees; the Driver (scale 0.8) leans on the wheel. Mia has no emotion faces yet (her drawn face only).
+- Trap found: a BillboardGui taller than the picture is not drawn at all (the glow vanished in the close-up until it was made smaller).
+
+**Checks on the raw recording (2026-12-23):** overlap_check PASS (0 LENS lines), tech_check PASS, video_check PASS (0 frozen, 0 pops, motion 162% of Old Souls, median shot 0.93 s), shot_mix --part PASS (s1 full 0.65, s2 close 1.95, s3 waist 1.38; none closer than paper). The first run had 3 pops in s3 (landing pose swap, a 20-degree body twist in 0.08 s, the light pulse): fixed by landing before the cut and easing them longer.
+
+**Look gate, in progress.** First measure of the street (6 cast stills, 160-try search was an hour a set, so 24-40 tries now): too dark (median 0.14, target 0.25-0.48), cold (warmth 0.03, target 0.08-0.15), saturation 0.70 (target 0.49-0.62). Mood `mapledusk` changed twice: Exposure 0.5 -> 1.1 and Sat 0.30 -> 0.06 (9 of 14 targets then passed), then Brightness 1.0 -> 1.7, warmer Ambient / OutdoorAmbient / Tint and Exposure 1.2. Corridor's first search: 10 of 14 (needs a brighter median, fewer crushed blacks, softer). `studio/gate_set.ps1 <set> raw|search|graded [tries] [--day]` runs each step; `studio/tune_all.ps1` searches all six.
+
+## Build state (2026-12-22, night)
 
 Everything below is BUILT in the Studio place (3newwwww) but nothing has passed a gate: no tune_check, look_check, overlap_check or Old Souls side-by-side has run (references not cloned: needs zaiyh's GitHub sign-in), and zaiyh has seen none of it.
 
