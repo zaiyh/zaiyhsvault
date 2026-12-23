@@ -232,11 +232,10 @@ shot(3, "s25 leave it", function(t, u, d, T)
   local LAv = { 8 + 52 * hitch, -20 * hitch }
   local e = actor("Eli")
   put(e, O.X + ep.X, 3, ep.Z, O.X + ep.X + 3, ep.Z - 10)
-  if step > 0.02 and step < 0.98 then gait(e, "walk", T, { k = 0.8, RA = RAv, LA = LAv }); pose(e, { HT = 70 * road, HU = lerp(-10, 2, road) }, true)
-  else clip(e, "breathing_idle", T); pose(e, { RA = RAv, LA = LAv, HT = 70 * road, HU = lerp(-10, 2, road) }) end
+  gait(e, "walk", T, { k = 0.8 * ease(seg(step, 0, 0.25)) * (1 - ease(seg(step, 0.75, 1))), RA = RAv, LA = LAv }); pose(e, { HT = 70 * road, HU = lerp(-4, 4, road) }, true)   -- one driver for the whole shot: switching from the idle clip to the walk popped
   face(e, "Eli", said(T, { { 32.20, 32.62 }, { 32.77, 33.25 } }) and "worry_talk" or "worry")
   local duck = ease(seg(t, 0.98, 1.24))
-  local m = actor("Mia"); local mf = dirLerp((EA - MQ).Unit, V(0.3, 0, -1), duck); local mp = MQ + V(0.7, 0, -1.9) * duck
+  local m = actor("Mia"); local mf = dirLerp((EA - MQ).Unit, V(0.3, 0, -1), duck); local mp = MQ + V(1.9, 0, -1.2) * duck
   put(m, O.X + mp.X, 3, mp.Z, O.X + mp.X + mf.X * 10, mp.Z + mf.Z * 10, { dy = 0.16 * math.abs(math.sin(T * 9)) * (1 - duck) - 0.55 * math.sin(duck * math.pi) })
   clip(m, "breathing_idle", T)
   pose(m, { RA = { 72, -12 }, LA = { 72, -12 }, HU = 14 * (1 - duck), BF = -26 * math.sin(duck * math.pi) })
@@ -244,7 +243,7 @@ shot(3, "s25 leave it", function(t, u, d, T)
   solve(e)
   solve(m)
   local l = e.Head.Position + V(0, -0.25, 0)
-  local p0 = ots(W(MQ.X, 0, MQ.Z) + V(0, m.Head.Position.Y, 0), W(EA.X, 0, EA.Z), 2.0, 1.75, 0.8)
+  local p0 = ots(W(MQ.X, 0, MQ.Z) + V(0, m.Head.Position.Y, 0), W(EA.X, 0, EA.Z), 2.0, 1.75, 0.05)
   return shotCam(p0, p0 + (l - p0) * 0.09, l, l, u, T, 0.5), 38
 end)
 
@@ -257,15 +256,17 @@ shot(4, "s26 already running", function(t, u, d, T)
   car(math.min(story(T), 0.9))
   local mp = runAt(u); local mt = (runAt(u + 0.02) - runAt(u - 0.02)).Unit
   local m = actor("Mia")
-  put(m, O.X + mp.X, 3, mp.Z, O.X + mp.X + mt.X * 10, mp.Z + mt.Z * 10)
+  local ya, yc = ground(O.X + RA0.X, RA0.Z, 3), ground(O.X + RC0.X, RC0.Z, 3)
+  put(m, O.X + mp.X, 3, mp.Z, O.X + mp.X + mt.X * 10, mp.Z + mt.Z * 10, { y = lerp(ya, yc, ease(seg(11.8 - mp.Z, 0, 4.0))) })   -- the raycast stepped at each kerb edge: pops
   gait(m, "run", T, { ph = 0.15 }); face(m, "Mia", ""); bag(m, rad(10) * math.sin(T * 16))
   ballAt(V(-6.1 + 0.5 * u, ROAD + 0.55, 4.0 - 0.3 * u), CFrame.Angles(-T * 2, 0, T))
   local seen = ease(seg(t, 0.56, 0.68)); local go = seg(t, 0.78, 1.26)
   local e = actor("Eli"); local ep = EB:Lerp(V(-11.3, 0, 12.9), go * go)
   local ef = dirLerp(V(0.25, 0, -1), V(0.91, 0, -0.42), ease(seg(t, 0.7, 0.9)))
   put(e, O.X + ep.X, 3, ep.Z, O.X + ep.X + ef.X * 10, ep.Z + ef.Z * 10)
-  if go > 0 then gait(e, "run", T, { ph = 0.05, lean = 4, k = 0.5 + 0.5 * go })
-  else clip(e, "breathing_idle", T); pose(e, { HT = lerp(70, -38, seen), LA = { 60, -20 }, RA = { 12 + 30 * seen, 8 }, BF = -8 * seen }) end
+  local rel = 1 - ease(seg(t, 0.68, 0.78))
+  if go > 0 then gait(e, "run", T, { ph = 0.05, lean = 4, k = ease(seg(go, 0, 0.5)) })
+  else gait(e, "walk", T, { k = 0, RA = { (12 + 30 * seen) * rel, 8 * rel }, LA = { 60 * rel, -20 * rel } }); pose(e, { HT = lerp(70, -38, seen) * rel, BF = -8 * seen * rel }, true) end
   face(e, "Eli", seen > 0.5 and "alarm" or "worry")
   local db = (RC0 - RA0).Unit; local side = V(-db.Z, 0, db.X)
   local o = (db * math.cos(rad(35)) + side * math.sin(rad(35))).Unit
@@ -302,8 +303,7 @@ shot(6, "s28 click", function(t, u, d, T)
   local sq = ease(seg(t, 0, 0.1)) * (1 - ease(seg(t, 0.2, 0.32))); local snap = ease(seg(t, 0.1, 0.2))
   local low = ease(seg(t, 0.45, 0.8)); local open = ease(seg(t, 0.98, 1.12))
   local RAv = { 10 + 52 * open, 26 * open }; local LAv = { lerp(46, 18, low), lerp(-20, -4, low) }
-  if back > 0.02 and back < 0.98 then gait(e, "walk", -t * 1.6, { k = 0.8, RA = RAv, LA = LAv }); pose(e, { HU = lerp(-22, 0, kb) }, true)
-  else clip(e, "breathing_idle", T); pose(e, { RA = RAv, LA = LAv, HU = t < 0.5 and -22 or 0, HT = -24 * open, BF = -6 * open }) end
+  gait(e, "walk", -t * 1.6, { k = 0.8 * ease(seg(back, 0, 0.25)) * (1 - ease(seg(back, 0.75, 1))), RA = RAv, LA = LAv }); pose(e, { HU = lerp(-22, 0, kb), HT = -24 * open }, true)
   face(e, "Eli", t < 0.3 and "alarm" or (t < 1.0 and "worry" or "strain"))
   device(e, sq, snap)
   after(function()
@@ -321,7 +321,7 @@ end)
 -- s29 "I caught her backpack" FULL from the road and above (side-on hid his face and the loop behind her), push 12%: she runs past his right shoulder, his hand is on the
 -- orange loop at 0.12 s, it snaps straight, her shoulders jerk back while her feet keep going, he leans against her
 -- weight and she swings in on the loop
-local function grabX(z) return -7.55 + 0.17 * (z - 9.5) end
+local function grabX(z) return -7.05 + 0.17 * (z - 9.5) end
 shot(7, "s29 caught", function(t, u, d, T)
   world(T); street(math.min(0.15 + t, 0.99))
   local arm = ease(seg(t, 0, 0.11)); local drag = ease(seg(t, 0.12, 0.27)); local haul = ease(seg(t, 0.5, 0.84))
@@ -332,11 +332,11 @@ shot(7, "s29 caught", function(t, u, d, T)
   pose(e, { RA = { lerp(lerp(18, 66, arm), 84, drag) - 16 * haul, lerp(8, 20, arm) - 24 * haul }, LA = { -18 + 30 * haul, 12 },
     BF = -14 * drag + 26 * haul, RL = 22 * drag - 30 * haul, LL = -20 * drag + 16 * haul, HU = -8, HT = -20 })
   face(e, "Eli", "strain")
-  local m = actor("Mia"); local zf = 10.95 - 11.5 * math.min(t, 0.14)
+  local m = actor("Mia"); local zf = 10.95 - 1.61 * (1 - (1 - clamp(t / 0.2)) ^ 2)
   local f = dirLerp(V(0.12, 0, -1), V(-0.55, 0, -0.84), swing)
   put(m, O.X + grabX(zf), 3, zf, O.X + grabX(zf) + f.X * 10, zf + f.Z * 10)
-  if t < 0.2 then gait(m, "run", T, { ph = 0.15 })
-  else clip(m, "breathing_idle", T); pose(m, { BF = 26 * jerk - 14 * swing, RL = 46 * jerk * (1 - swing), LL = 30 * jerk * (1 - swing),
+  if t < 0.24 then gait(m, "run", T, { ph = 0.15, k = 1 - ease(seg(t, 0.08, 0.24)), RA = { 30, 30 }, LA = { 30, 30 } })
+  else gait(m, "run", T, { k = 0 }); pose(m, { BF = 26 * jerk - 14 * swing, RL = 46 * jerk * (1 - swing), LL = 30 * jerk * (1 - swing),
     RA = { 30 + 70 * jerk - 40 * swing, 30 }, LA = { 30 + 60 * jerk - 30 * swing, 30 }, HU = 12 * jerk }) end
   face(m, "Mia", t > 0.27 and "scared" or "")
   local k = ease(seg(t, 0.07, 0.15)); local sw = rad(18) * jerk * (1 - swing)
@@ -374,7 +374,7 @@ shot(8, "s30 before the curb", function(t, u, d, T)
   return shotCam(p0, p0 + (p0 - l).Unit * 0.7, l, l, u, T, 0.7), 40
 end)
 
--- s31 "You can let go now," she said. MEDIUM over Eli's left shoulder, push 9%: she looks up at him over her shoulder,
+-- s31 "You can let go now," she said. MEDIUM from the road in front of her, Eli behind holding the loop, push 14% with a slide: she looks up at him over her shoulder,
 -- tugs her own strap twice, looks at his hand, back at his face, and takes a small polite step to the end of the loop
 local EZ = S1.Z + 2.15
 shot(9, "s31 let go", function(t, u, d, T)
@@ -387,8 +387,8 @@ shot(9, "s31 let go", function(t, u, d, T)
     V(-0.7, 0, -0.7).Unit)
   face(e, "Eli", "alarm"); face(m, "Mia", said(T, { { 39.63, 40.34 } }) and "talk" or "")
   local l = m.Head.Position + V(0, -0.1, 0)
-  local p0 = ots(e.Head.Position, l, 2.6, -2.7, 1.6)
-  return shotCam(p0, p0 + (l - p0) * 0.09, l, l, u, T, 0.5), 38
+  local p0 = l + V(-2.6, 0.35, -3.6); local p1 = p0 + (l - p0) * 0.14 + V(0.9, 0, 0)
+  return shotCam(p0, p1, l, l + V(0.25, 0.25, 0.4), u, T, 0.7), 38
 end)
 
 -- s32 "I'd forgotten I was still" INSERT held: his hand low in the frame, locked in the orange loop, the sleeve
@@ -402,7 +402,7 @@ shot(10, "s32 still", function(t, u, d, T)
     V(-0.7, 0, -0.7).Unit)
   face(e, "Eli", t < 0.74 and "alarm" or "worry"); face(m, "Mia", "")
   local h = handR(e); local l = (h + e.Head.Position) / 2 + V(0, -0.1, 0)
-  local p0 = h + V(2.0, -0.7, -2.0)
+  local p0 = h + V(2.7, -0.3, 0.5)
   return shotCam(p0, p0 + (l - p0) * 0.03, l, l, u, T, 0.4), 36
 end)
 

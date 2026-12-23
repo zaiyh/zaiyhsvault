@@ -99,6 +99,36 @@ def eli(emo):
     elif emo == "smile":
         line(d, arc(84, 256, 286, 246, 16), 15); line(d, arc(414, 246, 616, 256, 16), 15)
         line(d, arc(308, 510, 392, 510, -16), 8)
+    # ---- the house (s34-s52): he comes home glad, is not known, and goes numb
+    elif emo == "glad":         # open, awake eyes and a real smile (s37 "I'm okay, Mom": he expects the hug)
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 164, 112, 36, side=sd)
+        line(d, arc(100, 252, 284, 240, 18), 14); line(d, arc(416, 240, 600, 252, 18), 14)
+        line(d, arc(300, 508, 400, 508, -20), 9)
+    elif emo == "glad_talk":
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 164, 112, 36, side=sd)
+        line(d, arc(100, 252, 284, 240, 18), 14); line(d, arc(416, 240, 600, 252, 18), 14)
+        d.pieslice(S(300, 462, 400, 566), 0, 180, fill=INK); d.pieslice(S(308, 470, 392, 556), 0, 180, fill=(96, 30, 34))
+        d.pieslice(S(326, 524, 374, 572), 180, 360, fill=(214, 110, 110)); d.rectangle(S(312, 514, 388, 524), fill=(250, 250, 250))
+    elif emo == "flat":         # the smile is gone, nothing has replaced it yet (s38 edge, s39 start)
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 164, 110, 36, side=sd)
+        line(d, [(100, 250), (284, 246)], 14); line(d, [(416, 246), (600, 250)], 14)
+        line(d, [(318, 520), (382, 520)], 8)
+    elif emo in ("hurt", "tear"):   # brows up in the middle, mouth pulled down, lower lids wet; "tear" = one on the lid (s44)
+        for cx, sd in ((L, 1), (R, -1)):
+            eli_eye(d, cx, Y, 166, 112, 37, look=(0, 6), side=sd)
+            line(d, arc(cx - 60, Y + 56, cx + 60, Y + 56, -14), 7, (150, 205, 240))      # wet lower lid
+        line(d, [(100, 268), (192, 246), (290, 212)], 15); line(d, [(410, 212), (508, 246), (600, 268)], 15)
+        line(d, arc(322, 534, 378, 534, 13), 8)
+        if emo == "tear":
+            d.ellipse(S(250, 430, 274, 468), fill=(150, 205, 240)); d.polygon(S(250, 444, 262, 410, 274, 444), fill=(150, 205, 240))
+    elif emo == "numb":         # eyes open but heavy, level brows, a small straight mouth (s45-s47)
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y + 2, 164, 108, 35, look=(0, 8), lid=0.22, side=sd)
+        line(d, [(102, 262), (284, 250)], 14); line(d, [(416, 250), (598, 262)], 14)
+        line(d, [(324, 526), (376, 526)], 7)
+    elif emo == "dread":        # eyes wide with white all round, small pupils, mouth just open (s47-s51)
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 176, 138, 27, look=(0, 4), side=sd)
+        line(d, [(98, 250), (190, 226), (288, 204)], 15); line(d, [(412, 204), (510, 226), (602, 250)], 15)
+        d.ellipse(S(326, 506, 374, 548), fill=INK); d.ellipse(S(332, 512, 368, 542), fill=(96, 30, 34))
     return down(big)
 
 
@@ -135,11 +165,11 @@ def mia(emo):
 
 if __name__ == "__main__":
     made = []
-    for e in ("alarm", "awe", "strain", "worry", "grin", "smile", "worry_talk"):
+    for e in ("alarm", "awe", "strain", "worry", "grin", "smile", "worry_talk", "glad", "glad_talk", "flat", "hurt", "tear", "numb", "dread"):
         im = eli(e); im.save(os.path.join(D, f"Eli_{e}.png")); made.append(im)
     for e in ("scared", "talk"):
         im = mia(e); im.save(os.path.join(D, f"Mia_{e}.png")); made.append(im)
     made.append(Image.open(os.path.join(D, "Eli_src.png")).convert("RGB")); made.append(Image.open(os.path.join(D, "Mia_src.png")).convert("RGB"))
-    T = 300; sh = Image.new("RGB", (T * 5, T * 3))
+    T = 300; sh = Image.new("RGB", (T * 5, T * ((len(made) + 4) // 5)))
     for i, im in enumerate(made): sh.paste(im.resize((T, T), Image.LANCZOS), ((i % 5) * T, (i // 5) * T))
     sh.save(os.path.join(D, "preview.jpg"), quality=85); print(len(made), "faces")
