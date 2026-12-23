@@ -27,7 +27,7 @@ end
 local function pose(r, Pz, walking) Act.apply(r, Pz, walking) end   -- R6Actions channels: RA/LA = { up, out }, BF, BT, HU, HT, HOP
 
 ---------------------------------------------------------------- shot props (ShotProps: the lens may touch them). Bump OMS_V when they change.
-local OMS_V = 10
+local OMS_V = 13
 local BAG_S, DEV_S = 0.7, 0.65   -- the kit's bag and device are built big for their close-ups; scaled to the kids here
 local function relStore(model)   -- each moving part's pivot in the prop's own frame, taken once at rest
   local pv = model:GetPivot()
@@ -46,11 +46,13 @@ local function ensureProps()
     local e = Instance.new("Part"); e.Name = "Emit"; e.Size = V(0.2, 0.2, 0.2); e.Transparency = 1; e.Anchored = true; e.CanCollide = false; e.CanQuery = false
     e.CFrame = pv * CFrame.new(sx, 2.06, -7.8); e.Parent = lamps
     local bb = Instance.new("BillboardGui"); bb.Name = "Glow"; bb.Size = UDim2.fromScale(2.4, 2.4); bb.LightInfluence = 0; bb.Brightness = 1.6; bb.Parent = e
-    for k = 0, 15 do local g = { 1 - k * 0.058, k < 13 and 0.94 or 0.6 }   -- many thin layers: no visible rings
-      local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(g[1], g[1])
-      f.BackgroundColor3 = Color3.fromRGB(255, 244, 214); f.BackgroundTransparency = g[2]; f.BorderSizePixel = 0; f.Parent = bb
+    for k = 0, 47 do   -- 48 thin discs, 3.5% each: at 16 layers (6% steps) the graded picture showed rings
+      local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(1 - k * 0.02, 1 - k * 0.02)
+      f.BackgroundColor3 = Color3.fromRGB(255, 244, 214); f.BackgroundTransparency = 0.974; f.BorderSizePixel = 0; f.Parent = bb
       local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
     end
+    local core = Instance.new("ImageLabel"); core.AnchorPoint = Vector2.new(0.5, 0.5); core.Position = UDim2.fromScale(0.5, 0.5); core.Size = UDim2.fromScale(1, 1)
+    core.BackgroundTransparency = 1; core.Image = "rbxasset://textures/particles/sparkles_main.dds"; core.ImageColor3 = Color3.fromRGB(255, 250, 235); core.ImageTransparency = 0.1; core.Parent = bb
     local s = Instance.new("SpotLight"); s.Face = Enum.NormalId.Front; s.Angle = 42; s.Range = 60; s.Brightness = 7; s.Color = Color3.fromRGB(255, 240, 206); s.Shadows = true; s.Parent = e
     local g = Instance.new("PointLight"); g.Range = 9; g.Brightness = 1.2; g.Color = Color3.fromRGB(255, 240, 206); g.Shadows = false; g.Parent = e
   end
@@ -94,8 +96,8 @@ local eliAt, s2car
 -- the car's nose (x) and lane (z). s2 and s3 are the stretched second seen from new angles: the car is placed for each
 -- lens (s2: 2.5 studs nearer the kerb so the near lamp sits behind his shoulder; s3: just behind the lens)
 local function noseX(T)
-  if T < T_BRAKE then return -50 + 31 * T, LANE end                                          -- still far up the road
-  if T < CUTS[2] then local k = (T - T_BRAKE) / (CUTS[2] - T_BRAKE); return -22.1 + 13.1 * (1 - (1 - k) ^ 2), LANE end   -- tyres locked, sliding into the frame
+  if T < T_BRAKE then return -51.4 + 31 * T, LANE end                                         -- still far up the road
+  if T < CUTS[2] then local k = (T - T_BRAKE) / (CUTS[2] - T_BRAKE); return -23.5 + 16.3 * (1 - (1 - k) ^ 2), LANE end   -- tyres locked: 31 studs/s to a stop 1.2 studs short of her; the nose is in frame on 'car' (1.45 s)
   if T < CUTS[3] then return s2car(T) end
   return -14.3 + 0.5 * (T - CUTS[3]) / (END - CUTS[3]), LANE
 end
@@ -105,7 +107,7 @@ local function car(T)
   local dive = rad(2.8) * brake
   local cf = CFrame.lookAt(O + V(nx - 7.82, ROAD, lz), O + V(nx + 10, ROAD, lz)) * CFrame.new(0, 0, 4.35) * CFrame.Angles(-dive, 0, 0) * CFrame.new(0, 0, -4.35)
   c:PivotTo(cf)
-  local glow = T < CUTS[2] and 2.6 or (T < CUTS[3] and lerp(1.5, 2.3, (T - CUTS[2]) / (CUTS[3] - CUTS[2])) or 2.6)   -- a billboard taller than the picture is not drawn at all (2026-12-23)
+  local glow = T < CUTS[2] and 2.2 or (T < CUTS[3] and lerp(1.5, 2.3, (T - CUTS[2]) / (CUTS[3] - CUTS[2])) or 2.6)   -- a billboard taller than the picture is not drawn at all (2026-12-23)
     -- s2: the lamp grows behind his shoulder
   for _, q in c.Lamps:GetDescendants() do
     if q:IsA("BillboardGui") then q.Size = UDim2.fromScale(glow, glow) end
@@ -159,7 +161,7 @@ local function mia(T)
   after(function()
     local sw = 0
     if T > T_STOP then local tt = T - T_STOP; sw = rad(34) * math.exp(-tt * 1.3) * math.sin(tt * 7.5) end          -- she stops, the bag swings on
-    local away = rad(38) * ease((T - (CUTS[3] + 0.30)) / 0.14)                                                       -- s3: the loop swings out of his reach
+    local away = rad(38) * ease((T - (CUTS[3] + 0.38)) / 0.2)                                                       -- s3: the loop swings out of his reach
     bag:PivotTo(m.Torso.CFrame * CFrame.new(0, -0.2 * s, 0.5 * s + 0.44 * BAG_S) * CFrame.new(0, 1.2 * BAG_S, 0) * CFrame.Angles(-sw, away, 0) * CFrame.new(0, -1.2 * BAG_S, 0))
   end)
   return m
@@ -173,11 +175,14 @@ local E0, E1 = V(-18.6, 0, 15.6), V(-10.8, 0, 12.0)                         -- r
 local REACH, SHOULDER = 1.3, 0.48                                             -- root to loop along his run, and his right shoulder's offset (M.gap tunes them)
 local E3 do local f = (LOOP0 - E1).Unit; E3 = LOOP0 - f * REACH - V(-f.Z, 0, f.X) * SHOULDER end   -- the reach mark
 local T_LEAP, T_LAND = 1.1, CUTS[3] - 0.02
-local T_REACH = CUTS[3] + 0.23          -- 'reach'
+local T_REACH = CUTS[3] + 0.33          -- 'reach'
 function eliAt(T)   -- x, z, height over the ground
   if T < T_LEAP then local p = E0:Lerp(E1, T / T_LEAP); return p.X, p.Z, 0 end
   local k = clamp((T - T_LEAP) / (T_REACH - T_LEAP))
-  local kk = T < CUTS[2] and (k * 1.5) or (0.633 + (k - 0.422) * 0.635)   -- fast off the curb in s1, then the stretched second
+  local kk   -- fast off the curb in s1, the stretched second in s2, and in s3 only the last settle, slowing to a stop (a body sliding at full speed through the tight insert and stopping dead read as a pop)
+  if T < CUTS[2] then kk = k * 1.5
+  elseif T < CUTS[3] then kk = lerp(0.62, 0.965, (T - CUTS[2]) / (CUTS[3] - CUTS[2]))
+  else local u = clamp((T - CUTS[3]) / (T_REACH - CUTS[3])); kk = 0.965 + 0.035 * u * (2 - u) end
   local p = E1:Lerp(E3, clamp(kk))
   local up = ease((T - T_LEAP) / 0.3) * 1.25
   local down = ease((T - (CUTS[3] - 0.25)) / (T_LAND - CUTS[3] + 0.25))
@@ -206,14 +211,14 @@ local function eli(T)
     face(e, "Eli", (T >= CUTS[2] + 0.57) and "worried2" or "shocked2")
   else
     clip(e, "breathing_idle", 0.2)
-    local reach = ease((T - (CUTS[3] - 0.05)) / (T_REACH - CUTS[3] + 0.05))
-    local miss = ease((s3 - 0.35) / 0.14)                           -- shuts on nothing, the arm drops a little
-    local look = ease((s3 - 0.4) / 0.22)                           -- eyes drop to the left hand
-    local lift = ease((s3 - 0.3) / 0.16)                            -- the device comes up in the left hand
-    local sq = ease((s3 - 0.55) / 0.05)
+    local reach = ease((T - (CUTS[3] - 0.3)) / (T_REACH - CUTS[3] + 0.3))   -- long ease: a fast reach popped in the tight insert (video_check)
+    local miss = ease((s3 - 0.42) / 0.18)                           -- shuts on nothing, the arm drops a little
+    local look = ease((s3 - 0.46) / 0.32)                           -- eyes drop to the left hand
+    local lift = ease((s3 - 0.1) / 0.42)                            -- the device comes up in the left hand
+    local sq = ease((s3 - 0.6) / 0.06)
     pose(e, { BF = 22 * reach - 8 * miss, BT = 14 * reach - 8 * look, HU = 10 - 30 * look, HT = -16 * look,
       RA = { 84 * reach - 26 * miss, -4 }, LA = { -20 + 48 * lift + 5 * sq, 10 * lift }, RL = -24 * reach * (1 - miss), LL = 30 * reach })
-    face(e, "Eli", (s3 >= 0.36) and "shocked2" or "worried2")
+    face(e, "Eli", (s3 >= 0.43) and "shocked2" or "worried2")
   end
   local dev = P.Device; used[dev] = true
   after(function()
@@ -221,7 +226,7 @@ local function eli(T)
     -- gripped in the left fist: the device's up runs along the arm's front, its face turns back toward his eyes
     local cf = la.CFrame * CFrame.new(0, -0.98 * s, -0.12) * CFrame.fromMatrix(Vector3.zero, V(-1, 0, 0), V(0, 0, -1), V(0, -1, 0)) * CFrame.new(0, -0.55 * DEV_S, 0)
     dev:PivotTo(cf)
-    local sq = ease((s3 - 0.55) / 0.05); local snap = ease((s3 - 0.58) / 0.06)
+    local sq = ease((s3 - 0.6) / 0.06); local snap = ease((s3 - 0.63) / 0.08)
     for _, c in dev:GetChildren() do
       local rel = c:GetAttribute("Rel")
       if rel then
@@ -306,9 +311,9 @@ shot(3, "s3 the reach", function(t, u, d, T)
   local m, e = scene(T)
   local right = V(-FACE_DIR.Z, 0, FACE_DIR.X)
   local aim = O + LOOP0 + V(0, ROAD + 3.1, 0) - FACE_DIR * 0.4 - right * 1.0
-  local p0 = aim + (-right * 0.9 - FACE_DIR * 0.42).Unit * 4.3 + V(0, 5.0, 0)
+  local p0 = aim + (-right * 0.9 - FACE_DIR * 0.42).Unit * 4.9 + V(0, 5.6, 0)
   local l1 = aim + V(0, -0.45, 0) - right * 0.55 - FACE_DIR * 0.25      -- drifts to the device in the left hand
-  local p1 = p0 + (l1 - p0) * 0.09
+  local p1 = p0 + (l1 - p0) * 0.06
   return shotCam(p0, p1, aim, l1, u, T, 0.3), 36
 end)
 
@@ -344,7 +349,7 @@ function M.frame(i)
   local cf, vf = run(s, t, u, T)
   -- the squeeze: the device throws a white pulse of light (s3 0.62 -> end); the fade to full white on the cut is the
   -- edit's (v1_clip.py): a flat white frame reads as a covered window to the recorder
-  local pl = P.Device:FindFirstChild("Pulse", true); local a = clamp((T - (CUTS[3] + 0.5)) / 0.37)
+  local pl = P.Device:FindFirstChild("Pulse", true); local a = clamp((T - (CUTS[3] + 0.5)) / 0.37); a = a * a   -- eased in: a linear start popped
   if pl then pl.Brightness = 7 * a; pl.Range = 8 + 8 * a end
   cam.CameraType = Enum.CameraType.Scriptable
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))

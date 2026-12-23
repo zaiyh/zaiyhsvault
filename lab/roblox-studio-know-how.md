@@ -326,3 +326,14 @@ the bar; these are the Studio moves that serve it.
 - **Blazer shirt sheets can stop above the waist** (bare skin band under the jacket). A white torso BodyColor reads as the shirt tucked in.
 - **`rec_gate.py` blocks any shell command that contains the recorder script's file name**, even a search of that file. Don't mention it in commands that are not recordings.
 - **Re-dressing an approved master:** `m:ScaleTo(1)`, swap Shirt/Pants/accessories, `m:ScaleTo(scale)`. Shoes and accessories scale with it.
+## Found 2026-12-23 (One More Second V1)
+- **A BillboardGui taller than the picture is not drawn at all.** A headlamp glow sized for a wide shot vanished in the close-up; size it per shot (2.6 studs wide, 1.5-2.3 close).
+- **Soft glow on a billboard = many thin layers** (16 discs, each a little bigger and fainter). Three or four layers show as rings; Neon balls read as bubbles.
+- **A flat white (or black) frame stops the recorder** ("blank frame: is a window covering Studio?", grey spread under 4). A cut on white is made in the edit (`fade=...:color=white`), with only a light pulse in the scene.
+- **`rec_gate.py` counts frames from `--from` / `--to`.** Without them even a 4-second recording is treated as a long one and blocked.
+- **`tech_check.luau` needs the video as the third argument** (`run_luau.py scripts/roblox/tech_check.luau 600 projects/<video>`); without it the result is written to whichever gates.json was touched last.
+- **A grade can be tried without recording again:** record once with `REC_POLISH=0`, then run the recorder's own `polish()` on those frames (`projects/one-more-second/studio/regrade.py`, `try_grade.ps1`). A graded pass is 5.7 s a frame on this PC, a raw one 1.7 s.
+- **The grade changes the pop count.** A raw recording passed video_check with peaks of 23-24 (limit 25); the brighter grade added about 15% and made 4 pops. Keep raw peaks under 20 (`studio/diffs.py <frames> a b` prints them).
+- **Tight inserts pop from body travel, not from the hand.** A torso sliding 0.7 stud through a waist-size insert and stopping dead gave 25; arriving before the cut and settling with a slowing slide gave 17. Slowing the arm alone changed nothing.
+- **`Act.apply` BT / HT positive turn the body or head to its LEFT** (measured: BT 25 gave torso yaw -25).
+- **tune_search is slow on this PC** (160 tries on 6 full-size stills is about an hour). Use 6-30 tries with `--start`, and tune on frames from the real shots: the six gate stills and the shots scored differently (crushed blacks 4.5 on stills, 2.7 on the recording).

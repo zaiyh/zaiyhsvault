@@ -1,3 +1,3 @@
 {
- "mapledusk": { "GAIN": 1.0, "COOL": 0.05, "LIFT": 0.237, "BP": 0.088, "GAMMA": 0.035, "GBP": 0.02, "GMID": 1.2, "GWARM": 0.004, "GSAT": -0.008, "GSOFT": 0.79 }
+ "mapledusk": { "GAIN": 1.0, "COOL": 0.075, "LIFT": 0.22, "BP": 0.13, "GAMMA": 0.035, "GBP": 0.07, "GMID": 1.05, "GWARM": 0.0, "GSAT": -0.008, "GSOFT": 1.0, "SHARP": 0.25 }
 }

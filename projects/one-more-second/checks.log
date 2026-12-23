@@ -9,3 +9,46 @@
 2026-12-23 05:38:43 shot_mix PASS projects\one-more-second\shots.md | W0 F33 M67 C0 I0, 0 closer, part
 2026-12-23 06:42:35 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-23 06:42:39 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 06:53:35 video_check FAIL out\one-more-second\v1 --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 06:53:59 look_check FAIL out\one-more-second\v1 | blown 0.00%
+2026-12-23 06:54:49 tune_check FAIL out\one-more-second\v1 | 7 targets failed
+2026-12-23 06:57:54 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 06:57:58 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 07:01:26 video_check FAIL out\one-more-second\v1_raw --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 07:05:39 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 07:05:43 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 07:09:13 video_check PASS out\one-more-second\v1_raw --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 07:11:14 tune_check FAIL out\one-more-second\v1_raw_try | 7 targets failed
+2026-12-23 07:11:22 look_check FAIL out\one-more-second\v1_raw_try | blown 0.00%
+2026-12-23 07:13:10 tune_check FAIL out\one-more-second\v1_raw_try | 7 targets failed
+2026-12-23 07:13:17 look_check PASS out\one-more-second\v1_raw_try | blown 0.00%
+2026-12-23 07:15:05 tune_check FAIL out\one-more-second\v1_raw_try | 8 targets failed
+2026-12-23 07:15:13 look_check PASS out\one-more-second\v1_raw_try | blown 0.00%
+2026-12-23 07:15:28 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 07:15:32 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 07:26:23 video_check PASS out\one-more-second\v1 --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 07:26:46 look_check PASS out\one-more-second\v1 | blown 0.00%
+2026-12-23 07:27:36 tune_check FAIL out\one-more-second\v1 | 7 targets failed
+2026-12-23 07:28:22 shot_mix PASS projects\one-more-second\shots.md | W0 F33 M67 C0 I0, 0 closer, part
+2026-12-23 07:34:04 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 07:34:07 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 07:36:32 tune_check FAIL out\one-more-second\gate\corridor_raw_try --day | 2 targets failed
+2026-12-23 07:36:44 look_check PASS out\one-more-second\gate\corridor_raw_try --day | blown 0.00%
+2026-12-23 07:38:59 tune_check FAIL out\one-more-second\gate\corridor_raw_try --day | 3 targets failed
+2026-12-23 07:39:11 look_check FAIL out\one-more-second\gate\corridor_raw_try --day | blown 0.00%
+2026-12-23 07:41:30 tune_check FAIL out\one-more-second\gate\corridor_raw_try --day | 3 targets failed
+2026-12-23 07:41:42 look_check FAIL out\one-more-second\gate\corridor_raw_try --day | blown 0.00%
+2026-12-23 07:44:05 tune_check FAIL out\one-more-second\gate\room12_raw_try --day | 3 targets failed
+2026-12-23 07:44:17 look_check PASS out\one-more-second\gate\room12_raw_try --day | blown 0.09%
+2026-12-23 07:46:33 tune_check FAIL out\one-more-second\gate\room12_raw_try --day | 3 targets failed
+2026-12-23 07:46:46 look_check PASS out\one-more-second\gate\room12_raw_try --day | blown 0.00%
+2026-12-23 07:46:55 video_check PASS out\one-more-second\v1 --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 07:47:18 look_check PASS out\one-more-second\v1 | blown 0.00%
+2026-12-23 07:47:52 shot_mix PASS projects\one-more-second\shots.md | W0 F33 M67 C0 I0, 0 closer, part
+2026-12-23 07:48:26 tune_check FAIL out\one-more-second\v1 | 7 targets failed
+2026-12-23 07:51:05 overlap_check PASS projects\one-more-second\studio\V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 07:51:09 tech_check PASS projects/one-more-second | tech_check: 3 shots, 6 actors, 84 images (60 warned), 0 faults
+2026-12-23 08:02:00 video_check PASS out\one-more-second\v1 --cuts out\one-more-second\v1_cuts.txt | 
+2026-12-23 08:02:23 look_check PASS out\one-more-second\v1 | blown 0.00%
+2026-12-23 08:03:13 tune_check FAIL out\one-more-second\v1 | 6 targets failed
+2026-12-23 08:03:16 shot_mix PASS projects\one-more-second\shots.md | W0 F33 M67 C0 I0, 0 closer, part
