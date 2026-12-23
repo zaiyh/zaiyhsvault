@@ -12,7 +12,7 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
 ## 2026-12-23, 9 AM: DEEP FREEZE, the winter event (saved, 4,651 valid / 0 invalid, never played)
-- zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is NOT built: waiting for his OK on concept pictures (about 190 ElevenLabs credits each).
+- zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is NOT built. Four pictures made with his yes (760 ElevenLabs credits): refs/concepts/winter_monster_sheet_2026-12-23.jpg (A yeti cub, B lab snowman, C snow globe, D gingerbread). Waiting for his pick, then his yes on about 35 Meshy credits. Full-size pictures: ElevenLabs flow b1ItbhFfr2tfuBKv148O, generations A QPTjwk60kyCYALm2NV1Z, B YLERvnUNCGbWi2oEzVFh, C GqNctQyxIDDKIUGrDs9u, D 1Z0DI7kiUpIBhTnLc04U.
 - New event before SPIRAL MAN in Events: luck +100, mutations 4x as likely, FROZEN featured, its own sunrise sky (ML2_EventSky7), the frozen belt and the snowfall we already had.
 - Snow on the whole map: SM_SnowCover, one mesh (about 59,000 triangles, no collision), placed once as ML2_SnowCover and only shown during this event, not during the Frostbite wave.
   Players sink in up to 20-49 cm in the drifts along the walls, 4 cm elsewhere. Paths, pads and the belt stay clear.
