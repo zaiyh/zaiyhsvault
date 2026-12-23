@@ -1,23 +1,23 @@
 {
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798050009.7072747,
-  "at": "2026-12-23 13:20:09",
+  "unix": 1798051797.059835,
+  "at": "2026-12-23 13:49:57",
   "target": "projects\\one-more-second\\studio\\V1Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798050013.1367717,
-  "at": "2026-12-23 13:20:13",
+  "unix": 1798051800.6010392,
+  "at": "2026-12-23 13:50:00",
   "target": "projects/one-more-second",
   "summary": "tech_check: 3 shots, 6 actors, 91 images (32 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798050223.199233,
-  "at": "2026-12-23 13:23:43",
-  "target": "out\\one-more-second\\v1_raw --cuts out\\one-more-second\\v1_cuts.txt",
+  "unix": 1798052416.635617,
+  "at": "2026-12-23 14:00:16",
+  "target": "out\\one-more-second\\v1 --cuts out\\one-more-second\\v1_cuts.txt",
   "summary": ""
  },
  "shot_mix": {
@@ -28,10 +28,10 @@
   "summary": "W0 F33 M67 C0 I0, 0 closer, part"
  },
  "look_check": {
-  "result": "FAIL",
-  "unix": 1798051199.093011,
-  "at": "2026-12-23 13:39:59",
-  "target": "out\\one-more-second\\v1_gc",
+  "result": "PASS",
+  "unix": 1798053404.442292,
+  "at": "2026-12-23 14:16:44",
+  "target": "out\\one-more-second\\v1",
   "summary": "blown 0.00%"
  },
  "tune_check": {
