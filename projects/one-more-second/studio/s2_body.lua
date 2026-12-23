@@ -156,14 +156,14 @@ local function crowd(wb, T, near)
   sheets(wb)
   -- the paper girl: walking north with a stack, jumps at the bell, then on her knees scooping
   local g = actor("P4")
-  if wb < 0.3 then put(g, O.X + GX, 3, 13.2 - 5 * (0.3 - wb), O.X + GX, 40); clip(g, "walk_in_place", wb * 1.4); pose(g, { RA = { 70, -20 }, LA = { 70, -20 } }, true)
+  if wb < 0.3 then put(g, O.X + GX, 3, 13.2 - 5 * (0.3 - wb), O.X + GX, 40); gait(g, "walk", wb, { RA = { 70, -20 }, LA = { 70, -20 } })
   else local k = ease((wb - 0.5) / 0.5); put(g, O.X + GX, 3, 13.2, O.X + GX + 0.4, 40); clip(g, "breathing_idle", wb)
     pose(g, { BF = 50 * k, RL = 80 * k, LL = 20 * k, DY = -1.5 * k, RA = { 50 + 30 * math.sin(wb * 7), 10 }, LA = { 40 - 20 * math.sin(wb * 7), 10 }, HU = -10 * k }) end
   -- two kids break into a run for the stairs (11 studs/s): they pass Room 12 at wb 1.7 and 1.95
   for i, who in { "P1", "P3" } do
     local r = actor(who); local x = 5.2; local z0 = ({ 19.4, 16.2 })[i]
     local z = z0 + 11 * math.max(0, wb - 0.26) - 5 * math.max(0, 0.26 - wb)
-    if z < 42 then put(r, O.X + x, 3, z, O.X + x, 60); clip(r, wb > 0.26 and "run_in_place" or "walk_in_place", wb * 1.5 + i); pose(r, { BF = wb > 0.26 and 14 or 0 }, true) end
+    if z < 42 then put(r, O.X + x, 3, z, O.X + x, 60); gait(r, wb > 0.26 and "run" or "walk", wb, { ph = i * 0.37 }) end
   end
   -- the janitor: 1.2 s mop swing, lifted clear while Eli passes
   local j = actor("Janitor"); put(j, O.X + 0.6, 3, 21.5, O.X + 0.2, -10); clip(j, "breathing_idle", wb)
@@ -216,11 +216,11 @@ local function cablesHome() for _, c in LB.CableTangle:GetChildren() do if c:IsA
 local function passers(T, set)
   local t = T - T0
   if set == 4 then
-local j = actor("Janitor"); local z = -40 + 1.6 * t; put(j, O.X + 5.6, 3, z, O.X + 5.6, 40); clip(j, "walk_in_place", t * 0.9)
-    local sw = math.sin(t * math.pi * 2 / 1.2); pose(j, { BF = 14, BT = 10 * sw, RA = { 50, 10 }, LA = { 62, -24 } }, true)
+local j = actor("Janitor"); local z = -40 + 1.6 * t; put(j, O.X + 5.6, 3, z, O.X + 5.6, 40); gait(j, "walk", t, { rate = 0.55, k = 0.7, RA = { 50, 10 }, LA = { 62, -24 } })
+    local sw = math.sin(t * math.pi * 2 / 1.2)
     mopAt(W(5.6 + sw * 0.8, 0, z + 2.6), 0)
-    local a = stand("P1", 2.1, -37.4 + 5 * t, 2.1, 60, "walk_in_place", t * 1.4); pose(a, { RA = { 50, -10 }, HT = -30 }, true)     -- a pair trading cards, walking
-    local b = stand("P3", 4.3, -37.8 + 5 * t, 4.3, 60, "walk_in_place", t * 1.4 + 0.4); pose(b, { LA = { 50, -10 }, HT = 30 }, true)
+    local a = stand("P1", 2.1, -37.4 + 5 * t, 2.1, 60, "breathing_idle", 0); gait(a, "walk", t, { rate = 1.0, RA = { 50, -10 } }); pose(a, { HT = -30 }, true)     -- a pair trading cards, walking
+    local b = stand("P3", 4.3, -37.8 + 5 * t, 4.3, 60, "breathing_idle", 0); gait(b, "walk", t, { rate = 1.0, ph = 0.4, LA = { 50, -10 } }); pose(b, { HT = 30 }, true)
     local c = stand("Clerk", 0, -51.5, 0, 0, "breathing_idle", t); pose(c, { RA = { 40 + 30 * math.abs(math.sin(t * 5)), 0 } })   -- stamping slips
   end
 end
@@ -235,7 +235,7 @@ shot(1, "s4 the bin", function(t, u, d, T)
   put(e, O.X + EB.X, 3, EB.Z - 0.25 * haul * 0 + 0.5 * up, O.X + EB.X + 6 * turn, EB.Z - 6 + 5 * turn); clip(e, "breathing_idle", T)
   local dig = math.sin(t * 9)
   pose(e, { BF = lerp(72, 6, up) - 14 * haul, HU = lerp(-20, 12, up), RA = { lerp(30 + 14 * dig, 132, up), 8 }, LA = { lerp(34 - 14 * dig, 18, up), 8 } })
-  face(e, "Eli", up > 0.5 and "" or "worried2")
+  face(e, "Eli", up > 0.5 and "awe" or "worry")
   after(function()
     if up <= 0 then cablesHome(); devAt(CFrame.new(SET:GetAttribute("DeviceInBin")) * CFrame.Angles(rad(80), 0.4, 0)) return end
     local hand = (e["Right Arm"].CFrame * CFrame.new(0, -1.0 * s, 0))
@@ -262,9 +262,9 @@ shot(2, "s5 untangles", function(t, u, d, T)
   local lift = ease((t - 1.28) / 0.36)                                 -- 1.3-1.7 lifts it to the window light
   pose(e, { BF = 8 + 10 * bite + 6 * blow - 6 * lift, HU = -14 * bite - 6 * blow + 10 * lift, HT = -24 * lift,
     RA = { lerp(86, 40, palm) + 20 * yank * (1 - palm), lerp(-12, 26, yank) }, LA = { lerp(80, 70, palm) + 16 * lift, lerp(-10, -30, palm) + 50 * lift } })
-  face(e, "Eli", "")
-  local g = stand("P6", -3.4, -31 - 4 * t, 0.2, -43, "walk_in_place", t); pose(g, { RA = { 60, 0 } }, true)                 -- a girl bringing an umbrella to the bin
-  local j = stand("Janitor", 5.6, -37.4 + 1.0 * t, 5.6, 40, "walk_in_place", t * 0.9); pose(j, { BF = 14, RA = { 50, 10 }, LA = { 62, -24 } }, true); mopAt(W(5.6, 0, -34.8 + 1.0 * t), 0)
+  face(e, "Eli", t < 0.5 and "strain" or "awe")
+  local g = stand("P6", -3.4, -31 - 4 * t, 0.2, -43, "breathing_idle", 0); gait(g, "walk", t, { RA = { 60, 0 } })                 -- a girl bringing an umbrella to the bin
+  local j = stand("Janitor", 5.6, -37.4 + 1.0 * t, 5.6, 40, "breathing_idle", 0); gait(j, "walk", t, { rate = 0.5, k = 0.6, RA = { 50, 10 }, LA = { 62, -24 } }); mopAt(W(5.6, 0, -34.8 + 1.0 * t), 0)
   local c = stand("Clerk", 0.6, -51.3, 0.6, 0, "breathing_idle", t); pose(c, { RA = { 70 * ease((t - 0.9) / 0.4), 20 } })   -- slides the window shut
   after(function()
     local rh = (e["Right Arm"].CFrame * CFrame.new(0, -1.0 * s, 0)).Position; local lh = (e["Left Arm"].CFrame * CFrame.new(0, -1.0 * s, 0)).Position
@@ -289,7 +289,7 @@ shot(3, "s6 the rings", function(t, u, d, T)
   local eyes = clamp((t - 1.9) / 0.34)                                  -- 1.9-2.24 eyes come up over it, left, right
   pose(e, { BF = 4, HU = -8 + 14 * ease(eyes * 3), HT = 22 * math.sin(eyes * math.pi * 2) * ease(eyes * 3),
     LA = { 84, -24 }, RA = { lerp(30, 84, flick) - 30 * ease((t - 0.6) / 0.3) + 30 * math.sin(clamp((t - 1.46) / 0.2) * math.pi), lerp(10, -18, flick) } })
-  face(e, "Eli", "")
+  face(e, "Eli", "grin")
   -- behind him: the umbrella girl leans into the bin, a boy bounces a ball along the counter (C8), the clerk stamps
   local g = stand("P6", -2.9, -42.4, 0.2, -44, "breathing_idle", t); pose(g, { BF = 30, RA = { 60, 0 }, HU = -10 })
   local b = stand("P8", -4.2, -45.3, -4.2, -60, "breathing_idle", t); pose(b, { RA = { 46 + 16 * math.sin(t * math.pi / 0.21), 20 }, HU = -10 })
@@ -311,7 +311,7 @@ local function eliRun(wb) return V(-3.6, 0, 11.5 + 11 * math.max(0, wb - 0.2) + 
 shot(4, "s7 the bell", function(t, u, d, T)
   world(T); cablesHome(); crowd(t - 0.1, T); door(80); harlan(80, T)
   local e = actor("Eli"); local p = eliRun(t)
-  put(e, O.X + p.X, 3, p.Z, O.X + p.X - 0.4, 60); clip(e, "run_in_place", t * 1.7); pose(e, { BF = 16, HU = 8 }, true); face(e, "Eli", "worried2")
+  put(e, O.X + p.X, 3, p.Z, O.X + p.X - 0.4, 60); gait(e, "run", t, { ph = 0.1, lean = 4 }); face(e, "Eli", "strain")
   -- two sheets lift in his wake and ride up the corridor
   for k = 9, 10 do local s = P["Sheet" .. k]; used[s] = true; local q = clamp((t - 0.3) / 0.56)
     s.CFrame = CFrame.new(W(-2.2 - (k - 9) * 1.4, 0.03 + math.sin(q * math.pi) * 1.4, 15 + q * 5)) * CFrame.Angles(q * 3, k + q * 2, q * 2) end
@@ -330,9 +330,9 @@ shot(5, "s8 the door", function(t, u, d, T)
   local k = clamp(t / 0.87); local kk = 1 - (1 - k) ^ 2                 -- running in from the south, skidding the last half stud
   local x, z = lerp(-4.6, -6.35, ease(k)), lerp(27.4, 35.3, kk)
   local f = ease((t - 0.3) / 0.45)                                      -- turns from the corridor to the door
-  put(e, O.X + x, 3, z, O.X + x - 8 * f - 0.3, z + 8 * (1 - f)); clip(e, "run_in_place", t * 1.7 * (1 - ease((t - 0.7) / 0.2)))
+  put(e, O.X + x, 3, z, O.X + x - 8 * f - 0.3, z + 8 * (1 - f)); gait(e, "run", t, { ph = 0.1, k = 1 - ease((t - 0.62) / 0.24), armK = 0.45 })   -- arms kept in: a full swing crossed the lens
   local slap = ease((t - 0.8) / 0.07)
-  pose(e, { BF = lerp(16, 10, f), RA = { lerp(40, 96, ease((t - 0.25) / 0.3)), 2 }, LA = { lerp(-20, 92, slap), 4 }, HU = 6 }, t < 0.8); face(e, "Eli", "worried2")
+  if t > 0.5 then pose(e, { RA = { lerp(40, 96, ease((t - 0.5) / 0.25)), 2 }, LA = { lerp(-20, 92, slap), 4 } }, true) end; face(e, "Eli", t > 0.6 and "alarm" or "strain")
   local aim = W(-8.0, 4.0, 35.0)
   local p0 = W(2.4, 4.3, 27.2); local p1 = p0 + (aim - p0) * 0.12
   return shotCam(p0, p1, aim, aim, u, T), 38
@@ -342,7 +342,7 @@ local TILT9 = workspace:GetAttribute("S2Tilt") or 42
 -- s9 "I pressed the button." INSERT, recipe 5 (fov 36, push 9%): 25 degrees off his front, the wired glass behind him
 shot(6, "s9 first press", function(t, u, d, T)
   world(T); cablesHome(); crowd(2.28 + t, T); door(0)
-  local h = stand("Harlan", -13.5 - 2.2 * t, 37.5 + 1.5 * t, -26, 46, "walk_in_place", t); pose(h, { RA = { 50 * ease((t - 0.5) / 0.3), 0 } }, true)     -- back to the board, picks up his chalk
+  local h = stand("Harlan", -13.5 - 2.2 * t, 37.5 + 1.5 * t, -26, 46, "breathing_idle", 0); gait(h, "walk", t, { rate = 0.7, RA = { 50 * ease((t - 0.5) / 0.3), 0 } })     -- back to the board, picks up his chalk
   local b = stand("P9", -9.7, 34.3, 2, 34.6, "breathing_idle", t); pose(b, { RA = { 150, 40 }, LA = { 150, 40 }, HT = 14 * math.sin(t * 9), BF = 8 })   -- a boy pulls a face at him through the glass
   local e = actor("Eli"); local s = e:GetScale()
   put(e, O.X - 6.2, 3, 35.2, O.X + 4, 36.2); clip(e, "breathing_idle", T)
@@ -350,7 +350,7 @@ shot(6, "s9 first press", function(t, u, d, T)
   local sq = ease((t - 0.25) / 0.04)
   local flinch = ease((t - 0.42) / 0.2)                                -- 0.45 'button': lit from below, he flinches back
   pose(e, { BF = 6 - 14 * flinch, HU = -16 + 22 * flinch, LA = { 66, -14 }, RA = { lerp(134, 84, go) + 30 * flinch, lerp(30, -58, go) + 40 * flinch } })
-  face(e, "Eli", t >= 0.3 and "shocked2" or "worried2")
+  face(e, "Eli", t >= 0.3 and "alarm" or "worry")
   after(function()
     local cf = devIn(e["Left Arm"], s, sq, 120 * ease((t - 0.3) / 0.12), 0, TILT9)
     local a = 0.26 * ease((t - 0.24) / 0.22) * math.exp(-math.max(0, t - 0.4) * 4.5) * clamp((0.8 - t) / 0.1)   -- eased in: a one-frame jump of the light popped (89)
@@ -374,7 +374,7 @@ shot(7, "s10 backward", function(t, u, d, T)
   local ang = rad(lerp(20, -150, spin))
   put(e, O.X - 4.6, 3, 35.0, O.X - 4.6 + math.cos(ang) * 6, 35.0 + math.sin(ang) * 6); clip(e, "breathing_idle", T)
   pose(e, { BF = 4 + 30 * duck, DY = -0.5 * duck, HU = 8 - 16 * duck, HT = lerp(-40, 30, ease((t - 0.3) / 0.4)) * (1 - spin), LA = { 70, -10 }, RA = { 20 + 50 * duck, 20 } })
-  face(e, "Eli", "shocked2")
+  face(e, "Eli", "alarm")
   after(function() devIn(e["Left Arm"], s, 0, 120, 0) end)
   -- the two sheets by the door lift off the floor and fly back down the corridor; one passes the lens and his head
   for k = 9, 10 do local sh = P["Sheet" .. k]; used[sh] = true; local q = clamp((t - 0.39 - (k - 9) * 0.5) / 0.6)
@@ -396,10 +396,11 @@ shot(8, "s11 inside", function(t, u, d, T)
   local thru = ease((t - 0.84) / 0.66)                                  -- 1.0-1.3 drops his shoulder and slips under the arm
   local upk = ease((t - 1.2) / 0.32)                                     -- 1.3-1.52 stands up inside, grinning
   local x = lerp(-6.35, -15.8, thru); local z = lerp(35.3, 39.8, thru ^ 1.5)
-  put(e, O.X + x, 3, z, O.X + x - 8, z + 3.2 * thru * thru + 6 * upk); clip(e, thru > 0 and thru < 1 and "run_in_place" or "breathing_idle", T * 1.5)
-  local low = math.sin(clamp((t - 0.84) / 0.68) * math.pi)
-  pose(e, { BF = 6 + 20 * low, HU = 6 + 8 * low, RA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 2 }, LA = { lerp(92, 14, ease((t - 0.5) / 0.3)), 4 } })
-  face(e, "Eli", upk > 0.3 and "" or "shocked2")
+  put(e, O.X + x, 3, z, O.X + x - 8, z + 3.2 * thru * thru + 6 * upk); local low = math.sin(clamp((t - 0.84) / 0.68) * math.pi)
+  local arms = lerp(92, 14, ease((t - 0.5) / 0.3))
+  if thru > 0.02 and thru < 0.98 then gait(e, "jog", t, { k = math.min(1, low * 2.2), lean = 14 * low })
+  else clip(e, "breathing_idle", T); pose(e, { RA = { arms, 2 }, LA = { arms, 4 }, HU = 30 * upk, HT = -20 * upk }) end   -- face up to the lens for the grin
+  face(e, "Eli", upk > 0.3 and "grin" or (t < 0.5 and "alarm" or "strain"))
   after(function() if t > 0.5 then devIn(e["Left Arm"], s, 0, 120, 0) end end)
   -- the class: Owen and four pupils at their desks; one un-points, one un-sits
   local function seat(who, n, tt) local p = SET:GetAttribute(n); local r = actor(who); sit(r, p.X, p.Y, p.Z, p.X, p.Z + 60, tt); return r end
@@ -435,8 +436,7 @@ function M.frame(i)
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   Moods.apply("corridor")
   if not loaded then
-    local ids = {}; for _, v in FACES do ids[#ids + 1] = v end
-    game:GetService("ContentProvider"):PreloadAsync(ids); task.wait(1); loaded = true
+    preFaces(); loaded = true
   end
   local T = T0 + i / FPS
   local s = S[shotAt(T)]; local t = T - s.t0; local u = t / s.d

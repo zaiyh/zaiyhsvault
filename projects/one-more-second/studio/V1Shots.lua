@@ -12,7 +12,12 @@ local V, rad = Vector3.new, math.rad
 local cam = workspace.CurrentCamera
 local FACES = game:GetService("HttpService"):JSONDecode(SS.EDFaces.Value)   -- assets/roblox/talkfaces/eyesdown/ids.json
 local FACEACC = { Eli = "Accessory (seriousboyfaceAccessory)", Nate = "Cute Freckle Face", Kemp = "Accessory (Meshes/kawaiAccessory)",
-  Mom = "Anime Face Girl", LunchLady = "Anime Face" }
+  Mom = "Anime Face Girl", LunchLady = "Anime Face", Mia = "Accessory (Blue Girl)" }
+-- One More Second's own emotion faces (assets/roblox/talkfaces/oms/ids.json, drawn by oms_faces.py; zaiyh 2026-12-23:
+-- "the facial expressions need to match the scene"). The Eyes Down Eli_shocked2 / worried2 keep his half-shut eyes: not used here.
+for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_strain = "rbxassetid://88611801884295",
+  Eli_worry = "rbxassetid://100933023444794", Eli_grin = "rbxassetid://83250187734045", Eli_smile = "rbxassetid://80271333612496",
+  Mia_scared = "rbxassetid://115543414597410" } do FACES[k] = v end
 
 
 ---------------------------------------------------------------- rigs
@@ -83,6 +88,22 @@ local function face(r, who, emo)
   local id = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")]; if not id then return end
   local a = r:FindFirstChild(FACEACC[who]); local h = a and a:FindFirstChild("Handle")
   if h and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end
+end
+-- Every face texture is held by a Decal in the place and loaded before the first frame. Preloading the id strings
+-- alone left a face blank grey on the first frames that used it (2026-12-23: new emotion faces, s5-s7 stills).
+local function preFaces()
+  local CP = game:GetService("ContentProvider")
+  local f = workspace:FindFirstChild("OMSFacePre"); if f then f:Destroy() end
+  f = Instance.new("Part"); f.Name = "OMSFacePre"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.Size = V(1, 1, 1); f.Transparency = 1
+  f.CFrame = CFrame.new(0, -950, 0)
+  local list, bad = {}, {}
+  for k, v in FACES do local d = Instance.new("Decal"); d.Name = k; d.Texture = v; d.Parent = f; list[#list + 1] = d end
+  f.Parent = workspace
+  CP:PreloadAsync(list, function(id, st) if st ~= Enum.AssetFetchStatus.Success then bad[#bad + 1] = id .. " " .. st.Name end end)
+  local t = os.clock(); while CP.RequestQueueSize > 0 and os.clock() - t < 8 do task.wait() end
+  task.wait(1)
+  workspace:SetAttribute("OMSFaceBad", table.concat(bad, "; "))
+  if #bad > 0 then warn("faces not loaded: " .. table.concat(bad, "; ")) end
 end
 -- seated at a desk: seat top y, facing (tx, tz); hips 90, a breathing upper body (the Mixamo sitting clips slump)
 local function sit(r, x, seatY, z, tx, tz, t)
@@ -605,6 +626,41 @@ end
 return A
 
 end)()
+---------------------------------------------------------------- gait: the Old Souls run and walk (zaiyh 2026-12-23)
+-- zaiyh rejected the Mixamo run/walk clips ("It's not supposed to walk ... copy Old Souls"). Old Souls (57-60 s the walk
+-- away, 102-104 s the morning walk, 158-160 s the guards and Gus running in) moves R6 bodies the classic way, pushed far:
+-- straight limbs on big pendulum swings, opposite arm and leg, the body pitched forward, a bounce on every step, the
+-- limbs snapping to the ends of the swing and hanging there. Measured off its frames:
+--   run : legs about +-60, arms about +-70 and a little out, lean about 20, about 1.5 cycles a second, airborne at full split
+--   walk: legs about +-38, arms about +-30, lean about 5, about 0.8 cycles a second, feet stay on the ground
+-- gait(r, kind, t, o): t = seconds (a pure function of time), o = { k = 0..1 blend in/out, rate = cycles/s, ph = phase,
+--   lean = extra forward lean, armK = arm swing scale (0 when a pose owns the arms), RA / LA = a fixed arm pose }
+local GAIT = {
+  run  = { leg = 60, arm = 72, out = 10, lean = 20, twist = 10, hop = 0.5, sink = 0.5, rate = 1.5, head = 14, snap = 0.7, kick = 6 },
+  jog  = { leg = 46, arm = 52, out = 8,  lean = 12, twist = 8,  hop = 0.3, sink = 0.6, rate = 1.25, head = 8, snap = 0.75, kick = 4 },
+  walk = { leg = 38, arm = 32, out = 4,  lean = 5,  twist = 6,  hop = 0.0, sink = 1.0, rate = 0.8, head = 3, snap = 0.85, kick = 0 },
+}
+local function gait(r, kind, t, o)
+  o = o or {}
+  local g = GAIT[kind]; local k = o.k or 1
+  local ph = (t * (o.rate or g.rate) + (o.ph or hash(r.Name))) * math.pi * 2
+  local s = math.sin(ph)
+  local sw = (s < 0 and -1 or 1) * math.abs(s) ^ g.snap          -- snaps to the ends of the swing and hangs
+  local leg = g.leg * sw * k
+  local lean = (g.lean + (o.lean or 0)) * k
+  local armK = o.armK or 1
+  local Pz = {
+    RL = leg + lean + g.kick * k, LL = -leg + lean + g.kick * k,               -- the legs come back under the pitched body
+    BF = -lean, BT = g.twist * sw * k,   -- on these rigs a bare BF tips the body BACK (measured 2026-12-23), so the lean goes in negative                            -- shoulders turn against the hips
+    HU = g.head * k, HT = -g.twist * sw * k,                     -- the face stays up and forward
+    RA = o.RA or { -g.arm * sw * k * armK, g.out * k }, LA = o.LA or { g.arm * sw * k * armK, g.out * k },
+    -- the body sinks as the legs split (feet stay down in a walk); a run leaves the ground at full split
+    HOP = (g.hop * math.abs(sw) - 2 * (1 - math.cos(rad(g.leg * math.abs(sw)))) * g.sink) * k,
+  }
+  Act.apply(r, Pz, false)
+  r:SetAttribute("QA_Walk", true)
+  return sw
+end
 ---------------------------------------------------------------- V1: shots s1-s3 (projects/one-more-second/shots.md, plan_yes 2026-12-22), 30 fps
 -- Cuts = each row's first word in words.json: s1 0 ("My"), s2 1.95 ("I"), s3 2.90 ("to"), end 3.77 ("Three" = s4).
 -- The street, dusk. Marks (set attributes): Mia stops at (-6, 4) in the lane; the car comes down the lane z = 4 from -X
@@ -749,9 +805,10 @@ local function mia(T)
   local x, z = miaAt(T); local f = miaDir(T)
   put(m, O.X + x, 3, z, O.X + x + f.X * 10, z + f.Z * 10)
   if T < T_STOP then
-    clip(m, "run_in_place", T * 1.5)
-    pose(m, { BF = 14, HU = 2 }, true)
+    gait(m, "run", T, { ph = 0.15, k = 1 - 0.6 * ease((T - (T_STOP - 0.22)) / 0.22) })   -- chasing her ball; she slows into the stop
+    face(m, "Mia", "")
   else
+    face(m, "Mia", T >= T_SEE and "scared" or "")
     clip(m, "breathing_idle", 0.3)
     -- the lamps hit her: head and shoulders snap round over her left shoulder (toward the lens side and the car), arms up
     local k = ease((T - T_SEE) / 0.13); local settle = ease((T - T_STOP) / 0.16)
@@ -806,16 +863,16 @@ local function eli(T)
   put(e, O.X + x, 3, z, O.X + tx, tz, { y = base + h })
   local s3 = T - CUTS[3]
   if T < T_LEAP then
-    clip(e, "run_in_place", T * 1.6)
-    pose(e, { BF = 22, HU = 10, RA = { 30 + 50 * ease((T - 0.7) / 0.35), 6 } }, true)
-    face(e, "Eli", "shocked2")
+    gait(e, "run", T, { ph = 0.05, lean = 4 })
+    face(e, "Eli", "alarm")
   elseif T < T_LAND then
-    clip(e, "run_in_place", 0.19)                                  -- one stride, held: legs split in the air
+    -- the leap: one stride held, legs split in the air, the body thrown forward (a bare BF tips these rigs BACK, so the lean is negative)
     local arm = ease((T - 1.6) / 0.33)                              -- s1 1.6-1.95: his arm comes out for her
     local s2 = T - CUTS[2]
     local drive = ease((s2 - 0.7) / 0.22)                           -- right shoulder drives into the reach
-    pose(e, { BF = 24 + 6 * drive, BT = 10 * drive, HU = 20, HT = -12, RA = { 12 + 26 * arm + 14 * drive, 6 }, LA = { -32, 12 } }, true)
-    face(e, "Eli", (T >= CUTS[2] + 0.57) and "worried2" or "shocked2")
+    local kick = 4 * math.sin(T * 5)                                -- the legs keep working in the air
+    Act.apply(e, { RL = 66 + kick, LL = -38 - kick, BF = -(14 + 6 * drive), BT = 10 * drive, HU = 46, HT = -12, RA = { 12 + 26 * arm + 14 * drive, 6 }, LA = { -32, 12 } }, false)
+    face(e, "Eli", (T >= CUTS[2] + 0.57) and "alarm" or "strain")
   else
     clip(e, "breathing_idle", 0.2)
     local reach = ease((T - (CUTS[3] - 0.3)) / (T_REACH - CUTS[3] + 0.3))   -- long ease: a fast reach popped in the tight insert (video_check)
@@ -825,7 +882,7 @@ local function eli(T)
     local sq = ease((s3 - 0.6) / 0.06)
     pose(e, { BF = 22 * reach - 8 * miss, BT = 14 * reach - 8 * look, HU = 10 - 30 * look, HT = -16 * look,
       RA = { 84 * reach - 26 * miss, -4 }, LA = { -20 + 48 * lift + 5 * sq, 10 * lift }, RL = -24 * reach * (1 - miss), LL = 30 * reach })
-    face(e, "Eli", (s3 >= 0.43) and "shocked2" or "worried2")
+    face(e, "Eli", (s3 >= 0.43) and "alarm" or "strain")
   end
   local dev = P.Device; used[dev] = true
   after(function()
@@ -857,10 +914,10 @@ local function street(T)
   local n2 = actor("Neighbour2")                                                       -- walks the pavement behind her, stops dead and turns
   local nx = -0.6 - 3.4 * math.min(T, 1.05)
   put(n2, O.X + nx, 3, 15.0, O.X + nx - 20, 15.0)
-  if T < 1.05 then clip(n2, "walk_in_place", T * 1.2) else clip(n2, "surprised", T - 1.05); pose(n2, { HT = 55 * ease((T - 1.05) / 0.2) }) end
+  if T < 1.05 then gait(n2, "walk", T) else clip(n2, "surprised", T - 1.05); pose(n2, { HT = 55 * ease((T - 1.05) / 0.2) }) end
   list[#list + 1] = n2
   local n1 = actor("Neighbour1"); local x1 = -52 - 3.2 * T                               -- far side pavement, walking away, looks back
-  put(n1, O.X + x1, 3, -20, O.X + x1 - 20, -20); clip(n1, "walk_in_place", T * 1.15 + 0.4); pose(n1, { HT = -50 * ease((T - 1.2) / 0.25) }, true)
+  put(n1, O.X + x1, 3, -20, O.X + x1 - 20, -20); gait(n1, "walk", T); pose(n1, { HT = -50 * ease((T - 1.2) / 0.25) }, true)
   list[#list + 1] = n1
   return list
 end
@@ -948,8 +1005,7 @@ function M.frame(i)
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   Moods.apply("mapledusk")
   if not loaded then
-    local ids = {}; for _, v in FACES do ids[#ids + 1] = v end
-    game:GetService("ContentProvider"):PreloadAsync(ids); task.wait(1); loaded = true
+    preFaces(); loaded = true
   end
   local T = i / FPS
   local s = S[shotAt(T)]; local t = T - s.t0; local u = t / s.d

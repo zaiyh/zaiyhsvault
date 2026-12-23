@@ -1,5 +1,16 @@
 # One More Second
 
+## zaiyh's V1 notes (2026-12-23, afternoon) and what changed - read this first
+
+His words: "that running / walk animation looks pretty bad ... It's not supposed to walk. Watch the whole entire Old Souls video, see how they walk, see how they run, and copy it like that, or just figure something better ... The quality looked nice. The lighting may have been a little dark, but I like the way it started. But you need to fix the running animation. And the facial expressions need to match the scene." This is NOT a `v1_yes`: V1 goes back to him with the fixes.
+
+- **Run and walk redone** (`studio/gait.lua`, joined into V1Shots and S2Shots by both build scripts). I watched all 172 s of Old Souls as half-second sheets (`out/one-more-second/os_watch/w_*.jpg`) and its walks and runs frame by frame (`run_a/b/e.jpg`: 57-60 s, 102-104 s, 158-160 s). Theirs is the classic R6 swing pushed far, not a mocap clip: straight limbs, opposite arm and leg, body pitched forward, a bounce each step. `gait(rig, "run"|"jog"|"walk", t, opts)` builds that; no shot uses `run_in_place` / `walk_in_place` any more. The old runs also leaned BACK: a bare BF tips these rigs backward (measured), so the lean is now negative BF with the hips brought back under.
+- **Faces redone** (`studio/oms_faces.py` -> `assets/roblox/talkfaces/oms/`, ids in its `ids.json` and in `OMSGateStills.lua`). Eli: alarm, awe, strain, worry, grin, smile; Mia: scared. The Eyes Down `shocked2` / `worried2` are no longer used. Per shot: s1 Eli alarm while he runs, strain in the leap, Mia scared from the moment she sees the car (1.41 s); s2 strain then alarm on "second"; s3 strain, alarm when he misses; s4 worry then awe on the find; s5 strain on the yank then awe; s6 grin; s7 strain; s8 strain then alarm as the door shuts; s9 worry then alarm on the press; s10 alarm; s11 alarm, strain through the door, grin at the end.
+- **The leap** (s1 end, s2) is now a hand-built pose (legs split, body thrown forward, head up 46 so his eyes clear the fringe for the high close-up lens) instead of one held frame of the Mixamo run.
+- **Lighting**: he said "may have been a little dark". See the grade line below for what was changed.
+- **Run and walk approved** by zaiyh on the test clip (out/one-more-second/run and walk test.mp4, made by gait_test.ps1 with workspace attribute GaitStep = 1/30): "Great. It looks awesome." That is a yes to the gait only, not 1_yes.
+- Still his to answer: V1 itself. The storyboard, the reviewer and long recordings stay closed.
+
 ## Scene 2 (s4-s11, the corridor) built ahead as stills (2026-12-23, late morning)
 
 NOT approved and NOT sent: zaiyh has not answered V1 (`v1_yes` empty). Built ahead on his words "Don't stop, continue, and get the full project done" so it is ready when he says yes to V1. If his V1 notes change the look or Eli, redo these.
