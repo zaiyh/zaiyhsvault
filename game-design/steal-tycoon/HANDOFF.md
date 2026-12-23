@@ -11,6 +11,15 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 9 AM: DEEP FREEZE, the winter event (saved, 4,651 valid / 0 invalid, never played)
+- zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is NOT built. Four pictures made with his yes (760 ElevenLabs credits): refs/concepts/winter_monster_sheet_2026-12-23.jpg (A yeti cub, B lab snowman, C snow globe, D gingerbread). Waiting for his pick, then his yes on about 35 Meshy credits. Full-size pictures: ElevenLabs flow b1ItbhFfr2tfuBKv148O, generations A QPTjwk60kyCYALm2NV1Z, B YLERvnUNCGbWi2oEzVFh, C GqNctQyxIDDKIUGrDs9u, D 1Z0DI7kiUpIBhTnLc04U.
+- New event before SPIRAL MAN in Events: luck +100, mutations 4x as likely, FROZEN featured, its own sunrise sky (ML2_EventSky7), the frozen belt and the snowfall we already had.
+- Snow on the whole map: SM_SnowCover, one mesh (about 59,000 triangles, no collision), placed once as ML2_SnowCover and only shown during this event, not during the Frostbite wave.
+  Players sink in up to 20-49 cm in the drifts along the walls, 4 cm elsewhere. Paths, pads and the belt stay clear.
+- The snow is shaped to where things stand NOW. If a shop, tree, lab or wall moves: uefn/build_winter.py PART measure, blender/snow_cover.py, PART assets.
+- Test schedule: DEEP FREEZE comes first (1 minute in), then SPIRAL MAN (about 5 minutes in). Real rotation is now 6 events.
+- Files: blender/snow_cover.py, uefn/tex/make_snow_tex.py, uefn/build_winter.py (PART measure / assets / place / sky / wire).
+
 ## 2026-12-23, 8 AM: Mystery Jar (saved, 4,645 valid / 0 invalid, never played)
 - zaiyh: "Start off with the mystery jar" (STB's Lucky Block, but our own jar monster). Pictures: refs/mystery_jar_2026-12-23.jpg, refs/mystery_jar_in_level_2026-12-23.jpg.
 - About 1 in 10 Star Side spawns is a jar (JarChance 0.1, so about every 100 s), in 6 kinds: Rare 30%, Epic 30, Legendary 22, Mythic 12, Secret 5, Extraordinary 1.
