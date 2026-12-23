@@ -29,7 +29,7 @@ shot(1, "s41 two", function(t, u, d, T)
   local x = lerp(-10.9, AT2.X, ease(t / stop) * 0.35 + clamp(t / stop) * 0.65)
   local turn = ease((t - 0.6) / 0.3)
   local f = dirLerp(V(-1, 0, 0), F2, turn)
-  local e = eli(V(x, 0, AT2.Z), f, T)
+  local e = eli(V(x, 0, lerp(7.4, AT2.Z, ease(seg(t, 0.1, 0.6)))), f, T)   -- clear of the umbrella stand by the hall mouth
   if t < stop then gait(e, "walk", t, { k = 1 - 0.5 * ease((t - 0.5) / 0.29), rate = 1.2, LA = { 58, 34 } }); pose(e, { HT = 46 * ease((t - 0.45) / 0.3) * (1 - turn), HU = 12 * ease((t - 0.45) / 0.3) }, true)
   else clip(e, "breathing_idle", T); pose(e, { HU = 16, HT = 6, LA = { lerp(58, 14, ease((t - stop) / 0.3)), 20 }, RA = { 8, 4 } }) end
   face(e, "Eli", "hurt")
@@ -97,7 +97,7 @@ local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotT
 shot(5, "s45 door", function(t, u, d, T)
   local turn = ease((t - 0.24) / 0.1); local push = ease((t - 0.35) / 0.2); local swing = ease((t - 0.45) / 0.46)
   bedroomDoor(86 * swing)
-  local e = eli(V(-40.2 - 0.9 * push, 0, 9.2), V(-1, 0, -0.1), T); clip(e, "breathing_idle", T)
+  local e = eli(V(-40.2 - 0.9 * push, 0, 8.2), V(-1, 0, 0.1), T); clip(e, "breathing_idle", T)
   pose(e, { LA = { lerp(62, 74, push) * (1 - 0.6 * swing), 10 }, RA = { 8, 4 }, BF = -10 * push * (1 - 0.5 * swing), BT = -14 * push, HU = -4 })
   face(e, "Eli", "numb")
   hallLife(T)

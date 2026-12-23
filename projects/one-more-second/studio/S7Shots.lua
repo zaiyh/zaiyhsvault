@@ -850,7 +850,7 @@ local BEDSIDE = V(2.75, 0, 9.6)                                   -- where his s
 local F_BED = V(0.64, 0, 0.77)                                    -- turned to the boxes, still 3/4 to the window lens
 local F_DOOR = V(0.1, 0, -1)                                      -- later: his back to the window, facing the door
 local function eli(p, f) local e = actor("Eli"); local q, g = rv(p.X, p.Z), rd(f.X, f.Z); put(e, O.X + q.X, 3, q.Z, O.X + q.X + g.X * 20, q.Z + g.Z * 20); return e end
-local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, -rad(a), 0)) end end
+local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, rad(90 - a), 0)) end end   -- the set is built with it open: a = 0 shut, 90 open
 
 -- the room's own life: R1 curtain, R2 dust in the sliver, R5 bulb cord, the hall light (hall 0..1), the boxes (hop =
 -- studs up, tip 0..1 = the top box goes over the edge and lands on the carpet by the door side of the bed)
@@ -1069,5 +1069,5 @@ function M.frame(i)
   return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.mood)
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
-function M.finish() bedroomDoor(0); room(0); P.FX.Pulse.Brightness = 0; P.Ghost.Light.Brightness = 0; cam.CameraType = Enum.CameraType.Fixed end
+function M.finish() bedroomDoor(90); room(0); P.FX.Pulse.Brightness = 0; P.Ghost.Light.Brightness = 0; cam.CameraType = Enum.CameraType.Fixed end
 return M

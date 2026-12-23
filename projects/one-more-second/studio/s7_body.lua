@@ -70,7 +70,7 @@ shot(1, "s46 boxes", function(t, u, d, T)
   room(T)
   local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(RW(1.5, 5.5, 15.5)); gh.Light.Brightness = 0.9; gh.Light.Range = 14
   local l0, l1 = RW(1.0, 3.5, 3.0), RW(2.5, 3.6, 8.5)
-  local p0 = RW(4.3, 4.4, 17.2); local p1 = p0 + (l1 - p0) * 0.06
+  local p0 = RW(4.3, 4.4, 17.2); local p1 = p0 + (l1 - p0) * 0.16
   return shotCam(p0, p1, l0, l1, u, T, 0.5), 44
 end)
 
@@ -126,7 +126,7 @@ shot(3, "s48 screen", function(t, u, d, T)
   room(T)
   solve(e)
   local l = e.Head.Position:Lerp(handL(e) + V(0, 0.7, 0), 0.6)
-  local p0 = l + rd(F_DOOR.X, F_DOOR.Z) * 5.0 + V(0, -0.2, 0); local p1 = p0 + (l - p0) * 0.09
+  local p0 = l + rd(F_DOOR.X, F_DOOR.Z) * 6.0 + V(0, -0.2, 0); local p1 = p0 + (l - p0) * 0.14
   return shotCam(p0, p1, l, l, u, T, 0.3), 36
 end)
 
@@ -137,7 +137,7 @@ shot(4, "s49 headlights", function(t, u, d, T)
   local hand = ease(seg(t, 0.5, 0.68)) * (1 - ease(seg(t, 1.25, 1.7)))
   local sees = ease(seg(t, 1.1, 1.22))
   local e = holder(T, { lift = 0.4, flip = 1, lean = 6 * ease(seg(t, 0, 0.3)) - 3 * flare, HU = lerp(-12, -2, flare) - 14 * sees * (1 - ease(seg(t, 1.5, 1.72))), HT = -26 * sees,
-    RA = { 8 + 62 * hand, 4 + 22 * hand }, a = 0.8 + 1.6 * flare, col = COOL:Lerp(WHITE, flare), range = 9 + 9 * flare, shadows = flare > 0.05, pic = "Screen_lunge" })
+    RA = { 8 + 62 * hand, 4 + 22 * hand }, a = 0.8 + 0.9 * flare, col = COOL:Lerp(WHITE, flare), range = 9 + 9 * flare, shadows = flare > 0.05, pic = "Screen_lunge" })
   face(e, "Eli", (flare > 0.3 and "alarm") or "dread")
   room(T)
   solve(e)
@@ -157,7 +157,7 @@ shot(5, "s50 pressed", function(t, u, d, T)
   room(T)
   solve(e)
   local l = e.Head.Position:Lerp(handL(e) + V(0, 0.7, 0), 0.6)
-  local p0 = l + rd(F_DOOR.X, F_DOOR.Z) * 4.6 + V(0, -0.2, 0); local p1 = p0 + (l - p0) * 0.09
+  local p0 = l + rd(F_DOOR.X, F_DOOR.Z) * 5.4 + V(0, -0.2, 0); local p1 = p0 + (l - p0) * 0.18
   return shotCam(p0, p1, l, l, u, T, 0.3), 36
 end)
 
@@ -190,6 +190,7 @@ shot(7, "s52 shook", function(t, u, d, T)
   local e = holder(T, { lift = 0.5 + 0.3 * grab, flip = 1, RA = { 8 + 40 * grab, 4 + 58 * grab }, HU = lerp(-16, 6, ease(seg(t, 0.4, 0.5))), HT = 10 * ease(seg(t, 1.0, 1.15)), DY = 0.12 * (h1 + h2), lean = 6 * grab, a = 0.8 })
   face(e, "Eli", t > 0.44 and "alarm" or "numb")
   room(T, { hop = 0.2 * h1 + 0.26 * h2, tip = tip, hall = dead, shake = ease(seg(t, 0, 0.4)) * (1 - 0.5 * ease(seg(t, 1.0, 1.4))), fall = ease(seg(t, 0.44, 1.2)) })
+  local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(RW(0.5, 5.5, 14.5)); gh.Light.Brightness = 1.2; gh.Light.Range = 14   -- moonlight on his back and the boxes
   local l = RW(3.0, 3.0, 7.5)
   local p1 = RW(-3.4, 4.3, 18.9); local p0 = p1 + (l - p1) * 0.08
   local cf = shotCam(p0, p1, l, l, u, T, 0.6 + 2.2 * (h1 + h2))

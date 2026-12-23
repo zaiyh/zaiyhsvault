@@ -90,7 +90,7 @@ shot(2, "s35 ran", function(t, u, d, T)
   local wave = ease((t - 0.45) / 0.4)
   pose(e, { LA = { 30 * wave, 12 * wave }, HU = 2 })
   local l = W(1.9, 3.3, 6.7)
-  local p0 = W(4.8, 3.5, 2.2); local p1 = p0 + (l - p0) * 0.12
+  local p0 = W(6.2, 3.7, 1.3); local p1 = p0 + (l - p0) * 0.10
   return shotCam(p0, p1, l, l, u, T, 0.7), 44
 end)
 
@@ -107,7 +107,7 @@ shot(3, "s36 thatboy", function(t, u, d, T)
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + f.X * 20, q.Z + f.Z * 20); clip(m, "breathing_idle", T)
   local grab = ease((t - 0.37) / 0.1) * (1 - ease((t - 0.82) / 0.12))
   local jab = 8 * bump(t, 0.17, 0.05)
-  pose(m, { RA = { 6 + jab, lerp(86 + jab, 30, grab) }, LA = { 8 + 58 * grab, 4 - 40 * grab }, HT = lerp(72, -66, look),   -- her hand goes to her own strap at the chest (up at the loop it covered her face) HU = 6 + 6 * bump(t, 0.75, 0.1),
+  pose(m, { RA = { 6 + jab, lerp(86 + jab, 30, grab) }, LA = { 8 + 58 * grab, 4 - 40 * grab }, HT = lerp(72, -18, look),   -- her hand goes to her own strap at the chest (up at the loop it covered her face) HU = 6 + 6 * bump(t, 0.75, 0.1),
     BF = 10 * yank, DY = 0.12 * bump(t, 0.75, 0.12) })
   face(m, "Mia", said(T, 44.82, 45.95) and "talk" or "")
   bag(m, 0.35 * yank)

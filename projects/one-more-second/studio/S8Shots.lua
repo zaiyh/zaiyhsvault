@@ -850,7 +850,7 @@ local BEDSIDE = V(2.75, 0, 9.6)
 local BACKED = V(3.0, 0, 10.5)                                    -- one step back, against the boxes
 local F_DOOR = V(-0.1, 0, -1)
 local function at(who, p, f) local r = actor(who); local q, g = rv(p.X, p.Z), rd(f.X, f.Z); put(r, O.X + q.X, 3, q.Z, O.X + q.X + g.X * 20, q.Z + g.Z * 20); return r end
-local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, -rad(a), 0)) end end
+local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, rad(90 - a), 0)) end end   -- the set is built with it open: a = 0 shut, 90 open
 local function wallE(on) local w = piece("StoreWallE"); if w then w:PivotTo(home(w) + V(0, on and 0 or -400, 0)) end end
 
 local function room(T, o)   -- the room after the shaking: the top box on the carpet, the hall light dead
@@ -912,7 +912,7 @@ shot(1, "s53 boot", function(t, u, d, T)
   man(T, V(0, 0, z), V(0, 0, 1), { walk = t * 1.15, k = 1 - ease(seg(t, 0.5, 0.66)), hood = 26 })
   room(T, { hop = 0.12 * land })
   local l = RW(0.1, 1.5, 0.4)
-  local p0 = RW(2.6, 0.9, 4.2); local p1 = p0 + (l - p0) * 0.10
+  local p0 = RW(1.7, 0.9, 5.2); local p1 = p0 + (l - p0) * 0.10
   return shotCam(p0, p1, l, l + V(0, 0.5, 0), u, T, 0.5 + 2 * land), 44
 end)
 
@@ -1055,5 +1055,5 @@ function M.frame(i)
   return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.mood)
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
-function M.finish() bedroomDoor(0); wallE(true); room(0, { tip = 0, hall = 1 }); P.FX.Pulse.Brightness = 0; P.Ghost.Light.Brightness = 0; cam.CameraType = Enum.CameraType.Fixed end
+function M.finish() bedroomDoor(90); wallE(true); room(0, { tip = 0, hall = 1 }); P.FX.Pulse.Brightness = 0; P.Ghost.Light.Brightness = 0; cam.CameraType = Enum.CameraType.Fixed end
 return M
