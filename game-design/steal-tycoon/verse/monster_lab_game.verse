@@ -1,10 +1,10 @@
 # Monster Lab engine v2: 8 labs on the Blender map, the slime belt, buy, earn, collect, steal, carry, drop, save,
 # step-on lock pad (60 s, relock only from home), spawn at your own lab, non-lethal combat (knockback + stun +
-# knock-out that drops carried jars) with 4 weapon tiers from item granters.
-# Every jar is a pre-placed prop from a pool (ShelfJars: 6 per lab, BeltJars: one per belt button); Verse shows,
+# knock-out that drops carried jars). Saving: lab_save + SavePlayer. Every number a designer may tune is an @editable.
+# Every aura disc is a pre-placed prop from a pool (ShelfJars: 8 per lab, BeltJars: one per belt button); Verse shows,
 # hides, moves and recolours them. Rarity/mutation tables and RollJar live in jar_roll.verse (same module).
-# shortcut: rebirth, events, shop items, leaderboard and real monster models come in later stages (DESIGN.md).
 using { /Fortnite.com/Devices }
+using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Characters }
 using { /Fortnite.com/Game }
 using { /Fortnite.com/UI }
@@ -19,9 +19,10 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
 using { HypeHUD.MonsterLabHUD }   # WBP_MonsterLabHUD, exported by HypeHUD
 using { HypeHUD.MonsterShop }     # WBP_MonsterShop (shop demo), exported by HypeHUD
+using { HypeHUD.ItemShop }        # WBP_ItemShop: hands, speed, turret, cloak, traps (9 cards)
 using { HypeHUD.LuckShop }        # WBP_LuckShop: UPGRADE LUCK screen (4 rows, click or D-pad)
 using { HypeHUD.Rebirth }         # WBP_Rebirth: rebirth stand screen
-using { HypeHUD.Settings }        # WBP_Settings: settings stand screen (stats; toggles not wired yet)
+using { HypeHUD.Settings }        # WBP_Settings: settings stand screen (stats, music and sound switches)
 using { HypeHUD.MonsterCard }     # WBP_MonsterCard: level up / sell a shelf monster
 using { HypeHUD.Collection }      # WBP_Collection: monster book, one page per mutation
 using { HypeHUD.WaveShop }        # WBP_WaveShop: buy a mutation wave for the belt
@@ -36,13 +37,15 @@ LabSignMsg<localizes>(Who:agent, State:string):message = "{Who}'s LAB\n{State}"
 
 ShelvesPerLab:int = 8
 
-# Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else (Species + 1) * 10000 + Rarity * 100 + Mutation.
+# Saved per player between sessions. Jars: one entry per shelf, -1 = empty, else
+# Title * 1000000000 + Trait * 10000000 + (Species + 1) * 10000 + Rarity * 100 + Mutation.
+# Once the game is public: only ever add fields, each with a default (Epic refuses anything else, and old saves must load).
 lab_save := class<final><persistable>:
     Version:int = 1
     Cash:float = 500.0
     Rebirths:int = 0
     Jars:[]int = array{}
-    Tier:int = 1
+    Tier:int = 1            # slap strength from rebirths (1-4)
     Luck:int = 0
     Best:int = -1          # highest rarity ever bought (x2 milestone rewards)
     Boost:float = 0.0      # seconds of x2 money left
@@ -61,11 +64,19 @@ lab_save := class<final><persistable>:
     Streak:int = 0          # days in a row joined
     QuestDay:int = 0        # UTC day the quest progress belongs to
     QuestProg:[]int = array{}   # progress per daily quest (QuestGoals order)
-    Traps:int = 0           # traps set at the lab door
+    Traps:int = 0           # traps bought and not sprung yet (in hand + lying on the map)
     Redeemed:[]int = array{}    # codes already used
     Steals:int = 0          # monsters stolen in total (leaderboard)
     SpinPrize:int = -1      # wheel wedge won but not handed over yet (left while the wheel was turning)
     QueuedWaves:[]int = array{}   # bought mutation waves still waiting in a server queue (they follow you to the next server)
+    # Item Shop (2026-12-22)
+    Hands:[]int = array{}   # hands bought (ids 1-4; the slime hand is free)
+    Hand:int = 0            # hand in use
+    HasSpeed:logic = false
+    HasTurret:logic = false
+    Cloaks:int = 0          # Ghost Cloak uses left
+    MusicOff:logic = false  # Settings switches (2026-12-23)
+    SfxOff:logic = false
 
 var Saves:weak_map(player, lab_save) = map{}
 
@@ -128,8 +139,19 @@ SpinOddsText():string =
     for (I -> W : WheelWeights, N := WheelShort[I]) do set Out += "{N}  {W}%\n"
     Out + "(Free Mutation: each of the 12 mutations equally likely; your monster keeps the better one)"
 
+# Exact fusion odds (DoFuse), built from the same tables. FuseInfo in vbucks_store.verse says the same in fixed text.
+FusionOddsText():string =
+    var Total:float = 0.0
+    for (M : Mutations) do set Total += M.Weight
+    var Out:string = "Same tier 60%\nNext tier 30%\nNext tier + mutation 10%\n(each of the 12 equally likely)\n\nSame tier's mutation:\nnone"
+    for (I -> M : Mutations, M.Weight > 0.0) do set Out += "{if (I > 0) then ", {M.Name}" else ""} {Pct(M.Weight * 100.0 / Total)}"
+    set Out += "\n\nSecret and up, title:\nnone"
+    for (I -> T : Titles) do set Out += "{if (I > 0) then ", {T.Name}" else ""} {Pct(T.Chance)}"
+    Out
+
 JarCost(J:jar_roll):float =
-    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult else 0.0
+    Ti := if (T := Titles[J.Title]) then T.CostMult else 1.0
+    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult * Ti else 0.0
 
 shelf_slot := class:
     var Roll:?jar_roll = false
@@ -138,19 +160,16 @@ shelf_slot := class:
     var WalkId:int = 0              # bumped to cancel a walk in progress
     var Level:int = 1               # level-up card; back to 1 when a new monster lands here
 
-# The dressing props of one look in one lab (walls, lights, pipes...). Only the props of the look in use are shown.
-
 lab := class:
     Index:int
     var Owner:?player = false
     var Pending:float = 0.0         # money waiting on the collect pad
+    var Offline:float = 0.0         # how much of it is offline cash
     var Slots:[]shelf_slot = array{}
     var Locked:logic = false
     var LockLeft:int = 0
     var LockGen:int = 0             # bumped to cancel a running lock (owner left)
     var Thieves:int = 0             # monsters being carried out right now (heist alarm)
-    var Traps:[]creative_prop = array{}   # armed traps inside the door
-    var TrapAt:[]int = array{}            # spot index (0..TrapMax-1) of each trap
     var TurretLeft:float = 0.0            # seconds left on this lab's stun turret, 0 = none
 
 belt_item := class:
@@ -182,7 +201,6 @@ lab_handler := class:
     OnHome(A:agent):void = Game.HomeEntered(A, Lab)
     OnCollect(A:agent):void = Game.CollectEntered(A, Lab)
     OnLock(A:agent):void = Game.LockPressed(A, Lab)
-    OnTrap(A:agent):void = Game.TrapPressed(A, Lab)
 
 code_handler := class:
     Game:monster_lab_game
@@ -204,10 +222,6 @@ shop_open_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.StoreAgent(A)   # hub-middle store stall -> real V-Bucks Lab Store
 
-upgrade_handler := class:
-    Game:monster_lab_game
-    OnPress(A:agent):void = Game.UpgradePressed(A)
-
 wave_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.OpenWaves(A)
@@ -220,22 +234,34 @@ spin_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.OpenSpin(A)
 
-# Back-wall stands in every lab (build: ML2_Stand<Kind><Lab>). Any lab's stand works for any player.
+# Back-wall stands in every lab (build: ML2_Stand<Kind><Lab>). Only the lab's owner can open them (zaiyh 2026-12-22: in someone else's lab you can only steal).
 rebirth_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.OpenRebirth(A)
+    Lab:int
+    OnPress(A:agent):void =
+        Mine := Game.OwnLab(A, Lab)
+        if (Mine?) then Game.OpenRebirth(A)
 
 settings_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.OpenSettings(A)
+    Lab:int
+    OnPress(A:agent):void =
+        Mine := Game.OwnLab(A, Lab)
+        if (Mine?) then Game.OpenSettings(A)
 
 shop_kiosk_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.OpenShop(A)
+    Lab:int
+    OnPress(A:agent):void =
+        Mine := Game.OwnLab(A, Lab)
+        if (Mine?) then Game.OpenShop(A)
 
 collect_handler := class:
     Game:monster_lab_game
-    OnPress(A:agent):void = Game.OpenBook(A)
+    Lab:int
+    OnPress(A:agent):void =
+        Mine := Game.OwnLab(A, Lab)
+        if (Mine?) then Game.OpenBook(A)
 
 # A timed event: new sky, extra belt luck, more mutations and one featured mutation.
 event_info := struct<computes>:
@@ -245,7 +271,7 @@ event_info := struct<computes>:
     MutBoost:float
     Featured:int       # index into Mutations
     Pitch:string
-    FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 3x as fast
+    FeaturedTrait:int = 0   # index into Traits: Star Side drops it far more often and comes 2x as fast
     Belt:int = 0            # index into BeltMats: the belt's glow colour while it runs (0 = normal green)
     Strike:int = 0          # index into Traits: strikes hit random lab monsters and give them this trait (0 = none)
 
@@ -260,29 +286,26 @@ Events:[]event_info = array:
     # Weekly, always last in the list (MeltIdx): never in the normal rotation.
     event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
 
+item_shop_handler := class:
+    Game:monster_lab_game
+    OnPress(A:agent):void = Game.OpenItems(A)
+
 luck_handler := class:
     Game:monster_lab_game
     OnPress(A:agent):void = Game.OpenLuckShop(A)
-
-shop_handler := class:
-    Game:monster_lab_game
-    Tier:int
-    OnPress(A:agent):void = Game.BuyTier(A, Tier)
 
 monster_lab_game := class(creative_device):
     @editable ShelfButtons:[]button_device = array{}     # 8 labs x 8 plinths, lab-major
     @editable ShelfJars:[]creative_prop = array{}        # same order as ShelfButtons
     @editable Doors:[]barrier_device = array{}           # one per lab
-    @editable LockPads:[]mutator_zone_device = array{}   # step on it to lock your door
-    @editable LockButtons:[]button_device = array{}      # or press E at the lock panel (same lock)
+    @editable Doors2:[]barrier_device = array{}          # upstairs door at the outside stairs, one per lab; same lock as Doors
+    @editable LockPads:[]mutator_zone_device = array{}   # step on it to lock both doors: 8 downstairs, then the same 8 upstairs
     @editable ColorTags:[]billboard_device = array{}     # build_colortags.py: rarity-coloured tag pools, Common..Mythic
     @editable TagPoolSizes:[]int = array{50, 40, 30, 20, 14, 10}   # ColorTags per rarity, same order; others use the white tags
     @editable LockSigns:[]billboard_device = array{}     # over each door: OPEN / LOCKED 42s
     @editable HomeZones:[]mutator_zone_device = array{}  # covers the lab: deliver stolen jars here
     @editable CollectPads:[]mutator_zone_device = array{}
     @editable Spawners:[]player_spawner_device = array{}  # first 8 = in front of each lab (index = lab), rest = hub
-    @editable Granters:[]item_granter_device = array{}    # weapon tier 1..4
-    @editable TierButtons:[]button_device = array{}       # buy tier 2..4
     @editable MonsterCries:[]audio_player_device = array{}   # one cry per species, same order as MonsterNames (sfx/cries)
     @editable StealAlarm:audio_player_device = audio_player_device{}  # ML2_AudioAlarm: siren at a lab being robbed
     @editable StealAlarms:[]audio_player_device = array{}  # ML2_AudioAlarm0-7: one siren per lab (falls back to StealAlarm)
@@ -291,11 +314,8 @@ monster_lab_game := class(creative_device):
     @editable MusicPlayer:audio_player_device = audio_player_device{}   # ML2_AudioMusic, loops Music_Lab
     var MusicOff:[player]logic = map{}
     var SfxOff:[player]logic = map{}
-    @editable UpgradeButtons:[]button_device = array{}   # one per lab, beside its spawn: buys the next weapon tier
-    @editable UpgradeSigns:[]billboard_device = array{}   # unused: kept so the level data can be emptied
-    @editable ShopButtons:[]button_device = array{}       # store stall counter: opens the Lab Store (the old demo OpenShop has no caller)
+    @editable ShopButtons:[]button_device = array{}       # store stall counter: opens the Lab Store
     @editable ShopSigns:[]billboard_device = array{}      # sign over each shop button
-    @editable TierPrices:[]float = array{100000.0, 10000000.0, 250000000.0}   # ~10 / 30 / 100 min of play (sim, no rebirth or steals)
     @editable BeltButtons:[]button_device = array{}
     @editable BeltJars:[]creative_prop = array{}          # now the glowing rarity ring under each monster
     @editable MonsterAssets:[]creative_prop_asset = array{}   # PB_Mon_<Name>, same order as MonsterNames
@@ -316,7 +336,10 @@ monster_lab_game := class(creative_device):
     @editable LookKits:[]creative_prop = array{}
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
-    @editable TagHeight:float = 55.0                      # cm from the monster's head to the tag text centre
+    @editable TitleTags:[]billboard_device = array{}      # build_titles.py: pre-coloured, Destroyer..Omnipotent
+    @editable TitlePoolSizes:[]int = array{12, 8, 6, 4}   # TitleTags per title, same order
+    @editable TitleUp:float = -45.0                       # puts the title on the tag's empty second line (measured in the editor)
+    @editable TagHeight:float = 75.0                      # cm from the monster's head to the tag text centre
     @editable TagLift:float = 113.0                       # billboard text offset: 81 cm x the tag actors' 1.4 scale
     @editable TagCeilingZ:float = 1470.0                  # glass labs: inside a lab the tag text centre stays ~80 cm under the floor-2 slab (1552)
     @editable LabFrontY:float = 2452.0                    # |Y| past the lab fronts = inside a lab
@@ -328,10 +351,10 @@ monster_lab_game := class(creative_device):
     @editable BeltLength:float = 13200.0                 # the belt runs from this device along +X
     @editable BeltSeconds:float = 30.0
     # Star Side (zaiyh 2026-12-20): a star gate beside the belt; its path joins the main belt. Only traited monsters
-    # (RollStar), much rarer than the main belt. Empty StarGates = no Star Side.
+    # (RollStar): fewer than the main belt, but this is where Legendary and up mostly come from. Empty StarGates = no Star Side.
     @editable StarGates:[]creative_prop = array{}         # the star gate mesh; monsters walk out of its front
     @editable StarMergeAt:float = 932.0                   # where the star lane turns into the main belt: distance along the main belt
-    @editable StarEvery:float = 75.0                      # seconds between Star Side spawns (main belt: SpawnEvery)
+    @editable StarEvery:float = 10.0                      # seconds between Star Side spawns (main belt: SpawnEvery); was 75, zaiyh 2026-12-22 "I barely see anything come out"
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
@@ -347,7 +370,6 @@ monster_lab_game := class(creative_device):
     @editable WaveButtons:[]button_device = array{}      # wave portal in the hub
     @editable FuseButtons:[]button_device = array{}      # fusion machine in the hub
     @editable WaveMinutes:float = 5.0        # how long a bought wave lasts
-    @editable WaveRefreshMinutes:float = 30.0
     @editable SettingsButtons:[]button_device = array{}  # ML2_StandSettings<L>Btn
     @editable CollectButtons:[]button_device = array{}   # ML2_StandCollect<L>Btn
     @editable ShopKioskButtons:[]button_device = array{} # ML2_StandShop<L>Btn: Rebirth Shop
@@ -355,14 +377,19 @@ monster_lab_game := class(creative_device):
     @editable RebirthLuck:int = 10           # luck needed for rebirth 1; +RebirthLuckStep per rebirth after (zaiyh 2026-12-20)
     @editable RebirthLuckStep:int = 10
     @editable RebirthLockBonus:float = 10.0  # seconds of door lock added per rebirth
-    @editable OfflineShare:float = 0.25      # share of base income paid for time away
-    @editable OfflineMaxHours:float = 6.0
+    @editable OfflineShare:float = 0.5       # offline cash: share of your income paid for time away
+    @editable OfflineMaxHours:float = 12.0   # and for how long at most
     @editable WheelDisc:creative_prop = creative_prop{}   # SM_LuckyWheel disc on the Meshy stand; spins on its axle
     @editable WheelDir:float = -1.0                        # editor test: +45 deg about the axle moves wedge 7 to the pointer, so -1 lands wedge K
-    @editable SpinSeconds:float = 6.0
+    @editable SpinSeconds:float = 6.0                       # sfx/wheel_sound.py ticks to this length: change both
+    @editable WheelCam:gameplay_camera_fixed_point_device = gameplay_camera_fixed_point_device{}   # pulls you in while the screen is open
+    @editable WheelSound:audio_player_device = audio_player_device{}
     @editable SpinEvery:float = 1800.0                   # seconds of play between free spins (zaiyh: 30 min)
     @editable FirstSpin:float = 0.0                      # first spin is free on join (zaiyh 2026-12-20)
     @editable SecondSpin:float = 900.0                   # then 15 min to the 2nd, then SpinEvery (30 min) each
+    @editable RushFirst:float = 540.0                    # first MONEY RUSH about 9 min in, then about every 27 min
+    @editable RushEvery:float = 1620.0
+    @editable RushSeconds:float = 180.0
     @editable EventSkies:[]day_sequence_device = array{} # one sky per event, faded in while it runs
     @editable FirstEvent:float = 360.0                   # first event 6 min after the server starts
     @editable EventSeconds:float = 720.0                 # each event lasts 12 min
@@ -372,6 +399,19 @@ monster_lab_game := class(creative_device):
     @editable MeteorProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Meteor: falls on a monster in a METEOR SHOWER
     @editable BoltProp:creative_prop_asset = DefaultCreativePropAsset     # PB_Bolt: flashes on a monster in LAB LIGHTNING
     @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
+    # Waves and events (wave_show.verse): props waiting under the map, three wave skies (Toxic, Frozen, Shadow) and the sounds.
+    @editable WaveWall:creative_prop = creative_prop{}
+    @editable Rain:creative_prop = creative_prop{}        # build_rain.py: blood, acid, fire, sparks, rain, slime, snow or ash, by look
+    @editable RainSounds:[]audio_player_device = array{}  # rain, fire, wind loops
+    @editable Geysers:[]creative_prop = array{}
+    @editable ShowRocks:[]creative_prop = array{}
+    @editable ShowBolts:[]creative_prop = array{}
+    @editable WaveSkies:[]day_sequence_device = array{}
+    @editable WaveSound:audio_player_device = audio_player_device{}
+    @editable EventSound:audio_player_device = audio_player_device{}
+    @editable RumbleSound:audio_player_device = audio_player_device{}
+    @editable ThunderSound:audio_player_device = audio_player_device{}
+    @editable MeteorSound:audio_player_device = audio_player_device{}
     @editable StrikeRoofZ:float = 2350.0                 # strikes land on the lab roof over the monster (the shelves are indoors)
     @editable MeltdownAt:float = 72000.0                 # weekly LAB MELTDOWN: seconds after Saturday 00:00 UTC (72000 = 20:00 UTC = 3 pm EST)
     @editable MeltdownSeconds:float = 1800.0             # it lasts 30 min
@@ -380,7 +420,7 @@ monster_lab_game := class(creative_device):
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
     @editable KnockOutSeconds:float = 2.5
-    @editable TierPush:[]float = array{9.0, 14.0, 20.0, 28.0}   # horizontal knockback, m/s
+    @editable TierPush:[]float = array{9.0, 14.0, 20.0, 28.0}   # knockback, m/s, per rebirth tier; a hand uses its own number if that's higher
     @editable TierStun:[]float = array{0.5, 0.8, 1.1, 1.4}      # seconds
     @editable SlapReach:float = 300.0      # cm
     @editable SlapCooldown:float = 0.8     # seconds between slaps
@@ -405,7 +445,6 @@ monster_lab_game := class(creative_device):
     @editable NextItemTrigger:input_trigger_device = input_trigger_device{}   # Creative Input: Custom 10 (Next Item)
     @editable UseItemTrigger:input_trigger_device = input_trigger_device{}    # Creative Input: Custom 1 (Fire)
     var BarSel:[player]int = map{}   # HypeHUD widget (game-design/steal-tycoon/ui/)
-    var MenuOpen:[player]logic = map{}
     var BarItems:[player][]monster_bar_item = map{}
     var Shops:[player]WBP_MonsterShop = map{}
     var ShopOpen:[player]logic = map{}
@@ -449,22 +488,30 @@ monster_lab_game := class(creative_device):
     @editable QuestBonusBoost:float = 600.0   # all 3 done: seconds of x2 money
     var QuestDay:[player]int = map{}
     var QuestProg:[player][]int = map{}
-    # Lab traps (2026-12-21): the owner buys up to TrapMax at the lab's TRAP button; they sit just inside the door.
-    # A thief who steps on one is stunned (TrapStun) and drops what they carry; the trap is used up.
-    @editable TrapButtons:[]button_device = array{}   # one per lab, ML2_L#_TrapBtn
+    # Item Shop (item_shop.verse has the prices)
+    @editable ItemButtons:[]button_device = array{}      # Item Shop stall: opens the ITEM SHOP screen
+    @editable ItemSign:?billboard_device = false         # ML2_ItemSign over the stall
+    var ItemScreens:[player]WBP_ItemShop = map{}
+    var OwnedHands:[player][]int = map{}
+    var HandOn:[player]int = map{}
+    var HasSpeed:[player]logic = map{}
+    var HasTurret:[player]logic = map{}
+    var TurretReady:[player]float = map{}   # sim time the next turret can go down
+    var Cloaks:[player]int = map{}
+    var TrapStock:[player]int = map{}       # in hand; the ones on the map are in PlacedTraps
+    var PlacedTraps:[]placed_trap = array{}
+    # Traps: put down anywhere except in someone else's lab. Whoever steps on one (not its owner) is stunned (TrapStun) and
+    # drops what they carry; the trap is used up. Up to TrapMax on the map per player.
     @editable TrapProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Trap
     @editable TrapStun:movement_modulator_device = movement_modulator_device{}   # ML2_TrapStun
-    @editable TrapCost:float = 25000.0
     @editable TrapMax:int = 3
-    @editable TrapInset:float = 260.0   # cm inside the door
-    @editable TurretCost:float = 100000.0
     @editable TurretSecs:float = 60.0
+    @editable TurretWait:float = 120.0    # recharge once it runs out
     @editable ZapFreeze:float = 1.0       # seconds frozen by a zap
     @editable ZapSafe:float = 3.0         # then this long before the turret can zap them again
     @editable TurretTimers:[]billboard_device = array{}   # ML2_TurretTimer0-7: the countdown over each lab's turret
     @editable ZapSound:audio_player_device = audio_player_device{}   # ML2_AudioZap, moved to the hit
     var ZapSafeUntil:[player]float = map{}
-    @editable CloakCost:float = 50000.0   # per use
     @editable CloakSecs:float = 10.0
     @editable CloakWait:float = 45.0      # from the moment it ends
     @editable GhostClass:class_and_team_selector_device = class_and_team_selector_device{}   # ML2_GhostSelector: class 2 = class 1 without a name tag
@@ -505,7 +552,7 @@ monster_lab_game := class(creative_device):
     var EventNow:int = -1                # index into Events, -1 = none
     var NextEventAt:float = 0.0          # simulation time the next normal event starts
     var TestMeltDone:logic = false
-    var EventLeft:float = 0.0    # popup mode: 0 = weapon upgrade, N > 0 = buying +N luck
+    var EventLeft:float = 0.0
     var Stunned:[agent]logic = map{}
     var HitSubs:[agent][]cancelable = map{}   # damage/elimination subscriptions, replaced on each spawn (not stacked)
     var LastHit:[agent]float = map{}
@@ -513,6 +560,8 @@ monster_lab_game := class(creative_device):
     var PoolUser:[]int = array{}   # per ColorTags entry: the tag key using it, -1 = free
     var KeyPool:[]int = array{}    # per tag key: its ColorTags index, -1 = its white tag
     var BeltMon:[]?creative_prop = array{}
+    var TitleUser:[]int = array{}  # per TitleTags entry: the tag key using it, -1 = free
+    var SmoothBelt:logic = true    # keyframed belt rides work here (Glide checks)
 
     # ---------- monster props ----------
     # The old jar prop now shows SM_Aura: a rarity-coloured glow column around the monster, fading upward.
@@ -545,7 +594,66 @@ monster_lab_game := class(creative_device):
         else false
     TagOf(Key:int)<transacts>:?billboard_device =
         if (I := KeyPool[Key], I >= 0, T := ColorTags[I]) then option{T} else WhiteTag(Key)
+    TitleOf(Key:int)<transacts>:?billboard_device =
+        var Found:?billboard_device = false
+        for (I -> U : TitleUser, U = Key, T := TitleTags[I]) do set Found = option{T}
+        Found
+    ReleaseTitle(Key:int):void =
+        for (I -> U : TitleUser, U = Key, T := TitleTags[I]):
+            T.HideText()
+            if (set TitleUser[I] = -1) {}
+    # The title's own coloured line, or none: no title, or that pool is empty (the name then starts with the title instead).
+    TakeTitle(Key:int, Title:int):?billboard_device =
+        ReleaseTitle(Key)
+        var Got:int = -1
+        if (Title > 0):
+            var Start:int = 0
+            for (I := 0..Title - 2, N := TitlePoolSizes[I]) do set Start += N
+            End := if (N := TitlePoolSizes[Title - 1]) then Start + N else Start
+            for (I := Start..End - 1, Got < 0, U := TitleUser[I], U < 0) do set Got = I
+            if (Got >= 0, set TitleUser[Got] = Key) {}
+        if (T := TitleTags[Got]) then option{T} else false
+    # A Fortnite billboard points one fixed way, so from beside the belt the tags were edge-on. Tags turn to the nearest player.
+    FaceRot(At:vector3, Keep:rotation)<transacts>:rotation =
+        var Best:float = 4000.0
+        var Rot:rotation = Keep
+        for (P : GetPlayspace().GetPlayers(), Ch := P.GetFortCharacter[], Eye := Ch.GetTransform().Translation, D := DistanceXY(Eye, At), D < Best, D > 60.0):
+            set Best = D
+            set Rot = MakeRotationFromYawPitchRollDegrees(RadiansToDegrees(ArcTan(Eye.Y - At.Y, Eye.X - At.X)) + 90.0, 0.0, 0.0)
+        Rot
+    # Tags of monsters standing in the labs (moving ones turn as they move). Only sends a move when the player has gone round ~12 degrees.
+    FaceTags()<suspends>:void =
+        loop:
+            Sleep(0.4)
+            for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, Idx := L * ShelvesPerLab + S, Home := ShelfHome[Idx], T := TagOf(Idx)?):
+                Now := T.GetTransform().Rotation
+                if (Distance(FaceRot(Home.Translation, Now).GetLocalForward(), Now.GetLocalForward()) > 0.2) then spawn{ MoveTag(Idx, Home.Translation, Roll, 0.3) }
+    # A belt tag's ride, in half-second steps so it can keep turning; every step aims at where the monster will be by then.
+    RideTag(Key:int, Roll:jar_roll, From:vector3, To:vector3, Secs:float)<suspends>:void =
+        T0 := GetSimulationElapsedTime()
+        loop:
+            Was := GetSimulationElapsedTime()
+            Done := (Was - T0) / Secs
+            if (Done >= 0.999) then break
+            Next := Min(1.0, Done + 0.5 / Secs)
+            MoveTag(Key, From + (To - From) * Next, Roll, Max(0.05, (Next - Done) * Secs))
+            if (GetSimulationElapsedTime() <= Was) then Sleep(0.1)   # the move was refused
+    # On the tag's second line, 5 cm in front of it: two signs in the same plane flicker black.
+    TitleAt(Tag:vector3, Rot:rotation)<transacts>:transform =
+        transform{Translation := Tag + vector3{X := 0.0, Y := 0.0, Z := TitleUp} - Rot.GetLocalRight() * 5.0, Rotation := Rot, Scale := vector3{X := 1.4, Y := 1.4, Z := 1.4}}
+    # Moves a monster's floating text, with its title line if it has one.
+    MoveTag(Key:int, Pos:vector3, Roll:jar_roll, Secs:float)<suspends>:void =
+        At := TagAt(Pos, Roll)
+        Rot := FaceRot(At, if (T := TagOf(Key)?) then T.GetTransform().Rotation else IdentityRotation())   # one angle for both signs
+        sync:
+            block:
+                if (T := TagOf(Key)?) then T.MoveTo(At, Rot, Secs) else Sleep(Secs)
+            block:
+                if (T := TitleOf(Key)?):
+                    To := TitleAt(At, Rot)
+                    T.MoveTo(To.Translation, To.Rotation, Secs)
     ReleaseTag(Key:int):void =
+        ReleaseTitle(Key)
         if (T := TagOf(Key)?) then T.HideText()
         if (I := KeyPool[Key], I >= 0, set PoolUser[I] = -1, set KeyPool[Key] = -1) {}
     TakeTag(Key:int, Rarity:int):?billboard_device =
@@ -559,22 +667,29 @@ monster_lab_game := class(creative_device):
             for (I := Start..End - 1, Got < 0, U := PoolUser[I], U < 0) do set Got = I
             if (Got >= 0, set PoolUser[Got] = Key, set KeyPool[Key] = Got) {}
             TagOf(Key)
-    TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1):string =
-        Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
-        if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
-        else if (R := Rarities[Roll.Rarity], R.Buyable?) then "{Head}\nCOST ${Short(JarCost(Roll))}"
-        else "{Head}\nSTEAL ONLY"
+    TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1, ?TitleLine:logic = false):string =
+        Pay := "+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
+        Head := "{JarLabel(Roll)}\n{Pay}"
+        # a sign shows three lines at most: name, the empty line the title fills, money and price together
+        if (TitleLine?) then "{JarName(Roll)}\n \n{Pay}  {if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
+        else if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
+        else "{Head}\nCOST ${Short(JarCost(Roll))}"
     ShowTag(Key:int, Roll:jar_roll, Pos:vector3, Price:logic, ?Lv:int = 1):void =
         Lent := TakeTag(Key, Roll.Rarity)
         if (T := Lent?):
-            T.SetText(MakeMsg(TagText(Roll, Price, ?Lv := Lv)))
-            if (T.TeleportTo[TagAt(Pos, Roll), T.GetTransform().Rotation]) {}
+            Line := TakeTitle(Key, Roll.Title)
+            if (Ti := Line?):
+                Ti.SetText(MakeMsg(TitleName(Roll)))
+                if (Ti.TeleportTo[TitleAt(TagAt(Pos, Roll), FaceRot(Pos, T.GetTransform().Rotation))]) {}
+                Ti.ShowText()
+            T.SetText(MakeMsg(TagText(Roll, Price, ?Lv := Lv, ?TitleLine := if (Line?) then true else false)))
+            if (T.TeleportTo[TagAt(Pos, Roll), FaceRot(Pos, T.GetTransform().Rotation)]) {}
             T.ShowText()
-    # Each species' own cry, played where the monster is (buy, grab to steal, stolen home).
-    Cry(Roll:jar_roll, Pos:vector3):void =
+    # Each species' own cry, straight into these players' ears (the devices are Instigator Only, no distance fade): buying,
+    # grabbing one to steal, getting it home. 2026-12-22: as quiet sounds in the world zaiyh never heard one.
+    Cry(Roll:jar_roll, Who:[]agent):void =
         if (D := MonsterCries[SpeciesOf(Roll)]):
-            if (D.TeleportTo[Pos, IdentityRotation()]) {}
-            D.Play()
+            for (A : Who, P := player[A], not SfxOff[P]?) do D.Play(P)
     # Worth fighting over: Legendary+, an Epic with a big mutation (x4+), or any Prism (x10).
     IsHype(Roll:jar_roll)<transacts>:logic =
         Mult := if (M := Mutations[Roll.Mutation]) then M.Mult else 1.0
@@ -585,15 +700,20 @@ monster_lab_game := class(creative_device):
     # A shelf tag shows the monster's levelled income (playtest 2026-12-20: it stayed at the level-1 figure).
     RefreshShelfTag(L:int, S:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, T := TagOf(L * ShelvesPerLab + S)?):
-            T.SetText(MakeMsg(TagText(Roll, false, ?Lv := Slot.Level)))
+            T.SetText(MakeMsg(TagText(Roll, false, ?Lv := Slot.Level, ?TitleLine := if (TitleOf(L * ShelvesPerLab + S)?) then true else false)))
     HideShelfTag(Idx:int):void =
         ReleaseTag(Idx)
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
 
+    # Some models are built a little turned (MonsterYaw in jar_roll.verse); this makes every one look straight along Rot.
+    Aim(Roll:jar_roll, Rot:rotation)<transacts>:rotation =
+        Yaw := if (Y := MonsterYaw[SpeciesOf(Roll)]) then Y else 0.0
+        MakeRotationFromYawPitchRollDegrees(Yaw, 0.0, 0.0).RotateBy(Rot)
+
     SpawnMon(Roll:jar_roll, Pos:vector3, Rot:rotation):?creative_prop =
         if (Asset := MonAsset[Roll, false]):
             Sz := (if (R := Rarities[Roll.Rarity]) then R.Scale else 1.0) * (if (Roll.Trait = 8) then 1.6 else 1.0)   # 8 = Giant
-            Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Rot, Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
+            Result := SpawnProp(Asset, transform{Translation := FeetAt(Pos), Rotation := Aim(Roll, Rot), Scale := vector3{X := Sz, Y := Sz, Z := Sz}})
             if (not Result(0)?) then Print("ML spawn FAILED: {JarLabel(Roll)}, effects alive {FxLive}")
             Result(0)
         else false   # MonsterAssets not wired
@@ -619,9 +739,13 @@ monster_lab_game := class(creative_device):
 
     # Fortnite allows 100 spawned props per device, and monsters, traps and these effects share that. Effects only get what a
     # full set of monsters and traps leaves over, so a monster never fails to appear on a full server.
+    # Belt slots in use: all 13, but 11 once all 8 labs are owned, so monsters and traps stay within the 100.
+    BeltRoom()<transacts>:int =
+        Owned := for (Lab : Labs, Lab.Owner?) do Lab
+        Min(BeltButtons.Length, 99 - Owned.Length * (ShelvesPerLab + TrapMax))
     FxRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do 1
-        99 - BeltButtons.Length - Owned.Length * (ShelvesPerLab + TrapMax)
+        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax)
 
     SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
         if (FxLive < FxRoom(), M := Mon?, Asset := TraitFx[Trait]):
@@ -632,11 +756,20 @@ monster_lab_game := class(creative_device):
 
     FollowFx(M:creative_prop, Fx:creative_prop)<suspends>:void =
         set FxLive += 1
+        var Was:vector3 = M.GetTransform().Translation
         loop:
             if (not M.IsValid[]) then break
             if (FxLive > FxRoom()) then break   # more players joined
             X := M.GetTransform()
-            Fx.MoveTo(X.Translation, X.Rotation, 0.1)
+            Fxt := Fx.GetTransform()
+            Moved := X.Translation - Was
+            set Was = X.Translation
+            if (Moved.Length() < 0.5, Distance(Fxt.Translation, X.Translation) < 1.0, Distance(Fxt.Rotation.GetLocalForward(), X.Rotation.GetLocalForward()) < 0.02):
+                Sleep(0.2)   # standing still: nothing to send (it was 10 moves a second per effect, forever)
+            else:
+                # one step ahead, so the effect sits on a walking monster instead of trailing behind it
+                Ahead := if (Moved.Length() < 120.0) then X.Translation + Moved else X.Translation
+                Fx.MoveTo(Ahead, X.Rotation, 0.1)
         Fx.Dispose()
         set FxLive -= 1
 
@@ -657,21 +790,20 @@ monster_lab_game := class(creative_device):
         for (L := 0..Doors.Length - 1) do ShowLook(L, 0)   # every theme kit starts hidden
         for (T : TurretTimers) do T.HideText()
         for (T : ShelfTags) do T.HideText()
-        for (T : ColorTags) do T.HideText()
+        for (T : ColorTags + TitleTags) do T.HideText()
+        set TitleUser = for (T : TitleTags) do -1
         ListenBarTriggers()
         set PoolUser = for (T : ColorTags) do -1
         set KeyPool = for (K := 0..ShelfTags.Length + BeltTags.Length - 1) do -1
         set ShelfMon = for (J : ShelfJars) do NoProp()
         set BeltMon = for (J : BeltJars) do NoProp()
-        for (D : Doors) do D.Disable()
-        for (L -> Z : LockPads) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
-        for (L -> B : LockButtons):
-            B.SetInteractionText(MakeMsg("Lock door"))
-            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
-        Print("ML lock: {LockPads.Length} pads, {LockButtons.Length} buttons, {Doors.Length} doors")
-        for (L -> B : TrapButtons):
-            B.SetInteractionText(MakeMsg("Set a trap  ${Short(TrapCost)}"))
-            B.InteractedWithEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnTrap)
+        for (D : Doors + Doors2) do D.Disable()
+        for (I -> Z : LockPads, L := Mod[I, Doors.Length]) do Z.AgentEntersEvent.Subscribe(lab_handler{Game := Self, Lab := L}.OnLock)
+        Print("ML lock: {LockPads.Length} pads, {Doors.Length}+{Doors2.Length} doors")
+        for (B : ItemButtons):
+            B.SetInteractionText(MakeMsg("Item Shop"))
+            B.InteractedWithEvent.Subscribe(item_shop_handler{Game := Self}.OnPress)
+        if (Sign := ItemSign?) then Sign.SetText(MakeMsg("ITEM SHOP"))
         for (K -> B : CodeDials):
             B.SetInteractionText(MakeMsg("Turn digit {K + 1}"))
             B.InteractedWithEvent.Subscribe(code_handler{Game := Self, Dial := K}.OnPress)
@@ -679,12 +811,6 @@ monster_lab_game := class(creative_device):
         if (Cs := CodeSign?) then Cs.SetText(MakeMsg("CODES\nturn the 4 dials, then ENTER"))
         CodeEnter.InteractedWithEvent.Subscribe(CodeEntered)
         for (Sign : LockSigns) do Sign.SetText(MakeMsg("EMPTY LAB"))
-        for (K -> B : TierButtons, Price := TierPrices[K]):
-            B.SetInteractionText(MakeMsg("Buy weapon tier {K + 2}  ${Short(Price)}"))
-            B.InteractedWithEvent.Subscribe(shop_handler{Game := Self, Tier := K + 2}.OnPress)
-        for (B : UpgradeButtons):
-            B.SetInteractionText(MakeMsg("Upgrade weapon"))
-            B.InteractedWithEvent.Subscribe(upgrade_handler{Game := Self}.OnPress)
         for (B : LuckButtons):
             B.SetInteractionText(MakeMsg("Upgrade Luck"))
             B.InteractedWithEvent.Subscribe(luck_handler{Game := Self}.OnPress)
@@ -699,18 +825,18 @@ monster_lab_game := class(creative_device):
         for (B : FuseButtons):
             B.SetInteractionText(MakeMsg("Fusion Machine"))
             B.InteractedWithEvent.Subscribe(fuse_handler{Game := Self}.OnPress)
-        for (B : RebirthButtons):
+        for (L -> B : RebirthButtons):
             B.SetInteractionText(MakeMsg("Rebirth"))
-            B.InteractedWithEvent.Subscribe(rebirth_handler{Game := Self}.OnPress)
-        for (B : SettingsButtons):
+            B.InteractedWithEvent.Subscribe(rebirth_handler{Game := Self, Lab := L}.OnPress)
+        for (L -> B : SettingsButtons):
             B.SetInteractionText(MakeMsg("Settings"))
-            B.InteractedWithEvent.Subscribe(settings_handler{Game := Self}.OnPress)
-        for (B : CollectButtons):
+            B.InteractedWithEvent.Subscribe(settings_handler{Game := Self, Lab := L}.OnPress)
+        for (L -> B : CollectButtons):
             B.SetInteractionText(MakeMsg("Collection"))
-            B.InteractedWithEvent.Subscribe(collect_handler{Game := Self}.OnPress)
-        for (B : ShopKioskButtons):
+            B.InteractedWithEvent.Subscribe(collect_handler{Game := Self, Lab := L}.OnPress)
+        for (L -> B : ShopKioskButtons):
             B.SetInteractionText(MakeMsg("Rebirth Shop"))
-            B.InteractedWithEvent.Subscribe(shop_kiosk_handler{Game := Self}.OnPress)
+            B.InteractedWithEvent.Subscribe(shop_kiosk_handler{Game := Self, Lab := L}.OnPress)
         set WheelBase = WheelDisc.GetTransform().Rotation
         for (B : ShopButtons):
             B.InteractedWithEvent.Subscribe(shop_open_handler{Game := Self}.OnPress)
@@ -729,18 +855,42 @@ monster_lab_game := class(creative_device):
         GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
         GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
-        for (Sky : EventSkies) do Sky.Disable()
+        for (Sky : EventSkies + WaveSkies) do Sky.Disable()
         spawn{ RunBelt() }
         spawn{ RunStarSide() }
         spawn{ EventLoop() }
+        spawn{ FaceTags() }
+        spawn{ ShowLoop() }
+        spawn{ CheckWheel() }
         spawn{ SaveLoop() }
         spawn{ SignLoop() }
         spawn{ TrapLoop() }
+        spawn{ RushLoop() }
         IncomeLoop()
 
+    # In someone else's lab the only thing you can do is steal.
+    OwnLab(A:agent, L:int):logic =
+        if (P := player[A], LabOf[P] = L) then true
+        else:
+            if (P := player[A]) then Notify(P, "Not your lab: you can only steal here")
+            false
+
     # ---------- players ----------
+    var Joined:[player]logic = map{}
+
+    # Runs for the players already here at the start AND for each one who joins; both can name the same player.
     OnPlayerAdded(P:player):void =
-        spawn{ EnsureBar(P) }
+        if (not Joined[P]?, set Joined[P] = true):
+            spawn{ EnsureBar(P) }
+            spawn{ LoadPlayer(P) }
+
+    # A returning player's save can turn up a moment after they do (Epic forum 2738498), and the first save we write would
+    # then wipe it. So look for up to 2 s before treating someone as new. A save that's there is used at once.
+    LoadPlayer(P:player)<suspends>:void =
+        for (Try := 1..8, not Saves[P], P.IsActive[]) do Sleep(0.25)
+        if (P.IsActive[]) then StartPlayer(P)
+
+    StartPlayer(P:player):void =
         var Free:int = -1
         for (L -> Lab : Labs, Free < 0, not Lab.Owner?) do set Free = L
         if (Lab := Labs[Free]):
@@ -764,19 +914,23 @@ monster_lab_game := class(creative_device):
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
-            for (S -> Full : Save.Jars, Full >= 0, Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
-                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr}, Home.Translation, -1)
+            for (S -> Whole : Save.Jars, Whole >= 0, Ti := Quotient[Whole, 1000000000], Full := Mod[Whole, 1000000000], Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr, Title := Ti}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
                 RefreshShelfTag(Free, S)
-            if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
+            if (Save.SavedAt > 0.0) then OfflineEarnings(P, Lab, GetSecondsSinceEpoch() - Save.SavedAt)
             DailyStreak(P, Free, Save)
             if (set QuestDay[P] = Save.QuestDay, set QuestProg[P] = Save.QuestProg, set Redeemed[P] = Save.Redeemed) {}
             QuestReset(P)
-            for (K := 1..Min(Save.Traps, TrapMax)) do ArmTrap(Free)
+            if (set OwnedHands[P] = Save.Hands, set HandOn[P] = Save.Hand, set Cloaks[P] = Save.Cloaks, set TrapStock[P] = Save.Traps) {}
+            if (set HasSpeed[P] = Save.HasSpeed, set HasTurret[P] = Save.HasTurret) {}
+            if (G := Gloves[P]) then G.Wear(Save.Hand)   # the body can be there before the save is read
+            if (Save.MusicOff?) then ToggleMusic(P)
+            if (Save.SfxOff?) then ToggleSfx(P)
             MakeHud(P)
             ListenBar(P)
             HideBaseHud(P)
-            RefreshUpgrade(P)
+            if (GoHome[P]) {}   # the body can be there before the save is read
             if (S := Store?) then spawn{ S.Join(P) }
             for (M : Save.QueuedWaves) do QueueWave(P, M)
             if (Save.SpinPrize >= 0) then GiveWedge(P, Save.SpinPrize)
@@ -786,13 +940,14 @@ monster_lab_game := class(creative_device):
 
     OnPlayerRemoved(P:player):void =
         DropCarry(P)
+        ClearTraps(P)
         if (S := Store?) then S.Leave(P)
         if (L := LabOf[P], Lab := Labs[L]):
             for (K -> C : Carrying, C.FromLab = L) do CancelCarry(K, C)   # else the next owner's monster gets overwritten, and the thief dupes it
             UnlockLab(L)
-            ClearTraps(L)
             set Lab.Owner = false
             set Lab.Pending = 0.0
+            set Lab.Offline = 0.0
             RestoreLook(L)
             if (Sign := LockSigns[L]) then Sign.SetText(MakeMsg("EMPTY LAB"))
             for (S -> Slot : Lab.Slots):
@@ -806,7 +961,7 @@ monster_lab_game := class(creative_device):
         # screens left open would block that player forever if the same player object rejoins
         if (set StandOpen[P] = false) {}
         if (set ShopOpen[P] = false) {}
-        if (set MenuOpen[P] = false) {}
+        if (set Joined[P] = false, set Vip[P] = false, set MusicOff[P] = false, set SfxOff[P] = false) {}   # all read again on a rejoin
         if (set SpinOpen[P] = false) {}
         if (set LuckOpen[P] = false) {}
         # their queued waves are in their save; they go with them
@@ -828,11 +983,11 @@ monster_lab_game := class(creative_device):
             if (P := player[A]):
                 spawn{ EnsureBar(P) }   # the hotbar empties on elimination
                 spawn{ WearGlove(P, FC) }
-                T := if (Have := Tiers[P]) then Have else 1
-                if (G := Granters[T - 1]) then G.GrantItem(A)
-                if (L := LabOf[P], Sp := Spawners[L]):     # always start at your own lab's door
-                    X := Sp.GetTransform()
-                    if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]) {}
+                if (GoHome[P]) {}   # always start at your own lab's door
+
+    GoHome(P:player)<transacts><decides>:void =
+        X := Spawners[LabOf[P]].GetTransform()
+        P.GetFortCharacter[].TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]
 
     # Gives the item bar, retrying for ~10 s while the character's inventory is still being set up.
     EnsureBar(P:player)<suspends>:void =
@@ -852,16 +1007,14 @@ monster_lab_game := class(creative_device):
                 if (P := player[Who]) then Notify(P, "KNOCKED OUT!")
                 spawn{ Stun(Who, FC, KnockOutSeconds, 0.0) }
             else if (Inst := R.Instigator?, Hitter := Inst.GetInstigatorAgent[], Hitter <> Who, HFC := Hitter.GetFortCharacter[]):
-                Knock(Who, FC, Hitter, HFC, HitCooldown)
+                T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
+                Knock(Who, FC, HFC, TierPush[T - 1] or 9.0, TierStun[T - 1] or 0.5, HitCooldown)
 
-    # Knockback plus a short stun, by the hitter's tier. Ignored if Who was knocked less than Gap seconds ago.
-    Knock(Who:agent, FC:fort_character, Hitter:agent, HFC:fort_character, Gap:float):void =
+    # Knockback (m/s) plus a short stun. Ignored if Who was knocked less than Gap seconds ago.
+    Knock(Who:agent, FC:fort_character, HFC:fort_character, Push:float, Secs:float, Gap:float):void =
         Now := GetSimulationElapsedTime()
         Prev := if (L := LastHit[Who]) then L else -100.0
         if (Now - Prev >= Gap, set LastHit[Who] = Now):
-            T := if (HP := player[Hitter], Have := Tiers[HP]) then Have else 1
-            Push := if (V := TierPush[T - 1]) then V else 9.0
-            Secs := if (V := TierStun[T - 1]) then V else 0.5
             D := FC.GetTransform().Translation - HFC.GetTransform().Translation
             Len := Sqrt(D.X * D.X + D.Y * D.Y)
             DX := if (Len > 1.0) then D.X / Len else 1.0
@@ -872,7 +1025,7 @@ monster_lab_game := class(creative_device):
     # ---------- slap glove (slap_glove.verse) ----------
     WearGlove(P:player, FC:fort_character)<suspends>:void =
         if (Old := Gloves[P], Old.Char = FC) then return   # one glove per character
-        G := MakeSlapGlove(FC)
+        G := MakeSlapGlove(FC, Bank(HandOn, P))
         if (set Gloves[P] = G) {}
         G.Show(GloveOut(P))
         G.Run(P)
@@ -913,10 +1066,12 @@ monster_lab_game := class(creative_device):
             if (Q := Hit?, QC := Q.GetFortCharacter[]):
                 At := QC.GetTransform().Translation
                 DropCarry(Q)
-                Knock(Q, QC, P, FC, SlapGrace)
+                Id := Bank(HandOn, P)
+                T := if (Have := Tiers[P]) then Have else 1
+                if (Row := ItemRows[Id]) then Knock(Q, QC, FC, Max(Row.Push, TierPush[T - 1] or 0.0), Max(Row.Stun, TierStun[T - 1] or 0.0), SlapGrace)   # rebirths make weak hands stronger
                 if (SlapSound.TeleportTo[At, IdentityRotation()]) {}
                 SlapSound.Play()
-                spawn{ SlapSplat(P, FromVector3(At)) }
+                spawn{ SlapSplat(P, FromVector3(At), ?Tint := HandTint(Id)) }
 
     # Lab L's inside: a closed box 20.5 m wide and 16 m deep behind its 2.9 m doorway (traced in the level).
     Inside(L:int, At:vector3)<transacts>:logic =
@@ -937,26 +1092,27 @@ monster_lab_game := class(creative_device):
         Wall
 
     # ---------- stun turret (stun_turret.verse) ----------
-    # Bar item TURRET: stand in your own lab and press Fire. It drops in front of you, costs TurretCost and runs for TurretSecs.
+    # Bar item TURRET: stand in your own lab and press Fire. It drops in front of you and runs for TurretSecs, then
+    # recharges for TurretWait. Bought once in the Item Shop.
     # It turns to the closest intruder in the lab, carrying or not, and zaps: they drop their monster, freeze for ZapFreeze
     # seconds, then can't be zapped for ZapSafe seconds.
     PlaceTurret(P:player):void =
-        if (FC := P.GetFortCharacter[], L := LabOf[P], Lab := Labs[L], not Stunned[P]?):
+        if (not HasTurret[P]?) then Notify(P, "Buy the Stun Turret at the ITEM SHOP")
+        else if (FC := P.GetFortCharacter[], L := LabOf[P], Lab := Labs[L], not Stunned[P]?):
             Me := FC.GetTransform()
             if (Lab.TurretLeft > 0.0):
                 Notify(P, "Your turret is still on ({SecsText(Lab.TurretLeft)})")
             else if (not Inside(L, Me.Translation)?):
                 Notify(P, "Stand inside your lab to place your turret")
-            else if (C := Cash[P], C < TurretCost):
-                Notify(P, "A turret costs ${Short(TurretCost)}")
+            else if (R := TurretReady[P], GetSimulationElapsedTime() < R):
+                Notify(P, "Turret recharging, ready in {SecsText(R - GetSimulationElapsedTime())}")
             else:
                 Spot := TurretSpot(L, Me)
                 Made := MakeTurret(P, FromTransform(TurretAt(Spot, YawTo(Spot, DoorPoint(L, 0.0)))))
-                if (T := Made?, C := Cash[P], set Cash[P] = C - TurretCost):
+                if (T := Made?, set TurretReady[P] = GetSimulationElapsedTime() + TurretSecs + TurretWait):
                     set Lab.TurretLeft = TurretSecs
                     spawn{ RunTurret(L, P, T, Spot) }
                     Notify(P, "STUN TURRET ON! It zaps anyone who enters your lab")
-                    SavePlayer(P)
                 else:
                     Notify(P, "The turret didn't start, try again")
 
@@ -1062,8 +1218,8 @@ monster_lab_game := class(creative_device):
         if (Cloaked(P)?) then Notify(P, "You're already invisible")
         else if (Carrying[P]) then Notify(P, "Can't hide while carrying a monster")
         else if (R := CloakReady[P], Now < R) then Notify(P, "Ghost Cloak ready in {SecsText(R - Now)}")
-        else if (C := Cash[P], C < CloakCost) then Notify(P, "The Ghost Cloak costs ${Short(CloakCost)} a use")
-        else if (not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[], C := Cash[P], set Cash[P] = C - CloakCost, set CloakEnd[P] = Now + CloakSecs):
+        else if (Bank(Cloaks, P) <= 0) then Notify(P, "No Ghost Cloaks left. Buy more at the ITEM SHOP")
+        else if (not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[], N := Cloaks[P], set Cloaks[P] = N - 1, set CloakEnd[P] = Now + CloakSecs):
             spawn{ RunCloak(P, FC) }
             SavePlayer(P)
 
@@ -1129,7 +1285,8 @@ monster_lab_game := class(creative_device):
     # Speed item: a short sprint burst, not while carrying a monster (thieves must stay catchable).
     UseSpeed(P:player):void =
         Now := GetSimulationElapsedTime()
-        if (Carrying[P]) then Notify(P, "No speed boost while carrying a monster")
+        if (not HasSpeed[P]?) then Notify(P, "Buy the Speed Boost at the ITEM SHOP")
+        else if (Carrying[P]) then Notify(P, "No speed boost while carrying a monster")
         else if (Cloaked(P)?) then Notify(P, "No speed boost while invisible")
         else if (R := BoostReady[P], Now < R):
             Left := if (C := Ceil[R - Now]) then C else 1
@@ -1138,10 +1295,18 @@ monster_lab_game := class(creative_device):
             SpeedBoost.Activate(P)
             Notify(P, "SPEED BOOST!")
 
-    UpgradePressed(A:agent):void =
-        if (P := player[A], Have := Tiers[P]):
-            if (Have >= Granters.Length) then Notify(P, "Your weapon is maxed out!")
-            else ShowUpgrade(P)
+    # ---------- screens ----------
+    NoScreen(P:player)<transacts><decides>:void =
+        not StandOpen[P]?
+        not ShopOpen[P]?
+        not SpinOpen[P]?
+        not LuckOpen[P]?
+
+    # Every open screen also waits for this, so nothing keeps running (or answers twice after a rejoin) once its player has left.
+    UntilGone(P:player)<suspends>:void =
+        loop:
+            if (not P.IsActive[]) then break
+            Sleep(1.0)
 
     # ---------- x2 money ----------
     # Boost time stacks: two 10-minute boosts = 20 minutes of x2.
@@ -1151,20 +1316,26 @@ monster_lab_game := class(creative_device):
             Mins := if (F := Floor[Secs / 60.0]) then F else 0
             Notify(P, "x2 MONEY +{Mins} min! ({Why})")
 
-    # First Epic, Legendary, Mythic... you ever buy: 10 minutes of x2.
+    # Best rarity ever owned (stats page). No x2 for buying (zaiyh 2026-12-22: too much x2 finishes the game too quick).
     Milestone(P:player, Rarity:int):void =
         Had := if (B := BestRarity[P]) then B else -1
-        if (Rarity > Had, set BestRarity[P] = Rarity):
-            if (Rarity >= 3, R := Rarities[Rarity]) then AddBoost(P, 600.0, "first {R.Name}")
+        if (Rarity > Had, set BestRarity[P] = Rarity) {}
+
+    # MONEY RUSH: x2 for everyone in the server at a random moment now and then (zaiyh 2026-12-22).
+    RushLoop()<suspends>:void =
+        Sleep(GetRandomFloat(RushFirst * 0.6, RushFirst * 1.4))
+        loop:
+            for (P : GetPlayspace().GetPlayers()) do AddBoost(P, RushSeconds, "MONEY RUSH")
+            Sleep(GetRandomFloat(RushEvery * 0.7, RushEvery * 1.3))
 
     # One button opens one screen (LESSONS.md): the panel sits low so the 3D wheel above stays in view.
     OpenSpin(A:agent):void =
-        if (P := player[A], not SpinOpen[P]?, PUI := GetPlayerUI[P], set SpinOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set SpinOpen[P] = true):
             W := if (Old := SpinScreens[P]) then Old else WBP_LuckySpin{}
             if (set SpinScreens[P] = W) {}
             FillSpin(P, W, "")
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            WheelCam.AddTo(P)
             spawn{ SpinLoop(P, W) }
 
     FillSpin(P:player, W:WBP_LuckySpin, Msg:string):void =
@@ -1186,6 +1357,9 @@ monster_lab_game := class(creative_device):
             if (not Open?) then break
             Pick := race:
                 block:
+                    UntilGone(P)
+                    0
+                block:
                     W.SpinBtnClick.Await()
                     1
                 block:
@@ -1197,6 +1371,7 @@ monster_lab_game := class(creative_device):
             if (Pick = 0) then set Open = false
             else if (Pick = 1) then FillSpin(P, W, SpinPressed(P))
             else FillSpin(P, W, "")
+        if (P.IsActive[]) then WheelCam.RemoveFrom(P)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set SpinOpen[P] = false) {}
 
@@ -1231,25 +1406,60 @@ monster_lab_game := class(creative_device):
                     set Found = true
         Pick
 
+    # Where the disc points after turning A degrees from its start.
+    WheelAt(A:float)<transacts>:rotation = WheelBase.RotateBy(MakeRotation(WheelBase.GetLocalRight(), DegreesToRadians(A * WheelDir)))
+
+    WheelWindUp:float = 22.0
+    var WheelSign:float = 0.0    # 1 or -1 once CheckWheel has seen the smooth animation work, 0 = turn it in small MoveTo steps
+
+    WheelKey(Turn:float, Secs:float):keyframe_delta =
+        keyframe_delta{DeltaLocation := vector3{X := 0.0, Y := 0.0, Z := 0.0}, DeltaRotation := MakeRotation(WheelBase.GetLocalRight(), DegreesToRadians(Turn * WheelDir * WheelSign)), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}
+
+    # Fortnite draws a prop animation on every frame (MoveTo only moves on server ticks), but whether its turns go this way round or the
+    # other can't be seen in the editor. So the wheel nudges itself 20 degrees once at the start and looks where it ended up.
+    CheckWheel()<suspends>:void =
+        Sleep(3.0)
+        Pos := WheelDisc.GetTransform().Translation
+        if (not WheelBusy?, C := WheelDisc.GetAnimationController[]):
+            set WheelBusy = true
+            set WheelSign = 1.0
+            C.SetAnimation(array{WheelKey(20.0, 0.2)}, ?Mode := animation_mode.OneShot)
+            C.Play()
+            Sleep(1.0)
+            Now := WheelDisc.GetTransform().Rotation.GetLocalUp()
+            Right := Distance(Now, WheelAt(20.0).GetLocalUp())
+            Wrong := Distance(Now, WheelAt(-20.0).GetLocalUp())
+            set WheelSign = if (Right < 0.05) then 1.0 else if (Wrong < 0.05) then -1.0 else 0.0
+            if (WheelDisc.TeleportTo[Pos, WheelBase]) {}
+            set WheelBusy = false
+        Print("ML wheel: smooth turn {WheelSign}")
+
     # The disc turns on its own axle (mesh local Y) with an ease-out over SpinSeconds and stops inside wedge K.
-    # Steps stay under 180 deg so MoveTo never takes the short way round.
+    # Steps stay under 180 deg so it never takes the short way round.
     SpinWheel(P:player, K:int)<suspends>:void =
         if (set SpinPrize[P] = K) {}
         SavePlayer(P)   # spin spent, prize kept: leaving mid-spin can't lose a bought spin
-        Base := WheelBase
         Pos := WheelDisc.GetTransform().Translation
-        Axis := Base.GetLocalRight()
         Jitter := GetRandomFloat(-14.0, 14.0)
         Target := 45.0 * (K * 1.0) + Jitter
         Have := WheelAngle - 360.0 * (if (F := Floor[WheelAngle / 360.0]) then F * 1.0 else 0.0)
         Gap := Target - Have
         Delta := 360.0 * 5.0 + (if (Gap < 0.0) then Gap + 360.0 else Gap)
         Steps := 60
-        for (I := 1..Steps):
-            T := (I * 1.0) / (Steps * 1.0)
-            Ease := 1.0 - (1.0 - T) * (1.0 - T) * (1.0 - T)
-            A := Have + Delta * Ease
-            WheelDisc.MoveTo(Pos, Base.RotateBy(MakeRotation(Axis, DegreesToRadians(A * WheelDir))), SpinSeconds / (Steps * 1.0))
+        Angles := for (I := 0..Steps, T := (I * 1.0) / (Steps * 1.0)) do Have + Delta * (1.0 - (1.0 - T) * (1.0 - T) * (1.0 - T))
+        StepSecs := SpinSeconds / (Steps * 1.0)
+        WheelSound.Play()
+        if (WheelSign <> 0.0, C := WheelDisc.GetAnimationController[]):
+            # pulls back a little first, then lets go
+            Turns := for (I := 1..Steps, B := Angles[I], Was := if (I = 1) then Have - WheelWindUp else Angles[I - 1]) do WheelKey(B - Was, StepSecs)
+            C.SetAnimation(array{WheelKey(-WheelWindUp, 0.35)} + Turns, ?Mode := animation_mode.OneShot)
+            C.Play()
+            Sleep(SpinSeconds + 0.4)
+        else:
+            Sleep(0.35)
+            for (I := 1..Steps, A := Angles[I]) do WheelDisc.MoveTo(Pos, WheelAt(A), StepSecs)
+        if (WheelDisc.TeleportTo[Pos, WheelAt(Have + Delta)]) {}   # exactly on the prize
+        for (N := 0..2) do spawn{ SlapSplat(P, FromVector3(Pos + vector3{X := 110.0 * (N * 1.0 - 1.0), Y := -120.0, Z := 60.0}), ?Tint := MakeColorFromSRGB(1.0, 0.85, 0.2), ?Size := 1.6) }
         set WheelAngle = Have + Delta
         set WheelBusy = false
         if (set SpinPrize[P] = -1) {}
@@ -1273,8 +1483,7 @@ monster_lab_game := class(creative_device):
     RebirthNeed(R:int)<transacts>:int = RebirthLuck + RebirthLuckStep * R
 
     OpenRebirth(A:agent):void =
-        if (P := player[A], not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := RebirthScreens[P]) then Old else WBP_Rebirth{}
             if (set RebirthScreens[P] = W) {}
             FillRebirth(P, W, "")
@@ -1302,6 +1511,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    0
                 block:
                     W.RebirthBtnClick.Await()
                     1
@@ -1332,7 +1544,7 @@ monster_lab_game := class(creative_device):
             NextT := Min(TierPush.Length, Max(T, R + 2))
             if (NextT > T, set Tiers[P] = NextT) {}   # a stronger slap
             SavePlayer(P)
-            Slapper := if (NextT > T) then " + STRONGER SLAP" else ""
+            Slapper := if (NextT > T, New := TierPush[NextT - 1], Row := ItemRows[Bank(HandOn, P)], New > Row.Push) then " + STRONGER SLAP" else ""
             Notify(P, "REBIRTH {R + 1}! Money x{OneDecimal(1.0 + 0.5 * ((R + 1) * 1.0), "")}{Slapper}")
             "Rebirth {R + 1} done! Luck is back to 0"
         else:
@@ -1340,8 +1552,7 @@ monster_lab_game := class(creative_device):
 
     # ---------- settings stand ----------
     OpenSettings(A:agent):void =
-        if (P := player[A], not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := SettingsScreens[P]) then Old else WBP_Settings{}
             if (set SettingsScreens[P] = W) {}
             FillSettings(P, W)
@@ -1360,7 +1571,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : MonsterCries + StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound}):
+        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound} + RainSounds):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
@@ -1376,7 +1587,7 @@ monster_lab_game := class(creative_device):
         C := if (X := Cash[P]) then X else 0.0
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
         Got := if (F := BookFound[P]) then F.Length else 0
-        All := MonsterNames.Length * Mutations.Length
+        All := MonsterNames.Length * TitleLook() + LookSpecies(TitleLook()).Length * (Titles.Length - 1)
         set W.StatsText = MakeMsg("Playtime {Mins} min   Rebirths {R}   Luck {Lk}\nCash ${Short(C)}   Money/s ${Short(Rate)}   Steals {St}\nBook {Got}/{All}   Best: {Bst}\n{QuestLine(P)}")
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
@@ -1384,6 +1595,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    0
                 block:
                     W.CloseBtnClick.Await()
                     0
@@ -1426,8 +1640,7 @@ monster_lab_game := class(creative_device):
     SellValue(Roll:jar_roll, Lv:int):float = JarCost(Roll) * SellBack + LevelsCost(Roll, 1, Lv - 1)(0) * 0.5
 
     OpenCard(P:player, L:int, S:int):void =
-        if (not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := CardScreens[P]) then Old else WBP_MonsterCard{}
             if (set CardScreens[P] = W) {}
             FillCard(P, W, L, S, "")
@@ -1504,7 +1717,7 @@ monster_lab_game := class(creative_device):
             set W.Up10Price = MakeMsg(PriceText(Roll, Lv, 10))
             set W.Up100Price = MakeMsg(PriceText(Roll, Lv, 100))
             set W.SellPrice = MakeMsg("SELL  +${Short(SellValue(Roll, Lv))}")
-            set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "+15% money per level. Every 10 levels: x2 money for 5 min!")
+            set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "+15% money per level")
         else:
             set W.StatusText = MakeMsg("This monster is gone!")
 
@@ -1517,6 +1730,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    0
                 block:
                     W.CloseBtnClick.Await()
                     0
@@ -1551,14 +1767,11 @@ monster_lab_game := class(creative_device):
             if (Cost(1) = 0) then "Already max level!"
             else if (N = 1, Free > 0, set PaidLevels[P] = Free - 1):
                 set Slot.Level = Lv + 1
-                if (Quotient[Slot.Level, 10] > Quotient[Lv, 10]) then AddBoost(P, 300.0, "monster level {Slot.Level}")
                 SavePlayer(P)
                 "Level {Slot.Level}! ({Free - 1} bought levels left)"
             else if (C < Cost(0)) then "Need ${Short(Cost(0))}"
             else if (set Cash[P] = C - Cost(0)):
                 set Slot.Level = Lv + Cost(1)
-                Tens := (Quotient[Slot.Level, 10] or 0) - (Quotient[Lv, 10] or 0)
-                if (Tens > 0) then AddBoost(P, 300.0 * (Tens * 1.0), "monster level {Slot.Level}")
                 SavePlayer(P)
                 "Level {Slot.Level}!"
             else ""
@@ -1583,19 +1796,35 @@ monster_lab_game := class(creative_device):
         else "It's being stolen!"
 
     # ---------- collection book ----------
-    # Book pages ("looks"): 0 Normal, 1..12 the mutations, then one page per trait (13 = Crowned ... 21 = Demon).
-    # Found codes: Species * 100 + Mutation; traits 1000000 + Species * 100 + Trait (saved in lab_save.Found).
-    BookLooks()<transacts>:int = Mutations.Length + Traits.Length - 1
+    # Book pages ("looks"): 0 Normal, 1..12 the mutations, one page per trait (13 = Crowned ... 21 = Demon), then one per title
+    # (22 = Destroyer ... 25 = Omnipotent), which only list the monsters that can carry a title.
+    # Found codes: Species * 100 + Mutation; traits 1000000 + Species * 100 + Trait; titles 2000000 + Species * 100 + Title (saved in lab_save.Found).
+    TitleLook()<transacts>:int = Mutations.Length + Traits.Length - 1
+    BookLooks()<transacts>:int = TitleLook() + Titles.Length - 1
     LookCode(Sp:int, Look:int)<transacts>:int =
-        if (Look < Mutations.Length) then Sp * 100 + Look else 1000000 + Sp * 100 + (Look - Mutations.Length + 1)
+        if (Look < Mutations.Length) then Sp * 100 + Look
+        else if (Look < TitleLook()) then 1000000 + Sp * 100 + (Look - Mutations.Length + 1)
+        else 2000000 + Sp * 100 + (Look - TitleLook() + 1)
     LookName(Look:int):string =
         if (Look = 0) then "Normal"
         else if (M := Mutations[Look]) then M.Name
         else if (T := Traits[Look - Mutations.Length + 1]) then T.Name
+        else if (T := Titles[Look - TitleLook() + 1]) then T.Name
         else "?"
+    # The monsters on a page (indexes into MonsterNames).
+    LookSpecies(Look:int)<transacts>:[]int =
+        if (Look < TitleLook()) then (for (Sp := 0..MonsterNames.Length - 1) do Sp)
+        else (for (Rar -> R : Rarities, Rar >= TitleFrom, Sp : R.Pool) do Sp)
+    # The page on tab Slot of a list page: 6 tabs each, the titles have the last list page to themselves. -1 = no tab there.
+    BookLists()<transacts>:int = (Quotient[TitleLook() + 5, 6] or 1) + 1
+    TabLook(List:int, Slot:int)<transacts>:int =
+        if (List = BookLists() - 1) then TitleLook() + Slot
+        else if (List * 6 + Slot < TitleLook()) then List * 6 + Slot
+        else -1
 
     LogFound(P:player, Roll:jar_roll):void =
         if (Roll.Trait > 0) then LogCode(P, Roll, 1000000 + SpeciesOf(Roll) * 100 + Roll.Trait)
+        if (Roll.Title > 0) then LogCode(P, Roll, 2000000 + SpeciesOf(Roll) * 100 + Roll.Title)
         LogCode(P, Roll, SpeciesOf(Roll) * 100 + Roll.Mutation)
 
     LogCode(P:player, Roll:jar_roll, Code:int):void =
@@ -1609,17 +1838,16 @@ monster_lab_game := class(creative_device):
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
         var N:int = 0
-        for (Sp := 0..MonsterNames.Length - 1, Have.Find[LookCode(Sp, Page)]) do set N += 1
+        for (Sp : LookSpecies(Page), Have.Find[LookCode(Sp, Page)]) do set N += 1
         N
 
     CountPages(P:player):void =
         var Done:int = 0
-        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= MonsterNames.Length) do set Done += 1
+        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= LookSpecies(Page).Length) do set Done += 1
         if (set PagesDone[P] = Done) {}
 
     OpenBook(A:agent):void =
-        if (P := player[A], not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             # Card art until the real Book pictures are in (the portrait HypeHUD baked for the design).
             DefaultPic := HypeHUD._Shared.Textures.T_HH_17b7edb1d3ced0c1
             W := if (Old := BookScreens[P]) then Old else WBP_Collection{Pic0 := DefaultPic, Pic1 := DefaultPic, Pic2 := DefaultPic, Pic3 := DefaultPic, Pic4 := DefaultPic, Pic5 := DefaultPic, Pic6 := DefaultPic, Pic7 := DefaultPic, Pic8 := DefaultPic, Pic9 := DefaultPic, Pic10 := DefaultPic, Pic11 := DefaultPic, Pic12 := DefaultPic, Pic13 := DefaultPic, Pic14 := DefaultPic, Pic15 := DefaultPic, Pic16 := DefaultPic, Pic17 := DefaultPic, Pic18 := DefaultPic, Pic19 := DefaultPic, Pic20 := DefaultPic, Pic21 := DefaultPic, Pic22 := DefaultPic, Pic23 := DefaultPic}
@@ -1633,12 +1861,13 @@ monster_lab_game := class(creative_device):
         Page := if (B := BookPage[P]) then B else 0
         Sub := if (B := BookSub[P]) then B else 0
         Have := if (F := BookFound[P]) then F else array{}
-        Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+        List0 := LookSpecies(Page)
+        Subs := Quotient[List0.Length + 23, 24] or 1
+        PicLook := if (Page < TitleLook()) then Page else 0   # a title doesn't change the model: Normal picture
         Cards := for (K := 0..23):
-            Sp := Sub * 24 + K
-            if (Nm := MonsterNames[Sp]):
+            if (Sp := List0[Sub * 24 + K], Nm := MonsterNames[Sp]):
                 Got := logic{Have.Find[LookCode(Sp, Page)]}
-                (true, (if (Got?) then false else true), Nm, BookPic(Sp, Page))
+                (true, (if (Got?) then false else true), Nm, BookPic(Sp, PicLook))
             else:
                 (false, true, "", BookPic(-1, 0))
         if (C := Cards[0]):
@@ -1762,22 +1991,23 @@ monster_lab_game := class(creative_device):
             set W.Name23 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic23 = Pic
         N := PageFound(P, Page)
-        Total := MonsterNames.Length
+        Total := List0.Length
         set W.PageTitle = MakeMsg(LookName(Page))
         set W.SubPageText = MakeMsg("{Sub + 1} / {Subs}")
-        # Left column: 4 list pages of 6 variant tabs; the yellow outline sits on the open variant if it's on this list page.
+        # Left column: 5 list pages of up to 6 tabs; the yellow outline sits on the open variant if it's on this list page.
         List := if (B := BookList[P]) then B else 0
         set W.ListPage0On = logic{List = 0}
         set W.ListPage1On = logic{List = 1}
         set W.ListPage2On = logic{List = 2}
         set W.ListPage3On = logic{List = 3}
-        set W.ListPageText = MakeMsg("Variants {List + 1} / {Quotient[BookLooks() + 5, 6] or 1}")
-        set W.Sel0On = logic{Page = List * 6}
-        set W.Sel1On = logic{Page = List * 6 + 1}
-        set W.Sel2On = logic{Page = List * 6 + 2}
-        set W.Sel3On = logic{Page = List * 6 + 3}
-        set W.Sel4On = logic{Page = List * 6 + 4}
-        set W.Sel5On = logic{Page = List * 6 + 5}
+        set W.ListPage4On = logic{List = 4}
+        set W.ListPageText = MakeMsg("{if (List = BookLists() - 1) then "Titles" else "Variants"}   {List + 1} / {BookLists()}")
+        set W.Sel0On = logic{Page = TabLook(List, 0)}
+        set W.Sel1On = logic{Page = TabLook(List, 1)}
+        set W.Sel2On = logic{Page = TabLook(List, 2)}
+        set W.Sel3On = logic{Page = TabLook(List, 3)}
+        set W.Sel4On = logic{Page = TabLook(List, 4)}
+        set W.Sel5On = logic{Page = TabLook(List, 5)}
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
         set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
@@ -1790,6 +2020,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    0
                 block:
                     W.CloseBtnClick.Await()
                     0
@@ -1874,12 +2107,24 @@ monster_lab_game := class(creative_device):
                 block:
                     W.Var21BtnClick.Await()
                     121
+                block:
+                    W.Var22BtnClick.Await()
+                    122
+                block:
+                    W.Var23BtnClick.Await()
+                    123
+                block:
+                    W.Var24BtnClick.Await()
+                    124
+                block:
+                    W.Var25BtnClick.Await()
+                    125
             if (Pick = 0 or Pick = 300):
                 set Open = false
                 set ToLooks = logic{Pick = 300}
             else if (Pick = -2 or Pick = 2):
                 Sub := if (B := BookSub[P]) then B else 0
-                Subs := Quotient[MonsterNames.Length + 23, 24] or 1
+                Subs := Quotient[LookSpecies(if (B := BookPage[P]) then B else 0).Length + 23, 24] or 1
                 Step := if (Pick > 0) then 1 else -1
                 if (Next := Mod[Sub + Step + Subs, Subs], set BookSub[P] = Next) {}
                 FillBook(P, W)
@@ -1888,7 +2133,7 @@ monster_lab_game := class(creative_device):
                 FillBook(P, W)
             else:   # PREV / NEXT flip the variant list, 6 tabs per list page (like STB)
                 List := if (B := BookList[P]) then B else 0
-                Lists := Quotient[BookLooks() + 5, 6] or 1
+                Lists := BookLists()
                 if (Next := Mod[List + Pick + Lists, Lists], set BookList[P] = Next) {}
                 FillBook(P, W)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
@@ -1900,7 +2145,7 @@ monster_lab_game := class(creative_device):
     LookCards:[]int = array{0, 4, 1, 2, 3}
 
     OpenLooks(P:player):void =
-        if (not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
+        if (NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := LookScreens[P]) then Old else WBP_LabLooks{}
             if (set LookScreens[P] = W) {}
             FillLooks(P, W, "")
@@ -1932,6 +2177,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    -1
                 block:
                     W.CloseBtnClick.Await()
                     -1
@@ -1978,8 +2226,7 @@ monster_lab_game := class(creative_device):
         "{Quotient[T, 60] or 0}:{Pad}{Sec}"
 
     OpenWaves(A:agent):void =
-        if (P := player[A], not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := WaveScreens[P]) then Old else WBP_WaveShop{}
             if (set WaveScreens[P] = W) {}
             FillWaves(P, W, "")
@@ -2010,6 +2257,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    -1
                 block:
                     W.CloseBtnClick.Await()
                     -1
@@ -2044,6 +2294,8 @@ monster_lab_game := class(creative_device):
     StartWave(M:int):void =
         set WaveMut = M
         set WaveEnds = GetSimulationElapsedTime() + WaveMinutes * 60.0
+        WaveSound.Play()
+        BigWave(WaveLook(M))
         for (Q : GetPlayspace().GetPlayers()) do Notify(Q, "{MutName(M)} WAVE! more {MutName(M)} monsters for {Floor[WaveMinutes] or 5} min")
 
     WaveTick():void =
@@ -2075,8 +2327,7 @@ monster_lab_game := class(creative_device):
     TierName(T:int):string = if (R := Rarities[T]) then R.Name else "?"
 
     OpenFuse(A:agent):void =
-        if (P := player[A], not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], set StandOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             W := if (Old := FuseScreens[P]) then Old else WBP_FuseMachine{}
             if (set FuseScreens[P] = W) {}
             FillFuse(P, W, "")
@@ -2098,7 +2349,7 @@ monster_lab_game := class(creative_device):
         set W.Out0Text = MakeMsg("New {TierName(T)}\n60%")
         set W.Out1Text = MakeMsg("{TierName(Next)}!\n30%")
         set W.Out2Text = MakeMsg("Mutated {TierName(Next)}!\n10%")
-        set W.OddsText = MakeMsg("Same tier 60%\nNext tier 30%\nNext tier + mutation 10%\n(mutation: each of 12 equally likely)")
+        set W.OddsText = MakeMsg(FusionOddsText())
         set W.FuseCostText = MakeMsg("200 V-Bucks per fusion  |  Free fusions: {Bank(FuseUses, P)}")
         set W.FuseInfo = MakeMsg("Uses your 3 weakest {TierName(T)} monsters ({Have.Length} home)")
         set W.StatusText = MakeMsg(if (Msg <> "") then Msg else if (Have.Length >= 3) then "Ready to fuse!" else "You need 3 {TierName(T)} monsters at home")
@@ -2108,6 +2359,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    0
                 block:
                     W.CloseBtnClick.Await()
                     0
@@ -2161,7 +2415,7 @@ monster_lab_game := class(creative_device):
             Rar := if (Dice < Odds(0)) then T else Min(T + 1, Rarities.Length - 1)
             Mut := if (Dice >= Odds(1)) then GetRandomInt(1, Mutations.Length - 1) else (if (Dice < Odds(0)) then RollJar(1.0, 1.0).Mutation else 0)
             Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, X := R.Pool[GetRandomInt(0, N - 1)]) then X else -1
-            Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}
+            Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Title := RollTitle(Rar)}
             if (Home := ShelfHome[L * ShelvesPerLab + S0]) then PlaceJar(L, S0, Roll, Home.Translation, -1)
             Milestone(P, Rar)
             SavePlayer(P)
@@ -2173,7 +2427,11 @@ monster_lab_game := class(creative_device):
     Bank(M:[player]int, P:player)<transacts>:int = if (N := M[P]) then N else 0
 
     SetVip(P:player):void =
-        if (not Vip[P]?, set Vip[P] = true) then Notify(P, "VIP Lab Pass active: x2 lab cash, +10 s lock")
+        if (not Vip[P]?, set Vip[P] = true):
+            Notify(P, "VIP Lab Pass active: x2 lab cash, +10 s lock")
+            if (Lab := Labs[LabOf[P]]):   # offline cash too
+                set Lab.Pending += Lab.Offline
+                set Lab.Offline *= 2.0
 
     # Each look = one PB_Look_<Theme> prop per lab (floor, walls, outside trim, Meshy hero props), shown only for its owner.
     LookCount:int = 5
@@ -2235,7 +2493,7 @@ monster_lab_game := class(creative_device):
             if (Slot := Lab.Slots[Pick], Roll := Slot.Roll?, Home := ShelfHome[L * ShelvesPerLab + Pick]):
                 Rolled := GetRandomInt(1, Mutations.Length - 1)   # each equally likely: this exact rule is shown in the wheel odds
                 Mut := if (NewM := Mutations[Rolled], OldM := Mutations[Roll.Mutation], NewM.Mult < OldM.Mult) then Roll.Mutation else Rolled   # keeps the better one
-                New := jar_roll{Rarity := Roll.Rarity, Mutation := Mut, Species := Roll.Species, Trait := Roll.Trait}
+                New := jar_roll{Rarity := Roll.Rarity, Mutation := Mut, Species := Roll.Species, Trait := Roll.Trait, Title := Roll.Title}
                 ReplaceShelfRoll(L, Pick, New)
                 SavePlayer(P)
                 Notify(P, "FREE MUTATION: you now have {JarLabel(New)}!")
@@ -2280,12 +2538,13 @@ monster_lab_game := class(creative_device):
                 Sky.FadeIn()
             set EventNow = I
             set EventLeft = Secs
-            SetBelt(E.Belt)
+            EventSound.Play()
+            BigWave(E.Belt)
+            if (MeltdownTestAt >= 0.0) then spawn{ ForceBelt(6 + (Mod[I, 3] or 0), ?Title := 1 + (Mod[I, 4] or 0)) }   # test schedule only: each event shows off one title
             EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
             if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
             if (I = MeltIdx()):
-                spawn{ FlashAll() }
                 spawn{ ForceBelt(if (GetRandomInt(1, 4) = 1) then 6 else 5) }   # 1 in 4 Secret, else Mythic
             var Tick:float = 0.0
             loop:
@@ -2299,13 +2558,61 @@ monster_lab_game := class(creative_device):
                 if (I <> MeltIdx(), MeltdownIn() >= 0.0) then break   # the meltdown cuts in
             set EventNow = -1
             set NextEventAt = GetSimulationElapsedTime() + EventGap
-            SetBelt(0)
             for (L := 0..Doors.Length - 1) do RestoreLook(L)
             if (Sky := EventSkies[E.Sky]):
                 Sky.FadeOut()
                 Sleep(5.0)
                 Sky.Disable()
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
+
+    # ---------- the wave and event show (wave_show.verse) ----------
+    var Stage:?wave_show = false
+
+    # The colour everything glows in right now: the event's, else the mutation wave's, else 0.
+    SceneNow()<transacts>:int = if (E := Events[EventNow]) then E.Belt else if (WaveOn()?) then WaveLook(WaveMut) else 0
+
+    ShowLoop()<suspends>:void =
+        if (Seg := BeltSegs[0]):
+            G := Seg.GetTransform().Translation
+            New := wave_show{Wall := WaveWall, Rain := Rain, RainSounds := RainSounds, Geysers := ShowProps(Geysers), Rocks := ShowProps(ShowRocks), Bolts := ShowProps(ShowBolts), Rumble := RumbleSound, Thunder := ThunderSound, Boom := MeteorSound, Ground := vector3{X := 0.0, Y := G.Y, Z := G.Z}}
+            New.HideAll()
+            set Stage = option{New}
+            var Key:int = 0       # the look, +100 during an event (a Toxic Storm can end while a Toxic wave goes on)
+            var SkyOn:int = -1    # index into WaveSkies
+            loop:
+                Sleep(0.5)
+                Want := SceneNow()
+                WantKey := if (EventNow >= 0) then Want + 100 else Want
+                if (WantKey <> Key, P := GetPlayspace().GetPlayers()[0]):
+                    set Key = WantKey
+                    SetBelt(Want)
+                    New.Start(P, Want)
+                    WantSky := if (EventNow >= 0 or Want = 0) then -1 else Max(0, Want - 6)   # Toxic 2 -> 0, Frozen 7 -> 1, Shadow 8 -> 2
+                    if (WantSky <> SkyOn):
+                        if (Sky := WaveSkies[SkyOn]) then spawn{ SkyAway(Sky, SkyOn) }
+                        set SkyOn = WantSky
+                        set WaveSkyOn = WantSky
+                        if (Sky := WaveSkies[SkyOn]):
+                            Sky.Enable()
+                            Sky.FadeIn()
+
+    var WaveSkyOn:int = -1
+    SkyAway(Sky:day_sequence_device, I:int)<suspends>:void =
+        Sky.FadeOut()
+        Sleep(5.0)
+        if (WaveSkyOn <> I) then Sky.Disable()   # not when the same wave came back meanwhile
+
+    BigWave(Look:int):void =
+        spawn{ FlashAll() }
+        if (S := Stage?) then spawn{ S.Sweep(Look, WavePassed) }
+
+    # The wave runs over you: one flash.
+    WavePassed(From:float, To:float):void =
+        for (P -> W : Huds, Ch := P.GetFortCharacter[], X := Ch.GetTransform().Translation.X, X >= From, X < To) do spawn{ FlashOne(W) }
+    FlashOne(W:WBP_MonsterLabHUD)<suspends>:void =
+        set W.FlashOn = true
+        Sleep(0.15)
+        set W.FlashOn = false
 
     SetBelt(K:int):void =
         Mat := BeltMat(K)
@@ -2317,6 +2624,8 @@ monster_lab_game := class(creative_device):
         else if (K = 4) then Materials.MI_Belt_Meteor{}
         else if (K = 5) then Materials.MI_Belt_Storm{}
         else if (K = 6) then Materials.MI_Belt_Meltdown{}
+        else if (K = 7) then Materials.MI_Belt_Frozen{}
+        else if (K = 8) then Materials.MI_Belt_Shadow{}
         else Materials.MI_Belt_Normal{}
 
     FlashAll()<suspends>:void =
@@ -2327,13 +2636,13 @@ monster_lab_game := class(creative_device):
             Sleep(0.25)
 
     # Meltdown: one guaranteed Mythic/Secret walks the belt.
-    ForceBelt(Rarity:int)<suspends>:void =
-        RideBelt(FreeBelt(), ?ForceRarity := Rarity)
+    ForceBelt(Rarity:int, ?Title:int = 0)<suspends>:void =
+        RideBelt(FreeBelt(), ?ForceRarity := Rarity, ?ForceTitle := Title)
 
     # The next free belt slot, waiting for one if all are out.
     FreeBelt()<suspends>:belt_item =
         loop:
-            for (Item : BeltItems, not Item.Active?) do return Item
+            for (I -> Item : BeltItems, I < BeltRoom(), not Item.Active?) do return Item
             Sleep(0.2)
 
     # A meteor / lightning bolt hits one random monster at home that doesn't have a trait yet.
@@ -2348,10 +2657,12 @@ monster_lab_game := class(creative_device):
                 Rock := SpawnProp(MeteorProp, transform{Translation := At + Up, Rotation := IdentityRotation(), Scale := vector3{X := 3.0, Y := 3.0, Z := 3.0}})
                 if (M := Rock(0)?):
                     M.MoveTo(At + vector3{X := 0.0, Y := 0.0, Z := 60.0}, IdentityRotation(), 0.9)
+                    if (S := Stage?, P := GetPlayspace().GetPlayers()[0]) then S.Bang(P, At, 4)
                     M.Dispose()
             else:
                 Flash := SpawnProp(BoltProp, transform{Translation := At, Rotation := IdentityRotation(), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}})
                 if (B := Flash(0)?):
+                    ThunderSound.Play()
                     for (N := 1..3):
                         B.Show()
                         Sleep(0.08)
@@ -2360,7 +2671,7 @@ monster_lab_game := class(creative_device):
                     B.Dispose()
             # re-check: it may have been sold, stolen or picked up while the strike fell
             if (Lab := Labs[Hit(0)], Slot := Lab.Slots[Hit(1)], Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?, P := Lab.Owner?):
-                New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait}
+                New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait, Title := Roll.Title}
                 ReplaceShelfRoll(Hit(0), Hit(1), New)
                 SavePlayer(P)
                 What := if (Trait = 7) then "A METEOR" else "LIGHTNING"
@@ -2422,8 +2733,7 @@ monster_lab_game := class(creative_device):
 
     # One button opens the UPGRADE LUCK screen; it stays open (and freezes you) until X / back.
     OpenLuckShop(A:agent):void =
-        if (P := player[A], not LuckOpen[P]?, PUI := GetPlayerUI[P], set LuckOpen[P] = true):
-            CloseUpgrade(P)
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set LuckOpen[P] = true):
             W := if (Old := LuckShops[P]) then Old else WBP_LuckShop{}
             if (set LuckShops[P] = W) {}
             FillLuck(P, W, "")
@@ -2444,13 +2754,16 @@ monster_lab_game := class(creative_device):
         set W.Row1Price = MakeMsg("${Short(LuckPrice(L, N1))}")
         set W.Row2Price = MakeMsg("${Short(LuckPrice(L, N2))}")
         set W.Row3Price = MakeMsg("${Short(LuckPrice(L, N3))}")
-        set W.StatusText = MakeMsg(if (Msg = "") then "Luck {L}: rarer monsters on the belt" else Msg)
+        set W.StatusText = MakeMsg(if (Msg = "") then "Luck {L}: rarer monsters, most of all from the Star Side" else Msg)
 
     LuckLoop(P:player, W:WBP_LuckShop)<suspends>:void =
         var Open:logic = true
         loop:
             if (not Open?) then break
             Row := race:
+                block:
+                    UntilGone(P)
+                    -1
                 block:
                     W.Buy0Click.Await()
                     0
@@ -2482,24 +2795,6 @@ monster_lab_game := class(creative_device):
         else:
             "Need ${Short(Price)} for +{N} luck"
 
-    # The station at your lab shows your next tier and its price.
-    RefreshUpgrade(P:player):void =
-        if (L := LabOf[P], Have := Tiers[P]):
-            if (B := UpgradeButtons[L]) then B.SetInteractionText(MakeMsg(if (Have < Granters.Length) then "Upgrade weapon" else "Weapon maxed"))
-
-    BuyTier(A:agent, T:int):void =
-        if (P := player[A], Have := Tiers[P], C := Cash[P], Price := TierPrices[T - 2]):
-            if (Have >= T):
-                Notify(P, "You already have tier {T}")
-            else if (C < Price):
-                Notify(P, "Need ${Short(Price)}")
-            else if (G := Granters[T - 1]):
-                if (set Cash[P] = C - Price, set Tiers[P] = T) {}
-                G.GrantItem(A)
-                Notify(P, "Weapon tier {T}!")
-                RefreshUpgrade(P)
-                SavePlayer(P)
-
     # ---------- belt ----------
     BeltStart():vector3 = GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}
 
@@ -2518,7 +2813,7 @@ monster_lab_game := class(creative_device):
         loop:
             Sleep(SpawnEvery)
             var Free:int = -1
-            for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
+            for (I -> Item : BeltItems, Free < 0, I < BeltRoom(), not Item.Active?) do set Free = I
             if (Item := BeltItems[Free]) then spawn{ RideBelt(Item) }
 
     # Star Side spawns use the same belt slots; they start at the gate and walk the path onto the main belt.
@@ -2526,11 +2821,11 @@ monster_lab_game := class(creative_device):
         if (Gate := StarGates[0]):
             loop:
                 Demon := if (E := Events[EventNow], E.FeaturedTrait > 0) then true else false
-                Sleep(if (Demon?) then StarEvery / 3.0 else StarEvery)
+                Sleep(if (Demon?) then StarEvery / 2.0 else StarEvery)
                 Item := FreeBelt()
                 spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
 
-    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1)<suspends>:void =
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := CurEvent()
             Feat := BeltFeatured()
@@ -2539,7 +2834,7 @@ monster_lab_game := class(creative_device):
             Feat1 := if (F := Feat[1]) then F else -1
             set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat0, ?FeaturedTrait := Ev.FeaturedTrait, ?Featured2 := Feat1) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat0, ?Featured2 := Feat1)
             if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
-                set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait}
+                set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait, Title := if (ForceTitle > 0) then ForceTitle else RollTitle(ForceRarity)}
             set Item.Active = true
             # Star lane (zaiyh 2026-12-21, like STB's clover lane): gate -> forward along the lane -> turn -> onto the main belt.
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
@@ -2563,11 +2858,7 @@ monster_lab_game := class(creative_device):
             ShowTag(BeltKey(Item.Index), Item.Roll, Start, true)
             if (IsHype(Item.Roll)?) then AnnounceRare(Item.Roll)
             B.Enable()
-            Buyable := if (R := Rarities[Item.Roll.Rarity], R.Buyable?) then true else false
-            if (Buyable?):
-                B.SetInteractionText(MakeMsg("Buy {JarLabel(Item.Roll)} ${Short(JarCost(Item.Roll))}"))
-            else:
-                B.SetInteractionText(MakeMsg("{JarLabel(Item.Roll)} (steal only)"))
+            B.SetInteractionText(MakeMsg("Buy {JarLabel(Item.Roll)} ${Short(JarCost(Item.Roll))}"))
             race:
                 Item.Bought.Await()
                 block:
@@ -2583,21 +2874,42 @@ monster_lab_game := class(creative_device):
 
     RideLeg(Item:belt_item, To:vector3, Low:vector3, Secs:float, ?Rot:rotation = BeltRot())<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
-            if (M := BeltMon[Item.Index]?, M.TeleportTo[M.GetTransform().Translation, Rot]) {}
+            Here := Jar.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 34.0}   # undoes RingAt
+            if (M := BeltMon[Item.Index]?, M.TeleportTo[M.GetTransform().Translation, Aim(Item.Roll, Rot)]) {}
             sync:
-                Jar.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), Secs)
+                Glide(Jar, RingAt(To, IdentityRotation()).Translation, IdentityRotation(), Secs)
                 B.MoveTo(To + BtnUp, IdentityRotation(), Secs)
                 block:
-                    if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(To), Rot, Secs)
-                block:
-                    if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(To, Item.Roll), T.GetTransform().Rotation, Secs)
+                    if (M := BeltMon[Item.Index]?) then Glide(M, FeetAt(To), Aim(Item.Roll, Rot), Secs)
+                RideTag(BeltKey(Item.Index), Item.Roll, Here, To, Secs)
+
+    # A straight ride drawn on every frame (MoveTo only moves on server ticks, which looks choppy). After a second it checks the
+    # prop is where it should be; if not, this one and every later ride use MoveTo.
+    Glide(Prop:creative_prop, To:vector3, Rot:rotation, Secs:float)<suspends>:void =
+        From := Prop.GetTransform().Translation
+        if (SmoothBelt?, Secs > 2.0, Anim := Prop.GetAnimationController[]):
+            var Going:logic = true
+            defer:
+                if (Going?) then Anim.Stop()   # bought on the way
+            Anim.SetAnimation(array{keyframe_delta{DeltaLocation := To - From, DeltaRotation := IdentityRotation(), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}}, ?Mode := animation_mode.OneShot)
+            Anim.Play()
+            Sleep(1.0)
+            Off := Distance(Prop.GetTransform().Translation, From + (To - From) * (1.0 / Secs))
+            if (Off > 150.0):
+                if (SmoothBelt?) then Print("ML belt: smooth off, {Off} cm out")
+                set SmoothBelt = false
+                set Going = false
+                Prop.MoveTo(To, Rot, Secs - 1.0)
+            else:
+                Sleep(Secs - 1.0)
+                set Going = false
+        else:
+            Prop.MoveTo(To, Rot, Secs)
 
     BeltPressed(A:agent, I:int):void =
         if (P := player[A], Item := BeltItems[I], Item.Active?, L := LabOf[P], Lab := Labs[L]):
             Cost := JarCost(Item.Roll)
-            if (not (R := Rarities[Item.Roll.Rarity], R.Buyable?)):
-                Notify(P, "Secret monsters can't be bought, only stolen")
-            else if (C := Cash[P], C < Cost):
+            if (C := Cash[P], C < Cost):
                 Notify(P, "Need ${Short(Cost)}")
             else if (S := FreeShelf[Lab], C := Cash[P], Jar := BeltJars[I]):
                 if (set Cash[P] = C - Cost) {}
@@ -2605,7 +2917,7 @@ monster_lab_game := class(creative_device):
                 set Item.Active = false
                 Item.Bought.Signal()
                 PlaceJar(L, S, Item.Roll, From, -1)
-                Cry(Item.Roll, From)
+                Cry(Item.Roll, array{P})
                 Notify(P, "Bought {JarLabel(Item.Roll)}!")
                 QuestStep(P, 0)
                 Milestone(P, Item.Roll.Rarity)
@@ -2620,7 +2932,7 @@ monster_lab_game := class(creative_device):
                 set Slot.WalkId += 1
                 set Slot.Walking = false
                 PlaceJar(L, S, Item.Roll, From, -1)
-                Cry(Item.Roll, From)
+                Cry(Item.Roll, array{P})
                 Notify(P, "Bought {JarLabel(Item.Roll)}! Sold {JarLabel(Old)} for ${Short(Back)}")
                 QuestStep(P, 0)
                 Milestone(P, Item.Roll.Rarity)
@@ -2726,7 +3038,7 @@ monster_lab_game := class(creative_device):
                     StepTo(Idx, M, Ring, To, FaceTo(Cur, To), Clamp(Fall / 600.0, 0.25, 0.6))
                 else if (DistanceXY(Cur, To) > 5.0):
                     Face := FaceTo(Cur, To)
-                    M.MoveTo(M.GetTransform().Translation, Face, 0.2)   # turn first, then walk
+                    M.MoveTo(M.GetTransform().Translation, (if (Roll := Slot.Roll?) then Aim(Roll, Face) else Face), 0.2)   # turn first, then walk
                     StepTo(Idx, M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
         # back to the idle loop, hop up onto the plinth and turn to face out
         if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, Roll := Slot.Roll?) then SwapShelfMon(Idx, Roll, false)
@@ -2740,16 +3052,17 @@ monster_lab_game := class(creative_device):
 
     StepTo(Idx:int, M:creative_prop, Ring:creative_prop, To:vector3, Rot:rotation, Time:float)<suspends>:void =
         if (not M.IsValid[]) then return   # sold or swapped while it walked
+        Turned := if (Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?) then Aim(Roll, Rot) else Rot
         sync:
-            M.MoveTo(FeetAt(To), Rot, Time)
+            M.MoveTo(FeetAt(To), Turned, Time)
             block:
                 if (Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
                     Ring.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Roll)), Time)
                 else:
                     Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
             block:
-                if (T := TagOf(Idx)?, Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
-                    T.MoveTo(TagAt(To, Roll), T.GetTransform().Rotation, Time)
+                if (Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
+                    MoveTag(Idx, To, Roll, Time)
 
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
@@ -2779,7 +3092,7 @@ monster_lab_game := class(creative_device):
             CarrySlow.Activate(A)
             if (P := player[A]) then Notify(P, "Run it home! Don't get hit")
             if (FC := A.GetFortCharacter[]):
-                Cry(Roll, FC.GetTransform().Translation)
+                Cry(Roll, if (Owner := Lab.Owner?) then array{A, Owner} else array{A})
                 BeamUp := TagAt(vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, Roll).Z + TagLift + 50.0   # just over its name tag
                 spawn{ ThiefGlow(FC, BeamUp, C.Stop) }
             if (Owner := Lab.Owner?) then Notify(Owner, "Someone is stealing your {JarLabel(Roll)}!")
@@ -2823,8 +3136,8 @@ monster_lab_game := class(creative_device):
                     M.MoveTo(FeetAt(Start + vector3{X := 0.0, Y := 0.0, Z := 70.0}), M.GetTransform().Rotation, 0.2)
                     Head := FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}
                     Mid := vector3{X := (Start.X + Head.X) * 0.5, Y := (Start.Y + Head.Y) * 0.5, Z := Max(Start.Z + 70.0, Head.Z) + 40.0}
-                    M.MoveTo(FeetAt(Mid), CarryRot(FC), 0.15)
-                    M.MoveTo(FeetAt(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}), CarryRot(FC), 0.15)
+                    M.MoveTo(FeetAt(Mid), Aim(C.Roll, CarryRot(FC)), 0.15)
+                    M.MoveTo(FeetAt(FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}), Aim(C.Roll, CarryRot(FC)), 0.15)
                     ShowTag(Idx, C.Roll, FC.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight}, false, ?Lv := CarryLevel(C))
                     var T:float = 0.0
                     loop:
@@ -2832,9 +3145,8 @@ monster_lab_game := class(creative_device):
                             set T += 0.1
                             Above := Ch.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight + 8.0 * Sin(T * 6.0)}
                             sync:
-                                Mon.MoveTo(FeetAt(Above), CarryRot(Ch), 0.1)
-                                block:
-                                    if (Tag := TagOf(Idx)?) then Tag.MoveTo(TagAt(Above, C.Roll), Tag.GetTransform().Rotation, 0.1)
+                                Mon.MoveTo(FeetAt(Above), Aim(C.Roll, CarryRot(Ch)), 0.1)
+                                MoveTag(Idx, Above, C.Roll, 0.1)
                         else:
                             Sleep(0.1)
 
@@ -2910,7 +3222,7 @@ monster_lab_game := class(creative_device):
                     PlaceJar(L, S, C.Roll, From, L)
                     if (Mine := Lab.Slots[S]) then set Mine.Level = Lv   # a stolen monster keeps its level
                     RefreshShelfTag(L, S)
-                    Cry(C.Roll, From)
+                    Cry(C.Roll, array{P})
                 Notify(P, "Stolen: {JarLabel(C.Roll)}!{Sold}")
                 if (set Steals[P] = (if (N := Steals[P]) then N + 1 else 1)) {}
                 QuestStep(P, 1)
@@ -2947,12 +3259,15 @@ monster_lab_game := class(creative_device):
             Got := Lab.Pending
             if (set Cash[P] = C + Got) {}
             set Lab.Pending = 0.0
+            set Lab.Offline = 0.0
             Notify(P, "+${Short(Got)}")
             Need := Max(1.0, LabRate(Lab) * QuestCollectSecs)
             if (Got >= Need) then QuestStep(P, 2)   # no stepping on/off the pad 5x in 5 s
             SavePlayer(P)
 
     # ---------- lock ----------
+    LabDoors(L:int)<transacts>:[]barrier_device = for (List : array{Doors, Doors2}, D := List[L]) do D
+
     LockPressed(A:agent, L:int):void =
         Own := if (P := player[A], O := LabOf[P]) then O else -1
         Print("ML lock: lab {L} pressed by owner of lab {Own}")
@@ -2962,11 +3277,12 @@ monster_lab_game := class(creative_device):
         else if (P := player[A]) then Notify(P, "That's not your lab")
 
     LockLab(L:int, P:player)<suspends>:void =
-        if (Lab := Labs[L], Door := Doors[L]):
+        if (Lab := Labs[L]):
             set Lab.Locked = true
-            Door.AddToIgnoreList(P)
-            Door.Enable()
-            Notify(P, "Door locked!")
+            for (D : LabDoors(L)):
+                D.AddToIgnoreList(P)
+                D.Enable()
+            Notify(P, "Both floors locked!")
             Rb := if (R := Rebirths[P]) then R * 1.0 else 0.0
             VipAdd := if (Vip[P]?) then 10.0 else 0.0
             Secs := if (I := Floor[LockSeconds + RebirthLockBonus * Rb + VipAdd]) then I else 60
@@ -2982,15 +3298,16 @@ monster_lab_game := class(creative_device):
             if (Lab.LockGen = Gen):   # not cancelled by UnlockLab
                 UnlockLab(L)
                 if (Sign := LockSigns[L]) then Sign.SetText(if (Who := Lab.Owner?) then LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s") else MakeMsg("EMPTY LAB"))
-                if (Who := Lab.Owner?, Who = P) then Notify(P, "Your door is OPEN! Step on the red lock plate to lock it")
+                if (Who := Lab.Owner?, Who = P) then Notify(P, "Your lab is OPEN! Step on the red lock plate to lock both floors")
 
     # Opens the door now and stops any running lock countdown.
     UnlockLab(L:int):void =
-        if (Lab := Labs[L], Door := Doors[L]):
+        if (Lab := Labs[L]):
             set Lab.LockGen += 1
             set Lab.LockLeft = 0
-            Door.Disable()
-            Door.RemoveAllFromIgnoreList()
+            for (D : LabDoors(L)):
+                D.Disable()
+                D.RemoveAllFromIgnoreList()
             set Lab.Locked = false
 
     # ---------- HUD and saving ----------
@@ -3013,46 +3330,12 @@ monster_lab_game := class(creative_device):
     MakeHud(P:player):void =
         W := WBP_MonsterLabHUD{}
         set W.NoticeOn = false
-        set W.UpgradeOn = false
         set W.FlashOn = false   # a field nobody set shows its layer: this cream full-screen flash WAS the "white haze"
         for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
             if (set Huds[P] = W) {}
             ShowBar(P)
-            spawn{ MenuLoop(P, W) }
-
-    # Upgrade popup: BUY buys the next tier, EXIT closes. Re-adding the widget switches mouse input on/off.
-    MenuLoop(P:player, W:WBP_MonsterLabHUD)<suspends>:void =
-        loop:
-            race:
-                block:
-                    W.BuyBtnClick.Await()
-                    BuyTier(P, (if (H := Tiers[P]) then H else 1) + 1)
-                    ShowUpgrade(P)
-                block:
-                    W.ExitBtnClick.Await()
-                    CloseUpgrade(P)
-
-    ShowUpgrade(P:player):void =
-        if (W := Huds[P], Have := Tiers[P]):
-            if (Price := TierPrices[Have - 1], Have < Granters.Length):
-                set W.UpTierText = MakeMsg("TIER {Have + 1}")
-                set W.UpPriceText = MakeMsg("${Short(Price)}")
-                set W.UpgradeOn = true
-                if (not MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = true):
-                    PUI.RemoveWidget(W)
-                    PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
-            else:
-                CloseUpgrade(P)
-                Notify(P, "Your weapon is maxed out!")
-
-    CloseUpgrade(P:player):void =
-        if (W := Huds[P]):
-            set W.UpgradeOn = false
-            if (MenuOpen[P]?, PUI := GetPlayerUI[P], set MenuOpen[P] = false):
-                PUI.RemoveWidget(W)
-                PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
 
     UpdateHud(P:player, Lab:lab, Order:[]player):void =
         if (W := Huds[P], C := Cash[P]):
@@ -3062,9 +3345,8 @@ monster_lab_game := class(creative_device):
             Secs := if (R := Mod[Bst, 60]) then R else 0
             Clock := if (Secs < 10) then "{Mins}:0{Secs}" else "{Mins}:{Secs}"
             set W.RateText = MakeMsg(if (Bst > 0) then "+${Short(LabRate(Lab))}/s  x2 {Clock}" else "+${Short(LabRate(Lab))}/s")
-            set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}")
-            set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - step on the lock plate")
-            Tr := if (T := Tiers[P]) then T else 1
+            set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}{if (Lab.Offline > 0.0) then "  (offline cash ${Short(Lab.Offline)})" else ""}")
+            set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - lock plate is at the back")
             Lk := if (N := Luck[P]) then N else 0
             set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)})")
             set W.EventsText = MakeMsg(EventsText())
@@ -3147,11 +3429,11 @@ monster_lab_game := class(creative_device):
         NextItemTrigger.PressedEvent.Subscribe(OnNextItem)
         UseItemTrigger.PressedEvent.Subscribe(OnUseItem)
 
-    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> TURRET -> CLOAK -> SLAP.
+    # Scroll order: SLAP (-1, out by default) -> SHOP -> SPEED -> PASSES -> HOME -> TURRET -> CLOAK -> TRAP -> SLAP.
     StepBar(A:agent, D:int):void =
         if (P := player[A]):
             Cur := if (S := BarSel[P]) then S else -1
-            Next := if (M := Mod[Cur + 1 + D, 7]) then M - 1 else -1
+            Next := if (M := Mod[Cur + 1 + D, 8]) then M - 1 else -1
             if (set BarSel[P] = Next) {}
             ShowBar(P)
     OnPrevItem(A:agent):void = StepBar(A, -1)
@@ -3159,10 +3441,18 @@ monster_lab_game := class(creative_device):
     # Not while a screen is open or while stunned: a click on a menu button must never spend $100K on a turret, and HOME must
     # not be a way out of a zap.
     OnUseItem(A:agent):void =
-        if (P := player[A], not Stunned[P]?, not ShopOpen[P]?, not StandOpen[P]?, not SpinOpen[P]?, not LuckOpen[P]?, not MenuOpen[P]?):
+        if (P := player[A], not Stunned[P]?, NoScreen[P]):
             if (S := BarSel[P], S >= 0) then UseBarItem(P, S) else Slap(P)
 
-    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET", "GHOST CLOAK"}
+    BarNames:[]string = array{"LAB STORE", "SPEED BOOST", "PASSES", "HOME", "STUN TURRET", "GHOST CLOAK", "SLIME TRAP"}
+    # Name over the bar: how many are left, or that it still has to be bought.
+    BarText(P:player, S:int):string =
+        Name := BarNames[S] or "SLAP"
+        if (S = 1, not HasSpeed[P]?) then "{Name} - buy it at the ITEM SHOP"
+        else if (S = 4, not HasTurret[P]?) then "{Name} - buy it at the ITEM SHOP"
+        else if (S = 5) then "{Name} x{Bank(Cloaks, P)}"
+        else if (S = 6) then "{Name} x{Bank(TrapStock, P)}"
+        else Name
     ShowBar(P:player):void =
         if (W := Huds[P]):
             S := if (X := BarSel[P]) then X else -1
@@ -3173,9 +3463,10 @@ monster_lab_game := class(creative_device):
             set W.Sel4On = SlapPicked(P)
             set W.Sel5On = (if (S = 4) then true else false)
             set W.Sel6On = (if (S = 5) then true else false)
+            set W.Sel7On = (if (S = 6) then true else false)
             set W.BarNameText = MakeMsg(
                 if (E := CloakEnd[P], E > 0.0) then "INVISIBLE {SecsText(E - GetSimulationElapsedTime())}"
-                else if (N := BarNames[S]) then N else "SLAP")
+                else BarText(P, S))
         if (G := Gloves[P]) then G.Show(GloveOut(P))
 
     UseBarItem(P:player, Slot:int):void =
@@ -3184,19 +3475,17 @@ monster_lab_game := class(creative_device):
         else if (Slot = 2) then OpenLabStore(P, 3)
         else if (Slot = 3):
             if (Carrying[P]) then Notify(P, "Can't go HOME while carrying a monster - run it there!")
-            else if (FC := P.GetFortCharacter[], L := LabOf[P], Sp := Spawners[L]):
-                X := Sp.GetTransform()
-                if (FC.TeleportTo[X.Translation + vector3{X := 0.0, Y := 0.0, Z := 30.0}, X.Rotation]):
-                    Notify(P, "Back home!")
+            else if (GoHome[P]) then Notify(P, "Back home!")
         else if (Slot = 4) then PlaceTurret(P)
         else if (Slot = 5) then UseCloak(P)
+        else if (Slot = 6) then PlaceTrap(P)
+        ShowBar(P)
 
     # ---------- V-Bucks Lab Store screen (WBP_LabStore) ----------
     # Opened only by the player (hotbar SHOP/PASSES or the stall in the hub middle). Random items: the first Buy press
     # shows that item's exact odds, the second opens Epic's purchase window (odds always seen before paying).
     OpenLabStore(P:player, Tab:int):void =
-        if (not StandOpen[P]?, not ShopOpen[P]?, PUI := GetPlayerUI[P], S := Store?, set StandOpen[P] = true, set StoreTab[P] = Tab, set StoreSel[P] = -1):
-            CloseUpgrade(P)
+        if (NoScreen[P], PUI := GetPlayerUI[P], S := Store?, set StandOpen[P] = true, set StoreTab[P] = Tab, set StoreSel[P] = -1):
             Ic := StealTycoon.UI.Icons.T_Store_Star
             W := if (Old := StoreScreens[P]) then Old else WBP_LabStore{Icon0 := Ic, Icon1 := Ic, Icon2 := Ic, Icon3 := Ic}
             if (set StoreScreens[P] = W) {}
@@ -3258,10 +3547,10 @@ monster_lab_game := class(creative_device):
         Lk := if (X := Luck[P]) then X else 0
         Adds := array{1, 5, 10, 100}
         Ev := CurEvent()
-        if (Tab = 0, Add := Adds[Sel]) then ("Belt rarity odds (uses the luckiest player here + event): now -> with your +{Add} Luck", LuckOddsText(BeltLuck() + Ev.Luck, Max(BeltLuck(), Lk + Add) + Ev.Luck))
-        else if (Tab = 2, Sel = 0) then ("Lucky Wheel prizes", SpinOddsText())
-        else if (Tab = 3, Sel = 3) then ("Fusion results", "Same tier 60%\nNext tier 30%\nNext tier + mutation 10%\n(each of the 12 mutations equally likely)")
-        else if (Tab = 4, M := WaveChoices[Sel]) then ("{MutName(M)} chance per belt monster: now -> during the wave", "{Pct(MutChance(M, BeltFeatured(), BeltMutBoost()))} -> {Pct(MutChance(M, array{M, Ev.Featured}, Max(Ev.MutBoost, 3.0)))}")
+        if (Tab = 0, Add := Adds[Sel]) then ("BELT ODDS", "Now > with your +{Add} Luck\n(luckiest player here + event)\n{LuckOddsText(BeltLuck() + Ev.Luck, Max(BeltLuck(), Lk + Add) + Ev.Luck)}")
+        else if (Tab = 2, Sel = 0) then ("WHEEL ODDS", SpinOddsText())
+        else if (Tab = 3, Sel = 3) then ("FUSION ODDS", FusionOddsText())
+        else if (Tab = 4, M := WaveChoices[Sel]) then ("WAVE ODDS", "{MutName(M)} chance per belt monster, now > during the wave:\n{Pct(MutChance(M, BeltFeatured(), BeltMutBoost()))} -> {Pct(MutChance(M, array{M, Ev.Featured}, Max(Ev.MutBoost, 3.0)))}")
         else ("", "")
 
     # Same maths as RollLucky + PickWeighted: featured weight x10 (at least 12), Boost on every real mutation.
@@ -3276,6 +3565,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Pick := race:
+                block:
+                    UntilGone(P)
+                    -1
                 block:
                     W.CloseBtnClick.Await()
                     -1
@@ -3340,8 +3632,7 @@ monster_lab_game := class(creative_device):
         if (P := player[A]):
             R := if (X := Rebirths[P]) then X else 0
             if (R < ShopRebirths) then Notify(P, "The Rebirth Shop opens at {ShopRebirths} rebirths (you have {R})")
-            else if (not ShopOpen[P]?, not StandOpen[P]?, not SpinOpen[P]?, not LuckOpen[P]?, PUI := GetPlayerUI[P], set ShopOpen[P] = true):
-                CloseUpgrade(P)
+            else if (NoScreen[P], PUI := GetPlayerUI[P], set ShopOpen[P] = true):
                 W := if (Old := Shops[P]) then Old else WBP_MonsterShop{}
                 if (set Shops[P] = W) {}
                 if (O0 := ShopOffers[0], O1 := ShopOffers[1], O2 := ShopOffers[2]):
@@ -3361,6 +3652,9 @@ monster_lab_game := class(creative_device):
         loop:
             if (not Open?) then break
             Clicked := race:
+                block:
+                    UntilGone(P)
+                    5
                 block:
                     W.Buy0BtnClick.Await()
                     0
@@ -3426,22 +3720,29 @@ monster_lab_game := class(creative_device):
                 set Left = Rest
         Out
 
-    Notify(P:player, Text:string):void =
+    # A notice too long for its line breaks at the space nearest the middle.
+    Fold(T:string):string =
+        var Cut:int = -1
+        for (I -> C : T, C = ' ', Cut < 0 or Abs(I * 2 - T.Length) < Abs(Cut * 2 - T.Length)) do set Cut = I
+        if (T.Length > 46, A := T.Slice[0, Cut], B := T.Slice[Cut + 1]) then "{A}\n{B}" else T
+
+    Notify(P:player, Line:string, ?Secs:float = 2.0):void =
+        Text := Fold(Line)
         if (set Notices[P] = Text) {}
         if (W := Huds[P]):
             set W.NoticeText = MakeMsg(Text)
             set W.NoticeOn = true
-        spawn{ ClearNotice(P, Text) }
+        spawn{ ClearNotice(P, Text, Secs) }
 
-    ClearNotice(P:player, Text:string)<suspends>:void =
-        Sleep(2.0)
+    ClearNotice(P:player, Text:string, Secs:float)<suspends>:void =
+        Sleep(Secs)
         if (Now := Notices[P], Now = Text, set Notices[P] = ""):
             if (W := Huds[P]) then set W.NoticeOn = false
 
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (S -> Slot : Lab.Slots):
-                if (J := (if (Held := Slot.Roll?) then option{Held} else CarriedFrom(L, S))?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
+                if (J := (if (Held := Slot.Roll?) then option{Held} else CarriedFrom(L, S))?) then J.Title * 1000000000 + J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1
@@ -3452,10 +3753,13 @@ monster_lab_game := class(creative_device):
                 PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P),
                 Pending := Lab.Pending, SpinLeft := (if (W := SpinWait[P]) then W else 0.0), SpinsTaken := Bank(FreeSpinsTaken, P),
                 LoginDay := Bank(LoginDays, P), Streak := Bank(Streaks, P),
-                QuestDay := Bank(QuestDay, P), QuestProg := (if (Q := QuestProg[P]) then Q else array{}), Traps := Lab.Traps.Length,
+                QuestDay := Bank(QuestDay, P), QuestProg := (if (Q := QuestProg[P]) then Q else array{}), Traps := Bank(TrapStock, P) + TrapsOut(P),
                 Redeemed := (if (Rd := Redeemed[P]) then Rd else array{}),
                 Steals := Bank(Steals, P), SpinPrize := (if (K := SpinPrize[P]) then K else -1),
-                QueuedWaves := (for (Q : WaveQueue, Q.Who = P) do Q.M)}) {}
+                QueuedWaves := (for (Q : WaveQueue, Q.Who = P) do Q.M),
+                Hands := (if (Hs := OwnedHands[P]) then Hs else array{}), Hand := Bank(HandOn, P), Cloaks := Bank(Cloaks, P),
+                HasSpeed := (if (HasSpeed[P]?) then true else false), HasTurret := (if (HasTurret[P]?) then true else false),
+                MusicOff := (if (MusicOff[P]?) then true else false), SfxOff := (if (SfxOff[P]?) then true else false)}) {}
 
     # Open labs show their owner's live income on the front sign (locked labs show the countdown instead).
     SignLoop()<suspends>:void =
@@ -3464,7 +3768,10 @@ monster_lab_game := class(creative_device):
             for (L -> Lab : Labs, Who := Lab.Owner?, not Lab.Locked?, Lab.Thieves = 0, Sign := LockSigns[L]):
                 Sign.SetText(LabSignMsg(Who, "OPEN  +${Short(LabRate(Lab))}/s"))
 
-    # Away time pays OfflineShare of base income (no x2 boost), up to OfflineMaxHours, onto the collect pad.
+    # Offline cash, like Steal a Brainrot's (frames studied 2026-12-22): your monsters keep earning while you're away, it waits on
+    # your collect pad, and the pad line says how much of it is offline cash until you collect. OfflineShare of your normal income
+    # (levels, rebirths, book; VIP adds its x2 in SetVip; no x2 boost), for at most OfflineMaxHours. Nobody can steal from you while
+    # you're away: your lab isn't in any server.
     OfflineEarnings(P:player, Lab:lab, Away:float):void =
         Secs := Min(Away, OfflineMaxHours * 3600.0)
         if (Secs >= 60.0):
@@ -3472,11 +3779,17 @@ monster_lab_game := class(creative_device):
             for (Slot : Lab.Slots, J := Slot.Roll?) do set Base += JarIncome(J) * LevelMult(Slot.Level)
             Rb := if (R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
             Bk := if (D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
-            Earned := Base * Rb * Bk * OfflineShare * Secs
-            if (Earned > 0.0):
-                set Lab.Pending += Earned
-                Mins := if (F := Floor[Secs / 60.0]) then F else 0
-                Notify(P, "While you were away ({Mins} min) your monsters made ${Short(Earned)}! Grab it on your collect pad")
+            set Lab.Offline = Base * Rb * Bk * OfflineShare * Secs
+            set Lab.Pending += Lab.Offline
+            if (Lab.Offline > 0.0) then spawn{ OfflineNote(P, Lab, Away) }
+
+    # After the loading screen and the store's own notices, long enough to read.
+    OfflineNote(P:player, Lab:lab, Away:float)<suspends>:void =
+        Sleep(4.0)
+        H := Floor[Away / 3600.0] or 0
+        M := Floor[Away / 60.0 - H * 60.0] or 0
+        if (Lab.Owner? = P, Lab.Offline > 0.0):
+            Notify(P, "WELCOME BACK! Away {if (H > 0) then "{H}h " else ""}{M}m: +${Short(Lab.Offline)} offline cash on your pad", ?Secs := 6.0)
 
     # Daily login streak (STB-STUDY plan): first join of a UTC day pays StreakCash x day (day 7 max) plus StreakMinutes of
     # the lab's income onto the collect pad; missing a day starts again at day 1. Same day again: nothing.
@@ -3491,8 +3804,8 @@ monster_lab_game := class(creative_device):
             spawn{ StreakNote(P, Streak, Pay) }
 
     StreakNote(P:player, Streak:int, Pay:float)<suspends>:void =
-        Sleep(4.0)   # after the offline-earnings notice
-        Notify(P, "Day {Streak} login streak! +${Short(Pay)} on your collect pad. Come back tomorrow for more")
+        Sleep(10.5)   # after the offline cash notice
+        Notify(P, "Day {Streak} login streak! +${Short(Pay)} on your collect pad. Come back tomorrow for more", ?Secs := 4.0)
 
     # ---------- daily quests ----------
     QuestNames:[]string = array{"Buy", "Steal", "Collect"}
@@ -3513,7 +3826,8 @@ monster_lab_game := class(creative_device):
                 Pay := QuestCash + Rate * 60.0 * QuestMinutes
                 if (C := Cash[P], set Cash[P] = C + Pay) {}
                 Name := if (X := QuestNames[Q]) then X else "Quest"
-                AllDone := if (for (I -> V : New, G := QuestGoals[I], V < G) do I = array{}) then true else false
+                Unfinished := for (I -> V : New, G := QuestGoals[I], V < G) do I
+                AllDone := logic{Unfinished.Length = 0}
                 spawn{ QuestNote(P, "DAILY QUEST DONE: {Name} {Goal}! +${Short(Pay)}", AllDone) }
 
     QuestNote(P:player, Text:string, AllDone:logic)<suspends>:void =
@@ -3522,6 +3836,7 @@ monster_lab_game := class(creative_device):
         if (AllDone?):
             Sleep(2.2)
             AddBoost(P, QuestBonusBoost, "all daily quests done")
+            SavePlayer(P)
 
     QuestLine(P:player):string =
         Prog := if (Q := QuestProg[P]) then Q else array{}
@@ -3531,59 +3846,163 @@ monster_lab_game := class(creative_device):
         for (T : Parts) do set Out += "  {T}"
         Out
 
-    # ---------- lab traps ----------
-    TrapPressed(A:agent, L:int):void =
-        if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L]):
-            if (Lab.Traps.Length >= TrapMax) then Notify(P, "All {TrapMax} traps are set")
-            else if (C := Cash[P], C < TrapCost) then Notify(P, "A trap costs ${Short(TrapCost)}")
+    # ---------- traps ----------
+    TrapsOut(P:player)<transacts>:int = (for (T : PlacedTraps, T.Owner = P) do T).Length
+
+    # Puts one down at your feet: anywhere on the map except inside someone else's lab or on the spot where they come back.
+    PlaceTrap(P:player):void =
+        if (FC := P.GetFortCharacter[], FC.IsActive[]):
+            At := FC.GetTransform().Translation
+            Mine := if (L := LabOf[P]) then L else -1
+            Theirs := for (L := 0..Doors.Length - 1, L <> Mine, Inside(L, At)? or FlatGap(At, HomeSpot(L)) < 250.0) do L
+            if (Bank(TrapStock, P) <= 0) then Notify(P, "No traps left. Buy more at the ITEM SHOP")
+            else if (Carrying[P]) then Notify(P, "Can't set a trap while carrying a monster")
+            else if (TrapsOut(P) >= TrapMax) then Notify(P, "You already have {TrapMax} traps out")
+            else if (not FC.IsOnGround[]) then Notify(P, "Stand on the ground to set a trap")
+            else if (Theirs.Length > 0) then Notify(P, "You can't set traps in someone else's lab")
             else:
-                Set := ArmTrap(L)
-                if (Set?, C := Cash[P], set Cash[P] = C - TrapCost):
-                    Notify(P, "Trap set inside your door ({Lab.Traps.Length}/{TrapMax}). Thieves get stunned and drop what they carry")
-                    SavePlayer(P)
-                else Notify(P, "The trap didn't set, try again")
-        else if (P := player[A]) then Notify(P, "Only this lab's owner can set traps here")
-
-    ArmTrap(L:int):logic =
-        var Set:logic = false
-        if (Lab := Labs[L]):
-            Free := for (K := 0..TrapMax - 1, not Lab.TrapAt.Find[K]) do K
-            if (K := Free[0]):
-                Spot := DoorPoint(L, -TrapInset) + vector3{X := (K * 1.0 - 1.0) * 170.0, Y := 0.0, Z := -5.0}   # lab floor = door base + 30
+                Spot := vector3{X := At.X, Y := At.Y, Z := TrapHeight(At.Z)}
+                Print("ML trap: body at {At.Z}, trap at {Spot.Z}")
                 Result := SpawnProp(TrapProp, transform{Translation := Spot, Rotation := IdentityRotation(), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}})
-                if (Pr := Result(0)?):
-                    set Lab.Traps += array{Pr}
-                    set Lab.TrapAt += array{K}
-                    set Set = true
-        Set
+                if (Pr := Result(0)?, N := TrapStock[P], set TrapStock[P] = N - 1):
+                    set PlacedTraps += array{placed_trap{Prop := Pr, Owner := P, At := Spot}}
+                    Notify(P, "TRAP SET! Anyone else who steps on it is stunned ({TrapsOut(P)}/{TrapMax} out)")
+                else Notify(P, "The trap didn't set, try again")
 
-    ClearTraps(L:int):void =
-        if (Lab := Labs[L]):
-            for (T : Lab.Traps) do T.Dispose()
-            set Lab.Traps = array{}
-            set Lab.TrapAt = array{}
+    HomeSpot(L:int)<transacts>:vector3 = if (Sp := Spawners[L]) then Sp.GetTransform().Translation else vector3{}
+
+    # Left the game: their traps go. SavePlayer already counted them, so they're back in hand next time.
+    ClearTraps(P:player):void =
+        for (T : PlacedTraps, T.Owner = P) do T.Prop.Dispose()
+        set PlacedTraps = for (T : PlacedTraps, T.Owner <> P) do T
 
     TrapLoop()<suspends>:void =
         loop:
             Sleep(0.15)
-            for (L -> Lab : Labs, Owner := Lab.Owner?, Lab.Traps.Length > 0):
-                # only a thief carrying this lab's monster: an empty-handed visitor walking in must not use the trap up
-                for (P : GetPlayspace().GetPlayers(), P <> Owner, C := Carrying[P], C.FromLab = L, FC := P.GetFortCharacter[], FC.IsActive[]):
-                    Pos := FC.GetTransform().Translation
-                    Hit := for (I -> T : Lab.Traps, T.IsValid[], TP := T.GetTransform().Translation,
-                                Abs(Pos.X - TP.X) < 110.0, Abs(Pos.Y - TP.Y) < 110.0, Abs(Pos.Z - TP.Z) < 220.0) do I
-                    if (I := Hit[0]) then SpringTrap(L, I, P, Owner)
+            for (T : PlacedTraps):
+                Hit := for (P : GetPlayspace().GetPlayers(), P <> T.Owner, not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[],
+                            Pos := FC.GetTransform().Translation, FlatGap(Pos, T.At) < 95.0, Abs(Pos.Z - T.At.Z) < 160.0) do P
+                if (P := Hit[0]) then SpringTrap(T, P)
 
-    SpringTrap(L:int, I:int, P:player, Owner:player):void =
-        if (Lab := Labs[L], T := Lab.Traps[I], Rest := Lab.Traps.RemoveElement[I], RestAt := Lab.TrapAt.RemoveElement[I]):
-            T.Dispose()
-            set Lab.Traps = Rest
-            set Lab.TrapAt = RestAt
-            TrapStun.Activate(P)
-            DropCarry(P)
-            Notify(P, "TRAPPED! You dropped the monster")
-            Notify(Owner, "Your trap caught a thief!")
-            SavePlayer(Owner)
+    SpringTrap(T:placed_trap, P:player):void =
+        set PlacedTraps = for (X : PlacedTraps, X <> T) do X
+        T.Prop.Dispose()
+        TrapStun.Activate(P)
+        if (Carrying[P]) then Notify(P, "TRAPPED! You dropped the monster") else Notify(P, "TRAPPED!")
+        DropCarry(P)
+        spawn{ SlapSplat(P, FromVector3(T.At + vector3{X := 0.0, Y := 0.0, Z := 60.0})) }
+        Notify(T.Owner, "Your trap caught someone!")
+        SavePlayer(T.Owner)
+
+    # ---------- Item Shop screen (WBP_ItemShop, item_shop.verse) ----------
+    OpenItems(A:agent):void =
+        if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
+            W := if (Old := ItemScreens[P]) then Old else WBP_ItemShop{}
+            if (set ItemScreens[P] = W) {}
+            FillItems(P, W, "")
+            PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            spawn{ ItemsLoop(P, W) }
+
+    OwnsHand(P:player, Id:int)<transacts>:logic = if (Id = 0 or (Hs := OwnedHands[P], Hs.Find[Id])) then true else false
+
+    ItemInfo(P:player, I:int):string =
+        Row := ItemRows[I] or item_row{Name := "", Price := 0.0}
+        Have := if (I = 7) then Bank(Cloaks, P) else if (I = 8) then Bank(TrapStock, P) else 0
+        if (I <= 4, Bank(HandOn, P) = I) then "IN USE"
+        else if (I <= 4, OwnsHand(P, I)?) then "Yours"
+        else if (I = 5, HasSpeed[P]?) then "Yours"
+        else if (I = 6, HasTurret[P]?) then "Yours"
+        else if (Row.PerUse?) then "${Short(Row.Price)} per use\nYou have {Have}"
+        else "${Short(Row.Price)}\nYours to keep"
+
+    FillItems(P:player, W:WBP_ItemShop, Msg:string):void =
+        On := Bank(HandOn, P)
+        set W.Item0On = logic{On = 0}
+        set W.Item1On = logic{On = 1}
+        set W.Item2On = logic{On = 2}
+        set W.Item3On = logic{On = 3}
+        set W.Item4On = logic{On = 4}
+        set W.Item0Info = MakeMsg(ItemInfo(P, 0))
+        set W.Item1Info = MakeMsg(ItemInfo(P, 1))
+        set W.Item2Info = MakeMsg(ItemInfo(P, 2))
+        set W.Item3Info = MakeMsg(ItemInfo(P, 3))
+        set W.Item4Info = MakeMsg(ItemInfo(P, 4))
+        set W.Item5Info = MakeMsg(ItemInfo(P, 5))
+        set W.Item6Info = MakeMsg(ItemInfo(P, 6))
+        set W.Item7Info = MakeMsg(ItemInfo(P, 7))
+        set W.Item8Info = MakeMsg(ItemInfo(P, 8))
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "Pricier hands slap harder. Pick your items on the bar at the bottom and press Fire to use them.")
+
+    ItemsLoop(P:player, W:WBP_ItemShop)<suspends>:void =
+        var Open:logic = true
+        loop:
+            if (not Open?) then break
+            Pick := race:
+                block:
+                    UntilGone(P)
+                    -1
+                block:
+                    W.CloseBtnClick.Await()
+                    -1
+                block:
+                    W.Item0BtnClick.Await()
+                    0
+                block:
+                    W.Item1BtnClick.Await()
+                    1
+                block:
+                    W.Item2BtnClick.Await()
+                    2
+                block:
+                    W.Item3BtnClick.Await()
+                    3
+                block:
+                    W.Item4BtnClick.Await()
+                    4
+                block:
+                    W.Item5BtnClick.Await()
+                    5
+                block:
+                    W.Item6BtnClick.Await()
+                    6
+                block:
+                    W.Item7BtnClick.Await()
+                    7
+                block:
+                    W.Item8BtnClick.Await()
+                    8
+            if (Pick < 0) then set Open = false else FillItems(P, W, PickItem(P, Pick))
+        if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
+        if (set StandOpen[P] = false) {}
+        ShowBar(P)
+
+    # A card was pressed: use a hand you own, or buy. Returns the line for the bottom of the screen.
+    PickItem(P:player, I:int):string =
+        if (Row := ItemRows[I], C := Cash[P]):
+            Own := if (I <= 4) then OwnsHand(P, I) else if (I = 5, HasSpeed[P]?) then true else if (I = 6, HasTurret[P]?) then true else false
+            if (Own?, I <= 4):
+                UseHand(P, I)
+                "{Row.Name} is on!"
+            else if (Own?) then "{Row.Name} is already yours"
+            else if (C < Row.Price) then "{Row.Name} costs ${Short(Row.Price)}, you have ${Short(C)}"
+            else if (set Cash[P] = C - Row.Price):
+                if (I <= 4):
+                    Had := if (Hs := OwnedHands[P]) then Hs else array{}
+                    if (set OwnedHands[P] = Had + array{I}) {}
+                    UseHand(P, I)
+                else if (I = 5, set HasSpeed[P] = true) {}
+                else if (I = 6, set HasTurret[P] = true) {}
+                else if (I = 7, set Cloaks[P] = Bank(Cloaks, P) + 1) {}
+                else if (I = 8, set TrapStock[P] = Bank(TrapStock, P) + 1) {}
+                SavePlayer(P)
+                "You bought: {Row.Name}!"
+            else ""
+        else ""
+
+    UseHand(P:player, Id:int):void =
+        if (set HandOn[P] = Id) {}
+        if (G := Gloves[P]) then G.Wear(Id)
+        SavePlayer(P)
 
     # ---------- code keypad ----------
     CodeDial(A:agent, D:int):void =

@@ -6,7 +6,7 @@ The game is on the fast TEST schedule:
 - 1st event at 1 min, each event lasts 3 min, then 1 min gap.
 - Meteor/lightning strike every 15 s during events.
 - Lab Meltdown at 21 min, for 3 min.
-- Star monster every 75 s.
+- Star monster every 10 s.
 
 ## Layout (playtest 3 asks)
 - [ ] Labs sit back against the side walls; lab name/lock sign is on the roof, readable from the belt.
@@ -18,7 +18,7 @@ The game is on the fast TEST schedule:
 - [ ] Lab stand buttons and plinth (shelf) buttons are on the models, not on the floor.
 
 ## Star lane
-- [ ] About every 75 s a star monster comes out of the star gate (behind the dispenser, right side).
+- [ ] About every 10 s a star monster comes out of the star gate (behind the dispenser, right side).
 - [ ] It walks the yellow star carpet, turns, and joins the main belt facing the way it walks.
 - [ ] Its Buy prompt rides on the monster.
 - [ ] The star carpet scrolls the same way the monster walks (if it scrolls backwards, tell me).
@@ -157,3 +157,50 @@ Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Se
 - [ ] Still smooth with several on the belt and in the labs? They have more detail than most older ones.
 - [ ] **Valerie** (Secret vampire, white hair, sweater and overalls, small wings): deep blood-red aura, not black like the other Secrets and not
       mixed up with the lighter red of Mythic. Walks home with her hair hanging still. Her bat squeak sounds right. Her card shows her.
+
+## The 31-item list (built 2026-12-22, never played)
+Alone:
+- [ ] Every machine's button is in front of it, and opens from the front.
+- [ ] Lucky Wheel: the camera pulls in, the wheel spins smoothly, slows, and stops on the prize you get. Leaving puts the camera back.
+- [ ] Star Conveyor: the galaxy in the star turns; monsters come out much faster than before.
+- [ ] Item Shop: buy a hand, the speed boost, the turret, a cloak, a trap. Hand looks right and the slap looks smooth.
+- [ ] Place a trap outside; it refuses inside someone else's lab.
+- [ ] Lock is in the middle of the back wall; one press locks downstairs and upstairs. Outside stairs work.
+- [ ] Buying a monster plays its own sound. Monsters face forward in the lab.
+- [ ] Main belt is mostly Common, Uncommon, Rare.
+- [ ] No x2 after buying. MONEY RUSH shows up on its own (first one about 5-13 min in).
+- [ ] Events (first at 1 min): giant wave, geysers, sound; sky changes colour. Is it too much, or does it lag?
+- [ ] Buy a Mutation Wave: wave, its own sky and belt colour.
+- [ ] Monster Book: every monster has a picture on every tab.
+With a second player:
+- [ ] In their lab you can only steal (other prompts may still show; tell me if they do anything).
+- [ ] Slap, trap, turret and cloak on another player.
+
+## Rain, titles, less lag (new 2026-12-22 night, never played)
+- [ ] Every event and bought wave has its own rain: blood, acid, fire, sparks, heavy rain, slime, snow (Frozen), ash (Shadow). It follows you, and it's dry inside labs.
+- [ ] Rain, fire and wind sounds play with it and stop after. SFX off mutes them.
+- [ ] Any coloured straight lines across the map? There should be none (tell me if you see one).
+- [ ] Blood Moon, Demon Night and Shadow wave: grass is readable, not black.
+- [ ] Titles on Secret, Extraordinary and ???: DESTROYER (orange), DEMON (red), ANGEL (light blue), OMNIPOTENT (gold) under the name. While testing, every event sends one down the belt.
+- [ ] A titled monster costs more and earns more; the title is still there after buying, fusing, stealing and rejoining.
+- [ ] Name signs turn to face you, on the belt and in the labs.
+- [ ] The belt ride looks smooth. If it stutters or a monster jumps, tell me.
+- [ ] Less lag than last time, most of all when an event starts?
+
+## Saving, offline cash, bug fixes (new 2026-12-22 late, never played)
+Important: a session started from UEFN forgets your save when you close the session. That's Epic's test mode, not our game. Inside one session, ending the game and starting it again should keep it.
+- [ ] Buy a few monsters, end the game (keep the session open), wait 2-3 minutes, start the game again. Your cash, monsters, levels, hand, traps and book should be back.
+- [ ] On that rejoin: "WELCOME BACK! Away 3m: +$X offline cash on your pad", and the blue PAD line says "(offline cash $X)" until you step on the pad.
+- [ ] Turn music off in Settings, rejoin: it stays off.
+- [ ] Rebirth: once your slap tier beats your hand, slaps hit harder. The rebirth screen only promises STRONGER SLAP when that's true.
+- [ ] Fusion machine: the odds box on the left now lists mutations and titles too. Readable?
+- [ ] Lab Store > Luck: the odds list is readable and fits its box.
+- [ ] Open any screen, then use the hotbar or another button: no second screen opens on top.
+- [ ] Long messages (daily streak, "Bought X! Sold Y") break into two lines instead of running off.
+- [ ] Nothing is missing from the map.
+
+## Monster Book (new 2026-12-23, never played)
+- [ ] Press NEXT until the left side says "Titles 5 / 5": tabs DESTROYER, DEMON, ANGEL, OMNIPOTENT. Each shows only the 15 monsters that can have a title (one page of cards, no second page).
+- [ ] Getting a monster with a title fills its card there. A full title page gives +10% money like the others.
+- [ ] Monsters page 2 (the > arrow): the black "MISSING" shapes now match the monster named on the card. Before, they showed the monsters of page 1.
+- [ ] Settings: "Book x/1116" counts everything (it could show more found than exist before).

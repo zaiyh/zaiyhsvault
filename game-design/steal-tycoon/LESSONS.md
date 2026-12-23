@@ -7,6 +7,11 @@ tags: [game-design, tycoon, lessons]
 
 Newest at the top. Each lesson says what happened, the rule, and how to apply it.
 
+## Look at the whole picture after an "invisible" change (2026-12-22)
+- The hidden holder that preloads materials threw coloured lines across the map: it carried the rain materials, and they move whatever they're on. It passed validation; only the event pictures showed it.
+- Rule: anything carrying a material that moves its mesh gets drawing and movement turned off, and every "nobody will see it" change still gets a picture.
+- Rule: tinted light needs a paler fill. Pure red light on green grass is black.
+
 ## One button opens one screen (2026-12-19)
 - I built the Luck Lab as 4 world buttons (+1/+5/+10/+100), each opening the old weapon popup with one option. zaiyh: "the way you did it before is no good". The rebuild is "good": one button opens one HypeHUD screen (`LuckShop`) with all 4 rows, each showing from > to, the price and a BUY button; D-pad moves between rows, X/back closes, the player is frozen while it's open.
 - Rule: every shop or station (Lucky Wheel, rebirth, settings, collection book, gear) is one interact button plus one screen, laid out from a frame of zaiyh's STB video and styled like `MonsterShop`/`LuckShop`.
@@ -94,3 +99,25 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **20.** Niagara can't be set up by script beyond swapping a template's texture and material. Copying a stock Niagara template by script then saving crashed UEFN. Either hand-build in the editor with computer use, or use Blender effect models, sprite sheets and card clouds.
 
 **21.** Device options that show METERS take meters (Audio Player default is 4 and 32), not cm. Read back the label after setting any distance and compare it with the default (2026-12-22: 50 sounds played map-wide).
+
+**22.** (2026-12-22) Skies: UEFN shows the highest-priority sky device, and thick clouds turn any coloured sky grey. Keep Cloud Coverage near .04.
+
+**23.** Smooth motion (hands, wheel, wave): prop animation keyframes, not repeated MoveTo/TeleportTo. Test it once at startup, log the result, and keep a fallback.
+
+**24.** UEFN stores light-blue pictures as bump maps on import. Run uefn/fix_blue_textures.py after importing pictures; it skips real bump maps (_N, _N0-3).
+
+**25.** Material Sine/Cosine nodes count in whole turns, not radians.
+
+**26.** Fortnite validation refuses StreamingDistanceMultiplier (30 errors). Sharper from far away = bigger textures only.
+
+**27.** Props already placed in the level don't count toward the 100-per-device spawn limit, so effects wait under the map instead of being spawned.
+
+**28.** A material copied from one monster brings that monster's picture with it. After making versions, check that each one uses its own.
+
+**29.** When a feature replaces another (hands replaced weapon tiers), follow every promise the old one kept: the rebirth's STRONGER SLAP did nothing for a day.
+
+**30.** Unused files don't ship in the upload. Deleting them frees disk only; read size_report.py before promising a smaller download.
+
+**31.** Prove unused = no path from the level or the Verse code to it (asset registry), then check again in the live level. The registry keeps listing deleted actors until a restart; trust the files on disk.
+
+**32.** Before parking a prop under the map, measure how tall it is.

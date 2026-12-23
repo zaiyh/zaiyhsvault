@@ -1,7 +1,6 @@
 # Monster Lab: the V-Bucks Lab Store (VBUCKS-PLAN.md v2). Items + offers + the purchase router.
 # Epic rules baked in: purchases apply only from GetEntitlementsChangedEvent; random items carry PaidRandomItem
 # and show exact odds first; RestrictPaidRandomItems / RestrictDirectPromptsToPurchase are checked per player.
-# NOT BUILT YET (UEFN closed during a recording, 2026-12-20): icon paths and override syntax get checked on first build.
 using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Assets }
 using { /Verse.org/Simulation }
@@ -27,7 +26,7 @@ StoreTxt<public> := module:
     WaveVoid<public><localizes>:message = "Void Wave"
     WaveInfo<public><localizes>:message = "Starts a 5 minute mutation wave in Monster Lab for everyone in the server (or right after the running one). The exact chance is shown before you get it."
     Fuse<public><localizes>:message = "Fusion"
-    FuseInfo<public><localizes>:message = "One use of the Fusion Machine in Monster Lab. Results: same tier 60%, next tier 30%, next tier + mutation 10% (each of the 12 mutations equally likely)."
+    FuseInfo<public><localizes>:message = "One use of the Fusion Machine in Monster Lab. Results: same tier 60%, next tier 30%, next tier + mutation 10% (each of the 12 mutations equally likely). Same tier's mutation: none 49.72%, Radiant 12.78%, Toxic 8.52%, Frozen 8.52%, Molten 5.68%, Shadow 4.26%, Candy 4.26%, Ghost 2.13%, Diamond 2.13%, Cosmic 1.14%, Glitch 0.57%, Prism 0.28%. Secret and up, title: none 60%, Destroyer 18%, Demon 12%, Angel 7%, Omnipotent 3%."
     Spiral<public><localizes>:message = "Spiral Lab"
     Blood<public><localizes>:message = "Blood Moon Lab"
     Dragon<public><localizes>:message = "Dragon Forge Lab"
@@ -289,24 +288,28 @@ lab_store := class:
 
 # ---------- exact odds for the store screen (same maths as RollLucky in jar_roll.verse) ----------
 # Chance of each rarity per jar at a luck level, in %, rounded to 2 decimals by the caller.
-RarityOdds(Luck:int):[]float =
-    F := 1.0 + Luck * 1.0 / 200.0
-    W := for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0)
+RarityOdds(Luck:int, Star:logic):[]float =
+    W := RarityWeights(Luck, Star)
     var Total:float = 0.0
     for (X : W) do set Total += X
     for (X : W) do (if (Total > 0.0) then X * 100.0 / Total else 0.0)
 
-# "Common  55.00% -> 54.10%" lines for Luck rows: now vs after +Add luck.
+# Rarity odds, now > after the extra luck: main belt, then Star Side.
 LuckOddsText(NowLuck:int, AfterLuck:int):string =
-    Now := RarityOdds(NowLuck)
-    After := RarityOdds(AfterLuck)
+    "MAIN BELT\n{OddsLines(NowLuck, AfterLuck, false)}STAR SIDE\n{OddsLines(NowLuck, AfterLuck, true)}"
+
+OddsLines(NowLuck:int, AfterLuck:int, Star:logic):string =
+    Now := RarityOdds(NowLuck, Star)
+    After := RarityOdds(AfterLuck, Star)
     var Out:string = ""
-    for (I -> R : Rarities, A := Now[I], B := After[I]):
-        set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}\n"
+    for (I -> R : Rarities, A := Now[I], B := After[I]) do set Out += "{R.Name} {Pct(A)} > {Pct(B)}\n"
     Out
 
 Pct(V:float):string =
-    if (H := Round[V * 100.0]):
+    if (V > 0.0, V < 0.1, H := Round[V * 10000.0]):   # tiny chances keep 4 decimals, so an exact odd never reads 0.00%
+        Zeros := if (H < 10) then "000" else if (H < 100) then "00" else if (H < 1000) then "0" else ""
+        "0.{Zeros}{H}%"
+    else if (H := Round[V * 100.0]):
         W := Quotient[H, 100] or 0
         D := H - W * 100
         if (D < 10) then "{W}.0{D}%" else "{W}.{D}%"

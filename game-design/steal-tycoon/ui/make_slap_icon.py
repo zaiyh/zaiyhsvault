@@ -12,8 +12,8 @@ for y in range(N): t = y / (N - 1); g.putpixel((0, y), (*(int(p + (q - p) * t) f
 inner = Image.new('L', (N * K, N * K)); ImageDraw.Draw(inner).rounded_rectangle((b * K, b * K, (N - b) * K, (N - b) * K), 38 * K, fill=255); inner = inner.resize((N, N), Image.LANCZOS)
 tile = Image.new('RGBA', (N, N), INK); tile.putalpha(a); tile.paste(g.resize((N, N)), (0, 0), inner)
 paw = Image.open(sys.argv[1]); paw = paw.crop(paw.getbbox()); paw = paw.resize((w, paw.height * w // paw.width), Image.LANCZOS)
-lay = Image.new('RGBA', (N, N)); lay.paste(paw, ((N - w) // 2, 30))
+lay = Image.new('RGBA', (N, N)); lay.paste(paw, ((N - w) // 2, 30 if LABEL else (N - paw.height) // 2))   # no label = Item Shop picture, centred
 ink = Image.new('RGBA', (N, N), INK); ink.putalpha(lay.getchannel('A').filter(ImageFilter.MaxFilter(9)))
 tile = Image.alpha_composite(Image.alpha_composite(tile, ink), lay)
-ImageDraw.Draw(tile).text((N // 2, 198), LABEL, font=ImageFont.truetype('impact.ttf', 54), anchor='mm', fill='white', stroke_width=9, stroke_fill=INK)
-tile.putalpha(ImageChops.multiply(tile.getchannel('A'), a)); tile.save(f'{H}/T_Bar_{NAME}.png')
+if LABEL: ImageDraw.Draw(tile).text((N // 2, 198), LABEL, font=ImageFont.truetype('impact.ttf', 54), anchor='mm', fill='white', stroke_width=9, stroke_fill=INK)
+tile.putalpha(ImageChops.multiply(tile.getchannel('A'), a)); tile.save(f'{H}/T_Bar_{NAME}.png' if LABEL else f'{H}/../item_shop/T_Item_{NAME}.png')

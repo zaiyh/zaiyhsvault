@@ -11,6 +11,39 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23 early: Book titles, sharper signs, map choices (saved, 4,540 valid / 0 invalid, never played)
+- Book: 4 title pages (TabLook, LookSpecies, BookLists; code 2000000 + Species*100 + Title). MISSING shapes = the card's own picture tinted black. Run
+  uefn/book_pages_check.py after adding monsters, mutations, traits or titles. HypeHUD's preview doesn't show image tints; UEFN does.
+- Big signs' text at 5 (the maximum): uefn/sign_sharpness.py. Monster tags stay at 3 for speed.
+- Map design is waiting for zaiyh's letters: refs/map_choices_2026-12-23.jpg. Mock-up spots (removed again, nothing placed): A = SK_SpiralordMeshy scale 22 at
+  (15300, -2300, 1000) yaw 90. B = SM_SpecTank scale 4.6 at x 13250, y +-1850 and +-3050, z 1152, yaw 90. C = SM_MutantTree scale 1 at x 2900 / 6100 / 9300,
+  y +-2350, z 1140. D = SM_LaneTile 5 x 3 under each of the six shops, z 1153 (the real one needs a proper square paving model).
+
+## 2026-12-22 late: saving, offline cash, bug hunt, cleanup (saved, 4,558 valid / 0 invalid, never played)
+- Offline cash (OfflineEarnings, OfflineNote): OfflineShare 0.5 of normal income for up to OfflineMaxHours 12 (were 0.25 / 6), set in Verse AND on the device. It waits on the
+  collect pad, the pad line says "(offline cash $X)" until collected, a 6 s welcome-back notice, VIP doubles it (SetVip). Copied from Steal a Brainrot on Roblox (frames: green
+  pads with "(Offline Cash: $X)"). Its 50% comes from guide sites only, and nothing showed how the Fortnite version does it.
+- Saving: every field was already saved on each purchase, steal, collect and level-up plus every 10 s. New: MusicOff / SfxOff; LoadPlayer waits up to 2 s for a late save so a blank
+  one can't overwrite it; Joined stops one player getting two labs. Test sessions started from UEFN lose saves when the session is closed; a link-code playtest keeps them.
+- Screens: every Open* checks NoScreen[P]; every screen race has UntilGone(P). Notify folds lines over 46 letters, ?Secs sets how long it shows.
+- Slap = the stronger of the hand and the rebirth tier (TierPush / TierStun). Fusion odds text: FusionOddsText() + the fixed copy in FuseInfo; change both when the odds change.
+- Removed as dead: weapon-tier shop code and its HUD popup, per_player_test.verse, 29 parked actors (4 weapon granters, old sign boards, old hub shop parts), 99 unused assets
+  (2K machine textures, old Grinbat, old lab, old rings), 7 old build scripts. Full copy from before: out/monsterlab-backup-2026-12-22 (not in git; delete after a good playtest).
+- Size: last upload 253.4 of 400 MB (measured, size_report.py). Next estimate 285-300 MB: the 4K machines, hands and galaxy are new. Unused files never shipped, so the cleanup
+  frees 327 MB of disk, not download.
+- Wave bolts wait at z -6000 now: they are 60 m tall and stuck out of the belt in editor pictures.
+
+## 2026-12-22 night: rain, titles, lag, lighting (saved, 0 invalid, never played)
+- Rain: blender/rain.py -> uefn/build_rain.py (assets | place | devices | wire). One mesh; the material keeps the drops around each player's camera and dry in labs. wave_show.verse RainMat/RainNoise pick by look.
+- Titles: jar_roll.verse Titles (from Secret up: 40% get one; income x1.5/2/3/5, cost x1.4/1.8/2.5/4). uefn/build_titles.py = 30 signs ML2_Title*. Save code = Title*1000000000 + the old code.
+  Signs show 3 lines at most at this size, and two signs in one plane flicker black: the title sits on the tag's empty 2nd line, 5 cm in front (TitleAt).
+- Signs don't turn by themselves: FaceRot/FaceTags/RideTag turn tags to the nearest player.
+- Lag: effects on standing monsters send nothing (was 10 moves a second each); belt 13 slots, 11 on a full server (BeltRoom); Glide = keyframed belt ride with a self-check
+  (log "ML belt: smooth off" = it fell back to MoveTo); ML2_Preload (uefn/build_preload.py) loads all 47 switchable materials with the level; 186 flat pieces cast no shadow.
+- Event skies: more, paler fill light (sky_events_bright.py, build_wave_show.py).
+- Test schedule only: each event sends one titled monster (MeltdownTestAt >= 0). Setting MeltdownTestAt to -1 before publishing turns it off.
+- OPEN: the V-Bucks wheel spin breaks Epic's rules, see FEATURE-IDEAS-2026-12-22.md. Waiting for zaiyh.
+
 ## State now (all untested in game: zaiyh's playtest 2 is next)
 See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - Island settings: no building, no mantling or wall-climbing, infinite durability. The HUD Controller hides the minimap and other clutter.
@@ -127,7 +160,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 1. Jars gone. PB_Jar now shows SM_Aura (blender/aura_mesh.py + uefn/build_aura.py): a rarity-coloured glow pad with streaks fading up (Fortnite loot style), MI_Aura_<Rarity>. A creative prop takes its mesh from the class default `static_mesh` (CDO), not from the component template. Every PB_Mon_* prop also had a hidden jar Cylinder, now cleared.
 2. Floating tags: 64 shelf + 10 belt billboards (uefn/place_tags.py, ShelfTags/BeltTags): name + income, plus COST on the belt. They follow walks and carries. Billboard text can't be seen in editor renders; check it in game.
 3. Base HUD hidden per player (HideBaseHud): health, shields, minimap, XP, and more. Sprint bar and interaction prompts are kept.
-4. Weapon upgrade station at every lab beside its spawn (uefn/place_upgrades.py): the sign shows the next tier and its price.
+4. (removed, never re-add) Weapon upgrade station at every lab beside its spawn: the sign shows the next tier and its price.
 5. Kneecapper: Class Designer slot 1, sprint 1.2x (ML2_ClassDesigner/ML2_ClassSelector, SlowSprint), plus HitCooldown 0.8 s per victim. UEFN can't change the charge boost or swing speed.
 6. Grass: M_GrassGround (uefn/make_grass_tex.py + build_grass.py) on all 16 BuilderGridPlanes, (the grass tufts were removed: they failed validation).
 7. Music: Radio device ML2_Music, "SPOOKY GOOD TUTORIAL LOOP", volume 0.35, heard everywhere.
@@ -184,7 +217,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 ## Playtest 3 fixes (2026-12-19, commits 990c00a, 399c888)
 - Music (ML2_AudioMusic, Music_Lab, loops), a cry per monster (ML2_AudioCry*, MonsterCries), rare-spawn alert (RareAlert) + notice to all. build_audio.py.
 - Tags in rarity colour: pooled billboards ML2_TagC* (build_colortags.py); Secret + empty pool -> white ML2_Tag*.
-- Upgrade station inside each lab, front corner (build_upgradestation.py); hub BuyTier buttons hidden.
+- (removed, never re-add) Upgrade station inside each lab, front corner; hub BuyTier buttons hidden.
 - Lock: plate + new press-E ML2_LockBtn* (LockButtons); Verse prints "ML lock: ..." to the client log - check FortniteGame.log after his test.
 - Open: walking monsters "lose colours" + some "lying down" on belt - not visible in editor; waiting on which monsters/screenshot.
 - Melee weapons: deferred by zaiyh. Melee Designer is Creative 1.0 only (not placeable in UEFN); custom weapons = guns only.
@@ -368,3 +401,21 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
   (which reads 0% afterwards by design). Done on the 12 above plus Coatrat, Rustreaper, Wraplet. UEFN drops the blue channel, so in game they were a wrong tilt.
 - Known limit: re-baking Shockfin a second time stops with "faces in another order" (Blender drops 2 empty faces). Start again from the committed files.
 - A photo taken seconds after an import shows smeared textures: they are still loading. Take it again before judging.
+
+## The 31-item list (2026-12-22, all built, saved, 4,631 valid / 0 invalid, untested in game)
+List + zaiyh's words: ASKS-2026-12-22.md. First half = commit 72c5341, second half = the commit after it.
+- Machines (x 2900 / 6100 / 9300): wheel +1250, Lab Store -1250; Fusion +1250, Luck Lab -1250; Mutation Waves +1250, Item Shop -1250.
+- Item Shop: Slime hand free, Frozen $100K, Void $2.5M, Demon $50M, Spiral $500M; Speed Boost $25K once; Stun Turret $250K once (60 s on, then
+  2 min recharge); Ghost Cloak $50K per use; Slime Trap $25K per use. Slap strength comes from the hand, not the weapon tier.
+- x2: gone for buying and for monster levels; a random MONEY RUSH instead (first about 5-13 min in, then every ~19-35 min).
+- Wave show (verse/wave_show.verse, uefn/build_wave_show.py): giant wave down the map, 8 geysers, rocks, bolts, orbs, rumble/thunder/impact
+  sounds (sfx/wave_sounds.py). 14 props wait at z -1450; the class moves them with the prop animation controller, MoveTo if that fails (log "ML wave:").
+  Waves you buy get their own sky (ML2_WaveSky0-2, priority 4000; event skies are 5000) and belts 7/8.
+- Wheel (uefn/place_wheel_cam.py, sfx/wheel_sound.py): ML2_WheelCam takes over when the wheel screen opens; keyframed spin, exact final turn (log "ML wheel:").
+- Special versions: 576 materials keep the monster's own picture (uefn/mutations_keep.py, variant_skins.py). They had all used the Grinbat's.
+- Book: all 1,056 pictures re-shot. uefn/book_shoot.py (one color shot per version, one mask per half) -> blender/book_cut.py (cuts, paints the 9 traits)
+  -> uefn/import_book_pics.py -> uefn/fix_blue_textures.py. book_pics.py (Blender stand-ins) is no longer used.
+- Lab textures 2048 (blender/lab_textures.py, uefn/import_lab_textures.py). In the editor four lab looks overlap at the same spot; the game shows only the chosen one.
+- Size: not re-measured. Estimate 300-330 of 400 MB; the true number needs an upload (size_report.py reads the last upload).
+- Before saving the level: full-size textures off, THUMB_ actors gone, sky preview back to game priorities.
+- Before publishing: FirstEvent 360, EventSeconds 720, EventGap 600, StrikeEvery 45, MeltdownTestAt -1, MeltdownSeconds 1800.
