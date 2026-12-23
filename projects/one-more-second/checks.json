@@ -1,23 +1,23 @@
 {
  "overlap_check": {
-  "result": "PASS",
-  "unix": 1798051797.059835,
-  "at": "2026-12-23 13:49:57",
-  "target": "projects\\one-more-second\\studio\\V1Shots.lua",
-  "summary": "0 LENS shots, 0 to fix"
+  "result": "FAIL",
+  "unix": 1798059784.7107763,
+  "at": "2026-12-23 16:03:04",
+  "target": "projects\\one-more-second\\studio\\S3Shots.lua",
+  "summary": "0 LENS shots, 1 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798051800.6010392,
-  "at": "2026-12-23 13:50:00",
+  "unix": 1798059788.2600658,
+  "at": "2026-12-23 16:03:08",
   "target": "projects/one-more-second",
-  "summary": "tech_check: 3 shots, 6 actors, 91 images (32 warned), 0 faults"
+  "summary": "tech_check: 11 shots, 12 actors, 92 images (32 warned), 0 faults"
  },
  "video_check": {
-  "result": "PASS",
-  "unix": 1798052416.635617,
-  "at": "2026-12-23 14:00:16",
-  "target": "out\\one-more-second\\v1 --cuts out\\one-more-second\\v1_cuts.txt",
+  "result": "FAIL",
+  "unix": 1798059203.432666,
+  "at": "2026-12-23 15:53:23",
+  "target": "out\\one-more-second\\s2_raw --cuts out\\one-more-second\\s2_cuts.txt",
   "summary": ""
  },
  "shot_mix": {

@@ -105,3 +105,8 @@
 2026-12-23 14:12:24 look_check FAIL out\one-more-second\v1_ga | blown 0.00%
 2026-12-23 14:16:10 look_check FAIL out\one-more-second\v1_gb | blown 0.00%
 2026-12-23 14:16:44 look_check PASS out\one-more-second\v1 | blown 0.00%
+2026-12-23 15:42:28 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 15:42:33 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 91 images (32 warned), 0 faults
+2026-12-23 15:53:23 video_check FAIL out\one-more-second\s2_raw --cuts out\one-more-second\s2_cuts.txt | 
+2026-12-23 16:03:04 overlap_check FAIL projects\one-more-second\studio\S3Shots.lua | 0 LENS shots, 1 to fix
+2026-12-23 16:03:08 tech_check PASS projects/one-more-second | tech_check: 11 shots, 12 actors, 92 images (32 warned), 0 faults
