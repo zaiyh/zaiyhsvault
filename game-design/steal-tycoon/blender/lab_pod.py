@@ -15,7 +15,11 @@ os.makedirs(OUT, exist_ok=True)
 W = 20.48; D = 16.0; T = 0.40; R = 1.6          # outer width/depth, wall thickness, corner radius
 H = 9.0                                            # wall top (parapet top)
 F1, F2, RF = 0.30, 4.30, 8.50                      # floor-1 top, floor-2 top, roof top
-HOLE = (7.0, 9.84, 9.6, 15.6)                     # stair hole x0,x1,y0,y1 on floor 2 (back-right)
+HOLE = (7.0, 9.84, 9.6, 15.6)                     # stair hole x0,x1,y0,y1 on floor 2 (back-right), pill-window lab only
+# Glass lab (zaiyh 2026-12-22): no inside stairs; open steps outside on the right (+x) up to a landing and a floor-2 door.
+DY, DW, DH = 9.6, 2.6, 3.1                        # side door: centre along y, opening width, height above floor 2
+ST_X0, ST_X1 = W / 2 + 0.02, W / 2 + 3.0          # stairs/landing span in x
+ST_Y0, ST_Y1, ST_Y2 = 0.9, 7.9, 11.3              # first step, top of the flight = landing start, landing end
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -88,7 +92,7 @@ if GLASS:
     for z, h in ((2.25, 3.2), (6.575, 3.05)):
         bays('B', BAYS['B'], z, h)
         for f in 'LR':
-            bays(f, BAYS['S'], z, h)
+            bays(f, BAYS['S'], z, h, skip=((BAYS['S'][2], BAYS['S'][3]),) if f == 'R' and z > 5 else ())   # the side door's bay
 def win_pos(face, a):
     if face == 'F': return (a, 0.0, 'Y')
     if face == 'B': return (a, D, 'Y')
@@ -104,6 +108,7 @@ boolean(shell, box('c', -W / 2 + T, W / 2 - T, T, D - T, F1, H + 1, 'Shell', 'Z'
 boolean(shell, box('door', -2.1, 2.1, -1, 1, F1, F1 + 3.7, 'Shell', 'Y', 1.2, round_edges='top'))
 for face, a, z, w, h in WIN:
     x, y, ax = win_pos(face, a); boolean(shell, stadium('w', x, y, z, w, h, 2.0, ax, 'Shell'))
+if GLASS: boolean(shell, box('door2', W / 2 - 1, W / 2 + 1, DY - DW / 2, DY + DW / 2, F2, F2 + DH, 'Shell', 'X', 0.5, round_edges='top'))
 
 parts = [shell]
 # window assembly: outer frame with a stepped inner lip, reveal lining the wall cut, tinted glass, sill, inner trim
@@ -169,6 +174,7 @@ parts.append(ring('BasePlinth', 0.0, 0.45, 0.10, 'Trim'))
 mid = ring('MidBand', 3.95, 4.55, 0.06, 'Accent')
 for face, a, z, w, h in (WIN if not GLASS else ()):   # glass panes stop below the band
     x, y, ax = win_pos(face, a); boolean(mid, stadium('w', x, y, z, w + 0.4, h + 0.4, 2.0, ax, 'Accent'))
+if GLASS: boolean(mid, box('d2', W / 2 - 1, W / 2 + 1, DY - DW / 2 - 0.3, DY + DW / 2 + 0.3, 3, 6, 'Accent'))
 parts.append(mid)
 parts.append(ring('RoofGlow', 8.62, 8.72, 0.04, 'Glow'))
 cap = box('ParapetCap', -W / 2 - 0.12, W / 2 + 0.12, -0.12, D + 0.12, H, H + 0.18, 'Trim', 'Z', R + 0.12)
@@ -179,7 +185,7 @@ boolean(parts[-4], box('d', -2.1, 2.1, -1, 1, -0.1, F1 + 3.7, 'Trim'))
 # ---- floors
 parts.append(box('Floor1', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, 0.0, F1, 'Floor', 'Z', R - 0.2))
 f2 = box('Floor2', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, F2 - 0.30, F2, 'Floor', 'Z', R - 0.2)
-boolean(f2, box('hole', HOLE[0], HOLE[1] + 1, HOLE[2], HOLE[3] + 1, F2 - 1, F2 + 1, 'Floor')); parts.append(f2)
+if not GLASS: boolean(f2, box('hole', HOLE[0], HOLE[1] + 1, HOLE[2], HOLE[3] + 1, F2 - 1, F2 + 1, 'Floor')); parts.append(f2)
 parts.append(box('Roof', -W / 2 + 0.2, W / 2 - 0.2, 0.2, D - 0.2, RF - 0.30, RF, 'Trim', 'Z', R - 0.2))
 # runner carpet from the door to the back wall
 parts.append(box('Runner', -1.0, 1.0, 0.3, D - 1.2, F1, F1 + 0.02, 'Floor'))          # dark runner
@@ -188,19 +194,59 @@ for sx in (-1, 1): parts.append(box('RunnerEdge', sx * 1.0 - 0.06, sx * 1.0 + 0.
 for zc in (F2 - 0.32, RF - 0.32):
     for x in (-5.5, 0.0, 5.5):
         for y in (3.5, 8.0, 12.5):
-            if zc < 5 and x == 5.5 and y == 12.5: continue
+            if zc < 5 and x == 5.5 and y == 12.5 and not GLASS: continue
             parts.append(box('LampHousing', x - 0.85, x + 0.85, y - 0.22, y + 0.22, zc - 0.06, zc, 'Trim', 'Z', 0.08))
             parts.append(box('Lamp', x - 0.75, x + 0.75, y - 0.12, y + 0.12, zc - 0.08, zc - 0.06, 'Lamp'))
 
 # ---- stairs: rise from the back wall (z=F1) toward the front (z=F2) inside the hole strip
-n = 16; x0, x1 = HOLE[0] + 0.25, HOLE[1]; ys, ye = HOLE[3], HOLE[2]
-run = (ys - ye) / n; rise = (F2 - F1) / n
-for k in range(n):
-    yb = ys - (k + 1) * run
-    parts.append(box(f'Step{k}', x0, x1, yb, yb + run + 0.02, F1, F1 + (k + 1) * rise, 'Trim' if k % 2 else 'Floor'))
-# railing along the hole's inner edge on floor 2 and along the stairs' open side
-parts.append(box('Rail', HOLE[0], HOLE[0] + 0.15, HOLE[2], HOLE[3], F2, F2 + 1.05, 'Trim'))
-parts.append(box('RailGlow', HOLE[0] - 0.02, HOLE[0] + 0.17, HOLE[2], HOLE[3], F2 + 1.05, F2 + 1.12, 'Glow'))
+if not GLASS:
+    n = 16; x0, x1 = HOLE[0] + 0.25, HOLE[1]; ys, ye = HOLE[3], HOLE[2]
+    run = (ys - ye) / n; rise = (F2 - F1) / n
+    for k in range(n):
+        yb = ys - (k + 1) * run
+        parts.append(box(f'Step{k}', x0, x1, yb, yb + run + 0.02, F1, F1 + (k + 1) * rise, 'Trim' if k % 2 else 'Floor'))
+    # railing along the hole's inner edge on floor 2 and along the stairs' open side
+    parts.append(box('Rail', HOLE[0], HOLE[0] + 0.15, HOLE[2], HOLE[3], F2, F2 + 1.05, 'Trim'))
+    parts.append(box('RailGlow', HOLE[0] - 0.02, HOLE[0] + 0.17, HOLE[2], HOLE[3], F2 + 1.05, F2 + 1.12, 'Glow'))
+else:
+    def slab(name, y0, z0, y1, z1, x0, x1, lo, hi, material):
+        """Sloped beam from (y0, z0) to (y1, z1), z offsets lo..hi, between x0 and x1."""
+        bm = bmesh.new(); q = [bm.verts.new(c) for x in (x0, x1) for c in ((x, y0, z0 + lo), (x, y1, z1 + lo), (x, y1, z1 + hi), (x, y0, z0 + hi))]
+        for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)): bm.faces.new([q[i] for i in f])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return obj_from_bm(name, bm, material)
+    n = 16; run = (ST_Y1 - ST_Y0) / n; rise = F2 / n
+    for k in range(n):                                     # open steps, a light strip on every nose
+        y, z = ST_Y0 + k * run, (k + 1) * rise
+        parts.append(box(f'Step{k}', ST_X0, ST_X1, y, y + run + 0.10, z - 0.14, z, 'Floor'))
+        parts.append(box(f'StepNose{k}', ST_X0 + 0.34, ST_X1 - 0.12, y - 0.03, y + 0.03, z - 0.09, z - 0.02, 'Glow'))
+    parts.append(box('Landing', ST_X0 - 0.30, ST_X1, ST_Y1, ST_Y2, F2 - 0.30, F2, 'Floor'))
+    parts.append(box('LandingEdge', ST_X0, ST_X1 + 0.06, ST_Y1 - 0.02, ST_Y2 + 0.06, F2 - 0.46, F2 - 0.30, 'Accent'))
+    parts.append(box('LandingMat', ST_X0 + 0.35, ST_X0 + 1.6, DY - 1.1, DY + 1.1, F2, F2 + 0.02, 'Hazard'))
+    for x in (ST_X0 + 0.34, ST_X1 - 0.12):                 # stringers under both ends of the steps
+        parts.append(slab('Stringer', ST_Y0, rise, ST_Y1, F2, x, x + 0.12, -0.52, -0.12, 'Trim'))
+    for y in (ST_Y1 + 0.2, ST_Y2 - 0.25):                  # landing legs
+        parts.append(box('Leg', ST_X1 - 0.36, ST_X1 - 0.02, y - 0.17, y + 0.17, 0.0, F2 - 0.30, 'Trim', 'Z', 0.08))
+        parts.append(box('LegGlow', ST_X1 - 0.03, ST_X1 + 0.01, y - 0.05, y + 0.05, 0.5, F2 - 0.6, 'Glow'))
+    # outer railing: posts, a glass panel, a lit handrail; the landing also closes at the back
+    rx0, rx1 = ST_X1 - 0.12, ST_X1
+    for k in range(0, n + 1, 4): parts.append(box('Post', rx0, rx1, ST_Y0 + k * run, ST_Y0 + k * run + 0.12, k * rise, k * rise + 1.25, 'Trim'))
+    parts.append(slab('RailGlass', ST_Y0, rise, ST_Y1, F2, rx0 + 0.04, rx1 - 0.04, 0.10, 0.95, 'Glass'))
+    parts.append(slab('HandRail', ST_Y0, rise, ST_Y1, F2, rx0 - 0.02, rx1 + 0.02, 1.00, 1.10, 'Trim'))
+    parts.append(slab('HandGlow', ST_Y0, rise, ST_Y1, F2, rx0 + 0.02, rx1 - 0.02, 1.10, 1.15, 'Glow'))
+    for b in ((rx0, rx1, ST_Y1, ST_Y2), (ST_X0 + 0.34, ST_X1, ST_Y2 - 0.12, ST_Y2)):
+        lx = b[1] - b[0] > 1
+        parts.append(box('LRailGlass', b[0] + (0 if lx else .04), b[1] - (0 if lx else .04), b[2] + (.04 if lx else 0), b[3] - (.04 if lx else 0), F2 + 0.10, F2 + 0.95, 'Glass'))
+        parts.append(box('LHandRail', b[0] - 0.02, b[1] + 0.02, b[2] - 0.02, b[3] + 0.02, F2 + 1.00, F2 + 1.10, 'Trim'))
+        parts.append(box('LHandGlow', b[0] + 0.02, b[1] - 0.02, b[2] + 0.02, b[3] - 0.02, F2 + 1.10, F2 + 1.15, 'Glow'))
+    for x, y in ((rx0, ST_Y2 - 0.12), (ST_X0 + 0.34, ST_Y2 - 0.12)): parts.append(box('Post', x, x + 0.12, y, y + 0.12, F2, F2 + 1.05, 'Trim'))
+    # side door frame, lit like the front door, and a small canopy
+    wx = W / 2
+    fr = box('Door2Frame', wx - T - 0.05, wx + 0.24, DY - DW / 2 - 0.36, DY + DW / 2 + 0.36, F2, F2 + DH + 0.40, 'Trim', 'X', 0.7, round_edges='top')
+    boolean(fr, box('c', wx - 2, wx + 2, DY - DW / 2 + 0.02, DY + DW / 2 - 0.02, F2 - 0.5, F2 + DH - 0.02, 'Trim', 'X', 0.5, round_edges='top')); parts.append(fr)
+    gl = box('Door2Glow', wx + 0.22, wx + 0.29, DY - DW / 2 - 0.12, DY + DW / 2 + 0.12, F2, F2 + DH + 0.13, 'Glow', 'X', 0.55, round_edges='top')
+    boolean(gl, box('c', wx - 2, wx + 2, DY - DW / 2, DY + DW / 2, F2 - 0.5, F2 + DH, 'Glow', 'X', 0.5, round_edges='top')); parts.append(gl)
+    parts.append(box('Canopy2', wx, wx + 1.3, DY - 1.9, DY + 1.9, F2 + DH + 0.45, F2 + DH + 0.62, 'Trim', 'X', 0.05))
+    parts.append(box('Canopy2Glow', wx + 1.27, wx + 1.33, DY - 1.75, DY + 1.75, F2 + DH + 0.50, F2 + DH + 0.57, 'Glow'))
 
 # ---- roof dressing: dome, vents, antenna, front sign board
 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=2.2, location=(-5.0, 10.0, RF))
@@ -264,7 +310,7 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.ob
 def look(loc, tgt, lens=24):
     cam.location = loc; cam.data.lens = lens
     cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-views = [((-14, -22, 9), (0, 7, 4)), ((18, 28, 16), (0, 7, 4)), ((0, -1.0, 2.0), (0, 12, 2.0)), ((6.5, 1.5, 6.0), (0, 10, 4.3))]
+views = [((16, -18, 8), (4, 7, 3.5)), ((18, 28, 16), (0, 7, 4)), ((0, -1.0, 2.0), (0, 12, 2.0)), ((6.5, 1.5, 6.0), (0, 10, 4.3))]
 for i, (l, t) in enumerate(views):
     look(l, t, 24 if i < 2 else 14); sc.render.filepath = os.path.join(OUT, f'labpod_view{i}.png'); bpy.ops.render.render(write_still=True)
 print('LABPOD done', OUT)

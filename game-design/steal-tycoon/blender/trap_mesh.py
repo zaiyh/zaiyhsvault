@@ -8,7 +8,7 @@ mats = [bpy.data.materials.new(n) for n in ('Slime', 'Brass', 'Hazard')]
 parts = []
 def add(o, slot):
     o.data.materials.append(mats[slot]); parts.append(o)
-bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.62, depth=0.06, location=(0, 0, 0.05)); add(bpy.context.object, 0)
+bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.62, depth=0.06, location=(0, 0, 0.065)); add(bpy.context.object, 0)   # its top 1.5 cm over the hazard disc: level with it they flickered
 bpy.ops.mesh.primitive_torus_add(major_radius=0.66, minor_radius=0.07, major_segments=48, minor_segments=12, location=(0, 0, 0.09)); add(bpy.context.object, 1)
 bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.74, depth=0.08, location=(0, 0, 0.04)); add(bpy.context.object, 2)
 for i in range(8):

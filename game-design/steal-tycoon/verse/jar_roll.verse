@@ -7,7 +7,8 @@ using { /Verse.org/Simulation }
 
 rarity_info := struct<computes>:
     Name:string
-    Weight:float      # belt chance in %
+    Weight:float      # main belt chance (parts of ~100). 2026-12-22: Legendary and up far rarer here, they come from the Star Side
+    Star:float        # Star Side chance (parts of 100)
     Cost:float
     Income:float      # $/s
     Scale:float       # monster size vs Common (RARITY-STUDY.md)
@@ -24,16 +25,16 @@ mutation_info := struct<computes>:
 NewMonstersLive:logic = true
 
 Rarities:[]rarity_info = array:
-    rarity_info{Name := "Common",    Weight := 55.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12} + (if (NewMonstersLive?) then array{24, 25, 26, 27} else array{})}
-    rarity_info{Name := "Uncommon",  Weight := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3} + (if (NewMonstersLive?) then array{28, 29, 30, 31} else array{})}
-    rarity_info{Name := "Rare",      Weight := 12.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0} + (if (NewMonstersLive?) then array{32, 33, 34} else array{})}
-    rarity_info{Name := "Epic",      Weight := 5.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6, 38, 39, 40}}
-    rarity_info{Name := "Legendary", Weight := 2.5,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8} + (if (NewMonstersLive?) then array{35, 36, 37} else array{})}
-    rarity_info{Name := "Mythic",    Weight := 0.45,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10, 41, 42, 43}}
-    rarity_info{Name := "Secret",    Weight := 0.05,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := true, Pool := array{1, 13, 44, 45, 46, 47}}
+    rarity_info{Name := "Common",    Weight := 60.0, Star := 25.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12} + (if (NewMonstersLive?) then array{24, 25, 26, 27} else array{})}
+    rarity_info{Name := "Uncommon",  Weight := 26.0, Star := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3} + (if (NewMonstersLive?) then array{28, 29, 30, 31} else array{})}
+    rarity_info{Name := "Rare",      Weight := 11.0, Star := 22.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0} + (if (NewMonstersLive?) then array{32, 33, 34} else array{})}
+    rarity_info{Name := "Epic",      Weight := 2.6, Star := 15.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6, 38, 39, 40}}
+    rarity_info{Name := "Legendary", Weight := 0.35, Star := 9.0,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8} + (if (NewMonstersLive?) then array{35, 36, 37} else array{})}
+    rarity_info{Name := "Mythic",    Weight := 0.04, Star := 3.0,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10, 41, 42, 43}}
+    rarity_info{Name := "Secret",    Weight := 0.008, Star := 0.7,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := true, Pool := array{1, 13, 44, 45, 46, 47}}
     # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
-    rarity_info{Name := "Extraordinary", Weight := 0.02, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16, 20, 21, 22, 23}}
-    rarity_info{Name := "???",       Weight := 0.006, Cost := 500000000.0, Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := true, Pool := array{19, 17, 18}}
+    rarity_info{Name := "Extraordinary", Weight := 0.002, Star := 0.25, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16, 20, 21, 22, 23}}
+    rarity_info{Name := "???",       Weight := 0.0005, Star := 0.05, Cost := 500000000.0, Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := true, Pool := array{19, 17, 18}}
 
 # The 14 monsters approved 2026-12-20 (MONSTERS-NEXT.md) drop only once their models are imported and wired into
 # MonsterAssets/WalkAssets (indexes 24-37). Flip this to true in the same change as that import.
@@ -44,6 +45,10 @@ MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "G
     "Vatgator", "Clonekin", "Magnetmaw", "Reactor Rex", "Hazbrute", "Plasmaray",
     "Chompvine", "Shockfin", "Scalpede", "Vialwidow", "Shardhulk", "Dreadlure", "Plaguebeak", "Rustreaper", "Cryotitan", "Valerie"}   # batch 3, 2026-12-22
 
+# Degrees to turn each model so its face looks straight ahead (same order; measured from five-angle pictures 2026-12-22).
+MonsterYaw:[]float = array{30.0, -12.0, -10.0, 8.0, 0.0, 0.0, -6.0, 0.0, 5.0, -30.0, 0.0, 6.0, -6.0, 18.0, -12.0, 22.0,
+    5.0, 0.0, -6.0, 18.0, 0.0, -18.0, 12.0, 12.0, -6.0, -12.0, -30.0, 0.0, -6.0, 0.0, -12.0, -6.0,
+    -12.0, 6.0, 8.0, 6.0, 18.0, 6.0, 0.0, -12.0, 0.0, -12.0, 18.0, -6.0, 0.0, 0.0, 0.0, 0.0}
 # Height in cm of each monster's prop at rarity scale 1 (same order as MonsterNames), measured from the PB_Mon_ props in UEFN.
 # Trait effects are built for a 120 cm monster and scaled by Height / 120 so crowns sit on the head (2026-12-20).
 MonsterHeights:[]float = array{69.0, 149.0, 149.0, 142.0, 149.0, 96.0, 91.0, 90.0, 108.0, 83.0, 78.0, 149.0, 150.0, 146.0, 97.0, 150.0, 139.0, 138.0, 135.0, 150.0, 138.0, 133.0, 149.0, 150.0, 114.0, 141.0, 112.0, 95.0, 85.0, 130.0, 149.0, 149.0, 117.0, 149.0, 115.0, 92.0, 141.0, 74.0,
@@ -116,11 +121,17 @@ RollJar(RareBoost:float, MutationBoost:float):jar_roll =
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
     jar_roll{Rarity := Rar, Mutation := PickWeighted(for (M : Mutations) do M.Weight, MutationBoost), Species := Sp}
 
-# Luck: rarity i's weight grows by (1 + Luck/200)^i, so luck helps the rarest tiers most (luck 100: Mythic x7.6).
+# Luck: rarity i's weight grows by LuckPull^i, so luck helps the rarest tiers most. LuckPull climbs from 1 toward 2 and never
+# reaches it (luck 100: 1.2, 400: 1.5), so no amount of luck or event turns the main belt into a stream of Legendaries.
+# Main belt Legendary and up: 0.4% at luck 0, ~0.9% at luck 100. Star Side: 13% and ~21%. Checked by uefn/odds_check.py.
+LuckPull(Luck:int)<transacts>:float = 1.0 + Luck * 1.0 / (Luck * 1.0 + 400.0)
+RarityWeights(Luck:int, Star:logic)<transacts>:[]float =
+    F := LuckPull(Luck)
+    for (I -> R : Rarities) do (if (Star?) then R.Star else R.Weight) * Pow(F, I * 1.0)
+
 # MutBoost multiplies every real mutation's weight; Featured (an event's mutation, -1 = none) gets x10, at least 12.
-RollLucky(Luck:int, MutBoost:float, Featured:int, ?Featured2:int = -1):jar_roll =
-    F := 1.0 + Luck * 1.0 / 200.0
-    Rar := PickWeighted(for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0), 1.0)
+RollLucky(Luck:int, MutBoost:float, Featured:int, ?Featured2:int = -1, ?Star:logic = false):jar_roll =
+    Rar := PickWeighted(RarityWeights(Luck, Star), 1.0)
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
     MutW := for (I -> M : Mutations) do (if (I = Featured or I = Featured2) then Max(M.Weight * 10.0, 12.0) else M.Weight)
     jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
@@ -128,7 +139,7 @@ RollLucky(Luck:int, MutBoost:float, Featured:int, ?Featured2:int = -1):jar_roll 
 # Star Side: a normal lucky roll plus a trait (PickWeighted with Boost 0 never picks index 0 = none).
 # FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x95, so Demon goes from ~0.1% to ~10% of Star Side spawns (zaiyh: about 1 in 10).
 RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0, ?Featured2:int = -1):jar_roll =
-    J := RollLucky(Luck, MutBoost, Featured, ?Featured2 := Featured2)
+    J := RollLucky(Luck, MutBoost, Featured, ?Featured2 := Featured2, ?Star := true)
     W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 95.0 else X)
     T := Max(1, PickWeighted(W, 1.0))
     jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T}

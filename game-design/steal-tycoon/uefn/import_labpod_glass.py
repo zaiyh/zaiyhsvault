@@ -1,12 +1,13 @@
+# 2026-12-22: now imports blender/out/labpod_stairs (lab_pod.py --glass with the stairs outside).
 # Glass lab (zaiyh 2026-12-21: "almost all windows with pillars so people can see in"). Imports blender/out/labpod_glass
 # (lab_pod.py --glass) as StealTycoon/Map/SM_LabPodGlass with SM_LabPod's import settings and materials (matched by slot
 # name), then swaps every MLM_L#_Pod to it, carrying each lab's per-slot overrides (accent/glow colours, clear glass)
 # by slot name. SM_LabPod stays in the project: set MODE='old' to swap back.
 X = unreal; sml = X.get_editor_subsystem(X.StaticMeshEditorSubsystem); at = X.AssetToolsHelpers.get_asset_tools(); EAL = X.EditorAssetLibrary
 D = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Map'
-FBX = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/blender/out/labpod_glass/SM_LabPod.fbx'
+FBX = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/blender/out/labpod_stairs/SM_LabPod.fbx'
 MODE = 'glass'
-old = X.load_asset(f'{D}/SM_LabPod')
+old = X.load_asset(f'{D}/SM_LabPod'); was = X.load_asset(f'{D}/SM_LabPodGlass'); P('slots before', [str(s.material_slot_name) for s in was.static_materials] if was else None)
 slot = lambda s: str(s.material_slot_name).split('_')[0]
 if MODE == 'glass':
     ui = X.FbxImportUI(); ui.import_mesh = True; ui.import_as_skeletal = False; ui.import_materials = False; ui.import_textures = False

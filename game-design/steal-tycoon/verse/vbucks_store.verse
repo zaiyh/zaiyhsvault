@@ -289,24 +289,28 @@ lab_store := class:
 
 # ---------- exact odds for the store screen (same maths as RollLucky in jar_roll.verse) ----------
 # Chance of each rarity per jar at a luck level, in %, rounded to 2 decimals by the caller.
-RarityOdds(Luck:int):[]float =
-    F := 1.0 + Luck * 1.0 / 200.0
-    W := for (I -> R : Rarities) do R.Weight * Pow(F, I * 1.0)
+RarityOdds(Luck:int, Star:logic):[]float =
+    W := RarityWeights(Luck, Star)
     var Total:float = 0.0
     for (X : W) do set Total += X
     for (X : W) do (if (Total > 0.0) then X * 100.0 / Total else 0.0)
 
-# "Common  55.00% -> 54.10%" lines for Luck rows: now vs after +Add luck.
+# One line per rarity, now -> after +Add luck: main belt, then Star Side.
 LuckOddsText(NowLuck:int, AfterLuck:int):string =
-    Now := RarityOdds(NowLuck)
-    After := RarityOdds(AfterLuck)
+    Now := RarityOdds(NowLuck, false)
+    After := RarityOdds(AfterLuck, false)
+    SNow := RarityOdds(NowLuck, true)
+    SAfter := RarityOdds(AfterLuck, true)
     var Out:string = ""
-    for (I -> R : Rarities, A := Now[I], B := After[I]):
-        set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}\n"
+    for (I -> R : Rarities, A := Now[I], B := After[I], C := SNow[I], D := SAfter[I]):
+        set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}  |  Star {Pct(C)} -> {Pct(D)}\n"
     Out
 
 Pct(V:float):string =
-    if (H := Round[V * 100.0]):
+    if (V > 0.0, V < 0.1, H := Round[V * 10000.0]):   # tiny chances keep 4 decimals, so an exact odd never reads 0.00%
+        Zeros := if (H < 10) then "000" else if (H < 100) then "00" else if (H < 1000) then "0" else ""
+        "0.{Zeros}{H}%"
+    else if (H := Round[V * 100.0]):
         W := Quotient[H, 100] or 0
         D := H - W * 100
         if (D < 10) then "{W}.0{D}%" else "{W}.{D}%"
