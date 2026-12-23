@@ -95,7 +95,7 @@ def common(parts, wall_glow=True):
     # rugs: floor 1 (over the old runner) and floor 2 (with the stair hole)
     parts.append(box('Rug1', -W / 2 + T, W / 2 - T, T, D - T, F1, F1 + RUG, 'Rug', R - T))
     r2 = box('Rug2', -W / 2 + T, W / 2 - T, T, D - T, F2, F2 + RUG, 'Rug', R - T)
-    parts.append(cut(r2, box('h', HOLE[0], HOLE[1] + 1, HOLE[2], HOLE[3] + 1, F2 - 1, F2 + 1, 'Rug')))
+    parts.append(r2 if GLASS else cut(r2, box('h', HOLE[0], HOLE[1] + 1, HOLE[2], HOLE[3] + 1, F2 - 1, F2 + 1, 'Rug')))   # the glass lab has no inside stairs
     z = F1 + RUG
     for sx in (-1, 1):   # themed runner edges from the door to the lock pad
         parts.append(box('RunEdge', sx * 1.05 - 0.07, sx * 1.05 + 0.07, T, 13.4, z, z + 0.01, 'Glow'))
@@ -110,9 +110,11 @@ def common(parts, wall_glow=True):
         ws = shell_band('WallGlow', zf + wh, zf + wh + 0.06, 0.07, 'Glow', inner=True) if wall_glow else None
         for o in (wa, ws):
             if o and door: cut(o, box('d', -2.15, 2.15, -1, T + 0.5, zf - 1, zf + 3, 'Wall'))
+            if o and GLASS and not door: cut(o, box('d2', *DOOR2[:4], zf - 1, zf + 3, 'Wall'))
             if o: parts.append(o)
     # outside: themed band over the mid accent band, parapet glow, door arch glow
-    parts.append(shell_band('OutBand', 3.90, 4.62, 0.12, 'Band'))
+    ob = shell_band('OutBand', 3.90, 4.62, 0.12, 'Band')
+    parts.append(cut(ob, box('d2', *DOOR2, 'Band')) if GLASS else ob)   # it ran across the open upstairs door (playtest 5)
     parts.append(shell_band('OutBandGlow', 3.86, 3.92, 0.15, 'Glow'))
     parts.append(shell_band('ParapetGlow', H + 0.18, H + 0.26, 0.18, 'Glow'))
     arch = box('Arch', -2.95, 2.95, -0.36, -0.27, F1, F1 + 4.60, 'Glow')
@@ -145,7 +147,8 @@ if GLASS:   # same bays as lab_pod.py --glass
     _bays('F', BAYS['F1'], 2.25, 3.2, skip=((-3.4, 3.4),)); _bays('F', BAYS['F2'], 6.575, 3.05)
     for _z, _h in ((2.25, 3.2), (6.575, 3.05)):
         _bays('B', BAYS['B'], _z, _h)
-        for _f in 'LR': _bays(_f, BAYS['S'], _z, _h)
+        for _f in 'LR': _bays(_f, BAYS['S'], _z, _h, skip=((BAYS['S'][2], BAYS['S'][3]),) if _f == 'R' and _z > 5 else ())   # the upstairs door is there
+DOOR2 = (W / 2 - 1.2, W / 2 + 1.2, 9.6 - 1.66, 9.6 + 1.66, F2 + 0.05, F2 + 3.5)   # upstairs door with its frame (lab_pod.py DY, DW, DH)
 
 
 def pill(cx, cy, cz, w, h, depth, axis, material='Rug'):
@@ -170,6 +173,7 @@ def skin(parts):
         else: cutters.append(pill(-W / 2 if face == 'L' else W / 2, a, z, w + 0.40, h + 0.40, 2.0, 'X'))
     door = box('door', -2.65, 2.65, -1, 1, 0, F1 + 4.3, 'Rug')
     cutters.append(door)
+    if GLASS: cutters.append(box('door2', *DOOR2, 'Rug'))
     for o in bpy.data.objects: o.select_set(o in cutters)
     bpy.context.view_layer.objects.active = cutters[0]; bpy.ops.object.join()
     parts.append(cut(sk, bpy.context.active_object))

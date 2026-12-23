@@ -7,7 +7,7 @@ R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'; V = 'C:/Users/isaia/Dow
 PART = globals().get('PART', 'assets'); J = lambda r: json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r; save = lambda a: EAL.save_loaded_asset(a, False)
 acts = lambda: {a.get_actor_label(): a for a in S.get_all_level_actors()}
 if PART == 'measure':
-    KEEP = {'SM_MutantTree', 'SM_MutantPlanter', 'SM_TheMachine', 'SM_WheelStand', 'SM_FuseMachine', 'SM_StarGate', 'SM_SkylineA', 'SM_SkylineB', 'SM_SkylineC', 'SM_BeltEnd', 'SM_BorderPillar', 'SM_LabPodGlass', 'SM_GearStall', 'SM_LabStoreStall', 'SM_RebirthShop', 'SM_Kiosk', 'SM_WavePortal'}; out = []
+    KEEP = {'SM_StarLane', 'SM_TheMachine', 'SM_WheelStand', 'SM_FuseMachine', 'SM_StarGate', 'SM_SkylineA', 'SM_SkylineB', 'SM_SkylineC', 'SM_BeltEnd', 'SM_BorderPillar', 'SM_LabPodGlass', 'SM_GearStall', 'SM_ShopStore', 'SM_RebirthShop', 'SM_KeypadStand', 'SM_WavePortal'}; out = []
     for a in S.get_all_level_actors():
         for c in a.get_components_by_class(X.StaticMeshComponent):
             m = c.get_editor_property('static_mesh'); n = m.get_name() if m else ''

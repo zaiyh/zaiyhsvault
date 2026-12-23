@@ -91,38 +91,41 @@ wave_show := class:
         P.Prop.Hide()
         set P.Busy = false
 
-    # The big wave, 8 seconds from the lab building to the far end. OnPass runs with the wave's position 10 times a second.
-    Sweep(Look:int, OnPass:type{_(:float, :float):void})<suspends>:void =
+    # The big wave, 8 seconds from the lab building to the far end. A bought one comes twice, with geysers on both sides.
+    Sweep(Look:int, ?Paid:logic = false)<suspends>:void =
         if (not Sweeping?):
             set Sweeping = true
             defer { set Sweeping = false }
-            From := -1000.0
-            Dist := 15000.0
-            Secs := 6.0
-            Wall.SetMaterial(WaveMat(Look))
-            if (Wall.TeleportTo[At(From, 0.0, -2000.0), IdentityRotation()]) {}
-            Wall.Show()
-            if (Anim := Wall.GetAnimationController[]):   # drawn on every frame; MoveTo only moves on server ticks
-                Anim.SetAnimation(array{WallKey(0.0, 2000.0, 1.0), WallKey(Dist, 0.0, Secs), WallKey(1200.0, -2000.0, 0.8)}, ?Mode := animation_mode.OneShot)
-                Anim.Play()
-                Print("ML wave: smooth ON")
-            else:
-                Print("ML wave: smooth off")
-                spawn{ SlideWall(From, Dist, Secs) }
-            Sleep(1.0)
-            var X:float = From
-            var Next:int = 0
-            for (N := 1..60):
-                Was := X
-                set X = From + Dist * (N * 0.1 / Secs)
-                OnPass(Ground.X + Was, Ground.X + X)
-                if (X > 1500.0 * (Next + 1)):
-                    Side := if (Mod[Next, 2] = 0) then 1.0 else -1.0
-                    spawn{ Erupt(At(1500.0 * (Next + 1), Side * 850.0, 0.0), Look, 2.5) }
-                    set Next += 1
-                Sleep(Secs / 60.0)
-            Sleep(0.9)
-            Wall.Hide()
+            OneWave(Look, Paid)
+            if (Paid?) then OneWave(Look, Paid)
+
+    OneWave(Look:int, Paid:logic)<suspends>:void =
+        From := -1000.0
+        Dist := 15000.0
+        Secs := 6.0
+        Wall.SetMaterial(WaveMat(Look))
+        if (Wall.TeleportTo[At(From, 0.0, -2000.0), IdentityRotation()]) {}
+        Wall.Show()
+        if (Anim := Wall.GetAnimationController[]):   # drawn on every frame; MoveTo only moves on server ticks
+            Anim.SetAnimation(array{WallKey(0.0, 2000.0, 1.0), WallKey(Dist, 0.0, Secs), WallKey(1200.0, -2000.0, 0.8)}, ?Mode := animation_mode.OneShot)
+            Anim.Play()
+            Print("ML wave: smooth ON")
+        else:
+            Print("ML wave: smooth off")
+            spawn{ SlideWall(From, Dist, Secs) }
+        Sleep(1.0)
+        var X:float = From
+        var Next:int = 0
+        for (N := 1..60):
+            set X = From + Dist * (N * 0.1 / Secs)
+            if (X > 1500.0 * (Next + 1)):
+                Side := if (Mod[Next, 2] = 0) then 1.0 else -1.0
+                spawn{ Erupt(At(1500.0 * (Next + 1), Side * 850.0, 0.0), Look, if (Paid?) then 1.2 else 2.5) }
+                if (Paid?) then spawn{ Erupt(At(1500.0 * (Next + 1), Side * -850.0, 0.0), Look, 1.2) }
+                set Next += 1
+            Sleep(Secs / 60.0)
+        Sleep(0.9)
+        Wall.Hide()
 
     WallKey(X:float, Z:float, Secs:float):keyframe_delta =
         keyframe_delta{DeltaLocation := vector3{X := X, Y := 0.0, Z := Z}, DeltaRotation := IdentityRotation(), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}
