@@ -1,7 +1,8 @@
 # Look-gate stills for one set: push the moods, record the six cast stills RAW, search a grade, then (graded) record
 # them again and run tune_check + look_check.
-# usage: powershell -File projects\one-more-second\studio\gate_set.ps1 <set> <raw|search|graded> [tries] [--day]
-param([string]$set, [string]$step = "raw", [int]$n = 40, [string]$day = "")
+# usage: powershell -File projects\one-more-second\studio\gate_set.ps1 <set> <raw|search|graded> [tries] [day]
+param([string]$set, [string]$step = "raw", [int]$n = 40, [string]$tod = "")
+$day = if ($tod -eq "day") { "--day" } else { "" }   # PowerShell reads a literal --day as a parameter name
 Set-Location D:\zaiyhsvault
 $env:PYTHONUTF8 = "1"; $env:REC_STUDIO = "0bf51726-7e8b-496e-9ccc-b7f986aa9f3e"
 $py = ".\.venv\Scripts\python.exe"; $g = "out\one-more-second\gate"
