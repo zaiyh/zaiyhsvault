@@ -93,11 +93,13 @@ wave_show := class:
 
     # The big wave, 8 seconds from the lab building to the far end. A bought one comes twice, with geysers on both sides.
     Sweep(Look:int, ?Paid:logic = false)<suspends>:void =
-        if (not Sweeping?):
-            set Sweeping = true
-            defer { set Sweeping = false }
-            OneWave(Look, Paid)
-            if (Paid?) then OneWave(Look, Paid)
+        loop:   # there is one wall: a second wave waits its turn (it was skipped, also when someone had paid for it)
+            if (not Sweeping?) then break
+            Sleep(0.5)
+        set Sweeping = true
+        defer { set Sweeping = false }
+        OneWave(Look, Paid)
+        if (Paid?) then OneWave(Look, Paid)
 
     OneWave(Look:int, Paid:logic)<suspends>:void =
         From := -1000.0

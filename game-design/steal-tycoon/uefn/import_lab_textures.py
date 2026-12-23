@@ -7,6 +7,6 @@ for n in ('Panel', 'Metal', 'Floor', 'Slime'):
         t = X.AssetImportTask(); t.filename = f'{SRC}T_{n}{s}.png'; t.destination_path = R + '/Map/Textures'; t.destination_name = f'T_{n}{s}'; t.automated = True; t.replace_existing = True; t.save = False
         assert EAL.does_asset_exist(f'{R}/Map/Textures/T_{n}{s}'), n; at.import_asset_tasks([t]); x = X.load_asset(f'{R}/Map/Textures/T_{n}{s}')
         if s:
-            x.set_editor_property('compression_settings', X.TextureCompressionSettings.TC_NORMALMAP); x.set_editor_property('srgb', False); x.set_editor_property('lod_group', X.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP); x.set_editor_property('flip_green_channel', False)
+            x.set_editor_property('compression_settings', X.TextureCompressionSettings.TC_NORMALMAP); x.set_editor_property('srgb', False); x.set_editor_property('lod_group', X.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP); x.set_editor_property('flip_green_channel', True)
         x.set_editor_property('max_texture_size', 1024 if s and n in ('Metal', 'Slime') else 0); EAL.save_loaded_asset(x, False); out.append((n + s, x.blueprint_get_size_x()))
 P(out)

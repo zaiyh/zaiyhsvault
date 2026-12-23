@@ -336,7 +336,7 @@ monster_lab_game := class(creative_device):
     @editable JarProps:[]creative_prop_asset = array{}
     @editable JarRattle:audio_player_device = audio_player_device{}   # ML2_AudioJarRattle, moved to the jar
     @editable JarBurst:audio_player_device = audio_player_device{}    # ML2_AudioJarBurst
-    @editable JarChance:float = 0.1                       # share of Star Side spawns that are a jar: about one every 100 s
+    @editable JarChance:float = 0.05                      # share of Star Side spawns that are a jar: about one every 100 s
     @editable JarSecs:float = 60.0                        # seconds on the plinth before it opens
     JarBurstAt:float = 2.5                                # when the opening clip bursts (BURST in mystery_jar.py)
     var JarsOpen:int = 0
@@ -363,7 +363,7 @@ monster_lab_game := class(creative_device):
     # (RollStar): fewer than the main belt, but this is where Legendary and up mostly come from. Empty StarGates = no Star Side.
     @editable StarGates:[]creative_prop = array{}         # the star gate mesh; monsters walk out of its front
     @editable StarMergeAt:float = 932.0                   # where the star lane turns into the main belt: distance along the main belt
-    @editable StarEvery:float = 10.0                      # seconds between Star Side spawns (main belt: SpawnEvery); was 75, zaiyh 2026-12-22 "I barely see anything come out"
+    @editable StarEvery:float = 5.0                       # seconds between Star Side spawns (main belt: SpawnEvery); was 75, then 10; zaiyh 2026-12-23 "it needs to drop more"
     @editable SpawnEvery:float = 3.0
     @editable CarryHeight:float = 150.0
     @editable WalkSpeed:float = 250.0                    # cm/s, monsters walking home
@@ -718,9 +718,13 @@ monster_lab_game := class(creative_device):
     IsHype(Roll:jar_roll)<transacts>:logic =
         Mult := if (M := Mutations[Roll.Mutation]) then M.Mult else 1.0
         if (Roll.Trait = 9 or Roll.Rarity >= 4 or (Roll.Rarity >= 3 and Mult >= 4.0) or Mult >= 10.0) then true else false
+    var LastRare:float = -100.0
     AnnounceRare(Roll:jar_roll):void =
-        RareAlert.Play()
-        for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
+        Now := GetSimulationElapsedTime()
+        if (Roll.Rarity >= 5 or Now - LastRare >= 45.0):   # Legendaries come often now: one alert per 45 s, Mythic and up always
+            set LastRare = Now
+            RareAlert.Play()
+            for (P : GetPlayspace().GetPlayers()) do Notify(P, "{JarLabel(Roll)} IS ON THE BELT! GRAB IT!")
     # A shelf tag shows the monster's levelled income (playtest 2026-12-20: it stayed at the level-1 figure).
     RefreshShelfTag(L:int, S:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, T := TagOf(L * ShelvesPerLab + S)?):
@@ -766,7 +770,8 @@ monster_lab_game := class(creative_device):
     # Belt slots in use: all 13, but 11 once all 8 labs are owned, so monsters and traps stay within the 100.
     BeltRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do Lab
-        Min(BeltButtons.Length, 99 - Owned.Length * (ShelvesPerLab + TrapMax))
+        Rest := 99 - Owned.Length * (ShelvesPerLab + TrapMax)
+        Min(BeltButtons.Length, if (Rest >= 19) then Rest - 8 else Rest)   # 8 are kept for monster effects while there is room
     FxRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do 1
         99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax) - (if (BossLive?) then 2 else 0) - JarsOpen
@@ -2386,6 +2391,7 @@ monster_lab_game := class(creative_device):
     WaveGifts(M:int)<suspends>:void =
         for (N := 1..WaveGiftCount):
             Sleep(8.0)
+            set LastRare = -100.0   # a paid Legendary always gets its alert
             spawn{ ForceBelt(4, ?Mut := M) }
             Sleep(WaveMinutes * 60.0 / (WaveGiftCount * 1.0) - 10.0)
 
@@ -2944,7 +2950,7 @@ monster_lab_game := class(creative_device):
         if (Gate := StarGates[0]):
             loop:
                 Demon := if (E := Events[EventNow], E.FeaturedTrait > 0) then true else false
-                Sleep(if (Demon?) then StarEvery / 2.0 else StarEvery)
+                Sleep(if (Demon?) then StarEvery * 0.7 else StarEvery)   # faster than this and the belt has no room (21 spots)
                 Item := FreeBelt()
                 AsJar := if (JarProps.Length > 0, GetRandomFloat(0.0, 1.0) < JarChance) then true else false
                 spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}, ?AsJar := AsJar) }
