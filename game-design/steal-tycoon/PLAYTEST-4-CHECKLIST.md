@@ -157,3 +157,21 @@ Epic: Chompvine, Shockfin, Scalpede. Mythic: Vialwidow, Shardhulk, Dreadlure. Se
 - [ ] Still smooth with several on the belt and in the labs? They have more detail than most older ones.
 - [ ] **Valerie** (Secret vampire, white hair, sweater and overalls, small wings): deep blood-red aura, not black like the other Secrets and not
       mixed up with the lighter red of Mythic. Walks home with her hair hanging still. Her bat squeak sounds right. Her card shows her.
+
+## The 31-item list (built 2026-12-22, never played)
+Alone:
+- [ ] Every machine's button is in front of it, and opens from the front.
+- [ ] Lucky Wheel: the camera pulls in, the wheel spins smoothly, slows, and stops on the prize you get. Leaving puts the camera back.
+- [ ] Star Conveyor: the galaxy in the star turns; monsters come out much faster than before.
+- [ ] Item Shop: buy a hand, the speed boost, the turret, a cloak, a trap. Hand looks right and the slap looks smooth.
+- [ ] Place a trap outside; it refuses inside someone else's lab.
+- [ ] Lock is in the middle of the back wall; one press locks downstairs and upstairs. Outside stairs work.
+- [ ] Buying a monster plays its own sound. Monsters face forward in the lab.
+- [ ] Main belt is mostly Common, Uncommon, Rare.
+- [ ] No x2 after buying. MONEY RUSH shows up on its own (first one about 5-13 min in).
+- [ ] Events (first at 1 min): giant wave, geysers, sound; sky changes colour. Is it too much, or does it lag?
+- [ ] Buy a Mutation Wave: wave, its own sky and belt colour.
+- [ ] Monster Book: every monster has a picture on every tab.
+With a second player:
+- [ ] In their lab you can only steal (other prompts may still show; tell me if they do anything).
+- [ ] Slap, trap, turret and cloak on another player.

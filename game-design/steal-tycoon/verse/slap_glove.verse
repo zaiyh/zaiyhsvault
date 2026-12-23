@@ -215,12 +215,12 @@ MakeSlapGlove(FC:fort_character, Id:int):slap_glove =
     slap_glove{Char := FC, Anchor := Root, Joints := Joints, Moves := Moves, Hand := Hand, Mesh := Mesh, HandId := Id}
 
 # Goo burst where a slap lands: yellow-lime, because plain green vanished against the grass. The stun turret uses it in blue.
-SlapSplat(P:player, At:vector3, ?Tint:color = MakeColorFromSRGB(0.9, 1.0, 0.15))<suspends>:void =
+SlapSplat(P:player, At:vector3, ?Tint:color = MakeColorFromSRGB(0.9, 1.0, 0.15), ?Size:float = 1.0)<suspends>:void =
     if (Sim := P.GetSimulationEntity[]):
         E := entity{}
         E.AddComponents(array{FX.NS_FX_Burst{Entity := E, Color := Tint}})
         Sim.AddEntities(array{E})
-        E.SetGlobalTransform(transform{Translation := At})
+        E.SetGlobalTransform(transform{Translation := At, Scale := vector3{Left := Size, Up := Size, Forward := Size}})
         Sleep(2.0)
         E.RemoveFromParent()
 
@@ -236,3 +236,30 @@ GhostPuff(P:player, At:vector3)<suspends>:void =
         Smoke.Stop()   # the puffs already out drift off by themselves
         Sleep(2.0)
         E.RemoveFromParent()
+
+# Big floating orbs while a wave or an event is on (wave_show.verse), in the shape of the closest monster effect.
+show_orbs := class:
+    Holder:entity
+    Fx:particle_system_component
+
+StartOrbs(P:player, At:vector3, Look:int, Tint:color):?show_orbs =
+    if (Sim := P.GetSimulationEntity[]):
+        E := entity{}
+        Fx:particle_system_component =
+            if (Look = 2) then FX.NS_Trait_Bubbling{Entity := E, Color := Tint}
+            else if (Look = 3) then FX.NS_Trait_Demon{Entity := E, Color := Tint}
+            else if (Look = 5) then FX.NS_Trait_Electrified{Entity := E, Color := Tint}
+            else if (Look = 7) then FX.NS_FX_Sparkles{Entity := E, Color := Tint}
+            else if (Look = 8) then FX.NS_Trait_Haunted{Entity := E, Color := Tint}
+            else FX.NS_Trait_Burning{Entity := E, Color := Tint}
+        E.AddComponents(array{Fx})
+        Sim.AddEntities(array{E})
+        E.SetGlobalTransform(transform{Translation := At, Scale := vector3{Left := 6.0, Up := 6.0, Forward := 6.0}})
+        option{show_orbs{Holder := E, Fx := Fx}}
+    else false
+
+StopOrbs(Orbs:?show_orbs)<suspends>:void =
+    if (O := Orbs?):
+        O.Fx.Stop()   # what is already out drifts off
+        Sleep(4.0)
+        O.Holder.RemoveFromParent()

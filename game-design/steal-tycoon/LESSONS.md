@@ -94,3 +94,17 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **20.** Niagara can't be set up by script beyond swapping a template's texture and material. Copying a stock Niagara template by script then saving crashed UEFN. Either hand-build in the editor with computer use, or use Blender effect models, sprite sheets and card clouds.
 
 **21.** Device options that show METERS take meters (Audio Player default is 4 and 32), not cm. Read back the label after setting any distance and compare it with the default (2026-12-22: 50 sounds played map-wide).
+
+**22.** (2026-12-22) Skies: UEFN shows the highest-priority sky device, and thick clouds turn any coloured sky grey. Keep Cloud Coverage near .04.
+
+**23.** Smooth motion (hands, wheel, wave): prop animation keyframes, not repeated MoveTo/TeleportTo. Test it once at startup, log the result, and keep a fallback.
+
+**24.** UEFN stores light-blue pictures as bump maps on import. Run uefn/fix_blue_textures.py after importing pictures; it skips real bump maps (_N, _N0-3).
+
+**25.** Material Sine/Cosine nodes count in whole turns, not radians.
+
+**26.** Fortnite validation refuses StreamingDistanceMultiplier (30 errors). Sharper from far away = bigger textures only.
+
+**27.** Props already placed in the level don't count toward the 100-per-device spawn limit, so effects wait under the map instead of being spawned.
+
+**28.** A material copied from one monster brings that monster's picture with it. After making versions, check that each one uses its own.

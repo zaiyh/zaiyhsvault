@@ -5,6 +5,7 @@
 # hides, moves and recolours them. Rarity/mutation tables and RollJar live in jar_roll.verse (same module).
 # shortcut: rebirth, events, shop items, leaderboard and real monster models come in later stages (DESIGN.md).
 using { /Fortnite.com/Devices }
+using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Characters }
 using { /Fortnite.com/Game }
 using { /Fortnite.com/UI }
@@ -380,7 +381,9 @@ monster_lab_game := class(creative_device):
     @editable OfflineMaxHours:float = 6.0
     @editable WheelDisc:creative_prop = creative_prop{}   # SM_LuckyWheel disc on the Meshy stand; spins on its axle
     @editable WheelDir:float = -1.0                        # editor test: +45 deg about the axle moves wedge 7 to the pointer, so -1 lands wedge K
-    @editable SpinSeconds:float = 6.0
+    @editable SpinSeconds:float = 6.0                       # sfx/wheel_sound.py ticks to this length: change both
+    @editable WheelCam:gameplay_camera_fixed_point_device = gameplay_camera_fixed_point_device{}   # pulls you in while the screen is open
+    @editable WheelSound:audio_player_device = audio_player_device{}
     @editable SpinEvery:float = 1800.0                   # seconds of play between free spins (zaiyh: 30 min)
     @editable FirstSpin:float = 0.0                      # first spin is free on join (zaiyh 2026-12-20)
     @editable SecondSpin:float = 900.0                   # then 15 min to the 2nd, then SpinEvery (30 min) each
@@ -396,6 +399,17 @@ monster_lab_game := class(creative_device):
     @editable MeteorProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Meteor: falls on a monster in a METEOR SHOWER
     @editable BoltProp:creative_prop_asset = DefaultCreativePropAsset     # PB_Bolt: flashes on a monster in LAB LIGHTNING
     @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
+    # Waves and events (wave_show.verse): props waiting under the map, three wave skies (Toxic, Frozen, Shadow) and the sounds.
+    @editable WaveWall:creative_prop = creative_prop{}
+    @editable Geysers:[]creative_prop = array{}
+    @editable ShowRocks:[]creative_prop = array{}
+    @editable ShowBolts:[]creative_prop = array{}
+    @editable WaveSkies:[]day_sequence_device = array{}
+    @editable WaveSound:audio_player_device = audio_player_device{}
+    @editable EventSound:audio_player_device = audio_player_device{}
+    @editable RumbleSound:audio_player_device = audio_player_device{}
+    @editable ThunderSound:audio_player_device = audio_player_device{}
+    @editable MeteorSound:audio_player_device = audio_player_device{}
     @editable StrikeRoofZ:float = 2350.0                 # strikes land on the lab roof over the monster (the shelves are indoors)
     @editable MeltdownAt:float = 72000.0                 # weekly LAB MELTDOWN: seconds after Saturday 00:00 UTC (72000 = 20:00 UTC = 3 pm EST)
     @editable MeltdownSeconds:float = 1800.0             # it lasts 30 min
@@ -767,10 +781,12 @@ monster_lab_game := class(creative_device):
         GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
         GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (P : GetPlayspace().GetPlayers()) do OnPlayerAdded(P)
-        for (Sky : EventSkies) do Sky.Disable()
+        for (Sky : EventSkies + WaveSkies) do Sky.Disable()
         spawn{ RunBelt() }
         spawn{ RunStarSide() }
         spawn{ EventLoop() }
+        spawn{ ShowLoop() }
+        spawn{ CheckWheel() }
         spawn{ SaveLoop() }
         spawn{ SignLoop() }
         spawn{ TrapLoop() }
@@ -1220,6 +1236,7 @@ monster_lab_game := class(creative_device):
             if (set SpinScreens[P] = W) {}
             FillSpin(P, W, "")
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
+            WheelCam.AddTo(P)
             spawn{ SpinLoop(P, W) }
 
     FillSpin(P:player, W:WBP_LuckySpin, Msg:string):void =
@@ -1252,6 +1269,7 @@ monster_lab_game := class(creative_device):
             if (Pick = 0) then set Open = false
             else if (Pick = 1) then FillSpin(P, W, SpinPressed(P))
             else FillSpin(P, W, "")
+        WheelCam.RemoveFrom(P)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set SpinOpen[P] = false) {}
 
@@ -1286,25 +1304,60 @@ monster_lab_game := class(creative_device):
                     set Found = true
         Pick
 
+    # Where the disc points after turning A degrees from its start.
+    WheelAt(A:float)<transacts>:rotation = WheelBase.RotateBy(MakeRotation(WheelBase.GetLocalRight(), DegreesToRadians(A * WheelDir)))
+
+    WheelWindUp:float = 22.0
+    var WheelSign:float = 0.0    # 1 or -1 once CheckWheel has seen the smooth animation work, 0 = turn it in small MoveTo steps
+
+    WheelKey(Turn:float, Secs:float):keyframe_delta =
+        keyframe_delta{DeltaLocation := vector3{X := 0.0, Y := 0.0, Z := 0.0}, DeltaRotation := MakeRotation(WheelBase.GetLocalRight(), DegreesToRadians(Turn * WheelDir * WheelSign)), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}
+
+    # Fortnite draws a prop animation on every frame (MoveTo only moves on server ticks), but whether its turns go this way round or the
+    # other can't be seen in the editor. So the wheel nudges itself 20 degrees once at the start and looks where it ended up.
+    CheckWheel()<suspends>:void =
+        Sleep(3.0)
+        Pos := WheelDisc.GetTransform().Translation
+        if (not WheelBusy?, C := WheelDisc.GetAnimationController[]):
+            set WheelBusy = true
+            set WheelSign = 1.0
+            C.SetAnimation(array{WheelKey(20.0, 0.2)}, ?Mode := animation_mode.OneShot)
+            C.Play()
+            Sleep(1.0)
+            Now := WheelDisc.GetTransform().Rotation.GetLocalUp()
+            Right := Distance(Now, WheelAt(20.0).GetLocalUp())
+            Wrong := Distance(Now, WheelAt(-20.0).GetLocalUp())
+            set WheelSign = if (Right < 0.05) then 1.0 else if (Wrong < 0.05) then -1.0 else 0.0
+            if (WheelDisc.TeleportTo[Pos, WheelBase]) {}
+            set WheelBusy = false
+        Print("ML wheel: smooth turn {WheelSign}")
+
     # The disc turns on its own axle (mesh local Y) with an ease-out over SpinSeconds and stops inside wedge K.
-    # Steps stay under 180 deg so MoveTo never takes the short way round.
+    # Steps stay under 180 deg so it never takes the short way round.
     SpinWheel(P:player, K:int)<suspends>:void =
         if (set SpinPrize[P] = K) {}
         SavePlayer(P)   # spin spent, prize kept: leaving mid-spin can't lose a bought spin
-        Base := WheelBase
         Pos := WheelDisc.GetTransform().Translation
-        Axis := Base.GetLocalRight()
         Jitter := GetRandomFloat(-14.0, 14.0)
         Target := 45.0 * (K * 1.0) + Jitter
         Have := WheelAngle - 360.0 * (if (F := Floor[WheelAngle / 360.0]) then F * 1.0 else 0.0)
         Gap := Target - Have
         Delta := 360.0 * 5.0 + (if (Gap < 0.0) then Gap + 360.0 else Gap)
         Steps := 60
-        for (I := 1..Steps):
-            T := (I * 1.0) / (Steps * 1.0)
-            Ease := 1.0 - (1.0 - T) * (1.0 - T) * (1.0 - T)
-            A := Have + Delta * Ease
-            WheelDisc.MoveTo(Pos, Base.RotateBy(MakeRotation(Axis, DegreesToRadians(A * WheelDir))), SpinSeconds / (Steps * 1.0))
+        Angles := for (I := 0..Steps, T := (I * 1.0) / (Steps * 1.0)) do Have + Delta * (1.0 - (1.0 - T) * (1.0 - T) * (1.0 - T))
+        StepSecs := SpinSeconds / (Steps * 1.0)
+        WheelSound.Play()
+        if (WheelSign <> 0.0, C := WheelDisc.GetAnimationController[]):
+            # pulls back a little first, then lets go
+            Turns := for (I := 1..Steps, B := Angles[I], Was := if (I = 1) then Have - WheelWindUp else Angles[I - 1]) do WheelKey(B - Was, StepSecs)
+            C.SetAnimation(array{WheelKey(-WheelWindUp, 0.35)} + Turns, ?Mode := animation_mode.OneShot)
+            C.Play()
+            Sleep(SpinSeconds + 0.4)
+        else:
+            Sleep(0.35)
+            for (I := 1..Steps, A := Angles[I]) do WheelDisc.MoveTo(Pos, WheelAt(A), StepSecs)
+        if (WheelDisc.TeleportTo[Pos, WheelAt(Have + Delta)]) {}   # exactly on the prize
+        for (N := 0..2) do spawn{ SlapSplat(P, FromVector3(Pos + vector3{X := 110.0 * (N * 1.0 - 1.0), Y := -120.0, Z := 60.0}), ?Tint := MakeColorFromSRGB(1.0, 0.85, 0.2), ?Size := 1.6) }
         set WheelAngle = Have + Delta
         set WheelBusy = false
         if (set SpinPrize[P] = -1) {}
@@ -1415,7 +1468,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound}):
+        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound}):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
@@ -2096,6 +2149,8 @@ monster_lab_game := class(creative_device):
     StartWave(M:int):void =
         set WaveMut = M
         set WaveEnds = GetSimulationElapsedTime() + WaveMinutes * 60.0
+        WaveSound.Play()
+        BigWave(WaveLook(M))
         for (Q : GetPlayspace().GetPlayers()) do Notify(Q, "{MutName(M)} WAVE! more {MutName(M)} monsters for {Floor[WaveMinutes] or 5} min")
 
     WaveTick():void =
@@ -2332,12 +2387,12 @@ monster_lab_game := class(creative_device):
                 Sky.FadeIn()
             set EventNow = I
             set EventLeft = Secs
-            SetBelt(E.Belt)
+            EventSound.Play()
+            BigWave(E.Belt)
             EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
             if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
             if (I = MeltIdx()):
-                spawn{ FlashAll() }
                 spawn{ ForceBelt(if (GetRandomInt(1, 4) = 1) then 6 else 5) }   # 1 in 4 Secret, else Mythic
             var Tick:float = 0.0
             loop:
@@ -2351,13 +2406,61 @@ monster_lab_game := class(creative_device):
                 if (I <> MeltIdx(), MeltdownIn() >= 0.0) then break   # the meltdown cuts in
             set EventNow = -1
             set NextEventAt = GetSimulationElapsedTime() + EventGap
-            SetBelt(0)
             for (L := 0..Doors.Length - 1) do RestoreLook(L)
             if (Sky := EventSkies[E.Sky]):
                 Sky.FadeOut()
                 Sleep(5.0)
                 Sky.Disable()
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} is over. Next event in {EventMins(EventGap)} min")
+
+    # ---------- the wave and event show (wave_show.verse) ----------
+    var Stage:?wave_show = false
+
+    # The colour everything glows in right now: the event's, else the mutation wave's, else 0.
+    SceneNow()<transacts>:int = if (E := Events[EventNow]) then E.Belt else if (WaveOn()?) then WaveLook(WaveMut) else 0
+
+    ShowLoop()<suspends>:void =
+        if (Seg := BeltSegs[0]):
+            G := Seg.GetTransform().Translation
+            New := wave_show{Wall := WaveWall, Geysers := ShowProps(Geysers), Rocks := ShowProps(ShowRocks), Bolts := ShowProps(ShowBolts), Rumble := RumbleSound, Thunder := ThunderSound, Boom := MeteorSound, Ground := vector3{X := 0.0, Y := G.Y, Z := G.Z}}
+            New.HideAll()
+            set Stage = option{New}
+            var Key:int = 0       # the look, +100 during an event (a Toxic Storm can end while a Toxic wave goes on)
+            var SkyOn:int = -1    # index into WaveSkies
+            loop:
+                Sleep(0.5)
+                Want := SceneNow()
+                WantKey := if (EventNow >= 0) then Want + 100 else Want
+                if (WantKey <> Key, P := GetPlayspace().GetPlayers()[0]):
+                    set Key = WantKey
+                    SetBelt(Want)
+                    New.Start(P, Want)
+                    WantSky := if (EventNow >= 0 or Want = 0) then -1 else Max(0, Want - 6)   # Toxic 2 -> 0, Frozen 7 -> 1, Shadow 8 -> 2
+                    if (WantSky <> SkyOn):
+                        if (Sky := WaveSkies[SkyOn]) then spawn{ SkyAway(Sky, SkyOn) }
+                        set SkyOn = WantSky
+                        set WaveSkyOn = WantSky
+                        if (Sky := WaveSkies[SkyOn]):
+                            Sky.Enable()
+                            Sky.FadeIn()
+
+    var WaveSkyOn:int = -1
+    SkyAway(Sky:day_sequence_device, I:int)<suspends>:void =
+        Sky.FadeOut()
+        Sleep(5.0)
+        if (WaveSkyOn <> I) then Sky.Disable()   # not when the same wave came back meanwhile
+
+    BigWave(Look:int):void =
+        spawn{ FlashAll() }
+        if (S := Stage?) then spawn{ S.Sweep(Look, WavePassed) }
+
+    # The wave runs over you: one flash.
+    WavePassed(From:float, To:float):void =
+        for (P -> W : Huds, Ch := P.GetFortCharacter[], X := Ch.GetTransform().Translation.X, X >= From, X < To) do spawn{ FlashOne(W) }
+    FlashOne(W:WBP_MonsterLabHUD)<suspends>:void =
+        set W.FlashOn = true
+        Sleep(0.15)
+        set W.FlashOn = false
 
     SetBelt(K:int):void =
         Mat := BeltMat(K)
@@ -2369,6 +2472,8 @@ monster_lab_game := class(creative_device):
         else if (K = 4) then Materials.MI_Belt_Meteor{}
         else if (K = 5) then Materials.MI_Belt_Storm{}
         else if (K = 6) then Materials.MI_Belt_Meltdown{}
+        else if (K = 7) then Materials.MI_Belt_Frozen{}
+        else if (K = 8) then Materials.MI_Belt_Shadow{}
         else Materials.MI_Belt_Normal{}
 
     FlashAll()<suspends>:void =
@@ -2400,10 +2505,12 @@ monster_lab_game := class(creative_device):
                 Rock := SpawnProp(MeteorProp, transform{Translation := At + Up, Rotation := IdentityRotation(), Scale := vector3{X := 3.0, Y := 3.0, Z := 3.0}})
                 if (M := Rock(0)?):
                     M.MoveTo(At + vector3{X := 0.0, Y := 0.0, Z := 60.0}, IdentityRotation(), 0.9)
+                    if (S := Stage?, P := GetPlayspace().GetPlayers()[0]) then S.Bang(P, At, 4)
                     M.Dispose()
             else:
                 Flash := SpawnProp(BoltProp, transform{Translation := At, Rotation := IdentityRotation(), Scale := vector3{X := 1.0, Y := 1.0, Z := 1.0}})
                 if (B := Flash(0)?):
+                    ThunderSound.Play()
                     for (N := 1..3):
                         B.Show()
                         Sleep(0.08)

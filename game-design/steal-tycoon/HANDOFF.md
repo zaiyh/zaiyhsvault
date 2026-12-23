@@ -368,3 +368,21 @@ Read all the Verse and every device setting. Fixed in monster_lab_game.verse unl
   (which reads 0% afterwards by design). Done on the 12 above plus Coatrat, Rustreaper, Wraplet. UEFN drops the blue channel, so in game they were a wrong tilt.
 - Known limit: re-baking Shockfin a second time stops with "faces in another order" (Blender drops 2 empty faces). Start again from the committed files.
 - A photo taken seconds after an import shows smeared textures: they are still loading. Take it again before judging.
+
+## The 31-item list (2026-12-22, all built, saved, 4,631 valid / 0 invalid, untested in game)
+List + zaiyh's words: ASKS-2026-12-22.md. First half = commit 72c5341, second half = the commit after it.
+- Machines (x 2900 / 6100 / 9300): wheel +1250, Lab Store -1250; Fusion +1250, Luck Lab -1250; Mutation Waves +1250, Item Shop -1250.
+- Item Shop: Slime hand free, Frozen $100K, Void $2.5M, Demon $50M, Spiral $500M; Speed Boost $25K once; Stun Turret $250K once (60 s on, then
+  2 min recharge); Ghost Cloak $50K per use; Slime Trap $25K per use. Slap strength comes from the hand, not the weapon tier.
+- x2: gone for buying and for monster levels; a random MONEY RUSH instead (first about 5-13 min in, then every ~19-35 min).
+- Wave show (verse/wave_show.verse, uefn/build_wave_show.py): giant wave down the map, 8 geysers, rocks, bolts, orbs, rumble/thunder/impact
+  sounds (sfx/wave_sounds.py). 14 props wait at z -1450; the class moves them with the prop animation controller, MoveTo if that fails (log "ML wave:").
+  Waves you buy get their own sky (ML2_WaveSky0-2, priority 4000; event skies are 5000) and belts 7/8.
+- Wheel (uefn/place_wheel_cam.py, sfx/wheel_sound.py): ML2_WheelCam takes over when the wheel screen opens; keyframed spin, exact final turn (log "ML wheel:").
+- Special versions: 576 materials keep the monster's own picture (uefn/mutations_keep.py, variant_skins.py). They had all used the Grinbat's.
+- Book: all 1,056 pictures re-shot. uefn/book_shoot.py (one color shot per version, one mask per half) -> blender/book_cut.py (cuts, paints the 9 traits)
+  -> uefn/import_book_pics.py -> uefn/fix_blue_textures.py. book_pics.py (Blender stand-ins) is no longer used.
+- Lab textures 2048 (blender/lab_textures.py, uefn/import_lab_textures.py). In the editor four lab looks overlap at the same spot; the game shows only the chosen one.
+- Size: not re-measured. Estimate 300-330 of 400 MB; the true number needs an upload (size_report.py reads the last upload).
+- Before saving the level: full-size textures off, THUMB_ actors gone, sky preview back to game priorities.
+- Before publishing: FirstEvent 360, EventSeconds 720, EventGap 600, StrikeEvery 45, MeltdownTestAt -1, MeltdownSeconds 1800.
