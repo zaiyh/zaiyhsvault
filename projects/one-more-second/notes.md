@@ -30,7 +30,7 @@ Build commands: sets with `scripts/roblox/run_set.py <file> 300`; cast, photos, 
 - Locker repaint is `OMSRig.lockers(school, "green")`, by part name, not a property on a mesh.
 
 **Known faults, not fixed:**
-- Car: chrome strip crosses both wheel openings; coarse arch edge. Needs a Blender pass and a File > Import (takes over the screen). No headlamp lights, beam cones or driver in the car yet.
+- Car: FIXED 2026-12-23 (chrome strip now breaks at both wheel openings, arch edge has 28 steps; `scripts/blender/props/oms_car.py`, re-imported and re-rigged with `rig_parts.py ... OMS_Car wheel_fl wheel_rr 46000 0 6000`; the old import is parked as `ServerStorage.OMS_Car_old`; stills car_fixed, car_arch). Still no headlamp lights, beam cones or driver in the car.
 - Wrist grab: the hand does close on the sleeve (channel = 1.02 x Eli's 0.78 sleeve; reach solve error under 0.01 stud; roots end 2.5 apart, not the planned 3.9, because R6 arms are short). But from the planned lens (yaw 40) The Man's back hides it; side-on it reads, and his forearm crosses near Eli's face. Staging is a look choice for the animation stage: nothing animated yet.
 - Corridor: pumpkin and mop lie loose until actors hold them; the yard horizon shows sea beyond the grass. Street: blank side wall on the corner shop. Classroom: bags on chair backs are plain boxes.
 - Mr. Harlan's face is a young anime face with red-brown eyes; he reads as a teacher only by suit, grey hair and moustache.
@@ -38,6 +38,8 @@ Build commands: sets with `scripts/roblox/run_set.py <file> 300`; cast, photos, 
 - Not pushed to GitHub (no sign-in on this PC): commits are local.
 
 **Look stills with the cast (2026-12-22, late):** `studio/OMSGateStills.lua` stages the cast in six sets (mapledusk, corridor, room12, entry, hall, storage; pick with the workspace attribute `GateSet`) and gives six cameras each; the recorder takes them with `--frames 0,1,2,3,4,5` (about 15 s a set, allowed by the hook as test stills). Ungraded stills and one sheet per set are in `out/oms_gate/<set>_raw` (`studio/gate_sheet.py <folder>` makes the sheet). Seen by eye: street, corridor, Room 12, entry and hall read well with people in them. The storage room was too dark to read The Man's mask, so it got a dim cool fill light (`Storage.RoomFill`, brightness 0.55, in build.luau) and the dust specks were made smaller and half clear (they showed as white squares). **tune_check and look_check have NOT run: both need the Old Souls frames in `out/ref`, which needs zaiyh's GitHub sign-in on this PC.** When they can run, put the frames under `out/one-more-second/` so the checks log to this video (checklog picks the video from the folder name; otherwise it logs to the most recently touched video). No `setgrade.json` yet.
+**Studio was restarted on 2026-12-23 04:32** (it had closed overnight; all of the build above was saved in the place and is still there). `REC_STUDIO=0bf51726-7e8b-496e-9ccc-b7f986aa9f3e` until the next restart. The Import Queue is empty after a restart: use the toolbar Import button, type the .glb path, set Name, tick Anchored.
+
 **Next, in order:** stills of each set WITH cast for the look gate (tune_check + look_check, 6 per set, setgrade.json), car fix + lights + driver, then cameras and s1-s3 for V1 (read stages 5, 6 and send-check first).
 ## New computer set up (2026-12-22, evening) - read this with "Where this stands"
 

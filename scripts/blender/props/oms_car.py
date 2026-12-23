@@ -40,8 +40,8 @@ def quad(k, p, thick, mat, bevel=0.0):
 
 def arch(cy, r=1.42, z0=0.72):
     t0 = math.degrees(math.asin((z0 - WR) / r)); out = []
-    for i in range(13):                                    # rear lip -> over the top -> front lip (y falling)
-        t = math.radians(t0 + (180 - 2 * t0) * i / 12)
+    for i in range(29):                                    # rear lip -> over the top -> front lip (y falling); 28 steps: a smooth edge close up
+        t = math.radians(t0 + (180 - 2 * t0) * i / 28)
         out.append((cy + r * math.cos(t), WR + r * math.sin(t)))
     return out
 
@@ -131,7 +131,9 @@ def make(k):
         for y in (A0 + 0.15, BY, C0 - 0.35):                                                                           # door seams
             k.box((0.03, 0.06, 1.95), "trim", T(X, y, 1.86), bevel=0)
         k.box((0.03, 7.6, 0.05), "trim", T(X, 0.7, 0.92), bevel=0, grain="Y")                                          # sill seam
-        k.box((0.06, 13.6, 0.12), "chrome", T(s * (HW + 0.02), 0, 1.72), bevel=0.02, seg=1, grain="Y")                 # trim line
+        g = math.sqrt(max(1.42 ** 2 - (1.66 - WR) ** 2, 0)) + 0.14          # half the wheel opening at the strip's lower edge, plus a gap
+        for y0, y1 in ((-6.8, WY_F - g), (WY_F + g, WY_R - g), (WY_R + g, 6.8)):                                         # trim line, broken at both wheel openings
+            if y1 - y0 > 0.2: k.box((0.06, y1 - y0, 0.12), "chrome", T(s * (HW + 0.02), (y0 + y1) / 2, 1.72), bevel=0.02, seg=1, grain="Y")
         for y in (BY - 0.75, C0 - 1.1):
             k.box((0.08, 0.6, 0.14), "chrome", T(s * (HW + 0.03), y, 2.5), bevel=0.03, seg=1, grain="Y")               # handles
         k.box((0.5, 0.34, 0.36), "carteal", T(s * (HW + 0.3), A0 + 0.5, BELT + 0.28), bevel=0.08)                      # mirror
