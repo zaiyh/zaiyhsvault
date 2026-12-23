@@ -231,6 +231,11 @@ It is the first event on the test schedule, about 1 minute after the start, for 
 - [ ] More FROZEN monsters than normal come down the belt.
 - [ ] No lag when it starts or while it runs.
 - [ ] A Frostbite wave bought at the Mutation Waves machine gives snowfall but no snow on the ground.
+- [ ] YETLING (the winter-only monster, picture: refs/yetling_2026-12-23.jpg) comes down the belt right as the event starts. In a 3-minute test event expect about 1 or 2 more.
+- [ ] He stands and walks right: feet on the floor, facing forward, both arms swinging.
+- [ ] Buy him: his picture is on the monster card, and he has his own cry.
+- [ ] Monster Book, second sub-page or later: his card is there and unlocks when you get him. Pages can still be completed without him.
+- [ ] After the event he never comes on the belt, from Fusion, a wheel or a Mystery Jar.
 
 ## Spiral Man boss (new 2026-12-23, never played; pictures: refs/boss_event_2026-12-23.jpg, moves: refs/boss_moves_2026-12-23.mp4)
 He is the second event on the test schedule, about 5 minutes after the start (after DEEP FREEZE).

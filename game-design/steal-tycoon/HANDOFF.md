@@ -11,8 +11,21 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 10 AM: YETLING, the winter event's limited monster (saved, 4,722 valid / 0 invalid, never played)
+- zaiyh: "Do what you think is right" (which of the four, and the Meshy credits). My pick: A, the yeti cub. 35 Meshy credits. Name and rarity (Legendary) are mine too. Picture: refs/yetling_2026-12-23.jpg.
+- Only comes during DEEP FREEZE: one as the event starts, then half of the event's Legendaries (GuestShare 0.5): about 1-2 more in a 3-minute test event, 5-8 in a 12-minute one (calculated).
+  The rarity odds don't change, so the odds the store shows stay true.
+- Limited monsters = EventOnly in jar_roll.verse: in no Pool, so never from the normal belt, Fusion, wheels or Mystery Jars. On every book page, but no page or reward needs them (PageSize).
+  A next limited monster: add it to EventOnly and set Guest on its event in Events. uefn/book_pages_check.py checks it is in no pool.
+- Monster 48. The book has 3 sub-pages now (49 monsters). Walk made for free in Blender (leg_rig.py 'Yetling'; its twist step turns the body to the face, so run it only on a fresh rebake).
+  import_monsters.py was run with GLOW = 3 for him.
+- FIXED the same day: UEFN imports textures with LODBias 1 (half size in game), and 82 textures had it (the 10 newest monsters, machines, hands, snow, grass, lab panels). zaiyh: "Fix it".
+  All are full size now, 4,722 valid / 0 invalid. import_monsters.py sets 0 by itself; run uefn/sharp_textures.py after any other texture import.
+- Size: last upload 253.4 MB (measured). Next upload about 330 of 400 MB (estimate from real per-file sizes; the sharper textures are about 70 MB of it), so nothing had to be removed.
+  A new monster adds about 3 MB. If we ever run out, zaiyh said to remove what we have to: list the choices for him first.
+
 ## 2026-12-23, 9 AM: DEEP FREEZE, the winter event (saved, 4,651 valid / 0 invalid, never played)
-- zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is NOT built. Four pictures made with his yes (760 ElevenLabs credits): refs/concepts/winter_monster_sheet_2026-12-23.jpg (A yeti cub, B lab snowman, C snow globe, D gingerbread). Waiting for his pick, then his yes on about 35 Meshy credits. Full-size pictures: ElevenLabs flow b1ItbhFfr2tfuBKv148O, generations A QPTjwk60kyCYALm2NV1Z, B YLERvnUNCGbWi2oEzVFh, C GqNctQyxIDDKIUGrDs9u, D 1Z0DI7kiUpIBhTnLc04U.
+- zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is Yetling (above). Four pictures made with his yes (760 ElevenLabs credits): refs/concepts/winter_monster_sheet_2026-12-23.jpg (A yeti cub, B lab snowman, C snow globe, D gingerbread). Full-size pictures: ElevenLabs flow b1ItbhFfr2tfuBKv148O, generations A QPTjwk60kyCYALm2NV1Z, B YLERvnUNCGbWi2oEzVFh, C GqNctQyxIDDKIUGrDs9u, D 1Z0DI7kiUpIBhTnLc04U.
 - New event before SPIRAL MAN in Events: luck +100, mutations 4x as likely, FROZEN featured, its own sunrise sky (ML2_EventSky7), the frozen belt and the snowfall we already had.
 - Snow on the whole map: SM_SnowCover, one mesh (about 59,000 triangles, no collision), placed once as ML2_SnowCover and only shown during this event, not during the Frostbite wave.
   Players sink in up to 20-49 cm in the drifts along the walls, 4 cm elsewhere. Paths, pads and the belt stay clear.

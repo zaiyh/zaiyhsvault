@@ -1,6 +1,6 @@
 # Monster Book pictures photographed in UEFN with the real materials (zaiyh 2026-12-22: "a picture of every monster"), instead of the Blender
 # stand-ins. Sets up 24 monsters (8 x 3) of one look in the air above the map. MODE 'color' = the look on a plain backdrop, 'mask' = the same
-# monsters flat white on black, which gives a clean cut-out. blender/book_cut.py cuts the photos. HALF 0 / 1 = first / last 24 monsters.
+# monsters flat white on black, which gives a clean cut-out. blender/book_cut.py cuts the photos. HALF 0 / 1 / 2 = monsters 0-23 / 24-47 / 48 and up.
 # MODE 'clean' removes everything it made. Camera for every shot: see CAM below.
 X = unreal; EAL = X.EditorAssetLibrary; ML = X.MaterialEditingLibrary; S = X.get_editor_subsystem(X.EditorActorSubsystem); at = X.AssetToolsHelpers.get_asset_tools(); R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'
 import re, math

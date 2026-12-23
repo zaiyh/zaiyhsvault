@@ -17,7 +17,7 @@ bought Luck is fine there. Waiting for zaiyh's yes to remove the item. The free 
 3. DONE 2026-12-23, not played: friends switch, +10% money per party friend, and the Spiral Man boss event. zaiyh said no to a new-player guide.
 4. Collection rewards: finish a rarity or a variant tab, get a permanent income boost.
 5. Codes that give luck or skip a machine's wait. The code pad works but has one code (1000).
-6. HALF DONE 2026-12-23, not played: DEEP FREEZE, the winter event (snow on the whole map, snowfall, frozen belt, own sky). Its limited monster waits for zaiyh's pick.
+6. DONE 2026-12-23, not played: DEEP FREEZE, the winter event (snow on the whole map, snowfall, frozen belt, own sky) with its limited monster Yetling, a Legendary yeti cub that only comes during the event.
 7. More than one trait on a monster (STB stacks them).
 Weak idea: trading. STB has it, but it needs safe two-sided confirming and saving, and scams are the usual complaint. Later, if ever.
 

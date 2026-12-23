@@ -16,5 +16,6 @@ codes = [code(s, k) for k in range(LOOKS) for s in species(k)]
 assert tabs == list(range(LOOKS)), tabs                       # every page has exactly one tab, in order
 assert len(codes) == len(set(codes)), 'two cards share a code'
 assert LISTS == 5 and TI - 1 <= 6, 'the screen has 5 tab lists of 6: add one in HypeHUD'
-assert sorted(s for p in pools for s in p) == list(range(names)), 'a monster is in no pool or in two'
+only = [int(x) for x in re.search(r'EventOnly:\[\]int = array\{([\d, ]+)\}', t).group(1).split(',')]   # limited monsters: on every page, needed by none
+assert sorted([s for p in pools for s in p] + only) == list(range(names)), 'a monster is in no pool or in two, or a limited one is in a pool'
 print('ok:', LOOKS, 'pages,', len(codes), 'cards,', len(species(TL)), 'monsters per title page')

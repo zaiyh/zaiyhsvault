@@ -1,8 +1,8 @@
 # Batch 3 (9 monsters, 2026-12-22): places their cry speakers (copies of an existing one) and appends them to the game
-# device's lists, monsters 38-47 (Valerie = 47). Safe to run again. Run via MCP python.
+# device's lists, monsters 38-48 (Valerie = 47, Yetling = 48). Safe to run again. Run via MCP python.
 import json
 X = unreal; AUD = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Audio/'; J = lambda r: json.loads(r) if isinstance(r, str) and r[:1] in '[{' else r
-NEW9 = ['Chompvine', 'Shockfin', 'Scalpede', 'Vialwidow', 'Shardhulk', 'Dreadlure', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Valerie']
+NEW9 = ['Chompvine', 'Shockfin', 'Scalpede', 'Vialwidow', 'Shardhulk', 'Dreadlure', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Valerie', 'Yetling']
 MUTS = ['Radiant', 'Toxic', 'Frozen', 'Molten', 'Shadow', 'Ghost', 'Cosmic', 'Glitch', 'Prism', 'Candy', 'Crystal', 'Crimson']
 PM = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Props/Monsters/'
 S = X.get_editor_subsystem(X.EditorActorSubsystem)

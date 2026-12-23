@@ -1,0 +1,27 @@
+FBX version: 7400
+CHARTS yetling {'laps': [(15, 182)], 'smart': 1797, 'charts': 235, 'bad': 3, 'cut': 0, 'back': np.float64(1.0), 'used': 0.458}
+UVERR yetling Yetling_Meshy.fbx faces 15000 of 15000 err 0.0 searched 0
+FBX version: 7400
+FIT yetling 0.0004 rot 0 | DENSITY raw (452, 0.73) old (235, 0.2) new (358, 0.46)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:132: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; o.data.materials.clear(); o.data.materials.append(m)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:141: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm = bpy.data.materials.new('lo'); lm.use_nodes = True; lo.data.materials.clear(); lo.data.materials.append(lm); nt = lm.node_tree
+00:36.703  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+SCRAPS yetling before None after (0.01, 0.17, 0.25)
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\rebake_sharp.py:205: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True; S.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.55, .57, .62, 1)
+00:47.766  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_full_raw.jpg'
+00:48.406  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_close_raw.jpg'
+00:48.641  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_full_old.jpg'
+00:48.797  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_close_old.jpg'
+00:49.031  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_full_new.jpg'
+00:49.156  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\sharp\yetling\cmp_close_new.jpg'
+FBX version: 7400
+FBX version: 7400
+DONE yetling
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

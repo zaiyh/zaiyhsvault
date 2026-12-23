@@ -80,3 +80,38 @@ How she got there:
 He sent a picture of Moka (Rosario + Vampire). Not a copy: she is someone else's character (takedown risk) and a high schooler.
 His brief after that: PG-13, keep the white hair and red eyes, a different outfit, and a red aura. So: an original adult vampire, fully dressed,
 Monster Lab style. Name: a regular first name, not a title or monster word (zaiyh 2026-12-22); Valerie (no objection from him; a plain name can't be copyrighted, he's right). Concept pictures first, then his OK, then Meshy. 2 pictures made (381 ElevenLabs credits): refs/concepts/valerie_sheet_2026-12-22.jpg, full size in ElevenLabs flow A5JPkBVTPHbMemNC0FyE. REJECTED by zaiyh 2026-12-22 (armor, too tough). He wants her to look like a normal person: a cutesy face, more like a teenage girl, regular clothes. Redo keeps her cute, modest and fully covered. Version 2 (190 credits): refs/concepts/valerie_v2_sheet_2026-12-22.jpg, 1 hoodie, 2 varsity jacket, 3 overalls + small bat wings (my pick: reads as a vampire, not a human girl for sale; the hoodie's bat looks too much like Batman's logo). zaiyh: show him the look before anything goes into Meshy. Meshy after his OK (about 40 credits, 345 left).
+
+## Batch 5 plan: 6 scary, unique monsters (zaiyh 2026-12-23, replaces batch 4). Designs written, no pictures yet, waiting for his OK on credits
+His words: "I feel like we have enough goofy looking monsters. Let's make some like serious looking ones. Not too serious... something unique, like actually scary monsters."
+What was wrong: about 20 of our 49 share one face (one huge eye, one sleepy eye, crooked fangs, tongue out). That was the batch recipe, so they read as generic. BANNED for new monsters.
+Studied in pictures 2026-12-23: Doors entities, Poppy Playtime (CatNap), Little Nightmares (the Janitor), Fortnite's own Cube Monsters and Big Mouth. What they share, and our new recipe:
+1. ONE scary idea you can say in a sentence. 2. The face is hidden, missing or wrong: no googly eyes, no tongue. 3. Proportions are wrong: too long, too thin, bent backwards. 4. Dark or bone-pale body with ONE glow colour.
+5. Always something from the lab. Never blood, wounds or gore (Fortnite's ceiling is Teen). Do not copy those characters.
+| Tier | Name | Scary idea | Look |
+|---|---|---|---|
+| Common | **Gutterling** | it lives in the lab drains and has no eyes | pale wet worm, head is one round mouth with rings of teeth, rusty drain grate stuck round its neck like a collar, dim green glow deep in the throat |
+| Uncommon | **Crickneck** | a crash-test dummy that crawls backwards | jointed off-white dummy on all fours, belly up, head hanging upside down, no face, only the black and yellow crash-test target mark, a hairline crack in it glowing red |
+| Rare | **Lockergeist** | something is inside the locker | dented grey steel lab locker, door open a hand's width, long pale fingers curled round the edge, one white eye far back in the dark, walks on two long arms that come out of the bottom |
+| Legendary | **Gravelynx** | an X-ray that is alive | big lean lynx, smoke-black body, its whole skeleton glowing X-ray blue through the fur, empty eye sockets lit from inside |
+| Mythic | **Blinkless** | the operating-room lamp is looking at you | very tall and thin, body of black cables, long hanging arms, head is a round surgical lamp whose seven bulbs are white eyes |
+| Secret | **Hollowsuit** | the suit is empty, but it is smiling | old white containment suit with hoses, standing slightly crooked, cracked black visor, nobody inside, only a wide row of glowing teeth floating in the dark |
+- Low tiers get three of them on purpose: new players should meet a scary one in the first minutes.
+- Pictures: ONE each first to test the style, about 1,140 ElevenLabs credits (190 each). Second versions only for the ones he likes. Models after his pick: 35 Meshy credits each = 210 of the 270 last seen.
+- Watch in the models: Blinkless's thin cables and Crickneck's thin limbs (Meshy melts thin parts), Lockergeist's dark inside (paint it black, eye in the glow mask), Gutterling has no legs (needs a slide in leg_rig.py), Crickneck walks belly up (own CFG).
+- A web search found no game character with these names (a search can miss small games).
+
+## Batch 4: REJECTED by zaiyh 2026-12-23 ("not a fan of these monsters at all", too goofy). Do not model these. Pictures kept for reference only
+Why low tiers: Common, Uncommon and Rare are 97% of the main belt, and we have no cat, duck, snail, bunny, axolotl or fox. Same recipe as STB's line-up (refs/stb_rarity_ladder_study.jpg):
+one well-loved animal + one object you can read in a second. Ours are always lab objects. Face style as in refs/new_monsters_14.jpg (one huge eye, one sleepy eye, crooked fangs).
+| Tier | Name | Look |
+|---|---|---|
+| Common | **Scrubkit** | scruffy grey kitten, its tail is a big test-tube brush, soap foam on its paws |
+| Common | **Pipeduck** | yellow rubber duck with a red pipette bulb on its head, a glass dropper tip for a beak tip, tiny fangs, green drip |
+| Uncommon | **Snailscope** | purple snail whose shell is a brass microscope, one eye stalk ends in a lens |
+| Uncommon | **Bunsenbun** | chubby cream bunny whose ears are two steel burner tubes with blue flame tips |
+| Rare | **Vialotl** | pink axolotl, its six gills are glowing glass vials, lab tag on the tail |
+| Rare | **Centrifox** | orange fox, its round fluffy tail is a centrifuge with six glowing test tubes in a ring |
+- Pictures: 2 each, 12 in all, about 2,300 ElevenLabs credits (380 per pair, priced 2026-12-23). Models after his pick: 35 Meshy credits each = 210 of the 270 left. Walks are free (leg_rig.py).
+- Pictures DONE (he said yes, 2,280 credits): refs/concepts/batch4_sheet_2026-12-23.jpg, full size as refs/concepts/<name>_concept_1/2.jpg. My picks: Scrubkit 2, Pipeduck 2, Snailscope 2 (clearest microscope), Bunsenbun 2 (pointed fangs), Vialotl 1 (flask on the tag), Centrifox 1 (all six tubes show).
+- Watch in the models: Scrubkit's whiskers and thin wire tail, Bunsenbun's flames (glow mask), heads turned from the body (untwist like Yetling). Snailscope has no legs: leg_rig.py needs a slide for it.
+- A web search found no game character with these names (a search can miss small games).

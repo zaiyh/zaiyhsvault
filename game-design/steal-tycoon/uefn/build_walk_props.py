@@ -7,7 +7,7 @@ EAL = X.EditorAssetLibrary
 sds = X.get_engine_subsystem(X.SubobjectDataSubsystem); L = X.SubobjectDataBlueprintFunctionLibrary
 NEW = ['Stitchy', 'Coatrat', 'Voltjaw', 'Fungo', 'Hexhound', 'Brainstalker', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Valerie']
 ALL = ['Bootcrab', 'Brainstalker', 'Coatrat', 'Fungo', 'Gloop', 'Gogtoad', 'Grinbat', 'Hexhound', 'Kraklaw', 'Lampgrub',
-       'Mothrax', 'Pogoblin', 'Stitchy', 'Voltjaw', 'Wraplet', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede', 'Valerie']
+       'Mothrax', 'Pogoblin', 'Stitchy', 'Voltjaw', 'Wraplet', 'Shockfin', 'Shardhulk', 'Plaguebeak', 'Rustreaper', 'Cryotitan', 'Chompvine', 'Vialwidow', 'Dreadlure', 'Scalpede', 'Valerie', 'Yetling']
 YAW = globals().get('YAW', {})
 ONLY = globals().get('ONLY')
 OUT = []
