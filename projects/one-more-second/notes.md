@@ -4,6 +4,7 @@
 
 - Done and approved: script (script-narration.txt, 279 words), voice take 2 (audio/one-more-second/narration.wav, 84.02 s, words.json here), shot plan (shots.md, 59 shots) and production-plan.md, emotion-plan.md. Gates: script_yes, voice_yes, plan_yes filled.
 - Not started: anything in Studio or Blender. zaiyh: "Before you build anything though, I'm gonna connect you to a new computer to do the work on." Wait for him to say it is connected.
+- Old Souls reference folder (out/ref, 1.2 GB) is in the PRIVATE repo zaiyh/zaiyhsvault-ref (2026-12-22): on a new PC run `git clone https://github.com/zaiyh/zaiyhsvault-ref out/ref` from the vault root. Never put it in the vault itself: the vault repo is public.
 - The new computer may not have the audio (audio/ is gitignored): copy audio/one-more-second/ over, or remake from ElevenLabs flow WrfvzjGBCTF1ovz8L9Fw with the steps under "Voice take 2" and "Two breaths".
 - First steps on the new PC: stage 0 checks (pull, venv, Studio MCP, nothing else recording), then the build order at the end of production-plan.md: button + car, street (V1 = s1-s3), wrist-grab test on grey, corridor + lockers, classroom, house, photos + screen pictures. Doom avatar: search the catalog inside Studio (a web search found nothing).
 - An Opus helper (high effort) wrote the two plans; zaiyh wants it kept for later help once the PC is free. A new chat has to start a fresh helper and point it at these files.
