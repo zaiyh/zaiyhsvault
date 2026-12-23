@@ -11,6 +11,21 @@ His words: "that running / walk animation looks pretty bad ... It's not supposed
 - **Run and walk approved** by zaiyh on the test clip (out/one-more-second/run and walk test.mp4, made by gait_test.ps1 with workspace attribute GaitStep = 1/30): "Great. It looks awesome." That is a yes to the gait only, not 1_yes.
 - **V1 APPROVED 2026-12-23** on take 2 (`renders/one-more-second/One More Second V1 take 2 - first scene.mp4`): "Yes, keep this grade". The street grade stays as it is in `studio/setgrade.json` (mapledusk LIFT 0.32, BP 0.17): mids lifted, blacks deep (look_check black 19.3 vs 18.0). He was told a brighter grade fails the black share and chose this one: do not brighten it. Next batch (MASTER-PROMPT 2b): every other scene, all checks, storyboard, reviewer, V2 draft.
 
+## Scene 3 (s12-s22, the lockers and the juice) first build (2026-12-23, afternoon, after v1_yes)
+
+**Files.** `studio/s3_body.lua` (frame 0 = video frame 467 = 15.57 s; 431 frames; cuts at 0 / 31 / 61 / 108 / 153 / 181 / 206 / 252 / 295 / 330 / 378), `studio/build_s3.py` -> `studio/S3Shots.lua` (it lifts the shared helpers out of `s2_body.lua`, from "local O =" down to the bell, so the two scenes share props and `world`), `studio/s3_test.ps1 "<frames>"`, `studio/s3_run.ps1 <name> [raw]`. New props in `workspace.ShotProps3` (the 114 key tag from OMS_Kit, a papier-mache pumpkin). `M.finish()` puts the lockers back to blue and the bench and juice home, so scene 2 still records right afterwards.
+
+**Scene 2 with the new run and faces:** raw pass 5 (`out/one-more-second/s2_raw`): overlap PASS, tech PASS, 0 pops, 0 frozen, motion 95% of Old Souls; the one FAIL is still median shot length 1.48 s, measured on those eight shots alone.
+
+**Where scene 3 differs from the plan or the set (tell zaiyh):**
+- The set's bench is against the east wall, 11.6 studs from locker 114. The shots move it to the middle of the corridor (x -1) so Eli can back into it (s17) and Owen fits in frames with him. The set builder still has it at the wall.
+- The set builds the juice cup on Eli's LEFT; the plan says RIGHT. The shots carry cup, pools and pencil across the sheet (mirrored).
+- MATCH-A (s12 / s17) is a diagonal from south of the bench: the locker wall fills the frame behind Eli. Owen is at the left edge only, the fountain boy and the shoe boy are out of frame (a portrait frame is 5.7 studs wide at Eli's distance).
+- s16: the lockers are already green from its first frame. A waist shot cannot hide every door behind his back, and a colour change in view would pop.
+- s20: Owen points his pencil at the lockers instead of tapping the door (the door is 4 studs from the bench); it is a full two-shot from the south, not a waist pair (they sit 2 studs apart but he is seated and Eli stands).
+- s21: NO mask behind the stairwell glass yet. The glass is 44 studs north; a medium on the key tag cannot hold both. To try: start wider and push in.
+- s14: Mr. Harlan is behind the lens (the shot looks back at Eli from the front of the room).
+- Faces: Eli has a new `worry_talk` (id in `assets/roblox/talkfaces/oms/ids.json`) for his line in s18. Owen wears the Eyes Down "Cute Freckle Face" (Nate's, same skin), so he uses Nate's worried_talk frames for "They've always been green."
 ## Scene 2 (s4-s11, the corridor) built ahead as stills (2026-12-23, late morning)
 
 NOT approved and NOT sent: zaiyh has not answered V1 (`v1_yes` empty). Built ahead on his words "Don't stop, continue, and get the full project done" so it is ready when he says yes to V1. If his V1 notes change the look or Eli, redo these.

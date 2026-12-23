@@ -81,6 +81,11 @@ def eli(emo):
         line(d, [(303, 521), (397, 521)], 4)
         for x in (327, 350, 373): line(d, [(x, 502), (x, 540)], 4)
         d.ellipse(S(604, 300, 626, 334), fill=(150, 205, 240)); d.polygon(S(604, 312, 615, 284, 626, 312), fill=(150, 205, 240))   # sweat
+    elif emo == "worry_talk":   # worry with the mouth open on a syllable (s18 "Did they paint these?")
+        for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 166, 112, 36, look=(0, 4), side=sd)
+        line(d, [(98, 262), (190, 244), (288, 216)], 15); line(d, [(412, 216), (510, 244), (602, 262)], 15)
+        d.ellipse(S(318, 500, 382, 556), fill=INK); d.ellipse(S(325, 507, 375, 549), fill=(96, 30, 34)); d.pieslice(S(332, 528, 368, 566), 180, 360, fill=(214, 110, 110))
+        d.ellipse(S(604, 300, 626, 334), fill=(150, 205, 240)); d.polygon(S(604, 312, 615, 284, 626, 312), fill=(150, 205, 240))
     elif emo == "worry":
         for cx, sd in ((L, 1), (R, -1)): eli_eye(d, cx, Y, 166, 112, 36, look=(0, 4), side=sd)
         line(d, [(98, 262), (190, 244), (288, 216)], 15); line(d, [(412, 216), (510, 244), (602, 262)], 15)   # inner ends up
@@ -125,11 +130,11 @@ def mia(emo):
 
 if __name__ == "__main__":
     made = []
-    for e in ("alarm", "awe", "strain", "worry", "grin", "smile"):
+    for e in ("alarm", "awe", "strain", "worry", "grin", "smile", "worry_talk"):
         im = eli(e); im.save(os.path.join(D, f"Eli_{e}.png")); made.append(im)
     for e in ("scared",):
         im = mia(e); im.save(os.path.join(D, f"Mia_{e}.png")); made.append(im)
     made.append(Image.open(os.path.join(D, "Eli_src.png")).convert("RGB")); made.append(Image.open(os.path.join(D, "Mia_src.png")).convert("RGB"))
-    T = 300; sh = Image.new("RGB", (T * 5, T * 2))
+    T = 300; sh = Image.new("RGB", (T * 5, T * 3))
     for i, im in enumerate(made): sh.paste(im.resize((T, T), Image.LANCZOS), ((i % 5) * T, (i // 5) * T))
     sh.save(os.path.join(D, "preview.jpg"), quality=85); print(len(made), "faces")
