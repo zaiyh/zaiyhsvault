@@ -661,7 +661,7 @@ local function gait(r, kind, t, o)
   r:SetAttribute("QA_Walk", true)
   return sw
 end
-for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186", Mia_scared = "rbxassetid://115543414597410", Mia_talk = "rbxassetid://115989777435951" } do FACES[k] = v end
+for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186", Mia_scared = "rbxassetid://115543414597410", Mia_talk = "rbxassetid://115989777435951", Screen_door = "rbxassetid://119292676646398", Screen_face = "rbxassetid://108251722045127", Screen_locker = "rbxassetid://100854268170996", Screen_lunge = "rbxassetid://86796783833554", Screen_page = "rbxassetid://76996924495901", Screen_three = "rbxassetid://98250455448368" } do FACES[k] = v end
 ---------------------------------------------------------------- the house scenes' shared helpers (scenes 5-8, s34-s59)
 -- build_house.py puts this below the shot-file head (OMSGateStills head, OSCam, Act, gait) and above each scene body.
 -- Set-local coordinates, origin 50000: +X east, +Z north. ENTRY x -10..10, z 0..16, front door in the south wall (x 0),
@@ -712,7 +712,7 @@ local PIECES = {}
 local function piece(n) local p = PIECES[n]; if p == nil then p = SET:FindFirstChild(n, true) or false; PIECES[n] = p end; return p or nil end
 
 ---------------------------------------------------------------- props (ShotPropsH). Bump H_V when they change.
-local H_V = 1
+local H_V = 5
 local BAG_S, DEV_S = 0.7, 0.65
 local function part(parent, name, size, color, mat, shape)
   local p = Instance.new("Part"); p.Name = name; if shape then p.Shape = shape end; p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
@@ -734,7 +734,54 @@ local function ensureH()
   for k = 1, 9 do   -- maple leaves the open door lets in
     local l = part(P, "Leaf" .. k, V(0.5, 0.03, 0.42), ({ Color3.fromRGB(214, 92, 40), Color3.fromRGB(232, 150, 44), Color3.fromRGB(196, 60, 44) })[k % 3 + 1], Enum.Material.Grass); l.CastShadow = false
   end
+  -- the device (scenes 7-8), its light, the white light on the boy in the window
+  local dev = workspace.OMS_Props.OMS_Button:Clone(); dev.Name = "Device"; dev:ScaleTo(DEV_S)
+  local pv = dev:GetPivot(); for _, c in dev:GetChildren() do if c:IsA("Model") then c:SetAttribute("Rel", pv:ToObjectSpace(c:GetPivot())) end end
+  for _, p in dev:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true; p.CanCollide = false; p.CanQuery = false end end
+  dev.Parent = P
+  local host = part(P, "FX", V(0.2, 0.2, 0.2), Color3.new(1, 1, 1)); host.Transparency = 1
+  local pl = Instance.new("PointLight"); pl.Name = "Pulse"; pl.Color = Color3.fromRGB(190, 220, 255); pl.Brightness = 0; pl.Range = 9; pl.Shadows = false; pl.Parent = host
+  local bb = Instance.new("BillboardGui"); bb.Name = "Ring"; bb.Enabled = false; bb.Parent = host
+  local sp = Instance.new("BillboardGui"); sp.Name = "Spikes"; sp.Enabled = false; sp.Parent = host
+  local gh = part(P, "Ghost", V(0.2, 0.2, 0.2), Color3.new(1, 1, 1)); gh.Transparency = 1
+  local gl = Instance.new("PointLight"); gl.Name = "Light"; gl.Color = Color3.fromRGB(236, 242, 255); gl.Brightness = 0; gl.Range = 9; gl.Shadows = false; gl.Parent = gh
+  -- the picture on the device: a small lit card that stands on its top edge (SurfaceGui on both faces)
+  local card = part(P, "Card", V(0.84, 0.6, 0.16), Color3.fromRGB(16, 20, 30)); card.CastShadow = false
+  for _, fc in { Enum.NormalId.Front, Enum.NormalId.Back } do
+    local sg = Instance.new("SurfaceGui"); sg.Name = fc.Name; sg.Face = fc; sg.LightInfluence = 0; sg.Brightness = 1.6; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 200; sg.Parent = card
+    local im = Instance.new("ImageLabel"); im.Name = "Pic"; im.Size = UDim2.fromScale(1, 1); im.BackgroundColor3 = Color3.fromRGB(12, 16, 26); im.BorderSizePixel = 0; im.ScaleType = Enum.ScaleType.Crop; im.Parent = sg
+    local no = Instance.new("ImageLabel"); no.Name = "Static"; no.Size = UDim2.fromScale(1, 1); no.BackgroundTransparency = 1; no.Image = "rbxasset://textures/particles/sparkles_main.dds"; no.ScaleType = Enum.ScaleType.Tile; no.TileSize = UDim2.fromOffset(40, 40); no.ImageColor3 = Color3.fromRGB(220, 232, 255); no.Visible = false; no.Parent = sg
+  end
+  for k = 1, 3 do   -- the three pictures the device throws on the man (s57)
+    local c = part(P, "Pic" .. k, V(0.62, 0.9, 0.02), Color3.new(0, 0, 0)); c.Transparency = 1; c.CastShadow = false
+    local sg = Instance.new("SurfaceGui"); sg.Name = "Gui"; sg.Face = Enum.NormalId.Front; sg.LightInfluence = 0; sg.Brightness = 1.3; sg.Parent = c
+    local im = Instance.new("ImageLabel"); im.Name = "Pic"; im.Size = UDim2.fromScale(1, 1); im.BackgroundTransparency = 1; im.ScaleType = Enum.ScaleType.Crop; im.Parent = sg
+  end
   P:SetAttribute("H_V", H_V)
+end
+-- the device in a fist: its up along the arm's front, its face back toward his eyes; sq = plunger, spin = rings (degrees), flip = turned over
+local function devIn(armPart, s, sq, spin, flip, tilt)
+  local dev = P.Device; used[dev] = true
+  local cf = armPart.CFrame * CFrame.new(0, -0.98 * s, -0.12) * CFrame.fromMatrix(Vector3.zero, V(-1, 0, 0), V(0, 0, -1), V(0, -1, 0)) * CFrame.new(0, -0.55 * DEV_S, 0)
+  if flip and flip ~= 0 then cf = cf * CFrame.new(0, 1.1 * DEV_S, 0) * CFrame.Angles(0, rad(180) * flip, 0) * CFrame.new(0, -1.1 * DEV_S, 0) end
+  if tilt and tilt ~= 0 then cf = cf * CFrame.new(0, 1.1 * DEV_S, 0) * CFrame.Angles(rad(tilt), 0, 0) * CFrame.new(0, -1.1 * DEV_S, 0) end
+  dev:PivotTo(cf)
+  for _, c in dev:GetChildren() do
+    local rel = c:GetAttribute("Rel")
+    if rel then
+      if c.Name == "button" then c:PivotTo(cf * rel * CFrame.new(0, 0, 0.1 * DEV_S * (sq or 0)))
+      elseif c.Name:find("ring") then c:PivotTo(cf * rel * CFrame.Angles(0, 0, rad(spin or 0) * (c.Name == "ring2" and -1 or 1)))
+      else c:PivotTo(cf * rel) end
+    end
+  end
+  return cf
+end
+-- the picture: pic = a key of FACES (Screen_...), static = snow instead of a picture
+local SCREEN_UP = 2.25   -- studs (before DEV_S) from the device's pivot to the card's centre, along the device's up
+local function screen(cf, pic, static)
+  local c = P.Card; used[c] = true
+  c.CFrame = cf * CFrame.new(0, SCREEN_UP * DEV_S, 0)
+  for _, sg in c:GetChildren() do if sg:IsA("SurfaceGui") then sg.Pic.Image = FACES[pic] or ""; sg.Static.Visible = static == true; sg.Static.Position = UDim2.fromOffset(-math.random(0, 30), -math.random(0, 30)) end end
 end
 -- her bag on her back; H() = the hand that holds the loop (the loop points at it)
 local function bagCF(m, sw)
@@ -935,7 +982,7 @@ shot(5, "s38 arm", function(t, u, d, T)
   local mo = momAt(T); local m, _, p = miaAt(T)
   local lift = ease((t - 0.23) / 0.24); local swing = ease((t - 0.53) / 0.22); local landed = ease((t - 0.78) / 0.1)
   -- Mia has turned round to him and stands at Mom's left hip, beaming at him, then looks up at Mom
-  local q = p + V(-0.95, 0, 0.75); local f = (MAT - q).Unit
+  local q = p + V(-1.85, 0, 0.55); local f = (MAT - q).Unit
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + f.X * 20, q.Z + f.Z * 20); clip(m, "breathing_idle", T)
   local up = ease((t - 1.2) / 0.2)
   pose(m, { HU = 4 + 22 * up, HT = -34 * up, BT = 6 * landed, RA = { 8, 4 }, LA = { 8, 4 } }); face(m, "Mia", ""); bag(m, 0)
@@ -957,7 +1004,7 @@ end)
 shot(6, "s39 name", function(t, u, d, T)
   entry(T)
   local mo, _, mp = momAt(T); local m, _, p = miaAt(T)
-  local q = p + V(-0.95, 0, 0.75); local f = (MAT - q).Unit
+  local q = p + V(-1.85, 0, 0.55); local f = (MAT - q).Unit
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + f.X * 20, q.Z + f.Z * 20); clip(m, "breathing_idle", T); pose(m, { HU = 20, HT = -30 }); face(m, "Mia", ""); bag(m, 0)
   local lean = ease(t / 0.3)
   pose(mo, { BF = -14 * lean, HU = 4, HT = 0, BT = 6, LA = { 52 + 4 * math.sin(T * 4), 22 }, RA = { 10, 6 } }); face(mo, "Mom", "happy")
@@ -979,7 +1026,7 @@ shot(7, "s40 hall", function(t, u, d, T)
   local mo, _, mp = momAt(T); local m, _, p = miaAt(T)
   local e, _, go = eliAt(T)
   local after_ = ease((t - 0.9) / 0.4)
-  local q = p + V(-0.95, 0, 0.75)
+  local q = p + V(-1.85, 0, 0.55)
   local mf = dirLerp((MAT - q).Unit, WE, 0.5 * after_)
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + mf.X * 20, q.Z + mf.Z * 20); clip(m, "breathing_idle", T); pose(m, { HU = 8, HT = 30 * ease((t - 0.5) / 0.3) }); face(m, "Mia", ""); bag(m, 0)
   local f0 = (MAT - MOM1).Unit; local f = dirLerp(f0, WE, 0.7 * after_)

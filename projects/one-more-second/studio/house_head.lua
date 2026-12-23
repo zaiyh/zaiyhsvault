@@ -48,7 +48,7 @@ local PIECES = {}
 local function piece(n) local p = PIECES[n]; if p == nil then p = SET:FindFirstChild(n, true) or false; PIECES[n] = p end; return p or nil end
 
 ---------------------------------------------------------------- props (ShotPropsH). Bump H_V when they change.
-local H_V = 3
+local H_V = 5
 local BAG_S, DEV_S = 0.7, 0.65
 local function part(parent, name, size, color, mat, shape)
   local p = Instance.new("Part"); p.Name = name; if shape then p.Shape = shape end; p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
@@ -82,7 +82,7 @@ local function ensureH()
   local gh = part(P, "Ghost", V(0.2, 0.2, 0.2), Color3.new(1, 1, 1)); gh.Transparency = 1
   local gl = Instance.new("PointLight"); gl.Name = "Light"; gl.Color = Color3.fromRGB(236, 242, 255); gl.Brightness = 0; gl.Range = 9; gl.Shadows = false; gl.Parent = gh
   -- the picture on the device: a small lit card that stands on its top edge (SurfaceGui on both faces)
-  local card = part(P, "Card", V(1.25, 0.9, 0.04), Color3.fromRGB(16, 20, 30)); card.CastShadow = false
+  local card = part(P, "Card", V(0.84, 0.6, 0.16), Color3.fromRGB(16, 20, 30)); card.CastShadow = false
   for _, fc in { Enum.NormalId.Front, Enum.NormalId.Back } do
     local sg = Instance.new("SurfaceGui"); sg.Name = fc.Name; sg.Face = fc; sg.LightInfluence = 0; sg.Brightness = 1.6; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 200; sg.Parent = card
     local im = Instance.new("ImageLabel"); im.Name = "Pic"; im.Size = UDim2.fromScale(1, 1); im.BackgroundColor3 = Color3.fromRGB(12, 16, 26); im.BorderSizePixel = 0; im.ScaleType = Enum.ScaleType.Crop; im.Parent = sg
@@ -113,7 +113,7 @@ local function devIn(armPart, s, sq, spin, flip, tilt)
   return cf
 end
 -- the picture: pic = a key of FACES (Screen_...), static = snow instead of a picture
-local SCREEN_UP = 1.75   -- studs (before DEV_S) from the device's pivot to the card's centre, along the device's up
+local SCREEN_UP = 2.25   -- studs (before DEV_S) from the device's pivot to the card's centre, along the device's up
 local function screen(cf, pic, static)
   local c = P.Card; used[c] = true
   c.CFrame = cf * CFrame.new(0, SCREEN_UP * DEV_S, 0)
