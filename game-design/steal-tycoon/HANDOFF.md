@@ -11,13 +11,49 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
-## 2026-12-23 early: Book titles, sharper signs, map choices (saved, 4,540 valid / 0 invalid, never played)
+## 2026-12-23, 7 AM: fixes found by reading the boss and friends code (saved, 4,606 valid / 0 invalid, never played)
+- Dropped monsters walked through shops, trees and the belt's rail (3,270 and 9,740 of 19,480 routes). New WayTo in monster_lab_game.verse: round the shops,
+  down a crosswalk, one leap over the belt. uefn/walk_path_check.py runs the same maths over the whole map (0 bad now); a shop, tree or tank that moves changes both.
+- A friend let in could carry your monster out through your locked door. RefreshDoor now uses Welcome, and RefreshDoors runs when a carry starts or ends.
+- Your traps caught friends you let in (the turret didn't). TrapLoop skips them now, unless they carry a monster.
+- FriendOf looks the player up in the party's member list (GetMemberMap) instead of comparing two party objects.
+
+## 2026-12-23 later: Spiral Man boss event, universe sky, friends (saved, 4,602 valid / 0 invalid, never played)
+- zaiyh: "let's do a spiral boss event", "the whole sky should look like a universe", spot "C" (climbs over the end wall, fights at the end of the belt),
+  "give him some new animations", "he's droppin mini universes", friends switch, +10% per friend. NO new-player guide (he said no).
+- Fight: verse/boss_fight.verse (new). Settings on the game device: BossSpot, BossSize 16, BossSeconds 180, BossSlaps 90 (slaps one player needs), BossPush 16.
+  12 s loop: warning 3.8 s, slam + shockwave 5.1 s (out to 24 m, jump over it), cloak spin 9.25 s; 3-5 mini universes each time, 12 s to grab, 15 s of income each.
+  Win: 2 min of income, more for more damage, top slapper x2, and a Secret (1 in 4 Extraordinary) on the belt. Lose: he leaps back, 30 s of income.
+- TEST schedule: he is the FIRST event (1 min in). With MeltdownTestAt -1 (real schedule) he takes his normal turn, 6th in the row.
+- Three moves on his own skeleton: blender/boss_anims.py (Enter, Fight, Fall). A prop plays ONE animation, so each move set is its own prop (PB_Boss_*).
+  Smoother mesh for the fight: blender/boss_mesh.py (90,000 triangles, only one of him), in his own folder Spiralord_Boss
+  with his own skeleton: UEFN drops the root bone "Armature" from Blender files, so on the walk skeleton the mesh fails validation ("incompatible Skeleton").
+  Always start from meshy/SHARP/spiralord: meshy/game has older UVs and scrambles his skin.
+- uefn/build_boss.py (PART assets / place / wire). Skin M_BossSkin needs used_with_skeletal_mesh = True or he turns grey. The statue behind the wall is now a prop
+  (PB_BossStatue) the game hides during the fight. After re-running place_map_design.py, run place and wire again.
+- If a placed statue or prop doesn't show in the editor though every flag says visible: rebuild it with PART place. That fixed it once; cause not found.
+- Universe sky: uefn/build_universe.py (dome ML2_Universe + ML2_EventSky6). Hidden in the editor on purpose.
+- Friends = people in your Fortnite party (GetLocalParty); Verse can't read the friends list or open the invite menu. LET FRIENDS IN (Settings, off at the start)
+  lets them through a locked door; FriendBonus 0.1 = +10% money each while they're here (there is no XP in the game). Not added to offline cash.
+
+## 2026-12-23 morning: read through all code not played yet (saved, 4,540 valid / 0 invalid, never played)
+- Read every Verse line changed since his last session (Dec 22 7:35 PM EST). Fixed:
+  - Bought monsters walked straight through the shops (61% of belt spots and labs, more for wide monsters). StartWalk now goes beside the belt
+    (WalkLane 560), then down the crosswalk. Check: uefn/walk_path_check.py (0 through a shop). A shop that moves must be changed there too.
+  - They waded through the belt's 63 cm rail: now one leap over it (WalkPath, first step).
+  - Lab floors are 30 cm above the door's origin, so feet were sunk inside labs: LabFloor in StartWalk.
+  - Belt rides: if the smooth animation fails its check, it's stopped before MoveTo takes over (Stop puts a prop back at its start).
+  - "TRAPPED! You dropped the monster" was replaced at once by "Dropped it!"; sound switches save right away.
+- (The limit noted here, dropped monsters cutting through shops, was fixed later the same day: WayTo.)
+
+## 2026-12-23 early: Book titles, sharper signs, map design built, paid spin removed (saved, 4,537 valid / 0 invalid, never played)
 - Book: 4 title pages (TabLook, LookSpecies, BookLists; code 2000000 + Species*100 + Title). MISSING shapes = the card's own picture tinted black. Run
   uefn/book_pages_check.py after adding monsters, mutations, traits or titles. HypeHUD's preview doesn't show image tints; UEFN does.
 - Big signs' text at 5 (the maximum): uefn/sign_sharpness.py. Monster tags stay at 3 for speed.
-- Map design is waiting for zaiyh's letters: refs/map_choices_2026-12-23.jpg. Mock-up spots (removed again, nothing placed): A = SK_SpiralordMeshy scale 22 at
-  (15300, -2300, 1000) yaw 90. B = SM_SpecTank scale 4.6 at x 13250, y +-1850 and +-3050, z 1152, yaw 90. C = SM_MutantTree scale 1 at x 2900 / 6100 / 9300,
-  y +-2350, z 1140. D = SM_LaneTile 5 x 3 under each of the six shops, z 1153 (the real one needs a proper square paving model).
+- Map design A-D BUILT after zaiyh's yes: uefn/place_map_design.py (17 actors ML2_Design_*, folder MonsterLab/Map/Design; idempotent). Giant Spiral Man behind the
+  end wall (idle animation at 0.15 speed, no shadow, always loaded), 4 tanks at the end wall, 6 trees, 6 paving pads (blender/shop_pad.py, top 5 cm above the grass).
+  Every gap between labs has the outside stairs on one side: trees stand 140 to the other side. TrapFloors has the paving height (1157) and picks the nearest floor.
+- V-Bucks wheel spin REMOVED (zaiyh: "we don't need a vbucks spin"): item, offer, save field, SPINS tab, icon. Free timed spins stay. Store tab 2 is unused on purpose.
 
 ## 2026-12-22 late: saving, offline cash, bug hunt, cleanup (saved, 4,558 valid / 0 invalid, never played)
 - Offline cash (OfflineEarnings, OfflineNote): OfflineShare 0.5 of normal income for up to OfflineMaxHours 12 (were 0.25 / 6), set in Verse AND on the device. It waits on the
@@ -42,7 +78,7 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
   (log "ML belt: smooth off" = it fell back to MoveTo); ML2_Preload (uefn/build_preload.py) loads all 47 switchable materials with the level; 186 flat pieces cast no shadow.
 - Event skies: more, paler fill light (sky_events_bright.py, build_wave_show.py).
 - Test schedule only: each event sends one titled monster (MeltdownTestAt >= 0). Setting MeltdownTestAt to -1 before publishing turns it off.
-- OPEN: the V-Bucks wheel spin breaks Epic's rules, see FEATURE-IDEAS-2026-12-22.md. Waiting for zaiyh.
+- The V-Bucks wheel spin is gone since 2026-12-23 (Epic forbids selling spins).
 
 ## State now (all untested in game: zaiyh's playtest 2 is next)
 See PLAYTEST-1-FIXES.md for the full checklist and what each item became.

@@ -32,7 +32,7 @@ The game is on the fast TEST schedule:
 - [ ] Daily streak: on your first join of the day, a "Day N login streak!" notice and cash on your collect pad. Joining again the same day gives nothing.
 
 - [ ] Daily quests: Settings/Stats page shows "Daily quests: Buy x/10  Steal x/2  Collect x/5"; finishing one pays cash, all 3 give x2 money.
-- [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend walking in empty-handed does NOT set it off; a friend carrying one of your monsters out gets slowed, popped up and drops it.
+- [ ] Traps (bought at the Item Shop, placed where you stand): anyone but you sets it off, gets slowed and popped up, and drops what they carry. A friend you let in only sets it off while carrying a monster.
 - [ ] Codes: kiosk in the hub past the Luck Lab. Turn the 4 dials to 1 0 0 0, press ENTER: +$25k, once only.
 
 ## Glass labs + textures (built 2026-12-21, later)
@@ -204,3 +204,37 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] Getting a monster with a title fills its card there. A full title page gives +10% money like the others.
 - [ ] Monsters page 2 (the > arrow): the black "MISSING" shapes now match the monster named on the card. Before, they showed the monsters of page 1.
 - [ ] Settings: "Book x/1116" counts everything (it could show more found than exist before).
+
+## Map design and store (new 2026-12-23, never played)
+- [ ] From the start of the belt: the giant Spiral Man stands behind the far wall and sways slowly. Visible from everywhere, also during events?
+- [ ] Four big green tanks along the far wall.
+- [ ] A tree in every gap between labs, and you can still get to the outside stairs without bumping into it.
+- [ ] Paving under all six shops: you walk onto it smoothly and every shop button still works from there.
+- [ ] A trap placed on the paving or a crosswalk lies on top, not half under it.
+- [ ] Lab Store: only LUCK, LABS, PASSES and WAVES. The Lucky Wheel still gives its free spin.
+- [ ] No extra lag at the far end of the map.
+
+## Walking home (new 2026-12-23, never played; picture: refs/walk_routes_2026-12-23.jpg)
+- [ ] A monster you buy leaps off the belt over the rail, walks beside the belt, then down the crosswalk to your lab. It never goes through a shop.
+- [ ] Inside the lab its feet are on the floor, not sunk into it.
+- [ ] Two players: hit a thief behind a shop, or on the other side of the belt. The monster walks round the shop, leaps over the belt and goes home.
+- [ ] The walk doesn't feel too slow (about 5-6 seconds longer on average than before; it earns nothing until it's home).
+- [ ] Two players: a thief who steps on a trap sees "TRAPPED! You dropped the monster".
+- [ ] Settings: turn music off, leave right away, come back (link code, not an editor session): it's still off.
+
+## Spiral Man boss (new 2026-12-23, never played; pictures: refs/boss_event_2026-12-23.jpg, moves: refs/boss_moves_2026-12-23.mp4)
+He is the first event on the test schedule, about 1 minute after the start.
+- [ ] The sky turns into a universe, and back to normal after the fight.
+- [ ] The statue behind the wall is gone while he leaps over the wall and lands at the end of the belt. Is the leap smooth?
+- [ ] The health bar at the top goes down when you slap his feet. 3 minutes: too easy, too hard?
+- [ ] "JUMP OVER THE SHOCKWAVE!": jumping in time saves you; standing still knocks you back.
+- [ ] Mini universes drop around him. Walking into one gives cash. Do they land where you can reach them?
+- [ ] Beating him: he falls, you get cash, and a Secret or better comes down the belt.
+- [ ] Not beating him in time: he leaps back over the wall and the statue is there again.
+- [ ] Can you see him from the start of the belt? (At the very far end he may be too far away to show.)
+- [ ] No bad lag during the fight.
+
+## Friends (new 2026-12-23, never played; needs a second player in your Fortnite party)
+- [ ] When a party friend joins: "+10% money while they're here", and your money per second goes up. It goes back when they leave.
+- [ ] Settings > LET FRIENDS IN on: the friend walks through your locked door. Off: the door stops them.
+- [ ] The lab locks while a friend is inside with your monster: the lasers stop them. Once they drop it they can walk out.

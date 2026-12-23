@@ -13,8 +13,6 @@ StoreTxt<public> := module:
     Luck10<public><localizes>:message = "+10 Luck"
     Luck100<public><localizes>:message = "+100 Luck"
     LuckInfo<public><localizes>:message = "Raises your Luck Level in Monster Lab, which makes rarer monsters more likely. Odds for every rarity are shown in the Lab Store before you get it. Only works in Monster Lab."
-    Spin<public><localizes>:message = "Lucky Wheel Spin"
-    SpinInfo<public><localizes>:message = "One spin of the Lucky Wheel in Monster Lab. Odds: x2 money 5 min 30%, cash bag 16%, x2 money 10 min 20%, +5 Luck 15%, free rebirth 2%, free fusion 6%, free mutation 6% (each of the 12 mutations equally likely), x2 money 30 min 5%."
     Rebirth<public><localizes>:message = "Premium Rebirth"
     RebirthInfo<public><localizes>:message = "Rebirth in Monster Lab right away without the Luck it asks for. Your Luck resets like a normal rebirth."
     Level<public><localizes>:message = "Monster Level +1"
@@ -68,15 +66,6 @@ luck_100<public> := class<concrete>(ml_item):
     var ShortDescription<override>:message = StoreTxt.Luck100
     var Description<override>:message = StoreTxt.LuckInfo
     var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Luck100
-    Consumable<override>:logic = true
-    MaxCount<override>:int = 1000
-    PaidRandomItem<override>:logic = true
-    ConsequentialToGameplay<override>:logic = true
-wheel_spin<public> := class<concrete>(ml_item):
-    var Name<override>:message = StoreTxt.Spin
-    var ShortDescription<override>:message = StoreTxt.Spin
-    var Description<override>:message = StoreTxt.SpinInfo
-    var Icon<override>:texture = StealTycoon.UI.Icons.T_Store_Spin
     Consumable<override>:logic = true
     MaxCount<override>:int = 1000
     PaidRandomItem<override>:logic = true
@@ -222,9 +211,6 @@ lab_store := class:
         else if (luck_100[Item]):
             Ok := Take(P, luck_100, N)
             if (Ok?) then Game.GiveLuck(P, N * 100, "Lab Store")
-        else if (wheel_spin[Item]):
-            Ok := Take(P, wheel_spin, N)
-            if (Ok?) then Game.AddPaidSpins(P, N)
         else if (premium_rebirth[Item]):
             Ok := Take(P, premium_rebirth, N)
             if (Ok?) then Game.AddPremiumRebirths(P, N)
@@ -247,7 +233,7 @@ lab_store := class:
     Take(P:player, Type:concrete_subtype(ml_item), N:int)<suspends>:logic =
         ConsumeEntitlement(P, Type, ?Count := N)
 
-    # The rows each tab shows (tab 0 Luck, 1 Labs, 2 Spins, 3 Passes, 4 Waves).
+    # The rows each tab shows (tab 0 Luck, 1 Labs, 3 Passes, 4 Waves; 2 sold wheel spins, which Epic forbids).
     Rows(Tab:int)<transacts>:[]store_row =
         if (Tab = 0) then array:
             store_row{Offer := MakeOffer(luck_1, StoreTxt.Luck1, StoreTxt.LuckInfo, StealTycoon.UI.Icons.T_Store_Luck1, 50.0), Icon := StealTycoon.UI.Icons.T_Store_Luck1, Title := "+1 LUCK", Info := "Luck level +1", VBucks := 50, Random := true}
@@ -258,8 +244,6 @@ lab_store := class:
             store_row{Offer := MakeOffer(spiral_lab, StoreTxt.Spiral, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabSpiral, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabSpiral, Title := "SPIRAL LAB", Info := "New look for your lab", VBucks := 800, Random := false}
             store_row{Offer := MakeOffer(blood_lab, StoreTxt.Blood, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabBlood, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabBlood, Title := "BLOOD MOON LAB", Info := "New look for your lab", VBucks := 800, Random := false}
             store_row{Offer := MakeOffer(dragon_lab, StoreTxt.Dragon, StoreTxt.LabInfo, StealTycoon.UI.Icons.T_Store_LabDragon, 800.0), Icon := StealTycoon.UI.Icons.T_Store_LabDragon, Title := "DRAGON FORGE LAB", Info := "New look for your lab", VBucks := 800, Random := false}
-        else if (Tab = 2) then array:
-            store_row{Offer := MakeOffer(wheel_spin, StoreTxt.Spin, StoreTxt.SpinInfo, StealTycoon.UI.Icons.T_Store_Spin, 100.0), Icon := StealTycoon.UI.Icons.T_Store_Spin, Title := "LUCKY WHEEL SPIN", Info := "One spin of the Lucky Wheel", VBucks := 100, Random := true}
         else if (Tab = 3) then array:
             store_row{Offer := MakeOffer(vip_pass, StoreTxt.Vip, StoreTxt.VipInfo, StealTycoon.UI.Icons.T_Store_Vip, 500.0), Icon := StealTycoon.UI.Icons.T_Store_Vip, Title := "VIP LAB PASS", Info := "+100% cash, VIP tag, +10 s lock", VBucks := 500, Random := false}
             store_row{Offer := MakeOffer(premium_rebirth, StoreTxt.Rebirth, StoreTxt.RebirthInfo, StealTycoon.UI.Icons.T_Store_Rebirth, 300.0), Icon := StealTycoon.UI.Icons.T_Store_Rebirth, Title := "REBIRTH NOW", Info := "Skip the Luck it asks for", VBucks := 300, Random := false}

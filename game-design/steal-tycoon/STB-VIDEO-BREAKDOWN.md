@@ -162,7 +162,7 @@ Times are my rough build estimates, including a test build and validation. "Have
 - Have: lock pad and lock button, lock sign.
 - Add: Rebirth, Friends and Settings stands, a name and income plate over each lab, and a Stats screen.
 - Time: ~2 h, plus the screens.
-- Limit: "Friends can enter your base" depends on Fortnite friend data, which Verse can't read. Instead: a toggle that lets any of your party or team in, or skip it.
+- Limit: "Friends can enter your base" depends on Fortnite friend data, which Verse can't read. (2026-12-23: the friends list still can't be read, but your party can, with GetLocalParty. Built.) Instead: a toggle that lets any of your party or team in, or skip it.
 
 **12. Invite friends button**
 - Fortnite has its own invite in the menu, and Verse can't open it. Use a sign or button that says "Invite friends: ESC → Party". Time: 10 min.

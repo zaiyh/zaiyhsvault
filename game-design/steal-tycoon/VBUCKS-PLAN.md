@@ -13,14 +13,14 @@ Nothing here is built yet. It waits for zaiyh's OK on the open questions at the 
 ## Where the store goes
 - **Lab Store stall in the middle of the hub**, at the spot where STB has its shop. That is next to our jar shop (ShopSt0, around x -2600, y 0). Same rule as everywhere else: one button opens one screen.
 - **Hotbar item "Lab Store"**: opens the same screen from anywhere.
-- The store has tabs on the left, like STB's Premium Shop: Luck, Labs, Spins, Passes, Waves.
+- The store has tabs on the left, like STB's Premium Shop: Luck, Labs, Passes, Waves.
 
 ## Offers (everything that sells for V-Bucks in your video, plus your Spiral Lab and spin price)
 | Where in the video | Our item | V-Bucks | Type | Random? |
 |---|---|---|---|---|
 | Luck Shop 4:52 | +1 / +5 / +10 / +100 Luck (cash price stays too) | 50 / 200 / 350 / 3,500 | one-use | **yes: odds shown** |
 | Bases menu 2:36 | **Spiral Lab** theme, more premium labs later | **800** each | permanent | no (cosmetic) |
-| Spin wheel 5:04 | Lucky Wheel spin (free spin every 15 min stays) | **100** | one-use | **yes: odds shown** |
+| Spin wheel 5:04 | REMOVED 2026-12-23: Epic forbids selling wheel spins. Free timed spins stay | - | - | - |
 | Rebirth 2:28 | Premium Rebirth: keep your luck | 300 | one-use | no |
 | Level-up 6:00 | Monster level +1 (button on the monster card) | 50 | one-use | no |
 | Premium Shop 3:38 | VIP Pass: +100% cash, VIP tag, +10 s lock | 500 | permanent | no |
