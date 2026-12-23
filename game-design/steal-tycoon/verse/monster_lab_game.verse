@@ -53,7 +53,6 @@ lab_save := class<final><persistable>:
     Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned
     SavedAt:float = 0.0     # Unix time of the last save (offline earnings)
     # V-Bucks credits bought but not used yet (the entitlement is consumed on purchase, so these must persist).
-    PaidSpins:int = 0
     PaidLevels:int = 0
     FuseUses:int = 0        # free fusions (Lucky Wheel or bought for 200 V-Bucks)
     Look:int = 0            # lab look in use: 0 plain, 1 Spiral, 2 Blood Moon, 3 Dragon Forge, 4 Toxic
@@ -131,13 +130,6 @@ NoProp()<transacts>:?creative_prop = false
 # zaiyh 2026-12-20: free Rebirth, Fusion and Mutation wedges replace the duplicate x2 wedges and +15 Luck. Sum = 100.
 WheelWeights:[]int = array{30, 16, 20, 15, 2, 6, 6, 5}
 WheelNames:[]string = array{"x2 money for 5 min!", "a CASH BAG!", "x2 money for 10 min!", "+5 LUCK!", "a FREE REBIRTH!", "a FREE FUSION!", "a FREE MUTATION!", "JACKPOT: x2 money for 30 min!"}
-WheelShort:[]string = array{"x2 money 5 min", "Cash bag", "x2 money 10 min", "+5 Luck", "Free Rebirth", "Free Fusion", "Free Mutation", "x2 money 30 min"}
-
-# Exact wheel odds for the store and spin screen, built from the weights so they can never drift.
-SpinOddsText():string =
-    var Out:string = ""
-    for (I -> W : WheelWeights, N := WheelShort[I]) do set Out += "{N}  {W}%\n"
-    Out + "(Free Mutation: each of the 12 mutations equally likely; your monster keeps the better one)"
 
 # Exact fusion odds (DoFuse), built from the same tables. FuseInfo in vbucks_store.verse says the same in fixed text.
 FusionOddsText():string =
@@ -542,7 +534,6 @@ monster_lab_game := class(creative_device):
     var Vip:[player]logic = map{}
     var OwnedThemes:[player][]int = map{}    # 1 Spiral, 2 Blood Moon, 3 Dragon Forge
     var LookOf:[player]int = map{}
-    var PaidSpins:[player]int = map{}
     var PaidLevels:[player]int = map{}
     var FuseUses:[player]int = map{}
     var WaveQueue:[]queued_wave = array{}    # bought waves waiting for the running one to end
@@ -910,7 +901,7 @@ monster_lab_game := class(creative_device):
             if (set SpinWait[P] = (if (Save.SpinLeft >= 0.0) then Save.SpinLeft else FirstSpin)) {}   # no free spin on every rejoin
             if (set FreeSpinsTaken[P] = Save.SpinsTaken) {}
             if (set Steals[P] = Save.Steals, set SpinPrize[P] = -1) {}
-            if (set PaidSpins[P] = Save.PaidSpins, set PaidLevels[P] = Save.PaidLevels, set FuseUses[P] = Save.FuseUses) {}
+            if (set PaidLevels[P] = Save.PaidLevels, set FuseUses[P] = Save.FuseUses) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
@@ -1345,9 +1336,7 @@ monster_lab_game := class(creative_device):
         Secs := Left - Mins * 60
         Pad := if (Secs < 10) then "0" else ""
         set W.SpinInfo = MakeMsg(if (Wait > 0.0) then "Free spin in {Mins}:{Pad}{Secs}" else "FREE SPIN READY!")
-        Paid := Bank(PaidSpins, P)
-        set W.SpinReady = if (Wait > 0.0 and Paid <= 0) then false else true
-        if (Wait > 0.0, Paid > 0) then set W.SpinInfo = MakeMsg("{Paid} bought spin(s) ready")
+        set W.SpinReady = if (Wait > 0.0) then false else true
         if (Msg <> "") then set W.SpinResult = MakeMsg(Msg)
 
     SpinLoop(P:player, W:WBP_LuckySpin)<suspends>:void =
@@ -1377,15 +1366,10 @@ monster_lab_game := class(creative_device):
 
     SpinPressed(P:player):string =
         Wait := if (X := SpinWait[P]) then X else 0.0
-        Paid := Bank(PaidSpins, P)
-        if (Wait > 0.0 and Paid <= 0):
+        if (Wait > 0.0):
             "Not ready yet - come back when the timer hits 0"
         else if (WheelBusy?):
             "The wheel is already spinning, wait a moment!"
-        else if (Wait > 0.0, set PaidSpins[P] = Paid - 1):
-            set WheelBusy = true
-            spawn{ SpinWheel(P, PickWedge()) }
-            "Spinning... ({Paid - 1} bought spins left)"
         else if (Taken := Bank(FreeSpinsTaken, P), set FreeSpinsTaken[P] = Taken + 1, set SpinWait[P] = (if (Taken = 0) then SecondSpin else SpinEvery)):
             set WheelBusy = true
             spawn{ SpinWheel(P, PickWedge()) }
@@ -2469,9 +2453,6 @@ monster_lab_game := class(creative_device):
         Have := if (H := OwnedThemes[P]) then H else array{}
         if (not Have.Find[T], set OwnedThemes[P] = Have + array{T}) then Notify(P, "New lab look unlocked!")
 
-    AddPaidSpins(P:player, N:int):void =
-        if (set PaidSpins[P] = Bank(PaidSpins, P) + N) then Notify(P, "+{N} Lucky Wheel spin(s): use them at the wheel")
-        SavePlayer(P)
     # 300 V-Bucks: rebirth right away without the Luck requirement (Luck still resets, like a normal rebirth).
     AddPremiumRebirths(P:player, N:int):void =
         for (I := 1..N) do Notify(P, RebirthNow(P, true))
@@ -3501,7 +3482,6 @@ monster_lab_game := class(creative_device):
         Rows := S.Rows(Tab)
         set W.TabLuckOn = logic{Tab = 0}
         set W.TabLabsOn = logic{Tab = 1}
-        set W.TabSpinOn = logic{Tab = 2}
         set W.TabPassOn = logic{Tab = 3}
         set W.TabWaveOn = logic{Tab = 4}
         Names := for (I := 0..3) do (if (R := Rows[I]) then R.Title else "")
@@ -3539,7 +3519,6 @@ monster_lab_game := class(creative_device):
         if (Tab = 1, LookOf[P] = I + 1) then "In use. Press to take it off"
         else if (Tab = 1, Have := OwnedThemes[P], Have.Find[I + 1]) then "Owned. Press to use it"
         else if (Tab = 3, I = 0, Vip[P]?) then "Owned"
-        else if (Tab = 2) then "{R.Info} (you have {Bank(PaidSpins, P)})"
         else R.Info
 
     # (title, exact odds) for the selected row; ("", "") when nothing random is selected.
@@ -3548,7 +3527,6 @@ monster_lab_game := class(creative_device):
         Adds := array{1, 5, 10, 100}
         Ev := CurEvent()
         if (Tab = 0, Add := Adds[Sel]) then ("BELT ODDS", "Now > with your +{Add} Luck\n(luckiest player here + event)\n{LuckOddsText(BeltLuck() + Ev.Luck, Max(BeltLuck(), Lk + Add) + Ev.Luck)}")
-        else if (Tab = 2, Sel = 0) then ("WHEEL ODDS", SpinOddsText())
         else if (Tab = 3, Sel = 3) then ("FUSION ODDS", FusionOddsText())
         else if (Tab = 4, M := WaveChoices[Sel]) then ("WAVE ODDS", "{MutName(M)} chance per belt monster, now > during the wave:\n{Pct(MutChance(M, BeltFeatured(), BeltMutBoost()))} -> {Pct(MutChance(M, array{M, Ev.Featured}, Max(Ev.MutBoost, 3.0)))}")
         else ("", "")
@@ -3577,9 +3555,6 @@ monster_lab_game := class(creative_device):
                 block:
                     W.TabLabsBtnClick.Await()
                     11
-                block:
-                    W.TabSpinBtnClick.Await()
-                    12
                 block:
                     W.TabPassBtnClick.Await()
                     13
@@ -3750,7 +3725,7 @@ monster_lab_game := class(creative_device):
             Lvs := for (Slot : Lab.Slots) do Slot.Level
             Fd := if (F := BookFound[P]) then F else array{}
             if (set Saves[P] = lab_save{Cash := C, Rebirths := R, Jars := Jars, Tier := Tr, Luck := Lk, Best := Bs, Boost := Bo, Levels := Lvs, Found := Fd, SavedAt := GetSecondsSinceEpoch(),
-                PaidSpins := Bank(PaidSpins, P), PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P),
+                PaidLevels := Bank(PaidLevels, P), FuseUses := Bank(FuseUses, P), Look := Bank(LookOf, P),
                 Pending := Lab.Pending, SpinLeft := (if (W := SpinWait[P]) then W else 0.0), SpinsTaken := Bank(FreeSpinsTaken, P),
                 LoginDay := Bank(LoginDays, P), Streak := Bank(Streaks, P),
                 QuestDay := Bank(QuestDay, P), QuestProg := (if (Q := QuestProg[P]) then Q else array{}), Traps := Bank(TrapStock, P) + TrapsOut(P),

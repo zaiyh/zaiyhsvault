@@ -5,7 +5,7 @@ tags: [game-design, tycoon, ideas]
 # What to add next (zaiyh picks; nothing here is built)
 From his STB video, STB-STUDY-AND-PLAN.md and web searches on 2026-12-22. Two searches found no official December patch notes for the Fortnite version.
 
-## Fix before publishing: the paid wheel spin
+## DONE 2026-12-23 (removed, zaiyh's yes): the paid wheel spin
 Our V-Bucks store sells a Lucky Wheel spin (100 V-Bucks, `wheel_spin` in vbucks_store.verse). Epic's guidelines forbid selling any spin, and forbid
 paid luck that improves a wheel's odds: https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite
 A search summary dates it to rule 4.4.15, 2026-01-20 (Epic's rules page needs a login, so number and date are not confirmed). Our wheel odds are fixed, so

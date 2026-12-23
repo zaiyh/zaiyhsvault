@@ -38,13 +38,16 @@ placed_trap := class<unique>:
     Owner:player
     At:vector3
 
-# Every floor on the map a trap can lie on: the grass, a lab's ground floor, a lab's upper floor (cm, traced in the level).
-TrapFloors:[]float = array{1152.0, 1182.0, 1582.0}
+# Every floor on the map a trap can lie on: the grass, the shop paving and crosswalks, a lab's ground floor, a lab's upper floor (cm).
+TrapFloors:[]float = array{1152.0, 1157.0, 1182.0, 1582.0}
 
 # Height for a trap under a player standing at height Z (the middle of the body, about 94 cm up): the nearest known floor, or
 # just the player's feet when they stand on something else (stairs, the belt).
 TrapHeight(Z:float)<transacts>:float =
     Feet := Z - 94.0
     var Best:float = Feet
-    for (F : TrapFloors, Abs(F - Feet) < 16.0) do set Best = F
+    var Gap:float = 16.0
+    for (F : TrapFloors, Abs(F - Feet) < Gap):
+        set Best = F
+        set Gap = Abs(F - Feet)
     Best

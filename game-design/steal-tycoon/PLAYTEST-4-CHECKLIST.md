@@ -204,3 +204,12 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] Getting a monster with a title fills its card there. A full title page gives +10% money like the others.
 - [ ] Monsters page 2 (the > arrow): the black "MISSING" shapes now match the monster named on the card. Before, they showed the monsters of page 1.
 - [ ] Settings: "Book x/1116" counts everything (it could show more found than exist before).
+
+## Map design and store (new 2026-12-23, never played)
+- [ ] From the start of the belt: the giant Spiral Man stands behind the far wall and sways slowly. Visible from everywhere, also during events?
+- [ ] Four big green tanks along the far wall.
+- [ ] A tree in every gap between labs, and you can still get to the outside stairs without bumping into it.
+- [ ] Paving under all six shops: you walk onto it smoothly and every shop button still works from there.
+- [ ] A trap placed on the paving or a crosswalk lies on top, not half under it.
+- [ ] Lab Store: only LUCK, LABS, PASSES and WAVES. The Lucky Wheel still gives its free spin.
+- [ ] No extra lag at the far end of the map.
