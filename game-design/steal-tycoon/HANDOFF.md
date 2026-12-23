@@ -11,6 +11,20 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-22 late: saving, offline cash, bug hunt, cleanup (saved, 4,558 valid / 0 invalid, never played)
+- Offline cash (OfflineEarnings, OfflineNote): OfflineShare 0.5 of normal income for up to OfflineMaxHours 12 (were 0.25 / 6), set in Verse AND on the device. It waits on the
+  collect pad, the pad line says "(offline cash $X)" until collected, a 6 s welcome-back notice, VIP doubles it (SetVip). Copied from Steal a Brainrot on Roblox (frames: green
+  pads with "(Offline Cash: $X)"). Its 50% comes from guide sites only, and nothing showed how the Fortnite version does it.
+- Saving: every field was already saved on each purchase, steal, collect and level-up plus every 10 s. New: MusicOff / SfxOff; LoadPlayer waits up to 2 s for a late save so a blank
+  one can't overwrite it; Joined stops one player getting two labs. Test sessions started from UEFN lose saves when the session is closed; a link-code playtest keeps them.
+- Screens: every Open* checks NoScreen[P]; every screen race has UntilGone(P). Notify folds lines over 46 letters, ?Secs sets how long it shows.
+- Slap = the stronger of the hand and the rebirth tier (TierPush / TierStun). Fusion odds text: FusionOddsText() + the fixed copy in FuseInfo; change both when the odds change.
+- Removed as dead: weapon-tier shop code and its HUD popup, per_player_test.verse, 29 parked actors (4 weapon granters, old sign boards, old hub shop parts), 99 unused assets
+  (2K machine textures, old Grinbat, old lab, old rings), 7 old build scripts. Full copy from before: out/monsterlab-backup-2026-12-22 (not in git; delete after a good playtest).
+- Size: last upload 253.4 of 400 MB (measured, size_report.py). Next estimate 285-300 MB: the 4K machines, hands and galaxy are new. Unused files never shipped, so the cleanup
+  frees 327 MB of disk, not download.
+- Wave bolts wait at z -6000 now: they are 60 m tall and stuck out of the belt in editor pictures.
+
 ## 2026-12-22 night: rain, titles, lag, lighting (saved, 0 invalid, never played)
 - Rain: blender/rain.py -> uefn/build_rain.py (assets | place | devices | wire). One mesh; the material keeps the drops around each player's camera and dry in labs. wave_show.verse RainMat/RainNoise pick by look.
 - Titles: jar_roll.verse Titles (from Secret up: 40% get one; income x1.5/2/3/5, cost x1.4/1.8/2.5/4). uefn/build_titles.py = 30 signs ML2_Title*. Save code = Title*1000000000 + the old code.
@@ -138,7 +152,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 1. Jars gone. PB_Jar now shows SM_Aura (blender/aura_mesh.py + uefn/build_aura.py): a rarity-coloured glow pad with streaks fading up (Fortnite loot style), MI_Aura_<Rarity>. A creative prop takes its mesh from the class default `static_mesh` (CDO), not from the component template. Every PB_Mon_* prop also had a hidden jar Cylinder, now cleared.
 2. Floating tags: 64 shelf + 10 belt billboards (uefn/place_tags.py, ShelfTags/BeltTags): name + income, plus COST on the belt. They follow walks and carries. Billboard text can't be seen in editor renders; check it in game.
 3. Base HUD hidden per player (HideBaseHud): health, shields, minimap, XP, and more. Sprint bar and interaction prompts are kept.
-4. Weapon upgrade station at every lab beside its spawn (uefn/place_upgrades.py): the sign shows the next tier and its price.
+4. (removed, never re-add) Weapon upgrade station at every lab beside its spawn: the sign shows the next tier and its price.
 5. Kneecapper: Class Designer slot 1, sprint 1.2x (ML2_ClassDesigner/ML2_ClassSelector, SlowSprint), plus HitCooldown 0.8 s per victim. UEFN can't change the charge boost or swing speed.
 6. Grass: M_GrassGround (uefn/make_grass_tex.py + build_grass.py) on all 16 BuilderGridPlanes, (the grass tufts were removed: they failed validation).
 7. Music: Radio device ML2_Music, "SPOOKY GOOD TUTORIAL LOOP", volume 0.35, heard everywhere.
@@ -195,7 +209,7 @@ zaiyh asked for events that work like STB's (our own names/monsters/look) + the 
 ## Playtest 3 fixes (2026-12-19, commits 990c00a, 399c888)
 - Music (ML2_AudioMusic, Music_Lab, loops), a cry per monster (ML2_AudioCry*, MonsterCries), rare-spawn alert (RareAlert) + notice to all. build_audio.py.
 - Tags in rarity colour: pooled billboards ML2_TagC* (build_colortags.py); Secret + empty pool -> white ML2_Tag*.
-- Upgrade station inside each lab, front corner (build_upgradestation.py); hub BuyTier buttons hidden.
+- (removed, never re-add) Upgrade station inside each lab, front corner; hub BuyTier buttons hidden.
 - Lock: plate + new press-E ML2_LockBtn* (LockButtons); Verse prints "ML lock: ..." to the client log - check FortniteGame.log after his test.
 - Open: walking monsters "lose colours" + some "lying down" on belt - not visible in editor; waiting on which monsters/screenshot.
 - Melee weapons: deferred by zaiyh. Melee Designer is Creative 1.0 only (not placeable in UEFN); custom weapons = guns only.

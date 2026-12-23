@@ -6,7 +6,7 @@ The game is on the fast TEST schedule:
 - 1st event at 1 min, each event lasts 3 min, then 1 min gap.
 - Meteor/lightning strike every 15 s during events.
 - Lab Meltdown at 21 min, for 3 min.
-- Star monster every 75 s.
+- Star monster every 10 s.
 
 ## Layout (playtest 3 asks)
 - [ ] Labs sit back against the side walls; lab name/lock sign is on the roof, readable from the belt.
@@ -18,7 +18,7 @@ The game is on the fast TEST schedule:
 - [ ] Lab stand buttons and plinth (shelf) buttons are on the models, not on the floor.
 
 ## Star lane
-- [ ] About every 75 s a star monster comes out of the star gate (behind the dispenser, right side).
+- [ ] About every 10 s a star monster comes out of the star gate (behind the dispenser, right side).
 - [ ] It walks the yellow star carpet, turns, and joins the main belt facing the way it walks.
 - [ ] Its Buy prompt rides on the monster.
 - [ ] The star carpet scrolls the same way the monster walks (if it scrolls backwards, tell me).
@@ -186,3 +186,15 @@ With a second player:
 - [ ] Name signs turn to face you, on the belt and in the labs.
 - [ ] The belt ride looks smooth. If it stutters or a monster jumps, tell me.
 - [ ] Less lag than last time, most of all when an event starts?
+
+## Saving, offline cash, bug fixes (new 2026-12-22 late, never played)
+Important: a session started from UEFN forgets your save when you close the session. That's Epic's test mode, not our game. Inside one session, ending the game and starting it again should keep it.
+- [ ] Buy a few monsters, end the game (keep the session open), wait 2-3 minutes, start the game again. Your cash, monsters, levels, hand, traps and book should be back.
+- [ ] On that rejoin: "WELCOME BACK! Away 3m: +$X offline cash on your pad", and the blue PAD line says "(offline cash $X)" until you step on the pad.
+- [ ] Turn music off in Settings, rejoin: it stays off.
+- [ ] Rebirth: once your slap tier beats your hand, slaps hit harder. The rebirth screen only promises STRONGER SLAP when that's true.
+- [ ] Fusion machine: the odds box on the left now lists mutations and titles too. Readable?
+- [ ] Lab Store > Luck: the odds list is readable and fits its box.
+- [ ] Open any screen, then use the hotbar or another button: no second screen opens on top.
+- [ ] Long messages (daily streak, "Bought X! Sold Y") break into two lines instead of running off.
+- [ ] Nothing is missing from the map.

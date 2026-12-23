@@ -113,3 +113,11 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **27.** Props already placed in the level don't count toward the 100-per-device spawn limit, so effects wait under the map instead of being spawned.
 
 **28.** A material copied from one monster brings that monster's picture with it. After making versions, check that each one uses its own.
+
+**29.** When a feature replaces another (hands replaced weapon tiers), follow every promise the old one kept: the rebirth's STRONGER SLAP did nothing for a day.
+
+**30.** Unused files don't ship in the upload. Deleting them frees disk only; read size_report.py before promising a smaller download.
+
+**31.** Prove unused = no path from the level or the Verse code to it (asset registry), then check again in the live level. The registry keeps listing deleted actors until a restart; trust the files on disk.
+
+**32.** Before parking a prop under the map, measure how tall it is.

@@ -93,7 +93,7 @@ if PART == 'place':   # they wait 26 m under the middle of the map; the game hid
     k = 0
     for asset, l, n, s in POOL:
         for i in range(n):
-            r = J(await call_tool('EditorToolset.LevelToolset.AddToSceneFromAsset', assetPath=f'{R}/Props/{asset}.{asset}', name=f'ML2_{l}{i}', xform={'translation': {'x': 3000 + 500 * k, 'y': 0, 'z': -1450}, 'rotation': {'pitch': 0, 'yaw': 0, 'roll': 0}, 'scale3D': {'x': s, 'y': s, 'z': s}})); k += 1
+            r = J(await call_tool('EditorToolset.LevelToolset.AddToSceneFromAsset', assetPath=f'{R}/Props/{asset}.{asset}', name=f'ML2_{l}{i}', xform={'translation': {'x': 3000 + 500 * k, 'y': 0, 'z': -6000 if l == 'ShowBolt' else -1450}, 'rotation': {'pitch': 0, 'yaw': 0, 'roll': 0}, 'scale3D': {'x': s, 'y': s, 'z': s}})); k += 1
     got = {a.get_actor_label(): (type(a).__name__, [round(v) for v in a.get_actor_location().to_tuple()]) for a in S.get_all_level_actors() if any(a.get_actor_label().startswith('ML2_' + l) for _, l, _, _ in POOL)}; P(len(got), got)
 if PART == 'wire':
     A = {a.get_actor_label(): a for a in S.get_all_level_actors()}; OBJ = 'EditorToolset.ObjectToolset.'; ref = lambda n: {'refPath': A[n].get_path_name()}
