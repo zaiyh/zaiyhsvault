@@ -17,3 +17,6 @@ Reuse this exact look in every later video he is in. Change nothing without zaiy
 
 Rejected for him: hairs 15598031013 and 14574281050 and face 11118618773 hid his eyes.
 Character: 12, the narrator; bored and quiet, notices what grown-ups won't look at.
+
+## Outfits approved per video
+- One More Second (zaiyh, 2026-12-22: "Yes, uniform approved"): school uniform, navy blazer 10284374355 with red tie, grey trousers 108940879370917, torso body colour white (the blazer sheet stops above the waist). Hair, face, backpack, sneakers unchanged. Built by `projects/one-more-second/studio/cast.luau`.

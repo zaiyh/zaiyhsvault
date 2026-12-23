@@ -1,0 +1,301 @@
+{
+ "meshes": {
+  "body__carteal": [
+   "SmoothPlastic",
+   [
+    24,
+    82,
+    90
+   ],
+   "body"
+  ],
+  "body__trim": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    46
+   ],
+   "body"
+  ],
+  "body__carglass": [
+   "Glass",
+   [
+    150,
+    180,
+    190
+   ],
+   "body"
+  ],
+  "body__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "body"
+  ],
+  "body__black": [
+   "SmoothPlastic",
+   [
+    18,
+    18,
+    22
+   ],
+   "body"
+  ],
+  "body__seat": [
+   "Fabric",
+   [
+    150,
+    112,
+    78
+   ],
+   "body"
+  ],
+  "body__lamp": [
+   "Neon",
+   [
+    255,
+    244,
+    214
+   ],
+   "body"
+  ],
+  "body__amber": [
+   "SmoothPlastic",
+   [
+    236,
+    150,
+    40
+   ],
+   "body"
+  ],
+  "body__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "body"
+  ],
+  "body__plate": [
+   "SmoothPlastic",
+   [
+    232,
+    228,
+    214
+   ],
+   "body"
+  ],
+  "brake__taillight": [
+   "SmoothPlastic",
+   [
+    170,
+    26,
+    30
+   ],
+   "brake"
+  ],
+  "wheel_fl__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheel_fl"
+  ],
+  "wheel_fl__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheel_fl"
+  ],
+  "wheel_fl__black": [
+   "SmoothPlastic",
+   [
+    18,
+    18,
+    22
+   ],
+   "wheel_fl"
+  ],
+  "wheel_fl__trim": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    46
+   ],
+   "wheel_fl"
+  ],
+  "wheel_fr__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheel_fr"
+  ],
+  "wheel_fr__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheel_fr"
+  ],
+  "wheel_fr__black": [
+   "SmoothPlastic",
+   [
+    18,
+    18,
+    22
+   ],
+   "wheel_fr"
+  ],
+  "wheel_fr__trim": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    46
+   ],
+   "wheel_fr"
+  ],
+  "wheel_rl__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheel_rl"
+  ],
+  "wheel_rl__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheel_rl"
+  ],
+  "wheel_rl__black": [
+   "SmoothPlastic",
+   [
+    18,
+    18,
+    22
+   ],
+   "wheel_rl"
+  ],
+  "wheel_rl__trim": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    46
+   ],
+   "wheel_rl"
+  ],
+  "wheel_rr__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheel_rr"
+  ],
+  "wheel_rr__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheel_rr"
+  ],
+  "wheel_rr__black": [
+   "SmoothPlastic",
+   [
+    18,
+    18,
+    22
+   ],
+   "wheel_rr"
+  ],
+  "wheel_rr__trim": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    46
+   ],
+   "wheel_rr"
+  ]
+ },
+ "pivots": {
+  "wheel_fl": {
+   "at": [
+    -2.7799999713897705,
+    -4.550000190734863,
+    1.0800000429153442
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 1.08
+  },
+  "wheel_fr": {
+   "at": [
+    2.7799999713897705,
+    -4.550000190734863,
+    1.0800000429153442
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 1.08
+  },
+  "wheel_rl": {
+   "at": [
+    -2.7799999713897705,
+    4.349999904632568,
+    1.0800000429153442
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 1.08
+  },
+  "wheel_rr": {
+   "at": [
+    2.7799999713897705,
+    4.349999904632568,
+    1.0800000429153442
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 1.08
+  }
+ }
+}

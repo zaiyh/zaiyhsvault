@@ -118,6 +118,9 @@ MAT_DEFS = {
     "gunmetal": _flat((0.09, 0.1, 0.11), (0.13, 0.14, 0.16), 4),
     "lightline": _flat((0.6, 0.85, 1.0), (0.7, 0.9, 1.0), 3),
 }
+# One More Second (2026-12-22): flat painted colours for rigged props (the device, the car). Previews use ROBLOX below.
+for _n in ("ringsteel", "chrome", "black", "rubber", "carteal", "lamp", "taillight", "amber", "seat", "screenglass", "plate", "carglass", "trim"):
+    MAT_DEFS[_n] = _flat((0.3, 0.3, 0.3), (0.35, 0.35, 0.35), 4)
 
 
 class Kit:
@@ -251,7 +254,55 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "spacecloth": ("Neon", (14, 16, 40)),
     "leaf2": ("Grass", (58, 104, 40)), "pine": ("Grass", (40, 82, 50)),
     "gunmetal": ("Metal", (92, 96, 106)), "lightline": ("Neon", (170, 225, 255)),
+    "ringsteel": ("Metal", (186, 190, 200)), "chrome": ("Metal", (205, 208, 214)), "black": ("SmoothPlastic", (18, 18, 22)),
+    "rubber": ("Plastic", (30, 30, 33)), "carteal": ("SmoothPlastic", (24, 82, 90)), "lamp": ("Neon", (255, 244, 214)),
+    "taillight": ("SmoothPlastic", (170, 26, 30)), "amber": ("SmoothPlastic", (236, 150, 40)), "seat": ("Fabric", (150, 112, 78)),
+    "screenglass": ("Glass", (16, 22, 30)), "plate": ("SmoothPlastic", (232, 228, 214)), "carglass": ("Glass", (150, 180, 190)),
+    "trim": ("SmoothPlastic", (40, 42, 46)),
 }
+
+
+def export_parts(k, name, out, uv_studs=4.0):
+    """Rigged props (One More Second, 2026-12-22): one mesh per MOVING PART and material, so Studio can hinge them.
+    A prop module tags pieces with piece["part"] = "ring1" (untagged pieces are part "body") and may set
+    k.pivots = {"ring1": {"at": (x, y, z), "axis": (x, y, z)}}. Writes <name>_parts.glb (meshes named part__material),
+    <name>_parts.json ({"meshes": {mesh: [RobloxMaterial, [r, g, b], part]}, "pivots": {...}}) and preview_parts.png."""
+    import json
+    out.mkdir(parents=True, exist_ok=True); sc = k.sc
+    groups = {}
+    for p in k.pieces:
+        groups.setdefault((p.get("part", "body"), p.data.materials[0].name.split(".")[0]), []).append(p)
+    parts, meta, tris = [], {}, 0
+    for (part, mat), obs in groups.items():
+        for o in bpy.context.view_layer.objects: o.select_set(o in obs)
+        bpy.context.view_layer.objects.active = obs[0]
+        if len(obs) > 1: bpy.ops.object.join()
+        ob = bpy.context.active_object; ob.name = ob.data.name = f"{part}__{mat}"
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.cube_project(cube_size=uv_studs, scale_to_bounds=False, correct_aspect=False)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        ob.data.calc_loop_triangles(); n = len(ob.data.loop_triangles); tris += n
+        assert n <= 20000, (name, part, mat, n)
+        rm, rgb = ROBLOX[mat]
+        m = bpy.data.materials.new(ob.name + "_flat"); m.use_nodes = True
+        bs = m.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Base Color"].default_value = (*[((c / 255) ** 2.2) for c in rgb], 1)
+        bs.inputs["Roughness"].default_value = 0.3 if rm == "Metal" else 0.55
+        bs.inputs["Metallic"].default_value = 0.8 if rm == "Metal" else 0.0
+        if rm == "Neon": bs.inputs["Emission Color"].default_value = (*[((c / 255) ** 2.2) for c in rgb], 1); bs.inputs["Emission Strength"].default_value = 2.0
+        if mat == "carglass": bs.inputs["Alpha"].default_value = 0.35
+        ob.data.materials.clear(); ob.data.materials.append(m)
+        parts.append(ob); meta[ob.name] = [rm, list(rgb), part]
+    for o in bpy.context.view_layer.objects: o.select_set(o in parts)
+    bpy.ops.export_scene.gltf(filepath=str(out / f"{name}_parts.glb"), export_format="GLB", use_selection=True, export_materials="NONE")
+    (out / f"{name}_parts.json").write_text(json.dumps({"meshes": meta, "pivots": getattr(k, "pivots", {})}, indent=1))
+    views = getattr(k, "views", [(0.75, -1.0, 0.62)])
+    for i, v in enumerate(views):
+        _preview(sc, parts, out / ("preview_parts.png" if i == 0 else f"preview_parts_{i}.png"), view=v, res=getattr(k, "preview_res", 400), first=(i == 0))
+    lo = Vector([min((o.matrix_world @ Vector(c))[i] for o in parts for c in o.bound_box) for i in range(3)])
+    hi = Vector([max((o.matrix_world @ Vector(c))[i] for o in parts for c in o.bound_box) for i in range(3)])
+    return tris, [round(v, 2) for v in (hi - lo)]
 
 def export_roblox(k, name, out, uv_studs=4.0):
     import json
@@ -284,22 +335,24 @@ def export_roblox(k, name, out, uv_studs=4.0):
     return tris, [round(v, 2) for v in (hi - lo)]
 
 
-def _preview(sc, obs, path):
+def _preview(sc, obs, path, view=(0.75, -1.0, 0.62), res=400, first=True):
     bb = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
     lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
     ctr, size = (lo + hi) / 2, max((hi - lo).length, 1.0)
-    bpy.ops.mesh.primitive_plane_add(size=200)
-    gm = bpy.data.materials.new("g"); gm.use_nodes = True
-    gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.2, 0.17, 0.14, 1)
-    bpy.context.active_object.data.materials.append(gm)
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
-    cam.location = ctr + Vector((0.75, -1.0, 0.62)) * size * 1.25; cam.data.lens = 50
+    if first:                                                  # ground, camera, sun and world are made once per scene
+        bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, min(lo.z, 0.0)))
+        gm = bpy.data.materials.new("g"); gm.use_nodes = True
+        gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.2, 0.17, 0.14, 1)
+        bpy.context.active_object.data.materials.append(gm)
+        cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
+        sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun)
+        sun.data.energy = 3.5; sun.data.color = (1, 0.9, 0.78); sun.rotation_euler = (math.radians(50), 0, math.radians(35))
+        if not sc.world: sc.world = bpy.data.worlds.new("w")
+        sc.world.use_nodes = True; sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.35, 0.33, 0.32, 1)
+    cam = sc.camera
+    cam.location = ctr + Vector(view) * size * 1.25; cam.data.lens = 50
     cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
-    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun)
-    sun.data.energy = 3.5; sun.data.color = (1, 0.9, 0.78); sun.rotation_euler = (math.radians(50), 0, math.radians(35))
-    if not sc.world: sc.world = bpy.data.worlds.new("w")
-    sc.world.use_nodes = True; sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.35, 0.33, 0.32, 1)
-    sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = 400
+    sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = res
     sc.render.filepath = str(path); bpy.ops.render.render(write_still=True)
 
 

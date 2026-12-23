@@ -1,5 +1,63 @@
 # One More Second
 
+## Build state (2026-12-22, night) - read this first when resuming
+
+Everything below is BUILT in the Studio place (3newwwww) but nothing has passed a gate: no tune_check, look_check, overlap_check or Old Souls side-by-side has run (references not cloned: needs zaiyh's GitHub sign-in), and zaiyh has seen none of it.
+
+| what | where in Studio | script | stills (`out/oms_stills/`) |
+|---|---|---|---|
+| Street, Maple Row (3,807 parts) | `SetMapleRow`, origin 48000,0,0 | `library/sets/maple_row/build.luau` | street_s1, street_s23b, street_east |
+| School corridor + lockers (1,280) | `SetSchoolOMS`, origin 49000,0,0 | `library/sets/school_oms/corridor.luau` | corr_s4b, corr_114b, corr_nook, corr_north |
+| Room 12 (824) | `SetSchoolOMS.Room12` (run after the corridor) | `library/sets/school_oms/classroom.luau` | room_s14, room_wide, room_back |
+| House: entry + kitchen, photo hall, storage room (1,078) | `SetHouseOMS`, origin 50000,0,0 | `library/sets/house_oms/build.luau` | entry_s34b, entry_kitchen, hall_s41, store_s46b, store_door |
+| Hall photos TWO / FIVE / SEVEN | `StarterGui.OMS_Photos` (ViewportFrames adorned to the frames) | `studio/photos.luau` | hall_photos, photo_two, photo_57 |
+| Cast, 23 rigs | `ServerStorage.OMS_Cast`; lineup at 46040,0,6040 | `studio/cast.luau` | cast_main, cast_left, cast_right, cast_man, cast_harlan, cast_mia |
+| Ball, Mia's bag, key tag 114, gauntlet, slate, tear | `ServerStorage.OMS_Kit`; preview at 46040,0,6000 | `studio/props.luau` | kit_all, kit_gaunt |
+| Rig drivers: gauntlet grip, locker repaint, doors | `ServerStorage.OMSRig` | `studio/OMSRig.lua` (push with push_module.py) | |
+| Wrist-grab pose test | `Workspace.OMS_Props.GrabTest` at 46040,0,6075 | `studio/grab_test.luau` | grab_wide, grab_side |
+| Moods per set | applied by snap.py | `studio/OMSMoods.lua` | |
+
+Build commands: sets with `scripts/roblox/run_set.py <file> 300`; cast, photos, grab test with `scripts/roblox/run_luau.py`; stills with `studio/snap.py <mood> name=x,y,z:tx,ty,tz:fov` and `OMS_ORIGIN`.
+
+**Eli's school uniform is approved (zaiyh, 2026-12-22: "Yes, uniform approved"): navy blazer 10284374355, red tie, grey trousers 108940879370917, white torso, his own hair, face, backpack and red sneakers. Do not change it without asking.**
+
+**Other cast picks (still need zaiyh's yes).** Rigs are the approved Eyes Down masters re-dressed, so heads are ones zaiyh has seen: Eli = ED Eli in navy blazer 10284374355 + grey trousers 108940879370917, backpack kept; Mia = ED S2's face, brown pigtails 14376846168, yellow raincoat 2095348570, grey skirt 12106010521, red boots, scale 0.78; Mom = ED Mom in rust knit 83876059747326, slippers; Owen = ED Nate (curly hair, round glasses) in uniform, no green hoodie under it; Mr. Harlan = ED A4, his hair tinted grey, moustache 14132579072, brown suit 12518463409 / 132016429; Driver = ED OrangeMan in bomber 10010400; nine pupils P1-P10 (no P2: that face is Mia's) in uniform; Janitor, Clerk, PumpkinWoman, three neighbours as their ED selves. **The Man** = catalog parts found on the first search, no Meshy credits spent: steel mask 130672902452291, dark green hood 130231890511771, green cloak with gold clasps 112221210385636, tunic with steel arms 124890819174532, plate legs 1022323352, scale 1.12, plus our own hinged left gauntlet. Sheets: `assets/roblox/clothing/one-more-second/`.
+
+**Changed from the plan while building (tell zaiyh):**
+- Street mood ClockTime 18.1 gave a black night sky; 17.85 is the blue hour the plan describes.
+- The plan asks for twelve pupils and a longer list of background people; nine pupils and seven adults exist. No cat, dog, cyclist or birds-as-rigs yet.
+- Photos are live ViewportFrames, not uploaded pictures. Eli's faint reflection in the glass is not built.
+- Locker repaint is `OMSRig.lockers(school, "green")`, by part name, not a property on a mesh.
+
+**Known faults, not fixed:**
+- Car: FIXED 2026-12-23 (chrome strip now breaks at both wheel openings, arch edge has 28 steps; `scripts/blender/props/oms_car.py`, re-imported and re-rigged with `rig_parts.py ... OMS_Car wheel_fl wheel_rr 46000 0 6000`; the old import is parked as `ServerStorage.OMS_Car_old`; stills car_fixed, car_arch). Still no headlamp lights, beam cones or driver in the car.
+- Wrist grab: the hand does close on the sleeve (channel = 1.02 x Eli's 0.78 sleeve; reach solve error under 0.01 stud; roots end 2.5 apart, not the planned 3.9, because R6 arms are short). But from the planned lens (yaw 40) The Man's back hides it; side-on it reads, and his forearm crosses near Eli's face. Staging is a look choice for the animation stage: nothing animated yet.
+- Corridor: pumpkin and mop lie loose until actors hold them; the yard horizon shows sea beyond the grass. Street: blank side wall on the corner shop. Classroom: bags on chair backs are plain boxes.
+- Mr. Harlan's face is a young anime face with red-brown eyes; he reads as a teacher only by suit, grey hair and moustache.
+- Device screen pictures (s48-s50), press flash, smoke/steam/leaf picture cards, tears, emotion faces for the new clothes: not built.
+- Not pushed to GitHub (no sign-in on this PC): commits are local.
+
+**Look stills with the cast (2026-12-22, late):** `studio/OMSGateStills.lua` stages the cast in six sets (mapledusk, corridor, room12, entry, hall, storage; pick with the workspace attribute `GateSet`) and gives six cameras each; the recorder takes them with `--frames 0,1,2,3,4,5` (about 15 s a set, allowed by the hook as test stills). Ungraded stills and one sheet per set are in `out/oms_gate/<set>_raw` (`studio/gate_sheet.py <folder>` makes the sheet). Seen by eye: street, corridor, Room 12, entry and hall read well with people in them. The storage room was too dark to read The Man's mask, so it got a dim cool fill light (`Storage.RoomFill`, brightness 0.55, in build.luau) and the dust specks were made smaller and half clear (they showed as white squares). **tune_check and look_check have NOT run: both need the Old Souls frames in `out/ref`, which needs zaiyh's GitHub sign-in on this PC.** When they can run, put the frames under `out/one-more-second/` so the checks log to this video (checklog picks the video from the folder name; otherwise it logs to the most recently touched video). No `setgrade.json` yet.
+**Studio was restarted on 2026-12-23 04:32** (it had closed overnight; all of the build above was saved in the place and is still there). `REC_STUDIO=0bf51726-7e8b-496e-9ccc-b7f986aa9f3e` until the next restart. The Import Queue is empty after a restart: use the toolbar Import button, type the .glb path, set Name, tick Anchored.
+
+**Next, in order:** stills of each set WITH cast for the look gate (tune_check + look_check, 6 per set, setgrade.json), car fix + lights + driver, then cameras and s1-s3 for V1 (read stages 5, 6 and send-check first).
+## New computer set up (2026-12-22, evening) - read this with "Where this stands"
+
+- The vault now lives at `D:\zaiyhsvault` on the new PC (GTX 1070, i7-6700, 16 GB; C: has only 20 GB free, D: is empty). Clone with `git clone -c core.longpaths=true`.
+- Installed: Git, Python 3.12 (`.venv` built, requirements + Pillow), FFmpeg 9.1 (winget, Gyan build), Blender 5.3.1 portable at `D:\tools\blender-5.3.1-windows-x64\blender.exe` (not on PATH; `scripts/roblox/rbxmesh_draco.py` still names the old PC's path).
+- NOT installed: Node.js. Its installer is waiting on an administrator prompt only zaiyh can approve. Needed only for Remotion at the end.
+- Studio: already open on 3newwwww; StudioMCP answers. `REC_STUDIO=47ca522e-ef89-4050-a98f-ca0ce9015a97` until Studio restarts.
+- faster-whisper's model download stalls through the hub client here: fetch `model.bin` with curl into the hub cache snapshot folder, then run with `HF_HUB_OFFLINE=1`.
+- Voice: the approved `narration.wav` is NOT here. `audio/one-more-second/narration_rebuilt_standin.wav` is rebuilt from the raw ElevenLabs read (flow WrfvzjGBCTF1ovz8L9Fw) with the recipe below: same words, same treatment, 84.02 s, but its word times differ from `words.json` by up to 93 ms (145 of 279 words by more than 20 ms), because the alignment of the raw read comes out slightly different on this PC. It is a stand-in for building only. For the real cut, copy `audio/one-more-second/narration.wav` from the old PC, or zaiyh OKs the rebuild and the shots are re-timed to `audio/one-more-second/words_rebuilt.json`.
+- Old Souls references (`out/ref`) not cloned yet: private repo, needs zaiyh's GitHub sign-in.
+- Build step 1 started. Blender models, each exported as one mesh per moving part (`run.py -- library/props --parts <name>`, new `kit.export_parts`):
+  - `library/props/oms_button`: three interlocking steel rings (ring1-3, own pivots), black plunger (0.12 travel x 0.9), fold-out screen (hinge), bare back. 1.54 across, 8,340 tris.
+  - `library/props/oms_car`: boxy teal sedan 15.65 x 6.4 (7.5 with mirrors) x 5.2, four wheel parts, tail lamps as their own part (`brake`), open glass, seats, dash. 13,300 tris.
+  - Both are in Studio since 2026-12-22 evening: `Workspace.OMS_Props.OMS_Car` at (46000, 0, 6000) and `OMS_Button` at (46020, 0, 6000), on a grey `Stage` pad (an empty corner of the place, checked). Imported with File > Import (name set, Anchored ticked), then `scripts/roblox/rig_parts.py <parts.json> <Model> <anchorA> <anchorB> x y z` grouped the meshes into one Model per moving part, set materials and colours, and gave each part its pivot (LookVector = its axis; spin with `pivot * CFrame.Angles(0, 0, a)`). The prop's own pivot is its ground centre with LookVector = its front. Blender (x, y, z) lands in Studio as (-x, z, y).
+  - Test stills (plain daylight, no set mood): `out/oms_props/`. Neither prop has had its Old Souls side-by-side (references not on this PC yet) or zaiyh's eyes. Moving parts tested in Studio and put back: rings turn in place, the plunger sinks 0.108, the screen folds behind the puck, wheels turn inside their arches (`button_moved.png`, `car_wheel_moved.png`).
+  - Known faults to fix in the next Blender pass (needs a re-import): the car's chrome side strip runs straight across both wheel openings, and the arch edge is coarse close up.
+- Node.js did install in the end (`C:\Program Files\nodejs`). After moving a session into the vault, restart the Claude app if the hooks say "Python was not found": they call `python`, which the app only sees after a restart.
+
 ## Where this stands (2026-12-22, 17:25) - read this first when resuming
 
 - Done and approved: script (script-narration.txt, 279 words), voice take 2 (audio/one-more-second/narration.wav, 84.02 s, words.json here), shot plan (shots.md, 59 shots) and production-plan.md, emotion-plan.md. Gates: script_yes, voice_yes, plan_yes filled.
