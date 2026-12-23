@@ -328,6 +328,7 @@ do   -- everything else on the floor
   box(st, "FloorBox1", 2.6, 2, 2.2, R * CF(5.2, 1, 3.6) * CFrame.Angles(0, -0.2, 0), "SPARE ROOM - SORT", "x"); box(st, "FloorBox2", 2, 1.4, 1.8, R * CF(5.3, 2.7, 3.6) * CFrame.Angles(0, 0.3, 0))
   local jar = cyl(st, "ButtonJar", 0.8, 1, R * CF(-6.9, 3.6, 13.8), C(200, 220, 226), M.Glass); jar.Transparency = 0.5; for k = 0, 5 do cyl(st, "Button", 0.2, 0.06, R * CF(-6.9 + math.cos(k) * 0.2, 3.2 + k * 0.08, 13.8 + math.sin(k) * 0.2), ({ C(214, 60, 60), C(60, 110, 170), C(250, 220, 90) })[k % 3 + 1]) end
   S(st, "ToyPony2", 1, 0.6, 0.5, 2.4, 0.5, 15.2, C(240, 170, 200))
+  local rf = S(sr, "RoomFill", 0.4, 0.4, 0.4, 0, 6.5, 8, C(120, 140, 220)); rf.Transparency = 1; local rl = Instance.new("PointLight"); rl.Name = "Fill"; rl.Range = 22; rl.Brightness = 0.55; rl.Color = C(128, 146, 214); rl.Shadows = false; rl.Parent = rf   -- dim cool fill: faces and the mask stay readable (look stills 2026-12-22)
   local bulb = G("Bulb", sr); P(bulb, "Cord", V(0.06, 2.6, 0.06), R * CF(0, 9.2, 9), DARK); cyl(bulb, "Socket", 0.3, 0.4, R * CF(0, 7.75, 9), DARK); local gb = ball(bulb, "Glass", 0.6, R * CF(0, 7.3, 9), C(200, 200, 190), M.Glass); gb.Transparency = 0.3; bulb.WorldPivot = R * CF(0, 10.5, 9)
   for k = 0, 5 do local w = P(st, "SpiderWeb", V(0.02, 1.8 - k * 0.2, 0.02), R * CF(-8.9, 9.6, 19.9) * CFrame.Angles(rad(k * 15), 0, rad(40)) * CF(0, 0.8, 0), C(220, 220, 230)); w.Transparency = 0.5; w.CastShadow = false end
 end
@@ -339,7 +340,7 @@ do   -- closet (west): door ajar, rail, covered coats, hangers
 end
 -- dust in the sliver (driver moves them)
 local dust = Instance.new("Folder"); dust.Name = "Dust"; dust.Parent = sr
-for i = 1, 24 do local p = P(dust, "Mote", V(0.05, 0.05, 0.05), R * CF(rnd:NextNumber(-1, 3), rnd:NextNumber(1, 7), rnd:NextNumber(1, 12)), C(255, 244, 226)); p.CastShadow = false; p:SetAttribute("Home", p.Position) end   -- not Neon: they only show where the light is
+for i = 1, 24 do local p = P(dust, "Mote", V(0.03, 0.03, 0.03), R * CF(rnd:NextNumber(-1, 3), rnd:NextNumber(1, 7), rnd:NextNumber(1, 12)), C(255, 244, 226)); p.CastShadow = false; p.Transparency = 0.55; p:SetAttribute("Home", p.Position) end   -- not Neon: they only show where the light is
 
 root:SetAttribute("Origin", O); root:SetAttribute("RoomFrame", R)
 for _, d in root:GetDescendants() do if d:IsA("BasePart") and d.Material == M.Wood and d.Color == TRIM then d.Material = M.SmoothPlastic end end
