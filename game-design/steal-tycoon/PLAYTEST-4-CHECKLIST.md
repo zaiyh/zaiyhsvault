@@ -32,7 +32,7 @@ The game is on the fast TEST schedule:
 - [ ] Daily streak: on your first join of the day, a "Day N login streak!" notice and cash on your collect pad. Joining again the same day gives nothing.
 
 - [ ] Daily quests: Settings/Stats page shows "Daily quests: Buy x/10  Steal x/2  Collect x/5"; finishing one pays cash, all 3 give x2 money.
-- [ ] Traps: the TRAP button inside your door ($25k) sets up to 3 traps just inside the door. A friend walking in empty-handed does NOT set it off; a friend carrying one of your monsters out gets slowed, popped up and drops it.
+- [ ] Traps (bought at the Item Shop, placed where you stand): anyone but you sets it off, gets slowed and popped up, and drops what they carry. A friend you let in only sets it off while carrying a monster.
 - [ ] Codes: kiosk in the hub past the Luck Lab. Turn the 4 dials to 1 0 0 0, press ENTER: +$25k, once only.
 
 ## Glass labs + textures (built 2026-12-21, later)
@@ -217,6 +217,7 @@ Important: a session started from UEFN forgets your save when you close the sess
 ## Walking home (new 2026-12-23, never played; picture: refs/walk_routes_2026-12-23.jpg)
 - [ ] A monster you buy leaps off the belt over the rail, walks beside the belt, then down the crosswalk to your lab. It never goes through a shop.
 - [ ] Inside the lab its feet are on the floor, not sunk into it.
+- [ ] Two players: hit a thief behind a shop, or on the other side of the belt. The monster walks round the shop, leaps over the belt and goes home.
 - [ ] The walk doesn't feel too slow (about 5-6 seconds longer on average than before; it earns nothing until it's home).
 - [ ] Two players: a thief who steps on a trap sees "TRAPPED! You dropped the monster".
 - [ ] Settings: turn music off, leave right away, come back (link code, not an editor session): it's still off.
@@ -236,4 +237,4 @@ He is the first event on the test schedule, about 1 minute after the start.
 ## Friends (new 2026-12-23, never played; needs a second player in your Fortnite party)
 - [ ] When a party friend joins: "+10% money while they're here", and your money per second goes up. It goes back when they leave.
 - [ ] Settings > LET FRIENDS IN on: the friend walks through your locked door. Off: the door stops them.
-- [ ] A friend carrying one of your monsters can't use the locked door to get out.
+- [ ] The lab locks while a friend is inside with your monster: the lasers stop them. Once they drop it they can walk out.

@@ -11,6 +11,13 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23, 7 AM: fixes found by reading the boss and friends code (saved, 4,606 valid / 0 invalid, never played)
+- Dropped monsters walked through shops, trees and the belt's rail (3,270 and 9,740 of 19,480 routes). New WayTo in monster_lab_game.verse: round the shops,
+  down a crosswalk, one leap over the belt. uefn/walk_path_check.py runs the same maths over the whole map (0 bad now); a shop, tree or tank that moves changes both.
+- A friend let in could carry your monster out through your locked door. RefreshDoor now uses Welcome, and RefreshDoors runs when a carry starts or ends.
+- Your traps caught friends you let in (the turret didn't). TrapLoop skips them now, unless they carry a monster.
+- FriendOf looks the player up in the party's member list (GetMemberMap) instead of comparing two party objects.
+
 ## 2026-12-23 later: Spiral Man boss event, universe sky, friends (saved, 4,602 valid / 0 invalid, never played)
 - zaiyh: "let's do a spiral boss event", "the whole sky should look like a universe", spot "C" (climbs over the end wall, fights at the end of the belt),
   "give him some new animations", "he's droppin mini universes", friends switch, +10% per friend. NO new-player guide (he said no).
@@ -37,7 +44,7 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
   - Lab floors are 30 cm above the door's origin, so feet were sunk inside labs: LabFloor in StartWalk.
   - Belt rides: if the smooth animation fails its check, it's stopped before MoveTo takes over (Stop puts a prop back at its start).
   - "TRAPPED! You dropped the monster" was replaced at once by "Dropped it!"; sound switches save right away.
-- Known limit: a monster dropped right behind a shop, or crossing the belt to a lab on the other side, still cuts through.
+- (The limit noted here, dropped monsters cutting through shops, was fixed later the same day: WayTo.)
 
 ## 2026-12-23 early: Book titles, sharper signs, map design built, paid spin removed (saved, 4,537 valid / 0 invalid, never played)
 - Book: 4 title pages (TabLook, LookSpecies, BookLists; code 2000000 + Species*100 + Title). MISSING shapes = the card's own picture tinted black. Run

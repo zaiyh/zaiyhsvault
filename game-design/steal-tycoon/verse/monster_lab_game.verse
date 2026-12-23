@@ -514,7 +514,7 @@ monster_lab_game := class(creative_device):
     var Cloaks:[player]int = map{}
     var TrapStock:[player]int = map{}       # in hand; the ones on the map are in PlacedTraps
     var PlacedTraps:[]placed_trap = array{}
-    # Traps: put down anywhere except in someone else's lab. Whoever steps on one (not its owner) is stunned (TrapStun) and
+    # Traps: put down anywhere except in someone else's lab. Whoever steps on one (not its owner or a friend let in) is stunned (TrapStun) and
     # drops what they carry; the trap is used up. Up to TrapMax on the map per player.
     @editable TrapProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Trap
     @editable TrapStun:movement_modulator_device = movement_modulator_device{}   # ML2_TrapStun
@@ -1592,9 +1592,9 @@ monster_lab_game := class(creative_device):
 
     # ---------- friends ----------
     # A friend = someone in your Fortnite party who is on this island. Verse can't read the friends list or open the invite menu.
-    FriendOf(P:player, Q:player)<transacts>:logic = if (Q <> P, P.GetLocalParty() = Q.GetLocalParty()) then true else false
+    FriendOf(P:player, Q:player)<transacts>:logic = if (Q <> P, P.GetLocalParty().GetMemberMap()[Q]) then true else false
 
-    # Let in by the friends switch, so the turret leaves them alone, until they carry a monster out.
+    # Let in by the friends switch: the locked door, the turret and the traps leave them alone, until they carry a monster.
     Welcome(Owner:player, Q:player)<transacts>:logic = if (FriendsIn[Owner]?, not Carrying[Q], FriendOf(Owner, Q)?) then true else false
 
     FriendPercent(P:player)<transacts>:int = Round[FriendBonus * (Bank(FriendsHere, P) * 1.0) * 100.0] or 0
@@ -1614,7 +1614,9 @@ monster_lab_game := class(creative_device):
     # The locked door ignores party friends while the switch is on.
     RefreshDoor(L:int, P:player):void =
         for (D : LabDoors(L), Q : GetPlayspace().GetPlayers(), Q <> P):
-            if (FriendsIn[P]?, FriendOf(P, Q)?) then D.AddToIgnoreList(Q) else D.RemoveFromIgnoreList(Q)
+            if (Welcome(P, Q)?) then D.AddToIgnoreList(Q) else D.RemoveFromIgnoreList(Q)
+    # Someone picked a monster up or lost it: that changes who a locked door lets through.
+    RefreshDoors():void = for (P -> L : LabOf) do RefreshDoor(L, P)
 
     ToggleFriends(P:player):void =
         On := if (FriendsIn[P]?) then false else true
@@ -3075,6 +3077,27 @@ monster_lab_game := class(creative_device):
         else vector3{}
 
     WalkLane:float = 560.0   # cm from the middle of the belt: clear of its rail (412) and the shops (950)
+    WalkBack:float = 1750.0  # behind the shops (1549), in front of the trees
+
+    Pt(X:float, Y:float, Z:float)<transacts>:vector3 = vector3{X := X, Y := Y, Z := Z}
+
+    # The way from anywhere on the map to the front of a lab's door: round the shops, down a crosswalk, over the belt only from lane to
+    # lane (WalkPath leaps it). Straight lines went through shops, trees and the belt's rail. Same maths, checked over the whole map:
+    # uefn/walk_path_check.py. A shop, tank or tree that moves must be changed there too.
+    WayTo(Out:vector3, Door:vector3, Z:float)<transacts>:[]vector3 =
+        Side := if (Door.Y < 0.0) then -1.0 else 1.0
+        At := if (Out.Y < 0.0) then -1.0 else 1.0
+        X := Clamp(Out.X, 250.0, 12500.0)                      # out from beside the tanks or the star gate
+        if (Abs(Out.Y) < 420.0):                               # on the belt: the first hop goes over its rail
+            array{Pt(Clamp(Out.X, 100.0, 13000.0), Side * WalkLane, Z), Pt(Door.X, Side * WalkLane, Z)}
+        else if (Abs(Out.Y) <= 1250.0):                        # between the belt and the shops
+            array{Pt(X, Out.Y, Z), Pt(X, At * WalkLane, Z), Pt(X, Side * WalkLane, Z), Pt(Door.X, Side * WalkLane, Z)}
+        else if (At = Side):                                   # along the backs of the shops
+            array{Pt(X, Out.Y, Z), Pt(X, At * WalkBack, Z), Pt(Door.X, At * WalkBack, Z)}
+        else:                                                  # behind the shops on the other side: round them by the closest crosswalk
+            var Cross:float = Door.X
+            for (D : Doors, DX := D.GetTransform().Translation.X, Abs(DX - X) < Abs(Cross - X)) do set Cross = DX
+            array{Pt(X, Out.Y, Z), Pt(X, At * WalkBack, Z), Pt(Cross, At * WalkBack, Z), Pt(Cross, At * WalkLane, Z), Pt(Cross, Side * WalkLane, Z), Pt(Door.X, Side * WalkLane, Z)}
 
     StartWalk(L:int, S:int, From:vector3, InLab:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Home := ShelfHome[L * ShelvesPerLab + S]):
@@ -3091,12 +3114,7 @@ monster_lab_game := class(creative_device):
                 if (InLab >= 0):
                     set Out = DoorPoint(InLab, 300.0)
                     set Rest += array{DoorPoint(InLab, -150.0) + LabFloor, Out}
-                # Beside the belt, then down the crosswalk: straight to the door went through the shops (uefn/walk_path_check.py).
-                # shortcut: a monster dropped right behind a shop still cuts through it, add a waypoint if zaiyh sees it.
-                Side := if (Door.Y < 0.0) then -1.0 else 1.0
-                if (Out.Y * Side < 1600.0):
-                    Lane := vector3{X := Clamp(Out.X, 100.0, 13000.0), Y := Side * WalkLane, Z := GroundZ}
-                    set Rest += array{Lane, vector3{X := Door.X, Y := Lane.Y, Z := GroundZ}}
+                set Rest += WayTo(Out, Door, GroundZ)
                 set Rest += array{Door, DoorPoint(L, -150.0) + LabFloor}
             set Rest += array{vector3{X := Door.X, Y := Front.Y, Z := Front.Z}, Front}   # centre aisle, then sideways: no plinth clipping
             # first: hop down to the floor a little way toward the next point (clears the belt edge)
@@ -3124,7 +3142,11 @@ monster_lab_game := class(creative_device):
                 else if (DistanceXY(Cur, To) > 5.0):
                     Face := FaceTo(Cur, To)
                     M.MoveTo(M.GetTransform().Translation, (if (Roll := Slot.Roll?) then Aim(Roll, Face) else Face), 0.2)   # turn first, then walk
-                    StepTo(Idx, M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
+                    if (Cur.Y * To.Y < 0.0):   # lane to lane: one leap over the belt and both its rails
+                        StepTo(Idx, M, Ring, Pt((Cur.X + To.X) * 0.5, 0.0, To.Z + 260.0), Face, 0.45)
+                        StepTo(Idx, M, Ring, To, Face, 0.4)
+                    else:
+                        StepTo(Idx, M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
         # back to the idle loop, hop up onto the plinth and turn to face out
         if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, Roll := Slot.Roll?) then SwapShelfMon(Idx, Roll, false)
         if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
@@ -3172,6 +3194,7 @@ monster_lab_game := class(creative_device):
             if (Ring := ShelfJars[L * ShelvesPerLab + S]) then Ring.Hide()
             HideShelfTag(L * ShelvesPerLab + S)
             if (set Carrying[A] = C) {}
+            RefreshDoors()
             SpeedBoost.Deactivate(A)                       # no boosting away with a stolen monster
             EndCloak(A)
             CarrySlow.Activate(A)
@@ -3244,6 +3267,7 @@ monster_lab_game := class(creative_device):
         var Kept:[agent]carry = map{}
         for (K -> V : Carrying, K <> A) do set Kept = ConcatenateMaps(Kept, map{K => V})
         set Carrying = Kept
+        RefreshDoors()
 
     # The lab whose home zone holds this agent, or -1.
     LabAt(A:agent):int =
@@ -3964,7 +3988,7 @@ monster_lab_game := class(creative_device):
         loop:
             Sleep(0.15)
             for (T : PlacedTraps):
-                Hit := for (P : GetPlayspace().GetPlayers(), P <> T.Owner, not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[],
+                Hit := for (P : GetPlayspace().GetPlayers(), P <> T.Owner, not Welcome(T.Owner, P)?, not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[],
                             Pos := FC.GetTransform().Translation, FlatGap(Pos, T.At) < 95.0, Abs(Pos.Z - T.At.Z) < 160.0) do P
                 if (P := Hit[0]) then SpringTrap(T, P)
 
