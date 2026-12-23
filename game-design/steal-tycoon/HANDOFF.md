@@ -19,8 +19,10 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
   A next limited monster: add it to EventOnly and set Guest on its event in Events. uefn/book_pages_check.py checks it is in no pool.
 - Monster 48. The book has 3 sub-pages now (49 monsters). Walk made for free in Blender (leg_rig.py 'Yetling'; its twist step turns the body to the face, so run it only on a fresh rebake).
   import_monsters.py was run with GLOW = 3 for him.
-- FOUND, not fixed: UEFN imports textures with LODBias 1 (half size in game). 82 other project textures still have it: all imported after sharp_textures.py last ran
-  (the 10 newest monsters, the four machines, hands, snow, grass, lab panels). import_monsters.py sets 0 from now on. Making them full size adds download: see size_report.py and ask zaiyh first.
+- FIXED the same day: UEFN imports textures with LODBias 1 (half size in game), and 82 textures had it (the 10 newest monsters, machines, hands, snow, grass, lab panels). zaiyh: "Fix it".
+  All are full size now, 4,722 valid / 0 invalid. import_monsters.py sets 0 by itself; run uefn/sharp_textures.py after any other texture import.
+- Size: last upload 253.4 MB (measured). Next upload about 330 of 400 MB (estimate from real per-file sizes; the sharper textures are about 70 MB of it), so nothing had to be removed.
+  A new monster adds about 3 MB. If we ever run out, zaiyh said to remove what we have to: list the choices for him first.
 
 ## 2026-12-23, 9 AM: DEEP FREEZE, the winter event (saved, 4,651 valid / 0 invalid, never played)
 - zaiyh: "start the winter event". Picture: refs/deep_freeze_2026-12-23.jpg. The limited monster is Yetling (above). Four pictures made with his yes (760 ElevenLabs credits): refs/concepts/winter_monster_sheet_2026-12-23.jpg (A yeti cub, B lab snowman, C snow globe, D gingerbread). Full-size pictures: ElevenLabs flow b1ItbhFfr2tfuBKv148O, generations A QPTjwk60kyCYALm2NV1Z, B YLERvnUNCGbWi2oEzVFh, C GqNctQyxIDDKIUGrDs9u, D 1Z0DI7kiUpIBhTnLc04U.

@@ -7,7 +7,7 @@ for a in reg.get_assets_by_path('/501b7e32-197f-4918-85fb-e556f28c8ee5', True):
     if str(a.asset_class_path.asset_name) != 'Texture2D': continue
     t = a.get_asset()
     if t.get_editor_property('lod_bias') != 0:
-        t.set_editor_property('lod_bias', 0)
+        t.modify(); t.set_editor_property('lod_bias', 0)
         X.EditorAssetLibrary.save_loaded_asset(t, False)
         fixed.append(t.get_name())
 P('fixed', len(fixed), fixed)
