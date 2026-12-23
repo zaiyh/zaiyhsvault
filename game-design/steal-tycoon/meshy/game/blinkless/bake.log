@@ -1,0 +1,21 @@
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm.use_nodes = True
+00:30.734  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\blender\meshy_to_game.py:225: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True
+00:39.593  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\blinkless\preview_front.png'
+00:40.718  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\blinkless\preview_side.png'
+00:41.859  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\blinkless\preview_back.png'
+00:43.000  render           | Saved: 'C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\game-design\steal-tycoon\meshy\game\blinkless\preview_flap.png'
+FBX version: 7400
+TRIS Blinkless_Meshy 24000
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+
+FBX export starting... 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/meshy/game/blinkless\\Blinkless_Meshy.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.0593 sec.
+DONE Blinkless_Meshy
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

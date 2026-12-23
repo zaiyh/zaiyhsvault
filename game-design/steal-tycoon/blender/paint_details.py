@@ -7,6 +7,7 @@ from PIL import Image
 G, MAPS, *N = sys.argv[1:]
 EYES = [(.238, .478), (.349, .478)]   # Gravelynx, x and height
 EYE = (-.079, -.045, .845, .024)   # Lockergeist, as given to add_eye.py
+BULBS = [((x - 260) / 1400, (260 - y) / 1400) for x, y in ((277, 158), (170, 207), (363, 220), (262, 263), (170, 314), (350, 326), (256, 376))]   # Blinkless, on the lamp face
 OLD = (0.035, 0.112, 0.889, 0.031)   # Meshy's own dull eyeball at the back of the locker: painted black
 
 
@@ -44,5 +45,11 @@ for n in N:
             hl = .0035 + .0155 * np.sin(np.pi * min(1, u * .92 + .06)) ** .8; hw = s[-1] / T * .45; a, b = (X - q[0]) * w[0] + (Z - q[1]) * w[1], -(X - q[0]) * w[1] + (Z - q[1]) * w[0]; d = np.sqrt((a / hw) ** 2 + (b / hl) ** 2)
             k = np.maximum(k, np.clip((1.12 - d) / .3, 0, 1)); gl = np.maximum(gl, np.exp(-(np.maximum(d - 1, 0) / 1.6) ** 2) * .22)
         k *= on; gl *= on * (1 - k); c = c * (1 - k[..., None]) + mix(k, (255, 238, 200)) + mix(gl, (255, 150, 50)); e = mix(k, (255, 226, 170)) + mix(gl, (255, 140, 40))
+    if n == 'Blinkless':   # the seven bulbs of its lamp are eyes: black pupil, burning white, dark rim. Lamp face = centre + two axes
+        ax, C0 = np.array((-.078, -.783, -.617), 'f4'), np.array((-.133, -.656, .371), 'f4'); u, v = np.array((-.995, .099, 0), 'f4'), np.array((-.061, -.614, .787), 'f4')
+        U, Q, on = (p - C0) @ u, (p - C0) @ v, hit & (nr @ ax > .15) & (np.abs(p @ ax - .297) < .025); k = np.zeros(X.shape, 'f4'); eye = k.copy(); face = on & (np.hypot(U, Q) < .115)
+        for a, b in BULBS: d = np.where(on, np.hypot(U - a, Q - b), 9) / .031; k = np.maximum(k, np.clip((d - .27) / .06, 0, 1) * np.clip((1.02 - d) / .22, 0, 1)); eye = np.maximum(eye, np.clip((1.05 - d) / .05, 0, 1))
+        c = c * (1 - .37 * np.clip((c.max(2) - 70) / 110, 0, 1))[..., None]   # worn grey metal, or the housing outshines the eyes
+        c = np.where(face[..., None], c * .45, c); c = c * (1 - eye[..., None]) + mix(k, (240, 248, 255)); e = mix(k, (225, 240, 255)) + mix(face * (1 - eye), (16, 20, 26))
     c = np.clip(c, 0, 255).astype('uint8'); e = np.clip(e, 0, 255).astype('uint8'); print(n, 'glow pixels', int((e.max(2) > 60).sum()))
     Image.fromarray(c).save(f + '.png'); Image.fromarray(e).save(f.replace('_color', '_emissive') + '.png')

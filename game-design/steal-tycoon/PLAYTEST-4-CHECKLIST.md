@@ -237,11 +237,11 @@ It is the first event on the test schedule, about 1 minute after the start, for 
 - [ ] Monster Book, second sub-page or later: his card is there and unlocks when you get him. Pages can still be completed without him.
 - [ ] After the event he never comes on the belt, from Fusion, a wheel or a Mystery Jar.
 
-## Five scary monsters (new 2026-12-23, never played; picture: refs/scary_five_2026-12-23.jpg)
+## Six scary monsters (new 2026-12-23, never played; pictures: refs/scary_five_2026-12-23.jpg, refs/blinkless_2026-12-23.jpg)
 - [ ] They come down the belt: Gutterling (Common), Crickneck (Uncommon), Lockergeist (Rare). Gravelynx is Legendary and Hollowsuit is Secret, so those take longer.
 - [ ] Are they scary enough, or too scary? Do any still look goofy?
-- [ ] Gutterling slithers. Crickneck crawls on hands and feet. Lockergeist waddles on its two arms and the metal box does not bend. Gravelynx prowls. Hollowsuit shuffles with limp arms.
-- [ ] The glow shows: green throat, red crack, white eye in the locker, blue bones, the grin in the helmet.
+- [ ] Gutterling slithers. Crickneck crawls on hands and feet. Lockergeist waddles on its two arms and the metal box does not bend. Gravelynx prowls. Hollowsuit shuffles with limp arms. Blinkless (Mythic) walks on its hands while the lamp swings.
+- [ ] The glow shows: green throat, red crack, white eye in the locker, blue bones, the grin in the helmet, the seven eyes in the lamp.
 - [ ] Gutterling, Crickneck and Gravelynx are long and low (about knee high on Common). Too small next to the others?
 - [ ] Each has its own cry, its picture on the monster card and its own cards in the Monster Book.
 - [ ] Special versions (Frozen, Molten and so on) look right on them.

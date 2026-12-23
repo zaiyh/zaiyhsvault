@@ -8,9 +8,10 @@ V = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiy
 src = open(V + 'verse/jar_roll.verse', encoding='utf-8').read(); names = re.findall(r'"([^"]+)"', re.search(r'MonsterNames:\[\]string = array\{(.*?)\}', src, re.S).group(1)); yaws = [float(v) for v in re.findall(r'-?\d+\.\d+', re.search(r'MonsterYaw:\[\]float = array\{(.*?)\}', src, re.S).group(1))]
 TURNS = {'Lockergeist': -115}   # turned the other way, or its open door is out of sight
 CELL = 200.0; MID = X.Vector(5500, 0, 9000)   # CAM: 5500+4537 (looking back along -x), pitch 0, yaw 180, fov 20 -> 8 cells across
+import time; WHITE = f'M_TmpMask{int(time.time())}'   # a new name each run: the editor refuses the name of a deleted material
 def mat(n, c):
     p = f'{R}/Tmp/{n}'
-    if EAL.does_asset_exist(p): return X.load_asset(p)
+    if X.load_asset(p): return X.load_asset(p)   # not does_asset_exist: it stays true for a deleted one, and then the mask is not white
     m = at.create_asset(n, R + '/Tmp', X.Material, X.MaterialFactoryNew()); m.set_editor_property('shading_model', X.MaterialShadingModel.MSM_UNLIT); m.set_editor_property('two_sided', True); m.set_editor_property('used_with_skeletal_mesh', True)
     e = ML.create_material_expression(m, X.MaterialExpressionConstant3Vector); e.set_editor_property('constant', X.LinearColor(*c, 1)); ML.connect_material_property(e, '', X.MaterialProperty.MP_EMISSIVE_COLOR); ML.recompile_material(m); return m
 for a in S.get_all_level_actors():
@@ -30,5 +31,6 @@ else:
         a.set_actor_label('THUMB_' + n); a.set_actor_rotation(X.Rotator(0, 0, yaws[i] + TURNS.get(n, TURN)), False); c, e = a.get_actor_bounds(False); s = CELL * .43 / max(e.y, e.z); a.set_actor_scale3d(X.Vector(s, s, s)); c, e = a.get_actor_bounds(False)
         to = X.Vector(MID.x, (3.5 - k % 8) * CELL, MID.z + (1 - k // 8) * CELL * 1.05); a.set_actor_location(a.get_actor_location() + (to - c), False, False)
         if MODE == 'mask':
-            for m in a.get_components_by_class(X.MeshComponent): [m.set_material(q, mat('M_TmpWhite', (1, 1, 1))) for q in range(m.get_num_materials())]
+            for m in a.get_components_by_class(X.MeshComponent): [m.set_material(q, mat(WHITE, (1, 1, 1))) for q in range(m.get_num_materials())]
+            if any(m.get_material(q) != mat(WHITE, (1, 1, 1)) for m in a.get_components_by_class(X.MeshComponent) for q in range(m.get_num_materials())): out.append(('not white', n))
     P(LOOK, MODE, HALF, 'problems', out)
