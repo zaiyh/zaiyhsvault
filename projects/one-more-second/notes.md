@@ -12,7 +12,9 @@
 - Build step 1 started. Blender models, each exported as one mesh per moving part (`run.py -- library/props --parts <name>`, new `kit.export_parts`):
   - `library/props/oms_button`: three interlocking steel rings (ring1-3, own pivots), black plunger (0.12 travel x 0.9), fold-out screen (hinge), bare back. 1.54 across, 8,340 tris.
   - `library/props/oms_car`: boxy teal sedan 15.65 x 6.4 (7.5 with mirrors) x 5.2, four wheel parts, tail lamps as their own part (`brake`), open glass, seats, dash. 13,300 tris.
-  - Neither is in Studio yet (File > Import), and neither has had its Old Souls test or zaiyh's eyes.
+  - Both are in Studio since 2026-12-22 evening: `Workspace.OMS_Props.OMS_Car` at (46000, 0, 6000) and `OMS_Button` at (46020, 0, 6000), on a grey `Stage` pad (an empty corner of the place, checked). Imported with File > Import (name set, Anchored ticked), then `scripts/roblox/rig_parts.py <parts.json> <Model> <anchorA> <anchorB> x y z` grouped the meshes into one Model per moving part, set materials and colours, and gave each part its pivot (LookVector = its axis; spin with `pivot * CFrame.Angles(0, 0, a)`). The prop's own pivot is its ground centre with LookVector = its front. Blender (x, y, z) lands in Studio as (-x, z, y).
+  - Test stills (plain daylight, no set mood): `out/oms_props/`. Neither prop has had its Old Souls side-by-side (references not on this PC yet) or zaiyh's eyes. Not tested yet: the rings spinning, the plunger travel, the screen folding, the wheels turning.
+- Node.js did install in the end (`C:\Program Files\nodejs`). After moving a session into the vault, restart the Claude app if the hooks say "Python was not found": they call `python`, which the app only sees after a restart.
 
 ## Where this stands (2026-12-22, 17:25) - read this first when resuming
 
