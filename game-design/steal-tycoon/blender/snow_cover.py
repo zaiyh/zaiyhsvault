@@ -1,6 +1,6 @@
 """SM_SnowCover: all the snow of the DEEP FREEZE event as one mesh in level coordinates (zaiyh 2026-12-23 "start the winter event").
-Ground sheet at z 1155 (paths 1158, pads 1162 and the belt 1172 stick out of it), drifts against walls, labs, trees and the belt's kerb,
-puffy caps draped over every tree, planter, stall, machine, wall, lab roof and skyline roof, icicles on the labs' front edge.
+Ground sheet at z 1155 (paths 1158, pads 1162 and the belt 1172 stick out of it), drifts against walls, labs and the belt's kerb,
+puffy caps draped over every stall, machine, wall, lab roof and skyline roof, icicles on the labs' front edge.
 Slot 0 = snow, 1 = ice. Needs blender/out/snow/places.json (uefn/build_winter.py PART 'measure'). Run: blender -b -P blender/snow_cover.py"""
 import bpy, bmesh, json, math, os, random
 import numpy as np
@@ -9,9 +9,9 @@ from mathutils.bvhtree import BVHTree
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out').replace('\\', '/'); D = json.load(open(OUT + '/snow/places.json')); random.seed(4); rng = np.random.default_rng(4)
 Z0 = 1155.0
 # mesh: file, grid step (cm, model space), snow depth (cm, world), lowest z that gets snow (model space), triangles to keep per copy
-CAPS = {'SM_LabPodGlass': ('labpod_stairs/SM_LabPod', 30, 15, 700, 1500), 'SM_MutantTree': ('mutant_tree/SM_MutantTree', 24, 16, 150, 900), 'SM_MutantPlanter': ('mutant_planter/SM_MutantPlanter', 9, 6, 30, 130),
-        'SM_GearStall': ('gear_stall/SM_GearStall', 11, 9, 230, 900), 'SM_LabStoreStall': ('labstore_stall/SM_LabStoreStall', 13, 10, 235, 1100), 'SM_RebirthShop': ('rebirth_shop/SM_RebirthShop', 9, 9, 260, 800),
-        'SM_Kiosk': ('stands/SM_Kiosk', 5, 6, 80, 200), 'SM_WheelStand': ('stands/SM_WheelStand', 15, 7, 60, 350), 'SM_FuseMachine': ('fuse_machine/SM_FuseMachine', 14, 7, 60, 450), 'SM_WavePortal': ('wave_portal/SM_WavePortal', 13, 7, 60, 400),
+CAPS = {'SM_LabPodGlass': ('labpod_stairs/SM_LabPod', 30, 15, 700, 1500), 
+        'SM_GearStall': ('gear_stall/SM_GearStall', 11, 9, 230, 900), 'SM_ShopStore': ('crisp/SM_LabStoreStall', 13, 10, 262, 1100), 'SM_RebirthShop': ('rebirth_shop/SM_RebirthShop', 9, 9, 260, 800),
+        'SM_KeypadStand': ('crisp/SM_KeypadStand', 9, 7, 330, 90), 'SM_WheelStand': ('stands/SM_WheelStand', 15, 7, 60, 350), 'SM_FuseMachine': ('fuse_machine/SM_FuseMachine', 14, 7, 60, 450), 'SM_WavePortal': ('wave_portal/SM_WavePortal', 13, 7, 60, 400),
         'SM_StarGate': ('star_gate/SM_StarGate', 24, 7, 60, 400), 'SM_TheMachine': ('props/SM_TheMachine', 26, 18, 500, 700), 'SM_BeltEnd': ('beltend/SM_BeltEnd', 28, 14, 300, 400),
         'SM_SkylineA': ('skyline/SM_SkylineA', 45, 24, 700, 500), 'SM_SkylineB': ('skyline/SM_SkylineB', 45, 24, 700, 500), 'SM_SkylineC': ('skyline/SM_SkylineC', 45, 24, 700, 500), 'SM_BorderPillar': ('border/SM_BorderPillar', 15, 12, 900, 60)}
 for n in {a['mesh'] for a in D['actors']}:
@@ -73,7 +73,7 @@ rep = {}
 for n, (f, step, depth, low, tris) in CAPS.items():
     who = [a for a in D['actors'] if a['mesh'] == n]
     if not who: continue
-    V, F = source(f); vs, fs = thin(*drape(V, F, step, depth / who[0]['scale'][2], low, any(k in n for k in ('Mutant', 'Stall', 'Shop'))), tris); rep[n] = (len(who), len(fs)); ice = icicles(V, F) if n == 'SM_LabPodGlass' else None
+    V, F = source(f); vs, fs = thin(*drape(V, F, step, depth / who[0]['scale'][2], low, any(k in n for k in ('Stall', 'Shop'))), tris); rep[n] = (len(who), len(fs)); ice = icicles(V, F) if n == 'SM_LabPodGlass' else None
     for a in who:
         put(vs, fs, matrix(a))
         if ice: put(*ice, matrix(a), 1)
@@ -86,14 +86,21 @@ n1, n2 = noise(9), noise(4); ramp = lambda d, w: np.clip(1 - d / w, 0, 1) ** 2; 
 clearway = np.minimum.reduce([box(5000, 0, 9000, 412)] + [box(x, 0, 170, 2500) for x in (1300, 4500, 7700, 10900)] + [box(x, s * 1250, 540, 500) for x in (2900, 6100, 9300) for s in (1, -1)] + [box(-300, 1750, 420, 760), box(-1500, 0, 1300, 1300)])
 Hg = 11 * np.clip((n1 - .5) * 2.6, 0, 1) * np.clip(clearway / 160, 0, 1)
 Hg = np.maximum(Hg, 36 * ramp(np.minimum(np.minimum(4172 - abs(Y), X + 3722), 13922 - X), 210) * (.45 + .9 * n2))
-for a in D['actors']:
-    if a['mesh'] == 'SM_MutantTree' and a['loc'][2] < 1300: Hg = np.maximum(Hg, 20 * ramp(np.maximum(np.hypot(X - a['loc'][0], Y - a['loc'][1]) - 90, 0), 150))
 kerb = np.maximum(abs(Y) - 412, 0) + np.maximum(X - 13800, 0) + np.maximum(-450 - X, 0); lanes = np.minimum.reduce([abs(X - x) for x in (1300, 4500, 7700, 10900)]); Hg = np.maximum(Hg, 17 * (kerb > 0) * ramp(kerb, 95) * np.clip((lanes - 190) / 120, 0, 1) * (.5 + .7 * n2) * np.clip((box(-300, 1100, 420, 800) - 40) / 120, 0, 1))
 inside = np.zeros(X.shape, bool)
 for a in D['actors']:
     if a['mesh'] != 'SM_LabPodGlass': continue
     R = matrix(a).inverted(); lx, ly = R[0][0] * X - R[0][1] * Y + R[0][3], R[1][0] * X - R[1][1] * Y + R[1][3]   # lab's own axes, Blender: the front is at y = -130, the back at 1639
     d = np.hypot(np.maximum(abs(lx) - 1040, 0), np.maximum(np.maximum(-20 - ly, ly - 1600), 0)); keep = ((ly > 100) | (abs(lx) > 420)) & (lx < 1000); Hg = np.where(keep, np.maximum(Hg, 25 * ramp(d, 140) * (.5 + .7 * n2)), np.where((d < 420) & (lx >= 1000), 0, Hg)); inside |= (abs(lx) < 960) & (ly > 80) & (ly < 1500)
+# the star carpet stays clear (playtest 5: snow patches lay over it): flat beside it, and no snow at all under it
+lane = np.zeros(X.shape, bool)
+for a in D['actors']:
+    if a['mesh'] != 'SM_StarLane': continue
+    T = BVHTree.FromPolygons(*source('starlane/SM_StarLane')); R = matrix(a).inverted()
+    for i, j in zip(*np.nonzero((X > -2500) & (X < 760) & (Y > 360) & (Y < 2090))): lane[i, j] = T.ray_cast(R @ Vector((X[i, j], -Y[i, j], 1400)), Vector((0, 0, -1)))[0] is not None
+d = np.where(lane, 0., 9.)
+for _ in range(8): E = np.pad(d, 1, constant_values=9); d = np.minimum(d, 1 + np.minimum.reduce([E[2:, 1:-1], E[:-2, 1:-1], E[1:-1, 2:], E[1:-1, :-2]]))
+Hg *= np.clip((d - 1) / 3, 0, 1); inside |= lane; print('SN lane cells', int(lane.sum()), 'snow beside it', round(float(Hg[d <= 1].max()), 1)); clear()
 ok = ~(inside[:-1, :-1] & inside[1:, :-1] & inside[1:, 1:] & inside[:-1, 1:]); I = np.arange(X.size).reshape(X.shape)
 vs = [(x, -y, Z0 + h) for x, y, h in zip(X.ravel(), Y.ravel(), Hg.ravel())]; fs = [(I[i, j + 1], I[i + 1, j + 1], I[i + 1, j], I[i, j]) for i, j in zip(*np.nonzero(ok))]
 vs, fs = thin(vs, fs, 16000); put(vs, fs); print('SN ground', len(fs), 'highest', round(float(Hg.max())), 'cm; over the belt', round(float(Hg[(abs(Y) < 410) & (X > -400) & (X < 13800)].max()), 1), 'over a path', round(float(Hg[(lanes < 150) & (abs(Y) > 450) & (abs(Y) < 2200)].max()), 1))

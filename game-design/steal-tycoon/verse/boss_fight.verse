@@ -6,7 +6,7 @@ using { /Verse.org/Colors }
 using { /Verse.org/Random }
 using { /Verse.org/Simulation }
 
-# The Spiral Man boss event (zaiyh 2026-12-23: "spiral boss event", option C, "the whole sky should look like a universe", "give him some new
+# The Spiral Lord boss event (zaiyh 2026-12-23: "spiral boss event", option C, "the whole sky should look like a universe", "give him some new
 # animations", "he's droppin mini universes"). The giant behind the wall leaps over it, everyone slaps his feet together, jumps his
 # shockwaves and grabs the mini universes he throws. Beat him in time: cash by how much you hit and a Secret (or better) on the belt.
 # The seconds below belong to the clips in blender/boss_anims.py; assets and wiring: uefn/build_boss.py.
@@ -36,7 +36,7 @@ boss_fight := class:
         set Game.BossLive = true       # trait effects make room for him (100-prop limit)
         spawn{ Bar() }
         Sleep(0.6)
-        Game.UniverseDome.Show()
+        Game.ShowUniverse()
         Sleep(1.4)
         Came := Put(Game.BossEnter, Home)
         if (In := Came?):
@@ -217,7 +217,7 @@ boss_fight := class:
 
     # ---------- the end ----------
     Beaten(Body:creative_prop)<suspends>:void =
-        set Tip = "YOU BEAT SPIRAL MAN!"
+        set Tip = "YOU BEAT SPIRAL LORD!"
         Game.BossRoar.Play()
         Dying := Put(Game.BossFall, Stand())
         Sleep(0.05)
@@ -226,13 +226,13 @@ boss_fight := class:
         spawn{ Shock(false) }          # his knees hit the ground
         Throw(6)
         Sleep(1.9)
-        spawn{ Game.FlashAll() }
         if (D := Dying?) then D.Dispose()
         var Top:float = 0.0
         for (P -> Hit : Dealt) do set Top = Max(Top, Hit)
         for (P -> Hit : Dealt, P.IsActive[]):
             First := if (Hit >= Top) then 2.0 else 1.0
-            Game.PayCash(P, Max(1000.0, Game.RateOf(P) * 120.0) * (1.0 + 2.0 * Hit / Full) * First, if (First > 1.0) then "SPIRAL MAN IS DOWN! TOP SLAPPER x2" else "SPIRAL MAN IS DOWN!")
+            Game.PayCash(P, Max(1000.0, Game.RateOf(P) * 120.0) * (1.0 + 2.0 * Hit / Full) * First, if (First > 1.0) then "SPIRAL LORD IS DOWN! TOP SLAPPER x2" else "SPIRAL LORD IS DOWN!")
+            spawn{ Game.BossDrop(P) }
         spawn{ Game.ForceBelt(if (GetRandomInt(1, 4) = 1) then 7 else 6) }   # Secret, 1 in 4 Extraordinary
         Sleep(2.0)
 
@@ -247,7 +247,7 @@ boss_fight := class:
             Game.BossStatue.Show()
             Sleep(0.1)
             O.Dispose()
-        for (P -> Hit : Dealt, P.IsActive[]) do Game.PayCash(P, Max(250.0, Game.RateOf(P) * 30.0), "Spiral Man got away. For your slaps:")
+        for (P -> Hit : Dealt, P.IsActive[]) do Game.PayCash(P, Max(250.0, Game.RateOf(P) * 30.0), "Spiral Lord got away. For your slaps:")
 
     # Health bar and tip on every screen.
     Bar()<suspends>:void =

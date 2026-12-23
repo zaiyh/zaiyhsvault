@@ -202,6 +202,13 @@ TitleName(J:jar_roll):string = if (T := Titles[J.Title]) then T.Name else ""
 # "OMNIPOTENT Frozen Secret Valerie"; JarName is the same without the title.
 JarLabel(J:jar_roll):string = if (J.Title > 0) then "{TitleName(J)} {JarName(J)}" else JarName(J)
 
+# For signs with one line for the name: a long one leaves out the rarity word (the sign's color shows it).
+ShortName(J:jar_roll):string =
+    Full := JarName(J)
+    if (Full.Length > 28, not IsJar[J], M := Mutations[J.Mutation], T := Traits[J.Trait], N := MonsterNames[SpeciesOf(J)]):
+        "{T.Name}{if (T.Name <> "") then " " else ""}{M.Name}{if (M.Name <> "") then " " else ""}{N}"
+    else Full
+
 JarName(J:jar_roll):string =
     if (IsJar[J], R := Rarities[J.Rarity]) then "{R.Name} Mystery Jar"
     else if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):

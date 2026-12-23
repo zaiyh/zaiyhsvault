@@ -39,6 +39,6 @@ def fix(path):
 
 
 ROOT = "/501b7e32-197f-4918-85fb-e556f28c8ee5/HypeHUD"
-DESIGNS = ["MonsterLabHUD", "ItemShop", "Collection", "LabStore", "LabLooks", "WaveShop", "FuseMachine", "Rebirth", "LuckySpin",
+DESIGNS = ["MonsterLabHUD", "ItemShop", "Collection", "LabStore", "LabLooks", "WaveShop", "FuseMachine", "Keypad", "Rebirth", "LuckySpin",
            "MonsterCard", "Settings", "LuckShop", "MonsterShop"]
 OUT = [fix("%s/%s/WBP_%s" % (ROOT, d, d)) for d in DESIGNS]
