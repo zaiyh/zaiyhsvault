@@ -280,6 +280,8 @@ Events:[]event_info = array:
     # Strike events (zaiyh 2026-12-20): falling meteors / lightning hit monsters in the labs and give them the trait.
     event_info{Name := "METEOR SHOWER", Sky := 3, Luck := 50, MutBoost := 1.5, Featured := 7, Pitch := "Meteors make your monsters STARRY!", Belt := 4, Strike := 7}
     event_info{Name := "LAB LIGHTNING", Sky := 4, Luck := 50, MutBoost := 1.5, Featured := 8, Pitch := "Lightning makes your monsters ELECTRIFIED!", Belt := 5, Strike := 5}
+    # Winter (zaiyh 2026-12-23): snow on the whole map (SnowCover), snowfall, a frozen belt.
+    event_info{Name := "DEEP FREEZE", Sky := 7, Luck := 100, MutBoost := 4.0, Featured := 3, Pitch := "The whole map freezes and FROZEN monsters pour out!", Belt := 7}
     event_info{Name := "SPIRAL MAN", Sky := 6, Luck := 100, MutBoost := 2.0, Featured := 7, Pitch := "Slap his feet, jump his shockwaves, grab the mini universes!", Belt := 8, Boss := true}
     # Weekly, always last in the list (MeltIdx): never in the normal rotation.
     event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
@@ -421,6 +423,7 @@ monster_lab_game := class(creative_device):
     @editable BossFall:creative_prop_asset = DefaultCreativePropAsset
     @editable BossRing:creative_prop = creative_prop{}
     @editable UniverseDome:creative_prop = creative_prop{}   # the sky during his fight
+    @editable SnowCover:creative_prop = creative_prop{}   # DEEP FREEZE: snow on the ground, roofs, trees and walls, one mesh (uefn/build_winter.py)
     @editable MiniUniverses:[]creative_prop = array{}
     @editable BossRoar:audio_player_device = audio_player_device{}
     @editable MiniGrab:audio_player_device = audio_player_device{}
@@ -2586,7 +2589,7 @@ monster_lab_game := class(creative_device):
 
     EventLoop()<suspends>:void =
         set NextEventAt = GetSimulationElapsedTime() + FirstEvent
-        var Next:int = if (MeltdownTestAt >= 0.0) then BossIdx() else 0   # test schedule: Spiral Man first
+        var Next:int = if (MeltdownTestAt >= 0.0) then BossIdx() - 1 else 0   # test schedule: DEEP FREEZE first, then Spiral Man
         loop:
             Sleep(1.0)
             if (MeltdownIn() >= 0.0):
@@ -2652,6 +2655,7 @@ monster_lab_game := class(creative_device):
             New.HideAll()
             BossRing.Hide()
             UniverseDome.Hide()
+            SnowCover.Hide()
             for (O : MiniUniverses) do O.Hide()
             Fight := boss_fight{Game := Self, Orbs := ShowProps(MiniUniverses)}
             set Boss = option{Fight}
@@ -2666,6 +2670,7 @@ monster_lab_game := class(creative_device):
                     set Key = WantKey
                     SetBelt(Want)
                     New.Start(P, Want)
+                    if (WantKey = 107) then SnowCover.Show() else SnowCover.Hide()   # the winter event only, not the Frostbite wave
                     WantSky := if (EventNow >= 0 or Want = 0) then -1 else Max(0, Want - 6)   # Toxic 2 -> 0, Frozen 7 -> 1, Shadow 8 -> 2
                     if (WantSky <> SkyOn):
                         if (Sky := WaveSkies[SkyOn]) then spawn{ SkyAway(Sky, SkyOn) }

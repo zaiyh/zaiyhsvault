@@ -127,3 +127,5 @@ Newest at the top. Each lesson says what happened, the rule, and how to apply it
 **34.** Test copies standing in the level during a re-import keep the old pose (the jars lay on their backs). Place fresh ones before judging.
 
 **35.** A new sound device also goes in the list in ToggleSfx, or "sound effects off" doesn't mute it.
+
+**36.** Snow, or anything else that covers the map, can be one placed mesh: thin sheet under the paths (ground 1152, paths 1158, belt 1172) plus caps draped by dropping rays on each model. It is fitted to the layout, so moving a shop means rebuilding it.

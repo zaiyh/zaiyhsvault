@@ -222,8 +222,18 @@ Important: a session started from UEFN forgets your save when you close the sess
 - [ ] Two players: a thief who steps on a trap sees "TRAPPED! You dropped the monster".
 - [ ] Settings: turn music off, leave right away, come back (link code, not an editor session): it's still off.
 
+## DEEP FREEZE, the winter event (new 2026-12-23, never played; picture: refs/deep_freeze_2026-12-23.jpg)
+It is the first event on the test schedule, about 1 minute after the start, for 3 minutes.
+- [ ] Snow covers the ground, roofs, trees, shops and walls the moment it starts, and is all gone when it ends.
+- [ ] Snow falls outside and not inside the labs, and the belt looks frozen.
+- [ ] Is it too bright anywhere? Can you still read the signs, tags and buttons?
+- [ ] You walk through the snow without bumping into it. Do your feet sink too deep near the walls?
+- [ ] More FROZEN monsters than normal come down the belt.
+- [ ] No lag when it starts or while it runs.
+- [ ] A Frostbite wave bought at the Mutation Waves machine gives snowfall but no snow on the ground.
+
 ## Spiral Man boss (new 2026-12-23, never played; pictures: refs/boss_event_2026-12-23.jpg, moves: refs/boss_moves_2026-12-23.mp4)
-He is the first event on the test schedule, about 1 minute after the start.
+He is the second event on the test schedule, about 5 minutes after the start (after DEEP FREEZE).
 - [ ] The sky turns into a universe, and back to normal after the fight.
 - [ ] The statue behind the wall is gone while he leaps over the wall and lands at the end of the belt. Is the leap smooth?
 - [ ] The health bar at the top goes down when you slap his feet. 3 minutes: too easy, too hard?

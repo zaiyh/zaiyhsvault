@@ -87,6 +87,6 @@ if PART == 'wire':
     dev = [a for a in A.values() if 'VerseDevice_C' in a.get_path_name() and 'monster_lab' in str(a.get_editor_property('Script'))][0]; sp = J(await call_tool(OBJ + 'GetProperties', instance={'refPath': dev.get_path_name()}, properties=['Script']))['Script']['refPath']
     async def setp(v): await call_tool(OBJ + 'SetProperties', instance={'refPath': sp}, values=json.dumps(v), bOverrideUnchangedValues=True)
     await setp({'EventSkies': [], 'MiniUniverses': []})
-    new = {'EventSkies': [ref(f'ML2_EventSky{i}') for i in range(7)], 'MiniUniverses': [ref(f'ML2_Mini{i}') for i in range(ORBS)], 'UniverseDome': ref('ML2_Universe'), 'BossRing': ref('ML2_BossRing'), 'BossStatue': ref('ML2_Design_Giant'),
+    new = {'EventSkies': [ref(f'ML2_EventSky{i}') for i in range(8)], 'MiniUniverses': [ref(f'ML2_Mini{i}') for i in range(ORBS)], 'UniverseDome': ref('ML2_Universe'), 'BossRing': ref('ML2_BossRing'), 'BossStatue': ref('ML2_Design_Giant'),
            'BossEnter': cls('PB_Boss_Enter'), 'BossFight': cls('PB_Boss_Fight'), 'BossFall': cls('PB_Boss_Fall'), 'BossRoar': ref('ML2_AudioBossRoar'), 'MiniGrab': ref('ML2_AudioMiniGrab')}
     await setp(new); got = J(await call_tool(OBJ + 'GetProperties', instance={'refPath': sp}, properties=list(new))); P({k: (len(v) if isinstance(v, list) else str(v)[-40:]) for k, v in got.items()})
