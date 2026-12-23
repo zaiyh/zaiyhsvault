@@ -1,5 +1,19 @@
 # One More Second
 
+## New computer set up (2026-12-22, evening) - read this with "Where this stands"
+
+- The vault now lives at `D:\zaiyhsvault` on the new PC (GTX 1070, i7-6700, 16 GB; C: has only 20 GB free, D: is empty). Clone with `git clone -c core.longpaths=true`.
+- Installed: Git, Python 3.12 (`.venv` built, requirements + Pillow), FFmpeg 9.1 (winget, Gyan build), Blender 5.3.1 portable at `D:\tools\blender-5.3.1-windows-x64\blender.exe` (not on PATH; `scripts/roblox/rbxmesh_draco.py` still names the old PC's path).
+- NOT installed: Node.js. Its installer is waiting on an administrator prompt only zaiyh can approve. Needed only for Remotion at the end.
+- Studio: already open on 3newwwww; StudioMCP answers. `REC_STUDIO=47ca522e-ef89-4050-a98f-ca0ce9015a97` until Studio restarts.
+- faster-whisper's model download stalls through the hub client here: fetch `model.bin` with curl into the hub cache snapshot folder, then run with `HF_HUB_OFFLINE=1`.
+- Voice: the approved `narration.wav` is NOT here. `audio/one-more-second/narration_rebuilt_standin.wav` is rebuilt from the raw ElevenLabs read (flow WrfvzjGBCTF1ovz8L9Fw) with the recipe below: same words, same treatment, 84.02 s, but its word times differ from `words.json` by up to 93 ms (145 of 279 words by more than 20 ms), because the alignment of the raw read comes out slightly different on this PC. It is a stand-in for building only. For the real cut, copy `audio/one-more-second/narration.wav` from the old PC, or zaiyh OKs the rebuild and the shots are re-timed to `audio/one-more-second/words_rebuilt.json`.
+- Old Souls references (`out/ref`) not cloned yet: private repo, needs zaiyh's GitHub sign-in.
+- Build step 1 started. Blender models, each exported as one mesh per moving part (`run.py -- library/props --parts <name>`, new `kit.export_parts`):
+  - `library/props/oms_button`: three interlocking steel rings (ring1-3, own pivots), black plunger (0.12 travel x 0.9), fold-out screen (hinge), bare back. 1.54 across, 8,340 tris.
+  - `library/props/oms_car`: boxy teal sedan 15.65 x 6.4 (7.5 with mirrors) x 5.2, four wheel parts, tail lamps as their own part (`brake`), open glass, seats, dash. 13,300 tris.
+  - Neither is in Studio yet (File > Import), and neither has had its Old Souls test or zaiyh's eyes.
+
 ## Where this stands (2026-12-22, 17:25) - read this first when resuming
 
 - Done and approved: script (script-narration.txt, 279 words), voice take 2 (audio/one-more-second/narration.wav, 84.02 s, words.json here), shot plan (shots.md, 59 shots) and production-plan.md, emotion-plan.md. Gates: script_yes, voice_yes, plan_yes filled.
