@@ -227,7 +227,7 @@ shot(3, "s25 leave it", function(t, u, d, T)
   world(T); street(story(T)); rakers(T)
   local step = seg(t, 0.68, 1.15); local ks = ease(step); local ep = EA:Lerp(EB, ks)
   local stop = ease(seg(t, 0, 0.13)); local push = ease(seg(t, 0.21, 0.3)); local own = ease(seg(t, 0.5, 0.62))
-  local hitch = ease(seg(t, 0.7, 0.9)); local road = ease(seg(t, 1.02, 1.22))
+  local hitch = ease(seg(t, 0.7, 0.9)); local road = ease(seg(t, 0.88, 1.3))
   local RAv = { lerp(10, 80, stop) - 10 * push - 32 * own, lerp(0, 12, stop) - 46 * own }
   local LAv = { 8 + 52 * hitch, -20 * hitch }
   local e = actor("Eli")
@@ -293,7 +293,7 @@ shot(6, "s28 click", function(t, u, d, T)
   local Tw = t < 1.2 and lerp(1.94, -0.22, rev) or (-0.22 + 0.24 * fwd)
   world(50 + Tw)
   carAt(lerp(-24, -80, rev) + 5 * fwd, LANE, T, rev < 0.1 and 1 or 0, 2.2, 3)
-  local m = mia(Tw); m:PivotTo(m:GetPivot() + V(1.0 * rev, 0, 0))   -- back up her own line, a little wide of him: she shows beside his shoulder
+  local m = mia(Tw); m:PivotTo(m:GetPivot() + V(2.1 * rev, 0, 0))   -- back up her own line, a little wide of him: she shows beside his shoulder
   street(Tw)
   local back = seg(t, 0.5, 0.95); local kb = ease(back)
   local ep = S0:Lerp(S1, kb)

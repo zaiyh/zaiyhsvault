@@ -34,8 +34,8 @@ shot(1, "s41 two", function(t, u, d, T)
   else clip(e, "breathing_idle", T); pose(e, { HU = 16, HT = 6, LA = { lerp(58, 14, ease((t - stop) / 0.3)), 20 }, RA = { 8, 4 } }) end
   face(e, "Eli", "hurt")
   hallLife(T, { Photo_TWO = math.sin(T * 40) * bump(t, 0.72, 0.12) })
-  local l = W(TWO - 0.2, 5.0, 10.2)
-  local p0 = W(-22.5, 4.2, 5.6); local p1 = p0 + (l - p0) * 0.05
+  local l = W(TWO - 0.2, 4.4, 10.2)
+  local p0 = W(-23.4, 4.2, 5.2); local p1 = p0 + (l - p0) * 0.05
   return shotCam(p0, p1, l, l, u, T, 0.7), 44
 end)
 
@@ -54,15 +54,15 @@ shot(2, "s42 fiveseven", function(t, u, d, T)
   pose(e, { LA = { lerp(30, 104, land), lerp(6, 24, land) }, RA = { 8, 4 }, HU = 14 - 4 * back, HT = lerp(8 + 14 * math.sin(t * 9) * (1 - back), -80, back) }, moving)
   face(e, "Eli", "hurt")
   hallLife(T, { Photo_FIVE = math.sin(T * 40) * bump(t, 0.2, 0.1), Photo_SEVEN = math.sin(T * 40) * bump(t, 0.95, 0.1) })
-  local l = W(px + 0.1, 5.2, 10.5)
-  local p0 = W(px - 3.9, 4.6, 7.6)
+  local l = W(px + 0.1, 4.6, 10.5)
+  local p0 = W(px - 4.6, 4.5, 7.1)
   return shotCam(p0, p0 + (l - p0) * 0.04, l, l, u, T, 0.6), 44
 end)
 
 -- s43 "I remembered holding her up for one of those pictures." MEDIUM 3/4 along the wall, push 12%, held: both hands
 -- rise, bent under a small weight, and fit under the toddler in the picture; a tiny bounce; the ghost of a smile
-local function two(T, up, bounce, open)
-  local e = eli(AT2, F2, T); clip(e, "breathing_idle", T)
+local function two(T, up, bounce, open, f)
+  local e = eli(AT2, f or F2, T); clip(e, "breathing_idle", T)
   local a = lerp(10, 148, up) + 5 * bounce
   pose(e, { RA = { a, lerp(4, -6, up) + 16 * open }, LA = { a, lerp(4, -6, up) + 16 * open }, HU = lerp(10, 22, up), HT = 4, DY = 0.05 * bounce })
   return e
@@ -72,8 +72,8 @@ shot(3, "s43 holding", function(t, u, d, T)
   local e = two(T, up, bump(t, 1.34, 0.07), 0)
   face(e, "Eli", t > 1.6 and "smile" or "hurt")
   hallLife(T)
-  local l = W(TWO + 0.15, 4.85, 10.3)
-  local p0 = W(-19.9, 4.4, 7.4); local p1 = p0 + (l - p0) * 0.12
+  local l = W(TWO + 0.15, 4.45, 10.3)
+  local p0 = W(-20.6, 4.4, 6.9); local p1 = p0 + (l - p0) * 0.12
   return shotCam(p0, p1, l, l, u, T, 0.4), 40
 end)
 
@@ -81,28 +81,28 @@ end)
 -- eyes leave the picture and drop, lips part; silence, one tear; then his eyes go to the bedroom door
 shot(4, "s44 notinit", function(t, u, d, T)
   local open = ease((t - 0.25) / 0.08); local down = ease((t - 0.3) / 0.4); local away = ease((t - 1.35) / 0.25)
-  local e = two(T, 1 - down, 0, open * (1 - down))
-  pose(e, { HU = lerp(22, -8, ease((t - 0.57) / 0.2)) + 8 * away, HT = 4 + 64 * away, BF = 3 * down })
+  local e = two(T, 1 - down, 0, open * (1 - down), dirLerp(F2, V(-1, 0, 0.12), ease(seg(t, 0.3, 0.75))))   -- he turns from the picture, down the hall to the lens
+  pose(e, { HU = lerp(22, -8, ease((t - 0.57) / 0.2)) + 8 * away, HT = 4 - 20 * away, BF = 3 * down })
   face(e, "Eli", t > 0.9 and "tear" or "hurt")
   hallLife(T, { Photo_TWO = math.sin(T * 30) * bump(t, 0.7, 0.12) * 0.6 })
   solve(e)
-  local l = e.Head.Position + V(0, 0.25, 0.25)
-  local p0 = W(-18.4, 4.5, 8.3); local p1 = p0 + (l - p0) * 0.04
+  local l = e.Head.Position + V(0, 0.1, 0.25)
+  local p0 = W(-20.4, 4.3, 9.0); local p1 = p0 + (l - p0) * 0.04
   return shotCam(p0, p1, l, l, u, T, 0.3), 36
 end)
 
 -- s45 "I opened my bedroom" FULL from inside the hall behind him: his hand lies on the handle too long, turns it, his
 -- shoulder goes in, and the door swings away from us into the dark
-local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, -rad(a), 0)) end end
+local function bedroomDoor(a) local d = piece("BedroomDoor"); if d then d:PivotTo(home(d) * CFrame.Angles(0, rad(90 - a), 0)) end end   -- the set is built with it open: a = 0 shut, 90 open
 shot(5, "s45 door", function(t, u, d, T)
   local turn = ease((t - 0.24) / 0.1); local push = ease((t - 0.35) / 0.2); local swing = ease((t - 0.45) / 0.46)
   bedroomDoor(86 * swing)
-  local e = eli(V(-40.3 - 0.7 * push, 0, 8.5), V(-1, 0, 0.12), T); clip(e, "breathing_idle", T)
+  local e = eli(V(-40.2 - 0.9 * push, 0, 9.2), V(-1, 0, -0.1), T); clip(e, "breathing_idle", T)
   pose(e, { LA = { lerp(62, 74, push) * (1 - 0.6 * swing), 10 }, RA = { 8, 4 }, BF = -10 * push * (1 - 0.5 * swing), BT = -14 * push, HU = -4 })
   face(e, "Eli", "numb")
   hallLife(T)
-  local l = W(-41.2, 4.0, 8.0)
-  local p0 = W(-35.6, 3.9, 5.5); local p1 = p0 + (l - p0) * 0.10
+  local l = W(-41.4, 4.1, 8.5)
+  local p0 = W(-32.6, 4.2, 6.6); local p1 = p0 + (l - p0) * 0.10
   return shotCam(p0, p1, l, l, u, T, 0.6), 42
 end)
 
@@ -141,5 +141,5 @@ function M.frame(i)
   return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.mood)
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
-function M.finish() bedroomDoor(0); hallLife(0); cam.CameraType = Enum.CameraType.Fixed end
+function M.finish() bedroomDoor(90); hallLife(0); cam.CameraType = Enum.CameraType.Fixed end
 return M

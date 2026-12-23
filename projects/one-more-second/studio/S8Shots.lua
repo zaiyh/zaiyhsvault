@@ -661,7 +661,7 @@ local function gait(r, kind, t, o)
   r:SetAttribute("QA_Walk", true)
   return sw
 end
-for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186", Mia_scared = "rbxassetid://115543414597410", Mia_talk = "rbxassetid://115989777435951" } do FACES[k] = v end
+for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186", Mia_scared = "rbxassetid://115543414597410", Mia_talk = "rbxassetid://115989777435951", Screen_door = "rbxassetid://119292676646398", Screen_face = "rbxassetid://108251722045127", Screen_locker = "rbxassetid://100854268170996", Screen_lunge = "rbxassetid://86796783833554", Screen_page = "rbxassetid://76996924495901", Screen_three = "rbxassetid://98250455448368" } do FACES[k] = v end
 ---------------------------------------------------------------- the house scenes' shared helpers (scenes 5-8, s34-s59)
 -- build_house.py puts this below the shot-file head (OMSGateStills head, OSCam, Act, gait) and above each scene body.
 -- Set-local coordinates, origin 50000: +X east, +Z north. ENTRY x -10..10, z 0..16, front door in the south wall (x 0),
@@ -712,7 +712,7 @@ local PIECES = {}
 local function piece(n) local p = PIECES[n]; if p == nil then p = SET:FindFirstChild(n, true) or false; PIECES[n] = p end; return p or nil end
 
 ---------------------------------------------------------------- props (ShotPropsH). Bump H_V when they change.
-local H_V = 3
+local H_V = 5
 local BAG_S, DEV_S = 0.7, 0.65
 local function part(parent, name, size, color, mat, shape)
   local p = Instance.new("Part"); p.Name = name; if shape then p.Shape = shape end; p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
@@ -746,7 +746,7 @@ local function ensureH()
   local gh = part(P, "Ghost", V(0.2, 0.2, 0.2), Color3.new(1, 1, 1)); gh.Transparency = 1
   local gl = Instance.new("PointLight"); gl.Name = "Light"; gl.Color = Color3.fromRGB(236, 242, 255); gl.Brightness = 0; gl.Range = 9; gl.Shadows = false; gl.Parent = gh
   -- the picture on the device: a small lit card that stands on its top edge (SurfaceGui on both faces)
-  local card = part(P, "Card", V(1.25, 0.9, 0.04), Color3.fromRGB(16, 20, 30)); card.CastShadow = false
+  local card = part(P, "Card", V(0.84, 0.6, 0.16), Color3.fromRGB(16, 20, 30)); card.CastShadow = false
   for _, fc in { Enum.NormalId.Front, Enum.NormalId.Back } do
     local sg = Instance.new("SurfaceGui"); sg.Name = fc.Name; sg.Face = fc; sg.LightInfluence = 0; sg.Brightness = 1.6; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 200; sg.Parent = card
     local im = Instance.new("ImageLabel"); im.Name = "Pic"; im.Size = UDim2.fromScale(1, 1); im.BackgroundColor3 = Color3.fromRGB(12, 16, 26); im.BorderSizePixel = 0; im.ScaleType = Enum.ScaleType.Crop; im.Parent = sg
@@ -777,7 +777,7 @@ local function devIn(armPart, s, sq, spin, flip, tilt)
   return cf
 end
 -- the picture: pic = a key of FACES (Screen_...), static = snow instead of a picture
-local SCREEN_UP = 1.75   -- studs (before DEV_S) from the device's pivot to the card's centre, along the device's up
+local SCREEN_UP = 2.25   -- studs (before DEV_S) from the device's pivot to the card's centre, along the device's up
 local function screen(cf, pic, static)
   local c = P.Card; used[c] = true
   c.CFrame = cf * CFrame.new(0, SCREEN_UP * DEV_S, 0)
@@ -928,17 +928,16 @@ shot(2, "s54 mask", function(t, u, d, T)
   return shotCam(p0, p1, l, l, u, T, 0.3), 40
 end)
 
--- s55 "stood in the doorway." WIDE side-on across the room (the east wall is taken out for this lens), PULL 6%: he fills
+-- s55 "stood in the doorway." WIDE from the pillow end of the box bed, PULL 6%: he fills
 -- the door, frame right; Eli, frame left, backs one step into the boxes, the device against his chest; his chin comes up to the mask
 shot(3, "s55 doorway", function(t, u, d, T)
-  wallE(false)
   local back = ease(seg(t, 0, 0.28))
   local m = man(T, MAN_DOOR, V(0.2, 0, 1), { hood = 0 })
   local e = boy(T, { p = BEDSIDE:Lerp(BACKED, back), lift = 0.15 + 0.3 * back, HU = lerp(2, 20, ease(seg(t, 0.7, 1.0))), DY = 0.03 * math.sin(T * 9) * ease(seg(t, 0.9, 1.1)), lean = -4 * back, flip = 0 })
   face(e, "Eli", "alarm")
   room(T, { hop = 0.08 * bump(t, 0.28, 0.04) })
-  local l = RW(1.5, 3.9, 5.5)
-  local p1 = RW(27.5, 5.6, 6.2); local p0 = p1 + (l - p1) * 0.06
+  local l = RW(1.6, 3.9, 5.0)
+  local p1 = RW(6.0, 5.0, 15.5); local p0 = p1 + (l - p1) * 0.06   -- past Eli (frame left, near) to the door (frame right, far): side-on they do not fit a tall frame
   return shotCam(p0, p1, l, l, u, T, 0.4), 44
 end)
 
@@ -952,7 +951,7 @@ shot(4, "s56 messing", function(t, u, d, T)
   room(T)
   solve(m); solve(e)
   local l = e.Head.Position + V(0, -0.6, 0)
-  local p0 = ots(m.Head.Position, l, 2.7, 1.9, 0.1); local p1 = p0 + (l - p0) * 0.09
+  local p0 = ots(m.Head.Position, l, 2.9, 1.5, 0.5); local p1 = p0 + (l - p0) * 0.09
   return shotCam(p0, p1, l, l, u, T, 0.4), 38
 end)
 
@@ -967,7 +966,7 @@ shot(5, "s57 multiverse", function(t, u, d, T)
   for k, n in { "Screen_door", "Screen_page", "Screen_locker" } do
     local c = P["Pic" .. k]; used[c] = true
     local dark = (k == 1) and ease(seg(t, 0.92, 1.0)) or 0
-    c.CFrame = m.Torso.CFrame * CFrame.new((k - 2) * 0.72 * s + lerp(2.2, 0, on) * s, (0.5 - 0.42 * (k % 2)) * s, -0.95 * s) * CFrame.Angles(0, math.pi, 0)
+    c.CFrame = m.Torso.CFrame * CFrame.new((k - 2) * 0.6 * s + lerp(2.2, 0, on) * s, (0.5 - 0.42 * (k % 2)) * s, -0.95 * s)
     c.Gui.Pic.Image = FACES[n] or ""; c.Gui.Pic.ImageTransparency = lerp(1, 0.6, on) + 0.4 * dark
   end
   glow(RW(2.6, 3.6, 8.6), 0.9, 14)
@@ -980,7 +979,7 @@ end)
 -- third and the floor thuds; dead still; then his left gauntlet opens into the bottom of the frame
 shot(6, "s58 boy", function(t, u, d, T)
   local step = ease(seg(t, 1.06, 1.3))
-  local m = man(T, V(lerp(0.3, 1.2, step), 0, lerp(2.6, 4.6, step)), V(0.3, 0, 1), { walk = 0.2 + step * 0.55, k = math.sin(step * math.pi), hood = 6, DY = 0.06 * bump(t, 0.3, 0.12),
+  local m = man(T, V(lerp(0.3, 1.2, step), 0, lerp(2.6, 3.7, step)), V(0.3, 0, 1), { walk = 0.2 + step * 0.55, k = math.sin(step * math.pi), hood = 6, DY = 0.06 * bump(t, 0.3, 0.12),
     LA = { 4 + 74 * ease(seg(t, 1.5, 1.95)), 5 + 8 * ease(seg(t, 1.5, 1.95)) } })
   room(T, { hop = 0.1 * bump(t, 1.3, 0.04) })
   glow(RW(2.8, 3.6, 9.6), 0.9, 14)
@@ -995,27 +994,29 @@ end)
 -- arm: his eyes drop to the button, he twists the device up and away and cocks his right hand over it; the man's boot
 -- lands; he slams for it; STEEL CLOSES on the wrist and the arm stops; his eyes snap up
 local CATCH = 1.49
+local MANX, MANZ = 0.6, 10.55   -- measured at the catch frame: his left hand then closes on the boy's right wrist
 shot(7, "s59 wrist", function(t, u, d, T)
   local twist = ease(seg(t, 0.16, 0.5)); local cock = ease(seg(t, 0.3, 0.66))
   local slam = clamp((t - 1.1) / (CATCH - 1.1)); slam = slam * slam * 0.62                    -- the arm is 62% of the way when it is caught
   local held = t >= CATCH
   local jolt = held and math.exp(-(t - CATCH) * 14) * math.sin((t - CATCH) * 60) or 0
   local RAu = lerp(lerp(8, 128, cock), 92, slam); local RAo = lerp(lerp(4, 16, cock), -34, slam)
-  local e = boy(T, { p = BACKED, f = V(-0.25, 0, -1), LA = { lerp(70, 112, twist), lerp(-16, 26, twist) }, RA = { RAu + 3 * jolt, RAo }, BT = -16 * twist + 10 * slam,
+  local e = boy(T, { p = BACKED, f = V(-1, 0, -0.45), LA = { lerp(70, 128, twist), lerp(-16, 8, twist) }, RA = { RAu + 3 * jolt, RAo }, BT = -16 * twist + 10 * slam,
     HU = held and lerp(-18, 22, ease(seg(t, 1.6, 1.68))) or lerp(8, -18, ease(seg(t, 0, 0.14))), lean = 4 * cock, flip = 1 - twist, a = 1 })
   face(e, "Eli", (held and t > 1.6 and "alarm") or (t > 0.3 and "strain") or "alarm")
   -- the man comes the last steps and his left hand is there on the catch
   local come = ease(seg(t, 0.35, 0.86))
   local reach = ease(seg(t, 1.30, CATCH))
-  local mp = V(lerp(1.2, 3.55, come), 0, lerp(4.6, 7.55, come))
-  local m = man(T, mp, V(-0.12, 0, 1), { walk = 0.75 + come * 1.1, k = math.sin(come * math.pi) * 0.9, hood = 12, lean = 6 * reach, LA = { lerp(10, 82, reach) + 2 * jolt, lerp(5, 2, reach) } })
+  local mp = V(lerp(0.2, MANX, come), 0, lerp(3.7, MANZ, come))   -- he ends WEST of the boy, facing east: his left arm and the boy's right arm are both on the lens side
+  local m = man(T, mp, dirLerp(V(0.1, 0, 1), V(1, 0, 0), ease(seg(come, 0.5, 1))), { walk = 0.75 + come * 1.1, k = math.sin(come * math.pi) * 0.9, hood = 12, lean = 6 * reach, LA = { lerp(10, 82, reach) + 2 * jolt, lerp(5, 2, reach) } })
   room(T, { hop = 0.1 * bump(t, 0.82, 0.04) })
   solve(e); solve(m)
   local wrist = handR(e)
-  local l = wrist:Lerp(e.Head.Position, 0.4)
-  local p0 = RW(7.4, 4.3, 7.4); local stop = math.min(u, CATCH / d)
-  local cf = shotCam(p0, p0 + (l - p0) * 0.30, l, l, stop / (CATCH / d), T, 0.5 + 2.5 * math.abs(jolt))
-  return cf, 36
+  local l = wrist:Lerp(e.Head.Position, 0.5)
+  local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(RW(2.6, 5.2, 6.0)); gh.Light.Brightness = 1.1; gh.Light.Range = 13
+  local p0 = RW(3.5, 4.4, 3.3); local stop = math.min(u, CATCH / d)   -- from the door side: the boy frame left, the man's arm in from frame right
+  local cf = shotCam(p0, p0 + (l - p0) * 0.09, l, l, stop / (CATCH / d), T, 0.5 + 2.5 * math.abs(jolt))
+  return cf, 44
 end)
 
 ---------------------------------------------------------------- driver (same contract as the other shot files)
