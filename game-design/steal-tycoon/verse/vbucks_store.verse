@@ -1,7 +1,6 @@
 # Monster Lab: the V-Bucks Lab Store (VBUCKS-PLAN.md v2). Items + offers + the purchase router.
 # Epic rules baked in: purchases apply only from GetEntitlementsChangedEvent; random items carry PaidRandomItem
 # and show exact odds first; RestrictPaidRandomItems / RestrictDirectPromptsToPurchase are checked per player.
-# NOT BUILT YET (UEFN closed during a recording, 2026-12-20): icon paths and override syntax get checked on first build.
 using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Assets }
 using { /Verse.org/Simulation }
@@ -27,7 +26,7 @@ StoreTxt<public> := module:
     WaveVoid<public><localizes>:message = "Void Wave"
     WaveInfo<public><localizes>:message = "Starts a 5 minute mutation wave in Monster Lab for everyone in the server (or right after the running one). The exact chance is shown before you get it."
     Fuse<public><localizes>:message = "Fusion"
-    FuseInfo<public><localizes>:message = "One use of the Fusion Machine in Monster Lab. Results: same tier 60%, next tier 30%, next tier + mutation 10% (each of the 12 mutations equally likely)."
+    FuseInfo<public><localizes>:message = "One use of the Fusion Machine in Monster Lab. Results: same tier 60%, next tier 30%, next tier + mutation 10% (each of the 12 mutations equally likely). Same tier's mutation: none 49.72%, Radiant 12.78%, Toxic 8.52%, Frozen 8.52%, Molten 5.68%, Shadow 4.26%, Candy 4.26%, Ghost 2.13%, Diamond 2.13%, Cosmic 1.14%, Glitch 0.57%, Prism 0.28%. Secret and up, title: none 60%, Destroyer 18%, Demon 12%, Angel 7%, Omnipotent 3%."
     Spiral<public><localizes>:message = "Spiral Lab"
     Blood<public><localizes>:message = "Blood Moon Lab"
     Dragon<public><localizes>:message = "Dragon Forge Lab"
@@ -295,15 +294,15 @@ RarityOdds(Luck:int, Star:logic):[]float =
     for (X : W) do set Total += X
     for (X : W) do (if (Total > 0.0) then X * 100.0 / Total else 0.0)
 
-# One line per rarity, now -> after +Add luck: main belt, then Star Side.
+# Rarity odds, now > after the extra luck: main belt, then Star Side.
 LuckOddsText(NowLuck:int, AfterLuck:int):string =
-    Now := RarityOdds(NowLuck, false)
-    After := RarityOdds(AfterLuck, false)
-    SNow := RarityOdds(NowLuck, true)
-    SAfter := RarityOdds(AfterLuck, true)
+    "MAIN BELT\n{OddsLines(NowLuck, AfterLuck, false)}STAR SIDE\n{OddsLines(NowLuck, AfterLuck, true)}"
+
+OddsLines(NowLuck:int, AfterLuck:int, Star:logic):string =
+    Now := RarityOdds(NowLuck, Star)
+    After := RarityOdds(AfterLuck, Star)
     var Out:string = ""
-    for (I -> R : Rarities, A := Now[I], B := After[I], C := SNow[I], D := SAfter[I]):
-        set Out += "{R.Name}  {Pct(A)} -> {Pct(B)}  |  Star {Pct(C)} -> {Pct(D)}\n"
+    for (I -> R : Rarities, A := Now[I], B := After[I]) do set Out += "{R.Name} {Pct(A)} > {Pct(B)}\n"
     Out
 
 Pct(V:float):string =

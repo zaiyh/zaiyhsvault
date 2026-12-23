@@ -1,7 +1,6 @@
-# Monster Lab: what the Machine spits out next. Pure roll logic + a test device that logs rolls.
+# Monster Lab: what the belts roll next. Tables and pure roll logic.
 # Tables are starting numbers from DESIGN.md (rarity) and EFFECTS-STUDY.md (mutations); tune in playtests.
 # Each rarity has its own monsters (Pool = indexes into MonsterNames / the game device's MonsterAssets).
-using { /Fortnite.com/Devices }
 using { /Verse.org/Random }
 using { /Verse.org/Simulation }
 
@@ -13,7 +12,6 @@ rarity_info := struct<computes>:
     Income:float      # $/s
     Scale:float       # monster size vs Common (RARITY-STUDY.md)
     Ring:logic        # glowing tier disc underneath (Epic and up)
-    Buyable:logic
     Pool:[]int        # which monsters can roll at this rarity
 
 mutation_info := struct<computes>:
@@ -21,23 +19,17 @@ mutation_info := struct<computes>:
     Weight:float
     Mult:float        # income multiplier
 
-# Flip to true once the 14 new monsters are imported (adds them to the pools below).
-NewMonstersLive:logic = true
-
 Rarities:[]rarity_info = array:
-    rarity_info{Name := "Common",    Weight := 60.0, Star := 25.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{4, 2, 12} + (if (NewMonstersLive?) then array{24, 25, 26, 27} else array{})}
-    rarity_info{Name := "Uncommon",  Weight := 26.0, Star := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Buyable := true, Pool := array{11, 3} + (if (NewMonstersLive?) then array{28, 29, 30, 31} else array{})}
-    rarity_info{Name := "Rare",      Weight := 11.0, Star := 22.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Buyable := true, Pool := array{9, 0} + (if (NewMonstersLive?) then array{32, 33, 34} else array{})}
-    rarity_info{Name := "Epic",      Weight := 2.6, Star := 15.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Buyable := true, Pool := array{5, 6, 38, 39, 40}}
-    rarity_info{Name := "Legendary", Weight := 0.35, Star := 9.0,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Buyable := true, Pool := array{14, 8} + (if (NewMonstersLive?) then array{35, 36, 37} else array{})}
-    rarity_info{Name := "Mythic",    Weight := 0.04, Star := 3.0,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Buyable := true, Pool := array{7, 10, 41, 42, 43}}
-    rarity_info{Name := "Secret",    Weight := 0.008, Star := 0.7,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Buyable := true, Pool := array{1, 13, 44, 45, 46, 47}}
+    rarity_info{Name := "Common",    Weight := 60.0, Star := 25.0,  Cost := 25.0,      Income := 2.0,     Scale := 1.0,  Ring := false, Pool := array{4, 2, 12, 24, 25, 26, 27}}
+    rarity_info{Name := "Uncommon",  Weight := 26.0, Star := 25.0,  Cost := 250.0,     Income := 8.0,     Scale := 1.0,  Ring := false, Pool := array{11, 3, 28, 29, 30, 31}}
+    rarity_info{Name := "Rare",      Weight := 11.0, Star := 22.0,  Cost := 2500.0,    Income := 40.0,    Scale := 1.1,  Ring := false, Pool := array{9, 0, 32, 33, 34}}
+    rarity_info{Name := "Epic",      Weight := 2.6, Star := 15.0,   Cost := 25000.0,   Income := 250.0,   Scale := 1.2,  Ring := true,  Pool := array{5, 6, 38, 39, 40}}
+    rarity_info{Name := "Legendary", Weight := 0.35, Star := 9.0,   Cost := 250000.0,  Income := 1500.0,  Scale := 1.35, Ring := true,  Pool := array{14, 8, 35, 36, 37}}
+    rarity_info{Name := "Mythic",    Weight := 0.04, Star := 3.0,  Cost := 2500000.0, Income := 9000.0,  Scale := 1.5,  Ring := true,  Pool := array{7, 10, 41, 42, 43}}
+    rarity_info{Name := "Secret",    Weight := 0.008, Star := 0.7,  Cost := 15000000.0, Income := 60000.0, Scale := 1.8,  Ring := true,  Pool := array{1, 13, 44, 45, 46, 47}}
     # Appended 2026-12-19 (save stores the index: only ever append). Rarer than Secret; luck helps them most.
-    rarity_info{Name := "Extraordinary", Weight := 0.002, Star := 0.25, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Buyable := true, Pool := array{15, 16, 20, 21, 22, 23}}
-    rarity_info{Name := "???",       Weight := 0.0005, Star := 0.05, Cost := 500000000.0, Income := 2500000.0, Scale := 2.2, Ring := true, Buyable := true, Pool := array{19, 17, 18}}
-
-# The 14 monsters approved 2026-12-20 (MONSTERS-NEXT.md) drop only once their models are imported and wired into
-# MonsterAssets/WalkAssets (indexes 24-37). Flip this to true in the same change as that import.
+    rarity_info{Name := "Extraordinary", Weight := 0.002, Star := 0.25, Cost := 25000000.0, Income := 400000.0, Scale := 2.0, Ring := true, Pool := array{15, 16, 20, 21, 22, 23}}
+    rarity_info{Name := "???",       Weight := 0.0005, Star := 0.05, Cost := 500000000.0, Income := 2500000.0, Scale := 2.2, Ring := true, Pool := array{19, 17, 18}}
 
 # Same order as the game device's MonsterAssets (PB_Mon_<Name>).
 MonsterNames:[]string = array{"Bootcrab", "Brainstalker", "Coatrat", "Fungo", "Gloop", "Gogtoad", "Grinbat", "Hexhound", "Kraklaw", "Lampgrub", "Mothrax", "Pogoblin", "Stitchy", "Voltjaw", "Wraplet", "Cogwraith", "Flaskmaw", "Voidling", "Hydragoo", "Spiralord", "Hexeye", "Pyrowyrm", "Fangrave", "Howlgrim",
@@ -185,31 +177,3 @@ JarName(J:jar_roll):string =
         Base := if (M.Name = "") then "{R.Name} {Mon}" else "{M.Name} {R.Name} {Mon}"
         if (T := Traits[J.Trait], T.Name <> "") then "{T.Name} {Base}" else Base
     else "?"
-
-# Drop in the level, press play: logs a jar every 2 s plus a 10,000-roll tally once, so the odds can be checked in the log.
-jar_roll_test_device := class(creative_device):
-    OnBegin<override>()<suspends>:void =
-        var RCount:[]int = for (R : Rarities) do 0
-        var MCount:int = 0
-        for (N := 1..10000):
-            J := RollJar(1.0, 1.0)
-            if (C := RCount[J.Rarity], set RCount[J.Rarity] = C + 1) {}
-            if (J.Mutation > 0) then set MCount += 1
-        var RTotal:float = 0.0
-        for (R : Rarities) do set RTotal += R.Weight
-        for (I -> R : Rarities, C := RCount[I]) do Print("[JarRoll] {R.Name}: {C} / 10000 (expected {R.Weight * 10000.0 / RTotal})")
-        var MTotal:float = 0.0
-        for (M : Mutations) do set MTotal += M.Weight
-        Plain := if (M0 := Mutations[0]) then M0.Weight else 0.0
-        Print("[JarRoll] mutated: {MCount} / 10000 (expected {(MTotal - Plain) * 10000.0 / MTotal})")
-        var TCount:[]int = for (T : Traits) do 0
-        for (N := 1..10000):
-            J := RollStar(0, 1.0, -1)
-            if (C := TCount[J.Trait], set TCount[J.Trait] = C + 1) {}
-        var TTotal:float = 0.0
-        for (I -> T : Traits, I > 0) do set TTotal += T.Chance
-        for (I -> T : Traits, I > 0, C := TCount[I]) do Print("[JarRoll] Star Side {T.Name}: {C} / 10000 (expected {T.Chance * 10000.0 / TTotal})")
-        loop:
-            J := RollJar(1.0, 1.0)
-            Print("[JarRoll] Machine spits: {JarLabel(J)}  ${JarIncome(J)}/s")
-            Sleep(2.0)
