@@ -11,6 +11,17 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-22 night: rain, titles, lag, lighting (saved, 0 invalid, never played)
+- Rain: blender/rain.py -> uefn/build_rain.py (assets | place | devices | wire). One mesh; the material keeps the drops around each player's camera and dry in labs. wave_show.verse RainMat/RainNoise pick by look.
+- Titles: jar_roll.verse Titles (from Secret up: 40% get one; income x1.5/2/3/5, cost x1.4/1.8/2.5/4). uefn/build_titles.py = 30 signs ML2_Title*. Save code = Title*1000000000 + the old code.
+  Signs show 3 lines at most at this size, and two signs in one plane flicker black: the title sits on the tag's empty 2nd line, 5 cm in front (TitleAt).
+- Signs don't turn by themselves: FaceRot/FaceTags/RideTag turn tags to the nearest player.
+- Lag: effects on standing monsters send nothing (was 10 moves a second each); belt 13 slots, 11 on a full server (BeltRoom); Glide = keyframed belt ride with a self-check
+  (log "ML belt: smooth off" = it fell back to MoveTo); ML2_Preload (uefn/build_preload.py) loads all 47 switchable materials with the level; 186 flat pieces cast no shadow.
+- Event skies: more, paler fill light (sky_events_bright.py, build_wave_show.py).
+- Test schedule only: each event sends one titled monster (MeltdownTestAt >= 0). Setting MeltdownTestAt to -1 before publishing turns it off.
+- OPEN: the V-Bucks wheel spin breaks Epic's rules, see FEATURE-IDEAS-2026-12-22.md. Waiting for zaiyh.
+
 ## State now (all untested in game: zaiyh's playtest 2 is next)
 See PLAYTEST-1-FIXES.md for the full checklist and what each item became.
 - Island settings: no building, no mantling or wall-climbing, infinite durability. The HUD Controller hides the minimap and other clutter.

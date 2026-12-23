@@ -175,3 +175,14 @@ Alone:
 With a second player:
 - [ ] In their lab you can only steal (other prompts may still show; tell me if they do anything).
 - [ ] Slap, trap, turret and cloak on another player.
+
+## Rain, titles, less lag (new 2026-12-22 night, never played)
+- [ ] Every event and bought wave has its own rain: blood, acid, fire, sparks, heavy rain, slime, snow (Frozen), ash (Shadow). It follows you, and it's dry inside labs.
+- [ ] Rain, fire and wind sounds play with it and stop after. SFX off mutes them.
+- [ ] Any coloured straight lines across the map? There should be none (tell me if you see one).
+- [ ] Blood Moon, Demon Night and Shadow wave: grass is readable, not black.
+- [ ] Titles on Secret, Extraordinary and ???: DESTROYER (orange), DEMON (red), ANGEL (light blue), OMNIPOTENT (gold) under the name. While testing, every event sends one down the belt.
+- [ ] A titled monster costs more and earns more; the title is still there after buying, fusing, stealing and rejoining.
+- [ ] Name signs turn to face you, on the belt and in the labs.
+- [ ] The belt ride looks smooth. If it stutters or a monster jumps, tell me.
+- [ ] Less lag than last time, most of all when an event starts?

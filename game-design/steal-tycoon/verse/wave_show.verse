@@ -34,6 +34,19 @@ WaveMat(Look:int):material =
     else if (Look = 8) then Materials.MI_Wave_Shadow{}
     else Materials.MI_Wave_Toxic{}
 
+# What falls from the sky (uefn/build_rain.py).
+RainMat(Look:int):material =
+    if (Look = 1) then Materials.MI_Rain_Blood{}
+    else if (Look = 3) then Materials.MI_Rain_Demon{}
+    else if (Look = 4) then Materials.MI_Rain_Meteor{}
+    else if (Look = 5) then Materials.MI_Rain_Storm{}
+    else if (Look = 6) then Materials.MI_Rain_Meltdown{}
+    else if (Look = 7) then Materials.MI_Rain_Frozen{}
+    else if (Look = 8) then Materials.MI_Rain_Shadow{}
+    else Materials.MI_Rain_Toxic{}
+# Its sound: 0 rain, 1 fire, 2 wind.
+RainNoise(Look:int)<transacts>:int = if (Look = 3 or Look = 4) then 1 else if (Look >= 7) then 2 else 0
+
 # A prop of the show and whether it is out right now.
 show_prop := class:
     Prop:creative_prop
@@ -43,6 +56,8 @@ ShowProps(List:[]creative_prop):[]show_prop = for (P : List) do show_prop{Prop :
 
 wave_show := class:
     Wall:creative_prop
+    Rain:creative_prop
+    RainSounds:[]audio_player_device
     Geysers:[]show_prop
     Rocks:[]show_prop
     Bolts:[]show_prop
@@ -55,6 +70,7 @@ wave_show := class:
 
     HideAll():void =
         Wall.Hide()
+        Rain.Hide()
         for (P : Geysers + Rocks + Bolts) do P.Prop.Hide()
 
     At(X:float, Y:float, Z:float)<transacts>:vector3 = Ground + vector3{X := X, Y := Y, Z := Z}
@@ -165,6 +181,12 @@ wave_show := class:
     Start(P:player, Look:int):void =
         set Scene += 1
         Rumble.Stop()
+        for (S : RainSounds) do S.Stop()
+        if (Look <= 0) then Rain.Hide()
+        else:
+            Rain.SetMaterial(RainMat(Look))
+            Rain.Show()
+            if (S := RainSounds[RainNoise(Look)]) then S.Play()
         if (Look > 0):
             Rumble.Play()
             for (N := 0..7):

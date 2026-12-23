@@ -52,7 +52,7 @@ MonsterYaw:[]float = array{30.0, -12.0, -10.0, 8.0, 0.0, 0.0, -6.0, 0.0, 5.0, -3
 # Height in cm of each monster's prop at rarity scale 1 (same order as MonsterNames), measured from the PB_Mon_ props in UEFN.
 # Trait effects are built for a 120 cm monster and scaled by Height / 120 so crowns sit on the head (2026-12-20).
 MonsterHeights:[]float = array{69.0, 149.0, 149.0, 142.0, 149.0, 96.0, 91.0, 90.0, 108.0, 83.0, 78.0, 149.0, 150.0, 146.0, 97.0, 150.0, 139.0, 138.0, 135.0, 150.0, 138.0, 133.0, 149.0, 150.0, 114.0, 141.0, 112.0, 95.0, 85.0, 130.0, 149.0, 149.0, 117.0, 149.0, 115.0, 92.0, 141.0, 74.0,
-    100.0, 85.0, 82.0, 96.0, 126.0, 102.0, 116.0, 114.0, 124.0, 120.0}
+    100.0, 85.0, 82.0, 96.0, 126.0, 102.0, 116.0, 114.0, 124.0, 150.0}
 
 # About 1 jar in 6 is mutated. Prism is the old "Rainbow x10".
 # Order = save format (jars store the index): only ever append. About half of belt monsters are variants (zaiyh 2026-12-19: 1 in 3 still felt rare).
@@ -90,6 +90,24 @@ Traits:[]trait_info = array:
     trait_info{Name := "Giant",       Chance := 0.5, Mult := 4.0}
     trait_info{Name := "Demon",       Chance := 0.02, Mult := 5.0}   # ~0.1% of Star Side spawns; mostly from the DEMON NIGHT event (zaiyh 2026-12-20)
 
+# Titles (zaiyh 2026-12-22, "4 titles: Destroyer, Demon, Angel, Omnipotent"): a rank on top of the top ranks, shown in its own colour
+# under the monster's name like Steal the Brainrot's. It costs more and earns more. Order = save format: only ever append.
+title_info := struct<computes>:
+    Name:string       # "" = none
+    Chance:float      # % of Secret, Extraordinary and ??? monsters
+    Mult:float        # income
+    CostMult:float
+
+Titles:[]title_info = array:
+    title_info{Name := "",           Chance := 60.0, Mult := 1.0, CostMult := 1.0}
+    title_info{Name := "DESTROYER",  Chance := 18.0, Mult := 1.5, CostMult := 1.4}
+    title_info{Name := "DEMON",      Chance := 12.0, Mult := 2.0, CostMult := 1.8}
+    title_info{Name := "ANGEL",      Chance := 7.0,  Mult := 3.0, CostMult := 2.5}
+    title_info{Name := "OMNIPOTENT", Chance := 3.0,  Mult := 5.0, CostMult := 4.0}
+
+TitleFrom:int = 6   # Secret and rarer
+RollTitle(Rarity:int):int = if (Rarity < TitleFrom) then 0 else PickWeighted(for (T : Titles) do T.Chance, 1.0)
+
 # Trait weights after luck: trait i's chance grows by (1 + Luck/400)^i, so luck helps Giant/Demon most
 # (luck 100: Demon x7.5, Crowned x1.25). Index 0 is never picked: every Star Side spawn has a trait.
 TraitWeights(Luck:int)<transacts>:[]float =
@@ -115,6 +133,7 @@ jar_roll := struct:
     Mutation:int
     Species:int = -1  # index into MonsterNames; -1 = first of the rarity's pool
     Trait:int = 0     # index into Traits; 0 = none (main belt)
+    Title:int = 0     # index into Titles; 0 = none
 
 RollJar(RareBoost:float, MutationBoost:float):jar_roll =
     Rar := PickWeighted(for (R : Rarities) do R.Weight, RareBoost)
@@ -134,7 +153,7 @@ RollLucky(Luck:int, MutBoost:float, Featured:int, ?Featured2:int = -1, ?Star:log
     Rar := PickWeighted(RarityWeights(Luck, Star), 1.0)
     Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, S := R.Pool[GetRandomInt(0, N - 1)]) then S else -1
     MutW := for (I -> M : Mutations) do (if (I = Featured or I = Featured2) then Max(M.Weight * 10.0, 12.0) else M.Weight)
-    jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp}
+    jar_roll{Rarity := Rar, Mutation := PickWeighted(MutW, MutBoost), Species := Sp, Title := RollTitle(Rar)}
 
 # Star Side: a normal lucky roll plus a trait (PickWeighted with Boost 0 never picks index 0 = none).
 # FeaturedTrait > 0 (an event like DEMON NIGHT): that trait's weight x95, so Demon goes from ~0.1% to ~10% of Star Side spawns (zaiyh: about 1 in 10).
@@ -142,7 +161,7 @@ RollStar(Luck:int, MutBoost:float, Featured:int, ?FeaturedTrait:int = 0, ?Featur
     J := RollLucky(Luck, MutBoost, Featured, ?Featured2 := Featured2, ?Star := true)
     W := for (I -> X : TraitWeights(Luck)) do (if (I = FeaturedTrait, I > 0) then X * 95.0 else X)
     T := Max(1, PickWeighted(W, 1.0))
-    jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T}
+    jar_roll{Rarity := J.Rarity, Mutation := J.Mutation, Species := J.Species, Trait := T, Title := J.Title}
 
 # The monster this roll shows (falls back to the rarity's first monster for old saves).
 SpeciesOf(J:jar_roll)<transacts>:int =
@@ -152,9 +171,15 @@ SpeciesOf(J:jar_roll)<transacts>:int =
 
 JarIncome(J:jar_roll)<transacts>:float =
     Tm := if (T := Traits[J.Trait]) then T.Mult else 1.0
-    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Income * M.Mult * Tm else 0.0
+    Ti := if (T := Titles[J.Title]) then T.Mult else 1.0
+    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Income * M.Mult * Tm * Ti else 0.0
 
-JarLabel(J:jar_roll):string =
+TitleName(J:jar_roll):string = if (T := Titles[J.Title]) then T.Name else ""
+
+# "OMNIPOTENT Frozen Secret Valerie"; JarName is the same without the title.
+JarLabel(J:jar_roll):string = if (J.Title > 0) then "{TitleName(J)} {JarName(J)}" else JarName(J)
+
+JarName(J:jar_roll):string =
     if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):
         Mon := if (N := MonsterNames[SpeciesOf(J)]) then N else "Monster"
         Base := if (M.Name = "") then "{R.Name} {Mon}" else "{M.Name} {R.Name} {Mon}"

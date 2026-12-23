@@ -32,3 +32,12 @@ save('Meteor_Hit', room(at(at(fall, boom(2.0, 130, 34), .75, 1.6), rub, .8, .8),
 n = 8 * SR; t = np.arange(n) / SR; f = np.fft.rfftfreq(n, 1 / SR); amp = np.exp(-(np.maximum(f - 160, 0) / 120) ** 2) * (np.maximum(f, 25) / 60) ** -.6 * (f > 24); ph = rng.uniform(0, 6.283, len(f)); x = np.fft.irfft(amp * np.exp(1j * ph) * rng.rayleigh(1, len(f)), n)
 sh = np.exp(-((f - 1500) / 700) ** 2); y = np.fft.irfft(sh * np.exp(1j * rng.uniform(0, 6.283, len(f))), n); x = x / np.abs(x).max() * (.75 + .25 * np.sin(2 * np.pi * t / 4)) + .12 * y / np.abs(y).max() * (.5 + .5 * np.sin(2 * np.pi * t * .5)) ** 2 + .3 * np.sin(2 * np.pi * 55 * t) * (.6 + .4 * np.sin(2 * np.pi * t * .25))
 save('Rumble', x, .8, 0)
+# weather loops for the event rain (uefn/build_rain.py): 8 s each. band() noise repeats exactly and the drops/crackles wrap round, so the loop has no seam
+def specks(n, count, lo, hi, dur, gmin):
+    z = np.zeros(n)
+    for _ in range(count): k = int(rng.uniform(.4, 1.6) * dur * SR); q = np.arange(k) / SR; b = np.sin(2 * np.pi * rng.uniform(lo, hi) * q + rng.uniform(0, 6)) * np.exp(-q * 5 / dur) * rng.uniform(gmin, 1) ** 3; i = rng.integers(n); z[(i + np.arange(k)) % n] += b
+    return z / np.abs(z).max()
+n8 = 8 * SR; t8 = np.arange(n8) / SR; slow = lambda k, ph: .5 + .5 * np.sin(2 * np.pi * k * t8 / 8 + ph)   # whole turns per loop
+save('Rain_Loop', .55 * band(n8, 900, 9000, -.45) + .3 * band(n8, 150, 700, -.4) + .55 * specks(n8, 2600, 1800, 6500, .012, .2), .8, 0)
+save('Fire_Loop', .5 * band(n8, 60, 420, -.6) * (.55 + .45 * slow(3, 0) * slow(5, 1)) + .16 * band(n8, 700, 5000, -.4) + .9 * specks(n8, 170, 900, 5200, .02, .1), .8, 0)
+save('Wind_Loop', band(n8, 180, 620, -.3) * (.25 + .75 * slow(1, 0) * slow(2, 1)) + .5 * band(n8, 700, 1500, -.4) * slow(2, 2) * slow(3, .5), .8, 0)

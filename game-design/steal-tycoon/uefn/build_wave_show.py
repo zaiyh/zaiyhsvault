@@ -73,7 +73,7 @@ if PART == 'skies':
     A = {a.get_actor_label(): a for a in S.get_all_level_actors()}; D = 'CreativeDeviceTools.CreativeDeviceSubsystem.'; bad = []; col = lambda c: f'(R={c[0]},G={c[1]},B={c[2]},A=1.0)'
     SK = {  # copied from the Toxic Storm sky: sun colour + strength, fill colour + strength, sky low / mid / high, fog, cloud light / shadow, stars
         0: ('ToxicWave', None), 1: ('FrozenWave', ((.80, .93, 1), 10.5, (.72, .88, 1), 3.2, (.72, .95, 1), (.16, .55, 1), (.03, .12, .55), (.55, .80, 1), (.92, .98, 1), (.30, .50, .90), 0)),
-        2: ('ShadowWave', ((.78, .58, 1), 8.6, (.66, .52, 1), 3.4, (.78, .22, 1), (.26, .04, .60), (.04, 0, .16), (.35, .10, .60), (.80, .48, 1), (.18, .05, .40), 3))}
+        2: ('ShadowWave', ((.78, .58, 1), 8.6, (.82, .74, 1), 5.5, (.78, .22, 1), (.26, .04, .60), (.04, 0, .16), (.35, .10, .60), (.80, .48, 1), (.18, .05, .40), 3))}
     for i, (nm, v) in SK.items():
         l = f'ML2_WaveSky{i}'
         if l in A: S.destroy_actor(A[l])

@@ -137,7 +137,8 @@ SpinOddsText():string =
     Out + "(Free Mutation: each of the 12 mutations equally likely; your monster keeps the better one)"
 
 JarCost(J:jar_roll):float =
-    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult else 0.0
+    Ti := if (T := Titles[J.Title]) then T.CostMult else 1.0
+    if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]) then R.Cost * M.Mult * Ti else 0.0
 
 shelf_slot := class:
     var Roll:?jar_roll = false
@@ -338,7 +339,10 @@ monster_lab_game := class(creative_device):
     @editable LookKits:[]creative_prop = array{}
     @editable ShelfTags:[]billboard_device = array{}      # floating tag per plinth, same order as ShelfJars
     @editable BeltTags:[]billboard_device = array{}       # floating tag per belt slot
-    @editable TagHeight:float = 55.0                      # cm from the monster's head to the tag text centre
+    @editable TitleTags:[]billboard_device = array{}      # build_titles.py: pre-coloured, Destroyer..Omnipotent
+    @editable TitlePoolSizes:[]int = array{12, 8, 6, 4}   # TitleTags per title, same order
+    @editable TitleUp:float = -45.0                       # puts the title on the tag's empty second line (measured in the editor)
+    @editable TagHeight:float = 75.0                      # cm from the monster's head to the tag text centre
     @editable TagLift:float = 113.0                       # billboard text offset: 81 cm x the tag actors' 1.4 scale
     @editable TagCeilingZ:float = 1470.0                  # glass labs: inside a lab the tag text centre stays ~80 cm under the floor-2 slab (1552)
     @editable LabFrontY:float = 2452.0                    # |Y| past the lab fronts = inside a lab
@@ -401,6 +405,8 @@ monster_lab_game := class(creative_device):
     @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
     # Waves and events (wave_show.verse): props waiting under the map, three wave skies (Toxic, Frozen, Shadow) and the sounds.
     @editable WaveWall:creative_prop = creative_prop{}
+    @editable Rain:creative_prop = creative_prop{}        # build_rain.py: blood, acid, fire, sparks, rain, slime, snow or ash, by look
+    @editable RainSounds:[]audio_player_device = array{}  # rain, fire, wind loops
     @editable Geysers:[]creative_prop = array{}
     @editable ShowRocks:[]creative_prop = array{}
     @editable ShowBolts:[]creative_prop = array{}
@@ -559,6 +565,8 @@ monster_lab_game := class(creative_device):
     var PoolUser:[]int = array{}   # per ColorTags entry: the tag key using it, -1 = free
     var KeyPool:[]int = array{}    # per tag key: its ColorTags index, -1 = its white tag
     var BeltMon:[]?creative_prop = array{}
+    var TitleUser:[]int = array{}  # per TitleTags entry: the tag key using it, -1 = free
+    var SmoothBelt:logic = true    # keyframed belt rides work here (Glide checks)
 
     # ---------- monster props ----------
     # The old jar prop now shows SM_Aura: a rarity-coloured glow column around the monster, fading upward.
@@ -591,7 +599,66 @@ monster_lab_game := class(creative_device):
         else false
     TagOf(Key:int)<transacts>:?billboard_device =
         if (I := KeyPool[Key], I >= 0, T := ColorTags[I]) then option{T} else WhiteTag(Key)
+    TitleOf(Key:int)<transacts>:?billboard_device =
+        var Found:?billboard_device = false
+        for (I -> U : TitleUser, U = Key, T := TitleTags[I]) do set Found = option{T}
+        Found
+    ReleaseTitle(Key:int):void =
+        for (I -> U : TitleUser, U = Key, T := TitleTags[I]):
+            T.HideText()
+            if (set TitleUser[I] = -1) {}
+    # The title's own coloured line, or none: no title, or that pool is empty (the name then starts with the title instead).
+    TakeTitle(Key:int, Title:int):?billboard_device =
+        ReleaseTitle(Key)
+        var Got:int = -1
+        if (Title > 0):
+            var Start:int = 0
+            for (I := 0..Title - 2, N := TitlePoolSizes[I]) do set Start += N
+            End := if (N := TitlePoolSizes[Title - 1]) then Start + N else Start
+            for (I := Start..End - 1, Got < 0, U := TitleUser[I], U < 0) do set Got = I
+            if (Got >= 0, set TitleUser[Got] = Key) {}
+        if (T := TitleTags[Got]) then option{T} else false
+    # A Fortnite billboard points one fixed way, so from beside the belt the tags were edge-on. Tags turn to the nearest player.
+    FaceRot(At:vector3, Keep:rotation)<transacts>:rotation =
+        var Best:float = 4000.0
+        var Rot:rotation = Keep
+        for (P : GetPlayspace().GetPlayers(), Ch := P.GetFortCharacter[], Eye := Ch.GetTransform().Translation, D := DistanceXY(Eye, At), D < Best, D > 60.0):
+            set Best = D
+            set Rot = MakeRotationFromYawPitchRollDegrees(RadiansToDegrees(ArcTan(Eye.Y - At.Y, Eye.X - At.X)) + 90.0, 0.0, 0.0)
+        Rot
+    # Tags of monsters standing in the labs (moving ones turn as they move). Only sends a move when the player has gone round ~12 degrees.
+    FaceTags()<suspends>:void =
+        loop:
+            Sleep(0.4)
+            for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, Idx := L * ShelvesPerLab + S, Home := ShelfHome[Idx], T := TagOf(Idx)?):
+                Now := T.GetTransform().Rotation
+                if (Distance(FaceRot(Home.Translation, Now).GetLocalForward(), Now.GetLocalForward()) > 0.2) then spawn{ MoveTag(Idx, Home.Translation, Roll, 0.3) }
+    # A belt tag's ride, in half-second steps so it can keep turning; every step aims at where the monster will be by then.
+    RideTag(Key:int, Roll:jar_roll, From:vector3, To:vector3, Secs:float)<suspends>:void =
+        T0 := GetSimulationElapsedTime()
+        loop:
+            Was := GetSimulationElapsedTime()
+            Done := (Was - T0) / Secs
+            if (Done >= 0.999) then break
+            Next := Min(1.0, Done + 0.5 / Secs)
+            MoveTag(Key, From + (To - From) * Next, Roll, Max(0.05, (Next - Done) * Secs))
+            if (GetSimulationElapsedTime() <= Was) then Sleep(0.1)   # the move was refused
+    # On the tag's second line, 5 cm in front of it: two signs in the same plane flicker black.
+    TitleAt(Tag:vector3, Rot:rotation)<transacts>:transform =
+        transform{Translation := Tag + vector3{X := 0.0, Y := 0.0, Z := TitleUp} - Rot.GetLocalRight() * 5.0, Rotation := Rot, Scale := vector3{X := 1.4, Y := 1.4, Z := 1.4}}
+    # Moves a monster's floating text, with its title line if it has one.
+    MoveTag(Key:int, Pos:vector3, Roll:jar_roll, Secs:float)<suspends>:void =
+        At := TagAt(Pos, Roll)
+        Rot := FaceRot(At, if (T := TagOf(Key)?) then T.GetTransform().Rotation else IdentityRotation())   # one angle for both signs
+        sync:
+            block:
+                if (T := TagOf(Key)?) then T.MoveTo(At, Rot, Secs) else Sleep(Secs)
+            block:
+                if (T := TitleOf(Key)?):
+                    To := TitleAt(At, Rot)
+                    T.MoveTo(To.Translation, To.Rotation, Secs)
     ReleaseTag(Key:int):void =
+        ReleaseTitle(Key)
         if (T := TagOf(Key)?) then T.HideText()
         if (I := KeyPool[Key], I >= 0, set PoolUser[I] = -1, set KeyPool[Key] = -1) {}
     TakeTag(Key:int, Rarity:int):?billboard_device =
@@ -605,16 +672,24 @@ monster_lab_game := class(creative_device):
             for (I := Start..End - 1, Got < 0, U := PoolUser[I], U < 0) do set Got = I
             if (Got >= 0, set PoolUser[Got] = Key, set KeyPool[Key] = Got) {}
             TagOf(Key)
-    TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1):string =
-        Head := "{JarLabel(Roll)}\n+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
-        if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
+    TagText(Roll:jar_roll, Price:logic, ?Lv:int = 1, ?TitleLine:logic = false):string =
+        Pay := "+${Short(JarIncome(Roll) * LevelMult(Lv))}/s"
+        Head := "{JarLabel(Roll)}\n{Pay}"
+        # a sign shows three lines at most: name, the empty line the title fills, money and price together
+        if (TitleLine?) then "{JarName(Roll)}\n \n{Pay}  {if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
+        else if (not Price?) then "{Head}\nWORTH ${Short(JarCost(Roll))}"
         else if (R := Rarities[Roll.Rarity], R.Buyable?) then "{Head}\nCOST ${Short(JarCost(Roll))}"
         else "{Head}\nSTEAL ONLY"
     ShowTag(Key:int, Roll:jar_roll, Pos:vector3, Price:logic, ?Lv:int = 1):void =
         Lent := TakeTag(Key, Roll.Rarity)
         if (T := Lent?):
-            T.SetText(MakeMsg(TagText(Roll, Price, ?Lv := Lv)))
-            if (T.TeleportTo[TagAt(Pos, Roll), T.GetTransform().Rotation]) {}
+            Line := TakeTitle(Key, Roll.Title)
+            if (Ti := Line?):
+                Ti.SetText(MakeMsg(TitleName(Roll)))
+                if (Ti.TeleportTo[TitleAt(TagAt(Pos, Roll), FaceRot(Pos, T.GetTransform().Rotation))]) {}
+                Ti.ShowText()
+            T.SetText(MakeMsg(TagText(Roll, Price, ?Lv := Lv, ?TitleLine := if (Line?) then true else false)))
+            if (T.TeleportTo[TagAt(Pos, Roll), FaceRot(Pos, T.GetTransform().Rotation)]) {}
             T.ShowText()
     # Each species' own cry, straight into these players' ears (the devices are Instigator Only, no distance fade): buying,
     # grabbing one to steal, getting it home. 2026-12-22: as quiet sounds in the world zaiyh never heard one.
@@ -631,7 +706,7 @@ monster_lab_game := class(creative_device):
     # A shelf tag shows the monster's levelled income (playtest 2026-12-20: it stayed at the level-1 figure).
     RefreshShelfTag(L:int, S:int):void =
         if (Lab := Labs[L], Slot := Lab.Slots[S], Roll := Slot.Roll?, T := TagOf(L * ShelvesPerLab + S)?):
-            T.SetText(MakeMsg(TagText(Roll, false, ?Lv := Slot.Level)))
+            T.SetText(MakeMsg(TagText(Roll, false, ?Lv := Slot.Level, ?TitleLine := if (TitleOf(L * ShelvesPerLab + S)?) then true else false)))
     HideShelfTag(Idx:int):void =
         ReleaseTag(Idx)
     BeltRot()<transacts>:rotation = MakeRotationFromYawPitchRollDegrees(-90.0, 0.0, 0.0)
@@ -670,9 +745,13 @@ monster_lab_game := class(creative_device):
 
     # Fortnite allows 100 spawned props per device, and monsters, traps and these effects share that. Effects only get what a
     # full set of monsters and traps leaves over, so a monster never fails to appear on a full server.
+    # Belt slots in use: all 13, but 11 once all 8 labs are owned, so monsters and traps stay within the 100.
+    BeltRoom()<transacts>:int =
+        Owned := for (Lab : Labs, Lab.Owner?) do Lab
+        Min(BeltButtons.Length, 99 - Owned.Length * (ShelvesPerLab + TrapMax))
     FxRoom()<transacts>:int =
         Owned := for (Lab : Labs, Lab.Owner?) do 1
-        99 - BeltButtons.Length - Owned.Length * (ShelvesPerLab + TrapMax)
+        99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax)
 
     SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
         if (FxLive < FxRoom(), M := Mon?, Asset := TraitFx[Trait]):
@@ -683,11 +762,20 @@ monster_lab_game := class(creative_device):
 
     FollowFx(M:creative_prop, Fx:creative_prop)<suspends>:void =
         set FxLive += 1
+        var Was:vector3 = M.GetTransform().Translation
         loop:
             if (not M.IsValid[]) then break
             if (FxLive > FxRoom()) then break   # more players joined
             X := M.GetTransform()
-            Fx.MoveTo(X.Translation, X.Rotation, 0.1)
+            Fxt := Fx.GetTransform()
+            Moved := X.Translation - Was
+            set Was = X.Translation
+            if (Moved.Length() < 0.5, Distance(Fxt.Translation, X.Translation) < 1.0, Distance(Fxt.Rotation.GetLocalForward(), X.Rotation.GetLocalForward()) < 0.02):
+                Sleep(0.2)   # standing still: nothing to send (it was 10 moves a second per effect, forever)
+            else:
+                # one step ahead, so the effect sits on a walking monster instead of trailing behind it
+                Ahead := if (Moved.Length() < 120.0) then X.Translation + Moved else X.Translation
+                Fx.MoveTo(Ahead, X.Rotation, 0.1)
         Fx.Dispose()
         set FxLive -= 1
 
@@ -708,7 +796,8 @@ monster_lab_game := class(creative_device):
         for (L := 0..Doors.Length - 1) do ShowLook(L, 0)   # every theme kit starts hidden
         for (T : TurretTimers) do T.HideText()
         for (T : ShelfTags) do T.HideText()
-        for (T : ColorTags) do T.HideText()
+        for (T : ColorTags + TitleTags) do T.HideText()
+        set TitleUser = for (T : TitleTags) do -1
         ListenBarTriggers()
         set PoolUser = for (T : ColorTags) do -1
         set KeyPool = for (K := 0..ShelfTags.Length + BeltTags.Length - 1) do -1
@@ -785,6 +874,7 @@ monster_lab_game := class(creative_device):
         spawn{ RunBelt() }
         spawn{ RunStarSide() }
         spawn{ EventLoop() }
+        spawn{ FaceTags() }
         spawn{ ShowLoop() }
         spawn{ CheckWheel() }
         spawn{ SaveLoop() }
@@ -826,8 +916,8 @@ monster_lab_game := class(creative_device):
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
             CountPages(P)
-            for (S -> Full : Save.Jars, Full >= 0, Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
-                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr}, Home.Translation, -1)
+            for (S -> Whole : Save.Jars, Whole >= 0, Ti := Quotient[Whole, 1000000000], Full := Mod[Whole, 1000000000], Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
+                PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr, Title := Ti}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
                 RefreshShelfTag(Free, S)
             if (Save.SavedAt > 0.0, FreeLab := Labs[Free]) then OfflineEarnings(P, FreeLab, GetSecondsSinceEpoch() - Save.SavedAt)
@@ -1468,7 +1558,7 @@ monster_lab_game := class(creative_device):
     ToggleSfx(P:player):void =
         Off := if (SfxOff[P]?) then false else true
         if (set SfxOff[P] = Off) {}
-        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound}):
+        for (D : StealAlarms + array{RareAlert, StealAlarm, SlapSound, ZapSound, CloakSound, WaveSound, EventSound, RumbleSound, ThunderSound, MeteorSound, WheelSound} + RainSounds):
             if (Off?) then D.Register(P) else D.Unregister(P)
 
     # shortcut: monster tags are shared billboards (one per monster for everyone), so they can't be hidden per player.
@@ -2268,7 +2358,7 @@ monster_lab_game := class(creative_device):
             Rar := if (Dice < Odds(0)) then T else Min(T + 1, Rarities.Length - 1)
             Mut := if (Dice >= Odds(1)) then GetRandomInt(1, Mutations.Length - 1) else (if (Dice < Odds(0)) then RollJar(1.0, 1.0).Mutation else 0)
             Sp := if (R := Rarities[Rar], N := R.Pool.Length, N > 0, X := R.Pool[GetRandomInt(0, N - 1)]) then X else -1
-            Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp}
+            Roll := jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Title := RollTitle(Rar)}
             if (Home := ShelfHome[L * ShelvesPerLab + S0]) then PlaceJar(L, S0, Roll, Home.Translation, -1)
             Milestone(P, Rar)
             SavePlayer(P)
@@ -2342,7 +2432,7 @@ monster_lab_game := class(creative_device):
             if (Slot := Lab.Slots[Pick], Roll := Slot.Roll?, Home := ShelfHome[L * ShelvesPerLab + Pick]):
                 Rolled := GetRandomInt(1, Mutations.Length - 1)   # each equally likely: this exact rule is shown in the wheel odds
                 Mut := if (NewM := Mutations[Rolled], OldM := Mutations[Roll.Mutation], NewM.Mult < OldM.Mult) then Roll.Mutation else Rolled   # keeps the better one
-                New := jar_roll{Rarity := Roll.Rarity, Mutation := Mut, Species := Roll.Species, Trait := Roll.Trait}
+                New := jar_roll{Rarity := Roll.Rarity, Mutation := Mut, Species := Roll.Species, Trait := Roll.Trait, Title := Roll.Title}
                 ReplaceShelfRoll(L, Pick, New)
                 SavePlayer(P)
                 Notify(P, "FREE MUTATION: you now have {JarLabel(New)}!")
@@ -2389,6 +2479,7 @@ monster_lab_game := class(creative_device):
             set EventLeft = Secs
             EventSound.Play()
             BigWave(E.Belt)
+            if (MeltdownTestAt >= 0.0) then spawn{ ForceBelt(6 + (Mod[I, 3] or 0), ?Title := 1 + (Mod[I, 4] or 0)) }   # test schedule only: each event shows off one title
             EvLook := EventLook(I)   # Blood Moon / Toxic lab looks
             if (EvLook > 0) then for (L := 0..Doors.Length - 1) do ShowLook(L, EvLook)
             for (P : GetPlayspace().GetPlayers()) do Notify(P, "{E.Name} for {EventMins(Secs)} min! {E.Pitch}")
@@ -2422,7 +2513,7 @@ monster_lab_game := class(creative_device):
     ShowLoop()<suspends>:void =
         if (Seg := BeltSegs[0]):
             G := Seg.GetTransform().Translation
-            New := wave_show{Wall := WaveWall, Geysers := ShowProps(Geysers), Rocks := ShowProps(ShowRocks), Bolts := ShowProps(ShowBolts), Rumble := RumbleSound, Thunder := ThunderSound, Boom := MeteorSound, Ground := vector3{X := 0.0, Y := G.Y, Z := G.Z}}
+            New := wave_show{Wall := WaveWall, Rain := Rain, RainSounds := RainSounds, Geysers := ShowProps(Geysers), Rocks := ShowProps(ShowRocks), Bolts := ShowProps(ShowBolts), Rumble := RumbleSound, Thunder := ThunderSound, Boom := MeteorSound, Ground := vector3{X := 0.0, Y := G.Y, Z := G.Z}}
             New.HideAll()
             set Stage = option{New}
             var Key:int = 0       # the look, +100 during an event (a Toxic Storm can end while a Toxic wave goes on)
@@ -2484,13 +2575,13 @@ monster_lab_game := class(creative_device):
             Sleep(0.25)
 
     # Meltdown: one guaranteed Mythic/Secret walks the belt.
-    ForceBelt(Rarity:int)<suspends>:void =
-        RideBelt(FreeBelt(), ?ForceRarity := Rarity)
+    ForceBelt(Rarity:int, ?Title:int = 0)<suspends>:void =
+        RideBelt(FreeBelt(), ?ForceRarity := Rarity, ?ForceTitle := Title)
 
     # The next free belt slot, waiting for one if all are out.
     FreeBelt()<suspends>:belt_item =
         loop:
-            for (Item : BeltItems, not Item.Active?) do return Item
+            for (I -> Item : BeltItems, I < BeltRoom(), not Item.Active?) do return Item
             Sleep(0.2)
 
     # A meteor / lightning bolt hits one random monster at home that doesn't have a trait yet.
@@ -2519,7 +2610,7 @@ monster_lab_game := class(creative_device):
                     B.Dispose()
             # re-check: it may have been sold, stolen or picked up while the strike fell
             if (Lab := Labs[Hit(0)], Slot := Lab.Slots[Hit(1)], Roll := Slot.Roll?, Roll.Trait = 0, not Slot.Busy?, not Slot.Walking?, P := Lab.Owner?):
-                New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait}
+                New := jar_roll{Rarity := Roll.Rarity, Mutation := Roll.Mutation, Species := Roll.Species, Trait := Trait, Title := Roll.Title}
                 ReplaceShelfRoll(Hit(0), Hit(1), New)
                 SavePlayer(P)
                 What := if (Trait = 7) then "A METEOR" else "LIGHTNING"
@@ -2677,7 +2768,7 @@ monster_lab_game := class(creative_device):
         loop:
             Sleep(SpawnEvery)
             var Free:int = -1
-            for (I -> Item : BeltItems, Free < 0, not Item.Active?) do set Free = I
+            for (I -> Item : BeltItems, Free < 0, I < BeltRoom(), not Item.Active?) do set Free = I
             if (Item := BeltItems[Free]) then spawn{ RideBelt(Item) }
 
     # Star Side spawns use the same belt slots; they start at the gate and walk the path onto the main belt.
@@ -2689,7 +2780,7 @@ monster_lab_game := class(creative_device):
                 Item := FreeBelt()
                 spawn{ RideBelt(Item, ?FromGate := option{Gate.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 60.0}}) }
 
-    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1)<suspends>:void =
+    RideBelt(Item:belt_item, ?FromGate:?vector3 = false, ?ForceRarity:int = -1, ?ForceTitle:int = 0)<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
             Ev := CurEvent()
             Feat := BeltFeatured()
@@ -2698,7 +2789,7 @@ monster_lab_game := class(creative_device):
             Feat1 := if (F := Feat[1]) then F else -1
             set Item.Roll = if (FromGate?) then RollStar(BeltLuck() + Ev.Luck, MutB, Feat0, ?FeaturedTrait := Ev.FeaturedTrait, ?Featured2 := Feat1) else RollLucky(BeltLuck() + Ev.Luck, MutB, Feat0, ?Featured2 := Feat1)
             if (ForceRarity >= 0, R := Rarities[ForceRarity], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)]):
-                set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait}
+                set Item.Roll = jar_roll{Rarity := ForceRarity, Mutation := Item.Roll.Mutation, Species := Sp, Trait := Item.Roll.Trait, Title := if (ForceTitle > 0) then ForceTitle else RollTitle(ForceRarity)}
             set Item.Active = true
             # Star lane (zaiyh 2026-12-21, like STB's clover lane): gate -> forward along the lane -> turn -> onto the main belt.
             Merge := BeltStart() + vector3{X := StarMergeAt, Y := 0.0, Z := 0.0}
@@ -2742,14 +2833,37 @@ monster_lab_game := class(creative_device):
 
     RideLeg(Item:belt_item, To:vector3, Low:vector3, Secs:float, ?Rot:rotation = BeltRot())<suspends>:void =
         if (Jar := BeltJars[Item.Index], B := BeltButtons[Item.Index]):
+            Here := Jar.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 34.0}   # undoes RingAt
             if (M := BeltMon[Item.Index]?, M.TeleportTo[M.GetTransform().Translation, Aim(Item.Roll, Rot)]) {}
             sync:
-                Jar.MoveTo(RingAt(To, IdentityRotation(), ?Sc := AuraScale(Item.Roll)), Secs)
+                Glide(Jar, RingAt(To, IdentityRotation()).Translation, IdentityRotation(), Secs)
                 B.MoveTo(To + BtnUp, IdentityRotation(), Secs)
                 block:
-                    if (M := BeltMon[Item.Index]?) then M.MoveTo(FeetAt(To), Aim(Item.Roll, Rot), Secs)
-                block:
-                    if (T := TagOf(BeltKey(Item.Index))?) then T.MoveTo(TagAt(To, Item.Roll), T.GetTransform().Rotation, Secs)
+                    if (M := BeltMon[Item.Index]?) then Glide(M, FeetAt(To), Aim(Item.Roll, Rot), Secs)
+                RideTag(BeltKey(Item.Index), Item.Roll, Here, To, Secs)
+
+    # A straight ride drawn on every frame (MoveTo only moves on server ticks, which looks choppy). After a second it checks the
+    # prop is where it should be; if not, this one and every later ride use MoveTo.
+    Glide(Prop:creative_prop, To:vector3, Rot:rotation, Secs:float)<suspends>:void =
+        From := Prop.GetTransform().Translation
+        if (SmoothBelt?, Secs > 2.0, Anim := Prop.GetAnimationController[]):
+            var Going:logic = true
+            defer:
+                if (Going?) then Anim.Stop()   # bought on the way
+            Anim.SetAnimation(array{keyframe_delta{DeltaLocation := To - From, DeltaRotation := IdentityRotation(), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}}, ?Mode := animation_mode.OneShot)
+            Anim.Play()
+            Sleep(1.0)
+            Off := Distance(Prop.GetTransform().Translation, From + (To - From) * (1.0 / Secs))
+            if (Off > 150.0):
+                if (SmoothBelt?) then Print("ML belt: smooth off, {Off} cm out")
+                set SmoothBelt = false
+                set Going = false
+                Prop.MoveTo(To, Rot, Secs - 1.0)
+            else:
+                Sleep(Secs - 1.0)
+                set Going = false
+        else:
+            Prop.MoveTo(To, Rot, Secs)
 
     BeltPressed(A:agent, I:int):void =
         if (P := player[A], Item := BeltItems[I], Item.Active?, L := LabOf[P], Lab := Labs[L]):
@@ -2908,8 +3022,8 @@ monster_lab_game := class(creative_device):
                 else:
                     Ring.MoveTo(RingAt(To, IdentityRotation()), Time)
             block:
-                if (T := TagOf(Idx)?, Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
-                    T.MoveTo(TagAt(To, Roll), T.GetTransform().Rotation, Time)
+                if (Lab := Labs[Quotient[Idx, ShelvesPerLab]], Slot := Lab.Slots[Mod[Idx, ShelvesPerLab]], Roll := Slot.Roll?):
+                    MoveTag(Idx, To, Roll, Time)
 
     ShelfPressed(A:agent, L:int, S:int):void =
         if (P := player[A]):
@@ -2993,8 +3107,7 @@ monster_lab_game := class(creative_device):
                             Above := Ch.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := CarryHeight + 8.0 * Sin(T * 6.0)}
                             sync:
                                 Mon.MoveTo(FeetAt(Above), Aim(C.Roll, CarryRot(Ch)), 0.1)
-                                block:
-                                    if (Tag := TagOf(Idx)?) then Tag.MoveTo(TagAt(Above, C.Roll), Tag.GetTransform().Rotation, 0.1)
+                                MoveTag(Idx, Above, C.Roll, 0.1)
                         else:
                             Sleep(0.1)
 
@@ -3616,7 +3729,7 @@ monster_lab_game := class(creative_device):
     SavePlayer(P:player):void =
         if (P.IsActive[], L := LabOf[P], Lab := Labs[L], C := Cash[P], R := Rebirths[P]):
             Jars := for (S -> Slot : Lab.Slots):
-                if (J := (if (Held := Slot.Roll?) then option{Held} else CarriedFrom(L, S))?) then J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
+                if (J := (if (Held := Slot.Roll?) then option{Held} else CarriedFrom(L, S))?) then J.Title * 1000000000 + J.Trait * 10000000 + (SpeciesOf(J) + 1) * 10000 + J.Rarity * 100 + J.Mutation else -1
             Tr := if (W := Tiers[P]) then W else 1
             Lk := if (N := Luck[P]) then N else 0
             Bs := if (N := BestRarity[P]) then N else -1

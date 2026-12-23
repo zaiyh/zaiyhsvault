@@ -7,6 +7,11 @@ tags: [game-design, tycoon, lessons]
 
 Newest at the top. Each lesson says what happened, the rule, and how to apply it.
 
+## Look at the whole picture after an "invisible" change (2026-12-22)
+- The hidden holder that preloads materials threw coloured lines across the map: it carried the rain materials, and they move whatever they're on. It passed validation; only the event pictures showed it.
+- Rule: anything carrying a material that moves its mesh gets drawing and movement turned off, and every "nobody will see it" change still gets a picture.
+- Rule: tinted light needs a paler fill. Pure red light on green grass is black.
+
 ## One button opens one screen (2026-12-19)
 - I built the Luck Lab as 4 world buttons (+1/+5/+10/+100), each opening the old weapon popup with one option. zaiyh: "the way you did it before is no good". The rebuild is "good": one button opens one HypeHUD screen (`LuckShop`) with all 4 rows, each showing from > to, the price and a BUY button; D-pad moves between rows, X/back closes, the player is frozen while it's open.
 - Rule: every shop or station (Lucky Wheel, rebirth, settings, collection book, gear) is one interact button plus one screen, laid out from a frame of zaiyh's STB video and styled like `MonsterShop`/`LuckShop`.

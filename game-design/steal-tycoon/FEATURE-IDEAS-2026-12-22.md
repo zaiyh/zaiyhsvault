@@ -1,0 +1,29 @@
+---
+title: Monster Lab - feature and look ideas (2026-12-22)
+tags: [game-design, tycoon, ideas]
+---
+# What to add next (zaiyh picks; nothing here is built)
+From his STB video, STB-STUDY-AND-PLAN.md and web searches on 2026-12-22. Two searches found no official December patch notes for the Fortnite version.
+
+## Fix before publishing: the paid wheel spin
+Our V-Bucks store sells a Lucky Wheel spin (100 V-Bucks, `wheel_spin` in vbucks_store.verse). Epic's guidelines forbid selling any spin, and forbid
+paid luck that improves a wheel's odds: https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite
+A search summary dates it to rule 4.4.15, 2026-01-20 (Epic's rules page needs a login, so number and date are not confirmed). Our wheel odds are fixed, so
+bought Luck is fine there. Waiting for zaiyh's yes to remove the item. The free timed spins can stay as far as we know (the page doesn't cover free wheels).
+
+## Features, best first
+1. Saturday event with a countdown board: a guaranteed ??? at a set time. STB's biggest crowds come from its Saturday events.
+2. Mystery Jar (their Lucky Block): rides the star belt, breaks open into a random monster. Bought with game cash only.
+3. Friends switch in the lab: friends can walk through your locked door.
+4. Collection rewards: finish a rarity or a variant tab, get a permanent income boost.
+5. Codes that give luck or skip a machine's wait. The code pad works but has one code (1000).
+6. Winter or New Year event: snow rain and one limited monster. The snow is already built.
+7. More than one trait on a monster (STB stacks them).
+Weak idea: trading. STB has it, but it needs safe two-sided confirming and saving, and scams are the usual complaint. Later, if ever.
+
+## Crisper look, best first
+1. zaiyh's own Fortnite settings: Performance Mode, 1080p, everything Low on an RTX 5070. DirectX 12 with High textures is the biggest jump, no work in the game.
+   Many players also use Performance Mode, so keep checking the game in it.
+2. Shop and lab signs: text resolution 3 -> 5 (the maximum).
+3. Belt and grass textures: both are noisy up close; cleaner hand-painted ones would suit the monsters better.
+4. Screens: not re-checked one by one on 2026-12-22.
