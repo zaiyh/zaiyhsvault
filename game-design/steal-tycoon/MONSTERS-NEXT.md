@@ -81,7 +81,7 @@ He sent a picture of Moka (Rosario + Vampire). Not a copy: she is someone else's
 His brief after that: PG-13, keep the white hair and red eyes, a different outfit, and a red aura. So: an original adult vampire, fully dressed,
 Monster Lab style. Name: a regular first name, not a title or monster word (zaiyh 2026-12-22); Valerie (no objection from him; a plain name can't be copyrighted, he's right). Concept pictures first, then his OK, then Meshy. 2 pictures made (381 ElevenLabs credits): refs/concepts/valerie_sheet_2026-12-22.jpg, full size in ElevenLabs flow A5JPkBVTPHbMemNC0FyE. REJECTED by zaiyh 2026-12-22 (armor, too tough). He wants her to look like a normal person: a cutesy face, more like a teenage girl, regular clothes. Redo keeps her cute, modest and fully covered. Version 2 (190 credits): refs/concepts/valerie_v2_sheet_2026-12-22.jpg, 1 hoodie, 2 varsity jacket, 3 overalls + small bat wings (my pick: reads as a vampire, not a human girl for sale; the hoodie's bat looks too much like Batman's logo). zaiyh: show him the look before anything goes into Meshy. Meshy after his OK (about 40 credits, 345 left).
 
-## Batch 4 plan: 6 low-tier monsters (zaiyh 2026-12-23: "then make some monsters"). Waiting for his OK on the picture credits
+## Batch 4 plan: 6 low-tier monsters (zaiyh 2026-12-23: "then make some monsters"). Pictures made 2026-12-23, waiting for his pick
 Why low tiers: Common, Uncommon and Rare are 97% of the main belt, and we have no cat, duck, snail, bunny, axolotl or fox. Same recipe as STB's line-up (refs/stb_rarity_ladder_study.jpg):
 one well-loved animal + one object you can read in a second. Ours are always lab objects. Face style as in refs/new_monsters_14.jpg (one huge eye, one sleepy eye, crooked fangs).
 | Tier | Name | Look |
@@ -93,4 +93,6 @@ one well-loved animal + one object you can read in a second. Ours are always lab
 | Rare | **Vialotl** | pink axolotl, its six gills are glowing glass vials, lab tag on the tail |
 | Rare | **Centrifox** | orange fox, its round fluffy tail is a centrifuge with six glowing test tubes in a ring |
 - Pictures: 2 each, 12 in all, about 2,300 ElevenLabs credits (380 per pair, priced 2026-12-23). Models after his pick: 35 Meshy credits each = 210 of the 270 left. Walks are free (leg_rig.py).
+- Pictures DONE (he said yes, 2,280 credits): refs/concepts/batch4_sheet_2026-12-23.jpg, full size as refs/concepts/<name>_concept_1/2.jpg. My picks: Scrubkit 2, Pipeduck 2, Snailscope 2 (clearest microscope), Bunsenbun 2 (pointed fangs), Vialotl 1 (flask on the tag), Centrifox 1 (all six tubes show).
+- Watch in the models: Scrubkit's whiskers and thin wire tail, Bunsenbun's flames (glow mask), heads turned from the body (untwist like Yetling). Snailscope has no legs: leg_rig.py needs a slide for it.
 - A web search found no game character with these names (a search can miss small games).
