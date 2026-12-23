@@ -1,5 +1,22 @@
 # One More Second
 
+## Scene 2 (s4-s11, the corridor) built ahead as stills (2026-12-23, late morning)
+
+NOT approved and NOT sent: zaiyh has not answered V1 (`v1_yes` empty). Built ahead on his words "Don't stop, continue, and get the full project done" so it is ready when he says yes to V1. If his V1 notes change the look or Eli, redo these.
+
+**Files.** `studio/s2_body.lua` (shot code; frame 0 = video frame 113 = 3.769 s; 354 frames; cuts at 0 / 50 / 101 / 168 / 194 / 236 / 265 / 308), `studio/build_s2.py` -> `studio/S2Shots.lua`, `studio/s2_test.ps1 "<frames>"` (raw stills + sheet in `out/one-more-second/s2_test`), `studio/s2_run.ps1 <name> [raw]` (build, overlap, tech, record 0-353, video_check, look_check --day, strip). Props live in `workspace.ShotProps2` (device, press light + ring + spikes, 10 loose sheets, ball, `Bell2`). The set's own pieces are moved by the shot code (Room12Door, WallBell hammer, clock second hand, mop, mitten, phone brick, cable tangle, dust) and remember their resting place in attribute `Home0`.
+
+**Staging, and where it differs from the plan row (tell zaiyh):**
+- s4: lens up the corridor (-3.9, -26.5) looking at the bin. Eli is bent into the bin, throws the mitten out (0.35), hauls (0.7), comes up on "found" with the cable tangle, the device swings out under it and glints on "button". The portrait frame is narrow at this distance: the banner girls, trombone boy and open locker door of the plan row are out of frame; the clerk, the card pair and the janitor are in the shot code.
+- s5: lens beside the counter at the bin's east end (not "behind the bin": the umbrella in the bin covered the lens from there). It is a waist shot, not a full: the counter is 2 studs behind the bin, so the lens cannot get further back.
+- s6: he has turned up the corridor (the lost-and-found sign and hatch behind him). Lens 8.6 studs away, so the device is about a third of the frame width, not 22%. The plan's two passing students became the umbrella girl at the bin and a boy bouncing a ball along the counter, because behind him is the counter now.
+- s7: lens by Room 12 looking south, Eli runs at us (11 studs/s), the paper girl throws her sheets, the Harvest Fair banner and the lost-and-found are behind. I added a second wall bell (`Bell2`, a copy of the set's, 15.5 studs north and 0.8 lower) so a bell is in frame here and over Eli's head in s10: the set's own bell hangs 23 studs from the door.
+- s8: over Eli's back into Room 12: Mr. Harlan sweeps the door shut (80 degrees in 0.4 s from 0.39), Eli's palms hit the glass at 0.87, the notice LATE? SEE OFFICE reads.
+- s9: the device lies face-up in his left hand (tilted 42 degrees to the lens, which is 1.7 studs higher than the plan's chest height) so the press is seen: right hand comes across and down, plunger sinks at 0.27, one frame of white spikes, the pale ring grows, shocked2.
+- s10: low lens north of him, the bell above his head, the world's clock runs 3.25 s -> 0.12 s (backward), Eli spins and ducks a sheet.
+- s11: lens inside the class at the north-west (the teacher's desk sat across the plan's lens). Mr. Harlan is 3/4 from behind. Door opens on "opened", Eli slips under his arm 1.0-1.3.
+- Not built yet: Eli's grin (no grin face in the face set: s11 ends on his plain face), Mr. Harlan checking his watch, kids diving through doors, the globe/books foreground.
+
 ## V1 (s1-s3) built (2026-12-23, morning) - read this first when resuming
 
 zaiyh is away (his words 2026-12-23: "won't be able to respond to anything. Just keep going for the next like 8 hours"). He has NOT seen V1; `v1_yes` is empty and only his words fill it.
