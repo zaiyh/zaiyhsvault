@@ -11,6 +11,16 @@
   224 words = 1:06 (the ~1 min column, about 4 h). Cut: the baker (rule shown on a stranger), "Moved where?",
   the teacher and best friend switches, "The lights don't warn you. They pick.", "I light the lamps now."
   Waiting for `script_yes` on draft 2.
+- 2026-12-24 zaiyh: "Check everything". Draft 3 (229 words = 1:07) fixes two holes the check found:
+  (1) the last line asked "who turned it off" though the switch had just dropped by itself on screen, so the
+  answer was "nobody"; the false fix is now "our light came on, then next door's went out" (shows the rule, the boy
+  nearly kills the neighbours) and the last lines point at the ladder: "But his ladder was on our post that night.
+  And I still don't know why." (2) the baker is back (11 words) so the rule is shown on a stranger and
+  "gone by sunrise" is planted before Mr. Pike pays it off.
+  Checked and fine: no overlap with the old Lanterns video (different premise), no reused names or five-word runs,
+  title rules, gates.json valid, session hook reports streetlight as the live video, both One More Second songs are
+  in `audio/one-more-second/` (music_upbeat_beginning.m4a, music_sad_ending.m4a).
+  Not checkable before the voice exists: real read time and how lines sound aloud.
 - MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
   One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
