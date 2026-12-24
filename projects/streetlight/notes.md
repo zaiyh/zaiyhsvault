@@ -75,3 +75,17 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
   timed file was re-transcribed with align.py's model instead. Every word was found except "Pop.", which it heard in
   the raw read but not after timing: that word needs zaiyh's ear. Nobody has listened to this file.
 - First word starts at 0.30 s, not on frame 0: trim in the mix.
+
+## Studio (2026-12-24)
+- Studio was closed; opened by its exe on place 3newwwww (know-how line 131). `REC_STUDIO=93e260a4-ed8b-45d7-a6b9-956bb2e04901`
+  until the next restart. The place took about 4 minutes to load before the bridge connected.
+- `library/sets/lamp_lane/build.luau` -> `workspace.SetLampLane` at (52000, 0, 0), about 4,100 instances: 16 terraced
+  houses (odd numbers left, even right; the boy at 7, dinner family at 5, the baby at 9), one streetlight per house
+  (`Lamps.Lamp_<n>`: Glow, Pool, Moths), the dead bakery corner, the lamplighter's works and Mr. Pike's cottage closing
+  the far end, a hill of lit houses, a clock tower, notice board with the rule, bunting, chimney smoke, moths.
+  Run: `run_set.py library/sets/lamp_lane/build.luau 300`.
+- `studio/SLMoods.lua`: seven moods (lane, kitchen, shed, dinner, dawn, morning, lastnight). First values, not tuned.
+- `studio/peek.py`: viewport grab for me only (no polish, no gate). Its stills are NOT sendable: the send check wants
+  look numbers on recorded stills with the cast in them.
+- Not built yet: the three interiors (kitchen in 7, dining room in 5, the switch wall in the works), the cast, the
+  hero props (lunchbox, ladder, switch wall, the nameless switch), the people and animals of the living world.
