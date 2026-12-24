@@ -50,3 +50,14 @@ Every character gets 3D shoes and detailed clothes (Back Row lesson).
 Song 1 from 0 s; swap to song 2 on "and I pulled it. Click." Effects the plan must carry: lamp pop and fizz, lunchbox
 clasp, running steps on cobbles, shed door creak, switch clunk (x4), the dinner chatter cutting to quiet, chair creak,
 ladder wood knock, morning birds, the last lamp's pop.
+
+## Living world (zaiyh 2026-12-24: "it needs to be a living world background")
+A must for every exterior and every window view: the background is never still.
+- People: figures moving behind lit curtains, a man walking home with a bag, a woman shaking a rug from a window,
+  two kids running past, a cat walking a wall, someone drawing curtains. Extras do jobs; they outnumber the cast.
+- The town itself: chimney smoke drifting, moths circling each lit lamp, lamp flames with a slow flicker, washing
+  moving on lines, a shop sign swinging, leaves blowing along the cobbles, a clock tower whose hands move.
+- Inside: steam from a pan and a kettle in the kitchen, a clock pendulum, the switch bulbs pulsing faintly in the shed,
+  the neighbours passing dishes and laughing.
+- Check: each beauty wide is recorded as two stills one second apart; if the background is identical in both, the set
+  is not finished. In the shot plan every wide and full shot names what moves behind the actors.
