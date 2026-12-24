@@ -203,11 +203,20 @@ boss_fight := class:
                         if (Game.MiniGrab.TeleportTo[Land, IdentityRotation()]) {}
                         Game.MiniGrab.Play()
                         spawn{ SlapSplat(P, FromVector3(Land), ?Tint := BossTint, ?Size := 1.6) }
-                        Game.PayCash(P, Max(250.0, Game.RateOf(P) * 15.0), "MINI UNIVERSE")
+                        Game.PayCash(P, MiniPay(), "MINI UNIVERSE")
                 if (Taken? or Now() > Gone) then break
                 Sleep(0.1)
             O.Hide()
             set Out.Busy = false
+
+    # zaiyh 2026-12-24: $500 to $10,000, usually around $2,000, $10,000 rare. The same for everyone (it was 15 s of your income, no limit).
+    MiniPay():float =
+        Roll := GetRandomInt(1, 100)
+        if (Roll <= 5) then 10000.0
+        else if (Roll <= 10) then GetRandomInt(60, 99) * 100.0
+        else if (Roll <= 25) then GetRandomInt(26, 59) * 100.0
+        else if (Roll <= 40) then GetRandomInt(5, 14) * 100.0
+        else GetRandomInt(15, 25) * 100.0
 
     Take():?show_prop =
         var Got:?show_prop = false
