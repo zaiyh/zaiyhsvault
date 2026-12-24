@@ -978,15 +978,15 @@ end)
 -- s58 "for too long, boy." CLOSE on the mask, held: a breath lifts the shoulders; on 'boy' one step, the mask grows a
 -- third and the floor thuds; dead still; then his left gauntlet opens into the bottom of the frame
 shot(6, "s58 boy", function(t, u, d, T)
-  local step = ease(seg(t, 1.06, 1.3))
+  local step = ease(seg(t, 0.7, 1.7))
   local m = man(T, V(lerp(0.3, 1.2, step), 0, lerp(2.6, 3.7, step)), V(0.3, 0, 1), { walk = 0.2 + step * 0.55, k = math.sin(step * math.pi), hood = 6, DY = 0.06 * bump(t, 0.3, 0.12),
-    LA = { 4 + 74 * ease(seg(t, 1.5, 1.95)), 5 + 8 * ease(seg(t, 1.5, 1.95)) } })
+    LA = { 4 + 74 * ease(seg(t, 1.3, 1.95)), 5 + 8 * ease(seg(t, 1.3, 1.95)) } })
   room(T, { hop = 0.1 * bump(t, 1.3, 0.04) })
   glow(RW(2.8, 3.6, 9.6), 0.9, 14)
   solve(m)
   local l0 = RW(0.3, m.Head.Position.Y - 0.25, 2.6)
   local p0 = l0 + rd(0.45, 1) * 5.0 + V(0, -0.35, 0)
-  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25 + 1.8 * bump(t, 1.3, 0.05))
+  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25)
   return cf, 36
 end)
 
@@ -996,26 +996,26 @@ end)
 local CATCH = 1.49
 local MANX, MANZ = 0.6, 10.55   -- measured at the catch frame: his left hand then closes on the boy's right wrist
 shot(7, "s59 wrist", function(t, u, d, T)
-  local twist = ease(seg(t, 0.16, 0.5)); local cock = ease(seg(t, 0.3, 0.66))
+  local twist = ease(seg(t, 0.05, 0.7)); local cock = ease(seg(t, 0.3, 0.9))
   local slam = clamp((t - 1.1) / (CATCH - 1.1)); slam = slam * slam * 0.62                    -- the arm is 62% of the way when it is caught
   local held = t >= CATCH
   local jolt = held and math.exp(-(t - CATCH) * 14) * math.sin((t - CATCH) * 60) or 0
   local RAu = lerp(lerp(8, 128, cock), 92, slam); local RAo = lerp(lerp(4, 16, cock), -34, slam)
   local e = boy(T, { p = BACKED, f = V(-1, 0, -0.45), LA = { lerp(70, 128, twist), lerp(-16, 8, twist) }, RA = { RAu + 3 * jolt, RAo }, BT = -16 * twist + 10 * slam,
-    HU = held and lerp(-18, 22, ease(seg(t, 1.6, 1.68))) or lerp(8, -18, ease(seg(t, 0, 0.14))), lean = 4 * cock, flip = 1 - twist, a = 1 })
+    HU = held and lerp(-18, 22, ease(seg(t, 1.55, 1.8))) or lerp(8, -18, ease(seg(t, 0, 0.14))), lean = 4 * cock, flip = 1 - twist, a = 1 })
   face(e, "Eli", (held and t > 1.6 and "alarm") or (t > 0.3 and "strain") or "alarm")
   -- the man comes the last steps and his left hand is there on the catch
-  local come = ease(seg(t, 0.35, 0.86))
+  local come = ease(seg(t, 0.0, 1.05))
   local reach = ease(seg(t, 1.30, CATCH))
   local mp = V(lerp(0.2, MANX, come), 0, lerp(3.7, MANZ, come))   -- he ends WEST of the boy, facing east: his left arm and the boy's right arm are both on the lens side
   local m = man(T, mp, dirLerp(V(0.1, 0, 1), V(1, 0, 0), ease(seg(come, 0.5, 1))), { walk = 0.75 + come * 1.1, k = math.sin(come * math.pi) * 0.9, hood = 12, lean = 6 * reach, LA = { lerp(10, 82, reach) + 2 * jolt, lerp(5, 2, reach) } })
   room(T, { hop = 0.1 * bump(t, 0.82, 0.04) })
   solve(e); solve(m)
   local wrist = handR(e)
-  local l = wrist:Lerp(e.Head.Position, 0.5)
+  local l = e.Head.Position + rd(-1, -0.45) * 0.75 + V(0, 0.15, 0)   -- a fixed aim: following the wrist swung the whole frame (8 pops)
   local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(RW(2.6, 5.2, 6.0)); gh.Light.Brightness = 1.1; gh.Light.Range = 13
-  local p0 = RW(3.5, 4.4, 3.3); local stop = math.min(u, CATCH / d)   -- from the door side: the boy frame left, the man's arm in from frame right
-  local cf = shotCam(p0, p0 + (l - p0) * 0.09, l, l, stop / (CATCH / d), T, 0.5 + 2.5 * math.abs(jolt))
+  local p0 = RW(3.5, 4.4, 2.0); local stop = math.min(u, CATCH / d)   -- from the door side: the boy frame left, the man's arm in from frame right
+  local cf = shotCam(p0, p0 + (l - p0) * 0.09, l, l, stop / (CATCH / d), T, 0.5 + 0.8 * math.abs(jolt))
   return cf, 44
 end)
 

@@ -42,20 +42,21 @@ end)
 -- s42 "at five, at seven." INSERT along the wall, the lens sliding with him: FIVE beside his face, his hand flat on the
 -- wall by it, his eyes sweep it; two quick steps; SEVEN, the hand again; his head turns back toward TWO
 shot(2, "s42 fiveseven", function(t, u, d, T)
-  local go = ease((t - 0.5) / 0.4)
+  local go = ease((t - 0.36) / 0.7)   -- 0.4 s for the 3.4 studs was 8 pops
   local px = lerp(FIVE, SEVEN, go)
-  local moving = t > 0.5 and t < 0.9
+  local moving = true
   local f = dirLerp(V(-0.5, 0, 0.87), V(-1, 0, 0), math.sin(go * math.pi))
   local e = eli(V(px - 0.1, 0, 9.55), f, T)
-  local land = ease((t - 0.1) / 0.1) * (1 - ease((t - 0.46) / 0.08)) + ease((t - 0.85) / 0.1)
+  local land = ease((t - 0.1) / 0.1) * (1 - ease((t - 0.34) / 0.08)) + ease((t - 1.0) / 0.1)
   local back = ease((t - 1.15) / 0.25)
-  if moving then gait(e, "jog", t, { k = 0.8, rate = 2.5, LA = { 40, 20 } })
+  if moving then gait(e, "jog", t, { k = 0.8 * math.sin(go * math.pi), rate = 2.5, LA = { 40, 20 } })
   else clip(e, "breathing_idle", T) end
   pose(e, { LA = { lerp(30, 104, land), lerp(6, 24, land) }, RA = { 8, 4 }, HU = 14 - 4 * back, HT = lerp(8 + 14 * math.sin(t * 9) * (1 - back), -80, back) }, moving)
   face(e, "Eli", "hurt")
-  hallLife(T, { Photo_FIVE = math.sin(T * 40) * bump(t, 0.2, 0.1), Photo_SEVEN = math.sin(T * 40) * bump(t, 0.95, 0.1) })
-  local l = W(px + 0.1, 4.6, 10.5)
-  local p0 = W(px - 4.6, 4.5, 7.1)
+  hallLife(T, { Photo_FIVE = math.sin(T * 40) * bump(t, 0.2, 0.1), Photo_SEVEN = math.sin(T * 40) * bump(t, 1.1, 0.1) })
+  local pc = lerp(FIVE, SEVEN, ease((t - 0.1) / 1.25))   -- the lens takes the whole shot to cross; he gets there first
+  local l = W(pc + 0.1, 4.6, 10.5)
+  local p0 = W(pc - 4.6, 4.5, 7.1)
   return shotCam(p0, p0 + (l - p0) * 0.04, l, l, u, T, 0.6), 44
 end)
 
@@ -73,7 +74,7 @@ shot(3, "s43 holding", function(t, u, d, T)
   face(e, "Eli", t > 1.6 and "smile" or "hurt")
   hallLife(T)
   local l = W(TWO + 0.15, 4.45, 10.3)
-  local p0 = W(-20.6, 4.4, 6.9); local p1 = p0 + (l - p0) * 0.12
+  local p0 = W(-20.6, 4.4, 6.9); local p1 = p0 + (l - p0) * 0.2
   return shotCam(p0, p1, l, l, u, T, 0.4), 40
 end)
 
@@ -87,7 +88,7 @@ shot(4, "s44 notinit", function(t, u, d, T)
   hallLife(T, { Photo_TWO = math.sin(T * 30) * bump(t, 0.7, 0.12) * 0.6 })
   solve(e)
   local l = e.Head.Position + V(0, 0.1, 0.25)
-  local p0 = W(-20.4, 4.3, 9.0); local p1 = p0 + (l - p0) * 0.04
+  local p0 = W(-20.4, 4.3, 9.0); local p1 = p0 + (l - p0) * 0.13
   return shotCam(p0, p1, l, l, u, T, 0.3), 36
 end)
 
@@ -102,7 +103,8 @@ shot(5, "s45 door", function(t, u, d, T)
   face(e, "Eli", "numb")
   hallLife(T)
   local l = W(-41.4, 4.1, 8.5)
-  local p0 = W(-32.6, 4.2, 6.6); local p1 = p0 + (l - p0) * 0.10
+  local gh = P.Ghost; used[gh] = true; gh.CFrame = CFrame.new(W(-37.6, 5.2, 6.6)); gh.Light.Brightness = 1.3; gh.Light.Range = 12   -- he was a black shape at the door
+  local p0 = W(-32.6, 4.2, 6.6); local p1 = p0 + (l - p0) * 0.22
   return shotCam(p0, p1, l, l, u, T, 0.6), 42
 end)
 
