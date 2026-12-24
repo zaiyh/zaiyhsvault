@@ -1733,9 +1733,11 @@ monster_lab_game := class(creative_device):
     LevelsCost(Roll:jar_roll, Lv:int, N:int):tuple(float, int) =
         var Total:float = 0.0
         var Got:int = 0
+        var C:float = LevelCost(Roll, Lv)   # carried from level to level: starting over for each one took 5,000 steps per card
         for (I := 0..N - 1, Lv + I < MaxLevel):
-            set Total += LevelCost(Roll, Lv + I)
+            set Total += C
             set Got += 1
+            set C *= 1.12
         (Total, Got)
     SellValue(Roll:jar_roll, Lv:int):float = JarCost(Roll) * SellBack + LevelsCost(Roll, 1, Lv - 1)(0) * 0.5
 
@@ -1930,22 +1932,28 @@ monster_lab_game := class(creative_device):
         else -1
 
     LogFound(P:player, Roll:jar_roll):void =
-        if (Roll.Trait > 0) then LogCode(P, Roll, 1000000 + SpeciesOf(Roll) * 100 + Roll.Trait)
-        if (Roll.Title > 0) then LogCode(P, Roll, 2000000 + SpeciesOf(Roll) * 100 + Roll.Title)
-        LogCode(P, Roll, SpeciesOf(Roll) * 100 + Roll.Mutation)
+        if (Roll.Trait > 0) then LogOn(P, Roll, Mutations.Length + Roll.Trait - 1)
+        if (Roll.Title > 0) then LogOn(P, Roll, TitleLook() + Roll.Title - 1)
+        LogOn(P, Roll, Roll.Mutation)
 
-    LogCode(P:player, Roll:jar_roll, Code:int):void =
+    # Only this page can have become complete, so only this one is counted (it was all 26, up to three times per new monster).
+    LogOn(P:player, Roll:jar_roll, Page:int):void =
+        Code := LookCode(SpeciesOf(Roll), Page)
         Have := if (F := BookFound[P]) then F else array{}
-        if (not Have.Find[Code], set BookFound[P] = Have + array{Code}):
+        if (not Have.Find[Code]):
+            Was := logic{PageFound(P, Page) >= PageSize(Page)}
+            if (set BookFound[P] = Have + array{Code}) {}
             Notify(P, "NEW in your Monster Book: {JarLabel(Roll)}!")
-            Before := if (D := PagesDone[P]) then D else 0
-            CountPages(P)
-            if (After := PagesDone[P], After > Before) then Notify(P, "BOOK PAGE COMPLETE! +10% money forever")
+            if (not Was?, PageFound(P, Page) >= PageSize(Page)):
+                Done := if (D := PagesDone[P]) then D else 0
+                if (set PagesDone[P] = Done + 1) {}
+                Notify(P, "BOOK PAGE COMPLETE! +10% money forever")
 
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
+        First := LookCode(0, Page)
         var N:int = 0
-        for (Sp : LookSpecies(Page), not EventOnly.Find[Sp], Have.Find[LookCode(Sp, Page)]) do set N += 1
+        for (Sp : LookSpecies(Page), Have.Find[First + Sp * 100], not EventOnly.Find[Sp]) do set N += 1
         N
     # How many a page needs: limited monsters are on it but don't count.
     PageSize(Page:int)<transacts>:int =

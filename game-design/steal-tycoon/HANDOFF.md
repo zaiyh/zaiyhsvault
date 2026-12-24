@@ -11,6 +11,13 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24, 10 AM: MEASURED WHILE HE PLAYED + MINI UNIVERSE PAY (saved, 5,188 valid / 0 invalid, new code never played)
+- zaiyh: mini universes "drop too much": $500 to $10,000, usually around $2,000, $10,000 rarer. `MiniPay` in boss_fight.verse: 60% $1,500-2,500, 15% $500-1,400, 15% $2,600-5,900, 5% $6,000-9,900, 5% exactly $10,000 (middle about $2,100, average about $2,900). Same for everyone; it was 15 s of your income with no limit. The cash for beating him still grows with income.
+- Measured on his PC (Performance mode, Low, one player, the 87d1105e code): 201 MiB of the 300 MiB publishing memory; frame about 2.1 ms (budget 16.7); draw calls at most 959 of 2,500; triangles usually about 270,000, up to 1.2 million from the far end of the map, single moments 1.72 of 2 million. Those are Epic's DESKTOP budgets: phone budgets not seen yet. "ML belt: effects smooth off" never came up.
+- Server: 33.4 ms an update, late three times in 10 minutes (98, 113, 231 ms). NOT the Monster Card (opening one added under 8 ms) and not opening the book (8 s earlier). Best suspect, not proven: every NEW monster in the book recounted all 26 pages, up to three times. Now only its own page is counted (`LogOn`): same answers in 108,000 test finds. `LevelsCost` (card and selling prices) went from about 5,000 steps to 110, same prices.
+- Not measured: 8 players, a phone, which function is slow. For that he launches with Launch Options > Use Verse VM on, and Platform > Mobile Preview (not certain both work together).
+- How: unreal-mcp SpatialProfilerToolset.ProfilerToolset: ListClients > AcquireSource (StopSampling first) > SetEnabledMetrics > StartSampling > GetMetricStats. Late time = sumValue - numValues x median. The server never showed up in InsightsToolset ListTargets. A 2 minute timing capture is 880 MB and nothing here can read it: don't make one.
+
 ## 2026-12-24: SPEED CHECK OF THE CODE (saved, 5,184 valid / 0 invalid, never played, not measured in a running game)
 - zaiyh: "Start speed check". Nothing should look different. The numbers below are counted from the code, not measured.
 - Belt effects (glow, sparks, bubbles): each sent 10 move orders a second, about 70 a second in total with up to 7 players (a full 8-player server has no prop room for effects). Now one per stretch, the same ride as their monster (`GlideFx`). It checks itself after a second: "ML belt: effects smooth off" in the log = it went back to the old way.
@@ -108,7 +115,7 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - zaiyh: "let's do a spiral boss event", "the whole sky should look like a universe", spot "C" (climbs over the end wall, fights at the end of the belt),
   "give him some new animations", "he's droppin mini universes", friends switch, +10% per friend. NO new-player guide (he said no).
 - Fight: verse/boss_fight.verse (new). Settings on the game device: BossSpot, BossSize 16, BossSeconds 180, BossSlaps 90 (slaps one player needs), BossPush 16.
-  12 s loop: warning 3.8 s, slam + shockwave 5.1 s (out to 24 m, jump over it), cloak spin 9.25 s; 3-5 mini universes each time, 12 s to grab, 15 s of income each.
+  12 s loop: warning 3.8 s, slam + shockwave 5.1 s (out to 24 m, jump over it), cloak spin 9.25 s; 3-5 mini universes each time, 12 s to grab, $500 to $10,000 each (`MiniPay`, 2026-12-24).
   Win: 2 min of income, more for more damage, top slapper x2, and a Secret (1 in 4 Extraordinary) on the belt. Lose: he leaps back, 30 s of income.
 - TEST schedule: he is the FIRST event (1 min in). With MeltdownTestAt -1 (real schedule) he takes his normal turn, 6th in the row.
 - Three moves on his own skeleton: blender/boss_anims.py (Enter, Fight, Fall). A prop plays ONE animation, so each move set is its own prop (PB_Boss_*).
