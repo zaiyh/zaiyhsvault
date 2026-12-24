@@ -169,6 +169,7 @@ slap_glove := class:
         var Prev:float = GetSimulationElapsedTime()
         var Age:float = 0.0
         var Apart:float = 0.0
+        var NextLook:float = 0.0
         var Told:logic = false
         loop:
             if (not Char.IsActive[]) then break
@@ -178,12 +179,12 @@ slap_glove := class:
             set Age += Dt
             Was := SlapAge
             set SlapAge += Dt
-            Want := CharPlace(Char)
             if (Loose?):
-                Anchor.SetGlobalTransform(Want)
-            else:
-                Gap := Distance(Probe * Anchor.GetGlobalTransform(), Probe * Want)
-                set Apart = if (Gap > 100.0) then Apart + Dt else 0.0
+                Anchor.SetGlobalTransform(CharPlace(Char))
+            else if (Age >= NextLook):   # four looks a second find a loose glove just as well as one every server step
+                set NextLook = Age + 0.25
+                Gap := Distance(Probe * Anchor.GetGlobalTransform(), Probe * CharPlace(Char))
+                set Apart = if (Gap > 100.0) then Apart + 0.25 else 0.0
                 if (Apart > 0.5, Sim := P.GetSimulationEntity[]):
                     Print("ML slap: glove did not follow the character (gap {Gap} cm), moving it by hand")
                     set Loose = true

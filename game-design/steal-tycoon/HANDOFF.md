@@ -11,6 +11,18 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24: SPEED CHECK OF THE CODE (saved, 5,184 valid / 0 invalid, never played, not measured in a running game)
+- zaiyh: "Start speed check". Nothing should look different. The numbers below are counted from the code, not measured.
+- Belt effects (glow, sparks, bubbles): each sent 10 move orders a second, about 70 a second in total with up to 7 players (a full 8-player server has no prop room for effects). Now one per stretch, the same ride as their monster (`GlideFx`). It checks itself after a second: "ML belt: effects smooth off" in the log = it went back to the old way.
+- HUD: 56 lines a second per player, nearly all unchanged. Now only lines that changed are sent (`Fresh`, `HudSaid`; `MakeHud` resets it). A new HUD line must use `Fresh` with its own number, or be set directly.
+- Player positions are read once per server step for all name tags, traps and turrets (`Spots`; it was up to 1,280 reads a second). Call `Spots()` outside an `if` test first: Verse undoes what a failed test wrote.
+- Slap glove: checks that it is still attached 4 times a second, not every step (last test: 0 cm off).
+- Doors: a grab or drop sent 112 orders to all 16 doors. Now only locked doors get them (`RefreshDoor`); `LockLab` fills the list as it locks.
+- Saving: one player per server step instead of all 8 at once, still every 10 seconds.
+- Looked at and left alone: the map has no lamps of its own, 351 signs (291 are monster tags and titles in fixed colors, Verse can't recolor a sign), turret aiming, money loop, boss fight.
+- His 4:15 PM play ran at about 380 frames a second on his PC. The 112 "saved moves" warnings in that log are 0.25 s network waits at that speed and match none of our loops.
+- NEXT LAUNCH, measure it for real while he plays (Verse runs on the server; slow code = late reactions, not low fps). unreal-mcp: InsightsToolset.InsightsTargetToolset.ListTargets (ask twice), then TimingProfilerToolset.CanCapture / StartCapture on the SERVER, he plays 2-3 minutes with an event on, StopCapture. SpatialProfilerToolset.ProfilerToolset gives frame time and memory against each budget. Reading only: never send input to the game.
+
 ## 2026-12-24 morning: PHONE CHECK (saved, 5,170 valid / 0 invalid, never played, never seen on a real phone)
 - Fortnite's touch buttons covered our cash, door and events text, item bar and TOP LABS table (positions measured from the iPhone picture in Epic's docs). Touch players now get their own layout: cash, luck, door and top 3 labs top left, events beside the logo, item bar bottom middle. `FitHud` in monster_lab_game.verse switches it with `GetPlayerInput[P].PreferredInputMethod = input_method.Touch` (HUD fields PcOn / PhoneOn). PC and console keep the old HUD; none of its parts moved.
 - `uefn/phone_buttons.py`: the three item bar touch buttons now show a fist (use) and arrows (pick) instead of three identical hands. `UI/Phone/UI_PhoneButtons` on ML2_HUDController hides backpack, reload, second ability, map, map ping and autofire for touch players. Mobile Icon only takes Epic's own 367 icons.
