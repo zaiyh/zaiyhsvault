@@ -1,0 +1,29 @@
+# Streetlight: notes
+
+## Decisions
+- 2026-12-24 zaiyh picked the idea ("Yeah let's do streetlight") and gave one must: it starts with "In this town".
+  That keeps a rule opener the script skill normally bans; here the rule is itself the threat and the cost lands in
+  the second sentence. His must wins.
+- Length, music and other musts were asked once and not answered. Assumed until he says otherwise: about 1:15-1:30,
+  two-song structure with the swap on the turning line, Old Souls as the only reference.
+- Script draft 1 sent 2026-12-24 (293 words = 1:26 at 205 wpm). Waiting for `script_yes`.
+- Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
+  zaiyh's "was the boy right to move it". Needs his yes.
+
+## Story in 3 sentences
+A boy's streetlight goes out, which means his mum dies by sunrise. In the lamplighter's shed he learns a dark light
+cannot be relit, only moved to another house. He moves it to the one switch with no name: the lamplighter's own, who
+had waited sixty years for someone to do it and hands him the ladder.
+
+## Plants and payoffs
+- Mum packing tomorrow's lunch -> "Mum's lunchbox" at the choice -> "packed my lunch the next day too".
+- Ladder on our post, shed door open (he never does either) -> he set it up -> "who turned it off".
+- "gone by sunrise" (the baker) -> Mr. Pike gone by sunrise.
+- The switch with no name, just dust -> his own.
+
+## Hour plan (sent 2026-12-24 13:00)
+Script and voice 0.5 h, sets and look 1 h, shot plan 0.5 h, first scene 0.5 h, storyboard stills 0.5 h,
+recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the recording line is 1.4 h, total 4.9 h.
+
+## Time spent
+- Stage 0 + script draft 1: 13:00-13:25 (0.4 h of the 0.5 h line; voice still to do).
