@@ -31,22 +31,22 @@ before the cut.
 | 33 | "Doesn't work like that." | He spins. Mr. Pike in a chair in the dark corner, only his hands and a mug lit. He has not moved. | |
 | 37 | "One has to be dark by morning, son." | Pike nods at the wall without getting up. The boy turns back to it slowly. | |
 | 41 | Every switch had a name. Even the new baby... | His hand moves along the tags and stops over the baby's switch. It hovers. The fingers close. He pulls the hand away and wipes it on his coat. | HIS |
-| 44 | Then I saw the last switch. No name, just dust. | Bottom corner, away from the rest. He crouches and blows the dust off. No tag. He looks at Pike; Pike looks at the floor. | |
+| 44 | Then I saw a switch covered in dust. It was the only one without a name. | Bottom corner, away from the rest. Noticeably OLDER than every other switch: dull brass on a cracked wooden plate where the others are clean and matching, cobweb across it, thick dust, an empty tag holder. It should look like something nobody was ever meant to touch. He crouches, does not blow the dust off, looks at Pike; Pike looks at the floor. | HIS |
 | 47 | I thought about Mum's lunchbox, and I pulled it. Click. | A flash of her hands on the lunchbox. Back: his eyes shut, he pulls. | |
 | 50 | Our light came on and stayed on. | Through the window: their light on. He waits for it to die again. It holds. His shoulders drop. | |
 | 52 | Down the street, Mr. Pike's own light went out. | Pike gets up, walks to the window and looks out at his own dark light. He smiles, relieved, and breathes out. | HIS |
 | 55 | "Sixty years I've waited..." | He says it to the window, not to the boy. The boy's smile goes. | |
 | 58 | He put the ladder in my hands. | Pike lifts the ladder and sets it in the boy's arms. It is too big for him; he has to shift his feet. | |
-| 60 | "One a month, son. You pick now." | Pike's hand on his shoulder, then gone. The boy alone, looking down at the ladder. | |
+| 60 | "You pick now, son." | Pike's hand on his shoulder, then gone. The boy alone, looking down at the ladder. | |
 | 62 | He was gone by sunrise. | Dawn. Pike's chair empty, the mug still on the arm. | |
 | 63 | Mum packed my lunch the next day too. | Morning kitchen. Her hands on the lunchbox, steady this time. She holds it out, smiling. He takes it and cannot smile back. | |
-| 66 | But his ladder was on our post that night. | He looks past her, out the window, at their post. | |
-| 68 | And now I pick who dies next. | Night again. Wide: the boy in the road holding the ladder, staring up at another dark streetlight, lit houses all around. | HIS |
+| 66 | That night, another streetlight went out. | Night again. Wide: the boy in the road holding the ladder, staring up at another dark streetlight, lit houses all around. | HIS |
+| 69 | And somehow, I already knew which switch to pull. | The shed. He walks to the wall without reading a single tag and his hand closes on one switch. Cut to black before we see the name. | |
 
 ## Things to settle with the shot plan
 - Opening: the stage rule says frame 0 is the event. Here frame 0 is the lit street with the two of them already under
   their light, and it dies at 4 s on "ours went out". The world is his ask and the model from One More Second; the
   light starts to flicker inside the first second so the shot is never calm.
-- Ending: "another dark streetlight" is read as next month's light, already picked. If zaiyh means the light is still
-  lit and waiting, the last shot changes; ask with the plan.
+- Ending (zaiyh's lines, 2026-12-24): another light goes out by itself the next night and the boy "already knew which
+  switch to pull". The last shot hides the name on that switch: that is the thing left for the comments.
 - New sets this adds: the neighbours' dining room, the bakery front, the morning kitchen (same kitchen, day light).

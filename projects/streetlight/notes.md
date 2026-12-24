@@ -29,6 +29,12 @@
 - ANIMATION MUST (zaiyh 2026-12-24): "The animation shouldn't rely exclusively on narration and moving cameras."
   His seven beats and the acting for every other line are in `animation-direction.md`; each of his seven gets its own
   shot row and storyboard still.
+- 2026-12-24 zaiyh rewrote two places (draft 5). Ending, his words: "Mum packed my lunch the next day too. That
+  night, another streetlight went out. And somehow, I already knew which switch to pull." Switch line, his words:
+  "Then I saw a switch covered in dust. It was the only one without a name." and "Visually, make it noticeably older
+  than the others. This should feel like something that was never supposed to be touched." (a look MUST for the prop).
+  My one change to fit his ending: Pike's "One a month, son. You pick now." became "You pick now, son.", because a
+  light going out the very next night contradicts "one a month". The ladder-on-our-post last line is gone.
 - MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
   One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries

@@ -5,6 +5,17 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 Streetlight script: the last line felt disconnected
+- zaiyh: "'And I still don't know why' feels slightly disconnected because Mr. Pike already handed him the ladder."
+  He replaced my ending with: "That night, another streetlight went out. And somehow, I already knew which switch to
+  pull." His reason: it "implies the boy has inherited something supernatural and potentially disturbing. The audience
+  realizes that saving his mother came at a hidden cost."
+- What I did: ended on a question about an old clue (why the ladder was at the post) after the story had already
+  moved past it; an earlier draft asked who turned the switch off right after a switch moved by itself on screen.
+- Rule: the last line shows the COST of the win as a new thing that happens to the narrator, one step past the final
+  event. It never asks about something the story already answered or left behind.
+- Check: before sending a script, read the last two lines against the event just before them: do they follow from it?
+
 ## 2026-12-24 The next video is built for retention and comments
 - zaiyh: "These are for the next video only... I liked how the first 2 seconds were engaging. However, you showed more
   of the world. You brought it together. That would have also helped, because the last video we uploaded, the King's
