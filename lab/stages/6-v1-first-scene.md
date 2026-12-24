@@ -18,3 +18,5 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
 - [ ] video_check + look_check PASS
 - [ ] Send check done and recorded
 - [ ] Sent beside an Old Souls clip
+
+- NO JUMPS INSIDE A SHOT (lessons 2026-12-24, One More Second final vs Old Souls): no move covers more than a quarter of the frame in one frame; a fast turn or pan gets 4 or more in-between frames or becomes a cut. video_check runs on each scene's RAW pass before any grading; jumps are fixed in the shot file, never patched afterwards.
