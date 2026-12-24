@@ -8,7 +8,7 @@ local T, Mt = workspace.Terrain, Enum.Material
 local function W(x, z, y) return O + Vector3.new(-x, y or 0, z) end
 local function blk(x0, x1, y0, y1, z0, z1, mat) T:FillBlock(CFrame.new(W((x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2)), Vector3.new(x1 - x0, y1 - y0, z1 - z0), mat) end
 for z = -480, 620, 100 do blk(-440, 440, -120, 240, z, z + 100, Mt.Air); task.wait() end
-local bands = { { -480, 40, 0 }, { 56, 80, 3 }, { 96, 166, 6 }, { 182, 206, 9 }, { 222, 620, 12 } }
+local bands = { { -480, 44, 0 }, { 56, 108, 3 }, { 118, 184, 6 }, { 194, 216, 9 }, { 228, 620, 12 } }   -- v5: plots long enough for rows of houses
 local function L(z)
   for i, b in bands do
     if z <= b[2] then
@@ -71,15 +71,14 @@ local function paint(pts, width, mat)
   end
 end
 paint({ { 0, -150 }, { 0, -40 } }, 14, Mt.Cobblestone)
-paint({ { 0, -14 }, { 0, 28 }, { -6, 50 }, { -18, 78 }, { -18, 100 }, { -10, 138 }, { 14, 166 }, { 36, 192 }, { 40, 226 } }, 14, Mt.Cobblestone)
-paint({ { -14, 118 }, { 20, 124 }, { 62, 128 }, { 104, 146 } }, 10, Mt.Cobblestone)
+-- v5 (zaiyh 2026-12-24, "lined up like a regular neighborhood"): Lamp Street runs dead straight up the hill at x = 0;
+-- Chapel Row leaves it square at z = 152.5 and runs dead straight east to the chapel. Nothing else is paved.
+paint({ { 0, -14 }, { 0, 232 } }, 14, Mt.Cobblestone)
+paint({ { 7, 152.5 }, { 104, 152.5 } }, 10, Mt.Cobblestone)
 paint({ { 0, -60 }, { 70, -64 }, { 112, -54 } }, 8, Mt.Ground)
-paint({ { -44, 34 }, { -62, 70 }, { -66, 108 }, { -60, 146 }, { -30, 166 } }, 6, Mt.Ground)
-paint({ { -44, 34 }, { -58, 6 }, { -72, -12 } }, 5, Mt.Ground)
-blk(-40, 44, -6, 1, -6, 38, Mt.Cobblestone)           -- the market place
-T:FillBlock(CFrame.new(W(42, 232, 9)), Vector3.new(56, 8, 22), Mt.Cobblestone)
+T:FillBlock(CFrame.new(W(0, 233, 9)), Vector3.new(52, 8, 14), Mt.Cobblestone)   -- the works yard at the top of the street
 -- a low knoll the chapel stands on, a dip where the green drains, a bank above Ash Alley
-ball(128, -22, 168, 34); ball(-96, -26, 96, 40); ball(-100, -30, 150, 44)   -- the works yard
+ball(-110, -26, 96, 40); ball(-112, -30, 150, 44)
 T.WaterWaveSize = 0.12; T.WaterWaveSpeed = 8; T.WaterTransparency = 0.35; T.WaterReflectance = 0.4
 T.WaterColor = Color3.fromRGB(36, 62, 92); T.Decoration = true
 return "Wickham land laid"

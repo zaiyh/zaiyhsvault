@@ -101,3 +101,9 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
 - NOT done: the lamplighter's hall and its wall of switches inside Works (doors shown shut for now; the code to adapt is in `library/sets/lamp_lane/interiors.luau`); ladder and lunchbox props; nothing moves yet (parts that should sway or turn carry a `Sway` or `Spin` attribute for a mover script); no cast; tune_check and look_check not run.
 - Traps met building it: window panes sat inside the wall (invisible) until moved to the surface; ground patches must be many small balls with their top at the ground (one ball makes a mound, a cylinder makes a plateau on a slope); the lantern's own tray shadowed its light pool; 4-stud meadow grass hides graves and yard props, so anywhere people live is LeafyGrass.
 - Studio id this session: 93e260a4-ed8b-45d7-a6b9-956bb2e04901 (changes when Studio restarts).
+
+## Wickham v5: straight rows (2026-12-24, after "lined up like a regular neighborhood")
+- Layout is the PLOT table in `library/sets/wickham/buildings.luau`: Lamp Street is x = 0, every front 16 from it; Chapel Row is z = 152.5, every front 13 from it; works closes the top (front z 240); lamps on the verge (x = +-10). Terraces: z<=44 0, 56-108 3, 118-184 6, 194-216 9, 228+ 12.
+- Story places now: H7_Boy west row z 150 (faces down Chapel Row), H5_Family next door z 131, H6_Empty and H9_Baby opposite, bakery east row z 8.
+- Built bare: terrain, buildings, lamps, bridge (`bridge.luau`, split out of dress1). NOT rerun: dress1-4, nature, interiors, life. They hold absolute positions from the old bending lane (market stall, signpost, green, alley, trees) and must be re-placed one piece at a time, checked from above, before running.
+- Layout sheet sent: out/streetlight/send/Wickham 7 - rows layout.jpg. Waiting on zaiyh.

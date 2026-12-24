@@ -44,6 +44,52 @@ local function wing(name, b, lx, lz, turn, s)   -- a smaller building set agains
   return bld(name, px, pz, qx, qz, s)
 end
 
+-- ===== v5 PLOTS (zaiyh 2026-12-24: "the houses need to be lined up like a regular neighborhood") =====
+-- Every building stands on a plot: { x, z of the middle of its FRONT wall, the way it faces }. Lamp Street is x = 0;
+-- every front on it is exactly 16 from the centre line (west row faces E, east row faces W). Chapel Row is z = 152.5;
+-- every front on it is exactly 13 from its centre line. The x/z written at each bld() call below are the old scattered
+-- positions and are ignored for any building named here.
+local PLOT = {
+  -- Lamp Street, west row, bottom to top
+  H1_Ferryman = { -16, 4, "E" }, Store = { -16, 22.5, "E" }, Cobbler = { -16, 37, "E" },
+  H3_Widow = { -16, 63, "E" }, Midwife = { -16, 79, "E" }, Washerwoman = { -16, 97, "E" },
+  H5_Family = { -16, 131, "E" }, H7_Boy = { -16, 150, "E" }, H8_Teacher = { -16, 165, "E" }, Bellringer = { -16, 177, "E" },
+  Woodcutter = { -16, 205, "E" },
+  -- Lamp Street, east row, bottom to top
+  H2_Bakery = { 16, 8, "W" }, Inn = { 16, 31, "W" },
+  H4_Carpenter = { 16, 73, "W" }, Weavers_1 = { 16, 86, "W" }, Weavers_2 = { 16, 94.2, "W" }, Weavers_3 = { 16, 102.4, "W" },
+  H6_Empty = { 16, 124.5, "W" }, H9_Baby = { 16, 139, "W" }, Clockmender = { 16, 164, "W" }, Tailor = { 16, 177, "W" },
+  Chandler = { 16, 205, "W" },
+  -- the lamplighter's works closes the top of the street, square across it
+  Works = { -1, 240, "S" },
+  -- Chapel Row, north side then south side, then the chapel closing its end
+  Doctor = { 42, 165.5, "S" }, School = { 62, 165.5, "S" }, Sexton = { 84, 165.5, "S" },
+  H10_Forge = { 44, 139.5, "N" }, Orchard_Keeper = { 76, 139.5, "N" },
+  Chapel = { 128, 152.5, "W" },
+  -- back-yard sheds, on one line behind the west row
+  Alley_CoalStore = { -50, 22.5, "E" }, Alley_Privy = { -50, 79, "E" }, Alley_WashHouse = { -50, 97, "E" }, Alley_HenHouse = { -50, 150, "E" },
+  -- over the bridge
+  TollHouse = { -12, -52, "E" }, Farmhouse = { -16, -92, "E" },
+}
+local DIRV = { E = { 1, 0 }, W = { -1, 0 }, N = { 0, 1 }, S = { 0, -1 } }
+local bld0 = bld
+local function bld(name, x, z, fx, fz, s)
+  local q = PLOT[name]
+  if q then local v = DIRV[q[3]]; x, z = q[1] - v[1] * s.d / 2, q[2] - v[2] * s.d / 2; fx, fz = x + v[1] * 40, z + v[2] * 40 end
+  return bld0(name, x, z, fx, fz, s)
+end
+-- a streetlight stands on the verge in front of its house, never on the cobbles: 10 from the centre of Lamp Street,
+-- 8 from the centre of Chapel Row. Its place along the house front (lx) is kept.
+local function lampFor(n, b, lx, out, dead)
+  local px, pz = toPlan((b.face("F") * CF(lx, 0, -out)).Position)
+  local q = PLOT[b.m.Name]
+  if q and math.abs(q[1]) == 16 and (q[3] == "E" or q[3] == "W") then px = (q[1] < 0) and -10 or 10
+  elseif q and (q[3] == "N" or q[3] == "S") and q[2] > 100 and q[2] < 200 then pz = 152.5 + ((q[2] > 152.5) and 8 or -8)
+  elseif q and b.m.Name == "Works" then pz = 236
+  elseif b.m.Name == "Chapel_Tower" then px, pz = 102, 160.5 end
+  return lamp(n, px, pz, dead)
+end
+
 -- ---------- 1: the ferryman. Low stone cottage tucked by the bridge, boat shed on its river side ----------
 do
   local b = bld("H1_Ferryman", -30, -1, 0, -3, { w = 15, d = 11, h = 9, col = stA, mat = M.Cobblestone, roof = { rise = 6.5, col = thatch, mat = M.Fabric, over = 1.4 } })

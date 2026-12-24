@@ -28,7 +28,7 @@ end
 for _, q in { { -92, 64 }, { -96, 102 }, { -90, 140 }, { -86, 172 } } do grove(Wd, q[1], q[2], 9, 3, { bush, tree }) end   -- the wood's ragged edge
 -- ----- the north ridge behind the works: mixed, thinning toward the top lane -----
 local Nw = G("NorthWood", N)
-for _, q in { { -40, 250, 26, 8 }, { -10, 290, 34, 12 }, { 50, 296, 34, 12 }, { 104, 280, 32, 11 }, { 150, 250, 30, 9 }, { 10, 340, 40, 9 }, { 90, 336, 40, 9 }, { -70, 300, 34, 9 }, { 170, 310, 36, 7 } } do
+for _, q in { { -74, 262, 24, 8 }, { -10, 306, 30, 12 }, { 58, 304, 30, 12 }, { 104, 280, 32, 11 }, { 150, 250, 30, 9 }, { 10, 340, 40, 9 }, { 90, 336, 40, 9 }, { -70, 300, 34, 9 }, { 170, 310, 36, 7 } } do
   grove(Nw, q[1], q[2], q[3], q[4], { pine, oak, oak, tree })
 end
 -- ----- the orchard on the east slope: rows, one tree missing, one fallen -----
