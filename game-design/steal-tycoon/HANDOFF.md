@@ -11,6 +11,15 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24 morning: PHONE CHECK (saved, 5,170 valid / 0 invalid, never played, never seen on a real phone)
+- Fortnite's touch buttons covered our cash, door and events text, item bar and TOP LABS table (positions measured from the iPhone picture in Epic's docs). Touch players now get their own layout: cash, luck, door and top 3 labs top left, events beside the logo, item bar bottom middle. `FitHud` in monster_lab_game.verse switches it with `GetPlayerInput[P].PreferredInputMethod = input_method.Touch` (HUD fields PcOn / PhoneOn). PC and console keep the old HUD; none of its parts moved.
+- `uefn/phone_buttons.py`: the three item bar touch buttons now show a fist (use) and arrows (pick) instead of three identical hands. `UI/Phone/UI_PhoneButtons` on ML2_HUDController hides backpack, reload, second ability, map, map ping and autofire for touch players. Mobile Icon only takes Epic's own 367 icons.
+- Menus (these show on PC too): small buttons and text made bigger on Rebirth, Waves, Fusion, Book, Lab Store and Lucky Spin. Goal: buttons 59+ px, text 24+ px on the 1080 screen (Epic: 44 pt buttons, 18 pt text; the conversion to px is mine). Exceptions: Book monster names 22 px (longer names get cut at 24) and the PC-only bar hint.
+- Real bugs found by drawing every screen inside UEFN (`ExportWidgetPreviewToPNG`; HypeHUD's own picture hides them because its font is narrower): Rebirth Shop cards were in front of the confirm box; Lab Looks names cut off; keypad title and ENTER too wide; Settings stats, Lab Store odds and Item Shop second lines out of their boxes. Line spacing is set in `uefn/fix_ui_root.py` (TIGHT), so it survives every HypeHUD push.
+- That preview shifts long centered text to the left and shows hidden layers. Playtest 5's video shows both are fine in the game.
+- NOT KNOWN: where Fortnite puts the fist and arrow buttons on a phone (then set Mobile Offset X/Y), and whether our HUD avoids the notch. Needs a Mobile Preview picture from zaiyh: Launch Session dropdown > Platform > Mobile Preview.
+- Optional later: item slots you can tap directly (Custom Button + HotbarMapping). Pictures: refs/phone/.
+
 ## 2026-12-23 evening: OPTIMIZING, same look (saved, 5,168 valid / 0 invalid, never played)
 - zaiyh: keep the quality exactly the same, but it must run on every platform or it can't be published. Limits: 300 MiB publishing memory (hard stop), 400 MB download.
 - Measured on his 4:15 PM upload: 50.5 MiB memory, 368.7 MB download. That was BEFORE always_sharp.py, which keeps the pictures loaded in full: the next memory number should be near 180 MiB (estimate, about 194 without the cuts below). Read the real one after his next Launch: unreal-mcp ValkyrieFortniteToolset.MemoryCalculationToolset (ListResults, GetSummary); download: run uefn/size_report.py twice.
