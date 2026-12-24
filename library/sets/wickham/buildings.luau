@@ -271,6 +271,77 @@ do
   k.door("F", -2.6, 3, 6.4, C(96, 34, 34)); k.win("F", 2.6, 5, 3, 3.4, 1); k.chim(4, 0, 5, 1)
   wing("Orchard_Press", k, 10.5, 1, 0, { w = 8, d = 8, h = 6.5, col = C(110, 84, 60), mat = M.WoodPlanks, roof = { kind = "lean", rise = 2.2, col = tile } })
 end
+-- ---------- zaiyh 2026-12-24: "there isn't enough buildings ... empty". The lanes are filled in: more homes and trades, each its own ----------
+do
+  -- the cobbler, where the market narrows into the lane (west): a narrow shop, boot sign, living over it
+  local b = bld("Cobbler", -31, 46, -5, 46, { w = 11, d = 11, h = 16, col = plD, mat = M.Plaster, lower = { 7.6, brickD, M.Brick }, band = 8.4, roof = { kind = "front", rise = 6, col = tile } })
+  bay(b, 2.2, 5, 4.6, 5, 1, brickD); b.door("F", -3.4, 2.8, 6.8, C(120, 70, 40)); sign(b, "F", 0, 9.6, 9, "T. PELL  BOOTS", C(60, 40, 30), C(236, 214, 160))
+  wins(b, "F", { { 0, 13, 1 } }, 3.4, 3.8, { curtain = C(170, 120, 60) }); wins(b, "R", { { 0, 13, 2 }, { 0, 5, 1 } }, 3, 3.8); wins(b, "B", { { 0, 13, 0 }, { 2, 5, 1 } }, 3, 3.8)
+  b.chim(-3.5, 3, 5, 1); lampFor("Cobbler", b, -7, 7)
+end
+do
+  -- the midwife: low, wide, whitewashed, lantern always by the door, herb garden
+  local b = bld("Midwife", -43, 86, -14, 86, { w = 12, d = 10, h = 9, col = C(232, 230, 222), mat = M.Plaster, lower = { 2.2, stB }, roof = { rise = 6, col = slateB, over = 1 } })
+  b.door("F", 3, 3, 6.6, C(40, 90, 96)); wins(b, "F", { { -2.6, 5, 1 } }, 4, 3.6, { curtain = C(236, 232, 222), shut = C(40, 90, 96) }); dormer(b, -2, 1, C(232, 230, 222), slateB)
+  wins(b, "B", { { 0, 5, 2 } }, 3, 3.4); wins(b, "R", { { 0, 5, 0 } }, 3, 3.4); b.chim(-4, 0, 5, 1, stB); lampFor("Midwife", b, 7, 12)
+end
+do
+  -- Weavers' Row: three joined cottages stepping up the slope, three doors, three ways of keeping a house
+  local cols = { brickA, plB, brickC }; local doors = { C(150, 60, 50), C(60, 90, 60), C(40, 52, 86) }
+  for k = 0, 2 do
+    local b = bld("Weavers_" .. (k + 1), 23 + k * 0.6, 82 + k * 8.2, -6, 82 + k * 8.2, { w = 8.2, d = 10 + k, h = 14.5 + k * 1.1, col = cols[k + 1], mat = k == 1 and M.Plaster or M.Brick, band = 8, roof = { rise = 4.6 + k * 0.5, col = k == 1 and tile or slate } })
+    b.door("F", k == 1 and 2 or -2, 2.6, 6.4, doors[k + 1]); wins(b, "F", { { k == 1 and -1.8 or 1.8, 5, k == 2 and 2 or 1 }, { 0, 11.6, k == 0 and 2 or (k == 1 and 0 or 1) } }, 2.8, 3.6, k == 0 and { curtain = C(196, 70, 80) } or (k == 2 and { shut = doors[3] } or nil))
+    wins(b, "B", { { 0, 11.6, k % 2 }, { 0, 5, 1 } }, 2.6, 3.4); b.chim(k == 1 and -2 or 2, 0, 4.5 + k * 0.5, 1)
+    if k == 0 then wins(b, "R", { { 0, 11.6, 0 } }, 2.6, 3.4) end
+    if k == 2 then wins(b, "L", { { 0, 12, 1 }, { 0, 5, 0 } }, 2.6, 3.4); lampFor("Weavers", b, 6.5, 12) end
+  end
+end
+do
+  -- Chapel Row, south side: the tailor (double-fronted, mannequin window) and the chandler (candles; tallow shed behind)
+  local b = bld("Tailor", 41, 109, 41, 126, { w = 13, d = 11, h = 16.5, col = brickB, band = 8.6, roof = { rise = 6, col = slate } })
+  bay(b, -3.6, 4.4, 4.6, 5, 1, brickB); bay(b, 3.6, 4.4, 4.6, 5, 2, brickB); b.door("F", 0, 2.6, 6.8, C(70, 40, 80)); sign(b, "F", 0, 9.8, 10, "M. FENN  TAILOR", C(70, 40, 80), C(236, 228, 208))
+  wins(b, "F", { { -3.4, 13.2, 0 }, { 3.4, 13.2, 1 } }, 3.2, 3.8); wins(b, "B", { { -3, 13.2, 1 }, { 3, 5.2, 2 } }, 3, 3.6); wins(b, "L", { { 0, 13.2, 2 } }, 3, 3.6); wins(b, "R", { { 0, 5.2, 0 } }, 3, 3.6); b.chim(4.6, 0, 5.5, 2)
+  local c = bld("Chandler", 59, 111, 60, 128, { w = 10, d = 12, h = 10, col = stA, mat = M.Cobblestone, roof = { kind = "front", rise = 6.5, col = slateB } })
+  c.door("F", -2.4, 2.8, 6.4, C(150, 120, 50)); wins(c, "F", { { 2, 5, 1 }, { 0, 12.4, 2 } }, 3.2, 3.4); sign(c, "F", 0, 8.8, 8, "CANDLES", C(60, 56, 40), C(240, 220, 150)); wins(c, "R", { { 0, 5, 1 } }, 3, 3.4); wins(c, "L", { { 0, 5, 0 } }, 3, 3.4); c.chim(0, 3, 6, 1, stB)
+  wing("Chandler_TallowShed", c, 0, 10, 180, { w = 8, d = 7, h = 6.4, col = C(104, 84, 64), mat = M.WoodPlanks, roof = { kind = "lean", rise = 2, col = slateB } })
+  lampFor("ChapelRow", b, 9.2, 9)
+end
+do
+  -- Chapel Row, north side: the doctor (tall, formal, railings) and the sexton's cottage by the churchyard
+  local b = bld("Doctor", 48, 143, 49, 128, { w = 12, d = 11, h = 19, col = C(206, 198, 180), mat = M.Plaster, lower = { 3, stA }, band = 10, roof = { rise = 5.5, col = slate } })
+  b.door("F", 0, 3, 7.2, C(24, 40, 30)); wins(b, "F", { { -4, 5.8, 1 }, { 4, 5.8, 0 }, { -4, 14.6, 2 }, { 0, 14.6, 1 }, { 4, 14.6, 0 } }, 2.6, 4.4)
+  local pl = P(b.m, "BrassPlate", V(1.4, 0.9, 0.1), b.face("F") * CF(2.4, 5, -0.15), brass, M.Metal); label(gui(pl, Enum.NormalId.Front, 90), "Dr HALE", 0.5, 0.5, 0.9, 0.7, C(30, 30, 34), F)
+  wins(b, "B", { { -3, 14.6, 1 }, { 3, 5.8, 1 } }, 2.6, 4); wins(b, "L", { { 0, 14.6, 0 } }, 2.6, 4); wins(b, "R", { { 0, 5.8, 2 }, { 0, 14.6, 0 } }, 2.6, 4); b.chim(-4.6, 0, 6, 2); b.chim(4.6, 0, 6, 2)
+  local c = bld("Sexton", 72, 150, 74, 134, { w = 11, d = 9, h = 8.6, col = stB, mat = M.Cobblestone, roof = { rise = 6, col = thatch, mat = M.Fabric, over = 1.2 } })
+  c.door("F", -2.6, 2.8, 6.2, C(58, 40, 28)); wins(c, "F", { { 2.4, 4.8, 1 } }, 3.2, 3.2); wins(c, "B", { { 0, 4.8, 0 } }, 3, 3.2); wins(c, "R", { { 0, 4.8, 2 } }, 2.6, 3.2); c.chim(4, 0, 4.6, 1, stA)
+  lampFor("Doctor", b, -8.4, 8)
+end
+do
+  -- the upper lane: the washerwoman (west, long low house), the clockmender (east, tall thin, big dial), the woodcutter's at the wood's edge
+  local b = bld("Washerwoman", 2, 188, 28, 184, { w = 14, d = 10, h = 9, col = brickA, lower = { 2.4, stB }, roof = { rise = 5.5, col = tile } })
+  b.door("F", -4, 2.8, 6.4, C(60, 110, 150)); wins(b, "F", { { 0.6, 5, 1 }, { 4.8, 5, 2 } }, 3, 3.4); wins(b, "B", { { -3, 5, 1 }, { 3, 5, 0 } }, 3, 3.4); wins(b, "L", { { 0, 5, 0 } }, 3, 3.4); b.chim(5, 0, 5, 1); b.chim(-5, 0, 5, 1)
+  lampFor("Washerwoman", b, 8.5, 11)
+  local c = bld("Clockmender", 45, 167, 20, 171, { w = 9, d = 10, h = 20, col = C(150, 132, 120), mat = M.Brick, band = 9.4, roof = { kind = "front", rise = 6, col = slateB } })
+  c.door("F", -2, 2.6, 6.8, C(28, 40, 70)); wins(c, "F", { { 2, 5.4, 1 }, { 0, 12.6, 2 } }, 2.8, 3.8)
+  local dial = cyl(c.m, "ClockDial", 3.6, 0.3, c.face("F") * CF(0, 18.4, -0.2) * A(rad(90), 0, 0), C(240, 232, 208), M.SmoothPlastic)
+  local dl = light(dial, C(255, 220, 160), 0.5, 8); dl.Name = "DialLight"
+  P(c.m, "HandHour", V(0.2, 1.1, 0.1), c.face("F") * CF(0.3, 18.7, -0.4) * A(0, 0, rad(-30)), C(20, 20, 24), M.Metal); P(c.m, "HandMin", V(0.14, 1.6, 0.1), c.face("F") * CF(-0.1, 19.1, -0.4) * A(0, 0, rad(8)), C(20, 20, 24), M.Metal)
+  wins(c, "L", { { 0, 12.6, 1 }, { 0, 5.4, 0 } }, 2.6, 3.6); wins(c, "R", { { 0, 12.6, 0 } }, 2.6, 3.6); wins(c, "B", { { 0, 5.4, 1 } }, 2.6, 3.6); c.chim(0, 3.4, 5, 1)
+  lampFor("Clockmender", c, 6.5, 11)
+  local d = bld("Bellringer", 12, 214, 38, 212, { w = 10, d = 9, h = 14, col = plA, mat = M.Plaster, lower = { 6.6, stA }, roof = { rise = 5, col = slate } })
+  d.door("F", 2.4, 2.6, 6.2, C(96, 34, 34)); wins(d, "F", { { -2, 4.8, 1 }, { -2, 10.8, 0 }, { 2.4, 10.8, 2 } }, 2.6, 3.2); wins(d, "B", { { 0, 10.8, 1 } }, 2.6, 3.2); wins(d, "L", { { 0, 4.8, 2 } }, 2.6, 3.2); d.chim(-3, 0, 5, 1)
+  local w2 = bld("Woodcutter", -86, 130, -64, 128, { w = 12, d = 9, h = 8, col = C(104, 80, 58), mat = M.WoodPlanks, lower = { 2, stB }, roof = { rise = 6, col = C(84, 70, 52), mat = M.WoodPlanks, over = 1.2 } })
+  w2.door("F", -3, 2.8, 6, C(60, 80, 50)); wins(w2, "F", { { 2.4, 4.6, 1 } }, 3.2, 3); wins(w2, "R", { { 0, 4.6, 2 } }, 2.6, 3); w2.chim(4, 0, 5, 1, stA)
+end
+do
+  -- over the bridge: the toll house (hexagon-ended in spirit: a small square tower by the road), and the miller's cottage on the mill road
+  local b = bld("TollHouse", -15, -52, 0, -52, { w = 9, d = 9, h = 13, col = stA, mat = M.Cobblestone, band = 7, roof = { rise = 5, col = slate, over = 1 } })
+  b.door("F", -2, 2.6, 6.4, C(40, 60, 90)); wins(b, "F", { { 2, 4.8, 1 }, { 0, 10.4, 2 } }, 2.6, 3.2); wins(b, "L", { { 0, 4.8, 1 } }, 2.6, 3.2); wins(b, "R", { { 0, 10.4, 0 } }, 2.6, 3.2)
+  local tb = P(b.m, "TollBoard", V(3.4, 2.4, 0.15), b.face("F") * CF(2, 8.4, -0.15), C(236, 228, 208), M.Wood); label(gui(tb, Enum.NormalId.Front, 50), "TOLL  CART 2d  HORSE 1d", 0.5, 0.5, 0.9, 0.8, C(30, 30, 34), F)
+  b.chim(-2.6, 2, 4.6, 1, stB); lampFor("Toll", b, 5.5, 6)
+  local c = bld("MillerCottage", 90, -51, 90, -64, { w = 13, d = 9, h = 8.6, col = plC, mat = M.Plaster, lower = { 2.2, stA }, roof = { rise = 5.5, col = tile } })
+  c.door("F", 3.4, 2.8, 6.2, C(54, 70, 64)); wins(c, "F", { { -2.6, 4.8, 1 } }, 3.6, 3.2, { shut = C(54, 70, 64) }); dormer(c, -2, 2, plC, tile); wins(c, "L", { { 0, 4.8, 1 } }, 2.6, 3.2); wins(c, "B", { { 0, 4.8, 0 } }, 2.6, 3.2); c.chim(-5, 0, 4.6, 1)
+end
 -- ---------- the sides and backs: no house in Wickham has a blank wall. { face, lx, ly, lit, ww, hh } per building, by hand ----------
 for name, list in {
   H1_Ferryman = { { "B", -3.5, 5, 0 }, { "B", 4, 5, 2 } },

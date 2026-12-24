@@ -5,6 +5,30 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 Streetlight: Wickham v4 "houses need to be lined up like a regular neighborhood"
+- zaiyh, stopping me before the denser Wickham views were sent: "This world doesn't look correct at all. It's like the
+  houses need to be lined up like a regular neighborhood, and there's a random post in the middle of the road. Please,
+  instead of building this in code, hand place everything to the correct way."
+- What I did: answered "not enough buildings" by dropping 16 more houses into gaps, each at its own angle and setback,
+  along a bending lane. Nothing lines up, so it reads as scattered, not as a street. A lamp post and a signpost stand on
+  the cobbles in the camera's path. Every position came from numbers in a script that I only looked at afterwards.
+- Rule: houses stand in rows, fronts on one line, facing the street, even gaps, like a real neighbourhood. "Organic"
+  means each house is different, NOT that each sits at a random angle. Nothing stands in the roadway: lamps and signs
+  go on the verge in front of a house. Place one thing at a time and look at it before placing the next.
+- Check: from straight above, a ruler laid along each side of the street touches every house front; the road strip is
+  empty end to end.
+
+## 2026-12-24 Streetlight: Wickham v3 "night looks good but empty"
+- zaiyh, on the three Wickham approval sheets: "Still needs to look a bit more lively and now there isn't enough
+  buildings yes it looks like Roblox night looks good but empty".
+- What I did: 35 buildings, but only about 12 are homes on the lanes; the rest are sheds, wings and far farms. Wide
+  lawns sat between houses, and with no characters allowed at this stage nothing in any view was alive: no smoke, no
+  one at a window, no animal, no door light.
+- Rule: a street view must show a building on both sides for its whole length (no plain grass longer than one house
+  plot), and every view must hold signs of life that do not need the cast: chimney smoke, a figure in a lit window, a
+  door lantern, an animal, something left mid-task.
+- Check: count homes on the lanes, not buildings; in each approval view point at three live things before sending.
+
 ## 2026-12-24 Streetlight: "this is a world not a set"
 - zaiyh, on the Lamp Lane v2 layout sheet: "The town looks a lot better however this is a world not a set".
 - What I did: rebuilt ONE lane well and left everything around it as empty meadow with dark boxes on a far hill. Seen
