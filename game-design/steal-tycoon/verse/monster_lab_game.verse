@@ -174,6 +174,7 @@ belt_item := class:
     Bought:event() = event(){}
     var Roll:jar_roll = jar_roll{Rarity := 0, Mutation := 0}
     var Active:logic = false
+    var Fx:[]creative_prop = array{}   # its monster's trait and mutation effects
 
 queued_wave := struct:
     Who:player
@@ -583,6 +584,7 @@ monster_lab_game := class(creative_device):
     var BeltMon:[]?creative_prop = array{}
     var TitleUser:[]int = array{}  # per TitleTags entry: the tag key using it, -1 = free
     var SmoothBelt:logic = true    # keyframed belt rides work here (Glide checks)
+    var FxGlide:logic = true       # the same for the effects on belt monsters (GlideFx checks)
 
     # ---------- monster props ----------
     # The old jar prop now shows SM_Aura: a rarity-coloured glow column around the monster, fading upward.
@@ -636,11 +638,22 @@ monster_lab_game := class(creative_device):
             for (I := Start..End - 1, Got < 0, U := TitleUser[I], U < 0) do set Got = I
             if (Got >= 0, set TitleUser[Got] = Key) {}
         if (T := TitleTags[Got]) then option{T} else false
+    # Where every player stands, read once per server step however many tags and traps ask (it was once per tag per player).
+    var SpotsAt:float = -1.0
+    var SpotsNow:[]tuple(player, vector3) = array{}
+    Spots()<transacts>:[]tuple(player, vector3) =
+        Now := GetSimulationElapsedTime()
+        if (Now > SpotsAt):
+            set SpotsAt = Now
+            set SpotsNow = for (P : GetPlayspace().GetPlayers(), Ch := P.GetFortCharacter[]) do (P, Ch.GetTransform().Translation)
+        SpotsNow
+
     # A Fortnite billboard points one fixed way, so from beside the belt the tags were edge-on. Tags turn to the nearest player.
     FaceRot(At:vector3, Keep:rotation)<transacts>:rotation =
         var Best:float = 4000.0
         var Rot:rotation = Keep
-        for (P : GetPlayspace().GetPlayers(), Ch := P.GetFortCharacter[], Eye := Ch.GetTransform().Translation, D := DistanceXY(Eye, At), D < Best, D > 60.0):
+        All := Spots()
+        for (Who : All, Eye := Who(1), D := DistanceXY(Eye, At), D < Best, D > 60.0):
             set Best = D
             set Rot = MakeRotationFromYawPitchRollDegrees(RadiansToDegrees(ArcTan(Eye.Y - At.Y, Eye.X - At.X)) + 90.0, 0.0, 0.0)
         Rot
@@ -648,6 +661,7 @@ monster_lab_game := class(creative_device):
     FaceTags()<suspends>:void =
         loop:
             Sleep(0.4)
+            Spots()   # read here: a read inside the test below is undone when the test fails
             for (L -> Lab : Labs, Lab.Owner?, S -> Slot : Lab.Slots, Roll := Slot.Roll?, not Slot.Busy?, not Slot.Walking?, Idx := L * ShelvesPerLab + S, Home := ShelfHome[Idx], T := TagOf(Idx)?):
                 Now := T.GetTransform().Rotation
                 if (Distance(FaceRot(Home.Translation, Now).GetLocalForward(), Now.GetLocalForward()) > 0.2) then spawn{ MoveTag(Idx, Home.Translation, Roll, 0.3) }
@@ -756,11 +770,13 @@ monster_lab_game := class(creative_device):
             AddFx(Roll, Result(0))
 
     # The trait effect rides along with its monster and goes away when the monster prop does (swap, sold, stolen).
-    AddFx(Roll:jar_roll, Mon:?creative_prop):void =
-        if (Roll.Trait > 0, Roll.Trait <> 8) then SpawnFx(Roll, Mon, Roll.Trait)   # 8 = Giant: its look is the 1.6x size
+    AddFx(Roll:jar_roll, Mon:?creative_prop, ?Rides:logic = false):[]creative_prop =
+        var Made:[]creative_prop = array{}
+        if (Roll.Trait > 0, Roll.Trait <> 8) then set Made += SpawnFx(Roll, Mon, Roll.Trait, Rides)   # 8 = Giant: its look is the 1.6x size
         # Variant particles reuse the closest trait effect (skin is the prefab); skipped when the trait already shows it.
         MutFx := if (T := MutationFxTrait[Roll.Mutation]) then T else 0
-        if (MutFx > 0, MutFx <> Roll.Trait) then SpawnFx(Roll, Mon, MutFx)
+        if (MutFx > 0, MutFx <> Roll.Trait) then set Made += SpawnFx(Roll, Mon, MutFx, Rides)
+        Made
 
     # Mutation -> trait effect: Radiant/Prism/Crystal sparkles, Toxic bubbles, Molten embers, Ghost haunt, Cosmic stars, Glitch sparks.
     MutationFxTrait:[]int = array{0, 2, 3, 0, 6, 0, 4, 7, 5, 2, 0, 2, 0}
@@ -776,29 +792,37 @@ monster_lab_game := class(creative_device):
         Owned := for (Lab : Labs, Lab.Owner?) do 1
         99 - BeltRoom() - Owned.Length * (ShelvesPerLab + TrapMax) - (if (BossLive?) then 2 else 0) - JarsOpen
 
-    SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int):void =
+    SpawnFx(Roll:jar_roll, Mon:?creative_prop, Trait:int, Rides:logic):[]creative_prop =
+        var Made:[]creative_prop = array{}
         if (FxLive < FxRoom(), M := Mon?, Asset := TraitFx[Trait]):
             X := M.GetTransform()
             K := (if (H := MonsterHeights[SpeciesOf(Roll)]) then H else 120.0) / 120.0
             Result := SpawnProp(Asset, transform{Translation := X.Translation, Rotation := X.Rotation, Scale := X.Scale * K})
-            if (Fx := Result(0)?) then spawn{ FollowFx(M, Fx) }
+            if (Fx := Result(0)?):
+                set Made = array{Fx}
+                spawn{ FollowFx(M, Fx, Rides) }
+        Made
 
-    FollowFx(M:creative_prop, Fx:creative_prop)<suspends>:void =
+    # Rides = on the belt: GlideFx moves it, this only takes it away with its monster.
+    FollowFx(M:creative_prop, Fx:creative_prop, Rides:logic)<suspends>:void =
         set FxLive += 1
         var Was:vector3 = M.GetTransform().Translation
         loop:
             if (not M.IsValid[]) then break
             if (FxLive > FxRoom()) then break   # more players joined
-            X := M.GetTransform()
-            Fxt := Fx.GetTransform()
-            Moved := X.Translation - Was
-            set Was = X.Translation
-            if (Moved.Length() < 0.5, Distance(Fxt.Translation, X.Translation) < 1.0, Distance(Fxt.Rotation.GetLocalForward(), X.Rotation.GetLocalForward()) < 0.02):
-                Sleep(0.2)   # standing still: nothing to send (it was 10 moves a second per effect, forever)
+            if (Rides?, FxGlide?):
+                Sleep(0.1)
             else:
-                # one step ahead, so the effect sits on a walking monster instead of trailing behind it
-                Ahead := if (Moved.Length() < 120.0) then X.Translation + Moved else X.Translation
-                Fx.MoveTo(Ahead, X.Rotation, 0.1)
+                X := M.GetTransform()
+                Fxt := Fx.GetTransform()
+                Moved := X.Translation - Was
+                set Was = X.Translation
+                if (Moved.Length() < 0.5, Distance(Fxt.Translation, X.Translation) < 1.0, Distance(Fxt.Rotation.GetLocalForward(), X.Rotation.GetLocalForward()) < 0.02):
+                    Sleep(0.2)   # standing still: nothing to send (it was 10 moves a second per effect, forever)
+                else:
+                    # one step ahead, so the effect sits on a walking monster instead of trailing behind it
+                    Ahead := if (Moved.Length() < 120.0) then X.Translation + Moved else X.Translation
+                    Fx.MoveTo(Ahead, X.Rotation, 0.1)
         Fx.Dispose()
         set FxLive -= 1
 
@@ -1179,11 +1203,11 @@ monster_lab_game := class(creative_device):
         Now := GetSimulationElapsedTime()
         var Best:float = 99999.0
         var Found:?player = false
-        for (Q : GetPlayspace().GetPlayers(), Q <> Owner, not Welcome(Owner, Q)?, QC := Q.GetFortCharacter[], QC.IsActive[]):
-            At := QC.GetTransform().Translation
+        All := Spots()
+        for (Who : All, Q := Who(0), At := Who(1), Q <> Owner, Abs(At.Z - Spot.Z) < 400.0, Inside(L, At)?, QC := Q.GetFortCharacter[], QC.IsActive[], not Welcome(Owner, Q)?):
             Safe := if (S := ZapSafeUntil[Q]) then S else 0.0
             Gap := FlatGap(At, Spot)
-            if (Now >= Safe, Gap < Best, Abs(At.Z - Spot.Z) < 400.0, Inside(L, At)?):
+            if (Now >= Safe, Gap < Best):
                 set Best = Gap
                 set Found = option{Q}
         Found
@@ -1631,10 +1655,11 @@ monster_lab_game := class(creative_device):
                 if (T := JoinedAt[P], GetSimulationElapsedTime() - T > 10.0):   # just joined: don't cover the welcome back message
                     Notify(P, if (New > Old) then "A friend joined! +{FriendPercent(P)}% money while they're here" else "A friend left. Friend bonus: +{FriendPercent(P)}% money", ?Secs := 4.0)
 
-    # The locked door ignores party friends while the switch is on.
+    # The locked door ignores party friends while the switch is on. An open one has nobody to stop: LockLab calls this as it locks.
     RefreshDoor(L:int, P:player):void =
-        for (D : LabDoors(L), Q : GetPlayspace().GetPlayers(), Q <> P):
-            if (Welcome(P, Q)?) then D.AddToIgnoreList(Q) else D.RemoveFromIgnoreList(Q)
+        if (Lab := Labs[L], Lab.Locked?):
+            for (D : LabDoors(L), Q : GetPlayspace().GetPlayers(), Q <> P):
+                if (Welcome(P, Q)?) then D.AddToIgnoreList(Q) else D.RemoveFromIgnoreList(Q)
     # Someone picked a monster up or lost it: that changes who a locked door lets through.
     RefreshDoors():void = for (P -> L : LabOf) do RefreshDoor(L, P)
 
@@ -3002,7 +3027,7 @@ monster_lab_game := class(creative_device):
             ClearBeltMon(Item.Index)
             NewMon := SpawnMon(Item.Roll, Start, BeltRot())
             if (set BeltMon[Item.Index] = NewMon) {}
-            AddFx(Item.Roll, NewMon)
+            set Item.Fx = AddFx(Item.Roll, NewMon, ?Rides := true)
             ShowTag(BeltKey(Item.Index), Item.Roll, Start, true)
             if (IsHype(Item.Roll)?) then AnnounceRare(Item.Roll)
             B.Enable()
@@ -3029,7 +3054,28 @@ monster_lab_game := class(creative_device):
                 B.MoveTo(To + BtnUp, IdentityRotation(), Secs)
                 block:
                     if (M := BeltMon[Item.Index]?) then Glide(M, FeetAt(To), Aim(Item.Roll, Rot), Secs)
+                GlideFx(Item, 0, FeetAt(To), Secs)
+                GlideFx(Item, 1, FeetAt(To), Secs)
                 RideTag(BeltKey(Item.Index), Item.Roll, Here, To, Secs)
+
+    # A belt monster's effect gets the same ride as the monster: one order per leg (it was 10 moves a second per effect). If it
+    # isn't on its monster after a second, this one and every later one follow the old way (FollowFx).
+    GlideFx(Item:belt_item, N:int, To:vector3, Secs:float)<suspends>:void =
+        if (FxGlide?, Fx := Item.Fx[N], Fx.IsValid[], M := BeltMon[Item.Index]?):
+            X := M.GetTransform()
+            if (Fx.TeleportTo[X.Translation, X.Rotation]) {}
+            if (SmoothBelt?, Secs > 2.0, Anim := Fx.GetAnimationController[]):
+                Anim.SetAnimation(array{keyframe_delta{DeltaLocation := To - X.Translation, DeltaRotation := IdentityRotation(), DeltaScale := vector3{X := 1.0, Y := 1.0, Z := 1.0}, Time := Secs, Interpolation := InterpolationTypes.Linear}}, ?Mode := animation_mode.OneShot)
+                Anim.Play()
+                Sleep(1.0)
+                if (Fx.IsValid[], M.IsValid[]):
+                    Off := Distance(Fx.GetTransform().Translation, M.GetTransform().Translation)
+                    if (Off > 150.0):
+                        if (FxGlide?) then Print("ML belt: effects smooth off, {Off} cm out")
+                        set FxGlide = false
+                        Anim.Stop()   # it would fight the moves
+            else:
+                Fx.MoveTo(To, X.Rotation, Secs)
 
     # A straight ride drawn on every frame (MoveTo only moves on server ticks, which looks choppy). After a second it checks the
     # prop is where it should be; if not, this one and every later ride use MoveTo.
@@ -3573,6 +3619,7 @@ monster_lab_game := class(creative_device):
     # The HUD is a HypeHUD Widget Blueprint (design "MonsterLabHUD"); Verse only sets its fields.
     MakeHud(P:player):void =
         W := WBP_MonsterLabHUD{}
+        if (set HudSaid[P] = for (I := 0..14) do "-") {}   # a new HUD: send everything once
         set W.NoticeOn = false
         set W.BossOn = false
         for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
@@ -3582,34 +3629,50 @@ monster_lab_game := class(creative_device):
             if (set Huds[P] = W) {}
             ShowBar(P)
 
+    # What each player's HUD says now. A line that didn't change isn't sent again: every one is a message to that player's device
+    # and a redraw there (it was 56 a second each, almost all the same). 0-7 the leaderboard rows, 8-13 the lines, 14 the layout.
+    var HudSaid:[player][]string = map{}
+    Fresh(P:player, I:int, Text:string)<transacts><decides>:void =
+        HudSaid[P][I] <> Text
+        set HudSaid[P][I] = Text
+
     # Fortnite's own touch buttons cover the bottom corners and the right side, so touch players get the phone groups
     # (cash top left, item bar bottom middle). Checked every update: a player can plug in or drop a controller mid-game.
     FitHud(P:player, W:WBP_MonsterLabHUD):void =
         Touch := if (Pad := GetPlayerInput[P], Pad.PreferredInputMethod = input_method.Touch) then true else false
-        set W.PhoneOn = Touch
-        set W.PcOn = (if (Touch?) then false else true)
+        if (Fresh[P, 14, if (Touch?) then "touch" else "pc"]):
+            set W.PhoneOn = Touch
+            set W.PcOn = (if (Touch?) then false else true)
 
     UpdateHud(P:player, Lab:lab, Order:[]player):void =
         if (W := Huds[P], C := Cash[P]):
             FitHud(P, W)
-            set W.CashText = MakeMsg("${Short(C)}")
+            CashLine := "${Short(C)}"
+            if (Fresh[P, 8, CashLine]) then set W.CashText = MakeMsg(CashLine)
             Bst := if (B := Boost[P], F := Floor[B]) then F else 0
             Mins := if (Q := Quotient[Bst, 60]) then Q else 0
             Secs := if (R := Mod[Bst, 60]) then R else 0
             Clock := if (Secs < 10) then "{Mins}:0{Secs}" else "{Mins}:{Secs}"
             FrPct := FriendPercent(P)
-            set W.RateText = MakeMsg("+${Short(LabRate(Lab))}/s{if (Bst > 0) then "  x2 {Clock}" else ""}{if (FrPct > 0) then "  FRIENDS +{FrPct}%" else ""}")
-            set W.PadText = MakeMsg("PAD ${Short(Lab.Pending)}{if (Lab.Offline > 0.0) then "  (offline cash ${Short(Lab.Offline)})" else ""}")
-            set W.DoorText = MakeMsg(if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - lock plate is at the back")
+            RateLine := "+${Short(LabRate(Lab))}/s{if (Bst > 0) then "  x2 {Clock}" else ""}{if (FrPct > 0) then "  FRIENDS +{FrPct}%" else ""}"
+            if (Fresh[P, 9, RateLine]) then set W.RateText = MakeMsg(RateLine)
+            PadLine := "PAD ${Short(Lab.Pending)}{if (Lab.Offline > 0.0) then "  (offline cash ${Short(Lab.Offline)})" else ""}"
+            if (Fresh[P, 10, PadLine]) then set W.PadText = MakeMsg(PadLine)
+            DoorLine := if (Lab.Locked?) then "LOCKED: {Lab.LockLeft}s" else "OPEN - lock plate is at the back"
+            if (Fresh[P, 11, DoorLine]) then set W.DoorText = MakeMsg(DoorLine)
             Lk := if (N := Luck[P]) then N else 0
-            set W.TierText = MakeMsg("LUCK {Lk}  (Tier {LuckTier(Lk)})")
-            set W.EventsText = MakeMsg(EventsText())
+            LuckLine := "LUCK {Lk}  (Tier {LuckTier(Lk)})"
+            if (Fresh[P, 12, LuckLine]) then set W.TierText = MakeMsg(LuckLine)
+            EventLines := EventsText()
+            if (Fresh[P, 13, EventLines]) then set W.EventsText = MakeMsg(EventLines)
             for (I := 0..7):
                 if (Q := Order[I], QL := LabOf[Q], QC := Cash[Q]):
                     Rb := if (R := Rebirths[Q]) then R else 0
                     St := if (N := Steals[Q]) then N else 0
-                    SetRow(W, I, true, (if (Q = P) then true else false), "LAB {QL + 1}", "{Rb}", "{St}", "${Short(QC)}")
-                else:
+                    Me := if (Q = P) then true else false
+                    Money := Short(QC)
+                    if (Fresh[P, I, "{QL} {Rb} {St} {Money} {if (Me?) then "me" else ""}"]) then SetRow(W, I, true, Me, "LAB {QL + 1}", "{Rb}", "{St}", "${Money}")
+                else if (Fresh[P, I, ""]):
                     SetRow(W, I, false, false, "", "", "", "")
 
     # Verse can't index widget fields, so one branch per leaderboard row.
@@ -4146,9 +4209,10 @@ monster_lab_game := class(creative_device):
     TrapLoop()<suspends>:void =
         loop:
             Sleep(0.15)
+            All := if (PlacedTraps.Length > 0) then Spots() else array{}
             for (T : PlacedTraps):
-                Hit := for (P : GetPlayspace().GetPlayers(), P <> T.Owner, not Welcome(T.Owner, P)?, not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[],
-                            Pos := FC.GetTransform().Translation, FlatGap(Pos, T.At) < 95.0, Abs(Pos.Z - T.At.Z) < 160.0) do P
+                Hit := for (Who : All, P := Who(0), Pos := Who(1), P <> T.Owner, FlatGap(Pos, T.At) < 95.0, Abs(Pos.Z - T.At.Z) < 160.0,
+                            not Welcome(T.Owner, P)?, not Stunned[P]?, FC := P.GetFortCharacter[], FC.IsActive[]) do P
                 if (P := Hit[0]) then SpringTrap(T, P)
 
     SpringTrap(T:placed_trap, P:player):void =
@@ -4365,4 +4429,6 @@ monster_lab_game := class(creative_device):
     SaveLoop()<suspends>:void =
         loop:
             Sleep(10.0)   # a player who leaves can't be saved any more: this is the most a leave can lose
-            for (P -> L : LabOf) do SavePlayer(P)
+            for (P -> L : LabOf):
+                SavePlayer(P)
+                Sleep(0.0)   # one player per server step, not all 8 at once
