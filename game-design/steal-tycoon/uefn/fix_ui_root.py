@@ -42,3 +42,8 @@ ROOT = "/501b7e32-197f-4918-85fb-e556f28c8ee5/HypeHUD"
 DESIGNS = ["MonsterLabHUD", "ItemShop", "Collection", "LabStore", "LabLooks", "WaveShop", "FuseMachine", "Keypad", "Rebirth", "LuckySpin",
            "MonsterCard", "Settings", "LuckShop", "MonsterShop"]
 OUT = [fix("%s/%s/WBP_%s" % (ROOT, d, d)) for d in DESIGNS]
+# HypeHUD imports its icons uncompressed. The square ones become BC7: a quarter of the memory, same picture (compared 2026-12-23). The tall gradient strips stay raw: compression can band them.
+for a in X.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(ROOT + "/_Shared/Textures", True):
+    t = a.get_asset()
+    if isinstance(t, X.Texture2D) and t.blueprint_get_size_x() == t.blueprint_get_size_y() >= 100 and t.blueprint_get_size_x() % 4 == 0 and t.get_editor_property("compression_settings") == X.TextureCompressionSettings.TC_EDITOR_ICON:
+        t.modify(); t.set_editor_property("compression_settings", X.TextureCompressionSettings.TC_BC7); X.EditorAssetLibrary.save_loaded_asset(t, False); OUT.append(("icon", t.get_name()))
