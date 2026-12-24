@@ -35,6 +35,11 @@
   than the others. This should feel like something that was never supposed to be touched." (a look MUST for the prop).
   My one change to fit his ending: Pike's "One a month, son. You pick now." became "You pick now, son.", because a
   light going out the very next night contradicts "one a month". The ladder-on-our-post last line is gone.
+- `script_yes` 2026-12-24 16:24 (his words in gates.json). Final script 239 words. The script stage took 3.4 h on
+  the clock against 0.5 h planned: five drafts on his notes. The 4 h plan restarts from here.
+- zaiyh 2026-12-24, during the voice stage: "when doing everything, reread the master prompt. And please focus
+  heavily on the animation and the views." Reread MASTER-PROMPT and the stage file at the start of every stage.
+  "The views" is read as the camera views (wides, world, shot mix); ask if he meant view count.
 - MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
   One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
@@ -57,3 +62,16 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
 
 ## Time spent
 - Stage 0 + script draft 1: 13:00-13:25 (0.4 h of the 0.5 h line; voice still to do).
+
+## Voice take 1 (2026-12-24)
+- Adam - Dominant, Firm (premade pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, a delivery tag on every line, 822 credits.
+  [ElevenLabs flow](https://elevenlabs.io/app/flows/52LwpY0WlmUzXkiKprTU). One voice reads every line, Mum and Mr. Pike too.
+- Raw 82.5 s / 174 wpm, 239/239 words aligned (interpolated: streetlight x2, lamplighter: the model hears two words).
+- `slow_section.py raw.wav words_v1.json narration.wav words.json 181 238 1.14 0.35 1.0 0.6` with VOICE_PITCH_ST=3.5,
+  PYTHONUTF8=1, HF_HUB_OFFLINE=1. Section = "Down the street" to the end, 178 wpm.
+- Result: 70.2 s, 206 wpm, median pause 0.31 s, voice_check no problems. Pitch 115.1 Hz raw -> 140.4 Hz
+  (One More Second 152 Hz, Old Souls ~186 Hz). `audio/streetlight/narration.wav` (gitignored); words.json here.
+- Chopped-word check: `listen.py` could not run (its small.en model is not on this PC and downloads are off), so the
+  timed file was re-transcribed with align.py's model instead. Every word was found except "Pop.", which it heard in
+  the raw read but not after timing: that word needs zaiyh's ear. Nobody has listened to this file.
+- First word starts at 0.30 s, not on frame 0: trim in the mix.
