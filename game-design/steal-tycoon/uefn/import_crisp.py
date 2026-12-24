@@ -1,4 +1,5 @@
 # Playtest 5: imports the texture-free props from blender/crisp_props.py (SM_ShopStore, SM_KeypadStand) and builds their one material.
+# 2026-12-24: the keypad stand comes from out/crisp_slim, without the faces nobody can see (blender/drop_hidden.py). The store stays whole: slim, its jars threw less light on the counter.
 # M_Solid = flat colour x soft shadow from the vertex colours; one instance per slot name. No texture, so it is sharp on Textures LOW too.
 X = unreal; EAL = X.EditorAssetLibrary; ML = X.MaterialEditingLibrary; at = X.AssetToolsHelpers.get_asset_tools()
 R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'; V = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/blender/out/crisp/'
@@ -21,7 +22,7 @@ for n, (c, r, me, g) in COL.items():
     ML.set_material_instance_parent(i, m); ML.set_material_instance_vector_parameter_value(i, 'Color', X.LinearColor(*c, 1)); [ML.set_material_instance_scalar_parameter_value(i, k, v) for k, v in (('Rough', r), ('Metal', me), ('Glow', g))]
     ML.update_material_instance(i); EAL.save_loaded_asset(i, False); mats[n] = i
 ss = X.get_editor_subsystem(X.StaticMeshEditorSubsystem)
-for f, n in (('SM_LabStoreStall', 'SM_ShopStore'), ('SM_KeypadStand', 'SM_KeypadStand')):
+for f, n in (('SM_LabStoreStall', 'SM_ShopStore'), ('../crisp_slim/SM_KeypadStand', 'SM_KeypadStand')):
     ui = X.FbxImportUI(); ui.import_mesh = True; ui.import_as_skeletal = False; ui.import_materials = False; ui.import_textures = False; d = ui.static_mesh_import_data; d.combine_meshes = True; d.auto_generate_collision = False
     d.set_editor_property('vertex_color_import_option', X.VertexColorImportOption.REPLACE); d.set_editor_property('normal_import_method', X.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS); d.set_editor_property('build_nanite', False)
     t = X.AssetImportTask(); t.filename = V + f + '.fbx'; t.destination_path = R + '/Props'; t.destination_name = n; t.automated = True; t.replace_existing = True; t.save = False; t.options = ui; at.import_asset_tasks([t])

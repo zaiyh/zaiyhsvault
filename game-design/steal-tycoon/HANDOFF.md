@@ -11,11 +11,18 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24, 12:40 PM: MACHINES CHECKED FOR HIDDEN TRIANGLES (saved, 5,188 valid / 0 invalid, never played)
+- zaiyh: "Check the machines". Star gate, item shop, mutation waves, rebirth shop, fusion, lucky wheel: nothing to gain, they are Meshy models with one skin (0 to 2% hidden). Left alone.
+- Keypad stand: 23,744 -> 14,781 triangles, same look (`refs/keypad_slim_2026-12-24.jpg`). Undo: in `uefn/import_crisp.py` take '../crisp_slim/' out, run it.
+- Lab Store: 29% is buried, but the slim one lost some of the light its jars throw on the counter (bounced light, higher graphics settings). Swapped twice, every time the same, so the ORIGINAL store is back.
+- RULE for slimming anything that glows: swap original and slim twice in UEFN and compare the photos (same model twice = the noise). Hide the lab skins first (four sit in one spot, which one shows in the editor is random). The lab glass passed this test too.
+- `drop_hidden.py` now works on any prop made of blocks. Measured, not done, before the light test: shelves (64) 27%, belt pieces (14) 29%, collect pads (80) 20%, lab skins 22 to 30%: at most about 70,000 triangles together.
+
 ## 2026-12-24, 10:35 AM: SLIM LAB GLASS + FLICKERING FLOOR FIXED (saved, 5,188 valid / 0 invalid, never played)
 - zaiyh: "yes, slim down the lab glass". SM_LabPodGlass: 73,798 -> 53,747 triangles up close, 36,898 -> 26,874 on Low (8 labs: about 80,000 fewer on Low, 27%). Same look: `refs/lab_glass_slim_2026-12-24.jpg`.
 - Flat surfaces had nothing to give (342 triangles). What went are faces nobody can see, buried in walls and frames: `blender/drop_hidden.py` (find, aim, cut, pix; the header says how). Millions of camera rays put back every face that showed; 56 pictures of old and new differ by about 23 pixels of 2 million, no new pinholes.
 - Bug found on the way: the lab's shell has its own ground floor (157 m2) and upstairs doorstep in exactly the same plane as the real floor, so jagged wall panels showed through the tiles in a PLAIN lab. `cut` drops those copies. Left alone: the ends of the outside steps share a plane with the rail beam (0.5 m2 in slivers).
-- Undo: labpod_stairs instead of labpod_slim in `uefn/import_labpod_glass.py`, run it. Same idea could work on the six machines (about 50,000 each), but they are Meshy models: measure first.
+- Undo: labpod_stairs instead of labpod_slim in `uefn/import_labpod_glass.py`, run it.
 
 ## 2026-12-24, 10 AM: MEASURED WHILE HE PLAYED + MINI UNIVERSE PAY (saved, 5,188 valid / 0 invalid, new code never played)
 - zaiyh: mini universes "drop too much": $500 to $10,000, usually around $2,000, $10,000 rarer. `MiniPay` in boss_fight.verse: 60% $1,500-2,500, 15% $500-1,400, 15% $2,600-5,900, 5% $6,000-9,900, 5% exactly $10,000 (middle about $2,100, average about $2,900). Same for everyone; it was 15 s of your income with no limit. The cash for beating him still grows with income.
