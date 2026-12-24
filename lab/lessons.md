@@ -5,6 +5,16 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 Streetlight: "this is a world not a set"
+- zaiyh, on the Lamp Lane v2 layout sheet: "The town looks a lot better however this is a world not a set".
+- What I did: rebuilt ONE lane well and left everything around it as empty meadow with dark boxes on a far hill. Seen
+  from above it is a strip built for the camera, not a town people live in. The story's own premise ("a wall of
+  switches, one for every house") needs a whole town of lamps, and only one lane had any.
+- My reading (mine, not his words; asked him to correct it): build the place as a world first (other lanes, the old
+  town as a real square, a church, a farm, a mill, lamps at every house across the valley), then find the shots in it.
+- Rule: the view from above is checked before any shot view. If the place the story happens in is the only built
+  thing in that view, it is a set and is not shown yet.
+
 ## 2026-12-24 Streetlight: the first street build was rejected (too tight, no landscape)
 - zaiyh, on the first Lamp Lane build: "the streets are way too close. I don't like that build at all." "the street
   is like super small. You got to make it bigger... the houses are too close. There's no type of like landscape to
