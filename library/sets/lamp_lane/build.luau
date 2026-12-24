@@ -1,14 +1,20 @@
--- Lamp Lane (Streetlight, 2026-12-24): an old storybook town street at night. Brick terraced houses on both sides of a
--- cobbled lane, ONE glass-headed streetlight in front of every house (the story's rule: a house's light goes out before
--- someone inside dies), a bakery on the near corner, the lamplighter's works and cottage closing the far end, and a
--- hill of lit houses with a clock tower behind. Built outward first: cross streets, hill rows, skyline.
--- Origin O = road level, lane runs along +Z from z 0 (bakery corner) to z 150 (lamplighter's yard). Left side x < 0
--- has odd numbers 1..15, right side even 2..16. The boy lives at 7 (left, z 66), next door are 5 and 9 (the baby).
+-- Lamp Lane v2 (Streetlight, 2026-12-24): a valley village lane at night. Run AFTER terrain.luau, BEFORE landscape.luau.
+-- v1 (two brick terraces 22 studs apart) was rejected by zaiyh: "the street is like super small... the houses are too
+-- close. There's no type of like landscape to it. It's just houses." Layout numbers now come from the Old Souls
+-- channel's town frames (projects/streetlight/layout-vs-old-souls.md):
+--   lane 16 wide, grass verge 4, low garden wall, front garden 16 deep, house fronts 56 apart across the lane,
+--   DETACHED houses 14 wide on 36-stud lots (22-stud gaps of trees, hedges, washing), the two sides staggered,
+--   a stream and stone bridge at the south end with the old town beyond, the lamplighter's works on a green with a
+--   pond and an oak at the north end, a wooded ridge to the west, meadow hills to the east.
+-- ONE glass-headed streetlight stands at every garden gate (the story's rule). Left side odd numbers 1..9 (the boy
+-- lives at 7, zc 128; next door 5 has the family at dinner; 9 has the new baby), right side even 2..10.
 -- Every lamp is a Model "Lamp_<n>" under root.Lamps with parts Glow (neon core + PointLight), Pool (SpotLight down),
--- Moths (emitter) so shot code can kill or relight one. Hollow houses: 7 and 5 get interiors from their own builders.
-local O = Vector3.new(52000, 0, 0)
+-- Moths (emitter) so shot code can kill or relight one. Houses are hollow; 7 and 5 get rooms from interiors.luau.
+local O = Vector3.new(52000, 2, 0)      -- y 2 = the top of the terrain floor (measured by raycast)
+local FX = 28                           -- house fronts stand this far from the lane's centre line
 local old = workspace:FindFirstChild("SetLampLane"); if old then old:Destroy() end
 local root = Instance.new("Model"); root.Name = "SetLampLane"; root.Parent = workspace
+root:SetAttribute("FX", FX)
 -- @helpers
 local A = CFrame.Angles
 local brickCols = { C(124, 62, 48), C(110, 58, 46), C(134, 74, 54), C(98, 56, 48), C(140, 84, 60), C(118, 70, 58) }
@@ -18,28 +24,29 @@ local cream, woodDark, warmPane, dimPane = C(214, 204, 182), C(58, 40, 28), C(21
 local F = Enum.Font.GothamBold
 -- chimney smoke at night: thin, pale blue-grey, drifting (the helper default is a black fire plume)
 local function softSmoke(e) e.Rate = 4; e.Transparency = NS(0.6, 0.75, 1); e.Color = ColorSequence.new(C(120, 128, 150), C(150, 156, 176)); e.LightInfluence = 1 end
+local wallCol = C(128, 124, 114)
 
--- ===== ground =====
+-- ===== the bridge over the stream (z -32..-12) =====
 local gr = G("Ground")
-P(gr, "Base", V(700, 2, 700), CF(at(0, 75, -1.05)), C(44, 56, 46), M.Grass)
-P(gr, "Road", V(14, 0.3, 190), CF(at(0, 75, 0.0)), C(92, 90, 92), M.Cobblestone)
+P(gr, "BridgeDeck", V(18, 1.2, 28), CF(at(0, -22, -0.75)), C(110, 106, 104), M.Cobblestone)
 for _, s in { -1, 1 } do
-  P(gr, "Pavement", V(4, 0.7, 190), CF(at(s * 9, 75, 0.2)), C(128, 124, 118), M.Pavement)
-  P(gr, "Kerb", V(0.5, 0.75, 190), CF(at(s * 7.1, 75, 0.22)), stoneDark, M.Slate)
-  P(gr, "Gutter", V(0.7, 0.32, 190), CF(at(s * 6.5, 75, 0.02)), C(60, 60, 64), M.Slate)
+  P(gr, "Parapet", V(1.4, 3.2, 30), CF(at(s * 9.6, -22, 1.2)), C(132, 126, 116), M.Cobblestone)
+  P(gr, "ParapetCap", V(1.8, 0.4, 30.4), CF(at(s * 9.6, -22, 3.0)), stoneDark, M.Slate)
+  P(gr, "BridgeFace", V(0.8, 5.5, 28), CF(at(s * 9.0, -22, -4.0)), C(120, 114, 106), M.Cobblestone)
+  for _, zz in { -35.5, -8.5 } do
+    P(gr, "Pier", V(2.6, 4.6, 2.6), CF(at(s * 9.6, zz, 1.9)), C(120, 114, 106), M.Cobblestone)
+    P(gr, "PierCap", V(3.0, 0.5, 3.0), CF(at(s * 9.6, zz, 4.4)), stoneDark, M.Slate)
+  end
 end
-P(gr, "CrossRoadNear", V(160, 0.3, 14), CF(at(0, -12, 0.0)), C(92, 90, 92), M.Cobblestone)
-P(gr, "Yard", V(60, 0.3, 30), CF(at(0, 166, 0.0)), C(98, 94, 92), M.Cobblestone)
-for i = 0, 9 do   -- drain grates and a few wet patches that catch the lamp light
-  P(gr, "Grate", V(1.2, 0.34, 0.8), CF(at((i % 2 == 0) and -6.5 or 6.5, 8 + i * 15, 0.03)), iron, M.DiamondPlate)
-end
+for _, zz in { -30.5, -13.5 } do P(gr, "Abutment", V(18, 7, 3), CF(at(0, zz, -4.6)), C(104, 100, 96), M.Cobblestone) end
+P(gr, "ArchShadow", V(16, 4.2, 14), CF(at(0, -22, -3.6)), C(26, 26, 30), M.Slate)
 task.wait()
 
 -- ===== a streetlight =====
 local lamps = G("Lamps")
 local function lamp(n, x, z)
   local m = G("Lamp_" .. n, lamps)
-  local b = CF(at(x, z, 0.55))
+  local b = CF(at(x, z, 0))
   cyl(m, "Base", 1.5, 0.5, b * CF(0, 0.25, 0), iron, M.Metal)
   cyl(m, "Foot", 1.0, 1.6, b * CF(0, 1.3, 0), iron, M.Metal)
   cyl(m, "Ring", 0.9, 0.3, b * CF(0, 2.3, 0), C(60, 56, 50), M.Metal)
@@ -74,24 +81,43 @@ local function lamp(n, x, z)
   return m
 end
 
--- ===== a terraced house (hollow shell) =====
+-- ===== a detached house (hollow shell) with a gabled roof =====
 local houses = G("Houses")
-local W, D, H1, H2 = 14, 14, 11, 22        -- width along z, depth, first floor, eaves
+local W, D, H1, H2 = 14, 14, 11, 19        -- width along z, depth, first floor, eaves
 local function house(n, s, zc, o)
   o = o or {}
   local m = G("House_" .. n, houses)
   local brick = o.brick or brickCols[(n * 3) % #brickCols + 1]
-  local fx = s * 11
+  local fx = s * FX
   local fcf = CF(at(fx, zc, 0)) * A(0, rad(s * 90), 0)          -- facade: local x along the street, +z into the house
   local function onF(lx, ly, out) return fcf * CF(lx, ly, -(out or 0)) end
-  local holes = { { -5.2, -1.8, 0.7, 8.4 }, { 1.0, 5.6, 3.2, 8.2 }, { -5.6, -1.6, 14, 19.4 }, { 1.6, 5.6, 14, 19.4 } }
-  wall(m, "Front", fcf, W, H2, 0.8, holes, brick, M.Brick)
-  wall(m, "Back", CF(at(s * (11 + D), zc, 0)) * A(0, rad(s * 90), 0), W, H2, 0.8, { { -3, 3, 3.2, 8 } }, brick, M.Brick)
-  for _, e in { -1, 1 } do   -- party walls, rising above the roof as parapets with the chimney on top
-    P(m, "Party", V(D, H2 + 7.2, 0.7), CF(at(s * (11 + D / 2), zc + e * (W / 2 - 0.35), (H2 + 7.2) / 2)), C(86, 58, 50), M.Brick)
+  local holes = { { -5.2, -1.8, 0.7, 8.4 }, { 1.0, 5.6, 3.2, 8.2 }, { -5.6, -1.6, 12.6, 17 }, { 1.6, 5.6, 12.6, 17 } }
+  wall(m, "Front", fcf, W, H2, 0.8, holes, brick, o.mat or M.Brick)
+  wall(m, "Back", CF(at(s * (FX + D), zc, 0)) * A(0, rad(s * 90), 0), W, H2, 0.8, { { -3, 3, 3.2, 8 } }, brick, o.mat or M.Brick)
+  for _, e in { -1, 1 } do   -- side walls with a stepped gable under the roof, a lit side window on the way up
+    local wz2 = zc + e * (W / 2 - 0.35)
+    P(m, "Side", V(D, H2, 0.7), CF(at(s * (FX + D / 2), wz2, H2 / 2)), brick, o.mat or M.Brick)
+    for k = 0, 2 do P(m, "Gable", V(D * (1 - (k + 1) / 4), 1.5, 0.7), CF(at(s * (FX + D / 2), wz2, H2 + 0.75 + k * 1.5)), brick, o.mat or M.Brick) end
+    if (n + e) % 3 ~= 0 then
+      local sp = litPane(m, V(2.6, 3.4, 0.12), CF(at(s * (FX + D / 2), wz2 + e * 0.32, 14.6)), (n % 2 == 0) and dimPane or warmPane); sp.Name = "SidePane"
+      P(m, "SideSill", V(3.4, 0.35, 0.5), CF(at(s * (FX + D / 2), wz2 + e * 0.45, 12.7)), stone, M.Slate)
+    end
   end
-  P(m, "Floor0", V(D, 0.6, W), CF(at(s * (11 + D / 2), zc, 0.4)), C(112, 84, 58), M.WoodPlanks)
-  P(m, "Floor1", V(D, 0.5, W), CF(at(s * (11 + D / 2), zc, H1)), C(96, 72, 50), M.WoodPlanks)
+  -- porch over the door, a lean-to on the far side
+  P(m, "Porch", V(5.4, 0.3, 3.0), onF(-3.5, 9.6, 1.3) * A(rad(-16), 0, 0), slate, M.Slate)
+  for _, e in { -2.4, 2.4 } do P(m, "PorchPost", V(0.35, 8.4, 0.35), onF(-3.5 + e, 4.6, 2.4), cream, M.Wood) end
+  -- a low side wing on the window side, flush with the front, so the house sits wide on its plot
+  local wzc = zc - s * (W / 2 + 3.4)
+  local wcf = CF(at(s * (FX + 1), wzc, 0)) * A(0, rad(s * 90), 0)
+  wall(m, "WingFront", wcf, 7.2, 9, 0.7, { { -1.8, 1.8, 3.2, 7.2 } }, o.wing or C(150, 140, 122), M.Plaster)
+  P(m, "WingSide", V(10, 9, 0.7), CF(at(s * (FX + 6), wzc - s * 3.3, 4.5)), o.wing or C(150, 140, 122), M.Plaster)
+  P(m, "WingBack", V(0.7, 9, 7.2), CF(at(s * (FX + 11), wzc, 4.5)), o.wing or C(150, 140, 122), M.Plaster)
+  P(m, "WingRoof", V(11.6, 0.4, 8.6), CF(at(s * (FX + 5.6), wzc - s * 0.2, 10.3)) * A(rad(s * 16), 0, 0), slate, M.Slate)
+  local wpn = litPane(m, V(3.4, 3.8, 0.1), wcf * CF(0, 5.2, 0.4), (n % 3 == 0) and warmPane or dimPane); wpn.Name = "WingPane"
+  P(m, "WingSill", V(4.4, 0.35, 0.8), wcf * CF(0, 3.0, -0.3), stone, M.Slate)
+  P(m, "WingBarV", V(0.2, 4, 0.2), wcf * CF(0, 5.2, -0.05), cream, M.Wood); P(m, "WingBarH", V(3.6, 0.2, 0.2), wcf * CF(0, 5.2, -0.05), cream, M.Wood)
+  P(m, "Floor0", V(D, 0.6, W), CF(at(s * (FX + D / 2), zc, 0.4)), C(112, 84, 58), M.WoodPlanks)
+  P(m, "Floor1", V(D, 0.5, W), CF(at(s * (FX + D / 2), zc, H1)), C(96, 72, 50), M.WoodPlanks)
   P(m, "Plinth", V(W, 1.6, 0.5), onF(0, 0.8, 0.25), stoneDark, M.Slate)
   P(m, "Course", V(W, 0.5, 0.35), onF(0, H1 + 0.4, 0.18), stone, M.Slate)
   P(m, "Eaves", V(W, 0.5, 1.2), onF(0, H2 + 0.1, 0.6), woodDark, M.Wood)
@@ -100,15 +126,15 @@ local function house(n, s, zc, o)
   -- roof: two slate slabs up to the ridge
   local run, rise = D / 2, 6
   local len, ang = math.sqrt(run * run + rise * rise) + 1.2, math.deg(math.atan2(rise, run))
-  P(m, "RoofF", V(len, 0.5, W - 1.4), CF(at(s * (11 + run / 2 - 0.5), zc, H2 + rise / 2 + 0.2)) * A(0, 0, rad(s * ang)), slate, M.Slate)
-  P(m, "RoofB", V(len, 0.5, W - 1.4), CF(at(s * (11 + run * 1.5 + 0.5), zc, H2 + rise / 2 + 0.2)) * A(0, 0, rad(-s * ang)), slate, M.Slate)
-  P(m, "Ridge", V(0.8, 0.5, W - 1.4), CF(at(s * (11 + run), zc, H2 + rise + 0.35)), C(40, 42, 50), M.Slate)
+  P(m, "RoofF", V(len, 0.5, W + 1.6), CF(at(s * (FX + run / 2 - 0.5), zc, H2 + rise / 2 + 0.2)) * A(0, 0, rad(s * ang)), slate, M.Slate)
+  P(m, "RoofB", V(len, 0.5, W + 1.6), CF(at(s * (FX + run * 1.5 + 0.5), zc, H2 + rise / 2 + 0.2)) * A(0, 0, rad(-s * ang)), slate, M.Slate)
+  P(m, "Ridge", V(0.8, 0.5, W + 1.6), CF(at(s * (FX + run), zc, H2 + rise + 0.35)), C(40, 42, 50), M.Slate)
   -- chimney on the party wall, two pots, smoke from one
   local cz = zc + (W / 2 - 0.35)
-  P(m, "Chimney", V(3.2, 5, 1.8), CF(at(s * (11 + run - 1.5), cz, H2 + 9)), C(92, 60, 50), M.Brick)
-  P(m, "ChimCap", V(3.6, 0.4, 2.2), CF(at(s * (11 + run - 1.5), cz, H2 + 11.6)), stoneDark, M.Slate)
-  for _, dx in { -0.8, 0.8 } do cyl(m, "Pot", 0.8, 1.3, CF(at(s * (11 + run - 1.5) + dx, cz, H2 + 12.4)), C(150, 84, 56), M.Slate) end
-  if o.smoke ~= false and n % 2 == 1 then local _, e = smoke(m, CF(at(s * (11 + run - 1.5) - 0.8, cz, H2 + 13.2)), 0.7, V(0.5, 0, 0.35)); softSmoke(e) end
+  P(m, "Chimney", V(3.2, 5, 1.8), CF(at(s * (FX + run - 1.5), cz, H2 + 9)), C(92, 60, 50), M.Brick)
+  P(m, "ChimCap", V(3.6, 0.4, 2.2), CF(at(s * (FX + run - 1.5), cz, H2 + 11.6)), stoneDark, M.Slate)
+  for _, dx in { -0.8, 0.8 } do cyl(m, "Pot", 0.8, 1.3, CF(at(s * (FX + run - 1.5) + dx, cz, H2 + 12.4)), C(150, 84, 56), M.Slate) end
+  if o.smoke ~= false and n % 2 == 1 then local _, e = smoke(m, CF(at(s * (FX + run - 1.5) - 0.8, cz, H2 + 13.2)), 0.7, V(0.5, 0, 0.35)); softSmoke(e) end
   -- windows: stone surround, sill, white frame + glazing bars, pane (lit or dark), curtains
   local function window(x0, x1, y0, y1, lit, up)
     local cx, cy, w, h = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
@@ -117,7 +143,9 @@ local function house(n, s, zc, o)
     for _, e in { -1, 1 } do P(m, "FrameV", V(0.3, h, 0.3), onF(cx + e * (w / 2 - 0.15), cy, -0.1), cream, M.Wood) end
     P(m, "FrameMid", V(0.22, h, 0.22), onF(cx, cy, -0.1), cream, M.Wood)
     for _, yy in { y0 + 0.15, cy, y1 - 0.15 } do P(m, "FrameH", V(w, 0.26, 0.26), onF(cx, yy, -0.1), cream, M.Wood) end
-    if lit then
+    if lit == 3 then
+      local pn = P(m, "PaneGlass", V(w - 0.3, h - 0.3, 0.08), onF(cx, cy, -0.1), C(200, 220, 235), M.Glass); pn.Transparency = 0.82; pn.CastShadow = false
+    elseif lit then
       local pn = litPane(m, V(w - 0.3, h - 0.3, 0.1), onF(cx, cy, -0.5), lit == 2 and dimPane or warmPane); pn.Name = "Pane" .. (up and "Up" or "Down")
       for _, e in { -1, 1 } do P(m, "Curtain", V(w * 0.24, h - 0.2, 0.12), onF(cx + e * (w / 2 - w * 0.13), cy, -0.3), o.curtain or C(150, 60, 50), M.Fabric) end
     else
@@ -130,9 +158,9 @@ local function house(n, s, zc, o)
     end
   end
   local litSet = o.lit or { rnd:NextInteger(0, 2), rnd:NextInteger(0, 1), rnd:NextInteger(0, 2) }
-  if not o.open then window(1.0, 5.6, 3.2, 8.2, litSet[1] ~= 0 and litSet[1], false) end
-  window(-5.6, -1.6, 14, 19.4, litSet[2] ~= 0 and litSet[2], true)
-  window(1.6, 5.6, 14, 19.4, litSet[3] ~= 0 and litSet[3], true)
+  if not o.open then window(1.0, 5.6, 3.2, 8.2, o.glass and 3 or (litSet[1] ~= 0 and litSet[1]), false) end
+  window(-5.6, -1.6, 12.6, 17, litSet[2] ~= 0 and litSet[2], true)
+  window(1.6, 5.6, 12.6, 17, litSet[3] ~= 0 and litSet[3], true)
   -- door: stone surround, fanlight, panelled door, knob, letterbox, number plaque, step
   local dc = o.door or doorCols[n % #doorCols + 1]
   P(m, "DoorHead", V(4.4, 0.8, 0.6), onF(-3.5, 8.8, 0.2), stone, M.Slate)
@@ -146,42 +174,111 @@ local function house(n, s, zc, o)
   end
   local pq = P(m, "Number", V(1.3, 1.0, 0.12), onF(-0.9, 6.6, 0.12), C(236, 228, 208), M.SmoothPlastic)
   label(gui(pq, s == -1 and Enum.NormalId.Right or Enum.NormalId.Left, 60), tostring(n), 0.5, 0.5, 0.9, 0.9, C(30, 30, 34), F)
-  P(m, "Step", V(1.6, 0.5, 4.6), CF(at(s * 10.2, zc + s * 3.5, 0.8)), stone, M.Slate)
+  P(m, "Step", V(1.6, 0.5, 4.6), CF(at(s * (FX - 0.8), zc + s * 3.5, 0.8)), stone, M.Slate)
   -- doorstep life: milk bottles, a mat, a boot scraper or a bin
-  P(m, "Mat", V(1.2, 0.08, 2.6), CF(at(s * 10.1, zc + s * 3.5, 1.1)), C(110, 86, 56), M.Fabric)
+  P(m, "Mat", V(1.2, 0.08, 2.6), CF(at(s * (FX - 0.9), zc + s * 3.5, 1.1)), C(110, 86, 56), M.Fabric)
   for k = 0, rnd:NextInteger(1, 2) do
     local bz = zc + s * (5.9 + k * 0.5)
-    cyl(m, "Milk", 0.38, 0.9, CF(at(s * 10.3, bz, 1.0)), C(240, 240, 232), M.Glass)
-    cyl(m, "MilkTop", 0.2, 0.3, CF(at(s * 10.3, bz, 1.6)), C(196, 60, 50), M.Metal)
+    cyl(m, "Milk", 0.38, 0.9, CF(at(s * (FX - 0.7), bz, 1.0)), C(240, 240, 232), M.Glass)
+    cyl(m, "MilkTop", 0.2, 0.3, CF(at(s * (FX - 0.7), bz, 1.6)), C(196, 60, 50), M.Metal)
   end
   if n % 3 == 0 then
-    cyl(m, "Bin", 1.5, 2.4, CF(at(s * 10.0, zc - s * 5.6, 1.75)), C(90, 96, 100), M.Metal)
-    cyl(m, "BinLid", 1.7, 0.25, CF(at(s * 10.0, zc - s * 5.6, 3.05)), C(70, 76, 80), M.Metal)
+    cyl(m, "Bin", 1.5, 2.4, CF(at(s * (FX - 1), zc - s * 5.6, 1.75)), C(90, 96, 100), M.Metal)
+    cyl(m, "BinLid", 1.7, 0.25, CF(at(s * (FX - 1), zc - s * 5.6, 3.05)), C(70, 76, 80), M.Metal)
   end
   m:SetAttribute("Z", zc); m:SetAttribute("Side", s)
   return m
 end
 
--- ===== the two terraces and their lamps =====
-local Z0 = 10
-for i = 0, 7 do
-  local zc = Z0 + W / 2 + i * W
-  local nl, nr = 1 + i * 2, 2 + i * 2
-  local ol, orr = {}, {}
-  if nl == 7 then ol = { brick = C(126, 66, 50), door = C(44, 78, 62), lit = { 1, 0, 2 }, curtain = C(84, 110, 96) } end      -- the boy's house
-  if nl == 5 then ol = { brick = C(138, 82, 58), door = C(96, 34, 34), lit = { 1, 2, 1 }, curtain = C(170, 120, 60) } end    -- next door: the family at dinner
-  if nl == 9 then ol = { brick = C(112, 60, 48), door = C(38, 52, 86), lit = { 0, 1, 0 }, curtain = C(160, 180, 200) } end   -- the new baby: a night light upstairs
-  house(nl, -1, zc, ol); house(nr, 1, zc, orr)
-  lamp(nl, -8.2, zc + 3.6); lamp(nr, 8.2, zc - 3.6)
-  task.wait()
+-- ===== a front garden: low stone wall with a gate, stepping stones, beds, something lived-in =====
+local gardens = G("Gardens")
+local bloomCols = { C(196, 70, 80), C(230, 190, 90), C(214, 120, 160), C(236, 232, 222), C(120, 110, 190) }
+local function garden(n, s, zc)
+  local g = G("Garden_" .. n, gardens)
+  local gz = zc + s * 3.5                       -- the gate lines up with the front door
+  local function seg(z0, z1)
+    if z1 - z0 < 0.5 then return end
+    P(g, "Wall", V(1.3, 2.6, z1 - z0), CF(at(s * 12.6, (z0 + z1) / 2, 1.3)), wallCol, M.Cobblestone)
+    P(g, "WallCap", V(1.7, 0.35, z1 - z0), CF(at(s * 12.6, (z0 + z1) / 2, 2.75)), stoneDark, M.Slate)
+  end
+  seg(zc - 18, gz - 3.3); seg(gz + 3.3, zc + 18)
+  for _, e in { -1, 1 } do
+    P(g, "GatePost", V(1.5, 3.8, 1.5), CF(at(s * 12.6, gz + e * 2.6, 1.9)), wallCol, M.Cobblestone)
+    ball(g, "GateBall", 1.1, CF(at(s * 12.6, gz + e * 2.6, 4.3)), stoneDark, M.Slate)
+  end
+  P(g, "Gate", V(0.3, 2.6, 3.4), CF(at(s * 12.6, gz - 1.8, 1.6)) * A(0, rad(s * 55), 0) * CF(0, 0, 1.7), doorCols[n % #doorCols + 1], M.Wood)
+  for k = 0, 5 do     -- stepping stones from the gate to the step
+    P(g, "Stone", V(2.4, 0.3, 2.0 + (k % 2) * 0.5), CF(at(s * (14.6 + k * 2.2), gz + ((k % 2) - 0.5) * 0.5, 0.1)) * A(0, rad((k * 37) % 20 - 10), 0), C(140, 136, 128), M.Slate)
+  end
+  -- flower bed under the front window
+  local bz2 = zc - s * 3.3
+  P(g, "Bed", V(2.2, 0.5, 6.4), CF(at(s * (FX - 1.9), bz2, 0.2)), C(64, 46, 34), M.Ground)
+  for k = 0, 8 do
+    local px, pz = s * (FX - 1.5 - (k % 3) * 0.6), bz2 - 2.8 + k * 0.7
+    cyl(g, "Stem", 0.12, 1.2 + (k % 3) * 0.4, CF(at(px, pz, 0.9 + (k % 3) * 0.2)), C(60, 120, 64), M.Fabric)
+    ball(g, "Bloom", 0.6, CF(at(px, pz, 1.6 + (k % 3) * 0.4)), bloomCols[(k + n) % #bloomCols + 1], M.Fabric)
+  end
+  -- each garden has its own life
+  local k3 = n % 4
+  local cx, cz = s * 20, zc - s * 9.5
+  if k3 == 0 then        -- vegetable rows and a wheelbarrow
+    P(g, "VegBed", V(7, 0.5, 9), CF(at(cx, cz, 0.2)), C(60, 44, 32), M.Ground)
+    for r = -1, 1 do for q = -3, 3 do ball(g, "Cabbage", 0.9, CF(at(cx + r * 2.2, cz + q * 1.2, 0.7)), C(70 + q * 6, 130, 70), M.Fabric) end end
+    P(g, "BarrowTub", V(2.2, 1.2, 3.2), CF(at(cx + s * 5, cz + 3, 1.7)) * A(rad(8), 0, 0), C(84, 110, 96), M.Metal)
+    cyl(g, "BarrowWheel", 1.4, 0.3, CF(at(cx + s * 5, cz + 1.2, 0.7)) * A(0, 0, rad(90)), woodDark, M.Wood)
+    for _, e in { -0.9, 0.9 } do P(g, "BarrowHandle", V(0.2, 0.2, 2.6), CF(at(cx + s * 5 + e, cz + 5.2, 1.6)), woodDark, M.Wood) end
+  elseif k3 == 1 then    -- a bench and a bird bath
+    P(g, "Bench", V(1.6, 0.4, 5), CF(at(cx, cz, 1.7)), woodDark, M.Wood)
+    P(g, "BenchBack", V(0.3, 1.8, 5), CF(at(cx + s * 0.7, cz, 2.7)), woodDark, M.Wood)
+    for _, e in { -2.2, 2.2 } do P(g, "BenchLeg", V(1.4, 1.5, 0.3), CF(at(cx, cz + e, 0.75)), iron, M.Metal) end
+    cyl(g, "BirdBathStem", 0.7, 2.6, CF(at(cx - s * 4, cz - 3, 1.3)), stone, M.Slate)
+    cyl(g, "BirdBath", 2.6, 0.5, CF(at(cx - s * 4, cz - 3, 2.8)), stone, M.Slate)
+    local wtr = cyl(g, "BirdBathWater", 2.2, 0.1, CF(at(cx - s * 4, cz - 3, 3.02)), C(70, 110, 150), M.Glass); wtr.Reflectance = 0.3
+  elseif k3 == 2 then    -- a child's swing and a ball
+    for _, e in { -2.4, 2.4 } do
+      P(g, "SwingLeg", V(0.4, 8.4, 0.4), CF(at(cx, cz + e, 4.1)) * A(rad(e * 4), 0, 0), woodDark, M.Wood)
+    end
+    P(g, "SwingBar", V(0.4, 0.4, 5.6), CF(at(cx, cz, 8.2)), woodDark, M.Wood)
+    for _, e in { -0.8, 0.8 } do P(g, "SwingRope", V(0.08, 5.6, 0.08), CF(at(cx, cz + e, 5.3)), C(200, 190, 160), M.Fabric) end
+    local seat = P(g, "SwingSeat", V(0.9, 0.2, 2.0), CF(at(cx, cz, 2.5)), C(150, 60, 50), M.Wood); seat:SetAttribute("Sway", 1)
+    ball(g, "Ball", 1.3, CF(at(cx - s * 3.5, cz + 4, 0.65)), C(214, 80, 66), M.SmoothPlastic)
+  else                   -- a rain barrel, a watering can and a kennel
+    cyl(g, "RainBarrel", 2.4, 3.2, CF(at(s * (FX - 1.6), zc + s * 6.2, 1.6)), C(96, 70, 48), M.WoodPlanks)
+    P(g, "Kennel", V(3, 2.4, 3.4), CF(at(cx, cz, 1.2)), C(120, 84, 56), M.WoodPlanks)
+    P(g, "KennelRoof", V(3.6, 0.3, 4.0), CF(at(cx, cz, 2.9)) * A(0, 0, rad(12)), C(150, 60, 50), M.Wood)
+    P(g, "KennelDoor", V(0.1, 1.5, 1.4), CF(at(cx - s * 1.52, cz, 0.8)), C(26, 22, 22), M.SmoothPlastic)
+    cyl(g, "WateringCan", 1.1, 1.2, CF(at(cx - s * 4, cz + 4, 0.6)), C(84, 130, 110), M.Metal)
+  end
+  -- washing line in the side garden (it sways)
+  local wzl = zc + s * 13
+  for _, e in { 0, 1 } do P(g, "LinePost", V(0.35, 8, 0.35), CF(at(s * (FX + 2 + e * 12), wzl, 4)), woodDark, M.Wood) end
+  P(g, "Line", V(12, 0.08, 0.08), CF(at(s * (FX + 8), wzl, 7.6)), C(200, 196, 180), M.Fabric)
+  for k = 0, 3 do
+    local c = ({ C(226, 220, 204), C(150, 60, 50), C(84, 110, 150), C(214, 190, 110) })[(k + n) % 4 + 1]
+    local wsh = P(g, "Washing", V(2.0, 2.4 + (k % 2) * 0.8, 0.08), CF(at(s * (FX + 3.6 + k * 2.9), wzl, 6.2 - (k % 2) * 0.4)), c, M.Fabric)
+    wsh:SetAttribute("Sway", k)
+  end
 end
-for _, s in { -1, 1 } do   -- end piers that close each terrace
-  for _, zz in { Z0 - 0.4, Z0 + 8 * W + 0.4 } do P(houses, "EndWall", V(D, H2 + 6, 0.8), CF(at(s * (11 + D / 2), zz, (H2 + 6) / 2)), C(86, 58, 50), M.Brick) end
+
+-- ===== the lots: left odd, right even, staggered so every house looks at a gap =====
+local LOTS = {}
+for i = 0, 4 do table.insert(LOTS, { 1 + i * 2, -1, 20 + i * 36 }); table.insert(LOTS, { 2 + i * 2, 1, 36 + i * 36 }) end
+local plaster = { C(206, 190, 160), C(170, 182, 176), C(196, 170, 140), C(184, 176, 190) }
+for _, lot in LOTS do
+  local n, s, zc = lot[1], lot[2], lot[3]
+  local o = {}
+  if n % 3 == 1 then o.mat = M.Plaster; o.brick = plaster[n % #plaster + 1] end
+  if n == 7 then o = { brick = C(126, 66, 50), door = C(44, 78, 62), lit = { 1, 0, 2 }, curtain = C(84, 110, 96), glass = true } end      -- the boy's house
+  if n == 5 then o = { brick = C(138, 82, 58), door = C(96, 34, 34), lit = { 1, 2, 1 }, curtain = C(170, 120, 60), glass = true } end    -- next door: the family at dinner
+  if n == 9 then o = { brick = C(196, 184, 160), mat = M.Plaster, door = C(38, 52, 86), lit = { 0, 1, 0 }, curtain = C(160, 180, 200) } end   -- the new baby: a night light upstairs
+  house(n, s, zc, o); garden(n, s, zc)
+  lamp(n, s * 10.2, zc - s * 3.6)          -- on the verge, in line with the front window
+  task.wait()
 end
 
 -- ===== the bakery on the near corner (right side, across the cross road) =====
 local bk = G("Bakery")
-local bz = -30
+local bz = -62
 P(bk, "Body", V(22, 20, 20), CF(at(22, bz, 10)), C(176, 150, 110), M.Plaster)
 P(bk, "Plinth", V(22.6, 2, 20.6), CF(at(22, bz, 1)), stoneDark, M.Slate)
 P(bk, "Roof", V(24, 1, 22), CF(at(22, bz, 20.5)), slate, M.Slate)
@@ -218,20 +315,20 @@ task.wait()
 
 -- ===== the lamplighter's works (shed) and cottage, closing the far end =====
 local lw = G("LampWorks")
-local wz = 168
+local wz = 228
 local wf = CF(at(8, wz - 9, 0)) * A(0, rad(180), 0)     -- works facade faces -Z, down the lane; local +z = into the works
-wall(lw, "Front", wf, 26, 18, 0.8, { { -3.0, 3.0, 0.6, 10.5 }, { 6.5, 11, 4, 9.5 } }, C(104, 64, 52), M.Brick)
-wall(lw, "Back", CF(at(8, wz + 9, 0)), 26, 18, 0.8, {}, C(96, 60, 50), M.Brick)
-for _, e in { -1, 1 } do P(lw, "Side", V(0.8, 18, 18), CF(at(8 + e * 13, wz, 9)), C(96, 60, 50), M.Brick) end
-P(lw, "Roof", V(28, 0.8, 20), CF(at(8, wz, 18.4)), slate, M.Slate)
-P(lw, "RoofLantern", V(10, 2.5, 6), CF(at(8, wz, 20)), C(60, 62, 70), M.Metal)
-P(lw, "Floor", V(26, 0.5, 18), CF(at(8, wz, 0.35)), C(84, 78, 74), M.Concrete)
+wall(lw, "Front", wf, 26, 24, 0.8, { { -3.0, 3.0, 0.6, 10.5 }, { 6.5, 11, 4, 9.5 } }, C(104, 64, 52), M.Brick)
+wall(lw, "Back", CF(at(8, wz + 9, 0)), 26, 24, 0.8, {}, C(96, 60, 50), M.Brick)
+for _, e in { -1, 1 } do P(lw, "Side", V(0.8, 24, 18), CF(at(8 + e * 13, wz, 12)), C(96, 60, 50), M.Brick) end
+P(lw, "Roof", V(28, 0.8, 20), CF(at(8, wz, 24.4)), slate, M.Slate)
+P(lw, "RoofLantern", V(10, 2.5, 6), CF(at(8, wz, 26)), C(60, 62, 70), M.Metal)
+P(lw, "Floor", V(26, 0.7, 18), CF(at(8, wz, 0.25)), C(84, 78, 74), M.Concrete)
 P(lw, "DoorHead", V(7.4, 1, 0.6), wf * CF(0, 11, -0.3), stone, M.Slate)
 local dl = P(lw, "DoorLeaf", V(3.0, 9.8, 0.4), wf * CF(-4.4, 5.5, -0.5) * A(0, rad(8), 0), C(46, 60, 56), M.WoodPlanks)   -- slid open: "his shed door was open"
 P(lw, "DoorLeafR", V(3.0, 9.8, 0.4), wf * CF(1.5, 5.5, 0.1), C(46, 60, 56), M.WoodPlanks)
 local pl = P(lw, "Plate", V(6.4, 1.3, 0.15), wf * CF(0, 12.4, -0.5), C(34, 34, 38), M.Metal)
 label(gui(pl, Enum.NormalId.Back, 60), "LAMPLIGHTER", 0.5, 0.5, 0.92, 0.78, C(214, 178, 96), Enum.Font.Antique)
-local wp = litPane(lw, V(4.3, 5.3, 0.1), wf * CF(8.75, 6.75, 0.3), C(170, 110, 56)); wp.Name = "WorksWindow"
+local wp = P(lw, "WorksWindow", V(4.3, 5.3, 0.08), wf * CF(8.75, 6.75, 0.1), C(200, 220, 235), M.Glass); wp.Transparency = 0.82; wp.CastShadow = false
 for _, yy in { 4.1, 6.75, 9.4 } do P(lw, "WinBar", V(4.5, 0.25, 0.3), wf * CF(8.75, yy, -0.1), iron, M.Metal) end
 P(lw, "WinBarV", V(0.25, 5.5, 0.3), wf * CF(8.75, 6.75, -0.1), iron, M.Metal)
 for k = 0, 2 do   -- spare lamp heads and coils of wire by the door
@@ -240,132 +337,68 @@ end
 P(lw, "Crate", V(2.6, 2.2, 2.6), CF(at(18, wz - 11.5, 1.3)), woodDark, M.WoodPlanks)
 -- Mr. Pike's own cottage, left of the works, with his own lamp
 local pk = G("PikeCottage")
-local pf = CF(at(-16, wz - 7, 0)) * A(0, rad(180), 0)
+local pf = CF(at(-25, wz - 7, 0)) * A(0, rad(180), 0)
 wall(pk, "Front", pf, 16, 11, 0.8, { { -5.6, -2.4, 0.7, 7.6 }, { 0.6, 5, 3, 7.4 } }, C(160, 150, 130), M.Plaster)
-wall(pk, "Back", CF(at(-16, wz + 7, 0)), 16, 11, 0.8, {}, C(150, 140, 122), M.Plaster)
-for _, e in { -1, 1 } do P(pk, "Side", V(0.8, 11, 14), CF(at(-16 + e * 8, wz, 5.5)), C(150, 140, 122), M.Plaster) end
-P(pk, "RoofF", V(17.5, 0.5, 9.6), CF(at(-16, wz - 3.8, 13.6)) * A(rad(-34), 0, 0), C(66, 50, 44), M.Slate)
-P(pk, "RoofB", V(17.5, 0.5, 9.6), CF(at(-16, wz + 3.8, 13.6)) * A(rad(34), 0, 0), C(66, 50, 44), M.Slate)
-P(pk, "Chimney", V(2.2, 7, 2.2), CF(at(-21, wz, 15)), C(92, 60, 50), M.Brick)
-local _, pe = smoke(pk, CF(at(-21, wz, 18.8)), 0.6, V(0.5, 0, 0.35)); softSmoke(pe)
+wall(pk, "Back", CF(at(-25, wz + 7, 0)), 16, 11, 0.8, {}, C(150, 140, 122), M.Plaster)
+for _, e in { -1, 1 } do P(pk, "Side", V(0.8, 11, 14), CF(at(-25 + e * 8, wz, 5.5)), C(150, 140, 122), M.Plaster) end
+P(pk, "RoofF", V(17.5, 0.5, 9.6), CF(at(-25, wz - 3.8, 13.6)) * A(rad(-34), 0, 0), C(66, 50, 44), M.Slate)
+P(pk, "RoofB", V(17.5, 0.5, 9.6), CF(at(-25, wz + 3.8, 13.6)) * A(rad(34), 0, 0), C(66, 50, 44), M.Slate)
+P(pk, "Chimney", V(2.2, 7, 2.2), CF(at(-30, wz, 15)), C(92, 60, 50), M.Brick)
+local _, pe = smoke(pk, CF(at(-30, wz, 18.8)), 0.6, V(0.5, 0, 0.35)); softSmoke(pe)
 P(pk, "Door", V(3.0, 6.7, 0.3), pf * CF(-4, 4.05, -0.1), C(70, 50, 34), M.Wood)
 local pn = litPane(pk, V(4.2, 4.2, 0.1), pf * CF(2.8, 5.2, 0.3), dimPane); pn.Name = "PikePane"
 P(pk, "Sill", V(5.2, 0.4, 0.9), pf * CF(2.8, 2.8, -0.35), stone, M.Slate)
 local pp = P(pk, "Number", V(1.3, 1.0, 0.12), pf * CF(-1.6, 6.2, -0.45), C(236, 228, 208), M.SmoothPlastic); pp.Name = "NoNumber"   -- a blank plaque: no name, no number
-P(pk, "Bench", V(4.5, 0.4, 1.4), CF(at(-13, wz - 8.6, 1.6)), woodDark, M.Wood)
-for _, e in { -1.9, 1.9 } do P(pk, "BenchLeg", V(0.4, 1.3, 1.2), CF(at(-13 + e, wz - 8.6, 0.8)), woodDark, M.Wood) end
-lamp("Pike", -16, wz - 12)
+P(pk, "Bench", V(4.5, 0.4, 1.4), CF(at(-22, wz - 8.6, 1.6)), woodDark, M.Wood)
+for _, e in { -1.9, 1.9 } do P(pk, "BenchLeg", V(0.4, 1.3, 1.2), CF(at(-22 + e, wz - 8.6, 0.8)), woodDark, M.Wood) end
+lamp("Pike", -0.75, wz - 17)   -- right outside the works window: he watches his own light from his chair
 task.wait()
 
--- ===== street furniture and things to read =====
+-- ===== lane furniture and things to read =====
 local st = G("Street")
-local function post(x, z, h) return cyl(st, "Post", 0.35, h, CF(at(x, z, h / 2 + 0.5)), iron, M.Metal) end
-post(-8.4, 4, 9)
-local ss = P(st, "StreetSign", V(0.15, 1.3, 6), CF(at(-8.4, 4, 9.2)), C(28, 40, 70), M.Metal)
+local function post(x, z, h) return cyl(st, "Post", 0.35, h, CF(at(x, z, h / 2)), iron, M.Metal) end
+post(-10.4, -4, 9)
+local ss = P(st, "StreetSign", V(0.15, 1.3, 6), CF(at(-10.4, -4, 8.7)), C(28, 40, 70), M.Metal)
 for _, f in { Enum.NormalId.Left, Enum.NormalId.Right } do label(gui(ss, f, 60), "LAMP LANE", 0.5, 0.5, 0.92, 0.78, C(236, 232, 220), F) end
 -- the town notice board: the rule, in the world
-post(8.6, 6, 6); post(8.6, 10, 6)
-local nb = P(st, "NoticeBoard", V(0.3, 4.2, 5), CF(at(8.6, 8, 4.6)), woodDark, M.Wood)
+post(10.4, -2, 6); post(10.4, 2, 6)
+local nb = P(st, "NoticeBoard", V(0.3, 4.2, 5), CF(at(10.4, 0, 4.2)), woodDark, M.Wood)
 local ng = gui(nb, Enum.NormalId.Left, 50)
 frame(ng, 0.5, 0.5, 0.94, 0.92, C(226, 214, 186))
 label(ng, "TOWN NOTICE", 0.5, 0.16, 0.8, 0.16, C(120, 30, 30), F)
 label(ng, "WHEN YOUR LIGHT GOES OUT", 0.5, 0.42, 0.86, 0.16, C(30, 30, 34), F)
 label(ng, "STAY HOME. SAY GOODBYE.", 0.5, 0.64, 0.86, 0.14, C(30, 30, 34), F)
 label(ng, "Do not touch the lamps.", 0.5, 0.84, 0.7, 0.1, C(90, 84, 76), Enum.Font.Gotham)
--- red pillar box
-cyl(st, "PostBox", 1.8, 4.2, CF(at(8.8, 96, 2.65)), C(168, 36, 36), M.Metal)
-cyl(st, "PostBoxCap", 2.0, 0.5, CF(at(8.8, 96, 5.0)), C(140, 30, 30), M.Metal)
-P(st, "PostSlot", V(0.1, 0.3, 1.0), CF(at(7.88, 96, 3.9)), C(20, 20, 20), M.SmoothPlastic)
--- benches, a bicycle rack of handcarts, washing lines across the lane
-for _, z in { 52, 124 } do
-  P(st, "Bench", V(1.4, 0.4, 5), CF(at(-9.4, z, 1.9)), woodDark, M.Wood)
-  P(st, "BenchBack", V(0.3, 1.8, 5), CF(at(-10.0, z, 2.9)), woodDark, M.Wood)
-  for _, e in { -2.2, 2.2 } do P(st, "BenchLeg", V(1.2, 1.3, 0.3), CF(at(-9.4, z + e, 1.2)), iron, M.Metal) end
+-- red pillar box, a handcart of lamp oil
+cyl(st, "PostBox", 1.8, 4.2, CF(at(10.4, 90, 2.1)), C(168, 36, 36), M.Metal)
+cyl(st, "PostBoxCap", 2.0, 0.5, CF(at(10.4, 90, 4.45)), C(140, 30, 30), M.Metal)
+P(st, "PostSlot", V(0.1, 0.3, 1.0), CF(at(9.48, 90, 3.4)), C(20, 20, 20), M.SmoothPlastic)
+P(st, "CartBed", V(3, 0.4, 5), CF(at(5.6, 158, 1.7)), woodDark, M.WoodPlanks)
+for _, e in { -1, 1 } do cyl(st, "CartWheel", 2.6, 0.3, CF(at(5.6 + e * 1.7, 158, 1.3)) * A(0, 0, rad(90)), woodDark, M.Wood) end
+for k = 0, 2 do cyl(st, "OilCan", 1.0, 1.6, CF(at(5.6, 156.6 + k * 1.3, 2.7)), C(70, 90, 80), M.Metal) end
+for _, e in { -1, 1 } do P(st, "CartShaft", V(0.2, 0.2, 3.4), CF(at(5.6 + e * 1.2, 162, 1.4)) * A(rad(-12), 0, 0), woodDark, M.Wood) end
+-- the well on the green, benches round the oak (the oak itself is planted by landscape.luau at -15, 203)
+local wl = G("Well", st)
+for k = 0, 11 do P(wl, "Ring", V(1.5, 2.6, 1.0), CF(at(-2, 190, 1.3)) * A(0, rad(k * 30), 0) * CF(0, 0, 2.6), wallCol, M.Cobblestone) end
+for _, e in { -1, 1 } do P(wl, "Post", V(0.4, 6, 0.4), CF(at(-2 + e * 2.8, 190, 3)), woodDark, M.Wood) end
+P(wl, "Roof", V(7.4, 0.3, 3.4), CF(at(-2, 190.9, 6.6)) * A(rad(28), 0, 0), slate, M.Slate)
+P(wl, "Roof", V(7.4, 0.3, 3.4), CF(at(-2, 189.1, 6.6)) * A(rad(-28), 0, 0), slate, M.Slate)
+cyl(wl, "Windlass", 0.5, 5.6, CF(at(-2, 190, 5.0)) * A(0, 0, rad(90)), woodDark, M.Wood)
+P(wl, "Rope", V(0.08, 2.6, 0.08), CF(at(-2, 190, 3.6)), C(200, 190, 160), M.Fabric)
+cyl(wl, "Bucket", 1.0, 1.0, CF(at(-2, 190, 2.9)), C(96, 70, 48), M.WoodPlanks)
+for k = 0, 2 do
+  local a = rad(200 + k * 55)
+  local bc = CF(at(-15 + math.cos(a) * 7.5, 203 + math.sin(a) * 7.5, 0)) * A(0, -a, 0)
+  P(st, "GreenBench", V(1.5, 0.4, 4.6), bc * CF(0, 1.7, 0), woodDark, M.Wood)
+  for _, e in { -2, 2 } do P(st, "GreenBenchLeg", V(1.3, 1.5, 0.3), bc * CF(0, 0.75, e), iron, M.Metal) end
 end
-for _, z in { 38, 82, 110 } do
-  local y = 17.5
-  P(st, "Line", V(22, 0.08, 0.08), CF(at(0, z, y)), C(200, 196, 180), M.Fabric)
-  for k = -3, 3 do
-    local c = ({ C(226, 220, 204), C(150, 60, 50), C(84, 110, 150), C(214, 190, 110) })[(k + 4) % 4 + 1]
-    local wsh = P(st, "Washing", V(1.8, 2.2 + (k % 2) * 0.8, 0.08), CF(at(k * 2.8, z, y - 1.3)) * A(rad(4 * (k % 3 - 1)), 0, 0), c, M.Fabric)
-    wsh:SetAttribute("Sway", k)
-  end
+-- reeds and a little jetty at the pond (30, 206)
+for k = 0, 13 do
+  local a = rad(k * 26)
+  cyl(st, "Reed", 0.18, 3 + (k % 3), CF(at(30 + math.cos(a) * 13.2, 206 + math.sin(a) * 13.2, 0.6)) * A(rad((k % 3 - 1) * 5), 0, 0), C(70, 110, 70), M.Fabric)
 end
--- a handcart with lamp oil cans outside number 12, crates outside 4
-P(st, "CartBed", V(3, 0.4, 5), CF(at(9.3, 86, 2.2)), woodDark, M.WoodPlanks)
-for _, e in { -1, 1 } do local w = cyl(st, "CartWheel", 2.6, 0.3, CF(at(9.3 + e * 1.7, 86, 1.8)) * A(0, 0, rad(90)), woodDark, M.Wood) end
-for k = 0, 2 do cyl(st, "OilCan", 1.0, 1.6, CF(at(9.3, 84.6 + k * 1.3, 3.2)), C(70, 90, 80), M.Metal) end
+P(st, "Jetty", V(3, 0.3, 8), CF(at(22, 198, 0.2)) * A(0, rad(-40), 0), woodDark, M.WoodPlanks)
 task.wait()
 
--- ===== built outward: side streets, the hill of lit houses, the clock tower, far lamps =====
-local far = G("Beyond")
-local function block(x, z, w, h, d, col, lit)
-  local b = P(far, "FarHouse", V(w, h, d), CF(at(x, z, h / 2)), col, M.Brick)
-  P(far, "FarRoof", V(w + 1, 2.4, d + 1), CF(at(x, z, h + 1.2)), slate, M.Slate)
-  P(far, "FarRoofTop", V(w * 0.6, 2.4, d * 0.6), CF(at(x, z, h + 3.4)), slate, M.Slate)
-  P(far, "FarChimney", V(2, 5, 2), CF(at(x + w * 0.3, z, h + 5)), C(92, 60, 50), M.Brick)
-  if lit then
-    for k = 1, lit do   -- neon window dots, no PointLights (cheap and never near a white surface)
-      local wx, wy = x - w / 2 + (k * 2.7) % w, 4 + (k % 2) * 8
-      for _, e in { -1, 1 } do
-        local pz = litPane(far, V(1.8, 2.4, 0.15), CF(at(wx, z + e * (d / 2 + 0.05), wy)), (k % 3 == 0) and dimPane or warmPane); pz.Name = "FarPane"
-      end
-      for _, e in { -1, 1 } do
-        local px = litPane(far, V(0.15, 2.4, 1.8), CF(at(x + e * (w / 2 + 0.05), z - d / 2 + (k * 3.1) % d, wy)), warmPane); px.Name = "FarPane"
-      end
-    end
-  end
-  return b
-end
--- cross street by the bakery and the streets behind each terrace
-for i = 0, 6 do
-  for _, s in { -1, 1 } do
-    block(s * (42 + (i % 2) * 3), 14 + i * 18, 14, 20 + (i % 3) * 3, 16, brickCols[i % #brickCols + 1], 3)
-    block(s * (40 + i * 16), -34, 14, 18 + (i % 2) * 5, 14, brickCols[(i + 2) % #brickCols + 1], 3)
-  end
-end
--- the hill beyond the far end: terraces stepping up, each row higher and further
-for row = 0, 4 do
-  local zz, yy = 196 + row * 26, 6 + row * 9
-  P(far, "Terrace", V(420, yy, 28), CF(at(0, zz, yy / 2 - 0.5)), C(40, 50, 44), M.Grass)
-  for k = -7, 7 do
-    local x = k * 26 + (row % 2) * 12 + rnd:NextNumber(-3, 3)
-    local h = 14 + rnd:NextInteger(0, 8)
-    local b = block(x, zz, 13, h, 12, brickCols[(k + row + 20) % #brickCols + 1], 3)
-    for _, p in far:GetChildren() do end
-  end
-  for k = -6, 6 do   -- far streetlights: a neon bead on a thin post, one real light every third
-    local x = k * 30 + row * 7
-    cyl(far, "FarPost", 0.4, 12, CF(at(x, zz - 12, yy + 6)), iron, M.Metal)
-    local g = ball(far, "FarGlow", 1.3, CF(at(x, zz - 12, yy + 12.4)), C(255, 196, 110), M.Neon); g.CastShadow = false
-    if k % 3 == 0 then light(g, C(255, 190, 112), 1.0, 22) end
-  end
-  task.wait()
-end
--- lift every hill house onto its terrace
-for _, p in far:GetChildren() do
-  local z = p.Position.Z - O.Z
-  if z > 183 and (p.Name == "FarHouse" or p.Name == "FarRoof" or p.Name == "FarRoofTop" or p.Name == "FarChimney" or p.Name == "FarPane") then
-    local row = math.floor((z - 183) / 26)
-    p.CFrame = p.CFrame + V(0, 6 + row * 9 - 0.5, 0)
-  end
-end
--- the clock tower on the hill, right of the lane's axis so it sits over the lamplighter's roof in the long wide
-local ct = G("ClockTower")
-local tx, tz, ty = 46, 262, 24
-P(ct, "Shaft", V(14, 70, 14), CF(at(tx, tz, ty + 35)), C(120, 112, 104), M.Cobblestone)
-P(ct, "Band", V(15.5, 2, 15.5), CF(at(tx, tz, ty + 50)), stone, M.Slate)
-P(ct, "Belfry", V(16, 14, 16), CF(at(tx, tz, ty + 77)), C(132, 124, 114), M.Cobblestone)
-P(ct, "Spire1", V(13, 8, 13), CF(at(tx, tz, ty + 88)), slate, M.Slate)
-P(ct, "Spire2", V(8, 9, 8), CF(at(tx, tz, ty + 96)), slate, M.Slate)
-P(ct, "Spire3", V(3.5, 10, 3.5), CF(at(tx, tz, ty + 105)), slate, M.Slate)
-local face = cyl(ct, "ClockFace", 11, 0.4, CF(at(tx, tz - 8.2, ty + 77)) * A(rad(90), 0, 0), C(244, 224, 170), M.Neon); face.CastShadow = false
-light(face, C(255, 220, 150), 0.6, 30)
-local hh = P(ct, "HourHand", V(0.5, 3.4, 0.2), CF(at(tx, tz - 8.5, ty + 77)) * A(0, 0, rad(-60)) * CF(0, 1.5, 0), C(30, 30, 34), M.Metal)
-local mh = P(ct, "MinuteHand", V(0.35, 4.8, 0.2), CF(at(tx, tz - 8.55, ty + 77)) * A(0, 0, rad(40)) * CF(0, 2.2, 0), C(30, 30, 34), M.Metal)
-for k = 0, 11 do P(ct, "Tick", V(0.4, 1.0, 0.15), CF(at(tx, tz - 8.45, ty + 77)) * A(0, 0, rad(k * 30)) * CF(0, 4.7, 0), C(30, 30, 34), M.Metal) end
--- moon
-local moon = ball(far, "Moon", 46, CF(at(-170, 520, 300)), C(226, 232, 250), M.Neon); moon.CastShadow = false
-
 local n = 0; for _ in root:GetDescendants() do n += 1 end
-return "SetLampLane built: " .. n .. " instances, lamps " .. #lamps:GetChildren() .. ", houses " .. #houses:GetChildren()
+return "SetLampLane v2 built: " .. n .. " instances, lamps " .. #lamps:GetChildren() .. ", houses " .. #houses:GetChildren()

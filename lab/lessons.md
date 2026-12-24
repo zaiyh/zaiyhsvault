@@ -5,6 +5,22 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 Streetlight: the first street build was rejected (too tight, no landscape)
+- zaiyh, on the first Lamp Lane build: "the streets are way too close. I don't like that build at all." "the street
+  is like super small. You got to make it bigger... the houses are too close. There's no type of like landscape to
+  it. It's just houses. You know better than this. Please watch Old Souls for how they did their layout from cities,
+  streets. You have so many reference images I've given you."
+- What I did: designed the town from my own head as two unbroken brick terraces 22 studs apart with a lamp every 14
+  studs, a wall of buildings closing the far end, and blocks on a hill behind. I did not open one Old Souls frame of a
+  street or town before building, though the rule is that Old Souls is the standard for sets.
+- Rule: before any set is designed, open the Old Souls wides of the same kind of place (street, town, room) and write
+  down their layout in numbers taken from the frames: street width against a character's height, gap between
+  buildings, how much of the frame is ground, sky and greenery, what stands in the far distance. The set is built to
+  those numbers. A town is never only houses: it has land (hills, trees, grass, water, fences, paths) and open space
+  between buildings.
+- Check: the first thing sent or shown of a new set is a plain layout still beside the Old Souls frame it was measured
+  from, before any dressing or interiors are built on it.
+
 ## 2026-12-24 Streetlight script: the last line felt disconnected
 - zaiyh: "'And I still don't know why' feels slightly disconnected because Mr. Pike already handed him the ladder."
   He replaced my ending with: "That night, another streetlight went out. And somehow, I already knew which switch to

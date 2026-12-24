@@ -1,4 +1,4 @@
-﻿# Stage 3: sets and the look
+# Stage 3: sets and the look
 
 Before a single shot is written. Ends with `look_gate` (tune_check + look_check PASS on every set).
 
@@ -73,3 +73,5 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 
 - LOOK_CHECK PER SET (lessons 2026-12-24, One More Second final vs Old Souls): read look_check on each set's stills, never only on the whole video (the average hid a hall at 33 % black and a storage room at 41 %). A set that still fails after ONE round of fixes goes to zaiyh the same hour with two stills beside Old Souls and the failing numbers.
 - HERO PROPS AND WORLD BUILDING (lessons 2026-12-24, "bland models and no world building"): every prop the story touches goes to zaiyh as a close still beside an Old Souls prop before its scene is staged (shape, bevels, two or more materials, a readable detail; never a flat disc or a plain primitive). Every set is built outward first (what lies beyond the door, the street, the sky line) and gets one beauty wide that shows it; that wide is in the plan and in the final. In one shot of four something in the world can be read.
+
+- LAYOUT FROM OLD SOULS FIRST (lessons 2026-12-24, Streetlight: "the street is like super small... the houses are too close. There's no type of like landscape to it. It's just houses"): before a set is designed, open the Old Souls wides of the same kind of place and write its layout in numbers read off the frames (street width against a character, gap between buildings, what is in front of a building, how much of the frame is ground, what land and water surround it, what closes the far end) into `projects/<video>/layout-vs-old-souls.md`; build to those numbers. A town is never only houses: land, trees, water, gardens and open space. The FIRST thing zaiyh sees of a new set is a plain layout still beside the Old Souls frame it was measured from, before dressing or interiors. Town reference: the channel's "Hexed" frames (out/ref/deep_hexed). zaiyh the same day: "Don't recycle sets unless the plot calls for it too. Let's try to be creative and different in our builds."

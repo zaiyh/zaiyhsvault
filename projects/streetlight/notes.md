@@ -89,3 +89,10 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
   look numbers on recorded stills with the cast in them.
 - Not built yet: the three interiors (kitchen in 7, dining room in 5, the switch wall in the works), the cast, the
   hero props (lunchbox, ladder, switch wall, the nameless switch), the people and animals of the living world.
+
+## 2026-12-24 16:57: street rebuilt after zaiyh rejected the first build
+- His words: "the streets are way too close. I don't like that build at all." "the street is like super small. You got to make it bigger... the houses are too close. There's no type of like landscape to it. It's just houses... Please watch Old Souls for how they did their layout from cities, streets." "Don't recycle sets unless the plot calls for it too. Let's try to be creative and different in our builds." "If you don't think old source has enough reference to how streets were built, please let me know."
+- Reference is enough for layout: the channel's Hexed video (valley town). Numbers and the v1/v2 table: `layout-vs-old-souls.md`.
+- Lamp Lane v2 is in Studio (SetLampLane at 52000, ground y 2): terrain.luau, build.luau, landscape.luau in that order. Layout sheet beside Old Souls sent 16:57 ("Lamp Lane v2 layout vs Old Souls.jpg"); waiting for his word on the layout before dressing further.
+- NOT done: interiors.luau still has v1 positions (never run in Studio); houses need more shape; old town dark from above; no cast, movers, grade or look numbers.
+- Studio id this session: 93e260a4-ed8b-45d7-a6b9-956bb2e04901 (changes when Studio restarts).
