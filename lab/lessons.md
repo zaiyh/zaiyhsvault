@@ -5,6 +5,61 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 How to make the next video better (zaiyh: "Please make lessons on how to improve the next one.")
+Read this before the next video starts. It turns the faults of One More Second (next entry, and
+`lab/reports/one-more-second-vs-old-souls.md`) into what to do, in the order the work happens. Targets are Old Souls'.
+
+Time and showing the work
+1. **Plan the hours on day one and send them to zaiyh:** script and voice 0.5 h, sets and look 1 h, shot plan 0.5 h,
+   first scene 0.5 h, storyboard stills 0.5 h, recording 1 h per minute of video, final 0.5 h. At each stage end,
+   say hours spent against that line. Past the total, hours and the reason are the first line of every message.
+2. **zaiyh sees something at every stage, in this order:** script, voice, one look still per set beside Old Souls, the
+   shot plan table, the first scene as a clip, then ONE still of every shot (the storyboard) before anything else is
+   recorded in motion. Nothing is built on a stage he has not seen.
+3. **One round of fixes, then show him.** A check that still fails after one try goes to him with the numbers and two
+   options. No second search without his word.
+
+The plan (where the next video is won or lost)
+4. **Count before sending the plan:** shots >= 0.9 x seconds of voice; wide 25 %, full 30 %, waist 20 %, insert 15 %,
+   close 10 % (each within 5 points); every new place opens on a wide; one object insert at least every six shots.
+5. **Every row carries its camera recipe:** size, lens height, distance, field of view, the move in % and whether it
+   rolls, and the Old Souls clip it copies. Action beats (a hit, a catch, a chase, a reveal) are marked and get a fast
+   move of 25 % or more with roll; talking beats get a 12-20 % push.
+6. **Plan more places.** Old Souls changes set almost every beat. Aim for a new set or a clearly new corner of a set
+   every 10-12 s, and something to read in the world (a sign, a poster, a screen) in one shot of four.
+7. **Plan two-shots and hands.** People reacting together in one frame, and hands doing something with the story
+   prop, instead of face, cut, face.
+
+Staging and recording
+8. **Build each shot from its row, then measure before recording:** shot_mix on the scene as staged; a shot closer
+   than its paper size is re-staged. If a face does not read at paper size, fix light, pose or lens height, not
+   distance.
+9. **Read the framing sheet of each scene before recording it:** nobody cut by the frame edge, no back of a head
+   filling the frame, the head never touching the top, something behind every head.
+10. **Animate the in-betweens.** Head turns, face changes and fast pans take at least 4 frames. Faces change on the
+    word, bodies start moving two frames before the cut so no shot opens frozen.
+11. **Record raw first and check it as a video** (video_check: jumps 0, frozen <= 2 %, motion >= 70 %) before grading.
+    Fix jumps in the shot file.
+12. **Grade each set to Old Souls before the first scene is recorded:** look_check per set; shading left in hair and
+    dark clothes (black share within 3 points of his 18 %), warm and soft, sharpness within 15 %. If the numbers and
+    zaiyh's eye disagree, his eye wins and the grade is written down as his.
+
+The final
+13. **Assemble through the caption step every time:** one white word per word, switched on the word's first frame.
+14. **Build the sound in layers and measure each on a phone:** voice on top; music 8-14 dB under the voice above
+    350 Hz; every action in the plan's effects table has its sound; stereo. Ask zaiyh for the music at the PLAN stage,
+    with the swap points marked on the script, so it is not chosen on upload day.
+15. **Check the voice file after any edit** for chopped words (listen.py).
+16. **Send the upload file at full 1080p from the start** (HEVC keeps it under the 30 MB send limit) with the first
+    lines saying what is and is not in it, and what I have not been able to check (I cannot watch or hear it).
+17. **Title and thumbnail are part of the final:** three title options and two thumbnail stills go with the V3.
+
+What to keep from this one (zaiyh liked or it measured well)
+- The run and walk animation after the redo ("Great. It looks awesome."), the uniform, the street grade.
+- Voice pace 204 wpm with 0.31 s pauses, and motion inside shots at 97 % of Old Souls.
+- The custom rewind sound (take A) and the two-song structure with the swap on the turning line.
+- The quick 0.3 s fade right after the last word.
+
 ## 2026-12-24 One More Second final vs Old Souls: what I did wrong (zaiyh asked for these)
 zaiyh: "This is the final. This video's done. Compare this whole entire video with old souls, see what you did wrong,
 make lessons on that." Earlier the same day: "it's good enough to pass for now... Some of the animations are clunky
