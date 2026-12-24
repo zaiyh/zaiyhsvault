@@ -31,6 +31,10 @@ def fix(path):
     s.set_anchors(X.Anchors(minimum=X.Vector2D(0, 0), maximum=X.Vector2D(1, 1)))
     s.set_offsets(X.Margin(0, 0, 0, 0))
     s.set_alignment(X.Vector2D(0, 0))
+    for o in X.ObjectIterator(X.TextBlock):   # Fortnite's font leaves tall gaps between lines: long texts ran out of their boxes (the Lab Store odds, playtest 5)
+        n = o.get_path_name()
+        if n.startswith(obj + ":WidgetTree.") and n.split(".")[-1] in TIGHT.get(path.split("/")[-2], {}):
+            o.set_editor_property("line_height_percentage", TIGHT[path.split("/")[-2]][n.split(".")[-1]])
     v, e = tool("CompileWidgetBlueprint", {"widgetBlueprint": {"refPath": obj}})
     pkg = bp.get_package()
     pkg.modify()
@@ -41,6 +45,9 @@ def fix(path):
 ROOT = "/501b7e32-197f-4918-85fb-e556f28c8ee5/HypeHUD"
 DESIGNS = ["MonsterLabHUD", "ItemShop", "Collection", "LabStore", "LabLooks", "WaveShop", "FuseMachine", "Keypad", "Rebirth", "LuckySpin",
            "MonsterCard", "Settings", "LuckShop", "MonsterShop"]
+INFO = {"Info" + k: 0.8 for k in ("", "2", "3", "4")}
+ITEMS = {"Info" + k: 0.75 for k in ("0", "02", "03", "04", "05", "06", "062", "063", "064")}   # the second line ("Yours to keep") was half behind the BUY button
+TIGHT = {"ItemShop": ITEMS, "Settings": {"StatsTextLbl": 0.75}, "Keypad": {"Status": 0.75}, "LabStore": dict(INFO, OddsTextTxt=0.7), "WaveShop": INFO, "MonsterLabHUD": {"PhEvents": 0.85}}
 OUT = [fix("%s/%s/WBP_%s" % (ROOT, d, d)) for d in DESIGNS]
 # HypeHUD imports its icons uncompressed. The square ones become BC7: a quarter of the memory, same picture (compared 2026-12-23). The tall gradient strips stay raw: compression can band them.
 for a in X.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(ROOT + "/_Shared/Textures", True):

@@ -3576,13 +3576,22 @@ monster_lab_game := class(creative_device):
         set W.NoticeOn = false
         set W.BossOn = false
         for (I := 0..7) do SetRow(W, I, false, false, "", "", "", "")
+        FitHud(P, W)
         if (PUI := GetPlayerUI[P]):
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.None})
             if (set Huds[P] = W) {}
             ShowBar(P)
 
+    # Fortnite's own touch buttons cover the bottom corners and the right side, so touch players get the phone groups
+    # (cash top left, item bar bottom middle). Checked every update: a player can plug in or drop a controller mid-game.
+    FitHud(P:player, W:WBP_MonsterLabHUD):void =
+        Touch := if (Pad := GetPlayerInput[P], Pad.PreferredInputMethod = input_method.Touch) then true else false
+        set W.PhoneOn = Touch
+        set W.PcOn = (if (Touch?) then false else true)
+
     UpdateHud(P:player, Lab:lab, Order:[]player):void =
         if (W := Huds[P], C := Cash[P]):
+            FitHud(P, W)
             set W.CashText = MakeMsg("${Short(C)}")
             Bst := if (B := Boost[P], F := Floor[B]) then F else 0
             Mins := if (Q := Quotient[Bst, 60]) then Q else 0
@@ -4190,7 +4199,7 @@ monster_lab_game := class(creative_device):
         set W.Item6Info = MakeMsg(ItemInfo(P, 6))
         set W.Item7Info = MakeMsg(ItemInfo(P, 7))
         set W.Item8Info = MakeMsg(ItemInfo(P, 8))
-        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "Pricier hands slap harder. Pick your items on the bar at the bottom and press Fire to use them.")
+        set W.StatusText = MakeMsg(if (Msg <> "") then Msg else "Pricier hands slap harder. Pick your items on the bar at the bottom, then press Fire (phone: the fist button).")
 
     ItemsLoop(P:player, W:WBP_ItemShop)<suspends>:void =
         var Open:logic = true
