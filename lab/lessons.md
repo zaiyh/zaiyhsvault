@@ -5,6 +5,25 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 One More Second: bland models and no world building
+- zaiyh: "some models in this video were very, very bland. I thought we went over that I wanted all the models to look
+  great. Like the juice spilling... the wide shots, there's zero world building like I wanted there to be. It was just
+  close-ups. Like if you look at the old Souls video, there's huge world building. And we went over this, but this is
+  just kind of small sets."
+- What I did: the juice is three flat pale-yellow discs and the cup a plain white ball shape (frames 560-585), though
+  the plan asked for a chunky cup with an orange band, a bevelled sheet of juice with six drops and an ink bloom. The
+  classroom plan lists 31 props, twelve pupils, a fish tank and a planet mobile; the camera shows a desk and blinds.
+  The sets were built as rooms around the actors and then filmed so close that none of it is seen. No prop was put
+  beside its Old Souls reference before it was used.
+- Rule: every HERO prop (anything the story touches: here the button, the cup and juice, the ball, the backpack, the
+  car, the photos) is sent to zaiyh as a close still beside an Old Souls prop before the scene is staged, and must
+  have shape, bevels, two or more materials and a readable detail. A flat disc or a plain primitive is never a hero
+  prop. Every set is built OUTWARD first (the street beyond the school, the rooms beyond the door, the sky line) and
+  gets one beauty wide that shows it; that wide is in the plan and in the final. World building is counted: in one
+  shot of four something in the world can be read (a sign, a poster, a screen, a crowd).
+- Check: a prop sheet (each hero prop beside its reference) and one beauty wide per set go to zaiyh at the look gate;
+  shot_mix must show the wides (25 %) before recording.
+
 ## 2026-12-24 How to make the next video better (zaiyh: "Please make lessons on how to improve the next one.")
 Read this before the next video starts. It turns the faults of One More Second (next entry, and
 `lab/reports/one-more-second-vs-old-souls.md`) into what to do, in the order the work happens. Targets are Old Souls'.
