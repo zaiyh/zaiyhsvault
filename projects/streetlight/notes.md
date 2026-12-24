@@ -21,6 +21,10 @@
   title rules, gates.json valid, session hook reports streetlight as the live video, both One More Second songs are
   in `audio/one-more-second/` (music_upbeat_beginning.m4a, music_sad_ending.m4a).
   Not checkable before the voice exists: real read time and how lines sound aloud.
+- 2026-12-24 zaiyh asked for the script compared with the Old Souls script and its retention devices used.
+  See `script-vs-old-souls.md`. Draft 4 (240 words = 1:10) adds: "It doesn't say which one.", "Bed, love.",
+  Pop and Click, and a turn after the twist ("One a month, son. You pick now.") with the last line
+  "And now I pick who dies next." Waiting for `script_yes` on draft 4. Draft 3 is commit b4479621.
 - MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
   One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
