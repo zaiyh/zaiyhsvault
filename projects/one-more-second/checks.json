@@ -1,44 +1,44 @@
 {
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798060765.695483,
-  "at": "2026-12-23 16:19:25",
-  "target": "projects\\one-more-second\\studio\\S3Shots.lua",
+  "unix": 1798114323.4478638,
+  "at": "2026-12-24 07:12:03",
+  "target": "projects\\one-more-second\\studio\\S4Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798060769.4973993,
-  "at": "2026-12-23 16:19:29",
+  "unix": 1798114326.9527733,
+  "at": "2026-12-24 07:12:06",
   "target": "projects/one-more-second",
-  "summary": "tech_check: 11 shots, 12 actors, 92 images (32 warned), 0 faults"
+  "summary": "tech_check: 11 shots, 9 actors, 93 images (32 warned), 0 faults"
  },
  "video_check": {
   "result": "FAIL",
-  "unix": 1798061536.7235255,
-  "at": "2026-12-23 16:32:16",
-  "target": "out\\one-more-second\\s3_raw --cuts out\\one-more-second\\s3_cuts.txt",
+  "unix": 1798116340.8201149,
+  "at": "2026-12-24 07:45:40",
+  "target": "out\\one-more-second\\s4_g --cuts out\\one-more-second\\s4_cuts.txt",
   "summary": ""
  },
  "shot_mix": {
-  "result": "PASS",
-  "unix": 1798030996.1099136,
-  "at": "2026-12-23 08:03:16",
+  "result": "FAIL",
+  "unix": 1798116520.9393277,
+  "at": "2026-12-24 07:48:40",
   "target": "projects\\one-more-second\\shots.md",
-  "summary": "W0 F33 M67 C0 I0, 0 closer, part"
+  "summary": "W0 F31 M61 C3 I5, 25 closer"
  },
  "look_check": {
-  "result": "PASS",
-  "unix": 1798053404.442292,
-  "at": "2026-12-23 14:16:44",
-  "target": "out\\one-more-second\\v1",
+  "result": "FAIL",
+  "unix": 1798116454.6305768,
+  "at": "2026-12-24 07:47:34",
+  "target": "out\\one-more-second\\framing\\frames",
   "summary": "blown 0.00%"
  },
  "tune_check": {
   "result": "FAIL",
-  "unix": 1798031445.4609027,
-  "at": "2026-12-23 08:10:45",
-  "target": "out\\one-more-second\\gate\\storage_raw_try",
-  "summary": "13 targets failed"
+  "unix": 1798103420.152404,
+  "at": "2026-12-24 04:10:20",
+  "target": "out\\one-more-second\\gate\\storage",
+  "summary": "11 targets failed"
  }
 }
