@@ -47,3 +47,4 @@ The notes below are the older version of the same rules; where they differ, the 
 - Main payoff in the last 10-15%; the last 10 s pay off the opening; nothing new in the coda. (176, 438)
 - Repeated gags escalate in kind, not just size; the last is biggest. After the turning point, total silence works. (140, 525)
 - Check outside reviewers' suggestions against the story before using them. (152)
+- RETENTION AND COMMENTS (zaiyh 2026-12-24, lessons top): frame 0 is the event WITH the world visible behind it (model: the first 2 s of One More Second); mark the second of every turn in the script table (one every 5-8 s, never 12 s without); agree with zaiyh on ONE thing left open for the comments and end on a line that points at it without answering it.

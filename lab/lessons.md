@@ -5,6 +5,21 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 The next video is built for retention and comments
+- zaiyh: "These are for the next video only... I liked how the first 2 seconds were engaging. However, you showed more
+  of the world. You brought it together. That would have also helped, because the last video we uploaded, the King's
+  video, did poorly. Very, very poor. So I just want to focus on retention and getting comments for the next one."
+- What worked in One More Second: the first 2 seconds (his sister in front of the car, "I had one second to reach
+  her"): the event on frame 0, the voice on frame 0, and the only stretch where the street, the car and both people
+  are in one frame. That opening is the model: a shock AND the world in the same shot.
+- Rule for the next video. Retention: frame 0 is the event with the world visible behind it; a new question or turn
+  every 5-8 s and never 12 s without one; a wide that shows the place at every new location; no shot that repeats
+  information. Comments: one thing is left open on purpose for viewers to argue about (a motive, a choice, who was
+  right), chosen with zaiyh at the script stage, and the last line points at it without answering it.
+- Check: the script table sent to zaiyh marks the second of every turn and names the open question; the storyboard
+  shows the first 3 seconds as their own row of stills. After upload, read the retention graph and the comments
+  (vidIQ) for the last video before planning the next: the "King's video" has not been looked at yet.
+
 ## 2026-12-24 One More Second: bland models and no world building
 - zaiyh: "some models in this video were very, very bland. I thought we went over that I wanted all the models to look
   great. Like the juice spilling... the wide shots, there's zero world building like I wanted there to be. It was just
