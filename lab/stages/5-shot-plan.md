@@ -79,3 +79,10 @@ within 5% of Old Souls (ours/his 0.95-1.05), his number taken over all his shots
 - Keep chins above ~62% of frame height, clear of the caption spot; check the last frame of each close-up. (365, 91)
 - No view repeated within 3 shots (stricter than "no setup 3 in a row": use this one). (728)
 - Every shot held longer than 1.5 s gets an acting beat in the plan (gesture, turn, step), so the motion check passes on actors and not on camera zooms. (lessons 2026-12-19, Shield Summon: zooms pushed camera zoom to 1.58x Old Souls)
+
+- PAPER SIZE IS BINDING (zaiyh 2026-12-24, One More Second: "why is there 0 wides in this whole video? It's like you
+  don't listen to the guides ahead"): 25 of 59 shots were staged closer than the plan and nobody measured until every
+  scene was recorded. Run `shot_mix.luau` + `shot_mix.py --part` on each scene the moment it is staged, before ANY
+  recording of it (raw passes too); a shot closer than its paper size is re-staged, never recorded. Make faces read
+  inside the paper size (subject light, pose, lens height), never by moving the lens in. The scene run script must
+  refuse to record on a size fail. (lessons 2026-12-24)
