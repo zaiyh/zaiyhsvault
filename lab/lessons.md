@@ -5,6 +5,20 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-24 One More Second: 0 wides in the whole video
+- zaiyh: "If you had every reference to go through, why is there 0 wides in this whole video? It's like you don't
+  listen to the guides ahead."
+- What I did: staged scenes 2-8 (56 shots) shot by shot on test stills, pulling each lens close so faces read in the
+  portrait frame, and ran shot_mix only once, after every scene was staged and recorded graded. Result on the real
+  sizes: wide 0%, full 31%, waist 61%, close 3%, insert 5% of 59; 25 shots closer than the approved paper size, every
+  paper wide came out full or waist. Hours of recordings had to be redone. The rule was already written (stage 5: each
+  set opens with a wide; stage 7: shot_mix on real sizes; "the same mistake every single video", 2026-12-14); I read
+  it and did not measure against it while staging.
+- Rule: a shot's paper size is part of the approved plan. shot_mix runs on EVERY scene right after it is staged
+  (`--part`), before its first recording of any kind, raw passes included. A shot closer than paper is re-staged, never
+  recorded. Readability is solved inside the paper size (subject light, pose, lens height), not by moving closer.
+- Check: the scene run scripts measure the sizes and refuse to record when any shot is closer than paper.
+
 ## 2026-12-23 One More Second V1: the run/walk and the faces were rejected
 - zaiyh: "that running / walk animation looks pretty bad ... It's not supposed to walk. Watch the whole entire Old
   Souls video, see how they walk, see how they run, and copy it like that ... the facial expressions need to match the
