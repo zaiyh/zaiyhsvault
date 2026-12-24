@@ -11,6 +11,15 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-23 evening: OPTIMIZING, same look (saved, 5,168 valid / 0 invalid, never played)
+- zaiyh: keep the quality exactly the same, but it must run on every platform or it can't be published. Limits: 300 MiB publishing memory (hard stop), 400 MB download.
+- Measured on his 4:15 PM upload: 50.5 MiB memory, 368.7 MB download. That was BEFORE always_sharp.py, which keeps the pictures loaded in full: the next memory number should be near 180 MiB (estimate, about 194 without the cuts below). Read the real one after his next Launch: unreal-mcp ValkyrieFortniteToolset.MemoryCalculationToolset (ListResults, GetSummary); download: run uefn/size_report.py twice.
+- Cut, all in `uefn/trim_invisible.py`: hands, slap paw, lane floor and metal pictures to 1024 (they had 9+ picture pixels per cm even at half size; a 1080p screen shows 3.8 at 3 m, 1440p 5.1), hand bits to 256, and the six machines' second (Nanite) copy of their triangles. Run it again after re-importing any of those. Saves about 15 MiB of loaded memory and about 15 MB of download.
+- Menu icons: 106 square ones from uncompressed to BC7, about 16 MiB saved. In `uefn/fix_ui_root.py`, which runs after every HypeHUD push anyway. Gradient strips stay raw (compression can band them).
+- Leftovers deleted earlier today were 29.8 MB of that upload. Next download about 324 MB (estimate).
+- Checked and left alone: machines, monsters, grass and snow need their full 2048 (1-5 px per cm), no glow picture is blank, no monster LODs (on Low he sees the last LOD up close).
+- NOT checked: a real phone, Switch or console. Before/after pictures: refs/optimize/.
+
 ## 2026-12-23, 5:30 PM: PLAYTEST 5 FIXES (saved, 5,168 valid / 0 invalid, never played)
 - He played and sent a 15-minute video. Everything he said, what was done, and what to check next: PLAYTEST-5-RESULTS.md. Pictures: refs/playtest5/. Row 14 answered: "I meant it needs to drop more" = the star machine. StarEvery 5, belt spots 13 -> 21 (uefn/belt_spots.py), JarChance halved so jars keep their pace.
 - Low settings load every picture at about 64-128 px (MipBias 16) and he sees each model's last LOD even up close. So: `uefn/full_detail.py` after EVERY model import, `uefn/always_sharp.py` after new pictures (ON = False undoes it).
@@ -18,7 +27,6 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Music: Verse Play / Stop per player only work on an Audio Player set to INSTIGATOR ONLY (uefn/music_per_player.py). The sound effects' Settings switch uses Register / Unregister on NON-REGISTERED devices, that is a different method.
 - Never leave photo settings or temporary actors in the editor between commands: he can press Launch any time and it saves them.
 - Belt seams and five upside-down bump maps fixed (uefn/belt_seam_bumps.py). Our own bump pictures have green pointing up: import them with flip_green_channel on.
-- Still open: UEFN Memory Calculation (needs a look before publishing).
 
 ## 2026-12-23, 3 PM: SIX SCARY MONSTERS (saved, 5,142 valid / 0 invalid, never played)
 - zaiyh: "not a fan of these monsters at all... enough goofy looking monsters... unique, like actually scary monsters", then "Yes continue". Picture: refs/scary_five_2026-12-23.jpg. Batch 4 was dropped.
