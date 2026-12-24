@@ -1,9 +1,11 @@
 """SessionStart hook (also fires after compaction): tells Claude which video is live, which gates are done, and which
 MASTER-PROMPT section to re-read now. (zaiyh 2026-12-14: rules were written down but drifted mid-session.)
 The live video = the open (not "closed") projects/<video>/gates.json changed most recently. Stdout becomes session context."""
-import glob, json, os, sys
+import glob, json, os, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
 from checklog import missing, live_gates
+import waivers
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
 GATES = [
@@ -17,6 +19,16 @@ GATES = [
     ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "lab/stages/7-checks-v2.md"),
     ("v3_yes", "zaiyh approved the V3 final", "lab/stages/8-final-v3.md"),
 ]
+
+
+def started_hours(root, video):
+    """hours since the video's gates.json was first committed (None when git can't say)"""
+    try:
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", f"projects/{video}/gates.json"],
+                             cwd=root, capture_output=True, text=True, timeout=8).stdout.split()
+        return (time.time() - int(out[-1])) / 3600 if out else None
+    except Exception:
+        return None
 
 
 def done(g, k):
@@ -54,6 +66,15 @@ def brief(root):
                      "Change nothing zaiyh already approved without asking him first.")
     else:
         lines.append("Every gate is done: this video is finished. Update notes.md, Vault/Videos.md, lab/lessons.md.")
+    hrs = started_hours(root, video)
+    if hrs is not None:
+        lines.append(f"TIME: this video was started {hrs:.0f} hours ago. Budget (MASTER-PROMPT 5b): ~4 h of work for 1 min, "
+                     "~5.5 h for 2 min. Past the budget, the first thing zaiyh hears is the honest ETA and why.")
+    w = waivers.listing(root, video)
+    lines.append("WAIVERS from zaiyh (only he can give one, by typing \"waive <key>: why\"): " + ("; ".join(w) if w else "none"))
+    lines.append("zaiyh is the approver and must SEE the work (2026-12-24): storyboard and stills go to him before any scene "
+                 "is recorded in motion; shot_mix runs on each scene as it is staged; a failing check reaches him when it "
+                 "fails. Never work around a hook: a block is final until HE waives it.")
     lines.append("Work alone inside the batch zaiyh's last yes opened (MASTER-PROMPT 2b); stop only for a story/look/cast "
                  "choice, a change to something approved, a check failing after two fixes, or a big overrun. "
                  "Scripts run with .venv\\Scripts\\python.exe.")

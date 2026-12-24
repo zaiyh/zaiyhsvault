@@ -66,3 +66,6 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
   whose faces lie in the same plane and overlap (axis-aligned Parts, face coords within 0.003). Fix by moving the
   hidden one back 0.1 or shrinking it 0.04; fix the library builder too.
 - Lens blocked: overlap_check misses a body right in front of the lens (Eyes Down s90). Look at the first/mid/last frame of every shot before the full recording.
+
+- ONE ROUND, THEN SHOW (lessons 2026-12-24, One More Second final vs Old Souls): a check that still fails after one round of fixes goes to zaiyh with the numbers and a choice. Stills of every shot go to zaiyh, and the reviewer runs on them, before any scene is recorded in motion. The 450-frame allowance is one for the whole video.
+- A FAULT ZAIYH SAW THAT I HAVE NOT LOCATED (lessons 2026-12-24, One More Second final vs Old Souls): ask for the time in the video first; with a deadline, the first line says what cannot be done inside it.
