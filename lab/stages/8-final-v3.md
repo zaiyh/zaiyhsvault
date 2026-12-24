@@ -53,3 +53,6 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 - Rebuild the mix whenever sounds.json is newer than the mixed wav. (311)
 - Ask for the licence of every music track when it's added (Undertale "Fallen Down" = claim risk). (751, 782)
 - Delivery: two-pass libx265 with `-tag:v hvc1`, sent in the chat (30 MB max); signed links failed on his phone. (753)
+
+- EVERY CUT THAT LEAVES THE PC (lessons 2026-12-24, One More Second final vs Old Souls), an "as it is" cut included: assembled through the caption step; the effects table of the production plan is in the mix; stereo. Anything left out is named in the first lines of the send.
+- MUSIC ON A PHONE (lessons 2026-12-24, One More Second final vs Old Souls): measure each track through a 350 Hz high-pass, as mixed, against the voice (ffmpeg volumedetect): 8 to 14 dB under the voice there. A bass-heavy track gets its lows cut (lowshelf), not only turned up. Write the numbers in the send.

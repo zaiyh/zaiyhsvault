@@ -30,3 +30,5 @@ From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3)
 - Re-voicing part of a read: same voice and settings, splice with ~0.34 s pause, re-align the whole file, shift every later cue. (153)
 - Let the ending breathe: pauses around the last reveal and before the closing line. (671)
 - Pitch toward Old Souls' ~186 Hz in the same stretch pass, never a second pass (Star Gap used VOICE_PITCH_ST). (108)
+
+- AFTER ANY EDIT OF THE VOICE (lessons 2026-12-24, One More Second final vs Old Souls): scan the file for speech that runs straight into digital silence (a chopped word) and run `scripts/listen.py` on it against the script before it is used.
