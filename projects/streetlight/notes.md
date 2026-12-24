@@ -25,6 +25,10 @@
   See `script-vs-old-souls.md`. Draft 4 (240 words = 1:10) adds: "It doesn't say which one.", "Bed, love.",
   Pop and Click, and a turn after the twist ("One a month, son. You pick now.") with the last line
   "And now I pick who dies next." Waiting for `script_yes` on draft 4. Draft 3 is commit b4479621.
+- 2026-12-24 zaiyh on draft 4: "I like this a lot better." NOT counted as `script_yes`; asked him for a plain yes.
+- ANIMATION MUST (zaiyh 2026-12-24): "The animation shouldn't rely exclusively on narration and moving cameras."
+  His seven beats and the acting for every other line are in `animation-direction.md`; each of his seven gets its own
+  shot row and storyboard still.
 - MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
   One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
