@@ -1,7 +1,7 @@
 -- Wickham dressing, part 3: the top of the lane (forge, the lamplighter's works), Chapel Row (school, chapel and
 -- graveyard), the mill, Ash Alley, the Wash Steps and the farm. Run: run_wick.py props+dress3.
 local D = reset("Dress3")
-local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { x, z } end
+local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { offRoad(x, z) } end
 local function fa(b, f, lx, out, yaw) return g(b.face(f) * CF(lx, 0, -(out or 0.9)) * A(0, rad(yaw or 0), 0)) end
 local red, yel, pink, white, blue = C(196, 70, 80), C(230, 190, 90), C(214, 120, 160), C(236, 232, 222), C(120, 110, 190)
 -- short grass where people live and work outside the town's own patch (4-stud meadow blades hid graves and yard props)
@@ -15,17 +15,17 @@ local function shoe(p, c) for _, e in { -0.35, 0.35 } do P(p, "Horseshoe", V(0.1
 -- ===== 10: the farrier's forge =====
 do
   local b, p, st = B("H10_Forge"), G("P10", D), B("H10_Stable")
-  Pr.anvil(p, fa(b, "F", -4, 4.5, 20)); Pr.barrel(p, fa(b, "F", -8.4, 2.2), C(70, 72, 78)); Pr.coal(p, fa(b, "F", 0.6, 1.6)); Pr.trough(p, fa(b, "F", 2, 11, 80))
+  Pr.anvil(p, fa(b, "F", -4, 4.5, 20)); Pr.barrel(p, fa(b, "F", -8.4, 2.2), C(70, 72, 78)); Pr.coal(p, fa(b, "F", 0.6, 1.6)); Pr.trough(p, fa(b, "F", 5, 5, 90))
   for k = 0, 5 do shoe(p, b.face("F") * CF(-0.4 + (k % 3) * 1.1, 7.6 - math.floor(k / 3) * 1.2, -0.12)) end
   P(p, "Hammer", V(0.2, 1.4, 0.2), fa(b, "F", -4, 4.5, 20) * CF(0.4, 2.95, 0) * A(0, 0, rad(90)), C(150, 112, 70), M.Wood); P(p, "HammerHead", V(0.5, 0.4, 0.9), fa(b, "F", -4, 4.5, 20) * CF(1.1, 2.95, 0), C(60, 62, 68), M.Metal)
-  local ct = fa(b, "F", -11, 9, 110); Pr.cart(p, ct * A(0, 0, rad(-7)))                         -- a cart in for a wheel
+  local ct = fa(b, "F", -12.5, 2, 95); Pr.cart(p, ct * A(0, 0, rad(-7)))                         -- a cart in for a wheel
   cyl(p, "WheelOff", 3.2, 0.35, fa(b, "F", -9.2, 1.0) * CF(0, 1.6, 0) * A(rad(80), 0, 0), woodDark, M.Wood); P(p, "CartJack", V(1, 1.7, 1), ct * CF(-1.8, 0.85, 0.4), woodDark, M.Wood)
   for _, e in { -1.6, 1.6 } do P(p, "HitchPost", V(0.5, 3.6, 0.5), fa(st, "F", e, 5) * CF(0, 1.8, 0), woodDark, M.Wood) end
   P(p, "HitchRail", V(3.6, 0.4, 0.4), fa(st, "F", 0, 5) * CF(0, 3.2, 0), woodDark, M.Wood)
   P(st.m, "StableDark", V(5, 6.4, 0.3), st.face("F") * CF(-3, 3.5, 0.1), C(24, 20, 18), M.SmoothPlastic); P(st.m, "HalfDoor", V(5, 3.2, 0.3), st.face("F") * CF(-3, 1.9, -0.2), C(96, 72, 50), M.WoodPlanks)
   hay(p, fa(st, "F", 4, 2.2, 0), 5); Pr.bucket(p, fa(st, "F", 0.4, 1.4)); Pr.tool(p, fa(st, "F", 6.4, 0.9), "rake")
   Pr.firewood(p, fa(b, "B", 0, 1.0), 4, 8); skirt(b, 3, 1, p); skirt(st, 3, 1.1, p)
-  dirtAt(fa(b, "F", -3, 6), 7); dirtAt(fa(st, "F", 0, 4), 4, Enum.Material.Mud)
+  dirtAt(fa(b, "F", -3, 4), 4); dirtAt(fa(st, "F", 0, 4), 4, Enum.Material.Mud)
   railFence(p, { lp(st, -7, 4.5), lp(st, -10, 17), lp(st, 10, 19), lp(st, 7, 4.5) })               -- the paddock, behind the stable and off the lane
   plant("Tree", lp(st, 1, 13)[1], lp(st, 1, 13)[2], 1.3, 0.8, p)
 end
@@ -110,14 +110,6 @@ do
   cyl(p, "FeedPan", 1.4, 0.3, fa(hh, "F", -2, 4) * CF(0, 0.15, 0), C(150, 156, 162), M.Metal); for k = 0, 2 do ball(p, "Egg", 0.35, fa(hh, "F", -3 + k * 0.4, 1.2) * CF(0, 0.2, 0), C(236, 226, 206), M.SmoothPlastic) end
   cyl(p, "Copper", 3, 2.4, fa(wh, "F", 3.4, 2.4) * CF(0, 1.2, 0), C(170, 110, 70), M.Metal); Pr.washline(p, fa(wh, "F", 0, 8, 0), 12, { { white, 3, 3.4 }, { white, 3, 3.4 }, { C(214, 200, 170), 2.4, 3 } }, 7)   -- sheets
   P(p, "WashBoard", V(1.2, 2.2, 0.2), fa(wh, "F", -4, 0.8) * CF(0, 1.1, 0) * A(rad(-12), 0, 0), C(170, 140, 96), M.Wood)
-  for _, q in { { -52, 60, 0 }, { -70, 100, 0 }, { -58, 128, 0 }, { -48, 158, 0 } } do Pr.tuft(p, gp(q[1], q[2], q[1] * 13), 1.4) end
-  Pr.cart(p, gp(-56, 74, 200)); Pr.crate(p, gp(-70, 96, 30), 2); Pr.barrel(p, gp(-62, 134, 0))
-  -- an ash heap at the alley's elbow: what gives it its name
-  for k = 0, 5 do ball(p, "Ash", 2.4 - k * 0.2, gp(-70 + (k % 3) * 1.6, 108 + math.floor(k / 3) * 1.6, 0) * CF(0, 0.3 + (k % 2) * 0.4, 0), C(120, 118, 116), M.Sand) end
-  -- Wash Steps: stone treads down the bank, a washing stone and a mooring ring at the water
-  for k = 0, 8 do local t = k / 8; local x, z = -46 + (-72 + 46) * t, 30 + (-12 - 30) * t; P(p, "Step", V(5, 0.6, 2.6), gp(x, z, math.deg(math.atan2(26, -42))) * CF(0, 0.1, 0), C(132, 128, 120), M.Slate) end
-  P(p, "WashStone", V(4, 1, 3), gp(-76, -14, 20) * CF(0, 0.2, 0), C(120, 118, 112), M.Slate); P(p, "WashBasket", V(2, 1.1, 1.4), gp(-73, -11, 40) * CF(0, 0.55, 0), C(170, 130, 80), M.Fabric)
-  P(p, "BasketLinen", V(1.8, 0.4, 1.2), gp(-73, -11, 40) * CF(0, 1.2, 0), white, M.Fabric)
 end
 -- ===== the farm over the bridge, the orchard keeper =====
 do
@@ -131,7 +123,7 @@ do
   railFence(p, { { -24, -112 }, { -24, -170 }, { -110, -176 }, { -116, -110 }, { -92, -104 } })   -- the home field
   railFence(p, { { 16, -60 }, { 16, -140 }, { 90, -150 }, { 96, -76 }, { 16, -70 } })             -- the long meadow by the mill road
   for k, q in { { -50, -150 }, { -78, -160 }, { -96, -136 } } do cyl(p, "Haystack", 9, 6, gp(q[1], q[2], 0) * CF(0, 3, 0), C(206, 174, 92), M.Fabric); ball(p, "HaystackTop", 9, gp(q[1], q[2], 0) * CF(0, 6, 0), C(196, 164, 84), M.Fabric) end
-  plant("BigOak", -20, -84, 0.6, 1, p); plant("Tree", -60, -84, 1.4, 0.8, p); plant("BigOak", 50, -108, 0.7, 1, p)
+  plant("BigOak", -44, -70, 0.6, 1, p); plant("Tree", -60, -84, 1.4, 0.8, p); plant("BigOak", 50, -108, 0.7, 1, p)
   -- orchard keeper: ladders and baskets of apples, the press
   Pr.ladder(p, fa(ok, "L", 0, 1.2), 9); Pr.barrel(p, fa(ok, "F", 5, 1.4)); for k = 0, 2 do local c = fa(ok, "F", -6 + k * 1.6, 2 + (k % 2)); P(p, "AppleBasket", V(1.4, 0.9, 1.4), c * CF(0, 0.45, 0), C(170, 130, 80), M.Fabric); for q = 0, 3 do ball(p, "Apple", 0.5, c * CF((q % 2) * 0.5 - 0.25, 1.0, math.floor(q / 2) * 0.5 - 0.25), (q % 2 == 0) and C(170, 50, 40) or C(150, 170, 60), M.SmoothPlastic) end end
   skirt(ok, 2, 0.9, p)

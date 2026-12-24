@@ -1,7 +1,7 @@
 -- Wickham dressing, part 2: the Green and the upper lane (5 family, 7 the boy and his mum, 6 empty, 9 new baby,
 -- 8 teacher). Run: run_wick.py props+dress2. Every object answers "who uses this, and why is it here?".
 local D = reset("Dress2")
-local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { x, z } end
+local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { offRoad(x, z) } end
 local function fa(b, f, lx, out, yaw) return g(b.face(f) * CF(lx, 0, -(out or 0.9)) * A(0, rad(yaw or 0), 0)) end
 local red, yel, pink, white, blue = C(196, 70, 80), C(230, 190, 90), C(214, 120, 160), C(236, 232, 222), C(120, 110, 190)
 local function bottles(p, c, n) for k = 0, n - 1 do cyl(p, "MilkBottle", 0.4, 0.9, c * CF(k * 0.5, 0.45, 0), C(240, 240, 236), M.SmoothPlastic) end end
@@ -17,22 +17,22 @@ end
 -- ===== the Green: the well, the old oak with its seat, where the lane forks to the chapel =====
 do
   local p = G("Green", D)
-  local wc = gp(-1, 110, 20)
+  local wc = gp(98, 139, 20)   -- v5: the green is the open ground before the chapel, at the end of Chapel Row
   cyl(p, "WellWall", 6, 3, wc * CF(0, 1.3, 0), C(128, 124, 114), M.Cobblestone); cyl(p, "WellRim", 6.6, 0.4, wc * CF(0, 2.9, 0), stoneDark, M.Slate)
   cyl(p, "WellDark", 4.6, 0.2, wc * CF(0, 2.86, 0), C(16, 18, 24), M.SmoothPlastic)
   for _, e in { -2.9, 2.9 } do P(p, "WellPost", V(0.5, 7, 0.5), wc * CF(e, 5.6, 0), woodDark, M.Wood) end
   cyl(p, "WellRoller", 0.6, 5.8, wc * CF(0, 7.6, 0) * A(0, 0, rad(90)), wood, M.Wood); P(p, "WellCrank", V(0.2, 1.4, 0.2), wc * CF(3.4, 7.2, 0), iron, M.Metal)
   P(p, "WellRoof", V(7.6, 0.3, 3), wc * CF(0, 9.6, 1.1) * A(rad(32), 0, 0), slate, M.Slate); P(p, "WellRoof", V(7.6, 0.3, 3), wc * CF(0, 9.6, -1.1) * A(rad(-32), 0, 0), slate, M.Slate)
   P(p, "WellRope", V(0.1, 4.4, 0.1), wc * CF(0.6, 5.4, 0), C(200, 190, 160), M.Fabric); Pr.bucket(p, wc * CF(0.6, 2.9, 1.9), C(120, 90, 60)); Pr.bucket(p, wc * CF(4.2, 0, 1.4))
-  dirt(-1, 110, 5.5, Enum.Material.Mud); stones(p, { { -8.5, 108 }, { -4.6, 109.4 } })
-  local oak = plant("BigOak", 3, 96, 0.62, 1.2, p)
+  dirt(98, 139, 5.5, Enum.Material.Mud); stones(p, { { 95, 146 }, { 97, 143 } })
+  local oak = plant("BigOak", 100, 168, 0.62, 1.2, p)
   for k = 0, 7 do   -- the seat built round the trunk, worn
-    local c = gp(3, 96, k * 45) * CF(0, 0, 4.2)
+    local c = gp(100, 168, k * 45) * CF(0, 0, 4.2)
     P(p, "OakSeat", V(3.6, 0.35, 1.5), c * CF(0, 1.7, 0), woodDark, M.Wood); P(p, "OakSeatLeg", V(0.3, 1.6, 1.2), c * CF(0, 0.85, 0), woodDark, M.Wood)
   end
-  dirt(3, 96, 6); chalk(p, gp(-12, 121, 8)); ball(p, "Football", 1.3, gp(-6, 118, 0) * CF(0, 0.65, 0), C(170, 90, 50), M.Fabric)
-  P(p, "MountingBlock", V(3, 1.4, 2), gp(8, 121.5, 12) * CF(0, 0.7, 0), C(128, 124, 114), M.Cobblestone); P(p, "MountingStep", V(1.4, 0.7, 2), gp(8, 121.5, 12) * CF(-2.2, 0.35, 0), C(128, 124, 114), M.Cobblestone)
-  for _, q in { { -5, 104 }, { 6, 103 }, { -3, 114 }, { 9, 100 }, { 0, 89 } } do Pr.tuft(p, gp(q[1], q[2], q[1] * 31), 1.2) end
+  dirt(100, 168, 6); chalk(p, gp(-11.5, 124, 0)); ball(p, "Football", 1.3, gp(-12, 136, 0) * CF(0, 0.65, 0), C(170, 90, 50), M.Fabric)
+  P(p, "MountingBlock", V(3, 1.4, 2), gp(11.5, 43, 90) * CF(0, 0.7, 0), C(128, 124, 114), M.Cobblestone); P(p, "MountingStep", V(1.4, 0.7, 2), gp(11.5, 43, 90) * CF(-2.2, 0.35, 0), C(128, 124, 114), M.Cobblestone)
+  for _, q in { { 94, 134 }, { 104, 142 }, { 96, 173 }, { 106, 165 }, { 103, 146 } } do Pr.tuft(p, gp(q[1], q[2], q[1] * 31), 1.2) end
 end
 -- ===== 5 and 7 share a garden wall =====
 local h5, h7 = B("H5_Family"), B("H7_Boy")

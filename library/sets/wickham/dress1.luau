@@ -1,7 +1,7 @@
 -- Wickham dressing, part 1: the bridge, the market place, and the lower lane (1 ferryman, bakery, store, inn,
 -- 3 widow, 4 carpenter). Run: run_wick.py props+dress1. Every object answers "who uses this, and why is it here?".
 local D = reset("Dress1")
-local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { x, z } end
+local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { offRoad(x, z) } end
 local red, yel, pink, white, blue = C(196, 70, 80), C(230, 190, 90), C(214, 120, 160), C(236, 232, 222), C(120, 110, 190)
 
 -- ===== the market place =====
@@ -19,16 +19,9 @@ do
   label(ng, "WHEN YOUR LIGHT GOES OUT", 0.5, 0.42, 0.86, 0.16, C(30, 30, 34), F)
   label(ng, "STAY HOME. SAY GOODBYE.", 0.5, 0.64, 0.86, 0.14, C(30, 30, 34), F)
   label(ng, "Do not touch the lamps.", 0.5, 0.84, 0.7, 0.1, C(90, 84, 76), Enum.Font.Gotham)
-  -- two stalls shut for the night by the store, their trestles and empty crates stacked under
-  for k, q in { { -13, 8, 80 }, { -15, 15, 96 } } do
-    local m = plant("MarketStall", q[1], q[2], 1.15, 0.2, mk, q[3])
-    Pr.crate(mk, gp(q[1] - 2.6, q[2] + 2 - k, 10 * k), 1.8); if k == 1 then Pr.crate(mk, gp(q[1] - 2.2, q[2] + 0.2, 40), 1.5) end
-  end
-  Pr.signpost(mk, gp(-8.5, 39, 0), { { "LAMP LANE", 78 }, { "QUAY MILL", -100 }, { "CHAPEL", 60 } })
-  -- drain down the middle of the cobbles, a grate, weeds at the kerb stones of the bridge end
-  for k = 0, 5 do P(mk, "Drain", V(1.0, 0.2, 5.6), gp(0.5, -3 + k * 6.2, 0) * CF(0, 0.02, 0), C(84, 82, 84), M.Slate) end
-  P(mk, "Grate", V(1.6, 0.25, 1.2), gp(0.5, 36, 0), iron, M.DiamondPlate)
-  for _, q in { { 8, -7 }, { -8, -7.5 }, { 7.6, -5 }, { -20, 37 }, { 18, 39 } } do Pr.tuft(mk, gp(q[1], q[2], q[1] * 20), 1.1) end
+  -- v5: the fingerpost stands on the verge at the Chapel Row corner, never on the cobbles; no drain strip down the road
+  Pr.signpost(mk, gp(10.5, 145.5, 0), { { "LAMP STREET", 0 }, { "CHAPEL ROW", 90 }, { "QUAY MILL", 180 } })
+  for _, q in { { 8, -7 }, { -8, -7.5 }, { 7.6, -5 } } do Pr.tuft(mk, gp(q[1], q[2], q[1] * 20), 1.1) end
 end
 -- ===== 1: the ferryman =====
 do

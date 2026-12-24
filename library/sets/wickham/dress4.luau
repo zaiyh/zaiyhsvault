@@ -1,7 +1,7 @@
 -- Wickham dressing, part 4: the homes and trades added after zaiyh's "not enough buildings ... empty" (2026-12-24).
 -- Run: run_wick.py props+dress4. Same rule as parts 1-3: every object belongs to the people of that house.
 local D = reset("Dress4")
-local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { x, z } end
+local function lp(b, lx, lz) local x, z = toPlan((b.cf * CF(lx, 0, lz)).Position); return { offRoad(x, z) } end
 local function fa(b, f, lx, out, yaw) return g(b.face(f) * CF(lx, 0, -(out or 0.9)) * A(0, rad(yaw or 0), 0)) end
 local red, yel, pink, white, blue = C(196, 70, 80), C(230, 190, 90), C(214, 120, 160), C(236, 232, 222), C(120, 110, 190)
 local function boots(p, c, n) for k = 0, n - 1 do local q = c * CF(k * 0.9, 0, 0); P(p, "BootFoot", V(0.5, 0.4, 1.0), q * CF(0, 0.2, -0.2), C(60 + (k % 3) * 20, 40, 28), M.Fabric); P(p, "BootLeg", V(0.5, 1.0, 0.5), q * CF(0, 0.7, 0.1), C(60 + (k % 3) * 20, 40, 28), M.Fabric) end end
@@ -67,7 +67,7 @@ do  -- the woodcutter, the toll house, the miller's cottage
   local b, p = B("Woodcutter"), G("PWood", D)
   Pr.firewood(p, fa(b, "F", 3, 3.4, 180), 5, 9); Pr.firewood(p, fa(b, "R", 0, 1.0), 4, 6); Pr.sawhorse(p, fa(b, "F", -3, 5, 30)); cyl(p, "LogOnHorse", 1.1, 5, fa(b, "F", -3, 5, 30) * CF(0, 3.2, 0) * A(0, 0, rad(90)), C(110, 80, 52), M.Wood)
   for k = 0, 4 do cyl(p, "Trunk", 1.5, 11, fa(b, "L", -1 + (k % 3) * 1.6, 4 + math.floor(k / 3) * 0.8, 90) * CF(0, 0.8 + math.floor(k / 3) * 1.3, 0) * A(0, 0, rad(90)), C(96, 70, 46), M.Wood) end
-  Pr.cart(p, fa(b, "F", 7, 9, 150)); dirtAt(fa(b, "F", 0, 5), 6); skirt(b, 3, 1.2, p)
+  Pr.cart(p, fa(b, "L", 0, 5, 90)); dirtAt(fa(b, "F", 0, 4), 3); skirt(b, 3, 1.2, p)
   local t, q = B("TollHouse"), G("PToll", D)
   local gpst = fa(t, "F", 0, 6.2); P(q, "TollPost", V(0.8, 5, 0.8), gpst * CF(0, 2.5, 0), white, M.Wood); P(q, "TollBar", V(0.4, 0.4, 13), gpst * CF(0, 4.6, 0) * A(rad(64), 0, 0) * CF(0, 0, -6), white, M.Wood)   -- the bar, raised for the night
   for k = 0, 2 do P(q, "BarStripe", V(0.42, 0.42, 1.6), gpst * CF(0, 4.6, 0) * A(rad(64), 0, 0) * CF(0, 0, -3 - k * 3.6), red, M.Wood) end

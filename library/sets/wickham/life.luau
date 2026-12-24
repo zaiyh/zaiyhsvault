@@ -78,7 +78,7 @@ local h5, h7, h3, hh, st = B("H5_Family"), B("H7_Boy"), B("H3_Widow"), B("Alley_
 local function onWall(b, lx, lz, yaw, h) return bl(b, lx, lz, yaw) * CF(0, h, 0) end
 cat(onWall(h7, 11, -9, 90, 3.6), C(20, 19, 24), true)                                  -- the black cat on the wall between 5 and 7, watching the lamp
 cat(g(h3.face("F") * CF(1.6, 0, -2.2) * A(0, rad(160), 0)) * CF(0, 0.5, 0), C(214, 150, 70), false)   -- the widow's ginger cat on her porch
-cat(gp(-12, 16, 200), C(150, 150, 150), true)                                          -- a grey one under the market stall
+cat(gp(-11.5, 26, 200), C(150, 150, 150), true)                                          -- a grey one under the market stall
 for k, q in { { -2, 3.6, 40 }, { 0.6, 5.4, 190 }, { 2.4, 4.2, 300 }, { -3, 6.6, 120 }, { 1.4, 7.4, 250 } } do hen(g(hh.face("F") * CF(q[1], 0, -q[2]) * A(0, rad(q[3]), 0)), ({ C(170, 110, 60), C(236, 228, 208), C(60, 50, 46) })[k % 3 + 1]) end
 local fh = B("Farmhouse"); for k, q in { { 6, 5, 80 }, { 8, 7, 200 }, { 4, 8, 320 } } do hen(g(fh.face("F") * CF(q[1], 0, -q[2]) * A(0, rad(q[3]), 0)), ({ C(170, 110, 60), C(236, 228, 208), C(60, 50, 46) })[k]) end
 duck(22, -22, 100, C(120, 96, 70)); duck(26, -21.4, 110, C(236, 232, 222)); duck(30, -22.6, 95, C(120, 96, 70)); duck(-52, -32, 250, C(236, 232, 222)); duck(-70, -30.6, 240, C(120, 96, 70))
@@ -90,18 +90,13 @@ for _, n in { "Lamp_6", "Lamp_Bakery" } do local lm = lamps:FindFirstChild(n); l
 local ch = B("Chapel"); for k = 0, 2 do crow(ch.cf * CF(0, ch.h + 9.4, -6 + k * 2.2) * A(0, rad(80 + k * 30), 0)) end
 -- ----- fireflies over the stream, the green and the meadow: small, few, in drifts -----
 local Ff = G("Fireflies", L); local R2 = Random.new(77)
-for _, q in { { 30, -30, 14, 9 }, { -60, -26, 14, 8 }, { 3, 100, 8, 5 }, { 60, -100, 20, 7 }, { 120, 60, 18, 6 }, { -20, 196, 10, 4 } } do
+for _, q in { { 30, -30, 14, 9 }, { -60, -26, 14, 8 }, { 100, 152, 8, 5 }, { 60, -100, 20, 7 }, { 120, 60, 18, 6 }, { -44, 196, 10, 4 } } do
   for i = 1, q[4] do
     local x, z = q[1] + R2:NextNumber(-q[3], q[3]), q[2] + R2:NextNumber(-q[3], q[3])
     local f = ball(Ff, "Firefly", 0.22, CF(W(x, z, gy(x, z) + R2:NextNumber(2, 7))), C(210, 255, 140), M.Neon); f.CastShadow = false; f.CanCollide = false; f:SetAttribute("Drift", i)
   end
 end
--- ----- the market at night: stall lanterns left burning, the inn's door open and loud with light -----
-for _, q in { { -13, 8 }, { -15, 15 } } do
-  local c = gp(q[1], q[2], 0) * CF(1.6, 6.2, 0)
-  local body = P(L, "StallLantern", V(0.7, 0.9, 0.7), c, C(255, 204, 132), M.Neon); body.Transparency = 0.25; body.CastShadow = false; body:SetAttribute("Sway", 2)
-  P(L, "StallLanternHook", V(0.08, 0.9, 0.08), c * CF(0, 0.9, 0), iron, M.Metal); light(body, C(255, 186, 110), 1.0, 16).Name = "Light"
-end
+-- ----- the inn's door open and loud with light -----
 local inn = B("Inn"); local spill = P(L, "InnDoorSpill", V(3.2, 6.8, 0.1), inn.face("F") * CF(-6.4, 3.9, -0.26), C(255, 196, 120), M.Neon); spill.CastShadow = false
 light(spill, C(255, 190, 120), 1.3, 22, true).Name = "Light"
 for k = 0, 2 do local sh = P(L, "InnFigure", V(1.2, 3.6 + (k % 2) * 0.5, 0.04), inn.face("F") * CF(-7.2 + k * 0.9, 2.3, -0.34), C(46, 30, 22), M.SmoothPlastic); sh.CastShadow = false

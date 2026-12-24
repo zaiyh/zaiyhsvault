@@ -3,8 +3,15 @@
 local T = workspace.Terrain
 local kit = game.ServerStorage.SetKit
 local function toPlan(p) return -(p.X - O.X), p.Z end
-local function g(cf) local x, z = toPlan(cf.Position); return cf.Rotation + W(x, z, gy(x, z)) end        -- drop a frame to the ground
-local function gp(x, z, yaw) return CF(W(x, z, gy(x, z))) * A(0, rad(yaw or 0), 0) end
+-- v5 (zaiyh: "a random post in the middle of the road"): NOTHING dressed stands on the cobbles. Any ground point that
+-- falls on Lamp Street (x within 8.4 of 0) or Chapel Row (z within 6.1 of 152.5) is pushed to the nearest verge.
+local function offRoad(x, z)
+  if z > -14 and z < 226 and math.abs(x) < 8.4 then x = (x < 0) and -8.4 or 8.4 end
+  if x > 8 and x < 104 and z > 146.4 and z < 158.6 then z = (z < 152.5) and 146.4 or 158.6 end
+  return x, z
+end
+local function g(cf) local x, z = offRoad(toPlan(cf.Position)); return cf.Rotation + W(x, z, gy(x, z)) end        -- drop a frame to the ground
+local function gp(x, z, yaw) x, z = offRoad(x, z); return CF(W(x, z, gy(x, z))) * A(0, rad(yaw or 0), 0) end
 local function bl(b, lx, lz, yaw) return g(b.cf * CF(lx, 0, lz) * A(0, rad(yaw or 0), 0)) end              -- building-local point, on the ground
 local function dirt(x, z, r, mat)   -- repaint the ground only. One big ball raised a mound and a flat cylinder built a plateau on slopes
   for dx = -r, r, 2 do for dz = -r, r, 2 do   -- (2026-12-24), so: many small balls, each with its top AT the ground where it stands

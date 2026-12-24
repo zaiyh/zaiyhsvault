@@ -14,6 +14,5 @@ def sheet(out, cells, cols):
         d.rectangle([0, 0, tw + 16, 30], fill=(0, 0, 0)); d.text((8, 4), lab, fill=(255, 255, 255), font=f)
         sh.paste(c, ((i % cols) * w, (i // cols) * h))
     sh.save("out/streetlight/send/" + out, quality=88); print(out, sh.size)
-sheet("Wickham 4 - from above.jpg", [("A1_overview_night", "Night"), ("A2_overview_day", "Daytime check")], 2)
-sheet("Wickham 5 - streets.jpg", [("B1_lane_up", "Up the lane"), ("B2_lane_down", "Down the lane"), ("N1_weavers", "Weavers' Row"), ("N2_chapelrow", "Chapel Row")], 4)
-sheet("Wickham 6 - life.jpg", [("C_house7", "The boy's house, no. 7"), ("G1_market", "Market, bakery shut"), ("W1_washer", "The washerwoman's"), ("N3_upper", "Top of the lane")], 4)
+sheet("Wickham 8 - rows from above.jpg", [("R1_top", "From straight above"), ("R2_up", "Up the street, daytime check"), ("R3_up_night", "Up the street, night")], 3)
+sheet("Wickham 9 - rows street views.jpg", [("R4_street", "Bottom of Lamp Street"), ("R5_mid", "Halfway up"), ("R6_h7", "The boy's house, no. 7"), ("R7_row", "Chapel Row"), ("R8_down", "Looking back down")], 5)

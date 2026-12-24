@@ -241,7 +241,7 @@ do
   b.door("F", 5.2, 3.2, 6.8, C(70, 50, 34))
   wins(b, "F", { { 1.4, 5.4, 2 } }, 2.6, 3.4)
   b.chim(-4, 2, 9, 1, stA)
-  wing("H10_Stable", b, 14, -8, 90, { w = 14, d = 9, h = 8.5, col = C(104, 80, 58), mat = M.WoodPlanks, roof = { rise = 4, col = slateB } })
+  wing("H10_Stable", b, 16.2, -2, 0, { w = 14, d = 9, h = 8.5, col = C(104, 80, 58), mat = M.WoodPlanks, roof = { rise = 4, col = slateB } })
   lampFor(10, b, 9.5, 10)
 end
 -- ---------- the lamplighter's works: the tallest building in town, on the hilltop. Hollow: the wall of switches is inside ----------
