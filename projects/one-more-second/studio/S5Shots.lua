@@ -858,11 +858,11 @@ local function eliAt(T)   -- the doormat: in behind her, slows, wipes his feet; 
   local stepIn = ease(seg(T, CUTS[4] + 1.35, CUTS[4] + 1.62)) * 0.5
   local p = V(0.1, 0, -5.2):Lerp(MAT, a) + V(0, 0, stepIn)
   local f = N
-  local go = math.max(0, T - (CUTS[7] + 0.36)) * 5
+  local gx = math.max(0, T - (CUTS[7] + 0.36)); local go = 4.4 * (gx - 0.2 * (1 - math.exp(-gx / 0.2)))   -- eased start: full speed on frame one was a pop
   if go > 0 then local q, d = path(EP, go); p = q; f = dirLerp(N, d, ease(seg(T, CUTS[7] + 0.3, CUTS[7] + 0.6))) end
   put(e, O.X + p.X, 3, p.Z, O.X + p.X + f.X * 20, p.Z + f.Z * 20)
   if a < 1 then gait(e, "jog", T, { k = 1 - 0.6 * a })
-  elseif go > 0 then gait(e, "walk", T - CUTS[7], { k = 0.9, rate = 1.0 })
+  elseif T >= CUTS[7] then gait(e, "walk", T - CUTS[7], { k = 0.9 * ease(seg(T, CUTS[7] + 0.3, CUTS[7] + 0.75)), rate = 1.0 })   -- one driver for the whole shot
   else clip(e, "breathing_idle", T) end
   return e, a, go
 end
@@ -936,15 +936,15 @@ end)
 shot(3, "s36 thatboy", function(t, u, d, T)
   entry(T)
   local mo, _, mp = momAt(T); local m, _, p = miaAt(T)
-  local turn = ease(t / 0.14)
-  local yank = bump(t, 0.5, 0.1); local look = ease((t - 0.9) / 0.2)
-  local stepb = 0.9 * turn + 0.35 * ease((t - 0.42) / 0.12)                 -- half a step off Mom, then the yank takes her back toward him
+  local turn = ease(t / 0.36)   -- 0.14 s was a pop: a quarter turn in 4 frames
+  local yank = bump(t, 0.66, 0.1); local look = ease((t - 0.98) / 0.2)
+  local stepb = 0.9 * ease(t / 0.14) + 0.35 * ease((t - 0.58) / 0.12)                 -- half a step off Mom, then the yank takes her back toward him
   local f = dirLerp((MOM1 - HUG).Unit, V(-1, 0, 0), turn)                    -- side-on, facing west: her right arm is the one toward the door
   local q = p + (MAT - p).Unit * stepb
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + f.X * 20, q.Z + f.Z * 20); clip(m, "breathing_idle", T)
-  local grab = ease((t - 0.37) / 0.1) * (1 - ease((t - 0.82) / 0.12))
-  local jab = 8 * bump(t, 0.17, 0.05)
-  pose(m, { RA = { 6 + jab, lerp(86 + jab, 30, grab) }, LA = { 8 + 58 * grab, 4 - 40 * grab }, HT = lerp(72, -18, look),   -- her hand goes to her own strap at the chest (up at the loop it covered her face) HU = 6 + 6 * bump(t, 0.75, 0.1),
+  local grab = ease((t - 0.52) / 0.1) * (1 - ease((t - 0.9) / 0.12))
+  local jab = 8 * bump(t, 0.42, 0.07)
+  pose(m, { RA = { 6 + jab, lerp(86 + jab, 30, grab) }, LA = { 8 + 58 * grab, 4 - 40 * grab }, HT = lerp(72, -18, look), HU = 6 + 6 * bump(t, 0.85, 0.1),   -- her hand goes to her own strap at the chest (up at the loop it covered her face) HU = 6 + 6 * bump(t, 0.75, 0.1),
     BF = 10 * yank, DY = 0.12 * bump(t, 0.75, 0.12) })
   face(m, "Mia", said(T, 44.82, 45.95) and "talk" or "")
   bag(m, 0.35 * yank)
@@ -1015,7 +1015,7 @@ shot(6, "s39 name", function(t, u, d, T)
   face(e, "Eli", t < 0.38 and "glad" or (t < 1.3 and "flat" or "hurt"))
   solve(e); solve(mo)
   local l = e.Head.Position + V(0, 0.02, 0)
-  local p0 = ots(mo.Head.Position, l, 1.1, 1.5, 0.3); local p1 = p0 + (l - p0) * 0.04
+  local p0 = ots(mo.Head.Position, l, 1.1, 1.5, 0.3); local p1 = p0 + (l - p0) * 0.06
   return shotCam(p0, p1, l, l, u, T, 0.35), 34
 end)
 

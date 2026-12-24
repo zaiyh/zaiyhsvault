@@ -149,7 +149,7 @@ shot(6, "s58 boy", function(t, u, d, T)
   solve(m)
   local l0 = RW(0.3, m.Head.Position.Y - 0.25, 2.6)
   local p0 = l0 + rd(0.45, 1) * 5.0 + V(0, -0.35, 0)
-  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25 + 0.6 * bump(t, 1.4, 0.06))
+  local cf = shotCam(p0, p0 + (l0 - p0) * 0.04, l0, l0 + (m.Head.Position - RW(0.3, m.Head.Position.Y, 2.6)) * 0.45, u, T, 0.25)
   return cf, 36
 end)
 
@@ -165,7 +165,7 @@ shot(7, "s59 wrist", function(t, u, d, T)
   local jolt = held and math.exp(-(t - CATCH) * 14) * math.sin((t - CATCH) * 60) or 0
   local RAu = lerp(lerp(8, 128, cock), 92, slam); local RAo = lerp(lerp(4, 16, cock), -34, slam)
   local e = boy(T, { p = BACKED, f = V(-1, 0, -0.45), LA = { lerp(70, 128, twist), lerp(-16, 8, twist) }, RA = { RAu + 3 * jolt, RAo }, BT = -16 * twist + 10 * slam,
-    HU = held and lerp(-18, 22, ease(seg(t, 1.6, 1.68))) or lerp(8, -18, ease(seg(t, 0, 0.14))), lean = 4 * cock, flip = 1 - twist, a = 1 })
+    HU = held and lerp(-18, 22, ease(seg(t, 1.55, 1.8))) or lerp(8, -18, ease(seg(t, 0, 0.14))), lean = 4 * cock, flip = 1 - twist, a = 1 })
   face(e, "Eli", (held and t > 1.6 and "alarm") or (t > 0.3 and "strain") or "alarm")
   -- the man comes the last steps and his left hand is there on the catch
   local come = ease(seg(t, 0.0, 1.05))

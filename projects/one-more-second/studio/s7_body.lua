@@ -122,7 +122,7 @@ end
 -- then a face: his; the picture pulls back to the whole boy mid-lunge; he brings it closer, its light on his cheek
 shot(3, "s48 screen", function(t, u, d, T)
   local close = ease(seg(t, 0.65, 0.9))
-  local e = holder(T, { lift = 0.3 + 0.25 * close, flip = ease(seg(t, 0, 0.12)), HU = -20 + 8 * close, lean = 4 * close, pic = t < 0.3 and "Screen_face" or "Screen_lunge", static = (t > 0.28 and t < 0.32), a = 0.8 + 0.2 * math.sin(T * 23) * ease(seg(t, 0.9, 1.0)) })
+  local e = holder(T, { lift = 0.3 + 0.25 * close, flip = 1, HU = -20 + 8 * close, lean = 4 * close, pic = t < 0.3 and "Screen_face" or "Screen_lunge", static = (t > 0.28 and t < 0.32), a = 0.8 + 0.2 * math.sin(T * 23) * ease(seg(t, 0.9, 1.0)) })
   face(e, "Eli", "dread")
   room(T)
   solve(e)

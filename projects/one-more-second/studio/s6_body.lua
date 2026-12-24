@@ -54,8 +54,9 @@ shot(2, "s42 fiveseven", function(t, u, d, T)
   pose(e, { LA = { lerp(30, 104, land), lerp(6, 24, land) }, RA = { 8, 4 }, HU = 14 - 4 * back, HT = lerp(8 + 14 * math.sin(t * 9) * (1 - back), -80, back) }, moving)
   face(e, "Eli", "hurt")
   hallLife(T, { Photo_FIVE = math.sin(T * 40) * bump(t, 0.2, 0.1), Photo_SEVEN = math.sin(T * 40) * bump(t, 1.1, 0.1) })
-  local l = W(px + 0.1, 4.6, 10.5)
-  local p0 = W(px - 4.6, 4.5, 7.1)
+  local pc = lerp(FIVE, SEVEN, ease((t - 0.1) / 1.25))   -- the lens takes the whole shot to cross; he gets there first
+  local l = W(pc + 0.1, 4.6, 10.5)
+  local p0 = W(pc - 4.6, 4.5, 7.1)
   return shotCam(p0, p0 + (l - p0) * 0.04, l, l, u, T, 0.6), 44
 end)
 

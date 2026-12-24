@@ -101,7 +101,7 @@ shot(3, "s36 thatboy", function(t, u, d, T)
   local mo, _, mp = momAt(T); local m, _, p = miaAt(T)
   local turn = ease(t / 0.36)   -- 0.14 s was a pop: a quarter turn in 4 frames
   local yank = bump(t, 0.66, 0.1); local look = ease((t - 0.98) / 0.2)
-  local stepb = 0.9 * turn + 0.35 * ease((t - 0.58) / 0.12)                 -- half a step off Mom, then the yank takes her back toward him
+  local stepb = 0.9 * ease(t / 0.14) + 0.35 * ease((t - 0.58) / 0.12)                 -- half a step off Mom, then the yank takes her back toward him
   local f = dirLerp((MOM1 - HUG).Unit, V(-1, 0, 0), turn)                    -- side-on, facing west: her right arm is the one toward the door
   local q = p + (MAT - p).Unit * stepb
   put(m, O.X + q.X, 3, q.Z, O.X + q.X + f.X * 20, q.Z + f.Z * 20); clip(m, "breathing_idle", T)
@@ -178,7 +178,7 @@ shot(6, "s39 name", function(t, u, d, T)
   face(e, "Eli", t < 0.38 and "glad" or (t < 1.3 and "flat" or "hurt"))
   solve(e); solve(mo)
   local l = e.Head.Position + V(0, 0.02, 0)
-  local p0 = ots(mo.Head.Position, l, 1.1, 1.5, 0.3); local p1 = p0 + (l - p0) * 0.12
+  local p0 = ots(mo.Head.Position, l, 1.1, 1.5, 0.3); local p1 = p0 + (l - p0) * 0.06
   return shotCam(p0, p1, l, l, u, T, 0.35), 34
 end)
 
