@@ -214,3 +214,5 @@
 2026-12-24 07:46:38 look_check FAIL out\one-more-second\s4_g | blown 0.00%
 2026-12-24 07:47:34 look_check FAIL out\one-more-second\framing\frames | blown 0.00%
 2026-12-24 07:48:40 shot_mix FAIL projects\one-more-second\shots.md | W0 F31 M61 C3 I5, 25 closer
+2026-12-24 09:41:32 video_check FAIL out/one-more-second/final_frames --cuts out/one-more-second/final_cuts.txt | 
+2026-12-24 09:46:40 look_check FAIL out/one-more-second/final_frames | blown 0.00%

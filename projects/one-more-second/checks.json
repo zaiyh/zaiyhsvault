@@ -15,9 +15,9 @@
  },
  "video_check": {
   "result": "FAIL",
-  "unix": 1798116340.8201149,
-  "at": "2026-12-24 07:45:40",
-  "target": "out\\one-more-second\\s4_g --cuts out\\one-more-second\\s4_cuts.txt",
+  "unix": 1798123292.1767461,
+  "at": "2026-12-24 09:41:32",
+  "target": "out/one-more-second/final_frames --cuts out/one-more-second/final_cuts.txt",
   "summary": ""
  },
  "shot_mix": {
@@ -29,9 +29,9 @@
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1798116454.6305768,
-  "at": "2026-12-24 07:47:34",
-  "target": "out\\one-more-second\\framing\\frames",
+  "unix": 1798123600.5237365,
+  "at": "2026-12-24 09:46:40",
+  "target": "out/one-more-second/final_frames",
   "summary": "blown 0.00%"
  },
  "tune_check": {

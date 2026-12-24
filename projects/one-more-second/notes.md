@@ -278,3 +278,12 @@ Build waits for the new computer. Estimate ~7.5 h of build (rulebook 4.75 h + ga
   s19 s23 s26 s27 s29 s30 s31 s34 s35 s38 s41 s45 s46 s52 s53 s55 s57. Every paper wide came out full or waist. To
   fix before the storyboard: pull those lenses back to the paper size (lens distance and the per-shot fov each shot
   returns), then overlap_check and fresh stills.
+
+## Final (2026-12-24)
+- zaiyh: "it's good enough to pass for now... this video needs to get out", then "This is the final. This video's done." Shipped as it is: the graded passes of scenes 1-8 joined (2,463 frames), no re-recording, shot mix and jumps left unfixed by his choice. Gates look_gate, storyboard_sent, reviewer_run, v2_yes, v3_yes were not filled.
+- Ending: picture held 1.1 s past the last frame so "He caught my wrist." finishes; 0.3 s fade at 82.45 s (he found 1.2 s too slow); 83.2 s long.
+- Sound: stand-in narration with the chopped end of "sweetheart?" given a 90 ms tail (`narration_standin_declicked.wav`); song 1 `music_upbeat_beginning.m4a` to 51 s at 0.14; song 2 `music_sad_ending.m4a` (Snowfall, from 13.2 s of the track) from 50.7 s, swap after "What's your name, sweetheart?" (his choice); rewind take A (`studio/rewind_sfx.py`, his pick of A/B/C) at 12.1, 19.28 (1.4x speed) and 35.9 s at 0.5. Both songs are committed to the public repo at his instruction.
+- Two finals in renders/: "with music, full quality" (mono, song 2 at 0.12: near silent on a phone) and "FINAL, sad song audible on phones" (stereo, song 2 lowshelf -10 dB at 250 Hz, 0.48). Neither was heard by Claude.
+- Not in the final: captions, the plan's other sound effects. zaiyh saw background glitches and clunky animation; not located.
+- Thumbnail stills he asked for: renders "thumbnail face s54.jpg", "thumbnail face s58.jpg". Title options given; none chosen yet. The Man is not named in any.
+- Comparison with Old Souls: lab/reports/one-more-second-vs-old-souls.md; lessons at the top of lab/lessons.md.

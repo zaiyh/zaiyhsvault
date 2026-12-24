@@ -86,3 +86,7 @@ within 5% of Old Souls (ours/his 0.95-1.05), his number taken over all his shots
   recording of it (raw passes too); a shot closer than its paper size is re-staged, never recorded. Make faces read
   inside the paper size (subject light, pose, lens height), never by moving the lens in. The scene run script must
   refuse to record on a size fail. (lessons 2026-12-24)
+
+- CUT RATE (lessons 2026-12-24, One More Second final vs Old Souls): at least 0.9 shots per second of voice before the plan goes to zaiyh (`scripts/plan_count.py`).
+- CAMERA STRENGTH (lessons 2026-12-24, One More Second final vs Old Souls): median push or pull at least 12 % per shot; every action beat (hit, catch, rewind, reveal) gets a fast move of 25 % or more with roll. Measured after recording with `scripts/roblox/cam_study.py <video> <out.json>` against `out/ref/os_cam.json`.
+- EVERY SHOT IS BUILT FROM ITS PLAN ROW (lessons 2026-12-24, One More Second final vs Old Souls): size, lens, move, reference clip. Placing a camera by hand on a test still is a change to the approved plan and goes to zaiyh. An insert on paper stays an insert; no back of a head over 0.85 of frame height.

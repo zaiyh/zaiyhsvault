@@ -70,3 +70,5 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
   Studio -> library/. Concept image first; show zaiyh before spending credits on a hero model.
 - Seats: chairs, stools and benches spaced so seated R6 kids don't touch (>= 4.5 studs centre to centre in a row);
   measure with the actors sitting, and space the furniture out where they would be squished (zaiyh 2026-12-19).
+
+- LOOK_CHECK PER SET (lessons 2026-12-24, One More Second final vs Old Souls): read look_check on each set's stills, never only on the whole video (the average hid a hall at 33 % black and a storage room at 41 %). A set that still fails after ONE round of fixes goes to zaiyh the same hour with two stills beside Old Souls and the failing numbers.
