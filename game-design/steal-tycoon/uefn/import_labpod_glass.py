@@ -1,11 +1,12 @@
-# 2026-12-22: now imports blender/out/labpod_stairs (lab_pod.py --glass with the stairs outside).
+# 2026-12-24: now imports blender/out/labpod_slim = labpod_stairs without the faces nobody can see (blender/drop_hidden.py). Undo: labpod_stairs below, run again.
+# 2026-12-22: blender/out/labpod_stairs (lab_pod.py --glass with the stairs outside).
 # Glass lab (zaiyh 2026-12-21: "almost all windows with pillars so people can see in"). Imports blender/out/labpod_glass
 # (lab_pod.py --glass) as StealTycoon/Map/SM_LabPodGlass with SM_LabPod's import settings and materials (matched by slot
 # name), then swaps every MLM_L#_Pod to it, carrying each lab's per-slot overrides (accent/glow colours, clear glass)
 # by slot name. SM_LabPod (the old lab) was deleted 2026-12-22; its settings now come from SM_LabPodGlass itself.
 X = unreal; sml = X.get_editor_subsystem(X.StaticMeshEditorSubsystem); at = X.AssetToolsHelpers.get_asset_tools(); EAL = X.EditorAssetLibrary
 D = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon/Map'
-FBX = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/blender/out/labpod_stairs/SM_LabPod.fbx'
+FBX = 'C:/Users/isaia/Downloads/roblox short soundtrack/blocky-3d-story-video/zaiyhsvault/game-design/steal-tycoon/blender/out/labpod_slim/SM_LabPod.fbx'
 MODE = 'glass'
 was = old = X.load_asset(f'{D}/SM_LabPodGlass'); P('slots before', [str(s.material_slot_name) for s in was.static_materials] if was else None)
 slot = lambda s: str(s.material_slot_name).split('_')[0]
@@ -30,6 +31,8 @@ if MODE == 'glass':
     ns = sml.get_nanite_settings(new); ns.set_editor_property('fallback_target', X.NaniteFallbackTarget.PERCENT_TRIANGLES)
     ns.set_editor_property('fallback_percent_triangles', 1.0); ns.set_editor_property('keep_percent_triangles', 1.0)
     sml.set_nanite_settings(new, ns, apply_changes=True)
+    step = lambda p, z: (lambda q: (setattr(q, 'percent_triangles', p), setattr(q, 'screen_size', z), q)[2])(X.EditorScriptingMeshReductionSettings())
+    o = X.EditorScriptingMeshReductionOptions(); o.auto_compute_lod_screen_size = False; o.reduction_settings = [step(1.0, 1.0), step(.5, .2)]; sml.set_lods(new, o)   # as in full_detail.py
     EAL.save_asset(f'{D}/SM_LabPodGlass', only_if_is_dirty=False)
     to = new
 else:
