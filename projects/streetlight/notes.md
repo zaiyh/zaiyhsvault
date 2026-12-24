@@ -7,6 +7,10 @@
 - Length, music and other musts were asked once and not answered. Assumed until he says otherwise: about 1:15-1:30,
   two-song structure with the swap on the turning line, Old Souls as the only reference.
 - Script draft 1 sent 2026-12-24 (293 words = 1:26 at 205 wpm). Waiting for `script_yes`.
+- 2026-12-24 zaiyh on draft 1: "Pls follow the master prompt but I don't want a long video". Draft 2 cut to
+  224 words = 1:06 (the ~1 min column, about 4 h). Cut: the baker (rule shown on a stranger), "Moved where?",
+  the teacher and best friend switches, "The lights don't warn you. They pick.", "I light the lamps now."
+  Waiting for `script_yes` on draft 2.
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
   zaiyh's "was the boy right to move it". Needs his yes.
 
