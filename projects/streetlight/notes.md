@@ -11,6 +11,8 @@
   224 words = 1:06 (the ~1 min column, about 4 h). Cut: the baker (rule shown on a stranger), "Moved where?",
   the teacher and best friend switches, "The lights don't warn you. They pick.", "I light the lamps now."
   Waiting for `script_yes` on draft 2.
+- MUSIC (zaiyh 2026-12-24): "For the soundtrack use the same soundtrack from the last video made". That is the
+  One More Second music: its two songs, swap on the turning line. Swap point proposed: "I pulled it."
 - Open question proposed for the comments: who turned the boy's switch off (did Mr. Pike set it up?). It carries
   zaiyh's "was the boy right to move it". Needs his yes.
 
