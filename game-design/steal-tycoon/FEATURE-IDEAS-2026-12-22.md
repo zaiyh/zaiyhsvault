@@ -15,7 +15,7 @@ bought Luck is fine there. Waiting for zaiyh's yes to remove the item. The free 
 1. Saturday event with a countdown board: a guaranteed ??? at a set time. STB's biggest crowds come from its Saturday events.
 2. DONE 2026-12-23, not played: Mystery Jar (their Lucky Block): rides the star belt, breaks open into a random monster. Bought with game cash only.
 3. DONE 2026-12-23, not played: friends switch, +10% money per party friend, and the Spiral Man boss event. zaiyh said no to a new-player guide.
-4. Collection rewards: finish a rarity or a variant tab, get a permanent income boost.
+4. DONE 2026-12-24, not played: collection rewards. Finishing a rarity on the Normal page of the Monster Book pays +5% to +25% money forever (pages already paid +10%).
 5. Codes that give luck or skip a machine's wait. The code pad works but has one code (1000).
 6. DONE 2026-12-23, not played: DEEP FREEZE, the winter event (snow on the whole map, snowfall, frozen belt, own sky) with its limited monster Yetling, a Legendary yeti cub that only comes during the event.
 7. More than one trait on a monster (STB stacks them).

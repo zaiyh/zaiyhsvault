@@ -53,7 +53,7 @@ lab_save := class<final><persistable>:
     Best:int = -1          # highest rarity ever bought (x2 milestone rewards)
     Boost:float = 0.0      # seconds of x2 money left
     Levels:[]int = array{}  # level per shelf, same order as Jars
-    Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned
+    Found:[]int = array{}   # collection book: Species * 100 + Mutation for every monster ever owned, plus every finished goal (PageGoal, RarityGoal)
     SavedAt:float = 0.0     # Unix time of the last save (offline earnings)
     # V-Bucks credits bought but not used yet (the entitlement is consumed on purchase, so these must persist).
     PaidLevels:int = 0
@@ -502,7 +502,7 @@ monster_lab_game := class(creative_device):
     var BookList:[player]int = map{}
     var LookScreens:[player]WBP_LabLooks = map{}   # which 6 variant tabs show on the left
     var BookFound:[player][]int = map{}          # collection codes, Species * 100 + Mutation
-    var PagesDone:[player]int = map{}        # completed book pages: +10% money each
+    var BookPct:[player]int = map{}          # % extra money from finished book goals (pages and rarities)
     var JoinedAt:[player]float = map{}       # session clock for the stats page
     var LoginDays:[player]int = map{}
     # Daily quests (2026-12-21): buy N belt monsters, steal N, collect your pad N times. Reset each UTC day.
@@ -964,7 +964,7 @@ monster_lab_game := class(creative_device):
             if (set PaidLevels[P] = Save.PaidLevels, set FuseUses[P] = Save.FuseUses) {}
             if (Sign := LockSigns[Free]) then Sign.SetText(LabSignMsg(P, "OPEN"))
             if (set BookFound[P] = Save.Found) {}
-            CountPages(P)
+            LoadGoals(P)
             for (S -> Whole : Save.Jars, Whole >= 0, Ti := Quotient[Whole, 1000000000], Full := Mod[Whole, 1000000000], Tr := Quotient[Full, 10000000], Code := Mod[Full, 10000000], Sp := Quotient[Code, 10000] - 1, Rest := Mod[Code, 10000], Rar := Quotient[Rest, 100], Mut := Mod[Rest, 100], Home := ShelfHome[Free * ShelvesPerLab + S]):
                 PlaceJar(Free, S, jar_roll{Rarity := Rar, Mutation := Mut, Species := Sp, Trait := Tr, Title := Ti}, Home.Translation, -1)
                 if (Lv := Save.Levels[S], FreeLab := Labs[Free], Slot := FreeLab.Slots[S]) then set Slot.Level = Lv
@@ -1684,7 +1684,7 @@ monster_lab_game := class(creative_device):
         Bst := if (B := BestRarity[P], Rr := Rarities[B]) then Rr.Name else "none yet"
         C := if (X := Cash[P]) then X else 0.0
         Rate := if (L := LabOf[P], Lab := Labs[L]) then LabRate(Lab) else 0.0
-        Got := if (F := BookFound[P]) then F.Length else 0
+        Got := if (F := BookFound[P]) then (for (Cd : F, Cd < PageGoal) do Cd).Length else 0
         All := MonsterNames.Length * TitleLook() + LookSpecies(TitleLook()).Length * (Titles.Length - 1)
         set W.StatsText = MakeMsg("Playtime {Mins} min   Rebirths {R}   Luck {Lk}\nCash ${Short(C)}   Money/s ${Short(Rate)}   Steals {St}\nBook {Got}/{All}   Best: {Bst}\n{QuestLine(P)}")
 
@@ -1920,10 +1920,10 @@ monster_lab_game := class(creative_device):
         else if (T := Traits[Look - Mutations.Length + 1]) then T.Name
         else if (T := Titles[Look - TitleLook() + 1]) then T.Name
         else "?"
-    # The monsters on a page (indexes into MonsterNames).
+    # The monsters on a page (indexes into MonsterNames), Commons first (like STB); a limited monster sits with its rarity.
     LookSpecies(Look:int)<transacts>:[]int =
-        if (Look < TitleLook()) then (for (Sp := 0..MonsterNames.Length - 1) do Sp)
-        else (for (Rar -> R : Rarities, Rar >= TitleFrom, Sp : R.Pool) do Sp)
+        From := if (Look < TitleLook()) then 0 else TitleFrom
+        for (Rar -> R : Rarities, Rar >= From, Sp : (if (Rar = GuestRarity) then R.Pool + EventOnly else R.Pool)) do Sp
     # The page on tab Slot of a list page: 6 tabs each, the titles have the last list page to themselves. -1 = no tab there.
     BookLists()<transacts>:int = (Quotient[TitleLook() + 5, 6] or 1) + 1
     TabLook(List:int, Slot:int)<transacts>:int =
@@ -1936,18 +1936,52 @@ monster_lab_game := class(creative_device):
         if (Roll.Title > 0) then LogOn(P, Roll, TitleLook() + Roll.Title - 1)
         LogOn(P, Roll, Roll.Mutation)
 
-    # Only this page can have become complete, so only this one is counted (it was all 26, up to three times per new monster).
+    # Only this page and this rarity can have become complete, so only they are counted.
     LogOn(P:player, Roll:jar_roll, Page:int):void =
-        Code := LookCode(SpeciesOf(Roll), Page)
+        Sp := SpeciesOf(Roll)
+        Code := LookCode(Sp, Page)
         Have := if (F := BookFound[P]) then F else array{}
         if (not Have.Find[Code]):
-            Was := logic{PageFound(P, Page) >= PageSize(Page)}
             if (set BookFound[P] = Have + array{Code}) {}
             Notify(P, "NEW in your Monster Book: {JarLabel(Roll)}!")
-            if (not Was?, PageFound(P, Page) >= PageSize(Page)):
-                Done := if (D := PagesDone[P]) then D else 0
-                if (set PagesDone[P] = Done + 1) {}
-                Notify(P, "BOOK PAGE COMPLETE! +10% money forever")
+            for (Rar -> R : Rarities, Page = 0, R.Pool.Find[Sp], Bonus := RarityBonus[Rar], not HasGoal(P, RarityGoal + Rar)?, RarityFound(P, Rar) >= R.Pool.Length):
+                AddGoal(P, RarityGoal + Rar)
+                spawn{ QuestNote(P, "EVERY {R.Name} MONSTER FOUND! +{Bonus}% money forever", false) }
+            if (not HasGoal(P, PageGoal + Page)?, PageFound(P, Page) >= PageSize(Page)):
+                AddGoal(P, PageGoal + Page)
+                spawn{ QuestNote(P, "BOOK PAGE COMPLETE! +10% money forever", false) }
+
+    # A finished goal is saved in Found as well, so a monster added in a later update never takes a "forever" bonus away.
+    PageGoal:int = 3000000     # + page
+    RarityGoal:int = 4000000   # + rarity: every monster of it found on the Normal page
+    RarityBonus:[]int = array{5, 5, 5, 10, 10, 15, 15, 20, 25}   # % money, same order as Rarities (first try, tune in playtests)
+    HasGoal(P:player, Goal:int)<transacts>:logic = if (F := BookFound[P], F.Find[Goal]) then true else false
+    RarityFound(P:player, Rar:int)<transacts>:int =
+        Have := if (F := BookFound[P]) then F else array{}
+        if (R := Rarities[Rar]) then (for (Sp : R.Pool, Have.Find[Sp * 100]) do Sp).Length else 0
+    AddGoal(P:player, Goal:int):void =
+        Have := if (F := BookFound[P]) then F else array{}
+        if (set BookFound[P] = Have + array{Goal}) {}
+        SumGoals(P)
+    SumGoals(P:player):void =
+        var Bonus:int = 0
+        for (Page := 0..BookLooks() - 1, HasGoal(P, PageGoal + Page)?) do set Bonus += 10
+        for (Rar -> B : RarityBonus, HasGoal(P, RarityGoal + Rar)?) do set Bonus += B
+        if (set BookPct[P] = Bonus) {}
+    BookMult(P:player):float = 1.0 + Bank(BookPct, P) * 0.01
+    # A save from before goals were stored gets the ones it had already reached.
+    LoadGoals(P:player):void =
+        for (Page := 0..BookLooks() - 1, not HasGoal(P, PageGoal + Page)?, PageFound(P, Page) >= PageSize(Page)) do AddGoal(P, PageGoal + Page)
+        for (Rar -> R : Rarities, not HasGoal(P, RarityGoal + Rar)?, RarityFound(P, Rar) >= R.Pool.Length) do AddGoal(P, RarityGoal + Rar)
+        SumGoals(P)
+    GoalLine(P:player, Rar:int):string =
+        if (R := Rarities[Rar], B := RarityBonus[Rar]):
+            "{if (HasGoal(P, RarityGoal + Rar)?) then "DONE" else "{RarityFound(P, Rar)}/{R.Pool.Length}"}   +{B}%"
+        else ""
+    # The card's edge: its monster's rarity (a limited monster is in no pool).
+    RarFrame(Sp:int)<transacts>:?texture =
+        Hits := for (Rar -> R : Rarities, R.Pool.Find[Sp]) do Rar
+        if (T := RarFrames[if (H := Hits[0]) then H else GuestRarity]) then option{T} else false
 
     PageFound(P:player, Page:int)<transacts>:int =
         Have := if (F := BookFound[P]) then F else array{}
@@ -1960,16 +1994,11 @@ monster_lab_game := class(creative_device):
         Need := for (Sp : LookSpecies(Page), not EventOnly.Find[Sp]) do Sp
         Need.Length
 
-    CountPages(P:player):void =
-        var Done:int = 0
-        for (Page := 0..BookLooks() - 1, PageFound(P, Page) >= PageSize(Page)) do set Done += 1
-        if (set PagesDone[P] = Done) {}
-
     OpenBook(A:agent):void =
         if (P := player[A], NoScreen[P], PUI := GetPlayerUI[P], set StandOpen[P] = true):
             # Card art until the real Book pictures are in (the portrait HypeHUD baked for the design).
             DefaultPic := HypeHUD._Shared.Textures.T_HH_17b7edb1d3ced0c1
-            W := if (Old := BookScreens[P]) then Old else WBP_Collection{Pic0 := DefaultPic, Pic1 := DefaultPic, Pic2 := DefaultPic, Pic3 := DefaultPic, Pic4 := DefaultPic, Pic5 := DefaultPic, Pic6 := DefaultPic, Pic7 := DefaultPic, Pic8 := DefaultPic, Pic9 := DefaultPic, Pic10 := DefaultPic, Pic11 := DefaultPic, Pic12 := DefaultPic, Pic13 := DefaultPic, Pic14 := DefaultPic, Pic15 := DefaultPic, Pic16 := DefaultPic, Pic17 := DefaultPic, Pic18 := DefaultPic, Pic19 := DefaultPic, Pic20 := DefaultPic, Pic21 := DefaultPic, Pic22 := DefaultPic, Pic23 := DefaultPic}
+            W := if (Old := BookScreens[P]) then Old else WBP_Collection{Pic0 := DefaultPic, Pic1 := DefaultPic, Pic2 := DefaultPic, Pic3 := DefaultPic, Pic4 := DefaultPic, Pic5 := DefaultPic, Pic6 := DefaultPic, Pic7 := DefaultPic, Pic8 := DefaultPic, Pic9 := DefaultPic, Pic10 := DefaultPic, Pic11 := DefaultPic, Pic12 := DefaultPic, Pic13 := DefaultPic, Pic14 := DefaultPic, Pic15 := DefaultPic, Pic16 := DefaultPic, Pic17 := DefaultPic, Pic18 := DefaultPic, Pic19 := DefaultPic, Pic20 := DefaultPic, Pic21 := DefaultPic, Pic22 := DefaultPic, Pic23 := DefaultPic, Frame0 := DefaultPic, Frame1 := DefaultPic, Frame2 := DefaultPic, Frame3 := DefaultPic, Frame4 := DefaultPic, Frame5 := DefaultPic, Frame6 := DefaultPic, Frame7 := DefaultPic, Frame8 := DefaultPic, Frame9 := DefaultPic, Frame10 := DefaultPic, Frame11 := DefaultPic, Frame12 := DefaultPic, Frame13 := DefaultPic, Frame14 := DefaultPic, Frame15 := DefaultPic, Frame16 := DefaultPic, Frame17 := DefaultPic, Frame18 := DefaultPic, Frame19 := DefaultPic, Frame20 := DefaultPic, Frame21 := DefaultPic, Frame22 := DefaultPic, Frame23 := DefaultPic}
             if (set BookScreens[P] = W) {}
             FillBook(P, W)
             PUI.AddWidget(W, player_ui_slot{InputMode := ui_input_mode.All})
@@ -1986,129 +2015,153 @@ monster_lab_game := class(creative_device):
         Cards := for (K := 0..23):
             if (Sp := List0[Sub * 24 + K], Nm := MonsterNames[Sp]):
                 Got := logic{Have.Find[LookCode(Sp, Page)]}
-                (true, (if (Got?) then false else true), Nm, BookPic(Sp, PicLook))
+                (true, (if (Got?) then false else true), Nm, BookPic(Sp, PicLook), RarFrame(Sp))
             else:
-                (false, true, "", BookPic(-1, 0))
+                (false, true, "", BookPic(-1, 0), RarFrame(-1))
         if (C := Cards[0]):
             set W.Card0Show = C(0)
             set W.Lock0 = C(1)
             set W.Name0 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic0 = Pic
+            if (Fr := C(4)?) then set W.Frame0 = Fr
         if (C := Cards[1]):
             set W.Card1Show = C(0)
             set W.Lock1 = C(1)
             set W.Name1 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic1 = Pic
+            if (Fr := C(4)?) then set W.Frame1 = Fr
         if (C := Cards[2]):
             set W.Card2Show = C(0)
             set W.Lock2 = C(1)
             set W.Name2 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic2 = Pic
+            if (Fr := C(4)?) then set W.Frame2 = Fr
         if (C := Cards[3]):
             set W.Card3Show = C(0)
             set W.Lock3 = C(1)
             set W.Name3 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic3 = Pic
+            if (Fr := C(4)?) then set W.Frame3 = Fr
         if (C := Cards[4]):
             set W.Card4Show = C(0)
             set W.Lock4 = C(1)
             set W.Name4 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic4 = Pic
+            if (Fr := C(4)?) then set W.Frame4 = Fr
         if (C := Cards[5]):
             set W.Card5Show = C(0)
             set W.Lock5 = C(1)
             set W.Name5 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic5 = Pic
+            if (Fr := C(4)?) then set W.Frame5 = Fr
         if (C := Cards[6]):
             set W.Card6Show = C(0)
             set W.Lock6 = C(1)
             set W.Name6 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic6 = Pic
+            if (Fr := C(4)?) then set W.Frame6 = Fr
         if (C := Cards[7]):
             set W.Card7Show = C(0)
             set W.Lock7 = C(1)
             set W.Name7 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic7 = Pic
+            if (Fr := C(4)?) then set W.Frame7 = Fr
         if (C := Cards[8]):
             set W.Card8Show = C(0)
             set W.Lock8 = C(1)
             set W.Name8 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic8 = Pic
+            if (Fr := C(4)?) then set W.Frame8 = Fr
         if (C := Cards[9]):
             set W.Card9Show = C(0)
             set W.Lock9 = C(1)
             set W.Name9 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic9 = Pic
+            if (Fr := C(4)?) then set W.Frame9 = Fr
         if (C := Cards[10]):
             set W.Card10Show = C(0)
             set W.Lock10 = C(1)
             set W.Name10 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic10 = Pic
+            if (Fr := C(4)?) then set W.Frame10 = Fr
         if (C := Cards[11]):
             set W.Card11Show = C(0)
             set W.Lock11 = C(1)
             set W.Name11 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic11 = Pic
+            if (Fr := C(4)?) then set W.Frame11 = Fr
         if (C := Cards[12]):
             set W.Card12Show = C(0)
             set W.Lock12 = C(1)
             set W.Name12 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic12 = Pic
+            if (Fr := C(4)?) then set W.Frame12 = Fr
         if (C := Cards[13]):
             set W.Card13Show = C(0)
             set W.Lock13 = C(1)
             set W.Name13 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic13 = Pic
+            if (Fr := C(4)?) then set W.Frame13 = Fr
         if (C := Cards[14]):
             set W.Card14Show = C(0)
             set W.Lock14 = C(1)
             set W.Name14 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic14 = Pic
+            if (Fr := C(4)?) then set W.Frame14 = Fr
         if (C := Cards[15]):
             set W.Card15Show = C(0)
             set W.Lock15 = C(1)
             set W.Name15 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic15 = Pic
+            if (Fr := C(4)?) then set W.Frame15 = Fr
         if (C := Cards[16]):
             set W.Card16Show = C(0)
             set W.Lock16 = C(1)
             set W.Name16 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic16 = Pic
+            if (Fr := C(4)?) then set W.Frame16 = Fr
         if (C := Cards[17]):
             set W.Card17Show = C(0)
             set W.Lock17 = C(1)
             set W.Name17 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic17 = Pic
+            if (Fr := C(4)?) then set W.Frame17 = Fr
         if (C := Cards[18]):
             set W.Card18Show = C(0)
             set W.Lock18 = C(1)
             set W.Name18 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic18 = Pic
+            if (Fr := C(4)?) then set W.Frame18 = Fr
         if (C := Cards[19]):
             set W.Card19Show = C(0)
             set W.Lock19 = C(1)
             set W.Name19 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic19 = Pic
+            if (Fr := C(4)?) then set W.Frame19 = Fr
         if (C := Cards[20]):
             set W.Card20Show = C(0)
             set W.Lock20 = C(1)
             set W.Name20 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic20 = Pic
+            if (Fr := C(4)?) then set W.Frame20 = Fr
         if (C := Cards[21]):
             set W.Card21Show = C(0)
             set W.Lock21 = C(1)
             set W.Name21 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic21 = Pic
+            if (Fr := C(4)?) then set W.Frame21 = Fr
         if (C := Cards[22]):
             set W.Card22Show = C(0)
             set W.Lock22 = C(1)
             set W.Name22 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic22 = Pic
+            if (Fr := C(4)?) then set W.Frame22 = Fr
         if (C := Cards[23]):
             set W.Card23Show = C(0)
             set W.Lock23 = C(1)
             set W.Name23 = MakeMsg(C(2))
             if (Pic := C(3)?) then set W.Pic23 = Pic
+            if (Fr := C(4)?) then set W.Frame23 = Fr
         N := PageFound(P, Page)
         Total := PageSize(Page)
         set W.PageTitle = MakeMsg(LookName(Page))
@@ -2129,9 +2182,18 @@ monster_lab_game := class(creative_device):
         set W.Sel5On = logic{Page = TabLook(List, 5)}
         set W.PageCount = MakeMsg("{N} / {Total}")
         set W.PageProgress = (N * 1.0) / (Total * 1.0)
-        set W.RewardText = MakeMsg(if (N >= Total) then "PAGE COMPLETE: +10% money forever" else "Complete this page: +10% money forever")
-        Done := if (D := PagesDone[P]) then D else 0
-        set W.StatusText = MakeMsg("Page {Page + 1} of {BookLooks()}   |   Pages complete: {Done} (+{Done * 10}% money)")
+        set W.RewardText = MakeMsg(if (HasGoal(P, PageGoal + Page)?) then "PAGE COMPLETE!\n+10% money forever" else "Complete this page:\n+10% money forever")
+        set W.GoalsShow = logic{Page = 0}   # the rarity goals count Normal monsters, so they show on that page
+        set W.Goal0 = MakeMsg(GoalLine(P, 0))
+        set W.Goal1 = MakeMsg(GoalLine(P, 1))
+        set W.Goal2 = MakeMsg(GoalLine(P, 2))
+        set W.Goal3 = MakeMsg(GoalLine(P, 3))
+        set W.Goal4 = MakeMsg(GoalLine(P, 4))
+        set W.Goal5 = MakeMsg(GoalLine(P, 5))
+        set W.Goal6 = MakeMsg(GoalLine(P, 6))
+        set W.Goal7 = MakeMsg(GoalLine(P, 7))
+        set W.Goal8 = MakeMsg(GoalLine(P, 8))
+        set W.StatusText = MakeMsg("Page {Page + 1} of {BookLooks()}\nBook bonus: +{Bank(BookPct, P)}% money")
 
     BookLoop(P:player, W:WBP_Collection)<suspends>:void =
         var Open:logic = true
@@ -2581,7 +2643,7 @@ monster_lab_game := class(creative_device):
 
     OwnsLook(P:player, K:int)<transacts>:logic =
         if (K = 0) then true
-        else if (K = 4) then logic{PageFound(P, 2) >= PageSize(2)}   # page 2 = Toxic
+        else if (K = 4) then HasGoal(P, PageGoal + 2)   # page 2 = Toxic
         else if (Have := OwnedThemes[P], Have.Find[K]) then true
         else false
 
@@ -3530,8 +3592,7 @@ monster_lab_game := class(creative_device):
     LabRate(Lab:lab):float =
         var Total:float = 0.0
         for (Slot : Lab.Slots, J := Slot.Roll?, not IsJar[J], not Slot.Walking?) do set Total += JarIncome(J) * LevelMult(Slot.Level)
-        BookMult := if (P := Lab.Owner?, D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
-        Mult := BookMult * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
+        Mult := (if (P := Lab.Owner?) then BookMult(P) else 1.0) * (if (P := Lab.Owner?, R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0)
         X2 := if (P := Lab.Owner?, B := Boost[P], B > 0.0) then 2.0 else 1.0
         V := if (P := Lab.Owner?, Vip[P]?) then 2.0 else 1.0
         Melt := if (EventNow = MeltIdx()) then 2.0 else 1.0
@@ -4116,8 +4177,7 @@ monster_lab_game := class(creative_device):
             var Base:float = 0.0
             for (Slot : Lab.Slots, J := Slot.Roll?, not IsJar[J]) do set Base += JarIncome(J) * LevelMult(Slot.Level)
             Rb := if (R := Rebirths[P]) then 1.0 + 0.5 * (R * 1.0) else 1.0
-            Bk := if (D := PagesDone[P]) then 1.0 + 0.1 * (D * 1.0) else 1.0
-            set Lab.Offline = Base * Rb * Bk * OfflineShare * Secs
+            set Lab.Offline = Base * Rb * BookMult(P) * OfflineShare * Secs
             set Lab.Pending += Lab.Offline
             if (Lab.Offline > 0.0) then spawn{ OfflineNote(P, Lab, Away) }
 

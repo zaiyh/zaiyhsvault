@@ -11,6 +11,17 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24, 6:25 PM: RARITY REWARDS IN THE MONSTER BOOK (saved, 5,199 valid / 0 invalid, never played)
+- zaiyh: "Go ahead and continue" (my pick from the list: collection rewards). Pages already paid +10% money each; now every rarity on the Normal page pays too:
+  Common, Uncommon, Rare +5%, Epic, Legendary +10%, Mythic, Secret +15%, Extraordinary +20%, ??? +25% (`RarityBonus`, first try). All nine = +110%.
+- The Book is sorted by rarity like Steal a Brainrot's (Yetling sits with the Legendaries), every card has its rarity's edge and name tab, and the Normal page lists the
+  nine goals ("5/7 +5%", "DONE"). Bottom right: the total book bonus.
+- "Forever" is now true: a finished page or rarity is saved in `Found` (3000000 + page, 4000000 + rarity), so adding monsters later takes nothing away, the Toxic Lab included.
+  Never reuse those numbers. The bonus counts in offline cash too (`BookMult`).
+- Pace if you can afford everything (simulated, no luck, no events): Common about 3 min, Rare 5, Epic 9, Legendary 25, Mythic over an hour, ??? over a day.
+- Files: `uefn/make_book_frames.py` (draws the edges), `uefn/import_book_frames.py`, `uefn/book_pages_check.py` (run after changing pools, pages or goals), HypeHUD `Collection`.
+- Picture: `refs/book_rarity_rewards_2026-12-24.jpg`.
+
 ## 2026-12-24, 12:40 PM: MACHINES CHECKED FOR HIDDEN TRIANGLES (saved, 5,188 valid / 0 invalid, never played)
 - zaiyh: "Check the machines". Star gate, item shop, mutation waves, rebirth shop, fusion, lucky wheel: nothing to gain, they are Meshy models with one skin (0 to 2% hidden). Left alone.
 - Keypad stand: 23,744 -> 14,781 triangles, same look (`refs/keypad_slim_2026-12-24.jpg`). Undo: in `uefn/import_crisp.py` take '../crisp_slim/' out, run it.
