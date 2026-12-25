@@ -124,3 +124,41 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
 - Look gate results so far (street set, 6 stills with cast): first run failed 9 of 14 tune_check measures (too blue: warmth 0.02; brick and cobbles 1.7x Old Souls' detail; 5 small lights a frame against 40-70). Changes made: `wick` mood warmer and less hazy, lamp pools and glows up (`studio/wick_light.luau`, rerun after buildings), a star dome (`library/sets/wickham/stars.luau`), recorder soften on (REC_SOFT=1) with a little grain. Best hand-tuned run: 4 fails (warmth 0.175, p99 0.82, small lights 12, grain) and look_check black +5 points. `tune_search.py` now honours REC_SOFT so the search can finish the job. Kitchen, hall and dinner not graded yet.
 - Faults seen in the gate stills, still open: kitchen and dining room are flat orange; the dinner table is part-built cylinders (tureen, jug) that read as blocks; Dad5 has red eyes and Kid5a a modern grin (their masters' faces); Mum's arms stick out stiff at the counter; the window bars cross Mum's face from outside.
 - Shot plan on paper: `shots.md`, 65 shots, 0.93 a second, median 1.04 s, mix W 23 / F 26 / M 23 / I 18 / C 9. Rows live in `studio/mkplan.py`. Waiting for plan_yes. Open points listed at the top of shots.md (voice says "shed" but the set is the works; Pike's relief face not drawn; the boy in Pike's cap at the end is my addition).
+
+## 2026-12-24 (night) plan approved; first scene (V1, s1-s7) staged
+zaiyh: "Shop plan is approved." (`plan_yes`). The look gate on the street was NOT passing when he said it (told to him).
+
+**Files.** `studio/v1_body.lua` is the shot code (30 fps, 291 frames, cuts at frames 0 / 64 / 120 / 148 / 183 / 225 / 252).
+`studio/build_v1.py` joins it with the head of `SLGateStills.lua` (everything above `local VF = 44`), OSCam, R6Actions and
+`gait.lua` into `studio/V1Shots.lua`. `sh studio/v1_run.sh <name> [raw]` runs overlap_check, tech_check, shot_mix, the
+recording, video_check (and look_check on a graded pass). `studio/v1_clip.py <frames>` makes the clip and the
+beside-Old-Souls clip into `renders/streetlight/`.
+
+**Set changes made for this scene (zaiyh has not seen them yet):**
+- No. 7's garden path had a terrain mound (actors stood a stud high). `library/sets/wickham/path7.luau` copies the
+  flat strip of terrain next to it over the path, re-lays the three flags and the door mat (last stage of build_all.py).
+- No. 7's door knob moved to the north edge (the door hinges on the south jamb so the two coats on their pegs show).
+- The old garden gate swung back flat against the wall (it blocked the lens through the gate).
+- His bike moved from beside the door to the garden's north wall (it stood where anyone using the door walks).
+- No door lantern at no. 7 (`life.luau`): the streetlight is the only light on their step, so the step can go dark.
+- String lamps across Lamp Street (211 bulbs), a dome of small stars, more haze in the night sky.
+- Fireflies: 100 small lights drifting BEHIND whoever a shot looks at (`fireflies()` in the shared head), because
+  tune_check counted 0-11 small lights in the close street stills against Old Souls' 40-70.
+
+**Where the plan and the staging differ (say so when sending):**
+- s1: the pair is not seen under their lamp (their garden wall hides them from the road's middle).
+- s2: the lens is inside their garden, south of them (from the road the lamp post and the wall were in the way).
+- s3: from beside the lamp looking down, not a neck-height front 3/4: two people do not fit a 9:16 waist frame side
+  by side, and from above both upturned faces are clear.
+- s4: no Carter turning (he walked through the lens); the lamp dies over four frames, not one (a one-frame cut to
+  black is a whole-frame jump for video_check).
+- s6: fov 26 from inside the hall (6 studs from him).
+
+**Things that cost time (keep):**
+- R6Actions `RA = { up, out }`: for the RIGHT arm a NEGATIVE `out` swings it inward across the body (measured in
+  Studio: hand positions before and after). Do not trust a guess: print the hand and the target.
+- A check run that stops mid-scene leaves the door open; the door parts are then outside the "find the door" box on
+  the next load. Door parts are now also found by their `Rest` stamp.
+- Terrain: FillBlock cannot cut a mound precisely; ReadVoxels of a good strip + WriteVoxels over the bad one does.
+- Portrait frame: at a full shot the frame is about 3.5 studs wide, one R6 with arms is 4. Two people only fit
+  stacked in depth, the back one higher (lens above them) or to one side and partly covered.
