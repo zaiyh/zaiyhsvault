@@ -303,3 +303,24 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
   0.46 so seated legs fit under it; the jug moved off the line to the girl's face.
 - NEXT: reviewer on `out/streetlight/v2f_sheet_*.jpg`, fix and re-check on stills, then ONE raw recording of 2,116
   frames (about 70 min) graded in batches while it records, then the edit.
+
+## 2026-12-25 05:26-12:30: "Yes, continue", glitching walls, reviewer round 1, re-staging
+- zaiyh 06:05: "please make sure that some of the walls are not glitching." z-fight scan found and separated 1,665
+  overlapping wall faces (0 left) and the town builder no longer makes new ones. Asked him which shot he saw it in; no
+  answer yet. The full recording goes through `flicker_check.py` before he sees it.
+- Reviewer round 1 on stills: FAIL, 14 faults (`gates.json` reviewer_run). All re-staged in three passes (`v2_body.lua`).
+- Studio's id changes when its connection resets, not only on restart (12:10 today, same process): scripts now take
+  `REC_STUDIO` from the environment. Now `66dbd2c0-4a69-4b43-bab0-43c89353133a`.
+- `build_v2.py` NUDGE = {40: -0.13}: s40's picture starts 0.13 s early so s39 (no face) is 1.0 s.
+- Set facts (plan coords): bakery is a solid block, pavement y 2.00, step top 2.45, road 2.80; the memorial floated
+  0.38 above the step (lowered; flowers and stems hidden, candles out, only the jar of dead flowers left). Pike's window:
+  post at x -11.86, middle bar -9.75, glass z 239.97. A lens at z > 237.4 west of it sits behind the post.
+- Switch 7: its name plate reads only from a LOW lens straight in front (knob hangs over it otherwise).
+- R6: a face is a decal, gone in profile (turn body AND head to within 40 degrees of the lens); a raised near arm covers
+  the face, so raise the far arm; the hand is only the end face, seen from below an arm is a sleeve.
+- A ladder reads only flat side to the lens.
+- STAGED DIFFERENTLY FROM PAPER (name these in the V2 send): s12 broom on the pavement round the crate; s13 she turns away
+  instead of going in; s22 face, plates not readable; s23 lens at knee height; s24 one hand; s25/s47 he is out in the
+  yard, not holding the frame; s30 small lift of the mug, no drink; s31 bench in front, no ledger; s34 from the wall side;
+  s49 from the road; s51 no boy behind him; s53 seen from the doorway; s54 the ladder stops half way up; s57 cap on the
+  chair back; s64 lens at the wall; s65 the last switch of the bottom row, no name readable.

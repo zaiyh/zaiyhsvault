@@ -188,6 +188,19 @@ def settle(s, info):
         if prev is not None and abs(a - prev) < 0.5: return
         prev = a
 
+# Studio draws a ruler and an outline over whatever the mouse pointer rests on (CoreGui.DraggerUI), and the captures hold
+# them: thin white lines on floors and walls (Streetlight, 2026-12-25). Hidden before every frame, given back at the end.
+def overlay(on):
+    v = "true" if on else "false"
+    return ('local f = game:GetService("CoreGui"):FindFirstChild("DraggerUI"); if f then for _, d in f:GetChildren() do '
+            f'pcall(function() if d:IsA("Highlight") then d.Enabled = {v} else d.Visible = {v} end end) end end; ')
+
+def warm_faces(s, info):
+    """The first frame a face texture is on screen can hold its low-resolution copy (Streetlight f1624): a shot file that
+    puts ' newface' in the frame info gets a short wait and two throw-away captures."""
+    if " newface" in str(info):
+        s.capture(); time.sleep(0.8); s.capture()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("shots"); ap.add_argument("out")
@@ -218,8 +231,8 @@ def main():
                 continue
             for tries in range(5):
                 try:
-                    info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
-                    settle(s, info)
+                    info = s.luau(overlay(False) + f"return require(game.ServerStorage.Shots).frame({i})")
+                    settle(s, info); warm_faces(s, info)
                     img = capture_tiled(s, *VP) if a.tiles else post(s.capture())
                     # a window over Studio (full-screen Roblox Player, NVIDIA panel) records flat frames: stop, don't save them
                     if np.asarray(img.convert("L").resize((108, 192))).std() < 4: raise RuntimeError("blank frame: is a window covering Studio?")
@@ -244,7 +257,7 @@ def main():
             sh.save(a.sheet, quality=80)
         print(f"done {done} frames in {time.time() - t0:.0f} s")
     finally:
-        try: s.luau("require(game.ServerStorage.Shots).finish(); return 1")
+        try: s.luau(overlay(True) + "require(game.ServerStorage.Shots).finish(); return 1")
         except Exception: pass
         s.close()
 

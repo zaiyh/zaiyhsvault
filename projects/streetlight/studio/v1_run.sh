@@ -5,7 +5,7 @@
 #   studio/setgrade.json (look_check reads that pass).
 cd /d/zaiyhsvault || exit 1
 name=${1:-v1}; mode=$2
-export PYTHONUTF8=1 REC_STUDIO=93e260a4-ed8b-45d7-a6b9-956bb2e04901; export STUDIO_ID=$REC_STUDIO
+export PYTHONUTF8=1 REC_STUDIO=${REC_STUDIO:-66dbd2c0-4a69-4b43-bab0-43c89353133a}; export STUDIO_ID=$REC_STUDIO
 py=.venv/Scripts/python.exe; shots=projects/streetlight/studio/V1Shots.lua; d=out/streetlight/$name; mkdir -p out/logs "$d"
 $py projects/streetlight/studio/build_v1.py > /dev/null || exit 1
 $py scripts/roblox/overlap_check.py $shots --step 2 > out/logs/sl_v1_overlap.log 2>&1; tail -4 out/logs/sl_v1_overlap.log
