@@ -47,3 +47,6 @@ Options: `o.walking` (the walk clip owns the legs), `o.ph` (clip phase, so extra
 `OSCam.push`; frame sheet `out/kit/act_sheet.jpg`; hand positions measured per action (point forward, hug hands
 behind the partner, cry hands at the face). In the kit clip (`library/test/kit_shots.lua`) the actions run under the
 camera kit with `overlap_check` clean (no limb through a body, chair, counter or wall).
+
+## From One More Second (2026-12-24)
+The approved Old Souls run/jog/walk (`gait.lua`), the rig helpers (`OMSRig.lua`) and an index of every animation that video made, with file and function: [[library/actions/one-more-second|one-more-second.md]].
