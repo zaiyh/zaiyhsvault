@@ -32,7 +32,8 @@ odd = sorted({c["w"] for c in caps if c["w"] != c["w"].lower() and c["w"] not in
 assert not odd, odd
 
 count = round(D["speech_end"] * FPS) + TAIL               # 2,116 frames of picture + 45 of black
+caps.append({"w": "", "f": count - TAIL})                 # the last word goes with the picture: it stood on the black for 1.5 s
 json.dump(caps, open(os.path.join(HERE, "captions.json"), "w", encoding="utf8"), indent=0)
 json.dump({"frames": "blender/streetlight", "count": count, "captions": caps, "audio": "audio/streetlight.wav", "captionStyle": "oldsouls"},
           open(os.path.join(HERE, "blender_final.json"), "w", encoding="utf8"))
-print(f"{len(caps)} captions, {count} frames ({count / FPS:.2f} s); capitals: {', '.join(sorted({c['w'] for c in caps if c['w'] != c['w'].lower()}))}")
+print(f"{len(caps) - 1} captions, {count} frames ({count / FPS:.2f} s); capitals: {', '.join(sorted({c['w'] for c in caps if c['w'] != c['w'].lower()}))}")
