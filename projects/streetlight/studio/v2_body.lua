@@ -127,6 +127,7 @@ local STRON = nil   -- the string lights over the street: out at sunrise only (t
 local function strings(on) if on == STRON then return end; STRON = on
   for _, d in WK.Strings:GetDescendants() do if d:IsA("Light") then d.Enabled = on elseif d:IsA("BasePart") and d.Material == Enum.Material.Neon then d.Transparency = on and stamp(d, "T0", d.Transparency) or (stamp(d, "T0", d.Transparency) and 1) end end end
 local B8, B8ON = nil, true   -- the bulbs that hang in front of lamp 8's head: out in s62 only
+local function leafKnobs(on) for i = 1, 2 do local m = P:FindFirstChild("WorksLeaf" .. i); if m then for _, d in m:GetChildren() do if d.Name == "Knob" then d.Transparency = on and 0 or 1 end end end end end   -- s56: the brass knob sat on top of his head like a pompom
 local function bulbs8(on) if on == B8ON then return end; B8ON = on
   if not B8 then B8 = {}; for _, d in WK.Strings:GetDescendants() do if d:IsA("BasePart") and d.Material == Enum.Material.Neon and (V(d.Position.X, 0, d.Position.Z) - Wp(-10, 170.5, 0)).Magnitude < 13 then stamp(d, "T0", d.Transparency); B8[#B8 + 1] = d end end end
   for _, d in B8 do d.Transparency = on and d:GetAttribute("T0") or 1 end end
@@ -141,7 +142,7 @@ local function world(T)
   lever(WALL.Sw_7, lerp(-140, -40, up(T, c(24) + 0.16, 0.2)) - 100 * up(T, c(28) + 0.1, 0.1) + 100 * up(T, T7STAY, 0.1), seven)
   lever(WALL.Sw_5, -40, not (T >= T5OFF and T < T5ON)); lever(WALL.Sw_9, -40, true)
   oldSwitch(-115 * up(T, c(44) - 0.3, 0.36))
-  strings(true); bulbs8(true); endTags(true); lunch(0, 0); mugTo(MUGHOME); STEAMFX.Enabled = true; hallLights(1, 1, nil, 1); lever(SWE, -40, true); lever(WALL.Sw_12, -40, true); chairShift(0); worksDoors(1, 1); bakeryDoor(0); door(0)
+  strings(true); bulbs8(true); endTags(true); lunch(0, 0); mugTo(MUGHOME); STEAMFX.Enabled = true; hallLights(1, 1, nil, 1); lever(SWE, -40, true); lever(WALL.Sw_12, -40, true); chairShift(0); worksDoors(1, 1); leafKnobs(true); bakeryDoor(0); door(0)
   for _, n in PROPS_ALL do local q = P:FindFirstChild(n); if q then park(q) end end
   for i = 1, 4 do local q = P:FindFirstChild("Smoke" .. i); if q then q.Position = V(0, -900, 0) end end
   puffs(-1, V(0, 0, 0), GREY, 0, 0, 0, 1)
@@ -571,7 +572,7 @@ sh(55, "hall", "you pick now", function(t, u, d, T)   -- the old man at the boy'
   key(1, Wp(-3.4, 248.5, 21.0), Wp(-2.9, 242.2, 19.8), 0.7, WARMK, 26)
   return path(Wp(-0.9, 249.9, 19.6), Wp(-1.15, 243.4, 19.0), 50, 0.10, u, T)
 end)
-sh(56, "hall", "son", function(t, u, d, T)   -- the weight of the hand is gone; he is alone with a ladder taller than he is, the empty hooks behind him. The lens backs away
+sh(56, "hall", "son", function(t, u, d, T) leafKnobs(false)   -- the weight of the hand is gone; he is alone with a ladder taller than he is, the empty hooks behind him. The lens backs away
   local dn = up(t, 0.3, 0.3)
   local b = boyAt(-0.1, 243.6, 105, FH, "numb", carryPose(1, { HU = 18 - 34 * dn, HT = 30 * (1 - up(t, 0.12, 0.3)), DY = -0.06 * (1 - up(t, 0.02, 0.2)), BF = -4 * dn }), T); ladderIn(b, CARRY)
   local l = Wp(-0.1, 243.6, 18.3); local p1 = Wp(-4.6, 252.1, 18.8)
