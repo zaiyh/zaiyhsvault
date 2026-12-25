@@ -18,7 +18,7 @@ for i, name in home do
     end
     -- a lantern over the door (not every house: two in three)
     local dh = m:FindFirstChild("DoorHead")
-    if dh and i % 3 ~= 0 then
+    if dh and i % 3 ~= 0 and name ~= "H7_Boy" then   -- none at no. 7: the streetlight is the only light on their step, so it can go dark (Streetlight s4)
       local c = dh.CFrame * CF(0, 0.95, -0.55)
       P(L, "DoorLanternArm", V(0.12, 0.12, 0.7), c * CF(0, 0.55, 0.3), iron, M.Metal)
       local body = P(L, "DoorLantern", V(0.6, 0.8, 0.6), c, C(255, 204, 132), M.Neon); body.Transparency = 0.25; body.CastShadow = false

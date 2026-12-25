@@ -43,9 +43,9 @@ do  -- 7: the boy and his mum. Small, cared for on no money: mended, patched, gr
   stoneWall(p, { lp(b, -0.9, -15.5), Acorner }, 2.6)
   stoneWall(p, { Acorner, lp(b, 11, 15) }, 3.4)                                              -- the wall they share with number 5
   for _, e in { -5.6, -1.0 } do P(p, "GatePost", V(1.2, 4, 1.2), bl(b, e, -15.5) * CF(0, 1.5, 0), C(128, 124, 114), M.Cobblestone) end
-  P(p, "OldGate", V(3.2, 2.4, 0.25), bl(b, -5.2, -15.5) * CF(0, 1.3, 0) * A(0, rad(-74), rad(5)) * CF(1.6, 0, 0), C(84, 100, 84), M.Wood)   -- off one hinge; the joiner has the new one
+  P(p, "OldGate", V(3.2, 2.4, 0.25), bl(b, -5.2, -15.5) * CF(0, 1.3, 0) * A(0, rad(-90), rad(5)) * CF(1.6, 0, 0), C(84, 100, 84), M.Wood)   -- off one hinge; the joiner has the new one
   stones(p, { lp(b, -3.3, -14.5), lp(b, -3.3, -7.4) })
-  bottles(p, fa(b, "F", -5.4, 0.7), 2); Pr.bike(p, fa(b, "F", -0.9, 0.9, 0), C(60, 110, 150))  -- his bike, by the door
+  bottles(p, fa(b, "F", -5.4, 0.7), 2); Pr.bike(p, gp(-12, 156.6, -90) * fa(b, "F", -0.9, 0.9, 0).Rotation, C(60, 110, 150))  -- his bike, leaning on the garden's north wall (by the door it stood in the way of anyone using the door: V1, 2026-12-24)
   Pr.veg(p, bl(b, 4.6, -11.6, 0), 3, 4, { 1, 3, 1 }); Pr.tool(p, bl(b, 10.0, -11, 90), "spade")
   for k = 0, 2 do cyl(p, "HerbPot", 0.9, 0.8, fa(b, "F", 1.2 + k * 1.5, 0.9) * CF(0, 0.4, 0), C(150, 84, 56), M.Slate); ball(p, "Herb", 0.9, fa(b, "F", 1.2 + k * 1.5, 0.9) * CF(0, 1.1, 0), C(70, 130 + k * 10, 70), M.Fabric) end
   P(p, "DoorMat", V(2.6, 0.12, 1.6), fa(b, "F", -3.3, 1.2) * CF(0, 0.06, 0), C(120, 90, 60), M.Fabric)

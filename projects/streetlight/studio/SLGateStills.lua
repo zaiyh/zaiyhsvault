@@ -113,6 +113,37 @@ local function Wp(x, z, y) return V(52000 - x, y or 0, z) end
 FACEACC.Boy = FACEACC.Eli; FACEACC.Mum = FACEACC.Mom
 local function bface(r, emo) local a = r:FindFirstChild(FACEACC.Eli); local id = FACES["Eli_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
 local function mface(r, emo) local a = r:FindFirstChild(FACEACC.Mom); local id = FACES["Mom_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
+----------------------------------------------------------------- fireflies: the small lights in the air (living world)
+-- tune_check 2026-12-24: Old Souls shows 40-70 small lights a frame; our close shots in the town showed 0-11 (no sky,
+-- no bulbs in frame). A drift of fireflies BEHIND whoever the lens looks at (never between the lens and a face), fixed
+-- in the world for the length of a shot: p, l = where the shot's lens starts and what it looks at (constants of the
+-- shot, so the lens moves past them properly). Each one slides sideways with T and wraps outside the frame.
+local FLIES
+local function fireflies(T, p, l, vfov, floorY, span)   -- span = how deep the drift is behind l (9 studs; less when a wall is close behind)
+  if not FLIES then
+    local f = workspace:FindFirstChild("SLFireflies"); if f then f:Destroy() end
+    f = Instance.new("Folder"); f.Name = "SLFireflies"; f.Parent = workspace; FLIES = {}
+    for i = 1, 100 do
+      local q = Instance.new("Part"); q.Name = "Firefly"; q.Shape = Enum.PartType.Ball; q.Material = Enum.Material.Neon
+      q.Color = Color3.fromRGB(255, 252, 222); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false; q.CastShadow = false
+      q.Parent = f; FLIES[i] = q
+    end
+  end
+  local fw = Vector3.new(l.X - p.X, 0, l.Z - p.Z); local D = fw.Magnitude; fw = fw.Unit
+  local rt = Vector3.new(-fw.Z, 0, fw.X)
+  span = span or 9
+  local half = 1.3 * (D + span + 0.6) * math.tan(rad(vfov or 44) / 2) * 9 / 16      -- a third wider than the frame at their far side
+  for i, q in FLIES do
+    local h1, h2, h3, h4 = hash("ffa" .. i), hash("ffb" .. i), hash("ffc" .. i), hash("ffd" .. i)
+    local dep = D + 0.6 + span * h2 + 0.4 * math.sin(T * 0.5 + i)
+    local lat = ((h1 + ((i % 2 == 0) and 1 or -1) * T * (0.012 + 0.014 * h4)) % 1 - 0.5) * 2 * half
+    local y = math.max((floorY or 9.0) + 0.3, l.Y - 2.5 + 8 * h3 + 0.3 * math.sin(T * 0.9 + i * 1.7))
+    local sz = dep * (0.0034 + 0.0018 * h4)                                 -- the same few pixels at any distance
+    q.Size = Vector3.new(sz, sz, sz); q.Position = Vector3.new(p.X, y, p.Z) + fw * dep + rt * lat
+  end
+end
+local function firefliesOff() if FLIES then for _, q in FLIES do q.Position = Vector3.new(0, -940, 0) end end end
+
 local VF = 44
 local SETS = {}
 -- stand an actor: plan x, z, looking at plan tx, tz; y0 = a height above the floor there and under any ceiling
@@ -187,8 +218,9 @@ function M.frame(i)
   cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
   M.view = { cf = cf, vfov = vf }
+  if s.mood == "wick" then fireflies(0, Wp(c.V[1], c.V[3], c.V[2]), Wp(c.L[1], c.L[3], c.L[2]), vf) else firefliesOff() end
   return string.format("%d %s set=%s", i, name, s.mood)   -- set= picks the REC_SETGRADE entry
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
-function M.finish() cam.CameraType = Enum.CameraType.Fixed end
+function M.finish() cam.CameraType = Enum.CameraType.Fixed; firefliesOff() end
 return M

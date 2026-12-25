@@ -7,7 +7,7 @@ local old = W:FindFirstChild("Strings"); if old then old:Destroy() end
 local f = Instance.new("Folder"); f.Name = "Strings"; f.Parent = W
 local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = { f, W:FindFirstChild("Stars"), W:FindFirstChild("Life") }
 local n = 0
-for z = 6, 222, 12 do
+for z = 6, 222, 8 do
   local g = workspace:Raycast(Vector3.new(52000, 80, z), Vector3.new(0, -120, 0), rp); if not g then continue end
   local y = g.Position.Y + 12.5
   -- a wall each side to tie to, or no string here (slope gaps between rows stay open)
