@@ -26,7 +26,7 @@ could count as a gambling reference and has "CASH" on it.
 
 ## The new ones (Spiral Lord is the star: zaiyh, 2026-12-24)
 - `v3/option_A.jpg` Common to ???: Gloop is a real Common, Spiral Lord a real ???.
-- `v3/option_B.jpg` Steal him: the Spiral hand from the Item Shop (zaiyh's pick) in front of a real lab.
+- `v3/option_B.jpg` "TAKE HIM!": the Void hand from the Item Shop in front of a real lab (hand and words are zaiyh's pick).
 - `v3/option_C.jpg` Spiral Lord and the game name.
 Made with `thumb_render.py` (Blender cut-outs) and `make_thumbs_v3.py` (words, colours, layout). After zaiyh's pick: the other four pictures.
 

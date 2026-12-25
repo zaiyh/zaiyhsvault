@@ -16,7 +16,7 @@ def shots(pose=None, both=None, ROAR=None):
     wide = both and pose(crouch=6, **both([('y', -52), ('x', -26)], [('y', -30), ('x', -24)], [('x', -10)]), s1=[('x', 8)], s2=[('x', 6)], nk=[('x', -4)], hd=[('x', -4)])
     return {'A': ('spiralord', wide, 4, .66, .74, 1.0, 34), 'B': ('spiralord', grab, 4, .60, .70, .98, 30), 'C': ('spiralord', wide, -10, .74, .80, .92, 36), 'grab': ('spiralord', grab, 0, .74, .76, 1.05, 26), 'grablow': ('spiralord', grab, 14, .50, .70, 1.15, 24), 'palm': ('spiralord', palm, 0, .74, .76, 1.05, 26), 'wide': ('spiralord', wide, 0, .60, .66, 1.45, 40),
             'roar': ('spiralord', ROAR, 8, .28, .58, 1.7, 34), 'bust': ('spiralord', wide, -14, .80, .84, .75, 40),
-            'gloop': ('gloop', None, -14, .50, .50, 2.3, 60), 'gloopback': ('gloop', None, 30, .55, .50, 2.3, 60), 'paw': ('slap_paw', None, 0, .5, .5, 2.4, 60), 'spiralhand': ('Hand_Spiral', None, 0, .62, .5, 2.4, 60), 'spiralhand2': ('Hand_Spiral', None, -28, .70, .5, 2.4, 60), 'spiralpalm': ('Hand_Spiral', None, 180, .55, .5, 2.4, 60)}
+            'gloop': ('gloop', None, -14, .50, .50, 2.3, 60), 'gloopback': ('gloop', None, 30, .55, .50, 2.3, 60), 'paw': ('slap_paw', None, 0, .5, .5, 2.4, 60), 'spiralhand': ('Hand_Spiral', None, 0, .62, .5, 2.4, 60), 'spiralhand2': ('Hand_Spiral', None, -28, .70, .5, 2.4, 60), 'voidhand': ('Hand_Void', None, 0, .62, .5, 2.4, 60), 'spiralpalm': ('Hand_Spiral', None, 180, .55, .5, 2.4, 60)}
 def detailed(arm, old):                                                      # the full Meshy model on the game model's bones (matching as in blender/boss_mesh_hd.py), so the gold is smooth up close
     import numpy as np
     from mathutils import Matrix
@@ -49,7 +49,7 @@ for name in WANT:
     if who.startswith('Hand'):                                               # the shop hands: skin and gold bits, each with a colour and a glow picture (blender/hands.py)
         for m in meshes:
             for sl in m.material_slots:
-                mt = sl.material; mt.use_nodes = True; nt = mt.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .3; b.inputs['Emission Strength'].default_value = .12; pre = 'T_HandBits_' if 'Bits' in mt.name else 'T_Hand_'
+                mt = sl.material; mt.use_nodes = True; nt = mt.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .3; b.inputs['Emission Strength'].default_value = .12 if who == 'Hand_Spiral' else 1.0; pre = 'T_HandBits_' if 'Bits' in mt.name else 'T_Hand_'
                 for suf, inp in (('_C', 'Base Color'), ('_E', 'Emission Color')): t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(ROOT, 'blender', 'out', 'hands', pre + who[5:] + suf + '.png')); nt.links.new(t.outputs[0], b.inputs[inp])
         skip = True
     else: skip = False

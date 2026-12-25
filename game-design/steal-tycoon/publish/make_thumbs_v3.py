@@ -50,11 +50,11 @@ def A():                                                       # Common -> ???: 
     r = stars(r, ((1850, 740, 44), (1010, 150, 30), (1690, 130, 26))); m = Image.new('L', (W * 2, H * 2)); ImageDraw.Draw(m).polygon([(2 * 850, 0), (2 * W, 0), (2 * W, 2 * H), (2 * 690, 2 * H)], fill=255); im = Image.composite(r, l, m.resize((W, H), Image.LANCZOS))
     b = Image.new('L', (W * 2, H * 2)); ImageDraw.Draw(b).polygon([(2 * 838, 0), (2 * 862, 0), (2 * 702, 2 * H), (2 * 678, 2 * H)], fill=255); im.paste((255, 255, 255), mask=b.resize((W, H), Image.LANCZOS))
     im = word(im, 'COMMON', 372, 762, 172, (255, 255, 255), (196, 204, 220), rot=3); return word(im, '???', 1300, 745, 290, (255, 250, 150), (255, 150, 10), ink=20, edge=10, rot=-3, track=26)
-def B():                                                       # the steal: the Spiral hand from the Item Shop (zaiyh's pick) goes for him in a real lab, lit cyan so purple and gold stand out
+def B():                                                       # the steal: the Void hand from the Item Shop (zaiyh's pick) goes for him in a real lab, lit cyan so purple and gold stand out
     bg = Image.open(os.path.join(D, 'bg_lab.png')).convert('RGB').resize((W, H), Image.LANCZOS); bg = bg.crop((420, 120, 1380, 660)).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(5)); g = np.asarray(ImageEnhance.Contrast(bg.convert('L')).enhance(1.5)).astype(float)[..., None] / 255; bg = Image.fromarray(np.clip(np.array((0, 60, 110)) * (1 - g) + np.array((90, 235, 255)) * g, 0, 255).astype('uint8'))
     im = ImageChops.screen(bg, rays(1365, 420, (0, 0, 0), (10, 120, 130), (170, 240, 200), n=18)); im = vignette(im, .55)
-    im = put(im, cut('B'), 1375, 90, 1200, edge=10, glow=(190, 255, 240), eye=True); im = put(im, cut('spiralhand'), 470, 430, 640, ink=11, edge=12, glow=(255, 240, 150), rot=14)
-    im = stars(im, ((1810, 660, 40), (1700, 170, 28))); return word(im, 'STEAL HIM!', 450, 290, 188, (255, 255, 255), (255, 214, 40), ink=18, edge=9, edge_col=(255, 40, 90), rot=5)
+    im = put(im, cut('B'), 1375, 90, 1200, edge=10, glow=(190, 255, 240), eye=True); im = put(im, cut('voidhand'), 470, 430, 640, ink=11, edge=12, glow=(255, 70, 220), rot=14)
+    im = stars(im, ((1810, 660, 40), (1700, 170, 28))); return word(im, 'TAKE HIM!', 430, 290, 188, (255, 255, 255), (255, 214, 40), ink=18, edge=9, edge_col=(255, 40, 90), rot=5)
 def logo(im, cx, cy, k=1.0):
     return word(im, 'MONSTER LAB', cx, cy, int(230 * k), (255, 250, 150), (255, 160, 10), ink=int(20 * k), edge=int(10 * k), rot=2, track=4)
 def C(words=True):                                             # one star: his face and hands fill the picture
