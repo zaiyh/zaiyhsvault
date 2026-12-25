@@ -1684,7 +1684,9 @@ monster_lab_game := class(creative_device):
         Sleep(60.0)
         if (P.IsActive[], Bank(FriendsHere, P) = 0) then Notify(P, "Invite friends to your party: more money for each friend here!", ?Secs := 5.0)
 
-    FillSettings(P:player, W:WBP_Settings):void =
+    FillSettings(P:player, W:WBP_Settings, ?Sure:logic = false):void =
+        set W.ResetText = MakeMsg(if (Sure?) then "YES, WIPE IT" else "RESTART")
+        set W.ResetInfo = MakeMsg(if (Sure?) then "ARE YOU SURE? You will have nothing" else "Wipes your lab. You start over at $500")
         set W.MusicText = MakeMsg(if (MusicOff[P]?) then "OFF" else "ON")
         set W.SfxText = MakeMsg(if (SfxOff[P]?) then "OFF" else "ON")
         set W.FriendsText = MakeMsg(if (FriendsIn[P]?) then "ON" else "OFF")
@@ -1703,6 +1705,7 @@ monster_lab_game := class(creative_device):
 
     SettingsLoop(P:player, W:WBP_Settings)<suspends>:void =
         var Open:logic = true
+        var Sure:logic = false
         loop:
             if (not Open?) then break
             Pick := race:
@@ -1722,17 +1725,50 @@ monster_lab_game := class(creative_device):
                     W.FriendsBtnClick.Await()
                     5
                 block:
+                    W.ResetBtnClick.Await()
+                    6
+                block:
                     Sleep(5.0)
                     2
             if (Pick = 0) then set Open = false
+            else if (Pick = 6, Sure?):
+                ResetLab(P)
+                set Open = false
             else:
+                if (Pick <> 2) then set Sure = (if (Pick = 6) then true else false)   # the first press only asks; any other button takes it back
                 if (Pick = 3) then ToggleMusic(P)
                 if (Pick = 4) then ToggleSfx(P)
                 if (Pick = 5) then ToggleFriends(P)
                 if (Pick >= 3) then SavePlayer(P)
-                FillSettings(P, W)
+                FillSettings(P, W, ?Sure := Sure)
         if (PUI := GetPlayerUI[P]) then PUI.RemoveWidget(W)
         if (set StandOpen[P] = false) {}
+
+    # RESTART LAB (zaiyh 2026-12-25): everything earned in play goes back to a new player's start ($500). Kept: V-Bucks purchases and
+    # credits (VIP, lab looks, paid levels, fusions, queued waves), the Monster Book and its bonuses, used codes, the login calendar,
+    # daily quests, wheel timers, steals count and the settings switches.
+    ResetLab(P:player):void =
+        DropCarry(P)
+        ClearTraps(P)
+        if (L := LabOf[P], Lab := Labs[L]):
+            for (K -> C : Carrying, C.FromLab = L) do CancelCarry(K, C)   # a thief mid-steal must not keep a wiped monster
+            for (S -> Slot : Lab.Slots):
+                Idx := L * ShelvesPerLab + S
+                set Slot.Roll = false
+                set Slot.Busy = false
+                set Slot.Walking = false
+                set Slot.WalkId += 1   # ends its walk or its jar opening
+                set Slot.Level = 1
+                if (Jar := ShelfJars[Idx]) then Jar.Hide()
+                HideShelfTag(Idx)
+                ClearShelfMon(Idx)
+            set Lab.Pending = 0.0
+        if (set Cash[P] = lab_save{}.Cash, set Rebirths[P] = 0, set Tiers[P] = 1, set Luck[P] = 0, set Boost[P] = 0.0, set BestRarity[P] = -1) {}
+        if (set OwnedHands[P] = array{}, set Cloaks[P] = 0, set TrapStock[P] = 0, set HasSpeed[P] = false, set HasTurret[P] = false) {}
+        UseHand(P, 0)
+        SavePlayer(P)
+        Notify(P, "LAB RESTARTED: you start over with ${Short(lab_save{}.Cash)}", ?Secs := 6.0)
+        Print("ML reset: a player restarted their lab")
 
     # ---------- monster card: level up / sell ----------
     MaxLevel:int = 100
@@ -2592,7 +2628,9 @@ monster_lab_game := class(creative_device):
             if (Pick = 0):
                 set Open = false
             else if (Pick = 2):
+                Before := Bank(FuseUses, P)
                 Msg := DoFuse(P)
+                if (Bank(FuseUses, P) < Before) then set Open = false   # fused: close, so the result message and the lab are in view (zaiyh never saw it, playtest 6)
                 # No free fusion: the FUSE press opens Epic's purchase window (odds are on this screen).
                 if (Msg = "BUY", Low := FuseTiers[if (X := FuseTier[P]) then X else 0], Low < 5):   # nobody should pay V-Bucks for a cheap tier
                     FillFuse(P, W, "No free fusions left. Free fusions come from the Lucky Wheel")
@@ -2636,7 +2674,9 @@ monster_lab_game := class(creative_device):
             if (Home := ShelfHome[L * ShelvesPerLab + S0]) then PlaceJar(L, S0, Roll, Home.Translation, -1)
             Milestone(P, Rar)
             SavePlayer(P)
-            Notify(P, "FUSION: you made {JarLabel(Roll)}!")
+            Notify(P, "FUSION: you made {JarLabel(Roll)}! It is on a plinth in your lab", ?Secs := 6.0)
+            Cry(Roll, array{P})
+            Print("ML fuse: 3 {TierName(T)} -> {JarLabel(Roll)} on plinth {S0}, model {if (ShelfMon[L * ShelvesPerLab + S0]?) then "ok" else "MISSING"}")
             if (Rar > T) then "JACKPOT! {JarLabel(Roll)}" else "You got {JarLabel(Roll)}"
         else ""
 

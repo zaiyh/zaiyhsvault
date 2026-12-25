@@ -24,6 +24,10 @@ On this test schedule every event also drops one top monster (Secret, Extraordin
 | 13 | Any time | Spin the wheel, then type 7777 on the code pad and spin again | The code skips the wait |
 | 14 | Any time | Codes 1000, 1313, 3333, then one of them a second time | $25K, +5 luck, 1 free fusion, then "already used" |
 | 15 | Any time | Get 3 Rare or better monsters, open Fusion, use the free fusion | 3 go in, 1 comes out |
+
+Row 15 again, changed 2026-12-25: the fusion screen now closes by itself and says "FUSION: you made ... It is on a plinth in your lab".
+The new monster stands where your weakest of the three stood. New: Settings stand, red RESTART button, press, then "YES, WIPE IT":
+every plinth empty, cash $500, rebirths and luck 0; lab looks, VIP and the Monster Book stay. Do this one last.
 | 16 | Any time | Own every Common, then open the Monster Book | "EVERY Common MONSTER FOUND! +5% money forever", and the goal says DONE |
 | 17 | Before 21:00 | Look at the Saturday board beside the wheel, both sides | It counts down and the text fits the dark strip |
 | 18 | About 21:00 | LAB MELTDOWN | x2 money, a Mythic or Secret comes out, a warning about 30 seconds in, a ??? about 90 seconds in |
