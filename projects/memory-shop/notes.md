@@ -146,3 +146,8 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   streetlight (it contains the word "approved"; the hook cannot tell a session message from his typing). Neither chat
   relied on it. Fixed the same day by the Streetlight chat on zaiyh's "Yes, fix it" (commit ba97d8e0): the hook now
   ignores messages from other sessions and from the app.
+- Streetlight's long recording started 13:34 and runs to about 15:00: no Blender and no Studio from this chat until
+  it says so. Text-only work in that time: `studio/cast.luau` (fifteen rigs re-dressed from approved masters into
+  ServerStorage.MS_Cast, lineup at x = 61000; copied from Streetlight's loader, NOT RUN; its return lists every rig's
+  accessories so a hat that did not replace the hair shows on the first run). Master for each is in cast.md.
+  Mr. Dunn from Nate is my pick, flagged in cast.md for the lineup sheet.

@@ -42,6 +42,23 @@ Dad is never shown.
 | Fishermen | eyes down, pity |
 | Lady | cheerful (never changes: she does not know what she lost) |
 
+## Which approved master each one is built from (2026-12-25, `studio/cast.luau`, not yet run)
+Every head is one zaiyh has already approved (ServerStorage.ED_Cast); what is new is hair, hat and clothes.
+| Who | Master | Size |
+|---|---|---|
+| The boy | Eli | 0.86 |
+| Mum | Mom (Eli's face family), new low bun | 1.0 |
+| Mr. Dunn | Nate, grown to adult size, his own round glasses, hair tinted grey | 1.04 |
+| The lady / her husband | A2 / A1 | 1.0 / 1.04 |
+| Fishermen 1, 2, 3 | OrangeMan, Guard, A4 (grey hair under the peaked cap) | 1.04, 1.04, 1.02 |
+| Queue: old man, girl, woman, man | Kemp, S2, LunchLady, S7 | 1.02, 0.78, 1.0, 1.04 |
+| Street: shopkeeper, woman with a basket, boy | S4, A3, S5 | 1.04, 1.0, 0.8 |
+
+**Mine, his to keep or change at the lineup sheet:** Mr. Dunn is built from Nate (dark skin, round glasses, short curly
+hair gone grey) instead of the "swept grey hair" I wrote first. Reason: the only older-man master is A4, and both
+Mr. Harlan and Mr. Pike came from it; Nate makes Mr. Dunn a different man at a glance and the glasses are already
+his. If the lineup shows a boy's face on a man's body, he goes back to A4 with swept grey hair and no moustache.
+
 ## Still to do
 Heads and extras picked 2026-12-25 from `hair2.jpg` and the shirt and trouser sheets (thumbnails only). Men's hair
 was thin in the searches, so three extras wear hats: if a hat leaves a bare head from above, it gets a hair under it.
