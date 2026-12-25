@@ -289,3 +289,17 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 - Terrain: FillBlock cannot cut a mound precisely; ReadVoxels of a good strip + WriteVoxels over the bad one does.
 - Portrait frame: at a full shot the frame is about 3.5 studs wide, one R6 with arms is 4. Two people only fit
   stacked in depth, the back one higher (lens above them) or to one side and partly covered.
+
+- STORYBOARD SENT (2026-12-25 05:26): all 65 shots staged in `studio/v2_body.lua` (s8-s65) on top of the approved
+  first scene; `studio/build_v2.py` writes `V2Shots.lua` (2,116 frames, end time read from words.json);
+  `studio/v2_checks.sh` runs overlap, tech and shot_mix in under a minute; `studio/v2_story.py` makes the storyboard
+  (middle frame + words), `studio/v2_sheet.py` the first/middle/last sheets. Numbers at send: look_check PASS (0.88x
+  sharp, 0.87x detail, 0.94x bright, black 18.1 vs 18.0), overlap 0, tech PASS, shot_mix W23 F31 M35 C3 I8.
+  look_deep on the 195 stills: 15 of 36 lines off, mostly the warm rooms (warmth 2.28x, shadow warmth 4.67x), fewer
+  small lights (0.49x) and no sky (0.03x). Rooms stay warm: he was asked warm or cool and did not pick.
+- STAGING DIFFERS FROM THE PLAN, told to him: s13 widow stays on the step (bakery doorway is solid brick); s26/s27
+  swapped setups (lamp 5 hangs at y 20-22, too high to see from any seat, so "went out" is shot from the road with the
+  lamp over their lit window and the family acting inside); s57 cap on the chair, not the hook; number 5's table raised
+  0.46 so seated legs fit under it; the jug moved off the line to the girl's face.
+- NEXT: reviewer on `out/streetlight/v2f_sheet_*.jpg`, fix and re-check on stills, then ONE raw recording of 2,116
+  frames (about 70 min) graded in batches while it records, then the edit.
