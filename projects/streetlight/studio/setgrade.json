@@ -1,0 +1,5 @@
+{
+ "wick": {"GAIN": 0.81, "COOL": 0.114, "LIFT": 0.437, "BP": 0.029, "GAMMA": 0.254, "GBP": 0.014, "GMID": 0.95, "GWARM": 0.032, "GSAT": 0.088, "GSOFT": 0.439, "SHARP": 0.2},
+ "kitchen": {"GAIN": 1.027, "COOL": 0.056, "LIFT": 0.446, "BP": 0.033, "GAMMA": 0.155, "GBP": 0.017, "GMID": 1.048, "GWARM": 0.01, "GSAT": 0.042, "GSOFT": 0.329, "SHARP": 0.2},
+ "hall": {"GAIN": 1.038, "COOL": 0.068, "LIFT": 0.426, "BP": 0.016, "GAMMA": 0.27, "GBP": 0.003, "GMID": 1.03, "GWARM": 0.007, "GSAT": 0.031, "GSOFT": 0.339, "SHARP": 0.2}
+}

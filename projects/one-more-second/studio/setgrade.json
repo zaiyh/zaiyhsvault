@@ -2,8 +2,8 @@
  "mapledusk": {"GAIN": 1.0, "COOL": 0.075, "LIFT": 0.32, "BP": 0.17, "GAMMA": 0.035, "GBP": 0.07, "GMID": 1.05, "GWARM": 0.0, "GSAT": -0.008, "GSOFT": 1.0, "SHARP": 0.25},
  "corridor": {"GAIN": 1.15, "COOL": 0.1, "LIFT": 0.45, "BP": 0.012, "GAMMA": 0.45, "GBP": 0.0, "GMID": 0.92, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 0.7, "SHARP": 0.2},
  "room12": {"GAIN": 1.08, "COOL": 0.1, "LIFT": 0.45, "BP": 0.03, "GAMMA": 0.42, "GBP": 0.0, "GMID": 0.94, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 0.8, "SHARP": 0.2},
- "entry": {"GAIN": 1.091, "COOL": 0.094, "LIFT": 0.381, "BP": 0.049, "GAMMA": 0.443, "GBP": 0.02, "GMID": 0.95, "GWARM": 0.002, "GSAT": -0.1, "GSOFT": 0.249, "SHARP": 0.2},
- "hall": {"GAIN": 1.148, "COOL": 0.096, "LIFT": 0.398, "BP": 0.03, "GAMMA": 0.458, "GBP": 0.005, "GMID": 0.95, "GWARM": 0.008, "GSAT": -0.1, "GSOFT": 0.249, "SHARP": 0.2},
- "storage": {"GAIN": 1.175, "COOL": 0.096, "LIFT": 0.398, "BP": 0.03, "GAMMA": 0.368, "GBP": 0.005, "GMID": 0.987, "GWARM": 0.033, "GSAT": -0.054, "GSOFT": 0.249, "SHARP": 0.2},
- "storagedark": {"GAIN": 1.175, "COOL": 0.096, "LIFT": 0.398, "BP": 0.03, "GAMMA": 0.368, "GBP": 0.005, "GMID": 0.987, "GWARM": 0.033, "GSAT": -0.054, "GSOFT": 0.249, "SHARP": 0.2}
+ "entry": {"GAIN": 1.0, "COOL": 0.1, "LIFT": 0.45, "BP": 0.03, "GAMMA": 0.36, "GBP": 0.0, "GMID": 0.97, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 1.0, "SHARP": 0.2},
+ "hall": {"GAIN": 1.0, "COOL": 0.1, "LIFT": 0.45, "BP": 0.03, "GAMMA": 0.36, "GBP": 0.0, "GMID": 0.97, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 1.0, "SHARP": 0.2},
+ "storage": {"GAIN": 1.05, "COOL": 0.1, "LIFT": 0.5, "BP": 0.02, "GAMMA": 0.42, "GBP": 0.0, "GMID": 0.96, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 1.0, "SHARP": 0.2},
+ "storagedark": {"GAIN": 1.05, "COOL": 0.1, "LIFT": 0.5, "BP": 0.02, "GAMMA": 0.42, "GBP": 0.0, "GMID": 0.96, "GWARM": 0.01, "GSAT": 0.02, "GSOFT": 1.0, "SHARP": 0.2}
 }

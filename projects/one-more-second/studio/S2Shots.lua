@@ -16,7 +16,7 @@ local FACEACC = { Eli = "Accessory (seriousboyfaceAccessory)", Nate = "Cute Frec
 -- One More Second's own emotion faces (assets/roblox/talkfaces/oms/ids.json, drawn by oms_faces.py; zaiyh 2026-12-23:
 -- "the facial expressions need to match the scene"). The Eyes Down Eli_shocked2 / worried2 keep his half-shut eyes: not used here.
 for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_strain = "rbxassetid://88611801884295",
-  Eli_worry = "rbxassetid://100933023444794", Eli_grin = "rbxassetid://83250187734045", Eli_smile = "rbxassetid://80271333612496",
+  Eli_worry = "rbxassetid://112235815289977", Eli_grin = "rbxassetid://83250187734045", Eli_smile = "rbxassetid://80271333612496",
   Mia_scared = "rbxassetid://115543414597410" } do FACES[k] = v end
 
 

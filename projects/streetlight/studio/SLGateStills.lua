@@ -1,0 +1,226 @@
+-- Streetlight look-gate stills for the recorder (portrait, camera rolled 90 like the real shots): 6 per set WITH the
+-- cast posed in it (stage 3 gate). workspace attribute GateSet picks the set: lane, kitchen, hall, dinner.
+-- Not the shot plan: these frames only measure each set's look (tune_check / look_check) with people in it.
+-- Helpers copied from projects/one-more-second/studio/OMSGateStills.lua (same rigs, same solve).
+-- All positions are PLAN coordinates (x east, z north); Roblox X = 52000 - x.
+local SS = game:GetService("ServerStorage")
+local R = require(SS.SetRigs:Clone())
+local Moods = require(SS.SLMoods:Clone())
+local CAST = SS.SL_Cast
+local V, rad = Vector3.new, math.rad
+local cam = workspace.CurrentCamera
+local FACES = game:GetService("HttpService"):JSONDecode(SS.EDFaces.Value)   -- assets/roblox/talkfaces/eyesdown/ids.json
+local FACEACC = { Eli = "Accessory (seriousboyfaceAccessory)", Nate = "Cute Freckle Face", Kemp = "Accessory (Meshes/kawaiAccessory)",
+  Mom = "Anime Face Girl", LunchLady = "Anime Face", Mia = "Accessory (Blue Girl)" }
+-- The boy wears Eli's head, so he gets all of Eli's One More Second faces (assets/roblox/talkfaces/oms/ids.json; zaiyh 2026-12-23:
+-- "the facial expressions need to match the scene"). The Eyes Down Eli_shocked2 / worried2 keep his half-shut eyes: not used here.
+for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186" } do FACES[k] = v end
+
+
+---------------------------------------------------------------- rigs
+local A = workspace:FindFirstChild("SLActors") or Instance.new("Folder"); A.Name = "SLActors"; A.Parent = workspace
+local used = {}
+local function hash(s) local h = 0; for i = 1, #s do h = (h * 31 + s:byte(i)) % 1000003 end; return h / 1000003 end
+local function joint(r, n) return r.Torso:FindFirstChild(n) or r.HumanoidRootPart:FindFirstChild(n) end
+local function rest(m) local c = m:GetAttribute("RestC0"); if not c then c = m.C0; m:SetAttribute("RestC0", c) end; return c end
+local function resetJoints(r) for _, m in r:GetDescendants() do if m:IsA("Motor6D") and m:GetAttribute("RestC0") then m.C0 = m:GetAttribute("RestC0") end end end
+local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude
+local function ground(x, z, y0)
+  rp.FilterDescendantsInstances = { A }
+  local r = workspace:Raycast(V(x, y0, z), V(0, -40, 0), rp)
+  return r and r.Position.Y or y0 - 10
+end
+local function actor(who, k)
+  local key = k or who
+  local r = A:FindFirstChild(key)
+  if not r then r = CAST[who]:Clone(); r.Name = key; r.Parent = A end
+  used[r] = true; resetJoints(r)
+  return r
+end
+local function put(r, x, y0, z, tx, tz, opt)
+  opt = opt or {}
+  local s = r:GetScale()
+  local g = opt.y or ground(x, z, y0)
+  local p = V(x, g + 3 * s + (opt.dy or 0) * s, z)
+  r:PivotTo(CFrame.lookAt(p, V(tx, p.Y, tz)))
+  return p
+end
+local function clip(r, name, t) R.clip(r, name, (t or 0) + hash(r.Name) * 5) end
+local function arm(r, side, up, out)
+  local m = joint(r, side == "R" and "Right Shoulder" or "Left Shoulder"); local sg = side == "R" and 1 or -1
+  m.C0 = rest(m) * CFrame.Angles(0, 0, rad(up) * sg) * CFrame.Angles(-rad(out or 0) * sg, 0, 0); m.Transform = CFrame.identity
+end
+local function bend(r, fwd, turn) local m = joint(r, "RootJoint"); m.C0 = rest(m) * CFrame.Angles(-rad(fwd or 0), 0, rad(turn or 0)); m.Transform = CFrame.identity end
+local function head(r, up, turn) local m = joint(r, "Neck"); m.C0 = rest(m) * CFrame.Angles(-rad(up or 0), 0, rad(turn or 0)); m.Transform = CFrame.identity end
+local function hips(r, a)
+  for n, sg in { ["Right Hip"] = 1, ["Left Hip"] = -1 } do local m = joint(r, n); m.C0 = rest(m) * CFrame.Angles(0, 0, rad(a) * sg); m.Transform = CFrame.identity end
+end
+local function solve(r)
+  local root = r:FindFirstChild("HumanoidRootPart"); if not root then return end
+  if not r:GetAttribute("AllAnchored") then
+    for _, p in r:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end
+    r:SetAttribute("AllAnchored", true)
+  end
+  local js = {}
+  for _, j in r:GetDescendants() do
+    if (j:IsA("JointInstance") or j:IsA("WeldConstraint")) and j.Part0 and j.Part1 and j.Part0:IsDescendantOf(r) and j.Part1:IsDescendantOf(r) then js[#js + 1] = j end
+  end
+  local wo = {}
+  for _, j in js do if j:IsA("WeldConstraint") then
+    local o = j:GetAttribute("Off"); if not o then o = j.Part0.CFrame:ToObjectSpace(j.Part1.CFrame); j:SetAttribute("Off", o) end
+    wo[j] = o end end
+  local done, changed = { [root] = true }, true
+  while changed do
+    changed = false
+    for _, j in js do
+      local a, b = j.Part0, j.Part1
+      local off = j:IsA("WeldConstraint") and wo[j] or (j.C0 * (j:IsA("Motor6D") and j.Transform or CFrame.identity) * j.C1:Inverse())
+      if done[a] and not done[b] then b.CFrame = a.CFrame * off; done[b] = true; changed = true
+      elseif done[b] and not done[a] then a.CFrame = b.CFrame * off:Inverse(); done[a] = true; changed = true end
+    end
+  end
+end
+local PRE = {}   -- face textures to preload before the first frame (a fresh TextureID rendered blank in frame 0)
+local function face(r, who, emo)
+  local id = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or "")]; if not id then return end
+  local a = r:FindFirstChild(FACEACC[who]); local h = a and a:FindFirstChild("Handle")
+  if h and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end
+end
+-- Every face texture is held by a Decal in the place and loaded before the first frame. Preloading the id strings
+-- alone left a face blank grey on the first frames that used it (2026-12-23: new emotion faces, s5-s7 stills).
+local function preFaces()
+  local CP = game:GetService("ContentProvider")
+  local f = workspace:FindFirstChild("SLFacePre"); if f then f:Destroy() end
+  f = Instance.new("Part"); f.Name = "SLFacePre"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.Size = V(1, 1, 1); f.Transparency = 1
+  f.CFrame = CFrame.new(0, -950, 0)
+  local list, bad = {}, {}
+  for k, v in FACES do local d = Instance.new("Decal"); d.Name = k; d.Texture = v; d.Parent = f; list[#list + 1] = d end
+  f.Parent = workspace
+  CP:PreloadAsync(list, function(id, st) if st ~= Enum.AssetFetchStatus.Success then bad[#bad + 1] = id .. " " .. st.Name end end)
+  local t = os.clock(); while CP.RequestQueueSize > 0 and os.clock() - t < 8 do task.wait() end
+  task.wait(1)
+  workspace:SetAttribute("SLFaceBad", table.concat(bad, "; "))
+  if #bad > 0 then warn("faces not loaded: " .. table.concat(bad, "; ")) end
+end
+-- seated at a desk: seat top y, facing (tx, tz); hips 90, a breathing upper body (the Mixamo sitting clips slump)
+local function sit(r, x, seatY, z, tx, tz, t)
+  put(r, x, seatY + 2, z, tx, tz, { y = seatY, dy = -1.5 }); clip(r, "breathing_idle", t or 0); hips(r, 90)
+end
+
+
+---------------------------------------------------------------- sets
+local function Wp(x, z, y) return V(52000 - x, y or 0, z) end
+FACEACC.Boy = FACEACC.Eli; FACEACC.Mum = FACEACC.Mom
+local function bface(r, emo) local a = r:FindFirstChild(FACEACC.Eli); local id = FACES["Eli_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
+local function mface(r, emo) local a = r:FindFirstChild(FACEACC.Mom); local id = FACES["Mom_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
+----------------------------------------------------------------- fireflies: the small lights in the air (living world)
+-- tune_check 2026-12-24: Old Souls shows 40-70 small lights a frame; our close shots in the town showed 0-11 (no sky,
+-- no bulbs in frame). A drift of fireflies BEHIND whoever the lens looks at (never between the lens and a face), fixed
+-- in the world for the length of a shot: p, l = where the shot's lens starts and what it looks at (constants of the
+-- shot, so the lens moves past them properly). Each one slides sideways with T and wraps outside the frame.
+local FLIES
+local function fireflies(T, p, l, vfov, floorY, span)   -- span = how deep the drift is behind l (9 studs; less when a wall is close behind)
+  if not FLIES then
+    local f = workspace:FindFirstChild("SLFireflies"); if f then f:Destroy() end
+    f = Instance.new("Folder"); f.Name = "SLFireflies"; f.Parent = workspace; FLIES = {}
+    for i = 1, 100 do
+      local q = Instance.new("Part"); q.Name = "Firefly"; q.Shape = Enum.PartType.Ball; q.Material = Enum.Material.Neon
+      q.Color = Color3.fromRGB(255, 252, 222); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false; q.CastShadow = false
+      q.Parent = f; FLIES[i] = q
+    end
+  end
+  local fw = Vector3.new(l.X - p.X, 0, l.Z - p.Z); local D = fw.Magnitude; fw = fw.Unit
+  local rt = Vector3.new(-fw.Z, 0, fw.X)
+  span = span or 9
+  local half = 1.3 * (D + span + 0.6) * math.tan(rad(vfov or 44) / 2) * 9 / 16      -- a third wider than the frame at their far side
+  for i, q in FLIES do
+    local h1, h2, h3, h4 = hash("ffa" .. i), hash("ffb" .. i), hash("ffc" .. i), hash("ffd" .. i)
+    local dep = D + 0.6 + span * h2 + 0.4 * math.sin(T * 0.5 + i)
+    local lat = ((h1 + ((i % 2 == 0) and 1 or -1) * T * (0.012 + 0.014 * h4)) % 1 - 0.5) * 2 * half
+    local y = math.max((floorY or 9.0) + 0.3, l.Y - 2.5 + 8 * h3 + 0.3 * math.sin(T * 0.9 + i * 1.7))
+    local sz = dep * (0.0034 + 0.0018 * h4)                                 -- the same few pixels at any distance
+    q.Size = Vector3.new(sz, sz, sz); q.Position = Vector3.new(p.X, y, p.Z) + fw * dep + rt * lat
+  end
+end
+local function firefliesOff() if FLIES then for _, q in FLIES do q.Position = Vector3.new(0, -940, 0) end end end
+
+local VF = 44
+local SETS = {}
+-- stand an actor: plan x, z, looking at plan tx, tz; y0 = a height above the floor there and under any ceiling
+local function at(who, x, z, tx, tz, y0, cl, t, key) local r = actor(who, key); put(r, 52000 - x, y0, z, 52000 - tx, tz); clip(r, cl or "breathing_idle", t or 0); return r end
+local function seat(who, x, z, tx, tz, y0, t) local r = actor(who); local sy = ground(52000 - x, z, y0); sit(r, 52000 - x, sy, z, 52000 - tx, tz, t); return r end
+
+SETS.lane = { mood = "wick", stage = function()
+  local b = at("Boy", -4.5, 145.1, -10, 147.2, 16, "breathing_idle", 0.2); head(b, 24, 0); bface(b, "worry")   -- at the road's edge under his own lamp (Lamp_7 at -10, 147.2), looking up at it
+  at("Carter", 2.5, 118, 2.5, 220, 16, "walk_in_place", 0.3); at("Widow", -6.6, 99, 0, 99, 14, "breathing_idle", 0.6)
+  at("Baker2", 6.4, 131, 0, 140, 16, "talking_general", 0.4); at("LaneKid1", 3.6, 163, 3.6, 100, 16, "run_in_place", 0.2); at("LaneKid2", 5.4, 166, 5.4, 100, 16, "run_in_place", 0.7)
+end, cams = {
+  { V = { 2, 12.5, 136 }, L = { -8, 14, 148 } },                -- the street with the boy under his lamp
+  { V = { -9.3, 12.3, 148.0 }, L = { -4.5, 12.7, 145.1 } },      -- the boy, lens under his eye line
+  { V = { -0.4, 10.4, 142.6 }, L = { -10, 20, 147.2 } },         -- up at his lamp past him
+  { V = { 0, 10.5, 96 }, L = { 0, 15, 230 } },                  -- up Lamp Street to the works
+  { V = { 2, 15, 196 }, L = { -2, 9, 110 } },                   -- back down the street
+  { V = { 5, 12.6, 141 }, L = { -12, 13.5, 148 } },             -- number 7 and its lamp, the boy on the road
+} }
+SETS.kitchen = { mood = "kitchen", stage = function()
+  local m = at("Mum", -19.7, 147.6, -10, 147.6, 14, "breathing_idle", 0.3); bend(m, 8, 0); arm(m, "R", 40, 30); arm(m, "L", 40, 30); mface(m, "happy")   -- at the counter under the window, hands on the lunchbox
+  local b = at("Boy", -24.5, 149.5, -19.7, 147.6, 14, "breathing_idle", 0.6); bface(b, "worry")
+end, cams = {
+  { V = { -11, 14.2, 146.6 }, L = { -19.9, 14, 147.6 } },        -- from the verge through the window: Mum at the counter
+  { V = { -12.5, 14.6, 149.2 }, L = { -19.9, 14, 147.6 } },    -- Mum from the side
+  { V = { -27.4, 13.8, 155 }, L = { -19, 13, 147.5 } },          -- across the kitchen to the window and the lamp outside
+  { V = { -20.0, 13.1, 150.2 }, L = { -24.5, 13.2, 149.5 } },   -- the boy watching her
+  { V = { -27.2, 14.2, 145 }, L = { -19.5, 13, 150 } },          -- from the back corner
+  { V = { -18.2, 15.6, 150.6 }, L = { -18.8, 12.8, 147.6 } },   -- her hands on the counter
+} }
+SETS.hall = { mood = "hall", stage = function()
+  local b = at("Boy", -1, 252.5, -1, 258, 22, "breathing_idle", 0.2); head(b, 14, 0); bface(b, "awe")
+  at("Pike", -7.5, 249, -1, 252.5, 22, "breathing_idle", 0.7)
+end, cams = {
+  { V = { -1, 19.6, 244.5 }, L = { -1, 21.5, 256 } },            -- from behind the boy to the wall of switches
+  { V = { -5.2, 18.9, 255.7 }, L = { -1.1, 19.0, 252.5 } },      -- the boy's face lit by the bulbs
+  { V = { -3.2, 19.7, 252.9 }, L = { -7.2, 19.4, 248.7 } },      -- Mr. Pike by his chair and window
+  { V = { 9.5, 20, 242.5 }, L = { -6, 19, 256 } },               -- diagonal across the hall
+  { V = { 6.5, 17.6, 253 }, L = { 9.8, 16.8, 256.5 }, f = 38 },         -- the old unnamed switch
+  { V = { 4, 19.8, 246 }, L = { -4.5, 19.3, 251 } },             -- the boy and Mr. Pike
+} }
+SETS.dinner = { mood = "dinner", stage = function()
+  seat("Kid5a", -19.1, 129.2, -21.9, 129.2, 13.5, 0.2); seat("Kid5b", -19.1, 125.6, -21.9, 125.6, 13.5, 0.6)   -- backs to the window
+  seat("Dad5", -21.9, 132.4, -21.9, 127.4, 13.5, 0.9); seat("Mum5", -21.9, 122.6, -21.9, 127.4, 13.5, 0.4)
+  at("Gran5", -25.4, 124.6, -21.9, 127.4, 13.5, "talking_general", 1.2)   -- by the hearth: the fifth place is the baby's high chair
+end, cams = {
+  { V = { -10.6, 14.4, 130.2 }, L = { -21.9, 13.8, 127.4 } },    -- from the street through the window, their lamp side
+  { V = { -28, 15.2, 133 }, L = { -20.5, 13.2, 126.5 } },        -- the table from the back corner
+  { V = { -24.4, 14.0, 131.2 }, L = { -19.1, 13.6, 129.4 } },   -- a child, the dark window behind
+  { V = { -23.0, 13.3, 128.9 }, L = { -21.9, 14.4, 132.3 } },   -- Dad at the end of the table
+  { V = { -17.0, 15.6, 133.4 }, L = { -23.5, 13.2, 126 } },        -- over the children to the room
+  { V = { -22.4, 13.4, 126.6 }, L = { -25.3, 13.7, 124.5 } },     -- Gran by the fire
+} }
+
+local M = {}
+local function set() return SETS[workspace:GetAttribute("GateSet") or "lane"] end
+function M.count() return #set().cams end
+local CUR
+function M.frame(i)
+  local name = workspace:GetAttribute("GateSet") or "lane"
+  local s = set(); local c = s.cams[i + 1]
+  Moods.apply(s.mood)
+  if CUR ~= name then
+    table.clear(used); s.stage(); CUR = name
+    for _, r in A:GetChildren() do if not used[r] then r:PivotTo(CFrame.new(0, -900, 0)) else solve(r) end end
+    s.stage()
+    for r in used do if r:IsA("Model") and r:FindFirstChild("HumanoidRootPart") then solve(r) end end
+    game:GetService("ContentProvider"):PreloadAsync(PRE); table.clear(PRE); task.wait(1)
+  end
+  local cf = CFrame.lookAt(Wp(c.V[1], c.V[3], c.V[2]), Wp(c.L[1], c.L[3], c.L[2]))   -- cams are in PLAN coordinates { x, y, z }
+  local vf = c.f or VF
+  cam.CameraType = Enum.CameraType.Scriptable
+  cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
+  cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16))
+  M.view = { cf = cf, vfov = vf }
+  if s.mood == "wick" then fireflies(0, Wp(c.V[1], c.V[3], c.V[2]), Wp(c.L[1], c.L[3], c.L[2]), vf) else firefliesOff() end
+  return string.format("%d %s set=%s", i, name, s.mood)   -- set= picks the REC_SETGRADE entry
+end
+function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
+function M.finish() cam.CameraType = Enum.CameraType.Fixed; firefliesOff() end
+return M
