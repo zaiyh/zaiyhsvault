@@ -1,6 +1,6 @@
 # Memory Shop: shot plan
 
-Written 2026-12-25 for zaiyh's plan_yes. Paper only: no camera has been placed, nothing is built and nothing has been
+Written 2026-12-25. APPROVED by zaiyh the same day: "Yes, keep all five" (all five of my picture ideas stay). Paper only: no camera has been placed, nothing is built and nothing has been
 filmed (Roblox Studio is recording Streetlight). Reads with [sets.md](sets.md) and [cast.md](cast.md). Seconds come
 from `words.json` (voice take 1, last word at 68.39 s). If the voice changes, re-time with `scripts/plan_count.py`.
 The table rows live in `studio/mkplan.py` (edit there, rebuild, recount).

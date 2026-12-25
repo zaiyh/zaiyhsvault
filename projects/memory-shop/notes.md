@@ -89,7 +89,7 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   (last 7 words 1.96 s -> 1.63 s): zaiyh's call, not touched.
 - Nobody has listened to it. `audio/memory-shop/` is gitignored. First word at 0.30 s: trim in the mix.
 
-## Shot plan on paper (2026-12-25, waiting for plan_yes)
+## Shot plan on paper (2026-12-25, APPROVED: zaiyh "Yes, keep all five")
 - `shots.md`: 63 shots, 0.92 a second of voice, median 1.00 s, longest 2.20 s (the last, with its black), mix W 25 /
   F 29 / M 21 / I 17 / C 8, five close-ups (s5, s32, s46, s51, s53), 228 of 228 words in order, no setup 3 in a row.
   Rows live in `studio/mkplan.py`.
@@ -102,3 +102,6 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - Not done, and said: nothing is built or checked in Studio; the Old Souls clip notes are reused from the earlier
   plans; the two comparison sheets of stage 5 wait for staged shots and gate stills.
 - Cast: heads and extras picked from thumbnails (cast.md).
+- PLAN YES 2026-12-25: "Yes, keep all five". All five picture ideas stay (handprints, oilskin, own-hand jar label,
+  new red bike at dawn, door bell at the end). One shop stays. Paper size is now binding: a shot staged closer than its
+  row is re-staged, never recorded.
