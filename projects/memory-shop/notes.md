@@ -1,0 +1,68 @@
+# Memory Shop: notes
+
+## Decisions
+- 2026-12-24 zaiyh picked the idea and the length: "Start memory shop. Write the ~1 min script and title options,
+  alongside Streetlight". "Alongside Streetlight" is his word for script work in parallel (stage 0). Nothing in Studio
+  is touched for this video while Streetlight is being recorded there.
+- The idea came from a vidIQ idea run and a 20-idea panel in the same chat (2026-12-24), pitched first WITHOUT the
+  master prompt. zaiyh: "did we read the master prompt before completing this?" The first pick (borrowing hours,
+  little sister in danger) was dropped as too close to One More Second. This one was re-pitched by his rules.
+- Asked once, with suggested answers, and not changed by him when he started the script. Assumed until he says
+  otherwise: music = the two One More Second songs, swap on the turning line; references = Old Souls only; no musts.
+- `gates.json` is NOT created yet (my call, told to zaiyh). The session hook treats the most recently changed open
+  gates.json as the live video, so a new one here would make the Streetlight chat's next brief say "LIVE VIDEO:
+  memory-shop". Create it when Streetlight is closed or at `script_yes`, whichever he says.
+
+## Story in 3 sentences
+In his town you pay for things with memories, and a boy sold the worst day of his life for the red bike his dad
+promised him. He waits at the dock for Dad's boat, which never comes, and at home finds forty identical red bikes in
+the shed, each with a note in his own handwriting: Dad's boat sank. Finding out IS the worst day, he has sold it every
+single time, and now he has a new one and the shop opens at nine.
+
+## The loop (so the shots and any later edit keep it straight)
+- Evening: he finds out (shed, notes). That day becomes his worst day. He writes a note and ties it to that day's bike.
+- Next morning: Mum walks him to school; he slips away; at nine he sells yesterday to Mr. Dunn for a red bike. Gone
+  with it: finding out, yesterday's bike, the shed. He believes Dad's boat is due at six today.
+- On screen: exactly forty bikes in the shed. Today's bike stays outside until the note line; note forty-one goes on it.
+- The narrator tells it from that night, so nothing he says may be false to someone who knows the ending
+  ("was due at six", "don't remember a single thing about it").
+
+## Plants and payoffs
+- "the worst day of my life" (0 s) -> "That was my worst day. Finding out about Dad." -> "a new worst day".
+- "See you tomorrow" -> "Mr. Dunn opens at nine."
+- The jar with my name, nearly full (Clink at frame 0) -> "still room in my jar".
+- The lady who paid with her wedding day and walked past her husband -> why selling one day wipes what it taught him.
+- "I couldn't wait" + "I walked you to school" -> he slips away every morning.
+- The fishermen who won't look at him, Mum looking at the shed -> the forty bikes.
+
+## Open for the comments (needs zaiyh's yes)
+Does he go back at nine and sell it again; would you? The last line points at it and does not answer it.
+
+## What changed from the idea he picked
+- The hook is the bike trade, where the pitch had the locker code spent on a donut: the donut hook could not be re-read
+  by the ending and had no loved person in it.
+- The 41 notes are tied to forty red bikes in the shed, where the pitch had a shoebox under the bed.
+- The bad memory is one day (finding out about Dad), where the pitch had several small ones (a failed test, bees,
+  a kid called Rook): one rule, one secret, three named people.
+
+## Hour plan (sent 2026-12-24 with the script)
+Script and voice 0.5 h, sets and look 1 h, shot plan 0.5 h, first scene 0.5 h, storyboard stills 0.5 h, recording
+about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for Streetlight to free Roblox Studio.
+- Script stage: started 22:33, draft 1 at 22:40, second pass 22:43, three-checker round and fixes, two-checker
+  re-score, three word fixes, sent 23:00. Actual 0.45 h against 0.5 h (voice-over not made: it waits for his yes).
+
+## Script check (draft sent to zaiyh 2026-12-24 23:00, 228 words = 1:07 at 205 wpm)
+`script_check.py --family mystery`: median sentence 5, longest 17, 36 % of sentences 4 words or fewer, 4 quoted lines,
+0 five-word runs shared with a sample, no taken names.
+
+## Independent checks before sending (2026-12-24)
+- Round 1, three checkers (plot logic, voice against Old Souls and Streetlight, rules and timing). Fixed from it:
+  Mum never tried to stop him (now "I walked you to school"); the note's "it" was unclear (now "Don't sell today");
+  the reveal was over-written and its count could be off by one (now "That was my worst day. Finding out about Dad.
+  And I'd sold it every single time."); Dad and the six o'clock deadline came at 24 s and 30 s (now 17.6 s and
+  20.8 s); the shop clues sat before the hook in time (now after the payment: "See you tomorrow"); two present-tense
+  lines were false to a narrator who knows the ending.
+- Round 2, two fresh checkers on the fixed script: seven gates 10, three gates 9, each 9 with one word-level fix
+  ("red bike" for "red one", "memory jar", "Mr. Dunn said"). All three applied. Not re-scored after those three.
+- Staging notes they raised for the shot plan: Clink and the marble drop inside the first second; Mr. Dunn calls
+  "See you tomorrow" after the boy as he wheels the bike to the door; exactly forty bikes in the shed.
