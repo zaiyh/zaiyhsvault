@@ -454,7 +454,7 @@ monster_lab_game := class(creative_device):
     @editable StrikeRoofZ:float = 2350.0                 # strikes land on the lab roof over the monster (the shelves are indoors)
     @editable MeltdownAt:float = 72000.0                 # weekly LAB MELTDOWN: seconds after Saturday 00:00 UTC (72000 = 20:00 UTC = 3 pm EST)
     @editable MeltdownSeconds:float = 1800.0             # it lasts 30 min
-    @editable MeltdownTestAt:float = -1.0                # test only: >= 0 starts one meltdown this many seconds after the server starts
+    @editable MeltdownTestAt:float = -1.0                # test only: >= 0 starts one meltdown this many seconds after the game starts
     @editable SellBack:float = 0.5                       # share of the price you get back when a buy replaces a monster
     @editable MaxHealth:float = 300.0                    # big pool: a hit never eliminates
     @editable KnockAt:float = 60.0                       # health at or below this = knocked out
@@ -586,6 +586,7 @@ monster_lab_game := class(creative_device):
     var EventNow:int = -1                # index into Events, -1 = none
     var NextEventAt:float = 0.0          # simulation time the next normal event starts
     var TestMeltDone:logic = false
+    var GameStart:float = 0.0            # simulation time the game began: in a UEFN session the server is up minutes before that
     var EventLeft:float = 0.0
     var Stunned:[agent]logic = map{}
     var HitSubs:[agent][]cancelable = map{}   # damage/elimination subscriptions, replaced on each spawn (not stacked)
@@ -2725,7 +2726,7 @@ monster_lab_game := class(creative_device):
     MeltIdx()<transacts>:int = Events.Length - 1
     # Seconds into this week's meltdown (0..MeltdownSeconds) or -1 when it isn't on. Epoch day 0 was a Thursday.
     MeltdownIn()<transacts>:float =
-        if (MeltdownTestAt >= 0.0, not TestMeltDone?, T := GetSimulationElapsedTime() - MeltdownTestAt, T >= 0.0, T < MeltdownSeconds) then T
+        if (MeltdownTestAt >= 0.0, not TestMeltDone?, T := GetSimulationElapsedTime() - GameStart - MeltdownTestAt, T >= 0.0, T < MeltdownSeconds) then T
         else if (W := Floor[GetSecondsSinceEpoch() - 2.0 * 86400.0 - MeltdownAt], M := Mod[W, 604800], M * 1.0 < MeltdownSeconds) then M * 1.0
         else -1.0
     # Seconds until the next weekly meltdown starts.
@@ -2737,14 +2738,15 @@ monster_lab_game := class(creative_device):
     var LastBoard:string = ""
     BoardText()<transacts>:string =
         On := MeltdownIn()
-        ToTest := MeltdownTestAt - GetSimulationElapsedTime()   # below 0 without a test, or once it has begun
+        ToTest := MeltdownTestAt + GameStart - GetSimulationElapsedTime()   # below 0 without a test, or once it has begun
         Wait := if (ToTest > 0.0, not TestMeltDone?) then ToTest else MeltdownWait()
         if (On < 0.0) then "STARTS IN  {DayHour(Wait, ?Day := "")}"
         else if (On < BigAt()) then "??? IN  {MinSec(BigAt() - On)}"
         else "ON NOW  {MinSec(MeltdownSeconds - On)}"
 
     EventLoop()<suspends>:void =
-        set NextEventAt = GetSimulationElapsedTime() + FirstEvent
+        set GameStart = GetSimulationElapsedTime()
+        set NextEventAt = GameStart + FirstEvent
         var Next:int = if (MeltdownTestAt >= 0.0) then BossIdx() - 1 else 0   # test schedule: DEEP FREEZE first, then Spiral Lord
         loop:
             Sleep(1.0)

@@ -5,6 +5,7 @@ can be switched on. Record it and talk out loud like last time. If something is 
 
 ## A. Alone, about 25 minutes (the event timers are on the fast test schedule)
 Times are minutes since the start, and everything comes a little earlier if you beat the boss quickly.
+On this test schedule every event also drops one top monster (Secret, Extraordinary or ???) with a title, to show it off. Seeing one early is not a bug, and it stops with the real timers.
 
 | # | When | Do this | What should happen |
 |---|---|---|---|
