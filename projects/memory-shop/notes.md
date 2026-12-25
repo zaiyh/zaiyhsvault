@@ -120,3 +120,28 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - Next when Studio is free, in this order: layout still (terrain, sea, plain blocks) beside frame 00008 to zaiyh;
   import the five props (File > Import, Anchored) and the bike; shop, street, dock, road, kitchen, garden, shed;
   moods and grades; cast lineup sheet; look gate; then cameras and the first scene (the hook, s1-s5) for V1.
+
+## While Studio was busy (2026-12-25, after the Streetlight chat's answer)
+- The Streetlight chat answered: it needs Studio for about 3 to 4 more hours (fix stills, one whole-video recording of
+  80 to 90 minutes, spot re-records) and will send one line here when it is free. It asked for light CPU/GPU use during
+  the long recording. Blender builds here take about 6 s each; run none while it records.
+- CORRECTION to the section above: Memory Shop does not get "a different place". Every video's sets live in the one
+  shared place at their own x offset (Wickham 52000, lineup 53000). Tern Bay is at **x = 60000**. So Studio really is
+  shared: nothing of Memory Shop's can run while Streetlight records.
+- The town is on paper: `town-plan.md`, map `town-plan.jpg` (`studio/draw_plan.py`), plots in
+  `library/sets/tern_bay/plots.py` (55 plots: 12 on Shop Street, 28 homes on Sea Row and High Row, the boy's house,
+  Dad's shed, chapel, quay buildings). Named Tern Bay. Map sent to zaiyh as paper, no answer needed to go on.
+- Scripts written and NOT RUN (no Luau checker on this PC; only block and bracket counts were checked):
+  `library/sets/tern_bay/terrain.luau` (land in three terraces, bay, beach, headland, breakwater, streets),
+  `common.luau`, `layout.luau` (plain blocks for the first layout still), `run_bay.py` (`--dry` splices without
+  Studio), `projects/memory-shop/studio/peek.py` (stills; the two layout views are in its docstring).
+  First run order: `run_luau.py library/sets/tern_bay/terrain.luau 400 projects/memory-shop`, then
+  `library/sets/tern_bay/run_bay.py layout`, then the two peeks. Wedge roof direction and terrain heights are the
+  likeliest things to need fixing.
+- Reference frames 00008, 00026, 00160 re-read at full size: door 6.2, sign bottom 8 up and 1.7 tall, window
+  4.3 x 5.7, lane 11. Written into `layout-vs-old-souls.md`.
+- `shop_bell` built in Blender for the last shot (`library/props/shop_bell`), one preview looked at: reads as a brass
+  bell on a spring bracket. Not in Studio yet.
+- Waiver log: `scripts/hooks/zaiyh_says.py` recorded my 06:10 message to the Streetlight chat as "zaiyh waived all" for
+  streetlight (it contains the word "approved"; the hook cannot tell a session message from his typing). Neither chat
+  relies on it. Told zaiyh; the hooks are his to change. Do not send another chat the words approved / it's ok / send it.

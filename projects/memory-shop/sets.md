@@ -23,8 +23,8 @@ straight rows on a slope, one shop street running down to the quay, a pier, a ha
 
 Seven places, nine lights (Shop Street and the dock have two each). Each gets its own mood and grade.
 
-## Layout numbers
-In [layout-vs-old-souls.md](layout-vs-old-souls.md) (the file stage 3 names).
+## Layout numbers and the town
+Numbers: [layout-vs-old-souls.md](layout-vs-old-souls.md) (the file stage 3 names). The town on paper: [town-plan.md](town-plan.md), map `town-plan.jpg`, scripts `library/sets/tern_bay/` (not yet run).
 
 ## Hero props (each needs a close still beside an Old Souls prop before its scene)
 | Prop | Plan |
@@ -33,6 +33,7 @@ In [layout-vs-old-souls.md](layout-vs-old-souls.md) (the file stage 3 names).
 | Jar | BUILT 2026-12-25 in Blender (`library/props/mem_jar`): thick glass, wood lid with a brass-ringed round hole a marble fits through (the "slot"), paper label on the glass. Not yet in Studio |
 | Marble | piles BUILT 2026-12-25 (`library/props/mem_marbles_few`, `_some`, `_full`: 5, 12 and 34 marbles of 0.30 studs, Neon; the full one leaves room for exactly one more). The loose marble in his fingers is a Ball part with a light, made in Studio |
 | Notes | tag BUILT 2026-12-25 (`library/props/luggage_tag`: clipped corners, brown ring, string loop); the writing is a SurfaceGui in Studio: "Dad's boat sank in March. Don't sell today." No. 41 is the same mesh at twice the size |
+| Shop bell | BUILT 2026-12-25 (`library/props/shop_bell`): brass bell on a curled iron spring, wood wall plate; for the last shot (s63). Not yet in Studio |
 | Boats | rowing boat 90949107656776, trawler 9412679147 (teal, no red), nets 7962418076 |
 Model numbers were picked from thumbnails only. Each is opened and checked in Studio before use.
 
@@ -68,7 +69,7 @@ Model numbers were picked from thumbnails only. Each is opened and checked in St
 - The two handprints in line 8, the way Dad is there without being shown.
 - The table laid for two and the one empty mooring: quiet clues.
 
-## Changed by the shot plan (2026-12-25, waiting for plan_yes)
+## Changed by the shot plan (2026-12-25, approved: "Yes, keep all five")
 - **No bakery.** The lady buys her bread at Mr. Dunn's counter (shots s7-s9), so set 1 also needs loaves, tins and a
   basket of bread on its shelves, and room for a queue of five from the counter to the door. Set 2 keeps its row of
   shop fronts; the bench for the husband stands by Dunn's door.
