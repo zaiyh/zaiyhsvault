@@ -173,12 +173,16 @@ JarSpecies:int = 900      # not in MonsterNames, so the Monster Book never asks 
 JarTiers:[]float = array{0.0, 0.0, 30.0, 30.0, 22.0, 12.0, 5.0, 1.0, 0.0}   # which rarity of jar comes out (parts of 100), same order as Rarities
 JarUp:float = 0.12        # chance the monster is one rarity better than its jar, and again for each step after that
 JarPrice:float = 3.0      # times the rarity's own price. Fairness check: uefn/odds_check.py
-IsJar(J:jar_roll)<decides><transacts>:void = J.Species = JarSpecies
+# The 7-day login calendar's day-7 jar (zaiyh 2026-12-25): a Legendary jar that opens like a Secret jar 1 time in 10. Free and never on
+# the belt. It is a jar in every other way (IsJar). Saved: never change the number.
+CalJarSpecies:int = 901
+CalJarSecret:float = 0.1
+IsJar(J:jar_roll)<decides><transacts>:void = J.Species = JarSpecies or J.Species = CalJarSpecies
 RollJarTier():jar_roll = jar_roll{Rarity := PickWeighted(JarTiers, 1.0), Mutation := 0, Species := JarSpecies}
 
 # What comes out: a normal star monster's mutation and trait at luck 0.
-OpenRoll(JarRarity:int):jar_roll =
-    var Rar:int = JarRarity
+OpenRoll(JarRarity:int, ?Lucky:logic = false):jar_roll =
+    var Rar:int = if (Lucky?, GetRandomFloat(0.0, 1.0) < CalJarSecret) then Max(JarRarity, 6) else JarRarity   # 6 = Secret
     loop:
         if (Rar < Rarities.Length - 1, GetRandomFloat(0.0, 1.0) < JarUp) then set Rar += 1 else break
     J := RollStar(0, 1.0, -1)
@@ -210,7 +214,8 @@ ShortName(J:jar_roll):string =
     else Full
 
 JarName(J:jar_roll):string =
-    if (IsJar[J], R := Rarities[J.Rarity]) then "{R.Name} Mystery Jar"
+    if (J.Species = CalJarSpecies, R := Rarities[J.Rarity]) then "Day 7 {R.Name} Jar"
+    else if (IsJar[J], R := Rarities[J.Rarity]) then "{R.Name} Mystery Jar"
     else if (R := Rarities[J.Rarity], M := Mutations[J.Mutation]):
         Mon := if (N := MonsterNames[SpeciesOf(J)]) then N else "Monster"
         Base := if (M.Name = "") then "{R.Name} {Mon}" else "{M.Name} {R.Name} {Mon}"

@@ -13,6 +13,21 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
   A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
 
+## 2026-12-25, 12:20 PM: 7-DAY LOGIN CALENDAR, REWARDS (saved, 5,212 valid / 0 invalid, never played; the calendar SCREEN is still to build)
+- zaiyh asked for it himself, so it is his one exception to the feature freeze. The freeze stays on for everything else.
+- His choices (asked 12-25): rewards now and the calendar screen after playtest 6, still before publishing; a missed day starts over at day 1;
+  days 4-6 = bigger cash, 1-hour x2, Epic jar; the day-7 jar's Secret chance is 1 in 10.
+- Built in DailyStreak (it replaced the cash-only daily streak, same saved fields LoginDay/Streak): day 1 cash, 2 x2 money 30 min, 3 Rare
+  jar, 4 bigger cash, 5 x2 money 1 hour, 6 Epic jar, 7 "Day 7 Legendary Jar". After day 7 a new week starts at day 1. Message 10 s after
+  joining: "DAY 3 OF 7: ... Tomorrow: ...". Cash days pay (StreakCash 2000 + 5 min of income) x the day number onto the collect pad.
+- The day-7 jar is a new jar id, CalJarSpecies 901 (jar_roll.verse): a Legendary jar that 1 time in 10 opens like a Secret jar, its sign says
+  "1 in 10: SECRET". Saved in the lab like any jar. NEVER change 901 or 900 once published.
+- My picks, reversible: cash amounts; a jar with no free plinth opens at once, its monster takes the weakest one's plinth if it earns 1.2x
+  more (old one paid back like a sale), else it is sold for cash. The screen's CLAIM button can fix that later (claim when a plinth is free).
+- Test: on the test schedule (MeltdownTestAt >= 0) every rejoin counts as the next day, so leave and rejoin 6 times to see all seven.
+  Off by itself when the timers go back to normal before publishing.
+- NEXT after playtest 6: the calendar screen (7 boxes, today lit, claimed ones ticked). Pull reference frames first, own icons, one screen.
+
 ## 2026-12-25, 11:20 AM: BUG HUNT BEFORE PLAYTEST 6 (saved, 5,206 valid / 0 invalid, fixes never played)
 - zaiyh: "Go bug hunting. Do an in-depth search on where these bugs could be hiding." Checked: last night's game log, every @editable link on the
   game device, every per-lab device's position (labs 1-8), Island Settings, and the code solo tests can't reach (stealing, locks, slap, turret,
