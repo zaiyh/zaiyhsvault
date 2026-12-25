@@ -58,7 +58,7 @@ def polish(im, k=1.0, lift=None):
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
     # part-neutralise the frame's colour cast (lantern orange, mossy green) so skin and clothes keep their own colours
-    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (0.3 * k)).astype(np.float32)   # v2: was 0.6; Old Souls keeps its warm lamp colour
+    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (NEUT * k)).astype(np.float32)   # v2: was 0.6; Old Souls keeps its warm lamp colour
     l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.04 * k)  # colour near neutral, not milky (Old Souls)
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -75,6 +75,7 @@ def polish(im, k=1.0, lift=None):
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
+NEUT = float(os.environ.get("REC_NEUT", "0.3"))     # how much of the frame's own colour cast is removed; near 0 keeps a lamplit room warm (0.3 turns its whites blue)
 SHARP = float(os.environ.get("REC_SHARP", "0.4"))   # unsharp amount in polish
 GRAIN = float(os.environ.get("REC_GRAIN", "0"))     # opt-in grain (Back Row look pass 2026-12-14); 0 = as before
 OS_GRADE = os.environ.get("REC_GRADE", "os") == "os"   # REC_GRADE=0 for the pre-2026-12-13 look
@@ -168,7 +169,7 @@ _selfcheck()
 # Per-set grade (zaiyh 2026-12-14: "each set is different lighting ... each set is going to need different lighting"):
 # REC_SETGRADE=<json> maps a set/mood name (the frame info's set=X) to grade values {"GAIN": .., "GSAT": .., ...};
 # a frame whose set is listed uses them, any other frame the env/default values.
-_GKEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "GRAIN", "SHARP")
+_GKEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "GRAIN", "SHARP", "NEUT")
 _gbase = {k: globals()[k] for k in _GKEYS}
 _gsets = json.load(open(os.environ["REC_SETGRADE"], encoding="utf-8")) if os.environ.get("REC_SETGRADE") else {}
 def setgrade(info):
@@ -186,6 +187,23 @@ def settle(s, info):
         a = cv2.imdecode(np.frombuffer(s.capture(), np.uint8), cv2.IMREAD_GRAYSCALE).astype(np.float32).mean()
         if prev is not None and abs(a - prev) < 0.5: return
         prev = a
+
+# Studio draws a ruler and an outline over whatever the mouse pointer rests on (CoreGui.DraggerUI), and the captures hold
+# them: thin white lines on floors and walls (Streetlight, 2026-12-25). Hiding it once per frame was not enough: Studio
+# draws it anew between the call and the capture (s25 f853). A listener hides it before EVERY rendered frame instead,
+# from the first frame to the end of the run, and is taken away again at the end.
+def overlay(on):
+    hide = ('local function vis(v) local f = game:GetService("CoreGui"):FindFirstChild("DraggerUI"); if f then for _, d in f:GetDescendants() do '
+            'pcall(function() if d:IsA("Highlight") then d.Enabled = v else d.Visible = v end end) end end end; '
+            'if _G.RecGuard then _G.RecGuard:Disconnect(); _G.RecGuard = nil end; ')
+    return hide + ("vis(true); " if on else
+                   '_G.RecGuard = game:GetService("RunService").RenderStepped:Connect(function() vis(false) end); vis(false); ')
+
+def warm_faces(s, info):
+    """The first frame a face texture is on screen can hold its low-resolution copy (Streetlight f1624): a shot file that
+    puts ' newface' in the frame info gets a short wait and two throw-away captures."""
+    if " newface" in str(info):
+        s.capture(); time.sleep(0.8); s.capture()
 
 def main():
     ap = argparse.ArgumentParser()
@@ -207,6 +225,7 @@ def main():
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
         frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n), a.step))
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
+        s.luau(overlay(False) + "return 1")
         s.luau(f"return require(game.ServerStorage.Shots).frame({frames[0]})"); time.sleep(0.3)
         w = Image.open(io.BytesIO(s.capture())).size   # warm-up; also the viewport size for --tiles
         global VP; VP = w
@@ -218,7 +237,7 @@ def main():
             for tries in range(5):
                 try:
                     info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
-                    settle(s, info)
+                    settle(s, info); warm_faces(s, info)
                     img = capture_tiled(s, *VP) if a.tiles else post(s.capture())
                     # a window over Studio (full-screen Roblox Player, NVIDIA panel) records flat frames: stop, don't save them
                     if np.asarray(img.convert("L").resize((108, 192))).std() < 4: raise RuntimeError("blank frame: is a window covering Studio?")
@@ -243,7 +262,7 @@ def main():
             sh.save(a.sheet, quality=80)
         print(f"done {done} frames in {time.time() - t0:.0f} s")
     finally:
-        try: s.luau("require(game.ServerStorage.Shots).finish(); return 1")
+        try: s.luau(overlay(True) + "require(game.ServerStorage.Shots).finish(); return 1")
         except Exception: pass
         s.close()
 

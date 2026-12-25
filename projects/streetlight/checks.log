@@ -1,0 +1,101 @@
+2026-12-24 20:22:55 tune_check FAIL out/streetlight/gate/lane | 9 targets failed
+2026-12-24 20:23:05 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:25:37 tune_check FAIL out/streetlight/gate/lane | 7 targets failed
+2026-12-24 20:25:47 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:27:45 tune_check FAIL out/streetlight/gate/lane | 8 targets failed
+2026-12-24 20:27:56 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:29:43 tune_check FAIL out/streetlight/gate/lane | 4 targets failed
+2026-12-24 20:29:53 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:31:35 tune_check FAIL out/streetlight/gate/lane | 7 targets failed
+2026-12-24 20:31:45 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:50:17 tune_check FAIL out/streetlight/gate/lane | 4 targets failed
+2026-12-24 20:50:28 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 20:52:25 tune_check FAIL out/streetlight/gate/lane | 4 targets failed
+2026-12-24 20:52:37 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 21:08:16 tune_check FAIL out/streetlight/gate/lane | 4 targets failed
+2026-12-24 21:08:27 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-24 21:44:49 overlap_check FAIL projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-24 21:46:12 overlap_check FAIL projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 1 to fix
+2026-12-24 21:48:41 overlap_check FAIL projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 2 to fix
+2026-12-24 21:50:06 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 21:50:10 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-24 22:00:21 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 22:00:25 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-24 22:00:32 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-24 22:11:28 video_check FAIL out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 22:15:57 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 22:16:02 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-24 22:16:09 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-24 22:28:40 video_check FAIL out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 22:33:14 video_check PASS out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 22:35:13 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 22:40:05 video_check PASS out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 22:50:53 tune_check FAIL out/streetlight/gate/lane_try | 5 targets failed
+2026-12-24 22:51:00 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 22:52:41 tune_check FAIL out/streetlight/gate/lane_try | 4 targets failed
+2026-12-24 22:52:47 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 22:54:07 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 22:54:13 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-24 22:54:21 tune_check FAIL out/streetlight/gate/lane_try | 4 targets failed
+2026-12-24 22:54:22 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-24 22:54:29 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 22:56:33 tune_check FAIL out/streetlight/gate/lane_try | 4 targets failed
+2026-12-24 22:56:41 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:08:12 video_check PASS out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 23:12:46 tune_check FAIL out/streetlight/gate/lane_try | 6 targets failed
+2026-12-24 23:12:52 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:13:55 tune_check FAIL out/streetlight/gate/lane_try | 7 targets failed
+2026-12-24 23:14:00 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:14:37 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-24 23:14:42 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:15:14 tune_check FAIL out/streetlight/gate/lane_try | 4 targets failed
+2026-12-24 23:15:20 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:17:18 tune_check FAIL out/streetlight/gate/lane_try | 5 targets failed
+2026-12-24 23:17:23 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:18:02 tune_check FAIL out/streetlight/gate/lane_try | 3 targets failed
+2026-12-24 23:18:07 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:19:17 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-24 23:19:23 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:22:11 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 23:22:21 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-24 23:22:35 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-24 23:40:53 video_check FAIL out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-24 23:44:39 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-24 23:44:44 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:45:27 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-24 23:45:32 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:46:11 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-24 23:46:15 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:47:28 tune_check FAIL out/streetlight/gate/lane | 2 targets failed
+2026-12-24 23:47:34 look_check PASS out/streetlight/gate/lane | blown 0.00%
+2026-12-24 23:53:30 tune_check FAIL out/streetlight/gate/lane_try | 3 targets failed
+2026-12-24 23:53:36 look_check FAIL out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:54:10 tune_check FAIL out/streetlight/gate/lane_try | 1 targets failed
+2026-12-24 23:54:15 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:56:46 tune_check FAIL out/streetlight/gate/lane_try | 1 targets failed
+2026-12-24 23:56:51 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-24 23:57:17 tune_check FAIL out/streetlight/gate/lane_try | 1 targets failed
+2026-12-24 23:57:22 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-25 00:03:28 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-25 00:03:31 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-25 00:03:36 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-25 00:08:00 video_check FAIL out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-25 00:10:27 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-25 00:10:31 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-25 00:10:36 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-25 00:14:17 video_check PASS out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-25 00:15:23 tune_check FAIL out/streetlight/gate/lane | 2 targets failed
+2026-12-25 00:15:28 look_check FAIL out/streetlight/gate/lane | blown 0.00%
+2026-12-25 00:16:51 tune_check FAIL out/streetlight/gate/lane_try | 1 targets failed
+2026-12-25 00:16:56 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-25 00:17:22 tune_check FAIL out/streetlight/gate/lane_try | 2 targets failed
+2026-12-25 00:17:27 look_check PASS out/streetlight/gate/lane_try | blown 0.00%
+2026-12-25 00:18:25 tune_check FAIL out/streetlight/gate/lane | 2 targets failed
+2026-12-25 00:18:30 look_check PASS out/streetlight/gate/lane | blown 0.00%
+2026-12-25 00:27:24 tune_check FAIL out/streetlight/gate/lane | 1 targets failed
+2026-12-25 00:27:30 look_check PASS out/streetlight/gate/lane | blown 0.00%
+2026-12-25 00:30:07 overlap_check PASS projects/streetlight/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-25 00:30:19 tech_check PASS projects/streetlight | tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults
+2026-12-25 00:30:38 shot_mix PASS projects/streetlight/shots.md | W29 F29 M29 C14 I0, 0 closer, part
+2026-12-25 00:34:56 video_check PASS out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt | 
+2026-12-25 00:42:02 look_check PASS out/streetlight/v1g | blown 0.00%

@@ -1,0 +1,65 @@
+{
+ "title": "Class Photo",
+ "out": "Class Photo shot plan.html",
+ "words": 119,
+ "lead": "Every shot of the video on paper, in order, with the words spoken over it. Nothing is built or filmed yet.",
+ "parts": [
+  [
+   1,
+   "The photo by the door (the hook)"
+  ],
+  [
+   5,
+   "The rule"
+  ],
+  [
+   9,
+   "Junie"
+  ],
+  [
+   12,
+   "The hallway"
+  ],
+  [
+   22,
+   "Red jumper"
+  ],
+  [
+   24,
+   "Roll call"
+  ],
+  [
+   28,
+   "Half her chair"
+  ],
+  [
+   34,
+   "Tomorrow"
+  ]
+ ],
+ "mine": {
+  "2": "his own hand hides the end of the back row",
+  "6": "the card: PLEASE DON'T COUNT US",
+  "8": "twenty named pegs and one bare peg, between the open door and the photo",
+  "10": "Junie is exactly his size",
+  "11": "Junie is drawing two children, one in a red jumper",
+  "19": "three photos side by side, the same boy in red in each",
+  "23": "the navy coat he has worn zipped up until now",
+  "25": "one empty line in the register; the pen jumps over it to JUNIE",
+  "27": "Miss Hale can see him",
+  "33": "she writes ME AND and cannot finish",
+  "36": "Junie does not slide over"
+ },
+ "know": [
+  "<b>He wears a navy coat zipped to the chin until the reveal</b> (shot 23). If the red jumper showed from the start, the photo would give the twist away at 2 seconds.",
+  "<b>Junie is exactly his size</b> (shot 10). His little sister grew and he did not.",
+  "<b>The hallway has five class photos, five years</b> (shot 19 shows three of them side by side). The script names two; I added three.",
+  "<b>Miss Hale can see him</b> (shot 27). She turns her head straight to him for one beat, then closes the register.",
+  "<b>The last shot: Junie does not slide over.</b> She still sits on half the chair.",
+  "<b>Two children on one chair gets a test still first</b> (shots 30 and 31).",
+  "<b>Ten picture ideas are mine, not in the script</b> (marked in yellow on eleven shots). Say no to any one and it goes.",
+  "<b>Music is not chosen yet.</b> Planned: music out from shot 22 to shot 28.",
+  "<b>The reviewer agent failed this plan twice on paper</b> (18 faults, then 14). All 32 are fixed here; I did not run a third pass.",
+  "<b>Nothing is built.</b> Sets, cast and look have not been checked in Roblox Studio."
+ ]
+}

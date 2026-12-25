@@ -1,0 +1,75 @@
+# Class Photo (`class-photo`): notes
+
+Started 2026-12-25. One of a batch of three ~35 s videos (raffle, blue-door, class-photo) that zaiyh asked to take to
+an approved shot plan on paper while Roblox Studio is busy with Streetlight and Memory Shop.
+
+## Decisions so far
+- Length: about 35 s (zaiyh: "let's do about 35 seconds") = about 120 words, at least 32 shots.
+- Idea picked by zaiyh from five pitches: "Do 1, 2 and 4. Script the raffle, blue door and class photo; leave the other two". See `idea.txt`.
+- Script draft 2 (second pass done, script_check clean on rhythm and uniqueness): 119 words = 0:35, draft 3 adds the stake "Count it, and the extra one has to go" and the last line "Tomorrow, she gets the whole chair". Title offered first: "Don't Count The Class Photo 📸".
+- Sent to zaiyh for `script_yes` on 2026-12-25 with title options, hooks, the 10/10 table and the one round of questions. APPROVED 2026-12-25 (`script_yes` in gates.json).
+- Story changes from the pitch, flagged to zaiyh: the lunch tray clue is replaced by his little sister Junie being in his class this year and sitting on half her chair; roll call kept.
+
+## Hours (plan from lessons point 1, scaled to 35 s)
+Script and voice 0.5 h, sets and look 1 h, shot plan 0.5 h, first scene 0.5 h, storyboard 0.5 h, recording 0.6 h,
+final 0.5 h. Total about 4.1 h. Spent so far: script, about 0.25 h (a third of the batch's 0.75 h).
+
+## Voice take 1 (2026-12-25)
+- Adam - Dominant, Firm (pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, a delivery tag on every line, 440 credits.
+  [ElevenLabs flow](https://elevenlabs.io/app/flows/dGNko7nynGNLNXJ95KP4). Raw 46.8 s, 152 wpm (long tagged pauses),
+  119/119 words, none interpolated.
+- `slow_section.py raw.wav words_v1.json narration.wav words.json 94 118 1.22 0.35 1.0 0.6`, VOICE_PITCH_ST=3.5,
+  PYTHONUTF8=1, HF_HUB_OFFLINE=1. Slow section = "Junie sat down by the window" to the end. First try (section from
+  "At roll call", speed 1.2) gave 187 wpm and 38.5 s: too slow, so the section was shortened.
+- voice_check PASS: speech ends 36.60 s, 197 wpm (217 before the section, 163 in it), median pause 0.29 s, one 1.13 s
+  gap before "Junie" (kept: the breath before the ending). Closing line 2.56 s raw and 2.56 s timed (not rushed).
+  Pitch 121.2 Hz raw -> 145.5 Hz.
+- listen.py on the timed file: every word found; differences are spellings only (twenty-one/21, Miss/Ms). It "heard"
+  a stray "so" at 28.8 s: that stretch measures as silence after "window." fades, nothing spoken.
+- Nobody has listened to it. `audio/class-photo/` is gitignored. First word at 0.30 s: trim in the mix.
+- Script and voice: about 0.5 h against the 0.5 h line.
+
+## Shot plan on paper (2026-12-25), sent for `plan_yes`
+- `shots.md` (36 shots; built from `studio/mkplan.py` + `studio/shots_head.md`, timed by `scripts/plan_count.py --write`),
+  `sets.md`, `cast.md`, and the phone page `Class Photo shot plan.html` (`scripts/plan_page.py class-photo`, settings in
+  `studio/page.json`). Nothing is built in Studio.
+- Count: 36 shots = 0.98 a second of voice, median 0.98 s, longest 1.73 s, W 22 / F 31 / M 19 / I 19 / C 8, 119/119 words.
+  The last shot (s36) is 0.92 s of picture on "the whole chair.", then 1.5 s of black. One detail shot with no face
+  runs 1.3 s (s33, ME AND being written).
+- Reviewer agent (qa-reviewer) on paper: FAIL twice. Pass 1, 18 faults; pass 2 on the rewritten table, 14 more. All 32
+  fixed; no third pass. Dropped on its advice: "no reflection, no shadow" (Roblox cannot show a missing reflection),
+  twelve hall photos (now five), a PHOTO DAY TOMORROW banner (this year's photo already hangs).
+- Mine, flagged to zaiyh in shots.md: the navy coat hiding the red jumper until s23; Junie exactly his size; five hall
+  photos = five years; his hand hiding the back-row end (s2); the card PLEASE DON'T COUNT US (s6); the bare peg
+  between the door and the photo (s8); Junie's drawing and ME AND (s11, s33); the empty register line (s25); Miss Hale
+  can see him (s27); Junie does not slide over (s36).
+- Room layout, fixed: the wall opposite the windows holds, from the front: open door, bare peg, class photo with card,
+  twenty named pegs. In this year's photo the end of the back row is never in view before the hall.
+- Not done: music pick, reference clips not re-opened, the 10 fps hook sheet and the six-frame comparison (need Studio),
+  the two-on-one-chair test still.
+- Hours: both shot plans (Raffle and Class Photo) took about 0.45 h together against 0.5 h each.
+
+## Reviewer pass 3 on paper (2026-12-25, about 11:45): FAIL, 19 faults, NOT fixed yet
+Third fail in a row (18, 14, 19). By MASTER-PROMPT 2b (a check failing after two fixes) this went to zaiyh before any
+fourth rewrite. plan_count numbers are unchanged and pass; the faults are in the rows.
+1. s12, s14-s17: the red boy is on show in the hall photos before "the same boy" (sets.md says he reads at phone size). A hard sun glare on the back-row end of each glass, lifting at s18.
+2. s17 cannot be staged (he looks at frames behind him) and puts "the same boy" on a front-on shot of the narrator. Shoot from behind and to one side as his head turns frame to frame.
+3. s6, s7, s14, s20, s22 (check s13): lens would be in the wall or sees only a back. People stand side-on to the wall, lens along it; s6 she stands beside the card; s14 profile. One photo height: centre at his eye level (no tiptoe).
+4. s2 (s3, s4): one block hand cannot tap the front row and hide the back-row end. Same glare patch on that corner for s1-s8.
+5. s30, s31 (s4, s36): two R6 children do not fit a 3-stud seat. Set the child scale and size the seat from it; test still decides.
+6. s9, s30, s36 "feet swinging" impossible with no knees. Small up-and-down kicks of straight legs.
+7. s36 last frame will not read (wide, 25% push in 0.92 s; her desk may hide the seat; room empty or not, coat on the chair back not said). Start mid-aisle, end full figure on her and the seat.
+8. s34 to s35 he jumps from the chair to the door; one sentence covers three places. Keep s35 at the chair: he is up and stepping back out of the two-shot.
+9. Pacing 3-10 s: s3, s4, s5, s7, s8 run 0.71-1.16 s (rule 1.2-2.3 s); no long holds; 9 shots under 0.8 s. Merge s3+s4 (1.72 s), s5+s6 (2.12 s), s7+s8 (1.91 s): 33 shots, 0.90 a second; s16 becomes a full so inserts stay in range.
+10. s28, s29, s31: which way Junie faces is not fixed. Window at her side, written into sets.md; s29 she holds the drawing up, then lays it down.
+11. s19 payoff: no-face 1.03 s (also s14, 1.34 s), 14% pull with no roll, three whole photos make each jumper tiny. Profile, 25% pull with roll, frame only the back-row ends.
+12. s33 no face for 1.3 s. Tilt so her face sits at the top edge, as s11.
+13. s1, s4, s5: Miss Hale standing at the board vs "only one on his feet" vs getting up from her desk. Seat her in s1 and s4.
+14. s25 tick happens before the word "skipped" (0.39 s in). Pen rests until 0.35 s, then jumps and ticks.
+15. s26 lens (3.0) is below the seated heads it shoots over. Lens about 4.5, mid-room down the aisle.
+16. s10 "same size" cannot be seen (she sits, he bends). He stands upright by her chair back, heads level.
+17. s8 corridor not visible at yaw 70. Yaw 30-40.
+18. s21 "never any older" not in the picture. Oldest and newest photo edge to edge, same boy, same size.
+19. Reference clips not opened; s3, s17, s26 cite clip 047 (a pull) but push.
+Files that disagree with rows: head note 4 (pegs between door and photo) vs s8 and sets.md; "only one standing" vs s1; "window corner 27.4-end" vs s35 at the door; "s33 is the one shot over 1 s" vs s19, s14; sets.md (seen from outside at s29, it is s28); cast.md (Junie also in s4, s24, s26; mouth counting at s14 seen from behind); s12 "long row" vs five photos.
+Also done 2026-12-25: [sounds.md](sounds.md) (music proposal, sounds shot by shot, 2 missing sounds).

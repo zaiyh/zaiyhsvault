@@ -30,3 +30,8 @@ From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3)
 - Re-voicing part of a read: same voice and settings, splice with ~0.34 s pause, re-align the whole file, shift every later cue. (153)
 - Let the ending breathe: pauses around the last reveal and before the closing line. (671)
 - Pitch toward Old Souls' ~186 Hz in the same stretch pass, never a second pass (Star Gap used VOICE_PITCH_ST). (108)
+
+- AFTER ANY EDIT OF THE VOICE (lessons 2026-12-24, One More Second final vs Old Souls): scan the file for speech that runs straight into digital silence (a chopped word) and run `scripts/listen.py` on it against the script before it is used.
+- CLOSING LINE SPEED (found by me 2026-12-25, Memory Shop): compare the last line's length in words_v1.json and
+  words.json; it is never shorter than its section's speed gives. `speed_up_voice.py` alone still defaults the last
+  sentence to 1.2x (pass a lower 8th argument); `slow_section.py` now caps it at the section's speed.

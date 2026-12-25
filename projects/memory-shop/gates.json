@@ -1,0 +1,14 @@
+{
+ "script_yes": "2026-12-25 about 02:00, zaiyh: \"Yes to all\", answering \"Is that a yes on this script, title 1, and my answers to the seven questions?\" (228 words = 1:07, title Never Sell Your Worst Day)",
+ "voice_yes": "voice_check PASS 2026-12-25 (take 1: 68.4 s, 201 wpm, 224 before the note and 162 after it, median pause 0.31 s, no chopped word); zaiyh handed voice over 2026-12-14",
+ "plan_yes": "zaiyh 2026-12-25: \"Yes, keep all five\", answering \"Is the Memory Shop shot plan a yes, with all five of my additions kept?\" (shots.md, 63 shots, commit b40af8c0; the five: two handprints on the shop window, Dad's yellow oilskin in the shed, the jar label in the boy's own handwriting, another red bike into the window at dawn, the shop bell on the last shot). Before it he clicked \"Change the plan\" once and said: \"That was a misclick.\"",
+ "v1_yes": "",
+ "storyboard_sent": "",
+ "reviewer_run": "",
+ "v2_yes": "",
+ "v3_yes": "",
+ "sent": {
+  "Memory Shop shot plan.html": "2026-12-25 05:41, shot plan on paper for plan_yes (the readable page of shots.md, commit b40af8c0): 63 shots, 0.92 a second of voice, median 1.00 s, longest 2.20 s with the black, W25 F29 M21 I17 C8, 5 close-ups, 228 of 228 words, plan_count: none over 3 s, no setup 3 in a row. Paper only: nothing built, staged or filmed, no look or camera numbers exist yet. I read every row for who does what and what each hand holds (fixed s3 and s44), checked that each place opens on a wide except the shed, and read four cards of the page back as text; I did not see the page rendered (the browser pane would not open the local file). No answer from him yet.",
+  "town-plan.jpg": "2026-12-25: paper map of Tern Bay, drawn from plots.py, sent as a plan and not a still. What I looked at: the map once at half size: bay in the lower third, quay, pier with the empty mooring marked, Shop Street with six shops a side and Dunn's third up on the west, Sea Row and High Row in straight rows, the boy's house and Dad's shed at the east end of High Row, chapel, hills, headland and lighthouse; every label readable. Not Old Souls-comparable (no render): nothing is built, the scripts have not been run."
+ }
+}

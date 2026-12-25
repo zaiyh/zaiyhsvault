@@ -1,0 +1,13 @@
+{
+ "script_yes": "zaiyh 2026-12-25: \"Yes, change Blue Door / Approve Raffle and Class Photo; I rework Blue Door to your note first\", answering \"Is that a yes on all three scripts, their first titles, and my nine answers?\" (121 words = 0:35, title Never Win The Town Raffle; answers 1-5 approved: same narrator, one tense soundboard track dropping to silence on the twist, Old Souls only and no musts, left open = whether he tells Mum, the Streetlight town reused)",
+ "voice_yes": "voice_check PASS 2026-12-25 (take 1: speech 0.30 to 36.51 s, 200 wpm, 219 before \"It takes one street\" and 170 after it, median pause 0.30 s over 24 pauses, no long gaps, peak -2.6 dBFS, no clipping; listen.py: only spelling differences, mum/mom); zaiyh handed voice over 2026-12-14",
+ "plan_yes": "",
+ "v1_yes": "",
+ "storyboard_sent": "",
+ "reviewer_run": "",
+ "v2_yes": "",
+ "v3_yes": "",
+ "sent": {
+  "Raffle shot plan.html": "2026-12-25 paper shot plan for plan_yes (with shots.md, sets.md, cast.md). Read by me as text, top to last card: 39 cards, 11 'my addition' notes, counts match plan_count.py (39 shots, median 0.90 s, W 26 / F 26 / M 23 / I 18 / C 8, 121/121 words, no setup 3 in a row, one insert 0.03 s over 1 s). Reviewer agent failed it twice on paper (13 then 18 faults), all fixed, no third pass. Nothing built: no look, tune, tech, overlap, shot_mix or video check exists yet, and the page could not be opened in the browser pane to see its layout."
+ }
+}

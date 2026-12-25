@@ -62,7 +62,15 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - Reviewer scores vary ~4 points between runs: compare item by item, not totals. (367)
 - Keep all frames until zaiyh says final; fixes re-render only changed shots. (729)
 
-- Z-fighting (zaiyh 2026-12-19, Shield Summon cell back wall): before recording, scan each set used for two parts
-  whose faces lie in the same plane and overlap (axis-aligned Parts, face coords within 0.003). Fix by moving the
-  hidden one back 0.1 or shrinking it 0.04; fix the library builder too.
+- Z-fighting (zaiyh 2026-12-19, Shield Summon cell back wall; again 2026-12-25 Streetlight: "please make sure that
+  some of the walls are not glitching"): before recording run `scripts/roblox/zfight_fix.py projects/<video>`. It runs
+  `zfight_scan.luau` until that passes: every pair of block parts whose faces share a plane (within 0.003) and overlap
+  in the open is moved 0.04 apart. Two parts of the SAME colour and material still flicker when the material has a
+  pattern (brick, planks, slate): Streetlight had 1,665 such pairs (house walls running through each other at the
+  corners, garden-wall corners) that a scan looking only for different looks passed. After recording run
+  `scripts/roblox/flicker_check.py <frames> --cuts <starts.txt>` and look at its sheet (people, lamps and smoke show up
+  too). Fix the library builder too: side walls go between the front and back walls, and a set's build ends with zfight_fix.
 - Lens blocked: overlap_check misses a body right in front of the lens (Eyes Down s90). Look at the first/mid/last frame of every shot before the full recording.
+
+- ONE ROUND, THEN SHOW (lessons 2026-12-24, One More Second final vs Old Souls): a check that still fails after one round of fixes goes to zaiyh with the numbers and a choice. Stills of every shot go to zaiyh, and the reviewer runs on them, before any scene is recorded in motion. The 450-frame allowance is one for the whole video.
+- A FAULT ZAIYH SAW THAT I HAVE NOT LOCATED (lessons 2026-12-24, One More Second final vs Old Souls): ask for the time in the video first; with a deadline, the first line says what cannot be done inside it.

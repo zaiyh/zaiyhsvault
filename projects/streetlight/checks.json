@@ -1,0 +1,44 @@
+{
+ "tune_check": {
+  "result": "FAIL",
+  "unix": 1798176444.654363,
+  "at": "2026-12-25 00:27:24",
+  "target": "out/streetlight/gate/lane",
+  "summary": "1 targets failed"
+ },
+ "look_check": {
+  "result": "PASS",
+  "unix": 1798177322.9552972,
+  "at": "2026-12-25 00:42:02",
+  "target": "out/streetlight/v1g",
+  "summary": "blown 0.00%"
+ },
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1798176607.8984625,
+  "at": "2026-12-25 00:30:07",
+  "target": "projects/streetlight/studio/V1Shots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "tech_check": {
+  "result": "PASS",
+  "unix": 1798176619.3545997,
+  "at": "2026-12-25 00:30:19",
+  "target": "projects/streetlight",
+  "summary": "tech_check: 7 shots, 5 actors, 106 images (40 warned), 0 faults"
+ },
+ "shot_mix": {
+  "result": "PASS",
+  "unix": 1798176638.8037002,
+  "at": "2026-12-25 00:30:38",
+  "target": "projects/streetlight/shots.md",
+  "summary": "W29 F29 M29 C14 I0, 0 closer, part"
+ },
+ "video_check": {
+  "result": "PASS",
+  "unix": 1798176896.4117408,
+  "at": "2026-12-25 00:34:56",
+  "target": "out/streetlight/v1raw --cuts out/streetlight/v1_cuts.txt",
+  "summary": ""
+ }
+}
