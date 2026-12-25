@@ -16,7 +16,7 @@ Epic has no separate tagline: the first line of the description is the hook.
 
 > Build a monster lab, catch rare monsters off the belt and STEAL your friends' best ones before they lock their door!
 >
-> - Buy monsters as they ride the belt: Common up to Secret, 38 kinds
+> - Buy monsters as they ride the belt: Common up to ???, 55 kinds
 > - 12 mutations (Molten, Frozen, Cosmic, Glitch and more) and 9 traits from meteor and lightning strikes
 > - Sneak into other labs, grab a monster and run it home before the alarm catches you
 > - Set traps at your door and lock your lab to stop thieves
@@ -26,7 +26,7 @@ Epic has no separate tagline: the first line of the description is the hook.
 > - Your lab saves: come back to cash waiting for you
 
 Check before pasting: every line must match the published build (Epic rejects misleading pages). If combat, traps or
-the 38 count change before launch, edit this.
+the 55 count change before launch, edit this.
 
 ## Genre and tags
 - **Genre:** Tycoon (if the portal has no Tycoon genre, pick Simulation). Changing it later has a 30-day cooldown.
@@ -45,7 +45,10 @@ the 38 count change before launch, edit this.
 > shown before every random item.
 
 ## Thumbnail
-- NEW, waiting for zaiyh's pick: `thumbnail_v2_1920x1080.jpg` (811 KB): same line-up, sharp monsters, Spiralord's face visible.
+- 2026-12-24: zaiyh picked B. The five files to upload are in `final/`, numbered: 1 and 2 landscape (words, art only), 3 and 4 portrait (words, art only), 5 name logo. Why: THUMBNAIL-RESEARCH.md.
+- All five are the same art on purpose: they are one thumbnail in different shapes. Different pictures go in the "up to three gameplay screenshots" spot (not made yet: belt, a steal, the Spiral Lord fight, from a real play recording).
+- Epic now needs FIVE pictures (since October 22, 2026): landscape and portrait (1440x1920), each with and without words, and the name logo (1440x608 PNG).
+- Old, replaced by v3: `thumbnail_v2_1920x1080.jpg` (811 KB): same line-up, sharp monsters, Spiralord's face visible.
 - `thumbnail_1920x1080.jpg` (692 KB; rule: at least 1920x1080, 16:9, under 5 MB).
 - Hero line-up on the hub belt (zaiyh 2026-12-21: best monsters, Spiralord in it, every monster in its aura):
   Spiralord (centre, Secret violet), Pyrowyrm (Extraordinary gold), Plasmaray and Gloop (Mythic pink),
