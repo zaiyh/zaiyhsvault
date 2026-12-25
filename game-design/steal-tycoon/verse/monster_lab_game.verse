@@ -564,7 +564,7 @@ monster_lab_game := class(creative_device):
     @editable CodeSign:?billboard_device = false   # ML2_CodeSign on the kiosk screen
     var Redeemed:[player][]int = map{}
     var Streaks:[player]int = map{}
-    @editable StreakCash:float = 2000.0      # daily streak base reward, x day (capped at day 7), plus StreakMinutes of current income
+    @editable StreakCash:float = 2000.0      # login calendar cash days (1 and 4): this plus StreakMinutes of current income, times the day number
     @editable StreakMinutes:float = 5.0
     var SpinOpen:[player]logic = map{}
     var WheelAngle:float = 0.0           # degrees the disc has turned from WheelBase
@@ -722,7 +722,7 @@ monster_lab_game := class(creative_device):
         Money := "{Pay}  {if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
         Up := if (N := Floor[JarUp * 100.0 + 0.5]) then N else 0
         # a sign shows three lines at most, and a long name takes two: money and price share the last one (playtest 5: prices missing)
-        if (IsJar[Roll], R := Rarities[Roll.Rarity]) then "{JarName(Roll)}\n{100 - Up}% {R.Name}, {Up}% rarer\n{if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
+        if (IsJar[Roll], R := Rarities[Roll.Rarity]) then "{JarName(Roll)}\n{if (Roll.Species = CalJarSpecies) then "1 in 10: SECRET" else "{100 - Up}% {R.Name}, {Up}% rarer"}\n{if (Price?) then "COST" else "WORTH"} ${Short(JarCost(Roll))}"
         else if (TitleLine?) then "{ShortName(Roll)}\n \n{Money}"   # the empty line is where the title sign goes
         else "{JarLabel(Roll)}\n{Money}"
     ShowTag(Key:int, Roll:jar_roll, Pos:vector3, Price:logic, ?Lv:int = 1):void =
@@ -3312,6 +3312,7 @@ monster_lab_game := class(creative_device):
             set Slot.WalkId += 1
             Id := Slot.WalkId
             set JarsOpen += 1
+            Lucky := if (Held := Slot.Roll?, Held.Species = CalJarSpecies) then true else false   # the calendar's day-7 jar
             X := if (Old := ShelfMon[Idx]?) then Old.GetTransform() else Home   # no prop (island full): it still opens
             ClearShelfMon(Idx)
             Shell := SpawnProp(Asset, X)(0)
@@ -3321,14 +3322,14 @@ monster_lab_game := class(creative_device):
             var T:float = 0.0
             loop:
                 if (T >= JarBurstAt or Slot.WalkId <> Id) then break
-                if (R := Rarities[GetRandomInt(Rarity, Min(Rarity + 1, Rarities.Length - 1))], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)], Name := MonsterNames[Sp], Tag := TagOf(Idx)?):
+                if (R := Rarities[GetRandomInt(Rarity, Min(if (Lucky?) then 6 else Rarity + 1, Rarities.Length - 1))], Sp := R.Pool[GetRandomInt(0, R.Pool.Length - 1)], Name := MonsterNames[Sp], Tag := TagOf(Idx)?):
                     Tag.SetText(MakeMsg("{R.Name}\n{Name}?"))
                 Step := Min(0.1 + 0.1 * T, JarBurstAt - T)
                 set T += Max(0.02, Step)
                 Sleep(Max(0.02, Step))
             if (Slot.WalkId = Id):   # the owner is still here
                 if (set ShelfMon[Idx] = false) {}   # the pieces keep flying while the monster appears
-                New := OpenRoll(Rarity)
+                New := OpenRoll(Rarity, ?Lucky := Lucky)
                 set Slot.Walking = false
                 PlaceJar(L, S, New, Home.Translation, -1)
                 if (JarBurst.TeleportTo[Home.Translation, IdentityRotation()]) {}
@@ -4229,21 +4230,60 @@ monster_lab_game := class(creative_device):
         if (Lab.Owner? = P, Lab.Offline > 0.0):
             Notify(P, "WELCOME BACK! Away {if (H > 0) then "{H}h " else ""}{M}m: +${Short(Lab.Offline)} offline cash on your pad", ?Secs := 6.0)
 
-    # Daily login streak (STB-STUDY plan): first join of a UTC day pays StreakCash x day (day 7 max) plus StreakMinutes of
-    # the lab's income onto the collect pad; missing a day starts again at day 1. Same day again: nothing.
+    # 7-day login calendar (zaiyh 2026-12-25; it was the cash-only daily streak): the first join of a UTC day gives that day's reward.
+    # A missed day starts again at day 1; after day 7 a new week starts. 1 cash, 2 x2 money 30 min, 3 Rare jar, 4 bigger cash,
+    # 5 x2 money 1 hour, 6 Epic jar, 7 the Day 7 Legendary jar (1 in 10 it opens like a Secret jar, CalJarSecret in jar_roll.verse).
+    # On the test schedule every rejoin counts as the next day, so all seven can be played in one session.
+    CalendarNames:[]string = array{"CASH", "x2 MONEY for 30 MIN", "a RARE JAR", "BIG CASH", "x2 MONEY for 1 HOUR", "an EPIC JAR", "the LEGENDARY JAR"}
     DailyStreak(P:player, L:int, Save:lab_save):void =
         Today := if (D := Floor[GetSecondsSinceEpoch() / 86400.0]) then D else 0
-        Streak := if (Save.LoginDay = Today) then Save.Streak else if (Save.LoginDay = Today - 1) then Save.Streak + 1 else 1
+        Test := if (MeltdownTestAt >= 0.0, Save.LoginDay > 0) then true else false
+        Streak := if (Test?) then Save.Streak + 1 else if (Save.LoginDay = Today) then Save.Streak else if (Save.LoginDay = Today - 1) then Save.Streak + 1 else 1
         if (set LoginDays[P] = Today, set Streaks[P] = Streak) {}
-        if (Save.LoginDay <> Today, Lab := Labs[L]):
-            Day := Min(Streak, 7)
-            Pay := StreakCash * (Day * 1.0) + LabRate(Lab) * 60.0 * StreakMinutes
-            set Lab.Pending += Pay
-            spawn{ StreakNote(P, Streak, Pay) }
+        if (Test? or Save.LoginDay <> Today, Lab := Labs[L]):
+            Day := (Mod[Streak - 1, 7] or 0) + 1
+            # given now, so leaving before the message can't lose it; only the message waits
+            Got := if (Day = 2 or Day = 5) then CalendarBoost(P, if (Day = 2) then 1800.0 else 3600.0)
+                else if (Day = 3 or Day = 6 or Day = 7) then CalendarJar(P, L, Day)
+                else CalendarCash(Lab, Day)
+            spawn{ StreakNote(P, Day, Got) }
 
-    StreakNote(P:player, Streak:int, Pay:float)<suspends>:void =
+    CalendarCash(Lab:lab, Day:int):string =
+        Pay := (StreakCash + LabRate(Lab) * 60.0 * StreakMinutes) * (Day * 1.0)
+        set Lab.Pending += Pay
+        "+${Short(Pay)} on your collect pad"
+
+    CalendarBoost(P:player, Secs:float):string =
+        Have := if (B := Boost[P]) then B else 0.0
+        if (set Boost[P] = Have + Secs) {}
+        "x2 MONEY for {if (F := Floor[Secs / 60.0]) then F else 0} min"
+
+    # A free plinth gets the jar. Full lab: it opens at once and its monster takes the weakest one's plinth if it earns more (the old
+    # one is paid back like a sale), else it is sold: the same rule as a belt buy, so a better monster is never lost.
+    CalendarJar(P:player, L:int, Day:int):string =
+        Rar := if (Day = 3) then 2 else if (Day = 6) then 3 else 4   # Rare, Epic, Legendary
+        Jar := jar_roll{Rarity := Rar, Mutation := 0, Species := (if (Day = 7) then CalJarSpecies else JarSpecies)}
+        if (Lab := Labs[L], S := FreeShelf[Lab], Home := ShelfHome[L * ShelvesPerLab + S]):
+            PlaceJar(L, S, Jar, Home.Translation, -1)
+            "{JarName(Jar)} on your plinth, it opens soon"
+        else:
+            New := OpenRoll(Rar, ?Lucky := (if (Day = 7) then true else false))
+            C := if (X := Cash[P]) then X else 0.0
+            if (Lab := Labs[L], S := WeakestShelf[Lab], Slot := Lab.Slots[S], Old := Slot.Roll?, JarIncome(New) > JarIncome(Old) * LevelMult(Slot.Level) * 1.2, Home := ShelfHome[L * ShelvesPerLab + S]):
+                Back := SellValue(Old, Slot.Level)
+                if (set Cash[P] = C + Back) {}
+                PlaceJar(L, S, New, Home.Translation, -1)
+                Milestone(P, New.Rarity)
+                "your jar had {JarLabel(New)}! It replaced {JarLabel(Old)}, sold for ${Short(Back)}"
+            else:
+                Back := SellValue(New, 1)
+                if (set Cash[P] = C + Back) {}
+                "plinths full, your jar's {JarLabel(New)} was sold for ${Short(Back)}"
+
+    StreakNote(P:player, Day:int, Got:string)<suspends>:void =
         Sleep(10.5)   # after the offline cash notice
-        Notify(P, "Day {Streak} login streak! +${Short(Pay)} on your collect pad. Come back tomorrow for more", ?Secs := 4.0)
+        Name := CalendarNames[Day] or "more"   # tomorrow's
+        Notify(P, "DAY {Day} OF 7: {Got}. {if (Day = 7) then "A new week starts tomorrow" else "Tomorrow: {Name}"}", ?Secs := 6.0)
 
     # ---------- daily quests ----------
     QuestNames:[]string = array{"Buy", "Steal", "Collect"}

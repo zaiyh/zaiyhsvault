@@ -33,6 +33,10 @@ On this test schedule every event also drops one top monster (Secret, Extraordin
 |---|---|---|
 | 19 | Leave and rejoin while the session is still running | Monsters, levels, cash, codes used and Book goals are all still there |
 
+New 2026-12-25, the 7-day login calendar: about 10 seconds after joining a message says "DAY 1 OF 7" with cash on your pad. In a test
+session every rejoin counts as the next day: 2 = x2 money 30 min, 3 = Rare jar on a plinth, 4 = bigger cash, 5 = x2 money 1 hour,
+6 = Epic jar, 7 = "Day 7 Legendary Jar" (sign says "1 in 10: SECRET"). Keep one plinth free to watch the jars open.
+
 A session started from UEFN forgets its saves when it's closed. The full saving and offline cash test needs a private version with a link code (part E).
 
 ## C. Two players (never tested)
