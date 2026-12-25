@@ -13,6 +13,27 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
   A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
 
+## 2026-12-25, 11:20 AM: BUG HUNT BEFORE PLAYTEST 6 (saved, 5,206 valid / 0 invalid, fixes never played)
+- zaiyh: "Go bug hunting. Do an in-depth search on where these bugs could be hiding." Checked: last night's game log, every @editable link on the
+  game device, every per-lab device's position (labs 1-8), Island Settings, and the code solo tests can't reach (stealing, locks, slap, turret,
+  cloak, traps, friends, leaving and rejoining, saving, boss, events, belt, wheel, codes, store, prop budget, loops without a wait).
+- Fixed, Island Settings (uefn/island_settings_8_players.py): Max Players 16 -> 8. There are 8 labs; a 9th player got no lab, no HUD and no
+  money (StartPlayer only printed "no free lab"). Join in Progress: SPAWN DURING NEW ROUND -> SPAWN IMMEDIATELY. The game is one endless
+  round, so a late joiner could have been left watching. Both reversible with the same script (swap the values).
+- Fixed, code: WalkPath cleared Slot.Walking only if the monster's model existed. If the model failed to appear (prop limit on a full
+  server) the monster stayed "walking" forever: no income, can't be sold, struck or stolen. OwnTheme now calls RestoreLook: a paid lab look
+  showed only if the store answered within 3 s of joining (LookWhenReady).
+- Passed: no Verse runtime errors in the log; all device lists full and in the right lab; every loop has a wait; every spawned prop has a
+  Dispose path; every screen closes and frees its flag when its player leaves; SavePlayer does nothing for a player who has left.
+- Known, not changed (zaiyh to decide, none blocks the playtest):
+  - At 8 players the prop budget is 64 monsters + 24 traps + 11 belt = 99 of 100, trait/mutation effects off. Boss (2), a strike (1) and an
+    opening jar (1) are not reserved, so with nearly all 24 traps out one model can fail to appear. Smallest fix if it ever shows: lower the 99 in BeltRoom and FxRoom to 95 (3 fewer belt monsters at 8 players).
+  - A leave can lose up to 10 s of cash (SaveLoop every 10 s; buys, sells, steals, spins and codes save at once).
+  - Three files load late the first time they show (UI_PhoneButtons, MI_Sky_NoGalaxy, MI_Sky_Blood): a one-off small hitch.
+  - Short() stops at T: above 1,000T the number is written out long. The Saturday event time is fixed in UTC, so it moves an hour with daylight saving.
+  - "New lab look unlocked!" may show on every join for a player who owns a look (only if a rejoin gives a new player object; not certain).
+  - Epic's save limit is cited as 128 KB per player per weak_map (forum posts quoting the docs, not read on Epic's own page). Ours tops out near 15 KB by my estimate.
+
 ## 2026-12-24, 10:50 PM: QUICK TEST BY ZAIYH + PRACTICE MELTDOWN FIX (saved, 5,206 valid / 0 invalid, fix never played)
 - zaiyh played about 2.5 minutes (Videos/2026-12-24 22-23-56.mp4): "So far it looks a lot better." No Verse runtime errors in the log. Memory 199.7 of 300 MiB (Windows).
 - Seen working: prices over the monsters, buying one, DEEP FREEZE with snow and Yetling, the code pad opening, the Lab Store screen, collecting from the pad, levelling a monster up, the Saturday board's text in its strip.

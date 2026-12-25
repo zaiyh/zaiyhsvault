@@ -44,6 +44,9 @@ A session started from UEFN forgets its saves when it's closed. The full saving 
 | 23 | Settings > friends switch on, friend walks into your locked lab | They can walk in, but can't carry a monster out |
 | 24 | Friends switch off: stun trap, stun turret and Ghost Cloak on each other | Each one works on the other player |
 
+Also watch while doing these (settings changed 2026-12-25, never played): a friend who joins after you have already started should spawn
+straight away and get their own lab, not sit watching.
+
 ## D. Phone
 | # | Do this | What should happen |
 |---|---|---|
