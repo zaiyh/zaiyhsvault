@@ -123,6 +123,11 @@ for _n in ("ringsteel", "chrome", "black", "rubber", "carteal", "lamp", "taillig
     MAT_DEFS[_n] = _flat((0.3, 0.3, 0.3), (0.35, 0.35, 0.35), 4)
 
 
+# Memory Shop (2026-12-25): the memory jar, its marbles and the luggage-tag notes.
+for _n in ("jarglass", "paper", "memgold", "memamber", "mempearl", "memblue", "twine"):
+    MAT_DEFS[_n] = _flat((0.3, 0.3, 0.3), (0.35, 0.35, 0.35), 4)
+
+
 class Kit:
     """Fresh scene + helpers for one prop. Every helper returns the piece; all pieces get joined at the end."""
 
@@ -259,6 +264,9 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "taillight": ("SmoothPlastic", (170, 26, 30)), "amber": ("SmoothPlastic", (236, 150, 40)), "seat": ("Fabric", (150, 112, 78)),
     "screenglass": ("Glass", (16, 22, 30)), "plate": ("SmoothPlastic", (232, 228, 214)), "carglass": ("Glass", (150, 180, 190)),
     "trim": ("SmoothPlastic", (40, 42, 46)),
+    "jarglass": ("Glass", (205, 228, 226)), "paper": ("SmoothPlastic", (240, 230, 205)), "twine": ("Fabric", (176, 146, 100)),
+    "memgold": ("Neon", (255, 200, 95)), "memamber": ("Neon", (255, 160, 80)), "mempearl": ("Neon", (255, 236, 200)),
+    "memblue": ("Neon", (36, 62, 160)),
 }
 
 
@@ -324,6 +332,13 @@ def export_roblox(k, name, out, uv_studs=4.0):
         m = bpy.data.materials.new(mat + "_flat"); m.use_nodes = True                 # preview colour only
         m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[((c / 255) ** 2.2) for c in rgb], 1)
         m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.55
+        pa = getattr(k, "preview_alpha", {}).get(mat)                                   # opt-in, preview only: see-through glass
+        if pa is not None:
+            m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = pa
+            if hasattr(m, "surface_render_method"): m.surface_render_method = "BLENDED"
+        if rm == "Neon" and getattr(k, "preview_glow", False):                          # opt-in, preview only: Neon pieces glow
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (*[((c / 255) ** 2.2) for c in rgb], 1)
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.5
         ob.data.materials.clear(); ob.data.materials.append(m)
         parts.append(ob); assert len(ob.data.loop_triangles) <= 20000, (name, mat)
     for o in bpy.context.view_layer.objects: o.select_set(o in parts)

@@ -4,8 +4,15 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
 
 ## Do
 1. `overlap_check.py`: zero LENS lines. `tech_check.luau`: PASS (rigs, joints, accessories, faces, clips).
-2. Record that scene (10-15 s) frame by frame with `studio_rec.py`.
-3. `video_check` (motion, frozen, pops) and `look_check` on it. `shot_mix` on the real camera sizes, with `--part` (a V1 slice: every shot at its paper size; the W/F/C shares are judged on the whole video, zaiyh 2026-12-20).
+2. Record that scene (10-15 s) frame by frame with `studio_rec.py`, ONCE and RAW (`REC_POLISH=0`). Then grade the raw
+   frames with `scripts/roblox/grade_frames.py <raw> <out> --set <mood>` (the recorder's own look pass on several cores,
+   about 1 s a frame against 6.5 s in the recorder). Never record a scene a second time just to grade it. After a fix,
+   re-record only the changed shot's frames (delete them first: the recorder skips frames on disk). Stage the scene as
+   a batch and check it on one sheet before recording (lessons 2026-12-24 "25 to 30 hours is pretty high").
+3. `video_check` (motion, frozen, pops) on the raw frames and `look_check` on the graded ones. `shot_mix` on the real camera sizes, with `--part` (a V1 slice: every shot at its paper size; the W/F/C shares are judged on the whole video, zaiyh 2026-12-20).
+   The motion number is read on RAW frames, so a darker mood lowers it (Streetlight: exposure 0.6 -> 0.0 took the same
+   animation from 74% to 66%): settle the set's mood before recording, and run video_check again after any mood change.
+   Low motion is cured by something happening in the story (a lamp buzzing, a hand, a walker), never by the camera.
 4. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls
    clip of a similar beat. Say what to look at and the numbers.
 5. Build the rest only after his yes. His notes on this clip apply to every later scene: add them to the stage files.
@@ -18,3 +25,5 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
 - [ ] video_check + look_check PASS
 - [ ] Send check done and recorded
 - [ ] Sent beside an Old Souls clip
+
+- NO JUMPS INSIDE A SHOT (lessons 2026-12-24, One More Second final vs Old Souls): no move covers more than a quarter of the frame in one frame; a fast turn or pan gets 4 or more in-between frames or becomes a cut. video_check runs on each scene's RAW pass before any grading; jumps are fixed in the shot file, never patched afterwards.

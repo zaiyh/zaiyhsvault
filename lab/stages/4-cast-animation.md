@@ -45,6 +45,9 @@ Checked by zaiyh in the V1 clip (stage 6).
 ## Studio trap
 - Studio caches `require()`: require a fresh `:Clone()` of any module you edit, and check in REAL recorded frames.
 
+- To move an accessory for good, move its Handle's Attachment (`fit` in `projects/streetlight/studio/cast.luau`); a moved
+  Handle or edited weld snaps back when the rig is copied. Check it on a POSED rig in a recorded close-up.
+
 ## Checklist
 - [ ] Real avatars, accessories as Studio wears them
 - [ ] Walks/runs step at the right speed and swing

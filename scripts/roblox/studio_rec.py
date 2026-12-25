@@ -58,7 +58,7 @@ def polish(im, k=1.0, lift=None):
     # highlight roll-off: values above 0.7 ease toward white instead of clipping (bright faces keep their drawing)
     a = np.where(a > 0.7, 0.7 + 0.3 * (1 - np.exp(-(a - 0.7) / 0.3 * 1.4)) / (1 - np.exp(-1.4)), a)
     # part-neutralise the frame's colour cast (lantern orange, mossy green) so skin and clothes keep their own colours
-    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (0.3 * k)).astype(np.float32)   # v2: was 0.6; Old Souls keeps its warm lamp colour
+    m = a.reshape(-1, 3).mean(0); a = a * ((m.mean() / np.maximum(m, 1e-3)) ** (NEUT * k)).astype(np.float32)   # v2: was 0.6; Old Souls keeps its warm lamp colour
     l = a.mean(2, keepdims=True); a = l + (a - l) * (1 + 0.04 * k)  # colour near neutral, not milky (Old Souls)
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -75,6 +75,7 @@ def polish(im, k=1.0, lift=None):
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
+NEUT = float(os.environ.get("REC_NEUT", "0.3"))     # how much of the frame's own colour cast is removed; near 0 keeps a lamplit room warm (0.3 turns its whites blue)
 SHARP = float(os.environ.get("REC_SHARP", "0.4"))   # unsharp amount in polish
 GRAIN = float(os.environ.get("REC_GRAIN", "0"))     # opt-in grain (Back Row look pass 2026-12-14); 0 = as before
 OS_GRADE = os.environ.get("REC_GRADE", "os") == "os"   # REC_GRADE=0 for the pre-2026-12-13 look
@@ -168,7 +169,7 @@ _selfcheck()
 # Per-set grade (zaiyh 2026-12-14: "each set is different lighting ... each set is going to need different lighting"):
 # REC_SETGRADE=<json> maps a set/mood name (the frame info's set=X) to grade values {"GAIN": .., "GSAT": .., ...};
 # a frame whose set is listed uses them, any other frame the env/default values.
-_GKEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "GRAIN", "SHARP")
+_GKEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "GRAIN", "SHARP", "NEUT")
 _gbase = {k: globals()[k] for k in _GKEYS}
 _gsets = json.load(open(os.environ["REC_SETGRADE"], encoding="utf-8")) if os.environ.get("REC_SETGRADE") else {}
 def setgrade(info):

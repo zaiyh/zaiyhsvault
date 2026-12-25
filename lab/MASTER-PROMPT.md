@@ -106,7 +106,9 @@ Pick the column for the length his script times to (words / 205 wpm). Between le
 | Other scenes, checks, V2 draft | 0.75 h | 1.5 h |
 | Post, captions, mix (final recording runs unattended: ~30 min / ~1 h) | 0.33 h | 0.5 h |
 | **Total** | **~4 h** | **~5.5 h** |
-- Post the budget with clock times at the start. If a stage runs 50% over, say so in one line and why.
+- Post the budget with clock times at the start. If a stage runs 50% over, say so in one line and why, AND what
+  changes so the next stage does not: never multiply a slow pace out into an estimate (zaiyh 2026-12-24, Streetlight,
+  on "25-30 more hours": "pretty high. Very high. My videos never took this long before").
 - Never sit idle waiting for zaiyh: build the next stage's pieces that don't depend on his answer.
 - Start the final recording when he's away (it needs no one); tell him when it will be done.
 - After the video: actual time per stage vs budget, in `projects/<video>/notes.md`.
