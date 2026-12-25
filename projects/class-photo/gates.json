@@ -7,5 +7,7 @@
  "reviewer_run": "",
  "v2_yes": "",
  "v3_yes": "",
- "sent": {}
+ "sent": {
+  "Class Photo shot plan.html": "2026-12-25 paper shot plan for plan_yes (with shots.md, sets.md, cast.md). Read by me as text, top to last card: 36 cards, 11 'my addition' notes, counts match plan_count.py (36 shots, median 0.98 s, W 22 / F 31 / M 19 / I 19 / C 8, 119/119 words, no setup 3 in a row, three inserts over 1 s of which s33 has no face). Reviewer agent failed it twice on paper (18 then 14 faults), all fixed, no third pass. Nothing built: no look, tune, tech, overlap, shot_mix or video check exists yet, and the page could not be opened in the browser pane to see its layout."
+ }
 }

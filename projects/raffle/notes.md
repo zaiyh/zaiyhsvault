@@ -26,3 +26,21 @@ final 0.5 h. Total about 4.1 h. Spent so far: script, about 0.25 h (a third of t
   "1" after the last word: the level there is the tail of "Mum." fading into silence, nothing spoken.
 - Nobody has listened to it. `audio/raffle/` is gitignored. First word at 0.30 s: trim in the mix.
 - Script and voice: about 0.5 h against the 0.5 h line.
+
+## Shot plan on paper (2026-12-25), sent for `plan_yes`
+- `shots.md` (39 shots; built from `studio/mkplan.py` + `studio/shots_head.md`, timed by `scripts/plan_count.py --write`),
+  `sets.md`, `cast.md`, and the phone page `Raffle shot plan.html` (`scripts/plan_page.py raffle`, settings in
+  `studio/page.json`). Nothing is built in Studio.
+- Count: 39 shots = 1.07 a second of voice, median 0.90 s, longest 1.48 s, W 26 / F 26 / M 23 / I 18 / C 8, 121/121 words.
+  The last shot (s39) is 1.18 s of picture on "haven't told Mum.", then 1.5 s of black.
+- Reviewer agent (qa-reviewer) on paper: FAIL twice. Pass 1, 13 faults; pass 2 on the rewritten table, 18 more, mostly
+  rows that no longer agreed after the rewrite. All 31 fixed; no third pass. What it taught: write for R6 from the
+  start (no fingers, no eye movement, no kneeling, no child on a hip: head turns, face swaps, a hand prop for inserts),
+  and after rewriting rows re-read the neighbours (water level, costume, who is where).
+- Mine, flagged to zaiyh in shots.md: WELCOME leaflet (s5), kid whispering the rule (s6), gate + HILL HOUSE / WINNERS
+  ONLY + child at the gate (s7-s10, s34), SOLD RIVER VIEW! board (s22-s23), his face at the lit window (s25), RIVER
+  STREET sign in the flood (s31), yellow dressing gown and pyjamas on the hill (s34-s36), the roof as a home (s37), Mum
+  pats her pocket (s39). Also: a hand prop with fingers for s2, s4, s13; Mrs. Pike in the town cape with a plum scarf.
+- Not done: music pick (promised with the plan, not listened to), reference clips not re-opened, the 10 fps hook sheet
+  and the six-frame comparison (both need Studio).
+- Hours: both shot plans (Raffle and Class Photo) took about 0.45 h together against 0.5 h each.

@@ -28,3 +28,23 @@ final 0.5 h. Total about 4.1 h. Spent so far: script, about 0.25 h (a third of t
   a stray "so" at 28.8 s: that stretch measures as silence after "window." fades, nothing spoken.
 - Nobody has listened to it. `audio/class-photo/` is gitignored. First word at 0.30 s: trim in the mix.
 - Script and voice: about 0.5 h against the 0.5 h line.
+
+## Shot plan on paper (2026-12-25), sent for `plan_yes`
+- `shots.md` (36 shots; built from `studio/mkplan.py` + `studio/shots_head.md`, timed by `scripts/plan_count.py --write`),
+  `sets.md`, `cast.md`, and the phone page `Class Photo shot plan.html` (`scripts/plan_page.py class-photo`, settings in
+  `studio/page.json`). Nothing is built in Studio.
+- Count: 36 shots = 0.98 a second of voice, median 0.98 s, longest 1.73 s, W 22 / F 31 / M 19 / I 19 / C 8, 119/119 words.
+  The last shot (s36) is 0.92 s of picture on "the whole chair.", then 1.5 s of black. One detail shot with no face
+  runs 1.3 s (s33, ME AND being written).
+- Reviewer agent (qa-reviewer) on paper: FAIL twice. Pass 1, 18 faults; pass 2 on the rewritten table, 14 more. All 32
+  fixed; no third pass. Dropped on its advice: "no reflection, no shadow" (Roblox cannot show a missing reflection),
+  twelve hall photos (now five), a PHOTO DAY TOMORROW banner (this year's photo already hangs).
+- Mine, flagged to zaiyh in shots.md: the navy coat hiding the red jumper until s23; Junie exactly his size; five hall
+  photos = five years; his hand hiding the back-row end (s2); the card PLEASE DON'T COUNT US (s6); the bare peg
+  between the door and the photo (s8); Junie's drawing and ME AND (s11, s33); the empty register line (s25); Miss Hale
+  can see him (s27); Junie does not slide over (s36).
+- Room layout, fixed: the wall opposite the windows holds, from the front: open door, bare peg, class photo with card,
+  twenty named pegs. In this year's photo the end of the back row is never in view before the hall.
+- Not done: music pick, reference clips not re-opened, the 10 fps hook sheet and the six-frame comparison (need Studio),
+  the two-on-one-chair test still.
+- Hours: both shot plans (Raffle and Class Photo) took about 0.45 h together against 0.5 h each.
