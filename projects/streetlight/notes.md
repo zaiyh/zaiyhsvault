@@ -75,6 +75,17 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
   timed file was re-transcribed with align.py's model instead. Every word was found except "Pop.", which it heard in
   the raw read but not after timing: that word needs zaiyh's ear. Nobody has listened to this file.
 - First word starts at 0.30 s, not on frame 0: trim in the mix.
+- CLOSING LINE SLOWED (2026-12-25, zaiyh in the Memory Shop chat: "Slow it down"). `speed_up_voice.py` had played the
+  last sentence at 1.2 inside a 1.0 section. Only "And somehow, I already knew whose switch to pull." was rebuilt at 1.0
+  (same settings, VOICE_PITCH_ST=3.5) and joined in the silent pause before "And" (67.261 s); every sample before
+  that is the old file's. The line is 2.98 s again, as it was read (was 2.48 s). Last word now ends at 70.52 s (was
+  69.98), file 70.76 s, 204 wpm, median pause 0.31 s, voice_check no problems, 0 chopped words, pitch 140.4 Hz.
+  Old file kept as `audio/streetlight/narration_fast_ending_backup.wav`. Transcriber on the last 13 s: every word
+  there; it hears "who switched" for "whose switch" in the new file, the old file and the raw read alike (a
+  soundalike in the read itself). Nobody has listened to it.
+- SHOTS STILL TO RE-TIME for that: cuts move for s63 (67.50 -> 67.54), s64 (68.35 -> 68.56), s65 (69.07 -> 69.42)
+  and the end (69.98 -> 70.52, hardcoded in `studio/build_v2.py` line 14) = 17 more frames at 30 fps, all inside
+  s63-s65. shots.md's seconds for those three rows and its "last word at 69.98 s" line are old until rebuilt.
 
 ## Studio (2026-12-24)
 - Studio was closed; opened by its exe on place 3newwwww (know-how line 131). `REC_STUDIO=93e260a4-ed8b-45d7-a6b9-956bb2e04901`
