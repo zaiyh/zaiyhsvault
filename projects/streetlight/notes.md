@@ -107,3 +107,9 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
 - Story places now: H7_Boy west row z 150 (faces down Chapel Row), H5_Family next door z 131, H6_Empty and H9_Baby opposite, bakery east row z 8.
 - Built bare: terrain, buildings, lamps, bridge (`bridge.luau`, split out of dress1). NOT rerun: dress1-4, nature, interiors, life. They hold absolute positions from the old bending lane (market stall, signpost, green, alley, trees) and must be re-placed one piece at a time, checked from above, before running.
 - Layout sheet sent: out/streetlight/send/Wickham 7 - rows layout.jpg. Waiting on zaiyh.
+
+## 2026-12-24 town approved; hall and cast built
+- zaiyh on the dressed straight-row town (sheets Wickham 8 and 9): "Yes continue".
+- Hall: `library/sets/wickham/hall.luau` -> `Wickham.Hall.WorksInside` (SwitchWall with Sw_1..Sw_16 on the second row, Sw_7 down, Sw_9 bootee, Sw_Nameless at the viewer's right; PikeCorner by the window at works local x +8.75; Flat_Front/Left/Right lining models). Old hall coordinates are mapped by `at()` with x mirrored.
+- Cast: `projects/streetlight/studio/cast.luau` -> `ServerStorage.SL_Cast` (Boy from Eli, Mum from Mom, Pike from OMS Harlan; Dad5, Mum5, Kid5a, Kid5b, Gran5; Baker2, Carter, Widow, LaneKid1, LaneKid2). Lineup at world X 53000 (plan x -1000). Catalog sheets in assets/roblox/clothing/streetlight/.
+- Still to do before the look gate: hall lighting and readable signs, emotion faces per lead, mover script (Sway/Spin/Drift attributes), ladder and lunchbox props, gate stills with cast on each set.
