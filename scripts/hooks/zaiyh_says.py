@@ -1,6 +1,7 @@
 """UserPromptSubmit hook: runs on zaiyh's own chat message, never on anything Claude writes. A line that starts with
 "waive <key>[, <key>]: <why>" records a 12-hour waiver for the live video (scripts/hooks/waivers.py). Stdout is shown
-to Claude, so it knows what was waived and until when. Messages from a helper agent are ignored."""
+to Claude, so it knows what was waived and until when. Messages from a helper agent are
+ignored, and so is everything the app or another session puts in the chat (waivers.typed)."""
 import json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "..", "roblox"))

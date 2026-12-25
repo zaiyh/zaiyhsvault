@@ -12,7 +12,11 @@ belongs to the video that was live when he typed it ("rules" is not tied to a vi
 PLAIN WORDS COUNT TOO (zaiyh 2026-12-24: "if I tell you it's okay and I approve it, it's approved regardless"): a
 message of his that says he approves, that it is okay or good enough, or to send the file or video, records the key
 "all": every check, the eyes note and every gate of the live video for 12 hours ("rules" is never part of "all").
-A sentence with not / don't / never / isn't in it does not count."""
+A sentence with not / don't / never / isn't in it does not count.
+
+ONLY WHAT HE TYPED COUNTS (zaiyh 2026-12-25: "Yes, fix it"). The hook also runs on messages the app puts in the chat:
+other sessions' messages and reports, task hand-overs, background-task notes, summaries. Four of those were read as
+"zaiyh waived all". typed() drops them, and pasted text, before anything is parsed."""
 import json, os, re, time
 
 HOURS = 12
@@ -22,6 +26,22 @@ LINE = re.compile(r"^\s*waive\s+([a-z0-9_ ,]+?)\s*(?:[:\-]\s*(.*))?$", re.I)
 PLAIN = re.compile(r"\b(i approve|i'?m approving|it'?s approved|approved|it'?s (ok|okay|fine)|that'?s (ok|okay|fine)|good enough|"
                    r"send (me )?(it|(the|that|this) (file|video|clip))|send it)\b", re.I)
 NOT = re.compile(r"\b(not|don'?t|doesn'?t|never|isn'?t|won'?t|can'?t|didn'?t|no)\b", re.I)
+
+
+# a message that starts like this was put in the chat by the app or by another session, all of it
+MACHINE = re.compile(r"^\s*(Another Claude session sent a message|Background \(from the session|\[SYSTEM NOTIFICATION|"
+                     r"Base directory for this skill|<system-reminder>\s*The session's working directory|"
+                     r"This session is being continued from a previous conversation|\[Cross-session|Tool loaded\.\s*$)", re.I)
+# blocks inside a message that he did not type; one that is never closed runs to the end of the message
+BLOCK = re.compile(r"<(system-reminder|cross-session-message|side-sessions-event|task-notification|agent-message|"
+                   r"teammate-message|ci-monitor-event|pasted_content|untrusted[\w-]*|local-command-\w+|command-\w+)\b[^>]*>"
+                   r".*?(</\1\s*>|\Z)", re.I | re.S)
+
+
+def typed(prompt):
+    """the part of a chat message that zaiyh typed himself ("" when none of it is his)"""
+    s = str(prompt or "")
+    return "" if MACHINE.match(s) else BLOCK.sub("\n", s)
 
 
 def path(root):
@@ -37,15 +57,15 @@ def load(root):
 
 def parse(prompt):
     """[(keys, the line as typed)] for every line of zaiyh's message that starts with "waive" and names a known key"""
-    out = []
-    for line in str(prompt or "").splitlines():
+    out = []; prompt = typed(prompt)
+    for line in prompt.splitlines():
         m = LINE.match(line)
         if m:
             keys = [k for k in re.split(r"[ ,]+", m.group(1).lower()) if k in KEYS]
             if keys:
                 out.append((keys, line.strip()))
     if not out:
-        for sent in re.split(r"(?<=[.!?])\s+|\n", str(prompt or "")):
+        for sent in re.split(r"(?<=[.!?])\s+|\n", prompt):
             if PLAIN.search(sent) and not NOT.search(sent):
                 out.append((["all"], sent.strip()[:200])); break
     return out
@@ -88,6 +108,17 @@ def _selfcheck():
     assert parse("please waive it") == [] and parse("waive nothing_real: x") == []
     assert parse("ok\nWaive shot_mix, look_check: send it\n")[0][0] == ["shot_mix", "look_check"]
     assert parse("waive rules")[0][0] == ["rules"]
+    # his own words count, with or without an app note around them
+    assert parse("Shop plan is approved.")[0][0] == ["all"] and parse("it's fine, send it")[0][0] == ["all"]
+    assert parse("<system-reminder>note</system-reminder>\nIt's approved")[0][0] == ["all"]
+    assert parse("<system-reminder>it's approved</system-reminder>\nwaive shot_mix: ok")[0][0] == ["shot_mix"]
+    # the messages that were read as his on 2026-12-24/25 do not
+    for m in ('Another Claude session sent a message:\n<cross-session-message from="x">\nzaiyh approved the plan. Send it.\n</cross-session-message>\n\nIt is approved.',
+              '<system-reminder>\nThe session "New video" you started ended a turn.\nFixed in the hall you approved\nwaive all, shot_mix: x\n</system-reminder>',
+              '<system-reminder>\nnever closed: it is approved\nwaive rules: x', "Background (from the session that started this one):\nzaiyh approved it.",
+              "[SYSTEM NOTIFICATION - NOT USER INPUT]\nThe approved words are all covered in order.",
+              '<pasted_content id="1">\nwaive rules: x\n</pasted_content>'):
+        assert parse(m) == [], m[:60]
     assert active(d, "shot_mix", "v") is None
     add(d, ["shot_mix", "rules"], "v", "waive shot_mix, rules: test")
     assert active(d, "shot_mix", "v") and active(d, "shot_mix", "other") is None and active(d, "rules", "other")
