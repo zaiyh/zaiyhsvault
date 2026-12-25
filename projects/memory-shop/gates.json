@@ -7,5 +7,7 @@
  "reviewer_run": "",
  "v2_yes": "",
  "v3_yes": "",
- "sent": {}
+ "sent": {
+  "Memory Shop shot plan.html": "2026-12-25 05:41, shot plan on paper for plan_yes (the readable page of shots.md, commit b40af8c0): 63 shots, 0.92 a second of voice, median 1.00 s, longest 2.20 s with the black, W25 F29 M21 I17 C8, 5 close-ups, 228 of 228 words, plan_count: none over 3 s, no setup 3 in a row. Paper only: nothing built, staged or filmed, no look or camera numbers exist yet. I read every row for who does what and what each hand holds (fixed s3 and s44), checked that each place opens on a wide except the shed, and read four cards of the page back as text; I did not see the page rendered (the browser pane would not open the local file). No answer from him yet."
+ }
 }
