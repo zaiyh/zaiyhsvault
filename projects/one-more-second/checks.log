@@ -115,3 +115,104 @@
 2026-12-23 16:19:25 overlap_check PASS projects\one-more-second\studio\S3Shots.lua | 0 LENS shots, 0 to fix
 2026-12-23 16:19:29 tech_check PASS projects/one-more-second | tech_check: 11 shots, 12 actors, 92 images (32 warned), 0 faults
 2026-12-23 16:32:16 video_check FAIL out\one-more-second\s3_raw --cuts out\one-more-second\s3_cuts.txt | 
+2026-12-23 16:43:39 overlap_check FAIL projects\one-more-second\studio\S4Shots.lua | 1 LENS shots, 2 to fix
+2026-12-23 16:44:06 overlap_check PASS projects\one-more-second\studio\S4Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 16:44:10 tech_check PASS projects/one-more-second | tech_check: 11 shots, 9 actors, 93 images (32 warned), 0 faults
+2026-12-23 16:55:17 video_check FAIL out\one-more-second\s4_raw --cuts out\one-more-second\s4_cuts.txt | 
+2026-12-23 17:04:36 overlap_check FAIL projects\one-more-second\studio\S5Shots.lua | 0 LENS shots, 2 to fix
+2026-12-23 17:04:45 overlap_check PASS projects\one-more-second\studio\S4Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 17:04:49 tech_check PASS projects/one-more-second | tech_check: 11 shots, 9 actors, 93 images (32 warned), 0 faults
+2026-12-23 17:15:42 video_check FAIL out\one-more-second\s4_raw --cuts out\one-more-second\s4_cuts.txt | 
+2026-12-23 17:29:27 overlap_check PASS projects\one-more-second\studio\S4Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 17:29:31 tech_check PASS projects/one-more-second | tech_check: 11 shots, 9 actors, 93 images (32 warned), 0 faults
+2026-12-23 17:40:20 video_check FAIL out\one-more-second\s4_raw --cuts out\one-more-second\s4_cuts.txt | 
+2026-12-23 17:40:33 overlap_check PASS projects\one-more-second\studio\S5Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 17:40:37 tech_check PASS projects/one-more-second | tech_check: 7 shots, 4 actors, 106 images (32 warned), 0 faults
+2026-12-23 17:48:31 video_check FAIL out\one-more-second\s5_raw --cuts out\one-more-second\s5_cuts.txt | 
+2026-12-23 17:48:40 overlap_check FAIL projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 3 to fix
+2026-12-23 17:48:47 overlap_check PASS projects\one-more-second\studio\S7Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 17:48:50 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 17:59:31 video_check FAIL out\one-more-second\s7_raw --cuts out\one-more-second\s7_cuts.txt | 
+2026-12-23 17:59:42 overlap_check FAIL projects\one-more-second\studio\S8Shots.lua | 1 LENS shots, 0 to fix
+2026-12-23 18:00:13 overlap_check FAIL projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 1 to fix
+2026-12-23 18:00:20 overlap_check PASS projects\one-more-second\studio\S8Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:00:23 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:08:12 video_check FAIL out\one-more-second\s8_raw --cuts out\one-more-second\s8_cuts.txt | 
+2026-12-23 18:08:39 overlap_check PASS projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:08:44 tech_check PASS projects/one-more-second | tech_check: 5 shots, 1 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:15:05 video_check FAIL out\one-more-second\s6_raw --cuts out\one-more-second\s6_cuts.txt | 
+2026-12-23 18:15:15 overlap_check PASS projects\one-more-second\studio\S5Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:15:18 tech_check PASS projects/one-more-second | tech_check: 7 shots, 4 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:23:09 video_check FAIL out\one-more-second\s5_raw --cuts out\one-more-second\s5_cuts.txt | 
+2026-12-23 18:23:20 overlap_check PASS projects\one-more-second\studio\S7Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:23:24 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:34:12 video_check FAIL out\one-more-second\s7_raw --cuts out\one-more-second\s7_cuts.txt | 
+2026-12-23 18:34:23 overlap_check PASS projects\one-more-second\studio\S8Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:34:26 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:42:16 video_check FAIL out\one-more-second\s8_raw --cuts out\one-more-second\s8_cuts.txt | 
+2026-12-23 18:44:40 overlap_check PASS projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:44:44 tech_check PASS projects/one-more-second | tech_check: 5 shots, 1 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:51:12 video_check FAIL out\one-more-second\s6_raw --cuts out\one-more-second\s6_cuts.txt | 
+2026-12-23 18:51:21 overlap_check PASS projects\one-more-second\studio\S8Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:51:24 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 18:59:11 video_check FAIL out\one-more-second\s8_raw --cuts out\one-more-second\s8_cuts.txt | 
+2026-12-23 18:59:21 overlap_check FAIL projects\one-more-second\studio\S5Shots.lua | 1 LENS shots, 1 to fix
+2026-12-23 18:59:28 overlap_check PASS projects\one-more-second\studio\S7Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 18:59:32 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 19:10:24 video_check FAIL out\one-more-second\s7_raw --cuts out\one-more-second\s7_cuts.txt | 
+2026-12-23 19:11:06 overlap_check PASS projects\one-more-second\studio\S5Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 19:11:10 tech_check PASS projects/one-more-second | tech_check: 7 shots, 4 actors, 106 images (32 warned), 0 faults
+2026-12-23 19:18:58 video_check FAIL out\one-more-second\s5_raw --cuts out\one-more-second\s5_cuts.txt | 
+2026-12-23 19:19:07 overlap_check PASS projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 19:19:10 tech_check PASS projects/one-more-second | tech_check: 5 shots, 1 actors, 106 images (32 warned), 0 faults
+2026-12-23 19:25:37 video_check FAIL out\one-more-second\s6_raw --cuts out\one-more-second\s6_cuts.txt | 
+2026-12-23 19:25:46 overlap_check PASS projects\one-more-second\studio\S8Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 19:25:50 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 19:33:35 video_check PASS out\one-more-second\s8_raw --cuts out\one-more-second\s8_cuts.txt | 
+2026-12-23 19:33:46 overlap_check PASS projects\one-more-second\studio\S7Shots.lua | 0 LENS shots, 0 to fix
+2026-12-23 19:33:50 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-23 19:44:44 video_check FAIL out\one-more-second\s7_raw --cuts out\one-more-second\s7_cuts.txt | 
+2026-12-23 21:48:57 tune_check FAIL out\one-more-second\gate\entry | 5 targets failed
+2026-12-23 21:49:03 look_check FAIL out\one-more-second\gate\entry | blown 0.00%
+2026-12-23 21:49:54 tune_check FAIL out\one-more-second\gate\hall | 8 targets failed
+2026-12-23 21:50:01 look_check FAIL out\one-more-second\gate\hall | blown 0.00%
+2026-12-23 21:50:52 tune_check FAIL out\one-more-second\gate\storage | 8 targets failed
+2026-12-23 21:50:59 look_check FAIL out\one-more-second\gate\storage | blown 0.00%
+2026-12-24 04:08:24 tune_check FAIL out\one-more-second\gate\entry | 8 targets failed
+2026-12-24 04:08:30 look_check FAIL out\one-more-second\gate\entry | blown 0.00%
+2026-12-24 04:09:22 tune_check FAIL out\one-more-second\gate\hall | 8 targets failed
+2026-12-24 04:09:28 look_check FAIL out\one-more-second\gate\hall | blown 0.00%
+2026-12-24 04:10:20 tune_check FAIL out\one-more-second\gate\storage | 11 targets failed
+2026-12-24 04:10:26 look_check FAIL out\one-more-second\gate\storage | blown 0.00%
+2026-12-24 04:10:51 overlap_check PASS projects\one-more-second\studio\S5Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 04:10:55 tech_check PASS projects/one-more-second | tech_check: 7 shots, 4 actors, 106 images (32 warned), 0 faults
+2026-12-24 04:35:12 video_check FAIL out\one-more-second\s5_g --cuts out\one-more-second\s5_cuts.txt | 
+2026-12-24 04:35:57 look_check FAIL out\one-more-second\s5_g | blown 0.00%
+2026-12-24 04:36:06 overlap_check PASS projects\one-more-second\studio\S6Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 04:36:10 tech_check PASS projects/one-more-second | tech_check: 5 shots, 1 actors, 106 images (32 warned), 0 faults
+2026-12-24 04:55:40 video_check FAIL out\one-more-second\s6_g --cuts out\one-more-second\s6_cuts.txt | 
+2026-12-24 04:56:16 look_check FAIL out\one-more-second\s6_g | blown 0.00%
+2026-12-24 04:56:26 overlap_check PASS projects\one-more-second\studio\S7Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 04:56:30 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-24 05:28:34 video_check FAIL out\one-more-second\s7_g --cuts out\one-more-second\s7_cuts.txt | 
+2026-12-24 05:29:35 look_check FAIL out\one-more-second\s7_g | blown 0.00%
+2026-12-24 05:29:46 overlap_check PASS projects\one-more-second\studio\S8Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 05:29:49 tech_check PASS projects/one-more-second | tech_check: 7 shots, 2 actors, 106 images (32 warned), 0 faults
+2026-12-24 05:58:07 video_check PASS out\one-more-second\s8_g --cuts out\one-more-second\s8_cuts.txt | 
+2026-12-24 05:58:54 look_check PASS out\one-more-second\s8_g | blown 0.00%
+2026-12-24 05:59:35 overlap_check PASS projects\one-more-second\studio\S2Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 05:59:39 tech_check PASS projects/one-more-second | tech_check: 8 shots, 10 actors, 91 images (32 warned), 0 faults
+2026-12-24 06:32:05 video_check FAIL out\one-more-second\s2_g --cuts out\one-more-second\s2_cuts.txt | 
+2026-12-24 06:33:01 look_check FAIL out\one-more-second\s2_g --day | blown 0.00%
+2026-12-24 06:33:12 overlap_check PASS projects\one-more-second\studio\S3Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 06:33:16 tech_check PASS projects/one-more-second | tech_check: 11 shots, 12 actors, 92 images (32 warned), 0 faults
+2026-12-24 07:10:44 video_check FAIL out\one-more-second\s3_g --cuts out\one-more-second\s3_cuts.txt | 
+2026-12-24 07:11:46 look_check FAIL out\one-more-second\s3_g --day | blown 0.00%
+2026-12-24 07:12:03 overlap_check PASS projects\one-more-second\studio\S4Shots.lua | 0 LENS shots, 0 to fix
+2026-12-24 07:12:06 tech_check PASS projects/one-more-second | tech_check: 11 shots, 9 actors, 93 images (32 warned), 0 faults
+2026-12-24 07:45:40 video_check FAIL out\one-more-second\s4_g --cuts out\one-more-second\s4_cuts.txt | 
+2026-12-24 07:46:38 look_check FAIL out\one-more-second\s4_g | blown 0.00%
+2026-12-24 07:47:34 look_check FAIL out\one-more-second\framing\frames | blown 0.00%
+2026-12-24 07:48:40 shot_mix FAIL projects\one-more-second\shots.md | W0 F31 M61 C3 I5, 25 closer
+2026-12-24 09:41:32 video_check FAIL out/one-more-second/final_frames --cuts out/one-more-second/final_cuts.txt | 
+2026-12-24 09:46:40 look_check FAIL out/one-more-second/final_frames | blown 0.00%

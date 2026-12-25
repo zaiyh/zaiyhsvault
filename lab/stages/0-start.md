@@ -28,3 +28,6 @@ If another session is recording, leave its Studio session alone. When Zay explic
 - [ ] Pulled; nothing else rendering
 - [ ] gates.json created
 - [ ] Have his idea, length, references, music, musts (missing pieces asked in one message)
+
+- TIME (lessons 2026-12-24, One More Second final vs Old Souls): past the budget, the first line of every message to zaiyh is hours spent, honest hours left and why. A hook block is final until zaiyh waives it in his own words; the path of a blocked file is not given to him either.
+- BEFORE A NEW VIDEO: read "How to make the next video better" at the top of `lab/lessons.md` (2026-12-24, 17 points in working order, zaiyh asked for them) and send zaiyh the hour plan from its point 1.
