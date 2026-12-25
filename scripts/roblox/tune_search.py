@@ -28,7 +28,7 @@ SPACE = {"gain": (0.6, 1.2), "cool": (0.0, 0.12), "LIFT": (0.0, 0.5), "BP": (0.0
 
 def run(p):
     for k in ("LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT"): setattr(R, k, p[k])
-    R.SOFT = False; R.GAIN, R.COOL = 1.0, 0.0; outs = []   # the search applies gain/cool itself
+    R.SOFT = os.environ.get("REC_SOFT", "0") == "1"; R.GAIN, R.COOL = 1.0, 0.0; outs = []   # the search applies gain/cool itself; REC_SOFT=1 searches with the texture soften on (Streetlight 2026-12-24: brick and cobbles read 1.7x his detail without it)
     for x in raws:
         y = x * p["gain"] * np.array([1 - p["cool"], 1, 1 + p["cool"]], np.float32)
         outs.append(cv2.cvtColor(np.asarray(R.polish(Image.fromarray((np.clip(y, 0, 1) * 255).astype(np.uint8)))), cv2.COLOR_RGB2BGR))
