@@ -1388,5 +1388,65 @@
   "kind": "oneshot",
   "seconds": 0.39,
   "check": "event stands 97 dB above the quiet parts, at 0.16 s"
+ },
+ "step_1": {
+  "title": "one footstep cut from footsteps_hall at 7.19 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "step_2": {
+  "title": "one footstep cut from footsteps_hall at 7.87 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "step_3": {
+  "title": "one footstep cut from footsteps_hall at 8.53 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "step_4": {
+  "title": "one footstep cut from footsteps_hall at 9.15 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "step_5": {
+  "title": "one footstep cut from footsteps_hall at 10.65 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "step_6": {
+  "title": "one footstep cut from footsteps_hall at 11.41 s",
+  "creator": "RutgerMuller (cut in the studio)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/365412",
+  "kind": "oneshot",
+  "seconds": 0.27,
+  "what": "one hard-sole footstep",
+  "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
  }
 }

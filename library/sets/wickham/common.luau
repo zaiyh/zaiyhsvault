@@ -166,11 +166,11 @@ local function bld(name, x, z, fx, fz, s)
   local cf = base(x, z, fx, fz, s.y)
   local w, d, h = s.w, s.d, s.h
   local col, mat = s.col, s.mat or M.Brick
-  P(m, "Plinth", V(w + 0.7, 6, d + 0.7), cf * CF(0, -1.6, 0), s.plinth or stoneDark, M.Slate)     -- runs 4.6 into the ground: sits in the slope
+  P(m, "Plinth", V(w + 0.7, 5.96, d + 0.7), cf * CF(0, -1.62, 0), s.plinth or stoneDark, M.Slate)     -- runs 4.6 into the ground: sits in the slope
   if s.hollow then
     wall(m, "Front", cf * CF(0, 0, -d / 2 + 0.4), w, h, 0.8, s.hollow.holes or {}, col, mat)
     wall(m, "Back", cf * CF(0, 0, d / 2 - 0.4) * A(0, math.pi, 0), w, h, 0.8, s.hollow.back or {}, col, mat)
-    for _, e in { -1, 1 } do P(m, "Side", V(0.8, h, d), cf * CF(e * (w / 2 - 0.4), h / 2, 0), col, mat) end
+    for _, e in { -1, 1 } do P(m, "Side", V(0.8, h, d - 1.6), cf * CF(e * (w / 2 - 0.4), h / 2, 0), col, mat) end   -- between the front and back walls: a side wall through the corner shares its brick face with both and flickers
     P(m, "Floor0", V(w - 1.4, 0.7, d - 1.4), cf * CF(0, 1.05, 0), C(112, 84, 58), M.WoodPlanks)
     if s.hollow.upper then P(m, "Floor1", V(w - 1.4, 0.5, d - 1.4), cf * CF(0, s.hollow.upper, 0), C(96, 72, 50), M.WoodPlanks) end
     P(m, "Ceil", V(w - 1.4, 0.4, d - 1.4), cf * CF(0, h - 0.2, 0), C(96, 72, 50), M.WoodPlanks)

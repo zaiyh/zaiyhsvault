@@ -25,6 +25,7 @@ def cuts(shots_lua):
 
 
 def calm(a, k):
+    if k <= 0: return a                                 # --k 0 (the rule since name-bell v2): nothing to do, skip two slow filters
     s = cv2.bilateralFilter(a, 0, 0.09, 7)              # flatten texture noise, keep edges (colour sigma on 0-1 floats)
     s = cv2.bilateralFilter(s, 0, 0.06, 4)
     return a + (s - a) * min(1.0, 0.85 * k)
@@ -39,7 +40,7 @@ def flow(a, b):
 
 def blur(cur, nbrs, offs, shutter, samples=9):
     """motion blur along each pixel's own movement (frame blending ghosts on fast camera moves: things shift too far)"""
-    if not nbrs: return cur
+    if not nbrs or shutter <= 0: return cur             # --shutter 0: no blur, so no optical flow either (it was computed and thrown away)
     v = sum(flow(cur, nb) * o for nb, o in zip(nbrs, offs)) / len(nbrs)   # velocity in px per frame
     h, w = cur.shape[:2]; gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     acc = np.zeros_like(cur)

@@ -105,6 +105,14 @@ How to place them:
 | `crowd_gasp` | 1.0 s | single event (one person's gasp; layer two for a crowd) | Gasp 4.wav |
 | `radio_tune` | 2.5 s | single event (AM radio dial tuning) | AM Tuning.wav |
 
+| `step_1` .. `step_6` | 0.27 s each | single events: one footstep each, cut from `footsteps_hall` by `scripts/sfx_steps.py` (hit about 0.02 s in). Cycle them for a walk or a run, one per footfall on screen | made from footsteps_hall |
+
+**Part of a recording** (2026-12-25, Streetlight): a one-shot in sounds.json may carry `"from"` (seconds into the file),
+`"len"` (seconds) and `"fade"` (fade-out seconds, default 0.025): one creak out of `ship_creak`, a laugh cut on the scene change.
+`mix_audio.py --stems <prefix>` also writes the voice, music and effects as mixed, and `scripts/phone_mix_check.py` measures
+them through a 350 Hz high-pass (music must sit 8 to 14 dB under the voice there). Nothing under about 350 Hz plays on a phone:
+`heartbeat`, `thud_pile`, `coconut_fall`, `whoosh_quick` and `lantern_creak` are almost all below it.
+
 **Music level (`bed`)**: a shot's `sfx` item `{"type": "bed", "level": dB, "fade": s, "at"|"word": ...}` sets the music
 level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!" and fade it back on "Grandma was right".
 | `magic_shimmer` | 1.5 s | single event | NOT USED (zaiyh 2026-12-10) |

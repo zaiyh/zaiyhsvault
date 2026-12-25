@@ -5,6 +5,17 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight: zaiyh, while the stills were being reviewed: "please make sure that some of the walls are not glitching."
+- What I found: my first flicker scan (zfight_scan.luau) only counted two parts in one plane when they LOOKED different, and
+  passed after 54 fixes. Brick, planks and slate are drawn from each part's own corner, so two brick walls of one colour in one
+  plane flicker too, between two offsets of the same brick. Counting those: 1,665 open pairs (the side walls of number 7,
+  number 5 and the works ran through the front and back walls at every corner; garden walls and caps overlapped at corners).
+- Fixed in the place (zfight_fix.py: 10 passes to 0) and in the builder (common.luau: side walls fit between front and back,
+  plinth 0.04 under its floor slab; build_all.py ends with the fix). Rule moved into stage 7.
+- I could not find the glitch on the frames he had seen (flicker_check.py on the first scene's 291 frames: only people, the
+  dying lamp and smoke change), so I asked him where he saw it (stage 7: a fault zaiyh saw that I have not located).
+- A still cannot show flicker: the check for it is on neighbouring frames (flicker_check.py), run on the whole recording.
+
 ## 2026-12-25 Streetlight: faults in the approved hall and cast that a still had been showing (found by me)
 - A trim band built as one slab was a stone ceiling through the hall, hiding 9 of 16 rows; signs and tags faced the
   wall; levers were sunk in their plates; the floor was under the real one. The stills showed all of it. Rule: when

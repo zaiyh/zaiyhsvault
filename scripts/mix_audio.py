@@ -23,6 +23,7 @@ ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open be
 ap.add_argument("--music2", help="a second track that takes over from --music at --music2-at seconds (1 s crossfade), from its own start")
 ap.add_argument("--music2-at", type=float, default=0.0)
 ap.add_argument("--tail", type=float, default=0.0, help="seconds after the last word, matching the story's endHoldFrames / 30: the music plays on under the hold and fades out (0 = hard stop)")
+ap.add_argument("--stems", help="also write <stems>_voice.wav, _music.wav and _fx.wav as mixed, for scripts/phone_mix_check.py")
 a = ap.parse_args()
 
 def load(path, ch=1):
@@ -107,8 +108,11 @@ if a.sounds:
             w = c[idx] * (LAYER_RMS / rms(c)) * g
             f = min(d // 2, int(0.04 * SR)); w[:f] *= np.linspace(0, 1, f); w[-f:] *= np.linspace(1, 0, f)
         else:
-            c = clip(s["type"]); w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
-            fi, fo = min(len(w) // 4, int(0.003 * SR)), min(len(w) // 4, int(0.025 * SR))   # no click where a clip starts or is cut off
+            c = clip(s["type"])
+            if s.get("from") or s.get("len"):                        # only a part of the recording: "from" seconds in, "len" seconds long
+                j = int(s.get("from", 0) * SR); c = c[j:j + int(s["len"] * SR)] if s.get("len") else c[j:]
+            w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
+            fi, fo = min(len(w) // 4, int(0.003 * SR)), min(len(w) // 2, int(s.get("fade", 0.025) * SR))   # no click where a clip starts or is cut off; "fade" = a longer fade-out, in seconds
             w = w.copy(); w[:fi] *= np.linspace(0, 1, fi); w[len(w) - fo:] *= np.linspace(1, 0, fo)
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
         if s.get("duck"):                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
@@ -142,6 +146,10 @@ gb = np.empty(m_, np.float32); cur = 1.0
 for i, v in enumerate(act):
     tgt = 10 ** (-a.duck_db / 20) if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
 bed *= C(np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb))
+if a.stems:   # the three parts exactly as mixed (before the last limiter), so one can be measured against another
+    for name, part in (("voice", C(voice) + 0 * bed), ("music", bed), ("fx", C(fx) + 0 * bed)):
+        with wave.open(f"{a.stems}_{name}.wav", "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(part, -1, 1) * 32767).astype(np.int16).tobytes())
 mix = C(voice) + bed + C(fx)
 mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling
