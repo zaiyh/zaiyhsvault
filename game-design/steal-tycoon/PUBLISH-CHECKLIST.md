@@ -28,14 +28,14 @@ Purchases are free in a session and reset after it.
 - [ ] Star Side: traited monsters only, walk the path and merge onto the belt; much rarer than the belt.
 - [ ] Events: belt changes colour per event; meteors/lightning hit roofs and give Starry/Electrified; EVENTS list + sky sign count down; meltdown (MeltdownTestAt 120) flashes, pink belt, Mythic/Secret on the belt, income x2.
 - [ ] Bottom bar: SLAP, SHOP, SPEED, PASSES, HOME, TURRET, CLOAK all work; SPEED shows the cooldown and refuses while carrying.
-- [ ] Per-player test device with a 2nd player (decides per-player belts).
+- [x] Per-player test device: dropped, the belt is shared (removed 2026-12-22).
 
 ## 3. Content checks (me, before zaiyh publishes)
 - [x] No trademarked or copied names, art or icons (Hulk -> Hazbrute done). Nothing says "Steal the Brainrot". (Checked 2026-12-20; only "Mothrax" is near Mothra: zaiyh to decide.)
 - [x] No "Buy now", countdown pressure or pop-up offers; the store only opens from the stall or the hotbar item (checked: StoreAgent + UseBarItem slots 0/3 only).
 - [x] Status line: "All sales are final. Items only work in Monster Lab." on the store screen.
 - [x] Remove or keep unreachable: the old demo Monster Shop code (simulated purchase) must never be reachable. (OpenShop has no caller; the stall button opens the Lab Store, text now "Open Lab Store".)
-- [ ] Per-player test device removed from the level (or kept only if its result is used).
+- [x] Per-player test device removed from the level (checked 2026-12-24: the game device is the only Verse device left).
 
 ## 4. Publish (zaiyh)
 - [x] Lucky Wheel spin taken out of the V-Bucks store (2026-12-23, zaiyh's yes).

@@ -10,6 +10,26 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - "Perfect, no half-assed work." Study references from pictures and video frames, not transcripts.
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
+- **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
+  A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
+
+## 2026-12-24, 7:50 PM: MORE CODES + BUG HUNT (saved, 5,206 valid / 0 invalid, never played)
+- Code pad now knows 4 codes, each once per player: 1000 = $25K, 1313 = +5 luck, 7777 = the wheel's wait is skipped (kept for later if a free spin is already waiting),
+  3333 = 1 free fusion. List: CodeList in monster_lab_game.verse. Run uefn/codes_check.py after changing it: all luck codes together must stay under the first rebirth (10 luck).
+  Never reuse an old number. The help line on the pad is shorter now (it stuck out past the left edge).
+- Bug hunt: read every code change since playtest 5. Fixed: the Saturday board stayed on "STARTS IN 0:00" for about 10 s after the test meltdown; if LAB MELTDOWN cut into the boss
+  fight, the boss's cleanup could hide the meltdown's sky.
+- On the test schedule a real Saturday meltdown also lasts 3 min, so its ??? comes 90 s in.
+
+## 2026-12-24, 7:50 PM: SATURDAY BOARD AND THE GUARANTEED ??? (saved, 5,204 valid / 0 invalid, never played)
+- LAB MELTDOWN (the weekly event, Saturdays 3:00-3:30 PM EST = 20:00 UTC, built 12-20) now also drops one guaranteed ??? halfway, at 3:15 PM EST in every server, with a
+  warning 1 minute before and the event sound. It costs the normal ??? price ($500M and up). A server opened after 3:15 gets none. Code: BigAt, BigStep in RunEvent.
+- New board beside the Lucky Wheel (3875, 1250), like the update board next to the wheel in zaiyh's reference (12-19 video, 5:10). Same picture and live countdown on both sides:
+  "STARTS IN  1d 19h", then "??? IN  14:00", then "ON NOW  12:00". Picture: refs/saturday_board_2026-12-24.jpg.
+- Files: uefn/make_saturday_board.py (picture), blender/saturday_board.py (model, 952 triangles), uefn/saturday_board.py (import, place, wire; run after a Verse build),
+  uefn/saturday_check.py (countdown maths). BoardSigns on the game device = ML2_BoardSign0/1.
+- On the test schedule the board counts down to the test meltdown (21 min after the start); that one lasts 3 min, so its ??? comes 90 s in.
+- To check in game: the board text fits its dark strip, both sides count, the 1-minute warning shows, a ??? walks the belt.
 
 ## 2026-12-24, 6:25 PM: RARITY REWARDS IN THE MONSTER BOOK (saved, 5,199 valid / 0 invalid, never played)
 - zaiyh: "Go ahead and continue" (my pick from the list: collection rewards). Pages already paid +10% money each; now every rarity on the Normal page pays too:
