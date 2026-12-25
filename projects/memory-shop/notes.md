@@ -88,3 +88,17 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   slow-down when reads ran at 1.5x, a speed-up now. Fixed in slow_section.py. Streetlight's voice still has it
   (last 7 words 1.96 s -> 1.63 s): zaiyh's call, not touched.
 - Nobody has listened to it. `audio/memory-shop/` is gitignored. First word at 0.30 s: trim in the mix.
+
+## Shot plan on paper (2026-12-25, waiting for plan_yes)
+- `shots.md`: 63 shots, 0.92 a second of voice, median 1.00 s, longest 2.20 s (the last, with its black), mix W 25 /
+  F 29 / M 21 / I 17 / C 8, five close-ups (s5, s32, s46, s51, s53), 228 of 228 words in order, no setup 3 in a row.
+  Rows live in `studio/mkplan.py`.
+- Changed against sets.md and cast.md, told to zaiyh in shots.md: one shop (the lady buys bread at Dunn's, no
+  bakery); her cardigan white and pale blue, not burgundy; five picture ideas of mine flagged for his yes or no
+  (handprints, Dad's oilskin, own-hand jar labels, a new red bike in the window at dawn, the door bell at the end).
+- The marble drops on the spoken "Clink." at 3.0 s, not inside the first second as the checkers asked. The video
+  opens on a wide of the shop (s1) so the place is shown first; the shed alone opens dark (s37) and its wide is the
+  reveal (s38).
+- Not done, and said: nothing is built or checked in Studio; the Old Souls clip notes are reused from the earlier
+  plans; the two comparison sheets of stage 5 wait for staged shots and gate stills.
+- Cast: heads and extras picked from thumbnails (cast.md).

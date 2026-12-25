@@ -77,5 +77,17 @@ Model numbers were picked from thumbnails only. Each is opened and checked in St
 - The two handprints in line 8, the way Dad is there without being shown.
 - The table laid for two and the one empty mooring: quiet clues.
 
+## Changed by the shot plan (2026-12-25, waiting for plan_yes)
+- **No bakery.** The lady buys her bread at Mr. Dunn's counter (shots s7-s9), so set 1 also needs loaves, tins and a
+  basket of bread on its shelves, and room for a queue of five from the counter to the door. Set 2 keeps its row of
+  shop fronts; the bench for the husband stands by Dunn's door.
+- Set 1 is seen at dawn too (s62-s63): a third light for it. Set 2's dawn view is the husband shot's view (s10).
+- Set 5: the boy's school bag on a peg by the back door (s35).
+- Set 7: Dad's yellow oilskin on a hook by the workbench, a stool at the bench, a bench lamp; the bikes at the far
+  wall are the oldest (dust, soft tyres, a cobweb). The tags run from clean paper at the door to yellowed at the far wall.
+- Shop window: an old fogged handprint pair on the glass (s14); the door card reads OPENS AT NINE on one side.
+- Mine and flagged in shots.md for his yes or no: the handprints, the oilskin, customers writing their own jar
+  label, another red bike going into the window at dawn, the door bell on the last shot.
+
 ## Build order when Studio is free
 Terrain and sea, layout still to zaiyh, shop 1, street 2, dock 4, road 3, kitchen 5, garden 6, shed 7.
