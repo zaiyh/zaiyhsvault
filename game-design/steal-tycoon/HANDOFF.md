@@ -11,6 +11,14 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24, 7:50 PM: MORE CODES + BUG HUNT (saved, 5,206 valid / 0 invalid, never played)
+- Code pad now knows 4 codes, each once per player: 1000 = $25K, 1313 = +5 luck, 7777 = the wheel's wait is skipped (kept for later if a free spin is already waiting),
+  3333 = 1 free fusion. List: CodeList in monster_lab_game.verse. Run uefn/codes_check.py after changing it: all luck codes together must stay under the first rebirth (10 luck).
+  Never reuse an old number. The help line on the pad is shorter now (it stuck out past the left edge).
+- Bug hunt: read every code change since playtest 5. Fixed: the Saturday board stayed on "STARTS IN 0:00" for about 10 s after the test meltdown; if LAB MELTDOWN cut into the boss
+  fight, the boss's cleanup could hide the meltdown's sky.
+- On the test schedule a real Saturday meltdown also lasts 3 min, so its ??? comes 90 s in.
+
 ## 2026-12-24, 7:50 PM: SATURDAY BOARD AND THE GUARANTEED ??? (saved, 5,204 valid / 0 invalid, never played)
 - LAB MELTDOWN (the weekly event, Saturdays 3:00-3:30 PM EST = 20:00 UTC, built 12-20) now also drops one guaranteed ??? halfway, at 3:15 PM EST in every server, with a
   warning 1 minute before and the event sound. It costs the normal ??? price ($500M and up). A server opened after 3:15 gets none. Code: BigAt, BigStep in RunEvent.

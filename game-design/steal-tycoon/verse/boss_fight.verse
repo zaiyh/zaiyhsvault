@@ -65,10 +65,11 @@ boss_fight := class:
                 if (Hp <= 0.0) then Beaten(Body) else Escape(Body, Home)
             else:
                 In.Dispose()
-        Game.UniverseDome.Hide()
         Game.BossStatue.Show()
         set Game.BossLive = false
-        if (Game.EventNow = Game.BossIdx()) then set Game.EventLeft = 0.0
+        if (Game.EventNow = Game.BossIdx()):   # else the meltdown cut in and the sky is its own by now
+            Game.UniverseDome.Hide()
+            set Game.EventLeft = 0.0
 
     # Everyone together needs about BossSlaps slaps with the best hand here; each extra player counts for half, so friends make it easier.
     SetHealth():void =
