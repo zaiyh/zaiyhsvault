@@ -114,13 +114,4 @@ do
   for k = 0, 4 do P(m, "HallCoat", V(0.9, 2.2 + (k % 3) * 0.6, 0.35), b.cf * CF(-9.2 + k * 0.02, fy + 4.4 - (k % 3) * 0.3, -3 + k * 1.1), ({ C(84, 70, 100), C(60, 110, 150), C(150, 60, 50), C(230, 190, 90), C(84, 110, 96) })[k + 1], M.Fabric) end
   local hl = ball(m, "HallLamp", 0.5, b.cf * CF(-6, fy + 6.6, 0), C(255, 214, 150), M.Neon); hl.CastShadow = false; light(hl, C(255, 196, 130), 0.7, 12).Name = "HallLight"
 end
--- the works stays shut until its hall is built: two big doors across the opening
-do
-  local b = B("Works")
-  local old = b.m:FindFirstChild("DoorLeaf"); if old then old:Destroy() end
-  for _, e in { -1, 1 } do
-    local d = P(I, "WorksDoorShut", V(3.0, 10.0, 0.35), b.face("F") * CF(e * 1.5, 5.4, 0.1), C(46, 60, 56), M.WoodPlanks)
-    P(I, "WorksDoorBrace", V(0.3, 10.2, 0.1), b.face("F") * CF(e * 1.5, 5.4, -0.12) * A(0, 0, rad(e * 16)), C(36, 48, 44), M.Wood)
-  end
-end
 return "interiors: " .. #I:GetDescendants() .. " instances"

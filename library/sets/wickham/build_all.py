@@ -5,7 +5,7 @@ terrain filled in a script cannot be ray-cast in that same script."""
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.abspath(os.path.join(here, "..", "..", ".."))
 py = os.path.join(root, ".venv", "Scripts", "python.exe")
-stages = ["terrain", "buildings", "bridge", "dress1", "dress2", "dress3", "dress4", "nature", "interiors", "life", "road_check"]
+stages = ["terrain", "buildings", "bridge", "dress1", "dress2", "dress3", "dress4", "nature", "interiors", "hall", "life", "road_check"]
 start = stages.index(sys.argv[1]) if len(sys.argv) > 1 else 0
 for s in stages[start:]:
     if s == "terrain": cmd = [py, os.path.join(root, "scripts", "roblox", "run_luau.py"), os.path.join(here, "terrain.luau"), "400", "projects/streetlight"]
