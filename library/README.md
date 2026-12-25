@@ -24,6 +24,9 @@ Into Studio: File > Import the .glb, tick Anchored. Record the Roblox asset ids 
 | stool | prop | 1.7 x 1.8 x 2.0 | - | - | scripts/blender/props/stool.py |
 | bench | prop | 6.0 x 1.3 x 2.1 | - | - | scripts/blender/props/bench.py |
 | lantern | prop (add a PointLight) | 0.8 x 0.8 x 1.8 | - | - | scripts/blender/props/lantern.py |
+| mem_jar | prop, Roblox-native (glass = Glass, Transparency ~0.55; name on a SurfaceGui in front of the label) | 1.4 x 1.4 x 1.8 | - | - | scripts/blender/props/mem_jar.py |
+| mem_marbles_few / _some / _full | prop, Roblox-native, all Neon; sits inside mem_jar at the same origin (5, 12 and 34 marbles) | up to 1.0 x 1.0 x 1.3 | - | - | scripts/blender/props/mem_marbles_*.py |
+| luggage_tag | prop, Roblox-native (writing on a SurfaceGui on the front, -Y) | 0.6 x 0.3 x 1.1 | - | - | scripts/blender/props/luggage_tag.py |
 
 ## House kit (library/houses): 10-stud grid, origin bottom centre, front faces -Y. See scripts/blender/props/assemble_demo.py for how pieces fit.
 | Model | Size (studs) | Fits |

@@ -24,24 +24,15 @@ straight rows on a slope, one shop street running down to the quay, a pier, a ha
 Seven places, nine lights (Shop Street and the dock have two each). Each gets its own mood and grade.
 
 ## Layout numbers
-Read by eye off the reference town video (`out/ref/deep_hexed/os_2fps`, a character = 5 studs), so estimates.
-| Thing | Reference | Ours |
-|---|---|---|
-| Lane | 9-10 studs between walls (00160); 14-16 in the wider street (Streetlight's table) | Shop Street 16 + 3 of pavement each side |
-| Shop front (00026) | sign about 7 studs up, 1.5 tall, wider than 7; door a little taller than a person | same heights, shop fronts 16 wide |
-| Water (00008) | river about a third of the frame, a row of houses along the bank, forest closing the top | bay fills the lower third; houses in rows above it; hills and a headland close it |
-| Shed | none | 32 long x 18 wide x 14 high: 15 bikes a side at 2 studs each = 30, plus 10 hung above them = 40 |
-
-**Gap:** I looked at sheets of all five reference videos and none shows a harbour. First thing to zaiyh is
-a plain daylight layout still beside frame 00008, before any dressing (stage 3 rule).
+In [layout-vs-old-souls.md](layout-vs-old-souls.md) (the file stage 3 names).
 
 ## Hero props (each needs a close still beside an Old Souls prop before its scene)
 | Prop | Plan |
 |---|---|
 | Red bike | catalog model 91358100215341 (red, real spokes); wheels and pedals must turn; one mesh cloned 41 times |
-| Jar | our own in Blender: thick glass, wood lid with a coin slot, paper name label. Catalog jars are jam jars |
-| Marble | glass ball with a small glow inside; bright = good memory, dark blue = the worst day |
-| Notes | luggage tag on string, readable: "Dad's boat sank in March. Don't sell today." No. 41 is twice the size |
+| Jar | BUILT 2026-12-25 in Blender (`library/props/mem_jar`): thick glass, wood lid with a brass-ringed round hole a marble fits through (the "slot"), paper label on the glass. Not yet in Studio |
+| Marble | piles BUILT 2026-12-25 (`library/props/mem_marbles_few`, `_some`, `_full`: 5, 12 and 34 marbles of 0.30 studs, Neon; the full one leaves room for exactly one more). The loose marble in his fingers is a Ball part with a light, made in Studio |
+| Notes | tag BUILT 2026-12-25 (`library/props/luggage_tag`: clipped corners, brown ring, string loop); the writing is a SurfaceGui in Studio: "Dad's boat sank in March. Don't sell today." No. 41 is the same mesh at twice the size |
 | Boats | rowing boat 90949107656776, trawler 9412679147 (teal, no red), nets 7962418076 |
 Model numbers were picked from thumbnails only. Each is opened and checked in Studio before use.
 

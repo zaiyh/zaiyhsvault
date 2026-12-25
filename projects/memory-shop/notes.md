@@ -105,3 +105,18 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - PLAN YES 2026-12-25: "Yes, keep all five". All five picture ideas stay (handprints, oilskin, own-hand jar label,
   new red bike at dawn, door bell at the end). One shop stays. Paper size is now binding: a shot staged closer than its
   row is re-staged, never recorded.
+
+## After the plan yes (2026-12-25 06:03)
+- Studio was in use by the Streetlight chat (session "New video: retention and comments", working). Asked it at 06:10
+  to send one line here when Studio is free; nothing of Memory Shop's has touched Studio.
+- Built without Studio, in Blender (stage 0 allows prop prep beside a recording): `mem_jar`, `mem_marbles_few`,
+  `_some`, `_full`, `luggage_tag` in `library/props/`, Roblox-native (one mesh per material, json gives each its Roblox
+  material and colour). Checked in one Blender preview (`library/props/mem_jar/preview_show.png`: flat preview colours,
+  shapes only). NOT checked: nothing has been imported into Studio, so glass, glow and size next to a character are
+  unseen; each still owes zaiyh a close still beside an Old Souls prop before its scene.
+- The lid has a round brass-ringed hole instead of a coin slit, so the marble visibly fits through it.
+- `scripts/blender/props/run.py` writes `_sheet.png` into its root: build into `out/ms_props` and copy the prop folders,
+  so another chat's sheet in `library/props/` is not overwritten.
+- Next when Studio is free, in this order: layout still (terrain, sea, plain blocks) beside frame 00008 to zaiyh;
+  import the five props (File > Import, Anchored) and the bike; shop, street, dock, road, kitchen, garden, shed;
+  moods and grades; cast lineup sheet; look gate; then cameras and the first scene (the hook, s1-s5) for V1.
