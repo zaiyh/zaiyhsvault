@@ -52,14 +52,21 @@ def record(check, passed, summary="", target="", root=ROOT):
     return v
 
 
-def missing(video, need, root=ROOT, fresh=True):
-    """the checks in `need` that have no PASS (or only a stale one) for this video, with why"""
+def shots_files(video, root=ROOT):
+    """every shot file of the video: projects/<video>/studio/*shots*.lua (Shots.lua, V1Shots.lua, S2Shots.lua, ...)"""
+    return [f for f in glob.glob(os.path.join(root, "projects", video, "studio", "*.lua")) if "shots" in os.path.basename(f).lower()]
+
+
+def missing(video, need, root=ROOT, fresh=True, shots=None):
+    """the checks in `need` that have no PASS (or only a stale one) for this video, with why. Fresh = newer than
+    `shots` (the shot file being recorded) or, without it, the video's NEWEST shot file (2026-12-24: One More Second
+    has a shot file per scene and no Shots.lua, so nothing was ever stale)."""
     try:
         d = json.load(open(os.path.join(root, "projects", video, "checks.json"), encoding="utf-8-sig"))
     except (OSError, ValueError):
         d = {}
-    shots = os.path.join(root, "projects", video, "studio", "Shots.lua")
-    since = os.path.getmtime(shots) if fresh and os.path.exists(shots) else 0
+    files = [shots] if shots and os.path.exists(shots) else shots_files(video, root)
+    since = max((os.path.getmtime(f) for f in files), default=0) if fresh else 0
     out = []
     for c in need:
         e = d.get(c)
@@ -68,7 +75,7 @@ def missing(video, need, root=ROOT, fresh=True):
         elif e.get("result") != "PASS":
             out.append(f"{c} (last run FAILED {e.get('at')})")
         elif e.get("unix", 0) < since:
-            out.append(f"{c} (stale: Shots.lua changed after it ran)")
+            out.append(f"{c} (stale: the shot file changed after it ran)")
     return out
 
 
