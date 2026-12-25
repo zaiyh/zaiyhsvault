@@ -247,3 +247,43 @@ Build waits for the new computer. Estimate ~7.5 h of build (rulebook 4.75 h + ga
 - entry / hall / storage had no grade. Two rounds (raw stills -> tune_search 40 tries -> mood change -> search again): entry 9/14, hall 8/14 then 6/14 graded, storage 6/14 graded. Moods changed in `OMSMoods.lua`: entry Exposure -0.1 -> -0.45 and a less orange tint; hall Ambient up, Exposure 0.05; storage Ambient up, Exposure 0.35 (kept blue). Searched grades written to `setgrade.json` (entry, hall, storage, storagedark = storage).
 - Graded stills (`out/one-more-second/gate/house_sheets.jpg`) FAIL tune_check and look_check on all three, and by eye the grade is harsh: hard contrast, blown ceiling lights, crushed blue in the storage room. Not approved, not used for any recording yet. Stopped for zaiyh (look choice, failed after two rounds).
 - The gate stills of the storage set show Eli with a blank face (the gate file predates his house faces).
+
+## House sets graded by eye (2026-12-24)
+- zaiyh, 2026-12-24, on the house sets failing the look gate after two rounds: "Grade by eye". The searched grades
+  (harsh contrast, blown ceiling lights, crushed blue) are dropped.
+- Tool: `studio/grade_preview.py <set> <candidates.json> <out.jpg>` applies candidate grades to a set's raw look stills
+  with the recorder's own polish pass, offline; one row per candidate, raw on top.
+- The street grade (mapledusk) on the interiors crushes them (BP 0.17): not usable indoors.
+- Chosen: entry and hall GAIN 1.0 COOL 0.1 LIFT 0.45 BP 0.03 GAMMA 0.36 GBP 0 GMID 0.97 GWARM 0.01 GSAT 0.02 GSOFT 1.0
+  SHARP 0.2; storage and storagedark GAIN 1.05 LIFT 0.5 BP 0.02 GAMMA 0.42 GMID 0.96 (rest the same), so the boxes and
+  Eli's dark jacket keep their drawing in the blue night room. The moods in OMSMoods.lua stay as changed on 2026-12-23.
+- Checks on the by-eye graded stills still FAIL (kept, zaiyh's call was the eye): entry tune 8 fails, look_check
+  sharpness 0.46x, detail 0.65x, black 12.1%; hall tune 8, sharpness 0.38x, detail 0.63x, black 33.3%; storage tune 11,
+  sharpness 0.38x, detail 0.58x, brightness 0.72x, black 41.4%. By eye at full size the picture is crisp and readable.
+  `look_gate` stays unticked (the checks tick it), and the send gate wants a look_check PASS for a video file.
+- zaiyh, 2026-12-24, on the by-eye house grades: "I approve it." The entry/hall and storage grades are now approved:
+  do not change them without asking.
+- Graded passes with these grades: scene 5 video_check FAIL (5 pops s34 s36 s40, median 1.40 s), look_check FAIL
+  (sharpness 0.51x, detail 0.79x, black 26.8%); scene 6 FAIL (10 pops: 60-67 s42, 166-167 s44; median 1.47 s), look
+  sharpness 0.55x, black 23.4%; scene 7 FAIL (1 pop 92 s47, median 1.70 s), look only brightness 1.16x fails.
+- Scene 8 graded: video_check PASS (0 pops, median 1.10 s), look_check PASS (sharpness 1.00x, black 17.5%).
+- Scenes 2-4 graded (2026-12-24): scene 2 video_check FAIL (1 pop 202 s8, median 1.48 s), look --day black 13.3 vs 8.1;
+  scene 3 FAIL (6 pops s16 155, 173-177; median 1.43 s; s14 near-static), look brightness 0.84x, black 12.5 vs 8.1;
+  scene 4 FAIL (7 pops: 98-103 s25, 179 s28, 221-222 s29), look black 31.4 vs 18.
+- Framing sheet: `studio/framing_sheet.py out/one-more-second/framing 1=v1 2=s2_g ... 8=s8_g` (first/mid/last of all
+  59 shots from the graded passes, sheets scene1..8.jpg). look_check on its 177 frames: only sharpness 0.83x fails
+  (detail 0.99x, brightness 1.06x, black 18.9 vs 18).
+- SHOT MIX FAIL on the real sizes (out/one-more-second/all_shot_mix.txt): wide 0%, full 31%, waist 61%, close 3%,
+  insert 5% of 59 (Old Souls 25/30/20/10/15); 25 shots are closer than their paper size: s4 s5 s7 s10 s12 s14 s15 s17
+  s19 s23 s26 s27 s29 s30 s31 s34 s35 s38 s41 s45 s46 s52 s53 s55 s57. Every paper wide came out full or waist. To
+  fix before the storyboard: pull those lenses back to the paper size (lens distance and the per-shot fov each shot
+  returns), then overlap_check and fresh stills.
+
+## Final (2026-12-24)
+- zaiyh: "it's good enough to pass for now... this video needs to get out", then "This is the final. This video's done." Shipped as it is: the graded passes of scenes 1-8 joined (2,463 frames), no re-recording, shot mix and jumps left unfixed by his choice. Gates look_gate, storyboard_sent, reviewer_run, v2_yes, v3_yes were not filled.
+- Ending: picture held 1.1 s past the last frame so "He caught my wrist." finishes; 0.3 s fade at 82.45 s (he found 1.2 s too slow); 83.2 s long.
+- Sound: stand-in narration with the chopped end of "sweetheart?" given a 90 ms tail (`narration_standin_declicked.wav`); song 1 `music_upbeat_beginning.m4a` to 51 s at 0.14; song 2 `music_sad_ending.m4a` (Snowfall, from 13.2 s of the track) from 50.7 s, swap after "What's your name, sweetheart?" (his choice); rewind take A (`studio/rewind_sfx.py`, his pick of A/B/C) at 12.1, 19.28 (1.4x speed) and 35.9 s at 0.5. Both songs are committed to the public repo at his instruction.
+- Two finals in renders/: "with music, full quality" (mono, song 2 at 0.12: near silent on a phone) and "FINAL, sad song audible on phones" (stereo, song 2 lowshelf -10 dB at 250 Hz, 0.48). Neither was heard by Claude.
+- Not in the final: captions, the plan's other sound effects. zaiyh saw background glitches and clunky animation; not located.
+- Thumbnail stills he asked for: renders "thumbnail face s54.jpg", "thumbnail face s58.jpg". Title options given; none chosen yet. The Man is not named in any.
+- Comparison with Old Souls: lab/reports/one-more-second-vs-old-souls.md; lessons at the top of lab/lessons.md.
