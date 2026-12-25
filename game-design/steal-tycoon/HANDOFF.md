@@ -13,6 +13,21 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
   A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
 
+## 2026-12-25, 1:40 PM: PLAYTEST 6 FIRST HALF (rows 1-17 played): FUSION RESULT + RESTART LAB (never played)
+- zaiyh: "I fused 3 monsters and I never got a new one back... they never said it." He fused 3 Rares and did NOT look at his lab after.
+  The session log has no "ML spawn FAILED" and the code places the new monster on the weakest one's plinth like a loaded monster, so the
+  likely cause is that nothing told him: the result line sat on the fusion screen and the notice was behind it. NOT PROVEN.
+- Change: a fusion now closes the screen, shows "FUSION: you made X! It is on a plinth in your lab" for 6 s, plays the monster's cry, and
+  prints "ML fuse: 3 Rare -> X on plinth N, model ok/MISSING" to the log. If he reports it again, read that line first.
+- RESTART LAB (zaiyh asked, his second freeze exception): Settings screen has a red RESTART button; first press asks "ARE YOU SURE? You
+  will have nothing" and the button turns to "YES, WIPE IT"; second press wipes. Any other button takes the question back.
+  ResetLab wipes: monsters, levels, cash back to $500 (his words), collect pad, rebirths, slap tier, luck, x2 boost, best rarity,
+  cash-bought items (hands, speed, turret, cloaks, traps). KEPT (his choice "Lab only"): V-Bucks purchases and credits (VIP, looks, paid
+  levels, fusions, queued waves), Monster Book + bonuses, used codes, login calendar, quests, wheel timers, steals, settings switches.
+- HypeHUD: design "Settings" got the RowReset row (ResetBtn, ResetText, ResetInfo); panel is 126 px taller and starts 60 px higher.
+  The app's own export cannot reach UEFN (Store app, its folders are private): run scratch hh_push.py on the app's exports/Settings folder.
+- UEFN was closed; I started it and opened the project myself (project picker needs a real double-click).
+
 ## 2026-12-25, 12:20 PM: 7-DAY LOGIN CALENDAR, REWARDS (saved, 5,212 valid / 0 invalid, never played; the calendar SCREEN is still to build)
 - zaiyh asked for it himself, so it is his one exception to the feature freeze. The freeze stays on for everything else.
 - His choices (asked 12-25): rewards now and the calendar screen after playtest 6, still before publishing; a missed day starts over at day 1;
