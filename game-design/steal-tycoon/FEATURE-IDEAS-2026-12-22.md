@@ -2,7 +2,17 @@
 title: Monster Lab - feature and look ideas (2026-12-22)
 tags: [game-design, tycoon, ideas]
 ---
-# What to add next (zaiyh picks; nothing here is built)
+# Saved for updates
+FROZEN 2026-12-24 (zaiyh: "Yes freeze we have to save stuff for updates"): nothing here gets built before the game is published.
+- More than one trait on a monster (row 7 below).
+- A secret room that hides a code for the code pad.
+- More scary monsters, and new faces for the goofy older ones (costs credits, price first).
+- Cleaner belt and grass textures.
+- A second soundtrack (costs ElevenLabs credits, price first).
+- Item bar slots you can tap directly on a phone (if the phone test shows they're needed, that is a fix and can come sooner).
+- Codes: 7777 and 3333 are in the game, but nobody knows a code until zaiyh posts it, so they can be kept for update posts.
+
+# The original list
 From his STB video, STB-STUDY-AND-PLAN.md and web searches on 2026-12-22. Two searches found no official December patch notes for the Fortnite version.
 
 ## DONE 2026-12-23 (removed, zaiyh's yes): the paid wheel spin

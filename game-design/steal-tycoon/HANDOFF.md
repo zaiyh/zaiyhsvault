@@ -10,6 +10,8 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - "Perfect, no half-assed work." Study references from pictures and video frames, not transcripts.
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
+- **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
+  A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
 
 ## 2026-12-24, 7:50 PM: MORE CODES + BUG HUNT (saved, 5,206 valid / 0 invalid, never played)
 - Code pad now knows 4 codes, each once per player: 1000 = $25K, 1313 = +5 luck, 7777 = the wheel's wait is skipped (kept for later if a free spin is already waiting),
