@@ -47,6 +47,8 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 
 ## From past videos (lessons.md line refs)
 - Never risers, transition sounds or dings. (134)
+- NO BUILD-UPS (zaiyh 2026-12-25, Streetlight): a layer that gets louder toward a hit is a riser whatever its file is called. One level per layer, no
+  sound swelling into a cut or a pop. Opening effects soft: no hard click or snap standing out over the voice in the first 10 s. Measure the effects stem.
 - Use zaiyh's labelled and meme sounds per `sfx/usage.md`: pops, whooshes, ambience layers. Many effects, matched to what's on screen (rain-liars went 17 -> 120). (351, 590, 385)
 - The hero gets a signature sound on first appearance; it returns quietly only in the callback. (186, 525)
 - Supporting characters' one-shot sounds ~-8 dB; a sound repeated 10+ times starts at -8. (158)

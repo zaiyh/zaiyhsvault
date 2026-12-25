@@ -30,6 +30,6 @@ npx remotion render src/index.ts BlenderFinal "out/streetlight/$NAME master.mp4"
 D=$($PY -c "import json;print(json.load(open('projects/streetlight/blender_final.json', encoding='utf8'))['count'] / 30)")
 VB=$($PY -c "print(int(min(6000, 29 * 8 * 1024 * 1024 / float('$D') / 1000 - 170)))")
 "$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -c:v libx265 -b:v "${VB}k" -x265-params "pass=1:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -an -f null -
-"$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -c:v libx265 -b:v "${VB}k" -x265-params "pass=2:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 160k -ac 2 -movflags +faststart "out/streetlight/$NAME.mp4"
+"$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -c:v libx265 -b:v "${VB}k" -x265-params "pass=2:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 224k -ac 2 -movflags +faststart "out/streetlight/$NAME.mp4"
 rm -f out/streetlight/x265.log out/streetlight/x265.log.cutree
 ls -l "out/streetlight/$NAME.mp4" "out/streetlight/$NAME master.mp4" | awk '{printf "%s  %.1f MB\n", $NF, $5 / 1048576}'

@@ -1448,5 +1448,26 @@
   "seconds": 0.27,
   "what": "one hard-sole footstep",
   "where": "one per footfall, on the frame the foot lands; vary 1-6, never the same one twice in a row; the step lands 12 ms into the file"
+ },
+ "electric_soft": {
+  "title": "Crackle",
+  "creator": "AtevonHes",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/AtevonHes/sounds/452876",
+  "source": "freesound",
+  "query": "electric arc crackle",
+  "kind": "loop",
+  "seconds": 17.51,
+  "check": "loudness spread 2.4 dB",
+  "what": "soft, even lamp fizz made from electric_crackle by scripts/sfx_soft.py"
+ },
+ "clock_soft": {
+  "title": "clip 10 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 4.0,
+  "what": "muffled wall clock, two ticks a second, made from clock_tick by scripts/sfx_soft.py",
+  "where": "time passing, waiting, a countdown"
  }
 }

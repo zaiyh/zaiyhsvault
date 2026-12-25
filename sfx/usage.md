@@ -123,7 +123,10 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `cough` | 1.5 s | single event | Woman coughing three times, Ashe Kirk. royals: Mom coughing before the truth |
 | `wings_flutter` | 1.4 s | single event | Bird Flap B 03. royals: the pigeons flying off the roof |
 | `wood_collapse` | 3.0 s | single event | building collapse / demolition, greyfeather. royals: the bell tower falling (layer with thud_pile) |
-| `electric_crackle` | 17.5 s | background layer (give it `dur`) | Crackle, AtevonHes. royals: Ren's aura and lightning |
+| `electric_crackle` | 17.5 s | background layer (give it `dur`) | Crackle, AtevonHes. royals: Ren's aura and lightning. 12 hard clicks a second: for a lamp or an opening use `electric_soft` (zaiyh 2026-12-25) |
+| `electric_soft` | 17.5 s | background layer (give it `dur`) | made from electric_crackle by `scripts/sfx_soft.py`: a soft, even fizz |
+| `clock_soft` | 4.0 s | background layer (give it `dur`) | made from clock_tick (10 hard ticks a second) by `scripts/sfx_soft.py`: a muffled wall clock, 2 ticks a second |
+| `hiss` as a fizz | | warning | climbs 15 dB over its first 0.7 s, which zaiyh heard as a riser (2026-12-25): only from 1.2 s on, where it falls |
 | `boom_deep` | 3.0 s | single event | DistantBomb, stemsandseedspod. royals: each "Boom" as the city goes dark |
 | `fire_whoosh` | 1.5 s | single event | ESE - WHOOSH - CALM - Fire Flame, EpicSoundEffects. royals: Aldric's gold fire |
 | `heartbeat` | 0.9 s | single event | Single Heartbeat HQ, Lunardrive. royals: under "Never show them all of it" |

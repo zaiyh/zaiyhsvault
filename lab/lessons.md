@@ -5,6 +5,14 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight V2 draft: zaiyh: "It looks good. However, I don't care for the risers you added. The clicking sound effect in the beginning was hard."
+- What I did: no file labelled riser was in the mix, but I wrote the lamp's electric buzz to get louder shot by shot over the
+  first 5 s, ending in the lamp's pop. A layer that builds to a hit IS a riser, whatever its file name. My check only
+  looked at file names.
+- What zaiyh wanted: no sound that builds up, and no hard, sharp clicks over the opening.
+- Rule: NO BUILD-UPS: a layer keeps one level for as long as it runs; no sound swells into a cut, a hit or a line. Opening
+  effects are soft: no bare snap or click standing out over the voice in the first 10 s. Measure the effects stem, not names.
+
 ## 2026-12-25 Streetlight: zaiyh, while the stills were being reviewed: "please make sure that some of the walls are not glitching."
 - What I found: my first flicker scan (zfight_scan.luau) only counted two parts in one plane when they LOOKED different, and
   passed after 54 fixes. Brick, planks and slate are drawn from each part's own corner, so two brick walls of one colour in one

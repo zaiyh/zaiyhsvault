@@ -337,3 +337,8 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
   frame bar 0.02 short of the stone above it (`FrameH`, attribute `Slit0` = old size): a dashed line that twinkles on a moving
   lens. Closed on the live set and in `library/sets/wickham/common.luau`. Chair throw 0.2 forward (`Fwd`), the mug's tea hidden,
   one of each overlapping washing pair slimmed 0.03 (`Zf0`), `CapFit2`. zfight_scan PASS afterwards.
+
+## 2026-12-25 18:40 V3: sound only
+- zaiyh on V2: "It looks good. However, I don't care for the risers you added. The clicking sound effect in the beginning was hard."
+- Picture copied from V2 (`studio/swap_sound.sh`). Lamp fizz at one level with `electric_soft`, clock with `clock_soft`; steam fizz, snaps and three short wind gusts removed; shed door 6 dB softer. `studio/swell_check.py` measures build-ups and clicks.
+- Still open: right to use the two songs on YouTube.
