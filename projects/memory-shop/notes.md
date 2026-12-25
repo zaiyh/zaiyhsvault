@@ -74,3 +74,15 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   ("red bike" for "red one", "memory jar", "Mr. Dunn said"). All three applied. Not re-scored after those three.
 - Staging notes they raised for the shot plan: Clink and the marble drop inside the first second; Mr. Dunn calls
   "See you tomorrow" after the boy as he wheels the bike to the door; exactly forty bikes in the shed.
+
+## Voice take 1 (2026-12-25)
+- Adam - Dominant, Firm (pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, a delivery tag on every line, 833 credits.
+  [ElevenLabs flow](https://elevenlabs.io/app/flows/AtZJoVMLxAuZrEwlRbD3). Raw 78.8 s, 174 wpm, 228/228 words.
+- `slow_section.py raw.wav words_v1.json narration.wav words.json 168 227 1.14 0.35 1.0 0.6`, VOICE_PITCH_ST=3.5.
+  Slow section = "Dad's boat sank in March" to the end.
+- voice_check PASS: 68.4 s, 201 wpm (224 before the note, 162 after it), median pause 0.31 s, no chopped word.
+  Pitch 122.1 Hz raw -> 145.5 Hz (Streetlight 140, One More Second 152, Old Souls ~186).
+- First run rushed the closing line (2.04 s -> 1.70 s): speed_up_voice.py plays the last sentence at a fixed 1.2, a
+  slow-down when reads ran at 1.5x, a speed-up now. Fixed in slow_section.py. Streetlight's voice still has it
+  (last 7 words 1.96 s -> 1.63 s): zaiyh's call, not touched.
+- Nobody has listened to it. `audio/memory-shop/` is gitignored. First word at 0.30 s: trim in the mix.
