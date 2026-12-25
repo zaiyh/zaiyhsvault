@@ -12,7 +12,7 @@ A search summary dates it to rule 4.4.15, 2026-01-20 (Epic's rules page needs a 
 bought Luck is fine there. Waiting for zaiyh's yes to remove the item. The free timed spins can stay as far as we know (the page doesn't cover free wheels).
 
 ## Features, best first
-1. Saturday event with a countdown board: a guaranteed ??? at a set time. STB's biggest crowds come from its Saturday events.
+1. DONE 2026-12-24, not played: Saturday event with a countdown board: a guaranteed ??? at a set time (3:15 PM EST). STB's biggest crowds come from its Saturday events.
 2. DONE 2026-12-23, not played: Mystery Jar (their Lucky Block): rides the star belt, breaks open into a random monster. Bought with game cash only.
 3. DONE 2026-12-23, not played: friends switch, +10% money per party friend, and the Spiral Man boss event. zaiyh said no to a new-player guide.
 4. DONE 2026-12-24, not played: collection rewards. Finishing a rarity on the Normal page of the Monster Book pays +5% to +25% money forever (pages already paid +10%).

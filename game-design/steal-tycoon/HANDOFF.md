@@ -11,6 +11,16 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - Keep usage low: no Workflow, no subagents, short outputs, few pictures. Straight answers, flag weak ideas. Give ETAs in EST clock time.
 - No Experimental UEFN features. Ideas must fit what Fortnite players play.
 
+## 2026-12-24, 7:50 PM: SATURDAY BOARD AND THE GUARANTEED ??? (saved, 5,204 valid / 0 invalid, never played)
+- LAB MELTDOWN (the weekly event, Saturdays 3:00-3:30 PM EST = 20:00 UTC, built 12-20) now also drops one guaranteed ??? halfway, at 3:15 PM EST in every server, with a
+  warning 1 minute before and the event sound. It costs the normal ??? price ($500M and up). A server opened after 3:15 gets none. Code: BigAt, BigStep in RunEvent.
+- New board beside the Lucky Wheel (3875, 1250), like the update board next to the wheel in zaiyh's reference (12-19 video, 5:10). Same picture and live countdown on both sides:
+  "STARTS IN  1d 19h", then "??? IN  14:00", then "ON NOW  12:00". Picture: refs/saturday_board_2026-12-24.jpg.
+- Files: uefn/make_saturday_board.py (picture), blender/saturday_board.py (model, 952 triangles), uefn/saturday_board.py (import, place, wire; run after a Verse build),
+  uefn/saturday_check.py (countdown maths). BoardSigns on the game device = ML2_BoardSign0/1.
+- On the test schedule the board counts down to the test meltdown (21 min after the start); that one lasts 3 min, so its ??? comes 90 s in.
+- To check in game: the board text fits its dark strip, both sides count, the 1-minute warning shows, a ??? walks the belt.
+
 ## 2026-12-24, 6:25 PM: RARITY REWARDS IN THE MONSTER BOOK (saved, 5,199 valid / 0 invalid, never played)
 - zaiyh: "Go ahead and continue" (my pick from the list: collection rewards). Pages already paid +10% money each; now every rarity on the Normal page pays too:
   Common, Uncommon, Rare +5%, Epic, Legendary +10%, Mythic, Secret +15%, Extraordinary +20%, ??? +25% (`RarityBonus`, first try). All nine = +110%.

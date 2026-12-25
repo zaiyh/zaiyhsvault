@@ -282,7 +282,7 @@ Events:[]event_info = array:
     event_info{Name := "DEEP FREEZE", Sky := 7, Luck := 100, MutBoost := 4.0, Featured := 3, Pitch := "FROZEN monsters pour out and YETLING only comes now!", Belt := 7, Guest := 48}
     event_info{Name := "SPIRAL LORD", Sky := 6, Luck := 100, MutBoost := 2.0, Featured := 7, Pitch := "Slap his feet, jump his shockwaves, grab the mini universes!", Belt := 8, Boss := true}
     # Weekly, always last in the list (MeltIdx): never in the normal rotation.
-    event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2 and a MYTHIC or SECRET is on the belt!", Belt := 6}
+    event_info{Name := "LAB MELTDOWN", Sky := 5, Luck := 300, MutBoost := 4.0, Featured := -1, Pitch := "EVERYTHING x2! A MYTHIC or SECRET now, a ??? halfway!", Belt := 6}
 
 item_shop_handler := class:
     Game:monster_lab_game
@@ -408,6 +408,7 @@ monster_lab_game := class(creative_device):
     @editable SkySign:?billboard_device = false          # giant countdown sign in the sky over the hub
     @editable MeteorProp:creative_prop_asset = DefaultCreativePropAsset   # PB_Meteor: falls on a monster in a METEOR SHOWER
     @editable BoltProp:creative_prop_asset = DefaultCreativePropAsset     # PB_Bolt: flashes on a monster in LAB LIGHTNING
+    @editable BoardSigns:[]billboard_device = array{}    # live countdown on both sides of the Saturday board (uefn/saturday_board.py)
     @editable StrikeEvery:float = 45.0                   # one strike somewhere in the server this often during a strike event
     # Waves and events (wave_show.verse): props waiting under the map, three wave skies (Toxic, Frozen, Shadow) and the sounds.
     @editable BossSpot:vector3 = vector3{X := 12000.0, Y := 0.0, Z := 1152.0}   # where he fights (zaiyh picked C, 2026-12-23): over the end of the belt
@@ -2720,6 +2721,16 @@ monster_lab_game := class(creative_device):
     MeltdownWait()<transacts>:float =
         if (W := Floor[GetSecondsSinceEpoch() - 2.0 * 86400.0 - MeltdownAt], M := Mod[W, 604800]) then 604800.0 - M * 1.0 else 0.0
 
+    # The guaranteed ??? walks the belt halfway through the meltdown, by the real clock: the same moment in every server.
+    BigAt()<transacts>:float = MeltdownSeconds * 0.5
+    var LastBoard:string = ""
+    BoardText()<transacts>:string =
+        On := MeltdownIn()
+        Wait := if (MeltdownTestAt >= 0.0, not TestMeltDone?) then MeltdownTestAt - GetSimulationElapsedTime() else MeltdownWait()
+        if (On < 0.0) then "STARTS IN  {DayHour(Wait, ?Day := "")}"
+        else if (On < BigAt()) then "??? IN  {MinSec(BigAt() - On)}"
+        else "ON NOW  {MinSec(MeltdownSeconds - On)}"
+
     EventLoop()<suspends>:void =
         set NextEventAt = GetSimulationElapsedTime() + FirstEvent
         var Next:int = if (MeltdownTestAt >= 0.0) then BossIdx() - 1 else 0   # test schedule: DEEP FREEZE first, then Spiral Lord
@@ -2750,9 +2761,17 @@ monster_lab_game := class(creative_device):
             if (I = MeltIdx()):
                 spawn{ ForceBelt(if (GetRandomInt(1, 4) = 1) then 6 else 5) }   # 1 in 4 Secret, else Mythic
             var Tick:float = 0.0
+            var BigStep:int = if (I = MeltIdx(), MeltdownIn() < BigAt()) then 0 else 2   # a server opened after the ??? came doesn't get its own
             loop:
                 Sleep(1.0)
                 set EventLeft -= 1.0
+                if (BigStep = 0, MeltdownIn() >= BigAt() - 60.0):
+                    set BigStep = 1
+                    for (P : GetPlayspace().GetPlayers()) do Notify(P, "A ??? monster hits the belt in 1 minute. Get your cash ready!")
+                if (BigStep = 1, MeltdownIn() >= BigAt()):
+                    set BigStep = 2
+                    EventSound.Play()
+                    spawn{ ForceBelt(Rarities.Length - 1) }
                 set Tick += 1.0
                 if (E.Strike > 0, Tick >= StrikeEvery):
                     set Tick = 0.0
@@ -2925,11 +2944,11 @@ monster_lab_game := class(creative_device):
         if (E := Events[EventNow]) then "{E.Name}\n{MinSec(EventLeft)}"
         else if (MeltdownWait() < 3600.0) then "LAB MELTDOWN IN\n{MinSec(MeltdownWait())}"
         else "NEXT EVENT\n{MinSec(NextEventAt - GetSimulationElapsedTime())}"
-    DayHour(Secs:float)<transacts>:string =
+    DayHour(Secs:float, ?Day:string = "SAT  ")<transacts>:string =
         T := if (F := Floor[Secs]) then F else 0
         D := Quotient[T, 86400] or 0
         H := Quotient[Mod[T, 86400] or 0, 3600] or 0
-        if (D > 0) then "SAT  {D}d {H}h" else if (H > 0) then "{H}h {Quotient[Mod[T, 3600] or 0, 60] or 0}m" else MinSec(Secs)
+        if (D > 0) then "{Day}{D}d {H}h" else if (H > 0) then "{H}h {Quotient[Mod[T, 3600] or 0, 60] or 0}m" else MinSec(Secs)
 
     # ---------- luck ----------
     # The belt is shared, so it rolls with the best luck in the server (solo: yours).
@@ -3611,6 +3630,10 @@ monster_lab_game := class(creative_device):
             Order := Ranked()
             for (Lab : Labs, P := Lab.Owner?) do UpdateHud(P, Lab, Order)
             if (Sign := SkySign?) then Sign.SetText(MakeMsg(SkyText()))
+            NewBoard := BoardText()
+            if (NewBoard <> LastBoard):
+                set LastBoard = NewBoard
+                for (Sign : BoardSigns) do Sign.SetText(MakeMsg(NewBoard))
 
     CollectEntered(A:agent, L:int):void =
         if (P := player[A], Own := LabOf[P], Own = L, Lab := Labs[L], Lab.Pending > 0.0, C := Cash[P]):

@@ -2,7 +2,7 @@
 # triangles) of every model, even up close: proven by forcing LOD2 in the editor, it matched his video. One-off models now have no smaller copies, models that repeat keep
 # half. Run again after any mesh import (UEFN makes the 1 / .5 / .25 copies by itself).
 X = unreal; R = '/501b7e32-197f-4918-85fb-e556f28c8ee5/StealTycoon'; reg = X.AssetRegistryHelpers.get_asset_registry(); L = X.get_editor_subsystem(X.StaticMeshEditorSubsystem)
-ONE = ('SM_ShopStore', 'SM_KeypadStand', 'SM_GearStall', 'SM_RebirthShop', 'SM_FuseMachine', 'SM_WavePortal', 'SM_StarGate', 'SM_WheelStand', 'SM_LuckyWheel', 'SM_SlapPaw', 'SM_SnowCover', 'SM_BeltEnd', 'SM_SkyPlanet', 'SM_SkyMoon', 'SM_Universe',
+ONE = ('SM_SaturdayBoard', 'SM_ShopStore', 'SM_KeypadStand', 'SM_GearStall', 'SM_RebirthShop', 'SM_FuseMachine', 'SM_WavePortal', 'SM_StarGate', 'SM_WheelStand', 'SM_LuckyWheel', 'SM_SlapPaw', 'SM_SnowCover', 'SM_BeltEnd', 'SM_SkyPlanet', 'SM_SkyMoon', 'SM_Universe',
        'SM_StarGalaxy', 'SM_StarLane', 'SM_BossRing', 'SM_MiniUniverse', 'SM_WaveWall', 'SM_Geyser', 'SM_Bolt', 'SM_Meteor', 'SM_Aura', 'SM_ShopPad', 'SM_SkyIslandA', 'SM_SkyIslandB', 'SM_SkyIslandC', 'SM_SkylineA', 'SM_SkylineB', 'SM_SkylineC', 'SM_TurretHead')
 def one(n): return n in ONE or n.startswith(('SM_Hand_', 'SM_HandBits', 'SM_Jar', 'SM_Trap', 'SM_Turret', 'SM_StunTurret'))
 def step(p, s): q = X.EditorScriptingMeshReductionSettings(); q.percent_triangles = p; q.screen_size = s; return q
