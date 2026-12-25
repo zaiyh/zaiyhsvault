@@ -32,7 +32,8 @@ if __name__ == "__main__":
     if a.cuts and a.sets:
         m = dict(x.split("=") for x in a.sets.split(","))
         starts = sorted((int(f), c) for c, f in (l.split() for l in open(a.cuts, encoding="utf-8-sig") if l.strip()))
-        per = {i: next(m.get(c, a.set) for f, c in reversed(starts) if f <= i) for i in range(len(fs))}
+        num = lambda f: int(os.path.splitext(os.path.basename(f))[0])   # by frame NUMBER, so scattered stills get their own shot's grade too
+        per = {i: next(m.get(c, a.set) for f, c in reversed(starts) if f <= num(p)) for i, p in enumerate(fs)}
     jobs = [(f, os.path.join(a.out, os.path.basename(f)), per.get(i, a.set)) for i, f in enumerate(fs)]
     assert all(j[2] for j in jobs), "give --set (or --cuts with --sets) so every frame has a grade"
     if a.only:   # frame NUMBERS (the file names), so a folder with frames missing still grades the right ones

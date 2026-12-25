@@ -24,6 +24,10 @@ PROPS = {
     "PotStove": ("A small old cast-iron pot-bellied stove. Round black belly, a little front door with three slots glowing orange, a flat round hot plate on top, three short curved legs, "
                  "a short pipe stub at the back." + STYLE, (2.2, 3.0, 2.2), None),
     "PikeMug": ("A white enamel camping mug with a dark blue rim and a round handle, one small chip in the paint of the rim, filled with tea." + STYLE, (0.75, 0.6, 0.55), None),
+    "Broom": ("An old-fashioned household sweeping broom standing upright. A long straight round pale wooden stick, and at the bottom a wide bundle of golden straw bristles bound "
+              "with two rows of dark red string, the straw ends worn and slanted." + STYLE, (1.3, 5.0, 0.5), None),
+    "DeadFlowers": ("A small clear glass jam jar with a bunch of dried, wilted flowers in it. Drooping brown stems, three faded pink and yellow flower heads hanging down, curled brown "
+                    "leaves, a little cloudy water, a piece of string tied round the neck of the jar." + STYLE, (1.1, 1.7, 1.1), None),
 }
 
 if __name__ == "__main__":
