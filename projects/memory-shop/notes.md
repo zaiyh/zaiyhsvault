@@ -13,6 +13,14 @@
   gates.json as the live video, so a new one here would make the Streetlight chat's next brief say "LIVE VIDEO:
   memory-shop". Create it when Streetlight is closed or at `script_yes`, whichever he says.
 
+- **script_yes, 2026-12-25 (about 02:00), zaiyh: "Yes to all"**, answering "Is that a yes on this script, title 1, and
+  my answers to the seven questions?" So: the 228-word script, title "Never Sell Your Worst Day" + bicycle emoji, and:
+  1 the memory is Dad's boat sinking, said, never shown; 2 small harbour town (bright morning shop, dusk dock, warm
+  kitchen, cheerful painted shed); 3 a memory = a small glowing marble dropped in a jar with the customer's name;
+  4 cast: boy about 11, Mum, Mr. Dunn (kind-looking), the lady and her husband, three fishermen, Dad never shown;
+  5 music = the two One More Second songs, swap on "I opened the shed door."; 6 "Mum"; 7 `gates.json` is created once
+  Streetlight's first scene is approved (its v1_yes was still empty at 02:02), with this yes copied into script_yes.
+
 ## Story in 3 sentences
 In his town you pay for things with memories, and a boy sold the worst day of his life for the red bike his dad
 promised him. He waits at the dock for Dad's boat, which never comes, and at home finds forty identical red bikes in
