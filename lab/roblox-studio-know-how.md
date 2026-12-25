@@ -354,8 +354,11 @@ the bar; these are the Studio moves that serve it.
 - **A new face texture renders blank grey on the first frames that use it** when only its id string was preloaded. Hold every face in a Decal in the place and `PreloadAsync` the Decal instances (`preFaces()` in OMSGateStills.lua) before the first frame.
 - **Studio behind another window records flat frames** ("blank frame: is a window covering Studio?"). Bring the open Studio window forward with user32 `ShowWindow` + `SetForegroundWindow` on the RobloxStudioBeta process's MainWindowHandle (never the Start menu). A lens placed inside a wall gives the same error.
 - **Thin white ruler lines / an outline over floors and walls in recorded frames** (Streetlight, 2026-12-25) are not the
-  set: Studio's `CoreGui.DraggerUI` draws them over whatever the mouse pointer rests on. `studio_rec.py` now hides it
-  before every frame. **A face blurry on its first frame**: Studio shows a low-resolution copy first. The shot file adds
+  set: Studio's `CoreGui.DraggerUI` draws them over whatever the mouse pointer rests on. `studio_rec.py` hides it with a
+  RenderStepped listener for the whole run (once per frame was not enough: Studio redraws it before the capture). **A face blurry on its first frame**: Studio shows a low-resolution copy first. The shot file adds
   ` newface` to its frame info the first time a shot shows a face, and the recorder waits (see `build_v2.py`).
 - Studio's MCP id can change without a restart (the connection resets): check the place and the set's part count
   before writing into the new id, and take `REC_STUDIO` from the environment, never written into a script.
+- **"Glitching walls" has four causes, each with its own scan** (Streetlight, 2026-12-25): overlapping faces (zfight_scan),
+  open slits of 0.01-0.2 between two panels (a z-fight scan cannot see them: compare panel edges), `Glass` material that
+  bends what is behind it at the pane's edge (use SmoothPlastic, 0.94 clear, when a face sits behind it), Studio's own ruler.

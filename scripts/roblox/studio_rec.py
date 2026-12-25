@@ -189,11 +189,15 @@ def settle(s, info):
         prev = a
 
 # Studio draws a ruler and an outline over whatever the mouse pointer rests on (CoreGui.DraggerUI), and the captures hold
-# them: thin white lines on floors and walls (Streetlight, 2026-12-25). Hidden before every frame, given back at the end.
+# them: thin white lines on floors and walls (Streetlight, 2026-12-25). Hiding it once per frame was not enough: Studio
+# draws it anew between the call and the capture (s25 f853). A listener hides it before EVERY rendered frame instead,
+# from the first frame to the end of the run, and is taken away again at the end.
 def overlay(on):
-    v = "true" if on else "false"
-    return ('local f = game:GetService("CoreGui"):FindFirstChild("DraggerUI"); if f then for _, d in f:GetChildren() do '
-            f'pcall(function() if d:IsA("Highlight") then d.Enabled = {v} else d.Visible = {v} end end) end end; ')
+    hide = ('local function vis(v) local f = game:GetService("CoreGui"):FindFirstChild("DraggerUI"); if f then for _, d in f:GetDescendants() do '
+            'pcall(function() if d:IsA("Highlight") then d.Enabled = v else d.Visible = v end end) end end end; '
+            'if _G.RecGuard then _G.RecGuard:Disconnect(); _G.RecGuard = nil end; ')
+    return hide + ("vis(true); " if on else
+                   '_G.RecGuard = game:GetService("RunService").RenderStepped:Connect(function() vis(false) end); vis(false); ')
 
 def warm_faces(s, info):
     """The first frame a face texture is on screen can hold its low-resolution copy (Streetlight f1624): a shot file that
@@ -221,6 +225,7 @@ def main():
         n = int(s.luau("return require(game.ServerStorage.Shots).count()"))
         frames = [int(x) for x in a.frames.split(",")] if a.frames else list(range(a.a, min(a.b or n, n), a.step))
         s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")
+        s.luau(overlay(False) + "return 1")
         s.luau(f"return require(game.ServerStorage.Shots).frame({frames[0]})"); time.sleep(0.3)
         w = Image.open(io.BytesIO(s.capture())).size   # warm-up; also the viewport size for --tiles
         global VP; VP = w
@@ -231,7 +236,7 @@ def main():
                 continue
             for tries in range(5):
                 try:
-                    info = s.luau(overlay(False) + f"return require(game.ServerStorage.Shots).frame({i})")
+                    info = s.luau(f"return require(game.ServerStorage.Shots).frame({i})")
                     settle(s, info); warm_faces(s, info)
                     img = capture_tiled(s, *VP) if a.tiles else post(s.capture())
                     # a window over Studio (full-screen Roblox Player, NVIDIA panel) records flat frames: stop, don't save them

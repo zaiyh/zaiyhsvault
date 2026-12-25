@@ -324,3 +324,12 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
   yard, not holding the frame; s30 small lift of the mug, no drink; s31 bench in front, no ledger; s34 from the wall side;
   s49 from the road; s51 no boy behind him; s53 seen from the doorway; s54 the ladder stops half way up; s57 cap on the
   chair back; s64 lens at the wall; s65 the last switch of the bottom row, no name readable.
+
+## 2026-12-25 13:00: reviewer round 2 (FAIL, 12 faults; 19 of round 1's gone) and its fixes
+- Hall window wall: a real 0.08 open slit between plaster panels (`Flat_Front`, top 25.50 vs 25.58), closed on the live
+  set (attribute `Slit0` = old size). A z-fight scan cannot see a slit; the gap scan over 422 wall panels finds no other.
+- Works window glass: material Glass bent the picture (Pike's head looked sliced in s51): SmoothPlastic, 0.94 clear
+  (attributes `Mat0`, `Tr0`). Pike's cap 1.06x and up 0.05, his hair 0.95x (attribute `CapFit`): spikes came through.
+- s65: the plates of the last three columns go blank in this shot only (`endTags`), so no name can be read when paused.
+- s55 Pike stands beside the boy and reaches across; s40 he points first, then shows his face from ~0.6 s; s29 ends over
+  his shoulder; s30 lens up, blanket low; s22 lens back, whole head in; s62 bulbs in front of the dead lamp out.

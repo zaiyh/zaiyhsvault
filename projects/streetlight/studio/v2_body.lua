@@ -116,9 +116,20 @@ local function puffs(tt, at, col, n, sp, rise, sz)
   end
 end
 local GREY, DUST = Color3.fromRGB(150, 150, 156), Color3.fromRGB(176, 170, 156)
+-- the old man's cap sits just over his hair (his hair's spikes came through it)
+for _, p in { CAST.Pike, workspace:FindFirstChild("SLActors") and workspace.SLActors:FindFirstChild("Pike") } do if p and not p:GetAttribute("CapFit") then p:SetAttribute("CapFit", true)
+  local cap, hair = p["Accessory (default)"].Handle, p.BoyMessyHair.Handle; hair.Size = hair.Size * 0.95; cap.Size = cap.Size * V(1.06, 1.06, 1.04)
+  local w = cap:FindFirstChild("AccessoryWeld"); if w.Part0 == cap then w.C0 = CFrame.new(0, -0.05, 0) * w.C0 else w.C1 = CFrame.new(0, -0.05, 0) * w.C1 end end end
 local STRON = nil   -- the string lights over the street: out at sunrise only (the state is kept, so the parts are touched only when it changes)
 local function strings(on) if on == STRON then return end; STRON = on
   for _, d in WK.Strings:GetDescendants() do if d:IsA("Light") then d.Enabled = on elseif d:IsA("BasePart") and d.Material == Enum.Material.Neon then d.Transparency = on and stamp(d, "T0", d.Transparency) or (stamp(d, "T0", d.Transparency) and 1) end end end
+local B8, B8ON = nil, true   -- the bulbs that hang in front of lamp 8's head: out in s62 only
+local function bulbs8(on) if on == B8ON then return end; B8ON = on
+  if not B8 then B8 = {}; for _, d in WK.Strings:GetDescendants() do if d:IsA("BasePart") and d.Material == Enum.Material.Neon and (V(d.Position.X, 0, d.Position.Z) - Wp(-10, 170.5, 0)).Magnitude < 13 then stamp(d, "T0", d.Transparency); B8[#B8 + 1] = d end end end
+  for _, d in B8 do d.Transparency = on and d:GetAttribute("T0") or 1 end end
+local ENDTAGS, TAGON = {}, true   -- the plates of the last three columns: blank in s65 only, so nobody can stop the video and read whose switch it is
+for r = 0, 15 do for k = 17, 19 do local w = WALL:FindFirstChild("Sw_" .. r .. "_" .. k); local g = w and w:FindFirstChild("Tag") and w.Tag:FindFirstChildOfClass("SurfaceGui"); if g then g.Enabled = true; ENDTAGS[#ENDTAGS + 1] = g end end end
+local function endTags(on) if on == TAGON then return end; TAGON = on; for _, g in ENDTAGS do g.Enabled = on end end
 local function world(T)
   lampSet("Lamp_7", T < T7OFF and wake(T, T7ON) or (T < T7STAY and (1 - up(T, T7OFF, 0.12)) or wake(T, T7STAY)))
   lampSet("Lamp_5", T < T5ON and die(T, T5OFF) or wake(T, T5ON)); lampSet("Lamp_Bakery", 0); lampSet("Lamp_Pike", die(T, TPIKE))
@@ -127,7 +138,7 @@ local function world(T)
   lever(WALL.Sw_7, lerp(-140, -40, up(T, c(24) + 0.16, 0.2)) - 100 * up(T, c(28) + 0.1, 0.1) + 100 * up(T, T7STAY, 0.1), seven)
   lever(WALL.Sw_5, -40, not (T >= T5OFF and T < T5ON)); lever(WALL.Sw_9, -40, true)
   oldSwitch(-115 * up(T, c(44) - 0.3, 0.36))
-  strings(true); lunch(0, 0); mugTo(MUGHOME); STEAMFX.Enabled = true; hallLights(1, 1, nil, 1); lever(SWE, -40, true); lever(WALL.Sw_12, -40, true); chairShift(0); worksDoors(1, 1); bakeryDoor(0); door(0)
+  strings(true); bulbs8(true); endTags(true); lunch(0, 0); mugTo(MUGHOME); STEAMFX.Enabled = true; hallLights(1, 1, nil, 1); lever(SWE, -40, true); lever(WALL.Sw_12, -40, true); chairShift(0); worksDoors(1, 1); bakeryDoor(0); door(0)
   for _, n in PROPS_ALL do local q = P:FindFirstChild(n); if q then park(q) end end
   for i = 1, 4 do local q = P:FindFirstChild("Smoke" .. i); if q then q.Position = V(0, -900, 0) end end
   puffs(-1, V(0, 0, 0), GREY, 0, 0, 0, 1)
@@ -166,7 +177,7 @@ end
 local function pikeAt(x, z, a, emo, Pz, T) local p = stand("Pike", x, z, a, FH); clip(p, "breathing_idle", T); pose(p, Pz or {}); face(p, "Pike", emo); return p end
 local function mugInHands(p, dy) after(function() mugTo(Act.handsCF(p, dy or 0.1) * CFrame.new(0, 0, -0.28)) end) end
 local function mugOnArm() mugTo(ARMTOP) end
-local function mugCF(p) local a = p["Right Arm"]; local e = a.CFrame * V(0, -a.Size.Y / 2, 0); return CFrame.new(e + V(0, 0.42, 0)) * CFrame.Angles(0, rad(150), 0) end   -- upright over the end of his right hand
+local function mugCF(p) local a = p["Right Arm"]; local e = a.CFrame * V(0, -a.Size.Y / 2, 0); return CFrame.new(e - a.CFrame.UpVector * 0.44 + V(0, 0.12, 0)) * CFrame.Angles(0, rad(150), 0) end   -- upright over the end of his right hand
 local function mugInHand(p) after(function() mugTo(mugCF(p)) end) end
 local function walkers(T, z0, dir)   -- the living street: Carter up the far kerb, the baker's friend the other way
   local r = stand("Carter", 3.4, z0 + 3.4 * T * dir, 90 * dir); gait(r, "walk", T); return r
@@ -351,7 +362,7 @@ sh(21, "hall", "wall of switches", function(t, u, d, T)
 end)
 sh(22, "hall", "one for every house", function(t, u, d, T)   -- he comes along the row toward the lens; the plates between us read 4, 5, 6; at 1.1 his eyes jump ahead, to the lens side: the shot ends on his face
   boyAt(lerp(-7.9, -7.1, u), 254.7, 90, FH, "awe", { HT = -40 - 22 * up(t, 1.0, 0.2), HU = 3 + 3 * nz(T, 3, 1), RA = { 40, 0 }, RL = 9 * math.sin(t * 6), LL = -9 * math.sin(t * 6) }, T)
-  return path(Wp(-4.6, 254.9, 19.7), Wp(-7.6, 255.15, 19.05), 40, 0, u, T, nil, Wp(-3.8, 254.9, 19.7), Wp(-6.8, 255.15, 19.05))
+  return path(Wp(-2.6, 254.8, 19.7), Wp(-7.6, 255.1, 19.15), 40, 0, u, T, nil, Wp(-2.55, 254.8, 19.7), Wp(-6.8, 255.05, 19.15))
 end)
 sh(23, "hall", "ours was down", function(t, u, d, T)   -- from knee height straight in front of 7, looking up: its tag reads clear under the dropped handle, lit bulbs either side; his arm comes along the row from the left and stops dead beside it
   local k = 1 - (1 - clamp(t / 0.28)) ^ 2
@@ -367,9 +378,10 @@ sh(24, "hall", "I pushed it up", function(t, u, d, T)   -- along the wall from t
 end)
 local YX, YZ, YARD = -0.6, 232.4, 14.8   -- his mark out in the yard, seen through the works door
 local function flare7(a, b)   -- lamp 7's head is 25 px from the works door: a soft ball of its light for the moment it catches
+  local dark = a <= 0.01 and b < 0; if dark then a = 1.9 else a = a * 1.35 end; b = 0
   for i, sz in { a, b } do local n = i == 1 and "Flare7" or "Flare7b"; local q = P:FindFirstChild(n)
     if not q then q = Instance.new("Part"); q.Name = n; q.Shape = Enum.PartType.Ball; q.Material = Enum.Material.Neon; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CastShadow = false; q.Parent = P end
-    q.Color = i == 1 and Color3.fromRGB(255, 226, 170) or Color3.fromRGB(255, 196, 120); q.Transparency = i == 1 and 0.05 or 0.88; q.Size = V(sz, sz, sz); q.Position = sz > 0.05 and Wp(-10, 147.2, 21.2) or V(0, -900, 0) end
+    q.Color = dark and Color3.fromRGB(22, 21, 27) or i == 1 and Color3.fromRGB(255, 226, 170) or Color3.fromRGB(255, 196, 120); q.Transparency = i == 1 and 0.05 or 0.88; q.Size = V(sz, sz, sz); q.Position = sz > 0.05 and Wp(-10, 147.2, 21.2) or V(0, -900, 0) end
 end
 sh(25, "wick", "our light came on", function(t, u, d, T)   -- from the hall floor, out through the door: he runs out into the yard; far down the hill beside his head the dark lamp flickers and blooms on; he jumps, fist up, and turns half back, grinning
   local h = pulse(t, 0.72, 0.1, 0.9, 0.16); local g = up(t, 0.64, 0.14); local tn = up(t, 0.74, 0.26); local run = 1 - up(t, 0, 0.36)
@@ -377,7 +389,7 @@ sh(25, "wick", "our light came on", function(t, u, d, T)   -- from the hall floo
   pose(b, { LA = { 16 + 152 * g, 10 }, RA = { 10, 6 }, HU = 8 + 6 * g - 8 * tn, HT = -44 * tn, RL = -26 * h, LL = 30 * h }, t < 0.36); face(b, "Eli", t < 0.6 and "worry" or "grin")
   key(1, Wp(-5, 239, 21), Wp(YX, YZ, 17.4), 1.5, WARMK, 40)
   local e = math.exp(-math.max(t - 0.6, 0) / 0.2); local fl = t < 0.4 and 0 or (t < 0.6 and 0.5 + 0.5 * math.abs(nz(T, 31, 3)) or 1)
-  flare7(t < 0.6 and fl or 1.3 + 1.3 * e, t < 0.6 and 1.8 * fl or 1.8 + 3.0 * e)
+  flare7(t < 0.6 and (fl > 0.62 and fl or 0) or 1.3 + 1.3 * e, t < 0.6 and -1 or 1)
   return path(Wp(-1.0, 251.0, 18.42), Wp(-1.0, 198.4, 18.42), 58, 0, u, T, nil, Wp(-1.0, 248.8, 18.42))
 end)
 sh(26, "dinner", "then next door's", function(t, u, d, T)   -- 26 and 27 swapped from the plan 2026-12-25: lamp 5 hangs too high to be seen from any seat at the table
@@ -396,28 +408,28 @@ sh(28, "hall", "pulled it back down", function(t, u, d, T)
   return path(p1 + (l - p1) * 0.25, l, 52, 0, u, T, -3, p1)
 end)
 sh(29, "hall", "doesn't work like that", function(t, u, d, T)   -- the corner behind him is unlit: a mug steams in it, in one hand, in a small pool of light. His shoulders jump, he spins to the voice and backs off; the lens swings past him to the mug
-  darkHall(1, 0.3, DARKA); local p = pikeSit(T, talk(T, T - t + 0.1, T - t + 1.1, "tired", "tired_talk"), { RA = { 50, -10 }, LA = { 66, 6 } }); mugInHand(p)
+  darkHall(1, 0.3, DARKA); local p = pikeSit(T, talk(T, T - t + 0.1, T - t + 1.1, "tired", "tired_talk"), { RA = { 67, -10 } }); mugInHand(p)
   key(1, Wp(-9.2, 248.6, 21.5), Wp(-8.95, 245.0, 18.5), 1.6, WARMK, 16)
   local j = pulse(t, 0.18, 0.06, 0.32, 0.12); local k = up(t, 0.5, 0.34); local bk = up(t, 0.82, 0.4)
-  boyAt(-3.2 + 1.2 * bk, 252.4 + 1.7 * bk, alerp(24, -131, k), FH, "alarm", { HOP = 0.22 * j, BF = 6 * j + 5 * bk, RA = { 14 + 30 * k, 12 }, LA = { 14 + 4 * k, 8 }, HU = 4, RL = -20 * math.sin(bk * 3.1), LL = 20 * math.sin(bk * 3.1) }, T)
-  key(2, Wp(1.0, 255.6, 19.6), Wp(-3.2 + 1.2 * bk, 252.4 + 1.7 * bk, 19.1), 0.9, WARMK, 16)
-  return path(Wp(1.6, 254.0, 18.7), Wp(-4.6, 251.6, 19.1), 50, 0, u, T, nil, Wp(0.5, 253.5, 18.7), Wp(-8.2, 247.6, 18.6))
+  boyAt(-3.2, 252.4, alerp(24, -131, k), FH, "alarm", { HOP = 0.22 * j, BF = 6 * j + 5 * bk, RA = { 14 + 30 * k - 34 * bk, 12 - 8 * k }, LA = { 14 - 8 * k, 8 - 5 * k }, HU = 4, RL = -20 * math.sin(bk * 3.1), LL = 20 * math.sin(bk * 3.1) }, T)
+  key(2, Wp(1.0, 255.6, 19.6), Wp(-3.2, 252.4, 19.1 - 0.9 * k), 0.9 + 1.5 * k, WARMK, 16 + 30 * k)
+  return path(Wp(1.6, 254.0, 18.7), Wp(-4.6, 251.6, 19.1), 50, 0, u, T, nil, Wp(1.3, 253.2, 18.8), Wp(-6.07, 249.6, 18.8))
 end)
 sh(30, "hall", "mr pike was sitting", function(t, u, d, T)   -- only his hand and the mug are lit, low in his lap; a small lift, and the stove's light finds his moustache and glasses
   local k = up(t, 0.2, 0.26); local f = up(t, 0.42, 0.22); darkHall(1, 0.3 + 0.9 * f, DARKA)
-  local p = pikeSit(T, "tired", { RA = { 50 + 20 * k, -10 }, LA = { 66, 6 }, HU = -8 + 12 * k, BF = 2 * k }); mugInHand(p)
+  local p = pikeSit(T, "tired", { RA = { 67 + 13 * k, -10 }, HU = -8 + 12 * k, BF = 2 * k }); mugInHand(p)
   key(1, Wp(-9.2, 248.6, 21.5), Wp(-8.95, 245.0, 18.5 + 0.5 * k), 1.6, WARMK, 16)
   key(2, Wp(-10.1, 250.3, 16.7), Wp(-10.2, 244.0, 20.0), 2.2 * f, Color3.fromRGB(255, 150, 90), 34)
-  return path(Wp(-7.0, 250.9, 18.7), Wp(-9.9, 244.3, 18.6), 52, 0.14, u, T)
+  return path(Wp(-7.0, 250.9, 19.7), Wp(-9.9, 244.3, 19.45), 52, 0.14, u, T)
 end)
 local BX, BZ = -5.6, 250.6                                               -- where he stands while the old man talks
 sh(31, "hall", "in the dark behind me", function(t, u, d, T)   -- low over the workbench, between two lamp heads: the boy lit by the wall, small, his back to us; the old man in the unlit half, setting his mug down on the chair arm
   darkHall(0.9, 0.9, Color3.fromRGB(78, 74, 86)); local dn = up(t, 0.08, 0.3); local k = up(t, 0.5, 0.3)
-  local p = pikeSit(T, "tired", { RA = { 70 - 30 * dn - 6 * k, -10 + 14 * k }, LA = { 66, 6 } })
+  local p = pikeSit(T, "tired", { RA = { 70 - 30 * dn - 6 * k, -10 + 14 * k } }); STEAMFX.Enabled = false; STEAMFX:Clear()
   after(function() mugTo(mugCF(p):Lerp(ARMTOP, k)) end)
   key(1, Wp(-9.2, 248.6, 21.5), Wp(-9.3, 244.8, 18.6), 1.4, WARMK, 24); key(2, Wp(-10.1, 250.3, 16.7), Wp(-10.2, 244.0, 20.0), 1.4, Color3.fromRGB(255, 150, 90), 34)
   boyAt(BX + 0.4 * up(t, 0.1, 0.3), BZ, ang(BX, BZ, SX, SZ), FH, "alarm", { RA = { 14, 8 }, LA = { 14, 8 }, BF = 2, HU = 4 }, T)
-  key(3, Wp(-3.5, 253.5, 25), Wp(BX, BZ, 17.4), 2.6, WARMK, 46); key(4, Wp(7.0, 252.5, 24), Wp(9.3, 247.4, 18.3), 1.6, WARMK, 60)   -- the boy's lit half; the bench under the lens reads as a bench
+  key(3, Wp(-3.5, 253.5, 25), Wp(BX, BZ, 17.4), 2.6, WARMK, 46); key(4, Wp(12.6, 249.4, 20.8), Wp(8.8, 247.2, 17.8), 1.5, WARMK, 60)   -- the boy's lit half; the bench under the lens reads as a bench
   return path(Wp(10.5, 247.1, 18.9), Wp(-7.5, 248.2, 19.2), 66, 0, u, T, nil, Wp(10.12, 247.1, 18.9))
 end)
 sh(32, "hall", "one has to be dark", function(t, u, d, T)
@@ -463,9 +475,9 @@ sh(39, "hall", "covered in dust", function(t, u, d, T)
   return path(Wp(10.2, 251.5, 17.9), Wp(9.75, 256.4, 17.7), 46, 0.16, u, T)
 end)
 local function crouch(T, x, z, a, emo, o, k) k = k or 1; o = o or {}; local Pz = { RL = -58 * k, LL = 62 * k, DY = -0.95 * k, BF = -10 * k }; for n, v in o do Pz[n] = v end; return boyAt(x, z, a, FH, emo, Pz, T) end
-sh(40, "hall", "the only one without a name", function(t, u, d, T)   -- he crouches beside it and points: the brass holder where a name goes is empty; then he looks back over his shoulder into the hall
-  local f = pulse(t, 0.7, 0.2, 1.2, 0.16); local lk = up(t, 1.18, 0.26)
-  crouch(T, 7.1, 254.7, 62 - 62 * lk, "worry", { RA = { 8 + 58 * f, 13 * f }, HT = -16 * pulse(t, 0.3, 0.2, 1.0, 0.1) - 70 * lk, HU = -12 + 16 * lk, BT = -45 * lk }, up(t, -0.1, 0.4))
+sh(40, "hall", "the only one without a name", function(t, u, d, T)   -- he crouches beside it and points: the brass holder where a name goes is empty; at once he looks back over his shoulder into the hall, and holds it
+  local f = pulse(t, 0.02, 0.14, 0.3, 0.14); local lk = up(t, 0.36, 0.28)
+  crouch(T, 7.1, 254.7, 62 - 62 * lk, "worry", { RA = { 8 + 58 * f, 13 * f }, HT = -70 * lk, HU = -12 + 16 * lk, BT = -45 * lk }, up(t, -0.1, 0.4))
   key(1, Wp(8.4, 254.4, 18.4), Wp(9.8, 256.4, 16.6), 1.5, WARMK, 34); key(2, Wp(5.6, 250.2, 18.6), Wp(7.1, 254.7, 18.3), 1.1 * lk, WARMK, 40)
   return path(Wp(6.5, 247.6, 17.3), Wp(8.37, 255.7, 17.0), 58, 0.18, u, T)
 end)
@@ -549,11 +561,12 @@ sh(54, "hall", "in my hands", function(t, u, d, T)   -- it lands level in his ar
   local w = up(t, 0.06, 0.44); pikeAt(-0.8 - 0.78 * w, 246.3 + 0.91 * w, -70, "tired", { RA = { 66 * (1 - w), -8 }, LA = { 66 * (1 - w), -8 }, RL = 16 * math.sin(w * 3.14), LL = -16 * math.sin(w * 3.14) }, T)
   return path(Wp(4.3, 249.9, 18.6), Wp(0.2, 243.6, 18.3), 52, 0.12, u, T)
 end)
-sh(55, "hall", "you pick now", function(t, u, d, T)   -- from behind the old man: only his sleeve in frame, his hand coming down on the boy's free shoulder and squeezing once; the boy looks up at him, the ladder on his other shoulder
+sh(55, "hall", "you pick now", function(t, u, d, T)   -- the old man at the boy's back, his hand coming down on the free shoulder, end on to the lens (the only side of an R6 arm that shows a hand), and squeezing once; the boy looks round and up at him, the ladder on his other shoulder
   local h = up(t, 0, 0.14); local sq = pulse(t, 0.38, 0.08, 0.52, 0.1); local lk = up(t, 0.55, 0.16)
   local b = boyAt(-0.1, 243.6, 105, FH, "dread", carryPose(1, { HU = 4 + 14 * lk, HT = 30 * lk, DY = -0.06 * h - 0.05 * sq }), T); ladderIn(b, CARRY)
-  pikeAt(-3.29, 244.14, -70, "tired", { LA = { 128 - 23.6 * h - 3 * sq, 0 }, RA = { 8, 2 }, HU = -10 }, T)
-  return path(Wp(-0.9, 249.9, 19.5), Wp(-0.6, 243.6, 18.9), 50, 0.10, u, T)
+  pikeAt(-3.0, 242.05, 90, "tired", { RA = { 122 - 27 * h - 3 * sq, 5 }, LA = { 8, 2 }, HU = -10, HT = -24 }, T)
+  key(1, Wp(-3.4, 248.5, 21.0), Wp(-2.9, 242.2, 19.8), 0.7, WARMK, 26)
+  return path(Wp(-0.9, 249.9, 19.6), Wp(-1.15, 243.4, 19.0), 50, 0.10, u, T)
 end)
 sh(56, "hall", "son", function(t, u, d, T)   -- the weight of the hand is gone; he is alone with a ladder taller than he is, the empty hooks behind him. The lens backs away
   local dn = up(t, 0.3, 0.3)
@@ -574,7 +587,7 @@ sh(57, "dawn", "he was gone by sunrise", function(t, u, d, T)   -- his window at
 end)
 sh(58, "morning", "mum packed my lunch", function(t, u, d, T)
   lunch(up(t, 0.68, 0.14), up(t, 0.3, 0.24)); local w = 9 * math.sin(t * 15) * (1 - up(t, 0.3, 0.1)); local Pz = counterHands(t, T, 0, 0); Pz.RA[1] += w; Pz.LA[1] += -w + 18 * pulse(t, 0.28, 0.12, 0.8, 0.1); Pz.HU = -10
-  local m = mumAt(MX, MZ, 0, nil, "happy", Pz, T); after(function() local hp = m.Head.Position; key(1, hp + V(-0.8, 3.6, 0.8), hp, 1.6, WARMK, 30) end); return counterCam(u, T)   -- a warm top light: her dark hair stays brown through the grade's blue shadow step
+  local m = mumAt(MX, MZ, 0, nil, "happy", Pz, T); after(function() local hp = m.Head.Position; key(1, hp + V(-0.8, 3.6, 0.8), hp, 1.6, WARMK, 30); key(2, Wp(-16.6, 144.9, 16.2), hp + V(0, 0.35, 0), 1.9, Color3.fromRGB(255, 176, 60), 26) end); return counterCam(u, T)   -- a warm top light: her dark hair stays brown through the grade's blue shadow step
 end)
 sh(59, "morning", "the next day too", function(t, u, d, T)
   lunch(1, 1, true); local bx = prop("ShutBox", function() local m = LB:Clone(); m.Napkin:Destroy(); m:PivotTo(LBHOME); m.Lid.CFrame = m:GetAttribute("Hinge") * CFrame.Angles(rad(m:GetAttribute("ShutDeg")), 0, 0) * m:GetAttribute("LidRest"); m.PrimaryPart = nil; m.WorldPivot = CFrame.new(m.Box.Position); return m end)
@@ -594,8 +607,9 @@ end)
 sh(61, "lastnight", "another streetlight", function(t, u, d, T) return path(Wp(-5.8, 161.4, 11.2), Wp(-10.6, 170.5, 20.0), 46, 0.14, u, T) end)
 local function boyLadder(T, x, z, a, emo, o) local Pz = { LA = { 55, -20 }, RA = { 10, 4 } }; for n, v in o or {} do Pz[n] = v end; local b = boyAt(x, z, a, nil, emo, Pz, T); ladderIn(b, CFrame.new(-1.9, 0.73, -0.9) * CFrame.Angles(rad(3 * nz(T, 1.2, 6)), 0, 0)); return b end   -- upright on its foot at his left side, his left hand on the near rail
 sh(62, "lastnight", "went out", function(t, u, d, T)   -- from down the road: the boy alone in the middle of it with the ladder upright beside him, staring up at the dead lamp against the sky. The lens backs away
-  boyLadder(T, -2.6, 164.5, ang(-2.6, 164.5, L8.x, L8.z), "numb", { HU = 24, BT = 5 * pulse(t, 0.45, 0.12, 0.7, 0.15), DY = -0.06 * up(t, 0.45, 0.15) })
-  key(1, Wp(4, 158, 20), Wp(-2.6, 164.5, 12), 2.4, COLDK); key(2, Wp(-7.5, 162.5, 25), Wp(L8.x, L8.z, 21.2), 2.2, COLDK, 26); local l = Wp(-6.47, 169.96, 12.5); local p1 = Wp(-1.1, 147.6, 11.3); return path(p1 + (l - p1) * 0.14, l, 66, 0, u, T, nil, p1)
+  boyLadder(T, -2.6, 164.5, ang(-2.6, 164.5, L8.x, L8.z), "numb", { HU = 34, BT = 5 * pulse(t, 0.45, 0.12, 0.7, 0.15), DY = -0.06 * up(t, 0.45, 0.15) })
+  key(1, Wp(4, 158, 20), Wp(-2.6, 164.5, 12), 2.4, COLDK); bulbs8(false); for _, d in WK.Lamps.Lamp_8:GetDescendants() do if d.Name == "Glass" then d.Material = Enum.Material.Neon; d.Color = Color3.fromRGB(62, 70, 86) end end   -- its dead panes hold a little of the sky, so the unlit head reads against the black trees
+  key(2, Wp(-7.2, 164.5, 18.5), Wp(L8.x, L8.z, 21.2), 9, COLDK, 24); local l = Wp(-6.47, 169.96, 12.5); local p1 = Wp(-1.1, 147.6, 11.3); return path(p1 + (l - p1) * 0.14, l, 66, 0, u, T, nil, p1)
 end)
 sh(63, "lastnight", "and somehow", function(t, u, d, T)
   boyLadder(T, -2.6, 164.5, 142, "numb", { HU = 26 - 30 * up(t, 0.26, 0.16), HT = -10 * up(t, 0.26, 0.16) - 34 * up(t, 0.56, 0.16) })
@@ -612,7 +626,7 @@ sh(64, "hall", "I already knew", function(t, u, d, T)   -- he walks to the wall 
 end)
 sh(65, "hall", "whose switch to pull", function(t, u, d, T)   -- along the wall: his hand closes over one handle, his eyes on it; the name under it is never seen. It starts down, and the picture cuts
   STEAMFX.Enabled = false; STEAMFX:Clear()
-  local k = up(t, 0, 0.26); local g = up(t, 0.86, 0.24); local deg = -40 - 60 * g; lever(SWE, deg, true)
+  endTags(false); local k = up(t, 0, 0.26); local g = up(t, 0.86, 0.24); local deg = -40 - 60 * g; lever(SWE, deg, true)
   local ky = KE.Y + 0.52 * math.cos(rad(deg)); local a = math.deg(math.asin(math.clamp((ky - (FH + 3.01)) / 1.29, -1, 1)))
   local b = boyAt(KX - 1.49, lerp(254.9, 255.41, k) - 0.18 * g, 80, FH, "numb", { RA = { lerp(52, 90 + a, k), 0 }, HT = -50, HU = -22 }, T); capOn(b)
   key(1, Wp(6.5, 256.6, 19.8), Wp(4.2, 255.6, 19.2), 1.2, WARMK)
