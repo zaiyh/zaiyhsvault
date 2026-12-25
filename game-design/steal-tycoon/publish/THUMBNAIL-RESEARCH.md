@@ -8,6 +8,14 @@
   another map's thumbnail, anything that isn't in the game.
 - Two thumbnails can be tested against each other (A/B test). The winner is the one more people click.
 
+## The A/B test (Epic's page read in full 2026-12-24)
+- Set up while publishing; needs its own landscape, portrait and logo for each side. Half the players see A, half see B, each player always the same one.
+- Counts views, clicks and clicks per view. Clear winner = 90% sure. A few days to two weeks, 90 days at most. No clear winner by then: A (uploaded first) stays.
+- WHILE IT RUNS NO NEW RELEASE CAN BE MADE. Picking a picture ends it at once. If either picture fails review, the whole island is rejected.
+- My estimate: about 20,000 views per picture to prove 1.5% beats 1.2%, about 1,500 if one gets double the clicks (90% sure, 80% chance to spot it).
+- Not confirmed: one creator (forum, November 26, 2026) was missing from the New tab while testing; no answer there.
+- Advice: launch with one picture while bugs still need quick fixes, start the test in the first calm week.
+
 ## What the 24 most played tycoons do (fortnite.gg, tag tycoon, looked at one by one)
 | Pattern | How many |
 |---|---|
@@ -34,6 +42,6 @@ Made with `thumb_render.py` (Blender cut-outs) and `make_thumbs_v3.py` (words, c
 - https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative
 - https://dev.epicgames.com/documentation/fortnite/thumbnail-image-policies
 - https://dev.epicgames.com/documentation/fortnite/promotional-media-screen-in-fortnite
-- https://dev.epicgames.com/documentation/en-us/fortnite/ab-thumbnail-testing-in-fortnite-creative (search result, not opened)
+- https://dev.epicgames.com/documentation/en-us/fortnite/ab-thumbnail-testing-in-fortnite-creative
 - https://fortnite.gg/creative?tag=23
 - Not read: Epic's marketing playbook page on key art (it asked for a security check).
