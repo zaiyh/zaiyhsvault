@@ -44,3 +44,28 @@ final 0.5 h. Total about 4.1 h. Spent so far: script, about 0.25 h (a third of t
 - Not done: music pick (promised with the plan, not listened to), reference clips not re-opened, the 10 fps hook sheet
   and the six-frame comparison (both need Studio).
 - Hours: both shot plans (Raffle and Class Photo) took about 0.45 h together against 0.5 h each.
+
+## Reviewer pass 3 on paper (2026-12-25, about 11:45): FAIL, 19 faults, NOT fixed yet
+Third fail in a row (13, 18, 19). By MASTER-PROMPT 2b (a check failing after two fixes) this went to zaiyh before any
+fourth rewrite. plan_count numbers are unchanged and pass; the faults are in the rows.
+1. s30/s31/s34 water level: roofs-only flood, yet a street sign post and the hill gate stand out of it. One water height in sets.md (eaves); gate on a rise at that height; sign high on a gable.
+2. s26-s27 water jumps from a sheet under the door to the chair seat; s26 is 0.59 s outside a burst; kitchen does not open on a wide. Merge to one 1.48 s wide, water at the ankle.
+3. s24 river cannot be seen from the front gate. Stage at the side gate with the back fence and river behind Mum.
+4. s1 hook: his body hides the ticket, card unreadable in a wide, 42 lands at 0.4 s not frame 0. Over-shoulder, card up by his head near the lens, board already on 42.
+5. s16 "Her kids cried" hidden (faces in her coat). Crying faces to the lens.
+6. s8 "big house on the hill": a full shot shows neither; family from behind = no-face 1.17 s. Door 1.6x their height, three-quarter to the lens; s7 shows the whole house.
+7. s11 (s5, s12) fist and pockets fall below a waist frame; a block hand cannot look shut. Fist held at chest; widen or lower aim.
+8. s35 nothing says it is Mrs. Pike. Keep the plum scarf over the yellow gown; basket on the rail.
+9. Pacing 3-10 s runs 0.73-1.17 s (rule 1.2-2.3 s, one per clause); too few long holds; 12 shots under 0.8 s. Merge s7+s8 (1.90 s) and s9+s10 (2.03 s): 36 shots with fault 2.
+10. s17 gate is not in the square set; "breathes out" unreadable from behind in 0.63 s. Pikes walk away past Mum; her head tilts up.
+11. s13 lens cannot look down into the basket (pitch cap 6 degrees). Card lands standing against the loaf, basket tipped to the lens.
+12. s28 pose impossible (arms round neck and torch out); waist frame misses the water. Arms straight over her shoulders; make it a full shot.
+13. s39 realisation gets a quarter second. Picture to about 2.0 s, 0.7 s black.
+14. s27-s29 anorak appears from nowhere. Anorak on from s27; fix cast.md.
+15. s5 WELCOME leaflet unreadable at 0.8 s and reads backwards (the newcomer offers it). Hand out, neighbour turns away; drop from the readable count.
+16. s25/s30/s34 faces and figures tiny in wides (needs a still to settle). s34 push 25%, house lower on the slope.
+17. Place changes mid-sentence at s17-s18, s25-s26 (s33-s34, s35-s36 are looks where someone points: keep). s18 as Mum's view from the square; s25 from inside.
+18. s25, s28 action beats without the 25% move and roll.
+19. Reference clip notes were not written from the frames for this plan.
+Files that disagree with rows: cast.md (yellow gown "on the hill" vs s18 grey capes; shot lists miss s36, s14, s17; town child hood up vs back; missing faces "flat" for Boy and "eyes shut" for Pike; no height for Boy); head point 5 (anorak); head "new place" row (s18 is on the hill road); head hook row (42 in frame 0); sets.md (square has no gate, no light for s18, hill "the only green").
+Also done 2026-12-25: [sounds.md](sounds.md) (music proposal, sounds shot by shot, 4 missing sounds).

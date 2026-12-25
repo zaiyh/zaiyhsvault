@@ -71,10 +71,10 @@ rapping it, 0.03 s over. It is the sign we have to read.
 8. **Your town from Streetlight is reused for the river street and the square,** as you agreed. The hill, the big house, the gate, the kitchen and the roof are new.
 9. **Nothing is built.** No set, cast or look has been checked in Studio. The first thing you get when Studio is free is one look still per set beside Old Souls.
 10. **The reference clip notes** are the ones written from the frames for the One More Second and Streetlight plans. I did not re-open the clips for this plan.
-11. **Music is not chosen yet.** I said I would name a soundboard track with this plan; I have not listened to the folder, so that waits for your pick or my shortlist with the first scene. The planned swap point is s30 ("It takes one street"): music out, water and wind only, until the black.
+11. **Music is proposed, not chosen.** The same two songs you picked for Streetlight (the One More Second pair), swapping on "That night," at 22.05 s (s25). I have not heard them against this voice. Every sound, shot by shot, and the four sounds the library lacks (the scream above all) are in [sounds.md](sounds.md).
 12. **The reviewer agent read this plan on paper twice and failed it both times.** First pass, 13 faults (the scream given away by a happy wave at s18, five beats crammed into s11, three signs to read in 0.8 s, kneeling and a child on a hip that our characters cannot do). Second pass, on the rewritten table, 18 more, mostly rows that no longer agreed with each other (the water level between s27 and s28, the Pike kids on the lawn and then on the balcony, a lens behind Mum on a line where her mouth moves). All 31 are fixed in this table. I did not run a third pass. It cannot judge anything that moves.
 
 ## Not in this plan yet
 - The 10 fps sheet of our first 3.4 s beside Old Souls' first 3.4 s (stage 5 pacing box): made once s1-s4 are staged.
 - Six planned frames beside six Old Souls frames (stage 5 "compare before sending"): made from the gate stills once the look passes.
-- The effects table (every action and its sound): written with the first scene.
+- The sounds are on paper in [sounds.md](sounds.md); they are timed to the real action when each scene is staged.

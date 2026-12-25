@@ -48,3 +48,28 @@ final 0.5 h. Total about 4.1 h. Spent so far: script, about 0.25 h (a third of t
 - Not done: music pick, reference clips not re-opened, the 10 fps hook sheet and the six-frame comparison (need Studio),
   the two-on-one-chair test still.
 - Hours: both shot plans (Raffle and Class Photo) took about 0.45 h together against 0.5 h each.
+
+## Reviewer pass 3 on paper (2026-12-25, about 11:45): FAIL, 19 faults, NOT fixed yet
+Third fail in a row (18, 14, 19). By MASTER-PROMPT 2b (a check failing after two fixes) this went to zaiyh before any
+fourth rewrite. plan_count numbers are unchanged and pass; the faults are in the rows.
+1. s12, s14-s17: the red boy is on show in the hall photos before "the same boy" (sets.md says he reads at phone size). A hard sun glare on the back-row end of each glass, lifting at s18.
+2. s17 cannot be staged (he looks at frames behind him) and puts "the same boy" on a front-on shot of the narrator. Shoot from behind and to one side as his head turns frame to frame.
+3. s6, s7, s14, s20, s22 (check s13): lens would be in the wall or sees only a back. People stand side-on to the wall, lens along it; s6 she stands beside the card; s14 profile. One photo height: centre at his eye level (no tiptoe).
+4. s2 (s3, s4): one block hand cannot tap the front row and hide the back-row end. Same glare patch on that corner for s1-s8.
+5. s30, s31 (s4, s36): two R6 children do not fit a 3-stud seat. Set the child scale and size the seat from it; test still decides.
+6. s9, s30, s36 "feet swinging" impossible with no knees. Small up-and-down kicks of straight legs.
+7. s36 last frame will not read (wide, 25% push in 0.92 s; her desk may hide the seat; room empty or not, coat on the chair back not said). Start mid-aisle, end full figure on her and the seat.
+8. s34 to s35 he jumps from the chair to the door; one sentence covers three places. Keep s35 at the chair: he is up and stepping back out of the two-shot.
+9. Pacing 3-10 s: s3, s4, s5, s7, s8 run 0.71-1.16 s (rule 1.2-2.3 s); no long holds; 9 shots under 0.8 s. Merge s3+s4 (1.72 s), s5+s6 (2.12 s), s7+s8 (1.91 s): 33 shots, 0.90 a second; s16 becomes a full so inserts stay in range.
+10. s28, s29, s31: which way Junie faces is not fixed. Window at her side, written into sets.md; s29 she holds the drawing up, then lays it down.
+11. s19 payoff: no-face 1.03 s (also s14, 1.34 s), 14% pull with no roll, three whole photos make each jumper tiny. Profile, 25% pull with roll, frame only the back-row ends.
+12. s33 no face for 1.3 s. Tilt so her face sits at the top edge, as s11.
+13. s1, s4, s5: Miss Hale standing at the board vs "only one on his feet" vs getting up from her desk. Seat her in s1 and s4.
+14. s25 tick happens before the word "skipped" (0.39 s in). Pen rests until 0.35 s, then jumps and ticks.
+15. s26 lens (3.0) is below the seated heads it shoots over. Lens about 4.5, mid-room down the aisle.
+16. s10 "same size" cannot be seen (she sits, he bends). He stands upright by her chair back, heads level.
+17. s8 corridor not visible at yaw 70. Yaw 30-40.
+18. s21 "never any older" not in the picture. Oldest and newest photo edge to edge, same boy, same size.
+19. Reference clips not opened; s3, s17, s26 cite clip 047 (a pull) but push.
+Files that disagree with rows: head note 4 (pegs between door and photo) vs s8 and sets.md; "only one standing" vs s1; "window corner 27.4-end" vs s35 at the door; "s33 is the one shot over 1 s" vs s19, s14; sets.md (seen from outside at s29, it is s28); cast.md (Junie also in s4, s24, s26; mouth counting at s14 seen from behind); s12 "long row" vs five photos.
+Also done 2026-12-25: [sounds.md](sounds.md) (music proposal, sounds shot by shot, 2 missing sounds).

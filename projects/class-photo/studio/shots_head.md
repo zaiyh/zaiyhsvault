@@ -74,10 +74,10 @@ words have to be read as they are written.
 9. **Twenty-one children are on screen in the classroom wides.** That is the heaviest cast of the three videos; I will tell you the recording time before the first scene.
 10. **Nothing is built.** No set, cast or look has been checked in Studio. The first thing you get when Studio is free is one look still per set beside Old Souls.
 11. **The reference clip notes** are the ones written from the frames for the One More Second and Streetlight plans. I did not re-open the clips for this plan.
-12. **Music is not chosen yet.** I said I would name a soundboard track with this plan; I have not listened to the folder, so that waits for your pick or my shortlist with the first scene. The planned swap point is s22 ("I looked down."): music out until Junie sits down (s28), then one quiet track to the black.
+12. **Music is proposed, not chosen.** The same two songs you picked for Streetlight (the One More Second pair), swapping on "I looked down." at 21.30 s (s22). I have not heard them against this voice. Every sound, shot by shot, and the two sounds the library lacks (a coat zip, a chair scraping) are in [sounds.md](sounds.md).
 13. **The reviewer agent read this plan on paper twice and failed it both times.** First pass, 18 faults (the twist given away at 8 s by him walking to the bare peg, twelve photos nobody could read in a second, the last shot pulling away from the empty half-seat, a "no reflection" idea Roblox cannot show). Second pass, on the rewritten table, 14 more (the photo above the card showing the red jumper at 6 s, the door wall's order, a photo-day banner that contradicted the photo on the wall, the register doing too much in 0.66 s). All 32 are fixed in this table. I did not run a third pass. It cannot judge anything that moves.
 
 ## Not in this plan yet
 - The 10 fps sheet of our first 3.4 s beside Old Souls' first 3.4 s (stage 5 pacing box): made once s1-s4 are staged.
 - Six planned frames beside six Old Souls frames (stage 5 "compare before sending"): made from the gate stills once the look passes.
-- The effects table (every action and its sound): written with the first scene.
+- The sounds are on paper in [sounds.md](sounds.md); they are timed to the real action when each scene is staged.
