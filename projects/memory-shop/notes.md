@@ -144,4 +144,5 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   bell on a spring bracket. Not in Studio yet.
 - Waiver log: `scripts/hooks/zaiyh_says.py` recorded my 06:10 message to the Streetlight chat as "zaiyh waived all" for
   streetlight (it contains the word "approved"; the hook cannot tell a session message from his typing). Neither chat
-  relies on it. Told zaiyh; the hooks are his to change. Do not send another chat the words approved / it's ok / send it.
+  relied on it. Fixed the same day by the Streetlight chat on zaiyh's "Yes, fix it" (commit ba97d8e0): the hook now
+  ignores messages from other sessions and from the app.
