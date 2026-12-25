@@ -41,5 +41,6 @@ Purchases are free in a session and reset after it.
 - [x] Lucky Wheel spin taken out of the V-Bucks store (2026-12-23, zaiyh's yes).
 - [ ] 18+ and enrolled in the Fortnite Developer Program; in-island transactions turned on for the island.
 - [ ] Age-rating questionnaire: tick "Digital Purchases" (and paid random items).
-- [ ] Island page: title, description, thumbnail (our art), tags. Ready in publish/PUBLISH-PACK.md + publish/thumbnail_1920x1080.jpg.
+- [ ] Five pictures Epic needs since 2026-10-22 (me, after zaiyh picks a thumbnail in publish/v3): landscape and portrait, each with and without words, plus the name logo.
+- [ ] Island page: title, description, tags. Ready in publish/PUBLISH-PACK.md.
 - [ ] Publish a private version first, test purchases there with 2 accounts, then go public.

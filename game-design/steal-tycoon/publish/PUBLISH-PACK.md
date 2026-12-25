@@ -45,7 +45,9 @@ the 38 count change before launch, edit this.
 > shown before every random item.
 
 ## Thumbnail
-- NEW, waiting for zaiyh's pick: `thumbnail_v2_1920x1080.jpg` (811 KB): same line-up, sharp monsters, Spiralord's face visible.
+- 2026-12-24: three new ones with Spiral Lord as the star, waiting for zaiyh's pick: `v3/option_A.jpg`, `v3/option_B.jpg`, `v3/option_C.jpg`. Why: THUMBNAIL-RESEARCH.md.
+- Epic now needs FIVE pictures (since October 22, 2026): landscape and portrait (1440x1920), each with and without words, and the name logo (1440x608 PNG).
+- Old, replaced by v3: `thumbnail_v2_1920x1080.jpg` (811 KB): same line-up, sharp monsters, Spiralord's face visible.
 - `thumbnail_1920x1080.jpg` (692 KB; rule: at least 1920x1080, 16:9, under 5 MB).
 - Hero line-up on the hub belt (zaiyh 2026-12-21: best monsters, Spiralord in it, every monster in its aura):
   Spiralord (centre, Secret violet), Pyrowyrm (Extraordinary gold), Plasmaray and Gloop (Mythic pink),
