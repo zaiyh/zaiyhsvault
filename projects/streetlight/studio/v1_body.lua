@@ -43,6 +43,13 @@ local function lampF(T)
   if T < 0.2 then f = 0.3 + 0.7 * (T / 0.2) end                                         -- frame 0: already stuttering
   local function dip(t0, len, low) if T >= t0 and T < t0 + len then local k = (T - t0) / len; f = math.min(f, lerp(low, 1, math.abs(k * 2 - 1) ^ 2)) end end
   dip(0.55, 0.14, 0.45); dip(1.6, 0.12, 0.5); dip(CUTS[2] + 0.5, 0.2, 0.35); dip(CUTS[2] + 1.3, 0.42, 0.2)   -- s2: dips on 'house', longer on 'dies'
+  -- the buzz (plan row s2: 'the lamp buzzes and dims on the word'): a small fast flutter from the first third of a second,
+  -- growing through s2 into the shaking of s3, so the light on the two of them is never still. Without it the pair
+  -- stood in a steady pool between two dips and s2 measured 3.0 of motion against Old Souls' 5.5 (video_check 66%)
+  if T >= 0.3 and T < CUTS[3] then
+    local a = T < CUTS[2] and 0.08 or lerp(0.12, 0.22, (T - CUTS[2]) / (CUTS[3] - CUTS[2]))
+    f = f * (1 - a * clamp(0.5 + math.noise(T * 23, 7.7)))
+  end
   if T >= CUTS[3] then f = f * (0.66 + 0.68 * math.noise(T * 19, 4.2)) end                 -- s3: shaking fast
   return math.clamp(f, 0.08, 1.2)
 end
@@ -55,7 +62,9 @@ local function lamp(T)
     key.CFrame = CFrame.lookAt(Wp(LX, LZ, LY - 0.9), Wp(-12.4, 152.4, 10.4)); key.Parent = P
   end
   local wide = T >= CUTS[4] and 1.6 or 1                                                 -- s4, seen from across the road: the pool has to read on the house front
-  key.SpotLight.Brightness = 5 * wide * f; key.SpotLight.Enabled = f > 0.02; used[key] = true
+  -- 8 on the house front in s4 (as before). 3.2 on the two of them in s1-s3: at 5, with the street lamps already taken
+  -- down to 0.72, Mum's face (she stands nearer the lamp head) graded to near-white in s2 and s3 (luma 0.9, 2026-12-25)
+  key.SpotLight.Brightness = (T >= CUTS[4] and 8 or 3.2) * f; key.SpotLight.Enabled = f > 0.02; used[key] = true
   for _, d in LAMP:GetDescendants() do
     if d:IsA("Light") then
       local b = d:GetAttribute("B0"); if not b then b = d.Brightness; d:SetAttribute("B0", b) end
@@ -107,7 +116,7 @@ end
 
 ---------------------------------------------------------------- the boy and Mum
 local B0, B1 = V(-11.6, 0, 152.5), V(-12.1, 0, 152.5)      -- he is pulled half a step back
-local M0, M_DOOR, M_IN = V(-12.96, 0, 153.76), V(-14.3, 0, 153.9), V(-15.9, 0, 153.85)
+local M0, M_DOOR, M_IN = V(-12.96, 0, 153.76), V(-14.3, 0, 153.9), V(-15.9, 0, 154.1)
 local Y_STEP, Y_SILL = 8.45, 9.4                      -- the door step and the threshold (the house stands on a stone base)
 local GM0
 local T_PULL = CUTS[2] + 1.6                        -- s2: she pulls him half a step back
@@ -117,13 +126,15 @@ local T_TURN = CUTS[5] + 0.95                       -- and looks back up at the 
 local function boy(T)
   local p = B0:Lerp(B1, ease((T - T_PULL) / 0.3))
   local aL = ang(p.X, p.Z, LX, LZ); local aM = ang(p.X, p.Z, M_IN.X, M_IN.Z)
-  local turn = ease((T - (CUTS[6] + 0.22)) / 0.3)                                              -- s6: he turns from the dead lamp to her
-  local b = stand("Boy", p.X, p.Z, alerp(aL, aM, 0.8 * turn))
+  -- s6: he turns from the dead lamp to her. His HEAD leads over 19 frames and his shoulders follow a little (the
+  -- first take turned his whole body 105 degrees in 9 frames: six whole-frame jumps in video_check)
+  local turn = ease((T - (CUTS[6] + 0.04)) / 0.62); local turnB = ease((T - (CUTS[6] + 0.14)) / 0.62)
+  local b = stand("Boy", p.X, p.Z, alerp(aL, aM, 0.3 * turnB))
   clip(b, "breathing_idle", T)
   local up = 16 + 8 * ease((T - 1.6) / 0.3) + 6 * ease((T - (CUTS[3] + 0.3)) / 0.12)        -- eyes up at the lamp, further on 'ours'
   local flinch = ease((T - T_FLASH) / 0.08) * (1 - ease((T - T_FLASH - 0.5) / 0.4))
   local sleeve = ease((T - (CUTS[3] + 0.6)) / 0.16) * (1 - ease((T - T_GO) / 0.3))             -- his hand finds her sleeve
-  pose(b, { HU = up * (1 - turn) + 2 * turn - 6 * flinch, HT = 14 * turn, BF = 4 * flinch,
+  pose(b, { HU = up * (1 - turn) + 2 * turn - 6 * flinch, HT = -70 * turn, BF = 4 * flinch,
     RA = { 6 - 41 * sleeve + 16 * flinch, 4 + 2 * sleeve }, LA = { 6 + 14 * flinch, 4 } })
   local emo = "worry"
   if T >= CUTS[2] + 1.3 then emo = "dread" end
@@ -148,7 +159,11 @@ local function mum(T)
   local push = ease((T - (CUTS[5] - 0.15)) / 0.2) * (1 - ease((T - T_STEP) / 0.25))             -- s5: she pushes the door open
   local grip = ease((T - (CUTS[7] + 0.9)) / 0.22)                                                -- s7: her hand closes on the door frame
   local up = (14 + 8 * ease((T - (CUTS[3] + 0.3)) / 0.12)) * (1 - ease((T - T_GO) / 0.3)) + 20 * ease((T - T_TURN - 0.2) / 0.3)
-  pose(m, { HU = up, RA = { 8 + 54 * hand, 4 - 39 * hand }, LA = { 6 + 78 * push - 40 * grip, 4 - 42 * grip }, BF = 3 * hand + 5 * push, RL = (not walking) and 46 * lift or nil, LL = (not walking) and -8 * lift or nil }, walking)
+  -- s7, plan row: 'her eyes stay on the lamp; she swallows': the chin dips and comes back at 0.25 s, and her chest lifts on a held breath
+  local swallow = ease((T - (CUTS[7] + 0.2)) / 0.1) * (1 - ease((T - (CUTS[7] + 0.33)) / 0.17))
+  local breath = ease((T - (CUTS[7] + 0.45)) / 0.5)
+  up = up - 5 * swallow
+  pose(m, { HU = up, RA = { 8 + 54 * hand, 4 - 39 * hand }, LA = { 6 + 78 * push - 40 * grip, 4 - 42 * grip }, BF = 3 * hand + 5 * push - 2.5 * breath, RL = (not walking) and 46 * lift or nil, LL = (not walking) and -8 * lift or nil }, walking)
   local emo = "worried2"
   if T >= CUTS[7] + 0.8 then emo = "sad2" end
   face(m, "Mom", emo)
@@ -159,14 +174,14 @@ end
 local function street(T)
   local list = {}
   local c = actor("Carter")                                           -- walks home up the road and touches his cap to a lamp
-  local z = 147 + 3.6 * T
+  local z = 144 + 3.6 * T                                             -- he passes their lamp (z 147.2) as he touches his cap; 3 studs nearer the lens than the first take, still a wide (0.26 of the frame's height at the shot's middle)
   put(c, 52000 + 3, 15, z, 52000 + 3, z + 30)
   gait(c, "walk", T)
   local cap = ease((T - 0.9) / 0.14) * (1 - ease((T - 1.45) / 0.2))
   if cap > 0 then pose(c, { RA = { 20 + 120 * cap, 10 * cap }, HT = 30 * cap }, true) end
   list[#list + 1] = c
   for i, n in { "LaneKid1", "LaneKid2" } do                              -- two kids run down the road through the nearest pool
-    local k = actor(n); local kz = 166 + i * 2.4 - 7.0 * T; local kx = -1.2 + i * 1.8
+    local k = actor(n); local kz = 157 + i * 2.4 - 7.0 * T; local kx = -1.2 + i * 1.8   -- plan row s1: 'the two kids run through the nearest pool'. 9 studs nearer than the first take (which ended 33 studs off, the shot's last third its stillest); they end 18 studs from the lens, a quarter of the frame's height
     put(k, 52000 - kx, 15, kz, 52000 - kx, kz - 30); gait(k, "run", T, { ph = i * 0.37 }); list[#list + 1] = k
   end
   return list
@@ -195,7 +210,7 @@ shot(1, "s1 the street", function(t, u, d, T)
   scene(T)
   local p0 = Wp(4.5, 121, G + 2.6); local l0 = Wp(-6.4, 165, G + 9.4); local l1 = Wp(-6.9, 165, G + 9.0)
   fireflies(T, p0, Wp(-3, 140, G + 5), 46)
-  return shotCam(p0, p0 + (l1 - p0) * 0.14 * 0.4, l0, l1, u, T, 0.3), 46
+  return shotCam(p0, p0 + (l1 - p0) * 0.14, l0, l1, u, T, 0.3), 46
 end)
 -- s2 "over the house of whoever dies next." FULL, recipe 2 (chest 3.4, fov 38, push 12%): from inside their garden,
 -- south-south-east of them by the foot of their lamp: the two of them on their path, the door of number 7 behind
@@ -218,9 +233,10 @@ end)
 -- head flashes and goes black, their path drops into the dark
 shot(4, "s4 pop", function(t, u, d, T)
   scene(T)
-  local p0 = Wp(6.4, 153.6, G + 3.0); local l0 = Wp(-11, 150.3, 15.0); local l1 = Wp(-11, 150.3, 15.3)
-  fireflies(T, p0, Wp(-5, 151.5, 13), 56)
-  return shotCam(p0, p0 - (l1 - p0) * 0.03, l0, l1, u, T, 0.3, 2), 56
+  local p1 = Wp(6.4, 153.6, G + 3.0); local l0 = Wp(-11, 150.6, 15.0); local l1 = Wp(-11, 150.6, 15.3)
+  local p0 = p1 + (l0 - p1) * 0.14                       -- the pull ends at the far kerb
+  fireflies(T, p1, Wp(-5, 151.5, 13), 56)
+  return shotCam(p0, p1, l0, l1, u, T, 0.3, 2), 56
 end)
 -- s5 "Only two people live there." FULL, recipe 2 (chest 3.4, push 12%): through the gate: she opens the door and warm
 -- light cuts down the path across him; she steps in, he stays
@@ -230,14 +246,15 @@ shot(5, "s5 two people", function(t, u, d, T)
   fireflies(T, p0, Wp(-12.4, 153.3, 12), 38, nil, 3.2)   -- over the path, none inside the hall
   return shotCam(p0, p0 + (l1 - p0) * 0.12, l0, l1, u, T, 0.3), 38
 end)
--- s6 "Me and my mum." WAIST over Mum's shoulder from inside the hall, recipe 4 (a longer lens, fov 26: the hall is
--- 6 studs from him; push 12%): he turns from the dead lamp to her
+-- s6 "Me and my mum." WAIST over Mum's shoulder from inside the hall, recipe 4 (a longer lens, fov 28, from 8 studs
+-- back in the hall; push 12%): he turns from the dead lamp to her. At fov 26 from 7 studs his turning head filled the
+-- frame and two frames of the turn read as whole-frame jumps (video_check 25.2 against a limit of 25)
 shot(6, "s6 me and my mum", function(t, u, d, T)
   local b = scene(T); solve(b)
   local h = b.Head.Position
-  local p0 = Wp(-19.2, 151.95, 11.7)
-  fireflies(T, p0, Wp(-12.1, 152.5, 12.0), 26)
-  return shotCam(p0, p0 + (h - p0) * 0.12, h + V(0, -0.5, 0), h + V(0, -0.4, 0), u, T, 0.25), 26
+  local p0 = Wp(-19.9, 151.95, 11.7)
+  fireflies(T, p0, Wp(-12.1, 152.5, 12.0), 28)
+  return shotCam(p0, p0 + (h - p0) * 0.12, h + V(0, -0.5, 0), h + V(0, -0.4, 0), u, T, 0.25), 28
 end)
 -- s7 "It doesn't say which one." CLOSE on Mum, recipe 6 (dist 5, push 12%): she does not look back at him
 shot(7, "s7 which one", function(t, u, d, T)
@@ -300,6 +317,7 @@ function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); ca
 function M.finish()
   cam.CameraType = Enum.CameraType.Fixed
   lamp(0.5); door(0); Move.rest(); firefliesOff()
+  for _, d in LAMP:GetDescendants() do if d:IsA("Light") then d.Brightness = d:GetAttribute("B0") or d.Brightness; d.Enabled = true end end   -- back to the built strength: lamp() leaves it 1.5x, and the look stills recorded after a scene then measured a brighter street
   for _, q in P:GetChildren() do if q.Name == "Key7" or q.Name == "Spill" then q:Destroy() end end
 end
 return M

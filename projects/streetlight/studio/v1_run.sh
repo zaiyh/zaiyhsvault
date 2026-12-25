@@ -16,7 +16,8 @@ $py scripts/roblox/shot_mix.py projects/streetlight/shots.md out/streetlight/v1_
 grep -q "RESULT PASS" out/logs/sl_v1_mix.log || { echo "STOPPED: a shot is closer than its paper size (shot_mix), nothing recorded."; exit 1; }
 $py scripts/roblox/run_luau.py projects/streetlight/studio/v1_cuts.luau 300 projects/streetlight | grep -E "^s[0-9]+ [0-9]+$" > out/streetlight/v1_cuts.txt; tr '\n' ' ' < out/streetlight/v1_cuts.txt; echo
 if [ "$mode" = raw ]; then export REC_POLISH=0; else export REC_SOFT=1 REC_GRAIN=0.003 REC_SETGRADE=projects/streetlight/studio/setgrade.json; fi
-rm -f "$d"/*.jpg
+# REDO="0-119 252-290" re-records only those frames (the recorder skips frames on disk); without it every frame is recorded again
+if [ -n "$REDO" ]; then for r in $REDO; do for i in $(seq ${r%-*} ${r#*-}); do rm -f "$d"/$(printf %04d $i).jpg; done; done; else rm -f "$d"/*.jpg; fi
 $py scripts/roblox/studio_rec.py $shots "$d" > out/logs/sl_$name.log 2>&1; tail -1 out/logs/sl_$name.log
 echo "frames: $(ls "$d"/*.jpg | wc -l)"
 $py scripts/roblox/video_check.py "$d" --cuts out/streetlight/v1_cuts.txt > out/logs/sl_${name}_video.log 2>&1; tail -12 out/logs/sl_${name}_video.log

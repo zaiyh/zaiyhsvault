@@ -32,11 +32,20 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 ## The gate
 1. Record 6 stills per set WITH the cast in them.
 2. `scripts/roblox/tune_check.py`: 14 targets (blacks, warmth, brightness, contrast, colour, little lights, grain,
-   edges, flat area, sharpness, detail). Find recorder settings with `tune_search.py` on raw frames (REC_POLISH=0).
+   edges, flat area, sharpness, detail). Find recorder settings with `tune_search.py` on raw frames (REC_POLISH=0),
+   or with `tune_fast.py --start "<setgrade values>"`: the same search on several cores (about 8 s a try), which also
+   scores look_check's brightness and black share so a grade cannot pass one check and fail the other. Move a number
+   in the grade first; change the set or mood for a number only when a viewer would see the reason (lessons 2026-12-24).
 3. `look_check.py` on the same stills. Every measure PASS.
 4. Picture fault? Record ONE raw frame (REC_POLISH=0) first, to see whether Studio or the grade causes it.
 5. Show the sets: if a number and the eye disagree, show zaiyh before/after against the approved look. Don't tune a
-   number until it passes and the picture gets worse (Star Gap).
+   number until it passes and the picture gets worse (Star Gap). Contrast and deep blacks trade against each other:
+   after three tries that only swap one miss for the other, stop and show him (lessons 2026-12-25).
+6. Look stills set every light themselves. A scene's code can leave a lamp boosted or dead (Streetlight: Lamp_7 left
+   at 1.5x read contrast 0.266 instead of 0.262), so the stills' stage function puts animated lights back to their
+   built values first, and every scene's finish() does the same.
+7. Look at every extra front AND back at shot distance in the set's own light (Streetlight: a cream shirt read as a
+   bare back under warm lamps).
 
 ## Checklist
 - [ ] Every set dressed, signed, lit, walls + ceiling

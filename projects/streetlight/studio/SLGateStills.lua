@@ -118,28 +118,44 @@ local function mface(r, emo) local a = r:FindFirstChild(FACEACC.Mom); local id =
 -- no bulbs in frame). A drift of fireflies BEHIND whoever the lens looks at (never between the lens and a face), fixed
 -- in the world for the length of a shot: p, l = where the shot's lens starts and what it looks at (constants of the
 -- shot, so the lens moves past them properly). Each one slides sideways with T and wraps outside the frame.
-local FLIES
-local function fireflies(T, p, l, vfov, floorY, span)   -- span = how deep the drift is behind l (9 studs; less when a wall is close behind)
+local FLIES, FLYH
+local FIREFLIES = false   -- OFF (2026-12-24 night): at the size that keeps them off faces they are 3-5 px specks that read as dust, and zaiyh never asked for them; true brings them back in every shot that calls fireflies()
+-- Fireflies over the gardens and the road: small warm lights behind the subject, drifting sideways (2026-12-24: the
+-- street's close shots had no small lights at all; Old Souls' frames carry stars, sparks and lit details).
+-- They keep to a band from knee height to just over head height, sit BEHIND the look target l, and one that would be
+-- inside or behind a wall is pulled along its own sight line to just in front of the wall (same place and size on screen).
+local function fireflies(T, p, l, vfov, floorY, span)   -- span = how deep the drift is behind l
+  if not FIREFLIES then local f = workspace:FindFirstChild("SLFireflies"); if f then f:Destroy() end; return end
   if not FLIES then
     local f = workspace:FindFirstChild("SLFireflies"); if f then f:Destroy() end
-    f = Instance.new("Folder"); f.Name = "SLFireflies"; f.Parent = workspace; FLIES = {}
-    for i = 1, 100 do
+    f = Instance.new("Folder"); f.Name = "SLFireflies"; f.Parent = workspace; FLIES = {}; FLYH = {}
+    local rnd = Random.new(4107)   -- NOT hash("ff" .. i): that hash moves by a millionth between neighbouring names, and all of them sat in one clump
+    for i = 1, 40 do
+      FLYH[i] = { rnd:NextNumber(), rnd:NextNumber(), rnd:NextNumber(), rnd:NextNumber() }
       local q = Instance.new("Part"); q.Name = "Firefly"; q.Shape = Enum.PartType.Ball; q.Material = Enum.Material.Neon
-      q.Color = Color3.fromRGB(255, 252, 222); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false; q.CastShadow = false
+      q.Color = Color3.fromRGB(255, 230, 120); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false; q.CastShadow = false
       q.Parent = f; FLIES[i] = q
     end
   end
   local fw = Vector3.new(l.X - p.X, 0, l.Z - p.Z); local D = fw.Magnitude; fw = fw.Unit
   local rt = Vector3.new(-fw.Z, 0, fw.X)
   span = span or 9
-  local half = 1.3 * (D + span + 0.6) * math.tan(rad(vfov or 44) / 2) * 9 / 16      -- a third wider than the frame at their far side
+  local th = 1.25 * math.tan(rad(vfov or 44) / 2) * 9 / 16      -- a quarter wider than the frame at each one's own distance
+  local y0 = (floorY or 9.2) + 0.5
   for i, q in FLIES do
-    local h1, h2, h3, h4 = hash("ffa" .. i), hash("ffb" .. i), hash("ffc" .. i), hash("ffd" .. i)
+    local h1, h2, h3, h4 = FLYH[i][1], FLYH[i][2], FLYH[i][3], FLYH[i][4]
     local dep = D + 0.6 + span * h2 + 0.4 * math.sin(T * 0.5 + i)
-    local lat = ((h1 + ((i % 2 == 0) and 1 or -1) * T * (0.012 + 0.014 * h4)) % 1 - 0.5) * 2 * half
-    local y = math.max((floorY or 9.0) + 0.3, l.Y - 2.5 + 8 * h3 + 0.3 * math.sin(T * 0.9 + i * 1.7))
-    local sz = dep * (0.0034 + 0.0018 * h4)                                 -- the same few pixels at any distance
-    q.Size = Vector3.new(sz, sz, sz); q.Position = Vector3.new(p.X, y, p.Z) + fw * dep + rt * lat
+    local lat = ((h1 + ((i % 2 == 0) and 1 or -1) * T * (0.012 + 0.014 * h4)) % 1 - 0.5) * 2 * th * dep
+    local pos = Vector3.new(p.X, y0 + 4.8 * h3 + 0.3 * math.sin(T * 0.9 + i * 1.7), p.Z) + fw * dep + rt * lat
+    local d = pos - p; local hit = workspace:Raycast(p, d)
+    if hit then
+      local k = ((hit.Position - p).Magnitude - 0.35) / d.Magnitude
+      if k * dep >= D + 0.5 then pos = p + d * k; dep = dep * k else pos = nil end   -- hidden behind the subject: park it
+    end
+    if pos then
+      local sz = dep * (0.0034 + 0.0018 * h4)                                 -- the same few pixels at any distance
+      q.Size = Vector3.new(sz, sz, sz); q.Position = pos
+    else q.Position = Vector3.new(0, -940, 0) end
   end
 end
 local function firefliesOff() if FLIES then for _, q in FLIES do q.Position = Vector3.new(0, -940, 0) end end end
@@ -151,11 +167,19 @@ local function at(who, x, z, tx, tz, y0, cl, t, key) local r = actor(who, key); 
 local function seat(who, x, z, tx, tz, y0, t) local r = actor(who); local sy = ground(52000 - x, z, y0); sit(r, 52000 - x, sy, z, 52000 - tx, tz, t); return r end
 
 SETS.lane = { mood = "wick", stage = function()
+  -- the look stills measure the street AS BUILT: the first scene's lamp() scales Lamp_7's lights (it left them 1.5x
+  -- brighter when it finished, and the same grade then read contrast 0.266 instead of 0.262), so put them back first
+  local wk = workspace:FindFirstChild("Wickham"); local l7 = wk and wk.Lamps:FindFirstChild("Lamp_7")
+  if l7 then for _, d in l7:GetDescendants() do
+    if d:IsA("Light") then local b0 = d:GetAttribute("B0"); if b0 then d.Brightness = b0 end; d.Enabled = true
+    elseif d:IsA("BasePart") and d:GetAttribute("C0") then d.Color = d:GetAttribute("C0"); d.Material = Enum.Material[d:GetAttribute("M0") or "Neon"] end
+  end end
+  for _, n in { "Key7", "Spill" } do local q = workspace:FindFirstChild(n, true); if q then q:Destroy() end end
   local b = at("Boy", -4.5, 145.1, -10, 147.2, 16, "breathing_idle", 0.2); head(b, 24, 0); bface(b, "worry")   -- at the road's edge under his own lamp (Lamp_7 at -10, 147.2), looking up at it
   at("Carter", 2.5, 118, 2.5, 220, 16, "walk_in_place", 0.3); at("Widow", -6.6, 99, 0, 99, 14, "breathing_idle", 0.6)
   at("Baker2", 6.4, 131, 0, 140, 16, "talking_general", 0.4); at("LaneKid1", 3.6, 163, 3.6, 100, 16, "run_in_place", 0.2); at("LaneKid2", 5.4, 166, 5.4, 100, 16, "run_in_place", 0.7)
 end, cams = {
-  { V = { 2, 12.5, 136 }, L = { -8, 14, 148 } },                -- the street with the boy under his lamp
+  { V = { -1.5, 11.6, 137.2 }, L = { -4.9, 12.9, 150 } },       -- the boy at the road's edge, the west row and its lamps running north behind him
   { V = { -9.3, 12.3, 148.0 }, L = { -4.5, 12.7, 145.1 } },      -- the boy, lens under his eye line
   { V = { -0.4, 10.4, 142.6 }, L = { -10, 20, 147.2 } },         -- up at his lamp past him
   { V = { 0, 10.5, 96 }, L = { 0, 15, 230 } },                  -- up Lamp Street to the works

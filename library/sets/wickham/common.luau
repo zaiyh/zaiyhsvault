@@ -59,7 +59,7 @@ local function lamp(n, x, z, dead)
   local pl = light(glow, C(255, 190, 112), 1.3, 30, true); pl.Name = "Light"
   local pool = P(m, "Pool", V(0.3, 0.3, 0.3), b * CF(0, 11.8, 0), iron); pool.Transparency = 1; pool.CastShadow = false; pool.CanQuery = false
   local sp = Instance.new("SpotLight"); sp.Name = "Light"; sp.Face = Enum.NormalId.Bottom; sp.Angle = 124; sp.Range = 32
-  sp.Brightness = 2.6; sp.Color = C(255, 184, 104); sp.Shadows = true; sp.Parent = pool
+  sp.Brightness = 2.45; sp.Color = C(255, 184, 104); sp.Shadows = true; sp.Parent = pool   -- 2026-12-24: the place had these at 1.8 / 3.4 (an older build); at that strength the lit walls and cobbles sat as bright as the lamp glass and no grade passed contrast (0.28 against Old Souls' 0.21-0.26). 1.3 / 2.45 is what Studio holds now (out/streetlight/q23.luau scaled all 50 lights by 0.72)
   local mo = emitter(m, "Moths", b * CF(0, 13.2, 0), V(1.6, 1.6, 1.6))
   local e = Instance.new("ParticleEmitter"); e.Name = "Moth"; e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
   e.Rate = 5; e.Lifetime = NumberRange.new(1.4, 2.6); e.Speed = NumberRange.new(0.8, 2.2); e.SpreadAngle = Vector2.new(180, 180)

@@ -5,6 +5,47 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight: three traps on the first scene's look and motion numbers (found by me, not a rejection)
+- A darker set lowers the motion number. video_check reads the RAW frames; I moved the street's darkening out of the
+  grade into Studio (exposure 0.6 -> 0.0, lamp light x0.72) and the same animation fell from 74% to 66% of Old Souls
+  (FAIL). Settle a set's mood BEFORE recording its scenes; after any mood change, run video_check again.
+- The cure for a low motion number is something that happens in the story, never the camera: here the dying lamp's
+  buzz (in the plan row, but I had staged two dips with a steady light between them, so the pair stood in a still
+  pool for 1.2 s).
+- A scene's code can leave a light changed. The first scene's lamp() left Lamp_7 at 1.5x when it finished, so look
+  stills recorded after a scene measured a different street than the stills the grade was tuned on (contrast 0.266
+  against 0.262, deep blacks 5.1 against 5.6). Look stills reset every light a scene animates; a scene's finish()
+  puts every light back to its built value.
+- Contrast and deep blacks trade against each other. With the street's blue night haze no grade, mood dial or lamp
+  strength gave contrast <= 0.26 AND deep blacks >= 5.5% (12 directed tries, a 45-try search, Studio contrast 0.08
+  and 0.02): one always missed by under 1% or by a point. After three tries that swap one miss for the other, stop
+  and show zaiyh the look beside the approved one (stage 3 rule 5); do not keep turning dials.
+- An extra's clothes can read as skin: Carter's cream shirt was a bare back under warm lamps in the first shot. Look
+  at every extra's back and front at shot distance in the set's own light, not only on the flat-light cast sheet.
+
+## 2026-12-24 Streetlight: "25 to 30 hours is pretty high. Very high."
+- zaiyh, at 9 h 20 min on a 4 h budget, after I told him the rest of the video would take 25-30 more hours: "Hold on
+  now. 25 to 30 hours is pretty high. Very high. My videos never took this long before on my other computer. And it
+  shouldn't be that much of a difference."
+- What I did: (1) recorded every scene twice, a raw pass for video_check and a graded pass for look_check, the graded
+  one at 6.5 s a frame (REC_SOFT); (2) staged the first scene shot by shot and re-recorded whole passes for small fixes:
+  seven shots took three hours; (3) chased the last look numbers by changing the SET (sky haze, star size, fireflies
+  that sat in one clump for an hour because of a hash bug) instead of the grade; (4) multiplied that pace by the 58
+  shots left and reported it as the estimate, instead of fixing the pace. The PC explains little: it records raw at
+  2.1-2.8 s a frame against the ~1 s in stage 8, and recording is one to two hours of a video.
+- Rules:
+  - Record a scene ONCE, raw (REC_POLISH=0). Grade the raw frames afterwards with `scripts/roblox/grade_frames.py`
+    (the recorder's own polish() on several cores, about 1 s a frame). video_check reads the raw frames, look_check
+    the graded ones.
+  - After a fix, re-record only the changed shot's frames (`--from/--to`; delete those frames first, the recorder
+    skips frames already on disk).
+  - Stage a scene as a batch: write all its shots, look at ONE sheet (3 frames a shot), fix, then record.
+  - Look numbers are tuned in the grade first: `scripts/roblox/tune_fast.py` scores tune_check AND look_check on
+    several cores. A set or mood change made to move a number needs a reason a viewer would see.
+  - When a stage passes 1.5x its line in the hour plan, say in that message what is slow and what changes, before he
+    asks. A slow pace multiplied out is not an estimate: fix the pace, then estimate.
+- Check: one recording per scene in out/logs; shots per hour after each scene written under "Time spent" in notes.md.
+
 ## 2026-12-24 Streetlight: Wickham v4 "houses need to be lined up like a regular neighborhood"
 - zaiyh, stopping me before the denser Wickham views were sent: "This world doesn't look correct at all. It's like the
   houses need to be lined up like a regular neighborhood, and there's a random post in the middle of the road. Please,

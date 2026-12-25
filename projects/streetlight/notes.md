@@ -142,8 +142,11 @@ beside-Old-Souls clip into `renders/streetlight/`.
 - His bike moved from beside the door to the garden's north wall (it stood where anyone using the door walks).
 - No door lantern at no. 7 (`life.luau`): the streetlight is the only light on their step, so the step can go dark.
 - String lamps across Lamp Street (211 bulbs), a dome of small stars, more haze in the night sky.
-- Fireflies: 100 small lights drifting BEHIND whoever a shot looks at (`fireflies()` in the shared head), because
-  tune_check counted 0-11 small lights in the close street stills against Old Souls' 40-70.
+- Fireflies: OFF since 23:00 (`FIREFLIES = false` in the shared head; the calls stay in the shots). They were made
+  because tune_check counted 0-11 small lights in the close street stills against Old Souls' 40-70. For an hour all 100
+  sat in one clump (my `hash("ff" .. i)` barely changes between neighbouring names); spread out and kept off faces they
+  are 3-5 px specks that read as dust, and zaiyh never asked for them. The small-lights number is met another way: the
+  street gate's first still now looks along the west row (lamps, lit windows, string lamps) instead of at a brick wall.
 
 **Where the plan and the staging differ (say so when sending):**
 - s1: the pair is not seen under their lamp (their garden wall hides them from the road's middle).
@@ -152,7 +155,72 @@ beside-Old-Souls clip into `renders/streetlight/`.
   by side, and from above both upturned faces are clear.
 - s4: no Carter turning (he walked through the lens); the lamp dies over four frames, not one (a one-frame cut to
   black is a whole-frame jump for video_check).
-- s6: fov 26 from inside the hall (6 studs from him).
+- s6: fov 28 from 8 studs back inside the hall. His head leads the turn over 19 frames and his body follows by 30%
+  (a whole-body turn in 9 frames was six whole-frame jumps for video_check); Mum stands a little north in the doorway
+  so her sleeve stays off his face.
+
+## 2026-12-24 23:00 zaiyh on the time: "25 to 30 hours is pretty high. Very high."
+His words, after my estimate of 25-30 more hours: "Hold on now. 25 to 30 hours is pretty high. Very high. My videos never
+took this long before on my other computer. And it shouldn't be that much of a difference." Lesson and rules are at the
+top of `lab/lessons.md`, in stages 3 and 6 and in MASTER-PROMPT 5b. What changed here:
+- One recording per scene, raw; `scripts/roblox/grade_frames.py <raw> <out> --set wick` grades the raw frames afterwards
+  with the recorder's own look pass on several cores (env as for a graded recording: REC_SOFT=1, REC_SETGRADE=...).
+- `scripts/roblox/tune_fast.py <raw stills> --start "GAIN=.. ..."` searches a grade on several cores and scores
+  tune_check's 14 targets and look_check's brightness and black share together. Never run it WHILE a recording runs
+  unless there are cores to spare.
+- Scenes are staged as a batch and checked on one sheet (`out/streetlight/sheets.py <frames> <tag>` makes the 1-fps
+  sheet and the first / middle / last sheet).
+- Estimate given to him at 22:46: 10 to 14 more hours of work for the whole video; pace to be reported after the next
+  scene (ten shots over an hour = tell him at once).
+
+## 2026-12-25 00:50 first scene SENT for `v1_yes` (no answer yet)
+Sent: `renders/streetlight/Streetlight V1 - first scene.mp4` (9.7 s), `Streetlight V1 beside Old Souls.mp4`, and
+`out/streetlight/send/Streetlight street look - approved vs now.jpg` (stage 3 rule 5: Wickham 9 over the look stills now).
+Checks at the send: overlap 0, tech PASS, shot_mix PASS (part), video_check PASS on the raw frames (motion 4.16 = 75%,
+frozen 0, pops 0), look_check PASS on the graded frames (sharpness 0.90x, detail 1.25x, brightness 1.02x, black 17.1 vs
+18.0). look_deep on the clip: 18 of 41 measures off against his whole video (warmer 0.150 vs 0.078, acting motion 0.96
+vs 1.78 px a frame, zoom 5.4 vs 3.8 %/s, fewer small lights 26 vs 51).
+
+**The street's look (mood `wick` + grade), final for now:** Exposure 0.0, Contrast 0.08; every street lamp's light at
+0.72 of the first build (PointLight 1.3, SpotLight 2.45, also in `library/sets/wickham/common.luau`); grade in
+`studio/setgrade.json` (GAIN 0.92 COOL 0.022 LIFT 0.69 BP 0.0122 GAMMA 0.46 GBP 0.0269 GMID 0.9341 GWARM 0.084
+GSAT -0.17 GSOFT 0.7218 SHARP 0.1603 GRAIN 0.0015). Official stills: tune_check **13 of 14** (contrast 0.263 against a
+limit of 0.26), look_check PASS (black +2.9 pts, brightness 1.09x). Contrast and deep blacks trade against each other
+here (12 directed tries, one 45-try search, Studio contrast 0.08 and 0.02, lamp light 1.0 / 0.78 / 0.72): one of the two
+always misses by a hair. I stopped tuning and showed him the look beside the approved one; the gate stays open until
+he says the look is right or the number passes.
+- The look stills now reset Lamp_7 themselves (the scene left it at 1.5x and the same grade then read 0.266), and the
+  scene's `finish()` puts it back to its built strength.
+- `scripts/roblox/tune_fast.py --look <raw scene frames>` adds look_check's four numbers on the clip's own frames to
+  the score: a grade that passes on the six stills can fail on the clip (closer, darker shots).
+
+**Motion.** Dimming the street took the raw motion number from 74% to 66% (FAIL) with the same animation. What brought
+it to 75%: the kids run 9 studs nearer in s1 as the plan row says ('through the nearest pool'), Carter starts 3 studs
+nearer and passes their lamp as he touches his cap, Mum swallows and holds a breath in s7 (plan row). The lamp's buzz
+in s1-s2 (plan row) is in, but adds little: the pair is lit mostly by the moon and the sky, so even a dip of their
+lamp to 0.35 darkens the frame by only 15%. `REDO="0-63 252-290" sh studio/v1_run.sh v1raw raw` re-records only those
+frames; `grade_frames.py ... --only 64-290` regrades only those.
+
+**Faults found by eye and fixed before the send:** Carter's cream shirt read as a bare back under the lamps in s1
+(tinted slate: `shirtTint` in `studio/cast.luau`, and on the master, the lineup and the live actor); the extra light on
+the pair (`Key7`) was still at its old strength after the lamps were dimmed (5 -> 3.2 in s1-s3; Mum's face in s3 is
+still the brightest thing in the frame, luma 0.83, not clipped); the clip builder dropped the mono voice 3 dB.
+
+**Still different from the plan rows (told to him with the send):** s1 the pair is hidden by their garden wall; s2 the
+lens is inside their garden; s3 from beside the lamp looking down; s4 no Carter turning and no dog; s6 fov 28 from
+inside the hall; no fireflies, no cat on a wall, no washing in view.
+
+**Time.** 23:10-00:50: 1 h 40 min for the street's look numbers, the motion number and three partial re-recordings.
+The first scene took 3 h 43 min from the plan's approval (21:07) against a 0.5 h budget line.
+
+## Time spent (clock times of his messages; 4 h budget from 13:00)
+- 13:00-16:25 ideas, script with his three rounds of notes (compare with Old Souls, animation carries the tension,
+  the ending), voice take 1, first street build. Budget line 0.5 h + part of 1-1.5 h.
+- 16:25-18:35 the town: too close and too small, "a world not a set", "not enough buildings", "houses need to be lined
+  up" (hand-placed), then "Alright let's get started". Budget: inside the 1-1.5 h sets line.
+- 18:35-19:50 hall, cast sheets ("It's good continue"). 19:50-21:07 the 65-shot plan ("Shop plan is approved.").
+- 21:07-23:10 first scene: seven shots staged, three raw recordings, the street's look numbers still open. Budget 0.5 h.
+- 23:10-00:50 street look to 13 of 14, motion back over the line, eyes fixes, clip built and sent (11 h 50 min in all).
 
 **Things that cost time (keep):**
 - R6Actions `RA = { up, out }`: for the RIGHT arm a NEGATIVE `out` swings it inward across the body (measured in
