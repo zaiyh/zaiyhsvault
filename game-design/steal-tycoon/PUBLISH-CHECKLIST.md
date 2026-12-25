@@ -39,7 +39,8 @@ Purchases are free in a session and reset after it.
 
 ## 4. Publish (zaiyh)
 - [x] Lucky Wheel spin taken out of the V-Bucks store (2026-12-23, zaiyh's yes).
-- [ ] 18+ and enrolled in the Fortnite Developer Program (needed to publish at all; also a real-money Epic purchase, or $20 spent in Fortnite, in the last 365 days); in-island transactions turned on for the island.
+- [x] Enrolled in the Fortnite Developer Program (zaiyh, 2026-12-24).
+- [ ] V-Bucks items: accept the updated Fortnite Developer Terms in the Creator Portal if it asks, and check in-island transactions are on for this island.
 - [ ] Age-rating questionnaire: tick "Digital Purchases" (and paid random items).
 - [x] Five pictures Epic needs since 2026-10-22: made from B, zaiyh's pick (publish/final, 2026-12-24).
 - [ ] Phone look without a phone: Launch Session dropdown > Platform > Mobile Preview, 5 minutes, before publishing. Rule 1.14: islands must be playable on every platform Fortnite supports, above 30 FPS.
