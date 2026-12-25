@@ -13,7 +13,8 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
   the plan for faults the stills already showed.
 - studio_vrec live recording is for drafts only (The Well: 10% frozen frames, 1.4 s drift, smeared textures).
 - Faults after that: re-record only those frame ranges.
-- Before it: `cut_scan.py` on frames f0-2..f0+9 of every shot (no polish) = 0 faults. After any change to shot times,
+- Before it (and before the V2 draft's long recording: Streetlight found 27 late cuts only afterwards): `cut_scan.py` on
+  frames f0-2..f0+9 of every shot (no polish) = 0 faults. After any change to shot times,
   re-record the WHOLE video (Star Gap: splices on off-by-one cuts left 6 one-frame flashes video_check never saw).
 - Full Studio size (Star Gap: NVIDIA DSR 2.25x, viewport 2412x1185); frames saved q98 without chroma subsampling.
 

@@ -25,6 +25,11 @@ b1 = sub(b1, 'h.TextureID = FACES[who .. (emo and emo ~= "" and ("_" .. emo) or 
 b1 = sub(b1, "local AFTER = {}\n", "local AFTER = {}\nOSCam.SEEN = {}\n")
 b1 = sub(b1, "local cf, vf = run(s, t, u, T)\n  cam.CameraType", "if OSCam.SHOT ~= s then OSCam.SHOT = s; table.clear(OSCam.SEEN) end; OSCam.NEWFACE = false\n  local cf, vf = run(s, t, u, T)\n  cam.CameraType")
 b1 = sub(b1, 's.name:match("^%S+"), s.mood or "wick")   -- set=', 's.name:match("^%S+"), s.mood or "wick") .. (OSCam.NEWFACE and " newface" or "")   -- set=')
+# the hall's switch wall is Metal: its reflection of the surroundings arrives late, so the sign and plates went blue, brown, gold inside one shot (s35). No reflections in the hall.
+b1 = sub(b1, 'Moods.apply(s.mood or "wick")\n  if OSCam.SHOT', 'Moods.apply(s.mood or "wick"); game:GetService("Lighting").EnvironmentSpecularScale = s.mood == "hall" and 0 or 1\n  if OSCam.SHOT')
+b1 = sub(b1, "function M.finish()\n", "function M.finish()\n  game:GetService(\"Lighting\").EnvironmentSpecularScale = 1\n")
+# a cut falls between two frames (2.11 s = frame 63.3): the frame M.cuts names (63) showed the shot before for one frame at 25 of the 64 cuts
+b1 = sub(b1, "local s = S[shotAt(T)]; local t = T - s.t0;", "local s = S[shotAt(T + 0.5 / FPS)]; T = math.max(T, s.t0); local t = T - s.t0;")
 a, z = b1.split("---------------------------------------------------------------- driver")
 head = rd(os.path.join(here, "SLGateStills.lua")).split("local VF = 44")[0]
 inline = lambda n, src: f"local {n} = (function()\n{src}\nend)()\n"

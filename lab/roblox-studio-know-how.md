@@ -359,6 +359,13 @@ the bar; these are the Studio moves that serve it.
   ` newface` to its frame info the first time a shot shows a face, and the recorder waits (see `build_v2.py`).
 - Studio's MCP id can change without a restart (the connection resets): check the place and the set's part count
   before writing into the new id, and take `REC_STUDIO` from the environment, never written into a script.
-- **"Glitching walls" has four causes, each with its own scan** (Streetlight, 2026-12-25): overlapping faces (zfight_scan),
+- **"Glitching walls" has five causes** (Streetlight, 2026-12-25): overlapping faces (zfight_scan),
   open slits of 0.01-0.2 between two panels (a z-fight scan cannot see them: compare panel edges), `Glass` material that
-  bends what is behind it at the pane's edge (use SmoothPlastic, 0.94 clear, when a face sits behind it), Studio's own ruler.
+  bends what is behind it at the pane's edge (use SmoothPlastic, 0.94 clear, when a face sits behind it), Studio's own ruler,
+  and **late reflections on `Metal`**: the picture of the surroundings that metal reflects is refreshed many frames late, so
+  a sign and 336 plates went blue, brown, gold inside one shot. Indoors set `Lighting.EnvironmentSpecularScale = 0` for that
+  mood (`build_v2.py`). flicker_check does NOT see this one (it ignores smooth colour changes): put frames f0, f0+2, f0+15 and
+  the last frame of every shot with metal in it side by side.
+- **A cut time between two frames shows the old shot for one frame** (Streetlight: 27 of 64 cuts). 2.11 s is frame 63.3, the
+  cut list says 63, but 63/30 s is still before the cut. The shot file must pick the shot at `T + 0.5 / FPS` and hold T at the
+  shot's start (`build_v2.py`). cut_scan calls it "late cut"; run it on a few stills around every cut BEFORE the long recording.

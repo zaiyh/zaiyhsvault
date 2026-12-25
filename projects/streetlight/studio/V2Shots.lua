@@ -1452,7 +1452,7 @@ sh(36, "hall", "even the new baby", function(t, u, d, T)
   return path(Wp(0.7, 253.1, 19.8), Wp(-1.95, 256.2, 18.95), 40, 0.14, u, T)
 end)
 sh(37, "hall", "at number nine", function(t, u, d, T)
-  local away = up(t, 0.5, 0.1); local w = up(t, 0.74, 0.22)
+  local away = up(t, 0.42, 0.3); local w = up(t, 0.74, 0.22)
   boyAt(-2.9, 254.6 - 0.3 * away, 78, FH, t < 0.42 and "dread" or "tear", { RA = { lerp(96, 66, away) - 40 * w, lerp(0, 24, away) - 40 * w }, HT = -22 - 12 * away, HU = 2 - 10 * up(t, 0.3, 0.16), BF = 6 * away }, T)
   return path(Wp(1.9, 255.7, 19.7), Wp(-3.0, 254.7, 19.25), 42, 0.12, u, T)
 end)
@@ -1649,8 +1649,8 @@ function M.frame(i)
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   if not loaded then preFaces(); loaded = true end
   local T = i / FPS
-  local s = S[shotAt(T)]; local t = T - s.t0; local u = t / s.d
-  Moods.apply(s.mood or "wick")
+  local s = S[shotAt(T + 0.5 / FPS)]; T = math.max(T, s.t0); local t = T - s.t0; local u = t / s.d
+  Moods.apply(s.mood or "wick"); game:GetService("Lighting").EnvironmentSpecularScale = s.mood == "hall" and 0 or 1
   if OSCam.SHOT ~= s then OSCam.SHOT = s; table.clear(OSCam.SEEN) end; OSCam.NEWFACE = false
   local cf, vf = run(s, t, u, T)
   cam.CameraType = Enum.CameraType.Scriptable
@@ -1677,6 +1677,7 @@ function M.faces(i)
 end
 function M.tile(p, fov) cam.CFrame = M.view.cf * CFrame.Angles(rad(p), 0, 0); cam.FieldOfView = fov; return string.format("%.4f", M.view.vfov) end
 function M.finish()
+  game:GetService("Lighting").EnvironmentSpecularScale = 1
   if M_WORLD_REST then M_WORLD_REST() end
   cam.CameraType = Enum.CameraType.Fixed
   lamp(0.5); door(0); Move.rest(); firefliesOff()
