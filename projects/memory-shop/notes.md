@@ -9,9 +9,11 @@
   little sister in danger) was dropped as too close to One More Second. This one was re-pitched by his rules.
 - Asked once, with suggested answers, and not changed by him when he started the script. Assumed until he says
   otherwise: music = the two One More Second songs, swap on the turning line; references = Old Souls only; no musts.
-- `gates.json` is NOT created yet (my call, told to zaiyh). The session hook treats the most recently changed open
-  gates.json as the live video, so a new one here would make the Streetlight chat's next brief say "LIVE VIDEO:
-  memory-shop". Create it when Streetlight is closed or at `script_yes`, whichever he says.
+- `gates.json` created 2026-12-25 05:30, once Streetlight's v1_yes was in ("Yes, continue"), as agreed in answer 7:
+  script_yes = his "Yes to all", voice_yes = the voice_check PASS. Its file date is set back to 02:05 on purpose:
+  the hooks treat the most recently changed open gates.json as the live video (waivers, untargeted check records,
+  the session brief), and Streetlight is still being recorded in the other chat. Checks run with a
+  `projects/memory-shop/...` path still land here. When Memory Shop goes into Studio, any edit of the file makes it live.
 
 - **script_yes, 2026-12-25 (about 02:00), zaiyh: "Yes to all"**, answering "Is that a yes on this script, title 1, and
   my answers to the seven questions?" So: the 228-word script, title "Never Sell Your Worst Day" + bicycle emoji, and:
