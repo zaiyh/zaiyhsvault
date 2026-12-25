@@ -2684,7 +2684,9 @@ monster_lab_game := class(creative_device):
 
     OwnTheme(P:player, T:int):void =
         Have := if (H := OwnedThemes[P]) then H else array{}
-        if (not Have.Find[T], set OwnedThemes[P] = Have + array{T}) then Notify(P, "New lab look unlocked!")
+        if (not Have.Find[T], set OwnedThemes[P] = Have + array{T}):
+            Notify(P, "New lab look unlocked!")
+            if (L := LabOf[P]) then RestoreLook(L)   # the store can answer later than LookWhenReady's 3 s: show the saved look now
 
     # 300 V-Bucks: rebirth right away without the Luck requirement (Luck still resets, like a normal rebirth).
     AddPremiumRebirths(P:player, N:int):void =
@@ -3429,13 +3431,14 @@ monster_lab_game := class(creative_device):
                         StepTo(Idx, M, Ring, To, Face, DistanceXY(Cur, To) / WalkSpeed)
         # back to the idle loop, hop up onto the plinth and turn to face out
         if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, Roll := Slot.Roll?) then SwapShelfMon(Idx, Roll, false)
-        if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id, M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
-            Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
-            Peak := vector3{X := (Cur.X + Home.X) * 0.5, Y := (Cur.Y + Home.Y) * 0.5, Z := Max(Cur.Z, Home.Z) + 50.0}
-            Face := FaceTo(Cur, Home)
-            StepTo(Idx, M, Ring, Peak, Face, 0.2)
-            StepTo(Idx, M, Ring, Home, ShelfRot(Idx), 0.2)
-            if (Slot.WalkId = Id) then set Slot.Walking = false
+        if (Lab := Labs[L], Slot := Lab.Slots[S], Slot.WalkId = Id):
+            if (M := ShelfMon[Idx]?, Ring := ShelfJars[Idx]):
+                Cur := M.GetTransform().Translation + vector3{X := 0.0, Y := 0.0, Z := 35.0}
+                Peak := vector3{X := (Cur.X + Home.X) * 0.5, Y := (Cur.Y + Home.Y) * 0.5, Z := Max(Cur.Z, Home.Z) + 50.0}
+                Face := FaceTo(Cur, Home)
+                StepTo(Idx, M, Ring, Peak, Face, 0.2)
+                StepTo(Idx, M, Ring, Home, ShelfRot(Idx), 0.2)
+            if (Slot.WalkId = Id) then set Slot.Walking = false   # also when its model failed to appear (prop limit): it must not stay "walking" forever
 
     StepTo(Idx:int, M:creative_prop, Ring:creative_prop, To:vector3, Rot:rotation, Time:float)<suspends>:void =
         if (not M.IsValid[]) then return   # sold or swapped while it walked
