@@ -11,7 +11,7 @@ for l in rd(os.path.join(proj, "shots.md")).splitlines():
     ws = [norm(x) for x in m[2].split() if norm(x)]
     assert [norm(W[i + k]["w"]) for k in range(len(ws))] == ws, m[1] + " does not match the voice"
     cuts.append(round(W[i]["t"], 2)); i += len(ws)
-assert i == len(W) and len(cuts) == 65; cuts[0] = 0; cuts.append(69.98)                 # the picture ends on "pull"; the 1.5 s of black is added in the edit
+assert i == len(W) and len(cuts) == 65; cuts[0] = 0; cuts.append(round(W[-1]["end"], 2))              # the picture ends on "pull"; the 1.5 s of black is added in the edit
 def sub(s, a, b): assert s.count(a) == 1, (a, s.count(a)); return s.replace(a, b)
 b1 = rd(os.path.join(here, "v1_body.lua"))
 b1 = sub(b1, "local CUTS = { 0, 2.11, 3.97, 4.93, 6.08, 7.50, 8.38, 9.69 }", "local M_WORLD_REST\nlocal CUTS = { " + ", ".join(f"{c:g}" for c in cuts) + " }")
@@ -27,5 +27,6 @@ open(os.path.join(here, "V2Shots.lua"), "w", encoding="utf-8", newline="\n").wri
 fr = [round(c * 30) for c in cuts]; open(os.path.join(root, "out/streetlight/v2_mid.txt"), "w").write(",".join(str((fr[k] + fr[k + 1] - 1) // 2) for k in range(65)))
 print("wrote V2Shots.lua", src.count("\n"), "lines,", fr[-1], "frames")
 md = {int(k): m for k, m in re.findall(r'^sh\((\d+), "(\w+)"', src, re.M)}   # which grade each shot takes: grade_frames.py --cuts v2_cuts.txt --sets "$(cat v2_sets.txt)"
+open(os.path.join(root, "out/streetlight/v2_end.txt"), "w").write(str(fr[65]))
 open(os.path.join(root, "out/streetlight/v2_cuts.txt"), "w").write("\n".join(f"s{k + 1} {fr[k]}" for k in range(65)) + "\n")
 open(os.path.join(root, "out/streetlight/v2_sets.txt"), "w").write(",".join(f"s{k}={md.get(k, 'wick')}" for k in range(1, 66)))

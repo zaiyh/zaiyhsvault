@@ -722,7 +722,7 @@ end
 -- Marks: door (-16.1, 153.3); their lamp Lamp_7 (-10, 147.2); garden wall along x = -8; the road is x -7..7.
 local FPS = 30
 local M_WORLD_REST
-local CUTS = { 0, 2.11, 3.97, 4.93, 6.08, 7.5, 8.38, 9.69, 10.75, 12.74, 13.42, 14.35, 15.16, 16.44, 17.14, 18.12, 18.88, 20.13, 21.2, 22.38, 23.12, 24.91, 26.22, 27.21, 27.82, 28.97, 29.6, 30.32, 31.47, 32.74, 33.53, 34.8, 35.77, 36.97, 38.16, 39.62, 40.39, 41.42, 42.12, 43.25, 44.67, 45.55, 46.62, 47.73, 48.18, 48.88, 50.44, 51.48, 52.66, 53.62, 54.56, 55.68, 57.04, 57.7, 59, 59.8, 60.7, 62.36, 63.26, 64.7, 65.6, 66.52, 67.5, 68.35, 69.06, 69.98 }
+local CUTS = { 0, 2.11, 3.97, 4.93, 6.08, 7.5, 8.38, 9.69, 10.75, 12.74, 13.42, 14.35, 15.16, 16.44, 17.14, 18.12, 18.88, 20.13, 21.2, 22.38, 23.12, 24.91, 26.22, 27.21, 27.82, 28.97, 29.6, 30.32, 31.47, 32.74, 33.53, 34.8, 35.77, 36.97, 38.16, 39.62, 40.39, 41.42, 42.12, 43.25, 44.67, 45.55, 46.62, 47.73, 48.18, 48.88, 50.44, 51.48, 52.66, 53.62, 54.56, 55.68, 57.04, 57.7, 59, 59.8, 60.7, 62.36, 63.26, 64.7, 65.6, 66.52, 67.54, 68.56, 69.42, 70.52 }
 local END = CUTS[#CUTS]
 local SL_V = 4
 local G = 9.2                                   -- the road at number 7; their garden path lies at 8.0-8.6, the door step at 8.45
@@ -1133,14 +1133,20 @@ do local LIFT = 0.46
     elseif d.Parent.Name == "Table" and q.Y < 11.98 and d.Size.Y > 0.9 then d.Size += V(0, LIFT, 0); d.CFrame += V(0, LIFT / 2, 0); d:SetAttribute("Lifted", true)
     elseif d.Parent.Name == "Table" and q.Y < 12.1 and q.Y > 11 then d.CFrame += V(0, LIFT, 0); d:SetAttribute("Lifted", true) end end end
 end
+-- the jug stands off the line from s27's lens to the girl's face
+do local D5 = WK.Interiors.Dining5; local jug = D5:FindFirstChild("Jug", true); local to = Wp(-22.8, 128.0); local mv = V(to.X - jug.Position.X, 0, to.Z - jug.Position.Z)   -- absolute: safe to run twice
+  for _, d in D5:GetDescendants() do if d:IsA("BasePart") and d.Name:match("^Jug") then d.CFrame += mv end end end
 -- number 5 at supper: nobody in the room ever looks round
 local function family(T)
+  local o = T >= c(27) and T < c(28); local th = o and 8 * math.sin((T - c(27)) * 13) or 0       -- seen from outside (s27): he throws both arms up mid-story, she turns to him
   local function s(who, x, z, tx, tz, Pz) local r = actor(who); sit(r, 52000 - x, ground(52000 - x, z, 13.5), z, 52000 - tx, tz, T); Pz.RL, Pz.LL = 88, 88; pose(r, Pz); return r end
-  local a = s("Kid5a", -18.95, 129.2, -21.9, 129.2, { RA = { 58 + 34 * pulse(T, c(27) + 0.4, 0.16, c(28), 0.2), -8 }, LA = { 40, -10 }, HT = -26 + 14 * nz(T, 1.6, 2), HU = 4 + 5 * nz(T, 3, 5), BT = -8 })
+  local a = s("Kid5a", -18.95, 129.2, -21.9, 129.2, { RA = { 58 + 34 * pulse(T, c(26) + 0.2, 0.16, c(28), 0.2), -8 }, LA = { 40, -10 }, HT = -26 + 14 * nz(T, 1.6, 2), HU = 4 + 5 * nz(T, 3, 5), BT = -8 })
+  if o then pose(a, { RA = { 150 + th, 14 }, LA = { 150 - th, 14 }, HT = 48, HU = 4, BT = -6, RL = 88, LL = 88 }) end
   local b = s("Kid5b", -18.95, 125.6, -21.9, 125.6, { RA = { 50, -6 }, LA = { 66 + 22 * nz(T, 3.4, 8), -14 }, HT = -22 + 10 * nz(T, 1.9, 3), HU = 6 + 6 * nz(T, 3.3, 6), BT = 10 })
+  if o then pose(b, { RA = { 50, -6 }, LA = { 84 + th, -10 }, HT = -58, HU = 6 + 0.4 * th, BT = 8, RL = 88, LL = 88 }) end
   face(b, "Nate", talk(T, c(26), c(28), "happy", "happy_talk_1"))
   s("Dad5", -21.9, 132.4, -21.9, 127.4, { RA = { 62 + 13 * math.sin(T * 11), -14 }, LA = { 56, -12 }, BF = -8, HU = -8 })                          -- carving
-  s("Mum5", -21.9, 122.6, -21.9, 127.4, { RA = { 66 + 12 * up(T, c(26) + 0.15, 0.3), -10 }, LA = { 48, -8 }, HT = 16, HU = 2 })                        -- passing the bread
+  s("Mum5", -21.9, 122.6, -21.9, 127.4, { RA = { 66 + 12 * up(T, c(26) + 0.15, 0.3), -10 }, LA = { 48, -8 }, HT = 16, HU = 2 }); pose(actor("Mum5"), { RL = 80, LL = 80 })                        -- passing the bread
   local g = stand("Gran5", -25.4, 124.6, 40); clip(g, "talking_general", T + 1.2); pose(g, { HU = 8 + 6 * nz(T, 4, 1), BF = 3 * nz(T, 4, 1) })             -- laughing by the fire
   return a, b
 end
@@ -1211,7 +1217,7 @@ sh(12, "wick", "last month", function(t, u, d, T)
   flowers(); local Pz, s = sweepPose(T, 1); broomIn(widow(14.6, 13.2, 232, Pz, T, 2.45), 16 * s); key(1, Wp(7, 7, 10), Wp(14.8, 12, 5), 2.4, COLDK)
   local q = P:FindFirstChild("Petal"); if not q then q = Instance.new("Part"); q.Name = "Petal"; q.Size = V(0.18, 0.02, 0.12); q.Color = Color3.fromRGB(196, 140, 130); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.Parent = P end
   local k = clamp((t - 0.45) / 0.4); q.CFrame = CFrame.new(Wp(14.5 - 1.6 * k, 10.7 + 0.7 * k, 3.5 + 0.5 * math.sin(k * 3))) * CFrame.Angles(k * 5, k * 3, 0); after(function() end)
-  return path(Wp(9.2, 9.0, 4.7), Wp(15.0, 11.9, 4.9), 50, 0.12, u, T)
+  return path(Wp(8.8, 9.0, 4.9), Wp(14.8, 12.7, 5.35), 54, 0.10, u, T)
 end)
 sh(13, "wick", "gone by sunrise", function(t, u, d, T)
   flowers(); local dn = up(t, 0.5, 0.35); local tn = up(t, 0.62, 0.4)
@@ -1285,11 +1291,13 @@ sh(25, "hall", "our light came on", function(t, u, d, T)
   pose(b, { RA = { 60 + 112 * g, 12 }, LA = { 82 - 60 * g, 20 }, HU = 8 + 8 * g, HT = 46 * g, RL = -30 * h, LL = 34 * h }); face(b, "Eli", "grin")
   return path(Wp(0.4, 255.0, 19.4), Wp(-3.0, 200, 18.6), 69, 0.0, u, T, nil, Wp(0.2, 253.0, 19.4), Wp(-3.6, 200, 18.7))
 end)
-sh(26, "dinner", "then next door's", function(t, u, d, T) family(T); key(1, Wp(-20, 127.4, 16.8), Wp(-23, 127.4, 11), 3, WARMK, 120)
-  return path(Wp(-2.3, 136.8, 13.6), Wp(-20.6, 125.9, 13.6), 62, 0.12, u, T) end)
-sh(27, "dinner", "went out", function(t, u, d, T)
+sh(26, "dinner", "then next door's", function(t, u, d, T)   -- 26 and 27 swapped from the plan 2026-12-25: lamp 5 hangs too high to be seen from any seat at the table
   family(T)
-  return path(Wp(-25.2, 132.0, 15.3), Wp(-19.3, 127.9, 13.0), 52, 0.10, u, T)
+  return path(Wp(-25.2, 132.0, 15.2), Wp(-19.2, 127.4, 13.7), 54, 0.08, u, T)
+end)
+sh(27, "wick", "went out", function(t, u, d, T)                    -- from the road, looking up: the lamp dies over their bright window, not one head turns
+  family(T); walkers(T - c(27) + 2, 158, 1); key(1, Wp(-14.6, 127.4, 16.0), Wp(-19.4, 127.4, 14.6), 3.2, WARMK, 110)
+  return path(Wp(-1.6, 132.6, 16.4), Wp(-12.6, 127.3, 17.9), 64, 0.06, u, T)
 end)
 sh(28, "hall", "pulled it back down", function(t, u, d, T)
   pikeSit(T); local g = up(t, 0.08, 0.12); local off = up(t, 0.34, 0.1); local st = (ease((t - 0.42) / 0.26) + ease((t - 0.7) / 0.26)) / 2; local w = up(t, 0.98, 0.12)
@@ -1365,8 +1373,8 @@ sh(42, "kitchen", "mum's lunchbox", function(t, u, d, T)
 end)
 sh(43, "hall", "and I pulled it", function(t, u, d, T)
   local pl = up(t, 0.45, 0.35); oldSwitch(-22 * up(t, 0.72, 0.2)); puffs(t - 0.7, Wp(9.8, 256.0, 18.1), DUST, 7, 0.9, 0.4, 0.08)
-  crouch(T, 9.3, 255.0 - 0.35 * pl, 84, "strain", { RA = { 92 - 14 * pl, -20 }, LA = { 92 - 14 * pl, -20 }, BF = -8 + 22 * pl, HU = 6 * pl, HT = 24 })
-  return path(Wp(4.3, 253.0, 18.8), Wp(9.0, 254.9, 17.9), 50, 0.2, u, T, 4)
+  crouch(T, 9.3, 255.0 - 0.35 * pl, 84, "strain", { RA = { 92 - 14 * pl, -20 }, LA = { 92 - 14 * pl, -20 }, BF = -8 + 22 * pl, HU = 4 + 8 * pl, HT = 58 })
+  return path(Wp(4.4, 254.2, 18.5), Wp(9.5, 255.35, 17.75), 52, 0.1, u, T, 4)
 end)
 sh(44, "hall", "click", function(t, u, d, T)
   puffs(t - 0.05, Wp(9.8, 256.0, 17.9), DUST, 8, 2.0, 0.8, 0.09)
