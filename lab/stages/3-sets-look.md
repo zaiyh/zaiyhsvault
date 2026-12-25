@@ -53,6 +53,11 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 9. Look stills are the plan's own camera rows for that set. Inserts of hands at work are shot from in front of the
    person (R6 arms hide the hands from either side), and props are laid so that lens has a clear line.
 
+10. Every new indoor set: raycast up, down and to each wall from the middle and name what is hit; every sign, tag and
+   lever is read from the lens's side; count what the plan promises (Streetlight's hall, 2026-12-25).
+11. Story props: try Studio's mesh tool first (`projects/streetlight/studio/gen_props.py` + `gen_seat.luau`; parts can be
+   named so a lever or lid moves). Describe the shape, not the trade word.
+
 ## Checklist
 - [ ] Every set dressed, signed, lit, walls + ceiling
 - [ ] Each set has its own mood (Moods.lua) and its own grade (setgrade.json)

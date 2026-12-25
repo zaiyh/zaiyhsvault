@@ -238,6 +238,24 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 - Mr. Pike needs three new faces before the hall scenes: tired talking (s32), relief (s50, a close-up) and relief
   talking (s51). His face is the accessory `Accessory (Meshes/nladeAccessory)`, texture 106061474953489.
 
+### 01:45 on: Mr. Pike's faces, the hall, real props (still before `v1_yes`)
+- **Mr. Pike's faces are done:** `studio/pike_faces.py` redraws his own face (found in Studio's cache) as tired, tired_talk,
+  relief, relief_shut, relief_talk; `studio/faces_upload.py` uploads; ids in `assets/roblox/talkfaces/streetlight/ids.json`.
+  Checked in recorded close-ups (`gate_set.sh pikefaces raw`). His fringe hides his brows: eyes and mouth carry it.
+- **Change to the approved cast:** Pike's moustache sat between his eyes in every posed rig, and white hair came through
+  his cap. Both fixed in `studio/cast.luau` (`fit`). An accessory only stays moved if its Handle's ATTACHMENT moves.
+- **The hall was cut in half** by the building's outside trim, built as a solid slab in all 20 banded buildings
+  (`common.luau`; now four strips). All 16 rows of switches show. The hall was also half a stud under the real floor.
+- **The switch wall:** levers had been sunk into their plates and every tag, street plate and header faced the wall.
+  Now levers stick out, and all 320 tags carry a number and a family name; no. 9 has a paper tag BABY ROSE.
+- **Real models** (Studio's mesh tool: `studio/gen_props.py`, `gen_seat.luau`, ids in `gen_props.json`, stored in
+  `ServerStorage.SL_Gen`): old unnamed switch, lunchbox, Pike's armchair, stove, mug. Cobweb: `studio/cobweb.py`.
+  - `SwitchWall.Sw_Nameless`: `Lever.CFrame = Pivot * Angles(rad(deg),0,0) * LeverRest`, deg 0 to -115. `WebLever` tears.
+  - `PikeCorner`: attributes SeatAt, SeatY, ArmY. The lunchbox (`Counter.Lunchbox`): attributes Hinge, LidRest, OpenDeg
+    (the shut angle is not tested yet). It replaces the part-built box above.
+- **Rebuild:** `run_wick.py props+tableware+interiors`, `props+tableware+hall`, then `studio/interior_light.luau`.
+- **Do not change in the kitchen:** cream walls, bare window. The recorded first scene shows them through the window.
+
 ## Time spent (clock times of his messages; 4 h budget from 13:00)
 - 13:00-16:25 ideas, script with his three rounds of notes (compare with Old Souls, animation carries the tension,
   the ending), voice take 1, first street build. Budget line 0.5 h + part of 1-1.5 h.

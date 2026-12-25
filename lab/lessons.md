@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight: faults in the approved hall and cast that a still had been showing (found by me)
+- A trim band built as one slab was a stone ceiling through the hall, hiding 9 of 16 rows; signs and tags faced the
+  wall; levers were sunk in their plates; the floor was under the real one. The stills showed all of it. Rule: when
+  something in a still looks odd ("rock ceiling"), raycast it and name the part; count what the plan promises (rows, names).
+- Moving an accessory's Handle or weld does not last: the engine re-seats it from its Attachment when the rig is copied.
+- Story props: Studio's mesh tool made five usable models in minutes. Name shapes, not trade words ("knife switch" gave a dagger).
+
 ## 2026-12-25 Streetlight: the two indoor rooms were dressed with plain shapes (found by me before their scenes, not a rejection)
 - The kitchen and the dining room had cylinders for plates, cups, kettle, tureen and jug, a box for a lampshade and
   neon balls for candle flames, though the rules against exactly that were already in stage 3 (Back Row "why didn't

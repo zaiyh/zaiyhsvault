@@ -10,7 +10,7 @@ start = stages.index(sys.argv[1]) if len(sys.argv) > 1 else 0
 for s in stages[start:]:
     if s == "path7": cmd = [py, os.path.join(root, "scripts", "roblox", "run_luau.py"), os.path.join(here, "path7.luau"), "60", "projects/streetlight"]
     elif s == "terrain": cmd = [py, os.path.join(root, "scripts", "roblox", "run_luau.py"), os.path.join(here, "terrain.luau"), "400", "projects/streetlight"]
-    else: cmd = [py, os.path.join(here, "run_wick.py"), s if s == "buildings" else "props+" + s, "400"]
+    else: cmd = [py, os.path.join(here, "run_wick.py"), s if s == "buildings" else "props+" + ("tableware+" if s in ("interiors", "hall") else "") + s, "400"]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=root, encoding="utf-8", errors="replace")
     last = (r.stdout.strip().splitlines() or r.stderr.strip().splitlines() or ["?"])[-1]
     print(s, "->", last[:300])

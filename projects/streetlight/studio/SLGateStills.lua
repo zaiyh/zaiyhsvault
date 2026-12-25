@@ -16,6 +16,9 @@ local FACEACC = { Eli = "Accessory (seriousboyfaceAccessory)", Nate = "Cute Frec
 -- "the facial expressions need to match the scene"). The Eyes Down Eli_shocked2 / worried2 keep his half-shut eyes: not used here.
 for k, v in { Eli_alarm = "rbxassetid://104596868863313", Eli_awe = "rbxassetid://89053471034783", Eli_dread = "rbxassetid://119723474246698", Eli_flat = "rbxassetid://83424363856257", Eli_glad = "rbxassetid://75717031679551", Eli_glad_talk = "rbxassetid://108477691187943", Eli_grin = "rbxassetid://83250187734045", Eli_hurt = "rbxassetid://108080458349038", Eli_numb = "rbxassetid://139934072477724", Eli_smile = "rbxassetid://80271333612496", Eli_strain = "rbxassetid://88611801884295", Eli_tear = "rbxassetid://104388810945623", Eli_worry = "rbxassetid://112235815289977", Eli_worry_talk = "rbxassetid://108895555088186" } do FACES[k] = v end
 
+-- Mr. Pike is the One More Second teacher re-dressed; that face had no emotion set. Drawn from his own face texture
+-- by projects/streetlight/studio/pike_faces.py (ids: assets/roblox/talkfaces/streetlight/ids.json). Pike_ alone = his own stern face.
+for k, v in { Pike_ = "rbxassetid://106061474953489", Pike_tired = "rbxassetid://91811929147185", Pike_tired_talk = "rbxassetid://70902907199637", Pike_relief = "rbxassetid://79374194689881", Pike_relief_shut = "rbxassetid://138867928103488", Pike_relief_talk = "rbxassetid://122973827571644" } do FACES[k] = v end
 
 ---------------------------------------------------------------- rigs
 local A = workspace:FindFirstChild("SLActors") or Instance.new("Folder"); A.Name = "SLActors"; A.Parent = workspace
@@ -112,6 +115,8 @@ end
 local function Wp(x, z, y) return V(52000 - x, y or 0, z) end
 FACEACC.Boy = FACEACC.Eli; FACEACC.Mum = FACEACC.Mom
 local function bface(r, emo) local a = r:FindFirstChild(FACEACC.Eli); local id = FACES["Eli_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
+FACEACC.Pike = "Accessory (Meshes/nladeAccessory)"
+local function pface(r, emo) local a = r:FindFirstChild(FACEACC.Pike); local id = FACES["Pike_" .. (emo or "")]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
 local function mface(r, emo) local a = r:FindFirstChild(FACEACC.Mom); local id = FACES["Mom_" .. emo]; local h = a and a:FindFirstChild("Handle"); if h and id and h:IsA("MeshPart") then h.TextureID = id; table.insert(PRE, id) end end
 ----------------------------------------------------------------- fireflies: the small lights in the air (living world)
 -- tune_check 2026-12-24: Old Souls shows 40-70 small lights a frame; our close shots in the town showed 0-11 (no sky,
@@ -193,7 +198,7 @@ SETS.kitchen = { mood = "kitchen", stage = function()
   local m = at("Mum", -19.7, 147.6, -10, 147.6, 14, "breathing_idle", 0.3); bend(m, 10, 0); arm(m, "R", 38, -26); arm(m, "L", 38, -26); head(m, -14, 0); mface(m, "flat")   -- at the counter under the window, both hands at the lunchbox, eyes down
   local b = at("Boy", -18.9, 153.2, -19.7, 147.6, 14, "breathing_idle", 0.6); bface(b, "worry")                                                                -- just inside the front door, watching her
 end, cams = {
-  { V = { -17.25, 12.62, 145.9 }, L = { -18.5, 12.5, 148.0 }, f = 58 },  -- s9: from the window end of the counter back at her hands, the bread and the open lunchbox; her lower face at the top
+  { V = { -17.3, 13.3, 144.7 }, L = { -18.2, 11.8, 148.1 }, f = 46 },  -- s9: from the window end of the counter back at her hands, the bread and the open lunchbox; her lower face at the top
   { V = { -24.0, 13.12, 145.1 }, L = { -18.9, 12.72, 151.6 }, f = 60 },  -- s10: past Mum's back to the boy by the door
   { V = { -27.4, 13.62, 153.9 }, L = { -18.5, 12.62, 148.4 } },          -- s8: from the back corner to the counter and the window
   { V = { -20.4, 12.82, 149.6 }, L = { -18.9, 13.1, 153.2 } },           -- the boy watching her
@@ -202,14 +207,30 @@ end, cams = {
 } }
 SETS.hall = { mood = "hall", stage = function()
   local b = at("Boy", -1, 252.5, -1, 258, 22, "breathing_idle", 0.2); head(b, 14, 0); bface(b, "awe")
-  at("Pike", -7.5, 249, -1, 252.5, 22, "breathing_idle", 0.7)
+  local pc = workspace.Wickham.Hall.WorksInside.PikeCorner; local a = pc:GetAttribute("SeatAt"); local p = actor("Pike")   -- in his armchair, as the story first shows him
+  sit(p, a.X, a.Y - 4.42 * 1.22 / 2 + pc:GetAttribute("SeatY"), a.Z + 0.25, a.X, a.Z + 10, 0.7); head(p, 4, -24)
 end, cams = {
   { V = { -1, 19.6, 244.5 }, L = { -1, 21.5, 256 } },            -- from behind the boy to the wall of switches
   { V = { -5.2, 18.9, 255.7 }, L = { -1.1, 19.0, 252.5 } },      -- the boy's face lit by the bulbs
-  { V = { -3.2, 19.7, 252.9 }, L = { -7.2, 19.4, 248.7 } },      -- Mr. Pike by his chair and window
-  { V = { 9.5, 20, 242.5 }, L = { -6, 19, 256 } },               -- diagonal across the hall
-  { V = { 6.5, 17.6, 253 }, L = { 9.8, 16.8, 256.5 }, f = 38 },         -- the old unnamed switch
-  { V = { 4, 19.8, 246 }, L = { -4.5, 19.3, 251 } },             -- the boy and Mr. Pike
+  { V = { -6.4, 19.4, 249.6 }, L = { -10.0, 18.7, 243.8 }, f = 46 },      -- Mr. Pike by his chair and window
+  { V = { 5.8, 21.6, 243.6 }, L = { -5, 19.4, 256 } },               -- diagonal across the hall
+  { V = { 6.5, 18.2, 253 }, L = { 9.8, 17.5, 256.5 }, f = 42 },         -- the old unnamed switch
+  { V = { -4.2, 19.6, 254.6 }, L = { -9.8, 17.9, 244.6 }, f = 58 },     -- Mr. Pike's corner: chair, blanket, mug, stove (s30-s34)
+} }
+-- Mr. Pike's faces at s50's size (C, near front): his own, then the five drawn ones. Stage 4: every emotion face is
+-- checked in a recorded close-up before a shot uses it.  sh gate_set.sh pikefaces raw
+local PIKE
+local function pk(emo) return function() pface(PIKE, emo); game:GetService("ContentProvider"):PreloadAsync(PRE); table.clear(PRE); task.wait(0.4) end end
+SETS.pikefaces = { mood = "hall", stage = function()
+  PIKE = at("Pike", -7.5, 249, -1, 252.5, 22, "breathing_idle", 0.7)
+  for _, e in { "", "tired", "tired_talk", "relief", "relief_shut", "relief_talk" } do table.insert(PRE, FACES["Pike_" .. e]) end
+end, cams = {
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("") },
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("tired") },
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("tired_talk") },
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("relief") },
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("relief_shut") },
+  { V = { -3.40, 19.98, 251.20 }, L = { -7.24, 19.9, 248.66 }, f = 32, pre = pk("relief_talk") },
 } }
 SETS.dinner = { mood = "dinner", stage = function()
   seat("Kid5a", -19.1, 129.2, -21.9, 129.2, 13.5, 0.2); seat("Kid5b", -19.1, 125.6, -21.9, 125.6, 13.5, 0.6)   -- backs to the window
@@ -221,7 +242,7 @@ end, cams = {
   { V = { -24.4, 14.0, 131.2 }, L = { -19.1, 13.6, 129.4 } },   -- a child, the dark window behind
   { V = { -25.7, 13.82, 130.6 }, L = { -19.9, 12.62, 126.6 }, f = 52 },   -- s27's look: across the table to the children, the window behind them (the wall is a hand behind Dad's chair: no lens fits there)
   { V = { -17.0, 15.6, 133.4 }, L = { -23.5, 13.2, 126 } },        -- over the children to the room
-  { V = { -22.4, 13.4, 126.6 }, L = { -25.3, 13.7, 124.5 } },     -- Gran by the fire
+  { V = { -26.1, 13.9, 131.6 }, L = { -26.0, 13.0, 123.7 }, f = 40 },     -- Gran by the fire, the hearth and the mantel clock (it was her face filling the frame)
 } }
 
 local M = {}
@@ -239,6 +260,7 @@ function M.frame(i)
     for r in used do if r:IsA("Model") and r:FindFirstChild("HumanoidRootPart") then solve(r) end end
     game:GetService("ContentProvider"):PreloadAsync(PRE); table.clear(PRE); task.wait(1)
   end
+  if c.pre then c.pre() end   -- a per-still change (a face) on the same staging
   local cf = CFrame.lookAt(Wp(c.V[1], c.V[3], c.V[2]), Wp(c.L[1], c.L[3], c.L[2]))   -- cams are in PLAN coordinates { x, y, z }
   local vf = c.f or VF
   cam.CameraType = Enum.CameraType.Scriptable

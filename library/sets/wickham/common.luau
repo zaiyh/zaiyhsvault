@@ -177,7 +177,12 @@ local function bld(name, x, z, fx, fz, s)
   else
     P(m, "Body", V(w, h, d), cf * CF(0, h / 2, 0), col, mat)
   end
-  if s.band then P(m, "Band", V(w + 0.3, 0.5, d + 0.3), cf * CF(0, s.band, 0), s.bandCol or stone, M.Slate) end
+  if s.band then   -- the trim course round the OUTSIDE: four strips. As one slab it was a stone ceiling through every room behind it (it cut the lamplighter's hall in half; found 2026-12-25)
+    local bw, bd, bt = w + 0.3, d + 0.3, 0.45
+    for _, e in { -1, 1 } do
+      P(m, "Band", V(bw, 0.5, bt), cf * CF(0, s.band, e * (bd - bt) / 2), s.bandCol or stone, M.Slate); P(m, "Band", V(bt, 0.5, bd - 2 * bt), cf * CF(e * (bw - bt) / 2, s.band, 0), s.bandCol or stone, M.Slate)
+    end
+  end
   if s.lower then P(m, "Lower", V(w + 0.25, s.lower[1], d + 0.25), cf * CF(0, s.lower[1] / 2, 0), s.lower[2], s.lower[3] or M.Cobblestone) end
   local r = s.roof or {}; r.wall = r.wall or col; r.wmat = r.wmat or mat
   roofOn(m, cf, w, d, h, r)

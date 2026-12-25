@@ -7,11 +7,16 @@ local SS = game.ServerStorage
 local C = Color3.fromRGB
 local ED, OMS = SS.ED_Cast, SS.OMS_Cast
 local CAP, WHITE = 128459689284925, C(232, 232, 228)
--- name = { from, scale, shirt, pants, hair = {ids}, add = {ids}, tint = hair colour, shoes = { colour }, white = true (moustache whitened) }
+-- name = { from, scale, shirt, pants, hair = {ids}, add = {ids}, tint = hair colour, shoes = { colour }, white = true (moustache whitened),
+--          fit = { [accessory name] = { scale = n, move = Vector3 in the head's space, y = height in the head's space } } }
 local CAST = {
   Boy   = { from = "Eli", scale = 0.86, shirt = 120233500658688, pants = 14597504556, shoes = { C(70, 46, 32) } },              -- brown coat too big for him, cream scarf, grey trousers, boots
   Mum   = { from = "Mom", scale = 1.0, shirt = 2534076579, pants = 10404289382, shoes = { C(150, 110, 110) } },                 -- green cardigan, cream apron, long brown skirt, slippers
-  Pike  = { from = "OMS:Harlan", scale = 1.02, shirt = 136239805310725, pants = 111816845733447, add = { CAP }, tint = WHITE, white = true, shoes = { C(40, 30, 24) } },   -- long brown coat and tie, flat cap, white hair and moustache
+  Pike  = { from = "OMS:Harlan", scale = 1.02, shirt = 136239805310725, pants = 111816845733447, add = { CAP }, tint = WHITE, white = true, shoes = { C(40, 30, 24) },   -- long brown coat and tie, flat cap, white hair and moustache
+            fit = { Moustache = { y = -0.245 }, ["Accessory (default)"] = { scale = 1.26, move = Vector3.new(0, 0.1, 0) } } },
+  -- fit (2026-12-25): the master's moustache Handle was dropped under his nose but its attachment was not, so every rig
+  -- copied into a scene showed it 0.2 studs higher, between his eyes. y is the Handle's height in the Head's space.
+  -- The cap is 1.42 wide over hair 1.8 wide: the hair came through it in patches.
   Dad5  = { from = "A1", scale = 1.04, shirt = 101303158233487 },                                                                -- next door: red knit waistcoat
   Mum5  = { from = "A2", scale = 1.0, shirt = 17008666902 },                                                                     -- cream blouse with a ribbon
   Kid5a = { from = "S1", scale = 0.8, shirt = 11384460775, pants = 14597504556 }, Kid5b = { from = "S6", scale = 0.74, shirt = 6337195596, pants = 14874073167 },            -- their two children in knit vests
@@ -81,7 +86,22 @@ for _, name in order do
     for _, sa in h:GetChildren() do if sa:IsA("SurfaceAppearance") then sa:Destroy() end end
     if h:IsA("MeshPart") then h.TextureID = "" else local sm = h:FindFirstChildOfClass("SpecialMesh"); if sm then sm.TextureId = "" end end
     h.Color = s.tint end end end
-  if s.drop then for _, a in added do if a.Name == "Moustache" then a.Handle.CFrame = a.Handle.CFrame * CFrame.new(0, -s.drop, 0) end end end
+  -- fit: re-seat an accessory THROUGH ITS ATTACHMENT. When a rig is copied into the scene the engine rebuilds every
+  -- AccessoryWeld from the Handle's attachment and the Head's attachment of the same name, so a moved Handle, or even
+  -- a changed weld, snaps back (found 2026-12-25: the moustache). scale grows the Handle about its own centre.
+  if s.fit then for _, a in r:GetChildren() do local f = a:IsA("Accessory") and s.fit[a.Name]; local h = f and a:FindFirstChild("Handle"); if h then
+    local hd = r.Head; local ha = h:FindFirstChildOfClass("Attachment"); local ba = ha and hd:FindFirstChild(ha.Name)
+    if f.scale then h.Size = h.Size * f.scale end
+    if ha and ba then
+      local seat = ba.CFrame * ha.CFrame:Inverse()                       -- the Handle in the Head's space, as the engine seats it
+      local mv = f.move or Vector3.zero; if f.y then mv = Vector3.new(mv.X, f.y - seat.Y, mv.Z) end
+      ha.CFrame = CFrame.new(-(seat.Rotation:Inverse() * mv)) * ha.CFrame   -- the same move in the Handle's own space
+      seat = ba.CFrame * ha.CFrame:Inverse()
+      for _, j in r:GetDescendants() do if j:IsA("JointInstance") and (j.Part0 == h or j.Part1 == h) then
+        if j.Part1 == h then j.C0 = ba.CFrame; j.C1 = ha.CFrame else j.C0 = ha.CFrame; j.C1 = ba.CFrame end end end
+      h.CFrame = hd.CFrame * seat
+    else report[#report + 1] = name .. " fit " .. a.Name .. ": no matching attachment" end
+  end end end
   if false then   -- the blazer sheet stops above the waist: a white torso reads as the shirt tucked in, not bare skin
     local bc = r:FindFirstChildOfClass("BodyColors"); if bc then bc.TorsoColor3 = C(240, 240, 240) end
     r.Torso.Color = C(240, 240, 240)
