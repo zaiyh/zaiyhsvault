@@ -22,7 +22,8 @@ for k, (t0, t1, ws, sp, kp) in enumerate(parts):
     w.writeframes(a[int(t0 * sr):int(t1 * sr)].tobytes()); w.close()
     json.dump({"speech_end": ws[-1]["end"] - t0, "words": [{**x, "t": x["t"] - t0, "end": x["end"] - t0} for x in ws]},
               open(pj, "w", encoding="utf-8"))
-    subprocess.run([sys.executable, os.path.join(here, "speed_up_voice.py"), pw, pj, ow, oj, str(sp), str(kp)], check=True)
+    subprocess.run([sys.executable, os.path.join(here, "speed_up_voice.py"), pw, pj, ow, oj, str(sp), str(kp),
+                    "0.3", str(min(1.2, sp))], check=True)   # last sentence never faster than its part (2026-12-25: 1.2 rushed closing lines)
     seg = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", ow, "-f", "s16le", "-"], capture_output=True,
                                        check=True).stdout, np.int16)
     words += [{**x, "t": round(x["t"] + off, 3), "end": round(x["end"] + off, 3)} for x in json.load(open(oj))["words"]]
