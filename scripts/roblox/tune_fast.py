@@ -12,7 +12,7 @@ import argparse, glob, json, os, sys
 import numpy as np, cv2
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-KEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "SHARP", "GRAIN")
+KEYS = ("GAIN", "COOL", "LIFT", "BP", "GAMMA", "GBP", "GMID", "GWARM", "GSAT", "GSOFT", "SHARP", "GRAIN", "NEUT")   # NEUT is kept as given, like GRAIN
 SPACE = {"GAIN": (0.6, 1.2), "COOL": (0.0, 0.12), "LIFT": (0.0, 0.6), "BP": (0.0, 0.08), "GAMMA": (0.0, 0.5), "GBP": (0.0, 0.1),
          "GMID": (0.85, 1.25), "GWARM": (0.0, 0.1), "GSAT": (-0.15, 0.25), "GSOFT": (0.0, 1.0), "SHARP": (0.0, 0.4)}
 W = {}
@@ -44,7 +44,7 @@ if __name__ == "__main__":
     BANDS = {**T, "sharpness": (0.85, 1.15), "detail": (0.85, 1.15), "look sharpness": (0.85, 1.15), "look detail": (0.85, 1.62),
              "look brightness": (0.85, 1.15), "look black pts": (-3.0, 3.0), "blown white median %": (-1.0, 1.0)}
     if nl: BANDS.update({"clip sharpness": (0.85, 1.15), "clip detail": (0.85, 1.62), "clip brightness": (0.85, 1.15), "clip black pts": (-3.0, 3.0)})
-    p = {k: float(v) for k, v in (x.split("=") for x in a.start.split())}; p.setdefault("SHARP", 0.2); p.setdefault("GRAIN", float(os.environ.get("REC_GRAIN", "0")))
+    p = {k: float(v) for k, v in (x.split("=") for x in a.start.split())}; p.setdefault("SHARP", 0.2); p.setdefault("NEUT", 0.3); p.setdefault("GRAIN", float(os.environ.get("REC_GRAIN", "0")))
     with Pool(a.jobs, initializer=init, initargs=(a.raw, a.look)) as pool:
         def run(p):
             every = pool.map(one, [(i, p) for i in range(n + nl)]); out, C = every[:n], [o[1] for o in every[n:]]

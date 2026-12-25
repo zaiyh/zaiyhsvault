@@ -251,9 +251,14 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 - **Real models** (Studio's mesh tool: `studio/gen_props.py`, `gen_seat.luau`, ids in `gen_props.json`, stored in
   `ServerStorage.SL_Gen`): old unnamed switch, lunchbox, Pike's armchair, stove, mug. Cobweb: `studio/cobweb.py`.
   - `SwitchWall.Sw_Nameless`: `Lever.CFrame = Pivot * Angles(rad(deg),0,0) * LeverRest`, deg 0 to -115. `WebLever` tears.
-  - `PikeCorner`: attributes SeatAt, SeatY, ArmY. The lunchbox (`Counter.Lunchbox`): attributes Hinge, LidRest, OpenDeg
-    (the shut angle is not tested yet). It replaces the part-built box above.
+  - `PikeCorner`: attributes SeatAt, SeatY, ArmY. The lunchbox (`Counter.Lunchbox`): attributes Hinge, LidRest, ShutDeg (-100, checked shut). It replaces the part-built box above.
 - **Rebuild:** `run_wick.py props+tableware+interiors`, `props+tableware+hall`, then `studio/interior_light.luau`.
+- **Room look, 2026-12-25 03:20 (OPEN, zaiyh picks cool or warm):** setgrade.json holds the WARM grade.
+  - Why: the cool grade that suits tune_check (warmth 0.08-0.15) turned Mr. Pike's hair and skin blue-white. Four Old Souls room frames measure warmth 0.18-0.45; the target is a median of all his stills, outdoors included.
+  - How: new grade key `NEUT` (studio_rec.py, default 0.3 = as before): share of the frame's colour cast removed. 0.05 keeps a lamplit room warm. Hall bulb 1.7 -> 0.95, wall glow 1.5 -> 0.7, ambient up.
+  - Official, warm: kitchen tune 5 misses, look FAIL (sharpness 0.71x); dining room tune 3, look PASS; hall tune 3, look FAIL (detail 0.84x, black +5.9 pts).
+  - look_deep on separate stills: pass `--stills --every 1`, or it measures one still of six and spends minutes on motion.
+  - To fix when staged: from the children's side the dining lamp hides Gran's eyes (dinner still 4).
 - **Do not change in the kitchen:** cream walls, bare window. The recorded first scene shows them through the window.
 
 ## Time spent (clock times of his messages; 4 h budget from 13:00)

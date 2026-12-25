@@ -184,8 +184,8 @@ do
   local pg = gui(ld.Book, Enum.NormalId.Top, 60); for e = 0, 1 do for k = 0, 8 do frame(pg, 0.26 + e * 0.48, 0.14 + k * 0.085, 0.34 - ((k * 5 + e) % 4) * 0.05, 0.022, C(70, 60, 80)) end end   -- names and dates, one line a lamp
   P(ld, "BookSpine", V(0.08, 0.27, 1.32), CF(at(-2.4, zb - 2.6, y0 + 3.5)) * A(rad(-20), 0, 0), C(96, 34, 34), M.Fabric)
   -- one hanging bulb in the middle of the hall; the switch bulbs do the rest
-  pendant(m, CF(at(8, wz - 1.5, top - 0.2)), 1.7, 34, C(70, 84, 92), 9.42)   -- the flex runs up to the ceiling (it used to end in mid-air 7 studs under it)
+  pendant(m, CF(at(8, wz - 1.5, top - 0.2)), 0.95, 34, C(70, 84, 92), 9.42)   -- the flex runs up to the ceiling (it used to end in mid-air 7 studs under it)
   local wash = P(m, "WallGlow", V(0.3, 0.3, 0.3), CF(at(8, zw - 3.2, y0 + 10)), iron); wash.Transparency = 1; wash.CastShadow = false; wash.CanQuery = false
-  local wl2 = light(wash, C(255, 190, 120), 1.5, 34); wl2.Name = "Light"
+  local wl2 = light(wash, C(255, 190, 120), 0.7, 34); wl2.Name = "Light"
 end
 return "hall: " .. #H:GetDescendants() .. " instances"

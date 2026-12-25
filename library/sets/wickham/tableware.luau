@@ -262,10 +262,11 @@ local function web(p, name, cf, w, h, tr)   -- a corner cobweb on a clear pane; 
 end
 local function mound(p, c, w, d, h) return ell(p, "DustMound", V(w, h, d), c, C(176, 170, 156)) end   -- dust lying on a ledge: a low soft heap, not a slab
 local function tinbox(p, c, k)   -- the boy's tin lunchbox, standing open on c, its front (handle) toward c's +z, a checked napkin inside.  A shot shuts it with
-  -- Lid.CFrame = Hinge * Angles(rad(deg), 0, 0) * LidRest  (0 = open as built, OpenDeg back to -OpenDeg = shut)
-  k = k or 1.1; local m = gen(p, "Lunchbox", c * CF(0, 0.65 * k, 0) * A(0, math.pi, 0), k); m.box.Name = "Box"; m.lid.Name = "Lid"; m.handle.Name = "Handle"; m.PrimaryPart = m.Box
-  local f = m:GetPivot(); local hinge = f * CF(0, -0.12 * k, 0.34 * k)
-  m:SetAttribute("Hinge", hinge); m:SetAttribute("LidRest", hinge:ToObjectSpace(m.Lid.CFrame)); m:SetAttribute("OpenDeg", 100)
+  -- Lid.CFrame = Hinge * Angles(rad(deg), 0, 0) * LidRest  (0 = open as built, ShutDeg = shut)
+  k = k or 1.1; local m = gen(p, "Lunchbox", c * CF(0, 0.65 * k, 0) * A(0, math.pi, 0), k); m.box.Name = "Box"; m.lid.Name = "Lid"; m.handle.Name = "Handle"
+  local f = m:GetPivot(); m.PrimaryPart = m.Box   -- f first: once there is a PrimaryPart the pivot is the tray's, not the box's
+  local hinge = f * CF(0, -0.12 * k, 0.34 * k)
+  m:SetAttribute("Hinge", hinge); m:SetAttribute("LidRest", hinge:ToObjectSpace(m.Lid.CFrame)); m:SetAttribute("ShutDeg", -100)
   gingham(P(m, "Napkin", V(1.12 * k, 0.03, 0.6 * k), f * CF(0, -0.25 * k, -0.06 * k), C(232, 226, 210), M.Fabric), Enum.NormalId.Top, C(60, 96, 150), 13, 7)
   return m
 end
