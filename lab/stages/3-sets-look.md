@@ -1,4 +1,4 @@
-﻿# Stage 3: sets and the look
+# Stage 3: sets and the look
 
 Before a single shot is written. Ends with `look_gate` (tune_check + look_check PASS on every set).
 
@@ -70,3 +70,16 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
   Studio -> library/. Concept image first; show zaiyh before spending credits on a hero model.
 - Seats: chairs, stools and benches spaced so seated R6 kids don't touch (>= 4.5 studs centre to centre in a row);
   measure with the actors sitting, and space the furniture out where they would be squished (zaiyh 2026-12-19).
+
+- LOOK_CHECK PER SET (lessons 2026-12-24, One More Second final vs Old Souls): read look_check on each set's stills, never only on the whole video (the average hid a hall at 33 % black and a storage room at 41 %). A set that still fails after ONE round of fixes goes to zaiyh the same hour with two stills beside Old Souls and the failing numbers.
+- HERO PROPS AND WORLD BUILDING (lessons 2026-12-24, "bland models and no world building"): every prop the story touches goes to zaiyh as a close still beside an Old Souls prop before its scene is staged (shape, bevels, two or more materials, a readable detail; never a flat disc or a plain primitive). Every set is built outward first (what lies beyond the door, the street, the sky line) and gets one beauty wide that shows it; that wide is in the plan and in the final. In one shot of four something in the world can be read.
+
+- LAYOUT FROM OLD SOULS FIRST (lessons 2026-12-24, Streetlight: "the street is like super small... the houses are too close. There's no type of like landscape to it. It's just houses"): before a set is designed, open the Old Souls wides of the same kind of place and write its layout in numbers read off the frames (street width against a character, gap between buildings, what is in front of a building, how much of the frame is ground, what land and water surround it, what closes the far end) into `projects/<video>/layout-vs-old-souls.md`; build to those numbers. A town is never only houses: land, trees, water, gardens and open space. The FIRST thing zaiyh sees of a new set is a plain layout still beside the Old Souls frame it was measured from, before dressing or interiors. Town reference: the channel's "Hexed" frames (out/ref/deep_hexed). zaiyh the same day: "Don't recycle sets unless the plot calls for it too. Let's try to be creative and different in our builds."
+
+## Building a town by hand (Wickham, Streetlight, 2026-12-24)
+- Kit and order: `library/sets/wickham/` (`build_all.py`: terrain, buildings, dress1-3, nature, interiors). Plan coords (x east, z north), Roblox X = -x, so the build matches the map. Each building is one hand-written block for one household or trade; no loop places houses.
+- Check in flat daylight from above first (`peek2.py ... day`), then street level, then night. Daylight showed every fault night hid.
+- Traps: a window pane must sit ON the wall surface (inside it, the window is invisible and nothing glows at night); repaint ground with many small terrain balls whose top is at the ground (one ball makes a mound, a cylinder makes a plateau on a slope); a lantern's own tray shadows its light pool unless CastShadow is off; meadow Grass blades are 4 studs tall, so anywhere people live is LeafyGrass; give every house side and back windows (a blank wall reads as unfinished from the next street).
+- Night must be readable: median brightness of the first night stills was 0.10 against Old Souls 0.32 (near-black sky). A bright moon plus blue haze (mood `wick`) lifts the sky and separates the hills.
+- DENSE AND ALIVE (zaiyh 2026-12-24, "night looks good but empty"): count HOMES on the lanes, not buildings. Both sides of a street are built for its whole length; no plain grass longer than one house plot. Every view holds three live things that need no cast: chimney smoke, a figure in a lit window, a door lantern, an animal, a job left half done. See lessons.md top.
+- HOUSES IN ROWS (zaiyh 2026-12-24, "lined up like a regular neighborhood"): fronts on one line, facing the street, even gaps. Houses differ from each other; their placing does not wander. Nothing stands in the roadway (lamps and signs on the verge). Place one piece, look, then the next. Check from straight above: a ruler along each side touches every front, and the road strip is empty. See lessons.md top.
