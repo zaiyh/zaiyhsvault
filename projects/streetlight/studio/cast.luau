@@ -14,7 +14,7 @@ local CAST = {
   Pike  = { from = "OMS:Harlan", scale = 1.02, shirt = 136239805310725, pants = 111816845733447, add = { CAP }, tint = WHITE, white = true, shoes = { C(40, 30, 24) } },   -- long brown coat and tie, flat cap, white hair and moustache
   Dad5  = { from = "A1", scale = 1.04, shirt = 101303158233487 },                                                                -- next door: red knit waistcoat
   Mum5  = { from = "A2", scale = 1.0, shirt = 17008666902 },                                                                     -- cream blouse with a ribbon
-  Kid5a = { from = "S1", scale = 0.8, shirt = 11384460775 }, Kid5b = { from = "S3", scale = 0.74, shirt = 120169872 },            -- their two children in knit vests
+  Kid5a = { from = "S1", scale = 0.8, shirt = 11384460775, pants = 14597504556 }, Kid5b = { from = "S6", scale = 0.74, shirt = 6337195596, pants = 14874073167 },            -- their two children in knit vests
   Gran5 = { from = "LunchLady", scale = 0.98, shirt = 80565909114578 },                                                          -- grandmother at the head of the table
   Baker2 = { from = "Kemp", scale = 1.04, shirt = 14144030897 },                                                                 -- townsfolk for the living street
   Carter = { from = "Guard", scale = 1.04, shirt = 11873024443, add = { 17223346523 } },
@@ -65,6 +65,7 @@ for _, name in order do
     if a and a:IsA(kind) then local o = r:FindFirstChildOfClass(kind); if o then o:Destroy() end; a:Clone().Parent = r
     elseif id then report[#report + 1] = name .. " " .. kind .. " " .. id .. " failed" end
   end
+  for _, a in r:GetChildren() do if a:IsA("Accessory") and a.Name:lower():find("backpack") then a:Destroy() end end   -- no modern school bags in Wickham
   if s.hair then for _, a in r:GetChildren() do if isHair(a) then a:Destroy() end end end
   if s.noface then
     for _, a in r:GetChildren() do if a:IsA("Accessory") then a:Destroy() end end   -- face accessory, glasses, hats: all off

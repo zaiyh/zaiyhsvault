@@ -4,7 +4,7 @@
 local H = reset("Hall")
 local white = C(236, 232, 222)
 local wb = B("Works")
-local FY = 0.4                                                   -- floor top above the building's base
+local FY = 0.75                                                  -- floor top above the building's base
 -- old hall coordinates (x -4.6..20.6, z 159.8..176.2, floor y 0.6) mapped into the works; x is mirrored so Mr. Pike's
 -- chair sits by HIS window (works local x +8.75) and the nameless switch is at the viewer's right
 local function at(x, z, y) return (wb.cf * CF(-(x - 8) * 0.96, (y or 0) - 0.6 + FY, z - 168)).Position end
@@ -28,7 +28,7 @@ do
     P(sd, "Wall", V(0.2, top - y0, 16.4), CF(at(e == -1 and x0 or x1, wz, (top + y0) / 2)), C(120, 106, 92), M.Plaster)
     P(sd, "Boards", V(0.12, 5, 16.4), CF(at((e == -1 and x0 or x1) - e * 0.14, wz, y0 + 2.5)), C(70, 54, 42), M.WoodPlanks)
   end
-  P(m, "Ceiling", V(25.2, 0.2, 16.4), CF(at(8, wz, top - 0.1)), C(70, 64, 60), M.Plaster)
+  P(m, "Ceiling", V(25.2, 0.2, 16.4), CF(at(8, wz, top - 0.1)), C(64, 50, 40), M.WoodPlanks)   -- plaster this size read as rock
   for k = 0, 3 do P(m, "Beam", V(25.2, 0.9, 0.7), CF(at(8, zf + 2 + k * 4.2, top - 0.6)), woodDark, M.Wood) end
   P(m, "FloorBoards", V(25.2, 0.12, 16.4), CF(at(8, wz, y0 + 0.06)), C(84, 66, 50), M.WoodPlanks)
   -- THE WALL: boards, a switch for every house in town
@@ -174,8 +174,8 @@ do
   P(ld, "Book", V(1.9, 0.25, 1.3), CF(at(-2.4, zb - 2.6, y0 + 3.5)) * A(rad(-20), 0, 0), C(236, 228, 208), M.SmoothPlastic)
   P(ld, "BookSpine", V(0.08, 0.27, 1.32), CF(at(-2.4, zb - 2.6, y0 + 3.5)) * A(rad(-20), 0, 0), C(96, 34, 34), M.Fabric)
   -- one hanging bulb in the middle of the hall; the switch bulbs do the rest
-  local hb = pendant(m, at(8, wz - 1.5, top - 9), 0.9, 26, C(60, 62, 70))
+  local hb = pendant(m, at(8, wz - 1.5, top - 11), 1.7, 34, C(60, 62, 70))
   local wash = P(m, "WallGlow", V(0.3, 0.3, 0.3), CF(at(8, zw - 3.2, y0 + 10)), iron); wash.Transparency = 1; wash.CastShadow = false; wash.CanQuery = false
-  local wl2 = light(wash, C(255, 190, 120), 0.6, 26); wl2.Name = "Light"
+  local wl2 = light(wash, C(255, 190, 120), 1.5, 34); wl2.Name = "Light"
 end
 return "hall: " .. #H:GetDescendants() .. " instances"
