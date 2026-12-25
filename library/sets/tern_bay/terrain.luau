@@ -4,7 +4,7 @@
 -- The town steps up from the bay in flat terraces joined by grass banks, so every acted beat stands on flat ground:
 --   z 0..26: 3 (the quay) | 66..200: 10 (Sea Row, Shop Street) | 216..300: 16 (High Row, the boy's house and the shed)
 --   316 and beyond: 22 (Hill Row, chapel). Sea surface at 0. Terrain reads about 2 above a fill's top: seat by raycast.
--- NOT YET RUN IN STUDIO (written while Studio was recording Streetlight): expect to tune numbers on the first peek.
+-- First run 2026-12-25: heights and banks came out as planned.
 local O = Vector3.new(60000, 0, 0)
 local T, Mt = workspace.Terrain, Enum.Material
 local function W(x, z, y) return O + Vector3.new(-x, y or 0, z) end
@@ -47,7 +47,7 @@ do
   T:FillBlock(CFrame.new(W(-320, -22, -2.5 - 8 / math.cos(ang))) * CFrame.Angles(-ang, 0, 0), Vector3.new(400, 16, len / math.cos(ang) + 2), Mt.Sand)
 end
 task.wait()
--- hills close the town on three sides; the headland runs out to sea on the east and carries the lighthouse
+-- hills close the town on three sides; the headland runs out to sea on the east
 local rnd = Random.new(1225)
 local function ball(x, y, z, r, mat) T:FillBall(W(x, z, y), r, mat or Mt.Grass) end
 for z = 60, 520, 50 do ball(-345 + rnd:NextNumber(-10, 10), -52 + rnd:NextNumber(-8, 8), z, 112 + rnd:NextNumber(0, 10)); task.wait() end   -- west ridge
@@ -57,6 +57,8 @@ for z = 120, 460, 60 do ball(338 + rnd:NextNumber(-12, 12), -50 + rnd:NextNumber
 for _, h in { { 232, 70, 62, -30 }, { 244, 10, 60, -32 }, { 250, -50, 56, -30 }, { 252, -110, 52, -28 }, { 250, -170, 46, -24 } } do       -- headland: rock, grass on top
   ball(h[1], h[4], h[2], h[3], Mt.Rock); ball(h[1] + 6, h[4] + h[3] - 34, h[2], 38, Mt.Grass); task.wait()
 end
+-- the lighthouse's rock island, straight out from Shop Street
+ball(-8, -22, -262, 30, Mt.Rock); ball(6, -20, -254, 24, Mt.Rock); ball(-24, -20, -268, 23, Mt.Rock); ball(-8, -12, -262, 21, Mt.Grass)
 -- the breakwater: a rock arm from the headland's foot, sheltering the pier
 do
   local a, b = { 172, -12 }, { 112, -108 }
@@ -83,6 +85,5 @@ paint({ { 0, 22 }, { 0, 206 } }, 16, Mt.Cobblestone)                         -- 
 paint({ { -140, 237 }, { 140, 237 } }, 12, Mt.Cobblestone)                   -- High Row
 paint({ { -130, 70 }, { -12, 70 } }, 5, Mt.Pavement); paint({ { 12, 70 }, { 130, 70 } }, 5, Mt.Pavement)   -- Sea Row's path
 paint({ { 60, 244 }, { 60, 338 } }, 5, Mt.Ground); paint({ { -60, 340 }, { 100, 340 } }, 7, Mt.Ground)     -- the track up to Hill Row
-T.WaterWaveSize = 0.15; T.WaterWaveSpeed = 9; T.WaterTransparency = 0.3; T.WaterReflectance = 0.45
-T.WaterColor = Color3.fromRGB(52, 118, 146); T.Decoration = true
+-- Water colour and waves are place-wide (every set shares them), so they are set by the still/recording mood, never here.
 return "Tern Bay land and sea laid"

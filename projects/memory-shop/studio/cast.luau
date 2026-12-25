@@ -1,4 +1,4 @@
--- Memory Shop cast (2026-12-25, written while Studio was recording Streetlight: NOT YET RUN).
+-- Memory Shop cast (2026-12-25; second run, after close views of the first).
 -- Built by RE-DRESSING masters zaiyh already approved (ServerStorage.ED_Cast: real catalog avatars on the slim R6 body,
 -- anime face accessories, 3D shoes) in harbour-town clothes picked by eye from assets/roblox/clothing/memory-shop/*.jpg.
 -- The list is projects/memory-shop/cast.md. RED BELONGS TO THE BIKES: nobody wears red, shoes are plain leather.
@@ -13,20 +13,20 @@ local GREY = C(190, 190, 196)
 --          add = {ids}, tint = hair colour, shoes = { colour } }
 local CAST = {
   Boy      = { from = "Eli", scale = 0.86, shirt = 8866492418, pants = 7019001335, shoes = { C(70, 46, 32) } },                 -- open yellow raincoat with blue stripes, jeans, boots; his own hair
-  Mum      = { from = "Mom", scale = 1.0, shirt = 12427367829, pants = 12194402258, hair = { 83762544978490 }, shoes = { C(120, 96, 84) } },   -- soft blue cardigan, long brown skirt, brown low bun (Eli's face family)
-  Dunn     = { from = "Nate", scale = 1.04, shirt = 4500998761, pants = 12858190817, tint = GREY, shoes = { C(60, 40, 30) } },   -- cream shirt, braces, ribbon tie; round glasses are the master's own; hair tinted grey; no moustache, no cap (not Mr. Pike)
+  Mum      = { from = "Mom", scale = 1.0, shirt = 12427367829, pants = 12194402258, hair = { 14354590833 }, shoes = { C(120, 96, 84) } },   -- soft blue cardigan, long brown skirt, brown low messy bun (the first, 83762544978490, has a beige wrap that reads as a bald patch from behind) (Eli's face family)
+  Dunn     = { from = "A4", scale = 1.04, shirt = 4500998761, pants = 12858190817, tint = GREY, shoes = { C(60, 40, 30) } },   -- cream shirt, braces, ribbon tie; the older man's kind face, round glasses, swept grey hair; no moustache, no cap (not Mr. Pike). First run used Nate: a girl's big eyes on a man's body
   Lady     = { from = "A2", scale = 1.0, shirt = 78511672594669, pants = 7533332734, hair = { 14789515051 } },                  -- white dress, pale blue cardigan, checked skirt, ginger-brown bob
   Husband  = { from = "A1", scale = 1.04, shirt = 5025991901, pants = 6824022827, hair = { 15477920750 } },                     -- olive waistcoat, brown trousers, short dark hair
-  Fisher1  = { from = "OrangeMan", scale = 1.04, shirt = 7195025635, pants = 15230666990, hair = { 103441012455931 }, shoes = { C(50, 44, 40) } },   -- navy jumper, olive waders, black beanie: the one who starts to get up
-  Fisher2  = { from = "Guard", scale = 1.04, shirt = 7195216389, pants = 4877304782, hair = { 103927878165647 }, shoes = { C(50, 44, 40) } },        -- patterned jumper, grey waders, brown beanie: touches his sleeve
-  Fisher3  = { from = "A4", scale = 1.02, shirt = 7195208616, pants = 4876994571, add = { 91060958297674 }, tint = GREY, shoes = { C(50, 44, 40) } }, -- green striped jumper, brown waders, peaked cap over grey hair: the oldest
-  QOldMan  = { from = "Kemp", scale = 1.02, shirt = 14185926639, pants = 6727641062, hair = { 15429386487 } },                  -- olive parka, dark green bucket hat
+  Fisher1  = { from = "OrangeMan", scale = 1.04, shirt = 7195025635, pants = 15230666990, hair = { 103441012455931 }, drop = { "BaseballCap" }, torso = C(44, 54, 68), shoes = { C(50, 44, 40) } },   -- navy jumper, olive waders, black beanie: the one who starts to get up
+  Fisher2  = { from = "Guard", scale = 1.04, shirt = 7195216389, pants = 4877304782, hair = { 103927878165647 }, drop = { "baseball cap" }, torso = C(70, 74, 104), shoes = { C(50, 44, 40) } },        -- patterned jumper, grey waders, brown beanie: touches his sleeve
+  Fisher3  = { from = "S1", scale = 1.02, shirt = 7195208616, pants = 4876994571, add = { 91060958297674 }, tint = GREY, tintName = "Accessory (a)", torso = C(48, 60, 50), shoes = { C(50, 44, 40) } }, -- green striped jumper, brown waders, peaked cap over grey hair: the oldest
+  QOldMan  = { from = "S3", scale = 1.02, shirt = 14185926639, pants = 6727641062, tint = GREY, tintName = "Accessory (a)" },                  -- olive parka, his own hair gone grey (Kemp, the first pick, is a woman)
   QGirl    = { from = "S2", scale = 0.78, shirt = 11841965545, pants = 86137662277651, hair = { 14841713876 } },                -- light blue cardigan, blue skirt, brown bob with bows
-  QWoman   = { from = "LunchLady", scale = 1.0, shirt = 7195238208, pants = 11489207297, hair = { 14354590833 } },             -- cream jumper with apron front, long black skirt, low messy bun (no hairnet)
-  QMan     = { from = "S7", scale = 1.04, shirt = 140735655954969, pants = 10631625405, hair = { 14763639823 } },               -- grey shirt, dark green waistcoat, short messy brown hair
-  Shopkeeper = { from = "S4", scale = 1.04, shirt = 6452810911, pants = 3618575142, hair = { 10714403462 } },                  -- brown waistcoat and tie, white bucket hat: puts out his sign
-  BasketWoman = { from = "A3", scale = 1.0, shirt = 7195070127, pants = 13188099605, hair = { 15279529519 } },                 -- dark green jumper with apron front, dark blue skirt
-  StreetBoy = { from = "S5", scale = 0.8, shirt = 7652307234, pants = 16090876659, hair = { 83127234845602 } },                -- grey-blue jumper with overall, rolled jeans, blue bucket hat
+  QWoman   = { from = "S10", scale = 1.0, shirt = 7195238208, pants = 11489207297, torso = C(108, 100, 96) },             -- knit jumper, long black skirt, her own bun and glasses
+  QMan     = { from = "S8", scale = 1.04, shirt = 140735655954969, pants = 10631625405 },               -- grey shirt, dark green waistcoat, his own short curls
+  Shopkeeper = { from = "S5", scale = 1.04, shirt = 6452810911, pants = 3618575142 },                  -- brown waistcoat and tie, his own short brown hair: puts out his sign
+  BasketWoman = { from = "Kemp", scale = 1.0, shirt = 7195070127, pants = 12858190817, torso = C(38, 56, 48) },                 -- dark green jumper, brown trousers, her own bun
+  StreetBoy = { from = "S9", scale = 0.8, shirt = 7652307234, pants = 16090876659 },                -- grey-blue jumper with overall, rolled jeans, his own hair
 }
 local cache = {}
 local function load(id)
@@ -79,12 +79,13 @@ for _, name in order do
     for _, a in r:GetChildren() do if a:IsA("Accessory") then a:Destroy() end end   -- face accessory, glasses, hats: all off
     for _, d in r.Head:GetChildren() do if d:IsA("Decal") then d.Transparency = 1 end end
   end
+  for _, d in s.drop or {} do for _, a in r:GetChildren() do if a:IsA("Accessory") and a.Name:find(d, 1, true) then a:Destroy() end end end
   local added = {}
   for _, list in { s.hair or {}, s.add or {} } do for _, id in list do
     local a = load(id); local w = a and a:IsA("Accessory") and wear(r, a)
     if w then table.insert(added, w) else report[#report + 1] = name .. " acc " .. tostring(id) .. " failed" end
   end end
-  if s.tint then for _, a in r:GetChildren() do if a:IsA("Accessory") and a:FindFirstChild("Handle") and (isHair(a) or a.Handle:FindFirstChild("HairAttachment")) then local h = a.Handle
+  if s.tint then for _, a in r:GetChildren() do if a:IsA("Accessory") and a:FindFirstChild("Handle") and (a.Name == s.tintName or (not s.tintName and (isHair(a) or a.Handle:FindFirstChild("HairAttachment")))) then local h = a.Handle
     for _, sa in h:GetChildren() do if sa:IsA("SurfaceAppearance") then sa:Destroy() end end
     if h:IsA("MeshPart") then h.TextureID = "" else local sm = h:FindFirstChildOfClass("SpecialMesh"); if sm then sm.TextureId = "" end end
     h.Color = s.tint end end end
@@ -92,6 +93,10 @@ for _, name in order do
     local bc = r:FindFirstChildOfClass("BodyColors")
     if bc then for _, k in { "HeadColor3", "LeftArmColor3", "RightArmColor3", "LeftLegColor3", "RightLegColor3", "TorsoColor3" } do bc[k] = s.skin end end
     for _, p in r:GetChildren() do if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then p.Color = s.skin end end
+  end
+  if s.torso then   -- the knit tops are cut out in front (made for overalls): the body under them takes the jumper's colour
+    local bc = r:FindFirstChildOfClass("BodyColors"); if bc then bc.TorsoColor3 = s.torso end
+    r.Torso.Color = s.torso
   end
   if s.shoes then for _, m in r:GetChildren() do if m.Name == "Shoe" then for _, p in m:GetDescendants() do if p:IsA("BasePart") then
     p.Color = s.shoes[1]; p.Material = Enum.Material.Leather; if p:IsA("MeshPart") then p.TextureID = "" end end end end end end
@@ -119,8 +124,9 @@ local function stand(name, x, z)
   for _, p in m:GetDescendants() do if p:IsA("BasePart") and (p.Name:find("Leg") or p.Parent.Name == "Shoe") then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end
   m:PivotTo(m:GetPivot() * CFrame.new(0, -low, 0))
 end
-local front = { "Boy", "Mum", "Dunn", "Lady", "Husband" }
-for i, n in front do stand(n, (i - 3) * 4.4, -3) end
-local back = { "Fisher1", "Fisher2", "Fisher3", "QOldMan", "QGirl", "QWoman", "QMan", "Shopkeeper", "BasketWoman", "StreetBoy" }
-for i, n in back do stand(n, (i - 5.5) * 4.4, 6) end
+-- three rows of five, 60 studs apart so each can be seen alone: lens at -Z of a row for faces, +Z for backs
+pad.Size = Vector3.new(70, 1, 160); wallp:Destroy()
+for r, row in { { "Boy", "Mum", "Dunn", "Lady", "Husband" }, { "Fisher1", "Fisher2", "Fisher3", "QOldMan", "QGirl" }, { "QWoman", "QMan", "Shopkeeper", "BasketWoman", "StreetBoy" } } do
+  for i, n in row do stand(n, (3 - i) * 4.4, (r - 2) * 60) end          -- left to right as the lens sees them
+end
 return (#report == 0 and "all items loaded" or table.concat(report, "; ")) .. " | " .. #out:GetChildren() .. " cast | " .. table.concat(inventory, "; ")

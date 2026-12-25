@@ -57,7 +57,7 @@ CLOCK = (26, 9)                                                 # harbour clock 
 EMPTY_MOORING = (31, -36)                                       # west side of the pier, half way out: Dad's
 BOATS = [(51, -14, "rowing boat"), (51, -34, "rowing boat"), (51, -54, "sailing dinghy"), (31, -14, "rowing boat"),
          (31, -56, "rowing boat"), (41, -92, "trawler"), (-12, -5, "rowing boat"), (4, -5, "rowing boat")]
-LIGHTHOUSE = (250, -170)
+LIGHTHOUSE = (-8, -262)                                          # on its own rock island, in line with Shop Street, so it closes the view down it
 RULERS = [(-9, 134, "Dunn's door"), (0, 134, "middle of Shop Street"), (41, -60, "on the pier"), (120, 270, "garden path"),
           (0, 46, "on the slope to the quay"), (80, 8, "fishermen's corner")]
 

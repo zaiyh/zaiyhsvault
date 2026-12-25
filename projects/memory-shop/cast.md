@@ -1,7 +1,7 @@
-# Memory Shop: cast (stage 4, on paper)
+# Memory Shop: cast (stage 4)
 
-Started 2026-12-25. Picks are by eye from catalog thumbnails (`assets/roblox/clothing/memory-shop/*.jpg`). Nothing has
-been loaded in Studio yet, so an item can still fail to load or look wrong on the body.
+Started 2026-12-25. Picks are by eye from catalog thumbnails (`assets/roblox/clothing/memory-shop/*.jpg`). What
+changed once they were seen on the body is under "Loaded in Studio" below.
 
 | Who | Built from | Top | Bottom | Head | Reads as |
 |---|---|---|---|---|---|
@@ -42,24 +42,17 @@ Dad is never shown.
 | Fishermen | eyes down, pity |
 | Lady | cheerful (never changes: she does not know what she lost) |
 
-## Which approved master each one is built from (2026-12-25, `studio/cast.luau`, not yet run)
-Every head is one zaiyh has already approved (ServerStorage.ED_Cast); what is new is hair, hat and clothes.
-| Who | Master | Size |
+## Loaded in Studio (2026-12-25 evening, `studio/cast.luau`; sheet `cast-lineup.jpg`, made by `studio/cast_sheet.py`)
+All items load. Changed from the picks in the tables above after close views of the first run:
+| Who | Master now | Why it changed |
 |---|---|---|
-| The boy | Eli | 0.86 |
-| Mum | Mom (Eli's face family), new low bun | 1.0 |
-| Mr. Dunn | Nate, grown to adult size, his own round glasses, hair tinted grey | 1.04 |
-| The lady / her husband | A2 / A1 | 1.0 / 1.04 |
-| Fishermen 1, 2, 3 | OrangeMan, Guard, A4 (grey hair under the peaked cap) | 1.04, 1.04, 1.02 |
-| Queue: old man, girl, woman, man | Kemp, S2, LunchLady, S7 | 1.02, 0.78, 1.0, 1.04 |
-| Street: shopkeeper, woman with a basket, boy | S4, A3, S5 | 1.04, 1.0, 0.8 |
-
-**Mine, his to keep or change at the lineup sheet:** Mr. Dunn is built from Nate (dark skin, round glasses, short curly
-hair gone grey) instead of the "swept grey hair" I wrote first. Reason: the only older-man master is A4, and both
-Mr. Harlan and Mr. Pike came from it; Nate makes Mr. Dunn a different man at a glance and the glasses are already
-his. If the lineup shows a boy's face on a man's body, he goes back to A4 with swept grey hair and no moustache.
+| Mr. Dunn | A4: older face, round glasses, swept grey hair, no moustache | Nate's face is a girl's big eyes on a man's body |
+| Mum | Mom, hair 14354590833 | the first bun has a beige wrap that reads as a bald patch from behind |
+| Fisherman 3 | S1, grey hair under the peaked cap | A4 went to Mr. Dunn |
+| Queue: old man, woman, man | S3 (hair greyed), S10, S8 | Kemp is a woman; hairnet; S7 reads as a girl |
+| Street: shopkeeper, basket woman, boy | S5, Kemp, S9 | S4 is a girl with pigtails; A3 is a man; bald under the hat |
+The knit tops are cut out in front (made for overalls): `torso` paints the body under them in the jumper's colour.
+The boy, the lady, her husband, fishermen 1 and 2 and the queue girl kept their masters.
 
 ## Still to do
-Heads and extras picked 2026-12-25 from `hair2.jpg` and the shirt and trouser sheets (thumbnails only). Men's hair
-was thin in the searches, so three extras wear hats: if a hat leaves a bare head from above, it gets a hair under it.
-Still to do: load all of it in Studio; lineup sheet (front, side, back, above) to zaiyh.
+Emotion faces (table above); fisherman 3 must lose his grin. zaiyh has not answered on the lineup yet.

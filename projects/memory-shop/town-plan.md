@@ -49,11 +49,12 @@ Three flat terraces joined by grass banks, so every acted beat stands on flat gr
 | **Dad's shed** | Dad, once | sky blue, white door; inside, exactly forty red bikes, his bench, net hooks, yellow oilskin |
 | The quay | everyone | harbour clock, pier with boats and ONE empty mooring (Dad's), the three fishermen's corner outside the net loft, open fish market, two boat sheds |
 | Chapel and bell tower | the town | the top of the skyline when you look up Shop Street |
-| Lighthouse and breakwater | the town | what closes the view when you look down Shop Street to the sea |
+| Lighthouse | the town | on its own rock island straight out from Shop Street (moved 2026-12-25: on the headland it was out of frame), so it closes the view down the street |
+| Breakwater | the town | shelters the pier |
 
 ## What you see from the story's wides
 - **Down Shop Street (s6 "In my town,")**: shop signs both sides, the street dropping to the quay, the pier and clock,
-  the breakwater, the lighthouse on the headland, open sea.
+  the lighthouse on its rock, open sea (lens about 18 above the road; at eye level the slope hides the water).
 - **Up Shop Street**: the steps, High Row's roofs, the chapel tower, pine hills.
 - **The pier at six and seven (s25-s29)**: boats on both sides, one gap, the town stacked up the hill behind in three rows.
 - **The garden (s33)**: the kitchen's warm window, the path, bean canes, the big blue shed, the hill behind it.

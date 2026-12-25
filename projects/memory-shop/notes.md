@@ -151,3 +151,12 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   ServerStorage.MS_Cast, lineup at x = 61000; copied from Streetlight's loader, NOT RUN; its return lists every rig's
   accessories so a hat that did not replace the hair shows on the first run). Master for each is in cast.md.
   Mr. Dunn from Nate is my pick, flagged in cast.md for the lineup sheet.
+
+## Studio build, 2026-12-25 from about 18:47 (place 3newwwww, saved by the Streetlight chat first)
+- Tern Bay's land and layout ran first time. Added `land.luau` (586 trees and bushes, Sea Row gardens, allotments, orchard,
+  gorse): the first still had bare hills and empty lawns. Lighthouse moved to a rock island in line with Shop Street.
+- Place-wide water and lighting belong to every video here: terrain.luau no longer sets them, and `peek.py` keeps the
+  values before each still and puts them back (original values: `out/memory-shop/globals_before.txt`).
+- From eye level on Shop Street the sea is hidden by the slope: s6 needs its lens about 18 above the road.
+- Sent: `tern-bay-layout.jpg` (beside frame 00008), then `cast-lineup.jpg`. No answer to either yet.
+- ETA given to zaiyh at 18:53: V1 about 23:00, V2 about 09:00-10:00, final about 2 h after his V2 yes.
