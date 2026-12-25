@@ -13,6 +13,14 @@ Start here in a new chat. Vault: github zaiyh/zaiyhsvault, folder game-design/st
 - **FEATURE FREEZE since 2026-12-24** (zaiyh: "Yes freeze we have to save stuff for updates"). Until the game is published: only bug fixes, testing and publish steps.
   A new idea goes into "Saved for updates" in FEATURE-IDEAS-2026-12-22.md, it is not built. Next: his playtest with PLAYTEST-6-CHECKLIST.md. Only zaiyh lifts the freeze.
 
+## 2026-12-24, 10:50 PM: QUICK TEST BY ZAIYH + PRACTICE MELTDOWN FIX (saved, 5,206 valid / 0 invalid, fix never played)
+- zaiyh played about 2.5 minutes (Videos/2026-12-24 22-23-56.mp4): "So far it looks a lot better." No Verse runtime errors in the log. Memory 199.7 of 300 MiB (Windows).
+- Seen working: prices over the monsters, buying one, DEEP FREEZE with snow and Yetling, the code pad opening, the Lab Store screen, collecting from the pad, levelling a monster up, the Saturday board's text in its strip.
+- Fixed: the practice meltdown counted from when the server woke up (about 12 min before the game began), so it would have come at about minute 9, not 21. GameStart in monster_lab_game.verse. The real Saturday event uses the
+  real clock and was never wrong.
+- Not a bug: a ??? about a minute in. The test schedule drops one titled top monster per event (RunEvent), off when MeltdownTestAt is -1.
+- Small, not changed: the message in the middle of the screen can sit on top of a monster's price when you stand close, and big price labels run behind the logo. zaiyh to say if it bothers them.
+
 ## 2026-12-24, 7:50 PM: MORE CODES + BUG HUNT (saved, 5,206 valid / 0 invalid, never played)
 - Code pad now knows 4 codes, each once per player: 1000 = $25K, 1313 = +5 luck, 7777 = the wheel's wait is skipped (kept for later if a free spin is already waiting),
   3333 = 1 free fusion. List: CodeList in monster_lab_game.verse. Run uefn/codes_check.py after changing it: all luck codes together must stay under the first rebirth (10 luck).
