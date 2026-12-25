@@ -122,7 +122,7 @@ recording 1.25 h (1 h per minute), final 0.5 h. Total 4.75 h. At 1:26 the record
 - `studio/SLMove.lua`: everything tagged Sway / Spin / Drift moves as a function of time (256 swaying, the mill wheel, 44 drifting). Call `Move.at(t)` each frame in the shots script.
 - Look gate: `studio/SLGateStills.lua` (sets lane, kitchen, hall, dinner; cameras in plan coords) + `studio/gate_set.sh`. The Studio window must be MAXIMIZED or the stills come back with black bars.
 - Look gate results so far (street set, 6 stills with cast): first run failed 9 of 14 tune_check measures (too blue: warmth 0.02; brick and cobbles 1.7x Old Souls' detail; 5 small lights a frame against 40-70). Changes made: `wick` mood warmer and less hazy, lamp pools and glows up (`studio/wick_light.luau`, rerun after buildings), a star dome (`library/sets/wickham/stars.luau`), recorder soften on (REC_SOFT=1) with a little grain. Best hand-tuned run: 4 fails (warmth 0.175, p99 0.82, small lights 12, grain) and look_check black +5 points. `tune_search.py` now honours REC_SOFT so the search can finish the job. Kitchen, hall and dinner not graded yet.
-- Faults seen in the gate stills, still open: kitchen and dining room are flat orange; the dinner table is part-built cylinders (tureen, jug) that read as blocks; Dad5 has red eyes and Kid5a a modern grin (their masters' faces); Mum's arms stick out stiff at the counter; the window bars cross Mum's face from outside.
+- Faults seen in the gate stills (2026-12-24): kitchen and dining room are flat orange; the dinner table is part-built cylinders (tureen, jug) that read as blocks; Dad5 has red eyes and Kid5a a modern grin (their masters' faces); Mum's arms stick out stiff at the counter; the window bars cross Mum's face from outside. (2026-12-25: props rebuilt, Mum posed at the lunchbox, stills moved to the plan's angles: see the 01:00 section. The family's faces stay: zaiyh approved the cast sheet and the plan shows them small or laughing.)
 - Shot plan on paper: `shots.md`, 65 shots, 0.93 a second, median 1.04 s, mix W 23 / F 26 / M 23 / I 18 / C 9. Rows live in `studio/mkplan.py`. Waiting for plan_yes. Open points listed at the top of shots.md (voice says "shed" but the set is the works; Pike's relief face not drawn; the boy in Pike's cap at the end is my addition).
 
 ## 2026-12-24 (night) plan approved; first scene (V1, s1-s7) staged
@@ -212,6 +212,31 @@ inside the hall; no fireflies, no cat on a wall, no washing in view.
 
 **Time.** 23:10-00:50: 1 h 40 min for the street's look numbers, the motion number and three partial re-recordings.
 The first scene took 3 h 43 min from the plan's approval (21:07) against a 0.5 h budget line.
+
+## 2026-12-25 01:00 on: the indoor rooms, while the first scene waits for `v1_yes`
+Nothing after s7 is staged or recorded before his yes. This is stage 3 work that was still open.
+- **Found:** the kitchen and the dining room were dressed with plain shapes (cylinders for plates, cups, kettle, tureen
+  and jug, a box lampshade at head height, neon balls for candle flames, a flat neon panel for the fire). Rebuilt in
+  `library/sets/wickham/interiors.luau` with a small kit: ladder-back chairs, stepped enamel pendants (1 stud drop in
+  the kitchen, 1.5 over the table), copper kettle with spout, handle and steam, iron pan, mugs with handles, banded
+  plates, place settings, a round loaf and slices, apple, jam jar, brass candlesticks with particle flames, an open
+  soup tureen with ladle and steam, jug, a roast for Dad to carve, bread basket, a brick hearth with logs and a
+  particle fire. Rebuild: `run_wick.py props+interiors`, then `studio/interior_light.luau`.
+- **The lunchbox** is now `Interiors.Kitchen7.Counter.Lunchbox` (a Model: black tin, white lines, handle, clasps),
+  and it OPENS: `Lid` is a Model pivoted on the hinge (attributes HingeY, HingeZ on the box). It replaces the catalog
+  mesh in `SL_Kit` for every shot (that mesh cannot open; s9 and s58 need the lid).
+- **Counter layout** (Mum stands at room x 2.4 facing the window): cloth with two slices straight in front of her,
+  the open lunchbox and the apple to her left, her tea and two plates further left, board, loaf, knife and jam to her
+  right. R6 arms hide the hands from either side, so the s9 insert is shot from the window end of the counter.
+- **Room coordinates:** kitchen plan x = -22.5 - lz, z = 150 - lx; dining room plan x = -23.5 - lz, z = 131 - lx
+  (lx along the front wall, lz into the room from the street); both floors at y 9.42.
+- **Look stills are the plan's own angles now** (`SLGateStills.lua`). Two plan rows do not fit their room and get
+  solved when those scenes are staged: s9 asks for the dead lamp through the window above her hands (from the counter
+  insert the lamp head is 46 degrees off the lens: s8 or s10 can carry the lamp instead), and s27 asks for a lens
+  behind Dad (the wall is half a stud behind his chair: move the table east or shoot past his room-side shoulder).
+- Grade search (`tune_fast.py`, 45 tries a room) running for kitchen, dining room and hall; then the official stills.
+- Mr. Pike needs three new faces before the hall scenes: tired talking (s32), relief (s50, a close-up) and relief
+  talking (s51). His face is the accessory `Accessory (Meshes/nladeAccessory)`, texture 106061474953489.
 
 ## Time spent (clock times of his messages; 4 h budget from 13:00)
 - 13:00-16:25 ideas, script with his three rounds of notes (compare with Old Souls, animation carries the tension,

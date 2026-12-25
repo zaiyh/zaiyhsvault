@@ -186,16 +186,19 @@ end, cams = {
   { V = { 2, 15, 196 }, L = { -2, 9, 110 } },                   -- back down the street
   { V = { 5, 12.6, 141 }, L = { -12, 13.5, 148 } },             -- number 7 and its lamp, the boy on the road
 } }
+-- Kitchen and dining room in each house's own coordinates (lx along the front wall, lz into the room from the street):
+-- kitchen plan x = -22.5 - lz, z = 150 - lx; dining room plan x = -23.5 - lz, z = 131 - lx; both floors at y 9.42.
+-- The stills are the plan's own angles (s8 from the back corner, s9 the counter insert, s10 behind Mum to the boy).
 SETS.kitchen = { mood = "kitchen", stage = function()
-  local m = at("Mum", -19.7, 147.6, -10, 147.6, 14, "breathing_idle", 0.3); bend(m, 8, 0); arm(m, "R", 40, 30); arm(m, "L", 40, 30); mface(m, "happy")   -- at the counter under the window, hands on the lunchbox
-  local b = at("Boy", -24.5, 149.5, -19.7, 147.6, 14, "breathing_idle", 0.6); bface(b, "worry")
+  local m = at("Mum", -19.7, 147.6, -10, 147.6, 14, "breathing_idle", 0.3); bend(m, 10, 0); arm(m, "R", 38, -26); arm(m, "L", 38, -26); head(m, -14, 0); mface(m, "flat")   -- at the counter under the window, both hands at the lunchbox, eyes down
+  local b = at("Boy", -18.9, 153.2, -19.7, 147.6, 14, "breathing_idle", 0.6); bface(b, "worry")                                                                -- just inside the front door, watching her
 end, cams = {
-  { V = { -11, 14.2, 146.6 }, L = { -19.9, 14, 147.6 } },        -- from the verge through the window: Mum at the counter
-  { V = { -12.5, 14.6, 149.2 }, L = { -19.9, 14, 147.6 } },    -- Mum from the side
-  { V = { -27.4, 13.8, 155 }, L = { -19, 13, 147.5 } },          -- across the kitchen to the window and the lamp outside
-  { V = { -20.0, 13.1, 150.2 }, L = { -24.5, 13.2, 149.5 } },   -- the boy watching her
-  { V = { -27.2, 14.2, 145 }, L = { -19.5, 13, 150 } },          -- from the back corner
-  { V = { -18.2, 15.6, 150.6 }, L = { -18.8, 12.8, 147.6 } },   -- her hands on the counter
+  { V = { -17.25, 12.62, 145.9 }, L = { -18.5, 12.5, 148.0 }, f = 58 },  -- s9: from the window end of the counter back at her hands, the bread and the open lunchbox; her lower face at the top
+  { V = { -24.0, 13.12, 145.1 }, L = { -18.9, 12.72, 151.6 }, f = 60 },  -- s10: past Mum's back to the boy by the door
+  { V = { -27.4, 13.62, 153.9 }, L = { -18.5, 12.62, 148.4 } },          -- s8: from the back corner to the counter and the window
+  { V = { -20.4, 12.82, 149.6 }, L = { -18.9, 13.1, 153.2 } },           -- the boy watching her
+  { V = { -18.9, 13.02, 151.0 }, L = { -27.1, 12.72, 147.0 } },          -- across the kitchen to the range: kettle, pan, fire door
+  { V = { -25.5, 13.2, 147.5 }, L = { -23.7, 12.6, 153.5 } },            -- the table set for one, the shelf, the coats
 } }
 SETS.hall = { mood = "hall", stage = function()
   local b = at("Boy", -1, 252.5, -1, 258, 22, "breathing_idle", 0.2); head(b, 14, 0); bface(b, "awe")
@@ -216,7 +219,7 @@ end, cams = {
   { V = { -10.6, 14.4, 130.2 }, L = { -21.9, 13.8, 127.4 } },    -- from the street through the window, their lamp side
   { V = { -28, 15.2, 133 }, L = { -20.5, 13.2, 126.5 } },        -- the table from the back corner
   { V = { -24.4, 14.0, 131.2 }, L = { -19.1, 13.6, 129.4 } },   -- a child, the dark window behind
-  { V = { -23.0, 13.3, 128.9 }, L = { -21.9, 14.4, 132.3 } },   -- Dad at the end of the table
+  { V = { -25.7, 13.82, 130.6 }, L = { -19.9, 12.62, 126.6 }, f = 52 },   -- s27's look: across the table to the children, the window behind them (the wall is a hand behind Dad's chair: no lens fits there)
   { V = { -17.0, 15.6, 133.4 }, L = { -23.5, 13.2, 126 } },        -- over the children to the room
   { V = { -22.4, 13.4, 126.6 }, L = { -25.3, 13.7, 124.5 } },     -- Gran by the fire
 } }

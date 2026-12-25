@@ -47,6 +47,12 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 7. Look at every extra front AND back at shot distance in the set's own light (Streetlight: a cream shirt read as a
    bare back under warm lamps).
 
+8. Props are checked in a close still the hour a room is built (Streetlight: two rooms sat for a day with cylinders
+   for plates and kettle, a box lampshade and neon-ball flames). A part-built prop needs a silhouette part (handle,
+   spout, rim, lid), a second colour or material and stepped ends; flames and steam are particles.
+9. Look stills are the plan's own camera rows for that set. Inserts of hands at work are shot from in front of the
+   person (R6 arms hide the hands from either side), and props are laid so that lens has a clear line.
+
 ## Checklist
 - [ ] Every set dressed, signed, lit, walls + ceiling
 - [ ] Each set has its own mood (Moods.lua) and its own grade (setgrade.json)

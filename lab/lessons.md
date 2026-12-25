@@ -5,6 +5,24 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight: the two indoor rooms were dressed with plain shapes (found by me before their scenes, not a rejection)
+- The kitchen and the dining room had cylinders for plates, cups, kettle, tureen and jug, a box for a lampshade and
+  neon balls for candle flames, though the rules against exactly that were already in stage 3 (Back Row "why didn't
+  you make the model for a shoe?", One More Second "bland models"). They were built in the town rush and only the
+  hall went to zaiyh. Rule: a room's props are checked in a close still at shot distance the hour the room is built,
+  not when its scene comes up. Kit now in `library/sets/wickham/interiors.luau` (kettle, pan, mug, plate, setting,
+  loaf, slice, apple, jar, candle, tureen, jug, roast, basket, pendant, ladder-back chair, a tin lunchbox that opens).
+- What makes a part-built prop read as a thing: a silhouette part (handle, spout, lid knob, rim), a second colour or
+  material, and ends stepped in (a cylinder plus two smaller end discs reads as a bevel). Fire and steam are particles,
+  with a small neon core in a candle flame because particles vanish behind glass.
+- R6 arms are a stud wide and stand 1.5 studs out from the body: from either side of a person at a counter an arm
+  hides what the hands are doing. An insert of hands at work is shot from IN FRONT (the far side of the counter),
+  and the props are laid so the lens has a clear line: the open lid of a box stands on the far side from the lens.
+- A lens does not fit behind a chair that stands a hand from a wall, or between two people at a table. Look stills
+  use the plan's own camera rows, and a row that does not fit the room is found on the still, not on recording day.
+- A hanging lamp at 2.4 studs below a 7.6 stud ceiling is at head height; a room pendant hangs 1 stud, a table
+  pendant 1.5. The lamp's inside is never white (the bulb is a hand away).
+
 ## 2026-12-25 Streetlight: three traps on the first scene's look and motion numbers (found by me, not a rejection)
 - A darker set lowers the motion number. video_check reads the RAW frames; I moved the street's darkening out of the
   grade into Studio (exposure 0.6 -> 0.0, lamp light x0.72) and the same animation fell from 74% to 66% of Old Souls
