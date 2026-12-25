@@ -8,6 +8,11 @@
   another map's thumbnail, anything that isn't in the game.
 - Two thumbnails can be tested against each other (A/B test). The winner is the one more people click.
 
+## Same art or five different pictures? (zaiyh asked, 2026-12-24)
+Same art. Epic calls them one thumbnail in different shapes: landscape for Discover and the creator page, portrait for feature spots and phones, art-only so Fortnite can lay the logo on top itself. A player normally sees one of them.
+Epic has no rule that they must match; this is our choice, so people recognise the game everywhere. Different pictures belong in the three gameplay screenshots, the lobby background and the trailer.
+The "art and logo" slot: ours says TAKE HIM! instead of the name. Steal the Brainrot's Christmas picture has no name on it either, and went up after the rule started.
+
 ## The A/B test (Epic's page read in full 2026-12-24)
 - Set up while publishing; needs its own landscape, portrait and logo for each side. Half the players see A, half see B, each player always the same one.
 - Counts views, clicks and clicks per view. Clear winner = 90% sure. A few days to two weeks, 90 days at most. No clear winner by then: A (uploaded first) stays.
@@ -36,7 +41,7 @@ could count as a gambling reference and has "CASH" on it.
 - `v3/option_A.jpg` Common to ???: Gloop is a real Common, Spiral Lord a real ???.
 - `v3/option_B.jpg` "TAKE HIM!": the Void hand from the Item Shop in front of a real lab (hand and words are zaiyh's pick).
 - `v3/option_C.jpg` Spiral Lord and the game name.
-Made with `thumb_render.py` (Blender cut-outs) and `make_thumbs_v3.py` (words, colours, layout). After zaiyh's pick: the other four pictures.
+Made with `thumb_render.py` (Blender cut-outs) and `make_thumbs_v3.py` (words, colours, layout). zaiyh picked B (2026-12-24); all five pictures are in `final/`.
 
 ## Sources
 - https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative
