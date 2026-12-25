@@ -431,11 +431,6 @@
 "gain": -6
 },
 {
-"type": "book_thud",
-"t": 32.571,
-"gain": -8
-},
-{
 "type": "ship_creak",
 "t": 32.8,
 "gain": -8,
@@ -477,11 +472,11 @@
 "type": "wind_soft",
 "t": 42.12,
 "gain": 2,
-"dur": 1.13
+"dur": 1.0
 },
 {
 "type": "pop_soft_in",
-"t": 44.077,
+"t": 43.267,
 "gain": -10
 },
 {

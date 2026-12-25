@@ -119,7 +119,10 @@ local GREY, DUST = Color3.fromRGB(150, 150, 156), Color3.fromRGB(176, 170, 156)
 -- the old man's cap sits just over his hair (his hair's spikes came through it)
 for _, p in { CAST.Pike, workspace:FindFirstChild("SLActors") and workspace.SLActors:FindFirstChild("Pike") } do if p and not p:GetAttribute("CapFit") then p:SetAttribute("CapFit", true)
   local cap, hair = p["Accessory (default)"].Handle, p.BoyMessyHair.Handle; hair.Size = hair.Size * 0.95; cap.Size = cap.Size * V(1.06, 1.06, 1.04)
-  local w = cap:FindFirstChild("AccessoryWeld"); if w.Part0 == cap then w.C0 = CFrame.new(0, -0.05, 0) * w.C0 else w.C1 = CFrame.new(0, -0.05, 0) * w.C1 end end end
+  local w = cap:FindFirstChild("AccessoryWeld"); if w.Part0 == cap then w.C0 = CFrame.new(0, -0.05, 0) * w.C0 else w.C1 = CFrame.new(0, -0.05, 0) * w.C1 end end
+  if p and not p:GetAttribute("CapFit2") then p:SetAttribute("CapFit2", true)   -- loose locks showed inside the brim: the cap down over them, the hair a little flatter
+    local cap, hair = p["Accessory (default)"].Handle, p.BoyMessyHair.Handle; hair.Size = hair.Size * V(1, 0.93, 1)
+    local w = cap:FindFirstChild("AccessoryWeld"); if w.Part0 == cap then w.C0 = CFrame.new(0, 0.09, 0) * w.C0 else w.C1 = CFrame.new(0, 0.09, 0) * w.C1 end end end
 local STRON = nil   -- the string lights over the street: out at sunrise only (the state is kept, so the parts are touched only when it changes)
 local function strings(on) if on == STRON then return end; STRON = on
   for _, d in WK.Strings:GetDescendants() do if d:IsA("Light") then d.Enabled = on elseif d:IsA("BasePart") and d.Material == Enum.Material.Neon then d.Transparency = on and stamp(d, "T0", d.Transparency) or (stamp(d, "T0", d.Transparency) and 1) end end end
@@ -129,7 +132,7 @@ local function bulbs8(on) if on == B8ON then return end; B8ON = on
   for _, d in B8 do d.Transparency = on and d:GetAttribute("T0") or 1 end end
 local ENDTAGS, TAGON = {}, true   -- the plates of the last three columns: blank in s65 only, so nobody can stop the video and read whose switch it is
 for r = 0, 15 do for k = 17, 19 do local w = WALL:FindFirstChild("Sw_" .. r .. "_" .. k); local g = w and w:FindFirstChild("Tag") and w.Tag:FindFirstChildOfClass("SurfaceGui"); if g then g.Enabled = true; ENDTAGS[#ENDTAGS + 1] = g end end end
-local function endTags(on) if on == TAGON then return end; TAGON = on; for _, g in ENDTAGS do g.Enabled = on end end
+local function endTags(on) if on == TAGON then return end; TAGON = on; for _, g in ENDTAGS do g.Enabled = on end; for _, d in WALL:GetDescendants() do if d:IsA("BasePart") and d.Name:find("^Bootee") then d.Transparency = on and 0 or 1 end end end   -- (and the tiny bootee, a pink speck at the far end of that lens)
 local function world(T)
   lampSet("Lamp_7", T < T7OFF and wake(T, T7ON) or (T < T7STAY and (1 - up(T, T7OFF, 0.12)) or wake(T, T7STAY)))
   lampSet("Lamp_5", T < T5ON and die(T, T5OFF) or wake(T, T5ON)); lampSet("Lamp_Bakery", 0); lampSet("Lamp_Pike", die(T, TPIKE))
@@ -563,7 +566,7 @@ sh(54, "hall", "in my hands", function(t, u, d, T)   -- it lands level in his ar
 end)
 sh(55, "hall", "you pick now", function(t, u, d, T)   -- the old man at the boy's back, his hand coming down on the free shoulder, end on to the lens (the only side of an R6 arm that shows a hand), and squeezing once; the boy looks round and up at him, the ladder on his other shoulder
   local h = up(t, 0, 0.14); local sq = pulse(t, 0.38, 0.08, 0.52, 0.1); local lk = up(t, 0.55, 0.16)
-  local b = boyAt(-0.1, 243.6, 105, FH, "dread", carryPose(1, { HU = 4 + 14 * lk, HT = 30 * lk, DY = -0.06 * h - 0.05 * sq }), T); ladderIn(b, CARRY)
+  local b = boyAt(-0.1, 243.6, 105, FH, "dread", carryPose(1, { LA = { 10 - 4 * sq, 4 }, HU = 4 + 14 * lk, HT = 30 * lk, DY = -0.06 * h - 0.05 * sq }), T); ladderIn(b, CARRY)
   pikeAt(-3.0, 242.05, 90, "tired", { RA = { 122 - 27 * h - 3 * sq, 5 }, LA = { 8, 2 }, HU = -10, HT = -24 }, T)
   key(1, Wp(-3.4, 248.5, 21.0), Wp(-2.9, 242.2, 19.8), 0.7, WARMK, 26)
   return path(Wp(-0.9, 249.9, 19.6), Wp(-1.15, 243.4, 19.0), 50, 0.10, u, T)
@@ -587,7 +590,9 @@ sh(57, "dawn", "he was gone by sunrise", function(t, u, d, T)   -- his window at
 end)
 sh(58, "morning", "mum packed my lunch", function(t, u, d, T)
   lunch(up(t, 0.68, 0.14), up(t, 0.3, 0.24)); local w = 9 * math.sin(t * 15) * (1 - up(t, 0.3, 0.1)); local Pz = counterHands(t, T, 0, 0); Pz.RA[1] += w; Pz.LA[1] += -w + 18 * pulse(t, 0.28, 0.12, 0.8, 0.1); Pz.HU = -10
-  local m = mumAt(MX, MZ, 0, nil, "happy", Pz, T); after(function() local hp = m.Head.Position; key(1, hp + V(-0.8, 3.6, 0.8), hp, 1.6, WARMK, 30); key(2, Wp(-16.6, 144.9, 16.2), hp + V(0, 0.35, 0), 1.9, Color3.fromRGB(255, 176, 60), 26) end); return counterCam(u, T)   -- a warm top light: her dark hair stays brown through the grade's blue shadow step
+  local m = mumAt(MX, MZ, 0, nil, "happy", Pz, T); after(function() local hp = m.Head.Position; key(1, hp + V(-0.8, 3.6, 0.8), hp, 1.6, WARMK, 30); key(2, Wp(-16.6, 144.9, 16.2), hp + V(0, 0.35, 0), 1.9, Color3.fromRGB(255, 176, 60), 26)
+    local a = up(t, 0.3, 0.24); if a > 0 and a < 1 then local arm = m["Left Arm"]; local he = arm.CFrame * V(0, -arm.Size.Y / 2, 0); he += (Wp(-17.25, 144.95, 13.7) - he).Unit * 0.5 - V(0, 0.22, 0); local w = math.sin(math.pi * a); local c0 = APPLE[1][1].Position; for _, x in APPLE do x[1].CFrame += (he - c0) * w end end   -- the apple rides at the end of her hand into the box
+  end); return counterCam(u, T)   -- a warm top light: her dark hair stays brown through the grade's blue shadow step
 end)
 sh(59, "morning", "the next day too", function(t, u, d, T)
   lunch(1, 1, true); local bx = prop("ShutBox", function() local m = LB:Clone(); m.Napkin:Destroy(); m:PivotTo(LBHOME); m.Lid.CFrame = m:GetAttribute("Hinge") * CFrame.Angles(rad(m:GetAttribute("ShutDeg")), 0, 0) * m:GetAttribute("LidRest"); m.PrimaryPart = nil; m.WorldPivot = CFrame.new(m.Box.Position); return m end)

@@ -77,13 +77,13 @@ layer("electric_crackle", c(25) + 0.4, c(25) + 0.62, 4); hit("pop_soft_in", c(25
 hit("kids_laugh", c(26) + 0.02, -6, len=0.62); lamp_out(c(27) + 0.3, -3); hit("kids_laugh", c(27) + 0.06, -12, **{"from": 1.55, "len": 0.6})
 clunk(c(28) + 0.18, 1); steps(-8, c(28) + 0.68, c(28) + 0.96)                               # pulled back down; two steps back
 # ---- s29-s34 Mr Pike
-hit("crowd_gasp", c(29) + 0.13, -6); hit("book_thud", c(29) + 1.15, -8)                     # the voice behind him; he backs into the bench
+hit("crowd_gasp", c(29) + 0.13, -6)                                                          # the voice behind him
 creak(c(30) + 0.06, -8, 0.0, 0.6, 0.15); hit("book_thud", c(31) + 0.72, -10)                # the armchair; the mug set down
 steps(-12, c(34) + 0.78, c(34) + 1.05)
 # ---- s35-s44 the names, the dust, the pull
 hit("pop_soft", c(35) + 0.54, -12); hit("pop_soft_in", c(35) + 1.02, -12)
 hit("pop_soft", c(38) + 0.32, -10); layer("wind_soft", c(39), c(40), 2)                     # his eyes catch on it; the draught on the cobweb
-hit("pop_soft_in", c(40) + 0.88, -10); hit("pop_soft", c(42) + 0.41, -8)                    # the empty tag holder; her finger taps the lid
+hit("pop_soft_in", c(40) + 0.2, -10); hit("pop_soft", c(42) + 0.41, -8)                    # the empty tag holder; her finger taps the lid
 creak(c(43) + 0.62, -2, 2.7, 0.5, 0.1); hit("lantern_creak", c(43) + 0.68, -4)              # the old handle gives, grinding
 clunk(c(44) + 0.01, 0)                                                                      # 'Click.'
 # ---- s45-s56 it stays on; his own goes out; the ladder

@@ -102,7 +102,7 @@ local function bobj(m)
     P(m, "Sill", V(ww + 0.9, 0.35, 0.9), fc * CF(0, -hh / 2 - 0.18, -0.3), o.stone or stone, M.Slate)
     for _, e in { -1, 1 } do P(m, "FrameV", V(0.28, hh, 0.3), fc * CF(e * (ww / 2 - 0.14), 0, -0.1), col, M.Wood) end
     P(m, "FrameMid", V(0.2, hh, 0.22), fc * CF(0, 0, -0.12), col, M.Wood)
-    for _, yy in { -hh / 2 + 0.14, 0, hh / 2 - 0.14 } do P(m, "FrameH", V(ww, 0.24, 0.24), fc * CF(0, yy, -0.12), col, M.Wood) end
+    for _, yy in { -hh / 2 + 0.14, 0, hh / 2 - 0.14 } do local up = yy > 0 and 0.06 or 0; P(m, "FrameH", V(ww, 0.24 + up, 0.24), fc * CF(0, yy + up / 2, -0.12), col, M.Wood) end   -- the top bar runs up into the stone: 0.02 short of it, every window in the town showed a twinkling line
     local pn
     if lit == 3 then pn = P(m, "PaneGlass", V(ww - 0.3, hh - 0.3, 0.08), fc * CF(0, 0, -0.03), C(200, 220, 235), M.Glass); pn.Transparency = 0.82; pn.CastShadow = false
     elseif lit == 1 or lit == 2 then

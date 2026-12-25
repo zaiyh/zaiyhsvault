@@ -333,3 +333,7 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 - s65: the plates of the last three columns go blank in this shot only (`endTags`), so no name can be read when paused.
 - s55 Pike stands beside the boy and reaches across; s40 he points first, then shows his face from ~0.6 s; s29 ends over
   his shoulder; s30 lens up, blanket low; s22 lens back, whole head in; s62 bulbs in front of the dead lamp out.
+- Reviewer round 3 (last): 7 small faults, all fixed on stills. The big find: EVERY window of the town (over 200) had its top
+  frame bar 0.02 short of the stone above it (`FrameH`, attribute `Slit0` = old size): a dashed line that twinkles on a moving
+  lens. Closed on the live set and in `library/sets/wickham/common.luau`. Chair throw 0.2 forward (`Fwd`), the mug's tea hidden,
+  one of each overlapping washing pair slimmed 0.03 (`Zf0`), `CapFit2`. zfight_scan PASS afterwards.
