@@ -5,6 +5,15 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Streetlight final (V3 approved: "Yes, it's final"): what cost the time, about 30 h against a 4 h budget (written by me, not a rejection)
+- The town was rebuilt several times before its layout was right (streets too narrow, too empty, houses not in rows). Show a
+  plan of the streets beside Old Souls and get a yes BEFORE building any house.
+- 27 late cuts and a sign that changed colour inside a shot were found only after the long recording, so many frames were
+  recorded twice. Run cut_scan and look at first/+2/+15/last frames of each set's shots before it.
+- Rooms, props and wall flicker were fixed at the end instead of when each room was built.
+- The sound was never played to zaiyh before the full draft, so its two faults came last. I cannot hear: measure clicks and
+  build-ups (projects/streetlight/studio/swell_check.py) before sending the first clip with sound.
+
 ## 2026-12-25 Streetlight V2 draft: zaiyh: "It looks good. However, I don't care for the risers you added. The clicking sound effect in the beginning was hard."
 - What I did: no file labelled riser was in the mix, but I wrote the lamp's electric buzz to get louder shot by shot over the
   first 5 s, ending in the lamp's pop. A layer that builds to a hit IS a riser, whatever its file name. My check only

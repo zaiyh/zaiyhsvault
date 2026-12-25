@@ -342,3 +342,8 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 - zaiyh on V2: "It looks good. However, I don't care for the risers you added. The clicking sound effect in the beginning was hard."
 - Picture copied from V2 (`studio/swap_sound.sh`). Lamp fizz at one level with `electric_soft`, clock with `clock_soft`; steam fizz, snaps and three short wind gusts removed; shed door 6 dB softer. `studio/swell_check.py` measures build-ups and clicks.
 - Still open: right to use the two songs on YouTube.
+
+## Final (2026-12-25)
+- zaiyh: "Yes, it's final" (V3, 65 shots, 72.0 s). Upload file: `renders/streetlight/Streetlight V3 final.mp4`; phone copy beside it.
+- Not confirmed: the right to use the two songs on YouTube. Not saved: the fixes made by hand in the Studio place.
+- Open for next time: camera zoom 1.52x, acting motion 0.71x, warmth 2.16x Old Souls; kitchen tune_check FAIL; about 30 h against a 4 h budget.
