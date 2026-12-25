@@ -6,7 +6,7 @@ an approved shot plan on paper while Roblox Studio is busy with Streetlight and 
 ## Decisions so far
 - Length: about 35 s (zaiyh: "let's do about 35 seconds") = about 120 words, at least 32 shots.
 - Idea picked by zaiyh from five pitches: "Do 1, 2 and 4. Script the raffle, blue door and class photo; leave the other two". See `idea.txt`.
-- Script draft 2 (second pass done, script_check clean on rhythm and uniqueness): 119 words = 0:35. Title offered first: "Don't Count The Class Photo 📸".
+- Script draft 2 (second pass done, script_check clean on rhythm and uniqueness): 119 words = 0:35, draft 3 adds the stake "Count it, and the extra one has to go" and the last line "Tomorrow, she gets the whole chair". Title offered first: "Don't Count The Class Photo 📸".
 - Sent to zaiyh for `script_yes` on 2026-12-25 with title options, hooks, the 10/10 table and the one round of questions. No answer yet.
 - Story changes from the pitch, flagged to zaiyh: the lunch tray clue is replaced by his little sister Junie being in his class this year and sitting on half her chair; roll call kept.
 
