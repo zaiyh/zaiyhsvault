@@ -90,3 +90,17 @@ Of the 19 pass-3 faults: 11 fixed, 8 partly or not. New or left, with what was d
 12. s24 his shoulder too low for her close-up. Foreground is the red sleeve of the hand he still holds half up. Needs a still.
 Also: the classroom photo keeps its glare to the end of the video; cast.md lists the three mouths and Junie's shots.
 Count unchanged: 33 shots, 0.90 a second, median 1.03 s, W 24 / F 27 / M 21 / I 18 / C 9, median move 12%.
+
+## Reviewer pass 5 (2026-12-26, on the fifth version): FAIL, 18 faults (9 blocking), all answered in the text, NOT reviewed again
+Of the 12 pass-4 faults: 5 fixed, 6 partly, 1 not. New or left (numbering unchanged), with what was done:
+1. The plan predates zaiyh's MORE MOVEMENT rule (2026-12-26). Every row now has a whole-body move under way at frame 0, a second mover and a moving world (leaf shadows, curtain, coats, hall lamps); no zoom made bigger.
+2. s18 two photos did not fit with his shoulder. He holds the carried photo over the lower half of the oldest one: two red jumpers 0.3 studs apart, his profile beside them.
+3. s32 could not see him past Junie through the window. Shot from inside, past her shoulder.
+4. s28, s30, s31 drawing board between the lens and him. Moved to the window-side front corner.
+5. s28-s31 inner arms inside each other. Hidden while they share the chair.
+6. s4 her arm covered the card. She stands on its far side and taps its edge.
+7. s16 red jumpers too small. Photos 2.4 x 1.7 studs, the lens ends 2 studs from the oldest, and he carries one toward us.
+8. s17 pose contradicted itself. In profile, shoulder to the wall, then the head snaps round.
+9. s12/s13 same view. s12 side-on tracking, s13 low at 45 degrees; s4 and s5 now look opposite ways.
+10-18. s23 lens at 3.0; holds declared not met; board and name card sizes; the class stays in the room at the end; s2 is a waist shot; head text; his place in s16-s20; clip notes for s1 and s13; she hops down in s7.
+Count: 33 shots, 0.90 a second, median 1.03 s, W 24 / F 30 / M 18 / I 18 / C 9, median move 12%.

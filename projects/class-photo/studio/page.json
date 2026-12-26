@@ -3,7 +3,7 @@
  "out": "Class Photo shot plan.html",
  "words": 119,
  "black": 0.7,
- "lead": "Every shot of the video on paper, in order, with the words spoken over it. Fifth version: 33 shots (the first one you saw had 36). Nothing is built or filmed yet.",
+ "lead": "Every shot of the video on paper, in order, with the words spoken over it. Sixth version: 33 shots (the first one you saw had 36). Nothing is built or filmed yet.",
  "parts": [
   [
    1,
@@ -40,30 +40,35 @@
  ],
  "mine": {
   "2": "a bar of window glare hides the end of the back row, in every photo, until shot 15",
-  "4": "the card: PLEASE DON'T COUNT US",
+  "4": "the card: PLEASE DON'T COUNT US; she taps its edge from the side",
   "5": "twenty named pegs and one bare peg, between the open door and the photo",
-  "7": "Junie is exactly his size: she stands up and their heads are level",
+  "7": "Junie is exactly his size: she hops down and they stand either side of her chair, heads level",
   "8": "Junie is drawing two children, one in a red jumper; the drawing stands on a small board so it can be read",
-  "16": "five photos in a line, the same boy in red at the same corner of each",
-  "18": "he holds last year's photo up right under the oldest one",
+  "9": "another class crosses the far end of the hall, and the lamps sway: the hall needed things that move",
+  "15": "the glare goes; his hands lift this photo off its hook",
+  "16": "he carries that photo up the hall past the others: the same boy in red in each",
+  "18": "he holds the photo he carried against the oldest one: two red jumpers, one above the other",
   "20": "the navy coat he has worn zipped up until now",
   "21": "his coat now hangs on the peg that never had a name",
   "22": "one empty line in the register; the pen jumps over it to JUNIE",
   "24": "Miss Hale can see him",
   "30": "she writes ME AND and cannot finish",
+  "32": "he steps back from the chair, the open door bright behind him",
   "33": "Junie does not slide over"
  },
  "know": [
+  "<b>More movement, your rule of 26 December, is written into every shot:</b> the main person moves the whole body from the first frame, a second person or big thing moves, and something in the world moves. No zoom was made bigger.",
   "<b>He wears a navy coat zipped to the chin until the reveal</b> (shot 20). If the red jumper showed from the start, the photo would give the twist away at 2 seconds. From roll call the coat hangs on the bare peg.",
   "<b>The boy in the photos is hidden by glare until \"in the back row\"</b> (shot 15). A bar of sun lies on the same corner of every photo's glass until then.",
   "<b>Junie is exactly his size</b> (shot 7). His little sister grew and he did not.",
   "<b>The hallway has five class photos, five years</b> (shot 16 shows them in a line). The script names two; I added three.",
   "<b>Miss Hale can see him</b> (shot 24). She turns her head straight to him for one beat, then closes the register.",
   "<b>The last shot: Junie does not slide over.</b> She still sits on half the chair. It holds for 1.7 seconds, then 0.7 s of black.",
-  "<b>Two children on one chair gets a test still first</b> (shots 27 and 28).",
-  "<b>Thirteen shots carry a picture idea of mine</b> (marked in yellow). Say no to any one and it goes.",
   "<b>Music is proposed, not chosen:</b> the two songs you picked for Streetlight, swapping on \"I looked down.\".",
-  "<b>The reviewer agent has failed this plan four times on paper</b> (18, 14, 19, then 12 faults). All are answered here; nobody has reviewed this text yet.",
-  "<b>Nothing is built.</b> Sets, cast and look have not been checked in Roblox Studio."
+  "<b>Two children on one chair gets a test still first</b> (shots 27 and 28). While they share it, each one's inner arm is hidden: two bodies that touch leave no room for it.",
+  "<b>Sixteen shots carry a picture idea of mine</b> (marked in yellow). Say no to any one and it goes.",
+  "<b>One pacing rule is not met:</b> only one hold over 2 seconds (shot 4), where the rules ask for several. At 0.90 shots a second there is no room for more.",
+  "<b>The reviewer agent has failed this plan five times on paper</b> (18, 14, 19, 12, then 18 faults). All are answered here; nobody has reviewed this text yet.",
+  "<b>Nothing is built.</b> Sets, cast and look have not been checked in Roblox Studio. Nine things can only be settled by a test still."
  ]
 }

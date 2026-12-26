@@ -1,6 +1,6 @@
 # Class Photo: sounds and music on paper
 
-Written 2026-12-25 from the shot plan ([shots.md](shots.md), fifth version, 33 shots), before anything is built. Times
+Written 2026-12-25 from the shot plan ([shots.md](shots.md), sixth version, 33 shots), before anything is built. Times
 are shot starts from the plan; each sound is re-timed to the real action once its scene is staged, then goes into
 `sounds.json` for `scripts/mix_audio.py`. Nothing here has been listened to in place. Sound names are files in `sfx/`
 (`sfx/usage.md`).
@@ -21,16 +21,16 @@ are shot starts from the plan; each sound is re-timed to the real action once it
 | s4 | 4.45 | Miss Hale walks to the photo wall and taps the card | `step_2`, `step_4`, then `click` twice at 5.55 | |
 | s5 | 7.70 | his head turns to the open door, the empty corridor | `school_hall` for 0.8 s | faint, from outside the room |
 | s6 | 8.48 | he hurries to Junie's desk | `tiny_feet` | |
-| s7 | 9.86 | she stands, takes the red crayon, sits | **missing: a chair scraping** | short and soft |
+| s7 | 9.86 | she hops down, takes the red crayon, hops back up | `step_3`, then `step_3` at 10.95 | soft |
 | s8 | 11.14 | she colours the jumper red | `marker_write` for 1.1 s | |
 | s9-s20 | 12.30 | the hallway | `school_hall` for 9 s | quiet and empty: a long echo, no children |
 | s9 | 12.30 | he runs in and slows | `footsteps_hall` for 1 s | |
 | s10 | 13.35 | he rubs the dust off the glass | `whoosh_quick` | stands in for a sleeve on glass |
 | s11 | 14.11 | he counts the faces | `click` three times | the same taps as the opening |
-| s12 | 15.45 | fast sidestep to the next frame | `whoosh_short` | on the fast camera move |
+| s12 | 15.45 | three fast steps to the next frame | `tiny_feet`, `whoosh_short` | on the fast camera move |
 | s13 | 16.36 | his hand lands on the last face | `click` | |
-| s15 | 17.87 | the glare goes; the boy in the back row | `whoosh_air` | on the fast camera move; the hall bed drops out here |
-| s16-s18 | 18.56 | the same boy in every photo | `heartbeat` for 2.7 s | low |
+| s15 | 17.87 | the glare goes; the boy in the back row; the frame lifts off its hook | `whoosh_air`, then `click` at 18.4 | on the fast camera move; the hall bed drops out here |
+| s16-s18 | 18.56 | he carries the photo up the hall; the same boy in every one | `heartbeat` for 2.7 s, `footsteps_hall` for 0.8 s under it, `click` at 20.4 as the frame lands on the wall | low |
 | s19 | 21.29 | he looks down | nothing | the music swaps here; one beat of quiet |
 | s20 | 22.27 | the zip comes down, red wool | **missing: a coat zip** | the loudest sound in the video |
 | s21-s24 | 23.21 | roll call | `room_tone` for 4.2 s | |
@@ -42,11 +42,10 @@ are shot starts from the plan; each sound is re-timed to the real action once it
 | s26 | 28.60 | she props the drawing back on its board | `page_turn` | |
 | s28 | 30.73 | he sits beside her | `pop_soft_in` | very quiet |
 | s30 | 32.75 | she writes ME AND, the pencil stops | `marker_write` for 1 s, stopping dead | |
-| s32 | 35.03 | he steps back from the chair | `step_5` | the last sound he makes |
+| s32 | 35.03 | he slides off the chair and steps back | `step_5` | the last sound he makes |
 | s33 | 35.69 | Junie alone on half her chair | birds only, fading under the black | |
 
-## Missing sounds (to make or find before the first scene)
+## Missing sound (to make or find before the first scene)
 1. A coat zip pulled down in one go (s20).
-2. A wooden chair scraping (s7).
 
 Not used, by zaiyh's rule in `sfx/usage.md`: risers, the transition sound, dings.

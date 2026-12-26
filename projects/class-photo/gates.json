@@ -8,6 +8,6 @@
  "v2_yes": "",
  "v3_yes": "",
  "sent": {
-  "Class Photo shot plan.html": "2026-12-25 fifth version of the paper shot plan, for plan_yes (with shots.md, sets.md, cast.md, sounds.md). Counts match plan_count.py: 33 shots, median 1.03 s, W 24 / F 27 / M 21 / I 18 / C 9, 119/119 words, no setup 3 in a row, three inserts over 1 s that each have a face. Reviewer agent failed it four times on paper (18, 14, 19, 12 faults); all answered in the text; no reviewer has read this version. The page was built by plan_page.py and not opened in a browser. Nothing built: no look, tune, tech, overlap, shot_mix or video check exists."
+  "Class Photo shot plan.html": "2026-12-26 sixth version of the paper shot plan, for plan_yes (with shots.md, sets.md, cast.md, sounds.md). Counts match plan_count.py: 33 shots, median 1.03 s, W 24 / F 30 / M 18 / I 18 / C 9, 119/119 words, two inserts over 1 s that each have a face. Reviewer agent failed it five times on paper (18, 14, 19, 12, 18 faults); all answered in the text; no reviewer has read this version. Not met and declared: holds of 2 s or more. The page was built by plan_page.py and not opened in a browser. Nothing built: no look, tune, tech, overlap, shot_mix or video check exists."
  }
 }

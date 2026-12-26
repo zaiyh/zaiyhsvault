@@ -86,3 +86,19 @@ New numbering: old s1-s2 unchanged, old s3+s4 = s3, every later shot one lower. 
 W 24 / F 33 / M 21 / I 12 / C 9, median move 14%. Declared exception: the return to the hill gate (s28) is a full shot, not a wide.
 Lesson for the next plan: write the geometry (heights, distances, which side the lens is on, what each hand holds) into
 the row the first time; three of four passes failed on things a sketch with numbers would have caught.
+
+## Reviewer pass 5 (2026-12-26, on the fifth version): FAIL, 16 faults (10 blocking), all answered in the text, NOT reviewed again
+Of the 10 pass-4 faults: 5 fixed, 5 partly. New or left (fifth-version numbers), with what was done:
+1. The plan predates zaiyh's MORE MOVEMENT rule (2026-12-26). Every row now has a whole-body move under way at frame 0, a second mover and a moving world; no zoom made bigger.
+2. s1 card hidden by his own back. It stays up beside his head; printed 42 on both sides.
+3. s14 pocket out of a waist frame. She pulls her collar closed instead.
+4. s5, s16, s19 face turns away to the hill or river. Both now sit at the side of the picture: a quarter turn.
+5. s21 door behind the lens. Split in two: the water under the door (s20, detail) and the room (s21, table corner in front); one walk for the boy through s19-s21.
+6. s33 pocket hidden by her body. Front lens, pocket between them, one arm pats and then goes round him; full size.
+7. s25 gutter and drainpipe under water. Foreground is roof edge tiles.
+8. s8 knees-to-chin frame cut her face. Full shot, shins to above her head; pockets 2.3 to 2.9 studs up. s3 hand and s10 card raised.
+9. s6 family too small to have a face. They start near the gate, the child a third of the picture high.
+10. s4, s5 too quick. Merged into one 1.9 s shot (s4). Only two holds of 2 s: declared, zaiyh's call.
+11-16. s7 shot along the bars; s22 foreground; Mrs. Pike alone on the balcony; a fist, never a flat hand; Mum's face in the SOLD shot; file mismatches.
+New numbering (sixth version): old s4+s5 = s4, old s6-s20 one lower, old s21 = s20-s21, s22-s33 unchanged. Count: 33 shots, 0.90 a second,
+median 1.00 s, W 24 / F 30 / M 21 / I 15 / C 9, median move 14%.
