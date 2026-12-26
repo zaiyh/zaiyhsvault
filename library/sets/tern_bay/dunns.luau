@@ -152,10 +152,7 @@ do   -- stool, crate of kindling, umbrella stand by the door, a wall clock
   local f = cyl(lf, "ClockFace", 1.46, 0.24, k * A(math.rad(90), 0, 0), C(248, 242, 226), M.SmoothPlastic)
   P(lf, "HandH", V(0.09, 0.42, 0.04), k * A(0, 0, math.rad(-88)) * CF(0, 0.2, -0.15), C(40, 38, 36)); P(lf, "HandM", V(0.06, 0.6, 0.04), k * CF(0, 0.3, -0.16), C(40, 38, 36))
 end
-do   -- dust in the window sun
-  local a = emitter(lf, "Dust", at_(-2.4, 4.6, -5.4), V(8, 6, 9)); local e = Instance.new("ParticleEmitter"); e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-  e.Rate = 26; e.Lifetime = NumberRange.new(6, 9); e.Speed = NumberRange.new(0.05, 0.18); e.SpreadAngle = Vector2.new(180, 180); e.Size = NS(0.03, 0.05, 0.03); e.Transparency = NS(1, 0.45, 1); e.Color = ColorSequence.new(C(255, 236, 196)); e.LightEmission = 0.5; e.LightInfluence = 0.6; e.Parent = a
-end
+-- no dust in the air: tiny drifting dots read as grain on a phone (zaiyh, V1, 2026-12-26)
 -- ===== outside front: sign, bench, step, planter =====
 local fr = G("Front", S)
 sign(fr, "DUNN'S", V(13, 1.7, 0.4), at_(-0.6, 8.85, -12.2), C(52, 84, 108), C(250, 226, 160)); P(fr, "SignTop", V(13.4, 0.25, 0.8), at_(-0.6, 9.8, -12.25), white, M.Wood)
@@ -180,5 +177,19 @@ do   -- shop front: striped awning, flower box, planter, wall lamp, number
   local t = at_(7.25, FY, -12.75); cyl(fr, "Pot", 1.3, 1.2, t * CF(0, 0.6, 0), C(186, 180, 168), M.Slate); cyl(fr, "PotRim", 1.45, 0.18, t * CF(0, 1.2, 0), C(200, 194, 182), M.Slate)
   for i = 1, 13 do local a = i * 2.4; local d = 0.12 + (i % 4) * 0.15; ball(fr, "Leaf", 0.5 + (i % 3) * 0.12, t * CF(math.cos(a) * d, 1.35 + (i % 5) * 0.17, math.sin(a) * d), C(84 + i % 3 * 10, 128, 74), M.Grass); if i % 2 == 0 then ball(fr, "Bloom", 0.26, t * CF(math.cos(a) * 0.55, 1.65 + (i % 5) * 0.14, math.sin(a) * 0.55), i % 4 == 0 and C(248, 240, 214) or C(240, 208, 110), M.SmoothPlastic) end end
 end
+-- Clean but not plain (zaiyh on V1, 2026-12-26: "super grainy effect", "focus on the sharpness", "textures looked plain and rounded"):
+-- walls, ceiling and cloth are clean paint with modelled board lines; furniture keeps a wood surface; the jar is clear plastic,
+-- because Roblox bends and tears whatever is seen through Glass.
+local WOOD_VARIANT = "Wood Floor MV"   -- fine board lines, no speckle (beat plain Wood and LIB_Timber side by side)
+for _, p in S:GetDescendants() do
+  if p:IsA("BasePart") and not p:IsDescendantOf(fr) then
+    if p.Name == "WallFront" or p.Name:find("^Wall") or p.Name == "Ceiling" or p.Name == "Back" or p.Name == "Wainscot" or (p.Material == M.Fabric and not p.Name:find("^Rug")) then p.Material = M.SmoothPlastic
+    elseif p.Material == M.Wood then p.MaterialVariant = WOOD_VARIANT; p.Color = C(math.min(255, p.Color.R * 255 * 1.4), math.min(255, p.Color.G * 255 * 1.38), math.min(255, p.Color.B * 255 * 1.34)) end   -- the variant draws darker than plain Wood
+    if p:IsA("MeshPart") and p.Name == "jarglass" then p.Material = M.SmoothPlastic; p.Transparency = p:IsDescendantOf(act) and 0.84 or 0.68; p.Color = C(168, 206, 214); p.Reflectance = 0.1; p.CastShadow = false end
+  end
+end
+for y = 8.35, 11.6, 0.85 do P(jo, "BoardLine", V(15, 0.05, 0.04), at_(0, y, -11.49), C(134, 166, 190), M.SmoothPlastic) end   -- street wall, lifts out with it in s1
+for i = 1, 15 do P(wl, "BoardLine", V(0.05, 11.2, 0.03), at_(-7.5 + i, 6, 11.36), C(80, 110, 100), M.SmoothPlastic) end          -- behind the jars
+for _, s in { -1, 1 } do for i = 0, 15 do P(sh, "BoardLine", V(0.03, 3.1, 0.05), at_(s * 7.33, FY + 1.6, -11.2 + i * 0.92), C(82, 112, 96), M.SmoothPlastic) end end
 local jj = act:GetChildren()[1]; local pp = jj.Glass:FindFirstChild("paper", true)
 return "paper " .. tostring(pp and pp.Size) .. " label off by " .. tostring(pp and (pp.Position - jj.Label.Position)) .. " Dunn's: " .. jn .. " jars, " .. #S:GetDescendants() .. " instances; sun direction now " .. tostring(game.Lighting:GetSunDirection())

@@ -188,6 +188,9 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - Close-ups of dark hair read as too much black: a soft key at 3/4 (`FaceKey`, 0.8) in s2 and s5 fixed it, not the grade.
 - s5's wall was bare (detail 0.80x): a jar shelf and flags over the street window took its detail from 5.7 to 7.8.
 - Look stills = one per shot plus a second of the longest (12, 48, 72, 94, 110, 140), not seven with doubles.
-- Grade that got there: high GBP with low GMID (deep blacks, lifted shadows), GSOFT 0.62, SHARP 0. Still off by a hair:
-  black share on the stills +3.16 points against a limit of 3 (the clip is inside); moving it pushes crushed blacks out.
+- V1 as first sent passed every look check, but zaiyh (2026-12-26): "super grainy effect", then "focus on the sharpness".
+  Rebuilt surfaces (dunns.luau, end of file): plain painted walls with modelled board lines, "Wood Floor MV" on furniture,
+  clear SmoothPlastic jars, no dust. Grade now REC_SOFT=0, GRAIN 0, GSOFT 0.75: sharpness 1.12x on the six stills (was
+  1.03x with the blur on). With no blur at all it is 1.57x, over look_check's 1.15 limit, and looks almost the same.
+  tune_check now misses four targets on the stills: grain (too LOW, wanted), detail 1.24x, crushed 2.1%, contrast 0.276.
 - `studio/light.py keep|back` wraps every recording and check so the shared place's light is put back.

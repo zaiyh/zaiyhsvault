@@ -2,16 +2,16 @@
  "shop": {
   "GAIN": 0.895,
   "COOL": 0.01,
-  "LIFT": 0.3,
+  "LIFT": 0.36,
   "BP": 0.0464,
   "GAMMA": 0.012,
-  "GBP": 0.075,
+  "GBP": 0.055,
   "GMID": 0.8,
   "GWARM": 0.0,
   "GSAT": -0.0767,
-  "GSOFT": 0.62,
+  "GSOFT": 0.75,
   "SHARP": 0.0,
-  "GRAIN": 0.001,
+  "GRAIN": 0.0,
   "NEUT": 0.05
  }
 }

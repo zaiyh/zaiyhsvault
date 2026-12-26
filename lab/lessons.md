@@ -5,6 +5,19 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-26 Memory Shop V1: zaiyh: "There's a super grainy effect in V1. Please fix it."
+- What I did: built the shop with wood, plank, cloth and plaster texture on nearly every part (over 350 parts), let dust
+  specks drift through the room, and put glass marbles inside glass jars (ragged edges). The grade's contrast made it all
+  harsher. It was in my own study (old-souls-deep-look.md, "Smooth materials") and I did not follow it. The checks passed
+  because the grade had blurred the finest texture away; the coarser texture (1.6 to 2.3x Old Souls) was not measured.
+- Then: "Please focus on the sharpness ... The last video we made was not sharp at all, and it was pretty grainy looking, and
+  some of the textures looked plain and rounded." The cause was REC_SOFT=1: a texture blur on every frame, there to hide
+  the grain, that also wiped hair strands, cuffs and wood.
+- What zaiyh wanted: a sharp, clean picture whose surfaces still have detail.
+- Rule: take the grain out of the SET and leave the blur off. See stages/3-sets-look.md "SHARP, CLEAN, NOT PLAIN". Clips are
+  tagged bt709 tv range. Applies to every scene and every later video.
+- Check: `scripts/roblox/texture_check.py <clip>` beside the Old Souls clip each shot copies.
+
 ## 2026-12-25 Memory Shop, cast sheet: "the dark skinned guy, his hair looks bad. Fix it."
 - What I did: sent the line-up with the queue man in his master's own hair, loose curls with scalp showing between them, front
   and back. The gaps could be seen on my own sheet and I passed it as "hair covers every head".

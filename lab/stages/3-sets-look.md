@@ -6,7 +6,11 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
 - Dress every set like a lived-in Old Souls place: props on every surface near the lens, 2-4 readable story signs per
   set, lights that make sense. No bare land, no flat dirt floors, nothing floating. A new set per story beat.
 - Real Roblox materials (plaster, fabric, carpet, wood, brick, slate) via library MaterialVariants
-  (`build/materials.luau`). Big surfaces textured, walls mostly plain colour, props clean and chunky. No all-smooth plastic.
+  (`build/materials.luau`). Walls plain colour with MODELLED board lines, floor textured, props clean and chunky. No all-smooth plastic.
+- SHARP, CLEAN, NOT PLAIN (zaiyh 2026-12-26, Memory Shop V1): default Wood / WoodPlanks / Plaster / Fabric speckle, so indoor
+  wood uses the "Wood Floor MV" variant (colour x1.4, it draws darker) and walls are smooth paint with lines. Jars are clear
+  SmoothPlastic, never Glass (Glass tears what is seen through it). No dust specks. Grade with REC_SOFT=0 (the texture blur
+  makes hair, cuffs and wood look plain and rounded) and GRAIN 0; tune sharpness with GSOFT to the top of look_check's band.
 - Build sets and props myself (Blender -> Studio, or Studio's AI tools, fixing what they get wrong). Store models only
   if they truly match the bar. Save every model in `library/` for reuse.
 - Rooms have every wall and a ceiling. A wall removed for wide shots is a film-set flat that hides ONLY when the lens
