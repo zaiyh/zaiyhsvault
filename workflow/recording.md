@@ -1,6 +1,8 @@
-# Lighting reference (from the Star Gap fix, 2026-12-14)
+# Recorder, sharpness and the subject light: measured settings
 
-Use this for every video from now on. Approved by zaiyh on the DSR test sheets:
+From the Star Gap fix, 2026-12-14. How to light a scene is the `lighting` skill; this file is only settings and DSR steps.
+
+Approved by zaiyh on the DSR test sheets:
 STRONG ON CHARACTER light and 1x smoothing.
 Sheets:
 - `renders/star-gap/fixtest_brightness_aim.jpg`: the four light versions next to Old Souls

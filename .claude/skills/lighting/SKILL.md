@@ -54,4 +54,4 @@ off. A strong light near a white surface burns and cannot be fixed later. Partic
 Greyscale test passes on every planned shot of the set; the source is believable; eyes readable at phone size; mood and grade saved per set;
 raw and graded stills both kept.
 **Status:** method is new and unproven as a whole. The subject light is proven (zaiyh's pick).
-**Tools:** `<Video>Moods.lua`, `REC_SETGRADE`, `grade_frames.py`, `look_check.py` (diagnosis only), `workflow/engine.md`.
+**Tools:** `<Video>Moods.lua`, `REC_SETGRADE`, `grade_frames.py`, `look_check.py` (diagnosis only), `workflow/recording.md`, `workflow/engine.md`.

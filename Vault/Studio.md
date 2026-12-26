@@ -8,22 +8,17 @@ tags:
 
 How a video gets made. Back to [[00 Start Here|Start Here]].
 
-## Pipeline (Roblox Studio, Old Souls style)
-- [[lab/MASTER-PROMPT|Master prompt]]: the map. Paste it to start every new video.
-- [[lab/DIRECTIVE|zaiyh's directive]] (the main workflow, his words), [[lab/professional-standards|Professional standards]],
-  [[lab/recurring-mistakes|Recurring mistakes]]
-- `lab/stages/`: one short file per stage, each ending in its checklist, plus [[lab/stages/send-check|Send check]],
-  [[lab/stages/old-souls-numbers|Old Souls in numbers]] and [[lab/stages/well-v1-dont|The Well: what not to do]].
-- Progress per video: `projects/<video>/gates.json` (hooks read it).
-- [[skills/fight-scenes-animations-vfx/SKILL|Fight scenes and VFX]]
+## Workflow
+- [[workflow/MASTER|Master]]: the loop, stages 0-11, three approvals. One file per stage in `workflow/stages/`.
+- Skills in `.claude/skills/`: story-craft, art-direction, set-building, materials, lighting, characters, animation, physical-contact, camera,
+  vfx, edit-and-sound, artistic-review.
+- [[workflow/decisions|What zaiyh decided]], [[workflow/mistakes|Mistakes]], [[workflow/rejections|Rejections]], [[workflow/learning|How we learn]],
+  [[workflow/proof|What is proven]], [[workflow/send|Send check]]
 
 ## Reference
-- [[lab/story/story-rules|Story rules]], [[lab/story/script-rules|Script rules]], [[lab/story/titles-and-scripts|Titles and scripts]]
-- [[lab/old-souls-study|Old Souls study]], [[lab/story-old-souls|Story]], [[lab/world-old-souls|World]], [[lab/camera-old-souls|Camera]]
-- [[lab/roblox-studio-know-how|Roblox Studio know-how]]: rendering, animation, faces, light, camera maths, kits, traps
-- [[lab/lighting-reference|Lighting reference]]: the approved light (STRONG ON CHARACTER), all numbers, NVIDIA DSR steps, recorder/encode settings
-- [[lab/lessons|Lessons]]: history; its rules now live in the stage files
-- The "Fahhh" sound is for when something goes wrong for the hero or villain, with a surprised or scared face.
+- [[library/references/index|Reference index]]: 60 tagged moments, good and failed.
+- [[workflow/numbers|Old Souls in numbers]], [[workflow/engine|Engine facts]], [[workflow/recording|Recorder settings]]
+- The old workflow: [[archive/v1/README|archive]]. History only.
 
 ## Code
 - `scripts/roblox/`: recording, checks (look, tune, overlap, shot mix, video), solver, faces.

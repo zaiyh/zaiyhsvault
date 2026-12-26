@@ -1,4 +1,7 @@
-# Roblox Studio know-how
+# Engine facts: Roblox Studio
+
+How Studio behaves and its traps, oldest to newest. Search it (`grep -n -i "<word>" workflow/engine.md`), do not read it through. Its opinions on look,
+mood and camera are history: the skills win. Recorder settings: `recording.md`.
 
 How to make video in Roblox Studio without it breaking. Look and pacing come from Old Souls (`lab/old-souls-study.md`), never from here.
 Distilled 2026-12-11 from github.com/laSenu/roblox-in-this-town (MIT); only the technical parts were kept, plus our own finds.

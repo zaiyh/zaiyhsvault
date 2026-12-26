@@ -42,6 +42,7 @@ Put all questions in one message with a suggested answer each. What zaiyh has de
 ## Truth
 - Technical pass and artistic pass are two separate results. Neither stands in for the other.
 - Say what was seen full size, what was seen only on a sheet, what came from a number, and what was not checked.
+- Before anything reaches zaiyh: `send.md`.
 - Never write a check result or a waiver by hand. Never work around a hook. Never send a known fault without naming it first.
 - A part of this system counts as proven only after finished shots prove it. `proof.md` lists what is and is not.
 

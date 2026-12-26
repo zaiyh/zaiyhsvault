@@ -3,7 +3,7 @@
 Skill: `edit-and-sound`. Mistakes: M25, M26.
 
 1. Before recording: stages 7 and 8 passed for every shot, no known faults, clock-time ETA sent while zaiyh is at the PC.
-2. Record with `studio_rec.py`, raw, once. Grade after with `grade_frames.py`. Keep all frames until zaiyh says final.
+2. Record with `studio_rec.py`, raw, once (settings: `../recording.md`). Grade after with `grade_frames.py`. Keep all frames until zaiyh says final.
 3. Look at the first, middle and last frame of every shot and the whole cut at one frame a second.
 4. A fault: re-record only that range. If shot times changed, record the whole video again.
 5. Edit for feeling, then story, then rhythm. Note where the eye is at each cut.

@@ -6,7 +6,7 @@
 
 **Files.** Paths are inside the main vault. `ghost`, `hexed`, `skins` = `reference videos/os-<name>-1080.mp4`. `old-souls` = `reference videos/old-souls.mp4`, `stitched` = `reference videos/os-stitched-360.mp4`; both are 360p, so they are used here for pacing, staging and camera only. Ours: Back Row V3 final, Shield Summon V3 final, Eyes Down V3 final, One More Second FINAL and Star Gap v3b (in `renders/<video>/`), Class Photo V1 first scene (`renders/class-photo/`), The Well v1 and Name Bell v2 (`out/`).
 
-**Verdict** on ours is the verdict on the whole video or clip, not on that shot, unless the entry says so. `stage` = where in the video the shot sits.
+**Verdict** on ours is the verdict on the whole video or clip, not on that shot, unless the entry says so. R59 and R60 are failed moments inside videos zaiyh accepted: tagged rejected so a search finds them; zaiyh's approval of the videos stands. `stage` = where in the video the shot sits.
 
 **Not covered:** Streetlight and the Memory Shop V1 clip are approved but their videos are not on this PC, so they have no entries. Sound was not judged. Shots were judged from frame strips, not real-time playback.
 
@@ -49,9 +49,9 @@
 | time: memory | R35 |
 | time: night | R01, R02, R03, R04, R05, R06, R08, R09, R10, R15, R17, R18, R19, R20, R23, R24, R25, R26, R32, R33, R34, R37, R38, R44, R45, R47, R49, R56, R57, R58, R60 |
 | time: sunset | R36 |
-| verdict: approved | R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R59, R60 |
+| verdict: approved | R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49 |
 | verdict: reference | R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38 |
-| verdict: rejected | R50, R51, R52, R53, R54, R55, R56, R57, R58 |
+| verdict: rejected | R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60 |
 | topic: close-up | R07, R08, R09, R17, R18, R19, R43, R46, R47, R54 |
 | topic: environmental storytelling | R03, R11, R16, R26, R39, R41, R48 |
 | topic: atmosphere | R13, R15, R36, R37, R45 |
@@ -546,7 +546,7 @@ place: interior room; time: night; mood: unclear; shot: insert push; action: obj
 **Prevents** Unreadable clues (compare R26).
 
 ### R59 Rings, plates and pans over the face
-place: interior school; time: day; mood: chaotic; shot: medium; action: object, magic; stage: opening; verdict: approved
+place: interior school; time: day; mood: chaotic; shot: medium; action: object, magic; stage: opening; verdict: rejected
 `One More Second FINAL @ 0:06.0-0:09.0`
 **Eye goes to** White rings over the friend's face, then a white disc under the hero's chin and a block on his hair.
 **Why it fails** This is a failed moment inside an approved video. Many floating pale things, none the target, and the "wow" beat hides both faces.
@@ -554,7 +554,7 @@ place: interior school; time: day; mood: chaotic; shot: medium; action: object, 
 **Prevents** Power shots that read as clutter.
 
 ### R60 Night street without a target
-place: exterior alley; time: night; mood: poor, festive; shot: wide; action: stand, crowd; stage: middle; verdict: approved
+place: exterior alley; time: night; mood: poor, festive; shot: wide; action: stand, crowd; stage: middle; verdict: rejected
 `Star Gap v3b @ 1:06.0-1:12.4`
 **Eye goes to** Moon, then dozens of tiny yellow lamps; people dark against dark. The firework at 1:10.8 is the one clear target.
 **Why it fails** A failed moment inside a video zaiyh accepted. The look check also failed it: a third of the pixels are near black, about twice the reference.

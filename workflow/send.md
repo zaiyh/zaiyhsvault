@@ -1,0 +1,12 @@
+# Before anything goes to zaiyh
+
+1. The file opened end to end on the real frames, and every open fault known. A known fault is fixed, or it is the first thing the message says.
+2. The reviewer judged this exact file (clips), filed with `review_record.py`.
+3. The technical scripts for this stage are fresh passes (`stages/08-technical.md`). The send hook also needs `look_check`; it can block a send, it never
+   proves a picture is good.
+4. What was looked at, written in the video's `gates.json` under `"sent": {"<file name>": "what I saw"}`. Only what was really seen.
+5. A blocked file stays unsent. No path or link instead.
+
+**The message:** first line: does it belong beside the reference, yes or no, and the biggest weakness left. Then what to look at, what the yes would lock,
+and what is unchecked (always: nobody has heard the sound). A compressed file is named as compressed. One question at most, in its own last line.
+Not passed but zaiyh asked to see it: say NOT PASSED first.
