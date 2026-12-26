@@ -69,3 +69,20 @@ fourth rewrite. plan_count numbers are unchanged and pass; the faults are in the
 19. Reference clip notes were not written from the frames for this plan.
 Files that disagree with rows: cast.md (yellow gown "on the hill" vs s18 grey capes; shot lists miss s36, s14, s17; town child hood up vs back; missing faces "flat" for Boy and "eyes shut" for Pike; no height for Boy); head point 5 (anorak); head "new place" row (s18 is on the hill road); head hook row (42 in frame 0); sets.md (square has no gate, no light for s18, hill "the only green").
 Also done 2026-12-25: [sounds.md](sounds.md) (music proposal, sounds shot by shot, 4 missing sounds).
+
+## Reviewer pass 4 (2026-12-25, on the 34-shot table): FAIL, 10 faults, all answered in the text, NOT reviewed again
+Of the 19 pass-3 faults: 13 fixed, 6 partly. New or left (old 34-shot numbers), with what was done:
+1. s26 street plate "under the eaves" would be under water. Plate moved to the gable triangle above the eaves (row, sets.md).
+2. s14 Pikes tiny on the hill road seen from the square. The hill road now passes close behind the stage roof; she is a third of the picture high. Needs a still.
+3. s29/s30/s31: kids too small in a wide that holds the whole hill; the lens cannot look up at a balcony (6 degree cap); 0.62 s wide with two backs. s29 is now a full shot of the two kids holding the gate bars from inside; s30 is shot level from the air outside the rail; s31 has the boy in profile and the hill set closer.
+4. s9, s34 pockets at the bottom edge under the captions. Both framed down to the knees (aim 3.2 / 2.6); s34 from her pocket side at yaw 45. Needs a still.
+5. s22 biggest action beat had a 12% pull and a lens with nowhere to back into. Lens starts mid-room and pulls 25% with roll toward the back door.
+6. s8 gate shut by an arm with no body. The gate swings shut on a counterweight.
+7. s7 lens inside the gate could not have the gatepost in front of it. Lens moved outside the gate.
+8. s3/s4 hid the card twice and split one clause. Merged into one 1.9 s shot; s10 became an insert of the card travelling past Mum's pocket to the basket. 34 shots -> 33.
+9. s12 Mrs. Pike had no free hand. Free-hand beat dropped; basket on the ground in the next shot.
+10. Camera moves against their clips (s30, s17, and three rows not saying the extra is ours). s17 now cites 136; s30 pushes 25%; the rows say what is ours.
+New numbering: old s1-s2 unchanged, old s3+s4 = s3, every later shot one lower. Count after the fixes: 33 shots, 0.90 a second, median 1.03 s,
+W 24 / F 33 / M 21 / I 12 / C 9, median move 14%. Declared exception: the return to the hill gate (s28) is a full shot, not a wide.
+Lesson for the next plan: write the geometry (heights, distances, which side the lens is on, what each hand holds) into
+the row the first time; three of four passes failed on things a sketch with numbers would have caught.

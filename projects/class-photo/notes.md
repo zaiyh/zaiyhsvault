@@ -73,3 +73,20 @@ fourth rewrite. plan_count numbers are unchanged and pass; the faults are in the
 19. Reference clips not opened; s3, s17, s26 cite clip 047 (a pull) but push.
 Files that disagree with rows: head note 4 (pegs between door and photo) vs s8 and sets.md; "only one standing" vs s1; "window corner 27.4-end" vs s35 at the door; "s33 is the one shot over 1 s" vs s19, s14; sets.md (seen from outside at s29, it is s28); cast.md (Junie also in s4, s24, s26; mouth counting at s14 seen from behind); s12 "long row" vs five photos.
 Also done 2026-12-25: [sounds.md](sounds.md) (music proposal, sounds shot by shot, 2 missing sounds).
+
+## Reviewer pass 4 (2026-12-25, on the 33-shot table): FAIL, 12 faults, all answered in the text, NOT reviewed again
+Of the 19 pass-3 faults: 11 fixed, 8 partly or not. New or left, with what was done (numbering unchanged, still 33 shots):
+1. s27-s31 two children are 6 studs wide with arms on a 3.5 seat. Bodies touch (3.0); her inner arm forward on the desk, his back behind her; outer arms hang past the seat. Still needs the test still.
+2. s17 his face could not be seen (side-on, face to the glass). He starts nose to glass and snaps his head round to the lens; photos hang with the back row at his eye height.
+3. s8, s30 a drawing lying flat is edge-on to a camera that tilts 6 degrees. The drawing stands on a small board leaning on her crayon tin, half to her, half to the aisle.
+4. s10, s12, s13 asked for a three-quarter face on a boy facing the wall. All three: side-on to the wall, wall-side arm on the glass; s12 is two fast steps along the hall.
+5. s32 lens inside the room had no distance and Junie hid the seat. Shot through the window from outside, as s25.
+6. s16 "only the back-row ends" cannot be framed along a wall. The boy in red stands at the end of each back row nearest the lens, a quarter of the photo high; frames a hand's width apart. Still: three frames against five.
+7. s18 two photos edge to edge do not fit a tall frame. He holds last year's photo right under the oldest. Photo size (2 x 1.4 studs) is in sets.md.
+8. s33 "class beyond" impossible from the aisle side. Lens 14 studs down the aisle, the tall window behind her.
+9. s27 his legs stood between the lens and the seat. He waits a step behind the chair back.
+10. s14 "last year's frame" was two frames back. Reworded.
+11. s21 the apple would read red. Green apple; blue lunch box; grey mop bucket (sets.md "nothing else is red").
+12. s24 his shoulder too low for her close-up. Foreground is the red sleeve of the hand he still holds half up. Needs a still.
+Also: the classroom photo keeps its glare to the end of the video; cast.md lists the three mouths and Junie's shots.
+Count unchanged: 33 shots, 0.90 a second, median 1.03 s, W 24 / F 27 / M 21 / I 18 / C 9, median move 12%.

@@ -8,6 +8,6 @@
  "v2_yes": "",
  "v3_yes": "",
  "sent": {
-  "Raffle shot plan.html": "2026-12-25 paper shot plan for plan_yes (with shots.md, sets.md, cast.md). Read by me as text, top to last card: 39 cards, 11 'my addition' notes, counts match plan_count.py (39 shots, median 0.90 s, W 26 / F 26 / M 23 / I 18 / C 8, 121/121 words, no setup 3 in a row, one insert 0.03 s over 1 s). Reviewer agent failed it twice on paper (13 then 18 faults), all fixed, no third pass. Nothing built: no look, tune, tech, overlap, shot_mix or video check exists yet, and the page could not be opened in the browser pane to see its layout."
+  "Raffle shot plan.html": "2026-12-25 fifth version of the paper shot plan, for plan_yes (with shots.md, sets.md, cast.md, sounds.md). Counts match plan_count.py: 33 shots, median 1.03 s, W 24 / F 33 / M 21 / I 12 / C 9, 121/121 words, no setup 3 in a row, one insert 0.03 s over 1 s (s18). Reviewer agent failed it four times on paper (13, 18, 19, 10 faults); all answered in the text; no reviewer has read this version. The page was built by plan_page.py and not opened in a browser (the browser pane cannot open local pages). Nothing built: no look, tune, tech, overlap, shot_mix or video check exists."
  }
 }

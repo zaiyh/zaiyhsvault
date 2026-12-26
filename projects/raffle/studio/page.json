@@ -3,63 +3,66 @@
  "out": "Raffle shot plan.html",
  "words": 121,
  "black": 0.7,
- "lead": "Every shot of the video on paper, in order, with the words spoken over it. Fourth version: 34 shots (the first one you saw had 39). Nothing is built or filmed yet.",
+ "lead": "Every shot of the video on paper, in order, with the words spoken over it. Fifth version: 33 shots (the first one you saw had 39). Nothing is built or filmed yet.",
  "parts": [
   [
    1,
    "The square (the hook)"
   ],
   [
-   5,
+   4,
    "The rule"
   ],
   [
-   9,
+   8,
    "Getting rid of the ticket"
   ],
   [
-   14,
+   13,
    "Maybe next year"
   ],
   [
-   18,
+   17,
    "Our house"
   ],
   [
-   21,
+   20,
    "That night"
   ],
   [
-   25,
+   24,
    "The roof"
   ],
   [
-   30,
+   29,
    "Every morning"
   ]
  ],
  "mine": {
-  "5": "Mum holds out her hand and the neighbour does not take it",
-  "6": "a kid at school whispers the rule",
-  "7": "the sign on the gatepost: HILL HOUSE",
-  "8": "the gate, its sign WINNERS ONLY, and a town child holding the bars",
-  "19": "the board: SOLD, RIVER VIEW!",
-  "21": "the boy at the kitchen window as the river comes over the bank",
-  "26": "the street plate RIVER STREET with the water just under it, and two rows of bare chimneys beyond",
-  "30": "her bright yellow dressing gown and the kids' yellow pyjamas, so they can be seen from the roof",
-  "32": "the roof as a home, with a washing line and a kettle",
-  "34": "Mum pats her coat pocket one more time"
+  "4": "Mum holds out her hand and the neighbour does not take it",
+  "5": "a kid at school whispers the rule",
+  "6": "the sign on the gatepost: HILL HOUSE",
+  "7": "the gate, its sign WINNERS ONLY, and a town child holding the bars",
+  "9": "the ticket passes Mum's empty pocket on its way to the basket",
+  "18": "the board: SOLD, RIVER VIEW!",
+  "20": "the boy at the kitchen window as the river comes over the bank",
+  "25": "the street plate RIVER STREET with the water just under it, and two rows of bare chimneys beyond",
+  "28": "Mrs. Pike's kids in yellow pyjamas holding the gate bars from the inside",
+  "29": "her bright yellow dressing gown, so she can be seen from the roof",
+  "31": "the roof as a home, with a washing line and a kettle",
+  "33": "Mum pats her coat pocket one more time"
  },
  "know": [
-  "<b>Nine picture ideas are mine, not in the script</b> (marked in yellow on ten shots). Say no to any one and it goes.",
-  "<b>Three shots need a hand with fingers</b> (shots 2, 4 and 11). Our characters have block hands, so I build one hand and show it to you first.",
+  "<b>Ten picture ideas are mine, not in the script</b> (marked in yellow on twelve shots). Say no to any one and it goes.",
+  "<b>Four shots need a hand with fingers</b> (shots 2, 3, 9 and 10). Our characters have block hands, so I build one hand and show it to you first.",
   "<b>One water height.</b> After the flood the water stands at the gutters of River Street and stops at the foot of the hill gate. The square stays dry.",
-  "<b>Mrs. Pike's scream has to read both ways</b> (shot 12): terror the first time, joy on a second watch. She does not wave until shot 30.",
+  "<b>Mrs. Pike's scream has to read both ways</b> (shot 11): terror the first time, joy on a second watch. She does not wave until shot 29.",
   "<b>Only Mum and the boy look new.</b> Everyone else wears the same grey rain cape; Mrs. Pike's has a plum scarf, which she still wears on the balcony.",
   "<b>Raffle tickets are the only orange things in the town.</b>",
   "<b>Seven shots are under 0.8 s.</b> They sit on the short phrases (\"she said.\", \"Next year?\", \"Mum said.\").",
   "<b>The last shot holds for 2 seconds</b>, then 0.7 s of black.",
   "<b>Music is proposed, not chosen:</b> the two songs you picked for Streetlight, swapping on \"That night,\".",
+  "<b>The reviewer agent has failed this plan four times on paper</b> (13, 18, 19, then 10 faults). All are answered here; nobody has reviewed this text yet.",
   "<b>Nothing is built.</b> Sets, cast and look have not been checked in Roblox Studio."
  ]
 }

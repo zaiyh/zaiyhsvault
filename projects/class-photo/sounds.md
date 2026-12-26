@@ -1,6 +1,6 @@
 # Class Photo: sounds and music on paper
 
-Written 2026-12-25 from the shot plan ([shots.md](shots.md), fourth version, 33 shots), before anything is built. Times
+Written 2026-12-25 from the shot plan ([shots.md](shots.md), fifth version, 33 shots), before anything is built. Times
 are shot starts from the plan; each sound is re-timed to the real action once its scene is staged, then goes into
 `sounds.json` for `scripts/mix_audio.py`. Nothing here has been listened to in place. Sound names are files in `sfx/`
 (`sfx/usage.md`).
@@ -39,7 +39,7 @@ are shot starts from the plan; each sound is re-timed to the real action once it
 | s24 | 27.00 | Miss Hale looks at him, then closes the register | `book_thud` | soft |
 | s25-s33 | 27.39 | the window corner | `forest_birds` to the end | very faint, through the glass |
 | s25 | 27.39 | Junie hops onto her chair | `step_3` | |
-| s26 | 28.60 | she lays the drawing flat | `page_turn` | |
+| s26 | 28.60 | she props the drawing back on its board | `page_turn` | |
 | s28 | 30.73 | he sits beside her | `pop_soft_in` | very quiet |
 | s30 | 32.75 | she writes ME AND, the pencil stops | `marker_write` for 1 s, stopping dead | |
 | s32 | 35.03 | he steps back from the chair | `step_5` | the last sound he makes |
