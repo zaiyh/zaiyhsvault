@@ -108,3 +108,9 @@ Count: 33 shots, 0.90 a second, median 1.03 s, W 24 / F 30 / M 18 / I 18 / C 9, 
 ## plan_yes (2026-12-26)
 zaiyh: "Yes to both". The sixth version ([shots.md](shots.md)) is the approved plan: any change to it is asked first. Built on zaiyh's other PC, in its own Roblox place. Not built on this one.
 Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old Souls, then the still-only list in shots.md.
+
+## Stage 3 started (2026-12-26, on the other PC)
+- Layout only: [layout-vs-old-souls.md](layout-vs-old-souls.md), map `layout.jpg`, check `studio/layout.py` (all pass), plain blocks `studio/blockout.luau` (218), sheet from `studio/layout_stills.py`. No dressing, no light, no look check.
+- Place: a new baseplate, marked with the workspace attribute `ClassPhoto`. It has never been saved: Studio needs zaiyh to do File > Save to Roblox once. If it is lost, `blockout.luau` rebuilds it (set the attribute first).
+- Waiting for zaiyh: the layout, and shot 1's angle (as planned, or from the door side so the class shows).
+- Pull on this PC: two untracked files in `audio/one-more-second/` blocked it and differ from the repo's; kept beside them as `*.local-backup`.
