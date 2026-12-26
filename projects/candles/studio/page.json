@@ -1,9 +1,9 @@
 {
  "title": "Candles",
  "out": "Candles shot plan.html",
- "words": 125,
+ "words": 126,
  "black": 0.7,
- "lead": "Never Count Your Birthday Candles. Every shot on paper, in order, with the words spoken over it. Nothing is voiced, built or filmed yet; the seconds are an estimate until the voice exists.",
+ "lead": "Never Count Your Birthday Candles. Every shot on paper, in order, with the words spoken over it. Approved 2026-12-26. The voice is made and the seconds are the real ones; nothing is filmed yet.",
  "parts": [
   [
    1,
@@ -48,12 +48,11 @@
   "36": "he has a paper bag with the other forty, and Mum holds out her hand to him"
  },
  "know": [
-  "<b>One suggested word.</b> \"And in the middle, one candle. <b>Mine.</b>\" It makes sure nobody misses that Mum took his candle. The pictures already show it by colour (his is blue, hers are yellow).",
-  "<b>The yellow boxes below are my additions,</b> not in the script. Say no to any one and it goes.",
+  "<b>Approved by zaiyh 2026-12-26</b>, with one word added: \"one candle. <b>Mine.</b>\"",
+  "<b>The yellow boxes below are my additions,</b> not in the script; they were in the plan he said yes to.",
   "<b>Everyone knows.</b> In the morning the baker starts the song: the whole room sees what one candle means and sings anyway. That answers \"Nobody sang.\"",
   "<b>One question is left open for the comments:</b> can he ever give them back?",
   "<b>Music:</b> one song from start to end, the same opening song as Raffle.",
-  "<b>The biggest risk</b> is that the little holes and the blue candle have to read on a phone. I test those two first, before any room is built.",
-  "<b>The seconds are an estimate</b> until the voice exists."
+  "<b>The biggest risk is tested:</b> the little holes and the blue candle both read at phone size in plain test pictures. Roblox Studio has not drawn them yet."
  ]
 }

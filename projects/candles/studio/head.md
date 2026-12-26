@@ -1,8 +1,8 @@
 # Candles: shot plan
 
-Title: **Never Count Your Birthday Candles 🎂**. Written 2026-12-26 for approval 1 (script, title and plan together). Paper only: no voice has been made,
-nothing is built or filmed. Reads with [sets.md](sets.md), [cast.md](cast.md) and [sounds.md](sounds.md).
-Seconds are a PAPER timing at 205 words a minute (`studio/paper_times.py`); they move onto the real words once there is a voice.
+Title: **Never Count Your Birthday Candles 🎂**. Written 2026-12-26; zaiyh said yes to script, title and plan the same day (approval 1). The voice is made and the props are
+built; no set is built and nothing is filmed. Reads with [sets.md](sets.md), [cast.md](cast.md) and [sounds.md](sounds.md).
+Seconds come from the real voice (`words.json`). s28 holds 0.97 s after "Mine.": 0.4 s of it was added by `studio/hold.py`.
 
 ## What the viewer should feel
 Cosy, then a small cold drop: she gave him her years, and he can't give them back.

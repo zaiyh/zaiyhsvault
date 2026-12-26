@@ -148,3 +148,7 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `kids_crying` | 12 s | background layer (give it `dur`) | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. two small children crying. raffle: the Pike kids |
 | `slow_clap` | 6.3 s | background layer (give it `dur`) | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. slow, polite clapping from a small crowd, no cheering. raffle: the town claps the winners |
 | `spoon_mug` | 0.8 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. a teaspoon on an enamel mug, twice. raffle: Mum on the roof |
+| `candles_blow` | 1.6 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. a child's quick breath in (0 s), then one long breath out over candles (from 0.7 s). candles: the boy blows out forty-one |
+| `family_sing` | 5.4 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. a small family singing Happy Birthday, slow and unaccompanied; the words can be made out, keep it low. candles: the morning |
+| `baby_giggle` | 1.1 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. one baby giggling. candles: the baby in the baker's street |
+| `party_blower` | 0.7 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. one paper party blower, a short toot that droops. candles: the party |

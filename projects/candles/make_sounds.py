@@ -1,0 +1,39 @@
+"""Sound cues for "Candles" -> projects/candles/sounds.json (read by scripts/mix_audio.py --sounds), from projects/candles/sounds.md.
+Cut times come from the words column of shots.md on the real voice, so a re-timed cut moves its sounds. First pass, before any picture:
+each cue is set again to the real action once its scene is staged. No risers, transition sounds or dings (sfx/usage.md)."""
+import json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); P = lambda f: os.path.join(HERE, f)
+W = json.load(open(P("words.json"), encoding="utf-8"))["words"]; norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower().replace("’", "'"))
+rows = [l.split("|") for l in open(P("shots.md"), encoding="utf-8") if re.match(r"\| s\d+ \|", l)]; CUTS, k = [], 0
+for r in rows:
+    CUTS.append(W[k]["t"] if CUTS else 0.0)
+    for w in r[2].split():
+        if norm(w): assert norm(w) == norm(W[k]["w"]), (r[1], w, W[k]["w"]); k += 1
+assert k == len(W), (k, len(W)); CUTS.append(W[-1]["end"] + 1.5); c = lambda n: CUTS[n - 1]
+UP = 5.0  # all effects together: first pass sat 27 to 37 dB under the voice, Streetlight (seen by zaiyh) 22 to 27
+LEAD = {"click": .150, "book_thud": .049, "pop_soft": .025, **{f"step_{i}": .02 for i in range(1, 7)}}; S = []
+def hit(kind, t, gain, **kw): S.append({"type": kind, "t": round(max(0, t - LEAD.get(kind, 0)), 3), "gain": gain + UP, **kw})
+def layer(kind, a, b, gain): S.append({"type": kind, "t": round(a, 3), "gain": gain + UP, "dur": round(b - a, 3)})
+def steps(gain, *ts):
+    for i, t in enumerate(ts): hit(f"step_{(len(S) * 5 + i) % 6 + 1}", t, gain)
+# ---- his birthday tea: the chatter dies as they see the one candle
+layer("classroom_chatter", 0, c(2) + .25, -8); layer("classroom_chatter", c(2) + .25, c(3), -16); hit("book_thud", .4, -14)
+hit("party_blower", c(2) + .55, -14); steps(-14, c(3) + .4, c(3) + .8)
+# ---- the baker's street
+layer("town_crowd", c(4), c(8), -8); hit("baby_giggle", c(5) + .15, -10); hit("book_thud", c(8) + .5, -14)
+steps(-12, c(11) + .1, c(11) + .45); hit("door_creak", c(12) + .1, -14, len=.6, fade=.2); hit("book_thud", c(12) + .6, -10); hit("book_thud", c(13), -10)
+layer("fire", c(13) + .2, c(17) + .5, -12)                                      # 41 flames
+hit("crowd_cheer", c(15), -8, len=round(c(16) + .3 - c(15), 3), fade=.4); hit("party_blower", c(15) + .35, -14)
+hit("candles_blow", c(16) - .25, -4)                                            # breath in under "cheered", out from 0.45 s into s16
+# ---- the kitchen at night: the room goes quiet so the drip and the clock can be heard
+layer("clock_soft", c(18), c(28), -8); hit("door_creak", c(18), -14, len=.7, fade=.2); hit("drip", c(18) + .7, -12); hit("drip", c(20) + .3, -14)
+steps(-20, c(18) + .4, c(18) + .75); steps(-14, c(20) + .8); hit("page_turn", c(21) + .02, -14); hit("click", c(22) + 1.0, -14)
+hit("page_turn", c(23), -14); hit("book_thud", c(23) + .4, -14); hit("drip", c(25) + 1.1, -14)
+hit("page_turn", c(27) + .5, -16)                                               # the tissue; then nothing at all under "one candle. Mine."
+# ---- the morning: the family sings, low, then her one breath
+hit("forest_birds", c(29), -16, **{"from": 19.5, "len": round(c(34) - c(29), 3), "fade": .4})
+hit("family_sing", c(29), -11, len=round(c(31) + .3 - c(29), 3), fade=.5); hit("candles_blow", c(31) + .4, -12, **{"from": .7, "len": .7, "fade": .3})
+layer("classroom_chatter", c(34), CUTS[-1], -16); hit("drip", c(35) + .6, -18); hit("pop_soft", c(36) + .05, -14)
+# ---- one song all the way (zaiyh 2026-12-26), eased down with the voice; levels come from studio/mix_parts.py
+for t, level in ((c(9), 3.0), (c(15), 1.0), (c(22), -1.5), (c(29), -2.0)): S.append({"type": "bed", "t": round(t, 3), "level": level, "fade": 2.0})
+if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(P("sounds.json"), "w"), indent=1); print(len(S), "cues to", round(CUTS[-1], 2))

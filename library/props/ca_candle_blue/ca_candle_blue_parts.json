@@ -1,0 +1,32 @@
+{
+ "meshes": {
+  "body__cablue": [
+   "SmoothPlastic",
+   [
+    38,
+    104,
+    226
+   ],
+   "body"
+  ],
+  "body__cabluelight": [
+   "SmoothPlastic",
+   [
+    150,
+    196,
+    255
+   ],
+   "body"
+  ],
+  "body__wick": [
+   "SmoothPlastic",
+   [
+    44,
+    34,
+    30
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

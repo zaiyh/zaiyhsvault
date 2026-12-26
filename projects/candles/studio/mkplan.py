@@ -1,7 +1,7 @@
 """Candles: the shot table. Edit the rows here, then: mkplan.py, plan_count.py --write, plan_page.py (see notes.md).
 Row: words, size, lens, who / set, who does what, also moving, word -> picture, beats, face, camera + recipe, foreground, clip, must not change
-Heights are in studs: adult eyes 4.3, the boy's 3.3 (4.5 on his 1.2 step). Table and worktop 2.2; a cake is a dome 2.2 wide and 1.0 high (top at 3.2);
-a candle 0.45, so its flame is at about 3.8: under every face that stands behind it."""
+Heights are in studs: adult eyes 4.3, the boy's 3.3 (4.5 on his 1.2 step). Table and worktop 2.0; a cake is a half ball 2.2 wide and 1.1 high (top at 3.18);
+a candle is 0.45 to 0.52, so its flame is at about 4.0: at the chin of the faces that stand behind it."""
 import ast, json, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 P = "projects/candles"
@@ -14,7 +14,7 @@ R = [
 ("My birthday cake", "W", "3.8, just above the cake, tilted down 3 degrees, at the near end of a short table", f"Boy, Mum, Baker, Gran, two friends, two neighbours / {PARTY}",
  "The Baker's arms set the cake down close to the lens and pull back; behind it the boy hops up onto his step; the guests lean in with party blowers", "paper chains swinging, blowers uncurling and going limp, the one flame shaking",
  "'birthday cake' = the cake lands right in front of us, with the party behind it", "0.0 the cake is already coming down; 0.4 it lands and the flame jumps; 0.7 the grins behind it start to drop", "boy: big open grin; guests: grins falling", "wide push 14% (OSCam.wide at the room's distance), recipe 1", "the cake itself, lower third", "130", "THE HOOK. The cake is near the lens, its one flame at the middle of the picture, the banner TEN TODAY over the boy"),
-("had one candle on it.", "I", "just above the cake's foot, 3.2, the candle close to the lens, the boy's face behind it", f"Boy / {PARTY}",
+("had one candle on it.", "I", "level with the top of the cake, 3.35, the candle close to the lens, the boy's face behind it", f"Boy / {PARTY}",
  "The boy leans in over the cake until his face is lit by the one flame, looking for the rest of the candles left and right", "the flame bends with his breath; a guest's hat moves behind him",
  "'one candle' = a bare white dome with one BLUE candle in the middle", "0.0 already leaning in; 0.5 looks left round the cake; 0.9 looks right",
  "boy: grin gone, puzzled, mouth a little open", "insert push 27%, straight in, recipe 5", "the dome of the cake, bottom third", "004", "The candle is BLUE and stands up the middle of his face. It is the only blue thing on any cake"),
@@ -39,10 +39,10 @@ R = [
 ("\"The baker's got it wrong,\"", "M", "neck 3.9, front, yaw 15", f"Mum / {PARTY}",
  "Mum pushes in between the guests, sweeping her arms at the cake, talking to the whole room and to nobody", "guests turning to her; paper chain behind",
  "her line, said to the room", "0.0 already coming through; 0.5 the sweep of the arm; 1.0 she reaches for the cake", "Mum: a smile much too bright, eyebrows up; mouth moves", "waist push 18%, recipe 3", "a guest's shoulder, left edge", "091", "Yellow cardigan: yellow is hers"),
-("Mum said, and she", "F", "chest 3.2, over Mum's shoulder at the Baker, yaw 20", f"Baker, Mum / {PARTY}",
+("Mum said,", "F", "chest 3.2, over Mum's shoulder at the Baker, yaw 20", f"Baker, Mum / {PARTY}",
  "The Baker, by the street door, his cap already in his hands, shakes his head once", "the door still swinging behind him; coats on hooks",
  "'got it wrong' is answered: he didn't", "0.0 the head already turning; 0.4 it stops, eyes on her", "Baker: sorry, eyes on her", "ots push 9%, fov 38, recipe 4", "Mum's yellow shoulder, lower right", "113", "The Baker knows. It is the first clue"),
-("carried it back", "F", "chest 3.0, walking backwards in front of her, yaw 0", f"Mum, Boy / {PARTY}",
+("and she carried it back", "F", "chest 3.0, walking backwards in front of her, yaw 0", f"Mum, Boy / {PARTY}",
  "Mum hurries at the lens with the cake held high; the boy climbs down and starts after her", "the flame streaming back; guests' heads following",
  "'carried it back' = she takes it away from him", "0.0 mid-stride; 0.4 her smile is gone, the boy already after her", "Mum: the smile gone the moment her back is to them", "travel backwards ahead of her, gain 15%, recipe 7", "the one flame near the lens", "087", "Only we see the smile drop"),
 ("to the kitchen.", "W", "table height 2.6, from behind the boy's side, looking at the kitchen door", f"Mum, Boy, Gran / {PARTY}",
@@ -57,12 +57,12 @@ R = [
 ("Everybody cheered,", "W", "knee 2.4, from under the table edge up at the room, yaw -30", f"everyone / {PARTY}",
  "The whole room jumps up, arms in the air, blowers out; the boy hops up onto his step in the middle of them", "paper streamers, balloons, hats flying",
  "'everybody' = the same people who backed away now crowd in", "0.0 already jumping; 0.4 the boy is up; 0.8 streamers land. The Baker, at the back, is the only one not cheering", "guests: roaring; Baker: still", "wide push 25%, roll 1.5, recipe 1 (an action beat)", "table edge with cups jumping", "020", "The Baker is seen not cheering"),
-("and I blew out", "M", "neck 4.1, front 3/4, yaw 20, level with him on his step", f"Boy / {PARTY}",
+("and I blew out every", "M", "neck 4.1, front 3/4, yaw 20, level with him on his step", f"Boy / {PARTY}",
  "The boy rocks back, fills his cheeks and throws himself forward", "flames in front of him bending all one way; friends leaning in",
  "'blew' = the breath, whole body", "0.0 already rocked back; 0.35 forward; 0.6 blowing", "boy: huge puffed cheeks, eyes shut", "waist push 18%, recipe 3", "the flames, bottom edge", "014", "He is happy: it is the last time"),
-("every single one.", "I", "cake height 3.4, side on, looking along the dome to Mum", f"Mum / {PARTY}",
+("single one.", "I", "cake height 3.4, side on, looking along the dome to Mum", f"Mum / {PARTY}",
  "The flames go out in a wave from right to left; Mum's face behind them goes dark with them", "41 threads of smoke rising together",
- "'every single one' = the light leaves her face, not his", "0.0 the wave has started; 0.5 half are out; 0.9 the last one dies; 1.1 smoke over her face", "Mum: the smile staying on a second too long", "insert push 15%, recipe 5", "smoke", "013", "The third clue, and the darkest picture in the party"),
+ "'single one' = the light leaves her face, not his", "0.0 the wave has started; 0.5 half are out; 0.9 the last one dies; 1.1 smoke over her face", "Mum: the smile staying on a second too long", "insert push 15%, recipe 5", "smoke", "013", "The third clue, and the darkest picture in the party"),
 ("That night, I snuck", "W", "knee 2.4, from the far corner of the kitchen", f"Boy / {KITCHEN}",
  "The boy edges round the door in pyjamas on tiptoe, a torch in one hand and a plate in the other", "torch beam swinging over the floor; a tap dripping; a curtain moving",
  "'night' = the same door, from the other side", "0.0 already half through the door; 0.4 tiptoe steps", "boy: a sneaky grin", "wide push 14%, recipe 1", "chair legs and the edge of the table", "055", "Opens the kitchen on a wide; the white box stands on the free-standing worktop in the middle of the room"),
@@ -81,7 +81,7 @@ R = [
 ("The icing was full", "F", "chest 3.0, side front, yaw 50", f"Boy / {KITCHEN}",
  "Both arms swing the lid up and off, and the front of the box drops open", "tissue paper sliding out; torchlight raking up the dome from below",
  "'full' = the light goes up a cake that looks wrong", "0.0 the lid already rising; 0.4 the front drops", "boy: smile fading", "full push 14%, recipe 2", "tissue paper", "004", "White dome, MUM in yellow icing. A twist of tissue paper stands up over the very top and HIDES it until s27"),
-("of little holes.", "I", "level with the rings, 2.9, close, the torch low from the side", f"Boy, Mum's cake / {KITCHEN}",
+("of little holes.", "I", "level with the rings, 3.0, close, his face to one side of the tissue, the torch low from the side", f"Boy, Mum's cake / {KITCHEN}",
  "The torch slides round ring after ring of small empty holes, each with a crumb of yellow wax; his eyes follow it over the top of the dome", "every hole's shadow swinging as the light moves",
  "'little holes' = the pattern of the yellow candles, with no candles", "0.0 the light already moving; 0.5 up to the second ring", "boy: eyes only, puzzled", "insert push 9%, recipe 5", "tissue edge", "013", "Same three rings as on his cake in s14; the top still hidden"),
 ("I counted them twice.", "M", "neck 4.1, front, just over the cake, yaw -20", f"Boy / {KITCHEN}",
@@ -93,9 +93,9 @@ R = [
 ("And in the middle,", "I", "level with the crown, 3.3, straight on", f"Boy, Mum's cake / {KITCHEN}",
  "His arm brushes the twist of tissue off the top of the dome", "tissue floating down; torchlight climbing the last ring",
  "'the middle' = the one place he has not looked", "0.0 the arm already coming in; 0.5 the tissue lifts; 0.8 something thin and blue is under it", "boy: soft, behind the cake", "insert push 25%, roll 1.5, recipe 5 (an action beat)", "the ring of holes, bottom edge", "004", "The first time anyone sees the top of this cake"),
-("one candle.", "C", "just above the crown, 3.4, the candle close to the lens, his face behind it", f"Boy / {KITCHEN}",
+("one candle. Mine.", "C", "level with the top of the cake, 3.35, the candle close to the lens, his face behind it", f"Boy / {KITCHEN}",
  "He bends down behind the blue candle until it stands up the middle of his face, and stays there", "torch beam sinking as his arm drops; tissue landing",
- "'one candle' = the BLUE one. His", "0.0 already bending; 0.5 the candle is up the middle of his face; 1.0 he understands; 1.5 his arm drops and the light goes with it", "boy: eyes wide, mouth shut, then the brows go up", "close push 12%, dist 5, recipe 6", "the blue candle, middle of the picture", "014", "THE TWIST. Exactly the framing of s2. Held about 2 s: the voice waits"),
+ "'mine' = the BLUE one, up the middle of his face", "0.0 already bending; 0.5 the candle is up the middle of his face; 1.0 he understands; 1.5 his arm drops and the light goes with it", "boy: eyes wide, mouth shut, then the brows go up", "close push 12%, dist 5, recipe 6", "the blue candle, middle of the picture", "014", "THE TWIST. Exactly the framing of s2. Held about 2 s: the voice waits"),
 ("In the morning, we", "W", "3.8, just above the cake, tilted down 3 degrees, at the near end of the short table", f"everyone / {MORNING}",
  "The two friends pull Mum in by both hands to where the boy stood, behind a cake with one flame", "curtains blowing in, sun moving on the wall, the paper chains half down",
  "'the morning' = the same picture as s1 with Mum in his place", "0.0 already being pulled in; 0.7 she is there and they let go", "Mum: laughing; guests: they see the cake", "wide push 14%, recipe 1", "her cake, lower third", "130", "Same framing as s1. One BLUE candle, lit. She stands, so her face clears the cake"),
@@ -115,11 +115,11 @@ R = [
  "Mum turns to hug Gran; behind her the boy leans in fast over her cake with something small and yellow in his hand", "Mum and Gran rocking in the hug; streamers",
  "'nobody' = he does it while no one is looking", "0.0 already leaning in; 0.5 his arm is over the cake", "boy: set jaw", "full push 14%, recipe 2", "her cake, lower left", "029", "The boy's face is to us, Mum's back is to him"),
 ("told me how to", "I", "level with the crown, 3.3, close, his face right behind it", f"Boy, Mum's cake / {MORNING}",
- "He lets go of a burnt yellow stub he has pushed into one of the holes; it stands, leans, and falls down the near side of the dome", "a crumb of icing rolling down the dome; people dancing, soft, behind him",
+ "He lets go of a burnt yellow stub he has pushed into one of the holes; it stands, leans, and falls down the near side of the dome onto the board", "a crumb of icing rolling down the dome; people dancing, soft, behind him",
  "'how to' = he is trying it, and it does not work", "0.0 the stub is already in and he lets go; 0.4 it leans; 0.8 it falls", "boy: hoping, then not", "insert push 15%, recipe 5", "the ring of holes", "056", "The stub is a third of the picture high. It is one of the 41"),
 ("give them back.", "W", "3.8, just above her cake, tilted down 3 degrees, him behind it and the party behind him", f"everyone / {MORNING}",
  "He stands behind the cake with a paper bag full of the other stubs held high against his chest, 3.6 up and looks up from the fallen one; behind him Mum, dancing with Gran, holds a hand out to him", "dancing, curtains, streamers; the last smoke",
- "'give them back' = one fallen, forty more in the bag", "0.0 the head already coming up; 0.7 Mum's hand comes out to him; he does not take it; black", "boy: lost, eyes on us; Mum: happy", "wide PULL 14%, recipe 1", "the cake, the yellow stub lying on its near side and the dead blue candle, lower third", "000", "THE LAST PICTURE. No answer is given: it is the question for the comments"),
+ "'give them back' = one fallen, forty more in the bag", "0.0 the head already coming up; 0.7 Mum's hand comes out to him; he does not take it; black", "boy: lost, eyes on us; Mum: happy", "wide PULL 14%, recipe 1", "the cake, the yellow stub lying on the board in front and the dead blue candle, lower third", "000", "THE LAST PICTURE. No answer is given: it is the question for the comments"),
 ]
 head = open(f"{P}/studio/head.md", encoding="utf-8").read().rstrip("\n")
 rows = []

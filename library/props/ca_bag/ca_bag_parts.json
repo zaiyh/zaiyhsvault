@@ -1,0 +1,50 @@
+{
+ "meshes": {
+  "body__bagpaper": [
+   "SmoothPlastic",
+   [
+    198,
+    164,
+    120
+   ],
+   "body"
+  ],
+  "body__bagdark": [
+   "SmoothPlastic",
+   [
+    154,
+    122,
+    84
+   ],
+   "body"
+  ],
+  "body__cayellow": [
+   "SmoothPlastic",
+   [
+    250,
+    200,
+    44
+   ],
+   "body"
+  ],
+  "body__cayellowdark": [
+   "SmoothPlastic",
+   [
+    222,
+    160,
+    26
+   ],
+   "body"
+  ],
+  "body__wickburnt": [
+   "SmoothPlastic",
+   [
+    18,
+    16,
+    16
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

@@ -1505,5 +1505,41 @@
   "kind": "oneshot",
   "seconds": 0.8,
   "what": "a teaspoon on an enamel mug, twice. raffle: Mum on the roof"
+ },
+ "candles_blow": {
+  "title": "made with ElevenLabs sound effects v3 (take blow2)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 1.6,
+  "what": "a child's quick breath in (0 s), then one long breath out over candles (from 0.7 s). candles: the boy blows out forty-one"
+ },
+ "family_sing": {
+  "title": "made with ElevenLabs sound effects v3 (take sing2)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 5.4,
+  "what": "a small family singing Happy Birthday, slow and unaccompanied; the words can be made out, keep it low. candles: the morning"
+ },
+ "baby_giggle": {
+  "title": "made with ElevenLabs sound effects v3 (take baby2)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 1.1,
+  "what": "one baby giggling. candles: the baby in the baker's street"
+ },
+ "party_blower": {
+  "title": "made with ElevenLabs sound effects v3 (take toot1)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 0.7,
+  "what": "one paper party blower, a short toot that droops. candles: the party"
  }
 }
