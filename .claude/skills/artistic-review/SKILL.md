@@ -31,12 +31,17 @@ description: Judges how a Roblox story video looks, moves and tells its story wi
 | Flow and hook | 5 | no repeats, no swipe point, frame 0 odd and clear |
 
 Give each part a percentage of its points too. The reported SCORE is the **lowest part's percentage**, so a weak part cannot hide behind the total. Report the
-100-point total beside it. Pass: lowest part 80 or more, no Critical, no Major.
+100-point total beside it. Pass: lowest part 80 or more, no Critical, no Major. The total never decides a pass.
+
+- PARTS are written as percentages. For several shots, each part takes its **worst** shot, not the average.
+- Stills only: judge acting from the poses, and write movement as UNVERIFIED if the plan's point is the motion itself. An unverified part is left out of the
+  lowest part and the total is given out of the points that were judged. It is never a pass for a clip.
+- Flow and hook: frame 0 and swipe points only for an opening. Elsewhere judge repeats and order.
 
 | Severity | Means |
 |---|---|
 | **CRITICAL** | the shot fails its line, or something is broken: hidden subject, lens in a wall, bald head, approved shot changed |
-| **MAJOR** | an ordinary viewer notices: hand off its target, stiff or sliding walk, flat or burnt face, bland hero prop, dead shot |
+| **MAJOR** | the line is still understood, but an ordinary viewer notices: hand off its target, stiff or sliding walk, flat or burnt face, bland hero prop, dead shot |
 | **MINOR** | seen on a second look |
 | **POLISH** | taste. The filing script calls this Optional |
 
@@ -66,6 +71,9 @@ UNVERIFIED: <what could not be judged>
 List only open faults. Do not repeat fixed ones: the filing script counts every line.
 
 ## Limits
+**Tested blind, 2026-12-26:** eight old moments, four frames each, no names, no clip to set the eye. It failed all four rejected ones, and also three of four that sit
+inside videos zaiyh approved; two rejected ones scored above those three. So a FAIL is a list of things to look at, not proof the shot is bad, and the score alone never
+ranks two shots. Always set the eye first (step 1). Not retested since.
 Reviewers vary by about 4 points and are not zaiyh. Compare items between rounds, not totals. A review of stills never stands for a clip.
 
 ## When it goes wrong

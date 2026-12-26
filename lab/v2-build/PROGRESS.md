@@ -8,11 +8,11 @@
 - No recording, rendering, generating, installing or spending in this assignment.
 
 ## Phases
-- [ ] 1 Evidence: audit.md, references.md, research.md (three helpers), my own read of stages and hooks
-- [ ] 2 One-page design
-- [ ] 3 Build: master prompt, stages, skills, reference index, rubric, project state, hooks
-- [ ] 4 Replay test and static checks
-- [ ] 5 Report A-H, switch over, archive the old
+- [x] 1 Evidence: audit.md, references.md, research.md (three helpers), my own read of stages and hooks
+- [x] 2 One-page design
+- [x] 3 Build (hooks: changes ready in hook-changes.py, not applied)
+- [x] 4 Replay test and static checks
+- [ ] 5 Report written (report.md). Switch waits for zaiyh to type "waive rules"; steps are in report.md H
 
 ## Approvals and state
 - Switch-over approved by zaiyh 2026-12-26 ("Yes it's a ok"), answering: V2 goes live as the only active workflow once it passes its own tests; old files archived, not deleted; Class Photo and Memory Shop keep their approvals exactly as given.

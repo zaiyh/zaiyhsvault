@@ -17,6 +17,7 @@ Move a row up only with the video, shot and zaiyh's words or the reviewer's repo
 | New hand contact method | one pick-up passes at full size, in motion |
 | Library actions other than walk and run | each one, in an approved shot |
 | New lighting method | one interior and one night set pass |
+| Reviewer's score as a ranking | it agrees with zaiyh's yes or no on the next two videos. Blind test 2026-12-26: caught 4 of 4 failures, but failed 3 of 4 approved moments |
 | Blind look, timed reel, colour strip | the next video needs fewer review rounds than the last two |
 | V2 as a whole | the next finished video. Until then nobody says it looks better |
 
