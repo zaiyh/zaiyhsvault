@@ -1,6 +1,6 @@
 # Raffle: sets (paper only, 2026-12-26, pass 6)
 
-Nothing is built. Read `lab/stages/3-sets-look.md` before building; each set gets its look still beside Old Souls and
+Nothing is built. Read `workflow/stages/04-environment.md` before building; each set gets its look still beside Old Souls and
 its tune_check / look_check before any shot is staged. Colours: grey stone, grey rain capes, rain. Raffle tickets are
 the only orange things in the town (the raffle ball is white). The hill is the only place that gets sun, and its grass
 is the only bright green (the tide line on the walls is a dull, dark green; the boy's anorak is a dark bottle green).

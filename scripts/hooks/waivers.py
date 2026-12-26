@@ -6,7 +6,7 @@ zaiyh types a line that starts with "waive":      waive shot_mix: the close fram
                                                   waive video_check, look_check: send it as it is
 Keys: a check (shot_mix, look_check, video_check, overlap_check, tech_check, tune_check), a gate (storyboard_sent,
 reviewer_run, v1_yes, v2_yes), "recording" (the test-clip allowance), "eyes" (the written eye check of a send),
-"rules" (lets Claude edit the hooks, the check scripts, settings and MASTER-PROMPT). A waiver lasts 12 hours and
+"rules" (lets Claude edit the hooks, the check scripts, settings and workflow/MASTER.md). A waiver lasts 12 hours and
 belongs to the video that was live when he typed it ("rules" is not tied to a video).
 
 PLAIN WORDS COUNT TOO (zaiyh 2026-12-24: "if I tell you it's okay and I approve it, it's approved regardless"): a

@@ -8,7 +8,7 @@ Sheets:
 - `renders/star-gap/fixtest_brightness_aim.jpg`: the four light versions next to Old Souls
 - `renders/star-gap/fixtest_brightness_dsr.jpg`: the first DSR sheet
 - `renders/star-gap/fixtest_edges.jpg`: edges
-Why it was needed: `lab/star-gap-fix-research.md`, and the top entry of `lab/lessons.md`.
+Why it was needed: `archive/v1/lab/star-gap-fix-research.md`, and the top entry of `archive/v1/lab/lessons.md`.
 
 ## What was wrong (Star Gap final, measured)
 - **Too dark.**

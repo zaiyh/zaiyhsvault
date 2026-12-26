@@ -80,7 +80,7 @@ def decide(cmd, root, log=True):
     gone = [k for k in need if not ok(k)]
     if gone:
         return (f"Recording blocked for {video}: zaiyh's {', '.join(gone)} missing in projects/{video}/gates.json. "
-                "See lab/MASTER-PROMPT.md section 4 for the stage order." + HOW.format(k=gone[0]))
+                "See workflow/MASTER.md for the stage order." + HOW.format(k=gone[0]))
     # videos started after 2026-12-26: no flicker in the set before any clip, and a long run needs the reviewer's own PASS, not my word
     more = (["zfight"] + ([] if short else ["review_stills"]) + (["review"] if final else [])) if strict(video) else []
     bad = [b for b in missing(video, ["overlap_check", "tech_check", "shot_mix"] + more, root, shots=shots)

@@ -1,6 +1,6 @@
 # Class Photo: cast (paper only, 2026-12-26, pass 6)
 
-Nothing is built. Read `lab/stages/4-cast-animation.md` before building: every cast member gets 3D shoes and detailed
+Nothing is built. Read `workflow/stages/05-characters.md` before building: every cast member gets 3D shoes and detailed
 clothes, and is checked from the front, above, back and side for hair.
 
 Sizes: Miss Hale is the standard adult figure (eyes at about 4.3 studs). **Every child is three quarters of that**:

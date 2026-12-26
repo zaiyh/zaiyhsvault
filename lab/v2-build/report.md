@@ -1,6 +1,6 @@
 # V2 report (2026-12-26): deliverables A to H
 
-Status: built on branch `workflow-v2`. **Not active yet**: see H.
+Status: **active on main since 2026-12-26**, after zaiyh typed "waive rules". Not yet proven on a scene: see G.
 
 ## A. Executive summary
 **Why the old workflow failed** (evidence: `audit.md`)
@@ -59,24 +59,22 @@ Component table: `audit.md` section 6. Final verdicts, which replace it where th
 
 | Claim | Evidence |
 |---|---|
-| Files, links and skill headers | `static_check.py`: the only open item is `lessons.md`, which moves at activation |
+| Files, links and skill headers | `static_check.py`: PASS, no open items |
 | Approvals and check results unchanged | all 19 approval and check files identical to main at ebcd1dda |
 | Games untouched, nothing deleted | no `game-design/` file in the diff; old documents are moves |
 | New tools do the maths | 20 of 20 known-answer tests in a blank Studio place, temporary blocks removed |
 | Index matches the footage | 12 of 60 entries opened again and compared |
-| Hooks still run | six self-tests pass on the real hooks, and on the changed copies |
+| Hooks still run | self-tests pass on the changed hooks |
 | Reviewer tells failures from approved work | **Only partly.** Blind test on eight old moments (A R57, B R39, C R52, D R45, E R55, F R49, G R54, H R43): failed 4 of 4 rejected, but also 3 of 4 approved, and ranked C and G above D, F and H. Strict, not yet accurate. The test had no clip to set the eye and only four small frames each. Its unclear scoring rules were fixed after; not retested |
 
 **Production (not done):** no scene has been made with V2. Nobody can say yet that videos look better. `workflow/proof.md` lists what must be proven.
 
 ## H. Migration
-- **To activate:** apply `hook-changes.py` to the hooks, move `lab/MASTER-PROMPT.md`, `lab/stages/`, `lab/lessons.md` and `lab/recurring-mistakes.md` to
-  `archive/v1/lab/`, run the static check and hook self-tests, merge to main, push, save in Graphify, update the parent-folder `CLAUDE.md` and memory, then every PC pulls.
+- **Activated 2026-12-26:** hooks changed by `hook-changes.py`; the old master prompt, stages, lessons and recurring mistakes moved to `archive/v1/lab/`; merged to main.
+  Every PC must pull.
 - **What the hook change does:** same blocks, same approvals. It changes where messages point, fixes the wrong stage's mistakes being shown, and the session brief
   stops waiting for `tune_check` before it ticks the look step.
 - **New sessions enter by themselves:** `CLAUDE.md` and the session brief both name `workflow/MASTER.md`.
 - **Old rules stop:** nothing active links to them; the archive says never to follow it.
 - **To go back:** `git revert -m 1 <merge commit>`.
-- **Needs zaiyh:** the typed words "waive rules", for the hooks and `MASTER-PROMPT.md`. The merge waits for that, because untouched hooks would send every session
-  back to the old files.
 - **To validate in production:** each row under Unproven in `workflow/proof.md`, first on Class Photo and Memory Shop.

@@ -1,7 +1,7 @@
 # Eyes Down: handoff (written 2026-12-19 ~15:15, after V1 was recorded)
 
-Start: read `lab/MASTER-PROMPT.md`, `lab/stages/6-v1-first-scene.md`, `lab/stages/7-checks-v2.md` and
-`lab/stages/send-check.md`, then this file and `notes.md` (zaiyh's answers are at the bottom). Studio id
+Start: read `workflow/MASTER.md`, `workflow/stages/06-shots.md`, `workflow/stages/07-artistic-review.md` and
+`workflow/send.md`, then this file and `notes.md` (zaiyh's answers are at the bottom). Studio id
 f4cf2f1f-115b-4c76-bc50-bb78e3e86d65 (place 3newwwww, saved as version 855). Set `$env:REC_STUDIO` to it before any runner
 (otherwise you get "studio_id not connected").
 

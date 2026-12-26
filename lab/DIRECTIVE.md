@@ -1,7 +1,7 @@
 # zaiyh's master directive (2026-12-26), word for word
 
 zaiyh the same day: "this workflow that I just sent you, I want to be our main." It is the authority for HOW work is done, on videos
-and games. `lab/MASTER-PROMPT.md` puts it to work for videos; `game-design/STANDARDS.md` for games. This page is his text and is not
+and games. `workflow/MASTER.md` puts it to work for videos; `game-design/STANDARDS.md` for games. This page is his text and is not
 edited. It does not need reading for every task: the master prompt carries what a session needs.
 
 ---

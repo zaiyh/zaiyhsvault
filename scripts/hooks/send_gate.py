@@ -1,4 +1,4 @@
-"""PreToolUse hook on SendUserFile: no video reaches zaiyh until it has passed (MASTER-PROMPT: "Never send a known fault").
+"""PreToolUse hook on SendUserFile: no video reaches zaiyh until it has passed ("Never send a known fault").
 
 For a video file (.mp4/.mov/.webm), the video it belongs to (a projects/<v> or renders/<v> folder in its path, else the
 live video) needs:
@@ -98,7 +98,7 @@ def decide(files, root):
         if bad:
             why.append(f"{os.path.basename(f)} ({v}): checks not passed: " + "; ".join(bad))
         if os.path.basename(f) not in noted and not (v and waivers.active(root, "eyes", v)):
-            why.append(f"{os.path.basename(f)}: the eyes half of lab/stages/send-check.md isn't written down "
+            why.append(f"{os.path.basename(f)}: the eyes half of workflow/send.md isn't written down "
                        '(gates.json "sent": {"<file name>": "<what I looked at>"})')
     if why:
         return ("Send blocked. " + " | ".join(why) + ". Never send a known fault, and never hand zaiyh the file's path "

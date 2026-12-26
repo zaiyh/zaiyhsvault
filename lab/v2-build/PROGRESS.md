@@ -10,9 +10,9 @@
 ## Phases
 - [x] 1 Evidence: audit.md, references.md, research.md (three helpers), my own read of stages and hooks
 - [x] 2 One-page design
-- [x] 3 Build (hooks: changes ready in hook-changes.py, not applied)
+- [x] 3 Build (hooks: hook-changes.py, applied at the switch)
 - [x] 4 Replay test and static checks
-- [ ] 5 Report written (report.md). Switch waits for zaiyh to type "waive rules"; steps are in report.md H
+- [x] 5 Report written (report.md). zaiyh typed "waive rules" 2026-12-26; switch done, see report.md H
 
 ## Approvals and state
 - Switch-over approved by zaiyh 2026-12-26 ("Yes it's a ok"), answering: V2 goes live as the only active workflow once it passes its own tests; old files archived, not deleted; Class Photo and Memory Shop keep their approvals exactly as given.
@@ -31,4 +31,4 @@
 ## zaiyh 2026-12-26, after the verdict list
 "check everything we have and if it kept giving us issues that means it needs to be replaced in the new workflow I don't want to keep things from my old workflow because it's pretty bad."
 - Default is REPLACE. Old parts enter V2 only with proof from finished work. His decisions, approvals and past-mistake knowledge still carry over (assignment 25, 26).
-- Hooks and existing check scripts: NOT edited yet. He was asked to type "waive rules" and has not typed it. Build everything else; do not route around it.
+- Hooks: edited only after he typed "waive rules" (2026-12-26). Existing check scripts not edited.

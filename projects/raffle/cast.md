@@ -1,6 +1,6 @@
 # Raffle: cast (paper only, 2026-12-26, pass 6)
 
-Nothing is built. Read `lab/stages/4-cast-animation.md` before building: every cast member gets 3D shoes and detailed
+Nothing is built. Read `workflow/stages/05-characters.md` before building: every cast member gets 3D shoes and detailed
 clothes, and is checked from the front, above, back and side for hair.
 
 Sizes: adults are the standard figure (5 studs to the top of the torso and head; eyes at about 4.3). **Children are

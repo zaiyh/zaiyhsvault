@@ -1,6 +1,6 @@
 # Class Photo: sets (paper only, 2026-12-26, pass 6)
 
-Nothing is built. Read `lab/stages/3-sets-look.md` before building; each set gets its look still beside Old Souls and
+Nothing is built. Read `workflow/stages/04-environment.md` before building; each set gets its look still beside Old Souls and
 its tune_check / look_check before any shot is staged. Colours: grey uniforms, cream walls, wood desks, warm sun.
 Red is used for one thing only: his jumper (in the photos, in Junie's drawing, under his coat).
 

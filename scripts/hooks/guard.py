@@ -35,7 +35,7 @@ def decide(tool, inp, root):
     m = re.search(r"projects/([\w.-]+)/studio/[^/]*shots[^/]*\.lua$", path, re.I)
     if m and not gate(root, m.group(1), "plan_yes"):
         return (f"Shot/camera code for {m.group(1)} is locked until zaiyh approves the shot plan (plan_yes in "
-                f"projects/{m.group(1)}/gates.json). Finish lab/stages/5-shot-plan.md and send him the plan first.")
+                f"projects/{m.group(1)}/gates.json). Finish workflow/stages/03-preproduction.md and send him the plan first.")
     return None
 
 
