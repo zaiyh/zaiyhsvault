@@ -344,7 +344,7 @@ do
     return C(45.0, -77.6, QY + 2.5, 37.4, -42, QY + 7.2, 0.07, u, T, 0.5), 62
   end)
   sh(26, "no boat", "gold", function(t, u, d, T)
-    boats(T); sways("Dock", 7, T); local dn = k01(t, 0.2, 0.62); local sk = (1 - dn) * sin(T * 34) * 0.06
+    boats(T); clock(6.1); sways("Dock", 7, T); local dn = k01(t, 0.2, 0.62); local sk = (1 - dn) * sin(T * 34) * 0.06
     local b = stand("Boy", 39.75, -37.0, 186, QY); clip(b, "breathing_idle", T); pose(b, { BF = lerp(-6, -15, dn), HU = lerp(8, -4, dn), HT = 12 * dn }); boyFace(b, t > 0.35 and "worry" or "glad")
     local base = bk(1, 38.4, -37.1, QY + lerp(1.15, 0, dn) + sk, 276, { roll = T * 2, steer = 10 * dn })
     hold2(b, (base * CFn(0, 2.55, -0.64)).Position, (base * CFn(0, 2.75, 0.62)).Position, 0.3)
@@ -584,6 +584,7 @@ do
   end)
   local function bigTag(base, st, sw, T, hold) local g = grip(base, st, 1) + V(0.1, -0.15, 0.14); return CFn(g) * ANG(0, rad(sw * 0.6), rad(sw)) * CFn(0, -1.05, 0) end
   sh(57, "bigger this time", "shed", function(t, u, d, T)
+    setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1)   -- the cord hung across his face
     shed(T, { amp = 6, tag = 9, k = 0.85, bench = true }); local base, st = bike41({ steer = 4 * sin(T * 5), lean = 1.5 * sin(T * 5) }); local pull = k01(t, 0.35, 0.65); local go = k01(t, 0.82, 1.0); local cf = bigTag(base, st, go > 0 and 24 * sin((t - 0.8) * 9) * math.exp(-(t - 0.8) * 1.5) or 3 * sin(T * 9), T); tag("new", cf, 1.7, 0)
     -- he stands on the free side of the bike, both hands on the knot at the grip; she stands close behind him
     local b = stand("Boy", 107.3 - 0.35 * go, 283.6, 4, SH); clip(b, "breathing_idle", T); pose(b, { BF = -12 + 8 * pull, HU = -6, HT = 6 * sin(T * 4), BT = 5 * sin(T * 5) }); boyFace(b, "numb"); local g = grip(base, st, 1); local s = 0.12 + 0.4 * pull; if go < 1 then hold(b, g + V(0.1, -0.35, -s), g + V(0.1, -0.35, s), 0.5) end
