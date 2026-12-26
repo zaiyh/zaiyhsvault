@@ -1,0 +1,59 @@
+{
+ "meshes": {
+  "body__plate": [
+   "SmoothPlastic",
+   [
+    206,
+    214,
+    222
+   ],
+   "body"
+  ],
+  "body__platerim": [
+   "SmoothPlastic",
+   [
+    150,
+    164,
+    180
+   ],
+   "body"
+  ],
+  "body__icing": [
+   "SmoothPlastic",
+   [
+    246,
+    240,
+    228
+   ],
+   "body"
+  ],
+  "body__icingshade": [
+   "SmoothPlastic",
+   [
+    226,
+    214,
+    196
+   ],
+   "body"
+  ],
+  "body__holedark": [
+   "SmoothPlastic",
+   [
+    74,
+    44,
+    30
+   ],
+   "body"
+  ],
+  "body__cayellow": [
+   "SmoothPlastic",
+   [
+    250,
+    200,
+    44
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

@@ -1,0 +1,14 @@
+{
+ "meshes": {
+  "body__tissue": [
+   "Fabric",
+   [
+    232,
+    236,
+    244
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

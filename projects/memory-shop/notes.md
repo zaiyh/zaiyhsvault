@@ -194,3 +194,8 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   1.03x with the blur on). With no blur at all it is 1.57x, over look_check's 1.15 limit, and looks almost the same.
   Final clip: look_check PASS (sharpness 1.09x, detail 1.20x). tune_check on six recorded frames misses four: grain 0.514 (LOW, wanted), detail 1.27x, crushed 1.94%, contrast 0.270 (limit 0.268). Rug, counter body and awning were cleaned after a full-size look: the blur had hidden them.
 - `studio/light.py keep|back` wraps every recording and check so the shared place's light is put back.
+- FIRST REVIEW (2026-12-26, stills s6-s63): FAIL, 40, 5 Critical, 22 Major (`reviews/`). Root cause of most: `reach` aims an arm but
+  the body stood too far away. `studio/reach_check.py` measures every hand; `hold`, `hold2` and `carryAt` in rest_body.lua bring the
+  body in. Restaged: s7 s9 s11-14 s18 s20 s24-26 s30 s31 s33-36 s39 s40 s42 s43 s45 s47 s48 s50 s52-63. Bunting is yellow, not red,
+  from s6 on (red = bikes only; V1's own frames keep theirs). The kitchen clock says ten past seven. Bike 41 stands 1.8 further out.
+- Not a fault: s63 goes black at 0.7 s on purpose and holds. The "gull" in s6 is the shop's kite.

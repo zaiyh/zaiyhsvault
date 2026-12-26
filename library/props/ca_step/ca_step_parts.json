@@ -1,0 +1,23 @@
+{
+ "meshes": {
+  "body__wood": [
+   "Wood",
+   [
+    163,
+    113,
+    74
+   ],
+   "body"
+  ],
+  "body__darkwood": [
+   "Wood",
+   [
+    105,
+    72,
+    48
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

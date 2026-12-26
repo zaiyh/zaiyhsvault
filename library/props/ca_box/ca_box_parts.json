@@ -1,0 +1,99 @@
+{
+ "meshes": {
+  "body__cardbox": [
+   "SmoothPlastic",
+   [
+    240,
+    238,
+    232
+   ],
+   "body"
+  ],
+  "body__ribbon": [
+   "Fabric",
+   [
+    250,
+    200,
+    44
+   ],
+   "body"
+  ],
+  "front__cardbox": [
+   "SmoothPlastic",
+   [
+    240,
+    238,
+    232
+   ],
+   "front"
+  ],
+  "front__cardedge": [
+   "SmoothPlastic",
+   [
+    212,
+    206,
+    196
+   ],
+   "front"
+  ],
+  "front__cawhite": [
+   "SmoothPlastic",
+   [
+    238,
+    236,
+    230
+   ],
+   "front"
+  ],
+  "lid__cardbox": [
+   "SmoothPlastic",
+   [
+    240,
+    238,
+    232
+   ],
+   "lid"
+  ],
+  "lid__cardedge": [
+   "SmoothPlastic",
+   [
+    212,
+    206,
+    196
+   ],
+   "lid"
+  ],
+  "bow__ribbon": [
+   "Fabric",
+   [
+    250,
+    200,
+    44
+   ],
+   "bow"
+  ],
+  "bow__ribbondark": [
+   "Fabric",
+   [
+    214,
+    156,
+    28
+   ],
+   "bow"
+  ]
+ },
+ "pivots": {
+  "front": {
+   "at": [
+    0,
+    -1.4949999999999999,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

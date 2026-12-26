@@ -1,0 +1,135 @@
+{
+ "meshes": {
+  "hat__partyred": [
+   "SmoothPlastic",
+   [
+    206,
+    62,
+    66
+   ],
+   "hat"
+  ],
+  "hat__cawhite": [
+   "SmoothPlastic",
+   [
+    238,
+    236,
+    230
+   ],
+   "hat"
+  ],
+  "blower__cawhite": [
+   "SmoothPlastic",
+   [
+    238,
+    236,
+    230
+   ],
+   "blower"
+  ],
+  "blower__partygreen": [
+   "SmoothPlastic",
+   [
+    92,
+    162,
+    108
+   ],
+   "blower"
+  ],
+  "jelly__plate": [
+   "SmoothPlastic",
+   [
+    206,
+    214,
+    222
+   ],
+   "jelly"
+  ],
+  "jelly__jelly": [
+   "SmoothPlastic",
+   [
+    214,
+    66,
+    92
+   ],
+   "jelly"
+  ],
+  "jelly__jellylight": [
+   "SmoothPlastic",
+   [
+    238,
+    122,
+    138
+   ],
+   "jelly"
+  ],
+  "rosette__partyred": [
+   "SmoothPlastic",
+   [
+    206,
+    62,
+    66
+   ],
+   "rosette"
+  ],
+  "rosette__cawhite": [
+   "SmoothPlastic",
+   [
+    238,
+    236,
+    230
+   ],
+   "rosette"
+  ]
+ },
+ "pivots": {
+  "hat": {
+   "at": [
+    -1.7,
+    0,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "blower": {
+   "at": [
+    -0.6,
+    0,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "jelly": {
+   "at": [
+    0.5,
+    0,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "rosette": {
+   "at": [
+    1.8,
+    0,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

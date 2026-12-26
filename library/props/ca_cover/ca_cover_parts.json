@@ -1,0 +1,23 @@
+{
+ "meshes": {
+  "body__caglass": [
+   "Glass",
+   [
+    206,
+    226,
+    236
+   ],
+   "body"
+  ],
+  "body__platerim": [
+   "SmoothPlastic",
+   [
+    150,
+    164,
+    180
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

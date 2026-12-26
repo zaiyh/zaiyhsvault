@@ -1,0 +1,23 @@
+{
+ "meshes": {
+  "body__caflame": [
+   "Neon",
+   [
+    255,
+    190,
+    84
+   ],
+   "body"
+  ],
+  "body__caflamecore": [
+   "Neon",
+   [
+    255,
+    244,
+    200
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}
