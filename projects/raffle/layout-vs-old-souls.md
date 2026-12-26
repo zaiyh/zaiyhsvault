@@ -32,14 +32,13 @@ zaiyh as plain layout stills first.
 |---|---|---|
 | s1 | the big house over the stage roof | fits: its top at 20 degrees (limit 26), the stage roof at 14 |
 | s5 | the whole house from the gate, the child a third of the picture high | fits: 23 degrees (limit 26); child 0.33 at 15 studs |
-| s12 | Mrs. Pike a third of the picture high | fits at 22 studs: 0.34. **But not with the stage roof in the picture** (below) |
+| s12 | Mrs. Pike a third of the picture high | fits at 22 studs: 0.34. The stage is clear of the view (below) |
 | s30 | the waving figure 0.15 of the picture or more | fits at 44 studs: 0.16, 25 degrees (limit 26). Tight |
 
-## One clash in the approved plan: s12's foreground
-The row has "the stage roof and wet bunting" along the bottom edge. A 10-stud stage roof between Mum and the road
+## s12's foreground, changed 2026-12-26 with zaiyh's yes
+The row had "the stage roof and wet bunting" along the bottom edge. A 10-stud stage roof between Mum and the road
 would stand 27 degrees up and hide Mrs. Pike, whose feet are only 3 degrees up. So the stage has to stand clear of
-that view, and the bottom edge is wet bunting alone, with Mum's shoulder as planned. Asked zaiyh 2026-12-26; the plan
-row stays as approved until he answers.
+that view, and the bottom edge is wet bunting alone, with Mum's shoulder as planned. zaiyh 2026-12-26: "Take it out".
 
 ## First thing to do in Studio
 Terrain, water and plain blocks only, at these numbers, in Raffle's own place. Then one daylight still from above and

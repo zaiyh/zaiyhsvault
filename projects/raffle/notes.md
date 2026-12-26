@@ -109,6 +109,6 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 
 ## Stage 3 started without Studio (2026-12-26)
 - [layout-vs-old-souls.md](layout-vs-old-souls.md): sizes and heights read off Old Souls frames, map `layout.jpg`, check `studio/layout.py` (all long views fit the camera kit).
-- Clash found in the approved plan: s12's "stage roof" foreground would hide Mrs. Pike. Asked zaiyh; row unchanged until he answers.
+- Clash found in the approved plan: s12's "stage roof" foreground would hide Mrs. Pike. zaiyh 2026-12-26: "Take it out / I update shot 12: bunting and Mum's shoulder in front, stage moved clear". Done in the row, sets.md and the head; nothing else in the plan changed.
 - Hand with fingers built: `library/props/raffle_hand/` (`poses.png`; parts near, far, thumb, thumbtip; pose angles in the json). Not yet seen in Studio, and zaiyh has not said yes to it.
 - Next when Studio is free: Raffle's own place, plain blocks at these numbers, two daylight stills beside deep_hexed 00008.
