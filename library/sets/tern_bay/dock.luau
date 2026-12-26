@@ -94,7 +94,7 @@ end
 -- the fishermen's corner in front of the net loft: three crates to sit on, the net over its rail, lamp, floats, pots
 do
   local m = G("Corner", S); local c = CF(W(84, 8, qy))
-  for i, x in { -5.2, 0, 5.2 } do local k = c * CF(x, 0, 0.6); P(m, "SeatCrate", V(2.2, 1.7, 1.7), k * CF(0, 0.85, 0), C(196, 156, 106)); for _, y in { 0.3, 0.85, 1.4 } do P(m, "SeatSlat", V(2.28, 0.36, 1.78), k * CF(0, y, 0), ({ C(210, 170, 118), C(200, 160, 110), C(214, 176, 126) })[i]) end end
+  for i, x in { -3.9, 0, 3.9 } do local k = c * CF(x, 0, 0.6); P(m, "SeatCrate", V(2.2, 1.7, 1.7), k * CF(0, 0.85, 0), C(196, 156, 106)); for _, y in { 0.3, 0.85, 1.4 } do P(m, "SeatSlat", V(2.28, 0.36, 1.78), k * CF(0, y, 0), ({ C(210, 170, 118), C(200, 160, 110), C(214, 176, 126) })[i]) end end
   local a, b = (c * CF(-8, 2.5, -3.2)).Position, (c * CF(8, 2.5, -3.2)).Position; for u = 0, 1, 0.25 do cyl(m, "RailPost", 0.3, 2.6, CF(a:Lerp(b, u) - V(0, 1.25, 0)), plankD) end; rod(m, "Rail", a, b, 0.24, plankD); netOver(m, a, b, 2.2, 0.1)
   local k = c * CF(-8.6, 0, 2); cyl(m, "LampPost", 0.32, 8.4, k * CF(0, 4.2, 0), navyC); P(m, "LampArm", V(2.4, 0.16, 0.16), k * CF(1.1, 8.2, 0), navyC); local s = sway("CornerLamp", m, k * CF(2.2, 8.1, 0)); P(s, "Chain", V(0.06, 0.8, 0.06), k * CF(2.2, 7.7, 0), iron); cyl(s, "Shade", 1.4, 0.22, k * CF(2.2, 7.2, 0), navyC); local g = cyl(s, "Glass", 0.75, 0.8, k * CF(2.2, 6.7, 0), C(238, 230, 206)); g.CastShadow = false; light(g, C(255, 206, 134), 2.0, 22).Enabled = false; hang(s)
   for i, q in { { 8.6, 1.6 }, { 9.6, 0.2 }, { 8.9, -1.4 } } do ball(m, "BigFloat", 1.5 - i * 0.15, c * CF(q[1], 0.7, q[2]), ({ C(236, 176, 84), C(120, 176, 190), C(240, 236, 220) })[i]) end; coil(m, c * CF(-2.6, 0, 2.2), 0.8); coil(m, c * CF(2.7, 0, 2.4), 0.7)

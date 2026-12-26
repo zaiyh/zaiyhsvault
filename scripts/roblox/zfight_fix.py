@@ -7,6 +7,9 @@ root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 proj = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 14
 src = open(os.path.join(root, "scripts", "roblox", "zfight_scan.luau"), encoding="utf-8").read()
 assert "local FIX = false" in src
+if os.environ.get("ZF_ROOT"):   # the set to scan (a Workspace child), e.g. ZF_ROOT=TernBay; without it the scan's own default, Wickham
+    src = src.replace('FindFirstChild("Wickham") or workspace', f'FindFirstChild("{os.environ["ZF_ROOT"]}") or error("no such set")')
+scan = os.path.join(tempfile.gettempdir(), "zfight_scan_pass.luau"); open(scan, "w", encoding="utf-8", newline="\n").write(src)
 tmp = os.path.join(tempfile.gettempdir(), "zfight_fix_pass.luau"); open(tmp, "w", encoding="utf-8", newline="\n").write(src.replace("local FIX = false", "local FIX = true"))
 py = os.path.join(root, ".venv", "Scripts", "python.exe"); run = os.path.join(root, "scripts", "roblox", "run_luau.py")
 def go(f):
@@ -16,6 +19,6 @@ for i in range(n):
     out = go(tmp); head = next((l for l in out if l.startswith("zfight_scan:")), "?"); fixed = next((l for l in out if l.startswith("FIXED")), "")
     print(f"pass {i + 1}: {head[head.find(',') + 2:][:90]} | {fixed[:40]}")
     if any(l.startswith("RESULT: PASS") for l in out): break
-out = go(os.path.join(root, "scripts", "roblox", "zfight_scan.luau"))
+out = go(scan)
 print(next((l for l in out if l.startswith("zfight_scan:")), "?")); print(out[-1] if out else "RESULT: ?")
 sys.exit(0 if out and out[-1].startswith("RESULT: PASS") else 1)
