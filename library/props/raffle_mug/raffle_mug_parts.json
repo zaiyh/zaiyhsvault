@@ -1,0 +1,32 @@
+{
+ "meshes": {
+  "body__mugwhite": [
+   "SmoothPlastic",
+   [
+    236,
+    234,
+    226
+   ],
+   "body"
+  ],
+  "body__tea": [
+   "SmoothPlastic",
+   [
+    132,
+    78,
+    40
+   ],
+   "body"
+  ],
+  "body__gasblue": [
+   "SmoothPlastic",
+   [
+    54,
+    92,
+    150
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

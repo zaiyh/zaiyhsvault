@@ -1,0 +1,41 @@
+{
+ "meshes": {
+  "body__casebrown": [
+   "Leather",
+   [
+    112,
+    82,
+    62
+   ],
+   "body"
+  ],
+  "body__casestrap": [
+   "Leather",
+   [
+    74,
+    46,
+    30
+   ],
+   "body"
+  ],
+  "body__rfbrass": [
+   "Metal",
+   [
+    196,
+    156,
+    72
+   ],
+   "body"
+  ],
+  "body__signcream": [
+   "SmoothPlastic",
+   [
+    238,
+    230,
+    206
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

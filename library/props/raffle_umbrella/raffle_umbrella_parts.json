@@ -1,0 +1,50 @@
+{
+ "meshes": {
+  "body__canopydark": [
+   "Fabric",
+   [
+    54,
+    60,
+    74
+   ],
+   "body"
+  ],
+  "body__tin": [
+   "Metal",
+   [
+    176,
+    182,
+    188
+   ],
+   "body"
+  ],
+  "body__canopy": [
+   "Fabric",
+   [
+    72,
+    80,
+    96
+   ],
+   "body"
+  ],
+  "body__rubberblack": [
+   "SmoothPlastic",
+   [
+    34,
+    34,
+    38
+   ],
+   "body"
+  ],
+  "body__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

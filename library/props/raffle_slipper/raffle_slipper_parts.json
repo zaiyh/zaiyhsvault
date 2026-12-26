@@ -1,0 +1,32 @@
+{
+ "meshes": {
+  "body__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "body"
+  ],
+  "body__slipperfur": [
+   "Fabric",
+   [
+    232,
+    222,
+    206
+   ],
+   "body"
+  ],
+  "body__slipper": [
+   "Fabric",
+   [
+    142,
+    96,
+    104
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

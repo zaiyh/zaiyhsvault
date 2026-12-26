@@ -1,0 +1,90 @@
+{
+ "meshes": {
+  "body__rfwood": [
+   "Wood",
+   [
+    140,
+    116,
+    92
+   ],
+   "body"
+  ],
+  "body__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "body"
+  ],
+  "body__rfbrass": [
+   "Metal",
+   [
+    196,
+    156,
+    72
+   ],
+   "body"
+  ],
+  "drum__ironlight": [
+   "Metal",
+   [
+    96,
+    100,
+    108
+   ],
+   "drum"
+  ],
+  "drum__rfbrass": [
+   "Metal",
+   [
+    196,
+    156,
+    72
+   ],
+   "drum"
+  ],
+  "drum__rfwood": [
+   "Wood",
+   [
+    140,
+    116,
+    92
+   ],
+   "drum"
+  ],
+  "drum__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "drum"
+  ],
+  "drum__rfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    234
+   ],
+   "drum"
+  ]
+ },
+ "pivots": {
+  "drum": {
+   "at": [
+    0,
+    0,
+    2.72
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

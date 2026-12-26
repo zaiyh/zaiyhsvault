@@ -1,0 +1,120 @@
+{
+ "meshes": {
+  "body__poststone": [
+   "Slate",
+   [
+    138,
+    134,
+    126
+   ],
+   "body"
+  ],
+  "body__postcap": [
+   "Slate",
+   [
+    166,
+    162,
+    152
+   ],
+   "body"
+  ],
+  "body__signcream": [
+   "SmoothPlastic",
+   [
+    238,
+    230,
+    206
+   ],
+   "body"
+  ],
+  "body__signgreen": [
+   "SmoothPlastic",
+   [
+    38,
+    74,
+    58
+   ],
+   "body"
+  ],
+  "body__ironlight": [
+   "Metal",
+   [
+    96,
+    100,
+    108
+   ],
+   "body"
+  ],
+  "leaf__iron": [
+   "Metal",
+   [
+    44,
+    46,
+    52
+   ],
+   "leaf"
+  ],
+  "leaf__ironlight": [
+   "Metal",
+   [
+    96,
+    100,
+    108
+   ],
+   "leaf"
+  ],
+  "sign__signcream": [
+   "SmoothPlastic",
+   [
+    238,
+    230,
+    206
+   ],
+   "sign"
+  ],
+  "sign__signred": [
+   "SmoothPlastic",
+   [
+    164,
+    40,
+    40
+   ],
+   "sign"
+  ],
+  "sign__ironlight": [
+   "Metal",
+   [
+    96,
+    100,
+    108
+   ],
+   "sign"
+  ]
+ },
+ "pivots": {
+  "leaf": {
+   "at": [
+    -3.62,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "sign": {
+   "at": [
+    1.75,
+    -0.1,
+    6.35
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}
