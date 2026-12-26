@@ -124,7 +124,7 @@ for _n in ("ringsteel", "chrome", "black", "rubber", "carteal", "lamp", "taillig
 
 
 # Memory Shop (2026-12-25): the memory jar, its marbles and the luggage-tag notes.
-for _n in ("jarglass", "paper", "memgold", "memamber", "mempearl", "memblue", "twine"):
+for _n in ("jarglass", "paper", "memgold", "memamber", "mempearl", "memblue", "twine", "crust", "flour"):
     MAT_DEFS[_n] = _flat((0.3, 0.3, 0.3), (0.35, 0.35, 0.35), 4)
 
 
@@ -266,7 +266,7 @@ ROBLOX = {  # kit material -> (Roblox Enum.Material name, sRGB colour)
     "trim": ("SmoothPlastic", (40, 42, 46)),
     "jarglass": ("Glass", (205, 228, 226)), "paper": ("SmoothPlastic", (240, 230, 205)), "twine": ("Fabric", (176, 146, 100)),
     "memgold": ("Neon", (255, 200, 95)), "memamber": ("Neon", (255, 160, 80)), "mempearl": ("Neon", (255, 236, 200)),
-    "memblue": ("Neon", (36, 62, 160)),
+    "memblue": ("Neon", (36, 62, 160)), "crust": ("SmoothPlastic", (198, 128, 62)), "flour": ("SmoothPlastic", (240, 214, 164)),
 }
 
 

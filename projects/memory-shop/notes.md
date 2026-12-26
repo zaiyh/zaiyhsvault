@@ -160,3 +160,15 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - From eye level on Shop Street the sea is hidden by the slope: s6 needs its lens about 18 above the road.
 - Sent: `tern-bay-layout.jpg` (beside frame 00008), then `cast-lineup.jpg`. No answer to either yet.
 - ETA given to zaiyh at 18:53: V1 about 23:00, V2 about 09:00-10:00, final about 2 h after his V2 yes.
+
+## Dunn's shop, 2026-12-25 about 19:20
+- Six props imported with zaiyh's yes, screen handed back; `studio/kit.luau` names them into ServerStorage.MS_Kit.
+- `library/sets/tern_bay/dunns.luau` (run_bay.py dunns) builds the shop: 87 named jars, jar wall painted sea green so the
+  gold jars stand off it (brown on brown was mud in the first still), counter, bell, clock, kite, sacks, awning, bench.
+  Raycast from the middle: walls, ceiling, floor all there. Floor top y 12.37.
+- Marbles are Ball parts: the imported marble meshes have ragged fins where balls touch, seen in the s4 framing.
+- Store bike 91358100215341 is one mesh per colour, wheels cannot turn. Built `library/props/red_bike` in Blender with
+  wheelF, wheelR, crank and steer as moving parts. Also bread_loaf and shop_scales. All three still need File > Import
+  (screen needed); BikeStandIn stands in until then (`studio/bike_place.luau` swaps it by itself).
+- `studio/peeks.py`: several stills in one Studio connection, one sheet. `studio/MSMoods.lua`: mood `shop`.
+- Not done: tune_check and look_check on the shop, setgrade.json, loaves and scales on the dresser and counter.

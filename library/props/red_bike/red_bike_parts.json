@@ -1,0 +1,207 @@
+{
+ "meshes": {
+  "body__paintred": [
+   "SmoothPlastic",
+   [
+    200,
+    42,
+    40
+   ],
+   "body"
+  ],
+  "body__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "body"
+  ],
+  "body__cream": [
+   "SmoothPlastic",
+   [
+    236,
+    214,
+    200
+   ],
+   "body"
+  ],
+  "body__leather": [
+   "Fabric",
+   [
+    70,
+    45,
+    30
+   ],
+   "body"
+  ],
+  "steer__paintred": [
+   "SmoothPlastic",
+   [
+    200,
+    42,
+    40
+   ],
+   "steer"
+  ],
+  "steer__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "steer"
+  ],
+  "steer__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "steer"
+  ],
+  "steer__brass": [
+   "Metal",
+   [
+    180,
+    140,
+    60
+   ],
+   "steer"
+  ],
+  "steer__cream": [
+   "SmoothPlastic",
+   [
+    236,
+    214,
+    200
+   ],
+   "steer"
+  ],
+  "crank__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "crank"
+  ],
+  "crank__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "crank"
+  ],
+  "wheelF__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheelF"
+  ],
+  "wheelF__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheelF"
+  ],
+  "wheelF__amber": [
+   "SmoothPlastic",
+   [
+    236,
+    150,
+    40
+   ],
+   "wheelF"
+  ],
+  "wheelR__rubber": [
+   "Plastic",
+   [
+    30,
+    30,
+    33
+   ],
+   "wheelR"
+  ],
+  "wheelR__chrome": [
+   "Metal",
+   [
+    205,
+    208,
+    214
+   ],
+   "wheelR"
+  ],
+  "wheelR__amber": [
+   "SmoothPlastic",
+   [
+    236,
+    150,
+    40
+   ],
+   "wheelR"
+  ]
+ },
+ "pivots": {
+  "wheelF": {
+   "at": [
+    0,
+    -1.36,
+    0.92
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "wheelR": {
+   "at": [
+    0,
+    1.3,
+    0.92
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "crank": {
+   "at": [
+    0,
+    0.18,
+    0.8
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "steer": {
+   "at": [
+    0,
+    -1.0,
+    1.92
+   ],
+   "axis": [
+    0,
+    0.27,
+    0.96
+   ]
+  }
+ }
+}

@@ -46,6 +46,10 @@ local list = { { T, "T", { "WaterWaveSize", "WaterWaveSpeed", "WaterTransparency
 for i, c in L:GetChildren() do
   if c:IsA("ColorCorrectionEffect") then table.insert(list, { c, "E" .. i, { "Brightness", "Contrast", "Saturation", "TintColor" } }) end
   if c:IsA("Atmosphere") then table.insert(list, { c, "E" .. i, { "Density", "Haze", "Color", "Decay" } }) end
+  if c:IsA("PostEffect") then table.insert(list, { c, "P" .. i, { "Enabled" } }) end
+  if c:IsA("BloomEffect") then table.insert(list, { c, "B" .. i, { "Intensity", "Size", "Threshold" } }) end
+end
+local cl = T:FindFirstChildOfClass("Clouds"); if cl then table.insert(list, { cl, "Clouds", { "Cover", "Enabled" } })
 end
 local SS = game:GetService("ServerStorage")
 """
