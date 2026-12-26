@@ -1,7 +1,7 @@
 -- The boy's navy zip coat, modelled so it can open (s20): BoyCoat = Boy + coat pieces that ride his torso and arms.
 local SS = game.ServerStorage; local CAST, C = SS.CP_Cast, Color3.fromRGB
 local old = CAST:FindFirstChild("BoyCoat"); if old then old:Destroy() end
-local r = CAST.Boy:Clone(); r.Name = "BoyCoat"; local NAVY, DK, LINE, ZIP = C(47, 58, 98), C(33, 41, 72), C(68, 82, 124), C(206, 196, 170)
+local r = CAST.Boy:Clone(); r.Name = "BoyCoat"; local NAVY, DK, LINE, ZIP = C(60, 68, 96), C(41, 47, 70), C(84, 94, 122), C(206, 196, 170)
 local function piece(name, ride) local m = Instance.new("Model"); m.Name = name; m:SetAttribute("Leg", ride); m.Parent = r
   return function(n, x, y, z, sx, sy, sz, col, rx) local p = Instance.new("Part"); p.Name = n; p.Anchored = true; p.CanCollide = false; p.Material = Enum.Material.SmoothPlastic; p.Color = col; p.Size = Vector3.new(sx, sy, sz); p.CFrame = r[ride].CFrame * CFrame.new(x, y, z) * CFrame.Angles(rx or 0, 0, 0); p.Parent = m end end
 local T, A = r.Torso.Size, r["Right Arm"].Size

@@ -29,7 +29,7 @@ for k, w in WIN do local mid, len = (w[1] + w[2]) / 2, w[2] - w[1]
   B(win, "Curtain rod", W + 0.45, mid, 11.5, 0.14, len + 2.6, 0.14, BRASS, M.Metal)
   for _, side in { -1, 1 } do local cu = G(k == 1 and "JunieCurtain" .. (side > 0 and "N" or "S") or "Curtain", win)   -- folds: thin rounded strips, deep and shallow
     for j = 0, 5 do local y = (side < 0 and w[1] or w[2]) + side * (0.95 - j * 0.24); local f = cyl(cu, "Fold", 0.3 + (j % 2) * 0.08, 10.4, CF(at(W + 0.42 + (j % 2) * 0.1, y, 6.3)), C(228, 160, 74):Lerp(C(196, 122, 50), (j % 2) * 0.55)); f.CastShadow = j % 2 == 0 end
-    B(cu, "Tie", W + 0.46, (side < 0 and w[1] or w[2]) + side * 0.36, 4.6, 0.52, 1.45, 0.24, C(150, 86, 40)) end
+    B(cu, "Tie", W + 0.46, (side < 0 and w[1] or w[2]) + side * 0.36, 4.6, 0.5, 1.24, 0.24, C(150, 86, 40)) end
 end
 for _, y in { -5.1, 6 } do local r = G("Radiator", win); for k = -4, 4 do B(r, "Fin", W + 0.5, y + k * 0.32, 0.4, 0.55, 0.24, 2.2, C(226, 214, 190), M.Metal) end; B(r, "Pipe", W + 0.5, y, 0.25, 0.16, 3, 0.16, C(180, 150, 110), M.Metal) end
 local function plant(x, y, z, k) local p = G("Plant", win); cyl(p, "Pot", 0.72, 0.62, CF(at(x, y, z + 0.31)), ({ C(196, 112, 66), C(80, 130, 150), C(222, 176, 80) })[k % 3 + 1]); cyl(p, "Pot rim", 0.84, 0.16, CF(at(x, y, z + 0.6)), ({ C(176, 96, 54), C(66, 112, 132), C(204, 156, 66) })[k % 3 + 1]); cyl(p, "Soil", 0.66, 0.05, CF(at(x, y, z + 0.68)), C(70, 48, 36))

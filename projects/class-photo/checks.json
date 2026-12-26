@@ -1,16 +1,16 @@
 {
  "look_check": {
   "result": "PASS",
-  "unix": 1798290750.513109,
-  "at": "2026-12-26 08:12:30",
-  "target": "out/class-photo/look/class --day",
-  "summary": "blown 0.14%"
+  "unix": 1798292118.8199136,
+  "at": "2026-12-26 08:35:18",
+  "target": "out/class-photo/graded/class --day",
+  "summary": "blown 0.04%"
  },
  "tune_check": {
-  "result": "FAIL",
-  "unix": 1798290746.3261364,
-  "at": "2026-12-26 08:12:26",
-  "target": "out/class-photo/look/class --day",
-  "summary": "3 targets failed"
+  "result": "PASS",
+  "unix": 1798292115.3859117,
+  "at": "2026-12-26 08:35:15",
+  "target": "out/class-photo/graded/class --day",
+  "summary": "0 targets failed"
  }
 }

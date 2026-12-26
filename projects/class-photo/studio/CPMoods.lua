@@ -3,8 +3,8 @@
 local M = {}
 M.moods = {
   class   = { ClockTime = 15.6, Lat = 36, Brightness = 3.4, Ambient = { 88, 92, 108 }, OutdoorAmbient = { 112, 118, 138 }, Exposure = 0.12, Tint = { 238, 244, 255 }, Contrast = 0.12, Sat = 0.04, Haze = 0.6, AtmCol = { 230, 200, 170 }, Decay = { 200, 150, 120 }, Clouds = 0.3, SunCol = { 255, 206, 140 }, Lamp = 0.22 },
-  hall    = { ClockTime = 15.9, Lat = 8, Brightness = 3.4, Ambient = { 112, 114, 128 }, OutdoorAmbient = { 108, 116, 140 }, Exposure = 0.2, Tint = { 250, 244, 236 }, Contrast = 0.03, Sat = 0.22, Haze = 0.6, AtmCol = { 210, 210, 214 }, Decay = { 170, 160, 170 }, Clouds = 0.3, SunCol = { 255, 220, 166 }, Lamp = 0.26 },
-  halldim = { ClockTime = 15.9, Lat = 8, Brightness = 0.7, Ambient = { 112, 118, 140 }, OutdoorAmbient = { 112, 124, 152 }, Exposure = 0.22, Tint = { 234, 240, 255 }, Contrast = 0.03, Sat = 0.06, Haze = 0.8, AtmCol = { 180, 188, 206 }, Decay = { 140, 146, 170 }, Clouds = 0.75, SunCol = { 220, 220, 230 }, Lamp = 0.4 },
+  hall    = { ClockTime = 15.9, Lat = 8, Brightness = 3.4, Ambient = { 112, 114, 128 }, OutdoorAmbient = { 108, 116, 140 }, Exposure = 0.28, Tint = { 250, 244, 236 }, Contrast = 0, Sat = 0.22, Haze = 0.6, AtmCol = { 210, 210, 214 }, Decay = { 170, 160, 170 }, Clouds = 0.3, SunCol = { 255, 220, 166 }, Lamp = 0.26 },
+  halldim = { ClockTime = 15.9, Lat = 8, Brightness = 0.7, Ambient = { 112, 118, 140 }, OutdoorAmbient = { 112, 124, 152 }, Exposure = 0.32, Tint = { 234, 240, 255 }, Contrast = 0, Sat = 0.06, Haze = 0.8, AtmCol = { 180, 188, 206 }, Decay = { 140, 146, 170 }, Clouds = 0.75, SunCol = { 220, 220, 230 }, Lamp = 0.4 },
 }
 local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
 local function one(cls, parent) return parent:FindFirstChildOfClass(cls) or Instance.new(cls, parent) end

@@ -2,6 +2,7 @@ local old = workspace:FindFirstChild("SET_HALLWAY"); if old then old:Destroy() e
 OX = 200
 local root = G("SET_HALLWAY"); root.Parent = nil
 local HE, HW, HS, HN, HH = 7, -7, -14, 44, 12
+CREAM, LINECOL = C(222, 201, 160), C(192, 170, 128)   -- a shade deeper than the classroom: his dark coat fills these shots
 local TEAL, SAND = C(92, 132, 136), C(214, 196, 154)
 local sh = G("Shell", root)
 for i = 0, 6 do for j = 0, 28 do B(sh, "Tile", HW + 1 + i * 2, HS + 1 + j * 2, -0.4, 1.97, 1.97, 0.4, (i + j) % 2 == 0 and SAND or TEAL) end; if i % 3 == 2 then task.wait() end end
@@ -18,10 +19,12 @@ do local d = G("ClassroomDoor", root); B(d, "classroom door", HE + 0.3, 0, 0, 0.
 B(sh, "end wall", 0, HN + 0.3, 0, 14, 0.6, HH, CREAM); panel(sh, "x", HW, HE, HN, -1, 1.7)
 for _, x in { -1.6, 1.6 } do B(root, "End door", x, HN - 0.1, 0, 3.1, 0.3, 7.4, C(78, 128, 120)); B(root, "End door glass", x, HN - 0.28, 3.6, 1.9, 0.08, 3, C(255, 236, 190)); B(root, "Push bar", x, HN - 0.36, 3.1, 2.4, 0.16, 0.18, BRASS, M.Metal); B(root, "End door frame", x * 2.05, HN - 0.1, 0, 0.3, 0.5, 7.7, RAIL, M.Wood) end; B(root, "End door frame", 0, HN - 0.1, 7.4, 6.9, 0.5, 0.35, RAIL, M.Wood)
 -- crossing corridor (south)
+B(sh, "Roof cap", 0, HS - 0.75, 11.2, 44, 1.3, 1.9, DARK); B(sh, "Cornice", 0, HS + 0.16, 11.58, 41.9, 0.32, 0.4, RAIL, M.Wood)   -- daylight leaked through the wall-to-ceiling joint
+for _, x in { HE - 0.14, HW + 0.14 } do B(sh, "Cornice", x, (HN + 3) / 2, 11.6, 0.28, HN - 3.2, 0.38, RAIL, M.Wood) end
 B(sh, "crossing corridor wall", 0, HS - 0.3, 0, 42, 0.6, HH, CREAM); panel(sh, "x", -21, 21, HS, 1, 2.2)
 for _, s in { -1, 1 } do B(sh, "crossing corridor side", s * 14, HS + 12.3, 0, 14, 0.6, HH, CREAM); B(sh, "crossing corridor end", s * 21.3, HS + 6, 0, 0.6, 12.6, HH, CREAM); B(sh, "Corner post", s * 7.05, HS + 12.2, 0, 0.5, 0.9, HH, RAIL, M.Wood) end
-do local nb = B(root, "Notice board", -1, HS + 0.12, 4, 9, 0.2, 3.8, C(190, 140, 86)); for k = 0, 7 do local p = B(root, "Notice", -4.4 + (k % 4) * 2.2, HS + 0.26, 4.3 + math.floor(k / 4) * 1.75, 1.6, 0.05, 1.4, ({ PAPER, C(250, 220, 140), C(170, 206, 220) })[k % 3 + 1]); drawing(gui(p, N.Back, 60), k + 2) end
-  local s = B(root, "Notice sign", -1, HS + 0.14, 8.2, 6, 0.12, 0.9, C(70, 116, 150)); label(gui(s, N.Back, 60), "SCHOOL NEWS", 0.5, 0.5, 0.9, 0.8, C(252, 232, 170), Enum.Font.GothamBlack) end
+do local nb = B(root, "Notice board", -1, HS + 0.12, 4, 9, 0.2, 3.8, C(190, 140, 86)); for k = 0, 7 do local p = B(root, "Notice", -4.4 + (k % 4) * 2.2, HS + 0.26, 4.3 + math.floor(k / 4) * 1.75, 1.6, 0.05, 1.4, ({ PAPER, C(250, 220, 140), C(170, 206, 220) })[k % 3 + 1]); drawing(gui(p, N.Front, 60), k + 2) end
+  local s = B(root, "Notice sign", -1, HS + 0.14, 8.2, 6, 0.12, 0.9, C(70, 116, 150)); label(gui(s, N.Front, 60), "SCHOOL NEWS", 0.5, 0.5, 0.9, 0.8, C(252, 232, 170), Enum.Font.GothamBlack) end
 do local g = ball(root, "Corridor lamp", 1.2, 1.1, 1.2, CF(at(0, -8, 10)), C(236, 186, 110), M.Neon); g.CastShadow = false; light(g, C(255, 204, 136), 0.8, 22); cyl(root, "Lamp rod", 0.1, 1.6, CF(at(0, -8, 11.2)), BRASS, M.Metal) end
 -- window wall (west): high windows
 B(sh, "window wall", HW - 0.3, 21, 0, 0.6, 46, 6.5, CREAM); B(sh, "window wall top", HW - 0.3, 21, 10.5, 0.6, 46, 1.5, CREAM); panel(sh, "y", -2, HN, HW, 1, 3.4)
