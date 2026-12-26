@@ -27,3 +27,8 @@
 - Every other earlier "keep" (action library, light recipe, checks, recorder) goes through the same test.
 
 - verdicts.md written: proof-based keep/rebuild list, overrides audit section 6. Audit and research done; references still running. Next: design, then build.
+
+## zaiyh 2026-12-26, after the verdict list
+"check everything we have and if it kept giving us issues that means it needs to be replaced in the new workflow I don't want to keep things from my old workflow because it's pretty bad."
+- Default is REPLACE. Old parts enter V2 only with proof from finished work. His decisions, approvals and past-mistake knowledge still carry over (assignment 25, 26).
+- Hooks and existing check scripts: NOT edited yet. He was asked to type "waive rules" and has not typed it. Build everything else; do not route around it.
