@@ -25,6 +25,15 @@ for _, b in {
 {'door wall',32.300,6.500,-19.800,0.600,13.000,2.400,236,228,206},
 {'door head',32.300,10.250,-16.600,0.600,5.500,4.000,236,228,206},
 {'open door',30.000,3.700,-18.800,4.000,7.400,0.300,178,134,90},
+{'hall beyond floor',39.600,-0.250,-16.000,14.000,0.500,24.000,184,188,180},
+{'hall beyond ceiling',39.600,13.250,-16.000,14.000,0.500,24.000,236,228,206},
+{'hall beyond wall',46.900,6.500,-16.000,0.600,13.000,24.000,236,228,206},
+{'hall beyond end',39.600,6.500,-3.700,14.000,13.000,0.600,236,228,206},
+{'hall beyond end',39.600,6.500,-28.300,14.000,13.000,0.600,236,228,206},
+{'pane',-4.250,6.300,-0.000,0.100,9.400,6.400,200,224,240},
+{'pane',-4.250,6.300,10.000,0.100,9.400,6.000,200,224,240},
+{'pane',-4.250,6.300,20.000,0.100,9.400,6.000,200,224,240},
+{'pane',-4.250,6.300,-12.000,0.100,9.400,6.000,200,224,240},
 {'class photo',31.900,3.150,-11.000,0.200,1.700,2.400,250,214,120},
 {'card',31.940,4.200,-8.800,0.100,1.000,1.300,255,255,255},
 {'bare peg',31.800,4.300,-13.200,0.400,0.200,0.200,90,66,48},
@@ -176,7 +185,7 @@ for _, b in {
 {'Boy body',30.400,2.250,-11.000,0.750,1.500,3.000,40,52,92},
 {'Boy head',30.400,3.450,-11.000,0.900,0.900,0.900,240,200,160},
 } do local p = Instance.new('Part'); p.Name = b[1]; p.Anchored = true; p.Position = O + Vector3.new(b[2], b[3], b[4]); p.Size = Vector3.new(b[5], b[6], b[7])
-p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; p.Parent = m end
+p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; if b[1] == 'pane' then p.Transparency = 0.85; p.CastShadow = false end p.Parent = m end
 m.Parent = workspace end
 do local old = workspace:FindFirstChild('LAYOUT_HALLWAY'); if old then old:Destroy() end
 local m = Instance.new('Model'); m.Name = 'LAYOUT_HALLWAY'; local O = Vector3.new(200, 0, 0)
@@ -195,6 +204,18 @@ for _, b in {
 {'pier',-7.300,8.500,-20.800,0.600,4.000,1.400,236,228,206},
 {'pier',-7.300,8.500,-32.200,0.600,4.000,1.400,236,228,206},
 {'pier',-7.300,8.500,-43.600,0.600,4.000,1.400,236,228,206},
+{'crossing corridor floor',-14.000,-0.250,8.000,14.000,0.500,12.000,184,188,180},
+{'crossing corridor ceiling',-14.000,12.250,8.000,14.000,0.500,12.000,236,228,206},
+{'crossing corridor side',-14.594,6.000,1.700,12.800,12.000,0.600,236,228,206},
+{'crossing corridor end',-21.300,6.000,8.000,0.600,12.000,12.000,236,228,206},
+{'crossing corridor floor',14.000,-0.250,8.000,14.000,0.500,12.000,184,188,180},
+{'crossing corridor ceiling',14.000,12.250,8.000,14.000,0.500,12.000,236,228,206},
+{'crossing corridor side',14.594,6.000,1.700,12.800,12.000,0.600,236,228,206},
+{'crossing corridor end',21.300,6.000,8.000,0.600,12.000,12.000,236,228,206},
+{'pane',-7.500,8.500,-3.700,0.100,4.000,10.000,200,224,240},
+{'pane',-7.500,8.500,-15.100,0.100,4.000,10.000,200,224,240},
+{'pane',-7.500,8.500,-26.500,0.100,4.000,10.000,200,224,240},
+{'pane',-7.500,8.500,-37.900,0.100,4.000,10.000,200,224,240},
 {'hall photo 1',6.900,3.150,-10.000,0.200,1.700,2.400,250,214,120},
 {'red boy 1',6.760,3.410,-11.000,0.080,0.420,0.200,200,40,40},
 {'hall photo 2',6.900,3.150,-12.800,0.200,1.700,2.400,250,214,120},
@@ -228,6 +249,6 @@ for _, b in {
 {'far class 4 body',5.200,2.250,10.000,0.750,1.500,3.000,128,130,136},
 {'far class 4 head',5.200,3.450,10.000,0.900,0.900,0.900,240,200,160},
 } do local p = Instance.new('Part'); p.Name = b[1]; p.Anchored = true; p.Position = O + Vector3.new(b[2], b[3], b[4]); p.Size = Vector3.new(b[5], b[6], b[7])
-p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; p.Parent = m end
+p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; if b[1] == 'pane' then p.Transparency = 0.85; p.CastShadow = false end p.Parent = m end
 m.Parent = workspace end
-return 'built 218 blocks'
+return 'built 239 blocks'

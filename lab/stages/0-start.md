@@ -24,7 +24,13 @@ If another session is recording, leave its Studio session alone. When Zay explic
 - `lab/prep-done.md`: the camera kit and action library in `library/`.
 - Sky Drill, Royals and Liars Blue did well on YouTube: their pacing is the bar too.
 
+## Are the hooks on? (zaiyh 2026-12-26)
+Hooks load only in a chat opened on the vault folder. No session brief at the top of the chat = they are off: run
+`python scripts/hooks/session_brief.py` yourself before any work, move the chat to the vault, and tell zaiyh. Then post the
+stage's checklist and the hour plan with clock times BEFORE starting the stage.
+
 ## Checklist
+- [ ] Session brief seen (or run by hand); checklist and hour plan posted
 - [ ] Pulled; nothing else rendering
 - [ ] gates.json created
 - [ ] Have his idea, length, references, music, musts (missing pieces asked in one message)

@@ -37,6 +37,10 @@ for a, b in zip(ys[::2], ys[1::2]): box(C, "window wall", W - 0.3, (a + b) / 2, 
 for a, b in WIN: box(C, "sill", W - 0.3, (a + b) / 2, 0, 0.6, b - a, 1.6, CREAM); box(C, "window head", W - 0.3, (a + b) / 2, 11, 0.6, b - a, H - 11, CREAM)
 box(C, "door wall", E + 0.3, (S + DOOR[0]) / 2, 0, 0.6, DOOR[0] - S, H, CREAM); box(C, "door wall", E + 0.3, (DOOR[1] + N) / 2, 0, 0.6, N - DOOR[1], H, CREAM)
 box(C, "door head", E + 0.3, sum(DOOR) / 2, 7.5, 0.6, 4, H - 7.5, CREAM); box(C, "open door", E - 2, DOOR[1] + 0.2, 0, 4, 0.3, 7.4, WOOD)
+box(C, "hall beyond floor", E + 7.6, 16, -0.5, 14, 24, 0.5, (184, 188, 180)); box(C, "hall beyond ceiling", E + 7.6, 16, H, 14, 24, 0.5, CREAM)
+box(C, "hall beyond wall", E + 14.9, 16, 0, 0.6, 24, H, CREAM)
+for y in (3.7, 28.3): box(C, "hall beyond end", E + 7.6, y, 0, 14, 0.6, H, CREAM)
+for a, b in WIN: box(C, "pane", W - 0.5, (a + b) / 2, 1.6, 0.1, b - a, 9.4, GLASS)
 box(C, "class photo", E - 0.1, PHOTO, 2.3, 0.2, 2.4, 1.7, (250, 214, 120)); box(C, "card", E - 0.06, CARD, 3.7, 0.1, 1.3, 1.0, (255, 255, 255))
 box(C, "bare peg", E - 0.2, PEG, 4.2, 0.4, 0.2, 0.2, DARK)
 for i, y in enumerate(PEGS): box(C, f"coat {i + 1}", E - 0.3, y, 2.0, 0.6, 1.2, 2.3, COAT)
@@ -58,6 +62,8 @@ box(D, "photo wall", HE + 0.3, (2 + HN) / 2, 0, 0.6, HN - 2, HH, CREAM); box(D, 
 box(D, "end wall", 0, HN + 0.3, 0, 14, 0.6, HH, CREAM); box(D, "crossing corridor wall", 0, HS - 0.3, 0, 40, 0.6, HH, CREAM)
 box(D, "window wall", HW - 0.3, (HS + 12 + HN) / 2, 0, 0.6, HN - HS - 12, 6.5, CREAM); box(D, "window wall top", HW - 0.3, (HS + 12 + HN) / 2, 10.5, 0.6, HN - HS - 12, HH - 10.5, CREAM)
 for i in range(5): box(D, "pier", HW - 0.3, HS + 12 + i * 11.4, 6.5, 0.6, 1.4, 4, CREAM)
+for x in (-14, 14): box(D, "crossing corridor floor", x, HS + 6, -0.5, 14, 12, 0.5, (184, 188, 180)); box(D, "crossing corridor ceiling", x, HS + 6, HH, 14, 12, 0.5, CREAM); box(D, "crossing corridor side", x * 1.021 + (0.3 if x > 0 else -0.3), HS + 12.3, 0, 12.8, 0.6, HH, CREAM); box(D, "crossing corridor end", x * 1.5 + (0.3 if x > 0 else -0.3), HS + 6, 0, 0.6, 12, HH, CREAM)
+for i in range(4): box(D, "pane", HW - 0.5, HS + 12 + 5.7 + i * 11.4, 6.5, 0.1, 10, 4, GLASS)
 for i, y in enumerate(HALL):
     box(D, f"hall photo {i + 1}", HE - 0.1, y, 2.3, 0.2, 2.4, 1.7, (250, 214, 120)); box(D, f"red boy {i + 1}", HE - 0.24, y + 1.0, 3.2, 0.08, 0.2, 0.42, RED)
 box(D, "OUR CLASSES sign", HE - 0.1, sum(HALL) / 5, 6.2, 0.2, 9, 1.4, GREEN)
@@ -71,7 +77,7 @@ def sees(s, lens, p, skip):
     """True when no box stands between lens and point p; skip = names (starts) that belong to the target or the lens."""
     o = np.array(lens, float); d = np.array(p, float) - o; d[d == 0] = 1e-9
     for name, c, sz, _ in B[s]:
-        if name.startswith(skip): continue
+        if name.startswith(skip) or name == "pane": continue
         lo, hi = (np.array(c) - np.array(sz) / 2 - o) / d, (np.array(c) + np.array(sz) / 2 - o) / d
         if max(np.minimum(lo, hi).max(), 0) < min(np.maximum(lo, hi).min(), 0.98): return False
     return True
@@ -142,7 +148,7 @@ if __name__ == "__main__":
                 f"local m = Instance.new('Model'); m.Name = 'LAYOUT_{s}'; local O = Vector3.new({i * 200}, 0, 0)",
                 "for _, b in {"] + ["{" + f"'{n}',{c[0]:.3f},{c[2]:.3f},{-c[1]:.3f},{z[0]:.3f},{z[2]:.3f},{z[1]:.3f},{k[0]},{k[1]},{k[2]}" + "}," for n, c, z, k in rows] + [
                 "} do local p = Instance.new('Part'); p.Name = b[1]; p.Anchored = true; p.Position = O + Vector3.new(b[2], b[3], b[4]); p.Size = Vector3.new(b[5], b[6], b[7])",
-                "p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; p.Parent = m end", "m.Parent = workspace end"]
+                "p.Color = Color3.fromRGB(b[8], b[9], b[10]); p.Material = Enum.Material.SmoothPlastic; if b[1] == 'pane' then p.Transparency = 0.85; p.CastShadow = false end p.Parent = m end", "m.Parent = workspace end"]
     out.append(f"return 'built {sum(map(len, B.values()))} blocks'")
     open("projects/class-photo/studio/blockout.luau", "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 
@@ -151,7 +157,7 @@ if __name__ == "__main__":
     for s, ox, oy in ((C, 90, 370), (D, 1010, 700)):
         P = lambda x, y: (int(ox + x * K * (1 if s == C else 0.9)), int(oy - y * K * (1 if s == C else 0.9)))
         for n, c, z, k in B[s]:
-            if n in ("ceiling", "OUR CLASSES sign") or "head" in n and not n.endswith(" head"): continue
+            if n in ("OUR CLASSES sign", "pane") or "ceiling" in n or "beyond" in n or "head" in n and not n.endswith(" head"): continue
             cv2.rectangle(im, P(c[0] - z[0] / 2, c[1] + z[1] / 2), P(c[0] + z[0] / 2, c[1] - z[1] / 2), k[::-1], -1)
             if n == "floor" or "desk" in n: cv2.rectangle(im, P(c[0] - z[0] / 2, c[1] + z[1] / 2), P(c[0] + z[0] / 2, c[1] - z[1] / 2), (90, 90, 90), 1)
         def txt(t, x, y): cv2.putText(im, t, P(x, y), 0, 0.45, (20, 20, 20), 1, cv2.LINE_AA)
