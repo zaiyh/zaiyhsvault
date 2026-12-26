@@ -104,3 +104,7 @@ Of the 12 pass-4 faults: 5 fixed, 6 partly, 1 not. New or left (numbering unchan
 9. s12/s13 same view. s12 side-on tracking, s13 low at 45 degrees; s4 and s5 now look opposite ways.
 10-18. s23 lens at 3.0; holds declared not met; board and name card sizes; the class stays in the room at the end; s2 is a waist shot; head text; his place in s16-s20; clip notes for s1 and s13; she hops down in s7.
 Count: 33 shots, 0.90 a second, median 1.03 s, W 24 / F 30 / M 18 / I 18 / C 9, median move 12%.
+
+## plan_yes (2026-12-26)
+zaiyh: "Yes to both". The sixth version ([shots.md](shots.md)) is the approved plan: any change to it is asked first. Built on zaiyh's other PC, in its own Roblox place. Not built on this one.
+Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old Souls, then the still-only list in shots.md.

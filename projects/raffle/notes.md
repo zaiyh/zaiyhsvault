@@ -102,3 +102,7 @@ Of the 10 pass-4 faults: 5 fixed, 5 partly. New or left (fifth-version numbers),
 11-16. s7 shot along the bars; s22 foreground; Mrs. Pike alone on the balcony; a fist, never a flat hand; Mum's face in the SOLD shot; file mismatches.
 New numbering (sixth version): old s4+s5 = s4, old s6-s20 one lower, old s21 = s20-s21, s22-s33 unchanged. Count: 33 shots, 0.90 a second,
 median 1.00 s, W 24 / F 30 / M 21 / I 15 / C 9, median move 14%.
+
+## plan_yes (2026-12-26)
+zaiyh: "Yes to both". The sixth version ([shots.md](shots.md)) is the approved plan: any change to it is asked first. Built on this PC (the one with D:\zaiyhsvault and the Memory Shop chat), once Studio is free.
+Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old Souls, then the still-only list in shots.md.
