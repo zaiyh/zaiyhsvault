@@ -1,0 +1,10 @@
+# Stage 0: session start
+
+1. Read `00 Start Here.md`, `workflow/MASTER.md`, then the video's `state.md` and `gates.json`. Nothing else yet.
+2. Confirm which video, which PC, and whether another chat or recording is using Studio. If so, do not touch Studio.
+3. Check that the hooks fired (the session brief is at the top of the chat). If not, say so and run the brief by hand.
+4. Read the current stage file and its rows in `mistakes.md`. Post the exit list and an ETA.
+5. New video: make `projects/<video>/` with `gates.json` (the brief prints the keys), `state.md` from `templates/state.md`, and `notes.md`.
+6. Studio work: confirm the place name, save it, set quality 21, check nothing covers the window.
+
+**Exit:** right video, right stage, next action named, Studio free or left alone.

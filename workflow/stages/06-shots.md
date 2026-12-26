@@ -1,0 +1,16 @@
+# Stage 6: camera and animation
+
+Skills: `camera`, `animation`, `physical-contact`, `vfx`. Mistakes: M16-M21.
+
+1. **Hard samples.** Stage one shot of each hard kind from the plan. For each: action first, then the camera that shows it. Open the first,
+   middle and last frame full size, and eight frames in a row. Blind look. Reviewer. Failed twice: change the staging.
+   **Nothing else is staged until these pass.**
+2. **First scene**, 10-15 s including the opening. Record once, raw, then grade. Reviewer on the clip.
+3. **APPROVAL 2, LOOK.** One message: the clip beside a reference of a similar beat, a still of every set and main character, what the yes
+   locks, what is unchecked. Fill `look_stills` before sending. Quote the yes into `v1_yes`.
+4. The notes on it apply to every later scene. Write them in `state.md`.
+5. Stage the rest scene by scene. Each scene: blind look at every shot, `shot_mix`, `overlap_check`, hand distances, then the reviewer.
+   One scene passes before the next is staged.
+6. Storyboard of the whole video to zaiyh. Keep working; fix any note before the long recording.
+
+**Exit:** every shot passed on stills, hard kinds passed in motion, storyboard sent.

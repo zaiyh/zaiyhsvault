@@ -1,0 +1,111 @@
+# What zaiyh has decided
+
+Carried over from the full history on 2026-12-26. These stand until zaiyh changes them. Newest words win. Add new ones with the date and the quote.
+Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = old-souls-numbers, RM = recurring-mistakes, all under
+`archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
+
+**Newest (2026-12-26)**
+- V2 replaces the old workflow and is the only one; old files are archived, not deleted.
+- "if it kept giving us issues that means it needs to be replaced in the new workflow". Keep only what finished work proves.
+- Switching V2 on: "Yes it's a ok".
+
+
+**Working together**
+- The directive is the main workflow. DIRECTIVE:3
+- Consider three approaches for big creative choices; take initiative, but never bypass approvals. DIRECTIVE:121, 146-150
+- He should never be the one who finds an obvious mistake. MP:13; "rely too much on me" L:46
+- Three approvals: Story, Look (V1 clip plus a still of every set and main character), Finished. MP:40-42
+- The storyboard goes to him before other scenes are recorded; his notes are fixed before the long recording. MP:43-44
+- Nothing approved changes without asking, including "bug fixes". MP:39; L:613-616
+- One round of questions, each with a suggested answer; do not over-ask. MP:50; L:1463
+- He gives notes in one message; fix exactly those, touch nothing else. MP:101; L:1419
+- Redo by the exact master prompt; no skipped steps; reread it at each stage. L:65; N(streetlight):40
+- Only he waives a check, by typing it. MP:86. Hook edits need "waive rules" from him. User memory: waive-rules-before-hook-edits
+- Never send a known fault or claim checked, fixed or unchanged without looking. MP:28; L:645, 1451, 39
+- Say plainly when a check failed. MP:107. Lead with the biggest visible fault. L:665
+- First line of a send: looks like Old Souls, yes or no. send-check:9
+- Rejections are logged at once, before the fix. MP:132
+- Reviewer at most 3 rounds; change approach after two. MP:26; "7 reviews is a lot" L:711
+- Refilm differently instead of adjusting poses; know when a shot is ready. N(memory-shop):224
+- Recorded right the first time; no recording with known faults. S7:27-30; S8:9-12
+- Budget ~4 h for 1 min, ~5.5 h for 2 min. MP:112-122; 25-30 h is "Very high" L:188
+- ETA before long recordings, while he is at the PC; short, accurate ETAs. MP:105; L:1438
+- Never idle; work in parallel. MP:125; L:1413
+- Short tests first, 15 s or less, beside Old Souls. MP:103; L:1452
+- Clock-time ETAs, progress photos, push alerts, every version shown, straight answers, one chat. User memory index
+- Prompts to tools and helpers are detailed. MP:99
+- Keep usage low. CLAUDE.md:44
+- Start at 00 Start Here; games are a separate category. CLAUDE.md:7, 12
+- Studio is the only engine. CLAUDE.md:30. Render on his PC only; never start Studio from the Start menu. MP:108; CLAUDE.md:43
+- Save to the vault, push, and save in Graphify. MP:109; CLAUDE.md:41-42
+- Frames are kept until he says final. L:1412
+- Use his reference image directly. L:1454
+- Class Photo and Memory Shop keep their approvals exactly as given.
+
+**Story**
+- He gives a rough idea; I write script and title. MP:8. What he names never changes. SKILL:15
+- Old Souls is the bar for everything: techniques, never copies. MP:34-36
+- A mystery with planted clues and a human motive; one rule, about 3 characters, one twist; ~15% for the ending. S1:11-13
+- Line 1 is the personal cost or shock, then the rule; frame 0 is the event, already moving. S1:14; L:939
+- The hook never jumps ahead in time. S1:22
+- Ask whether the villain's motive is explained or left open. S1:23
+- No filler, stock lines or whimsical lists; sounds human. S1:19; N(name-bell):7-9
+- Every story 10 out of 10; rewrite the draft once harder. N(name-bell):7; SKILL:98
+- Length per video: minutes x 205, never over ~600 words. S1:27
+- Last line shows the cost of the win. S1:52. Retention and one open thing for comments. S1:54
+- Title 3-6 words, one emoji at the end. SKILL:22
+
+**Voice and sound**
+- I make the voice: locked Adam, +3.5 semitones, none new without asking; his own files get the same. S2:3, 8, 26-27; N(star-gap):10
+- ~205 wpm; delivery tags; no section below 0.95. S2:12, 19-21
+- Do not rush the closing line ("Slow it down"). S2:35; N(streetlight):78
+- No mouths move on narration. S4:64
+- One song unless he asks for two. S8:33. Hold the music at the end. S8:34
+- No risers, transition sounds, dings or build-ups; soft opening. S8:55-57; L:817
+- Use his labelled and meme sounds. S8:58. Ask for each track's licence. S8:63
+
+**Look, sets and props**
+- Big, detailed worlds, built past the frame, edges included. L:1363-1375; S3:78
+- Towns lived in, dense, with land; houses in straight rows. S3:80, 104, 111-112
+- New sets each video; no recycled sets unless the plot needs it. S3:76; N(streetlight):106
+- Own light, mood and grade per set; strong light on the character. S3:24, 88
+- Lamps light the room, warm. L:8-11. Subjects always readable. L:656-662
+- Sharp, clean, not plain; no grain; no texture blur. S3:10-13
+- Colour goes from bright and cool to dark and warm. S3:82
+- Named objects are real detailed models; catalog first, Meshy for gaps, ask before spending. S3:91-97
+- Fire, smoke and magic are particles. S3:20. Seats at least 4.5 studs apart. S3:98
+- No wall flicker. L:495. Fine details wherever the lens looks. S6:27
+
+**Cast and acting**
+- Real Roblox avatars, items worn as Studio wears them. S4:6-7
+- One approved body for all. L:617. Heads not too big. L:607
+- A main character of his in every video, everyone else new; Eli recurs. S4:72; N(eyes-down):50
+- Full hair, one colour, never over the eyes. L:96, 502, 621. Girls wear the uniform trousers. S4:24
+- Clothes with folds, 3D shoes. L:548-551
+- Faces act, readable at shot size. S4:73; L:680
+- Everyone moves and has a job; actions happen on screen; animation is never slow. N(one-more-second):199; L:979
+- Animation must not lean only on narration and camera moves. N(streetlight):31
+- Walks and runs compared with Old Souls first. S4:16
+- No actor perched on a chair. S6:29
+
+**Camera and plan**
+- A plan table he approves, with cookbook recipes. S5:21
+- Real wides; paper size is binding. S5:83
+- Close-ups on the speaker in dialogue; never cut between the same two angles. L:914, 1411
+- Not a slideshow; no shot under 0.6 s except his sound-word hits. S5:34; N(back-row):46
+- Camera close to Old Souls' numbers. S5:65. More movement from people and world. S5:93
+
+**Delivery**
+- 1080x1920, 30 fps, full screen; never 720p. OSN:12; L:930, 664
+- One white caption word, hard switch. OSN:40
+- The final comes with title options, thumbnails, full quality, and a 30 MB phone copy named as compressed. S8:39-40
+
+**Per video**
+- Star Gap: do not re-record. N:59. Shield Summon: final; motive unsolved. N:11, 131. Streetlight: final, thumbnail A; song rights unconfirmed. N:347-350
+- One More Second: run, V1 grade, uniform, house grades approved; keep the plan. N:11, 12, 91, 244, 264
+- Eyes Down: fate open; daytime judged by eye, against daytime clips. N:34, 48. Back Row: judged by eye. N:98
+- Memory Shop: script, title, cast, two songs, all five picture ideas. N:18-24, 105. V1 approved, more movement later. L:76. DAD'S BOAT board awaits his word. N:232
+- Class Photo: script, voice, plan, layout and look locked. N:108, 126, 141. Splitting four shots is not agreed. N:148
+- Candles: script and plan approved. `projects/candles/gates.json`
+
+**Waiting for him:** the six swipe-study proposals; ending hold of 1 s or 2.5 s; one song or the approved two for Memory Shop.

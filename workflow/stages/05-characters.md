@@ -1,0 +1,12 @@
+# Stage 5: characters
+
+Skills: `characters`, `animation`. Mistakes: M13-M15, M20.
+
+1. Cast lineup: approved body, one silhouette and colour each, as flat black shapes too.
+2. Head-size stills from front, back, side and above for everyone, extras included.
+3. Emotion set for each named person, judged on crops at the size the plan uses.
+4. One walk and one acting beat per main person, eight frames in a row beside the approved walk.
+5. Sit, hold and reach poses the plan needs, on the real seat and prop.
+6. `tech_check`: joints, accessories, faces, clips.
+
+**Exit:** every person passed at close size, in the set's own light, moving.
