@@ -162,6 +162,12 @@
   "gain": -12
  },
  {
+  "type": "bed",
+  "t": 16.914,
+  "level": -2.0,
+  "fade": 2.5
+ },
+ {
   "type": "step_2",
   "t": 17.994,
   "gain": -10
@@ -225,6 +231,12 @@
   "fade": 0.5
  },
  {
+  "type": "bed",
+  "t": 22.058,
+  "level": -3.5,
+  "fade": 2.5
+ },
+ {
   "type": "water_splash",
   "t": 22.921,
   "gain": -8
@@ -269,6 +281,12 @@
   "type": "book_thud",
   "t": 27.752,
   "gain": -12
+ },
+ {
+  "type": "bed",
+  "t": 28.171,
+  "level": -6.0,
+  "fade": 2.5
  },
  {
   "type": "drip",

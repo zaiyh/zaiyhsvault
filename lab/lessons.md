@@ -5,6 +5,12 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-26 Raffle, first sound mix: zaiyh: "For the music just the keep the song in the beginning only don't put two tracks"
+- What I did: reused Streetlight's two songs (upbeat, then sad from "That night,") in a 35 s video.
+- What zaiyh wanted: one song, the opening one, from the first frame to the last.
+- Rule: one song for the whole video. A second one only when he asks for it. Moved into stages/8-final-v3.md.
+- Check: the mix script has no `--music2`; phone_mix_check prints one track.
+
 ## 2026-12-26 Memory Shop: I told zaiyh "V1 is unchanged" and it was not (found by me)
 - What I did: judged it by eye on small previews. A second red bike hung across approved shot 1, an extra jar stood in shot 4.
 - Why it happened: overlap_check walks through every shot and never put its props away (65 left behind); the recorder filmed them.

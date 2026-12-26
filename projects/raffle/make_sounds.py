@@ -34,4 +34,7 @@ hit("water_splash", c(22) + .05, -6); hit("water_splash", c(22) + .42, -8); hit(
 hit("book_thud", c(25) + .45, -12); hit("drip", c(28) + .4, -10); hit("drip", c(28) + 1.0, -12)
 hit("forest_birds", c(29), -14, **{"from": 19.5, "len": round(c(30) - c(29), 3), "fade": .3})
 hit("spoon_mug", c(31) + .35, -14); hit("pop_soft", c(33) + .75, -18)
+# ---- one song all the way (zaiyh 2026-12-26). The voice softens towards the end, so the song eases down with it: measured in five
+# parts, it stood 3.8 dB under the last lines before this. Slow fades, so nobody hears it move.
+for t, level in ((c(13), -2.0), (c(19), -3.5), (c(26), -6.0)): S.append({"type": "bed", "t": round(t, 3), "level": level, "fade": 2.5})
 if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(os.path.join(HERE, "sounds.json"), "w"), indent=1); print(len(S), "cues to", CUTS[-1])

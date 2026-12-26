@@ -30,6 +30,7 @@ recording hook enforces it.
 ## Post and sound
 - `post_frames.py --k 0 --shutter 0` (no motion blur, no smoothing).
 - Captions 'oldsouls'. Sound effects that fit. Music mix audible on a phone (350 Hz high-pass check).
+- ONE SONG for the whole video (zaiyh 2026-12-26, Raffle: "don't put two tracks"). A second song only when he asks for it.
 - Ending (zaiyh 2026-12-14: "hold the music shortly"): after the last word, hold the last shot ~2.5 s with the music
   fading out under it. Don't cut the music dead at the last word.
 
