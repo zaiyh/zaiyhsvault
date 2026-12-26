@@ -192,5 +192,5 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   Rebuilt surfaces (dunns.luau, end of file): plain painted walls with modelled board lines, "Wood Floor MV" on furniture,
   clear SmoothPlastic jars, no dust. Grade now REC_SOFT=0, GRAIN 0, GSOFT 0.75: sharpness 1.12x on the six stills (was
   1.03x with the blur on). With no blur at all it is 1.57x, over look_check's 1.15 limit, and looks almost the same.
-  tune_check now misses four targets on the stills: grain (too LOW, wanted), detail 1.24x, crushed 2.1%, contrast 0.276.
+  Final clip: look_check PASS (sharpness 1.09x, detail 1.20x). tune_check on six recorded frames misses four: grain 0.514 (LOW, wanted), detail 1.27x, crushed 1.94%, contrast 0.270 (limit 0.268). Rug, counter body and awning were cleaned after a full-size look: the blur had hidden them.
 - `studio/light.py keep|back` wraps every recording and check so the shared place's light is put back.

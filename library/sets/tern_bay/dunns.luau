@@ -183,11 +183,13 @@ end
 local WOOD_VARIANT = "Wood Floor MV"   -- fine board lines, no speckle (beat plain Wood and LIB_Timber side by side)
 for _, p in S:GetDescendants() do
   if p:IsA("BasePart") and not p:IsDescendantOf(fr) then
-    if p.Name == "WallFront" or p.Name:find("^Wall") or p.Name == "Ceiling" or p.Name == "Back" or p.Name == "Wainscot" or (p.Material == M.Fabric and not p.Name:find("^Rug")) then p.Material = M.SmoothPlastic
-    elseif p.Material == M.Wood then p.MaterialVariant = WOOD_VARIANT; p.Color = C(math.min(255, p.Color.R * 255 * 1.4), math.min(255, p.Color.G * 255 * 1.38), math.min(255, p.Color.B * 255 * 1.34)) end   -- the variant draws darker than plain Wood
+    if p.Name == "WallFront" or p.Name:find("^Wall") or p.Name == "Ceiling" or p.Name == "Back" or p.Name == "Wainscot" or p.Material == M.Fabric then p.Material = M.SmoothPlastic
+    elseif p.Material == M.Wood or (p.Material == M.WoodPlanks and p.Name ~= "Floor") then p.Material = M.Wood; p.MaterialVariant = WOOD_VARIANT; p.Color = C(math.min(255, p.Color.R * 255 * 1.4), math.min(255, p.Color.G * 255 * 1.38), math.min(255, p.Color.B * 255 * 1.34)) end   -- the variant draws darker than plain Wood
     if p:IsA("MeshPart") and p.Name == "jarglass" then p.Material = M.SmoothPlastic; p.Transparency = p:IsDescendantOf(act) and 0.84 or 0.68; p.Color = C(168, 206, 214); p.Reflectance = 0.1; p.CastShadow = false end
   end
 end
+for _, p in fr:GetDescendants() do if p:IsA("BasePart") and p.Material == M.Fabric then p.Material = M.SmoothPlastic end end   -- the awning shows through the window
+for _, x in { -1.5, 1.5 } do P(lf, "RugStripe", V(0.12, 0.085, 7.7), at_(0.6 + x, FY + 0.042, -3.4), C(196, 186, 156), M.SmoothPlastic) end   -- a woven pattern drawn, not speckled
 for y = 8.35, 11.6, 0.85 do P(jo, "BoardLine", V(15, 0.05, 0.04), at_(0, y, -11.49), C(134, 166, 190), M.SmoothPlastic) end   -- street wall, lifts out with it in s1
 for i = 1, 15 do P(wl, "BoardLine", V(0.05, 11.2, 0.03), at_(-7.5 + i, 6, 11.36), C(80, 110, 100), M.SmoothPlastic) end          -- behind the jars
 for _, s in { -1, 1 } do for i = 0, 15 do P(sh, "BoardLine", V(0.03, 3.1, 0.05), at_(s * 7.33, FY + 1.6, -11.2 + i * 0.92), C(82, 112, 96), M.SmoothPlastic) end end
