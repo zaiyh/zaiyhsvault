@@ -105,4 +105,4 @@ it under "story changes" so he sees it.
 5. Send zaiyh ONE message: the title options, the script, "N words = M:SS", the score table (all 10s), the hook
    options, and any "story changes" to his idea, each on its own line.
 6. His yes is `script_yes` (his words). While he reads it, prepare what doesn't depend on the exact lines
-   (set list, cast, references). After his yes: voice and the rest (MASTER-PROMPT 2b).
+   (set list, cast, references). After his yes: voice and the rest (MASTER-PROMPT section 3).

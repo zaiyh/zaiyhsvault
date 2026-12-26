@@ -1,7 +1,7 @@
 """SessionStart hook (also fires after compaction): tells Claude which video is live, which gates are done, and which
 MASTER-PROMPT section to re-read now. (zaiyh 2026-12-14: rules were written down but drifted mid-session.)
 The live video = the open (not "closed") projects/<video>/gates.json changed most recently. Stdout becomes session context."""
-import glob, json, os, subprocess, sys, time
+import glob, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
 from checklog import missing, live_gates
@@ -19,6 +19,16 @@ GATES = [
     ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "lab/stages/7-checks-v2.md"),
     ("v3_yes", "zaiyh approved the V3 final", "lab/stages/8-final-v3.md"),
 ]
+
+
+def past_mistakes(root, sec):
+    """the rows of lab/recurring-mistakes.md for the next stage (its number is in the stage file's name)"""
+    nums = set(re.findall(r"(\d)-[a-z]", sec))
+    try:
+        rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in open(os.path.join(root, "lab", "recurring-mistakes.md"), encoding="utf-8") if re.match(r"\| \d \|", l)]
+    except OSError:
+        return []
+    return [f"  - {r[1]} ({r[2]}). Do: {r[3]}. Caught by: {r[4]}" for r in rows if r[0] in nums]
 
 
 def started_hours(root, video):
@@ -64,18 +74,23 @@ def brief(root):
         lines.append(f"NEXT GATE: {nxt[0]}. Before any work, read lab/MASTER-PROMPT.md (the map) and {nxt[1]}, "
                      "and post its checklist to zaiyh. Before sending anything: lab/stages/send-check.md. "
                      "Change nothing zaiyh already approved without asking him first.")
+        lines.append("HOW TO WORK: MASTER-PROMPT section 1 (zaiyh's directive, the main workflow): he should never be the one who finds an "
+                     "obvious mistake. Look at real frames at full size and as movement; the reviewer judges before he does.")
+        pm = past_mistakes(root, nxt[1])
+        if pm:
+            lines.append("PAST MISTAKES FOR THIS STAGE (check each before sending):"); lines += pm
     else:
         lines.append("Every gate is done: this video is finished. Update notes.md, Vault/Videos.md, lab/lessons.md.")
     hrs = started_hours(root, video)
     if hrs is not None:
-        lines.append(f"TIME: this video was started {hrs:.0f} hours ago. Budget (MASTER-PROMPT 5b): ~4 h of work for 1 min, "
+        lines.append(f"TIME: this video was started {hrs:.0f} hours ago. Budget (MASTER-PROMPT 7): ~4 h of work for 1 min, "
                      "~5.5 h for 2 min. Past the budget, the first thing zaiyh hears is the honest ETA and why.")
     w = waivers.listing(root, video)
     lines.append("WAIVERS from zaiyh (only he can give one, by typing \"waive <key>: why\"): " + ("; ".join(w) if w else "none"))
     lines.append("zaiyh is the approver and must SEE the work (2026-12-24): storyboard and stills go to him before any scene "
                  "is recorded in motion; shot_mix runs on each scene as it is staged; a failing check reaches him when it "
                  "fails. Never work around a hook: a block is final until HE waives it.")
-    lines.append("Work alone inside the batch zaiyh's last yes opened (MASTER-PROMPT 2b); stop only for a story/look/cast "
+    lines.append("Work alone inside the batch zaiyh's last yes opened (MASTER-PROMPT 3); stop only for a story/look/cast "
                  "choice, a change to something approved, a check failing after two fixes, or a big overrun. "
                  "Scripts run with .venv\\Scripts\\python.exe.")
     lines.append("Rejections go in lab/lessons.md at the top IMMEDIATELY, before the fix: what I did, what zaiyh wanted, the rule, the check that catches it.")
@@ -90,6 +105,8 @@ def _selfcheck():
         os.makedirs(os.path.join(d, "projects", v)); json.dump(g, open(os.path.join(d, "projects", v, "gates.json"), "w"))
         time.sleep(0.05)
     out = brief(d)
+    os.makedirs(os.path.join(d, "lab")); open(os.path.join(d, "lab", "recurring-mistakes.md"), "w").write("| 3 | Grain | X | look | eyes |\n| 8 | Sound | X | hear | gate |\n")
+    b = brief(d); assert "Grain" in b and "Sound" not in b, b
     assert "LIVE VIDEO: new" in out and "NEXT GATE: look_gate" in out and "3-sets-look" in out, out
 
 

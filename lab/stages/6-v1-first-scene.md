@@ -13,7 +13,8 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
    The motion number is read on RAW frames, so a darker mood lowers it (Streetlight: exposure 0.6 -> 0.0 took the same
    animation from 74% to 66%): settle the set's mood before recording, and run video_check again after any mood change.
    Low motion is cured by something happening in the story (a lamp buzzing, a hand, a walker), never by the camera.
-4. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls
+4. Reviewer on the clip (movement AND 100% crops, `review_sheet.py`), faults fixed; keep the sent clip: it is what approved_check
+   compares with later. Run `send-check.md`, write what passed into gates.json `"sent"`, then send zaiyh the phone copy beside an Old Souls
    clip of a similar beat. Say what to look at and the numbers.
 5. Build the rest only after his yes. His notes on this clip apply to every later scene: add them to the stage files.
    Back Row V1 notes (zaiyh 2026-12-14), for every later scene: "Don't slack on the fine details" -> every set a shot

@@ -19,7 +19,7 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 - Full Studio size (Star Gap: NVIDIA DSR 2.25x, viewport 2412x1185); frames saved q98 without chroma subsampling.
 
 ## Watch gate (before zaiyh gets it)
-- `video_check.py` on the final frames: every line PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls, median
+- `video_check.py` on the final frames: every line PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls (aim for 100%), median
   shot <= 1.3 s, none over 3 s, running time <= 180 s).
 - `look_check.py` PASS.
 - I read 1-fps contact sheets of the WHOLE video (shot codes on them) plus the first and last frame of every shot.

@@ -18,7 +18,7 @@ Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys, time
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "..", "roblox"))
-from checklog import missing
+from checklog import missing, strict
 import waivers
 
 ALLOWANCE = 450
@@ -75,8 +75,10 @@ def decide(cmd, root, log=True):
     gone = [k for k in need if not ok(k)]
     if gone:
         return (f"Recording blocked for {video}: zaiyh's {', '.join(gone)} missing in projects/{video}/gates.json. "
-                "See lab/MASTER-PROMPT.md section 3 for the stage order." + HOW.format(k=gone[0]))
-    bad = [b for b in missing(video, ["overlap_check", "tech_check", "shot_mix"], root, shots=shots)
+                "See lab/MASTER-PROMPT.md section 4 for the stage order." + HOW.format(k=gone[0]))
+    # videos started after 2026-12-26: no flicker in the set before any clip, and a long run needs the reviewer's own PASS, not my word
+    more = (["zfight"] + ([] if short else ["review_stills"])) if strict(video) else []
+    bad = [b for b in missing(video, ["overlap_check", "tech_check", "shot_mix"] + more, root, shots=shots)
            if not waivers.active(root, b.split(" ")[0], video)]
     if bad:
         return (f"Recording blocked for {video}: checks not passed: {'; '.join(bad)}. Run them on this shot file first "
@@ -114,7 +116,8 @@ def _selfcheck():
     P = {"result": "PASS", "unix": time.time() + 5}
     json.dump({"overlap_check": P, "tech_check": P}, open(cp, "w"))
     assert "shot_mix" in decide(c + " --to 300", d)                                     # sizes are measured first
-    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P}, open(cp, "w"))
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P}, open(cp, "w")); assert "zfight" in decide(c + " --to 300", d)
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P}, open(cp, "w"))
     assert decide(c + " --to 300", d) is None                                           # the V1 first scene
     assert "v1_yes" in decide(c, d)
     json.dump({"plan_yes": "x", "v1_yes": "x"}, open(gp, "w"))
@@ -125,6 +128,8 @@ def _selfcheck():
     waivers.add(d, ["recording"], "v", "waive recording: test"); assert decide(c + " --to 100", d, log=False) is None
     os.remove(waivers.path(d))
     json.dump({"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x", "reviewer_run": "x"}, open(gp, "w"))
+    assert "review_stills" in decide(c, d)                                              # my word is not the reviewer's
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P}, open(cp, "w"))
     assert decide(c, d) is None and "v2_yes" in decide(c + " --tiles", d)
     assert decide(c + " --tiles --from 0 --to 300", d) is None
     time.sleep(0.02); open(os.path.join(d, "projects", "v", "studio", "S2Shots.lua"), "w").write("--")
