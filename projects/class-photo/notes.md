@@ -136,3 +136,8 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
   painted plaster walls, fewer board lines, a fairy-light wire over the newest photos, black trim and snaps on the coat with fewer, bigger puffs.
 - The coat changed in every shot, so the classroom was reshot and regraded too. The 18 graded stills are saved in `look/`.
 - `look_gate.py` now pins EditQualityLevel 21 like the recorder. Without it the stills can have other shadows than the film.
+
+## Look stills approved (2026-12-26)
+- zaiyh: "Approved", answering "Do you approve this look (both sets, the props and the new coat) so I can start the first moving scene?" Locked from here: both sets, all three moods, the props, the coat, the cast's faces and hair.
+- This is NOT `v1_yes`: that waits for the moving V1 clip.
+- The waiver hook also read that "Approved" as "waive all" for Candles (12 h). It was not meant as a waiver and is not used here.
