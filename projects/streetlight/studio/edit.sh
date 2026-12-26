@@ -28,8 +28,11 @@ sh projects/streetlight/studio/mix.sh
 npx remotion render src/index.ts BlenderFinal "out/streetlight/$NAME master.mp4" --props=projects/streetlight/blender_final.json --image-format=png --crf=10 --audio-bitrate=320k --pixel-format=yuv420p --color-space=bt709 --x264-preset=slow --log=error > out/logs/sl_render.log 2>&1 || { tail -5 out/logs/sl_render.log; exit 1; }
 # 4. the phone copy: two-pass libx265, hvc1, about 29 MB (30 MB is the chat's limit)
 D=$($PY -c "import json;print(json.load(open('projects/streetlight/blender_final.json', encoding='utf8'))['count'] / 30)")
-VB=$($PY -c "print(int(min(6000, 29 * 8 * 1024 * 1024 / float('$D') / 1000 - 170)))")
+VB=$($PY -c "print(int(min(6000, 29 * 8 * 1024 * 1024 / float('$D') / 1000 - 270)))")
 "$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -c:v libx265 -b:v "${VB}k" -x265-params "pass=1:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -an -f null -
-"$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -c:v libx265 -b:v "${VB}k" -x265-params "pass=2:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 224k -ac 2 -movflags +faststart "out/streetlight/$NAME.mp4"
-rm -f out/streetlight/x265.log out/streetlight/x265.log.cutree
+RF=node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe   # has libfdk_aac; ffmpeg's own aac adds short glitches
+"$RF" -v error -y -i public/audio/streetlight.wav -c:a libfdk_aac -b:a 256k out/streetlight/snd.mp4
+"$FF" -v error -y -i "out/streetlight/$NAME master.mp4" -i out/streetlight/snd.mp4 -map 0:v:0 -map 1:a:0 -c:v libx265 -b:v "${VB}k" -x265-params "pass=2:stats=out/streetlight/x265.log:log-level=error" -preset medium -pix_fmt yuv420p -tag:v hvc1 -c:a copy -movflags +faststart "out/streetlight/$NAME.mp4"
+$PY scripts/sound_match.py public/audio/streetlight.wav "out/streetlight/$NAME master.mp4" "out/streetlight/$NAME.mp4"
+rm -f out/streetlight/snd.mp4 out/streetlight/x265.log out/streetlight/x265.log.cutree
 ls -l "out/streetlight/$NAME.mp4" "out/streetlight/$NAME master.mp4" | awk '{printf "%s  %.1f MB\n", $NF, $5 / 1048576}'

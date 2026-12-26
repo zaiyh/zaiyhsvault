@@ -12,6 +12,11 @@ those win. New rejections: add here AND to the stage file they belong to.
 - Rule: no scalp shows through hair from any side, extras included. Check: a head-size still of every cast member from the
   front, back, side and above before the sheet goes out; a full-body line-up is too small to judge hair.
 
+## 2026-12-25 Streetlight: short glitches in the sound of the phone copies (found by me, not a rejection)
+- ffmpeg's own `aac` encoder put glitches into every phone copy sent (V3: 3.6, 6.4, 63.2, 67.6 s, up to -2 dB against the
+  mix) and one into the first full file (67.6 s). A louder bitrate only hid the peak. The volume check does not see them.
+- Rule: encode sound with libfdk_aac from Remotion's ffmpeg, then `scripts/sound_match.py <mix.wav> <video>` must PASS.
+
 ## 2026-12-25 Streetlight after the final: zaiyh: "I need you to send the video here at its highest full budget, highest quality, because I don't see the full quality."
 - What I did: sent only the 29 MB phone copy and named the full file by its folder on the PC, which a phone cannot open. The
   title and thumbnail did not come with the final either (they were already on the list of what a final includes).

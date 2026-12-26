@@ -36,6 +36,8 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 - Run the send check, record it in gates.json `"sent"`, send zaiyh the phone copy (HEVC, ~29 MB). The master stays in `out/`.
 - THE FINAL COMES WITH (zaiyh 2026-12-25): title options, thumbnails, and full quality: master at CRF 10 from the graded frames, the
   30 MB phone copy made from it with a slow encoder and named as compressed, plus a way to get the master off the PC.
+- SOUND ENCODE (2026-12-25): never ffmpeg's own `aac` (it adds short glitches); use libfdk_aac from Remotion's ffmpeg as in
+  `projects/streetlight/studio/edit.sh`, and `scripts/sound_match.py <mix.wav> <master> <phone copy>` must PASS before sending.
 - Sound-only notes: re-mix and copy the picture. Picture notes: re-record only those shots.
 - After his yes: update `projects/<name>/notes.md`, `Vault/Videos.md`, `00 Start Here.md`, and add the video's lessons
   to `lab/lessons.md` and the stage files. Show zaiyh where the usage went.

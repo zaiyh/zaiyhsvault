@@ -345,5 +345,6 @@ Nothing after s7 is staged or recorded before his yes. This is stage 3 work that
 
 ## Final (2026-12-25)
 - zaiyh: "Yes, it's final" (V3, 65 shots, 72.0 s). Upload file: `renders/streetlight/Streetlight V3 final.mp4`; phone copy beside it.
+- 2026-12-25 22:20: that file is now the best-quality render (203 MB, 23.6 Mbps, from the graded frames, sound clean against the mix); the first 11 Mbps file and phone copy, which had short sound glitches, are in `out/streetlight/old ...`. zaiyh uploads from the PC.
 - Not confirmed: the right to use the two songs on YouTube. The hand-made set fixes are saved: place "3newwwww" saved to Roblox 2026-12-25 18:47 on his yes (Studio log: "Saved new changes").
 - Open for next time: camera zoom 1.52x, acting motion 0.71x, warmth 2.16x Old Souls; kitchen tune_check FAIL; about 30 h against a 4 h budget.
