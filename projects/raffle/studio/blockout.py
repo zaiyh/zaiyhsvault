@@ -79,7 +79,6 @@ def actor(a, u, t):
     if p.get("blanket"): keep(mesh(who, [I(m["torso"] @ T(0, -.2, -.1), 2.5, 1.5, 2.1)], [(150, 130, 124), (120, 134, 150), (166, 160, 140)][sum(map(ord, who)) % 3]))
     return m
 def card(M): keep(mesh("card", [("box", sized(M, (.95, .05, .68)))], (250, 130, 32), .25)); [keep(text("42", M @ R("Z", q) @ T(0, -.04, 0), .9, .66, (40, 30, 26))) for q in (0, 180)]
-POSE = {"open": (0, 0, 0, 0), "hold": (-5, -6, 122, -1), "fist": (80, 90, 46, 17)}
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_fit = "VERTICAL"; cam.data.clip_end = 900; cam.data.clip_start = 0.05
 sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun); sun.data.angle = .1; sun.rotation_euler = (math.radians(48), 0, math.radians(200))
 lamp = bpy.data.objects.new("lamp", bpy.data.lights.new("lamp", "POINT")); sc.collection.objects.link(lamp); lamp.data.color = (1, .78, .5); lamp.location = (town.KIT[0] - 2.9, 1.0, 5.2)
@@ -102,35 +101,24 @@ for s in shots.S:
         if kit: KO.hide_render = False; KO.location.z = s["outside"][0] + (s["outside"][1] - s["outside"][0]) * e
         else: KO.hide_render = True
         if not KW.hide_render: KW.location.z = s["water"][0] + (s["water"][1] - s["water"][0]) * e
-        for q in s["props"]:
-            nm = q["name"]; pos = np.array(shots.keyed(q["a"], u), float) if isinstance(q["a"], list) else np.array(q["a"], float) + (np.array(q["b"], float) - np.array(q["a"], float)) * e
-            if q["on"]:
-                who, side = q["on"]; H = B[who]["hand" + side]; sc3 = np.linalg.norm(H[:3, 0]); H = H @ np.diag([1 / sc3] * 3 + [1])
-                if q.get("upright") or nm == "suitcase": f = B[who]["torso"][:3, 1] / sc3; H = T(*H[:3, 3]) @ R("Z", math.degrees(math.atan2(f[1], f[0])) - 90 + (90 if nm == "suitcase" else 0)) @ R("X", q.get("tip", 0))
-                M = H
-                if nm == "hand": M = B[who]["hand" + side] @ T(0, 0, .55) @ np.diag([1 / .75 * 1.0] * 3 + [1]) @ R("X", 90) @ R("Z", 0)
-                elif nm == "torch": M = H @ R("X", 90) @ R("Z", q.get("turn", 0))
-                elif nm == "card": f = CM[:3, 3] - H[:3, 3]; M = T(*(H[:3, 3] + H[:3, 2] * -.45)) @ R("Z", math.degrees(math.atan2(f[1], f[0])) + 90)
-            elif q["rot"][0] == "lens": f = p - pos; f[2] = 0; f /= np.linalg.norm(f); M = np.eye(4); M[:3, 1], M[:3, 2] = (0, 0, -1), f; M[:3, 0] = np.cross(M[:3, 1], M[:3, 2]); M[:3, 3] = pos; roll2 = q["rot"][1] + (q["rot2"][1] - q["rot"][1]) * e; M = M @ R("Z", roll2) if nm != "card" else T(*pos) @ R("Z", math.degrees(math.atan2(f[1], f[0])) + 90) @ R("Y", roll2)
-            else: a0, a1 = q["rot"], q["rot2"]; r = [a0[i] + (a1[i] - a0[i]) * e for i in range(3)]; M = T(*pos) @ R("Z", r[0]) @ R("X", r[1]) @ R("Y", r[2])
+        for d in shots.props_at(s, u, t, B, p):
+            q, nm, M, tn = d["q"], d["name"], d["M"], d["turns"]
             if nm == "card": card(M)
             elif nm == "ball": keep(mesh("ball", [("ball", sized(M @ T(0, 0, -.3), (.5, .5, .5)))], (246, 244, 236)))
             elif nm == "box": keep(mesh("box", [("box", sized(M @ T(0, 0, .95), (2.4, 1.9, 1.9)))], (176, 146, 108))); [keep(text("KITCHEN", M @ R("Z", z) @ T(0, -.97, 1.0), 2.2, .6, (60, 44, 36))) for z in (0, 180)]
             elif nm == "floatdoor": keep(mesh("fd", [("box", sized(M, (3, 6.4, .3)))], (104, 66, 60)))
             elif nm == "kettle": keep(mesh("kp", [("box", sized(M @ T(6, 0, 0), (16, .1, .1)))], (110, 90, 70))); place("stove", M @ T(0, 0, -2.2) @ np.diag([.7, .7, .7, 1]))
-            elif nm == "hand":
-                pv = prop("hand")[1]; ps = q["pose"]; h = list(shots.keyed([(k, POSE[w]) for k, w in ps], u)) if isinstance(ps, list) else [POSE[ps[0]][i] + (POSE[ps[1]][i] - POSE[ps[0]][i]) * e for i in range(4)]; sink = shots.keyed(q["sink"], u) if "sink" in q else 0; h[2] += (q.get("thumb", (0, 0))[1]) * -e; N = turn(pv["near"], h[0]); TH = turn(pv["thumb"], h[2]); place("hand", M, {"near": N, "far": N @ turn(pv["far"], h[1]), "thumb": TH, "thumbtip": TH})
-                if q.get("card"): sz = shots.keyed(q["size"], u) if "size" in q else 1; card(M @ T(-.02, -.8 + sink, .142) @ R("X", -2) @ R("X", -90) @ R("Y", 90 if q["rot"][0] != "lens" else 180) @ np.diag([sz, sz, sz, 1]))
-                if q.get("cuff"): keep(mesh("cuff", [("box", sized(M @ T(.05, 1.5, 0), (.98, 1.7, .8)))], LOOK["Boy"][0]))
             elif nm == "sandbags": keep(mesh("sb", [("ball", sized(M @ T(-1.1 + (i % 3) * 1.0 + (i > 2) * .5, 0, .45 + (i > 2) * .75), (1.6, 1.3, 1.0))) for i in range(5)], (166, 150, 118)))
             elif nm == "mat": keep(mesh("mat", [("box", sized(M, (2.6, 1.5, .1)))], (120, 96, 84)))
+            elif nm == "hand":
+                pv = prop("hand")[1]; N = turn(pv["near"], tn["near"]); TH = turn(pv["thumb"], tn["thumb"]); place("hand", M, {"near": N, "far": N @ turn(pv["far"], tn["far"]), "thumb": TH, "thumbtip": TH}); z = d["size"]
+                if q.get("card"): card(d["card"] @ np.diag([z, z, z, 1]))
+                if q.get("cuff"): keep(mesh("cuff", [("box", sized(M @ T(.05, 1.5, 0), (.98, 1.7, .8)))], LOOK["Boy"][0]))
             else:
-                pv = prop(nm)[1]; parts = {}
-                if "leaf" in q: lf = shots.keyed(q["leaf"], u) if isinstance(q["leaf"], list) else q["leaf"][0] + (q["leaf"][1] - q["leaf"][0]) * e; parts["leaf"] = turn(pv["leaf"], -lf); parts["sign"] = parts["leaf"]
-                if "spin" in q: parts[q["spin"][0]] = turn(pv[q["spin"][0]], q["spin"][1] * t)
-                if "swing" in q: parts[q["swing"][0]] = turn(pv[q["swing"][0]], q["swing"][1] * math.sin(t * 5 + .6))
-                place(nm, M, parts); I = np.eye(4)
-                if nm == "gate": keep(text("HILL HOUSE", M @ T(-4.5, -.87, 5), 1.3, 1.0, (30, 50, 40))); [keep(text("WINNERS ONLY", M @ parts["leaf"] @ T(1.75, y, 5.25) @ R("Z", z), 2.6, .9, (150, 30, 30))) for y, z in ((-.32, 0),)]
+                pv = prop(nm)[1]; parts = {k: turn(pv[k], v) for k, v in tn.items()}; I = np.eye(4)
+                if "leaf" in parts: parts["sign"] = parts["leaf"]
+                place(nm, M, parts)
+                if nm == "gate": keep(text("HILL HOUSE", M @ T(-4.5, -.87, 5), 1.3, 1.0, (30, 50, 40))); keep(text("WINNERS ONLY", M @ parts["leaf"] @ T(1.75, -.32, 5.25), 2.6, .9, (150, 30, 30)))
                 if nm == "board": [keep(text(w, M @ parts["plate"] @ T(.05, 0, z) @ R("Z", 180 if q.get("back") else 0) @ T(0, -.09, 0), 3.1, hh, ink)) for w, z, hh, ink in (("SOLD", 5.35, 1.3, (250, 246, 236)), ("RIVER VIEW!", 4.17, .8, (30, 60, 48)))]
                 if nm == "numbers": [keep(text(c, M @ parts.get("cards", I) @ T(x, -.2, 4.35), 1.7, 3.0, (30, 28, 34))) for c, x in (("4", -.96), ("2", .96))]
             if q.get("beam"): keep(mesh("beam", [("cyl", sized(M @ T(0, -5.5, 0) @ R("X", 90), (.35, .35, 9)))], (255, 244, 206), 1.0, .3))

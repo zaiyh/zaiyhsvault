@@ -121,7 +121,7 @@ shot("roofnight", C((13.0, 1.9, 23.9), (-6.0, 2.4, 21.6), 0.20, 44, 1.5), [A("Bo
 shot("roof", C((11.4, 5.4, 24.1), (-9.0, -2.6, 22.4), -0.20, 44, 1.5), [A("Mum", (-1.6, 0.35, RZ + 1.3, 56), (-1.6, 0.35, RZ, 66), sit=1, RL=(30, 52), LL=(30, 52), RA=((40, 20), (30, 4)), LA=((40, 20), (30, 4)), HT=(-10, 0), face="tired_talk"), A("Boy", seat(1.7, 72), None, RA=(26, 0), LA=(26, 0), HT=(14, 0), BF=(12, 4), blanket=1, face="stunned", **SIT)] + neighbours(1), [PR("kettle", (-20.0, 0.6, 24.6), (-23.4, 0.6, 24.8), rot=(0, 0, 0)), PR("floatdoor", (-14, 15, 14.1), (-10, 14, 14.1), rot=(20, 0, 0))], flood=True, older=True)
 shot("roof", C((19.5, 7.0, 15.7), (6.0, -5.3, 15.3), 0.12, 42), [], [PR("chair", [(0, (9.6, -5.9, 12.0)), (0.36, (7.4, -6.9, 12.1)), (0.5, (7.8, -7.0, 12.1)), (1, (7.6, -7.1, 12.05))], None, rot=(205, 24, 10), rot2=(196, 14, -8)), PR("floatdoor", (-6, -24, 14.1), (-3, -23.6, 14.1), rot=(50, 0, 0))], flood=True, older=True)
 shot("roof", C((3.4, 9.9, 24.2), (-0.15, 0.3, 23.8), 0.09, 38), [A("Mum", seat(-1.5, 82), None, RA=((30, 0), (40, 34)), LA=((26, 0), (40, -10)), BT=(-8, 6), BF=(0, 5), HU=-3, HT=(4, 8), blanket=1, face="tired", **SIT), A("Boy", seat(1.2, 96), seat(0.8, 100), RA=(28, 0), LA=(28, 0), HT=(18, 30), HU=(10, 18), blanket=1, face="stunned", **SIT)] + neighbours(2), [], flood=True, older=True)
-shot("roof", C((5.4, 9.4, 24.0), (-0.05, 0.2, 23.8), -0.13, 40), [A("Mum", seat(-1.7, 86), seat(-1.7, 70), LA=[(0, (50, 4)), (0.2, (116, 10)), (1, (116, 10))], RA=(28, 4), BT=[(0, -10), (0.2, 12), (1, 14)], HT=(6, 0), HU=4, face="tired_talk", **SIT), A("Boy", seat(1.7, 92), seat(1.7, 74), RA=(28, 2), LA=(28, 2), HT=[(0, 24), (0.45, 6), (1, 0)], BT=(6, -10), blanket=1, face="worried", **SIT)] + neighbours(3), [], flood=True, older=True)
+shot("roof", C((5.2, 10.4, 24.0), (-0.45, 0.2, 23.9), -0.13, 40), [A("Mum", seat(-1.7, 86), seat(-1.7, 70), RA=[(0, (50, 4)), (0.2, (108, 26)), (1, (110, 28))], LA=(28, 4), BT=[(0, 12), (0.2, 2), (1, 0)], HT=(6, 14), HU=4, face="tired_talk", **SIT), A("Boy", seat(1.7, 92), seat(1.7, 74), RA=(28, 2), LA=(28, 2), HT=[(0, 24), (0.45, 6), (1, 0)], BT=(6, -10), blanket=1, face="worried", **SIT)] + neighbours(3), [], flood=True, older=True)
 c = C(g(2.6, -12.2, 3.2), g(0.6, 0.5, 3.7), 0.12, 38)
 shot("flooded hill", c, [A("Kid1", [(0, P4(g(0.45, 1.25, 0.2), 206)), (0.45, P4(g(0.45, 1.0, 0.2), 204)), (1, P4(g(0.45, 1.0, 0.2), 204))], RA=(88, 6), LA=(88, 6), BF=[(0, 0), (0.4, 0), (0.55, 10), (1, 10)], HU=(2, -10), pyjamas=1, face="curious"), A("Kid2", [(0, P4(g(-1.25, 1.2, 0.2), 206)), (0.12, P4(g(-1.25, 1.0, 1.2), 206)), (1, P4(g(-1.25, 1.0, 1.2), 206))], RA=(92, 6), LA=[(0, (92, 6)), (0.78, (92, 6)), (0.9, (62, 6)), (1, (62, 6))], HU=[(0, 0), (0.75, 0), (0.9, -14), (1, -14)], pyjamas=1, face="curious")], [PR("gate", g(0, 0), rot=(gate_yaw(), 0, 0), leaf=[(0, 0), (0.3, 1.5), (0.5, -1), (0.7, 1.5), (1, 0)])], flood=True)
 shot("flooded hill", C((4.4, 36.0, 43.2), (0.1, 45.4, 43.3), 0.22, 38), [A("PikeHome", (-0.3, 46.9, 39, -80), (-0.2, 45.9, 39, -72), gait=("walk", 0.8), RA=[(0, (150, 6)), (0.25, (158, 34)), (0.45, (152, 0)), (0.7, (158, 34)), (1, (152, 4))], LA=(64, -4), BT=(-8, 8), HU=(0, -4), face="cheerful")], [PR("mug", (0, 0, 0), on=("PikeHome", "L"), upright=True), PR("basket", (4.1, 44.1, 43.55), rot=(20, 0, 0))], flood=True)
@@ -164,19 +164,63 @@ def num(p, k, u, d=0.0, raw=0.0):
     if k in PAIRS and isinstance(v, tuple) and not isinstance(v[0], tuple): return v
     return val(v, u)
 def ease(u): u = min(1, max(0, u)); return 0.6 * (1 - (1 - u) ** 2) + 0.4 * u
-def body(a, u, t):
-    """Matrices of the six parts (centres), the two hands and the root at share u of the shot, t seconds in."""
-    p, s, e = a["pose"], a["scale"], (u if "gait" in a["pose"] else ease(u)); x, y, z, yw = keyed(a["keys"], u) if a["keys"] else [a["a"][i] + (a["b"][i] - a["a"][i]) * e for i in range(4)]
-    RA, LA, BF, BT, HU, HT = num(p, "RA", e, (6, 5), raw=u), num(p, "LA", e, (6, 5), raw=u), num(p, "BF", e, raw=u), num(p, "BT", e, raw=u), num(p, "HU", e, raw=u), num(p, "HT", e, raw=u); RL, LL = num(p, "RL", e, raw=u), num(p, "LL", e, raw=u); hop = 0
+GAIT = {"run": dict(leg=60, arm=72, out=10, lean=20, twist=10, hop=0.5, sink=0.5, head=14, snap=0.7, kick=6), "walk": dict(leg=38, arm=32, out=4, lean=5, twist=6, hop=0.0, sink=1.0, head=3, snap=0.85, kick=0)}   # gait.lua's numbers
+def hash01(w):
+    h = 0
+    for c in w.encode(): h = (h * 31 + c) % 1000003
+    return h / 1000003
+
+
+def channels(a, u, t):
+    """The pose of one body at share u of the shot, t seconds in: place, joints, bounce. player.lua holds the same function."""
+    p, e = a["pose"], (u if "gait" in a["pose"] else ease(u)); x, y, z, yw = keyed(a["keys"], u) if a["keys"] else [a["a"][i] + (a["b"][i] - a["a"][i]) * e for i in range(4)]
+    g = lambda k, d=0.0: num(p, k, e, d, raw=u); c = dict(x=x, y=y, z=z, yaw=yw, RA=g("RA", (6, 5)), LA=g("LA", (6, 5)), BF=g("BF"), BT=g("BT"), HU=g("HU"), HT=g("HT"), RL=g("RL"), LL=g("LL"), hop=0.0, sit=1 if p.get("sit") else 0); h = hash01(a["who"])
     if "gait" in p:
-        kind, rate = p["gait"]; leg, arm, lean = {"walk": (38, 32, 5), "run": (60, 60, 16)}[kind]; q = math.sin(2 * math.pi * rate * t + 0.9 + sum(map(ord, a["who"])) % 6); q = math.copysign(abs(q) ** 0.85, q)
-        RL, LL, BF = leg * q, -leg * q, BF + lean; hop = -2 * (1 - math.cos(math.radians(leg * q)))
-        if RA[0] < 25: RA = (RA[0] - arm * q, RA[1])
-        if LA[0] < 25: LA = (LA[0] + arm * q, LA[1])
-    root = T(x, y, z) @ R("Z", yw - 90) @ T(0, 0, ((1.5 if p.get("sit") else 3.0) + hop) * s); S3 = np.diag([s, s, s, 1.0])
-    tor = root @ R("Z", BT) @ T(0, 0, -s) @ R("X", -BF) @ T(0, 0, s); hd = tor @ T(0, 0, s) @ R("Z", HT) @ R("X", HU) @ T(0, 0, 0.6 * s); out = {"torso": tor @ S3, "head": hd @ S3}
-    for n, sg, (up, o) in (("R", 1, RA), ("L", -1, LA)): out["arm" + n] = tor @ T(sg * 1.5 * s, 0, 0.5 * s) @ R("X", up) @ R("Y", -sg * o) @ T(0, 0, -0.5 * s) @ S3; out["hand" + n] = out["arm" + n] @ T(0, 0, -1.05)
-    for n, sg, l in (("R", 1, RL), ("L", -1, LL)): out["leg" + n] = root @ R("Z", BT * 0.3) @ T(sg * 0.5 * s, 0, -1.0 * s) @ R("X", l) @ T(0, 0, -1.0 * s) @ S3
+        G = GAIT[p["gait"][0]]; q = math.sin((t * p["gait"][1] + h) * 2 * math.pi); q = math.copysign(abs(q) ** G["snap"], q); f = lambda k: isinstance(p.get(k), (tuple, list)) and c[k][0] >= 25
+        c["RL"], c["LL"] = G["leg"] * q + G["kick"], -G["leg"] * q + G["kick"]; c["BF"] += G["lean"]; c["BT"] += G["twist"] * q; c["HU"] += G["head"]; c["HT"] -= G["twist"] * q
+        if not f("RA"): c["RA"] = (c["RA"][0] - G["arm"] * q, c["RA"][1] + G["out"])
+        if not f("LA"): c["LA"] = (c["LA"][0] + G["arm"] * q, c["LA"][1] + G["out"])
+        c["hop"] = G["hop"] * abs(q) - 2 * (1 - math.cos(math.radians(G["leg"] * abs(q)))) * G["sink"]
+    else:                                                                                     # nobody is ever a statue: breath and a small sway
+        c["BF"] += 1.3 * math.sin((t * 0.45 + h) * 2 * math.pi); c["HT"] += 2.4 * math.sin((t * 0.31 + h * 3) * 2 * math.pi); c["HU"] += 1.2 * math.sin((t * 0.52 + h * 5) * 2 * math.pi)
+    return c
+
+
+def body(a, u, t):
+    """Matrices of the six parts (centres, axes: x right, y forward, z up, scaled) and the two hands."""
+    c, s = channels(a, u, t), a["scale"]; S3 = np.diag([s, s, s, 1.0]); root = T(c["x"], c["y"], c["z"]) @ R("Z", c["yaw"] - 90) @ T(0, 0, ((1.5 if c["sit"] else 3.0) + c["hop"]) * s)
+    tor = root @ R("Z", c["BT"]) @ T(0, 0, -s) @ R("X", -c["BF"]) @ T(0, 0, s); out = {"torso": tor @ S3, "head": tor @ T(0, 0, s) @ R("Z", c["HT"]) @ R("X", c["HU"]) @ T(0, 0, 0.6 * s) @ S3}
+    for n, sg, (up, o) in (("R", 1, c["RA"]), ("L", -1, c["LA"])): out["arm" + n] = tor @ T(sg * s, 0, 0.5 * s) @ R("X", up) @ R("Y", -sg * o) @ T(sg * 0.5 * s, 0, -0.5 * s) @ S3; out["hand" + n] = out["arm" + n] @ T(0, 0, -1.05)
+    for n, sg, l in (("R", 1, c["RL"]), ("L", -1, c["LL"])): hip = tor @ np.array((sg * s, 0, -s, 1.0)); out["leg" + n] = T(*hip[:3]) @ T(*-root[:3, 3]) @ root @ R("Z", c["BT"] * 0.3) @ R("X", l) @ T(-sg * 0.5 * s, 0, -1.0 * s) @ S3
+    return out
+
+
+HAND = {"open": (0, 0, 0, 0), "hold": (-5, -6, 122, -1), "fist": (80, 90, 46, 17)}      # near, far, thumb, slide of the thumb for the hand prop
+def unit(M): M = M.copy(); M[:3, :3] /= np.linalg.norm(M[:3, 0]); return M
+def props_at(sh, u, t, B, lens):
+    """Where every prop is: a list of dicts name, M, turns {part: degrees}, and for the hand its card. player.lua holds the same rules."""
+    e, out = ease(u), []
+    mix = lambda v: keyed(v, u) if isinstance(v, list) else v[0] + (v[1] - v[0]) * e
+    for q in sh["props"]:
+        nm = q["name"]; pos = np.array(keyed(q["a"], u) if isinstance(q["a"], list) else [q["a"][i] + (q["b"][i] - q["a"][i]) * e for i in range(3)], float)[:3]; d = dict(name=nm, turns={}, q=q)
+        if q["on"]:
+            H = unit(B[q["on"][0]]["hand" + q["on"][1]]); f = unit(B[q["on"][0]]["torso"])[:3, 1]; M = H
+            if q.get("upright") or nm == "suitcase": M = T(*H[:3, 3]) @ R("Z", math.degrees(math.atan2(f[1], f[0])) - 90 + (90 if nm == "suitcase" else 0)) @ R("X", q.get("tip", 0))
+            elif nm == "torch": M = H @ R("X", 90) @ R("Z", q.get("turn", 0))
+            elif nm == "card": w = lens - H[:3, 3]; M = T(*(H[:3, 3] - H[:3, 2] * 0.45)) @ R("Z", math.degrees(math.atan2(w[1], w[0])) + 90)
+        elif q["rot"][0] == "lens":
+            w = lens - pos; yaw = math.degrees(math.atan2(w[1], w[0])) + 90; roll = q["rot"][1] + (q["rot2"][1] - q["rot"][1]) * e
+            M = T(*pos) @ R("Z", yaw) @ (R("Y", roll) if nm == "card" else R("X", 90) @ R("X", 180) @ R("Y", 180) @ R("Z", roll))
+        else: r = [q["rot"][i] + (q["rot2"][i] - q["rot"][i]) * e for i in range(3)]; M = T(*pos) @ R("Z", r[0]) @ R("X", r[1]) @ R("Y", r[2])
+        d["M"] = M
+        if "leaf" in q: d["turns"]["leaf"] = -mix(q["leaf"])
+        if "spin" in q: d["turns"][q["spin"][0]] = q["spin"][1] * t
+        if "swing" in q: d["turns"][q["swing"][0]] = q["swing"][1] * math.sin(t * 5 + 0.6)
+        if nm == "hand":
+            ps = q["pose"]; h = list(keyed([(k, HAND[w]) for k, w in ps], u)) if isinstance(ps, list) else [HAND[ps[0]][i] + (HAND[ps[1]][i] - HAND[ps[0]][i]) * e for i in range(4)]; h[2] -= q.get("thumb", (0, 0))[1] * e
+            d["turns"].update(near=h[0], far=h[1], thumb=h[2]); d["size"] = keyed(q["size"], u) if "size" in q else 1.0
+            if q.get("card"): d["card"] = M @ T(-0.02, -0.8 + (keyed(q["sink"], u) if "sink" in q else 0), 0.142) @ R("X", -92) @ R("Y", 180)
+        out.append(d)
     return out
 
 
