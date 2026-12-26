@@ -1,0 +1,125 @@
+{
+ "meshes": {
+  "body__anorak": [
+   "Fabric",
+   [
+    34,
+    74,
+    52
+   ],
+   "body"
+  ],
+  "body__anorakdark": [
+   "Fabric",
+   [
+    22,
+    52,
+    38
+   ],
+   "body"
+  ],
+  "body__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    205,
+    170
+   ],
+   "body"
+  ],
+  "near__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    205,
+    170
+   ],
+   "near"
+  ],
+  "far__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    205,
+    170
+   ],
+   "far"
+  ],
+  "thumb__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    205,
+    170
+   ],
+   "thumb"
+  ],
+  "thumbtip__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    205,
+    170
+   ],
+   "thumbtip"
+  ]
+ },
+ "pivots": {
+  "near": {
+   "at": [
+    0,
+    -0.52,
+    0.02
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "far": {
+   "at": [
+    0,
+    -0.79,
+    0.02
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "thumb": {
+   "at": [
+    0.29,
+    -0.13,
+    0.05
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "poses_near_far_thumb_thumbtip": {
+   "open": [
+    8,
+    10,
+    20,
+    5
+   ],
+   "hold": [
+    3,
+    4,
+    142,
+    4
+   ],
+   "fist": [
+    88,
+    100,
+    66,
+    22
+   ]
+  }
+ }
+}
