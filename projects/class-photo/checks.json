@@ -12,5 +12,33 @@
   "at": "2026-12-26 09:14:35",
   "target": "out/class-photo/graded/halldim --day",
   "summary": "0 targets failed"
+ },
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1798301385.2782557,
+  "at": "2026-12-26 11:09:45",
+  "target": "projects/class-photo/studio/V1Shots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "tech_check": {
+  "result": "PASS",
+  "unix": 1798301386.8141637,
+  "at": "2026-12-26 11:09:46",
+  "target": "projects/class-photo",
+  "summary": "tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults"
+ },
+ "shot_mix": {
+  "result": "PASS",
+  "unix": 1798301388.5253682,
+  "at": "2026-12-26 11:09:48",
+  "target": "projects/class-photo/shots.md",
+  "summary": "W38 F38 M25 C0 I0, 0 closer, part"
+ },
+ "video_check": {
+  "result": "FAIL",
+  "unix": 1798301160.3231537,
+  "at": "2026-12-26 11:06:00",
+  "target": "out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt",
+  "summary": ""
  }
 }

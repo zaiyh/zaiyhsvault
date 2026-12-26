@@ -10,7 +10,7 @@ local function pose(r, cf, P)   -- cf = torso centre; the rig faces cf's look di
   local function j(n, rot) local m = r.Torso[n]; m.Part1.CFrame = t * m.C0 * rot * m.C1:Inverse() end
   local ra, la = P.RA or { 0, 0 }, P.LA or { 0, 0 }
   j("Right Shoulder", CFrame.Angles(0, 0, rad(ra[1])) * CFrame.Angles(-rad(ra[2]), 0, 0)); j("Left Shoulder", CFrame.Angles(0, 0, -rad(la[1])) * CFrame.Angles(-rad(la[2]), 0, 0))
-  j("Right Hip", CFrame.Angles(0, 0, rad((P.RL or 0) - (P.BF or 0)))); j("Left Hip", CFrame.Angles(0, 0, -rad((P.LL or 0) - (P.BF or 0))))
+  j("Right Hip", CFrame.Angles(0, 0, rad((P.RL or 0) + (P.BF or 0)))); j("Left Hip", CFrame.Angles(0, 0, -rad((P.LL or 0) + (P.BF or 0))))
   j("Neck", CFrame.Angles(-rad(P.HU or 0), 0, rad(P.HT or 0)))
   for d, q in ride do d.CFrame = q[1].CFrame * q[2] end
 end
