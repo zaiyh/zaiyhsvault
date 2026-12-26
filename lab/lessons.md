@@ -5,6 +5,17 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-26 Class Photo layout: zaiyh: "there should be hooks set in place for you not to skip anything. So I don't understand why you are skipping it. So redo it ... and follow the exact master prompt."
+- What I did: built the layout and sent its sheet without the send check, without posting the stage checklist or the hour
+  plan, and with open sky showing at the end of the hall. I only said so when he asked.
+- Why nothing stopped me: the chat was opened with no folder, so none of the vault's hooks were loaded (no session brief,
+  no guard, no send gate). And send_gate.py lets stills and documents through, so it would not have stopped a sheet anyway.
+- What zaiyh wanted: every step of the master prompt, in order, every time.
+- Rule: a chat that did not start in the vault runs `python scripts/hooks/session_brief.py` itself before any work and says
+  so. The checklist and the hour plan are posted BEFORE the stage starts. Moved into stages/0-start.md.
+- Check: the guard blocks a harmless command that names the checks file with a write sign; if it does not, the hooks are off.
+  For open sky: `projects/class-photo/studio/layout_stills.py` (6,000 rays over each still; every one must hit something).
+
 ## 2026-12-26 Memory Shop V1 approved, with a note: zaiyh: "I do want more movement. We can keep the way it is, but let's try to up our movement going forward."
 - What I did: V1's people mostly stood and moved an arm or the head. Motion measured 86% of Old Souls, while the camera pushes
   already ran about 2.2x his median speed.

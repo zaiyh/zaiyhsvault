@@ -22,4 +22,5 @@ redraw `layout.jpg` and rewrite `studio/blockout.luau`. `studio/layout_stills.py
   no Miss Hale. zaiyh's call.
 - A sight line to a head is not enough: the first s1 passed with a classmate's back over the boy's body. The check now
   needs his head, body and legs.
+- Every still is closed: 0 of 6,000 rays each reach open sky (checked by `layout_stills.py`).
 - Not checked yet: every medium and close shot, two children on one chair, the carried photo.

@@ -114,3 +114,10 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - Place: a new baseplate, marked with the workspace attribute `ClassPhoto`. It has never been saved: Studio needs zaiyh to do File > Save to Roblox once. If it is lost, `blockout.luau` rebuilds it (set the attribute first).
 - Waiting for zaiyh: the layout, and shot 1's angle (as planned, or from the door side so the class shows).
 - Pull on this PC: two untracked files in `audio/one-more-second/` blocked it and differ from the repo's; kept beside them as `*.local-backup`.
+
+## Layout step redone by the master prompt (2026-12-26, 07:46)
+- zaiyh: "redo it ... follow the exact master prompt." First send had skipped the send check, the checklist and the hour plan, and showed open sky in the hall. Logged at the top of lab/lessons.md; rule in stages/0-start.md.
+- Hall: the crossing corridor has walls, floor and ceiling; a piece of hall stands behind the open classroom door; panes in the windows (239 blocks). `layout_stills.py` now fires 6,000 rays through every still and fails on open sky, and counts what the plan promises.
+- Hour plan (working time, clock stops while waiting for a yes): sets and look 1 h (10 min used before the redo), cast 0.45 h, V1 0.5 h, V2 0.6 h, final 0.6 h.
+- Shot 1 stays as approved unless zaiyh picks the door-side option.
+- Open: send_gate.py lets stills through without the eye check. Changing a hook needs zaiyh's "waive rules".
