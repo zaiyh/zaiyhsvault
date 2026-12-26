@@ -21,6 +21,9 @@ rows of the next stage; the reviewer checks every row. A new rejection makes a r
 | 5 | The first frame shows the edge of the set (grass, wall ends) before the push moves in | Memory Shop s6 | look at frame 1 of every shot, not only the middle | eyes |
 | 5 | No wides, shots closer than the plan | One More Second (0 wides) | paper size is binding; shot_mix on each scene as it is staged | gate |
 | 5 | Not enough movement | The Well 31%, Back Row 52%, Memory Shop V1 86% | whole body + a second thing + the world, moving on frame 1; aim for 100% of Old Souls, never by zooming | script + eyes |
+| 5 | An approved shot changes because the set around it was built later | Memory Shop s5 (the new town showed through the window) | record approved shots with only what stood there when he said yes; run approved_check.py on every new set of stills | script (approved_check) |
+| 5 | See-through things vanish behind a window (names off the jars) | Memory Shop s11 | Roblox "Glass" hides anything transparent behind it: panes the lens looks through are SmoothPlastic at 0.9+ | eyes |
+| 5 | A face that never loaded keeps the last one (Mum in tears at breakfast) | Memory Shop s32, s34 | check that the face name exists in FACES before using it; look at every face at full size | eyes |
 | 7 | An approved shot changed and I said it had not | Memory Shop (a leftover bike hung across shot 1) | approved_check against the clip he said yes to; checks clean up after themselves | gate |
 | 7 | A check passed on the wrong thing | flicker scan on another set, look_check averaged over sets | the result names what was measured: read it | script |
 | 7 | Something over the lens, blank frames, late cuts | Eyes Down, Shield Summon (731 frames), Streetlight (27 cuts) | cut_scan, then first, middle and last frame of every shot before the long recording | script + eyes |

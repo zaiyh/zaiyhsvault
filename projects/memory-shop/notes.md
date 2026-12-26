@@ -199,3 +199,15 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   body in. Restaged: s7 s9 s11-14 s18 s20 s24-26 s30 s31 s33-36 s39 s40 s42 s43 s45 s47 s48 s50 s52-63. Bunting is yellow, not red,
   from s6 on (red = bikes only; V1's own frames keep theirs). The kitchen clock says ten past seven. Bike 41 stands 1.8 further out.
 - Not a fault: s63 goes black at 0.7 s on purpose and holds. The "gull" in s6 is the shop's kite.
+
+## Second review and what changed after it (2026-12-26)
+- Second review: FAIL 45 (2 Critical, 22 Major), filed in `reviews/2026-12-26 0900 st2_gr.md`.
+- **V1 is recorded in the world it was approved in.** The town built after V1 showed through the window in s5 and moved light in s1. `away()` puts
+  Town, Dock, Shed and Home in ServerStorage.MS_Away for s1-s5 and stands the plain layout houses (V1Blocks) across the street, as then. Metal needs
+  about 30 s after the swap to settle its reflections: a stills run records a few warm-up frames before frame 13.
+- **Real "Glass" hides see-through things behind it**: jar names and jar glass vanished through the shop window. `clearPanes()` makes the two panes
+  SmoothPlastic at 0.93 for the shots that look through them.
+- **One tag design.** The loose tag is a copy of the bikes' own luggage tag; the found one is 1.15, number 41 is 2. Tags are blank (`shed{blank=true}`) in s39-s42.
+- **Mum's faces**: the half-shut "sad" set read as scornful. New: Mom_low, Mom_low_talk, Mom_uneasy (kitchen), Mom_weep* (shed, tears), made by `studio/mum_faces.py`.
+  A face name that is not registered fails silently and keeps the last face (she cried at breakfast): check the name in FACES.
+- Hug: he is the near one, seen from the aisle; his near arm goes round her side, hers under it; heads turned to the lens.
