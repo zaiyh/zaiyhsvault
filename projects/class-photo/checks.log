@@ -181,3 +181,4 @@
 2026-12-26 12:00:54 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
 2026-12-26 12:02:32 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
 2026-12-26 12:02:48 look_check PASS out/class-photo/v1/graded --day | blown 0.00%
+2026-12-26 12:07:11 review FAIL projects/class-photo|Class Photo V1 first scene.mp4 | score 45, 0 critical, 13 major, 5 minor: score 45 under 80; 0 Critical and 13 Major still open; the reviewer did not say PASS

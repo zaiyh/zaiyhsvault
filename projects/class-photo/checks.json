@@ -43,9 +43,9 @@
  },
  "review": {
   "result": "FAIL",
-  "unix": 1798303609.191483,
-  "at": "2026-12-26 11:46:49",
+  "unix": 1798304831.2086468,
+  "at": "2026-12-26 12:07:11",
   "target": "projects/class-photo|Class Photo V1 first scene.mp4",
-  "summary": "score 45, 2 critical, 13 major, 5 minor: score 45 under 80; 2 Critical and 13 Major still open; the reviewer did not say PASS"
+  "summary": "score 45, 0 critical, 13 major, 5 minor: score 45 under 80; 0 Critical and 13 Major still open; the reviewer did not say PASS"
  }
 }

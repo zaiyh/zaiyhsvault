@@ -24,6 +24,11 @@ those win. New rejections: add here AND to the stage file they belong to.
 - Also: a fill light added after the look was approved turned his navy coat violet, and look_check still passed. Put the clip beside the
   approved stills and compare the main colours.
 - Check: the reviewer (review_record.py), and a sheet of 24 stills (about 45 s) before every full recording.
+- Second cut, same day: 45 again (0 critical, 13 major). I had written the rule above and then judged my own stills too kindly: face cut by the
+  frame edge, block hands aimed at the lens that read as cards, two empty desks in front, Junie smiling at us instead of drawing.
+  I also recorded about 811 frames for V1 in all (369 + 369 + 73) where test clips share 450.
+- Rule: after one failed review the reviewer judges the new STILLS (first, middle, last of each shot) before anything is recorded again.
+  Two rounds with no gain = zaiyh hears it, and the approach changes. A planned wide where his face or hand carries the line needs a close cut too.
 
 ## 2026-12-26 Raffle, first sound mix: zaiyh: "For the music just the keep the song in the beginning only don't put two tracks"
 - What I did: reused Streetlight's two songs (upbeat, then sad from "That night,") in a 35 s video.

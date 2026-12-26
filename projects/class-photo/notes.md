@@ -141,3 +141,12 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - zaiyh: "Approved", answering "Do you approve this look (both sets, the props and the new coat) so I can start the first moving scene?" Locked from here: both sets, all three moods, the props, the coat, the cast's faces and hair.
 - This is NOT `v1_yes`: that waits for the moving V1 clip.
 - The waiver hook also read that "Approved" as "waive all" for Candles (12 h). It was not meant as a waiver and is not used here.
+
+## V1 first scene, s1-s8: failed review twice, not sent as a clip (2026-12-26)
+- Reviews: 11:46 score 45 (2 critical, 13 major), 12:07 score 45 (0 critical, 13 major). Reports in `reviews/`. zaiyh gets stills marked NOT PASSED.
+- Numbers on the second cut: look_check, tune of colour, overlap, tech, shot_mix PASS; movement 72% of Old Souls; video_check FAILS on median shot 1.50 s (limit 1.3).
+- Proposed to zaiyh, not agreed yet: split the four longest shots (s1, s3, s4, s5) in two, the second half a closer view. Same words, voice and order.
+  Median would be about 1.0 s, and his face and hand can be read. Next staging goes to the reviewer as stills before any recording.
+- Staging differs from the plan rows (mine, not approved): s1 he faces the room at the end; s3 he comes down the aisle, lens 4.4 high; s5 lens from inside
+  the room; s7 desk moved 1.3 for that shot; s8 his coat at the left edge, not right; the peg rail moved .42 so it clears the card.
+- V1 grade: `studio/setgrade_v1.json` (the approved `setgrade.json` is untouched). The V1 fill light must stay weak and white: a warm one turned the coat violet.
