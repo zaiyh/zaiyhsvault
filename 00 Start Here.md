@@ -28,8 +28,8 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - **The new workflow (V2) replaced the old one on 2026-12-26.** What is proven and what is not: [[workflow/proof|proof]].
 - **Class Photo** (`projects/class-photo`): look stills approved, first moving scene failed review twice. [[projects/class-photo/state|State]].
 - **Memory Shop** (`projects/memory-shop`): first scene approved, the rest not passed. [[projects/memory-shop/state|State]].
-- **Raffle** (`projects/raffle`): plan approved, waits for Studio. [[projects/raffle/notes|Notes]].
-- **Candles** (`projects/candles`): story approved, waits for Studio. [[projects/candles/notes|Notes]].
+- **Raffle** (`projects/raffle`): plan approved, waits for Studio. [[projects/raffle/state|State]].
+- **Candles** (`projects/candles`): story approved, waits for Studio. [[projects/candles/state|State]].
 - **Blue Door** (`projects/blue-door`): waits for zaiyh's note on the script. Do not rework it without the note.
 - Spare script ideas: [[workflow/story-ideas-2026-12-26|ideas]].
 - Waiting for zaiyh: the [[lab/reports/shorts-swipe-study-2026-12-24|retention proposals]]; the right to use the songs in Streetlight and One More Second.

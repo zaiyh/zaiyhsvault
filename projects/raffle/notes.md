@@ -105,7 +105,7 @@ median 1.00 s, W 24 / F 30 / M 21 / I 15 / C 9, median move 14%.
 
 ## plan_yes (2026-12-26)
 zaiyh: "Yes to both". The sixth version ([shots.md](shots.md)) is the approved plan: any change to it is asked first. Built on this PC (the one with D:\zaiyhsvault and the Memory Shop chat), once Studio is free.
-Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old Souls, then the still-only list in shots.md.
+Next: stage 3 (`workflow/stages/04-environment.md`), one look still per set beside Old Souls, then the still-only list in shots.md.
 
 ## Stage 3 started without Studio (2026-12-26)
 - [layout-vs-old-souls.md](layout-vs-old-souls.md): sizes and heights read off Old Souls frames, map `layout.jpg`, check `studio/layout.py` (all long views fit the camera kit).
