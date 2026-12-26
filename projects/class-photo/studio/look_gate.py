@@ -16,6 +16,7 @@ for _, d in workspace.SET_CLASSROOM:GetDescendants() do if d.Name == "class phot
 for i = 1, 5 do hang(workspace.SET_HALLWAY["HallPhoto" .. i]["hall photo " .. i], ID[i]) end; task.wait(1.5) return "six photos hung" """
 try:
     assert "true" in s.luau("return tostring(workspace:GetAttribute('ClassPhoto'))"), "not Class Photo's place"
+    s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; return 1")   # the recorder's own level: on Automatic the stills get other shadows than the film
     q = "=" * 6; s.luau(f"local S = game.ServerStorage; local m = S:FindFirstChild('CPMoods') or Instance.new('ModuleScript'); m.Name = 'CPMoods'; m.Source = [{q}[\n{rd('CPMoods.lua')}]{q}]; m.Parent = S; return 1"); print(s.luau(PHOTOS))
     for st, shots in SETS.items():
         os.makedirs(f"out/class-photo/look/{st}", exist_ok=True)

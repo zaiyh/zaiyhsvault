@@ -41,6 +41,8 @@ First, before building: the three ways and why one wins (`lab/professional-stand
    or with `tune_fast.py --start "<setgrade values>"`: the same search on several cores (about 8 s a try), which also
    scores look_check's brightness and black share so a grade cannot pass one check and fail the other. Move a number
    in the grade first; change the set or mood for a number only when a viewer would see the reason (lessons 2026-12-24).
+   Run tune_check on the RAW stills first: weak blacks or too much flat area there is a light or set fault (too much
+   ambient or fill, bare walls), so fix that before any grade search (Class Photo hallway, lessons 2026-12-26).
 3. `look_check.py` on the same stills. Every measure PASS.
 4. Picture fault? Record ONE raw frame (REC_POLISH=0) first, to see whether Studio or the grade causes it.
 5. Show the sets: if a number and the eye disagree, show zaiyh before/after against the approved look. Don't tune a

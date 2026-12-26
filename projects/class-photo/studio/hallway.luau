@@ -2,8 +2,8 @@ local old = workspace:FindFirstChild("SET_HALLWAY"); if old then old:Destroy() e
 OX = 200
 local root = G("SET_HALLWAY"); root.Parent = nil
 local HE, HW, HS, HN, HH = 7, -7, -14, 44, 12
-CREAM, LINECOL = C(222, 201, 160), C(192, 170, 128)   -- a shade deeper than the classroom: his dark coat fills these shots
-local TEAL, SAND = C(92, 132, 136), C(214, 196, 154)
+CREAM, LINECOL = C(204, 180, 138), C(198, 174, 133)   -- a shade deeper than the classroom: his dark coat fills these shots
+local TEAL, SAND = C(104, 143, 146), C(200, 182, 142)
 local sh = G("Shell", root)
 for i = 0, 6 do for j = 0, 28 do B(sh, "Tile", HW + 1 + i * 2, HS + 1 + j * 2, -0.4, 1.97, 1.97, 0.4, (i + j) % 2 == 0 and SAND or TEAL) end; if i % 3 == 2 then task.wait() end end
 for _, s in { -1, 1 } do for i = 0, 6 do for j = 0, 5 do B(sh, "Tile", s * (8 + i * 2), HS + 1 + j * 2, -0.4, 1.97, 1.97, 0.4, (i + j) % 2 == 0 and SAND or TEAL) end end end
@@ -38,11 +38,16 @@ for k, y in { 4, 16, 28, 40 } do local l = G("Lamp" .. k, lamps); for j = 0, 5 d
 local HALL = { 10, 12.8, 15.6, 18.4, 21.2 }
 local AGE = { 0, 0.2, 0.42, 0.62, 0.85 }
 for i, y in HALL do local f = G("HallPhoto" .. i, root); local old, z = AGE[i], 3.15; local wood = WOOD:Lerp(DWOOD, old)
-  B(f, "Frame back", HE - 0.08, y, z - 0.96, 0.12, 2.6, 1.95, DWOOD, M.Wood); B(f, "hall photo " .. i, HE - 0.16, y, z - 0.85, 0.05, 2.4, 1.7, C(214, 200, 172):Lerp(C(214, 178, 110), old))
+  B(f, "Frame back", HE - 0.08, y, z - 0.96, 0.12, 2.6, 1.95, C(12, 11, 12)); B(f, "hall photo " .. i, HE - 0.16, y, z - 0.85, 0.05, 2.4, 1.7, C(214, 200, 172):Lerp(C(214, 178, 110), old))
   for _, q in { { 0, 0.92, 2.7, 0.14 }, { 0, -0.92, 2.7, 0.14 }, { 1.27, 0, 0.14, 1.96 }, { -1.27, 0, 0.14, 1.96 } } do P(f, "Frame", V(0.2, q[4], q[3]), CF(at(HE - 0.16, y + q[1], z + q[2])), wood, M.Wood) end
   for _, s in { -1, 1 } do P(f, "Wire", V(0.04, 0.04, 0.82), CF(at(HE - 0.12, y + s * 0.36, 4.3)) * CFrame.Angles(rad(-s * 28), 0, 0), IRON, M.Metal) end; f.WorldPivot = CF(at(HE - 0.1, y, 4.5))
   ball(root, "Photo hook", 0.16, 0.2, 0.16, CF(at(HE - 0.1, y, 4.5)), BRASS, M.Metal); local pl = B(root, "Year plate", HE - 0.1, y, 1.88, 0.08, 1.1, 0.24, BRASS:Lerp(C(120, 90, 50), old * 0.6), M.Metal); label(gui(pl, N.Left, 120), ({ "LAST YEAR", "2 YEARS AGO", "3 YEARS AGO", "4 YEARS AGO", "5 YEARS AGO" })[i], 0.5, 0.5, 0.92, 0.86, C(50, 34, 20), Enum.Font.GothamBold) end
 do local s = B(root, "OUR CLASSES sign", HE - 0.1, 15.6, 6.2, 0.18, 9, 1.4, C(58, 104, 92)); B(root, "Sign edge", HE - 0.06, 15.6, 6.08, 0.14, 9.3, 1.64, BRASS, M.Metal); label(gui(s, N.Left, 60), "OUR CLASSES", 0.5, 0.5, 0.92, 0.84, C(252, 232, 170), Enum.Font.GothamBlack) end
+-- photo day: a thin fairy-light wire over the newest photos only (shots 9-14); it hangs between the photo hooks
+do local fw = G("FairyLights", root); for _, y0 in { 7.2, 10, 12.8 } do for j = 0, 21 do local u = j / 22; local v = (j + 1) / 22
+  local p, q = at(HE - 0.24, y0 + 2.8 * u, 5.15 - 3 * u * (1 - u)), at(HE - 0.24, y0 + 2.8 * v, 5.15 - 3 * v * (1 - v))
+  local b = P(fw, "Bead", V(0.055, 0.055, 0.055), CF(p + V(0, j % 2 * 0.09 - 0.045, 0)), C(255, 240, 200), M.Neon, Enum.PartType.Ball); b.CastShadow = false
+  local w = P(fw, "Wire", V(0.016, 0.016, (q - p).Magnitude), CFrame.lookAt((p + q) / 2, q), C(160, 134, 90)); w.CastShadow = false end end end
 -- past the photos: a glass cabinet of cups, pictures; before them: a fire bucket hook and an umbrella stand
 do local cb = G("Cabinet", root); B(cb, "Case", HE - 0.7, 31, 0, 1.3, 7, 3, DWOOD, M.Wood); B(cb, "Case top", HE - 0.7, 31, 3, 1.5, 7.2, 0.2, WOOD, M.Wood); for k = 0, 2 do B(cb, "Case door", HE - 1.38, 28.7 + k * 2.3, 0.3, 0.08, 2.1, 2.5, WOOD, M.Wood); ball(cb, "Knob", 0.16, 0.16, 0.16, CF(at(HE - 1.46, 29.5 + k * 2.3, 1.7)), BRASS, M.Metal) end
   for k = 0, 4 do local c = CF(at(HE - 0.7, 28.4 + k * 1.3, 3.2)); local s = 0.8 + (k % 2) * 0.35; cyl(cb, "Cup foot", 0.5 * s, 0.24, c * CF(0, 0.12, 0), DARK); cyl(cb, "Cup stem", 0.14, 0.4 * s, c * CF(0, 0.24 + 0.2 * s, 0), BRASS, M.Metal); ball(cb, "Cup bowl", 0.66 * s, 0.9 * s, 0.66 * s, c * CF(0, 0.24 + 0.8 * s, 0), BRASS, M.Metal); for _, o in { -1, 1 } do cyl(cb, "Cup handle", 0.36 * s, 0.07, c * CF(0, 0.3 + 0.8 * s, o * 0.4 * s) * CFrame.Angles(0, 0, rad(90)), BRASS, M.Metal) end end end
@@ -61,5 +66,6 @@ for k, q in { { -34, 4, 18 }, { -37, 20, 20 }, { -33, 37, 18 }, { -36, 54, 20 },
 root.Parent = workspace
 local n = 0; for _, d in root:GetDescendants() do if d:IsA("BasePart") then n += 1 end end
 do local fl, bl = G("PhotoDayLights", root), G("BoardLines", root); for y = 2.6, 37, 5.6 do swag(fl, HE - 0.3, y, y + 5.6, 8.9) end
-  for y = 2.7, HN - 0.5, 1.4 do boardline(bl, HE, -1, y, 1.95, 9.4) end; for x = -20.3, 20.5, 1.4 do B(bl, "Board line", x, HS + 0.02, 2.4, 0.05, 0.05, 7.6, LINECOL) end; for x = HW + 0.7, HE - 0.5, 1.4 do B(bl, "Board line", x, HN - 0.02, 1.95, 0.05, 0.05, 7.6, LINECOL) end end
-return "hallway built: " .. n .. " parts"
+  for y = 2.7, HN - 0.5, 2.8 do boardline(bl, HE, -1, y, 1.95, 9.4) end; for x = -20.3, 20.5, 1.4 do B(bl, "Board line", x, HS + 0.02, 2.4, 0.05, 0.05, 7.6, LINECOL) end; for x = HW + 0.7, HE - 0.5, 1.4 do B(bl, "Board line", x, HN - 0.02, 1.95, 0.05, 0.05, 7.6, LINECOL) end end
+local pw = 0; for _, d in sh:GetDescendants() do if d:IsA("BasePart") and d.Color == CREAM then d.Material = M.Plaster; d.Color = C(236, 211, 168); pw += 1 end end; print("plaster walls", pw)   -- painted plaster: a fine surface instead of a flat one (plaster darkens the paint, so it is mixed lighter)
+return "hallway built: " .. pw .. " plaster walls, " .. n .. " parts"
