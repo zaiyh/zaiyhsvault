@@ -2,64 +2,67 @@
  "title": "Class Photo",
  "out": "Class Photo shot plan.html",
  "words": 119,
- "lead": "Every shot of the video on paper, in order, with the words spoken over it. Nothing is built or filmed yet.",
+ "black": 0.7,
+ "lead": "Every shot of the video on paper, in order, with the words spoken over it. Fourth version: 33 shots (the first one you saw had 36). Nothing is built or filmed yet.",
  "parts": [
   [
    1,
    "The photo by the door (the hook)"
   ],
   [
-   5,
+   4,
    "The rule"
   ],
   [
-   9,
+   6,
    "Junie"
   ],
   [
-   12,
+   9,
    "The hallway"
   ],
   [
-   22,
+   19,
    "Red jumper"
   ],
   [
-   24,
+   21,
    "Roll call"
   ],
   [
-   28,
+   25,
    "Half her chair"
   ],
   [
-   34,
+   31,
    "Tomorrow"
   ]
  ],
  "mine": {
-  "2": "his own hand hides the end of the back row",
-  "6": "the card: PLEASE DON'T COUNT US",
-  "8": "twenty named pegs and one bare peg, between the open door and the photo",
-  "10": "Junie is exactly his size",
-  "11": "Junie is drawing two children, one in a red jumper",
-  "19": "three photos side by side, the same boy in red in each",
-  "23": "the navy coat he has worn zipped up until now",
-  "25": "one empty line in the register; the pen jumps over it to JUNIE",
-  "27": "Miss Hale can see him",
-  "33": "she writes ME AND and cannot finish",
-  "36": "Junie does not slide over"
+  "2": "a bar of window glare hides the end of the back row, in every photo, until shot 15",
+  "4": "the card: PLEASE DON'T COUNT US",
+  "5": "twenty named pegs and one bare peg, between the open door and the photo",
+  "7": "Junie is exactly his size: she stands up and their heads are level",
+  "8": "Junie is drawing two children, one in a red jumper",
+  "16": "five photos in a line, the same boy in red at the same corner of each",
+  "18": "he holds last year's photo up beside the oldest one",
+  "20": "the navy coat he has worn zipped up until now",
+  "21": "his coat now hangs on the peg that never had a name",
+  "22": "one empty line in the register; the pen jumps over it to JUNIE",
+  "24": "Miss Hale can see him",
+  "30": "she writes ME AND and cannot finish",
+  "33": "Junie does not slide over"
  },
  "know": [
-  "<b>He wears a navy coat zipped to the chin until the reveal</b> (shot 23). If the red jumper showed from the start, the photo would give the twist away at 2 seconds.",
-  "<b>Junie is exactly his size</b> (shot 10). His little sister grew and he did not.",
-  "<b>The hallway has five class photos, five years</b> (shot 19 shows three of them side by side). The script names two; I added three.",
-  "<b>Miss Hale can see him</b> (shot 27). She turns her head straight to him for one beat, then closes the register.",
-  "<b>The last shot: Junie does not slide over.</b> She still sits on half the chair.",
-  "<b>Two children on one chair gets a test still first</b> (shots 30 and 31).",
-  "<b>Ten picture ideas are mine, not in the script</b> (marked in yellow on eleven shots). Say no to any one and it goes.",
-  "<b>Music is not chosen yet.</b> Planned: music out from shot 22 to shot 28.",
-  "<b>The reviewer agent failed this plan twice on paper</b> (18 faults, then 14). All 32 are fixed here; I did not run a third pass.",
+  "<b>He wears a navy coat zipped to the chin until the reveal</b> (shot 20). If the red jumper showed from the start, the photo would give the twist away at 2 seconds. From roll call the coat hangs on the bare peg.",
+  "<b>The boy in the photos is hidden by glare until \"in the back row\"</b> (shot 15). A bar of sun lies on the same corner of every photo's glass until then.",
+  "<b>Junie is exactly his size</b> (shot 7). His little sister grew and he did not.",
+  "<b>The hallway has five class photos, five years</b> (shot 16 shows them in a line). The script names two; I added three.",
+  "<b>Miss Hale can see him</b> (shot 24). She turns her head straight to him for one beat, then closes the register.",
+  "<b>The last shot: Junie does not slide over.</b> She still sits on half the chair. It holds for 1.7 seconds, then 0.7 s of black.",
+  "<b>Two children on one chair gets a test still first</b> (shots 27 and 28).",
+  "<b>Thirteen shots carry a picture idea of mine</b> (marked in yellow). Say no to any one and it goes.",
+  "<b>Music is proposed, not chosen:</b> the two songs you picked for Streetlight, swapping on \"I looked down.\".",
   "<b>Nothing is built.</b> Sets, cast and look have not been checked in Roblox Studio."
  ]
 }

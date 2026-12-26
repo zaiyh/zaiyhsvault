@@ -16,10 +16,11 @@ rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in text.split
 count = re.search(r"```\n(.*?)\n```", text, re.S).group(1).split("\n")
 voice = json.load(open(f"{P}/words.json", encoding="utf-8"))["speech_end"]
 e = html.escape
+BLACK = cfg.get("black", 1.5)   # seconds of black at the very end, inside the last shot's seconds
 t, cards, starts, mine_of = 0.0, [], {int(a): b for a, b in cfg["parts"]}, {int(k): v for k, v in cfg.get("mine", {}).items()}
 for r in rows:
     n, dur = int(r[0][1:]), float(r[2])
-    last = f"{dur - 1.5:.2f} s, then 1.5 s of black"
+    last = f"{dur - BLACK:.2f} s, then {BLACK} s of black"
     if n in starts: cards.append(f"<h2>{e(starts[n])}</h2>")
     mine = f'<p class="mine">My addition, yours to keep or drop: {e(mine_of[n])}</p>' if n in mine_of else ""
     cards.append(
@@ -52,7 +53,7 @@ h1{{font-size:26px;margin:6px 0 2px}} h2{{font-size:20px;margin:30px 0 8px;paddi
 <p class="lead">{e(cfg['lead'])}</p>
 <div class="nums">
 <div><b>{len(rows)} shots</b><span>{len(rows) / voice:.2f} a second of voice (rule: 0.9 or more)</span></div>
-<div><b>{statistics.median(secs):.2f} s</b><span>middle shot length (rule: 1.3 or less); longest {max(secs[:-1] + [secs[-1] - 1.5]):.2f} s</span></div>
+<div><b>{statistics.median(secs):.2f} s</b><span>middle shot length (rule: 1.3 or less); longest {max(secs[:-1] + [secs[-1] - BLACK]):.2f} s</span></div>
 <div><b>{n_by['W']} wide, {n_by['F']} full</b><span>{n_by['M']} waist-up, {n_by['I']} details, {n_by['C']} close-ups</span></div>
 <div><b>{cfg['words']} of {cfg['words']}</b><span>words covered, in script order</span></div>
 </div>
