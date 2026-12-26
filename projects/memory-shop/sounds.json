@@ -1,0 +1,666 @@
+[
+{
+"type": "room_tone",
+"t": 0.0,
+"gain": -8,
+"dur": 10.25
+},
+{
+"type": "clock_soft",
+"t": 0.0,
+"gain": -10,
+"dur": 10.25
+},
+{
+"type": "pop_soft",
+"t": 0.275,
+"gain": -12
+},
+{
+"type": "book_thud",
+"t": 0.551,
+"gain": -12
+},
+{
+"type": "wheel_spin",
+"t": 2.23,
+"gain": -12,
+"len": 0.6,
+"fade": 0.15
+},
+{
+"type": "pop_c",
+"t": 2.843,
+"gain": -4
+},
+{
+"type": "pop_soft",
+"t": 2.965,
+"gain": -10
+},
+{
+"type": "step_6",
+"t": 5.74,
+"gain": -10
+},
+{
+"type": "wheel_spin",
+"t": 5.76,
+"gain": -12,
+"len": 0.6,
+"fade": 0.15
+},
+{
+"type": "step_5",
+"t": 6.09,
+"gain": -10
+},
+{
+"type": "pop_soft",
+"t": 8.635,
+"gain": -10
+},
+{
+"type": "pop_c",
+"t": 9.873,
+"gain": -6
+},
+{
+"type": "town_crowd",
+"t": 10.25,
+"gain": -14,
+"dur": 3.19
+},
+{
+"type": "sea_waves",
+"t": 10.25,
+"gain": -14,
+"dur": 3.19
+},
+{
+"type": "step_4",
+"t": 10.33,
+"gain": -8
+},
+{
+"type": "ship_creak",
+"t": 10.35,
+"gain": -10,
+"from": 0.0,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "step_3",
+"t": 10.73,
+"gain": -8
+},
+{
+"type": "step_2",
+"t": 11.13,
+"gain": -8
+},
+{
+"type": "step_1",
+"t": 11.53,
+"gain": -8
+},
+{
+"type": "room_tone",
+"t": 13.44,
+"gain": -8,
+"dur": 1.52
+},
+{
+"type": "clock_soft",
+"t": 13.44,
+"gain": -10,
+"dur": 1.52
+},
+{
+"type": "book_thud",
+"t": 13.591,
+"gain": -10
+},
+{
+"type": "book_thud",
+"t": 13.891,
+"gain": -10
+},
+{
+"type": "click",
+"t": 14.24,
+"gain": -12
+},
+{
+"type": "town_crowd",
+"t": 14.96,
+"gain": -14,
+"dur": 4.98
+},
+{
+"type": "sea_waves",
+"t": 14.96,
+"gain": -14,
+"dur": 4.98
+},
+{
+"type": "book_thud",
+"t": 15.011,
+"gain": -10
+},
+{
+"type": "pop_soft",
+"t": 16.545,
+"gain": -10
+},
+{
+"type": "seagulls",
+"t": 17.55,
+"gain": -14,
+"len": 1.2,
+"fade": 0.4
+},
+{
+"type": "step_6",
+"t": 18.96,
+"gain": -8
+},
+{
+"type": "step_5",
+"t": 19.26,
+"gain": -8
+},
+{
+"type": "door_creak",
+"t": 19.48,
+"gain": -10,
+"from": 0.6,
+"len": 0.4,
+"fade": 0.15
+},
+{
+"type": "room_tone",
+"t": 19.94,
+"gain": -8,
+"dur": 5.72
+},
+{
+"type": "clock_soft",
+"t": 19.94,
+"gain": -10,
+"dur": 5.72
+},
+{
+"type": "wheel_spin",
+"t": 19.99,
+"gain": -10,
+"len": 0.9,
+"fade": 0.15
+},
+{
+"type": "step_4",
+"t": 20.12,
+"gain": -10
+},
+{
+"type": "step_3",
+"t": 20.57,
+"gain": -10
+},
+{
+"type": "step_2",
+"t": 21.94,
+"gain": -10
+},
+{
+"type": "step_1",
+"t": 22.34,
+"gain": -10
+},
+{
+"type": "build_place",
+"t": 22.94,
+"gain": -6
+},
+{
+"type": "step_6",
+"t": 23.69,
+"gain": -12
+},
+{
+"type": "wheel_spin",
+"t": 25.11,
+"gain": -10,
+"len": 0.5,
+"fade": 0.15
+},
+{
+"type": "sea_waves",
+"t": 25.66,
+"gain": -8,
+"dur": 1.73
+},
+{
+"type": "wheel_spin",
+"t": 25.66,
+"gain": -4,
+"len": 0.85,
+"fade": 0.15
+},
+{
+"type": "wheel_spin",
+"t": 26.55,
+"gain": -4,
+"len": 0.8,
+"fade": 0.15
+},
+{
+"type": "bike_bell",
+"t": 26.75,
+"gain": -14,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "whoosh_air",
+"t": 27.05,
+"gain": -12,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "sea_waves",
+"t": 27.39,
+"gain": -4,
+"dur": 4.09
+},
+{
+"type": "wind_soft",
+"t": 27.39,
+"gain": 0,
+"dur": 4.09
+},
+{
+"type": "seagulls",
+"t": 27.49,
+"gain": -12,
+"len": 1.4,
+"fade": 0.4
+},
+{
+"type": "book_thud",
+"t": 28.811,
+"gain": -4
+},
+{
+"type": "ship_creak",
+"t": 29.22,
+"gain": -6,
+"from": 8.0,
+"len": 0.6,
+"fade": 0.2
+},
+{
+"type": "ship_creak",
+"t": 30.01,
+"gain": -8,
+"from": 0.0,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "ship_creak",
+"t": 31.04,
+"gain": -10,
+"from": 10.9,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "fire",
+"t": 31.48,
+"gain": -8,
+"dur": 2.68
+},
+{
+"type": "pan_sizzle",
+"t": 31.48,
+"gain": -14,
+"len": 1.51,
+"fade": 0.3
+},
+{
+"type": "wheel_spin",
+"t": 31.58,
+"gain": -10,
+"len": 0.6,
+"fade": 0.15
+},
+{
+"type": "step_5",
+"t": 31.61,
+"gain": -8
+},
+{
+"type": "step_4",
+"t": 31.96,
+"gain": -8
+},
+{
+"type": "wind_soft",
+"t": 34.16,
+"gain": 0,
+"dur": 1.1
+},
+{
+"type": "fire",
+"t": 35.26,
+"gain": -8,
+"dur": 2.95
+},
+{
+"type": "clock_soft",
+"t": 35.26,
+"gain": -8,
+"dur": 2.95
+},
+{
+"type": "ship_creak",
+"t": 35.56,
+"gain": -6,
+"from": 3.3,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "book_thud",
+"t": 36.161,
+"gain": -10
+},
+{
+"type": "wind_soft",
+"t": 38.21,
+"gain": 0,
+"dur": 1.31
+},
+{
+"type": "key_lock",
+"t": 38.863,
+"gain": -4
+},
+{
+"type": "room_tone",
+"t": 39.52,
+"gain": -4,
+"dur": 24.95
+},
+{
+"type": "door_creak",
+"t": 39.54,
+"gain": 0,
+"from": 0.55,
+"len": 0.85,
+"fade": 0.2
+},
+{
+"type": "click",
+"t": 40.46,
+"gain": 0
+},
+{
+"type": "step_3",
+"t": 41.56,
+"gain": -6
+},
+{
+"type": "step_2",
+"t": 41.91,
+"gain": -6
+},
+{
+"type": "bike_bell",
+"t": 42.4,
+"gain": -12,
+"len": 0.3,
+"fade": 0.12
+},
+{
+"type": "bike_bell",
+"t": 42.66,
+"gain": -12,
+"len": 0.22,
+"fade": 0.1
+},
+{
+"type": "step_1",
+"t": 43.16,
+"gain": -10
+},
+{
+"type": "page_turn",
+"t": 43.87,
+"gain": -8,
+"len": 0.4,
+"fade": 0.15
+},
+{
+"type": "page_turn",
+"t": 44.54,
+"gain": -8,
+"len": 0.25,
+"fade": 0.1
+},
+{
+"type": "step_6",
+"t": 44.57,
+"gain": -6
+},
+{
+"type": "page_turn",
+"t": 44.81,
+"gain": -8,
+"len": 0.25,
+"fade": 0.1
+},
+{
+"type": "step_5",
+"t": 44.87,
+"gain": -6
+},
+{
+"type": "page_turn",
+"t": 45.08,
+"gain": -8,
+"len": 0.25,
+"fade": 0.1
+},
+{
+"type": "step_4",
+"t": 45.17,
+"gain": -6
+},
+{
+"type": "page_turn",
+"t": 45.35,
+"gain": -8,
+"len": 0.25,
+"fade": 0.1
+},
+{
+"type": "step_3",
+"t": 45.47,
+"gain": -6
+},
+{
+"type": "page_turn",
+"t": 45.62,
+"gain": -8,
+"len": 0.25,
+"fade": 0.1
+},
+{
+"type": "page_turn",
+"t": 48.63,
+"gain": -14,
+"len": 0.3,
+"fade": 0.1
+},
+{
+"type": "wheel_spin",
+"t": 50.03,
+"gain": -12,
+"len": 0.7,
+"fade": 0.15
+},
+{
+"type": "book_thud",
+"t": 50.401,
+"gain": -6
+},
+{
+"type": "thud_pile",
+"t": 50.43,
+"gain": -6
+},
+{
+"type": "page_turn",
+"t": 54.13,
+"gain": -8,
+"len": 0.22,
+"fade": 0.1
+},
+{
+"type": "page_turn",
+"t": 54.37,
+"gain": -8,
+"len": 0.22,
+"fade": 0.1
+},
+{
+"type": "page_turn",
+"t": 54.61,
+"gain": -8,
+"len": 0.22,
+"fade": 0.1
+},
+{
+"type": "step_2",
+"t": 55.99,
+"gain": -8
+},
+{
+"type": "step_1",
+"t": 56.31,
+"gain": -8
+},
+{
+"type": "book_thud",
+"t": 56.631,
+"gain": -10
+},
+{
+"type": "ship_creak",
+"t": 59.21,
+"gain": -6,
+"from": 0.0,
+"len": 0.5,
+"fade": 0.2
+},
+{
+"type": "marker_write",
+"t": 59.79,
+"gain": -8,
+"len": 0.35,
+"fade": 0.05
+},
+{
+"type": "pop_c",
+"t": 60.143,
+"gain": -8
+},
+{
+"type": "page_turn",
+"t": 61.17,
+"gain": -10,
+"len": 0.4,
+"fade": 0.15
+},
+{
+"type": "step_6",
+"t": 62.23,
+"gain": -10
+},
+{
+"type": "page_turn",
+"t": 63.47,
+"gain": -12,
+"len": 0.4,
+"fade": 0.15
+},
+{
+"type": "sea_waves",
+"t": 64.47,
+"gain": -10,
+"dur": 1.88
+},
+{
+"type": "seagulls",
+"t": 64.57,
+"gain": -14,
+"len": 1.4,
+"fade": 0.5
+},
+{
+"type": "book_thud",
+"t": 65.201,
+"gain": -8
+},
+{
+"type": "click",
+"t": 65.72,
+"gain": -10
+},
+{
+"type": "room_tone",
+"t": 66.35,
+"gain": -8,
+"dur": 2.0
+},
+{
+"type": "clock_soft",
+"t": 66.35,
+"gain": -10,
+"dur": 2.0
+},
+{
+"type": "step_5",
+"t": 66.68,
+"gain": -10
+},
+{
+"type": "step_4",
+"t": 67.08,
+"gain": -10
+},
+{
+"type": "build_place",
+"t": 67.6,
+"gain": -4
+},
+{
+"type": "door_creak",
+"t": 67.99,
+"gain": -10,
+"from": 0.6,
+"len": 0.35,
+"fade": 0.1
+},
+{
+"type": "bike_bell",
+"t": 68.07,
+"gain": -12,
+"len": 0.28,
+"fade": 0.08
+}
+]
