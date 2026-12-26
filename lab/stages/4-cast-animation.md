@@ -27,6 +27,8 @@ Checked by zaiyh in the V1 clip (stage 6).
 - A complete hair, never an add-on: names with "n/3", "2/2", "Ext", "Extensions", "ADD ON" (mostly asset type 8) sit
   over a base and leave the top of the head bare. Pick a type-41 hair accessory or wear the whole set (zaiyh 2026-12-19:
   "Fix his best friend's hair", Nate wore curly 2/3 of 3).
+- No scalp shows through hair from any side, extras included (sparse curl meshes do this). Judge it on a head-size still from
+  front, back, side and above, never on a full-body line-up (zaiyh 2026-12-25, Memory Shop: "his hair looks bad").
 - Seated people fit their seat and have room each side: shoulders (arms out) are ~4 studs wide on our R6, so seats in
   a row sit >= 4.5 studs apart centre to centre; if a set's chairs/stools are closer, space the furniture out
   (zaiyh 2026-12-19: "make sure the characters will fit in the chairs without being squished").

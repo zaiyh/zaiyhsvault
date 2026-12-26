@@ -23,7 +23,7 @@ local CAST = {
   QOldMan  = { from = "S3", scale = 1.02, shirt = 14185926639, pants = 6727641062, tint = GREY, tintName = "Accessory (a)" },                  -- olive parka, his own hair gone grey (Kemp, the first pick, is a woman)
   QGirl    = { from = "S2", scale = 0.78, shirt = 11841965545, pants = 86137662277651, hair = { 14841713876 } },                -- light blue cardigan, blue skirt, brown bob with bows
   QWoman   = { from = "S10", scale = 1.0, shirt = 7195238208, pants = 11489207297, torso = C(108, 100, 96) },             -- knit jumper, long black skirt, her own bun and glasses
-  QMan     = { from = "S8", scale = 1.04, shirt = 140735655954969, pants = 10631625405 },               -- grey shirt, dark green waistcoat, his own short curls
+  QMan     = { from = "S8", scale = 1.04, shirt = 140735655954969, pants = 10631625405, hair = {}, drop = { "MeshPartAccessory" }, hairFrom = "Nate" },   -- grey shirt, dark green waistcoat, full short curls (S8's own are sparse and show his scalp: zaiyh 2026-12-25 "his hair looks bad")
   Shopkeeper = { from = "S5", scale = 1.04, shirt = 6452810911, pants = 3618575142 },                  -- brown waistcoat and tie, his own short brown hair: puts out his sign
   BasketWoman = { from = "Kemp", scale = 1.0, shirt = 7195070127, pants = 12858190817, torso = C(38, 56, 48) },                 -- dark green jumper, brown trousers, her own bun
   StreetBoy = { from = "S9", scale = 0.8, shirt = 7652307234, pants = 16090876659 },                -- grey-blue jumper with overall, rolled jeans, his own hair
@@ -85,6 +85,10 @@ for _, name in order do
     local a = load(id); local w = a and a:IsA("Accessory") and wear(r, a)
     if w then table.insert(added, w) else report[#report + 1] = name .. " acc " .. tostring(id) .. " failed" end
   end end
+  if s.hairFrom then   -- hair worn by another approved master, already seated on the same head
+    for _, a in ED[s.hairFrom]:GetChildren() do if a:IsA("Accessory") and a.Name:find("MeshPartAccessory", 1, true) then
+      local w = wear(r, a); if w then table.insert(added, w) else report[#report + 1] = name .. " hairFrom failed" end end end
+  end
   if s.tint then for _, a in r:GetChildren() do if a:IsA("Accessory") and a:FindFirstChild("Handle") and (a.Name == s.tintName or (not s.tintName and (isHair(a) or a.Handle:FindFirstChild("HairAttachment")))) then local h = a.Handle
     for _, sa in h:GetChildren() do if sa:IsA("SurfaceAppearance") then sa:Destroy() end end
     if h:IsA("MeshPart") then h.TextureID = "" else local sm = h:FindFirstChildOfClass("SpecialMesh"); if sm then sm.TextureId = "" end end

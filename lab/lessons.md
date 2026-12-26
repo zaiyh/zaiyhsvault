@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-25 Memory Shop, cast sheet: "the dark skinned guy, his hair looks bad. Fix it."
+- What I did: sent the line-up with the queue man in his master's own hair, loose curls with scalp showing between them, front
+  and back. The gaps could be seen on my own sheet and I passed it as "hair covers every head".
+- What zaiyh wanted: a full head of hair. Now the dense short curls of an approved master (Nate).
+- Rule: no scalp shows through hair from any side, extras included. Check: a head-size still of every cast member from the
+  front, back, side and above before the sheet goes out; a full-body line-up is too small to judge hair.
+
 ## 2026-12-25 Streetlight final (V3 approved: "Yes, it's final"): what cost the time, about 30 h against a 4 h budget (written by me, not a rejection)
 - The town was rebuilt several times before its layout was right (streets too narrow, too empty, houses not in rows). Show a
   plan of the streets beside Old Souls and get a yes BEFORE building any house.

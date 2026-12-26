@@ -51,6 +51,7 @@ All items load. Changed from the picks in the tables above after close views of 
 | Fisherman 3 | S1, grey hair under the peaked cap | A4 went to Mr. Dunn |
 | Queue: old man, woman, man | S3 (hair greyed), S10, S8 | Kemp is a woman; hairnet; S7 reads as a girl |
 | Street: shopkeeper, basket woman, boy | S5, Kemp, S9 | S4 is a girl with pigtails; A3 is a man; bald under the hat |
+The queue man's own curls showed his scalp (zaiyh 2026-12-25: "his hair looks bad"); he now wears Nate's full short curls.
 The knit tops are cut out in front (made for overalls): `torso` paints the body under them in the jumper's colour.
 The boy, the lady, her husband, fishermen 1 and 2 and the queue girl kept their masters.
 
