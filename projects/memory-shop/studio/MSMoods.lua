@@ -3,7 +3,7 @@
 -- The shop fronts face plan EAST (Roblox -X), so the morning sun must stand on the -X side.
 local M = {}
 M.moods = {
-  shop = { ClockTime = 15.6, Lat = 10, Brightness = 3.2, Ambient = { 116, 116, 122 }, OutdoorAmbient = { 150, 156, 166 }, Exposure = 0.0, Tint = { 252, 251, 250 }, Contrast = 0.08, Sat = 0.12, Haze = 0.6, AtmCol = { 205, 218, 235 }, Decay = { 190, 176, 150 }, Clouds = 0.3 },
+  shop = { ClockTime = 15.6, Lat = 10, Brightness = 3.2, Ambient = { 84, 84, 90 }, OutdoorAmbient = { 116, 120, 130 }, Exposure = -0.35, Tint = { 252, 251, 250 }, Contrast = 0.16, Sat = 0.12, Haze = 0.6, AtmCol = { 205, 218, 235 }, Decay = { 190, 176, 150 }, Clouds = 0.3 },
 }
 local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
 function M.apply(name)

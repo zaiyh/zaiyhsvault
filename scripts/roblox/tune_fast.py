@@ -34,7 +34,7 @@ def one(job):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("raw"); ap.add_argument("--start", required=True); ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--jobs", type=int, default=6); ap.add_argument("--margin", type=float, default=0.06, help="aim this share of each target's width inside it")
-    ap.add_argument("--seed", type=int, default=7); ap.add_argument("--look", default=""); a = ap.parse_args()
+    ap.add_argument("--seed", type=int, default=7); ap.add_argument("--look", default=""); ap.add_argument("--day", action="store_true", help="tune_check --day targets (tune_check reads the flag itself)"); a = ap.parse_args()
     from look_deep import table; from look_metrics import prep, metrics, ref_frames; from tune_check import T, REF
     n = len(glob.glob(os.path.join(a.raw, "[0-9]*.jpg"))); assert n, "no raw stills in " + a.raw
     nl = len(glob.glob(os.path.join(a.look, "[0-9]*.jpg"))) if a.look else 0

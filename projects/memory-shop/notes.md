@@ -172,3 +172,17 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   (screen needed); BikeStandIn stands in until then (`studio/bike_place.luau` swaps it by itself).
 - `studio/peeks.py`: several stills in one Studio connection, one sheet. `studio/MSMoods.lua`: mood `shop`.
 - Not done: tune_check and look_check on the shop, setgrade.json, loaves and scales on the dresser and counter.
+
+## First scene s1-s5, 2026-12-25 evening
+- `scripts/roblox/push_glb.py` puts Blender props into Studio with no import window or screen control, so the bike, loaf
+  and scales are in. They live only in the open Studio session: after a reopen, run it again.
+- Changes from the approved plan, both told to zaiyh: the boy stands on a small step (he could not reach over the jar);
+  s4 cuts in 0.2 s early so the marble lands on "Clink".
+- s1 was closer than paper (F for W): the street wall lifts out as a film-set flat (`flat()` in v1_body.lua) and the lens
+  stands outside. The ground there is 0.7 above the shop floor, so the boards run on up a slight ramp under the lens.
+- First recording failed video_check on one blown-white frame (the flash as the marble lands in s4): flash cut to under
+  half. s5 was near-static: the old man now walks behind the boy.
+- LIGHT BEFORE GRADE: the shop was 32% brighter than Old Souls with 12.6 points less black, and a grade search could not
+  move it off 8 misses. Lowering the mood (exposure 0 -> -0.35, contrast 0.08 -> 0.16, ambient 116 -> 84) took it to 4
+  with one hand-set grade. Run `tune_fast.py --n 0` on seven raw stills first; if brightness or black is far out, fix the mood.
+- `studio/light.py keep|back` wraps every recording and check so the shared place's light is put back.

@@ -673,7 +673,7 @@ local END, T_LAND = CUTS[#CUTS], 2.96
 local FL, STEP, TOP = 12.366, 13.066, 15.066            -- floor, the children's step, counter top
 local SHOP = workspace.TernBay.Dunns
 local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Name = "ShotProps"; P.Parent = workspace
-local VER = 6
+local VER = 7
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
 local function lerp(a, b, k) return a + (b - a) * k end
@@ -707,6 +707,9 @@ for _, par in { SHOP.Shell, OFF } do for _, m in par:GetChildren() do if m.Name 
 for _, par in { SHOP.Life, OFF } do for _, m in par:GetChildren() do if m.Name:find("^Clock") or m.Name == "HandH" or m.Name == "HandM" or m.Name:find("^Brolly") then FLAT[#FLAT + 1] = { m, SHOP.Life } end end end
 for _, m in workspace.TernBay.Layout:GetDescendants() do   -- plain street stand-ins between the lens and the shop
   if m:IsA("BasePart") and m.Size.Y > 3 and m.Size.X < 6 and m.Size.Z < 6 then local x, z = 60000 - m.Position.X, m.Position.Z; if x > -13 and x < 0 and z > 126 and z < 146 then FLAT[#FLAT + 1] = { m, m.Parent } end end
+end
+do
+  for _, m in workspace.TernBay.Layout:GetDescendants() do if m:IsA("BasePart") and m.Name == "Pavement" and math.abs(60000 - m.Position.X + 9) < 2.5 and math.abs(m.Position.Z - 136) < m.Size.Z / 2 then FLAT[#FLAT + 1] = { m, m.Parent } end end
 end
 local function flat(out) for _, q in FLAT do local want = out and OFF or q[2]; if q[1].Parent ~= want then q[1].Parent = want end end end
 
@@ -749,7 +752,7 @@ local function jar(T)                                    -- s1: Dunn slides it u
     local a = h * 14 - i * 0.35; local up = (i <= 7 and h >= 0 and a > 0 and a < math.pi) and 0.07 * math.sin(a) or 0
     q.CFrame = JAR.WorldPivot * q:GetAttribute("Rel") + V(0, up, 0)
   end
-  local g = mk("JarFlash", 0.12, 7); g.Transparency = 1; g.Position = (cf * CFrame.new(0, 0.85, 0)).Position; g.PointLight.Range = 4; g.PointLight.Brightness = 0.3 + 2.4 * fl
+  local g = mk("JarFlash", 0.12, 7); g.Transparency = 1; g.Position = (cf * CFrame.new(0, 0.85, 0)).Position; g.PointLight.Range = 4; g.PointLight.Brightness = 0.3 + 1.0 * fl
   return cf
 end
 
@@ -757,7 +760,7 @@ end
 local BX, BZ = -25.0, 135.7
 local SLOT = (JP0 * CFrame.new(0, 1.55, 0)).Position      -- the hole in the lid
 local function boy(T)
-  local s3 = ease((T - CUTS[3] + 0.17) / 0.32) * (1 - ease((T - CUTS[4] + 0.02) / 0.03))   -- s3: he swings round to the bike
+  local s3 = (T >= CUTS[3] and 1 or 0) * ease((T - CUTS[3] + 0.17) / 0.32) * (1 - ease((T - CUTS[4] + 0.02) / 0.03))   -- s3: he swings round to the bike
   local rock = s3 * math.sin((T - CUTS[3]) * 9.5)
   local b = stand("Boy", BX, BZ, 165 - 80 * s3, STEP)
   clip(b, "breathing_idle", T)
@@ -771,7 +774,7 @@ local function boy(T)
   elseif T < CUTS[4] then HT, HU = -34, -5
   elseif T >= CUTS[5] then
     local t = T - CUTS[5]; local drift = ease((t - 0.4) / 0.4) * (1 - ease((t - 1.75) / 0.2))
-    HT, HU = lerp(-12, 8, drift) + 13 * shake, lerp(-5, 3, drift)
+    HT, HU = lerp(-12, 9, drift) + 13 * shake + 2.5 * math.sin(t * 2.6), lerp(1, 4, drift)
   end
   pose(b, { BF = 4 + 4 * up - 5 * s3 * 0.5, BT = 4 * rock, HT = HT, HU = HU, RA = { 40, 20 }, LA = { 70, 30 } })
   -- right hand never leaves the red handlebar
@@ -793,10 +796,10 @@ local function boy(T)
   elseif T < T_LAND then
     local k = (T - CUTS[4] - 0.05) / (T_LAND - CUTS[4] - 0.05)
     local top = SLOT + V(0, 0.34, 0); m.Position = top:Lerp((JP0 * CFrame.new(0, 1.12, 0)).Position, k * k); m.PointLight.Brightness = 1.1
-  else m.Position = (JP0 * CFrame.new(0.05, 1.12 + 0.12 * math.max(0, math.sin((T - T_LAND) * 16)) * math.exp(-(T - T_LAND) * 9), 0)).Position; m.PointLight.Brightness = 0.6 + 2 * math.exp(-(T - T_LAND) * 6) end
+  else m.Position = (JP0 * CFrame.new(0.05, 1.12 + 0.12 * math.max(0, math.sin((T - T_LAND) * 16)) * math.exp(-(T - T_LAND) * 9), 0)).Position; m.PointLight.Brightness = 0.5 + 0.8 * math.exp(-(T - T_LAND) * 6) end
   local emo = "glad"
   if T >= CUTS[2] + 0.7 then emo = "grin" end
-  if T >= CUTS[5] + 0.4 and T < CUTS[5] + 1.78 then emo = "flat" end        -- s5: the eyes go blank, then the grin is back
+  if T >= CUTS[5] + 0.4 and T < CUTS[5] + 1.78 then emo = "flat" elseif T >= CUTS[5] then emo = "glad" end        -- s5: the eyes go blank, then the grin is back
   boyFace(b, emo)
   return b
 end
@@ -813,6 +816,9 @@ end
 local function queue(T)
   local L = stand("Lady", -19.6, 129.9, 150, FL); clip(L, "breathing_idle", T + 1); pose(L, { HT = 14 + 10 * math.sin(T * 1.3), HU = 2, RA = { 62, -18 }, LA = { 62, -18 } })
   local o = stand("QOldMan", -16.6, 129.9, 160, FL); clip(o, "breathing_idle", T + 2); pose(o, { HT = -20 + 16 * math.sin(T * 0.9 + 1), HU = 10, RA = { 20 + 90 * ease((T - 0.2) / 0.35), 6 }, LA = { 8, 4 } })
+  if T >= CUTS[5] then                                     -- s5: behind him the old man crosses to the window
+    local z = 132.0 + 2.6 * (T - CUTS[5]); o = stand("QOldMan", -15.4, z, 90, FL); gait(o, "walk", T)
+  end
   local g = stand("QGirl", -14.0, 129.7, 160, FL); clip(g, "breathing_idle", T); pose(g, { HOP = 0.16 * math.abs(math.sin(T * 5)), HT = 24, HU = 12, RA = { 12, 10 }, LA = { 12, 10 } })
 end
 
@@ -826,7 +832,9 @@ local function push(p0, l0, f, u, T, amp, l1) return shotCam(p0, p0 + (l0 - p0) 
 shot(1, "s1 sold", function(t, u, d, T)                  -- WIDE: low behind the bike, up at the counter and the wall of jars
   local fl = P:FindFirstChild("FlatFloor")                 -- the shop's boards run on under the lens where the street would show
   if not fl then fl = SHOP.Shell.Floor:Clone(); fl.Name = "FlatFloor"; fl.Parent = P end
-  fl.CFrame = SHOP.Shell.Floor.CFrame + V(-23.98, 0.14, 0)
+  local F = SHOP.Shell.Floor; local th = math.atan(0.12)   -- up a slight ramp: the ground outside is 0.7 higher than the shop floor
+  local up = CFrame.Angles(0, 0, -th)
+  fl.CFrame = CFrame.new(60011.4, F.Position.Y + F.Size.Y / 2, F.Position.Z) * up * CFrame.new(-F.Size.X / 2, -F.Size.Y / 2, 0)
   scene(T); return push(Wp(-4.6, 136.2, FL + 2.4), Wp(-26.6, 135.6, FL + 5.0), 0.14, u, T), 60
 end)
 shot(2, "s2 worst day", function(t, u, d, T)             -- WAIST: across the counter, marble and jar lower right, bars lower left
@@ -842,7 +850,7 @@ end)
 shot(5, "s5 don't remember", function(t, u, d, T)        -- CLOSE: near front
   local b = scene(T); solve(b); local h = Wp(BX, BZ, STEP + 4.5 * b:GetScale())
   local dir = V(-math.cos(rad(175)), 0.02, math.sin(rad(175)))
-  return push(h + dir * 5, h + V(0, -0.1, 0), 0.12, u, T, 0.25), 32
+  return push(h + dir * 5, h + V(0, -0.1, 0), 0.12, u, T, 0.45), 32
 end)
 
 ---------------------------------------------------------------- driver (recorder: count / frame / finish; overlap_check: ACTORS / PROPS)
