@@ -57,11 +57,11 @@ end
 local bell = put("ShopBell", S, at_(4.9, 7.25, -11.48, 180))                         -- over the door, reaching into the room
 -- ===== counter =====
 local ct = G("Counter", S)
-P(ct, "Body", V(10.6, 2.75, 1.6), at_(-2.1, FY + 1.38, 4.2), oak, M.WoodPlanks)
+P(ct, "Body", V(10.6, 2.45, 1.6), at_(-2.1, FY + 1.22, 4.2), oak, M.WoodPlanks)
 P(ct, "Plinth", V(10.7, 0.35, 1.8), at_(-2.1, FY + 0.18, 4.2), oakD, M.Wood)
-P(ct, "Top", V(11.1, 0.24, 2.3), at_(-2.05, FY + 2.88, 4.1), oakD, M.Wood); P(ct, "TopEdge", V(11.2, 0.1, 2.4), at_(-2.05, FY + 2.74, 4.1), oak, M.Wood)
-for i = 0, 4 do P(ct, "PanelFrame", V(1.8, 1.9, 0.12), at_(-6.45 + i * 2.17, FY + 1.5, 3.36), oakD, M.Wood); P(ct, "PanelIn", V(1.4, 1.5, 0.14), at_(-6.45 + i * 2.17, FY + 1.5, 3.34), C(166, 118, 78), M.Wood) end
-local topY = FY + 3.0
+P(ct, "Top", V(11.1, 0.24, 2.3), at_(-2.05, FY + 2.58, 4.1), oakD, M.Wood); P(ct, "TopEdge", V(11.2, 0.1, 2.4), at_(-2.05, FY + 2.44, 4.1), oak, M.Wood)
+for i = 0, 4 do P(ct, "PanelFrame", V(1.8, 1.8, 0.12), at_(-6.45 + i * 2.17, FY + 1.35, 3.36), oakD, M.Wood); P(ct, "PanelIn", V(1.4, 1.4, 0.14), at_(-6.45 + i * 2.17, FY + 1.35, 3.34), C(166, 118, 78), M.Wood) end
+local topY = FY + 2.7
 -- ===== the wall of jars =====
 local NAMES = { "ANNA", "BEN", "CLARA", "DOT", "EDDIE", "FERN", "GUS", "HOLLY", "IVOR", "JUNE", "KIT", "LENA", "MAX", "NELL", "OTIS", "PEARL", "QUINN", "ROSA", "SAM", "TESS", "UNA", "VIC", "WREN", "YAN", "ADA", "BRAM", "CORA", "DEAN", "ELSIE", "FRED", "GRETA", "HUGH", "IDA", "JACK", "KAY", "LEO", "MABEL", "NED", "OLIVE", "PIP", "RUBY", "SID", "TILLY", "WALT", "ZOE", "ALMA", "BERT", "CECIL", "DAISY", "EWAN" }
 local jn = 0
@@ -111,7 +111,8 @@ for _, s in { -1, 1 } do
 end
 -- two jars that act: Toby's (dark, full) and the lady's (almost empty) stand on the counter
 local act = G("Acting", S)
-jar(act, at_(-0.4, topY, 3.7), "TOBY", "MarblesFull", 0.7)
+local tj = jar(act, at_(-0.4, topY, 3.7), "TOBY", "MarblesFull", 0.7); tj.WorldPivot = at_(-0.4, topY, 3.7); tj:ScaleTo(0.85)
+P(ct, "KidStep", V(2.6, 0.18, 1.7), at_(-1.5, FY + 0.61, 2.05), oak, M.WoodPlanks); for _, x in { -2.6, -0.4 } do P(ct, "KidStepSide", V(0.2, 0.52, 1.6), at_(x, FY + 0.26, 2.05), oakD, M.Wood) end   -- the step children stand on
 -- ===== south wall by the queue: bread, tins, kettles (what people come in for) =====
 local gd = G("Goods", S)
 P(gd, "Dresser", V(1.5, 2.6, 7.6), at_(6.65, FY + 1.3, -3.6), oak, M.WoodPlanks); P(gd, "DresserTop", V(1.7, 0.16, 7.8), at_(6.6, FY + 2.68, -3.6), oakD, M.Wood)

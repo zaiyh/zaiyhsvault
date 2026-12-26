@@ -24,6 +24,15 @@ def wheel(k, y, part):
     tag(k, n0, part)
 
 
+def guard(k, y, a0, a1, r):
+    """A mudguard: one smooth curved strip (outside and inside faces) round the wheel at y, from angle a0 to a1."""
+    us, vs = range(41), range(9)
+    def at(i, j, rr):
+        a = math.radians(a0 + (a1 - a0) * i / 40); x = (j - 4) / 4; q = rr - 0.07 * x * x
+        return (0.135 * x, y + q * math.cos(a), RW + q * math.sin(a))
+    k.surface(us, vs, lambda i, j: at(i, j, r + 0.02), "paintred"); k.surface(us, vs, lambda i, j: at(i, j, r - 0.012), "paintred", down=True)
+
+
 def tube(k, a, b, r=0.075, mat="paintred"): k.rod(a, b, r, mat, bevel=0); [k.ball(r, mat, T(*p), sub=2) for p in (a, b)]
 
 
@@ -38,19 +47,14 @@ def make(k):
     k.rod(seat, (0, 0.72, 2.42), 0.045, "chrome", bevel=0)           # seat post and saddle
     k.box((0.24, 0.62, 0.13), "leather", T(0, 0.52, 2.50), bevel=0.06); k.box((0.62, 0.42, 0.17), "leather", T(0, 0.86, 2.53), bevel=0.08)
     for s in (-1, 1): k.cyl(0.05, 0.16, "chrome", T(s * 0.17, 0.90, 2.38), segs=12, bevel=0.01)
-    for y, a0, a1, r in ((YR, -8, 172, RW + 0.10),):                 # back mudguard
-        for i in range(14):
-            a = math.radians(a0 + (a1 - a0) * i / 14); b = math.radians(a0 + (a1 - a0) * (i + 1) / 14); m = (a + b) / 2
-            k.box((0.27, r * (b - a) * 1.12, 0.03), "paintred", T(0, y + r * math.cos(m), RW + r * math.sin(m)) @ R("X", math.degrees(m) - 90), bevel=0.01)
+    guard(k, YR, -8, 172, RW + 0.10)                                 # back mudguard
     k.box((0.05, 1.12, 0.20), "cream", T(0.20, 0.74, 0.86) @ R("X", 6), bevel=0.05); k.cyl(0.27, 0.05, "cream", T(0.20, 0.18, 0.80) @ R("Y", 90), segs=28, bevel=0.015)   # chain guard
     k.rod((-0.14, 0.45, 0.72), (-0.42, 0.62, 0.05), 0.03, "chrome", bevel=0)   # side stand
     # steer: fork, front mudguard, stem, bars, grips, bell
     n0 = len(k.pieces)
     for s in (-1, 1): tube(k, (s * 0.15, -1.03, 1.86), (s * 0.15, YF, RW), 0.045, "paintred"); k.cyl(0.075, 0.05, "chrome", T(s * 0.19, YF, RW) @ R("Y", 90), segs=6, bevel=0.01)
     k.box((0.38, 0.14, 0.12), "paintred", T(0, -1.03, 1.88) @ R("X", 15), bevel=0.04)
-    for i in range(9):
-        a = math.radians(48 + 118 * i / 9); b = math.radians(48 + 118 * (i + 1) / 9); m = (a + b) / 2; r = RW + 0.09
-        k.box((0.25, r * (b - a) * 1.12, 0.03), "paintred", T(0, YF + r * math.cos(m), RW + r * math.sin(m)) @ R("X", math.degrees(m) - 90), bevel=0.01)
+    guard(k, YF, 48, 166, RW + 0.09)
     k.rod(headT, (0, -0.84, 2.62), 0.05, "chrome", bevel=0); k.cyl(0.085, 0.10, "chrome", T(0, -0.84, 2.62) @ R("Y", 90), segs=16, bevel=0.02)
     for s in (-1, 1):
         pts = [(0, -0.84, 2.62), (s * 0.30, -0.86, 2.70), (s * 0.55, -0.74, 3.02), (s * 0.78, -0.42, 3.08)]
