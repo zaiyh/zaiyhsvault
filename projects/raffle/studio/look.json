@@ -1,0 +1,294 @@
+{
+ "title": "Raffle: the look",
+ "date": "2026-12-26",
+ "cols": 3,
+ "accent_hex": "#FA8220",
+ "statement": "A grey, wet town with one orange ticket in it, and a green, sunny hill the town can see but never reach.",
+ "accent": "orange is only ever the raffle ticket. No orange lamps, roofs, chimneys or coats. Clean bright yellow is only for winners, on the hill. Mum's mustard coat is the dull version of that yellow: she wants what they have.",
+ "strip": [
+  {
+   "n": "We won",
+   "s": "s1-s4",
+   "c": [
+    "#6B727D",
+    "#454B55",
+    "#FA8220"
+   ]
+  },
+  {
+   "n": "The hill",
+   "s": "s5-s6",
+   "c": [
+    "#A5CCEE",
+    "#5FAE4A",
+    "#F5E08C"
+   ]
+  },
+  {
+   "n": "Her basket",
+   "s": "s7-s15",
+   "c": [
+    "#7E848D",
+    "#50565F",
+    "#FA8220"
+   ],
+   "why": "the hill sits between them; it is the same square on the same morning"
+  },
+  {
+   "n": "Our house",
+   "s": "s16-s18",
+   "c": [
+    "#8B8062",
+    "#565A42",
+    "#C23B34"
+   ]
+  },
+  {
+   "n": "The river",
+   "s": "s19-s22",
+   "c": [
+    "#1E2E44",
+    "#365470",
+    "#FFEDB4"
+   ]
+  },
+  {
+   "n": "Up",
+   "s": "s23",
+   "c": [
+    "#0B101A",
+    "#222C3C",
+    "#FFF6DC"
+   ]
+  },
+  {
+   "n": "One street",
+   "s": "s24-s27",
+   "c": [
+    "#CDD0D2",
+    "#6F8290",
+    "#92843A"
+   ]
+  },
+  {
+   "n": "The winners",
+   "s": "s28-s29",
+   "c": [
+    "#8FCB62",
+    "#FFE654",
+    "#5C7C96"
+   ]
+  },
+  {
+   "n": "Not told",
+   "s": "s30-s33",
+   "c": [
+    "#BCC0C3",
+    "#76868F",
+    "#92843A"
+   ]
+  }
+ ],
+ "signature": [
+  {
+   "img": "s1",
+   "t": "First frame (s1)",
+   "words": "His number is on the board. Nobody knows yet.",
+   "say": "42 on the board, 42 in his hand, and the winners' house glowing over the stage. It opens tilted, then levels."
+  },
+  {
+   "img": "s28",
+   "t": "The turn (s28)",
+   "words": "Dry children, a locked gate, our street under water.",
+   "say": "The gate we feared turns out to be the way out. Water fills the bottom quarter and stops at the bars."
+  },
+  {
+   "img": "s33",
+   "t": "The ending (s33)",
+   "words": "Her pocket hangs empty. He knows why.",
+   "say": "Nothing left but roofs. Behind them stand the chimneys of the streets that went before."
+  }
+ ],
+ "sets": [
+  {
+   "n": "Town square",
+   "shots": "s1-s4, s7-s15",
+   "who": "a whole town that already knows how this ends.",
+   "left": "sandbags at every door; bunting patched year after year; umbrellas by the dozen in one shop doorway.",
+   "light": "flat grey rain light. The hill house is the only thing in sun.",
+   "mark": "the hill house over the stage roof.",
+   "vs": "it opens the video. After the hill it comes back grey and crowded.",
+   "value": "dark green or mustard coat, on pale grey capes and wet stone"
+  },
+  {
+   "n": "The hill",
+   "shots": "s5-s6, s28-s29",
+   "who": "the winners, who have nothing to be afraid of.",
+   "left": "a line of dry washing; a row of town boots by the door, never needed again; a lost mitten on the road.",
+   "light": "clear sun, the only sun in the video.",
+   "mark": "the big door, and the iron gate at the foot of the road.",
+   "vs": "from crowded grey to empty bright green.",
+   "value": "lit face, on the pale road; yellow on green later"
+  },
+  {
+   "n": "River Street",
+   "shots": "s16-s18",
+   "who": "families who could not afford anywhere else.",
+   "left": "a dull green tide line along every wall; a rowing boat tied to an upstairs window; a dead rose on the sign post.",
+   "light": "late, low, brown light under heavy cloud.",
+   "mark": "the board SOLD, RIVER VIEW!",
+   "vs": "from crowded grey stone to an empty, narrow, muddy brown-green lane.",
+   "value": "mustard coat, on dark wet brick"
+  },
+  {
+   "n": "Kitchen",
+   "shots": "s19-s22",
+   "who": "Mum and the boy, not even unpacked.",
+   "left": "the KITCHEN box still taped shut; two mugs and one plate on the table; Mum's list pinned up, with NEW SCHOOL SHOES at the top.",
+   "light": "one pale yellow lamp. Outside, dark blue rain.",
+   "mark": "the back door with the river behind it.",
+   "vs": "from open brown daylight to a small dark blue room.",
+   "value": "lamp-lit face, on dark blue walls"
+  },
+  {
+   "n": "Roof, night",
+   "shots": "s23",
+   "who": "the whole street, climbing out at once.",
+   "left": "blankets already in a box by the chimney; a chair the last tenant left up there; rope tied between the houses.",
+   "light": "torch beams through the rain.",
+   "mark": "the row of torches going up along the street.",
+   "vs": "from one lit room to nearly black and wide open.",
+   "value": "torch-lit faces, on black slate"
+  },
+  {
+   "n": "Roof, morning",
+   "shots": "s24-s27, s30-s33",
+   "who": "Mum and the boy: they live here now.",
+   "left": "a kettle on a camping stove; a washing line between the chimneys; neighbours pouring tea as if it were Tuesday.",
+   "light": "pale, even dawn, with nothing left to throw a shadow.",
+   "mark": "two rows of bare old chimneys standing in the river.",
+   "vs": "from nearly black to the palest, emptiest place in the video.",
+   "value": "dark green and mustard, on pale water and sky"
+  }
+ ],
+ "cast": [
+  [
+   "Boy",
+   "small, big hood bunched behind his neck, bottle-green anorak."
+  ],
+  [
+   "Mum",
+   "hair tied up high, wide coat with two huge pockets, dull mustard. In the crowd, only she and the boy have no cape."
+  ],
+  [
+   "Mrs. Pike, in town",
+   "a bell-shaped grey cape, plum scarf, wicker basket."
+  ],
+  [
+   "Her kids",
+   "the smallest shapes, pointed hoods up. In the scream scene the hoods frame their faces."
+  ],
+  [
+   "Raffle man",
+   "top hat and a red sash."
+  ],
+  [
+   "Mrs. Pike, on the hill",
+   "a clean yellow gown to the floor, wide sleeves, and still the plum scarf."
+  ]
+ ],
+ "hard": [
+  [
+   "s3, s9",
+   "A hand closing, a hand letting go",
+   "Cut:",
+   "the hand with fingers, seen close. In s9 the ticket is already falling as we cut in.",
+   "R29, R30"
+  ],
+  [
+   "s6, s28",
+   "Hands on the gate bars",
+   "Press:",
+   "arm ends flat against the bars, each face in a gap between two bars.",
+   "R18"
+  ],
+  [
+   "s11",
+   "Hugging two crying kids",
+   "Overlap:",
+   "one kid at each side, faces to us, her arms hidden behind their backs. Never a front hug.",
+   "R21"
+  ],
+  [
+   "s14",
+   "Walking hand in hand",
+   "Overlap:",
+   "his arm end tucked behind hers. The camera sees feet and big steps.",
+   "R21, R22"
+  ],
+  [
+   "s17",
+   "Rapping the sign",
+   "Press:",
+   "her arm comes from below and touches the board under the words.",
+   "R18"
+  ],
+  [
+   "s22",
+   "Piggyback through water",
+   "Overlap:",
+   "his arms straight over her shoulders, their ends hidden behind her neck, the torch clear of both faces.",
+   "R21"
+  ],
+  [
+   "s23",
+   "Crawling out of the skylight",
+   "Cut:",
+   "he is already halfway out. Mum's push stays hidden below the frame of the skylight.",
+   "R29"
+  ],
+  [
+   "s26",
+   "Sharing a blanket",
+   "Overlap:",
+   "the blanket covers both arm ends.",
+   "R21"
+  ],
+  [
+   "s29",
+   "Waving with a mug",
+   "Screen:",
+   "the mug sits in front of the arm end. The other arm waves clear of her face.",
+   "R26"
+  ],
+  [
+   "s33",
+   "A pat, then an arm round him",
+   "Press, then Overlap:",
+   "her arm end flat beside the pocket, then behind his shoulders. This one gets tested first on the roof.",
+   "R18, R21"
+  ],
+  [
+   "s1, s4, s7",
+   "A crowd",
+   "",
+   "five or six near heads and umbrellas, dark shapes behind them. Not forty full people.",
+   "R31"
+  ],
+  [
+   "s19-s21, s24",
+   "The flood",
+   "",
+   "one moving sheet of water lit from the side, with floating things showing which way it runs.",
+   "R11"
+  ]
+ ],
+ "notes": [
+  "Orange leaked in three places: Mum's coat, the hill house roof and the chimneys. In the sketch the coat is now a duller mustard, the roof slate green and the bricks grey. The same colours go into the town before it is built.",
+  "The gate picture had almost no water in it, and the two kids vanished in black and white. The camera is lower and wider, the wet road behind them is darker, and they now stand out.",
+  "Needs zaiyh's yes: a reviewer who did not know the story said the last picture could be from any story. In the new sketch the white lining of Mum's empty pocket hangs out, so we see what she is patting. The washing moves aside and the old chimneys show.",
+  "In the first frame the ticket vanished in black and white, behind a louder sign. The sign is now duller and the ticket is the brightest thing near us.",
+  "Still open: the first frame shows the back of the boy's head. The ticket beside it carries the picture, but he should be turned far enough to show a cheek and one eye. That gets settled in Studio.",
+  "Mine, small set dressing nobody mentions: the boat at the upstairs window, the row of boots on the hill, NEW SCHOOL SHOES on Mum's list."
+ ]
+}
