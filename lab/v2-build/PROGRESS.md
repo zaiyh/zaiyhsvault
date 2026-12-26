@@ -18,3 +18,10 @@
 - Switch-over approved by zaiyh 2026-12-26 ("Yes it's a ok"), answering: V2 goes live as the only active workflow once it passes its own tests; old files archived, not deleted; Class Photo and Memory Shop keep their approvals exactly as given.
 - Video chats are paused until the switch is done. The other PC must pull afterwards.
 - Helpers started 13:23: audit -> lab/v2-build/audit.md; references -> library/references/index.md; research -> lab/v2-build/research.md.
+
+## Rule from zaiyh, 2026-12-26 (after my "keep the camera kit")
+"if our camera kit can't hold up we need to make a new one and that goes for everything we currently have"
+- KEEP now needs proof from finished pictures: it was really used, and the shots it made were good. Measured from Old Souls, tidy code or passing its own test is not proof. No proof = REBUILD or ARCHIVE.
+- Camera kit = REBUILD. Only Star Gap and Eyes Down called its moves; the last six other videos placed cameras by hand. It takes the FIRST clear angle, not the best; it checks lens and face, never whether the hand, prop or words the line needs are visible.
+- Memory Shop's hold() = not proven: 20 of 58 shots still had a hand off after it. Treat as a starting idea, not a keeper.
+- Every other earlier "keep" (action library, light recipe, checks, recorder) goes through the same test.
