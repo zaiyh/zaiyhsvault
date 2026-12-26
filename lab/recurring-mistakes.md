@@ -17,6 +17,8 @@ rows of the next stage; the reviewer checks every row. A new rejection makes a r
 | 4 | Faces boring, faint, or not matching the moment | Back Row x2, One More Second | a bold face per beat, checked in a recorded close-up against the plan row | eyes |
 | 4 | A walk or run that slides or has no weight | One More Second, The Well | 8 frames in a row beside an Old Souls walk before any shot uses it | eyes (motion pages) |
 | 4 | Sizes wrong, things sideways or coming off bodies, squashed seats | Back Row x3, Eyes Down, Shield Summon | measure beside a person; look from the shot's own lens on a posed body | script + eyes |
+| 5 | Hands stop short of what they hold, a body hangs over its seat or bike, a hug hides both faces | Memory Shop first stills: 34 of 58 shots | an arm that is only AIMED does not arrive: bring the body to the thing (`hold()` in Memory Shop's rest_body.lua), then measure every hand (`reach_check.py`) before the reviewer sees it | script + eyes |
+| 5 | The first frame shows the edge of the set (grass, wall ends) before the push moves in | Memory Shop s6 | look at frame 1 of every shot, not only the middle | eyes |
 | 5 | No wides, shots closer than the plan | One More Second (0 wides) | paper size is binding; shot_mix on each scene as it is staged | gate |
 | 5 | Not enough movement | The Well 31%, Back Row 52%, Memory Shop V1 86% | whole body + a second thing + the world, moving on frame 1; aim for 100% of Old Souls, never by zooming | script + eyes |
 | 7 | An approved shot changed and I said it had not | Memory Shop (a leftover bike hung across shot 1) | approved_check against the clip he said yes to; checks clean up after themselves | gate |
