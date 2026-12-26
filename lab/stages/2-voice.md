@@ -14,7 +14,7 @@ He hears it first in V1. If he dislikes the voice there, that's a rejection: les
    (scale the 1.2 for another raw pace). 265-270 wpm is too fast.
 3. Run `voice_check.py` and listen-check the numbers below. No need to send it to zaiyh.
 
-From here on I run every stage myself, and zaiyh checks every video (V1, V2, V3).
+From here on I run every stage myself, and zaiyh sees the look (V1 + stills) and the finished video (three approvals, 2026-12-26; older videos: V1, V2, V3).
 
 - Direction tags (zaiyh 2026-12-14, Shield Summon): write eleven_v4 delivery tags on every emotional line, the closing
   line above all ("Yes." had to be mad and menacing, not happy). Slow the reveal with the read + pauses, never a

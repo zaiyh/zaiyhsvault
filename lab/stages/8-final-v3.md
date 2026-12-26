@@ -1,6 +1,7 @@
 # Stage 8: final recording, post, sound, V3
 
-Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
+Ends with `v3_yes`: approval 3 of 3, the finished video. Needs the reviewer's PASS on the draft first (older videos: `v2_yes`); the
+recording hook enforces it.
 
 ## Recording
 - ONE final recording with `studio_rec.py` (frame by frame, ~1 s a frame; it runs unattended, applies each set's lift,

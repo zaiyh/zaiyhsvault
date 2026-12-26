@@ -22,7 +22,7 @@ import json, os, re, time
 HOURS = 12
 KEYS = {"shot_mix", "look_check", "video_check", "overlap_check", "tech_check", "tune_check", "storyboard_sent",
         "reviewer_run", "v1_yes", "v2_yes", "plan_yes", "recording", "eyes", "rules",
-        "zfight", "approved_check", "review", "review_stills", "sound_match", "phone_mix"}
+        "zfight", "approved_check", "review", "review_stills", "sound_match", "phone_mix", "look_stills"}
 LINE = re.compile(r"^\s*waive\s+([a-z0-9_ ,]+?)\s*(?:[:\-]\s*(.*))?$", re.I)
 PLAIN = re.compile(r"\b(i approve|i'?m approving|it'?s approved|approved|it'?s (ok|okay|fine)|that'?s (ok|okay|fine)|good enough|"
                    r"send (me )?(it|(the|that|this) (file|video|clip))|send it)\b", re.I)

@@ -1,6 +1,10 @@
 # Stage 6: V1 first-scene clip
 
-Ends with `v1_yes`. As soon as the first set, its cast and its shots work, before building the rest.
+Ends with `v1_yes`: **the look, approval 2 of 3** (2026-12-26). The V1 clip AND a still of every set and every main character go to him
+in one message, because he will not be asked again before the finished video: a room or face he has not seen here is a surprise at
+the end. So every set is dressed and every main character finished (front, close-up, their strongest expression) before this is sent.
+Write the stills' file names in gates.json `look_stills`; the send gate blocks the V1 clip without it. Say in one line what his yes
+locks: faces, hair, sets, light, sharpness, movement style.
 
 ## Do
 1. `overlap_check.py`: zero LENS lines. `tech_check.luau`: PASS (rigs, joints, accessories, faces, clips).
@@ -22,6 +26,7 @@ Ends with `v1_yes`. As soon as the first set, its cast and its shots work, befor
    shot, measured per shot, not only per clip); no actor perched on a chair; emotions read on the face at shot size.
 
 ## Checklist
+- [ ] A still of EVERY set and main character with the clip, each seen at full size by me; `look_stills` filled
 - [ ] Zero LENS lines
 - [ ] video_check + look_check PASS
 - [ ] Send check done and recorded

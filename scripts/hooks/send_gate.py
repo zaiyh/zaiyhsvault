@@ -9,8 +9,10 @@ live video) needs:
 Videos started after 2026-12-26 (checklog.strict; zaiyh's directive, lab/DIRECTIVE.md 10-11) also need:
   3. zfight (no flickering faces in the set) and a "review" PASS of THIS clip by the independent reviewer
      (scripts/review_record.py); the "beside Old Souls" copy needs no review of its own;
-  4. after v1_yes: approved_check (what he approved has not changed); after v2_yes: sound_match and phone_mix;
+  4. after v1_yes: approved_check (what he approved has not changed); after reviewer_run: sound_match and phone_mix;
   5. the eyes note for stills and sheets too (2026-12-26, Class Photo: a sheet went out unchecked).
+  6. for his look approval (a file with V1 in its name, before v1_yes): look_stills = the stills of EVERY set and main
+     character that go with it (zaiyh 2026-12-26: three approvals; the look is approved whole, not one scene of it).
 Only zaiyh can waive a check or the eyes note: he types "waive <key>: why" in chat (scripts/hooks/waivers.py).
 Older videos' stills, and all documents, pass freely."""
 import glob, json, os, re, sys
@@ -44,7 +46,18 @@ def extra(root, v):
     except (OSError, ValueError):
         g = {}
     yes = lambda k: isinstance(g.get(k), str) and g[k].strip() != ""
-    return ["zfight", "review"] + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if yes("v2_yes") else [])
+    return ["zfight", "review"] + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if yes("reviewer_run") else [])
+
+
+def look_part(root, v, f):
+    """True when this is the look approval (V1) and the stills of every set and main character are not with it"""
+    if not strict(v) or not re.search(r"(?<![A-Za-z0-9])V1(?![0-9])", os.path.basename(f), re.I) or waivers.active(root, "look_stills", v):
+        return False
+    try:
+        g = json.load(open(os.path.join(root, "projects", v, "gates.json"), encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return False
+    return not str(g.get("v1_yes") or "").strip() and not str(g.get("look_stills") or "").strip()
 
 
 def eyes_noted(root):
@@ -79,6 +92,9 @@ def decide(files, root):
         if "review" in need and not any(b.startswith("review ") for b in bad) and not reviewed(v, f, root):
             bad.append("review (the reviewer passed a different file, not this one)")
         bad = [b for b in bad if not (v and waivers.active(root, b.split(" ")[0], v))]
+        if v and look_part(root, v, f):
+            why.append(f"{os.path.basename(f)}: the look approval needs a still of every set and main character with it "
+                       '(gates.json "look_stills": their file names)')
         if bad:
             why.append(f"{os.path.basename(f)} ({v}): checks not passed: " + "; ".join(bad))
         if os.path.basename(f) not in noted and not (v and waivers.active(root, "eyes", v)):
@@ -117,8 +133,12 @@ def _selfcheck():
     assert decide(["renders/v/a.mp4"], d) is None and decide(["renders/v/a (phone).mp4"], d) is None and decide(["renders/v/a beside Old Souls.mp4"], d) is None
     assert "different file" in decide(["renders/v/b.mp4"], d)
     assert "full size" in decide(["renders/v/s.png"], d) and decide(["notes.pdf", "game-design/x/out/s.png"], d) is None
-    r = decide(["renders/v/a.mp4"], world("v", {"v1_yes": "x", "v2_yes": "x", "sent": sent}, NEED + ["zfight", "review"]))
+    r = decide(["renders/v/a.mp4"], world("v", {"v1_yes": "x", "reviewer_run": "x", "sent": sent}, NEED + ["zfight", "review"]))
     assert "approved_check" in r and "sound_match" in r and "phone_mix" in r, r
+    s1 = {"v V1.mp4": "read"}; g1 = {"sent": s1}; d = world("v", g1, NEED + ["zfight"], )
+    assert "every set" in decide(["renders/v/v V1.mp4"], d) and "every set" not in decide(["renders/v/a.mp4"], d)
+    assert "every set" not in decide(["renders/v/v V1.mp4"], world("v", {**g1, "look_stills": "sets.jpg, cast.jpg"}, NEED + ["zfight"]))
+    assert "every set" not in str(decide(["renders/class-photo/v V1.mp4"], world("class-photo", g1, NEED)))
 
 
 if __name__ == "__main__":

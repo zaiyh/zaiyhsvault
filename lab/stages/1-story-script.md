@@ -2,7 +2,9 @@
 
 zaiyh gives a rough idea; I WRITE the script and the title by his rules (2026-12-14). Follow
 `skills/script-rewrite/SKILL.md`: the one merged list of his script + title rules and the steps. I keep everything his
-idea names, send title options + script + 10/10 table in ONE message, and his yes is `script_yes` (his words).
+idea names. **Three approvals (2026-12-26): the script does not go to him alone.** I pass my own 10/10 gates, make the shot plan
+(stage 5) from the script timed at 205 wpm, and send title options + script + 10/10 table + shot plan in ONE message. His yes
+is `script_yes` AND `plan_yes` (his words in both). Then I make the voice and move the plan's times onto the real words.
 The notes below are the older version of the same rules; where they differ, the skill wins.
 
 ## The story

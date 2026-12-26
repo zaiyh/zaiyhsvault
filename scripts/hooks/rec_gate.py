@@ -12,7 +12,9 @@ check scripts, see scripts/roblox/checklog.py). The video = the projects/<video>
     projects/<video>/rec_ledger.json (2026-12-24: seven scenes of under 450 frames each were recorded several times
     over, the whole video in pieces, before the storyboard existed).
   - a longer run (the V2 draft) needs v1_yes, storyboard_sent and reviewer_run
-  - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes
+  - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes; videos on the three-approval workflow
+    (checklog.strict, zaiyh 2026-12-26: "Yes, 3 approvals") have no v2_yes: there it needs look_stills (every set and main
+    character was in his look approval) and the reviewer's PASS on the whole draft
 Only zaiyh can waive any of this: he types "waive <key>: why" in chat (scripts/hooks/waivers.py).
 Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys, time
@@ -70,14 +72,17 @@ def decide(cmd, root, log=True):
     ok = lambda k: (isinstance(g.get(k), str) and g[k].strip() != "") or waivers.active(root, k, video)
     short = n is not None and n <= 450
     need = ["plan_yes"] + ([] if short else ["v1_yes", "storyboard_sent", "reviewer_run"])
-    if "--tiles" in cmd and not short:
+    final = "--tiles" in cmd and not short
+    if final and not strict(video):
         need.append("v2_yes")
+    if strict(video) and not short:
+        need.append("look_stills")
     gone = [k for k in need if not ok(k)]
     if gone:
         return (f"Recording blocked for {video}: zaiyh's {', '.join(gone)} missing in projects/{video}/gates.json. "
                 "See lab/MASTER-PROMPT.md section 4 for the stage order." + HOW.format(k=gone[0]))
     # videos started after 2026-12-26: no flicker in the set before any clip, and a long run needs the reviewer's own PASS, not my word
-    more = (["zfight"] + ([] if short else ["review_stills"])) if strict(video) else []
+    more = (["zfight"] + ([] if short else ["review_stills"]) + (["review"] if final else [])) if strict(video) else []
     bad = [b for b in missing(video, ["overlap_check", "tech_check", "shot_mix"] + more, root, shots=shots)
            if not waivers.active(root, b.split(" ")[0], video)]
     if bad:
@@ -127,10 +132,16 @@ def _selfcheck():
     assert decide(c + " --frames 0,20,40", d) is None                                   # stills still run
     waivers.add(d, ["recording"], "v", "waive recording: test"); assert decide(c + " --to 100", d, log=False) is None
     os.remove(waivers.path(d))
-    json.dump({"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x", "reviewer_run": "x"}, open(gp, "w"))
+    G = {"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x", "reviewer_run": "x"}
+    json.dump(G, open(gp, "w")); assert "look_stills" in decide(c, d)                    # he approved every set and face, not one scene
+    json.dump({**G, "look_stills": "x"}, open(gp, "w"))
     assert "review_stills" in decide(c, d)                                              # my word is not the reviewer's
     json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P}, open(cp, "w"))
-    assert decide(c, d) is None and "v2_yes" in decide(c + " --tiles", d)
+    assert decide(c, d) is None                                                         # the draft, for the reviewer
+    r = decide(c + " --tiles", d); assert "review (never run)" in r and "v2_yes" not in r, r  # the final waits for the reviewer, not for zaiyh
+    old = os.path.join(d, "projects", "memory-shop", "studio"); os.makedirs(old)        # a video from before keeps its V2 approval
+    json.dump(G, open(os.path.join(old, "..", "gates.json"), "w"))
+    assert "v2_yes" in decide(c.replace("projects/v/", "projects/memory-shop/") + " --tiles", d)
     assert decide(c + " --tiles --from 0 --to 300", d) is None
     time.sleep(0.02); open(os.path.join(d, "projects", "v", "studio", "S2Shots.lua"), "w").write("--")
     json.dump({"overlap_check": P, "tech_check": P, "shot_mix": {"result": "PASS", "unix": time.time() - 60}}, open(cp, "w"))

@@ -1,6 +1,7 @@
-# Stage 7: checks, storyboard, V2 draft cut
+# Stage 7: checks, storyboard, draft cut
 
-Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then eyes.
+Ends with `storyboard_sent`, `reviewer_run` and the reviewer's PASS on the draft. Numbers first, then eyes. **zaiyh is not asked here**
+(three approvals, 2026-12-26). Videos started before that day still send him the V2 draft and wait for `v2_yes`.
 
 ## 1. Pass-through scan
 `scripts/roblox/overlap_check.py <Shots.lua> --step 3` over the whole timeline.
@@ -12,7 +13,8 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - First, middle and last frame of every shot (`studio_rec.py --frames`), then `look_check.py` on it. Every measure PASS.
 - `shot_mix.luau` + `shot_mix.py`: the REAL on-camera sizes hit the mix, every set opens with a wide, no shot closer
   than its paper size. (Star Gap V2: paper said 18% wides, the camera gave 9%.)
-- Send zaiyh the storyboard + shot list -> fill `storyboard_sent`.
+- Send zaiyh the storyboard + shot list -> fill `storyboard_sent`. Don't wait for an answer; a note from him is fixed before the long
+  recording.
 - Billboard images (BillboardGui faces, signs, the sun) come out turned 90 deg: the recorder rolls the camera for 9:16.
   Set ImageLabel.Rotation to cancel the roll and confirm each one upright on the storyboard (Eyes Down sun, 2026-12-20).
 
@@ -29,21 +31,22 @@ Ends with `storyboard_sent`, `reviewer_run`, then `v2_yes`. Numbers first, then 
 - First video with the reviewer: calibrate it once with real Old Souls frames mixed in. If it fails Old Souls it is too
   harsh; if it can't tell them apart, don't trust it on picture quality.
 
-## 4. V2 draft cut
+## 4. Draft cut
 - Record the whole video with `studio_rec.py` (frame by frame on the DSR viewport, no `--tiles`), with the voice and
   music. NOT studio_vrec (Back Row 2026-12-15: 57 white sync-flash frames, 18.7% frozen; The Well: 10% frozen).
 - Before recording: Studio in front, nothing full-screen over it (Roblox Player, NVIDIA panel), 3 test frames looked at
   (Shield Summon 2026-12-18: 731 blank frames). The recorder stops on a blank frame.
 - `video_check.py <dir> --cuts <starts.txt>`: motion, shot length, pops, running time (its frozen line only counts on
   final frames). Fails are design faults: fix the shot list, not the grade.
-- Read the 1-fps contact sheets myself. Run the send check. Send zaiyh the phone copy.
-- The final recording starts only after his yes -> `v2_yes` holds his words.
+- Read the motion pages of the whole draft myself (`review_sheet.py`), then the reviewer judges that exact file (`review_record.py`).
+  The final recording starts only on its PASS, with every Critical and Major fixed (the recording hook checks it).
+- Older videos: run the send check, send zaiyh the phone copy; the final starts only after his yes -> `v2_yes` holds his words.
 
 ## Checklist
 - [ ] overlap_check: zero LENS, no pass-through in view
 - [ ] Framing sheet look_check PASS; shot_mix PASS on real sizes
 - [ ] Storyboard sent; reviewer run (<= 3 rounds)
-- [ ] V2 video_check PASS; sheets read; send check recorded
+- [ ] Draft video_check PASS; motion pages read; reviewer PASS on the draft
 
 ## Gate plan (to build after Star Gap V3; the hook enforces it, not memory)
 - `scripts/hooks/rec_gate.py`: studio_rec.py (any run over 450 frames) is blocked unless, all NEWER than Shots.lua:

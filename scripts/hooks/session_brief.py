@@ -4,7 +4,7 @@ The live video = the open (not "closed") projects/<video>/gates.json changed mos
 import glob, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roblox"))
-from checklog import missing, live_gates
+from checklog import missing, live_gates, strict
 import waivers
 
 # gate key -> (what it means, MASTER-PROMPT section to read before doing it)
@@ -18,6 +18,18 @@ GATES = [
     ("reviewer_run", "reviewer agent ran on paper and stills", "lab/stages/7-checks-v2.md"),
     ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "lab/stages/7-checks-v2.md"),
     ("v3_yes", "zaiyh approved the V3 final", "lab/stages/8-final-v3.md"),
+]
+
+# three approvals (zaiyh 2026-12-26: "Yes, 3 approvals"): story, look, finished video. Videos in checklog.BEFORE_DIRECTIVE keep GATES.
+GATES3 = [
+    ("script_yes", "APPROVAL 1, STORY: zaiyh said yes to the script, title AND shot plan, sent together (same words in plan_yes)", "lab/stages/1-story-script.md + 5-shot-plan.md"),
+    ("plan_yes", "APPROVAL 1, STORY: his yes to the shot plan (given with the script)", "lab/stages/5-shot-plan.md"),
+    GATES[1], GATES[2],
+    ("look_stills", "file names of the stills of EVERY set and main character that go with the V1 clip", "lab/stages/6-v1-first-scene.md"),
+    ("v1_yes", "APPROVAL 2, LOOK: his yes to the V1 clip + a still of every set and main character", "lab/stages/6-v1-first-scene.md"),
+    ("storyboard_sent", "storyboard sent to zaiyh; keep working, he answers only if something is wrong", "lab/stages/7-checks-v2.md"),
+    ("reviewer_run", "the reviewer PASSED the stills of every shot (then the draft goes to the reviewer, not to zaiyh)", "lab/stages/7-checks-v2.md"),
+    ("v3_yes", "APPROVAL 3, FINISHED VIDEO: zaiyh approved it", "lab/stages/8-final-v3.md"),
 ]
 
 
@@ -49,7 +61,7 @@ def brief(root):
     files = live_gates(root)
     if not files:
         return ("No video open (none has a gates.json, or all are \"closed\"). New video: create projects/<video>/gates.json with the keys "
-                + ", ".join(k for k, _, _ in GATES) + " (empty strings) and \"sent\": {}, then read lab/MASTER-PROMPT.md and lab/stages/0-start.md.")
+                + ", ".join(k for k, _, _ in GATES3 if k != "look_gate") + " (empty strings) and \"sent\": {}, then read lab/MASTER-PROMPT.md and lab/stages/0-start.md.")
     gp = max(files, key=os.path.getmtime)
     video = os.path.basename(os.path.dirname(gp))
     try:
@@ -60,7 +72,7 @@ def brief(root):
              "Roblox Studio is the only engine: lab/MASTER-PROMPT.md + lab/stages/ are the rules.",
              f"LIVE VIDEO: {video} (projects/{video}/gates.json)"]
     nxt = None
-    for k, what, sec in GATES:
+    for k, what, sec in (GATES3 if strict(video) else GATES):
         ok = not missing(video, ["tune_check", "look_check"], root, fresh=False) if k == "look_gate" else done(g, k)
         lines.append(f"  [{'x' if ok else ' '}] {k}: {what}")
         if not ok and nxt is None:
@@ -87,7 +99,7 @@ def brief(root):
                      "~5.5 h for 2 min. Past the budget, the first thing zaiyh hears is the honest ETA and why.")
     w = waivers.listing(root, video)
     lines.append("WAIVERS from zaiyh (only he can give one, by typing \"waive <key>: why\"): " + ("; ".join(w) if w else "none"))
-    lines.append("zaiyh is the approver and must SEE the work (2026-12-24): storyboard and stills go to him before any scene "
+    lines.append("zaiyh is the approver and must SEE the work (2026-12-24): storyboard and stills go to him before any other scene "
                  "is recorded in motion; shot_mix runs on each scene as it is staged; a failing check reaches him when it "
                  "fails. Never work around a hook: a block is final until HE waives it.")
     lines.append("Work alone inside the batch zaiyh's last yes opened (MASTER-PROMPT 3); stop only for a story/look/cast "
@@ -101,11 +113,12 @@ def _selfcheck():
     import tempfile, time
     d = tempfile.mkdtemp()
     assert "No video open" in brief(d)
-    for v, g in (("old", {}), ("new", {"script_yes": "ok", "voice_yes": "ok", "look_gate": "I say so"})):
+    for v, g in (("old", {}), ("new", {"script_yes": "ok", "plan_yes": "ok", "voice_yes": "ok", "look_gate": "I say so"})):
         os.makedirs(os.path.join(d, "projects", v)); json.dump(g, open(os.path.join(d, "projects", v, "gates.json"), "w"))
         time.sleep(0.05)
     out = brief(d)
     os.makedirs(os.path.join(d, "lab")); open(os.path.join(d, "lab", "recurring-mistakes.md"), "w").write("| 3 | Grain | X | look | eyes |\n| 8 | Sound | X | hear | gate |\n")
+    assert "APPROVAL 2, LOOK" in out and "v2_yes" not in out, out
     b = brief(d); assert "Grain" in b and "Sound" not in b, b
     assert "LIVE VIDEO: new" in out and "NEXT GATE: look_gate" in out and "3-sets-look" in out, out
 

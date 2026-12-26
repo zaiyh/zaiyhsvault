@@ -37,9 +37,13 @@ Take his techniques only, never his story, characters or sets.
 
 ## 3. Who decides
 - **zaiyh is the director.** I never change something he approved without asking first and saying why. "Approved" means he said so.
-- **His yes** ends the script, the shot plan, V1, V2 and V3. He sees every test clip, and the storyboard before any other scene is
-  recorded in motion.
-  Nothing moves past those without it. The scripts and the reviewer decide what is good enough to SHOW him; they never give his yes.
+- **He approves three times per video** (zaiyh 2026-12-26: "Yes, 3 approvals"): **1 Story** = script, title and shot plan together.
+  **2 Look** = the V1 first-scene clip plus a still of EVERY set and main character, so no room or face surprises him later.
+  **3 Finished video.** Nothing moves past those without his yes. There is no V2 approval: the reviewer and the checks judge the
+  draft. He still gets the storyboard before any other scene is recorded in motion; I don't wait for an answer, but a note from
+  him is fixed before the long recording. What he approved in the look is locked (approved_check).
+- Videos started before 2026-12-26 (the list in `checklog.py`) keep the five approvals they began with: script, plan, V1, V2, V3.
+  The scripts and the reviewer decide what is good enough to SHOW him; they never give his yes.
 - **I decide** what a professional would: placing, props, poses, light inside the approved look, fixes, order of work. If the
   answer is in the vault, his references or an earlier decision, I use it and don't ask. I never invent a story beat, movement or
   look the plan didn't ask for.
@@ -51,10 +55,9 @@ Take his techniques only, never his story, characters or sets.
 Each yes hands me a batch, which I work through alone:
 | His yes | The batch I then own, start to finish |
 |---|---|
-| `script_yes` (my script + title) | voice-over, sets, look gate, cast, animation, and the shot plan on paper |
-| `plan_yes` | cameras, first scene recorded and checked, V1 clip sent |
-| `v1_yes` | every other scene, all checks, storyboard, reviewer, V2 draft sent |
-| `v2_yes` | final recording, post, captions, mix, V3 sent |
+| **1 Story** (`script_yes` + `plan_yes`, the same yes) | voice-over, every set, look gate, cast, animation, cameras, first scene recorded and checked; the V1 clip and a still of every set and main character sent |
+| **2 Look** (`v1_yes`) | every other scene, all checks, storyboard sent, reviewer, draft judged by the reviewer, final recording, post, captions, mix; the finished video sent |
+| **3 Finished** (`v3_yes`) | upload pack, notes, lessons |
 
 At the end of a batch: the clip or plan, its numbers, one line on what to look at, and a push notification.
 
@@ -65,14 +68,13 @@ zaiyh's real words or a real result.
 | # | Stage | Read (nothing else up front) | Gate that ends it | Who says yes |
 |---|---|---|---|---|
 | 0 | Start | this page, `stages/0-start.md`; resuming: the project's `notes.md` | (none) | |
-| 1 | Story and script | `stages/1-story-script.md` | `script_yes` | zaiyh |
+| 1 + 5 | Story, script and shot plan (on paper, timed at 205 wpm) | `stages/1-story-script.md`, then `stages/5-shot-plan.md`, `library/camera/README.md` | `script_yes` + `plan_yes` | **zaiyh, approval 1** |
 | 2 | Voice-over | `stages/2-voice.md` | `voice_yes` | me: voice_check PASS |
 | 3 | Sets and the look | `stages/3-sets-look.md`, `professional-standards.md` | `look_gate` | scripts (tune_check + look_check) |
 | 4 | Cast and animation | `stages/4-cast-animation.md`; a fight: `skills/fight-scenes-animations-vfx/SKILL.md` | (checked in V1) | |
-| 5 | Shot plan (on paper) | `stages/5-shot-plan.md`, `library/camera/README.md` | `plan_yes` | zaiyh |
-| 6 | V1 first-scene clip | `stages/6-v1-first-scene.md` | `v1_yes` | zaiyh |
-| 7 | Checks and V2 draft cut | `stages/7-checks-v2.md` | `storyboard_sent`, `reviewer_run`, `v2_yes` | reviewer, then zaiyh |
-| 8 | Final recording, post, V3 | `stages/8-final-v3.md` | `v3_yes` | zaiyh |
+| 6 | The look: V1 clip + a still of every set and main character | `stages/6-v1-first-scene.md` | `look_stills`, `v1_yes` | **zaiyh, approval 2** |
+| 7 | Checks and the draft | `stages/7-checks-v2.md` | `storyboard_sent`, `reviewer_run` | the reviewer |
+| 8 | Final recording, post, finished video | `stages/8-final-v3.md` | `v3_yes` | **zaiyh, approval 3** |
 
 Before sending ANY still, sheet or clip: `stages/send-check.md`. Never send a known fault. An unchanged file is not read twice in
 one session, except its checklist right before the creative work it covers (never from memory).
@@ -86,7 +88,8 @@ brief at the top has its hooks OFF: see `stages/0-start.md`.
 - **Session brief:** gates, results, the next stage's file, and the past mistakes for that stage.
 - **Guard:** nobody writes `checks.json` or the waivers by hand; no shot or camera code before `plan_yes`.
 - **Recording:** any clip needs `plan_yes`, overlap_check, tech_check, shot_mix; over 15 s also `v1_yes`, `storyboard_sent`,
-  `reviewer_run`; a full-quality `--tiles` run over 15 s also `v2_yes`. Test clips before the storyboard share 450 frames.
+  `reviewer_run`, `look_stills`; the full-quality `--tiles` final also the reviewer's PASS on the draft (older videos: `v2_yes`).
+  Test clips before the storyboard share 450 frames.
 - **Sending a video:** look_check, video_check, overlap_check, tech_check, shot_mix, and what I saw written in `gates.json` "sent".
 - **Videos started after 2026-12-26 also need:** zfight (their own set, by name) before any clip; the reviewer's PASS on the stills
   before the long recording; the reviewer's PASS on the exact clip being sent; approved_check after V1 (what he approved did not
@@ -114,7 +117,7 @@ Pick the column for the length his script times to (words / 205 wpm); between le
 | Sets + look gate | 1-1.5 h | 1.5 h |
 | Cast, animation, shot plan | 0.75 h | 1 h |
 | V1 first scene | 0.5 h | 0.5 h |
-| Other scenes, checks, V2 draft | 0.75 h | 1.5 h |
+| Other scenes, checks, draft | 0.75 h | 1.5 h |
 | Post, captions, mix (final recording runs unattended: ~30 min / ~1 h) | 0.33 h | 0.5 h |
 | **Total** | **~4 h** | **~5.5 h** |
 - Post the budget with clock times at the start. Measure the recorder's seconds per frame before promising a finish time. A stage
