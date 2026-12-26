@@ -211,3 +211,11 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - **Mum's faces**: the half-shut "sad" set read as scornful. New: Mom_low, Mom_low_talk, Mom_uneasy (kitchen), Mom_weep* (shed, tears), made by `studio/mum_faces.py`.
   A face name that is not registered fails silently and keeps the last face (she cried at breakfast): check the name in FACES.
 - Hug: he is the near one, seen from the aisle; his near arm goes round her side, hers under it; heads turned to the lens.
+
+## Third review: FAIL 50 (2026-12-26), storyboard sent to zaiyh as NOT passed
+- 2 Critical (hug s52-s54; approved_check on frame 73), 18 Major, 9 Minor: `reviews/2026-12-26 0951 st4_gr.md`. (review_record counts 4 and 40 because it also counts the list of round-2 faults.)
+- Same root for most of them: a block arm in front of the thing it holds. Nudging poses three rounds running moved the score 45 -> 50. Change the staging, not the pose:
+  close inserts of hand and prop, over-the-shoulder and side angles, darker shed and kitchen with one warm lamp.
+- s1-s5: the approved frames themselves are kept in `out/memory-shop/v1g5` (170 frames, identical to the approved clip); the cut can use them. A new recording differs on frame 73 (1.8%).
+  Do not copy them into a stills folder and run approved_check on it: that compares the clip with itself and proves nothing.
+- `storyboard_sent` and `reviewer_run` stay empty until he has answered and a review has really passed.
