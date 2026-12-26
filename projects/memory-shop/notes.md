@@ -232,3 +232,6 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   no boat = empty berth with a DAD'S BOAT board and no other boat in the picture (the board is my addition, zaiyh to confirm); hug = Mum kneels BEHIND him,
   both facing the lens, arms round his sides (the side-by-side version was dropped after two tries); s54: he leans back into her, his hands cannot reach her arms;
   writing = the paper slides up, the fist stays; round pencil with a point.
+- Second review of the six tests: FAIL, only the shed passes. Major: kitchen still evenly bright (no pool of light under the lamp); hug reads as heads stacked
+  with arms like wings, yellow piece through her sleeve; eyes hidden by hair (1125, 1390, 1407); boy's arm to a bike outside the frame (s26); wall behind the note evenly lit.
+  Two failed rounds, so the pictures went to zaiyh as NOT passed, for his eye, before anything else is refilmed.
