@@ -132,3 +132,7 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - LOOK RESULT (08:50): classroom tune_check 14/14 and look_check PASS. Hall: look_check PASS bright and dim; tune_check still fails after two rounds (bright 6: black depth 1.4 vs 2.9, contrast .272 vs .268, sparks 43.5 vs 48.6, flat 59.0 vs 58.7, local contrast .160 vs .150, detail 1.22 vs 1.15; dim 3: black depth 1.2, sparks 112, grain .48 vs .55). Asked zaiyh whether to accept it.
 - GMID above 1 DARKENS the grade. `grade_check.py` grades the stills and runs both checks.
 - Sent: classroom, hallway and story props sheets. Nothing recorded; waiting for zaiyh.
+- HALLWAY FIXED after zaiyh's "Why did we miss 6 checks": all three moods now PASS tune_check and look_check. What did it: less ambient,
+  painted plaster walls, fewer board lines, a fairy-light wire over the newest photos, black trim and snaps on the coat with fewer, bigger puffs.
+- The coat changed in every shot, so the classroom was reshot and regraded too. The 18 graded stills are saved in `look/`.
+- `look_gate.py` now pins EditQualityLevel 21 like the recorder. Without it the stills can have other shadows than the film.

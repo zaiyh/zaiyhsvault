@@ -42,5 +42,5 @@ for _, g in workspace:GetDescendants() do if g.Name == "Glare" and g:IsA("Surfac
 -- the strong fill on the character (stage 3): in front of the main person, on the lens side
 local who = A:FindFirstChild("Boy") or A:FindFirstChild("Junie"); if not who then return SHOT .. " staged, no people" end
 local h = who.Head.Position; local f = Instance.new("Part"); f.Name = "Fill"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.Transparency = 1; f.Size = Vector3.one * 0.2; f.Position = h + (p - h).Unit * 4 + Vector3.new(0, 1.2, 0); f.Parent = A
-local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 232, 206); l.Range = 9; l.Brightness = hall and 1 or 0.6; l.Shadows = false; l.Parent = f
+local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 232, 206); l.Range = 9; l.Brightness = hall and 0.8 or 0.6; l.Shadows = false; l.Parent = f
 return SHOT .. " staged, " .. #A:GetChildren() - 1 .. " people"
