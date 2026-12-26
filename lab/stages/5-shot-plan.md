@@ -90,3 +90,8 @@ within 5% of Old Souls (ours/his 0.95-1.05), his number taken over all his shots
 - CUT RATE (lessons 2026-12-24, One More Second final vs Old Souls): at least 0.9 shots per second of voice before the plan goes to zaiyh (`scripts/plan_count.py`).
 - CAMERA STRENGTH (lessons 2026-12-24, One More Second final vs Old Souls): median push or pull at least 12 % per shot; every action beat (hit, catch, rewind, reveal) gets a fast move of 25 % or more with roll. Measured after recording with `scripts/roblox/cam_study.py <video> <out.json>` against `out/ref/os_cam.json`.
 - EVERY SHOT IS BUILT FROM ITS PLAN ROW (lessons 2026-12-24, One More Second final vs Old Souls): size, lens, move, reference clip. Placing a camera by hand on a test still is a change to the approved plan and goes to zaiyh. An insert on paper stays an insert; no back of a head over 0.85 of frame height.
+- MORE MOVEMENT (zaiyh 2026-12-26, Memory Shop V1: "let's try to up our movement going forward"): in every shot (1) the main
+  person moves the whole body (steps, turns, crouches, leans), not only an arm or the head; (2) a second person or a big thing
+  moves too; (3) something in the world moves (washing, boats, gulls, signs, steam, swinging lamp, tags). The move is already
+  under way on the first frame. Held close-ups move in the face, hair and light. Do not get it from bigger zooms: V1's camera
+  was already about 2.2x Old Souls' speed. Target: video_check motion at least 100% of Old Souls per scene. Paper sizes still bind.

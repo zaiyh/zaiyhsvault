@@ -5,6 +5,13 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-26 Memory Shop V1 approved, with a note: zaiyh: "I do want more movement. We can keep the way it is, but let's try to up our movement going forward."
+- What I did: V1's people mostly stood and moved an arm or the head. Motion measured 86% of Old Souls, while the camera pushes
+  already ran about 2.2x his median speed.
+- What zaiyh wanted: more movement in every scene after V1. V1 itself stays as it is.
+- Rule: the added movement comes from people and the world, not from bigger zooms. See stages/5-shot-plan.md "MORE MOVEMENT".
+- Check: video_check motion on each recorded scene, at least 100% of Old Souls (V1: 86%), and cam_study beside it.
+
 ## 2026-12-26 Memory Shop V1: zaiyh: "There's a super grainy effect in V1. Please fix it."
 - What I did: built the shop with wood, plank, cloth and plaster texture on nearly every part (over 350 parts), let dust
   specks drift through the room, and put glass marbles inside glass jars (ragged edges). The grade's contrast made it all

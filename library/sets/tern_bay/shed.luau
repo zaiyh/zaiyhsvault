@@ -1,0 +1,63 @@
+-- DAD'S SHED (Memory Shop set 7, 2026-12-26): 40 x 18, door on the WEST end so the aisle runs away from the lens. Run: run_bay.py shed
+-- Plan x 104..144, z 278..296. EXACTLY FORTY bikes: 15 in the south row, 15 in the north row, 10 hung above (2 lines of 5).
+-- Bikes are Models Bike_01..Bike_40 (attribute Base; part names keep the kit's part__material so wheels can turn), each with
+-- a Sway_Tag. RowLight_1..4 light the shed row by row; Sway_Bulb is the bulb he pulls on. Today's bike (41) belongs to the shots.
+local Lay = root:FindFirstChild("Layout"); local o = Lay and Lay:FindFirstChild("DadsShed"); if o then o:Destroy() end
+local S = reset("Shed"); local SP = M.SmoothPlastic; local kit = game:GetService("ServerStorage").MS_Kit
+local g0 = gy(120, 270); local FY = 0.4
+local function Q(x, y, z, yaw) return CF(W(x, z, g0 + y)) * A(0, rad(yaw or 0), 0) end
+local function wd(p) p.Material = M.Wood; p.MaterialVariant = "Wood Floor MV"; p.Color = C(math.min(255, p.Color.R * 357), math.min(255, p.Color.G * 352), math.min(255, p.Color.B * 342)); return p end
+local function sway(name, parent, hinge) local m = G("Sway_" .. name, parent); m:SetAttribute("Hinge", hinge); return m end
+local function hang(m) m.WorldPivot = m:GetAttribute("Hinge") end
+local blue, blueD, inC, inD, oak, oakD = C(140, 190, 222), C(118, 166, 198), C(168, 132, 96), C(132, 100, 70), C(168, 122, 82), C(104, 72, 48)
+local sh = G("Shell", S); local H = 11
+P(sh, "Footing", V(40.6, 0.7, 18.6), Q(124, 0.05, 287), stone); for i = 0, 17 do wd(P(sh, "FloorBoard", V(39, 0.14, 0.97), Q(124, FY - 0.02, 278.5 + i), i % 3 == 0 and C(134, 104, 76) or i % 3 == 1 and C(146, 114, 84) or C(126, 98, 72))) end
+-- outside skin and inside skin; the west end has the door hole (z 279.3..282.7)
+for _, z in { 278, 296 } do local s = z == 278 and 1 or -1; P(sh, "WallLong", V(40, H, 0.4), Q(124, H / 2, z), blue); P(sh, "InLong", V(39.4, H, 0.1), Q(124, H / 2, z + s * 0.26), inC); for x = 105, 143.5, 1.1 do P(sh, "Joint", V(0.06, H, 0.05), Q(x, H / 2, z + s * 0.33), inD); P(sh, "JointOut", V(0.07, H, 0.06), Q(x, H / 2, z - s * 0.22), blueD) end; for x = 108, 142, 6.8 do wd(P(sh, "Stud", V(0.5, H, 0.4), Q(x, H / 2, z + s * 0.5), oakD)) end; wd(P(sh, "Rail", V(39.4, 0.45, 0.35), Q(124, 6.9, z + s * 0.5), oakD)) end
+P(sh, "WallE", V(0.4, H, 18), Q(144, H / 2, 287), blue); P(sh, "InE", V(0.1, H, 17.4), Q(143.74, H / 2, 287), inC); for z = 279, 295.5, 1.1 do P(sh, "Joint", V(0.05, H, 0.06), Q(143.67, H / 2, z), inD) end
+wall(sh, "WallW", Q(104, 0, 287) * A(0, rad(90), 0), 18, H, 0.4, { { 4.3, 7.7, 0, 7.2 } }, blue)     -- local +x = plan south
+wall(sh, "InW", Q(104.26, 0, 287) * A(0, rad(90), 0), 17.4, H, 0.1, { { 4.3, 7.7, 0, 7.2 } }, inC)
+for z = 278.8, 295.5, 1.1 do local d = z > 279.2 and z < 282.8; P(sh, "Joint", V(0.05, d and H - 7.4 or H, 0.06), Q(104.33, d and 7.4 + (H - 7.4) / 2 or H / 2, z), inD); P(sh, "JointOut", V(0.06, d and H - 7.6 or H, 0.07), Q(103.78, d and 7.6 + (H - 7.6) / 2 or H / 2, z), blueD) end
+for _, z in { 279.1, 282.9 } do P(sh, "DoorPost", V(0.8, 7.4, 0.4), Q(104, 3.7, z), white) end; P(sh, "DoorHead", V(0.8, 0.45, 4.2), Q(104, 7.4, 281), white); P(sh, "Sill", V(1.4, 0.4, 3.4), Q(103.8, 0.2, 281), stone)
+for _, x in { 104, 144 } do for _, z in { 278, 296 } do P(sh, "Corner", V(0.6, H, 0.6), Q(x, H / 2, z), white) end end
+do local rise = 6; local c = Q(124, 0, 287); Wd(sh, "RoofF", V(41.4, rise, 9.8), c * CF(0, H + rise / 2, -4.9), slate); Wd(sh, "RoofB", V(41.4, rise, 9.8), c * CF(0, H + rise / 2, 4.9) * A(0, math.pi, 0), slate); local th = math.atan2(rise, 9.8); for _, s in { 0, 180 } do for k = 1, 6 do local f = k / 7; P(sh, "Course", V(41.5, 0.08, 0.18), c * A(0, rad(s), 0) * CF(0, H + rise * f + 0.03, -9.8 * (1 - f)) * A(-th, 0, 0), C(70, 76, 88)) end; P(sh, "Fascia", V(41.4, 0.5, 0.2), c * A(0, rad(s), 0) * CF(0, H, -9.7), white) end end
+P(sh, "Ceiling", V(39.4, 0.2, 17.4), Q(124, H - 0.1, 287), C(140, 108, 78)); for x = 107, 142, 5 do wd(P(sh, "Tie", V(0.5, 0.6, 17.4), Q(x, H - 0.5, 287), oakD)) end; for _, z in { 283.2, 290.8 } do wd(P(sh, "HangRail", V(37, 0.35, 0.35), Q(125, H - 0.95, z), oakD)) end
+-- the white door, hinged on its south edge, opening outward; latch on the north edge
+local dr = G("Door", S); do local c = Q(103.95, FY, 281); for i = -2, 2 do P(dr, "Board", V(0.2, 6.7, 0.64), c * CF(0, 3.4, i * 0.66), i % 2 == 0 and C(246, 244, 236) or C(236, 233, 222)) end; for _, x in { -0.16, 0.16 } do for _, y in { 0.9, 5.9 } do P(dr, "Ledge", V(0.12, 0.5, 3.2), c * CF(x, y, 0), C(226, 222, 210)) end end; P(dr, "Latch", V(0.16, 0.3, 0.9), c * CF(0.24, 3.3, 1.1), iron, M.Metal); P(dr, "LatchIn", V(0.16, 0.3, 0.9), c * CF(-0.24, 3.3, 1.1), iron, M.Metal); ball(dr, "LatchKnob", 0.3, c * CF(0.36, 3.3, 0.85), brass, M.Metal); for _, y in { 1.1, 5.7 } do P(dr, "Strap", V(0.08, 0.26, 1.5), c * CF(0.25, y, -0.8), iron, M.Metal) end; dr:SetAttribute("Hinge", c * CF(0, 0, -1.65)); dr.WorldPivot = c * CF(0, 0, -1.65) end
+-- forty bikes and forty tags
+local TXT = { "DAD'S BOAT", "SANK IN", "MARCH.", "DON'T SELL", "TODAY." }
+local function tag(parent, hook, yaw, age, k)
+  local t = sway("Tag", parent, hook); local m = kit.Tag:Clone(); local ks = k or 1; if ks ~= 1 then m:ScaleTo(ks) end
+  local face = hook * A(0, rad(yaw), 0); m:PivotTo(face * CF(0, -1.09 * ks, 0)); m.Parent = t
+  local pc = C(246 - 44 * age, 238 - 54 * age, 214 - 78 * age); for _, d in m:GetDescendants() do if d:IsA("BasePart") then if d.Name == "paper" then d.Color = pc end; if d.Material == M.Fabric then d.Material = SP end end end
+  local q = P(t, "Writing", V(0.5 * ks, 0.68 * ks, 0.05 * ks), face * CF(0, -0.73 * ks, 0), pc); q.CastShadow = false
+  for _, f in { Enum.NormalId.Front, Enum.NormalId.Back } do local g = gui(q, f, 220 / ks); for i, s in TXT do label(g, s, 0.5, 0.1 + (i - 1) * 0.2, 0.94, 0.21, C(52 + 30 * age, 50 + 30 * age, 58 + 24 * age), Enum.Font.PatrickHand) end end
+  hang(t); return t
+end
+local B = G("Bikes", S); local n = 0
+local function bike(cf, age, steer, hung)
+  n += 1; local m = G(("Bike_%02d"):format(n), B); m:SetAttribute("Base", cf); m:SetAttribute("Age", age); m.WorldPivot = cf
+  local at_, ax = kit.Bike:GetAttribute("steer_at"), kit.Bike:GetAttribute("steer_axis").Unit; local st = CF(at_) * CFrame.fromAxisAngle(ax, rad(steer)) * CF(-at_)
+  for _, d in kit.Bike:GetChildren() do local c = d:Clone(); local pre = d.Name:match("^(%w-)__"); c.CFrame = cf * ((pre == "steer" or pre == "wheelF") and st or CF()) * d.CFrame; c.CastShadow = true; if age > 0.35 then c.Color = d.Color:Lerp(C(150, 140, 128), (age - 0.35) * 0.6) end; c.Parent = m end
+  local grip = (cf * st * CF(0.80, 3.0, 0.30)).Position; local facing = select(2, cf:ToOrientation()); tag(m, CF(grip), math.deg(facing) + 180 + ((n * 7) % 5 - 2) * 9, age); if n % 5 == 0 then task.wait() end; return m
+end
+for i = 0, 14 do bike(Q(111.6 + i * 2.05, FY, 281.1 + (i % 2) * 0.18), i / 14, 8 - (i * 5 % 4) * 4) end                 -- south row, noses north to the aisle
+for i = 0, 14 do bike(Q(113.4 + i * 2.05, FY, 292.9 - (i % 2) * 0.18, 180), i / 14, -8 + (i * 5 % 4) * 4) end           -- north row, noses south
+for k, z in { 283.2, 290.8 } do for i = 0, 4 do local x = 114 + i * 5.9; bike(Q(x, 6.55, z, 90), i / 4, 0, true); for _, dx in { -1.3, 1.3 } do wd(P(B, "HangHook", V(0.12, 1.6, 0.12), Q(x + dx, 9.2, z), oakD)) end end end
+-- lights: the bulb on its flex, and four soft fills that come on row by row
+do local c = Q(110.5, H - 0.3, 287); local m = sway("Bulb", S, c); P(m, "Flex", V(0.08, 2.0, 0.08), c * CF(0, -1.0, 0), iron); cyl(m, "Holder", 0.34, 0.4, c * CF(0, -2.1, 0), brass, M.Metal); for i = 0, 2 do cyl(m, "Shade", 0.8 + i * 0.5, 0.16, c * CF(0, -2.0 - i * 0.14, 0), C(92, 132, 122)) end; local g = ball(m, "BulbGlass", 0.6, c * CF(0, -2.62, 0), C(255, 226, 168), M.Neon); g.CastShadow = false; local l = light(g, C(255, 210, 146), 1.6, 26, true); l.Name = "Lamp"; P(m, "Pull", V(0.05, 2.2, 0.05), c * CF(0.4, -3.2, 0), C(230, 224, 206)); ball(m, "PullKnob", 0.18, c * CF(0.4, -4.3, 0), white); hang(m) end
+for i, x in { 111, 120, 129, 138 } do local p = P(S, "RowLight_" .. i, V(0.2, 0.2, 0.2), Q(x, 8.2, 287), C(255, 214, 150)); p.Transparency = 1; p.CanQuery = false; p.CastShadow = false; local l = light(p, C(255, 212, 150), 1.1, 17); l.Name = "Lamp" end
+-- Dad's bench in the north-west corner: vice, tools on their pegs, tin of pencils, spare tags, lamp, stool, net hooks, oilskin
+local bn = G("Bench", S); local c = Q(107.8, FY, 294.5)
+wd(P(bn, "Top", V(5.6, 0.35, 2.3), c * CF(0, 2.9, 0), oak)); for _, x in { -2.5, 2.5 } do for _, z in { -0.9, 0.9 } do wd(P(bn, "Leg", V(0.4, 2.8, 0.4), c * CF(x, 1.4, z), oakD)) end end; wd(P(bn, "LowShelf", V(5.2, 0.2, 1.9), c * CF(0, 0.9, 0), oakD)); for i, x in { -1.8, 0, 1.6 } do P(bn, "Box", V(1.3, 0.9, 1.3), c * CF(x, 1.45, 0), ({ C(120, 150, 160), C(196, 160, 108), C(150, 170, 140) })[i]) end
+P(bn, "PegBoard", V(5.4, 3.2, 0.12), c * CF(0, 5.3, 0.85), C(206, 184, 146)); for i = 0, 5 do local k = c * CF(-2.2 + i * 0.88, 5.5, 0.72); wd(P(bn, "ToolHandle", V(0.24, 1.0, 0.16), k * CF(0, -0.45, 0), oakD)); P(bn, "ToolHead", V(({ 0.8, 0.2, 0.5, 0.3, 0.7, 0.24 })[i + 1], ({ 0.35, 1.0, 0.3, 0.8, 0.25, 1.1 })[i + 1], 0.14), k * CF(0, 0.35, 0), C(150, 158, 166), M.Metal) end
+P(bn, "ViceBase", V(0.8, 0.5, 0.8), c * CF(-2.2, 3.3, -0.6), C(70, 96, 110)); P(bn, "ViceJaw", V(0.9, 0.5, 0.25), c * CF(-2.2, 3.7, -0.9), C(70, 96, 110)); cyl(bn, "PencilTin", 0.5, 0.7, c * CF(1.9, 3.43, -0.3), C(120, 168, 190)); for i = 0, 4 do P(bn, "Pencil", V(0.07, 0.8, 0.07), c * CF(1.8 + i * 0.06, 3.85, -0.35 + (i % 2) * 0.1) * A(rad(i * 5 - 10), 0, rad(i * 6 - 12)), ({ C(240, 200, 90), C(110, 150, 180), C(150, 180, 120) })[i % 3 + 1]) end; for i = 0, 3 do P(bn, "SpareTag", V(0.56, 0.03, 0.95), c * CF(0.9, 3.1 + i * 0.03, 0.2) * A(0, rad(i * 9), 0), C(246, 238, 214)) end
+do local k = c * CF(-1.0, 3.08, 0.4); cyl(bn, "LampFoot", 0.9, 0.16, k, C(92, 132, 122)); P(bn, "LampStem", V(0.12, 1.7, 0.12), k * CF(0, 0.85, 0) * A(rad(8), 0, 0), brass, M.Metal); for i = 0, 2 do cyl(bn, "LampShade", 0.6 + i * 0.34, 0.2, k * CF(0, 1.9 - i * 0.16, -0.5) * A(rad(20), 0, 0), C(92, 132, 122)) end; local g = ball(bn, "LampBulb", 0.36, k * CF(0, 1.5, -0.55), C(255, 230, 180), M.Neon); g.CastShadow = false; local l = light(g, C(255, 212, 150), 1.4, 13); l.Name = "Lamp"; l.Enabled = false end
+do local k = c * CF(0.2, 0, -2.1); cyl(bn, "StoolSeat", 1.5, 0.22, k * CF(0, 1.75, 0), oak); for a = 45, 315, 90 do wd(P(bn, "StoolLeg", V(0.18, 1.75, 0.18), k * A(0, rad(a), 0) * CF(0, 0.85, 0.5) * A(rad(-8), 0, 0), oakD)) end end
+do local hk = Q(111.55, 7.4, 295.4); wd(P(bn, "HookBoard", V(1.4, 0.5, 0.16), hk, oakD)); P(bn, "Hook", V(0.14, 0.14, 0.5), hk * CF(0, 0, -0.25), brass, M.Metal); local m = sway("Oilskin", bn, hk * CF(0, 0, -0.35)); local y = C(246, 200, 62); local yd = C(222, 176, 48)
+  P(m, "Body", V(1.9, 3.3, 0.55), hk * CF(0, -2.1, -0.4), y); P(m, "Shoulders", V(2.2, 0.55, 0.6), hk * CF(0, -0.6, -0.4), y); P(m, "Hem", V(2.05, 0.3, 0.62), hk * CF(0, -3.75, -0.4), yd); for _, s in { -1, 1 } do P(m, "Sleeve", V(0.62, 2.7, 0.55), hk * CF(s * 1.28, -1.8, -0.4) * A(0, 0, rad(s * 6)), y); P(m, "Cuff", V(0.7, 0.3, 0.62), hk * CF(s * 1.43, -3.15, -0.4) * A(0, 0, rad(s * 6)), yd) end; P(m, "Placket", V(0.3, 3.3, 0.06), hk * CF(0, -2.1, -0.7), yd); for i = 0, 3 do cyl(m, "Button", 0.22, 0.06, hk * CF(0, -1.0 - i * 0.75, -0.75) * A(rad(90), 0, 0), C(60, 70, 80)) end; P(m, "Collar", V(1.1, 0.45, 0.66), hk * CF(0, -0.25, -0.42), yd); for _, s in { -1, 1 } do P(m, "Pocket", V(0.6, 0.6, 0.06), hk * CF(s * 0.6, -2.9, -0.7), yd) end; hang(m) end
+for i = 0, 3 do local k = Q(104.6, 6.6, 285.5 + i * 1.5); P(bn, "NetHook", V(0.5, 0.14, 0.14), k * CF(-0.2, 0, 0), brass, M.Metal); if i % 2 == 0 then for q = 0, 5 do cyl(bn, "RopeHank", 1.0 - q * 0.05, 0.12, k * CF(-0.35, -0.8 - q * 0.1, 0) * A(rad(90 + q * 4), 0, 0), C(206, 182, 134)) end else ball(bn, "HangFloat", 0.9, k * CF(-0.4, -0.8, 0), C(236, 176, 84)) end end
+-- cobwebs on the oldest bikes at the far wall
+for _, q in { { 140.4, 3.6, 284 }, { 142.2, 3.4, 290.4 } } do for a = 0, 150, 30 do P(S, "Web", V(0.02, 1.4, 0.02), Q(q[1], q[2], q[3]) * A(rad(a), 0, 0), C(226, 224, 220)).Transparency = 0.45 end; for r = 1, 3 do for a = 0, 330, 30 do P(S, "Web", V(0.02, 0.02, 0.116 * r), Q(q[1], q[2], q[3]) * A(rad(a), 0, 0) * CF(0, 0.21 * r, 0), C(226, 224, 220)).Transparency = 0.5 end end end
+local cnt = 0; for _, m in B:GetChildren() do if m:IsA("Model") and m.Name:find("^Bike_") then cnt += 1 end end
+return ("Dad's shed: %d bikes (must be 40), ground %.2f, %d instances"):format(cnt, g0, #S:GetDescendants())
