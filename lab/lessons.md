@@ -5,6 +5,16 @@
 stage files (captions, wpm, script length, shot length, snap zooms, motion blur, hair offsets, Blender as main engine),
 those win. New rejections: add here AND to the stage file they belong to.
 
+## 2026-12-26 Memory Shop storyboard: zaiyh: "super like bright lights and not warm enough", "What can we do to get these shots done correctly the first time?"
+- What I did: sent a 63-shot storyboard that had failed review three times (45, then 50). Shed and kitchen near-white at night; "No boat" with
+  no sign of a boat missing; arms in front of the thing being held in about 25 shots.
+- What zaiyh wanted: warm, cosy lamp light; a boat space that explains itself; shots staged right the first time.
+- Why it happened: I staged all 63 shots before one of each hard kind had passed, then adjusted poses for three rounds when the staging was wrong.
+  Room light was judged by "brightness" only, never by "does the lamp light this room".
+- Rule: before staging a video, one test shot of each hard kind (contact, holding, reading, each set's light) passes the reviewer first. A shot
+  that fails once for blocked hands or faces is restaged from a new angle, never nudged.
+- Check: tbd with the new shots (added to stages 4 and 5 once it has worked here).
+
 ## 2026-12-26 Raffle, first sound mix: zaiyh: "For the music just the keep the song in the beginning only don't put two tracks"
 - What I did: reused Streetlight's two songs (upbeat, then sad from "That night,") in a 35 s video.
 - What zaiyh wanted: one song, the opening one, from the first frame to the last.

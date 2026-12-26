@@ -219,3 +219,12 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - s1-s5: the approved frames themselves are kept in `out/memory-shop/v1g5` (170 frames, identical to the approved clip); the cut can use them. A new recording differs on frame 73 (1.8%).
   Do not copy them into a stills folder and run approved_check on it: that compares the clip with itself and proves nothing.
 - `storyboard_sent` and `reviewer_run` stay empty until he has answered and a review has really passed.
+
+## 2026-12-26 late morning: refilm, tests first
+- zaiyh: "if you need to refilm 25 shots differently, then do that instead of adjusting poses"; "you should know when to be ready to shot instead of trying to make stuff work"; for the test pictures: "use our source material, the old souls"; "start to take snapshots now".
+- Six test setups come first: kitchen light, shed light, note, hug, writing, empty boat space. The other weak shots wait for these.
+- What worked: (note) tall frame stacked, face above, paper below, hands behind its edges; (hug) seated side by side on the floor, seen from the
+  front; (writing) lens straight down on the note, hand from the side; (no boat) from above: boat, bare berth with its rope, boat.
+- What failed on the first look and was dropped, not nudged: note beside the face, standing hug side-on and from behind her, over-the-shoulder writing.
+- Light: MSMoods kitchen/shed Ambient, Tint and Brightness lower and warmer; bulb and row lights amber; kitchen walls, ceiling, dado and shed boards darker.
+- look.py previews show a taller picture than the recording: judge framing on a recorded still.
