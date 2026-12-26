@@ -112,3 +112,18 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - Clash found in the approved plan: s12's "stage roof" foreground would hide Mrs. Pike. zaiyh 2026-12-26: "Take it out / I update shot 12: bunting and Mum's shoulder in front, stage moved clear". Done in the row, sets.md and the head; nothing else in the plan changed.
 - Hand with fingers built: `library/props/raffle_hand/` (`poses.png`; parts near, far, thumb, thumbtip; pose angles in the json). Not yet seen in Studio, and zaiyh has not said yes to it.
 - Next when Studio is free: Raffle's own place, plain blocks at these numbers, two daylight stills beside deep_hexed 00008.
+
+## Everything that needs no Studio, done (2026-12-26)
+zaiyh: "Studio will probably take 10 hours to be free. So do every single thing you can do."
+- **Framing test:** [framing-sheet.jpg](framing-sheet.jpg), all 33 shots at start, middle and end in plain blocks (`studio/blockout.py`). It shows places, sizes and moves, never the look.
+- **Props:** 13 in `library/props/raffle_*` ([props-sheet.jpg](props-sheet.jpg)) and the hand with fingers.
+- **Town:** 1,829 parts from `studio/town.py`, exported as `town_street.luau`, `town_hill.luau`, `town_kitchen.luau` (terrain and river in the first).
+- **Shots:** `studio/shots.py` (data), `player.lua` (poses, props, camera), `driver.lua` (rigs, faces, flood, rain, wind, smoke), joined by `build_all.py` into `RaffleShots.lua`. Change the sources, never the built file.
+- **Cast:** 37 faces (`studio/faces.py`), 15 outfits (`studio/clothes.py`), `cast.luau`; light `RFMoods.lua`.
+- **Tests that ran:** `studio/test_player.py` PASS (7,070 places match the plan, all 1,829 set parts right); `studio/test_driver.py` PASS (3 frames of all 33 shots on a pretend Roblox, no missing face, prop or set group). They catch wrong places and wrong names. They say nothing about looks, speed or how real rigs, hair, capes and faces sit: all of that is still unseen.
+- **Sound:** `make_sounds.py` (53 cues) and `studio/mix.sh` -> `public/audio/raffle.wav`; phone_mix PASS (music 11.3 and 8.4 dB under the voice). Scream, crying children, slow clapping and the spoon were made with ElevenLabs and picked by measurement; nobody has listened yet.
+
+**When Studio is free, in this order:** Raffle's own place with ED_Cast copied in; `push_glb.py` for each prop into `RF_Props`; `faces.py --upload`, `clothes.py --upload`; `build_all.py`; run the three town scripts and `cast_built.luau`; `push_module.py RaffleShots.lua`; tech_check; plain stills beside deep_hexed 00008 before dressing.
+
+**Differences from the approved plan that the test showed (NOT approved yet, zaiyh asked 2026-12-26):**
+s4 the neighbour is partly at the edge; s6 camera just right of the gate instead of 60 degrees to the left, or the road cannot be seen behind the bars; s13 lens at 4.5 studs so Mum's face clears the boy; s16 the house front fills the picture, the river waits for s17-s18; s19 lens at 4 studs to see over the table; s21 pulls back 22% instead of 25% (wall behind); s25 a little wider; s28 the sign is at the right edge, not the left; s33 no yellow speck far off (the hill is behind the camera).
