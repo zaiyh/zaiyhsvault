@@ -95,7 +95,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("shots"); ap.add_argument("--step", type=int, default=6)
     ap.add_argument("--from", dest="f0", type=int, default=0); ap.add_argument("--to", dest="f1", type=int, default=0)
     a = ap.parse_args()
-    s = Studio(SID); push(s, a.shots)
+    s = Studio(SID)
+    s.luau('local P = workspace:FindFirstChild("ShotProps"); if P then for _, c in P:GetChildren() do c:SetAttribute("OC_was", true) end end return 0')
+    push(s, a.shots)
     total = a.f1 or int(s.luau("local S = require(game.ServerStorage.Shots:Clone()); return S.total or S.frames or (S.count and S.count()) or 0") or 0) or 6840
     rows = []
     for f in range(a.f0, total, 150):
@@ -104,7 +106,10 @@ def main():
         bad = [r for r in new if len(r) < 5]
         if bad: sys.exit(f"overlap_check: Studio returned a non-row for frames {f}-{f + 149}: {len(bad)} bad of {len(new)}: {txt[:400]!r}")
         rows += new
-    s.close()
+    # leave the place as it was: the last scene's props stayed in the set and were recorded into approved shots (2026-12-26)
+    left = s.luau("""local S = require(game.ServerStorage.Shots:Clone()); if S.finish then pcall(S.finish) end
+local P = S.PROPS or workspace:FindFirstChild("ShotProps"); local n = 0; if P then for _, c in P:GetChildren() do if c:GetAttribute("OC_was") then c:SetAttribute("OC_was", nil) else c:Destroy(); n += 1 end end end; return n""")
+    print(f"cleaned up {left} leftover props"); s.close()
     # one line per (shot, actor, what it is inside), worst first: in view and near
     agg = {}
     lens = [r for r in rows if r[2] == "LENS"]; rows = [r for r in rows if r[2] != "LENS"]

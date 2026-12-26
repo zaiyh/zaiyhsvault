@@ -52,6 +52,26 @@ def record(check, passed, summary="", target="", root=ROOT):
     return v
 
 
+# Videos already under way (or finished) when the 2026-12-26 workflow came in keep the gates they started with; every other
+# video is on the new ones. Never add a new video here.
+BEFORE_DIRECTIVE = {"back-row", "blue-door", "class-photo", "eyes-down", "memory-shop", "name-bell", "one-more-second", "raffle",
+                    "shield-summon", "sky-drill", "star-gap", "streetlight", "well"}
+
+
+def strict(video):
+    return bool(video) and video not in BEFORE_DIRECTIVE
+
+
+def reviewed(video, sent, root=ROOT):
+    """was THIS file the one the reviewer passed? (a phone copy of it counts, by its name)"""
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"\bphone\b", "", os.path.splitext(os.path.basename(s))[0].lower()))
+    try:
+        e = json.load(open(os.path.join(root, "projects", video, "checks.json"), encoding="utf-8-sig")).get("review") or {}
+    except (OSError, ValueError):
+        return False
+    return e.get("result") == "PASS" and norm(str(e.get("target", "")).split("|")[-1]) == norm(sent)
+
+
 def shots_files(video, root=ROOT):
     """every shot file of the video: projects/<video>/studio/*shots*.lua (Shots.lua, V1Shots.lua, S2Shots.lua, ...)"""
     return [f for f in glob.glob(os.path.join(root, "projects", video, "studio", "*.lua")) if "shots" in os.path.basename(f).lower()]

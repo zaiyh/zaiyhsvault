@@ -1,0 +1,90 @@
+{
+ "meshes": {
+  "body__gasblue": [
+   "SmoothPlastic",
+   [
+    54,
+    92,
+    150
+   ],
+   "body"
+  ],
+  "body__tin": [
+   "Metal",
+   [
+    176,
+    182,
+    188
+   ],
+   "body"
+  ],
+  "body__flame": [
+   "Neon",
+   [
+    110,
+    170,
+    255
+   ],
+   "body"
+  ],
+  "body__rubberblack": [
+   "SmoothPlastic",
+   [
+    34,
+    34,
+    38
+   ],
+   "body"
+  ],
+  "body__enamel": [
+   "SmoothPlastic",
+   [
+    78,
+    118,
+    142
+   ],
+   "body"
+  ],
+  "body__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "body"
+  ],
+  "lid__enamel": [
+   "SmoothPlastic",
+   [
+    78,
+    118,
+    142
+   ],
+   "lid"
+  ],
+  "lid__rubberblack": [
+   "SmoothPlastic",
+   [
+    34,
+    34,
+    38
+   ],
+   "lid"
+  ]
+ },
+ "pivots": {
+  "lid": {
+   "at": [
+    0,
+    0,
+    2.05
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

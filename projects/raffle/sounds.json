@@ -1,0 +1,319 @@
+[
+ {
+  "type": "town_crowd",
+  "t": 0,
+  "gain": -6,
+  "dur": 5.859
+ },
+ {
+  "type": "rain_light",
+  "t": 0,
+  "gain": -10,
+  "dur": 5.859
+ },
+ {
+  "type": "wheel_spin",
+  "t": 0,
+  "gain": -8,
+  "len": 1.1,
+  "fade": 0.3
+ },
+ {
+  "type": "click",
+  "t": 0.6,
+  "gain": -8
+ },
+ {
+  "type": "heartbeat",
+  "t": 1.214,
+  "gain": -6
+ },
+ {
+  "type": "heartbeat",
+  "t": 2.164,
+  "gain": -6
+ },
+ {
+  "type": "crunch",
+  "t": 3.493,
+  "gain": -16
+ },
+ {
+  "type": "wind_soft",
+  "t": 5.859,
+  "gain": 2,
+  "dur": 3.924
+ },
+ {
+  "type": "step_2",
+  "t": 5.939,
+  "gain": -8
+ },
+ {
+  "type": "step_2",
+  "t": 6.299,
+  "gain": -8
+ },
+ {
+  "type": "step_2",
+  "t": 6.659,
+  "gain": -8
+ },
+ {
+  "type": "step_2",
+  "t": 7.019,
+  "gain": -8
+ },
+ {
+  "type": "door_creak",
+  "t": 7.059,
+  "gain": -14,
+  "len": 0.7,
+  "fade": 0.2
+ },
+ {
+  "type": "step_2",
+  "t": 7.379,
+  "gain": -8
+ },
+ {
+  "type": "metal_clatter",
+  "t": 8.708,
+  "gain": -7,
+  "len": 0.8,
+  "fade": 0.3
+ },
+ {
+  "type": "key_lock",
+  "t": 8.761,
+  "gain": -4
+ },
+ {
+  "type": "town_crowd",
+  "t": 9.783,
+  "gain": -6,
+  "dur": 3.492
+ },
+ {
+  "type": "rain_light",
+  "t": 9.783,
+  "gain": -10,
+  "dur": 9.589
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 11.349,
+  "gain": -12
+ },
+ {
+  "type": "pop_soft",
+  "t": 12.704,
+  "gain": -8
+ },
+ {
+  "type": "scream_woman",
+  "t": 13.275,
+  "gain": 2,
+  "fade": 0.1
+ },
+ {
+  "type": "crowd_gasp",
+  "t": 13.395,
+  "gain": -10,
+  "len": 0.85,
+  "fade": 0.3
+ },
+ {
+  "type": "town_crowd",
+  "t": 14.253,
+  "gain": -9,
+  "dur": 5.119
+ },
+ {
+  "type": "kids_crying",
+  "t": 14.253,
+  "gain": -2,
+  "dur": 1.111
+ },
+ {
+  "type": "slow_clap",
+  "t": 14.353,
+  "gain": 0,
+  "dur": 2.561
+ },
+ {
+  "type": "step_6",
+  "t": 15.544,
+  "gain": -12
+ },
+ {
+  "type": "step_6",
+  "t": 15.944,
+  "gain": -12
+ },
+ {
+  "type": "step_6",
+  "t": 16.344,
+  "gain": -12
+ },
+ {
+  "type": "step_6",
+  "t": 16.744,
+  "gain": -12
+ },
+ {
+  "type": "bed",
+  "t": 16.914,
+  "level": -2.0,
+  "fade": 2.5
+ },
+ {
+  "type": "step_2",
+  "t": 17.994,
+  "gain": -10
+ },
+ {
+  "type": "step_2",
+  "t": 18.344,
+  "gain": -10
+ },
+ {
+  "type": "sea_rush",
+  "t": 19.372,
+  "gain": -10,
+  "dur": 2.686
+ },
+ {
+  "type": "forest_birds",
+  "t": 19.372,
+  "gain": -14,
+  "from": 19.5,
+  "len": 2.686,
+  "fade": 0.3
+ },
+ {
+  "type": "book_thud",
+  "t": 20.572,
+  "gain": -8
+ },
+ {
+  "type": "book_thud",
+  "t": 20.892,
+  "gain": -8
+ },
+ {
+  "type": "step_4",
+  "t": 21.435,
+  "gain": -12
+ },
+ {
+  "type": "step_4",
+  "t": 21.755,
+  "gain": -12
+ },
+ {
+  "type": "rain_heavy",
+  "t": 22.058,
+  "gain": -4,
+  "dur": 4.213
+ },
+ {
+  "type": "sea_rush",
+  "t": 22.058,
+  "gain": -6,
+  "dur": 2.941
+ },
+ {
+  "type": "wind_gust",
+  "t": 22.058,
+  "gain": -10,
+  "len": 1.4,
+  "fade": 0.5
+ },
+ {
+  "type": "bed",
+  "t": 22.058,
+  "level": -3.5,
+  "fade": 2.5
+ },
+ {
+  "type": "water_splash",
+  "t": 22.921,
+  "gain": -8
+ },
+ {
+  "type": "splash",
+  "t": 23.802,
+  "gain": -6,
+  "len": 0.8,
+  "fade": 0.3
+ },
+ {
+  "type": "water_splash",
+  "t": 24.354,
+  "gain": -6
+ },
+ {
+  "type": "water_splash",
+  "t": 24.724,
+  "gain": -8
+ },
+ {
+  "type": "ship_creak",
+  "t": 25.099,
+  "gain": -8,
+  "len": 0.9,
+  "fade": 0.2
+ },
+ {
+  "type": "waves",
+  "t": 26.271,
+  "gain": -8,
+  "dur": 11.04
+ },
+ {
+  "type": "wind_soft",
+  "t": 26.271,
+  "gain": 0,
+  "dur": 11.04
+ },
+ {
+  "type": "book_thud",
+  "t": 27.752,
+  "gain": -12
+ },
+ {
+  "type": "bed",
+  "t": 28.171,
+  "level": -6.0,
+  "fade": 2.5
+ },
+ {
+  "type": "drip",
+  "t": 30.251,
+  "gain": -10
+ },
+ {
+  "type": "drip",
+  "t": 30.851,
+  "gain": -12
+ },
+ {
+  "type": "forest_birds",
+  "t": 31.331,
+  "gain": -14,
+  "from": 19.5,
+  "len": 1.34,
+  "fade": 0.3
+ },
+ {
+  "type": "spoon_mug",
+  "t": 33.641,
+  "gain": -14
+ },
+ {
+  "type": "pop_soft",
+  "t": 36.056,
+  "gain": -18
+ }
+]

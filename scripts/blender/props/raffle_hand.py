@@ -35,5 +35,5 @@ def make(k):
     k.box((0.165, 0.24, 0.165), "skin", N @ T(0, -0.10, 0), bevel=0.065, seg=4); add("thumbtip", n)
     if pose == "hold": k.box((0.62, 0.95, 0.025), "ticket", T(-0.02, -0.80, 0.142) @ R("X", -2), bevel=0.006)   # preview only
     k.pivots = {"near": {"at": KN, "axis": (-1, 0, 0)}, "far": {"at": (0, KN[1] - MIDJ, KN[2]), "axis": (-1, 0, 0)},
-                "thumb": {"at": TB, "axis": (0, -1, 0)}, "poses_near_far_thumb_thumbtip": {p: list(v) for p, v in POSES.items()}}
+                "thumb": {"at": TB, "axis": (0, -1, 0)}}   # the poses themselves: HAND in projects/raffle/studio/shots.py
     k.views = [(0.55, -0.9, 0.95), (-0.9, -0.7, 0.5)]

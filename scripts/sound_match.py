@@ -1,6 +1,7 @@
 """Does a finished video's sound still match the mix it was made from? Finds the short glitches a bad AAC encode adds.
 usage: .venv/Scripts/python.exe scripts/sound_match.py <mix.wav> <video.mp4> [more videos]
 FAIL when any 0.1 s differs from the mix by more than -18 dBFS (clean encodes: about -25; ffmpeg's own aac: -2 to -8)."""
+import os
 import subprocess
 import sys
 
@@ -25,4 +26,7 @@ for path in sys.argv[2:]:
     fail = db.max() > LIMIT or abs(len(mix) - len(snd)) > 4800
     bad |= bool(fail)
     print("FAIL" if fail else "PASS", path, "worst (second, dB):", worst)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "roblox"))
+import checklog
+checklog.record("sound_match", not bad, os.path.basename(sys.argv[2]), " ".join(sys.argv[2:]))
 sys.exit(bad)

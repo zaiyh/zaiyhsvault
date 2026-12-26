@@ -4,12 +4,10 @@ Written 2026-12-25 from the shot plan ([shots.md](shots.md)), before anything is
 plan; each sound is re-timed to the real action once its scene is staged, then goes into `sounds.json` for
 `scripts/mix_audio.py`. Nothing here has been listened to in place. Sound names are files in `sfx/` (`sfx/usage.md`).
 
-## Music (proposed, zaiyh to confirm)
-- The two One More Second songs, as zaiyh chose for Streetlight on 2026-12-24 ("use the same soundtrack from the last
-  video made"): `audio/one-more-second/music_upbeat_beginning.m4a`, then `music_sad_ending.m4a`.
-- Swap at 22.05 s, on "That night," (s19), with the 1 s crossfade the mixer does. 22 s of the first song, 16 s of the second.
-- After the last word the second song plays on under the last 0.8 s of picture and fades out through the 0.7 s of black.
-- Phone check at the final: each song 8 to 14 dB under the voice through a 350 Hz high-pass (stage 8).
+## Music
+- zaiyh 2026-12-26: "just keep the song in the beginning only, don't put two tracks". One song, `audio/one-more-second/music_upbeat_beginning.m4a`,
+  from the first frame to the end: no swap. It plays on under the last 0.8 s of picture and fades out through the 0.7 s of black.
+- Phone check at the final: 8 to 14 dB under the voice through a 350 Hz high-pass (stage 8).
 
 ## Sounds, shot by shot
 | shot | from (s) | what happens | sound | note |
@@ -30,7 +28,7 @@ plan; each sound is re-timed to the real action once its scene is staged, then g
 | s14 | 17.91 | Mum and Boy walk home | `step_1`, `step_6` | |
 | s16-s18 | 19.37 | River Street, the river behind the fence | `sea_rush` for 2.7 s, `forest_birds` under it | quiet: it is still a nice afternoon |
 | s17 | 20.32 | Mum raps the SOLD board | `book_thud` twice | |
-| s19 | 22.05 | the river comes over the bank, seen through the kitchen window | `rain_heavy` to 25.0 s, `sea_rush` rising, `wind_gust` | the music swaps here |
+| s19 | 22.05 | the river comes over the bank, seen through the kitchen window | `rain_heavy` to 25.0 s, `sea_rush` rising, `wind_gust` | the same song plays on |
 | s20 | 22.82 | water under the back door, the slipper floats | `water_splash` | |
 | s21 | 23.6 | he steps up onto the chair, Mum wades in | `splash` | |
 | s22 | 24.29 | she wades for the stairs with him on her back | `water_splash` twice | |

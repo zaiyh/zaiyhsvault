@@ -4,7 +4,7 @@ the music must sit 8 to 14 dB under the voice there (lessons 2026-12-24, One Mor
 zaiyh's phone). Effects are printed for information.
 usage: phone_mix_check.py <stems prefix> <end of speech, s> [split seconds ...]     e.g. out/x/mix 70.52 47.73
 exit code 1 when a section is outside 8-14 dB."""
-import re, subprocess, sys
+import os, re, subprocess, sys
 import imageio_ffmpeg
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -23,4 +23,7 @@ for k, (a, b) in enumerate(zip(edges, edges[1:]), 1):
     print(f"track {k}  {a:6.2f}-{b:6.2f} s   through 350 Hz high-pass: voice {v:6.1f} dB, music {m:6.1f} dB -> music {gap:4.1f} dB under the voice "
           f"({'ok' if ok else 'OUTSIDE 8-14'});  effects {v - f:4.1f} dB under;  full band: music {mean('voice', a, b, False) - mean('music', a, b, False):4.1f} dB under")
 print("RESULT:", "FAIL" if bad else "PASS")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "roblox"))
+import checklog
+checklog.record("phone_mix", not bad, f"{len(edges) - 1} sections", prefix)
 sys.exit(1 if bad else 0)

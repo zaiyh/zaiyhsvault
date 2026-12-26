@@ -10,6 +10,8 @@ How a video gets made. Back to [[00 Start Here|Start Here]].
 
 ## Pipeline (Roblox Studio, Old Souls style)
 - [[lab/MASTER-PROMPT|Master prompt]]: the map. Paste it to start every new video.
+- [[lab/DIRECTIVE|zaiyh's directive]] (the main workflow, his words), [[lab/professional-standards|Professional standards]],
+  [[lab/recurring-mistakes|Recurring mistakes]]
 - `lab/stages/`: one short file per stage, each ending in its checklist, plus [[lab/stages/send-check|Send check]],
   [[lab/stages/old-souls-numbers|Old Souls in numbers]] and [[lab/stages/well-v1-dont|The Well: what not to do]].
 - Progress per video: `projects/<video>/gates.json` (hooks read it).

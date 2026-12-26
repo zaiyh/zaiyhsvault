@@ -32,7 +32,7 @@ Blocky heads read as close-ups below ~6 body-studs of frame height.
 - ~90% of shots move: 66% push in (median ~17%/s, ~19% closer per shot), 14% pull out, 11% static.
 - ~5 deg roll drift on 20% of shots. Pans small. Real 3D moves with parallax, never a zoom in the edit.
 - Median shot 1.07 s (half of them 0.75-1.57 s). Cut on words. Our gate: median <= 1.3 s, none over 3 s.
-- Motion inside shots >= 70% of his (video_check).
+- Motion inside shots: aim for 100% of his; under 70% fails (video_check).
 
 ## Voice, captions, sound
 - Voice ~205 wpm overall, the reveal slower (~163 wpm), median pause ~0.3 s.

@@ -13,13 +13,16 @@ Game design is its own category (zaiyh, 2026-12-16), not Roblox Studio animation
 live in `game-design/`. The video pipeline below (MASTER-PROMPT, stages, gates, "only engine") does not apply to games.
 
 ## Making a video (current pipeline: Roblox Studio, Old Souls style)
+- **zaiyh's directive is the main workflow (2026-12-26):** `lab/MASTER-PROMPT.md` section 1; his full text is `lab/DIRECTIVE.md`. He should
+  never be the one who finds an obvious mistake: look at real frames at full size and as movement, let the independent reviewer judge,
+  fix, then show him. His approvals stay as they are. For games: `game-design/STANDARDS.md`.
 - **`lab/MASTER-PROMPT.md` is the rulebook and the map.** Each stage has one short file in `lab/stages/`; read the
   stage file before doing that stage, and `lab/stages/send-check.md` before sending anything. Where any other file
   disagrees (the skill, TEMPLATE.md, lessons.md), MASTER-PROMPT and the stage files win.
 - Progress lives in `projects/<video>/gates.json`. A hook prints it at session start and after compaction.
 - Resuming a video: read `projects/<name>/notes.md` (decisions so far) and only the files the next stage needs.
-- `lab/lessons.md` is history: its still-valid rules were moved into the stage files on 2026-12-14. Add new rejections
-  at its top AND into the stage file they belong to.
+- `lab/lessons.md` is history; `lab/recurring-mistakes.md` is the short list to use. Add new rejections at the top of lessons.md AND
+  into the stage file and the recurring-mistakes row they belong to.
 - Reference when a stage needs it: `lab/old-souls-study.md`, `lab/roblox-studio-know-how.md` (rendering, animation,
   faces, light, camera maths, kits, traps).
 - The "blocky-3d-story-video" skill may still load in a chat (installed from a .skill file): it is RETIRED. Never

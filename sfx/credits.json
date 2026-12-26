@@ -1469,5 +1469,41 @@
   "seconds": 4.0,
   "what": "muffled wall clock, two ticks a second, made from clock_tick by scripts/sfx_soft.py",
   "where": "time passing, waiting, a countdown"
+ },
+ "scream_woman": {
+  "title": "made with ElevenLabs sound effects v3 (take scream1)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 1.35,
+  "what": "one woman's terrified scream, about 1.2 s. raffle: Mrs. Pike wins"
+ },
+ "kids_crying": {
+  "title": "made with ElevenLabs sound effects v3 (take cry1)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "loop",
+  "seconds": 12,
+  "what": "two small children crying. raffle: the Pike kids"
+ },
+ "slow_clap": {
+  "title": "made with ElevenLabs sound effects v3 (take clap2)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "loop",
+  "seconds": 6.3,
+  "what": "slow, polite clapping from a small crowd, no cheering. raffle: the town claps the winners"
+ },
+ "spoon_mug": {
+  "title": "made with ElevenLabs sound effects v3 (take spoon1)",
+  "creator": "made for the studio, 2026-12-26",
+  "licence": "zaiyh's ElevenLabs account",
+  "source": "ElevenLabs",
+  "kind": "oneshot",
+  "seconds": 0.8,
+  "what": "a teaspoon on an enamel mug, twice. raffle: Mum on the roof"
  }
 }

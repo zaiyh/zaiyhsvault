@@ -5,12 +5,10 @@ are shot starts from the plan; each sound is re-timed to the real action once it
 `sounds.json` for `scripts/mix_audio.py`. Nothing here has been listened to in place. Sound names are files in `sfx/`
 (`sfx/usage.md`).
 
-## Music (proposed, zaiyh to confirm)
-- The two One More Second songs, as zaiyh chose for Streetlight on 2026-12-24 ("use the same soundtrack from the last
-  video made"): `audio/one-more-second/music_upbeat_beginning.m4a`, then `music_sad_ending.m4a`.
-- Swap at 21.30 s, on "I looked down." (s19), with the 1 s crossfade the mixer does. 21 s of the first song, 16 s of the second.
-- After the last word the second song plays on under the last 0.8 s of picture and fades out through the 0.7 s of black.
-- Phone check at the final: each song 8 to 14 dB under the voice through a 350 Hz high-pass (stage 8).
+## Music (proposed, zaiyh to confirm for this video)
+- Changed 2026-12-26 after zaiyh's note on Raffle: "just keep the song in the beginning only, don't put two tracks". One song, `audio/one-more-second/music_upbeat_beginning.m4a`,
+  from the first frame to the end: no swap. It plays on under the last 0.8 s of picture and fades out through the 0.7 s of black.
+- Phone check at the final: 8 to 14 dB under the voice through a 350 Hz high-pass (stage 8).
 
 ## Sounds, shot by shot
 | shot | from (s) | what happens | sound | note |
@@ -31,7 +29,7 @@ are shot starts from the plan; each sound is re-timed to the real action once it
 | s13 | 16.36 | his hand lands on the last face | `click` | |
 | s15 | 17.87 | the glare goes; the boy in the back row; the frame lifts off its hook | `whoosh_air`, then `click` at 18.4 | on the fast camera move; the hall bed drops out here |
 | s16-s18 | 18.56 | he carries the photo up the hall; the same boy in every one | `heartbeat` for 2.7 s, `footsteps_hall` for 0.8 s under it, `click` at 20.4 as the frame lands on the wall | low |
-| s19 | 21.29 | he looks down | nothing | the music swaps here; one beat of quiet |
+| s19 | 21.29 | he looks down | nothing | the same song plays on; one beat of quiet |
 | s20 | 22.27 | the zip comes down, red wool | **missing: a coat zip** | the loudest sound in the video |
 | s21-s24 | 23.21 | roll call | `room_tone` for 4.2 s | |
 | s21 | 23.21 | hands go up along a row | `pop_soft`, `pop_c`, `pop_soft` | one per hand |

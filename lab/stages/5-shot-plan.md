@@ -1,6 +1,6 @@
 # Stage 5: the shot plan (on paper, before any camera code)
 
-Ends with `plan_yes`: zaiyh approves the plan. After that, the plan is what gets built. Anything that changes it
+Ends with `plan_yes`: zaiyh approves the plan together with the script (approval 1 of 3, 2026-12-26). After that, the plan is what gets built. Anything that changes it
 gets asked first.
 
 ## The plan table (`projects/<video>/shots.md`)

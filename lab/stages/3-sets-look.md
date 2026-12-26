@@ -34,6 +34,7 @@ Before a single shot is written. Ends with `look_gate` (tune_check + look_check 
   (it flattens white hair).
 
 ## The gate
+First, before building: the three ways and why one wins (`lab/professional-standards.md`), and the layout from above and at eye level.
 1. Record 6 stills per set WITH the cast in them.
 2. `scripts/roblox/tune_check.py`: 14 targets (blacks, warmth, brightness, contrast, colour, little lights, grain,
    edges, flat area, sharpness, detail). Find recorder settings with `tune_search.py` on raw frames (REC_POLISH=0),

@@ -1,6 +1,7 @@
 # Stage 8: final recording, post, sound, V3
 
-Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
+Ends with `v3_yes`: approval 3 of 3, the finished video. Needs the reviewer's PASS on the draft first (older videos: `v2_yes`); the
+recording hook enforces it.
 
 ## Recording
 - ONE final recording with `studio_rec.py` (frame by frame, ~1 s a frame; it runs unattended, applies each set's lift,
@@ -19,7 +20,7 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 - Full Studio size (Star Gap: NVIDIA DSR 2.25x, viewport 2412x1185); frames saved q98 without chroma subsampling.
 
 ## Watch gate (before zaiyh gets it)
-- `video_check.py` on the final frames: every line PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls, median
+- `video_check.py` on the final frames: every line PASS (frozen <= 2%, no pops, motion >= 70% of Old Souls (aim for 100%), median
   shot <= 1.3 s, none over 3 s, running time <= 180 s).
 - `look_check.py` PASS.
 - I read 1-fps contact sheets of the WHOLE video (shot codes on them) plus the first and last frame of every shot.
@@ -29,6 +30,7 @@ Ends with `v3_yes`. Needs `v2_yes` first (the recording hook enforces it).
 ## Post and sound
 - `post_frames.py --k 0 --shutter 0` (no motion blur, no smoothing).
 - Captions 'oldsouls'. Sound effects that fit. Music mix audible on a phone (350 Hz high-pass check).
+- ONE SONG for the whole video (zaiyh 2026-12-26, Raffle: "don't put two tracks"). A second song only when he asks for it.
 - Ending (zaiyh 2026-12-14: "hold the music shortly"): after the last word, hold the last shot ~2.5 s with the music
   fading out under it. Don't cut the music dead at the last word.
 

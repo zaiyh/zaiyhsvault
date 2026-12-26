@@ -1,0 +1,9 @@
+{
+ "phone_mix": {
+  "result": "PASS",
+  "unix": 1798290854.109528,
+  "at": "2026-12-26 08:14:14",
+  "target": "out/raffle/mix/stem",
+  "summary": "2 sections"
+ }
+}

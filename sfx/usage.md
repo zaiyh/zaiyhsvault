@@ -144,3 +144,7 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `page_turn` | 0.7 s | single event | turnPage.mp3, partheeban. back-row: opening the notebook to the first page |
 | `footsteps_hall` | 12.5 s | background layer (give it `dur`) | Japan_Matsudo_Hotel_Stairwell_Footsteps.wav, RutgerMuller. back-row: walking down to the schoolyard |
 | `dark_drone` | 30.0 s | background layer (give it `dur`) | spacedrone3.wav, Elektrocell. back-row: the low hum under the notebook ending |
+| `scream_woman` | 1.35 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. one woman's terrified scream, about 1.2 s. raffle: Mrs. Pike wins |
+| `kids_crying` | 12 s | background layer (give it `dur`) | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. two small children crying. raffle: the Pike kids |
+| `slow_clap` | 6.3 s | background layer (give it `dur`) | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. slow, polite clapping from a small crowd, no cheering. raffle: the town claps the winners |
+| `spoon_mug` | 0.8 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. a teaspoon on an enamel mug, twice. raffle: Mum on the roof |

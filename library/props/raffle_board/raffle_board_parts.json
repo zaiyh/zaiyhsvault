@@ -1,0 +1,72 @@
+{
+ "meshes": {
+  "body__rfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    234
+   ],
+   "body"
+  ],
+  "body__dirt": [
+   "Ground",
+   [
+    110,
+    80,
+    55
+   ],
+   "body"
+  ],
+  "plate__signred": [
+   "SmoothPlastic",
+   [
+    164,
+    40,
+    40
+   ],
+   "plate"
+  ],
+  "plate__signcream": [
+   "SmoothPlastic",
+   [
+    238,
+    230,
+    206
+   ],
+   "plate"
+  ],
+  "plate__signgreen": [
+   "SmoothPlastic",
+   [
+    38,
+    74,
+    58
+   ],
+   "plate"
+  ],
+  "plate__ironlight": [
+   "Metal",
+   [
+    96,
+    100,
+    108
+   ],
+   "plate"
+  ]
+ },
+ "pivots": {
+  "plate": {
+   "at": [
+    -1.3,
+    0,
+    6.42
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "meshes": {
+  "body__rfwooddark": [
+   "Wood",
+   [
+    88,
+    68,
+    54
+   ],
+   "body"
+  ],
+  "body__rfbrass": [
+   "Metal",
+   [
+    196,
+    156,
+    72
+   ],
+   "body"
+  ],
+  "body__rfwood": [
+   "Wood",
+   [
+    140,
+    116,
+    92
+   ],
+   "body"
+  ],
+  "body__signgreen": [
+   "SmoothPlastic",
+   [
+    38,
+    74,
+    58
+   ],
+   "body"
+  ],
+  "cards__rfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    234
+   ],
+   "cards"
+  ],
+  "cards__rfbrass": [
+   "Metal",
+   [
+    196,
+    156,
+    72
+   ],
+   "cards"
+  ]
+ },
+ "pivots": {
+  "cards": {
+   "at": [
+    0,
+    -0.1,
+    5.98
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -17,6 +17,7 @@ Playable games, built in Unreal Editor for Fortnite (UEFN) and published to Fort
 > These are games people play, not Roblox Studio animations. The video rules (`lab/MASTER-PROMPT`, `lab/stages/`, shot lists, voice-overs, gates) do not apply here, and nothing here changes them.
 
 ## Notes
+- [[game-design/STANDARDS|Professional standards for games]]: zaiyh's 2026-12-26 directive put to work for games (each game's HANDOFF wins)
 - [[game-design/uefn-rules|UEFN rules]]: publishing, copying, payouts, Discover
 - [[game-design/popular-2026-12|What is popular, December 2026]]
 - [[game-design/roblox-to-fortnite-gaps|Roblox hits missing from Fortnite]]

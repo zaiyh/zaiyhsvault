@@ -8,6 +8,9 @@ import json, os, re, sys
 WRITES = r"(>|Set-Content|Out-File|Add-Content|Remove-Item|Move-Item|Copy-Item|Rename-Item|New-Item|WriteAll|\.write|json\.dump|\bdel\b|\brm\b|\bmv\b|\bcp\b|git (checkout|restore|reset|rm))"
 
 
+WAIVER = "Waivers are zaiyh's own words, written by scripts/hooks/zaiyh_says.py from his chat message. Never write them."
+
+
 def gate(root, video, key):
     try:
         g = json.load(open(os.path.join(root, "projects", video, "gates.json"), encoding="utf-8-sig"))
@@ -21,10 +24,14 @@ def decide(tool, inp, root):
         cmd = inp.get("command", "")
         if "checks.json" in cmd and re.search(WRITES, cmd):
             return "checks.json is written only by the check scripts. Run the check itself; never edit its result."
+        if "zaiyh_waivers" in cmd and re.search(WRITES, cmd):
+            return WAIVER
         return None
     path = (inp.get("file_path") or inp.get("notebook_path") or "").replace("\\", "/")
     if path.endswith("/checks.json") or path == "checks.json":
         return "checks.json is written only by the check scripts. Run the check itself; never edit its result."
+    if path.endswith("zaiyh_waivers.json"):
+        return WAIVER
     m = re.search(r"projects/([\w.-]+)/studio/[^/]*shots[^/]*\.lua$", path, re.I)
     if m and not gate(root, m.group(1), "plan_yes"):
         return (f"Shot/camera code for {m.group(1)} is locked until zaiyh approves the shot plan (plan_yes in "
@@ -38,6 +45,7 @@ def _selfcheck():
     assert decide("Write", {"file_path": "C:/x/projects/v/checks.json"}, d)
     assert decide("PowerShell", {"command": "Set-Content projects/v/checks.json '{}'"}, d)
     assert decide("PowerShell", {"command": "Get-Content projects/v/checks.json"}, d) is None
+    assert decide("Write", {"file_path": "C:/x/.claude/zaiyh_waivers.json"}, d) == WAIVER
     assert "locked" in decide("Edit", {"file_path": "C:\\x\\projects\\v\\studio\\v2_shots.lua"}, d)
     assert decide("Edit", {"file_path": "C:/x/projects/v/studio/Sets.lua"}, d) is None
     json.dump({"plan_yes": "ok"}, open(os.path.join(d, "projects", "v", "gates.json"), "w"))

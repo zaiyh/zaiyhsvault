@@ -1,0 +1,23 @@
+{
+ "meshes": {
+  "body__rfwood": [
+   "Wood",
+   [
+    140,
+    116,
+    92
+   ],
+   "body"
+  ],
+  "body__chairpaint": [
+   "Wood",
+   [
+    108,
+    142,
+    132
+   ],
+   "body"
+  ]
+ },
+ "pivots": {}
+}

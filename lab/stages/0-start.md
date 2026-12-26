@@ -12,7 +12,8 @@ If another session is recording, leave its Studio session alone. When Zay explic
    Python: every script runs with the vault's own `.venv\Scripts\python.exe` (the system Pythons have no Pillow).
 2. Read `lab/MASTER-PROMPT.md` (the map) and this file. Read the other stage files only when you reach them.
 3. Create `projects/<video>/gates.json`:
-   `{"script_yes":"","voice_yes":"","plan_yes":"","v1_yes":"","storyboard_sent":"","reviewer_run":"","v2_yes":"","v3_yes":"","sent":{}}`
+   `{"script_yes":"","plan_yes":"","voice_yes":"","look_stills":"","v1_yes":"","storyboard_sent":"","reviewer_run":"","v3_yes":"","sent":{}}`
+   New videos get the full set of gates by themselves (MASTER-PROMPT section 5).
    (No look_gate key: it opens only when tune_check and look_check record PASSes in checks.json.)
 4. zaiyh hands over everything at once: a rough story idea, the length, references, music files, and musts.
    If a piece is missing, ask for all missing pieces in ONE message. Every "must" goes into the checks from frame 1.
@@ -36,4 +37,4 @@ stage's checklist and the hour plan with clock times BEFORE starting the stage.
 - [ ] Have his idea, length, references, music, musts (missing pieces asked in one message)
 
 - TIME (lessons 2026-12-24, One More Second final vs Old Souls): past the budget, the first line of every message to zaiyh is hours spent, honest hours left and why. A hook block is final until zaiyh waives it in his own words; the path of a blocked file is not given to him either.
-- BEFORE A NEW VIDEO: read "How to make the next video better" at the top of `lab/lessons.md` (2026-12-24, 17 points in working order, zaiyh asked for them) and send zaiyh the hour plan from its point 1.
+- BEFORE A NEW VIDEO: read `lab/recurring-mistakes.md`, then "How to make the next video better" in `lab/lessons.md` (search for the title; 2026-12-24, 17 points in working order, zaiyh asked for them), and send zaiyh the hour plan from its point 1.
