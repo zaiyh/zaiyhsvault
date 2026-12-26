@@ -121,3 +121,11 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - Hour plan (working time, clock stops while waiting for a yes): sets and look 1 h (10 min used before the redo), cast 0.45 h, V1 0.5 h, V2 0.6 h, final 0.6 h.
 - Shot 1 stays as approved unless zaiyh picks the door-side option.
 - Open: send_gate.py lets stills through without the eye check. Changing a hook needs zaiyh's "waive rules".
+
+## Layout yes, then sets and look (2026-12-26, from about 07:50)
+- zaiyh: "All right, yeah. The classroom size looks about right. Continue." = yes on the layout; shot 1 stays as planned.
+- Build order for the place: `cast.luau` (22 rigs) -> `coat.luau` (BoyCoat: the navy quilted zip coat over his red jumper; it opens in halves for s20) -> `build_sets.py` (both sets, ends with the flicker fix) -> `put_props.py clear` -> `look_gate.py` (hangs the six photos, 18 stills in plan lenses, six per mood).
+- Moods in `CPMoods.lua`: class, hall, halldim (the cloud from s15). Grades in `setgrade.json`, same names.
+- Photos: `photo_steps.luau` + `photos.py take`, then `upload`; the drawing's two stages and the register: `paper_props.py`, ids in `assets/roblox/class-photo/ids.json`. The glare bars over the back-row end are SurfaceGuis named Glare, off in halldim.
+- Traps: Studio stands the camera upright when a call ends, so a sideways lens must be held every frame (CamHold in `lookshots.luau`); thin white lines on walls are Studio's mouse ruler (CoreGui.DraggerUI), hidden in the same loop; `tune_fast.py` needs a start near a pass or it wanders.
+- Checks on the dressed sets: 0 of 14,280 rays reach sky (`set_check.luau`), 20 desks, 20 coats, 1 class photo, 5 hall photos, nothing red in the sets but him; zfight_scan 0; cast: 23 rigs, 6 joints, a face, hair on, two shoes each. tech_check cannot run until a scene has a Shots module.

@@ -1,0 +1,18 @@
+2026-12-26 08:05:53 tune_check FAIL out/class-photo/look/hall --day | 4 targets failed
+2026-12-26 08:05:53 tune_check FAIL out/class-photo/look/class --day | 5 targets failed
+2026-12-26 08:05:56 look_check PASS out/class-photo/look/hall --day | blown 0.00%
+2026-12-26 08:05:56 look_check FAIL out/class-photo/look/class --day | blown 0.00%
+2026-12-26 08:07:44 tune_check FAIL out/class-photo/look/hall --day | 6 targets failed
+2026-12-26 08:07:44 tune_check FAIL out/class-photo/look/class --day | 3 targets failed
+2026-12-26 08:07:44 tune_check FAIL out/class-photo/look/halldim --day | 11 targets failed
+2026-12-26 08:07:47 look_check FAIL out/class-photo/look/hall --day | blown 0.00%
+2026-12-26 08:07:47 look_check PASS out/class-photo/look/class --day | blown 0.10%
+2026-12-26 08:07:47 look_check FAIL out/class-photo/look/halldim --day | blown 0.00%
+2026-12-26 08:09:33 tune_check FAIL out/class-photo/look/halldim --day | 5 targets failed
+2026-12-26 08:09:33 tune_check FAIL out/class-photo/look/hall --day | 6 targets failed
+2026-12-26 08:09:33 tune_check FAIL out/class-photo/look/class --day | 3 targets failed
+2026-12-26 08:09:37 look_check FAIL out/class-photo/look/halldim --day | blown 0.11%
+2026-12-26 08:09:37 look_check FAIL out/class-photo/look/hall --day | blown 0.00%
+2026-12-26 08:09:37 look_check FAIL out/class-photo/look/class --day | blown 0.10%
+2026-12-26 08:12:26 tune_check FAIL out/class-photo/look/class --day | 3 targets failed
+2026-12-26 08:12:30 look_check PASS out/class-photo/look/class --day | blown 0.14%
