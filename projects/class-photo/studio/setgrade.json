@@ -1,0 +1,47 @@
+{
+ "class": {
+  "GAIN": 1.03,
+  "COOL": 0.051,
+  "LIFT": 0.055,
+  "BP": 0.038,
+  "GAMMA": 0.0,
+  "GBP": 0.0315,
+  "GMID": 1.0062,
+  "GWARM": 0.003,
+  "GSAT": -0.0692,
+  "GSOFT": 0.86,
+  "SHARP": 0.0,
+  "GRAIN": 0.0,
+  "NEUT": 0.05
+ },
+ "hall": {
+  "GAIN": 0.97,
+  "COOL": 0.05,
+  "LIFT": 0.0767,
+  "BP": 0.05,
+  "GAMMA": 0.0034,
+  "GBP": 0.036,
+  "GMID": 0.95,
+  "GWARM": 0.0,
+  "GSAT": -0.05,
+  "GSOFT": 0.85,
+  "SHARP": 0.0,
+  "GRAIN": 0.0,
+  "NEUT": 0.05
+ },
+ "halldim": {
+  "GAIN": 0.957,
+  "COOL": 0.05,
+  "LIFT": 0.04,
+  "BP": 0.056,
+  "GAMMA": 0.1203,
+  "GBP": 0.03,
+  "GMID": 0.82,
+  "GWARM": 0.0,
+  "GSAT": -0.1026,
+  "GSOFT": 0,
+  "SHARP": 0.06,
+  "GRAIN": 0.0,
+  "NEUT": 0.05
+ }
+}
