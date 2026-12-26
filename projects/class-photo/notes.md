@@ -150,3 +150,8 @@ Next: stage 3 (`lab/stages/3-sets-look.md`), one look still per set beside Old S
 - Staging differs from the plan rows (mine, not approved): s1 he faces the room at the end; s3 he comes down the aisle, lens 4.4 high; s5 lens from inside
   the room; s7 desk moved 1.3 for that shot; s8 his coat at the left edge, not right; the peg rail moved .42 so it clears the card.
 - V1 grade: `studio/setgrade_v1.json` (the approved `setgrade.json` is untouched). The V1 fill light must stay weak and white: a warm one turned the coat violet.
+
+## PAUSED by zaiyh (2026-12-26): new workflow coming, no production until then
+- The place is `studio/Class Photo.rbxl`: Studio's autosave of 12:06, after the last scene edit (12:00) and last recorded frame (12:02).
+- Why a file: I opened Studio through its launcher to do File > Save to Roblox; it ran an update and closed the unsaved window. It is NOT on Roblox yet.
+- Lesson: a never-saved place gets File > Save to File in the first hour, and Studio's launcher is never started while a place is open.
