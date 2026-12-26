@@ -18,4 +18,4 @@ An old note that names `lab/X` now means `archive/v1/lab/X`, except:
 | `library/camera/README.md` and `cookbook/` | `.claude/skills/camera`, `library/references/index.md` |
 
 Still in `lab/` because scripts or games use them: `DIRECTIVE.md`, `samples*`, `scores.csv`, `config.json`, `pacing.json`, `os_clip_notes.json`, `reports/`,
-`target/`. To bring V1 back: the switch is one merge commit on main, and `git revert -m 1 <that commit>` undoes it.
+`target/`. To bring V1 back: first revert any later commit titled "V2:", then `git revert --no-commit ebcd1dda..a955cfd0`, then commit. That undoes the nine V2 commits.

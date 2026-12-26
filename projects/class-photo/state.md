@@ -4,6 +4,8 @@
 boy's face readable). The reviewer judges the stills before anything is recorded. No recording until then. Written from the project files at the switch to V2, 2026-12-26; the chat
 that makes this video corrects it if something is newer.
 
+**Place file:** `studio/Class Photo.rbxl`, recovered from Studio's autosave of 2026-12-26 12:06. Not on Roblox yet. Open it from the file and check the scene first.
+
 **Approved (quoted, dated; the full text is in `gates.json`, which wins):**
 - Story, title and nine answers: 2026-12-25, "Yes, change Blue Door / Approve Raffle and Class Photo; I rework Blue Door to your note first"
 - Shot plan, sixth version, 33 shots: 2026-12-26, "Yes to both / Class Photo gets built on the other PC, Raffle on this one once Studio is free"

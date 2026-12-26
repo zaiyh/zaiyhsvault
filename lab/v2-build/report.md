@@ -76,5 +76,5 @@ Component table: `audit.md` section 6. Final verdicts, which replace it where th
   stops waiting for `tune_check` before it ticks the look step.
 - **New sessions enter by themselves:** `CLAUDE.md` and the session brief both name `workflow/MASTER.md`.
 - **Old rules stop:** nothing active links to them; the archive says never to follow it.
-- **To go back:** `git revert -m 1 <merge commit>`.
+- **To go back:** first revert any later commit titled "V2:", then `git revert --no-commit ebcd1dda..a955cfd0`, then commit (nine ordinary commits; there is no merge commit).
 - **To validate in production:** each row under Unproven in `workflow/proof.md`, first on Class Photo and Memory Shop.
