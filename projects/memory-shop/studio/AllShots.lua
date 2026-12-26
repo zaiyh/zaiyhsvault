@@ -1226,13 +1226,19 @@ do
     return C(45.0, -77.6, QY + 2.5, 37.4, -42, QY + 7.2, 0.07, u, T, 0.5), 62
   end)
   sh(26, "no boat", "gold", function(t, u, d, T)
-    -- the row of moored boats from over the water side: a boat, the bare berth with its rope hanging, a boat; he stands over the gap
+    -- his dad's own berth, named, with nothing in it and no other boat in the picture; he is beside it, face to the lens
     boats(T); clock(6.1); sways("Dock", 7, T); local dn = k01(t, 0.1, 0.5)
-    for n, q in { Boat_5 = { 31.6, -49.5 }, Boat_4 = { 31.6, -26.5 } } do local m = TB.Dock[n]; local h = m:GetAttribute("Home"); m:PivotTo(m:GetPivot() + V(h.Position.X - (60000 - q[1]), 0, q[2] - h.Position.Z)) end
-    local b = idle("Boy", 36.2, -39.4, 200 + 10 * dn, QY, T, { BF = -8 * dn, HU = lerp(4, -12, dn), HT = lerp(-14, 6, dn) }); boyFace(b, t > 0.3 and "worry" or "glad")
-    local base, st = bk(1, 38.1, -38.6, QY, 262, { roll = T * 2, steer = 8 * dn, lean = 3 * sin(T * 3) }); hold(b, nil, grip(base, st, 1), 0.3)
-    return C(28.0, -57.0, QY + 9.5, 34.0, -38.0, QY - 1.0, 0.08, u, T, 0.5, 0, 0), 62
+    for i = 1, 6 do TB.Dock["Boat_" .. i]:PivotTo(CFn(0, -900, 0)) end
+    for _, d in TB.Dock.EmptyMooring:GetDescendants() do if d:IsA("BasePart") and d.Name:find("Rope") then setp(d, "Transparency", 1) end end
+    local eye = xz(29.4, -47.4, QY + 3.4); local bp = xz(35.0, -37.7, QY + 1.35)
+    local bd = prop("Berth", function() local m = newM(); part(m, V(2.1, 1.25, 0.14), CFn(), rgb(238, 230, 206), nil, Enum.Material.Wood).Name = "Bd"; local w = part(m, V(1.95, 1.1, 0.01), CFn(0, 0, -0.08), rgb(238, 230, 206)); w.Transparency = 1; local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 90; g.LightInfluence = 0.5; g.Parent = w
+      for i, q in { "DAD'S", "BOAT" } do local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Size = UDim2.fromScale(1, 0.62); l.Position = UDim2.fromScale(0, (i - 1) * 0.42 - 0.02); l.Text = q; l.TextScaled = true; l.Font = Enum.Font.PatrickHand; l.TextColor3 = rgb(44, 60, 92); l.Parent = g end; return m end)
+    bd:PivotTo(CFrame.lookAt(bp, V(eye.X, bp.Y, eye.Z)) * ANG(0, 0, rad(-3)))
+    local b = idle("Boy", 37.6, -39.0, 212 - 14 * dn, QY, T, { BF = -7 * dn, HU = lerp(6, -9, dn), HT = lerp(-10, 8, dn) }); boyFace(b, t > 0.3 and "worry" or "glad")
+    local base, st = bk(1, 38.8, -40.6, QY, 215, { roll = T * 2, steer = 8 * dn, lean = 3 * sin(T * 3) }); hold(b, nil, grip(base, st, 1), 0.3)
+    return C(28.6, -47.6, QY + 3.5, 36.0, -38.4, QY + 1.2, 0.12, u, T, 0.5, 0, 0), 56
   end)
+
 
 
   local sitX, sitZ = 36.5, -45
@@ -1270,7 +1276,7 @@ local function lateClock()                                -- the kitchen clock w
   local c = CFn(KIT.Walls.ClockFace.Position + V(-0.17, 0, 0)); setp(KIT.Walls.HandH, "CFrame", c * ANG(rad(215), 0, 0) * CFn(0, 0.2, 0)); setp(KIT.Walls.HandM, "CFrame", c * CFn(-0.02, 0, 0) * ANG(rad(60), 0, 0) * CFn(0, 0.3, 0))
 end
 local function kitchen(T, door) lateClock(); setp(TB.Home.Sway_TableLamp.Bulb.Lamp, "Color", rgb(255, 194, 120))
-  for _, d in TB.Home:GetDescendants() do if d.Name == "Dado" and d:IsA("BasePart") then setp(d, "Color", rgb(70, 92, 74)) elseif d.Name == "Ceiling" and d:IsA("BasePart") then setp(d, "Color", rgb(214, 190, 150)) elseif (d.Name == "InS" or d.Name == "InE" or d.Name == "InW") and d:IsA("BasePart") then setp(d, "Color", rgb(206, 164, 108)) end end   -- dark green lower wall, as in Old Souls' birthday room
+  for _, d in TB.Home:GetDescendants() do if d.Name == "Dado" and d:IsA("BasePart") then setp(d, "Color", rgb(70, 92, 74)) elseif d.Name == "Ceiling" and d:IsA("BasePart") then setp(d, "Color", rgb(214, 190, 150)) elseif (d.Name == "InS" or d.Name == "InE" or d.Name == "InW" or door and d.Name == "InN") and d:IsA("BasePart") then setp(d, "Color", rgb(206, 164, 108)) end end   -- dark green lower wall, as in Old Souls' birthday room
   sways("Home", 3.5, T); steam("k", xz(112.4, 249.9, KF + 4.6), T); local D = KIT.BackDoor; local h = D:GetAttribute("Hinge"); if door then movem(D, h * ANG(0, rad(-door), 0)) end end
 local function noCloth() for _, q in SWAY.Home do if q[4] == "Sway_Cloth" then q[1]:PivotTo(CFn(0, -900, 0)) end end end   -- the washing is in: it hung across the window
 local function plate(cf) local m = prop("Plate", function() local m = newM(); part(m, V(0.09, 1.25, 1.25), ANG(0, 0, rad(90)), rgb(246, 244, 236), CYL); for i = 0, 2 do part(m, V(0.42, 0.34, 0.42), CFn(0.24 * cos(i * 2.1), 0.16, 0.24 * sin(i * 2.1)), ({ rgb(226, 176, 92), rgb(120, 166, 92), rgb(196, 132, 80) })[i + 1], BALL) end; return m end); m:PivotTo(cf); return m end
@@ -1285,7 +1291,7 @@ do
   end)
   sh(31, "Mum saw the bike", "kitchen", function(t, u, d, T)
     kitchen(T, 96); local tn, stp = k01(t, -0.15, 0.32), k01(t, 0.42, 0.54); local m = stand("Mum", MX - 0.3 + 0.1 * tn, MZ, lerp(330, 412, tn), KF); clip(m, "breathing_idle", T); pose(m, { BF = lerp(-7, 5, stp), HU = 2 - 4 * stp, HT = 14 * stp, BT = 7 * sin(T * 5) * (1 - stp) }); mface(m, t < 0.4 and "happy" or "uneasy")
-    solve(m); local c = m.HumanoidRootPart.CFrame; local p = carryAt(m, 1.12, lerp(0.55, 0.35, stp) + 0.05 * sin(T * 24) * stp, 0.6); plate(CFn(p) * ANG(0, 0, rad(7 * stp * sin(T * 15))));
+    solve(m); local c = m.HumanoidRootPart.CFrame; local p = carryAt(m, 1.12, lerp(0.35, 0.15, stp) + 0.05 * sin(T * 24) * stp, 0.42, -0.12); plate(CFn(p) * ANG(0, 0, rad(7 * stp * sin(T * 15))));
     bk(1, 119.2 - 0.5 * u, 257.2 - 0.6 * u, KF, 236, { roll = 1.5 * u + T, steer = 8 })
     return C(120.9, 258.8, KF + 4.0, 114.4, 251.9, KF + 3.2, 0.11, u, T), 58
   end)
@@ -1353,7 +1359,7 @@ do
   end)
   sh(38, "red bikes", "shed", function(t, u, d, T)
     local rows = t < 0.03 and 1 or t < 0.26 and 2 or t < 0.5 and 3 or 4; shed(T, { amp = 24 * math.exp(-t * 0.6), rows = rows, tag = 14 }); westFlat()
-    local st = k01(t, 0.35, 0.95); local b = stand("Boy", 113.0 + 2.6 * st, 285.8, 6, SH); if st > 0 and st < 1 then gait(b, "walk", T, { k = 0.7 }) else clip(b, "breathing_idle", T) end; local dn = k01(t, 0.16, 0.42); pose(b, { RA = { lerp(168, 14, dn), 8 + 14 * dn }, LA = { 12, 8 + 24 * dn }, HU = 10, HT = 30 * sin(t * 4.2) }); boyFace(b, "awe")
+    if t > 0.2 then setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1) end; local st = k01(t, 0.35, 0.95); local b = stand("Boy", 113.0 + 2.6 * st, 285.8, 6, SH); if st > 0 and st < 1 then gait(b, "walk", T, { k = 0.7 }) else clip(b, "breathing_idle", T) end; local dn = k01(t, 0.16, 0.42); pose(b, { RA = { lerp(168, 10, dn), 6 }, LA = { 12, 6 }, HU = 10, HT = 30 * sin(t * 4.2) }); boyFace(b, "awe")
     return shotCam(xz(101.6, 287.4, SH + 3.4), xz(98.8, 287.5, SH + 3.4), xz(126, 286.9, SH + 5.0), xz(126, 286.9, SH + 6.4), u, T, 0.6) * ANG(0, 0, rad(1.4 * sin(t * 3))), 68
   end)
   sh(39, "forty of them", "shed", function(t, u, d, T)
@@ -1392,9 +1398,9 @@ do
   local RX, RZ = 114.6, 285.4                             -- where he stops, reads and goes down
   sh(44, "sank in March", "shed", function(t, u, d, T)
     -- the tall frame stacked: his eyes above, the note below them, nothing in front of the paper; the hands hold its edges from behind
-    shed(T, { amp = 9, tag = 9 }); local b = idle("Boy", RX, RZ, 90, SH, T, { BF = -3, HU = -5, HT = 7 * sin(T * 2.6) }); boyFace(b, t > 1.0 and "alarm" or "worry"); solve(b)
-    local c = b.HumanoidRootPart.CFrame; local cf = CFn((c * CFn(0.03, -0.42 + 0.02 * sin(T * 9), -1.5)).Position) * ANG(rad(-6), 0, rad(-3 + 1.5 * sin(T * 7))); tag("big", cf, 1.85, 0)
-    reach(b, "R", (cf * CFn(-0.62, -0.25, -0.16)).Position, 1); reach(b, "L", (cf * CFn(0.62, -0.25, -0.16)).Position, 1)
+    shed(T, { amp = 9, tag = 9, k = 0.45 }); local b = idle("Boy", RX, RZ, 90, SH, T, { BF = -5, HU = lerp(-17, -4, k01(t, 0.9, 1.15)) + 3 * sin(T * 2), HT = 9 * sin(T * 2.6) }); boyFace(b, t > 1.0 and "alarm" or "worry"); solve(b)
+    local c = b.HumanoidRootPart.CFrame; local cf = CFn((c * CFn(0.03, -0.42 + 0.02 * sin(T * 9), -1.5)).Position) * ANG(rad(-6), 0, rad(-3 + 1.5 * sin(T * 7))); local tg = tag("big", cf, 1.85, 0); for _, d in P.Tag_big:GetDescendants() do if d:IsA("BasePart") and d.Name:find("twine") then setp(d, "Transparency", 1) end end
+    reach(b, "R", (cf * CFn(-0.42, -0.6, -0.12)).Position, 1); reach(b, "L", (cf * CFn(0.42, -0.6, -0.12)).Position, 1)
     local e = xz(RX, 291.3, SH + 3.5); return push(e, xz(RX, 286.6, SH + 2.8), t < 0.45 and 0 or 0.08 * k01(t, 0.45, 1.48), 1, T, 0.3), 50
   end)
 
@@ -1445,35 +1451,37 @@ do
   -- the hug: he has turned to the door, she comes in from it. x axis, faces past each other's shoulders
   -- side by side offset: each face shows past the other's shoulder (his from behind her, hers from behind him); arms round the sides
   local HX, HZ = 114.4, 286.2
-  -- on the floor side by side, turned in to each other, seen from the front: both faces open to the lens. Her far arm comes across
-  -- him, her near arm goes behind his back; he leans into her shoulder
+  -- she kneels behind him, both facing the lens: her arms come round both his sides onto his chest, her face above his.
+  -- straight arms, no elbows needed, and nothing in front of either face
   local function hug(T, k, hold_)
-    local r = sin(T * 3) * 1.5; local bx = HX + 0.55
-    local b = seat("Boy", bx, 284.75, 112, SH + 0.5, T, { BF = -4 * k, HU = -10 * k, HT = 14 * k + r, BT = r }); b:PivotTo(CFn(xz(bx, 284.75, SH + 0.5)) * ANG(0, 0, rad(-13 * k)) * CFn(xz(bx, 284.75, SH + 0.5)):Inverse() * b:GetPivot())
-    local m = seat("Mum", bx - 1.72 - 0.9 * (1 - k), 284.6, 62, SH + 0.5, T, { BF = -6 * k, HU = -12 * k, HT = 10 * k, BT = -r }); solve(m); solve(b)
-    local bt, mt = b.Torso.CFrame, m.Torso.CFrame
-    reach(m, "R", (bt * CFn(1.0, 0.8, 0.5)).Position, k); reach(m, "L", (bt * CFn(-0.75, -0.7, -0.8)).Position, k)
-    if hold_ > 0 then reach(b, "L", (mt * CFn(-0.7, -0.15, -0.6)).Position, hold_) end
+    local r = sin(T * 3) * 1.5; local bz = 286.6
+    local b = seat("Boy", HX, bz, 90, SH + 0.5, T, { BF = 3 * k + 7 * hold_, HU = -9 * k + 15 * hold_, HT = 5 * k + r + 9 * hold_, BT = r })
+    local m = seat("Mum", HX, bz - 0.9 - 0.8 * (1 - k), 90, SH + lerp(1.9, 1.42, k), T, { RL = 0, LL = 0, BF = -5 * k, HU = -8 * k, HT = -6 * k, BT = -r * 0.6 }); solve(m); solve(b)
+    local bt = b.Torso.CFrame
+    reach(m, "R", (bt * CFn(0.45, -0.3, -1.0)).Position, k); reach(m, "L", (bt * CFn(-0.45, -0.3, -1.0)).Position, k); solve(m)
     return b, m
   end
   sh(52, "Mum hugged me", "shed", function(t, u, d, T)
-    shed(T, { amp = 10, tag = 12 }); local b, m = hug(T, k01(t, -0.35, 0.5), 0); boyFace(b, "tear"); weep(m, T, t > 0.6); spin(1, T * 3); spin(2, -T * 2)
-    return C(HX - 1.4, 294.2, SH + 3.4, HX - 0.35, 285, SH + 2.3, 0.1, u, T, 0.5, 0, 0), 44
+    shed(T, { amp = 10, tag = 12, k = 0.6 }); local b, m = hug(T, k01(t, -0.35, 0.5), 0); boyFace(b, "tear"); weep(m, T, t > 0.6); spin(1, T * 3); spin(2, -T * 2)
+    return C(HX - 0.5, 292.2, SH + 3.5, HX, 286, SH + 2.6, 0.08, u, T, 0.5, 0, 0), 54
   end)
+
 
 
 
   sh(53, "never let me", "shed", function(t, u, d, T)
-    shed(T, { amp = 9, tag = 9 }); local b, m = hug(T, 1, 0); boyFace(b, "tear"); weep(m, T, t < 0.3, t > 0.2); pose(m, { HT = 4, HU = 4 })
-    local h = headP(m); return push(h + V(0.5, 0.9, 5.2), h + V(-0.25, -0.2, 0), 0.12, u, T, 0.6), 36
+    shed(T, { amp = 9, tag = 9, k = 0.6 }); local b, m = hug(T, 1, 0); boyFace(b, "tear"); weep(m, T, t < 0.3, t > 0.2)
+    local h = headP(m); return push(h + V(-1.3, 0.1, 5.0), h + V(0, -0.35, 0), 0.12, u, T, 0.6), 36
   end)
+
 
 
   sh(54, "before", "shed", function(t, u, d, T)
-    -- his arm comes up across her and holds on
-    shed(T, { amp = 7, tag = 7 }); local b, m = hug(T, 1, k01(t, 0.0, 0.45)); boyFace(b, "tear"); weep(m, T, true, t < 0.38)
-    local h = headP(b); return push(h + V(-3.2, 0.5, 5.4), h + V(0.55, -0.55, 0), 0.12, u, T, 0.45), 42
+    -- he stops holding himself up and leans back into her (his own hands cannot reach her arms on these bodies)
+    shed(T, { amp = 7, tag = 7, k = 0.6 }); local b, m = hug(T, 1, k01(t, 0.0, 0.45)); boyFace(b, "tear"); weep(m, T, true, t < 0.38)
+    local h = headP(b); return push(h + V(3.4, 0.4, 5.2), h + V(0, 0.0, 0), 0.12, u, T, 0.45), 44
   end)
+
 
 
 
@@ -1483,7 +1491,10 @@ do
     for _, m in OUTW do setp(m, "Transparency", 1) end
   end
   local function writer(T, t, up, sy) local b = seat("Boy", 107.6, 292.55, 90, SH + (sy or 2.34) + 0.3 * (1 - up), T, { RL = 90, LL = 90, BF = -16 * up, HU = -16, HT = 5 * sin(T * 6) }); return b end
-  local function pencil(p, a, len) local q = prop("Pencil", function() return part(nil, V(0.09, 0.9, 0.09), CFn(), rgb(240, 200, 90)) end); q.Size = V(0.09, len, 0.09); q.CFrame = CFn(p) * ANG(rad(a), 0, rad(24)) * CFn(0, len / 2, 0) end
+  local function pencil(p, a, len)
+    local m = prop("Pencil", function() local m = newM(); part(m, V(1, 0.11, 0.11), CFn(), rgb(236, 186, 60), CYL).Name = "B"; part(m, V(0.12, 0.085, 0.085), CFn(), rgb(226, 190, 140), CYL).Name = "W"; part(m, V(0.06, 0.05, 0.05), CFn(), rgb(40, 38, 42), CYL).Name = "N"; return m end)
+    local c = CFn(p) * ANG(rad(a), 0, rad(24)); local z = ANG(0, 0, rad(90)); m.B.Size = V(len - 0.18, 0.11, 0.11); m.B.CFrame = c * CFn(0, 0.18 + (len - 0.18) / 2, 0) * z; m.W.CFrame = c * CFn(0, 0.12, 0) * z; m.N.CFrame = c * CFn(0, 0.03, 0) * z
+  end
   local BT_ = SH + 3.09
   sh(55, "I wrote note", "shed", function(t, u, d, T)
     northFlat(); shed(T, { amp = 6, tag = 7, k = 0.8, bench = true }); local up = k01(t, -0.35, 0.32); local b = writer(T, t, up); pose(b, { HU = 8 }); boyFace(b, "strain"); local s = k01(t, 0.1, 0.3); local p = xz(107.6, lerp(294.6, 294.2, s), BT_ + 0.04)
@@ -1494,10 +1505,10 @@ do
 
   sh(56, "forty-one", "shed", function(t, u, d, T)
     -- straight down on the note, as Old Souls does its magazine cover: the words the right way up, his fist and pencil coming in from the side
-    shed(T, { amp = 6, tag = 7, k = 0.6, bench = true }); local b = writer(T, t, 1); boyFace(b, "hurt"); local w = T * 17; local ln = math.floor(clamp(u, 0, 0.99) * 4) + 1; local p = xz(106.9, 294.35 - 0.12 * (4 - ln), BT_ + 0.04); tag("new", CFn(p) * ANG(0, rad(180), 0) * ANG(rad(-90), 0, 0), 2, 0, false, ln)
+    shed(T, { amp = 6, tag = 7, k = 0.6, bench = true }); local b = writer(T, t, 1); boyFace(b, "hurt"); local w = T * 17; local ln = math.floor(clamp(u, 0, 0.99) * 4) + 1; local p = xz(106.9, 294.35 - 0.2 * (4 - ln), BT_ + 0.04); tag("new", CFn(p) * ANG(0, rad(180), 0) * ANG(rad(-90), 0, 0), 2, 0, false, ln)
     b:PivotTo(b:GetPivot() + V(0.55, 0, -0.35)); pose(b, { BF = 0, BT = 3 * sin(w * 0.5), HU = 0 })
-    local pp = p + V(-0.25 + 0.3 * sin(w * 0.5), 0.03 + 0.03 * abs(sin(w)), 0.55 - 0.26 * ln); hold(b, xz(107.41, 293.62, BT_ + 0.46), nil, 1.4); reach(b, "R", pp + V(-0.26, 0.42, -0.24), 1); reach(b, "L", p + V(0.8, 0.05, -0.2), 1); pencil(pp, -28, 0.95)
-    return C(106.95, 293.65, BT_ + 3.3, 106.95, 294.12, BT_, 0.1, u, T, 0.35, 0, 0), 48
+    local pp = p + V(-0.25 + 0.3 * sin(w * 0.5), 0.03 + 0.03 * abs(sin(w)), 0.55 - 0.26 * ln); hold(b, xz(107.5, 293.62, BT_ + 0.5), nil, 1.4); reach(b, "R", pp + V(-0.3, 0.62, -0.32), 1); reach(b, "L", p + V(0.8, 0.05, -0.2), 1); pencil(pp, -28, 1.05)
+    return C(107.0, 293.75, BT_ + 3.3, 107.0, 294.17, BT_, 0.1, u, T, 0.35, 0, 0), 48
   end)
 
 

@@ -228,3 +228,7 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - What failed on the first look and was dropped, not nudged: note beside the face, standing hug side-on and from behind her, over-the-shoulder writing.
 - Light: MSMoods kitchen/shed Ambient, Tint and Brightness lower and warmer; bulb and row lights amber; kitchen walls, ceiling, dado and shed boards darker.
 - look.py previews show a taller picture than the recording: judge framing on a recorded still.
+- First review of the six tests: FAIL 45 (two other boats confuse "No boat"; string from his chin; hug arms stick out; pencil floats; plate not held). Reworked:
+  no boat = empty berth with a DAD'S BOAT board and no other boat in the picture (the board is my addition, zaiyh to confirm); hug = Mum kneels BEHIND him,
+  both facing the lens, arms round his sides (the side-by-side version was dropped after two tries); s54: he leans back into her, his hands cannot reach her arms;
+  writing = the paper slides up, the fist stays; round pencil with a point.
