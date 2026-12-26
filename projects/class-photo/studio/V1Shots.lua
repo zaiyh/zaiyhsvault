@@ -239,14 +239,14 @@ shot(7, "s7 my class", function(t, u, d, T)                                     
   local b = rig("BoyCoat", "Boy"); local l = key(t, { 0, 1, 0.42, 0, 0.95, 0, 1.25, 0.6 }); local bob = math.sin(T * 8)
   put(b, 4.2 - 0.25 * l, 0.95, 0, lerp(352, 326, l), { BF = 22 * l + 2, HU = 6 * l, HT = 12 + 10 * l, LA = { 60 * l + 24 * (1 - l) + 14 * bob * (1 - l), 0 }, RA = { 8 + 30 * (1 - l) * math.max(bob, 0), 2 }, RL = -3, LL = 7 * l }); face(b, "Boy_" .. (t < 0.95 and (math.floor(T * 7) % 2 == 0 and "urgent_a" or "urgent_b") or "worry"))
   local ro = box("RollCrayon", V(0.4, 0.1, 0.1), C(60, 130, 200)); ro.CFrame = CF(W(1.5 + 1.3 * out(t / 1.1), 2.95, 1.96)) * CFrame.Angles(0, 1.45, 0) * CFrame.Angles(out(t / 1.1) * 20, 0, 0)
-  return move(W(1.25, 16.2, 3.0), W(1.25, 0.6, 3.5), 0.12, u, T, 0.35), 48
+  return move(W(1.25, 16.2, 3.0), W(1.25, 0.6, 3.4), 0.12, u, T, 0.35), 56
 end)
 shot(8, "s8 kept drawing", function(t, u, d, T)                                    -- INSERT: what she draws; she never looks up
   class(T); hale(T)
   local st = math.sin(t * 17); local press = ease((t - 0.8) / 0.2)
   if press > 0 then local h = CF(W(-1.35, 2.6, 1.9)); local a = CFrame.Angles(rad(1.6) * press * math.sin(t * 30), 0, rad(1.2) * press * math.sin(t * 24)); for _, n in { "Drawing", "Drawing board" } do local q = JD[n]; q.CFrame = h * a * h:Inverse() * q.CFrame end end
   local bd, jx, edge = jumper(clamp(t / 0.95)); local tip = (bd.CFrame * CF(jx + 0.08 * st, edge, -bd.Size.Z / 2 - 0.02)).Position; local grip = tip + V(0.24, 0.1, -0.12)
-  local j = rig("Junie"); face(j, "Junie_calm"); put(j, -1.0, 1.8, SEAT + 1.1, 352, { BF = 20 + 3 * press + 1.5 * st, BT = 3 * st, HU = -13 + 2 * math.sin(T * 5), HT = 6 + 3 * st, RA = { 70, 0 }, LA = { 4, 0 }, RL = -172, LL = -172 }, true)
+  local j = rig("Junie"); face(j, "Junie_calm"); put(j, -1.0, 1.8, SEAT + 1.1, 352, { BF = 20 + 3 * press + 1.5 * st, BT = 3 * st, HU = -7 + 2 * math.sin(T * 5), HT = -1 + 2 * st, RA = { 70, 0 }, LA = { 4, 0 }, RL = -172, LL = -172 }, true)
   reach(j, "R", grip); local by = grip - hand(j, "R"); for _, n in { "Torso", "Head", "Left Arm", "Right Arm" } do j.r[n].CFrame += by end   -- she leans until the hand is at the crayon
   local cr = box("RedCrayon", V(0.3, 0.07, 0.07), C(206, 34, 30)); cr.CFrame = CFrame.lookAt(tip:Lerp(grip, 0.5), grip) * CFrame.Angles(0, rad(90), 0)
   local b = rig("BoyCoat", "Boy"); local f = math.sin(t * 5.5); put(b, 1.35 + 0.15 * f, 0.7, 0, 330, { BF = 16 + 6 * ease(t / 0.6), BS = -5 * f, HT = 14, HU = -4, RA = { 12, 4 }, LA = { 20, 0 }, RL = 5 * f, LL = -5 * f }); face(b, "Boy_worry")

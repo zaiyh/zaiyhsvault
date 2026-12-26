@@ -172,3 +172,12 @@
 2026-12-26 11:53:51 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-26 11:53:52 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
 2026-12-26 11:53:53 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:57:20 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
+2026-12-26 11:57:39 look_check PASS out/class-photo/v1/t/b --day | blown 0.00%
+2026-12-26 11:57:39 look_check PASS out/class-photo/v1/t/a --day | blown 0.00%
+2026-12-26 12:00:03 look_check PASS out/class-photo/v1/graded --day | blown 0.00%
+2026-12-26 12:00:51 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 12:00:52 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 12:00:54 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 12:02:32 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
+2026-12-26 12:02:48 look_check PASS out/class-photo/v1/graded --day | blown 0.00%
