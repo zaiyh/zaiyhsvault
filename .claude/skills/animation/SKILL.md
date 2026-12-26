@@ -1,0 +1,62 @@
+---
+name: animation
+description: Acts and animates Roblox R6 characters for story videos - thought before action, weight, walks and runs, reactions, dialogue, crowds, fights. Use in stages 5 and 6 or when movement looks stiff, sliding, weightless, posed or lifeless, or nobody is doing anything. Replaces the old fight-scenes skill for these videos. Not for games.
+---
+
+# Animation and acting
+
+**Job:** a viewer with the sound off knows what the person noticed, felt and did.
+**Works with:** `physical-contact` for anything touched, `characters` for faces.
+
+## Principles
+1. **Notice, think, act, react.** Eyes first, then head, then body, then the action, then what it cost.
+2. Weight: something goes the other way first, the body arrives late, then settles.
+3. One clear pose per idea. It must read as a black shape.
+4. People act on each other, not for the camera.
+5. Standing is a choice with a reason, never what is left over.
+6. The lens may stay still if the person does not.
+
+## Method
+1. For each shot write: wants what, notices what, does what, how it ends. The action starts before the shot does.
+2. Pick the key pose. View it as a flat black shape. Exaggerate R6: lean 10-20 degrees, turn hips against shoulders, drop or raise the whole body.
+3. Time it at 30 fps. Look or head 3-6 frames before the body. Wind-up 4-8. The move 3-6 for fast, 10-20 for heavy. Settle 6-10. These are
+   starting points, not rules.
+4. Reaction starts 6-8 frames after its cause.
+5. Hold a pose long enough to be read, with breath, blink or hair moving. Constant wobbling is not life.
+6. Second layer: another person reacts or carries on with a job; something in the world moves because of it.
+7. Look at eight frames in a row, three apart, plus the clip. Follow a foot, a hand and the head.
+
+**Walk and run:** use `library/actions/gait.lua`, approved by zaiyh. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed
+to steps so feet grip. Give it a manner: hurry, sneak, dread. End the walk before the turn starts. Lens travels beside, or stands still
+while people come to it (R21, R22).
+**Dialogue:** profiles or three-quarters, turned to each other. The listener acts too. Give each a posture: crossed arms, lean in, turn away.
+**Sitting:** something must happen (R25: ignored by a ghost).
+**Crowd:** 5-6 people near the lens doing things, dark shapes behind, never in step.
+**Fights:** wide wind-up behind the shoulder, sweep, cut or burst on contact, victim already moving in the next shot. Both fighters in frame for the
+clash. Impact frames: dark beat, white, then the result. Every sentence about the fight has its own beat. Feet cover ground.
+
+## Examples
+| | Entry | Why |
+|---|---|---|
+| Works | R21 | one arm across a shoulder tells the relationship; legs swing about 45 degrees |
+| Works | R22 | the walkers make the push-in; one worried, one set |
+| Works | R17 | still first, tears second |
+| Works, ours | One More Second run | "Great. It looks awesome." |
+| Works, ours | R47 | begins in the middle of the run |
+| Failed | R53 | lineup posed for the lens; no eye line, no contact |
+| Failed | R52 | a wave with nothing at the end of it |
+| Failed | Back Row and The Well | most shots had nobody moving; zooms hid it from the numbers |
+
+## Limits
+R6 has six stiff blocks: no elbows, wrists or fingers, and two people hugging hide each other's faces. Tell it with the whole body or change the
+action. Pose with `Motor6D.C0`, never `Transform`. Every pose is a pure function of time. Studio's own animation generator makes R15 only.
+Old library actions other than gait are unproven and tied to their scene: lift, retime, sample.
+
+## When it goes wrong
+Stiff: add the opposing move and the settle. Sliding: fix speed against steps. Weightless: drop the body on contact. Robotic: offset the parts.
+Two tries at one pose: choose a different action for the same story point.
+
+## Done when
+Eight frames in a row show eight different, connected poses; the shape reads in black; feet grip; the reaction is visible; the story point is clear
+with no sound.
+**Tools:** `library/actions/`, `scripts/roblox/review_sheet.py`, `overlap_check.py`, `workflow/engine.md`.
