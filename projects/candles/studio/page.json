@@ -1,0 +1,59 @@
+{
+ "title": "Candles",
+ "out": "Candles shot plan.html",
+ "words": 125,
+ "black": 0.7,
+ "lead": "Never Count Your Birthday Candles. Every shot on paper, in order, with the words spoken over it. Nothing is voiced, built or filmed yet; the seconds are an estimate until the voice exists.",
+ "parts": [
+  [
+   1,
+   "The birthday tea (the hook)"
+  ],
+  [
+   4,
+   "The rule"
+  ],
+  [
+   8,
+   "The baker's got it wrong"
+  ],
+  [
+   13,
+   "Forty-one"
+  ],
+  [
+   18,
+   "That night"
+  ],
+  [
+   23,
+   "The second cake"
+  ],
+  [
+   29,
+   "In the morning"
+  ]
+ ],
+ "mine": {
+  "2": "his one candle is blue and all of Mum's are yellow, so the swap can be seen without a word",
+  "4": "the rule is shown on strangers outside the baker's",
+  "5": "a baby four days old with about ninety candles",
+  "6": "a man of 93 with two candles, who only laughs",
+  "10": "the Baker is at the party and shakes his head: he was not wrong",
+  "12": "Mum's cake box is behind her for half a second as the door swings",
+  "13": "yellow icing on her white cuffs, and the box behind her has been opened",
+  "30": "the Baker starts the song: everyone knows what she did, and they sing anyway",
+  "34": "he tries to put a burnt candle back into her cake",
+  "35": "it falls over",
+  "36": "he has a paper bag with the other forty, and Mum holds out her hand to him"
+ },
+ "know": [
+  "<b>One suggested word.</b> \"And in the middle, one candle. <b>Mine.</b>\" It makes sure nobody misses that Mum took his candle. The pictures already show it by colour (his is blue, hers are yellow).",
+  "<b>The yellow boxes below are my additions,</b> not in the script. Say no to any one and it goes.",
+  "<b>Everyone knows.</b> In the morning the baker starts the song: the whole room sees what one candle means and sings anyway. That answers \"Nobody sang.\"",
+  "<b>One question is left open for the comments:</b> can he ever give them back?",
+  "<b>Music:</b> one song from start to end, the same opening song as Raffle.",
+  "<b>The biggest risk</b> is that the little holes and the blue candle have to read on a phone. I test those two first, before any room is built.",
+  "<b>The seconds are an estimate</b> until the voice exists."
+ ]
+}
