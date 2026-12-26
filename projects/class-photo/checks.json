@@ -1,9 +1,9 @@
 {
  "look_check": {
   "result": "PASS",
-  "unix": 1798294485.5904052,
-  "at": "2026-12-26 09:14:45",
-  "target": "out/class-photo/graded/halldim --day",
+  "unix": 1798303324.9455006,
+  "at": "2026-12-26 11:42:04",
+  "target": "out/class-photo/v1/graded --day",
   "summary": "blown 0.00%"
  },
  "tune_check": {
@@ -15,30 +15,37 @@
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798301385.2782557,
-  "at": "2026-12-26 11:09:45",
+  "unix": 1798304031.3679457,
+  "at": "2026-12-26 11:53:51",
   "target": "projects/class-photo/studio/V1Shots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798301386.8141637,
-  "at": "2026-12-26 11:09:46",
+  "unix": 1798304032.592792,
+  "at": "2026-12-26 11:53:52",
   "target": "projects/class-photo",
   "summary": "tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults"
  },
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798301388.5253682,
-  "at": "2026-12-26 11:09:48",
+  "unix": 1798304033.8413193,
+  "at": "2026-12-26 11:53:53",
   "target": "projects/class-photo/shots.md",
   "summary": "W38 F38 M25 C0 I0, 0 closer, part"
  },
  "video_check": {
   "result": "FAIL",
-  "unix": 1798301160.3231537,
-  "at": "2026-12-26 11:06:00",
+  "unix": 1798303122.960126,
+  "at": "2026-12-26 11:38:42",
   "target": "out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt",
   "summary": ""
+ },
+ "review": {
+  "result": "FAIL",
+  "unix": 1798303609.191483,
+  "at": "2026-12-26 11:46:49",
+  "target": "projects/class-photo|Class Photo V1 first scene.mp4",
+  "summary": "score 45, 2 critical, 13 major, 5 minor: score 45 under 80; 2 Critical and 13 Major still open; the reviewer did not say PASS"
  }
 }

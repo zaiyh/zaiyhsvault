@@ -117,3 +117,58 @@
 2026-12-26 11:09:45 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
 2026-12-26 11:09:46 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
 2026-12-26 11:09:48 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:14:06 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:14:08 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:14:09 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:16:23 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:16:24 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:16:25 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:16:58 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:16:59 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:17:00 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:20:28 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:20:29 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:20:30 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:23:51 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:23:52 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:23:53 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:25:10 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
+2026-12-26 11:25:28 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:25:29 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:25:30 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:26:34 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
+2026-12-26 11:28:49 look_check FAIL out/class-photo/v1/graded --day | blown 0.01%
+2026-12-26 11:33:37 look_check FAIL out/class-photo/v1/t/g0 --day | blown 0.01%
+2026-12-26 11:33:37 look_check FAIL out/class-photo/v1/t/g1 --day | blown 0.01%
+2026-12-26 11:33:37 look_check PASS out/class-photo/v1/t/g2 --day | blown 0.02%
+2026-12-26 11:33:48 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:33:49 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:33:50 shot_mix FAIL projects/class-photo/shots.md | W25 F50 M25 C0 I0, 1 closer, part
+2026-12-26 11:34:20 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:34:21 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:34:23 shot_mix FAIL projects/class-photo/shots.md | W25 F50 M25 C0 I0, 1 closer, part
+2026-12-26 11:34:40 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:34:42 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:34:43 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:38:24 look_check FAIL out/class-photo/v1/t/g1 --day | blown 0.01%
+2026-12-26 11:38:24 look_check PASS out/class-photo/v1/t/g2 --day | blown 0.01%
+2026-12-26 11:38:24 look_check FAIL out/class-photo/v1/t/g0 --day | blown 0.01%
+2026-12-26 11:38:42 video_check FAIL out/class-photo/v1/raw --cuts out/class-photo/v1/cuts.txt | 
+2026-12-26 11:40:37 look_check PASS out/class-photo/v1/graded --day | blown 0.01%
+2026-12-26 11:42:04 look_check PASS out/class-photo/v1/graded --day | blown 0.00%
+2026-12-26 11:43:10 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:43:11 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:43:13 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part
+2026-12-26 11:46:49 review FAIL projects/class-photo|Class Photo V1 first scene.mp4 | score 45, 2 critical, 13 major, 5 minor: score 45 under 80; 2 Critical and 13 Major still open; the reviewer did not say PASS
+2026-12-26 11:51:29 overlap_check FAIL projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 1 to fix
+2026-12-26 11:51:30 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:51:31 shot_mix FAIL projects/class-photo/shots.md | W0 F75 M25 C0 I0, 3 closer, part
+2026-12-26 11:52:13 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:52:14 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:52:16 shot_mix FAIL projects/class-photo/shots.md | W12 F62 M25 C0 I0, 2 closer, part
+2026-12-26 11:53:16 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:53:17 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:53:19 shot_mix FAIL projects/class-photo/shots.md | W25 F50 M25 C0 I0, 1 closer, part
+2026-12-26 11:53:51 overlap_check PASS projects/class-photo/studio/V1Shots.lua | 0 LENS shots, 0 to fix
+2026-12-26 11:53:52 tech_check PASS projects/class-photo | tech_check: 8 shots, 22 actors, 7 images (7 warned), 0 faults
+2026-12-26 11:53:53 shot_mix PASS projects/class-photo/shots.md | W38 F38 M25 C0 I0, 0 closer, part

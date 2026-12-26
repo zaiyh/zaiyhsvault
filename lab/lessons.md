@@ -15,6 +15,16 @@ those win. New rejections: add here AND to the stage file they belong to.
   that fails once for blocked hands or faces is restaged from a new angle, never nudged.
 - Check: tbd with the new shots (added to stages 4 and 5 once it has worked here).
 
+## 2026-12-26 Class Photo V1, first cut: the reviewer gave it 45 (2 critical, 13 major); it never went to zaiyh
+- What I did: raised the motion number with waving classmates and a paper plane, and passed look_check, while the story was not on screen:
+  he counted with his back to us, the two children never stood side by side, an arm covered the card the line is about.
+- What the plan rows wanted: his face while he counts, both children head to foot at one height, all four words readable.
+- Rule: before recording, hold one still per beat (first, middle, last of each shot) beside its shots.md row and ask "can I see what this row
+  says?" for the face, the hand, the prop and the words. Numbers come after. Moved into stages/6-v1-first-scene.md.
+- Also: a fill light added after the look was approved turned his navy coat violet, and look_check still passed. Put the clip beside the
+  approved stills and compare the main colours.
+- Check: the reviewer (review_record.py), and a sheet of 24 stills (about 45 s) before every full recording.
+
 ## 2026-12-26 Raffle, first sound mix: zaiyh: "For the music just the keep the song in the beginning only don't put two tracks"
 - What I did: reused Streetlight's two songs (upbeat, then sad from "That night,") in a 35 s video.
 - What zaiyh wanted: one song, the opening one, from the first frame to the last.

@@ -8,6 +8,8 @@ locks: faces, hair, sets, light, sharpness, movement style.
 
 ## Do
 1. `overlap_check.py`: zero LENS lines. `tech_check.luau`: PASS (rigs, joints, accessories, faces, clips).
+   Then a sheet of stills, first/middle/last of every shot, each beside its shots.md row: is the face, the hand, the prop and every word the row
+   names really visible? And beside the approved look stills: same coat, wall and skin colours? (Class Photo V1 2026-12-26: reviewer 45.)
 2. Record that scene (10-15 s) frame by frame with `studio_rec.py`, ONCE and RAW (`REC_POLISH=0`). Then grade the raw
    frames with `scripts/roblox/grade_frames.py <raw> <out> --set <mood>` (the recorder's own look pass on several cores,
    about 1 s a frame against 6.5 s in the recorder). Never record a scene a second time just to grade it. After a fix,
