@@ -868,6 +868,13 @@ local DIRTY = {}
 local function setp(i, p, v) if not i then return end; if i:GetAttribute("O_" .. p) == nil then i:SetAttribute("O_" .. p, i[p]) end; DIRTY[i] = DIRTY[i] or {}; DIRTY[i][p] = true; i[p] = v end
 local function movem(m, cf) if not m:GetAttribute("O_Piv") then m:SetAttribute("O_Piv", m:GetPivot()) end; DIRTY[m] = DIRTY[m] or {}; DIRTY[m].Piv = true; m:PivotTo(cf) end
 local function putBack() for i, t in DIRTY do if t.Piv then i:PivotTo(i:GetAttribute("O_Piv")); i:SetAttribute("O_Piv", nil); t.Piv = nil end end; for i, t in DIRTY do for p in t do i[p] = i:GetAttribute("O_" .. p); i:SetAttribute("O_" .. p, nil) end end; table.clear(DIRTY) end
+-- a run that ended without finish() (overlap_check never calls it) leaves its props standing and its set changes in place,
+-- and this fresh module knows of neither (a bike hung in V1's s1, 2026-12-26): the first frame puts it all back
+local function heal() local l, n = {}, 0
+  for _, d in TB:GetDescendants() do for a, v in d:GetAttributes() do if a:sub(1, 2) == "O_" then l[#l + 1] = { d, a, v } end end end
+  for pass = 1, 2 do for _, q in l do local d, a, v = q[1], q[2], q[3]; if (a == "O_Piv") == (pass == 1) then if a == "O_Piv" then d:PivotTo(v) else d[a:sub(3)] = v end; d:SetAttribute(a, nil); n = n + 1 end end end
+  return n
+end
 local HOLD = {}                                          -- props of this file: parked unless a shot places them
 local function prop(id, make) local m = P:FindFirstChild(id); if not m then m = make(); m.Name = id; m.Parent = P end; HOLD[m] = true; return m end
 local function part(par, sz, cf, col, shape, mat) local q = Instance.new("Part"); q.Anchored = true; q.CanCollide = false; q.CanQuery = false; if shape then q.Shape = shape end; q.Size = sz; q.CFrame = cf; q.Color = col; q.Material = mat or Enum.Material.SmoothPlastic; q.Parent = par; return q end
@@ -1450,7 +1457,7 @@ local loaded = false
 local KEY = 0.8
 local FACELIT = { [2] = 1, [5] = 1, [8] = 0.6, [11] = 0.8, [13] = 0.8, [17] = 0.7, [18] = 0.7, [22] = 0.7, [24] = 0.8, [25] = 0.6, [26] = 0.8, [28] = 0.9, [29] = 0.9, [31] = 0.6, [32] = 0.8, [34] = 0.7, [35] = 0.6, [36] = 0.9, [42] = 0.7, [44] = 0.8, [45] = 0.6, [46] = 0.9, [47] = 0.8, [48] = 1, [50] = 0.6, [51] = 1, [52] = 0.7, [53] = 0.9, [54] = 0.8, [56] = 0.6, [57] = 0.8, [61] = 0.7, [59] = 0.9 }
 function M.frame(i)
-  if P:GetAttribute("MS_V") ~= VER then P:ClearAllChildren(); P:SetAttribute("MS_V", VER) end
+  if not loaded then P:ClearAllChildren(); P:SetAttribute("MS_V", VER); M.healed = heal() end
   OSCam.SKIP = { P }; OSCam.ACTORS = A; OSCam.prep = solve
   Act.setClip(function(r, n, tt) R.clip(r, n, tt) end)
   putBack(); for m in HOLD do if m.Parent then if m:IsA("Model") then m:PivotTo(CFn(0, -900, 0)) else m.CFrame = CFn(0, -900, 0) end end end
