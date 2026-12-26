@@ -1,0 +1,266 @@
+{
+ "title": "Candles: the look",
+ "date": "2026-12-26",
+ "cols": 3,
+ "accent_hex": "#2F6FE0",
+ "statement": "A warm party the colour of toast, a cold green-grey kitchen at night, a pale sunny morning, and one blue candle that belongs to none of them.",
+ "accent": "blue is only ever his candle. No blue walls, sky, clothes, moonlight or balloons anywhere. Yellow is only Mum's: her cardigan, her ribbon, her icing, her 41 candles.",
+ "strip": [
+  {
+   "n": "One candle",
+   "s": "s1-s3",
+   "c": [
+    "#5E3423",
+    "#A8382F",
+    "#2F6FE0"
+   ]
+  },
+  {
+   "n": "The rule",
+   "s": "s4-s7",
+   "c": [
+    "#F0E3C8",
+    "#B9A98C",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "n": "Nobody sang",
+   "s": "s8-s12",
+   "c": [
+    "#3B2620",
+    "#6E4A3C",
+    "#2F6FE0"
+   ]
+  },
+  {
+   "n": "Forty-one",
+   "s": "s13-s16",
+   "c": [
+    "#EDAE2E",
+    "#B9502C",
+    "#FFF2B0"
+   ]
+  },
+  {
+   "n": "All out",
+   "s": "s17",
+   "c": [
+    "#29221F",
+    "#77706A",
+    "#8E7A34"
+   ]
+  },
+  {
+   "n": "Night",
+   "s": "s18-s26",
+   "c": [
+    "#33443A",
+    "#7F9180",
+    "#FFF0CC"
+   ],
+   "why": "the last flame goes out and we wake in the dark: warm brown to cold green, on purpose"
+  },
+  {
+   "n": "Mine",
+   "s": "s27-s28",
+   "c": [
+    "#0D120F",
+    "#D6CAB0",
+    "#2F6FE0"
+   ]
+  },
+  {
+   "n": "Morning",
+   "s": "s29-s32",
+   "c": [
+    "#FAEDD0",
+    "#E6BE4E",
+    "#2F6FE0"
+   ]
+  },
+  {
+   "n": "Give back",
+   "s": "s33-s36",
+   "c": [
+    "#D2AD8C",
+    "#8A1E24",
+    "#F0C032"
+   ]
+  }
+ ],
+ "signature": [
+  {
+   "img": "s1",
+   "t": "First frame (s1)",
+   "words": "One blue candle, and the party stops smiling.",
+   "say": "It opens tilted, with the cake landing in front of us, and is level again within a fifth of a second."
+  },
+  {
+   "img": "s28",
+   "t": "The turn (s28)",
+   "words": "His blue candle, standing in her cake's holes.",
+   "say": "The darkest picture in the video. Only his face, the cake and the blue are lit."
+  },
+  {
+   "img": "s36",
+   "t": "The ending (s36)",
+   "words": "A bag of burnt candles he cannot give back.",
+   "say": "Same framing as the first frame, now in daylight, with one yellow stub lying where it fell."
+  }
+ ],
+ "sets": [
+  {
+   "n": "Dining room, tea",
+   "shots": "s1-s3, s8-s17",
+   "who": "Mum and the boy, just the two of them. Everyone else is a guest.",
+   "left": "a half-knitted red jumper, one size too big for him; paper chains cut from old newspapers; two coat hooks worn shiny and two never used.",
+   "light": "one warm lamp over the table, plum dusk in the window. Then the 41 flames.",
+   "mark": "the banner TEN TODAY.",
+   "vs": "it opens the video. After the street it comes back darker and emptier.",
+   "value": "lit face and red jumper, on a dark brown wall"
+  },
+  {
+   "n": "Baker's street",
+   "shots": "s4-s7",
+   "who": "the Baker, who knows everybody's number.",
+   "left": "candles sorted by the hundred in jars; a slate of orders with a number beside each name; a doorstep worn hollow.",
+   "light": "bright afternoon through thin white cloud, so no blue sky.",
+   "mark": "the BAKER sign and its awning.",
+   "vs": "from dark brown to pale cream, and from one room to a whole street.",
+   "value": "mid-tone clothes, on pale shop fronts; the dark doorway behind the Baker"
+  },
+  {
+   "n": "Kitchen",
+   "shots": "s18-s28, and the door in s12-s13",
+   "who": "Mum, late last night, with two cakes to finish.",
+   "left": "an icing bag and a bowl with yellow icing in the sink; her apron on its hook, yellow on the pocket; one chair pulled up to the worktop.",
+   "light": "his torch, near white. The moon only gives a weak green-grey edge.",
+   "mark": "the white cake box with the yellow ribbon.",
+   "vs": "from warm and crowded to cold, green-grey and empty.",
+   "value": "torch-lit face, on near-black tiles"
+  },
+  {
+   "n": "Dining room, morning",
+   "shots": "s29-s36",
+   "who": "the same two, and the guests who came back for her.",
+   "left": "chains half down; his paper crown on the floor; the knitting still on the chair.",
+   "light": "low sun from the window at the left, warm white.",
+   "mark": "the tall bright window, where the banner was.",
+   "vs": "from nearly black to the palest picture in the video.",
+   "value": "dark red dressing gown, on a sunlit wall one step darker than his face"
+  }
+ ],
+ "cast": [
+  [
+   "Boy",
+   "small, white pointed paper crown, red jumper. At night cream pyjamas with a red collar and red edges, in the morning a dark red dressing gown: he is always the red one."
+  ],
+  [
+   "Mum",
+   "hair in a high bun, wide skirt, yellow cardigan, white cuffs."
+  ],
+  [
+   "Baker",
+   "round belly, flat cap, long white apron, grey moustache."
+  ],
+  [
+   "Gran",
+   "shorter than the others, skirt to the floor, lilac shawl."
+  ],
+  [
+   "Friends",
+   "pointed party hats, one green jumper and one coral."
+  ],
+  [
+   "Old man",
+   "bald on top, walking stick, a red rosette as big as his face."
+  ]
+ ],
+ "hard": [
+  [
+   "s1",
+   "Setting the cake down",
+   "Screen:",
+   "the board hides the Baker's hands. They are already leaving as it lands.",
+   "R26, R39"
+  ],
+  [
+   "s5",
+   "Two people, one cake",
+   "Screen:",
+   "the tray faces us and hides all four hands. The parents walk one slightly ahead of the other to fit the tall frame.",
+   "R26, R21"
+  ],
+  [
+   "s6",
+   "Handing over a cake",
+   "Screen:",
+   "the cake is between them from the first frame. The Baker's arm is leaving by the middle.",
+   "R26"
+  ],
+  [
+   "s11, s13",
+   "Carrying the cake at us",
+   "Screen:",
+   "cake at belt height, flame under her chin, big steps. Held high, the candle covers her mouth.",
+   "R26, R21"
+  ],
+  [
+   "s15",
+   "A whole room jumping",
+   "Cut:",
+   "cut in with everyone already in the air. Three people jump big near the lens, the rest are out of step behind them.",
+   "R31, R42"
+  ],
+  [
+   "s19",
+   "Lifting the glass cover",
+   "Press:",
+   "the arm end stays flat on top of the knob and the cover moves with it. The cover is already up at the first frame.",
+   "R18"
+  ],
+  [
+   "s21, s27",
+   "Ribbon and tissue off",
+   "Cut:",
+   "cut in as the arm touches. The ribbon or tissue is already moving, and the arm comes from the side, never across his face.",
+   "R29"
+  ],
+  [
+   "s23",
+   "Lifting the lid",
+   "Overlap:",
+   "the lid goes up and back on the far side, hands hidden under its rim. His face is clear within half a second.",
+   "R21"
+  ],
+  [
+   "s30, s34",
+   "Arm in arm, and a hug",
+   "Overlap:",
+   "arm ends hidden behind the other body. The hug is only the background: the boy's face is the picture.",
+   "R21"
+  ],
+  [
+   "s35",
+   "Letting go of the stub",
+   "Cut:",
+   "the stub already stands alone and the arm is leaving at the frame edge. The fall is the shot.",
+   "R29, R30"
+  ],
+  [
+   "s36",
+   "Holding a bag of stubs",
+   "Screen:",
+   "the bag hides both hands, his face above it, the stubs sticking out of the top. The bag is white paper, or it melts into the wall.",
+   "R26"
+  ]
+ ],
+ "notes": [
+  "Night kitchen: tested blue against green-grey. With a blue night, 36% of the picture was blue besides the candle. With green-grey it was 0%, so the kitchen is green-grey and his pyjamas are cream.",
+  "A reviewer who did not know the story described the first six sketches. The crown looked like a glitch, the striped pyjamas looked like a wall, and the brown bag vanished against the wall. All three were changed.",
+  "Needs zaiyh's yes: the plan has Mum hold the cake high in s11 and lift it higher in s13. In the sketch the candle then stands in front of her mouth, and her smile dropping is the point of the shot. Belt height fixes it.",
+  "Still open: in the last picture Mum's held-out hand hardly shows in the tall frame. It gets tried again in Studio. If it still does not show, zaiyh is asked before anything changes.",
+  "Mine, small set dressing nobody mentions: the half-knitted jumper one size too big, the slate of orders, the crown on the floor."
+ ]
+}

@@ -1,7 +1,7 @@
 # Raffle: state
 
-**Now:** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. Production is stopped by zaiyh
-until he says go. Next, no Studio needed: the pieces under "Missing for V2". Then stage 4 on this PC in Raffle's own place, the town square first (most-seen set).
+**Now:** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. zaiyh 2026-12-26:
+"Yes, start the look pages for Candles and Raffle". The look page is made: [look.md](look.md), [look.jpg](look.jpg). Next, no Studio needed: the pieces under "Missing for V2", on his go. Then stage 4 on this PC in Raffle's own place, the town square first (most-seen set).
 
 **Approved (quoted, dated; the full text is in `gates.json`, which wins):**
 - Script, title and nine answers: 2026-12-25, "Approve Raffle and Class Photo"
@@ -11,12 +11,12 @@ until he says go. Next, no Studio needed: the pieces under "Missing for V2". The
 - Not given: V1, storyboard, V2, V3.
 
 **Locked by those:** script, voice take 1, the 33 shots of [shots.md](shots.md), one song, the Streetlight town reused.
-**Waiting for zaiyh's yes before filming:** nine small shot changes (s4, s6, s13, s16, s19, s21, s25, s28, s33), listed at the end of [notes.md](notes.md).
+**Waiting for zaiyh's yes before filming:** nine small shot changes (s4, s6, s13, s16, s19, s21, s25, s28, s33), listed at the end of [notes.md](notes.md). And in s33 the white lining of Mum's
+empty pocket hangs out (new, from the look page).
 
 **Done:** voice (voice_check PASS); 13 props and the hand with fingers; the town as data (1,829 parts); 37 faces, 15 outfits, moods; shot code; plain-block framing of all 33
 shots ([framing-sheet.jpg](framing-sheet.jpg)); sound mix (phone check PASS).
 **Missing for V2:**
-- Stage 2 page: look statement, colour strip, three signature images, contrast between the sets, cast as black shapes, hard list with a staging for each.
 - Stage 3: a "must be seen" for each row, and the timed reel (the plain-block frames can be its pictures).
 - Song licence: none written down. V2 says no licence, no use. It is the One More Second opening song, whose rights are still an open question for zaiyh.
 
@@ -26,7 +26,8 @@ piggyback; s6 and s28 hands on the gate bars; s23 crawling out of the skylight; 
 **Open faults:** `studio/RaffleShots.lua` holds poses and cameras for all 33 shots, built before one hard shot was seen in Studio. Use it as a starting idea. Nothing past the hard
 samples is staged from it until they pass, and its OSCam cameras are chosen again with ShotFinder and by eye. No reviewer has read the sixth plan; V2 allows one paper round, so it is
 not sent round again.
-**Look:** not started in Studio. `studio/RFMoods.lua` is untested.
+**Look:** decided on paper in look.md; not started in Studio. Before the town is built, take the orange out of `town.py`: hill house roof, chimneys, lamp glass, brass (`COOL` in `studio/look_sketch.py` has the
+new colours), and make Mum's coat (146, 132, 58) and the winners' yellow (255, 230, 84). s1: the boy turned enough to show a cheek and an eye. `studio/RFMoods.lua` is untested.
 **Notes from zaiyh that apply to every scene:** more movement.
 **Gates:** keeps the five approvals it started with.
 **Unchecked:** everything in Studio; voice, sounds and mix by ear.
