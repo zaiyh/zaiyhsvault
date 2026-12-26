@@ -673,7 +673,7 @@ local END, T_LAND = CUTS[#CUTS], 2.96
 local FL, STEP, TOP = 12.366, 13.066, 15.066            -- floor, the children's step, counter top
 local SHOP = workspace.TernBay.Dunns
 local P = workspace:FindFirstChild("ShotProps") or Instance.new("Folder"); P.Name = "ShotProps"; P.Parent = workspace
-local VER = 7
+local VER = 9
 local function clamp(x) return math.clamp(x, 0, 1) end
 local function ease(x) x = clamp(x); return x * x * (3 - 2 * x) end
 local function lerp(a, b, k) return a + (b - a) * k end
@@ -702,7 +702,7 @@ local function hand(r, side) solve(r); local a = r[side == "R" and "Right Arm" o
 -- film-set flat (stage 3): the street wall with its window and door lifts out only while the lens stands outside it (s1)
 local OFF = SS:FindFirstChild("MS_Flat") or Instance.new("Folder"); OFF.Name = "MS_Flat"; OFF.Parent = SS
 local FLAT = {}
-for _, par in { SHOP, OFF } do for _, n in { "Front", "Window", "Door", "ShopBell" } do local m = par:FindFirstChild(n); if m then FLAT[#FLAT + 1] = { m, SHOP } end end end
+for _, par in { SHOP, OFF } do for _, n in { "Front", "Window", "Door", "ShopBell", "JarWindow" } do local m = par:FindFirstChild(n); if m then FLAT[#FLAT + 1] = { m, SHOP } end end end
 for _, par in { SHOP.Shell, OFF } do for _, m in par:GetChildren() do if m.Name == "WallFront" or m.Name:find("^DoorPost") or m.Name == "DoorHead" then FLAT[#FLAT + 1] = { m, SHOP.Shell } end end end
 for _, par in { SHOP.Life, OFF } do for _, m in par:GetChildren() do if m.Name:find("^Clock") or m.Name == "HandH" or m.Name == "HandM" or m.Name:find("^Brolly") then FLAT[#FLAT + 1] = { m, SHOP.Life } end end end
 for _, m in workspace.TernBay.Layout:GetDescendants() do   -- plain street stand-ins between the lens and the shop
@@ -850,7 +850,7 @@ end)
 shot(5, "s5 don't remember", function(t, u, d, T)        -- CLOSE: near front
   local b = scene(T); solve(b); local h = Wp(BX, BZ, STEP + 4.5 * b:GetScale())
   local dir = V(-math.cos(rad(175)), 0.02, math.sin(rad(175)))
-  return push(h + dir * 5, h + V(0, -0.1, 0), 0.12, u, T, 0.45), 32
+  return push(h + dir * 5.3, h + V(0, 0.28, 0), 0.12, u, T, 0.45), 32
 end)
 
 ---------------------------------------------------------------- driver (recorder: count / frame / finish; overlap_check: ACTORS / PROPS)
@@ -860,6 +860,7 @@ function M.cuts() local o = {}; for _, s in S do o[#o + 1] = s.name:match("^%S+"
 M.total, M.ACTORS, M.PROPS, M.OSCam = M.count(), A, P, OSCam
 local function shotAt(T) local k = 1; for j, s in S do if s.t0 <= T + 1e-6 then k = j end end; return k end
 local loaded = false
+local KEY = 0.8                                          -- the face key's strength
 function M.frame(i)
   if P:GetAttribute("MS_V") ~= VER then P:ClearAllChildren(); P:SetAttribute("MS_V", VER) end
   OSCam.SKIP = { P }; OSCam.ACTORS = A; OSCam.prep = solve
@@ -872,6 +873,12 @@ function M.frame(i)
   flat(s.name:find("^s1 ") ~= nil)
   local cf, vf = s.fn(t, t / s.d, s.d, T)
   for r in used do if r:FindFirstChild("HumanoidRootPart") then solve(r) end end
+  do -- soft key at 3/4 from above on the boy's face in his close shots (s2, s5): his dark hair keeps its strands
+    local k = P:FindFirstChild("FaceKey")
+    if not k then k = mk("FaceKey", 0.1, 16); k.Transparency = 1; k.PointLight.Color = Color3.fromRGB(255, 238, 214); k.PointLight.Shadows = false end
+    local on = s.name:find("^s[25] ") ~= nil
+    k.Position = (cf * CFrame.new(-2.4, 2.6, -0.5)).Position; k.PointLight.Enabled = on; k.PointLight.Brightness = KEY
+  end
   cam.CameraType = Enum.CameraType.Scriptable; cam.CFrame = cf * CFrame.Angles(0, 0, rad(90))
   cam.FieldOfView = math.deg(2 * math.atan(math.tan(rad(vf) / 2) * 9 / 16)); M.view = { cf = cf, vfov = vf }
   return string.format("%d %s set=shop", i, s.name:match("^%S+"))

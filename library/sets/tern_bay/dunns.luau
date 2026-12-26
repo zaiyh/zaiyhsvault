@@ -109,6 +109,12 @@ for _, s in { -1, 1 } do
     for c = 0, 7 do if (c * 3 + y * 10 // 1) % 9 ~= 0 then jar(sw, at_(s * 6.7, y, -5.2 + c * 1.72, s * 90 + (c % 3 - 1) * 4), nextName(), (c + s) % 4 == 0 and "MarblesSome" or "MarblesFew", c % 3 == 1 and 0.8 or nil) end end
   end
 end
+-- a jar shelf over the street window: the wall behind the boy in his close-up (lifts out with the wall in s1)
+local jo = G("JarWindow", S)
+P(jo, "Shelf", V(6.9, 0.18, 1.3), at_(-2.75, 7.92, -10.85), oak, M.Wood); P(jo, "ShelfLip", V(6.9, 0.12, 0.1), at_(-2.75, 8.03, -10.18), brassC, M.Metal)
+for _, x in { 0.4, -2.75, -5.9 } do P(jo, "Bracket", V(0.2, 0.5, 1.1), at_(x, 7.6, -10.95), oakD, M.Wood) end
+for c = 0, 3 do jar(jo, at_(-0.15 - c * 1.65, 8.01, -10.85, 180 + (c % 3 - 1) * 5), nextName(), c % 2 == 0 and "MarblesSome" or "MarblesFew", c % 2 == 0 and 0.8 or nil) end
+for i = 0, 8 do P(jo, "Flag", V(0.5, 0.42, 0.03), at_(0.45 - i * 0.8, 7.5 - (i % 2) * 0.06, -10.16) * A(0, 0, math.rad(45)), ({ C(196, 74, 60), C(240, 226, 196), C(70, 128, 150) })[i % 3 + 1], M.Fabric) end
 -- two jars that act: Toby's (dark, full) and the lady's (almost empty) stand on the counter
 local act = G("Acting", S)
 local tj = jar(act, at_(-0.4, topY, 3.7), "TOBY", "MarblesFull", 0.7); tj.WorldPivot = at_(-0.4, topY, 3.7); tj:ScaleTo(0.85)

@@ -40,7 +40,7 @@ if __name__ == "__main__":
     nl = len(glob.glob(os.path.join(a.look, "[0-9]*.jpg"))) if a.look else 0
     med = lambda L, k: float(np.median([m[k] for m in L]))
     RT = [metrics(prep(p)) for p in REF]                                                    # tune_check's sharpness / detail reference
-    RL = [metrics(prep(p)) for p in (ref_frames() or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")))]   # look_check's reference
+    RL = [metrics(prep(p)) for p in (ref_frames(a.day) or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")))]   # look_check's reference
     BANDS = {**T, "sharpness": (0.85, 1.15), "detail": (0.85, 1.15), "look sharpness": (0.85, 1.15), "look detail": (0.85, 1.62),
              "look brightness": (0.85, 1.15), "look black pts": (-3.0, 3.0), "blown white median %": (-1.0, 1.0)}
     if nl: BANDS.update({"clip sharpness": (0.85, 1.15), "clip detail": (0.85, 1.62), "clip brightness": (0.85, 1.15), "clip black pts": (-3.0, 3.0)})

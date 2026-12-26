@@ -182,7 +182,12 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   stands outside. The ground there is 0.7 above the shop floor, so the boards run on up a slight ramp under the lens.
 - First recording failed video_check on one blown-white frame (the flash as the marble lands in s4): flash cut to under
   half. s5 was near-static: the old man now walks behind the boy.
-- LIGHT BEFORE GRADE: the shop was 32% brighter than Old Souls with 12.6 points less black, and a grade search could not
-  move it off 8 misses. Lowering the mood (exposure 0 -> -0.35, contrast 0.08 -> 0.16, ambient 116 -> 84) took it to 4
-  with one hand-set grade. Run `tune_fast.py --n 0` on seven raw stills first; if brightness or black is far out, fix the mood.
+- LOOK, WHAT WORKED: a sunny set is measured with --day everywhere (tune_check, tune_fast, look_check). I first darkened
+  the shop to exposure -0.35 against his mixed day-and-night frames; the clip then failed look_check --day (brightness
+  0.78x, black +10.5) and the boy's brown hair went nearly black. The first light (exposure 0, contrast 0.08) was right.
+- Close-ups of dark hair read as too much black: a soft key at 3/4 (`FaceKey`, 0.8) in s2 and s5 fixed it, not the grade.
+- s5's wall was bare (detail 0.80x): a jar shelf and flags over the street window took its detail from 5.7 to 7.8.
+- Look stills = one per shot plus a second of the longest (12, 48, 72, 94, 110, 140), not seven with doubles.
+- Grade that got there: high GBP with low GMID (deep blacks, lifted shadows), GSOFT 0.62, SHARP 0. Still off by a hair:
+  black share on the stills +3.16 points against a limit of 3 (the clip is inside); moving it pushes crushed blacks out.
 - `studio/light.py keep|back` wraps every recording and check so the shared place's light is put back.
