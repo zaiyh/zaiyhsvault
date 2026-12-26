@@ -69,7 +69,7 @@ def main():
         cur = load(i)
         f = blur(cur, [load(j) for j in (i - 1, i + 1) if have(j) and shot_of(j) == shot_of(i)], [o for o in (-1, 1) if have(i + o) and shot_of(i + o) == shot_of(i)], a.shutter)
         f = calm(f, a.k)
-        cv2.imwrite(os.path.join(a.out, f"{i:04d}.jpg"), np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        cv2.imwrite(os.path.join(a.out, f"{i:04d}.jpg"), np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 98, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])   # 92 threw away detail the grade had kept (zaiyh 2026-12-25: "I don't see the full quality")
 
     with ThreadPoolExecutor(6) as ex: list(ex.map(one, range(a.a, b)))
     print(f"post: {b - a.a} frames -> {a.out}")

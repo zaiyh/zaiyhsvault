@@ -12,6 +12,14 @@ those win. New rejections: add here AND to the stage file they belong to.
 - Rule: no scalp shows through hair from any side, extras included. Check: a head-size still of every cast member from the
   front, back, side and above before the sheet goes out; a full-body line-up is too small to judge hair.
 
+## 2026-12-25 Streetlight after the final: zaiyh: "I need you to send the video here at its highest full budget, highest quality, because I don't see the full quality."
+- What I did: sent only the 29 MB phone copy and named the full file by its folder on the PC, which a phone cannot open. The
+  title and thumbnail did not come with the final either (they were already on the list of what a final includes).
+- Also found: post_frames.py saved the frames again at JPEG 92, and the master was made from those at 11 Mbps.
+- Rule: the final is sent with its title options and thumbnails. The master is rendered from the graded frames (JPEG 98 4:4:4,
+  PNG into the encoder, CRF 10). The chat takes 30 MB to a phone: make that copy straight from the master with a slow
+  encoder, say in the same message that it is compressed, and offer a way to get the full file off the PC.
+
 ## 2026-12-25 Streetlight final (V3 approved: "Yes, it's final"): what cost the time, about 30 h against a 4 h budget (written by me, not a rejection)
 - The town was rebuilt several times before its layout was right (streets too narrow, too empty, houses not in rows). Show a
   plan of the streets beside Old Souls and get a yes BEFORE building any house.

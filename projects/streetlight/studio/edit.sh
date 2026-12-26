@@ -25,7 +25,7 @@ print('black frames', n, 'to', count - 1, 'at', w, 'x', h)" "$N"
 # 2. sound
 sh projects/streetlight/studio/mix.sh
 # 3. the master (captions drawn by Remotion)
-npx remotion render src/index.ts BlenderFinal "out/streetlight/$NAME master.mp4" --props=projects/streetlight/blender_final.json --log=error > out/logs/sl_render.log 2>&1 || { tail -5 out/logs/sl_render.log; exit 1; }
+npx remotion render src/index.ts BlenderFinal "out/streetlight/$NAME master.mp4" --props=projects/streetlight/blender_final.json --image-format=png --crf=10 --audio-bitrate=320k --pixel-format=yuv420p --color-space=bt709 --x264-preset=slow --log=error > out/logs/sl_render.log 2>&1 || { tail -5 out/logs/sl_render.log; exit 1; }
 # 4. the phone copy: two-pass libx265, hvc1, about 29 MB (30 MB is the chat's limit)
 D=$($PY -c "import json;print(json.load(open('projects/streetlight/blender_final.json', encoding='utf8'))['count'] / 30)")
 VB=$($PY -c "print(int(min(6000, 29 * 8 * 1024 * 1024 / float('$D') / 1000 - 170)))")
