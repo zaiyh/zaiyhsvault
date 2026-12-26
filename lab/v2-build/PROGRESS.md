@@ -25,3 +25,5 @@
 - Camera kit = REBUILD. Only Star Gap and Eyes Down called its moves; the last six other videos placed cameras by hand. It takes the FIRST clear angle, not the best; it checks lens and face, never whether the hand, prop or words the line needs are visible.
 - Memory Shop's hold() = not proven: 20 of 58 shots still had a hand off after it. Treat as a starting idea, not a keeper.
 - Every other earlier "keep" (action library, light recipe, checks, recorder) goes through the same test.
+
+- verdicts.md written: proof-based keep/rebuild list, overrides audit section 6. Audit and research done; references still running. Next: design, then build.
