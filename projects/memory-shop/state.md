@@ -1,6 +1,10 @@
 # Memory Shop: state
 
-**2026-12-27 midday: the second full version was sent to zaiyh, NOT PASSED (reviewer score 40, total 50, 0 critical). Shed flicker fixed. Waiting for his answer; `v3_yes` is empty.**
+**2026-12-27: FINAL approved by zaiyh ("approved give me a titles and thumbnail"), with the reviewer's FAIL (40) told to him first.** Not uploaded: uploading is a separate yes.
+Titles offered: Never Sell Your Worst Day (bicycle emoji, his script-stage pick), Don't Sell Your Bad Memories, This Shop Buys Your Memories. Thumbnails offered: `renders/memory-shop/Memory Shop thumbnail A - Toby.jpg` (recommended), `... B - Mr Dunn.jpg`; waiting for his pick.
+Thumbnail stills: `studio/thumbs.py full` + `studio/thumbs.lua`.
+
+**2026-12-27 midday: the second full version was sent to zaiyh, NOT PASSED (reviewer score 40, total 50, 0 critical). Shed flicker fixed. He approved it.**
 File: `renders/memory-shop/Memory Shop FINAL.mp4` and `... FINAL master.mp4`; the 08:52 version is kept beside them. Newest file in `reviews/` is its review.
 If he wants fixes, cheapest first: captions up in s32 and s43 and off frame 2051 (RAISED in make_captions.py); face light in s44, s46, s51; stripes on Mum in s34; tags with text in s40; s33, s35, s48 clearer.
 Regrading the shed takes ~18 min, the render ~15. Arms stay for another video (his words, 2026-12-27). Render with `studio/edit.sh`.
