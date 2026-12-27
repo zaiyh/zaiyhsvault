@@ -5,7 +5,7 @@ import numpy as np, imageio_ffmpeg
 SR, FPS = 48000, 30
 # sound, start s, dB, longest s
 SFX = [("room_tone", 0, -26, 99), ("click", 0.42, -12, 1), ("click", 0.72, -12, 1), ("click", 1.02, -12, 1), ("click", 2.33, -10, 1),
-       ("step_2", 2.84, -10, 1), ("step_3", 3.25, -20, 1), ("step_2", 3.68, -10, 1), ("step_3", 4.10, -20, 1),   # s3: hand on a desk, a step, hand on the next, a step
+       ("step_2", 2.84, -10, 1), ("step_3", 3.25, -20, 1), ("step_2", 3.82, -10, 1), ("step_3", 4.10, -20, 1),   # s3: hand on a desk, a step, hand on the next, a step
        ("marker_write", 0.2, -28, 99), ("click", 5.14, -9, 1), ("click", 5.49, -9, 1),
        ("school_hall", 6.57, -22, 1.9), ("tiny_feet", 8.48, -14, 0.5), ("marker_write", 11.14, -12, 1.15)]
 def load(p):

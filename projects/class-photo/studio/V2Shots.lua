@@ -196,11 +196,11 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
 end)
 shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: he walks the front row towards the lens and his hand lands on each desk; it stays planted while the body goes past, then lifts to the next
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 14.4, 4.95, 3.7 }; local x = q[1] + q[3] * t
-  local hx = key(t, { 0.4, 15.2, 0.92, 18.7, 1.24, 18.7, 1.7, 21.6 }); local up = math.sin(math.pi * clamp((t - 0.4) / 0.52)) + math.sin(math.pi * 0.5 * clamp((t - 1.24) / 0.3)); local land = math.max(math.sin(math.pi * clamp((t - 0.05) / 0.25)), math.sin(math.pi * clamp((t - 0.88) / 0.25)))
-  put(b, x, q[2], 0, 90, gait(b, "walk", x - q[1], 1, { BF = 4 * land, BS = 5 * land, HT = -14 + 22 * clamp(up), HU = 6 - 8 * land })); face(b, counting(T))
-  reach(b, "R", W(hx, 3.2, 1.95 + 0.9 * up), 1)
-  local c = _G.CAM3 or { 24.6, 9.6, 4.9, 15.0, 3.9, 2.9, 52 }
+  local q = _G.B3 or { 14.0, 4.75, 3.7 }; local x = q[1] + q[3] * t
+  local hx = key(t, { 0.4, 15.0, 1.0, 19.5, 1.42, 19.5, 1.72, 21.8 }); local up = math.sin(math.pi * clamp((t - 0.4) / 0.6)) + math.sin(math.pi * 0.5 * clamp((t - 1.42) / 0.3)); local land = math.max(math.sin(math.pi * clamp((t - 0.05) / 0.25)), math.sin(math.pi * clamp((t - 0.96) / 0.25)))
+  put(b, x, q[2], 0, 90, gait(b, "walk", x - q[1], 1, { BF = 4 * land, BS = 5 * land, HT = -22 + 16 * clamp(up), HU = 13 - 8 * land })); face(b, counting(T))
+  reach(b, "R", W(hx, 2.5, 2.02 + 1.3 * up), 1)
+  local c = _G.CAM3 or { 22.0, 12.0, 6.2, 13.3, 1.8, 2.75, 52 }
   local g = V(0.92 * (x - q[1]), 0, 0)   -- the lens backs off with him
   return move(W(c[1], c[2], c[3]) + g, W(c[4], c[5], c[6]) + g, 0.03, u, T, 0.3), c[7]
 end)
