@@ -1118,7 +1118,7 @@ do
       for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
         local g = Instance.new("SurfaceGui"); g.Face = face; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 300; g.LightInfluence = 0.6; g.Parent = q
         local c = Instance.new("Frame"); c.Size = UDim2.fromScale(1, 1); c.BackgroundTransparency = 1;  c.Parent = g; local fl = face == Enum.NormalId.Left and 1 or -1
-        local function f(x, yy, w, h, r) local e = Instance.new("Frame"); e.AnchorPoint = Vector2.new(0.5, 0.5); e.Position = UDim2.fromScale(0.5 + fl * x, yy); e.Size = UDim2.fromScale(w, h); e.Rotation = fl * (r or 0); e.BorderSizePixel = 0; e.BackgroundColor3 = rgb(244, 248, 250); e.BackgroundTransparency = 0.38; e.Parent = c; local u = Instance.new("UICorner"); u.CornerRadius = UDim.new(0.45, 0); u.Parent = e end
+        local function f(x, yy, w, h, r) local e = Instance.new("Frame"); e.AnchorPoint = Vector2.new(0.5, 0.5); e.Position = UDim2.fromScale(0.5 + fl * x, yy); e.Size = UDim2.fromScale(w, h); e.Rotation = fl * (r or 0); e.BorderSizePixel = 0; e.BackgroundColor3 = rgb(244, 248, 250); e.BackgroundTransparency = 0.74; e.Parent = c; local u = Instance.new("UICorner"); u.CornerRadius = UDim.new(0.45, 0); u.Parent = e end
         f(0, 0.74, 0.46, 0.3); f(-0.2, 0.42, 0.11, 0.28, -9); f(-0.07, 0.36, 0.115, 0.36, -3); f(0.065, 0.37, 0.115, 0.35, 3); f(0.195, 0.44, 0.1, 0.25, 9); f(0.35, 0.64, 0.12, 0.27, 48) end
       return q end)
     q.Size = V(0.02, 1.3 * k, 1.1 * k); q.CFrame = CFn(xz(-11.06, z, y))
@@ -1280,6 +1280,10 @@ end
 local function kitchen(T, door) lateClock(); setp(TB.Home.Sway_TableLamp.Bulb.Lamp, "Color", rgb(255, 194, 120))
   for _, d in TB.Home:GetDescendants() do if d.Name == "Dado" and d:IsA("BasePart") then setp(d, "Color", rgb(70, 92, 74)) elseif d.Name == "Ceiling" and d:IsA("BasePart") then setp(d, "Color", rgb(214, 190, 150)) elseif (d.Name == "InS" or d.Name == "InE" or d.Name == "InW" or door and d.Name == "InN") and d:IsA("BasePart") then setp(d, "Color", rgb(206, 164, 108)) end end   -- dark green lower wall, as in Old Souls' birthday room
   sways("Home", 3.5, T); steam("k", xz(112.4, 249.9, KF + 4.6), T); local D = KIT.BackDoor; local h = D:GetAttribute("Hinge"); if door then movem(D, h * ANG(0, rad(-door), 0)) end end
+local function smallLight(id, pos, col, range, B)
+  local q = prop("L_" .. id, function() local p = part(nil, V(0.1, 0.1, 0.1), CFn(), col); p.Transparency = 1; p.CastShadow = false; local l = Instance.new("PointLight"); l.Shadows = false; l.Parent = p; return p end)
+  q.Position = pos; q.PointLight.Color = col; q.PointLight.Range = range; q.PointLight.Brightness = B
+end
 local function noCloth() for _, q in SWAY.Home do if q[4] == "Sway_Cloth" then q[1]:PivotTo(CFn(0, -900, 0)) end end end   -- the washing is in: it hung across the window
 local function plate(cf) local m = prop("Plate", function() local m = newM(); part(m, V(0.09, 1.25, 1.25), ANG(0, 0, rad(90)), rgb(246, 244, 236), CYL); for i = 0, 2 do part(m, V(0.42, 0.34, 0.42), CFn(0.24 * cos(i * 2.1), 0.16, 0.24 * sin(i * 2.1)), ({ rgb(226, 176, 92), rgb(120, 166, 92), rgb(196, 132, 80) })[i + 1], BALL) end; return m end); m:PivotTo(cf); return m end
 do
@@ -1302,11 +1306,12 @@ do
     local h = headP(m); local a = rad(44); return push(h + V(-cos(a) * 5.6, 0.1, sin(a) * 5.6), h + V(0, 0.05, 0), 0.12, u, T, 0.6), 32
   end)
   sh(33, "looked at the shed", "blue", function(t, u, d, T)
-    kitchen(T); local m = idle("Mum", 113.7, 257.5, 116, KF, T, { HT = lerp(-40, 0, k01(t, 0, 0.42)), HU = 2, BT = lerp(-22, 4, k01(t, 0, 0.45)), RA = { lerp(20, 134, k01(t, 0.6, 0.95)), -26 }, LA = { 12, 4 } }); mface(m, "low")
+    kitchen(T); local m = idle("Mum", 112.55, 256.65, 78, KF, T, { HT = lerp(-62, -34, k01(t, 0.05, 0.5)), HU = 2 - 5 * k01(t, 0.6, 1.0), BT = lerp(-16, 4, k01(t, 0, 0.5)), RA = { 14, 4 }, LA = { 12, 4 } }); mface(m, "low")
     for _, q in SWAY.Home do if q[4] == "Sway_Cloth" then q[1]:PivotTo(CFn(0, -900, 0)) end end   -- the washing is in: it hung in front of the window
     for _, d in TB.Home.Window:GetDescendants() do if d:IsA("BasePart") and d.Position.Y > 21.75 and d.Size.Magnitude < 1.6 then setp(d, "Transparency", 1) end end   -- no herb pots in front of her
     movem(TB.Shed.Door, TB.Shed.Door:GetAttribute("Hinge") * ANG(0, rad(3.5 + 3 * sin(T * 5)), 0)); bk(1, 101.4, 273.6, GR, 110, { lean = -9, roll = T * 1.6, steer = 10 * sin(T * 2) })
-    gulls(T, 118, 246, 40); return C(91.5, 290.0, GR + 3.6, 106.2, 274.2, GR + 4.6, 0.08, u, T, 0.45, 0.2, 0), 56
+    gulls(T, 118, 246, 40); for _, d in TB.Home.Window:GetDescendants() do if d.Name == "Fold" and d.Position.X < 59986 then setp(d, "Transparency", 1) end end
+    return C(116.0, 253.25, KF + 5.3, 112.3, 260.2, KF + 4.9, 0.1, u, T, 0.45, 0.2, 0), 60
   end)
 
   sh(34, "oh not again", "kitchen", function(t, u, d, T)
@@ -1320,6 +1325,7 @@ do
     kitchen(T, 140); steam("k", xz(112.4, 246.5, KF + 4.6), T); local m = seat("Mum", 112.85, 253.9, 14, KF + 2.3, T, { BF = -2, HU = -4 + 4 * sin(T * 6), HT = lerp(-66, -61, k01(t, 0.3, 0.8)), BT = 5 * sin(T * 3), RL = 70, LL = 70, RA = { 16, 0 }, LA = { 16, 0 } }); mface(m, t < 1.35 and talks(T) and "low_talk" or "low")
     local l1, l2 = k01(t, 0.42, 0.62), k01(t, 0.86, 1.05); local b = idle("Boy", 119.2, 257.5, 226, KF, T, { HT = lerp(lerp(0, 34, l1), -6, l2), HU = lerp(lerp(2, -14, l1), 2, l2), BF = -6 * k01(t, 1.1, 1.3), BT = 7 * sin(T * 3), HOP = 0.08 * abs(sin(T * 5)) }); boyFace(b, t > 0.9 and "dread" or "worry")
     local base, st = bk(1, 117.5, 258.2, KF, 226, { roll = T * 0.9, steer = 8 * sin(T * 4), lean = 3 * sin(T * 4) }); hold(b, grip(base, st, -1), nil, 0.6)
+    smallLight("Fill35", headP(m) + V(-1.3, 0.5, -2.2), rgb(255, 214, 170), 6, 1.5)
     return C(112.3, 249.7, KF + 5.0, 115.0, 255.0, KF + 3.9, 0.02, u, T, 0.45, 0, 0.1), 80
   end)
 
@@ -1361,7 +1367,7 @@ do
   end)
   sh(38, "red bikes", "shed", function(t, u, d, T)
     local rows = t < 0.03 and 1 or t < 0.26 and 2 or t < 0.5 and 3 or 4; shed(T, { amp = 24 * math.exp(-t * 0.6), rows = rows, tag = 14 }); westFlat()
-    if t > 0.2 then setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1) end; local st = k01(t, 0.35, 0.95); local b = stand("Boy", 113.0 + 2.6 * st, 285.8, 6, SH); if st > 0 and st < 1 then gait(b, "walk", T, { k = 0.7 }) else clip(b, "breathing_idle", T) end; local dn = k01(t, 0.16, 0.42); pose(b, { RA = { lerp(168, 10, dn), 6 }, LA = { 12, 6 }, HU = 10, HT = 30 * sin(t * 4.2) }); boyFace(b, "awe")
+    setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1); local st = k01(t, 0.35, 0.95); local b = stand("Boy", 113.0 + 2.6 * st, 285.8, 6, SH); if st > 0 and st < 1 then gait(b, "walk", T, { k = 0.7 }) else clip(b, "breathing_idle", T) end; local dn = k01(t, 0.16, 0.42); pose(b, { RA = { lerp(168, 10, dn), 6 }, LA = { 12, 6 }, HU = 10, HT = 30 * sin(t * 4.2) }); boyFace(b, "awe")
     return shotCam(xz(101.6, 287.4, SH + 3.4), xz(98.8, 287.5, SH + 3.4), xz(126, 286.9, SH + 5.0), xz(126, 286.9, SH + 6.4), u, T, 0.6) * ANG(0, 0, rad(1.4 * sin(t * 3))), 68
   end)
   sh(39, "forty of them", "shed", function(t, u, d, T)
@@ -1392,8 +1398,13 @@ do
 
   sh(43, "my handwriting", "shed", function(t, u, d, T)
     shed(T, { amp = 13, tag = 20 }); local rn = k01(t, 0.45, 1.3); local x = t < 0.45 and lerp(128.2, 126.6, k01(t, 0, 0.45)) or lerp(126.6, 114.6, clamp((t - 0.45) / 0.85)); local stop = k01(t, 1.2, 1.4)
-    local b = stand("Boy", x, 285.05, 184 + 70 * (1 - k01(t, 0.4, 0.55)) - 80 * stop, SH); if t > 0.45 and t < 1.3 then gait(b, "run", T, { rate = 1.8, RA = { 70, 20 } }) else clip(b, "breathing_idle", T); pose(b, { BF = -10, HU = -8 }) end; boyFace(b, t > 1.2 and "alarm" or "worry")
-    if t < 0.45 then freeTag(b, 1.1, SH + 2.8, T, 6 + 30 * k01(t, 0.3, 0.45)) elseif t < 1.2 then local n = clamp(math.floor((x - 0.9 - 111.6) / 2.05 + 0.5), 0, 14); b:PivotTo(b:GetPivot() + V(0, 0, -0.5)); reach(b, "L", hookOf(n + 1):GetPivot().Position + V(0, -0.35, 0.3), 1) else freeTag(b, 1.1, SH + 2.75 + 0.15 * stop, T, 2) end
+    local b = stand("Boy", x, 285.05, 184 + 70 * (1 - k01(t, 0.16, 0.5)) - 80 * k01(t, 1.08, 1.4), SH); if t > 0.3 and t < 1.42 then gait(b, "run", T, { rate = 1.8, RA = { 70, 20 }, k = k01(t, 0.3, 0.56) * (1 - k01(t, 1.12, 1.42)) }) else clip(b, "breathing_idle", T); pose(b, { BF = -10, HU = -8 }) end; boyFace(b, t > 1.2 and "alarm" or "worry")
+    -- one tag all the way: held in both hands, carried in the right one while he runs, back in both hands when he stops
+    local w = clamp(1 - k01(t, 0.32, 0.54) + k01(t, 1.08, 1.34)); b:PivotTo(b:GetPivot() + V(0, 0, -0.5 * (1 - w))); solve(b); local c = b.HumanoidRootPart.CFrame; local hp = (c * CFn(0, 0, -1.2)).Position
+    local held = CFn(V(hp.X, SH + 2.8, hp.Z)) * c.Rotation * ANG(rad(-6), rad(5 * sin(T * 13)), rad(5 * sin(T * 11)))
+    if w < 1 then local n = clamp(math.floor((x - 0.9 - 111.6) / 2.05 + 0.5), 0, 14); reach(b, "L", hookOf(n + 1):GetPivot().Position + V(0, -0.35, 0.3), 1 - w) end
+    reach(b, "R", (held * CFn(0.4, -0.22, 0.24)).Position, w); if w > 0 then reach(b, "L", (held * CFn(-0.4, -0.22, 0.24)).Position, w) end
+    tag("big", (CFn(hand(b, "R") + V(0, -0.5, 0)) * c.Rotation * ANG(0, 0, rad(14 * sin(T * 12)))):Lerp(held, w), 1.1, 0)
     for i = 0, 14 do if sidx(i) - 0.8 > x - 0.5 and sidx(i) < 129.5 then local g = hookOf(i + 1); g:PivotTo(g:GetAttribute("Hinge") * ANG(rad(38) * sin(T * 13 + i), T * 9 + i, 0)) end end
     local lx = x - 5.2; return shotCam(xz(122.6, 289.4, SH + 3.5), xz(109.3, 289.0, SH + 3.4), xz(128.0, 285.0, SH + 3.1), xz(114.6, 285.0, SH + 3.1), clamp((t - 0.25) / 1.15), T, 0.9), 60
   end)
@@ -1411,6 +1422,7 @@ do
     shed(T, { amp = 9, tag = 9 }); local b = idle("Boy", RX, RZ, 90, SH, T, { BF = -5, HU = -8 }); boyFace(b, "alarm"); local cf = freeTag(b, 1.15, SH + 2.8, T, 3.2 + 3 * u, 0, nil, 1.12)
     reach(b, "R", (cf * CFn(lerp(0.75, 0.5, k01(t, 0, 0.35)), -0.62, 0.12)).Position, 1)
     local sl = prop("Slit", function() return part(nil, V(0.34, 0.016, 0.01), CFn(), rgb(84, 66, 52)) end); sl.CFrame = cf * CFn(0.1, -0.375, -0.05) * ANG(0, 0, rad(-3))
+    smallLight("Fill45", xz(RX, 290.2, SH + 3.4), rgb(255, 214, 170), 9, 0.8)
     return push(xz(RX - 0.2, 289.9, SH + 3.0), (cf * CFn(0, -0.2, 0)).Position, 0.24, u, T, 0.3), 25
   end)
 
@@ -1429,20 +1441,22 @@ do
     shed(T, { amp = 9, tag = 8 }); spin(2, T * 5); spin(3, -T * 3); local up, pull, dn = k01(t, -0.1, 0.35), k01(t, 0.75, 1.15), k01(t, 1.25, 1.65)
     local b = sat(T, { BF = -6 - 8 * dn, HU = lerp(-10, 24, up) - 40 * dn, HT = lerp(-6, 34, up) * (1 - dn), BT = 5 * sin(T * 3), RA = { lerp(24, 78, pull), lerp(12, -34, pull) }, LA = { lerp(24, 78, pull), lerp(12, -34, pull) } }, 84); boyFace(b, t > 0.55 and "tear" or "hurt")
     -- his coat on a hanger from the roof beam: hook, cord and bar in the picture, folds in the cloth
-    local ok = SD.Bench.Sway_Oilskin; movem(ok, CFn(0, -900, 0)); local hc = CFn(xz(112.35, 284.3, SH + 6.35)) * ANG(rad(4 * sin(T * 2.8)), rad(162), rad(5 * sin(T * 2.4)))
-    local co = prop("Coat", function() local m = ok:Clone(); m:SetAttribute("O_Piv", nil); m:ScaleTo(0.8); for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Fold" and d.Name ~= "Button" then d.Color = rgb(238, 196, 30) end end; return m end); co:PivotTo(hc)
+    local ok = SD.Bench.Sway_Oilskin; movem(ok, CFn(0, -900, 0)); local hc = CFn(xz(112.75, 284.3, SH + 6.3)) * ANG(rad(4 * sin(T * 2.8)), rad(162), rad(5 * sin(T * 2.4)))
+    local co = prop("Coat", function() local m = ok:Clone(); m:SetAttribute("O_Piv", nil); m:ScaleTo(0.76); local body; for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Button" then if d.Name == "Body" then body = d end; d.Color = (d.Name == "Body" or d.Name == "Sleeve" or d.Name == "Shoulders") and rgb(214, 172, 22) or rgb(186, 142, 18) end end
+      for _, sd in { -1, 1 } do for i, q in { { 0.62, 1.9, 4 }, { 0.36, 1.3, -5 } } do for _, fz in { -1, 1 } do local w = part(m, V(0.07, q[2], 0.05), body.CFrame * CFn(sd * q[1], -body.Size.Y / 2 + q[2] / 2, fz * body.Size.Z / 2) * ANG(0, 0, rad(sd * q[3])), rgb(176, 134, 18)) end end end; return m end); co:PivotTo(hc)
     local hg = prop("Hanger", function() local m = newM(); part(m, V(1.7, 0.12, 0.12), CFn(0, 0.12, 0), rgb(120, 82, 50)); part(m, V(0.07, 0.5, 0.07), CFn(0, 0.4, 0), rgb(60, 62, 70)); part(m, V(0.05, 9, 0.05), CFn(0, 5.1, 0), rgb(206, 182, 134)); return m end); hg:PivotTo(hc)
     return C(114.0, 293.4, SH + 3.6, 113.75, 284.6, SH + 3.55, 0.1, u, T, 0.45, 0.3, 0), 49
   end)
   sh(49, "and I'd sold it", "shed", function(t, u, d, T)
-    shed(T, { amp = 14, tag = 16 }); local b = sat(T, { BF = -10, HU = lerp(-26, 8, k01(t, 0.1, 0.5)), HT = lerp(-10, -56, k01(t, 0.4, 0.88)), RA = { 40, -10 }, LA = { 40, -10 } }, 60, 116.6, 285.6); boyFace(b, "hurt"); for i = 1, 15 do if i % 2 == 0 then spin(i, T * (3 + i % 3)) end end
+    shed(T, { amp = 4, tag = 16 }); local b = sat(T, { BF = -10, HU = lerp(-26, 8, k01(t, 0.1, 0.5)), HT = lerp(-10, -56, k01(t, 0.4, 0.88)), RA = { 40, -10 }, LA = { 40, -10 } }, 60, 116.6, 285.6); boyFace(b, "hurt"); for i = 1, 15 do if i % 2 == 0 then spin(i, T * (3 + i % 3)) end end
     return C(142.4, 288.4, SH + 3.0, 120, 286.2, SH + 3.0, 0.13, u, T, 0.45), 54
   end)
   sh(50, "every single", "shed", function(t, u, d, T)
     shed(T, { amp = 9, tag = 12 }); local k = t < 0.27 and 0 or t < 0.54 and 1 or 2; local i = ({ 0, 7, 13 })[k + 1]; local tt = t - k * 0.27; local x = sidx(i); local up = k01(tt, -0.08, 0.14); local age = ({ 0, 0.55, 1 })[k + 1]
-    local cf = CFn(xz(x + 0.1 * up, 285.7, SH + 3.2)) * ANG(rad(lerp(50, 4, up)), rad(6 * sin(T * 12)), rad(lerp(24, 0, up))); tag("s" .. k, cf, 1.15, age)
-    if k == 2 then local w = prop("Web", function() local m = newM(); for i = 0, 5 do part(m, V(0.012, 0.6, 0.012), ANG(0, 0, rad(i * 18)) * CFn(0, 0.3, 0), rgb(236, 236, 240)) end; for r = 1, 3 do for i = 0, 4 do local a, b = rad(i * 18), rad(i * 18 + 18); local p, q = V(-sin(a), cos(a), 0) * r * 0.17, V(-sin(b), cos(b), 0) * r * 0.17; part(m, V(0.012, (q - p).Magnitude, 0.012), CFrame.lookAt((p + q) / 2, q) * ANG(rad(90), 0, 0), rgb(236, 236, 240)) end end; return m end); w:PivotTo(cf * CFn(0.3, -0.5, 0.05)) end
+    local cf = CFn(xz(x + 0.1 * up, 285.7, SH + 3.2)) * ANG(rad(lerp(16, 4, up)), rad(6 * sin(T * 12)), rad(lerp(24, 0, up))); tag("s" .. k, cf, 1.15, age)
+    if k == 2 then local w = prop("Web", function() local m = newM(); for i = 0, 5 do part(m, V(0.012, 0.6, 0.012), ANG(0, 0, rad(i * 18)) * CFn(0, 0.3, 0), rgb(236, 236, 240)) end; for r = 1, 3 do for i = 0, 4 do local a, b = rad(i * 18), rad(i * 18 + 18); local p, q = V(-sin(a), cos(a), 0) * r * 0.17, V(-sin(b), cos(b), 0) * r * 0.17; part(m, V(0.012, (q - p).Magnitude, 0.012), CFrame.lookAt((p + q) / 2, q) * ANG(rad(90), 0, 0), rgb(236, 236, 240)) end end; for _, w_ in m:GetChildren() do w_.Transparency = 0.5 end; return m end); w:PivotTo(cf * CFn(0.3, -0.5, 0.05)) end
     local b = idle("Boy", x + 2.5, 285.1, 200, SH, T, { HU = -6 }); boyFace(b, "hurt"); hold(b, (cf * CFn(-0.55, -0.7, 0.16)).Position, nil, 0.9)
+    smallLight("Fill50", xz(x - 0.4, 288.2, SH + 3.6), rgb(255, 214, 170), 5, 0.5)
     return shotCam(xz(x - 0.6, 289.0, SH + 3.4), xz(x - 0.3, 288.5, SH + 3.35), xz(x, 285.7, SH + 3.15), xz(x + 0.1, 285.7, SH + 3.15), tt / 0.27, T, 0.4), 34
   end)
 
@@ -1471,10 +1485,6 @@ do
     movem(m, (h + d) * ANG(rad(2.5) * sin(T * 3.4), 0, rad(2) * sin(T * 2.9 + 1)))
     local l = m.BulbGlass.Lamp; setp(l, "Brightness", B); setp(l, "Range", 20); setp(l, "Shadows", true); setp(l, "Color", rgb(255, 206, 142)); for _, e in m:GetDescendants() do if e:IsA("BasePart") then setp(e, "CastShadow", false) end end   -- the shade caught its own shadow as black blocks
     Lg.Ambient = rgb(amb[1], amb[2], amb[3]); Lg.OutdoorAmbient = Lg.Ambient; setp(Lg, "EnvironmentDiffuseScale", 0.15); setp(Lg, "EnvironmentSpecularScale", 0.3)
-  end
-  local function smallLight(id, pos, col, range, B)
-    local q = prop("L_" .. id, function() local p = part(nil, V(0.1, 0.1, 0.1), CFn(), col); p.Transparency = 1; p.CastShadow = false; local l = Instance.new("PointLight"); l.Shadows = false; l.Parent = p; return p end)
-    q.Position = pos; q.PointLight.Color = col; q.PointLight.Range = range; q.PointLight.Brightness = B
   end
   -- a PointLight: a SpotLight here left a ragged weave along the shadow edge on flat cloth
   local function shadowKey(id, pos, col, range, B) smallLight(id, pos, col, range, B); prop("L_" .. id).PointLight.Shadows = true end
@@ -1506,7 +1516,7 @@ do
   end
   sh(53, "never let me", "shed", function(t, u, d, T)
     local b, m = sideHug(T, 0.8, 0); weep(m, T, t < 0.3, t > 0.2)
-    local h = headP(m); return push(h + V(0.9, 0.35, -3.7), h + V(0.15, -0.3, 0), 0.12, u, T, 0.6), 44
+    local h = headP(m); smallLight("Fill53", h + V(-1.5, 0.2, -2.4), rgb(255, 214, 170), 5, 0.75); return push(h + V(0.9, 0.35, -3.7), h + V(0.15, -0.3, 0), 0.12, u, T, 0.6), 44
   end)
 
   sh(54, "before", "shed", function(t, u, d, T)
@@ -1552,7 +1562,7 @@ do
     -- the tag hangs in front of the bar on the free side, facing us; he stands behind that grip with both hands on the knot, she has the saddle
     local g1, g2 = grip(base, st, 1), grip(base, st, -1); local g = g1.X > g2.X and g1 or g2; local sw = go > 0 and 20 * sin((t - 0.8) * 9) * math.exp(-(t - 0.8) * 1.5) or 3 * sin(T * 9)
     tag("new", CFn(g + V(0.25, -0.05, 0.42)) * ANG(0, rad(-14), rad(sw)) * CFn(0, -1.0, 0), 2, 0)
-    local b = stand("Boy", 60000 - g.X + 0.35, 282.3, 82, SH); clip(b, "breathing_idle", T); pose(b, { BF = -8 + 6 * pull, HU = 2, HT = 6 * sin(T * 4), BT = 5 * sin(T * 5) }); boyFace(b, "hurt"); local q = 0.12 + 0.4 * pull; if go < 1 then hold(b, g + V(-q, 0.1, 0.1), g + V(q, 0.1, 0.1), 0.6) end; local tw = prop("Knot", function() return part(nil, V(1, 0.06, 0.06), CFn(), rgb(206, 182, 134)) end); tw.Size = V(2 * q + 0.3, 0.06, 0.06); tw.CFrame = CFn(g + V(0, 0.12, 0.3)); if go >= 1 then tw.CFrame = CFn(0, -900, 0) end
+    local b = stand("Boy", 60000 - g.X + 0.35, 282.3, 82, SH); clip(b, "breathing_idle", T); pose(b, { BF = -8 + 6 * pull, HU = 2, HT = 6 * sin(T * 4), BT = 5 * sin(T * 5) }); boyFace(b, "hurt"); local q = 0.12 + 0.4 * pull; local dn = 1 - k01(t, 0.86, 1.22); hold(b, g + V(-q, 0.1, 0.1), g + V(q, 0.1, 0.1), 0.6); if dn < 1 then pose(b, { BF = -2, HU = 2, HT = 6 * sin(T * 4), BT = 5 * sin(T * 5), RA = { 8, 4 }, LA = { 8, 4 } }); reach(b, "R", g + V(-q, 0.1, 0.1), dn); reach(b, "L", g + V(q, 0.1, 0.1), dn) end; local tw = prop("Knot", function() return part(nil, V(1, 0.06, 0.06), CFn(), rgb(206, 182, 134)) end); tw.Size = V(2 * q + 0.3, 0.06, 0.06); tw.CFrame = CFn(g + V(0, 0.12, 0.3)); if go >= 1 then tw.CFrame = CFn(0, -900, 0) end
     local m = idle("Mum", 106.1, 281.0, 40, SH, T, { HU = -8, BT = 5 * sin(T * 2.6), LA = { 12, 4 } }); weep(m, T, false); reach(m, "R", (b.Torso.CFrame * CFn(-1.0, 1.0, 0.1)).Position, 1)
     return C(106.0, 290.6, SH + 4.4, 108.7, 283.4, SH + 2.6, 0.1, u, T, 0.45, 0, -0.3), 54
   end)
@@ -1565,9 +1575,11 @@ do
   sh(59, "a new worst day", "shed", function(t, u, d, T)
     shed(T, { amp = 9, tag = 9, k = 0.95, bench = true }); bike41({ steer = 3 * sin(T * 3) }); local tn, go = k01(t, 0.4, 0.75), k01(t, 0.95, 1.1); local b = idle("Boy", 111.2, 285.4, 172, SH, T, { BF = -7, HU = -7 + 2 * sin(T * 2.6), HT = 4 * sin(T * 2), BT = 5 * sin(T * 2.4) }); boyFace(b, "tear"); solve(b)
     -- head and eyes on the big tag between his hands; he turns it once and lets it go
-    local h = b.HumanoidRootPart.CFrame * CFn(0, -0.75, -1.3); tag("new", h * CFn(0.3 * go, -0.9 * go * go, 0) * ANG(rad(-16 + 30 * go * sin((t - 0.95) * 9)), rad(180 * tn), rad(16 * go * sin((t - 0.95) * 8))), 2, 0)
+    local h = b.HumanoidRootPart.CFrame * CFn(0, -0.75, -1.3); tag("new", h * CFn(0.3 * go, -0.9 * go * go, 0) * ANG(rad(-16 + 9 * go * sin((t - 0.95) * 9)), rad(180 * tn), rad(16 * go * sin((t - 0.95) * 8))), 2, 0)
     reach(b, "R", (h * CFn(0.55, 0.62, 0.3)).Position, 1 - go * 0.5); reach(b, "L", (h * CFn(-0.55, 0.62, 0.3)).Position, 1 - go * 0.5)
     local m = idle("Mum", 114.2, 287.8, 190, SH, T, { HU = -8, HT = 8 * sin(T * 1.8), BT = 6 * sin(T * 2) }); weep(m, T, false)
+    smallLight("Fill59", xz(106.4, 288.6, SH + 3.4), rgb(255, 214, 170), 8, 0.75); smallLight("Fill59b", xz(106.4, 283.6, SH + 3.2), rgb(255, 214, 170), 8, 0.6)
+    setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1)
     return C(104.6, 286.9, SH + 3.7, 111.0, 285.5, SH + 2.75, 0.15, u, T, 0.45, 0, -0.3), 46
   end)
 
@@ -1642,8 +1654,13 @@ function M.frame(i)
     local a = LG.Ambient; LG.Ambient = Color3.new(a.R * 0.62, a.G * 0.6, a.B * 0.66)
     local lampM = MOOD[k] == "shed" and SD.Sway_Bulb or TB.Home.Sway_TableLamp
     for _, d in lampM:GetDescendants() do if d:IsA("BasePart") then setp(d, "CastShadow", false) elseif d:IsA("Light") then setp(d, "Shadows", true); setp(d, "Brightness", d.Brightness * 1.7) end end
-    if MOOD[k] == "shed" then for i = 1, 4 do local l = SD["RowLight_" .. i].Lamp; setp(l, "Brightness", l.Brightness * 0.5) end end
-    local q = P.FaceKey; q.PointLight.Shadows = not ({ [39] = 1, [42] = 1, [45] = 1, [46] = 1 })[k]; q.PointLight.Brightness = q.PointLight.Brightness * 1.35; q.Position = (cf * CFn(-3.0, 3.2, -0.6)).Position
+    if MOOD[k] == "shed" then for i = 1, 4 do local l = SD["RowLight_" .. i].Lamp; setp(l, "Brightness", l.Brightness * 0.5) end
+      for _, d in SD.Shell:GetChildren() do if d:IsA("BasePart") and ({ Ceiling = 1, FloorBoard = 1, InE = 1, InLong = 1, InW = 1, Joint = 1, Tie = 1, Stud = 1, Rail = 1, HangRail = 1 })[d.Name] then setp(d, "CastShadow", false) end end
+      if ({ [42] = 1, [44] = 1, [45] = 1, [46] = 1, [48] = 1, [51] = 1, [53] = 1, [54] = 1, [57] = 1, [59] = 1 })[k] then for r in used do for _, d in r:GetChildren() do if d:IsA("BasePart") then setp(d, "CastShadow", false) end end end end
+      if k == 49 then for _, d in SD.Shell:GetChildren() do if d.Name == "FloorBoard" then setp(d, "Material", Enum.Material.WoodPlanks); setp(d, "Color", d.Color:Lerp(rgb(40, 22, 12), 0.4)) end end end   -- the gloss of Wood flashed at this low angle
+      -- s43, s47: the slab under the boards and his own clothes drew ridged shadow lines; only his legs keep a shadow on the floor
+      if k == 43 or k == 47 then setp(SD.Shell.Footing, "CastShadow", false); for r in used do for _, d in r:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Left Leg" and d.Name ~= "Right Leg" then setp(d, "CastShadow", false) end end end end end
+    local q = P.FaceKey; q.PointLight.Shadows = not ({ [34] = 1, [35] = 1, [38] = 1, [39] = 1, [41] = 1, [49] = 1, [58] = 1, [42] = 1, [45] = 1, [46] = 1, [50] = 1, [53] = 1, [54] = 1, [59] = 1 })[k]; q.PointLight.Brightness = q.PointLight.Brightness * 1.35; q.Position = (cf * CFn(-3.0, 3.2, -0.6)).Position
     for r in used do for _, d in r:GetDescendants() do if d:IsA("BasePart") and d:FindFirstAncestorOfClass("Accessory") then setp(d, "CastShadow", false) end end end
   else P.FaceKey.PointLight.Shadows = false end
   cam.CameraType = Enum.CameraType.Scriptable; cam.CFrame = cf * ANG(0, 0, rad(90))
