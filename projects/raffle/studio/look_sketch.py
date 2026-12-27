@@ -37,7 +37,7 @@ sc.render.resolution_x, sc.render.resolution_y = 540, 960; sc.eevee.taa_render_s
 MOOD = {"s1": ("square", (.40, .44, .50), .62, .9, .04), "s28": ("flooded hill", (.60, .70, .84), .85, 3.2, .5), "s33": ("roof", (.70, .70, .72), .70, 1.0, .22)}
 for name in ("s1", "s28", "s33"):
     if name not in _want: continue
-    k, col, st, en, u0 = MOOD[name]; LIGHT[k] = (col, st, en); want = {int(name[1:])}; AT = [u0]; s0 = shots.S[int(name[1:]) - 1]
+    k, col, st, en, u0 = MOOD[name]; LIGHT[k] = (col, st, en); want = {int(name[1:])}; AT = [u0]; s0 = next(s for s in shots.S if s["n"] == int(name[1:]))
     if name == "s1": s0["cam"]["roll"] = 11; next(a for a in s0["actors"] if a["who"] == "RaffleMan").update(a=(-49.0, 80.2, 18.85, 130), b=(-49.0, 80.2, 18.85, 130)); cardpop(); hp = Vector((-8, 58, 30)); glow.location = (-40, 70, 48); glow.rotation_euler = (hp - glow.location).to_track_quat("-Z", "Y").to_euler(); glow.data.energy = 60000; glow.data.color = (1, .86, .55)
     else: glow.data.energy = 0
     if name == "s28":

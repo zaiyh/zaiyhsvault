@@ -27,12 +27,9 @@ R = [
 ("the years you've had.", "F", "chest 2.8, front, yaw -20", f"young parents, baby / {TOWN}",
  "Two parents shuffle at the lens carrying one cake between them, thick with candles like a hedgehog; the baby in the sling kicks and reaches for it", "about ninety flames rippling; the card on the tray flapping",
  "'the years you've had' is wrong: a new baby with about ninety candles; a card as wide as the cake says 4 DAYS OLD", "0.0 mid-step; 0.4 the baby's arm goes out; 0.8 the father leans his face away from the heat", "parents: delighted and scared of dropping it; baby: laughing", "travel backwards ahead of them, gain 15%, recipe 7", "flames along the bottom edge", "087", "The baby and the forest of candles tell it without the card; card 4 DAYS OLD, letters a tenth of the picture high"),
-("They're the years you've", "F", "chest 3.0, front 3/4, yaw 30", f"old man, Baker / {TOWN}",
- "The Baker comes round his counter and puts a small cake into an old man's hands; the old man straightens his back to take it", "shop bell still swinging; bunting",
- "'the years' = a very old man, two candles, and a rosette on his chest: 93", "0.0 the cake is already between them; 0.4 the old man has it", "Baker: gentle; old man: polite", "full push 12%, recipe 2", "loaves on the counter, lower left", "091", "Rosette 93, as big as his face; two candles"),
-("got left.", "M", "neck 3.6, front, yaw -10", f"old man / {TOWN}",
- "The old man counts them, one nod, two nods, then laughs and lifts the cake like a drink", "both flames leaning; the Baker's awning flapping behind",
- "'left' = two nods, two candles", "0.0 first nod under way; 0.35 second nod; 0.6 the laugh and the lift", "old man: counting, then a wide smile", "waist push 18%, recipe 3", "the two flames, just under his chin", "052", "He is not sad: it is normal here, so the boy's one candle is the shock"),
+("They're the years you've got left.", "M", "neck 3.6, front, yaw -10", f"old man, the Baker's arms / {TOWN}",
+ "The old man takes a small cake out of the Baker's hands, which are leaving at the left edge; counts his two candles, one nod, two nods, then laughs and lifts the cake like a drink", "the Baker stepping back; both flames leaning; the awning flapping behind",
+ "'the years' = a very old man, two candles, a rosette on his chest: 93; 'left' = two nods, two candles", "0.0 the cake is already in his hands, the Baker's arms leaving; 0.35 first nod; 0.65 second nod; 0.95 the laugh and the lift", "old man: counting, then a wide smile", "waist push 18%, recipe 3", "the two flames, just under his chin", "052", "Two shots until 2026-12-26 (s6 and s7), joined because each was too fast to take in. Rosette 93, as big as his face. He is not sad: it is normal here, so the boy's one candle is the shock"),
 ("Nobody sang.", "W", "table height 2.8, from the side of the table, yaw 60", f"everyone / {PARTY}",
  "All the guests sink back from the table together, away from the boy; Gran sits down hard", "a party blower rolls off the table; the one flame",
  "'nobody' = a room full of people and a ring of space round one boy", "0.0 already sinking back; 0.5 Gran sits; 0.8 nobody moves but the flame", "guests: frightened, mouths shut", "wide PULL 14%, recipe 1", "a party hat on a plate, lower right", "000", "The boy is alone in the middle of the picture"),
@@ -123,10 +120,11 @@ R = [
 ]
 head = open(f"{P}/studio/head.md", encoding="utf-8").read().rstrip("\n")
 rows = []
+ID = [n for n in range(1, len(R) + 2) if n != 7]   # s7 became part of s6 (zaiyh 2026-12-26); every other shot keeps its number
 SEE = json.load(open(f"{P}/studio/must_see.json", encoding="utf-8")); assert len(SEE) == len(R)   # stage 3 (V2): one thing per shot
 for i, r in enumerate(R, 1):
     w, z, lens, who, does, also, pic, beats, face, cam, fg, clip, must = r
-    rows.append("| " + " | ".join([f"s{i}", w, "0", z, lens, who, does, also, pic, beats, face, cam, fg, clip, D[clip], "Yes", must, SEE[i - 1]]) + " |")
+    rows.append("| " + " | ".join([f"s{ID[i - 1]}", w, "0", z, lens, who, does, also, pic, beats, face, cam, fg, clip, D[clip], "Yes", must, SEE[i - 1]]) + " |")
 table = ("## The table\n\n| shot | words | s | size | lens | who / set | who does what | also moving | word -> picture | beats | face, mouth | camera + recipe | foreground | Old Souls clip | "
          "what the clip does, what we copy | fits? | must not change | must be seen |\n" + "|---" * 18 + "|\n")
 open(f"{P}/shots.md", "w", encoding="utf-8", newline="\n").write(head + "\n\n" + table + "\n".join(rows) + "\n")

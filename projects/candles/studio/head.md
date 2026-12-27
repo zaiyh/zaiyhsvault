@@ -2,6 +2,7 @@
 
 Title: **Never Count Your Birthday Candles 🎂**. Written 2026-12-26; zaiyh said yes to script, title and plan the same day (approval 1). The voice is made and the props are
 built; no set is built and nothing is filmed. Reads with [sets.md](sets.md), [cast.md](cast.md) and [sounds.md](sounds.md).
+35 shots: s6 and s7 were joined into s6 on zaiyh's yes (2026-12-26), and every other shot kept its number, so there is no s7.
 Seconds come from the real voice (`words.json`). s28 holds 0.97 s after "Mine.": 0.4 s of it was added by `studio/hold.py`.
 
 ## What the viewer should feel

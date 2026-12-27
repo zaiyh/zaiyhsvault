@@ -77,8 +77,8 @@ print("cast:", run(lua51(fake + rd("cast.luau")), "cast"))
 src = lua51(rd("RaffleShots.lua")).replace("local IDS = {}", "local IDS = {" + ",".join(f'["{k}"]="{k}"' for k in need) + "}")
 run("SHOTS = (function()\n" + src + "\nend)()", "RaffleShots")
 res = run(r'''
-local M = SHOTS; local o, n = { "frames " .. M.count() }, 0; local starts = {}; for a, b in M.cuts():gmatch("(s%d+) (%d+)") do starts[#starts + 1] = tonumber(b) end; starts[#starts + 1] = M.count()
+local M = SHOTS; local o, n = { "frames " .. M.count() }, 0; local starts, ids = {}, {}; for a, b in M.cuts():gmatch("(s%d+) (%d+)") do starts[#starts + 1] = tonumber(b); ids[#ids + 1] = a end; starts[#starts + 1] = M.count()
 for i = 1, #starts - 1 do local a, b = starts[i], starts[i + 1] - 1
-  for _, f in ipairs({ a, math.floor((a + b) / 2), b }) do local ok, e = xpcall(function() return M.frame(f) end, debug.traceback); if not ok then return "FAIL frame " .. f .. " shot " .. i .. ": " .. e end; n = n + 1; assert(e:find(" s" .. i .. " "), e .. " should be shot " .. i)
-    local seenp = 0; for _, m in ipairs(M.PROPS:GetChildren()) do if m:IsA("Model") then local p = m:GetDescendants()[1]; if p.CFrame.Position.Y > -900 then seenp = seenp + 1 end end end; o[#o + 1] = (f == a) and ("s" .. i .. ":" .. seenp) or nil end end
-o[#o + 1] = "ran " .. n .. " frames, faces missing: [" .. M.missing() .. "], rigs " .. #M.ACTORS:GetChildren(); M.finish(); return table.concat(o, " ")''', "play"); print(res); print("RESULT", "PASS" if "ran 99 frames, faces missing: []" in res else "FAIL")
+  for _, f in ipairs({ a, math.floor((a + b) / 2), b }) do local ok, e = xpcall(function() return M.frame(f) end, debug.traceback); if not ok then return "FAIL frame " .. f .. " shot " .. ids[i] .. ": " .. e end; n = n + 1; assert(e:find(" " .. ids[i] .. " "), e .. " should be shot " .. ids[i])
+    local seenp = 0; for _, m in ipairs(M.PROPS:GetChildren()) do if m:IsA("Model") then local p = m:GetDescendants()[1]; if p.CFrame.Position.Y > -900 then seenp = seenp + 1 end end end; o[#o + 1] = (f == a) and (ids[i] .. ":" .. seenp) or nil end end
+o[#o + 1] = "ran " .. n .. " frames, faces missing: [" .. M.missing() .. "], rigs " .. #M.ACTORS:GetChildren(); M.finish(); return table.concat(o, " ")''', "play"); print(res); print("RESULT", "PASS" if "ran 96 frames, faces missing: []" in res else "FAIL")

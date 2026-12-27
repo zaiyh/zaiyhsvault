@@ -79,7 +79,7 @@ Stage 2 page (V2), 2026-12-26. On paper only: no Studio work has happened. Built
 ## Hard list
 | shot | hard | staging | how | reference |
 |---|---|---|---|---|
-| s3, s9 | A hand closing, a hand letting go | Cut: | the hand with fingers, seen close. In s9 the ticket is already falling as we cut in. | R29, R30 |
+| s3, s8 | A hand closing, a hand letting go | Cut: | the hand with fingers, seen close. In s8 the hand opens over the basket and leaves empty. | R29, R30 |
 | s6, s28 | Hands on the gate bars | Press: | arm ends flat against the bars, each face in a gap between two bars. | R18 |
 | s11 | Hugging two crying kids | Overlap: | one kid at each side, faces to us, her arms hidden behind their backs. Never a front hug. | R21 |
 | s14 | Walking hand in hand | Overlap: | his arm end tucked behind hers. The camera sees feet and big steps. | R21, R22 |

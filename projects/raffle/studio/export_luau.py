@@ -1,6 +1,6 @@
 """Raffle: writes what Studio needs from town.py and shots.py.
   town_build.luau   the sets as parts (one Model a group), the land and the river as terrain, the signs    -> run_luau.py
-  shots_data.json   the 33 shots as player.lua reads them (build_all.py puts it inside RaffleShots.lua)
+  shots_data.json   the 32 shots as player.lua reads them (build_all.py puts it inside RaffleShots.lua)
 usage: export_luau.py"""
 import json, os, sys
 import numpy as np
