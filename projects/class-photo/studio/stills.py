@@ -12,12 +12,15 @@ code = open(D + src, encoding="utf-8").read(); assert "]======]" not in code
 try:
     assert "true" in s.luau("return tostring(workspace:GetAttribute('ClassPhoto'))"), "not Class Photo's place"
     s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; if _G.CPS then pcall(_G.CPS.finish) end local S = game.ServerStorage; local m = S:FindFirstChild('Shots') or Instance.new('ModuleScript'); m.Name = 'Shots'; m.Source = [======[\n" + code + "]======]; m.Parent = S; _G.CPS = require(m:Clone()); return 1")
+    # a locked part gets no hover box (the thin white line Studio draws round whatever the mouse is over); unlocked again at the end
+    s.luau("_G.LK = {} for _, d in workspace:GetDescendants() do if d:IsA('BasePart') and not d.Locked then d.Locked = true; _G.LK[#_G.LK + 1] = d end end return #_G.LK")
     for i in want:
-        r = s.luau(f"local r = _G.CPS.frame({i}); for _, a in game:GetService('CoreGui').DraggerUI:GetDescendants() do if a:IsA('HandleAdornment') then a.Visible = false elseif a:IsA('Highlight') then a.Enabled = false end end; task.wait(0.15); return r")
+        r = s.luau(f"local r = _G.CPS.frame({i}); for _, a in game:GetService('CoreGui').DraggerUI:GetDescendants() do if a:IsA('HandleAdornment') then a.Visible = false; a.Transparency = 1 elseif a:IsA('Highlight') then a.Enabled = false; a.OutlineTransparency = 1; a.FillTransparency = 1 end end; task.wait(0.15); return r")
         g = s.luau("local b = workspace.Actors:FindFirstChild('Boy'); if not b then return '' end local a = b['Right Arm']; local m = -math.huge; for _, x in {-.5,.5} do for _, z in {-.5,.5} do m = math.max(m, (a.CFrame * CFrame.new(a.Size.X * x, -a.Size.Y / 2, a.Size.Z * z)).Position.X) end end return string.format('right hand to glass %.2f', 31.80 - m)"); print(r, g); time.sleep(1.2 if "newface" in r else 0.5)
         im = cv2.rotate(cv2.imdecode(np.frombuffer(s.capture("still"), np.uint8), 1), cv2.ROTATE_90_COUNTERCLOCKWISE); h, w = im.shape[:2]; k = int(w * 16 / 9); im = im[max(0, (h - k) // 2):(h + k) // 2]
         cv2.imwrite(f"{O}raw/{i:05d}.jpg", cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_CUBIC), [1, 98])
 finally:
+    s.luau("for _, d in _G.LK or {} do d.Locked = false end _G.LK = nil return 1")
     s.luau("if _G.CPS then _G.CPS.finish(); _G.CPS = nil end return 1"); s.close()
 env = dict(os.environ, REC_SETGRADE=D + "setgrade_v1.json", REC_SOFT="1")
 subprocess.run([sys.executable, "scripts/roblox/grade_frames.py", O + "raw", O + "graded", "--set", "class", "--only", ",".join(map(str, want))], check=True, env=env)
