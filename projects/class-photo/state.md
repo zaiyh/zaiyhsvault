@@ -1,7 +1,7 @@
 # Class Photo: state
 
 **Now:** stage 6, first scene (s1-s8) as stills in `studio/V2Shots.lua` (`V1Shots.lua` is the rejected version); `studio/stills.py` captures any frames. zaiyh said "Yes" (2026-12-26) to one action per shot in s1, s3-s7 (end of `shots.md`).
-Stills, 2026-12-26 20:24: s1, s2, s4, s5, s6, s7, s8 passed at 80 (separate reviews). s3 fails at 60 after several restagings: a block arm pointing along desks does not read. shot_mix FAILS: s1, s3, s6 are full-body, the plan says wide (true wides of s1 and s6 were tried and failed review at 65 and 72). overlap, tech, zfight pass. Miss Hale's stern face (Hale_stern_lid, zaiyh's pick) is in s4. Next: zaiyh's answer on s3 (walks the front row, hand landing on each desk) and on keeping s1, s3, s6 full-body with two later shots made wide; then stage and review s3, then record once. No recording until then.
+Stills, 2026-12-26 21:12: s1, s2, s4, s5, s6, s7, s8 passed at 80 (separate reviews). s3 with his hand landing on each desk (zaiyh's yes) failed four reviews: 50, 45, 55, 20 (scene22, 23, 24, 27). Cause measured: his shoulder is under 1 stud above the desktop and the arm is a rigid 1.5, so it lies nearly flat and reads as pointing. overlap, tech, shot_mix, zfight pass on the current file. Sent to zaiyh: s3 walks past the blackboard ("20 desks, 20 pegs, 20 of us") instead. Next: his answer on that, and on making s14 and s23 wide (not changed); then review s3, record s1-s8 once, `studio/clip.py` joins frames, voice and sounds.
 
 **Place file:** `studio/Class Photo.rbxl`, recovered from Studio's autosave of 2026-12-26 12:06. Not on Roblox yet. Open it from the file and check the scene first.
 
