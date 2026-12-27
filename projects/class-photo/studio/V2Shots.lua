@@ -64,6 +64,7 @@ local function hand(q, side) local a = q.r[side == "R" and "Right Arm" or "Left 
 local SEEN, NEWFACE, SHOT = {}, false, nil
 local function face(q, name) local h = q.r.Face.Handle; local id = assert(FACES[name], name); if h.TextureID ~= id then h.TextureID = id end; local k = q.r.Name .. id; if not SEEN[k] then SEEN[k] = true; NEWFACE = true end end   -- a face new to this shot shows blurred for a moment: the recorder waits
 -- the Old Souls walk (Memory Shop's measured gait): straight legs on big swings, opposite arms. Driven by the DISTANCE walked, so feet never slide.
+local CASE3
 local GAIT = { walk = { 38, 32, 5, 6, 0.85 }, jog = { 46, 54, 13, 9, 0.75 } }
 local function gait(q, kind, dist, k, o)
   local g = GAIT[kind]; local s = math.sin(dist / (8 * q.k * math.sin(rad(g[1])) * (kind == "jog" and 1.3 or 1)) * math.pi * 2 + (o and o.ph or 0)); local sw = math.sign(s) * math.abs(s) ^ g[5] * k
@@ -194,13 +195,15 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from over the row's own desks, all of them in one line to Junie: he walks along it towards the lens and his hand lands on each desk; it stays planted while the body goes past, then lifts to the next
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from the door end, above the desk tops, the other rows stacked behind: he walks along it towards the lens and his hand lands on each desk; it rests while the body goes past, lifts clear and rests on the next
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 14.0, 4.75, 3.7 }; local x = q[1] + q[3] * t
-  local hx = key(t, { 0.4, 15.0, 1.0, 19.5, 1.42, 19.5, 1.72, 21.8 }); local up = math.sin(math.pi * clamp((t - 0.4) / 0.6)) + math.sin(math.pi * 0.5 * clamp((t - 1.42) / 0.3)); local land = math.max(math.sin(math.pi * clamp((t - 0.05) / 0.25)), math.sin(math.pi * clamp((t - 0.96) / 0.25)))
-  put(b, x, q[2], 0, 104, gait(b, "walk", x - q[1], 1, { BF = 8 + 5 * land, BS = 5 * land, HT = -22 + 16 * clamp(up), HU = 13 - 8 * land })); face(b, counting(T))
-  reach(b, "R", W(hx, 2.5, 2.02 + 1.3 * up), 1)
-  local c = _G.CAM3 or { 24.5, 1.3, 6.4, 13.0, 3.1, 2.6, 56 }
+  local q = _G.B3 or { 14.5, 4.3, 3.0 }; local x = q[1] + q[3] * t
+  for _, d in workspace.SET_CLASSROOM.Desks.r1c4:GetChildren() do if d.Name == "Pencil case" then d.CFrame = CASE3 or d.CFrame; CASE3 = d.CFrame; d.CFrame += V(0, 0, 1.0) end end
+  local hx = key(t, { 0.42, 15.35, 1.0, 18.3, 1.3, 18.3, 1.72, 18.9 }); local up = math.sin(math.pi * clamp((t - 0.42) / 0.58)); local land = math.max(math.sin(math.pi * clamp((t - 0.05) / 0.25)), math.sin(math.pi * clamp((t - 0.93) / 0.25)))
+  local g = math.sin((x - q[1]) * 2.2)
+  put(b, x, q[2], 0, 100, gait(b, "walk", x - q[1], 0.8, { BF = 1 + 5 * land, BS = 2 + 4 * land, HT = -8 + 10 * clamp(up), HU = 14 - 9 * land })); reach(b, "L", W(x + 0.35 * g, q[2] + 1.05, 0), 1); face(b, land > 0.3 and "Boy_count_a" or "Boy_count_b")
+  reach(b, "R", W(hx, 2.75 + 0.35 * up, 2.3 + 0.22 * up), 1)
+  local c = _G.CAM3 or { 24.7, 8.0, 6.1, 12.9, 2.5, 2.7, 52 }
   local g = V(0.92 * (x - q[1]), 0, 0)   -- the lens backs off with him
   return move(W(c[1], c[2], c[3]) + g, W(c[4], c[5], c[6]) + g, 0.03, u, T, 0.3), c[7]
 end)
