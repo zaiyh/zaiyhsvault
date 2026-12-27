@@ -34,10 +34,10 @@ assert not odd, odd
 count = 2097                                             # every recorded frame; s63 goes black by itself at 68.4 s
 caps.append({"w": "", "f": round(68.39 * FPS)})           # the last word goes with the picture, not on the black
 json.dump(caps, open(os.path.join(HERE, "captions.json"), "w", encoding="utf8"), indent=0)
-# the note is read in these shots: the word goes to the top so it never sits on the handwriting
-RAISED = ["s42", "s44", "s45", "s50", "s56", "s57", "s59"]
+# the note, the jar's name or his mouth is what these shots show: the word goes to the top, clear of it
+RAISED = ["s5", "s18", "s20", "s63", "s42", "s44", "s45", "s50", "s56", "s57", "s59"]
 CUTS = [(l.split()[0], int(l.split()[1])) for l in open(os.path.join(HERE, "..", "..", "out", "memory-shop", "all_cuts.txt")) if l.strip()]
-raised = [[f, CUTS[i + 1][1] - 1] for i, (c, f) in enumerate(CUTS) if c in RAISED]; assert len(raised) == len(RAISED)
+raised = [[f, (CUTS + [("end", 2051)])[i + 1][1] - 1] for i, (c, f) in enumerate(CUTS) if c in RAISED]; assert len(raised) == len(RAISED)
 json.dump({"frames": "blender/memory-shop", "count": count, "captions": caps, "audio": "audio/memory-shop.wav", "captionStyle": "oldsouls", "raised": raised},
           open(os.path.join(HERE, "blender_final.json"), "w", encoding="utf8"))
 print(f"{len(caps) - 1} captions, {count} frames ({count / FPS:.2f} s); capitals: {', '.join(sorted({c['w'] for c in caps if c['w'] != c['w'].lower()}))}")

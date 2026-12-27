@@ -385,3 +385,11 @@ PointLight in front left square edges on skin.
 - A lamp shade with black blocks or speckle is catching its own shadow: CastShadow off on every part of the lamp, and if specks stay, Shadows off on the bulb and a short Range (7-8).
 - The shadow light for backs and cloth: a PointLight with Shadows on, on the lens side and about 6 studs up. A SpotLight there left a ragged weave on flat cloth, and a light skimming along
   the surface left stripes. Specks on hair and neck: CastShadow off on the hair accessory (Memory Shop s52).
+
+## Flicker in rooms with a swinging lamp (Memory Shop shed, 2026-12-27)
+- video_check only sees whole-picture jumps. Floor flashes, ridged lines on cloth and a pose that snaps in one frame pass it: compare each frame with the average of its two neighbours, shot by shot, and look at the highest scores at full size.
+- A shadow lamp that swings makes flat surfaces shade themselves: CastShadow off on the floor boards, the slab UNDER them, ceiling, beams and inner walls; the outer shell keeps casting so no daylight leaks. Bikes and people still cast.
+- Ridged lines on a sleeve: CastShadow off on the whole character except the legs, which keep the shadow on the floor.
+- Wood at a low angle under a lamp flashed for single frames; WoodPlanks, darkened to match, did not.
+- A held prop goes dark as it turns: a small shadowless light on the lens side. A gait starts and ends through its `k` weight, never by switching clips in one frame.
+- shot_mix.luau reads the build Studio loaded last: run overlap_check first after a rebuild.
