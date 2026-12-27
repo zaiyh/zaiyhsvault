@@ -21,9 +21,19 @@ def puff():                                                         # cheeks ful
     im.paste((226, 112, 100), (0, 0), g.filter(ImageFilter.GaussianBlur(12 * K))); d = ImageDraw.Draw(im)
     for s in (-1, 1): F.brush(d, F.bez([(X(s, 30), 300), (X(s, 54), 322), (X(s, 86), 322), (X(s, 112), 296)]), 5, 10, 6, F.INK); F.brush(d, F.bez([(X(s, 34), 344), (X(s, 40), 362), (X(s, 44), 372), (X(s, 40), 388)]), 2, 5, 2, F.INK)
     return im.resize((1024, 1024), Image.LANCZOS)
+def arcs(d, X, y, w, h, t, ink):                                    # laughing eyes: two arches
+    for s in (-1, 1): F.brush(d, F.bez([(X(s) - w, y), (X(s) - w * .5, y - h), (X(s) + w * .5, y - h), (X(s) + w, y)]), t * .5, t, t * .5, ink)
+def laugh():
+    im = Image.open(os.path.join(R, "assets/roblox/talkfaces/memory-shop/QOldMan_calm.png")).convert("RGB").resize((512 * K,) * 2, Image.LANCZOS); sk = im.getpixel((256 * K, 200 * K))
+    d = ImageDraw.Draw(im); [d.rectangle([a * K, 226 * K, b * K, 322 * K], fill=sk) for a, b in ((98, 222), (290, 414))]; d.rectangle([200 * K, 392 * K, 312 * K, 424 * K], fill=sk)
+    arcs(d, lambda s: 256 + s * 96, 284, 46, 46, 11, (42, 30, 32)); mouth(im, "grin", 256, 398, (70, 44, 38), 1.0); return im.resize((1024, 1024), Image.LANCZOS)
+def baby():
+    im = F.kid("grin").resize((512 * K,) * 2, Image.LANCZOS); X = lambda s, x: 260.5 + s * x
+    for s in (-1, 1): F.erase(im, (min(X(s, 14), X(s, 150)), 180, max(X(s, 14), X(s, 150)), 352), F.SKIN, 14)
+    arcs(ImageDraw.Draw(im), lambda s: 260.5 + s * 74, 318, 34, 44, 13, F.INK); return im.resize((1024, 1024), Image.LANCZOS)
 if __name__ == "__main__":
     N = ("grin", "unsure", "puff")
-    if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, [f"Boy_{n}" for n in N]); sys.exit()
+    if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, [f"Boy_{n}" for n in N] + ["Old_laugh", "Baby_laugh"]); sys.exit()
     S = Image.new("RGB", (900, 230))
     for i, n in enumerate(N): im = puff() if n == "puff" else F.kid(n); im.save(os.path.join(D, f"Boy_{n}.png"), optimize=True); S.paste(im.crop((140, 320, 900, 920)).resize((296, 226)), (i * 300, 0))
-    S.save(os.path.join(D, "preview.jpg"), quality=90); print("drawn")
+    S.save(os.path.join(D, "preview.jpg"), quality=90); laugh().save(os.path.join(D, "Old_laugh.png"), optimize=True); baby().save(os.path.join(D, "Baby_laugh.png"), optimize=True); print("drawn")

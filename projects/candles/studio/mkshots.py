@@ -4,10 +4,10 @@ D = "projects/candles/studio/"
 v=open('projects/class-photo/studio/V2Shots.lua',encoding='utf-8').read()
 h1=v[v.index('local function clamp(x)'):v.index('local function W(x, y, z)')]; h2=v[v.index('local function key(t, k)'):v.index('---------------------------------------------------------------- actors')]
 h3=v[v.index('local A = workspace:FindFirstChild("Actors")'):v.index('---------------------------------------------------------------- the class: nineteen')]
-h3=h3.replace('local c = a:GetAttribute("Leg") and r[a:GetAttribute("Leg")] or r.Head','local c = r[a:GetAttribute("Leg") or a:GetAttribute("On") or "Head"]').replace('local r = CAST[who]:Clone(); r.Name = name','local r = CAST[who]:Clone(); r.Name = name; if name == "Baby" then r:ScaleTo(0.36); for _, n in { "Wear ca_party", "Hair" } do local h = r:FindFirstChild(n); if h then h:Destroy() end end end; for _, d in r:GetDescendants() do if d:IsA("BasePart") then d.Locked = true end end')
+h3=h3.replace('local c = a:GetAttribute("Leg") and r[a:GetAttribute("Leg")] or r.Head','local c = r[a:GetAttribute("Leg") or a:GetAttribute("On") or "Head"]').replace('local r = CAST[who]:Clone(); r.Name = name','local r = CAST[who]:Clone(); r.Name = name; if name == "Baby" then r:ScaleTo(0.5); for _, n in { "Wear ca_party", "Hair" } do local h = r:FindFirstChild(n); if h then h:Destroy() end end end; for _, d in r:GetDescendants() do if d:IsA("BasePart") then d.Locked = true end end')
 h3=h3.replace('pose(q, CF(x, z +','pose(q, CF(OX + x, z +').replace('local function walk(q, dist, w, k, o)','local function stride(q, dist, w, k, o)')
 ids={}
-for f in ('class-photo','candles'): ids.update({k:v_ for k,v_ in json.load(open(f'assets/roblox/talkfaces/{f}/ids.json')).items() if k.startswith('Boy')})
+for f in ('class-photo','candles'): ids.update({k:v_ for k,v_ in json.load(open(f'assets/roblox/talkfaces/{f}/ids.json')).items() if k.startswith(('Boy','Old','Baby'))})
 e=json.load(open('assets/roblox/talkfaces/eyesdown/ids.json')); m=json.load(open('assets/roblox/talkfaces/memory-shop/ids.json'))
 ids.update({k:x for k,x in e.items() if k.startswith(('Mom','Kemp'))}); ids.update(m)
 F='local FACES = { '+', '.join(f'{k} = "{x}"' for k,x in sorted(ids.items()))+' }\n'
