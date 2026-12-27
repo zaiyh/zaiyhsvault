@@ -1,5 +1,10 @@
 # Memory Shop: state
 
+**2026-12-27 08:52: the full video was sent to zaiyh, NOT PASSED (reviewer 45, 0 critical, 9 major). Waiting for his answer; `v3_yes` is empty.**
+File: `renders/memory-shop/Memory Shop FINAL.mp4` (phone copy) and `... FINAL master.mp4`. Review: `reviews/2026-12-27 0852 Memory Shop FINAL master.md`.
+If he wants fixes: captions off the jar label (s18, s63) and his mouth (s5) through RAISED in make_captions.py; stripes on Mum (s34, s53, s54);
+s33, s35, s48 clearer; s14 handprints; s38 pull cord. Arms stay for another video (his words, 2026-12-27). Render with `studio/edit.sh`.
+
 **Now:** stage 6, the scenes after the first. Next: hard samples by the V2 loop, in this order: the hug, the note with the boy's face, the kitchen light. Each passes the
 reviewer as a still before the other weak shots are touched. Written from the project files at the switch to V2, 2026-12-26; the chat that makes this video corrects it if
 something is newer.
