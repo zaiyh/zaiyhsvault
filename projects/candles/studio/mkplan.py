@@ -43,14 +43,14 @@ R = [
  "The Baker, by the street door, his cap already in his hands, shakes his head once", "the door still swinging behind him; coats on hooks",
  "'got it wrong' is answered: he didn't", "0.0 the head already turning; 0.4 it stops, eyes on her", "Baker: sorry, eyes on her", "ots push 9%, fov 38, recipe 4", "Mum's yellow shoulder, lower right", "113", "The Baker knows. It is the first clue"),
 ("and she carried it back", "F", "chest 3.0, walking backwards in front of her, yaw 0", f"Mum, Boy / {PARTY}",
- "Mum hurries at the lens with the cake held high; the boy climbs down and starts after her", "the flame streaming back; guests' heads following",
+ "Mum hurries at the lens with the cake at her belt, the flame under her chin; the boy climbs down and starts after her", "the flame streaming back; guests' heads following",
  "'carried it back' = she takes it away from him", "0.0 mid-stride; 0.4 her smile is gone, the boy already after her", "Mum: the smile gone the moment her back is to them", "travel backwards ahead of her, gain 15%, recipe 7", "the one flame near the lens", "087", "Only we see the smile drop"),
 ("to the kitchen.", "W", "table height 2.6, from behind the boy's side, looking at the kitchen door", f"Mum, Boy, Gran / {PARTY}",
  "Mum backs through the open kitchen door with the cake; the boy runs up behind her and the door swings shut on him", "door swinging, light through it sweeping the floor",
  "'the kitchen' = through the open door, brightly lit and right behind her, a white cake box with a yellow ribbon", "0.0 the door is wide open, the box in full view, she is backing in past it; 0.8 it swings shut on the boy", "boy: from the side, worried", "wide push 14%, recipe 1", "a corner of the table and cups", "119", "THE PLANT: the box is a sixth of the picture wide and seen for 0.8 s, bow tied"),
 ("When she came out,", "F", "chest 3.0, front, yaw -15", f"Mum / {PARTY}",
  "The door bumps open and Mum comes out behind a blaze of light, leaning back from it", "behind her the same white box, its bow now undone; the glow running up the walls and the paper chains",
- "'came out' = the whole room turns gold", "0.0 the door already opening; 0.5 she clears it; 0.9 she lifts the cake higher", "Mum: proud, out of breath", "travel backwards ahead of her, gain 15%, recipe 7", "door frame, both edges", "087", "Second clue: yellow icing smeared on her WHITE cuffs, near the lens; the box behind her has been opened"),
+ "'came out' = the whole room turns gold", "0.0 the door already opening; 0.5 she clears it; 0.9 she leans further back from the heat, the cake at her belt", "Mum: proud, out of breath", "travel backwards ahead of her, gain 15%, recipe 7", "door frame, both edges", "087", "Second clue: yellow icing smeared on her WHITE cuffs, near the lens; the box behind her has been opened"),
 ("it had forty-one.", "I", "cake height 3.4, straight on, Mum's face behind it", f"Mum / {PARTY}",
  "She lands the cake at the lens: rings of YELLOW candles up the dome, all lit", "41 flames; wax starting to run; her hair lifting in the heat",
  "'forty-one' = the same cake, now full of yellow", "0.0 already landing; 0.4 it stops; 0.8 the flames settle", "Mum: smiling, eyes wet", "insert push 27%, roll 1.5, recipe 5 (an action beat)", "the front ring of candles", "004", "All 41 are yellow. No blue one"),
@@ -123,10 +123,11 @@ R = [
 ]
 head = open(f"{P}/studio/head.md", encoding="utf-8").read().rstrip("\n")
 rows = []
+SEE = json.load(open(f"{P}/studio/must_see.json", encoding="utf-8")); assert len(SEE) == len(R)   # stage 3 (V2): one thing per shot
 for i, r in enumerate(R, 1):
     w, z, lens, who, does, also, pic, beats, face, cam, fg, clip, must = r
-    rows.append("| " + " | ".join([f"s{i}", w, "0", z, lens, who, does, also, pic, beats, face, cam, fg, clip, D[clip], "Yes", must]) + " |")
+    rows.append("| " + " | ".join([f"s{i}", w, "0", z, lens, who, does, also, pic, beats, face, cam, fg, clip, D[clip], "Yes", must, SEE[i - 1]]) + " |")
 table = ("## The table\n\n| shot | words | s | size | lens | who / set | who does what | also moving | word -> picture | beats | face, mouth | camera + recipe | foreground | Old Souls clip | "
-         "what the clip does, what we copy | fits? | must not change |\n" + "|---" * 17 + "|\n")
+         "what the clip does, what we copy | fits? | must not change | must be seen |\n" + "|---" * 18 + "|\n")
 open(f"{P}/shots.md", "w", encoding="utf-8", newline="\n").write(head + "\n\n" + table + "\n".join(rows) + "\n")
 print(len(R), {z: sum(1 for r in R if r[1] == z) for z in "WFMIC"})

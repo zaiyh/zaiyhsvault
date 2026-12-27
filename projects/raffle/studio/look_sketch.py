@@ -20,13 +20,14 @@ def cardpop():                                             # s1: the ticket is t
     s0["cam"]["aim"] = (-50, 82.0, 20.9); n_ = mat((250, 130, 32), .25).node_tree.nodes["Principled BSDF"]; n_.inputs["Emission Strength"].default_value = .75
     for o in bpy.data.objects:
         if o.type == "FONT" and o.data.body == "TOWN RAFFLE": o.data.materials[0] = mat((128, 138, 130))
+LINING = False                                             # the empty pocket hangs out in s33 only
 _actor = actor
 def actor(a, u, t):
     m = _actor(a, u, t)
     if a["who"] == "Boy": keep(mesh("hood", [("ball", sized(m["torso"] @ T(0, -.4, 1.12), (2.3, 1.1, 1.1)))], (30, 58, 44)))
     P = m["torso"]
     if a["who"] == "Mum" and not a["pose"].get("sit"): keep(mesh("coat", [("box", sized(P @ T(0, 0, -.75), (2.5, 1.3, .9))), ("box", sized(P @ T(0, 0, -1.4), (2.9, 1.5, .8)))], tuple(int(v * .93) for v in MUSTARD)))
-    if a["who"] == "Mum": keep(mesh("pock", [("box", sized(P @ T(s_ * 1.0, .62, -.62), (.8, .5, .8))) for s_ in (-1, 1)], (104, 92, 40))); a["pose"].get("sit") and keep(mesh("lining", [("box", sized(P @ T(.62, .98, -.62) @ R("Y", 8), (.56, .16, .8))), ("box", sized(P @ T(.68, .98, -1.05) @ R("Y", 45), (.4, .16, .4)))], (240, 236, 224))); keep(mesh("tail", [("ball", sized(m["head"] @ T(0, -.35, .85), (.7, .7, .9)))], (74, 48, 36)))
+    if a["who"] == "Mum": keep(mesh("pock", [("box", sized(P @ T(s_ * 1.0, .62, -.62), (.8, .5, .8))) for s_ in (-1, 1)], (104, 92, 40))); LINING and keep(mesh("lining", [("box", sized(P @ T(.62, .98, -.62) @ R("Y", 8), (.56, .16, .8))), ("box", sized(P @ T(.68, .98, -1.05) @ R("Y", 45), (.4, .16, .4)))], (240, 236, 224))); keep(mesh("tail", [("ball", sized(m["head"] @ T(0, -.35, .85), (.7, .7, .9)))], (74, 48, 36)))
     if a["who"] == "Pike": keep(mesh("cape", [("box", sized(P @ T(0, -.05, -1.0 - .55 * i), (2.9 + .5 * i, 1.8 + .2 * i, .6))) for i in range(3)], CAPE))
     if a["who"] in ("Kid1", "Kid2") and not a["pose"].get("pyjamas"): h_ = m["head"]; keep(mesh("hoodup", [("ball", sized(h_ @ T(0, -.22, .2), (1.75, 1.5, 1.7))), ("cyl", sized(h_ @ T(0, -.3, 1.0), (.6, .6, .7)))], CAPE))
     if a["who"] == "PikeHome": keep(mesh("gown", [("box", sized(P @ T(0, 0, -1.9), (2.5, 1.5, 2.0)))] + [("box", sized(m[q_] @ T(0, 0, -.5), (1.35, 1.35, .9))) for q_ in ("armR", "armL")], LEMON))
@@ -43,7 +44,7 @@ for name in ("s1", "s28", "s33"):
         c = s0["cam"]; c["lens"] = tuple(float(v) for v in np.array(c["lens"]) + (-1.6, -.75, -.5)); c["aim"] = tuple(float(v) for v in np.array(c["aim"]) + (0, 0, -1.0)); c["fov"] = 42; tone((150, 146, 138), (70, 76, 88)); tone((142, 138, 130), (64, 70, 82)); [a["pose"].update(RA=(58, 16), LA=(58, 16)) for a in s0["actors"]]; flood.data.materials.clear(); flood.data.materials.append(mat((92, 116, 136)))
     cam.data.shift_y = -.13 if name == "s33" else 0
     if name == "s33":
-        GROUP["cover"] = [mesh("cover", [("box", T(0, 0, town.RIDGE) @ R("X", -math.degrees(math.atan2(7, 9))) @ T(0, 3.0, .75) @ np.diag([4.4, 4.0, .3, 1]))], (72, 80, 92))]; s0["life"] = False; s0["cam"] = shots.C((1.5, 11.8, 26.0), (.15, .35, 22.4), 0, 43); m_ = next(a for a in s0["actors"] if a["who"] == "Mum"); m_["pose"].update(RA=(16, 10), HT=(24, 24), HU=(-8, -8), BF=0, face="wistful"); m_["keys"] = None; m_["a"] = m_["b"] = (-1.45, .35, 21.3, 80); b_ = next(a for a in s0["actors"] if a["who"] == "Boy"); b_["keys"] = None; b_["a"] = b_["b"] = (1.75, .35, 21.3, 80); flood.data.materials.clear(); flood.data.materials.append(mat((112, 124, 130)))
+        GROUP["cover"] = [mesh("cover", [("box", T(0, 0, town.RIDGE) @ R("X", -math.degrees(math.atan2(7, 9))) @ T(0, 3.0, .75) @ np.diag([4.4, 4.0, .3, 1]))], (72, 80, 92))]; LINING = True; s0["life"] = False; s0["cam"] = shots.C((1.5, 11.8, 26.0), (.15, .35, 22.4), 0, 43); m_ = next(a for a in s0["actors"] if a["who"] == "Mum"); m_["pose"].update(RA=(16, 10), HT=(24, 24), HU=(-8, -8), BF=0, face="wistful"); m_["keys"] = None; m_["a"] = m_["b"] = (-1.45, .35, 21.3, 80); b_ = next(a for a in s0["actors"] if a["who"] == "Boy"); b_["keys"] = None; b_["a"] = b_["b"] = (1.75, .35, 21.3, 80); flood.data.materials.clear(); flood.data.materials.append(mat((112, 124, 130)))
     exec(compile("tt = shots.times()" + _src[1], str(_f), "exec"), globals()); (out / f"{name[0]}{int(name[1:]):02d}_{int(u0 * 100):02d}.png").replace(out / f"{name}.png")
 LINE = [("Boy", {}), ("Mum", {}), ("Pike", {}), ("Kid2", {}), ("RaffleMan", {}), ("PikeHome", {})]
 if "cast" in _want or "shapes" in _want:

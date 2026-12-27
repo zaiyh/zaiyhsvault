@@ -7,8 +7,10 @@
  "storyboard_sent": "",
  "reviewer_run": "",
  "v3_yes": "",
+ "plan_change_1": "zaiyh 2026-12-26: \"Ok\", answering \"Are you OK with both changes, and should I start the rough timed versions?\" (s11 and s13: Mum carries the cake at belt height, not held high)",
  "sent": {
   "cake-test.jpg": "looked at the sheet (each picture 360 px wide) and s36 at full size: holes, wax crumbs and the blue candle readable at 360 px wide; plain test pictures, not the look",
-  "look.jpg": "2026-12-26 stage 2 look page, on paper: plain-block Blender sketches, not the look. Whole page looked at at 620 px wide; sketches looked at in colour and in black and white at 120 px. Reviewer who did not know the story described the FIRST sketches; the changed ones were not shown to it again. Known: Mum's held-out hand hardly shows in s36; belt-height carry in s11/s13 needs his yes."
+  "look.jpg": "2026-12-26 stage 2 look page, on paper: plain-block Blender sketches, not the look. Whole page looked at at 620 px wide; sketches looked at in colour and in black and white at 120 px. Reviewer who did not know the story described the FIRST sketches; the changed ones were not shown to it again. Known: Mum's held-out hand hardly shows in s36; belt-height carry in s11/s13 needs his yes.",
+  "reel.jpg": "2026-12-26 stage 3 picture sheet of the timed reel: one frame per shot read back from the finished file, looked at whole at 1219 px wide. Plain blocks, NOT the look. Every shot starts on its first word (assembled from words.json). Reviewer watched the reel before the last fixes (order understood, twist understood, FAIL on pace and staging); the fixed sketches were not shown to it again. Sound not heard. Known: s6 and s7 0.65 s each; s22 to s25 long and alike; the tissue is not understood; s12 the cake is half hidden."
  }
 }
