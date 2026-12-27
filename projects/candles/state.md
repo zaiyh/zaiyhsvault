@@ -1,5 +1,10 @@
 # Candles: state
 
+**Opening built (2026-12-27, zaiyh: "Ok now finish it"):** dining room (tea) and the Baker's street, the whole cast, the boy's grin, unsure and puffed faces, and shots s1 to s14, which are the first clip (13.3 s).
+Rebuild order: `push_glb.py` ca_ props into `CA_Props`, `scripts/roblox/push_anims.py`, `studio/cast.luau`, `studio/build_sets.py dining street`, `zfight_fix.py` with ZF_ROOT=SET_DINING then SET_STREET, `studio/mkshots.py`.
+Edit `studio/shots_body.lua`, never `CAShots.lua`. Stills: `studio/stills.py`. Clip: raw recording, `grade_frames.py` with `studio/setgrade.json` and `studio/cuts_v1.txt`, then `studio/clip.py`.
+Passed: overlap_check, shot_mix, tech_check, zfight on both sets. Staging that differs from the rows, to list with the draft: s1 table moved 2.5 toward the lens; Gran does not sit in s8; no pram or cat in s4; no wax running in s14.
+
 **Now (2026-12-27):** stage 4 started on the PC that made Class Photo (zaiyh: "And since the class photo video is done we can start one video on that pc"; then "But make sure this is following the same style on Roblox studio").
 Kitchen first. Built in its own Studio place from scripts (nothing is saved as a file yet: Studio needs a first File > Save by hand). To rebuild it: `push_glb.py` for the ca_ props into `CA_Props`, `cast.luau`, then `REC_STUDIO=<id> studio/build_sets.py kitchen stand_in boy_test` and `studio/mood.py night`.
 Seen, small pictures only ([kitchen-style-check.jpg](look/kitchen-style-check.jpg)): same rooms and characters as Class Photo; holes and blue candle read; the boy stands still in test pyjamas, catalog hair 15477920750.
