@@ -1,7 +1,7 @@
 # Memory Shop: state
 
 **2026-12-27: FINAL approved by zaiyh ("approved give me a titles and thumbnail"), with the reviewer's FAIL (40) told to him first.** Not uploaded: uploading is a separate yes.
-Titles offered: Never Sell Your Worst Day (bicycle emoji, his script-stage pick), Don't Sell Your Bad Memories, This Shop Buys Your Memories. Thumbnails offered: `renders/memory-shop/Memory Shop thumbnail A - Toby.jpg` (recommended), `... B - Mr Dunn.jpg`; waiting for his pick.
+Titles offered: Never Sell Your Worst Day (bicycle emoji, his script-stage pick), Don't Sell Your Bad Memories, This Shop Buys Your Memories. Thumbnails offered: `renders/memory-shop/Memory Shop thumbnail A - Toby.jpg` (recommended), `... B - Mr Dunn.jpg`; **he picked title 1 with thumbnail A on 2026-12-27** ("Yes", answering "Do you want title 1 with thumbnail A?"). Open before upload: a listen with sound on; the right to use the two songs on YouTube.
 Thumbnail stills: `studio/thumbs.py full` + `studio/thumbs.lua`.
 
 **2026-12-27 midday: the second full version was sent to zaiyh, NOT PASSED (reviewer score 40, total 50, 0 critical). Shed flicker fixed. He approved it.**
