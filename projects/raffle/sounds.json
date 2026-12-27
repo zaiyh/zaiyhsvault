@@ -215,7 +215,7 @@
   "type": "rain_heavy",
   "t": 22.058,
   "gain": -4,
-  "dur": 4.213
+  "dur": 4.372
  },
  {
   "type": "sea_rush",
@@ -267,53 +267,53 @@
  },
  {
   "type": "waves",
-  "t": 26.271,
+  "t": 26.43,
   "gain": -8,
-  "dur": 11.04
+  "dur": 11.16
  },
  {
   "type": "wind_soft",
-  "t": 26.271,
+  "t": 26.43,
   "gain": 0,
-  "dur": 11.04
+  "dur": 11.16
  },
  {
   "type": "book_thud",
-  "t": 27.752,
+  "t": 27.911,
   "gain": -12
  },
  {
   "type": "bed",
-  "t": 28.171,
+  "t": 28.49,
   "level": -6.0,
   "fade": 2.5
  },
  {
   "type": "drip",
-  "t": 30.251,
+  "t": 30.99,
   "gain": -10
  },
  {
   "type": "drip",
-  "t": 30.851,
+  "t": 31.59,
   "gain": -12
  },
  {
   "type": "forest_birds",
-  "t": 31.331,
+  "t": 32.09,
   "gain": -14,
   "from": 19.5,
-  "len": 1.34,
+  "len": 1.08,
   "fade": 0.3
  },
  {
   "type": "spoon_mug",
-  "t": 33.641,
+  "t": 34.12,
   "gain": -14
  },
  {
   "type": "pop_soft",
-  "t": 36.056,
+  "t": 36.515,
   "gain": -18
  }
 ]

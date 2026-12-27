@@ -1,0 +1,32 @@
+{
+ "tea": {
+  "GAIN": 0.95,
+  "COOL": 0.03,
+  "LIFT": 0.1,
+  "BP": 0.01,
+  "GAMMA": 0.0098,
+  "GBP": 0.0,
+  "GMID": 0.8762,
+  "GWARM": 0.006,
+  "GSAT": -0.04,
+  "GSOFT": 0.6952,
+  "SHARP": 0.0,
+  "GRAIN": 0.0,
+  "NEUT": 0.05
+ },
+ "street": {
+  "GAIN": 0.95,
+  "COOL": 0.0,
+  "LIFT": 0.1,
+  "BP": 0.01,
+  "GAMMA": 0.0098,
+  "GBP": 0.0,
+  "GMID": 0.8762,
+  "GWARM": 0.012,
+  "GSAT": 0.0,
+  "GSOFT": 0.6952,
+  "SHARP": 0.0,
+  "GRAIN": 0.0,
+  "NEUT": 0.05
+ }
+}

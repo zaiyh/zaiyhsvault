@@ -1,0 +1,30 @@
+{
+ "overlap_check": {
+  "result": "PASS",
+  "unix": 1798388226.2304707,
+  "at": "2026-12-27 11:17:06",
+  "target": "projects/candles/studio/CAShots.lua",
+  "summary": "0 LENS shots, 0 to fix"
+ },
+ "shot_mix": {
+  "result": "PASS",
+  "unix": 1798388229.9955926,
+  "at": "2026-12-27 11:17:09",
+  "target": "projects/candles/shots.md",
+  "summary": "W31 F38 M31 C0 I0, 0 closer, part"
+ },
+ "zfight": {
+  "result": "PASS",
+  "unix": 1798388220.5120788,
+  "at": "2026-12-27 11:17:00",
+  "target": "projects/candles",
+  "summary": "set SET_STREET: zfight_scan: 836 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)"
+ },
+ "tech_check": {
+  "result": "PASS",
+  "unix": 1798388298.9514709,
+  "at": "2026-12-27 11:18:18",
+  "target": "projects/candles",
+  "summary": "tech_check: 13 shots, 13 actors, 0 images (0 warned), 0 faults"
+ }
+}

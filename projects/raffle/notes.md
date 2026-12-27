@@ -127,3 +127,10 @@ zaiyh: "Studio will probably take 10 hours to be free. So do every single thing 
 
 **Differences from the approved plan that the test showed (NOT approved yet, zaiyh asked 2026-12-26):**
 s4 the neighbour is partly at the edge; s6 camera just right of the gate instead of 60 degrees to the left, or the road cannot be seen behind the bars; s13 lens at 4.5 studs so Mum's face clears the boy; s16 the house front fills the picture, the river waits for s17-s18; s19 lens at 4 studs to see over the table; s21 pulls back 22% instead of 25% (wall behind); s25 a little wider; s28 the sign is at the right edge, not the left; s33 no yellow speck far off (the hill is behind the camera).
+
+## Voice take 2: a neighbour tells them (2026-12-27)
+- Why: Mum explained the flood, so she had known when she bought the house. zaiyh: "Yes" to a neighbour saying it.
+- Only the ending is new: take 1 up to "roof.", then a new take from "It takes" (same voice, model and tags, 2 takes, 278 credits, first one used: 105 Hz against 106 Hz before). Joined in the silence, level matched on "Mum carried me up to the roof."
+- `slow_section.py raw_a.wav words_v1.json narration.wav words.json 92 121 1.18 0.35 1.0 0.6`, VOICE_PITCH_ST=3.5. Every word before the join is where it was. voice_check PASS, 36.79 s, 201 wpm. Nobody has listened to it.
+- `neighbours()` in `shots.py` takes one neighbour who does something of his own (`TELLER`). New faces: Mum stunned, Pike polite, three townspeople talking.
+- `audio/raffle/` is not in git: take 2 is on the PC that built Class Photo. The other PC needs `narration.wav` copied, or this recipe run again.
