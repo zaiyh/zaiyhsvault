@@ -8,7 +8,7 @@ json.dump(cues, open(O + "sounds.json", "w"))
 subprocess.run([sys.executable, "scripts/mix_audio.py", "audio/candles/narration.wav", "projects/candles/words.json", O + "all.wav", "--sounds", O + "sounds.json", "--stems", O + "stem"], check=True)
 def load(n):
     w = wave.open(O + n); assert w.getsampwidth() == 2; return w.getframerate(), np.frombuffer(w.readframes(int(END * w.getframerate())), np.int16).reshape(-1, w.getnchannels()).astype(np.float32)
-sr, x = load("stem_voice.wav"); x = x + load("stem_fx.wav")[1]; ch = x.shape[1]; f = int(.12 * sr); x[-f:] *= np.linspace(1, 0, f)[:, None]; x *= min(1, 31000 / abs(x).max())   # stems: leaves out the made-up music pad
+sr, x = load("stem_voice.wav"); x = x + load("stem_fx.wav")[1]; ch = x.shape[1]; f = int(.12 * sr); x[-f:] *= np.linspace(1, 0, f)[:, None]; x *= min(1, 19500 / abs(x).max())   # stems: leaves out the made-up music pad
 with wave.open(O + "clip.wav", "wb") as v: v.setnchannels(ch); v.setsampwidth(2); v.setframerate(sr); v.writeframes(x.astype(np.int16).tobytes())
 print("sound %.2f s, peak %.2f" % (len(x) / sr, abs(x).max() / 32768))
 if sys.argv[1] != "sound":

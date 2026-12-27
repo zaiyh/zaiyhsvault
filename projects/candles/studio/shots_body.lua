@@ -2,7 +2,7 @@
 local SPOTS = {}; for k, q in { { 20, 0.93 }, { 14, 0.66 }, { 7, 0.36 } } do for i = 0, q[1] - 1 do local a = 2 * math.pi * (i + 0.5 * ((k - 1) % 2)) / q[1] - math.pi / 2; SPOTS[#SPOTS + 1] = { q[2] * math.cos(a), q[2] * math.sin(a), 1.18 - 0.42 * q[2] ^ 2.2 } end end   -- as candles_kit.spots()
 local HOME, CAKE = {}, {}
 local function clone(name, parent, k) local m = PROPS[name]:Clone(); m.Parent = parent; if k ~= 1 then m:ScaleTo(k) end; for _, d in m:GetDescendants() do if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false; d.CanQuery = false; d.Locked = true end end; return m end
-local function flame(m) for _, d in m:GetDescendants() do if d:IsA("BasePart") then d.Color = d.Name:find("core") and C(255, 226, 150) or C(240, 120, 32); if d.Name:find("core") then d.Material = Enum.Material.Neon end end end; return m end
+local function flame(m) for _, d in m:GetDescendants() do if d:IsA("BasePart") then d.Color = d.Name:find("core") and C(255, 246, 214) or C(255, 138, 36); d.Material = Enum.Material.Neon; if d.Name:find("core") then d.Size = d.Size * 1.45 else d.Transparency = 0.38 end end end; return m end
 local function noise(T, i, hz) return math.noise(T * (hz or 2.2), i * 7.31, 3.7) end
 -- kind: "one" (blue), "forty" (yellow), or a number of white candles; the cake is made once and moved. lit = share still burning
 local function cake(id, kind, x, y, z, T, o)
@@ -12,7 +12,7 @@ local function cake(id, kind, x, y, z, T, o)
     local pts = {}; if kind == "one" then pts = { { 0, 0, 1.18 } } elseif kind == "forty" then pts = SPOTS elseif kind == 2 then pts = { { -0.24, 0, 1.17 }, { 0.24, 0, 1.17 } }
     else for i = 0, kind - 1 do local r = 1.0 * math.sqrt((i + 0.5) / kind); local a = i * 2.39996; pts[#pts + 1] = { r * math.cos(a), r * math.sin(a), 1.18 - 0.42 * r ^ 2.2 } end end
     local w = kind == "one" and "ca_candle_blue" or kind == "forty" and "ca_candle_yellow" or "ca_candle_white"; for i, p in pts do c.sticks[i] = { p, clone(w, c.root, k), flame(clone("ca_flame", c.root, k)) } end
-    local g = Instance.new("Part"); g.Name = "Glow"; g.Anchored = true; g.CanCollide = false; g.CanQuery = false; g.Transparency = 1; g.Size = Vector3.one * 0.2; g.Parent = c.root; c.glow = g; local l = Instance.new("PointLight"); l.Color = C(255, 196, 112); l.Shadows = false; l.Parent = g; c.light = l; CAKE[id] = c
+    local g = Instance.new("Part"); g.Name = "Glow"; g.Anchored = true; g.CanCollide = false; g.CanQuery = false; g.Transparency = 1; g.Size = Vector3.one * 0.2; g.Parent = c.root; c.glow = g; local l = Instance.new("PointLight"); l.Color = C(255, 176, 92); l.Shadows = false; l.Parent = g; c.light = l; CAKE[id] = c
   end
   c.used = true; local M = CF(W(x, y, z)) * CFrame.Angles(rad(o.tip or 0), 0, 0); c.cake:PivotTo(M); local up = kind == "one" and 0.56 or 0.46
   for i, s in c.sticks do local p = s[1]; s[2]:PivotTo(M * CF(p[1] * k, (p[3] - 0.04) * k, -p[2] * k)); s[3]:PivotTo(M * CF(p[1] * k, (p[3] + up) * k, -p[2] * k) * CFrame.Angles(rad((o.wind or 0) + 14 * noise(T, i)), 0, rad((o.side or 0) + 14 * noise(T, i + 50)))) end
@@ -42,8 +42,9 @@ local function shot(name, set, who, fn) local i = #S + 1; S[i] = { name = name, 
 -- a cake is always carried on a wooden tray that runs through both hands (arms at 45: hands at 2.4); w = tray width
 local GRIP = 45
 local function tray(id, kind, x, y, z, T, o) o = o or {}; return cake(id, kind, x, y + 0.2, z + 0.3, T, o) end   -- both hands under the plate
-local function lamp(x, y, z, b, range, col) local q = box("Room lamp", Vector3.one * 0.2, C(255, 255, 255)); q.Transparency = 1; q.CFrame = CF(W(x, y, z)); local l = q:FindFirstChildOfClass("PointLight") or Instance.new("PointLight"); l.Shadows = false; l.Brightness = b; l.Range = range; l.Color = col or C(255, 200, 110); l.Parent = q end
-local function gift(dx, dy, open) local m = DIN.Kitchen.ca_box; m:PivotTo(home(m) + V(dx, 0.6, -dy)); local c = m:GetPivot().Position; box("Tray stand", V(2.3, 2.54, 1.7), C(96, 74, 58), Enum.Material.Wood).CFrame = CF(c.X, 1.3, c.Z); box("Tray back", V(3.2, 3.6, 0.1), C(70, 84, 66)).CFrame = CF(c.X, 4.6, c.Z - 1.15)
+local function lamp(x, y, z, b, range, col, name) local q = box(name or "Room lamp", Vector3.one * 0.2, C(255, 255, 255)); q.Transparency = 1; q.CFrame = CF(W(x, y, z)); local l = q:FindFirstChildOfClass("PointLight") or Instance.new("PointLight"); l.Shadows = false; l.Brightness = b; l.Range = range; l.Color = col or C(255, 200, 110); l.Parent = q end
+local function gift(dx, dy, open) local m = DIN.Kitchen.ca_box; m:PivotTo(home(m) + V(dx, 0.6, -dy)); local c = m:GetPivot().Position; box("Tray stand", V(2.3, 2.54, 1.7), C(96, 74, 58), Enum.Material.Wood).CFrame = CF(c.X, 1.3, c.Z); box("Tray back", V(3.0, 2.9, 0.1), C(92, 62, 44), Enum.Material.Wood).CFrame = CF(c.X, 5.0, c.Z - 1.15)
+  for q = -1, 1, 2 do box("Tray cupboard" .. q, V(1.36, 2.6, 0.08), C(126, 88, 60), Enum.Material.Wood).CFrame = CF(c.X + q * 0.72, 5.0, c.Z - 1.07); box("Tray knob" .. q, V(0.16, 0.16, 0.12), C(220, 176, 92)).CFrame = CF(c.X + q * 0.2, 4.7, c.Z - 0.98) end   -- a wall cupboard, dark enough for the white box to stand out
   if open then for q = -1, 1, 2 do local at0 = V(c.X + q * 0.3, c.Y + 0.98, c.Z + 0.55); for i = 1, 9 do local u = i / 9; local nx = V(c.X + q * (0.3 + 0.42 * u) + 0.1 * math.sin(u * 9 + q), c.Y + 0.98 + (i < 4 and 0.1 * math.sin(u * 9) or -1.9 * (u - 0.33)), c.Z + 0.55 + math.min(u * 3.2, 0.82)); box("Tray ribbon" .. q .. i, V(0.2, 0.04, (nx - at0).Magnitude + 0.05), C(250, 200, 50), Enum.Material.Fabric).CFrame = CFrame.lookAt((at0 + nx) / 2, nx); at0 = nx end end
     box("Tray lid", V(1.9, 0.16, 1.5), C(250, 246, 236)).CFrame = CF(c.X + 1.15, c.Y + 0.62, c.Z + 0.5) * CFrame.Angles(0, 0, rad(-64)) end end   -- the box undone: ribbon hanging over the edge, lid leaning on its side
 local SMEAR = { { 0, 0, 0.34, 0.2 }, { 0.22, 0.09, 0.2, 0.13 }, { -0.2, -0.08, 0.17, 0.2 }, { 0.08, -0.17, 0.12, 0.16 } }
@@ -66,7 +67,7 @@ shot("s2 one candle", "tea", "Boy", function(t, u, d, T)                        
   return lens({ 0, -5.4, 5.35 }, { 0, 1.6, 4.55 }, 40, 0.2, u, T)
 end)
 shot("s3 turning ten", "tea", "Boy", function(t, u, d, T)                             -- FULL: TEN TODAY over him; he turns to a friend, both step back from him
-  away(DIN.Table, true); away(DIN.Step, true); local k = ease(t / 0.3); local k2 = ease((t - 0.52) / 0.26)
+  lamp(-0.4, -1.6, 6.4, 0.8, 10, C(255, 226, 190), "Boy lamp");  away(DIN.Table, true); away(DIN.Step, true); local k = ease(t / 0.3); local k2 = ease((t - 0.52) / 0.26)
   local b = put(rig("Boy"), 0, 4.6, 0, 180 + 38 * k - 66 * k2, { RA = { 10 + 26 * k * (1 - k2), 4 }, LA = { 10 + 26 * k2, 4 }, HT = -16 * k + 30 * k2, BF = 6 * k, HU = 2 }); face(b, t < 0.5 and "Boy_unsure" or "Boy_worry")
   local a, c = clamp((t - 0.14) / 0.4), clamp((t - 0.5) / 0.4); local f1, f2 = rig("F1"), rig("F2")
   face(put(f1, -1.75 - 0.35 * a, 4.9 + 2.3 * a, 0, 125, stride(f1, -2.1 * a, 0.6, a > 0 and a < 1 and 1 or 0, { RA = { 40 * a, 0 }, LA = { 40 * a, 0 }, BF = -8 * a })), a < 0.4 and "Pal_unsure" or "Pal_worry"); face(put(f2, 1.75 + 0.35 * c, 5.1 + 2.3 * c, 0, 235, stride(f2, -2.1 * c, 0.6, c > 0 and c < 1 and 1 or 0, { RA = { 40 * c, 0 }, LA = { 40 * c, 0 }, BF = -8 * c })), c < 0.4 and "Kit_unsure" or "Kit_shock")
@@ -82,7 +83,7 @@ end)
 shot("s5 four days old", "street", "Mother", function(t, u, d, T)                     -- FULL: a new baby in a sling, about ninety candles
   local a = 3.4 * t; local dad, m, by = rig("Dad"), rig("Mother"), rig("F2", "Baby"); local h = ease((t - 0.45) / 0.2)
   step(dad, -1.35, 2.7 - a, a, 180, 0.5, hold({ HT = 26 * h, BS = -12 * h, BF = -10 * h })); face(dad, "Husband_glad"); step(m, 1.6, 2.9 - a, a + 1.8, 182, 0.36, { RA = { 62, -34 }, LA = { 52, -38 }, HT = 12 * S_(t, 0.9) }); face(m, t < 0.5 and "Mom_happy_talk_2" or "Mom_happy_talk_1")
-  put(by, 1.75, 2.0 - a, 1.42 + 0.06 * S_(t, 3), 196, { HU = 4 * S_(t, 3), HT = 16, RA = { 84 + 14 * S_(t, 2.6), 10 } }); face(by, "Baby_laugh"); for _, n in { "Torso", "Left Arm", "Left Leg", "Right Leg" } do by.r[n].Transparency = 1 end; for _, q in by.ride do if q[2] ~= by.r.Head and q[1]:IsA("BasePart") then q[1].Transparency = 1 end end
+  put(by, 1.75, 2.0 - a, 1.42 + 0.06 * S_(t, 3), 196, { HU = 4 * S_(t, 3), HT = 16, RA = { 128 + 16 * S_(t, 2.6), 14 } }); face(by, "Baby_laugh"); for _, n in { "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg" } do by.r[n].Transparency = 1 end; for _, q in by.ride do if q[2] ~= by.r.Head and q[1]:IsA("BasePart") then q[1].Transparency = 1 end end
   local wr = box("Sling", V(1.25, 1.15, 1.0), C(236, 226, 206), Enum.Material.Fabric, Enum.PartType.Ball); wr.Size = V(1.3, 1.3, 1.3); wr.CFrame = CF(W(1.75, 2.12 - a, 2.95)) * CFrame.Angles(0, 0, rad(18))
   tray("w90", 90, -1.35, 0.95 - a, 2.05, T, { k = 0.86, glow = 0.7, wind = 20 }); local cd = box("Card", V(2.3, 0.62, 0.08), C(252, 246, 230)); cd.CFrame = CF(W(-1.35, -0.2 - a, 2.72)) * CFrame.Angles(rad(-8), 0, 0)
   if not cd:FindFirstChild("G") then local g = Instance.new("SurfaceGui"); g.Name = "G"; g.Face = Enum.NormalId.Back; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 90; g.LightInfluence = 1; g.Parent = cd; local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(0.94, 0.86); l.Position = UDim2.fromScale(0.03, 0.07); l.BackgroundTransparency = 1; l.Text = "4 DAYS OLD"; l.TextScaled = true; l.Font = Enum.Font.LuckiestGuy; l.TextColor3 = C(120, 44, 42); l.Parent = g end
@@ -95,7 +96,7 @@ shot("s6 ninety-three", "street", "Old", function(t, u, d, T)                   
   return lens({ 0.9, -5.6, 5.1 }, { 0.05, 1.8, 3.75 }, 45, 0.2, u, T)
 end)
 shot("s8 nobody sang", "tea", "Boy", function(t, u, d, T)                             -- WIDE, pulling back: everyone backs off, Gran drops into a chair, a ring of space round one boy
-  lamp(-0.6, 0.6, 6.2, 0.85, 12); cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.9 }); local a = ease(t / 0.62); face(put(rig("Boy"), 0, 3.3, 1.2, 180, { RA = { 6, 6 }, LA = { 6, 6 }, HU = -8, HT = 34 * key(t, { 0, 0, 0.3, 1, 0.75, -1 }) }), "Boy_worry")
+  lamp(-0.6, 0.6, 6.2, 0.5, 11); lamp(0.2, 1.2, 5.6, 1.5, 5.5, C(255, 226, 190), "Boy lamp"); cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.9 }); local a = ease(t / 0.62); face(put(rig("Boy"), 0, 3.3, 1.2, 180, { RA = { 6, 6 }, LA = { 6, 6 }, HU = -8, HT = 34 * key(t, { 0, 0, 0.3, 1, 0.75, -1 }) }), "Boy_worry")
   local f1, f2, n1, n2, g = rig("F1"), rig("F2"), rig("N1"), rig("N2"), rig("Gran"); local w = a < 1 and 1 or 0; local up = { RA = { 62 * a, -6 }, LA = { 62 * a, -6 }, BF = -4 * a }
   face(put(f1, -2.6 - 2.6 * a, 4.6 + 1.6 * a, 0, 130, stride(f1, -3.2 * a, 0.6, w, up)), "Pal_worry"); face(put(f2, 2.6 + 2.8 * a, 4.6 + 1.2 * a, 0, 230, stride(f2, -3.1 * a, 0.6, w, up)), "Kit_worry")
   face(put(n1, 2.2 + 0.9 * a, 7.6 + 1.9 * a, 0, 196, stride(n1, -2.0 * a, 0.5, w, up)), "Kemp_sad"); face(put(n2, -1.6 - 0.6 * a, 7.9 + 1.7 * a, 0, 170, stride(n2, -1.8 * a, 0.5, w, up)), "Husband_sad")
@@ -103,7 +104,7 @@ shot("s8 nobody sang", "tea", "Boy", function(t, u, d, T)                       
   return lens({ 1.4, -10.2, 6.5 }, { -0.3, 4.4, 3.6 }, 62, -0.12, u, T)
 end)
 shot("s9 got it wrong", "tea", "Mum", function(t, u, d, T)                            -- MEDIUM, across the table: she pushes in, sweeps an arm at the cake, then reaches for it; a smile much too bright
-  local w = ease((t + 0.1) / 0.5); local m = rig("Mum"); local a = key(t, { 0, 0, 0.3, 0, 0.5, 1, 0.9, 1 }); local r = ease((t - 0.9) / 0.2); local sw = ease((t - 0.52) / 0.34); cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.8 })
+  local w = ease((t + 0.1) / 0.5); local m = rig("Mum"); local a = key(t, { 0, 0, 0.3, 0, 0.5, 1, 0.9, 1 }); local r = ease((t - 0.9) / 0.2); local sw = ease((t - 0.52) / 0.34); lamp(-8.6, 6.6, 6.4, 0.6, 13); cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.8 })
   put(m, lerp(-4.6, -2.0, w), lerp(4.6, 2.85, w), 0, lerp(120, 156, w) - 14 * r, stride(m, 3.4 * w, 0.5, 1 - w, { RA = { lerp(20 + 66 * a, 60, r), 44 * a * (1 - sw) - 14 * math.max(r, sw) }, LA = { lerp(12, 56, r), 6 - 14 * r }, HT = 16 * S_(t, 0.9), HU = 2, BF = 14 * r, BS = 6 * a })); face(m, ({ "Mom_happy_talk_1", "Mom_happy_talk_2", "Mom_happy_talk_1", "Mom_happy" })[math.floor(t * 7) % 4 + 1])
   face(put(rig("Boy"), 0.3, 3.4, 1.2, 214, { HT = -20, HU = 4, RA = { 10, 4 }, LA = { 10, 4 } }), "Boy_worry"); face(put(rig("N2"), -4.4, 7.6, 0, 150, { HT = -16 * w }), "Husband_lost")
   return lens({ 3.4, -5.6, 5.0 }, { -1.3, 2.4, 3.6 }, 48, 0.16, u, T)
@@ -120,19 +121,19 @@ shot("s11 carries it back", "tea", "Mum", function(t, u, d, T)                  
   return lens({ -1.7, -3.2 - 0.95 * a, 4.7 }, { 0.35, 4.6 - a, 3.3 }, 47, 0.04, u, T)
 end)
 shot("s12 to the kitchen", "tea", "Mum", function(t, u, d, T)                         -- WIDE: she backs through the doors past the white box; they swing shut on him
-  bow(true); gift(0.35, -2.3); lamp(3.4, 5.0, 6.2, 0.8, 13); doors(96 * (1 - ease((t - 0.44) / 0.2))); local a = ease((t + 0.08) / 0.52); local m, b = rig("Mum"), rig("Boy"); local y = 10.4 + 4.0 * a
-  put(m, 4.05, y, 0, 180, stride(m, -4.2 * a, 0.62, a < 1 and 1 or 0, hold({ HU = -6 }))); face(m, "Mom_uneasy"); tray("his", "one", 4.05, y - 1.75, 2.14, T, { glow = 0.6, k = 0.72, wind = -20 })
+  bow(true); gift(-0.35, -2.3); lamp(3.4, 5.0, 6.2, 0.8, 13); doors(96 * (1 - ease((t - 0.36) / 0.32))); local a = ease((t + 0.08) / 0.52); local m, b = rig("Mum"), rig("Boy"); local y = 10.4 + 4.0 * a
+  put(m, 4.75, y, 0, 180, stride(m, -4.2 * a, 0.62, a < 1 and 1 or 0, hold({ HU = -6 }))); face(m, "Mom_low"); tray("his", "one", 4.75, y - 1.75, 2.14, T, { glow = 0.6, k = 0.72, wind = -20 })
   local h = clamp(t / 0.62); step(b, 1.0 + 1.6 * h, 3.0 + 5.4 * h, 6.0 * h, 16, 0.8, { BF = 10, RA = { 70 * ease((h - 0.6) / 0.3), 0 }, LA = { 70 * ease((h - 0.6) / 0.3), 0 } }); face(b, "Boy_worry"); face(put(rig("Gran"), 0.2, 9.0, 0, 110, { HT = -20, RA = { 40, -20 }, LA = { 40, -20 } }), "Kemp_shocked")
-  return lens({ 6.7, -5.4, 4.2 }, { 4.7, 11, 3.9 }, 54, 0.14, u, T)
+  return lens({ 6.4, -5.4, 4.2 }, { 5.0, 11, 3.9 }, 54, 0.14, u, T)
 end)
 shot("s13 she came out", "tea", "Mum", function(t, u, d, T)                           -- FULL: the doors burst open, she walks out through them, and the room turns gold
-  away(DIN.Table, true); bow(false); gift(0.35, -2.3, true); lamp(1.2, 8.6, 7.6, 0.9 * ease((t - 0.12) / 0.4), 22); doors(100 * out((t + 0.05) / 0.26)); local a = 6.4 * t; local m = rig("Mum"); step(m, 4.2, 13.6 - a, a, 180, 0.62, hold({ BF = -6 - 6 * ease((t - 0.45) / 0.3), HU = 6 })); face(m, "Mom_happy_talk_2")
-  icing(m); tray("hers41", "forty", 4.2, 11.85 - a, 2.14, T, { k = 0.76, glow = 0.35, range = 9, wind = 24 }); face(put(rig("Gran"), 1.6, 8.6, 0, 100, { RA = { 90, 30 }, LA = { 90, 30 }, BF = -8 }), "Kemp_shocked")
-  return lens({ 4.6, -1.6, 3.6 }, { 4.9, 11.0, 3.7 }, 48, -0.06, u, T)
+  away(DIN.Table, true); bow(false); gift(-0.35, -2.3, true); local gd = ease((t - 0.08) / 0.4); lamp(-0.4, 7.4, 7.0, 1.1 * gd, 13, C(255, 158, 58)); lamp(10.4, 7.6, 7.0, 0.9 * gd, 11, C(255, 158, 58), "Gold lamp"); doors(100 * out((t + 0.05) / 0.26)); local a = 6.4 * t; local m = rig("Mum"); step(m, 4.75, 13.6 - a, a, 180, 0.62, hold({ BF = -6 - 6 * ease((t - 0.45) / 0.3), HU = 6 })); face(m, "Mom_happy_talk_2")
+  icing(m); tray("hers41", "forty", 4.75, 11.85 - a, 2.14, T, { k = 0.76, glow = 0.12, range = 7, wind = 24 }); face(put(rig("Gran"), 1.6, 8.6, 0, 100, { RA = { 90, 30 }, LA = { 90, 30 }, BF = -8 }), "Kemp_shocked")
+  return lens({ 4.9, -2.2, 3.7 }, { 5.3, 11.0, 3.9 }, 50, -0.06, u, T)
 end)
 shot("s14 forty-one", "tea", "Mum", function(t, u, d, T)                              -- INSERT: she lands it at the lens: rings of yellow
   local l = clamp(t / 0.36); l = clamp(l * l * (2 - l)); local z = 0.55 * (1 - l); local land = t > 0.36 and math.exp(-(t - 0.36) * 9) * math.cos((t - 0.36) * 34) or 0
-  cake("forty", "forty", 0, -0.2, 2.02 + z, T, { glow = 1.0, range = 11, wind = 26 * (1 - l) + 40 * land, tip = 3 * land }); away(DIN.Step, true); local m = rig("Mum"); put(m, 0.2, 2.75, 0, 182, { RA = { lerp(82, 46, l), -10 }, LA = { lerp(82, 46, l), -10 }, BF = lerp(2, 12, l) - 8 * ease((t - 0.6) / 0.4), HU = -4, HT = 10 * S_(t, 0.5) }); face(m, t < 0.5 and "Mom_happy_talk_1" or "Mom_happy")
+  lamp(-3.2, 7.8, 5.6, 0.7, 12, C(255, 158, 58)); lamp(3.6, 7.8, 5.6, 0.5, 12, C(255, 158, 58), "Gold lamp"); cake("forty", "forty", 0, -0.2, 2.02 + z, T, { glow = 0.45, range = 9, wind = 26 * (1 - l) + 40 * land, tip = 3 * land }); away(DIN.Step, true); local m = rig("Mum"); put(m, 0.2, 2.75, 0, 182, { RA = { lerp(82, 46, l), -10 }, LA = { lerp(82, 46, l), -10 }, BF = lerp(2, 12, l) - 8 * ease((t - 0.6) / 0.4), HU = -4, HT = 10 * S_(t, 0.5) }); face(m, t < 0.5 and "Mom_happy_talk_1" or "Mom_happy")
   face(put(rig("F1"), -3.0, 5.0 - 0.8 * l, 0, 146, { RA = { 90 * l, 20 }, LA = { 90 * l, 20 }, HU = 4, BF = 8 * l }), "Pal_shock"); face(put(rig("N2"), 3.0, 7.2, 0, 206, {}), "Husband_glad")
   icing(m); return lens({ -1.7, -5.8, 5.2 }, { 0.05, 1.2, 3.75 }, 45, 0.24, u, T, 1.5)
 end)
@@ -154,7 +155,7 @@ function M.frame(i)
   if not loaded then preload(); loaded = true end
   local T = i / FPS; local s = S[1]; for _, q in S do if math.ceil(q.t0 * FPS - 1e-4) <= i then s = q end end
   local t = math.max(0, T - s.t0); table.clear(used); OX = s.set == "street" and 300 or 100; if s.set ~= mooded then Moods.apply(s.set); mooded = s.set end
-  for id, c in CAKE do if id ~= "cap" then c.used = false else c:PivotTo(CF(0, -300, 0)) end end; for _, q in P:GetChildren() do if q:IsA("BasePart") and ((q.Name:find("^Tray") or q.Name:find("^Icing")) or q.Name:find("^Sling") or q.Name == "Card" or q.Name == "Room lamp") then q.CFrame = CF(0, -300, 0) end end
+  for id, c in CAKE do if id ~= "cap" then c.used = false else c:PivotTo(CF(0, -300, 0)) end end; for _, q in P:GetChildren() do if q:IsA("BasePart") and ((q.Name:find("^Tray") or q.Name:find("^Icing")) or q.Name:find("^Sling") or q.Name == "Card" or q.Name:find(" lamp$")) then q.CFrame = CF(0, -300, 0) end end
   away(DIN.Table, false); away(DIN.Step, false); away(DIN.Chair, false); away(DIN.Kitchen.ca_box, false); doors(0); bow(true)
   if SHOT ~= s or M.last ~= i - 1 then SHOT = s; table.clear(SEEN) end; M.last = i; NEWFACE = false; local cf, vf = s.fn(t, t / s.d, s.d, T)
   for id, c in CAKE do if id ~= "cap" then local on = c.used; if c.on ~= on then c.on = on; c.root.Parent = on and P or nil end end end

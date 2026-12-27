@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** in s1-s3 the three children share one pair of eyes, and grin, puzzled and hurt differ only by a tiny mouth and thin brows. The shop door is 5.4 studs high and an adult is about 5.4 tall, so two people hide the shop.
 **Cause:** 4 bad judgement (faces were looked at small and called fine) and 3 ignored (mistakes.md M14 faint faces, M15 sizes measured beside a person).
 **Change:** new bold faces per child, judged as a crop at the size they have in the shot. Shop and houses scaled so the door stands about 1.4 times an adult.
-**Tested:** not yet; the next take is judged on these two first.
+**Tested:** take 7, new reviewer who had not seen these notes: shop size fixed; mouths readable in every shot but s12 (fixed for take 8). The take still failed, 60/100, on other faults. zaiyh has not judged it yet.
 
 ## 2026-12-27, Class Photo, the story itself (approved script, kept for this video)
 **zaiyh:** "that story kind of makes no sense. We're gonna go with it, but please learn from that story. [...] explain it to me, because I'm lost."

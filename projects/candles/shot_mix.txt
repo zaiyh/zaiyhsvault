@@ -10,5 +10,5 @@ s9 0.81 waist
 s10 0.94 waist
 s11 0.83 waist
 s12 0.34 wide
-s13 0.52 full
+s13 0.48 full
 s14 0.96 waist
