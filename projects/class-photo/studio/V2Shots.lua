@@ -189,7 +189,7 @@ end)
 shot(2, "s2 class photo", function(t, u, d, T)                                     -- WAIST: he counts TOWARDS himself and steps back with it, so every counted child is uncovered and only the hand is over the glass
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
   local s = ease((t + 0.12) / 0.75); local land = key(t, { 0.5, 0, 0.7, 1 }); local back = key(t, { 0.88, 0, 1.08, 1 }); local step = math.sin(s * math.pi)
-  put(b, 29.75, lerp(10.0, 9.5, s), 0, 352, { RO = 4 + 18 * step, LO = 4 + 14 * step, BF = 4 + 6 * land - 12 * back, BS = 4 + 5 * step + 5 * land - 6 * back, BT = -8, HT = -8 - 6 * land + 6 * back, HU = 7 - 5 * land + 4 * back, LA = { 10 - 22 * land + 10 * back, 4 }, RA = { 90, 0 } })
+  put(b, 29.75, lerp(10.0, 9.5, s), 0, 352, { RO = 4 + 18 * step, LO = 4 + 14 * step, BF = 4 + 6 * land - 12 * back, BS = 4 + 5 * step + 5 * land - 6 * back, BT = -8, HT = -34 - 6 * land + 26 * back, HU = 7 - 5 * land + 4 * back, LA = { 10 - 22 * land + 10 * back, 4 }, RA = { 90, 0 } })
   reach(b, "R", tap(t, -0.12, 0.62, 3, 11.3, 10.75, 2.78, 0.42) - V(0.1, 0, 0)); face(b, t < 0.72 and (math.floor((t + 0.12) / 0.74 * 3 * 2) % 2 == 0 and "Boy_count_a" or "Boy_puzzled") or "Boy_puzzled")
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
@@ -198,9 +198,9 @@ shot(3, "s3 twenty desks", function(t, u, d, T)                                 
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
   local a = key(t, { -0.1, 0.3, 0.2, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
   local q = _G.B3 or { 3.7, 8.1, 266 }
-  put(b, q[1], q[2], 0, q[3] - 14 * sw, { BF = 2 + 4 * beat, BS = -4 * a, HT = 26 + 14 * sw, HU = 12, RA = { 4, 0 }, RL = 6 - 12 * sw, LL = -6 + 12 * sw }); face(b, counting(T))
-  reach(b, "L", W(q[1] + 2.5 + 2.5 * sw, q[2] - 7, 3.2 - 0.9 * beat), a)
-  local c = _G.CAM3 or { -2.6, 9.7, 5.9, 7.0, 5.9, 2.0, 57 }
+  put(b, q[1], q[2], 0, q[3] - 14 * sw, { BF = 2 + 4 * beat, HT = 26 + 14 * sw, HU = 12, RA = { -4, -9 }, RL = 6 - 12 * sw, LL = -6 + 12 * sw }); face(b, counting(T))
+  reach(b, "L", W(q[1] + 4 + 3 * sw, q[2] - 6, 2.7 - 0.7 * beat), a)
+  local c = _G.CAM3 or { -2.8, 9.7, 5.9, 7.0, 5.2, 2.0, 60 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
