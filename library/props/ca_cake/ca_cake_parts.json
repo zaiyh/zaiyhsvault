@@ -18,6 +18,15 @@
    ],
    "body"
   ],
+  "body__cawhite": [
+   "SmoothPlastic",
+   [
+    238,
+    236,
+    230
+   ],
+   "body"
+  ],
   "body__icing": [
    "SmoothPlastic",
    [
@@ -27,12 +36,30 @@
    ],
    "body"
   ],
+  "body__glaze": [
+   "SmoothPlastic",
+   [
+    240,
+    150,
+    160
+   ],
+   "body"
+  ],
   "body__icingshade": [
    "SmoothPlastic",
    [
     226,
     214,
     196
+   ],
+   "body"
+  ],
+  "body__cajam": [
+   "SmoothPlastic",
+   [
+    178,
+    40,
+    52
    ],
    "body"
   ]

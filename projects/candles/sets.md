@@ -9,7 +9,8 @@ Nothing is built. Three sets, all small. One house, one street.
 | BAKER'S STREET | s4-s7 | a shop front with BAKER over the window, an awning, crates; the counter just inside the open front | bright afternoon | Streetlight's town (`library/sets/wickham`), one front re-dressed |
 
 ## The cakes (one prop, built once, dressed five ways)
-Every cake is a half ball, 2.2 studs wide and 1.1 high on a board, white icing. A dome, because the camera kit never looks down more than 6 degrees: on a flat cake
+**Rebuilt 2026-12-27 (zaiyh: "Remake that cake in blender and make it look like a good cake"):** cream sides, strawberry glaze with drips, piped swirls, a domed top of the same height (1.18). The slice shows sponge, jam and cream. Sprinkles on every cake but hers, so her holes stay clear.
+The top is domed because the camera kit never looks down more than 6 degrees: on a flat cake
 nobody would see the holes. Candles stand in three rings (20, 14, 7 = 41) with one spot at the very top.
 
 | cake | candles | shots |
