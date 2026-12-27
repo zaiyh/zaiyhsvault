@@ -17,7 +17,8 @@ be ready to shot instead of trying to make stuff work". For test pictures: "use 
 **Passed hard samples:** the shed passed in the second review of the six tests; it has not been judged by the V2 rubric.
 **Open faults:** storyboard reviews 45 and 50 (`reviews/`). After two rounds of tests: kitchen evenly bright, no pool of light; hug reads as stacked heads with arms like wings;
 eyes hidden by hair (frames 1125, 1390, 1407); the boy's arm reaches a bike outside the frame (s26); wall behind the note evenly lit.
-**Tries so far:** the hug has had three stagings. Next try changes what is shown, not the pose.
+**Tries so far:** the hug has had six stagings. The last three (2026-12-26 night) were reviewed 25, 35, 35: FAIL. Stopped; waiting for zaiyh to pick a way. Rooms were flat because
+seven of eight lights cast no shadow; `oneLamp()` fixes that in s52 only, the kitchen and other shed shots are not done.
 **For zaiyh to confirm:** the DAD'S BOAT board on the empty berth (an addition); one song or two.
 **Look:** moods in `MSMoods`. Real Glass hides see-through things behind it: `clearPanes()`.
 **Gates:** keeps the five approvals it started with.
