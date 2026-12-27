@@ -196,10 +196,10 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
 end)
 shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from among the desks he walks past the blackboard (20 desks, 20 pegs, 20 of us); his head goes desk to desk, a small nod on each
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 8.9, 5.0, 2.3 }; local x = q[1] + q[3] * t
-  local look = key(t, { 0.15, 0, 0.4, 0.33, 0.7, 0.33, 0.95, 0.67, 1.2, 0.67, 1.45, 1 }); local nod = math.sin(math.pi * clamp((t - 0.42) / 0.24)) + math.sin(math.pi * clamp((t - 0.97) / 0.24))
-  put(b, x, q[2], 0, 120, gait(b, "walk", x - q[1], 1, { HT = -62 + 50 * look, HU = 18 - 10 * nod })); face(b, counting(T))
-  local c = _G.CAM3 or { 10.8, -10.2, 6.0, 10.9, 5.0, 3.4, 46 }
+  local q = _G.B3 or { 9.6, 4.7, 1.7 }; local x = q[1] + q[3] * t
+  local look = key(t, { 0.62, 0, 0.92, 1 }); local nod = key(t, { 0.1, 0, 0.28, 1, 0.58, 1, 0.76, 0.25, 0.98, 1, 1.5, 1 })
+  put(b, x, q[2], 0, 120, gait(b, "walk", x - q[1], 0.75, { HT = -66 + 44 * look, HU = 21 - 17 * nod, BF = 1 + 3 * nod, LA = { 10 * math.sin((x - q[1]) * 2.2), 0 } })); face(b, counting(T))
+  local c = _G.CAM3 or { 11.0, -12.8, 7.6, 11.0, 4.0, 3.05, 50 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.05, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
