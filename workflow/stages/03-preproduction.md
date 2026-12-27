@@ -20,8 +20,8 @@ Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
 2. "Must be seen" is one thing: a face, a hand on an object, a sign, a place. Two things usually means two shots.
 3. Read the rows without the script. The story should still be clear.
 4. The independent reviewer checks the paper once, the four lines first: each named shot must really show it, or the plan fails. Fix, then stop: five paper rounds cost Class Photo about four hours.
-5. **Do not stop for zaiyh here.** When the reviewer passes the plan, write in `plan_yes`: "no stop needed, zaiyh 2026-12-27: 'get rid of the old rule'"
-   and the review's file name. Never write it as if he had seen the plan.
+5. **Do not stop for zaiyh here.** When the reviewer passes the plan, write in `plan_yes`: "reviewer passed the plan" and the
+   review's file name. Never write it as if he had seen the plan.
 6. Voice: locked voice and settings, delivery tags, ~205 wpm, slower reveal. `voice_check.py`, then `listen.py` after any edit.
 7. **Timed reel:** plan drawings or grey boxes under the real voice. Watch the order of images. Fix pace here, while it costs nothing.
    A change to the script goes to zaiyh first; shot changes are yours.
