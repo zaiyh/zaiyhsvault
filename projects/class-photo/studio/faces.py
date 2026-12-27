@@ -12,7 +12,7 @@ KID = {"puzzled": (((4, -2), (16, 12)), 0, 0, "side"), "count_a": (((4, -2), (16
        "worry": (((18, -4), (18, -4)), 1, 0, "frown"), "afraid": (((22, 4), (22, 4)), 0, 1, "wobble"), "shock": (((24, 14), (24, 14)), 0, 1, "gasp"),
        "urgent_a": (((18, 6), (18, 6)), 0, 0, "talk"), "urgent_b": (((18, 6), (18, 6)), 0, 0, "o"), "sadsmile": (((20, -6), (20, -6)), 1, 0, "smile"),
        "calm": (((2, 4), (2, 4)), 0, 0, "smile"), "frown": (((14, -6), (14, -6)), 1, 0, "frown")}
-HALE = {"firm": (0, "flat"), "firm_a": (0, "talk"), "firm_b": (0, "o"), "sad": (1, "sad")}
+HALE = {"firm": (0, "flat"), "firm_a": (0, "talk"), "firm_b": (0, "o"), "sad": (1, "sad"), "stern": (0, "stern"), "stern_lid": (0, "stern")}
 WHO = [("Boy", e) for e in ("puzzled", "count_a", "count_b", "worry", "afraid", "shock", "urgent_a", "urgent_b", "sadsmile")] + [("Junie", "calm"), ("Junie", "frown")] + [("Hale", e) for e in HALE]
 
 
@@ -32,7 +32,7 @@ def mouth(im, kind, x, y, lip, k=1.0):
         if tongue: ed.ellipse([(x - w * .6) * K, (y + dn * .3) * K, (x + w * .6) * K, (y + dn * 1.2) * K], fill=(206, 98, 98))
         if teeth: ed.rectangle([(x - w) * K, (y - up) * K, (x + w) * K, (y - up * .3) * K], fill=(250, 248, 242))
         im.paste(e, (0, 0), m); dd = ImageDraw.Draw(im); brush(dd, t, 3, 5, 3, lip); brush(dd, b, 3, 5, 3, lip)
-    {"side": lambda: L(19, -2, 5, -5), "flat": lambda: L(26, -4, 0, 0, 4), "sad": lambda: L(24, -12, 4, 4, 4), "frown": lambda: L(19, -15, 3, 3), "smile": lambda: L(20, 13, -3, -3),
+    {"side": lambda: L(19, -2, 5, -5), "flat": lambda: L(26, -4, 0, 0, 4), "sad": lambda: L(24, -12, 4, 4, 4), "stern": lambda: L(30, -8, 4, 4, 9), "frown": lambda: L(19, -15, 3, 3), "smile": lambda: L(20, 13, -3, -3),
      "wobble": lambda: brush(d, np.array([(x - 24 + 48 * i / 79, y + 4.5 * np.sin(i / 79 * np.pi * 4)) for i in range(80)]), 4, 6, 4, lip),
      "o": lambda: hole(11 * k, 10 * k, 17 * k, False), "talk": lambda: hole(20 * k, 9 * k, 22 * k, True, True), "gasp": lambda: hole(19, 20, 34, False)}[kind]()
 
@@ -63,6 +63,10 @@ def hale(e):
     for s in (-1, 1):
         X = lambda x: 258 + s * x
         bi, bo = (16, -10) if sad else (-4, 4)                      # firm: level and low at the nose; sad: the inner ends lift
+        if e == "stern_lid":                                       # the upper lid comes down over the top of the iris, the brow rests on it
+            up = bez([(X(36), 277), (X(70), 268), (X(118), 262), (X(170), 281)]); m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon([(x * K, y * K) for x, y in [(X(30), 236), *map(tuple, up), (X(182), 281), (X(182), 236)]], fill=255)
+            im.paste((250, 214, 201), (0, 0), m.filter(ImageFilter.GaussianBlur(1.5 * K))); d = ImageDraw.Draw(im); brush(d, up, 5, 10, 6, (40, 32, 50)); brush(d, bez([(X(32), 265), (X(62), 255), (X(108), 245), (X(156), 241)]), 11, 12, 4, (74, 58, 68)); continue
+        if e == "stern": brush(d, bez([(X(34), 266), (X(62), 253), (X(108), 241), (X(156), 236)]), 11, 13, 4, (74, 58, 68)); continue   # low and heavy at the nose, under her fringe; the eyes are untouched
         brush(d, bez([(X(42), 222 - bi), (X(70), 213 - bi * .8), (X(110), 210 - bo), (X(150), 226 - bo)]), 6, 7, 2, (74, 58, 68))
         if sad:
             up = bez([(X(46), 252), (X(80), 246), (X(124), 258), (X(166), 292)]); m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon([(x * K, y * K) for x, y in [(X(38), 236), *map(tuple, up), (X(176), 296), (X(176), 236)]], fill=255); im.paste((250, 214, 201), (0, 0), m.filter(ImageFilter.GaussianBlur(1.5 * K))); d = ImageDraw.Draw(im); brush(d, up, 4, 9, 5, (40, 32, 50))
