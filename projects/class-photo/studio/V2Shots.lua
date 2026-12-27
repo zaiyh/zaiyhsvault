@@ -4,7 +4,7 @@ assert(workspace:GetAttribute("ClassPhoto"), "not Class Photo's own place")
 local SS = game:GetService("ServerStorage"); local CAST = SS.CP_Cast; local Moods = require(SS.CPMoods:Clone())
 local V, C, CF, rad = Vector3.new, Color3.fromRGB, CFrame.new, math.rad
 local cam = workspace.CurrentCamera; local SET = workspace.SET_CLASSROOM
-local FACES = { Boy_puzzled = "rbxassetid://120585793843255", Boy_count_a = "rbxassetid://136941298629372", Boy_count_b = "rbxassetid://73558049899273", Boy_worry = "rbxassetid://110588030755917", Boy_afraid = "rbxassetid://138392557986877", Boy_shock = "rbxassetid://136320526087136", Boy_urgent_a = "rbxassetid://128238143409940", Boy_urgent_b = "rbxassetid://94252260432572", Boy_sadsmile = "rbxassetid://112967450767896", Junie_calm = "rbxassetid://87657553279514", Junie_frown = "rbxassetid://128743000942733", Hale_firm = "rbxassetid://111222665478193", Hale_firm_a = "rbxassetid://117345559975751", Hale_firm_b = "rbxassetid://119462886757597", Hale_sad = "rbxassetid://140496068684902" }
+local FACES = { Boy_puzzled = "rbxassetid://120585793843255", Boy_count_a = "rbxassetid://136941298629372", Boy_count_b = "rbxassetid://73558049899273", Boy_worry = "rbxassetid://110588030755917", Boy_afraid = "rbxassetid://138392557986877", Boy_shock = "rbxassetid://136320526087136", Boy_urgent_a = "rbxassetid://128238143409940", Boy_urgent_b = "rbxassetid://94252260432572", Boy_sadsmile = "rbxassetid://112967450767896", Junie_calm = "rbxassetid://87657553279514", Junie_frown = "rbxassetid://128743000942733", Hale_firm = "rbxassetid://111222665478193", Hale_firm_a = "rbxassetid://117345559975751", Hale_firm_b = "rbxassetid://119462886757597", Hale_stern_lid = "rbxassetid://125473930248344", Hale_sad = "rbxassetid://140496068684902" }
 local FPS, CUTS = 30, { 0, 1.63, 2.74, 4.45, 6.57, 8.48, 9.86, 11.14, 12.30 }   -- each cut = the first word of its row (words.json)
 local END = CUTS[#CUTS]
 local function clamp(x) return math.clamp(x, 0, 1) end
@@ -204,11 +204,11 @@ shot(3, "s3 twenty desks", function(t, u, d, T)                                 
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
-  class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.05, 332, 7.9, 4.0 }
+  class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.1, 332, 7.98, 3.7 }
   local kn = math.max(math.sin(math.pi * clamp((t - 0.45) / 0.24)), math.sin(math.pi * clamp((t - 0.8) / 0.24))); local look = key(t, { 1.2, 0, 1.55, 1 })
   put(h, q[1], q[2], 0, q[3], { LA = { 2, 0 }, BF = 3 + 4 * kn, HT = 34 + 14 * look, HU = -8 - 4 * kn, RL = 5, LL = -5 })
   for _, d in COATS[1][1] do d.CFrame += V(0, -900, 0) end
-  reach(h, "R", W(31.7 - 0.4 * kn, q[4] - 0.1 * kn, q[5] + 0.1 * kn), 1); face(h, "Hale_firm")
+  reach(h, "R", W(31.7 - 0.4 * kn, q[4] - 0.1 * kn, q[5] + 0.1 * kn), 1); face(h, "Hale_stern_lid")
   local c = _G.CAM4 or { 22.4, 10.6, 4.0, 31.0, 7.35, 3.55, 52 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.4), c[7]
 end)

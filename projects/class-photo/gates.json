@@ -21,5 +21,6 @@
   "Class Photo first scene stills 2, NOT PASSED.jpg": "2026-12-26 middle still of each of the eight shots after restaging, NOT PASSED. Last reviews: s1 80, s5 80, s6 80, s7 80, s8 80 pass; s4 fails 65 (face blank, not stern; tap reads weakly). s2 (72) and s3 (60) failed, were changed after that review and are not reviewed again. Coat 1 hidden in s4 only. Stills only: movement and sound unchecked.",
   "Miss Hale stern face choices.jpg": "2026-12-26 shot 4 frame 196 with her present face, A (lower brows, firm mouth, eyes untouched) and B (same, upper lids lowered). Looked at all three: A reads mildly firm because her fringe hides most of the brows; B reads stern. Hand touches the card's edge, all four words readable. Trial copy only, not in V2Shots.lua, not reviewed."
  },
- "hale_stern_face_yes": "2026-12-26 zaiyh: \"Yes,\" to: \"Do you want me to make Miss Hale a sterner face for shot 4?\" (lower brows, firm closed mouth, same eyes, hair and clothes; the new face is shown to zaiyh before it is used)"
+ "hale_stern_face_yes": "2026-12-26 zaiyh: \"Yes,\" to: \"Do you want me to make Miss Hale a sterner face for shot 4?\" (lower brows, firm closed mouth, same eyes, hair and clothes; the new face is shown to zaiyh before it is used)",
+ "hale_stern_face_pick": "2026-12-26 zaiyh: \"Yes, use the lowered eyelids one\" to: \"Do you want B, with the slightly lowered eyelids, as Miss Hale's stern face in shot 4?\" (Hale_stern_lid, shot 4)"
 }
