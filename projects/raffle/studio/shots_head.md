@@ -3,7 +3,7 @@
 Written 2026-12-25 for `plan_yes`; this is the sixth version, of 2026-12-26 (32 shots: s8 and s9 were joined into s8 on zaiyh's yes, and every other shot kept its number, so there is no s9; the first version sent to zaiyh had 39).
 Paper only: no camera has been placed, nothing is built and nothing has been filmed (Roblox Studio is in use by
 another chat). Reads with [sets.md](sets.md), [cast.md](cast.md) and [sounds.md](sounds.md).
-Seconds come from `words.json` (voice take 1, last word at 36.51 s). If the voice changes, re-time with
+Seconds come from `words.json` (voice take 2: the ending re-recorded 2026-12-27, last word at 36.79 s). If the voice changes, re-time with
 `scripts/plan_count.py`. The table rows live in `studio/mkplan.py` (edit there, rebuild, recount).
 
 ## Count on paper
@@ -11,8 +11,8 @@ Seconds come from `words.json` (voice take 1, last word at 36.51 s). If the voic
 | | this plan | target | ok? |
 |---|---|---|---|
 | shots | 32 | 33 or more (0.9 a second of voice) | **one short, 0.88 a second:** the price of letting the ticket drop be seen (zaiyh's yes, 2026-12-26) |
-| picture | 37.3 s (the voice ends at 36.51 s), then 0.7 s of black | | |
-| median shot | 1.02 s | 1.3 or less | yes |
+| picture | 37.6 s (the voice ends at 36.79 s), then 0.7 s of black | | |
+| median shot | 1.06 s | 1.3 or less | yes |
 | shortest / longest | 0.62 s (s30) / 2.02 s (s6) | 0.6 / 3.0 | yes |
 | seconds 3 to 10 | s3 1.91 (it starts at 2.1 s), s4 1.89, s5 1.90, s6 2.02 | 1.2 to 2.3 s, one shot per clause | yes; s4 carries two clauses in two beats |
 | the last shot | s33, 2.0 s of picture on "haven't told Mum." (it runs 0.8 s past the last word), then 0.7 s of black; the script counts it as 2.68 s | | the pat, her arm round him and his head dropping each get their own beat |
@@ -27,12 +27,12 @@ Seconds come from `words.json` (voice take 1, last word at 36.51 s). If the voic
 | each place opens on a wide | square s1, hill s5, river street s16, kitchen s19, roof s23; back on the roof s30 | every set | yes, with one declared exception: the return to the hill gate (s28) is a full shot, not a wide. A wide there made the two children too small to see |
 | something to read | s1 and s2 (42), s5 (HILL HOUSE), s6 (WINNERS ONLY), s8 (42), s16-s17 (SOLD, RIVER VIEW!), s18 (KITCHEN), s25 (RIVER STREET), s28 (WINNERS ONLY) | one shot in four | yes: 10 of 32 |
 | a new place or corner | square 0-5.9 s, hill 5.9-9.8, square 9.8-19.4, river street 19.4-22.1, kitchen 22.1-25.0, roof 25.0-29.9, the hill 29.9-32.7, roof 32.7-end | every 10-12 s; a new place only at a sentence end | yes, with three declared exceptions, each inside one sentence: "Mum carried me / up to the roof" (kitchen to roof), "The raffle picks / who gets the hill" (the look at what her arm points to), "Mrs. Pike waves / from up there" (the look back from the roof) |
-| words covered | 121 of 121, in order | all | yes |
+| words covered | 122 of 122, in order | all | yes |
 
 `plan_count.py` output, unedited:
 
 ```
-32 shots, 38.0 s; median 1.02 s (<= 1.3), longest 2.68 s (<= 3)
+32 shots, 38.3 s; median 1.06 s (<= 1.3), longest 2.50 s (<= 3)
 mix % W 25 / F 31 / M 22 / I 12 / C 9  (target ~25/30/20/15/10)
 over 3 s: none
 no-face inserts over 1 s: [('s17', 1.03)]

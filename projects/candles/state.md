@@ -1,6 +1,20 @@
 # Candles: state
 
-**Now:** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. zaiyh 2026-12-26:
+**Opening built (2026-12-27, zaiyh: "Ok now finish it"):** dining room (tea) and the Baker's street, the whole cast, the boy's grin, unsure and puffed faces, and shots s1 to s14, which are the first clip (13.3 s).
+Rebuild order: `push_glb.py` ca_ props into `CA_Props`, `scripts/roblox/push_anims.py`, `studio/cast.luau`, `studio/build_sets.py dining street`, `zfight_fix.py` with ZF_ROOT=SET_DINING then SET_STREET, `studio/mkshots.py`.
+Edit `studio/shots_body.lua`, never `CAShots.lua`. Stills: `studio/stills.py`. Clip: raw recording, `grade_frames.py` with `studio/setgrade.json` and `studio/cuts_v1.txt`, then `studio/clip.py`.
+Passed: overlap_check, shot_mix, tech_check, zfight on both sets. Staging that differs from the rows, to list with the draft: s1 table moved 2.5 toward the lens; Gran does not sit in s8; no pram or cat in s4; no wax running in s14.
+
+**Now (2026-12-27):** stage 4 started on the PC that made Class Photo (zaiyh: "And since the class photo video is done we can start one video on that pc"; then "But make sure this is following the same style on Roblox studio").
+Kitchen first. Built in its own Studio place from scripts (nothing is saved as a file yet: Studio needs a first File > Save by hand). To rebuild it: `push_glb.py` for the ca_ props into `CA_Props`, `cast.luau`, then `REC_STUDIO=<id> studio/build_sets.py kitchen stand_in boy_test` and `studio/mood.py night`.
+Seen, small pictures only ([kitchen-style-check.jpg](look/kitchen-style-check.jpg)): same rooms and characters as Class Photo; holes and blue candle read; the boy stands still in test pyjamas, catalog hair 15477920750.
+**Not passed:** no reviewer, no full-size look, no look_check. The torch lights the room too evenly and is not a held torch yet. Ribbon box, glass cover and tissue not placed.
+**New cake (2026-12-27, his words: "Remake that cake in blender and make it look like a good cake"):** `ca_cake`, `ca_cake_holes`, `ca_cake_cut` rebuilt, seen in Studio ([cake-new.jpg](look/cake-new.jpg)); waiting for his eye. `cake-test.jpg`, `look.jpg` and the timed reel still show the old half ball.
+Next: finish the kitchen look sample, then the hard shots s23 and s19.
+**To do with the draft (small shot changes, told to zaiyh 2026-12-27):** on "Mine." a quick flash of Mum at night moving her candles to his cake; at 13 to 22 s Mum's smile fades as he blows them out.
+Voice rebuilt here from its first recording (`audio/candles/`, word times identical).
+
+**Before (2026-12-26):** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. zaiyh 2026-12-26:
 "Yes, start the look pages for Candles and Raffle". The look page is made: [look.md](look.md), [look.jpg](look.jpg). Then "Ok" to the rough timed version: made, `renders/candles/Candles timed reel.mp4`
 (frames `studio/reel.py`, put under the voice by `scripts/reel.py candles`; voice and effects, no music until there is a licence). Next, once Studio is free: stage 4, kitchen first (most shots with a hand on something).
 
