@@ -194,12 +194,12 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from among the desks he walks past the blackboard (20 desks, 20 pegs, 20 of us); his head goes desk to desk, a small nod on each
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from among the desks he walks past the blackboard (20 desks, 20 pegs, 20 of us) on a slant to the front row, body to the lens so the collar never covers his mouth; his head goes desk to desk
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 9.6, 4.7, 1.7 }; local x = q[1] + q[3] * t
-  local look = key(t, { 0.62, 0, 0.92, 1 }); local nod = key(t, { 0.1, 0, 0.28, 1, 0.58, 1, 0.76, 0.25, 0.98, 1, 1.5, 1 })
-  put(b, x, q[2], 0, 120, gait(b, "walk", x - q[1], 0.75, { HT = -66 + 44 * look, HU = 21 - 17 * nod, BF = 1 + 3 * nod, LA = { 10 * math.sin((x - q[1]) * 2.2), 0 } })); face(b, counting(T))
-  local c = _G.CAM3 or { 11.0, -12.8, 7.6, 11.0, 4.0, 3.05, 50 }
+  local q = _G.B3 or { 9.3, 7.6, 11.1, 4.2, 148 }; local w = t / 1.71; local dist = 3.9 * w
+  local look = key(t, { 0.1, 0, 0.35, 1, 0.75, 1, 1.0, -1, 1.6, -1 }); local nod = key(t, { 0.1, 0, 0.35, 1, 0.7, 1, 0.86, 0, 1.05, 1, 1.6, 1 })
+  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, 0.85, { HT = 22 * -look, HU = 14 - 8 * nod, BF = 0 })); face(b, counting(T))
+  local c = _G.CAM3 or { 11.2, -14.2, 7.4, 10.95, 5.0, 2.95, 44 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.05, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
