@@ -1067,7 +1067,6 @@ do
     local p = (onH(L, "R") + V(0.25, 0, 0)):Lerp(slot + V(0, 0.2, 0), k01(t, 0.05, 0.36)); if t > 0.36 then p = (slot + V(0, 0.2, 0)):Lerp((jc * CFn(0.02, 0.42, 0)).Position, min(1, ((t - 0.36) / 0.26) ^ 2)) end
     local g = marble("gold", p, GOLD, 0.36); g.Transparency = 0.35
     for i = 1, 7 do local q = prop("Conf" .. i, function() return part(nil, V(0.05, 0.05, 0.02), CFn(), rgb(255, 255, 255), nil, Enum.Material.Neon) end); local a = T * 3 + i * 0.9; q.CFrame = CFn(p + V(0.11 * cos(a), 0.11 * sin(a * 1.3 + i), 0.1 * sin(a))) end
-    local ring = prop("Ring", function() return part(nil, V(0.12, 0.44, 0.44), CFn(), rgb(255, 206, 84), nil, Enum.Material.Metal) end); ring.CFrame = L["Right Arm"].CFrame * CFn(0.0, -0.86, -0.33)
     return C(-30.6, 131.6, FL + 5.5, -25.6, 131.85, FL + 3.85, 0.13, u, T, 0.3), 44
   end)
 end
@@ -1085,7 +1084,7 @@ do
     return C(4.8, 145.4, ST + 2.9, -5.4, 133.0, ST + 4.4, 0.12, u, T, 0.45, -0.8, 0.4), 70
   end)
   sh(11, "smarter than her", "street", function(t, u, d, T)
-    town(T); glare(135.4, FL + 4.6, 0.93); local sr = k01(t, 0.4, 0.62) * (1 - k01(t, 0.95, 1.15)); local tn = k01(t, 1.2, 1.6)
+    setp(TB.Dunns.Window.LedgeCloth, "Color", rgb(112, 76, 46)); town(T); glare(135.4, FL + 4.6, 0.93); local sr = k01(t, 0.4, 0.62) * (1 - k01(t, 0.95, 1.15)); local tn = k01(t, 1.2, 1.6)
     local b = idle("Boy", -15.1, 134.2 + 0.2 * sin(T * 1.6), lerp(24, -4, u) + 60 * tn, FL, T, { BT = 7 * sr + 4 * sin(T * 2), HT = lerp(26, -4, k01(t, 0, 0.6)), HU = 2 + 5 * sr, HOP = 0.16 * sr, RA = { 6 + 10 * sr, 0 }, LA = { 6 + 10 * sr, 0 } }); boyFace(b, t > 0.75 and "grin" or "smile")
     walk("QWoman", -19.5, 130.8, -20.5, 138.5, u, T, FL)
     local gl = prop("Gold", function() local q = part(nil, V(0.02, 0.62, 2.2), CFn(), rgb(255, 255, 255)); q.Transparency = 1; q.CastShadow = false; local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Left; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 220; g.LightInfluence = 0.2; g.Parent = q; local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Size = UDim2.fromScale(1, 1); l.Text = "DUNN'S"; l.TextScaled = true; l.Font = Enum.Font.Garamond; l.TextColor3 = rgb(196, 134, 40); l.Parent = g; return q end); gl.CFrame = CFn(xz(-11.0, 133.75, FL + 2.0))
@@ -1105,27 +1104,30 @@ do
   end)
   local function displayBike() return bk("disp", -12.75, 137.5, FL + 1.37, 262, { steer = -14 }) end
   sh(13, "promised me", "early", function(t, u, d, T)
-    town(T); displayBike(); glare(130.4, FL + 4.6); local w = k01(t, 0.75, 0.9); local hp = 0.12 * abs(sin(T * 8.5))
+    setp(TB.Dunns.Window.LedgeCloth, "Color", rgb(112, 76, 46)); town(T); bk("disp", -13.0, 136.1, FL + 1.37, 262, { steer = -14 }); glare(130.4, FL + 4.6); local w = k01(t, 0.75, 0.9); local hp = 0.12 * abs(sin(T * 8.5))
     local b = idle("Boy", -10.1, 133.9, 178, 12.4, T, { BF = -9, HU = 8 + 3 * sin(T * 4), HT = lerp(-26, -12, k01(t, 0.2, 0.7)), HOP = hp }); boyFace(b, t > 0.45 and "awe" or "glad")
     reach(b, "R", xz(-11.35, 135.25 + (w * 0.3) * sin(T * 16), FL + 2.95 + hp), 1); reach(b, "L", xz(-11.35, 132.55, FL + 2.95 + hp), 1)
     local f = prop("Fog", function() local q = part(nil, V(0.02, 1, 1), CFn(), rgb(240, 246, 250), CYL); q.CastShadow = false; return q end); local s = 0.14 + 0.3 * k01(t, 0.1, 0.55); f.Size = V(0.02, s, s); f.Transparency = 0.6 + 0.35 * w; f.CFrame = CFn(xz(-11.22, 134.0, FL + 3.2))
     walk("Shopkeeper", 7, 141, 6, 132, u, T, ST); walk("QMan", 1, 128, -1, 137, u, T, ST)
-    return C(-18.2, 135.9, FL + 4.4, -10.6, 134.2, FL + 3.5, 0.11, u, T, 0.45, 0, -0.4), 54
+    return C(-19.0, 135.6, FL + 4.9, -10.6, 134.7, FL + 3.3, 0.11, u, T, 0.45, 0, -0.4), 52
   end)
 
   local function oval(par, sz, cf, tr) local q = part(par, sz, cf, rgb(240, 248, 252)); local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.Sphere; m.Parent = q; q.Transparency = tr; q.CastShadow = false; return q end
-  local function handprint(id, y, z, k)                   -- one joined hand flat on the pane: square palm, four fingers and a thumb with round tips
-    local m = prop("Print" .. id, function() local m = newM(); local col = rgb(232, 243, 250)
-      local function bar(cf, l, w) local a = part(m, V(0.02, l, w), cf * CFn(0, l / 2, 0), col); a.CastShadow = false; for _, e in { 0, l } do local c = part(m, V(0.02, w, w), cf * CFn(0, e, 0), col, CYL); c.CastShadow = false end end
-      for i = 0, 3 do bar(CFn(0, -0.22, (i - 1.5) * 0.15), 0.42, 0.2); bar(CFn(0, 0.18, (i - 1.5) * 0.16) * ANG(rad((i - 1.5) * 6), 0, 0), ({ 0.36, 0.46, 0.44, 0.32 })[i + 1], 0.13) end
-      bar(CFn(0, -0.12, 0.24) * ANG(rad(48), 0, 0), 0.4, 0.15); return m end)
-    if abs(m:GetScale() - k) > 1e-3 then m:ScaleTo(k) end; m:PivotTo(CFn(xz(-11.06, z, y)))
+  local function handprint(id, y, z, k)                   -- a palm, four fingers and a thumb faint, with the gaps a real print has, flat on the pane
+    local q = prop("Print" .. id, function() local q = part(nil, V(0.02, 1.3, 1.1), CFn(), rgb(255, 255, 255)); q.Transparency = 1; q.CastShadow = false
+      for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
+        local g = Instance.new("SurfaceGui"); g.Face = face; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 300; g.LightInfluence = 0.6; g.Parent = q
+        local c = Instance.new("Frame"); c.Size = UDim2.fromScale(1, 1); c.BackgroundTransparency = 1;  c.Parent = g; local fl = face == Enum.NormalId.Left and 1 or -1
+        local function f(x, yy, w, h, r) local e = Instance.new("Frame"); e.AnchorPoint = Vector2.new(0.5, 0.5); e.Position = UDim2.fromScale(0.5 + fl * x, yy); e.Size = UDim2.fromScale(w, h); e.Rotation = fl * (r or 0); e.BorderSizePixel = 0; e.BackgroundColor3 = rgb(244, 248, 250); e.BackgroundTransparency = 0.38; e.Parent = c; local u = Instance.new("UICorner"); u.CornerRadius = UDim.new(0.45, 0); u.Parent = e end
+        f(0, 0.74, 0.46, 0.3); f(-0.2, 0.42, 0.11, 0.28, -9); f(-0.07, 0.36, 0.115, 0.36, -3); f(0.065, 0.37, 0.115, 0.35, 3); f(0.195, 0.44, 0.1, 0.25, 9); f(0.35, 0.64, 0.12, 0.27, 48) end
+      return q end)
+    q.Size = V(0.02, 1.3 * k, 1.1 * k); q.CFrame = CFn(xz(-11.06, z, y))
   end
   sh(14, "boat got back", "early", function(t, u, d, T)
-    town(T); displayBike(); glare(131.0, FL + 4.6); handprint(1, FL + 3.35, 133.9, 0.85); handprint(2, FL + 4.05, 132.9, 1.1)
+    setp(TB.Dunns.Window.LedgeCloth, "Color", rgb(112, 76, 46)); town(T); displayBike(); glare(131.0, FL + 4.6); handprint(1, FL + 3.35, 133.9, 0.85); handprint(2, FL + 4.05, 132.9, 1.1)
     local b = idle("Boy", -9.75, 134.85, 190, 12.4, T, { BF = -4, HT = lerp(30, 50, k01(t, 0.55, 0.95)), HU = lerp(-4, 6, k01(t, 0.6, 0.95)), BT = lerp(-4, 5, u), RA = { 14, 4 } }); reach(b, "L", xz(-11.0, lerp(134.6, 134.0, k01(t, 0.15, 0.6)), FL + lerp(2.2, 2.75, k01(t, 0.15, 0.6))), 1); boyFace(b, t > 0.8 and "worry" or "glad")
     walk("QMan", 2, 142, 1, 134, u, T, ST)
-    return C(-6.4, 130.1, FL + 4.3, -10.7, 133.7, FL + 3.85, 0.1, u, T, 0.45, -0.2, 0), 58
+    return C(-5.6, 130.6, FL + 4.3, -10.7, 134.15, FL + 3.75, 0.1, u, T, 0.45, -0.2, 0), 58
   end)
 
   sh(15, "due at six", "early", function(t, u, d, T)
@@ -1163,9 +1165,9 @@ do
   end)
   local function carry(dn, y) solve(dn); local c = dn.HumanoidRootPart.CFrame * CFn(0, 0, -1.3); local p = V(c.X, y, c.Z); jarAt(CFn(p) * c.Rotation * ANG(0, 0, rad(3 * sin(os.clock() * 0)))); reach(dn, "R", p + c.RightVector * 0.5 + V(0, 0.5, 0), 1); reach(dn, "L", p - c.RightVector * 0.5 + V(0, 0.5, 0), 1) end
   sh(19, "the memory jar", "shop", function(t, u, d, T)
-    local a = lerp(4, 178, k01(t, 0.22, 0.72)); local w = k01(t, 0.4, 0.85); local dn = stand("Dunn", lerp(-29.4, -30.7, w), lerp(134.6, 133.3, w), a, FL); gait(dn, "walk", T, { rate = 1.2, k = 0.8 }); carry(dn, FL + lerp(2.72, 3.9, k01(t, 0.3, 0.8))); dface(dn)
+    local a = lerp(20, 62, k01(t, 0.22, 0.72)); local w = k01(t, 0.4, 0.85); local dn = stand("Dunn", lerp(-29.4, -30.7, w), lerp(134.6, 133.3, w), a, FL); gait(dn, "walk", T, { rate = 1.2, k = 0.8 }); carry(dn, FL + lerp(2.5, 2.8, k01(t, 0.3, 0.8))); dface(dn)
     walk("QGirl", -23.6, 131.6, -24.6, 132, u, T, FL)
-    return C(-24.6, 137.7, FL + 4.6, -29.7, 134.0, FL + 4.0, 0.16, u, T, 0.45, 0, -0.7), 48
+    return C(-23.2, 137.2, FL + 4.7, -29.3, 134.4, FL + 3.9, 0.16, u, T, 0.45, 0, 0), 50
   end)
   sh(20, "my name on it", "shop", function(t, u, d, T)
     local k = k01(t, 0, 0.45); jarAt(TOBYSHELF * ANG(0, rad(lerp(105, 0, k) + 5 * sin(max(0, t - 0.5) * 16) * (t > 0.5 and 1 or 0)), 0))
@@ -1304,7 +1306,7 @@ do
     for _, q in SWAY.Home do if q[4] == "Sway_Cloth" then q[1]:PivotTo(CFn(0, -900, 0)) end end   -- the washing is in: it hung in front of the window
     for _, d in TB.Home.Window:GetDescendants() do if d:IsA("BasePart") and d.Position.Y > 21.75 and d.Size.Magnitude < 1.6 then setp(d, "Transparency", 1) end end   -- no herb pots in front of her
     movem(TB.Shed.Door, TB.Shed.Door:GetAttribute("Hinge") * ANG(0, rad(3.5 + 3 * sin(T * 5)), 0)); bk(1, 101.4, 273.6, GR, 110, { lean = -9, roll = T * 1.6, steer = 10 * sin(T * 2) })
-    gulls(T, 118, 246, 40); return C(98.4, 285.8, GR + 3.5, 107.9, 269.0, GR + 4.5, 0.08, u, T, 0.45, 0.2, 0), 40
+    gulls(T, 118, 246, 40); return C(91.5, 290.0, GR + 3.6, 106.2, 274.2, GR + 4.6, 0.08, u, T, 0.45, 0.2, 0), 56
   end)
 
   sh(34, "oh not again", "kitchen", function(t, u, d, T)
@@ -1371,9 +1373,9 @@ do
 
   sh(40, "all the same", "shed", function(t, u, d, T)
     -- down the line of handlebars: bell after bell after bell, and one hand that flicks the nearest
-    shed(T, { amp = 12, tag = 15, blank = true }); local b = idle("Boy", 126.98, 284.35, 262 + 3 * sin(T * 4), SH, T, { BF = -12, HU = 6, HT = -44 }); boyFace(b, "worry")
-    local bell = (SD.Bikes.Bike_08:GetAttribute("Base") * CFn(0.36, 3.05, 0.84)).Position; hold(b, bell + V(-0.15, 0.02 + 0.22 * abs(sin(t * 9)), 0.2), nil, 0.35)
-    return C(120.4, 285.6, SH + 4.4, 125.6, 283.6, SH + 3.1, 0.12, u, T, 0.35, 0, 0), 48
+    shed(T, { amp = 12, tag = 15, blank = true }); local bell = (SD.Bikes.Bike_08:GetAttribute("Base") * CFn(0.36, 3.05, 0.84)).Position
+    local b = idle("Boy", 60000 - bell.X + 2.7, 285.2, 200, SH, T, { HU = -6 }); boyFace(b, "worry"); hold(b, bell + V(-0.25, 0.04 + 0.22 * abs(sin(t * 9)), 0.3), nil, 0.9)
+    return push(bell + V(0.2, 1.3, 6.6), bell + V(0.1, -0.7, 0), 0.12, u, T, 0.35), 58
   end)
 
   sh(41, "every one", "shed", function(t, u, d, T)
@@ -1428,7 +1430,7 @@ do
     local b = sat(T, { BF = -6 - 8 * dn, HU = lerp(-10, 24, up) - 40 * dn, HT = lerp(-6, 34, up) * (1 - dn), BT = 5 * sin(T * 3), RA = { lerp(24, 78, pull), lerp(12, -34, pull) }, LA = { lerp(24, 78, pull), lerp(12, -34, pull) } }, 84); boyFace(b, t > 0.55 and "tear" or "hurt")
     -- his coat on a hanger from the roof beam: hook, cord and bar in the picture, folds in the cloth
     local ok = SD.Bench.Sway_Oilskin; movem(ok, CFn(0, -900, 0)); local hc = CFn(xz(112.35, 284.3, SH + 6.35)) * ANG(rad(4 * sin(T * 2.8)), rad(162), rad(5 * sin(T * 2.4)))
-    local co = prop("Coat", function() local m = ok:Clone(); m:SetAttribute("O_Piv", nil); m:ScaleTo(0.8); for i = -2, 2 do local f = part(m, V(0.05, 1.7, 0.04), m:GetPivot() * CFn(i * 0.3 + 0.06, -2.0, -0.42), rgb(176, 126, 16)); f.Name = "Fold" end; for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Fold" and d.Name ~= "Button" then d.Color = rgb(226, 170, 26) end end; return m end); co:PivotTo(hc)
+    local co = prop("Coat", function() local m = ok:Clone(); m:SetAttribute("O_Piv", nil); m:ScaleTo(0.8); for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Fold" and d.Name ~= "Button" then d.Color = rgb(238, 196, 30) end end; return m end); co:PivotTo(hc)
     local hg = prop("Hanger", function() local m = newM(); part(m, V(1.7, 0.12, 0.12), CFn(0, 0.12, 0), rgb(120, 82, 50)); part(m, V(0.07, 0.5, 0.07), CFn(0, 0.4, 0), rgb(60, 62, 70)); part(m, V(0.05, 9, 0.05), CFn(0, 5.1, 0), rgb(206, 182, 134)); return m end); hg:PivotTo(hc)
     return C(114.0, 293.4, SH + 3.6, 113.75, 284.6, SH + 3.55, 0.1, u, T, 0.45, 0.3, 0), 49
   end)
@@ -1556,7 +1558,7 @@ do
   end)
 
   sh(58, "so now I've got", "shed", function(t, u, d, T)
-    shed(T, { amp = 12, tag = 13, k = 0.95, bench = true }); westFlat(); local base, st = bike41({ steer = 6 * sin(T * 3) }); tag("new", bigTag(base, st, 16 * sin(T * 6), T), 1.7, 0)
+    shed(T, { amp = 12, tag = 13, k = 0.95, bench = true }); westFlat(); setp(SD.Sway_Bulb.Pull, "Transparency", 1); setp(SD.Sway_Bulb.PullKnob, "Transparency", 1); local base, st = bike41({ steer = 6 * sin(T * 3) }); tag("new", bigTag(base, st, 16 * sin(T * 6), T), 1.7, 0)
     local b = stand("Boy", lerp(113.6, 114.8, u), 286.6, 0, SH); gait(b, "walk", T, { k = 0.8 }); pose(b, { HT = 26 * sin(t * 5) }); boyFace(b, "numb"); local m = stand("Mum", lerp(112.8, 114.0, u), 288.7, 350, SH); gait(m, "walk", T, { k = 0.8 }); reach(m, "R", headP(b) + V(0.1, -0.7, 0.7), k01(t, -0.1, 0.3))
     return C(98.4, 287.4, SH + 3.2, 126, 286.7, SH + 9.6, 0.06, u, T, 0.5), 70
   end)
