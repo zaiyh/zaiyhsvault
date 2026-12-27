@@ -108,6 +108,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - One More Second: run, V1 grade, uniform, house grades approved; keep the plan. N:11, 12, 91, 244, 264
 - Eyes Down: fate open; daytime judged by eye, against daytime clips. N:34, 48. Back Row: judged by eye. N:98
 - Memory Shop: script, title, cast, two songs, all five picture ideas. N:18-24, 105. V1 approved, more movement later. L:76. DAD'S BOAT board awaits his word. N:232
+  2026-12-27, zaiyh: "You only have to ask for my checks 3 times." Story and look are given; only the finished video is left to ask. "we keep trying to chase the arm
+  movements, but they'll never be really that good. We'll focus on it in another video": no more hug restaging here.
 - Class Photo: script, voice, plan, layout and look locked. N:108, 126, 141. Splitting four shots is not agreed. N:148
 - Candles: script and plan approved. `projects/candles/gates.json`
 
