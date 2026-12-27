@@ -12,9 +12,9 @@ check scripts, see scripts/roblox/checklog.py). The video = the projects/<video>
     projects/<video>/rec_ledger.json (2026-12-24: seven scenes of under 450 frames each were recorded several times
     over, the whole video in pieces, before the storyboard existed).
   - a longer run (the V2 draft) needs v1_yes, storyboard_sent and reviewer_run
-  - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes; videos on the three-approval workflow
-    (checklog.strict, zaiyh 2026-12-26: "Yes, 3 approvals") have no v2_yes: there it needs look_stills (every set and main
-    character was in his look approval) and the reviewer's PASS on the whole draft
+  - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes, zaiyh's yes to the draft, on every video
+    (zaiyh 2026-12-27: "make the recording lock wait for my yes on the draft before the final"); newer videos
+    (checklog.strict) also need look_stills and the reviewer's PASS on the whole draft
 Only zaiyh can waive any of this: he types "waive <key>: why" in chat (scripts/hooks/waivers.py).
 Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys, time
@@ -73,7 +73,7 @@ def decide(cmd, root, log=True):
     short = n is not None and n <= 450
     need = ["plan_yes"] + ([] if short else ["v1_yes", "storyboard_sent", "reviewer_run"])
     final = "--tiles" in cmd and not short
-    if final and not strict(video):
+    if final:
         need.append("v2_yes")
     if strict(video) and not short:
         need.append("look_stills")
@@ -138,7 +138,11 @@ def _selfcheck():
     assert "review_stills" in decide(c, d)                                              # my word is not the reviewer's
     json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P}, open(cp, "w"))
     assert decide(c, d) is None                                                         # the draft, for the reviewer
-    r = decide(c + " --tiles", d); assert "review (never run)" in r and "v2_yes" not in r, r  # the final waits for the reviewer, not for zaiyh
+    assert "v2_yes" in decide(c + " --tiles", d)                                        # the final waits for zaiyh's yes to the draft
+    json.dump({**G, "look_stills": "x", "v2_yes": "x"}, open(gp, "w"))
+    r = decide(c + " --tiles", d); assert "review (never run)" in r and "v2_yes" not in r, r  # and for the reviewer
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P, "review": P}, open(cp, "w"))
+    assert decide(c + " --tiles", d) is None                                            # both given: the final records
     old = os.path.join(d, "projects", "memory-shop", "studio"); os.makedirs(old)        # a video from before keeps its V2 approval
     json.dump(G, open(os.path.join(old, "..", "gates.json"), "w"))
     assert "v2_yes" in decide(c.replace("projects/v/", "projects/memory-shop/") + " --tiles", d)

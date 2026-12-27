@@ -1,5 +1,29 @@
 # Stage 1: story and retention
 
+## Read this BEFORE writing a word: the four opening rules
+
+Most viewers who leave do it in the first 10 seconds, while the story is still setting up.
+
+| # | Rule | Do | Don't |
+|---|---|---|---|
+| 1 | **Stay in the strange moment for the first 10 seconds.** | Keep showing the strange thing happening. | "Three weeks earlier...", a normal day, scenery. |
+| 2 | **Say who, what is strange, and what it costs, right away.** | "My shadow left this morning. I have until dark to find it." | "In this town, shadows can leave." (no cost) |
+| 3 | **That person's own problem starts by 15 seconds, and it involves someone they love.** | "My little sister's shadow left too." | 25 seconds of how the town works. |
+| 4 | **One rule you can see and argue with. The same rule solves the ending.** | Only feet count as steps, so he walks on his hands. | A new power or a second rule saves them. |
+
+- Starting on the rule is fine if its cost is in the same line: "In this world, if you stop spinning, you die."
+- A daily routine is fine if the routine IS the strange thing.
+- The examples show the shape. Never reuse them as our story.
+
+**Before drafting, fill in these four lines. If one is blank or weak, fix the idea first, not the wording:**
+
+1. First 10 seconds, what we see:
+2. Who, what is strange, what it costs:
+3. Their own problem, who they love, at which second:
+4. The rule, and how it solves the ending:
+
+## Steps
+
 Skill: `story-craft`. Mistakes: M03, M04.
 
 1. Keep everything zaiyh's idea names. Write three takes on it in a line each (safe, ambitious, unexpected) and pick one with the reason.
@@ -11,5 +35,8 @@ Skill: `story-craft`. Mistakes: M03, M04.
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
-**Exit:** script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, and the story in three plain sentences
-(what is going on, the twist, what the ending means) for zaiyh. Goes on to stage 2. Not sent alone.
+**Exit:** the four opening lines filled in and true of the final script, script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, and the story in three plain sentences
+(what is going on, the twist, what the ending means).
+
+**STOP 1, SCRIPT.** Send zaiyh the script, titles and the three plain sentences, and wait. Make nothing before his yes: no voice, sets, characters or
+shots. Fix his notes, then quote the yes into `script_yes`.

@@ -20,16 +20,17 @@ GATES = [
     ("v3_yes", "zaiyh approved the V3 final", "workflow/stages/10-final.md"),
 ]
 
-# three approvals (zaiyh 2026-12-26: "Yes, 3 approvals"): story, look, finished video. Videos in checklog.BEFORE_DIRECTIVE keep GATES.
+# four stops (zaiyh 2026-12-27): script, first clip, draft, final. The shot plan is not a stop. Videos in checklog.BEFORE_DIRECTIVE keep GATES.
 GATES3 = [
-    ("script_yes", "APPROVAL 1, STORY: zaiyh said yes to the script, title AND shot plan, sent together (same words in plan_yes)", "workflow/stages/01-story.md + workflow/stages/03-preproduction.md"),
-    ("plan_yes", "APPROVAL 1, STORY: his yes to the shot plan (given with the script)", "workflow/stages/03-preproduction.md"),
+    ("script_yes", "STOP 1, SCRIPT: zaiyh said yes to the script and title. Nothing is made before it: no voice, sets, characters or shots", "workflow/stages/01-story.md"),
+    ("plan_yes", "NOT a stop, do not ask zaiyh: the reviewer passed the shot plan (write the review's file name)", "workflow/stages/03-preproduction.md"),
     GATES[1], GATES[2],
     ("look_stills", "file names of the stills of EVERY set and main character that go with the V1 clip", "workflow/stages/06-shots.md"),
-    ("v1_yes", "APPROVAL 2, LOOK: his yes to the V1 clip + a still of every set and main character", "workflow/stages/06-shots.md"),
-    ("storyboard_sent", "storyboard sent to zaiyh; keep working, he answers only if something is wrong", "workflow/stages/06-shots.md"),
-    ("reviewer_run", "the reviewer PASSED the stills of every shot (then the draft goes to the reviewer, not to zaiyh)", "workflow/stages/07-artistic-review.md"),
-    ("v3_yes", "APPROVAL 3, FINISHED VIDEO: zaiyh approved it", "workflow/stages/10-final.md"),
+    ("v1_yes", "STOP 2, FIRST CLIP: his yes to the V1 clip + a still of every set and main character", "workflow/stages/06-shots.md"),
+    ("storyboard_sent", "NOT a stop: storyboard sent to zaiyh; keep working, he answers only if something is wrong", "workflow/stages/06-shots.md"),
+    ("reviewer_run", "the reviewer PASSED the stills of every shot (then record the draft)", "workflow/stages/07-artistic-review.md"),
+    ("v2_yes", "STOP 3, DRAFT: his yes to the whole cut, sent with every small shot change listed", "workflow/stages/09-post.md"),
+    ("v3_yes", "STOP 4, FINAL: zaiyh approved it", "workflow/stages/10-final.md"),
 ]
 
 
@@ -102,8 +103,8 @@ def brief(root):
     lines.append("zaiyh is the approver and must SEE the work (2026-12-24): storyboard and stills go to him before any other scene "
                  "is recorded in motion; shot_mix runs on each scene as it is staged; a failing check reaches him when it "
                  "fails. Never work around a hook: a block is final until HE waives it.")
-    lines.append("Work alone inside the batch zaiyh's last yes opened; stop only for a story/look/cast "
-                 "choice, a change to something approved, a check failing after two fixes, or a big overrun. "
+    lines.append("zaiyh is stopped four times only: script, first clip, draft, final. Between stops work alone; ask only for money, "
+                 "a change to something approved, a check failing after two fixes, or a big overrun. "
                  "Scripts run with .venv\\Scripts\\python.exe.")
     lines.append("Rejections go in workflow/rejections.md at the top IMMEDIATELY, before the fix, by the method in workflow/learning.md.")
     return "\n".join(lines)
@@ -119,7 +120,7 @@ def _selfcheck():
     out = brief(d)
     os.makedirs(os.path.join(d, "workflow")); open(os.path.join(d, "workflow", "mistakes.md"), "w").write("| M10 | 4 | Grain | look |\n| M25 | 9 | Sound | hear |\n| M04 | 1 | Ending | read |\n")
     assert [x[4:7] for x in past_mistakes(d, "workflow/stages/01-story.md")] == ["M04"] and not past_mistakes(d, "workflow/stages/06-shots.md")
-    assert "APPROVAL 2, LOOK" in out and "v2_yes" not in out, out
+    assert all(s in out for s in ("STOP 1, SCRIPT", "STOP 2, FIRST CLIP", "STOP 3, DRAFT", "STOP 4, FINAL")) and "APPROVAL" not in out, out
     b = brief(d); assert "Grain" in b and "Sound" not in b, b
     assert "LIVE VIDEO: new" in out and "NEXT GATE: look_gate" in out and "04-environment" in out, out
 

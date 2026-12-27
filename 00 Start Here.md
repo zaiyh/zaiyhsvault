@@ -26,7 +26,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 
 ## Right now
 - **The new workflow (V2) replaced the old one on 2026-12-26.** What is proven and what is not: [[workflow/proof|proof]].
-- **Class Photo** (`projects/class-photo`): final approved 2026-12-27, not uploaded. Waits for: song rights, thumbnail. [[projects/class-photo/state|State]].
+- **Class Photo** (`projects/class-photo`): final approved 2026-12-27, not uploaded. Song rights confirmed by zaiyh. Thumbnail approved. Title confirmed. Waits for: upload. [[projects/class-photo/state|State]].
 - **Memory Shop** (`projects/memory-shop`): first scene approved, the rest not passed. [[projects/memory-shop/state|State]].
 - **Raffle** (`projects/raffle`): plan approved, waits for Studio. [[projects/raffle/state|State]].
 - **Candles** (`projects/candles`): story approved, waits for Studio. [[projects/candles/state|State]].

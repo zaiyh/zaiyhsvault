@@ -15,16 +15,16 @@ zaiyh's newest words, which always win. Quality is judged by looking at pictures
 | # | Stage | Ends with | File |
 |---|---|---|---|
 | 0 | Session start | right video, right rules, right next step | `stages/00-session.md` |
-| 1 | Story and retention | script and title that pass the story gates | `stages/01-story.md` |
+| 1 | Story and retention | **STOP 1: SCRIPT**, zaiyh's yes before anything is made | `stages/01-story.md` |
 | 2 | Visual development | the look on paper: colour strip, sets, hard shots | `stages/02-visual-development.md` |
-| 3 | Shot plan, voice, timed reel | **APPROVAL 1: STORY**, then voice and reel | `stages/03-preproduction.md` |
+| 3 | Shot plan, voice, timed reel | plan passed by the reviewer (no stop for zaiyh), voice and reel | `stages/03-preproduction.md` |
 | 4 | Environments | every set passes its look sample | `stages/04-environment.md` |
 | 5 | Characters | cast passes close stills and a walk | `stages/05-characters.md` |
-| 6 | Camera and animation | hard samples, first scene, **APPROVAL 2: LOOK**, then the rest | `stages/06-shots.md` |
+| 6 | Camera and animation | hard samples, **STOP 2: FIRST CLIP**, then the rest | `stages/06-shots.md` |
 | 7 | Artistic review | independent reviewer passes every shot | `stages/07-artistic-review.md` |
 | 8 | Technical validation | the scripts find nothing broken | `stages/08-technical.md` |
-| 9 | Recording, edit, sound | finished cut | `stages/09-post.md` |
-| 10 | Final review | **APPROVAL 3: FINISHED VIDEO** | `stages/10-final.md` |
+| 9 | Recording, edit, sound | **STOP 3: DRAFT** | `stages/09-post.md` |
+| 10 | Final review | **STOP 4: FINAL** | `stages/10-final.md` |
 | 11 | Learning | causes fixed, results logged | `stages/11-learning.md` |
 
 Read only the current stage file. 7 and 8 also run on each sample in 4, 5 and 6; they are not only a step at the end.
@@ -34,9 +34,9 @@ story-craft, art-direction, set-building, materials, lighting, characters, anima
 artistic-review.
 
 ## Approvals
-Three, and only zaiyh gives them: Story, Look, Finished. Quote the exact words into `gates.json`. Silence, a general "looks good" about
+Four stops, and only zaiyh gives the yes: **script, first clip, draft, final**. The shot plan is not a stop. Quote the exact words into `gates.json`. Silence, a general "looks good" about
 something else, a score or a script result is never an approval. Nothing approved changes without asking, bug fixes included.
-Between approvals, keep working. Ask only for a story, look or cast choice, money, a change to something approved, or a big overrun.
+Between stops, keep working. Ask only for a change to the story, money, a change to something approved, or a big overrun.
 Put all questions in one message with a suggested answer each. What zaiyh has decided: `decisions.md`.
 
 ## Truth
