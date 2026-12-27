@@ -8,17 +8,17 @@ from PIL import Image, ImageDraw, ImageFont
 v = sys.argv[1]; FPS, W, H = 30, 720, 1280; name = v.replace("-", " ").capitalize()
 FF = __import__("imageio_ffmpeg").get_ffmpeg_exe(); RF = os.path.abspath("node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe")   # RF has libfdk_aac; ffmpeg's own aac adds short glitches
 J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; END = J["speech_end"] + .8; TOTAL = END + .7
-n = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'")); starts, i = [], 0
+n = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'")); starts, ids, i = [], [], 0
 for l in open(f"projects/{v}/shots.md", encoding="utf-8"):
     if not re.match(r"\| s\d+ \|", l): continue
-    want, got = n(l.split("|")[2].replace("-", "")), ""; starts.append(WD[i]["t"])
+    want, got = n(l.split("|")[2].replace("-", "")), ""; starts.append(WD[i]["t"]); ids.append(int(re.match(r"\| s(\d+)", l)[1]))
     while got != want:
         got += n(WD[i]["w"].replace("-", "")); i += 1; assert want.startswith(got), (len(starts), want, got)
 assert i == len(WD), f"{i} of {len(WD)} words used"
 starts[0] = 0.0; cut = [round(t * FPS) for t in starts] + [round(END * FPS)]; ntot = round(TOTAL * FPS)
 src = {}
 for f in glob.glob(f"out/{v}/reel/s*_*.png"): m = re.search(r"s(\d+)_(\d+)\.png$", f); src.setdefault(int(m[1]), []).append((int(m[2]), f))
-missing = [k for k in range(1, len(starts) + 1) if k not in src]; assert not missing, f"no frames for {missing}"
+missing = [k for k in ids if k not in src]; assert not missing, f"no frames for {missing}"
 font = ImageFont.truetype("public/fonts/Poppins-Bold.ttf", round(24 / .548 * H / 960)); small = ImageFont.truetype("public/fonts/Poppins-Bold.ttf", 24); base = round(667 / 960 * H)
 def frame(k, f, w):
     im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS) if f else Image.new("RGB", (W, H))
@@ -41,7 +41,7 @@ for fr in range(ntot):
     while wi + 1 < len(WD) and round(WD[wi + 1]["t"] * FPS) <= fr: wi += 1
     k = next((q for q in range(len(starts)) if cut[q] <= fr < cut[q + 1]), None)
     if k is None: key = (0, None, "")
-    else: S = sorted(src[k + 1]); key = (k + 1, S[min(len(S) - 1, int((fr - cut[k]) / (cut[k + 1] - cut[k]) * len(S)))][1], WD[wi]["w"] if wi >= 0 else "")
+    else: S = sorted(src[ids[k]]); key = (ids[k], S[min(len(S) - 1, int((fr - cut[k]) / (cut[k + 1] - cut[k]) * len(S)))][1], WD[wi]["w"] if wi >= 0 else "")
     if key != last: buf, last = frame(*key), key
     p.stdin.write(buf)
 p.stdin.close(); assert p.wait() == 0
@@ -55,7 +55,7 @@ if "--sheet" in sys.argv:
     raw = subprocess.run([FF, "-loglevel", "error", "-i", out, "-vf", f"select='{pick}',scale={w - 8}:{h - 8}", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout; z = (w - 8) * (h - 8) * 3
     for q in range(len(raw) // z):
         x, y = 16 + q % C * w, 80 + q // C * (h + tx); sh.paste(Image.frombytes("RGB", (w - 8, h - 8), raw[q * z:(q + 1) * z]), (x, y)); line, rows = "", []
-        for b in f"s{q + 1}  {ln[q]:.1f} s  {words[q]}".split():
+        for b in f"s{ids[q]}  {ln[q]:.1f} s  {words[q]}".split():
             if d.textlength(line + " " + b, font=f2) > w - 12: rows.append(line); line = b
             else: line = (line + " " + b).strip()
         for r, b in enumerate((rows + [line])[:3]): d.text((x, y + h - 4 + r * 21), b, font=f2, fill=(27, 26, 24))

@@ -21,7 +21,7 @@ plan; each sound is re-timed to the real action once its scene is staged, then g
 | s6 | 7.76 | the gate swings shut by itself, the latch drops | `metal_clatter`, then `key_lock` at 8.05 | the loudest sound of the first ten seconds |
 | s7-s15 | 9.77 | back in the square | `town_crowd` for 9.6 s | |
 | s8 | 11.25 | the card travels past Mum's pocket to the basket | `whoosh_quick` | |
-| s9 | 12.03 | the hand opens, the ticket lands against the loaf | `pop_soft` as it lands | |
+| s8 | 12.15 | the hand opens, the ticket lands against the loaf | `pop_soft` as it lands | |
 | s10 | 13.27 | Mrs. Pike screams | **missing: one woman's scream, about 1 s**; `crowd_gasp` under it | the crowd bed cuts out on the scream |
 | s11 | 14.25 | her kids cry, the crowd claps slowly | **missing: two children crying; slow clapping** | `crowd_cheer` is the wrong sound: this clap is polite and slow |
 | s12 | 15.36 | the Pikes on the hill road, seen from the square | `wind_soft` for 1.5 s under the crowd | |

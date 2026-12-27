@@ -18,7 +18,7 @@ nobody would see the holes. Candles stand in three rings (20, 14, 7 = 41) with o
 | his, after | 41 YELLOW in the rings | s13-s17; burnt stubs, one slice gone and its stubs lying in a row on the board, in s19, s26 |
 | hers | MUM in yellow icing, 41 empty holes in the same rings, a crumb of yellow wax in each, the BLUE one at the top, hidden by a twist of tissue until s27 | s23-s28 (unlit), s29-s36 (lit, then blown out) |
 | the baby's | about ninety, white | s5 |
-| the old man's | 2, white | s6-s7 |
+| the old man's | 2, white | s6 |
 
 Blue is on no other cake and no wall. Yellow is Mum's: cardigan, ribbon, icing, candles.
 Heights: table and worktop 2.0, top of the dome 3.18, the blue candle's flame about 4.0, the yellow ones up to 3.9. Standing faces behind a cake start at about 4, the boy's on his step at 4.1.

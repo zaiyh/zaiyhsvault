@@ -15,7 +15,8 @@ def camera(c, u):
 shots.camera = camera
 hp = Vector((-8, 58, 30)); glow.location = (-40, 70, 48); glow.rotation_euler = (hp - glow.location).to_track_quat("-Z", "Y").to_euler(); glow.data.color = (1, .86, .55)
 for n in range(_lo, _hi + 1):
-    s0 = shots.S[n - 1]; d = TT[n] - TT[n - 1]; NOW[:] = [n, d]; glow.data.energy = 60000 if s0["set"] == "square" else 0; LINING = n == 33; cam.data.shift_y = -.13 if n == 33 else 0
+    if n in shots.GONE: continue
+    s0 = next(s for s in shots.S if s["n"] == n); d = TT[n] - TT[n - 1]; NOW[:] = [n, d]; glow.data.energy = 60000 if s0["set"] == "square" else 0; LINING = n == 33; cam.data.shift_y = -.13 if n == 33 else 0
     flood.data.materials.clear(); flood.data.materials.append(mat((92, 116, 136) if n == 28 else (112, 124, 130)))
     for a_, wet in (((150, 146, 138), (70, 76, 88)), ((142, 138, 130), (64, 70, 82))): tone(a_, wet if n == 28 else a_)
     if n == 1: next(a for a in s0["actors"] if a["who"] == "RaffleMan").update(a=(-49.7, 79.2, 18.85, 118), b=(-49.0, 80.2, 18.85, 130)); cardpop()

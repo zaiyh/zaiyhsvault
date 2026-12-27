@@ -1,5 +1,5 @@
 """Raffle: runs player.lua (the file Studio will run) in the Lua engine that ships with OBS, on a pretend R6 rig, and compares
-every body, prop and camera of all 33 shots with shots.py. Also reads the exported set scripts and checks every part.
+every body, prop and camera of all 32 shots with shots.py. Also reads the exported set scripts and checks every part.
 usage: test_player.py   (needs C:/Program Files/obs-studio; no Studio)"""
 import ctypes as C, json, os, re, sys
 import numpy as np
@@ -53,12 +53,12 @@ US = (0.0, 0.11, 0.37, 0.5, 0.68, 0.93, 1.0)
 out = run(r'''local o = {}
 for i, s in ipairs(DATA.shots) do local d = (DATA.shots[i + 1] and DATA.shots[i + 1].t0 or DATA.END) - s.t0
   for _, u in ipairs({ %s }) do local t = u * d; local B, sc = {}, {}
-    for _, a in ipairs(s.actors) do local r = RIG(a.scale); PL.pose(r, PL.channels(a, u, t, DATA.GAIT), a.scale); B[a.who] = r.parts(); sc[a.who] = a.scale; for k, c in pairs(B[a.who]) do o[#o + 1] = i .. " " .. u .. " A " .. a.who .. "." .. k .. " " .. STR(c) end end
-    local mv = PL.camera(s.cam); local k = PL.ease(u); local p, l = mv.p0 + (mv.p1 - mv.p0) * k, mv.l0 + (mv.l1 - mv.l0) * k; o[#o + 1] = i .. " " .. u .. " C cam " .. string.format("%%.5f %%.5f %%.5f %%.5f %%.5f %%.5f", p.X, p.Y, p.Z, l.X, l.Y, l.Z)
+    for _, a in ipairs(s.actors) do local r = RIG(a.scale); PL.pose(r, PL.channels(a, u, t, DATA.GAIT), a.scale); B[a.who] = r.parts(); sc[a.who] = a.scale; for k, c in pairs(B[a.who]) do o[#o + 1] = s.n .. " " .. u .. " A " .. a.who .. "." .. k .. " " .. STR(c) end end
+    local mv = PL.camera(s.cam); local k = PL.ease(u); local p, l = mv.p0 + (mv.p1 - mv.p0) * k, mv.l0 + (mv.l1 - mv.l0) * k; o[#o + 1] = s.n .. " " .. u .. " C cam " .. string.format("%%.5f %%.5f %%.5f %%.5f %%.5f %%.5f", p.X, p.Y, p.Z, l.X, l.Y, l.Z)
     local lens = { -p.X, p.Z, p.Y }
     for n, q in ipairs(s.props) do local d2 = PL.prop(q, u, t, lens, function(w, side) return PL.hand(B[w]["arm" .. side], sc[w]) end, function(w) return PL.plan(B[w].torso):VectorToWorldSpace(Vector3.new(0, 1, 0)) end, DATA.HAND)
-      o[#o + 1] = i .. " " .. u .. " P " .. n .. "." .. q.name .. " " .. STR(PL.world(d2.M)); for k, v in pairs(d2.turns) do o[#o + 1] = i .. " " .. u .. " T " .. n .. "." .. k .. " " .. string.format("%%.5f", v) end
-      if d2.card then o[#o + 1] = i .. " " .. u .. " K " .. n .. ".card " .. STR(PL.world(d2.card)) .. string.format("%%.5f", d2.size) end end
+      o[#o + 1] = s.n .. " " .. u .. " P " .. n .. "." .. q.name .. " " .. STR(PL.world(d2.M)); for k, v in pairs(d2.turns) do o[#o + 1] = s.n .. " " .. u .. " T " .. n .. "." .. k .. " " .. string.format("%%.5f", v) end
+      if d2.card then o[#o + 1] = s.n .. " " .. u .. " K " .. n .. ".card " .. STR(PL.world(d2.card)) .. string.format("%%.5f", d2.size) end end
   end end
 return table.concat(o, "\n")''' % ",".join(map(str, US)), "compare")
 W = np.eye(4); W[:3, :3] = X.A; Ni = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]]); wd = lambda M: W @ M @ Ni

@@ -8,14 +8,14 @@
 - Story (script, title, 36-shot plan, "Mine." added): 2026-12-26, "Yes"
 - Not given: look, finished video.
 
-**Locked by those:** the 126 words, the title, the 36 shots of [shots.md](shots.md), one song from start to end, blue only on his candle.
+**Locked by those:** the 126 words, the title, the 35 shots of [shots.md](shots.md) (s6 and s7 joined: zaiyh 2026-12-26, "Yeah"), one song from start to end, blue only on his candle.
 - Mum carries the cake at belt height in s11 and s13 (held high, the candle covers her mouth): 2026-12-26, "Ok"
 
 **Told to zaiyh after the yes, no answer yet:** "and she" now starts s11 and "every" starts s16 (same pictures); table and worktop 2.0 high instead of 2.2; smaller tissue; the
 stub lands clear of MUM; no shop bell.
 
 **Done:** voice (39.5 s, voice_check PASS, nobody has listened); 15 props in `library/props/ca_*`; first sound mix (phone check PASS).
-**Timed reel, open after the independent watch (2026-12-26; sheet: [reel.jpg](reel.jpg)):** Known: s6 and s7 0.65 s each; s22 to s25 long and alike; the tissue is not understood; s12 the cake is half hidden. Captions sit at 0.69 of the height: keep what must be seen above 0.62 or below 0.75.
+**Timed reel, open after the independent watch (2026-12-26; sheet: [reel.jpg](reel.jpg)):** Fixed on his yes: the old man's shot. Known: s22 to s25 long and alike; the tissue is not understood; s12 the cake is half hidden. Captions sit at 0.69 of the height: keep what must be seen above 0.62 or below 0.75.
 Nothing in an approved row was changed for these; each change goes to zaiyh first.
 
 **Missing for V2:**

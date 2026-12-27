@@ -1,4 +1,4 @@
-"""Candles: frames for the timed reel (V2 stage 3): all 36 shots in plain blocks, in the look page's colours. NOT the look, and not a map of the rooms: each shot
+"""Candles: frames for the timed reel (V2 stage 3): all 35 shots in plain blocks, in the look page's colours. NOT the look, and not a map of the rooms: each shot
 is dressed only for its own lens, which always looks north (+Y).
 blender -b -P projects/candles/studio/reel.py -- <out folder> <first shot> <last shot> [fps]     then: scripts/reel.py candles"""
 import sys, re
@@ -70,7 +70,7 @@ def forty(M, out_=-1, t=0, wind=0):
         if (1.1 - p[0]) / 2.2 > out_: pp("ca_flame", M @ T((p[0], p[1], p[2] + .46)) @ R("X", wind + 6 * sn(t, 2, i / 7)))
 def smoke(x, y, z, t, n=4): [box(T((x + .1 * sn(t, .7, i / 3), y, z + .25 * i + .5 * (t % .5))), (.09, .09, .22), (190, 186, 178), ball=True) for i in range(n)]
 W_ = lambda t, a=26, hz=1.7: a * sn(t, hz)
-# ---- the 36 shots: u = share of the shot, t = seconds into it
+# ---- the 35 shots (s7 is part of s6): u = share of the shot, t = seconds into it
 def r1(u, t):
     tea(t=t); z = .75 * (1 - sm(0, .3, t)); his(T((0, 0, TABLE + .02 + z)), t=t, wind=14 * (1 - sm(.2, .6, t))); g = sm(.55, .9, t); fig("Boy", 0, 2.6, .8 + .4 * sm(0, .3, t), face="O", ra=(4 + 30 * (1 - g), 12), la=(4 + 30 * (1 - g), 12)); fig("F1", -1.85, 3.9, .75, 14, "O" if g < .5 else "-", lean=8 * (1 - g)); fig("F2", 1.9, 4.1, .75, -14, "O" if g < .5 else "o", lean=8 * (1 - g)); fig("Mum", 1.45, 7.6, 1.5, -10, "u"); fig("Gran", -1.5, 7.4, 1.8, 10, "u" if g < .5 else "o")
     x = -1.3 * sm(.3, .7, t); box(T((-1.95 + x, -.5, 2.42 + z)) @ R("Y", 12), (1.5, .62, .55), WHITE); box(T((-1.12 + x, -.5, 2.22 + z)) @ R("Y", 12), (.2, .58, .5), SK); light("POINT", (0, -.25, 4.1 + z), 26, WARM, .05); view((0, -6.3, 3.95), (0, 2, 3.8), 46, .14, u, 11 * max(0, 1 - t / .2), .05)
@@ -85,9 +85,9 @@ def r5(u, t):
     shop(t); a = 1.0 * t; w_ = W_(t, 22, 1.8); fig("N1", -.85, 1.5 - a, 0, 14, "O", (40, -14), (40, -22), step=w_, turn=-20 * sm(.6, .9, t), lean=-6 * sm(.6, .9, t)); fig("N2", .95, 1.9 - a, 0, -12, "u", (40, -22), (40, -14), step=-w_)
     wcake(T((0, .15 - a, 1.55)), 82, .85, t); box(T((.95, 1.05 - a, 3.0)), (1.0, .5, 1.0), (222, 214, 200), ball=True); box(T((.95, .85 - a, 3.5)), (.7, .7, .7), SK, ball=True); [box(T((.95 + s * .13, .51 - a, 3.53)), (.09, .06, .13), (30, 26, 26), ball=True) for s in (-1, 1)]; box(T((.5, .6 - a, 3.1)) @ R("X", -40 - 40 * sm(.3, .6, t)), (.2, .2, .7), (222, 214, 200))
     box(T((0, -1.12 - a, 1.42)), (2.1, .06, .56), (250, 246, 234)); words("4 DAYS OLD", T((0, -1.17 - a, 1.42)), .36, (60, 40, 34)); view((0, -7.0 - .7 * a, 2.7), (0, 1 - a, 2.5), 45, .07, u)
-def r6(u, t):
-    shop(t); g = sm(.15, .5, t); fig("Baker", -1.35 - .15 * g, 2.0, 0, 40, "u", (40 - 14 * g, -20), (40 - 14 * g, -20), lean=8 * (1 - g)); fig("Old", 1.25, 2.0, 0, -32, "-", (40, -24), (40, -20), lean=12 * (1 - g)); wcake(T((-.15 + .5 * g, .95, 2.0)), 2, .72, t); view((-.05, -6.4, 3.0), (-.05, 2, 3.1), 46, .1, u)
-def r7(u, t): shop(t); n = 14 * (max(0, sn(t, 2.9)) if t < .5 else 0); up = .5 * sm(.48, .68, t); fig("Old", 0, 1.6, 0, 0, "-" if t < .48 else "O", (44 + 20 * up, -16), (44 + 20 * up, -16), down=n); wcake(T((0, .1, 1.75 + up)), 2, .8, t); view((0, -3.7, 3.5), (0, 1, 3.75), 44, .18, u)
+def r6(u, t):                                                                          # s7 joined in (zaiyh 2026-12-26)
+    shop(t); g = sm(0, .45, t); n = 14 * (max(0, sn(t - .3, 1.65)) if .3 < t < .9 else 0); up = .5 * sm(.92, 1.12, t); fig("Old", .1, 1.7, 0, 0, "-" if t < .92 else "O", (44 + 20 * up, -16), (44 + 20 * up, -16), down=n); wcake(T((.1, .2, 1.75 + up)), 2, .8, t)
+    fig("Baker", -1.55 - 1.5 * g, 2.3, 0, 40, "u", (40 - 20 * g, -20), (40 - 20 * g, -20), lean=6 * (1 - g)); view((0, -4.7, 3.4), (.05, 1, 3.4), 44, .16, u)
 def r8(u, t):
     tea(t=t); his(T((0, .4, TABLE)), t=t); light("POINT", (0, .1, 4.1), 24, WARM, .05); fig("Boy", 0, 2.9, 1.2, face="n"); a = sm(0, .6, t)
     fig("F1", -1.7 - 1.2 * a, 4.6 + 1.2 * a, 0, 20, "o"); fig("F2", 1.7 + 1.2 * a, 4.8 + 1.2 * a, 0, -20, "o"); fig("Mum", 2.0 + .8 * a, 7.8, .6, -10, "n"); fig("Gran", -2.0 - .9 * a, 7.4, .7 - 1.1 * sm(.35, .55, t), 10, "o"); fig("Baker", .2, 9.0 + .6 * a, .8, 0, "n"); view((-.6, -6.6, 3.6), (0, 3, 3.3), 52, -.14, u)
@@ -146,11 +146,12 @@ J = json.load(open(root / "projects/candles/words.json", encoding="utf-8-sig"));
 for l_ in open(root / "projects/candles/shots.md", encoding="utf-8"):
     if not re.match(r"\| s\d+ \|", l_): continue
     START.append(J["words"][i_]["t"]); k_ = sum(1 for q in l_.split("|")[2].split() if nz(q)); i_ += k_
-assert len(START) == 36 and i_ == len(J["words"]), (len(START), i_, len(J["words"])); START[0] = 0.0; END = J["speech_end"] + .8; START.append(END); SHOW = 99
+assert len(START) == 35 and i_ == len(J["words"]), (len(START), i_, len(J["words"])); START[0] = 0.0; START.insert(6, START[6]); END = J["speech_end"] + .8; START.append(END); SHOW = 99
 sc.render.resolution_x, sc.render.resolution_y = 360, 640; sc.eevee.taa_render_samples = 8; cam.data.type = "PERSP"; cam.data.sensor_fit = "VERTICAL"
 def setup(n):
     c, e_ = ((.15, .19, .165), .75) if 18 <= n <= 28 else ((.62, .56, .48), .7) if n >= 29 else ((.86, .80, .70), .75) if 4 <= n <= 7 else ((.30, .22, .18), .28 if n == 17 else .45); bg.inputs[0].default_value = (*c, 1); bg.inputs[1].default_value = e_
 for n in range(_lo, _hi + 1):
+    if n == 7: continue
     d = START[n] - START[n - 1]
     for k in range(max(1, math.ceil(d * FPS))):
         t = k / FPS; TMP = []; setup(n); globals()[f"r{n}"](min(1, t / d), t); bpy.context.view_layer.update(); sc.render.filepath = str(out / f"s{n:02d}_{int(t / d * 100):02d}.png"); bpy.ops.render.render(write_still=True)
