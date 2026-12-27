@@ -156,7 +156,7 @@ shot("s4 our town", "street", "Woman", function(t, u, d, T)                     
   local a, c = 3.4 * t, 4.4 * t; local w, o, bk, k = rig("Woman"), rig("Old"), rig("Baker"), rig("F2", "Kid"); for _, q in k.ride do if q[1]:IsA("BasePart") and q[1]:FindFirstAncestor("Wear ca_party") then q[1].Transparency = 1 end end
   step(w, -2.0 - 0.3 * t, 3.6 - a, a + 1, 183, 0.62, hold({ HT = 10 * S_(t, 0.6) })); face(w, "Pal_grin"); tray("w31", 60, -2.0 - 0.3 * t, 1.85 - a, 2.0, T, { k = 0.8, glow = 0.8, wind = 24 })
   step(o, -0.9 + 1.7 * t, 8.6 - c, c, 163, 0.6, hold({ HT = -8 })); face(o, "QOldMan_calm"); tray("w7", 2, -0.9 + 1.7 * t + 0.4, 6.85 - c, 2.1, T, { k = 0.86, glow = 0.5, wind = 20 })
-  put(bk, 3.6, 8.0, 0, 200, { LA = { 16, 4 }, RA = { 120 + 20 * S_(t, 2.0), 8 }, HT = 10 }); face(bk, "Husband_glad"); local g = clamp(t / 0.9); put(k, -6.0 + 1.6 * g, -0.2, 0, 86, stride(k, 1.6 * g, 0.6, g < 1 and 1 or 0, { BF = 8, HT = -10, RA = { 50 * g, 0 } })); face(k, "Kit_grin")
+  put(bk, 3.6, 8.0, 0, 200, { LA = { 16, 4 }, RA = { 120 + 20 * S_(t, 2.0), 8 }, HT = 10 }); face(bk, "Husband_glad"); local g = clamp(t / 0.9); put(k, 5.7 - 0.9 * g, 2.0, 0, 292, stride(k, 0.9 * g, 0.6, g < 1 and 1 or 0, { BF = 8, HT = 10, LA = { 50 * g, 0 } })); face(k, "Kit_grin")
   return lens({ 0.3, -14.6, 3.3 }, { 0.1, 5, 6.0 }, 66, 0.08, u, T)
 end)
 shot("s5 four days old", "street", "Mother", function(t, u, d, T)                     -- FULL: a new baby in a sling, about ninety candles
