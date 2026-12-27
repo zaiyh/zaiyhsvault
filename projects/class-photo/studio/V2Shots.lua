@@ -194,30 +194,30 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: he stands large at the head of the front row and points down it, a child at every desk
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: he stands at the end of the front row, his arm runs down it over the desks, a child at every one
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local a = key(t, { -0.2, 0, 0.12, 1 }); local sw = key(t, { 0.25, 0, 0.55, 0.5, 0.8, 0.5, 1.1, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.45) / 0.2)), math.sin(math.pi * clamp((t - 1.0) / 0.2)))
-  local q = _G.B3 or { 6.3, 6.0, 242 }
-  put(b, q[1], q[2], 0, q[3] - 16 * sw, { BF = 4 + 4 * beat, BS = 4 * a, HT = -8 + 14 * sw, HU = 10, RA = { -14 - 8 * sw, -4 }, RL = 8, LL = -8 }); face(b, counting(T))
-  reach(b, "L", W(q[1] + 2.2 + 3.6 * sw, q[2] - 6, 2.7 - 0.5 * beat), a)
-  local c = _G.CAM3 or { -1.6, 7.6, 4.3, 9.6, 3.1, 1.9, 62 }
+  local a = key(t, { -0.1, 0.3, 0.2, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
+  local q = _G.B3 or { 4.25, 1.0, 352 }
+  put(b, q[1], q[2], 0, q[3] + 14 * sw, { BF = 3 + 4 * beat, BS = 5 * a, HT = 8 - 30 * sw, HU = 8, LA = { -12 - 8 * sw, -4 }, RL = 6 - 12 * sw, LL = -6 + 12 * sw }); face(b, counting(T))
+  reach(b, "R", W(q[1] + 8, q[2] + 1.8 - 2.2 * sw, 2.75 - 0.9 * beat), a)
+  local c = _G.CAM3 or { -1.4, 8.8, 4.2, 5.0, 1.75, 2.0, 63 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.3), c[7]
 end)
-shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; her hand lies on its near edge and taps it twice, eyes under her brow
-  class(T); junie(T); local h = rig("Hale")
+shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; her hand comes up against its bottom edge, twice, under the words
+  class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.2, 7.3, 306, 8.75, 3.2 }
   local kn = math.max(math.sin(math.pi * clamp((t - 0.45) / 0.24)), math.sin(math.pi * clamp((t - 0.8) / 0.24))); local look = key(t, { 1.2, 0, 1.55, 1 })
-  put(h, 30.0, 6.05, 0, 312, { LA = { -16 - 5 * kn, -4 }, BF = 9 + 5 * kn, BT = 5 * look, BS = 3 + 3 * kn, HT = 26 - 12 * look, HU = -13 - 4 * kn, RL = 6, LL = -6 })
-  reach(h, "R", W(31.62 - 0.5 * kn, 7.8 - 0.12 * kn, 3.42 + 0.1 * kn), 1); face(h, "Hale_firm")
-  local c = _G.CAM4 or { 22.6, 12.1, 3.7, 31.0, 7.35, 3.4, 61 }
+  put(h, q[1], q[2], 0, q[3], { LA = { -16 - 5 * kn, -4 }, BF = 6 + 4 * kn, BT = 5 * look, BS = 3 - 2 * kn, HT = 14 + 14 * look, HU = -4 - 5 * kn, RL = 6, LL = -6 })
+  reach(h, "R", W(31.6 - 0.45 * kn, q[4], q[5] - 0.3 * kn), 1); face(h, "Hale_firm")
+  local c = _G.CAM4 or { 21.6, 12.0, 3.7, 31.0, 8.5, 3.4, 63 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.4), c[7]
 end)
-shot(5, "s5 has to go", function(t, u, d, T)                                       -- FULL: the whole open doorway, and him backing away from it
+shot(5, "s5 has to go", function(t, u, d, T)                                       -- FULL: the open doorway on the left, him facing it and backing away from it across the picture
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local w = clamp((t - 0.1) / 1.5); local dist = -3.1 * w; local mv = ease((t - 0.05) / 0.15) * (1 - ease((t - 1.45) / 0.2)); local q = _G.B5 or { 28.4, 12.7, 26.4, 10.0, 284 }
-  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, mv, { BF = -11, HT = -4, HU = 16, BS = -3, RA = { 52 + 8 * math.sin(T * 9), -14 }, LA = { -18, -4 } }))
-  face(b, t < 0.35 and "Boy_worry" or "Boy_afraid")
-  local c = _G.CAM5 or { 16.8, 5.6, 3.6, 30.7, 13.4, 3.3, 52 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4), c[7]
+  local w = clamp((t + 0.05) / 1.6); local dist = -3.0 * w; local mv = 1 - ease((t - 1.42) / 0.2); local q = _G.B5 or { 29.3, 13.7, 28.9, 10.7, 317 }
+  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, mv, { BF = -15, HT = 4, HU = 8, RA = { 58 + 6 * math.sin(T * 9), -8 }, LA = { -14, -4 } }))
+  face(b, t < 0.3 and "Boy_worry" or "Boy_afraid")
+  local c = _G.CAM5 or { 21.0, 7.2, 3.6, 31.2, 12.75, 3.4, 64 }
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.08, u, T, 0.4), c[7]
 end)
 shot(6, "s6 told Junie", function(t, u, d, T)                                      -- FULL: he comes round behind her chair and leans in beside her head; she goes on drawing
   class(T); hale(T); junie(T); jumper(0); local b = rig("BoyCoat", "Boy"); local q = _G.B6 or { 0.85, -1.75 }
