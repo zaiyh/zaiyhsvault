@@ -338,7 +338,7 @@ end)
 shot(15, "s15 back row", function(t, u, d, T)                                      -- INSERT: the sun slides off the glass and there he is; then the photo tips off its hook in his hands
   hall(T, ease((t + 0.12) / 0.28)); local l = ease((t - 0.44) / 0.25)
   hang(2, HP[2][2] * CF(-0.16 * l, 0.1 * l, 0) * CFrame.Angles(0, 0, rad(-7 * l)))
-  return lens(cams(15, { 203.2, 13.5, 3.2, 206.8, 13.88, 3.3, 24 }), 0.14, u, T, 0.35, 4 * (1 - u))
+  return lens(cams(15, { 203.2, 13.7, 3.3, 206.8, 13.98, 3.32, 19 }), 0.14, u, T, 0.35, 4 * (1 - u))
 end)
 shot(16, "s16 every time", function(t, u, d, T)                                    -- WIDE: he carries it up the hall past the others: the same red jumper in every one
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local y = 15.9 + 1.7 * t; local p = walk(b, y, 0.4, 1, { BF = 1, HT = key(t, { 0.3, 0, 0.6, -38 }) }); p.RA, p.LA = { 46, -2 }, { 46, -2 }
@@ -354,7 +354,7 @@ shot(18, "s18 never older", function(t, u, d, T)                                
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local k = out((t + 0.05) / 0.32)
   put(b, 205.6, 24.3, 0, 150, { BF = 5, HU = -4, HT = 6, LA = { 60, 0 }, RA = { 0, 0 }, RL = 3, LL = -3 }); face(b, "Boy_shock")
   local z = lerp(1.2, 2.12, k); hang(2, CF(206.55, z, -21.2)); reach(b, "L", W(206.45, 22.75, z - 0.35))
-  return lens(cams(18, { 204.0, 21.8, 3.05, 206.8, 21.85, 2.95, 44 }), 0.10, u, T, 0.35)
+  return lens(cams(18, { 204.0, 22.0, 3.05, 206.8, 22.15, 2.95, 44 }), 0.10, u, T, 0.35)
 end)
 shot(19, "s19 looked down", function(t, u, d, T)                                   -- CLOSE: his head goes slowly down
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local k = key(t, { 0.05, 0, 0.45, 1 })
@@ -412,7 +412,7 @@ shot(25, "s25 sat down", function(t, u, d, T)                                   
   late(T); hale(T); for _, d in SET.Windows:GetDescendants() do if d.Name == "pane" then d.CFrame = base(d) + V(0, -900, 0) end end
   local j = rig("Junie"); face(j, "Junie_calm"); local a = ease((t - 0.16) / 0.32)
   hop(j, -2.45, 0.1, -0.8, 0, a, 40, 0, { BF = 6 * math.sin(math.pi * a), RA = { 20 * a, 0 }, LA = { 20 * a, 0 } }); if t > 0.48 then near(T, { RA = { 40, 0 }, LA = { 40, 0 }, HU = 0, BF = 2, HT = 44 * ease((t - 0.46) / 0.2) }) end
-  return lens(cams(25, { -9.4, 0.9, 3.75, -0.9, 0.0, 3.0, 50 }), 0.14, u, T, 0.3)
+  return lens(cams(25, { -9.4, 0.9, 4.3, -0.9, 0.0, 4.0, 46 }), 0.14, u, T, 0.3)
 end)
 local function panes() for _, d in SET.Windows:GetDescendants() do if d.Name == "pane" then d.CFrame = base(d) end end end
 shot(26, "s26 the window", function(t, u, d, T)                                    -- FULL: she looks round at the light; he walks in behind her chair
@@ -438,7 +438,7 @@ shot(30, "s30 she does that", function(t, u, d, T)                              
   late(T, true); hale(T); local g = ease((t + 0.1) / 0.95); local bk = ease((t - 1.0) / 0.25); local bd = JD.Drawing; local function at(fx, fy) return (bd.CFrame * CF((0.5 - fx) * bd.Size.X, (0.5 - fy) * bd.Size.Y, -bd.Size.Z / 2 - 0.015)).Position end
   local fx = lerp(0.52, 0.82, g); local w = box("Unwritten", V(1, 0.14, 0.012), C(249, 244, 226)); local x1 = 0.86; w.Size = V(math.max(0.002, (x1 - fx) * bd.Size.X), 0.135 * bd.Size.Y, 0.012); w.Transparency = g > 0.98 and 1 or 0; w.CFrame = bd.CFrame * CF((0.5 - (fx + x1) / 2) * bd.Size.X, -0.43 * bd.Size.Y, -bd.Size.Z / 2 - 0.004)
   local j, b = pair(T, { x = -0.86, BF = 10 - 5 * bk, HU = -3, HT = 4 }, { HT = 28, HU = -8, BF = 6 }); face(j, bk > 0.5 and "Junie_frown" or "Junie_calm"); face(b, "Boy_sadsmile")
-  local n = -bd.CFrame.LookVector; local tip = at(fx + 0.02, 0.93 + 0.03 * math.sin(t * 26) * (1 - bk)) + bd.CFrame.LookVector * (0.02 + 0.12 * bk); tip += V(-0.12 * bk, 0, 0); local grip = tip + V(-0.24, 0.04, -0.16); local pen = box("BluePencil", V(0.045, 0.045, 0.42), C(38, 70, 160)); pen.CFrame = CFrame.lookAt((tip + grip) / 2, tip)
+  local n = -bd.CFrame.LookVector; local tip = at(fx + 0.02, 0.93 + 0.03 * math.sin(t * 26) * (1 - bk)) + bd.CFrame.LookVector * (0.02 + 0.12 * bk); tip += V(-0.12 * bk, 0, 0); local grip = tip + V(-0.24, 0.04, -0.16); local pen = box("BluePencil", V(0.045, 0.045, 0.42), C(38, 70, 160)); pen.CFrame = CFrame.lookAt((tip + grip) / 2, tip) + V(0, bk > 0.6 and -900 or 0, 0)
   local ax = V(-0.95, -0.3, 0.0).Unit; local arm = j.r["Left Arm"]; arm.CFrame = CFrame.fromMatrix(grip + ax * (arm.Size.Y / 2 - 0.1) + V(0, 0, -0.2), ax:Cross(V(0, 0, 1)).Unit, ax)   -- her sleeve comes in from the window side; its shoulder end is out of the picture
   return lens(cams(30, { -1.35, 6.6, 3.1, -1.35, 2.9, 2.72, 36 }), 0.12, u, T, 0.3)
 end)
@@ -448,11 +448,11 @@ shot(31, "s31 tomorrow", function(t, u, d, T)                                   
 end)
 shot(32, "s32 she gets", function(t, u, d, T)                                      -- FULL past her shoulder: he slides off the chair and steps back, the open door bright behind him
   late(T, true); hale(T); near(T, { HU = -12 }); face(RIG.Junie, "Junie_calm"); local b = rig("Boy", "BoyRed"); face(b, "Boy_sadsmile"); local a = 1 - ease((t + 0.12) / 0.34)
-  if a > 0 then hop(b, 2.7, 0, 0.78, 0, a, 300, 360, { HT = 20 }) else local w = clamp((t - 0.22) / 0.44); local x = 2.7 + 0.9 * w; put(b, x, 0, 0, 290, walk(b, -x, 0.35, 1, { HT = 10 })) end
+  if a > 0 then hop(b, 2.7, 0, 0.78, 0, a, 300, 360, { HT = 20 }) else local w = clamp((t - 0.22) / 0.44); local x = 2.7 + 0.9 * w; put(b, x, 0, 0, 290, walk(b, -x, 0.35, 1, { HT = 14, HU = 10 })) end
   return lens(cams(32, { -1.9, -6.5, 4.6, 1.6, 0.2, 2.6, 60 }), 0.10, u, T, 0.35)
 end)
 shot(33, "s33 whole chair", function(t, u, d, T)                                   -- WIDE, the last shot: alone, she turns to the empty half, and stays on her own
-  late(T, true); hale(T); local k = key(t, { 0.45, 0, 0.85, 1, 1.3, 1, 1.6, 0 }); near(T, { BT = -14 * k, HT = lerp(4, -46, k), HU = lerp(-8, -10, k), BS = 5 * k }); face(RIG.Junie, "Junie_calm")
+  late(T, true); hale(T); local k = key(t, { 0.45, 0, 0.85, 1, 1.3, 1, 1.6, 0 }); near(T, { BT = -14 * k, HT = lerp(4, -46, k), HU = lerp(-4, 2, k), BF = 3, BS = 5 * k }); face(RIG.Junie, "Junie_calm")
   return lens(cams(33, { 14.2, -6.2, 5.2, -0.4, 0.2, 2.9, 66 }), 0.25, u, T, 0.3)
 end)
 
