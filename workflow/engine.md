@@ -134,6 +134,9 @@ local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math
 - Opening Studio when it is NOT running (2026-12-19): run the exe itself, never the Start menu/installer:
   `%LOCALAPPDATA%\Roblox\Versions\version-*\RobloxStudioBeta.exe -task EditPlace -placeId 115403878921302 -universeId 10783049335`
   (opens 3newwwww straight away, MCP connects in ~40 s; new studio_id -> set REC_STUDIO for run_luau/run_set).
+- **Studio keeps a PNG of every capture on C:** `%LOCALAPPDATA%\Roblox\tmp-capture-storage` (`wob-*`, about 2 MB each, never cleaned). By 2026-12-27
+  it held 30 GB, C: hit 0 bytes and captures failed with "Empty JPEG image (DNL not supported)" (Memory Shop, frame 516). Check free space on C: before a long
+  recording, and record in chunks of about 100 frames that delete only their own copies after the frames are saved on D: (zaiyh approved clearing the old ones).
 - Blank grey screen_capture = Studio window minimized (it renders nothing). Restore it BEHIND zaiyh's windows without
   focus: user32 ShowWindow(h, 4) then SetWindowPos(h, HWND_BOTTOM=1, flags 0x13). Also check CurrentCamera.FieldOfView
   before judging a capture: a past video left it at 20.5 (looked like the camera was 5 studs from everything).
