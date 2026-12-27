@@ -27,7 +27,7 @@
   "gain": -9.0
  },
  {
-  "type": "step_3",
+  "type": "step_2",
   "t": 3.296,
   "gain": -9.0
  },
@@ -59,22 +59,22 @@
   "gain": -7.0
  },
  {
-  "type": "step_4",
+  "type": "step_3",
   "t": 10.224,
   "gain": -7.0
  },
  {
-  "type": "step_4",
+  "type": "step_2",
   "t": 10.484,
   "gain": -7.0
  },
  {
-  "type": "step_4",
+  "type": "step_1",
   "t": 10.72,
   "gain": -7.0
  },
  {
-  "type": "step_4",
+  "type": "step_6",
   "t": 10.96,
   "gain": -7.0
  },
@@ -158,7 +158,7 @@
   "gain": -7.0
  },
  {
-  "type": "step_4",
+  "type": "step_3",
   "t": 17.85,
   "gain": -15.0
  },

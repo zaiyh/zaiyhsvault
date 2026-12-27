@@ -15,7 +15,7 @@ LEAD = {"click": .150, "book_thud": .049, "pop_soft": .025, **{f"step_{i}": .02 
 def hit(kind, t, gain, **kw): S.append({"type": kind, "t": round(max(0, t - LEAD.get(kind, 0)), 3), "gain": gain + UP, **kw})
 def layer(kind, a, b, gain): S.append({"type": kind, "t": round(a, 3), "gain": gain + UP, "dur": round(b - a, 3)})
 def steps(gain, *ts):
-    for i, t in enumerate(ts): hit(f"step_{(len(S) * 5 + i) % 6 + 1}", t, gain)
+    for t in ts: hit(f"step_{len(S) * 5 % 6 + 1}", t, gain)   # each step a different sound
 # ---- his birthday tea: the chatter dies as they see the one candle
 layer("classroom_chatter", 0, c(2) + .25, -8); layer("classroom_chatter", c(2) + .25, c(3), -16); hit("book_thud", .4, -14)
 hit("party_blower", c(2) + .55, -14); steps(-14, c(3) + .4, c(3) + .8)
