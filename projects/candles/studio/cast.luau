@@ -17,7 +17,7 @@ local CAST = {
   F1 = { { 15210241346 }, 14226589040, L, KID, 15133391682, TROUSERS }, F2 = { { 14376846168 }, 14226589040, L, KID, 715110669, TROUSERS },
   N1 = { { 15341429196 }, 17813982336, C(255, 227, 213), 1, 7671851907, 12858190817, nil, nil, WHITE }, N2 = { { 15535097701 }, SHELL, FOLK, 1.02, 6588911840, 12858190817, nil, id(98616603794804), WHITE },
   Dad = { { 14318742619 }, SHELL, FOLK, 1.02, 7533318872, 12858190817, nil, id(98616603794804), WHITE }, Mother = { { 14618896278 }, 11118612057, FAM, 0.98, 5392411376, nil, nil, id(90538906879487), WHITE, C(120, 146, 110) },
-  Old = { {}, SHELL, FOLK, 0.98, 6204422783, 12858190817, GREY, id(81792705787616), WHITE }, Woman = { { 15051708271 }, 14226605179, M, 1, 7195070127, 12858190817, nil, nil, C(38, 56, 48) },
+  Old = { { 15535097701 }, SHELL, FOLK, 0.98, 6204422783, 12858190817, GREY, id(81792705787616), WHITE }, Woman = { { 15051708271 }, 14226605179, M, 1, 7195070127, 12858190817, nil, nil, C(38, 56, 48) },
 }
 local cache, report = {}, {}
 local function load(id)
@@ -50,7 +50,9 @@ local function skirt(r, col, trim, long)                                        
   on(r, "Torso", "Band", V(t.X + 0.08, 0.2, t.Z + 0.08), CF(0, -t.Y / 2 + 0.06, 0), trim)
 end
 local DRESS = {
-  Mum = function(r) skirt(r, C(150, 84, 70), C(206, 150, 120)); for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Cuff", V(a.X + 0.12, 0.42, a.Z + 0.12), CF(0, -a.Y / 2 + 0.42, 0), WHITE); on(r, n, "Hand", V(a.X + 0.02, 0.22, a.Z + 0.02), CF(0, -a.Y / 2 + 0.1, 0), FAM) end end,
+  Mum = function(r) skirt(r, C(150, 84, 70), C(206, 150, 120)); local KNIT, FAB, t = C(232, 188, 96), Enum.Material.Fabric, r.Torso.Size   -- a plain knit cardigan: the catalog one stretched into wood grain
+    for _, s in { -1, 1 } do on(r, "Torso", "Cardigan", V(t.X * 0.3, t.Y + 0.02, t.Z + 0.12), CF(s * (t.X * 0.35 + 0.03), 0, 0), KNIT, FAB) end; on(r, "Torso", "Cardigan back", V(t.X, t.Y, 0.08), CF(0, 0, t.Z / 2 + 0.03), KNIT, FAB)
+    for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Sleeve", V(a.X + 0.07, a.Y - 0.5, a.Z + 0.07), CF(0, 0.27, 0), KNIT, FAB) end; for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Cuff", V(a.X + 0.12, 0.42, a.Z + 0.12), CF(0, -a.Y / 2 + 0.42, 0), WHITE); on(r, n, "Hand", V(a.X + 0.02, 0.22, a.Z + 0.02), CF(0, -a.Y / 2 + 0.1, 0), FAM) end end,
   Mother = function(r) skirt(r, C(120, 146, 110), C(94, 118, 86)) end,
   Gran = function(r) skirt(r, C(98, 84, 110), C(76, 64, 88), true); local t, LIL = r.Torso.Size, C(178, 154, 204)
     on(r, "Torso", "Shawl", V(t.X + 0.16, 0.5, t.Z + 0.2), CF(0, t.Y / 2 - 0.2, 0), LIL); for _, s in { -1, 1 } do on(r, "Torso", "Shawl end", V(0.5, 1.15, 0.1), CF(s * 0.36, 0.1, -t.Z / 2 - 0.11) * ANG(0, 0, rad(s * 24)), LIL:Lerp(C(120, 96, 150), 0.12)); local n = s < 0 and "Left Arm" or "Right Arm"; local a = r[n].Size; on(r, n, "Shawl arm", V(a.X + 0.12, 0.8, a.Z + 0.14), CF(0, a.Y / 2 - 0.36, 0), LIL) end
@@ -102,6 +104,7 @@ for name, s in CAST do
   for i, id in s[1] do local x = load(id); local w = x and x:IsA("Accessory") and wear(r, x)
     if w then w.Name = i == 1 and "Hair" or "Extra" .. i else table.insert(report, name .. " accessory " .. id .. " failed") end
     if w and id == 86095903432829 then w.Handle.CFrame *= CFrame.new(0, -0.27, -0.02); w.Handle.AccessoryWeld.C0 = r.Head.CFrame:ToObjectSpace(w.Handle.CFrame) end   -- moustache under the nose of this face
+    if w and name == "Old" and i == 1 then w.Handle.CFrame *= CFrame.new(0, 0.2, 0.04); w.Handle.AccessoryWeld.C0 = r.Head.CFrame:ToObjectSpace(w.Handle.CFrame) end   -- his fringe off his eyes
     if w and s[7] then for _, sa in w.Handle:GetChildren() do if sa:IsA("SurfaceAppearance") then sa:Destroy() end end
       if w.Handle:IsA("MeshPart") then w.Handle.TextureID = "" else w.Handle:FindFirstChildOfClass("SpecialMesh").TextureId = "" end; w.Handle.Color = s[7] end end
   local f = load(s[2]); local w = f and f:IsA("Accessory") and wear(r, f); if w then w.Name = "Face"; w.Handle.Color = s[2] == SHELL and C(255, 255, 255) or s[3]; if s[8] then if w.Handle:IsA("MeshPart") then w.Handle.TextureID = s[8] else w.Handle:FindFirstChildOfClass("SpecialMesh").TextureId = s[8] end end else table.insert(report, name .. " face " .. s[2] .. " failed") end
