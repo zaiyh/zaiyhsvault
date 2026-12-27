@@ -393,3 +393,4 @@ PointLight in front left square edges on skin.
 - Wood at a low angle under a lamp flashed for single frames; WoodPlanks, darkened to match, did not.
 - A held prop goes dark as it turns: a small shadowless light on the lens side. A gait starts and ends through its `k` weight, never by switching clips in one frame.
 - shot_mix.luau reads the build Studio loaded last: run overlap_check first after a rebuild.
+- Tiled recording smudges walls: the soft shading (ambient occlusion) of the last camera tilt stays on the next one for over a second, as a jagged dark patch. Waiting 0.4 s does not clear it. In the shot file's `M.tile`, look 85 degrees away for 4 renders, then at the tile (Candles s2, 2026-12-27).

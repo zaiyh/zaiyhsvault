@@ -61,7 +61,7 @@ shot("s1 cake lands", "tea", "Boy", function(t, u, d, T)                        
 end)
 shot("s2 one candle", "tea", "Boy", function(t, u, d, T)                              -- INSERT: the one blue candle up the middle; he looks round it, left, then right, for the rest
   away(DIN.Step, true); lamp(0, -1.6, 5.4, 0.5, 8); cake("his", "one", 0, -0.2, 2.02, T, { glow = 2.4, range = 7, wind = -8 * ease(t / 0.3) }); local x = key(t, { 0, 0, 0.15, 0, 0.42, -0.8, 0.72, -0.8, 1.0, 0.8, 1.42, 0.8 })
-  local b = put(rig("Boy"), 0.3 * x, 3.1, 0.75, 180, { BF = 10 + 6 * ease(t / 0.3), HU = 2, HT = -40 * x, BS = 8 * x, RA = { 24, 8 }, LA = { 24, 8 } }); face(b, "Boy_puzzled")
+  local b = put(rig("Boy"), 0.3 * x, 3.1, 0.75, 180, { BF = 5 + 4 * ease(t / 0.3), HU = 12, HT = -34 * x, BS = 8 * x, RA = { 24, 8 }, LA = { 24, 8 } }); face(b, "Boy_puzzled")
   face(put(rig("Gran"), 2.9, 7.4, 0, 200, { RA = { 60, -20 }, LA = { 60, -20 } }), "Kemp_shocked"); face(put(rig("N2"), -2.9, 7.8, 0, 160, { HT = 14 * S_(t, 0.7) }), "Husband_lost")
   return lens({ 0, -5.4, 5.35 }, { 0, 1.6, 4.55 }, 40, 0.2, u, T)
 end)
@@ -167,7 +167,9 @@ function M.frame(i)
   if NEWFACE and os.clock() - (M.at or 0) > 0.12 then task.wait(3.2) end; M.at = os.clock()   -- a swapped face stays grey until Studio has drawn it (up to 4 s). Checks that run frames back to back skip the wait
   return string.format("%d %s set=%s", i, s.name:match("^%S+"), s.set) .. (NEWFACE and " newface" or "")
 end
-function M.tile(p, fov) look(M.view.cf * CFrame.Angles(rad(p), 0, 0), fov); return string.format("%.4f", M.view.vfov) end
+function M.tile(p, fov)   -- look away first: the soft shading of the last tilt stays on the next one for seconds and smudges the walls
+  local rs = game:GetService("RunService").RenderStepped; look(M.view.cf * CFrame.Angles(rad(p + 85), 0, 0), fov); for _ = 1, 4 do rs:Wait() end
+  look(M.view.cf * CFrame.Angles(rad(p), 0, 0), fov); for _ = 1, 4 do rs:Wait() end; return string.format("%.4f", M.view.vfov) end
 function M.finish()
   if hold then hold:Disconnect(); hold = nil end; cam.CameraType = Enum.CameraType.Fixed; for m, h in HOME do m:PivotTo(h) end; bow(true)
   for _, c in CAKE do if typeof(c) == "Instance" then c:Destroy() else c.root:Destroy() end end; table.clear(CAKE); P:ClearAllChildren(); for _, q in RIG do q.r:Destroy() end; table.clear(RIG)

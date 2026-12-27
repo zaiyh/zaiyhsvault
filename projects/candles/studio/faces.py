@@ -18,11 +18,11 @@ def hole(im, x, y, w, up, dn, lip, teeth):                          # an open mo
 def mouth(im, kind, x, y, lip, k=1.0):
     {"grin": lambda: hole(im, x, y - 2, 60 * k, -8, 74 * k, lip, True), "talk": lambda: hole(im, x, y + 2, 46 * k, 4, 46 * k, lip, True), "talk2": lambda: hole(im, x, y, 52 * k, -4, 66 * k, lip, True),
      "gasp": lambda: hole(im, x, y + 18, 32 * k, 34 * k, 42 * k, lip, False), "o": lambda: hole(im, x, y + 14, 22 * k, 22 * k, 30 * k, lip, False),
-     "smile": lambda: line(im, x, y + 2, 50 * k, 30 * k, lip), "side": lambda: line(im, x + 6, y + 14, 42 * k, -6, lip, 10), "frown": lambda: line(im, x, y + 26, 48 * k, -32 * k, lip),
+     "smile": lambda: line(im, x, y + 2, 50 * k, 30 * k, lip), "huh": lambda: hole(im, x, y + 12, 42 * k, 20 * k, 42 * k, lip, False), "side": lambda: line(im, x + 6, y + 14, 42 * k, -6, lip, 10), "frown": lambda: line(im, x, y + 26, 48 * k, -32 * k, lip),
      "wobble": lambda: F.brush(ImageDraw.Draw(im), np.array([(x - 48 * k + 96 * k * i / 79, y + 14 + 9 * np.sin(i / 79 * np.pi * 3)) for i in range(80)]), 6, 11, 6, lip)}[kind]()
 F.mouth = mouth
 # brows (inner lift, outer lift, per side), hanging lid, shrunken iris, mouth
-F.KID.update({"grin": (((26, 8), (26, 8)), 0, 0, "grin"), "unsure": (((20, 0), (20, 0)), 0, 0, "smile"), "puzzled": (((-8, -4), (34, 30)), 0, 0, "side"), "worry": (((32, -14), (32, -14)), 1, 0, "frown"), "shock": (((34, 24), (34, 24)), 0, 1, "gasp")})
+F.KID.update({"grin": (((26, 8), (26, 8)), 0, 0, "grin"), "unsure": (((20, 0), (20, 0)), 0, 0, "smile"), "puzzled": (((-8, -4), (34, 30)), 0, 0, "huh"), "worry": (((32, -14), (32, -14)), 1, 0, "frown"), "shock": (((34, 24), (34, 24)), 0, 1, "gasp")})
 EYES = {"Boy": None, "Pal": (70, 132, 78), "Kit": (150, 92, 40)}    # Pal = F1 in the green jumper, Kit = F2 in peach
 def kid(who, e):
     im = F.kid(e); c = EYES[who]
@@ -38,7 +38,9 @@ def adult(src, box, kind, y, lip, k=1.0, x=256, brow=None):         # box = the 
     if brow:
         (a, b, c, d), up = brow; q = im.crop((a * K, b * K, c * K, d * K)); F.erase(im, (a, b, c, d), im.getpixel((a * K, (b - 6) * K)), 4)
         m = Image.new("L", q.size, 0); ImageDraw.Draw(m).rectangle([5 * K, 5 * K, q.size[0] - 5 * K, q.size[1] - 5 * K], fill=255); im.paste(q, (a * K, (b - up) * K), m.filter(ImageFilter.GaussianBlur(2 * K)))
-    mouth(im, kind, x, y, lip, k); return im
+    mouth(im, kind, x, y, lip, k)
+    if "Kemp" in src: im = Image.fromarray((np.asarray(im) * (np.array([250, 208, 172]) / np.array([255, 227, 213]))).clip(0, 255).astype("uint8"))   # her painted skin came out chalk white beside the others
+    return im
 MOM, KEMP, MAN = (96, 38, 40), (110, 46, 58), (84, 42, 36); ML, KL, HL = (196, 356, 318, 430), (218, 392, 296, 434), (200, 384, 316, 424)
 ADULT = {"Mom_happy": ("eyesdown/Mom_happy", ML, "smile", 372, MOM), "Mom_happy_talk_1": ("eyesdown/Mom_happy", ML, "talk", 372, MOM), "Mom_happy_talk_2": ("eyesdown/Mom_happy", ML, "talk2", 368, MOM), "Mom_uneasy": ("memory-shop/Mom_uneasy", ML, "wobble", 372, MOM),
          "Mom_low": ("memory-shop/Mom_low", ML, "frown", 368, MOM), "Kemp_happy": ("eyesdown/Kemp_happy", KL, "smile", 398, KEMP), "Kemp_shocked": ("eyesdown/Kemp_shocked", KL, "gasp", 392, KEMP, .95, 257, ((76, 204, 440, 240), 22)),
