@@ -311,8 +311,8 @@ shot(9, "s9 old photos", function(t, u, d, T)                                   
 end)
 shot(10, "s10 in the hall", function(t, u, d, T)                                   -- WAIST: turned to last year's photo, he wipes the dust off the glass
   hall(T, 0); local b = rig("BoyCoat", "Boy"); local w = math.sin(t * 11)
-  put(b, 205.1, 9.3, 0, 42, { BF = 4, HT = 2, HU = 1, RA = { 85, 0 }, RL = 3, LL = -3 }); reach(b, "R", W(HX, 10.05 + 0.28 * w, 2.95 + 0.1 * math.cos(t * 11))); face(b, "Boy_worry")
-  return lens(cams(10, { 203.6, 14.2, 3.7, 205.6, 9.6, 2.9, 46 }), 0.12, u, T)
+  put(b, 205.0, 12.0, 0, 128, { BF = 3, HT = -6, HU = 4, LA = { 85, 0 }, RL = 3, LL = -3 }); reach(b, "L", W(HX, 11.2 + 0.28 * w, 2.7 + 0.1 * math.cos(t * 11))); face(b, "Boy_worry")
+  return lens(cams(10, { 203.3, 6.6, 3.7, 205.7, 11.4, 3.1, 48 }), 0.12, u, T)
 end)
 shot(11, "s11 last year", function(t, u, d, T)                                     -- INSERT: last year's photo and its plate, his hand taps along the faces, three taps
   hall(T, 0); local b = rig("BoyCoat", "Boy"); local g = clamp((t + 0.1) / 1.15); local f = g * 3; local i = math.floor(f); f = clamp((f - i) * 1.6)
@@ -340,10 +340,10 @@ shot(15, "s15 back row", function(t, u, d, T)                                   
   hang(2, HP[2][2] * CF(-0.16 * l, 0.1 * l, 0) * CFrame.Angles(0, 0, rad(-7 * l)))
   return lens(cams(15, { 203.2, 13.7, 3.3, 206.8, 13.98, 3.32, 19 }), 0.14, u, T, 0.35, 4 * (1 - u))
 end)
-shot(16, "s16 every time", function(t, u, d, T)                                    -- WAIST: the lens goes along the wall with him, past one red jumper after another
-  hall(T, 1); local b = rig("BoyCoat", "Boy"); local y0 = 16.35 + 2.9 * u; local y = y0 - 1.05
-  local p = walk(b, y, 0.5, 1, { BF = 2, HT = -42 }); p.RA, p.LA = { 30, -2 }, { 30, -2 }; put(b, 205.2, y, 0, 0, p); carry(b, -1.45, 0.95, -6); face(b, "Boy_afraid")
-  local c = cams(16, { 201.6, 0.5, 3.6, 206.8, 0.25, 3.05, 60 }); return lens({ c[1], y0 + c[2], c[3], c[4], y0 + c[5], c[6], c[7] }, 0.04, u, T, 0.3)
+shot(16, "s16 every time", function(t, u, d, T)                                    -- INSERT: three old photos, one stop each, on the same red jumper every time
+  hall(T, 1); local b = rig("BoyCoat", "Boy"); put(b, 205.0, 11.0, 0, 20, {}); carry(b, -1.45, 0.95, -6); face(b, "Boy_afraid")
+  local y = 16.75 + 2.77 * (key(t, { 0.24, 0, 0.42, 1 }) + key(t, { 0.62, 0, 0.8, 1 }))
+  return lens({ 203.0, y - 0.35, 3.45, 206.8, y - 0.12, 3.2, 38 }, 0.10, u, T, 0.3)
 end)
 shot(17, "s17 red jumper", function(t, u, d, T)                                    -- WAIST: he leans in to the oldest one, nose to nose with the boy in the red jumper
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local s = ease((t - 0.3) / 0.13)
@@ -451,7 +451,7 @@ shot(32, "s32 she gets", function(t, u, d, T)                                   
   return lens(cams(32, { -1.6, -8.6, 10.8, 2.6, 3.4, 2.0, 78 }), 0.10, u, T, 0.35)
 end)
 shot(33, "s33 whole chair", function(t, u, d, T)                                   -- FULL, the last shot: alone, she turns to the empty half and lays her hand on it; the lens backs away
-  late(T, true); hale(T); local k = key(t, { 0.35, 0, 0.8, 1 }); near(T, { BT = -12 * k, HT = lerp(4, -40, k), HU = lerp(-6, -12, k), BF = 3, BS = 5 * k, RA = { lerp(70, 34, k), 24 * k } }); face(RIG.Junie, k > 0.5 and "Junie_frown" or "Junie_calm")
+  late(T, true); hale(T); local k = key(t, { 0.35, 0, 0.8, 1 }); near(T, { BT = -12 * k, HT = lerp(4, -40, k), HU = lerp(-6, -12, k), BF = 2, BS = 4 * k, RA = { lerp(40, 6, k), 22 * k }, LA = { 58, 0 } }); face(RIG.Junie, k > 0.5 and "Junie_frown" or "Junie_calm")
   return lens(cams(33, { 6.4, 2.9, 3.7, 0.1, 0.0, 2.1, 50 }), -0.22, u, T, 0.3)
 end)
 

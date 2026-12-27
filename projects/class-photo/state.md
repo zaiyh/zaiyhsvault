@@ -1,6 +1,6 @@
 # Class Photo: state
 
-**Newest (2026-12-27 08:15):** full draft built, `out/class-photo/v2_1227a/`, sent to zaiyh, waiting for their yes (v2_yes). NOT PASSED: stills reviews 35 then 50; video_check movement 57% (70 needed). Rebuild: `out/class-photo/assemble.sh` steps = grade per set, `make_sounds.py`, `mix_audio.py`, Remotion BlenderFinal. Open: hall counting s10-s13 looks alike, s16 red jumpers tiny, s21 register small, s33 she stays small. Learned: every prop made with `box()` in a shot must be in the driver's hide list or it floats through later shots (s7's board did).
+**Newest (2026-12-27 08:40):** draft approved (v2_yes). Final built, `out/class-photo/final_1227b/`, sent to zaiyh, waiting for their yes (v3_yes); nothing uploaded. NOT PASSED: review 35, 50, 60; s10, s16, s33 restaged after the last review; movement 57% (70 needed). zaiyh finds the story confusing and keeps it for this video. Rebuild: grade per set, `make_sounds.py`, `mix_audio.py`, `out/class-photo/assemble.sh`.
 
 **Newest (2026-12-27 07:50):** zaiyh said yes to version six ("Yeah, that's fine. Go ahead."). All 33 shots are staged in `studio/V2Shots.lua` with the calm acting; overlap, tech, shot_mix and zfight pass on the whole timeline. I looked at first, middle and last frame of the new shots and six frames in a row of the walks and hops. Sizes changed in `shots.md`: s12, s14, s23, s26 wide; s16, s25 full. Next: reviewer on stills, record, sounds, full draft to zaiyh.
 

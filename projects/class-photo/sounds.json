@@ -79,17 +79,17 @@
  },
  {
   "type": "click",
-  "t": 14.303,
+  "t": 14.243,
   "gain": -10
  },
  {
   "type": "click",
-  "t": 14.603,
+  "t": 14.623,
   "gain": -10
  },
  {
   "type": "click",
-  "t": 14.903,
+  "t": 15.013,
   "gain": -10
  },
  {
@@ -110,32 +110,25 @@
   "gain": -12
  },
  {
-  "type": "footsteps_hall",
-  "t": 18.554,
-  "gain": -12,
-  "len": 0.9,
-  "fade": 0.2
- },
- {
   "type": "heartbeat",
   "t": 18.554,
   "gain": -8,
-  "len": 0.9,
-  "fade": 0.1
+  "len": 0.36,
+  "fade": 0.08
  },
  {
   "type": "heartbeat",
-  "t": 19.454,
+  "t": 18.954,
   "gain": -8,
-  "len": 0.9,
-  "fade": 0.1
+  "len": 0.36,
+  "fade": 0.08
  },
  {
   "type": "heartbeat",
-  "t": 20.354,
+  "t": 19.334,
   "gain": -8,
-  "len": 0.9,
-  "fade": 0.1
+  "len": 0.36,
+  "fade": 0.08
  },
  {
   "type": "click",
@@ -154,19 +147,14 @@
   "dur": 14.172
  },
  {
-  "type": "pop_soft",
-  "t": 23.26,
-  "gain": -12
+  "type": "step_5",
+  "t": 23.31,
+  "gain": -14
  },
  {
-  "type": "pop_c",
-  "t": 23.47,
-  "gain": -12
- },
- {
-  "type": "pop_soft",
-  "t": 23.68,
-  "gain": -12
+  "type": "step_5",
+  "t": 23.76,
+  "gain": -14
  },
  {
   "type": "marker_write",
