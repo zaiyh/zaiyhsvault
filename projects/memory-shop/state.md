@@ -1,9 +1,13 @@
 # Memory Shop: state
 
-**2026-12-27 08:52: the full video was sent to zaiyh, NOT PASSED (reviewer 45, 0 critical, 9 major). Waiting for his answer; `v3_yes` is empty.**
-File: `renders/memory-shop/Memory Shop FINAL.mp4` (phone copy) and `... FINAL master.mp4`. Review: `reviews/2026-12-27 0852 Memory Shop FINAL master.md`.
-If he wants fixes: captions off the jar label (s18, s63) and his mouth (s5) through RAISED in make_captions.py; stripes on Mum (s34, s53, s54);
-s33, s35, s48 clearer; s14 handprints; s38 pull cord. Arms stay for another video (his words, 2026-12-27). Render with `studio/edit.sh`.
+**2026-12-27: FINAL approved by zaiyh ("approved give me a titles and thumbnail"), with the reviewer's FAIL (40) told to him first.** Not uploaded: uploading is a separate yes.
+Titles offered: Never Sell Your Worst Day (bicycle emoji, his script-stage pick), Don't Sell Your Bad Memories, This Shop Buys Your Memories. Thumbnails offered: `renders/memory-shop/Memory Shop thumbnail A - Toby.jpg` (recommended), `... B - Mr Dunn.jpg`; waiting for his pick.
+Thumbnail stills: `studio/thumbs.py full` + `studio/thumbs.lua`.
+
+**2026-12-27 midday: the second full version was sent to zaiyh, NOT PASSED (reviewer score 40, total 50, 0 critical). Shed flicker fixed. He approved it.**
+File: `renders/memory-shop/Memory Shop FINAL.mp4` and `... FINAL master.mp4`; the 08:52 version is kept beside them. Newest file in `reviews/` is its review.
+If he wants fixes, cheapest first: captions up in s32 and s43 and off frame 2051 (RAISED in make_captions.py); face light in s44, s46, s51; stripes on Mum in s34; tags with text in s40; s33, s35, s48 clearer.
+Regrading the shed takes ~18 min, the render ~15. Arms stay for another video (his words, 2026-12-27). Render with `studio/edit.sh`.
 
 **Now:** stage 6, the scenes after the first. Next: hard samples by the V2 loop, in this order: the hug, the note with the boy's face, the kitchen light. Each passes the
 reviewer as a still before the other weak shots are touched. Written from the project files at the switch to V2, 2026-12-26; the chat that makes this video corrects it if
