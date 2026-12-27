@@ -142,3 +142,10 @@
 2026-12-27 14:38:11 shot_mix PASS projects/candles/shots.md | W23 F62 M15 C0 I0, 0 closer, part
 2026-12-27 14:38:13 zfight PASS projects/candles | set SET_DINING: zfight_scan: 407 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-27 14:38:14 zfight PASS projects/candles | set SET_STREET: zfight_scan: 860 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
+2026-12-27 14:58:29 video_check PASS out/candles/v8/graded --cuts projects/candles/studio/cuts_v1.txt | 
+2026-12-27 14:58:53 look_check FAIL out/candles/v8/graded | blown 0.00%
+2026-12-27 15:01:25 video_check PASS out/candles/v8/graded --cuts projects/candles/studio/cuts_v1.txt | 
+2026-12-27 15:01:47 look_check FAIL out/candles/v8/graded | blown 0.00%
+2026-12-27 15:04:22 video_check PASS out/candles/v8/graded --cuts projects/candles/studio/cuts_v1.txt | 
+2026-12-27 15:04:44 look_check PASS out/candles/v8/graded | blown 0.00%
+2026-12-27 15:07:32 review FAIL projects/candles|Candles first clip.mp4 | score 68, 0 critical, 5 major, 10 minor: score 68 under 80; 0 Critical and 5 Major still open; the reviewer did not say PASS
