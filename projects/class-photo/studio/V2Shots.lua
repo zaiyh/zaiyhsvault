@@ -194,14 +194,15 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: the lens at the door end of the front row, its desks running away in one line; he stands large at the near end, one arm down the row, Junie in yellow at the far end
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: he walks the front row towards the lens and his hand lands on each desk; it stays planted while the body goes past, then lifts to the next
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local a = key(t, { -0.15, 0.4, 0.15, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
-  local q = _G.B3 or { 23.6, 5.5, 14 }
-  put(b, q[1], q[2], 0, q[3], { BF = 3 + 4 * beat, HT = 2 + 6 * sw, HU = 11, RA = { -4, 0 }, RL = 7, LL = -7 }); face(b, counting(T))
-  reach(b, "L", W(q[1] - 8, q[2] - 0.6 + 0.6 * sw, 3.9 - 0.8 * beat), a)
-  local c = _G.CAM3 or { 30.1, 9.9, 5.8, 20.3, 3.6, 2.3, 58 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.08, u, T, 0.3), c[7]
+  local q = _G.B3 or { 14.4, 4.95, 3.7 }; local x = q[1] + q[3] * t
+  local hx = key(t, { 0.4, 15.2, 0.92, 18.7, 1.24, 18.7, 1.7, 21.6 }); local up = math.sin(math.pi * clamp((t - 0.4) / 0.52)) + math.sin(math.pi * 0.5 * clamp((t - 1.24) / 0.3)); local land = math.max(math.sin(math.pi * clamp((t - 0.05) / 0.25)), math.sin(math.pi * clamp((t - 0.88) / 0.25)))
+  put(b, x, q[2], 0, 90, gait(b, "walk", x - q[1], 1, { BF = 4 * land, BS = 5 * land, HT = -14 + 22 * clamp(up), HU = 6 - 8 * land })); face(b, counting(T))
+  reach(b, "R", W(hx, 3.2, 1.95 + 0.9 * up), 1)
+  local c = _G.CAM3 or { 24.6, 9.6, 4.9, 15.0, 3.9, 2.9, 52 }
+  local g = V(0.92 * (x - q[1]), 0, 0)   -- the lens backs off with him
+  return move(W(c[1], c[2], c[3]) + g, W(c[4], c[5], c[6]) + g, 0.03, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
   class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.1, 332, 7.98, 3.7 }
