@@ -183,7 +183,7 @@ shot(1, "s1 counted", function(t, u, d, T)                                      
   local g = clamp((t + 0.1) / 1.2); local go = 1 - ease((t - 0.95) / 0.15); local st = math.sin(g * math.pi * 3) * go; local rock = key(t, { 1.12, 0, 1.4, 1 })
   put(b, 29.75, lerp(11.7, 10.6, g) + 0.15 * rock, 0, 176, { RO = 18 * math.abs(st), LO = 18 * math.abs(math.cos(g * math.pi * 3)) * go, BF = 7 - 12 * rock, BS = -6 * st - 4, HU = 15 - 3 * rock, HT = 34 - 12 * rock, BT = 8, RA = { 6 + 16 * rock, 4 }, LA = { 90, 0 }, RL = 6, LL = -4 })
   reach(b, "L", tap(t, -0.1, 1.05, 4, 10.9, 9.9, 3.0, 0.5) - V(0.1, 0, 0)); face(b, t < 1.1 and counting(T) or "Boy_puzzled")
-  local c = _G.CAM1 or { 13.0, -17.0, 5.7, 29.1, 10.8, 1.9, 27.5 }
+  local c = _G.CAM1 or { 10, -18, 8.5, 27.6, 7.6, 2.4, 40 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), -0.12, u, T, 0.45, nil, -11 * (1 - out(t / 0.25))), c[7]
 end)
 shot(2, "s2 class photo", function(t, u, d, T)                                     -- WAIST: he counts TOWARDS himself and steps back with it, so every counted child is uncovered and only the hand is over the glass
@@ -197,10 +197,10 @@ end)
 shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: at the near end of the front row, chest to the lens, one arm straight out along the row, the other down, his head following the arm
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
   local a = key(t, { -0.15, 0.4, 0.15, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
-  local q = _G.B3 or { 5.0, 6.2, 352 }
-  put(b, q[1], q[2], 0, q[3] + 8 * sw, { BF = 3 + 4 * beat, HT = -20 - 14 * sw, HU = 6, LA = { -4, -6 }, RL = 7, LL = -7 }); face(b, counting(T))
-  reach(b, "R", W(q[1] + 8, q[2] - 3 + 2.2 * sw, 2.9 - 0.9 * beat), a)
-  local c = _G.CAM3 or { 1.4, 12.0, 6.0, 7.3, 4.2, 1.9, 59 }
+  local q = _G.B3 or { 8.6, 5.4, 52 }
+  put(b, q[1], q[2], 0, q[3], { BF = 3 + 4 * beat, HT = 6 - 8 * sw, HU = 12, LA = { -4, 0 }, RL = 7, LL = -7 }); face(b, counting(T))
+  reach(b, "R", W(q[1] + 5 + 4 * sw, q[2] - 5.4 + 1.6 * sw, 2.9 - 0.9 * beat), a)
+  local c = _G.CAM3 or { 15.6, 13.6, 5.6, 9.4, 3.6, 2.8, 52 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.08, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
@@ -229,7 +229,7 @@ shot(6, "s6 told Junie", function(t, u, d, T)                                   
   local j = RIG.Junie; local pw = math.sin(T * 16); local tip = W(-0.35 + 0.16 * pw, 2.35, 2.0)                       -- the sheet she is colouring on, and the yellow crayon that never stops
   local sheet = box("Sheet", V(1.1, 0.02, 0.8), C(250, 247, 236)); sheet.CFrame = CF(W(-0.3, 2.4, 1.93)) * CFrame.Angles(0, 0.12, 0)
   reach(j, "L", tip + V(0.1, 0.35, 0.6), 1); local hd = hand(j, "L"); local cr = box("YellowCrayon", V(0.07, 0.07, 0.5), C(240, 196, 40)); cr.Size = V(0.075, 0.075, (hd - tip).Magnitude + 0.15); cr.CFrame = CFrame.lookAt((hd + tip) / 2, tip)
-  local c = _G.CAM6 or { 1.6, 11.6, 3.9, 0.05, 0, 2.5, 50 }
+  local c = _G.CAM6 or { 5.5, 15, 4.4, -0.1, -1, 3.1, 46 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.45), c[7]
 end)
 shot(7, "s7 my class", function(t, u, d, T)                                        -- FULL: brother and little sister on their feet in front of her desk, the same height
