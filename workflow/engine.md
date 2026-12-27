@@ -372,3 +372,4 @@ the bar; these are the Studio moves that serve it.
 - **A cut time between two frames shows the old shot for one frame** (Streetlight: 27 of 64 cuts). 2.11 s is frame 63.3, the
   cut list says 63, but 63/30 s is still before the cut. The shot file must pick the shot at `T + 0.5 / FPS` and hold T at the
   shot's start (`build_v2.py`). cut_scan calls it "late cut"; run it on a few stills around every cut BEFORE the long recording.
+- **A test position left in `_G` overrides the scene file.** Preview tools that set `_G.B3` or `_G.CAM3` must clear it when they end: on Class Photo a leftover `_G.B3` put the boy somewhere else in two captures, one of them reviewed (2026-12-26). `projects/class-photo/studio/stills.py` clears them before it captures.

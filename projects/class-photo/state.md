@@ -1,7 +1,7 @@
 # Class Photo: state
 
 **Now:** stage 6, first scene (s1-s8) as stills in `studio/V2Shots.lua` (`V1Shots.lua` is the rejected version); `studio/stills.py` captures any frames. zaiyh said "Yes" (2026-12-26) to one action per shot in s1, s3-s7 (end of `shots.md`).
-s1, s5, s6, s7, s8 pass at 80. s4 fails (65: face not stern, weak tap). s2 (72) and s3 (60) were changed after their last review and need a fresh one. Next: zaiyh's answer on a sterner face for Miss Hale, then review s2-s4, then record once. No recording until the stills pass.
+Stills, 2026-12-26 20:24: s1, s2, s4, s5, s6, s7, s8 passed at 80 (separate reviews). s3 fails at 60 after several restagings: a block arm pointing along desks does not read. shot_mix FAILS: s1, s3, s6 are full-body, the plan says wide (true wides of s1 and s6 were tried and failed review at 65 and 72). overlap, tech, zfight pass. Miss Hale's stern face (Hale_stern_lid, zaiyh's pick) is in s4. Next: zaiyh's answer on s3 (walks the front row, hand landing on each desk) and on keeping s1, s3, s6 full-body with two later shots made wide; then stage and review s3, then record once. No recording until then.
 
 **Place file:** `studio/Class Photo.rbxl`, recovered from Studio's autosave of 2026-12-26 12:06. Not on Roblox yet. Open it from the file and check the scene first.
 
