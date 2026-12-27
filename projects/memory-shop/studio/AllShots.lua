@@ -1245,7 +1245,7 @@ do
 
   local sitX, sitZ = 36.5, -45
   sh(27, "by seven", "blue", function(t, u, d, T)
-    boats(T); sways("Dock", 5, T); clock(7.0); lamp(1, true); lamp(2, t > 0.12); lamp(3, t > 0.36); lamp(4, false)
+    boats(T); sways("Dock", 5, T); clock(7.0); lamp(1, true); lamp(2, t > 0.12); lamp(3, true); do local q = TB.Dock.Pier.PierLamp_3.Glass.PointLight; setp(q, "Brightness", q.Brightness * k01(t, 0.2, 0.62)) end; lamp(4, false)
     local b = seat("Boy", sitX - 0.5, sitZ, 184, QY + 0.95, T, { BF = -10, HU = -4 - 6 * u, HT = -24 + 14 * u, RL = 74 + 18 * sin(T * 5), LL = 74 - 18 * sin(T * 5), RA = { 26, 14 }, LA = { 26, 14 } }); boyFace(b, "worry")
     bk(1, 40.0, sitZ + 1.0, QY + 0.45, 100, { lean = 84, roll = T * 2.2 }); local F = walk("Fisher2", 42.5, -20, 42.8, -14, u, T, QY)
     gulls(T, 30, -22, 15); return C(42.2, -61.5, QY + 3.4, 36.7, -28, QY + 4.4, 0.07, u, T, 0.45, -0.6, 0), 64
@@ -1537,9 +1537,9 @@ do
 
   sh(56, "forty-one", "shed", function(t, u, d, T)
     -- straight down on the note, as Old Souls does its magazine cover: the words the right way up, his fist and pencil coming in from the side
-    shed(T, { amp = 6, tag = 7, k = 0.6, bench = true }); local b = writer(T, t, 1); boyFace(b, "hurt"); local w = T * 17; local ln = math.floor(clamp(u, 0, 0.99) * 4) + 1; local p = xz(106.9, 294.35 - 0.2 * (4 - ln), BT_ + 0.04); tag("new", CFn(p) * ANG(0, rad(180), 0) * ANG(rad(-90), 0, 0), 2, 0, false, ln)
+    shed(T, { amp = 6, tag = 7, k = 0.6, bench = true }); local b = writer(T, t, 1); boyFace(b, "hurt"); local w = T * 17; local ln = math.floor(clamp(u, 0, 0.99) * 4) + 1; local lf = 1 + k01(u, 0.17, 0.33) + k01(u, 0.42, 0.58) + k01(u, 0.67, 0.83); local p = xz(106.9, 294.35 - 0.2 * (4 - lf), BT_ + 0.04); tag("new", CFn(p) * ANG(0, rad(180), 0) * ANG(rad(-90), 0, 0), 2, 0, false, ln)
     b:PivotTo(b:GetPivot() + V(0.55, 0, -0.35)); pose(b, { BF = 0, BT = 3 * sin(w * 0.5), HU = 0 })
-    local pp = p + V(-0.25 + 0.3 * sin(w * 0.5), 0.03 + 0.03 * abs(sin(w)), 0.55 - 0.26 * ln); hold(b, xz(107.5, 293.62, BT_ + 0.5), nil, 1.4); reach(b, "R", pp + V(-0.3, 0.62, -0.32), 1); reach(b, "L", p + V(0.8, 0.05, -0.2), 1); pencil(pp, -28, 1.05)
+    local pp = p + V(-0.25 + 0.3 * sin(w * 0.5), 0.03 + 0.03 * abs(sin(w)), 0.55 - 0.26 * lf); hold(b, xz(107.5, 293.62, BT_ + 0.5), nil, 1.4); reach(b, "R", pp + V(-0.3, 0.62, -0.32), 1); reach(b, "L", p + V(0.8, 0.05, -0.2), 1); pencil(pp, -28, 1.05)
     return C(107.0, 293.75, BT_ + 3.3, 107.0, 294.17, BT_, 0.1, u, T, 0.35, 0, 0), 48
   end)
 
