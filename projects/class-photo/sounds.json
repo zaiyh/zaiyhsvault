@@ -1,0 +1,225 @@
+[
+ {
+  "type": "room_tone",
+  "t": 0,
+  "gain": -14,
+  "dur": 12.292
+ },
+ {
+  "type": "click",
+  "t": 0.23,
+  "gain": -12
+ },
+ {
+  "type": "click",
+  "t": 0.77,
+  "gain": -12
+ },
+ {
+  "type": "click",
+  "t": 1.3,
+  "gain": -12
+ },
+ {
+  "type": "step_2",
+  "t": 2.95,
+  "gain": -12
+ },
+ {
+  "type": "step_3",
+  "t": 3.45,
+  "gain": -12
+ },
+ {
+  "type": "step_2",
+  "t": 3.95,
+  "gain": -12
+ },
+ {
+  "type": "click",
+  "t": 4.85,
+  "gain": -7
+ },
+ {
+  "type": "click",
+  "t": 5.21,
+  "gain": -7
+ },
+ {
+  "type": "tiny_feet",
+  "t": 8.48,
+  "gain": -12,
+  "len": 0.5,
+  "fade": 0.1
+ },
+ {
+  "type": "marker_write",
+  "t": 11.14,
+  "gain": -10,
+  "len": 1.1,
+  "fade": 0.1
+ },
+ {
+  "type": "school_hall",
+  "t": 12.292,
+  "gain": -8,
+  "dur": 10.918
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 12.292,
+  "gain": -8,
+  "len": 1.0,
+  "fade": 0.2
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 13.441,
+  "gain": -16
+ },
+ {
+  "type": "click",
+  "t": 14.303,
+  "gain": -10
+ },
+ {
+  "type": "click",
+  "t": 14.603,
+  "gain": -10
+ },
+ {
+  "type": "click",
+  "t": 14.903,
+  "gain": -10
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 15.439,
+  "gain": -10,
+  "len": 0.8,
+  "fade": 0.2
+ },
+ {
+  "type": "click",
+  "t": 16.549,
+  "gain": -8
+ },
+ {
+  "type": "whoosh_air",
+  "t": 17.866,
+  "gain": -12
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 18.554,
+  "gain": -12,
+  "len": 0.9,
+  "fade": 0.2
+ },
+ {
+  "type": "heartbeat",
+  "t": 18.554,
+  "gain": -8,
+  "len": 0.9,
+  "fade": 0.1
+ },
+ {
+  "type": "heartbeat",
+  "t": 19.454,
+  "gain": -8,
+  "len": 0.9,
+  "fade": 0.1
+ },
+ {
+  "type": "heartbeat",
+  "t": 20.354,
+  "gain": -8,
+  "len": 0.9,
+  "fade": 0.1
+ },
+ {
+  "type": "click",
+  "t": 20.424,
+  "gain": -6
+ },
+ {
+  "type": "coat_zip",
+  "t": 22.267,
+  "gain": -2
+ },
+ {
+  "type": "room_tone",
+  "t": 23.21,
+  "gain": -14,
+  "dur": 14.172
+ },
+ {
+  "type": "pop_soft",
+  "t": 23.26,
+  "gain": -12
+ },
+ {
+  "type": "pop_c",
+  "t": 23.47,
+  "gain": -12
+ },
+ {
+  "type": "pop_soft",
+  "t": 23.68,
+  "gain": -12
+ },
+ {
+  "type": "marker_write",
+  "t": 24.219,
+  "gain": -10,
+  "len": 0.14,
+  "fade": 0.04
+ },
+ {
+  "type": "marker_write",
+  "t": 24.589,
+  "gain": -7,
+  "len": 0.18,
+  "fade": 0.04
+ },
+ {
+  "type": "book_thud",
+  "t": 27.005,
+  "gain": -14
+ },
+ {
+  "type": "forest_birds",
+  "t": 27.382,
+  "gain": -14,
+  "dur": 10.0
+ },
+ {
+  "type": "step_3",
+  "t": 27.832,
+  "gain": -12
+ },
+ {
+  "type": "footsteps_hall",
+  "t": 28.202,
+  "gain": -16,
+  "len": 0.7,
+  "fade": 0.2
+ },
+ {
+  "type": "pop_soft_in",
+  "t": 31.002,
+  "gain": -14
+ },
+ {
+  "type": "marker_write",
+  "t": 32.742,
+  "gain": -9,
+  "len": 0.86,
+  "fade": 0.03
+ },
+ {
+  "type": "step_5",
+  "t": 35.262,
+  "gain": -12
+ }
+]
