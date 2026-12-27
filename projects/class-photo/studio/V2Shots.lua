@@ -91,7 +91,12 @@ local function class(T)
       local b = key(T, { 0.05, 0, 0.6, 1, 0.95, 1, 1.5, 0 }); p = { RA = { 60 * (1 - b) + 8, 10 + 20 * b }, LA = { 66, 0 }, HU = -10 - 14 * b, HT = -10 * b, BF = 10 + 20 * b, BS = 30 * b, BT = -10 * b }
     end
     if n == 5 and T >= CUTS[4] and T < CUTS[5] then p.HU, p.HT, p.BF = key(T - CUTS[4], { 0.5, a.HU, 0.75, 12, 1.5, 12, 1.8, a.HU }), -20, 0 end
-    if T >= CUTS[6] and T < CUTS[7] and n == 1 then p.HT = key(T - CUTS[6], { 0.2, 0, 0.5, 40, 1.38, 40 }) end   -- s6: the near one looks round as he runs by
+    if T >= CUTS[3] and T < CUTS[4] then local v = T - CUTS[3]                      -- s3, seen from the back: busy with each other. NOBODY looks at him (the planted clue, shots.md); only Miss Hale does, in s24
+      if n == 2 then p.HT, p.HU, p.BT = key(v, { 0.2, 0, 0.55, -62, 1.71, -54 }), -4, key(v, { 0.2, 0, 0.55, -14, 1.71, -11 })
+      elseif n == 1 then p.HU, p.HT, p.BF = -26, 8, 16 + 3 * w
+      elseif n == 6 then p.HT, p.BT = key(v, { 0.1, 0, 0.45, -55, 1.71, -50 }), key(v, { 0.1, 0, 0.45, -15, 1.71, -12 })
+      elseif n == 7 then p.HT, p.BT = key(v, { 0.3, 0, 0.7, 55, 1.71, 50 }), key(v, { 0.3, 0, 0.7, 15, 1.71, 13 }) end
+    end
     put(q, x + (n == 3 and T < CUTS[2] and 0.3 or 0), y, SEAT, 0, p, true)
   end end end
   local tip = T >= CUTS[3] and T < CUTS[4] and key(T - CUTS[3], { 0, 0.25, 0.4, 1, 0.8, 1, 1.0, 0 }) or 0   -- s3: a boy tips his chair back and drops it forward
@@ -194,13 +199,13 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: from among the desks he walks past the blackboard (20 desks, 20 pegs, 20 of us) on a slant to the front row, body to the lens so the collar never covers his mouth; his head goes desk to desk
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- WIDE: from the back of the room down the aisle, rows of bent heads; he alone is on his feet, walking past the blackboard (20 desks, 20 pegs, 20 of us), looking from desk to desk
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 9.3, 7.6, 11.1, 4.2, 148 }; local w = t / 1.71; local dist = 3.9 * w
-  local look = key(t, { 0.1, 0, 0.35, 1, 0.75, 1, 1.0, -1, 1.6, -1 }); local nod = key(t, { 0.1, 0, 0.35, 1, 0.7, 1, 0.86, 0, 1.05, 1, 1.6, 1 })
-  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, 0.85, { HT = 22 * -look, HU = 14 - 8 * nod, BF = 0 })); face(b, counting(T))
-  local c = _G.CAM3 or { 11.2, -14.2, 7.4, 10.95, 5.0, 2.95, 44 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.05, u, T, 0.3), c[7]
+  local q = _G.B3 or { 8.0, 10.0, 2.6, 120 }; local x = q[1] + q[3] * t
+  local p = gait(b, "walk", x - q[1], 1.1, { HT = key(t, { 0.1, -72, 0.4, -72, 0.62, -42, 0.92, -42, 1.14, -10, 1.71, -10 }), HU = key(t, { 0, 26, 0.2, 14, 0.4, 26, 0.62, 26, 0.76, 14, 0.92, 26, 1.14, 26, 1.3, 14, 1.5, 26 }) })   -- a sweep in three stops, a nod on each: he counts
+  p.RA = { p.RA[1] * 1.5, 0 }; p.LA = { p.LA[1] * 1.5, 0 }; put(b, x, q[2], 0, q[4], p); face(b, counting(T))
+  local c = _G.CAM3 or { 11.0, -26.0, 11.6, 13.1, 4.0, 0.8, 49 }
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
   class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.1, 332, 7.98, 3.7 }
