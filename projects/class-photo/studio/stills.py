@@ -22,7 +22,7 @@ try:
 finally:
     s.luau("for _, d in _G.LK or {} do d.Locked = false end _G.LK = nil return 1")
     s.luau("if _G.CPS then _G.CPS.finish(); _G.CPS = nil end return 1"); s.close()
-env = dict(os.environ, REC_SETGRADE=D + "setgrade_v1.json", REC_SOFT="1")
+env = dict(os.environ, REC_SETGRADE=D + "setgrade_v1.json", REC_SOFT="0", REC_GRAIN="0")   # as grade_check.py: SOFT 1 measured 0.77x sharp, 2026-12-27
 subprocess.run([sys.executable, "scripts/roblox/grade_frames.py", O + "raw", O + "graded", "--set", "class", "--only", ",".join(map(str, want))], check=True, env=env)
 ims = [cv2.resize(cv2.imread(f"{O}graded/{i:05d}.jpg"), (360, 640)) for i in want]; c = min(4, len(ims)); ims += [np.zeros_like(ims[0])] * (-len(ims) % c)
 cv2.imwrite(O + "sheet.jpg", np.vstack([np.hstack(ims[k:k + c]) for k in range(0, len(ims), c)]), [1, 90]); print(O + "sheet.jpg")

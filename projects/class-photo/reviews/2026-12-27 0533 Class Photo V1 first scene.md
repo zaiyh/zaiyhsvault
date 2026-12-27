@@ -1,0 +1,34 @@
+Reviewed: out/class-photo/v1_1227b/Class Photo V1 first scene.mp4
+
+Reviewed: out/class-photo/v1_1227b/Class Photo V1 first scene.mp4
+VERDICT: FAIL
+SCORE: 60
+PARTS: line 65, focus 80, light 85, movement 60, contact 65, faces 80, place 82, flow 72
+TOTAL: 73/100
+BLIND: s1: a boy in a navy puffer stands at a framed class photo with an arm up to it, seated kids' backs in front; the eye goes to him, but what the hand is doing is unclear
+s2: he stands close to the "Class Four" photo, touches it and looks worried beside "Please don't count us"
+s3: a small boy walks along the front of a classroom under the board while everyone works; the eye goes to the board first, then him
+s4: a stern old teacher holds an arm straight out sideways beside the "Please don't count us" card, then swings it up toward her chin and back
+s5: seen through a doorway, a worried boy steps with his arms out; it is hard to tell whether he is coming or going
+s6: the boy comes up behind a girl (Junie) who is drawing at her desk and watches
+s7: the boy and girl stand side by side facing us; he keeps lifting one arm toward her or his own head, she stands with arms out
+s8: the girl leans over her drawing of two children holding hands and colours it, content
+FAULTS:
+- [Major] 134-197 s4 The tap does not read. In the arm-out pose the hand stops short of the card (small gap at 134, 154-157, 166), only about reaching it at 197. Between 152 and 164 the arm swings up toward her chin and back, away from the card. The planned action is "taps it" (M16) [seen full + frames 152-167] -> stand her one hand-length closer and make the tap travel into the card, with contact held for 2-3 frames, twice.
+- [Major] 296-334 s7 The girl's body is frozen with both arms stuck out. The boy stands with one arm out and only the other arm pumps between his head and her shoulder. It reads as a swat or a high five, not two children the same height, and both look like posed mannequins (M20). Motion 2.47 against a reference median of 5.53 [seen full + frames 297-333; number] -> arms down at their sides, drop the arm gesture or make it one clear flat-hand measure from his head to hers, and give her one action (turn, look at him, weight shift).
+- [Major] 83-197, 296-334 s3 s4 s7 (same cause) Arms are held out from the body like an A-pose in the walk, the teacher's stance and the pair's standing pose (M20) [seen full] -> fix the base standing and walking arm pose once, then re-check these three shots.
+- [Major] 198-254 s5 "Backing away" does not read. The lens pushes in while he retreats, so his size barely changes, the step looks like a step toward us, and he stands still for about the last half second (246-254). Motion 2.28, the lowest shot [seen full + every 4th frame; number] -> stop the push or pull back, start him close to the door and give him a clear two-step retreat with a lean away that carries to the cut.
+- [Major] 0-48 s1 "Counting" is not shown. His mouth is behind the collar in all three full frames, and the raised hand sits at the photo's left edge by his face, so it reads as shielding or pointing. On a phone he is just a boy at a picture [seen full + motion page] -> turn him so the hand travels face to face across the glass in clear separate taps with a head nod on each, silhouetted off his face.
+- [Major] 255-295 s6 The girl's drawing has a solid white square where the red figure's torso should be. It looks like a missing texture on the story prop (by 335 it is only white stripes) [seen full crop] -> replace it with a partly crayoned state that looks hand-drawn.
+- [Minor] 83-133 s3 He faces the lens while walking sideways and never looks along or over the desks, so the counting comes only from the board text. Small figure in a wide that is already approved [seen full + frames 98-113] -> turn his head to the rows, one look per step.
+- [Minor] 255-295 s6 He enters half off frame with his face hidden behind his own arm at 255. He then stands behind her more than leaning in, and his hand behind her head reads as a black box stuck to her [seen full] -> start him further into the frame, lean him over her shoulder and move the hand out from behind her hair.
+- [Minor] 198-209 s5 His forward hand faces the lens end-on and reads as a card or box he is holding [seen full] -> angle that arm down.
+- [Minor] 66-82 s2 The green coat on the peg behind his head reads as part of him (a green hood) [seen full] -> move the coat one peg along.
+- [Minor] 0-48 s1 The sign is cut to "PLEASE DON'T COUNT U" by the green coat, and the paper plane reads as a floating white slab at 48 [seen full] -> shift the coat, and give the plane a readable shape or remove it.
+- [Minor] 255-367 s6-s8 She draws with a yellow crayon in s6 and a red one in s8, and goes from seated to standing to leaning over again across two cuts [seen full] -> use the red crayon in s6.
+- [Minor] 134 s3-s4 cut The teacher is seated at her desk in s3 and standing at the pegs in the next frame [seen full] -> acceptable on a line change; if touched, have her rising at the end of s3.
+- [Optional] 335-367 s8 A braid strand hangs across the drawn boy's face [seen full] -> move the board a little to the right.
+BESIDE THE REFERENCE: The approved Back Row and Eyes Down frames use mostly one large, single action that reads instantly (the insulted desk, the thrown orange, the mother fixing his collar). Here the sets, light and faces hold up and s2 and s8 read just as fast. s1, s4, s5 and s7 rely on small or stiff arm movements that do not land their line. Median motion inside shots is 54% of the reference (script).
+CHECKED: v1_motion_1, v1_motion_2, v1_detail_1, v1_detail_2; full frames 0,24,48 / 49,66,82 / 83,108,133 / 134,166,197 / 198,226,254 / 255,275,295 / 296,315,334 / 335,351,367 (all of s1-s8); extra strips s3 98-113, s4 152-167, s5 every 4th, s7 every 3rd, two crops. Eye set on frames I sampled from Back Row V1b and Eyes Down V3, plus index R39, R41 and rejected R59. BLIND lines were formed before the plan was opened. No lens-in-wall or blank frame seen in the frames opened (M21). Extra images are in out/class-photo/v1_1227b/review/extra/; I also wrote one throwaway script to the system temp folder (/tmp/s.py), outside the project.
+UNVERIFIED: sound, voice and sync with the words; real-time playback (the clip was judged from its frames, not watched); foot sliding in s3 and s5 (the camera moves, and I did not track feet against the floor); the 120 px greyscale and black-shape tests were not run as separate images; Memory Shop and Streetlight approved clips are not on this PC. Script numbers as given: frozen 0%, pops 0, median motion 54% of reference (per shot s1 4.02, s2 6.07, s3 2.74, s4 3.17, s5 2.28, s6 2.42, s7 2.47, s8 8.44; reference 5.53), median shot 1.50 s, sharpness 0.99x, detail 1.11x, brightness 0.94x, black +1.4 points.
+

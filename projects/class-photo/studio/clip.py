@@ -4,7 +4,8 @@ import glob, os, subprocess, sys, wave
 import numpy as np, imageio_ffmpeg
 SR, FPS = 48000, 30
 # sound, start s, dB, longest s
-SFX = [("room_tone", 0, -26, 99), ("click", 0.42, -12, 1), ("click", 0.72, -12, 1), ("click", 1.02, -12, 1), ("click", 2.33, -10, 1),
+SFX = [("room_tone", 0, -26, 99), ("click", 0.14, -12, 1), ("click", 0.52, -12, 1), ("click", 0.91, -12, 1), ("click", 1.66, -12, 1), ("click", 1.91, -12, 1), ("click", 2.16, -10, 1),   # each tap as it lands
+      
        ("step_2", 2.95, -16, 1), ("step_3", 3.45, -16, 1), ("step_2", 3.95, -16, 1),   # s3: his steps past the board
        ("marker_write", 0.2, -28, 99), ("click", 5.14, -9, 1), ("click", 5.49, -9, 1),
        ("school_hall", 6.57, -22, 1.9), ("tiny_feet", 8.48, -14, 0.5), ("marker_write", 11.14, -12, 1.15)]

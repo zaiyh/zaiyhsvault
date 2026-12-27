@@ -150,10 +150,10 @@ local function room(T)
   for i, q in COATS do local s = CFrame.Angles(rad(8.5 * gust * math.sin(T * 5 - i * 0.7)), 0, -rad(3 + 3 * math.sin(T * 4 - i * 0.6))); for _, d in q[1] do d.CFrame = q[2] * s * q[2]:Inverse() * base(d) end end
   local h = CF(W(32, 18.75, 0)); local a = rad(5.5 + 5.5 * math.sin(T * 2.6 + 0.6)); for _, d in DOOR do d.CFrame = h * CFrame.Angles(0, a, 0) * h:Inverse() * base(d) end
   for _, d in JD:GetChildren() do if d:IsA("BasePart") then d.CFrame = base(d) + (d.Name:find("^Name card") and Vector3.zero or DROP) end end
-  local pl, pr = box("PlaneL", V(0.34, 0.03, 1), C(250, 246, 232)), box("PlaneR", V(0.34, 0.03, 1), C(236, 232, 220))   -- s1: a paper plane crosses the room
+  local pl, pr = box("PlaneL", V(0.03, 0.5, 1.2), C(250, 246, 232), nil, Enum.PartType.Wedge), box("PlaneR", V(0.03, 0.5, 1.2), C(226, 222, 212), nil, Enum.PartType.Wedge)   -- s1: a paper plane crosses the room
   if T < CUTS[2] then
     local function at(u) return W(27.5 - 2.7 * u - 1.6 * u * u, 9.5 - 11.4 * u, 8.6 - 0.8 * u - 1.0 * u * u + 0.4 * math.sin(u * 7)) end
-    local u = clamp(T / 1.6); local c = CFrame.lookAt(at(u), at(u + 0.03)) * CFrame.Angles(0, 0, 0.5 * math.sin(T * 5.5)); pl.CFrame = c * CFrame.Angles(0, 0.13, 0.3) * CF(-0.17, 0, 0); pr.CFrame = c * CFrame.Angles(0, -0.13, -0.3) * CF(0.17, 0, 0)
+    local u = clamp(T / 1.6); local c = CFrame.lookAt(at(u), at(u + 0.03)) * CFrame.Angles(0, 0, 0.5 * math.sin(T * 5.5)); pl.CFrame = c * CFrame.Angles(0, 0, rad(90) - 0.35) * CF(0, 0.25, 0); pr.CFrame = c * CFrame.Angles(0, 0, 0.35 - rad(90)) * CF(0, 0.25, 0)
   else pl.Position = V(0, -900, 0); pr.Position = V(0, -900, 0) end
 end
 -- a grown-up's straight legs do not fit between her chair and her desk top: behind the solid front her legs go down and the chair stands a stud back
@@ -164,6 +164,7 @@ local function hale(T)                                                          
   return put(h, 23, 15.7, 0.12, 180, { RA = { 62 + 3 * w, -10 + 5 * w }, LA = { 56, -6 }, HU = -14 + 6 * math.sin(T * 1.4), HT = 8 * math.sin(T * 1.1 + 1), BF = 6 + 3 * math.sin(T * 1.4), BT = 3 * math.sin(T * 1.9) })
 end
 local function junie(T) local j = rig("Junie"); face(j, "Junie_calm"); return put(j, -0.8, 0, SEAT, 0, { RA = { 70, 0 }, LA = { 84 + 4 * math.sin(T * 10), -8 + 7 * math.sin(T * 10) }, HU = -8 + 3 * math.sin(T * 3), HT = 6, BF = 10 + 3 * math.sin(T * 2.2), BT = 5 * math.sin(T * 1.7), RL = 5 * math.sin(T * 7), LL = -5 * math.sin(T * 7) }, true) end
+local function clearcard() for _, d in COATS[1][1] do d.CFrame += V(0, 0, 0.6) end end
 local GX = 31.72                                                                   -- the glass of the class photo (x), its centre at y 11, z 3.15
 
 ---------------------------------------------------------------- shots
@@ -179,68 +180,78 @@ local function jumper(fill)
   local bd = JD.Drawing; local w = box("Uncoloured", V(0.2, 1, 0.012), C(249, 244, 226)); local jx = 0.14 * bd.Size.X; local top, bot = 0.06 * bd.Size.Y, -0.165 * bd.Size.Y; local edge = lerp(top, bot, fill)
   w.Transparency = fill >= 1 and 1 or 0; w.Size = V(0.2, math.max(edge - bot, 0.002), 0.012); w.CFrame = bd.CFrame * CF(jx, (edge + bot) / 2, -bd.Size.Z / 2 - 0.004); return bd, jx, edge
 end
+local function strokes(fill, tick)                                                 -- what is still white, in seven crayon-wide strokes with uneven ends
+  local bd, jx = jumper(1); local top, bot = 0.06 * bd.Size.Y, -0.165 * bd.Size.Y; local edge = lerp(top, bot, fill)
+  for i = 1, 7 do
+    local w = box("Un" .. i, V(0.03, 1, 0.012), C(249, 244, 226)); local e = math.min(top, edge + 0.055 * math.sin(i * 2.4) + 0.03 * math.sin(i * 5.1 + tick)); w.Size = V(0.017 + 0.007 * math.sin(i * 3.7), math.max(e - bot, 0.002), 0.012)
+    w.CFrame = bd.CFrame * CF(jx - 0.1 + 0.0286 * (i - 0.5), (e + bot) / 2, -bd.Size.Z / 2 - 0.004)
+  end
+  return bd, jx, edge
+end
 -- the counting hand: taps from child to child along the glass
 local function tap(T, t0, t1, n, y0, y1, z0, lift) lift = lift or 0.62; local u = clamp((T - t0) / (t1 - t0)) * n; local i = math.floor(u); local f = u - i; local y = lerp(y0, y1, math.min(n, i + ease(f * 1.6)) / n); return W(GX - lift * math.sin(math.pi * clamp(f * 1.6)), y, z0 + 0.48 * lift * math.sin(math.pi * clamp(f * 1.6))) end
 local function counting(T) return ({ "Boy_count_a", "Boy_count_b", "Boy_puzzled" })[math.floor(T * 7.5) % 3 + 1] end
 
 shot(1, "s1 counted", function(t, u, d, T)                                         -- WIDE, PULL: the only one on his feet, between two bent heads of the front row; the hand never leaves the photo
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local g = clamp((t + 0.1) / 1.2); local go = 1 - ease((t - 0.95) / 0.15); local st = math.sin(g * math.pi * 3) * go; local rock = key(t, { 1.12, 0, 1.4, 1 })
-  put(b, 29.75, lerp(11.7, 10.6, g) + 0.15 * rock, 0, 176, { RO = 18 * math.abs(st), LO = 18 * math.abs(math.cos(g * math.pi * 3)) * go, BF = 7 - 12 * rock, BS = -6 * st - 4, HU = 15 - 3 * rock, HT = 34 - 12 * rock, BT = 8, RA = { 6 + 16 * rock, 4 }, LA = { 90, 0 }, RL = 6, LL = -4 })
-  reach(b, "L", tap(t, -0.1, 1.05, 4, 10.9, 9.9, 3.0, 0.5) - V(0.1, 0, 0)); face(b, t < 1.1 and counting(T) or "Boy_puzzled")
+  clearcard(); local g = clamp((t + 0.1) / 1.15); local go = 1 - ease((t - 0.95) / 0.15); local st = math.sin(g * math.pi * 3) * go; local rock = key(t, { 1.12, 0, 1.4, 1 }); local nod = math.abs(math.sin(math.pi * 3 * clamp((t + 0.1) / 1.15)))
+  put(b, 29.75, lerp(12.5, 10.9, g) + 0.2 * rock, 0, 176, { RO = 18 * math.abs(st), LO = 18 * math.abs(math.cos(g * math.pi * 3)) * go, BF = 7 - 12 * rock, BS = -6 * st - 4, HU = 14 + 10 * nod - 3 * rock, HT = 34 - 12 * rock, BT = 8 - 7 * nod, RA = { 6 + 16 * rock, 4 }, LA = { 90, 0 }, RL = 6, LL = -4 })
+  reach(b, "L", tap(t, -0.1, 1.05, 3, 11.0, 9.4, 2.95, 0.8) - V(0.1, 0, 0)); face(b, t < 1.1 and counting(T) or "Boy_puzzled")
   local c = _G.CAM1 or { 13.0, -17.0, 5.7, 29.1, 10.8, 1.9, 27.5 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), -0.12, u, T, 0.45, nil, -11 * (1 - out(t / 0.25))), c[7]
 end)
 shot(2, "s2 class photo", function(t, u, d, T)                                     -- WAIST: he counts TOWARDS himself and steps back with it, so every counted child is uncovered and only the hand is over the glass
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local s = ease((t + 0.12) / 0.75); local land = key(t, { 0.5, 0, 0.7, 1 }); local back = key(t, { 0.88, 0, 1.08, 1 }); local step = math.sin(s * math.pi)
-  put(b, 29.75, lerp(10.0, 9.5, s), 0, 352, { RO = 4 + 18 * step, LO = 4 + 14 * step, BF = 4 + 6 * land - 12 * back, BS = 4 + 5 * step + 5 * land - 6 * back, BT = -8, HT = -34 - 6 * land + 26 * back, HU = 7 - 5 * land + 4 * back, LA = { 10 - 22 * land + 10 * back, 4 }, RA = { 90, 0 } })
-  reach(b, "R", tap(t, -0.12, 0.62, 3, 11.3, 10.75, 2.78, 0.42) - V(0.1, 0, 0)); face(b, t < 0.72 and (math.floor((t + 0.12) / 0.74 * 3 * 2) % 2 == 0 and "Boy_count_a" or "Boy_puzzled") or "Boy_puzzled")
-  local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
+  clearcard(); local s = ease((t + 0.12) / 0.75); local land = key(t, { 0.5, 0, 0.7, 1 }); local back = key(t, { 0.88, 0, 1.08, 1 }); local step = math.sin(s * math.pi); local nod = math.abs(math.sin(math.pi * 3 * clamp((t + 0.12) / 0.74)))
+  put(b, 29.75, lerp(10.0, 9.5, s), 0, 352, { RO = 4 + 18 * step, LO = 4 + 14 * step, BF = 4 + 6 * land - 12 * back, BS = 4 + 5 * step + 5 * land - 6 * back, BT = -8 + 9 * nod - 10 * back, HT = -34 - 6 * land + 26 * back, HU = 1 + 9 * nod - 1 * land + 6 * back, LA = { 10 - 22 * land + 10 * back, 4 }, RA = { 90, 0 } })
+  reach(b, "R", tap(t, -0.12, 0.62, 3, 11.3, 10.75, 2.78, 0.55) - V(0.1 + 0.9 * back, 0.7 * back, 0)); face(b, t < 0.72 and (math.floor((t + 0.12) / 0.74 * 3 * 2) % 2 == 0 and "Boy_count_a" or "Boy_puzzled") or "Boy_puzzled")
+  local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.3, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
 shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- WIDE: from the back of the room down the aisle, rows of bent heads; he alone is on his feet, walking past the blackboard (20 desks, 20 pegs, 20 of us), looking from desk to desk
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
   local q = _G.B3 or { 8.0, 10.0, 2.6, 120 }; local x = q[1] + q[3] * t
-  local p = gait(b, "walk", x - q[1], 1.1, { HT = key(t, { 0.1, -72, 0.4, -72, 0.62, -42, 0.92, -42, 1.14, -10, 1.71, -10 }), HU = key(t, { 0, 26, 0.2, 14, 0.4, 26, 0.62, 26, 0.76, 14, 0.92, 26, 1.14, 26, 1.3, 14, 1.5, 26 }) })   -- a sweep in three stops, a nod on each: he counts
-  p.RA = { p.RA[1] * 1.5, 0 }; p.LA = { p.LA[1] * 1.5, 0 }; put(b, x, q[2], 0, q[4], p); face(b, counting(T))
+  local p = gait(b, "walk", x - q[1], 1.1, { HT = key(t, { 0.1, -72, 0.4, -72, 0.62, -42, 0.92, -42, 1.14, -10, 1.71, -10 }), HU = key(t, { 0, 16, 0.2, 0, 0.4, 16, 0.62, 16, 0.76, 0, 0.92, 16, 1.14, 16, 1.3, 0, 1.5, 16 }) })   -- a sweep in three stops, a nod on each: he counts
+  p.RA = { p.RA[1] * 1.2, -7 }; p.LA = { p.LA[1] * 1.2, -7 }; p.BF = 1; p.BT *= 0.5; put(b, x, q[2], 0, q[4], p); face(b, counting(T))
   local c = _G.CAM3 or { 11.0, -26.0, 11.6, 13.1, 4.0, 0.8, 49 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.3), c[7]
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.14, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
-  class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.1, 332, 7.98, 3.7 }
-  local kn = math.max(math.sin(math.pi * clamp((t - 0.45) / 0.24)), math.sin(math.pi * clamp((t - 0.8) / 0.24))); local look = key(t, { 1.2, 0, 1.55, 1 })
-  put(h, q[1], q[2], 0, q[3], { LA = { 2, 0 }, BF = 3 + 4 * kn, HT = 34 + 14 * look, HU = -8 - 4 * kn, RL = 5, LL = -5 })
+  class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.3, 6.35, 332, 8.4, 3.3 }
+  local kn = math.max(math.sin(math.pi * clamp((t - 0.45) / 0.24)), math.sin(math.pi * clamp((t - 0.8) / 0.24))); local look = key(t, { 1.08, 0, 1.36, 1 }); local no = look * math.sin((t - 1.36) * 13)
+  put(h, q[1], q[2], 0, q[3], { LA = { 2 + 20 * kn + 8 * look, 0 }, BF = 3 - 5 * kn, BS = 5 * kn, BT = -14 * kn + 4 * look, HT = 8 + 36 * look + 8 * no, HU = -8 + 5 * kn, RL = 5, LL = -5 })
   for _, d in COATS[1][1] do d.CFrame += V(0, -900, 0) end
-  reach(h, "R", W(31.7 - 0.4 * kn, q[4] - 0.1 * kn, q[5] + 0.1 * kn), 1); face(h, "Hale_stern_lid")
-  local c = _G.CAM4 or { 22.4, 10.6, 4.0, 31.0, 7.35, 3.55, 52 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.4), c[7]
+  reach(h, "R", W(31.7 - 1.1 * kn, q[4] - 0.2 * kn, q[5] - 0.3 * kn), 1); face(h, "Hale_stern_lid")
+  local c = _G.CAM4 or { 22.4, 10.6, 4.0, 31.0, 7.1, 3.6, 60 }
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.14, u, T, 0.4), c[7]
 end)
 shot(5, "s5 has to go", function(t, u, d, T)                                       -- FULL: from the hall, the whole doorway round him: he faces it, and us, and backs away from it into the room
   class(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local w = clamp((t + 0.05) / 1.6); local dist = -3.0 * w; local mv = 1 - ease((t - 1.42) / 0.2); local q = _G.B5 or { 30.2, 16.4, 27.4, 15.6, 82 }
-  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, mv, { BF = -12, HU = 14, RA = { 40 + 6 * math.sin(T * 9), -4 }, LA = { 4, 0 } }))
+  local w = key(t, { -0.15, 0, 0.75, 0.5, 0.95, 0.56, 1.95, 1 }); local dist = -7.6 * w; local mv = 1; local q = _G.B5 or { 32.4, 16.6, 24.8, 15.6, 82 }
+  put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, mv, { BF = -18, HU = 16, HT = 7 * math.sin(t * 7), RA = { key(t, { 0.05, 48, 0.5, 4 }) + 12 * math.sin(dist * 2.2) * ease((t - 0.7) / 0.3), -2 } }))
   face(b, t < 0.3 and "Boy_worry" or "Boy_afraid")
   local c = _G.CAM5 or { 39.4, 16.9, 3.8, 30.0, 16.5, 3.7, 68 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.08, u, T, 0.4), c[7]
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), -0.05, u, T, 0.4), c[7]
 end)
 shot(6, "s6 told Junie", function(t, u, d, T)                                      -- FULL: he comes round behind her chair and leans in beside her head; she goes on drawing
-  class(T); hale(T); junie(T); jumper(0); local b = rig("BoyCoat", "Boy"); local q = _G.B6 or { 0.85, -1.75 }
+  class(T); hale(T); junie(T); strokes(0.3, 0); local b = rig("BoyCoat", "Boy"); local q = _G.B6 or { 0.6, -1.75 }
   local w = clamp((t + 0.25) / 0.75); local mv = 1 - ease((t - 0.36) / 0.14); local lean = ease((t - 0.36) / 0.22); local bob = math.sin(T * 9)
-  put(b, lerp(3.4, q[1], w), q[2], 0, lerp(285, 352, ease((t - 0.25) / 0.25)), gait(b, "jog", 2.4 * w, mv, { BF = (22 + 2 * bob) * lean, HU = 4 + 10 * lean, HT = 34 * lean, LA = { 10 * lean, -3 }, RA = { -10 * lean, -3 } }))
+  put(b, lerp(2.9, q[1], w), q[2], 0, lerp(285, 352, ease((t - 0.25) / 0.25)), gait(b, "walk", 2.4 * w, mv, { BF = -5 * mv + (17 + 5 * bob) * lean, BS = (-9 - 3 * bob) * lean, HU = 4 + 10 * lean, HT = 34 * lean, LA = { 10 * lean, -3 }, RA = { -10 * lean, -3 } }))
   face(b, "Boy_" .. (t < 0.35 and "worry" or math.floor(T * 7) % 2 == 0 and "urgent_a" or "urgent_b"))
   for _, n in JD:GetChildren() do if n.Name:find("^Name card") then n.CFrame += V(0.75, 0, 0) end end
-  local j = RIG.Junie; local pw = math.sin(T * 16); local tip = W(-0.35 + 0.16 * pw, 2.35, 2.0)                       -- the sheet she is colouring on, and the yellow crayon that never stops
+  local j = RIG.Junie;
+  local pw = math.sin(T * 13); local tip = W(-0.3 + 0.3 * pw, 2.35, 2.0)                       -- the sheet she is colouring on, and the yellow crayon that never stops
   local sheet = box("Sheet", V(1.1, 0.02, 0.8), C(250, 247, 236)); sheet.CFrame = CF(W(-0.3, 2.4, 1.93)) * CFrame.Angles(0, 0.12, 0)
-  reach(j, "L", tip + V(0.1, 0.35, 0.6), 1); local hd = hand(j, "L"); local cr = box("YellowCrayon", V(0.07, 0.07, 0.5), C(240, 196, 40)); cr.Size = V(0.075, 0.075, (hd - tip).Magnitude + 0.15); cr.CFrame = CFrame.lookAt((hd + tip) / 2, tip)
+  reach(j, "L", tip + V(0.1, 0.35, 0.6), 1); local hd = hand(j, "L"); local cr = box("YellowCrayon", V(0.07, 0.07, 0.5), C(206, 34, 30)); cr.Size = V(0.075, 0.075, (hd - tip).Magnitude + 0.15); cr.CFrame = CFrame.lookAt((hd + tip) / 2, tip)
   local c = _G.CAM6 or { 1.6, 11.6, 3.9, 0.05, 0, 2.5, 50 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.45), c[7]
 end)
 shot(7, "s7 my class", function(t, u, d, T)                                        -- FULL: brother and little sister on their feet in front of her desk, the same height
-  class(T); hale(T); jumper(0); local q = _G.B7 or { 1.75, 5.0, 296, -0.85, 5.0, 64 }
+  class(T); hale(T); strokes(0.3, 0); local q = _G.B7 or { 1.6, 5.0, 332, -0.8, 5.0, 10 }
   local l = key(t, { 0.05, 1, 0.45, 0 }); local bob = math.sin(T * 8); local nod = key(t, { 0.75, 0, 0.95, 1 })
-  local b = rig("BoyCoat", "Boy"); put(b, q[1], q[2], 0, q[3], { BF = 16 * l + 2 + 2 * bob * (1 - l), HU = 8 * l + 4, HT = -14, BT = 6 * (1 - l), RA = { -12, -5 }, LA = { 40 + 14 * bob, 0 }, RL = -4, LL = 5 }); face(b, "Boy_" .. (math.floor(T * 7) % 2 == 0 and "urgent_a" or "urgent_b"))
-  local j = rig("Junie"); face(j, "Junie_calm"); put(j, q[4], q[5], 0, q[6], { BF = 2, BT = -4 * nod, BS = 3 * math.sin(T * 3), HT = 12 - 10 * nod, HU = 3 - 5 * nod, RA = { 18 + 4 * math.sin(T * 4), -5 }, LA = { -14 - 4 * math.sin(T * 4), -5 }, RL = 3, LL = -3 })
+  local b = rig("BoyCoat", "Boy"); put(b, q[1], q[2], 0, q[3], { BF = 6 * l + 1, HU = 6, HT = 24 + 10 * nod, BT = 8 * nod, BS = -3 * nod, RA = { -4, -7 }, LA = { 0, 0 }, RL = -3, LL = 3 }); local hb = b.r.Head.Position; face(b, "Boy_" .. (math.floor(T * 7) % 2 == 0 and "urgent_a" or "urgent_b"))
+  local j = rig("Junie"); face(j, "Junie_calm"); local sw = math.sin(t * 6.5); put(j, q[4], q[5], 0, q[6] + 15 * sw, { BF = 2, BS = 5 * math.cos(t * 6.5), HOP = 0.12 * math.abs(math.sin(t * 6.5)), HT = 20 - 12 * sw, HU = 4 + 4 * nod, RA = { 20 * sw, -8 }, LA = { 20 * sw, -8 }, RL = 6 * sw, LL = -6 * sw })
+  local hj = j.r.Head.Position; reach(b, "L", (hb + V(0, 0.95, 0)):Lerp(hj + V(0.05, 1.35, 0), key(t, { 0.25, 0, 0.62, 1 })), 1)
   local c = _G.CAM7 or { 0.6, 14.6, 2.9, 0.42, 4.6, 2.2, 53 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.35), c[7]
 end)
@@ -252,11 +263,7 @@ shot(8, "s8 kept drawing", function(t, u, d, T)                                 
     if q.Name:find("^Drawing") then q.CFrame = foot * CFrame.Angles(0, -A8, 0) * rock * foot:Inverse() * q.CFrame
     elseif q.Name:find("^Crayon") or q.Name:find("^Tin") then q.CFrame += -n * 0.52 - V(0, 0, c.Z - q.Position.Z) * 0 - l * 0.1 + V(0, 0, -0.3) end end end
   for _, q in JD:GetChildren() do if q.Name:find('^Name card') then q.CFrame += V(1.0, 0, 0.3) end end
-  local bd, jx = jumper(1); local fill = 0.3 + 0.55 * u; local top, bot = 0.06 * bd.Size.Y, -0.165 * bd.Size.Y; local edge = lerp(top, bot, fill)
-  for i = 1, 7 do                                                                  -- what is still white, in seven crayon-wide strokes with uneven ends
-    local w = box("Un" .. i, V(0.03, 1, 0.012), C(249, 244, 226)); local e = math.min(top, edge + 0.055 * math.sin(i * 2.4) + 0.03 * math.sin(i * 5.1 + math.floor(t * 9))); w.Size = V(0.017 + 0.007 * math.sin(i * 3.7), math.max(e - bot, 0.002), 0.012)
-    w.CFrame = bd.CFrame * CF(jx - 0.1 + 0.0286 * (i - 0.5), (e + bot) / 2, -bd.Size.Z / 2 - 0.004)
-  end
+  local bd, jx, edge = strokes(0.3 + 0.55 * u, math.floor(t * 9))
   local tip = (bd.CFrame * CF(jx + 0.075 * st, edge + 0.01, -bd.Size.Z / 2 - 0.02)).Position
   local grip = tip + l * 0.30 + n * 0.24 + V(0, -0.10, 0)
   local j = rig("Junie"); face(j, "Junie_calm"); local sh = grip + l * 0.98 + V(0, 0.53, 0) + n * 0.22                      -- where her near shoulder has to be
