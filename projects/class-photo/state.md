@@ -1,5 +1,7 @@
 # Class Photo: state
 
+**Newest (2026-12-27 07:50):** zaiyh said yes to version six ("Yeah, that's fine. Go ahead."). All 33 shots are staged in `studio/V2Shots.lua` with the calm acting; overlap, tech, shot_mix and zfight pass on the whole timeline. I looked at first, middle and last frame of the new shots and six frames in a row of the walks and hops. Sizes changed in `shots.md`: s12, s14, s23, s26 wide; s16, s25 full. Next: reviewer on stills, record, sounds, full draft to zaiyh.
+
 **Newest (2026-12-27 07:26):** zaiyh watched version five: his only issue was "too animated", arms like flying, bad walk. Version six (`out/class-photo/v1_1227i/`) fixes that and waits for his eye. In s7 Junie stands but keeps drawing on a held board.
 
 **Now (2026-12-27 06:15):** the first scene is recorded as a clip, NOT PASSED. Blind reviews of five recorded versions: 55, 60, 50, 65, 62 (80 needed; reports in `reviews/`). Newest: `out/class-photo/v1_1227h/`. look, overlap, shot_mix, tech and zfight checks pass; video_check fails (movement 62% of the reference against 70%, median shot 1.50 s against 1.3).
