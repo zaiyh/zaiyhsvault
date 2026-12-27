@@ -27,5 +27,6 @@
  "hale_stern_face_yes": "2026-12-26 zaiyh: \"Yes,\" to: \"Do you want me to make Miss Hale a sterner face for shot 4?\" (lower brows, firm closed mouth, same eyes, hair and clothes; the new face is shown to zaiyh before it is used)",
  "hale_stern_face_pick": "2026-12-26 zaiyh: \"Yes, use the lowered eyelids one\" to: \"Do you want B, with the slightly lowered eyelids, as Miss Hale's stern face in shot 4?\" (Hale_stern_lid, shot 4)",
  "plan_change_yes_2": "2026-12-26 zaiyh: \"Yes\" to: \"Do you say yes to both: shot 3 becomes him walking the front row with his hand landing on each desk, and shots 1, 3 and 6 become full-body, with at least two later shots made wide to make up for it?\" (the later shots are shown to zaiyh before they change)",
- "plan_change_yes_3": "2026-12-26 zaiyh: \"Yes\" to: \"Do you say yes to changing shot 3 so he walks past the blackboard looking over the desks, instead of putting his hand on each one?\""
+ "plan_change_yes_3": "2026-12-26 zaiyh: \"Yes\" to: \"Do you say yes to changing shot 3 so he walks past the blackboard looking over the desks, instead of putting his hand on each one?\"",
+ "plan_change_yes_4": "2026-12-26 zaiyh: \"Let's do B. I want to get started and this video needs to be finished. We weren't able to upload video today, which is bad.\" to: \"Do you want B, the whole class from the back of the room, for shot 3?\" (s3 goes back to wide; one later shot must become wide, still zaiyh's to pick)"
 }
