@@ -227,7 +227,7 @@ shot(4, "s4 never count", function(t, u, d, T)                                  
 end)
 shot(5, "s5 has to go", function(t, u, d, T)                                       -- FULL: from the hall, the whole doorway round him: he faces it, and us, and backs away from it into the room
   class(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local w = 1 - (1 - clamp((t + 0.12) / 2.05)) ^ 1.15; local dist = -4.4 * w; local mv = 1; local q = _G.B5 or { 31.0, 16.4, 26.7, 15.5, 82 }
+  local w = key(t, { -0.15, 0, 0.75, 0.5, 0.95, 0.56, 1.95, 1 }); local dist = -7.6 * w; local mv = 1; local q = _G.B5 or { 32.4, 16.6, 24.8, 15.6, 82 }
   put(b, lerp(q[1], q[3], w), lerp(q[2], q[4], w), 0, q[5], gait(b, "walk", dist, mv, { BF = -18, HU = 16, HT = 7 * math.sin(t * 7), RA = { key(t, { 0.05, 48, 0.5, 4 }) + 12 * math.sin(dist * 2.2) * ease((t - 0.7) / 0.3), -2 } }))
   face(b, t < 0.3 and "Boy_worry" or "Boy_afraid")
   local c = _G.CAM5 or { 39.4, 16.9, 3.8, 30.0, 16.5, 3.7, 68 }
