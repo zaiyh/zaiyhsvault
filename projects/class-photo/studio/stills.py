@@ -11,7 +11,7 @@ s = Studio(timeout=120); sid = re.search(r'"id":"([^"]+)","mode":"[^"]*","name":
 code = open(D + src, encoding="utf-8").read(); assert "]======]" not in code
 try:
     assert "true" in s.luau("return tostring(workspace:GetAttribute('ClassPhoto'))"), "not Class Photo's place"
-    s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; if _G.CPS then pcall(_G.CPS.finish) end local S = game.ServerStorage; local m = S:FindFirstChild('Shots') or Instance.new('ModuleScript'); m.Name = 'Shots'; m.Source = [======[\n" + code + "]======]; m.Parent = S; _G.CPS = require(m:Clone()); return 1")
+    s.luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21; if _G.CPS then pcall(_G.CPS.finish) end for _, k in {'CAM1','CAM2','CAM3','CAM4','CAM5','CAM6','CAM7','B3','B4','B5'} do _G[k] = nil end local S = game.ServerStorage; local m = S:FindFirstChild('Shots') or Instance.new('ModuleScript'); m.Name = 'Shots'; m.Source = [======[\n" + code + "]======]; m.Parent = S; _G.CPS = require(m:Clone()); return 1")
     # a locked part gets no hover box (the thin white line Studio draws round whatever the mouse is over); unlocked again at the end
     s.luau("_G.LK = {} for _, d in workspace:GetDescendants() do if d:IsA('BasePart') and not d.Locked then d.Locked = true; _G.LK[#_G.LK + 1] = d end end return #_G.LK")
     for i in want:
