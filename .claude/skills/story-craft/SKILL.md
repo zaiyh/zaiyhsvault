@@ -9,7 +9,9 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 **Not this skill:** shot design (`camera`), the look (`art-direction`).
 
 ## Principles
-1. The viewer meets a cost before a world. Line 1 is what happened to a person, and it can be seen. Then the rule.
+0. **Before writing, fill in the four opening rules** at the top of `workflow/stages/01-story.md`. They come before everything below.
+1. The viewer meets a cost before a world. Line 1 is what happened to a person, and it can be seen. Then the rule. A rule may come first
+   only if its cost is in the same line.
 2. One rule, at most three named characters, one secret, one twist said in one plain sentence.
 3. A question is always open. A new turn every 5-8 s, never 12 s without one.
 4. Fair play: 2-3 clues are on screen before the reveal. Everything planted is paid off. Nothing else is planted.

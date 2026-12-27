@@ -9,4 +9,7 @@ Skill: `edit-and-sound`. Mistakes: M25, M26.
 5. Edit for feeling, then story, then rhythm. Note where the eye is at each cut.
 6. Captions, effects, one song, mix. Check on the phone filter. Say plainly that sound has not been heard by a person.
 
-**Exit:** one finished master file, checked end to end.
+7. **STOP 3, DRAFT.** Send the whole cut by `../send.md`, with every small shot change listed. Wait. Quote the yes into `v2_yes`, then fix his notes and
+   nothing else.
+
+**Exit:** one finished master file with his draft notes fixed, checked end to end.

@@ -8,17 +8,22 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - V2 replaces the old workflow and is the only one; old files are archived, not deleted.
 - "if it kept giving us issues that means it needs to be replaced in the new workflow". Keep only what finished work proves.
 - Switching V2 on: "Yes it's a ok".
-- **2026-12-27, every video: he is stopped three times only: the first clip, the full draft, the final.** "I gotta approve every little step with you"; "make sure you can
-  understand this for the next videos ... I keep babysitting". Small shot changes are mine (camera angle, shot size and its label, poses, which shots go wide), even when the
-  shot plan was approved; each is listed with the draft so he can reverse it. Still asked first: script, voice, characters, sets, look, story, money. Checks and the reviewer stay.
+- **2026-12-27, every video: four stops: script, first clip, draft, final.** "I want to see the script before you start creating stuff"; "Then after the script, I want to see the
+  first shot. Draft in the final." The shot plan is no longer a stop. Small shot changes (angle, size, poses, which shots go wide) are mine, each listed with the draft so he can
+  reverse it. Changes to an approved script, voice, character, set or look, and money, are still asked first. Checks and the reviewer stay.
 
+- **2026-12-27, story openings:** the four opening rules go first in `stages/01-story.md`, before any writing. "Yes and make sure it's added in a way that's easier to
+  understand and before". Changes one older line below: a rule may be line 1 if its cost is in the same line. Based on patterns, not proof: check them over the next 10 uploads.
+
+- **2026-12-27, pictures:** four fill-in lines open `stages/03-preproduction.md`; face, hair and action rules sit inside steps in stages 5 and 6. "without overcrowding the current
+  rules and make the easy to follow so the next agent" doesn't skip them. From comparing our scenes with gneef's by eye: patterns, not proof. For new plans; approved plans stay.
 
 **Working together**
 - The directive is the main workflow. DIRECTIVE:3
 - Consider three approaches for big creative choices; take initiative, but never bypass approvals. DIRECTIVE:121, 146-150
 - He should never be the one who finds an obvious mistake. MP:13; "rely too much on me" L:46
-- Three approvals: Story, Look (V1 clip plus a still of every set and main character), Finished. MP:40-42
-- The storyboard goes to him before other scenes are recorded; his notes are fixed before the long recording. MP:43-44
+- Four stops: script, first clip (plus a still of every set and main character), draft, final.
+- The storyboard goes to him before other scenes are recorded, without waiting; his notes are fixed before the long recording. MP:43-44
 - Nothing approved changes without asking, including "bug fixes" (small shot changes: see Newest, 2026-12-27). MP:39; L:613-616
 - One round of questions, each with a suggested answer; do not over-ask. MP:50; L:1463
 - He gives notes in one message; fix exactly those, touch nothing else. MP:101; L:1419
